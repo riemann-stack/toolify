@@ -42,20 +42,20 @@ export const AD_EXCLUDED_PATHS: readonly string[] = [
 ] as const
 
 /**
- * 심사 모드 스위치 — AdSense 심사(재신청) 기간 동안 true.
+ * 심사 모드 스위치 — AdSense 심사(재신청) 기간 동안 true였고, 2026-11 승인 뒤 false로 해제했다.
  *
  * true면 AD_REVIEW_EXCLUDED_PATHS(인터랙션 전용·게임·타이머·측정·노벨티 화면)에서도
  * 광고 스크립트·슬롯을 만들지 않는다. 정책의 "게시자 콘텐츠가 없는 화면
  * (사용자가 화면을 읽지 않는 것이 주목적 — 타이머·게임·측정·도구 조작)"으로 오판될 수 있는
  * 표본을 심사 크롤러가 보는 광고 게재 화면에서 뺀다. 페이지 자체는 색인 유지.
  *
- * ▶ 승인 후 되돌리는 법: 이 값을 false로 바꾸는 한 줄 커밋이면 된다.
- *   - 커밋 제목에 `[skip-lastmod]`를 넣어 sitemap lastmod가 리셋되지 않게 할 것
- *     (scripts/gen-lastmod.mts 참고 — 광고 설정은 페이지 콘텐츠 변경이 아님).
+ * ▶ 다시 심사를 받게 되면(계정 재검토 등) true로 되돌리는 한 줄 커밋이면 된다.
+ *   - /ads-policy가 이 값과 아래 목록을 빌드 시 읽어 '광고를 싣지 않는 도구' 안내를 바꾸므로, 그 페이지의
+ *     lastmod는 갱신되는 게 맞다. scripts/gen-lastmod.mts는 lib/ads.ts를 /ads-policy에만 연결하고
+ *     도구 페이지 날짜에는 쓰지 않으므로 커밋 제목에 `[skip-lastmod]`를 붙이지 않는다.
  *   - 영구 제외(AD_EXCLUDED_PATHS)와 정책/내비 페이지(AD_FREE_EXACT)는 그대로 유지된다.
- *   - 일부만 풀고 싶다면 목록에서 해당 줄을 지운다(승인 후 단계적 확대 권장).
  */
-export const AD_REVIEW_MODE = true
+export const AD_REVIEW_MODE = false
 
 /** 심사 모드 한정 제외 경로 — AD_REVIEW_MODE=false 가 되면 광고 허용으로 돌아간다. */
 export const AD_REVIEW_EXCLUDED_PATHS: readonly string[] = [
