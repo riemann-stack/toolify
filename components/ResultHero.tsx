@@ -36,7 +36,7 @@ export default function ResultHero({ label, value, unit, pill, sub, formula, seg
       {/* 라이브 영역은 빈 상태·값 상태에서 같은 요소 1개를 유지하고 안의 내용만 바꾼다 —
           값이 처음 생길 때 role=status 요소가 새로 삽입되면 첫 결과가 낭독되지 않을 수 있다 */}
       <p className={value ? styles.rhNum : styles.rhEmpty} role="status" aria-live="polite" aria-atomic="true" data-result-label={value ? label : undefined}>
-        {value ? <><RollingNumber value={value} />{unit && <span className={styles.rhUnit}>{unit}</span>}</> : (empty ?? '값을 입력하면 결과가 여기에 표시됩니다')}
+        {value ? <><RollingNumber value={value} wrap />{unit && <span className={styles.rhUnit}>{unit}</span>}</> : (empty ?? '값을 입력하면 결과가 여기에 표시됩니다')}
       </p>
       {value && (<>
         {sub && <p className={styles.rhSub}>{sub}</p>}

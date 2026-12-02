@@ -33,6 +33,7 @@ import {
   CHILD_CREDIT_AGE_RULES,
   type YearEndInput,
 } from '@/lib/krYearEndTax'
+import RollingNumber from '@/components/RollingNumber'
 import s from './yearEndTax.module.css'
 
 const STORAGE_KEY = 'youtil:year-end-tax:inputs-v1'
@@ -249,7 +250,6 @@ export default function YearEndTaxClient() {
 
   /* 정산 부호 */
   const isRefund = r.settlement < 0
-  const isPay = r.settlement > 0
   const settleAbs = Math.abs(r.settlement)
   const nearZero = settleAbs < 10_000 // 1만원 미만은 '정산 거의 없음'
 
@@ -414,7 +414,7 @@ export default function YearEndTaxClient() {
 
       {/* ── 결과: 히어로 (role=status 1개) ── */}
       <div
-        className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay}`}
+        className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay} ui-receipt`}
       >
         <p className={s.heroLabel}>
           {nearZero ? '예상 정산 결과' : isRefund ? '예상 환급액' : '예상 추가 납부액'}
@@ -428,8 +428,10 @@ export default function YearEndTaxClient() {
           ) : (
             <>
               <span className={s.heroSign}>{isRefund ? '환급 ' : '추가 납부 '}</span>
-              {won(settleAbs)}
-              <span className={s.heroUnit}>원</span>
+              <span className={s.heroAmount}>
+                <RollingNumber value={won(settleAbs)} />
+                <span className={s.heroUnit}>원</span>
+              </span>
             </>
           )}
         </p>

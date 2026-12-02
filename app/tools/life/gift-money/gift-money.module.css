@@ -37,13 +37,13 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
-.subLabel { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.subLabel { display: block; font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
 
 /* ── 드롭다운 ── */
 .selectWrap { position: relative; }
@@ -69,7 +69,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   pointer-events: none;
 }
@@ -91,7 +91,7 @@
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -99,6 +99,8 @@
   min-height: 42px;
 }
 .segActive { color: #fff; }
+/* ≤400: '배우자와 (2인)'·'가족과 (3인)'이 15px에선 360~390px에서 두 줄로 꺾인다 → 14px·좌우 여백 2px(13px 때와 같은 줄바꿈) */
+@media (max-width: 400px) { .segBtn { font-size: 14px; padding: 10px 2px; } }
 
 /* ── 히어로(결과) ── */
 .hero {
@@ -107,17 +109,17 @@
   padding: 24px 22px;
   text-align: center;
 }
-.heroLead { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.heroLead { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(34px, 9vw, 46px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.1;
 }
-.heroWon { font-size: 13px; color: var(--muted); font-family: var(--font-sans); margin: 4px 0 0; }
-.heroSub { font-size: 13px; color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
+.heroWon { font-size: 15px; color: var(--muted); font-family: var(--font-sans); margin: 4px 0 0; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
 .heroSub strong { color: var(--text); }
 
 /* ── 봉투 문구 ── */
@@ -133,10 +135,10 @@
 .envRow:last-child { border-bottom: none; }
 .envText { display: flex; align-items: baseline; gap: 9px; }
 .envKo { font-size: 15px; font-weight: 800; color: var(--text); font-family: var(--font-sans); }
-.envHanja { font-size: 13px; color: var(--muted); font-family: 'Noto Serif KR', serif; }
-.envNote { font-size: 12px; color: var(--muted); text-align: right; }
+.envHanja { font-size: 15px; color: var(--muted); font-family: 'Noto Serif KR', serif; }
+.envNote { font-size: 14px; color: var(--muted); text-align: right; }
 
-.helpText { font-size: 12px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
+.helpText { font-size: 14px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
 .helpText strong { color: var(--text); }
 
 /* ── 매너 리스트 ── */
@@ -146,7 +148,7 @@
   display: flex;
   flex-direction: column;
   gap: 11px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
 }

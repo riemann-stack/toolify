@@ -2,6 +2,7 @@
 'use client'
 import { useEffect, useState, useMemo } from 'react'
 import styles from './history-era.module.css'
+import RollingNumber from '@/components/RollingNumber'
 
 // ─── 상수 ───────────────────────────────────────────────────────────────────
 
@@ -394,8 +395,8 @@ function EraToADTab() {
         'error' in result ? (
           <p className={styles.errorMsg} role="alert">{result.error}</p>
         ) : (
-          <div className={styles.resultBox} role="status">
-            <div className={styles.resultBig}>{adDisplay(result.ad)}</div>
+          <div className={`${styles.resultBox} ui-receipt`} role="status">
+            <div className={styles.resultBig}><RollingNumber value={adDisplay(result.ad)} /></div>
             <div className={styles.resultSub}>{result.ganjji}</div>
             {eraType === 'joseon' && (
               <div className={styles.resultSub}>조선 {currentKing.num}대 {currentKing.name} {yearStr}년</div>
@@ -467,7 +468,7 @@ function ADToEraTab() {
       </div>
 
       {adYear !== null && (
-        <div className={styles.resultBox} role="status">
+        <div className={`${styles.resultBox} ui-receipt`} role="status">
           <div className={styles.resultBig}>{adDisplay(adYear)}</div>
           <div className={styles.resultSub}>{ganjjiLabel(adYear)}</div>
           {matches.length > 0 ? (
@@ -563,7 +564,7 @@ function GanjjiTab() {
       )}
 
       {isValid && recentYears.length > 0 && (
-        <div className={styles.resultBox} role="status">
+        <div className={`${styles.resultBox} ui-receipt`} role="status">
           <div className={styles.resultBig}>
             {STEMS_KR[stemIdx]}{BRANCHES_KR[branchIdx]}년 ({STEMS_HJ[stemIdx]}{BRANCHES_HJ[branchIdx]})
           </div>

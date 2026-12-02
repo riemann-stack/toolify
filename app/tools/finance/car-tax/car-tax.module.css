@@ -11,14 +11,14 @@
 }
 .cardLabel {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 800;
   margin-bottom: 12px;
   font-family: var(--font-sans);
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 700;
   margin-bottom: 6px;
@@ -27,13 +27,13 @@
 
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field > label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
 }
 .fieldHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -78,12 +78,12 @@
 
 .priceRow .numInput { flex: 1; }
 .unit {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
 }
 .priceLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -94,7 +94,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -113,7 +113,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -133,7 +133,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -163,7 +163,7 @@
   min-width: 0;
 }
 .exemptionBtn strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
 }
@@ -173,7 +173,7 @@
 }
 .exemptionActive strong { color: var(--accent); }
 .exemptionBtn span {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -183,7 +183,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -198,7 +198,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -210,6 +210,12 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+/* 2026-12 글자 크기 상향 — 좁은 화면(360·390px)에서 '🚙 경차 (1000cc↓)'·'10년'이 두 줄로 꺾이지 않게 */
+.holdBtn { white-space: nowrap; }
+@media (max-width: 400px) {
+  .typeBtn { font-size: 14px; padding: 9px 4px; white-space: nowrap; }
+  .holdBtn { padding: 9px 4px; }
+}
 
 /* 메인 히어로 */
 .heroCard {
@@ -220,7 +226,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -234,17 +240,17 @@
   margin-top: 8px;
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 11vw, 64px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--amber-600);
   letter-spacing: -1.5px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 24px rgba(217,119,6,0.20);
+  /* 2026-12 영수증 결과: 글로우(text-shadow)는 뺐다 — RollingNumber 자리 칸(overflow: clip)에 잘려 숫자 뒤에 네모 띠가 생긴다 */
 }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -263,14 +269,14 @@
   gap: 10px;
 }
 .taxItem strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .taxSub {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
   line-height: 1.5;
@@ -294,7 +300,7 @@
 .yearlyTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   min-width: 480px;
   font-variant-numeric: tabular-nums;
@@ -302,7 +308,7 @@
 .yearlyTable th {
   background: var(--bg3);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   padding: 8px 10px;
   font-weight: 700;
   text-align: right;
@@ -341,7 +347,7 @@
   gap: 8px;
 }
 .tipList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding-left: 18px;

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import styles from './bmi.module.css'
 import {
@@ -344,11 +345,10 @@ export default function BmiClient() {
         <>
           {rich ? (
             <>
-              <div className={styles.hero} role="status"
-                style={{ borderColor: `${rich.category.color}50`, background: `${rich.category.color}0F` }}>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>BMI 체질량지수</div>
                 <div className={styles.heroNum} style={{ color: rich.category.color }}>
-                  {rich.bmi.toFixed(1)}
+                  <RollingNumber value={rich.bmi.toFixed(1)} />
                 </div>
                 <div className={styles.heroCategory} style={{ color: rich.category.color }}>
                   {rich.category.name}
@@ -442,7 +442,7 @@ export default function BmiClient() {
               <div className={styles.detailGrid3}>
                 <div className={styles.detailItem}>
                   <small>정상 범위 ({standard === 'KOREA' ? '한국' : 'WHO'})</small>
-                  <div>{rich.normalMin}<span style={{ fontSize: 14, opacity: 0.7, margin: '0 2px', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>~</span>{rich.normalMax}</div>
+                  <div>{rich.normalMin}<span style={{ fontSize: 15, opacity: 0.7, margin: '0 2px', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>~</span>{rich.normalMax}</div>
                   <p>kg</p>
                 </div>
                 <div className={styles.detailItem}>
@@ -551,10 +551,10 @@ export default function BmiClient() {
 
           {/* 허리둘레 판정 */}
           {abdom && (
-            <div className={styles.hero} style={{ borderColor: `${abdom.color}50`, background: `${abdom.color}0F` }}>
+            <div className={`${styles.hero} ui-receipt`}>
               <div className={styles.heroLabel}>허리둘레 판정</div>
               <div className={styles.heroNum} style={{ color: abdom.color, fontSize: 'clamp(40px, 10vw, 64px)' }}>
-                {Math.round(waistCm * 10) / 10}<span className={styles.heroNumUnit}>cm</span>
+                <RollingNumber value={String(Math.round(waistCm * 10) / 10)} /><span className={styles.heroNumUnit}>cm</span>
               </div>
               <div className={styles.heroCategory} style={{ color: abdom.color }}>{abdom.name}</div>
               <div className={styles.heroSub}>{abdom.desc}</div>
@@ -616,11 +616,11 @@ export default function BmiClient() {
                 </div>
                 <div className={styles.detailItem}>
                   <small>판정</small>
-                  <div style={{ color: whtr.color, fontSize: 14 }}>{whtr.name}</div>
+                  <div style={{ color: whtr.color, fontSize: 15 }}>{whtr.name}</div>
                   <p>{whtr.desc}</p>
                 </div>
               </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 💡 <strong style={{ color: 'var(--text)' }}>&ldquo;허리둘레가 키의 절반을 넘지 않도록&rdquo;</strong> — 0.5 미만 유지 권장.
               </p>
             </div>
@@ -692,17 +692,16 @@ export default function BmiClient() {
                 onChange={e => setSimWeight(parseFloat(e.target.value))} />
               <span className={styles.sliderVal}>{simWeight.toFixed(1)}kg</span>
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6 }}>
               현재 ±20kg 범위
             </p>
           </div>
 
           {simCat && rich && (
-            <div className={styles.hero}
-              style={{ borderColor: `${simCat.color}50`, background: `${simCat.color}0F` }}>
+            <div className={`${styles.hero} ui-receipt`}>
               <div className={styles.heroLabel}>예상 BMI</div>
               <div className={styles.heroNum} style={{ color: simCat.color }}>
-                {simBmi.toFixed(1)}
+                <RollingNumber value={simBmi.toFixed(1)} />
               </div>
               <div className={styles.heroCategory} style={{ color: simCat.color }}>
                 {simCat.name}

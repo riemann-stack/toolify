@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import dynamic from 'next/dynamic'
 import { useEffect, useMemo, useState } from 'react'
@@ -26,7 +27,7 @@ type DeepLinkTab = typeof DEEP_LINK_TABS[number]
 
 /* 기대수명·남은 시간 보기(구 life-time) — 지연 로드로 기본 탭 번들 유지 */
 const LifeTimePanel = dynamic(() => import('./LifeTimePanel'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 /* D-day 색 등급 — 전 탭 공통 기준: ≤30일 빨강 / ≤90일 노랑 / 그 외 */
@@ -261,13 +262,13 @@ function AgeTab({ birth, refDate, now, refPreset, setRefPreset, customRef, setCu
       ) : (
         <>
           {/* 만 나이 히어로 */}
-          <div className={s.ageHero} role="status">
+          <div className={`${s.ageHero} ui-receipt`} role="status">
             <div className={s.ageHeroLabel}>만 나이 (기준일: {refKor})</div>
             <div className={s.ageHeroNum}>
-              {age}<span className={s.ageHeroUnit}>세</span>
+              <RollingNumber value={String(age)} /><span className={s.ageHeroUnit}>세</span>
             </div>
             <div className={s.ageHeroSub}>
-              {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)' }}>D-{next.daysUntil}</strong>
+              {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)', whiteSpace: 'nowrap' }}>D-{next.daysUntil}</strong>
             </div>
           </div>
 
@@ -382,19 +383,19 @@ function DdayTab({ birth, now }: { birth: Date; now: Date }) {
     <>
       {/* 메인 D-day 히어로 — 생일 당일이면 D-Day 축하로 전환 */}
       {next.isBirthdayToday ? (
-        <div className={s.ddayHero} role="status">
+        <div className={`${s.ddayHero} ui-receipt`} role="status">
           <div className={s.ddayHeroLabel}>🎂 오늘은 생일</div>
           <div className={s.ddayHeroNum}>D-Day</div>
           <div className={s.ddayHeroSub}>
             <strong>만 {todayAge}세가 되셨어요 — 축하드립니다!</strong><br />
-            다음 생일까지 D-{next.daysUntil} · {fmtDateKo(next.date)}
+            다음 생일까지 <span style={{ whiteSpace: 'nowrap' }}>D-{next.daysUntil}</span> · {fmtDateKo(next.date)}
             {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
           </div>
         </div>
       ) : (
-        <div className={s.ddayHero} role="status">
+        <div className={`${s.ddayHero} ui-receipt`} role="status">
           <div className={s.ddayHeroLabel}>다음 생일까지</div>
-          <div className={s.ddayHeroNum}>D-{next.daysUntil}</div>
+          <div className={s.ddayHeroNum}><RollingNumber value={`D-${next.daysUntil}`} /></div>
           <div className={s.ddayHeroSub}>
             <strong>만 {next.age}세 생일</strong> — {fmtDateKo(next.date)}
             {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
@@ -570,7 +571,7 @@ function TimeStats({ birth, now }: { birth: Date; now: Date }) {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
           우주 1년 환산 시, 당신의 인생은 <strong style={{ color: 'var(--teal-600)' }}>마지막 {stats.cosmicSeconds.toFixed(3)}초</strong> 동안에 해당합니다. 인류 문명 전체(12,000년)도 우주 시간으로 약 27.5초입니다.
         </p>
       </div>
@@ -640,7 +641,7 @@ function MilestoneTab({ birth, now }: { birth: Date; now: Date }) {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
           ⚠️ 법적 기준은 변경될 수 있으니 실제 신청·계약 시 관련 법령을 확인하세요. 일부 제도(병역법·학교 입학 등)는 만 나이가 아닌 별도 기준을 사용합니다.
         </p>
       </div>
@@ -710,7 +711,7 @@ function CultureTab({ birth, now }: { birth: Date; now: Date }) {
             <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: 'var(--accent)' }}>
               {generation.name}
             </span>
-            <span style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
+            <span style={{ fontSize: 15, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
               {generation.range[0]}~{generation.range[1]}년생 · {generation.desc}
             </span>
           </div>

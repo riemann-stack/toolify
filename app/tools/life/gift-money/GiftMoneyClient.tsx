@@ -1,5 +1,6 @@
 'use client'
 
+import RollingNumber from '@/components/RollingNumber'
 import { useState } from 'react'
 import {
   RELATIONSHIPS, REL_MAP, COMPANIONS, ENVELOPE, calcGift, MEAL_COST, type Mode,
@@ -85,9 +86,9 @@ export default function GiftMoneyClient() {
       </div>
 
       {/* 결과 */}
-      <div className={s.hero} role="status" style={{ background: `linear-gradient(135deg, ${accent}1a 0%, ${accent}0d 100%)`, borderColor: `${accent}4d` }}>
+      <div className={`${s.hero} ui-receipt`} role="status">
         <p className={s.heroLead}>추천 {isWedding ? '축의금' : '부의금'}</p>
-        <p className={s.heroValue} style={{ color: accent }}>{res.recommend}만원</p>
+        <p className={s.heroValue} style={{ color: accent }}><RollingNumber value={String(res.recommend)} />만원</p>
         <p className={s.heroWon}>{won(res.recommend)}원</p>
         <p className={s.heroSub}>
           일반적으로 <strong>{res.low === res.high ? `${res.high}만원` : `${res.low}만 ~ ${res.high}만원`}</strong> 선

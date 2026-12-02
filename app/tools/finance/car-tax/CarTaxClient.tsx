@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './car-tax.module.css'
 import {
@@ -291,7 +292,7 @@ export default function CarTaxClient() {
       </div>
 
       {/* ── 메인 히어로 ── */}
-      <div className={s.heroCard} role="status">
+      <div className={`${s.heroCard} ui-receipt`} role="status">
         <div className={s.heroLabel}>
           {yearsToHold}년 보유 시 총 세금
           {exemption !== 'none' && result.exemptionSaved > 0 &&
@@ -299,7 +300,7 @@ export default function CarTaxClient() {
         </div>
         <div className={s.heroRow}>
           <span className={s.heroNum}>
-            {fmtMan(result.totalForPeriod)}
+            <RollingNumber value={fmtMan(result.totalForPeriod)} />
           </span>
         </div>
         <div className={s.heroSub}>

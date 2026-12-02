@@ -291,7 +291,7 @@ export default function LunarClient() {
       {'error' in result ? (
         <div className={s.errorBox} role="alert">{result.error}</div>
       ) : (
-        <div className={s.resultCard}>
+        <div className={`${s.resultCard} ui-receipt`}>
           {/* role=status는 날짜·간지 블록만 — 링크 목록까지 낭독되지 않게 */}
           <div role="status">
             <p className={s.resultLead}>변환 결과</p>

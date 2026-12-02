@@ -5,6 +5,7 @@
    ─ AgeClient가 next/dynamic으로 지연 로드 — 기본 탭(만 나이) 번들에 포함되지 않는다.
    ─ 생년월일은 부모(AgeClient) 공통 입력을 prop으로 받는다. 계산 로직(calc·action·remainingEx)은 원본 그대로.
    ─ 부모가 1초마다 리렌더(D-day 시계)하므로 memo로 감싸 주 단위 격자(최대 수천 rect) 재렌더를 막는다. */
+import RollingNumber from '@/components/RollingNumber'
 import { memo, useEffect, useMemo, useState } from 'react'
 import styles from './lifeTime.module.css'
 
@@ -388,9 +389,9 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'growth' && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLabel}>지금까지</p>
-            <p className={styles.heroNum}>{fmt(calc.passed.days)}<span className={styles.heroUnit}>일을 살아오셨어요</span></p>
+            <p className={styles.heroNum}><RollingNumber value={fmt(calc.passed.days)} /><span className={styles.heroUnit}>일을 살아오셨어요</span></p>
             <p className={styles.heroSub}>약 {fmt(calc.passed.hours)}시간 · {fmt(calc.passed.minutes)}분의 시간이 함께했습니다</p>
           </div>
 
@@ -408,7 +409,7 @@ function LifeTimePanel({ birth }: { birth: Date }) {
             {calc.beyond ? (
               <>
                 <p className={styles.heroLabel}>평균 너머의 시간</p>
-                <p className={styles.heroSub} style={{ fontSize: 14, lineHeight: 1.8 }}>
+                <p className={styles.heroSub} style={{ fontSize: 15, lineHeight: 1.8 }}>
                   설정한 기대수명({expectancy % 1 ? expectancy.toFixed(1) : expectancy}세)은 <strong style={{ color: 'var(--text)' }}>평균일 뿐</strong>이며, 이미 그 평균을 넘어 하루하루를 더하고 계십니다.
                   「100세 시대」 프리셋이나 직접 입력으로 목표 나이를 조정해 보세요.
                 </p>
@@ -426,16 +427,16 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'balance' && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroDual}>
               <div>
                 <p className={styles.heroDualLabel}>살아온 시간</p>
-                <p className={`${styles.heroDualNum} ${styles.lived}`}>{fmt(calc.passed.days)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
+                <p className={`${styles.heroDualNum} ${styles.lived}`}><RollingNumber value={fmt(calc.passed.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
               </div>
               <span className={styles.heroDualSep}>｜</span>
               <div>
                 <p className={styles.heroDualLabel}>가능 시간</p>
-                <p className={`${styles.heroDualNum} ${styles.ahead}`}>{fmt(calc.remaining.days)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
+                <p className={`${styles.heroDualNum} ${styles.ahead}`}><RollingNumber value={fmt(calc.remaining.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
               </div>
             </div>
           </div>
@@ -499,15 +500,15 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'memento' && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLabel}>{calc.usesEx ? `현재 나이 기대여명 반영 · 종점 약 ${calc.endAge.toFixed(1)}세` : `기대수명 ${expectancy % 1 ? expectancy.toFixed(1) : expectancy}세 기준`}</p>
             {calc.beyond ? (
-              <p className={styles.heroSub} style={{ fontSize: 14, lineHeight: 1.8 }}>
+              <p className={styles.heroSub} style={{ fontSize: 15, lineHeight: 1.8 }}>
                 통계적 평균을 이미 넘어서셨습니다. 기대수명은 <strong style={{ color: 'var(--text)' }}>집단의 평균</strong>일 뿐 개인의 시간을 정하지 않습니다 — 지금의 하루하루가 평균 너머의 시간입니다. 직접 입력으로 목표 나이를 설정해 계속 살펴보세요.
               </p>
             ) : (
               <>
-                <p className={`${styles.heroNum} ${styles.heroNumSmall}`}>약 {fmt(calc.remaining.days)}<span className={styles.heroUnit}>일이 남아 있습니다</span></p>
+                <p className={`${styles.heroNum} ${styles.heroNumSmall}`}>약 <RollingNumber value={fmt(calc.remaining.days)} /><span className={styles.heroUnit}>일이 남아 있습니다</span></p>
                 <p className={styles.heroSub}>약 {fmt(calc.remaining.weeks)}주 · 약 {Math.round(calc.yearsRemaining)}년의 시간</p>
               </>
             )}

@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './dday.module.css'
 import {
@@ -273,9 +274,9 @@ function DdayCard({ item, now, onPin, onEdit, onDelete, onComplete }: {
     <div className={cardClass} style={{ borderLeftColor: cat.color }}>
       <div className={s.ddayHeader}>
         <span className={s.ddayCategory}>
-          <span style={{ fontSize: 14 }}>{item.emoji || cat.emoji}</span>
+          <span style={{ fontSize: 15 }}>{item.emoji || cat.emoji}</span>
           {cat.name}
-          {item.recurrence !== 'none' && <span style={{ fontSize: 11, marginLeft: 4 }}>🔁</span>}
+          {item.recurrence !== 'none' && <span style={{ fontSize: 13, marginLeft: 4 }}>🔁</span>}
         </span>
         <div className={s.ddayActions}>
           <button type="button" className={s.ddayPinBtn} onClick={onPin} title="핀" aria-label={item.isPinned ? '핀 해제' : '핀 고정'} aria-pressed={item.isPinned}>📌</button>
@@ -532,9 +533,9 @@ function QuickTab({ now }: { now: Date }) {
         </div>
       </div>
 
-      <div className={s.heroBig} role="status">
+      <div className={`${s.heroBig} ui-receipt`} role="status">
         <div className={s.heroLabel}>{title || '카운트다운'}</div>
-        <div className={heroClass}>{dday.label}</div>
+        <div className={heroClass}><RollingNumber value={dday.label} /></div>
         <div className={s.heroSub}>{fmtDateKo(targetDate)} · {status}</div>
 
         {!dday.isPast && (
@@ -680,9 +681,9 @@ function PaceTab({ now }: { now: Date }) {
 
       {pace && pace.remainingDays > 0 && (
         <>
-          <div className={s.paceHero} role="status">
+          <div className={`${s.paceHero} ui-receipt`} role="status">
             <div className={s.heroLabel}>일일 목표</div>
-            <div className={s.paceHeroNum}>{pace.dailyTarget.toLocaleString()} {unit}</div>
+            <div className={s.paceHeroNum}><RollingNumber value={pace.dailyTarget.toLocaleString()} /> {unit}</div>
             <div className={s.paceHeroSub}>
               남은 {pace.remainingDays}일 동안 매일 / 주간 {pace.weeklyTarget} {unit}
             </div>
@@ -827,9 +828,9 @@ function DiffTab() {
         </div>
       </div>
 
-      <div className={s.diffHero} role="status">
+      <div className={`${s.diffHero} ui-receipt`} role="status">
         <div className={s.heroLabel}>두 날짜 차이</div>
-        <div className={s.diffHeroNum}>{totalDays.toLocaleString()}일</div>
+        <div className={s.diffHeroNum}><RollingNumber value={totalDays.toLocaleString()} />일</div>
         <div className={s.heroSub}>
           {fmtDateKo(aD, false)} → {fmtDateKo(bD, false)}{swapped && ' (반대 입력 자동 보정)'}
           {' · '}양 끝 포함 {(totalDays + 1).toLocaleString()}일
@@ -898,7 +899,7 @@ function BizTab({ now }: { now: Date }) {
           </div>
         </div>
         {nClamped && (
-          <p style={{ fontSize: 12, color: 'var(--warning)', marginTop: 6 }}>N은 ±{ADD_DAYS_MAX.toLocaleString()}일(약 100년)까지 계산합니다.</p>
+          <p style={{ fontSize: 14, color: 'var(--warning)', marginTop: 6 }}>N은 ±{ADD_DAYS_MAX.toLocaleString()}일(약 100년)까지 계산합니다.</p>
         )}
 
         <div style={{ marginTop: 12 }}>
@@ -913,7 +914,7 @@ function BizTab({ now }: { now: Date }) {
                 onClick={() => setMode(k)}>{l}</button>
             ))}
           </div>
-          <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
             <strong style={{ color: 'var(--text)' }}>달력일</strong>: 모든 날짜 / <strong style={{ color: 'var(--text)' }}>평일</strong>: 월~금 / <strong style={{ color: 'var(--text)' }}>영업일</strong>: 평일 + 한국 공휴일 제외
           </p>
           {mode === 'business' && result && (
@@ -924,7 +925,7 @@ function BizTab({ now }: { now: Date }) {
 
       {result && (
         <>
-          <div className={s.heroBig} role="status">
+          <div className={`${s.heroBig} ui-receipt`} role="status">
             <div className={s.heroLabel}>
               {nNum > 0 ? `${nNum} ` : `${Math.abs(nNum)}일 전 `}
               {mode === 'calendar' ? '달력일' : mode === 'weekday' ? '평일' : '영업일'}
@@ -965,13 +966,13 @@ function BizTab({ now }: { now: Date }) {
         <div className={s.fieldRow}>
           <div>
             <span className={s.inlineLabel}>14일 후</span>
-            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)' }}>
+            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--text)' }}>
               {fmtDate(addDays(todayStr, 14, mode))}
             </div>
           </div>
           <div>
             <span className={s.inlineLabel}>30일 후</span>
-            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)' }}>
+            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--text)' }}>
               {fmtDate(addDays(todayStr, 30, mode))}
             </div>
           </div>

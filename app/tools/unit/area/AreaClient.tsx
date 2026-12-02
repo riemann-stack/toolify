@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo } from 'react'
 import styles from './area.module.css'
 
@@ -151,12 +152,12 @@ export default function AreaClient() {
 
           {result && (
             <>
-              <div className={styles.hero} role="status">
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>면적 변환 결과</div>
                 <div className={styles.heroNum}>
-                  {fmt(result.sqm)}<span className={styles.heroUnit}>㎡</span>
+                  <RollingNumber value={fmt(result.sqm)} /><span className={styles.heroUnit}>㎡</span>
                   <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>=</span>
-                  {fmt(result.pyeong)}<span className={styles.heroUnit}>평</span>
+                  <RollingNumber value={fmt(result.pyeong)} /><span className={styles.heroUnit}>평</span>
                 </div>
                 {supplyMatch && (
                   <div className={styles.heroSub}>
@@ -276,8 +277,8 @@ export default function AreaClient() {
               { name: '청약·세제의 국민주택규모(85㎡) 판단', use: '전용면적', color: 'var(--success)' },
             ].map((c, i) => (
               <div key={i} className={styles.guideCard} style={{ borderColor: `color-mix(in srgb, ${c.color} 25%, transparent)` }}>
-                <p style={{ fontSize: 13, fontWeight: 700, color: c.color, marginBottom: 4 }}>{c.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>→ {c.use} 기준</p>
+                <p style={{ fontSize: 15, fontWeight: 700, color: c.color, marginBottom: 4 }}>{c.name}</p>
+                <p style={{ fontSize: 14, color: 'var(--muted)' }}>→ {c.use} 기준</p>
               </div>
             ))}
           </div>

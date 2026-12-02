@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -18,7 +18,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -40,7 +40,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -68,15 +68,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
 .numInput, .textInput {
@@ -84,7 +84,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -107,7 +107,7 @@
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -117,7 +117,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -154,7 +154,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -176,7 +176,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -184,8 +184,8 @@
   margin-bottom: 8px;
 }
 .heroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(44px, 11vw, 72px);
   letter-spacing: -3px;
   line-height: 1;
@@ -198,9 +198,9 @@
   font-size: 17px;
   margin-top: 8px;
 }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
 .heroDisclaimer {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 10px;
   opacity: 0.7;
@@ -216,7 +216,7 @@
 /* 라벨이 잘리지 않도록 바깥 래퍼 (overflow 미적용) */
 .gaugeWrap {
   position: relative;
-  padding-top: 30px;
+  padding-top: 32px; /* 15px 배지 + 화살표가 바에 닿지 않게 (13px 때 30px) */
 }
 .gaugeBar {
   position: relative;
@@ -250,7 +250,7 @@
   transform: translateX(-50%);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -273,7 +273,7 @@
 .gaugeAxis {
   position: relative;
   height: 13px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -284,6 +284,8 @@
   top: 0;
   white-space: nowrap;
 }
+/* 좁은 게이지: 한국 기준 눈금 23·25가 2 BMI 간격이라 13px에선 겹친다 → 자간만 좁혀 11px 때와 같은 간격 */
+@media (max-width: 420px) { .gaugeAxis { letter-spacing: -0.08em; } }
 /* 게이지 범례 — 색상 + 이름 + 범위 한 줄 */
 .gaugeLegend {
   display: grid;
@@ -299,7 +301,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
 }
 .gaugeLegendItemActive {
@@ -323,7 +325,7 @@
 .gaugeLegendRange {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -346,7 +348,7 @@
   border-left: 5px solid;
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .rangeRowActive {
@@ -360,14 +362,14 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .rangeMark {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 15px;
   min-width: 24px;
   text-align: right;
 }
@@ -378,7 +380,7 @@
   border: 1px solid rgba(161,98,7,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -408,7 +410,7 @@
 }
 .detailItem small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -422,7 +424,7 @@
   color: var(--text);
   font-size: 17px;
 }
-.detailItem p { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.detailItem p { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
 /* ── 액션 ── */
 .copyBtn {
@@ -430,7 +432,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -520,14 +522,14 @@
   border-left: 4px solid var(--accent);
   border-radius: 10px;
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .simStepWeeks {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .simStepWeight {
@@ -541,14 +543,14 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 9px;
 }
 .simStepCat {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -568,7 +570,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .targetRowActive {
@@ -581,7 +583,7 @@
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
-  font-size: 14px;
+  font-size: 15px;
 }
 .targetWeight {
   font-family: var(--font-sans);
@@ -609,7 +611,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   line-height: 1.6;
   text-align: center;
@@ -617,7 +619,7 @@
   opacity: 0.5;
   transition: opacity 0.15s;
 }
-.matrixCell strong { display: block; font-size: 13px; margin-bottom: 4px; color: var(--text); }
+.matrixCell strong { display: block; font-size: 15px; margin-bottom: 4px; color: var(--text); }
 .matrixCellActive {
   opacity: 1;
   border-width: 2px;
@@ -638,13 +640,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .bfRow.headerRow {
   background: transparent;
   border: none;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -677,7 +679,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -686,11 +688,13 @@
   .toggleBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .toggleActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+/* ≤400: '🇰🇷 대한비만학회 (권장)'이 15px에선 375~390px에서 두 줄로 꺾인다 → 14px·좌우 여백 4px(13px 때와 같은 줄바꿈) */
+@media (max-width: 400px) { .toggleBtn { font-size: 14px; padding: 9px 4px; } }
 
 /* ── 빈 상태 ── */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -710,11 +714,11 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .historyName { color: var(--text); font-weight: 600; }
-.historyName small { color: var(--muted); margin-left: 6px; font-size: 11px; font-weight: 400; }
+.historyName small { color: var(--muted); margin-left: 6px; font-size: 13px; font-weight: 400; }
 .historyVal {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -726,7 +730,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

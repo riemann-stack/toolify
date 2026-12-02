@@ -32,6 +32,13 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-02',
     kind: 'imp',
+    title: '많이 쓰는 계산기 30곳의 결과 카드를 한 모양으로',
+    text: '대출·만 나이·평수·BMI·연말정산·퇴직금·실업급여·4대보험·자동차세·D-day·더치페이 등 19곳의 결과 카드도 영수증 모양으로 바꾸고, 결과 숫자가 자릿수마다 굴러서 바뀌게 했습니다. 이제 많이 쓰는 계산기 30곳의 결과가 같은 모양입니다. 계산기 안의 11~12px 작은 글자는 13~15px로 키웠고, 좁은 화면에서 긴 금액이 숫자 중간에서 줄이 바뀌던 것도 고쳤습니다.',
+    tools: ['/tools/finance/loan', '/tools/date/age', '/tools/unit/area', '/tools/health/bmi', '/tools/life/gift-money', '/tools/date/holiday-bridge', '/tools/date/dday', '/tools/finance/year-end-tax', '/tools/life/dutch', '/tools/life/kinship', '/tools/finance/severance', '/tools/finance/unemployment-benefit', '/tools/finance/4-insurance', '/tools/finance/car-tax', '/tools/art/vocal-range', '/tools/date/lunar', '/tools/interior/lighting', '/tools/date/history-era', '/tools/dev/network-test'],
+  },
+  {
+    date: '2026-12-02',
+    kind: 'imp',
     title: '광고 자리를 직접 정했습니다',
     text: '광고가 계산 흐름을 끊지 않도록 자리를 정했습니다. 도구 페이지는 결과 아래·설명 글 중간·글 끝, 계산 해설 글은 본문 중간 두 곳과 글 끝에만 광고가 나오고, 휴대폰에서는 한 페이지에 세 개까지입니다. Google이 자리를 골라 넣던 자동 광고는 껐습니다. 모든 광고에는 \'광고\' 표시와 구분선을 붙이고, 광고가 채워지지 않은 자리는 접습니다. 자세한 원칙은 광고 게재 원칙 페이지에 있습니다.',
   },
