@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useSyncExternalStore } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './thawing.module.css'
 import {
   FOOD_TIPS,
@@ -337,7 +338,7 @@ function ThawTab() {
               </button>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
             본인 전자레인지 출력 확인: 본체 라벨 또는 매뉴얼의 「정격 출력 / Output Power」.
             한국 가정용은 보통 700~900W.
           </p>
@@ -395,7 +396,7 @@ function ThawTab() {
 
       {/* 히어로 */}
       {fridgeHours > 0 && (
-        <div className={`${s.hero} ${selected.heroCls}`}>
+        <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
           <div className={s.heroTop}>
             <div>
               <div className={s.heroLabel}>선택한 방법</div>
@@ -405,7 +406,7 @@ function ThawTab() {
           </div>
           {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
           <div role="status">
-            <span className={s.heroNum}>{selected.time.value}</span>
+            <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
             <span className={s.heroUnit}>{selected.time.sub}</span>
           </div>
           <div className={s.heroSub}>{selected.warning}</div>
@@ -473,18 +474,18 @@ function ThawTab() {
                 <label className={s.fieldLabel} htmlFor="thawing-cook-h">조리 예정 시각</label>
                 <div className={s.btnGroup}>
                   <select id="thawing-cook-h" aria-label="조리 예정 시" value={cookH} onChange={e => setCookH(+e.target.value)}
-                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
+                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
                     {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i < 10 ? '0' + i : i}시</option>)}
                   </select>
                   <select aria-label="조리 예정 분" value={cookM} onChange={e => setCookM(+e.target.value)}
-                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
+                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
                     {[0, 10, 20, 30, 40, 50].map(m => <option key={m} value={m}>{m < 10 ? '0' + m : m}분</option>)}
                   </select>
                 </div>
               </div>
               <div>
                 <span className={s.fieldLabel}>선택한 해동 방법</span>
-                <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>
+                <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>
                   {selected.icon} {selected.name}
                 </div>
               </div>
@@ -661,7 +662,7 @@ function FreezeTab() {
 
       {/* 히어로 */}
       {freezeHours > 0 && (
-        <div className={`${s.hero} ${s.heroFreeze}`}>
+        <div className={`${s.hero} ${s.heroFreeze} ui-receipt`}>
           <div className={s.heroTop}>
             <div>
               <div className={s.heroLabel}>완전 냉동까지</div>
@@ -669,7 +670,7 @@ function FreezeTab() {
             </div>
           </div>
           <div>
-            <span className={s.heroNum} style={{ color: '#0284C7' }}>{ft.value}</span>
+            <span className={s.heroNum} style={{ color: '#0284C7' }}><RollingNumber value={ft.value} /></span>
             <span className={s.heroUnit}>{ft.sub}</span>
           </div>
           <div className={s.heroSub}>
@@ -771,7 +772,7 @@ function GuideTab() {
             <ul className={s.foodGuideTipList}>
               {food.tips.map((tip, i) => <li key={i}>{tip}</li>)}
             </ul>
-            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
+            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
               ⏰ 해동 후 조리 권장: <strong style={{ color: 'var(--text)' }}>{food.cookingHours}시간 내</strong>
             </div>
           </div>

@@ -32,6 +32,12 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-02',
     kind: 'imp',
+    title: '모든 계산기의 결과 카드를 한 모양으로',
+    text: '나머지 계산기 160여 곳도 결과 카드를 영수증 모양으로 바꾸고, 결과 숫자가 자릿수마다 굴러서 바뀌게 했습니다. 단위 변환표·편집기·타이머·게임처럼 결과가 한 숫자로 모이지 않는 도구는 그대로입니다. 계산기 안의 11~12px 작은 글자도 모두 13~15px로 키웠습니다. 상속·증여 비교 카드에서 \'증여이 유리\'로 나오던 표기를 \'증여가 유리\'로 고쳤습니다.',
+  },
+  {
+    date: '2026-12-02',
+    kind: 'imp',
     title: '많이 쓰는 계산기 30곳의 결과 카드를 한 모양으로',
     text: '대출·만 나이·평수·BMI·연말정산·퇴직금·실업급여·4대보험·자동차세·D-day·더치페이 등 19곳의 결과 카드도 영수증 모양으로 바꾸고, 결과 숫자가 자릿수마다 굴러서 바뀌게 했습니다. 이제 많이 쓰는 계산기 30곳의 결과가 같은 모양입니다. 계산기 안의 11~12px 작은 글자는 13~15px로 키웠고, 좁은 화면에서 긴 금액이 숫자 중간에서 줄이 바뀌던 것도 고쳤습니다.',
     tools: ['/tools/finance/loan', '/tools/date/age', '/tools/unit/area', '/tools/health/bmi', '/tools/life/gift-money', '/tools/date/holiday-bridge', '/tools/date/dday', '/tools/finance/year-end-tax', '/tools/life/dutch', '/tools/life/kinship', '/tools/finance/severance', '/tools/finance/unemployment-benefit', '/tools/finance/4-insurance', '/tools/finance/car-tax', '/tools/art/vocal-range', '/tools/date/lunar', '/tools/interior/lighting', '/tools/date/history-era', '/tools/dev/network-test'],

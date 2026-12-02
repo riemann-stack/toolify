@@ -7,10 +7,10 @@
   border-radius: var(--radius-card); padding: 18px 20px; box-sizing: border-box;
 }
 .cardLabel {
-  display: block; font-size: 11px; color: var(--muted);
+  display: block; font-size: 13px; color: var(--muted);
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
 }
-.cardDesc { font-size: 13px; color: var(--muted); line-height: 1.7; margin: -4px 0 14px; }
+.cardDesc { font-size: 15px; color: var(--muted); line-height: 1.7; margin: -4px 0 14px; }
 
 /* ── 풀 길이 토글 ── */
 .poolToggle {
@@ -18,11 +18,11 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: 12px 16px;
 }
-.poolLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.poolLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .poolBtns { display: flex; gap: 8px; flex-wrap: wrap; }
 .poolBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 16px; font-size: 13px; color: var(--muted); cursor: pointer;
+  padding: 10px 16px; font-size: 15px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .poolBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -37,7 +37,7 @@
   display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
 }
 .field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 120px; }
-.fieldHint { font-size: 11px; color: var(--muted); }
+.fieldHint { font-size: 13px; color: var(--muted); }
 .eqSign {
   font-family: var(--font-sans); font-size: 22px; font-weight: 800;
   color: var(--accent-ink); padding-bottom: 14px;
@@ -53,9 +53,9 @@
   color: var(--text); padding: 12px 0; letter-spacing: -0.5px;
 }
 .amountInput::placeholder { color: var(--muted); font-weight: 400; }
-.inputUnit { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.inputUnit { font-size: 15px; color: var(--muted); flex-shrink: 0; }
 .divHint {
-  font-size: 12px; color: var(--warning); line-height: 1.6;
+  font-size: 14px; color: var(--warning); line-height: 1.6;
   margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--border);
 }
 
@@ -68,7 +68,7 @@
 /* ── 칩 ── */
 .chip {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
-  padding: 8px 14px; font-size: 13px; color: var(--muted); cursor: pointer;
+  padding: 8px 14px; font-size: 15px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); font-weight: 600; transition: all 0.15s;
 }@media (hover: hover) {
   .chip:hover { border-color: var(--accent); color: var(--accent-ink); }
@@ -88,13 +88,13 @@
 .paceInput:focus { border-color: var(--accent); }
 .paceInput::placeholder { color: var(--muted); font-weight: 400; }
 .paceSep { font-size: 28px; font-weight: 700; color: var(--muted); }
-.paceUnit { font-size: 14px; color: var(--muted); margin-left: 4px; }
+.paceUnit { font-size: 15px; color: var(--muted); margin-left: 4px; }
 
 .quickRow {
   display: flex; flex-direction: column; gap: 8px;
   margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
 }
-.quickLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.quickLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* ── 히어로 ── */
@@ -109,18 +109,18 @@
 }
 .heroSwitchBtn {
   border: none; background: transparent; border-radius: var(--radius-pill);
-  padding: 7px 16px; font-size: 12px; color: var(--muted); cursor: pointer;
+  padding: 7px 16px; font-size: 14px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); font-weight: 600; transition: all 0.15s;
 }
 .heroSwitchActive { background: var(--accent-strong); color: #fff; }
 .hero { line-height: 1.05; }
 .heroNum {
-  font-family: var(--font-sans);
-  font-size: clamp(44px, 11vw, 72px); font-weight: 800;
+  font-family: var(--font-num);
+  font-size: clamp(44px, 11vw, 72px); font-weight: 500;
   color: var(--accent-ink); letter-spacing: -2px;
 }
 .heroUnit { font-size: 0.36em; font-weight: 700; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
 
 /* ── 총기록 → 페이스 역산 ── */
 .timeRow { display: flex; gap: 10px; }
@@ -133,20 +133,20 @@
 }
 .timeInput:focus { border-color: var(--accent); }
 .timeInput::placeholder { color: var(--muted); font-weight: 400; }
-.timeLabel { font-size: 12px; color: var(--muted); }
+.timeLabel { font-size: 14px; color: var(--muted); }
 .revealRow {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
 }
-.revealLabel { font-size: 12px; color: var(--muted); }
+.revealLabel { font-size: 14px; color: var(--muted); }
 .revealVal {
   font-family: var(--font-sans); font-size: 24px; font-weight: 800;
   color: var(--accent-ink); letter-spacing: -1px;
 }
-.revealUnit { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.revealUnit { font-size: 15px; color: var(--muted); font-weight: 600; margin-left: 4px; }
 .applyBtn {
   margin-left: auto; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: var(--radius-s); padding: 8px 14px; font-size: 12px; color: var(--accent-ink);
+  border-radius: var(--radius-s); padding: 8px 14px; font-size: 14px; color: var(--accent-ink);
   cursor: pointer; font-family: var(--font-sans); font-weight: 600; transition: all 0.15s;
 }@media (hover: hover) {
   .applyBtn:hover { border-color: var(--accent); }
@@ -158,16 +158,16 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-m); padding: 14px 16px; text-align: center;
 }
-.infoLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.infoLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .infoVal { font-family: var(--font-sans); font-size: 22px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
-.infoUnit { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.infoUnit { font-size: 15px; color: var(--muted); font-weight: 600; margin-left: 4px; }
 
 /* ── 거리별 예상기록 표 ── */
 .tableScroll { border-radius: 10px; }
-.predTable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.predTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .predTable th {
   padding: 9px 12px; text-align: left; color: var(--muted);
-  font-weight: 500; font-size: 11px; border-bottom: 1px solid var(--border);
+  font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--border);
   letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
 }
 .predTable td { padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -177,8 +177,8 @@
   text-align: right; font-family: var(--font-sans);
   font-weight: 800; color: var(--accent-ink); font-size: 15px;
 }
-.tdSub { text-align: right; font-family: var(--font-sans); color: var(--muted); font-size: 13px; }
-.tableNote { font-size: 11px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
+.tdSub { text-align: right; font-family: var(--font-sans); color: var(--muted); font-size: 15px; }
+.tableNote { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
 
 /* ── SWOLF ── */
 .swolfResult {
@@ -186,7 +186,7 @@
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
 }
 .swolfScore { font-family: var(--font-sans); font-size: 36px; font-weight: 800; color: var(--accent-ink); letter-spacing: -1px; }
-.swolfDesc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.swolfDesc { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* ── send-off ── */
 .paceRowSm {
@@ -205,14 +205,14 @@
   display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
 }
-.soLabel { font-size: 12px; color: var(--muted); }
+.soLabel { font-size: 14px; color: var(--muted); }
 .soVal { font-family: var(--font-sans); font-size: 32px; font-weight: 800; color: var(--accent-ink); letter-spacing: -1px; }
-.soSub { font-size: 12px; color: var(--muted); }
+.soSub { font-size: 14px; color: var(--muted); }
 
 /* ── 복사 ── */
 .copyBtn {
   width: 100%; background: var(--accent-strong); color: #fff; border: none;
-  padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700;
+  padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
   font-family: var(--font-sans); cursor: pointer; transition: opacity 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .copyBtn:hover { opacity: 0.88; }

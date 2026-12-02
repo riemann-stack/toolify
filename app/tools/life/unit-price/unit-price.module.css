@@ -10,11 +10,11 @@
   box-sizing: border-box;
 }
 .cardLabel {
-  display: block; font-size: 11px; color: var(--muted);
+  display: block; font-size: 13px; color: var(--muted);
   letter-spacing: 0.06em; text-transform: uppercase;
 }
 .cardTitle {
-  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700;
   color: var(--text); margin-bottom: 12px;
   display: flex; align-items: center; gap: 6px;
 }
@@ -36,7 +36,7 @@
   background: rgba(240, 247, 255, 0.92);
 }
 .heroLeft { flex: 1; min-width: 0; }
-.heroLead { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 4px; }
+.heroLead { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 4px; }
 .heroName {
   font-family: var(--font-sans); font-size: 18px; font-weight: 800;
   color: var(--text); letter-spacing: -0.3px; line-height: 1.2; margin: 0;
@@ -44,15 +44,15 @@
 }
 .heroRight { text-align: right; flex-shrink: 0; }
 .heroPrice {
-  font-family: var(--font-sans); font-size: 28px; font-weight: 800;
+  font-family: var(--font-num); font-size: 28px; font-weight: 500;
   color: var(--accent); line-height: 1; letter-spacing: -1px;
 }
-.heroPriceUnit { font-size: 14px; font-weight: 700; margin-left: 2px; color: var(--muted); }
-.heroDiff { font-size: 11px; color: var(--emerald-600); margin-top: 4px; font-weight: 600; }
+.heroPriceUnit { font-size: 15px; font-weight: 700; margin-left: 2px; color: var(--muted); }
+.heroDiff { font-size: 13px; color: var(--emerald-600); margin-top: 4px; font-weight: 600; }
 
 /* ── 빈 상태 ── */
 .empty {
-  padding: 16px; text-align: center; font-size: 13px; color: var(--muted);
+  padding: 16px; text-align: center; font-size: 15px; color: var(--muted);
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-m);
 }
 
@@ -90,7 +90,7 @@
 }
 .nameBadge {
   flex-shrink: 0;
-  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 800;
   width: 24px; height: 24px; border-radius: var(--radius-pill);
   display: inline-flex; align-items: center; justify-content: center;
   color: #ffffff;
@@ -100,7 +100,7 @@
 .nameBadge.cardC { background: var(--orange-600); }
 .nameInput {
   flex: 1; min-width: 0; padding: 8px 10px !important;
-  min-height: 36px !important; font-size: 14px !important;
+  min-height: 36px !important; font-size: 15px !important;
 }
 
 .removeBtn {
@@ -115,7 +115,7 @@
 .addBtn {
   background: var(--bg3); border: 1px dashed var(--border);
   border-radius: var(--radius-card); padding: 14px;
-  color: var(--muted); font-size: 14px; font-family: var(--font-sans);
+  color: var(--muted); font-size: 15px; font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .addBtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -125,11 +125,11 @@
 .fieldRow { display: flex; flex-direction: column; gap: 8px; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .fieldLabel {
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   display: flex; justify-content: space-between; align-items: baseline;
 }
-.fieldHint { font-size: 11px; color: var(--muted); opacity: 0.85; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.fieldHint { font-size: 13px; color: var(--muted); opacity: 0.85; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .row2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; }
 .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 @media (max-width: 520px) {
@@ -156,7 +156,7 @@
 .selectWrap { position: relative; }
 .selectArrow {
   position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  font-size: 11px; color: var(--muted); pointer-events: none;
+  font-size: 13px; color: var(--muted); pointer-events: none;
 }
 
 /* ── 빠른 입력 칩 ── */
@@ -165,7 +165,7 @@
 }
 .chip {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); font-weight: 700;
   min-height: 32px; transition: all 0.15s;
 }@media (hover: hover) {
@@ -186,7 +186,7 @@
   .countBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .countInput { text-align: center !important; flex: 1; min-width: 0; }
-.countHint { font-size: 11px; color: var(--muted); line-height: 1.6; margin: 4px 0 0; }
+.countHint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 4px 0 0; }
 .countHint strong { color: var(--accent); font-weight: 700; }
 
 /* ── 고급 옵션 아코디언 ── */
@@ -195,7 +195,7 @@
   padding: 0;
 }
 .advancedSummary {
-  padding: 12px 16px; font-size: 13px; font-weight: 600;
+  padding: 12px 16px; font-size: 15px; font-weight: 600;
   color: var(--muted); cursor: pointer; user-select: none;
   list-style: none; -webkit-user-select: none;
 }
@@ -211,7 +211,7 @@
 }
 .consumptionPill {
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 10px 4px; font-size: 13px; font-weight: 700; color: var(--text);
+  padding: 10px 4px; font-size: 15px; font-weight: 700; color: var(--text);
   cursor: pointer; font-family: var(--font-sans);
   text-align: center; min-height: 44px; transition: all 0.15s;
 }
@@ -233,12 +233,12 @@
   min-width: 0;
   background: transparent; border: none; outline: none;
   font-family: var(--font-sans);
-  font-size: 13px; font-weight: 700;
+  font-size: 15px; font-weight: 700;
   color: var(--text);
   text-align: center;
 }
-.consumptionCustomInput::placeholder { color: var(--muted); font-weight: 400; font-size: 12px; font-family: var(--font-sans); }
-.consumptionCustomUnit { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+.consumptionCustomInput::placeholder { color: var(--muted); font-weight: 400; font-size: 14px; font-family: var(--font-sans); }
+.consumptionCustomUnit { font-size: 13px; color: var(--muted); flex-shrink: 0; }
 .consumptionCustomWrap.consumptionPillActive {
   background: rgba(234,88,12,0.18);
   border-color: var(--orange-600);
@@ -247,20 +247,20 @@
 .consumptionCustomWrap.consumptionPillActive .consumptionCustomUnit { color: var(--orange-600); }
 @media (max-width: 480px) {
   .consumptionPills { gap: 4px; }
-  .consumptionPill { font-size: 12px; padding: 9px 2px; }
+  .consumptionPill { font-size: 14px; padding: 9px 2px; }
   .consumptionCustomWrap { padding: 4px 4px 4px 6px; }
 }
 
 /* ── 비교 기준 단위 ── */
 .basePillsHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
 .autoBaseToggle {
-  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer;
 }
 .autoBaseToggle input { accent-color: var(--accent); cursor: pointer; }
 .basePills { display: flex; flex-wrap: wrap; gap: 6px; }
 .basePill {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
-  padding: 8px 14px; font-size: 13px; color: var(--text);
+  padding: 8px 14px; font-size: 15px; color: var(--text);
   cursor: pointer; font-family: var(--font-sans);
   min-height: 36px; transition: all 0.15s;
 }@media (hover: hover) {
@@ -278,45 +278,45 @@
   flex-wrap: wrap;
 }
 .sameMoneyCheck { width: 18px; height: 18px; accent-color: var(--cyan-600); cursor: pointer; }
-.sameMoneyLabel { font-size: 13px; color: var(--text); cursor: pointer; flex: 1; }
+.sameMoneyLabel { font-size: 15px; color: var(--text); cursor: pointer; flex: 1; }
 .sameMoneyInput {
   width: 110px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 8px 10px; font-family: var(--font-sans); font-size: 14px;
+  padding: 8px 10px; font-family: var(--font-sans); font-size: 15px;
   color: var(--text); text-align: right; box-sizing: border-box; outline: none;
   min-height: 36px;
 }
 
 /* ── 비교 표 ── */
 .tableWrap { overflow-x: auto; }
-.compareTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compareTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .compareTable thead th {
   padding: 10px 8px; text-align: left; color: var(--muted);
-  font-weight: 500; font-size: 11px;
+  font-weight: 500; font-size: 13px;
   border-bottom: 1px solid var(--border);
   letter-spacing: 0.04em; text-transform: uppercase;
 }
 .compareTable thead th.numCol { text-align: right; }
 .compareTable tbody td {
   padding: 12px 8px; border-bottom: 1px solid var(--border);
-  color: var(--text); font-size: 13px;
+  color: var(--text); font-size: 15px;
 }
 .compareTable tbody td.num {
   text-align: right; font-family: var(--font-sans); font-weight: 600;
 }
 .winnerRow { background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.trophy { font-size: 14px; margin-left: 4px; }
+.trophy { font-size: 15px; margin-left: 4px; }
 .unitPriceCell {
   font-family: var(--font-sans); font-size: 16px; font-weight: 800;
 }
 .winnerRow .unitPriceCell { color: var(--accent); }
 .stickerHint {
-  display: block; font-size: 11px; font-weight: 500; color: var(--muted);
+  display: block; font-size: 13px; font-weight: 500; color: var(--muted);
   margin-top: 2px; font-family: var(--font-sans);
 }
 
 .productLabel { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .productTag {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
   color: #ffffff; padding: 2px 8px; border-radius: var(--radius-pill);
 }
 .tagA { background: var(--cyan-600); }
@@ -326,7 +326,7 @@
 /* ── 배지 ── */
 .badgeRow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .badge {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
   padding: 2px 8px; border-radius: var(--radius-pill);
 }
 .badgeCount { background: var(--bg3); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
@@ -337,20 +337,20 @@
   background: rgba(234,88,12,0.14); border: 1px solid rgba(234,88,12,0.3);
   border-radius: 10px; padding: 14px 16px; margin-top: 14px;
 }
-.effectiveTitle { font-size: 13px; font-weight: 700; color: var(--orange-600); margin: 0 0 8px; }
-.effectiveItem { font-size: 13px; color: var(--text); line-height: 1.8; margin: 0 0 4px; }
+.effectiveTitle { font-size: 15px; font-weight: 700; color: var(--orange-600); margin: 0 0 8px; }
+.effectiveItem { font-size: 15px; color: var(--text); line-height: 1.8; margin: 0 0 4px; }
 .effectiveItem strong { color: var(--text); }
-.effectiveHint { font-size: 11px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+.effectiveHint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
 
 /* ── 차이 ── */
 .diffCard {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 14px 16px; margin-top: 14px;
 }
-.diffHead { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+.diffHead { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
 .diffGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .diffBox { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 10px 12px; }
-.diffLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.diffLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .diffValue { font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--accent); }
 .diffStrong { color: var(--emerald-600); }
 .diffMedium { color: var(--accent); }
@@ -362,7 +362,7 @@
 .shareBtn {
   background: var(--accent-strong); color: #ffffff; border: none;
   padding: 14px 18px; border-radius: 10px;
-  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 700; font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .shareBtn:hover { opacity: 0.88; }
@@ -371,7 +371,7 @@
 .resetBtn {
   background: var(--bg3); color: var(--text); border: 1px solid var(--border);
   padding: 14px 18px; border-radius: 10px;
-  font-size: 14px; font-weight: 500; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 500; font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .resetBtn:hover { border-color: var(--accent); }
@@ -381,12 +381,12 @@
 .warnBox {
   background: rgba(255,180,80,0.08); border: 1px solid rgba(255,180,80,0.3);
   border-radius: 10px; padding: 12px 16px;
-  font-size: 13px; color: #FFB450; line-height: 1.7;
+  font-size: 15px; color: #FFB450; line-height: 1.7;
 }
 .errorBox {
   background: rgba(255,80,80,0.08); border: 1px solid rgba(255,80,80,0.3);
   border-radius: var(--radius-m); padding: 12px 16px;
-  font-size: 13px; color: var(--red-600); line-height: 1.7;
+  font-size: 15px; color: var(--red-600); line-height: 1.7;
 }
 
 @keyframes fadeUp {

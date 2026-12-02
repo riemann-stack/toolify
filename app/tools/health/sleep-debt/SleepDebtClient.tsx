@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './sleep-debt.module.css'
@@ -419,11 +420,11 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
       </Disclaimer>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={s.heroCard} role="status">
+      <div className={`${s.heroCard} ui-receipt`} role="status">
         <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
         <div className={s.heroNumRow}>
           <span className={s.heroNum} style={{ color: debtStatus.color }}>
-            {analysis.totalDebt.toFixed(1)}
+            <RollingNumber value={analysis.totalDebt.toFixed(1)} />
           </span>
           <span className={s.heroUnit}>시간</span>
         </div>
@@ -452,7 +453,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           </div>
         </div>
         {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
-          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
             ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
           </div>
         )}
@@ -597,7 +598,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           {entries.some(e => e.date === inputDate) ? '↻ 이 날 기록 덮어쓰기' : '+ 추가'}
         </button>
         {addError && (
-          <p style={{ color: '#DC2626', fontSize: 13, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
+          <p style={{ color: '#DC2626', fontSize: 15, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
         )}
       </div>
 

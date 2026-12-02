@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -59,7 +59,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
@@ -92,7 +92,7 @@
 }
 .lockCounter {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent);
   background: var(--bg3);
@@ -103,15 +103,15 @@
   font-family: var(--font-sans);
 }
 .lockHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 10px 0 0;
 }
 .lockHint strong { color: var(--text); }
 @media (max-width: 380px) {
-  .lockBtn { padding: 9px 4px; font-size: 12px; min-height: 40px; }
-  .lockEmoji { font-size: 13px; }
+  .lockBtn { padding: 9px 4px; font-size: 14px; min-height: 40px; }
+  .lockEmoji { font-size: 15px; }
 }
 
 /* 슬라이더 */
@@ -124,7 +124,7 @@
   margin-bottom: 8px;
 }
 .sliderLabel {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -168,7 +168,7 @@
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -188,7 +188,7 @@
   .heroCard { grid-template-columns: 1fr; }
 }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -203,11 +203,13 @@
   letter-spacing: -1px;
 }
 .heroNum {
+  font-family: var(--font-num);
+  font-weight: 500;
   color: var(--accent);
   font-size: 44px;
 }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
   line-height: 1.7;
@@ -232,7 +234,7 @@
   }
 }
 .heroEvDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin: 0;
   line-height: 1.7;
@@ -276,15 +278,15 @@
   align-items: center;
   gap: 8px;
 }
-.equivLabel { font-size: 14px; }
+.equivLabel { font-size: 15px; }
 .equivVal {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
 }
 .equivApply {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-weight: 600;
 }
@@ -307,7 +309,7 @@
   color: #ffffff;
   padding: 4px 10px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   margin-left: auto;
 }
@@ -338,18 +340,18 @@
 }
 .ndBtnActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
 .ndLabel {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
   color: inherit;
 }
 .ndStops {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .ndBtnActive .ndStops { color: #ffffff; opacity: 0.8; }
 .ndUse {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin: 12px 0 0;
   line-height: 1.7;
@@ -370,12 +372,12 @@
   width: 100%;
   min-width: 420px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .dataTable th {
   text-align: left;
   padding: 8px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
@@ -425,18 +427,18 @@
 }
 .sceneEmoji { font-size: 28px; }
 .sceneLabel {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   margin: 0;
 }
 .sceneDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 2px 0 0;
 }
 .tripodBadge {
-  font-size: 11px;
+  font-size: 13px;
   background: color-mix(in srgb, var(--warning) 18%, transparent);
   color: var(--warning);
   padding: 3px 6px;
@@ -448,7 +450,7 @@
   display: flex;
   gap: 6px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   font-weight: 700;
   background: var(--bg2);
@@ -456,7 +458,7 @@
   border-radius: 6px;
 }
 .sceneTip {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
   line-height: 1.6;
@@ -471,13 +473,13 @@
 }
 @media (max-width: 600px) { .starInputs { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -494,7 +496,7 @@
   padding: 16px 18px;
 }
 .starResultLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -523,7 +525,7 @@
 }
 .tradeIcon { font-size: 32px; }
 .tradeAxis {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
   font-weight: 600;
@@ -535,13 +537,13 @@
   margin: 4px 0 0;
 }
 .tradeDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin: 8px 0;
   line-height: 1.7;
 }
 .tradeNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -596,7 +598,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 6px 12px;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -606,7 +608,7 @@
 /* 씬 카드 EV 배지 — 프리셋이 전제하는 밝기를 즉시 보이게 */
 .sceneEv {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent-ink);
   background: var(--bg3);
@@ -626,7 +628,7 @@
   border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }

@@ -24,7 +24,7 @@ const TABS: readonly TabKey[] = ['pan', 'recipe', 'diagnose', 'mold', 'preset']
 
 // 케이크 팬 탭(구 cake-pan) — 지연 로드로 기본 '레시피' 탭 번들 유지
 const CakePanTab = dynamic(() => import('./CakePanTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 interface SavedRecipe {
@@ -422,7 +422,7 @@ function RecipeTab(props: RecipeTabProps) {
             {item.bakingTemp.drying && (
               <div className={s.bakeBox}>
                 <span className={s.bakeLabel}>건조</span>
-                <span className={s.bakeValue} style={{ fontSize: 14 }}>{item.bakingTemp.drying}</span>
+                <span className={s.bakeValue} style={{ fontSize: 15 }}>{item.bakingTemp.drying}</span>
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useEffect } from 'react'
 import { todayStr } from '@/lib/date'
 import styles from './vat.module.css'
@@ -269,9 +270,9 @@ export default function VatClient() {
 
           {mainResult ? (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>{formatKRW(mainResult.total)}원</div>
+                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
                 <div className={styles.resultBreakdown}>
                   <div className={styles.breakdownRow}>
                     <span>공급가액</span>
@@ -372,7 +373,7 @@ export default function VatClient() {
                 <tbody>
                   {quoteResult.items.map((it, i) => (
                     <tr key={i}>
-                      <td>{it.name || '(품목명 없음)'}{!it.isTaxable && <span style={{ marginLeft: 6, fontSize: 11, color: 'var(--cyan-600)' }}>면세</span>}</td>
+                      <td>{it.name || '(품목명 없음)'}{!it.isTaxable && <span style={{ marginLeft: 6, fontSize: 13, color: 'var(--cyan-600)' }}>면세</span>}</td>
                       <td>{it.quantity}</td>
                       <td>{formatKRW(it.unitPrice)}</td>
                       <td>{formatKRW(it.lineSupply)}</td>
@@ -502,7 +503,7 @@ export default function VatClient() {
                 <button key={f.id} type="button" aria-pressed={platformId === f.id}
                   className={`${styles.optionBtn} ${platformId === f.id ? styles.optionActive : ''}`}
                   onClick={() => setPlatformId(f.id)}
-                >{f.name}<br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>{(f.rate * 100).toFixed(1)}%</span></button>
+                >{f.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{(f.rate * 100).toFixed(1)}%</span></button>
               ))}
               <button type="button" aria-pressed={platformId === 'custom'} className={`${styles.optionBtn} ${platformId === 'custom' ? styles.optionActive : ''}`}
                 onClick={() => setPlatformId('custom')}>직접 입력</button>
@@ -518,10 +519,10 @@ export default function VatClient() {
 
           {netResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan}`}>
+              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`}>
                 <div className={styles.heroLabel}>청구해야 할 총 금액</div>
                 <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  {formatKRW(netResult.totalCharge)}원
+                  <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
                 </div>
                 <div className={styles.heroSub}>
                   실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·{' '}
@@ -723,7 +724,7 @@ export default function VatClient() {
                   <button key={ind.id} type="button" aria-pressed={industryId === ind.id}
                     className={`${styles.optionBtn} ${industryId === ind.id ? styles.optionActive : ''}`}
                     onClick={() => setIndustryId(ind.id)}
-                  >{ind.name}<br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>실효 {(ind.effective * 100).toFixed(1)}%</span></button>
+                  >{ind.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>실효 {(ind.effective * 100).toFixed(1)}%</span></button>
                 ))}
               </div>
             </div>
@@ -753,7 +754,7 @@ export default function VatClient() {
 
           {gsResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple}`} role="status">
+              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>결과</div>
                 <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
                   {gsResult.recommendation}

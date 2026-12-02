@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './pregnancy.module.css'
 import {
   InputMode, CYCLE_LENGTHS, FETAL_SIZE_COMPARISON,
@@ -286,7 +287,7 @@ export default function PregnancyClient() {
             </button>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
           ⓘ 네겔레 공식은 28일 주기 가정. 24일은 4일 빠르게, 35일은 7일 늦게 보정. 불규칙 주기는 초음파 기준 주수가 더 정확합니다.
         </p>
 
@@ -309,7 +310,7 @@ export default function PregnancyClient() {
         <div style={{
           background: 'var(--bg2)', border: '1px dashed var(--border)',
           borderRadius: 'var(--radius-card)', padding: '30px 20px', textAlign: 'center',
-          color: 'var(--muted)', fontSize: 13, fontFamily: 'var(--font-sans)',
+          color: 'var(--muted)', fontSize: 15, fontFamily: 'var(--font-sans)',
         }}>
           {date
             ? '입력한 날짜로는 아직 임신 기간이 시작되지 않아 주수를 계산할 수 없습니다. 날짜와 입력 방식을 확인하세요.'
@@ -325,11 +326,11 @@ export default function PregnancyClient() {
               ⚠️ <strong>임신 {result.currentWeek}주는 정상 분만 범위(보통 37~42주)를 벗어납니다.</strong> 입력한 날짜·입력 방식을 다시 확인하세요. 실제로 예정일이 지났다면 즉시 산부인과 진료가 필요합니다.
             </div>
           )}
-          <div className={styles.heroCard} role="status">
+          <div className={`${styles.heroCard} ui-receipt`} role="status">
             <div className={styles.heroLabel}>
               {babyName ? `🤱 ${babyName}` : '현재 임신 주수'}
             </div>
-            <div className={styles.heroNum}>{result.currentWeek}주 {result.currentDay}일</div>
+            <div className={styles.heroNum}><RollingNumber value={String(result.currentWeek)} />주 <RollingNumber value={String(result.currentDay)} />일</div>
             <div className={styles.heroSub}>
               {result.isPast
                 ? '출산 예정일이 지났습니다 🎉'
@@ -360,7 +361,7 @@ export default function PregnancyClient() {
               </div>
               <div className={styles.triMarker} style={{ left: `${markerPos}%` }} />
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 8 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 8 }}>
               <span>0주</span><span>13주</span><span>27주</span><span>40주</span>
             </div>
           </div>
@@ -412,10 +413,10 @@ export default function PregnancyClient() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center' }}>
                 <span style={{ fontSize: 36 }}>{fetal.emoji}</span>
                 <div>
-                  <div style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, fontFamily: 'var(--font-sans)' }}>
+                  <div style={{ fontSize: 15, color: 'var(--text)', fontWeight: 700, fontFamily: 'var(--font-sans)' }}>
                     {result.currentWeek}주차 — <span style={{ color: 'var(--pink-600)' }}>{fetal.size} 크기 ({fetal.length})</span>
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 3 }}>{fetal.development}</div>
+                  <div style={{ fontSize: 14, color: 'var(--muted)', marginTop: 3 }}>{fetal.development}</div>
                 </div>
               </div>
               <button type="button" className={styles.copyBtn} style={{ marginTop: 12 }}
@@ -455,7 +456,7 @@ export default function PregnancyClient() {
                         {t.status === 'past' ? '○' : t.status === 'current' ? '🟡' : '📅'}
                         {' '}{t.test.name}
                         {t.test.importance === 'essential' && (
-                          <span style={{ marginLeft: 6, fontSize: 11, color: 'var(--orange-600)', fontWeight: 700 }}>핵심</span>
+                          <span style={{ marginLeft: 6, fontSize: 13, color: 'var(--orange-600)', fontWeight: 700 }}>핵심</span>
                         )}
                       </div>
                       <div className={styles.testDesc}>{t.test.desc}</div>
@@ -541,7 +542,7 @@ export default function PregnancyClient() {
                 </ul>
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ⓘ 구체적 영양제·식이 가이드는 산부인과·영양사 상담 필수. 개인 건강 상태에 따라 권장사항이 달라집니다.
             </p>
           </div>
@@ -582,7 +583,7 @@ export default function PregnancyClient() {
               <div className={styles.progressBarBigFill}
                 style={{ width: `${(completedCount / allItemsCount) * 100}%` }} />
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 6 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 6 }}>
               임신 진행 단계에 따라 자연스럽게 늘어납니다. 모든 항목을 동시에 완료할 필요 없으며, 현재 삼분기에 맞는 항목부터 진행하세요.
             </p>
           </div>
@@ -604,13 +605,13 @@ export default function PregnancyClient() {
                 }}>
                 <summary style={{
                   cursor: 'pointer',
-                  fontSize: 13, fontWeight: 700,
+                  fontSize: 15, fontWeight: 700,
                   color: isCurrentTri ? triInfo.color : 'var(--text)',
                   fontFamily: 'var(--font-sans)',
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 }}>
                   <span>{triInfo.name} ({triInfo.startWeek}~{triInfo.endWeek}주){isCurrentTri && ' · 현재'}</span>
-                  <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
+                  <span style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
                     {triCompleted}/{items.length}
                   </span>
                 </summary>
@@ -676,9 +677,9 @@ export default function PregnancyClient() {
                   ⚠️ <strong>현재 {reverseResult.currentWeek}주는 정상 범위를 벗어납니다.</strong> 입력한 출산 예정일을 다시 확인하세요.
                 </div>
               )}
-              <div className={styles.heroCard}>
+              <div className={`${styles.heroCard} ui-receipt`}>
                 <div className={styles.heroLabel}>예정일 {fmtDateKo(reverseResult.dueDate)} 기준</div>
-                <div className={styles.heroNum}>{reverseResult.currentWeek}주 {reverseResult.currentDay}일</div>
+                <div className={styles.heroNum}><RollingNumber value={String(reverseResult.currentWeek)} />주 <RollingNumber value={String(reverseResult.currentDay)} />일</div>
                 <div className={styles.heroSub}>
                   {reverseResult.isPast ? '예정일이 지났습니다' : `D-${reverseResult.daysToDue}`}
                 </div>

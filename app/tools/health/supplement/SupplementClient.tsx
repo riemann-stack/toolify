@@ -658,7 +658,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
               <tr>
                 <th scope="col">성분</th>
                 {productNames.map((n, i) => (
-                  <th scope="col" key={i} style={{ fontSize: 11 }}>{n}</th>
+                  <th scope="col" key={i} style={{ fontSize: 13 }}>{n}</th>
                 ))}
                 <th scope="col">합계</th>
                 <th scope="col">권장량</th>
@@ -729,7 +729,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
       {duplicates.length > 0 && (
         <div className={s.card}>
           <span className={s.cardLabel}>중복 감지된 성분 ({duplicates.length}개)</span>
-          <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 10 }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', marginBottom: 10 }}>
             아래 성분이 2개 이상 제품에 포함됩니다:
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -767,7 +767,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
                 <div className={s.hintHead}>
                   {a.status === 'exceed' ? '🚨' : '🟠'} {a.ing.name} — {fmtNum(a.total)}{a.ing.canonUnit}
                   {a.effUl !== undefined && (
-                    <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 12, marginLeft: 6 }}>
+                    <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 14, marginLeft: 6 }}>
                       ({a.status === 'exceed' ? '상한' : '상한 근접'} {fmtNum(a.effUl)}{a.ing.canonUnit})
                     </span>
                   )}
@@ -854,7 +854,7 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
           ))}
         </div>
         {unassigned.length > 0 && (
-          <div style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)' }}>
+          <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)' }}>
             ⚠️ 시간 미지정 제품: {unassigned.map((s) => s.name).join(', ')}
           </div>
         )}
@@ -873,7 +873,7 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
             ))}
           </div>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
             등록된 성분 조합에서 특별한 시너지는 감지되지 않았습니다.
           </p>
         )}
@@ -895,7 +895,7 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
             ))}
           </div>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
             등록된 성분 조합에서 상충/방해 조합은 감지되지 않았습니다.
           </p>
         )}
@@ -981,7 +981,7 @@ function DrugSpecialTab({
             </button>
           ))}
         </div>
-        <div style={{ marginTop: 10, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <div style={{ marginTop: 10, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
           💡 {LIFE_STAGES.find(l => l.id === lifeStage)?.desc}
         </div>
       </div>
@@ -1002,10 +1002,10 @@ function DrugSpecialTab({
               return (
                 <div key={i} className={`${s.specialAlertCard} ${cls}`}>
                   <strong className={s[a.type]}>{icon} {a.ingredientName}</strong>{' '}
-                  <span style={{ fontSize: 11, color: 'var(--muted)', marginLeft: 4 }}>
+                  <span style={{ fontSize: 13, color: 'var(--muted)', marginLeft: 4 }}>
                     [{label}{a.registered ? ' · 현재 복용 중' : ''}]
                   </span>
-                  <div style={{ marginTop: 4, fontSize: 13, color: 'var(--muted)' }}>{a.desc}</div>
+                  <div style={{ marginTop: 4, fontSize: 15, color: 'var(--muted)' }}>{a.desc}</div>
                 </div>
               )
             })}
@@ -1033,7 +1033,7 @@ function DrugSpecialTab({
             )
           })}
         </div>
-        <div style={{ marginTop: 10, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <div style={{ marginTop: 10, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
           ※ 처방약 + 등록된 영양제 자동 매칭. 「영양제 등록」 탭에 영양제 입력 후 확인.
         </div>
       </div>
@@ -1050,7 +1050,7 @@ function DrugSpecialTab({
               return (
                 <div key={i} className={`${s.drugAlertCard} ${cls}`}>
                   <strong>{riskIcon} {a.drugName.split(' (')[0]} + {a.ingredientName} (위험도 {riskLabel})</strong>
-                  <div style={{ marginTop: 6, fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{a.desc}</div>
+                  <div style={{ marginTop: 6, fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{a.desc}</div>
                 </div>
               )
             })}
@@ -1058,9 +1058,9 @@ function DrugSpecialTab({
         </div>
       ) : selectedDrugs.length > 0 ? (
         <div className={s.card}>
-          <div style={{ fontSize: 13, color: 'var(--muted)', textAlign: 'center', padding: 20 }}>
+          <div style={{ fontSize: 15, color: 'var(--muted)', textAlign: 'center', padding: 20 }}>
             ✅ 선택한 약물과 등록한 영양제 사이에 알려진 주요 상호작용 없음.<br />
-            <span style={{ fontSize: 11 }}>※ 본 도구의 데이터베이스 기준. 정확한 평가는 약사 상담 필수.</span>
+            <span style={{ fontSize: 13 }}>※ 본 도구의 데이터베이스 기준. 정확한 평가는 약사 상담 필수.</span>
           </div>
         </div>
       ) : null}
@@ -1110,7 +1110,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
     <>
       <div className={s.card}>
         <span className={s.cardLabel}>본인 영양제 기준 — 활성 조합 분석</span>
-        <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
           시너지 {activeSynergy.length + activeExtraSynergy.length}건 / 주의 {activeCaution.length}건 감지.{' '}
           {activeWeak.length > 0 && `근거가 약한 조합 ${activeWeak.length}건은 시너지에서 제외했습니다. `}
           {ingredientSet.size === 0 && '먼저 「영양제 등록」 탭에 입력해주세요.'}
@@ -1150,7 +1150,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
                 style={active ? { borderColor: 'var(--field-line)' } : { opacity: 0.6 }}>
                 <div className={s.hintHead}>
                   {active ? '• ' : '○ '}{c.title}{' '}
-                  <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--muted)' }}>
+                  <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>
                     ({c.evidence === 'null' ? '대규모 시험서 효과 없음' : '근거 제한적'}{active ? ' · 복용 중' : ''})
                   </span>
                 </div>

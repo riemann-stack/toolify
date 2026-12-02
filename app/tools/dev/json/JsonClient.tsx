@@ -10,7 +10,7 @@ type YamlDump = typeof import('js-yaml').dump
 
 // YAML ↔ JSON 탭 (구 /tools/dev/yaml-json) — 탭을 열 때만 청크 로드 (기본 탭 번들 유지)
 const YamlTab = dynamic(() => import('./YamlTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 type Tab = 'format' | 'tree' | 'transform' | 'yaml'
@@ -292,7 +292,7 @@ export default function JsonClient() {
             />
             {/* 검증 상태 */}
             {input.trim() && parsed.ok && (
-              <p role="status" style={{ fontSize: 12, color: 'var(--emerald-600)', marginTop: 8, fontWeight: 600 }}>✓ 유효한 JSON</p>
+              <p role="status" style={{ fontSize: 14, color: 'var(--emerald-600)', marginTop: 8, fontWeight: 600 }}>✓ 유효한 JSON</p>
             )}
             {input.trim() && !parsed.ok && (
               <>
@@ -302,7 +302,7 @@ export default function JsonClient() {
                 </div>
                 {/* YAML을 JSON 칸에 붙여 넣은 경우 — YAML ↔ JSON 탭으로 안내 ({·[로 시작하지 않고 'key:'·'- '·'---' 줄이 있으면) */}
                 {looksLikeYaml(input) && (
-                  <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.6, margin: '8px 0 0' }}>
+                  <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.6, margin: '8px 0 0' }}>
                     YAML처럼 보입니다 —{' '}
                     <button type="button" onClick={() => { setYamlSeed(input); setTab('yaml') }} style={inlineLinkBtn}>
                       이 입력을 YAML ↔ JSON 탭에서 변환하기 →
@@ -311,7 +311,7 @@ export default function JsonClient() {
                 )}
                 {errPos && (
                   <div className={s.errorPosition}>
-                    <div style={{ color: 'var(--muted)', fontSize: 11, marginBottom: 4 }}>
+                    <div style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 4 }}>
                       Line {errPos.line}, Column {errPos.col}
                     </div>
                     <div>{errPos.lineText}</div>

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './ac-capacity.module.css'
 import {
@@ -398,20 +399,20 @@ export default function AcCapacityClient() {
 
           {/* 입력 경고 */}
           {!calc.valid && (
-            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
               ⚠️ 공간 면적을 입력하세요 (가로·세로 &gt; 0). 면적이 없으면 추천 평형을 계산할 수 없습니다.
             </div>
           )}
           {calc.overCapacity && (
-            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
               ⚠️ 냉방 부하가 한국 시판 최대(36평형)를 초과합니다 — 약 <strong>{calc.exactPyeong.toFixed(1)}평형</strong> 필요. 에어컨을 <strong>2대로 분산 설치</strong>하거나 상업용·시스템 냉방을 검토하세요.
             </div>
           )}
 
           {/* HERO */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>추천 에어컨 평형</p>
-            <p className={styles.heroNum}>{calc.matched}<span className={styles.heroUnit}>평형</span></p>
+            <p className={styles.heroNum}><RollingNumber value={String(calc.matched)} /><span className={styles.heroUnit}>평형</span></p>
             <p className={styles.heroSub}>
               약 <strong className={styles.heroSubAccent}>{fmt(calc.totalLoadW)}W</strong> 냉방 부하 ({fmt(calc.loadBtuPerHour)} BTU/h, {calc.loadKw.toFixed(2)}kW)
             </p>
@@ -561,7 +562,7 @@ export default function AcCapacityClient() {
                 <span className={styles.savingBarVal}>약 {fmt(electricCost.fixedCost)}원</span>
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7, textAlign: 'center' }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7, textAlign: 'center' }}>
               ※ 주택용 누진제 1단계 전력량요금({KEPCO_TIER1_KRW_PER_KWH}원/kWh)에 부가 요금 일부를 더한 약 {SIMPLE_KRW_PER_KWH}원/kWh로 단순 가정했습니다. 다른 가전 사용량이 많아 누진 단계가 올라가면 kWh당 단가가 크게 오릅니다.
             </p>
           </div>

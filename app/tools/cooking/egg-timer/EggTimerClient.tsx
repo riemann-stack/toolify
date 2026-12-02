@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './egg-timer.module.css'
 import {
   type CalcInputs, type DonenessStage,
@@ -471,10 +472,10 @@ export default function EggTimerClient() {
 
       {/* ═══ 결과 + 타이머 ═══ */}
       <section>
-        <div className={styles.resultMain}>
+        <div className={`${styles.resultMain} ui-receipt`}>
           <div className={styles.resultLeft}>
             <p className={styles.resultLabel}>추천 시간</p>
-            <p className={styles.resultBig} role="status">{fmtMS(result.totalSec)}</p>
+            <p className={styles.resultBig} role="status"><RollingNumber value={fmtMS(result.totalSec)} /></p>
             <p className={styles.resultSub}>
               {inputs.methodId === 'instapot'
                 ? '인스턴트팟 5-5-5 룰 — 압력 5분 → 자연 감압 5분 → 얼음물 5분 (약 15분)'

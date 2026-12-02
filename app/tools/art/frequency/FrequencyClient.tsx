@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './frequency.module.css'
 
 /* ── 상수 ── */
@@ -90,7 +91,7 @@ function PianoKeyboard({ midiA, midiB }: { midiA: number | null; midiB?: number 
             </text>
           ))}
       </svg>
-      <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 6 }}>
+      <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 6 }}>
         건반 표시 범위 C{startOct}–B{startOct + 1}
         {outNotes.length > 0 && ` · 범위 밖: ${outNotes.join(', ')}`}
       </div>
@@ -203,7 +204,7 @@ function HzToNoteTab({ a4 }: { a4: number }) {
       </div>
 
       {result ? (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.heroRow}>
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>음정</div>
@@ -213,7 +214,7 @@ function HzToNoteTab({ a4 }: { a4: number }) {
             <div className={styles.heroDivider} />
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>MIDI 번호</div>
-              <div className={styles.heroNum}>{result.midi}</div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
               <div className={styles.heroSub}>
                 {result.midi < 0 || result.midi > 127 ? 'MIDI 표준(0~127) 밖 · ' : ''}파장 {result.wave.toFixed(1)} cm
               </div>
@@ -288,17 +289,17 @@ function NoteToHzTab({ a4 }: { a4: number }) {
         </div>
       </div>
 
-      <div className={styles.resultCard} role="status">
+      <div className={`${styles.resultCard} ui-receipt`} role="status">
         <div className={styles.heroRow}>
           <div className={styles.heroBlock}>
             <div className={styles.heroLabel}>주파수</div>
-            <div className={styles.heroNum}>{result.hz.toFixed(2)}</div>
+            <div className={styles.heroNum}><RollingNumber value={result.hz.toFixed(2)} /></div>
             <div className={styles.heroSub}>Hz</div>
           </div>
           <div className={styles.heroDivider} />
           <div className={styles.heroBlock}>
             <div className={styles.heroLabel}>MIDI 번호</div>
-            <div className={styles.heroNum}>{result.midi}</div>
+            <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
             <div className={styles.heroSub}>파장 {result.wave.toFixed(1)} cm</div>
           </div>
         </div>
@@ -372,8 +373,8 @@ function IntervalTab({ a4 }: { a4: number }) {
         </div>
       </div>
 
-      <div className={styles.resultCard} role="status">
-        <div className={styles.intervalBadge}>{result.semi} 반음</div>
+      <div className={`${styles.resultCard} ui-receipt`} role="status">
+        <div className={styles.intervalBadge}><RollingNumber value={String(result.semi)} /> 반음</div>
         <div className={styles.intervalName}>{result.name}</div>
         <div className={styles.intervalRatio}>
           순정 비율: {result.ji} · 평균율 실제: {result.ratio.toFixed(4)}:1

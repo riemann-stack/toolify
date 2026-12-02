@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   ACTIVITIES, HEAT_STAGES, RESTRICT_CONDITIONS,
   WEIGHT_MIN_KG, WEIGHT_MAX_KG, HOURS_MAX, HOURLY_ABSORB_CAP_L, DAILY_MAX_L,
@@ -130,10 +131,10 @@ export default function HeatHydrationClient() {
           </p>
         </div>
       ) : result ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <p className={s.resultLabel}>오늘 마실 수분 목표</p>
           <p className={s.hero}>
-            {fmt(result.totalLo, 1) === fmt(result.totalHi, 1) ? fmt(result.totalHi, 1) : `${fmt(result.totalLo, 1)}~${fmt(result.totalHi, 1)}`}<span className={s.heroUnit}>L</span>
+            <RollingNumber value={fmt(result.totalLo, 1) === fmt(result.totalHi, 1) ? fmt(result.totalHi, 1) : `${fmt(result.totalLo, 1)}~${fmt(result.totalHi, 1)}`} /><span className={s.heroUnit}>L</span>
           </p>
           <p className={s.resultSub}>
             기본 {ml(result.baseLo)}~{ml(result.baseHi)}mL

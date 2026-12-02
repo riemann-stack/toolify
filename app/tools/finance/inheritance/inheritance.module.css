@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -30,7 +30,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +56,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -79,7 +79,7 @@
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 13px; }
+.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
 .numInput:focus {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
@@ -87,9 +87,9 @@
 .numInput::-webkit-outer-spin-button,
 .numInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
 .numInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
-.unit { font-size: 14px; color: var(--muted); flex-shrink: 0; }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; }
 .helperText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   line-height: 1.6;
@@ -110,7 +110,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -145,7 +145,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -169,7 +169,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -185,7 +185,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   color: var(--text);
   outline: none;
@@ -203,7 +203,7 @@
   animation: fadeUp 0.3s ease;
 }
 .heroLead {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -216,14 +216,16 @@
   line-height: 1.05;
   word-break: keep-all;
 }
+/* 금액 줄(증여세·상속세)만 결과 숫자 서체 — 상속인 수·'유리한 쪽' 글자 줄은 그대로 */
+.heroNumAmount { font-family: var(--font-num); font-weight: 500; }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 10px;
   font-family: var(--font-sans);
 }
 .heroSubAccent {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 10px;
   font-family: var(--font-sans);
@@ -242,7 +244,7 @@
   border-radius: var(--radius-m);
   padding: 12px 16px;
   width: 100%;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   text-align: left;
@@ -257,7 +259,7 @@
   border-radius: var(--radius-m);
   padding: 16px 18px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.9;
 }
@@ -284,7 +286,7 @@
   border: 1px solid rgba(161,98,7,0.2);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -309,7 +311,7 @@
 .compareGift { border-top: 3px solid var(--cyan-600); }
 .compareInherit { border-top: 3px solid var(--orange-600); }
 .compareLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -323,7 +325,7 @@
   letter-spacing: -0.5px;
 }
 .compareSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -333,7 +335,7 @@
   color: var(--accent-ink);
   border-radius: var(--radius-pill);
   padding: 3px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   margin-top: 10px;
 }
@@ -342,7 +344,7 @@
 .compareTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .compareTable th,
 .compareTable td {
@@ -354,7 +356,7 @@
   background: var(--bg3);
   color: var(--muted);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 14px;
 }
 .compareTable td.numCell {
   font-family: var(--font-sans);
@@ -377,7 +379,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 20%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -400,7 +402,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -413,7 +415,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -429,7 +431,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   color: var(--text);
   outline: none;
@@ -440,7 +442,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--text);
@@ -489,7 +491,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -501,7 +503,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -513,7 +515,7 @@
   border: 1px solid rgba(234,88,12,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -538,11 +540,11 @@
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .heirsTable thead th {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -581,7 +583,7 @@
   width: 64px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   text-align: right;
@@ -598,12 +600,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .spouseSimRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -624,7 +626,7 @@
 @media (max-width: 540px) {
   .spouseSimRow { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
   .spouseSimRow.headerRow { display: none; }
-  .spouseSimRow span:first-child { grid-column: span 2; font-size: 13px; }
+  .spouseSimRow span:first-child { grid-column: span 2; font-size: 15px; }
 }
 
 /* ─── 10년 주기 타임라인 ─── */
@@ -666,7 +668,7 @@
 }
 .timelineYear {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--accent);
   position: absolute;
@@ -674,7 +676,7 @@
   font-variant-numeric: tabular-nums;
 }
 .timelineLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-align: center;
   margin-top: 4px;
@@ -682,7 +684,7 @@
   white-space: nowrap;
 }
 .timelineAmount {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -695,7 +697,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   display: flex;
@@ -720,7 +722,7 @@
   border-radius: 10px;
   padding: 14px 16px;
 }
-.metricLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
+.metricLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
 .metricValue {
   font-family: var(--font-sans);
   font-size: 18px;
@@ -744,7 +746,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -760,7 +762,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;

@@ -327,7 +327,7 @@ export default function LaundryDryClient() {
       )}
       {tab !== 'main' && (
           /* 면책 */
-          <p style={{ fontSize: 11, color: 'var(--muted)', padding: '12px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, lineHeight: 1.7, marginTop: 4 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', padding: '12px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, lineHeight: 1.7, marginTop: 4 }}>
             ⚠️ 본 추천은 일반 가이드입니다. 실제 건조 시간은 의류 두께·소재·빨래량·통풍·날씨에 따라 ±20% 차이 가능. 전기료는 기본요금·부가세 등을 포함한 가구 평균 약 {KRW_PER_KWH}원/kWh 기준이며, 누진 단계와 사용량에 따라 실제와 차이가 날 수 있습니다. 정확한 요금은 한국전력 고객센터 <strong style={{ color: '#EA580C' }}>123</strong>에서 확인하세요.
           </p>
       )}
@@ -577,7 +577,7 @@ export default function LaundryDryClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={styles.hero}>
+      <div className={`${styles.hero} ui-receipt`}>
         <div className={styles.heroLabel}>예상 건조 시간</div>
         <div className={styles.heroRow}>
           <div className={styles.heroBlock}>
@@ -774,7 +774,7 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
       {best ? (
         <>
           {/* 최우선 추천 */}
-          <div className={styles.hero}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>⭐ 최우선 추천 조합</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
               {best.combo.map(id => {
@@ -817,7 +817,7 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
                     {recommendations.map((r, i) => (
                       <tr key={i}>
                         <td style={{ color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{i === 0 ? '⭐' : i + 1}</td>
-                        <td style={{ fontSize: 11 }}>
+                        <td style={{ fontSize: 13 }}>
                           {r.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
                           {' '}
                           <span style={{ color: 'var(--muted)' }}>
@@ -839,8 +839,8 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
 
           {bathroomMode && (
             <div className={styles.card} style={{ background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.3)' }}>
-              <p style={{ fontSize: 12, color: '#EA580C', fontWeight: 600, marginBottom: 6 }}>🚿 욕실 건조 시 주의</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: 12, color: 'var(--muted)', lineHeight: 1.8 }}>
+              <p style={{ fontSize: 14, color: '#EA580C', fontWeight: 600, marginBottom: 6 }}>🚿 욕실 건조 시 주의</p>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
                 <li>욕실 사전 환기 필수 (사용 후 24시간+ 환풍기 가동)</li>
                 <li>1~2명분 빨래만 권장 (이불·다수 X)</li>
                 <li>곰팡이 발생 위험 ↑ — 사용 후 욕실 청소</li>
@@ -915,7 +915,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
             }}
           />
           {minutesAvailable !== null && (
-            <span style={{ fontSize: 13, color: 'var(--muted)' }}>
+            <span style={{ fontSize: 15, color: 'var(--muted)' }}>
               지금부터 <strong style={{ color: 'var(--accent)' }}>{fmtMinutes(minutesAvailable)}</strong> 남음
             </span>
           )}
@@ -942,7 +942,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
 
       {scenarios && minutesAvailable !== null && scenarios.fastest ? (
         <>
-          <div className={styles.hero}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>목표 시간까지</div>
             <div className={styles.heroNumMain}>
               {scenarios.fastest.minutes <= minutesAvailable
@@ -972,7 +972,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
                 <tbody>
                   <tr>
                     <td style={{ color: '#059669', fontWeight: 700 }}>⚡ 가장 빠른</td>
-                    <td style={{ fontSize: 11, color: 'var(--muted)' }}>
+                    <td style={{ fontSize: 13, color: 'var(--muted)' }}>
                       {scenarios.fastest.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
                     </td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.fastest.minutes)}</td>
@@ -980,7 +980,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
                   </tr>
                   <tr>
                     <td style={{ color: 'var(--accent)', fontWeight: 700 }}>⚖️ 균형</td>
-                    <td style={{ fontSize: 11, color: 'var(--muted)' }}>
+                    <td style={{ fontSize: 13, color: 'var(--muted)' }}>
                       {scenarios.balanced.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
                     </td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.balanced.minutes)}</td>
@@ -988,7 +988,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
                   </tr>
                   <tr>
                     <td style={{ color: '#0891B2', fontWeight: 700 }}>💰 최저 비용</td>
-                    <td style={{ fontSize: 11, color: 'var(--muted)' }}>
+                    <td style={{ fontSize: 13, color: 'var(--muted)' }}>
                       {scenarios.cheapest?.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ') ?? '—'}
                     </td>
                     <td className={styles.tableNum}>{scenarios.cheapest ? fmtMinutes(scenarios.cheapest.minutes) : '—'}</td>
@@ -996,7 +996,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
                   </tr>
                   <tr>
                     <td style={{ color: 'var(--muted)' }}>🌬️ 자연 건조</td>
-                    <td style={{ fontSize: 11, color: 'var(--muted)' }}>—</td>
+                    <td style={{ fontSize: 13, color: 'var(--muted)' }}>—</td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.natural.minutes)}</td>
                     <td className={styles.tableNum} style={{ color: '#059669' }}>0원</td>
                   </tr>

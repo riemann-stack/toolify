@@ -294,7 +294,7 @@ export default function JwtClient() {
       {/* 보안 고지 */}
       <div style={{
         background: 'color-mix(in srgb, var(--cyan-600) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent)', borderRadius: 'var(--radius-m)',
-        padding: '12px 16px', fontSize: 13, color: 'var(--text)', lineHeight: 1.75,
+        padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.75,
       }}>
         <strong style={{ color: 'var(--cyan-600)' }}>🔒 서명을 검증하지 않습니다.</strong> 토큰의 진위는 서버에서 비밀키로 검증해야 합니다.
         입력값은 브라우저에서만 처리되어 서버로 전송되지 않습니다.
@@ -325,7 +325,7 @@ export default function JwtClient() {
         {result.state === 'error' && (
           <div className={s.errorBox}>
             <strong>디코드할 수 없습니다</strong>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: 13 }}>{result.message}</p>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: 15 }}>{result.message}</p>
           </div>
         )}
 
@@ -350,7 +350,7 @@ export default function JwtClient() {
               {result.header.ok ? (
                 <ClaimTable rows={result.header.rows} accent="var(--red-600)" />
               ) : (
-                <p style={{ fontSize: 13, color: 'var(--red-600)', fontFamily: 'var(--font-mono)' }}>JSON 파싱 실패 — 원문: {result.header.raw}</p>
+                <p style={{ fontSize: 15, color: 'var(--red-600)', fontFamily: 'var(--font-mono)' }}>JSON 파싱 실패 — 원문: {result.header.raw}</p>
               )}
             </div>
 
@@ -367,7 +367,7 @@ export default function JwtClient() {
               {result.payload.ok ? (
                 <ClaimTable rows={result.payload.rows} accent="var(--accent)" />
               ) : (
-                <p style={{ fontSize: 13, color: 'var(--red-600)', fontFamily: 'var(--font-mono)' }}>JSON 파싱 실패 — 원문: {result.payload.raw}</p>
+                <p style={{ fontSize: 15, color: 'var(--red-600)', fontFamily: 'var(--font-mono)' }}>JSON 파싱 실패 — 원문: {result.payload.raw}</p>
               )}
             </div>
 
@@ -377,13 +377,13 @@ export default function JwtClient() {
                 <label className={s.cardLabel} style={{ color: 'var(--cyan-600)' }}>③ Signature — 서명 (검증 안 함)</label>
               </div>
               <p style={{
-                fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text)',
+                fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--text)',
                 wordBreak: 'break-all', lineHeight: 1.7, background: 'var(--bg3)',
                 padding: '10px 12px', borderRadius: 'var(--radius-s)',
               }}>
                 {result.signature || '(빈 서명)'}
               </p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                 서명은 header·payload와 비밀키(또는 개인키)로 만들어집니다. 이 값이 올바른지 확인하려면
                 같은 비밀키가 있는 서버가 필요합니다 — 브라우저만으로는 진위를 알 수 없습니다.
               </p>
@@ -420,8 +420,8 @@ function ExpBadge({ status }: { status: ExpStatus }) {
     }}>
       <span style={{ fontSize: 20 }}>{c.icon}</span>
       <div>
-        <p style={{ fontSize: 14, fontWeight: 700, color: c.fg, marginBottom: 2 }}>{c.title}</p>
-        <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{detail}</p>
+        <p style={{ fontSize: 15, fontWeight: 700, color: c.fg, marginBottom: 2 }}>{c.title}</p>
+        <p style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{detail}</p>
       </div>
     </div>
   )
@@ -432,15 +432,15 @@ function ExpBadge({ status }: { status: ExpStatus }) {
 // ─────────────────────────────────────────────
 function ClaimTable({ rows, accent }: { rows: ClaimRow[]; accent: string }) {
   if (rows.length === 0) {
-    return <p style={{ fontSize: 13, color: 'var(--muted)' }}>클레임이 없습니다.</p>
+    return <p style={{ fontSize: 15, color: 'var(--muted)' }}>클레임이 없습니다.</p>
   }
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 440 }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, minWidth: 440 }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border)' }}>
             {['키', '값', '의미'].map((h, i) => (
-              <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 11 }}>{h}</th>
+              <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -451,13 +451,13 @@ function ClaimTable({ rows, accent }: { rows: ClaimRow[]; accent: string }) {
               <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--text)', wordBreak: 'break-all' }}>
                 {r.display}
                 {r.isTime && r.kst && (
-                  <span style={{ display: 'block', marginTop: 4, color: 'var(--cyan-600)', fontSize: 12 }}>
+                  <span style={{ display: 'block', marginTop: 4, color: 'var(--cyan-600)', fontSize: 14 }}>
                     🕒 {r.kst}
                     {r.msHint && <span style={{ color: 'var(--amber-600)', marginLeft: 6 }}>· 13자리(밀리초 추정)</span>}
                   </span>
                 )}
               </td>
-              <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 12, lineHeight: 1.6 }}>
+              <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.6 }}>
                 {r.label ? <><strong style={{ color: 'var(--text)', fontWeight: 600 }}>{r.label}</strong><br />{r.desc}</> : <span style={{ color: 'var(--muted)' }}>—</span>}
               </td>
             </tr>

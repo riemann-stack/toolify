@@ -511,7 +511,7 @@ export default function CircuitSimulatorClient() {
                   type="button"
                   aria-pressed={Math.abs(voltage - q.v) < 0.01}
                 >
-                  {q.l}<br /><small style={{ fontSize: 11 }}>{q.n}</small>
+                  {q.l}<br /><small style={{ fontSize: 13 }}>{q.n}</small>
                 </button>
               ))}
             </div>
@@ -824,7 +824,7 @@ export default function CircuitSimulatorClient() {
                 <button key={x.c} type="button" className={`${s.voltQuickBtn} ${Math.abs(parseFloat(ledVf) - x.vf) < 0.001 ? s.voltQuickActive : ''}`}
                   aria-pressed={Math.abs(parseFloat(ledVf) - x.vf) < 0.001}
                   onClick={() => setLedVf(String(x.vf))}>
-                  {x.c}<br /><small style={{ fontSize: 11 }}>{x.vf}V</small>
+                  {x.c}<br /><small style={{ fontSize: 13 }}>{x.vf}V</small>
                 </button>
               ))}
             </div>
@@ -871,7 +871,7 @@ export default function CircuitSimulatorClient() {
               <span>현재 시뮬레이터 회로의 단계별 풀이</span>
               <span className={s.cardLabelHint}>회로 시뮬레이터 탭에서 회로 변경 가능</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 12 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 12 }}>
               회로: <strong style={{ color: 'var(--teal-700)' }}>{type === 'series' ? '직렬' : '병렬'}</strong> ·
               {' '}저항 <strong style={{ color: 'var(--yellow-700)' }}>{resistors.length}개</strong> ·
               {' '}전원 <strong style={{ color: 'var(--teal-700)' }}>{fmtV(voltage)}</strong>

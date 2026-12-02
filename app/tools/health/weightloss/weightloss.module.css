@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -18,7 +18,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -30,7 +30,7 @@
   border: 3px solid var(--red-600);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -44,7 +44,7 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -65,14 +65,14 @@
 }
 @media (max-width: 480px) {
   .tabs { gap: 2px; }
-  .tabBtn { font-size: 11px; padding: 9px 2px; }
+  .tabBtn { font-size: 13px; padding: 9px 2px; }
 }
 .tabBtn {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -102,15 +102,15 @@
   align-items: baseline;
   flex-wrap: wrap;
   row-gap: 2px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
 .numInput, .textInput, .dateInput {
@@ -118,7 +118,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -144,7 +144,7 @@
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -168,7 +168,7 @@
 @media (max-width: 480px) {
   .fieldRow .card, .fieldRow3 .card { padding: 12px 12px; }
   .numInput { font-size: 16px; padding: 8px 10px; }
-  .dateInput { font-size: 14px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
+  .dateInput { font-size: 15px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
 }
 
 /* ── 토글 ── */
@@ -180,7 +180,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -211,20 +211,20 @@
 }
 .speedCardActive { background: var(--accent-dim); border-color: var(--accent); }
 .speedCard h3 {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 3px;
 }
 .speedCardActive h3 { color: var(--accent-ink); }
-.speedCard p { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+.speedCard p { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0; }
 .speedPercent {
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 22px;
   font-variant-numeric: tabular-nums;
 }
-.speedPercent small { font-size: 11px; opacity: 0.7; margin-left: 2px; }
+.speedPercent small { font-size: 13px; opacity: 0.7; margin-left: 2px; }
 
 /* ── 옵션 버튼 ── */
 .optionRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
@@ -236,7 +236,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -256,7 +256,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -264,16 +264,16 @@
   margin-bottom: 8px;
 }
 .heroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(40px, 10vw, 64px);
   letter-spacing: -1.5px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .heroNumUnit { font-size: 0.4em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-.heroSub { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
-.heroDate { font-size: 13px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); font-weight: 700; font-variant-numeric: tabular-nums; }
+.heroSub { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
+.heroDate { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ── BMI 체크 ── */
 .bmiCheck {
@@ -291,7 +291,7 @@
 }
 .bmiBox small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -304,7 +304,7 @@
   font-variant-numeric: tabular-nums;
   font-size: 22px;
 }
-.bmiBox p { font-size: 11px; margin-top: 2px; line-height: 1.4; }
+.bmiBox p { font-size: 13px; margin-top: 2px; line-height: 1.4; }
 .bmiArrow {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -321,7 +321,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .detailRow span:first-child { color: var(--text); }
@@ -351,7 +351,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-top: 8px;
@@ -381,7 +381,7 @@
   border-left: 4px solid;
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   cursor: pointer;
   transition: transform 0.12s;
@@ -393,23 +393,23 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
-.altWeeks small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+.altWeeks small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; margin-top: 2px; }
 .altDeficit {
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .altPercent {
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -424,12 +424,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .exerciseRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -448,7 +448,7 @@
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* ── 슬라이더 ── */
@@ -503,7 +503,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: rgba(0,0,0,0.7);
-  font-size: 11px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 .macroTable { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
@@ -517,12 +517,12 @@
   border-left: 4px solid;
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .macroRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -545,12 +545,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
 }
 .mealRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 12px;
 }
@@ -570,7 +570,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -591,7 +591,7 @@
 /* ── 빈 상태 ── */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -607,7 +607,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);

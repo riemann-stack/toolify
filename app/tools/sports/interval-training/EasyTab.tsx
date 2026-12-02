@@ -4,6 +4,7 @@
    이지 페이스 범위·존2 심박·회색지대(정크 마일) 경고·롱런 보급 플래너. 계산 로직은 구 LsdClient와 동일.
    IntervalTrainingClient가 next/dynamic으로 불러 기본 탭 번들에 포함되지 않는다. */
 import { useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import { riegelTime } from '@/lib/running'
 import s from './easy.module.css'
 
@@ -193,9 +194,9 @@ export default function EasyTab() {
       {/* ── 결과: 이지 페이스 ── */}
       {pace ? (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <div className={s.heroLead}>나의 이지·LSD 페이스</div>
-            <div className={s.heroNum}>{fmtPace(pace.easyFast)} ~ {fmtPace(pace.easySlow)}</div>
+            <div className={s.heroNum}><RollingNumber value={fmtPace(pace.easyFast)} /> ~ <RollingNumber value={fmtPace(pace.easySlow)} /></div>
             <div className={s.heroSub}>분 / km · 이 구간 안에서 &lsquo;대화 가능한&rsquo; 속도로</div>
           </div>
 

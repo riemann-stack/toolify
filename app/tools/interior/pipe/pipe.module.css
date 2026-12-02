@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -48,7 +48,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -84,7 +84,7 @@ select.input {
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -124,8 +124,8 @@ select.input {
   box-shadow: 0 0 0 1px var(--accent);
 }
 .systemEmoji { font-size: 20px; }
-.systemLabel { font-size: 13px; font-weight: 700; color: var(--text); }
-.systemDesc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.systemLabel { font-size: 15px; font-weight: 700; color: var(--text); }
+.systemDesc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 /* 히어로 */
 .hero {
@@ -135,17 +135,17 @@ select.input {
   padding: 24px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(24px, 5vw, 32px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
   margin: 0 0 6px;
   letter-spacing: -0.02em;
 }
-.heroValue strong { color: var(--accent); }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; }
+.heroValue strong { color: var(--accent); font-weight: 500; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 
 /* 호칭 별칭 칩 */
 .aliasRow {
@@ -163,7 +163,7 @@ select.input {
 }
 .aliasChip span {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -177,12 +177,12 @@ select.input {
 }
 
 /* 상세표 */
-.detailTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.detailTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .detailTable th {
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -203,7 +203,7 @@ select.input {
 .cellMono { font-family: var(--font-sans); }
 .cellSubtitle {
   background: var(--bg3);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -220,7 +220,7 @@ select.input {
 }
 .scrollHint {
   display: none;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-align: right;
   margin: 0 0 6px;
@@ -231,7 +231,7 @@ select.input {
 
 /* 도움말 */
 .helpText {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -253,7 +253,7 @@ select.input {
   .barRow { grid-template-columns: 90px 1fr; }
 }
 .barLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -278,7 +278,7 @@ select.input {
 }
 .barValue {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: #ffffff;
 }
@@ -303,19 +303,19 @@ select.input {
   justify-content: space-between;
   align-items: center;
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .fitDiff {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   letter-spacing: 1px;
   font-family: var(--font-sans);
 }
 .fitDesc {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -325,7 +325,7 @@ select.input {
   background: rgba(217, 119, 6, 0.08);
   border-left: 2px solid var(--amber-600);
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--amber-600);
   line-height: 1.6;
 }
@@ -339,14 +339,14 @@ select.input {
 }
 .gradeTitle {
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
 }
 .gradeBox ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
 }
@@ -360,7 +360,7 @@ select.input {
   border-radius: var(--radius-m);
   padding: 14px 18px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -377,7 +377,7 @@ select.input {
   border: 1px solid rgba(217, 119, 6, 0.3);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
@@ -388,7 +388,7 @@ select.input {
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -401,7 +401,7 @@ select.input {
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './schengen.module.css'
 
@@ -277,10 +278,10 @@ export default function SchengenClient() {
       {/* 결과 */}
       {calc && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLead}>최근 180일 잔여 체류 가능일</p>
             <div className={s.heroValue} style={{ color: remainColor }}>
-              {over ? 0 : calc.remaining}<span className={s.heroUnit}>일</span>
+              <RollingNumber value={String(over ? 0 : calc.remaining)} /><span className={s.heroUnit}>일</span>
             </div>
             <p className={s.heroSub}>
               {dayToISO(calc.winStart)} ~ {dayToISO(calc.refDay)} 중 <strong>{calc.used} / 90일</strong> 사용
@@ -288,7 +289,7 @@ export default function SchengenClient() {
             {!refIsToday && (
               <p className={s.invalidNote}>
                 ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
-                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 12 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
               </p>
             )}
             <div className={s.usageBar}>

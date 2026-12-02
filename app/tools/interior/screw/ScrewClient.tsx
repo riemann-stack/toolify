@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import Disclaimer from '@/components/Disclaimer'
 import { useInitialTab } from '@/components/useInitialTab'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useRef } from 'react'
 import s from './screw.module.css'
 import type { BoltPreset } from './BoltTab'
@@ -23,7 +24,7 @@ const TABS: readonly TabKey[] = ['bolt', 'calc', 'convert', 'tables']
 
 // 볼트·스패너 탭(구 bolt-wrench) — 지연 로드로 기본 탭(탭드릴 계산) 번들 유지
 const BoltTab = dynamic(() => import('./BoltTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 export default function ScrewClient() {
@@ -352,9 +353,9 @@ export default function ScrewClient() {
           )}
           {system === 'metric' && metricSpec && metricTapDrill !== null && currentPitch !== null && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>M{metricDiameter} × P{currentPitch} ({MATERIALS.find((m) => m.key === material)?.label})</p>
-                <p className={s.heroValue}>탭드릴 약 <strong>{metricTapDrill.toFixed(2)}mm</strong></p>
+                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={metricTapDrill.toFixed(2)} />mm</strong></p>
                 <p className={s.heroSub}>{engagement}% 결합률 · 외경 {metricDiameter}mm · 피치 {currentPitch}mm</p>
               </div>
 
@@ -424,9 +425,9 @@ export default function ScrewClient() {
           {/* ══════════ 결과 — 유니파이 ══════════ */}
           {(system === 'unc' || system === 'unf') && unifiedSpec && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>{unifiedSpec.label} ({unifiedSpec.system.toUpperCase()})</p>
-                <p className={s.heroValue}>탭드릴 약 <strong>{unifiedSpec.tapDrillMm}mm</strong></p>
+                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(unifiedSpec.tapDrillMm)} />mm</strong></p>
                 <p className={s.heroSub}>외경 {unifiedSpec.diameterInch}&quot; ({unifiedSpec.diameterMm.toFixed(2)}mm) · {unifiedSpec.tpi} TPI</p>
               </div>
 
@@ -459,9 +460,9 @@ export default function ScrewClient() {
           {/* ══════════ 결과 — 파이프 ══════════ */}
           {(system === 'pt' || system === 'npt') && pipeSpec && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>{pipeSpec.label}</p>
-                <p className={s.heroValue}>탭드릴 약 <strong>{pipeSpec.tapDrillMm}mm</strong></p>
+                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(pipeSpec.tapDrillMm)} />mm</strong></p>
                 <p className={s.heroSub}>외경 {pipeSpec.outerDiameterMm}mm · 산둘레 {pipeSpec.threadsPerInch}/인치</p>
               </div>
 
@@ -492,11 +493,11 @@ export default function ScrewClient() {
           )}
           {(system === 'wood' || system === 'drywall') && woodDiameter !== null && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>{system === 'wood' ? '목재피스' : '석고피스'} {woodDiameter}×{woodLength ?? '—'}mm</p>
                 <p className={s.heroValue}>
                   파일럿홀 약 <strong>
-                    {system === 'wood' ? `${woodPilot.toFixed(1)}mm` : '불필요'}
+                    {system === 'wood' ? <><RollingNumber value={woodPilot.toFixed(1)} />mm</> : '불필요'}
                   </strong>
                 </p>
                 <p className={s.heroSub}>

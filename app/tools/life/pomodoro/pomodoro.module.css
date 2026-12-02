@@ -2,23 +2,23 @@
 .wrap { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
 
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; box-sizing: border-box; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
 /* ── 탭 ── */
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 4px; }
-.tabBtn { background: transparent; border: 1px solid transparent; border-radius: var(--radius-s); padding: 9px 4px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }@media (hover: hover) {
+.tabBtn { background: transparent; border: 1px solid transparent; border-radius: var(--radius-s); padding: 9px 4px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
 }
 .tabBtnActive { background: var(--bg3); color: var(--text); border-color: var(--border); }
 
 /* ── 작업 입력 ── */
-.taskInput { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--text); font-family: var(--font-sans); box-sizing: border-box; }
+.taskInput { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 15px; color: var(--text); font-family: var(--font-sans); box-sizing: border-box; }
 .taskInput:focus { outline: none; border-color: var(--accent); }
 .taskInput::placeholder { color: var(--muted); }
 
 /* ── 페이즈 선택 ── */
 .phaseRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.phaseBtn { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px; color: var(--muted); cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }@media (hover: hover) {
+.phaseBtn { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 15px; color: var(--muted); cursor: pointer; font-family: var(--font-sans); transition: all 0.15s; }@media (hover: hover) {
   .phaseBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
 .phaseBtnActive { background: var(--bg2); font-weight: 600; }
@@ -26,10 +26,10 @@
 /* ── 원형 타이머 ── */
 .timerWrap { position: relative; width: 240px; height: 240px; margin: 12px auto; }
 .timerCenter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.timerPhase { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.timerPhase { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
 .timerTime { font-family: var(--font-sans); font-size: 50px; font-weight: 800; color: var(--text); letter-spacing: -2px; line-height: 1; }
-.timerCycle { font-size: 12px; color: var(--muted); }
-.timerTask { font-size: 12px; color: var(--muted); max-width: 180px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.timerCycle { font-size: 14px; color: var(--muted); }
+.timerTask { font-size: 14px; color: var(--muted); max-width: 180px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
 
 /* ── 컨트롤 ── */
 .controls { display: flex; align-items: center; justify-content: center; gap: 16px; }
@@ -44,24 +44,24 @@
 .statsRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .statItem { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 10px; text-align: center; }
 .statNum { font-family: var(--font-sans); font-size: 24px; font-weight: 800; color: var(--text); }
-.statLabel { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.statLabel { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 /* ── 일일 목표 진행바 ── */
 .goalRow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.goalLabel { font-size: 12px; color: var(--muted); }
+.goalLabel { font-size: 14px; color: var(--muted); }
 .goalDots { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
 .goalDot { width: 16px; height: 16px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); }
 .goalDotDone { background: var(--accent); border-color: var(--accent); }
 
 /* ── 키보드 단축키 ── */
 .kbdRow { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.kbd { font-family: var(--font-sans); font-size: 11px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; color: var(--muted); }
+.kbd { font-family: var(--font-sans); font-size: 13px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; color: var(--muted); }
 .kbd strong { color: var(--text); margin-right: 4px; }
 
 /* ── 설정 ── */
 .settingsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .settingItem { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.settingLabel { font-size: 12px; color: var(--muted); }
+.settingLabel { font-size: 14px; color: var(--muted); }
 .settingRow { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .settingBtn { width: 28px; height: 28px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; font-size: 16px; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; flex-shrink: 0; }@media (hover: hover) {
   .settingBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -74,10 +74,10 @@
   .presetCard:hover { border-color: var(--border-hover); }
 }
 .presetCardActive { border-color: var(--accent); background: var(--bg2); }
-.presetTitle { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.presetTime { font-family: var(--font-sans); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
-.presetDesc { font-size: 11px; color: var(--muted); line-height: 1.5; }
-.presetBadge { position: absolute; top: 8px; right: 8px; font-size: 11px; background: var(--accent-strong); color: #ffffff; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.presetTitle { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.presetTime { font-family: var(--font-sans); font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+.presetDesc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.presetBadge { position: absolute; top: 8px; right: 8px; font-size: 13px; background: var(--accent-strong); color: #ffffff; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
 
 /* ── 알림음 ── */
 .soundList { display: flex; flex-direction: column; gap: 6px; }
@@ -86,17 +86,17 @@
 }
 .soundRowActive { border-color: var(--accent); background: var(--bg2); }
 .soundSelect { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; background: transparent; border: none; padding: 0; margin: 0; cursor: pointer; font-family: var(--font-sans); text-align: left; }
-.soundName { display: block; font-size: 13px; color: var(--text); font-weight: 500; }
-.soundDesc { display: block; font-size: 11px; color: var(--muted); }
-.soundTest { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 11px; color: var(--muted); cursor: pointer; transition: all 0.15s; }@media (hover: hover) {
+.soundName { display: block; font-size: 15px; color: var(--text); font-weight: 500; }
+.soundDesc { display: block; font-size: 13px; color: var(--muted); }
+.soundTest { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 13px; color: var(--muted); cursor: pointer; transition: all 0.15s; }@media (hover: hover) {
   .soundTest:hover { color: var(--text); border-color: var(--border-hover); }
 }
 
 /* ── 토글 옵션 ── */
 .optionRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
 .optionRow + .optionRow { border-top: 1px solid var(--border); }
-.optionLabel { font-size: 13px; color: var(--text); }
-.optionDesc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.optionLabel { font-size: 15px; color: var(--text); }
+.optionDesc { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .toggle { width: 40px; height: 22px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill); position: relative; cursor: pointer; transition: all 0.15s; flex-shrink: 0; appearance: none; -webkit-appearance: none; padding: 0; }
 .toggleOn { background: var(--accent); border-color: var(--accent); }
 .toggleDot { width: 16px; height: 16px; background: var(--bg2); border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: all 0.15s; }
@@ -104,33 +104,33 @@
 
 /* ── 통계 탭 ── */
 .bigStat { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 18px 20px; }
-.bigStatLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.bigStatLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
 .bigStatValue { font-family: var(--font-sans); font-size: 28px; font-weight: 800; color: var(--text); }
-.bigStatHint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.bigStatHint { font-size: 14px; color: var(--muted); margin-top: 4px; }
 
 .barChart { display: flex; align-items: flex-end; gap: 4px; height: 100px; padding: 8px 0 4px; }
 .barCol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .bar { width: 100%; background: var(--bg3); border-radius: 4px 4px 0 0; min-height: 4px; transition: all 0.3s; }
-.barLabel { font-size: 11px; color: var(--muted); }
+.barLabel { font-size: 13px; color: var(--muted); }
 
 .insightCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
 .insightIcon { font-size: 22px; flex-shrink: 0; }
-.insightTitle { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.insightDesc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.insightTitle { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.insightDesc { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 .historyList { display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; }
 .historyRow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s); }
-.historyTime { font-family: var(--font-sans); font-size: 11px; color: var(--muted); flex-shrink: 0; min-width: 60px; }
-.historyTask { font-size: 12px; color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.historyDur { font-family: var(--font-sans); font-size: 11px; color: var(--accent); flex-shrink: 0; }
+.historyTime { font-family: var(--font-sans); font-size: 13px; color: var(--muted); flex-shrink: 0; min-width: 60px; }
+.historyTask { font-size: 14px; color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.historyDur { font-family: var(--font-sans); font-size: 13px; color: var(--accent); flex-shrink: 0; }
 
 /* ── 가이드 ── */
 .guideCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
 .guideEmoji { font-size: 22px; flex-shrink: 0; }
-.guideTitle { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.guideDesc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.guideTitle { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.guideDesc { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
-.emptyState { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 13px; }
+.emptyState { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 15px; }
 
 @media (max-width: 640px) {
   /* iOS 포커스 줌 방지 (입력 폰트 16px 이상) */
@@ -142,5 +142,5 @@
   .presetGrid { grid-template-columns: 1fr; }
   .timerWrap { width: 220px; height: 220px; }
   .timerTime { font-size: 44px; }
-  .tabBtn { font-size: 11px; }
+  .tabBtn { font-size: 13px; }
 }

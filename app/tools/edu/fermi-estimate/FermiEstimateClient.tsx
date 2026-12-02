@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './fermi-estimate.module.css'
 
@@ -428,7 +429,7 @@ export default function FermiEstimateClient() {
       return (
         <div className={s.card} style={{ textAlign: 'center', padding: 30 }}>
           <p style={{ fontSize: 32, marginBottom: 8 }}>🧮</p>
-          <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.85 }}>
+          <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.85 }}>
             템플릿을 선택하거나 변수를 추가해 추정을 시작하세요.
           </p>
         </div>
@@ -438,10 +439,10 @@ export default function FermiEstimateClient() {
     // 계산식 문자열
     const calcStr = vars.map(v => `${v.name} ${formatNumber(v.value)}`).join(' × ')
     return (
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <p className={s.heroLead}>{question || '추정 결과'} (기준 시나리오)</p>
         <div>
-          <span className={s.heroNum}>약 {f.value}</span>
+          <span className={s.heroNum}>약 <RollingNumber value={f.value} /></span>
           <span className={s.heroUnit}>{f.unit}{resultUnit && ` ${resultUnit}`}</span>
         </div>
         <p className={s.heroSub}>
@@ -590,7 +591,7 @@ export default function FermiEstimateClient() {
                   type="button"
                 >
                   {c.label}<br />
-                  <small style={{ fontSize: 11, opacity: 0.7 }}>
+                  <small style={{ fontSize: 13, opacity: 0.7 }}>
                     {TEMPLATES.filter(t => t.category === c.key).length}개
                   </small>
                 </button>
@@ -644,7 +645,7 @@ export default function FermiEstimateClient() {
             />
             <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 100px', gap: 8 }}>
               <span className={s.subLabel}>결과 단위 (선택)</span>
-              <span style={{ fontSize: 11, color: 'var(--muted)', textAlign: 'right' }}>예: 잔/일, 명, 톤</span>
+              <span style={{ fontSize: 13, color: 'var(--muted)', textAlign: 'right' }}>예: 잔/일, 명, 톤</span>
             </div>
             <input
               className={s.varUnitInput}
@@ -687,7 +688,7 @@ export default function FermiEstimateClient() {
           {vars.length === 0 || !scenarios ? (
             <div className={s.card} style={{ textAlign: 'center', padding: 30 }}>
               <p style={{ fontSize: 32, marginBottom: 8 }}>📊</p>
-              <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.85 }}>
+              <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.85 }}>
                 먼저 <strong style={{ color: 'var(--teal-600)' }}>템플릿 시작</strong> 또는 <strong style={{ color: 'var(--teal-600)' }}>자유 추정</strong> 탭에서 추정을 입력해주세요.
               </p>
             </div>
@@ -752,7 +753,7 @@ export default function FermiEstimateClient() {
                       )
                     })}
                   </div>
-                  <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
                     💡 가장 민감한 변수에 대해서는 더 정확한 데이터를 찾는 것이 추정 정확도 향상에 효과적입니다.
                   </p>
                 </div>
@@ -794,7 +795,7 @@ export default function FermiEstimateClient() {
           <div className={s.libraryAddBox}>
             <p className={s.libTitle}>현재 추정 저장</p>
             {vars.length === 0 || baseResult === null ? (
-              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
+              <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
                 자유 추정 탭에서 변수를 입력한 후 저장할 수 있습니다.
               </p>
             ) : (
@@ -813,7 +814,7 @@ export default function FermiEstimateClient() {
                     + 저장
                   </button>
                 </div>
-                <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8 }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8 }}>
                   현재 결과: 약 {formatLargeNumber(baseResult).value} {formatLargeNumber(baseResult).unit}{resultUnit && ` ${resultUnit}`}
                 </p>
               </>
@@ -842,7 +843,7 @@ export default function FermiEstimateClient() {
                         <span className={s.libItemDate}>{date}</span>
                       </div>
                       <p className={s.libItemValue}>약 {f.value} {f.unit}{item.resultUnit && ` ${item.resultUnit}`}</p>
-                      <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
+                      <p style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
                         {item.formula} · 변수 {item.variables.length}개
                       </p>
                       <div className={s.libItemActions}>

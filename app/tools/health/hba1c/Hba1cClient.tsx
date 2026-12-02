@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   a1cToEag, eagToA1c, mgdlToMmol, bandForA1c, buildRefTable, roundScrub,
   A1C_MIN, A1C_MAX, EAG_MIN, EAG_MAX,
@@ -88,16 +89,16 @@ export default function Hba1cClient() {
 
       {/* 결과 */}
       {result ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <div className={s.resultGrid}>
             <div className={s.resItem}>
               <span className={s.resLabel}>당화혈색소</span>
-              <span className={s.resValue}>{fmt1(result.a1c)}<small>%</small></span>
+              <span className={s.resValue}><RollingNumber value={fmt1(result.a1c)} /><small>%</small></span>
             </div>
             <div className={s.resArrow} aria-hidden>↔</div>
             <div className={s.resItem}>
               <span className={s.resLabel}>추정 평균혈당</span>
-              <span className={s.resValue}>{fmt0(result.eagMg)}<small>mg/dL</small></span>
+              <span className={s.resValue}><RollingNumber value={fmt0(result.eagMg)} /><small>mg/dL</small></span>
               <span className={s.resSub}>{fmt1(result.eagMmol)} mmol/L</span>
             </div>
           </div>

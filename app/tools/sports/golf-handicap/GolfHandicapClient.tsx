@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './golf-handicap.module.css'
@@ -134,10 +135,10 @@ function HandicapIndexTab({
       {/* 히어로 결과 */}
       <div role="status">
         {handicapIndex !== null && grade && (
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <div className={s.heroLeft}>
               <div className={s.heroLabel}>Handicap Index</div>
-              <div className={s.heroNum}>{fmtIndex(handicapIndex)}</div>
+              <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
               <div className={s.heroSub}>
                 {validRounds.length}라운드 중 최저 {usedCount}개 평균
                 {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
@@ -154,7 +155,7 @@ function HandicapIndexTab({
       <div className={s.card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
           <span className={s.cardLabel} style={{ margin: 0 }}>라운드 기록 ({rounds.length}/20)</span>
-          <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
+          <span style={{ fontSize: '13px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
             사용 {validRounds.length > 0 ? usedCount : 0}개
           </span>
         </div>
@@ -209,12 +210,12 @@ function HandicapIndexTab({
                       onClick={() => setHoles(r.id, 9)}
                     >9홀</button>
                   </div>
-                  <span style={{ fontSize: '11px', color: 'var(--muted)' }}>디퍼런셜</span>
+                  <span style={{ fontSize: '13px', color: 'var(--muted)' }}>디퍼런셜</span>
                   <span className={`${s.roundDiff} ${r.diff !== null ? getDiffClass(r.diff) : ''}`}>
                     {r.diff !== null ? r.diff.toFixed(1) : '—'}
                   </span>
                   {looksLike18HoleCr(parseFloat(r.cr), r.holes === 9) && (
-                    <span style={{ fontSize: '11px', color: 'var(--warning)' }}>18홀 CR로 보고 계산</span>
+                    <span style={{ fontSize: '13px', color: 'var(--warning)' }}>18홀 CR로 보고 계산</span>
                   )}
                 </div>
               </div>
@@ -234,7 +235,7 @@ function HandicapIndexTab({
         </div>
 
         {rounds.length > 0 && rounds.length < 3 && (
-          <p style={{ fontSize: '12px', color: 'var(--warning)', marginTop: '10px', textAlign: 'center' }}>
+          <p style={{ fontSize: '14px', color: 'var(--warning)', marginTop: '10px', textAlign: 'center' }}>
             핸디캡 지수 계산에는 최소 3라운드가 필요합니다. ({3 - rounds.length}라운드 더 입력)
           </p>
         )}
@@ -247,7 +248,7 @@ function HandicapIndexTab({
           style={{
             background: 'var(--bg2)', border: '1px solid var(--accent)',
             borderRadius: '10px', padding: '12px', color: 'var(--accent-ink)',
-            fontSize: '13px', fontFamily: 'var(--font-sans)', cursor: 'pointer',
+            fontSize: '15px', fontFamily: 'var(--font-sans)', cursor: 'pointer',
             fontWeight: 500,
           }}
         >
@@ -590,14 +591,14 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
           </div>
 
           {stableFilled > 0 && (
-            <div className={s.stableTotal}>
+            <div className={`${s.stableTotal} ui-receipt`}>
               <div>
                 <div className={s.stableTotalLabel}>스태블포드 총점</div>
-                <div style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '2px' }}>
+                <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '2px' }}>
                   {stableFilled}홀 입력 · 코스 핸디캡 {isNaN(ch) ? 0 : ch}타 분배
                 </div>
               </div>
-              <div className={s.stableTotalNum}>{stableTotal}pt</div>
+              <div className={s.stableTotalNum}><RollingNumber value={String(stableTotal)} />pt</div>
             </div>
           )}
 
@@ -844,10 +845,10 @@ function RecordsTab() {
 
       {/* 현재 핸디캡 (없으면 안내) */}
       {currentIndex !== null && (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <div className={s.heroLeft}>
             <div className={s.heroLabel}>현재 핸디캡 지수 (저장된 {records.length}라운드 기준)</div>
-            <div className={s.heroNum}>{fmtIndex(currentIndex)}</div>
+            <div className={s.heroNum}><RollingNumber value={fmtIndex(currentIndex)} /></div>
           </div>
         </div>
       )}
@@ -988,7 +989,7 @@ function RecordsTab() {
 
         {courses.length > 0 && (
           <div style={{ marginTop: 14 }}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>저장된 골프장 ({courses.length})</p>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>저장된 골프장 ({courses.length})</p>
             <div className={s.savedCourseList}>
               {courses.map(c => (
                 <div key={c.id} className={s.savedCourseItem}>
@@ -1041,11 +1042,11 @@ function RecordsTab() {
                   const d = calcDifferential(r.grossScore, r.cr, r.slope, r.is9Holes)
                   return (
                     <tr key={r.id}>
-                      <td style={{ fontSize: 12, fontFamily: 'var(--font-sans)', color: 'var(--muted)' }}>
+                      <td style={{ fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--muted)' }}>
                         {r.date || '—'}
-                        {r.is9Holes && <span style={{ marginLeft: 4, color: 'var(--warning)', fontSize: 11 }}>9H</span>}
+                        {r.is9Holes && <span style={{ marginLeft: 4, color: 'var(--warning)', fontSize: 13 }}>9H</span>}
                       </td>
-                      <td style={{ fontSize: 12, color: 'var(--text)' }}>{r.course ?? '—'}</td>
+                      <td style={{ fontSize: 14, color: 'var(--text)' }}>{r.course ?? '—'}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.grossScore}</td>
                       <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--accent-ink)' }}>
                         {Number.isFinite(d) ? d.toFixed(1) : '—'}
@@ -1053,7 +1054,7 @@ function RecordsTab() {
                       <td>
                         <button type="button" aria-label={`${r.date || '날짜 없음'} ${r.course ?? ''} 라운드 삭제`}
                           onClick={() => handleDeleteRound(r.id)}
-                          style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 14 }}>×</button>
+                          style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 15 }}>×</button>
                       </td>
                     </tr>
                   )

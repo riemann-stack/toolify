@@ -10,7 +10,7 @@
   padding: 18px 20px;
 }
 .cardLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -19,7 +19,7 @@
   display: block;
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 8px;
@@ -35,7 +35,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -60,14 +60,13 @@
 }
 .heroBigItem { text-align: center; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(48px, 12vw, 80px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--red-600);
   letter-spacing: -2px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 24px rgba(220,38,38,0.20);
 }
 .heroUnit {
   font-size: 18px;
@@ -77,7 +76,7 @@
   margin-top: 2px;
 }
 .heroSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -90,7 +89,7 @@
   flex-wrap: wrap;
 }
 .priceSource {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -99,7 +98,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -118,7 +117,7 @@
 }
 .numField label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
   font-weight: 600;
@@ -179,18 +178,18 @@
   border-color: var(--accent);
 }
 .profileTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .profileActive .profileTitle { color: var(--accent); }
 .profileDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 2px;
 }
 .profileMeta {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -210,7 +209,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -253,7 +252,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-weight: 800;
 }
@@ -264,13 +263,13 @@
 }
 .variantText { min-width: 0; flex: 1; }
 .variantName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .variantDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -279,7 +278,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -297,14 +296,14 @@
   border-bottom: 1px solid var(--border);
 }
 .catName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0.02em;
   font-family: var(--font-sans);
 }
 .catTotal {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   font-family: var(--font-sans);
@@ -331,7 +330,7 @@
   gap: 8px;
 }
 .ingName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -341,7 +340,7 @@
 }
 .ingAmt {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -358,7 +357,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   text-align: right;
@@ -367,12 +366,12 @@
 }
 .ingPriceInput:focus { border-color: var(--accent); }
 .ingPriceUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
 .ingLive {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--emerald-600);
   background: rgba(16,185,129,0.18);
   padding: 2px 6px;
@@ -382,7 +381,7 @@
 }
 .ingTotal {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -399,7 +398,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
@@ -419,7 +418,7 @@
   border: none;
   border-radius: 10px;
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -449,7 +448,7 @@
 .timelinePost { border-left: 3px solid var(--accent); }
 .timelineDay {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
   text-align: center;
@@ -460,11 +459,11 @@
 }
 .timelinePre .timelineDay { color: var(--cyan-600); }
 .timelinePost .timelineDay { color: var(--accent); }
-.timelineBody { font-size: 13px; line-height: 1.6; }
+.timelineBody { font-size: 15px; line-height: 1.6; }
 .timelineLabel {
   font-weight: 700;
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   margin-bottom: 2px;
 }
@@ -488,7 +487,7 @@
   gap: 8px;
 }
 .tipList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding-left: 18px;

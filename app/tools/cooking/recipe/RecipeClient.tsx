@@ -294,7 +294,7 @@ function ScaleTab() {
 
         {/* 양념 자동 인식 안내 */}
         {ingredients.some(i => isSeasoning(i.name)) && (
-          <p style={{ fontSize: 12, color: 'var(--orange-600)', marginTop: 8, lineHeight: 1.6, fontFamily: 'var(--font-sans)' }}>
+          <p style={{ fontSize: 14, color: 'var(--orange-600)', marginTop: 8, lineHeight: 1.6, fontFamily: 'var(--font-sans)' }}>
             🌶️ 양념·향신료가 자동 감지되었습니다. &quot;양념 자동 보정&quot;이 활성화된 경우 인분 늘릴 때 보정값이 적용됩니다.
           </p>
         )}
@@ -457,11 +457,11 @@ function ConvertTab() {
         </div>
 
         {info ? (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
             ✓ <strong style={{ color: 'var(--text)' }}>{info.name}</strong> 인식됨 — 밀도 {info.gPerMl} g/ml{info.isSeasoning && ' · 🌶️ 양념'}
           </p>
         ) : (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
             ⚠️ 재료 밀도 정보 없음 — 부피 ↔ 무게 변환은 물(1.0 g/ml)로 가정됩니다.
           </p>
         )}
@@ -490,7 +490,7 @@ function ConvertTab() {
               })}
             </div>
           ) : (
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75, fontFamily: 'var(--font-sans)', margin: 0 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.75, fontFamily: 'var(--font-sans)', margin: 0 }}>
               {isCountUnit
                 ? <>⚠️ <strong style={{ color: 'var(--text)' }}>개·반 개·쪽·단</strong> 같은 개수 단위는 무게·부피로 변환할 수 없습니다. <strong style={{ color: 'var(--text)' }}>g·ml·컵·큰술</strong> 등으로 입력해 주세요.</>
                 : <>변환할 수 있는 결과가 없습니다. 재료명·양·단위를 확인해 주세요.</>}
@@ -524,7 +524,7 @@ function ConvertTab() {
       {/* 단위 정보 */}
       <div className={s.card}>
         <label className={s.cardLabel}>단위 정보</label>
-        <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 2, listStyle: 'none', padding: 0, margin: 0, fontFamily: 'var(--font-sans)' }}>
+        <ul style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 2, listStyle: 'none', padding: 0, margin: 0, fontFamily: 'var(--font-sans)' }}>
           <li>· <strong style={{ color: 'var(--text)' }}>한국 1컵</strong> = 200ml (계량컵 표준)</li>
           <li>· <strong style={{ color: 'var(--text)' }}>미국 1컵</strong> = 240ml</li>
           <li>· <strong style={{ color: 'var(--text)' }}>1큰술 (Tbsp)</strong> = 15ml</li>
@@ -678,7 +678,7 @@ function SavedTab({ active }: { active: boolean }) {
           내 레시피
           <span className={s.cardLabelHint}>{recipes.length}개 저장됨</span>
         </label>
-        <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
+        <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
           자주 만드는 레시피를 브라우저에 저장하고 인분 변경·복제·메모 관리. <strong style={{ color: 'var(--text)' }}>localStorage</strong>에 저장되므로 캐시 삭제 시 사라질 수 있습니다 — 중요 레시피는 백업 권장.
         </p>
         {!showForm && (
@@ -901,7 +901,7 @@ function ShoppingTab({ active }: { active: boolean }) {
           장보기 리스트
           <span className={s.cardLabelHint}>여러 레시피 재료 합산</span>
         </label>
-        <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
+        <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
           이번 주 만들 레시피를 추가하면 마트 코너별(채소·육류·유제품 등)로 정리된 합산 장보기 리스트가 생성됩니다.
           {allRecipes.length === 0 && ` [내 레시피] 탭에 저장된 레시피와 ${RECIPE_PRESETS.length}가지 프리셋 모두 사용 가능합니다.`}
         </p>
@@ -915,7 +915,7 @@ function ShoppingTab({ active }: { active: boolean }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <input className={s.textInput} type="number" inputMode="decimal" min={0.5} max={50} step={0.5}
               aria-label="추가할 레시피 인분" value={pickPeople} onChange={e => setPickPeople(e.target.value)} />
-            <span style={{ fontSize: 13, color: 'var(--muted)', whiteSpace: 'nowrap' }}>인분</span>
+            <span style={{ fontSize: 15, color: 'var(--muted)', whiteSpace: 'nowrap' }}>인분</span>
           </div>
         </div>
         <button className={s.bigBtn} onClick={handleAdd} disabled={!loaded}>+ 추가</button>
@@ -987,7 +987,7 @@ function ShoppingTab({ active }: { active: boolean }) {
               </div>
             </div>
           ))}
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
             ⚠️ 같은 재료라도 단위가 다르면(g vs ml) 합산되지 않습니다. 같은 단위로 입력하면 자동 합산됩니다.
           </p>
         </div>

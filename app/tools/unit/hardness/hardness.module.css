@@ -11,7 +11,7 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -20,7 +20,7 @@
 }
 .accent { color: var(--accent); }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 10px 0 0;
@@ -58,7 +58,7 @@
   color: var(--text);
 }
 .scaleFull {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
 }
@@ -69,14 +69,14 @@
 .scaleBtnActive .scaleName,
 .scaleBtnActive .scaleFull { color: var(--accent-ink); }
 .scaleDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0 0 4px;
 }
 .scaleDesc strong { color: var(--accent); }
 .scaleMeta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 4px 0 0;
   line-height: 1.7;
@@ -109,7 +109,7 @@
 .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .input:focus { border-color: var(--accent); }
 .unit {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -118,7 +118,7 @@
 .warn {
   margin: 8px 0 0;
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--warning);
   background: rgba(217,119,6,0.14);
   border: 1px solid rgba(217,119,6,0.30);
@@ -137,7 +137,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -181,14 +181,14 @@
 }
 .resName {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--muted);
   letter-spacing: 0.05em;
 }
 .resCardInput .resName { color: var(--accent); }
 .inputTag {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
   color: #ffffff;
@@ -212,12 +212,12 @@
   margin-left: 4px;
 }
 .resFull {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .resRange {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--warning);
   font-family: var(--font-sans);
   margin-top: 2px;
@@ -243,13 +243,13 @@
 }
 .refMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .refName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
 }
 .refRowMatch .refName { color: var(--accent); font-weight: 700; }
 .refNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.4;
 }
@@ -267,13 +267,13 @@
   font-variant-numeric: tabular-nums;
 }
 .refHrc small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
 .refRowMatch .refHrc strong { color: var(--accent); }
 .refMatchBadge {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
   color: #ffffff;
@@ -293,7 +293,7 @@
   grid-template-columns: 32px 1fr 100px 1.5fr;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   padding: 6px 4px;
   border-bottom: 1px dashed var(--border);
@@ -305,7 +305,7 @@
 }
 .mohsNum {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--accent);
   text-align: center;
@@ -314,9 +314,9 @@
 .mohsHv {
   font-family: var(--font-sans);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
-.mohsNote { color: var(--muted); font-size: 12px; }
+.mohsNote { color: var(--muted); font-size: 14px; }
 
 /* ── Shore ── */
 .shoreCard {
@@ -328,12 +328,12 @@
 }
 .shoreTitle {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--cat-art);
   margin-bottom: 6px;
 }
 .shoreBody {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   margin: 0;

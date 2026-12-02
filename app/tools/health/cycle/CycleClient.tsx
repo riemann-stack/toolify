@@ -341,7 +341,7 @@ export default function CycleClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>다음 생리 예정일</p>
                 <p className={s.heroValue}>{fmtKor(result.nextPeriodDate)}</p>
                 <p className={s.heroDDay}>
@@ -670,7 +670,7 @@ export default function CycleClient() {
 
               <div className={s.card}>
                 <span className={s.cardLabel}>임신 테스트기 시점 안내</span>
-                <p style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7, margin: 0 }}>
                   임신 테스트기는 보통 <strong style={{ color: 'var(--accent)' }}>생리 예정일 이후가 더 정확</strong>합니다.
                   너무 이른 검사는 음성이 나와도 확정 X. 양성·음성 관계없이 정확한 진단은 산부인과 상담.
                 </p>
@@ -750,10 +750,10 @@ export default function CycleClient() {
           {analysis && analysis.cycles.length > 0 && analysis.count >= 2 && (
             <div className={`${s.card} ${analysis.isRegular ? s.analysisGood : s.analysisCaution}`}>
               <span className={s.cardLabel}>누적 주기 분석 ({analysis.count}회)</span>
-              <p style={{ fontSize: 14, color: 'var(--text)', margin: '0 0 8px' }}>
+              <p style={{ fontSize: 15, color: 'var(--text)', margin: '0 0 8px' }}>
                 최근 {analysis.cycles.length}개 주기: {analysis.cycles.join('·')}일
               </p>
-              <p style={{ fontSize: 14, color: 'var(--text)', margin: '0 0 8px' }}>
+              <p style={{ fontSize: 15, color: 'var(--text)', margin: '0 0 8px' }}>
                 평균 <strong style={{ color: 'var(--accent-ink)' }}>{analysis.avg.toFixed(1)}일</strong> · 변동폭 ±{(analysis.variance / 2).toFixed(1)}일
               </p>
               <p className={analysis.isRegular ? s.analysisOk : s.analysisWarn}>

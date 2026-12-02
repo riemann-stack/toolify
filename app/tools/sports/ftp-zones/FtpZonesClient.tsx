@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { TEST_METHODS, calcFtp, fmtWkg } from './ftpZonesData'
 import s from './ftp-zones.module.css'
 
@@ -62,9 +63,9 @@ export default function FtpZonesClient() {
 
       {/* 결과 */}
       {result ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <p className={s.resultLabel}>추정 FTP (기능적 역치 파워)</p>
-          <p className={s.hero}>{fmt(result.ftp)}<span className={s.heroUnit}>W</span></p>
+          <p className={s.hero}><RollingNumber value={fmt(result.ftp)} /><span className={s.heroUnit}>W</span></p>
           {result.wkg !== null && (
             <p className={s.resultSub}>
               <strong>{fmtWkg(result.wkg)} W/kg</strong> · {result.grade}

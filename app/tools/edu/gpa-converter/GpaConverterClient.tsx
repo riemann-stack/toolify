@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './gpaConverter.module.css'
 import {
   SCALES, METHODS, KOREAN_UNIS, LETTER_TABLE, KR_SCALES,
@@ -162,12 +163,12 @@ export default function GpaConverterClient() {
       {/* 히어로 — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
       <div role="status">
       {valid && (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <div className={s.heroLabel}>{METHODS.find(m => m.id === activeMethod)?.name} 결과</div>
           <div className={s.heroRow}>
             <div className={s.heroBlock}>
               <div className={s.heroSub}>미국 4.0 GPA</div>
-              <div className={s.heroNum}>{active.usGpa.toFixed(2)}</div>
+              <div className={s.heroNum}><RollingNumber value={active.usGpa.toFixed(2)} /></div>
               <div className={s.heroNote}>평어 <strong>{active.letter}</strong></div>
             </div>
             <div className={s.heroDivider} />

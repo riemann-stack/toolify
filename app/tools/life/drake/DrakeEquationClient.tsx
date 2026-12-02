@@ -386,7 +386,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
       </div>
 
       {/* 결과 히어로 */}
-      <div className={`${styles.hero} ${styles['heroTone_' + tone]}`}>
+      <div className={`${styles.hero} ${styles['heroTone_' + tone]} ui-receipt`}>
         <div className={styles.heroLabel}>교신 가능한 문명 수 (N)</div>
         <CountUp value={N} />
         <div className={styles.heroUnit}>개의 문명</div>

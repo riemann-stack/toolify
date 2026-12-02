@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -29,7 +29,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -68,7 +68,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -96,7 +96,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
@@ -129,9 +129,9 @@
 @media (max-width: 480px) {
   .inputGrid3 { gap: 4px; }
   .inputGrid3 .inputCell { padding: 8px 8px; }
-  .inputGrid3 .inputLabel { font-size: 11px; }
+  .inputGrid3 .inputLabel { font-size: 13px; }
   .inputGrid3 .bigInput { font-size: 17px; }
-  .inputGrid3 .unit { font-size: 11px; }
+  .inputGrid3 .unit { font-size: 13px; }
   .inputGrid3 .genderBtn { padding: 7px 4px; font-size: 16px; }
 }
 .inputCell {
@@ -141,7 +141,7 @@
   padding: 12px 14px;
 }
 .inputLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 4px;
   letter-spacing: 0.04em;
@@ -167,7 +167,7 @@
 .bigInput::-webkit-outer-spin-button,
 .bigInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
 .bigInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
-.unit { font-size: 13px; color: var(--muted); }
+.unit { font-size: 15px; color: var(--muted); }
 
 .dateInput {
   width: 100%;
@@ -191,7 +191,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -239,14 +239,14 @@
   padding: 16px 20px;
 }
 .recommendLead {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--emerald-600);
   font-weight: 700;
   margin-bottom: 8px;
   letter-spacing: 0.04em;
 }
 .recommendBody {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -262,14 +262,14 @@
   animation: fadeUp 0.3s ease;
 }
 .heroLead {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 64px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -2px;
   line-height: 1;
@@ -283,7 +283,7 @@
   vertical-align: middle;
 }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 10px;
   line-height: 1.7;
@@ -319,21 +319,21 @@
   border-color: var(--accent);
 }
 .ladderName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
 }
 .ladderCurrent .ladderName { color: var(--accent); font-weight: 700; }
 .ladderLimit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
   white-space: nowrap;
 }
 .ladderTag {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
   padding: 3px 9px;
@@ -361,7 +361,7 @@
   text-align: center;
 }
 .kpiLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 4px;
 }
@@ -382,7 +382,7 @@
   display: inline-block;
   padding: 7px 16px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
   margin-bottom: 8px;
@@ -400,7 +400,7 @@
 .scheduleTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .scheduleTable th, .scheduleTable td {
   padding: 9px 10px;
@@ -408,7 +408,7 @@
   text-align: left;
 }
 .scheduleTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -437,7 +437,7 @@
   display: inline-block;
   padding: 2px 9px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
@@ -452,7 +452,7 @@
   border: 2px solid rgba(220,38,38,0.45);
   border-radius: var(--radius-card);
   padding: 16px 20px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   display: flex;
@@ -478,13 +478,13 @@
   padding: 12px 14px;
 }
 .policyTitle {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 4px;
 }
 .policyBody {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -494,7 +494,7 @@
 .classTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .classTable th, .classTable td {
   padding: 9px 10px;
@@ -502,7 +502,7 @@
   text-align: left;
 }
 .classTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -517,7 +517,7 @@
   white-space: nowrap;
 }
 .classTable td:nth-child(2) {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .clickableRow { cursor: pointer; transition: background 0.12s; }@media (hover: hover) {
@@ -533,7 +533,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

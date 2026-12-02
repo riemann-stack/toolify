@@ -4,6 +4,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './buildup.module.css'
 import {
@@ -446,9 +447,9 @@ export default function BuildupClient() {
             return (
               <>
                 {/* 히어로 */}
-                <div className={s.hero} role="status">
+                <div className={`${s.hero} ui-receipt`} role="status">
                   <p className={s.heroLabel}>{sessionKm.toFixed(1)}km {PROFILE_LABEL[profile]}</p>
-                  <p className={s.heroValue}>약 {fmtHMS(sessionSec)}</p>
+                  <p className={s.heroValue}>약 <RollingNumber value={fmtHMS(sessionSec)} /></p>
                   <p className={s.heroSub}>
                     평균 {fmtPace(sessionAvg)}/km · {result.segments.length}구간
                     {(warmupNumKm > 0 || cooldownNumKm > 0) &&
@@ -588,9 +589,9 @@ export default function BuildupClient() {
 
           {vdot && (
             <>
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLabel}>VDOT 추정</p>
-                <p className={s.heroValue}>{vdot.toFixed(1)}</p>
+                <p className={s.heroValue}><RollingNumber value={vdot.toFixed(1)} /></p>
                 <p className={s.heroSub}>{refDist.toUpperCase()} {refTime} 기준</p>
               </div>
 

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './fruit-syrup.module.css'
@@ -254,7 +255,7 @@ export default function FruitSyrupClient() {
           </div>
         )}
         {ratio < 1.0 && (
-          <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '10px 0 0', fontWeight: 600, color: ratio < 0.8 ? 'var(--danger)' : 'var(--warning)' }}>
+          <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '10px 0 0', fontWeight: 600, color: ratio < 0.8 ? 'var(--danger)' : 'var(--warning)' }}>
             {ratio < 0.8
               ? '⚠️ 보존에 필요한 설탕이 부족합니다 (권장 최소 1:0.8). 발효·부패 위험이 큽니다.'
               : '⚠️ 저당 비율 — 반드시 냉장 보관하고 1~2개월 내 소비하세요. 아래 소비기한이 자동 단축됩니다.'}
@@ -269,9 +270,9 @@ export default function FruitSyrupClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>{fruit.name} {fmtG(weight)}g 에 필요한 설탕</div>
-        <div className={s.heroNum}>{fmtG(calc.sugar)}<span className={s.heroUnit}>g</span></div>
+        <div className={s.heroNum}><RollingNumber value={fmtG(calc.sugar)} /><span className={s.heroUnit}>g</span></div>
         <div className={s.heroSub}>과일 : 설탕 = 1 : {ratio}</div>
       </div>
 

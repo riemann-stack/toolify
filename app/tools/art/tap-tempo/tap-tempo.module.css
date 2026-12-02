@@ -8,8 +8,8 @@
   border-radius: var(--radius-card); padding: 6px;
 }
 .tab {
-  padding: 11px 8px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  padding: 11px 8px; border-radius: 10px; border: none; white-space: nowrap; /* 360px에서 '박자감 테스트'가 두 줄로 꺾이지 않게 — 1fr 칸이 글자 폭만큼 넓어진다 */
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -24,7 +24,7 @@
   border-radius: var(--radius-card); padding: 20px 22px; box-sizing: border-box;
 }
 .cardLabel {
-  display: block; font-size: 11px; color: var(--muted);
+  display: block; font-size: 13px; color: var(--muted);
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
 }
 
@@ -64,20 +64,20 @@
 }
 .tapBpmLabel {
   font-family: var(--font-sans); font-weight: 700;
-  font-size: 14px; color: var(--muted);
+  font-size: 15px; color: var(--muted);
   letter-spacing: 0.1em; margin-top: 4px;
 }
 .tapCount {
   position: relative; z-index: 1;
-  font-size: 13px; color: var(--muted); font-family: var(--font-sans);
+  font-size: 15px; color: var(--muted); font-family: var(--font-sans);
 }
 .kbdHint {
-  font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; text-align: center;
+  font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0; text-align: center;
 }
 .kbdHint kbd {
   display: inline-block; padding: 2px 7px; margin: 0 2px;
   background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 5px; font-family: var(--font-sans); font-size: 11px;
+  border-radius: 5px; font-family: var(--font-sans); font-size: 13px;
   color: var(--text);
 }
 
@@ -93,7 +93,7 @@
   color: var(--accent); letter-spacing: -0.3px;
 }
 .tempoKo {
-  font-size: 13px; color: var(--muted); font-family: var(--font-sans);
+  font-size: 15px; color: var(--muted); font-family: var(--font-sans);
 }
 
 /* ── 정확도 ── */
@@ -102,7 +102,7 @@
   border-radius: var(--radius-card); padding: 14px 20px;
   display: flex; flex-direction: column; gap: 8px;
 }
-.accLabel { font-size: 12px; color: var(--muted); }
+.accLabel { font-size: 14px; color: var(--muted); }
 .accBar {
   width: 100%; height: 6px; background: var(--bg3); border-radius: var(--radius-pill); overflow: hidden;
 }
@@ -130,7 +130,7 @@
   border-color: var(--accent);
 }
 .chartLabel {
-  font-family: var(--font-sans); font-size: 11px; color: var(--muted);
+  font-family: var(--font-sans); font-size: 13px; color: var(--muted);
 }
 
 /* ── 컨트롤 ── */
@@ -140,7 +140,7 @@
 .ctrlBtn {
   padding: 12px 14px; border-radius: 10px;
   background: var(--bg3); border: 1px solid var(--border);
-  color: var(--muted); font-size: 13px;
+  color: var(--muted); font-size: 15px;
   font-family: var(--font-sans); font-weight: 500;
   cursor: pointer; transition: all 0.15s;
   text-decoration: none; text-align: center;
@@ -178,7 +178,7 @@
 }
 .bpmInput:focus { outline: none; border-color: var(--accent); }
 .bpmUnit {
-  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700;
   color: var(--muted); letter-spacing: 0.08em;
 }
 .bpmSlider {
@@ -190,7 +190,7 @@
 .adjBtn {
   padding: 8px; border-radius: var(--radius-s);
   background: var(--bg3); border: 1px solid var(--border);
-  font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   color: var(--text); cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
   .adjBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -260,7 +260,7 @@
   border-color: var(--accent) !important; color: var(--accent) !important;
 }
 .presetBpm { font-family: var(--font-sans); font-weight: 700; font-size: 15px; line-height: 1; }
-.presetName { font-size: 11px; letter-spacing: 0.02em; line-height: 1.2; }
+.presetName { font-size: 13px; letter-spacing: 0.02em; line-height: 1.2; }
 
 /* ── 박자감 테스트 ── */
 .randomRow { display: flex; justify-content: center; margin-top: 4px; }
@@ -270,7 +270,7 @@
   display: flex; flex-direction: column; gap: 14px;
 }
 .testInfoText {
-  font-size: 13px; color: var(--muted); line-height: 1.9; margin: 0;
+  font-size: 15px; color: var(--muted); line-height: 1.9; margin: 0;
 }
 .testInfoText strong { color: var(--accent); font-weight: 700; }
 .startBtn {
@@ -288,7 +288,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 14px;
 }
 .testStageLabel {
-  font-size: 13px; color: var(--muted); letter-spacing: 0.04em;
+  font-size: 15px; color: var(--muted); letter-spacing: 0.04em;
 }
 .testTarget {
   font-family: var(--font-sans); font-weight: 800;
@@ -297,7 +297,7 @@
 }
 .testTargetSub {
   font-family: var(--font-sans); font-weight: 700;
-  font-size: 14px; color: var(--muted); letter-spacing: 0.1em;
+  font-size: 15px; color: var(--muted); letter-spacing: 0.1em;
   margin-top: -4px;
 }
 .previewDots { display: flex; gap: 14px; margin-top: 6px; }
@@ -309,7 +309,7 @@
 .previewDotActive { background: var(--accent); border-color: var(--accent); }
 .previewDotAccent { transform: scale(1.3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
 .testHint {
-  font-size: 12px; color: var(--muted); margin: 0; text-align: center;
+  font-size: 14px; color: var(--muted); margin: 0; text-align: center;
 }
 .testTapBtn {
   width: 100%; max-width: 280px; aspect-ratio: 1 / 1;
@@ -345,7 +345,7 @@
   text-align: center; line-height: 1.4;
 }
 .resultHint {
-  font-size: 12px; color: var(--muted); text-align: center; margin-top: -6px;
+  font-size: 14px; color: var(--muted); text-align: center; margin-top: -6px;
 }
 .resultRow {
   display: flex; align-items: center; gap: 16px;
@@ -356,11 +356,11 @@
   flex: 1; max-width: 140px;
 }
 .resultSub {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .resultNum {
-  font-family: var(--font-sans); font-weight: 800;
+  font-family: var(--font-num); font-weight: 500;
   font-size: clamp(32px, 8vw, 48px); color: var(--text);
   letter-spacing: -0.5px; line-height: 1;
 }
@@ -373,7 +373,7 @@
   margin-top: 6px;
 }
 .resultErrLabel {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 .resultErrBar {
@@ -381,7 +381,7 @@
 }
 .resultErrBarFill { height: 100%; transition: width 0.4s ease; border-radius: var(--radius-pill); }
 .resultErrValue {
-  font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   color: var(--text); min-width: 48px; text-align: right;
 }
 .resultActions {
@@ -404,7 +404,7 @@
 
 /* ── 모바일 ── */
 @media (max-width: 500px) {
-  .tab { font-size: 12px; padding: 10px 4px; min-height: 44px; }
+  .tab { font-size: 14px; padding: 10px 4px; min-height: 44px; }
   .adjBtn { min-height: 44px; }
   .card, .tapCard, .pulseCard, .testStageCard, .resultCard { padding: 18px 16px; }
   .bpmInput { font-size: 26px; width: 120px; }
@@ -413,11 +413,11 @@
   .controlRow { grid-template-columns: 1fr; }
   .ctrlBtnLink { grid-column: auto; }
   .chart { height: 100px; }
-  .chartLabel { font-size: 11px; }
+  .chartLabel { font-size: 13px; }
   .resultRow { gap: 10px; }
 }
 @media (max-width: 360px) {
-  .tab { font-size: 11px; }
+  .tab { font-size: 13px; }
 }
 
 /* ── 모션 감소 설정 존중 ── */

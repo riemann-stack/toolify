@@ -351,7 +351,7 @@ function CheckTab() {
       </div>
 
       {/* 판정 */}
-      <div className={`${styles.statusCard} ${statusClass(result.status)}`} role="status" aria-live="polite">
+      <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
         <div className={styles.statusTitle}>{result.title}</div>
         <div className={styles.statusDesc}>{result.desc}</div>
         {hasInput && (
@@ -428,7 +428,7 @@ function CheckTab() {
             </tbody>
           </table>
         </div>
-        <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', opacity: 0.8 }}>
+        <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', opacity: 0.8 }}>
           ⚠️ 정확한 권장 공기압은 차량 운전석 도어 안쪽 스티커 또는 매뉴얼을 우선 참조하세요.
         </p>
       </div>
@@ -586,7 +586,7 @@ function SizeTab() {
               placeholder="비교할 사이즈 (예: 225/45R17)"
             />
             {compare.trim() !== '' && !cmp && (
-              <p style={{ fontSize: 12, color: 'var(--warning)', marginTop: 8, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: 'var(--warning)', marginTop: 8, lineHeight: 1.6 }}>
                 ⚠️ 형식을 인식하지 못했습니다 — 예: <strong>225/45R17</strong> (P·LT 접두나 91V 같은 하중지수·속도기호는 자동 인식됩니다)
               </p>
             )}
@@ -643,7 +643,7 @@ function SizeTab() {
                     </div>
                   </div>
                 </div>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8, opacity: 0.85 }}>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8, opacity: 0.85 }}>
                   외경이 커지면 계기판·주행기록계는 실제보다 <strong>적게</strong> 표시되고(표시 연비는 실제보다 낮게 나와 실제 연비는 더 좋음), 지상고는 올라가며 같은 속도에서 엔진 회전수는 낮아집니다. 양산차 계기판은 보통 안전을 위해 실제보다 약간 높게 표시됩니다.
                 </p>
               </>
@@ -668,15 +668,15 @@ function SizeTab() {
                   </tbody>
                 </table>
               </div>
-            ) : <p style={{ fontSize: 12, color: 'var(--muted)' }}>유효한 인치업 조합을 찾지 못했습니다.</p>}
-            <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 10, opacity: 0.85 }}>
+            ) : <p style={{ fontSize: 14, color: 'var(--muted)' }}>유효한 인치업 조합을 찾지 못했습니다.</p>}
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 10, opacity: 0.85 }}>
               ⚠️ 인치업은 휠 지름을 키우고 편평비를 낮춰 외경을 유지하는 조합입니다. 실제 장착은 휠 폭·옵셋(ET)·펜더 간섭·하중지수(LI)·속도기호를 함께 확인하고 전문점 상담을 권장합니다.
             </p>
           </div>
         </>
       ) : (
         <div className={styles.card}>
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>형식에 맞게 입력하세요 — 예: <strong>205/55R16</strong> (단면폭/편평비R휠인치). P205/55R16 91V처럼 접두·하중지수·속도기호가 붙어도 인식됩니다.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>형식에 맞게 입력하세요 — 예: <strong>205/55R16</strong> (단면폭/편평비R휠인치). P205/55R16 91V처럼 접두·하중지수·속도기호가 붙어도 인식됩니다.</p>
         </div>
       )}
     </>
@@ -732,7 +732,7 @@ function WearTab() {
           <span className={styles.dualUnit}>mm</span>
         </div>
       </div>
-      <div className={`${styles.statusCard} ${statusClass(tj.status)}`} role="status" aria-live="polite">
+      <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
         <div className={styles.statusTitle}>{tj.title}</div>
         <div className={styles.statusDesc}>{tj.desc}</div>
       </div>
@@ -785,7 +785,7 @@ function WearTab() {
             </div>
           </div>
         ) : (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10 }}>DOT 끝 4자리를 입력하세요. 예) <strong>2419</strong> → 2019년 24주차. (타이어 옆면 &lsquo;DOT … 2419&rsquo; 형식)</p>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10 }}>DOT 끝 4자리를 입력하세요. 예) <strong>2419</strong> → 2019년 24주차. (타이어 옆면 &lsquo;DOT … 2419&rsquo; 형식)</p>
         )}
       </div>
     </>

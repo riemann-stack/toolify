@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useMemo } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import { todayStr } from '@/lib/date'
 import styles from './pace.module.css'
@@ -19,7 +20,7 @@ const MODES: readonly Mode[] = ['plan', 'pace-to-time', 'time-to-pace', 'treadmi
 
 // 레이스 플랜 탭(구 race-plan) — 지연 로드로 기본 탭 번들 유지
 const RacePlanTab = dynamic(() => import('./RacePlanTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 // ── 헬퍼 ──
@@ -390,9 +391,9 @@ export default function PaceClient() {
           {result1 && (
             <>
               {/* 히어로 */}
-              <div className={styles.heroCard} role="status">
+              <div className={`${styles.heroCard} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{result1.paceStr}/km × {distLabel(dist)}</div>
-                <div className={styles.heroNum}>{result1.time}</div>
+                <div className={styles.heroNum}><RollingNumber value={result1.time} /></div>
                 <div className={styles.heroSub}>예상 완주 시간</div>
               </div>
 
@@ -540,9 +541,9 @@ export default function PaceClient() {
 
           {result2 ? (
             <>
-              <div className={styles.heroCard} role="status">
+              <div className={`${styles.heroCard} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{distLabel(dist2)} 완주 필요 페이스</div>
-                <div className={styles.heroNum}>{result2.pace}<span className={styles.heroNumUnit}>/km</span></div>
+                <div className={styles.heroNum}><RollingNumber value={result2.pace} /><span className={styles.heroNumUnit}>/km</span></div>
               </div>
               <div className={styles.grid3}>
                 <div className={styles.infoCard}>
@@ -572,7 +573,7 @@ export default function PaceClient() {
             <label className={styles.cardLabel}>트레드밀 페이스 ↔ 시속 변환</label>
             <div className={styles.treadmillGrid}>
               <div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>시속 입력 → 페이스</p>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>시속 입력 → 페이스</p>
                 <div className={styles.inputRow}>
                   <input className={styles.numInput} type="number" inputMode="decimal"
                     aria-label="트레드밀 시속 (km/h)" placeholder="9.0" value={kphInput}
@@ -581,16 +582,16 @@ export default function PaceClient() {
                 </div>
                 {treadmillFromKph && (
                   <div style={{ marginTop: 10, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 13, color: 'var(--muted)' }}>페이스:</span>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromKph.pace}/km</span>
-                    <span style={{ fontSize: 13, color: 'var(--muted)', marginLeft: 8 }}>400m:</span>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromKph.track400}</span>
+                    <span style={{ fontSize: 15, color: 'var(--muted)' }}>페이스:</span>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromKph.pace}/km</span>
+                    <span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 8 }}>400m:</span>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromKph.track400}</span>
                   </div>
                 )}
               </div>
               <div style={{ width: 1, background: 'var(--border)', margin: '0 4px' }} />
               <div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>페이스 입력 → 시속</p>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>페이스 입력 → 시속</p>
                 <div className={styles.inputRow}>
                   <input className={styles.numInput} type="number" inputMode="numeric"
                     aria-label="트레드밀 페이스 분" placeholder="6" value={tmPaceMin} min={1} max={30}
@@ -603,13 +604,13 @@ export default function PaceClient() {
                 </div>
                 {treadmillFromPace && (
                   <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
-                    <span style={{ fontSize: 13, color: 'var(--muted)' }}>시속:</span>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromPace.kph} km/h</span>
+                    <span style={{ fontSize: 15, color: 'var(--muted)' }}>시속:</span>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--accent)' }}>{treadmillFromPace.kph} km/h</span>
                   </div>
                 )}
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.75 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.75 }}>
               💡 트레드밀은 시속(km/h)으로 표시됩니다. 야외 페이스와 동일하게 설정하려면 위에서 변환 후 트레드밀에 입력하세요.
             </p>
           </div>

@@ -3,6 +3,7 @@
 
 import { useMemo, useState, useEffect } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './ipo-deposit.module.css'
 import {
   calcDepositFromTarget, calcSharesFromDeposit, calcScenarios,
@@ -326,9 +327,9 @@ export default function IpoDepositClient() {
 
           {depositResult && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>비례 {numTarget}주를 받으려면</p>
-                <p className={s.heroValue}>약 <strong>{fmtKrwShort(depositResult.depositRequired)}</strong></p>
+                <p className={s.heroValue}>약 <strong><RollingNumber value={fmtKrwShort(depositResult.depositRequired)} /></strong></p>
                 <p className={s.heroSub}>
                   증거금 필요 (정확: {fmtKrw(depositResult.depositRequired)}원)
                   {depositResult.hitLimit && (
@@ -409,9 +410,9 @@ export default function IpoDepositClient() {
 
           {sharesResult && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>{fmtKrwShort(numDeposit)} 증거금</p>
-                <p className={s.heroValue}>비례 약 <strong>{sharesResult.proportionalAlloc}주</strong></p>
+                <p className={s.heroValue}>비례 약 <strong><RollingNumber value={String(sharesResult.proportionalAlloc)} />주</strong></p>
                 <p className={s.heroSub}>+ 균등 기대 {numEven}주 = 총 {sharesResult.totalAlloc}주 (예상)</p>
               </div>
 

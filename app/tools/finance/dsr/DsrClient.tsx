@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './dsr.module.css'
 import {
   calcDsr, fmtManwon, fmtPct,
@@ -185,7 +186,7 @@ export default function DsrClient() {
 
         <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           <div className={s.field}>
-            <label className={s.fieldLabel}>상환 방식</label>
+            <label className={`${s.fieldLabel} ${s.fieldLabelOneLine}`}>상환 방식</label>
             <div className={s.segRow} role="group" aria-label="상환 방식">
               {([['equal', '원리금균등'], ['principal', '원금균등']] as [RepayMethod, string][]).map(([k, lbl]) => (
                 <button key={k} type="button" aria-pressed={method === k} className={`${s.segBtn} ${method === k ? s.segBtnActive : ''}`} onClick={() => setMethod(k)}>{lbl}</button>
@@ -193,7 +194,7 @@ export default function DsrClient() {
             </div>
           </div>
           <div className={s.field}>
-            <label className={s.fieldLabel}>금리 유형 <span className={s.fieldHint}>스트레스 적용</span></label>
+            <label className={`${s.fieldLabel} ${s.fieldLabelOneLine}`}>금리 유형 <span className={s.fieldHint}>스트레스 적용</span></label>
             <div className={s.segRow} role="group" aria-label="금리 유형">
               {(['variable', 'mixed', 'periodic', 'fixed'] as RateType[]).map(k => (
                 <button key={k} type="button" aria-pressed={rateType === k} className={`${s.segBtn} ${rateType === k ? s.segBtnActive : ''}`} onClick={() => setRateType(k)}>
@@ -203,7 +204,7 @@ export default function DsrClient() {
             </div>
           </div>
         </div>
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, fontSize: 13, color: 'var(--text)', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, fontSize: 15, color: 'var(--text)', cursor: 'pointer' }}>
           <input type="checkbox" checked={priceCap} onChange={e => setPriceCap(e.target.checked)} style={{ marginTop: 3 }} />
           <span>
             수도권·규제지역 주택 구입 목적 주담대
@@ -213,9 +214,9 @@ export default function DsrClient() {
       </div>
 
       {/* 최종 한도 히어로 */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLabel}>예상 최대 대출 한도</div>
-        <div className={s.heroNum}>{fmtManwon(r.finalMaxLoan)}</div>
+        <div className={s.heroNum}><RollingNumber value={fmtManwon(r.finalMaxLoan)} /></div>
         <p className={s.heroSub}>
           {num(homePrice) > 0
             ? <>LTV {fmtManwon(r.ltvMaxLoan)} · 스트레스DSR {fmtManwon(r.stressMaxLoan)}{r.priceCapMaxLoan != null && <> · 가격별 한도 {fmtManwon(r.priceCapMaxLoan)}</>} 중 <strong>가장 작은 값</strong></>

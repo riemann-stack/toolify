@@ -17,7 +17,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -40,7 +40,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -61,7 +61,7 @@
   margin-bottom: 10px;
 }
 .startDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.85;
   margin-bottom: 18px;
@@ -94,7 +94,7 @@
   transition: width 0.3s;
 }
 .progressLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   text-align: center;
@@ -130,7 +130,7 @@
   margin-bottom: 12px;
 }
 .stageSubText {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   opacity: 0.9;
   font-family: var(--font-sans);
@@ -152,11 +152,11 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -2px;
   line-height: 1;
   color: var(--teal-600);
@@ -175,14 +175,14 @@
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
 .heroBadge {
   display: inline-block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   margin-top: 10px;
   font-family: var(--font-sans);
 }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -193,7 +193,7 @@
 .statsTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .statsTable td {
   padding: 9px 8px;
@@ -221,7 +221,7 @@
   padding: 8px 12px;
   background: var(--bg3);
   border-radius: var(--radius-s);
-  font-size: 13px;
+  font-size: 15px;
 }
 .gradeRowActive { box-shadow: 0 0 0 2px currentColor; }
 .gradeEmoji { font-size: 18px; }
@@ -268,7 +268,7 @@
   border: 2px solid transparent;
   border-radius: var(--radius-m);
   padding: 16px 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 800;
   color: #000;
@@ -278,7 +278,7 @@
 .stroopColorBtn:active { transform: scale(0.95); }
 
 .stroopInstruct {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   text-align: center;
   margin-bottom: 12px;
@@ -297,7 +297,7 @@
   grid-template-columns: 100px 1fr 90px;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 @media (max-width: 480px) {
   .barRow { grid-template-columns: 80px 1fr 80px; }
@@ -324,7 +324,7 @@
   font-weight: 800;
   color: var(--text);
   text-align: right;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* ── 이중 과제 ── */
@@ -395,14 +395,14 @@
   margin-top: 8px;
   width: 100%;
   padding: 14px;
-  font-size: 14px;
+  font-size: 15px;
   border-radius: 10px;
 }@media (hover: hover) {
   .dualBtnRed:hover { background: rgba(255,68,68,0.20); }
 }
 
 .dualKeyboardHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   margin-top: 10px;
@@ -414,7 +414,7 @@
   border-radius: 4px;
   padding: 2px 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   margin: 0 2px;
 }
@@ -435,7 +435,7 @@
   text-align: center;
 }
 .summaryEmoji { font-size: 26px; }
-.summaryLabel { font-size: 12px; color: var(--muted); margin: 4px 0; font-family: var(--font-sans); font-weight: 600; }
+.summaryLabel { font-size: 14px; color: var(--muted); margin: 4px 0; font-family: var(--font-sans); font-weight: 600; }
 .summaryValue {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -443,9 +443,9 @@
   color: var(--teal-600);
   letter-spacing: -0.5px;
 }
-.summaryUnit { font-size: 12px; color: var(--muted); margin-left: 2px; font-family: var(--font-sans); }
+.summaryUnit { font-size: 14px; color: var(--muted); margin-left: 2px; font-family: var(--font-sans); }
 .summaryStatus {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
   font-style: italic;
@@ -463,7 +463,7 @@
   text-align: center;
 }
 .totalScoreLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -472,15 +472,15 @@
   font-family: var(--font-sans);
 }
 .totalScoreValue {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: 56px;
   color: var(--teal-600);
   letter-spacing: -2px;
   line-height: 1;
 }
 .totalScoreUnit { font-size: 18px; color: var(--muted); margin-left: 4px; }
-.totalScoreSub { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+.totalScoreSub { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
 
 /* 최고 기록 카드 */
 .recordCard {
@@ -493,18 +493,18 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--yellow-700);
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 10px;
 }
 .recordRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 4px 0;
 }
 .recordRow strong { color: var(--text); font-family: var(--font-sans); font-weight: 700; }
-.recordEmpty { font-size: 12px; color: var(--muted); padding: 8px 0; text-align: center; }
+.recordEmpty { font-size: 14px; color: var(--muted); padding: 8px 0; text-align: center; }
 
 /* 공유 카드 */
 .shareCard {
@@ -548,7 +548,7 @@
 .shareItem {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(255,255,255,0.85);
   padding: 6px 8px;
   font-family: var(--font-sans);
@@ -574,7 +574,7 @@
   right: 16px;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(13,148,136,0.6);
   letter-spacing: 0.04em;
 }
@@ -585,7 +585,7 @@
   border-left: 4px solid var(--teal-600);
   border-radius: var(--radius-s);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -596,7 +596,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -615,7 +615,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -633,7 +633,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -651,7 +651,7 @@
   border-left: 4px solid var(--warning);
   border-radius: var(--radius-s);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }

@@ -7,6 +7,7 @@
    ─ 계산 로직은 delayUtils.ts(원본 그대로) — 이 파일은 UI만. */
 import { useState, useMemo, useCallback, useRef } from 'react'
 import { readQueryParam } from '@/components/useInitialTab'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './delay.module.css'
 import { PRESETS, NOTES, rawDelay, calcDelay, normalizeBpmParam } from './delayUtils'
 
@@ -77,9 +78,9 @@ export default function DelayTab({ initialBpm = null }: { initialBpm?: string | 
       {bpmNum && quarterMs !== null ? (
         <>
           {/* 히어로: 4분음표 */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>4분음표 딜레이 타임</div>
-            <div className={styles.heroNum}>{quarterMs}<span className={styles.heroUnit}>ms</span></div>
+            <div className={styles.heroNum}><RollingNumber value={String(quarterMs)} /><span className={styles.heroUnit}>ms</span></div>
             <button
               type="button"
               className={`${styles.heroCopy} ${copied === 'hero' ? styles.heroCopied : ''}`}

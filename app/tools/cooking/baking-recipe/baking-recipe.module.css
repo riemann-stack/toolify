@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -24,7 +24,7 @@
   border-left: 3px solid var(--accent);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -34,7 +34,7 @@
   margin-bottom: 4px;
   font-family: var(--font-sans);
 }
-.diffRow { font-size: 12px; color: var(--muted); }
+.diffRow { font-size: 14px; color: var(--muted); }
 .diffLink { color: var(--accent); text-decoration: none; }@media (hover: hover) {
   .diffLink:hover { text-decoration: underline; }
 }
@@ -72,7 +72,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -85,7 +85,7 @@
 
 /* ── 필드·input ── */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   width: 100%;
   background: var(--bg3);
@@ -106,7 +106,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -121,7 +121,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -166,10 +166,10 @@
   color: var(--accent);
 }
 .itemEmoji { font-size: 22px; }
-.itemName { font-size: 12px; font-weight: 600; }
+.itemName { font-size: 14px; font-weight: 600; }
 
 .itemNote {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0 0 12px;
@@ -181,7 +181,7 @@
   border-collapse: collapse;
 }
 .recipeTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   text-align: left;
@@ -190,7 +190,7 @@
   letter-spacing: 0.04em;
 }
 .recipeTable td {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
@@ -202,7 +202,7 @@
 .baseTag {
   display: inline-block;
   margin-left: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -228,7 +228,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -259,7 +259,7 @@
   gap: 4px;
 }
 .bakeLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -271,7 +271,7 @@
 }
 .bakeWarn {
   margin-top: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   padding: 10px 12px;
@@ -294,7 +294,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -309,7 +309,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -329,7 +329,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 18px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -355,15 +355,15 @@
 }
 .savedIcon { font-size: 20px; }
 .savedInfo { flex: 1; display: flex; flex-direction: column; }
-.savedName { font-size: 13px; font-weight: 600; color: var(--text); }
-.savedMeta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.savedName { font-size: 15px; font-weight: 600; color: var(--text); }
+.savedMeta { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .loadBtn {
   background: transparent;
   border: 1px solid var(--accent);
   color: var(--accent);
   border-radius: 6px;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -375,7 +375,7 @@
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
   padding: 4px 8px;
 }@media (hover: hover) {
@@ -383,7 +383,7 @@
 }
 .savedEmpty {
   margin: 12px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   text-align: center;
@@ -392,13 +392,13 @@
 
 /* ── 진단 탭 ── */
 .diagIntro {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0;
 }
 .diagOk {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--emerald-600);
   margin: 0;
   text-align: center;
@@ -423,12 +423,12 @@
 }
 .warningItem strong {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-bottom: 4px;
 }
 .warningItem p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
@@ -446,9 +446,9 @@
   justify-content: space-between;
   align-items: baseline;
 }
-.predTrait { font-size: 13px; font-weight: 600; color: var(--text); }
+.predTrait { font-size: 15px; font-weight: 600; color: var(--text); }
 .predDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-family: var(--font-sans);
 }
@@ -469,14 +469,14 @@
 .recList {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.9;
 }
 
 /* ── 분량 변환 탭 ── */
 .moldIntro {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0;
@@ -512,28 +512,28 @@
   border-color: var(--accent);
   color: var(--accent);
 }
-.moldBtn span:first-child { font-size: 13px; font-weight: 600; }
+.moldBtn span:first-child { font-size: 15px; font-weight: 600; }
 .moldSpec {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .moldHint {
   margin: 8px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.5;
 }
 
 .moldResult {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   margin: 0 0 6px;
 }
 .moldResult strong { font-family: var(--font-sans); }
 .moldDiff {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -544,7 +544,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
 }
 .moldNote strong {
@@ -556,7 +556,7 @@
 .moldNote ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -594,16 +594,16 @@
   gap: 8px;
 }
 .presetIcon { font-size: 22px; }
-.presetName { font-size: 14px; font-weight: 700; color: var(--text); }
+.presetName { font-size: 15px; font-weight: 700; color: var(--text); }
 .presetRatios {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
   font-family: var(--font-sans);
 }
 .presetApply {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-family: var(--font-sans);
   align-self: flex-end;
@@ -615,7 +615,7 @@
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
 }
 .disclaimer strong {
@@ -627,7 +627,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

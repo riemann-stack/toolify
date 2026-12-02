@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './freelance-tax.module.css'
 import {
   type CalcInputs, type CalcResult, type Scenario,
@@ -479,10 +480,10 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
       {/* 결과 */}
       <section>
         <p className={styles.label}>계산 결과</p>
-        <div className={styles.resultMain} role="status">
+        <div className={`${styles.resultMain} ui-receipt`} role="status">
           <p className={styles.resultLabel}>예상 환급/납부</p>
           <p className={`${styles.resultBig} ${refundColor}`}>
-            {result.refund >= 0 ? '+' : ''}{fmtKRWPrecise(result.refund)}
+            {result.refund >= 0 ? '+' : ''}<RollingNumber value={fmtKRWPrecise(result.refund)} />
           </p>
           <p className={styles.resultSub}>
             {result.refund >= 0

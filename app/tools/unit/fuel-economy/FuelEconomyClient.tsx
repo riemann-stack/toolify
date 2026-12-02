@@ -281,7 +281,7 @@ function FuelTab({ value, setValue, unit, setUnit, fuelPrice, setFuelPrice }: {
           </div>
         </div>
 
-        <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: 10, marginBottom: 0 }}>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6, marginTop: 10, marginBottom: 0 }}>
           기본 단가: 오피넷 {FUEL_PRICE_AS_OF} 전국 평균 휘발유 {GASOLINE_PRICE.toLocaleString('ko-KR')}원/L (경유 {DIESEL_PRICE.toLocaleString('ko-KR')}원, LPG는 1,100원대). 주유 영수증의 단가로 바꿔 계산해 보세요.
         </p>
       </div>
@@ -484,7 +484,7 @@ function EvTab({ value, setValue, unit, setUnit, slowRate, setSlowRate, fastRate
           </div>
         </div>
 
-        <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: 10, marginBottom: 0 }}>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6, marginTop: 10, marginBottom: 0 }}>
           기본 단가: 기후에너지환경부 공공 충전요금 5단계 개편 확정안(2026-07-01 발표, 2026-08-01 시행) — 완속(30kW 미만) {EV_SLOW_RATE.toFixed(1)}원 · 급속(100~200kW) {EV_FAST_RATE.toFixed(1)}원/kWh. 2026-07-31까지는 기존 2단계 요금(100kW 미만 324.4원 · 100kW 이상 347.2원)이 적용되며, 사업자·시간대에 따라 다를 수 있습니다.
         </p>
       </div>

@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -28,7 +28,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +56,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -66,14 +66,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -93,7 +93,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -106,7 +106,7 @@
 .productBtn span.icon { display: block; font-size: 22px; margin-bottom: 6px; }
 .productBtn small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-weight: 600;
@@ -169,7 +169,7 @@
 .smallInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 
 /* ── 창문 위치 프리셋 ── */
 .locationGrid {
@@ -182,7 +182,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -193,7 +193,7 @@
 }
 .locationBtn small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
   font-family: var(--font-sans);
@@ -220,7 +220,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -259,7 +259,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -328,7 +328,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -351,7 +351,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -362,7 +362,7 @@
   display: block;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   margin-top: 2px;
 }@media (hover: hover) {
   .panelBtn:hover { color: var(--text); border-color: var(--border-hover); }
@@ -374,7 +374,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   margin-top: 12px;
@@ -391,7 +391,7 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroDual {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -402,17 +402,17 @@
   .heroDual { grid-template-columns: 1fr; gap: 10px; }
 }
 .heroDualSep { color: var(--muted); font-size: 24px; opacity: 0.4; }
-.heroDualLabel { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.heroDualLabel { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
 .heroDualNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(28px, 6vw, 40px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1px;
   line-height: 1.05;
 }
-.heroDualUnit { font-size: 14px; color: var(--muted); margin-left: 4px; vertical-align: middle; font-family: var(--font-sans); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.7; font-family: var(--font-sans); }
+.heroDualUnit { font-size: 15px; color: var(--muted); margin-left: 4px; vertical-align: middle; font-family: var(--font-sans); }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 14px; line-height: 1.7; font-family: var(--font-sans); }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -423,7 +423,7 @@
 .sizeTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .sizeTable td {
   padding: 9px 8px;
@@ -438,7 +438,7 @@
   white-space: nowrap;
 }
 .sizeTable td:last-child {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   padding-left: 12px;
@@ -472,7 +472,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.85;
 }
@@ -489,7 +489,7 @@
   border: 1px solid rgba(234,88,12,0.25);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -499,7 +499,7 @@
 .compareTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .compareTable th, .compareTable td {
   padding: 10px 10px;
@@ -507,7 +507,7 @@
   text-align: left;
 }
 .compareTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -515,7 +515,7 @@
 }
 .compareTable td:first-child { color: var(--text); font-weight: 700; }
 .compareTable td:nth-child(2) { color: var(--muted); }
-.compareTable td:nth-child(3) { color: var(--accent); font-family: var(--font-sans); font-weight: 700; font-size: 13px; }
+.compareTable td:nth-child(3) { color: var(--accent); font-family: var(--font-sans); font-weight: 700; font-size: 15px; }
 .compareTable td:last-child {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -539,7 +539,7 @@
   text-align: center;
 }
 .guideStepBody {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
 }
@@ -551,7 +551,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

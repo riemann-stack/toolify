@@ -6,7 +6,7 @@
   border: 1px solid rgba(155,89,182,0.30);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -28,7 +28,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +56,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -66,14 +66,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -166,7 +166,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -197,7 +197,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -229,7 +229,7 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
   font-family: var(--font-sans);
   font-size: clamp(28px, 6vw, 36px);
@@ -238,7 +238,7 @@
   letter-spacing: -1px;
   line-height: 1.2;
 }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
 .heroSub strong { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
 
 @keyframes fadeUp {
@@ -250,7 +250,7 @@
 .scheduleTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .scheduleTable th, .scheduleTable td {
   padding: 10px 8px;
@@ -258,7 +258,7 @@
   text-align: left;
 }
 .scheduleTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -272,7 +272,7 @@
 }
 .scheduleTable td:nth-child(2) { color: var(--text); font-family: var(--font-sans); font-weight: 700; }
 .scheduleTable td:nth-child(3) { color: var(--muted); font-family: var(--font-sans); font-weight: 600; }
-.scheduleTable td:nth-child(4) { color: var(--muted); font-size: 12px; }
+.scheduleTable td:nth-child(4) { color: var(--muted); font-size: 14px; }
 .scheduleTable .rowToday td {
   background: rgba(13,148,136,0.14);
 }
@@ -308,7 +308,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.85;
 }
@@ -318,7 +318,7 @@
 .analysisTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .analysisTable td {
   padding: 9px 8px;
@@ -349,7 +349,7 @@
 .itemAddTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--teal-600);
   margin-bottom: 10px;
   letter-spacing: -0.3px;
@@ -396,7 +396,7 @@
 .itemDday {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--teal-600);
   white-space: nowrap;
 }
@@ -408,7 +408,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 8px;
   font-family: var(--font-sans);
@@ -427,7 +427,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -451,7 +451,7 @@
   padding: 40px 16px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -464,7 +464,7 @@
   margin-top: 10px;
 }
 .scoreInlineTitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 8px;
   font-family: var(--font-sans);
@@ -493,7 +493,7 @@
   letter-spacing: -0.5px;
   line-height: 1;
 }
-.statLabel { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.statLabel { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
 /* 데이터 관리 */
 .dataMgmt {
@@ -515,7 +515,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--teal-600);
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 6px;
 }
 
@@ -525,7 +525,7 @@
   border-left: 4px solid var(--teal-600);
   border-radius: var(--radius-s);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -536,7 +536,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -548,7 +548,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

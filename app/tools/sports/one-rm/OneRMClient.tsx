@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './one-rm.module.css'
 import {
@@ -599,9 +600,9 @@ function CalcTab(props: CalcTabProps) {
 
       {oneRMs && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{isBodyweight ? '예상 1RM (추가 중량)' : '예상 1RM'}</p>
-            <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}{fmt(oneRMDisplay, 1)}{unit}</p>
+            <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}<RollingNumber value={fmt(oneRMDisplay, 1)} />{unit}</p>
             <p className={s.heroRange}>
               범위: {fmt(rangeMinDisplay, 1)}~{fmt(rangeMaxDisplay, 1)}{unit} (공식별)
               {' · '}
@@ -694,7 +695,7 @@ function CalcTab(props: CalcTabProps) {
 function HistoryChart({ history }: { history: HistoryRecord[] }) {
   if (history.length < 2) {
     return (
-      <div className={s.historyChart} style={{ fontSize: 12, color: 'var(--muted)', padding: '24px 12px', textAlign: 'center' }}>
+      <div className={s.historyChart} style={{ fontSize: 14, color: 'var(--muted)', padding: '24px 12px', textAlign: 'center' }}>
         기록이 2개 이상 쌓이면 그래프가 표시됩니다.
       </div>
     )
@@ -942,7 +943,7 @@ function TrainingTab({ oneRMKg, bodyLoadKg, noBar, formulaKey, unit, setUnit, ro
         </>
       ) : (
         <div className={s.card}>
-          <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, textAlign: 'center', padding: '20px 0' }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, textAlign: 'center', padding: '20px 0' }}>
             먼저 <strong style={{ color: 'var(--text)' }}>1RM 계산</strong> 탭에서 중량·반복을 입력하거나<br />
             위 입력란에 1RM 값을 직접 입력해주세요.
           </p>
@@ -1166,12 +1167,12 @@ function PlateTab({
       </div>
 
       {result && (
-        <div className={s.card}>
+        <div className={`${s.card} ui-receipt`}>
           <span className={s.cardLabel}>원판 조합</span>
 
           <div className={s.plateResult}>
             <p className={s.plateResultLabel}>목표 {displayWeight(targetKg)}{unit} · 바 {displayWeight(actualBarKg)}{unit}</p>
-            <p className={s.plateResultValue}>양쪽 각 {displayWeight(result.totalPerSide)}{unit}</p>
+            <p className={s.plateResultValue}>양쪽 각 <RollingNumber value={displayWeight(result.totalPerSide)} />{unit}</p>
             <p className={s.plateResultSub}>실제 합계: {displayWeight(result.achieved)}{unit}</p>
           </div>
 
@@ -1189,7 +1190,7 @@ function PlateTab({
                 {' = '}
                 <strong>{displayWeight(result.totalPerSide)}{unit}</strong>
                 <br />
-                <span style={{ color: 'var(--muted)', fontSize: 12 }}>
+                <span style={{ color: 'var(--muted)', fontSize: 14 }}>
                   → 전체 {displayWeight(actualBarKg)} + ({displayWeight(result.totalPerSide)} × 2) = <strong>{displayWeight(result.achieved)}{unit}</strong>
                   {result.exact ? ' ✅' : ' (근사)'}
                 </span>
@@ -1348,7 +1349,7 @@ function RecordsTab({ history, setHistory, mounted }: RecordsTabProps) {
         <p className={s.recordsEmpty}>
           아직 저장된 기록이 없습니다.<br />
           <strong style={{ color: 'var(--text)' }}>1RM 계산</strong> 탭에서 결과를 계산한 뒤 <strong style={{ color: 'var(--text)' }}>+ 오늘 기록 추가</strong> 버튼을 눌러주세요.<br />
-          <span style={{ fontSize: 12 }}>※ 기록은 이 브라우저(localStorage)에만 저장됩니다.</span>
+          <span style={{ fontSize: 14 }}>※ 기록은 이 브라우저(localStorage)에만 저장됩니다.</span>
         </p>
       </div>
     )
@@ -1393,7 +1394,7 @@ function RecordsTab({ history, setHistory, mounted }: RecordsTabProps) {
           <div className={s.statCard}>
             <span className={s.statLabel}>변화량{stats.diff === null ? ' (종목별)' : ''}</span>
             {stats.diff === null ? (
-              <span className={s.statValue} style={{ fontSize: 13, color: 'var(--muted)' }}>종목 선택 시</span>
+              <span className={s.statValue} style={{ fontSize: 15, color: 'var(--muted)' }}>종목 선택 시</span>
             ) : (
               <span className={`${s.statValue} ${stats.diff > 0 ? s.statUp : stats.diff < 0 ? s.statDown : ''}`}>
                 {stats.diff > 0 ? '+' : ''}{fmt(stats.diff, 1)}kg

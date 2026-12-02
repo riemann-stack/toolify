@@ -268,7 +268,7 @@ export default function NumberBaseClient() {
       {/* 면책 */}
       <div className={s.disclaimer || ''} style={{
         background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 'var(--radius-m)',
-        padding: '12px 16px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7,
+        padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7,
       }}>
         <strong style={{ color: 'var(--orange-600)' }}>참고:</strong> 정수 변환을 지원합니다. 부동소수점(IEEE 754) 변환은 별도 도구를 권장하며,
         실제 시스템 구현 시 비트 폭·엔디안·부호 처리에 따라 결과가 다를 수 있습니다. 진법 변환은 자릿수 제한 없이 정확하게(BigInt) 계산하고,
@@ -319,7 +319,7 @@ export default function NumberBaseClient() {
               style={{ resize: 'none', minHeight: 'unset', height: 'auto', padding: '12px 16px', fontSize: 18 }}
             />
             {!isInputValid && (
-              <p style={{ fontSize: 12, color: 'var(--red-600)', marginTop: 6 }}>⚠️ {fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
+              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 6 }}>⚠️ {fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
             )}
 
             <div className={s.subActionRow} style={{ marginTop: 10 }}>
@@ -404,7 +404,8 @@ export default function NumberBaseClient() {
                     <div className={s.cardTop}>
                       <label className={s.cardLabel}>프로그래밍 언어별 표기</label>
                     </div>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                    <div className="tableScroll">
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                       <tbody>
                         {[
                           { l: 'C / C++ / Java',  hex: f.hex,    bin: f.bin,    oct: f.oct.replace('0o', '0') },
@@ -413,14 +414,15 @@ export default function NumberBaseClient() {
                           { l: 'CSS 색상',         hex: isRgbCandidate ? '#' + decimalValue.toString(16).toUpperCase().padStart(6, '0') : '— (0xFFFFFF 초과)', bin: '—', oct: '—' },
                         ].map((row, i) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
-                            <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 12 }}>{row.l}</td>
+                            <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14 }}>{row.l}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--orange-600)', fontWeight: 600 }}>{row.hex}</td>
-                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontWeight: 600, fontSize: 11 }}>{row.bin}</td>
+                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontWeight: 600, fontSize: 13 }}>{row.bin}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--yellow-700)', fontWeight: 600 }}>{row.oct}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 )
               })()}
@@ -438,7 +440,7 @@ export default function NumberBaseClient() {
                     background: '#' + decimalValue.toString(16).padStart(6, '0'),
                     border: '1px solid var(--border)', verticalAlign: 'middle', marginLeft: 4,
                   }} />
-                  &nbsp;&nbsp;<a href="/tools/art/color" style={{ color: 'var(--orange-600)', textDecoration: 'underline', fontSize: 12 }}>색상 코드 변환기에서 보기 →</a>
+                  &nbsp;&nbsp;<a href="/tools/art/color" style={{ color: 'var(--orange-600)', textDecoration: 'underline', fontSize: 14 }}>색상 코드 변환기에서 보기 →</a>
                 </div>
               )}
             </>
@@ -461,7 +463,7 @@ export default function NumberBaseClient() {
                 </button>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               {bitWidth}-bit 부호 없는: 0 ~ {unsignedMax(bitWidth).toLocaleString('ko-KR')} ·
               {' '}부호 있는: {signedRange(bitWidth).min.toLocaleString('ko-KR')} ~ {signedRange(bitWidth).max.toLocaleString('ko-KR')}
             </p>
@@ -495,7 +497,8 @@ export default function NumberBaseClient() {
                 )
               })}
             </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, marginTop: 14 }}>
+            <div className="tableScroll" style={{ marginTop: 14 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
               <tbody>
                 <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 100 }}>2진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(padBits(bitValue, bitWidth))}</td></tr>
                 <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>10진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{bitValueW.toLocaleString('ko-KR')}</td></tr>
@@ -510,6 +513,7 @@ export default function NumberBaseClient() {
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
 
           {/* 2의 보수 */}
@@ -526,11 +530,11 @@ export default function NumberBaseClient() {
               placeholder="-1"
             />
             {tcParse && 'error' in tcParse && (
-              <p style={{ fontSize: 12, color: 'var(--red-600)', marginTop: 8 }}>⚠️ {tcParse.error}</p>
+              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 8 }}>⚠️ {tcParse.error}</p>
             )}
             {tcParse && !('error' in tcParse) && (
-              <div style={{ marginTop: 12 }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <div className="tableScroll" style={{ marginTop: 12 }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                   <tbody>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 140 }}>부호 있는 (signed)</td><td style={{ fontFamily: 'var(--font-mono)', color: tcParse.value < B0 ? 'var(--red-600)' : 'var(--accent)' }}>{tcParse.value.toString()}</td></tr>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>2의 보수 ({bitWidth}-bit)</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(tcParse.twosComp)}</td></tr>
@@ -552,25 +556,25 @@ export default function NumberBaseClient() {
                 <button key={o} aria-pressed={op === o} className={`${s.opToggleBtn} ${op === o ? s.opToggleActive : ''}`} onClick={() => setOp(o)} type="button">{o}</button>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               💡 {op}: {OP_DESCRIPTION[op]}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
               <div>
-                <label htmlFor="number-base-op-a" style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>A (10진수)</label>
-                <input id="number-base-op-a" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 14 }} value={opA} onChange={e => setOpA(e.target.value)} />
+                <label htmlFor="number-base-op-a" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>A (10진수)</label>
+                <input id="number-base-op-a" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opA} onChange={e => setOpA(e.target.value)} />
               </div>
               {(op === 'AND' || op === 'OR' || op === 'XOR') && (
                 <div>
-                  <label htmlFor="number-base-op-b" style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>B (10진수)</label>
-                  <input id="number-base-op-b" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 14 }} value={opB} onChange={e => setOpB(e.target.value)} />
+                  <label htmlFor="number-base-op-b" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>B (10진수)</label>
+                  <input id="number-base-op-b" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opB} onChange={e => setOpB(e.target.value)} />
                 </div>
               )}
               {(op === 'LSHIFT' || op === 'RSHIFT') && (
                 <div>
-                  <label htmlFor="number-base-op-shift" style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>이동 수 (bits)</label>
-                  <input id="number-base-op-shift" type="number" inputMode="numeric" min="0" max={bitWidth} className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 14 }} value={opShift} onChange={e => setOpShift(e.target.value)} />
+                  <label htmlFor="number-base-op-shift" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>이동 수 (bits)</label>
+                  <input id="number-base-op-shift" type="number" inputMode="numeric" min="0" max={bitWidth} className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opShift} onChange={e => setOpShift(e.target.value)} />
                 </div>
               )}
             </div>
@@ -604,7 +608,7 @@ export default function NumberBaseClient() {
                   ))}
                 </div>
               </div>
-              <div style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+              <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                 → 0x{opCalc.result.toString(16).toUpperCase()} · 0b{padBits(opCalc.result, bitWidth)}
               </div>
             </div>
@@ -630,11 +634,11 @@ export default function NumberBaseClient() {
             />
             {charsToCodes.length > 0 && (
               <div style={{ overflowX: 'auto', marginTop: 12 }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, minWidth: 460 }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid var(--border)' }}>
                       {['문자', '10진', '16진', '8진', '2진'].map((h, i) => (
-                        <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: i === 0 ? 'center' : 'right', color: 'var(--muted)', fontSize: 11, fontWeight: 600 }}>{h}</th>
+                        <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: i === 0 ? 'center' : 'right', color: 'var(--muted)', fontSize: 13, fontWeight: 600 }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -647,7 +651,7 @@ export default function NumberBaseClient() {
                         <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--cyan-600)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{c.decimal}</td>
                         <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--orange-600)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>0x{c.hex}</td>
                         <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--yellow-700)', fontFamily: 'var(--font-mono)' }}>{c.octal}</td>
-                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 11 }}>{c.binary}</td>
+                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{c.binary}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -669,14 +673,14 @@ export default function NumberBaseClient() {
             <input
               type="text"
               className={s.textarea}
-              style={{ resize: 'none', minHeight: 'unset', padding: '12px 16px', fontSize: 14, marginTop: 10, fontFamily: 'var(--font-mono)' }}
+              style={{ resize: 'none', minHeight: 'unset', padding: '12px 16px', fontSize: 15, marginTop: 10, fontFamily: 'var(--font-mono)' }}
               value={codeInput}
               onChange={e => setCodeInput(e.target.value)}
               placeholder={codeBase === 10 ? '72 101 108 108 111' : codeBase === 16 ? '48 65 6C 6C 6F' : codeBase === 8 ? '110 145 154 154 157' : '01001000 01100101 01101100'}
             />
             {codesToChars.length > 0 && (
               <div style={{ marginTop: 12 }}>
-                <p style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 6 }}>결과:</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6 }}>결과:</p>
                 <p style={{ fontFamily: 'var(--font-mono)', fontSize: 18, color: 'var(--accent)', fontWeight: 700, padding: '10px 14px', background: 'var(--bg3)', borderRadius: 'var(--radius-s)' }}>
                   {codesToChars.map((c, i) => c.valid ? c.char : '?').join('')}
                 </p>
@@ -701,7 +705,7 @@ export default function NumberBaseClient() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               💡 자주 쓰는 코드: 32(공백) · 48~57(0~9) · 65~90(A~Z) · 97~122(a~z) · 10(LF) · 13(CR) · 9(TAB)
             </p>
           </div>
@@ -773,10 +777,10 @@ export default function NumberBaseClient() {
               </div>
               <div className={s.meaningCard}>
                 결과: <strong>{learnNorm}</strong>
-                <sub style={{ fontSize: 11 }}>{learnSteps.source}</sub>
+                <sub style={{ fontSize: 13 }}>{learnSteps.source}</sub>
                 {' '}={' '}
                 <strong>{learnSteps.dec.toString()}</strong>
-                <sub style={{ fontSize: 11 }}>10</sub>
+                <sub style={{ fontSize: 13 }}>10</sub>
               </div>
             </>
           )}
@@ -817,11 +821,11 @@ export default function NumberBaseClient() {
               </div>
               <div className={s.meaningCard}>
                 결과: <strong>{learnSteps.dec.toString()}</strong>
-                <sub style={{ fontSize: 11 }}>10</sub>
+                <sub style={{ fontSize: 13 }}>10</sub>
                 {' '}={' '}
                 {learnSteps.dec < B0 && '−'}
                 <strong>{groupBinary(learnAbs.toString(2))}</strong>
-                <sub style={{ fontSize: 11 }}>2</sub>
+                <sub style={{ fontSize: 13 }}>2</sub>
               </div>
             </>
           )}
@@ -833,7 +837,7 @@ export default function NumberBaseClient() {
             </div>
             <div style={{
               background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10,
-              padding: '14px 16px', fontFamily: 'var(--font-mono)', fontSize: 13,
+              padding: '14px 16px', fontFamily: 'var(--font-mono)', fontSize: 15,
               color: 'var(--text)', lineHeight: 2,
             }}>
               <div><span style={{ color: 'var(--muted)' }}># 자리값 (오른쪽이 0번째)</span></div>

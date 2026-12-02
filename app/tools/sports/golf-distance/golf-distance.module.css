@@ -12,7 +12,7 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-m); padding: 4px;
 }
-.tabs4 .tab { padding: 10px 4px; font-size: 12px; }
+.tabs4 .tab { padding: 10px 4px; font-size: 14px; }
 @media (max-width: 480px) {
   .tabs4 { grid-template-columns: repeat(2, 1fr); }
 }
@@ -23,13 +23,13 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: 10px; padding: 8px 14px;
 }
-.unitLabel { font-size: 12px; color: var(--muted); }
+.unitLabel { font-size: 14px; color: var(--muted); }
 .unitToggle {
   display: flex; gap: 4px; background: var(--bg3); border-radius: var(--radius-s); padding: 3px;
 }
 .unitBtn {
   background: transparent; border: none; padding: 6px 12px;
-  font-size: 12px; color: var(--muted); cursor: pointer;
+  font-size: 14px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); border-radius: 6px;
 }@media (hover: hover) {
   .unitBtn:hover { color: var(--text); }
@@ -43,13 +43,13 @@
 .envFactorRow {
   display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;
 }
-.envFactorLabel { font-size: 12px; color: var(--text); font-weight: 600; }
+.envFactorLabel { font-size: 14px; color: var(--text); font-weight: 600; }
 .envSliderRow { display: flex; align-items: center; gap: 12px; }
 .envSlider {
   flex: 1; accent-color: var(--accent);
 }
 .envSliderValue {
-  font-family: var(--font-sans); font-weight: 700; font-size: 14px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   color: var(--accent); min-width: 60px; text-align: right;
 }
 .lieGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
@@ -69,20 +69,20 @@
 }
 .envResultRow { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
 .envResultBlock { text-align: center; }
-.envResultLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.envResultLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .envResultValue {
-  font-family: var(--font-sans); font-weight: 800; font-size: 28px;
+  font-family: var(--font-num); font-weight: 500; font-size: 28px;
   color: var(--text); letter-spacing: -1px;
 }
 .envResultArrow { font-size: 22px; color: var(--accent); }
-.envChangeTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.envChangeTable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .envChangeTable thead th {
   padding: 8px 6px; text-align: left; color: var(--muted);
-  font-weight: 500; font-size: 11px; border-bottom: 1px solid var(--border);
+  font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--border);
   letter-spacing: 0.04em; text-transform: uppercase;
 }
 .envChangeTable tbody td { padding: 8px 6px; border-bottom: 1px solid var(--border); }
-.envHint { font-size: 11px; color: var(--muted); line-height: 1.6; margin: 12px 0 0; }
+.envHint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 12px 0 0; }
 
 /* ── 내 기록 ── */
 .recordStatsCard {
@@ -94,12 +94,12 @@
   background: var(--bg3); border: 1px solid var(--border);
   border-radius: 10px; padding: 12px 14px; text-align: center;
 }
-.recordStatLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.recordStatLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .recordStatValue {
   font-family: var(--font-sans); font-weight: 800; font-size: 22px;
   color: var(--accent); letter-spacing: -0.5px;
 }
-.recordStatSub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.recordStatSub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 .recordFormGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .recordDateInput, .recordSelect, .recordInput {
@@ -115,7 +115,7 @@
   width: 100%; margin-top: 14px;
   background: var(--accent-strong); color: #ffffff; border: none;
   padding: 12px; border-radius: 10px;
-  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 700; font-family: var(--font-sans);
   cursor: pointer; transition: opacity 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .recordSaveBtn:hover { opacity: 0.88; }
@@ -123,7 +123,7 @@
 
 .tab {
   padding: 12px 6px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -133,20 +133,20 @@
 /* ── 공통 카드 ── */
 .section { display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
-.cardTitle { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 12px; font-family: var(--font-sans); }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; font-family: var(--font-sans); }
 
 /* ── 안내 박스 ── */
 .infoBox {
   background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  border-radius: var(--radius-m); padding: 14px 18px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  border-radius: var(--radius-m); padding: 14px 18px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 
 /* ── 토글 그룹 ── */
 .toggleRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .toggleBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 14px; font-size: 13px; color: var(--muted);
+  padding: 10px 14px; font-size: 15px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .toggleBtn:hover { color: var(--text); border-color: var(--border-hover); }
@@ -158,7 +158,7 @@
 }
 
 /* ── 클럽 입력 ── */
-.fieldLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+.fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
@@ -169,10 +169,10 @@
 }
 .clubInputRowActive { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .clubInputName {
-  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700;
   color: var(--text); letter-spacing: 0.04em;
 }
-.clubInputName small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+.clubInputName small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
 .clubInputBox { position: relative; }
 .clubInput {
@@ -183,11 +183,11 @@
   -moz-appearance: textfield; appearance: textfield;
 }
 .clubInput::-webkit-inner-spin-button, .clubInput::-webkit-outer-spin-button { -webkit-appearance: none; }
-.clubInput::placeholder { color: var(--muted); font-size: 13px; font-weight: 500; opacity: 0.7; }
+.clubInput::placeholder { color: var(--muted); font-size: 15px; font-weight: 500; opacity: 0.7; }
 .clubInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .clubInputUnit {
   position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  font-size: 12px; color: var(--muted); font-family: var(--font-sans); font-weight: 700;
+  font-size: 14px; color: var(--muted); font-family: var(--font-sans); font-weight: 700;
   pointer-events: none;
 }
 
@@ -195,7 +195,7 @@
 .expandBtn {
   width: 100%; background: var(--bg3); border: 1px dashed var(--border); border-radius: 10px;
   padding: 12px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
   margin-top: 10px;
 }@media (hover: hover) {
   .expandBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -208,7 +208,7 @@
   animation: gdFadeUp 0.25s ease;
 }
 .chartLegend {
-  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; font-size: 11px; color: var(--muted);
+  display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; color: var(--muted);
 }
 .legendItem { display: flex; align-items: center; gap: 6px; }
 .legendDot {
@@ -228,7 +228,7 @@
   align-items: center; padding: 4px 0;
 }
 .barLabel {
-  font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
   color: var(--text); letter-spacing: 0.04em; text-align: right;
 }
 .barTrack {
@@ -246,12 +246,12 @@
   opacity: 0.7;
 }
 .barNum {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800; color: #000;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800; color: #000;
   white-space: nowrap;
 }
 .barNumOutside {
   position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%);
-  font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
   color: var(--text); white-space: nowrap;
 }
 .avgMarker {
@@ -262,7 +262,7 @@
 .barTagWrap { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
 .barTag {
   display: inline-block; padding: 2px 7px; border-radius: 10px;
-  font-size: 11px; font-family: var(--font-sans); font-weight: 600;
+  font-size: 13px; font-family: var(--font-sans); font-weight: 600;
   flex-shrink: 0;
 }
 .tagActual {
@@ -276,16 +276,16 @@
 
 /* ── 비거리 표 ── */
 .distanceTable {
-  width: 100%; border-collapse: collapse; font-size: 13px;
+  width: 100%; border-collapse: collapse; font-size: 15px;
 }
 .distanceTable th {
   text-align: left; padding: 10px 12px; color: var(--muted);
-  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 11px;
+  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 13px;
   letter-spacing: 0.04em; text-transform: uppercase;
 }
 .distanceTable td {
   padding: 10px 12px; border-bottom: 1px solid var(--border);
-  color: var(--text); font-size: 13px;
+  color: var(--text); font-size: 15px;
 }
 .tdClub { font-family: var(--font-sans); font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
 .tdNum  { font-family: var(--font-sans); font-weight: 700; color: var(--text); text-align: right; }
@@ -294,22 +294,22 @@
 .diffPlus  { color: var(--accent); }
 .diffMinus { color: var(--muted); }
 .diffZero  { color: var(--muted); }
-.tdStatus { text-align: center; font-size: 12px; }
+.tdStatus { text-align: center; font-size: 14px; }
 
 /* ── Gap 분석 카드 ── */
-.gapTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gapTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .gapTable th {
   text-align: left; padding: 10px 12px; color: var(--muted);
-  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 11px;
+  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 13px;
   letter-spacing: 0.04em; text-transform: uppercase;
 }
 .gapTable td {
   padding: 10px 12px; border-bottom: 1px solid var(--border);
-  color: var(--text); font-size: 13px;
+  color: var(--text); font-size: 15px;
 }
 .gapBadge {
   display: inline-block; padding: 4px 10px; border-radius: var(--radius-m);
-  font-size: 11px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 13px; font-family: var(--font-sans); font-weight: 700;
   white-space: nowrap;
 }
 .gapOk    { background: rgba(16,185,129,0.15); color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.4); }
@@ -332,10 +332,10 @@
   display: inline-block; padding: 2px 8px; border-radius: 10px;
   background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  font-size: 11px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 13px; font-family: var(--font-sans); font-weight: 700;
   margin-bottom: 6px;
 }
-.recommendText { font-size: 13px; color: var(--text); line-height: 1.7; }
+.recommendText { font-size: 15px; color: var(--text); line-height: 1.7; }
 .recommendText strong { color: var(--accent); }
 
 /* ── 총평 카드 ── */
@@ -344,17 +344,17 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m);
   padding: 14px 16px;
 }
-.summaryLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+.summaryLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 .summaryValue {
   font-family: var(--font-sans); font-size: clamp(20px, 4vw, 26px); font-weight: 800;
   color: var(--accent); line-height: 1.1;
 }
-.summarySub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.summarySub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 /* ── 평가 등급 ── */
 .gradeBadge {
   display: inline-block; padding: 6px 14px; border-radius: var(--radius-lg);
-  font-size: 12px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
 .gradeTop  { background: rgba(161,98,7,0.15); color: var(--yellow-700); border: 1px solid rgba(161,98,7,0.4); }
@@ -370,15 +370,15 @@
   animation: gdFadeUp 0.25s ease;
 }
 .evalTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.evalLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
-.evalNum { font-family: var(--font-sans); font-size: clamp(36px, 9vw, 56px); font-weight: 800; color: var(--accent); line-height: 1; }
-.evalSub { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.evalLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.evalNum { font-family: var(--font-num); font-size: clamp(36px, 9vw, 56px); font-weight: 500; color: var(--accent); line-height: 1; }
+.evalSub { font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
 
 /* ── 빈 상태 ── */
 .emptyCard {
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-card);
   padding: 36px 22px; text-align: center;
-  color: var(--muted); font-size: 13px; line-height: 1.7;
+  color: var(--muted); font-size: 15px; line-height: 1.7;
 }
 .emptyCard strong { color: var(--text); display: block; margin-bottom: 6px; font-weight: 600; }
 
@@ -393,7 +393,7 @@
   .summaryGrid { grid-template-columns: 1fr; }
   .clubInputRow { grid-template-columns: 50px 1fr; padding: 10px 12px; }
   .barRow { grid-template-columns: 44px 1fr; gap: 8px; }
-  .barLabel { font-size: 11px; }
-  .distanceTable th, .distanceTable td { padding: 8px 6px; font-size: 12px; }
-  .gapTable th, .gapTable td { padding: 8px 6px; font-size: 12px; }
+  .barLabel { font-size: 13px; }
+  .distanceTable th, .distanceTable td { padding: 8px 6px; font-size: 14px; }
+  .gapTable th, .gapTable td { padding: 8px 6px; font-size: 14px; }
 }

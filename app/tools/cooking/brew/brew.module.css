@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -48,7 +48,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -106,7 +106,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -146,8 +146,8 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 .methodEmoji { font-size: 20px; }
-.methodLabel { font-size: 13px; font-weight: 700; color: var(--text); }
-.methodDesc { font-size: 11px; color: var(--muted); line-height: 1.5; font-family: var(--font-sans); }
+.methodLabel { font-size: 15px; font-weight: 700; color: var(--text); }
+.methodDesc { font-size: 13px; color: var(--muted); line-height: 1.5; font-family: var(--font-sans); }
 
 /* 히어로 */
 .hero {
@@ -157,7 +157,7 @@
   padding: 24px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
 .heroValue {
   font-family: var(--font-sans);
   font-size: clamp(24px, 5vw, 32px);
@@ -167,7 +167,7 @@
   letter-spacing: -0.02em;
 }
 .heroValue strong { color: var(--accent); }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 .heroSub strong { color: var(--text); }
 
 /* 히어로 결과 3분할 */
@@ -184,20 +184,20 @@
   gap: 4px;
 }
 .heroBlockLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .heroBlockValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(20px, 4.5vw, 28px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
 }
 
 /* 상세표 */
-.detailTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.detailTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .detailTable td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
@@ -213,7 +213,7 @@
 .cellMono { font-family: var(--font-sans); }
 .cellSubtitle {
   background: var(--bg3);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -231,7 +231,7 @@
 
 /* 도움말 */
 .helpText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -242,7 +242,7 @@
   border-radius: var(--radius-s);
   padding: 10px 14px;
   margin-top: 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -269,7 +269,7 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
 }
@@ -277,20 +277,20 @@
 .stepHead strong { flex: 1; font-weight: 700; }
 .stepTime {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
 .stepWater {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .stepWater strong { font-weight: 800; }
 .stepDesc {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -314,13 +314,13 @@
 .zoneEmoji { font-size: 20px; flex-shrink: 0; }
 .zoneLabel {
   margin: 0 0 2px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .zoneDesc {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -333,7 +333,7 @@
   border-radius: var(--radius-m);
   padding: 14px 18px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -350,7 +350,7 @@
   border: 1px solid rgba(217, 119, 6, 0.3);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
@@ -361,7 +361,7 @@
   border: 1px solid rgba(232, 151, 87, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -374,7 +374,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
 }

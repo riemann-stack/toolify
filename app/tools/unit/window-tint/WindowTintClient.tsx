@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './window-tint.module.css'
 import { WINDOW_TINT_MIN_VLT } from '@/lib/krWindowTint'
 
@@ -271,10 +272,10 @@ export default function WindowTintClient() {
       </div>
 
       {/* ── 결과 히어로 ── */}
-      <div className={styles.hero} role="status">
+      <div className={`${styles.hero} ui-receipt`} role="status">
         <div className={styles.heroLabel}>합산 가시광선 투과율 (VLT)</div>
         <div className={styles.heroNum}>
-          {hasInput ? <>{fmt(combined)}<span className={styles.heroUnit}>%</span></> : '—'}
+          {hasInput ? <><RollingNumber value={fmt(combined)} /><span className={styles.heroUnit}>%</span></> : '—'}
         </div>
         <p className={styles.heroSub}>
           {!hasInput

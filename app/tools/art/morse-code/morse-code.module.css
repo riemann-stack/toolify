@@ -16,7 +16,7 @@
 .modeBtn {
   appearance: none; -webkit-appearance: none;
   background: transparent; border: none; border-radius: var(--radius-s);
-  padding: 12px 8px; font-size: 14px; font-weight: 700;
+  padding: 12px 8px; font-size: 15px; font-weight: 700;
   color: var(--muted); cursor: pointer; font-family: var(--font-sans);
   min-height: 48px;
 }
@@ -28,7 +28,7 @@
   border-radius: var(--radius-card); padding: 18px 20px; box-sizing: border-box;
 }
 .cardLabel {
-  display: block; font-size: 11px; color: var(--muted);
+  display: block; font-size: 13px; color: var(--muted);
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
 }
 
@@ -39,7 +39,7 @@
 .ctrlRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 @media (max-width: 400px) { .ctrlRow { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 .ctrlGroup { display: flex; flex-direction: column; gap: 8px; }
-.ctrlLabel { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
+.ctrlLabel { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
 .segment {
   display: flex; gap: 4px; background: var(--bg3);
   border: 1px solid var(--border); border-radius: var(--radius-s); padding: 4px;
@@ -47,7 +47,7 @@
 .segBtn {
   flex: 1; appearance: none; -webkit-appearance: none;
   background: transparent; border: none; border-radius: 6px;
-  padding: 9px 4px; font-size: 13px; font-weight: 600;
+  padding: 9px 4px; font-size: 15px; font-weight: 600;
   color: var(--muted); cursor: pointer; font-family: var(--font-sans);
   min-height: 40px; white-space: nowrap;
 }
@@ -59,7 +59,7 @@
 .miniBtn {
   appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 7px;
-  padding: 6px 11px; font-size: 12px; font-weight: 700; color: var(--text);
+  padding: 6px 11px; font-size: 14px; font-weight: 700; color: var(--text);
   cursor: pointer; font-family: var(--font-sans);
 }
 .miniBtn:disabled { opacity: 0.4; cursor: default; }
@@ -121,11 +121,11 @@
 .sosBtn {
   appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--danger); border-radius: 10px;
-  padding: 13px 18px; font-size: 14px; font-weight: 800; color: var(--danger);
+  padding: 13px 18px; font-size: 15px; font-weight: 800; color: var(--danger);
   cursor: pointer; font-family: var(--font-sans); min-height: 50px;
 }
 .speedRow { display: flex; align-items: center; gap: 12px; }
-.speedLabel { font-size: 13px; color: var(--muted); font-weight: 700; min-width: 96px; }
+.speedLabel { font-size: 15px; color: var(--muted); font-weight: 700; min-width: 96px; }
 /* ⚠️ height: 4px면 요소 자체가 4px이라 터치·클릭 표적이 사실상 트랙 두께뿐이었다.
       트랙은 얇게 보이되 요소 높이는 손가락이 닿을 만큼 확보한다. */
 .range { flex: 1; accent-color: var(--accent); height: 28px; min-height: 28px; }
@@ -138,9 +138,9 @@
   padding: 8px 10px; min-width: 54px;
 }
 .natoCh { font-family: var(--font-sans); font-size: 18px; font-weight: 800; color: var(--accent); }
-.natoWord { font-size: 13px; font-weight: 700; color: var(--text); }
-.natoSay { font-size: 11px; color: var(--accent-ink); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.02em; }
-.natoKo { font-size: 11px; color: var(--muted); }
+.natoWord { font-size: 15px; font-weight: 700; color: var(--text); }
+.natoSay { font-size: 13px; color: var(--accent-ink); font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.02em; }
+.natoKo { font-size: 13px; color: var(--muted); }
 
 .refGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .refCell { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--border); }
@@ -148,17 +148,17 @@
   font-family: var(--font-sans); font-size: 15px; font-weight: 800;
   color: var(--accent); min-width: 18px; text-align: center;
 }
-.refWord { font-size: 13px; font-weight: 600; color: var(--text); display: flex; flex-direction: column; line-height: 1.3; }
-.refSay { font-size: 11px; color: var(--accent-ink); font-family: var(--font-sans); font-weight: 600; }
-.refKo { font-size: 11px; color: var(--muted); font-weight: 400; }
+.refWord { font-size: 15px; font-weight: 600; color: var(--text); display: flex; flex-direction: column; line-height: 1.3; }
+.refSay { font-size: 13px; color: var(--accent-ink); font-family: var(--font-sans); font-weight: 600; }
+.refKo { font-size: 13px; color: var(--muted); font-weight: 400; }
 
-.helpText { font-size: 12px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
+.helpText { font-size: 14px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
 .helpText strong { color: var(--text); font-family: var(--font-sans); }
 
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
   .textarea { font-size: 16px; }
-  .segBtn { font-size: 12px; }
+  .segBtn { font-size: 14px; }
 }
 
 /* ── 변환 손실 안내 ──
@@ -169,7 +169,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -179,7 +179,7 @@
   background: color-mix(in srgb, var(--warning) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--warning) 42%, transparent);
   border-radius: var(--radius-s);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.75;
   color: var(--text);
 }
@@ -188,7 +188,7 @@
   appearance: none; -webkit-appearance: none;
   background: var(--accent-strong); border: none; border-radius: 6px;
   padding: 5px 10px; margin-left: 2px;
-  font-size: 12px; font-weight: 700; color: #fff;
+  font-size: 14px; font-weight: 700; color: #fff;
   cursor: pointer; font-family: var(--font-sans);
   min-height: 28px;
 }
@@ -197,12 +197,12 @@
 .lampToggle {
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
   margin-bottom: 12px; cursor: pointer;
-  font-size: 13px; font-weight: 700; color: var(--text);
+  font-size: 15px; font-weight: 700; color: var(--text);
   font-family: var(--font-sans);
   min-height: 32px;
 }
 .lampToggle input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
-.lampRate { font-size: 12px; font-weight: 400; color: var(--muted); }
+.lampRate { font-size: 14px; font-weight: 400; color: var(--muted); }
 
 /* 음절 경계 모호성 — 다른 읽기 후보 */
 .altBox {
@@ -212,11 +212,11 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
 }
-.altLabel { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.6; }
+.altLabel { font-size: 14px; color: var(--muted); margin: 0 0 8px; line-height: 1.6; }
 .altChips { display: flex; flex-wrap: wrap; gap: 6px; }
 .altChip {
   appearance: none; -webkit-appearance: none;
   background: var(--bg2); border: 1px solid var(--accent); border-radius: 7px;
-  padding: 7px 12px; font-size: 14px; font-weight: 700; color: var(--accent-ink);
+  padding: 7px 12px; font-size: 15px; font-weight: 700; color: var(--accent-ink);
   cursor: pointer; font-family: var(--font-sans); min-height: 34px;
 }

@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -26,15 +26,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 표 (참가자·결과) ── */
 .inputSection {
@@ -46,7 +46,7 @@
 
 .inputCol { display: flex; flex-direction: column; gap: 5px; }
 .colHeader {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 15px;
   border: 1px solid rgba(0,0,0,0.20);
 }
 
@@ -77,7 +77,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -103,7 +103,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -133,7 +133,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -157,7 +157,7 @@
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -187,8 +187,8 @@
   .tplCard:hover { transform: translateY(-2px); border-color: var(--border-hover); }
 }
 .tplEmoji { font-size: 28px; line-height: 1; margin-bottom: 4px; }
-.tplName { font-size: 12px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
-.tplDesc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.tplName { font-size: 14px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
+.tplDesc { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
 /* ── CTA 버튼 ── */
 .bigGenerate {
@@ -196,7 +196,7 @@
   border: none;
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 14px;
+  font-size: 15px;
   color: #fff;
   font-family: var(--font-sans);
   font-weight: 800;
@@ -214,7 +214,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 11px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -230,7 +230,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -246,7 +246,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -280,7 +280,7 @@
   border: 2px solid var(--border);
   border-radius: 10px;
   padding: 8px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -298,7 +298,7 @@
 }
 .nameTagOn { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); }
 .nameEmoji { font-size: 22px; line-height: 1; }
-.nameLabel { font-size: 12px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nameLabel { font-size: 14px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 결과 행 (하단) */
 .resultRow {
@@ -312,7 +312,7 @@
   border: 2px solid var(--border);
   border-radius: 10px;
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -394,7 +394,7 @@
   letter-spacing: -0.5px;
 }
 .singleProgress {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 12px;
   font-family: var(--font-sans);
@@ -415,7 +415,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .resultTableEmoji { font-size: 22px; text-align: center; }
@@ -444,9 +444,9 @@
 }
 .anonCardRevealed { background: var(--accent-dim); border-color: var(--accent); }
 .anonEmoji { font-size: 32px; line-height: 1; margin-bottom: 4px; }
-.anonLabel { font-size: 12px; color: var(--muted); font-family: var(--font-sans); }
+.anonLabel { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
 .anonResult {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   font-family: var(--font-sans);
   font-weight: 800;
@@ -472,12 +472,12 @@
 }@media (hover: hover) {
   .reverseCard:hover { transform: translateY(-2px); border-color: var(--yellow-700); }
 }
-.reverseLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-.reverseResult { font-family: var(--font-sans); font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 6px; word-break: keep-all; }
+.reverseLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+.reverseResult { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 6px; word-break: keep-all; }
 .reverseRevealed { background: rgba(161,98,7,0.18); border-color: var(--yellow-700); }
 .reverseRevealed .reverseResult { color: var(--yellow-700); }
 .reverseAnswer {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -503,15 +503,15 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .savedName { color: var(--text); font-weight: 600; }
-.savedName small { color: var(--muted); margin-left: 6px; font-size: 11px; font-weight: 400; }
+.savedName small { color: var(--muted); margin-left: 6px; font-size: 13px; font-weight: 400; }
 
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -528,7 +528,7 @@
   border: 1px dashed color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 9px 14px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   font-family: var(--font-sans);
@@ -548,7 +548,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent);
   font-family: var(--font-sans);
   font-weight: 800;
@@ -564,7 +564,7 @@
   border: 1px solid rgba(155,89,182,0.40);
   border-radius: var(--radius-s);
   padding: 7px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--purple-600);
   font-family: var(--font-sans);
   font-weight: 700;

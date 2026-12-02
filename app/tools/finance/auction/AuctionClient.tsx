@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './auction.module.css'
 import {
   PROPERTIES, OWNERS, REGIONS, COST_ITEMS, AUTO_ITEMS, MANUAL_ITEMS,
@@ -338,7 +339,7 @@ export default function AuctionClient() {
                       <span className={s.costDesc}>{c.desc}</span>
                     </label>
                     <div className={s.autoToggle}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--muted)', cursor: 'pointer' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
                         <input
                           id={`auction-auto-${c.id}`}
                           type="checkbox"
@@ -402,10 +403,10 @@ export default function AuctionClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>총 투자금</p>
             <p className={s.heroValue}>
-              <strong>{fmtMan(totalInvest)}</strong>
+              <strong><RollingNumber value={fmtMan(totalInvest)} /></strong>
             </p>
             <p className={s.heroSub}>
               낙찰가 {fmtMan(price)} + 부대비용{' '}
@@ -564,10 +565,10 @@ export default function AuctionClient() {
             </div>
           </div>
 
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>대출 가능액 / 자기자본</p>
             <p className={s.heroValue}>
-              <strong>{fmtMan(loanResult.loanAmount)}</strong> 대출
+              <strong><RollingNumber value={fmtMan(loanResult.loanAmount)} /></strong> 대출
             </p>
             <p className={s.heroSub}>
               자기자본 필요 <strong style={{ color: 'var(--accent)' }}>{fmtMan(loanResult.ownEquity)}</strong>
@@ -632,10 +633,10 @@ export default function AuctionClient() {
       {/* ════════ 탭 3: 시나리오 비교 ════════ */}
       {tab === 'scenario' && (
         <>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>같은 낙찰가 {fmtMan(price)} · 명의별 비교</p>
             <p className={s.heroValue}>
-              최대 차액 <strong>{fmtMan(maxScenarioDiff)}</strong>
+              최대 차액 <strong><RollingNumber value={fmtMan(maxScenarioDiff)} /></strong>
             </p>
             <p className={s.heroSub}>
               {isHouseProp
@@ -715,10 +716,10 @@ export default function AuctionClient() {
       {/* ════════ 탭 4: 비용 분석 ════════ */}
       {tab === 'analyze' && (
         <>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>비용 비중 분석</p>
             <p className={s.heroValue}>
-              부대비용 <strong>{extraRatio.toFixed(1)}%</strong>
+              부대비용 <strong><RollingNumber value={extraRatio.toFixed(1)} />%</strong>
             </p>
             <p className={s.heroSub}>
               일반 경매 평균 <strong style={{ color: 'var(--text)' }}>10~15%</strong> 수준
@@ -800,7 +801,7 @@ interface DonutDatum { id: string; label: string; value: number; color: string }
 
 function DonutChart({ data, total }: { data: DonutDatum[]; total: number }) {
   if (data.length === 0 || total <= 0) {
-    return <p style={{ fontSize: 12, color: 'var(--muted)' }}>입력값 없음</p>
+    return <p style={{ fontSize: 14, color: 'var(--muted)' }}>입력값 없음</p>
   }
 
   const cx = 100, cy = 100, rOuter = 80, rInner = 50

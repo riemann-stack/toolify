@@ -9,7 +9,7 @@
 }
 .tab {
   padding: 11px 8px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -20,13 +20,13 @@
 
 /* ── 공통 카드 ── */
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
 /* ── 기준음 ── */
 .refRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .refBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .refBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -51,7 +51,7 @@
 .presetRow { display: flex; gap: 5px; flex-wrap: wrap; }
 .presetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 6px 14px; font-size: 12px; color: var(--muted);
+  padding: 6px 14px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -64,21 +64,21 @@
 }
 .heroRow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-bottom: 16px; }
 .heroBlock { text-align: center; }
-.heroLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(28px, 7vw, 44px); font-weight: 800; color: var(--accent); line-height: 1; letter-spacing: -1px; }
-.heroSub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.heroLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.heroNum { font-family: var(--font-num); font-size: clamp(28px, 7vw, 44px); font-weight: 500; color: var(--accent); line-height: 1; letter-spacing: -1px; }
+.heroSub { font-size: 14px; color: var(--muted); margin-top: 5px; }
 .heroDivider { width: 1px; height: 60px; background: var(--border); }
 
 .infoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
 .infoItem { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
 .infoNum { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--text); }
-.infoLabel { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.infoLabel { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
 /* ── 센트 게이지 ── */
 .centGauge { margin: 14px 0; }
 .centGaugeLabels {
   display: flex; justify-content: space-between;
-  font-size: 11px; color: var(--muted); font-family: var(--font-sans);
+  font-size: 13px; color: var(--muted); font-family: var(--font-sans);
   margin-bottom: 5px;
 }
 .centBarWrap {
@@ -100,7 +100,7 @@
   background: var(--text); border-radius: 2px;
   transition: left 0.2s ease;
 }
-.centValue { text-align: center; font-family: var(--font-sans); font-size: 13px; color: var(--muted); margin-top: 6px; }
+.centValue { text-align: center; font-family: var(--font-sans); font-size: 15px; color: var(--muted); margin-top: 6px; }
 .centInTune { color: var(--accent); margin-left: 8px; }
 
 /* ── 피아노 건반 ── */
@@ -114,20 +114,20 @@
 .noteGridSmall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
 .noteBtn {
   padding: 8px 2px; border-radius: var(--radius-s); border: 1px solid var(--border);
-  font-size: 11px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 13px; font-family: var(--font-sans); font-weight: 700;
   color: var(--muted); background: var(--bg3); cursor: pointer; transition: all 0.15s;
   text-align: center; white-space: nowrap;
 }@media (hover: hover) {
   .noteBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
-.noteBtnBlack { background: var(--bg2); font-size: 11px; }
+.noteBtnBlack { background: var(--bg2); font-size: 13px; }
 .noteBtnActive { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; color: var(--accent-ink) !important; }
 
 /* ── 옥타브 ── */
 .octaveRow { display: flex; gap: 4px; }
 .octBtn {
   flex: 1; padding: 8px 4px; border-radius: var(--radius-s); border: 1px solid var(--border);
-  font-size: 14px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 700;
   color: var(--muted); background: var(--bg3); cursor: pointer; transition: all 0.15s;
   text-align: center;
 }@media (hover: hover) {
@@ -138,28 +138,28 @@
 /* ── 이웃 음정 ── */
 .neighborRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .neighborItem { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-.neighborLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.neighborLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .neighborNote { font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--text); }
-.neighborHz { font-family: var(--font-sans); font-size: 12px; color: var(--muted); }
+.neighborHz { font-family: var(--font-sans); font-size: 14px; color: var(--muted); }
 
 /* ── 음정 간격 탭 ── */
 .intervalCols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .intervalCol { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px; }
-.intervalColLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+.intervalColLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
 .intervalColNote { font-family: var(--font-sans); font-size: 22px; font-weight: 800; color: var(--accent); text-align: center; margin-bottom: 10px; }
 
 .intervalBadge {
   text-align: center; padding: 16px 0;
-  font-family: var(--font-sans); font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+  font-family: var(--font-num); font-size: clamp(22px, 5vw, 34px); font-weight: 500;
   color: var(--accent); border-bottom: 1px solid var(--border); margin-bottom: 12px; letter-spacing: -1px;
 }
 .intervalName { font-size: 15px; color: var(--text); font-weight: 600; text-align: center; margin-bottom: 6px; }
-.intervalRatio { font-size: 12px; color: var(--muted); text-align: center; font-family: var(--font-sans); }
+.intervalRatio { font-size: 14px; color: var(--muted); text-align: center; font-family: var(--font-sans); }
 
 /* ── 복사 버튼 ── */
 .copyBtn {
   width: 100%; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px; font-size: 13px; color: var(--muted);
+  border-radius: 10px; padding: 10px; font-size: 15px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -168,10 +168,10 @@
 
 /* ── 빈 상태 ── */
 .empty {
-  padding: 32px; text-align: center; font-size: 14px; color: var(--muted);
+  padding: 32px; text-align: center; font-size: 15px; color: var(--muted);
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-card);
 }
-.stdNote { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 8px; }
+.stdNote { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 8px; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -179,11 +179,11 @@
 }
 
 @media (max-width: 520px) {
-  .tab { font-size: 12px; padding: 10px 4px; }
+  .tab { font-size: 14px; padding: 10px 4px; }
   .heroRow { gap: 10px; }
   .heroNum { font-size: 26px; }
   .heroDivider { height: 44px; }
   .noteGrid { grid-template-columns: repeat(6, 1fr); }
   .intervalCols { grid-template-columns: 1fr; }
-  .refBtn { font-size: 11px; padding: 5px 9px; }
+  .refBtn { font-size: 13px; padding: 5px 9px; }
 }

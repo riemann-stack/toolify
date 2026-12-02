@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   computeSubject, weightedAverages, type SubjectInput,
 } from './nesinData'
@@ -39,12 +40,12 @@ export default function Nesin5GradeClient() {
   return (
     <div className={s.wrap}>
       {/* 결과 히어로 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>학점(구 이수단위) 가중 평균 내신</p>
         {avg.avg5 !== null ? (
           <>
             <p className={s.hero} style={{ color: gradeColor(Math.round(avg.avg5)) }}>
-              {fmt2(avg.avg5)}<span className={s.heroUnit}>등급</span>
+              <RollingNumber value={fmt2(avg.avg5)} /><span className={s.heroUnit}>등급</span>
             </p>
             <p className={s.resultSub}>
               5등급제 · 총 {avg.totalUnits}학점 · 구 9등급 환산 <strong>{avg.avg9 !== null ? fmt2(avg.avg9) : '—'}등급</strong>

@@ -508,7 +508,7 @@ export default function CronClient() {
       {/* ─── 결과 (role=status) ─── */}
       <div role="status" aria-live="polite">
         {!input.trim() && (
-          <div className={s.card} style={{ color: 'var(--muted)', fontSize: 14 }}>
+          <div className={s.card} style={{ color: 'var(--muted)', fontSize: 15 }}>
             표현식을 입력하거나 위 프리셋·빌더를 사용하세요.
           </div>
         )}
@@ -527,7 +527,7 @@ export default function CronClient() {
               <strong style={{ fontSize: 16 }}>{result.desc}</strong>
             </div>
             {result.warns.map((w, i) => (
-              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 13, lineHeight: 1.7 }}>⚠️ {w}</div>
+              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 15, lineHeight: 1.7 }}>⚠️ {w}</div>
             ))}
 
             {/* 필드 분해 */}
@@ -544,7 +544,7 @@ export default function CronClient() {
                   ['요일', result.parts[4]],
                 ] as [string, string][]).map(([k, v]) => (
                   <div key={k} style={{ background: 'var(--bg3)', borderRadius: 10, padding: '10px 6px', textAlign: 'center' }}>
-                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>{k}</div>
+                    <div style={{ fontSize: 13, color: 'var(--muted)' }}>{k}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700, color: 'var(--accent)', marginTop: 3, wordBreak: 'break-all' }}>{v}</div>
                   </div>
                 ))}
@@ -570,9 +570,9 @@ export default function CronClient() {
                 </div>
               </div>
               {!now ? (
-                <p style={{ fontSize: 13, color: 'var(--muted)' }}>현재 시각을 불러오는 중…</p>
+                <p style={{ fontSize: 15, color: 'var(--muted)' }}>현재 시각을 불러오는 중…</p>
               ) : result.runs.length === 0 ? (
-                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
+                <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
                   향후 5년 내 실행 시각이 없습니다. 표현식을 다시 확인하세요.
                 </p>
               ) : (
@@ -592,9 +592,9 @@ export default function CronClient() {
                           fontFamily: 'var(--font-mono)',
                         }}
                       >
-                        <span style={{ fontSize: 11, color: 'var(--muted)', minWidth: 22 }}>{i + 1}.</span>
+                        <span style={{ fontSize: 13, color: 'var(--muted)', minWidth: 22 }}>{i + 1}.</span>
                         <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{f.date}</span>
-                        <span style={{ fontSize: 12, color: 'var(--accent)' }}>({f.dow})</span>
+                        <span style={{ fontSize: 14, color: 'var(--accent)' }}>({f.dow})</span>
                         <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--cyan-600)', marginLeft: 'auto' }}>{f.time}</span>
                       </li>
                     )
@@ -606,7 +606,7 @@ export default function CronClient() {
         )}
       </div>
 
-      <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 2 }}>
+      <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 2 }}>
         표준 5필드 cron 기준입니다. 다음 실행 시각은 브라우저(이 기기)의 현재 시간으로 계산하며, 한국에서 접속하면 KST(UTC+9)입니다.
         서버는 자체 타임존을 쓰므로 실제 환경의 TZ 설정과 다를 수 있습니다.
       </p>
@@ -631,7 +631,7 @@ function BuilderSelect({
   const has = options.some(o => o.v === value)
   return (
     <label style={{ display: 'block' }}>
-      <span style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>{label}</span>
+      <span style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>{label}</span>
       <select
         value={has ? value : '__custom'}
         onChange={e => { if (e.target.value !== '__custom') onChange(e.target.value) }}

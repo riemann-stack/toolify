@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   FOODS, GL_CATS, calcGl, glLevel, GL_LEVEL_META, type Food,
 } from './glData'
@@ -70,9 +71,9 @@ export default function GlycemicLoadClient() {
       </div>
 
       {/* 단일 식품 GL */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>{food.name} {fmt1(servings)}인분의 당부하지수(GL)</p>
-        <p className={s.hero} style={{ color: GL_LEVEL_META[singleLevel].color }}>{fmt0(singleGl)}</p>
+        <p className={s.hero} style={{ color: GL_LEVEL_META[singleLevel].color }}><RollingNumber value={fmt0(singleGl)} /></p>
         <p className={s.heroBadge} style={{ color: GL_LEVEL_META[singleLevel].color }}>
           {GL_LEVEL_META[singleLevel].label} · {GL_LEVEL_META[singleLevel].note}
         </p>

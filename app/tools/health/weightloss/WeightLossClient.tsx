@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState, useEffect, useRef } from 'react'
 import styles from './weightloss.module.css'
 import {
@@ -37,19 +38,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
   caution: '🟡 주의',
   warning: '🟠 경고',
   danger: '🔴 위험',
-}
-
-const SEVERITY_BORDER: Record<Severity, string> = {
-  safe:    'rgba(16,185,129,0.40)',
-  caution: 'rgba(161,98,7,0.40)',
-  warning: 'rgba(234,88,12,0.40)',
-  danger:  'var(--red-600)',
-}
-const SEVERITY_BG: Record<Severity, string> = {
-  safe:    'rgba(16,185,129,0.06)',
-  caution: 'rgba(161,98,7,0.06)',
-  warning: 'rgba(234,88,12,0.06)',
-  danger:  'rgba(220,38,38,0.10)',
 }
 
 const fmt = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -272,7 +260,7 @@ export default function WeightLossClient() {
         <div className={styles.card}>
           <label className={styles.cardLabel} htmlFor="weightloss-tdee-bmr">
             <span>TDEE</span>
-            <a href="/tools/health/bmr" style={{ fontSize: 11, color: 'var(--accent)', textDecoration: 'underline', textTransform: 'none', letterSpacing: 0, fontWeight: 400, display: 'block', marginTop: 2 }}>
+            <a href="/tools/health/bmr" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'underline', textTransform: 'none', letterSpacing: 0, fontWeight: 400, display: 'block', marginTop: 2 }}>
               BMR 계산기로 계산하기 →
             </a>
           </label>
@@ -345,13 +333,12 @@ export default function WeightLossClient() {
           </div>
 
           {/* 히어로 */}
-          <div className={styles.hero} role="status"
-            style={{ borderColor: SEVERITY_BORDER[plan.safety.severity], background: SEVERITY_BG[plan.safety.severity] }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>감량 계획</div>
             <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              {fmt1(plan.totalLossKg)}<span className={styles.heroNumUnit}>kg</span>
+              <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
               <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
-              {plan.weeksRequired}<span className={styles.heroNumUnit}>주</span>
+              <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
             </div>
             <div className={styles.heroSub}>
               주당 {fmt1(plan.weeklyLossKg)}kg · 하루 적자 {fmt(plan.dailyDeficit)}kcal · 목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일
@@ -394,7 +381,7 @@ export default function WeightLossClient() {
               <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                 {plan.safety.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
               </ul>
-              <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+              <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                 💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
               </p>
               {(plan.safety.severity === 'danger' || plan.safety.severity === 'warning') && (
@@ -539,7 +526,7 @@ export default function WeightLossClient() {
                     onClick={() => setProteinId(p.id)} title={p.desc}>
                     {p.name}
                     <br />
-                    <small style={{ fontSize: 11, opacity: 0.7 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
+                    <small style={{ fontSize: 13, opacity: 0.7 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
                   </button>
                 ))}
               </div>
@@ -591,7 +578,7 @@ export default function WeightLossClient() {
                   ⚠️ 목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
                 </div>
               )}
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                 💡 단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
               </p>
             </div>
@@ -631,18 +618,10 @@ export default function WeightLossClient() {
 
           {targetDateResult && (
             <>
-              <div className={styles.hero}
-                style={{
-                  borderColor: targetDateResult.feasibility === 'safe' ? 'var(--emerald-600)' :
-                               targetDateResult.feasibility === 'caution' ? 'var(--yellow-700)' :
-                               targetDateResult.feasibility === 'aggressive' ? 'var(--orange-600)' : 'var(--red-600)',
-                  background: targetDateResult.feasibility === 'safe' ? 'rgba(16,185,129,0.06)' :
-                              targetDateResult.feasibility === 'caution' ? 'rgba(161,98,7,0.06)' :
-                              targetDateResult.feasibility === 'aggressive' ? 'rgba(234,88,12,0.06)' : 'rgba(220,38,38,0.10)',
-                }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>{targetDateResult.totalWeeks.toFixed(1)}주 안에 {fmt1(cw - tw)}kg 감량</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
-                  {fmt(targetDateResult.dailyDeficit)}<span className={styles.heroNumUnit}>kcal/일</span>
+                  <RollingNumber value={fmt(targetDateResult.dailyDeficit)} /><span className={styles.heroNumUnit}>kcal/일</span>
                 </div>
                 <div className={styles.heroSub}>
                   주당 {fmt1(targetDateResult.weeklyLossKg)}kg ({targetDateResult.weeklyLossPercent}%) · 목표 섭취 {fmt(targetDateResult.targetDailyCalories)}kcal/일
@@ -668,7 +647,7 @@ export default function WeightLossClient() {
                   <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                     {targetDateResult.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
                   </ul>
-                  <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+                  <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                     💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
                   </p>
                 </div>
@@ -707,7 +686,7 @@ export default function WeightLossClient() {
                     )
                   })}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                   💡 대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
                 </p>
               </div>
@@ -759,11 +738,10 @@ export default function WeightLossClient() {
             </div>
           </div>
 
-          <div className={styles.hero}
-            style={{ borderColor: 'rgba(234,88,12,0.30)', background: 'rgba(234,88,12,0.06)' }}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>분배 결과</div>
             <div className={styles.heroNum} style={{ color: 'var(--orange-600)' }}>
-              {fmt(split.dietDailyDeficit)}<span style={{ fontSize: '0.4em', color: 'var(--muted)' }}>+</span>{fmt(split.exerciseDailyDeficit)}
+              <RollingNumber value={fmt(split.dietDailyDeficit)} /><span style={{ fontSize: '0.4em', color: 'var(--muted)' }}>+</span><RollingNumber value={fmt(split.exerciseDailyDeficit)} />
               <span className={styles.heroNumUnit}>kcal/일</span>
             </div>
             <div className={styles.heroSub}>
@@ -800,7 +778,7 @@ export default function WeightLossClient() {
                     </div>
                   ))}
               </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 💡 METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
                 실제 소모는 강도·심박·개인차에 따라 ±20% 차이 가능. 스마트워치 데이터 활용 권장.
               </p>

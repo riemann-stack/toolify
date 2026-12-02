@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -24,7 +24,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   color: var(--text);
   box-sizing: border-box;
@@ -35,12 +35,12 @@
 
 .fieldLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   margin-bottom: 6px;
 }
-.hintText { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.hintText { font-size: 14px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
 .hintText strong { color: var(--text); }
 
 /* 기준일 */
@@ -52,7 +52,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0 16px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
@@ -77,7 +77,7 @@
 .stayField .input { background: var(--bg2); }
 .staySide { display: flex; align-items: center; justify-content: space-between; }
 .durBadge {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   font-family: var(--font-sans);
   color: var(--accent);
@@ -85,8 +85,8 @@
   min-width: 40px;
   text-align: center;
 }
-.durBad { color: var(--danger); font-size: 11px; }
-.durOngoing { color: var(--warning); font-size: 11px; }
+.durBad { color: var(--danger); font-size: 13px; }
+.durOngoing { color: var(--warning); font-size: 13px; }
 .removeBtn {
   width: 30px;
   height: 30px;
@@ -95,7 +95,7 @@
   background: var(--bg2);
   color: var(--muted);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1;
 }
 @media (hover: hover) { .removeBtn:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); } }
@@ -108,7 +108,7 @@
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 11px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -124,17 +124,17 @@
   padding: 24px 22px;
   text-align: center;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.heroLead { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 11vw, 60px);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0 0 8px;
 }
 .heroUnit { font-size: 20px; font-weight: 700; margin-left: 4px; color: var(--muted); }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
 .heroSub strong { color: var(--text); font-family: var(--font-sans); }
 
 .usageBar {
@@ -145,13 +145,13 @@
 }
 .usageFill { height: 100%; border-radius: var(--radius-pill); transition: width 0.3s ease; }
 .overWarn {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--danger);
   line-height: 1.7;
   margin: 14px 0 0;
 }
 .overWarn strong { font-weight: 800; }
-.invalidNote { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.invalidNote { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 
 /* ── 스탯 카드 ── */
 .statGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -163,7 +163,7 @@
   padding: 18px 20px;
   text-align: center;
 }
-.statLabel { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.statLabel { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
 .statValue {
   font-family: var(--font-sans);
   font-size: 24px;
@@ -172,7 +172,7 @@
   letter-spacing: -0.02em;
   margin-bottom: 6px;
 }
-.statSub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.statSub { font-size: 14px; color: var(--muted); line-height: 1.6; }
 .statSub strong { color: var(--text); }
 
 /* ── 복사·안내 ── */
@@ -182,7 +182,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   cursor: pointer;
@@ -193,7 +193,7 @@
 .copied { background: var(--accent-strong); color: #fff; border-color: var(--accent); }
 
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0;

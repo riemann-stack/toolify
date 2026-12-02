@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './car-cost.module.css'
 import {
@@ -436,7 +437,7 @@ export default function CarCostClient() {
                       onClick={() => setInsurance(a.yearly)}
                       title={a.note}>
                       {a.ageRange.split(' ')[0]}<br/>
-                      <span style={{ fontSize: 11 }}>{(a.yearly/10_000)}만</span>
+                      <span style={{ fontSize: 13 }}>{(a.yearly/10_000)}만</span>
                     </button>
                   ))}
                 </div>
@@ -454,7 +455,7 @@ export default function CarCostClient() {
                 <div className={s.optionRow6} style={{ marginTop: 6 }} role="group" aria-label="자동차세 배기량 빠른 선택">
                   {fuelType === 'ev' ? (
                     <button aria-pressed={carTax === EV_AUTO_TAX} className={`${s.optionBtn} ${carTax === EV_AUTO_TAX ? s.optionActive : ''}`}
-                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span style={{ fontSize: 11 }}>13만</span></button>
+                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span style={{ fontSize: 13 }}>13만</span></button>
                   ) : (
                     AUTO_TAX_BRACKETS.slice(0, 6).map(b => (
                       <button key={b.ccMax}
@@ -463,7 +464,7 @@ export default function CarCostClient() {
                         onClick={() => setCarTax(b.yearly)}
                         title={b.desc}>
                         {b.ccMax.toLocaleString()}cc<br/>
-                        <span style={{ fontSize: 11 }}>{Math.round(b.yearly / 1_000) / 10}만</span>
+                        <span style={{ fontSize: 13 }}>{Math.round(b.yearly / 1_000) / 10}만</span>
                       </button>
                     ))
                   )}
@@ -582,9 +583,9 @@ export default function CarCostClient() {
           </div>
 
           {/* ── 결과 히어로 ── */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <div className={s.heroLead}>내 차는 하루에 약</div>
-            <div className={s.heroNum}>{formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)}</div>
+            <div className={s.heroNum}><RollingNumber value={formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)} /></div>
             <div className={s.heroLead} style={{ marginTop: 6, marginBottom: 0 }}>씩 쓰고 있어요</div>
 
             <div className={s.heroDual}>
@@ -741,7 +742,7 @@ export default function CarCostClient() {
               <span className={s.cardLabel}>차량 카테고리</span>
               <select aria-label="차종 (감가율 기준)" className={s.selectInput} value={pCarCategory} onChange={e => setPCarCategory(e.target.value)} style={{
                 background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px',
-                fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none', width: '100%', cursor: 'pointer'
+                fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none', width: '100%', cursor: 'pointer'
               }}>
                 {CAR_CATEGORIES.map(c => (
                   <option key={c.id} value={c.id}>{c.name} (감가 {(c.depreciationRate*100).toFixed(0)}%/년)</option>
@@ -846,46 +847,46 @@ export default function CarCostClient() {
               </div>
               <div className={s.carInputGrid}>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>차량 가격</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>차량 가격</div>
                   <input aria-label={`${row.name} 차량 가격 (원)`} className={s.numInput} type="text" inputMode="numeric" value={row.carPrice ? row.carPrice.toLocaleString('ko-KR') : ''}
                     onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, carPrice: parseAmount(e.target.value) } : r))}
-                    style={{ fontSize: 14 }} />
+                    style={{ fontSize: 15 }} />
                 </div>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>연료 / 연비</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>연료 / 연비</div>
                   <div style={{ display: 'flex', gap: 4 }}>
                     <select aria-label={`${row.name} 연료`} value={row.fuelTypeId} onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, fuelTypeId: e.target.value } : r))}
-                      style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 6, padding: '6px', fontSize: 12, color: 'var(--text)', flex: 1 }}>
+                      style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 6, padding: '6px', fontSize: 14, color: 'var(--text)', flex: 1 }}>
                       {FUEL_DATA_2026.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
                     </select>
                     <input aria-label={`${row.name} 연비`} className={s.smallNum} type="number" inputMode="decimal" step="0.1" value={row.efficiency || ''}
                       onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, efficiency: parseAmount(e.target.value) } : r))}
-                      placeholder="km/L" style={{ fontSize: 14 }} />
+                      placeholder="km/L" style={{ fontSize: 15 }} />
                   </div>
                 </div>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>보험료 (연)</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>보험료 (연)</div>
                   <input aria-label={`${row.name} 보험료 (원/년)`} className={s.numInput} type="text" inputMode="numeric" value={row.insuranceYearly ? row.insuranceYearly.toLocaleString('ko-KR') : ''}
                     onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, insuranceYearly: parseAmount(e.target.value) } : r))}
-                    style={{ fontSize: 14 }} />
+                    style={{ fontSize: 15 }} />
                 </div>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>자동차세 (연)</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>자동차세 (연)</div>
                   <input aria-label={`${row.name} 자동차세 (원/년)`} className={s.numInput} type="text" inputMode="numeric" value={row.carTaxYearly ? row.carTaxYearly.toLocaleString('ko-KR') : ''}
                     onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, carTaxYearly: parseAmount(e.target.value) } : r))}
-                    style={{ fontSize: 14 }} />
+                    style={{ fontSize: 15 }} />
                 </div>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>월 소모품·정비</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>월 소모품·정비</div>
                   <input aria-label={`${row.name} 월 소모품·정비 (원)`} className={s.numInput} type="text" inputMode="numeric" value={row.variableCostMonthly ? row.variableCostMonthly.toLocaleString('ko-KR') : ''}
                     onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, variableCostMonthly: parseAmount(e.target.value) } : r))}
-                    style={{ fontSize: 14 }} />
+                    style={{ fontSize: 15 }} />
                 </div>
                 <div>
-                  <div className={s.subLabel} style={{ fontSize: 11, marginBottom: 4 }}>연 감가율 (%)</div>
+                  <div className={s.subLabel} style={{ fontSize: 13, marginBottom: 4 }}>연 감가율 (%)</div>
                   <input aria-label={`${row.name} 연 감가율 (%)`} className={s.numInput} type="number" inputMode="decimal" step="0.5" value={row.depreciationRate || ''}
                     onChange={e => setCarRows(carRows.map(r => r.id === row.id ? { ...r, depreciationRate: parseAmount(e.target.value) } : r))}
-                    style={{ fontSize: 14 }} />
+                    style={{ fontSize: 15 }} />
                 </div>
               </div>
             </div>
@@ -926,7 +927,7 @@ export default function CarCostClient() {
                       </td>
                     ))}
                   </tr>
-                  <tr><td>5년 총비용</td>{carCompareResults.map((c, i) => <td key={i} style={{ fontSize: 14, color: i === carBestIdx ? 'var(--emerald-600)' : 'var(--text)' }}>{formatKoreanCurrency(c.fiveYearTotal)}</td>)}</tr>
+                  <tr><td>5년 총비용</td>{carCompareResults.map((c, i) => <td key={i} style={{ fontSize: 15, color: i === carBestIdx ? 'var(--emerald-600)' : 'var(--text)' }}>{formatKoreanCurrency(c.fiveYearTotal)}</td>)}</tr>
                   <tr><td>1km당 비용</td>{carCompareResults.map((c, i) => <td key={i}>{formatKRW(c.perKm)}</td>)}</tr>
                 </tbody>
               </table>
@@ -1028,7 +1029,7 @@ export default function CarCostClient() {
 
           <div className={s.warnBox}>
             <strong>⚠️ 전기차 추가 고려:</strong>
-            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li>배터리 교체 (10년+ 후 약 1,000~1,500만)</li>
               <li>충전기 설치 (아파트 50~200만, 공용 인프라 필요)</li>
               <li>감가율 ↑ (연 15~20%, 가솔린 10%의 1.5~2배)</li>

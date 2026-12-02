@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -24,7 +24,7 @@
   border-left: 4px solid var(--pink-600);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -48,7 +48,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -61,7 +61,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -105,7 +105,7 @@ select.input {
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -124,26 +124,26 @@ select.input {
   padding: 24px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(24px, 5vw, 32px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
   margin: 0 0 6px;
   letter-spacing: -0.02em;
 }
-.heroValue strong { color: var(--accent); }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; }
+.heroValue strong { color: var(--accent); font-weight: 500; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 .heroSub strong { color: var(--text); }
 
 /* 상세표 */
-.detailTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.detailTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .detailTable th {
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -164,7 +164,7 @@ select.input {
 .cellMono { font-family: var(--font-sans); }
 .cellSubtitle {
   background: var(--bg3);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -178,7 +178,7 @@ select.input {
 }
 .scrollHint {
   display: none;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-align: right;
   margin: 0 0 6px;
@@ -194,12 +194,12 @@ select.input {
 .compactTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
 }
 .compactTable th {
   padding: 6px 8px;
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   background: var(--bg3);
@@ -216,7 +216,7 @@ select.input {
 
 /* 도움말 */
 .helpText {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -230,7 +230,7 @@ select.input {
   border-radius: 10px;
   text-align: center;
 }
-.convertLabel { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.convertLabel { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
 .convertValue {
   font-family: var(--font-sans);
   font-size: 24px;
@@ -240,7 +240,7 @@ select.input {
   letter-spacing: -0.02em;
 }
 .convertSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   margin: 0;
@@ -262,7 +262,7 @@ select.input {
   gap: 8px;
 }
 .presetTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0;
@@ -272,7 +272,7 @@ select.input {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .presetSpecs span {
@@ -291,7 +291,7 @@ select.input {
   background: rgba(217, 119, 6, 0.08);
   border-left: 2px solid var(--amber-600);
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--amber-600);
   line-height: 1.6;
   font-family: var(--font-sans);
@@ -305,7 +305,7 @@ select.input {
   border-radius: var(--radius-m);
   padding: 14px 18px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -322,12 +322,12 @@ select.input {
   border: 1px solid rgba(217, 119, 6, 0.3);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 /* 결과 해석 글머리 — dot과 텍스트가 줄바꿈 없이 한 줄에 */
-.bullets { margin: 4px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.8; font-size: 12px; }
+.bullets { margin: 4px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.8; font-size: 14px; }
 .bullets li { margin-bottom: 4px; }
 .bullets li:last-child { margin-bottom: 0; }
 .bullets strong { display: inline; color: var(--text); margin: 0; font-family: inherit; }
@@ -338,7 +338,7 @@ select.input {
   border: 1px solid rgba(219, 39, 119, 0.3);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -351,7 +351,7 @@ select.input {
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
 }

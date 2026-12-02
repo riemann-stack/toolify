@@ -273,7 +273,7 @@ export default function SizeClient() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
           <div>
             <p style={{ fontSize: 15, color: 'var(--text)', fontWeight: 700, margin: 0 }}>{meta.title}</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{meta.subtitle}</p>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 2 }}>{meta.subtitle}</p>
           </div>
           {hasGender && (
             <div className={styles.genderToggle} style={{ minWidth: 160 }}>

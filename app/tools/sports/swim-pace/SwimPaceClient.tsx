@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './swim-pace.module.css'
 import {
   STROKES, STROKE_COEF_TEXT, strokeCoef as coefOf, type StrokeKey,
@@ -314,7 +315,7 @@ export default function SwimPaceClient() {
       </div>
 
       {/* ── 히어로 ── */}
-      <div className={styles.heroCard}>
+      <div className={`${styles.heroCard} ui-receipt`}>
         <div className={styles.heroSwitch} role="group" aria-label="히어로 표시 전환">
           <button type="button"
             className={`${styles.heroSwitchBtn} ${heroMode === 'pace' ? styles.heroSwitchActive : ''}`}
@@ -328,10 +329,10 @@ export default function SwimPaceClient() {
         <div className={styles.hero} role="status" aria-live="polite">
           {heroMode === 'pace' ? (
             <span className={styles.heroNum}>
-              {heroPaceStr}<span className={styles.heroUnit}>/100m</span>
+              <RollingNumber value={heroPaceStr} /><span className={styles.heroUnit}>/100m</span>
             </span>
           ) : (
-            <span className={styles.heroNum}>{heroTimeStr}</span>
+            <span className={styles.heroNum}><RollingNumber value={heroTimeStr} /></span>
           )}
         </div>
         <div className={styles.heroSub}>

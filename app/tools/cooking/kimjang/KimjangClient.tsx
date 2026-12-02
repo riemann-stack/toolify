@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import s from './kimjang.module.css'
 import {
@@ -192,7 +193,7 @@ export default function KimjangClient() {
       </Disclaimer>
 
       {/* ── 메인 히어로 ── */}
-      <div className={s.heroCard}>
+      <div className={`${s.heroCard} ui-receipt`}>
         {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
         <div role="status">
         <div className={s.heroLabel}>
@@ -200,13 +201,13 @@ export default function KimjangClient() {
         </div>
         <div className={s.heroBigRow}>
           <div className={s.heroBigItem}>
-            <div className={s.heroNum}>{adjustedCabbages}</div>
+            <div className={s.heroNum}><RollingNumber value={String(adjustedCabbages)} /></div>
             <div className={s.heroUnit}>포기</div>
             <div className={s.heroSub}>{noPeople ? '인원을 입력하면 다시 계산돼요' : `배추 (≈${(adjustedCabbages * 3).toFixed(0)}kg)`}</div>
           </div>
           <div className={s.heroDivider} />
           <div className={s.heroBigItem}>
-            <div className={s.heroNum}>{totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)}</div>
+            <div className={s.heroNum}><RollingNumber value={totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)} /></div>
             <div className={s.heroUnit}>{totalWon >= 10000 ? '만원' : '천원'}</div>
             <div className={s.heroSub}>예상 비용 ({totalWon.toLocaleString()}원)</div>
           </div>

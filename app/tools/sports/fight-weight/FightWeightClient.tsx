@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState } from 'react'
 import styles from './fight-weight.module.css'
@@ -462,7 +463,7 @@ export default function FightWeightClient() {
           <span>{s.label} {gender === 'female' ? '여자' : '남자'} 체급표</span>
           <span className={styles.cardLabelHint}>{rows.length}체급 · 행 클릭 시 감량 계획으로 이동</span>
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 12 }}>{s.policy} · 성별은 체급 검색 탭에서 바꿀 수 있습니다.</p>
+        <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 12 }}>{s.policy} · 성별은 체급 검색 탭에서 바꿀 수 있습니다.</p>
         <div className="tableScroll">
           <table className={styles.classTable}>
             <thead>
@@ -595,7 +596,7 @@ export default function FightWeightClient() {
           {/* 현재 체급 */}
           <div role="status">
             {currentClass && (
-              <div className={styles.hero}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
                 <p className={styles.heroClassName}>{currentClass.name}</p>
                 <p className={styles.heroSub}>
@@ -629,7 +630,7 @@ export default function FightWeightClient() {
                   )
                 })}
               </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
                 전체 체급은 <strong style={{ color: 'var(--text)' }}>체급표</strong> 탭에서, 목표 체급까지의 감량 계획은 <strong style={{ color: 'var(--text)' }}>감량 계획</strong> 탭에서 확인하세요.
               </p>
             </div>
@@ -680,11 +681,11 @@ export default function FightWeightClient() {
           {planReady && (<>
           {/* 히어로 — 감량 필요량 */}
           {targetClass && (
-            <div className={styles.hero} role="status">
+            <div className={`${styles.hero} ui-receipt`} role="status">
               <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
               {needToLose > 0 ? (
                 <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
-                  {needToLose.toFixed(2)}<span className={styles.heroUnit}>kg</span>
+                  <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
                 </p>
               ) : (
                 <p className={styles.heroNum}>
@@ -702,17 +703,17 @@ export default function FightWeightClient() {
             <div className={styles.kpiGrid}>
               <div className={styles.kpiCard}>
                 <div className={styles.kpiLabel}>일평균 감량</div>
-                <div className={styles.kpiValue}>{dailyLossKg.toFixed(2)}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>kg/일</span></div>
+                <div className={styles.kpiValue}>{dailyLossKg.toFixed(2)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg/일</span></div>
               </div>
               <div className={styles.kpiCard}>
                 <div className={styles.kpiLabel}>주간 감량</div>
                 <div className={`${styles.kpiValue} ${risk.level === 'safe' ? styles.kpiValuePos : risk.level === 'caution' ? styles.kpiValueWarn : styles.kpiValueDanger}`}>
-                  {weeklyLossKg.toFixed(2)}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>kg/주</span>
+                  {weeklyLossKg.toFixed(2)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg/주</span>
                 </div>
               </div>
               <div className={styles.kpiCard}>
                 <div className={styles.kpiLabel}>체중 비율 / 주</div>
-                <div className={styles.kpiValue}>{weight > 0 ? ((weeklyLossKg / weight) * 100).toFixed(1) : '0.0'}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>%</span></div>
+                <div className={styles.kpiValue}>{weight > 0 ? ((weeklyLossKg / weight) * 100).toFixed(1) : '0.0'}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>%</span></div>
               </div>
             </div>
           )}
@@ -720,7 +721,7 @@ export default function FightWeightClient() {
           {/* 위험도 카드 */}
           <div className={styles.card} style={{ textAlign: 'center' }}>
             <span className={`${styles.riskBadge} ${risk.cls}`}>{risk.label}</span>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, marginTop: 6 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, marginTop: 6 }}>
               {needToLose <= 0
                 ? (targetClass ? `이미 ${targetClass.name} 한도 이하입니다. 계체일까지 컨디션 유지에 집중하세요.` : '목표 체급을 선택하세요.')
                 : <>주당 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{weeklyLossKg.toFixed(2)}kg</strong> 감량은 체중의 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{((weeklyLossKg / weight) * 100).toFixed(1)}%</strong> 입니다. 의학 가이드라인은 체중의 1%/주 이내를 권장합니다.</>}
@@ -732,20 +733,20 @@ export default function FightWeightClient() {
             <div className={styles.kpiGrid}>
               <div className={styles.kpiCard}>
                 <span className={`${styles.phaseChip} ${styles.chipFat}`}>체지방</span>
-                <div className={styles.kpiValue} style={{ marginTop: 6 }}>{fatPhaseLoss.toFixed(2)}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>kg</span></div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>D-{daysToWeighIn} ~ D-{waterStart}</div>
+                <div className={styles.kpiValue} style={{ marginTop: 6 }}>{fatPhaseLoss.toFixed(2)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg</span></div>
+                <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>D-{daysToWeighIn} ~ D-{waterStart}</div>
               </div>
               <div className={styles.kpiCard}>
                 <span className={`${styles.phaseChip} ${styles.chipWater}`}>수분</span>
-                <div className={styles.kpiValue} style={{ marginTop: 6 }}>{waterCut ? <>{waterPhaseLoss.toFixed(2)}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>kg</span></> : '금지'}</div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{waterCut ? (waterStart > 1 ? `D-${waterStart} ~ D-1` : 'D-1') : 'ONE은 수분 감량 금지'}</div>
+                <div className={styles.kpiValue} style={{ marginTop: 6 }}>{waterCut ? <>{waterPhaseLoss.toFixed(2)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg</span></> : '금지'}</div>
+                <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{waterCut ? (waterStart > 1 ? `D-${waterStart} ~ D-1` : 'D-1') : 'ONE은 수분 감량 금지'}</div>
               </div>
               <div className={styles.kpiCard}>
                 <span className={`${styles.phaseChip} ${styles.chipRehy}`}>재수화</span>
                 <div className={styles.kpiValue} style={{ marginTop: 6 }}>
-                  {sport.id === 'one' ? '제한' : <>{rehydrateKg.toFixed(1)}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>kg</span></>}
+                  {sport.id === 'one' ? '제한' : <>{rehydrateKg.toFixed(1)}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg</span></>}
                 </div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>계체 후 ~ 시합 · 수분 감량분 이내</div>
+                <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>계체 후 ~ 시합 · 수분 감량분 이내</div>
               </div>
             </div>
           )}
@@ -782,14 +783,14 @@ export default function FightWeightClient() {
                             {r.phase === 'fat' ? '체지방' : r.phase === 'water' ? '수분' : r.phase === 'dday' ? '계체' : '재수화'}
                           </span>
                         </td>
-                        <td style={{ fontSize: 12, color: 'var(--muted)' }}>{r.advice}</td>
+                        <td style={{ fontSize: 14, color: 'var(--muted)' }}>{r.advice}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               {waterCut && (
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                   수분 단계는 선수들이 실제로 쓰는 관행을 보여 주는 예시일 뿐, 따라 하라는 권장 방법이 아닙니다.
                   청소년·아마추어는 수분 감량 없이 체지방 감량만으로 계체를 통과할 수 있는 체급을 고르세요.
                 </p>

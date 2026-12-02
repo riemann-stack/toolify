@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './vo2max.module.css'
 import {
@@ -295,11 +296,11 @@ export default function VO2MaxClient() {
       </div>
 
       {/* ── 4. 결과 히어로 ── */}
-      <div className={s.heroCard} role="status" aria-live="polite">
+      <div className={`${s.heroCard} ui-receipt`} role="status" aria-live="polite">
         <div className={s.heroLabel}>예상 VO₂ Max</div>
         <div className={s.heroRow}>
           <span className={s.heroNum} style={{ color: levelMeta?.color ?? 'var(--accent)' }}>
-            {vo2 > 0 ? vo2.toFixed(1) : '—'}
+            {vo2 > 0 ? <RollingNumber value={vo2.toFixed(1)} /> : '—'}
           </span>
           <span className={s.heroUnit}>mL/kg/min</span>
         </div>

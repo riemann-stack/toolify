@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './molding.module.css'
 
@@ -356,7 +357,7 @@ export default function MoldingClient() {
                   {PYUNG_OPTIONS.map(p => (<option key={p} value={p}>{p}평</option>))}
                 </select>
                 <p className={s.areaShow}>≈ {fmt(dims.area, 1)} ㎡ · 정사각형 가정 둘레 ≈ {fmt(dims.perimeter, 1)} m</p>
-                <p className={s.areaShow} style={{ fontSize: 11, color: 'var(--muted)' }}>※ 단일 정사각형 공간 가정. 아파트 전체는 방마다 둘레를 더해 더 길어지니 방별로 <strong>가로×세로</strong>를 쓰거나 실측을 권장합니다.</p>
+                <p className={s.areaShow} style={{ fontSize: 13, color: 'var(--muted)' }}>※ 단일 정사각형 공간 가정. 아파트 전체는 방마다 둘레를 더해 더 길어지니 방별로 <strong>가로×세로</strong>를 쓰거나 실측을 권장합니다.</p>
               </>
             )}
 
@@ -438,12 +439,12 @@ export default function MoldingClient() {
                   </div>
                 )}
                 {selectedTypes.has('door') && (
-                  <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                     ※ 출입문 프레임은 위 걸레받이 체크와 <strong style={{ color: 'var(--text)' }}>무관하게</strong> 문 개수·폭으로 항상 산정됩니다 (문 1개 ㄷ자 3면 = 2×높이 2.1m + 폭 ≈ 5.1m).
                   </p>
                 )}
                 {selectedTypes.has('door') && n(doorCount, 0) <= 0 && (
-                  <p style={{ fontSize: 11, color: 'var(--danger)', marginTop: 6 }}>⚠️ 출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
+                  <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>⚠️ 출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
                 )}
               </div>
             )}
@@ -478,9 +479,9 @@ export default function MoldingClient() {
               </div>
             )}
             {material === 'custom' && n(customPrice, 0) <= 0 && (
-              <p style={{ fontSize: 11, color: 'var(--danger)', marginTop: 6 }}>⚠️ m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
+              <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>⚠️ m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
             )}
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>※ 단가는 <strong style={{ color: 'var(--text)' }}>1m당</strong> 가격입니다 — 몰딩 1본(2.4m) 가격은 ×2.4. 매장·폭·등급에 따라 편차가 큽니다.</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>※ 단가는 <strong style={{ color: 'var(--text)' }}>1m당</strong> 가격입니다 — 몰딩 1본(2.4m) 가격은 ×2.4. 매장·폭·등급에 따라 편차가 큽니다.</p>
           </div>
 
           {/* ── 4. 단위 길이 ── */}
@@ -537,10 +538,10 @@ export default function MoldingClient() {
           {/* ── HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 ── */}
           <div role="status">
           {selectedTypes.size > 0 && dims.perimeter > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>필요한 몰딩</p>
               <div>
-                <span className={s.heroNum}>{calc.grandCount}</span>
+                <span className={s.heroNum}><RollingNumber value={String(calc.grandCount)} /></span>
                 <span className={s.heroUnit}>개</span>
               </div>
               <p className={s.heroSub}>
@@ -632,7 +633,7 @@ export default function MoldingClient() {
                 <span className={s.cardLabelHint}>모서리 ● 절단 위치</span>
               </div>
               <div className={s.floorPlanWrap}>{planSvg}</div>
-              <div style={{ display: 'flex', gap: 12, marginTop: 12, fontSize: 12, color: 'var(--muted)', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', gap: 12, marginTop: 12, fontSize: 14, color: 'var(--muted)', flexWrap: 'wrap', justifyContent: 'center' }}>
                 {selectedTypes.has('ceiling')   && <span><span style={{ color: 'var(--accent)', fontWeight: 700 }}>━━</span> 천장 몰딩</span>}
                 {selectedTypes.has('baseboard') && <span><span style={{ color: 'var(--orange-600)', fontWeight: 700 }}>━━</span> 걸레받이</span>}
                 {selectedTypes.has('belt')      && <span><span style={{ color: 'var(--amethyst)', fontWeight: 700 }}>┄┄</span> 띠몰딩</span>}
@@ -695,7 +696,7 @@ export default function MoldingClient() {
                 </tbody>
               </table>
               </div>
-              <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                 * 걸레받이는 문 1개(폭 0.9m) 제외 가정. 천장 몰딩 + 걸레받이 모두 시공 기준.
               </p>
             </div>

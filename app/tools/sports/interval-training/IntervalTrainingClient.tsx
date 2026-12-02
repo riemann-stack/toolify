@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import { todayStr } from '@/lib/date'
 import dynamic from 'next/dynamic'
@@ -17,7 +18,7 @@ const STORAGE_KEY = 'youtil-interval-record-v1'
 
 // [이지·LSD] 탭 (구 /tools/sports/lsd) — 탭을 열 때만 불러와 기본 탭 번들을 키우지 않는다
 const EasyTab = dynamic(() => import('./EasyTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 type TabId = 'pace' | 'yasso' | 'schedule' | 'easy'
@@ -568,7 +569,7 @@ export default function IntervalTrainingClient() {
                   <p className={s.vdotShow}>
                     VDOT ≈ {vdotInfo.vdot.toFixed(1)}
                     {lastSavedAt && (
-                      <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 11, marginLeft: 8 }}>
+                      <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13, marginLeft: 8 }}>
                         💾 마지막 저장: {lastSavedAt}
                       </span>
                     )}
@@ -614,7 +615,7 @@ export default function IntervalTrainingClient() {
                 ))}
               </div>
               {(goal === 'marathon' || goal === 'half') && (
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                   💡 {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
                 </p>
               )}
@@ -648,7 +649,7 @@ export default function IntervalTrainingClient() {
             {vdotOutOfRange && (
               <div className={s.warnCard}>
                 <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
-                <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+                <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                   입력한 기록의 VDOT는 {vdotInfo.vdot.toFixed(1)}로, 페이스를 계산하는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다.
                   {vdotInfo.vdot < VDOT_MIN
                     ? ' 5km를 43분보다 느리게 달리는 단계라면 인터벌보다 편한 달리기로 기초를 먼저 다지는 편이 안전합니다.'
@@ -657,10 +658,10 @@ export default function IntervalTrainingClient() {
               </div>
             )}
             {intervalPaceSec > 0 && (
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
                 <div>
-                  <span className={s.heroNum}>{fmtMS(intervalPaceSec)}</span>
+                  <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
                   <span className={s.heroUnit}>/km</span>
                 </div>
                 <p className={s.heroSub}>
@@ -710,7 +711,7 @@ export default function IntervalTrainingClient() {
                   ))}
                 </tbody>
               </table>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 ※ Daniels 공식의 %VO₂max 강도(E {Math.round(INTENSITY_PCT.E * 100)}~{Math.round(E_FAST_PCT * 100)}%, M {Math.round(INTENSITY_PCT.M * 100)}%, T {Math.round(INTENSITY_PCT.T * 100)}%, I {Math.round(INTENSITY_PCT.I * 100)}%, R {Math.round(INTENSITY_PCT.R * 100)}%)로 계산했습니다.
               </p>
             </div>
@@ -963,7 +964,7 @@ export default function IntervalTrainingClient() {
                 </div>
 
                 <div style={{ marginTop: 14 }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
                     <input type="checkbox" checked={showSplits} onChange={e => setShowSplits(e.target.checked)} />
                     회별 기록 입력 (후반 저하 분석)
                   </label>
@@ -1008,10 +1009,10 @@ export default function IntervalTrainingClient() {
           {/* HERO */}
           <div role="status">
           {yassoCalc.mode === 'A' && yassoCalc.avg800 > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>야소 800 풀코스 예측</p>
               <div>
-                <span className={s.heroNum}>{fmtHMS(yassoCalc.predictSec)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
               </div>
               <p className={s.heroSub}>
                 평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
@@ -1026,10 +1027,10 @@ export default function IntervalTrainingClient() {
           )}
 
           {yassoCalc.mode === 'B' && yassoCalc.yassoSec > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>필요 야소 800 페이스</p>
               <div>
-                <span className={s.heroNum}>{fmtMS(yassoCalc.yassoSec)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
                 <span className={s.heroUnit}>/800m</span>
               </div>
               <p className={s.heroSub}>
@@ -1069,7 +1070,7 @@ export default function IntervalTrainingClient() {
                   </tr>
                 </tbody>
               </table>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 ※ 후반 저하 <strong style={{ color: 'var(--text)' }}>5초 미만 양호</strong>, 10초 이상은 지구력 부족 가능성
               </p>
             </div>
@@ -1122,7 +1123,7 @@ export default function IntervalTrainingClient() {
                   ))}
                 </tbody>
               </table>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 목표 페이스: <strong style={{ color: '#A16207', fontFamily: 'var(--font-sans)' }}>{fmtMS(yassoCalc.yassoSec)}/800m</strong>, 회복: 같은 시간({fmtMS(yassoCalc.yassoSec)}) 조깅
               </p>
             </div>
@@ -1168,7 +1169,7 @@ export default function IntervalTrainingClient() {
                 )
               })}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 개최일은 최근 개최 요일을 기준으로 추정한 날짜라 실제와 다를 수 있으니 공식 공지를 확인하세요. 대회를 고르면 입력해 둔 기록이 같은 실력(VDOT)의 해당 종목 환산 기록으로 바뀝니다.
             </p>
           </div>
@@ -1216,11 +1217,11 @@ export default function IntervalTrainingClient() {
             </div>
 
             <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={trackOk} onChange={e => setTrackOk(e.target.checked)} />
                 트랙 이용 가능
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
                 <input type="checkbox" checked={injuryHistory} onChange={e => setInjuryHistory(e.target.checked)} />
                 부상 이력 있음 (-10%)
               </label>
@@ -1238,7 +1239,7 @@ export default function IntervalTrainingClient() {
           {schedule.vdot > 0 && !isVdotInRange(schedule.vdot) && (
             <div className={s.warnCard} role="status">
               <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
-              <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+              <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                 입력한 기록의 VDOT는 {schedule.vdot.toFixed(1)}로, 스케줄을 만드는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다. 기록이 선택한 종목(5km·10km·하프·풀)의 기록인지, 분·초가 맞는지 확인하세요.
               </p>
             </div>
@@ -1285,15 +1286,15 @@ export default function IntervalTrainingClient() {
                       return (
                         <tr key={w.week}>
                           <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{w.week}주차</td>
-                          <td style={{ color: 'var(--text)', fontSize: 13, fontWeight: 500 }}>
+                          <td style={{ color: 'var(--text)', fontSize: 15, fontWeight: 500 }}>
                             {w.menu1.name}
-                            {w.menu2 && <><br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>+ {w.menu2.name}</span></>}
+                            {w.menu2 && <><br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>+ {w.menu2.name}</span></>}
                           </td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--accent)', fontSize: 13 }}>
-                            {fmtMS(lapSec)}<span style={{ fontSize: 11, color: 'var(--muted)', marginLeft: 2 }}>/{distLabel}</span>
+                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--accent)', fontSize: 15 }}>
+                            {fmtMS(lapSec)}<span style={{ fontSize: 13, color: 'var(--muted)', marginLeft: 2 }}>/{distLabel}</span>
                           </td>
-                          <td style={{ color: 'var(--muted)', fontSize: 12 }}>{recoveryText(w.menu1, lapSec)}</td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)', fontSize: 13 }}>
+                          <td style={{ color: 'var(--muted)', fontSize: 14 }}>{recoveryText(w.menu1, lapSec)}</td>
+                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)', fontSize: 15 }}>
                             {totalKm.toFixed(1)}km
                           </td>
                           <td style={{ textAlign: 'center' }}>
@@ -1340,7 +1341,7 @@ export default function IntervalTrainingClient() {
                       </span>
                     </div>
                     <div className={s.weekCardBody}>
-                      <div><strong>{w.menu1.name}</strong>{w.menu2 && <span style={{ color: 'var(--muted)', fontSize: 11 }}> · + {w.menu2.name}</span>}</div>
+                      <div><strong>{w.menu1.name}</strong>{w.menu2 && <span style={{ color: 'var(--muted)', fontSize: 13 }}> · + {w.menu2.name}</span>}</div>
                       <div className={s.weekCardMeta}>
                         <span>페이스: <strong style={{ color: 'var(--accent)' }}>{fmtMS(lapSec)}/{distLabel}</strong></span>
                         <span>회복: {recoveryText(w.menu1, lapSec)}</span>

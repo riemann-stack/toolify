@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './golf-distance.module.css'
 import {
@@ -354,7 +355,7 @@ export default function GolfDistanceClient() {
               <button key={k} type="button" aria-pressed={genderAge === k}
                 className={`${s.toggleBtn} ${genderAge === k ? s.toggleBtnActive : ''}`}
                 onClick={() => setGenderAge(k)}
-                style={{ padding: '10px 6px', fontSize: 12 }}>
+                style={{ padding: '10px 6px', fontSize: 14 }}>
                 {GENDER_AGE_LABEL[k]}
               </button>
             ))}
@@ -476,12 +477,12 @@ function EstimateView({
     <>
       {/* 7I 등급 카드 */}
       {sevenIronGrade && (
-        <div className={s.evalCard} role="status">
+        <div className={`${s.evalCard} ui-receipt`} role="status">
           <div className={s.evalTop}>
             <div>
               <div className={s.evalLabel}>7번 아이언 평가</div>
               <div className={s.evalNum}>
-                {showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit)}<span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
+                <RollingNumber value={String(showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit))} /><span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
               </div>
               <div className={s.evalSub}>{sevenIronGrade.note}</div>
             </div>
@@ -660,7 +661,7 @@ function AnalysisView({
                         {g.level === 'ok' ? '✅ 적정' : g.level === 'tight' ? '⚠️ 좁음' : '🚨 넓음'}
                       </span>
                     </td>
-                    <td style={{ color: 'var(--muted)', fontSize: 12 }}>{g.suggestion ?? '-'}</td>
+                    <td style={{ color: 'var(--muted)', fontSize: 14 }}>{g.suggestion ?? '-'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -789,7 +790,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
               <button key={w.key} type="button" aria-pressed={windDir === w.key}
                 className={`${s.toggleBtn} ${windDir === w.key ? s.toggleBtnActive : ''}`}
                 onClick={() => setWindDir(w.key)}
-                style={{ flex: 1, padding: '8px 4px', fontSize: 12 }}>
+                style={{ flex: 1, padding: '8px 4px', fontSize: 14 }}>
                 {w.label}
               </button>
             ))}
@@ -826,7 +827,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
               <button key={l} type="button" aria-pressed={lieType === l}
                 className={`${s.toggleBtn} ${lieType === l ? s.toggleBtnActive : ''}`}
                 onClick={() => setLieType(l)}
-                style={{ padding: '8px 4px', fontSize: 11 }}>
+                style={{ padding: '8px 4px', fontSize: 13 }}>
                 {LIE_LABEL[l]}
               </button>
             ))}
@@ -835,7 +836,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
       </div>
 
       {/* 결과 */}
-      <div className={s.envResultCard} role="status">
+      <div className={`${s.envResultCard} ui-receipt`} role="status">
         <div className={s.envResultHead}>
           <span className={s.cardLabel}>환경 보정 비거리</span>
           <span className={s.envResultBadge} style={{
@@ -853,7 +854,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
           <span className={s.envResultArrow}>→</span>
           <div className={s.envResultBlock}>
             <div className={s.envResultLabel}>보정 후</div>
-            <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}>{showDist(result.correctedDistance, unit)}{unit}</div>
+            <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}><RollingNumber value={String(showDist(result.correctedDistance, unit))} />{unit}</div>
           </div>
         </div>
 
@@ -871,7 +872,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
                 {result.changes.map((c, i) => (
                   <tr key={i}>
                     <td style={{ fontWeight: 600, color: 'var(--text)' }}>{c.factor}</td>
-                    <td style={{ color: 'var(--muted)', fontSize: 12 }}>{c.desc}</td>
+                    <td style={{ color: 'var(--muted)', fontSize: 14 }}>{c.desc}</td>
                     <td style={{
                       textAlign: 'right',
                       color: c.tone === 'pos' ? 'var(--success)' : c.tone === 'neg' ? 'var(--danger)' : 'var(--muted)',
@@ -886,7 +887,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
                   <td style={{
                     textAlign: 'right',
                     color: result.totalImpact >= 0 ? 'var(--success)' : 'var(--danger)',
-                    fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 14,
+                    fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 15,
                   }}>
                     {result.totalImpact >= 0 ? '+' : ''}{showDist(result.totalImpact, unit)}{unit}
                   </td>
@@ -1053,7 +1054,7 @@ function RecordsTab({ unit, currentDR, currentI7 }: { unit: DistanceUnit; curren
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <span className={s.cardLabel} style={{ marginBottom: 0 }}>최근 기록 (최대 1년 보관)</span>
             <button type="button" onClick={handleClearAll}
-              style={{ background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '4px 10px', fontSize: 11, color: 'var(--muted)', cursor: 'pointer' }}>
+              style={{ background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '4px 10px', fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
               전체 삭제
             </button>
           </div>
@@ -1071,13 +1072,13 @@ function RecordsTab({ unit, currentDR, currentI7 }: { unit: DistanceUnit; curren
               <tbody>
                 {records.slice(0, 30).map(r => (
                   <tr key={r.id}>
-                    <td className={s.tdMuted} style={{ fontSize: 12, fontFamily: 'var(--font-sans)' }}>{r.date}</td>
-                    <td style={{ fontSize: 12, color: 'var(--muted)' }}>{LOCATION_LABEL[r.location]}</td>
+                    <td className={s.tdMuted} style={{ fontSize: 14, fontFamily: 'var(--font-sans)' }}>{r.date}</td>
+                    <td style={{ fontSize: 14, color: 'var(--muted)' }}>{LOCATION_LABEL[r.location]}</td>
                     <td className={s.tdNum}>{r.driver ? `${showDist(r.driver, unit)}${unit}` : '—'}</td>
                     <td className={s.tdNum}>{r.iron7 ? `${showDist(r.iron7, unit)}${unit}` : '—'}</td>
                     <td>
                       <button type="button" onClick={() => handleDelete(r.id)} aria-label={`${r.date} 기록 삭제`}
-                        style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 14 }}>×</button>
+                        style={{ background: 'transparent', border: 'none', color: 'var(--muted)', cursor: 'pointer', fontSize: 15 }}>×</button>
                     </td>
                   </tr>
                 ))}

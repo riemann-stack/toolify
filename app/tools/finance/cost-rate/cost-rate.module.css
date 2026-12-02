@@ -12,14 +12,14 @@
   padding: 5px;
 }
 @media (max-width: 480px) {
-  .tabBtn { padding: 10px 4px; font-size: 12px; }
+  .tabBtn { padding: 10px 4px; font-size: 14px; }
 }
 .tabBtn {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -47,7 +47,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
@@ -64,7 +64,7 @@
 
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -84,7 +84,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -120,7 +120,7 @@
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 13px; }
+.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
 .numInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
 .numInput::-webkit-outer-spin-button,
 .numInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
@@ -162,14 +162,14 @@
 .textInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   flex-shrink: 0;
   font-family: var(--font-sans);
 }
 
 .koreanLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -191,7 +191,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 5px 14px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -209,7 +209,7 @@
 .ingredientTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 8px;
 }
 .ingredientTable th, .ingredientTable td {
@@ -218,7 +218,7 @@
   text-align: left;
 }
 .ingredientTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -231,7 +231,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--text);
@@ -241,7 +241,7 @@
 .ingRow td input[type=text] {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 15px;
 }
 .ingRow td input[type=number]::-webkit-outer-spin-button,
 .ingRow td input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
@@ -259,7 +259,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
 }@media (hover: hover) {
@@ -273,14 +273,14 @@
   border-bottom: none;
   padding-top: 9px;
 }
-.ingTotalRow td.costCell { color: var(--accent-ink); font-size: 14px; }
+.ingTotalRow td.costCell { color: var(--accent-ink); font-size: 15px; }
 
 .addBtn {
   background: var(--bg3);
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -306,7 +306,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -322,7 +322,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 14px;
 }
 .appBaemin    { border-color: rgba(16,185,129,0.45); }
 .appCoupang   { border-color: rgba(220,38,38,0.45); }
@@ -344,7 +344,7 @@
   animation: fadeUp 0.3s ease;
 }
 .heroLead {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 14px;
   line-height: 1.7;
@@ -359,11 +359,11 @@
   .heroDual { grid-template-columns: 1fr; gap: 8px; }
 }
 .heroDualSep { color: var(--muted); font-size: 24px; opacity: 0.4; }
-.heroDualLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.heroDualLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .heroDualNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(28px, 6vw, 40px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -1px;
   line-height: 1;
 }
@@ -382,7 +382,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   display: flex;
@@ -395,7 +395,7 @@
   display: inline-block;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -427,7 +427,7 @@
   transform: translate(-50%, -50%);
   text-align: center;
 }
-.donutCenterLabel { font-size: 11px; color: var(--muted); }
+.donutCenterLabel { font-size: 13px; color: var(--muted); }
 .donutCenterValue {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -440,7 +440,7 @@
 .breakdownTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .breakdownTable td {
   padding: 8px 6px;
@@ -458,13 +458,13 @@
   font-weight: 600;
   color: var(--muted);
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   width: 60px;
   white-space: nowrap;
 }
 .breakdownTable td:first-child {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
 .breakdownDot {
@@ -497,7 +497,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  font-size: 13px;
+  font-size: 15px;
   padding: 7px 4px;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
@@ -526,22 +526,22 @@
   text-align: center;
 }
 .netCardLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
   letter-spacing: 0.04em;
 }
 .netCardValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 8vw, 48px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1px;
   line-height: 1;
 }
 .netCardValue.loss { color: var(--red-600); }
 .netCardSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -550,7 +550,7 @@
 .compareTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .compareTable th, .compareTable td {
   padding: 10px 10px;
@@ -559,7 +559,7 @@
 }
 .compareTable th:first-child, .compareTable td:first-child { text-align: left; }
 .compareTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -635,7 +635,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -663,12 +663,12 @@
 }
 .compareCardCurrent { border-left: 3px solid var(--muted); }
 .compareCardNew     { border-left: 3px solid var(--accent); }
-.compareCardLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.compareCardLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
 .compareCardRow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 15px;
   padding: 4px 0;
 }
 .compareCardRow span:first-child { color: var(--muted); }
@@ -677,7 +677,7 @@
   font-weight: 700;
   color: var(--text);
 }
-.compareCardRow.bigRow { font-size: 14px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 6px; }
+.compareCardRow.bigRow { font-size: 15px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 6px; }
 .compareCardRow.bigRow span:last-child { color: var(--accent); font-size: 18px; }
 
 /* ── 월 추가 이익 강조 ── */
@@ -687,7 +687,7 @@
   border-radius: var(--radius-card);
   padding: 18px 22px;
 }
-.profitLead { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.profitLead { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
 .profitGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -699,7 +699,7 @@
 .profitCell {
   text-align: center;
 }
-.profitCellLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.profitCellLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .profitCellValue {
   font-family: var(--font-sans);
   font-size: 22px;
@@ -716,7 +716,7 @@
   border: 1px solid rgba(234,88,12,0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -738,7 +738,7 @@
   grid-template-columns: 1.4fr 1fr 1fr 0.5fr;
   gap: 6px;
   margin-bottom: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -756,7 +756,7 @@
   padding: 18px 22px;
 }
 .breakEvenLead {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--orange-600);
   font-weight: 700;
   margin-bottom: 10px;
@@ -770,7 +770,7 @@
   line-height: 1.05;
 }
 .breakEvenSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 10px;
   line-height: 1.7;
@@ -793,7 +793,7 @@
   padding: 14px 14px;
   text-align: center;
 }
-.kpiLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.kpiLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .kpiValue {
   font-family: var(--font-sans);
   font-size: 22px;
@@ -822,7 +822,7 @@
   text-align: center;
 }
 .priceRecRound { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.priceRecLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.priceRecLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .priceRecValue {
   font-family: var(--font-sans);
   font-size: 22px;
@@ -831,7 +831,7 @@
   letter-spacing: -0.5px;
   margin-bottom: 2px;
 }
-.priceRecActual { font-size: 11px; color: var(--muted); }
+.priceRecActual { font-size: 13px; color: var(--muted); }
 
 /* ── 결과 복사 ── */
 .copyBtn {
@@ -839,7 +839,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

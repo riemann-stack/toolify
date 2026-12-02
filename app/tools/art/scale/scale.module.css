@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -35,7 +35,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -48,7 +48,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 
 /* 키 선택 (12음 그리드) */
 .keyRow {
@@ -64,7 +64,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 4px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   cursor: pointer;
@@ -110,8 +110,8 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 .scaleEmoji { font-size: 18px; }
-.scaleLabel { font-size: 13px; font-weight: 700; color: var(--text); }
-.scaleDesc { font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
+.scaleLabel { font-size: 15px; font-weight: 700; color: var(--text); }
+.scaleDesc { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
 /* pill */
 .pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -122,7 +122,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -141,7 +141,7 @@
   padding: 24px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
 .heroValue {
   font-family: var(--font-sans);
   font-size: clamp(20px, 4.5vw, 28px);
@@ -152,7 +152,7 @@
   word-break: keep-all;
 }
 .heroValue strong { color: var(--accent); }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.7; }
 .heroSub strong { color: var(--text); font-family: var(--font-sans); }
 
 /* 재생 버튼 */
@@ -164,7 +164,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 10px 24px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -181,7 +181,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 5px 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -196,7 +196,7 @@
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .legend span {
@@ -226,31 +226,31 @@
   gap: 4px;
 }
 .infoGrid div span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .infoGrid div strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
 }
 
 /* 도움말 */
 .helpText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 10px 0 0;
   line-height: 1.7;
 }
 
 /* 상세표 */
-.detailTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.detailTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .detailTable th {
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -289,7 +289,7 @@
   .chordCard:hover { background: var(--bg2); }
 }
 .chordDegree {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   margin: 0;
   font-family: var(--font-sans);
@@ -302,20 +302,20 @@
   font-family: var(--font-sans);
 }
 .chordNotes {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
   font-family: var(--font-sans);
 }
 .chordFn {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .chordPlay {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -340,14 +340,14 @@
 }
 .progTitle {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .progChords {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent);
   font-weight: 800;
   font-family: var(--font-sans);
@@ -355,13 +355,13 @@
 }
 .progDesc {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
 }
 .progEx {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-style: italic;
 }
@@ -394,14 +394,14 @@
 .modeEmoji { font-size: 18px; }
 .modeHead strong {
   flex: 1;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .modeNotes {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -409,12 +409,12 @@
 }
 .modeMood {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .modeEx {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-style: italic;
 }
@@ -427,7 +427,7 @@
   border-radius: var(--radius-m);
   padding: 14px 18px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -444,7 +444,7 @@
   border: 1px solid rgba(200, 132, 224, 0.3);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .warnCard > strong { display: block; color: var(--cat-art); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p strong { color: var(--text); }
@@ -456,7 +456,7 @@
   border: 1px solid rgba(200, 132, 224, 0.2);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -469,7 +469,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
 }

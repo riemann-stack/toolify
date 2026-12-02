@@ -15,7 +15,7 @@
 
 .inputLabel {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -54,7 +54,7 @@
 }
 
 .inputUnit {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 600;
   min-width: 36px;
@@ -76,7 +76,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--muted);
@@ -106,7 +106,7 @@
 }
 
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -114,9 +114,9 @@
 }
 
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(44px, 11vw, 72px); /* 결과 히어로 숫자 표준 (CLAUDE.md) */
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   line-height: 1;
   letter-spacing: -2px;
@@ -125,7 +125,7 @@
 
 .heroUnit {
   font-size: 0.36em; /* 숫자 옆 단위 — 히어로 표준 */
-  font-weight: 700;
+  font-weight: 500; /* DM Mono는 500까지 — 700은 가짜 굵기 */
   color: var(--muted);
   margin-left: 4px;
   letter-spacing: 0;
@@ -136,7 +136,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: var(--radius-s);
   padding: 9px 24px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   cursor: pointer;
   transition: all 0.15s;
@@ -161,7 +161,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .th {
@@ -169,7 +169,7 @@
   text-align: left;
   color: var(--muted);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   border-bottom: 1px solid var(--border);
   background: var(--bg2);
@@ -192,7 +192,7 @@
   padding: 14px 14px;
   color: var(--text);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .msUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: 3px;
   margin-right: 8px;
@@ -220,7 +220,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xs);
   padding: 3px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   transition: all 0.15s;
@@ -242,7 +242,7 @@
   text-align: center;
   padding: 52px 24px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -257,7 +257,7 @@
   .presetBtn {
     min-width: 44px;
     padding: 8px 4px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .th, .tdLabel, .td {
@@ -265,6 +265,6 @@
   }
 
   .ms {
-    font-size: 14px;
+    font-size: 15px;
   }
 }

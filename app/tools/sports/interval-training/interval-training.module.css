@@ -7,7 +7,7 @@
 .phaseBadge {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 11px; font-weight: 700;
+  font-size: 13px; font-weight: 700;
   padding: 4px 10px; border-radius: var(--radius-pill);
   border: 1px solid; white-space: nowrap;
 }
@@ -24,10 +24,10 @@
 .weekCardNum {
   font-family: var(--font-sans); font-weight: 700; color: var(--text);
 }
-.weekCardBody { font-size: 13px; color: var(--text); }
+.weekCardBody { font-size: 15px; color: var(--text); }
 .weekCardMeta {
   display: flex; flex-wrap: wrap; gap: 8px 14px;
-  margin-top: 6px; font-size: 12px; color: var(--muted);
+  margin-top: 6px; font-size: 14px; color: var(--muted);
 }
 @media (max-width: 600px) {
   .scheduleTable { display: none; }
@@ -41,12 +41,12 @@
   border-radius: var(--radius-m); padding: 14px 18px;
 }
 .warmupTitle {
-  font-size: 13px; font-weight: 700; color: var(--cyan-600);
+  font-size: 15px; font-weight: 700; color: var(--cyan-600);
   margin: 0 0 10px;
 }
 .warmupList {
   margin: 0; padding-left: 18px;
-  font-size: 13px; color: var(--text); line-height: 1.85;
+  font-size: 15px; color: var(--text); line-height: 1.85;
 }
 .warmupList li { margin-bottom: 2px; }
 
@@ -54,7 +54,7 @@
    사용자 #2: 모드 서브 라벨
    ══════════════════════════════════════════════ */
 .modeSubLabel {
-  font-size: 12px; color: var(--muted); line-height: 1.6;
+  font-size: 14px; color: var(--muted); line-height: 1.6;
   margin: 8px 0 10px;
 }
 
@@ -64,7 +64,7 @@
 .goalCheck {
   position: absolute; top: 6px; right: 8px;
   background: var(--accent-strong); color: #ffffff;
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
   width: 18px; height: 18px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
 }
@@ -79,7 +79,7 @@
    사용자 #4: 1바퀴 컬럼 안내
    ══════════════════════════════════════════════ */
 .lapHint {
-  font-size: 12px; color: var(--muted); line-height: 1.7;
+  font-size: 14px; color: var(--muted); line-height: 1.7;
   margin: 12px 0 0; padding: 10px 12px;
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border-radius: var(--radius-s);
   border-left: 3px solid var(--cyan-600);
@@ -89,9 +89,9 @@
 /* ══════════════════════════════════════════════
    사용자 #5: 추천 인터벌 다거리 + 직접 선택
    ══════════════════════════════════════════════ */
-.recoSubLabel { font-size: 12px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+.recoSubLabel { font-size: 14px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
 .recoHint {
-  font-size: 12px; color: var(--muted); line-height: 1.7;
+  font-size: 14px; color: var(--muted); line-height: 1.7;
   margin: 12px 0 0;
 }
 
@@ -102,7 +102,7 @@
 .customDistBtn {
   background: var(--bg3); border: 1px solid var(--border);
   border-radius: var(--radius-s); padding: 8px 4px;
-  font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
   color: var(--muted); cursor: pointer; transition: all 0.15s;
   min-height: 38px;
 }@media (hover: hover) {
@@ -137,13 +137,13 @@
   background: var(--accent-dim);
 }
 .sessionStage {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
 }
 .sessionRowMain .sessionStage { color: var(--accent); }
 .sessionDetail {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   display: flex;
   align-items: baseline;
@@ -156,25 +156,25 @@
   color: var(--text);
 }
 .sessionRowMain .sessionDetail strong { color: var(--accent); }
-.sessionSep { color: var(--muted); font-size: 12px; }
+.sessionSep { color: var(--muted); font-size: 14px; }
 .sessionPace {
   margin-left: auto;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .sessionPaceMuted {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .sessionDivider { height: 1px; background: var(--border); }
 @media (max-width: 480px) {
   .sessionRow { grid-template-columns: 78px 1fr; gap: 8px; padding: 10px 12px; }
-  .sessionStage { font-size: 11px; }
+  .sessionStage { font-size: 13px; }
 }
 
 /* 한국 대회 빠른 선택 */
@@ -191,11 +191,11 @@
   .raceBtn:hover { border-color: var(--accent); transform: translateY(-1px); }
 }
 .raceMonth {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
   color: var(--accent); letter-spacing: 0.04em;
 }
-.raceName { font-size: 13px; font-weight: 600; color: var(--text); }
-.raceMeta { font-size: 11px; color: var(--muted); }
+.raceName { font-size: 15px; font-weight: 600; color: var(--text); }
+.raceMeta { font-size: 13px; color: var(--muted); }
 
 
 /* ── 면책 ── */
@@ -204,7 +204,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -225,7 +225,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -239,10 +239,13 @@
   color: var(--accent-ink);
   font-weight: 700;
 }
-/* 탭 4개 — 좁은 화면에서는 글자를 줄이고 단어 단위로만 줄바꿈 ("인터벌 / 페이스") */
-.tabBtn { word-break: keep-all; line-height: 1.3; }
+/* 탭 4개 — 한 줄 유지(nowrap). 좁은 화면에서는 글자·좌우 여백을 줄인다 — 360px에서 '인터벌 페이스'(13px ≈ 73px)가 칸(≈ 74px)에 들어가게 */
+.tabBtn { word-break: keep-all; line-height: 1.3; white-space: nowrap; }
 @media (max-width: 480px) {
-  .tabBtn { font-size: 12px; padding: 8px 2px; }
+  .tabBtn { font-size: 14px; padding: 8px 2px; }
+}
+@media (max-width: 400px) {
+  .tabBtn { font-size: 13px; padding: 8px 0; }
 }
 
 /* ── 카드 ── */
@@ -258,7 +261,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -268,14 +271,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -293,7 +296,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -375,7 +378,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -386,7 +389,7 @@
 .recordTabActive { background: rgba(161,98,7,0.12); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
 
 .vdotShow {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--yellow-700);
   margin-top: 6px;
   font-family: var(--font-sans);
@@ -408,7 +411,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -422,8 +425,8 @@
   .goalBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .goalIcon { font-size: 18px; }
-.goalLabel { font-size: 12px; font-weight: 600; }
-.goalIntensity { font-size: 11px; color: var(--muted); font-family: var(--font-sans); font-weight: 800; letter-spacing: 0.04em; }
+.goalLabel { font-size: 14px; font-weight: 600; }
+.goalIntensity { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 800; letter-spacing: 0.04em; }
 
 .goalSpeed { border-color: rgba(220,38,38,0.40); }
 .goal5k    { border-color: var(--accent); }
@@ -450,7 +453,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -468,7 +471,7 @@
   right: -2px;
   background: var(--yellow-700);
   color: #000;
-  font-size: 11px;
+  font-size: 13px;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
@@ -484,17 +487,17 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--yellow-700);
   letter-spacing: -2px;
   line-height: 1;
 }
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 .heroSubAccent { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
 
 @keyframes fadeUp {
@@ -506,7 +509,7 @@
 .lapTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .lapTable th, .lapTable td {
   padding: 10px 8px;
@@ -515,22 +518,22 @@
 }
 .lapTable th:first-child, .lapTable td:first-child { text-align: left; }
 .lapTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 600;
 }
 .lapTable td:first-child { color: var(--text); font-weight: 700; font-family: var(--font-sans); }
-.lapTable td:nth-child(2) { font-family: var(--font-sans); font-weight: 800; color: var(--yellow-700); font-size: 14px; }
-.lapTable td:nth-child(3) { font-family: var(--font-sans); font-weight: 600; color: var(--muted); font-size: 12px; }
+.lapTable td:nth-child(2) { font-family: var(--font-sans); font-weight: 800; color: var(--yellow-700); font-size: 15px; }
+.lapTable td:nth-child(3) { font-family: var(--font-sans); font-weight: 600; color: var(--muted); font-size: 14px; }
 .lapTable .standardRow td { background: rgba(161,98,7,0.04); }
 .lapCopyBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 9px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -550,14 +553,14 @@
 .recoTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--yellow-700);
   margin-bottom: 12px;
 }
 .recoRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 6px 0;
   border-bottom: 1px dashed var(--border);
@@ -569,7 +572,7 @@
 .recoveryTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .recoveryTable th, .recoveryTable td {
   padding: 9px 8px;
@@ -577,7 +580,7 @@
   text-align: left;
 }
 .recoveryTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -599,7 +602,7 @@
 .warnTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--red-600);
   margin-bottom: 10px;
 }
@@ -607,7 +610,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -626,7 +629,7 @@
 /* ── 야소 800 신뢰도 배지 ── */
 .relBadge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
@@ -647,12 +650,12 @@
 .yassoNoteTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--orange-600);
   margin-bottom: 10px;
 }
 .yassoNoteText {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -663,7 +666,7 @@
 .yassoTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .yassoTable th, .yassoTable td {
   padding: 10px 10px;
@@ -671,7 +674,7 @@
   text-align: left;
 }
 .yassoTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -679,7 +682,7 @@
 }
 .yassoTable td:first-child { color: var(--yellow-700); font-family: var(--font-sans); font-weight: 700; }
 .yassoTable td:nth-child(2) { color: var(--text); font-family: var(--font-sans); font-weight: 600; }
-.yassoTable td:last-child { color: var(--muted); font-size: 12px; }
+.yassoTable td:last-child { color: var(--muted); font-size: 14px; }
 
 /* ── 후반 분석 ── */
 .splitsRow {
@@ -727,7 +730,7 @@
 .scheduleTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .scheduleTable th, .scheduleTable td {
   padding: 10px 10px;
@@ -735,7 +738,7 @@
   text-align: left;
 }
 .scheduleTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -750,7 +753,7 @@
 .scheduleTable td:nth-child(2) { color: var(--text); font-family: var(--font-sans); font-weight: 500; }
 .scheduleTable td:last-child {
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 700;
 }
@@ -766,7 +769,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .scheduleDetailCard div { color: var(--muted); padding: 3px 0; }
 .scheduleDetailCard strong { color: var(--text); font-family: var(--font-sans); font-weight: 700; }
@@ -776,7 +779,7 @@
   border: 1px solid rgba(155,89,182,0.30);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -789,7 +792,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

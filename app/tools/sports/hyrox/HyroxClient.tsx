@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './hyrox.module.css'
 import {
   LEVELS, STATIONS, LEVEL_PRESETS, WEIGHT_TABLE, FIXED_SPECS, DIVISION_NOTE,
@@ -197,9 +198,9 @@ export default function HyroxClient() {
       {/* ───────── 탭 1: 완주 시간 예측 ───────── */}
       {tab === 'predict' && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <div className={s.heroLabel}>예상 완주 시간</div>
-            <div className={s.heroNum}>{fmtTime(result.totalSec)}</div>
+            <div className={s.heroNum}><RollingNumber value={fmtTime(result.totalSec)} /></div>
             <p className={s.heroSub}>
               런 8km <strong>{fmtTime(result.runTotalSec)}</strong> · 스테이션 <strong>{fmtTime(result.stationTotalSec)}</strong> · 록스존 <strong>{fmtTime(result.roxzoneSec)}</strong>
             </p>
@@ -262,10 +263,10 @@ export default function HyroxClient() {
             <span className={s.unit}>분</span>
           </div>
 
-          <div className={s.revResult} role="status">
+          <div className={`${s.revResult} ui-receipt`} role="status">
             {reqPace > 0 ? (
               <>
-                <div className={s.revPace}>{fmtPace(reqPace)}<span className={s.revPaceUnit}> /km</span></div>
+                <div className={s.revPace}><RollingNumber value={fmtPace(reqPace)} /><span className={s.revPaceUnit}> /km</span></div>
                 <p className={s.revBreak}>
                   목표 <strong style={{ color: 'var(--text)' }}>{fmtTime(targetSec)}</strong> 달성 시 — 런 8km를 <strong style={{ color: 'var(--text)' }}>km당 {fmtPace(reqPace)}</strong> 페이스로.
                   <br />스테이션 {fmtTime(result.stationTotalSec)} + 록스존 {fmtTime(roxzoneSec)} = 비런 {fmtTime(result.stationTotalSec + roxzoneSec)} 가정

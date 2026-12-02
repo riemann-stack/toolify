@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useId, useMemo, useState } from 'react'
 import s from './sound-speed.module.css'
 import {
@@ -216,7 +217,7 @@ export default function SoundSpeedClient() {
           <input id="ss-temp" type="range" min={-20} max={40} step={1} value={tempC} onChange={e => setTempC(parseFloat(e.target.value))} />
           <span className={s.sliderValue}>{tempC}°C</span>
         </div>
-        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7, textAlign: 'center' }}>
+        <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7, textAlign: 'center' }}>
           현재 음속: <strong style={{ color: 'var(--teal-700)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{soundSpeed.toFixed(1)} m/s</strong>
           {' '}≈ {(soundSpeed * 3.6).toFixed(0)} km/h = <strong style={{ color: 'var(--teal-700)' }}>1마하</strong> (이 온도 기준)
         </p>
@@ -245,10 +246,10 @@ export default function SoundSpeedClient() {
           </div>
 
           {/* HERO — "안전 등급"은 표시하지 않는다: 천둥이 들리면 거리 무관 위험권(NWS) */}
-          <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+          <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
             <p className={s.heroLead}>번개와의 거리 (참고용)</p>
             <div>
-              <span className={s.heroNum}>{thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)}</span>
+              <span className={s.heroNum}><RollingNumber value={thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)} /></span>
               <span className={s.heroUnit}>{thunderResult.distKm < 1 ? 'm' : 'km'}</span>
             </div>
             <p className={s.heroSub}>
@@ -290,7 +291,7 @@ export default function SoundSpeedClient() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               ※ 거리는 참고 정보입니다 — 몇 km든 천둥이 들리면 낙뢰 위험권입니다.
             </p>
           </div>
@@ -479,11 +480,11 @@ export default function SoundSpeedClient() {
             <div style={{
               background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)',
               padding: '16px 18px', fontFamily: 'var(--font-mono)',
-              fontSize: 13, color: 'var(--text)', lineHeight: 2,
+              fontSize: 15, color: 'var(--text)', lineHeight: 2,
             }}>
               <div>💡 <strong style={{ color: 'var(--teal-700)' }}>빛의 속도</strong>: 299,792,458 m/s ≈ 30만 km/s</div>
               <div>🔊 <strong style={{ color: '#C2410C' }}>음속 (공기, {tempC}°C)</strong>: {soundSpeed.toFixed(1)} m/s</div>
-              <div style={{ paddingLeft: 20, color: 'var(--muted)', fontSize: 12 }}>
+              <div style={{ paddingLeft: 20, color: 'var(--muted)', fontSize: 14 }}>
                 → 빛은 소리의 약 <strong style={{ color: 'var(--teal-700)' }}>{Math.round(arrivalResult.ratio).toLocaleString()}배</strong> 빠름
               </div>
             </div>
@@ -491,7 +492,7 @@ export default function SoundSpeedClient() {
 
           {/* 같은 거리 1km 비교 시각화 */}
           <div className={s.vsBar}>
-            <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)', fontSize: 14, marginBottom: 12, textAlign: 'center' }}>
+            <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)', fontSize: 15, marginBottom: 12, textAlign: 'center' }}>
               같은 1km 거리 도달 시간
             </p>
             <div className={s.vsBarRow}>
@@ -508,7 +509,7 @@ export default function SoundSpeedClient() {
               </div>
               <span className={s.vsBarValue}>{fmtTime(1000 / soundSpeed)}</span>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, textAlign: 'center' }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, textAlign: 'center' }}>
               ※ 막대는 시각화용. 실제 빛은 지금 온도의 소리보다 약 {Math.round(arrivalResult.ratio / 10_000).toLocaleString()}만 배 빠름.
             </p>
           </div>
@@ -523,7 +524,7 @@ export default function SoundSpeedClient() {
               {MEDIUM_SPEEDS.map(m => (
                 <div key={m.medium} className={`${s.mediumCard} ${s[m.cls]}`}>
                   <p className={s.mediumCardName}>{m.medium}</p>
-                  <p className={s.mediumCardSpeed}>{m.speed === 0 ? '0' : m.speed.toLocaleString()}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>m/s</span></p>
+                  <p className={s.mediumCardSpeed}>{m.speed === 0 ? '0' : m.speed.toLocaleString()}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>m/s</span></p>
                   <p className={s.mediumCardNote}>{m.note}</p>
                 </div>
               ))}
@@ -564,7 +565,7 @@ export default function SoundSpeedClient() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               * 마하수는 <strong style={{ color: 'var(--text)' }}>그 고도의 음속</strong> 기준입니다. 전투기·여객기의 공인 마하는
               고고도(성층권, 음속 약 295m/s) 기준이라 지상 음속으로 나눈 값과 다릅니다.
               <br />⭐ 음속(1마하)은 자동차의 <strong style={{ color: 'var(--teal-700)' }}>약 12배</strong>, KTX의 <strong style={{ color: 'var(--teal-700)' }}>약 4배</strong> 빠릅니다.
@@ -615,10 +616,10 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                 <p className={s.heroLead}>에코 지연 시간</p>
                 <div>
-                  <span className={s.heroNum}>{echoSimple.delayMs.toFixed(0)}</span>
+                  <span className={s.heroNum}><RollingNumber value={echoSimple.delayMs.toFixed(0)} /></span>
                   <span className={s.heroUnit}>ms</span>
                 </div>
                 <p className={s.heroSub}>
@@ -716,10 +717,10 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                 <p className={s.heroLead}>잔향 시간 RT60 (간이 추정)</p>
                 <div>
-                  <span className={s.heroNum}>{rt60Result.rt60.toFixed(2)}</span>
+                  <span className={s.heroNum}><RollingNumber value={rt60Result.rt60.toFixed(2)} /></span>
                   <span className={s.heroUnit}>초</span>
                 </div>
                 <p className={s.heroSub}>
@@ -737,7 +738,7 @@ export default function SoundSpeedClient() {
                     <strong>{p.rt.toFixed(1)}초</strong>
                   </div>
                 ))}
-                <p style={{ fontSize: 12, color: 'var(--muted-strong)', marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted-strong)', marginTop: 8, lineHeight: 1.7 }}>
                   ※ 실측 통계 기반 전형값. 이 계산기는 표면 흡음만 반영한 단순 모델이라
                   가구·청중·공기 흡음이 있는 실제 공간과 다를 수 있습니다.
                   프리셋의 재질은 전형 잔향을 재현하는 등가 조합입니다.

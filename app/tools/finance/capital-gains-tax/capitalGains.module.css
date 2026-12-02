@@ -14,7 +14,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -23,7 +23,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -53,7 +53,7 @@
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   pointer-events: none;
   font-family: var(--font-sans);
@@ -76,7 +76,7 @@
   border: none;
   border-radius: 7px;
   padding: 11px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -95,14 +95,14 @@
   gap: 12px;
   padding: 4px 0;
 }
-.toggleLabel { font-size: 14px; color: var(--text); font-weight: 600; }
-.toggleLabel span { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.toggleLabel { font-size: 15px; color: var(--text); font-weight: 600; }
+.toggleLabel span { display: block; font-size: 14px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 
 /* 체크박스 줄 (거주요건 충족) */
 .checkRow { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; }
 .checkRow input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-.checkRow label { font-size: 14px; color: var(--text); cursor: pointer; line-height: 1.6; }
-.checkRow label span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.checkRow label { font-size: 15px; color: var(--text); cursor: pointer; line-height: 1.6; }
+.checkRow label span { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
 
 /* 보유기간 자동산출 표시 줄 */
 .holdInfo {
@@ -110,7 +110,7 @@
   border-radius: var(--radius-s);
   padding: 10px 14px;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -124,11 +124,11 @@
   padding: 28px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(44px, 11vw, 72px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   margin: 0;
   letter-spacing: -0.02em;
@@ -160,7 +160,7 @@
   letter-spacing: -0.01em;
   line-height: 1.1;
 }
-.heroFreeSub { font-size: 13px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
+.heroFreeSub { font-size: 15px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
 .heroFreeSub strong { color: var(--text); }
 
 /* 배지 */
@@ -169,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
@@ -185,7 +185,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 14px;
   padding-top: 14px;
@@ -199,7 +199,7 @@
   -webkit-appearance: none;
   margin-top: 16px;
   padding: 10px 20px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   background: var(--bg3);
   color: var(--text);
@@ -213,7 +213,7 @@
 
 /* 도움말 */
 .helpText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -222,12 +222,12 @@
 .cellAccent { color: var(--accent); }
 
 /* 상세표 */
-.detailTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.detailTable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .detailTable th {
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -244,7 +244,7 @@
   font-weight: 600;
 }
 .detailTable tr:last-child td { border-bottom: none; }
-.rowNote td:first-child { color: var(--muted); font-size: 12px; }
+.rowNote td:first-child { color: var(--muted); font-size: 14px; }
 .rowSub td:first-child { padding-left: 22px; color: var(--muted); }
 .cellMono { font-family: var(--font-sans); font-weight: 600; }
 .cellMinus { color: var(--danger); }
@@ -260,7 +260,7 @@
 /* 적용근거 칩 */
 .basisRow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .basisChip {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -273,7 +273,7 @@
 /* 공제율 표 펼침 */
 .formulaDetails > summary {
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   list-style: none;
@@ -289,7 +289,7 @@
   border-radius: var(--radius-s);
   padding: 10px 14px;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -303,7 +303,7 @@
   border-radius: var(--radius-m);
   padding: 14px 18px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;

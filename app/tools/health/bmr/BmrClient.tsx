@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -280,11 +281,11 @@ export default function BmrClient() {
                 )
               })}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               {FORMULAS.find(f => f.id === formula)?.desc} · 정확도: {FORMULAS.find(f => f.id === formula)?.accuracy}
             </p>
             {formulaFallback && (
-              <p style={{ fontSize: 12, color: 'var(--warning)', marginTop: 4, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--warning)', marginTop: 4, lineHeight: 1.7 }}>
                 선택한 공식에 필요한 {formula === 'katch-mcardle' ? '체지방률(1~59%)' : '제지방량(LBM)'}이 없어 Mifflin-St Jeor로 계산하고 있습니다. 고급 입력에서 값을 넣어주세요.
               </p>
             )}
@@ -304,7 +305,7 @@ export default function BmrClient() {
                 정밀 (직업·걸음·운동)
               </button>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               {actMode === 'simple'
                 ? '💡 빠른 추정 — 5단계 활동 계수로 BMR × 계수.'
                 : '💡 직업 활동·일일 걸음·주간 운동을 분리하고 운동 칼로리에 체중(MET)까지 반영해 더 현실적으로 추정합니다.'}
@@ -338,7 +339,7 @@ export default function BmrClient() {
                       onClick={() => setJobLevel(j.id)} title={j.desc}>
                       {j.name}
                       <br />
-                      <small style={{ fontSize: 11, opacity: 0.7 }}>{j.desc}</small>
+                      <small style={{ fontSize: 13, opacity: 0.7 }}>{j.desc}</small>
                     </button>
                   ))}
                 </div>
@@ -386,7 +387,7 @@ export default function BmrClient() {
                       onClick={() => setExerciseIntensity(e.id)}>
                       {e.name}
                       <br />
-                      <small style={{ fontSize: 11, opacity: 0.7 }}>약 {fmt(e.met * (weightN || 70))}kcal/h</small>
+                      <small style={{ fontSize: 13, opacity: 0.7 }}>약 {fmt(e.met * (weightN || 70))}kcal/h</small>
                     </button>
                   ))}
                 </div>
@@ -419,15 +420,14 @@ export default function BmrClient() {
 
           {bmr !== null && tdeeSimple !== null ? (
             <>
-              <div className={styles.hero} role="status"
-                style={{ borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>BMR · 기초대사량</div>
                 <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-                  {fmt(bmr)}<span className={styles.heroNumUnit}>kcal</span>
+                  <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
                 </div>
                 <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
                 <div className={styles.heroSub2}>
-                  {fmt(tdeeSimple)}<span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
+                  <RollingNumber value={fmt(tdeeSimple)} /><span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
                 </div>
                 <div className={styles.heroDesc}>
                   {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
@@ -449,7 +449,7 @@ export default function BmrClient() {
                       활동 +{fmt(tdeeSimple - bmr)}
                     </div>
                   </div>
-                  <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
                     BMR이 전체의 <strong style={{ color: 'var(--text)' }}>{Math.round(tdeeBarSplit.bmrPct)}%</strong> · 활동이 <strong style={{ color: 'var(--text)' }}>{Math.round(tdeeBarSplit.actPct)}%</strong>
                   </p>
                 </div>
@@ -480,7 +480,7 @@ export default function BmrClient() {
                     )
                   })}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                   💡 일반인은 <strong style={{ color: 'var(--text)' }}>Mifflin-St Jeor</strong>이 권장(현재 널리 사용), 체지방률 정확하면 <strong style={{ color: 'var(--text)' }}>Katch-McArdle</strong>이 더 정확. 모두 추정치로 ±10% 오차 가능합니다.
                 </p>
               </div>
@@ -525,7 +525,7 @@ export default function BmrClient() {
                       <li key={i} style={{ marginBottom: 4 }}>{w}</li>
                     ))}
                   </ul>
-                  <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+                  <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                     💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
                   </p>
                 </div>
@@ -580,11 +580,10 @@ export default function BmrClient() {
                 </div>
               </div>
 
-              <div className={styles.hero}
-                style={{ borderColor: 'color-mix(in srgb, var(--cyan-600) 30%, transparent)', background: 'color-mix(in srgb, var(--cyan-600) 6%, transparent)' }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>오늘의 칼로리 예산</div>
                 <div className={styles.heroNum} style={{ color: 'var(--cyan-600)' }}>
-                  {fmt(budgetGoal.daily)}<span className={styles.heroNumUnit}>kcal</span>
+                  <RollingNumber value={fmt(budgetGoal.daily)} /><span className={styles.heroNumUnit}>kcal</span>
                 </div>
                 <div className={styles.heroDesc}>{budgetGoal.name} 목표 적용</div>
               </div>
@@ -688,7 +687,7 @@ export default function BmrClient() {
                     </div>
                   ))}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                   💡 오늘 예산 <strong style={{ color: 'var(--cyan-600)' }}>{fmt(budgetGoal.daily)}kcal</strong> ≈ 밥 {Math.floor(budgetGoal.daily / 300)}공기 + 단백질·지방·야채 균형
                 </p>
               </div>

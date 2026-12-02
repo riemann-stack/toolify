@@ -13,6 +13,7 @@ import {
   COMP_RURAL_RATE,
   type HouseCount,
 } from '@/lib/krPropertyTax'
+import RollingNumber from '@/components/RollingNumber'
 import s from './propertyHoldingTax.module.css'
 
 const STORAGE_KEY = 'youtil:property-holding-tax:inputs-v1'
@@ -416,16 +417,16 @@ export default function PropertyHoldingTaxClient() {
         <div className={s.card} style={{ textAlign: 'center', padding: '26px 22px' }}>
           <p style={{ fontSize: 30, margin: '0 0 8px' }} aria-hidden>🏠</p>
           <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>공시가격을 입력하세요</p>
-          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>
             공시가격을 넣으면 재산세·종합부동산세·도시지역분·농특세를 추정합니다.
           </p>
         </div>
       ) : (
         <>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>연간 총 보유세 (재산세 + 종합부동산세, 추정)</p>
             <p className={s.heroValue} role="status">
-              {fmtWon(r.total)}
+              <RollingNumber value={fmtWon(r.total)} wrap />
               <span className={s.heroUnit}>원</span>
             </p>
             <div className={s.badges}>
@@ -482,7 +483,7 @@ export default function PropertyHoldingTaxClient() {
                   <tr>
                     <td>
                       재산세 본세
-                      {p.specialRate && <span className={s.badge} style={{ marginLeft: 8, padding: '2px 8px', fontSize: 11 }}>1주택 특례세율</span>}
+                      {p.specialRate && <span className={s.badge} style={{ marginLeft: 8, padding: '2px 8px', fontSize: 13 }}>1주택 특례세율</span>}
                     </td>
                     <td className={s.cellMono}>{fmtWon(p.baseTax)}원</td>
                   </tr>

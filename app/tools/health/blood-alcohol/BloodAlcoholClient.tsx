@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useEffect, useId } from 'react'
 import s from './blood-alcohol.module.css'
 import {
@@ -349,7 +350,7 @@ export default function BloodAlcoholClient() {
           </div>
         </div>
 
-        <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
           보수적으로 마신 술이 음주 종료 시점에 모두 흡수됐다고 가정합니다. 시작 시각은 자정을 넘긴 술자리인지 판단하는 데 쓰입니다.
         </p>
 
@@ -440,7 +441,7 @@ export default function BloodAlcoholClient() {
             <button key={d.id} type="button" aria-pressed={decayRateId === d.id}
               className={`${s.optionBtn} ${decayRateId === d.id ? s.optionActive : ''}`}
               onClick={() => setDecayRateId(d.id)} title={d.desc}>
-              {d.label}<br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>{d.rate.toFixed(3)}/h</span>
+              {d.label}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{d.rate.toFixed(3)}/h</span>
             </button>
           ))}
         </div>
@@ -450,7 +451,7 @@ export default function BloodAlcoholClient() {
             <button key={f.id} type="button" aria-pressed={foodStateId === f.id}
               className={`${s.optionBtn} ${foodStateId === f.id ? s.optionActive : ''}`}
               onClick={() => setFoodStateId(f.id)} title={f.desc}>
-              {f.label}<br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>×{f.multiplier.toFixed(2)}</span>
+              {f.label}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>×{f.multiplier.toFixed(2)}</span>
             </button>
           ))}
         </div>
@@ -464,11 +465,11 @@ export default function BloodAlcoholClient() {
       {/* ── 결과: BAC 히어로 ── */}
       {peakBAC > 0 && (
         <>
-          <div className={`${s.hero} ${status.heroCls}`} role="status">
+          <div className={`${s.hero} ${status.heroCls} ui-receipt`} role="status">
             <div>
               <div className={s.heroLabel}>현재 추정 BAC</div>
               <div>
-                <span className={`${s.heroNum} ${status.numCls}`}>{currentBAC.toFixed(3)}</span>
+                <span className={`${s.heroNum} ${status.numCls}`}><RollingNumber value={currentBAC.toFixed(3)} /></span>
                 <span className={s.heroUnit}>g/dL</span>
               </div>
               <div className={s.heroSub}>
@@ -821,13 +822,13 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       </div>
 
       {/* 히어로 */}
-      <div className={s.tomorrowHero} role="status">
+      <div className={`${s.tomorrowHero} ui-receipt`} role="status">
         <div className={s.tomorrowHeroLabel}>
           {fmtTimeMin(result.morningMin)} 추정 BAC
         </div>
         <div className={s.tomorrowHeroNum}
           style={{ color: result.statusColor }}>
-          {fmtBAC(result.morningBAC)}
+          <RollingNumber value={fmtBAC(result.morningBAC)} />
         </div>
         <div className={s.tomorrowHeroSub}>
           음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
@@ -893,7 +894,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       {/* 안전 출근 가이드 */}
       <div className={s.card}>
         <span className={s.cardLabel}>안전 출근 가이드</span>
-        <ul style={{ paddingLeft: 18, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
+        <ul style={{ paddingLeft: 18, fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
           <li><strong style={{ color: 'var(--text)' }}>택시·지하철·버스 이용</strong> — 가장 안전</li>
           <li>재택 근무 또는 휴가 검토</li>
           <li>오후 출근으로 변경 (회사 협의)</li>
@@ -1064,10 +1065,10 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
       {/* 결과 */}
       {result.peakBAC > 0 && (
         <>
-          <div className={s.tomorrowHero} role="status" style={{ borderColor: 'rgba(220,38,38,0.40)', background: 'rgba(220,38,38,0.04)' }}>
+          <div className={`${s.tomorrowHero} ui-receipt`} role="status">
             <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
             <div className={s.tomorrowHeroNum} style={{ color: '#DC2626' }}>
-              {fmtBAC(result.peakBAC)}
+              <RollingNumber value={fmtBAC(result.peakBAC)} />
             </div>
             <div className={s.tomorrowHeroSub}>
               피크 시각 {fmtTimeMin(result.peakMin)} · 음주 종료 {fmtTimeMin(result.finalEndMin)}

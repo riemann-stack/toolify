@@ -13,8 +13,8 @@
   font-family: var(--font-sans);
 }
 .presetEmoji { font-size: 22px; line-height: 1; margin-bottom: 4px; }
-.presetName  { font-size: 13px; font-weight: 700; line-height: 1; }
-.presetSub   { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+.presetName  { font-size: 15px; font-weight: 700; line-height: 1; }
+.presetSub   { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
 
 .presetOpt  { border-color: rgba(16,185,129,0.4); }@media (hover: hover) {
   .presetOpt:hover { background: rgba(16,185,129,0.14); }
@@ -49,18 +49,18 @@
   color: var(--accent); letter-spacing: 0.02em; min-width: 36px;
 }
 .varName {
-  font-size: 13px; color: var(--text); font-weight: 600; flex: 1; min-width: 0;
+  font-size: 15px; color: var(--text); font-weight: 600; flex: 1; min-width: 0;
 }
 .varVal {
   font-family: var(--font-sans); font-weight: 800; font-size: 16px;
   color: var(--text); letter-spacing: -0.2px;
 }
 .varUnit {
-  font-family: var(--font-sans); font-weight: 600; font-size: 11px;
+  font-family: var(--font-sans); font-weight: 600; font-size: 13px;
   color: var(--muted); margin-left: 3px; letter-spacing: 0.05em;
 }
-.varDesc { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 2px 0 6px; }
-.varNote { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 4px 0 0; opacity: 0.8; }
+.varDesc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 2px 0 6px; }
+.varNote { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 4px 0 0; opacity: 0.8; }
 
 .slider {
   -webkit-appearance: none; appearance: none;
@@ -85,7 +85,7 @@
 }
 .logMarks {
   display: flex; justify-content: space-between;
-  font-family: var(--font-sans); font-size: 11px; color: var(--muted);
+  font-family: var(--font-sans); font-size: 13px; color: var(--muted);
   padding: 0 2px; margin-top: 2px; letter-spacing: 0.02em;
 }
 
@@ -97,11 +97,11 @@
   text-align: center; transition: border-color 0.4s, background 0.4s;
 }
 .heroLabel {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.08em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.08em;
   text-transform: uppercase; margin-bottom: 6px;
 }
 .heroNum {
-  font-family: var(--font-sans); font-weight: 800;
+  font-family: var(--font-num); font-weight: 500;
   font-size: clamp(48px, 12vw, 96px); line-height: 1;
   letter-spacing: -2px;
   background: linear-gradient(180deg, var(--text), var(--muted));
@@ -109,11 +109,11 @@
   background-clip: text;
 }
 .heroUnit {
-  font-family: var(--font-sans); font-weight: 700; font-size: 14px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   color: var(--muted); letter-spacing: 0.12em; margin-top: 2px;
 }
 .heroMsg {
-  font-size: 13px; color: var(--text); line-height: 1.6;
+  font-size: 15px; color: var(--text); line-height: 1.6;
   margin: 12px 0 0; font-family: var(--font-sans);
 }
 
@@ -153,13 +153,13 @@
   text-align: center;
 }
 .scaleText {
-  font-size: 14px; color: var(--muted); line-height: 1.8; margin: 0 0 4px;
+  font-size: 15px; color: var(--muted); line-height: 1.8; margin: 0 0 4px;
   font-family: var(--font-sans);
 }
 .scaleText strong { color: var(--text); font-weight: 700; }
 .scaleN { color: var(--accent) !important; font-family: var(--font-sans); letter-spacing: -0.2px; }
 .scaleRatio {
-  font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6;
+  font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6;
 }
 .scaleRatio strong { color: var(--accent); font-family: var(--font-sans); font-weight: 700; }
 
@@ -170,7 +170,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
 .galaxyLabel {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
   text-transform: uppercase; align-self: flex-start;
 }
 .galaxySvg {
@@ -182,7 +182,7 @@
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 90%, transparent));
 }
 .galaxyHint {
-  font-size: 12px; color: var(--muted); margin: 0; text-align: center;
+  font-size: 14px; color: var(--muted); margin: 0; text-align: center;
 }
 .galaxyHint strong { color: var(--accent); font-weight: 700; }
 
@@ -192,7 +192,7 @@
   border-radius: var(--radius-card); padding: 18px 20px;
 }
 .contribLabel {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
   text-transform: uppercase; margin-bottom: 14px;
 }
 .contribList { display: flex; flex-direction: column; gap: 8px; }
@@ -201,7 +201,7 @@
   align-items: center;
 }
 .contribName {
-  font-family: var(--font-sans); font-weight: 700; font-size: 13px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   color: var(--text); letter-spacing: 0.02em;
 }
 .contribBarWrap {
@@ -215,17 +215,17 @@
 .contribBarDrop { background: linear-gradient(90deg, #FFB87A, var(--orange-600)); }
 
 .contribVal {
-  font-family: var(--font-sans); font-weight: 700; font-size: 12px;
+  font-family: var(--font-sans); font-weight: 700; font-size: 14px;
   color: var(--muted); text-align: right; letter-spacing: -0.2px;
 }
 .contribHint {
-  font-size: 11px; color: var(--muted); line-height: 1.6;
+  font-size: 13px; color: var(--muted); line-height: 1.6;
   margin: 12px 0 0; text-align: center;
 }
 .contribHint strong { color: var(--orange-600); font-weight: 700; }
 
 /* ── 배지 (스케일 카드 내) ── */
-.badge { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+.badge { font-size: 15px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
 .badge strong { font-family: var(--font-sans); color: var(--accent); font-weight: 700; }
 
 /* ── 거리·통신 카드 ── */
@@ -233,12 +233,12 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: 18px 20px;
 }
-.distLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+.distLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
 .distGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .distItem { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-.distItemLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
+.distItemLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
 .distItemValue { font-family: var(--font-sans); font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
-.distHint { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
+.distHint { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
 
 /* ── 페르미 가설 카드 ── */
 .fermiCard {
@@ -252,20 +252,20 @@
   border-radius: 10px; padding: 12px 14px;
 }
 .fermiRank {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
   color: var(--accent-ink); background: var(--accent-dim);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 6px;
   padding: 4px 8px; flex-shrink: 0; letter-spacing: 0.04em;
 }
-.fermiTitle { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.fermiDesc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.fermiTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.fermiDesc { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* ── 공유 ── */
 .shareRow { display: flex; justify-content: center; margin-top: 4px; }
 .shareBtn {
   width: 100%; padding: 14px; border-radius: var(--radius-m);
   background: var(--bg3); border: 1px solid var(--border);
-  color: var(--text); font-size: 14px; font-weight: 600;
+  color: var(--text); font-size: 15px; font-weight: 600;
   font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
@@ -286,17 +286,17 @@
 @media (max-width: 500px) {
   .presetRow { gap: 6px; }
   .presetBtn { padding: 12px 4px; }
-  .presetName { font-size: 12px; }
-  .presetSub { font-size: 11px; }
+  .presetName { font-size: 14px; }
+  .presetSub { font-size: 13px; }
   .slidersCard, .hero, .scaleCard, .galaxyCard, .contribCard, .distCard, .fermiCard { padding: 16px 14px; }
   .distGrid { grid-template-columns: 1fr; }
   .distItemValue { font-size: 16px; }
   .fermiItem { padding: 10px 12px; }
   .galaxySvg { width: 100%; max-width: 250px; height: auto; }
   .contribRow { grid-template-columns: 40px 1fr 70px; gap: 8px; }
-  .contribName { font-size: 12px; }
-  .contribVal { font-size: 11px; }
-  .varName { font-size: 12px; }
+  .contribName { font-size: 14px; }
+  .contribVal { font-size: 13px; }
+  .varName { font-size: 14px; }
   .varSym { font-size: 16px; min-width: 32px; }
-  .varVal { font-size: 14px; }
+  .varVal { font-size: 15px; }
 }

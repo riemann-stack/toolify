@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -18,7 +18,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -30,7 +30,7 @@
   border: 2px solid var(--red-600);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -54,7 +54,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -82,15 +82,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
 .numInput, .textInput {
@@ -98,7 +98,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -121,7 +121,7 @@
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -136,12 +136,12 @@
   /* 모바일에서도 1줄 4열 유지 — 카드 패딩·폰트 축소로 공간 절약 */
   .fieldRow4 { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4px; }
   .fieldRow4 .card { padding: 8px 6px; }
-  .fieldRow4 .cardLabel { font-size: 11px; letter-spacing: 0.04em; margin-bottom: 6px; justify-content: center; }
+  .fieldRow4 .cardLabel { font-size: 13px; letter-spacing: 0.04em; margin-bottom: 6px; justify-content: center; }
   .fieldRow4 .numInput { font-size: 16px; padding: 6px 4px; } /* 16px 미만이면 iOS Safari가 포커스 시 확대 */
   .fieldRow4 .inputRow { gap: 2px; }
-  .fieldRow4 .unit { font-size: 11px; }
+  .fieldRow4 .unit { font-size: 13px; }
   .fieldRow4 .toggleRow { gap: 3px; }
-  .fieldRow4 .toggleBtn { padding: 6px 2px; font-size: 14px; }
+  .fieldRow4 .toggleBtn { padding: 6px 2px; font-size: 15px; }
 }
 
 /* ── 옵션 ── */
@@ -155,7 +155,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -190,7 +190,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -219,15 +219,15 @@
   .activityBtn:hover { border-color: var(--border-hover); }
 }
 .activityBtn.activityActive { background: var(--accent-dim); border-color: var(--accent); }
-.activityName { font-size: 13px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
+.activityName { font-size: 15px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
 .activityActive .activityName { color: var(--accent-ink); }
 .activityName small {
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
 }
-.activityDesc { font-size: 12px; color: var(--muted); }
+.activityDesc { font-size: 14px; color: var(--muted); }
 
 /* ── 히어로 ── */
 .hero {
@@ -238,7 +238,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -246,8 +246,8 @@
   margin-bottom: 6px;
 }
 .heroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(48px, 12vw, 80px);
   letter-spacing: -2px;
   line-height: 1;
@@ -255,8 +255,8 @@
 }
 .heroNumUnit { font-size: 0.32em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
 .heroSub2 {
-  font-family: var(--font-sans);
-  font-weight: 700;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(28px, 8vw, 44px);
   letter-spacing: -1px;
   line-height: 1;
@@ -265,7 +265,7 @@
   color: var(--cyan-600);
 }
 .heroSubLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -273,9 +273,9 @@
   margin-bottom: 4px;
   margin-top: 8px;
 }
-.heroDesc { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.7; font-family: var(--font-sans); }
+.heroDesc { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.7; font-family: var(--font-sans); }
 .heroDisclaimer {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 10px;
   opacity: 0.7;
@@ -300,7 +300,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 .tdeeBarActivity {
@@ -311,7 +311,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--text);
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -330,7 +330,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .formulaRowActive {
@@ -342,14 +342,14 @@
   opacity: 0.45;
 }
 .formulaName { color: var(--text); font-weight: 600; }
-.formulaName small { color: var(--muted); margin-left: 6px; font-size: 11px; font-weight: 400; }
+.formulaName small { color: var(--muted); margin-left: 6px; font-size: 13px; font-weight: 400; }
 .formulaBmr {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 14px;
+  font-size: 15px;
 }
 .formulaUnavailable .formulaBmr { color: var(--muted); }
 .formulaDiff {
@@ -357,7 +357,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -372,7 +372,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .goalRow.goalRowMaintain {
@@ -382,14 +382,14 @@
 }
 .goalRow.goalWarning { border-left: 4px solid var(--orange-600); }
 .goalName { color: var(--text); }
-.goalName small { color: var(--muted); margin-left: 6px; font-size: 11px; }
+.goalName small { color: var(--muted); margin-left: 6px; font-size: 13px; }
 .goalKcal {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 14px;
+  font-size: 15px;
 }
 .goalRowMaintain .goalKcal { color: var(--accent); }
 .goalChange {
@@ -397,7 +397,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -407,7 +407,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -472,7 +472,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .detailRow span:first-child { color: var(--text); }
@@ -500,7 +500,7 @@
   border-left: 4px solid;
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .dayRowRest    { border-left-color: var(--cyan-600); }
@@ -510,21 +510,21 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
 }
-.dayActivity { color: var(--muted); font-size: 12px; }
+.dayActivity { color: var(--muted); font-size: 14px; }
 .dayTdee {
   font-family: var(--font-sans);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
 }
 .dayTarget {
   font-family: var(--font-sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -548,14 +548,14 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: rgba(0,0,0,0.7);
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
   padding: 3px;
 }
 .budgetSeg b {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 13px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .budgetLegend {
@@ -568,7 +568,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -595,12 +595,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .macroRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -627,7 +627,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .foodItem span:first-child { color: var(--text); }
@@ -641,7 +641,7 @@
 /* 빈 상태 */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -661,11 +661,11 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .historyName { color: var(--text); font-weight: 600; }
-.historyName small { color: var(--muted); margin-left: 6px; font-size: 11px; font-weight: 400; }
+.historyName small { color: var(--muted); margin-left: 6px; font-size: 13px; font-weight: 400; }
 .historyVal {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -677,7 +677,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -697,7 +697,7 @@
 }
 .advanced summary {
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -709,7 +709,7 @@
   display: inline-block;
   margin-right: 4px;
   transition: transform 0.15s;
-  font-size: 11px;
+  font-size: 13px;
 }
 .advanced[open] summary::before { transform: rotate(90deg); }
 .advanced[open] summary { color: var(--text); margin-bottom: 8px; }
@@ -722,14 +722,14 @@
   padding: 14px 16px;
 }
 .quizTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--yellow-700);
   margin-bottom: 12px;
   font-family: var(--font-sans);
 }
 .quizQuestion {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   margin-bottom: 8px;

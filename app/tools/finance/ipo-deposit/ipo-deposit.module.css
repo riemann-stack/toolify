@@ -10,14 +10,14 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 .cardSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0 0 14px;
@@ -41,7 +41,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -54,8 +54,8 @@
 
 /* ── 필드 ── */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
-.fieldHint { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
+.fieldHint { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
 .input {
   width: 100%;
   background: var(--bg3);
@@ -77,7 +77,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -86,7 +86,7 @@
 .miniInput:focus { border-color: var(--accent); }
 .miniInput::-webkit-outer-spin-button,
 .miniInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.unitText { font-size: 13px; color: var(--muted); font-family: var(--font-sans); margin-left: 2px; }
+.unitText { font-size: 15px; color: var(--muted); font-family: var(--font-sans); margin-left: 2px; }
 
 .row2 {
   display: grid;
@@ -113,7 +113,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--muted);
@@ -139,7 +139,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -154,7 +154,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -170,7 +170,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0 0 8px;
   letter-spacing: 0.04em;
@@ -184,9 +184,9 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.heroValue strong { color: var(--accent); }
+.heroValue strong { color: var(--accent); font-family: var(--font-num); font-weight: 500; }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
 }
@@ -207,7 +207,7 @@
 }
 .detailTable td {
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   border-bottom: 1px solid var(--border);
 }
@@ -222,7 +222,7 @@
 .rowBig td {
   background: var(--bg3);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
 }
 .rowBig td:last-child {
   font-size: 16px;
@@ -231,7 +231,7 @@
 
 .feeNote {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.6;
   padding: 8px 12px;
@@ -245,7 +245,7 @@
   border-collapse: collapse;
 }
 .scenarioTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   text-align: left;
@@ -255,7 +255,7 @@
 }
 .scenarioTable td {
   padding: 10px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   border-bottom: 1px solid var(--border);
   font-family: var(--font-sans);
@@ -264,7 +264,7 @@
 .rowDanger td { background: rgba(220, 38, 38, 0.06); }
 .scenarioNote {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -277,7 +277,7 @@
   padding: 14px 16px;
 }
 .dangerCard strong { display: block; color: var(--red-600); margin-bottom: 6px; font-family: var(--font-sans); }
-.dangerCard p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.dangerCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 .cautionCard {
   background: rgba(217, 119, 6, 0.06);
@@ -286,7 +286,7 @@
   padding: 14px 16px;
 }
 .cautionCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
-.cautionCard p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.cautionCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* ── 빈 상태 ── */
 .empty {
@@ -295,7 +295,7 @@
   border-radius: var(--radius-m);
   padding: 32px 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -307,7 +307,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -325,7 +325,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
@@ -343,7 +343,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -374,7 +374,7 @@
   align-items: center;
 }
 .memoTicker {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
@@ -383,14 +383,14 @@
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
   padding: 4px 8px;
 }@media (hover: hover) {
   .memoRemove:hover { color: var(--red-600); }
 }
 .memoMeta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -402,7 +402,7 @@
   margin-top: 2px;
 }
 .memoDateChip {
-  font-size: 11px;
+  font-size: 13px;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -415,12 +415,12 @@
   color: var(--accent);
 }
 .memoRefund {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--emerald-600);
   font-family: var(--font-sans);
 }
 .memoNotes {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -431,7 +431,7 @@
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -444,7 +444,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

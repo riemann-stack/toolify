@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import {
   PRODUCT_ITEMS, LAUNDRY_ITEMS, LAUNDRY_RATES, LAUNDRY_BOUNDS,
@@ -119,14 +120,14 @@ export default function ResidualValueClient() {
             </div>
           </div>
 
-          <div className={s.resultCard} role="status">
+          <div className={`${s.resultCard} ui-receipt`} role="status">
             <p className={s.resultLabel}>
               {item.label} · 내용연수 {item.years}년 · {usedMonths}개월 사용
             </p>
             {productResult ? (
               <>
                 <p className={s.hero}>
-                  {fmtWon(productResult.payout)}<span className={s.heroUnit}>원</span>
+                  <RollingNumber value={fmtWon(productResult.payout)} wrap /><span className={s.heroUnit}>원</span>
                 </p>
                 <p className={s.resultSub}>
                   {caseType === 'inWarranty'
@@ -192,12 +193,12 @@ export default function ResidualValueClient() {
             <p className={s.groupNote}>사용일수는 실제 착용 여부와 상관없이 구입일부터 세탁 의뢰일까지로 계산해요 (고시 원문 기준).</p>
           </div>
 
-          <div className={s.resultCard} role="status">
+          <div className={`${s.resultCard} ui-receipt`} role="status">
             <p className={s.resultLabel}>{lItem.label} · 내용연수 {lItem.years}년{days !== null && days >= 0 && <> · 사용 {fmtWon(days)}일</>}</p>
             {laundryResult ? (
               <>
                 <p className={s.hero}>
-                  {fmtWon(laundryResult.payout)}<span className={s.heroUnit}>원</span>
+                  <RollingNumber value={fmtWon(laundryResult.payout)} wrap /><span className={s.heroUnit}>원</span>
                 </p>
                 <p className={s.resultSub}>
                   배상액 = 구입가 {lPrice}원 × 배상비율 <strong>{laundryResult.rate}%</strong>

@@ -658,7 +658,7 @@ function TeamTab() {
       </div>
 
       {teamWarnings.length > 0 && (
-        <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.6 }}>
+        <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
           {teamWarnings.map((w, i) => <div key={i}>⚠️ {w}</div>)}
         </div>
       )}
@@ -864,7 +864,7 @@ function OrderTab() {
             </div>
           </div>
           {names.length > rows * cols && (
-            <div style={{ marginTop: 10, background: 'rgba(220,38,38,0.10)', border: '1px solid rgba(220,38,38,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.6 }}>
+            <div style={{ marginTop: 10, background: 'rgba(220,38,38,0.10)', border: '1px solid rgba(220,38,38,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
               ⚠️ 참가자 {names.length}명 &gt; 자리 {rows * cols}개 — <strong>{names.length - rows * cols}명이 배치되지 않습니다.</strong> 행·열을 늘리세요.
             </div>
           )}
@@ -1037,7 +1037,7 @@ function FairnessTab() {
               <span className={s.cardLabelHint}>{trials.toLocaleString()}회</span>
             </label>
             <div className={s.fairTable}>
-              <div className={s.fairRow} style={{ background: 'transparent', borderColor: 'transparent', fontWeight: 700, fontSize: 11, color: 'var(--muted)' }}>
+              <div className={s.fairRow} style={{ background: 'transparent', borderColor: 'transparent', fontWeight: 700, fontSize: 13, color: 'var(--muted)' }}>
                 <span>항목 (가중치)</span>
                 <span style={{ textAlign: 'right' }}>기대</span>
                 <span style={{ textAlign: 'right' }}>실제</span>
@@ -1079,7 +1079,7 @@ function FairnessTab() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
               ⓘ 흰색 마커는 <strong style={{ color: 'var(--text)' }}>기대 비율</strong>, 초록 막대는 <strong style={{ color: 'var(--emerald-600)' }}>실제 비율</strong>입니다.
             </p>
           </div>
@@ -1092,7 +1092,7 @@ function FairnessTab() {
               <li><strong>10,000회</strong>: 편차 작음</li>
               <li><strong>100,000회</strong>: 거의 이론값에 수렴</li>
             </ul>
-            <p style={{ fontSize: 11, color: 'var(--muted)', margin: '6px 0 0', lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: '6px 0 0', lineHeight: 1.6 }}>
               ※ 편차 크기는 항목 수·가중치 편차에 따라 달라집니다. 위는 대략적 경향입니다.
             </p>
           </div>

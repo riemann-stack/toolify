@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './inheritance.module.css'
 import {
@@ -274,9 +275,9 @@ function GiftTab(p: GiftTabProps) {
       </div>
 
       {/* 결과 */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>예상 증여세 (신고 세액공제 3% 반영)</div>
-        <div className={s.heroNum}>{formatShortKRW(result.finalTax)}</div>
+        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
         <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
         {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
           <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
@@ -433,13 +434,13 @@ function GiftTab(p: GiftTabProps) {
                   </div>
                   <div className={s.metric}>
                     <div className={s.metricLabel}>양도세 (별도)</div>
-                    <div className={s.metricValue} style={{ color: 'var(--red-600)', fontSize: 14 }}>본 도구 미반영</div>
+                    <div className={s.metricValue} style={{ color: 'var(--red-600)', fontSize: 15 }}>본 도구 미반영</div>
                   </div>
                 </div>
 
                 <div className={s.warnBox} style={{ marginTop: 12 }}>
                   <strong>⚠️ 부담부증여는 가장 복잡한 세무 영역 중 하나입니다:</strong>
-                  <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+                  <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
                     {burdenedEst.warnings.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
                 </div>
@@ -535,14 +536,14 @@ function InheritTab(p: InheritTabProps) {
 
       <div className={s.card}>
         <span className={s.cardLabel}>상속인 구성</span>
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>배우자 여부</div>
+        <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자 여부</div>
         <div className={s.toggleRow} role="group" aria-label="배우자 여부">
           <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>배우자 있음</button>
           <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>배우자 없음</button>
         </div>
 
         <div style={{ marginTop: 12 }}>
-          <label htmlFor="inh-children" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
+          <label htmlFor="inh-children" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
           <select id="inh-children" className={s.selectInput} value={p.childCount}
             onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => <option key={n} value={n}>{n}명</option>)}
@@ -550,7 +551,7 @@ function InheritTab(p: InheritTabProps) {
         </div>
         {p.hasSpouse && p.childCount === 0 && (
           <div style={{ marginTop: 12 }}>
-            <label htmlFor="inh-parents" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>부모(직계존속) 생존 수 — 자녀가 없을 때 공동상속인</label>
+            <label htmlFor="inh-parents" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>부모(직계존속) 생존 수 — 자녀가 없을 때 공동상속인</label>
             <select id="inh-parents" className={s.selectInput} value={p.parentsAlive}
               onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}>
               {[0, 1, 2].map(n => <option key={n} value={n}>{n}명</option>)}
@@ -565,7 +566,7 @@ function InheritTab(p: InheritTabProps) {
         <div className={s.twoCol}>
           {p.hasSpouse && (
             <div>
-              <label htmlFor="inh-spouse-actual" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>배우자 실제 상속분 (선택)</label>
+              <label htmlFor="inh-spouse-actual" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자 실제 상속분 (선택)</label>
               <div className={s.inputRow}>
                 <input id="inh-spouse-actual" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                   value={commaInput(spouseActual)}
@@ -576,7 +577,7 @@ function InheritTab(p: InheritTabProps) {
             </div>
           )}
           <div>
-            <label htmlFor="inh-financial" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>금융재산 (2천만↓ 전액·1억↓ 2천만·초과 20%, 최대 2억)</label>
+            <label htmlFor="inh-financial" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>금융재산 (2천만↓ 전액·1억↓ 2천만·초과 20%, 최대 2억)</label>
             <div className={s.inputRow}>
               <input id="inh-financial" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                 value={commaInput(financialAsset)}
@@ -588,7 +589,7 @@ function InheritTab(p: InheritTabProps) {
         </div>
         <div className={s.twoCol} style={{ marginTop: 12 }}>
           <div>
-            <label htmlFor="inh-cohabit" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>동거주택 가액 (10년 동거 + 1주택 등 조건 충족 시)</label>
+            <label htmlFor="inh-cohabit" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>동거주택 가액 (10년 동거 + 1주택 등 조건 충족 시)</label>
             <div className={s.inputRow}>
               <input id="inh-cohabit" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                 value={commaInput(cohabitHome)}
@@ -619,7 +620,7 @@ function InheritTab(p: InheritTabProps) {
         <span className={s.cardLabel}>채무·공과금 차감</span>
         <div className={s.twoCol}>
           <div>
-            <label htmlFor="inh-funeral" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>장례비용 (증빙 없어도 500만원 공제)</label>
+            <label htmlFor="inh-funeral" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>장례비용 (증빙 없어도 500만원 공제)</label>
             <div className={s.inputRow}>
               <input id="inh-funeral" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                 value={commaInput(funeral)}
@@ -628,7 +629,7 @@ function InheritTab(p: InheritTabProps) {
             </div>
           </div>
           <div>
-            <label htmlFor="inh-debt" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>채무액</label>
+            <label htmlFor="inh-debt" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>채무액</label>
             <div className={s.inputRow}>
               <input id="inh-debt" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                 value={commaInput(debt)}
@@ -639,9 +640,9 @@ function InheritTab(p: InheritTabProps) {
         </div>
       </div>
 
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 3% 반영)</div>
-        <div className={s.heroNum}>{formatShortKRW(result.finalTax)}</div>
+        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
         <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
         {result.finalTax === 0 && (
           <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 상속세 부담 없음</div>
@@ -802,7 +803,7 @@ function HeirsTab(p: HeirsTabProps) {
 
       <div className={s.card}>
         <span className={s.cardLabel}>가족 구성</span>
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>배우자</div>
+        <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자</div>
         <div className={s.toggleRow} role="group" aria-label="배우자 여부">
           <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>있음</button>
           <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>없음</button>
@@ -810,14 +811,14 @@ function HeirsTab(p: HeirsTabProps) {
 
         <div className={s.threeCol} style={{ marginTop: 12 }}>
           <div>
-            <label htmlFor="inh-heirs-children" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
+            <label htmlFor="inh-heirs-children" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
             <select id="inh-heirs-children" className={s.selectInput} value={p.childCount}
               onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
               {[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="inh-heirs-parents" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>부모 생존 (자녀 0일 때)</label>
+            <label htmlFor="inh-heirs-parents" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>부모 생존 (자녀 0일 때)</label>
             <select id="inh-heirs-parents" className={s.selectInput} value={p.parentsAlive}
               onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}
               disabled={p.childCount > 0}>
@@ -825,7 +826,7 @@ function HeirsTab(p: HeirsTabProps) {
             </select>
           </div>
           <div>
-            <label htmlFor="inh-heirs-siblings" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>형제자매 (배·자·부 모두 X)</label>
+            <label htmlFor="inh-heirs-siblings" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>형제자매 (배·자·부 모두 X)</label>
             <select id="inh-heirs-siblings" className={s.selectInput} value={p.siblingsCount}
               onChange={e => p.setSiblingsCount(parseInt(e.target.value, 10))}
               disabled={p.hasSpouse || p.childCount > 0 || p.parentsAlive > 0}>
@@ -856,7 +857,7 @@ function HeirsTab(p: HeirsTabProps) {
         </div>
       ) : distribution.heirs.length > 0 && totalAsset > 0 && (
         <>
-          <div className={`${s.hero} ${s.heroGold}`} role="status">
+          <div className={`${s.hero} ${s.heroGold} ui-receipt`} role="status">
             <div className={s.heroLead}>법정상속분 자동 분배 (협의 분할 가능)</div>
             <div className={`${s.heroNum} ${s.heroNumGold}`} style={{ fontSize: 'clamp(20px, 4vw, 30px)' }}>
               상속인 {distribution.heirs.length}명
@@ -1094,7 +1095,7 @@ function SplitTab(p: SplitTabProps) {
                 const isBest = i === bestIdx
                 return (
                   <tr key={i} className={isBest ? s.totalRow : ''}>
-                    <td>{sc.label}{isBest && ' ★ 최적'}<div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{sc.description}</div></td>
+                    <td>{sc.label}{isBest && ' ★ 최적'}<div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{sc.description}</div></td>
                     <td style={{ color: sc.totalTax === 0 ? 'var(--emerald-600)' : 'var(--text)' }}>{formatShortKRW(sc.totalTax)}</td>
                     <td>{formatShortKRW(sc.perPerson)}</td>
                     <td style={{ color: 'var(--emerald-600)' }}>{formatShortKRW(total - sc.totalTax)}</td>
@@ -1185,17 +1186,17 @@ function CompareTab(p: CompareTabProps) {
         💡 <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
         증여 금액 <strong style={{ color: 'var(--accent)' }}>{formatShortKRW(p.giftAmount)}</strong>를{' '}
         지금 <strong style={{ color: 'var(--cyan-600)' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'var(--orange-600)' }}>상속</strong>할 때.
-        <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
+        <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
           ※ 「증여세 계산」 탭의 금액·관계·기존 증여액, 「상속세 계산」 탭의 배우자·자녀 구성만 반영합니다.
           상속 탭의 채무·장례비·금융재산·동거주택·배우자 실제 상속분 등 세부 공제는 이 비교에 반영되지 않습니다.
         </div>
       </div>
 
-      <div className={`${s.hero} ${s.heroPurple}`} role="status">
+      <div className={`${s.hero} ${s.heroPurple} ui-receipt`} role="status">
         <div className={s.heroLead}>현재 입력값 기준</div>
         <div className={`${s.heroNum} ${s.heroNumPurple}`} style={{ fontSize: 'clamp(22px, 4vw, 38px)' }}>
           {giftBetter ? '증여' : inheritResult.finalTax === giftResult.finalTax ? '동일' : '상속'}
-          {giftResult.finalTax !== inheritResult.finalTax && '이 유리'}
+          {giftResult.finalTax !== inheritResult.finalTax && (giftBetter ? '가 유리' : '이 유리')}
         </div>
         <div className={s.heroSubAccent}>
           {diff === 0 ? '세금 부담이 동일합니다.' : `세금 차이 약 ${formatShortKRW(diff)}`}

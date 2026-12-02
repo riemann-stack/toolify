@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   HOME_TYPES, ENV_FACTORS, PRODUCT_TIERS, KEPCO_RESIDENTIAL_TIER_KRW, MAX_HOURS_PER_DAY, DEFAULT_WON_PER_KWH,
   calcDehumidifier, pyeongToSqm, sqmToPyeong,
@@ -121,10 +122,10 @@ export default function DehumidifierClient() {
 
       {/* 결과 */}
       {result ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <p className={s.resultLabel}>하루 제거 수분량 (실사용 추정)</p>
           <p className={s.hero}>
-            {fmt(result.dailyLiters)}<span className={s.heroUnit}>L / 일</span>
+            <RollingNumber value={fmt(result.dailyLiters)} /><span className={s.heroUnit}>L / 일</span>
           </p>
           <p className={s.resultSub}>
             {homeType.name} · {envFactor.name} 기준 · {fmt(areaSqm)}㎡

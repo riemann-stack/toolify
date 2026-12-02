@@ -13,7 +13,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -21,7 +21,7 @@
   margin-bottom: 12px;
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 700;
   margin-bottom: 8px;
@@ -32,7 +32,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -80,7 +80,7 @@
 }
 .holidayActive .holidayName { color: var(--amber-600); }
 .holidayDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -111,14 +111,14 @@
   border-color: var(--accent);
 }
 .formatName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 2px;
 }
 .formatActive .formatName { color: var(--accent); }
 .formatDesc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -140,7 +140,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -161,7 +161,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -187,14 +187,13 @@
 }
 .heroBigItem { text-align: center; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 11vw, 68px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--amber-600);
   letter-spacing: -2px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 28px rgba(217,119,6,0.20);
 }
 .heroUnit {
   font-size: 16px;
@@ -204,7 +203,7 @@
   margin-top: 2px;
 }
 .heroSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -217,7 +216,7 @@
   flex-wrap: wrap;
 }
 .priceSource {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -226,7 +225,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -248,14 +247,14 @@
   border-bottom: 1px solid var(--border);
 }
 .catName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .catTotal {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--amber-600);
   font-variant-numeric: tabular-nums;
@@ -282,7 +281,7 @@
   gap: 8px;
 }
 .itemName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -291,13 +290,13 @@
   white-space: nowrap;
 }
 .itemNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--orange-600);
   font-weight: 500;
 }
 .itemAmt {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -314,7 +313,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   text-align: right;
@@ -323,12 +322,12 @@
 }
 .itemPriceInput:focus { border-color: var(--accent); }
 .itemPriceUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
 .itemLive {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--emerald-600);
   background: rgba(16,185,129,0.18);
   padding: 2px 6px;
@@ -338,7 +337,7 @@
 }
 .itemTotal {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -355,7 +354,7 @@
   border: 1px solid rgba(217,119,6,0.30);
   border-radius: 10px;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
@@ -376,7 +375,7 @@
   border: none;
   border-radius: 10px;
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -417,7 +416,7 @@
 }
 .layoutRowNum {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--amber-600);
   background: var(--bg2);
@@ -428,25 +427,25 @@
 }
 .layoutRowBody { display: flex; flex-direction: column; gap: 2px; }
 .layoutRowLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .layoutRowItems {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-family: var(--font-sans);
 }
 .layoutRowPrinciple {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .layoutNote {
   background: var(--bg3);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 10px;
   line-height: 1.7;
@@ -469,7 +468,7 @@
   gap: 8px;
 }
 .tipList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding-left: 18px;

@@ -64,7 +64,7 @@ export default function CompoundChart({ years = YEARS }: Props) {
       borderRadius: 'var(--radius-card)',
       padding: '20px',
     }}>
-      <p style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
+      <p style={{ fontSize: '13px', color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
         원금 1,000만 원 투자 시 복리 성장 시뮬레이션 (30년)
       </p>
 
@@ -146,7 +146,7 @@ export default function CompoundChart({ years = YEARS }: Props) {
         {data.map(({ label, color, points }) => (
           <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span style={{ width: '20px', height: '3px', background: color, borderRadius: 'var(--radius-pill)', display: 'inline-block' }} />
-            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
+            <span style={{ fontSize: '14px', color: 'var(--muted)' }}>
               연 {label} → <strong style={{ color }}>{fmtVal(points[years].value)}</strong>
             </span>
           </div>

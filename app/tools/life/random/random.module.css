@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -25,21 +25,26 @@
 }
 @media (max-width: 540px) {
   .tabs { grid-template-columns: repeat(5, 1fr); padding: 4px; gap: 2px; }
-  .tabBtn { padding: 8px 2px; font-size: 11px; }
+  .tabBtn { padding: 8px 2px; font-size: 13px; }
 }
 .tabBtn {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
+  white-space: nowrap;
 }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
+}
+/* 360px: 5칸 탭 글자칸 54px < '순서·자리' 55px → 좌우 여백만 줄여 한 줄 유지(위 540px 규칙은 이 기본 규칙에 덮여 쓰이지 않는다) */
+@media (max-width: 400px) {
+  .tabBtn { padding-left: 2px; padding-right: 2px; }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
 .tabActiveWeight { background: rgba(161,98,7,0.18);   color: var(--yellow-700); font-weight: 700; }
@@ -61,15 +66,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 모드 토글 ── */
 .modeRow {
@@ -82,7 +87,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -98,7 +103,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -118,7 +123,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -160,7 +165,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -175,7 +180,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-top: 10px;
@@ -189,7 +194,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -210,7 +215,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 7px 13px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -239,8 +244,8 @@
   .tplCard:hover { transform: translateY(-2px); border-color: var(--border-hover); }
 }
 .tplEmoji { font-size: 28px; line-height: 1; margin-bottom: 4px; }
-.tplName { font-size: 12px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
-.tplCount { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.tplName { font-size: 14px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
+.tplCount { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* ── CTA 버튼 ── */
 .bigDraw {
@@ -248,7 +253,7 @@
   border: none;
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 14px;
+  font-size: 15px;
   color: #fff;
   font-family: var(--font-sans);
   font-weight: 800;
@@ -266,7 +271,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 11px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -283,7 +288,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -300,7 +305,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -321,7 +326,7 @@
   text-align: center;
 }
 .resultLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -356,7 +361,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 15px;
 }
 .resultName { color: var(--text); font-family: var(--font-sans); font-weight: 700; }
 
@@ -389,7 +394,7 @@
   font-weight: 800;
   color: var(--yellow-700);
   text-align: right;
-  font-size: 13px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .removeBtn {
@@ -397,7 +402,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
 }@media (hover: hover) {
@@ -410,7 +415,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 9px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -431,7 +436,7 @@
   grid-template-columns: 110px 1fr 70px;
   gap: 8px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .probName { color: var(--text); font-weight: 600; }
@@ -501,7 +506,7 @@
   padding: 18px 22px;
   text-align: center;
 }
-.rouletteResultLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+.rouletteResultLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
 .rouletteResultName {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -533,12 +538,12 @@
 }
 .teamName {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .teamCount {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -549,7 +554,7 @@
   gap: 1px;
 }
 .teamMember {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   padding: 1px 0;
@@ -619,20 +624,20 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
 .orderRank {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--purple-600);
-  font-size: 14px;
+  font-size: 15px;
 }
 .orderRowFixed {
   background: rgba(155,89,182,0.06);
   border-color: rgba(155,89,182,0.30);
 }
 .orderName { color: var(--text); font-family: var(--font-sans); font-weight: 600; }
-.orderName small { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 11px; }
+.orderName small { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 13px; }
 
 .orderModeRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
 .orderModeBtn {
@@ -640,7 +645,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -664,11 +669,11 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 @media (max-width: 540px) {
-  .fairRow { grid-template-columns: 1fr 70px 70px 60px; gap: 5px; font-size: 12px; padding: 9px 10px; }
+  .fairRow { grid-template-columns: 1fr 70px 70px 60px; gap: 5px; font-size: 14px; padding: 9px 10px; }
 }
 .fairName { color: var(--text); font-weight: 600; }
 .fairExpected { font-family: var(--font-sans); font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
@@ -693,7 +698,7 @@
   grid-template-columns: 110px 1fr 60px;
   gap: 8px;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
 }
 .fairBarTrack {
   background: var(--bg3);
@@ -718,7 +723,7 @@
   border: 1px solid rgba(16,185,129,0.30);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -735,15 +740,15 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .savedName { color: var(--text); font-weight: 600; }
-.savedName small { color: var(--muted); margin-left: 6px; font-size: 11px; font-weight: 400; }
+.savedName small { color: var(--muted); margin-left: 6px; font-size: 13px; font-weight: 400; }
 
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -765,7 +770,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -798,7 +803,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 4px 4px 4px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   max-width: 100%;
@@ -815,7 +820,7 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 0 4px;
   margin-left: 2px;
@@ -836,17 +841,17 @@
   border: none;
   outline: none;
   padding: 4px 4px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
 }
-.chipInput::placeholder { color: var(--muted); font-size: 13px; }
+.chipInput::placeholder { color: var(--muted); font-size: 15px; }
 
 .chipMeta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-top: 6px;
@@ -859,7 +864,7 @@
   border: none;
   color: var(--accent);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   padding: 2px 8px;
   border-radius: 4px;
@@ -885,7 +890,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
 }
@@ -902,7 +907,7 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   padding: 4px 0;
   text-align: left;
@@ -924,7 +929,7 @@
   .weightRowCompact { grid-template-columns: 1fr 70px 44px; }
 }
 .wrName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;

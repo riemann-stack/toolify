@@ -1,5 +1,6 @@
 'use client'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import styles from './pet.module.css'
 import {
@@ -89,7 +90,7 @@ function BodyConditionCard({ body, weight, species }: { body: BodyEvaluation; we
         </span>
       </div>
       <div className={styles.bcsWeight} style={{ color: body.color }}>
-        {weight}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>kg</span>
+        {weight}<span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>kg</span>
       </div>
       {body.range && (
         <div className={styles.bcsRange}>
@@ -284,10 +285,10 @@ function DogTab() {
       </div>
 
       {/* 결과 */}
-      <div className={styles.heroCard} role="status">
+      <div className={`${styles.heroCard} ui-receipt`} role="status">
         <div className={styles.heroLeft}>
           <div className={styles.heroTop}>
-            <span className={styles.heroNum}>{result.humanAge}</span>
+            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
             <span className={styles.heroUnit}>세</span>
           </div>
           <div className={styles.heroSub}>사람 나이 환산</div>
@@ -312,7 +313,7 @@ function DogTab() {
               className={`${styles.presetBtn}${calDen === p.v ? ' ' + styles.presetDogActive : ''}`}
               onClick={() => setCalDenStr(String(p.v))}>{p.n} {p.v}</button>
           ))}
-          <span style={{ fontSize: '11px', color: 'var(--muted)', alignSelf: 'center' }}>참고용 근사값</span>
+          <span style={{ fontSize: '13px', color: 'var(--muted)', alignSelf: 'center' }}>참고용 근사값</span>
         </div>
         <div className={styles.calDenRow}>
           <input type="number" inputMode="decimal" aria-label="사료 칼로리 밀도 (kcal/100g)" min={100} max={600} className={styles.calDenInput}
@@ -333,7 +334,7 @@ function DogTab() {
             <CalCard title="간식 허용 칼로리" num={result.treatKcal} unit="kcal / 일" sub="일일 칼로리의 10% · 사료에서 차감" treat />
           </div>
 
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
+          <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
 
           <div className={styles.waterCard}>
             <span className={styles.waterIcon}>💧</span>
@@ -480,10 +481,10 @@ function CatTab() {
       </div>
 
       {/* 결과 */}
-      <div className={styles.heroCard} role="status">
+      <div className={`${styles.heroCard} ui-receipt`} role="status">
         <div className={styles.heroLeft}>
           <div className={styles.heroTop}>
-            <span className={styles.heroNum}>{result.humanAge}</span>
+            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
             <span className={styles.heroUnit}>세</span>
           </div>
           <div className={styles.heroSub}>사람 나이 환산</div>
@@ -578,7 +579,7 @@ function CatTab() {
       )}
 
       {hasWeight && (
-        <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
+        <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
       )}
 
       <div className={styles.waterTip}>

@@ -21,7 +21,7 @@
   border: none;
   border-radius: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -48,7 +48,7 @@
 /* ── 라벨 ─────────────────────────── */
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 12px;
@@ -57,7 +57,8 @@
 .labelSub {
   color: var(--muted);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 /* ── 거리 그리드 ─────────────────── */
@@ -72,7 +73,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -99,13 +100,13 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 700;
 }
 .customInput:focus { outline: none; border-color: var(--accent); }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding-right: 4px;
 }
@@ -150,7 +151,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -174,7 +175,7 @@
   flex-wrap: wrap;
 }
 .predHeadLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   letter-spacing: -0.01em;
@@ -188,7 +189,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -198,7 +199,7 @@
   font-weight: 800;
 }
 .vdotStripTag {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
@@ -231,7 +232,7 @@
   .predCard { padding: 14px 10px 12px; }
 }
 .predCardLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -249,9 +250,11 @@
 }
 .predCardPrimary .predCardTime {
   font-size: clamp(40px, 8vw, 56px);
+  font-family: var(--font-num);
+  font-weight: 500;
 }
 .predCardPace {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -259,7 +262,7 @@
   color: var(--cyan-600);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
 }
 .predCardFormulas {
   display: flex;
@@ -268,7 +271,7 @@
   margin-top: 4px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   flex-wrap: wrap;
@@ -285,23 +288,23 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0 0 10px;
 }
 .heroTime {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 64px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -0.02em;
   margin: 0 0 10px;
   line-height: 1;
 }
 .heroPace {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
 }
@@ -312,7 +315,7 @@
 .predTable, .splitsTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   min-width: 500px;
 }
 .predTable thead th,
@@ -322,7 +325,7 @@
   color: var(--muted);
   font-weight: 500;
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 14px;
 }
 .predTable thead th:first-child,
 .splitsTable thead th:first-child { text-align: left; }
@@ -378,12 +381,12 @@
 }
 .subLabel {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .subStatus {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 .subCardYes .subStatus { color: var(--emerald-600); }
@@ -411,7 +414,7 @@
 .vdotTag {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -465,7 +468,7 @@
   border-radius: var(--radius-s);
 }
 .zonePaceLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -476,7 +479,7 @@
   letter-spacing: -0.01em;
 }
 .zoneDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
@@ -511,13 +514,13 @@
   border-color: var(--accent);
 }
 .stratLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .stratBtnActive .stratLabel { color: var(--accent); }
 .stratDesc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -525,7 +528,7 @@
 .wGroup { margin-bottom: 14px; }
 .wGroup:last-child { margin-bottom: 0; }
 .wTitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 8px;
   letter-spacing: 0.04em;
@@ -544,7 +547,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -557,7 +560,7 @@
   color: var(--accent);
 }
 .wPct {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -573,7 +576,7 @@
   text-align: center;
 }
 .adjLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 8px;
   letter-spacing: 0.04em;
@@ -589,7 +592,7 @@
   line-height: 1;
 }
 .adjPace {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -638,7 +641,7 @@
   flex-wrap: wrap;
 }
 .quickLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -658,7 +661,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--muted);
@@ -673,7 +676,7 @@
 /* hero에 VDOT 추가 */
 .heroVdot {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -683,7 +686,7 @@
 }
 .heroVdot strong { font-family: var(--font-sans); font-size: 16px; }
 .heroVdotTag {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
@@ -701,7 +704,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
@@ -717,7 +720,7 @@
   gap: 6px;
 }
 .sliderRow label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -725,7 +728,7 @@
 .sliderRow label strong {
   color: var(--accent);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
 }
 .slider {
   width: 100%;
@@ -757,10 +760,10 @@
 .envTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .envTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   text-align: left;
@@ -794,7 +797,7 @@
   padding: 14px;
 }
 .envResult > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.envResultLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.envResultLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 .envResultVal { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--text); }
 .envResultValAccent { color: var(--accent); font-size: 22px; }
 .envResultArrow { color: var(--muted); font-size: 20px; }
@@ -805,22 +808,22 @@
   background: rgba(220, 38, 38, 0.08);
   border: 1px solid rgba(220, 38, 38, 0.4);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.6;
 }
-.dangerCard strong { color: var(--red-600); display: block; margin-bottom: 4px; font-size: 13px; }
+.dangerCard strong { color: var(--red-600); display: block; margin-bottom: 4px; font-size: 15px; }
 .dangerCard p { margin: 0; color: var(--muted); }
 .cautionCard {
   padding: 12px 14px;
   background: rgba(217, 119, 6, 0.08);
   border: 1px solid rgba(217, 119, 6, 0.4);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.6;
 }
-.cautionCard strong { color: var(--amber-600); display: block; margin-bottom: 4px; font-size: 13px; }
+.cautionCard strong { color: var(--amber-600); display: block; margin-bottom: 4px; font-size: 15px; }
 .cautionCard p { margin: 0; color: var(--muted); }
 
 /* 연령·성별 */
@@ -831,7 +834,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -846,7 +849,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 14px;
-  font-size: 14px;
+  font-size: 15px;
   min-height: 38px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -859,20 +862,20 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
 .demoResult p { margin: 0 0 4px; }
 .demoResult strong { color: var(--accent); font-family: var(--font-sans); }
 .demoSub { color: var(--muted); }
-.demoFactor { color: var(--muted); font-size: 11px; margin-left: 6px; font-family: var(--font-sans); }
-.demoNote { font-size: 11px; color: var(--muted); margin-top: 6px !important; line-height: 1.6; }
+.demoFactor { color: var(--muted); font-size: 13px; margin-left: 6px; font-family: var(--font-sans); }
+.demoNote { font-size: 13px; color: var(--muted); margin-top: 6px !important; line-height: 1.6; }
 
 /* 목표 역산 */
 .targetRow td { background: color-mix(in srgb, var(--accent) 6%, transparent) !important; }
 .gapTitle {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   margin: 0 0 10px;
@@ -884,7 +887,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -900,7 +903,7 @@
 }
 .gapHint {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -914,7 +917,7 @@
 
 /* 훈련 페이스 (전략 탭 안에서) */
 .zoneIntro {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 10px;
   line-height: 1.6;
@@ -930,7 +933,7 @@
   border: 1px solid;
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 @media (max-width: 600px) {
   .zoneSimpleItem {
@@ -948,11 +951,11 @@
   justify-content: center;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
 }
-.zoneName { font-size: 13px; font-weight: 600; color: var(--text); }
-.zoneSimplePace { font-family: var(--font-sans); font-weight: 700; font-size: 13px; }
-.zoneSimpleDesc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.zoneName { font-size: 15px; font-weight: 600; color: var(--text); }
+.zoneSimplePace { font-family: var(--font-sans); font-weight: 700; font-size: 15px; }
+.zoneSimpleDesc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 .zoneXLink {
   margin-top: 10px;
@@ -960,7 +963,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -974,7 +977,7 @@
 }
 
 /* 스플릿 marker */
-.segMark { font-size: 11px; color: var(--accent); margin-left: 4px; }
+.segMark { font-size: 13px; color: var(--accent); margin-left: 4px; }
 
 /* 저장 버튼·기록 */
 .saveBtn {
@@ -983,7 +986,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
@@ -999,7 +1002,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -1022,15 +1025,15 @@
   .recordItem { grid-template-columns: 1fr 1fr 30px; grid-template-rows: auto auto; }
   .recordVdot { grid-column: 1 / 3; }
 }
-.recordDate { font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
-.recordDist { font-size: 12px; color: var(--text); font-weight: 600; }
-.recordTime { font-family: var(--font-sans); font-weight: 700; color: var(--text); font-size: 14px; }
-.recordVdot { font-size: 11px; color: var(--accent); font-family: var(--font-sans); }
+.recordDate { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
+.recordDist { font-size: 14px; color: var(--text); font-weight: 600; }
+.recordTime { font-family: var(--font-sans); font-weight: 700; color: var(--text); font-size: 15px; }
+.recordVdot { font-size: 13px; color: var(--accent); font-family: var(--font-sans); }
 .recordRemove {
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
   padding: 4px;
 }@media (hover: hover) {
@@ -1039,7 +1042,7 @@
 
 .emptyMsg {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.8;
   padding: 24px 8px;
@@ -1047,7 +1050,7 @@
 }
 .disclaimerTone {
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin-top: 8px;
@@ -1061,7 +1064,7 @@
   padding: 16px 18px;
 }
 .chartTitle {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   margin: 0 0 12px;
@@ -1074,14 +1077,14 @@
 }
 .chartCaption {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   line-height: 1.6;
 }
 .chartCaption strong { font-family: var(--font-sans); }
 .chartEmpty {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   padding: 24px 8px;
@@ -1094,7 +1097,7 @@
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 16px;
 }
@@ -1107,7 +1110,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useCallback } from 'react'
 import styles from './dividend.module.css'
 import {
@@ -370,11 +371,11 @@ export default function DividendClient() {
 
           {valid && isFinite(required) && (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>{formatKRW(required)}원</div>
+                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
                 <div className={styles.heroSub}>{formatEok(required)} 필요</div>
               </div>
 
@@ -405,7 +406,7 @@ export default function DividendClient() {
                       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>
                         추가 필요 {formatKRW(additionalNeeded)}원
                       </div>
-                      <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
+                      <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: 4 }}>
                         {formatEok(additionalNeeded)} 더 모아야 합니다
                       </div>
                     </>
@@ -511,12 +512,12 @@ export default function DividendClient() {
 
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroGold}`} role="status">
+              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
                 </div>
                 <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                  월 {formatEok(reverseResult.requiredMonthly)} 적립
+                  월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
                 </div>
                 <div className={styles.heroSub}>
                   필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
@@ -625,7 +626,7 @@ export default function DividendClient() {
             compTaxResult.level === 'over' ? styles.heroRed :
             compTaxResult.level === 'near' ? styles.heroOrange :
             compTaxResult.level === 'caution' ? styles.heroGold : styles.heroAccent
-          }`}>
+          } ui-receipt`}>
             <div className={styles.heroLabel}>
               {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
                compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
@@ -636,9 +637,8 @@ export default function DividendClient() {
               compTaxResult.level === 'near' ? styles.heroNumOrange :
               compTaxResult.level === 'caution' ? styles.heroNumGold : styles.heroNumAccent
             }`}>
-              {compTaxResult.level === 'over'
-                ? `초과 ${formatEok(-compTaxResult.remainder)}`
-                : `여유 ${formatEok(compTaxResult.remainder)}`}
+              {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
+              <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
             </div>
             <div className={styles.heroSub}>
               금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
@@ -757,7 +757,7 @@ export default function DividendClient() {
             {assets.some(a => a.yieldPct >= 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12 }}>
                 <strong>⚠️ 배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12 }}>
+                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14 }}>
                   <li>주가 하락에 따른 분모 효과 (분자가 아님)</li>
                   <li>배당성향 100% 이상 — 지속 불가</li>
                   <li>커버드콜 ETF — 변동성 ↓ 시 분배금 ↓</li>
@@ -773,12 +773,12 @@ export default function DividendClient() {
           </div>
 
           {/* 종합 결과 */}
-          <div className={`${styles.hero} ${styles.heroCyan}`} role="status">
+          <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
             <div className={styles.heroLead}>
               총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
             </div>
             <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-              월 평균 {formatEok(portfolioResult.monthlyAvg)}
+              월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
             </div>
             <div className={styles.heroSub}>
               세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
@@ -918,7 +918,7 @@ export default function DividendClient() {
 
           {savingsCompare && bestSavings && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple}`} role="status">
+              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
                 </div>
@@ -975,13 +975,13 @@ export default function DividendClient() {
                   return (
                     <div key={acc.id} className={`${styles.savingsCard} ${isBest ? styles.savingsCardWinner : ''}`}>
                       {isBest && <div className={styles.winnerBadge}>★ 최적</div>}
-                      <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
-                      <p style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
+                      <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
+                      <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
                       <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? '#059669' : 'var(--muted)' }}>
                         {row.netBenefit > 0 ? `+${formatEok(row.netBenefit)}` : '기준'}
                       </div>
-                      <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
-                      <div style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+                      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
+                      <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
                         ✅ {acc.pros}<br />
                         ⚠️ {acc.cons}
                       </div>

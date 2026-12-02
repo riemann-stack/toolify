@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './sourdough.module.css'
 
 // ── 타입 ──────────────────────────────────
@@ -327,7 +328,7 @@ export default function SourdoughClient() {
 
             <div className={styles.field}>
               <span className={styles.label} id="sourdough-grp-1">밀가루 종류</span>
-              <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-1">
+              <div className={`${styles.segRow} ${styles.segRowFit}`} role="group" aria-labelledby="sourdough-grp-1">
                 {([
                   { k: 'bread',        l: '강력분(백밀)' },
                   { k: 'mixed-whole',  l: '통밀 혼합' },
@@ -405,14 +406,14 @@ export default function SourdoughClient() {
             <h3 className={styles.secTitle}>3. 진단 결과</h3>
 
             {/* 상태 카드 */}
-            <div className={`${styles.statusCard} ${styles[STAGE_META[diag.stage].className]}`} role="status">
+            <div className={`${styles.statusCard} ${styles[STAGE_META[diag.stage].className]} ui-receipt`} role="status">
               <div className={styles.statusHead}>
                 <span className={styles.statusEmoji}>{STAGE_META[diag.stage].emoji}</span>
                 <div>
                   <p className={styles.statusLabel}>{STAGE_META[diag.stage].label}</p>
                   <p className={styles.statusDesc}>{STAGE_META[diag.stage].desc}</p>
                 </div>
-                <span className={styles.statusScore}>{diag.score}점</span>
+                <span className={styles.statusScore}><RollingNumber value={String(diag.score)} />점</span>
               </div>
               <div className={styles.statusBar}>
                 <div className={styles.statusBarFill} style={{ width: `${Math.min(100, Math.max(0, diag.score))}%` }} />
@@ -578,9 +579,9 @@ export default function SourdoughClient() {
             <h3 className={styles.secTitle}>3. 예측 결과</h3>
 
             {/* 히어로 */}
-            <div className={styles.peakHero} role="status">
+            <div className={`${styles.peakHero} ui-receipt`} role="status">
               <p className={styles.peakLabel}>예상 피크 도달 시간</p>
-              <p className={styles.peakTime}>급이 후 약 <span>{predict.min}~{predict.max}</span>시간</p>
+              <p className={styles.peakTime}>급이 후 약 <span><RollingNumber value={`${predict.min}~${predict.max}`} /></span>시간</p>
               <p className={styles.peakSub}>기준 피크: {predict.base.toFixed(1)}시간</p>
             </div>
 

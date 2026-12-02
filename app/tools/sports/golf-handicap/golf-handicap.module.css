@@ -7,11 +7,11 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-m); padding: 4px;
 }
-.tabs4 .tab { padding: 10px 4px; font-size: 12px; }
+.tabs4 .tab { padding: 10px 4px; font-size: 14px; }
 .tabs4 .tabActive { background: var(--bg3) !important; color: var(--accent) !important; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 700 !important; }
 @media (max-width: 480px) {
   .tabs4 { grid-template-columns: repeat(2, 1fr); }
-  .tabs4 .tab { font-size: 11px; }
+  .tabs4 .tab { font-size: 13px; }
 }
 
 /* ── 발전 추이 차트 ── */
@@ -28,15 +28,15 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
 }
-.statLabel { font-size: 11px; color: var(--muted); }
+.statLabel { font-size: 13px; color: var(--muted); }
 .statValue { font-family: var(--font-sans); font-size: 16px; font-weight: 800; color: var(--text); }
 .bestRound {
-  font-size: 12px; color: var(--muted); margin: 12px 0 0;
+  font-size: 14px; color: var(--muted); margin: 12px 0 0;
   padding: 8px 10px; background: rgba(161,98,7,0.14); border-radius: var(--radius-s);
   border-left: 3px solid var(--yellow-700);
 }
 .encourageHint {
-  font-size: 12px; color: var(--muted); line-height: 1.7; margin: 10px 0 0;
+  font-size: 14px; color: var(--muted); line-height: 1.7; margin: 10px 0 0;
 }
 @media (max-width: 480px) {
   .chartStats { grid-template-columns: repeat(2, 1fr); }
@@ -47,7 +47,7 @@
   width: 100%; margin-top: 14px;
   background: var(--accent-strong); color: #ffffff; border: none;
   padding: 14px; border-radius: 10px;
-  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 700; font-family: var(--font-sans);
   cursor: pointer; transition: opacity 0.15s; min-height: 48px;
 }@media (hover: hover) {
   .bigSaveBtn:hover { opacity: 0.88; }
@@ -55,13 +55,13 @@
 .smallSaveBtn {
   background: var(--accent-strong); color: #ffffff; border: none;
   padding: 10px 14px; border-radius: 10px;
-  font-size: 13px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 15px; font-weight: 700; font-family: var(--font-sans);
   cursor: pointer; min-height: 44px; white-space: nowrap;
 }
 .smallSaveBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 .smallActionBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   font-family: var(--font-sans); cursor: pointer;
   transition: all 0.15s; white-space: nowrap;
 }@media (hover: hover) {
@@ -75,33 +75,33 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: 10px 12px;
 }
-.savedCourseName { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.savedCourseMeta { font-size: 11px; color: var(--muted); }
+.savedCourseName { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.savedCourseMeta { font-size: 13px; color: var(--muted); }
 .smallDelBtn {
   background: transparent; border: 1px solid var(--border); border-radius: 6px;
-  width: 28px; height: 28px; font-size: 14px; color: var(--muted);
+  width: 28px; height: 28px; font-size: 15px; color: var(--muted);
   cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }@media (hover: hover) {
   .smallDelBtn:hover { color: var(--red-600); border-color: var(--red-600); }
 }
 
 /* ── 라운드 목록 표 ── */
-.recordsTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.recordsTable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .recordsTable th {
   padding: 8px 8px; text-align: left; color: var(--muted);
-  font-weight: 500; font-size: 11px; border-bottom: 1px solid var(--border);
+  font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--border);
 }
 .recordsTable td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
 
 /* ── 빈 상태 ── */
 .empty {
-  padding: 20px; text-align: center; font-size: 13px; color: var(--muted);
+  padding: 20px; text-align: center; font-size: 15px; color: var(--muted);
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-m);
   line-height: 1.7;
 }
-.empty strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 14px; }
+.empty strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 15px; }
 
-.helperText { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.helperText { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 
 
@@ -113,7 +113,7 @@
 }
 .tab {
   padding: 12px 6px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -123,8 +123,8 @@
 /* ── 공통 카드 ── */
 .section { display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
-.cardTitle { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 12px; font-family: var(--font-sans); }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; font-family: var(--font-sans); }
 
 /* ── 라운드 목록 ── */
 .roundList { display: flex; flex-direction: column; gap: 8px; }
@@ -138,7 +138,7 @@
   opacity: 1;
   border-left: 4px solid var(--accent);
 }
-.roundNum { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+.roundNum { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--muted); text-align: center; }
 .roundInput {
   width: 100%; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-s); padding: 8px 10px; font-size: 16px;
@@ -148,7 +148,7 @@
 }
 .roundInput::-webkit-inner-spin-button, .roundInput::-webkit-outer-spin-button { -webkit-appearance: none; }
 .roundInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.roundInputLabel { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; letter-spacing: 0.04em; }
+.roundInputLabel { font-size: 13px; color: var(--muted); display: block; margin-bottom: 3px; letter-spacing: 0.04em; }
 .roundDelete {
   background: transparent; border: none; color: var(--muted); cursor: pointer;
   font-size: 20px; line-height: 1; padding: 6px 8px; border-radius: 6px;
@@ -163,7 +163,7 @@
   align-items: center;
 }
 .roundDiff {
-  font-family: var(--font-sans); font-size: 14px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 800;
   text-align: right; padding: 4px 10px; border-radius: 6px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
@@ -178,7 +178,7 @@
 .holeBtn {
   background: transparent; border: none; color: var(--muted);
   padding: 4px 10px; border-radius: 4px; cursor: pointer;
-  font-size: 11px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 13px; font-family: var(--font-sans); font-weight: 700;
   transition: all 0.15s;
 }
 .holeBtnActive { background: var(--accent) !important; color: #fff !important; }
@@ -188,14 +188,14 @@
 .addBtn {
   flex: 1; background: var(--bg3); border: 1px dashed var(--border); border-radius: 10px;
   padding: 12px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .addBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .sampleBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 12px 16px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .sampleBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
@@ -208,15 +208,15 @@
   animation: golfFadeUp 0.25s ease;
 }
 .heroLeft {}
-.heroLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(48px, 12vw, 72px); font-weight: 800; line-height: 1; color: var(--accent); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.heroNum { font-family: var(--font-num); font-size: clamp(48px, 12vw, 72px); font-weight: 500; line-height: 1; color: var(--accent); }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; }
 .heroRight { text-align: right; flex-shrink: 0; }
 
 /* ── 등급 배지 ── */
 .gradeBadge {
   display: inline-block; padding: 6px 14px; border-radius: var(--radius-lg);
-  font-size: 12px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
 .gradeScratch { background: rgba(161,98,7,0.15); color: var(--yellow-700); border: 1px solid rgba(161,98,7,0.4); }
@@ -235,16 +235,16 @@
 }
 .bigInput::-webkit-inner-spin-button, .bigInput::-webkit-outer-spin-button { -webkit-appearance: none; }
 .bigInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.inputUnit { font-size: 14px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); font-weight: 700; }
+.inputUnit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); font-weight: 700; }
 
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fieldLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+.fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 
 /* ── 프리셋 ── */
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .presetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -256,7 +256,7 @@
 .modeBtn {
   flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 10px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
   text-align: center;
 }@media (hover: hover) {
   .modeBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -270,10 +270,10 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m);
   padding: 16px 12px; text-align: center;
 }
-.resultTitle { font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
+.resultTitle { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
 .resultNum { font-family: var(--font-sans); font-size: clamp(22px, 4.5vw, 30px); font-weight: 800; line-height: 1; color: var(--accent); }
-.resultUnit { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
-.resultSub { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+.resultUnit { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
+.resultSub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
 /* ── 스태블포드 홀 ── */
 .holeGrid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
@@ -281,7 +281,7 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: 6px;
   padding: 8px 2px; display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-.holeLabel { font-size: 11px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; }
+.holeLabel { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; }
 .holeScore {
   width: 100%; background: transparent; border: none; text-align: center;
   font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--text);
@@ -289,7 +289,7 @@
 }
 .holeScore::-webkit-inner-spin-button, .holeScore::-webkit-outer-spin-button { -webkit-appearance: none; }
 .holePoint {
-  font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
   padding: 1px 6px; border-radius: 4px; min-width: 20px;
 }
 .pointEagle  { background: rgba(161,98,7,0.15); color: var(--yellow-700); }
@@ -305,13 +305,13 @@
   display: flex; justify-content: space-between; align-items: center;
   animation: golfFadeUp 0.25s ease;
 }
-.stableTotalLabel { font-size: 13px; color: var(--muted); }
-.stableTotalNum { font-family: var(--font-sans); font-size: 32px; font-weight: 800; color: var(--accent); }
+.stableTotalLabel { font-size: 15px; color: var(--muted); }
+.stableTotalNum { font-family: var(--font-num); font-size: 32px; font-weight: 500; color: var(--accent); }
 
 /* ── 안내 박스 ── */
 .infoBox {
   background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  border-radius: var(--radius-m); padding: 14px 18px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  border-radius: var(--radius-m); padding: 14px 18px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 
 @keyframes golfFadeUp {
@@ -324,7 +324,7 @@
   .card { padding: 16px 12px; }
   .roundRow { grid-template-columns: 22px 1fr 1fr 1fr auto; gap: 6px; padding: 10px 8px; grid-auto-rows: auto; }
   .roundInput { padding: 8px 6px; }
-  .roundInputLabel { font-size: 11px; }
+  .roundInputLabel { font-size: 13px; }
   .roundMeta { grid-template-columns: 1fr auto; }
   .grid2 { grid-template-columns: 1fr; }
   .resultGrid { grid-template-columns: 1fr 1fr; }

@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './rebar.module.css'
 import {
   REBAR_SIZES, REBAR_DATA, STANDARD_LENGTHS, STRENGTH_META,
@@ -246,7 +247,7 @@ export default function RebarClient() {
               </div>
             </div>
 
-            <label htmlFor="rebar-tying" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text)', cursor: 'pointer', marginTop: 6 }}>
+            <label htmlFor="rebar-tying" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text)', cursor: 'pointer', marginTop: 6 }}>
               <input
                 id="rebar-tying"
                 type="checkbox"
@@ -300,10 +301,10 @@ export default function RebarClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{size} · {length}m × {countN}본</p>
             <p className={s.heroValue}>
-              총 중량 <strong>{fmtKg(finalKg)}</strong>
+              총 중량 <strong><RollingNumber value={fmtKg(finalKg)} /></strong>
             </p>
             <p className={s.heroSub}>
               철근 예상 가격{' '}
@@ -437,13 +438,13 @@ export default function RebarClient() {
             </div>
           </div>
 
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>
               {revMode === 'weight' ? `${revTons}톤` : `${revBudget}만원`} ·{' '}
               {revLength}m 길이 기준
             </p>
             <p className={s.heroValue}>
-              ≈ <strong>{fmtKg(targetKg)}</strong>
+              ≈ <strong><RollingNumber value={fmtKg(targetKg)} /></strong>
             </p>
             <p className={s.heroSub}>
               {revMode === 'budget' && (priceTon > 0

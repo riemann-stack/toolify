@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -28,7 +28,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +56,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -65,7 +65,7 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
@@ -73,7 +73,7 @@
 
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -100,7 +100,7 @@
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 13px; }
+.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
 .numInput:focus {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
@@ -130,14 +130,14 @@
 .smallInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
 .unit {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   flex-shrink: 0;
   font-family: var(--font-sans);
 }
 
 .koreanLabel {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -145,7 +145,7 @@
   letter-spacing: -0.2px;
 }
 .koreanLabelMuted {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -194,7 +194,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -224,7 +224,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -255,7 +255,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -287,7 +287,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 5px 14px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -310,7 +310,7 @@
   border: 1px dashed color-mix(in srgb, var(--accent) 25%, transparent);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .autoResult strong {
@@ -330,14 +330,14 @@
   animation: fadeUp 0.3s ease;
 }
 .heroLead {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 10px;
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 7vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1.5px;
   line-height: 1.05;
@@ -347,7 +347,7 @@
   color: #FF4646;
 }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 10px;
   font-family: var(--font-sans);
@@ -375,7 +375,7 @@
   padding: 16px 18px;
 }
 .kpiLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -396,7 +396,7 @@
 .breakdownTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .breakdownTable td {
   padding: 9px 4px;
@@ -454,7 +454,7 @@
   position: absolute;
   top: 12px;
   left: 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 700;
 }
@@ -463,7 +463,7 @@
 .arrowUp   { color: var(--emerald-600); }
 
 .scenarioLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -471,7 +471,7 @@
   margin-top: 8px;
 }
 .scenarioPrice {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 10px;
   font-family: var(--font-sans);
@@ -487,7 +487,7 @@
 .scenarioProfit.posValue { color: var(--emerald-600); }
 .scenarioProfit.negValue { color: #FF4646; }
 .scenarioROE {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .scenarioROE strong {
@@ -504,7 +504,7 @@
   padding: 18px 22px;
 }
 .breakEvenLead {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--orange-600);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -519,7 +519,7 @@
   line-height: 1.1;
 }
 .breakEvenSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   line-height: 1.7;
@@ -529,7 +529,7 @@
 .leverageTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .leverageTable th,
 .leverageTable td {
@@ -538,7 +538,7 @@
   border-bottom: 1px solid var(--border);
 }
 .leverageTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -565,7 +565,7 @@
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   margin-left: 8px;
@@ -576,7 +576,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 20%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
   margin-top: 12px;
@@ -589,7 +589,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -611,7 +611,7 @@
   border: 2px solid rgba(255,70,70,0.4);
   border-radius: var(--radius-card);
   padding: 16px 20px;
-  font-size: 14px;
+  font-size: 15px;
   color: #FFD0D0;
   line-height: 1.7;
   display: flex;
@@ -634,7 +634,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   color: var(--text);
   outline: none;
@@ -649,7 +649,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -680,7 +680,7 @@
   align-items: flex-start;
   gap: 8px;
   margin: 2px 0 4px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--text);
 }
@@ -690,7 +690,7 @@
 }
 .acqDetail {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
 }

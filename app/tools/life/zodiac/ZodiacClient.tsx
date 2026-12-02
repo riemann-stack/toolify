@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './zodiac.module.css'
 import {
   getZodiacByYear,
@@ -199,7 +200,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <span className={styles.selectArrow} aria-hidden="true">▾</span>
               </div>
             </div>
-            <div style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+            <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
               💡 <strong style={{ color: 'var(--text)' }}>음력 생년월일</strong>이라면{' '}
               <Link href="/tools/date/lunar" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>양력 음력 변환기</Link>로
               먼저 양력 변환 후 입력하세요. 음력 설날 전후 출생자는 띠가 1년 차이날 수 있습니다.
@@ -209,7 +210,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
           {profile ? (
             <>
               {/* ★ 통합 프로필 카드 (NEW) */}
-              <div className={styles.profileCard} role="status" aria-live="polite">
+              <div className={`${styles.profileCard} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.profileTitle}>
                   {profile.year}년 {profile.month}월 {profile.day}일 (양력)
                 </div>
@@ -267,7 +268,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
               {/* 띠 성격 */}
               <div className={styles.card}>
                 <label className={styles.cardLabel}>{profile.chinese.name}띠 성격 — 일반적 해석</label>
-                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
+                <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
                   {profile.chinese.personality}
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
@@ -282,19 +283,19 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <label className={styles.cardLabel}>{profile.star.emoji} {profile.star.name} — 강점·주의점</label>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 6 }}>
                   <div style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 10, padding: '10px 12px' }}>
-                    <p style={{ fontSize: 12, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 4 }}>💪 강점</p>
-                    <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.strengths.join(' · ')}</p>
+                    <p style={{ fontSize: 14, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 4 }}>💪 강점</p>
+                    <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.strengths.join(' · ')}</p>
                   </div>
                   <div style={{ background: 'rgba(234,88,12,0.04)', border: '1px solid rgba(234,88,12,0.30)', borderRadius: 10, padding: '10px 12px' }}>
-                    <p style={{ fontSize: 12, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 4 }}>⚠️ 주의점</p>
-                    <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.cautions.join(' · ')}</p>
+                    <p style={{ fontSize: 14, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 4 }}>⚠️ 주의점</p>
+                    <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.cautions.join(' · ')}</p>
                   </div>
                 </div>
               </div>
 
               {/* 60갑자 해석 */}
               <div className={styles.ganjiCard}>
-                <div style={{ fontSize: 11, color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 8 }}>
+                <div style={{ fontSize: 13, color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 8 }}>
                   나의 60갑자 (干支)
                 </div>
                 <div className={styles.ganjiHanja}>{profile.ganji.hanja}</div>
@@ -302,7 +303,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <div className={styles.ganjiSub}>
                   60갑자 중 <strong>{profile.ganji.order}번째</strong> · 천간 {profile.ganji.stem.k}({profile.ganji.stem.element}) · 지지 {profile.ganji.branch.k}({profile.ganji.branch.element})
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 10 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 10 }}>
                   ⚠️ 60갑자 해석은 사주명리학의 일부분이며, 정확한 분석은 출생 시간·월·일까지 모두 고려해야 합니다.
                   본 해석은 일반적·재미용 가이드입니다.
                 </p>
@@ -422,11 +423,11 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 compatResult.overall >= 4 ? styles.compatScoreCardSamhap :
                 compatResult.overall >= 3 ? styles.compatScoreCardOk :
                 styles.compatScoreCardChung
-              }`} role="status" aria-live="polite">
+              } ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.compatScoreLabel}>종합 궁합 (재미용)</div>
                 <div className={styles.compatScoreNum}
                   style={{ color: compatResult.overall >= 4 ? 'var(--emerald-600)' : compatResult.overall >= 3 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
-                  {compatResult.overall.toFixed(1)} / 5.0
+                  <RollingNumber value={compatResult.overall.toFixed(1)} /> / 5.0
                 </div>
                 <div className={styles.starRow} role="img" aria-label={`5점 만점에 ${compatResult.overall.toFixed(1)}점`}>
                   {[1, 2, 3, 4, 5].map(n => (
@@ -451,7 +452,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
               {/* 띠 궁합 */}
               <div className={styles.card}>
                 <label className={styles.cardLabel}>띠 궁합 ({compatResult.a.chinese.name} × {compatResult.b.chinese.name})</label>
-                <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.85, margin: 0 }}>
+                <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, margin: 0 }}>
                   <strong style={{ color: 'var(--accent)' }}>{compatResult.zodiacEval.type}</strong> 조합 — {compatResult.zodiacEval.desc}
                 </p>
               </div>
@@ -459,7 +460,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
               {/* 별자리 원소 궁합 */}
               <div className={styles.card}>
                 <label className={styles.cardLabel}>별자리 원소 궁합 ({compatResult.a.star.element} × {compatResult.b.star.element})</label>
-                <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.85, margin: 0 }}>
+                <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, margin: 0 }}>
                   {elementSynergyText(compatResult.a.star.element, compatResult.b.star.element)}
                 </p>
               </div>
@@ -509,7 +510,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
               </button>
             </div>
             {family.length === 0 && (
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 6 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6 }}>
                 아직 추가된 가족 없음. 위 입력 후 + 추가를 누르세요.
               </p>
             )}
@@ -578,7 +579,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                               const color = ev.score >= 4 ? 'var(--emerald-600)' : ev.score === 3 ? 'var(--yellow-700)' : 'var(--red-600)'
                               const icon = ev.score >= 4 ? '🟢' : ev.score === 3 ? '🟡' : '🔴'
                               return (
-                                <td key={b.id} style={{ color, fontSize: 11 }}>
+                                <td key={b.id} style={{ color, fontSize: 13 }}>
                                   {icon} {ev.type}
                                 </td>
                               )
@@ -588,7 +589,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                       </tbody>
                     </table>
                   </div>
-                  <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                     ⚠️ 가족 궁합은 재미용. 실제 가족 관계는 함께 보낸 시간·이해·사랑으로 결정됩니다.
                   </p>
                 </div>

@@ -3,6 +3,7 @@
 
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import s from './league-scenarios.module.css'
 import {
@@ -20,7 +21,7 @@ const TABS: readonly Tab[] = ['season', 'scenarios']
 
 // 시즌 승점 탭 — 지연 로드로 기본 탭 번들 유지
 const SeasonTab = dynamic(() => import('./SeasonTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 /* ── localStorage ── */
@@ -606,12 +607,12 @@ export default function LeagueScenariosClient() {
             )}
 
             {/* 요약 히어로 */}
-            <div className={s.hero} role="status" aria-live="polite">
+            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
               <p className={s.heroTop}>{result.focusName} 진출 확정 경우의 수</p>
               <p className={s.heroNum}>
-                {result.advanceCount}
+                <RollingNumber value={String(result.advanceCount)} />
                 <span className={s.heroNumSep}>/</span>
-                <span className={s.heroDen}>{result.total}</span>
+                <span className={s.heroDen}><RollingNumber value={String(result.total)} /></span>
                 <span className={s.heroUnit}>가지</span>
               </p>
               <div className={s.heroBadges}>

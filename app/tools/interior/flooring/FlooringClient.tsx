@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useId, useMemo, useState } from 'react'
 import styles from './flooring.module.css'
 import { rollMetersToBuy } from './flooringUtils'
@@ -495,7 +496,7 @@ export default function FlooringClient() {
                     </button>
                   ))}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                   현재 적용 — <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>1박스 {effectiveUnitArea}㎡</strong>
                   {brandId && ` (${BRANDS.find(b => b.id === brandId)?.label})`}
                 </p>
@@ -559,9 +560,9 @@ export default function FlooringClient() {
           </div>
 
           {/* HERO */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>필요한 {fl.unitLabel}</p>
-            <p className={styles.heroNum}>{calc.requiredUnits}<span className={styles.heroUnit}>{fl.unitLabel}</span></p>
+            <p className={styles.heroNum}><RollingNumber value={String(calc.requiredUnits)} /><span className={styles.heroUnit}>{fl.unitLabel}</span></p>
             <p className={styles.heroSub}>
               {fl.name} <strong className={styles.heroSubAccent}>{calc.displayUnitDesc}</strong> · {method.name} + 로스 {calc.totalLossPct}%
             </p>
@@ -874,7 +875,7 @@ export default function FlooringClient() {
                 </div>
               </>
             ) : (
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
                 상세 계산 기준은 방마다 고른 바닥재의 평균 단가로 자재비를 계산해요.
               </p>
             )}
@@ -912,7 +913,7 @@ export default function FlooringClient() {
               <input className={styles.smallInput} aria-label="전문 시공비 (평당)" type="number" inputMode="decimal" step={5000} min={0} value={proLaborPerPyeong} onChange={e => setProLaborPerPyeong(n(e.target.value))} />
               <span className={styles.unit}>원/평</span>
             </div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 13, color: 'var(--text)', cursor: 'pointer' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 15, color: 'var(--text)', cursor: 'pointer' }}>
               <input type="checkbox" checked={isHerringbone} onChange={e => setIsHerringbone(e.target.checked)} style={{ accentColor: 'var(--accent)' }} />
               <span>헤링본·쉐브론 시공 (인건비 +50%)</span>
             </label>

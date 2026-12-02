@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './jet-lag.module.css'
 
@@ -276,12 +277,12 @@ export default function JetLagClient() {
       </div>
 
       {/* ─── 시차 히어로 ─── */}
-      <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone}`} role="status">
+      <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone} ui-receipt`} role="status">
         <p className={s.heroLead}>
           {from.name} → {to.name}
         </p>
         <div className={s.heroValue}>
-          {wallDiff}<span className={s.heroUnit}>시간</span>
+          <RollingNumber value={String(wallDiff)} /><span className={s.heroUnit}>시간</span>
         </div>
         <div className={`${s.heroDir} ${direction === 'east' ? s.dirEast : direction === 'west' ? s.dirWest : s.dirNone}`}>
           {direction === 'east' ? `→ 생체시계 ${absDiff}시간 앞당김 (동쪽 · ${absDiff <= 3 ? '가벼움' : '어려움'})`
@@ -799,11 +800,11 @@ function PostTab({ arrivalLocalH, flightHours, direction, adaptDays, stayDays, a
         <div className={s.flightResult}>
           <div className={s.flightBox}>
             <div className={s.flightBoxLabel}>권장 시간</div>
-            <div className={s.flightBoxValue} style={{ fontSize: 14 }}>{sun.recommend}</div>
+            <div className={s.flightBoxValue} style={{ fontSize: 15 }}>{sun.recommend}</div>
           </div>
           <div className={s.flightBox}>
             <div className={s.flightBoxLabel}>피해야 할 시간</div>
-            <div className={s.flightBoxValue} style={{ fontSize: 14, color: 'var(--warning)' }}>{sun.avoid}</div>
+            <div className={s.flightBoxValue} style={{ fontSize: 15, color: 'var(--warning)' }}>{sun.avoid}</div>
           </div>
         </div>
       </div>

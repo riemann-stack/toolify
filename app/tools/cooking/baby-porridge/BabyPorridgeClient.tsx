@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   STAGES, BASES, calcPorridge, calcBatch,
   SOAK_FACTOR, COOK_FACTOR, RICE_CUP_G,
@@ -102,12 +103,12 @@ export default function BabyPorridgeClient() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>{stage.label} {basis === 'bap' ? '밥죽' : basis === 'flour' ? '쌀가루 미음' : `${activeRatio}배죽`} — 물양</p>
         {result.waterMl !== null ? (
           <>
             <p className={s.hero}>
-              {fmt(result.waterMl)}<span className={s.heroUnit}>ml</span>
+              <RollingNumber value={fmt(result.waterMl)} /><span className={s.heroUnit}>ml</span>
             </p>
             <p className={s.resultSub}>
               {basisInfo.label} {fmt(parseFloat(amount))}g

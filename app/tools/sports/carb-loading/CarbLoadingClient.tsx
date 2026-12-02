@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { RACE_TYPES, FOODS, calcCarbLoading, foodEquivalent } from './carbLoadingData'
 import s from './carb-loading.module.css'
 
@@ -50,10 +51,10 @@ export default function CarbLoadingClient() {
 
       {/* 결과 */}
       {plan ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <p className={s.resultLabel}>하루 탄수화물 목표 ({race.days === 2 ? '대회 전 2일간' : '대회 전날'})</p>
           <p className={s.hero}>
-            {fmt(plan.dailyLo)}~{fmt(plan.dailyHi)}<span className={s.heroUnit}>g / 일</span>
+            <RollingNumber value={fmt(plan.dailyLo)} />~<RollingNumber value={fmt(plan.dailyHi)} /><span className={s.heroUnit}>g / 일</span>
           </p>
           <p className={s.resultSub}>
             체중 {weightNum}kg × {race.perKg[0]}~{race.perKg[1]} g/kg (IOC·ACSM 권고 범위)

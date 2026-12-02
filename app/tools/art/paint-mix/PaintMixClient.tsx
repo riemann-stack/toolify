@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './paint-mix.module.css'
 import {
   SCHOOL_12, PRO_24, INK_BRANDS, FOOD_COLORS, PALETTES, getPalette,
@@ -249,7 +250,7 @@ export default function PaintMixClient() {
           </div>
 
           {/* 영웅 결과 카드 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div className={s.previewBox} style={{ background: mixedHex }} />
             <div className={s.heroContent}>
               <p className={s.heroLabel}>혼합 결과</p>
@@ -333,12 +334,12 @@ export default function PaintMixClient() {
           </div>
 
           {/* 분량 표 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div className={s.previewBox} style={{ background: mixedHex }} />
             <div className={s.heroContent}>
               <p className={s.heroLabel}>보정 후 총 사용량</p>
               <p className={s.heroHex}>
-                <span className={s.heroBig}>{(totalAmount * pigmentScale).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}</span> {UNIT_LABELS[unit]}
+                <span className={s.heroBig}><RollingNumber value={(totalAmount * pigmentScale).toLocaleString('ko-KR', { maximumFractionDigits: 1 })} /></span> {UNIT_LABELS[unit]}
               </p>
               <p className={s.heroSub}>
                 혼합 결과 <strong style={{ color: inkFor(mixedHex) }}>{mixedHex}</strong> · {slots.length}색 혼합
