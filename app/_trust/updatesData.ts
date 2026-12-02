@@ -32,6 +32,12 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-02',
     kind: 'imp',
+    title: '광고 자리를 직접 정했습니다',
+    text: '광고가 계산 흐름을 끊지 않도록 자리를 정했습니다. 도구 페이지는 결과 아래·설명 글 중간·글 끝, 계산 해설 글은 본문 중간 두 곳과 글 끝에만 광고가 나오고, 휴대폰에서는 한 페이지에 세 개까지입니다. Google이 자리를 골라 넣던 자동 광고는 껐습니다. 모든 광고에는 \'광고\' 표시와 구분선을 붙이고, 광고가 채워지지 않은 자리는 접습니다. 자세한 원칙은 광고 게재 원칙 페이지에 있습니다.',
+  },
+  {
+    date: '2026-12-02',
+    kind: 'imp',
     title: '결과 카드를 영수증 모양으로, 숫자는 굴러서',
     text: '많이 쓰는 계산기의 결과 카드를 아래 끝이 톱니로 찢긴 영수증 모양으로 바꾸고, 입력을 바꾸면 결과 숫자가 자릿수마다 굴러서 새 값에 멈추게 했습니다. 계산기 안의 버튼·탭은 누르는 순간 살짝 눌립니다. 기기에서 \'동작 줄이기\'를 켜 두면 움직이지 않고 바로 바뀝니다. 연봉 계산기의 분포 그래프에서 상위·하위 끝 라벨이 좁은 화면 밖으로 잘리던 것도 고쳤습니다.',
     tools: ['/tools/finance/salary', '/tools/finance/historical-money', '/tools/life/height-rank', '/tools/finance/wealth-rank', '/tools/cooking/ramen', '/tools/date/military', '/tools/finance/deposit-interest', '/tools/finance/brokerage-fee', '/tools/finance/hourly-pay', '/tools/finance/acquisition-tax', '/tools/finance/annual-leave'],

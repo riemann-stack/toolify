@@ -4,7 +4,9 @@
    → 면책 → 관련 계산기 → 허브로. JSON-LD = Article + BreadcrumbList (@graph 한 블록).
    ─ 제목·요약·날짜·분야·읽는 시간은 lib/guides 레지스트리(GUIDES)가 단일 소스 — 페이지는 slug만 넘긴다.
    ─ 작성자 = AUTHOR(필명 '리만', 1인 운영) 단일 상수. 지어낸 경험담·통계·인용 금지(app/editorial-policy '경험담 원칙').
-   ─ 광고 코드 없음(AutoAds가 사이트 전역에서 처리). 정적 콘텐츠만 — 클라이언트 컴포넌트를 넣지 않는다.
+   ─ 광고(2026-12~): 직접 정한 자리만 — 본문 중간 인아티클 두 번(번호 붙는 h2 세 번째·여섯 번째 앞) + 면책 뒤·관련 계산기 앞 멀티플렉스 한 개
+     = 휴대폰 한 페이지 최대 3개(/ads-policy). slot ID는 lib/ads AD_SLOTS(비면 그 자리는 그리지 않음).
+     클라이언트 컴포넌트는 광고 자리(AdSlot)만 — 나머지는 정적 콘텐츠.
    `_components`는 밑줄 폴더(Next private folder)라 라우트가 아니다.
 
    사용 예 (app/guides/<slug>/page.tsx):
@@ -21,7 +23,7 @@
        )
      } */
 import Link from 'next/link'
-import { Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
+import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
 import type { Metadata } from 'next'
 import UiIcon from '@/components/UiIcon'
 import Faq from '@/components/Faq'
@@ -32,6 +34,8 @@ import { AUTHOR, dotDate } from '@/lib/toolMeta'
 import { buildMetadata } from '@/lib/seo'
 import { categories } from '@/lib/tools'
 import { getGuide, guideHref, GUIDES_HUB, type GuideArticle } from '@/lib/guides'
+import { AD_SLOTS } from '@/lib/ads'
+import AdSlot from '@/components/AdSlot'
 import s from './guide.module.css'
 
 export { Ref } from '@/components/Article'
@@ -157,6 +161,22 @@ export function GuideChecklist({ children }: { children: ReactNode }) {
   return <ul className={s.check}>{children}</ul>
 }
 
+/** 본문 중간 광고 — 번호 붙는 h2(id 있고 data-nonum 없음)의 세 번째·여섯 번째 앞(그만큼 절이 있을 때만).
+ *  글 끝 멀티플렉스와 합쳐 휴대폰 한 페이지 최대 3개(/ads-policy). 목차·읽는 시간은 원래 children으로 센다 */
+const MID_AD_BEFORE = [3, 6]
+function withMidAds(children: ReactNode): ReactNode[] {
+  let seen = 0
+  return Children.toArray(children).flatMap((node): ReactNode[] => {
+    if (isValidElement(node) && node.type === 'h2') {
+      const el = node as El
+      if (el.props.id && el.props['data-nonum'] === undefined && MID_AD_BEFORE.includes(++seen)) {
+        return [<AdSlot key={`guide-ad-${seen}`} position="in-article" slotId={AD_SLOTS.inArticle || undefined} minHeight={250} />, node]
+      }
+    }
+    return [node]
+  })
+}
+
 /* ── 틀 ─────────────────────────────────────────────────── */
 export default function GuideLayout({ slug, lead, basis, glance, sources, related, disclaimer, disclaimerVariant = 'finance', children }: GuideLayoutProps) {
   const g = mustGuide(slug)
@@ -253,7 +273,7 @@ export default function GuideLayout({ slug, lead, basis, glance, sources, relate
           </nav>
         )}
 
-        {children}
+        {withMidAds(children)}
 
         {sources.length > 0 && (
           <>
@@ -291,6 +311,8 @@ export default function GuideLayout({ slug, lead, basis, glance, sources, relate
 
       <div className={s.after}>
         {disclaimer && <Disclaimer variant={disclaimerVariant}>{disclaimer}</Disclaimer>}
+        {/* 글 끝 추천형(멀티플렉스) — 관련 계산기 바로 앞, 도구 페이지와 같은 자리 */}
+        <AdSlot position="multiplex" slotId={AD_SLOTS.multiplex || undefined} minHeight={300} />
         <RelatedTools items={related} title="관련 계산기" ring={false} limit={Math.max(6, related.length)} />
         <p className={s.back}>
           <Link href={GUIDES_HUB.href}>계산 해설 전체 보기<UiIcon name="chev-r" size={16} /></Link>

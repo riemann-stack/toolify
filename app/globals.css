@@ -251,6 +251,10 @@ img, video { max-width: 100%; height: auto; }
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* 직접 정한 광고 자리(components/AdSlot) — 광고가 채워지지 않으면 AdSense가 ins에 data-ad-status="unfilled"를 단다(Google 문서의 숨기는 방법).
+   그때는 '광고' 표시·구분선까지 통째로 숨겨 빈 상자를 남기지 않는다(/ads-policy 약속). 승인 전 도메인(미리보기)도 여기서 숨는다 */
+.adSlot:has(ins.adsbygoogle[data-ad-status='unfilled']) { display: none; }
+
 /* 누름 반응(2026-12 리디자인 2단계) — 계산기 영역의 버튼·탭은 누르는 순간 0.97배로 줄고, 떼면 살짝 튕겨 돌아온다.
    - scale 속성(개별 변환)이라 모듈의 transform(회전·이동)과 겹치지 않는다.
    - :where()로 특이도 0 → 모듈이 transition을 정해 두었으면 그쪽이 이긴다(all이면 scale도 같이 움직임). 빼려면 모듈에서 scale: none.
