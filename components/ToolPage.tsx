@@ -362,8 +362,9 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
         <div className={styles.tpSticky}>
           {railResult && <RailResult label={resultLabel ?? '계산 결과'} />}
           <RailToc items={tocItems.length ? tocItems : undefined} />
-          {/* 광고③ 300×250 — slotId가 없으면 AdSlot이 null(예약 높이·라벨은 AdSlot 소관). 'sidebar' = 새 AdSlot의 'rail' 호환 이름 */}
-          <AdSlot position="sidebar" slotId={AD_SLOTS.rail || undefined} />
+          {/* 레일 광고 300×250 — 레일이 보이는 폭(ToolPage.module.css: 기본 ≥1200, 와이드 ≥1320)에서만 그린다(숨은 칸에 광고 요청 금지).
+              slotId가 없으면 AdSlot이 null(예약 높이·라벨은 AdSlot 소관). 'sidebar' = 새 AdSlot의 'rail' 호환 이름 */}
+          <AdSlot position="sidebar" slotId={AD_SLOTS.rail || undefined} media={width === 880 ? '(min-width: 1320px)' : '(min-width: 1200px)'} />
         </div>
       </aside>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}

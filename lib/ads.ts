@@ -23,17 +23,23 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
 /**
  * 수동 광고 단위 slot ID(data-ad-slot 숫자) — AdSense 콘솔 > 광고 > 광고 단위 기준으로 만들고 숫자를 넣는다.
  * 비어 있으면 그 자리는 프로덕션에서 아무것도 그리지 않는다(빈 공백·CLS 없음). slot ID는 페이지 HTML에 공개되는 값이라 비밀이 아니다.
- * 자리는 components/ToolPage.tsx가 모든 도구 페이지에 같은 규칙으로 놓는다(휴대폰 한 페이지 최대 3개 — /ads-policy 약속):
+ * 광고 단위의 '형식'이 자리와 맞아야 한다 — AdSlot이 자리마다 그 형식의 코드(data-ad-format 등)를 그린다.
+ * 자리는 components/ToolPage.tsx(도구 페이지)와 app/guides/_components/GuideLayout.tsx(계산 해설 글)가 같은 규칙으로 놓는다
+ * (휴대폰 한 페이지 최대 3개 — /ads-policy 약속):
  *   resultBelow — 디스플레이(반응형): ① 도구 결과와 '이어서 해 볼 계산' 바로 아래
- *   inArticle   — 인아티클: ② 해설 본문 두 번째 절 뒤(세 번째 h2 바로 앞), 해설 절이 3개 이상일 때만
+ *   inArticle   — 콘텐츠 내 자동 삽입(인아티클): ② 해설 본문 두 번째 절 뒤(세 번째 h2 바로 앞), 해설 절이 3개 이상일 때만.
+ *                 계산 해설 글은 세 번째·여섯 번째 h2 앞 두 번
  *   multiplex   — 멀티플렉스(추천형): ③ 해설·FAQ 끝, '함께 쓰면 좋은 계산기' 바로 앞
  *   rail        — 디스플레이: 데스크톱 오른쪽 레일(≥1200) 목차 아래 — 휴대폰에는 없음
+ * 2026-12-02 등록. AdSense 콘솔의 단위 이름은 형식과 엇갈려 있다: 'youtil-multiplex'(디스플레이) → rail,
+ * 'youtil-rail'(멀티플렉스, autorelaxed) → multiplex. 'youtil-in-article'(3734039798)은 인피드 형식(data-ad-layout-key)이라
+ * 글 중간 자리에 쓰지 않았다 — 콘텐츠 내 자동 삽입 광고 단위를 새로 만들면 inArticle에 넣는다.
  */
 export const AD_SLOTS = {
-  resultBelow: '',
+  resultBelow: '2764573056', // youtil-result-below · 디스플레이
   inArticle: '',
-  multiplex: '',
-  rail: '',
+  multiplex: '3307498536',   // AdSense 이름 'youtil-rail' · 멀티플렉스(autorelaxed)
+  rail: '6996121244',        // AdSense 이름 'youtil-multiplex' · 디스플레이
 } as const
 
 /**
