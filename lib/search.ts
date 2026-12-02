@@ -270,6 +270,11 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   // life/fart-risk 삭제 결정 — 건강 카테고리 FODMAP 도구로 재작성되면 거기에 ['방귀','가스','복부팽만','포드맵','fodmap']
   '/tools/life/gift-money': ['축의금', '부의금', '조의금', '경조사', '결혼식', '장례식', '봉투'],
   '/tools/life/vin-decoder': ['차대번호', 'vin', '차량식별번호', '연식조회'],
+  // 나는 상위 몇 %? 시리즈 (2026-12)
+  '/tools/life/height-rank': ['키백분위', '키순위', '키상위', '평균키', '평균신장', '남자평균키', '여자평균키', '한국평균키'],
+  '/tools/life/weight-rank': ['몸무게', '체중', '몸무게백분위', '몸무게순위', '체중백분위', '평균몸무게', '평균체중', '몸무게상위', '남자평균몸무게', '여자평균몸무게', '한국평균몸무게'],
+  '/tools/life/marriage-age': ['결혼나이', '결혼연령', '초혼', '초혼나이', '초혼연령', '평균결혼나이', '평균초혼연령', '결혼적령기'],
+  '/tools/life/commute-time': ['출퇴근', '출퇴근시간', '출근시간', '통근', '통근시간', '평균출근시간', '통근거리'],
 
   // 스포츠
   // 구 football-points(축구 승점 계산기) 통합(2026-09-26) — [시즌 승점] 탭(?tab=season)
@@ -280,6 +285,7 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/sports/climbing-grade': ['클라이밍', '볼더링', '암벽', 'v등급', '난이도'],
   '/tools/sports/strength-level': ['3대', '3대500', '파워리프팅', '윌크스', 'wilks', 'dots'],
   '/tools/sports/grip-size': ['그립', '그립사이즈', '테니스그립', '배드민턴그립'],
+  '/tools/sports/fitness-rank': ['악력', '악력평균', '체력백분위', '체력측정', '국민체력100', '체력등급', '윗몸일으키기', '오래달리기', '왕복오래달리기', '셔틀런', '유연성', '앉아윗몸앞으로굽히기'],
 
   // 단위
   '/tools/unit/window-tint': ['썬팅', '선팅', '틴팅', 'vlt', '투과율', '열차단'],

@@ -82,6 +82,10 @@ const PERCENTILE_SERIES: { href: string; q: string; src: string }[] = [
   { href: '/tools/life/height-rank', q: '내 키, 같은 성별·나이 100명 중 몇 번째?', src: '사이즈코리아 8차 실측 통계' },
   { href: '/tools/finance/wealth-rank', q: '내 순자산, 전국·연령대에서 상위 몇 %?', src: '2025 가계금융복지조사' },
   { href: '/tools/finance/salary', q: '내 연봉, 직장인 연봉 분포에서 어디쯤?', src: '국세청 연말정산 국세통계' },
+  { href: '/tools/life/weight-rank', q: '내 몸무게, 같은 또래 100명 중 몇 번째?', src: '2024 국민체력측정통계' },
+  { href: '/tools/sports/fitness-rank', q: '내 악력·오래달리기, 같은 또래 중 상위 몇 %?', src: '2024 국민체력측정통계' },
+  { href: '/tools/life/marriage-age', q: '첫 결혼 나이, 100명 중 몇 번째로 빨랐을까?', src: '2025 인구동향조사 혼인통계' },
+  { href: '/tools/life/commute-time', q: '내 출근길, 통근자 100명 중 몇 번째로 길까?', src: '2025 인구주택총조사' },
 ]
 
 /* 신뢰 4요소 — 전부 사실인 것만(검산 = tests/golden 골든 테스트가 있는 법정 수치 계산).

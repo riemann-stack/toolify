@@ -442,7 +442,8 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '여행·쇼핑', blurb: '여행 예산·팁·짐, 직구 관부가세, 단가 비교, 배상액', hrefs: t('life', 'travel-budget', 'travel-tip', 'packing', 'customs', 'unit-price', 'residual-value') },
       { name: '살림·생활', blurb: '빨래 건조, 청소 세제 희석, 집중 타이머, 차대번호', hrefs: t('life', 'laundry-dry', 'cleaning', 'pomodoro', 'vin-decoder') },
       { name: '뽑기·운세', blurb: '추첨과 재미 — 로또 번호, 랜덤 추첨, 사다리, 띠·별자리', hrefs: t('life', 'lotto', 'random', 'ladder', 'zodiac') },
-      { name: '재미·교양', blurb: '술 도수, 키 백분위, 확률·과학 실험', hrefs: t('life', 'alcohol', 'height-rank', 'monty-hall', 'drake') },
+      { name: '나는 상위 몇 %?', blurb: '공식 통계로 보는 키·몸무게·결혼 나이·출근 시간 백분위', hrefs: t('life', 'height-rank', 'weight-rank', 'marriage-age', 'commute-time') },
+      { name: '재미·교양', blurb: '술 도수, 확률·과학 실험', hrefs: t('life', 'alcohol', 'monty-hall', 'drake') },
     ],
     picks: t('life', 'dutch', 'unit-price', 'gift-money'),
     situations: [
@@ -458,7 +459,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
     guideTitle: '운동 계산기, 이렇게 쓰세요',
     groups: [
       { name: '러닝·마라톤', blurb: '페이스, 기록 예측, 훈련 강도, 보급', hrefs: t('sports', 'pace', 'race-predictor', 'interval-training', 'buildup', 'vo2max', 'carb-loading', 'shoe-mileage') },
-      { name: '헬스·근력', blurb: '최대 중량, 파워리프팅 점수, 하이록스, 체급 감량', hrefs: t('sports', 'one-rm', 'strength-level', 'hyrox', 'fight-weight') },
+      { name: '헬스·근력', blurb: '최대 중량, 파워리프팅 점수, 체력 백분위, 하이록스, 체급 감량', hrefs: t('sports', 'one-rm', 'strength-level', 'fitness-rank', 'hyrox', 'fight-weight') },
       { name: '골프', blurb: '핸디캡, 비용, 비거리, 파크골프, 그립', hrefs: t('sports', 'golf-handicap', 'golf-cost', 'golf-distance', 'park-golf', 'grip-size') },
       { name: '구기·리그', blurb: '타율·OPS, 승점과 순위 경우의 수, 포메이션', hrefs: t('sports', 'baseball-stats', 'league-scenarios', 'formation') },
       { name: '아웃도어·수영·사이클', blurb: '등산 시간, 클라이밍 등급, 수영 페이스, 파워존', hrefs: t('sports', 'hiking-time', 'climbing-grade', 'swim-pace', 'ftp-zones') },

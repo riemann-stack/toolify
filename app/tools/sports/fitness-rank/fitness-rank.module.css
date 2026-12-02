@@ -1,0 +1,104 @@
+.wrap { display: flex; flex-direction: column; gap: 14px; }
+
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px; }
+@media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
+
+.groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
+.groupNote { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 10px 0 0; }
+
+.on { border-color: var(--accent) !important; color: var(--accent-ink) !important; background: color-mix(in srgb, var(--accent) 10%, var(--bg)) !important; }
+
+/* 성별 */
+.sexRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.sexBtn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 15px; font-weight: 700; padding: 10px 4px; border-radius: var(--radius-s);
+  cursor: pointer; font-family: inherit;
+}
+
+/* 연령대 — 13칸: 넓으면 5열, 휴대폰 4열 */
+.bandLabel { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.bandGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+@media (max-width: 520px) { .bandGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bandBtn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 14px; font-weight: 600; padding: 8px 2px; border-radius: var(--radius-s);
+  cursor: pointer; font-family: inherit; min-width: 0; white-space: nowrap;
+}
+@media (max-width: 360px) { .bandBtn { font-size: 13px; } }
+
+/* 몸무게 입력 */
+.inputRow { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.inputLabel { font-size: 15px; color: var(--muted); font-weight: 600; }
+.input {
+  flex: 1; min-width: 0; max-width: 160px; font-size: 16px; font-weight: 700; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
+  padding: 10px 12px; text-align: right; font-family: var(--font-sans);
+}
+.input:focus { outline: none; border-color: var(--accent); }
+.unit { font-size: 15px; color: var(--muted); font-weight: 600; }
+.warn { font-size: 14px; color: var(--warning); margin: 10px 0 0; line-height: 1.6; }
+
+/* 결과 */
+.resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 20px; text-align: center; }
+.resultLabel { font-size: 15px; color: var(--muted); margin: 0 0 4px; line-height: 1.5; }
+.hero { font-family: var(--font-num); font-size: clamp(44px, 11vw, 72px); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.02em; color: var(--accent-ink); }
+.heroUnit { font-family: var(--font-sans); font-size: 0.36em; font-weight: 700; color: var(--muted); margin-left: 0.08em; }
+.resultSub { font-size: 15px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.resultSub strong { color: var(--text); }
+.emptyNote { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
+.tailNote { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+.bmiHint { font-size: 14px; color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
+.bmiHint a { color: var(--accent-ink); font-weight: 600; }
+
+.curveBox { margin-top: 16px; }
+.curve { width: 100%; height: auto; display: block; }
+.ticks { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.ticks span { white-space: nowrap; }
+.ticks b { color: var(--text); font-weight: 600; }
+.curveNote { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+
+/* 연령대 비교 */
+.acrossGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.acrossItem {
+  display: flex; flex-direction: column; gap: 2px; align-items: center;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
+  padding: 8px 4px;
+}
+.acrossItem.acrossOn { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.acrossBand { font-size: 13px; color: var(--muted); }
+.acrossVal { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); white-space: nowrap; }
+
+/* 분위 표 */
+.tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.refTable { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+.refTable th { padding: 8px 2px; text-align: center; color: var(--muted); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.refTable td { padding: 10px 2px; text-align: center; color: var(--text); font-weight: 600; font-family: var(--font-sans); white-space: nowrap; }
+
+.factList { padding-left: 18px; margin: 0; font-size: 15px; color: var(--text); line-height: 1.9; }
+.factList li + li { margin-top: 4px; }
+.factList strong { color: var(--accent-ink); }
+
+/* 측정 항목 탭 */
+.itemRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
+@media (max-width: 380px) { .itemRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.itemBtn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 14px; font-weight: 700; padding: 10px 2px; border-radius: var(--radius-s);
+  cursor: pointer; font-family: inherit; min-width: 0; white-space: nowrap;
+}
+.itemKind { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.signBtn {
+  height: 44px; padding: 0 12px; flex: none; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: var(--radius-s); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+
+/* 국민체력100 기준 */
+.nfa { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-s); background: var(--bg); border: 1px solid var(--border); text-align: left; }
+.nfaTitle { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+.nfaGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.nfaCell { border: 1px solid var(--border); border-radius: var(--radius-s); padding: 6px 4px; text-align: center; background: var(--bg2); }
+.nfaCell b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.nfaCell span { display: block; font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); white-space: nowrap; }
+.nfaPass { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); }
+.nfaNote { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }

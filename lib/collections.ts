@@ -135,7 +135,7 @@ export const COLLECTIONS: Collection[] = [
     color: 'var(--teal-600)',
     seasonMonths: [1, 3, 4],
     steps: [
-      { title: '내 몸 기준 알기', note: '기초대사량과 BMI로 현재 상태와 하루 권장 열량을 먼저 파악하세요.', toolHrefs: ['/tools/health/bmr', '/tools/health/bmi'] },
+      { title: '내 몸 기준 알기', note: '기초대사량과 BMI로 현재 상태와 하루 권장 열량을 먼저 파악하고, 악력·윗몸일으키기·오래달리기 기록이 같은 또래 중 어디쯤인지 체력 백분위로 확인하세요.', toolHrefs: ['/tools/health/bmr', '/tools/health/bmi', '/tools/sports/fitness-rank'] },
       { title: '근력 운동', note: '1RM(최대 중량)을 추정해 무게와 반복수를 안전하게 설계하고, 3대 측정으로 내 근력 레벨이 어디쯤인지 확인하세요.', toolHrefs: ['/tools/sports/one-rm', '/tools/sports/strength-level'] },
       { title: '러닝·유산소', note: '이지 페이스(LSD)로 토대를 쌓고, 빌드업·인터벌로 강도를 올리고, 목표 기록과 심폐능력(VO2max)을 예측하세요. 수영이라면 100m 페이스와 SWOLF로 효율을 점검하세요.', toolHrefs: ['/tools/sports/pace', '/tools/sports/buildup', '/tools/sports/interval-training', '/tools/sports/race-predictor', '/tools/sports/vo2max', '/tools/sports/swim-pace'] },
       { title: '회복·컨디셔닝', note: '운동만큼 회복도 실력입니다. 쌓인 수면 부채를 확인하고, 카페인은 취침을 방해하지 않게 섭취 타이밍을 조절하세요.', toolHrefs: ['/tools/health/sleep-debt', '/tools/health/caffeine'] },
