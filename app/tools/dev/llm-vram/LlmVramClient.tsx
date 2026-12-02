@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   QUANTS, MODELS, CTX_OPTIONS, KV_TYPES, GPUS, OVERHEAD_GB, GIB,
   calcVram, fitGpu, macGpuRatio,
@@ -159,12 +160,12 @@ export default function LlmVramClient() {
       </div>
 
       {/* 결과 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>{model.name} · {quant.id} · {fmtCtx(effCtx)} 컨텍스트</p>
         {result ? (
           <>
             <p className={s.hero}>
-              {fmtGB(result.totalGB)}<span className={s.heroUnit}>GB</span>
+              <RollingNumber value={fmtGB(result.totalGB)} /><span className={s.heroUnit}>GB</span>
             </p>
             <p className={s.resultSub}>
               가중치 {fmtGB(result.weightsGB)} + KV 캐시 {fmtGB(result.kvGB)} + 오버헤드 약 {fmtGB(result.overheadGB)}GB

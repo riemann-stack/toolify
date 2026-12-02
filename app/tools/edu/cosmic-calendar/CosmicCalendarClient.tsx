@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import s from './cosmic-calendar.module.css'
 import {
@@ -719,10 +720,10 @@ export default function CosmicCalendarClient() {
           {/* 결과 */}
           {age > 0 && (
             <>
-              <div className={s.myLifeHero} role="status">
+              <div className={`${s.myLifeHero} ui-receipt`} role="status">
                 <p className={s.myLifeLead}>당신의 {age}년 인생은 우주 1년 기준</p>
                 <div>
-                  <span className={s.myLifeNum}>{round(myLife.cosmicSeconds, 3)}</span>
+                  <span className={s.myLifeNum}><RollingNumber value={String(round(myLife.cosmicSeconds, 3))} /></span>
                   <span className={s.myLifeUnit}>초</span>
                 </div>
                 <p className={s.myLifeSub}>

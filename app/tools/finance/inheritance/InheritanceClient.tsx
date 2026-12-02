@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './inheritance.module.css'
 import {
@@ -274,9 +275,9 @@ function GiftTab(p: GiftTabProps) {
       </div>
 
       {/* 결과 */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>예상 증여세 (신고 세액공제 3% 반영)</div>
-        <div className={s.heroNum}>{formatShortKRW(result.finalTax)}</div>
+        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
         <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
         {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
           <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
@@ -639,9 +640,9 @@ function InheritTab(p: InheritTabProps) {
         </div>
       </div>
 
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 3% 반영)</div>
-        <div className={s.heroNum}>{formatShortKRW(result.finalTax)}</div>
+        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
         <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
         {result.finalTax === 0 && (
           <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 상속세 부담 없음</div>
@@ -856,7 +857,7 @@ function HeirsTab(p: HeirsTabProps) {
         </div>
       ) : distribution.heirs.length > 0 && totalAsset > 0 && (
         <>
-          <div className={`${s.hero} ${s.heroGold}`} role="status">
+          <div className={`${s.hero} ${s.heroGold} ui-receipt`} role="status">
             <div className={s.heroLead}>법정상속분 자동 분배 (협의 분할 가능)</div>
             <div className={`${s.heroNum} ${s.heroNumGold}`} style={{ fontSize: 'clamp(20px, 4vw, 30px)' }}>
               상속인 {distribution.heirs.length}명
@@ -1191,7 +1192,7 @@ function CompareTab(p: CompareTabProps) {
         </div>
       </div>
 
-      <div className={`${s.hero} ${s.heroPurple}`} role="status">
+      <div className={`${s.hero} ${s.heroPurple} ui-receipt`} role="status">
         <div className={s.heroLead}>현재 입력값 기준</div>
         <div className={`${s.heroNum} ${s.heroNumPurple}`} style={{ fontSize: 'clamp(22px, 4vw, 38px)' }}>
           {giftBetter ? '증여' : inheritResult.finalTax === giftResult.finalTax ? '동일' : '상속'}

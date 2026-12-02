@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState } from 'react'
 import styles from './fight-weight.module.css'
@@ -595,7 +596,7 @@ export default function FightWeightClient() {
           {/* 현재 체급 */}
           <div role="status">
             {currentClass && (
-              <div className={styles.hero}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
                 <p className={styles.heroClassName}>{currentClass.name}</p>
                 <p className={styles.heroSub}>
@@ -680,11 +681,11 @@ export default function FightWeightClient() {
           {planReady && (<>
           {/* 히어로 — 감량 필요량 */}
           {targetClass && (
-            <div className={styles.hero} role="status">
+            <div className={`${styles.hero} ui-receipt`} role="status">
               <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
               {needToLose > 0 ? (
                 <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
-                  {needToLose.toFixed(2)}<span className={styles.heroUnit}>kg</span>
+                  <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
                 </p>
               ) : (
                 <p className={styles.heroNum}>

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './curtain-blind.module.css'
 
@@ -456,42 +457,42 @@ export default function CurtainBlindClient() {
           })()}
 
           {/* 결과 — HERO */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>{PRODUCTS.find(p => p.id === productId)?.label} 추천 사이즈</p>
             {result.type === 'curtain' ? (
               <div className={styles.heroDual}>
                 <div>
                   <p className={styles.heroDualLabel}>전체 폭</p>
-                  <p className={styles.heroDualNum}>{fmt(result.totalCurtainWidth)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.totalCurtainWidth)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
                 <span className={styles.heroDualSep}>×</span>
                 <div>
                   <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}>{fmt(result.curtainLength)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.curtainLength)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
               </div>
             ) : result.type === 'roman' ? (
               <div className={styles.heroDual}>
                 <div>
                   <p className={styles.heroDualLabel}>폭</p>
-                  <p className={styles.heroDualNum}>{fmt(result.width)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
                 <span className={styles.heroDualSep}>×</span>
                 <div>
                   <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}>{fmt(result.height, 1)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
               </div>
             ) : (
               <div className={styles.heroDual}>
                 <div>
                   <p className={styles.heroDualLabel}>폭</p>
-                  <p className={styles.heroDualNum}>{fmt(result.width)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
                 <span className={styles.heroDualSep}>×</span>
                 <div>
                   <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}>{fmt(result.height, 1)}<span className={styles.heroDualUnit}>cm</span></p>
+                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
                 </div>
               </div>
             )}

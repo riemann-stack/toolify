@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useSyncExternalStore } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './thawing.module.css'
 import {
   FOOD_TIPS,
@@ -395,7 +396,7 @@ function ThawTab() {
 
       {/* 히어로 */}
       {fridgeHours > 0 && (
-        <div className={`${s.hero} ${selected.heroCls}`}>
+        <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
           <div className={s.heroTop}>
             <div>
               <div className={s.heroLabel}>선택한 방법</div>
@@ -405,7 +406,7 @@ function ThawTab() {
           </div>
           {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
           <div role="status">
-            <span className={s.heroNum}>{selected.time.value}</span>
+            <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
             <span className={s.heroUnit}>{selected.time.sub}</span>
           </div>
           <div className={s.heroSub}>{selected.warning}</div>
@@ -661,7 +662,7 @@ function FreezeTab() {
 
       {/* 히어로 */}
       {freezeHours > 0 && (
-        <div className={`${s.hero} ${s.heroFreeze}`}>
+        <div className={`${s.hero} ${s.heroFreeze} ui-receipt`}>
           <div className={s.heroTop}>
             <div>
               <div className={s.heroLabel}>완전 냉동까지</div>
@@ -669,7 +670,7 @@ function FreezeTab() {
             </div>
           </div>
           <div>
-            <span className={s.heroNum} style={{ color: '#0284C7' }}>{ft.value}</span>
+            <span className={s.heroNum} style={{ color: '#0284C7' }}><RollingNumber value={ft.value} /></span>
             <span className={s.heroUnit}>{ft.sub}</span>
           </div>
           <div className={s.heroSub}>

@@ -153,6 +153,7 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
+  white-space: nowrap;
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -301,9 +302,9 @@
   margin: 0 0 8px;
 }
 .resultBig {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 7vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -0.02em;
   line-height: 1;

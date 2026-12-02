@@ -323,6 +323,8 @@
   letter-spacing: -1px;
 }
 .heroBig {
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: 36px;
 }
 .heroSub {

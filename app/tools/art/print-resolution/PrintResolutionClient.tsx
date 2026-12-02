@@ -5,6 +5,7 @@ import {
   MM_PER_INCH, PRINT_SIZES, SIZE_MAP, USE_CASES, bandFor, judgeForUse,
   fitFill, withBleed, BLEED_OPTIONS,
 } from './printData'
+import RollingNumber from '@/components/RollingNumber'
 import s from './print-resolution.module.css'
 
 type Mode = 'forward' | 'reverse'
@@ -165,7 +166,7 @@ export default function PrintResolutionClient() {
           </div>
 
           {/* 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             {sizeInvalid || dpiInvalid ? (
               <>
                 <p className={s.heroLead}>입력을 확인하세요</p>
@@ -177,7 +178,7 @@ export default function PrintResolutionClient() {
             ) : (
               <>
                 <p className={s.heroLead}>필요한 최소 해상도 · {dpi} PPI</p>
-                <p className={s.heroValue}><strong>{fmt(pxW)}</strong> × <strong>{fmt(pxH)}</strong> px</p>
+                <p className={s.heroValue}><strong><RollingNumber value={fmt(pxW)} /></strong> × <strong><RollingNumber value={fmt(pxH)} /></strong> px</p>
                 <p className={s.heroSub}>
                   약 {mp.toFixed(1)} 메가픽셀 · {cm1(sizeMM.w)}×{cm1(sizeMM.h)}cm
                   {bleed > 0 && ' (도련 포함)'}
@@ -244,7 +245,7 @@ export default function PrintResolutionClient() {
           </div>
 
           {/* 결과 — 선택 크기 품질 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             {sizeInvalid ? (
               <>
                 <p className={s.heroValue}>—</p>
@@ -255,7 +256,7 @@ export default function PrintResolutionClient() {
             <span className={s.bandBadge} style={{ background: `color-mix(in srgb, ${band.tint} 16%, transparent)`, borderColor: band.tint }}>
               <span className={s.bandDot} style={{ background: band.tint }} />{band.label}
             </span>
-            <p className={s.heroValue} style={{ color: band.ink }}>{Math.round(effDpi)} PPI</p>
+            <p className={s.heroValue} style={{ color: band.ink }}><RollingNumber value={String(Math.round(effDpi))} /> PPI</p>
             <p className={s.heroSub}>{SIZE_MAP[sizeId]?.name ?? '직접 입력'} 크기로 인쇄 시 · {band.desc}</p>
             <p className={s.verdictBox}>
               <strong>{reverseUc.label} 기준 {verdict.verdict}</strong> — {verdict.message}

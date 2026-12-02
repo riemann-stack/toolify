@@ -63,6 +63,12 @@
   .tabs {
     grid-template-columns: repeat(3, 1fr);
   }
+  /* 3열에서 'letter-spacing'이 하이픈에서 두 줄로 꺾이지 않게 */
+  .tab { white-space: nowrap; }
+}
+/* 360px: 칸 안쪽 ≈88.7px < 'letter-spacing'(14px·600) ≈91.5px → 좌우 여백만 줄여 14px 그대로 한 줄에(≈96.7px) */
+@media (max-width: 400px) {
+  .tab { padding-left: 2px; padding-right: 2px; }
 }
 
 /* ── 입력 필드 ── */

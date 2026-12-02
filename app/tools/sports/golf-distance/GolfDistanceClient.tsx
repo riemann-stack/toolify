@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './golf-distance.module.css'
 import {
@@ -476,12 +477,12 @@ function EstimateView({
     <>
       {/* 7I 등급 카드 */}
       {sevenIronGrade && (
-        <div className={s.evalCard} role="status">
+        <div className={`${s.evalCard} ui-receipt`} role="status">
           <div className={s.evalTop}>
             <div>
               <div className={s.evalLabel}>7번 아이언 평가</div>
               <div className={s.evalNum}>
-                {showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit)}<span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
+                <RollingNumber value={String(showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit))} /><span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
               </div>
               <div className={s.evalSub}>{sevenIronGrade.note}</div>
             </div>
@@ -835,7 +836,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
       </div>
 
       {/* 결과 */}
-      <div className={s.envResultCard} role="status">
+      <div className={`${s.envResultCard} ui-receipt`} role="status">
         <div className={s.envResultHead}>
           <span className={s.cardLabel}>환경 보정 비거리</span>
           <span className={s.envResultBadge} style={{
@@ -853,7 +854,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
           <span className={s.envResultArrow}>→</span>
           <div className={s.envResultBlock}>
             <div className={s.envResultLabel}>보정 후</div>
-            <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}>{showDist(result.correctedDistance, unit)}{unit}</div>
+            <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}><RollingNumber value={String(showDist(result.correctedDistance, unit))} />{unit}</div>
           </div>
         </div>
 

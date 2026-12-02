@@ -151,9 +151,9 @@
   margin-bottom: 8px;
 }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 64px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1.5px;
   line-height: 1;

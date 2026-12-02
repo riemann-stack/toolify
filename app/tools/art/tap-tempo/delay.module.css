@@ -114,9 +114,9 @@
 }
 
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(44px, 11vw, 72px); /* 결과 히어로 숫자 표준 (CLAUDE.md) */
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   line-height: 1;
   letter-spacing: -2px;
@@ -125,7 +125,7 @@
 
 .heroUnit {
   font-size: 0.36em; /* 숫자 옆 단위 — 히어로 표준 */
-  font-weight: 700;
+  font-weight: 500; /* DM Mono는 500까지 — 700은 가짜 굵기 */
   color: var(--muted);
   margin-left: 4px;
   letter-spacing: 0;

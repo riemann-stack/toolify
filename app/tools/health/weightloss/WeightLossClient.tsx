@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState, useEffect, useRef } from 'react'
 import styles from './weightloss.module.css'
 import {
@@ -37,19 +38,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
   caution: '🟡 주의',
   warning: '🟠 경고',
   danger: '🔴 위험',
-}
-
-const SEVERITY_BORDER: Record<Severity, string> = {
-  safe:    'rgba(16,185,129,0.40)',
-  caution: 'rgba(161,98,7,0.40)',
-  warning: 'rgba(234,88,12,0.40)',
-  danger:  'var(--red-600)',
-}
-const SEVERITY_BG: Record<Severity, string> = {
-  safe:    'rgba(16,185,129,0.06)',
-  caution: 'rgba(161,98,7,0.06)',
-  warning: 'rgba(234,88,12,0.06)',
-  danger:  'rgba(220,38,38,0.10)',
 }
 
 const fmt = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -345,13 +333,12 @@ export default function WeightLossClient() {
           </div>
 
           {/* 히어로 */}
-          <div className={styles.hero} role="status"
-            style={{ borderColor: SEVERITY_BORDER[plan.safety.severity], background: SEVERITY_BG[plan.safety.severity] }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>감량 계획</div>
             <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              {fmt1(plan.totalLossKg)}<span className={styles.heroNumUnit}>kg</span>
+              <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
               <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
-              {plan.weeksRequired}<span className={styles.heroNumUnit}>주</span>
+              <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
             </div>
             <div className={styles.heroSub}>
               주당 {fmt1(plan.weeklyLossKg)}kg · 하루 적자 {fmt(plan.dailyDeficit)}kcal · 목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일
@@ -631,18 +618,10 @@ export default function WeightLossClient() {
 
           {targetDateResult && (
             <>
-              <div className={styles.hero}
-                style={{
-                  borderColor: targetDateResult.feasibility === 'safe' ? 'var(--emerald-600)' :
-                               targetDateResult.feasibility === 'caution' ? 'var(--yellow-700)' :
-                               targetDateResult.feasibility === 'aggressive' ? 'var(--orange-600)' : 'var(--red-600)',
-                  background: targetDateResult.feasibility === 'safe' ? 'rgba(16,185,129,0.06)' :
-                              targetDateResult.feasibility === 'caution' ? 'rgba(161,98,7,0.06)' :
-                              targetDateResult.feasibility === 'aggressive' ? 'rgba(234,88,12,0.06)' : 'rgba(220,38,38,0.10)',
-                }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>{targetDateResult.totalWeeks.toFixed(1)}주 안에 {fmt1(cw - tw)}kg 감량</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
-                  {fmt(targetDateResult.dailyDeficit)}<span className={styles.heroNumUnit}>kcal/일</span>
+                  <RollingNumber value={fmt(targetDateResult.dailyDeficit)} /><span className={styles.heroNumUnit}>kcal/일</span>
                 </div>
                 <div className={styles.heroSub}>
                   주당 {fmt1(targetDateResult.weeklyLossKg)}kg ({targetDateResult.weeklyLossPercent}%) · 목표 섭취 {fmt(targetDateResult.targetDailyCalories)}kcal/일
@@ -759,11 +738,10 @@ export default function WeightLossClient() {
             </div>
           </div>
 
-          <div className={styles.hero}
-            style={{ borderColor: 'rgba(234,88,12,0.30)', background: 'rgba(234,88,12,0.06)' }}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>분배 결과</div>
             <div className={styles.heroNum} style={{ color: 'var(--orange-600)' }}>
-              {fmt(split.dietDailyDeficit)}<span style={{ fontSize: '0.4em', color: 'var(--muted)' }}>+</span>{fmt(split.exerciseDailyDeficit)}
+              <RollingNumber value={fmt(split.dietDailyDeficit)} /><span style={{ fontSize: '0.4em', color: 'var(--muted)' }}>+</span><RollingNumber value={fmt(split.exerciseDailyDeficit)} />
               <span className={styles.heroNumUnit}>kcal/일</span>
             </div>
             <div className={styles.heroSub}>

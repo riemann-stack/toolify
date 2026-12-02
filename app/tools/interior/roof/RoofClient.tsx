@@ -3,6 +3,7 @@
 import { useState, useMemo, useId } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './roof.module.css'
 import {
   ROOF_TYPES, ROOF_MATERIALS,
@@ -288,13 +289,13 @@ export default function RoofClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>
                   {ROOF_TYPES.find((r) => r.key === type)?.emoji} {ROOF_TYPES.find((r) => r.key === type)?.label}
                   {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
                 </p>
                 <p className={s.heroValue}>
-                  표면 약 <strong>{result.surfaceArea.toFixed(1)}㎡</strong>
+                  표면 약 <strong><RollingNumber value={result.surfaceArea.toFixed(1)} />㎡</strong>
                   <span className={s.heroSubVal}> ({result.surfacePyeong.toFixed(1)}평)</span>
                 </p>
                 <p className={s.heroSub}>

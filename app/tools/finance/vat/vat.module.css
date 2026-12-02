@@ -251,6 +251,8 @@
 .heroNumCyan   { color: var(--cyan-600); }
 .heroNumOrange { color: var(--orange-600); }
 .heroNumPurple { color: var(--purple-600); }
+/* 금액 줄(합계·청구 금액)만 결과 숫자 서체 — 간이/일반 추천 문장(Purple)은 그대로 */
+.heroNumAccent, .heroNumCyan { font-family: var(--font-num); font-weight: 500; }
 .heroSub  { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
 .heroDesc { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
 

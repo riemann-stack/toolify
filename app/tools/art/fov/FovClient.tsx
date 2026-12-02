@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './fov.module.css'
 import {
   SENSORS, POPULAR_FOCALS, USE_CASES, LENS_CATEGORIES, getSensor, getLensCategory,
@@ -147,11 +148,11 @@ export default function FovClient() {
           )}
 
           {/* 결과 — 35mm 환산 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div>
               <p className={s.heroLabel}>35mm 환산 초점거리</p>
               <p className={s.heroValue}>
-                <span className={s.heroNum}>{fmt(fl35, 0)}</span> mm 환산
+                <span className={s.heroNum}><RollingNumber value={fmt(fl35, 0)} /></span> mm 환산
               </p>
               <p className={s.heroSub}>
                 실제 <strong>{focalLength}mm</strong> × 크롭 ×{sensor.cropFactor} = <strong>{fmt(fl35, 1)} mm</strong> (풀프레임 환산)
@@ -276,11 +277,11 @@ export default function FovClient() {
           </div>
 
           {/* 결과 — 시야 너비/높이 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div>
               <p className={s.heroLabel}>{fmtDistance(distance)} 거리에서 프레임 크기</p>
               <p className={s.heroValue}>
-                <span className={s.heroNum}>{fmt(frameW, 2)}</span> × <span className={s.heroNum}>{fmt(frameH, 2)}</span> m
+                <span className={s.heroNum}><RollingNumber value={fmt(frameW, 2)} /></span> × <span className={s.heroNum}><RollingNumber value={fmt(frameH, 2)} /></span> m
               </p>
               <p className={s.heroSub}>
                 가로 {fmtDistance(frameW)} · 세로 {fmtDistance(frameH)}

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import s from './holiday-table.module.css'
 import {
@@ -272,7 +273,7 @@ export default function HolidayTableClient() {
       </div>
 
       {/* ── 메인 결과 히어로 ── */}
-      <div className={s.heroCard}>
+      <div className={`${s.heroCard} ui-receipt`}>
         {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
         <div role="status">
         <div className={s.heroLabel}>
@@ -281,14 +282,14 @@ export default function HolidayTableClient() {
         <div className={s.heroBigRow}>
           <div className={s.heroBigItem}>
             <div className={s.heroNum}>
-              {grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)}
+              <RollingNumber value={grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)} />
             </div>
             <div className={s.heroUnit}>{grandTotal >= 100000 ? '만원' : '천원'}</div>
             <div className={s.heroSub}>총 비용 ({grandTotal.toLocaleString()}원)</div>
           </div>
           <div className={s.heroDivider} />
           <div className={s.heroBigItem}>
-            <div className={s.heroNum}>{perPersonCost.toLocaleString()}</div>
+            <div className={s.heroNum}><RollingNumber value={perPersonCost.toLocaleString()} /></div>
             <div className={s.heroUnit}>원</div>
             <div className={s.heroSub}>1{unitWord}당 비용</div>
           </div>

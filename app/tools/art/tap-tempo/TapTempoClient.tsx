@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import dynamic from 'next/dynamic'
 import { useInitialTab } from '@/components/useInitialTab'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './tap-tempo.module.css'
 
 // 딜레이 계산 탭(구 /tools/art/bpm) — 지연 로드로 기본 탭 번들 유지.
@@ -328,6 +329,8 @@ function MetronomeTab({ active }: { active: boolean }) {
 
   // 다른 탭으로 이동하면 소리 정지 (BPM 등 설정은 유지)
   useEffect(() => {
+    // 오디오(외부 시스템)를 멈추는 동기화 — stop()이 playing 상태도 함께 내린다
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!active && playing) stop()
   }, [active, playing, stop])
 
@@ -695,7 +698,7 @@ function RhythmTestTab({ active }: { active: boolean }) {
 
       {/* Result */}
       {phase === 'result' && result && (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.resultStars}>
             {result.stars > 0 ? '⭐'.repeat(result.stars) : '💪'}
           </div>
@@ -711,7 +714,7 @@ function RhythmTestTab({ active }: { active: boolean }) {
             <div className={styles.resultArrow}>vs</div>
             <div className={styles.resultBlock}>
               <div className={styles.resultSub}>실제 탭</div>
-              <div className={styles.resultNum}>{result.actual.toFixed(1)}</div>
+              <div className={styles.resultNum}><RollingNumber value={result.actual.toFixed(1)} /></div>
             </div>
           </div>
           <div className={styles.resultErrRow}>

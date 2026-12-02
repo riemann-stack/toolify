@@ -391,9 +391,9 @@
   margin: 0 0 8px;
 }
 .resultBig {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(48px, 10vw, 80px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -0.02em;
   line-height: 1;

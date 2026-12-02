@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './childHeight.module.css'
 import {
   Sex,
@@ -61,6 +62,8 @@ export default function ChildHeightClient() {
   useEffect(() => {
     const s = loadSaved()
     if (s) {
+      // 저장값 복원은 마운트 뒤 1회 — SSG HTML과 하이드레이션 불일치가 없게
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSex(s.sex)
       setFatherHeight(s.fatherHeight)
       setMotherHeight(s.motherHeight)
@@ -203,13 +206,12 @@ export default function ChildHeightClient() {
         <>
           {/* 주 히어로 — role="status" 1개 */}
           <div
-            className={styles.hero}
+            className={`${styles.hero} ui-receipt`}
             role="status"
-            style={{ borderColor: 'var(--accent)', background: 'var(--accent-dim)' }}
           >
             <div className={styles.heroLabel}>{sexLabel} 예상 성인 키</div>
             <div className={styles.heroNum}>
-              {result.th.toFixed(1)}
+              <RollingNumber value={result.th.toFixed(1)} />
               <span className={styles.heroNumUnit}>cm</span>
             </div>
             <div className={styles.heroSub}>

@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import { calcHouseAcquisitionTax, calcNonHouseAcquisitionTax } from '@/lib/krAcquisitionTax'
 import { calcBrokerageFee, ppmToPct, OFFICETEL_FEE, OTHER_PROPERTY_FEE, type BrokerageProperty } from '@/lib/krBrokerageFee'
@@ -920,10 +921,10 @@ export default function RealEstateClient() {
       )}
 
       {/* 히어로 — 세전 수익 */}
-      <div className={styles.hero} role="status">
+      <div className={`${styles.hero} ui-receipt`} role="status">
         <p className={styles.heroLead}>예상 세전 수익</p>
         <p className={`${styles.heroNum} ${isLoss ? styles.heroNumLoss : ''}`}>
-          {profitBeforeTax >= 0 ? '+' : ''}{fmtKRW(profitBeforeTax)}
+          {profitBeforeTax >= 0 ? '+' : ''}<RollingNumber value={fmtKRW(profitBeforeTax)} wrap />
         </p>
         <p className={styles.heroSub}>
           매입 {fmtKRW(price)} → 매도 {fmtKRW(salePrice)} · {holdMonths}개월 보유

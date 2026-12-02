@@ -52,13 +52,12 @@
   margin-top: 8px;
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(56px, 14vw, 96px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -2px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 30px rgba(184,133,218,0.20);
 }
 .heroUnit {
   font-size: clamp(20px, 5vw, 32px);

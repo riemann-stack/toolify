@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './wire.module.css'
 import {
   WIRE_SIZES, WIRE_KINDS, BREAKER_SIZES, baseAmpacity,
@@ -263,10 +264,10 @@ export default function WireClient() {
           </div>
 
           {/* 결과 카드 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{powerKw}kW · {voltage}V {phase === 'three' ? '삼상' : '단상'} · {LOAD_PF[load].label}</p>
             <p className={s.heroValue}>
-              예상 전류 <strong>{fmt(current, 1)} A</strong>
+              예상 전류 <strong><RollingNumber value={fmt(current, 1)} /> A</strong>
             </p>
             <p className={s.heroSub}>
               {current <= 0 ? (
@@ -489,10 +490,10 @@ export default function WireClient() {
           </div>
 
           {/* 강하 게이지 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>전압강하 (한도 {dropLimit}%)</p>
             <p className={s.heroValue}>
-              {fmt(dropV, 2)} V <strong>({fmt(dropPct, 2)}%)</strong>
+              <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
             </p>
             <p className={s.heroSub}>
               {dropPct <= dropLimit ? '✅ 한도 이내' : '⚠️ 한도 초과 — 한 단계 굵게'}

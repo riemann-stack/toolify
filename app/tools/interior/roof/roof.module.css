@@ -245,14 +245,14 @@
 }
 .heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(24px, 5vw, 32px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
   margin: 0 0 6px;
   letter-spacing: -0.02em;
 }
-.heroValue strong { color: var(--accent); }
+.heroValue strong { color: var(--accent); font-weight: 500; }
 .heroSubVal { color: var(--muted); font-size: 0.7em; font-weight: 600; margin-left: 4px; }
 .heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 .heroSub strong { color: var(--text); font-family: var(--font-sans); }

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useEffect } from 'react'
 import { todayStr } from '@/lib/date'
 import styles from './vat.module.css'
@@ -269,9 +270,9 @@ export default function VatClient() {
 
           {mainResult ? (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>{formatKRW(mainResult.total)}원</div>
+                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
                 <div className={styles.resultBreakdown}>
                   <div className={styles.breakdownRow}>
                     <span>공급가액</span>
@@ -518,10 +519,10 @@ export default function VatClient() {
 
           {netResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan}`}>
+              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`}>
                 <div className={styles.heroLabel}>청구해야 할 총 금액</div>
                 <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  {formatKRW(netResult.totalCharge)}원
+                  <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
                 </div>
                 <div className={styles.heroSub}>
                   실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·{' '}
@@ -753,7 +754,7 @@ export default function VatClient() {
 
           {gsResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple}`} role="status">
+              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>결과</div>
                 <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
                   {gsResult.recommendation}

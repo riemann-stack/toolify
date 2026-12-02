@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './golf-cost.module.css'
@@ -654,9 +655,9 @@ export default function GolfCostClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>오늘 라운딩 1인당 비용</div>
-        <div className={s.heroNum}>{fmt(perPerson)}</div>
+        <div className={s.heroNum}><RollingNumber value={fmtNum(perPerson)} />원</div>
         <div className={s.heroSub}>팀 총액 {fmt(teamTotal)} · {players}명 기준</div>
       </div>
 
@@ -922,7 +923,7 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
       </div>
 
       {/* 결과 */}
-      <div className={s.hero} role="status" style={{ borderColor: `color-mix(in srgb, ${result.recoColor} 67%, transparent)` }}>
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>
           <span style={{ color: result.recoColor, fontWeight: 700 }}>{result.recoLabel}</span>
         </div>

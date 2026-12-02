@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './tokenCounter.module.css'
 import {
   MODELS, SAMPLES, VENDOR_COLOR, PRICE_CHECKED, MAX_CONTEXT,
@@ -133,9 +134,9 @@ export default function TokenCounterClient() {
       </div>
 
       {/* 히어로 */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
-        <div className={s.heroNum}>{fmtTokens(heroTokens)}</div>
+        <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
         <div className={s.heroSub}>
           GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
           {' · '}Claude <strong>{fmtTokens(counts.claude.tokens)}</strong>

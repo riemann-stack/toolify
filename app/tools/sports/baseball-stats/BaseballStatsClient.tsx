@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './baseball-stats.module.css'
 import { KBO_SEASON_RECORDS, KBO_LEGENDS, KBO_RECORDS_CHECKED } from './kboRecords'
@@ -474,9 +475,9 @@ export default function BaseballStatsClient() {
           </div>
 
           {/* 히어로 */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>OPS</p>
-            <p className={styles.heroNum}>{calc.ops.toFixed(3)}</p>
+            <p className={styles.heroNum}><RollingNumber value={calc.ops.toFixed(3)} /></p>
             <span className={`${styles.heroBadge} ${opsLv.cls}`}>{opsLv.label}</span>
             <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 OPS+ 참고</p>
           </div>
@@ -684,9 +685,9 @@ export default function BaseballStatsClient() {
           </div>
 
           {/* 히어로 */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>ERA</p>
-            <p className={styles.heroNum}>{hasIp ? pcalc.era.toFixed(2) : '—'}</p>
+            <p className={styles.heroNum}>{hasIp ? <RollingNumber value={pcalc.era.toFixed(2)} /> : '—'}</p>
             {hasIp ? (
               <>
                 <span className={`${styles.heroBadge} ${eraLv.cls}`}>{eraLv.label}</span>
@@ -804,9 +805,9 @@ export default function BaseballStatsClient() {
                   ⚠️ 입력한 경기 수가 {league.name} 정규시즌({pace.total}경기)보다 많습니다. 더 줄어드는 환산은 의미가 없어 <strong>현재 기록을 그대로</strong> 시즌 예상으로 표시합니다.
                 </div>
               )}
-              <div className={styles.hero} role="status">
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <p className={styles.heroLead}>시즌 종료 예상 기록</p>
-                <p className={styles.heroNum}>{pace.projHits}<span style={{ fontSize: 18, color: 'var(--muted)', marginLeft: 6, verticalAlign: 'middle' }}>안타</span></p>
+                <p className={styles.heroNum}><RollingNumber value={String(pace.projHits)} /><span style={{ fontSize: 18, color: 'var(--muted)', marginLeft: 6, verticalAlign: 'middle' }}>안타</span></p>
                 <p style={{ marginTop: 8, fontSize: 15, color: 'var(--muted)' }}>
                   현재 페이스 × <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.ratio.toFixed(2)}</strong>
                 </p>

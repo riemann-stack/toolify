@@ -436,7 +436,7 @@ export default function CaffeineClient() {
       </Disclaimer>
 
       {/* ─── 메인 히어로: 현재 체내 카페인 ─── */}
-      <div className={s.heroCard} role="status">
+      <div className={`${s.heroCard} ui-receipt`} role="status">
         <div className={s.heroLabel}>현재 체내 카페인</div>
         {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
         <div className={s.heroNumRow} aria-live="off">

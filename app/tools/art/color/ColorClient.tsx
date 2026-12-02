@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import styles from './color.module.css'
@@ -511,10 +512,10 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
       </div>
 
       {/* 대비비 결과 */}
-      <div className={styles.contrastHero} role="status">
+      <div className={`${styles.contrastHero} ui-receipt`} role="status">
         <div className={styles.contrastValue}
           style={{ color: grade.level === 'AAA' || grade.level === 'AA' ? 'var(--success)' : grade.level === 'AA Large' ? 'var(--warning)' : 'var(--danger)' }}>
-          {fmtRatio(ratio)} : 1
+          <RollingNumber value={fmtRatio(ratio)} /> : 1
         </div>
         <div className={styles.contrastLabel}>WCAG 대비비 — 등급 {grade.level}</div>
         <p style={{ marginTop: 12, fontSize: 15, color: interpretation.color, lineHeight: 1.6 }}>

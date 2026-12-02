@@ -2,6 +2,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './knit-gauge.module.css'
 import {
   YARN_WEIGHTS, SIZES_FEMALE, SIZES_MALE, SIZES_KIDS, ALL_SIZES, BODY_PARTS,
@@ -384,12 +385,12 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 영웅 카드 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div className={s.heroPrimary}>
               <p className={s.heroLabel}>1cm 당</p>
               <p className={s.heroBig}>
-                <span className={s.heroNum}>{fmt(perCm.stsPerCm, 2)}</span> 코{' '}
-                × <span className={s.heroNum}>{fmt(perCm.rowsPerCm, 2)}</span> 단
+                <span className={s.heroNum}><RollingNumber value={fmt(perCm.stsPerCm, 2)} /></span> 코{' '}
+                × <span className={s.heroNum}><RollingNumber value={fmt(perCm.rowsPerCm, 2)} /></span> 단
               </p>
               <p className={s.heroSub}>
                 10×10cm 기준 <strong>{fmt(stsPer10cm, 1)}코 × {fmt(rowsPer10cm, 1)}단</strong>
@@ -503,7 +504,7 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 */}
-          <div className={s.heroCard}>
+          <div className={`${s.heroCard} ui-receipt`}>
             <div className={s.heroPrimary}>
               <p className={s.heroLabel}>내 게이지로 환산</p>
               <p className={s.heroBig} role="status">
@@ -511,8 +512,8 @@ export default function KnitGaugeClient() {
                   <span className={s.heroNum}>—</span>
                 ) : (
                   <>
-                    <span className={s.heroNum}>{conversion.newSts}</span> 코{' '}
-                    × <span className={s.heroNum}>{conversion.newRows}</span> 단
+                    <span className={s.heroNum}><RollingNumber value={String(conversion.newSts)} /></span> 코{' '}
+                    × <span className={s.heroNum}><RollingNumber value={String(conversion.newRows)} /></span> 단
                   </>
                 )}
               </p>
@@ -818,14 +819,14 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 */}
-          <div className={s.heroCard}>
+          <div className={`${s.heroCard} ui-receipt`}>
             <div className={s.heroPrimary}>
               <p className={s.heroLabel}>
                 {widthIsCircumference ? '시작 코 수 (둘레 한 바퀴) × 총 단 수' : '시작 코 수 (한 장) × 총 단 수'}
               </p>
               <p className={s.heroBig} role="status">
-                <span className={s.heroNum}>{sizeResult.sts}</span> 코{' '}
-                × <span className={s.heroNum}>{sizeResult.rows}</span> 단
+                <span className={s.heroNum}><RollingNumber value={String(sizeResult.sts)} /></span> 코{' '}
+                × <span className={s.heroNum}><RollingNumber value={String(sizeResult.rows)} /></span> 단
               </p>
               <p className={s.heroSub}>
                 {widthIsCircumference ? '둘레' : '폭'} {fmt(widthCm, 1)} × 길이 {fmt(heightCm, 1)} cm

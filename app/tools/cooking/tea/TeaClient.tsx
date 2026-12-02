@@ -4,6 +4,7 @@
 import { useEffect, useId, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './tea.module.css'
 import {
   TEAS, VESSELS, STRENGTHS, COLD_GUIDES,
@@ -284,7 +285,7 @@ export default function TeaClient() {
 
           {/* 메인 결과 — 냉침 OFF/ON 분기 */}
           {coldOn ? (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {coldGuide.label}</p>
               <div className={s.heroResult}>
                 <div className={s.heroBlock}>
@@ -307,20 +308,20 @@ export default function TeaClient() {
               </p>
             </div>
           ) : (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {STRENGTHS[strength].emoji} {STRENGTHS[strength].label}</p>
               <div className={s.heroResult}>
                 <div className={s.heroBlock}>
                   <span className={s.heroBlockLabel}>물 온도</span>
-                  <strong className={s.heroBlockValue}>{tempReco.min}~{tempReco.max}°C</strong>
+                  <strong className={s.heroBlockValue}><RollingNumber value={`${tempReco.min}~${tempReco.max}`} />°C</strong>
                 </div>
                 <div className={s.heroBlock}>
                   <span className={s.heroBlockLabel}>1탕 시간</span>
-                  <strong className={s.heroBlockValue}>{fmtTime(timeReco)}</strong>
+                  <strong className={s.heroBlockValue}><RollingNumber value={fmtTime(timeReco)} /></strong>
                 </div>
                 <div className={s.heroBlock}>
                   <span className={s.heroBlockLabel}>권장 물</span>
-                  <strong className={s.heroBlockValue}>{recoWater}ml</strong>
+                  <strong className={s.heroBlockValue}><RollingNumber value={String(recoWater)} />ml</strong>
                 </div>
               </div>
               <p className={s.heroSub} style={{ marginTop: 12 }}>

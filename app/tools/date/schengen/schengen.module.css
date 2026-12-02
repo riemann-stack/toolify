@@ -126,9 +126,9 @@
 }
 .heroLead { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 11vw, 60px);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0 0 8px;

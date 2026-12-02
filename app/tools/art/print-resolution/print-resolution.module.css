@@ -131,14 +131,14 @@
 }
 .heroLead { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(26px, 7vw, 36px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
   letter-spacing: -0.02em;
   margin: 0;
 }
-.heroValue strong { font-weight: 800; }
+.heroValue strong { font-weight: 500; }
 .heroSub { font-size: 15px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
 .hintBox {
   margin-top: 16px;

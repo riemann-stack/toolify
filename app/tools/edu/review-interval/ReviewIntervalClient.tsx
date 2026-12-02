@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useEffect, useMemo, useState } from 'react'
 import s from './review-interval.module.css'
@@ -590,7 +591,7 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {simpleSchedule.length > 0 && (
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLead}>다음 복습일</p>
                 <p className={s.heroNum}>{fmtKorean(simpleSchedule[0].date)}</p>
                 <p className={s.heroSub}>
@@ -713,7 +714,7 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {!mounted ? null : sm2Result.dateValid ? (
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLead}>다음 복습일</p>
                 <p className={s.heroNum}>{fmtKorean(sm2Result.nextDate)}</p>
                 <p className={s.heroSub}>
@@ -976,9 +977,9 @@ export default function ReviewIntervalClient() {
 
           {examPlan && !('error' in examPlan) && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLead}>일별 권장 학습량</p>
-                <p className={s.heroNum}>매일 신규 {examPlan.newItemsPerDay}개</p>
+                <p className={s.heroNum}>매일 신규 <RollingNumber value={String(examPlan.newItemsPerDay)} />개</p>
                 <p className={s.heroSub}>
                   <strong>D-{examPlan.daysLeft}</strong> · 일평균 약 {examPlan.itemsPerDay}개 처리 · 하루 {dailyHours}시간 권장
                 </p>

@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './fermi-estimate.module.css'
 
@@ -438,10 +439,10 @@ export default function FermiEstimateClient() {
     // 계산식 문자열
     const calcStr = vars.map(v => `${v.name} ${formatNumber(v.value)}`).join(' × ')
     return (
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <p className={s.heroLead}>{question || '추정 결과'} (기준 시나리오)</p>
         <div>
-          <span className={s.heroNum}>약 {f.value}</span>
+          <span className={s.heroNum}>약 <RollingNumber value={f.value} /></span>
           <span className={s.heroUnit}>{f.unit}{resultUnit && ` ${resultUnit}`}</span>
         </div>
         <p className={s.heroSub}>

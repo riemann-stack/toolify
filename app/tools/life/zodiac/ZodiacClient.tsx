@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './zodiac.module.css'
 import {
   getZodiacByYear,
@@ -209,7 +210,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
           {profile ? (
             <>
               {/* ★ 통합 프로필 카드 (NEW) */}
-              <div className={styles.profileCard} role="status" aria-live="polite">
+              <div className={`${styles.profileCard} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.profileTitle}>
                   {profile.year}년 {profile.month}월 {profile.day}일 (양력)
                 </div>
@@ -422,11 +423,11 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 compatResult.overall >= 4 ? styles.compatScoreCardSamhap :
                 compatResult.overall >= 3 ? styles.compatScoreCardOk :
                 styles.compatScoreCardChung
-              }`} role="status" aria-live="polite">
+              } ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.compatScoreLabel}>종합 궁합 (재미용)</div>
                 <div className={styles.compatScoreNum}
                   style={{ color: compatResult.overall >= 4 ? 'var(--emerald-600)' : compatResult.overall >= 3 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
-                  {compatResult.overall.toFixed(1)} / 5.0
+                  <RollingNumber value={compatResult.overall.toFixed(1)} /> / 5.0
                 </div>
                 <div className={styles.starRow} role="img" aria-label={`5점 만점에 ${compatResult.overall.toFixed(1)}점`}>
                   {[1, 2, 3, 4, 5].map(n => (

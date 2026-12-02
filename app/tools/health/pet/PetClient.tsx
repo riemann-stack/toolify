@@ -1,5 +1,6 @@
 'use client'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import styles from './pet.module.css'
 import {
@@ -284,10 +285,10 @@ function DogTab() {
       </div>
 
       {/* 결과 */}
-      <div className={styles.heroCard} role="status">
+      <div className={`${styles.heroCard} ui-receipt`} role="status">
         <div className={styles.heroLeft}>
           <div className={styles.heroTop}>
-            <span className={styles.heroNum}>{result.humanAge}</span>
+            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
             <span className={styles.heroUnit}>세</span>
           </div>
           <div className={styles.heroSub}>사람 나이 환산</div>
@@ -480,10 +481,10 @@ function CatTab() {
       </div>
 
       {/* 결과 */}
-      <div className={styles.heroCard} role="status">
+      <div className={`${styles.heroCard} ui-receipt`} role="status">
         <div className={styles.heroLeft}>
           <div className={styles.heroTop}>
-            <span className={styles.heroNum}>{result.humanAge}</span>
+            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
             <span className={styles.heroUnit}>세</span>
           </div>
           <div className={styles.heroSub}>사람 나이 환산</div>

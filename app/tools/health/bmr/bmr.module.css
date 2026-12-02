@@ -246,8 +246,8 @@
   margin-bottom: 6px;
 }
 .heroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(48px, 12vw, 80px);
   letter-spacing: -2px;
   line-height: 1;
@@ -255,8 +255,8 @@
 }
 .heroNumUnit { font-size: 0.32em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
 .heroSub2 {
-  font-family: var(--font-sans);
-  font-weight: 700;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(28px, 8vw, 44px);
   letter-spacing: -1px;
   line-height: 1;

@@ -38,8 +38,13 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
+  white-space: nowrap;
 }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
+}
+/* 360px: 5칸 탭 글자칸 54px < '순서·자리' 55px → 좌우 여백만 줄여 한 줄 유지(위 540px 규칙은 이 기본 규칙에 덮여 쓰이지 않는다) */
+@media (max-width: 400px) {
+  .tabBtn { padding-left: 2px; padding-right: 2px; }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
 .tabActiveWeight { background: rgba(161,98,7,0.18);   color: var(--yellow-700); font-weight: 700; }

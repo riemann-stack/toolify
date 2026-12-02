@@ -438,9 +438,9 @@
   text-align: center;
 }
 .contrastValue {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 56px;
+  font-family: var(--font-num);
+  font-weight: 500;
+  font-size: clamp(40px, 14vw, 56px); /* DM Mono(0.6em 고정폭)에서 '21.00 : 1'이 360px 카드에 한 줄로 들어가게 */
   letter-spacing: -1px;
   margin-bottom: 6px;
 }

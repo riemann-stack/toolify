@@ -245,7 +245,7 @@ export default function ScaleClient() {
       {/* ════════ 탭 1: 스케일 ════════ */}
       {tab === 'scale' && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
             <p className={s.heroValue}>
               {scaleNotesNames.join(' - ')}
@@ -408,7 +408,7 @@ export default function ScaleClient() {
             </div>
           ) : (
             <>
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLabel}>{spelling.rootName} {scale.label} 다이어토닉</p>
                 <p className={s.heroValue}>
                   {diatonics.map((d) => d.name).join(' · ')}

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useId, useMemo, useState } from 'react'
 import s from './sound-speed.module.css'
 import {
@@ -245,10 +246,10 @@ export default function SoundSpeedClient() {
           </div>
 
           {/* HERO — "안전 등급"은 표시하지 않는다: 천둥이 들리면 거리 무관 위험권(NWS) */}
-          <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+          <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
             <p className={s.heroLead}>번개와의 거리 (참고용)</p>
             <div>
-              <span className={s.heroNum}>{thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)}</span>
+              <span className={s.heroNum}><RollingNumber value={thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)} /></span>
               <span className={s.heroUnit}>{thunderResult.distKm < 1 ? 'm' : 'km'}</span>
             </div>
             <p className={s.heroSub}>
@@ -615,10 +616,10 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                 <p className={s.heroLead}>에코 지연 시간</p>
                 <div>
-                  <span className={s.heroNum}>{echoSimple.delayMs.toFixed(0)}</span>
+                  <span className={s.heroNum}><RollingNumber value={echoSimple.delayMs.toFixed(0)} /></span>
                   <span className={s.heroUnit}>ms</span>
                 </div>
                 <p className={s.heroSub}>
@@ -716,10 +717,10 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral}`}>
+              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                 <p className={s.heroLead}>잔향 시간 RT60 (간이 추정)</p>
                 <div>
-                  <span className={s.heroNum}>{rt60Result.rt60.toFixed(2)}</span>
+                  <span className={s.heroNum}><RollingNumber value={rt60Result.rt60.toFixed(2)} /></span>
                   <span className={s.heroUnit}>초</span>
                 </div>
                 <p className={s.heroSub}>

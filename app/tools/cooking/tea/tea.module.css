@@ -208,9 +208,9 @@
   letter-spacing: 0.04em;
 }
 .heroBlockValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(18px, 4vw, 24px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
 }
 

@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './pipe.module.css'
 import {
   PIPE_SIZES, MATERIALS, FITTINGS, FLOW_GUIDES,
@@ -212,12 +213,12 @@ export default function PipeClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>
               {matMeta.label} · {size}
             </p>
             <p className={s.heroValue}>
-              외경 OD <strong>{fmt(dim.od, 2)} mm</strong>
+              외경 OD <strong><RollingNumber value={fmt(dim.od, 2)} /> mm</strong>
             </p>
             <p className={s.heroSub}>
               내경 ID {fmt(dim.id, 2)} mm · 두께 {fmt(dim.t, 2)} mm
@@ -290,9 +291,9 @@ export default function PipeClient() {
             </div>
           </div>
 
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{size} ({meta.inch} · {meta.dn}) 재질별 외경 비교</p>
-            <p className={s.heroValue}><strong>최대 {fmt(odSpread, 2)} mm 차이</strong></p>
+            <p className={s.heroValue}><strong>최대 <RollingNumber value={fmt(odSpread, 2)} /> mm 차이</strong></p>
             <p className={s.heroSub}>같은 호칭이지만 재질·표준에 따라 외경 다름</p>
           </div>
 
@@ -505,9 +506,9 @@ export default function PipeClient() {
           </div>
 
           {flow && (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLabel}>{flowMatMeta.label} {flowSize}{flowGrade && flowMatMeta.grades ? ` (${flowMatMeta.grades.find((g) => g.id === flowGrade)?.label ?? ''})` : ''} · 유속 {velExceeded ? VEL_MAX : velocity} m/s</p>
-              <p className={s.heroValue}><strong>{fmt(flow.lpm, 1)} L/min</strong></p>
+              <p className={s.heroValue}><strong><RollingNumber value={fmt(flow.lpm, 1)} /> L/min</strong></p>
               <p className={s.heroSub}>
                 = {fmt(flow.m3h, 2)} m³/h · 단면적 {fmt(Math.PI * Math.pow(flowDim.id / 2, 2), 0)} mm²
               </p>

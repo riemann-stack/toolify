@@ -59,7 +59,7 @@
 
 /* 유효숫자 큰 표시 */
 .sigBig { display: flex; align-items: baseline; gap: 6px; }
-.sigNum { font-family: var(--font-sans); font-size: 40px; font-weight: 800; color: var(--teal-600); line-height: 1; }
+.sigNum { font-family: var(--font-num); font-size: 40px; font-weight: 500; color: var(--teal-600); line-height: 1; }
 .sigUnit { font-size: 16px; color: var(--muted); font-weight: 700; }
 .sigNa { font-size: 20px; color: var(--muted); font-weight: 700; }
 
@@ -96,7 +96,7 @@
 
 /* 측정값 ± 오차 큰 표시 */
 .measureBig {
-  font-family: var(--font-sans); font-size: 24px; font-weight: 800;
+  font-family: var(--font-num); font-size: 24px; font-weight: 500;
   color: var(--text); text-align: center; padding: 8px 0;
   word-break: break-all;
 }

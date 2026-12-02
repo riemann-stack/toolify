@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo } from 'react'
 import styles from './compound.module.css'
 import {
@@ -329,9 +330,9 @@ export default function CompoundClient() {
       ) : (
         <>
           {/* 1. 메인 결과 — 최종 자산 */}
-          <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+          <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
             <div className={styles.heroLabel}>{yearsNum}년 후 최종 금액</div>
-            <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>{formatEok(result.finalValue)}</div>
+            <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatEok(result.finalValue)} wrap /></div>
             <div className={styles.heroSub}>
               원금 {formatEok(result.totalContribution)} + 수익 {formatEok(result.totalInterest)}
             </div>

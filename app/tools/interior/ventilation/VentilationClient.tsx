@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './ventilation.module.css'
 import {
@@ -217,11 +218,10 @@ export default function VentilationClient() {
       {/* ─── 탭 1: 환기량 ─── */}
       {tab === 'main' && main && (
         <>
-          <div className={styles.hero} role="status"
-            style={{ borderColor: 'rgba(234,88,12,0.40)', background: 'rgba(234,88,12,0.06)' }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>필요 환기량</div>
             <div className={styles.heroNum} style={{ color: '#E89757' }}>
-              {fmt(main.requiredAirflow)}<span className={styles.heroNumUnit}>㎥/h</span>
+              <RollingNumber value={fmt(main.requiredAirflow)} /><span className={styles.heroNumUnit}>㎥/h</span>
             </div>
             <div className={styles.heroSub}>
               {SPACE_STANDARDS.find(s => s.id === spaceTypeId)?.name} · 부피 {fmt(main.volume, 1)}㎥ · 목표 {targetAch.toFixed(1)} ACH
@@ -281,11 +281,10 @@ export default function VentilationClient() {
             🌀 <strong>공기청정기 CADR</strong>는 미국 AHAM 표준 (㎥/h). 한국 공기청정기는 <strong>표시면적(㎡)</strong>으로 표기하며 본 계산기가 환산합니다.
           </div>
 
-          <div className={styles.hero} role="status"
-            style={{ borderColor: 'rgba(8,145,178,0.40)', background: 'rgba(8,145,178,0.06)' }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>권장 CADR</div>
             <div className={styles.heroNum} style={{ color: '#0891B2' }}>
-              {fmt(cadr.minCadr)}~{fmt(cadr.idealCadr)}<span className={styles.heroNumUnit}>㎥/h</span>
+              <RollingNumber value={fmt(cadr.minCadr)} />~<RollingNumber value={fmt(cadr.idealCadr)} /><span className={styles.heroNumUnit}>㎥/h</span>
             </div>
             <div className={styles.heroSub}>
               한국 공기청정기 표시면적 ≈ <strong style={{ color: '#0891B2' }}>{cadr.displayAreaApprox}㎡</strong> 제품 권장
@@ -334,11 +333,10 @@ export default function VentilationClient() {
             </p>
           </div>
 
-          <div className={styles.hero} role="status"
-            style={{ borderColor: `${perf.efficiencyColor}50`, background: `${perf.efficiencyColor}0F` }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>현재 ACH</div>
             <div className={styles.heroNum} style={{ color: perf.efficiencyColor }}>
-              {perf.currentAch.toFixed(2)}<span className={styles.heroNumUnit}>회/h</span>
+              <RollingNumber value={perf.currentAch.toFixed(2)} /><span className={styles.heroNumUnit}>회/h</span>
             </div>
             <div className={styles.heroSub}>
               {perf.currentAch > 0
@@ -423,11 +421,10 @@ export default function VentilationClient() {
 
           {window && (
             <>
-              <div className={styles.hero} role="status"
-                style={{ borderColor: 'rgba(16,185,129,0.40)', background: 'rgba(16,185,129,0.06)' }}>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{window.modeName} · 바람 {window.windName} · {window.cycles}회 교체</div>
                 <div className={styles.heroNum} style={{ color: '#059669', fontSize: 'clamp(36px, 9vw, 52px)' }}>
-                  {window.minMinutes}~{window.maxMinutes}<span className={styles.heroNumUnit}>분</span>
+                  <RollingNumber value={String(window.minMinutes)} />~<RollingNumber value={String(window.maxMinutes)} /><span className={styles.heroNumUnit}>분</span>
                 </div>
                 <div className={styles.heroSub}>
                   1회 교체당 {window.perCycle.min}~{window.perCycle.max}분
@@ -505,11 +502,10 @@ export default function VentilationClient() {
 
           {co2 && occupants > 0 && (
             <>
-              <div className={styles.hero} role="status"
-                style={{ borderColor: `${co2.riskLevel.color}50`, background: `${co2.riskLevel.color}0F` }}>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>추정 CO₂ 농도</div>
                 <div className={styles.heroNum} style={{ color: co2.riskLevel.color }}>
-                  {fmt(co2.estimatedPpm)}<span className={styles.heroNumUnit}>ppm</span>
+                  <RollingNumber value={fmt(co2.estimatedPpm)} /><span className={styles.heroNumUnit}>ppm</span>
                 </div>
                 <div className={styles.heroSub}>
                   {co2Duration}분 체류 추정 · 외부 공기(420 ppm) +{fmt(co2.ppmIncrease)}

@@ -13,6 +13,7 @@ import {
   COMP_RURAL_RATE,
   type HouseCount,
 } from '@/lib/krPropertyTax'
+import RollingNumber from '@/components/RollingNumber'
 import s from './propertyHoldingTax.module.css'
 
 const STORAGE_KEY = 'youtil:property-holding-tax:inputs-v1'
@@ -422,10 +423,10 @@ export default function PropertyHoldingTaxClient() {
         </div>
       ) : (
         <>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>연간 총 보유세 (재산세 + 종합부동산세, 추정)</p>
             <p className={s.heroValue} role="status">
-              {fmtWon(r.total)}
+              <RollingNumber value={fmtWon(r.total)} wrap />
               <span className={s.heroUnit}>원</span>
             </p>
             <div className={s.badges}>

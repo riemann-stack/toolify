@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './cost-rate.module.css'
 
 /* ─────────────────────────────────────────────────────────
@@ -533,19 +534,19 @@ export default function CostRateClient() {
       {/* ──────────────────────── 탭 1: 원가율 계산 결과 ──────────────────────── */}
       {tab === 'main' && price > 0 && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>
               <strong style={{ color: 'var(--text)' }}>{menuName}</strong>의 기본 원가율은 <strong style={{ color: 'var(--cyan-600)' }}>{basicCostRate.toFixed(1)}%</strong>입니다.{useDelivery && <> 배달 수수료·포장비를 반영하면 <strong style={{ color: 'var(--accent)' }}>{realCostRate.toFixed(1)}%</strong>까지 올라갑니다.</>}
             </p>
             <div className={styles.heroDual}>
               <div>
                 <p className={styles.heroDualLabel}>기본 원가율 (재료비만)</p>
-                <p className={`${styles.heroDualNum} ${styles.basic}`}>{basicCostRate.toFixed(1)}%</p>
+                <p className={`${styles.heroDualNum} ${styles.basic}`}><RollingNumber value={basicCostRate.toFixed(1)} />%</p>
               </div>
               <span className={styles.heroDualSep}>→</span>
               <div>
                 <p className={styles.heroDualLabel}>실질 원가율 (전체)</p>
-                <p className={`${styles.heroDualNum} ${realCostRate >= 50 ? styles.danger : realCostRate >= 40 ? styles.warn : styles.real}`}>{realCostRate.toFixed(1)}%</p>
+                <p className={`${styles.heroDualNum} ${realCostRate >= 50 ? styles.danger : realCostRate >= 40 ? styles.warn : styles.real}`}><RollingNumber value={realCostRate.toFixed(1)} />%</p>
               </div>
             </div>
           </div>
@@ -660,10 +661,10 @@ export default function CostRateClient() {
 
           {reverseResult && reverseResult.possible ? (
             <>
-              <div className={styles.netCard} role="status">
+              <div className={`${styles.netCard} ui-receipt`} role="status">
                 <p className={styles.netCardLabel}>목표 {reverseBasis === 'ingredient' ? '재료' : '실질'} 원가율 {targetCostRate}% 를 위한 필요 판매가</p>
                 <p className={styles.netCardValue}>
-                  {fmt(reverseResult.exact)}<span style={{ fontSize: 20, color: 'var(--muted)', marginLeft: 4 }}>원</span>
+                  <RollingNumber value={fmt(reverseResult.exact)} /><span style={{ fontSize: 20, color: 'var(--muted)', marginLeft: 4 }}>원</span>
                 </p>
                 <p className={styles.netCardSub}>약 {fmtKRW(reverseResult.exact)}</p>
               </div>

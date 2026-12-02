@@ -237,7 +237,7 @@ export default function CustomsClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status" aria-live="polite" style={{ borderColor: result.isDutyFree ? 'rgba(13, 148, 136, 0.4)' : 'rgba(219, 39, 119, 0.4)' }}>
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
             <p className={s.heroLabel}>
               {country.flag} {country.shortName} · {item.emoji} {item.label}
             </p>

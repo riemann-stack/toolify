@@ -5,6 +5,7 @@
    ─ 시즌 모드(팀당 38경기 등 긴 리그): 현재 승점·PPG로 최종 승점 예측, 목표 승점 승무패 조합, 라이벌 추격.
      조별리그 잔여 경기 전수 계산(경우의 수 탭)과는 알고리즘이 달라 별도 탭으로 둔다. 계산 로직은 원본 그대로. */
 import { useMemo, useState, type InputHTMLAttributes } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './season.module.css'
 
 /* ─────────────────────────────────────────────────────────
@@ -492,10 +493,10 @@ export default function SeasonTab() {
       {/* ─────────────────────────── 탭 1: 승점 계산 ─────────────────────────── */}
       {tab === 'main' && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>현재 승점</p>
             <p className={styles.heroNum}>
-              {stats.points}<span className={styles.heroUnit}>점</span>
+              <RollingNumber value={String(stats.points)} /><span className={styles.heroUnit}>점</span>
             </p>
           </div>
 
@@ -594,7 +595,7 @@ export default function SeasonTab() {
             />
           </div>
 
-          <div className={styles.feasibilityCard}>
+          <div className={`${styles.feasibilityCard} ui-receipt`}>
             <span className={`${styles.feasibilityBadge} ${feasibility.cls}`}>{feasibility.label}</span>
             {targetAnalysis.status === 'achieved' ? (
               <>

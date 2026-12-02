@@ -577,7 +577,7 @@ export default function LaundryDryClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={styles.hero}>
+      <div className={`${styles.hero} ui-receipt`}>
         <div className={styles.heroLabel}>예상 건조 시간</div>
         <div className={styles.heroRow}>
           <div className={styles.heroBlock}>
@@ -774,7 +774,7 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
       {best ? (
         <>
           {/* 최우선 추천 */}
-          <div className={styles.hero}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>⭐ 최우선 추천 조합</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
               {best.combo.map(id => {
@@ -942,7 +942,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
 
       {scenarios && minutesAvailable !== null && scenarios.fastest ? (
         <>
-          <div className={styles.hero}>
+          <div className={`${styles.hero} ui-receipt`}>
             <div className={styles.heroLabel}>목표 시간까지</div>
             <div className={styles.heroNumMain}>
               {scenarios.fastest.minutes <= minutesAvailable

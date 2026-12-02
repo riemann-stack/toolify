@@ -115,8 +115,8 @@
 .heroSwitchActive { background: var(--accent-strong); color: #fff; }
 .hero { line-height: 1.05; }
 .heroNum {
-  font-family: var(--font-sans);
-  font-size: clamp(44px, 11vw, 72px); font-weight: 800;
+  font-family: var(--font-num);
+  font-size: clamp(44px, 11vw, 72px); font-weight: 500;
   color: var(--accent-ink); letter-spacing: -2px;
 }
 .heroUnit { font-size: 0.36em; font-weight: 700; color: var(--muted); margin-left: 6px; letter-spacing: 0; }

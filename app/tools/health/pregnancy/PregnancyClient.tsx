@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './pregnancy.module.css'
 import {
   InputMode, CYCLE_LENGTHS, FETAL_SIZE_COMPARISON,
@@ -325,11 +326,11 @@ export default function PregnancyClient() {
               ⚠️ <strong>임신 {result.currentWeek}주는 정상 분만 범위(보통 37~42주)를 벗어납니다.</strong> 입력한 날짜·입력 방식을 다시 확인하세요. 실제로 예정일이 지났다면 즉시 산부인과 진료가 필요합니다.
             </div>
           )}
-          <div className={styles.heroCard} role="status">
+          <div className={`${styles.heroCard} ui-receipt`} role="status">
             <div className={styles.heroLabel}>
               {babyName ? `🤱 ${babyName}` : '현재 임신 주수'}
             </div>
-            <div className={styles.heroNum}>{result.currentWeek}주 {result.currentDay}일</div>
+            <div className={styles.heroNum}><RollingNumber value={String(result.currentWeek)} />주 <RollingNumber value={String(result.currentDay)} />일</div>
             <div className={styles.heroSub}>
               {result.isPast
                 ? '출산 예정일이 지났습니다 🎉'
@@ -676,9 +677,9 @@ export default function PregnancyClient() {
                   ⚠️ <strong>현재 {reverseResult.currentWeek}주는 정상 범위를 벗어납니다.</strong> 입력한 출산 예정일을 다시 확인하세요.
                 </div>
               )}
-              <div className={styles.heroCard}>
+              <div className={`${styles.heroCard} ui-receipt`}>
                 <div className={styles.heroLabel}>예정일 {fmtDateKo(reverseResult.dueDate)} 기준</div>
-                <div className={styles.heroNum}>{reverseResult.currentWeek}주 {reverseResult.currentDay}일</div>
+                <div className={styles.heroNum}><RollingNumber value={String(reverseResult.currentWeek)} />주 <RollingNumber value={String(reverseResult.currentDay)} />일</div>
                 <div className={styles.heroSub}>
                   {reverseResult.isPast ? '예정일이 지났습니다' : `D-${reverseResult.daysToDue}`}
                 </div>

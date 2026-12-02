@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './microwave.module.css'
 import {
   POWER_OPTIONS, FOODS, TEMPS, VESSELS, GOLDEN_TIPS,
@@ -339,10 +340,10 @@ export default function MicrowaveClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{refW}W {fmtSec(refSecTotal)} → {myW}W</p>
             <p className={s.heroValue}>
-              <strong>{fmtSec(convertedSec)}</strong>
+              <strong><RollingNumber value={fmtSec(convertedSec)} /></strong>
             </p>
             <p className={s.heroSub}>
               차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
@@ -503,10 +504,10 @@ export default function MicrowaveClient() {
                 </div>
               </div>
 
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLabel}>{food.emoji} {food.label} · {qtyLabel}</p>
                 <p className={s.heroValue}>
-                  <strong>{fmtSec(foodConverted)}</strong>
+                  <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
                 </p>
                 <p className={s.heroSub}>
                   {food.defrostMode

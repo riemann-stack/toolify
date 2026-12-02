@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './sleep-debt.module.css'
@@ -419,11 +420,11 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
       </Disclaimer>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={s.heroCard} role="status">
+      <div className={`${s.heroCard} ui-receipt`} role="status">
         <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
         <div className={s.heroNumRow}>
           <span className={s.heroNum} style={{ color: debtStatus.color }}>
-            {analysis.totalDebt.toFixed(1)}
+            <RollingNumber value={analysis.totalDebt.toFixed(1)} />
           </span>
           <span className={s.heroUnit}>시간</span>
         </div>

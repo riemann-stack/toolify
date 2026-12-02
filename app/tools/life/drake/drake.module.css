@@ -101,7 +101,7 @@
   text-transform: uppercase; margin-bottom: 6px;
 }
 .heroNum {
-  font-family: var(--font-sans); font-weight: 800;
+  font-family: var(--font-num); font-weight: 500;
   font-size: clamp(48px, 12vw, 96px); line-height: 1;
   letter-spacing: -2px;
   background: linear-gradient(180deg, var(--text), var(--muted));

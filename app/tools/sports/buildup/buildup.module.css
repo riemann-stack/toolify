@@ -209,9 +209,9 @@
 }
 .heroLabel { font-size: 14px; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.04em; }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(28px, 7vw, 42px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   margin: 0 0 8px;
   line-height: 1.1;

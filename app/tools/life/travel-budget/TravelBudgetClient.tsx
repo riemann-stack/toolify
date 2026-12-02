@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './travelBudget.module.css'
 import {
   CITIES, STYLES, SEASONS, AIRLINES, REGION_LABELS,
@@ -445,10 +446,10 @@ export default function TravelBudgetClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status" aria-live="polite">
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
             <p className={s.heroLabel}>{city.flag} {city.shortName} · {STYLES.find((s) => s.id === style)!.label} · {inp.days}일 · {inp.people}명</p>
             <p className={s.heroValue}>
-              총 <strong>{fmtMan(result.total)}</strong>
+              총 <strong><RollingNumber value={fmtMan(result.total)} /></strong>
             </p>
             <p className={s.heroSub}>
               1인 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson)}</strong>
@@ -568,10 +569,10 @@ export default function TravelBudgetClient() {
       {/* ════════ 탭 3: 항목 진단 ════════ */}
       {tab === 'diagnose' && (
         <>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>본인 입력 vs {city.shortName} {STYLES.find((s) => s.id === style)!.label} 평균</p>
             <p className={s.heroValue}>
-              {vsAvgPct > 0 ? '+' : ''}<strong>{vsAvgPct.toFixed(0)}%</strong>
+              {vsAvgPct > 0 ? '+' : ''}<strong><RollingNumber value={vsAvgPct.toFixed(0)} />%</strong>
             </p>
             <p className={s.heroSub}>
               본인 1인 {fmtMan(myPerPerson)} · 평균 약 {fmtMan(avgPerPerson)}

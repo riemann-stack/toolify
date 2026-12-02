@@ -217,7 +217,7 @@
 /* 결과 히어로 */
 .heroCard { background: var(--bg2); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: var(--radius-card); padding: 24px; text-align: center; }
 .heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(24px, 5vw, 40px); font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+.heroNum { font-family: var(--font-num); font-size: clamp(24px, 5vw, 40px); font-weight: 500; color: var(--accent); letter-spacing: -1px; }
 
 /* 페이스 정보 3종 */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }

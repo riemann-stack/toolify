@@ -216,6 +216,8 @@
   line-height: 1.05;
   word-break: keep-all;
 }
+/* 금액 줄(증여세·상속세)만 결과 숫자 서체 — 상속인 수·'유리한 쪽' 글자 줄은 그대로 */
+.heroNumAmount { font-family: var(--font-num); font-weight: 500; }
 .heroSub {
   font-size: 15px;
   color: var(--muted);

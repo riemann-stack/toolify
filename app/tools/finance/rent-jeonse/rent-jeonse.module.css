@@ -26,15 +26,16 @@
   min-width: 0;
   font-family: var(--font-sans);
 }
-/* 좁은 화면(≤360px)에서 긴 탭 라벨 줄바꿈 — 전역 가로 스크롤 방지 */
-@media (max-width: 360px) {
-  .tab {
-    white-space: normal;
-    word-break: keep-all;
-    font-size: 14px;
-    padding: 9px 4px;
-    line-height: 1.25;
-  }
+/* 좁은 화면: '가이드·체크리스트'까지 탭 3개를 한 줄로 (≤360px에서 두 줄, 361~458px에서 버튼 밖으로 넘치던 것) */
+@media (max-width: 460px) {
+  .tab { font-size: 14px; padding: 10px 4px; }
+}
+@media (max-width: 400px) {
+  .tab { font-size: 13px; padding: 10px 2px; }
+}
+/* 360px보다 좁으면 예전처럼 두 줄로 접는다(버튼 밖으로 넘치지 않게) */
+@media (max-width: 359px) {
+  .tab { white-space: normal; word-break: keep-all; line-height: 1.25; }
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
 }
@@ -137,11 +138,17 @@
   color: var(--text);
   font-family: var(--font-sans);
 }
+/* 좁은 폰: '월 임대료'·'기회비용 기대수익률'이 입력칸 옆 한 줄에 들게 (더 긴 라벨은 그대로 줄바꿈) */
+@media (max-width: 400px) {
+  .numberRow { gap: 4px; }
+  .numberRow > label { font-size: 14px; }
+}
 .compactInputWrap {
   display: flex;
   align-items: center;
   gap: 6px;
 }
+@media (max-width: 400px) { .compactInputWrap { gap: 4px; } }
 .compactInputWrap span {
   font-size: 13px;
   color: var(--muted);

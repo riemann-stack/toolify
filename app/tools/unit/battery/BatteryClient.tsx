@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './battery.module.css'
 
 // ──────────────────────────────────────
@@ -331,12 +332,12 @@ export default function BatteryClient() {
           flight.status === 'empty' ? styles.flightEmpty :
           flight.status === 'safe' ? styles.flightSafe :
           flight.status === 'warning' ? styles.flightWarn : styles.flightBanned
-        }`}
+        } ui-receipt`}
       >
         {flight.status !== 'empty' && (
           <div className={styles.flightStdTag}>{std.region} 기준</div>
         )}
-        <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : `${formatNumber(result.wh)} Wh`}</div>
+        <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : <><RollingNumber value={formatNumber(result.wh)} /> Wh</>}</div>
         <div className={styles.flightTitle}>{flight.label}</div>
         <div className={styles.flightDesc}>
           {flight.base}{std.qty(flight.status) ? ' ' + std.qty(flight.status) : ''}

@@ -5,6 +5,7 @@
    ─ 탭 콘텐츠라 자체 H1·면책을 그리지 않는다 — 면책·출처는 BakingRecipeClient의 Disclaimer로 합쳤다.
    ─ BakingRecipeClient가 next/dynamic으로 지연 로드(기본 '레시피' 탭 번들 유지). */
 import { useState, useMemo } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import {
   HO_PRESETS, HEIGHT_PRESETS, convertPan,
   type PanShape, type HeightId, type PanSpec,
@@ -139,12 +140,12 @@ export default function CakePanTab({ onOpenMold }: { onOpenMold?: () => void }) 
       </div>
 
       {/* 결과 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>레시피 배율</p>
         {result ? (
           <>
             <p className={s.hero}>
-              ×{result.ratio.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ×<RollingNumber value={result.ratio.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} />
             </p>
             <p className={s.resultSub}>
               팬 부피 {fmt(result.fromVol)}ml → {fmt(result.toVol)}ml

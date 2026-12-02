@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './cognitive-test.module.css'
 import {
   ROUNDS, REACTION_DELAY_MS, REACTION_GRADES, getReactionGrade, gradeRangeText,
@@ -570,10 +571,10 @@ export default function CognitiveTestClient() {
             const heroCls = grade.key === 'excellent' ? s.heroSafe : grade.key === 'fast' ? s.heroFast : grade.key === 'avg' ? s.heroAvg : grade.key === 'below' ? s.heroBelow : s.heroSlow
             return (
               <>
-                <div className={`${s.hero} ${heroCls}`} role="status">
+                <div className={`${s.hero} ${heroCls} ui-receipt`} role="status">
                   <p className={s.heroLead}>평균 반응속도</p>
                   <div>
-                    <span className={s.heroNum}>{reactionStats.mean}</span>
+                    <span className={s.heroNum}><RollingNumber value={String(reactionStats.mean)} /></span>
                     <span className={s.heroUnit}>ms</span>
                   </div>
                   <p className={s.heroBadge} style={{ background: `color-mix(in srgb, ${grade.color} 13%, transparent)`, color: grade.color }}>
@@ -680,10 +681,10 @@ export default function CognitiveTestClient() {
 
           {sPhase === 'result' && stroopStats && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLead}>스트룹 간섭 시간</p>
                 <div>
-                  <span className={s.heroNum}>{fmtSigned(stroopStats.interference)}</span>
+                  <span className={s.heroNum}><RollingNumber value={fmtSigned(stroopStats.interference)} /></span>
                   <span className={s.heroUnit}>ms</span>
                 </div>
                 <p className={s.heroSub}>
@@ -816,10 +817,10 @@ export default function CognitiveTestClient() {
 
           {dPhase === 'result' && dualStats && (
             <>
-              <div className={s.hero} role="status">
+              <div className={`${s.hero} ui-receipt`} role="status">
                 <p className={s.heroLead}>멀티태스킹 간섭률</p>
                 <div>
-                  <span className={s.heroNum}>{fmtSigned(dualStats.interferencePct)}</span>
+                  <span className={s.heroNum}><RollingNumber value={fmtSigned(dualStats.interferencePct)} /></span>
                   <span className={s.heroUnit}>%</span>
                 </div>
                 <p className={s.heroSub}>
@@ -880,10 +881,10 @@ export default function CognitiveTestClient() {
         <>
           {/* 종합 점수 */}
           {totalScore !== null ? (
-            <div className={s.totalScoreCard}>
+            <div className={`${s.totalScoreCard} ui-receipt`}>
               <p className={s.totalScoreLabel}>인지 처리 속도 점수</p>
               <div>
-                <span className={s.totalScoreValue}>{totalScore.value}</span>
+                <span className={s.totalScoreValue}><RollingNumber value={String(totalScore.value)} /></span>
                 <span className={s.totalScoreUnit}>/ 100</span>
               </div>
               <p className={s.totalScoreSub}>

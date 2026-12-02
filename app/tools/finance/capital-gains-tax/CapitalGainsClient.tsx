@@ -13,6 +13,7 @@ import {
   type PropertyType,
 } from './capitalGainsUtils'
 import { todayStr } from '@/lib/date'
+import RollingNumber from '@/components/RollingNumber'
 import s from './capitalGains.module.css'
 
 const STORAGE_KEY = 'youtil:capital-gains-tax:last-input-v1'
@@ -380,7 +381,7 @@ export default function CapitalGainsClient() {
           </p>
         </div>
       ) : noGain ? (
-        <div className={s.heroFree}>
+        <div className={`${s.heroFree} ui-receipt`}>
           <p className={s.heroFreeIcon} aria-hidden>➖</p>
           <p className={s.heroFreeValue} role="status">양도차익 없음</p>
           <p className={s.heroFreeSub}>
@@ -388,7 +389,7 @@ export default function CapitalGainsClient() {
           </p>
         </div>
       ) : result.taxFree ? (
-        <div className={s.heroFree}>
+        <div className={`${s.heroFree} ui-receipt`}>
           <p className={s.heroFreeIcon} aria-hidden>✅</p>
           <p className={s.heroFreeValue} role="status">비과세</p>
           <div className={s.badges}>
@@ -399,10 +400,10 @@ export default function CapitalGainsClient() {
           </p>
         </div>
       ) : (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <p className={s.heroLabel}>총 납부세액 (양도세 + 지방소득세)</p>
           <p className={s.heroValue} role="status">
-            {fmtWon(result.totalTax)}
+            <RollingNumber value={fmtWon(result.totalTax)} wrap />
             <span className={s.heroUnit}>원</span>
           </p>
           <div className={s.badges}>

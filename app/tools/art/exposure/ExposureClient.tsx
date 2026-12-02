@@ -2,6 +2,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './exposure.module.css'
 import {
   APERTURES, SHUTTERS, ISOS, ND_FILTERS, CROPS, SCENES, VIDEO_FPS,
@@ -370,11 +371,11 @@ export default function ExposureClient() {
           </div>
 
           {/* EV 결과 */}
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div>
               <p className={s.heroLabel}>현재 EV (ISO 100 기준 환산)</p>
               <p className={s.heroValue}>
-                EV <span className={s.heroNum}>{fmt(ev, 1)}</span>
+                EV <span className={s.heroNum}><RollingNumber value={fmt(ev, 1)} /></span>
               </p>
               <p className={s.heroSub}>
                 {Math.abs(stopFromBaseline) < 0.05 ? (
@@ -520,11 +521,11 @@ export default function ExposureClient() {
             <p className={s.lockHint}>💡 두 ND 필터를 같이 끼우면 차단량이 곱해져 stop이 합산됩니다 (ND8 3 + ND64 6 = 9 stop).</p>
           </div>
 
-          <div className={s.heroCard} role="status">
+          <div className={`${s.heroCard} ui-receipt`} role="status">
             <div>
               <p className={s.heroLabel}>ND 적용 셔터스피드</p>
               <p className={s.heroValue}>
-                <span className={s.heroNum}>{fmtShutter(ndShutter)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmtShutter(ndShutter)} wrap /></span>
               </p>
               <p className={s.heroSub}>
                 원본 <strong>{sh.label}</strong> → ND <strong>{fmtStops(totalNDStops)} stop</strong> 추가 → {fmtShutter(ndShutter)}

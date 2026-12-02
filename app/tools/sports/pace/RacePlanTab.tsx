@@ -4,6 +4,7 @@
    ─ PaceClient가 next/dynamic으로 지연 로드 — 기본 탭 번들에 포함되지 않는다.
    ─ 계산 로직은 racePlanUtils.ts(원본 그대로) — 이 파일은 UI만. */
 import { useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './racePlan.module.css'
 import {
   DIST_PRESETS, STRATEGY_LABEL, STRATEGY_DESC,
@@ -161,10 +162,10 @@ export default function RacePlanTab() {
     <div className={s.wrap}>
       {/* ── 히어로 결과 ── */}
       {hasValid ? (
-        <div className={s.hero} role="status" aria-live="polite">
+        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
           <div className={s.heroMain}>
             <span className={s.heroLabel}>예상 완주 시간</span>
-            <span className={s.heroTime}>{fmtHMS(result.finishSec)}</span>
+            <span className={s.heroTime}><RollingNumber value={fmtHMS(result.finishSec)} /></span>
           </div>
           <div className={s.heroSub}>
             <span>평균 <strong>{fmtPace(result.avgPaceSec)}</strong>/km</span>

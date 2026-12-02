@@ -114,6 +114,11 @@
   color: var(--accent);
   font-weight: 700;
 }
+/* 밀가루 종류(4칸) — 360px에서 '통밀 혼합'·'강력분(백밀)'이 두 줄로 꺾이지 않게: 글자 폭만큼 나눠 갖고(auto) 한 줄로.
+   너무 좁으면(≈330px 미만) 버튼째 다음 줄로 넘어간다(넘침 없음) */
+@media (max-width: 400px) {
+  .segRowFit .segBtn { flex: 1 1 auto; white-space: nowrap; font-size: 14px; padding-left: 6px; padding-right: 6px; }
+}
 
 .customRow {
   display: flex;
@@ -335,9 +340,9 @@
 }
 .statusScore {
   margin-left: auto;
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
 }
 .statusBar {
@@ -563,9 +568,10 @@
   color: var(--text);
   margin: 0 0 6px;
 }
-.peakTime span {
+.peakTime > span { /* 자식 span만 — 안쪽 RollingNumber 자릿수 span에 margin이 번지지 않게 */
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 58px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -0.02em;
   margin: 0 6px;

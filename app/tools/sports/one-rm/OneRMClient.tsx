@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './one-rm.module.css'
 import {
@@ -599,9 +600,9 @@ function CalcTab(props: CalcTabProps) {
 
       {oneRMs && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{isBodyweight ? '예상 1RM (추가 중량)' : '예상 1RM'}</p>
-            <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}{fmt(oneRMDisplay, 1)}{unit}</p>
+            <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}<RollingNumber value={fmt(oneRMDisplay, 1)} />{unit}</p>
             <p className={s.heroRange}>
               범위: {fmt(rangeMinDisplay, 1)}~{fmt(rangeMaxDisplay, 1)}{unit} (공식별)
               {' · '}
@@ -1166,12 +1167,12 @@ function PlateTab({
       </div>
 
       {result && (
-        <div className={s.card}>
+        <div className={`${s.card} ui-receipt`}>
           <span className={s.cardLabel}>원판 조합</span>
 
           <div className={s.plateResult}>
             <p className={s.plateResultLabel}>목표 {displayWeight(targetKg)}{unit} · 바 {displayWeight(actualBarKg)}{unit}</p>
-            <p className={s.plateResultValue}>양쪽 각 {displayWeight(result.totalPerSide)}{unit}</p>
+            <p className={s.plateResultValue}>양쪽 각 <RollingNumber value={displayWeight(result.totalPerSide)} />{unit}</p>
             <p className={s.plateResultSub}>실제 합계: {displayWeight(result.achieved)}{unit}</p>
           </div>
 

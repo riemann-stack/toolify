@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import {
   MIDSOLES, LANDINGS, calcShoeLife, replaceDate,
   ROTATION_PAIRS_MIN, ROTATION_PAIRS_MAX, MAX_DAYS_SHOWN,
@@ -126,9 +127,9 @@ export default function ShoeMileageClient() {
 
       {/* 결과 */}
       {weeklyNum > 0 || currentNum > 0 ? (
-        <div className={s.resultCard} role="status">
+        <div className={`${s.resultCard} ui-receipt`} role="status">
           <p className={s.resultLabel}>예상 수명</p>
-          <p className={s.hero}>{fmt(result.lifespanKm)}<span className={s.heroUnit}>km</span></p>
+          <p className={s.hero}><RollingNumber value={fmt(result.lifespanKm)} /><span className={s.heroUnit}>km</span></p>
           <p className={s.resultSub}>범위 {fmt(result.lifeLo)}~{fmt(result.lifeHi)}km · {midsole.name}</p>
 
           {wornOut ? (

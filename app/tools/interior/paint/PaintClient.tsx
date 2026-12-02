@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState, type ReactNode } from 'react'
 import styles from './paint.module.css'
 import { recommendCans, parseClamp, EXTRA_AREA_MAX } from './paintUtils'
@@ -702,9 +703,9 @@ export default function PaintClient() {
       {/* ────────────── 탭 1 결과 ────────────── */}
       {tab === 'simple' && (
         <>
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>필요한 페인트</p>
-            <p className={styles.heroNum}>{fmt(t1.requiredPaint, 1)}<span className={styles.heroUnit}>L</span></p>
+            <p className={styles.heroNum}><RollingNumber value={fmt(t1.requiredPaint, 1)} /><span className={styles.heroUnit}>L</span></p>
             <p className={styles.heroSub}>{paintName} · {coats}회 도장 · 로스율 {lossPct}% 포함</p>
           </div>
 

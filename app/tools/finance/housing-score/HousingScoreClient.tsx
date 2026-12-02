@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import s from './housing-score.module.css'
@@ -434,10 +435,10 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
       </div>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={s.heroCard} role="status">
+      <div className={`${s.heroCard} ui-receipt`} role="status">
         <div className={s.heroLabel}>총 청약 가점</div>
         <div className={s.heroBigRow}>
-          <span className={s.heroNum} style={{ color: score.grade.color }}>{score.total}</span>
+          <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
           <span className={s.heroDenom}>/ 84점</span>
         </div>
         <div className={s.heroGrade} style={{ borderColor: `${score.grade.color}55`, color: score.grade.color }}>

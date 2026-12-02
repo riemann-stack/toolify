@@ -240,9 +240,9 @@
   letter-spacing: 0.04em;
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 64px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -2px;
   line-height: 1;

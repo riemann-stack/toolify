@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './alcohol.module.css'
 import {
   KOREAN_GLASS_PRESETS, DILUTION_OPTIONS, KOREAN_COCKTAIL_PRESETS,
@@ -189,7 +190,7 @@ function MixTab() {
 
       {/* 결과 */}
       {result ? (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           {skippedCount > 0 && (
             <p className={styles.errorMsg} style={{ marginBottom: 10 }}>
               도수가 비어 있거나 0~100%를 벗어난 {skippedCount}개 행은 계산에서 빠졌어요. 물·탄산수라면 도수에 0을 입력하세요.
@@ -198,12 +199,12 @@ function MixTab() {
           <div className={styles.heroRow}>
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>혼합 도수</div>
-              <div className={styles.heroNum}>{result.mixedAbv}<span className={styles.heroUnit}>%</span></div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.mixedAbv)} /><span className={styles.heroUnit}>%</span></div>
             </div>
             <div className={styles.heroDivider} />
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>총 용량</div>
-              <div className={styles.heroNum}>{result.totalVol}<span className={styles.heroUnit}>ml</span></div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.totalVol)} /><span className={styles.heroUnit}>ml</span></div>
             </div>
           </div>
           <div className={styles.alcInfoGrid3}>
@@ -371,16 +372,16 @@ function DilutionTab() {
 
       {/* 결과 */}
       {result ? (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.heroRow}>
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>추가할 {dilution.name.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*/u, '')}</div>
-              <div className={styles.heroNum}>{result.dilutionMl}<span className={styles.heroUnit}>ml</span></div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.dilutionMl)} /><span className={styles.heroUnit}>ml</span></div>
             </div>
             <div className={styles.heroDivider} />
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>최종 용량</div>
-              <div className={styles.heroNum}>{result.totalMl}<span className={styles.heroUnit}>ml</span></div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.totalMl)} /><span className={styles.heroUnit}>ml</span></div>
             </div>
           </div>
           <div className={styles.alcInfoGrid}>
@@ -479,10 +480,10 @@ function EquivTab() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={styles.resultCard} role="status">
+      <div className={`${styles.resultCard} ui-receipt`} role="status">
         <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
           <div className={styles.heroLabel}>{glass.icon} {glass.name} {qty}잔</div>
-          <div className={styles.heroNum}>{calc.alcoholG}<span className={styles.heroUnit}>g</span></div>
+          <div className={styles.heroNum}><RollingNumber value={String(calc.alcoholG)} /><span className={styles.heroUnit}>g</span></div>
           <div className={styles.stdNote} style={{ marginTop: 4 }}>
             ({totalMl}ml × {abv}% = 알코올 {calc.alcoholMl}ml · {calc.standard} 표준잔)
           </div>
@@ -658,10 +659,10 @@ function PartyTab() {
       {/* 결과 */}
       {totals.rows.length > 0 ? (
         <>
-          <div className={styles.resultCard} role="status">
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
             <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
               <div className={styles.heroLabel}>음주자 1인당 알코올</div>
-              <div className={styles.heroNum}>{perPerson.toFixed(1)}<span className={styles.heroUnit}>g</span></div>
+              <div className={styles.heroNum}><RollingNumber value={perPerson.toFixed(1)} /><span className={styles.heroUnit}>g</span></div>
               <div className={styles.stdNote} style={{ marginTop: 4 }}>
                 = {perPersonStd.toFixed(1)} 표준잔 · {perPersonKcal} kcal
               </div>

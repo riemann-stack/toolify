@@ -225,6 +225,8 @@
   line-height: 1.3;
 }
 .heroNum {
+  font-family: var(--font-num);
+  font-weight: 500;
   color: var(--cat-art);
   font-size: 32px;
 }

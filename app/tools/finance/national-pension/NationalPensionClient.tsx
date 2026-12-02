@@ -21,6 +21,7 @@ import {
 } from './nationalPensionUtils'
 import { pensionBaseAt, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
+import RollingNumber from '@/components/RollingNumber'
 import s from './nationalPension.module.css'
 
 const STORAGE_KEY = 'youtil:national-pension:inputs-v1'
@@ -79,6 +80,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
       const raw = localStorage.getItem(STORAGE_KEY)
       if (!raw) return
       const j: Stored = JSON.parse(raw)
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 마운트 1회 localStorage 복원 (dsr 패턴)
       if (typeof j.birthYear === 'string' && /^\d{4}$/.test(j.birthYear)) setBirthYear(j.birthYear)
       if (typeof j.years === 'string' && /^\d{1,2}$/.test(j.years)) setYears(j.years)
       if (typeof j.months === 'string' && /^\d{1,2}$/.test(j.months)) setMonths(j.months)
@@ -368,10 +370,10 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
           </p>
         </div>
       ) : (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <p className={s.heroLabel}>월 예상 노령연금액 (세전)</p>
           <p className={s.heroValue} role="status">
-            {fmtWon(result.monthly)}
+            <RollingNumber value={fmtWon(result.monthly)} />
             <span className={s.heroUnit}>원/월</span>
           </p>
           <div className={s.subline}>

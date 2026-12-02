@@ -4,6 +4,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './savings.module.css'
 import {
   HOUSEHOLD_AVG_EXPENSE, ALL_HOUSEHOLD_AVG_EXPENSE_2024, AGE_GROUPS, FIXED_ITEMS, VAR_ITEMS,
@@ -301,10 +302,10 @@ export default function SavingsClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{isDeficit ? '월 수지 진단 (적자)' : '저축 가능액 진단'}</p>
             <p className={s.heroValue} style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>
-              {isDeficit ? '⚠️' : grade.emoji} <strong>{isDeficit ? `적자 ${fmtMan(Math.abs(savings))}` : fmtMan(savings)}</strong>
+              {isDeficit ? '⚠️' : grade.emoji} <strong>{isDeficit ? '적자 ' : ''}<RollingNumber value={fmtMan(Math.abs(savings))} /></strong>
             </p>
             <p className={s.heroSub}>
               저축률 <strong style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>{savingsRate.toFixed(1)}%</strong>
@@ -559,10 +560,10 @@ export default function SavingsClient() {
           </div>
 
           {/* 결과 */}
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>{fmtMan(goalMan)} · {yearsN}년 · 연 {rateN}%</p>
             <p className={s.heroValue}>
-              월 <strong>{fmt(monthlyNeeded, 1)} 만원</strong>
+              월 <strong><RollingNumber value={fmt(monthlyNeeded, 1)} /> 만원</strong>
             </p>
             <p className={s.heroSub}>
               총 적립 {fmtMan(monthlyNeeded * goalMonths)} + 이자 {fmtMan(goalMan - monthlyNeeded * goalMonths)}

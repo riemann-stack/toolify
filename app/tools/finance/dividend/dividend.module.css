@@ -281,6 +281,8 @@
 .heroNumCyan   { color: var(--cyan-600); }
 .heroNumPurple { color: var(--purple-600); }
 .heroNumRed    { color: var(--red-600); }
+/* 숫자 줄(이름을 보여 주는 절세 탭 Purple 제외)만 결과 숫자 서체 */
+.heroNumAccent, .heroNumGold, .heroNumOrange, .heroNumCyan, .heroNumRed { font-family: var(--font-num); font-weight: 500; }
 .heroSub  { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
 .heroDesc { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
 

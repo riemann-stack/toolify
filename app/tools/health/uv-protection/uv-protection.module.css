@@ -22,7 +22,14 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+/* 360px에서 'SPF·UV 비교표' 탭이 한 줄에 들어가게 */
+@media (max-width: 400px) {
+  .tabs { gap: 4px; }
+  .tabBtn { font-size: 14px; padding-left: 4px; padding-right: 4px; }
+}
+@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive {
@@ -443,9 +450,9 @@
 .heroExtreme  .heroLevelLabel { background: rgba(155,89,182,0.18);  color: var(--purple-600); }
 
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 8vw, 50px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -1.5px;
   line-height: 1;
 }

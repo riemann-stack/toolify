@@ -227,9 +227,9 @@
   margin-bottom: 6px;
 }
 .heroValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 48px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   line-height: 1;
   letter-spacing: -1px;
@@ -441,9 +441,9 @@
   margin-bottom: 4px;
 }
 .plateResultValue {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
 }
 .plateResultSub {

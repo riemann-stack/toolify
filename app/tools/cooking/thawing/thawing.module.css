@@ -165,13 +165,14 @@
   border-radius: var(--radius-card); padding: 22px 24px;
   animation: thawFadeUp 0.25s ease;
 }
-.heroRoom  { border-color: rgba(234,88,12,0.45) !important; }
-.heroMicro { border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; }
-.heroFreeze { border-color: color-mix(in srgb, var(--cyan-600) 45%, transparent) !important; }
+/* 방법별 테두리 틴트 — !important를 빼 영수증(ui-receipt) 테두리가 덮게 한다 */
+.heroRoom  { border-color: rgba(234,88,12,0.45); }
+.heroMicro { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.heroFreeze { border-color: color-mix(in srgb, var(--cyan-600) 45%, transparent); }
 .heroTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
 .heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
 .heroMethod { font-size: 18px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
-.heroNum { font-family: var(--font-sans); font-size: clamp(40px, 9vw, 56px); font-weight: 800; line-height: 1; color: var(--cyan-600); }
+.heroNum { font-family: var(--font-num); font-size: clamp(40px, 9vw, 56px); font-weight: 500; line-height: 1; color: var(--cyan-600); }
 .heroUnit { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--muted); margin-left: 6px; }
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
 

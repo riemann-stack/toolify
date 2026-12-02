@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './baker-percent.module.css'
 
@@ -911,10 +912,10 @@ export default function BakerPercentClient() {
           {/* HERO */}
           <div role="status">
             {analysis1.flourTotal > 0 && (
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLead}>총 반죽량</p>
                 <div>
-                  <span className={s.heroNum}>{fmt(analysis1.totalWeight)}</span>
+                  <span className={s.heroNum}><RollingNumber value={fmt(analysis1.totalWeight)} /></span>
                   <span className={s.heroUnit}>g</span>
                 </div>
                 <p className={s.heroSub}>
@@ -1102,10 +1103,10 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {analysis2.flourTotal > 0 && (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLead}>총 반죽량</p>
               <div>
-                <span className={s.heroNum}>{fmt(analysis2.totalWeight)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmt(analysis2.totalWeight)} /></span>
                 <span className={s.heroUnit}>g</span>
               </div>
               <p className={s.heroSub}>
@@ -1299,10 +1300,10 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {tab3Calc.totalPct > 0 && (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLead}>총 반죽량 {fmt(targetTotal)}g 기준</p>
               <div>
-                <span className={s.heroNum}>{fmt(tab3Calc.flour)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmt(tab3Calc.flour)} /></span>
                 <span className={s.heroUnit}>g 밀가루</span>
               </div>
               <p className={s.heroSub}>
@@ -1436,10 +1437,10 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {tab4Calc.totalFlour > 0 && (
-            <div className={s.hero} role="status">
+            <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLead}>전체 수분율</p>
               <div>
-                <span className={s.heroNum}>{round1(tab4Calc.totalHydration)}</span>
+                <span className={s.heroNum}><RollingNumber value={String(round1(tab4Calc.totalHydration))} /></span>
                 <span className={s.heroUnit}>%</span>
               </div>
               <p className={s.heroSub}>

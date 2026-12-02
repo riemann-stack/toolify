@@ -182,7 +182,7 @@
   color: var(--text);
   letter-spacing: -1px;
 }
-.heroNum { color: var(--accent); font-size: 40px; }
+.heroNum { font-family: var(--font-num); font-weight: 500; color: var(--accent); font-size: 40px; }
 .heroSub {
   font-size: 15px; color: var(--muted);
   margin: 0; line-height: 1.7;

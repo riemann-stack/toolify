@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './installment.module.css'
 
@@ -555,10 +556,10 @@ export default function CardInstallmentClient() {
           {/* HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
           <div role="status">
           {parseComma(amount) > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>{installType === 'free' ? '월 납부액' : '월 납부액 (1회차)'}</p>
               <div>
-                <span className={s.heroNum}>{fmt(Math.round(calc.monthlyPayment))}</span>
+                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(calc.monthlyPayment))} /></span>
                 <span className={s.heroUnit}>원</span>
               </div>
               <p className={s.heroSub}>

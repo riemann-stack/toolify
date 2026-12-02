@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import { todayStr } from '@/lib/date'
 import dynamic from 'next/dynamic'
@@ -657,10 +658,10 @@ export default function IntervalTrainingClient() {
               </div>
             )}
             {intervalPaceSec > 0 && (
-              <div className={s.hero}>
+              <div className={`${s.hero} ui-receipt`}>
                 <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
                 <div>
-                  <span className={s.heroNum}>{fmtMS(intervalPaceSec)}</span>
+                  <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
                   <span className={s.heroUnit}>/km</span>
                 </div>
                 <p className={s.heroSub}>
@@ -1008,10 +1009,10 @@ export default function IntervalTrainingClient() {
           {/* HERO */}
           <div role="status">
           {yassoCalc.mode === 'A' && yassoCalc.avg800 > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>야소 800 풀코스 예측</p>
               <div>
-                <span className={s.heroNum}>{fmtHMS(yassoCalc.predictSec)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
               </div>
               <p className={s.heroSub}>
                 평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
@@ -1026,10 +1027,10 @@ export default function IntervalTrainingClient() {
           )}
 
           {yassoCalc.mode === 'B' && yassoCalc.yassoSec > 0 && (
-            <div className={s.hero}>
+            <div className={`${s.hero} ui-receipt`}>
               <p className={s.heroLead}>필요 야소 800 페이스</p>
               <div>
-                <span className={s.heroNum}>{fmtMS(yassoCalc.yassoSec)}</span>
+                <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
                 <span className={s.heroUnit}>/800m</span>
               </div>
               <p className={s.heroSub}>

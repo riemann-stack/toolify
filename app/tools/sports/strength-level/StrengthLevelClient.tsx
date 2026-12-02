@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './strength-level.module.css'
 import {
   AGE_BAND_LABEL, AGE_FACTOR, FEMALE_FACTOR, BIG3_BASE_LEVELS, adjustLevels,
@@ -323,9 +324,9 @@ export default function StrengthLevelClient() {
         <>
           {allThree ? (
             <>
-              <div className={styles.hero} role="status">
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <p className={styles.heroLabel}>3대 합 (스쿼트+벤치+데드)</p>
-                <p className={styles.heroValue}><strong>{fmtKg(total)}</strong> kg</p>
+                <p className={styles.heroValue}><strong><RollingNumber value={fmtKg(total)} /></strong> kg</p>
                 <p className={styles.heroSub}>체중의 {fmtRatio(totalRatio)}배</p>
                 <span className={styles.overallBadge} style={{ background: LEVEL_COLORS[overallIdx], color: '#fff' }}>
                   종합 {LEVELS[overallIdx]}

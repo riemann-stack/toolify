@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './golf-handicap.module.css'
@@ -134,10 +135,10 @@ function HandicapIndexTab({
       {/* 히어로 결과 */}
       <div role="status">
         {handicapIndex !== null && grade && (
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <div className={s.heroLeft}>
               <div className={s.heroLabel}>Handicap Index</div>
-              <div className={s.heroNum}>{fmtIndex(handicapIndex)}</div>
+              <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
               <div className={s.heroSub}>
                 {validRounds.length}라운드 중 최저 {usedCount}개 평균
                 {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
@@ -590,14 +591,14 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
           </div>
 
           {stableFilled > 0 && (
-            <div className={s.stableTotal}>
+            <div className={`${s.stableTotal} ui-receipt`}>
               <div>
                 <div className={s.stableTotalLabel}>스태블포드 총점</div>
                 <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '2px' }}>
                   {stableFilled}홀 입력 · 코스 핸디캡 {isNaN(ch) ? 0 : ch}타 분배
                 </div>
               </div>
-              <div className={s.stableTotalNum}>{stableTotal}pt</div>
+              <div className={s.stableTotalNum}><RollingNumber value={String(stableTotal)} />pt</div>
             </div>
           )}
 
@@ -844,10 +845,10 @@ function RecordsTab() {
 
       {/* 현재 핸디캡 (없으면 안내) */}
       {currentIndex !== null && (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <div className={s.heroLeft}>
             <div className={s.heroLabel}>현재 핸디캡 지수 (저장된 {records.length}라운드 기준)</div>
-            <div className={s.heroNum}>{fmtIndex(currentIndex)}</div>
+            <div className={s.heroNum}><RollingNumber value={fmtIndex(currentIndex)} /></div>
           </div>
         </div>
       )}

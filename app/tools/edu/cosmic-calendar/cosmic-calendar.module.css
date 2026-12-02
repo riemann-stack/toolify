@@ -729,9 +729,9 @@
 }
 .myLifeLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .myLifeNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 9vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--teal-700);
   letter-spacing: -2px;
   line-height: 1;

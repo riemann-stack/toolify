@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import s from './sig-figs.module.css'
 import {
@@ -78,10 +79,10 @@ function SigFigTab() {
 
       {valid ? (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ui-receipt`}>
             <div className={s.cardLabel}><span>유효숫자 판별</span></div>
             <div className={s.sigBig} role="status">
-              {info.count != null ? <><span className={s.sigNum}>{info.count}</span><span className={s.sigUnit}>개</span></> : <span className={s.sigNa}>판별 불가</span>}
+              {info.count != null ? <><span className={s.sigNum}><RollingNumber value={String(info.count)} /></span><span className={s.sigUnit}>개</span></> : <span className={s.sigNa}>판별 불가</span>}
             </div>
             {info.ambiguous && (
               <p className={s.warn}>
@@ -203,7 +204,7 @@ function ErrorTab() {
             </div>
           </div>
           {unc ? (
-            <div className={s.card}>
+            <div className={`${s.card} ui-receipt`}>
               <div className={s.cardLabel}><span>정리된 표현</span></div>
               <div className={s.measureBig} role="status">{unc.fmt.valueStr} ± {unc.fmt.errorStr}</div>
               <div className={s.resGrid} style={{ marginTop: 10 }}>
@@ -296,7 +297,7 @@ function PropagateTab() {
       )}
 
       {res && fmt && fmtMax ? (
-        <div className={s.card}>
+        <div className={`${s.card} ui-receipt`}>
           <div className={s.cardLabel}><span>전파 결과</span><span className={s.cardHint}>독립 오차 가정</span></div>
           <div className={s.measureBig} role="status">{fmt.valueStr} ± {fmt.errorStr}</div>
           <div className={s.resGrid} style={{ marginTop: 10 }}>

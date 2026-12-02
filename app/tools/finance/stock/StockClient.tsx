@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useCallback } from 'react'
 import styles from './stock.module.css'
 import {
@@ -569,10 +570,10 @@ export default function StockClient() {
           {mainResult && finalAddShares > 0 ? (
             <>
               {/* 히어로 */}
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>물타기 후 새 평단가</div>
                 <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>
-                  {fmtPrice(mainResult.newAvg)}
+                  <RollingNumber value={fmtPrice(mainResult.newAvg)} />
                 </div>
                 <div className={styles.heroSub}>
                   보유 {mainResult.newShares.toLocaleString()}주 · 총 투자 {fmtMoney(mainResult.totalInvestment)}
@@ -764,10 +765,10 @@ export default function StockClient() {
           </div>
 
           {reverseResult && reverseResult.reasonable && reverseResult.requiredShares !== null && (
-            <div className={`${styles.hero} ${styles.heroGold}`} role="status">
+            <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
               <div className={styles.heroLabel}>평단 {fmtPrice(parseAmount(targetAvg))} 만들려면</div>
               <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                {reverseResult.requiredShares.toLocaleString()}주 추가
+                <RollingNumber value={reverseResult.requiredShares.toLocaleString()} />주 추가
               </div>
               <div className={styles.heroSub}>
                 필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
@@ -888,10 +889,10 @@ export default function StockClient() {
 
           {dcaResult.length > 1 && dcaFinal && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan}`} role="status">
+              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{dcaResult.length - 1}차 분할 매수 후</div>
                 <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  {fmtPrice(dcaFinal.cumulativeAvg)}
+                  <RollingNumber value={fmtPrice(dcaFinal.cumulativeAvg)} />
                 </div>
                 <div className={styles.heroSub}>
                   총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
@@ -965,10 +966,10 @@ export default function StockClient() {
       {/* ──────────── TAB 4: 회복 시나리오 ──────────── */}
       {tab === 'recovery' && mainResult && (
         <>
-          <div className={`${styles.hero} ${styles.heroOrange}`} role="status">
+          <div className={`${styles.hero} ${styles.heroOrange} ui-receipt`} role="status">
             <div className={styles.heroLabel}>본전까지 필요 상승</div>
             <div className={`${styles.heroNum} ${styles.heroNumOrange}`}>
-              {formatPct(mainResult.breakEvenRise)}
+              <RollingNumber value={formatPct(mainResult.breakEvenRise)} />
             </div>
             <div className={styles.heroSub}>
               새 평단 {fmtPrice(mainResult.newAvg)} · 본전 가격 {fmtPrice(mainResult.breakEvenPrice)}

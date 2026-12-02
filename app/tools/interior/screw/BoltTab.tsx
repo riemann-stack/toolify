@@ -7,6 +7,7 @@
    ─ 면책(Disclaimer)은 ScrewClient 상단 것 하나만 — 이 탭은 따로 두지 않는다.
    ─ localStorage 키 'youtil_bolt_wrench_v1'은 원본 그대로(개명 시 사용자 데이터 유실). */
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './boltWrench.module.css'
 import {
   BOLT_SIZES, BOLT_TYPES, BOLT_DATA, BOLT_DATA_EXTRA,
@@ -194,7 +195,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
           </div>
 
           {/* 메인 결과 카드 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>
               {BOLT_TYPES.find((t) => t.id === boltType)!.emoji} {size}{' '}
               {BOLT_TYPES.find((t) => t.id === boltType)!.label}
@@ -202,11 +203,11 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
             </p>
             {usesAllen ? (
               <p className={s.heroValue}>
-                알렌렌치 <strong>{allen} mm</strong>
+                알렌렌치 <strong><RollingNumber value={String(allen)} /> mm</strong>
               </p>
             ) : (
               <p className={s.heroValue}>
-                스패너 / 소켓 <strong>{spanner} mm</strong>
+                스패너 / 소켓 <strong><RollingNumber value={String(spanner)} /> mm</strong>
               </p>
             )}
             <p className={s.heroSub}>

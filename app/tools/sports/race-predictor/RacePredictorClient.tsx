@@ -4,6 +4,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { DANIELS_PCT } from '@/lib/running'
 import styles from './race-predictor.module.css'
@@ -413,9 +414,9 @@ export default function RacePredictorClient() {
                     const isPrimary = p.key === primaryKey
                     const speedKmh = p.km / (p.avg / 3600)
                     return (
-                      <div key={p.key} className={`${styles.predCard} ${isPrimary ? styles.predCardPrimary : ''}`}>
+                      <div key={p.key} className={`${styles.predCard} ${isPrimary ? `${styles.predCardPrimary} ui-receipt` : ''}`}>
                         <p className={styles.predCardLabel}>{p.label}</p>
-                        <p className={styles.predCardTime}>{fmtHMS(p.avg)}</p>
+                        <p className={styles.predCardTime}>{isPrimary ? <RollingNumber value={fmtHMS(p.avg)} /> : fmtHMS(p.avg)}</p>
                         <p className={styles.predCardPace}>
                           페이스 <strong>{fmtPace(p.pace)}</strong>/km
                           {isPrimary && <> · {speedKmh.toFixed(2)} km/h</>}
@@ -654,9 +655,9 @@ export default function RacePredictorClient() {
 
           {validRev && requiredAbilities && (
             <>
-              <section className={styles.hero} role="status" aria-live="polite">
+              <section className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
                 <p className={styles.heroLabel}>목표 달성에 필요한 능력</p>
-                <p className={styles.heroTime}>VDOT {requiredVdot.toFixed(1)}</p>
+                <p className={styles.heroTime}>VDOT <RollingNumber value={requiredVdot.toFixed(1)} /></p>
                 <p className={styles.heroPace}>
                   {DISTS.find((d) => d.key === revDist)?.label} {fmtHMS(revSec)} 달성 기준
                 </p>

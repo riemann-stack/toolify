@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './roomMode.module.css'
 import {
   ROOM_PRESETS, TRAPS, MODE_COLORS, MODE_INKS, MODE_LABELS, WALKER,
@@ -198,10 +199,10 @@ export default function RoomModeClient() {
       {/* ════════ 탭 1: 모드 분석 ════════ */}
       {tab === 'modes' && (
         <div role="tabpanel" id="rm-panel-modes" aria-labelledby="rm-tab-modes" className={s.tabPanel}>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>룸 모드 분석</p>
             <p className={s.heroValue}>
-              총 <strong>{modes.length}개</strong> 모드 (20~300Hz)
+              총 <strong><RollingNumber value={String(modes.length)} />개</strong> 모드 (20~300Hz)
             </p>
             <p className={s.heroSub}>
               기본 모드 <strong>{fmt(fFund, 1)}Hz</strong>{fFund < 20 ? ' (표시 범위 20Hz~ 밖)' : ''} ·
@@ -271,7 +272,7 @@ export default function RoomModeClient() {
       {/* ════════ 탭 2: 방 평면도 ════════ */}
       {tab === 'plan' && (
         <div role="tabpanel" id="rm-panel-plan" aria-labelledby="rm-tab-plan" className={s.tabPanel}>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>{fmt(Wn, 1)}m × {fmt(Ln, 1)}m 평면도</p>
             <p className={s.heroValue}>
               청취 위치 점수 <strong>{listenerScore(listener.x, listener.y)} / 100</strong>
@@ -385,7 +386,7 @@ export default function RoomModeClient() {
       {/* ════════ 탭 3: 방 비율 진단 ════════ */}
       {tab === 'ratio' && (
         <div role="tabpanel" id="rm-panel-ratio" aria-labelledby="rm-tab-ratio" className={s.tabPanel}>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>방 비율 진단</p>
             <p className={s.heroValue} style={{ color: ratio.color }}>
               {ratio.diagnosis}등급 · <strong>{ratio.label}</strong>
@@ -472,10 +473,10 @@ export default function RoomModeClient() {
       {/* ════════ 탭 4: 트랩·튜닝 ════════ */}
       {tab === 'traps' && (
         <div role="tabpanel" id="rm-panel-traps" aria-labelledby="rm-tab-traps" className={s.tabPanel}>
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>베이스 트랩 권장</p>
             <p className={s.heroValue}>
-              슈로더 미만 모드 <strong>{modes.filter((m) => m.freq < fSchroeder).length}개</strong>
+              슈로더 미만 모드 <strong><RollingNumber value={String(modes.filter((m) => m.freq < fSchroeder).length)} />개</strong>
             </p>
             <p className={s.heroSub}>
               표시 범위(20~300Hz) 중 {fmt(fSchroeder, 1)}Hz 미만 — 이 영역에 트랩 집중 권장

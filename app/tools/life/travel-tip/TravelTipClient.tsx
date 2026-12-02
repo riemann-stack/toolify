@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './travelTip.module.css'
 import {
   COUNTRIES, SERVICES, SATISFACTIONS, CATEGORY_META, SCENARIOS,
@@ -296,12 +297,13 @@ export default function TravelTipClient() {
           ) : (
           <>
           {/* 메인 결과 */}
-          <div className={s.hero} role="status" aria-live="polite">
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
             <p className={s.heroLabel}>
               {country.flag} {country.shortName} · {service.emoji} {service.shortLabel}
             </p>
+            {/* dir="ltr": 자릿수 칸은 방향 없는 글자로 취급돼 'د.إ'(AED) 뒤에서 '(15%)'와 함께 오른쪽→왼쪽으로 뒤집히지 않게 격리 */}
             <p className={s.heroValue}>
-              팁 <strong>{fmtCurrency(result.tipAmount, country.currencyUnit, result.tipAmount > 100 ? 0 : 2)}</strong>
+              팁 <strong dir="ltr"><RollingNumber value={fmtCurrency(result.tipAmount, country.currencyUnit, result.tipAmount > 100 ? 0 : 2)} /></strong>
               {result.pct !== undefined && ` (${result.pct}%)`}
             </p>
             <p className={s.heroSub}>
@@ -517,10 +519,10 @@ export default function TravelTipClient() {
             </div>
           </div>
 
-          <div className={s.hero} aria-live="polite">
+          <div className={`${s.hero} ui-receipt`} aria-live="polite">
             <p className={s.heroLabel}>{scenario.emoji} {scenario.title}</p>
             <p className={s.heroValue}>
-              팁 합계 <strong>{fmtKrw(scenarioTotal.tipKrw)}</strong>
+              팁 합계 <strong><RollingNumber value={fmtKrw(scenarioTotal.tipKrw)} /></strong>
             </p>
             <p className={s.heroSub}>
               {scenario.days}일 · 기본 {scenario.defaultPeople}명 · {SATISFACTIONS.find((s) => s.id === satisfaction)!.label} 만족도 기준

@@ -553,7 +553,7 @@ function ForwardTab(p: CommonInputsProps) {
 
       {result && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <div className={s.heroEmoji}>{result.preset.icon}</div>
             <div className={s.heroTitle}>{result.preset.name}</div>
             <div className={s.heroMeta}>
@@ -654,7 +654,7 @@ function BackwardTab(p: CommonInputsProps) {
 
       {result && (
         <>
-          <div className={`${s.hero} ${s.heroBack}`} role="status">
+          <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
             <div className={s.heroEmoji}>{result.preset.icon}</div>
             <div className={s.heroTitle}>{result.preset.name}</div>
             <div className={s.heroMeta}>

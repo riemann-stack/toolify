@@ -203,6 +203,8 @@
   letter-spacing: -1px;
 }
 .heroNum {
+  font-family: var(--font-num);
+  font-weight: 500;
   color: var(--accent);
   font-size: 44px;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './hiking-time.module.css'
 import {
   type CalcInputs, type TimelineStep,
@@ -360,10 +361,10 @@ export default function HikingTimeClient() {
 
       {/* ════════ 3. 결과 카드 ════════ */}
       <section>
-        <div role="status" aria-live="polite" className={`${styles.resultMain} ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
+        <div role="status" aria-live="polite" className={`${styles.resultMain} ui-receipt ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
           <div className={styles.resultLeft}>
             <p className={styles.resultLabel}>총 소요 시간 (한국 표준 기준)</p>
-            <p className={styles.resultBig}>{fmtDuration(result.totalMin)}</p>
+            <p className={styles.resultBig}><RollingNumber value={fmtDuration(result.totalMin)} /></p>
             <p className={styles.resultSub}>
               {mounted
                 ? <>출발 {inputs.startTime} → 도착 <strong>{fmtHHMM(result.arrivalMinutes)}</strong></>

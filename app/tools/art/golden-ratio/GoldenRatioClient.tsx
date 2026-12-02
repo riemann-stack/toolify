@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback, useRef } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './golden-ratio.module.css'
 
 const PHI = 1.6180339887498948
@@ -173,16 +174,16 @@ function RatioTab({ decimals }: { decimals: Decimals }) {
           입력이 너무 큽니다 — 1조(1e12) 이하 값으로 입력해 주세요
         </div>
       ) : ok ? (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.heroRow}>
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>긴 변 (A)</div>
-              <div className={styles.heroNum}>{fmt(ok.A, decimals)}<span className={styles.heroUnit}>{unit}</span></div>
+              <div className={styles.heroNum}><RollingNumber value={fmt(ok.A, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
             </div>
             <div className={styles.heroDivider} />
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>짧은 변 (B)</div>
-              <div className={styles.heroNum}>{fmt(ok.B, decimals)}<span className={styles.heroUnit}>{unit}</span></div>
+              <div className={styles.heroNum}><RollingNumber value={fmt(ok.B, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
             </div>
           </div>
           <div className={styles.infoGrid}>
@@ -326,16 +327,16 @@ function ConvertTab({ decimals }: { decimals: Decimals }) {
           입력 범위를 벗어났습니다 — 가로·세로는 0.001 이상 10억(1e9) 이하, 두 값의 비율은 1000:1 이내로 입력해 주세요
         </div>
       ) : result ? (
-        <div className={styles.resultCard} role="status">
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.heroRow}>
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>현재 비율 (W:H)</div>
-              <div className={styles.heroNum}>{result.simple.approx && <span className={styles.heroUnit}>≈ </span>}{result.simple.a}<span className={styles.heroUnit}>:</span>{result.simple.b}</div>
+              <div className={styles.heroNum}>{result.simple.approx && <span className={styles.heroUnit}>≈ </span>}<RollingNumber value={String(result.simple.a)} /><span className={styles.heroUnit}>:</span><RollingNumber value={String(result.simple.b)} /></div>
             </div>
             <div className={styles.heroDivider} />
             <div className={styles.heroBlock}>
               <div className={styles.heroLabel}>소수 비율</div>
-              <div className={styles.heroNum}>{fmt(result.ratio, decimals)}</div>
+              <div className={styles.heroNum}><RollingNumber value={fmt(result.ratio, decimals)} wrap /></div>
             </div>
           </div>
 

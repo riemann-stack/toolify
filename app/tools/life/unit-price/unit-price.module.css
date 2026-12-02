@@ -44,7 +44,7 @@
 }
 .heroRight { text-align: right; flex-shrink: 0; }
 .heroPrice {
-  font-family: var(--font-sans); font-size: 28px; font-weight: 800;
+  font-family: var(--font-num); font-size: 28px; font-weight: 500;
   color: var(--accent); line-height: 1; letter-spacing: -1px;
 }
 .heroPriceUnit { font-size: 15px; font-weight: 700; margin-left: 2px; color: var(--muted); }

@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './packing.module.css'
 import {
   CLIMATES, LAUNDRIES, ACTIVITIES, PHOTOS, CHECKLISTS, SCENARIOS,
@@ -285,10 +286,10 @@ export default function PackingClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status" aria-live="polite">
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
             <p className={s.heroLabel}>{cliMeta.emoji} {cliMeta.label} · {days}일 ({Math.max(0, parseInt(days) - 1)}박) · {people}명</p>
             <p className={s.heroValue}>
-              1인 총 무게 <strong>{fmtKg(comfortResult.totalWeight)}</strong>
+              1인 총 무게 <strong><RollingNumber value={fmtKg(comfortResult.totalWeight)} /></strong>
             </p>
             <p className={s.heroSub}>
               의류 {fmtKg(comfortResult.clothingWeight)}(입고 타는 아우터·신발 {fmtKg(comfortResult.wornWeight)} 제외) + 비의류 추정 {fmtKg(comfortResult.extrasWeight)} + 캐리어 {fmtKg(comfortResult.carrierWeight)}

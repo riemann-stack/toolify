@@ -101,9 +101,9 @@
 }
 .heroLabel { font-size: 14px; color: var(--yellow-700); font-weight: 700; margin-bottom: 6px; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(30px, 8vw, 44px);
-  font-weight: 800; color: var(--yellow-700); letter-spacing: -1px; line-height: 1.05;
+  font-weight: 500; color: var(--yellow-700); letter-spacing: -1px; line-height: 1.05;
 }
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 .heroSub strong { color: var(--text); }
@@ -170,7 +170,7 @@
   padding: 16px; text-align: center; margin-top: 4px;
 }
 .revPace {
-  font-family: var(--font-sans); font-size: 32px; font-weight: 800;
+  font-family: var(--font-num); font-size: 32px; font-weight: 500;
   color: var(--accent); letter-spacing: -1px;
 }
 .revPaceUnit { font-size: 15px; color: var(--muted); font-weight: 700; }

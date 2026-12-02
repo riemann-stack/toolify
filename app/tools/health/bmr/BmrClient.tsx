@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -419,15 +420,14 @@ export default function BmrClient() {
 
           {bmr !== null && tdeeSimple !== null ? (
             <>
-              <div className={styles.hero} role="status"
-                style={{ borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>BMR · 기초대사량</div>
                 <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-                  {fmt(bmr)}<span className={styles.heroNumUnit}>kcal</span>
+                  <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
                 </div>
                 <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
                 <div className={styles.heroSub2}>
-                  {fmt(tdeeSimple)}<span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
+                  <RollingNumber value={fmt(tdeeSimple)} /><span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
                 </div>
                 <div className={styles.heroDesc}>
                   {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
@@ -580,11 +580,10 @@ export default function BmrClient() {
                 </div>
               </div>
 
-              <div className={styles.hero}
-                style={{ borderColor: 'color-mix(in srgb, var(--cyan-600) 30%, transparent)', background: 'color-mix(in srgb, var(--cyan-600) 6%, transparent)' }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>오늘의 칼로리 예산</div>
                 <div className={styles.heroNum} style={{ color: 'var(--cyan-600)' }}>
-                  {fmt(budgetGoal.daily)}<span className={styles.heroNumUnit}>kcal</span>
+                  <RollingNumber value={fmt(budgetGoal.daily)} /><span className={styles.heroNumUnit}>kcal</span>
                 </div>
                 <div className={styles.heroDesc}>{budgetGoal.name} 목표 적용</div>
               </div>

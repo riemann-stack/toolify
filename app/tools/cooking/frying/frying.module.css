@@ -132,7 +132,9 @@
   border-color: color-mix(in srgb, var(--accent) 60%, transparent) !important;
 }
 
-/* quantity */
+/* quantity — '적음 (20%)'·'많음 (80%+)'이 360px에서 두 줄로 꺾이지 않게(선택 시 굵게 700 포함) */
+.qtyBtn { white-space: nowrap; min-width: max-content; } /* 아주 좁으면 글자가 넘치지 않고 버튼째 다음 줄로 */
+@media (max-width: 400px) { .qtyBtn { font-size: 14px; padding-left: 4px; padding-right: 4px; } }
 .qtySmall.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: var(--emerald-600); }
 .qtyLarge.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: var(--orange-600); }
 

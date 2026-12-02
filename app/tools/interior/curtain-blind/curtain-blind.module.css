@@ -404,9 +404,9 @@
 .heroDualSep { color: var(--muted); font-size: 24px; opacity: 0.4; }
 .heroDualLabel { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
 .heroDualNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(28px, 6vw, 40px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1px;
   line-height: 1.05;

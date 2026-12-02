@@ -139,11 +139,11 @@
   animation: bacFadeUp 0.25s ease;
   transition: border-color 0.3s;
 }
-.heroWarn { border-color: rgba(234,88,12,0.35) !important; }
-.heroDanger { border-color: rgba(220,38,38,0.5) !important; }
+.heroWarn { border-color: rgba(234,88,12,0.35); }
+.heroDanger { border-color: rgba(220,38,38,0.5); } /* !important 없음 — 결과 카드는 ui-receipt(영수증)가 테두리를 덮는다 */
 
 .heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(40px, 10vw, 60px); font-weight: 800; line-height: 1; color: var(--accent); }
+.heroNum { font-family: var(--font-num); font-size: clamp(40px, 10vw, 60px); font-weight: 500; line-height: 1; color: var(--accent); }
 .heroNumWarn { color: var(--orange-600) !important; }
 .heroNumDanger { color: var(--red-600) !important; }
 .heroNumSafe { color: var(--emerald-600) !important; }
@@ -290,8 +290,8 @@
 }
 .tomorrowHeroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
 .tomorrowHeroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(32px, 8vw, 52px);
   letter-spacing: -1.5px;
   line-height: 1;

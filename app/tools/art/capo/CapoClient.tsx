@@ -133,6 +133,8 @@ function CapoTab() {
       if (!k) return
       const FLAT_TO_SHARP: Record<string, string> = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#' }
       const norm = (FLAT_TO_SHARP[k] ?? k) as Note
+      // 마운트 뒤 ?key= 를 한 번 읽는다(SSG·하이드레이션 일치)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if ((NOTES as readonly string[]).includes(norm)) setTargetKey(norm)
     } catch { /* URL 파싱 실패 시 기본 키 유지 */ }
   }, [])
@@ -200,7 +202,7 @@ function CapoTab() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={styles.hero} role="status">
+      <div className={`${styles.hero} ui-receipt`} role="status">
         <div className={styles.heroLabel}>
           카포 {fret === 0 ? '없음' : `${fret}프렛`}에서
         </div>
@@ -462,7 +464,7 @@ function TransposeTab() {
         </div>
       </div>
 
-      <div className={styles.hero} role="status">
+      <div className={`${styles.hero} ui-receipt`} role="status">
         <div className={styles.heroLabel}>
           {keyName(origPc)} 키 {direction === 'up' ? '↑' : '↓'} {semitones}반음 전조
         </div>

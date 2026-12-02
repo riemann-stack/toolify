@@ -404,6 +404,7 @@ export default function NumberBaseClient() {
                     <div className={s.cardTop}>
                       <label className={s.cardLabel}>프로그래밍 언어별 표기</label>
                     </div>
+                    <div className="tableScroll">
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                       <tbody>
                         {[
@@ -421,6 +422,7 @@ export default function NumberBaseClient() {
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 )
               })()}
@@ -495,7 +497,8 @@ export default function NumberBaseClient() {
                 )
               })}
             </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, marginTop: 14 }}>
+            <div className="tableScroll" style={{ marginTop: 14 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
               <tbody>
                 <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 100 }}>2진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(padBits(bitValue, bitWidth))}</td></tr>
                 <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>10진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{bitValueW.toLocaleString('ko-KR')}</td></tr>
@@ -510,6 +513,7 @@ export default function NumberBaseClient() {
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
 
           {/* 2의 보수 */}
@@ -529,7 +533,7 @@ export default function NumberBaseClient() {
               <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 8 }}>⚠️ {tcParse.error}</p>
             )}
             {tcParse && !('error' in tcParse) && (
-              <div style={{ marginTop: 12 }}>
+              <div className="tableScroll" style={{ marginTop: 12 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                   <tbody>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 140 }}>부호 있는 (signed)</td><td style={{ fontFamily: 'var(--font-mono)', color: tcParse.value < B0 ? 'var(--red-600)' : 'var(--accent)' }}>{tcParse.value.toString()}</td></tr>

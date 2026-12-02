@@ -392,7 +392,7 @@ export default function UvProtectionClient() {
           </details>
 
           {/* HERO */}
-          <div className={`${s.hero} ${result.uvLevel.heroCls}`} role="status">
+          <div className={`${s.hero} ${result.uvLevel.heroCls} ui-receipt`} role="status">
             <p className={s.heroLead}>{result.spfApplied ? '재도포 전 보호 가능 시간' : '화상 위험 추정 시간'}</p>
             <p className={s.heroLevelLabel}>{result.uvLevel.icon} {result.uvLevel.level} (UV 지수 {round(result.adjustedUvi, 1)})</p>
             <div>

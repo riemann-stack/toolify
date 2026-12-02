@@ -385,7 +385,7 @@ export default function FryingClient() {
             { k: 'large',  label: '많음 (80%+)', cls: styles.qtyLarge },
           ].map(q => (
             <button key={q.k} type="button" aria-pressed={qty === q.k}
-              className={`${styles.condBtn} ${q.cls} ${qty === q.k ? styles.condActive : ''}`}
+              className={`${styles.condBtn} ${styles.qtyBtn} ${q.cls} ${qty === q.k ? styles.condActive : ''}`}
               onClick={() => setQty(q.k as QtyK)}>
               {q.label}
             </button>

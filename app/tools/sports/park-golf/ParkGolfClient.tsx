@@ -150,7 +150,7 @@ export default function ParkGolfClient() {
       </div>
 
       {/* 리더보드 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>{course.trim() || '오늘의 라운드'} · {holeCount}홀 파{parTotal}</p>
         {anyScore ? (
           <div className={s.board}>

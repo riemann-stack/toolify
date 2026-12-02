@@ -49,6 +49,9 @@
   gap: 6px;
 }
 .fieldHint { font-size: 13px; color: var(--muted); font-weight: 400; }
+/* 상환 방식·금리 유형(+스트레스 적용) — 늘 2열이라 360px에서도 한 줄로 */
+.fieldLabelOneLine { white-space: nowrap; }
+@media (max-width: 400px) { .fieldLabelOneLine { font-size: 13px; gap: 4px; } }
 
 .inputRow { display: flex; align-items: center; gap: 8px; }
 .numInput {
@@ -99,9 +102,9 @@
 }
 .heroLabel { font-size: 14px; color: var(--emerald-600); font-weight: 700; margin-bottom: 6px; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(26px, 6vw, 36px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--emerald-600);
   letter-spacing: -1px;
   line-height: 1.1;

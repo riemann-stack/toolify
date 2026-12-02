@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useMemo } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
 import { todayStr } from '@/lib/date'
 import styles from './pace.module.css'
@@ -390,9 +391,9 @@ export default function PaceClient() {
           {result1 && (
             <>
               {/* 히어로 */}
-              <div className={styles.heroCard} role="status">
+              <div className={`${styles.heroCard} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{result1.paceStr}/km × {distLabel(dist)}</div>
-                <div className={styles.heroNum}>{result1.time}</div>
+                <div className={styles.heroNum}><RollingNumber value={result1.time} /></div>
                 <div className={styles.heroSub}>예상 완주 시간</div>
               </div>
 
@@ -540,9 +541,9 @@ export default function PaceClient() {
 
           {result2 ? (
             <>
-              <div className={styles.heroCard} role="status">
+              <div className={`${styles.heroCard} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{distLabel(dist2)} 완주 필요 페이스</div>
-                <div className={styles.heroNum}>{result2.pace}<span className={styles.heroNumUnit}>/km</span></div>
+                <div className={styles.heroNum}><RollingNumber value={result2.pace} /><span className={styles.heroNumUnit}>/km</span></div>
               </div>
               <div className={styles.grid3}>
                 <div className={styles.infoCard}>

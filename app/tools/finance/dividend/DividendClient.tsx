@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo, useCallback } from 'react'
 import styles from './dividend.module.css'
 import {
@@ -370,11 +371,11 @@ export default function DividendClient() {
 
           {valid && isFinite(required) && (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>{formatKRW(required)}원</div>
+                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
                 <div className={styles.heroSub}>{formatEok(required)} 필요</div>
               </div>
 
@@ -511,12 +512,12 @@ export default function DividendClient() {
 
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroGold}`} role="status">
+              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
                 </div>
                 <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                  월 {formatEok(reverseResult.requiredMonthly)} 적립
+                  월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
                 </div>
                 <div className={styles.heroSub}>
                   필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
@@ -625,7 +626,7 @@ export default function DividendClient() {
             compTaxResult.level === 'over' ? styles.heroRed :
             compTaxResult.level === 'near' ? styles.heroOrange :
             compTaxResult.level === 'caution' ? styles.heroGold : styles.heroAccent
-          }`}>
+          } ui-receipt`}>
             <div className={styles.heroLabel}>
               {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
                compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
@@ -636,9 +637,8 @@ export default function DividendClient() {
               compTaxResult.level === 'near' ? styles.heroNumOrange :
               compTaxResult.level === 'caution' ? styles.heroNumGold : styles.heroNumAccent
             }`}>
-              {compTaxResult.level === 'over'
-                ? `초과 ${formatEok(-compTaxResult.remainder)}`
-                : `여유 ${formatEok(compTaxResult.remainder)}`}
+              {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
+              <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
             </div>
             <div className={styles.heroSub}>
               금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
@@ -773,12 +773,12 @@ export default function DividendClient() {
           </div>
 
           {/* 종합 결과 */}
-          <div className={`${styles.hero} ${styles.heroCyan}`} role="status">
+          <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
             <div className={styles.heroLead}>
               총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
             </div>
             <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-              월 평균 {formatEok(portfolioResult.monthlyAvg)}
+              월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
             </div>
             <div className={styles.heroSub}>
               세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
@@ -918,7 +918,7 @@ export default function DividendClient() {
 
           {savingsCompare && bestSavings && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple}`} role="status">
+              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
                 <div className={styles.heroLead}>
                   연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
                 </div>

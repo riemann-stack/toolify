@@ -206,7 +206,7 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.heroNumAccent { color: var(--accent); }
+.heroNumAccent { color: var(--accent); font-family: var(--font-num); font-weight: 500; }
 .heroNumGold   { color: var(--yellow-700); }
 .heroNumOrange { color: var(--orange-600); }
 .heroNumCyan   { color: var(--cyan-600); }

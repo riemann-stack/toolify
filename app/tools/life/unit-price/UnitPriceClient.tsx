@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import s from './unit-price.module.css'
 import {
   UNITS, UNIT_KIND, UNIT_FACTOR, BASE_UNIT_BY_KIND, BASES,
@@ -182,7 +183,7 @@ export default function UnitPriceClient() {
             <h2 className={s.heroName}>{winner.product.name || `${winner.product.id} 상품`}</h2>
           </div>
           <div className={s.heroRight}>
-            <div className={s.heroPrice}>{fmt1(winner.effectiveUnitPrice)}<span className={s.heroPriceUnit}>원</span></div>
+            <div className={s.heroPrice}><RollingNumber value={fmt1(winner.effectiveUnitPrice)} /><span className={s.heroPriceUnit}>원</span></div>
             {diff && diff.diffPercent > 0 && (
               <div className={s.heroDiff}>2위 대비 -{fmt1(diff.diffPercent)}%</div>
             )}

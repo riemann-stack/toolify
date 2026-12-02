@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './ac-capacity.module.css'
 import {
@@ -409,9 +410,9 @@ export default function AcCapacityClient() {
           )}
 
           {/* HERO */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>추천 에어컨 평형</p>
-            <p className={styles.heroNum}>{calc.matched}<span className={styles.heroUnit}>평형</span></p>
+            <p className={styles.heroNum}><RollingNumber value={String(calc.matched)} /><span className={styles.heroUnit}>평형</span></p>
             <p className={styles.heroSub}>
               약 <strong className={styles.heroSubAccent}>{fmt(calc.totalLoadW)}W</strong> 냉방 부하 ({fmt(calc.loadBtuPerHour)} BTU/h, {calc.loadKw.toFixed(2)}kW)
             </p>

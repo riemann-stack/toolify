@@ -72,7 +72,7 @@
 /* 히어로 */
 .heroCard { background: var(--bg2); border: 1px solid rgba(255,107,213,0.3); border-radius: var(--radius-card); padding: 28px 24px; text-align: center; }
 .heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(32px, 6vw, 52px); font-weight: 800; color: #FF6BD9; letter-spacing: -1px; }
+.heroNum { font-family: var(--font-num); font-size: clamp(32px, 6vw, 52px); font-weight: 500; color: #FF6BD9; letter-spacing: -1px; }
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 
 /* 태아 크기 */
@@ -193,7 +193,14 @@
   font-family: var(--font-sans);
   cursor: pointer;
   text-align: center;
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+/* 360px에서 입력 방식 3칸('마지막 생리일'·'수정일 (배란일)')이 한 줄에 들어가게 */
+@media (max-width: 400px) {
+  .optionRow { gap: 4px; }
+  .optionRow > .optionBtn { font-size: 13px; padding-left: 2px; padding-right: 2px; }
+}
+@media (hover: hover) {
   .optionBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .optionActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './fruit-syrup.module.css'
@@ -269,9 +270,9 @@ export default function FruitSyrupClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={s.hero} role="status">
+      <div className={`${s.hero} ui-receipt`} role="status">
         <div className={s.heroLead}>{fruit.name} {fmtG(weight)}g 에 필요한 설탕</div>
-        <div className={s.heroNum}>{fmtG(calc.sugar)}<span className={s.heroUnit}>g</span></div>
+        <div className={s.heroNum}><RollingNumber value={fmtG(calc.sugar)} /><span className={s.heroUnit}>g</span></div>
         <div className={s.heroSub}>과일 : 설탕 = 1 : {ratio}</div>
       </div>
 

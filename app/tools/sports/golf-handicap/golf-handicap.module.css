@@ -209,7 +209,7 @@
 }
 .heroLeft {}
 .heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-.heroNum { font-family: var(--font-sans); font-size: clamp(48px, 12vw, 72px); font-weight: 800; line-height: 1; color: var(--accent); }
+.heroNum { font-family: var(--font-num); font-size: clamp(48px, 12vw, 72px); font-weight: 500; line-height: 1; color: var(--accent); }
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; }
 .heroRight { text-align: right; flex-shrink: 0; }
 
@@ -306,7 +306,7 @@
   animation: golfFadeUp 0.25s ease;
 }
 .stableTotalLabel { font-size: 15px; color: var(--muted); }
-.stableTotalNum { font-family: var(--font-sans); font-size: 32px; font-weight: 800; color: var(--accent); }
+.stableTotalNum { font-family: var(--font-num); font-size: 32px; font-weight: 500; color: var(--accent); }
 
 /* ── 안내 박스 ── */
 .infoBox {

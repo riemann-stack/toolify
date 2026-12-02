@@ -189,6 +189,7 @@
   color: var(--muted);
   display: flex;
   justify-content: space-between;
+  white-space: nowrap; /* '각도 135°'·'노이즈 0%' — 이름과 값을 한 줄에 */
 }
 .sliderRow label strong {
   color: var(--accent);

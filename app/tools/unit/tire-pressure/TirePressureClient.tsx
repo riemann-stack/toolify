@@ -351,7 +351,7 @@ function CheckTab() {
       </div>
 
       {/* 판정 */}
-      <div className={`${styles.statusCard} ${statusClass(result.status)}`} role="status" aria-live="polite">
+      <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
         <div className={styles.statusTitle}>{result.title}</div>
         <div className={styles.statusDesc}>{result.desc}</div>
         {hasInput && (
@@ -732,7 +732,7 @@ function WearTab() {
           <span className={styles.dualUnit}>mm</span>
         </div>
       </div>
-      <div className={`${styles.statusCard} ${statusClass(tj.status)}`} role="status" aria-live="polite">
+      <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
         <div className={styles.statusTitle}>{tj.title}</div>
         <div className={styles.statusDesc}>{tj.desc}</div>
       </div>

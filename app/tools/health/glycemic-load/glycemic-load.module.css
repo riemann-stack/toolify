@@ -22,7 +22,7 @@
 
 .resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px; text-align: center; }
 .resultLabel { font-size: 15px; color: var(--muted); margin: 0 0 4px; }
-.hero { font-family: var(--font-sans); font-size: clamp(48px, 13vw, 72px); font-weight: 800; line-height: 1; margin: 0; letter-spacing: -0.02em; }
+.hero { font-family: var(--font-num); font-size: clamp(48px, 13vw, 72px); font-weight: 500; line-height: 1; margin: 0; letter-spacing: -0.02em; }
 .heroBadge { font-size: 15px; font-weight: 700; margin: 8px 0 0; }
 .resultSub { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
 .addBtn {

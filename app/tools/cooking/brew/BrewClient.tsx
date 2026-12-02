@@ -4,6 +4,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './brew.module.css'
 import {
   BREW_METHODS, RATIO_PRESETS, CUP_SIZES, ROASTS, INTENSITY_ZONES,
@@ -379,16 +380,16 @@ export default function BrewClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{m.emoji} {m.shortName} · 1:{ratio.toFixed(1)}</p>
             <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
               <div className={s.heroBlock}>
                 <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
-                <strong className={s.heroBlockValue}>{fmt(calcCoffee, 1)} g</strong>
+                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcCoffee, 1)} /> g</strong>
               </div>
               <div className={s.heroBlock}>
                 <span className={s.heroBlockLabel}>{isEspresso ? '샷 (아웃풋)' : '물'}</span>
-                <strong className={s.heroBlockValue}>{fmt(calcWater, 0)} {isEspresso ? 'g' : 'ml'}</strong>
+                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcWater, 0)} /> {isEspresso ? 'g' : 'ml'}</strong>
               </div>
               {!isEspresso && (
                 <div className={s.heroBlock}>
@@ -461,7 +462,7 @@ export default function BrewClient() {
             </div>
           </div>
 
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>총 추출 정보</p>
             <p className={s.heroValue}>
               원두 <strong>{fmt(pourCoffee, 0)}g</strong> · 물 <strong>{fmt(pourWater, 0)}ml</strong>
@@ -733,10 +734,10 @@ export default function BrewClient() {
             </div>
           </div>
 
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>홈브루 1잔 원가</p>
             <p className={s.heroValue}>
-              <strong>{fmt(homeCostPerCup, 0)} 원</strong>
+              <strong><RollingNumber value={fmt(homeCostPerCup, 0)} /> 원</strong>
             </p>
             <p className={s.heroSub}>
               vs 카페 {cafePrice.toLocaleString()}원 ={' '}

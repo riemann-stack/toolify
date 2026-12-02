@@ -60,14 +60,13 @@
 }
 .heroBigItem { text-align: center; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(48px, 12vw, 80px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--red-600);
   letter-spacing: -2px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 24px rgba(220,38,38,0.20);
 }
 .heroUnit {
   font-size: 18px;

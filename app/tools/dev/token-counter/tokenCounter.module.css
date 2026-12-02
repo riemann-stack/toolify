@@ -108,9 +108,9 @@
   font-family: var(--font-sans);
 }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(40px, 11vw, 64px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -1.5px;
   line-height: 1;
