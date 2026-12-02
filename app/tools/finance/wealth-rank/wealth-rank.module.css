@@ -174,8 +174,8 @@
 }
 .heroValue strong {
   color: var(--accent);
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
 }
 .heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 .heroSub strong { color: var(--text); font-family: var(--font-sans); }

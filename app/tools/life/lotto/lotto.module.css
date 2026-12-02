@@ -222,6 +222,7 @@
 @media (max-width: 480px) { .numGrid { grid-template-columns: repeat(7, 1fr); } }
 .numCell {
   aspect-ratio: 1;
+  min-height: 0; /* 터치 기기 button min-height 44(globals.css)가 7칸×44px로 360px 화면을 넘겨 잘리던 문제 — 칸 너비로 정사각형 */
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);

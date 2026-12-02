@@ -79,14 +79,13 @@ export const metadata: Metadata = {
   },
 }
 
-// 폰트 CSS URL — Pretendard Variable dynamic-subset (스펙 §6.2).
+// 폰트 CSS URL — 본문 IBM Plex Sans KR(400·500·600·700) + 숫자 DM Mono(400·500), Google Fonts (2026-12 리디자인 2단계).
 // preload·삽입 스크립트·noscript 3곳이 동일 URL을 참조해야 캐시가 한 번만 쓰임.
-// 92개 unicode-range 조각 중 페이지에 쓰인 글자만 받는다(굵기 45~920 한 파일, font-display: swap).
-// 경로는 npm 패키지 pretendard@1.3.9 에 실재하는 파일(dist/web/variable/pretendardvariable-dynamic-subset.css)을 확인해 고정.
-// (.min.css 는 패키지에 없고 jsDelivr 자동 축소에 의존하므로 쓰지 않는다 — gzip 13KB 차이 미미)
+// 한글은 Google Fonts가 unicode-range 조각으로 나눠 주므로 페이지에 쓰인 글자 조각만 받는다(font-display: swap).
+// DM Mono는 라틴 전용이라 작다 — 한글이 섞인 숫자 줄(3,506,176원)은 글자마다 다음 글꼴(Plex)로 넘어간다.
 // JetBrains Mono는 개발자 도구(app/tools/dev)에서만 따로 로드한다.
 const FONT_CSS_URL =
-  'https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css'
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap'
 
 export default function RootLayout({
   children,
@@ -104,10 +103,9 @@ export default function RootLayout({
         {/* Google AdSense — 사이트 소유권 확인 (전 페이지) */}
         <meta name="google-adsense-account" content="ca-pub-9104888603507576" />
 
-        {/* 폰트 CDN preconnect 2개 — 연결 풀이 자격 증명 모드별로 나뉜다:
-            폰트 CSS(<link rel=stylesheet>, no-cors·자격 증명 포함)는 crossOrigin 없는 연결, woff2(CORS 익명)는 crossOrigin 연결 */}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        {/* 폰트 preconnect — CSS는 fonts.googleapis.com, 글꼴 파일(woff2, CORS 익명)은 fonts.gstatic.com */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* 폰트 CSS 비차단 로드 — 파서 삽입 stylesheet는 렌더를 차단(모바일 LCP 주범)하므로
             preload로 조기 fetch만 걸고, 스크립트 삽입 stylesheet(스펙상 비차단)로 적용.
             font-display: swap과 결합해 첫 페인트는 시스템 폰트로 즉시 → 로드 후 스왑.

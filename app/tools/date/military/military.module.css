@@ -526,11 +526,11 @@
   font-family: var(--font-sans);
 }
 .dDayValue {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: 28px;
   color: var(--accent);
-  letter-spacing: -1px;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 .dDayValue.passed { color: var(--success); }

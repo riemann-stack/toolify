@@ -216,9 +216,9 @@
   font-family: var(--font-sans);
 }
 .heroBig {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 9vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   line-height: 1;
   letter-spacing: -1.5px;

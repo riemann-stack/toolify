@@ -58,7 +58,7 @@
 .hmPreviewTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hmPreviewTop > span:first-child { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--c-ink); }
 .hmPreviewQ { display: block; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--muted-strong); }
-.hmPreviewN { display: block; margin-top: 2px; font-size: 48px; font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.hmPreviewN { display: block; margin-top: 2px; font-family: var(--font-num); font-size: 48px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 .hmPreviewN small { margin-left: 4px; font-size: 18px; font-weight: 600; letter-spacing: 0; color: var(--muted-strong); }
 .hmPreviewBar { display: flex; gap: 2px; height: 12px; margin-top: 18px; border-radius: var(--radius-pill); overflow: hidden; }
 .hmPreviewBar > span { display: block; height: 100%; }
@@ -114,7 +114,7 @@
 .hmRank li { border-bottom: 1px solid var(--border); }
 .hmRank a { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 0; }
 .hmRank a:hover b { color: var(--accent-ink); }
-.hmRankN { width: 28px; flex-shrink: 0; white-space: nowrap; font-size: 18px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+.hmRankN { width: 28px; flex-shrink: 0; white-space: nowrap; font-family: var(--font-num); font-size: 18px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
 .hmRank li:nth-child(-n+3) .hmRankN { color: var(--accent-ink); }
 .hmRankB { flex: 1; min-width: 0; }
 .hmRankB b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
@@ -126,7 +126,7 @@
 .hmStd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .hmStdC { display: flex; flex-direction: column; padding: 20px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); }
 .hmStdL { font-size: 14px; font-weight: 600; color: var(--muted-strong); }
-.hmStdV { margin-top: 8px; font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.hmStdV { margin-top: 8px; font-family: var(--font-num); font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 .hmStdV small { margin-left: 2px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted-strong); }
 .hmStdD { flex: 1; margin-top: 6px; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .hmStdA { position: relative; align-self: flex-start; margin-top: 14px; display: inline-flex; align-items: center; gap: 2px; min-height: 24px; font-size: 13px; font-weight: 600; color: var(--accent-ink); }

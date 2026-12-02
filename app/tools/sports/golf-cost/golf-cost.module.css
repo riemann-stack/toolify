@@ -180,11 +180,11 @@
 
 .twoCol {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* minmax(0, …): 입력칸 고유 너비가 칸을 화면 밖으로 넓히지 않게 */
   gap: 10px;
 }
 @media (max-width: 520px) {
-  .twoCol { grid-template-columns: 1fr; }
+  .twoCol { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── 코스 프리셋 ── */
