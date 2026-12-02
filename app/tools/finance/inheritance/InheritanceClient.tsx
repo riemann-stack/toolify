@@ -1195,7 +1195,7 @@ function CompareTab(p: CompareTabProps) {
         <div className={s.heroLead}>현재 입력값 기준</div>
         <div className={`${s.heroNum} ${s.heroNumPurple}`} style={{ fontSize: 'clamp(22px, 4vw, 38px)' }}>
           {giftBetter ? '증여' : inheritResult.finalTax === giftResult.finalTax ? '동일' : '상속'}
-          {giftResult.finalTax !== inheritResult.finalTax && '이 유리'}
+          {giftResult.finalTax !== inheritResult.finalTax && (giftBetter ? '가 유리' : '이 유리')}
         </div>
         <div className={s.heroSubAccent}>
           {diff === 0 ? '세금 부담이 동일합니다.' : `세금 차이 약 ${formatShortKRW(diff)}`}
