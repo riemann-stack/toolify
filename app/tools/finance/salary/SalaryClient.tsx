@@ -231,7 +231,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 onClick={() => setDependents(n)}>{n === 6 ? '6+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 11 }}>
+          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 13 }}>
             ⓘ 6명 이상은 동일하게 처리됩니다 (간이세액표 한도)
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 onClick={() => setChildrenCount(n)}>{n === 5 ? '5+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 11 }}>
+          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 13 }}>
             ⓘ 5명 이상 동일 처리 · 자녀 1명당 연 25만원(월 약 2.1만원) 세액공제
           </p>
         </div>
@@ -272,7 +272,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
           ))}
         </div>
         <details style={{ marginTop: 8 }}>
-          <summary style={{ cursor: 'pointer', fontSize: 12, color: 'var(--muted)' }}>
+          <summary style={{ cursor: 'pointer', fontSize: 14, color: 'var(--muted)' }}>
             기타 비과세 직접 입력
           </summary>
           <div className={styles.inputRow} style={{ marginTop: 8 }}>
@@ -336,7 +336,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                       <div key={i} className={styles.donutLegendItem}>
                         <i style={{ background: a.color }} />
                         <span>{a.name}</span>
-                        <b style={{ color: a.color }}>{won(a.value)} <em style={{ fontSize: '11px', opacity: 0.85, fontStyle: 'normal' }}>({pct}%)</em></b>
+                        <b style={{ color: a.color }}>{won(a.value)} <em style={{ fontSize: '13px', opacity: 0.85, fontStyle: 'normal' }}>({pct}%)</em></b>
                       </div>
                     )
                   })}
@@ -428,7 +428,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 {percentile.description}
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
               ⓘ 국세청 2024년 귀속 연말정산 기준 — 평균 총급여 4,475만원, 중위 약 3,400만원, 상위 10% 진입 약 8,800만원, 상위 5% 약 1.11억원.
               본 위치는 총급여 기준 근사값이며 업종·지역·연령에 따라 다릅니다.
             </p>

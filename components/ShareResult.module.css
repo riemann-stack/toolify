@@ -1,0 +1,15 @@
+/* components/ShareResult.module.css — 결과 공유 줄 (2026-12 리디자인 1단계)
+   모바일 390에서 버튼 3개가 한 줄(첫 버튼이 조금 넓다). 360에서는 첫 버튼이 한 줄을 차지하고 나머지 둘이 아래 줄 */
+.sr { margin: 16px 0 4px; }
+.srRow { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.srBtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 10px; border-radius: var(--radius-m); border: 1px solid var(--border-hover); background: var(--bg2); color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; transition: border-color .15s, transform .1s ease-out; }
+.srBtn:hover { border-color: var(--muted); }
+.srBtn:active { transform: scale(.97); }
+.srPri { background: var(--accent-strong); border-color: var(--accent-strong); color: #FFFFFF; }
+.srPri:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.srNote { margin-top: 8px; min-height: 20px; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
+@media (max-width: 380px) {
+  .srRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .srPri { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .srBtn { transition: none; } .srBtn:active { transform: none; } }

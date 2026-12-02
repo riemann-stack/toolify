@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -28,7 +28,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -53,15 +53,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
 .numInput, .textInput {
@@ -69,7 +69,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -91,7 +91,7 @@
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -109,7 +109,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -132,7 +132,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -158,20 +158,20 @@
   grid-template-columns: auto 1fr auto;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   cursor: pointer;
 }
 .checkItem input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
 .checkItem strong { color: var(--text); display: block; margin-bottom: 2px; }
-.checkItem small { color: var(--muted); font-size: 11px; }
+.checkItem small { color: var(--muted); font-size: 13px; }
 .checkItemActive { background: var(--accent-dim); border-color: var(--accent); }
 .checkAmount {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* ── 히어로 ── */
@@ -183,7 +183,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -199,8 +199,8 @@
   font-variant-numeric: tabular-nums;
 }
 .heroNumUnit { font-size: 0.36em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-.heroSub { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
-.heroDesc { font-size: 13px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
+.heroSub { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
+.heroDesc { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
 
 /* ── 도넛 ── */
 .donutWrap {
@@ -217,7 +217,7 @@
   grid-template-columns: 12px 1fr auto;
   gap: 8px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -250,12 +250,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .deductionRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -298,7 +298,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
   color: #fff;
@@ -318,7 +318,7 @@
   transform: translateX(-50%);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -340,8 +340,8 @@
   padding: 11px 14px;
   align-items: center;
 }
-.hourlyName { font-size: 13px; color: var(--text); font-family: var(--font-sans); font-weight: 600; }
-.hourlyName small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+.hourlyName { font-size: 15px; color: var(--text); font-family: var(--font-sans); font-weight: 600; }
+.hourlyName small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; margin-top: 2px; }
 .hourlyVal {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -404,12 +404,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .targetRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -417,7 +417,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .targetRow span:not(:first-child) {
@@ -434,7 +434,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -469,7 +469,7 @@
     padding: 10px 14px;
   }
   .stickyBarLabel {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
     font-family: var(--font-sans);
     font-weight: 600;
@@ -486,7 +486,7 @@
 /* ── 빈 상태 ── */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -502,7 +502,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -514,7 +514,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);

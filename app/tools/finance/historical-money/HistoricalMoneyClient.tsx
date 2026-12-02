@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import s from './historicalMoney.module.css'
 import {
   ERAS, REFORMS, PRICE_ITEMS,
@@ -57,6 +59,15 @@ export default function HistoricalMoneyClient() {
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ direction, pastYear, amount })) } catch {}
   }, [direction, pastYear, amount])
+  // 공유 링크(?d=p&y=1970&v=10000)로 열면 같은 입력으로 — 위 localStorage 복원보다 뒤에 선언해 링크 값이 이긴다
+  useUrlParams((p) => {
+    const d = oneOf(p, 'd', ['p', 'n'] as const)
+    const y = numParam(p, 'y', YEAR_MIN, YEAR_MAX - 1)
+    const v = numParam(p, 'v', 1, 1e15)
+    if (d) setDirection(d === 'p' ? 'past_to_now' : 'now_to_past')
+    if (y !== null && Number.isInteger(y)) { setPastYear(y); setYearStr(String(y)) }
+    if (v !== null) setAmount(String(v))
+  })
 
   const amt = parseFloat(amount) || 0
   const valid = amt > 0
@@ -178,7 +189,7 @@ export default function HistoricalMoneyClient() {
               ))}
             </div>
             {(pastYear === 1953 || pastYear === 1962) && (
-              <p style={{ fontSize: 12, color: 'var(--amber-600)', lineHeight: 1.55, margin: '8px 0 0' }}>
+              <p style={{ fontSize: 14, color: 'var(--amber-600)', lineHeight: 1.55, margin: '8px 0 0' }}>
                 {pastYear === 1953
                   ? '⚠️ 1953년은 2월 15일 화폐개혁(100圓=1환) 이후 「환」 기준으로 계산됩니다. 개혁 전(1~2월) 圓 금액이라면 1952년을 선택하세요.'
                   : '⚠️ 1962년은 6월 10일 화폐개혁(10환=1원) 이후 「원」 기준으로 계산됩니다. 개혁 전(1~6월) 환 금액이라면 1961년을 선택하세요.'}
@@ -244,13 +255,39 @@ export default function HistoricalMoneyClient() {
                 누적 인플레 <strong className={s.factorAccent}>×{fmtFactor(result.inflationFactor)}</strong>
               </div>
             )}
-            <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6, lineHeight: 1.4 }}>
+            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.4 }}>
               ※ {CURRENT_YEAR}년 물가는 확정 전 추정치 (전년 대비 +2% 가정)
             </div>
           </div>
         </div>
       )}
       </div>
+
+      {/* 결과 공유 — 연도·금액·방향을 링크에 담는다 */}
+      {result && valid && (
+        <ShareResult
+          card={direction === 'past_to_now' ? {
+            tool: '한국 화폐가치 환산기',
+            context: `${pastYear}년 ${fmtRaw(amt)}${pastEra.symbol}`,
+            label: `${CURRENT_YEAR}년 돈으로 바꾸면`,
+            value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
+            lines: result.inflationFactor > 1 ? [{ label: '누적 물가 배수', value: `×${fmtFactor(result.inflationFactor)}` }] : [],
+            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CURRENT_YEAR}년 물가는 추정치`,
+          } : {
+            tool: '한국 화폐가치 환산기',
+            context: `${CURRENT_YEAR}년 ${fmtRaw(amt)}${currentEra.symbol}`,
+            label: `${pastYear}년 당시 가치로는`,
+            value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
+            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CURRENT_YEAR}년 물가는 추정치`,
+          }}
+          path="/tools/finance/historical-money"
+          params={{ d: direction === 'past_to_now' ? 'p' : 'n', y: pastYear, v: amt }}
+          text={direction === 'past_to_now'
+            ? `${pastYear}년 ${fmtRaw(amt)}${pastEra.symbol}은 지금 돈으로 약 ${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`
+            : `지금 ${fmtRaw(amt)}${currentEra.symbol}은 ${pastYear}년에 약 ${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`}
+          fileName="youtil-historical-money"
+        />
+      )}
 
       {/* 시대별 가치 시계열 */}
       {result && valid && decadeSeries.length > 1 && (

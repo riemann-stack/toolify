@@ -11,7 +11,7 @@
   padding: 18px 20px;
 }
 .cardLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -20,7 +20,7 @@
   display: block;
 }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   background: var(--bg3);
   padding: 8px 12px;
@@ -46,7 +46,7 @@
   margin-bottom: 8px;
 }
 .startDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0 0 16px;
@@ -61,14 +61,14 @@
   margin-bottom: 12px;
   flex-wrap: wrap;
 }
-.sizeLabel { font-size: 12px; color: var(--muted); }
+.sizeLabel { font-size: 14px; color: var(--muted); }
 .sizeBtns { display: flex; gap: 6px; }
 .sizeBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -114,7 +114,7 @@
 }
 .progressText {
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 6px;
   font-variant-numeric: tabular-nums;
@@ -151,7 +151,7 @@
   font-variant-numeric: tabular-nums;
 }
 .scoreLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   letter-spacing: 0.04em;
@@ -164,7 +164,7 @@
   margin-bottom: 10px;
 }
 .overallBadge {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   padding: 5px 10px;
   border: 1px solid;
@@ -180,7 +180,7 @@
   gap: 4px;
 }
 .recList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -199,7 +199,7 @@
   text-align: center;
 }
 .statLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -215,9 +215,9 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.statNum span { font-size: 12px; color: var(--muted); margin-left: 2px; font-weight: 600; }
+.statNum span { font-size: 14px; color: var(--muted); margin-left: 2px; font-weight: 600; }
 .statSub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -244,13 +244,13 @@
 .siteLeft { min-width: 0; }
 .siteLabel {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
 }
 .siteUrl {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -263,12 +263,12 @@
 }
 .siteStatus {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .siteError {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--red-600);
   font-family: var(--font-sans);
 }
@@ -295,7 +295,7 @@
 .dlRight { flex: 1; min-width: 120px; }
 .dlBadge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   padding: 4px 10px;
   border: 1px solid;
@@ -304,12 +304,12 @@
   margin-bottom: 4px;
 }
 .dlDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .dlMeta {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -324,7 +324,7 @@
 .benchRow {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   padding: 4px 6px;
 }
@@ -350,7 +350,7 @@
   gap: 8px;
 }
 .guideList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding-left: 18px;

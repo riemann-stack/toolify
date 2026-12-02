@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import s from './wealth-rank.module.css'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams, oneOf } from '@/components/useUrlParams'
 import {
   computeRank,
   AGE_GROUPS,
@@ -62,6 +64,15 @@ export default function WealthRankClient() {
   const [assetRaw, setAssetRaw] = useState('')
   const [debtRaw, setDebtRaw] = useState('')
   const [worldAdults, setWorldAdults] = useState('1') // 세계 모드: 가구 성인 수 (1인당 환산)
+
+  // 공유 링크(?m=age&g=40s)로 열면 같은 기준으로 — 금액은 링크에 담지 않는다(받은 사람이 자기 값을 넣는다)
+  useUrlParams((p) => {
+    const m = oneOf(p, 'm', ['nation', 'region', 'age', 'world'] as const)
+    const g = p.get('g')
+    if (m) setMode(m)
+    if (m === 'region' && g && REGIONS.some((r) => r.id === g)) setRegionId(g)
+    if (m === 'age' && g && AGE_GROUPS.some((a) => a.id === g)) setAgeId(g)
+  })
 
   // 총자산 - 부채 헬퍼가 켜지면 순자산을 자동 계산
   const netFromHelper = helper ? parseNum(assetRaw) - parseNum(debtRaw) : null
@@ -262,6 +273,25 @@ export default function WealthRankClient() {
               {result.isEstimate && <span className={s.estTag}>추정</span>}
             </p>
           </div>
+
+          {/* 결과 공유 — 상위 %만 담고 금액은 담지 않는다 */}
+          <ShareResult
+            card={{
+              tool: '자산 순위 계산기',
+              label: `${result.basisLabel} 중 내 순자산은`,
+              value: `상위 ${topLabel}`,
+              lines: [
+                { label: '백분위', value: `${result.percentile}` },
+                { label: '분위', value: `${result.decile}분위` },
+              ],
+              basis: mode === 'world' ? 'UBS 세계 부 보고서 분포로 추정 · 금액은 담지 않았어요' : '2025 가계금융복지조사 분포로 추정 · 금액은 담지 않았어요',
+            }}
+            path="/tools/finance/wealth-rank"
+            params={{ m: mode, g: mode === 'region' ? regionId : mode === 'age' ? ageId : undefined }}
+            text={`내 순자산은 ${result.basisLabel} 중 상위 ${topLabel}`}
+            fileName="youtil-wealth-rank"
+            note="이미지와 링크에는 금액이 들어가지 않아요"
+          />
 
           {/* 분포 막대 */}
           <div className={s.card}>

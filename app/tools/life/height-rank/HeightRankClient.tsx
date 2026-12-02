@@ -2,6 +2,8 @@
 
 import { useState, useMemo, useId } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   BANDS, OVERALL_MEAN, MMA_2024_MEAN, BAND_SAMPLE_TOTAL, calcHeightRank, rankAcrossBands, stdNormalCdf,
   type Gender,
@@ -62,6 +64,16 @@ export default function HeightRankClient() {
   const [bandId, setBandId] = useState('25-29')
   const [height, setHeight] = useState('')
 
+  // 공유 링크(?g=M&a=25-29&h=181)로 열면 같은 입력으로 — 마운트 뒤 1회, 허용 값만
+  useUrlParams((p) => {
+    const g = oneOf(p, 'g', ['M', 'F'] as const)
+    const a = p.get('a')
+    const hv = numParam(p, 'h', 100, 230)
+    if (g) setGender(g)
+    if (a && BANDS[g ?? 'M'].some((b) => b.id === a)) setBandId(a)
+    if (hv !== null) setHeight(String(hv))
+  })
+
   const result = useMemo(() => calcHeightRank(gender, bandId, height), [gender, bandId, height])
   const across = useMemo(() => rankAcrossBands(gender, height), [gender, height])
   const band = BANDS[gender].find((b) => b.id === bandId)!
@@ -72,6 +84,7 @@ export default function HeightRankClient() {
     if (clamped === 'bottom') return '하위 0.1% 이내'
     return `상위 ${p.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
   }
+  const gLabel = gender === 'M' ? '남성' : '여성'
 
   return (
     <div className={s.wrap}>
@@ -138,6 +151,27 @@ export default function HeightRankClient() {
           <p className={s.emptyNote}>키(cm)를 입력하면 사이즈코리아 8차 실측 통계 기준 백분위를 계산해요.</p>
         )}
       </div>
+
+      {/* 결과 공유 — 이미지·링크(키·성별·연령대만 담는다) */}
+      {result && !result.warning && isFinite(h) && h > 0 && (
+        <ShareResult
+          card={{
+            tool: '키 백분위 계산기',
+            context: `${gLabel} · ${band.label} · 키 ${h}cm`,
+            label: `같은 ${gLabel} ${band.label} 100명 중`,
+            value: topLabel(result.topPct, result.clamped),
+            lines: [
+              { label: '100명이 키순으로 서면', value: `앞에서 약 ${result.rankIn100}번째` },
+              { label: `평균 ${band.mean.toFixed(1)}cm보다`, value: `${result.diff >= 0 ? '+' : '−'}${Math.abs(result.diff).toFixed(1)}cm` },
+            ],
+            basis: '사이즈코리아 8차 인체치수조사 실측 통계로 추정',
+          }}
+          path="/tools/life/height-rank"
+          params={{ g: gender, a: bandId, h }}
+          text={`키 ${h}cm는 ${gLabel} ${band.label} 중 ${topLabel(result.topPct, result.clamped)}`}
+          fileName="youtil-height-rank"
+        />
+      )}
 
       {/* 연령대별 비교 */}
       {result && !result.warning && across.length > 0 && (

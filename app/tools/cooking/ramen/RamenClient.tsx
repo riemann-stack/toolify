@@ -357,7 +357,7 @@ export default function RamenClient() {
               {result.warnings.length > 0 && (
                 <div className={styles.warnBox}>
                   <strong>⚠️ 주의:</strong>
-                  <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+                  <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
                     {result.warnings.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
                 </div>
@@ -412,7 +412,7 @@ export default function RamenClient() {
                       <td style={{ color: 'var(--warning)' }}>+{t.kcal}</td>
                       <td>{t.protein ?? 0}g</td>
                       <td style={{ color: 'var(--warning)' }}>+{t.sodium ?? 0}mg</td>
-                      <td style={{ textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>{t.timeAt}</td>
+                      <td style={{ textAlign: 'left', color: 'var(--muted)', fontSize: 14 }}>{t.timeAt}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -442,7 +442,7 @@ export default function RamenClient() {
                         <td>
                           {t.timeDelta === 0 ? '기준' : t.timeDelta > 0 ? `+${t.timeDelta}초` : `${t.timeDelta}초`}
                         </td>
-                        <td style={{ textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>{t.desc}</td>
+                        <td style={{ textAlign: 'left', color: 'var(--muted)', fontSize: 14 }}>{t.desc}</td>
                       </tr>
                     )
                   })}
@@ -453,7 +453,7 @@ export default function RamenClient() {
 
           <div className={styles.adviceBox}>
             <strong>토핑 추천 조합:</strong>
-            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li>🥚 계란 + 🌿 대파 — 한국 표준 (영양·풍미)</li>
               <li>🍡 떡 + 🥟 만두 — 떡만두라면 (포만감 ↑)</li>
               <li>🌱 콩나물 + 🌶️ 김치 — 해장라면 (속풀이)</li>
@@ -494,7 +494,7 @@ export default function RamenClient() {
 
           <div className={styles.adviceBox}>
             <strong>짜장·볶음·비빔면 조리법 (일반 라면과 다름):</strong>
-            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li><strong style={{ color: 'var(--cat-cooking-ink)' }}>짜파게티</strong>: 600ml로 끓인 후 물 8큰술(120ml) 남기고 따라낸 뒤 분말스프 + 올리브유 비빔</li>
               <li><strong style={{ color: 'var(--cat-cooking-ink)' }}>불닭볶음면</strong>: 600ml로 끓인 후 물 8큰술 남기고 따라낸 뒤 액상소스 + 후레이크 + 김 비빔</li>
               <li><strong style={{ color: 'var(--cat-cooking-ink)' }}>비빔면</strong>: 600ml로 면만 익힌 뒤 물 전부 따라내고 찬물 헹굼 → 비빔장 비빔</li>
@@ -590,7 +590,7 @@ export default function RamenClient() {
 
           <div className={styles.adviceBox}>
             <strong>라면 건강하게 먹는 팁:</strong>
-            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)' }}>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li>국물 다 먹지 X — 나트륨 약 50% 줄임</li>
               <li>단백질 토핑 추가 (계란·만두·콩) — 영양 균형</li>
               <li>채소 토핑 (콩나물·대파·양파) — 비타민 보충</li>
