@@ -32,6 +32,13 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-02',
     kind: 'imp',
+    title: '새 글꼴·종이 색, 결과 공유',
+    text: '본문 글꼴을 IBM Plex Sans KR로, 결과의 큰 숫자를 DM Mono로 바꾸고 바탕을 종이색으로 바꿨습니다. 키 백분위·자산 순위·화폐가치·전역일 계산기에는 결과를 이미지와 링크로 보내는 버튼을 붙였습니다(자산 순위는 금액을 담지 않습니다). 인기 도구 11곳은 계산기 글자를 키웠습니다.',
+    tools: ['/tools/life/height-rank', '/tools/finance/wealth-rank', '/tools/finance/historical-money', '/tools/date/military'],
+  },
+  {
+    date: '2026-12-02',
+    kind: 'imp',
     title: '계산기를 먼저 보이게 바꿨습니다',
     text: '도구 페이지 맨 위의 기준·출처 문단을 한 줄로 접어(누르면 펼침) 휴대폰 첫 화면에서 입력칸이 보이게 했습니다. 결과 바로 아래에는 이어서 해 볼 계산을 붙였고, 홈은 최근 많이 찾는 계산기와 이달에 필요한 계산부터 보이게 순서를 바꿨습니다. 계산 해설 글에도 광고가 나옵니다.',
   },

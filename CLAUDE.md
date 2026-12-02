@@ -39,7 +39,7 @@
 - 홈(2026-12): 검색 → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %? → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
 
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
-- 색은 토큰만: `var(--accent)`(#1F5EF0, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 흰 배경 텍스트 AA). 신규 hex 추가 금지. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.
+- 색은 토큰만(2026-12 종이·잉크): 바탕 `--bg`(#F5F1E9 종이) · 카드 `--bg2`(#FFFDF8) · 글자 `--text`(#19202E 잉크) · `var(--accent)`(#2347C6 코발트 잉크, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 종이·카드·bg3 위 텍스트 AA). 신규 hex 추가 금지 — 공유 이미지(`lib/shareCard.ts`)도 토큰을 그 자리에서 읽는다. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.
 - **토큰 정의 파일(`app/globals.css`, `app/styles/`)은 색 치환 코드모드 대상에서 제외**(`--x: var(--x)` 순환 = 사이트 전체 색 무효 사고, 78ecd9a).
 - 서체(2026-12~): `var(--font-sans)`(IBM Plex Sans KR 400·500·600·700) · `var(--font-num)`(DM Mono 400·500 — 결과 큰 숫자·D-day·영수증 숫자, 굵기는 500까지만) · `var(--font-mono)`(JetBrains Mono는 /tools/dev에서만 로드). 인라인 fontFamily 실명 금지. 둘 다 Google Fonts(layout `<head>`의 비차단 `<link>`).
 - radius: `--radius-xs(6)/s(8)/m(12)/card(16)/lg(20)/pill(999px)`. 간격은 짝수 px. 글자 크기는 정수 px(하프픽셀 금지) — 캡션 하한 11, 보조 13, 본문 16(가이드), 도구 H1 `clamp(28px, 6vw, 36px)`.
