@@ -33,11 +33,13 @@ import { BasisCard, RailResult, RailToc } from './Rail'
 import SourceNotes from './SourceNotes'
 import RelatedTools, { defaultRelated, isRegisteredTool, type RelatedItem } from './RelatedTools'
 import NextTools from './NextTools'
+import SaveResultBar from './SaveResultBar'
 import Disclaimer from './Disclaimer'
 import Faq from './Faq'
 import AdSlot from './AdSlot'
 import { catOf, getToolMeta, toolLdExtras, type ToolMeta } from '@/lib/toolMeta'
 import { AD_SLOTS } from '@/lib/ads'
+import { allTools } from '@/lib/tools'
 
 export type { TocItem }
 
@@ -267,6 +269,9 @@ function checkLabel(meta: ToolMeta): string | undefined {
   return v ? `${v.full ? '검산' : '부분 검산'} ${v.cases}건` : undefined
 }
 
+/** 보관함 저장 줄을 붙이지 않는 도구 — 카운트다운(홈 고정으로 대신)·실시간 시계·타이머 */
+const SAVE_BAR_SKIP = new Set(['/tools/date/dday', '/tools/date/military', '/tools/date/server-time', '/tools/life/pomodoro', '/tools/cooking/egg-timer'])
+
 export default function ToolPage({ width = 760, slug, toc, article = 'v1', guideTitle, resultLabel, related = true, children }: ToolPageProps) {
   const cat = catOf(slug)
   const items = Children.toArray(children)
@@ -335,6 +340,10 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
 
   const ld = toolLdExtras(slug)
   const railResult = meta ? meta.hasResult !== false : true
+  // 결과 아래 '보관함에 저장'(2026-12) — 결과 요소가 있는 도구만(레일 미니 결과와 같은 기준).
+  // 매일·매초 바뀌는 값은 저장하면 곧 틀린 숫자가 되므로 뺀다: 전역일·D-day는 [홈에 고정](목표일 저장)이 대신하고, 시계·타이머는 저장할 결과가 없다
+  const toolName = allTools.find(t => t.href === slug)?.name ?? '계산 결과'
+  const saveBar = railResult && !SAVE_BAR_SKIP.has(slug)
 
   return (
     <div className={width === 880 ? `${styles.tp} ${styles.tpWide}` : styles.tp} data-cat={cat} data-tool-page="">
@@ -343,6 +352,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
         {head}
         {needByline && meta && <ToolByline meta={meta} refsAnchor={hasRefs} className={styles.tpByline} />}
         {tool.length > 0 && <div className={styles.tpTool} data-tool-region="">{tool}</div>}
+        {tool.length > 0 && saveBar && <SaveResultBar href={slug} toolName={toolName} />}
         {tool.length > 0 && <NextTools items={nextItems} />}
         {/* 광고① 결과 블록 아래 — slotId(lib/ads AD_SLOTS)가 비어 있으면 프로덕션에서 아무것도 그리지 않는다 */}
         {tool.length > 0 && <AdSlot position="result-below" slotId={AD_SLOTS.resultBelow || undefined} minHeight={280} />}

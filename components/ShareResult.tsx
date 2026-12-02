@@ -107,8 +107,9 @@ export default function ShareResult({ card, path, params, text, fileName, note }
     flash('이미지를 내려받았어요')
   }
 
+  // data-share-*: 결과 아래 '보관함에 저장'(SaveResultBar)이 이 카드 값과 입력값 링크를 그대로 가져간다
   return (
-    <div className={styles.sr}>
+    <div className={styles.sr} data-share-url={url} data-share-label={card.label} data-share-value={card.value} data-share-context={card.context ?? ''}>
       <div className={styles.srRow}>
         <button type="button" className={`${styles.srBtn} ${styles.srPri}`} onClick={shareImage}>
           <UiIcon name="share" size={18} />결과 이미지 공유

@@ -12,8 +12,8 @@ export const metadata = buildMetadata({
   description: 'Youtil이 수집하는 정보(접속 기록·쿠키·광고 식별자)와 이용 목적, Google 애드센스·애널리틱스 등 제3자 서비스의 광고 쿠키 사용 고지, 맞춤형 광고 거부 방법, 이용자 권리와 문의처를 안내합니다.',
 })
 
-const LAST_UPDATED     = '2026년 9월 26일'
-const LAST_UPDATED_ISO = '2026-09-26'
+const LAST_UPDATED     = '2026년 12월 3일'
+const LAST_UPDATED_ISO = '2026-12-03'
 const SITE_NAME        = 'Youtil'
 const SITE_URL         = 'https://youtil.kr'
 const CONTACT_EMAIL    = 'contact@youtil.kr'
@@ -218,6 +218,8 @@ export default function PrivacyPage() {
           <strong>일부 도구는 편의를 위해 입력값을 본인 브라우저에만 저장</strong>합니다.{' '}
           (예: 생리주기 기록 등은 브라우저의 로컬 저장소(localStorage)에 저장되며, 다른 기기와
           동기화되지 않고 서버로 전송되지 않습니다.)
+          {' '}<strong>보관함</strong>(이용자가 직접 저장한 계산 결과·홈에 고정한 카운트다운)도 같은 방식으로 이 브라우저에만
+          저장되며, 보관함 화면(/my)에서 언제든 지울 수 있습니다.
         </li>
         <li>
           <strong>일부 도구는 기능 제공을 위해 공개 정보를 외부로 조회합니다.</strong>{' '}

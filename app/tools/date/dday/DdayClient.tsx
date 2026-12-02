@@ -3,6 +3,8 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import AddToHomeGuide from '@/components/AddToHomeGuide'
+import { useUrlParams } from '@/components/useUrlParams'
 import { useEffect, useMemo, useState } from 'react'
 import s from './dday.module.css'
 import {
@@ -19,6 +21,14 @@ import {
 } from './koreanHolidays'
 
 type Tab = 'list' | 'quick' | 'pace' | 'diff' | 'biz'
+
+/** 목록 밖(주소로 연 D-day 카드)에서 저장소를 고쳤을 때 목록 탭이 다시 읽게 하는 이벤트 */
+const DDAY_RELOAD = 'youtil:dday-reload'
+
+/** 홈 화면·공유용 주소 — 이름과 날짜만 담는다(?t=이름&d=YYYY-MM-DD) */
+function focusUrl(title: string, date: string): string {
+  return `/tools/date/dday?t=${encodeURIComponent(title)}&d=${date}`
+}
 
 /** from~to 연도 중 공휴일 데이터가 없는 해가 있으면 고지 — 그 구간은 영업일이 평일과 같아진다 */
 function HolidayCoverageNote({ from, to }: { from: number; to: number }) {
@@ -43,6 +53,13 @@ function HolidayCoverageNote({ from, to }: { from: number; to: number }) {
 export default function DdayClient() {
   const [tab, setTab] = useState<Tab>('list')
   const [now, setNow] = useState(() => new Date())
+  // 주소로 연 D-day(?t=이름&d=YYYY-MM-DD) — 홈 화면 아이콘·보관함·공유 링크가 이 모양으로 연다. 마운트 뒤 1회, 허용 값만
+  const [focus, setFocus] = useState<{ title: string; date: string } | null>(null)
+  useUrlParams((p) => {
+    const d = p.get('d') ?? ''
+    const t = (p.get('t') ?? '').trim().slice(0, 40)
+    if (isYmd(d) && t) setFocus({ title: t, date: d })
+  })
 
   // 1초마다 갱신 — 라이브 카운트다운
   useEffect(() => {
@@ -62,6 +79,8 @@ export default function DdayClient() {
       >
         D-day 데이터는 이 브라우저의 localStorage에 저장됩니다.
       </Disclaimer>
+
+      {focus && <FocusCard title={focus.title} date={focus.date} now={now} />}
 
       <div className={s.tabs} role="tablist" aria-label="D-day 계산기 보기 전환">
         {([
@@ -102,11 +121,14 @@ function ListTab({ now }: { now: Date }) {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
 
-  // 초기 로드 (한 번만)
+  // 초기 로드 (한 번만) + 주소로 연 D-day 카드가 목록에 넣었을 때 다시 읽기
   useEffect(() => {
     const stored = loadDdays()
     setItems(stored)
     setLoaded(true)
+    const reload = () => setItems(loadDdays())
+    window.addEventListener(DDAY_RELOAD, reload)
+    return () => window.removeEventListener(DDAY_RELOAD, reload)
   }, [])
 
   // 변경 시 저장
@@ -213,6 +235,22 @@ function ListTab({ now }: { now: Date }) {
         </div>
       )}
 
+      {/* 홈 고정·홈 화면에 추가(2026-12) — 고정(📌)한 D-day는 youtil 홈 맨 위와 보관함에도 보인다 */}
+      {sorted.length > 0 && (
+        <>
+          <p className={s.homeHint}>📌 고정한 D-day는 youtil 홈 맨 위와 <a href="/my">보관함</a>에도 남은 날이 보여요.</p>
+          <AddToHomeGuide
+            title="D-day를 홈 화면에 추가하기"
+            lead={`맨 위 D-day(${sorted[0].title})를 주소에 담은 뒤 홈 화면에 추가하면, 아이콘을 눌렀을 때 그 D-day가 바로 열려요.`}
+            prepare={() => {
+              const top = sorted[0]
+              try { window.history.replaceState(window.history.state, '', focusUrl(top.title, effectiveTargetStr(top, new Date()))); return true } catch { return false }
+            }}
+            prepareLabel={`'${sorted[0].title}'를 주소에 담기`}
+          />
+        </>
+      )}
+
       {/* 백업/복원 — 다른 기기·브라우저로 이전 (localStorage는 기기별 격리) */}
       {loaded && (
         <div className={s.backupRow}>
@@ -229,6 +267,32 @@ function ListTab({ now }: { now: Date }) {
         </div>
       )}
     </>
+  )
+}
+
+/* ─── 주소로 연 D-day — 큰 카운트다운 + 목록에 넣고 홈에 고정 ─── */
+function FocusCard({ title, date, now }: { title: string; date: string; now: Date }) {
+  const c = calcDday(date, now)
+  const [added, setAdded] = useState(false)
+  const add = () => {
+    const items = loadDdays()
+    const same = items.find((it) => it.title === title && it.targetDate === date)
+    const next: DdayItem[] = same
+      ? items.map((it) => (it === same ? { ...it, isPinned: true } : it))
+      : [...items, { id: newId(), title, emoji: '', category: 'other', targetDate: date, recurrence: 'none', isPinned: true, isCompleted: false, createdAt: new Date().toISOString() }]
+    saveDdays(next)
+    window.dispatchEvent(new Event(DDAY_RELOAD))
+    setAdded(true)
+  }
+  return (
+    <div className={`${s.focusCard} ui-receipt`} role="status">
+      <p className={s.focusTitle}>{title}{c.isPast ? '부터' : '까지'}</p>
+      <p className={s.focusNum}><RollingNumber value={c.label === 'D-day' ? 'D-DAY' : c.label} /></p>
+      <p className={s.focusDate}>{fmtDateKo(parseYmd(date))}</p>
+      <button type="button" className={s.focusBtn} onClick={add} disabled={added}>
+        {added ? '✓ 내 D-day 목록에 넣고 홈에 고정했어요' : '내 D-day 목록에 넣고 홈에 고정'}
+      </button>
+    </div>
   )
 }
 

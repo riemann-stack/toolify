@@ -11,6 +11,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import styles from './page.module.css'
 import HomeSearch, { type HomeChip } from '@/components/HomeSearch'
+import HomeVault from '@/components/HomeVault'
 import HomeJsonLd from '@/components/HomeJsonLd'
 import { HomeStandards, HomePrinciples, HOME_FAQ } from '@/components/HomeIntro'
 import CollectionBanner from '@/components/CollectionBanner'
@@ -141,6 +142,8 @@ export default function HomePage() {
                 연봉·대출부터 키·라면 물양·전역일까지, 로그인 없이 바로 계산하세요. 세율·요율 같은 법정 수치에는 기준일과 공식 출처를 함께 적습니다.
               </p>
               <HomeSearch popular={heroChips} popLabel={heroChipLabel} />
+              {/* 다시 온 사람: 내 카운트다운·최근 저장한 결과(저장한 것이 있을 때만, 마운트 뒤) */}
+              <HomeVault />
             </div>
 
             <Link className={styles.hmPreview} href="/tools/finance/salary" data-cat="finance" aria-label={`연봉 실수령액 계산기 예시 — 연봉 5,000만원이면 월 ${won(ex.netMonthly)}원`}>

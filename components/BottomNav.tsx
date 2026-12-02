@@ -1,10 +1,12 @@
 'use client'
 
-/* 모바일 하단 내비 — 스펙 §10.17. 640px 이하 전용 고정 탭바, 5탭: 홈 · 분야(현재 분야 점) · 검색 · 가이드 · 최근.
+/* 모바일 하단 내비 — 스펙 §10.17. 640px 이하 전용 고정 탭바, 5탭: 홈 · 분야(현재 분야 점) · 검색 · 가이드 · 보관함.
+   (2026-12 리디자인 3단계: '최근' 탭 → '보관함'(/my) — 저장한 결과·내 카운트다운·즐겨찾기·최근 본 계산기를 한곳에.
+    헤더 드로어의 '최근·즐겨찾기' 탭과 OPEN_RECENT_EVENT는 그대로 둔다.)
    전제: AdSense 앵커 광고는 콘솔에서 OFF (앵커와 병존 불가 — z-index 최상위 오버레이가
    탭바를 덮어 UX·정책 문제. 앵커를 다시 켜려면 이 컴포넌트를 먼저 내릴 것).
-   ─ '검색'·'최근'은 Nav 드로어를 여는 커스텀 이벤트를 쏜다(Nav.tsx가 수신).
-     '최근'은 드로어의 '최근·즐겨찾기' 탭 — 데이터는 기존 localStorage 키 youtil:nav:v1(lib/userNav) 그대로. 키 개명 금지.
+   ─ '검색'은 Nav 드로어를 여는 커스텀 이벤트를 쏜다(Nav.tsx가 수신). 최근·즐겨찾기 데이터는 기존 localStorage 키
+     youtil:nav:v1(lib/userNav) 그대로 — 키 개명 금지.
    ─ 탭바에 가리는 콘텐츠가 없도록 app/layout.tsx 가 <html>에 styles.withTabBar 를 달아
      --bottom-nav-h(≤640: 탭바 높이 + safe-area, 그 외 0) 변수 · body 하단 패딩 · scroll-padding-bottom 을 준다.
      고정(fixed) 하단 UI(토스트·스티키 결과 바)는 bottom: calc(var(--bottom-nav-h, 0px) + Npx) 로 띄울 것. */
@@ -57,16 +59,10 @@ export default function BottomNav() {
         <UiIcon name="compass" size={24} />
         <span className={styles.tabLabel}>가이드</span>
       </Link>
-      <button
-        className={styles.tab}
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="최근·즐겨찾기"
-        onClick={() => window.dispatchEvent(new CustomEvent(OPEN_RECENT_EVENT))}
-      >
-        <UiIcon name="history" size={24} />
-        <span className={styles.tabLabel}>최근</span>
-      </button>
+      <Link className={styles.tab} href="/my" aria-current={current('/my')}>
+        <UiIcon name="receipt" size={24} />
+        <span className={styles.tabLabel}>보관함</span>
+      </Link>
     </nav>
   )
 }

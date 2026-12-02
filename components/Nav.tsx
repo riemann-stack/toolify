@@ -95,6 +95,7 @@ const MENU: MenuItem[] = [
   { href: '/collections', label: '상황별 가이드', icon: 'compass' },
   ...(GUIDES_LIVE ? [{ href: '/guides', label: '계산 해설', icon: 'book' }] : []),
   ...(STANDARDS_LIVE ? [{ href: '/standards-2026', label: '2026 기준표', icon: 'file' }] : []),
+  { href: '/my', label: '보관함', icon: 'receipt' },
 ]
 
 const CAT_IDS = new Set(categories.map(c => c.id))

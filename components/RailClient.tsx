@@ -14,77 +14,10 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import styles from './Rail.module.css'
 import UiIcon from './UiIcon'
 import type { TocItem } from './Article'
+import { findTarget, pick, read, type Mirror, type Pick } from './resultProbe'
 
-interface Mirror { num: string; unit: string; label?: string }
-/** 한 번 고른 결과 요소 — 글자만 바뀌는 변경(characterData)은 이 캐시에서 텍스트만 다시 읽는다 */
-interface Pick { target: HTMLElement; best: Element; label?: string }
-
-const DIGIT = /\d/
 const RAIL_MQ = '(min-width: 1200px)'
-const MAX_SCAN = 400
 const RESCAN_MS = 250
-
-/** 숫자 굴리기(components/RollingNumber, data-rn=값)는 안의 0~9 띠 대신 그 값을 글자로 센다 */
-const RN = 'data-rn'
-function ownText(el: Element): string {
-  let t = ''
-  el.childNodes.forEach(n => {
-    if (n.nodeType === 3) t += n.textContent ?? ''
-    else if (n.nodeType === 1 && (n as Element).hasAttribute(RN)) t += (n as Element).getAttribute(RN) ?? ''
-  })
-  return t.replace(/\s+/g, ' ').trim()
-}
-/** 읽을 글자 — textContent와 같되 숫자 굴리기는 값 하나로 */
-function readText(node: Node): string {
-  if (node.nodeType === 3) return node.textContent ?? ''
-  if (node.nodeType !== 1) return ''
-  const rn = (node as Element).getAttribute(RN)
-  if (rn != null) return rn
-  let t = ''
-  node.childNodes.forEach(n => { t += readText(n) })
-  return t
-}
-function visible(el: Element): boolean {
-  return el.getClientRects().length > 0
-}
-/** 결과 요소 고르기 — ① data-result-label ② 도구 영역의 보이는 status 중 숫자가 든 첫 요소 */
-function findTarget(region: Element): HTMLElement | null {
-  const labeled = region.querySelector<HTMLElement>('[data-result-label]')
-  if (labeled && visible(labeled)) return labeled
-  for (const el of Array.from(region.querySelectorAll<HTMLElement>('[role="status"]'))) {
-    if (visible(el) && DIGIT.test(readText(el))) return el
-  }
-  return null
-}
-/** 히어로 숫자 요소 고르기(비용 큼 — getComputedStyle) — 숫자를 직접 가진 요소 중 글자 크기가 가장 큰 것(레거시 결과 카드 대응).
- *  라벨: 히어로 앞(문서 순서)에 있는 짧은 글자(2~16자, 숫자 없음) 요소 — 예: 'BMI 체질량지수'·'레시피 배율' */
-function pick(target: HTMLElement): Pick {
-  let best: Element = target
-  let bestSize = -1
-  const all = [target, ...Array.from(target.querySelectorAll('*')).slice(0, MAX_SCAN)]
-  for (const el of all) {
-    if (el.parentElement?.closest(`[${RN}]`) || !DIGIT.test(ownText(el)) || !visible(el)) continue
-    const size = parseFloat(getComputedStyle(el).fontSize) || 0
-    if (size > bestSize) { best = el; bestSize = size }
-  }
-  let label: string | undefined
-  for (const el of all) {
-    if (el === best || best.contains(el) || el.contains(best)) { if (el === best) break; continue }
-    if (el.compareDocumentPosition(best) & Node.DOCUMENT_POSITION_PRECEDING) break // 히어로보다 뒤
-    const t = ownText(el)
-    if (t.length >= 2 && t.length <= 16 && !DIGIT.test(t) && /[가-힣A-Za-z]/.test(t) && visible(el)) { label = t; break }
-  }
-  return { target, best, label }
-}
-/** 고른 요소에서 숫자·단위 읽기(비용 작음 — 텍스트만) */
-function read(p: Pick): Mirror | null {
-  let text = readText(p.best).replace(/\s+/g, ' ').trim()
-  if (text.length > 28) text = ownText(p.best)
-  if (!text || !DIGIT.test(text)) return null
-  if (text.length > 28) text = text.slice(0, 27) + '…'
-  const m = text.match(/^(.*\d[\d,.]*)\s*([^\d\s][^\d]{0,5})$/)
-  return m ? { num: m[1], unit: m[2], label: p.label } : { num: text, unit: '', label: p.label }
-}
 
 export function RailResult({ label }: { label: string }) {
   const [mirror, setMirror] = useState<Mirror | null>(null)
