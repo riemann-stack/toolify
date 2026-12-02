@@ -33,14 +33,15 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
  *   rail        — 디스플레이: 데스크톱 오른쪽 레일(≥1200) 목차 아래 — 휴대폰에는 없음
  * 2026-12-02 등록. AdSense 콘솔의 단위 이름은 형식과 엇갈려 있다: 'youtil-multiplex'(디스플레이) → rail,
  * 'youtil-rail'(멀티플렉스, autorelaxed) → multiplex. 'youtil-in-article'(3734039798)은 인피드 형식(data-ad-layout-key)이라
- * 글 중간 자리에 쓰지 않았다 — 콘텐츠 내 자동 삽입 광고 단위를 새로 만들면 inArticle에 넣는다.
+ * 쓰지 않고, 따로 만든 콘텐츠 내 자동 삽입 단위(6613812015, data-ad-layout="in-article")를 inArticle에 넣었다.
  */
-export const AD_SLOTS = {
+/* 값은 string으로 둔다(as const 리터럴이면 비운 자리 '' 비교가 타입 오류가 된다 — 자리를 잠시 비울 때도 그대로 빌드되게) */
+export const AD_SLOTS: Readonly<Record<'resultBelow' | 'inArticle' | 'multiplex' | 'rail', string>> = {
   resultBelow: '2764573056', // youtil-result-below · 디스플레이
-  inArticle: '',
+  inArticle: '6613812015',   // 콘텐츠 내 자동 삽입(인아티클, fluid)
   multiplex: '3307498536',   // AdSense 이름 'youtil-rail' · 멀티플렉스(autorelaxed)
   rail: '6996121244',        // AdSense 이름 'youtil-multiplex' · 디스플레이
-} as const
+}
 
 /**
  * 광고 전역 활성화 스위치.

@@ -1,8 +1,9 @@
 /* app/ads-policy/page.tsx (server) — 광고 게재 원칙 (§10.18 신규 페이지 · 푸터 '광고' 고지의 상세)
    ─ 광고가 나오는 곳 = 도구 페이지 + 계산 해설 글(2026-12~, lib/ads AD_GUIDE_PATHS).
    ─ 2026-12-02부터 직접 정한 광고 자리(lib/ads AD_SLOTS — 도구 페이지 components/ToolPage, 계산 해설 글 GuideLayout).
-     이 페이지는 운영자가 AdSense 콘솔에서 자동 광고의 '페이지 내 광고'를 끈 것을 전제로 쓴다 — 다시 켜면 '광고가 나오는 곳'과
-     '휴대폰 최대 3개' 문장을 고칠 것. 자리를 바꾸면 표·변경 이력·/updates를 함께 고친다.
+     이 페이지는 AdSense 콘솔에서 자동 광고 형식을 모두 끈 것을 전제로 쓴다(2026-12-02 콘솔 확인: 앵커·모바일 전면은 이미 꺼짐,
+     인페이지 배너·사이드 레일은 끄기로 함). 자동 광고 형식을 다시 켜면 '광고가 나오는 곳'·'휴대폰 최대 3개' 문장을 고칠 것.
+     자리를 바꾸면 표·변경 이력·/updates를 함께 고친다.
    ─ 앵커·전면(비네트) 광고는 운영자가 AdSense 콘솔에서 꺼진 것을 확인하기 전까지 언급하지 않는다.
    ─ 제외 목록은 lib/ads(AD_EXCLUDED_PATHS·AD_REVIEW_MODE·AD_REVIEW_EXCLUDED_PATHS)에서 빌드 시 읽는다 — 화면과 실제 게이팅이 어긋나지 않게.
    ─ 이 페이지 자체도 광고 없음(AD_ALLOWED_PATHS 밖). */
@@ -52,8 +53,9 @@ export default function AdsPolicyPage() {
     >
       <h2 id="where">광고가 나오는 곳</h2>
       <p>
-        광고는 <strong>도구 페이지</strong>와 <strong>계산 해설 글</strong>에 나옵니다. 페이지 안에서 광고가 나오는 자리는 운영자가 정해 두었고
-        (<a href="#manual">광고 자리와 원칙</a>), Google 자동 광고가 다른 자리에 광고를 더 끼워 넣는 기능은 쓰지 않습니다.
+        광고는 <strong>도구 페이지</strong>와 <strong>계산 해설 글</strong>에 나옵니다. 광고가 나오는 자리는 운영자가 정해 두었습니다
+        (<a href="#manual">광고 자리와 원칙</a>). Google이 자리를 골라 광고를 더 넣는 자동 광고는 쓰지 않아서, 화면을 덮는 광고(위·아래 띠, 전면 광고)나
+        화면 양옆에 따라붙는 광고도 없습니다.
       </p>
       <p>광고를 눌러 달라고 요청하지 않고, 광고를 누르게 만드는 문구나 배치를 쓰지 않습니다.</p>
 
@@ -119,7 +121,7 @@ export default function AdsPolicyPage() {
         <table className={s.table}>
           <thead><tr><th scope="col">날짜</th><th scope="col">내용</th></tr></thead>
           <tbody>
-            <tr><td><time dateTime="2026-12-02">{dot('2026-12-02')}</time></td><td>광고 자리를 직접 정했습니다. 도구 페이지는 결과 아래·설명 글 중간·글 끝, 계산 해설 글은 본문 중간 두 곳과 글 끝에 두고, 휴대폰에서는 한 페이지에 세 개까지입니다. Google 자동 광고가 다른 자리에 광고를 더 넣는 기능은 껐습니다.</td></tr>
+            <tr><td><time dateTime="2026-12-02">{dot('2026-12-02')}</time></td><td>광고 자리를 직접 정했습니다. 도구 페이지는 결과 아래·설명 글 중간·글 끝, 계산 해설 글은 본문 중간 두 곳과 글 끝에 두고, 휴대폰에서는 한 페이지에 세 개까지입니다. Google이 자리를 골라 넣던 자동 광고는 껐습니다.</td></tr>
             <tr><td><time dateTime="2026-12-02">{dot('2026-12-02')}</time></td><td>계산 해설 글에도 광고가 나오도록 바꿨습니다. 목록 페이지에는 계속 광고를 두지 않습니다.</td></tr>
             <tr><td><time dateTime="2026-09-26">{dot('2026-09-26')}</time></td><td>광고 게재 원칙 문서를 새로 만들었습니다.</td></tr>
           </tbody>
