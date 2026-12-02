@@ -65,6 +65,20 @@ export function defaultRelated(current: string, limit = 6): string[] {
 }
 
 export interface RelatedItem { href: string; desc?: string }
+export interface RelatedRow { href: string; name: string; desc: string; cat: string; short: string }
+
+/** 목록 → 화면 행(이름·설명·분야). 레지스트리에 없는 도구(병합·삭제)는 조용히 뺀다 — NextTools도 같은 규칙 */
+export function relatedRows(list: RelatedItem[]): RelatedRow[] {
+  return list.flatMap(it => {
+    const e = INDEX.get(it.href)
+    return e ? [{ href: it.href, name: e.tool.name, desc: it.desc?.trim() || e.tool.desc, cat: e.cat, short: SHORT[e.cat] ?? e.cat }] : []
+  })
+}
+
+/** 레지스트리에 있는 도구인가 */
+export function isRegisteredTool(href: string): boolean {
+  return INDEX.has(href)
+}
 export interface RelatedToolsProps {
   /** 사람이 고른 목록. 생략하면 current 기준 레지스트리 기본값 */
   items?: RelatedItem[]
@@ -90,10 +104,7 @@ export default function RelatedTools({ items, current, title = '함께 쓰면 �
   } else {
     list = current ? defaultRelated(current, limit).map(href => ({ href })) : []
   }
-  const rows = list.flatMap(it => {
-    const e = INDEX.get(it.href)
-    return e ? [{ href: it.href, name: e.tool.name, desc: it.desc?.trim() || e.tool.desc, cat: e.cat }] : [] // 없어진 도구는 조용히 제외
-  })
+  const rows = relatedRows(list) // 없어진 도구는 조용히 제외
   if (rows.length === 0) return null
   return (
     <section className={styles.rtSec} aria-labelledby="rel-h">
@@ -105,7 +116,7 @@ export default function RelatedTools({ items, current, title = '함께 쓰면 �
             <Link key={t.href} className={styles.rtItem} href={t.href} data-cat={t.cat}>
               <span className="ui-chipIc" aria-hidden="true">{icon && hasUiIcon(icon) ? <UiIcon name={icon} size={20} /> : <CatIcon id={t.cat} size={20} />}</span>
               <span className={styles.rtBody}>
-                <span className={styles.rtCat}>{SHORT[t.cat] ?? t.cat}</span>
+                <span className={styles.rtCat}>{t.short}</span>
                 <span className={styles.rtName}>{t.name}</span>
                 <span className={styles.rtDesc}>{t.desc}</span>
               </span>

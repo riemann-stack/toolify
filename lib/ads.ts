@@ -21,6 +21,17 @@ export const ADSENSE_CLIENT_ID = 'ca-pub-9104888603507576'
 export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`
 
 /**
+ * 수동 광고 단위 slot ID(data-ad-slot 숫자) — AdSense 콘솔 > 광고 > 광고 단위 기준으로 만들고 숫자를 넣는다.
+ * 비어 있으면 그 자리는 프로덕션에서 아무것도 그리지 않는다(빈 공백·CLS 없음). slot ID는 페이지 HTML에 공개되는 값이라 비밀이 아니다.
+ *   resultBelow — 디스플레이(반응형): 도구 결과와 '이어서 해 볼 계산' 바로 아래(components/ToolPage.tsx)
+ *   rail        — 디스플레이: 데스크톱 오른쪽 레일(≥1200) 목차 아래
+ */
+export const AD_SLOTS = {
+  resultBelow: '',
+  rail: '',
+} as const
+
+/**
  * 광고 전역 활성화 스위치.
  * true 이면 자동 광고 스크립트(adsbygoogle.js)가 (제외 경로를 제외한) 전 페이지에 로드됩니다.
  * AdSense 심사·서빙에 필요합니다.
@@ -133,6 +144,19 @@ export function isAdRestrictedPage(pathname: string | null | undefined): boolean
 const AD_ALLOWED_PATHS: ReadonlySet<string> = new Set(allTools.map((t) => t.href))
 
 /**
+ * 광고를 싣는 계산 해설 글(2026-12부터) — 도구 페이지보다 긴 글이라 광고가 읽기 흐름 사이에 자연스럽게 들어간다.
+ * lib/guides의 게시 글 경로와 같아야 한다(tests/ads.test.mts가 확인 — 글을 추가하면 여기에도 넣는다).
+ * lib/guides를 import하지 않는 이유: 이 파일은 클라이언트 번들(AutoAds·AdSlot)에 들어가는데, lib/guides는 법정 수치 모듈을 함께 끌고 온다.
+ * 허브(/guides)는 목록이라 넣지 않는다. 목록에 없는 경로(/guides/없는글 = 404)는 광고 금지 그대로.
+ */
+export const AD_GUIDE_PATHS: readonly string[] = [
+  '/guides/first-paycheck',
+  '/guides/numbers-2026-2027',
+  '/guides/leaving-job-money',
+] as const
+const AD_GUIDE_SET: ReadonlySet<string> = new Set(AD_GUIDE_PATHS)
+
+/**
  * 해당 경로에 광고(자동/수동)를 로드해도 되는지 — 실재 도구 경로만 허용(404·민감·심사모드·정책/내비 차단).
  *
  * 오류 화면(app/error.tsx): 경로는 정상 도구 경로 그대로라 이 함수만으로는 못 막는다.
@@ -144,6 +168,7 @@ const AD_ALLOWED_PATHS: ReadonlySet<string> = new Set(allTools.map((t) => t.href
 export function adsAllowed(pathname: string | null | undefined): boolean {
   if (!pathname) return false
   const p = normalizePath(pathname)
+  if (AD_GUIDE_SET.has(p)) return !isAdExcluded(p) // 계산 해설 글(2026-12~)
   if (!AD_ALLOWED_PATHS.has(p)) return false // 존재하지 않는 경로 = 404 → 광고 금지
   return !isAdExcluded(p) && !isAdRestrictedPage(p)
 }

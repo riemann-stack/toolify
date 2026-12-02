@@ -3,8 +3,8 @@
    · 검색은 lib/search.ts(searchTools) 그대로 — Nav 검색과 같은 결과. 0건이면 일부 단어만 맞는 추천('혹시 이 도구?')
    · JS 없이도 동작: <form action="/tools">의 ?q= 를 ToolsBrowser가 읽는다(SearchAction과 같은 경로)
    · 콤보박스: ↑↓로 결과 이동, Enter = 선택(없으면 첫 결과, 결과 0이면 /tools?q= 제출), Esc = 닫기
-   · 탭 SSR 기본값 = 첫 탭(서버가 넘긴 편집 추천 칩, 라벨 '추천' — GA 원본 순위는 홈 순위 섹션에만)
-     → 칩 행 높이 40 고정이라 하이드레이션 뒤 탭을 바꿔도 CLS 0.
+   · 탭 SSR 기본값 = 첫 탭(서버가 넘긴 칩 — 2026-12부터 GA 실측 인기 상위 8개, 라벨 '인기'. 실측이 없으면 편집 추천 '추천')
+     최근 기록이 있는 재방문자는 마운트 뒤 '최근' 탭으로 연다 → 칩 행 높이 40 고정이라 하이드레이션 뒤 탭을 바꿔도 CLS 0.
    · 스크린리더: 결과 수·0건은 aria-live 문단으로 알리고, 빈 탭 패널은 tabIndex=0으로 포커스 가능하게(ARIA APG tabs)
      자동 전환·랜덤 셔플 없음(첫 방문자에게 무작위 도구가 첫인상이 되지 않게)
    · 최근·즐겨찾기 = lib/userNav(youtil:nav:v1) — 키·형식 불변, 파싱 검증은 lib/userNav 내부
@@ -52,7 +52,11 @@ export default function HomeSearch({ popular, popLabel = '추천' }: { popular: 
       setRecent(toChips(nav.recents.map((r) => r.href)))
       setFav(toChips(nav.favorites))
     }
+    // 다시 온 사람(최근 기록이 있음)에게는 '최근'을 먼저 연다(2026-12). 칩 행 높이 40 고정이라 탭이 바뀌어도 CLS 0.
+    // 첫 방문자는 SSR 기본값('인기') 그대로 — 무작위·자동 전환 없음
+    const openRecentIfReturning = () => { if (loadUserNav().recents.length > 0) setTab('recent') }
     sync()
+    openRecentIfReturning()
     const onStorage = (e: StorageEvent) => { if (e.key === null || e.key === USER_NAV_STORAGE_KEY) sync() }
     window.addEventListener(USER_NAV_EVENT, sync)
     window.addEventListener('storage', onStorage)

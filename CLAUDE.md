@@ -26,6 +26,8 @@
 </ToolPage>
 ```
 - ToolPage가 breadcrumb(즐겨찾기·공유)·도구 영역(`data-tool-region`)·가이드 시트(바이라인·목차·참고 자료)·레일(≥1200px)을 자동 구성한다. 분야 아이브로우 `<p>`는 넣지 않는다(breadcrumb가 대신).
+- 첫 화면은 입력칸에(2026-12 리디자인 1단계): `<UpdatedMeta>`는 '2026년 9월 기준 · 출처 N · 검산 N건 ⌄' 한 줄 칩으로 접혀 있고 누르면 기준 전문·출처·작성자가 펼쳐진다. 도구 영역 안의 `<Disclaimer>`는 접힌 동안 박스 없는 한 줄. 모바일 390×664에서 첫 입력칸이 첫 화면 안에 있어야 한다.
+- ToolPage는 도구 영역 바로 뒤에 `<NextTools>`('이어서 해 볼 계산' 3개 — 페이지의 관련 도구 목록 → 레거시 '함께 쓰면 좋은 도구' 링크 → 레지스트리 기본값 순)와 광고① 자리(`AdSlot position="result-below"`, slot ID는 `lib/ads.ts` `AD_SLOTS`)를 자동으로 붙인다. 관련 도구 목록의 앞쪽 3개가 결과 바로 아래에 보이므로 가장 이어질 만한 도구를 앞에 둔다.
 - 탭 딥링크: `?tab=` 은 `components/useInitialTab.ts`(마운트 후 허용 목록 검증)로만 읽는다 — 서버 `searchParams` 금지(SSG가 동적 렌더로 바뀜).
 - 도구 삭제·병합 시 `next.config.ts`에 영구 301 + 체인 없이 최종 목적지로(`tests/redirects.test.mts`가 검증), 레지스트리·검색 별칭(`lib/search.ts` + `scripts/search-regression.mts`)·컬렉션·분야 가이드·내부 링크(`node scripts/check-internal-links.mjs`)를 함께 정리. `/updates`에 이용자용 기록.
 
@@ -33,7 +35,8 @@
 - 도구 페이지 최소선: 리드 1 · 가이드 H2 ≥3 · 데이터 표 ≥1 · FAQ ≥4 · 공식·1차 출처 ≥1(`UpdatedMeta sources`) · 가이드 본문 ≥1,200자 — `node scripts/check-content-slots.mjs`.
 - 숫자를 채우려고 쓰는 글은 금지: 형식적 FAQ('무료인가요?' 류), 부풀린 문단, 도구 간 복제 문단, **지어낸 통계·연구·인용·1인칭 경험**. 운영자 실제 경험 노트(GV70 공기압·연비·엔진오일, 밀양·고양 하프, 만세력 원고)는 지우지 않는다.
 - 예시 숫자·표는 가능하면 도구와 같은 util/lib로 빌드 시 계산해 계산기 결과와 항상 일치시킨다. 시간에 따라 뒤집히는 결론(예: 유가에 따른 순위)은 문장도 계산 결과로 분기.
-- 계산 해설(`/guides`, `lib/guides.ts`): 여러 도구를 잇는 흐름 글. 도구 페이지 가이드를 복붙하지 않는다. 작성자 표기는 필명 '리만'.
+- 계산 해설(`/guides`, `lib/guides.ts`): 여러 도구를 잇는 흐름 글. 도구 페이지 가이드를 복붙하지 않는다. 작성자 표기는 필명 '리만'. 글을 추가·삭제하면 `lib/ads.ts` `AD_GUIDE_PATHS`도 고친다(해설 글은 광고 허용, `tests/ads.test.mts`가 확인).
+- 홈(2026-12): 검색 → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %? → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
 
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
 - 색은 토큰만: `var(--accent)`(#1F5EF0, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 흰 배경 텍스트 AA). 신규 hex 추가 금지. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.

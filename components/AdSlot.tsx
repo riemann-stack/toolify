@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
 import { adsAllowed, ADSENSE_CLIENT_ID } from '@/lib/ads'
 import { useAdsSuppressed } from '@/components/AutoAds'
 
-type AdSlotPosition = 'in-article' | 'sidebar' | 'footer' | 'between-tools'
+type AdSlotPosition = 'in-article' | 'sidebar' | 'footer' | 'between-tools' | 'result-below'
 
 interface AdSlotProps {
   /** 애드센스 슬롯 ID (data-ad-slot 숫자) — 광고 단위 생성 후 채움. 없으면 프로덕션에서 렌더링 X */

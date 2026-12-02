@@ -19,3 +19,13 @@
 .dcRow a { display: inline-flex; align-items: center; gap: 2px; min-height: 24px; color: var(--accent-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 @media (pointer: coarse) { .dcRow a { min-height: 44px; } }
 @media (max-width: 640px) { .dcBody { padding: 0 16px 16px 16px; } .dc summary { padding: 14px 16px; } }
+
+/* 도구 영역 안(대개 계산기 맨 위)의 고지 — 접힌 동안은 박스 없이 한 줄. 입력칸을 첫 화면 밖으로 밀어내지 않게(2026-12 리디자인 1단계).
+   펼치면 지금처럼 bg3 박스. 페이지 끝(시트 밖)의 고지는 위 기본 규칙 그대로 */
+:global([data-tool-region]) .dc { margin: 0 0 4px; }
+:global([data-tool-region]) .dc:not([open]) { background: transparent; }
+:global([data-tool-region]) .dc:not([open]) summary { min-height: 32px; padding: 4px 0; font-size: 13px; font-weight: 500; color: var(--muted-strong); gap: 6px; }
+:global([data-tool-region]) .dc:not([open]) summary > svg:first-child { width: 16px; height: 16px; }
+:global([data-tool-region]) .dc:not([open]) .dcTitle { flex: 0 1 auto; }
+:global([data-tool-region]) .dc:not([open]) .dcMore { margin-left: 0; font-size: 12px; color: var(--muted); }
+@media (pointer: coarse) { :global([data-tool-region]) .dc:not([open]) summary { min-height: 44px; } }
