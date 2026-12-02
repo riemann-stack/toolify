@@ -6,6 +6,8 @@ import ShareResult from '@/components/ShareResult'
 import { useUrlParams, numParam } from '@/components/useUrlParams'
 import styles from './military.module.css'
 import RollingNumber from '@/components/RollingNumber'
+import AddToHomeGuide from '@/components/AddToHomeGuide'
+import { pinCountdown } from '@/lib/vault'
 
 /* ─────────────────────────────────────────────────────────
  * 복무 형태 (2026년 병무청 기준)
@@ -160,6 +162,8 @@ export default function MilitaryClient() {
 
   /* 복사 피드백 */
   const [copied, setCopied] = useState(false)
+  /* 홈에 고정 피드백 — 고정한 주소를 기억해, 입력이 바뀌면(주소가 달라지면) 다시 누를 수 있게 */
+  const [pinnedUrl, setPinnedUrl] = useState('')
 
   /* 공유 링크(?e=2026-06-02&s=army)로 열면 같은 입대일·복무 형태로 — 마운트 뒤 1회, 허용 값만 */
   useUrlParams((p) => {
@@ -376,6 +380,12 @@ export default function MilitaryClient() {
   if (!todayState) {
     return <div className={styles.empty}>로딩 중…</div>
   }
+
+  /* 내 입대일·복무 형태가 담긴 주소 — 홈에 고정·홈 화면에 추가가 같이 쓴다(공유 링크와 같은 쿼리) */
+  const myUrl = result
+    ? `/tools/date/military?e=${fmtISO(result.enlist)}&s=${serviceId}${serviceId === 'custom' ? `&c=${serviceMonths}` : ''}`
+    : '/tools/date/military'
+  const pinned = pinnedUrl !== '' && pinnedUrl === myUrl
 
   return (
     <div className={styles.wrap}>
@@ -735,6 +745,23 @@ export default function MilitaryClient() {
           <button type="button" className={`${styles.copyBtn} ${copied ? styles.copied : ''}`} onClick={handleCopy}>
             {copied ? '✓ 복사 완료' : '결과 텍스트 복사'}
           </button>
+
+          {/* 홈에 고정(2026-12) — 남은 날은 값이 아니라 날짜로 저장해 홈·보관함에서 볼 때마다 다시 센다 */}
+          <button type="button" className={`${styles.copyBtn} ${pinned ? styles.copied : ''}`} onClick={() => {
+            const ok = pinCountdown({ href: '/tools/date/military', url: myUrl, title: result.endTerm, target: fmtISO(result.discharge) })
+            setPinnedUrl(ok ? myUrl : '')
+          }}>
+            {pinned ? `✓ 홈 맨 위와 보관함에 고정했어요` : `${result.endTerm}일을 youtil 홈에 고정`}
+          </button>
+
+          <AddToHomeGuide
+            title={`내 ${result.endTerm}일을 홈 화면에 추가하기`}
+            lead={`휴대폰 홈 화면에 아이콘을 두면 매일 ${result.endTerm}까지 남은 날을 바로 열어 볼 수 있어요. 먼저 아래 버튼으로 지금 입대일·복무 형태를 주소에 담아 두세요.`}
+            prepare={() => {
+              try { window.history.replaceState(window.history.state, '', myUrl); return true } catch { return false }
+            }}
+            prepareLabel={`내 ${result.endTerm}일을 주소에 담기`}
+          />
         </>
       )}
     </div>

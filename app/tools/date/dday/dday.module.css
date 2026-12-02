@@ -851,3 +851,16 @@
 .backupDanger { color: var(--red-600); border-color: rgba(220,38,38,0.3); }@media (hover: hover) {
   .backupDanger:hover { background: rgba(220,38,38,0.18); border-color: var(--red-600); }
 }
+
+/* 주소로 연 D-day(?t=&d=) — 큰 카운트다운 카드 (2026-12) */
+.focusCard { margin: 0 0 14px; padding: 18px 18px 34px; text-align: center; display: grid; gap: 4px; justify-items: center; }
+.focusTitle { margin: 0; font-size: 15px; color: var(--muted); font-weight: 600; }
+.focusNum { margin: 0; font-family: var(--font-num); font-weight: 500; font-size: clamp(44px, 11vw, 72px); line-height: 1.1; color: var(--accent-ink); letter-spacing: -0.02em; }
+.focusDate { margin: 0; font-size: 14px; color: var(--muted); }
+.focusBtn {
+  margin-top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--accent-strong); border-radius: var(--radius-s);
+  background: var(--accent-strong); color: var(--gray-0); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.focusBtn:disabled { background: var(--bg2); color: var(--accent-ink); border-color: var(--accent); cursor: default; }
+.homeHint { margin: 16px 0 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.homeHint a { color: var(--accent-ink); font-weight: 600; }

@@ -1,0 +1,23 @@
+/* components/SaveResultBar.module.css — 결과 아래 '보관함에 저장' 줄. 영수증을 떼어 보관하는 쪽지처럼 점선 테두리 */
+.sb {
+  display: flex; align-items: center; gap: 10px; margin: 12px 0 0;
+  padding: 10px 10px 10px 14px; border: 1px dashed var(--border-hover); border-radius: var(--radius-m);
+}
+.sbMain { flex: 1; min-width: 0; }
+.sbText { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.sbText b { color: var(--text); font-weight: 700; font-family: var(--font-sans); }
+.sbDate { white-space: nowrap; }
+.sbLink { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+.sbBtn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--accent-strong, var(--accent)); background: var(--accent-strong, var(--accent)); color: var(--gray-0);
+  border-radius: var(--radius-s); font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, scale var(--motion-press, 100ms) var(--motion-ease-out, ease-out);
+}
+.sbBtn:active { scale: var(--motion-press-scale, 0.97); }
+.sbBtn.sbDone { background: var(--bg2); color: var(--accent-ink); border-color: var(--accent); }
+@media (max-width: 380px) {
+  .sb { padding-left: 12px; gap: 8px; }
+  .sbBtn { padding: 0 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .sbBtn { transition: opacity var(--motion-press, 100ms); } .sbBtn:active { scale: none; opacity: .7; } }

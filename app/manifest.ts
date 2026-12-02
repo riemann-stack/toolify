@@ -15,9 +15,15 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     id: '/',
     display: 'standalone',
-    // Trust Ledger (FINAL_SPEC §6.2): 헤더 흰색 = theme, 캔버스 --bg = 스플래시 배경. app/layout.tsx viewport.themeColor 와 일치
-    background_color: '#F6F7F9',
-    theme_color: '#FFFFFF',
+    // 2026-12 종이·잉크: 스플래시 배경 = --bg(#F5F1E9 종이), 상단 막대 = --bg2(#FFFDF8, app/layout.tsx viewport.themeColor와 같은 값)
+    background_color: '#F5F1E9',
+    theme_color: '#FFFDF8',
+    // 안드로이드 아이콘 길게 누르기 바로가기(2026-12 보관함·홈 화면 추가) — 자주 다시 여는 화면
+    shortcuts: [
+      { name: '내 보관함', short_name: '보관함', url: '/my' },
+      { name: '군대 전역일 계산기', short_name: '전역일', url: '/tools/date/military' },
+      { name: 'D-day 계산기', short_name: 'D-day', url: '/tools/date/dday' },
+    ],
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

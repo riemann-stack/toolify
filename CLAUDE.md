@@ -37,7 +37,7 @@
 - 숫자를 채우려고 쓰는 글은 금지: 형식적 FAQ('무료인가요?' 류), 부풀린 문단, 도구 간 복제 문단, **지어낸 통계·연구·인용·1인칭 경험**. 운영자 실제 경험 노트(GV70 공기압·연비·엔진오일, 밀양·고양 하프, 만세력 원고)는 지우지 않는다.
 - 예시 숫자·표는 가능하면 도구와 같은 util/lib로 빌드 시 계산해 계산기 결과와 항상 일치시킨다. 시간에 따라 뒤집히는 결론(예: 유가에 따른 순위)은 문장도 계산 결과로 분기.
 - 계산 해설(`/guides`, `lib/guides.ts`): 여러 도구를 잇는 흐름 글. 도구 페이지 가이드를 복붙하지 않는다. 작성자 표기는 필명 '리만'. 글을 추가·삭제하면 `lib/ads.ts` `AD_GUIDE_PATHS`도 고친다(해설 글은 광고 허용, `tests/ads.test.mts`가 확인).
-- 홈(2026-12): 검색 → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %?(`app/page.tsx` PERCENTILE_SERIES — 키·자산·연봉·몸무게·체력·결혼 나이·출퇴근 시간) → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
+- 홈(2026-12): 검색(다시 온 사람은 그 아래 `components/HomeVault` — 내 카운트다운·최근 저장 결과, 저장한 것이 있을 때만) → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %?(`app/page.tsx` PERCENTILE_SERIES — 키·자산·연봉·몸무게·체력·결혼 나이·출퇴근 시간) → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
 
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
 - 색은 토큰만(2026-12 종이·잉크): 바탕 `--bg`(#F5F1E9 종이) · 카드 `--bg2`(#FFFDF8) · 글자 `--text`(#19202E 잉크) · `var(--accent)`(#2347C6 코발트 잉크, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 종이·카드·bg3 위 텍스트 AA). 신규 hex 추가 금지 — 공유 이미지(`lib/shareCard.ts`)도 토큰을 그 자리에서 읽는다. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.
@@ -55,10 +55,12 @@
 - 표는 `.tableScroll` 래퍼 또는 `<DataFigure>` (가로 스크롤+섀도 힌트). html/body가 `overflow-x: clip`이라 넘친 요소는 스크롤되지 않고 잘린다 — 360px에서 확인.
 - `ResultHero`(주 결과, `role="status"` 포함) · `Callout` · `RelatedTools` · `SourceNotes`(ToolPage가 자동 삽입).
 - 영수증 결과(2026-12): 주 결과 컨테이너에 전역 클래스 `ui-receipt`(아래 끝 톱니 + 절취선, 모듈의 배경·테두리를 덮어 한 모양으로) + 큰 숫자는 `<RollingNumber value="3,506,176" />`(값 문자열, 바뀌면 자릿수가 굴러간다. 첫 그림은 평범한 글자 → 하이드레이션 뒤 띠로, 띠의 0~9는 CSS content라 textContent·색인에 안 섞임, `data-rn`을 레일 미니 결과가 읽는다). 단위는 RollingNumber 밖 형제 span(숫자 안에서는 줄을 바꾸지 않고 끝의 단어 잇기 문자가 단위를 붙여 둔다. 숫자만 한 줄인 결과 카드는 `wrap`). 결과 큰 숫자 클래스는 `var(--font-num)` 500, 글자 그림자(text-shadow) 금지(자릿수 칸이 네모로 자른다). 화면에 도장은 찍지 않는다(공유 이미지에만). 전 도구에 붙였다(2026-12) — 결과가 한 장으로 모이지 않는 도구(단위 변환 목록·편집기·인코더·타이머·게임·실시간 시계·체크리스트·참고표·시뮬레이터)는 붙이지 않는다. 상태 색 배경은 영수증이 덮으므로 상태는 숫자 색·배지·제목으로 보인다. 새 도구도 주 결과에 `ui-receipt` + `RollingNumber` + 숫자 클래스 `var(--font-num)` 500.
-- 결과 공유(2026-12): `<ShareResult card path params text fileName note?>` — 결과 아래 [결과 이미지 공유][링크 공유][링크 복사]. 이미지는 `lib/shareCard.ts`가 사이트 토큰으로 그리는 1080×1350 영수증 카드(결과가 바뀌면 미리 그려 두고 누르는 순간 공유 시트로 — 사파리 제한). 링크 쿼리는 도구가 `useUrlParams`(`components/useUrlParams.ts`, 마운트 뒤 1회·허용 값만, localStorage 복원 effect보다 뒤에 선언)로 읽는다. 개인 금액(자산·연봉 등)은 card·params에 넣지 않고 note로 알린다. 지금 붙은 도구: 키 백분위·자산 순위·화폐가치·전역일.
+- 홈 화면 추가(2026-12): `<AddToHomeGuide title lead prepare? prepareLabel?>` — 기기별 방법(아이폰 사파리 공유 → 홈 화면에 추가 / 안드로이드 ⋮ / 설치 창이 오면 [앱으로 설치]). `prepare`는 지금 주소에 입력값을 담는 함수(history.replaceState) — 아이폰 홈 화면 아이콘은 지금 주소로 열릴 수 있고, 홈 화면 앱은 사파리와 저장 공간이 따로라(WebKit 181849) 날짜를 주소에 담아 두는 편이 안전하다. 전역일(`?e=&s=`)·D-day(`?t=이름&d=YYYY-MM-DD`)·보관함에 붙어 있다.
+- 결과 공유(2026-12): `<ShareResult card path params text fileName note?>` — 결과 아래 [결과 이미지 공유][링크 공유][링크 복사]. 이미지는 `lib/shareCard.ts`가 사이트 토큰으로 그리는 1080×1350 영수증 카드(결과가 바뀌면 미리 그려 두고 누르는 순간 공유 시트로 — 사파리 제한). 링크 쿼리는 도구가 `useUrlParams`(`components/useUrlParams.ts`, 마운트 뒤 1회·허용 값만, localStorage 복원 effect보다 뒤에 선언)로 읽는다. 개인 금액(자산·연봉 등)·몸무게는 card·params에 넣지 않고 note로 알린다. 지금 붙은 도구: 키·몸무게·체력·결혼 나이·출퇴근 시간 백분위·자산 순위·화폐가치·전역일.
 
 ## localStorage
 - 키: `youtil:<도구slug>:<용도>-v<n>`. 호출은 `typeof window` 가드 + try/catch 필수. `JSON.parse` 결과는 Array.isArray/enum 검증 후 사용 (무검증 `as T` 금지). 기존 키 개명 금지(데이터 유실 — 병합으로 옮긴 도구도 원래 키 유지). 즐겨찾기·최근은 `lib/userNav.ts`(`youtil:nav:v1`).
+- 결과 보관함(2026-12): `lib/vault.ts` — 키 `youtil:vault:v1`(저장한 결과 kind 'result' 최대 60 + 고정 카운트다운 kind 'countdown' 최대 10). 모든 도구 결과 아래 `components/SaveResultBar`(ToolPage가 자동, toolMeta.hasResult 도구만)가 `components/resultProbe`(레일 미니 결과와 같은 추출)로 결과를 읽고, `ShareResult`가 있는 도구는 그 카드 값·입력값 링크(`data-share-*`)를 쓴다. 보관함 화면 `/my`(noindex, 사이트맵·광고 없음) · 하단 탭 '보관함' · 홈 `HomeVault`. 카운트다운은 값이 아니라 목표일을 저장해 볼 때마다 다시 센다(`components/useCountdowns` — 보관함 + D-day 계산기의 고정 D-day `youtil-ddays-v1` isPinned를 그대로 읽음).
 
 ## 입력·접근성
 - 숫자 입력: 금액은 `type="text" + inputMode="numeric"` + 실시간 콤마(dsr 패턴), 소수는 `inputMode="decimal"`. 파싱은 parseFloat 기반(소수점 자릿수 흡수 버그 주의) + 상한 클램프.
