@@ -468,7 +468,7 @@ export default function TeaClient() {
                   <tr><td>카페인</td><td className={s.cellMono}>{tea.caffeineMgPerG} mg/g · 추정 {fmt(caffeine, 0)} mg</td></tr>
                   <tr><td>다탕 스케줄</td><td className={s.cellMono}>{isWhisked ? '격불 1회' : `기본 ${tea.maxSteeps}탕 (${tea.rinse ? '세차 후' : '바로'})`}</td></tr>
                   <tr><td>추천 다구</td><td>{getVessel(tea.vessel).emoji} {getVessel(tea.vessel).label}</td></tr>
-                  <tr><td>주요 산지</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 12 }}>{tea.origin}</td></tr>
+                  <tr><td>주요 산지</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{tea.origin}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -554,8 +554,8 @@ export default function TeaClient() {
                   {VESSELS.map((v) => (
                     <tr key={v.id}>
                       <td>{v.emoji} {v.label}</td>
-                      <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 12 }}>{v.desc}</td>
-                      <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 12 }}>{v.recommend}</td>
+                      <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.desc}</td>
+                      <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.recommend}</td>
                     </tr>
                   ))}
                 </tbody>

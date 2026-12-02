@@ -201,7 +201,7 @@ export default function VentilationClient() {
           <span className={styles.sliderVal}>{targetAch.toFixed(1)}</span>
         </div>
         {main?.achInfo && (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
             ⓘ <strong style={{ color: '#E89757' }}>{SPACE_STANDARDS.find(s => s.id === spaceTypeId)?.name}</strong> 권장: {main.achInfo.min}~{main.achInfo.max} ACH ({main.achInfo.standard})
           </p>
         )}
@@ -289,7 +289,7 @@ export default function VentilationClient() {
             </div>
             <div className={styles.heroSub}>
               한국 공기청정기 표시면적 ≈ <strong style={{ color: '#0891B2' }}>{cadr.displayAreaApprox}㎡</strong> 제품 권장
-              <br /><span style={{ fontSize: 12 }}>(빠른 청정 4~5 ACH 기준 · 실사용 면적의 약 1.5배)</span>
+              <br /><span style={{ fontSize: 14 }}>(빠른 청정 4~5 ACH 기준 · 실사용 면적의 약 1.5배)</span>
             </div>
           </div>
 
@@ -329,7 +329,7 @@ export default function VentilationClient() {
                 placeholder="120" value={currentAirflow} onChange={e => setCurrentAirflow(e.target.value)} />
               <span className={styles.unit}>㎥/h</span>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               ⓘ 환풍기 사양에 보통 표기되어 있습니다. 신축 아파트 전열교환기는 약 100~250 ㎥/h.
             </p>
           </div>
@@ -356,7 +356,7 @@ export default function VentilationClient() {
               ⚠️ <strong>목표 ACH 대비 약 {Math.round((1 - perf.currentAch / targetAch) * 100)}% 부족</strong>
               <br />추가 풍량 필요: <strong style={{ color: '#DC2626' }}>약 {fmt(perf.shortageAirflow)} ㎥/h</strong>
               <br /><br />옵션 — ① 더 강한 환풍기·전열교환기 설치 / ② 창문 맞통풍 보조 (탭 4) / ③ 인원·체류 시간 줄이기.
-              <br /><span style={{ fontSize: 12 }}>※ 공기청정기는 미세먼지만 줄일 뿐 외기 도입(환기)을 대체하지 못해 환기 부족 해소에는 쓸 수 없습니다.</span>
+              <br /><span style={{ fontSize: 14 }}>※ 공기청정기는 미세먼지만 줄일 뿐 외기 도입(환기)을 대체하지 못해 환기 부족 해소에는 쓸 수 없습니다.</span>
             </div>
           )}
 
@@ -385,7 +385,7 @@ export default function VentilationClient() {
                   onClick={() => setWindowMode(m.id)}>
                   {m.name}
                   <br />
-                  <small style={{ fontSize: 11, opacity: 0.7 }}>{m.achMin}~{m.achMax} ACH</small>
+                  <small style={{ fontSize: 13, opacity: 0.7 }}>{m.achMin}~{m.achMax} ACH</small>
                 </button>
               ))}
             </div>
@@ -401,7 +401,7 @@ export default function VentilationClient() {
                   onClick={() => setWindSpeed(w.id)}>
                   {w.name}
                   <br />
-                  <small style={{ fontSize: 11, opacity: 0.7 }}>×{w.factor}</small>
+                  <small style={{ fontSize: 13, opacity: 0.7 }}>×{w.factor}</small>
                 </button>
               ))}
             </div>
@@ -497,7 +497,7 @@ export default function VentilationClient() {
                   onClick={() => setCo2Activity(a.id)}>
                   {a.name}
                   <br />
-                  <small style={{ fontSize: 11, opacity: 0.7 }}>{a.co2LperHour}L/h</small>
+                  <small style={{ fontSize: 13, opacity: 0.7 }}>{a.co2LperHour}L/h</small>
                 </button>
               ))}
             </div>
@@ -514,7 +514,7 @@ export default function VentilationClient() {
                 <div className={styles.heroSub}>
                   {co2Duration}분 체류 추정 · 외부 공기(420 ppm) +{fmt(co2.ppmIncrease)}
                   {co2.isVentilated && co2.steadyStatePpm !== null && (
-                    <><br /><span style={{ fontSize: 12 }}>계속 머무르면 평형 약 {fmt(co2.steadyStatePpm)} ppm</span></>
+                    <><br /><span style={{ fontSize: 14 }}>계속 머무르면 평형 약 {fmt(co2.steadyStatePpm)} ppm</span></>
                   )}
                 </div>
                 <div className={styles.heroCategory}
@@ -535,7 +535,7 @@ export default function VentilationClient() {
                         style={{ borderLeftColor: t.color, ...(isCurrent ? { borderTopColor: t.color, borderRightColor: t.color, borderBottomColor: t.color, background: `${t.color}15` } : {}) }}>
                         <span className={styles.co2Range} style={{ color: t.color }}>
                           {prevMax === 400 ? '~' + t.max : `${prevMax}~${t.max}`}
-                          <small style={{ display: 'block', color: 'var(--muted)', fontSize: 11 }}>ppm</small>
+                          <small style={{ display: 'block', color: 'var(--muted)', fontSize: 13 }}>ppm</small>
                         </span>
                         <span className={styles.co2Label}>
                           <strong style={{ color: t.color }}>{t.label}</strong>

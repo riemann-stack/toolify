@@ -12,20 +12,20 @@
 }
 .cardLabel {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 800;
   margin-bottom: 12px;
   font-family: var(--font-sans);
 }
 .cardHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 12px;
   line-height: 1.6;
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 700;
   margin-bottom: 6px;
@@ -43,7 +43,7 @@
 }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -76,7 +76,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -92,7 +92,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -131,13 +131,13 @@
   border-color: var(--accent);
 }
 .statusBtn strong {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .statusActive strong { color: var(--accent); }
 .statusBtn small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -155,7 +155,7 @@
   margin-bottom: 4px;
 }
 .autoBoxLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -167,7 +167,7 @@
   font-variant-numeric: tabular-nums;
 }
 .autoBoxHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 6px 0 8px;
   line-height: 1.6;
@@ -182,7 +182,7 @@
 .slider { flex: 1; accent-color: var(--accent); min-width: 0; }
 .sliderVal {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -195,7 +195,7 @@
   border-left: 3px solid rgba(220,38,38,0.5);
   border-radius: 6px;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 12px 0 0;
@@ -243,7 +243,7 @@
   background: rgba(16,185,129,0.14);
   border: 1px solid rgba(16,185,129,0.25);
   border-radius: var(--radius-s);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -263,7 +263,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -292,7 +292,7 @@
 }
 .heroGrade {
   display: inline-block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   padding: 6px 14px;
   border: 1px solid;
@@ -312,7 +312,7 @@
   .barRow { grid-template-columns: 80px 1fr 56px; gap: 6px; }
 }
 .barLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -332,13 +332,13 @@
 }
 .barValue {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-.barValue small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.barValue small { color: var(--muted); font-size: 13px; font-weight: 400; }
 
 /* ── 커트라인 ── */
 .cutlineList { display: flex; flex-direction: column; gap: 6px; }
@@ -357,13 +357,13 @@
 }
 .cutlineLeft { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .cutlineRegion {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .cutlineDesc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .cutlineRight {
@@ -374,12 +374,12 @@
 }
 .cutlineRange {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .cutlineBadge {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
@@ -411,13 +411,13 @@
 }
 .simEmoji { font-size: 18px; line-height: 1; }
 .simLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .simDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 8px;
   line-height: 1.5;
@@ -438,7 +438,7 @@
 }
 .simDelta {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -473,18 +473,18 @@
 .specialEmoji { font-size: 20px; flex-shrink: 0; line-height: 1.2; }
 .specialBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .specialName {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .specialActive .specialName { color: var(--accent); }
 .specialRatio {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--yellow-700);
   font-family: var(--font-sans);
 }
 .specialDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 2px 0 0;
   line-height: 1.6;
@@ -492,13 +492,13 @@
 .specialToggle {
   flex-shrink: 0;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 14px;
 }
 .specialConditions {
   list-style: disc;
   padding: 4px 14px 14px 36px;
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.8;
   font-family: var(--font-sans);
@@ -518,7 +518,7 @@
 .pitfallMid  { border-left-color: var(--amber-600); }
 .pitfallItem strong {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -527,7 +527,7 @@
 .pitfallHigh strong { color: var(--red-600); }
 .pitfallMid strong  { color: var(--amber-600); }
 .pitfallItem p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
   line-height: 1.7;

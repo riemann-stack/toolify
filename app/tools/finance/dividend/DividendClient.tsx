@@ -405,7 +405,7 @@ export default function DividendClient() {
                       <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>
                         추가 필요 {formatKRW(additionalNeeded)}원
                       </div>
-                      <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
+                      <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: 4 }}>
                         {formatEok(additionalNeeded)} 더 모아야 합니다
                       </div>
                     </>
@@ -757,7 +757,7 @@ export default function DividendClient() {
             {assets.some(a => a.yieldPct >= 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12 }}>
                 <strong>⚠️ 배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
-                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12 }}>
+                <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14 }}>
                   <li>주가 하락에 따른 분모 효과 (분자가 아님)</li>
                   <li>배당성향 100% 이상 — 지속 불가</li>
                   <li>커버드콜 ETF — 변동성 ↓ 시 분배금 ↓</li>
@@ -975,13 +975,13 @@ export default function DividendClient() {
                   return (
                     <div key={acc.id} className={`${styles.savingsCard} ${isBest ? styles.savingsCardWinner : ''}`}>
                       {isBest && <div className={styles.winnerBadge}>★ 최적</div>}
-                      <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
-                      <p style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
+                      <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
+                      <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
                       <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? '#059669' : 'var(--muted)' }}>
                         {row.netBenefit > 0 ? `+${formatEok(row.netBenefit)}` : '기준'}
                       </div>
-                      <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
-                      <div style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+                      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
+                      <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
                         ✅ {acc.pros}<br />
                         ⚠️ {acc.cons}
                       </div>

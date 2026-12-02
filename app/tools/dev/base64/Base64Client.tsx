@@ -322,7 +322,7 @@ export default function Base64Client() {
               <div className={s.sizeRow}><span>원본 (UTF-8 바이트)</span><strong>{sizeAnalysis.origBytes.toLocaleString()} B</strong></div>
               <div className={s.sizeRow}><span>Base64 결과</span><strong>{sizeAnalysis.encBytes.toLocaleString()} B</strong></div>
               <div className={s.sizeRow}><span>오버헤드</span><strong style={{ color: 'var(--orange-600)' }}>+{sizeAnalysis.overhead.toFixed(1)}%</strong></div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 6, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6, lineHeight: 1.7 }}>
                 ※ Base64 인코딩은 약 33% 크기 증가 (3바이트 → 4문자)
               </p>
             </div>
@@ -344,7 +344,7 @@ export default function Base64Client() {
             >
               <p style={{ fontSize: 22, marginBottom: 6 }}>📁</p>
               <p style={{ marginBottom: 4 }}>파일을 여기에 드래그하거나 클릭해서 선택</p>
-              <p style={{ fontSize: 11, color: 'var(--muted)' }}>이미지·PDF·텍스트 등 모든 파일 지원 (최대 10MB 권장)</p>
+              <p style={{ fontSize: 13, color: 'var(--muted)' }}>이미지·PDF·텍스트 등 모든 파일 지원 (최대 10MB 권장)</p>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -394,7 +394,7 @@ export default function Base64Client() {
                   </button>
                 </div>
                 <textarea id="b64-datauri-out" className={s.textarea} value={dataUri} readOnly rows={6} />
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                   💡 사용 예시: <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)' }}>{`<img src="${dataUri.slice(0, 40)}...">`}</code>
                 </p>
               </div>
@@ -443,7 +443,7 @@ export default function Base64Client() {
                 <div className={`${s.jwtPart} ${s.jwtPartSig}`}>
                   <p className={s.jwtPartLabel}>SIGNATURE</p>
                   <pre className={s.jwtPartCode} style={{ wordBreak: 'break-all' }}>{jwtData.signature}</pre>
-                  <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                     ⚠️ 서명은 비밀키 없이 검증할 수 없습니다. 본 도구는 디코딩만 수행합니다.
                   </p>
                 </div>

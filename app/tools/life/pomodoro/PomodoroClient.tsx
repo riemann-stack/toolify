@@ -577,7 +577,7 @@ export default function PomodoroClient() {
                     setSessions([]); saveSessions([])
                   }
                 }}
-                style={{ marginTop: 10, background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '6px 12px', fontSize: 11, color: 'var(--muted)', cursor: 'pointer' }}>
+                style={{ marginTop: 10, background: 'transparent', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '6px 12px', fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
                 전체 기록 삭제
               </button>
             )}
@@ -715,7 +715,7 @@ export default function PomodoroClient() {
                     background: dailyGoal === n ? 'var(--accent)' : 'var(--bg3)',
                     color: dailyGoal === n ? '#0D0D0D' : 'var(--muted)',
                     border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-s)', padding: '8px 14px', fontSize: 13, fontWeight: 600,
+                    borderRadius: 'var(--radius-s)', padding: '8px 14px', fontSize: 15, fontWeight: 600,
                     cursor: 'pointer', fontFamily: 'var(--font-sans)',
                   }}>
                   {n}회
@@ -764,7 +764,7 @@ export default function PomodoroClient() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
               ※ 음원 직접 재생은 제공하지 않습니다. YouTube, Spotify, 노이즐리(noisli.com) 등에서 검색해 활용하세요.
             </p>
           </div>
@@ -795,7 +795,7 @@ export default function PomodoroClient() {
       )}
 
       {/* 면책 */}
-      <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, padding: '10px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', lineHeight: 1.7 }}>
+      <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, padding: '10px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', lineHeight: 1.7 }}>
         ⚠️ 본 도구는 집중 보조용 타이머이며, 학습·업무 효과는 개인의 컨디션·환경·작업 성격에 따라 달라집니다. 충분한 수면·휴식·운동이 어떤 시간 관리 기법보다 우선합니다. 무리한 연속 사용은 권장하지 않습니다.
       </p>
     </div>

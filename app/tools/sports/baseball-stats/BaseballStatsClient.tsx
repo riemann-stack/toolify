@@ -54,10 +54,10 @@ const WAR_TIERS: Array<{ range: string; label: string; color: string }> = [
 function WarGuide() {
   return (
     <details className={styles.card} style={{ cursor: 'default' }}>
-      <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 14, listStyle: 'revert' }}>
+      <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 15, listStyle: 'revert' }}>
         WAR로 보는 가치 기준표 — OPS·ERA만으론 부족할 때
       </summary>
-      <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, margin: '12px 0 14px' }}>
+      <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, margin: '12px 0 14px' }}>
         OPS 0.900, ERA 3점대가 “어느 정도 선수”인지는 그해 리그 환경(타고투저·투고타저)과 포지션 평균에 따라 가치가 크게 달라집니다.
         그래서 현장에서는 보통 <strong style={{ color: 'var(--text)' }}>WAR</strong>(대체선수 대비 승리 기여)로 가늠합니다.
         WAR는 타격·주루·수비·포지션 보정·출전량까지 모두 반영하는 종합 지표라 이 계산기의 기본 기록만으로는 정확히 산출할 수 없어,
@@ -65,7 +65,7 @@ function WarGuide() {
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {WAR_TIERS.map((t) => (
-          <div key={t.range} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13 }}>
+          <div key={t.range} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15 }}>
             <span style={{
               flexShrink: 0, minWidth: 64, textAlign: 'center', fontWeight: 800,
               fontFamily: 'var(--font-sans)', color: t.color,
@@ -75,7 +75,7 @@ function WarGuide() {
           </div>
         ))}
       </div>
-      <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 14 }}>
+      <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 14 }}>
         보통 시즌 종료 WAR 3점 후반~4점대 선수를 “실력으로 인정받는 리그 올스타급”으로 봅니다.
         타율·홈런 같은 클래식 기록은 그 뒤에 따라오는 평가 옵션에 가깝습니다.
       </p>
@@ -478,7 +478,7 @@ export default function BaseballStatsClient() {
             <p className={styles.heroLead}>OPS</p>
             <p className={styles.heroNum}>{calc.ops.toFixed(3)}</p>
             <span className={`${styles.heroBadge} ${opsLv.cls}`}>{opsLv.label}</span>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 OPS+ 참고</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 OPS+ 참고</p>
           </div>
 
           {/* 4 KPI */}
@@ -518,7 +518,7 @@ export default function BaseballStatsClient() {
                   <span className={styles.compareTitle}>{row.title}</span>
                   <span className={styles.compareValue}>
                     {row.mine.toFixed(row.fmt)}
-                    <span style={{ color: row.mine >= row.league ? '#059669' : '#EA580C', marginLeft: 8, fontSize: 12 }}>
+                    <span style={{ color: row.mine >= row.league ? '#059669' : '#EA580C', marginLeft: 8, fontSize: 14 }}>
                       ({row.mine >= row.league ? '+' : ''}{(row.mine - row.league).toFixed(row.fmt)})
                     </span>
                   </span>
@@ -634,7 +634,7 @@ export default function BaseballStatsClient() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>KBO 통산 기록 기준 ({KBO_RECORDS_CHECKED} 확인)</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>KBO 통산 기록 기준 ({KBO_RECORDS_CHECKED} 확인)</p>
           </div>
 
           <WarGuide />
@@ -690,10 +690,10 @@ export default function BaseballStatsClient() {
             {hasIp ? (
               <>
                 <span className={`${styles.heroBadge} ${eraLv.cls}`}>{eraLv.label}</span>
-                <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 ERA+ 참고</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 ERA+ 참고</p>
               </>
             ) : (
-              <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>투구 이닝을 입력하세요</p>
+              <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>투구 이닝을 입력하세요</p>
             )}
           </div>
 
@@ -739,7 +739,7 @@ export default function BaseballStatsClient() {
               <span>{league.name} 투수 평균 비교</span>
               <span className={styles.cardLabelHint}>{league.flag} 평균 ERA {league.avgERA.toFixed(2)} / WHIP {league.avgWHIP.toFixed(2)}</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
               {hasIp ? (<>
               내 ERA <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{pcalc.era.toFixed(2)}</strong> 는 리그 평균 {league.avgERA.toFixed(2)} 대비
               <strong style={{ color: pcalc.era <= league.avgERA ? 'var(--success)' : 'var(--warning)', marginLeft: 6 }}>
@@ -753,7 +753,7 @@ export default function BaseballStatsClient() {
                   <strong style={{ color: 'var(--text)' }}>FIP({pcalc.fip.toFixed(2)})</strong> {Math.abs(pcalc.fip - pcalc.era) < 0.3
                     ? '가 ERA와 비슷 → 수비·운의 영향이 크지 않은 편'
                     : pcalc.fip < pcalc.era ? '가 ERA보다 낮음 → 수비·운 때문에 실점이 많았을 가능성' : '가 ERA보다 높음 → 수비·운의 도움을 받았을 가능성'}.
-                  <span style={{ fontSize: 11 }}> (FIP 상수 {pcalc.fipConst.toFixed(2)} — 리그별 근사값)</span>
+                  <span style={{ fontSize: 13 }}> (FIP 상수 {pcalc.fipConst.toFixed(2)} — 리그별 근사값)</span>
                 </>
               )}
             </p>
@@ -792,7 +792,7 @@ export default function BaseballStatsClient() {
                 <input className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label="출전 경기 수 (G)" value={gPlayed} onChange={e => setGPlayed(e.target.value)} />
               </div>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               현재 입력한 타자 기록(타수·안타·홈런·타점·득점·도루)이 풀시즌까지 동일 페이스로 유지된다고 가정한 환산입니다.
             </p>
           </div>
@@ -807,7 +807,7 @@ export default function BaseballStatsClient() {
               <div className={styles.hero} role="status">
                 <p className={styles.heroLead}>시즌 종료 예상 기록</p>
                 <p className={styles.heroNum}>{pace.projHits}<span style={{ fontSize: 18, color: 'var(--muted)', marginLeft: 6, verticalAlign: 'middle' }}>안타</span></p>
-                <p style={{ marginTop: 8, fontSize: 13, color: 'var(--muted)' }}>
+                <p style={{ marginTop: 8, fontSize: 15, color: 'var(--muted)' }}>
                   현재 페이스 × <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.ratio.toFixed(2)}</strong>
                 </p>
               </div>
@@ -884,7 +884,7 @@ export default function BaseballStatsClient() {
                 <div className={styles.cardLabel}>
                   <span>KBO 역대 단일시즌 기록 비교</span>
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
                   <div>최다 안타 — <strong style={{ color: 'var(--text)' }}>{KBO_SEASON_RECORDS.hits.holder} {KBO_SEASON_RECORDS.hits.value} ({KBO_SEASON_RECORDS.hits.year})</strong> · 내 페이스: <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.projHits}개</strong></div>
                   <div>최다 홈런 — <strong style={{ color: 'var(--text)' }}>{KBO_SEASON_RECORDS.homeRuns.holder} {KBO_SEASON_RECORDS.homeRuns.value} ({KBO_SEASON_RECORDS.homeRuns.year})</strong> · 내 페이스: <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.projHr}개</strong></div>
                   <div>최고 OPS — <strong style={{ color: 'var(--text)' }}>{KBO_SEASON_RECORDS.ops.holder} {KBO_SEASON_RECORDS.ops.value} ({KBO_SEASON_RECORDS.ops.year})</strong> · 내 OPS: <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{calc.ops.toFixed(3)}</strong></div>

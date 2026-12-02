@@ -445,7 +445,7 @@ export default function UvProtectionClient() {
                 ))}
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ⚠️ SPF는 햇빛에 머물 수 있는 시간을 늘려주지 않습니다(FDA) — SPF 행은 <strong>재도포 권장 주기(2시간/수영·땀 1시간)</strong> 내 보호로 표시하며, 라벨 SPF의 약 50% 실효를 가정한 보수적 추정입니다. SPF 30·50의 핵심 차이는 보호 시간이 아니라 UVB 차단율(96.7% vs 98.0%)입니다.
             </p>
           </div>
@@ -502,7 +502,7 @@ export default function UvProtectionClient() {
                 </>
               )}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 일반 환경 2시간 / 수영·땀 활동 1시간 권장. 옷·수건 마찰 후에도 재도포하세요.
             </p>
           </div>
@@ -605,7 +605,7 @@ export default function UvProtectionClient() {
                 </tbody>
               </table>
             </div>
-            <div style={{ background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 10, padding: '12px 16px', fontSize: 13, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
+            <div style={{ background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 10, padding: '12px 16px', fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
               ⚠️ <strong style={{ color: '#EA580C' }}>SPF는 &quot;햇빛에 X배 더 오래 머물 수 있다&quot;는 의미가 아닙니다.</strong>
               도포량·땀·수영·시간 경과에 따라 실제 효과는 표시 SPF의 50% 수준일 수 있습니다.
             </div>
@@ -679,7 +679,7 @@ export default function UvProtectionClient() {
           {/* 실제 SPF vs 라벨 SPF */}
           <div className={s.guideCard}>
             <p className={s.guideTitle}>실제 SPF vs 라벨 SPF</p>
-            <p style={{ fontSize: 13, color: 'var(--text)', marginBottom: 8, lineHeight: 1.85 }}>
+            <p style={{ fontSize: 15, color: 'var(--text)', marginBottom: 8, lineHeight: 1.85 }}>
               실제 일상 사용 시 라벨 SPF의 <strong style={{ color: '#0891B2' }}>약 50% 정도 효과</strong>입니다:
             </p>
             <ul>
@@ -688,7 +688,7 @@ export default function UvProtectionClient() {
               <li>시간 경과 (4시간 후 약 50% 감소)</li>
               <li>수영·물 접촉</li>
             </ul>
-            <p style={{ fontSize: 13, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
+            <p style={{ fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
               따라서 <strong style={{ color: '#0891B2' }}>라벨 SPF 50 → 실제 SPF 25 정도 효과</strong>이며,
               충분한 도포량과 2시간마다의 재도포가 매우 중요합니다.
               <br />※ <strong>「위험 시간 계산」 탭의 결과는 이미 이 약 50% 실효를 반영</strong>한 보수적 추정치입니다.
@@ -709,9 +709,9 @@ export default function UvProtectionClient() {
                 { s: '겨울 (12~2월)',r: '1~4',  level: '낮음~보통',   c: '#059669' },
               ].map((r, i) => (
                 <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${r.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                  <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 4, fontWeight: 600 }}>{r.s}</p>
+                  <p style={{ fontSize: 15, color: 'var(--muted)', marginBottom: 4, fontWeight: 600 }}>{r.s}</p>
                   <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 18, color: r.c }}>{r.r}</p>
-                  <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{r.level}</p>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{r.level}</p>
                 </div>
               ))}
             </div>
@@ -720,7 +720,7 @@ export default function UvProtectionClient() {
       )}
 
       {/* 공식 자료 출처 (모든 탭 공통 푸터) */}
-      <div style={{ background: 'rgba(8,145,178,0.05)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 'var(--radius-m)', padding: '12px 16px', fontSize: 12, color: 'var(--muted)', lineHeight: 1.85 }}>
+      <div style={{ background: 'rgba(8,145,178,0.05)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 'var(--radius-m)', padding: '12px 16px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.85 }}>
         <p style={{ fontWeight: 700, color: '#0891B2', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
         <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>기상청 자외선지수</a>
         {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>EPA UV Index</a>

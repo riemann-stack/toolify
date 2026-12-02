@@ -12,13 +12,13 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
-.helpText { font-size: 12px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
+.helpText { font-size: 14px; color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
 .helpText strong { color: var(--text); }
 .link { color: var(--accent); font-weight: 600; text-decoration: none; }
 @media (hover: hover) { .link:hover { text-decoration: underline; } }
@@ -31,7 +31,7 @@
 .tabBtn {
   appearance: none; -webkit-appearance: none;
   background: transparent; border: none; border-radius: var(--radius-s);
-  padding: 10px 2px; font-size: 13px; font-weight: 700; color: var(--muted);
+  padding: 10px 2px; font-size: 15px; font-weight: 700; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); min-height: 42px;
   transition: all 0.15s; white-space: nowrap;
 }
@@ -48,26 +48,26 @@
   letter-spacing: 0.18em; text-transform: uppercase; outline: none;
 }
 .vinInput:focus { border-color: var(--accent); }
-.vinInput::placeholder { letter-spacing: 0.05em; font-size: 14px; color: var(--muted); text-transform: none; }
-.inputMeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.vinInput::placeholder { letter-spacing: 0.05em; font-size: 15px; color: var(--muted); text-transform: none; }
+.inputMeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
 .lenCount { color: var(--muted); font-family: var(--font-sans); }
 .lenOk { color: var(--emerald-600); font-weight: 700; }
 .clearBtn {
   appearance: none; -webkit-appearance: none; background: transparent; border: none;
-  color: var(--muted); font-size: 12px; cursor: pointer; padding: 4px 6px; text-decoration: underline;
+  color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px 6px; text-decoration: underline;
 }
 .sampleRow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .sampleBtn {
   appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
-  padding: 7px 12px; font-size: 12px; font-weight: 600; color: var(--muted);
+  padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--muted);
   cursor: pointer; font-family: var(--font-mono); min-height: 34px;
 }
 @media (hover: hover) { .sampleBtn:hover { border-color: var(--accent); color: var(--text); } }
 
 /* ── 경고 ── */
 .warnBox {
-  margin: 12px 0 0; font-size: 13px; color: #B45309; line-height: 1.6;
+  margin: 12px 0 0; font-size: 15px; color: #B45309; line-height: 1.6;
   background: rgba(234,88,12,0.08); border: 1px solid rgba(234,88,12,0.28); border-radius: var(--radius-s); padding: 10px 12px;
 }
 .warnBox strong { color: #B45309; }
@@ -75,7 +75,7 @@
 /* ── 자리별 분해 시각화 ── */
 .segViz { display: flex; flex-wrap: wrap; gap: 12px 14px; }
 .segGroup { display: flex; flex-direction: column; gap: 5px; }
-.segGroupHead { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); font-family: var(--font-sans); }
+.segGroupHead { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); font-family: var(--font-sans); }
 .segDot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 .segChars { display: flex; gap: 3px; }
 .segChar {
@@ -83,7 +83,7 @@
   border-radius: 6px; border: 1px solid; font-family: var(--font-mono);
   font-size: 16px; font-weight: 800; box-sizing: border-box;
 }
-.segPos { font-size: 11px; color: var(--muted); text-align: center; font-family: var(--font-sans); }
+.segPos { font-size: 13px; color: var(--muted); text-align: center; font-family: var(--font-sans); }
 
 /* 섹션 색상 (점·문자칸 테두리) */
 .cWmi    { background: color-mix(in srgb, var(--accent) 14%, transparent);  border-color: color-mix(in srgb, var(--accent) 50%, transparent);  color: var(--accent); }
@@ -107,13 +107,13 @@
 }
 .resIcon { font-size: 20px; line-height: 1.2; }
 .resMain { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.resLabel { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
+.resLabel { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
 .resValue { font-size: 16px; font-weight: 800; color: var(--text); word-break: break-word; }
-.resSub { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.resSub { font-size: 14px; color: var(--muted); line-height: 1.6; }
 .resCode { font-family: var(--font-mono); letter-spacing: 0.1em; }
 
 /* 배지 */
-.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-pill); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-pill); }
 .badgeOk { background: rgba(5,150,105,0.16); color: var(--emerald-600); border: 1px solid rgba(5,150,105,0.4); }
 .badgeWarn { background: rgba(220,38,38,0.12); color: var(--red-600); border: 1px solid rgba(220,38,38,0.35); }
 .badgeNeutral { background: var(--bg2); color: var(--muted); border: 1px solid var(--border); }
@@ -128,8 +128,8 @@
   appearance: none; -webkit-appearance: none; background: transparent; border: none; padding: 0; text-align: left;
   cursor: pointer; min-width: 0; display: flex; flex-direction: column; gap: 2px;
 }
-.recentVin { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: 0.06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.recentMeta { font-size: 11px; color: var(--muted); }
+.recentVin { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: 0.06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recentMeta { font-size: 13px; color: var(--muted); }
 .recentDel {
   appearance: none; -webkit-appearance: none; background: transparent; border: none;
   color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; padding: 4px 6px; min-width: 30px; min-height: 30px;
@@ -137,13 +137,13 @@
 @media (hover: hover) { .recentDel:hover { color: var(--red-600); } }
 .recentClear {
   appearance: none; -webkit-appearance: none; background: transparent; border: none;
-  color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; margin-top: 8px; padding: 2px;
+  color: var(--muted); font-size: 14px; cursor: pointer; text-decoration: underline; margin-top: 8px; padding: 2px;
 }
 
 /* ── 빈 상태 ── */
 .emptyHint {
   background: var(--bg3); border: 1px dashed var(--border); border-radius: var(--radius-m);
-  padding: 22px 18px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.7;
+  padding: 22px 18px; text-align: center; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 
 /* ── 제조사 사전 ── */
@@ -156,19 +156,19 @@
 .dirSearch:focus { border-color: var(--accent); }
 .dirGroup { margin-bottom: 16px; }
 .dirCountry {
-  font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em;
+  font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em;
   margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
 }
 .dirRow { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: baseline; padding: 6px 2px; }
 .dirRow + .dirRow { border-top: 1px solid var(--bg3); }
-.dirPrefix { font-family: var(--font-mono); font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: 0.08em; }
-.dirMaker { font-size: 13px; color: var(--muted); }
+.dirPrefix { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: 0.08em; }
+.dirMaker { font-size: 15px; color: var(--muted); }
 
 /* ── 연식 변환 ── */
 .convRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 420px) { .convRow { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 100%;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
@@ -182,24 +182,24 @@
 }
 .convBig { font-size: 26px; font-weight: 800; color: var(--text); font-family: var(--font-sans); }
 .convBig strong { color: var(--emerald-600); }
-.convNote { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.convNote { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
 
 .yearTable { width: 100%; border-collapse: collapse; margin-top: 14px; font-family: var(--font-sans); }
-.yearTable th, .yearTable td { padding: 7px 8px; border-bottom: 1px solid var(--border); font-size: 13px; text-align: center; }
+.yearTable th, .yearTable td { padding: 7px 8px; border-bottom: 1px solid var(--border); font-size: 15px; text-align: center; }
 .yearTable th { color: var(--muted); font-weight: 700; background: var(--bg3); }
-.yearTable td:first-child { font-weight: 800; color: var(--accent); font-size: 14px; }
+.yearTable td:first-child { font-weight: 800; color: var(--accent); font-size: 15px; }
 
 /* ── 안내/정보 카드 ── */
 .infoCard {
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px;
 }
-.infoTitle { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 10px; font-family: var(--font-sans); }
-.infoList { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+.infoTitle { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 10px; font-family: var(--font-sans); }
+.infoList { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); line-height: 1.9; }
 .infoList strong { color: var(--text); }
 
 .privacyBox {
   background: color-mix(in srgb, var(--accent) 7%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: var(--radius-m);
-  padding: 14px 16px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  padding: 14px 16px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 .privacyBox strong { color: var(--text); }
 

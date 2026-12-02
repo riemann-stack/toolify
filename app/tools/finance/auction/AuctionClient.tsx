@@ -338,7 +338,7 @@ export default function AuctionClient() {
                       <span className={s.costDesc}>{c.desc}</span>
                     </label>
                     <div className={s.autoToggle}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--muted)', cursor: 'pointer' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
                         <input
                           id={`auction-auto-${c.id}`}
                           type="checkbox"
@@ -800,7 +800,7 @@ interface DonutDatum { id: string; label: string; value: number; color: string }
 
 function DonutChart({ data, total }: { data: DonutDatum[]; total: number }) {
   if (data.length === 0 || total <= 0) {
-    return <p style={{ fontSize: 12, color: 'var(--muted)' }}>입력값 없음</p>
+    return <p style={{ fontSize: 14, color: 'var(--muted)' }}>입력값 없음</p>
   }
 
   const cx = 100, cy = 100, rOuter = 80, rInner = 50

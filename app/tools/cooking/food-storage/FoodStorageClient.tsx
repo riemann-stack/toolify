@@ -766,7 +766,7 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
             border: '1px solid rgba(234,88,12,0.3)',
             borderRadius: '10px',
             padding: '10px 14px',
-            fontSize: '12px',
+            fontSize: '14px',
             color: 'var(--muted)',
             lineHeight: 1.6,
           }}>

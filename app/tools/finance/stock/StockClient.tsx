@@ -440,7 +440,7 @@ export default function StockClient() {
             <button key={b.id} type="button" aria-pressed={brokerId === b.id}
               className={`${styles.optionBtn} ${brokerId === b.id ? styles.optionActive : ''}`}
               onClick={() => setBrokerId(b.id)}
-            >{b.name}<br /><span style={{ fontSize: 11, color: 'var(--muted)' }}>{b.rate}%</span></button>
+            >{b.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{b.rate}%</span></button>
           ))}
           <button type="button" aria-pressed={brokerId === 'custom'}
             className={`${styles.optionBtn} ${brokerId === 'custom' ? styles.optionActive : ''}`}
@@ -1159,7 +1159,7 @@ export default function StockClient() {
           )}
 
           <div className={styles.decisionBox}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-sans)' }}>손절 vs 물타기 결정 가이드</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-sans)' }}>손절 vs 물타기 결정 가이드</h3>
             <div className={styles.decisionList}>
               <div>
                 <h4 style={{ color: '#DC2626' }}>❌ 손절 검토 신호</h4>

@@ -46,7 +46,7 @@
   border: 1px solid rgba(13,148,136,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -65,7 +65,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -75,14 +75,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -117,7 +117,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 500;
   color: var(--text);
@@ -162,7 +162,7 @@
   border-radius: 10px;
   padding: 10px 8px;
   min-height: 44px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -186,7 +186,7 @@
   border-radius: 10px;
   padding: 9px 6px;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -228,7 +228,7 @@
 .sizeCompareTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--edu-ink);
   margin-bottom: 8px;
   text-align: center;
@@ -276,7 +276,7 @@
 .planetCardNameEn {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-left: 4px;
 }
@@ -297,7 +297,7 @@
   gap: 6px 12px;
 }
 .planetStatItem {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -312,7 +312,7 @@
   margin-top: 2px;
 }
 .planetStatHint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   opacity: 0.75;
   margin-top: 1px;
@@ -324,7 +324,7 @@
   border-left: 3px solid var(--edu);
   border-radius: 6px;
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: 14px;
   /* ⚠️ 틴트 배경 위에서 --muted는 4.34:1로 AA 미달이었다(실측). 600레벨로 내린다. */
   color: var(--muted-strong);
   line-height: 1.7;
@@ -346,7 +346,7 @@
 .compareTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .compareTable th, .compareTable td {
   padding: 9px 8px;
@@ -355,7 +355,7 @@
 }
 .compareTable th:first-child, .compareTable td:first-child { text-align: left; }
 .compareTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -412,7 +412,7 @@
   border: 1px solid var(--edu);
   border-radius: var(--radius-s);
   padding: 8px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--edu-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -457,7 +457,7 @@
   transform: translateX(-50%);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -473,7 +473,7 @@
   grid-template-columns: 64px 1fr 110px;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 @media (max-width: 480px) {
   .dayBarRow {
@@ -503,11 +503,11 @@
   font-weight: 700;
   color: var(--text);
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
 }
 .retroFlag {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   /* ⚠️ 9px 배지라 대형 텍스트 예외가 안 되는데 3.88:1이었다(실측). 700레벨로. */
   background: color-mix(in srgb, var(--danger) 12%, transparent);
@@ -554,7 +554,7 @@
 }
 .shareSubtitle {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(255,255,255,0.85);
   margin-bottom: 18px;
   font-family: var(--font-sans);
@@ -571,7 +571,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(255,255,255,0.85);
   padding: 4px 8px;
   font-family: var(--font-sans);
@@ -588,7 +588,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: rgba(255,255,255,0.85);
   font-family: var(--font-sans);
 }
@@ -600,7 +600,7 @@
   right: 16px;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(13,148,136,0.6);
   letter-spacing: 0.04em;
 }
@@ -611,7 +611,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -623,7 +623,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.75;
 }
@@ -635,7 +635,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

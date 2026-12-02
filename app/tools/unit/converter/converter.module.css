@@ -6,7 +6,7 @@
   border: 1px solid rgba(124,58,237,0.30);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -27,7 +27,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -38,7 +38,7 @@
 }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); background: rgba(124,58,237,0.06); }
 }
-@media (max-width: 480px) { .tabBtn { padding: 10px 10px; font-size: 12px; } }
+@media (max-width: 480px) { .tabBtn { padding: 10px 10px; font-size: 14px; } }
 .tabActive {
   background: rgba(124,58,237,0.15);
   color: var(--purple-600);
@@ -56,7 +56,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -65,7 +65,7 @@
 }
 .cardLabelHint {
   text-transform: none; letter-spacing: 0;
-  font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85;
+  font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85;
 }
 
 /* ── 입력 ── */
@@ -80,7 +80,7 @@
 }
 .inputHint {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -171,13 +171,13 @@
 }
 
 .resultUnit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
 }
 .resultUnit small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
   font-weight: 400;
@@ -205,7 +205,7 @@
   padding: 8px 10px;
   min-height: 36px;
   min-width: 36px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }@media (hover: hover) {
@@ -217,7 +217,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -231,7 +231,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -239,7 +239,7 @@
 .infoBox strong { color: var(--cyan-600); }
 
 .koreanNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);

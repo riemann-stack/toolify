@@ -23,7 +23,7 @@ const TABS: readonly TabKey[] = ['bolt', 'calc', 'convert', 'tables']
 
 // 볼트·스패너 탭(구 bolt-wrench) — 지연 로드로 기본 탭(탭드릴 계산) 번들 유지
 const BoltTab = dynamic(() => import('./BoltTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 export default function ScrewClient() {

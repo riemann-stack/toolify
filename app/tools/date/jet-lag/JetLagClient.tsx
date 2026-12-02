@@ -799,11 +799,11 @@ function PostTab({ arrivalLocalH, flightHours, direction, adaptDays, stayDays, a
         <div className={s.flightResult}>
           <div className={s.flightBox}>
             <div className={s.flightBoxLabel}>권장 시간</div>
-            <div className={s.flightBoxValue} style={{ fontSize: 14 }}>{sun.recommend}</div>
+            <div className={s.flightBoxValue} style={{ fontSize: 15 }}>{sun.recommend}</div>
           </div>
           <div className={s.flightBox}>
             <div className={s.flightBoxLabel}>피해야 할 시간</div>
-            <div className={s.flightBoxValue} style={{ fontSize: 14, color: 'var(--warning)' }}>{sun.avoid}</div>
+            <div className={s.flightBoxValue} style={{ fontSize: 15, color: 'var(--warning)' }}>{sun.avoid}</div>
           </div>
         </div>
       </div>

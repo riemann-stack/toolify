@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -24,9 +24,9 @@
   border-radius: var(--radius-card);
   padding: 16px 20px;
 }
-.safetyHead { font-size: 14px; font-weight: 800; color: var(--red-600); margin-bottom: 10px; }
+.safetyHead { font-size: 15px; font-weight: 800; color: var(--red-600); margin-bottom: 10px; }
 .safetyList { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
-.safetyList li { font-size: 13px; line-height: 1.6; color: var(--text); }
+.safetyList li { font-size: 15px; line-height: 1.6; color: var(--text); }
 .safetyList li strong { color: var(--text); }
 .riskDanger::marker { color: var(--red-600); }
 .riskCaution::marker { color: var(--orange-600); }
@@ -55,8 +55,8 @@
 @media (hover: hover) { .sitBtn:hover { border-color: var(--accent); } }
 .sitActive { background: var(--bg2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .sitEmoji { font-size: 20px; }
-.sitPlace { font-size: 13px; font-weight: 700; color: var(--text); }
-.sitStain { font-size: 12px; color: var(--muted); }
+.sitPlace { font-size: 15px; font-weight: 700; color: var(--text); }
+.sitStain { font-size: 14px; color: var(--muted); }
 
 /* ── 용량 입력 ── */
 .volRow { display: flex; align-items: center; gap: 8px; }
@@ -76,7 +76,7 @@
   outline: none;
 }
 .input:focus { border-color: var(--accent); }
-.unit { font-size: 14px; color: var(--muted); font-weight: 600; }
+.unit { font-size: 15px; color: var(--muted); font-weight: 600; }
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .preset {
   appearance: none;
@@ -85,7 +85,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 7px 13px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -120,7 +120,7 @@
 }
 .agentChip {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: #fff;
   padding: 4px 12px;
@@ -130,7 +130,7 @@
 }
 .recipeMain { font-size: 16px; color: var(--text); line-height: 1.6; }
 .recipeMain strong { font-family: var(--font-sans); font-weight: 800; }
-.recipeSub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.recipeSub { font-size: 15px; color: var(--muted); margin-top: 6px; }
 
 .steps {
   margin: 0 0 14px;
@@ -139,10 +139,10 @@
   flex-direction: column;
   gap: 6px;
 }
-.steps li { font-size: 13px; color: var(--text); line-height: 1.6; }
+.steps li { font-size: 15px; color: var(--text); line-height: 1.6; }
 
 .metaRow { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-.metaItem { display: flex; gap: 8px; font-size: 13px; color: var(--text); line-height: 1.6; }
+.metaItem { display: flex; gap: 8px; font-size: 15px; color: var(--text); line-height: 1.6; }
 .metaLabel { flex-shrink: 0; color: var(--muted); font-weight: 700; }
 
 .neverBox {
@@ -150,7 +150,7 @@
   border: 1px solid rgba(220,38,38,0.3);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.6;
 }
@@ -161,10 +161,10 @@
 .agentRow { display: flex; gap: 10px; }
 .agentDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
 .agentBody { min-width: 0; }
-.agentName { font-size: 13px; font-weight: 700; color: var(--text); }
-.agentType { font-size: 11px; color: var(--muted); font-weight: 500; }
-.agentUse { font-size: 13px; color: var(--text); margin-top: 2px; }
-.agentTip { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
+.agentName { font-size: 15px; font-weight: 700; color: var(--text); }
+.agentType { font-size: 13px; color: var(--muted); font-weight: 500; }
+.agentUse { font-size: 15px; color: var(--text); margin-top: 2px; }
+.agentTip { font-size: 14px; color: var(--muted); margin-top: 2px; line-height: 1.6; }
 
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
@@ -175,5 +175,5 @@
 @media (max-width: 480px) {
   .sitGrid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .sitBtn { padding: 10px 11px; }
-  .sitStain { font-size: 11px; }
+  .sitStain { font-size: 13px; }
 }

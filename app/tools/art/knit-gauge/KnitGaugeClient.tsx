@@ -843,7 +843,7 @@ export default function KnitGaugeClient() {
                 짝수 {sizeResult.evenSts}<br />
                 홀수 {sizeResult.oddSts}
               </p>
-              <p className={s.muted} style={{ fontSize: 11 }}>
+              <p className={s.muted} style={{ fontSize: 13 }}>
                 스웨터·소매는 보통 짝수,<br />
                 가운데 무늬 있으면 홀수
               </p>
@@ -971,7 +971,7 @@ export default function KnitGaugeClient() {
                   <p className={s.warnText} style={{ marginTop: 8 }}>⚠️ {shapingResult.note}</p>
                 )}
                 {!shapingResult.overRange && shapingResult.events > 0 && (
-                  <p className={s.muted} style={{ fontSize: 12, marginTop: 8 }}>
+                  <p className={s.muted} style={{ fontSize: 14, marginTop: 8 }}>
                     성형단 사이는 평평하게 뜹니다.{' '}
                     {shapingResult.plainRows > 0
                       ? `간격 × 횟수 + 마지막 평평 구간 ${shapingResult.plainRows}단을`
@@ -1174,7 +1174,7 @@ export default function KnitGaugeClient() {
                         <td><strong>{y.shortLabel}</strong></td>
                         <td className={s.mono}>{y.stsLabel ?? `${y.sts10cm[0]}–${y.sts10cm[1]}`}</td>
                         <td className={s.mono}>{y.needleLabel ?? `${y.needleMm[0]}–${y.needleMm[1]}`}</td>
-                        <td style={{ fontSize: 12 }}>{y.examples}</td>
+                        <td style={{ fontSize: 14 }}>{y.examples}</td>
                       </tr>
                     )
                   })}

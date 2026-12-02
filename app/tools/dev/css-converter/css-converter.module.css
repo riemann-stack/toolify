@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -18,7 +18,7 @@
 }
 .cardTitle {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 12px;
@@ -43,7 +43,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -73,7 +73,7 @@
   margin-bottom: 14px;
 }
 .fieldLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -97,7 +97,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   box-sizing: border-box;
@@ -116,7 +116,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 7px 16px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -145,7 +145,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -160,7 +160,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   width: 100%;
@@ -192,7 +192,7 @@
   gap: 4px;
 }
 .configLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -207,7 +207,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -219,7 +219,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
@@ -231,12 +231,12 @@
 .resultTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
 }
 .resultTable th {
   text-align: left;
   padding: 8px 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   text-transform: uppercase;
@@ -258,7 +258,7 @@
   background: var(--bg3);
   border-radius: 6px;
   padding: 4px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   display: inline-block;
 }
@@ -266,7 +266,7 @@
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
 }
 .valCell {
   font-family: var(--font-sans);
@@ -275,7 +275,7 @@
   font-size: 15px;
 }
 .noteCell {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -285,7 +285,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -304,7 +304,7 @@
   border-radius: 10px;
   padding: 14px 16px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   white-space: pre-wrap;
@@ -325,7 +325,7 @@
   flex-wrap: wrap;
 }
 .propSelectLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -334,7 +334,7 @@
 .hintCard {
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   margin-top: 10px;
 }
@@ -356,7 +356,7 @@
 
 /* ── 계산 기준 요약 ── */
 .summaryLine {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-bottom: 12px;
@@ -377,7 +377,7 @@
   display: inline-block;
   padding: 3px 9px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
@@ -425,7 +425,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -464,7 +464,7 @@
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .graphLegendItem { display: flex; align-items: center; gap: 6px; }
@@ -484,7 +484,7 @@
   margin-top: 10px;
 }
 .clampStep {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding: 8px 12px;
@@ -521,7 +521,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);

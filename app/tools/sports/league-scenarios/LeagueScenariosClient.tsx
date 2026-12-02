@@ -20,7 +20,7 @@ const TABS: readonly Tab[] = ['season', 'scenarios']
 
 // 시즌 승점 탭 — 지연 로드로 기본 탭 번들 유지
 const SeasonTab = dynamic(() => import('./SeasonTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 /* ── localStorage ── */

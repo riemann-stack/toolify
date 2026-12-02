@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -36,7 +36,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -61,7 +61,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -86,7 +86,7 @@
   gap: 10px;
 }
 .fieldLabel {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -117,7 +117,7 @@
   padding: 10px 12px;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   cursor: pointer;
@@ -168,7 +168,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -208,7 +208,7 @@
 }
 .heroPrimary { min-width: 0; }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -229,7 +229,7 @@
   font-size: 32px;
 }
 .heroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
   line-height: 1.7;
@@ -286,7 +286,7 @@
 
 /* 코칭·경고 */
 .adviceText {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   margin: 0 0 8px;
   line-height: 1.7;
@@ -296,7 +296,7 @@
   border-left: 3px solid var(--cat-art);
 }
 .warnText {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin: 0;
   line-height: 1.7;
@@ -320,7 +320,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -339,7 +339,7 @@
 .sizeChipGroup { margin-bottom: 12px; }
 .sizeChipGroup:last-child { margin-bottom: 0; }
 .sizeChipLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0 0 6px;
   font-weight: 600;
@@ -356,7 +356,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -370,13 +370,13 @@
 .easeValue {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cat-art);
 }
 
 /* 보조 텍스트 */
 .hint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 12px 0 0;
@@ -391,7 +391,7 @@
   margin: 14px 0 8px;
 }
 .resultLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -415,7 +415,7 @@
   padding: 12px 16px;
 }
 .glossarySummary {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   cursor: pointer;
@@ -436,7 +436,7 @@
 .glossaryAbbr {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--cat-art);
   margin: 0 0 2px;
   display: flex;
@@ -445,7 +445,7 @@
 }
 .glossaryType {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   background: var(--bg3);
@@ -453,13 +453,13 @@
   border-radius: 4px;
 }
 .glossaryName {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   margin: 0 0 4px;
   font-weight: 600;
 }
 .glossaryDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
   line-height: 1.6;
@@ -482,7 +482,7 @@
 }
 .yarnEstNum {}
 .yarnEstLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0 0 4px;
   text-transform: uppercase;
@@ -512,7 +512,7 @@
   }
 }
 .yarnEstBallText {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin: 0 0 4px;
 }
@@ -531,13 +531,13 @@
 .dataTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   min-width: 480px;
 }
 .dataTable th {
   text-align: left;
   padding: 8px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
@@ -564,7 +564,7 @@
   gap: 12px;
 }
 .swatchSteps li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }

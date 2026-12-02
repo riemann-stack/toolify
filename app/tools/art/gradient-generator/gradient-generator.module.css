@@ -21,7 +21,7 @@
   border: none;
   border-radius: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -48,7 +48,7 @@
 
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 12px;
@@ -57,10 +57,10 @@
 .labelSub {
   color: var(--muted);
   font-weight: 400;
-  font-size: 12px;
+  font-size: 14px;
 }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 8px 0 0;
@@ -70,7 +70,7 @@
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* ── 메인 미리보기 ─────────────── */
@@ -90,7 +90,7 @@
   background: rgba(0,0,0,.5);
   color: #fff;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
@@ -135,12 +135,12 @@
 .spaceCardLabel {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
 }
 .spaceCardActive .spaceCardLabel { color: var(--accent); }
 .spaceCardTip {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.4;
   word-break: keep-all;
@@ -158,7 +158,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -185,7 +185,7 @@
   gap: 6px;
 }
 .sliderRow label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -193,7 +193,7 @@
 .sliderRow label strong {
   color: var(--accent);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
 }
 .slider {
@@ -229,7 +229,7 @@
   gap: 6px;
 }
 .pillRowLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-right: 4px;
 }
@@ -238,7 +238,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -268,7 +268,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   width: 30px;
 }
 /* 320px: 2열 카드 안에서 hex 입력이 min-width 80으로 셀을 밀어내지 않도록 */
@@ -288,7 +288,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -370,7 +370,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   outline: none;
@@ -384,7 +384,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   outline: none;
@@ -396,7 +396,7 @@
 .posInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .posInput:focus { border-color: var(--accent); }
 .posUnit {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-left: -4px;
 }
@@ -446,7 +446,7 @@
   margin: 0 0 8px;
   font-weight: 800;
 }
-.previewCard p { font-size: 13px; margin: 0; opacity: 0.9; }
+.previewCard p { font-size: 15px; margin: 0; opacity: 0.9; }
 
 .previewBtnWrap { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .previewBtn {
@@ -454,7 +454,7 @@
   border-radius: 10px;
   border: none;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: #fff;
   cursor: pointer;
@@ -473,7 +473,7 @@
 }
 .previewHeroEyebrow {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.12em;
   margin: 0 0 8px;
   opacity: 0.85;
@@ -484,7 +484,7 @@
   font-weight: 800;
   margin: 0 0 8px;
 }
-.previewHero p { font-size: 13px; opacity: 0.9; margin: 0; line-height: 1.6; }
+.previewHero p { font-size: 15px; opacity: 0.9; margin: 0; line-height: 1.6; }
 
 .previewTextWrap { display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .previewText {
@@ -511,7 +511,7 @@
   border-radius: 4px;
   background: var(--bg2);
 }
-.previewBorder p { color: var(--text); font-size: 14px; text-align: center; margin: 0; }
+.previewBorder p { color: var(--text); font-size: 15px; text-align: center; margin: 0; }
 
 /* ── 코드 박스 ───────────────── */
 .codeTabs {
@@ -526,7 +526,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
@@ -555,7 +555,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -566,7 +566,7 @@
 }
 .codePre {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: #C8FF9E;
   margin: 0;
@@ -582,7 +582,7 @@
   padding: 16px 18px;
 }
 .gapTitle {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   margin: 0 0 10px;
@@ -600,7 +600,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -612,7 +612,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
   color: var(--text);
 }
@@ -629,7 +629,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 18px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -644,7 +644,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -684,7 +684,7 @@
   color: #fff;
   border: none;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   opacity: 0;
   transition: opacity .15s;
@@ -712,7 +712,7 @@
   text-align: center;
 }
 .contrastLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0 0 6px;
   letter-spacing: 0.06em;
@@ -730,7 +730,7 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   margin: 0 0 6px;
   font-family: var(--font-sans);
@@ -739,17 +739,17 @@
 .contrastGrade[data-grade="aa"]  { background: rgba(14, 165, 233, 0.15); color: var(--accent); }
 .contrastGrade[data-grade="aa-large"] { background: rgba(217, 119, 6, 0.15); color: var(--amber-600); }
 .contrastGrade[data-grade="fail"] { background: rgba(220, 38, 38, 0.15); color: var(--red-600); }
-.contrastNote { font-size: 11px; color: var(--muted); margin: 0; }
+.contrastNote { font-size: 13px; color: var(--muted); margin: 0; }
 .contrastTip {
   margin-top: 12px;
   padding: 10px 14px;
   background: var(--bg3);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.7;
 }
-.contrastTip code { font-family: var(--font-mono); font-size: 11px; }
+.contrastTip code { font-family: var(--font-mono); font-size: 13px; }
 
 /* 색맹 카드 */
 .cbGrid {
@@ -773,8 +773,8 @@
   background-size: cover;
   margin-bottom: 8px;
 }
-.cbLabel { font-weight: 700; font-size: 13px; color: var(--text); margin: 0 0 2px; }
-.cbDesc { font-size: 11px; color: var(--muted); margin: 0; }
+.cbLabel { font-weight: 700; font-size: 15px; color: var(--text); margin: 0 0 2px; }
+.cbDesc { font-size: 13px; color: var(--muted); margin: 0; }
 
 /* 이미지 추출 */
 .uploadRow {
@@ -785,7 +785,7 @@
   margin-bottom: 10px;
 }
 .fileInput {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   max-width: 100%; /* 320px에서 intrinsic 폭(≈300px) 오버플로 방지 */
@@ -807,7 +807,7 @@
   justify-content: center;
   padding: 4px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   color: rgba(255,255,255,.85);
   text-shadow: 0 1px 2px rgba(0,0,0,.6);
 }
@@ -846,20 +846,20 @@
   background-size: cover;
 }
 .suggestLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .suggestDesc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.4;
   word-break: keep-all;
 }
 
 .presetGroupTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 14px;
@@ -867,7 +867,7 @@
 }
 .presetCatBlock { margin-bottom: 18px; }
 .presetCatLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -900,7 +900,7 @@
   background-size: cover;
 }
 .presetName {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -916,7 +916,7 @@
   border: 1px solid rgba(14, 165, 233, 0.18);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 8px;
 }
@@ -929,7 +929,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

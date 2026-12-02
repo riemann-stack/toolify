@@ -696,7 +696,7 @@ export default function ExposureClient() {
               </div>
             </div>
             <RatingBar level={blur.level} max={5} color="var(--cat-cooking)" />
-            <p className={s.muted} style={{ fontSize: 11, marginTop: -4 }}>막대가 길수록 흔들림 위험이 큽니다.</p>
+            <p className={s.muted} style={{ fontSize: 13, marginTop: -4 }}>막대가 길수록 흔들림 위험이 큽니다.</p>
             <p className={s.tradeDesc}>{blur.desc}</p>
             <div className={s.handheldBox} role="status">
               <p className={s.tradeNote} style={{ margin: 0 }}>

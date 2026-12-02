@@ -807,7 +807,7 @@ export default function CardInstallmentClient() {
           {parseComma(cmpAmount) > 0 && (
             <div className={s.opportunityCard}>
               <p className={s.opportunityTitle}>기회비용 분석</p>
-              <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.7, marginBottom: 12 }}>
+              <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7, marginBottom: 12 }}>
                 무이자 할부의 진짜 가치는 <strong style={{ color: 'var(--text)' }}>현금 보유</strong>에서 나옵니다.
                 일시불 할인과 무이자 + 파킹통장 운용을 비교해 봅니다.
               </p>
@@ -937,7 +937,7 @@ export default function CardInstallmentClient() {
                 <span className={s.cardLabelHint}>━━ 1회차 납부액(좌) · ▮ 총 이자(우)</span>
               </div>
               <div className={s.graphWrap}>{graph}</div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7, textAlign: 'center' }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7, textAlign: 'center' }}>
                 개월이 길수록 <strong style={{ color: 'var(--text)' }}>월 부담은 줄지만</strong>, <strong style={{ color: 'var(--red-600)' }}>총 이자는 급증</strong>합니다.
               </p>
             </div>

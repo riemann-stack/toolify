@@ -271,7 +271,7 @@ function LengthTab() {
             </tbody>
           </table></div>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>{negBlocked ? `${prop} 속성은 음수를 쓸 수 없습니다. 음수는 margin에서만 유효합니다.` : '값을 입력하세요.'}</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>{negBlocked ? `${prop} 속성은 음수를 쓸 수 없습니다. 음수는 margin에서만 유효합니다.` : '값을 입력하세요.'}</p>
         )}
         </div>
       </div>
@@ -419,7 +419,7 @@ function LineHeightTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>font-size와 line-height 값을 입력하세요.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>font-size와 line-height 값을 입력하세요.</p>
         )}
       </div>
     </>
@@ -504,7 +504,7 @@ function LetterSpacingTab() {
                       <td className={s.valCell}>{r.val}</td>
                       <td>
                         <span className={s.codeCell}>{decl}</span>
-                        {r.recommend && <span style={{ marginLeft: 6, color: '#059669', fontSize: 11 }}>✅</span>}
+                        {r.recommend && <span style={{ marginLeft: 6, color: '#059669', fontSize: 13 }}>✅</span>}
                       </td>
                       <td style={{ textAlign: 'right' }}>
                         <button
@@ -532,7 +532,7 @@ function LetterSpacingTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>font-size와 letter-spacing 값을 입력하세요.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>font-size와 letter-spacing 값을 입력하세요.</p>
         )}
       </div>
     </>
@@ -693,7 +693,7 @@ function AspectTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>유효한 비율을 입력하세요. (예: 16:9, 16/9)</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>유효한 비율을 입력하세요. (예: 16:9, 16/9)</p>
         )}
       </div>
     </>
@@ -919,7 +919,7 @@ function ClampTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>최솟값 &lt; 최댓값, 최소 viewport &lt; 최대 viewport 조건을 확인해주세요.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>최솟값 &lt; 최댓값, 최소 viewport &lt; 최대 viewport 조건을 확인해주세요.</p>
         )}
       </div>
     </>
@@ -1043,7 +1043,7 @@ function TimeAngleTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>값을 입력하세요.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>값을 입력하세요.</p>
         )}
       </div>
 
@@ -1105,7 +1105,7 @@ function TimeAngleTab() {
             </div>
           </>
         ) : (
-          <p style={{ fontSize: 13, color: 'var(--muted)' }}>값을 입력하세요.</p>
+          <p style={{ fontSize: 15, color: 'var(--muted)' }}>값을 입력하세요.</p>
         )}
       </div>
     </>

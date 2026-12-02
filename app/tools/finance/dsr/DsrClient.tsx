@@ -203,7 +203,7 @@ export default function DsrClient() {
             </div>
           </div>
         </div>
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, fontSize: 13, color: 'var(--text)', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 12, fontSize: 15, color: 'var(--text)', cursor: 'pointer' }}>
           <input type="checkbox" checked={priceCap} onChange={e => setPriceCap(e.target.checked)} style={{ marginTop: 3 }} />
           <span>
             수도권·규제지역 주택 구입 목적 주담대

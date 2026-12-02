@@ -395,7 +395,7 @@ export default function PackingClient() {
             </p>
             <p className={s.heroSub}>
               완료 <strong style={{ color: 'var(--accent)' }}>{checkedPct}%</strong>
-              <br /><span style={{ fontSize: 12, color: 'var(--muted)' }}>의류(계산 결과) + {needBaby ? '아기 포함 ' : ''}준비물 기준</span>
+              <br /><span style={{ fontSize: 14, color: 'var(--muted)' }}>의류(계산 결과) + {needBaby ? '아기 포함 ' : ''}준비물 기준</span>
             </p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: 14, flexWrap: 'wrap' }}>
               <button className={s.copyBtn} onClick={copyChecklist} type="button">클립보드 복사</button>
@@ -458,7 +458,7 @@ export default function PackingClient() {
                 <p className={s.climateGuideHead}>
                   <span className={s.climateGuideEmoji}>{c.emoji}</span>
                   <strong>{c.label}</strong>
-                  <span style={{ color: c.color, fontSize: 11, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{c.range}</span>
+                  <span style={{ color: c.color, fontSize: 13, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{c.range}</span>
                 </p>
                 <div className={s.climateGuideContent}>
                   <p><strong>👕 상의</strong>: {c.tops}</p>

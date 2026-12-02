@@ -337,7 +337,7 @@ function ThawTab() {
               </button>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
             본인 전자레인지 출력 확인: 본체 라벨 또는 매뉴얼의 「정격 출력 / Output Power」.
             한국 가정용은 보통 700~900W.
           </p>
@@ -473,18 +473,18 @@ function ThawTab() {
                 <label className={s.fieldLabel} htmlFor="thawing-cook-h">조리 예정 시각</label>
                 <div className={s.btnGroup}>
                   <select id="thawing-cook-h" aria-label="조리 예정 시" value={cookH} onChange={e => setCookH(+e.target.value)}
-                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
+                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
                     {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i < 10 ? '0' + i : i}시</option>)}
                   </select>
                   <select aria-label="조리 예정 분" value={cookM} onChange={e => setCookM(+e.target.value)}
-                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 14, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
+                    style={{ flex: 1, background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none' }}>
                     {[0, 10, 20, 30, 40, 50].map(m => <option key={m} value={m}>{m < 10 ? '0' + m : m}분</option>)}
                   </select>
                 </div>
               </div>
               <div>
                 <span className={s.fieldLabel}>선택한 해동 방법</span>
-                <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>
+                <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>
                   {selected.icon} {selected.name}
                 </div>
               </div>
@@ -771,7 +771,7 @@ function GuideTab() {
             <ul className={s.foodGuideTipList}>
               {food.tips.map((tip, i) => <li key={i}>{tip}</li>)}
             </ul>
-            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
+            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
               ⏰ 해동 후 조리 권장: <strong style={{ color: 'var(--text)' }}>{food.cookingHours}시간 내</strong>
             </div>
           </div>

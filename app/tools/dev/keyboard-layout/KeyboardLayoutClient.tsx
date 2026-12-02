@@ -257,7 +257,7 @@ export default function KeyboardLayoutClient() {
       <div className={s.card}>
         <div className={s.cardTop}>
           <label className={s.cardLabel}>변환 방향</label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--muted)', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>
             <input
               type="checkbox"
               checked={auto}
@@ -286,7 +286,7 @@ export default function KeyboardLayoutClient() {
           </button>
         </div>
         {auto && (
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
             현재 입력 기준 <strong style={{ color: 'var(--cat-dev)' }}>{dirLabel}</strong>으로 변환 중입니다.{mixed && ' 한글과 영문이 섞여 있어 이미 한글인 부분은 그대로 둡니다.'} 버튼을 누르면 수동 고정됩니다.
           </p>
         )}
@@ -384,17 +384,17 @@ export default function KeyboardLayoutClient() {
                     fontFamily: 'var(--font-mono)',
                   }}
                 >
-                  <div style={{ fontSize: 11, color: 'var(--muted)' }}>{key.en}</div>
+                  <div style={{ fontSize: 13, color: 'var(--muted)' }}>{key.en}</div>
                   <div style={{ fontSize: 17, color: 'var(--cat-dev)', fontWeight: 700, lineHeight: 1.3 }}>{key.ko}</div>
                   {key.shift && (
-                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>⇧ {key.shift}</div>
+                    <div style={{ fontSize: 13, color: 'var(--muted)' }}>⇧ {key.shift}</div>
                   )}
                 </div>
               ))}
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
           ⇧ 표시는 Shift를 함께 눌렀을 때의 자모(된소리 ㅃㅉㄸㄲㅆ, 이중모음 ㅒㅖ)입니다.
           영문 외 문자(공백·숫자·기호)는 변환하지 않고 그대로 둡니다.
         </p>

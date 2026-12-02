@@ -90,7 +90,7 @@ function PianoKeyboard({ midiA, midiB }: { midiA: number | null; midiB?: number 
             </text>
           ))}
       </svg>
-      <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 6 }}>
+      <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: 6 }}>
         건반 표시 범위 C{startOct}–B{startOct + 1}
         {outNotes.length > 0 && ` · 범위 밖: ${outNotes.join(', ')}`}
       </div>

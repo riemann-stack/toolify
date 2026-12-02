@@ -9,7 +9,7 @@ import styles from './tap-tempo.module.css'
 // ssr:false — ?bpm= 쿼리를 초기 렌더에서 읽으므로 서버 렌더와 어긋나지 않게 클라이언트 전용
 const DelayTab = dynamic(() => import('./DelayTab'), {
   ssr: false,
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 /* ──────────────────────── 공통 ──────────────────────── */

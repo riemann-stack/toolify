@@ -635,14 +635,14 @@ export default function PaintClient() {
                     </button>
                   ))}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                   현재 적용 — <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>1L당 {coverage}㎡</strong>
                   {brandId && ` (${BRANDS.find(b => b.id === brandId)?.label} 보정)`}
                 </p>
               </>
             )}
             {paintId !== 'custom' && !brandApplies && (
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
                 현재 적용 — <strong style={{ color: 'var(--text)' }}>1L당 {coverage}㎡</strong> ({pt.name} 평균). 제품마다 다르니 통 라벨의 도포면적을 확인하세요.
               </p>
             )}
@@ -773,7 +773,7 @@ export default function PaintClient() {
                 <tr className={styles.totalRow}><td>최종 시공 면적</td><td>{fmt(t1.totalAreaWithCoats * (1 + lossPct / 100))}㎡</td></tr>
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
               💡 1L당 도장 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{coverage}㎡</strong> 기준 → 정확 필요량 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(t1.requiredPaint, 2)}L</strong>
             </p>
           </div>
@@ -786,7 +786,7 @@ export default function PaintClient() {
                 const VBW = 360, VBH = 240, padding = 40
                 const w = tab1Dims.width, l = tab1Dims.length
                 if (w <= 0 || l <= 0) {
-                  return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>가로·세로를 입력하면 평면도가 표시됩니다.</p>
+                  return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>가로·세로를 입력하면 평면도가 표시됩니다.</p>
                 }
                 const ratio = w / l
                 let drawW = VBW - padding * 2
@@ -908,7 +908,7 @@ export default function PaintClient() {
                       <input className={styles.smallInput} aria-label="문 개수" type="number" inputMode="decimal" min={0} value={r.doorCount} onChange={e => updateRoom(r.id, { doorCount: Math.max(0, Number(e.target.value) || 0) })} />
                     </div>
                   </div>
-                  <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>문 1개 = 0.9 × 2.1m 표준 × 양면 기준</p>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>문 1개 = 0.9 × 2.1m 표준 × 양면 기준</p>
                 </>
               )}
 
@@ -1010,7 +1010,7 @@ export default function PaintClient() {
               <span>견적 기준</span>
               <span className={styles.cardLabelHint}>{tab === 'quote' ? `필요 ${fmt(usedPaintL, 1)}L · 구매 ${totalCans}L` : ''}</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
               {quoteSource === 'detail' ? '상세' : '간편'} 계산 기준 — 시공 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(usedArea)}㎡</strong> · 필요 페인트 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(usedPaintL, 1)}L</strong> · 추천 구매 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{totalCans}L</strong>
             </p>
 

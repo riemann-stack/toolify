@@ -231,7 +231,7 @@ export default function CharCountClient() {
           rows={tab === 'count' ? 6 : 8}
         />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, fontSize: 12, color: 'var(--muted)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, fontSize: 14, color: 'var(--muted)' }}>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
             <input
               type="checkbox"
@@ -248,7 +248,7 @@ export default function CharCountClient() {
 
         {stats.eucUnsupported.length > 0 && (
           <p role="status" style={{
-            marginTop: 10, fontSize: 12, lineHeight: 1.75, color: 'var(--text)',
+            marginTop: 10, fontSize: 14, lineHeight: 1.75, color: 'var(--text)',
             background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
             border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
             borderRadius: 'var(--radius-s)', padding: '10px 12px',
@@ -262,7 +262,7 @@ export default function CharCountClient() {
         )}
 
         {(stats.twc.urlCount > 0 || stats.twc.emojiCount > 0) && (
-          <p style={{ marginTop: 10, fontSize: 12, color: 'var(--muted)', lineHeight: 1.75 }}>
+          <p style={{ marginTop: 10, fontSize: 14, color: 'var(--muted)', lineHeight: 1.75 }}>
             ⓘ X 가중치 {fmt(stats.tw)} / {TWITTER_CONFIG.maxWeightedTweetLength} —
             {stats.twc.urlCount > 0 && ` URL ${stats.twc.urlCount}개는 실제 길이와 무관하게 각 ${TWITTER_CONFIG.transformedURLLength}자로 계산됩니다.`}
             {stats.twc.emojiCount > 0 && ` 이모지 ${stats.twc.emojiCount}개는 결합 여부와 무관하게 각 2자입니다.`}
@@ -278,7 +278,7 @@ export default function CharCountClient() {
           return (
             <div style={{ marginTop: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <label htmlFor="cc-target" style={{ fontSize: 12, color: 'var(--muted)' }}>목표 글자수</label>
+                <label htmlFor="cc-target" style={{ fontSize: 14, color: 'var(--muted)' }}>목표 글자수</label>
                 <input id="cc-target"
                   type="number" inputMode="numeric" min={0} placeholder="예: 500"
                   value={targetLimit}
@@ -286,14 +286,14 @@ export default function CharCountClient() {
                   style={{
                     width: 110, background: 'var(--bg3)', border: '1px solid var(--border)',
                     borderRadius: 'var(--radius-s)', padding: '7px 10px', fontFamily: 'var(--font-mono)',
-                    fontSize: 14, color: 'var(--text)', textAlign: 'right',
+                    fontSize: 15, color: 'var(--text)', textAlign: 'right',
                   }}
                 />
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>자 (공백 포함)</span>
+                <span style={{ fontSize: 14, color: 'var(--muted)' }}>자 (공백 포함)</span>
                 {hasTarget && (
-                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 14, color: over ? 'var(--danger)' : 'var(--accent-ink)' }}>
+                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 15, color: over ? 'var(--danger)' : 'var(--accent-ink)' }}>
                     {over ? `초과 ${fmt(stats.len - targetN)}자` : `남은 ${fmt(targetN - stats.len)}자`}
-                    <span style={{ color: 'var(--muted)', fontWeight: 600, fontSize: 12, marginLeft: 6 }}>{fmt(stats.len)} / {fmt(targetN)}</span>
+                    <span style={{ color: 'var(--muted)', fontWeight: 600, fontSize: 14, marginLeft: 6 }}>{fmt(stats.len)} / {fmt(targetN)}</span>
                   </span>
                 )}
               </div>
@@ -366,7 +366,7 @@ export default function CharCountClient() {
             <div className={s.miniStat}><p className={s.miniStatLabel}>@멘션</p>            <p className={s.miniStatValue}>{fmt(stats.mentions)}</p></div>
           </div>
 
-          <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
             ※ 원고지는 200자 기준(공백 포함) · 묵독 약 300자/분 · 발화 약 150자/분 (계산용 가정값 — 공식 통계 아님)
           </p>
         </>
@@ -391,7 +391,7 @@ export default function CharCountClient() {
                           <span
                             title={SOURCE_TIER_LABEL[p.tier]}
                             style={{
-                              fontSize: 11, marginLeft: 6, padding: '1px 6px', borderRadius: 'var(--radius-pill)',
+                              fontSize: 13, marginLeft: 6, padding: '1px 6px', borderRadius: 'var(--radius-pill)',
                               border: '1px solid var(--border)',
                               color: p.tier === 'official' ? 'var(--success)' : 'var(--muted)',
                               background: 'var(--bg3)', whiteSpace: 'nowrap',
@@ -399,10 +399,10 @@ export default function CharCountClient() {
                           >
                             {p.tier === 'official' ? '공식' : p.tier === 'community' ? '통용값' : '프리셋'}
                           </span>
-                          <span style={{ color: 'var(--muted)', fontSize: 11, marginLeft: 6 }}>
+                          <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 6 }}>
                             · {METHOD_LABEL[p.method]}
                           </span>
-                          {p.note && <span style={{ color: 'var(--muted)', fontSize: 11, marginLeft: 6 }}>· {p.note}</span>}
+                          {p.note && <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 6 }}>· {p.note}</span>}
                         </span>
                         <span className={`${s.limitCount} ${over ? s.limitOver : ''}`}>
                           {fmt(cur)} / {fmt(p.limit)}{p.method.endsWith('Bytes') ? 'B' : ''}
@@ -417,7 +417,7 @@ export default function CharCountClient() {
               </div>
             </div>
           ))}
-          <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 14, lineHeight: 1.8 }}>
+          <div style={{ fontSize: 14, color: 'var(--muted)', marginTop: 14, lineHeight: 1.8 }}>
             <p style={{ margin: '0 0 6px' }}>
               <strong style={{ color: 'var(--success)' }}>공식</strong> = 플랫폼 공식 문서에 명시된 값 ·
               {' '}<strong>통용값</strong> = 공식 문서화가 없어 널리 쓰이는 값 ·
@@ -476,7 +476,7 @@ export default function CharCountClient() {
             <div className={s.cardTop}>
               <label className={s.cardLabel}>찾기·바꾸기</label>
               {findReplaceResult && (
-                <span style={{ fontSize: 12, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
+                <span style={{ fontSize: 14, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
                   {findReplaceResult.count}회 일치
                 </span>
               )}
@@ -490,7 +490,7 @@ export default function CharCountClient() {
                 onChange={e => setFindStr(e.target.value)}
                 style={{
                   background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)',
-                  padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)',
+                  padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--text)',
                 }}
               />
               <input
@@ -501,7 +501,7 @@ export default function CharCountClient() {
                 onChange={e => setReplaceStr(e.target.value)}
                 style={{
                   background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)',
-                  padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)',
+                  padding: '10px 12px', fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--text)',
                 }}
               />
             </div>
@@ -534,7 +534,7 @@ export default function CharCountClient() {
                   return (
                     <div key={ch} className={s.limitRow}>
                       <div className={s.limitMeta}>
-                        <span className={s.limitName} style={{ fontFamily: 'var(--font-mono)', fontSize: 13 }}>
+                        <span className={s.limitName} style={{ fontFamily: 'var(--font-mono)', fontSize: 15 }}>
                           &lsquo;{ch}&rsquo;
                         </span>
                         <span className={s.limitCount}>{fmt(n)}회</span>

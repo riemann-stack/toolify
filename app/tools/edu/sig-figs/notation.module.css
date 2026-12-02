@@ -11,7 +11,7 @@
 .seg {
   flex: 1 1 0; background: transparent; border: none; border-radius: var(--radius-s);
   padding: 9px 6px; font-family: var(--font-sans);
-  font-size: 13px; font-weight: 600; color: var(--muted);
+  font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; min-width: 0;
 }
 .segActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); color: var(--teal-600); font-weight: 700; }
@@ -26,7 +26,7 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
   text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
 }
 .cardHint { text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -43,7 +43,7 @@
 .selUnit {
   flex-shrink: 0; min-width: 0;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 12px 10px; font-family: var(--font-sans); font-size: 14px;
+  padding: 12px 10px; font-family: var(--font-sans); font-size: 15px;
   color: var(--text); outline: none; cursor: pointer; max-width: 52%;
 }
 .selUnit:focus { border-color: var(--teal-600); }
@@ -58,13 +58,13 @@
   cursor: pointer;
 }
 @media (hover: hover) { .resRow:hover { border-color: var(--teal-600); } }
-.resName { font-family: var(--font-sans); font-size: 13px; color: var(--muted); font-weight: 600; }
+.resName { font-family: var(--font-sans); font-size: 15px; color: var(--muted); font-weight: 600; }
 .resVal {
   font-family: var(--font-sans); font-size: 16px; font-weight: 800;
   color: var(--text); text-align: right; word-break: break-all; min-width: 0;
 }
 .resCopy {
-  flex-shrink: 0; font-size: 11px; color: var(--muted);
+  flex-shrink: 0; font-size: 13px; color: var(--muted);
   background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
 }
 
@@ -80,28 +80,28 @@
 @media (hover: hover) { .unitCell:hover { border-color: var(--teal-600); } }
 .unitCellName {
   display: flex; flex-direction: column; gap: 1px; min-width: 0;
-  font-family: var(--font-sans); font-size: 14px; font-weight: 800; color: var(--text);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 800; color: var(--text);
 }
 /* 11px = 캡션 하한 (원본 10px에서 상향) */
-.unitCellName small { font-size: 11px; font-weight: 500; color: var(--muted); font-family: var(--font-sans); }
+.unitCellName small { font-size: 13px; font-weight: 500; color: var(--muted); font-family: var(--font-sans); }
 .unitCellActive .unitCellName { color: var(--teal-600); }
 .unitCellVal {
-  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 800;
   color: var(--teal-600); text-align: right; word-break: break-all; min-width: 0;
 }
 
 .groupTabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
 .groupTab {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
-  padding: 6px 12px; font-family: var(--font-sans); font-size: 13px;
+  padding: 6px 12px; font-family: var(--font-sans); font-size: 15px;
   font-weight: 600; color: var(--muted); cursor: pointer;
 }
 .groupTabActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); border-color: var(--teal-600); color: var(--teal-600); }
 
 /* 상수표 */
-.constTable { width: 100%; border-collapse: collapse; font-size: 13px; font-family: var(--font-sans); }
+.constTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); }
 .constTable th {
-  text-align: left; padding: 8px 10px; color: var(--muted); font-weight: 600; font-size: 11px;
+  text-align: left; padding: 8px 10px; color: var(--muted); font-weight: 600; font-size: 13px;
   border-bottom: 1px solid var(--border);
 }
 .constTable td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
@@ -110,5 +110,5 @@
 .constVal { font-family: var(--font-sans); font-variant-numeric: tabular-nums; word-break: break-all; }
 .constUnit { color: var(--muted); white-space: nowrap; font-family: var(--font-sans); }
 
-.note { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; font-family: var(--font-sans); }
+.note { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; font-family: var(--font-sans); }
 .note strong { color: var(--text); }

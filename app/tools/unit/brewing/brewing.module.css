@@ -11,7 +11,7 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -21,7 +21,7 @@
 .accent { color: var(--accent); }
 .accentVal { color: var(--accent); font-family: var(--font-sans); font-weight: 800; }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 10px 0 0;
@@ -54,12 +54,12 @@
 @media (hover: hover) { .scaleBtn:hover { border-color: var(--border-hover); } }
 .scaleName {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
 }
 .scaleUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
 }
@@ -70,7 +70,7 @@
 .scaleBtnActive .scaleName,
 .scaleBtnActive .scaleUnit { color: var(--accent-ink); }
 .scaleDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0;
@@ -102,7 +102,7 @@
 .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .input:focus { border-color: var(--accent); }
 .unit {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -120,7 +120,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-pill);
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -158,13 +158,13 @@
 }
 .resName {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--muted);
 }
 .resCardInput .resName { color: var(--accent); }
 .inputTag {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
   color: #ffffff;
@@ -182,7 +182,7 @@
 }
 .resCardInput .resValue { color: var(--accent); }
 .resUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -198,13 +198,13 @@
 }
 .tipCard strong:first-child {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--purple-600);
   margin-bottom: 6px;
 }
 .tipCard p {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
 }
@@ -223,13 +223,13 @@
   min-width: 0;
 }
 .fieldLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
 }
 .miniHint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 4px 0 0;
   font-family: var(--font-sans);
@@ -237,7 +237,7 @@
 .warn {
   margin: 12px 0 0;
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--amber-600);
   background: rgba(217,119,6,0.06);
   border: 1px solid rgba(217,119,6,0.25);
@@ -264,7 +264,7 @@
   text-align: center;
 }
 .abvLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -277,13 +277,13 @@
   font-variant-numeric: tabular-nums;
 }
 .abvValue small {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   margin-left: 3px;
 }
 .abvSub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -303,7 +303,7 @@
   border: none;
   border-radius: var(--radius-pill);
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -366,14 +366,14 @@
 }
 .guideEmoji { font-size: 20px; line-height: 1; }
 .guideName {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   flex: 1;
 }
 .guideCardMatch .guideName { color: var(--accent); }
 .matchBadge {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
   color: #ffffff;
@@ -384,7 +384,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .guideSpecs span {
@@ -401,7 +401,7 @@
 }
 .guideNote {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   padding-top: 4px;
@@ -422,12 +422,12 @@
   padding: 7px 4px;
   border-bottom: 1px dashed var(--border);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
 }
 .phRow:last-child { border-bottom: none; }
 @media (max-width: 540px) {
   .phRow { grid-template-columns: 80px 1fr; }
-  .phNote { grid-column: 1 / -1; padding-left: 0; color: var(--muted); font-size: 12px; }
+  .phNote { grid-column: 1 / -1; padding-left: 0; color: var(--muted); font-size: 14px; }
 }
 .phRange {
   font-family: var(--font-sans);

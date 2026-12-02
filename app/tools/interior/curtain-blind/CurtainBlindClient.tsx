@@ -327,7 +327,7 @@ export default function CurtainBlindClient() {
                   <span className={styles.unit}>cm</span>
                 </div>
                 {frameDepth > 0 && frameDepth < 6 && (
-                  <div role="alert" style={{ marginTop: 8, background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '10px 12px', fontSize: 13, color: 'var(--text)', lineHeight: 1.6 }}>
+                  <div role="alert" style={{ marginTop: 8, background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '10px 12px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
                     ⚠️ 창문틀 깊이 {fmt(frameDepth)}cm — 인사이드 마운트는 <strong>6cm 이상</strong> 권장. 깊이가 부족하면 본체가 튀어나오니 <strong>아웃사이드(창문틀 밖)</strong>를 권장합니다.
                   </div>
                 )}
@@ -348,7 +348,7 @@ export default function CurtainBlindClient() {
                   <button key={i.id} type="button" aria-pressed={installId === i.id} className={`${styles.installBtn} ${styles[i.cls]} ${installId === i.id ? styles.installActive : ''}`} onClick={() => setInstallId(i.id)}>
                     <span style={{ fontSize: 16 }}>{i.icon}</span>
                     <span>{i.label}</span>
-                    <small style={{ fontSize: 11, color: 'var(--muted)' }}>{i.sub}</small>
+                    <small style={{ fontSize: 13, color: 'var(--muted)' }}>{i.sub}</small>
                   </button>
                 ))}
             </div>
@@ -380,7 +380,7 @@ export default function CurtainBlindClient() {
                         <line x1="2" y1="74" x2="38" y2="74" stroke="var(--muted)" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.5" />
                       </svg>
                       <span>{opt.label}</span>
-                      <small style={{ fontSize: 11, color: 'var(--muted)' }}>{opt.desc}</small>
+                      <small style={{ fontSize: 13, color: 'var(--muted)' }}>{opt.desc}</small>
                     </button>
                   )
                 })}
@@ -409,7 +409,7 @@ export default function CurtainBlindClient() {
                   </button>
                 ))}
               </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 <strong style={{ color: 'var(--text)' }}>1.5배</strong> 가벼운 주름 · <strong style={{ color: 'var(--text)' }}>2배</strong> 가장 흔한 기준 · <strong style={{ color: 'var(--text)' }}>2.5~3배</strong> 호텔·고급
               </p>
             </div>
@@ -447,7 +447,7 @@ export default function CurtainBlindClient() {
             const conflict = isCeil ? ceilingH < windowTop : wallRodTop > ceilingH
             if (!conflict) return null
             return (
-              <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+              <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                 {isCeil
                   ? `⚠️ 천장 높이(${fmt(ceilingH)}cm)가 창문 상단(${fmt(windowTop)}cm = 하단 ${fmt(winFromFloor)} + 높이 ${fmt(winH)})보다 낮습니다. 천장 높이 또는 창문 하단~바닥 값을 확인하세요.`
                   : `⚠️ 벽 부착 봉 위치(창문 상단 +10cm = ${fmt(wallRodTop)}cm)가 천장(${fmt(ceilingH)}cm)보다 높습니다. 창문이 천장에 닿을 듯 높아 벽면 봉 설치가 어렵습니다 — 천장 부착을 고려하거나 입력값을 확인하세요. 아래 길이는 봉을 천장 높이에 단다고 보고 계산했습니다.`}
@@ -511,7 +511,7 @@ export default function CurtainBlindClient() {
 
           {/* 패널 담당 폭(봉 구간 ÷ 패널수) 과다 경고 — 200cm 초과 시 봉 처짐·작동 불량 */}
           {result.type === 'curtain' && (result.rodLength / result.panelCount) > 200 && (
-            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>
+            <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
               ⚠️ <strong>1패널이 약 {fmt(result.rodLength / result.panelCount)}cm 구간을 담당</strong>합니다 — 권장 200cm 초과. 무게로 봉이 처지거나 여닫기가 불편할 수 있으니 <strong>분할 수를 늘리세요</strong>
               {(() => {
                 const next = result.panelCount < 3 ? 3 : result.panelCount + 1
@@ -742,16 +742,16 @@ export default function CurtainBlindClient() {
             <div className={styles.cardLabel}><span>롤스크린 vs 로만쉐이드</span></div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
               <div style={{ background: 'var(--bg3)', borderLeft: '3px solid var(--yellow-700)', borderRadius: 10, padding: '12px 14px' }}>
-                <p style={{ fontSize: 13, color: 'var(--yellow-700)', fontWeight: 700, marginBottom: 6 }}>롤스크린</p>
-                <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.8 }}>
+                <p style={{ fontSize: 15, color: 'var(--yellow-700)', fontWeight: 700, marginBottom: 6 }}>롤스크린</p>
+                <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, color: 'var(--text)', lineHeight: 1.8 }}>
                   <li>단순한 천 형태, 위로 말려 올라감</li>
                   <li>작은 창·욕실·주방에 인기</li>
                   <li>가격 저렴</li>
                 </ul>
               </div>
               <div style={{ background: 'var(--bg3)', borderLeft: '3px solid var(--amethyst)', borderRadius: 10, padding: '12px 14px' }}>
-                <p style={{ fontSize: 13, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>로만쉐이드</p>
-                <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.8 }}>
+                <p style={{ fontSize: 15, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>로만쉐이드</p>
+                <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, color: 'var(--text)', lineHeight: 1.8 }}>
                   <li>가로 주름이 잡히며 올라감</li>
                   <li>커튼처럼 부드러운 느낌</li>
                   <li>가격 중상</li>

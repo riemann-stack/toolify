@@ -579,7 +579,7 @@ export default function HashClient() {
           {/* SRI 사용법 */}
           <div className={s.card}>
             <span className={s.cardLabel}>SRI (Subresource Integrity) 사용법</span>
-            <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.85, margin: '0 0 10px' }}>
+            <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, margin: '0 0 10px' }}>
               CDN에서 로드하는 외부 스크립트가 변조되지 않았는지 검증하는 W3C 표준입니다.
               스크립트 파일을 본 도구의 [📁 파일] 탭에 넣으면 <strong>SRI</strong> 행에서 <code>sha384-…</code> 값을 그대로 복사할 수 있습니다.
               텍스트 탭에 코드를 붙여넣으면 줄바꿈(CRLF)이 LF로 바뀌어 실제 파일과 해시가 달라질 수 있으니 파일 탭을 권장합니다.

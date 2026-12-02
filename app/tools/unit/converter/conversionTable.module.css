@@ -10,7 +10,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 7px 13px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -29,7 +29,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .table td {

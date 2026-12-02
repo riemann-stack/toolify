@@ -342,7 +342,7 @@ function DilutionTab() {
               aria-label={`희석 재료 ${d.name.replace(/[^가-힣a-zA-Z0-9.% ()]/g, '').trim()} 선택`}
               className={`${styles.glassCard} ${dilutionId === d.id ? styles.glassCardActive : ''}`}
               onClick={() => setDilutionId(d.id)}>
-              <span className={styles.glassName} style={{ fontSize: 13 }}>{d.name}</span>
+              <span className={styles.glassName} style={{ fontSize: 15 }}>{d.name}</span>
               <span className={styles.glassDesc}>{d.desc}</span>
             </button>
           ))}
@@ -836,13 +836,13 @@ export default function AlcoholClient() {
           </div>
         )}
         <details style={{ marginTop: 10 }}>
-          <summary style={{ fontSize: 12, color: 'var(--muted)', cursor: 'pointer' }}>주요 한국 소주 브랜드 도수 보기</summary>
+          <summary style={{ fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>주요 한국 소주 브랜드 도수 보기</summary>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }} role="group" aria-label="브랜드 도수로 슬라이더 맞추기">
             {SOJU_BRANDS.map(b => (
               <button key={b.brand} type="button"
                 aria-pressed={convSojuAbv === b.abv}
                 onClick={() => setConvSojuAbv(b.abv)}
-                style={{ fontSize: 11, background: convSojuAbv === b.abv ? 'var(--bg2)' : 'var(--bg3)', border: `1px solid ${convSojuAbv === b.abv ? 'var(--accent)' : 'var(--border)'}`, padding: '3px 8px', borderRadius: 6, color: 'var(--muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
+                style={{ fontSize: 13, background: convSojuAbv === b.abv ? 'var(--bg2)' : 'var(--bg3)', border: `1px solid ${convSojuAbv === b.abv ? 'var(--accent)' : 'var(--border)'}`, padding: '3px 8px', borderRadius: 6, color: 'var(--muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
                 {b.brand} <strong style={{ color: 'var(--accent-ink)' }}>{b.abv}%</strong>
               </button>
             ))}

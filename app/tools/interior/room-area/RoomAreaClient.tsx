@@ -341,7 +341,7 @@ export default function RoomAreaClient() {
                   </div>
                 )}
                 <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (정사각형 가정)</p>
-                <p style={{ fontSize: 12, color: 'var(--warning)', lineHeight: 1.6, marginTop: 6, fontFamily: 'var(--font-sans)' }}>
+                <p style={{ fontSize: 14, color: 'var(--warning)', lineHeight: 1.6, marginTop: 6, fontFamily: 'var(--font-sans)' }}>
                   ⚠️ 바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
                 </p>
               </>
@@ -577,7 +577,7 @@ export default function RoomAreaClient() {
                 )
               })()}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7, fontFamily: 'var(--font-sans)' }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7, fontFamily: 'var(--font-sans)' }}>
               ⓘ 평면도는 가로·세로 정확한 비율, 3D 박스는 캐비넷 투영(깊이 50% 축소)으로 표시됩니다. 본 시각화는 입력값 기반 비례 도형이며 실제 시공 도면이 아닙니다.
             </p>
           </div>
@@ -653,7 +653,7 @@ export default function RoomAreaClient() {
                     <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="바닥 세로 (m)" value={r.floorL} onChange={e => updateFloor(r, { floorL: n(e.target.value) })} />
                   </div>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
                   {r.wallsTouched
                     ? '벽 가로를 직접 고쳐서 바닥 치수와 따로 계산합니다.'
                     : '벽 A·C 가로는 바닥 가로, B·D는 바닥 세로에 맞춰 함께 바뀝니다. 벽을 직접 고치면 그때부터 따로 계산합니다.'}
@@ -710,18 +710,18 @@ export default function RoomAreaClient() {
                   gridTemplateColumns: 'repeat(3, 1fr)',
                   gap: 8,
                   textAlign: 'center',
-                  fontSize: 12,
+                  fontSize: 14,
                 }}>
                   <div>
-                    <p style={{ color: 'var(--muted)', fontSize: 11 }}>바닥</p>
+                    <p style={{ color: 'var(--muted)', fontSize: 13 }}>바닥</p>
                     <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--sky-500)', fontSize: 16 }}>{fmt(calc.floor)}㎡</p>
                   </div>
                   <div>
-                    <p style={{ color: 'var(--muted)', fontSize: 11 }}>벽 (실)</p>
+                    <p style={{ color: 'var(--muted)', fontSize: 13 }}>벽 (실)</p>
                     <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)', fontSize: 16 }}>{fmt(calc.wallNet)}㎡</p>
                   </div>
                   <div>
-                    <p style={{ color: 'var(--muted)', fontSize: 11 }}>부피</p>
+                    <p style={{ color: 'var(--muted)', fontSize: 13 }}>부피</p>
                     <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--yellow-700)', fontSize: 16 }}>{fmt(calc.volume, 1)}㎥</p>
                   </div>
                 </div>

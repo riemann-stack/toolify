@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   position: relative;
@@ -21,14 +21,14 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   padding: 2px 6px;
 }@media (hover: hover) {
   .responsibilityClose:hover { color: var(--text); }
 }
 
 .responsibilityMini {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   padding: 6px;
@@ -39,7 +39,7 @@
   color: var(--red-600);
   cursor: pointer;
   text-decoration: underline;
-  font-size: 12px;
+  font-size: 14px;
   padding: 0 2px;
 }
 
@@ -58,7 +58,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -66,8 +66,8 @@
   transition: all 0.15s;
   white-space: nowrap;
 }
-@media (max-width: 540px) { .tabBtn { font-size: 12px; padding: 9px 2px; } }
-@media (max-width: 380px) { .tabBtn { font-size: 11px; } }@media (hover: hover) {
+@media (max-width: 540px) { .tabBtn { font-size: 14px; padding: 9px 2px; } }
+@media (max-width: 380px) { .tabBtn { font-size: 13px; } }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
@@ -89,15 +89,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 모드 카드 8개 ── */
 .modeGrid {
@@ -124,9 +124,9 @@
   box-shadow: 0 0 0 2px rgba(14,165,233,0.18);
 }
 .modeCardEmoji { font-size: 28px; line-height: 1; margin-bottom: 6px; }
-.modeCardName { font-size: 13px; color: var(--text); font-family: var(--font-sans); font-weight: 700; margin-bottom: 3px; }
+.modeCardName { font-size: 15px; color: var(--text); font-family: var(--font-sans); font-weight: 700; margin-bottom: 3px; }
 .modeCardActive .modeCardName { color: var(--accent-ink); }
-.modeCardDesc { font-size: 11px; color: var(--muted); line-height: 1.5; font-family: var(--font-sans); }
+.modeCardDesc { font-size: 13px; color: var(--muted); line-height: 1.5; font-family: var(--font-sans); }
 
 /* ── 컴팩트 모드 그리드 (입력 영역 — 이름만 4열) ── */
 .modeGridCompact {
@@ -149,7 +149,7 @@
 }
 @media (hover: hover) { .modeChip:hover { border-color: var(--border-hover); } }
 .modeChipName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   white-space: nowrap;
@@ -160,8 +160,8 @@
   border-color: var(--accent);
 }
 .modeChipActive .modeChipName { color: var(--accent-ink); font-weight: 700; }
-@media (max-width: 540px) { .modeChipName { font-size: 12px; } }
-@media (max-width: 380px) { .modeChipName { font-size: 12px; } }
+@media (max-width: 540px) { .modeChipName { font-size: 14px; } }
+@media (max-width: 380px) { .modeChipName { font-size: 14px; } }
 
 /* ── 번호 선택기 (NumberPicker) ── */
 .pickerHead {
@@ -173,13 +173,13 @@
   flex-wrap: wrap;
 }
 .pickerCount {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .pickerCount strong {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
 }
 .pickerSelected {
@@ -202,7 +202,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -228,7 +228,7 @@
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   display: flex;
@@ -242,7 +242,7 @@
 .numCellFixed { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 2px rgba(14,165,233,0.20); }
 .numCellExcluded { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.40); color: var(--red-600); text-decoration: line-through; }
 .numLegend {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -264,7 +264,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -279,7 +279,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -292,7 +292,7 @@
   border: none;
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 14px;
+  font-size: 15px;
   color: #fff;
   font-family: var(--font-sans);
   font-weight: 800;
@@ -310,7 +310,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 11px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -326,7 +326,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -344,7 +344,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -381,12 +381,12 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 15px;
 }
 .gameLabel small {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
 }
 
@@ -420,7 +420,7 @@
 }
 
 .gameMeta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   font-family: var(--font-sans);
@@ -473,7 +473,7 @@
   padding: 12px 14px;
   text-align: center;
 }
-.analysisLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; font-family: var(--font-sans); }
+.analysisLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; font-family: var(--font-sans); }
 .analysisValue {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -481,7 +481,7 @@
   color: #A16207;
   font-variant-numeric: tabular-nums;
 }
-.analysisHint { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: var(--font-sans); }
+.analysisHint { font-size: 13px; color: var(--muted); margin-top: 3px; font-family: var(--font-sans); }
 
 .tagRow {
   display: flex;
@@ -495,7 +495,7 @@
   color: #A16207;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
@@ -512,7 +512,7 @@
   grid-template-columns: 90px 1fr 24px;
   gap: 8px;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
 }
 .rangeRow span:first-child { color: var(--text); font-weight: 600; }
@@ -544,7 +544,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -563,7 +563,7 @@
   text-align: center;
 }
 .simHeroTitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -581,7 +581,7 @@
 }
 .simHeroLoss { color: var(--red-600); }
 .simHeroProfit { color: var(--emerald-600); }
-.simHeroBreakdown { font-size: 13px; color: var(--muted); margin-top: 10px; font-family: var(--font-sans); line-height: 1.7; }
+.simHeroBreakdown { font-size: 15px; color: var(--muted); margin-top: 10px; font-family: var(--font-sans); line-height: 1.7; }
 
 .simTable {
   display: flex;
@@ -597,12 +597,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .simRowGrade { font-family: var(--font-sans); font-weight: 800; color: var(--accent); }
 .simRowLabel { color: var(--text); }
-.simRowLabel small { color: var(--muted); margin-left: 6px; font-size: 11px; }
+.simRowLabel small { color: var(--muted); margin-left: 6px; font-size: 13px; }
 .simRowVal {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -617,7 +617,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -635,7 +635,7 @@
 }
 .jackpotEmoji { font-size: 56px; line-height: 1; margin-bottom: 10px; }
 .jackpotTitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -652,7 +652,7 @@
   font-variant-numeric: tabular-nums;
 }
 .jackpotYearsUnit { font-size: 0.4em; color: var(--text); margin-left: 6px; }
-.jackpotMeta { font-size: 13px; color: var(--muted); margin-top: 10px; font-family: var(--font-sans); line-height: 1.7; }
+.jackpotMeta { font-size: 15px; color: var(--muted); margin-top: 10px; font-family: var(--font-sans); line-height: 1.7; }
 .jackpotAge { color: #A16207; font-weight: 700; }
 
 .jackpotInfoGrid {
@@ -675,7 +675,7 @@
   color: #9333EA;
   font-variant-numeric: tabular-nums;
 }
-.jackpotInfoLbl { font-size: 12px; color: var(--muted); margin-top: 3px; font-family: var(--font-sans); }
+.jackpotInfoLbl { font-size: 14px; color: var(--muted); margin-top: 3px; font-family: var(--font-sans); }
 
 .compareTable {
   background: var(--bg3);
@@ -688,7 +688,7 @@
   grid-template-columns: 1fr auto;
   padding: 5px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .compareRow:last-child { border-bottom: none; }
@@ -704,7 +704,7 @@
   text-align: center;
 }
 .taxLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -721,7 +721,7 @@
   font-variant-numeric: tabular-nums;
 }
 .taxNetUnit { font-size: 0.4em; color: var(--text); margin-left: 6px; }
-.taxRate { font-size: 13px; color: var(--muted); margin-top: 8px; font-family: var(--font-sans); }
+.taxRate { font-size: 15px; color: var(--muted); margin-top: 8px; font-family: var(--font-sans); }
 
 .taxBreakdown {
   display: flex;
@@ -735,7 +735,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .taxRow span:first-child { color: var(--text); }
@@ -755,7 +755,7 @@
 .taxTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 8px;
 }
 .taxTable th, .taxTable td {
@@ -764,7 +764,7 @@
   border-bottom: 1px solid var(--border);
   font-family: var(--font-sans);
 }
-.taxTable th { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; }
+.taxTable th { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; }
 .taxTable td:nth-child(2) { font-family: var(--font-sans); font-weight: 700; color: var(--emerald-600); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ── 저장된 번호 ── */
@@ -798,11 +798,11 @@
   justify-content: center;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 .savedMeta {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: 8px;
   font-family: var(--font-sans);
@@ -810,7 +810,7 @@
 
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -826,7 +826,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 700;

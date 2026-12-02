@@ -353,7 +353,7 @@ export default function RacePredictorClient() {
               </div>
             )}
             {baseDist === 'custom' && customKm > 0 && customKm < 0.5 && (
-              <p style={{ fontSize: 12, color: 'var(--warning)', margin: '6px 0 0' }} role="status">0.5km 이상 입력해 주세요.</p>
+              <p style={{ fontSize: 14, color: 'var(--warning)', margin: '6px 0 0' }} role="status">0.5km 이상 입력해 주세요.</p>
             )}
           </section>
 
@@ -389,7 +389,7 @@ export default function RacePredictorClient() {
           {/* 예상 기록 카드 그리드 — 선택한 모든 거리 (입력이 바뀌면 낭독되도록 status 영역) */}
           <div role="status" aria-live="polite">
           {unrealisticBase && (
-            <p style={{ fontSize: 13, color: 'var(--warning)', margin: 0, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 15, color: 'var(--warning)', margin: 0, lineHeight: 1.7 }}>
               {vdot > MAX_VDOT
                 ? '이 거리의 세계기록보다 빠른 기록이라 예측하지 않습니다. 시:분:초를 다시 확인하세요.'
                 : '기록이 너무 느려 예측 공식의 적용 범위를 벗어납니다. 시:분:초를 다시 확인하세요.'}
@@ -645,7 +645,7 @@ export default function RacePredictorClient() {
           </section>
 
           {unrealisticRev && (
-            <p style={{ fontSize: 13, color: 'var(--warning)', margin: 0, lineHeight: 1.7 }} role="status">
+            <p style={{ fontSize: 15, color: 'var(--warning)', margin: 0, lineHeight: 1.7 }} role="status">
               {requiredVdot > MAX_VDOT
                 ? '목표 시간이 이 거리의 세계기록보다 빠릅니다. 시:분:초를 다시 확인하세요.'
                 : '목표 시간이 너무 길어 역산 공식의 적용 범위를 벗어납니다.'}
@@ -701,7 +701,7 @@ export default function RacePredictorClient() {
                 </div>
 
                 {unrealisticCur && (
-                  <p style={{ fontSize: 12, color: 'var(--warning)', margin: '8px 0 0' }}>현재 기록이 현실적인 범위를 벗어났습니다. 시:분:초를 다시 확인하세요.</p>
+                  <p style={{ fontSize: 14, color: 'var(--warning)', margin: '8px 0 0' }}>현재 기록이 현실적인 범위를 벗어났습니다. 시:분:초를 다시 확인하세요.</p>
                 )}
                 {validCur && (
                   <div className={styles.gapResult}>
@@ -856,7 +856,7 @@ export default function RacePredictorClient() {
               <p className={styles.emptyMsg}>
                 저장된 기록이 없습니다.<br />
                 <strong>🏁 기록 예측</strong> 탭에서 기록 입력 후 <strong>📈 이 기록 저장</strong> 버튼을 눌러주세요.<br />
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>※ 모든 기록은 본 브라우저(localStorage)에만 저장됩니다.</span>
+                <span style={{ fontSize: 14, color: 'var(--muted)' }}>※ 모든 기록은 본 브라우저(localStorage)에만 저장됩니다.</span>
               </p>
             </div>
           ) : (

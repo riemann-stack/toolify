@@ -441,7 +441,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
               <br />
               = <strong>{fmtWon(result.basicAnnual)}원</strong> (연)
               <br />
-              <span style={{ color: 'var(--muted)', fontSize: 12 }}>
+              <span style={{ color: 'var(--muted)', fontSize: 14 }}>
                 · A값: 전체 가입자 3년 평균 소득월액 (2026 적용) · B: 본인 평균 기준소득월액(상·하한 클램프 후) · n: 20년(240개월) 초과 가입월수 → {result.n}개월
               </span>
             </div>

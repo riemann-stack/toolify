@@ -344,7 +344,7 @@ export default function ServingClient() {
                 </div>
 
                 <div style={{ marginTop: 14 }}>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>연령 구성</div>
+                  <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>연령 구성</div>
                   <div className={styles.condRow}>
                     {(['adultOnly', 'adultChild', 'childOnly'] as AgeGroup[]).map((g) => (
                       <button key={g} type="button" aria-pressed={ageGroup === g}
@@ -381,7 +381,7 @@ export default function ServingClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel}>식사 조건</label>
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>식사 유형</div>
+              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>식사 유형</div>
               <div className={styles.condRow}>
                 {(['main', 'side', 'snack', 'light'] as MealType[]).map((m) => (
                   <button key={m} type="button" aria-pressed={mealType === m}
@@ -391,7 +391,7 @@ export default function ServingClient() {
               </div>
             </div>
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>식사량</div>
+              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>식사량</div>
               <div className={styles.condRow}>
                 {(['small', 'normal', 'large'] as Appetite[]).map((a) => (
                   <button key={a} type="button" aria-pressed={appetite === a}
@@ -401,7 +401,7 @@ export default function ServingClient() {
               </div>
             </div>
             <div style={{ marginBottom: availableVariants.length > 0 ? 14 : 0 }}>
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>탄수화물(밥/면) 포함</div>
+              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>탄수화물(밥/면) 포함</div>
               <div className={styles.condRow}>
                 <button type="button" aria-pressed={carb === 'yes'}
                   className={`${styles.condBtn} ${carb === 'yes' ? styles.condActive : ''}`}
@@ -413,7 +413,7 @@ export default function ServingClient() {
             </div>
             {availableVariants.length > 0 && (
               <div>
-                <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>조리 방식 (선택)</div>
+                <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>조리 방식 (선택)</div>
                 <div className={styles.condRow}>
                   <button type="button" aria-pressed={variant === null}
                     className={`${styles.condBtn} ${variant === null ? styles.condActive : ''}`}
@@ -456,7 +456,7 @@ export default function ServingClient() {
                       <span className={styles.amountUnit}>{item.unit.split(' ')[0]}</span>
                     </div>
                     {pieceHint(item, calc.min, calc.max) && (
-                      <div style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 700, marginTop: 4 }}>
+                      <div style={{ fontSize: 15, color: 'var(--accent)', fontWeight: 700, marginTop: 4 }}>
                         ≈ {pieceHint(item, calc.min, calc.max)}
                       </div>
                     )}

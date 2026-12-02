@@ -436,7 +436,7 @@ export default function CostRateClient() {
                     ))}
                   </tbody>
                 </table>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: '6px 2px 0' }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '6px 2px 0' }}>
                   ※ <strong style={{ color: 'var(--text)' }}>단위당가</strong>는 선택한 단위 1개당 가격입니다. kg↔g·L↔ml 자동 환산은 없으니 단위에 맞춰 입력하세요 (예: 200 g × 30원 = 6,000원 / 0.2 kg × 30,000원 = 6,000원).
                 </p>
                 {ingredients.length < 15 && (
@@ -637,7 +637,7 @@ export default function CostRateClient() {
               <button type="button" aria-pressed={reverseBasis === 'ingredient'} className={`${styles.channelBtn} ${reverseBasis === 'ingredient' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('ingredient')}>재료 원가율 기준</button>
               <button type="button" aria-pressed={reverseBasis === 'real'} className={`${styles.channelBtn} ${reverseBasis === 'real' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('real')}>실질 원가율 기준</button>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 10px' }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 10px' }}>
               {reverseBasis === 'ingredient'
                 ? '재료비 ÷ 판매가 기준입니다. 아래 업종별 권장 원가율과 같은 기준이에요.'
                 : '포장재·수수료·배달비·광고비까지 넣은 실질 원가율 기준입니다. 배달 채널은 이 값이 재료 원가율보다 훨씬 높게 나옵니다.'}
@@ -773,7 +773,7 @@ export default function CostRateClient() {
               <span className={styles.unit}>원</span>
             </div>
             <div style={{ height: 8 }} />
-            <p style={{ fontSize: 12, color: 'var(--muted)' }}>월 고정비 합계 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmtKRW(fixedCosts)}</strong></p>
+            <p style={{ fontSize: 14, color: 'var(--muted)' }}>월 고정비 합계 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmtKRW(fixedCosts)}</strong></p>
           </div>
 
           <div className={styles.kpiGrid}>
@@ -787,7 +787,7 @@ export default function CostRateClient() {
             </div>
             <div className={styles.kpiCard}>
               <div className={styles.kpiLabel}>일 평균 주문</div>
-              <div className={styles.kpiValue}>{monthlyMenuStats.dailyOrders}<span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 4 }}>개</span></div>
+              <div className={styles.kpiValue}>{monthlyMenuStats.dailyOrders}<span style={{ fontSize: 14, color: 'var(--muted)', marginLeft: 4 }}>개</span></div>
             </div>
           </div>
 
@@ -820,13 +820,13 @@ export default function CostRateClient() {
             </div>
             <div style={{ height: 12 }} />
             {monthlyMenuStats.avgMarginPerItem > 0 ? (
-              <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
+              <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85 }}>
                 {monthlyMenuStats.targetExtraItems === 0
                   ? <>✅ 이미 목표 영업이익 <strong style={{ color: 'var(--accent)' }}>{fmtKRW(parseComma(targetProfitStr))}</strong>를 달성하고 있습니다.</>
                   : <>월 목표 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmtKRW(parseComma(targetProfitStr))}</strong> 달성을 위해 추가로 월 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{monthlyMenuStats.targetExtraItems}개</strong> (일 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{monthlyMenuStats.targetExtraDaily}개</strong>) 더 판매가 필요합니다.</>}
               </p>
             ) : (
-              <p style={{ fontSize: 13, color: 'var(--muted)' }}>메뉴 데이터를 먼저 입력해주세요.</p>
+              <p style={{ fontSize: 15, color: 'var(--muted)' }}>메뉴 데이터를 먼저 입력해주세요.</p>
             )}
           </div>
         </>

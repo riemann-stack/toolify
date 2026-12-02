@@ -6,7 +6,7 @@
   border: 1px solid rgba(234,88,12,0.30);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -17,7 +17,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -29,7 +29,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -53,7 +53,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -78,14 +78,14 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
 
 .fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fieldRow3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -115,7 +115,7 @@
 .numInput { -moz-appearance: textfield; appearance: textfield; }
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
-.unit { font-size: 13px; color: var(--muted); font-family: var(--font-sans); white-space: nowrap; }
+.unit { font-size: 15px; color: var(--muted); font-family: var(--font-sans); white-space: nowrap; }
 
 /* 공간 용도 카드 */
 .spaceGrid {
@@ -141,9 +141,9 @@
   border-color: var(--orange-600);
 }
 .spaceCardIcon { font-size: 22px; line-height: 1; margin-bottom: 4px; display: block; }
-.spaceCardName { font-size: 12px; color: var(--text); font-weight: 700; }
+.spaceCardName { font-size: 14px; color: var(--text); font-weight: 700; }
 .spaceCardActive .spaceCardName { color: var(--orange-600); }
-.spaceCardAch { font-size: 11px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.spaceCardAch { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
 /* 옵션 그리드 */
 .optionRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
@@ -158,7 +158,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -214,7 +214,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -230,7 +230,7 @@
   font-variant-numeric: tabular-nums;
 }
 .heroNumUnit { font-size: 0.36em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); }
 .heroCategory {
   display: inline-block;
   margin-top: 12px;
@@ -238,7 +238,7 @@
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* 상세 표 */
@@ -250,7 +250,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .detailRow span:first-child { color: var(--text); }
@@ -278,7 +278,7 @@
   border-left: 4px solid;
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .co2RowActive {
@@ -290,10 +290,10 @@
   font-family: var(--font-sans);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
 }
 .co2Label { color: var(--text); }
-.co2Label small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.co2Label small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 
 /* 액션 */
 .copyBtn {
@@ -301,7 +301,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -322,7 +322,7 @@
 /* 빈 상태 */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -344,7 +344,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

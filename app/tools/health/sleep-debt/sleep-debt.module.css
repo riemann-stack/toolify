@@ -14,7 +14,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -22,7 +22,7 @@
   margin-bottom: 12px;
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 8px;
@@ -38,7 +38,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -68,7 +68,7 @@
 }
 .heroStatus {
   display: inline-block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   padding: 6px 14px;
   border: 1px solid;
@@ -77,7 +77,7 @@
   font-family: var(--font-sans);
 }
 .heroDesc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 8px;
   line-height: 1.6;
@@ -98,7 +98,7 @@
 }
 .heroMetaLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -106,7 +106,7 @@
 }
 .heroMetaVal {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -132,7 +132,7 @@
   font-variant-numeric: tabular-nums;
 }
 .sliderHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.5;
@@ -149,7 +149,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -190,7 +190,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -212,7 +212,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -243,7 +243,7 @@
   gap: 4px;
 }
 .timeField label {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -295,7 +295,7 @@
   outline: none;
 }
 .directInput:focus { border-color: var(--accent); }
-.directUnit { font-size: 13px; color: var(--muted); }
+.directUnit { font-size: 15px; color: var(--muted); }
 .directQuick { display: flex; gap: 4px; flex-wrap: wrap; }
 
 /* ── 수면 질 ── */
@@ -312,7 +312,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -337,7 +337,7 @@
   border: none;
   border-radius: 10px;
   padding: 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -366,7 +366,7 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   justify-content: center;
 }
@@ -390,7 +390,7 @@
   text-align: center;
 }
 .consLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   letter-spacing: 0.04em;
@@ -405,7 +405,7 @@
 }
 .consNote {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   background: var(--bg3);
@@ -428,7 +428,7 @@
 }
 .recoveryField label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 6px;
@@ -444,7 +444,7 @@
   padding: 14px 16px;
   margin-top: 14px;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -460,7 +460,7 @@
 }
 .recoverySub {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -470,7 +470,7 @@
   border-radius: 6px;
   padding: 10px 12px;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -478,7 +478,7 @@
   background: var(--bg3);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   display: flex;
   flex-wrap: wrap;
@@ -501,7 +501,7 @@
 }
 .miniTime:focus { border-color: var(--accent); }
 .bedtimeNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: 4px;
 }
@@ -510,7 +510,7 @@
   border: 1px solid rgba(234,88,12,0.30);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin-top: 14px;
@@ -523,7 +523,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -535,7 +535,7 @@
 }
 .emptyMsg {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 16px 10px;
   margin: 0;
@@ -554,7 +554,7 @@
   padding: 8px 12px;
 }
 .entryDate {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -564,7 +564,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: 14px;
   min-width: 0;
 }
 .entryHours {
@@ -577,9 +577,9 @@
   color: var(--muted);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
+  font-size: 14px;
 }
-.entryQual { font-size: 11px; }
+.entryQual { font-size: 13px; }
 .entryDel {
   background: transparent;
   border: 1px solid var(--border);
@@ -612,7 +612,7 @@
   gap: 8px;
 }
 .tipList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   padding-left: 18px;

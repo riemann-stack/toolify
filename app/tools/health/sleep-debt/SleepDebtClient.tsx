@@ -452,7 +452,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           </div>
         </div>
         {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
-          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
             ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
           </div>
         )}
@@ -597,7 +597,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           {entries.some(e => e.date === inputDate) ? '↻ 이 날 기록 덮어쓰기' : '+ 추가'}
         </button>
         {addError && (
-          <p style={{ color: '#DC2626', fontSize: 13, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
+          <p style={{ color: '#DC2626', fontSize: 15, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
         )}
       </div>
 

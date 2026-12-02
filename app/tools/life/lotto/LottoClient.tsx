@@ -219,7 +219,7 @@ function GenerateTab() {
             </span>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, marginTop: 8 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, marginTop: 8 }}>
           ⓘ 고정 번호는 생성 모드 조건보다 <strong style={{ color: 'var(--text)' }}>우선</strong>합니다. 예를 들어 「연속 제외」 모드라도 연속된 번호를 직접 고정하면 그대로 유지됩니다.
         </p>
         {(fixed.length > 0 || excluded.length > 0) && (
@@ -485,7 +485,7 @@ function AnalyzeTab() {
 
           <div className={s.card}>
             <label className={s.cardLabel}>패턴 해석</label>
-            <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.85, fontFamily: 'var(--font-sans)', marginBottom: 10 }}>
+            <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, fontFamily: 'var(--font-sans)', marginBottom: 10 }}>
               {interpretAnalysis(analysis)}
             </p>
             <div className={s.warningBox}>
@@ -550,7 +550,7 @@ function SimulatorTab() {
       </button>
 
       {!ready && (
-        <p style={{ fontSize: 12, color: 'var(--muted)', textAlign: 'center', marginTop: 4 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: 4 }}>
           6개 번호를 모두 입력해야 시뮬레이션이 가능합니다.
         </p>
       )}
@@ -660,7 +660,7 @@ function JackpotTab() {
             value={startAgeStr}
             onChange={e => setStartAgeStr(e.target.value.replace(/[^\d]/g, '').slice(0, 3))}
             onBlur={() => setStartAgeStr(String(startAge))} />
-          <span style={{ fontSize: 12, color: 'var(--muted)', alignSelf: 'center', fontFamily: 'var(--font-sans)' }}>
+          <span style={{ fontSize: 14, color: 'var(--muted)', alignSelf: 'center', fontFamily: 'var(--font-sans)' }}>
             결과에 &quot;{startAge + Math.round(avgYears)}세에 1등&quot; 형식으로 표시
           </span>
         </div>
@@ -699,7 +699,7 @@ function JackpotTab() {
             <span>{fmtMoney(avgGames * PRICE_PER_GAME)}</span>
           </div>
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
           ⓘ 수학적 평균은 확률의 기댓값이며, 실제 한 사람의 결과는 더 빠를 수도 더 늦을 수도 있습니다. 평균 당첨까지 걸리는 시간(위 &ldquo;평균 연수&rdquo;)이 사람 수명을 크게 넘어, 평생 1등을 보지 못할 가능성이 매우 큽니다.
         </p>
       </div>

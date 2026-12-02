@@ -367,7 +367,7 @@ export default function FryingClient() {
               const v = parseInt(e.target.value, 10)
               if (!isNaN(v) && v >= 100 && v <= 220) setOilTemp(v)
             }} />
-          <span style={{ fontSize: 13, color: 'var(--muted)' }}>°C</span>
+          <span style={{ fontSize: 15, color: 'var(--muted)' }}>°C</span>
         </div>
         {tempOutOfRange && (
           <div className={styles.warnNote}>
@@ -512,7 +512,7 @@ export default function FryingClient() {
                     <span>진갈색</span>
                   </div>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                   {d.colorGuide}
                 </p>
               </div>

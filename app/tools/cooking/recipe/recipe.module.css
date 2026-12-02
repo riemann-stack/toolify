@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -29,7 +29,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,15 +56,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 인분 입력 (모바일에서도 좌우 1줄 유지) ── */
 .servingsGrid {
@@ -107,7 +107,7 @@
   font-variant-numeric: tabular-nums;
 }
 .servingInput::-webkit-outer-spin-button, .servingInput::-webkit-inner-spin-button { -webkit-appearance: none; }
-.unitSuffix { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
+.unitSuffix { font-size: 15px; color: var(--muted); font-family: var(--font-sans); }
 
 .presets {
   display: flex;
@@ -120,7 +120,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 4px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -135,7 +135,7 @@
 .ratioBadge {
   margin-top: 12px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -159,7 +159,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -188,8 +188,8 @@
   .presetCard:hover { transform: translateY(-2px); border-color: var(--accent); }
 }
 .presetCardEmoji { font-size: 28px; line-height: 1; margin-bottom: 4px; }
-.presetCardName { font-size: 12px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
-.presetCardMeta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.presetCardName { font-size: 14px; color: var(--text); font-family: var(--font-sans); font-weight: 700; }
+.presetCardMeta { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* ── 재료 입력 ── */
 .ingredientHeader {
@@ -199,7 +199,7 @@
   margin-bottom: 10px;
 }
 .countBadge {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -209,7 +209,7 @@
   display: grid;
   grid-template-columns: 1fr 80px 100px 28px;
   gap: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -218,7 +218,7 @@
   padding: 0 4px 6px;
 }
 @media (max-width: 540px) {
-  .colLabels { grid-template-columns: 1.4fr 60px 80px 26px; gap: 4px; font-size: 11px; }
+  .colLabels { grid-template-columns: 1.4fr 60px 80px 26px; gap: 4px; font-size: 13px; }
 }
 
 .ingredientList {
@@ -241,7 +241,7 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 8px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -279,7 +279,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 9px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -295,7 +295,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -321,7 +321,7 @@
   font-weight: 800;
   color: var(--accent);
   text-align: right;
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -351,12 +351,12 @@
   .seasonLevelBtn:hover { border-color: var(--border-hover); }
 }
 .seasonLevelLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .seasonLevelHint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
 }
@@ -389,7 +389,7 @@
 }
 .resultAccent { color: var(--accent); }
 .resultSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 2px;
   font-family: var(--font-sans);
@@ -409,16 +409,16 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 15px;
 }
 .resultName {
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
 }
-.resultName small { color: var(--muted); font-weight: 400; margin-left: 4px; font-size: 11px; }
+.resultName small { color: var(--muted); font-weight: 400; margin-left: 4px; font-size: 13px; }
 .resultBaseTag {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-mono);
 }
@@ -426,10 +426,10 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
-.resultVal small { color: var(--muted); font-weight: 400; font-family: var(--font-mono); font-size: 11px; margin-left: 6px; }
+.resultVal small { color: var(--muted); font-weight: 400; font-family: var(--font-mono); font-size: 13px; margin-left: 6px; }
 
 .resultRowSeasoned {
   background: rgba(234,88,12,0.14);
@@ -441,7 +441,7 @@
   color: var(--orange-600);
   border-radius: var(--radius-pill);
   padding: 2px 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   margin-left: 6px;
 }
@@ -459,7 +459,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -475,7 +475,7 @@
   border: 1px solid rgba(234,88,12,0.30);
   border-radius: 10px;
   padding: 10px 13px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -484,7 +484,7 @@
 
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -529,13 +529,13 @@
   color: var(--yellow-700);
   font-variant-numeric: tabular-nums;
 }
-.convertBoxUnit { font-size: 12px; color: var(--muted); font-family: var(--font-sans); margin-top: 2px; }
-.convertApprox { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.convertBoxUnit { font-size: 14px; color: var(--muted); font-family: var(--font-sans); margin-top: 2px; }
+.convertApprox { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .quickRefTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .quickRefTable th, .quickRefTable td {
   padding: 8px 10px;
@@ -544,7 +544,7 @@
   font-family: var(--font-sans);
 }
 .quickRefTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -574,13 +574,13 @@
 }
 .savedCardTitle {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 4px;
 }
-.savedCardMeta { font-size: 12px; color: var(--muted); font-family: var(--font-sans); margin-bottom: 8px; }
-.savedCardNote { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; font-family: var(--font-sans); }
+.savedCardMeta { font-size: 14px; color: var(--muted); font-family: var(--font-sans); margin-bottom: 8px; }
+.savedCardNote { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; font-family: var(--font-sans); }
 
 .miniRow { display: flex; gap: 5px; flex-wrap: wrap; }
 .miniBtn {
@@ -588,7 +588,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -611,7 +611,7 @@
   flex-direction: column;
   gap: 12px;
 }
-.savedFormTitle { font-size: 13px; color: var(--orange-600); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-sans); }
+.savedFormTitle { font-size: 15px; color: var(--orange-600); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-sans); }
 
 .fieldRow { display: grid; grid-template-columns: 2fr 1fr 60px; gap: 6px; }
 @media (max-width: 480px) { .fieldRow { grid-template-columns: 1fr; } }
@@ -621,7 +621,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -636,7 +636,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 12px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -659,7 +659,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -675,7 +675,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -708,7 +708,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .shopEntry strong { color: var(--text); font-weight: 700; }
@@ -726,7 +726,7 @@
 }
 .shopGroupTitle {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--emerald-600);
   margin-bottom: 6px;
@@ -746,7 +746,7 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   cursor: pointer;
 }
@@ -754,12 +754,12 @@
 .shopItemChecked .shopItemName { text-decoration: line-through; }
 .shopItemCheck { width: 16px; height: 16px; accent-color: var(--emerald-600); cursor: pointer; }
 .shopItemName { color: var(--text); font-weight: 600; }
-.shopItemName small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; font-weight: 400; }
+.shopItemName small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; font-weight: 400; }
 .shopItemAmt {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--emerald-600);
-  font-size: 13px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 

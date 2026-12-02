@@ -11,14 +11,14 @@
 }
 .cardLabel {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 800;
   margin-bottom: 12px;
   font-family: var(--font-sans);
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 700;
   margin-bottom: 6px;
@@ -36,7 +36,7 @@
 }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field label, .field > span:first-child {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -49,7 +49,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -90,7 +90,7 @@
 .numInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .numInput[type=number] { -moz-appearance: textfield; }
 .numUnit {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -124,14 +124,14 @@
 .methodEmoji { font-size: 22px; line-height: 1; flex-shrink: 0; }
 .methodBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .methodName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .methodActive .methodName { color: var(--accent); }
 .methodDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
   font-family: var(--font-sans);
@@ -140,7 +140,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -162,7 +162,7 @@
 /* ── 입력 폼 ── */
 .singleField { display: flex; flex-direction: column; gap: 4px; }
 .singleField > label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -173,7 +173,7 @@
   gap: 8px;
 }
 .fieldHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.7;
@@ -196,7 +196,7 @@
 /* PA Field */
 .paField { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 .paLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -214,7 +214,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -236,7 +236,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -259,14 +259,14 @@
   text-shadow: 0 0 28px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 .heroUnit {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .heroGrade {
   display: inline-block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   padding: 6px 14px;
   border: 1px solid;
@@ -275,7 +275,7 @@
   font-family: var(--font-sans);
 }
 .heroMethod {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -315,13 +315,13 @@
 }
 .segLabel {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
 }
 .segRange {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -329,7 +329,7 @@
 .segMe {
   position: absolute;
   top: -9px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   color: #fff;
   background: var(--accent-strong);
@@ -338,12 +338,12 @@
   white-space: nowrap;
 }
 @media (max-width: 480px) {
-  .segLabel { font-size: 11px; }
-  .segRange { font-size: 11px; }
+  .segLabel { font-size: 13px; }
+  .segRange { font-size: 13px; }
   .seg { padding: 7px 2px 9px; }
 }
 .bandSource {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 12px 0 0;
 }
@@ -368,7 +368,7 @@
   text-align: center;
 }
 .raceDist {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   font-weight: 700;
@@ -381,7 +381,7 @@
   font-variant-numeric: tabular-nums;
 }
 .racePace {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
@@ -399,33 +399,33 @@
   border-left: 3px solid;
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
 @media (max-width: 540px) {
   .paceRow { grid-template-columns: auto 1fr; }
-  .paceDesc { grid-column: 1 / -1; font-size: 12px; }
+  .paceDesc { grid-column: 1 / -1; font-size: 14px; }
 }
 .paceLeft { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .paceCode {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
 }
 .paceName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
 }
 .paceVal {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .paceDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -443,20 +443,20 @@
   padding: 12px 14px;
 }
 .improveTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
   margin-bottom: 4px;
 }
 .improveDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0 0 6px;
 }
 .improveWeeks {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-family: var(--font-sans);
   font-weight: 700;

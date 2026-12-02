@@ -16,7 +16,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -42,7 +42,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -66,7 +66,7 @@
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 13px; }
+.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
 .numInput:focus {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
@@ -74,15 +74,15 @@
 .numInput::-webkit-outer-spin-button,
 .numInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
 .numInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; }
 .helperText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 8px;
   line-height: 1.6;
 }
 .subLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
   margin-top: 12px;
@@ -100,7 +100,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -125,7 +125,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -188,7 +188,7 @@
   border: none;
   border-radius: 7px;
   padding: 8px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -214,7 +214,7 @@
 
 /* 월환산 표시 */
 .monthlyHint {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -236,11 +236,11 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .consumableRow.disabled { opacity: 0.4; }
 .consumableName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 500;
 }
@@ -249,7 +249,7 @@
   grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
   gap: 8px;
   padding: 0 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -259,7 +259,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--text);
@@ -278,7 +278,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 15px;
   text-align: right;
 }
 .miniToggle {
@@ -286,7 +286,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -308,7 +308,7 @@
   .consumableRow .smallNum::before {
     content: attr(data-label);
     display: block;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--muted);
     margin-bottom: 2px;
     font-weight: 500;
@@ -324,15 +324,15 @@
     /* data-label은 placeholder 강화용으로만, 실제 라벨은 placeholder 사용 */
     padding-left: 10px;
     padding-right: 10px;
-    font-size: 14px;
+    font-size: 15px;
     min-height: 40px;
   }
-  .consumableRow .smallNum::placeholder { color: var(--muted); font-size: 12px; }
+  .consumableRow .smallNum::placeholder { color: var(--muted); font-size: 14px; }
 }
 
 /* 카드 인트로 (사용 안내문) */
 .cardIntro {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0 0 12px;
@@ -345,7 +345,7 @@
 
 /* 예시 값 힌트 */
 .exampleHint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-sans);
@@ -362,7 +362,7 @@
   animation: fadeUp 0.3s ease;
 }
 .heroLead {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-bottom: 10px;
 }
@@ -388,7 +388,7 @@
   text-align: left;
 }
 .heroDualLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -401,7 +401,7 @@
   margin-top: 4px;
 }
 .heroDualSub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -424,14 +424,14 @@
 .breakdownTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .breakdownTable th {
   text-align: left;
   background: var(--bg3);
   color: var(--muted);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 8px 10px;
@@ -462,7 +462,7 @@
 }
 .pctCell {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: right;
 }
@@ -484,7 +484,7 @@
   flex-direction: column;
   gap: 4px;
   width: 100%;
-  font-size: 11px;
+  font-size: 13px;
 }
 .legendRow {
   display: flex;
@@ -516,7 +516,7 @@
   padding: 14px 16px;
 }
 .convertLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -530,7 +530,7 @@
   letter-spacing: -0.5px;
 }
 .convertSub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -544,7 +544,7 @@
   text-align: center;
 }
 .annualLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -556,7 +556,7 @@
   letter-spacing: -0.8px;
 }
 .annualSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -573,7 +573,7 @@
   border-radius: 10px;
   padding: 14px 16px;
 }
-.transitLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
+.transitLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
 .transitVal { font-family: var(--font-sans); font-size: 20px; font-weight: 800; color: var(--text); }
 .transitDiff {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
@@ -581,7 +581,7 @@
   border-radius: 10px;
   padding: 12px 14px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -592,7 +592,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 20%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -605,7 +605,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -617,7 +617,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -629,7 +629,7 @@
 
 /* 외부 링크 */
 .extLink {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--cyan-600);
   text-decoration: none;
   margin-top: 6px;
@@ -655,7 +655,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -675,7 +675,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -687,7 +687,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -709,7 +709,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -737,7 +737,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 12px 32px 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.6;
   font-family: var(--font-sans);
@@ -783,7 +783,7 @@
     max-width: none;
     z-index: 100;
     padding: 16px 36px 16px 16px;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.7;
     box-shadow: 0 8px 30px rgba(0,0,0,.55);
   }
@@ -828,7 +828,7 @@
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
-.periodCardLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; font-family: var(--font-sans); }
+.periodCardLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; font-family: var(--font-sans); }
 .periodCardExcl {
   font-family: var(--font-sans);
   font-size: 18px;
@@ -838,20 +838,20 @@
 }
 .periodCardIncl {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   margin-top: 4px;
 }
-.periodCardSubLabel { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.periodCardSubLabel { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .periodStarBadge {
   position: absolute;
   top: -8px;
   right: 8px;
   background: var(--accent);
   color: var(--bg);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
@@ -882,7 +882,7 @@
   right: 12px;
   background: var(--accent);
   color: var(--bg);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
@@ -903,9 +903,9 @@
   font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
 }
-.purchaseMonthly { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-family: var(--font-sans); }
-.purchaseDetail { font-size: 12px; color: var(--text); line-height: 1.7; margin-bottom: 8px; font-family: var(--font-sans); }
-.purchaseProsCons { font-size: 12px; line-height: 1.7; font-family: var(--font-sans); }
+.purchaseMonthly { font-size: 14px; color: var(--muted); margin-bottom: 12px; font-family: var(--font-sans); }
+.purchaseDetail { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 8px; font-family: var(--font-sans); }
+.purchaseProsCons { font-size: 14px; line-height: 1.7; font-family: var(--font-sans); }
 .purchaseProsCons div { margin-bottom: 2px; }
 .purchaseProsCons strong { color: var(--text); }
 
@@ -915,11 +915,11 @@
   width: 100%;
   min-width: 540px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .carCompareTable thead th {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -969,7 +969,7 @@
   border-radius: var(--radius-s);
   padding: 8px 10px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   flex: 1;
@@ -998,13 +998,13 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   align-items: center;
 }
 .shareRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -1017,7 +1017,7 @@
 .shareRow .winnerCell {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 14px;
   text-align: right;
 }
 .shareRowOwn { color: var(--cyan-600); }
@@ -1041,7 +1041,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -1063,7 +1063,7 @@
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

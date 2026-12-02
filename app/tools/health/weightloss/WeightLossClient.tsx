@@ -272,7 +272,7 @@ export default function WeightLossClient() {
         <div className={styles.card}>
           <label className={styles.cardLabel} htmlFor="weightloss-tdee-bmr">
             <span>TDEE</span>
-            <a href="/tools/health/bmr" style={{ fontSize: 11, color: 'var(--accent)', textDecoration: 'underline', textTransform: 'none', letterSpacing: 0, fontWeight: 400, display: 'block', marginTop: 2 }}>
+            <a href="/tools/health/bmr" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'underline', textTransform: 'none', letterSpacing: 0, fontWeight: 400, display: 'block', marginTop: 2 }}>
               BMR 계산기로 계산하기 →
             </a>
           </label>
@@ -394,7 +394,7 @@ export default function WeightLossClient() {
               <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                 {plan.safety.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
               </ul>
-              <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+              <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                 💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
               </p>
               {(plan.safety.severity === 'danger' || plan.safety.severity === 'warning') && (
@@ -539,7 +539,7 @@ export default function WeightLossClient() {
                     onClick={() => setProteinId(p.id)} title={p.desc}>
                     {p.name}
                     <br />
-                    <small style={{ fontSize: 11, opacity: 0.7 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
+                    <small style={{ fontSize: 13, opacity: 0.7 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
                   </button>
                 ))}
               </div>
@@ -591,7 +591,7 @@ export default function WeightLossClient() {
                   ⚠️ 목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
                 </div>
               )}
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
                 💡 단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
               </p>
             </div>
@@ -668,7 +668,7 @@ export default function WeightLossClient() {
                   <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                     {targetDateResult.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
                   </ul>
-                  <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+                  <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
                     💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
                   </p>
                 </div>
@@ -707,7 +707,7 @@ export default function WeightLossClient() {
                     )
                   })}
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
                   💡 대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
                 </p>
               </div>
@@ -800,7 +800,7 @@ export default function WeightLossClient() {
                     </div>
                   ))}
               </div>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                 💡 METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
                 실제 소모는 강도·심박·개인차에 따라 ±20% 차이 가능. 스마트워치 데이터 활용 권장.
               </p>

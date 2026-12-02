@@ -487,7 +487,7 @@ export default function CosmicCalendarClient() {
       {tab === 'year' && (
         <>
           <div className={s.tlStage}>
-            <p style={{ textAlign: 'center', color: '#0F766E', fontSize: 14, fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 6 }}>
+            <p style={{ textAlign: 'center', color: '#0F766E', fontSize: 15, fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 6 }}>
               우주 138억 년 = 1년
             </p>
             <p className={s.tlHint}>점에 마우스를 올리거나 탭하면 사건 정보가 열립니다 · 숫자는 그 구간에 모인 사건 수</p>
@@ -499,7 +499,7 @@ export default function CosmicCalendarClient() {
               ariaLabel="연간 코스믹 타임라인"
               onTrackWidth={handleTrackWidth}
             />
-            <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.7)', fontSize: 12, marginTop: 8, lineHeight: 1.7 }}>
+            <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 8, lineHeight: 1.7 }}>
               왼쪽 끝: 빅뱅(1월 1일) · 오른쪽 끝: <strong style={{ color: '#0F766E' }}>현재(12월 31일 24:00)</strong>
             </p>
           </div>
@@ -602,7 +602,7 @@ export default function CosmicCalendarClient() {
             </div>
             <div className={s.eventList}>
               {dec31Filtered.length === 0 ? (
-                <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 12, padding: 16 }}>해당 시간대 사건 없음</p>
+                <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 14, padding: 16 }}>해당 시간대 사건 없음</p>
               ) : (
                 dec31Filtered.map(e => {
                   const cat = CATEGORIES[e.category]
@@ -856,7 +856,7 @@ export default function CosmicCalendarClient() {
               )}
             </div>
             {compressionMode === '1km' && (
-              <p style={{ marginTop: 12, fontSize: 13, color: 'var(--text)', fontStyle: 'italic', lineHeight: 1.85 }}>
+              <p style={{ marginTop: 12, fontSize: 15, color: 'var(--text)', fontStyle: 'italic', lineHeight: 1.85 }}>
                 💡 우주 1km 산책 중 <strong style={{ color: '#DC2626' }}>마지막 1mm</strong> 안에 인류 모든 문명이 들어갑니다.
               </p>
             )}

@@ -17,7 +17,7 @@
   border-radius: 9px;
   padding: 10px 6px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -36,7 +36,7 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
   text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
 }
 .cardHint { text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -45,7 +45,7 @@
 .segRow { display: flex; gap: 4px; background: var(--bg3); border-radius: 10px; padding: 3px; }
 .segBtn {
   flex: 1 1 0; background: transparent; border: none; border-radius: var(--radius-s);
-  padding: 9px 4px; font-family: var(--font-sans); font-size: 13px;
+  padding: 9px 4px; font-family: var(--font-sans); font-size: 15px;
   font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; min-width: 0;
 }
 .segActive { background: var(--bg2); color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
@@ -61,24 +61,24 @@
 }
 .numInput::-webkit-outer-spin-button, .numInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .numInput:focus { border-color: var(--accent); }
-.unit { font-size: 13px; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.unit { font-size: 15px; color: var(--muted); font-weight: 700; flex-shrink: 0; }
 
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; display: block; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 5px; display: block; }
 
 /* 스테이션 시간 입력 그리드 */
 .stationGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* 좁은 화면: 탭 텍스트 넘침 방지 + 스테이션 입력칸 1열로 넓게 */
-@media (max-width: 380px) { .tabBtn { font-size: 12px; padding: 10px 3px; letter-spacing: -0.2px; } }
+@media (max-width: 380px) { .tabBtn { font-size: 14px; padding: 10px 3px; letter-spacing: -0.2px; } }
 @media (max-width: 360px) { .stationGrid { grid-template-columns: 1fr; } }
 .stationItem {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
 }
 .stationName {
-  font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--text);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--text);
   display: flex; align-items: baseline; gap: 5px; min-width: 0;
 }
-.stationSpec { font-size: 11px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.stationSpec { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
 .stationInputRow { display: flex; align-items: center; gap: 6px; }
 .stationInput {
   flex: 1; min-width: 0;
@@ -89,7 +89,7 @@
 }
 .stationInput::-webkit-outer-spin-button, .stationInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .stationInput:focus { border-color: var(--accent); }
-.stationUnit { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+.stationUnit { font-size: 13px; color: var(--muted); flex-shrink: 0; }
 
 /* 히어로 */
 .hero {
@@ -99,13 +99,13 @@
   padding: 20px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 12px; color: var(--yellow-700); font-weight: 700; margin-bottom: 6px; }
+.heroLabel { font-size: 14px; color: var(--yellow-700); font-weight: 700; margin-bottom: 6px; }
 .heroNum {
   font-family: var(--font-sans);
   font-size: clamp(30px, 8vw, 44px);
   font-weight: 800; color: var(--yellow-700); letter-spacing: -1px; line-height: 1.05;
 }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 .heroSub strong { color: var(--text); }
 
 /* 비중 바 */
@@ -115,7 +115,7 @@
 }
 .shareSeg {
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800; color: #fff;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800; color: #fff;
   white-space: nowrap; overflow: hidden;
 }
 .shareRun  { background: var(--yellow-700); }
@@ -123,15 +123,15 @@
 .shareRox  { background: var(--muted); }
 .shareLegend {
   display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px;
-  font-family: var(--font-sans); font-size: 12px; color: var(--muted);
+  font-family: var(--font-sans); font-size: 14px; color: var(--muted);
 }
 .shareLegend span { display: inline-flex; align-items: center; gap: 5px; }
 .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
 /* 분할표 */
-.splitTable { width: 100%; border-collapse: collapse; font-size: 13px; font-family: var(--font-sans); }
+.splitTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); }
 .splitTable th {
-  text-align: left; padding: 8px 10px; color: var(--muted); font-weight: 600; font-size: 11px;
+  text-align: left; padding: 8px 10px; color: var(--muted); font-weight: 600; font-size: 13px;
   border-bottom: 1px solid var(--border);
 }
 .splitTable th:last-child, .splitTable td:last-child { text-align: right; }
@@ -143,9 +143,9 @@
 
 /* 중량표 */
 .tableWrap { overflow-x: auto; }
-.wTable { width: 100%; border-collapse: collapse; font-size: 13px; font-family: var(--font-sans); min-width: 420px; }
+.wTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); min-width: 420px; }
 .wTable th {
-  padding: 9px 8px; color: var(--muted); font-weight: 600; font-size: 11px;
+  padding: 9px 8px; color: var(--muted); font-weight: 600; font-size: 13px;
   border-bottom: 1px solid var(--border); text-align: center;
 }
 .wTable th:first-child { text-align: left; }
@@ -155,11 +155,11 @@
 .wProMale { color: var(--red-600); }
 
 .note {
-  font-size: 12px; color: var(--muted); line-height: 1.7; margin: 12px 0 0;
+  font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 0;
   font-family: var(--font-sans);
 }
 .zeroWarn {
-  font-size: 12px; color: var(--warning); line-height: 1.6; margin: 10px 0 0;
+  font-size: 14px; color: var(--warning); line-height: 1.6; margin: 10px 0 0;
   font-family: var(--font-sans); font-weight: 600;
 }
 .note strong { color: var(--text); }
@@ -174,5 +174,5 @@
   color: var(--accent); letter-spacing: -1px;
 }
 .revPaceUnit { font-size: 15px; color: var(--muted); font-weight: 700; }
-.revBreak { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
+.revBreak { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
 .revWarn { color: var(--red-600); font-weight: 700; }

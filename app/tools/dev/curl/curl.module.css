@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -44,7 +44,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -65,7 +65,7 @@
   border: 1px solid #FFA63E;
   border-radius: 10px;
   padding: 12px 20px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   z-index: 1000;
   font-family: var(--font-sans);
@@ -81,7 +81,7 @@
   border-radius: var(--radius-s);
   padding: 12px 14px;
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   resize: vertical;
@@ -97,7 +97,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -115,7 +115,7 @@
   border: 1px solid var(--pink-600);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 10px;
 }
@@ -123,7 +123,7 @@
 .errorSuggestions {
   margin: 8px 0 0;
   padding-left: 20px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -132,7 +132,7 @@
   border: 1px solid rgba(255, 138, 62, 0.40);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 10px;
   line-height: 1.7;
@@ -148,7 +148,7 @@
   padding: 10px 14px;
   background: var(--bg3);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
 }
 .methodBadge {
   font-family: var(--font-sans);
@@ -156,20 +156,20 @@
   padding: 4px 10px;
   border-radius: 5px;
   border: 1px solid;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.05em;
 }
 .summaryUrl {
   font-family: var(--font-num);
   color: var(--text);
-  font-size: 12px;
+  font-size: 14px;
   word-break: break-all;
   flex: 1;
   min-width: 200px;
 }
 .summaryStat {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
@@ -179,7 +179,7 @@
 .optBlock:last-child { margin-bottom: 0; }
 .optTitle {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 6px;
@@ -196,7 +196,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 7px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -211,7 +211,7 @@
   border-color: var(--sky-500);
 }
 .optLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-right: 6px;
   font-weight: 600;
@@ -221,7 +221,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   user-select: none;
@@ -243,7 +243,7 @@
   margin-bottom: 10px;
 }
 .codeLang {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
 }
 .codeLang strong { color: var(--text); }
@@ -254,7 +254,7 @@
   border-radius: var(--radius-s);
   padding: 12px 14px;
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   overflow-x: auto;
   line-height: 1.6;
@@ -263,7 +263,7 @@
   max-height: 480px;
   overflow-y: auto;
 }
-@media (max-width: 600px) { .codeBlock { font-size: 12px; } }
+@media (max-width: 600px) { .codeBlock { font-size: 14px; } }
 
 /* METHOD 큰 배지 */
 .methodBig {
@@ -285,7 +285,7 @@
   border-radius: var(--radius-s);
   padding: 10px 14px;
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   word-break: break-all;
   line-height: 1.5;
@@ -295,7 +295,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   flex-wrap: wrap;
 }
@@ -308,7 +308,7 @@
   padding: 2px 6px;
   border-radius: 3px;
   font-family: var(--font-num);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
 }
 
@@ -316,12 +316,12 @@
 .kvTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .kvTable th {
   text-align: left;
   padding: 8px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
@@ -341,11 +341,11 @@
   font-weight: 700;
   color: var(--sky-500);
   word-break: break-all;
-  font-size: 13px;
+  font-size: 15px;
 }
 .kvValue {
   font-family: var(--font-num);
-  font-size: 12px;
+  font-size: 14px;
   word-break: break-all;
 }
 .kvValue code {
@@ -364,7 +364,7 @@
   color: #FFA63E;
   padding: 1px 5px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 13px;
   margin-left: 6px;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -385,7 +385,7 @@
 .authGrid code {
   font-family: var(--font-num);
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
   word-break: break-all;
 }
 
@@ -400,7 +400,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -422,7 +422,7 @@
   gap: 4px;
 }
 .statLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -448,7 +448,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -479,13 +479,13 @@
   gap: 6px;
 }
 .exampleName {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   margin: 0;
 }
 .exampleDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
   line-height: 1.6;
@@ -495,7 +495,7 @@
   border-radius: 6px;
   padding: 8px 12px;
   font-family: var(--font-num);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   margin: 0;
   overflow-x: auto;
@@ -511,7 +511,7 @@
   border: 1px solid var(--sky-500);
   border-radius: 6px;
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--sky-500);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -528,13 +528,13 @@
 .guideTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   min-width: 540px;
 }
 .guideTable th {
   text-align: left;
   padding: 8px 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
@@ -546,7 +546,7 @@
   color: var(--text);
   border-bottom: 1px solid var(--border);
   line-height: 1.6;
-  font-size: 13px;
+  font-size: 15px;
   vertical-align: top;
 }
 .guideTable tr:last-child td { border-bottom: none; }
@@ -556,7 +556,7 @@
   background: var(--bg3);
   padding: 2px 6px;
   border-radius: 3px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--sky-500);
   font-weight: 700;
 }
@@ -565,7 +565,7 @@
   background: var(--bg3);
   padding: 1px 5px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -576,7 +576,7 @@
   padding: 18px 22px;
 }
 .warnTitle {
-  font-size: 14px;
+  font-size: 15px;
   color: #FFA63E;
   font-weight: 700;
   margin: 0 0 10px;
@@ -589,12 +589,12 @@
   gap: 6px;
 }
 .warnList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
 .warnNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 10px 0 0;
   font-style: italic;

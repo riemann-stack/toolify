@@ -224,7 +224,7 @@ function TextureCard({ analysis }: { analysis: AnalysisLike }) {
     <div className={s.textureCard}>
       <div className={s.textureLabel}>예상 식감·외관</div>
       <p className={s.textureBody}>{t.headline}</p>
-      <p className={s.textureBody} style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6 }}>{t.detail}</p>
+      <p className={s.textureBody} style={{ fontSize: 15, color: 'var(--muted)', marginTop: 6 }}>{t.detail}</p>
       {t.tags.length > 0 && (
         <div className={s.textureTags}>
           {t.tags.map(tag => <span key={tag} className={s.textureTag}>{tag}</span>)}
@@ -960,10 +960,10 @@ export default function BakerPercentClient() {
                 <div className={s.gaugeWrap}>
                   <div className={s.gaugeBar} style={{ position: 'relative' }}>
                     {/* 구간 라벨 — 게이지 안에 배치 */}
-                    <span style={{ position: 'absolute', left: '17.5%', top: '50%', transform: 'translate(-50%, -50%)', fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>저수분</span>
-                    <span style={{ position: 'absolute', left: '50%',   top: '50%', transform: 'translate(-50%, -50%)', fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>표준</span>
-                    <span style={{ position: 'absolute', left: '75%',   top: '50%', transform: 'translate(-50%, -50%)', fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>고수분</span>
-                    <span style={{ position: 'absolute', left: '92.5%', top: '50%', transform: 'translate(-50%, -50%)', fontSize: 11, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>극고</span>
+                    <span style={{ position: 'absolute', left: '17.5%', top: '50%', transform: 'translate(-50%, -50%)', fontSize: 13, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>저수분</span>
+                    <span style={{ position: 'absolute', left: '50%',   top: '50%', transform: 'translate(-50%, -50%)', fontSize: 13, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>표준</span>
+                    <span style={{ position: 'absolute', left: '75%',   top: '50%', transform: 'translate(-50%, -50%)', fontSize: 13, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>고수분</span>
+                    <span style={{ position: 'absolute', left: '92.5%', top: '50%', transform: 'translate(-50%, -50%)', fontSize: 13, fontWeight: 700, color: 'rgba(0,0,0,0.55)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>극고</span>
                     <div className={s.gaugeMarker} style={{ left: `${gaugePct(analysis1.hydration)}%` }} />
                   </div>
                   {/* 구간 경계 숫자 — 정확한 위치에 표시 */}
@@ -975,7 +975,7 @@ export default function BakerPercentClient() {
                     <span style={{ position: 'absolute', left: '100%',  transform: 'translateX(-50%)' }}>100%</span>
                   </div>
                 </div>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 16, lineHeight: 1.7 }}>
+                <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 16, lineHeight: 1.7 }}>
                   현재 <strong style={{ color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{round1(analysis1.hydration)}%</strong> — {hydroDesc(analysis1.hydration)}
                 </p>
               </div>
@@ -1061,7 +1061,7 @@ export default function BakerPercentClient() {
                 style={{
                   width: 80, padding: '6px 10px', background: 'var(--bg3)',
                   border: '1px solid var(--border)', borderRadius: 'var(--radius-s)',
-                  fontFamily: 'var(--font-sans)', fontSize: 14,
+                  fontFamily: 'var(--font-sans)', fontSize: 15,
                   fontWeight: 700, color: 'var(--text)', textAlign: 'right', outline: 'none',
                 }}
               />
@@ -1169,7 +1169,7 @@ export default function BakerPercentClient() {
             <div className={s.outputCard}>
               <p className={s.outputTitle}>
                 {fmt(analysis2.totalWeight)}g 반죽으로 만들 수 있는 양
-                <span style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 400 }}> · 굽기 손실 반영 (완성품 기준)</span>
+                <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 400 }}> · 굽기 손실 반영 (완성품 기준)</span>
               </p>
               <div className={s.outputGrid}>
                 {PRODUCT_SIZES.map(p => (
@@ -1260,7 +1260,7 @@ export default function BakerPercentClient() {
                 style={{
                   width: 80, padding: '6px 10px', background: 'var(--bg3)',
                   border: '1px solid var(--border)', borderRadius: 'var(--radius-s)',
-                  fontFamily: 'var(--font-sans)', fontSize: 14,
+                  fontFamily: 'var(--font-sans)', fontSize: 15,
                   fontWeight: 700, color: 'var(--text)', textAlign: 'right', outline: 'none',
                 }}
               />
@@ -1527,7 +1527,7 @@ export default function BakerPercentClient() {
             <strong>{y.key === 'levain' ? '약 100~150g' : `${(y.ratio * 5).toFixed(2)}g`}</strong>
           </div>
         ))}
-        <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
           ※ 액티브 드라이 = 따뜻한 물에 활성화 필요 · 생이스트 = 냉장 보관, 유효기간 짧음
         </p>
       </div>

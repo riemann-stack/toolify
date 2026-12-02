@@ -288,7 +288,7 @@ export default function SchengenClient() {
             {!refIsToday && (
               <p className={s.invalidNote}>
                 ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
-                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 12 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
               </p>
             )}
             <div className={s.usageBar}>

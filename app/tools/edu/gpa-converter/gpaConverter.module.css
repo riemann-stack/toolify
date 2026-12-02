@@ -16,7 +16,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -26,7 +26,7 @@
 .cardHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -56,7 +56,7 @@
   transition: all 0.12s;
 }
 .scaleBtn small {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -107,7 +107,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -118,7 +118,7 @@
 }
 .warn {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--red-600);
   font-family: var(--font-sans);
 }
@@ -151,13 +151,13 @@
   border-color: var(--accent);
 }
 .methodName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 .methodBtnActive .methodName { color: var(--accent-ink); }
 .methodDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -171,7 +171,7 @@
   text-align: center;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -196,7 +196,7 @@
 }
 .heroBlock { min-width: 0; }
 .heroSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 4px;
   font-family: var(--font-sans);
@@ -219,7 +219,7 @@
   margin-top: 4px;
 }
 .heroNote {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 6px;
   font-family: var(--font-sans);
@@ -254,7 +254,7 @@
   margin-bottom: 6px;
 }
 .compareHead strong {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -262,7 +262,7 @@
 .compareCardActive .compareHead strong { color: var(--accent-ink); }
 .letterBadge {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--muted);
   background: var(--bg2);
@@ -279,12 +279,12 @@
   font-variant-numeric: tabular-nums;
 }
 .compareUs small {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 500;
 }
 .compareUk {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 4px;
   font-weight: 700;
   font-family: var(--font-sans);
@@ -304,7 +304,7 @@
 @media (max-width: 480px) { .reverseInputs { grid-template-columns: 1fr; } }
 .miniLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 4px;
   font-family: var(--font-sans);
@@ -316,7 +316,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -336,7 +336,7 @@
   font-family: var(--font-sans);
 }
 .reverseResult span {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .reverseResult strong {
@@ -346,12 +346,12 @@
   font-variant-numeric: tabular-nums;
 }
 .reverseResult small {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 500;
 }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 8px 0 0;
@@ -375,7 +375,7 @@
   border-radius: 10px;
 }
 .uniName {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -385,7 +385,7 @@
 }
 .uniScale {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
@@ -395,7 +395,7 @@
 .uniScale43 { background: color-mix(in srgb, var(--cyan-600) 10%, transparent); color: var(--cyan-600); }
 .uniNote {
   grid-column: 1 / -1;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -408,13 +408,13 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .table th {
   padding: 8px 10px;
   text-align: right;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 700;
   background: var(--bg3);
@@ -455,7 +455,7 @@
   border-color: var(--accent);
 }
 .crossScale {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -470,9 +470,9 @@
 }
 .crossCellSource .crossValue { color: var(--accent); }
 @media (max-width: 600px) { .crossValue { font-size: 20px; } }
-.crossMax { font-size: 11px; color: var(--muted); font-weight: 600; }
+.crossMax { font-size: 13px; color: var(--muted); font-weight: 600; }
 .crossSourceTag {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent);
   font-weight: 800;
   letter-spacing: 0.04em;

@@ -246,7 +246,7 @@ export default function RebarClient() {
               </div>
             </div>
 
-            <label htmlFor="rebar-tying" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text)', cursor: 'pointer', marginTop: 6 }}>
+            <label htmlFor="rebar-tying" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text)', cursor: 'pointer', marginTop: 6 }}>
               <input
                 id="rebar-tying"
                 type="checkbox"

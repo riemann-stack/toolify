@@ -307,7 +307,7 @@ export default function NutsClient() {
         <label className={styles.cardLabel}>개인 정보 (선택)</label>
 
         <div style={{ marginBottom: 14 }}>
-          <label htmlFor="nuts-weight" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>체중 (kg)</label>
+          <label htmlFor="nuts-weight" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>체중 (kg)</label>
           <div className={styles.sliderRow}>
             <input id="nuts-weight" type="range" min={40} max={120} step={1}
               className={styles.slider}
@@ -318,7 +318,7 @@ export default function NutsClient() {
         </div>
 
         <div style={{ marginBottom: 14 }}>
-          <div id="nuts-goal-label" style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>목표</div>
+          <div id="nuts-goal-label" style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>목표</div>
           <div className={styles.condRow} role="group" aria-labelledby="nuts-goal-label">
             {[
               { k: 'diet',     label: '다이어트' },
@@ -335,7 +335,7 @@ export default function NutsClient() {
         </div>
 
         <div>
-          <label htmlFor="nuts-kcal" style={{ display: 'block', fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>
+          <label htmlFor="nuts-kcal" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>
             하루 칼로리 목표 (비우면 자동: <strong style={{ color: 'var(--accent)' }}>{autoKcal.toLocaleString()}kcal</strong>)
           </label>
           <input id="nuts-kcal" type="number" inputMode="numeric"

@@ -10,14 +10,14 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 .cardSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0 0 12px;
@@ -43,7 +43,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -91,7 +91,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -113,7 +113,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -153,8 +153,8 @@
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
 }
-.profileName { font-size: 13px; font-weight: 700; color: var(--text); }
-.profileDesc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.profileName { font-size: 15px; font-weight: 700; color: var(--text); }
+.profileDesc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 /* ── 옵션 카드 ── */
 .optionCard {
@@ -164,7 +164,7 @@
   padding: 16px 18px;
 }
 .optionTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 10px;
@@ -172,7 +172,7 @@
 }
 .optionHint {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   padding: 8px 12px;
@@ -191,7 +191,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   padding: 8px 0;
@@ -207,7 +207,7 @@
   padding: 24px 22px;
   text-align: center;
 }
-.heroLabel { font-size: 12px; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.04em; }
+.heroLabel { font-size: 14px; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.04em; }
 .heroValue {
   font-family: var(--font-sans);
   font-size: clamp(28px, 7vw, 42px);
@@ -217,7 +217,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 
 /* ── 페이스표 ── */
 /* 좁은 화면(320px)에서 강도 열이 잘리지 않도록 가로 스크롤 래퍼 */
@@ -226,10 +226,10 @@
   width: 100%;
   min-width: 320px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .paceTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
   text-align: left;
@@ -246,11 +246,11 @@
 .cellNum { font-family: var(--font-sans); font-weight: 700; color: var(--accent); width: 36px; }
 .cellPace { font-family: var(--font-sans); font-weight: 700; }
 .cellCum { font-family: var(--font-sans); color: var(--muted); }
-.cellSub { font-size: 12px; color: var(--muted); }
+.cellSub { font-size: 14px; color: var(--muted); }
 
 .intensityChip {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
@@ -268,12 +268,12 @@
 }
 .warnTitle {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   margin-bottom: 4px;
   font-family: var(--font-sans);
 }
 .warnMsg {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
@@ -294,7 +294,7 @@
   border: 1px solid rgba(220, 38, 38, 0.4);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .dangerCard strong { display: block; color: var(--red-600); margin-bottom: 4px; }
 .dangerCard p { margin: 0; color: var(--muted); line-height: 1.6; }
@@ -305,7 +305,7 @@
   border: 1px solid rgba(217, 119, 6, 0.4);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .cautionCard strong { display: block; color: var(--amber-600); margin-bottom: 4px; }
 .cautionCard p { margin: 0; color: var(--muted); line-height: 1.6; }
@@ -315,7 +315,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -330,7 +330,7 @@
   padding: 16px 18px;
 }
 .chartTitle {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   margin: 0 0 12px;
@@ -356,7 +356,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -380,7 +380,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -405,7 +405,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
@@ -424,7 +424,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -450,9 +450,9 @@
 }@media (hover: hover) {
   .recoBtn:hover { border-color: var(--accent); background: var(--bg2); }
 }
-.recoName { font-size: 14px; font-weight: 700; color: var(--text); }
-.recoMeta { font-size: 12px; color: var(--muted); font-family: var(--font-sans); }
-.recoApply { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+.recoName { font-size: 15px; font-weight: 700; color: var(--text); }
+.recoMeta { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
+.recoApply { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
 
 /* ── 프리셋 ── */
 .presetList { display: flex; flex-direction: column; gap: 8px; }
@@ -472,10 +472,10 @@
 }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--accent); background: var(--bg2); }
 }
-.presetName { font-size: 13px; font-weight: 700; color: var(--text); }
-.presetMeta { font-size: 12px; color: var(--accent); font-family: var(--font-sans); }
-.presetNote { font-size: 11px; color: var(--muted); line-height: 1.5; }
-.presetScenario { font-size: 11px; color: var(--muted); margin-top: 2px; opacity: 0.85; }
+.presetName { font-size: 15px; font-weight: 700; color: var(--text); }
+.presetMeta { font-size: 14px; color: var(--accent); font-family: var(--font-sans); }
+.presetNote { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.presetScenario { font-size: 13px; color: var(--muted); margin-top: 2px; opacity: 0.85; }
 
 /* ── 루틴 ── */
 .routineList { display: flex; flex-direction: column; gap: 8px; }
@@ -494,7 +494,7 @@
   align-items: center;
 }
 .routineName {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
@@ -505,20 +505,20 @@
   background: transparent;
   border: none;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
   padding: 4px 8px;
 }@media (hover: hover) {
   .routineRemove:hover { color: var(--red-600); }
 }
 .routineMeta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   line-height: 1.6;
 }
 .routineDates {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   opacity: 0.7;
@@ -530,7 +530,7 @@
   border: 1px solid var(--accent);
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--accent);
   font-weight: 600;
   cursor: pointer;
@@ -555,7 +555,7 @@
   border-radius: var(--radius-m);
   padding: 32px 16px;
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -566,7 +566,7 @@
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -579,7 +579,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -622,7 +622,7 @@
   min-width: 0;
 }
 .fieldLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
@@ -630,7 +630,7 @@
 }
 
 .helperText {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 8px 0 0;
   line-height: 1.6;
@@ -667,7 +667,7 @@
   font-family: var(--font-sans);
 }
 .timeUnit {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: auto;
   white-space: nowrap;

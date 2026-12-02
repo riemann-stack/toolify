@@ -319,7 +319,7 @@ function ConvertTab(p: ConvertTabProps) {
                 placeholder="#0891B2 · rgb() · hsl()" maxLength={32} spellCheck={false} />
             </div>
             {!draft.valid && (
-              <p style={{ fontSize: 12, color: 'var(--danger)', margin: 0 }}>
+              <p style={{ fontSize: 14, color: 'var(--danger)', margin: 0 }}>
                 인식할 수 없는 색상입니다 — #HEX(3·4·6·8자리), rgb(), hsl(), &quot;r, g, b&quot; 형식을 지원해요. 마지막 유효한 색을 유지합니다.
               </p>
             )}
@@ -354,7 +354,7 @@ function ConvertTab(p: ConvertTabProps) {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
           CMYK는 ICC 프로파일 없는 산술 근사값이라 실제 인쇄 색과 다를 수 있어요.
           LAB은 CSS <code>lab()</code>과 같은 D50 백색점 기준입니다.
         </p>
@@ -517,7 +517,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
           {fmtRatio(ratio)} : 1
         </div>
         <div className={styles.contrastLabel}>WCAG 대비비 — 등급 {grade.level}</div>
-        <p style={{ marginTop: 12, fontSize: 13, color: interpretation.color, lineHeight: 1.6 }}>
+        <p style={{ marginTop: 12, fontSize: 15, color: interpretation.color, lineHeight: 1.6 }}>
           {interpretation.msg}
         </p>
       </div>
@@ -563,7 +563,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
               적용
             </button>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
             색조·채도는 유지하고 명도만 밝은·어두운 양방향으로 조정해 4.5:1을 통과하는 가장 가까운 색상입니다.
             적용 시 대비 {fmtRatio(contrastRatio(suggested, bgRgb))}:1이 됩니다.
           </p>
@@ -572,7 +572,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
       {!grade.aa_normal && !suggested && (
         <div className={styles.card}>
           <label className={styles.cardLabel}>AA 통과를 위한 텍스트 색상 추천</label>
-          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 15, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             이 색조·채도에서는 명도 조정만으로 4.5:1에 도달할 수 없습니다.
             배경 색상을 함께 조정하거나 채도를 낮춘 다른 색조를 선택해 보세요.
           </p>
@@ -602,7 +602,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
                   Aa 가나다 ABC 123
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
                     {fmtRatio(cbRatio)} : 1
                   </span>
                   <span className={distinct ? styles.cbDistinct : styles.cbWarning}>
@@ -613,7 +613,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
             )
           })}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
           적·녹색맹은 Machado 2009, 청색맹은 Brettel 1997 모델(선형 RGB 기준)로 완전 이색자를 시뮬레이션합니다.
           가장 흔한 유형은 이보다 변화가 약한 <strong>녹색약(Deuteranomaly, 남성 약 5%)</strong>이에요.
           전색맹은 휘도(WCAG 기준) 근사라 대비비가 원본과 같습니다.
@@ -737,7 +737,7 @@ function PaletteTab({ hex, setHex, copiedKey, copy }: PaletteTabProps) {
               onClick={() => setType(key)}>
               <small>{icon}</small>
               <div>{label}</div>
-              <div style={{ fontSize: 11, opacity: 0.7, marginTop: 2 }}>{hint}</div>
+              <div style={{ fontSize: 13, opacity: 0.7, marginTop: 2 }}>{hint}</div>
             </button>
           ))}
         </div>
@@ -1113,7 +1113,7 @@ background: conic-gradient(from 0deg, ${stopStr});`
             <span className={styles.cardLabelHint}>{angle}°</span>
           </label>
           <div className={styles.gradAngleRow}>
-            <span style={{ fontSize: 11, color: 'var(--muted)' }}>0°</span>
+            <span style={{ fontSize: 13, color: 'var(--muted)' }}>0°</span>
             <input id="color-f2" className={styles.gradAngleSlider} type="range" min={0} max={360}
               value={angle} onChange={e => setAngle(parseInt(e.target.value))} />
             <span className={styles.gradAngleValue}>{angle}°</span>

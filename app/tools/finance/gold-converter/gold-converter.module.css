@@ -17,7 +17,7 @@
   border: none;
   border-radius: 10px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   transition: all .15s;
@@ -44,15 +44,15 @@
 
 .label {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 12px;
   letter-spacing: -0.01em;
 }
-.labelSub { color: var(--muted); font-weight: 400; font-size: 12px; }
+.labelSub { color: var(--muted); font-weight: 400; font-size: 14px; }
 .note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   margin: 8px 0 0;
@@ -75,7 +75,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -102,14 +102,14 @@
 }
 .scenarioEmoji { font-size: 22px; flex-shrink: 0; }
 .scenarioLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 2px;
   font-family: var(--font-sans);
 }
 .scenarioDesc {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
   line-height: 1.4;
@@ -143,7 +143,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -155,7 +155,7 @@
 @media (max-width: 640px) {
   .weightInput, .unitSelect, .compactInput { font-size: 16px; }
   .weightInputRow { grid-template-columns: 1fr 110px; gap: 6px; }
-  .unitSelect { min-width: 0; padding: 10px 8px; font-size: 13px; }
+  .unitSelect { min-width: 0; padding: 10px 8px; font-size: 15px; }
   .weightInput { padding: 12px 14px; font-size: 16px; }
 }
 
@@ -174,7 +174,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
@@ -192,12 +192,12 @@
 }
 @media (max-width: 480px) {
   .karatRow { gap: 4px; }
-  .karatPill { font-size: 12px; padding: 6px 2px; min-height: 32px; border-radius: var(--radius-s); }
+  .karatPill { font-size: 14px; padding: 6px 2px; min-height: 32px; border-radius: var(--radius-s); }
 }
 
 /* 한국/국제 섹션 타이틀 */
 .regionTitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.04em;
   font-weight: 700;
@@ -225,7 +225,7 @@
   border-color: var(--accent);
 }
 .unitCardLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -243,13 +243,13 @@
 }
 .unitCardActive .unitCardValue { color: var(--accent); }
 .unitCardShort {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: 4px;
   font-weight: 500;
 }
 .unitCardRegion {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0;
   font-family: var(--font-sans);
@@ -276,7 +276,7 @@
 }
 .purityCardK {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--text); /* karat hex(22K #FFC940 등)는 흰 배경 대비 약 1.5:1 — 글자에 쓰지 않음 */
   margin: 0 0 4px;
@@ -289,9 +289,9 @@
   margin: 0;
   letter-spacing: -0.01em;
 }
-.purityCardWeight span { font-size: 11px; color: var(--muted); margin-left: 2px; }
+.purityCardWeight span { font-size: 13px; color: var(--muted); margin-left: 2px; }
 .purityCardRatio {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin: 4px 0 0;
   font-family: var(--font-sans);
@@ -305,7 +305,7 @@
   padding: 18px 20px;
 }
 .gapTitle {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   margin: 0 0 14px;
@@ -333,7 +333,7 @@
   text-align: center;
 }
 .visualLabelTop {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -356,7 +356,7 @@
   margin: 0 0 6px;
 }
 .visualSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
@@ -375,7 +375,7 @@
   margin-bottom: 10px;
 }
 .numberRow > label {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -388,7 +388,7 @@
     margin-bottom: 12px;
   }
   .numberRow > label {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--muted);
     letter-spacing: 0.02em;
   }
@@ -406,7 +406,7 @@
   align-items: center;
   gap: 6px;
 }
-.compactInputWrap span { font-size: 11px; color: var(--muted); }
+.compactInputWrap span { font-size: 13px; color: var(--muted); }
 .compactInput {
   width: 160px;
   padding: 8px 12px;
@@ -414,7 +414,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   text-align: right;
@@ -428,7 +428,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   text-align: center;
@@ -436,7 +436,7 @@
 }
 .autoValue {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -454,7 +454,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--muted);
@@ -485,7 +485,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 4px;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--muted);
@@ -508,7 +508,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
   color: var(--text);
   font-family: var(--font-sans);
@@ -543,7 +543,7 @@
   border-color: rgba(16, 185, 129, 0.3);
 }
 .priceLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   margin: 0;
@@ -560,7 +560,7 @@
 .priceCardSell .priceBig { color: var(--emerald-600); }
 .priceFull {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0 0 8px;
 }
@@ -574,7 +574,7 @@
 .priceBreak > div {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .priceBreak > div span:last-child {
@@ -592,7 +592,7 @@
   border: 1px solid rgba(217, 119, 6, 0.2);
   border-radius: 10px;
 }
-.spreadInfo p { margin: 0 0 4px; font-size: 13px; color: var(--text); line-height: 1.6; }
+.spreadInfo p { margin: 0 0 4px; font-size: 15px; color: var(--text); line-height: 1.6; }
 .spreadInfo strong { color: var(--amber-600); }
 
 /* 가격표 */
@@ -606,7 +606,7 @@
   grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
   gap: 8px;
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 14px;
   align-items: center;
 }
 .priceTableHead {
@@ -645,7 +645,7 @@
   .premiumArrow { display: none; }
 }
 .premiumLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   margin: 0 0 4px;
@@ -658,7 +658,7 @@
   margin: 0;
 }
 .premiumArrow {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   text-align: center;
 }
@@ -683,7 +683,7 @@
 /* 자산 합산 */
 .emptyMsg {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 14px;
   margin: 0;
@@ -719,7 +719,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   font-family: var(--font-sans);
@@ -732,20 +732,20 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   text-align: right;
   outline: none;
 }
-.assetUnit { font-size: 11px; color: var(--muted); }
+.assetUnit { font-size: 13px; color: var(--muted); }
 .assetKarat {
   min-width: 0;
   padding: 8px 10px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   outline: none;
   cursor: pointer;
@@ -772,7 +772,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -799,7 +799,7 @@
   gap: 4px;
 }
 .assetTotal span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -809,7 +809,7 @@
   font-weight: 800;
   color: var(--text);
 }
-.assetTotalSub { font-size: 11px; color: var(--muted) !important; }
+.assetTotalSub { font-size: 13px; color: var(--muted) !important; }
 .assetTotalAccent strong { color: var(--yellow-700) !important; }
 
 /* 비교 카드 */
@@ -852,18 +852,18 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .compareRows span:first-child { color: var(--muted); }
 .compareRows strong {
   color: var(--text);
   font-weight: 700;
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-sans);
 }
 .compareNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
@@ -873,7 +873,7 @@
 .guideList {
   margin: 0;
   padding-left: 20px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 2;
   font-family: var(--font-sans);
@@ -907,18 +907,18 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
 }
 .costStepTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 4px;
   font-family: var(--font-sans);
 }
 .costStepDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin: 0;
@@ -934,7 +934,7 @@
   gap: 6px;
 }
 .relatedList li {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
@@ -950,7 +950,7 @@
   border: 1px solid rgba(217, 119, 6, 0.18);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 8px;
 }
@@ -963,7 +963,7 @@
 .disclaimer ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

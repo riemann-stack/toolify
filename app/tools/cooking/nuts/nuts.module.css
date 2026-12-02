@@ -11,14 +11,14 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
 .cardSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
   margin-top: 10px;
@@ -58,13 +58,13 @@
 }
 .nutEmoji { font-size: 26px; line-height: 1; }
 .nutName {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-weight: 500;
 }
 .nutKcal {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
 }
@@ -81,7 +81,7 @@
   background: var(--bg2);
   color: var(--accent);
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 13px;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700;
 }
@@ -99,7 +99,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -204,7 +204,7 @@
   color: var(--text);
 }
 .resultAllergyTag {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -231,7 +231,7 @@
   border-color: rgba(220, 38, 38, 0.50);
 }
 .amountLead {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.04em;
   margin-bottom: 6px;
@@ -251,7 +251,7 @@
 .amountHeroDanger .amountValue { color: var(--red-600); }
 .amountHeroOver .amountValue { color: var(--amber-600); }
 .amountSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   margin-top: 6px;
 }
@@ -270,7 +270,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .safetyText { line-height: 1.5; }
@@ -278,7 +278,7 @@
 .safetyBadgeSafe {
   flex-shrink: 0;
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
   background: rgba(16, 185, 129, 0.15);
@@ -289,7 +289,7 @@
 .safetyBadgeDanger {
   flex-shrink: 0;
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
   background: rgba(220, 38, 38, 0.15);
@@ -314,7 +314,7 @@
   text-align: center;
 }
 .nutriLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 3px;
 }
@@ -337,7 +337,7 @@
   color: var(--accent-ink);
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -347,7 +347,7 @@
   color: var(--muted);
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 /* warning */
@@ -356,7 +356,7 @@
   border: 1px solid rgba(234,88,12,0.3);
   border-radius: 10px;
   padding: 12px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.7;
   margin-top: 8px;
@@ -368,7 +368,7 @@
   border: 2px solid rgba(255,80,80,0.5);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   margin-top: 8px;
@@ -386,7 +386,7 @@
   padding: 20px 22px;
 }
 .summaryHead {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -402,7 +402,7 @@
   margin-bottom: 6px;
 }
 .summaryKcalSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   margin-bottom: 16px;
@@ -414,7 +414,7 @@
   margin-bottom: 6px;
 }
 .progressLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   min-width: 110px;
 }
@@ -435,7 +435,7 @@
 .progressFillOrange { background: linear-gradient(90deg, var(--orange-600), var(--red-600)); }
 .progressPct {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   min-width: 50px;
@@ -458,7 +458,7 @@
   border: 1px solid rgba(234,88,12,0.3);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -469,7 +469,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -478,7 +478,7 @@
 .empty {
   padding: 32px;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   background: var(--bg2);
   border: 1px dashed var(--border);
@@ -527,9 +527,9 @@
   cursor: not-allowed;
   text-decoration: line-through;
 }
-.presetName { font-size: 13px; font-weight: 700; color: var(--text); }
-.presetDesc { font-size: 11px; color: var(--muted); }
-.presetItems { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.presetName { font-size: 15px; font-weight: 700; color: var(--text); }
+.presetDesc { font-size: 13px; color: var(--muted); }
+.presetItems { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
 /* 알레르기 필터 */
 .allergyRow {
@@ -545,7 +545,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -561,7 +561,7 @@
 }
 .allergyHint {
   margin-top: 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -615,12 +615,12 @@
   min-width: 0;
 }
 .nutIcon { font-size: 18px; flex-shrink: 0; }
-.nutName { font-size: 13px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nutKcal { font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
+.nutName { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nutKcal { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
 /* 권장량 표시 — 항상 보이게 */
 .nutDailyRec {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--emerald-600);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -643,7 +643,7 @@
   background: rgba(217, 119, 6, 0.12);
   color: var(--amber-600);
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   font-family: var(--font-sans);
   text-align: center;
@@ -674,9 +674,9 @@
 .nutAmountInput:focus { border-color: var(--accent); }
 .nutAmountInput::-webkit-outer-spin-button,
 .nutAmountInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.nutUnit { font-size: 12px; color: var(--muted); font-family: var(--font-sans); }
+.nutUnit { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
 .nutCount {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: auto;
   font-family: var(--font-sans);
@@ -697,14 +697,14 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
   margin-bottom: 6px;
 }
 .seleniumPct {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
 }
@@ -723,7 +723,7 @@
 }
 .seleniumMsg {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.6;
 }
@@ -742,7 +742,7 @@
 
 .cardLabelStandalone {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -755,7 +755,7 @@
 .disclaimer ul {
   margin: 8px 0 0;
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.8;
 }

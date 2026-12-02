@@ -463,7 +463,7 @@ export default function WallpaperClient() {
               </>
             )}
 
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
               ※ 간편 계산은 <strong style={{ color: 'var(--text)' }}>한 공간(방 1개)</strong> 기준입니다 — 정사각형으로 가정하므로 칸막이 벽이 많은 <strong style={{ color: 'var(--text)' }}>아파트 전체</strong>보다 적게 나옵니다. 집 전체는 <strong style={{ color: 'var(--accent)' }}>[상세 계산]</strong> 탭에서 방·거실·주방을 각각 추가해 합산하세요.
             </p>
 
@@ -652,7 +652,7 @@ export default function WallpaperClient() {
               <span>장 수 환산 (참고)</span>
               <span className={styles.cardLabelHint}>면적 vs 장수 중 큰 값 채택</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
               천장 높이 <strong style={{ color: 'var(--text)' }}>{heightM}m</strong> + 재단 여유 {Math.round(TRIM_M * 100)}cm 기준 1롤에서 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{t1.stripsPerRoll}장</strong> 절단 가능 →
               둘레 {fmt(t1.perimeter)}m ÷ 폭 {wpWidth}m = <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{t1.totalStripsNeeded}장</strong> 필요 →
               장 수 기준 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{t1.stripsRollsNeeded}롤</strong>
@@ -669,7 +669,7 @@ export default function WallpaperClient() {
                 const w = tab1Dims.width
                 const l = tab1Dims.length
                 if (w <= 0 || l <= 0) {
-                  return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>가로·세로를 입력하면 평면도가 표시됩니다.</p>
+                  return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>가로·세로를 입력하면 평면도가 표시됩니다.</p>
                 }
                 const ratio = w / l
                 let drawW = VBW - padding * 2
@@ -770,7 +770,7 @@ export default function WallpaperClient() {
               )}
 
               <details open style={{ marginTop: 4 }}>
-                <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 700, color: 'var(--text)', padding: '6px 0' }}>
+                <summary style={{ cursor: 'pointer', fontSize: 15, fontWeight: 700, color: 'var(--text)', padding: '6px 0' }}>
                   벽 입력 {r.pointOnly ? '(포인트 1면)' : '(4면)'}
                 </summary>
               {r.walls.map(w => {
@@ -867,7 +867,7 @@ export default function WallpaperClient() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               💡 합계는 <strong style={{ color: 'var(--text)' }}>같은 벽지를 한 번에 구매(자투리 공유)</strong>하는 기준입니다 — 방별로 따로 구매하면 {t2Total.roomRollSum}롤이 필요합니다. 전체 공사 시 안전 여유로 1~2롤 추가 구매를 권장합니다.
             </p>
           </div>
@@ -882,7 +882,7 @@ export default function WallpaperClient() {
               <span>견적 기준</span>
               <span className={styles.cardLabelHint}>{`현재 ${usedRolls}롤 적용 (${quoteSource === 'detail' ? '상세' : '간편'} 계산 결과)`}</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
               {quoteSource === 'detail' ? '상세' : '간편'} 계산 결과 기준 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{usedRolls}롤</strong> · 시공 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(usedArea)}㎡</strong> ({fmt(usedPyung, 1)}평)
             </p>
 

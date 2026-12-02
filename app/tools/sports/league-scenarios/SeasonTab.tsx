@@ -363,13 +363,13 @@ export default function SeasonTab() {
           ))}
         </div>
 
-        <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
           경기 수는 2026 시즌 기준입니다(K리그2 17팀·팀당 32경기, J리그 2026-27 시즌 20팀·38경기 등). 팀 수·일정 개편 시 <strong style={{ color: 'var(--text)' }}>‘직접 입력’</strong>으로 총 경기 수를 조정하세요.
         </p>
 
         {leagueId === 'custom' && (
           <div style={{ marginTop: 12 }}>
-            <label htmlFor="fpCustomGames" style={{ fontSize: 12, color: 'var(--muted)' }}>총 경기 수</label>
+            <label htmlFor="fpCustomGames" style={{ fontSize: 14, color: 'var(--muted)' }}>총 경기 수</label>
             <IntInput
               id="fpCustomGames"
               className={styles.targetInput}
@@ -386,7 +386,7 @@ export default function SeasonTab() {
         </button>
         {showAdvanced && (
           <div className={styles.advancedBox}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>승점 시스템</p>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>승점 시스템</p>
             <div className={styles.systemRow}>
               <button type="button" aria-pressed={pointsSystem === 'modern'} className={`${styles.systemBtn} ${pointsSystem === 'modern'  ? styles.systemActive : ''}`} onClick={() => setPointsSystem('modern')}>현대 (3-1-0)</button>
               <button type="button" aria-pressed={pointsSystem === 'classic'} className={`${styles.systemBtn} ${pointsSystem === 'classic' ? styles.systemActive : ''}`} onClick={() => setPointsSystem('classic')}>고전 (2-1-0)</button>
@@ -483,7 +483,7 @@ export default function SeasonTab() {
         </div>
 
         {stats.played > totalGames && (
-          <div role="alert" style={{ marginTop: 12, padding: '10px 12px', background: 'color-mix(in srgb, var(--warning) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 'var(--radius-s)', fontSize: 12, color: 'var(--text)', lineHeight: 1.6 }}>
+          <div role="alert" style={{ marginTop: 12, padding: '10px 12px', background: 'color-mix(in srgb, var(--warning) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 'var(--radius-s)', fontSize: 14, color: 'var(--text)', lineHeight: 1.6 }}>
             ⚠️ 치른 경기 <strong>{stats.played}</strong>경기가 시즌 총 <strong>{totalGames}</strong>경기를 초과합니다. 승·무·패 또는 리그(총 경기 수)를 확인하세요.
           </div>
         )}
@@ -533,7 +533,7 @@ export default function SeasonTab() {
               <span>시즌 종료 예상 승점</span>
               <span className={styles.cardLabelHint}>남은 {stats.remaining}경기</span>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 14 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 14 }}>
               남은 <strong style={{ color: 'var(--text)' }}>{stats.remaining}경기</strong>를 현재 페이스(승점 {stats.ppg.toFixed(2)}/경기)로 마치면 시즌 최종 승점은 약 <strong style={{ color: 'var(--accent)' }}>{stats.projectedFinal}점</strong>입니다.
             </p>
             <div className={styles.scenarioGrid}>
@@ -703,7 +703,7 @@ export default function SeasonTab() {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span className={styles.simHint}>목표 {target}점</span>
-                  <p style={{ fontSize: 13, color: simReachedTarget ? 'var(--success)' : 'var(--danger)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
+                  <p style={{ fontSize: 15, color: simReachedTarget ? 'var(--success)' : 'var(--danger)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
                     {simReachedTarget ? `✅ 도달 (+${simPoints - target})` : `❌ 미달 (${simPoints - target})`}
                   </p>
                 </div>
@@ -749,7 +749,7 @@ export default function SeasonTab() {
             </div>
             {rivals.map((r, i) => (
               <div key={`gf-${i}`} className={styles.rivalRow} style={{ gridTemplateColumns: '1.4fr 1fr 1fr' }}>
-                <span style={{ fontSize: 12, color: 'var(--muted)', alignSelf: 'center' }}>{rivalName(r, i)}</span>
+                <span style={{ fontSize: 14, color: 'var(--muted)', alignSelf: 'center' }}>{rivalName(r, i)}</span>
                 <IntInput className={styles.rivalNumInput} value={r.goalsFor}     onValue={n => updateRival(i, { goalsFor: n })}     title="득점" aria-label={`${rivalName(r, i)} 득점`} />
                 <IntInput className={styles.rivalNumInput} value={r.goalsAgainst} onValue={n => updateRival(i, { goalsAgainst: n })} title="실점" aria-label={`${rivalName(r, i)} 실점`} />
               </div>
@@ -833,7 +833,7 @@ export default function SeasonTab() {
                 )
               })}
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
               예상 승점이 같으면 {isK ? 'K리그 규정대로 다득점 → 득실차' : '득실차 → 다득점'} 순으로 정렬합니다(상대전적·승자승 미반영{leagueId === 'laliga' || leagueId === 'seria' ? ' — 이 리그는 상대전적을 먼저 봅니다' : ''}). 실제 순위는 남은 경기 결과에 따라 달라집니다.
             </p>
           </div>

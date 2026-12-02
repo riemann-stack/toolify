@@ -5,21 +5,21 @@
 .disclaimer {
   background: rgba(220,38,38,0.14); border: 1px solid rgba(220,38,38,0.35);
   border-radius: var(--radius-m); padding: 14px 18px;
-  font-size: 13px; color: var(--muted); line-height: 1.7;
+  font-size: 15px; color: var(--muted); line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); display: block; margin-bottom: 6px; font-size: 13px; }
+.disclaimer strong { color: var(--red-600); display: block; margin-bottom: 6px; font-size: 15px; }
 
 /* ── 공통 카드 ── */
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
-.cardTitle { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: var(--font-sans); }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: var(--font-sans); }
 
 /* ── 섹션 헤더 ── */
 .sectionNum {
   display: inline-flex; align-items: center; justify-content: center;
   width: 20px; height: 20px; border-radius: 50%;
   background: var(--accent); color: #fff;
-  font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 800;
   margin-right: 8px;
 }
 
@@ -29,7 +29,7 @@
 .toggleBtn {
   flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 12px 10px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
   text-align: center;
 }@media (hover: hover) {
   .toggleBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -62,7 +62,7 @@
 .weightInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .weightUnit { font-size: 16px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; flex-shrink: 0; }
 .slider { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; display: block; margin-bottom: 6px; }
-.sliderLabels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
+.sliderLabels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 시각 드롭다운 ── */
 .timeRow { display: flex; align-items: center; gap: 8px; }
@@ -84,12 +84,12 @@
 }
 .presetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 8px 10px; font-size: 12px; color: var(--muted); cursor: pointer;
+  padding: 8px 10px; font-size: 14px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); transition: all 0.15s; text-align: left;
 }@media (hover: hover) {
   .presetBtn:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
 }
-.presetBtn span { font-family: var(--font-sans); font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+.presetBtn span { font-family: var(--font-sans); font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
 
 /* ── 음주 항목 행 ── */
 .drinkList { display: flex; flex-direction: column; gap: 8px; }
@@ -100,7 +100,7 @@
 }
 .drinkInput {
   width: 100%; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius-s); padding: 8px 10px; font-size: 14px;
+  border-radius: var(--radius-s); padding: 8px 10px; font-size: 15px;
   font-family: var(--font-sans); font-weight: 700; color: var(--text);
   outline: none; transition: border-color 0.15s;
   -moz-appearance: textfield; appearance: textfield;
@@ -109,10 +109,10 @@
 .drinkInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .drinkInputText {
   width: 100%; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius-s); padding: 8px 10px; font-size: 13px;
+  border-radius: var(--radius-s); padding: 8px 10px; font-size: 15px;
   font-family: var(--font-sans); color: var(--text); outline: none;
 }
-.drinkLabel { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; letter-spacing: 0.04em; }
+.drinkLabel { font-size: 13px; color: var(--muted); display: block; margin-bottom: 3px; letter-spacing: 0.04em; }
 .drinkDelete {
   background: transparent; border: none; color: var(--muted); cursor: pointer;
   font-size: 20px; line-height: 1; padding: 6px 8px; border-radius: 6px;
@@ -124,7 +124,7 @@
 .addBtn {
   width: 100%; background: var(--bg3); border: 1px dashed var(--border); border-radius: 10px;
   padding: 12px; cursor: pointer; color: var(--muted);
-  font-size: 13px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
   margin-top: 10px;
 }@media (hover: hover) {
   .addBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -142,17 +142,17 @@
 .heroWarn { border-color: rgba(234,88,12,0.35) !important; }
 .heroDanger { border-color: rgba(220,38,38,0.5) !important; }
 
-.heroLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
 .heroNum { font-family: var(--font-sans); font-size: clamp(40px, 10vw, 60px); font-weight: 800; line-height: 1; color: var(--accent); }
 .heroNumWarn { color: var(--orange-600) !important; }
 .heroNumDanger { color: var(--red-600) !important; }
 .heroNumSafe { color: var(--emerald-600) !important; }
 .heroUnit { font-family: var(--font-sans); font-size: 18px; color: var(--muted); margin-left: 6px; font-weight: 700; }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; }
 
 .statusBadge {
   display: inline-block; padding: 6px 14px; border-radius: var(--radius-lg);
-  font-size: 12px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 14px; font-weight: 700; font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
 .statusSafe { background: rgba(16,185,129,0.15); color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.4); }
@@ -172,14 +172,14 @@
 .thresholdZero    { border: 1px solid rgba(16,185,129,0.4); }
 
 .thresholdLeft {}
-.thresholdLabel { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.thresholdName { font-size: 14px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
+.thresholdLabel { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.thresholdName { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
 .thresholdNameSuspend { color: var(--orange-600) !important; }
 .thresholdNameRevoke  { color: var(--red-600) !important; }
 .thresholdNameZero    { color: var(--emerald-600) !important; }
 .thresholdRight { text-align: right; }
 .thresholdTime { font-family: var(--font-sans); font-size: 18px; font-weight: 800; color: var(--text); }
-.thresholdDelta { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: var(--font-sans); }
+.thresholdDelta { font-size: 13px; color: var(--muted); margin-top: 2px; font-family: var(--font-sans); }
 .thresholdMet { color: var(--emerald-600); font-weight: 700; }
 
 /* ── 그래프 ── */
@@ -187,7 +187,7 @@
 .graphSvg { width: 100%; height: auto; display: block; }
 .graphLegend {
   display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;
-  font-size: 11px; color: var(--muted); font-family: var(--font-sans);
+  font-size: 13px; color: var(--muted); font-family: var(--font-sans);
   justify-content: center;
 }
 .legendDot { display: inline-block; width: 10px; height: 2px; margin-right: 5px; vertical-align: middle; }
@@ -198,17 +198,17 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m);
   padding: 14px 10px; text-align: center;
 }
-.summaryTitle { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
+.summaryTitle { font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
 .summaryNum { font-family: var(--font-sans); font-size: clamp(20px, 4vw, 26px); font-weight: 800; line-height: 1; color: var(--accent); }
-.summaryUnit { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
+.summaryUnit { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
 
 /* ── 안전 귀가 ── */
 .safeBox {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-card); padding: 18px 20px;
 }
-.safeTitle { font-size: 14px; font-weight: 700; color: var(--cyan-600); margin-bottom: 10px; }
-.safeList { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.safeTitle { font-size: 15px; font-weight: 700; color: var(--cyan-600); margin-bottom: 10px; }
+.safeList { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); line-height: 1.7; }
 .safeList strong { color: var(--text); }
 
 @keyframes bacFadeUp {
@@ -242,7 +242,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -261,7 +261,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -273,7 +273,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -288,7 +288,7 @@
   padding: 22px 22px;
   text-align: center;
 }
-.tomorrowHeroLabel { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
+.tomorrowHeroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
 .tomorrowHeroNum {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -298,13 +298,13 @@
   font-variant-numeric: tabular-nums;
   color: var(--orange-600);
 }
-.tomorrowHeroSub { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
+.tomorrowHeroSub { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
 .tomorrowStatusBadge {
   display: inline-block;
   margin-top: 12px;
   padding: 5px 14px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -325,7 +325,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
 .timelineTime {
   font-family: var(--font-sans);
@@ -354,7 +354,7 @@
   margin-bottom: 10px;
 }
 .sessionTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--accent);
   font-family: var(--font-sans);
@@ -392,7 +392,7 @@
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -405,12 +405,12 @@
 .cumTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   min-width: 480px;
 }
 .cumTable thead th {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -446,7 +446,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -469,7 +469,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -486,7 +486,7 @@
   border: 2px solid rgba(220,38,38,0.40);
   border-radius: var(--radius-m);
   padding: 16px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -515,7 +515,7 @@
   flex-wrap: wrap;
 }
 .liveBadge {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -549,7 +549,7 @@
 .liveBoxSafe   { border-color: rgba(16,185,129,0.30); background: rgba(16,185,129,0.14); }
 .liveBoxDone   { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.18); }
 .liveLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -570,13 +570,13 @@
   background: var(--bg3);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin: 0;
   text-align: center;
 }
 .liveCaveat {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 10px 0 0;
   line-height: 1.6;
@@ -592,7 +592,7 @@
   padding: 18px 20px;
 }
 .hangoverIntro {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 0 0 14px;
@@ -611,7 +611,7 @@
   padding: 10px 12px;
   background: var(--bg3);
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.6;
   font-family: var(--font-sans);
@@ -619,7 +619,7 @@
 .hangoverItem strong { color: var(--text); display: block; margin-bottom: 2px; }
 .hangoverPhase {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--accent);
   letter-spacing: -0.5px;

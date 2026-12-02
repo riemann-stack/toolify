@@ -16,7 +16,7 @@ const TABS: readonly Tab[] = ['notation', 'sigfig', 'error', 'propagate']
 
 // 과학적 표기 탭(구 sci-units: 표기·접두어 변환·과학 스케일 단위·물리 상수표) — 지연 로드로 기본 탭 번들 유지
 const NotationTab = dynamic(() => import('./NotationTab'), {
-  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 13 }}>불러오는 중…</p>,
+  loading: () => <p style={{ padding: '24px 0', color: 'var(--muted)', fontSize: 15 }}>불러오는 중…</p>,
 })
 
 export default function SigFigsClient() {

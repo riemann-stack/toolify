@@ -803,7 +803,7 @@ function OptionCard({ opt, amount, unit }: { opt: SubstituteOption; amount: numb
       )}
       {opt.ratioNote && (
         <div className={styles.conversion} style={{ marginTop: showNumeric ? 4 : 0 }}>
-          <span style={{ fontSize: 12, color: 'var(--muted)' }}>{opt.ratioNote}</span>
+          <span style={{ fontSize: 14, color: 'var(--muted)' }}>{opt.ratioNote}</span>
         </div>
       )}
 

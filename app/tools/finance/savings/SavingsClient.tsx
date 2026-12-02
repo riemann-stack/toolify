@@ -714,7 +714,7 @@ export default function SavingsClient() {
           type="button"
           onClick={resetAll}
           style={{
-            marginTop: 10, padding: '8px 16px', fontSize: 13, fontWeight: 600,
+            marginTop: 10, padding: '8px 16px', fontSize: 15, fontWeight: 600,
             background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-s)', cursor: 'pointer',
           }}
@@ -738,7 +738,7 @@ interface DonutDatum { id: string; value: number; color: string; label: string }
 
 function DonutChart({ data }: { data: DonutDatum[] }) {
   const total = data.reduce((sum, d) => sum + d.value, 0)
-  if (total <= 0) return <p style={{ fontSize: 12, color: 'var(--muted)' }}>입력값 없음</p>
+  if (total <= 0) return <p style={{ fontSize: 14, color: 'var(--muted)' }}>입력값 없음</p>
 
   const cx = 100, cy = 100, rOuter = 80, rInner = 50
 

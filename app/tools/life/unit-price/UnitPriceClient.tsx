@@ -259,7 +259,7 @@ export default function UnitPriceClient() {
                 aria-label="비교 금액 (원)"
                 value={sameMoneyAmount ? formatPriceInput(sameMoneyAmount) : ''}
                 onChange={e => setSameMoneyAmount(e.target.value.replace(/[^0-9]/g, ''))} />
-              <span style={{ fontSize: 13, color: 'var(--muted)' }}>원</span>
+              <span style={{ fontSize: 15, color: 'var(--muted)' }}>원</span>
             </>
           )}
         </div>

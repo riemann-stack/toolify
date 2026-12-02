@@ -9,7 +9,7 @@
 }
 .tab {
   padding: 13px 8px; border-radius: 10px; border: none;
-  font-size: 14px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -24,7 +24,7 @@
 /* ── 공통 ── */
 .section { display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
 /* ── 나이 ── */
 .ageRow { display: flex; gap: 10px; }
@@ -49,7 +49,7 @@
   transition: border-color 0.2s;
 }
 .breedSelect:focus { border-color: var(--pet-border); }
-.breedHint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.breedHint { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 
 /* ── 체중 ── */
 .weightRow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -63,7 +63,7 @@
 .weightInput:focus { border-color: var(--pet-border); }
 .weightUnit { font-size: 18px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; flex-shrink: 0; }
 .slider { width: 100%; accent-color: var(--pet); cursor: pointer; height: 6px; display: block; margin-bottom: 6px; }
-.sliderLabels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
+.sliderLabels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 품종 크기 ── */
 .sizeGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -75,8 +75,8 @@
   .sizeBtn:hover { border-color: var(--border-hover); }
 }
 .sizeBtnIcon { font-size: 20px; line-height: 1; }
-.sizeBtnText { font-size: 12px; font-family: var(--font-sans); font-weight: 500; color: var(--text); }
-.sizeBtnDesc { font-size: 11px; color: var(--muted); font-family: var(--font-sans); }
+.sizeBtnText { font-size: 14px; font-family: var(--font-sans); font-weight: 500; color: var(--text); }
+.sizeBtnDesc { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 토글 버튼 ── */
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -84,7 +84,7 @@
 .toggleBtn {
   flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: 10px 10px; cursor: pointer; transition: all 0.15s;
-  font-size: 13px; font-family: var(--font-sans); color: var(--muted); text-align: center;
+  font-size: 15px; font-family: var(--font-sans); color: var(--muted); text-align: center;
 }@media (hover: hover) {
   .toggleBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
@@ -101,7 +101,7 @@
 .stageSegment {
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: 10px 4px; text-align: center; cursor: default;
-  font-size: 12px; color: var(--muted); font-family: var(--font-sans);
+  font-size: 14px; color: var(--muted); font-family: var(--font-sans);
   transition: all 0.2s; font-weight: 400;
 }
 
@@ -116,16 +116,16 @@
 .heroTop { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
 .heroNum { font-family: var(--font-sans); font-size: clamp(44px, 10vw, 60px); font-weight: 800; line-height: 1; color: var(--pet); }
 .heroUnit { font-family: var(--font-sans); font-size: 20px; font-weight: 700; color: var(--muted); }
-.heroSub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.heroSub { font-size: 15px; color: var(--muted); line-height: 1.5; }
 .heroRight { text-align: right; flex-shrink: 0; }
 .heroStage { font-size: 17px; font-weight: 700; font-family: var(--font-sans); margin-bottom: 4px; }
-.heroFactor { font-size: 12px; color: var(--muted); font-family: var(--font-sans); }
+.heroFactor { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 사료 밀도 ── */
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .presetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -142,17 +142,17 @@
 }
 .calDenInput::-webkit-inner-spin-button, .calDenInput::-webkit-outer-spin-button { -webkit-appearance: none; }
 .calDenInput:focus { border-color: var(--pet-border); }
-.calDenUnit { font-size: 13px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.calDenUnit { font-size: 15px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
 
 /* ── 칼로리 카드 ── */
 .calGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; animation: petFadeUp 0.25s ease; }
 .calGrid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; animation: petFadeUp 0.25s ease; }
 .calCard { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 16px 10px; text-align: center; }
-.calTitle { font-size: 11px; color: var(--muted); font-family: var(--font-sans); margin-bottom: 8px; line-height: 1.4; min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
+.calTitle { font-size: 13px; color: var(--muted); font-family: var(--font-sans); margin-bottom: 8px; line-height: 1.4; min-height: 28px; display: flex; align-items: flex-end; justify-content: center; }
 .calNum { font-family: var(--font-sans); font-size: clamp(20px, 4vw, 26px); font-weight: 800; line-height: 1; color: var(--pet); }
 .calNumTreat { color: var(--orange-600) !important; }
-.calUnit { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
-.calSub { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+.calUnit { font-size: 13px; color: var(--muted); margin-top: 4px; font-family: var(--font-sans); }
+.calSub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
 /* ── 물 섭취 (강아지) ── */
 .waterCard {
@@ -162,12 +162,12 @@
 }
 .waterIcon { font-size: 22px; flex-shrink: 0; }
 .waterNum { font-family: var(--font-sans); font-size: 22px; font-weight: 800; color: var(--cyan-600); }
-.waterLabel { font-size: 13px; color: var(--muted); }
+.waterLabel { font-size: 15px; color: var(--muted); }
 
 /* ── 복사 버튼 ── */
 .copyBtn {
   width: 100%; padding: 12px; background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 10px; font-size: 14px; font-family: var(--font-sans);
+  border-radius: 10px; font-size: 15px; font-family: var(--font-sans);
   color: var(--muted); cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -177,14 +177,14 @@
 /* ── 면책 조항 ── */
 .disclaimer {
   background: rgba(220,38,38,0.07); border: 1px solid rgba(220,38,38,0.2);
-  border-radius: var(--radius-m); padding: 14px 18px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  border-radius: var(--radius-m); padding: 14px 18px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 
 /* ── 고양이 음식 모드 ── */
 .foodModeRow { display: flex; gap: 6px; }
 .foodModeBtn {
   flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 10px 6px; cursor: pointer; font-size: 12px; color: var(--muted);
+  padding: 10px 6px; cursor: pointer; font-size: 14px; color: var(--muted);
   font-family: var(--font-sans); transition: all 0.15s; text-align: center;
 }@media (hover: hover) {
   .foodModeBtn:hover { border-color: var(--border-hover); color: var(--text); }
@@ -192,12 +192,12 @@
 
 /* ── 고양이 밀도 2열 ── */
 .densityGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.densityLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+.densityLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 
 /* ── 수분 팁 (고양이) ── */
 .waterTip {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 20%, transparent);
-  border-radius: var(--radius-m); padding: 14px 18px; font-size: 13px; color: var(--muted); line-height: 1.7;
+  border-radius: var(--radius-m); padding: 14px 18px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
 
 @keyframes petFadeUp {
@@ -224,7 +224,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-top: 4px;
@@ -250,7 +250,7 @@
   margin-bottom: 8px;
 }
 .bcsTitle {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -260,7 +260,7 @@
   display: inline-block;
   padding: 4px 10px;
   border-radius: var(--radius-s);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   font-family: var(--font-sans);
 }
@@ -272,7 +272,7 @@
   margin-bottom: 4px;
 }
 .bcsRange {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-bottom: 10px;
@@ -295,7 +295,7 @@
   transform: translateX(-50%);
 }
 .bcsMessage {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.65;
   font-family: var(--font-sans);
@@ -316,7 +316,7 @@
   margin-bottom: 12px;
 }
 .lifeTitle {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -346,7 +346,7 @@
 .lifeAxis {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -357,20 +357,20 @@
 .lifeAxis span:nth-child(2) { text-align: center; padding: 0 12px; color: var(--text); }
 .lifeAxis span:last-child   { text-align: right; }
 .lifeStage {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
   margin-bottom: 4px;
 }
 .lifeMsg {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.65;
   font-family: var(--font-sans);
 }
 .lifeNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-style: italic;
   margin-top: 6px;

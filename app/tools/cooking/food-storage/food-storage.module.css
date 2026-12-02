@@ -9,7 +9,7 @@
 }
 .tab {
   padding: 12px 6px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -18,17 +18,17 @@
 
 /* ── 카드 공통 ── */
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 .cardLabelRow { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .cardLabelRow .cardLabel { margin-bottom: 0; }
-.note { font-size: 11px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+.note { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
 
 /* ── 면책 조항 ── */
 .disclaimer {
   background: rgba(234,88,12,0.14);
   border: 1px solid rgba(234,88,12,0.25);
   border-radius: var(--radius-m); padding: 12px 16px;
-  font-size: 12px; color: var(--muted); line-height: 1.7;
+  font-size: 14px; color: var(--muted); line-height: 1.7;
 }
 .disclaimer strong { color: var(--orange-600); }
 
@@ -40,7 +40,7 @@
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 12px 10px; text-align: center;
 }
-.summaryLabel { font-size: 11px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.04em; }
+.summaryLabel { font-size: 13px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.04em; }
 .summaryValue {
   font-family: var(--font-sans); font-size: 22px; font-weight: 800; line-height: 1;
 }
@@ -58,31 +58,31 @@
   animation: foodFadeUp 0.25s ease;
 }
 .urgentLabel {
-  font-size: 13px; color: var(--red-600); font-weight: 700;
+  font-size: 15px; color: var(--red-600); font-weight: 700;
   margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
 }
 .urgentList { display: flex; flex-direction: column; gap: 6px; }
 .urgentItem {
   background: var(--bg2); border: 1px solid var(--border); border-radius: 10px;
   padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 13px;
+  font-size: 15px;
 }
 .urgentItemName { color: var(--text); display: flex; align-items: center; gap: 6px; }
 .urgentItemDday {
-  font-family: var(--font-sans); font-weight: 800; font-size: 14px;
+  font-family: var(--font-sans); font-weight: 800; font-size: 15px;
 }
 
 /* ── 식재료 추가 폼 ── */
 .addForm { display: flex; flex-direction: column; gap: 12px; }
 
-.fieldLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+.fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 
 /* select / input */
 .selectWrap { position: relative; }
 .select {
   width: 100%; appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 11px 32px 11px 14px; font-size: 14px; color: var(--text);
+  padding: 11px 32px 11px 14px; font-size: 15px; color: var(--text);
   font-family: var(--font-sans); cursor: pointer; outline: none;
   transition: border-color 0.15s;
 }
@@ -90,14 +90,14 @@
 .select option { background: var(--bg2); color: var(--text); }
 .selectArrow {
   position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  font-size: 11px; color: var(--muted); pointer-events: none;
+  font-size: 13px; color: var(--muted); pointer-events: none;
 }
 .dateRow {
   display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px;
 }
 .textInput {
   width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 11px 14px; font-size: 14px; color: var(--text);
+  padding: 11px 14px; font-size: 15px; color: var(--text);
   font-family: var(--font-sans); outline: none;
   transition: border-color 0.15s;
 }
@@ -109,7 +109,7 @@
 .radioBtn {
   flex: 1; min-width: 80px;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 6px; font-size: 12px; color: var(--muted);
+  padding: 10px 6px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
   text-align: center;
 }@media (hover: hover) {
@@ -125,7 +125,7 @@
 .storageRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .storageBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 4px; font-size: 12px; color: var(--muted);
+  padding: 10px 4px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
   text-align: center;
 }@media (hover: hover) {
@@ -140,7 +140,7 @@
 .addBtn {
   background: var(--bg3); border: 1px dashed var(--border); border-radius: var(--radius-m);
   padding: 14px; cursor: pointer; color: var(--muted); width: 100%;
-  font-size: 14px; font-family: var(--font-sans); transition: all 0.15s;
+  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .addBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
@@ -150,7 +150,7 @@
 .submitBtn {
   flex: 1; background: var(--accent-strong); border: none; border-radius: 10px;
   padding: 12px; cursor: pointer; color: #ffffff;
-  font-size: 14px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 700;
   transition: opacity 0.15s;
 }@media (hover: hover) {
   .submitBtn:hover { opacity: 0.85; }
@@ -158,7 +158,7 @@
 .cancelBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 12px 18px; cursor: pointer; color: var(--muted);
-  font-size: 14px; font-family: var(--font-sans);
+  font-size: 15px; font-family: var(--font-sans);
   transition: all 0.15s;
 }@media (hover: hover) {
   .cancelBtn:hover { color: var(--text); }
@@ -183,16 +183,16 @@
 }
 .foodTitle {
   display: flex; align-items: center; gap: 8px;
-  font-size: 14px; font-weight: 600; color: var(--text);
+  font-size: 15px; font-weight: 600; color: var(--text);
 }
 .foodEmoji { font-size: 20px; }
-.foodMemo { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.foodMemo { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .foodBadgeRow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
 .storageBadge {
   display: inline-block; padding: 3px 9px; border-radius: var(--radius-m);
-  font-size: 11px; font-weight: 600; font-family: var(--font-sans);
+  font-size: 13px; font-weight: 600; font-family: var(--font-sans);
 }
 .storageBadgeRoom    { background: rgba(161,98,7,0.15);  color: var(--yellow-700); border: 1px solid rgba(161,98,7,0.4); }
 .storageBadgeFridge  { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); border: 1px solid color-mix(in srgb, var(--cyan-600) 40%, transparent); }
@@ -201,7 +201,7 @@
 
 .statusBadge {
   display: inline-block; padding: 3px 10px; border-radius: var(--radius-m);
-  font-size: 11px; font-weight: 700; font-family: var(--font-sans);
+  font-size: 13px; font-weight: 700; font-family: var(--font-sans);
 }
 .statusSafe    { background: rgba(16,185,129,0.15); color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.4); }
 .statusWarning { background: rgba(234,88,12,0.15); color: var(--orange-600); border: 1px solid rgba(234,88,12,0.4); }
@@ -231,13 +231,13 @@
 .progressFillExpired { background: #FF4646; }
 
 .progressMeta {
-  font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
   color: var(--text); white-space: nowrap;
 }
-.progressMeta .small { color: var(--muted); font-weight: 500; font-size: 11px; margin-left: 4px; }
+.progressMeta .small { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 4px; }
 
 .foodWarning {
-  font-size: 11px; color: var(--orange-600); line-height: 1.6;
+  font-size: 13px; color: var(--orange-600); line-height: 1.6;
   margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
   display: flex; align-items: flex-start; gap: 6px;
 }
@@ -251,11 +251,11 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   flex-wrap: wrap;
 }
-.freezeText { font-size: 12px; color: var(--text); line-height: 1.6; flex: 1; min-width: 200px; }
+.freezeText { font-size: 14px; color: var(--text); line-height: 1.6; flex: 1; min-width: 200px; }
 .freezeText strong { color: #BB7FE0; }
 .freezeBtn {
   background: var(--accent-strong); color: #ffffff; border: none; border-radius: var(--radius-s);
-  padding: 7px 14px; font-size: 12px; font-weight: 700;
+  padding: 7px 14px; font-size: 14px; font-weight: 700;
   font-family: var(--font-sans); cursor: pointer;
   transition: opacity 0.15s; white-space: nowrap;
 }@media (hover: hover) {
@@ -266,14 +266,14 @@
 .emptyState {
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-card);
   padding: 40px 22px; text-align: center;
-  color: var(--muted); font-size: 13px; line-height: 1.7;
+  color: var(--muted); font-size: 15px; line-height: 1.7;
 }
 .emptyState strong { color: var(--text); display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
 
 /* 전체 초기화 */
 .resetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 14px; font-size: 12px; color: var(--muted); cursor: pointer;
+  padding: 10px 14px; font-size: 14px; color: var(--muted); cursor: pointer;
   font-family: var(--font-sans); transition: all 0.15s; align-self: flex-start;
 }@media (hover: hover) {
   .resetBtn:hover { color: var(--red-600); border-color: rgba(220,38,38,0.4); }
@@ -289,15 +289,15 @@
 }
 .guideEmoji { font-size: 22px; }
 
-.guideTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.guideTable { width: 100%; border-collapse: collapse; font-size: 14px; }
 .guideTable th {
   text-align: left; padding: 8px 10px; color: var(--muted);
-  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 11px;
+  font-weight: 500; border-bottom: 1px solid var(--border); font-size: 13px;
   letter-spacing: 0.04em; text-transform: uppercase;
 }
 .guideTable td {
   padding: 10px; border-bottom: 1px solid var(--border);
-  color: var(--text); font-size: 12px;
+  color: var(--text); font-size: 14px;
 }
 .guideName { font-weight: 600; color: var(--text); }
 .guideDays {
@@ -305,7 +305,7 @@
   text-align: center;
 }
 .guideDaysNone { color: var(--muted); font-weight: 400; }
-.guideWarning { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.guideWarning { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .guideRowDanger { border-left: 3px solid var(--orange-600); }
 
 /* 안내 박스 */
@@ -313,8 +313,8 @@
   background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
   border-radius: var(--radius-m); padding: 14px 18px;
 }
-.tipLabel { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
-.tipList { font-size: 12px; color: var(--muted); line-height: 1.9; padding-left: 0; list-style: none; }
+.tipLabel { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+.tipList { font-size: 14px; color: var(--muted); line-height: 1.9; padding-left: 0; list-style: none; }
 .tipList li { padding-left: 16px; position: relative; }
 .tipList li::before { content: '•'; position: absolute; left: 4px; color: var(--accent); }
 
@@ -328,6 +328,6 @@
   .dateRow { grid-template-columns: 1fr 1fr 1fr; }
   .storageRow { grid-template-columns: repeat(2, 1fr); }
   .summaryValue { font-size: 18px; }
-  .guideTable th, .guideTable td { padding: 7px 6px; font-size: 11px; }
+  .guideTable th, .guideTable td { padding: 7px 6px; font-size: 13px; }
   .card { padding: 16px 14px; }
 }

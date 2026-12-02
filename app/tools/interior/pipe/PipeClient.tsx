@@ -248,8 +248,8 @@ export default function PipeClient() {
                   <tr><td>B호칭 (미국 ASME 인치)</td><td className={s.cellMono}>{meta.inch}</td></tr>
                   <tr><td>DN (ISO/EN 6708)</td><td className={s.cellMono}>{meta.dn}</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>표준·시공</td></tr>
-                  <tr><td>표준 규격</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 12 }}>{matMeta.std}</td></tr>
-                  <tr><td>주 사용처</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 12 }}>{matMeta.use}</td></tr>
+                  <tr><td>표준 규격</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{matMeta.std}</td></tr>
+                  <tr><td>주 사용처</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{matMeta.use}</td></tr>
                   <tr><td>단열재 권장 두께</td><td className={s.cellMono}>{INSULATION_THICK[size]} mm</td></tr>
                   <tr><td>최소 곡률 반지름</td><td className={s.cellMono}>OD × {BEND_RADIUS_MULT[material]} = {fmt(dim.od * BEND_RADIUS_MULT[material], 0)} mm</td></tr>
                 </tbody>

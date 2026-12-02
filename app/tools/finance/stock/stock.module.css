@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -19,7 +19,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -31,7 +31,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.75;
   font-family: var(--font-sans);
@@ -55,7 +55,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -82,14 +82,14 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
 
 .threeCol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .twoCol   { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -117,7 +117,7 @@
 .numInput::-webkit-inner-spin-button,
 .numInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .numInput { -moz-appearance: textfield; appearance: textfield; }
-.unit { font-size: 13px; color: var(--muted); white-space: nowrap; font-family: var(--font-sans); }
+.unit { font-size: 15px; color: var(--muted); white-space: nowrap; font-family: var(--font-sans); }
 
 /* 옵션 버튼 */
 .optionRow  { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
@@ -130,7 +130,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -148,7 +148,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -165,7 +165,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -224,7 +224,7 @@
 .heroRed    { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.30); }
 
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -244,8 +244,8 @@
 .heroNumCyan   { color: var(--cyan-600); }
 .heroNumOrange { color: var(--orange-600); }
 .heroNumRed    { color: var(--red-600); }
-.heroSub  { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
-.heroDesc { font-size: 13px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
+.heroSub  { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
+.heroDesc { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); }
 
 .rateBadge {
   display: inline-block;
@@ -254,7 +254,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: var(--radius-pill);
   padding: 5px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -274,7 +274,7 @@
   padding: 12px 14px;
   text-align: center;
 }
-.statLabel { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-sans); }
+.statLabel { font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; font-family: var(--font-sans); }
 .statValue { font-family: var(--font-sans); font-weight: 800; font-size: 18px; color: var(--text); font-variant-numeric: tabular-nums; }
 .statValueAccent { color: var(--accent); }
 .statValueGreen  { color: var(--emerald-600); }
@@ -291,7 +291,7 @@
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 8px;
   padding: 8px 14px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -307,7 +307,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .compareTableRow span { text-align: right; }
@@ -329,7 +329,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   margin-top: 8px;
@@ -348,12 +348,12 @@
   display: inline-block;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
   margin-top: 10px;
 }
-.concNote { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
+.concNote { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.7; font-family: var(--font-sans); }
 
 /* ─── 차수 표 ─── */
 .scheduleHead {
@@ -361,7 +361,7 @@
   grid-template-columns: 50px 1fr 1fr 60px 1fr 1fr 70px;
   gap: 6px;
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 0.04em;
@@ -385,7 +385,7 @@
   grid-template-columns: 50px 1fr 1fr 60px 1fr 1fr 70px;
   gap: 6px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   border-bottom: 1px solid var(--border);
@@ -411,7 +411,7 @@
     background: var(--bg2);
     border: 1px solid var(--border);
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 15px;
   }
   .scheduleRow span {
     display: grid;
@@ -422,7 +422,7 @@
   }
   .scheduleRow span::before {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--muted);
     text-align: left;
     font-weight: 400;
@@ -432,7 +432,7 @@
   .scheduleRow span:first-child {
     grid-area: tr;
     text-align: left;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--accent);
     grid-template-columns: 1fr;
@@ -463,12 +463,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 .recoveryRow.headerRow {
   background: transparent; border: none;
-  font-size: 11px; color: var(--muted);
+  font-size: 13px; color: var(--muted);
   letter-spacing: 0.04em; text-transform: uppercase;
   font-weight: 700; padding: 3px 14px;
 }
@@ -529,26 +529,26 @@
   right: 12px;
   background: var(--accent);
   color: var(--bg);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
 }
-.compareCardTitle { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.compareCardDesc { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+.compareCardTitle { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.compareCardDesc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 .compareCardMain {
   font-family: var(--font-sans);
   font-size: clamp(22px, 4.5vw, 32px);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.compareCardLabel { font-size: 11px; color: var(--muted); margin-top: 3px; margin-bottom: 12px; }
+.compareCardLabel { font-size: 13px; color: var(--muted); margin-top: 3px; margin-bottom: 12px; }
 .compareCardDivider { height: 1px; background: var(--border); margin-bottom: 12px; }
 .compareCardRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   padding: 4px 0;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -565,14 +565,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 16px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
 }
 .decisionList { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 540px) { .decisionList { grid-template-columns: 1fr; } }
-.decisionList h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
+.decisionList h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
 .decisionList ul { padding-left: 16px; margin: 0; }
 .decisionList li { margin-bottom: 4px; color: var(--muted); }
 
@@ -582,7 +582,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -596,7 +596,7 @@
 /* ─── 빈 상태 ─── */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -612,7 +612,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -633,7 +633,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -653,7 +653,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* ─── 액션 버튼 그리드 ─── */
@@ -668,7 +668,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;

@@ -9,7 +9,7 @@
 }
 .tab {
   padding: 11px 8px; border-radius: 10px; border: none;
-  font-size: 13px; font-family: var(--font-sans); font-weight: 500;
+  font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
@@ -20,7 +20,7 @@
 
 /* ── 공통 카드 ── */
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; box-sizing: border-box; }
-.cardLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
 /* ── 파이 배지 ── */
 .phiBadge {
@@ -28,13 +28,13 @@
   gap: 12px; background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: 14px 20px; flex-wrap: wrap;
 }
-.phiBadgeLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.phiBadgeLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .phiBadgeValue { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; overflow-wrap: anywhere; }
 
 /* ── 입력 필드 ── */
 .inputGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .fieldGroup { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.fieldLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.fieldLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
 .inputRow {
   display: flex; align-items: center; gap: 6px; min-width: 0; box-sizing: border-box;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
@@ -52,13 +52,13 @@
 .numInput::-webkit-inner-spin-button, .numInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
 .numInput:disabled { color: var(--muted); }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; }
 
 /* ── 선택형 (셀렉트/라디오) ── */
 .selectRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .selectBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 6px 12px; font-size: 12px; color: var(--muted);
+  padding: 6px 12px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); font-weight: 700;
   transition: all 0.15s;
 }@media (hover: hover) {
@@ -70,7 +70,7 @@
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .presetBtn {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 6px 14px; font-size: 12px; color: var(--muted);
+  padding: 6px 14px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -80,7 +80,7 @@
 .modeTabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; }
 .modeTab {
   padding: 9px 6px; border-radius: var(--radius-s); border: 1px solid var(--border); background: var(--bg3);
-  font-size: 12px; color: var(--muted); cursor: pointer; font-family: var(--font-sans);
+  font-size: 14px; color: var(--muted); cursor: pointer; font-family: var(--font-sans);
   transition: all 0.15s;
 }@media (hover: hover) {
   .modeTab:hover { color: var(--text); }
@@ -94,7 +94,7 @@
 }
 .heroRow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; margin-bottom: 16px; }
 .heroBlock { text-align: center; min-width: 0; }
-.heroLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.heroLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
 .heroNum { font-family: var(--font-sans); font-size: clamp(22px, 5.5vw, 38px); font-weight: 800; color: var(--accent); line-height: 1; letter-spacing: -1px; overflow-wrap: anywhere; word-break: break-word; }
 .heroUnit { font-size: 15px; font-weight: 400; margin-left: 3px; color: var(--muted); }
 .heroDivider { width: 1px; height: 56px; background: var(--border); }
@@ -102,11 +102,11 @@
 .infoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .infoItem { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
 .infoNum { font-family: var(--font-sans); font-size: 20px; font-weight: 700; color: var(--text); }
-.infoLabel { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.infoLabel { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
 .copyBtn {
   width: 100%; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px; font-size: 13px; color: var(--muted);
+  border-radius: 10px; padding: 10px; font-size: 15px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
@@ -117,7 +117,7 @@
 .ratioBadge {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 5px 10px; font-family: var(--font-sans); font-weight: 700; font-size: 14px; color: var(--text);
+  padding: 5px 10px; font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--text);
 }
 .ratioBadgeAccent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 
@@ -127,7 +127,7 @@
   padding: 12px 14px; background: var(--bg3); border: 1px solid var(--border);
   border-radius: 10px; margin-top: 10px;
 }
-.diffLabel { font-size: 12px; color: var(--muted); }
+.diffLabel { font-size: 14px; color: var(--muted); }
 .diffValue { font-family: var(--font-sans); font-weight: 700; font-size: 18px; color: var(--text); }
 .diffValueGood { color: var(--accent); }
 
@@ -135,9 +135,9 @@
 .suggestItem {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; font-size: 13px;
+  border-radius: 10px; font-size: 15px;
 }
-.suggestLabel { color: var(--muted); font-size: 12px; }
+.suggestLabel { color: var(--muted); font-size: 14px; }
 .suggestNum { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--accent); }
 
 /* ── SVG 나선 ── */
@@ -159,7 +159,7 @@
 
 .downloadBtn {
   background: var(--accent-dim); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 10px;
-  padding: 9px 16px; font-size: 13px; color: var(--accent-ink);
+  padding: 9px 16px; font-size: 15px; color: var(--accent-ink);
   cursor: pointer; font-family: var(--font-sans); font-weight: 500;
   transition: all 0.15s;
 }@media (hover: hover) {
@@ -168,10 +168,10 @@
 
 /* ── 공통 ── */
 .empty {
-  padding: 32px; text-align: center; font-size: 14px; color: var(--muted);
+  padding: 32px; text-align: center; font-size: 15px; color: var(--muted);
   background: var(--bg2); border: 1px dashed var(--border); border-radius: var(--radius-card);
 }
-.stdNote { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 8px; }
+.stdNote { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 8px; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -184,29 +184,29 @@
 
 /* ── 비율 비교 시각화 ── */
 .compareCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; }
-.compareLabel { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
-.compareDesc { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.compareLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.compareDesc { font-size: 14px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
 .compareList { display: flex; flex-direction: column; gap: 10px; }
 .compareRow { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; }
-.compareName { font-size: 12px; color: var(--text); font-weight: 600; }
-.compareNameSub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+.compareName { font-size: 14px; color: var(--text); font-weight: 600; }
+.compareNameSub { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
 .compareBar { height: 32px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; transition: width 0.3s; }
-.compareValue { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--accent); min-width: 56px; text-align: right; }
+.compareValue { font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--accent); min-width: 56px; text-align: right; }
 
 @media (max-width: 500px) {
   .compareRow { grid-template-columns: 80px 1fr auto; gap: 8px; }
-  .compareName { font-size: 11px; }
-  .compareValue { font-size: 12px; min-width: 48px; }
+  .compareName { font-size: 13px; }
+  .compareValue { font-size: 14px; min-width: 48px; }
 }
 
 @media (max-width: 500px) {
-  .tab { font-size: 12px; padding: 10px 4px; }
+  .tab { font-size: 14px; padding: 10px 4px; }
   .heroRow { gap: 10px; }
   .heroNum { font-size: 22px; letter-spacing: -0.5px; }
-  .heroUnit { font-size: 12px; }
+  .heroUnit { font-size: 14px; }
   .heroDivider { height: 44px; }
   .inputGrid { grid-template-columns: 1fr; }
-  .modeTab { font-size: 11px; padding: 9px 4px; }
+  .modeTab { font-size: 13px; padding: 9px 4px; }
   .phiBadge { padding: 12px 14px; gap: 8px; }
   .phiBadgeValue { font-size: 16px; }
 }

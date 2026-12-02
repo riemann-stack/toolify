@@ -626,7 +626,7 @@ export default function ReviewIntervalClient() {
                         <td>{isFinal ? '최종' : r.round + '차'}</td>
                         <td>
                           {fmtDate(r.date)} {isToday && '⏰'}
-                          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>{dDay(r.date)}</div>
+                          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{dDay(r.date)}</div>
                         </td>
                         <td>{r.interval}일 후</td>
                         <td>{r.recommended}</td>
@@ -784,7 +784,7 @@ export default function ReviewIntervalClient() {
                 <p className={s.statLabel}>7일간 복습</p>
               </div>
               <div className={s.statCard}>
-                <p className={s.statValue}>{stats.avgScore.toFixed(1)}<small style={{ fontSize: 12, color: 'var(--muted)' }}>/5</small></p>
+                <p className={s.statValue}>{stats.avgScore.toFixed(1)}<small style={{ fontSize: 14, color: 'var(--muted)' }}>/5</small></p>
                 <p className={s.statLabel}>평균 점수</p>
               </div>
             </div>
@@ -794,7 +794,7 @@ export default function ReviewIntervalClient() {
           {dueItems.length > 0 && (
             <div className={s.todayBanner}>
               <p className={s.todayBannerTitle}>⏰ 복습할 항목 ({dueItems.length}개)</p>
-              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
+              <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
                 {missedItems.length > 0 && <>놓친 항목 <strong style={{ color: 'var(--red-600)' }}>{missedItems.length}개</strong> · </>}
                 {todayItems.length > 0 && <>오늘 복습 <strong style={{ color: 'var(--teal-600)' }}>{todayItems.length}개</strong></>}
               </p>
@@ -806,7 +806,7 @@ export default function ReviewIntervalClient() {
             <button
               style={{
                 background: 'rgba(13,148,136,0.06)', border: '1px dashed var(--teal-600)', borderRadius: 'var(--radius-m)',
-                padding: '14px 18px', fontSize: 13, color: 'var(--teal-600)', fontFamily: 'var(--font-sans)',
+                padding: '14px 18px', fontSize: 15, color: 'var(--teal-600)', fontFamily: 'var(--font-sans)',
                 fontWeight: 700, cursor: 'pointer', width: '100%',
               }}
               onClick={() => setShowAdd(true)}
@@ -889,7 +889,7 @@ export default function ReviewIntervalClient() {
                       <span>{item.repetitions}회차 (EF {item.ef.toFixed(2)})</span>
                     </div>
                     {item.memo && (
-                      <p style={{ fontSize: 12, color: 'var(--muted)', fontStyle: 'italic', marginBottom: 6 }}>💭 {item.memo}</p>
+                      <p style={{ fontSize: 14, color: 'var(--muted)', fontStyle: 'italic', marginBottom: 6 }}>💭 {item.memo}</p>
                     )}
                     {isScoring ? (
                       <div className={s.scoreInline}>
@@ -936,7 +936,7 @@ export default function ReviewIntervalClient() {
               </label>
               <button className={`${s.itemActionBtn} ${s.itemActionDanger}`} onClick={clearAll} disabled={items.length === 0} type="button">전체 삭제</button>
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 데이터는 이 브라우저의 localStorage에 저장됩니다. 다른 기기에서 사용하려면 백업 다운로드를 활용하세요.
             </p>
           </div>

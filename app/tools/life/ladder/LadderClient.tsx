@@ -424,7 +424,7 @@ export default function LadderClient() {
       </div>
 
       {avoidSelf && hasSelfMatch && (
-        <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 13, color: 'var(--text)', lineHeight: 1.6 }}>
+        <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
           🎁 <strong>시크릿 산타 주의</strong> — 지금 명단으로는 가로선이 아직 갱신되지 않아 본인에게 배정된 사람이 있어요. 아래 버튼을 누르면 본인에게 배정되지 않게 다시 만듭니다. (같은 이름이 여러 번 있으면 피하지 못할 수도 있어요.)
           <div style={{ marginTop: 8 }}>
             <button type="button" className={s.startBtnSecondary} onClick={handleNewRungs}>가로선 새로 만들기</button>

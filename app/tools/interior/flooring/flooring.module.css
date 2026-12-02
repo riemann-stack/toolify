@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -28,7 +28,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +56,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -66,14 +66,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -91,7 +91,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -189,9 +189,9 @@
 .textInput:focus { border-color: var(--accent); }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 .areaShow {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   margin-top: 6px;
   font-family: var(--font-sans);
@@ -228,20 +228,20 @@
 }
 .flooringCard span.icon { font-size: 24px; }
 .flooringName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-top: 4px;
 }
 .flooringSpec {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
 }
 .flooringBadge {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 600;
   padding: 2px 8px;
@@ -292,7 +292,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -326,7 +326,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -342,7 +342,7 @@
 .methodSvg { display: block; }
 .methodLossLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -368,7 +368,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -394,7 +394,7 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
   font-family: var(--font-sans);
   font-size: clamp(40px, 9vw, 56px);
@@ -404,7 +404,7 @@
   line-height: 1;
 }
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 .heroSubAccent { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
 
 @keyframes fadeUp {
@@ -416,7 +416,7 @@
 .analysisTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .analysisTable td {
   padding: 9px 6px;
@@ -451,7 +451,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 6px 0;
   border-bottom: 1px dashed var(--border);
@@ -462,7 +462,7 @@
   border-top: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
   margin-top: 6px;
   padding-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .costRow strong {
   color: var(--text);
@@ -489,7 +489,7 @@
 .refTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .refTable th, .refTable td {
   padding: 9px 8px;
@@ -498,7 +498,7 @@
 }
 .refTable th:first-child, .refTable td:first-child { text-align: left; }
 .refTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -548,7 +548,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
 }@media (hover: hover) {
@@ -601,9 +601,9 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
 }
-.roomMiniResult > div p:first-child { color: var(--muted); font-size: 11px; }
+.roomMiniResult > div p:first-child { color: var(--muted); font-size: 13px; }
 .roomMiniResult > div p:last-child  {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -617,7 +617,7 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -632,7 +632,7 @@
 .summaryTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .summaryTable th, .summaryTable td {
   padding: 10px 10px;
@@ -642,7 +642,7 @@
 .summaryTable th:first-child, .summaryTable td:first-child,
 .summaryTable th:nth-child(3), .summaryTable td:nth-child(3) { text-align: left; }
 .summaryTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -668,7 +668,7 @@
   border-radius: var(--radius-m);
   padding: 14px 18px;
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   text-align: center;
   font-family: var(--font-sans);
@@ -684,7 +684,7 @@
 .quoteTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .quoteTable th, .quoteTable td {
   padding: 10px 10px;
@@ -693,7 +693,7 @@
 }
 .quoteTable th:first-child, .quoteTable td:first-child { text-align: left; }
 .quoteTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -728,7 +728,7 @@
 .priceGuideTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .priceGuideTable th, .priceGuideTable td {
   padding: 9px 8px;
@@ -738,7 +738,7 @@
 .priceGuideTable th:first-child, .priceGuideTable td:first-child,
 .priceGuideTable th:last-child, .priceGuideTable td:last-child { text-align: left; }
 .priceGuideTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -750,14 +750,14 @@
   font-weight: 700;
   color: var(--accent);
 }
-.priceGuideTable td:last-child { color: var(--muted); font-size: 12px; }
+.priceGuideTable td:last-child { color: var(--muted); font-size: 14px; }
 
 .compareLine {
   background: rgba(234,88,12,0.14);
   border: 1px solid rgba(234,88,12,0.3);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
   margin-top: 12px;
@@ -770,7 +770,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

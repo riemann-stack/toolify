@@ -246,12 +246,12 @@ function CommonInputs(p: CommonInputsProps) {
           })}
         </div>
         {presetObj?.modeNote && (
-          <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             💡 {presetObj.modeNote}
           </p>
         )}
         {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
-          <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             💡 <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
           </p>
         )}
@@ -300,7 +300,7 @@ function CommonInputs(p: CommonInputsProps) {
           <span style={{ color: 'var(--muted)' }}>~</span>
           <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
             value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
-          <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+          <span style={{ fontSize: 14, color: 'var(--muted)' }}>
             💡 야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
           </span>
         </div>
@@ -311,7 +311,7 @@ function CommonInputs(p: CommonInputsProps) {
         aria-expanded={p.ddtEnabled}>
         {p.ddtEnabled ? '— ' : '+ '}
         <strong>고급 옵션:</strong> 반죽 온도 정밀 계산 (DDT)
-        <span style={{ marginLeft: 6, color: 'var(--muted)', fontSize: 11 }}>
+        <span style={{ marginLeft: 6, color: 'var(--muted)', fontSize: 13 }}>
           {p.ddtEnabled ? '닫기' : '권장 물 온도 자동 산출'}
         </span>
       </button>
@@ -365,7 +365,7 @@ function DDTPanel(p: CommonInputsProps) {
             value={p.targetDoughC}
             onChange={e => p.setTargetDoughC(Number(e.target.value) || 25)} />
           {preset?.ddtTargetC !== undefined && (
-            <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+            <span style={{ fontSize: 13, color: 'var(--muted)' }}>
               {preset.icon} {preset.name.split(' ')[0]} 권장: {preset.ddtTargetC}℃
             </span>
           )}
@@ -379,7 +379,7 @@ function DDTPanel(p: CommonInputsProps) {
               const v = e.target.value
               p.setFlourTempC(v === '' ? null : Number(v))
             }} />
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+          <span style={{ fontSize: 13, color: 'var(--muted)' }}>
             기본: 실내 온도와 동일 ({p.roomTempC}℃)
           </span>
         </div>
@@ -394,7 +394,7 @@ function DDTPanel(p: CommonInputsProps) {
               const v = e.target.value
               p.setLevainTempC(v === '' ? null : Number(v))
             }} />
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+          <span style={{ fontSize: 13, color: 'var(--muted)' }}>
             기본: 실내 온도와 동일. 냉장 {prefermentName} 사용 시 4~8℃로 입력
           </span>
         </div>
@@ -888,7 +888,7 @@ function RecipeTab({
           내 레시피
           <span className={s.cardLabelHint}>{recipes.length}개 저장됨</span>
         </label>
-        <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
+        <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 10 }}>
           자주 만드는 빵의 설정(빵 종류·발효 방식·실내 온도·메모)을 브라우저에 저장합니다. 다른 탭에서 현재 입력한 설정을 바로 저장하려면 [+ 새 레시피 저장] 클릭.
         </p>
         {!showForm && (
@@ -908,7 +908,7 @@ function RecipeTab({
 
           <div>
             <span className={s.inlineLabel}>현재 적용될 설정</span>
-            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontSize: 13, color: 'var(--text)', lineHeight: 1.7, fontFamily: 'var(--font-sans)' }}>
+            <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7, fontFamily: 'var(--font-sans)' }}>
               {(() => {
                 const bp = BREAD_PRESETS.find(b => b.id === currentSettings.presetId)
                 const fm = FERMENTATION_MODES.find(m => m.id === currentSettings.fermentationMode)
@@ -920,7 +920,7 @@ function RecipeTab({
                 )
               })()}
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
               다른 빵·설정으로 저장하려면 먼저 [시작 시간 기준] 또는 [빵별 프리셋] 탭에서 변경 후 저장하세요.
             </p>
           </div>
@@ -971,7 +971,7 @@ function RecipeTab({
                 </div>
                 {r.notes && <div className={s.recipeNote}>{r.notes}</div>}
                 <div className={s.btnRow}>
-                  <button className={s.actionBtn} style={{ width: 'auto', flex: 1, padding: '9px 14px', fontSize: 13 }}
+                  <button className={s.actionBtn} style={{ width: 'auto', flex: 1, padding: '9px 14px', fontSize: 15 }}
                     onClick={() => onApply(r)}>
                     → 일정 만들기
                   </button>
@@ -1001,7 +1001,7 @@ function SleepConflictBanner({ result, sleepStart, sleepEnd }: { result: Schedul
       borderRadius: 'var(--radius-m)',
       padding: '14px 18px',
       marginBottom: 12,
-      fontSize: 13,
+      fontSize: 15,
       color: 'var(--text)',
       lineHeight: 1.7,
     }}>
@@ -1010,12 +1010,12 @@ function SleepConflictBanner({ result, sleepStart, sleepEnd }: { result: Schedul
       </strong>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
         {conflicts.map((c, i) => (
-          <div key={i} style={{ fontSize: 12, color: 'var(--muted)' }}>
+          <div key={i} style={{ fontSize: 14, color: 'var(--muted)' }}>
             · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.emoji} {c.name}
           </div>
         ))}
       </div>
-      <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>
+      <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
         💡 권장: <strong style={{ color: 'var(--text)' }}>시작 시간 변경</strong> 또는 <strong style={{ color: 'var(--text)' }}>냉장 발효 모드</strong>로 변환 (전날 반죽 → 다음날 굽기). 수면 중에 능동 단계(폴딩·성형·굽기 등)가 잡히면 휴식이 깨집니다.
       </p>
     </div>

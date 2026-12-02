@@ -311,7 +311,7 @@ export default function TravelTipClient() {
               {' · '}총액 <strong style={{ color: 'var(--accent)' }}>{fmtKrw(result.totalKrw)}</strong>
             </p>
             {result.isFlat && result.flatAmount !== undefined && (
-              <p className={s.heroSub} style={{ marginTop: 8, fontSize: 12 }}>
+              <p className={s.heroSub} style={{ marginTop: 8, fontSize: 14 }}>
                 {result.flatPerPerson
                   ? `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)} × ${peopleN}명(1일 기준)으로 합산했습니다. 여행 일수만큼 추가로 곱하세요.`
                   : `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)}는 짐·객실·라운드 1개 기준입니다. 짐 개수·숙박 일수만큼 곱해 주세요.`}
@@ -471,9 +471,9 @@ export default function TravelTipClient() {
                     return (
                       <tr key={c.id}>
                         <td>{c.flag} {c.shortName}</td>
-                        <td><span style={{ color: meta.color, fontSize: 11, fontWeight: 700 }}>{meta.emoji} {meta.label}</span></td>
+                        <td><span style={{ color: meta.color, fontSize: 13, fontWeight: 700 }}>{meta.emoji} {meta.label}</span></td>
                         <td className={`${s.cellMono} ${s.cellAccent}`}>{value}</td>
-                        <td style={{ fontSize: 11, color: 'var(--muted)', maxWidth: 200 }}>{r?.note ?? ''}</td>
+                        <td style={{ fontSize: 13, color: 'var(--muted)', maxWidth: 200 }}>{r?.note ?? ''}</td>
                       </tr>
                     )
                   })}

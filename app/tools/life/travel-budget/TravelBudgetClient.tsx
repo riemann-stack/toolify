@@ -726,7 +726,7 @@ export default function TravelBudgetClient() {
               • <strong>🎒 배낭</strong>: 호스텔·로컬식·대중교통. 1인 하루 약 5~20만원, 자유로움<br />
               • <strong>🧳 중간</strong>: 3~4성 호텔·일반 식당·기본 투어. 1인 하루 약 12~40만원, 가성비 최고<br />
               • <strong>🥂 럭셔리</strong>: 5성·고급식·프라이빗. 1인 하루 약 30~100만원, 휴식·기념일<br />
-              <span style={{ fontSize: 11, color: 'var(--muted)' }}>(현지비 1인 하루, 항공 제외 · 동남아 낮고 일본·유럽·미국 높음)</span><br />
+              <span style={{ fontSize: 13, color: 'var(--muted)' }}>(현지비 1인 하루, 항공 제외 · 동남아 낮고 일본·유럽·미국 높음)</span><br />
               <br />
               일반 한국 여행객은 <strong>중간 스타일</strong>이 가장 만족도 ↑. 신혼·기념일은 럭셔리, 학생·장기여행은 배낭.
             </p>
@@ -749,7 +749,7 @@ interface DonutItem { id: string; label: string; total: number; color: string; e
 
 function DonutChart({ items, total }: { items: DonutItem[]; total: number }) {
   const filtered = items.filter((it) => it.total > 0)
-  if (filtered.length === 0 || total <= 0) return <p style={{ fontSize: 12, color: 'var(--muted)' }}>입력값 없음</p>
+  if (filtered.length === 0 || total <= 0) return <p style={{ fontSize: 14, color: 'var(--muted)' }}>입력값 없음</p>
 
   const cx = 100, cy = 100, rOuter = 80, rInner = 50
 
@@ -791,7 +791,7 @@ function DonutChart({ items, total }: { items: DonutItem[]; total: number }) {
       </svg>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {filtered.map((d) => (
-          <div key={d.id} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', alignItems: 'center', gap: 8, fontSize: 12 }}>
+          <div key={d.id} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', alignItems: 'center', gap: 8, fontSize: 14 }}>
             <span style={{ width: 12, height: 12, borderRadius: 3, background: d.color }} />
             <span style={{ color: 'var(--text)', fontWeight: 600 }}>{d.emoji} {d.label}</span>
             <span style={{ fontFamily: 'var(--font-sans)', color: 'var(--muted)', fontWeight: 700 }}>

@@ -14,14 +14,14 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
 
 /* ── 입력 ── */
 .numInput {
@@ -43,9 +43,9 @@
 
 .inputRow { display: flex; gap: 6px; align-items: center; }
 .inputRow .numInput { flex: 1; }
-.inputError { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--danger); }
+.inputError { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--danger); }
 .unit {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   white-space: nowrap;
@@ -68,7 +68,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -89,7 +89,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 11px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -99,7 +99,7 @@
 .compareToggleState {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .compareToggleActive .compareToggleState { color: var(--accent-ink); }
@@ -113,7 +113,7 @@
   border-style: solid;
 }
 .heroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -130,9 +130,9 @@
   color: var(--accent-ink);
 }
 .heroNumUnit { font-size: 0.36em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.7; font-family: var(--font-sans); }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.7; font-family: var(--font-sans); }
 .heroDisclaimer {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 10px;
   opacity: 0.7;
@@ -150,7 +150,7 @@
   margin-bottom: 4px;
 }
 .bandSub {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
   font-family: var(--font-sans);
@@ -195,7 +195,7 @@
   margin: 6px 4px 0;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -215,7 +215,7 @@
 }
 .detailItem small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -229,7 +229,7 @@
   color: var(--text);
   font-size: 17px;
 }
-.detailItem p { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.detailItem p { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 
 /* ── 비교 모드 두 값 ── */
 .compareGrid {
@@ -245,7 +245,7 @@
   text-align: center;
 }
 .compareCardSex {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -262,7 +262,7 @@
 }
 .compareCardUnit { font-size: 0.4em; color: var(--text); margin-left: 4px; letter-spacing: 0; }
 .compareCardBand {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -275,7 +275,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
   font-family: var(--font-sans);
@@ -283,7 +283,7 @@
 .infoBox strong { color: var(--accent-ink); }
 .infoBoxLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -291,7 +291,7 @@
   margin-bottom: 8px;
 }
 .refNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -304,7 +304,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -321,20 +321,20 @@
   border: 1px dashed var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.8;
   font-family: var(--font-sans);
 }
-.tipBoxTitle { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.tipBoxTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
 .tipBoxList { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
 .tipBoxList strong { color: var(--text); }
-.tipBoxNote { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.tipBoxNote { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
 
 /* ── 빈 상태 ── */
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);

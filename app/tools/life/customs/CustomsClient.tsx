@@ -245,7 +245,7 @@ export default function CustomsClient() {
               {result.isDutyFree ? '✅ 면세' : '❌ 과세'}
             </p>
             <p className={s.heroSub}>
-              물품가격 <strong>${result.productUsd.toFixed(2)}</strong> <span style={{ fontSize: 11 }}>(면세 기준·배송 제외)</span>
+              물품가격 <strong>${result.productUsd.toFixed(2)}</strong> <span style={{ fontSize: 13 }}>(면세 기준·배송 제외)</span>
               {' · '}과세가격 <strong>{fmtKrw(result.totalKrw)}</strong>
               <br />
               {result.isDutyFree
@@ -282,7 +282,7 @@ export default function CustomsClient() {
               간이 예상세액 <strong style={{ color: result.totalTax > 0 ? 'var(--pink-600)' : 'var(--accent)' }}>
                 {result.totalTax > 0 ? `+${fmtKrw(result.totalTax)}` : '0원'}
               </strong>
-              <br /><span style={{ fontSize: 12 }}>※ HS코드·원산지·FTA·개별 규정 미반영 <strong>간이 예상치</strong>입니다. 통관 수수료·국내 판매가 비교는 품목·브랜드 편차가 커 제공하지 않아요. 정확한 세액은 <strong>관세청 예상세액 조회</strong>로 확인하세요.</span>
+              <br /><span style={{ fontSize: 14 }}>※ HS코드·원산지·FTA·개별 규정 미반영 <strong>간이 예상치</strong>입니다. 통관 수수료·국내 판매가 비교는 품목·브랜드 편차가 커 제공하지 않아요. 정확한 세액은 <strong>관세청 예상세액 조회</strong>로 확인하세요.</span>
             </p>
           </div>
 
@@ -382,7 +382,7 @@ export default function CustomsClient() {
                         {it.dutyRate}%{it.dutyRate === 0 && ' ⭐'}
                       </td>
                       <td className={s.cellMono}>{it.isListed ? '✅' : '❌'}</td>
-                      <td className={s.cellMono} style={{ fontSize: 11, color: 'var(--muted)' }}>{it.hsCode}</td>
+                      <td className={s.cellMono} style={{ fontSize: 13, color: 'var(--muted)' }}>{it.hsCode}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -360,7 +360,7 @@ export default function PlanetComparisonClient() {
         <div className={s.sizeCompareWrap}>
           {sizeSvg}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', textAlign: 'center', marginTop: 8, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', textAlign: 'center', marginTop: 8, lineHeight: 1.7 }}>
           지구를 1.0× 기준으로 한 실제 비율 · 목성은 지구를 1,300개 넣을 수 있는 크기
         </p>
       </div>
@@ -494,13 +494,13 @@ export default function PlanetComparisonClient() {
                 <span className={s.gravityLabel}>
                   {c.planet.name}
                   <br />
-                  <span style={{ fontSize: 11, color: c.planet.color }}>{round(c.planet.gravityRatio, 2)}g</span>
+                  <span style={{ fontSize: 13, color: c.planet.color }}>{round(c.planet.gravityRatio, 2)}g</span>
                 </span>
               </div>
             )
           })}
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 18, lineHeight: 1.7, textAlign: 'center' }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 18, lineHeight: 1.7, textAlign: 'center' }}>
           중력이 클수록 빨리 떨어집니다. 목성에서는 약 <strong style={{ color: 'var(--orange-600)' }}>1.5배 빠르게</strong>, 화성에서는 <strong style={{ color: 'var(--red-600)' }}>1.6배 천천히</strong> 떨어집니다.
         </p>
       </div>
@@ -600,7 +600,7 @@ export default function PlanetComparisonClient() {
             </tbody>
           </table>
         </div>
-        <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
           💡 화성에 메시지를 보내면 빛의 속도로도 가장 가까울 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.minLightMin) : '4분'}</strong>, 가장 멀 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.maxLightMin) : '21분'}</strong>이 걸립니다. 해왕성까지는 약 <strong style={{ color: '#3E5BFF' }}>{neptuneDist ? fmtLightTime(neptuneDist.minLightMin) : '4시간'}</strong>.
         </p>
       </div>
@@ -622,7 +622,7 @@ export default function PlanetComparisonClient() {
         <div className={s.shareRecommend}>
           가장 추천: <strong>{recommended.planet.name} 🚀</strong>
           <br />
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>
+          <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)' }}>
             중력 {round(recommended.planet.gravityRatio, 2)}g (체중계 {round(recommended.weightOnPlanet, 1)}kg) · 하루 {recommended.dayLengthHours >= 48 ? `${round(recommended.dayLengthHours / 24, 1)}일` : `${round(recommended.dayLengthHours, 1)}h`} · 평균 {recommended.planet.surfaceTempC.avg}°C
           </span>
         </div>
@@ -641,7 +641,7 @@ export default function PlanetComparisonClient() {
           <li><strong style={{ color: 'var(--text)' }}>화성:</strong> 산소 X, 기압 0.01 → 우주복 필수</li>
           <li><strong style={{ color: 'var(--text)' }}>목성·토성·천왕성·해왕성:</strong> 가스 행성이라 표면이 없음</li>
         </ul>
-        <p style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+        <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
           이 도구는 표면 중력만 고려한 가상 시나리오입니다.
         </p>
       </div>

@@ -630,7 +630,7 @@ export default function CognitiveTestClient() {
                 글자의 <strong style={{ color: 'var(--red-600)' }}>의미가 아닌</strong> 글자 <strong style={{ color: 'var(--teal-600)' }}>색상</strong>을 선택하세요.
                 <br />20회 시행 (일치 10회 + 불일치 10회)
               </p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 16 }}>
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 16 }}>
                 예: <strong style={{ color: '#3E5BFF' }}>빨강</strong> → <strong style={{ color: 'var(--teal-600)' }}>파랑</strong> 선택 (글자 색이 파란색)
               </p>
               <button className={s.startBtn} onClick={startStroop}>테스트 시작</button>
@@ -769,11 +769,11 @@ export default function CognitiveTestClient() {
             <>
               <div className={s.dualBoard}>
                 {dPhase === 'double' && dTrials[dIdx].hasDot && <div className={s.redDot} />}
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 4 }}>
                   {dPhase === 'single' ? '단일 과제' : '이중 과제 + 빨간 점 감지'}
                 </p>
                 <p className={s.dualNumber}>{dTrials[dIdx].num}</p>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>홀수 또는 짝수?</p>
+                <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 4 }}>홀수 또는 짝수?</p>
                 <div className={s.dualButtons}>
                   <button className={`${s.dualBtn} ${s.dualBtnOdd}`}  onClick={() => answerDual('odd')}>홀수</button>
                   <button className={`${s.dualBtn} ${s.dualBtnEven}`} onClick={() => answerDual('even')}>짝수</button>
@@ -892,7 +892,7 @@ export default function CognitiveTestClient() {
             </div>
           ) : (
             <div className={s.card}>
-              <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 13, padding: '20px 0' }}>
+              <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 15, padding: '20px 0' }}>
                 테스트를 하나 이상 마치면 점수가 표시되고, 3가지를 모두 마치면 종합 점수가 됩니다.
               </p>
             </div>
@@ -991,7 +991,7 @@ export default function CognitiveTestClient() {
                 )}
               </div>
               <div className={s.shareScore}>
-                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.85)', marginBottom: 4 }}>{totalScore.count === 3 ? '종합 점수' : `점수 (${totalScore.count}/3개 테스트)`}</p>
+                <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)', marginBottom: 4 }}>{totalScore.count === 3 ? '종합 점수' : `점수 (${totalScore.count}/3개 테스트)`}</p>
                 <p className={s.shareScoreNum}>{totalScore.value} <small style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }}>/ 100</small></p>
               </div>
               <div className={s.shareWatermark}>youtil.kr 🧠</div>

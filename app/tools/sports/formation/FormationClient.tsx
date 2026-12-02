@@ -334,7 +334,7 @@ export default function FormationClient() {
           )}
         </div>
         {customError && (
-          <p role="alert" style={{ fontSize: 12, color: 'var(--danger)', margin: '6px 0 0' }}>{customError}</p>
+          <p role="alert" style={{ fontSize: 14, color: 'var(--danger)', margin: '6px 0 0' }}>{customError}</p>
         )}
       </div>
 
@@ -539,7 +539,7 @@ export default function FormationClient() {
         </svg>
 
         {actionError && (
-          <p role="alert" style={{ fontSize: 12, color: 'var(--danger)', margin: '8px 0 0' }}>{actionError}</p>
+          <p role="alert" style={{ fontSize: 14, color: 'var(--danger)', margin: '8px 0 0' }}>{actionError}</p>
         )}
         <div className={s.pitchActions}>
           <button type="button" className={`${s.copyBtn} ${copied ? s.copied : ''}`}
