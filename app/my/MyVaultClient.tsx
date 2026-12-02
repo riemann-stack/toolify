@@ -16,6 +16,15 @@ import s from './my.module.css'
 const dateLabel = (ts: number) => { const d = new Date(ts); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` }
 const ymdDot = (ymd: string) => ymd.replace(/-/g, '.')
 
+/** 두 결과 차이 문장 — 순위('번째')는 '칸 앞·뒤', 퍼센트는 %p, 그 밖은 '커요·작아요' */
+function diffSentence(delta: number, unit: string) {
+  if (delta === 0) return <>나중 결과가 먼저 결과와 <b>같아요</b>.</>
+  const n = Math.abs(delta).toLocaleString('ko-KR')
+  if (unit === '번째') return <>나중 결과가 <b>{n}칸 {delta > 0 ? '뒤' : '앞'}</b>예요.</>
+  if (unit === '%') return <>나중 결과가 <b>{delta > 0 ? '+' : '−'}{n}%p</b> 차이 나요.</>
+  return <>나중 결과가 <b>{n}{unit}</b> 더 {delta > 0 ? '커요' : '작아요'}.</>
+}
+
 export default function MyVaultClient({ names }: { names: Record<string, string> }) {
   const countdowns = useCountdowns()
   const [results, setResults] = useState<SavedResult[] | null>(null)
@@ -102,11 +111,7 @@ export default function MyVaultClient({ names }: { names: Record<string, string>
                     {r.context && <span className={s.cmpCtx}>{r.context}</span>}
                   </div>
                 ))}
-                <p className={s.cmpDiff}>
-                  {pair.diff
-                    ? <>나중 결과가 <b>{pair.diff.delta === 0 ? '같아요' : `${pair.diff.delta > 0 ? '+' : '−'}${Math.abs(pair.diff.delta).toLocaleString('ko-KR')}${pair.diff.unit === '%' ? '%p' : pair.diff.unit}`}</b>{pair.diff.delta === 0 ? '' : ' 달라요'}</>
-                    : '서로 다른 계산기이거나 숫자 하나로 견줄 수 없는 결과라 차이는 계산하지 않았어요.'}
-                </p>
+                <p className={s.cmpDiff}>{pair.diff ? diffSentence(pair.diff.delta, pair.diff.unit) : '서로 다른 계산기이거나 숫자 하나로 견줄 수 없는 결과라 차이는 계산하지 않았어요.'}</p>
               </div>
             )}
             <ul className={s.resList}>
