@@ -104,13 +104,13 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob | null> {
   const family = getComputedStyle(document.body).fontFamily || 'sans-serif'
   const numFamily = token('--font-num', family) // 큰 숫자·항목 값 — DM Mono(한글은 다음 글꼴로 넘어간다)
   const C = {
-    page: token('--bg3', '#F2F4F6'),
-    card: token('--bg2', '#FFFFFF'),
-    ink: token('--text', '#191F28'),
-    muted: token('--muted', '#555F6D'),
-    line: token('--border-hover', '#D1D6DC'),
-    accent: token('--accent', '#1F5EF0'),
-    soft: token('--accent-soft', '#EEF3FE'),
+    page: token('--bg', '#F5F1E9'),
+    card: token('--bg2', '#FFFDF8'),
+    ink: token('--text', '#19202E'),
+    muted: token('--muted', '#5D5A54'),
+    line: token('--border-hover', '#D5CDBF'),
+    accent: token('--accent', '#2347C6'),
+    soft: token('--accent-soft', '#E6EAF8'),
   }
 
   // 바탕

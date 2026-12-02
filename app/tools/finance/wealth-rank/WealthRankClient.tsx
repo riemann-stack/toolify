@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import s from './wealth-rank.module.css'
+import RollingNumber from '@/components/RollingNumber'
 import ShareResult from '@/components/ShareResult'
 import { useUrlParams, oneOf } from '@/components/useUrlParams'
 import {
@@ -263,10 +264,10 @@ export default function WealthRankClient() {
       {/* 결과 */}
       {hasInput && (
         <>
-          <div className={s.hero} role="status">
+          <div className={`${s.hero} ui-receipt`} role="status">
             <p className={s.heroLabel}>{result.basisLabel} 중 내 순자산은</p>
             <p className={s.heroValue}>
-              상위 <strong>{topLabel}</strong>
+              상위 <strong><RollingNumber value={topLabel} /></strong>
             </p>
             <p className={s.heroSub}>
               백분위 <strong>{result.percentile}</strong> · <strong>{result.decile}분위</strong>

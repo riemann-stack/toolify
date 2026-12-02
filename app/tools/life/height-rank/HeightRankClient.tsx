@@ -9,6 +9,7 @@ import {
   type Gender,
 } from './heightRankData'
 import s from './height-rank.module.css'
+import RollingNumber from '@/components/RollingNumber'
 
 /** 정규분포 곡선 SVG (실측 평균·SD 축) */
 function BellCurve({ mean, sd, height }: { mean: number; sd: number; height: number }) {
@@ -120,7 +121,7 @@ export default function HeightRankClient() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={s.resultCard} role="status">
+      <div className={`${s.resultCard} ui-receipt`} role="status">
         <p className={s.resultLabel}>
           같은 {gender === 'M' ? '남성' : '여성'} {band.label} 중에서
         </p>
@@ -128,7 +129,7 @@ export default function HeightRankClient() {
           <>
             <p className={s.hero}>
               {result.clamped ? topLabel(result.topPct, result.clamped) : (
-                <>상위 {result.topPct.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}<span className={s.heroUnit}>%</span></>
+                <>상위 <RollingNumber value={result.topPct.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} /><span className={s.heroUnit}>%</span></>
               )}
             </p>
             <p className={s.resultSub}>

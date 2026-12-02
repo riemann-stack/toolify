@@ -29,7 +29,7 @@
     height: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     /* 0.96 — 어두운 콘텐츠가 뒤를 지나도 라벨 대비 유지 */
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 253, 248, 0.96); /* = --bg2 종이 카드색, 반투명 */
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);

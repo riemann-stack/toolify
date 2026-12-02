@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import ShareResult from '@/components/ShareResult'
 import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import s from './historicalMoney.module.css'
+import RollingNumber from '@/components/RollingNumber'
 import {
   ERAS, REFORMS, PRICE_ITEMS,
   YEAR_MIN, YEAR_MAX,
@@ -235,7 +236,7 @@ export default function HistoricalMoneyClient() {
       {/* 결과 — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
       <div role="status">
       {result && valid && (
-        <div className={s.hero}>
+        <div className={`${s.hero} ui-receipt`}>
           <div className={s.heroIn}>
             <div className={s.heroLabel}>{direction === 'past_to_now' ? '입력 금액' : '현재 금액'}</div>
             <div className={s.heroSmall}>
@@ -247,7 +248,7 @@ export default function HistoricalMoneyClient() {
           <div className={s.heroOut}>
             <div className={s.heroLabel}>{direction === 'past_to_now' ? `${CURRENT_YEAR}년 현재 가치` : `${pastYear}년 당시 가치`}</div>
             <div className={s.heroBig}>
-              {fmtMoney(result.outputAmount)}
+              <RollingNumber value={fmtMoney(result.outputAmount)} />
               <span className={s.heroUnit}>{result.outputEra.symbol}</span>
             </div>
             {direction === 'past_to_now' && result.inflationFactor > 1 && (
