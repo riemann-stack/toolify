@@ -1,4 +1,7 @@
-/* app/page.tsx (server) — 홈 (스펙 §10.20 · AdSense 감사 P1-4 콘텐츠 우선 · UX-10)
+/* app/page.tsx (server) — 홈 (스펙 §10.20 · UX-10 · 2026-12 리디자인 1단계: 실제로 찾는 것부터)
+   순서(2026-12): 히어로(무엇을 계산할까요? · 검색 · [인기|최근|즐겨찾기]) → 요즘 많이 찾는 계산기(GA 1~10, 놀이형 포함)
+   → 나는 상위 몇 %? → 이달에 필요한 계산(lib/seasonal) → 분야 → 편집 추천 → 2026 기준 숫자 → 계산 해설 → 상황별 가이드
+   → 신뢰 4요소 + 운영 원칙 → FAQ. 아래는 이전 구성의 설명(역사):
    흰 히어로(법정 수치 갱신일 pill · H1 · 사이트 소개 · 검색 · [인기|최근|즐겨찾기] · 예시 결과 카드) + 신뢰 4요소
    → 분야별로 찾기 → 편집 추천(조회 순위와 분리) → 2026 기준 숫자(lib 단일 소스·출처) → 많이 찾는 계산기(GA 1~10, 놀이형 제외)
    히어로 칩은 편집 추천(라벨 '추천') — GA 원본 순위는 아래 '많이 찾는 계산기' 섹션에만 둔다(AdSense 감사 P1-4 '상위 노출은 편집 추천과 분리')
@@ -23,6 +26,7 @@ import { GUIDES, GUIDES_HUB, guideHref, showGuides } from '@/lib/guides'
 import { AUTHOR } from '@/lib/toolMeta'
 import { kstShifted, kstTodayStr, todayInfo } from '@/lib/todayInfo'
 import { calcSalary } from '@/app/tools/finance/salary/salaryUtils'
+import { seasonalPicks } from '@/lib/seasonal'
 
 // ISR — 1시간마다 재생성(시즌 추천·오늘 줄·국민연금 상·하한 구간이 날짜에 따라 바뀐다)
 export const revalidate = 3600
@@ -58,12 +62,6 @@ const chipOf = (href: string): HomeChip | null => {
   return x ? { href, label: x.tool.name.replace(/\s*계산기$/, ''), cat: x.catId } : null
 }
 
-/* 놀이형 도구 — 홈 순위에서만 제외(분야 허브 TOP3에는 그대로). 실제로 빠진 도구가 있을 때만 섹션 설명에 제외 사실을 적는다 */
-const PLAY_TOOLS = new Set([
-  '/tools/life/lotto', '/tools/life/random', '/tools/life/ladder', '/tools/life/zodiac',
-  '/tools/life/drake', '/tools/life/monty-hall',
-  '/tools/edu/cognitive-test', '/tools/edu/planet-comparison', '/tools/edu/cosmic-calendar',
-])
 
 /* 편집 추천 — 운영자가 고른 기본 계산기(조회 순위와 별개). 설명은 도구가 실제로 하는 일만, 수치는 lib에서 */
 const rates = INSURANCE_RATES[YEAR]
@@ -76,8 +74,15 @@ const EDITOR_PICKS: { href: string; why: string; fact?: string }[] = [
   { href: '/tools/date/holiday-bridge', why: '남은 연차를 공휴일·대체공휴일 사이에 배치해 가장 길게 쉬는 날짜 조합을 찾습니다.', fact: `${YEAR}년 공휴일 ${holidaysInYear(YEAR).length}일 반영` },
 ]
 
-/* 히어로 '추천' 칩 — 편집 추천 6개 + D-Day(목업 칩 구성). 운영자가 고른 목록이라 라벨도 '추천' */
+/* 히어로 칩 — GA 실측 순위가 있으면 '인기' 상위 8개, 없으면 편집 추천 6개 + D-Day('추천') */
 const HERO_PICKS = [...EDITOR_PICKS.map((p) => p.href), '/tools/date/dday']
+
+/* 나는 상위 몇 %? — 공식 통계로 '나의 위치'를 보여 주는 도구. 출처는 각 도구의 toolMeta 기준과 같은 표현 */
+const PERCENTILE_SERIES: { href: string; q: string; src: string }[] = [
+  { href: '/tools/life/height-rank', q: '내 키, 같은 성별·나이 100명 중 몇 번째?', src: '사이즈코리아 8차 실측 통계' },
+  { href: '/tools/finance/wealth-rank', q: '내 순자산, 전국·연령대에서 상위 몇 %?', src: '2025 가계금융복지조사' },
+  { href: '/tools/finance/salary', q: '내 연봉, 직장인 연봉 분포에서 어디쯤?', src: '국세청 연말정산 국세통계' },
+]
 
 /* 신뢰 4요소 — 전부 사실인 것만(검산 = tests/golden 골든 테스트가 있는 법정 수치 계산).
    입력값: 서버 시간·OG 미리보기·농산물 시세처럼 외부 조회가 필요한 도구는 입력한 공개 정보를 서버로 보낸다 → 절대 표현 금지,
@@ -101,18 +106,16 @@ export default function HomePage() {
   const featuredSlug = getFeaturedSlug(month, dayOfYear(kst))
   const today = todayInfo(kstTodayStr())
 
-  /* 많이 찾는 계산기 = GA 실측 순위(놀이형 제외). 실측이 없으면 섹션을 숨긴다.
-     설명 문구는 매니페스트에 있는 사실만: 집계 기간(days)이 없으면 기간을 쓰지 않고, 제외 문구는 실제로 뺀 도구가 있을 때만 */
-  const ranked = POPULAR_IS_MEASURED ? POPULAR.hrefs.filter((h) => !PLAY_TOOLS.has(h) && TOOL_CAT.has(h)).slice(0, 10) : []
-  // 실제로 건너뛴 놀이형 도구가 있나 — 10개를 다 채웠으면 마지막 노출 순위 앞쪽만, 못 채웠으면 목록 전체에서 본다
-  const lastShown = ranked.length > 0 ? POPULAR.hrefs.indexOf(ranked[ranked.length - 1]) : -1
-  const playExcluded = ranked.length > 0 && POPULAR.hrefs.slice(0, ranked.length < 10 ? undefined : lastShown + 1).some((h) => PLAY_TOOLS.has(h))
+  /* 요즘 많이 찾는 계산기 = GA 실측 순위 그대로(2026-12부터 놀이형도 포함 — 사람들이 실제로 찾는 순서). 실측이 없으면 섹션을 숨긴다.
+     설명 문구는 매니페스트에 있는 사실만: 집계 기간(days)이 없으면 기간을 쓰지 않는다 */
+  const ranked = POPULAR_IS_MEASURED ? POPULAR.hrefs.filter((h) => TOOL_CAT.has(h)).slice(0, 10) : []
   const rankNote = [
     POPULAR.days ? `최근 ${POPULAR.days}일 조회 기준` : '조회 순',
-    playExcluded && '놀이형 도구 제외',
     POPULAR.generated && `${dot(POPULAR.generated)} 집계`,
   ].filter(Boolean).join(' · ')
-  const heroChips = HERO_PICKS.map(chipOf).filter((c): c is HomeChip => !!c).slice(0, 8)
+  const heroChips = (ranked.length >= 4 ? ranked : HERO_PICKS).map(chipOf).filter((c): c is HomeChip => !!c).slice(0, 8)
+  const heroChipLabel = ranked.length >= 4 ? '인기' : '추천'
+  const monthPicks = seasonalPicks(month).filter((p) => TOOL_CAT.has(p.href))
 
   /* 예시 결과 카드 — 연봉 계산기와 같은 함수(골든 테스트 대상)로 계산. 하드코딩 금지 */
   const ex = calcSalary({ grossYearly: 50_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
@@ -129,12 +132,11 @@ export default function HomePage() {
               {LEGAL_UPDATED && (
                 <span className={styles.hmMast}><i aria-hidden="true" />법정 수치 갱신 {dot(LEGAL_UPDATED)} · {YEAR}년 세율·4대보험 요율</span>
               )}
-              <h1 className={styles.hmH1} id="hm-h1">계산은 정확하게,<br /><em>기준은 투명하게.</em></h1>
+              <h1 className={styles.hmH1} id="hm-h1">무엇을 <em>계산</em>할까요?</h1>
               <p className={styles.hmLead}>
-                Youtil은 1인 운영자 리만이 만드는 생활 계산 레퍼런스입니다. 연봉·세금·대출부터 건강·요리·날짜까지 자주 하는 계산을
-                로그인 없이 바로 하고, 법정 수치에는 기준일과 공식 출처를 함께 적습니다.
+                연봉·대출부터 키·라면 물양·전역일까지, 로그인 없이 바로 계산하세요. 세율·요율 같은 법정 수치에는 기준일과 공식 출처를 함께 적습니다.
               </p>
-              <HomeSearch popular={heroChips} popLabel="추천" />
+              <HomeSearch popular={heroChips} popLabel={heroChipLabel} />
             </div>
 
             <Link className={styles.hmPreview} href="/tools/finance/salary" data-cat="finance" aria-label={`연봉 실수령액 계산기 예시 — 연봉 5,000만원이면 월 ${won(ex.netMonthly)}원`}>
@@ -157,20 +159,84 @@ export default function HomePage() {
               <span className={styles.hmPreviewGo}>내 연봉으로 계산하기<UiIcon name="arrow-r" size={18} /></span>
             </Link>
           </div>
-
-          <ul className={styles.hmTrust} aria-label="Youtil의 원칙">
-            {TRUST.map((t) => (
-              <li key={t.title} className={styles.hmTrustI}>
-                <span className="ui-chipIc" aria-hidden="true"><UiIcon name={t.icon} size={20} /></span>
-                <span><b>{t.title}</b><span>{t.desc}</span></span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
       <div className={styles.hmWrap}>
-        {/* 분야별로 찾기 — 개수 배지 없이(규모 과시 축소) 분야 이름 + 대표 도구 한 줄 */}
+        {/* 요즘 많이 찾는 계산기 — GA 실측 순위(2026-12: 홈 맨 위로, 놀이형 포함) */}
+        {ranked.length > 0 && (
+          <section className={styles.hmSec} aria-labelledby="pop-h">
+            <div className={styles.hmSecH}>
+              <div>
+                <h2 id="pop-h">요즘 많이 찾는 계산기</h2>
+                <p>{rankNote}</p>
+              </div>
+              <Link className={styles.hmMore} href="/tools">전체 도구<UiIcon name="chev-r" size={16} /></Link>
+            </div>
+            <ol className={styles.hmRank} style={{ ['--rows' as string]: Math.ceil(ranked.length / 2) }}>
+              {ranked.map((href, i) => {
+                const x = TOOL_CAT.get(href)
+                if (!x) return null
+                return (
+                  <li key={href}>
+                    <Link href={href} data-cat={x.catId}>
+                      <span className={styles.hmRankN}>{i + 1}</span>
+                      <span className={styles.hmRankB}><b>{x.tool.name}</b><span>{x.tool.desc}</span></span>
+                      <span className={styles.hmRankC}>{shortCat(x.catName)}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        )}
+
+        {/* 나는 상위 몇 %? — 공식 통계로 나의 위치를 보는 도구 묶음 */}
+        <section className={styles.hmSec} aria-labelledby="pct-h">
+          <div className={styles.hmSecH}>
+            <div><h2 id="pct-h">나는 상위 몇 %?</h2><p>공식 통계로 내 위치를 확인합니다.</p></div>
+          </div>
+          <div className={styles.hmPct}>
+            {PERCENTILE_SERIES.map((p) => {
+              const x = TOOL_CAT.get(p.href)
+              if (!x) return null
+              return (
+                <Link key={p.href} className={styles.hmPctC} href={p.href} data-cat={x.catId}>
+                  <span className={styles.hmPctT}><span className="ui-chipIc ui-sm" aria-hidden="true"><CatIcon id={x.catId} size={16} /></span>{x.tool.name}</span>
+                  <span className={styles.hmPctQ}>{p.q}</span>
+                  <span className={styles.hmPctS}>{p.src}</span>
+                  <span className={styles.hmPctGo}>내 위치 보기<UiIcon name="arrow-r" size={16} /></span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* 이달에 필요한 계산 — lib/seasonal(달마다 3~4개). ISR 1시간이라 달이 바뀌면 저절로 바뀐다 */}
+        {monthPicks.length > 0 && (
+          <section className={styles.hmSec} aria-labelledby="month-h">
+            <div className={styles.hmSecH}>
+              <div><h2 id="month-h">{month}월에 필요한 계산</h2><p>이맘때 생기는 일에 맞춰 골랐습니다.</p></div>
+            </div>
+            <ul className={styles.hmMonth}>
+              {monthPicks.map((p) => {
+                const x = TOOL_CAT.get(p.href)
+                if (!x) return null
+                return (
+                  <li key={p.href}>
+                    <Link href={p.href} data-cat={x.catId}>
+                      <span className="ui-chipIc" aria-hidden="true"><CatIcon id={x.catId} size={20} /></span>
+                      <span className={styles.hmMonthB}><span>{p.hook}</span><b>{x.tool.name}</b></span>
+                      <UiIcon name="chev-r" size={18} />
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+
+        {/* 분야별로 찾기 — 개수 배지 없이 분야 이름 + 대표 도구 한 줄 */}
         <section className={styles.hmSec} aria-labelledby="cat-h">
           <div className={styles.hmSecH}>
             <div><h2 id="cat-h">분야별로 찾기</h2><p>돈·몸·집·날짜처럼 쓰임새로 나눠 두었습니다.</p></div>
@@ -196,7 +262,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 편집 추천 — 조회 순위와 분리(AdSense 감사 P1-4) */}
+        {/* 편집 추천 — 운영자가 고른 기본 계산기(조회 순위와 별개) */}
         <section className={styles.hmSec} aria-labelledby="pick-h">
           <div className={styles.hmSecH}>
             <div><h2 id="pick-h">처음이라면 이 계산기부터</h2><p>운영자가 고른 기본 계산기입니다. 조회 순위와는 따로 정했습니다.</p></div>
@@ -218,32 +284,6 @@ export default function HomePage() {
         </section>
 
         <HomeStandards today={today} />
-
-        {ranked.length > 0 && (
-          <section className={styles.hmSec} aria-labelledby="pop-h">
-            <div className={styles.hmSecH}>
-              <div>
-                <h2 id="pop-h">많이 찾는 계산기</h2>
-                <p>{rankNote}</p>
-              </div>
-            </div>
-            <ol className={styles.hmRank} style={{ ['--rows' as string]: Math.ceil(ranked.length / 2) }}>
-              {ranked.map((href, i) => {
-                const x = TOOL_CAT.get(href)
-                if (!x) return null
-                return (
-                  <li key={href}>
-                    <Link href={href} data-cat={x.catId}>
-                      <span className={styles.hmRankN}>{i + 1}</span>
-                      <span className={styles.hmRankB}><b>{x.tool.name}</b><span>{x.tool.desc}</span></span>
-                      <span className={styles.hmRankC}>{shortCat(x.catName)}</span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        )}
 
         {/* 계산 해설 — lib/guides 게시 글이 GUIDES_MIN_TO_SHOW편 이상일 때만(빈 지면 = 얇은 사이트 신호) */}
         {showGuides() && (
@@ -273,6 +313,16 @@ export default function HomePage() {
           </div>
           <CollectionBanner featuredSlug={featuredSlug} month={month} />
         </section>
+
+        {/* 신뢰 4요소 — 2026-12: 히어로에서 운영 원칙 바로 위로 옮겼다(첫 화면은 검색과 인기 도구에) */}
+        <ul className={`${styles.hmTrust} ${styles.hmTrustLow}`} aria-label="Youtil의 원칙">
+          {TRUST.map((t) => (
+            <li key={t.title} className={styles.hmTrustI}>
+              <span className="ui-chipIc" aria-hidden="true"><UiIcon name={t.icon} size={20} /></span>
+              <span><b>{t.title}</b><span>{t.desc}</span></span>
+            </li>
+          ))}
+        </ul>
 
         <HomePrinciples />
 

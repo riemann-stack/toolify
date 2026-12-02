@@ -31,11 +31,13 @@ import { GuideDivider } from './ToolSection'
 import { ArticleSheet, type TocItem } from './Article'
 import { BasisCard, RailResult, RailToc } from './Rail'
 import SourceNotes from './SourceNotes'
-import RelatedTools, { type RelatedItem } from './RelatedTools'
+import RelatedTools, { defaultRelated, isRegisteredTool, type RelatedItem } from './RelatedTools'
+import NextTools from './NextTools'
 import Disclaimer from './Disclaimer'
 import Faq from './Faq'
 import AdSlot from './AdSlot'
-import { catOf, getToolMeta, toolLdExtras } from '@/lib/toolMeta'
+import { catOf, getToolMeta, toolLdExtras, type ToolMeta } from '@/lib/toolMeta'
+import { AD_SLOTS } from '@/lib/ads'
 
 export type { TocItem }
 
@@ -252,6 +254,12 @@ function readMinutes(nodes: ReactNode[]): number {
   return chars >= 600 ? Math.max(1, Math.round(chars / 500)) : 0
 }
 
+/** 접힌 기준 칩에 보일 검산 표기 — 전체 검산이면 '검산 N건', 범위가 일부면 '부분 검산 N건'(범위 전문은 펼친 칸의 ToolByline) */
+function checkLabel(meta: ToolMeta): string | undefined {
+  const v = meta.verified
+  return v ? `${v.full ? '검산' : '부분 검산'} ${v.cases}건` : undefined
+}
+
 export default function ToolPage({ width = 760, slug, toc, article = 'v1', guideTitle, resultLabel, related = true, children }: ToolPageProps) {
   const cat = catOf(slug)
   const items = Children.toArray(children)
@@ -270,7 +278,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const head = items.slice(0, h).map(c => {
     if (needByline && meta && isEl(c) && c.type === UpdatedMeta) {
       needByline = false
-      return cloneElement(c, { byline: <ToolByline meta={meta} showDate={false} showSources={false} inline /> })
+      return cloneElement(c, { byline: <ToolByline meta={meta} showDate={false} showSources={false} inline />, check: checkLabel(meta) })
     }
     return c
   })
@@ -310,6 +318,12 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
     if (relatedOut.length === 0 && gi >= 0) relatedOut.push(<RelatedTools key="tp-rel-default" current={slug} />)
   }
 
+  // 결과 아래 '이어서 해 볼 계산'(2026-12) — 관련 도구와 같은 원천(페이지가 고른 목록 → 레거시 링크 → 레지스트리 기본값)의 앞쪽 3개
+  const explicitNext = split.related.map(r => (r.props as { items?: RelatedItem[] }).items).find(it => Array.isArray(it) && it.length > 0)
+  const legacyNext = explicitNext ? [] : readLinks(split.relLegacy.flat())
+  const nextSource: RelatedItem[] = explicitNext ?? (legacyNext.length > 0 ? legacyNext : defaultRelated(slug, 6).map(href => ({ href })))
+  const nextItems = nextSource.filter(it => it.href !== slug && isRegisteredTool(it.href)).slice(0, 3)
+
   const ld = toolLdExtras(slug)
   const railResult = meta ? meta.hasResult !== false : true
 
@@ -320,6 +334,9 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
         {head}
         {needByline && meta && <ToolByline meta={meta} refsAnchor={hasRefs} className={styles.tpByline} />}
         {tool.length > 0 && <div className={styles.tpTool} data-tool-region="">{tool}</div>}
+        {tool.length > 0 && <NextTools items={nextItems} />}
+        {/* 광고① 결과 블록 아래 — slotId(lib/ads AD_SLOTS)가 비어 있으면 프로덕션에서 아무것도 그리지 않는다 */}
+        {tool.length > 0 && <AdSlot position="result-below" slotId={AD_SLOTS.resultBelow || undefined} minHeight={280} />}
         {guideBody.length > 0 && (
           <ArticleSheet title={guideTitle ?? '알아두면 좋은 내용'} meta={meta} toc={tocItems} legacy={article === 'v1'} readMinutes={readMinutes(split.body)}>
             {guideBody}
@@ -335,7 +352,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
           {railResult && <RailResult label={resultLabel ?? '계산 결과'} />}
           <RailToc items={tocItems.length ? tocItems : undefined} />
           {/* 광고③ 300×250 — slotId가 없으면 AdSlot이 null(예약 높이·라벨은 AdSlot 소관). 'sidebar' = 새 AdSlot의 'rail' 호환 이름 */}
-          <AdSlot position="sidebar" />
+          <AdSlot position="sidebar" slotId={AD_SLOTS.rail || undefined} />
         </div>
       </aside>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}

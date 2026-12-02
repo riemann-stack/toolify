@@ -1,0 +1,18 @@
+/* components/NextTools.module.css — 결과 아래 '이어서 해 볼 계산' (2026-12 리디자인 1단계)
+   모바일: 카드 하나 안의 목록 행(누르는 자리 64px) · ≥761: 3열 카드. 색은 각 도구의 data-cat 스코프(--c · --c-soft) */
+.nt { margin: 28px 0 8px; }
+.ntH { margin: 0 0 10px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--text); }
+.ntList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ntItem { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color .15s, transform .1s ease-out; }
+@media (hover: hover) { .ntItem:hover { border-color: var(--border-hover); } }
+.ntItem:active { transform: scale(.98); }
+.ntBody { flex: 1; min-width: 0; display: grid; gap: 1px; word-break: keep-all; }
+.ntName { font-size: 15px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+.ntDesc { font-size: 13px; line-height: 1.5; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ntChev { flex-shrink: 0; color: var(--gray-500); }
+@media (max-width: 760px) {
+  .ntList { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .ntItem { padding: 12px 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--divider); background: transparent; }
+  .ntItem:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ntItem { transition: none; } .ntItem:active { transform: none; } }

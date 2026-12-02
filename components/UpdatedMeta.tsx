@@ -1,9 +1,8 @@
-/* components/UpdatedMeta.tsx — (과도기) 도구 머리의 기준 점검·기준·출처 한 줄 (스펙 §10.13, 86페이지 제자리 재스타일)
-   ─ props 불변: date · basis · sources. 박스형 → ToolHeader 메타와 같은 한 줄 모양.
-   ─ basis(적용 기준, YMYL)는 자르지 않고 전문을 DOM에 둔다 — 스크린리더·터치 기기는 전문, 마우스 환경(hover)만 CSS 2줄 접힘 + title.
-   ─ date는 사람이 적은 점검 시점('2026년 7월') — '기준 점검'으로 표기(검산·검수 아님). lib/toolMeta의 reviewed도 이 값에서 생성된다.
-   ─ byline(선택): <ToolPage>가 cloneElement로 넣는 작성자·검산 표기(ToolByline inline). 페이지는 직접 넘기지 않는다.
-   ─ 코드모드 D가 <ToolHeader>로 흡수하면 호출부가 사라진다. */
+/* components/UpdatedMeta.tsx — 도구 머리의 기준·출처 칩 (2026-12 리디자인 1단계: 첫 화면을 입력칸에 내준다)
+   ─ props 호환: date · basis · sources (192페이지 호출 그대로). byline·check는 <ToolPage>가 cloneElement로 넣는다.
+   ─ 접힌 줄 = '2026년 9월 기준 · 출처 5 · 검산 9건 ⌄' 한 줄. 누르면 적용 기준 전문·출처 링크·작성자가 펼쳐진다(<details>).
+     전문은 접혀 있어도 DOM(SSR HTML)에 그대로 있다 — 검색·스크린리더 모두 읽는다. 데스크톱 레일(≥1200)의 BasisCard에도 같은 값.
+   ─ date는 사람이 적은 점검 시점('2026년 7월') — lib/toolMeta의 reviewed도 이 값에서 생성된다(scripts/build-tool-meta.mjs가 props를 읽음). */
 import type { ReactNode } from 'react'
 import styles from './UpdatedMeta.module.css'
 import UiIcon from './UiIcon'
@@ -20,30 +19,37 @@ interface Props {
   basis?: string
   /** 공식 출처 링크 */
   sources?: MetaSource[]
-  /** (ToolPage 전용) 같은 줄 끝에 붙는 작성자·검산 표기 */
+  /** (ToolPage 전용) 펼친 칸 끝에 붙는 작성자·검산 표기 */
   byline?: ReactNode
+  /** (ToolPage 전용) 접힌 줄에 보일 검산 표기 — '검산 9건'. 골든 테스트가 통과한 도구만 */
+  check?: string
 }
 
-/** 이보다 길면 마우스 환경에서 2줄로 접히므로 title로 전문을 보여 준다(접힘은 CSS만 — 전문은 항상 DOM에 있다) */
-const BASIS_LONG = 60
-
-export default function UpdatedMeta({ date, basis, sources, byline }: Props) {
+export default function UpdatedMeta({ date, basis, sources, byline, check }: Props) {
+  const n = sources?.length ?? 0
   return (
-    <p className={styles.um}>
-      <span className={styles.umDate}><UiIcon name="clock" size={16} />{date} 기준 점검</span>
-      {basis && <span className={styles.umBasis} title={basis.length > BASIS_LONG ? basis : undefined}>{basis}</span>}
-      {sources && sources.length > 0 && (
-        <span className={styles.umSrc}>
-          출처{' '}
-          {sources.map((s, i) => (
-            <span key={s.href}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="srOnly">(새 창)</span></a>
-              {i < sources.length - 1 && ' ·'}
-            </span>
-          ))}
-        </span>
-      )}
-      {byline}
-    </p>
+    <details className={styles.um}>
+      <summary className={styles.umSum}>
+        <span className={styles.umDate}><UiIcon name="clock" size={16} />{date} 기준</span>
+        {n > 0 && <span className={styles.umItem}>출처 {n}</span>}
+        {check && <span className={styles.umCheck}><UiIcon name="shield" size={16} />{check}</span>}
+        <span className={styles.umMore}><span className="srOnly">기준과 출처 자세히</span><UiIcon name="chev-d" size={16} /></span>
+      </summary>
+      <div className={styles.umBody}>
+        {basis && <p className={styles.umBasis}>{basis}</p>}
+        {n > 0 && (
+          <p className={styles.umSrc}>
+            <b>출처</b>{' '}
+            {sources!.map((s, i) => (
+              <span key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}<span className="srOnly">(새 창)</span></a>
+                {i < n - 1 && ' · '}
+              </span>
+            ))}
+          </p>
+        )}
+        {byline && <p className={styles.umBy}>{byline}</p>}
+      </div>
+    </details>
   )
 }

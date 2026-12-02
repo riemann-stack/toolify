@@ -1,4 +1,5 @@
 /* app/ads-policy/page.tsx (server) — 광고 게재 원칙 (§10.18 신규 페이지 · 푸터 '광고' 고지의 상세)
+   ─ 광고가 나오는 곳 = 도구 페이지 + 계산 해설 글(2026-12~, lib/ads AD_GUIDE_PATHS).
    ─ 현재 광고 = Google 자동 광고(layout의 AutoAds, lib/ads ADS_ENABLED)뿐. 저장소에 slotId를 준 수동 AdSlot이 없으므로
      '광고 라벨·예약 높이·자리 제한'은 현재형으로 쓰지 않는다(자동 광고의 위치·개수는 Google이 정함) — 수동 슬롯 도입 시 원칙으로만 둔다.
      수동 슬롯(AdSlot 개편 + 실제 slotId 등록)이 들어가면 '앞으로' 소절을 현재형으로 올리고 변경 이력에 날짜를 남길 것.
@@ -51,8 +52,8 @@ export default function AdsPolicyPage() {
     >
       <h2 id="where">광고가 나오는 곳</h2>
       <p>
-        광고는 <strong>도구 페이지</strong>에만 나옵니다. 현재 도구 페이지의 광고는 <strong>Google 자동 광고</strong>로 게재되며,
-        페이지 안의 위치와 개수는 Google이 정합니다. 운영자가 정하는 것은 광고가 나올 수 있는 페이지(도구 페이지만)와 아래 제외 목록입니다.
+        광고는 <strong>도구 페이지</strong>와 <strong>계산 해설 글</strong>에 나옵니다. 현재 광고는 <strong>Google 자동 광고</strong>로 게재되며,
+        페이지 안의 위치와 개수는 Google이 정합니다. 운영자가 정하는 것은 광고가 나올 수 있는 페이지(도구 페이지와 계산 해설 글)와 아래 제외 목록입니다.
       </p>
       <p>광고를 눌러 달라고 요청하지 않고, 광고를 누르게 만드는 문구나 배치를 쓰지 않습니다.</p>
 
@@ -117,6 +118,7 @@ export default function AdsPolicyPage() {
         <table className={s.table}>
           <thead><tr><th scope="col">날짜</th><th scope="col">내용</th></tr></thead>
           <tbody>
+            <tr><td><time dateTime="2026-12-02">{dot('2026-12-02')}</time></td><td>계산 해설 글에도 광고가 나오도록 바꿨습니다. 목록 페이지에는 계속 광고를 두지 않습니다.</td></tr>
             <tr><td><time dateTime="2026-09-26">{dot('2026-09-26')}</time></td><td>광고 게재 원칙 문서를 새로 만들었습니다.</td></tr>
           </tbody>
         </table>

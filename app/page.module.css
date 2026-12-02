@@ -233,3 +233,40 @@
   .hmLog { padding: 20px 20px 12px; }
   .hmLog li { grid-template-columns: 80px minmax(0, 1fr); gap: 8px; }
 }
+
+/* ── 2026-12 리디자인 1단계 ─────────────────────────────────────── */
+/* 신뢰 4요소 — 히어로에서 내려와 운영 원칙 위에 놓인다 */
+.hmTrustLow { margin-top: 56px; border-top: 1.5px solid var(--rule); }
+
+/* 나는 상위 몇 %? */
+.hmPct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hmPctC { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); transition: border-color .15s, box-shadow .15s, transform .1s ease-out; }
+.hmPctC:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lift); }
+.hmPctC:active { transform: scale(.98); }
+.hmPctT { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--c-ink); }
+.hmPctQ { margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; color: var(--text); }
+.hmPctS { font-size: 13px; color: var(--muted); }
+.hmPctGo { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+
+/* 이달에 필요한 계산 */
+.hmMonth { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hmMonth a { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 18px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); color: var(--text); transition: border-color .15s, transform .1s ease-out; }
+.hmMonth a:hover { border-color: var(--border-hover); }
+.hmMonth a:active { transform: scale(.98); }
+.hmMonth a > svg { flex-shrink: 0; color: var(--gray-500); }
+.hmMonthB { flex: 1; min-width: 0; }
+.hmMonthB span { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.hmMonthB b { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+
+@media (max-width: 900px) {
+  .hmPct { grid-template-columns: minmax(0, 1fr); }
+  .hmMonth { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 640px) {
+  .hmTrustLow { margin-top: 44px; }
+  .hmPct { gap: 8px; }
+  .hmPctC { padding: 18px; }
+  .hmPctQ { font-size: 16px; }
+  .hmMonth a { min-height: 64px; padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hmPctC, .hmMonth a { transition: none; } .hmPctC:active, .hmMonth a:active { transform: none; } }
