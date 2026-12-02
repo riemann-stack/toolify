@@ -23,11 +23,16 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
 /**
  * 수동 광고 단위 slot ID(data-ad-slot 숫자) — AdSense 콘솔 > 광고 > 광고 단위 기준으로 만들고 숫자를 넣는다.
  * 비어 있으면 그 자리는 프로덕션에서 아무것도 그리지 않는다(빈 공백·CLS 없음). slot ID는 페이지 HTML에 공개되는 값이라 비밀이 아니다.
- *   resultBelow — 디스플레이(반응형): 도구 결과와 '이어서 해 볼 계산' 바로 아래(components/ToolPage.tsx)
- *   rail        — 디스플레이: 데스크톱 오른쪽 레일(≥1200) 목차 아래
+ * 자리는 components/ToolPage.tsx가 모든 도구 페이지에 같은 규칙으로 놓는다(휴대폰 한 페이지 최대 3개 — /ads-policy 약속):
+ *   resultBelow — 디스플레이(반응형): ① 도구 결과와 '이어서 해 볼 계산' 바로 아래
+ *   inArticle   — 인아티클: ② 해설 본문 두 번째 절 뒤(세 번째 h2 바로 앞), 해설 절이 3개 이상일 때만
+ *   multiplex   — 멀티플렉스(추천형): ③ 해설·FAQ 끝, '함께 쓰면 좋은 계산기' 바로 앞
+ *   rail        — 디스플레이: 데스크톱 오른쪽 레일(≥1200) 목차 아래 — 휴대폰에는 없음
  */
 export const AD_SLOTS = {
   resultBelow: '',
+  inArticle: '',
+  multiplex: '',
   rail: '',
 } as const
 

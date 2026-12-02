@@ -192,9 +192,11 @@ function popTrailingAds(body: ReactNode[], ads: El[]): ReactNode[] {
   return out
 }
 
-/** 본문 h2에 id(sec-N)를 붙이고 목차를 모은다. Faq·SourceNotes 컴포넌트는 알려진 id로 목차에 넣는다 */
-function withHeadingIds(nodes: ReactNode[], toc: TocItem[]): ReactNode[] {
+/** 본문 h2에 id(sec-N)를 붙이고 목차를 모은다. Faq·SourceNotes 컴포넌트는 알려진 id로 목차에 넣는다.
+ *  beforeThird: 세 번째 h2 바로 앞(= 두 번째 절 뒤)에 끼울 요소(광고② 인아티클). 절이 3개 미만이면 끼우지 않는다 */
+function withHeadingIds(nodes: ReactNode[], toc: TocItem[], beforeThird?: ReactNode): ReactNode[] {
   let n = 0
+  let seen = 0
   const label = (s: string) => {
     const t = s.replace(/\s+/g, ' ').replace(/^[^0-9A-Za-zㄱ-ㆎ가-힣([「"'“‘]+/, '').replace(/\s*\((FAQ|Q&A)\)\s*$/i, '').trim()
     return t.length > 36 ? t.slice(0, 35) + '…' : t
@@ -220,10 +222,15 @@ function withHeadingIds(nodes: ReactNode[], toc: TocItem[]): ReactNode[] {
       if (node.props['data-nonum'] !== undefined) return node
       const text = label(textOf(node.props.children))
       if (!text) return node
-      if (typeof node.props.id === 'string' && node.props.id) { toc.push({ id: node.props.id, label: text }); return node }
-      const id = `sec-${++n}`
-      toc.push({ id, label: text })
-      return cloneElement(node, { id })
+      seen++
+      let out: El
+      if (typeof node.props.id === 'string' && node.props.id) { toc.push({ id: node.props.id, label: text }); out = node }
+      else {
+        const id = `sec-${++n}`
+        toc.push({ id, label: text })
+        out = cloneElement(node, { id })
+      }
+      return seen === 3 && beforeThird ? <Fragment key={node.key ?? 'tp-h2-ad'}>{beforeThird}{out}</Fragment> : out
     }
     const descend = isHost(node) || node.type === Fragment || (typeof node.type === 'function' && !KNOWN.has(node.type))
     if (!descend || node.props.children === undefined) return node
@@ -303,7 +310,9 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const hasRefs = !!meta && meta.sources.length > 0 && (hasOwnNotes || !!autoNotes)
 
   const autoToc: TocItem[] = []
-  const guideBody = withHeadingIds(autoNotes ? [...split.body, autoNotes] : split.body, autoToc)
+  // 광고② 인아티클 — 해설 두 번째 절 뒤. slotId가 비어 있으면 프로덕션에서 아무것도 그리지 않는다
+  const inArticleAd = <AdSlot key="tp-ad-inarticle" position="in-article" slotId={AD_SLOTS.inArticle || undefined} minHeight={250} />
+  const guideBody = withHeadingIds(autoNotes ? [...split.body, autoNotes] : split.body, autoToc, inArticleAd)
   const tocItems = toc ?? autoToc
 
   // 관련 도구: 명시 <RelatedTools>(current 주입) → 레거시 블록 변환 → 기본값
@@ -343,6 +352,8 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
           </ArticleSheet>
         )}
         {split.ads}
+        {/* 광고③ 멀티플렉스(추천형) — 해설·FAQ 끝, 관련 도구 바로 앞. slotId가 비어 있으면 그리지 않는다 */}
+        {guideBody.length > 0 && <AdSlot position="multiplex" slotId={AD_SLOTS.multiplex || undefined} minHeight={300} />}
         {relatedOut}
         {split.disclaimers}
       </div>

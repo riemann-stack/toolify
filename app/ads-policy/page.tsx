@@ -81,6 +81,7 @@ export default function AdsPolicyPage() {
           <tbody>
             <tr><td>결과 카드 아래</td><td>결과를 다 본 뒤에 오도록 결과 <strong>아래</strong>에만 둡니다. 버튼과 충분히 떨어뜨립니다.</td></tr>
             <tr><td>설명 글 중간</td><td>설명 섹션이 3개 이상인 글에서 두 번째 섹션 뒤에 한 번. 표나 안내 상자 바로 옆에는 두지 않습니다.</td></tr>
+            <tr><td>설명 글 끝</td><td>자주 묻는 질문과 참고 자료가 끝난 뒤, &lsquo;함께 쓰면 좋은 계산기&rsquo; 바로 앞에 추천형 광고 한 개.</td></tr>
             <tr><td>오른쪽 사이드</td><td>화면이 넓을 때(1200px 이상)만 목차 아래에 한 개.</td></tr>
           </tbody>
         </table>
