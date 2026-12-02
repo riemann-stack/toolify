@@ -1,0 +1,83 @@
+.wrap { display: flex; flex-direction: column; gap: 14px; }
+
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px; }
+@media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
+
+.groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
+.groupNote { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 10px 0 0; }
+
+.on { border-color: var(--accent) !important; color: var(--accent-ink) !important; background: color-mix(in srgb, var(--accent) 10%, var(--bg)) !important; }
+
+/* 성별 */
+.sexRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.sexBtn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 15px; font-weight: 700; padding: 10px 4px; border-radius: var(--radius-s);
+  cursor: pointer; font-family: inherit;
+}
+
+
+/* 몸무게 입력 */
+.inputRow { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.inputLabel { font-size: 15px; color: var(--muted); font-weight: 600; }
+.input {
+  flex: 1; min-width: 0; max-width: 160px; font-size: 16px; font-weight: 700; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
+  padding: 10px 12px; text-align: right; font-family: var(--font-sans);
+}
+.input:focus { outline: none; border-color: var(--accent); }
+.unit { font-size: 15px; color: var(--muted); font-weight: 600; }
+.warn { font-size: 14px; color: var(--warning); margin: 10px 0 0; line-height: 1.6; }
+
+/* 결과 */
+.resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 20px; text-align: center; }
+.resultLabel { font-size: 15px; color: var(--muted); margin: 0 0 4px; line-height: 1.5; }
+.hero { font-family: var(--font-num); font-size: clamp(44px, 11vw, 72px); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.02em; color: var(--accent-ink); }
+.heroUnit { font-family: var(--font-sans); font-size: 0.36em; font-weight: 700; color: var(--muted); margin-left: 0.08em; }
+.resultSub { font-size: 15px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.resultSub strong { color: var(--text); }
+.emptyNote { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
+.tailNote { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+.stepBtn {
+  width: 44px; height: 44px; flex: none; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: var(--radius-s); font-size: 20px; font-weight: 600; cursor: pointer; font-family: inherit; line-height: 1;
+}
+.hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+.hint a { color: var(--accent-ink); font-weight: 600; }
+
+/* 세 갈래 막대: 더 일찍 · 같은 나이 · 더 늦게 */
+.split { display: flex; height: 14px; border-radius: var(--radius-pill); overflow: hidden; margin: 16px 0 8px; background: var(--bg3); }
+.splitA { background: color-mix(in srgb, var(--accent) 35%, var(--bg2)); }
+.splitB { background: var(--accent); }
+.splitC { background: var(--border-hover, var(--border)); }
+.splitLegend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 13px; color: var(--muted); }
+.splitLegend span:first-child { text-align: left; }
+.splitLegend span:nth-child(2) { text-align: center; }
+.splitLegend span:nth-child(3) { text-align: right; }
+.splitLegend b { display: block; color: var(--text); font-weight: 700; font-size: 15px; font-family: var(--font-sans); }
+
+/* 나이별 막대 */
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 96px; margin-top: 18px; }
+.bar { flex: 1 1 0; min-width: 0; background: color-mix(in srgb, var(--accent) 22%, var(--bg2)); border-radius: 2px 2px 0 0; }
+.barOn { background: var(--accent); }
+.barAxis { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.barNote { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+
+/* 지역 */
+.select {
+  width: 100%; font-size: 16px; font-weight: 600; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-s); padding: 10px 12px; font-family: inherit;
+}
+.regionStats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 10px 12px; }
+.statK { display: block; font-size: 13px; color: var(--muted); }
+.statV { display: block; font-size: 18px; font-weight: 700; color: var(--text); font-family: var(--font-sans); margin-top: 2px; }
+.statD { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.bandRows { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.bandRow { display: grid; grid-template-columns: 72px 1fr 52px; gap: 8px; align-items: center; font-size: 14px; }
+.bandName { color: var(--muted); white-space: nowrap; }
+.bandTrack { position: relative; height: 10px; background: var(--bg3); border-radius: var(--radius-pill); overflow: hidden; }
+.bandFill { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--accent) 55%, var(--bg2)); border-radius: var(--radius-pill); }
+.bandPct { text-align: right; color: var(--text); font-weight: 600; font-family: var(--font-sans); white-space: nowrap; }
+.bandOn .bandName { color: var(--accent-ink); font-weight: 700; }
+.bandOn .bandFill { background: var(--accent); }

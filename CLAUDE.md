@@ -1,6 +1,6 @@
 # youtil.kr (toolify) — 개발 컨벤션
 
-한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 193개(레지스트리 `lib/tools.ts`, 2026-09 기준), 모바일 우선.
+한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 197개(레지스트리 `lib/tools.ts`, 2026-12 기준), 모바일 우선.
 
 ## 아키텍처 원칙
 - 도구 1개 = `app/tools/<cat>/<slug>/` 디렉터리: `page.tsx`(서버 — metadata·가이드·FAQ·관련도구) + `*Client.tsx`(인터랙션 전용) + `*Utils.ts` + `*.module.css`. 정적 콘텐츠를 Client에 넣지 말 것.
@@ -37,7 +37,7 @@
 - 숫자를 채우려고 쓰는 글은 금지: 형식적 FAQ('무료인가요?' 류), 부풀린 문단, 도구 간 복제 문단, **지어낸 통계·연구·인용·1인칭 경험**. 운영자 실제 경험 노트(GV70 공기압·연비·엔진오일, 밀양·고양 하프, 만세력 원고)는 지우지 않는다.
 - 예시 숫자·표는 가능하면 도구와 같은 util/lib로 빌드 시 계산해 계산기 결과와 항상 일치시킨다. 시간에 따라 뒤집히는 결론(예: 유가에 따른 순위)은 문장도 계산 결과로 분기.
 - 계산 해설(`/guides`, `lib/guides.ts`): 여러 도구를 잇는 흐름 글. 도구 페이지 가이드를 복붙하지 않는다. 작성자 표기는 필명 '리만'. 글을 추가·삭제하면 `lib/ads.ts` `AD_GUIDE_PATHS`도 고친다(해설 글은 광고 허용, `tests/ads.test.mts`가 확인).
-- 홈(2026-12): 검색 → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %? → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
+- 홈(2026-12): 검색 → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %?(`app/page.tsx` PERCENTILE_SERIES — 키·자산·연봉·몸무게·체력·결혼 나이·출퇴근 시간) → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
 
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
 - 색은 토큰만(2026-12 종이·잉크): 바탕 `--bg`(#F5F1E9 종이) · 카드 `--bg2`(#FFFDF8) · 글자 `--text`(#19202E 잉크) · `var(--accent)`(#2347C6 코발트 잉크, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 종이·카드·bg3 위 텍스트 AA). 신규 hex 추가 금지 — 공유 이미지(`lib/shareCard.ts`)도 토큰을 그 자리에서 읽는다. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.

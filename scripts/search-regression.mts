@@ -109,6 +109,17 @@ export const CASES: SearchCase[] = [
   // ── 짧은 별칭 오탐 방지 ──
   { q: '나이', top1: ['/tools/date/age'], absent: ['/tools/unit/hardness'] },
   { q: '만나이 계산기', top1: ['/tools/date/age'] },
+  // 나는 상위 몇 %? 시리즈 (2026-12)
+  { q: '평균 키', top1: ['/tools/life/height-rank'] },
+  { q: '몸무게 백분위', top1: ['/tools/life/weight-rank'] },
+  { q: '평균 몸무게', top1: ['/tools/life/weight-rank'] },
+  { q: '결혼 나이', top1: ['/tools/life/marriage-age'] },
+  { q: '평균 초혼 연령', top1: ['/tools/life/marriage-age'] },
+  { q: '출퇴근 시간', top1: ['/tools/life/commute-time'] },
+  { q: '통근시간', top1: ['/tools/life/commute-time'] },
+  { q: '악력', top1: ['/tools/sports/fitness-rank'] },
+  { q: '국민체력100', top1: ['/tools/sports/fitness-rank'] },
+  { q: '백분위', present: ['/tools/life/height-rank', '/tools/life/weight-rank'] },
   { q: '술', top3All: ['/tools/life/alcohol', '/tools/health/blood-alcohol'], note: "'술'↛'기술' 부분일치는 tests/search.test.mts 합성 데이터로 고정 (dev/tech-stack 폐지)" },
   { q: '퍼센트', top1: ['/tools/life/percent', '/tools/cooking/baker-percent'], future: ['/tools/life/percent'], absent: ['/tools/dev/url-encode'] },
   { q: '볼트', top1: ['/tools/interior/screw'], absent: ['/tools/edu/sig-figs'] },

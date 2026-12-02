@@ -239,7 +239,7 @@
 .hmTrustLow { margin-top: 56px; border-top: 1.5px solid var(--rule); }
 
 /* 나는 상위 몇 %? */
-.hmPct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hmPct { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .hmPctC { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); transition: border-color .15s, box-shadow .15s, transform .1s ease-out; }
 .hmPctC:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lift); }
 .hmPctC:active { transform: scale(.98); }
@@ -259,12 +259,15 @@
 .hmMonthB b { display: block; margin-top: 2px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
 
 @media (max-width: 900px) {
-  .hmPct { grid-template-columns: minmax(0, 1fr); }
+  /* 7장이라 세로로 쌓으면 휴대폰에서 1,000px가 넘는다 → 옆으로 넘기는 줄(다음 카드가 비쳐 보여 넘길 수 있음을 알린다) */
+  .hmPct { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: 0 -24px; padding: 4px 24px; scroll-padding: 0 24px; scrollbar-width: none; }
+  .hmPct::-webkit-scrollbar { display: none; }
+  .hmPctC { scroll-snap-align: start; }
   .hmMonth { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 640px) {
   .hmTrustLow { margin-top: 44px; }
-  .hmPct { gap: 8px; }
+  .hmPct { gap: 8px; grid-auto-columns: 78%; margin: 0 -16px; padding: 4px 16px; scroll-padding: 0 16px; }
   .hmPctC { padding: 18px; }
   .hmPctQ { font-size: 16px; }
   .hmMonth a { min-height: 64px; padding: 12px 14px; }
