@@ -15,7 +15,9 @@
 .um[open] .umMore svg { transform: rotate(180deg); }
 @media (hover: hover) { .umSum:hover .umDate { text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 3px; } }
 
-.umBody { display: grid; gap: 6px; margin-top: 6px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg3); color: var(--muted-strong); overflow-wrap: break-word; }
+.umBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg3); color: var(--muted-strong); }
+/* 'Cooper(1968)·George(1993)·…'처럼 공백 없는 긴 줄(keep-all)도 칸 안에서 끊는다 — anywhere는 최소 너비 계산에도 들어가 칸을 넓히지 않는다 */
+.umBody > * { min-width: 0; overflow-wrap: anywhere; }
 .umBasis { margin: 0; }
 .umSrc { margin: 0; }
 .umSrc b { color: var(--text); font-weight: 600; }

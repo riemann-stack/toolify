@@ -393,7 +393,7 @@ export default function VocalRangeClient() {
             <div className={styles.card}>
               <div className={styles.cardLabel}>
                 안정 음 ({stableNotes.length}건)
-                <span style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>0.5초+ 유지</span>
+                <span style={{ fontSize: 13, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>0.5초+ 유지</span>
                 <button type="button" className={styles.miniBtn} onClick={clearLiveNotes}>기록 지우기</button>
               </div>
               <div className={styles.stableList}>
@@ -643,7 +643,7 @@ export default function VocalRangeClient() {
               {classCandidates.length > 0 && (
               <div className={styles.card}>
                 <label className={styles.cardLabel}>음역대 분류 8가지</label>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
+                <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
                   ⓘ 측정 범위의 중간점과 가장 가까운 분류를 고르는 <strong>간이 분류</strong>로, 음색·성구 전환점은 반영하지 않습니다. 참고용으로만 보세요.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -657,17 +657,17 @@ export default function VocalRangeClient() {
                         borderRadius: 'var(--radius-s)', padding: '8px 14px',
                         display: 'grid', gridTemplateColumns: '1fr auto auto',
                         gap: 10, alignItems: 'center',
-                        fontSize: 13, fontFamily: 'var(--font-sans)',
+                        fontSize: 15, fontFamily: 'var(--font-sans)',
                         opacity: isCurrent ? 1 : 0.7,
                       }}>
                         <span style={{ color: 'var(--text)', fontWeight: isCurrent ? 700 : 600 }}>
                           {r.name}{isCurrent && ' ←'}
-                          <small style={{ display: 'block', color: 'var(--muted)', fontSize: 11, fontWeight: 400 }}>{r.examples}</small>
+                          <small style={{ display: 'block', color: 'var(--muted)', fontSize: 13, fontWeight: 400 }}>{r.examples}</small>
                         </span>
-                        <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 11, color: 'var(--text)' }}>
+                        <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 13, color: 'var(--text)' }}>
                           {r.low}~{r.high}
                         </span>
-                        <span style={{ fontSize: 11, color: 'var(--muted)' }}>{r.gender === 'male' ? '♂' : r.gender === 'female' ? '♀' : '·'}</span>
+                        <span style={{ fontSize: 13, color: 'var(--muted)' }}>{r.gender === 'male' ? '♂' : r.gender === 'female' ? '♀' : '·'}</span>
                       </div>
                     )
                   })}
@@ -680,7 +680,7 @@ export default function VocalRangeClient() {
                 <div className={styles.card}>
                   <label className={styles.cardLabel}>
                     음역상 부를 수 있는 후보곡 ({songMatches.length}곡)
-                    <span style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>키 ±6 시뮬</span>
+                    <span style={{ fontSize: 13, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>키 ±6 시뮬</span>
                   </label>
                   <div className={styles.songList}>
                     <div className={`${styles.songRow} ${styles.headerRow}`}>
@@ -710,7 +710,7 @@ export default function VocalRangeClient() {
                       )
                     })}
                   </div>
-                  <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
                     ⓘ 본 매칭은 단순 음역 비교 결과이며, 실제 노래 난이도는 멜로디·리듬·발성 기교에 따라 다릅니다. 키 변경은 노래방 ±6 키 기준입니다.
                   </p>
                 </div>

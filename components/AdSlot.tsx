@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
 import { adsAllowed, ADSENSE_CLIENT_ID } from '@/lib/ads'
 import { useAdsSuppressed } from '@/components/AutoAds'
 
-type AdSlotPosition = 'in-article' | 'sidebar' | 'footer' | 'between-tools' | 'result-below'
+type AdSlotPosition = 'in-article' | 'sidebar' | 'footer' | 'between-tools' | 'result-below' | 'multiplex'
 
 interface AdSlotProps {
   /** 애드센스 슬롯 ID (data-ad-slot 숫자) — 광고 단위 생성 후 채움. 없으면 프로덕션에서 렌더링 X */
@@ -72,16 +72,26 @@ export default function AdSlot({ slotId, position, minHeight = 250 }: AdSlotProp
   // (자동광고 스크립트가 페이지 적절한 위치에 광고를 직접 게재합니다.)
   if (!showIns) return null
 
-  // 프로덕션 + 슬롯 ID 보유: 실제 애드센스 디스플레이 광고 단위 렌더링
+  // 프로덕션 + 슬롯 ID 보유: 실제 애드센스 광고 단위 렌더링 — 형식은 자리별 표준 코드(인아티클·멀티플렉스·디스플레이)
+  // 모든 수동 광고 자리에 '광고' 표시와 위아래 구분선(/ads-policy 약속 — 계산기·추천 도구로 오해하지 않게)
+  const format =
+    position === 'in-article' ? { 'data-ad-layout': 'in-article', 'data-ad-format': 'fluid' }
+    : position === 'multiplex' ? { 'data-ad-format': 'autorelaxed' }
+    : { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' }
   return (
-    <ins
-      className="adsbygoogle"
-      data-ad-client={ADSENSE_CLIENT_ID}
-      data-ad-slot={slotId}
-      data-ad-format="auto"
-      data-full-width-responsive="true"
-      data-ad-position={position}
-      style={{ display: 'block', minHeight, margin: '24px 0' }}
-    />
+    <aside
+      aria-label="광고"
+      style={{ margin: '28px 0', padding: '8px 0 12px', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
+    >
+      <p style={{ margin: '0 0 6px', fontSize: 12, lineHeight: 1.5, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>광고</p>
+      <ins
+        className="adsbygoogle"
+        data-ad-client={ADSENSE_CLIENT_ID}
+        data-ad-slot={slotId}
+        data-ad-position={position}
+        {...format}
+        style={{ display: 'block', minHeight, textAlign: position === 'in-article' ? 'center' : undefined }}
+      />
+    </aside>
   )
 }

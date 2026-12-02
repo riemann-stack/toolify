@@ -3,7 +3,7 @@
    youtil.kr — 전역 스타일 · Trust Ledger (FINAL_SPEC §4 · §7 · §8)
    순서: ① UI 키트 import ② :root 토큰 ③ [data-cat] 스코프 ④ 기본 요소·유틸 ⑤ 레거시 호환
    - 폰트는 app/layout.tsx <head>의 비차단 <link>로 로드 (next/font 금지 — 인라인 fontFamily 실명 참조와 비호환).
-     Pretendard Variable 은 전역, JetBrains Mono 는 app/tools/dev/layout.tsx 에서만.
+     IBM Plex Sans KR(본문)·DM Mono(숫자) 는 전역(2026-12~), JetBrains Mono 는 app/tools/dev/layout.tsx 에서만.
    - 레거시 토큰 이름은 전부 유지하고 값만 교체(개명 금지). 신규 토큰은 NEW 표기.
    - 대비값은 이 파일의 :root 를 파싱하는 contrast 스크립트로 재계산 (WCAG 2.x 상대휘도, 신규 실패 0).
      현재는 작업용 scratchpad 스크립트 — scripts/contrast.mjs 로 이관 예정. 레거시 알려진 미달 1쌍은 아래 --accent-dim 주석 참조.
@@ -121,9 +121,9 @@
   --paper-ink-faint: var(--muted);
 
   /* ── Type (§6.1) — 인라인 fontFamily 실명 대신 이 변수를 쓴다 ─── */
-  --font-sans:    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; /* NEW */
-  --font-display: var(--font-sans); /* NEW — 제목·강조 (현재는 sans와 동일, 추후 분리 여지) */
-  --font-num:     var(--font-sans); /* NEW — 숫자 맥락 (tnum과 함께). 구 'Inter','SF Mono' 숫자 표시 대체 — 모노로 바뀌지 않게 */
+  --font-sans:    'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; /* 2026-12: Pretendard → IBM Plex Sans KR */
+  --font-display: var(--font-sans); /* 제목·강조 (현재는 sans와 동일) */
+  --font-num:     'DM Mono', 'IBM Plex Sans KR', ui-monospace, 'SF Mono', Menlo, 'Apple SD Gothic Neo', 'Noto Sans KR', monospace; /* 2026-12: 결과 큰 숫자·영수증 숫자. 굵기는 400·500만 있다(700 이상은 가짜 굵기 → 500을 쓴다) */
   --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'D2Coding', monospace; /* JetBrains 는 /tools/dev 에서만 로드 — 그 밖은 시스템 모노 */
 
   /* ── Radius (§7) ──────────────────────────────────────────── */
@@ -220,6 +220,9 @@ a { color: inherit; text-decoration: none; }
      신규 컴포넌트는 굵기를 명시 — 목업·components/ AST 스캔 영향 0. 굵기 상속이 필요하면 해당 클래스에 font-weight: inherit */
 button { font: inherit; font-weight: 400; line-height: normal; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 input, select, textarea { font: inherit; font-weight: 400; line-height: normal; color: inherit; }
+/* 입력칸은 줄(flex·grid) 안에서 줄어들 수 있게 — 기본 min-width:auto(글꼴 기준 고유 너비, size=20자)가
+   좁은 화면(360px)에서 '입력칸 + 단위' 줄을 화면 밖으로 밀어내던 문제(2026-12 글꼴 교체 때 4개 도구에서 확인) */
+input:not([type='checkbox']):not([type='radio']):not([type='range']), select { min-width: 0; }
 table { border-collapse: collapse; }
 img, video { max-width: 100%; height: auto; }
 ::selection { background: var(--accent-line); color: var(--text); }

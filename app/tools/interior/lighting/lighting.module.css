@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -27,8 +27,10 @@
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
-  padding: 10px 6px;
-  font-size: 13px;
+  padding: 10px 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -56,7 +58,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -66,14 +68,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -91,7 +93,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -174,10 +176,10 @@
 .smallInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 
 .areaShow {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   margin-top: 6px;
   font-family: var(--font-sans);
@@ -190,7 +192,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -218,7 +220,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -234,7 +236,7 @@
 }
 .spaceBtn span.icon { font-size: 18px; margin-bottom: 2px; }
 .spaceBtn small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -278,14 +280,14 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
 }
-.intensityBtn small { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 11px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
+.intensityBtn small { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 13px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
   .intensityBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .intDim       { border-color: rgba(155,89,182,0.40); }
@@ -309,7 +311,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -318,7 +320,7 @@
 }
 .lightTypeBtn small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
   font-weight: 600;
@@ -334,7 +336,7 @@
 
 .ltBadge {
   display: inline-block;
-  font-size: 11px;
+  font-size: 13px;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   margin-top: 4px;
@@ -357,7 +359,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -373,11 +375,11 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 14px;
 }
 .ledRoom {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
   font-weight: 400;
@@ -398,7 +400,7 @@
   text-align: center;
   animation: fadeUp 0.3s ease;
 }
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
   font-family: var(--font-sans);
   font-size: clamp(40px, 9vw, 56px);
@@ -408,7 +410,7 @@
   line-height: 1;
 }
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 .heroSubAccent { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
 
 @keyframes fadeUp {
@@ -420,7 +422,7 @@
 .analysisTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .analysisTable td {
   padding: 9px 8px;
@@ -463,13 +465,13 @@
 .recOption:nth-child(2) { border-left-color: var(--cyan-600); }
 .recOption:nth-child(3) { border-left-color: var(--amethyst); }
 .recOptionTitle {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 700;
   font-family: var(--font-sans);
 }
 .recOptionDesc {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -506,14 +508,14 @@
 .colorTempLabels {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
 }
 .colorTempInfo {
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -545,7 +547,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 8px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -568,7 +570,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -579,7 +581,7 @@
   display: block;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 2px;
 }@media (hover: hover) {
   .bulbBtn:hover { color: var(--text); border-color: var(--border-hover); }
@@ -601,7 +603,7 @@
 .convertTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .convertTable th, .convertTable td {
   padding: 10px 10px;
@@ -610,7 +612,7 @@
 }
 .convertTable th:first-child, .convertTable td:first-child { text-align: left; }
 .convertTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -636,7 +638,7 @@
   border-radius: var(--radius-card);
   padding: 18px 22px;
 }
-.savingLead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.savingLead { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
 .savingBars {
   display: flex;
   flex-direction: column;
@@ -647,7 +649,7 @@
   grid-template-columns: 80px 1fr auto;
   gap: 12px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
 }
 .savingBarName {
   color: var(--text);
@@ -670,13 +672,13 @@
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--text);
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
 .savingDelta {
   margin-top: 14px;
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.7;
@@ -692,7 +694,7 @@
 .guideTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .guideTable th, .guideTable td {
   padding: 10px 10px;
@@ -700,7 +702,7 @@
   text-align: left;
 }
 .guideTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -715,7 +717,7 @@
 }
 .guideTable td:nth-child(3) {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -735,7 +737,7 @@
 .lkMood    { border-left: 3px solid var(--amethyst); }
 
 .lkTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   margin-bottom: 6px;
 }
@@ -744,7 +746,7 @@
 .lkMood    .lkTitle { color: var(--purple-600); }
 
 .lkBody {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.85;
 }
@@ -756,7 +758,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -767,3 +769,5 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+/* 2026-12 글자 크기 상향 — 탭 세 개가 360px에서도 한 줄에 들어가게 */
+@media (max-width: 380px) { .tabBtn { font-size: 13px; padding: 10px 2px; } }

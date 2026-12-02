@@ -41,8 +41,9 @@
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
 - 색은 토큰만: `var(--accent)`(#1F5EF0, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 흰 배경 텍스트 AA). 신규 hex 추가 금지. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰.
 - **토큰 정의 파일(`app/globals.css`, `app/styles/`)은 색 치환 코드모드 대상에서 제외**(`--x: var(--x)` 순환 = 사이트 전체 색 무효 사고, 78ecd9a).
-- 서체: `var(--font-sans)`(Pretendard Variable) · `var(--font-num)` · `var(--font-mono)`(JetBrains Mono는 /tools/dev에서만 로드). 인라인 fontFamily 실명 금지.
+- 서체(2026-12~): `var(--font-sans)`(IBM Plex Sans KR 400·500·600·700) · `var(--font-num)`(DM Mono 400·500 — 결과 큰 숫자·D-day·영수증 숫자, 굵기는 500까지만) · `var(--font-mono)`(JetBrains Mono는 /tools/dev에서만 로드). 인라인 fontFamily 실명 금지. 둘 다 Google Fonts(layout `<head>`의 비차단 `<link>`).
 - radius: `--radius-xs(6)/s(8)/m(12)/card(16)/lg(20)/pill(999px)`. 간격은 짝수 px. 글자 크기는 정수 px(하프픽셀 금지) — 캡션 하한 11, 보조 13, 본문 16(가이드), 도구 H1 `clamp(28px, 6vw, 36px)`.
+  - 계산기 영역(2026-12~): 입력 라벨·칩·탭 14~15px, 도움말 13px 이상, 11px는 쓰지 않는다. 인기 도구 11곳(연봉·화폐가치·라면·키·음역대·자산·음력·조명·연호·회선·전역일)은 이 기준으로 올렸다 — 새 도구도 이 기준, 360px에서 칩·탭이 한 줄에 들어가는지 확인.
 - 본문 폭 2종: 760px 기본 / 880px 와이드(표·에디터형). 결과 히어로 숫자: `clamp(44px, 11vw, 72px)` + 단위 0.36em (`ResultHero`).
 - 솔리드 버튼 배경은 `--accent-strong` + 흰 글자. UI 키트는 전역 `ui-` 클래스(`app/styles/ui.css`).
 - 하단 고정 UI(토스트·스티키 바)는 모바일 하단 탭바 높이만큼 띄운다: `bottom: calc(var(--bottom-nav-h, 0px) + Npx)`.
@@ -51,6 +52,7 @@
 - FAQ: `<Faq items={FAQ_LD} />` (JSON-LD+화면 동시 렌더). 면책: `<Disclaimer variant sources open>` — 계산기 위(도구 영역)에서는 `open` 쓰지 않기(모바일 첫 화면에서 입력칸이 밀림). 구분선: `<GuideDivider />`. 시간 민감 수치: `<UpdatedMeta>` (기준일+공식 출처 필수).
 - 표는 `.tableScroll` 래퍼 또는 `<DataFigure>` (가로 스크롤+섀도 힌트). html/body가 `overflow-x: clip`이라 넘친 요소는 스크롤되지 않고 잘린다 — 360px에서 확인.
 - `ResultHero`(주 결과, `role="status"` 포함) · `Callout` · `RelatedTools` · `SourceNotes`(ToolPage가 자동 삽입).
+- 결과 공유(2026-12): `<ShareResult card path params text fileName note?>` — 결과 아래 [결과 이미지 공유][링크 공유][링크 복사]. 이미지는 `lib/shareCard.ts`가 사이트 토큰으로 그리는 1080×1350 영수증 카드(결과가 바뀌면 미리 그려 두고 누르는 순간 공유 시트로 — 사파리 제한). 링크 쿼리는 도구가 `useUrlParams`(`components/useUrlParams.ts`, 마운트 뒤 1회·허용 값만, localStorage 복원 effect보다 뒤에 선언)로 읽는다. 개인 금액(자산·연봉 등)은 card·params에 넣지 않고 note로 알린다. 지금 붙은 도구: 키 백분위·자산 순위·화폐가치·전역일.
 
 ## localStorage
 - 키: `youtil:<도구slug>:<용도>-v<n>`. 호출은 `typeof window` 가드 + try/catch 필수. `JSON.parse` 결과는 Array.isArray/enum 검증 후 사용 (무검증 `as T` 금지). 기존 키 개명 금지(데이터 유실 — 병합으로 옮긴 도구도 원래 키 유지). 즐겨찾기·최근은 `lib/userNav.ts`(`youtil:nav:v1`).
@@ -66,4 +68,4 @@
 - 커밋 전 `npx tsc --noEmit && npm test && npm run build`. CI(`.github/workflows/ci.yml`)도 tsc·test·build를 돈다.
 - 기계적 일괄 변경(코드모드 등) 커밋은 제목에 `[skip-lastmod]` — 안 붙이면 전 도구의 '최종 업데이트'·dateModified·sitemap lastmod가 그날로 바뀐다. 내용 변경과 섞지 말 것. 그 뒤 `node scripts/build-tool-meta.mjs --write`·`npm run gen:lastmod`.
 - main 푸시 = Vercel 자동 배포(~2-5분). 라이브 검증: HTML이 한 줄이므로 `grep -o | wc -l` 사용(`grep -c` 금지), React 주석 마커(`<!-- -->`)가 동적 텍스트를 쪼갬, RSC 페이로드로 콘텐츠 2회+ 출현.
-- 폰트는 layout `<head>` `<link>` — next/font 전환 금지.
+- 폰트는 layout `<head>` `<link>`(Google Fonts: IBM Plex Sans KR + DM Mono) — next/font 전환 금지.

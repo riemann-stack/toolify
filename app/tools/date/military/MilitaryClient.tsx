@@ -2,6 +2,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams, numParam } from '@/components/useUrlParams'
 import styles from './military.module.css'
 
 /* ─────────────────────────────────────────────────────────
@@ -157,6 +159,21 @@ export default function MilitaryClient() {
 
   /* 복사 피드백 */
   const [copied, setCopied] = useState(false)
+
+  /* 공유 링크(?e=2026-06-02&s=army)로 열면 같은 입대일·복무 형태로 — 마운트 뒤 1회, 허용 값만 */
+  useUrlParams((p) => {
+    const e = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.get('e') ?? '')
+    if (e) {
+      const y = Number(e[1]), mo = Number(e[2]), d = Number(e[3])
+      if (y >= 1990 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= daysInMonth(y, mo)) {
+        setEnlistY(y); setEnlistM(mo); setEnlistD(d)
+      }
+    }
+    const svc = p.get('s')
+    if (svc && (svc === 'custom' || SERVICE_TYPES.some(t => t.id === svc))) setServiceId(svc)
+    const c = numParam(p, 'c', 1, 60)
+    if (svc === 'custom' && c !== null && Number.isInteger(c)) { setCustomMonths(c); setCustomMonthsText(String(c)) }
+  })
 
   /* ─── 복무 개월 계산 ─── */
   const serviceMonths = serviceId === 'custom'
@@ -692,6 +709,27 @@ export default function MilitaryClient() {
             )}{' '}
             정확한 {result.endTerm === '전역' ? '전역일' : `${result.endTerm}일`}은 복무기관·소속 부대 또는 병무청에 확인하세요.
           </div>
+
+          {/* 결과 공유 — 입대일·복무 형태를 링크에 담는다(기준일은 받은 사람의 오늘) */}
+          <ShareResult
+            card={{
+              tool: '군대 전역일 계산기',
+              context: `${serviceLabel} · ${fmtISO(result.enlist)} 입대`,
+              label: result.countdown.toDischarge > 0 ? `${result.endTerm}까지` : result.countdown.toDischarge === 0 ? `오늘 ${result.endTerm}` : `${result.endTerm}하고`,
+              value: result.countdown.toDischarge > 0 ? `D-${result.countdown.toDischarge}` : result.countdown.toDischarge === 0 ? 'D-DAY' : `D+${-result.countdown.toDischarge}`,
+              lines: [
+                { label: `${result.endTerm}일`, value: fmtKR(result.discharge) },
+                { label: '복무율', value: `${result.progress.toFixed(1)}% · ${result.passedDays}/${result.totalDays}일` },
+              ],
+              basis: '입대일을 1일차로 센 복무 일수 기준 · 연장 사유는 반영하지 않음',
+            }}
+            path="/tools/date/military"
+            params={{ e: fmtISO(result.enlist), s: serviceId, c: serviceId === 'custom' ? serviceMonths : undefined }}
+            text={result.countdown.toDischarge > 0
+              ? `${result.endTerm}까지 D-${result.countdown.toDischarge} · 복무율 ${result.progress.toFixed(1)}%`
+              : `${result.endTerm}일 ${fmtISO(result.discharge)}`}
+            fileName="youtil-military"
+          />
 
           <button type="button" className={`${styles.copyBtn} ${copied ? styles.copied : ''}`} onClick={handleCopy}>
             {copied ? '✓ 복사 완료' : '결과 텍스트 복사'}

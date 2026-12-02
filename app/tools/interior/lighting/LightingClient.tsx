@@ -274,10 +274,10 @@ export default function LightingClient() {
     const VBW = 360, VBH = 220, padding = 32
     const w = dims.width, l = dims.length
     if (w <= 0 || l <= 0) {
-      return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>유효한 면적을 입력하세요 (가로·세로 &gt; 0)</p>
+      return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>유효한 면적을 입력하세요 (가로·세로 &gt; 0)</p>
     }
     if (calc.lightCount > 40) {
-      return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6 }}>조명 <strong style={{ color: 'var(--accent)' }}>{calc.lightCount}개</strong> — 개수가 많아 배치도는 생략합니다. 공간을 나눠 구역별로 분산 설치하세요.</p>
+      return <p style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: 15, lineHeight: 1.6 }}>조명 <strong style={{ color: 'var(--accent)' }}>{calc.lightCount}개</strong> — 개수가 많아 배치도는 생략합니다. 공간을 나눠 구역별로 분산 설치하세요.</p>
     }
     const ratio = w / l
     let drawW = VBW - padding * 2
@@ -416,9 +416,9 @@ export default function LightingClient() {
                 </button>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
               현재 선택 — <strong style={{ color: 'var(--text)' }}>{space.name}</strong> 권장 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{space.range}</strong>
-              <br /><span style={{ fontSize: 11 }}>※ KS A 3011(조도 기준)을 가정용으로 참고한 대표 중앙값입니다. 실제 권장값은 작업·연령·취향에 따라 달라집니다.</span>
+              <br /><span style={{ fontSize: 13 }}>※ KS A 3011(조도 기준)을 가정용으로 참고한 대표 중앙값입니다. 실제 권장값은 작업·연령·취향에 따라 달라집니다.</span>
             </p>
           </div>
 
@@ -499,7 +499,7 @@ export default function LightingClient() {
                 <tr><td>필요 광량 대비 설치 광량</td><td>{fmt(calc.totalLumens > 0 ? (calc.installedLumens / calc.totalLumens) * 100 : 0)}% {calc.lightCount === 0 ? '' : calc.installedLux <= calc.targetLux * 1.4 ? '✅ 적정' : '⚠️ 과다(권장보다 밝음)'}</td></tr>
               </tbody>
             </table>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 이 계산은 조명률(등에서 나온 빛이 바닥·책상 높이까지 닿는 비율)을 1로 둔 약식입니다. 실제 작업면 조도는 천장 높이와 벽·천장 마감에 따라 이보다 30~50% 낮게 나오는 경우가 많으니, 어둡게 느껴지면 한 단계 밝은 제품을 고르거나 보조 조명을 더하세요.
             </p>
           </div>
@@ -622,13 +622,13 @@ export default function LightingClient() {
                       <td>{r.name}</td>
                       <td>{r.lmPerW}lm/W</td>
                       <td>{r.w.toFixed(1)}W</td>
-                      <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, color: 'var(--muted)', fontSize: 11 }}>{r.lifespan}</td>
+                      <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, color: 'var(--muted)', fontSize: 13 }}>{r.lifespan}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
               ※ 평균 효율값 기준. 백열등은 와트에 따라 10~16 lm/W로 변동하므로(예: 시장 표준 60W ≈ 800lm) 아래 빠른 참조표와 약간 다를 수 있습니다.
             </p>
           </div>
@@ -665,7 +665,7 @@ export default function LightingClient() {
               LED 절감액 — <strong>{fmt(annualCost.saving)}원/년</strong>
               {annualCost.incCost > 0 && <> (약 <strong>{fmt((annualCost.saving / annualCost.incCost) * 100, 0)}%</strong> 절감)</>}
             </p>
-            <p style={{ fontSize: 11, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
               ※ 단순 참고 단가입니다. 주택용 전력량요금은 누진 구간에 따라 {KEPCO_RESIDENTIAL_TIER_KRW[0]}원·{KEPCO_RESIDENTIAL_TIER_KRW[1]}원·{KEPCO_RESIDENTIAL_TIER_KRW[2]}원/kWh로 오르며(한전 주택용 저압), 기후환경·연료비조정요금과 부가세는 별도입니다.
             </p>
           </div>
@@ -720,7 +720,7 @@ export default function LightingClient() {
                 </p>
               </div>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
               💡 <strong style={{ color: 'var(--accent)' }}>권장 비율</strong>: 메인 70% + 보조 20% + 무드 10%
             </p>
           </div>

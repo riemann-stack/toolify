@@ -1,7 +1,7 @@
 'use client'
 
 /* /tools/dev 전용 JetBrains Mono 로더 (FINAL_SPEC §6.2).
-   - 전역 폰트(Pretendard Variable)는 app/layout.tsx <head>에서 비차단 로드. 모노는 개발자 도구에서만 받는다
+   - 전역 폰트(IBM Plex Sans KR·DM Mono)는 app/layout.tsx <head>에서 비차단 로드. 모노는 개발자 도구에서만 받는다
      → 그 밖의 페이지에서 var(--font-mono) 는 SF Mono·Menlo·Consolas·D2Coding 등 시스템 모노로 렌더된다.
    - 비차단: SSR 때 preconnect·preload(as=style) 힌트만 <head>에 내보내 조기 fetch 하고,
      적용은 effect 가 삽입하는 stylesheet(스크립트 삽입 = 렌더 비차단)로 한다. 같은 URL이라 캐시 1회.

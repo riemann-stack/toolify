@@ -3,7 +3,7 @@
 .rh { margin-top: 12px; scroll-margin-top: calc(var(--header-h) + 16px); }
 .rhHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .rhLabel { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted-strong); }
-.rhNum { margin-top: 4px; font-size: clamp(44px, 11vw, 72px); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rhNum { margin-top: 4px; font-family: var(--font-num); font-size: clamp(44px, 11vw, 72px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .rhUnit { margin-left: 4px; font-size: 0.36em; font-weight: 600; letter-spacing: 0; color: var(--muted-strong); }
 .rhSub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; font-size: 15px; color: var(--muted-strong); }
 .rhSub b { color: var(--text); font-weight: 600; }

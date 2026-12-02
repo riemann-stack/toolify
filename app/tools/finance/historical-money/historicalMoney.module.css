@@ -13,7 +13,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -23,7 +23,7 @@
 .cardHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -39,7 +39,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 12px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--muted);
@@ -47,7 +47,7 @@
   transition: all 0.12s;
   white-space: nowrap;
 }
-@media (max-width: 380px) { .dirBtn { font-size: 12px; padding: 11px 6px; } }
+@media (max-width: 380px) { .dirBtn { font-size: 14px; padding: 11px 6px; } }
 @media (hover: hover) { .dirBtn:hover { color: var(--text); border-color: var(--border-hover); } }
 .dirBtnActive {
   background: var(--accent-dim);
@@ -67,13 +67,13 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   font-family: var(--font-sans);
 }
 .fieldHint {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -108,7 +108,7 @@
 .yearInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .yearInput:focus { border-color: var(--accent); }
 .sliderHead span {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -154,7 +154,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 4px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -185,7 +185,7 @@
 }
 .heroIn, .heroOut { min-width: 0; }
 .heroLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -203,7 +203,7 @@
 .heroSmall strong { color: var(--accent); }
 .heroSmall small {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 500;
   font-family: var(--font-sans);
@@ -216,9 +216,9 @@
   font-family: var(--font-sans);
 }
 .heroBig {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 9vw, 56px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   line-height: 1;
   letter-spacing: -1.5px;
@@ -231,7 +231,7 @@
   margin-left: 6px;
 }
 .heroNote {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 6px;
   font-family: var(--font-sans);
@@ -253,7 +253,7 @@
 }
 .tlYear {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -275,14 +275,14 @@
 }
 .tlVal {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .tlVal small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: 2px;
   font-weight: 500;
@@ -310,7 +310,7 @@
 }
 .priceEmoji { font-size: 20px; line-height: 1; }
 .priceName {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   font-family: var(--font-sans);
@@ -323,7 +323,7 @@
 }
 .priceRow > div { min-width: 0; }
 .priceYear {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -337,13 +337,13 @@
   line-height: 1.2;
 }
 .priceVal small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
   margin-left: 2px;
 }
 .priceConv {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -357,7 +357,7 @@
   font-weight: 700;
 }
 .priceNote {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -385,7 +385,7 @@
 .era_hwan    { background: rgba(217,119,6,0.18);  border: 1px solid rgba(217,119,6,0.30); }
 .era_won     { background: rgba(16,185,129,0.18);  border: 1px solid rgba(16,185,129,0.30); }
 .eraLabel {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 2px;
@@ -394,7 +394,7 @@
 .era_hwan .eraLabel    { color: var(--amber-600); }
 .era_won .eraLabel     { color: var(--emerald-600); }
 .eraYears {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -415,7 +415,7 @@
 }
 .reformDate {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
@@ -428,13 +428,13 @@
   margin-bottom: 4px;
 }
 .reformTitle strong {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
 }
 .reformRatio {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
   background: var(--bg2);
@@ -443,7 +443,7 @@
 }
 .reformDesc {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   font-family: var(--font-sans);

@@ -10,7 +10,7 @@
 }
 .cardLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -39,7 +39,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 12px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -53,7 +53,7 @@
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 5px; }
-.fieldLabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -81,7 +81,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 30px 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   outline: none;
@@ -92,7 +92,7 @@
   background-position: right 10px center;
 }
 .select:focus { border-color: var(--accent); }
-.selectHint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+.selectHint { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
 
 .inputHead {
   display: flex;
@@ -108,7 +108,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -122,7 +122,7 @@
 
 .inputUnitRow { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .field .inputUnitRow { margin-top: 0; }
-.unit { font-size: 13px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.unit { font-size: 15px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
 
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .preset {
@@ -134,7 +134,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -147,7 +147,7 @@
 
 .echo {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent);
   font-weight: 700;
   font-family: var(--font-sans);
@@ -163,7 +163,7 @@
   text-align: center;
 }
 @media (max-width: 600px) { .hero { padding: 18px 14px; border-radius: var(--radius-m); } }
-.heroLabel { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.heroLabel { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
 .heroValue {
   font-family: var(--font-sans);
   font-size: clamp(26px, 6vw, 40px);
@@ -174,10 +174,10 @@
 }
 .heroValue strong {
   color: var(--accent);
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
 }
-.heroSub { font-size: 13px; color: var(--muted); margin: 0; }
+.heroSub { font-size: 15px; color: var(--muted); margin: 0; }
 .heroSub strong { color: var(--text); font-family: var(--font-sans); }
 .estTag {
   display: inline-block;
@@ -186,7 +186,7 @@
   border-radius: var(--radius-pill);
   background: rgba(217, 119, 6, 0.12);
   color: var(--amber-600);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   vertical-align: middle;
 }
@@ -220,7 +220,7 @@
 .barMarkerLabel {
   position: absolute;
   top: 47px; left: 0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
@@ -229,7 +229,7 @@
 .barAxis {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -238,7 +238,7 @@
 .refTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   table-layout: fixed;
 }
 .refTable td {
@@ -247,7 +247,7 @@
   color: var(--text);
   word-break: keep-all;
 }
-.refTable td:first-child { width: 52%; font-size: 13px; color: var(--muted); }
+.refTable td:first-child { width: 52%; font-size: 15px; color: var(--muted); }
 .refTable td:nth-child(2) {
   text-align: right;
   font-family: var(--font-sans);
@@ -266,7 +266,7 @@
   background: var(--bg3);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.4;
 }
@@ -278,7 +278,7 @@
   border-radius: 50%;
   background: var(--bg2);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 .goalDone { background: rgba(5, 150, 105, 0.08); }
@@ -291,7 +291,7 @@
   border: 1px solid rgba(217, 119, 6, 0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
 }
