@@ -10,9 +10,27 @@
 .ui-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px; box-shadow: 0 1px 2px rgba(25, 31, 40, 0.04); }
 @media (max-width: 640px) { .ui-card { padding: 20px; } }
 
+/* ── 영수증 결과 카드 (2026-12 리디자인 2단계) — 주 결과 컨테이너에 덧붙인다: 아래 끝은 톱니로 찢긴 종이, 그 위에 절취선.
+   모듈의 배경·테두리(틴트·그라데이션)를 덮어 인기 도구의 결과 카드를 한 모양으로 맞춘다 → 특이도 0,2,0(.ui-receipt.ui-receipt).
+   - 톱니는 mask(16px 간격, 깊이 8px)라 뒤에 무엇이 있든 그 바탕이 비친다(종이 위·카드 위 어디서나 맞음). 그림자는 마스크에 잘려 쓰지 않는다.
+   - 아래 여백 34px(모바일 30px) = 톱니 8 + 절취선 자리. 컨테이너에 position: relative 를 준다(절취선 ::after). */
+.ui-receipt.ui-receipt {
+  position: relative;
+  background: var(--bg2);
+  border: 1px solid var(--border-hover);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: 34px;
+  box-shadow: none;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+.ui-receipt.ui-receipt::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 18px; border-top: 1.5px dashed var(--border-hover); pointer-events: none; }
+@media (max-width: 640px) { .ui-receipt.ui-receipt { padding-bottom: 30px; border-radius: var(--radius-m) var(--radius-m) 0 0; } .ui-receipt.ui-receipt::after { bottom: 16px; } }
+
 /* ── 세그먼트 탭 (role=tablist / tab / aria-selected) ── */
 .ui-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--bg3); border-radius: var(--radius-m); }
-.ui-seg > button { height: 40px; min-height: 0; border-radius: var(--radius-s); font-size: 15px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
+.ui-seg > button { height: 40px; min-height: 0; border-radius: var(--radius-s); font-size: 15px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s, scale var(--motion-press) var(--motion-ease-out); }
 @media (hover: hover) { .ui-seg > button:hover { color: var(--text); } }
 .ui-seg > button[aria-selected='true'] { background: var(--bg2); color: var(--text); box-shadow: var(--shadow-pop); }
 
@@ -50,7 +68,7 @@
 
 /* ── 칩·프리셋 (aria-pressed) — 선택 시 체크 아이콘 = 색 외 단서 ── */
 .ui-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.ui-chip { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; min-height: 0; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-hover); background: var(--bg2); font-size: 14px; font-weight: 500; color: var(--muted-strong); white-space: nowrap; transition: border-color .15s, background .15s; }
+.ui-chip { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; min-height: 0; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-hover); background: var(--bg2); font-size: 14px; font-weight: 500; color: var(--muted-strong); white-space: nowrap; transition: border-color .15s, background .15s, scale var(--motion-press) var(--motion-ease-out); }
 .ui-chip::after { content: ''; position: absolute; inset: -2px -2px; } /* 히트 영역 44 확보 */
 @media (hover: hover) { .ui-chip:hover { border-color: var(--muted); color: var(--text); } }
 .ui-chip[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
@@ -98,7 +116,7 @@
 }
 
 /* ── 버튼 ───────────────────────────────────────────── */
-.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 20px; border-radius: var(--radius-m); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: background .15s, border-color .15s; }
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 20px; border-radius: var(--radius-m); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: background .15s, border-color .15s, scale var(--motion-press) var(--motion-ease-out); }
 .ui-btn-primary { background: var(--accent-strong); color: var(--gray-0); }          /* 흰 5.36 · 카드당 1개 */
 @media (hover: hover) { .ui-btn-primary:hover { background: var(--accent-hover); } }                     /* 흰 6.81 */
 .ui-btn-secondary { background: var(--bg3); color: var(--text); }

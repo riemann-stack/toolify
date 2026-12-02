@@ -24,10 +24,25 @@ const RAIL_MQ = '(min-width: 1200px)'
 const MAX_SCAN = 400
 const RESCAN_MS = 250
 
+/** 숫자 굴리기(components/RollingNumber, data-rn=값)는 안의 0~9 띠 대신 그 값을 글자로 센다 */
+const RN = 'data-rn'
 function ownText(el: Element): string {
   let t = ''
-  el.childNodes.forEach(n => { if (n.nodeType === 3) t += n.textContent ?? '' })
+  el.childNodes.forEach(n => {
+    if (n.nodeType === 3) t += n.textContent ?? ''
+    else if (n.nodeType === 1 && (n as Element).hasAttribute(RN)) t += (n as Element).getAttribute(RN) ?? ''
+  })
   return t.replace(/\s+/g, ' ').trim()
+}
+/** 읽을 글자 — textContent와 같되 숫자 굴리기는 값 하나로 */
+function readText(node: Node): string {
+  if (node.nodeType === 3) return node.textContent ?? ''
+  if (node.nodeType !== 1) return ''
+  const rn = (node as Element).getAttribute(RN)
+  if (rn != null) return rn
+  let t = ''
+  node.childNodes.forEach(n => { t += readText(n) })
+  return t
 }
 function visible(el: Element): boolean {
   return el.getClientRects().length > 0
@@ -37,7 +52,7 @@ function findTarget(region: Element): HTMLElement | null {
   const labeled = region.querySelector<HTMLElement>('[data-result-label]')
   if (labeled && visible(labeled)) return labeled
   for (const el of Array.from(region.querySelectorAll<HTMLElement>('[role="status"]'))) {
-    if (visible(el) && DIGIT.test(el.textContent ?? '')) return el
+    if (visible(el) && DIGIT.test(readText(el))) return el
   }
   return null
 }
@@ -48,7 +63,7 @@ function pick(target: HTMLElement): Pick {
   let bestSize = -1
   const all = [target, ...Array.from(target.querySelectorAll('*')).slice(0, MAX_SCAN)]
   for (const el of all) {
-    if (!DIGIT.test(ownText(el)) || !visible(el)) continue
+    if (el.parentElement?.closest(`[${RN}]`) || !DIGIT.test(ownText(el)) || !visible(el)) continue
     const size = parseFloat(getComputedStyle(el).fontSize) || 0
     if (size > bestSize) { best = el; bestSize = size }
   }
@@ -63,7 +78,7 @@ function pick(target: HTMLElement): Pick {
 }
 /** 고른 요소에서 숫자·단위 읽기(비용 작음 — 텍스트만) */
 function read(p: Pick): Mirror | null {
-  let text = (p.best.textContent ?? '').replace(/\s+/g, ' ').trim()
+  let text = readText(p.best).replace(/\s+/g, ' ').trim()
   if (text.length > 28) text = ownText(p.best)
   if (!text || !DIGIT.test(text)) return null
   if (text.length > 28) text = text.slice(0, 27) + '…'

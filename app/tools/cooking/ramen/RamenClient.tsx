@@ -4,6 +4,7 @@ import Disclaimer from '@/components/Disclaimer'
 import Link from 'next/link'
 import { useState, useMemo } from 'react'
 import styles from './ramen.module.css'
+import RollingNumber from '@/components/RollingNumber'
 import {
   RAMEN_TYPES,
   MULTI_RAMEN_ADJUSTMENT,
@@ -230,9 +231,9 @@ export default function RamenClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={`${styles.hero} ${styles.heroAccent}`} role="status">
+              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>권장 물양</div>
-                <div className={styles.heroNum}>{formatWater(result.recommendedWater)}</div>
+                <div className={styles.heroNum}><RollingNumber value={formatWater(result.recommendedWater)} /></div>
                 <div className={styles.heroSub}>
                   {ramen!.emoji} {ramen!.name} {count}개{showBroth ? ` · ${BROTH_STRENGTH.find(b=>b.id===brothId)?.name}` : ''} · {NOODLE_TEXTURE.find(t=>t.id===textureId)?.name}
                 </div>

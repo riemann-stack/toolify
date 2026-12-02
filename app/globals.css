@@ -149,7 +149,23 @@
   /* ── Spacing (NEW, 짝수 px) ───────────────────────────────── */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
   --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-14: 56px; --space-16: 64px;
+
+  /* ── Motion (NEW 2026-12 리디자인 2단계, 주주트립과 같은 값) — 움직이는 것은 transform·scale·opacity뿐 ── */
+  --motion-press:       100ms;  /* 누르는 순간 줄어드는 시간 */
+  --motion-press-scale: 0.97;   /* 누를 때 크기 (마우스 화면은 아래에서 0.98) */
+  --motion-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:           var(--motion-ease-out);
+  --motion-small:       180ms;
+  /* 떼면 살짝 튕겨 돌아오는 스프링(0.35초). linear()를 모르는 브라우저는 아래 @supports 밖의 ease-out */
+  --motion-spring-small-duration: 350ms;
+  --motion-spring-small-easing:   var(--motion-ease-out);
+  --motion-number:      450ms;  /* 결과 숫자 굴리기(RollingNumber) */
+  --motion-reduced:     150ms;  /* '동작 줄이기'에서 옅어지는 시간 */
 }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --motion-spring-small-easing: linear(0, 0.2595, 0.6273, 0.8663, 0.9764, 1.0113, 1.0145, 1.0092, 1.0042, 1.0013, 1.0001, 1); }
+}
+@media (hover: hover) and (pointer: fine) { :root { --motion-press-scale: 0.98; } }
 @media (max-width: 900px) { :root { --header-h: 56px; } }
 
 /* ③ 분야 스코프 — 크롬(아이브로우·아이콘 칩·분야 라인·점)에만 쓰는 --c* 3종.
@@ -234,6 +250,23 @@ img, video { max-width: 100%; height: auto; }
 .pnum { font-variant-numeric: normal; }
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 누름 반응(2026-12 리디자인 2단계) — 계산기 영역의 버튼·탭은 누르는 순간 0.97배로 줄고, 떼면 살짝 튕겨 돌아온다.
+   - scale 속성(개별 변환)이라 모듈의 transform(회전·이동)과 겹치지 않는다.
+   - :where()로 특이도 0 → 모듈이 transition을 정해 두었으면 그쪽이 이긴다(all이면 scale도 같이 움직임). 빼려면 모듈에서 scale: none.
+   - 아이폰 사파리의 :active는 touchstart를 듣는 조상이 있어야 켜진다 — React 루트(document)가 듣고 있다.
+   - '동작 줄이기'면 크기 대신 옅어진다. */
+:where([data-tool-region] :is(button, [role='button'], [role='tab'])) {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale var(--motion-spring-small-duration) var(--motion-spring-small-easing);
+}
+:where([data-tool-region] :is(button, [role='button'], [role='tab']):active:not(:disabled, [aria-disabled='true'])) {
+  scale: var(--motion-press-scale);
+  transition: scale var(--motion-press) var(--motion-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-tool-region] :is(button, [role='button'], [role='tab']):active:not(:disabled, [aria-disabled='true'])) { scale: none; opacity: 0.7; }
+}
 
 /* 아이콘 (UiIcon 공통) */
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }

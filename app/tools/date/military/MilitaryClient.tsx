@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import ShareResult from '@/components/ShareResult'
 import { useUrlParams, numParam } from '@/components/useUrlParams'
 import styles from './military.module.css'
+import RollingNumber from '@/components/RollingNumber'
 
 /* ─────────────────────────────────────────────────────────
  * 복무 형태 (2026년 병무청 기준)
@@ -545,7 +546,7 @@ export default function MilitaryClient() {
           )}
 
           {/* 히어로 — 진행바 + 핵심 정보 */}
-          <div className={styles.heroWrap}>
+          <div className={`${styles.heroWrap} ui-receipt`}>
             <div className={styles.heroProgressBlock}>
               <div
                 className={styles.heroProgressBarWrap}
@@ -575,7 +576,7 @@ export default function MilitaryClient() {
                   ? `${result.endTerm} 완료 · ${result.endTerm} 후 ${Math.abs(result.countdown.toDischarge)}일`
                   : result.beforeEnlist
                     ? '입대 전'
-                    : <><strong>{result.progress.toFixed(1)}%</strong> · {result.passedDays}/{result.totalDays}일</>
+                    : <><strong><RollingNumber value={result.progress.toFixed(1)} />%</strong> · {result.passedDays}/{result.totalDays}일</>
                 }
               </p>
             </div>
@@ -611,7 +612,7 @@ export default function MilitaryClient() {
             <div className={styles.dDayCard}>
               <p className={styles.dDayLabel}>{result.endTerm}까지</p>
               <p className={`${styles.dDayValue} ${result.countdown.toDischarge < 0 ? styles.passed : result.countdown.toDischarge <= 100 ? styles.warn : ''}`}>
-                {result.countdown.toDischarge < 0 ? `${result.endTerm} 완료` : `D-${result.countdown.toDischarge}`}
+                {result.countdown.toDischarge < 0 ? `${result.endTerm} 완료` : <RollingNumber value={`D-${result.countdown.toDischarge}`} />}
               </p>
               <p className={styles.dDaySub}>{fmtKR(result.discharge)}</p>
             </div>
@@ -621,7 +622,7 @@ export default function MilitaryClient() {
               <p className={`${styles.dDayValue} ${result.reached.halfway ? styles.passed : ''}`}>
                 {result.reached.halfway
                   ? '✅ 통과'
-                  : `D-${result.countdown.toHalfway}`}
+                  : <RollingNumber value={`D-${result.countdown.toHalfway}`} />}
               </p>
               <p className={styles.dDaySub}>{fmtKR(result.milestones.halfway)}</p>
             </div>
@@ -633,7 +634,7 @@ export default function MilitaryClient() {
                 <p className={`${styles.dDayValue} ${result.reached.last100 ? styles.danger : ''}`}>
                   {result.reached.last100
                     ? '🔥 말년'
-                    : `D-${result.countdown.toLast100}`}
+                    : <RollingNumber value={`D-${result.countdown.toLast100}`} />}
                 </p>
                 <p className={styles.dDaySub}>{fmtKR(result.milestones.last100)}</p>
               </div>
@@ -647,7 +648,7 @@ export default function MilitaryClient() {
                     ? '🎉 오늘'
                     : result.reached.day100
                       ? `+${Math.abs(result.countdown.toDay100)}일`
-                      : `D-${result.countdown.toDay100}`}
+                      : <RollingNumber value={`D-${result.countdown.toDay100}`} />}
                 </p>
                 <p className={styles.dDaySub}>{fmtKR(result.milestones.day100)}</p>
               </div>

@@ -45,6 +45,7 @@
 - radius: `--radius-xs(6)/s(8)/m(12)/card(16)/lg(20)/pill(999px)`. 간격은 짝수 px. 글자 크기는 정수 px(하프픽셀 금지) — 캡션 하한 11, 보조 13, 본문 16(가이드), 도구 H1 `clamp(28px, 6vw, 36px)`.
   - 계산기 영역(2026-12~): 입력 라벨·칩·탭 14~15px, 도움말 13px 이상, 11px는 쓰지 않는다. 인기 도구 11곳(연봉·화폐가치·라면·키·음역대·자산·음력·조명·연호·회선·전역일)은 이 기준으로 올렸다 — 새 도구도 이 기준, 360px에서 칩·탭이 한 줄에 들어가는지 확인.
 - 본문 폭 2종: 760px 기본 / 880px 와이드(표·에디터형). 결과 히어로 숫자: `clamp(44px, 11vw, 72px)` + 단위 0.36em (`ResultHero`).
+- 움직임(2026-12~, 주주트립과 같은 값): 토큰 `--motion-press`(100ms)·`--motion-press-scale`(0.97, 마우스 화면 0.98)·`--motion-ease-out`·`--motion-spring-small-*`·`--motion-number`(450ms). 움직이는 것은 transform·scale·opacity뿐. 누름 반응은 globals.css가 도구 영역(`[data-tool-region]`)의 button·role=button·role=tab에 자동으로 건다(특이도 0, `scale` 속성) — 모듈이 transition을 정해 두었으면 그 목록에 scale을 넣어야 부드럽게 움직이고, 빼려면 `scale: none`. '동작 줄이기'면 크기 대신 옅어진다.
 - 솔리드 버튼 배경은 `--accent-strong` + 흰 글자. UI 키트는 전역 `ui-` 클래스(`app/styles/ui.css`).
 - 하단 고정 UI(토스트·스티키 바)는 모바일 하단 탭바 높이만큼 띄운다: `bottom: calc(var(--bottom-nav-h, 0px) + Npx)`.
 
@@ -52,6 +53,7 @@
 - FAQ: `<Faq items={FAQ_LD} />` (JSON-LD+화면 동시 렌더). 면책: `<Disclaimer variant sources open>` — 계산기 위(도구 영역)에서는 `open` 쓰지 않기(모바일 첫 화면에서 입력칸이 밀림). 구분선: `<GuideDivider />`. 시간 민감 수치: `<UpdatedMeta>` (기준일+공식 출처 필수).
 - 표는 `.tableScroll` 래퍼 또는 `<DataFigure>` (가로 스크롤+섀도 힌트). html/body가 `overflow-x: clip`이라 넘친 요소는 스크롤되지 않고 잘린다 — 360px에서 확인.
 - `ResultHero`(주 결과, `role="status"` 포함) · `Callout` · `RelatedTools` · `SourceNotes`(ToolPage가 자동 삽입).
+- 영수증 결과(2026-12): 주 결과 컨테이너에 전역 클래스 `ui-receipt`(아래 끝 톱니 + 절취선, 모듈의 배경·테두리를 덮어 한 모양으로) + 큰 숫자는 `<RollingNumber value="3,506,176" />`(값 문자열, 바뀌면 자릿수가 굴러간다. 첫 그림은 평범한 글자 → 하이드레이션 뒤 띠로, 띠의 0~9는 CSS content라 textContent·색인에 안 섞임, `data-rn`을 레일 미니 결과가 읽는다). 단위는 RollingNumber 밖 형제 span. 화면에 도장은 찍지 않는다(공유 이미지에만). 지금 붙은 도구: ResultHero 5곳 + 연봉·화폐가치·키·자산·라면·전역일.
 - 결과 공유(2026-12): `<ShareResult card path params text fileName note?>` — 결과 아래 [결과 이미지 공유][링크 공유][링크 복사]. 이미지는 `lib/shareCard.ts`가 사이트 토큰으로 그리는 1080×1350 영수증 카드(결과가 바뀌면 미리 그려 두고 누르는 순간 공유 시트로 — 사파리 제한). 링크 쿼리는 도구가 `useUrlParams`(`components/useUrlParams.ts`, 마운트 뒤 1회·허용 값만, localStorage 복원 effect보다 뒤에 선언)로 읽는다. 개인 금액(자산·연봉 등)은 card·params에 넣지 않고 note로 알린다. 지금 붙은 도구: 키 백분위·자산 순위·화폐가치·전역일.
 
 ## localStorage

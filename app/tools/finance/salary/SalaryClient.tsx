@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 import { todayStr } from '@/lib/date'
 import { pensionBaseAt } from '@/lib/krInsuranceRates'
 import styles from './salary.module.css'
+import RollingNumber from '@/components/RollingNumber'
 import {
   NON_TAXABLE_ITEMS, MIN_HOURLY_WAGE_2026,
   calcSalary, reverseCalcSalary,
@@ -301,11 +302,10 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
       {/* ─────────── 탭 1: 실수령액 ─────────── */}
       {tab === 'main' && result && (
         <>
-          <div className={styles.hero} role="status"
-            style={{ borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>월 실수령액</div>
             <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              {wn(result.netMonthly)}<span className={styles.heroNumUnit}>원</span>
+              <RollingNumber value={wn(result.netMonthly)} /><span className={styles.heroNumUnit}>원</span>
             </div>
             <div className={styles.heroSub}>
               연 실수령 {formatEok(result.netYearly)} · 실수령률 <strong style={{ color: 'var(--accent)' }}>{result.takeHomeRate.toFixed(1)}%</strong>
@@ -424,7 +424,8 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 <div className={styles.percentileSeg} style={{ background: 'var(--accent)' }}>상위 10%</div>
               </div>
               <div className={styles.percentileMarker} style={{ left: `${Math.min(98, percentile.percentile)}%`, top: '50%' }} />
-              <div className={styles.percentileLabel} style={{ left: `${Math.min(98, percentile.percentile)}%`, top: 'auto', bottom: 0 }}>
+              {/* 끝 쪽(상위·하위 15%)에서는 라벨을 표시점 안쪽으로 붙인다 — 가운데 맞춤이면 360px 화면에서 카드 밖으로 잘린다 */}
+              <div className={styles.percentileLabel} style={{ left: `${Math.min(98, percentile.percentile)}%`, top: 'auto', bottom: 0, transform: percentile.percentile > 85 ? 'translateX(-100%)' : percentile.percentile < 15 ? 'none' : undefined }}>
                 {percentile.description}
               </div>
             </div>
@@ -485,11 +486,10 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 </div>
               </div>
 
-              <div className={styles.hero}
-                style={{ borderColor: 'rgba(234,88,12,0.30)', background: 'rgba(234,88,12,0.06)' }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>체감 시급 (출퇴근 포함)</div>
                 <div className={styles.heroNum} style={{ color: 'var(--orange-600)' }}>
-                  {wn(hourly.perceivedHourlyNet)}<span className={styles.heroNumUnit}>원</span>
+                  <RollingNumber value={wn(hourly.perceivedHourlyNet)} /><span className={styles.heroNumUnit}>원</span>
                 </div>
                 <div className={styles.heroSub}>
                   세전 시급 {won(hourly.baseHourlyGross)} · 세후 {won(hourly.baseHourlyNet)} · 야근 포함 {won(hourly.realHourlyNet)}
@@ -570,11 +570,10 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
 
           {reverseResult && (
             <>
-              <div className={styles.hero}
-                style={{ borderColor: 'rgba(161,98,7,0.30)', background: 'rgba(161,98,7,0.06)' }}>
+              <div className={`${styles.hero} ui-receipt`}>
                 <div className={styles.heroLabel}>필요 세전 연봉</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
-                  {formatEok(reverseResult.grossYearly)}
+                  <RollingNumber value={formatEok(reverseResult.grossYearly)} />
                 </div>
                 <div className={styles.heroSub}>
                   월 세전 {won(reverseResult.grossMonthly)} · 월 실수령 {won(reverseResult.netMonthly)}

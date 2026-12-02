@@ -32,6 +32,13 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-02',
     kind: 'imp',
+    title: '결과 카드를 영수증 모양으로, 숫자는 굴러서',
+    text: '많이 쓰는 계산기의 결과 카드를 아래 끝이 톱니로 찢긴 영수증 모양으로 바꾸고, 입력을 바꾸면 결과 숫자가 자릿수마다 굴러서 새 값에 멈추게 했습니다. 계산기 안의 버튼·탭은 누르는 순간 살짝 눌립니다. 기기에서 \'동작 줄이기\'를 켜 두면 움직이지 않고 바로 바뀝니다. 연봉 계산기의 분포 그래프에서 상위·하위 끝 라벨이 좁은 화면 밖으로 잘리던 것도 고쳤습니다.',
+    tools: ['/tools/finance/salary', '/tools/finance/historical-money', '/tools/life/height-rank', '/tools/finance/wealth-rank', '/tools/cooking/ramen', '/tools/date/military', '/tools/finance/deposit-interest', '/tools/finance/brokerage-fee', '/tools/finance/hourly-pay', '/tools/finance/acquisition-tax', '/tools/finance/annual-leave'],
+  },
+  {
+    date: '2026-12-02',
+    kind: 'imp',
     title: '새 글꼴·종이 색, 결과 공유',
     text: '본문 글꼴을 IBM Plex Sans KR로, 결과의 큰 숫자를 DM Mono로 바꾸고 바탕을 종이색으로 바꿨습니다. 키 백분위·자산 순위·화폐가치·전역일 계산기에는 결과를 이미지와 링크로 보내는 버튼을 붙였습니다(자산 순위는 금액을 담지 않습니다). 인기 도구 11곳은 계산기 글자를 키웠습니다.',
     tools: ['/tools/life/height-rank', '/tools/finance/wealth-rank', '/tools/finance/historical-money', '/tools/date/military'],
