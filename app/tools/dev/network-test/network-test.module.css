@@ -142,9 +142,9 @@
   min-width: 120px;
 }
 .scoreNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 56px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent);
   letter-spacing: -2px;
   line-height: 1;

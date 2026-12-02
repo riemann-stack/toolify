@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 .cardLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -26,12 +26,12 @@
 }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .fieldLabel {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 600;
   font-family: var(--font-sans);
 }
-.fieldHint { font-size: 11px; color: var(--muted); font-weight: 400; }
+.fieldHint { font-size: 13px; color: var(--muted); font-weight: 400; }
 
 /* 숫자·텍스트 입력 */
 .numInput, .dateInput {
@@ -81,7 +81,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 8px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -109,8 +109,8 @@
   padding: 10px 0;
 }
 .toggleText { display: flex; flex-direction: column; gap: 2px; }
-.toggleLabel { font-size: 13px; color: var(--text); font-weight: 600; font-family: var(--font-sans); }
-.toggleHint { font-size: 11px; color: var(--muted); }
+.toggleLabel { font-size: 15px; color: var(--text); font-weight: 600; font-family: var(--font-sans); }
+.toggleHint { font-size: 13px; color: var(--muted); }
 .switch {
   position: relative;
   flex: 0 0 auto;
@@ -146,7 +146,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 5px 10px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
 }
@@ -155,7 +155,7 @@
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   padding: 0;
 }
@@ -167,7 +167,7 @@
   border: none;
   border-radius: 10px;
   padding: 0 16px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   font-family: var(--font-sans);
   cursor: pointer;
@@ -182,11 +182,11 @@
   padding: 28px 24px;
   text-align: center;
 }
-.heroTop { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); }
+.heroTop { font-size: 15px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(44px, 11vw, 72px);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1;
   color: var(--accent-ink);
   letter-spacing: -2px;
@@ -198,7 +198,7 @@
   gap: 18px;
   flex-wrap: wrap;
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -213,11 +213,11 @@
   color: var(--text);
   margin: 4px 0 2px;
 }
-.sectionHint { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+.sectionHint { font-size: 14px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
 
 /* 과거 구간 제외 고지 */
 .pastNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   padding: 10px 12px;
@@ -241,7 +241,7 @@
 .planRange { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
 .planRank {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--accent-ink);
   background: var(--accent-dim);
@@ -249,12 +249,12 @@
   padding: 2px 8px;
   letter-spacing: 0.04em;
 }
-.planMeta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.planMeta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); }
 .planMeta strong { color: var(--text); font-weight: 700; }
-.planMeta .big { color: var(--accent-ink); font-weight: 800; font-size: 14px; }
+.planMeta .big { color: var(--accent-ink); font-weight: 800; font-size: 15px; }
 .leaveChips { display: flex; flex-wrap: wrap; gap: 6px; }
 .leaveChip {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--accent-ink);
   background: var(--accent-dim);
@@ -268,7 +268,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 7px 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text);
   font-family: var(--font-sans);
@@ -289,9 +289,9 @@
   padding: 10px 12px;
 }
 .freeDays { font-size: 18px; font-weight: 800; color: var(--success); font-family: var(--font-sans); }
-.freeDays span { font-size: 12px; font-weight: 600; }
-.freeName { font-size: 12px; color: var(--text); font-weight: 600; margin-top: 2px; font-family: var(--font-sans); }
-.freeRange { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.freeDays span { font-size: 14px; font-weight: 600; }
+.freeName { font-size: 14px; color: var(--text); font-weight: 600; margin-top: 2px; font-family: var(--font-sans); }
+.freeRange { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* ── 캘린더 ── */
 .calWrap { display: flex; flex-direction: column; gap: 12px; }
@@ -303,11 +303,11 @@
 }
 @media (max-width: 720px) { .calMonths { grid-template-columns: repeat(2, minmax(200px, 1fr)); min-width: 440px; } }
 .calMonth { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 10px 12px; }
-.calMonthTitle { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; font-family: var(--font-sans); }
+.calMonthTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; font-family: var(--font-sans); }
 .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.calDow { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 0; font-weight: 600; }
+.calDow { font-size: 13px; color: var(--muted); text-align: center; padding: 2px 0; font-weight: 600; }
 .calCell {
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
   padding: 4px 0;
   border-radius: 6px;
@@ -320,7 +320,7 @@
 .calLeave { background: var(--accent-strong); color: #fff; font-weight: 800; }
 .calNatural { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
 .calEmpty { visibility: hidden; }
-.calLegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: var(--muted); }
+.calLegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
 .legendItem { display: inline-flex; align-items: center; gap: 5px; }
 .legendDot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
 
@@ -332,7 +332,7 @@
   transform: translateX(-50%);
   background: var(--text);
   color: var(--bg);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   padding: 10px 18px;
   border-radius: var(--radius-pill);
@@ -347,7 +347,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   background: var(--bg3);
   border: 1px solid var(--border);

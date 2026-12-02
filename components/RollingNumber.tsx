@@ -18,13 +18,15 @@ function useHydrated(): boolean {
   return useSyncExternalStore(noop, () => true, () => false)
 }
 
-export default function RollingNumber({ value, className }: { value: string; className?: string }) {
+/** wrap: 숫자만 한 줄을 차지하는 자리(결과 카드)에서 너무 긴 숫자는 숫자 안에서 줄을 바꾼다. 기본은 숫자 안에서 꺾지 않는다 */
+export default function RollingNumber({ value, className, wrap = false }: { value: string; className?: string; wrap?: boolean }) {
   const hydrated = useHydrated()
-  if (!hydrated) return <span className={className} data-rn={value}>{value}</span>
+  const cls = [styles.rn, wrap ? styles.wrap : '', className ?? ''].filter(Boolean).join(' ')
+  if (!hydrated) return <span className={cls} data-rn={value}>{value}</span>
   const chars = [...value]
   const n = chars.length
   return (
-    <span className={className ? `${styles.rn} ${className}` : styles.rn} data-rn={value}>
+    <span className={cls} data-rn={value}>
       <span className="srOnly">{value}</span>
       <span className={styles.vis} aria-hidden="true">
         {chars.map((ch, i) => {
@@ -38,6 +40,7 @@ export default function RollingNumber({ value, className }: { value: string; cla
           }
           return <span key={`s${pos}${ch}`}>{ch}</span>
         })}
+        {'\u2060'}
       </span>
     </span>
   )

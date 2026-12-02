@@ -3,6 +3,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useMemo, useState } from 'react'
+import RollingNumber from '@/components/RollingNumber'
 import styles from './dutch.module.css'
 import {
   ROUNDING_OPTIONS,
@@ -417,13 +418,13 @@ export default function DutchClient() {
 
           {simpleResult ? (
             <>
-              <div className={styles.hero} role="status" aria-live="polite">
+              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.heroLabel}>1인당</div>
                 <div className={styles.heroNum}>
-                  {sRemainder === 'split-1won'
+                  <RollingNumber value={sRemainder === 'split-1won'
                     && Math.min(...simpleResult.individualAmounts) !== Math.max(...simpleResult.individualAmounts)
                     ? `${fmt(Math.min(...simpleResult.individualAmounts))}~${fmt(Math.max(...simpleResult.individualAmounts))}`
-                    : fmt(simpleResult.perPerson)}<span className={styles.heroNumUnit}>원</span>
+                    : fmt(simpleResult.perPerson)} /><span className={styles.heroNumUnit}>원</span>
                 </div>
                 <div className={styles.heroSub}>
                   총 {fmt(simpleResult.totalCollected)}원 걷힘 · {simpleRemainderNote}
@@ -513,19 +514,19 @@ export default function DutchClient() {
 
           {drinkResult ? (
             <>
-              <div className={styles.hero} role="status" aria-live="polite">
+              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.heroLabel}>1인당 (음주 여부별)</div>
                 <div className={styles.heroDual}>
                   <div className={styles.heroDualBox}>
                     <div className={styles.heroDualLabel}>🚫 비음주 ({drinkResult.nonDrinkers}명)</div>
                     <div className={`${styles.heroDualValue} ${styles.heroDualValueNon}`}>
-                      {fmt(drinkResult.nonDrinkerAmount)}원
+                      <RollingNumber value={fmt(drinkResult.nonDrinkerAmount)} />원
                     </div>
                   </div>
                   <div className={styles.heroDualBox}>
                     <div className={styles.heroDualLabel}>🍺 음주 ({dDrinkers}명)</div>
                     <div className={`${styles.heroDualValue} ${styles.heroDualValueDrink}`}>
-                      {fmt(drinkResult.drinkerAmount)}원
+                      <RollingNumber value={fmt(drinkResult.drinkerAmount)} />원
                     </div>
                   </div>
                 </div>
@@ -598,7 +599,7 @@ export default function DutchClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel}>공동 메뉴 (전원 분담)</label>
             {sharedItems.length === 0 && (
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>없음. 필요시 추가하세요.</div>
+              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>없음. 필요시 추가하세요.</div>
             )}
             {sharedItems.map(it => (
               <div key={it.id} className={styles.itemRow}>
@@ -674,10 +675,10 @@ export default function DutchClient() {
 
           {personResult.rows.some(r => r.total > 0) ? (
             <>
-              <div className={styles.hero} role="status" aria-live="polite">
+              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.heroLabel}>전체 정산 금액</div>
                 <div className={styles.heroNum}>
-                  {fmt(personResult.grandTotal)}<span className={styles.heroNumUnit}>원</span>
+                  <RollingNumber value={fmt(personResult.grandTotal)} /><span className={styles.heroNumUnit}>원</span>
                 </div>
                 <div className={styles.heroSub}>
                   {participants.length}명 · 개인별 차등
@@ -785,7 +786,7 @@ export default function DutchClient() {
                     onClick={() => removePrepaid(p.id)}
                     disabled={prepaidPpl.length <= 2}>×</button>
                 </div>
-                <label className={styles.toggleLabel} style={{ fontSize: 12, marginTop: 3, marginLeft: 4 }}>
+                <label className={styles.toggleLabel} style={{ fontSize: 14, marginTop: 3, marginLeft: 4 }}>
                   <input type="checkbox" checked={!!p.isContributor}
                     onChange={e => updatePrepaid(p.id, { isContributor: e.target.checked })} />
                   💝 찬조자 (부담 0원)
@@ -799,10 +800,10 @@ export default function DutchClient() {
 
           {prepaidResult.totalPaid > 0 ? (
             <>
-              <div className={styles.hero} role="status" aria-live="polite">
+              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
                 <div className={styles.heroLabel}>{prepaidResult.minimal ? '최소 송금 횟수' : '필요 송금 횟수 (근사)'}</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
-                  {prepaidResult.transferCount}<span className={styles.heroNumUnit}>건</span>
+                  <RollingNumber value={String(prepaidResult.transferCount)} /><span className={styles.heroNumUnit}>건</span>
                 </div>
                 <div className={styles.heroSub}>
                   총 결제 {fmt(prepaidResult.totalPaid)}원 · 총 부담 {fmt(prepaidResult.totalShare)}원

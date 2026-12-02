@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useState } from 'react'
 import s from './network-test.module.css'
 
@@ -311,9 +312,9 @@ export default function NetworkTestClient() {
 
       {/* ─── 종합 결과 ─── */}
       {overall && (
-        <div className={s.overallCard}>
+        <div className={`${s.overallCard} ui-receipt`}>
           <div className={s.overallScore}>
-            <div className={s.scoreNum}>{overall.total}</div>
+            <div className={s.scoreNum}><RollingNumber value={String(overall.total)} /></div>
             <div className={s.scoreLabel}>종합 점수 / 100</div>
           </div>
           <div className={s.overallRight}>

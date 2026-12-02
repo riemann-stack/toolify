@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './lighting.module.css'
 import {
@@ -476,9 +477,9 @@ export default function LightingClient() {
           </div>
 
           {/* 결과 — HERO */}
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>필요 조명 개수</p>
-            <p className={styles.heroNum}>{calc.lightCount}<span className={styles.heroUnit}>개</span></p>
+            <p className={styles.heroNum}><RollingNumber value={String(calc.lightCount)} /><span className={styles.heroUnit}>개</span></p>
             <p className={styles.heroSub}>
               총 <strong className={styles.heroSubAccent}>{fmt(calc.totalLumens)} lm</strong> 필요 — {space.name} {fmt(dims.area)}㎡ × {intensity === 'dim' ? '어둡게' : intensity === 'bright' ? '밝게' : '표준'} × {lightingType === 'direct' ? '직접' : lightingType === 'indirect' ? '간접' : '혼합'} 조명
             </p>
@@ -596,9 +597,9 @@ export default function LightingClient() {
             )}
           </div>
 
-          <div className={styles.hero} role="status">
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <p className={styles.heroLead}>{convertMode === 'w-to-lm' ? '환산 결과' : '같은 밝기'}</p>
-            <p className={styles.heroNum}>{fmt(convertResult.baseLumens)}<span className={styles.heroUnit}>lm</span></p>
+            <p className={styles.heroNum}><RollingNumber value={fmt(convertResult.baseLumens)} /><span className={styles.heroUnit}>lm</span></p>
             <p className={styles.heroSub}>
               {convertMode === 'w-to-lm'
                 ? <>{inputW}W <strong className={styles.heroSubAccent}>{BULB_EFFICIENCY.find(b => b.id === referenceBulb)?.name}</strong> 기준</>

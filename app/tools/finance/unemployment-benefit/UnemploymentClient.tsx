@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './unemployment.module.css'
 import {
   calcUnemploymentFromWages,
@@ -447,10 +448,10 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
       {hasWage ? (
         <>
           {/* 히어로 — 1일 구직급여액 */}
-          <div className={s.hero} role="status" aria-label="1일 구직급여액">
+          <div className={`${s.hero} ui-receipt`} role="status" aria-label="1일 구직급여액">
             <p className={s.heroLabel}>1일 구직급여액</p>
             <p className={s.heroValue}>
-              {won(result.dailyBenefit)}<span className={s.heroUnit}>원/일</span>
+              <RollingNumber value={won(result.dailyBenefit)} /><span className={s.heroUnit}>원/일</span>
             </p>
             <div className={s.badgeRow}>
               {result.capped === 'upper' && <span className={`${s.badge} ${s.badgeUpper}`}>{result.capConfirmed ? '상한액 적용' : `상한액 적용 (${UI_CAP_CONFIRMED_THROUGH}년 값 가정)`}</span>}
@@ -612,7 +613,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           </div>
         </>
       ) : (
-        <div className={s.card} style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 13, padding: '32px 20px' }}>
+        <div className={s.card} style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 15, padding: '32px 20px' }}>
           월급(또는 3개월 급여)을 입력하면 1일 구직급여액과 총 예상 수급액이 계산됩니다.
         </div>
       )}

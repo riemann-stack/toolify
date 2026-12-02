@@ -27,6 +27,7 @@ export default function KinshipClient() {
       const g: Gender | null = j.gender === 'male' || j.gender === 'female' ? j.gender : null
       const st: StepId[] | null = Array.isArray(j.steps) && j.steps.length <= MAX_DEPTH && j.steps.every((x: unknown) => typeof x === 'string' && VALID_STEPS.has(x as StepId))
         ? (j.steps as StepId[]) : null
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 마운트 1회 localStorage 복원 (dsr 패턴)
       if (g) setGender(g)
       /* 경로는 성별 게이트 통과 여부까지 확인 후 복원 */
       if (g && st && resolvePath(st, g).blockedAt === null) setSteps(st)
@@ -149,7 +150,7 @@ export default function KinshipClient() {
 
       {/* 결과 HERO */}
       {node && node.id !== 'me' ? (
-        <div className={s.hero} role="status">
+        <div className={`${s.hero} ui-receipt`} role="status">
           <p className={s.heroLead}>{pathText(steps, gender)}</p>
           <p className={s.heroValue}>{pick(node.call, gender)}</p>
           {node.ageVariant && (

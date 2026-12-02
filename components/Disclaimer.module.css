@@ -27,5 +27,5 @@
 :global([data-tool-region]) .dc:not([open]) summary { min-height: 32px; padding: 4px 0; font-size: 13px; font-weight: 500; color: var(--muted-strong); gap: 6px; }
 :global([data-tool-region]) .dc:not([open]) summary > svg:first-child { width: 16px; height: 16px; }
 :global([data-tool-region]) .dc:not([open]) .dcTitle { flex: 0 1 auto; }
-:global([data-tool-region]) .dc:not([open]) .dcMore { margin-left: 0; font-size: 12px; color: var(--muted); }
+:global([data-tool-region]) .dc:not([open]) .dcMore { margin-left: 0; font-size: 13px; color: var(--muted); } /* 계산기 영역 글자 하한 13px(2026-12) */
 @media (pointer: coarse) { :global([data-tool-region]) .dc:not([open]) summary { min-height: 44px; } }

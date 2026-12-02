@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 import s from './severance.module.css'
 import {
   PENSIONS,
@@ -213,7 +214,7 @@ export default function SeveranceClient() {
           type="button"
           onClick={resetAll}
           style={{
-            marginTop: 10, padding: '8px 16px', fontSize: 13, fontWeight: 600,
+            marginTop: 10, padding: '8px 16px', fontSize: 15, fontWeight: 600,
             background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-s)', cursor: 'pointer',
           }}
@@ -372,10 +373,10 @@ export default function SeveranceClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={s.hero} role="status" aria-label="예상 퇴직금">
+          <div className={`${s.hero} ui-receipt`} role="status" aria-label="예상 퇴직금">
             <p className={s.heroLabel}>예상 퇴직금</p>
             <p className={s.heroValue}>
-              세전 <strong>{fmtMan(displaySev)}</strong>
+              세전 <strong><RollingNumber value={fmtMan(displaySev)} /></strong>
             </p>
             {eligibility.eligible ? (
               <p className={s.heroSub}>
@@ -492,7 +493,7 @@ export default function SeveranceClient() {
             </div>
           </div>
 
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>적용 결과</p>
             <p className={s.heroValue}>
               <strong style={{ color: 'var(--accent)' }}>{appliedReason}</strong>
@@ -670,10 +671,10 @@ export default function SeveranceClient() {
             </div>
           </div>
 
-          <div className={s.hero}>
+          <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>퇴사월 총 입금 예상액</p>
             <p className={s.heroValue}>
-              <strong>{fmtMan(totalDeposit)}</strong>
+              <strong><RollingNumber value={fmtMan(totalDeposit)} /></strong>
             </p>
             <p className={s.heroSub}>
               퇴직금 + 마지막 월급 + 연차수당 - 4대보험 - 기타 공제
@@ -748,7 +749,7 @@ function SeveranceBarChart({ pre, tax, net }: { pre: number; tax: number; net: n
         const w = (it.value / maxVal) * 100
         return (
           <div key={it.label} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 10, alignItems: 'center' }}>
-            <span style={{ fontSize: 12, color: 'var(--text)', fontWeight: 600 }}>{it.label}</span>
+            <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>{it.label}</span>
             <div style={{ height: 28, background: 'var(--bg3)', borderRadius: 5, overflow: 'hidden', position: 'relative' }}>
               <div style={{
                 height: '100%',
@@ -760,7 +761,7 @@ function SeveranceBarChart({ pre, tax, net }: { pre: number; tax: number; net: n
                 justifyContent: 'flex-end',
                 padding: '0 8px',
               }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: '#0D0D0D', fontFamily: 'var(--font-sans)' }}>{fmtMan(it.value)}</span>
+                <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmtMan(it.value)}</span>
               </div>
             </div>
           </div>
@@ -797,7 +798,7 @@ function SimChart({ points, highlight }: { points: { offset: number; days: numbe
 
   return (
     <div className="card" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px' }}>
-      <span style={{ display: 'block', fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
+      <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 14 }}>
         퇴사일 변화 → 퇴직금 변화
       </span>
       <div style={{ overflowX: 'auto' }}>
@@ -852,7 +853,7 @@ function SimChart({ points, highlight }: { points: { offset: number; days: numbe
    ───────────────────────────────────────────── */
 interface DonutDatum { id: string; label: string; value: number; color: string }
 function DonutChart({ data, total }: { data: DonutDatum[]; total: number }) {
-  if (data.length === 0 || total <= 0) return <p style={{ fontSize: 12, color: 'var(--muted)' }}>입력값 없음</p>
+  if (data.length === 0 || total <= 0) return <p style={{ fontSize: 14, color: 'var(--muted)' }}>입력값 없음</p>
 
   const cx = 100, cy = 100, rOuter = 80, rInner = 50
 
@@ -892,7 +893,7 @@ function DonutChart({ data, total }: { data: DonutDatum[]; total: number }) {
       </svg>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%', maxWidth: 280 }}>
         {data.map((d) => (
-          <div key={d.id} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', alignItems: 'center', gap: 8, fontSize: 12 }}>
+          <div key={d.id} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', alignItems: 'center', gap: 8, fontSize: 14 }}>
             <span style={{ width: 12, height: 12, borderRadius: 3, background: d.color }} />
             <span style={{ color: 'var(--text)', fontWeight: 600 }}>{d.label}</span>
             <span style={{ fontFamily: 'var(--font-sans)', color: 'var(--muted)', fontWeight: 700 }}>{fmtMan(d.value)}</span>

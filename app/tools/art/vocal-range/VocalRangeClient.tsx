@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import RollingNumber from '@/components/RollingNumber'
 /* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -563,13 +564,13 @@ export default function VocalRangeClient() {
                   </button>
                 ))}
               </div>
-              <div className={styles.hero} role="status">
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>당신의 음역대</div>
                 <div className={styles.heroRange}>
                   {lowNote.name} <span style={{ color: 'var(--muted)', fontSize: '0.7em' }}>~</span> {highNote.name}
                 </div>
                 <div className={styles.heroOctaves}>
-                  {stats.octaves} 옥타브 · {stats.rangeSemitones} 반음
+                  <RollingNumber value={String(stats.octaves)} /> 옥타브 · <RollingNumber value={String(stats.rangeSemitones)} /> 반음
                 </div>
                 <div className={styles.heroKorean}>
                   {lowNote.korean} ~ {highNote.korean}

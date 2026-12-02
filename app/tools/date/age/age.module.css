@@ -7,7 +7,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -31,7 +31,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -60,7 +60,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -83,17 +83,19 @@
 }
 .cardLabel {
   display: flex;
+  flex-wrap: wrap; /* 13px에서 제목+힌트가 한 줄에 안 들어가면 힌트를 다음 줄로(제목이 '일수 / 마일스톤'으로 쪼개지지 않게) */
+  gap: 2px 8px;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 날짜 입력 ── */
 .dateRow {
@@ -106,7 +108,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -116,7 +118,7 @@
   box-sizing: border-box;
 }
 @media (max-width: 480px) {
-  .dateSelect { padding: 9px 6px; font-size: 13px; }
+  .dateSelect { padding: 9px 6px; font-size: 15px; }
 }
 .dateSelect:focus { border-color: var(--accent); }
 
@@ -125,7 +127,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-family: var(--font-mono);
   outline: none;
@@ -145,7 +147,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -164,7 +166,7 @@
   text-align: center;
 }
 .ageHeroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -172,13 +174,13 @@
   font-weight: 600;
 }
 .ageHeroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(44px, 11vw, 72px);
   letter-spacing: -2px;
   line-height: 1;
   color: var(--accent);
-  text-shadow: 0 0 30px color-mix(in srgb, var(--accent) 25%, transparent);
+  /* 글로(text-shadow) 뺌 — 영수증 결과(ui-receipt)는 평평한 종이 톤이고 RollingNumber는 그림자를 끈다(칸에 잘려 네모 얼룩) → 단위 '세'만 번지지 않게 */
 }
 .ageHeroUnit {
   font-size: 0.4em;
@@ -187,7 +189,7 @@
   margin-left: 8px;
 }
 .ageHeroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -198,7 +200,7 @@
   border: 1px solid rgba(220,38,38,0.50);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--yellow-700);
   font-weight: 700;
   text-align: center;
@@ -214,9 +216,9 @@
 @media (max-width: 480px) {
   .compareGrid { gap: 5px; }
   .compareGrid .compareCard { padding: 10px 6px; }
-  .compareGrid .compareLabel { font-size: 11px; margin-bottom: 4px; letter-spacing: 0.02em; }
+  .compareGrid .compareLabel { font-size: 13px; margin-bottom: 4px; letter-spacing: 0.02em; }
   .compareGrid .compareNum { font-size: 22px; }
-  .compareGrid .compareSub { font-size: 11px; }
+  .compareGrid .compareSub { font-size: 13px; }
 }
 .compareCard {
   background: var(--bg3);
@@ -227,7 +229,7 @@
 }
 .compareCardActive { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); }
 .compareLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -244,7 +246,7 @@
 }
 .compareCardActive .compareNum { color: var(--accent); }
 .compareSub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
 }
@@ -273,16 +275,16 @@
   margin-bottom: 6px;
 }
 .infoLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
 }
-.infoSub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.infoSub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .empty {
   text-align: center;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 30px 20px;
   background: var(--bg2);
@@ -292,7 +294,7 @@
 }
 
 .leapNote {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.7;
   background: var(--bg3);
@@ -312,7 +314,7 @@
   text-align: center;
 }
 .ddayHeroLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -320,16 +322,16 @@
   font-weight: 600;
 }
 .ddayHeroNum {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-num);
+  font-weight: 500;
   font-size: clamp(56px, 12vw, 84px);
   letter-spacing: -2px;
   line-height: 1;
   color: var(--red-600);
-  text-shadow: 0 0 28px rgba(220,38,38,0.30);
+  /* 글로 뺌 — .ageHeroNum 과 같은 이유 */
 }
 .ddayHeroSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 8px;
   font-family: var(--font-sans);
@@ -359,7 +361,7 @@
   font-variant-numeric: tabular-nums;
 }
 .countdownLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -380,17 +382,19 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
-@media (max-width: 480px) { .upcomingRow { grid-template-columns: 1fr 80px 60px; gap: 6px; font-size: 12px; } }
+@media (max-width: 480px) { .upcomingRow { grid-template-columns: 1fr 80px 60px; gap: 6px; font-size: 14px; } }
 .upcomingName { color: var(--text); font-family: var(--font-sans); }
-.upcomingDate { color: var(--muted); font-family: var(--font-mono); font-size: 12px; text-align: right; }
+.upcomingDate { color: var(--muted); font-family: var(--font-mono); font-size: 14px; text-align: right; }
 .upcomingDday {
   font-family: var(--font-sans);
   font-weight: 800;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* ≤480: 날짜(80px)·D-day(60px) 칸 — 14px면 '2027-03-15'·'D-10,950'이 두 줄로 쪼개진다 */
+@media (max-width: 480px) { .upcomingDate, .upcomingDday { font-size: 13px; } }
 .ddayClose { color: var(--red-600); }
 .ddayMid   { color: var(--yellow-700); }
 .ddayFar   { color: var(--muted); }
@@ -421,12 +425,12 @@
   font-variant-numeric: tabular-nums;
 }
 .statBigLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 600;
 }
-.statBigSub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.statBigSub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 .funStatsList {
   display: flex;
@@ -442,11 +446,11 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 15px;
 }
 .funStatIcon { font-size: 18px; }
 .funStatLabel { color: var(--text); font-family: var(--font-sans); }
-.funStatLabel small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.funStatLabel small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .funStatValue {
   font-family: var(--font-sans);
   font-weight: 800;
@@ -464,11 +468,11 @@
   grid-template-columns: 130px 1fr 110px;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-sans);
 }
 @media (max-width: 480px) {
-  .cosmicRow { grid-template-columns: 90px 1fr 80px; gap: 6px; font-size: 12px; }
+  .cosmicRow { grid-template-columns: 90px 1fr 80px; gap: 6px; font-size: 14px; }
 }
 .cosmicName { color: var(--text); font-weight: 600; }
 .cosmicBarBox {
@@ -480,7 +484,7 @@
   position: relative;
 }
 .cosmicBar { height: 100%; background: linear-gradient(90deg, var(--amethyst), var(--cyan-600), var(--emerald-600)); border-radius: var(--radius-pill); transition: width 0.4s; }
-.cosmicValue { color: var(--muted); font-family: var(--font-mono); text-align: right; font-size: 12px; }
+.cosmicValue { color: var(--muted); font-family: var(--font-mono); text-align: right; font-size: 14px; }
 
 /* ───────── 마일스톤 탭 ───────── */
 .milestoneGroup {
@@ -497,11 +501,11 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 9px 14px;
-  font-size: 13px;
+  font-size: 15px;
   transition: all 0.15s;
 }
 @media (max-width: 540px) {
-  .milestoneRow { grid-template-columns: 24px 1fr 90px 60px; gap: 6px; font-size: 12px; padding: 9px 12px; }
+  .milestoneRow { grid-template-columns: 24px 1fr 90px 60px; gap: 6px; font-size: 14px; padding: 9px 12px; }
 }
 .milestonePassed {
   opacity: 0.55;
@@ -513,14 +517,16 @@
 }
 .milestoneIcon { font-size: 18px; text-align: center; }
 .milestoneName { color: var(--text); font-family: var(--font-sans); }
-.milestoneDate { color: var(--muted); font-family: var(--font-mono); font-size: 11px; text-align: right; }
+.milestoneDate { color: var(--muted); font-family: var(--font-mono); font-size: 13px; text-align: right; }
 .milestoneDday {
   font-family: var(--font-sans);
   font-weight: 800;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: 15px;
 }
+/* ≤540: D-day 칸 60px — 15px면 'D-18,020'이 'D-'/'18,020' 두 줄로 쪼개진다 */
+@media (max-width: 540px) { .milestoneDday { font-size: 13px; } }
 
 /* ───────── 문화 정보 탭 ───────── */
 .cultureGrid {
@@ -533,9 +539,9 @@
   .cultureGrid { gap: 6px; }
   .cultureGrid .cultureCard { padding: 12px 10px; }
   .cultureGrid .cultureEmoji { font-size: 32px; margin-bottom: 4px; }
-  .cultureGrid .cultureName { font-size: 14px; }
-  .cultureGrid .cultureMeta { font-size: 11px; margin-bottom: 6px; }
-  .cultureGrid .cultureTrait { font-size: 11px; padding: 2px 8px; }
+  .cultureGrid .cultureName { font-size: 15px; }
+  .cultureGrid .cultureMeta { font-size: 13px; margin-bottom: 6px; }
+  .cultureGrid .cultureTrait { font-size: 13px; padding: 2px 8px; }
 }
 
 .cultureCard {
@@ -554,7 +560,7 @@
   margin-bottom: 4px;
 }
 .cultureMeta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 8px;
   letter-spacing: 0.04em;
@@ -571,7 +577,7 @@
   color: var(--cyan-600);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  font-size: 11px;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
@@ -581,7 +587,7 @@
   background: rgba(180,83,9,0.10);
   border: 1px solid rgba(180,83,9,0.28);
   border-radius: var(--radius-s);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--warning);
   font-family: var(--font-sans);
@@ -612,7 +618,7 @@
   margin-bottom: 6px;
 }
 .traditionalMeaning {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   font-family: var(--font-sans);
@@ -651,7 +657,7 @@
   padding: 14px 18px;
 }
 .eraTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 8px;
@@ -661,7 +667,7 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
   font-family: var(--font-sans);
@@ -674,7 +680,7 @@
   border: 1px solid var(--accent);
   border-radius: 10px;
   padding: 11px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--accent-ink);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -689,7 +695,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -713,7 +719,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;

@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
+import RollingNumber from '@/components/RollingNumber'
 import s from './holidayBridge.module.css'
 import {
   computeBridge, planSummaryText, loadSettings, saveSettings,
@@ -236,12 +237,12 @@ export default function HolidayBridgeClient() {
 
       {/* 히어로 */}
       {isFocus ? (
-        <div className={s.hero} role="status" aria-live="polite">
+        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
           {heroPlan ? (
             <>
               <p className={s.heroTop}>연차 {focusUsedK}개로 최대</p>
               <p className={s.heroNum}>
-                {heroPlan.totalDays}<span className={s.heroUnit}>일 연속</span>
+                <RollingNumber value={String(heroPlan.totalDays)} /><span className={s.heroUnit}>일 연속</span>
               </p>
               <div className={s.heroSub}>
                 <span><strong>{longKo(heroPlan.startDate)}</strong> ~ <strong>{longKo(heroPlan.endDate)}</strong></span>
@@ -253,19 +254,19 @@ export default function HolidayBridgeClient() {
             <>
               <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
               <p className={s.heroNum}>
-                {result.baselineMaxRun}<span className={s.heroUnit}>일</span>
+                <RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span>
               </p>
               <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} /></p>
             </>
           )}
         </div>
       ) : (
-        <div className={s.hero} role="status" aria-live="polite">
+        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
           {result.spread.plans.length > 0 ? (
             <>
               <p className={s.heroTop}>연차 {spreadUsedK}개를 분산해</p>
               <p className={s.heroNum}>
-                +{spreadGained}<span className={s.heroUnit}>일 추가 확보</span>
+                <RollingNumber value={`+${spreadGained}`} /><span className={s.heroUnit}>일 추가 확보</span>
               </p>
               <div className={s.heroSub}>
                 <span><strong>{result.spread.plans.length}개</strong> 구간에 분산</span>
@@ -276,7 +277,7 @@ export default function HolidayBridgeClient() {
           ) : (
             <>
               <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
-              <p className={s.heroNum}>{result.baselineMaxRun}<span className={s.heroUnit}>일</span></p>
+              <p className={s.heroNum}><RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span></p>
               <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} spread /></p>
             </>
           )}

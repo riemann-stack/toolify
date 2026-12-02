@@ -7,7 +7,7 @@
   border: 1px solid rgba(220,38,38,0.25);
   border-radius: var(--radius-m);
   padding: 13px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -32,7 +32,7 @@
   border: none;
   border-radius: var(--radius-s);
   padding: 10px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 500;
@@ -59,7 +59,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -69,14 +69,14 @@
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
 }
 .subLabel {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 6px;
   font-family: var(--font-sans);
@@ -100,7 +100,7 @@
 .selectInput {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -119,7 +119,7 @@
 .selectInput option { background: var(--bg2); color: var(--text); }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
-.unit { font-size: 13px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
+.unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 
 .gridTwo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .gridTwo { grid-template-columns: 1fr; } }
@@ -155,7 +155,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -177,7 +177,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -202,11 +202,11 @@
 .heroPartTime  { border-color: rgba(16,185,129,0.50); }
 .heroFreelance { border-color: rgba(155,89,182,0.50); }
 
-.heroLead { font-size: 13px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+.heroLead { font-size: 15px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
 .heroNum {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: clamp(36px, 8vw, 50px);
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -2px;
   line-height: 1;
 }
@@ -215,13 +215,13 @@
 .heroPartTime  .heroNum { color: var(--emerald-600); }
 .heroFreelance .heroNum { color: var(--purple-600); }
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
-.heroSub { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
+.heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 .heroSubAccent { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
 .heroSecondary {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px dashed var(--border);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 .heroSecondary strong { color: var(--text); font-family: var(--font-sans); font-weight: 700; }
@@ -235,7 +235,7 @@
 .itemTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .itemTable th, .itemTable td {
   padding: 9px 8px;
@@ -244,7 +244,7 @@
 }
 .itemTable th:first-child, .itemTable td:first-child { text-align: left; }
 .itemTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -274,7 +274,7 @@
 .dualTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 .dualTable th, .dualTable td {
   padding: 9px 8px;
@@ -283,7 +283,7 @@
 }
 .dualTable th:first-child, .dualTable td:first-child { text-align: left; }
 .dualTable th {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -312,7 +312,7 @@
   border-top: 2px solid var(--border);
   border-bottom: none;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 15px;
 }
 .dualTable tr.totalRow td:first-child { color: var(--text); }
 .dualTable tr.totalRow .colEmployee  { background: var(--accent-dim); color: var(--accent-ink); }
@@ -324,7 +324,7 @@
   border: 1px solid var(--accent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -332,7 +332,7 @@
   display: inline-block;
   background: var(--accent-dim);
   color: var(--accent-ink);
-  font-size: 11px;
+  font-size: 13px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -349,7 +349,7 @@
   border: 1px solid var(--emerald-600);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -357,7 +357,7 @@
   display: inline-block;
   background: rgba(16,185,129,0.18);
   color: var(--emerald-600);
-  font-size: 11px;
+  font-size: 13px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-weight: 700;
@@ -373,7 +373,7 @@
   border: 1px solid rgba(220,38,38,0.30);
   border-radius: var(--radius-m);
   padding: 14px 18px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -386,7 +386,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text);
   line-height: 1.75;
   margin-top: 8px;
@@ -420,7 +420,7 @@
 .scenarioCardP { border-color: var(--purple-600);       background: rgba(155,89,182,0.05); }
 
 .scenarioTitle {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   color: var(--muted);
   text-transform: uppercase;
@@ -435,14 +435,14 @@
 .scenarioName {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   margin-bottom: 10px;
 }
 .scenarioRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 4px 0;
 }
@@ -454,7 +454,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .scenarioBig strong {
@@ -479,7 +479,7 @@
 .diffRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   padding: 6px 0;
   border-bottom: 1px dashed var(--border);
   color: var(--text);
@@ -497,13 +497,13 @@
   padding: 14px 18px;
 }
 .benefitTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--cyan-600);
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }
-.benefitCard ul { padding-left: 18px; margin: 0; font-size: 13px; color: var(--text); line-height: 1.85; }
+.benefitCard ul { padding-left: 18px; margin: 0; font-size: 15px; color: var(--text); line-height: 1.85; }
 .benefitCard li { padding: 2px 0; }
 
 /* ── 해석 카드 ── */
@@ -512,7 +512,7 @@
   border-left: 4px solid var(--accent);
   border-radius: var(--radius-s);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -524,7 +524,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
@@ -545,7 +545,7 @@
 .companyCostRow {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   padding: 6px 0;
   border-bottom: 1px dashed var(--border);
@@ -557,7 +557,7 @@
   border-top: 2px solid rgba(234,88,12,0.3);
   margin-top: 6px;
   padding-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .companyCostRow.totalRow strong { color: var(--orange-600); font-size: 18px; }
 
@@ -567,7 +567,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
   padding: 14px 16px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
