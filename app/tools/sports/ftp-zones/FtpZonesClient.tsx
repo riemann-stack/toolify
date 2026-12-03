@@ -24,10 +24,10 @@ export default function FtpZonesClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 테스트 방법 */}
+      {/* 측정 방법 + 파워·체중 — 한 카드 (구역은 구분선) */}
       <div className={s.card}>
-        <p className={s.groupLabel}>측정 방법</p>
-        <div className={s.methodGrid}>
+        <p className={s.groupLabel} id="ftp-method-label">측정 방법</p>
+        <div className={s.methodGrid} role="group" aria-labelledby="ftp-method-label">
           {TEST_METHODS.map((m) => (
             <button key={m.id} type="button"
               aria-pressed={methodId === m.id}
@@ -38,27 +38,27 @@ export default function FtpZonesClient() {
           ))}
         </div>
         <p className={s.methodDesc}>{method.desc}</p>
-      </div>
 
-      {/* 파워 입력 */}
-      <div className={s.card}>
-        <label className={s.fieldLabel} htmlFor="ftp-watt">{method.inputLabel}</label>
-        <div className={s.inputRow}>
-          <input id="ftp-watt" type="number" inputMode="numeric" min={0} step={5}
-            className={s.input} value={watt}
-            onChange={(e) => setWatt(e.target.value)} aria-label={`${method.inputLabel} (와트)`} />
-          <span className={s.unit}>W</span>
-        </div>
-      </div>
-
-      {/* 체중 */}
-      <div className={s.card}>
-        <label className={s.fieldLabel} htmlFor="ftp-weight">체중 <span className={s.optional}>(W/kg·카테고리용)</span></label>
-        <div className={s.inputRow}>
-          <input id="ftp-weight" type="number" inputMode="decimal" min={0} step={1}
-            className={s.input} value={weight}
-            onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
-          <span className={s.unit}>kg</span>
+        {/* 파워 · 체중 나란히 */}
+        <div className={`${s.sec} ${s.inputPair}`}>
+          <div>
+            <label className={s.fieldLabel} htmlFor="ftp-watt">{method.inputLabel}</label>
+            <div className={s.inputRow}>
+              <input id="ftp-watt" type="number" inputMode="numeric" min={0} step={5}
+                className={s.input} value={watt}
+                onChange={(e) => setWatt(e.target.value)} aria-label={`${method.inputLabel} (와트)`} />
+              <span className={s.unit}>W</span>
+            </div>
+          </div>
+          <div>
+            <label className={s.fieldLabel} htmlFor="ftp-weight">체중 <span className={s.optional}>(W/kg·카테고리용)</span></label>
+            <div className={s.inputRow}>
+              <input id="ftp-weight" type="number" inputMode="decimal" min={0} step={1}
+                className={s.input} value={weight}
+                onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
+              <span className={s.unit}>kg</span>
+            </div>
+          </div>
         </div>
       </div>
 
