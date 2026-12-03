@@ -7,13 +7,16 @@ import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import s from './historicalMoney.module.css'
 import RollingNumber from '@/components/RollingNumber'
 import {
-  ERAS, REFORMS, PRICE_ITEMS,
+  ERAS, REFORMS, PRICE_ITEMS, CPI_LATEST,
   YEAR_MIN, YEAR_MAX,
-  eraFromYear, convert, fmtRaw, fmtMoney, fmtCompact,
+  eraFromYear, convert, priceCard, valueSeries, fmtRaw, fmtMoney, fmtCompact, fmtCardWon, fmtRealPct,
 } from './historicalMoneyData'
 
 const CURRENT_YEAR = YEAR_MAX
+// 키 규칙(youtil:<slug>:…)보다 먼저 생긴 키 — 바꾸면 저장된 입력이 사라지므로 그대로 둔다
 const STORAGE_KEY = 'youtil_hist_money_v1'
+/** 가격 카드 계산값 — 입력과 무관하므로 한 번만 */
+const PRICE_CARDS = PRICE_ITEMS.map(priceCard)
 
 type Direction = 'past_to_now' | 'now_to_past'
 
@@ -28,16 +31,21 @@ export default function HistoricalMoneyClient() {
   const [pastYear, setPastYear] = useState(1970)
   // 연도 직접 입력칸은 문자열로 따로 둔다 — 매 키 입력마다 클램프하면 '1985'를 칠 수 없음(첫 '1'에서 1945로 튐)
   const [yearStr, setYearStr] = useState('1970')
-  const [amount, setAmount] = useState('10000')
+  const [amount, setAmount] = useState('10000')   // 숫자 문자열(콤마 없음) — localStorage·공유 링크 형식 그대로
+  const [yearNote, setYearNote] = useState('')
 
   const selectYear = (y: number) => {
     setPastYear(y)
     setYearStr(String(y))
+    setYearNote('')
   }
   const commitYearStr = () => {
-    const n = parseInt(yearStr, 10)
-    if (!Number.isFinite(n)) { setYearStr(String(pastYear)); return }
-    selectYear(Math.max(YEAR_MIN, Math.min(YEAR_MAX - 1, n)))
+    // 4자리를 다 치기 전에 벗어나면 직전 연도로 되돌린다('19' → 1945로 튀지 않게)
+    if (!/^\d{4}$/.test(yearStr)) { setYearStr(String(pastYear)); return }
+    const n = Number(yearStr)
+    const c = Math.max(YEAR_MIN, Math.min(YEAR_MAX - 1, n))
+    selectYear(c)
+    if (c !== n) setYearNote(`${YEAR_MIN}~${YEAR_MAX - 1}년 사이만 계산해요 — ${c}년으로 맞췄어요`)
   }
 
   useEffect(() => {
@@ -74,6 +82,7 @@ export default function HistoricalMoneyClient() {
   const valid = amt > 0
   const pastEra = eraFromYear(pastYear)
   const currentEra = eraFromYear(CURRENT_YEAR)
+  const inputSym = direction === 'past_to_now' ? pastEra.symbol : currentEra.symbol
 
   // 결과 계산
   const result = useMemo(() => {
@@ -85,24 +94,14 @@ export default function HistoricalMoneyClient() {
     }
   }, [valid, amt, pastYear, direction])
 
-  // 5년 단위 그래프 데이터 (입력 금액의 시대별 가치)
+  // 5년 단위 그래프 데이터 (입력 금액의 시대별 가치) — 막대 길이는 현재 원으로 맞춘 won끼리 비교(valueSeries 주석)
   const decadeSeries = useMemo(() => {
     if (!valid) return []
-    const points: { year: number; value: number; era: string }[] = []
-    const startYear = direction === 'past_to_now' ? pastYear : CURRENT_YEAR
-    const endYear = direction === 'past_to_now' ? CURRENT_YEAR : pastYear
-    const lo = Math.min(startYear, endYear)
-    const hi = Math.max(startYear, endYear)
-    for (let y = Math.ceil(lo / 5) * 5; y <= hi; y += 5) {
-      const r = convert(amt, startYear, y)
-      points.push({ year: y, value: r.outputAmount, era: r.outputEra.symbol })
-    }
-    if (points.length === 0 || points[points.length - 1].year !== hi) {
-      const r = convert(amt, startYear, hi)
-      points.push({ year: hi, value: r.outputAmount, era: r.outputEra.symbol })
-    }
-    return points
+    return direction === 'past_to_now'
+      ? valueSeries(amt, pastYear, CURRENT_YEAR)
+      : valueSeries(amt, CURRENT_YEAR, pastYear)
   }, [valid, amt, pastYear, direction])
+  const seriesMax = Math.max(1e-9, ...decadeSeries.map((x) => x.won))
 
   return (
     <div className={s.wrap}>
@@ -118,7 +117,7 @@ export default function HistoricalMoneyClient() {
           { label: '한국은행 경제통계시스템', href: 'https://ecos.bok.or.kr' },
         ]}
       >
-        구매력 환산은 통계청 KOSIS 소비자물가지수(2020=100) 기반 <strong>추정치</strong>입니다. 1965년 이전은 한국은행·역사 자료 기반 추정이라 오차가 클 수 있으며, 품목별 인플레이션(식료품·집값·임금)은 평균과 다를 수 있습니다. 화폐개혁 환산(100圓=1환, 10환=1원)만 정확합니다.
+        구매력 환산은 통계청 KOSIS 소비자물가지수(2020=100) 기반 <strong>추정치</strong>입니다. 1965년 이전은 공식 지수가 없어 <strong>자릿수 참고용 추정</strong>이고, {CPI_LATEST.note}입니다. 품목별 인플레이션(식료품·집값·임금)은 평균과 다를 수 있습니다. 화폐개혁 환산(100圓=1환, 10환=1원)만 정확합니다.
       </Disclaimer>
 
       {/* 방향 토글 */}
@@ -147,10 +146,13 @@ export default function HistoricalMoneyClient() {
         </span>
         <div className={s.inputGrid}>
           <div className={s.inputField}>
-            <label className={s.fieldLabel} htmlFor="hm-year">
-              {direction === 'past_to_now' ? '과거 연도' : '비교할 과거 연도'}
-              <span className={s.fieldHint}>{pastEra.label} ({pastEra.startYear}~{pastEra.endYear === 2100 ? '' : pastEra.endYear})</span>
-            </label>
+            {/* 힌트는 label 밖에 두고 aria-describedby로 잇는다 — label 안에 두면 접근 이름이 '과거 연도원 (1962~)'처럼 붙는다 */}
+            <div className={s.fieldHead}>
+              <label className={s.fieldLabel} htmlFor="hm-year">
+                {direction === 'past_to_now' ? '과거 연도' : '비교할 과거 연도'}
+              </label>
+              <span className={s.fieldHint} id="hm-year-hint">{pastEra.label} ({pastEra.startYear}~{pastEra.endYear === 2100 ? '' : pastEra.endYear})</span>
+            </div>
             <input
               type="range"
               min={YEAR_MIN}
@@ -161,17 +163,19 @@ export default function HistoricalMoneyClient() {
               className={s.slider}
               aria-label="과거 연도"
               aria-valuetext={`${pastYear}년`}
+              aria-describedby="hm-year-hint"
             />
             <div className={s.sliderHead}>
               <input
                 id="hm-year"
-                type="text" inputMode="numeric" maxLength={4}
+                type="text" inputMode="numeric" maxLength={4} autoComplete="off"
+                aria-describedby="hm-year-hint"
                 value={yearStr}
                 onChange={(e) => {
                   const v = e.target.value.replace(/\D/g, '').slice(0, 4)
                   setYearStr(v)
                   const n = Number(v)
-                  if (v.length === 4 && n >= YEAR_MIN && n <= YEAR_MAX - 1) setPastYear(n)
+                  if (v.length === 4 && n >= YEAR_MIN && n <= YEAR_MAX - 1) { setPastYear(n); setYearNote('') }
                 }}
                 onBlur={commitYearStr}
                 onKeyDown={(e) => { if (e.key === 'Enter') commitYearStr() }}
@@ -179,6 +183,7 @@ export default function HistoricalMoneyClient() {
               />
               <span>년</span>
             </div>
+            {yearNote && <p className={s.yearNote} aria-live="polite">{yearNote}</p>}
             <div className={s.presetRow} role="group" aria-label="연도 빠른 선택">
               {PRESET_YEARS.map((y) => (
                 <button key={y} type="button"
@@ -190,7 +195,7 @@ export default function HistoricalMoneyClient() {
               ))}
             </div>
             {(pastYear === 1953 || pastYear === 1962) && (
-              <p style={{ fontSize: 14, color: 'var(--amber-600)', lineHeight: 1.55, margin: '8px 0 0' }}>
+              <p className={s.yearWarn}>
                 {pastYear === 1953
                   ? '⚠️ 1953년은 2월 15일 화폐개혁(100圓=1환) 이후 「환」 기준으로 계산됩니다. 개혁 전(1~2월) 圓 금액이라면 1952년을 선택하세요.'
                   : '⚠️ 1962년은 6월 10일 화폐개혁(10환=1원) 이후 「원」 기준으로 계산됩니다. 개혁 전(1~6월) 환 금액이라면 1961년을 선택하세요.'}
@@ -199,25 +204,22 @@ export default function HistoricalMoneyClient() {
           </div>
 
           <div className={s.inputField}>
-            <label className={s.fieldLabel} htmlFor="historical-money-amount">
-              금액
-              <span className={s.fieldHint}>
-                단위: {direction === 'past_to_now' ? pastEra.symbol : currentEra.symbol}
-              </span>
-            </label>
+            <div className={s.fieldHead}>
+              <label className={s.fieldLabel} htmlFor="historical-money-amount">금액</label>
+              <span className={s.fieldHint} id="hm-amount-hint">단위: {inputSym}</span>
+            </div>
             <div className={s.amountRow}>
+              {/* 금액은 text + 숫자 키패드 + 실시간 콤마 — type=number는 '1e3'·음수·소수를 받아 결과가 말없이 사라졌다 */}
               <input id="historical-money-amount"
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={0}
-                step={1}
+                autoComplete="off"
+                aria-describedby="hm-amount-hint"
                 className={s.amountInput}
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                value={amount ? Number(amount).toLocaleString('ko-KR') : ''}
+                onChange={(e) => setAmount(e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 15))}
               />
-              <span className={s.amountUnit}>
-                {direction === 'past_to_now' ? pastEra.symbol : currentEra.symbol}
-              </span>
+              <span className={s.amountUnit} aria-hidden="true">{inputSym}</span>
             </div>
             <div className={s.presetRow} role="group" aria-label="금액 빠른 선택">
               {PRESET_AMOUNTS.map((v) => (
@@ -235,16 +237,16 @@ export default function HistoricalMoneyClient() {
 
       {/* 결과 — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
       <div role="status">
-      {result && valid && (
+      {result && valid ? (
         <div className={`${s.hero} ui-receipt`}>
           <div className={s.heroIn}>
             <div className={s.heroLabel}>{direction === 'past_to_now' ? '입력 금액' : '현재 금액'}</div>
             <div className={s.heroSmall}>
-              {fmtRaw(amt)}{' '}<strong>{direction === 'past_to_now' ? pastEra.symbol : currentEra.symbol}</strong>
+              {fmtRaw(amt)}{' '}<strong>{inputSym}</strong>
               <small>({direction === 'past_to_now' ? pastYear : CURRENT_YEAR}년 {direction === 'past_to_now' ? pastEra.label.split(' ')[0] : '원'})</small>
             </div>
           </div>
-          <div className={s.heroArrow}>≈</div>
+          <div className={s.heroArrow} aria-hidden="true">≈</div>
           <div className={s.heroOut}>
             <div className={s.heroLabel}>{direction === 'past_to_now' ? `${CURRENT_YEAR}년 현재 가치` : `${pastYear}년 당시 가치`}</div>
             <div className={s.heroBig}>
@@ -256,12 +258,13 @@ export default function HistoricalMoneyClient() {
                 누적 인플레 <strong className={s.factorAccent}>×{fmtFactor(result.inflationFactor)}</strong>
               </div>
             )}
-            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.4 }}>
-              ※ {CURRENT_YEAR}년 물가는 확정 전 추정치 (전년 대비 +2% 가정)
-            </div>
+            <div className={s.heroBasis}>※ 물가 기준: {CPI_LATEST.note}</div>
           </div>
         </div>
-      )}
+      ) : amount !== '' ? (
+        // 숫자를 넣지 않는다 — 레일 미니 결과·보관함(resultProbe)이 status 안의 숫자를 결과로 읽는다
+        <p className={s.amountWarn}>환산할 금액을 넣어 주세요.</p>
+      ) : null}
       </div>
 
       {/* 결과 공유 — 연도·금액·방향을 링크에 담는다 */}
@@ -273,13 +276,13 @@ export default function HistoricalMoneyClient() {
             label: `${CURRENT_YEAR}년 돈으로 바꾸면`,
             value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
             lines: result.inflationFactor > 1 ? [{ label: '누적 물가 배수', value: `×${fmtFactor(result.inflationFactor)}` }] : [],
-            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CURRENT_YEAR}년 물가는 추정치`,
+            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`,
           } : {
             tool: '한국 화폐가치 환산기',
             context: `${CURRENT_YEAR}년 ${fmtRaw(amt)}${currentEra.symbol}`,
             label: `${pastYear}년 당시 가치로는`,
             value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
-            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CURRENT_YEAR}년 물가는 추정치`,
+            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`,
           }}
           path="/tools/finance/historical-money"
           params={{ d: direction === 'past_to_now' ? 'p' : 'n', y: pastYear, v: amt }}
@@ -295,12 +298,11 @@ export default function HistoricalMoneyClient() {
         <div className={s.card}>
           <span className={s.cardLabel}>
             5년 단위 가치 변화
-            <span className={s.cardHint}>입력 금액의 시점별 환산 가치</span>
+            <span className={s.cardHint}>막대는 현재 원으로 맞춰 비교</span>
           </span>
           <div className={s.timelineWrap}>
             {decadeSeries.map((p) => {
-              const max = Math.max(...decadeSeries.map((x) => x.value))
-              const pct = (p.value / max) * 100
+              const pct = (p.won / seriesMax) * 100
               return (
                 <div key={p.year} className={s.tlRow}>
                   <span className={s.tlYear}>{p.year}년</span>
@@ -315,47 +317,37 @@ export default function HistoricalMoneyClient() {
         </div>
       )}
 
-      {/* 시대별 가격 비교 */}
+      {/* 시대별 가격 비교 — 값마다 출처(historicalMoneyData PRICE_ITEMS) */}
       <div className={s.card}>
         <span className={s.cardLabel}>
-          시대별 가격 비교 — 같은 금액의 체감 변화
-          <span className={s.cardHint}>현재 가치(₩) 자동 환산</span>
+          시대별 가격 비교
+          <span className={s.cardHint}>실질 = 물가 상승을 뺀 가격 변동</span>
         </span>
         <div className={s.priceGrid}>
-          {PRICE_ITEMS.map((item) => {
-            const years = Object.keys(item.prices).map(Number).sort((a, b) => a - b)
-            const firstYear = years[0]
-            const lastYear = years[years.length - 1]
-            const firstPrice = item.prices[firstYear]
-            const lastPrice = item.prices[lastYear]
-            const firstEra = eraFromYear(firstYear)
-            // 첫 가격을 현재(2026) 가치로 환산 — "≈ 현재 X원" 표시용
-            const firstNowValue = convert(firstPrice, firstYear, CURRENT_YEAR).outputAmount
-            // 실질 변동률은 끝 연도(lastYear) 기준으로 같은 시점끼리 비교
-            const firstAtLastYear = convert(firstPrice, firstYear, lastYear).outputAmount
-            const realChange = lastPrice / firstAtLastYear   // 1보다 크면 실질가격 상승, 작으면 하락
+          {PRICE_CARDS.map((c) => {
+            const chg = c.realChange > 1.5 ? s.chgUp : c.realChange < 0.7 ? s.chgDown : ''
             return (
-              <div key={item.name} className={s.priceCard}>
+              <div key={c.item.name} className={s.priceCard}>
                 <div className={s.priceHead}>
-                  <span className={s.priceEmoji}>{item.emoji}</span>
-                  <span className={s.priceName}>{item.name}</span>
+                  <span className={s.priceName}>{c.item.name}</span>
+                  {c.item.note && <span className={s.priceTag}>{c.item.note}</span>}
                 </div>
                 <div className={s.priceRow}>
                   <div>
-                    <div className={s.priceYear}>{firstYear}년</div>
-                    <div className={s.priceVal}>{fmtRaw(firstPrice)}<small>{firstEra.symbol}</small></div>
-                    <div className={s.priceConv}>≈ 현재 {fmtMoney(firstNowValue)}원</div>
+                    <div className={s.priceYear}>{c.firstYear}년</div>
+                    <div className={s.priceVal}>{fmtRaw(c.firstPrice)}<small>{eraFromYear(c.firstYear).symbol}</small></div>
+                    <div className={s.priceConv}>≈ 현재 {fmtCardWon(c.firstNowValue)}원</div>
                   </div>
-                  <span className={s.priceArrow}>→</span>
+                  <span className={s.priceArrow} aria-hidden="true">→</span>
                   <div>
-                    <div className={s.priceYear}>{lastYear}년</div>
-                    <div className={s.priceVal}>{fmtRaw(lastPrice)}<small>원</small></div>
-                    <div className={s.priceConv} style={{ color: realChange > 1.5 ? 'var(--red-600)' : realChange < 0.7 ? 'var(--emerald-600)' : 'var(--muted)' }}>
-                      실질 {realChange > 1 ? '+' : ''}{((realChange - 1) * 100).toFixed(0)}%
+                    <div className={s.priceYear}>{c.lastYear}년</div>
+                    <div className={s.priceVal}>{fmtRaw(c.lastPrice)}<small>원</small></div>
+                    <div className={`${s.priceConv} ${chg}`}>
+                      실질 {fmtRealPct(c.realChange)}
                     </div>
                   </div>
                 </div>
-                {item.note && <div className={s.priceNote}>{item.note}</div>}
+                <p className={s.priceSrc}>자료: {c.item.source}</p>
               </div>
             )
           })}

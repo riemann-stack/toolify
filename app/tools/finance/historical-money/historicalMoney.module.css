@@ -11,8 +11,10 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  gap: 2px 8px;
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
@@ -63,10 +65,15 @@
 }
 @media (max-width: 640px) { .inputGrid { grid-template-columns: 1fr; gap: 14px; } }
 .inputField { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.fieldLabel {
+/* 라벨 + 힌트 한 줄 — 힌트는 label 밖(aria-describedby) */
+.fieldHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  gap: 2px 8px;
+}
+.fieldLabel {
   font-size: 14px;
   font-weight: 600;
   color: var(--muted);
@@ -98,7 +105,7 @@
   padding: 8px 12px;
   font-family: var(--font-sans);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   text-align: right;
   outline: none;
@@ -111,6 +118,19 @@
   font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
+}
+/* 범위 밖 연도를 맞췄을 때 알림 · 화폐개혁 연도 경고 */
+.yearNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.yearWarn {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--warning);
+  line-height: 1.55;
 }
 
 .amountRow {
@@ -127,7 +147,7 @@
   padding: 10px 14px;
   font-family: var(--font-sans);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   text-align: right;
   outline: none;
@@ -168,20 +188,14 @@
   color: var(--accent-ink);
 }
 
-/* ── 히어로 ── */
+/* ── 히어로 (배경·테두리는 전역 ui-receipt가 그린다) ── */
 .hero {
-  background: linear-gradient(140deg, rgba(16,185,129,0.14), color-mix(in srgb, var(--accent) 14%, transparent));
-  border: 1px solid rgba(16,185,129,0.30);
   border-radius: var(--radius-card);
   padding: 22px 24px;
   display: grid;
   grid-template-columns: 1fr auto 1.4fr;
   align-items: center;
   gap: 18px;
-}
-@media (max-width: 640px) {
-  .hero { grid-template-columns: 1fr; gap: 8px; padding: 18px 16px; text-align: center; }
-  .heroArrow { transform: rotate(90deg); }
 }
 .heroIn, .heroOut { min-width: 0; }
 .heroLabel {
@@ -212,23 +226,26 @@
 .heroArrow {
   font-size: 28px;
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 700;
   font-family: var(--font-sans);
 }
 .heroBig {
   font-family: var(--font-num);
-  font-size: clamp(36px, 9vw, 56px);
+  font-size: clamp(44px, 11vw, 72px);
   font-weight: 500;
   color: var(--accent);
-  line-height: 1;
-  letter-spacing: -1.5px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .heroUnit {
-  font-size: 0.55em;
-  color: var(--text);
-  font-weight: 700;
-  margin-left: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.36em;
+  color: var(--muted-strong);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-left: 4px;
 }
 .heroNote {
   font-size: 15px;
@@ -238,6 +255,31 @@
 }
 .heroNote strong { color: var(--accent); font-family: var(--font-sans); }
 .factorAccent { color: var(--accent); }
+.heroBasis {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.4;
+  font-family: var(--font-sans);
+}
+/* 휴대폰: 입력 금액 되풀이를 한 줄로 줄이고 '≈'를 숨겨 결과 숫자를 위로 올린다 */
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; gap: 4px; padding: 16px; text-align: center; }
+  .heroArrow { display: none; }
+  .heroIn .heroLabel { display: none; }
+  .heroSmall { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .heroSmall small { display: inline; margin: 0 0 0 4px; }
+}
+/* 금액이 비었을 때(0) 안내 — status 영역 안 */
+.amountWarn {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  background: var(--bg3);
+  color: var(--muted);
+  font-size: 15px;
+  font-family: var(--font-sans);
+}
 
 /* ── 5년 단위 시계열 ── */
 .timelineWrap { display: flex; flex-direction: column; gap: 4px; }
@@ -269,7 +311,7 @@
 .tlBarFill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, rgba(16,185,129,0.4), var(--accent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, transparent), var(--accent));
   border-radius: var(--radius-pill);
   transition: width 0.3s;
 }
@@ -305,14 +347,19 @@
 }
 .priceHead {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
 }
-.priceEmoji { font-size: 20px; line-height: 1; }
 .priceName {
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
+  font-family: var(--font-sans);
+}
+.priceTag {
+  font-size: 13px;
+  color: var(--muted);
   font-family: var(--font-sans);
 }
 .priceRow {
@@ -331,7 +378,7 @@
 .priceVal {
   font-family: var(--font-sans);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -356,7 +403,10 @@
   font-family: var(--font-sans);
   font-weight: 700;
 }
-.priceNote {
+.chgUp { color: var(--danger); }
+.chgDown { color: var(--success); }
+.priceSrc {
+  margin: 0;
   font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -381,18 +431,18 @@
   text-align: center;
   font-family: var(--font-sans);
 }
-.era_won_old { background: rgba(147,51,234,0.18); border: 1px solid rgba(147,51,234,0.30); }
-.era_hwan    { background: rgba(217,119,6,0.18);  border: 1px solid rgba(217,119,6,0.30); }
-.era_won     { background: rgba(16,185,129,0.18);  border: 1px solid rgba(16,185,129,0.30); }
+.era_won_old { background: var(--accent-soft);  border: 1px solid var(--border); }
+.era_hwan    { background: var(--warning-soft); border: 1px solid var(--border); }
+.era_won     { background: var(--success-soft); border: 1px solid var(--border); }
 .eraLabel {
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 2px;
 }
-.era_won_old .eraLabel { color: var(--purple-600); }
-.era_hwan .eraLabel    { color: var(--amber-600); }
-.era_won .eraLabel     { color: var(--emerald-600); }
+.era_won_old .eraLabel { color: var(--accent-ink); }
+.era_hwan .eraLabel    { color: var(--warning); }
+.era_won .eraLabel     { color: var(--success); }
 .eraYears {
   font-size: 13px;
   color: var(--muted);
