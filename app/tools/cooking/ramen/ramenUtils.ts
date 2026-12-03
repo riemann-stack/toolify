@@ -6,7 +6,9 @@
    ※ 영양정보(kcal·나트륨·단백질·지방·탄수)는 제조사 표기(봉지/용기 1개) 기준이며
      제품 리뉴얼 시 변동될 수 있습니다. 정확한 값은 제품 포장 또는
      식품안전나라(식약처)에서 확인하세요.
+   ※ 1일 영양성분 기준치·WHO 나트륨 권고는 lib/krNutritionDailyValues.ts 단일 소스.
    ────────────────────────────────────────────────────── */
+import { KR_DAILY_VALUE, WHO_SODIUM_LIMIT_MG } from '@/lib/krNutritionDailyValues'
 
 /* ─── 라면 데이터 (한국 인기 18종) ─── */
 export interface RamenType {
@@ -244,18 +246,12 @@ export const RAMEN_NUTRITION_DEFAULT = {
   carb: 81,
 }
 
-export const WHO_DAILY_SODIUM = 2000   // mg
-export const RECOMMENDED_DAILY_KCAL = 2000
+/** WHO 성인 나트륨 권고(하루 2,000mg 미만) — lib/krNutritionDailyValues */
+export const WHO_DAILY_SODIUM = WHO_SODIUM_LIMIT_MG   // mg
+export const RECOMMENDED_DAILY_KCAL = KR_DAILY_VALUE.kcal
 
-/** 1일 영양성분 기준치 — 식약처 「식품등의 표시기준」 [별지 1] (영양표시 %의 분모)
- *  TODO: 법정 수치이므로 lib/ 단일 소스로 이전 예정 */
-export const KR_DAILY_VALUE = {
-  kcal: 2000,     // kcal
-  sodium: 2000,   // mg
-  protein: 55,    // g
-  fat: 54,        // g
-  carb: 324,      // g
-} as const
+/** 1일 영양성분 기준치 — 식약처 「식품등의 표시기준」 [별지 1] (영양표시 %의 분모), lib/krNutritionDailyValues */
+export { KR_DAILY_VALUE }
 
 /* ─── 메인 계산 ─── */
 export interface RamenInput {
