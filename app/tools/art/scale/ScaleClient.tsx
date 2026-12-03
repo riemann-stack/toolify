@@ -195,9 +195,8 @@ export default function ScaleClient() {
         ))}
       </div>
 
-      {/* 공통 입력: 키·스케일·표기 */}
+      {/* 공통 입력: 키·스케일·표기 — 칸 이름표(키·스케일)가 있어 카드 이름표는 뺐다 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>키 · 스케일</span>
 
         <div className={s.field}>
           <span className={s.fieldLabel} id="scale-root-label">키 (Root)</span>
@@ -252,8 +251,9 @@ export default function ScaleClient() {
                 {scaleNotesNames.join(' - ')}
               </p>
               <p className={s.heroSub}>
-                인터벌 패턴 <strong>{scale.pattern}</strong>
-                {' · '}도수 <strong>{scale.degrees.join(' · ')}</strong>
+                {/* 패턴·도수는 묶음째 줄바꿈(가운데에서 '1 · 2 · 3 ·' / '4 · 5'로 갈리지 않게) */}
+                <span className={s.nowrap}>인터벌 패턴 <strong>{scale.pattern}</strong> ·</span>
+                {' '}<span className={s.nowrap}>도수 <strong>{scale.degrees.join(' · ')}</strong></span>
               </p>
               {spelling.respelled && (
                 <p className={s.heroSub}>
