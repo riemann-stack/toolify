@@ -55,6 +55,10 @@ function eokLabel(won: number): string {
 function pct(n: number): string {
   return `${Math.round(n * 1000) / 10}%`
 }
+/** 소수 둘째 자리까지 — 도시지역분 0.14%를 pct()로 쓰면 0.1%로 잘려 산식이 틀려 보였다 */
+function pct2(n: number): string {
+  return `${Math.round(n * 10000) / 100}%`
+}
 
 function isHouseCount(v: unknown): v is HouseCount {
   return v === 1 || v === 2 || v === 3
@@ -341,7 +345,7 @@ export default function PropertyHoldingTaxClient() {
                 OFF
               </button>
             </div>
-            <span className={s.toggleDesc}>과세표준 × 0.14% 추가 — 대부분 도시 지역 해당</span>
+            <span className={s.toggleDesc}>과세표준 × {pct2(URBAN_AREA_RATE)} 추가 — 대부분 도시 지역 해당</span>
           </div>
 
           {/* 종부세 세액공제(보유기간·나이) — 종부세가 나올 때만 쓰이는 값이라 접어 두고 요약에 지금 값. 0이 아니면 펼친 채로 */}
@@ -469,7 +473,7 @@ export default function PropertyHoldingTaxClient() {
                     <td className={s.cellMono}>{fmtWon(p.baseTax)}원</td>
                   </tr>
                   <tr>
-                    <td>도시지역분<span className={s.cellSub}>{urbanArea ? `과표 × ${pct(URBAN_AREA_RATE)}` : '미적용'}</span></td>
+                    <td>도시지역분<span className={s.cellSub}>{urbanArea ? `과표 × ${pct2(URBAN_AREA_RATE)}` : '미적용'}</span></td>
                     <td className={s.cellMono}>{p.urbanTax > 0 ? `${fmtWon(p.urbanTax)}원` : '—'}</td>
                   </tr>
                   <tr>
