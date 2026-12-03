@@ -28,7 +28,7 @@
 .resItem { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-width: 0; }
 .resLabel { font-size: 14px; color: var(--muted); }
 .resValue { font-size: clamp(28px, 8vw, 40px); font-weight: 500; color: var(--accent-ink); font-family: var(--font-num); line-height: 1; letter-spacing: -0.02em; }
-.resValue small { font-size: 0.4em; font-weight: 500; color: var(--muted); margin-left: 0.15em; }
+.resValue small { font-size: max(13px, 0.4em); font-weight: 500; color: var(--muted); margin-left: 0.15em; } /* 숫자가 작아지는 휴대폰에서도 단위 13px 이상 */
 .resSub { font-size: 14px; color: var(--muted); }
 .resArrow { font-size: 20px; color: var(--muted); flex-shrink: 0; }
 
