@@ -94,19 +94,19 @@ export default function AdSlot({ slotId, position, minHeight = 250, media }: AdS
   // 오른쪽 레일(sidebar)은 300×250 고정 — 반응형 단위에 크기를 CSS로 정하는 Google 문서 방식(data-ad-format 빼고 inline-block+크기).
   //   반응형이면 300×600이 와서 sticky 레일(결과·목차 + 광고)이 화면보다 길어지고 광고 아래가 잘린다.
   // 광고가 채워지지 않으면(data-ad-status="unfilled") globals.css의 .adSlot 규칙이 '광고' 표시까지 통째로 숨긴다.
+  // 휴대폰에서 화면 폭 그대로 두는 자리(결과 아래·인아티클) — 자리 자체가 화면 폭이라(globals.css .adSlot[data-bleed])
+  // 광고가 스스로 화면 폭으로 넓어지는 계산(full-width responsive)은 끈다. 그 계산이 어긋나면 오른쪽 밖으로 넘쳐 잘린다
+  // (2026-12, 아이폰 듀오 접은 화면에서 해설 중간 광고). 넓어질 몫을 자리가 이미 갖고 있어 광고 크기는 같다
   const sidebar = position === 'sidebar'
+  const bleed = position === 'in-article' || position === 'result-below'
   const format =
-    position === 'in-article' ? { 'data-ad-layout': 'in-article', 'data-ad-format': 'fluid' }
+    position === 'in-article' ? { 'data-ad-layout': 'in-article', 'data-ad-format': 'fluid', 'data-full-width-responsive': 'false' }
     : position === 'multiplex' ? { 'data-ad-format': 'autorelaxed' }
     : sidebar ? {}
-    : { 'data-ad-format': 'auto', 'data-full-width-responsive': 'true' }
+    : { 'data-ad-format': 'auto', 'data-full-width-responsive': bleed ? 'false' : 'true' }
   return (
-    <aside
-      className="adSlot"
-      aria-label="광고"
-      style={{ margin: sidebar ? 0 : '28px 0', padding: '8px 0 12px', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
-    >
-      <p style={{ margin: '0 0 6px', fontSize: 12, lineHeight: 1.5, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>광고</p>
+    <aside className="adSlot" aria-label="광고" data-ad-pos={position} data-bleed={bleed ? '' : undefined}>
+      <p className="adLabel">광고</p>
       <ins
         className="adsbygoogle"
         data-ad-client={ADSENSE_CLIENT_ID}
