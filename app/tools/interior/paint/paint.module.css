@@ -79,6 +79,24 @@
   font-family: var(--font-sans);
 }
 
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secHint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.field { min-width: 0; }
+.fieldLabel { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.fieldHint { font-weight: 400; color: var(--muted); }
+/* 평수(또는 가로·세로)와 천장 높이를 한 줄에 */
+.dimGrid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.dimGrid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opts { margin-top: 12px; background: var(--bg2); }
+.brandField { margin-top: 12px; }
+.inlineField .inputRow .smallInput { max-width: 160px; }
+
 /* ── 모드 토글 ── */
 .modeToggle {
   display: grid;
@@ -87,10 +105,12 @@
   margin-bottom: 12px;
 }
 .modeBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
+  padding: 0 8px;
+  white-space: nowrap;
   font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -196,18 +216,21 @@
 .areaShow {
   font-size: 15px;
   color: var(--accent);
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
 
 /* ── 천장 높이 프리셋 ── */
-.pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .pill {
+  position: relative;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 7px 12px;
+  padding: 0 2px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
@@ -217,22 +240,21 @@
 }@media (hover: hover) {
   .pill:hover { color: var(--text); border-color: var(--border-hover); }
 }
+.pill::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
 .pillActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); }
 
 /* ── 칠할 부위 체크박스 (4개) ── */
 .partsGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-@media (max-width: 480px) {
-  .partsGrid { grid-template-columns: 1fr; }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 .partCard {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  padding: 0 12px;
   cursor: pointer;
   transition: all 0.15s;
   display: flex;
@@ -247,6 +269,7 @@
   font-weight: 600;
   color: var(--text);
   font-family: var(--font-sans);
+  white-space: nowrap;
 }
 .partSub {
   display: block;
@@ -267,18 +290,17 @@
 /* ── 창문·문 프리셋 ── */
 .presetGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
-@media (max-width: 480px) {
-  .presetGrid { grid-template-columns: 1fr; }
-}
 .presetBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: var(--radius-s);
+  padding: 0 2px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -306,21 +328,24 @@
 /* ── 페인트 종류 카드 ── */
 .paintGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
-@media (max-width: 480px) {
-  .paintGrid { grid-template-columns: 1fr; }
-}
+/* 페인트 종류 — 한 줄 버튼 (이름은 짧은 이름, 전체 이름·배지·도포면적은 아래 한 줄) */
 .paintCard {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 16px;
+  border-radius: var(--radius-s);
+  padding: 0 2px;
   cursor: pointer;
   transition: all 0.15s;
-  text-align: left;
+  text-align: center;
   font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
 }@media (hover: hover) {
   .paintCard:hover { border-color: var(--border-hover); }
 }
@@ -340,69 +365,6 @@
 .pntEco.pntActive      { background: rgba(16,185,129,0.18);  border-color: var(--emerald-600);       color: var(--emerald-600); }
 .pntCustom.pntActive   { background: var(--accent-dim);       border-color: var(--accent); color: var(--accent-ink); }
 
-.paintName {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.paintCard.pntActive .paintName { color: inherit; }
-.paintCoverage {
-  font-size: 14px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-.paintBadge {
-  display: inline-block;
-  font-size: 13px;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  margin-top: 6px;
-}
-.bgWater   { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
-.bgOil     { background: rgba(234,88,12,0.15); color: var(--orange-600); }
-.bgEnamel  { background: rgba(161,98,7,0.15);  color: var(--yellow-700); }
-.bgExterior{ background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); }
-.bgPrimer  { background: rgba(234,88,12,0.15); color: var(--orange-600); }
-.bgEco     { background: rgba(16,185,129,0.15); color: var(--emerald-600); }
-
-/* ── 브랜드 프리셋 ── */
-.brandRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-.brandBtn {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-size: 14px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}@media (hover: hover) {
-  .brandBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.brandSamhwa     { border-color: rgba(220,38,38,0.40); }
-.brandKcc        { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.brandNoroo      { border-color: rgba(161,98,7,0.40); }
-.brandDunn       { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.brandBenjamin   { border-color: rgba(155,89,182,0.40); }
-
-.brandSamhwa.brandActive   { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
-.brandKcc.brandActive      { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
-.brandNoroo.brandActive    { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
-.brandDunn.brandActive     { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.brandBenjamin.brandActive { background: rgba(155,89,182,0.10); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
-
 .coverageInputRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -420,7 +382,8 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 8px;
+  padding: 6px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -432,8 +395,8 @@
   display: block;
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 18px;
-  margin-bottom: 2px;
+  font-size: 16px;
+  line-height: 1.3;
 }
 .coatOnce  { border-color: var(--border); }
 .coatTwice { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -454,7 +417,8 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 8px;
+  padding: 6px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -467,7 +431,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 16px;
-  margin-bottom: 2px;
+  line-height: 1.3;
 }
 .lossSafe { border-color: rgba(16,185,129,0.40); }
 .lossStd  { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -838,18 +802,16 @@
 
 .priceTierGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 8px;
-}
-@media (max-width: 480px) {
-  .priceTierGrid { grid-template-columns: 1fr 1fr; }
 }
 .priceTierBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px 6px;
+  padding: 6px 2px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -868,6 +830,21 @@
   .priceTierBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .priceTierActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+.quoteBasis { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.quoteBasis strong { color: var(--text); font-family: var(--font-sans); }
+.quoteBasis .quoteAccent { color: var(--accent-ink); }
+.costGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 8px; }
+.costGrid .inputRow { gap: 6px; }
+/* 견적표 — 휴대폰은 단가 칸을 항목 아래 한 줄로 (네 칸이 카드 폭을 넘어 합계가 잘리던 것) */
+.qUnit { display: none; }
+@media (max-width: 480px) {
+  .quoteTable { font-size: 14px; }
+  .quoteTable th, .quoteTable td { padding: 9px 6px; }
+  .quoteTable th:nth-child(2), .quoteTable td:nth-child(2) { display: none; }
+  .quoteTable td:first-child { word-break: keep-all; }
+  .qUnit { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+}
 
 .compareLine {
   background: rgba(234,88,12,0.14);
@@ -898,3 +875,9 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* 휴대폰 카드 여백 줄임 (2026-12) */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .roomBlock { padding: 16px 14px; }
+}
