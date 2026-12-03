@@ -57,6 +57,9 @@ export default function AnnualLeaveClient() {
   const [att80, setAtt80] = useState(true)
   const [lowMonths, setLowMonths] = useState('0')
   const [optsOpen, setOptsOpen] = useState(false)
+  /* 1일 통상임금 접힘 — 재직 중 탭에서는 결과(남은 연차 일수)에 쓰이지 않아 접어 두고, 퇴사 정산(결과가 수당)이거나
+     기본값(시급 비움·8시간)과 다른 값이 복원되면 펼친다 (휴대폰 입력 줄이기 2026-12) */
+  const [wageOpen, setWageOpen] = useState(false)
   const [hydrated, setHydrated] = useState(false)
   const [copied, setCopied] = useState<'result' | 'link' | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -126,6 +129,8 @@ export default function AnnualLeaveClient() {
     setRetireDate(acc.retireDate ?? today)
     // 기본값과 다른 근로 조건이 복원되면 펼쳐 둔다
     if (acc.fivePlus === false || acc.att80 === false || (acc.absent && acc.absent !== '0')) setOptsOpen(true)
+    if (acc.tab === 'retire' || (acc.wageMode && acc.wageMode !== 'hourly') || acc.hourly || acc.daily || acc.monthly
+      || (acc.hours && parseFloat(acc.hours) !== DAILY_WORK_HOURS)) setWageOpen(true)
     setHydrated(true)
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
@@ -180,11 +185,16 @@ export default function AnnualLeaveClient() {
   const gain = retire && r.ok && r.applicable ? extendGain(input) : null
 
   /* ── 핸들러 ── */
+  /** 퇴사 정산은 결과가 연차수당이라 1일 통상임금 칸을 펼친다 */
+  const changeTab = (t: Tab) => {
+    setTab(t)
+    if (t === 'retire') setWageOpen(true)
+  }
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
     const next: Tab = e.key === 'Home' ? 'now' : e.key === 'End' ? 'retire' : tab === 'now' ? 'retire' : 'now'
-    setTab(next)
+    changeTab(next)
     tabRefs.current[next]?.focus()
   }
   const onUsed = (v: string) => {
@@ -293,48 +303,51 @@ export default function AnnualLeaveClient() {
 
   return (
     <>
-      <div className="ui-card">
+      <div className={`ui-card ${s.card}`}>
         <div className="ui-seg" role="tablist" aria-label="계산 목적">
           {(['now', 'retire'] as Tab[]).map(t => (
             <button
               key={t} type="button" role="tab" id={`al-tab-${t}`}
               aria-selected={tab === t} aria-controls="al-panel" tabIndex={tab === t ? 0 : -1}
               ref={el => { tabRefs.current[t] = el }}
-              onClick={() => setTab(t)} onKeyDown={onTabKey}
+              onClick={() => changeTab(t)} onKeyDown={onTabKey}
             >{t === 'now' ? '재직 중' : '퇴사 정산'}</button>
           ))}
         </div>
 
         <div role="tabpanel" id="al-panel" aria-labelledby={`al-tab-${tab}`}>
+          {/* 입사일·기준일 — 이름표와 날짜칸 한 줄씩(휴대폰에서 이름표 줄이 따로 서던 것), 도움말은 그 아래 */}
           <div className="ui-row2">
             <div className="ui-field">
-              <label className="ui-label" htmlFor="al-hire">입사일 <span className="ui-hint">첫 출근일</span></label>
-              <div className="ui-input ui-text ui-sm">
-                <input id="al-hire" type="date" value={hire} onChange={e => setHire(e.target.value)} max={refDate || undefined} />
+              <div className={s.inlineField}>
+                <label className={s.inlineLabel} htmlFor="al-hire">입사일<small>첫 출근일</small></label>
+                <div className={`ui-input ui-text ui-sm ${s.dateInput}`}>
+                  <input id="al-hire" type="date" value={hire} onChange={e => setHire(e.target.value)} max={refDate || undefined} />
+                </div>
               </div>
             </div>
             <div className="ui-field">
-              {retire ? (
-                <>
-                  <label className="ui-label" htmlFor="al-ref">마지막 근무일 <span className="ui-hint">재직 마지막 날</span></label>
-                  <div className="ui-input ui-text ui-sm">
+              <div className={s.inlineField}>
+                <label className={s.inlineLabel} htmlFor="al-ref">
+                  {retire ? '마지막 근무일' : '기준일'}<small>{retire ? '재직 마지막 날' : '기본 오늘'}</small>
+                </label>
+                <div className={`ui-input ui-text ui-sm ${s.dateInput}`}>
+                  {retire ? (
                     <input id="al-ref" type="date" value={retireDate} onChange={e => setRetireDate(e.target.value)} min={hire || undefined}
                       aria-invalid={orderErr || undefined} aria-describedby="al-ref-help" />
-                  </div>
-                  <p className="ui-helper" id="al-ref-help">근로관계가 끝나는 날(이날까지 재직). 연차는 1년·1개월을 마친 <strong>다음 날</strong>(회계연도 기준은 부여일 당일) 재직 중이어야 생깁니다.</p>
-                </>
-              ) : (
-                <>
-                  <label className="ui-label" htmlFor="al-ref">기준일 <span className="ui-hint">기본 오늘</span></label>
-                  <div className="ui-input ui-text ui-sm">
+                  ) : (
                     <input id="al-ref" type="date" value={refNow} onChange={e => setRefNow(e.target.value)} min={hire || undefined}
                       aria-invalid={orderErr || undefined} aria-describedby="al-ref-help" />
-                  </div>
-                  <p className="ui-helper" id="al-ref-help">지금 쓸 수 있는 연차와 남은 일수를 봅니다. 미래 날짜를 넣으면 그날 기준으로 미리 볼 수 있습니다.</p>
-                </>
-              )}
+                  )}
+                </div>
+              </div>
             </div>
           </div>
+          <p className="ui-helper" id="al-ref-help">
+            {retire
+              ? <>근로관계가 끝나는 날(이날까지 재직). 연차는 1년·1개월을 마친 <strong>다음 날</strong>(회계연도 기준은 부여일 당일) 재직 중이어야 생깁니다.</>
+              : '지금 쓸 수 있는 연차와 남은 일수를 봅니다. 미래 날짜를 넣으면 그날 기준으로 미리 볼 수 있습니다.'}
+          </p>
 
           <fieldset className="ui-field ui-fieldset">
             <legend className="ui-label">회사의 연차 운영 방식</legend>
@@ -369,75 +382,97 @@ export default function AnnualLeaveClient() {
             </div>
           )}
 
+          {/* 사용한 연차 — 이름표와 짧은 입력칸 한 줄 */}
           <div className="ui-field">
-            <label className="ui-label" htmlFor="al-used">
-              {retire ? '퇴사 전까지 사용한 연차' : '지금까지 사용한 연차'}
-              <span className="ui-hint">현재 사용기간 안에서 · 반차 0.5</span>
-            </label>
-            <div className="ui-input ui-sm">
-              <input id="al-used" type="text" inputMode="decimal" autoComplete="off" value={used} onChange={e => onUsed(e.target.value)}
-                aria-invalid={usedOver || undefined} aria-describedby={usedOver ? 'al-used-err' : undefined} placeholder="0" />
-              <span className="ui-unit">일</span>
+            <div className={s.inlineField}>
+              <label className={s.inlineLabel} htmlFor="al-used">
+                {retire ? '퇴사 전까지 사용한 연차' : '지금까지 사용한 연차'}
+                <small>현재 사용기간 안에서 · 반차 0.5</small>
+              </label>
+              <div className={`ui-input ui-sm ${s.inlineInput}`}>
+                <input id="al-used" type="text" inputMode="decimal" autoComplete="off" value={used} onChange={e => onUsed(e.target.value)}
+                  aria-invalid={usedOver || undefined} aria-describedby={usedOver ? 'al-used-err' : undefined} placeholder="0" />
+                <span className="ui-unit">일</span>
+              </div>
             </div>
             {usedOver && r.ok && <p className="ui-helper ui-err" id="al-used-err">지금 쓸 수 있는 연차({fmtDays(r.currentTotal)}일)보다 많습니다 — 발생일수까지만 뺍니다.</p>}
           </div>
 
-          <fieldset className="ui-field ui-fieldset">
-            <legend className="ui-label">1일 통상임금 <span className="ui-hint">연차수당 계산용</span></legend>
-            <div className="ui-chips" role="group" aria-label="통상임금 입력 방식">
-              <button type="button" className="ui-chip" aria-pressed={wageMode === 'hourly'} onClick={() => setWageMode('hourly')}>시급</button>
-              <button type="button" className="ui-chip" aria-pressed={wageMode === 'monthly'} onClick={() => setWageMode('monthly')}>월 통상임금</button>
-              <button type="button" className="ui-chip" aria-pressed={wageMode === 'daily'} onClick={() => setWageMode('daily')}>1일 금액 직접</button>
-            </div>
-            {wageMode === 'daily' ? (
-              <div className="ui-field">
-                <label className="ui-label" htmlFor="al-daily">1일 통상임금</label>
-                <div className="ui-input">
-                  <input id="al-daily" type="text" inputMode="numeric" autoComplete="off" value={daily} onChange={e => setDaily(commaInput(e.target.value))} placeholder="0" />
-                  <span className="ui-unit">원</span>
-                </div>
+          {/* 1일 통상임금 — 접는 칸(요약에 지금 값). 재직 중 탭은 결과 일수에 쓰이지 않아 접고, 퇴사 정산은 펼친다 */}
+          <details className={`ui-opts ${s.wageOpts}`} open={wageOpen} onToggle={e => setWageOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">1일 통상임금</span>
+              <span className="ui-optsV">
+                {wageMode === 'daily'
+                  ? <>직접 입력 <b>{won(dailyWage)}원</b></>
+                  : wageMode === 'monthly'
+                    ? <>월 <b>{won(parseMoney(monthly))}원</b> → <b>{won(dailyWage)}원</b></>
+                    : <>{hourlyBlank ? '최저시급' : <>시급 <b>{won(hourlyV)}원</b></>} × {hoursV}시간 = <b>{won(dailyWage)}원</b></>}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <fieldset className="ui-field ui-fieldset">
+              <legend className="ui-label">입력 방식 <span className="ui-hint">연차수당 계산용</span></legend>
+              <div className="ui-chips" role="group" aria-label="통상임금 입력 방식">
+                <button type="button" className="ui-chip" aria-pressed={wageMode === 'hourly'} onClick={() => setWageMode('hourly')}>시급</button>
+                <button type="button" className="ui-chip" aria-pressed={wageMode === 'monthly'} onClick={() => setWageMode('monthly')}>월 통상임금</button>
+                <button type="button" className="ui-chip" aria-pressed={wageMode === 'daily'} onClick={() => setWageMode('daily')}>1일 금액 직접</button>
               </div>
-            ) : wageMode === 'monthly' ? (
-              <div className="ui-field">
-                <label className="ui-label" htmlFor="al-monthly">월 통상임금</label>
-                <div className="ui-input">
-                  <input id="al-monthly" type="text" inputMode="numeric" autoComplete="off" value={monthly}
-                    onChange={e => setMonthly(commaInput(e.target.value))} placeholder="0" aria-describedby="al-monthly-help" />
-                  <span className="ui-unit">원</span>
-                </div>
-                <p className="ui-helper" id="al-monthly-help">
-                  기본급 + 정기 수당 + 정기상여금 월 환산액(재직·근무일수 조건이 붙어도 포함) ÷ 월 {MONTHLY_WORK_HOURS}시간 × {DAILY_WORK_HOURS}시간.
-                  주 {WORK_HOURS_WEEK}시간 기준식이라 단시간 근로자는 시급 방식이 더 정확합니다.
-                </p>
-              </div>
-            ) : (
-              <div className="ui-row2">
+              {wageMode === 'daily' ? (
                 <div className="ui-field">
-                  <label className="ui-label" htmlFor="al-hourly">시간급 통상임금</label>
-                  <div className="ui-input ui-sm">
-                    <input id="al-hourly" type="text" inputMode="numeric" autoComplete="off" value={hourly}
-                      onChange={e => setHourly(commaInput(e.target.value))} placeholder={mw.wage.toLocaleString('ko-KR')} aria-describedby="al-hourly-help" />
+                  <label className="ui-label" htmlFor="al-daily">1일 통상임금</label>
+                  <div className="ui-input">
+                    <input id="al-daily" type="text" inputMode="numeric" autoComplete="off" value={daily} onChange={e => setDaily(commaInput(e.target.value))} placeholder="0" />
                     <span className="ui-unit">원</span>
+                  </div>
+                </div>
+              ) : wageMode === 'monthly' ? (
+                <div className="ui-field">
+                  <label className="ui-label" htmlFor="al-monthly">월 통상임금</label>
+                  <div className="ui-input">
+                    <input id="al-monthly" type="text" inputMode="numeric" autoComplete="off" value={monthly}
+                      onChange={e => setMonthly(commaInput(e.target.value))} placeholder="0" aria-describedby="al-monthly-help" />
+                    <span className="ui-unit">원</span>
+                  </div>
+                  <p className="ui-helper" id="al-monthly-help">
+                    기본급 + 정기 수당 + 정기상여금 월 환산액(재직·근무일수 조건이 붙어도 포함) ÷ 월 {MONTHLY_WORK_HOURS}시간 × {DAILY_WORK_HOURS}시간.
+                    주 {WORK_HOURS_WEEK}시간 기준식이라 단시간 근로자는 시급 방식이 더 정확합니다.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {/* 시급·1일 시간 — 휴대폰에서도 두 칸 나란히, 도움말은 그 아래 전체 폭 */}
+                  <div className={`ui-row2 ${s.wageRow}`}>
+                    <div className="ui-field">
+                      <label className="ui-label" htmlFor="al-hourly">시간급 통상임금</label>
+                      <div className="ui-input ui-sm">
+                        <input id="al-hourly" type="text" inputMode="numeric" autoComplete="off" value={hourly}
+                          onChange={e => setHourly(commaInput(e.target.value))} placeholder={mw.wage.toLocaleString('ko-KR')} aria-describedby="al-hourly-help" />
+                        <span className="ui-unit">원</span>
+                      </div>
+                    </div>
+                    <div className="ui-field">
+                      <label className="ui-label" htmlFor="al-hours">1일 소정근로시간</label>
+                      <div className="ui-input ui-sm">
+                        <input id="al-hours" type="text" inputMode="decimal" autoComplete="off" value={hours} onChange={e => onHours(e.target.value)}
+                          placeholder={String(DAILY_WORK_HOURS)} aria-describedby="al-hours-help" />
+                        <span className="ui-unit">시간</span>
+                      </div>
+                    </div>
                   </div>
                   <p className="ui-helper" id="al-hourly-help">
                     {mw.exact
-                      ? <>비워 두면 {mw.year}년 최저시급 <strong>{mw.wage.toLocaleString('ko-KR')}원</strong>{payExpire && wageYear !== refYear && <> — 미사용 수당은 사용기한({dotDate(payExpire)})이 끝날 때 그해 임금으로 정산</>}</>
-                      : <>비워 두면 <strong>{mw.wage.toLocaleString('ko-KR')}원</strong>({mw.year}년 최저시급) — {wageYear}년 값은 이 계산기 표에 없으니 실제 시급을 넣으세요</>}
+                      ? <>시급을 비워 두면 {mw.year}년 최저시급 <strong>{mw.wage.toLocaleString('ko-KR')}원</strong>{payExpire && wageYear !== refYear && <> — 미사용 수당은 사용기한({dotDate(payExpire)})이 끝날 때 그해 임금으로 정산</>}</>
+                      : <>시급을 비워 두면 <strong>{mw.wage.toLocaleString('ko-KR')}원</strong>({mw.year}년 최저시급) — {wageYear}년 값은 이 계산기 표에 없으니 실제 시급을 넣으세요</>}
                   </p>
-                </div>
-                <div className="ui-field">
-                  <label className="ui-label" htmlFor="al-hours">1일 소정근로시간</label>
-                  <div className="ui-input ui-sm">
-                    <input id="al-hours" type="text" inputMode="decimal" autoComplete="off" value={hours} onChange={e => onHours(e.target.value)}
-                      placeholder={String(DAILY_WORK_HOURS)} aria-describedby="al-hours-help" />
-                    <span className="ui-unit">시간</span>
-                  </div>
-                  <p className="ui-helper" id="al-hours-help">주 5일 근무가 아니면 주 소정근로시간 × {DAILY_WORK_HOURS} ÷ {WORK_HOURS_WEEK} (예: 주 {PT_EX_WEEK}시간 → {ptEquivDailyHours(PT_EX_WEEK)}시간)</p>
-                </div>
-              </div>
-            )}
-            <p className="ui-helper">적용 1일 통상임금 <strong>{won(dailyWage)}원</strong></p>
-          </fieldset>
+                  <p className="ui-helper" id="al-hours-help">주 5일 근무가 아니면 1일 시간 = 주 소정근로시간 × {DAILY_WORK_HOURS} ÷ {WORK_HOURS_WEEK} (예: 주 {PT_EX_WEEK}시간 → {ptEquivDailyHours(PT_EX_WEEK)}시간)</p>
+                </>
+              )}
+              <p className="ui-helper">적용 1일 통상임금 <strong>{won(dailyWage)}원</strong></p>
+            </fieldset>
+            </div>
+          </details>
 
           <details className="ui-opts" open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
             <summary>
