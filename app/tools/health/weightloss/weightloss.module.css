@@ -150,23 +150,46 @@
   white-space: nowrap;
 }
 
-.fieldRow  { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.fieldRow3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.fieldRow4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
+/* ── 입력 카드 한 장 — 1줄 4칸(현재·목표·키·나이) → 성별·TDEE·시작일 → 탭별 구역 ──
+   전에는 작은 카드 7장(휴대폰 2열 4줄)이라 입력만 약 640px였다 */
+.inCard { padding: 16px 18px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+/* 고른 감량 속도 한 줄(이름·별·설명 — 주당 %·안전도 문구) */
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 600; }
 
-/* 모바일 — 4열·3열을 2열로 재배치해 입력칸 터치 영역 확보 (좁은 폭에서 칸이 30px 수준으로 좁아지는 문제 해결) */
-@media (max-width: 540px) {
-  .fieldRow4 { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .fieldRow3 { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .fieldRow3 > *:last-child { grid-column: 1 / -1; }  /* 시작일은 한 행 전체 폭 */
-  .fieldRow4 .numInput, .fieldRow3 .numInput { text-align: left; }
-  .fieldRow3 .dateInput { min-width: 0; }
+.statRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.statCell { min-width: 0; }
+.statLabel { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+.statHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.statHead .statLabel { margin-bottom: 0; }
+.bmrLink { font-size: 13px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+/* 성별(♂♀ 두 칸) · TDEE · 시작일 한 줄 — 휴대폰은 시작일이 다음 줄 전체(라벨 옆 칸) */
+.statRow2 { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+.toggleRow.genderRow { grid-template-columns: repeat(2, 44px); gap: 4px; }
+@media (max-width: 520px) {
+  .statRow2 { grid-template-columns: auto minmax(0, 1fr); row-gap: 12px; }
+  .dateCell { grid-column: 1 / -1; display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 10px; }
+  .dateCell .statLabel { margin-bottom: 0; }
 }
+/* 목표 날짜(목표일 탭) — 시작일과 같은 라벨 폭, 빠른 선택 4칸 한 줄 */
+.dateLine { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 10px; }
+.dateLine .statLabel { margin-bottom: 0; }
+.quickRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 
 /* date input은 항상 컨테이너에 맞도록 */
 .dateInput { min-width: 0; max-width: 100%; }
 @media (max-width: 480px) {
-  .fieldRow .card, .fieldRow3 .card { padding: 12px 12px; }
+  .statRow { gap: 6px; }
+  .statRow .statLabel { text-align: center; }
+  .statRow .numInput { padding: 6px 4px; }
+  .statRow .inputRow { gap: 2px; }
+  .statRow .unit { font-size: 13px; }
   .numInput { font-size: 16px; padding: 8px 10px; }
   .dateInput { font-size: 15px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
 }
@@ -191,40 +214,29 @@
 .toggleActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 
 /* ── 감량 속도 카드 (5단계) ── */
-.speedList { display: flex; flex-direction: column; gap: 6px; }
-.speedCard {
+/* 감량 속도 — 한 줄 칩(전에는 두 줄 카드 5장 약 350px). 왼쪽 띠 색 = 안전도(인라인 borderLeftColor) */
+.speedGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 600px) { .speedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.speedChip {
+  position: relative;
+  min-height: 40px;
+  padding: 0 4px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-left: 4px solid;
-  border-radius: 10px;
-  padding: 11px 14px;
-  text-align: left;
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
   cursor: pointer;
-  font-family: var(--font-sans);
-  transition: transform 0.12s;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  align-items: center;
-}@media (hover: hover) {
-  .speedCard:hover { transform: translateY(-1px); }
 }
-.speedCardActive { background: var(--accent-dim); border-color: var(--accent); }
-.speedCard h3 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 3px;
+.speedChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
+  .speedChip:hover { color: var(--text); }
 }
-.speedCardActive h3 { color: var(--accent-ink); }
-.speedCard p { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 0; }
-.speedPercent {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-}
-.speedPercent small { font-size: 13px; opacity: 0.7; margin-left: 2px; }
+.speedChipActive { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
 /* ── 옵션 버튼 ── */
 .optionRow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
@@ -273,6 +285,8 @@
 }
 .heroNumUnit { font-size: 0.4em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
 .heroSub { font-size: 15px; color: var(--text); margin-top: 10px; line-height: 1.6; font-family: var(--font-sans); font-weight: 600; }
+/* 값·단위가 줄 끝에서 갈라지지 않게 — 줄은 ' · ' 사이에서만 바뀐다 */
+.nw { white-space: nowrap; }
 .heroDate { font-size: 15px; color: var(--muted); margin-top: 6px; font-family: var(--font-sans); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ── BMI 체크 ── */
