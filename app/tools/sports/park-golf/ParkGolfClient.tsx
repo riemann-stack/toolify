@@ -121,7 +121,7 @@ export default function ParkGolfClient() {
               </button>
             ))}
           </div>
-          <input className={s.courseInput} type="text" placeholder="구장 이름 (선택)"
+          <input className={s.courseInput} type="text" placeholder="구장 이름"
             value={course} onChange={(e) => setCourse(e.target.value.slice(0, 20))}
             aria-label="구장 이름" />
         </div>
@@ -131,7 +131,7 @@ export default function ParkGolfClient() {
             onClick={toggleDoubleParCut}>
             더블파 컷 (로컬룰) {doubleParCut ? 'ON' : 'OFF'}
           </button>
-          <p className={s.optNote}>공식 규칙엔 최대 타수 제한이 없어요 — 진행 속도용 로컬룰 관행입니다.</p>
+          <p className={s.optNote}>공식 규칙엔 타수 제한이 없어요 — 진행 속도용 관행</p>
         </div>
 
         {/* 플레이어 */}
