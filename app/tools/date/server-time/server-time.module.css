@@ -164,10 +164,12 @@
   font-variant-numeric: tabular-nums;
 }
 .targetInput:focus { border-color: var(--accent); }
+/* 체크 이름표 전체가 누름 영역 — 44px */
 .soundLabel {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
