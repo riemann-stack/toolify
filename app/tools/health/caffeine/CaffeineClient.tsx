@@ -435,73 +435,11 @@ export default function CaffeineClient() {
         반감기 5시간 (성인 평균) 기반 지수 붕괴 모델. 개인차 ±30%, 일반 안내용입니다.
       </Disclaimer>
 
-      {/* ─── 메인 히어로: 현재 체내 카페인 ─── */}
-      <ResultBand>
-        <div className={`${s.heroCard} ui-receipt`} role="status">
-          <div className={s.heroLabel}>현재 체내 카페인</div>
-          {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
-          <div className={s.heroNumRow} aria-live="off">
-            <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
-            <span className={s.heroUnit}>mg</span>
-          </div>
-          <div className={s.heroSub}>
-            반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
-          </div>
-          <div className={s.dailyBar}>
-            <div className={s.dailyBarFill}
-                 style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
-          </div>
-          <div className={s.dailyMeta}>
-            <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
-            <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
-          </div>
-        </div>
-      </ResultBand>
-
-      {/* ─── 설정: 반감기·일일 한도 ─── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>개인 설정</div>
-
-        <div className={s.subLabel}>반감기 (대사 속도)</div>
-        <div className={s.optionGrid} role="group" aria-label="반감기(대사 속도) 선택">
-          {HALF_LIFE_PRESETS.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={halfLifeId === p.id}
-              className={`${s.optionBtn} ${halfLifeId === p.id ? s.optionActive : ''}`}
-              onClick={() => setHalfLifeId(p.id)}
-              title={p.desc}
-            >
-              <span className={s.optionTitle}>{p.label}</span>
-              <span className={s.optionSub}>{p.hours}h</span>
-            </button>
-          ))}
-        </div>
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>일일 섭취 기준</div>
-        <div className={s.limitRow} role="group" aria-label="일일 섭취 기준 선택">
-          {DAILY_LIMITS.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={dailyLimitId === p.id}
-              className={`${s.limitBtn} ${dailyLimitId === p.id ? s.optionActive : ''}`}
-              onClick={() => setDailyLimitId(p.id)}
-            >
-              {p.label}<span className={s.limitMg}>{p.mg}mg</span>
-            </button>
-          ))}
-        </div>
-        <p className={s.addableNote}>
-          ※ 성인 400mg은 FDA가 &ldquo;대부분 건강한 성인에게 부정적 영향과 일반적으로 연관되지 않는 양&rdquo;으로 안내하는 수치입니다. 청소년 125mg·어린이 45mg은 체중 약 50·18kg(2.5mg/kg) 가정값으로, 실제 체중에 따라 달라집니다.
-        </p>
-      </div>
-
-      {/* ─── 음료 추가 ─── */}
+      {/* ─── 음료 추가 — 주 입력이라 맨 위(결과는 바로 아래) ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>음료 추가</div>
 
+        <div className={s.timeLine}>
         <div className={s.subLabel}>마신 시각</div>
         <div className={s.timeRow} role="group" aria-label="마신 시각 입력 방식">
           <button
@@ -531,6 +469,7 @@ export default function CaffeineClient() {
               </select>
             </div>
           )}
+        </div>
         </div>
 
         <div className={s.subLabel} style={{ marginTop: 12 }}>음료 종류</div>
@@ -598,6 +537,29 @@ export default function CaffeineClient() {
         )}
       </div>
 
+      {/* ─── 메인 히어로: 현재 체내 카페인 — 음료 추가 바로 아래 ─── */}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>현재 체내 카페인</div>
+          {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
+          <div className={s.heroNumRow} aria-live="off">
+            <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
+            <span className={s.heroUnit}>mg</span>
+          </div>
+          <div className={s.heroSub}>
+            반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
+          </div>
+          <div className={s.dailyBar}>
+            <div className={s.dailyBarFill}
+                 style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
+          </div>
+          <div className={s.dailyMeta}>
+            <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
+            <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
+          </div>
+        </div>
+      </ResultBand>
+
       {/* ─── 오늘 기록 ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>
@@ -631,6 +593,46 @@ export default function CaffeineClient() {
             })}
           </ul>
         )}
+      </div>
+
+      {/* ─── 설정: 반감기·일일 한도 — 바꾸는 일이 드물어 결과·기록 뒤(바꾸면 결과에 반영) ─── */}
+      <div className={s.card}>
+        <div className={s.cardLabel}>개인 설정</div>
+
+        <div className={s.subLabel}>반감기 (대사 속도)</div>
+        <div className={s.optionGrid} role="group" aria-label="반감기(대사 속도) 선택">
+          {HALF_LIFE_PRESETS.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={halfLifeId === p.id}
+              className={`${s.optionBtn} ${halfLifeId === p.id ? s.optionActive : ''}`}
+              onClick={() => setHalfLifeId(p.id)}
+              title={p.desc}
+            >
+              <span className={s.optionTitle}>{p.label}</span>
+              <span className={s.optionSub}>{p.hours}h</span>
+            </button>
+          ))}
+        </div>
+
+        <div className={s.subLabel} style={{ marginTop: 14 }}>일일 섭취 기준</div>
+        <div className={s.limitRow} role="group" aria-label="일일 섭취 기준 선택">
+          {DAILY_LIMITS.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={dailyLimitId === p.id}
+              className={`${s.limitBtn} ${dailyLimitId === p.id ? s.optionActive : ''}`}
+              onClick={() => setDailyLimitId(p.id)}
+            >
+              {p.label}<span className={s.limitMg}>{p.mg}mg</span>
+            </button>
+          ))}
+        </div>
+        <p className={s.addableNote}>
+          ※ 성인 400mg은 FDA가 &ldquo;대부분 건강한 성인에게 부정적 영향과 일반적으로 연관되지 않는 양&rdquo;으로 안내하는 수치입니다. 청소년 125mg·어린이 45mg은 체중 약 50·18kg(2.5mg/kg) 가정값으로, 실제 체중에 따라 달라집니다.
+        </p>
       </div>
 
       {/* ─── 수면 영향 ─── */}
