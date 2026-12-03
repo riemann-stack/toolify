@@ -9,7 +9,7 @@ import { BRACKETS_2026, marginalRate } from '@/lib/krIncomeTax'
 import {
   GENERAL_DIVIDEND_TAX_RATE, DIVIDEND_WITHHOLDING_RATE, LOCAL_INCOME_TAX_RATIO, ratePct,
   COMPREHENSIVE_TAX_THRESHOLD as FIN_COMPREHENSIVE_THRESHOLD,
-  ISA_SEPARATE_TAX_RATE, ISA_TAX_FREE_LIMIT, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT,
+  ISA_SEPARATE_TAX_RATE, ISA_TAX_FREE_LIMIT, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT, ISA_MIN_HOLD_YEARS,
   PENSION_ANNUITY_TAX_RATE, PENSION_ANNUITY_START_AGE, US_DIVIDEND_TREATY_RATE, HIGH_DIVIDEND_SEPARATE,
 } from '@/lib/krFinancialIncomeTax'
 import {
@@ -74,12 +74,12 @@ export const TAX_ACCOUNTS: TaxAccount[] = [
     taxRate: ISA_SEPARATE_TAX_RATE, nonTaxableLimit: ISA_TAX_FREE_LIMIT.saving,
     annualLimit: ISA_ANNUAL_LIMIT, totalLimit: ISA_TOTAL_LIMIT, comprehensive: false,
     desc: `서민형 ${manEok(ISA_TAX_FREE_LIMIT.saving)} 비과세 + ${ISA_PCT}% 분리과세 · 종합과세 비포함`,
-    pros: '종합과세 회피 · 절세', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · 5년 의무 · 소득 조건` },
+    pros: '종합과세 회피 · 절세', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · ${ISA_MIN_HOLD_YEARS}년 의무 · 소득 조건` },
   { id: 'isa-general',    name: 'ISA (일반형)',
     taxRate: ISA_SEPARATE_TAX_RATE, nonTaxableLimit: ISA_TAX_FREE_LIMIT.general,
     annualLimit: ISA_ANNUAL_LIMIT, totalLimit: ISA_TOTAL_LIMIT, comprehensive: false,
     desc: `일반형 ${manEok(ISA_TAX_FREE_LIMIT.general)} 비과세 + ${ISA_PCT}% 분리과세 · 종합과세 비포함`,
-    pros: '종합과세 회피', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · 3~5년 의무` },
+    pros: '종합과세 회피', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · ${ISA_MIN_HOLD_YEARS}년 의무` },
   { id: 'pension-saving', name: '연금저축',
     taxRate: PENSION_ANNUITY_TAX_RATE, deductionRate: PENSION_CREDIT_HIGH, annualLimit: PENSION_SAVINGS_LIMIT, comprehensive: false,
     desc: `연 ${manEok(PENSION_SAVINGS_LIMIT)} 한도, ${CREDIT_HIGH_PCT}% 세액공제, ${ANNUITY_PCT}% 분리과세 (${PENSION_AGE}세 이후)`,
