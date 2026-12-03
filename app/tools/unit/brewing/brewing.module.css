@@ -196,7 +196,9 @@
   padding: 14px 16px;
   font-family: var(--font-sans);
 }
-.tipCard strong:first-child {
+/* 제목만(카드의 직계 첫 strong) — 'strong:first-child'는 문단 안 첫 강조('23.0 °Bx')까지 블록으로 만들어
+   '현재 / 23.0 °Bx / 로 발효하면…'처럼 문장이 세 줄로 끊기고 값이 제목 색으로 보였다 */
+.tipCard > strong:first-child {
   display: block;
   font-size: 15px;
   color: var(--purple-600);
