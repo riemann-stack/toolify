@@ -2,7 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import s from './baking-schedule.module.css'
 import {
   BREAD_PRESETS, FERMENTATION_MODES, MIXING_METHODS,
@@ -199,12 +199,13 @@ type CommonInputsProps = {
   setMixingMethod: (m: MixingMethod) => void
 }
 
-function CommonInputs(p: CommonInputsProps) {
+function CommonInputs(p: CommonInputsProps & { children?: ReactNode }) {
   const tempInfo = getTempInfo(p.roomTempC)
   const presetObj = BREAD_PRESETS.find(b => b.id === p.presetId)
   const presetShortName = presetObj?.name.split(' ')[0] ?? ''
   const builtInCold = !!presetObj?.steps.some(st => st.observationKey === 'cold-proof')
   const supModes = presetObj ? supportedModesOf(presetObj) : FERMENTATION_MODES.map(m => m.id)
+  const selMode = FERMENTATION_MODES.find(m => m.id === p.fermentationMode)
   const tempCls =
     tempInfo.band === 'cold'   ? s.tempCold :
     tempInfo.band === 'normal' ? s.tempNormal :
@@ -213,97 +214,97 @@ function CommonInputs(p: CommonInputsProps) {
 
   return (
     <>
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          빵 종류
+      {/* 입력 카드 한 장 — 빵 종류(한 줄 칩 4칸) → 발효 방식(2×2) → 실내 온도 → 선택 단계 → 수면 시간 → 시작/완성 시간(children) */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <div className={s.secHead}>
+          <span className={s.secLabel} id="bs-lbl-bread">빵 종류</span>
           <span className={s.cardLabelHint}>8가지 표준 일정</span>
-        </label>
-        <div className={s.breadGrid}>
+        </div>
+        <div className={s.breadChipGrid} role="group" aria-labelledby="bs-lbl-bread">
           {BREAD_PRESETS.map(bp => (
-            <button key={bp.id} className={`${s.breadCard} ${p.presetId === bp.id ? s.breadCardActive : ''}`}
+            <button key={bp.id} type="button" className={`${s.breadChip} ${p.presetId === bp.id ? s.breadChipActive : ''}`}
               onClick={() => p.setPresetId(bp.id)} aria-pressed={p.presetId === bp.id}>
-              <div className={s.breadCardName}>{bp.name.split(' ')[0]}</div>
-              <div className={s.breadCardMeta}>약 {bp.totalTimeHours}시간</div>
-              <span className={`${s.diffBadge} ${diffBadgeClass(bp.difficulty)}`}>{bp.difficulty}</span>
+              {bp.name.split(' ')[0]}
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={s.card}>
-        <label className={s.cardLabel}>발효 방식</label>
-        <div className={s.fermRow}>
-          {FERMENTATION_MODES.map(m => {
-            const supported = supModes.includes(m.id)
-            return (
-              <button key={m.id} className={`${s.fermBtn} ${p.fermentationMode === m.id ? s.fermActive : ''}`}
-                onClick={() => p.setFermentationMode(m.id)} aria-pressed={p.fermentationMode === m.id}
-                disabled={!supported} style={supported ? undefined : { opacity: 0.45, cursor: 'not-allowed' }}>
-                <strong>{m.name}</strong>
-                <small>{m.desc}</small>
-              </button>
-            )
-          })}
-        </div>
-        {presetObj?.modeNote && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            {presetObj.modeNote}
+        {presetObj && (
+          <p className={s.selLine}>
+            <b>{presetObj.name}</b> · 약 {presetObj.totalTimeHours}시간
+            <span className={`${s.diffBadge} ${diffBadgeClass(presetObj.difficulty)}`}>{presetObj.difficulty}</span>
           </p>
         )}
-        {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
-          </p>
-        )}
-      </div>
 
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          실내 온도
-          <span className={s.cardLabelHint}>1차·2차 발효 시간 보정</span>
-        </label>
-        <div className={s.tempBox}>
-          <div className={s.tempRow}>
-            <span className={s.tempLabelMin}>16℃</span>
-            <input type="range" className={s.tempSlider} min={16} max={32} step={1}
-              value={p.roomTempC} onChange={e => p.setRoomTempC(Number(e.target.value))}
-              aria-label="실내 온도 (℃)" />
-            <span className={s.tempValue}>{p.roomTempC}℃</span>
+        <div className={s.sec}>
+          <span className={s.secLabel} id="bs-lbl-ferm">발효 방식</span>
+          <div className={s.fermRow} role="group" aria-labelledby="bs-lbl-ferm">
+            {FERMENTATION_MODES.map(m => {
+              const supported = supModes.includes(m.id)
+              return (
+                <button key={m.id} type="button" className={`${s.fermBtn} ${p.fermentationMode === m.id ? s.fermActive : ''}`}
+                  onClick={() => p.setFermentationMode(m.id)} aria-pressed={p.fermentationMode === m.id}
+                  disabled={!supported} style={supported ? undefined : { opacity: 0.45, cursor: 'not-allowed' }}>
+                  {m.name}
+                </button>
+              )
+            })}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-            <span className={s.tempLabelMin}>차가움</span>
+          {selMode && (
+            <p className={s.selLine}><b>{selMode.name}</b> · {selMode.desc}</p>
+          )}
+          {presetObj?.modeNote && (
+            <p className={s.secNote}>
+              {presetObj.modeNote}
+            </p>
+          )}
+          {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
+            <p className={s.secNote}>
+              <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
+            </p>
+          )}
+        </div>
+
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <label className={s.secLabel} htmlFor="bs-room-temp">실내 온도</label>
+            <span className={s.secValue}>{p.roomTempC}℃</span>
+          </div>
+          <input id="bs-room-temp" type="range" className={s.tempSlider} min={16} max={32} step={1}
+            value={p.roomTempC} onChange={e => p.setRoomTempC(Number(e.target.value))}
+            aria-valuetext={`${p.roomTempC}℃`} />
+          <div className={s.tempScale}>
+            <span className={s.tempLabelMin}>16℃ 차가움</span>
             <span className={s.tempLabelMax}>32℃ 더움</span>
           </div>
           <div className={`${s.tempInfo} ${tempCls}`}>
             <strong>{tempInfo.warning}</strong> · 1차·2차 발효 시간 ×{tempInfo.multiplier}배
           </div>
         </div>
-      </div>
 
-      <div className={s.card}>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={p.includeOptional}
-            onChange={e => p.setIncludeOptional(e.target.checked)} />
-          오토리즈 등 선택적 단계 포함
-        </label>
-      </div>
-
-      {/* 수면 시간 — 야간에 손이 가야 하는 단계 자동 경고 */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          수면 시간
-          <span className={s.cardLabelHint}>이 시간대에 작업이 잡히면 경고합니다</span>
-        </label>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
-            value={p.sleepStart} onChange={e => p.setSleepStart(e.target.value)} aria-label="취침 시각" />
-          <span style={{ color: 'var(--muted)' }}>~</span>
-          <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
-            value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
-          <span style={{ fontSize: 14, color: 'var(--muted)' }}>
-            야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
-          </span>
+        <div className={s.sec}>
+          <label className={s.toggleLabel}>
+            <input type="checkbox" checked={p.includeOptional}
+              onChange={e => p.setIncludeOptional(e.target.checked)} />
+            오토리즈 등 선택적 단계 포함
+          </label>
         </div>
+
+        {/* 수면 시간 — 야간에 손이 가야 하는 단계 자동 경고 */}
+        <div className={s.sec}>
+          <span className={s.secLabel} id="bs-lbl-sleep">수면 시간</span>
+          <div className={s.sleepRow} role="group" aria-labelledby="bs-lbl-sleep">
+            <input type="time" className={s.dateInput}
+              value={p.sleepStart} onChange={e => p.setSleepStart(e.target.value)} aria-label="취침 시각" />
+            <span style={{ color: 'var(--muted)' }}>~</span>
+            <input type="time" className={s.dateInput}
+              value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
+          </div>
+          <p className={s.secNote}>
+            이 시간대에 작업이 잡히면 경고합니다 · 야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
+          </p>
+        </div>
+
+        {p.children}
       </div>
 
       {/* 고급 옵션 — DDT 토글 */}
@@ -540,13 +541,13 @@ function ForwardTab(p: CommonInputsProps) {
 
   return (
     <>
-      <CommonInputs {...p} />
-
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="baking-schedule-time">시작 시간</label>
-        <input id="baking-schedule-time" className={s.dateInput} type="datetime-local" value={startStr}
-          onChange={e => setStartStr(e.target.value)} />
-      </div>
+      <CommonInputs {...p}>
+        <div className={s.sec}>
+          <label className={s.secLabel} htmlFor="baking-schedule-time">시작 시간</label>
+          <input id="baking-schedule-time" className={s.dateInput} type="datetime-local" value={startStr}
+            onChange={e => setStartStr(e.target.value)} />
+        </div>
+      </CommonInputs>
 
       {!result && <div className={s.empty}>시작 시간을 선택하면 일정이 생성됩니다</div>}
 
@@ -642,13 +643,13 @@ function BackwardTab(p: CommonInputsProps) {
 
   return (
     <>
-      <CommonInputs {...p} />
-
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="baking-schedule-time-2">완성 시간 (먹고 싶은 시간)</label>
-        <input id="baking-schedule-time-2" className={s.dateInput} type="datetime-local" value={endStr}
-          onChange={e => setEndStr(e.target.value)} />
-      </div>
+      <CommonInputs {...p}>
+        <div className={s.sec}>
+          <label className={s.secLabel} htmlFor="baking-schedule-time-2">완성 시간 (먹고 싶은 시간)</label>
+          <input id="baking-schedule-time-2" className={s.dateInput} type="datetime-local" value={endStr}
+            onChange={e => setEndStr(e.target.value)} />
+        </div>
+      </CommonInputs>
 
       {!result && <div className={s.empty}>완성 시간을 선택하면 시작 시간이 역산됩니다</div>}
 
