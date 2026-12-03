@@ -10,12 +10,80 @@
 }
 .cardLabel {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  margin-bottom: 10px;
 }
+
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secHeadCtl { align-items: center; margin-bottom: 8px; }
+.secLabel { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.secNote b { color: var(--text-body); font-weight: 600; }
+.opts { margin-top: 16px; background: var(--bg2); }
+.opts + .opts { margin-top: 8px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+
+/* 입력 방식 고르기 (표준 길이 / 직접 입력) — 구역 머리 오른쪽 */
+.seg {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+}
+.segBtn {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 38px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}@media (hover: hover) {
+  .segBtn:hover { color: var(--text); }
+}
+.segBtn::after { content: ''; position: absolute; inset: -3px -1px; } /* 히트 영역 44 */
+.segBtnActive { background: var(--accent-strong); color: var(--gray-0); }
+
+/* 한 줄 버튼 칸 — 칸을 꽉 채우는 칩 */
+.sizeGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 600px) {
+  .sizeGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.lenGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.quickGrid5, .quickGrid4 { display: grid; gap: 6px; margin-top: 8px; }
+.quickGrid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.quickGrid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sizeGrid .pill, .lenGrid .pill, .quickGrid5 .pill, .quickGrid4 .pill { padding: 0 2px; }
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.checkRow input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }
 
 /* 탭 */
 .tabs {
@@ -27,7 +95,8 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰도 한 줄 4칸 — 14px에서 '배근 가이드'가 360px에 들어가는 것을 재 보고 줄였다 */
+@media (max-width: 600px) { .tabs4 { gap: 4px; } }
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -41,10 +110,15 @@
   cursor: pointer;
   font-family: var(--font-sans);
   min-height: 44px;
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .tab { font-size: 14px; padding: 10px 2px; }
+}
+@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--accent-strong); color: #ffffff; }
+.tabActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
@@ -73,6 +147,7 @@
 /* pill */
 .pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill {
+  position: relative;
   appearance: none;
   -webkit-appearance: none;
   background: var(--bg3);
@@ -84,11 +159,13 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
+  min-height: 40px;
+  white-space: nowrap;
 }@media (hover: hover) {
   .pill:hover { border-color: var(--accent); color: var(--text); }
 }
-.pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
+.pill::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+.pillActive { background: var(--accent-strong); color: var(--gray-0); border-color: var(--accent); }
 
 /* 히어로 */
 .hero {
