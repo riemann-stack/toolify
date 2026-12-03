@@ -9,6 +9,7 @@ import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 import { STAR_SIGNS, BIRTH_MONTHS, getZodiacByYear } from './zodiacUtils'
+import { lunarToSolar } from '@/lib/krLunar'
 
 export const metadata = buildMetadata({
   path: '/tools/life/zodiac',
@@ -47,22 +48,11 @@ function ganjiTable(startYear: number) {
 const GANJI_A = ganjiTable(1924) // 1924-1983
 const GANJI_B = ganjiTable(1984) // 1984-2043
 
-/* 연도별 설날(음력 1월 1일)의 양력 날짜 1940~2029 — korean-lunar-calendar(한국천문연구원 데이터) 패키지로 생성,
-   lib/krHolidays.ts(2026~2029 설날)와 대조 일치. 인덱스 = 연도 − 1940 */
-const SEOLLAL = (
-  '2/8 1/27 2/15 2/5 1/26 2/13 2/2 1/22 2/10 1/29 ' +   // 1940s
-  '2/17 2/6 1/27 2/14 2/4 1/24 2/12 1/31 2/19 2/8 ' +   // 1950s
-  '1/28 2/15 2/5 1/25 2/13 2/2 1/22 2/9 1/30 2/17 ' +   // 1960s
-  '2/6 1/27 2/15 2/3 1/23 2/11 1/31 2/18 2/7 1/28 ' +   // 1970s
-  '2/16 2/5 1/25 2/13 2/2 2/20 2/9 1/29 2/18 2/6 ' +    // 1980s
-  '1/27 2/15 2/4 1/23 2/10 1/31 2/19 2/8 1/28 2/16 ' +  // 1990s
-  '2/5 1/24 2/12 2/1 1/22 2/9 1/29 2/18 2/7 1/26 ' +    // 2000s
-  '2/14 2/3 1/23 2/10 1/31 2/19 2/8 1/28 2/16 2/5 ' +   // 2010s
-  '1/25 2/12 2/1 1/22 2/10 1/29 2/17 2/7 1/27 2/13'     // 2020s
-).split(' ')
+/* 연도별 설날(음력 1월 1일)의 양력 날짜 1940~2029 — lib/krLunar(한국천문연구원 음력 자료 단일 소스)로 빌드 때 계산.
+   예전 손으로 적은 표(korean-lunar-calendar로 생성)와 90개 연도 모두 같음(2026-12-03 대조) */
 const SEOLLAL_DECADES = Array.from({ length: 9 }, (_, d) => 1940 + d * 10)
 /* 가이드 예시 — 설날 전 출생이면 음력 기준으로는 전년도 띠 */
-const seollalOf = (y: number) => SEOLLAL[y - 1940]
+const seollalOf = (y: number) => { const s = lunarToSolar(y, 1, 1); return s ? `${s.m}/${s.d}` : '—' }
 const EX_1990 = { seollal: seollalOf(1990), solar: getZodiacByYear(1990).name, lunar: getZodiacByYear(1989).name }
 const EX_2024 = { seollal: seollalOf(2024), solar: getZodiacByYear(2024).name, lunar: getZodiacByYear(2023).name }
 

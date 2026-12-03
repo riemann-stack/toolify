@@ -119,6 +119,9 @@ const GOLDEN = [
     scope: 'VDOT 훈련 페이스', full: false },
   { slug: '/tools/sports/vo2max', file: 'tests/golden/running.test.mts', suite: /^(VDOT|훈련 페이스)/,
     scope: 'VDOT 훈련 페이스', full: false },
+  // 양력 음력 변환기(2026-12) — lib/krLunar 전 날짜 KASI 대조·공휴일·윤달·간지
+  { slug: '/tools/date/lunar', file: 'tests/golden/lunar.test.mts', suite: /./,
+    scope: '양력↔음력·윤달·간지', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */
