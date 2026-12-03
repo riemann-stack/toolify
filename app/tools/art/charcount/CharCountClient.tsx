@@ -247,7 +247,8 @@ export default function CharCountClient() {
         </div>
 
         {stats.eucUnsupported.length > 0 && (
-          <p role="status" style={{
+          /* role="status"가 아니라 aria-live — 도구 영역의 status는 주 결과(총 글자수) 하나여야 결과 보기 띠·보관함이 이 경고의 '1개'를 결과로 읽지 않는다 */
+          <p aria-live="polite" aria-atomic="true" style={{
             marginTop: 10, fontSize: 14, lineHeight: 1.75, color: 'var(--text)',
             background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
             border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
@@ -350,7 +351,7 @@ export default function CharCountClient() {
               <div className={s.miniStat}><p className={s.miniStatLabel}>한글</p>     <p className={s.miniStatValue}>{fmt(stats.hangul)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>영문</p>     <p className={s.miniStatValue}>{fmt(stats.latin)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>숫자</p>     <p className={s.miniStatValue}>{fmt(stats.digit)}</p></div>
-              <div className={s.miniStat}><p className={s.miniStatLabel}>·  특수</p>     <p className={s.miniStatValue}>{fmt(stats.special)}</p></div>
+              <div className={s.miniStat}><p className={s.miniStatLabel}>특수</p>     <p className={s.miniStatValue}>{fmt(stats.special)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>한자</p>     <p className={s.miniStatValue}>{fmt(stats.cjk)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>이모지</p>   <p className={s.miniStatValue}>{fmt(stats.emoji)}</p></div>
             </div>
