@@ -10,6 +10,7 @@ import {
   parseClamp, convertCapacity, neighborPyeong,
 } from './acCapacityUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* 공간 용도 */
 const SPACE_TYPES = [
@@ -263,11 +264,15 @@ export default function AcCapacityClient() {
       {/* ────────────── 탭 1: 평형 계산 ────────────── */}
       {tab === 'calc' && (
         <>
+          {/* 입력 — 카드 하나, 구역은 1px 선으로 나눔 (2026-12 휴대폰 입력 줄이기) */}
           <div className={styles.card}>
-            <div className={styles.cardLabel}><span>공간 정보</span></div>
-            <div className={styles.modeToggle}>
-              <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
-              <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
+            {/* 공간 크기 — 입력 방식(평수 / 가로×세로)은 구역 머리 오른쪽 */}
+            <div className={`${styles.secHead} ${styles.secHeadCtl}`}>
+              <span className={styles.secLabel}>공간 크기</span>
+              <div className={styles.seg} role="group" aria-label="크기 입력 방식">
+                <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.segBtn} ${sizeMode === 'pyung' ? styles.segBtnActive : ''}`} onClick={() => setSizeMode('pyung')}>평수</button>
+                <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.segBtn} ${sizeMode === 'meter' ? styles.segBtnActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
+              </div>
             </div>
 
             {sizeMode === 'pyung' ? (
@@ -301,97 +306,103 @@ export default function AcCapacityClient() {
               </>
             )}
 
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>천장 높이</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="천장 높이 (m)" type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
-              <span className={styles.unit}>m</span>
-            </div>
-            <div className={styles.pills}>
-              {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
-                <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>공간 용도</span>
-              <span className={styles.cardLabelHint}>발열량 보정</span>
-            </div>
-            <div className={styles.spaceGrid}>
-              {SPACE_TYPES.map(s => (
-                <button key={s.id} type="button" aria-pressed={spaceId === s.id} className={`${styles.spaceBtn} ${styles[s.cls]} ${spaceId === s.id ? styles.spActive : ''}`} onClick={() => setSpaceId(s.id)}>
-                  {s.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>향</span>
-              <span className={styles.cardLabelHint}>햇빛 영향</span>
-            </div>
-            <div className={styles.directionGrid}>
-              {DIRECTIONS.map(d => (
-                <button key={d.id} type="button" aria-pressed={directionId === d.id} className={`${styles.dirBtn} ${styles[d.cls]} ${directionId === d.id ? styles.dirActive : ''}`} onClick={() => setDirectionId(d.id)}>
-                  {d.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>층수</span>
-              <span className={styles.cardLabelHint}>높을수록 더움</span>
-            </div>
-            <div className={styles.floorGrid}>
-              {FLOORS.map(f => (
-                <button key={f.id} type="button" aria-pressed={floorId === f.id} className={`${styles.floorBtn} ${styles[f.cls]} ${floorId === f.id ? styles.flActive : ''}`} onClick={() => setFloorId(f.id)}>
-                  {f.name}
-                  <small>{f.desc}</small>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>단열 상태</span>
-              <span className={styles.cardLabelHint}>외기 차단 정도</span>
-            </div>
-            <div className={styles.insulationGrid}>
-              {INSULATIONS.map(i => (
-                <button key={i.id} type="button" aria-pressed={insulationId === i.id} className={`${styles.insBtn} ${styles[i.cls]} ${insulationId === i.id ? styles.insActive : ''}`} onClick={() => setInsulationId(i.id)}>
-                  {i.name}
-                  <small>{i.desc}</small>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>인원 · 발열 가전</span>
-              <span className={styles.cardLabelHint}>체감 발열 반영</span>
-            </div>
-            <span className={styles.subLabel}>거주 인원</span>
-            <div className={styles.occupantRow}>
-              <input className={styles.slider} aria-label="거주 인원" aria-valuetext={`${occupants}명`} type="range" min={1} max={6} step={1} value={occupants} onChange={e => setOccupants(Number(e.target.value))} />
-              <span className={styles.sliderValue}>{occupants}명</span>
+            {/* 공간 용도 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ac-space-l">공간 용도</span>
+                <span className={styles.secHint}>발열량 보정</span>
+              </div>
+              <div className={styles.spaceGrid} role="group" aria-labelledby="ac-space-l">
+                {SPACE_TYPES.map(s => (
+                  <button key={s.id} type="button" aria-pressed={spaceId === s.id} className={`${styles.spaceBtn} ${styles[s.cls]} ${spaceId === s.id ? styles.spActive : ''}`} onClick={() => setSpaceId(s.id)}>
+                    {s.name}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div style={{ height: 12 }} />
-            <span className={styles.subLabel}>발열 가전</span>
-            <div className={styles.applianceGrid}>
-              {APPLIANCES.map(a => (
-                <button key={a.id} type="button" aria-pressed={applianceId === a.id} className={`${styles.applianceBtn} ${applianceId === a.id ? styles.applianceActive : ''}`} onClick={() => setApplianceId(a.id)}>
-                  {a.name}
-                </button>
-              ))}
+            {/* 향 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ac-dir-l">향</span>
+                <span className={styles.secHint}>햇빛 영향</span>
+              </div>
+              <div className={styles.directionGrid} role="group" aria-labelledby="ac-dir-l">
+                {DIRECTIONS.map(d => (
+                  <button key={d.id} type="button" aria-pressed={directionId === d.id} className={`${styles.dirBtn} ${styles[d.cls]} ${directionId === d.id ? styles.dirActive : ''}`} onClick={() => setDirectionId(d.id)}>
+                    {d.name}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            {/* 층수 — 한 줄 버튼 5칸 + 고른 층의 범위 한 줄 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ac-floor-l">층수</span>
+                <span className={styles.secHint}>높을수록 더움</span>
+              </div>
+              <div className={styles.floorGrid} role="group" aria-labelledby="ac-floor-l">
+                {FLOORS.map(f => (
+                  <button key={f.id} type="button" aria-pressed={floorId === f.id} aria-label={`${f.name} (${f.desc})`} className={`${styles.floorBtn} ${styles[f.cls]} ${floorId === f.id ? styles.flActive : ''}`} onClick={() => setFloorId(f.id)}>
+                    {f.name}
+                  </button>
+                ))}
+              </div>
+              <p className={styles.secNote}><b>{floor.name}</b> · {floor.desc}</p>
+            </div>
+
+            {/* 단열 상태 — 한 줄 버튼 + 고른 상태 설명 한 줄 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ac-ins-l">단열 상태</span>
+                <span className={styles.secHint}>외기 차단 정도</span>
+              </div>
+              <div className={styles.insulationGrid} role="group" aria-labelledby="ac-ins-l">
+                {INSULATIONS.map(i => (
+                  <button key={i.id} type="button" aria-pressed={insulationId === i.id} aria-label={`${i.name} (${i.desc})`} className={`${styles.insBtn} ${styles[i.cls]} ${insulationId === i.id ? styles.insActive : ''}`} onClick={() => setInsulationId(i.id)}>
+                    {i.name}
+                  </button>
+                ))}
+              </div>
+              <p className={styles.secNote}><b>{insulation.name}</b> · {insulation.desc}</p>
+            </div>
+
+            {/* 천장 높이·인원·발열 가전 — 기본값(2.4m·4명·TV·PC)이 있어 접어 둔다. 요약에 지금 값 */}
+            <details className={`ui-opts ${styles.opts}`}>
+              <summary>
+                <span className="ui-optsL">천장·인원·가전</span>
+                <span className="ui-optsV">천장 <b>{heightM}m</b> · 인원 <b>{occupants}명</b> · 가전 <b>{appliance.name}</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <label className={styles.subLabel} htmlFor="ac-height" style={{ marginTop: 14 }}>천장 높이 (m)</label>
+                <input id="ac-height" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
+                <div className={styles.pills}>
+                  {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
+                    <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
+                  ))}
+                </div>
+
+                <div className={styles.secHead} style={{ marginTop: 16, marginBottom: 6 }}>
+                  <span className={styles.subLabel} style={{ marginBottom: 0 }}>거주 인원</span>
+                  <span className={styles.secHint}>체감 발열 반영</span>
+                </div>
+                <div className={styles.occupantRow}>
+                  <input className={styles.slider} aria-label="거주 인원" aria-valuetext={`${occupants}명`} type="range" min={1} max={6} step={1} value={occupants} onChange={e => setOccupants(Number(e.target.value))} />
+                  <span className={styles.sliderValue}>{occupants}명</span>
+                </div>
+
+                <span className={styles.subLabel} id="ac-app-l" style={{ marginTop: 12 }}>발열 가전</span>
+                <div className={styles.applianceGrid} role="group" aria-labelledby="ac-app-l">
+                  {APPLIANCES.map(a => (
+                    <button key={a.id} type="button" aria-pressed={applianceId === a.id} className={`${styles.applianceBtn} ${applianceId === a.id ? styles.applianceActive : ''}`} onClick={() => setApplianceId(a.id)}>
+                      {a.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </details>
           </div>
 
           {/* 입력 경고 */}
