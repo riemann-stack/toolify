@@ -8,24 +8,23 @@
 
 .on { border-color: var(--accent) !important; color: var(--accent-ink) !important; background: color-mix(in srgb, var(--accent) 10%, var(--bg)) !important; }
 
-/* 성별 */
-.sexRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+/* 성별 + 나이(만) 한 줄 — 왼쪽 남·여, 오른쪽 라벨 + 연령대 고르기 */
+.sexAgeRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: center; }
+.sexRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .sexBtn {
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
-  font-size: 15px; font-weight: 700; padding: 10px 4px; border-radius: var(--radius-s);
-  cursor: pointer; font-family: inherit;
-}
-
-/* 연령대 — 13칸: 넓으면 5열, 휴대폰 4열 */
-.bandLabel { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
-.bandGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-@media (max-width: 520px) { .bandGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.bandBtn {
-  border: 1px solid var(--border); background: var(--bg); color: var(--text);
-  font-size: 14px; font-weight: 600; padding: 8px 2px; border-radius: var(--radius-s);
+  font-size: 15px; font-weight: 700; height: 44px; padding: 0 4px; border-radius: var(--radius-s);
   cursor: pointer; font-family: inherit; min-width: 0; white-space: nowrap;
 }
-@media (max-width: 360px) { .bandBtn { font-size: 13px; } }
+.ageField { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ageLabel { flex: none; font-size: 14px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+/* 16px — iOS가 고르기 칸을 누를 때 화면을 확대하지 않는 크기 */
+.ageSelect {
+  flex: 1; min-width: 0; height: 44px; padding: 0 6px; font-size: 16px; font-weight: 700; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s); font-family: inherit; cursor: pointer;
+}
+.ageSelect:focus { outline: none; border-color: var(--accent); }
+.bandNote { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 
 /* 몸무게 입력 */
 .inputRow { display: flex; align-items: center; gap: 8px; margin-top: 12px; }

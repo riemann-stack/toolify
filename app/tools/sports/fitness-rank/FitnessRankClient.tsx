@@ -111,20 +111,23 @@ export default function FitnessRankClient() {
             </button>
           ))}
         </div>
-        <div className={s.sexRow} role="group" aria-label="성별 선택">
-          {(['M', 'F'] as const).map((g) => (
-            <button key={g} type="button" className={`${s.sexBtn} ${sex === g ? s.on : ''}`}
-              aria-pressed={sex === g} onClick={() => setSex(g)}>{SEX_LABEL[g]}</button>
-          ))}
+        {/* 성별 + 나이 한 줄 — 연령대 13칸(4줄 격자)은 고르기 목록으로 */}
+        <div className={s.sexAgeRow}>
+          <div className={s.sexRow} role="group" aria-label="성별 선택">
+            {(['M', 'F'] as const).map((g) => (
+              <button key={g} type="button" className={`${s.sexBtn} ${sex === g ? s.on : ''}`}
+                aria-pressed={sex === g} onClick={() => setSex(g)}>{SEX_LABEL[g]}</button>
+            ))}
+          </div>
+          <div className={s.ageField}>
+            <label className={s.ageLabel} htmlFor="fr-band">나이(만)</label>
+            <select id="fr-band" className={s.ageSelect} value={band} onChange={(e) => setBandId(e.target.value)}
+              aria-describedby={itemId !== 'grip' ? 'fr-band-note' : undefined}>
+              {bands.map((b) => <option key={b} value={b}>{BAND_LABEL[b]}</option>)}
+            </select>
+          </div>
         </div>
-
-        <p className={s.bandLabel} id="fr-band-label">나이(만){itemId !== 'grip' && ' — 이 항목은 64세까지 통계가 있어요'}</p>
-        <div className={s.bandGrid} role="group" aria-labelledby="fr-band-label">
-          {bands.map((b) => (
-            <button key={b} type="button" className={`${s.bandBtn} ${b === band ? s.on : ''}`}
-              aria-pressed={b === band} onClick={() => setBandId(b)}>{BAND_LABEL[b]}</button>
-          ))}
-        </div>
+        {itemId !== 'grip' && <p className={s.bandNote} id="fr-band-note">이 항목은 64세까지 통계가 있어요.</p>}
 
         <div className={s.inputRow}>
           <label className={s.inputLabel} htmlFor="fr-value">{item.name}</label>
