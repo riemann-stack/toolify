@@ -10,15 +10,26 @@ import {
   CARD_RATE_CULTURE,
   CARD_LOW_GROSS_CUT,
   PERSONAL_DEDUCTION,
+  ELDERLY_ADD,
+  ELDERLY_AGE,
+  DISABLED_ADD,
   PENSION_SAVINGS_LIMIT,
   PENSION_TOTAL_LIMIT,
   STANDARD_TAX_CREDIT,
+  INSURANCE_CREDIT_LIMIT,
+  INSURANCE_CREDIT_RATE,
   RENT_GROSS_CAP,
-  PENSION_CREDIT_GROSS_CUT,
-  PENSION_CREDIT_RATE_HIGH,
-  PENSION_CREDIT_RATE_LOW,
+  RENT_LIMIT,
   MEDICAL_FLOOR_RATE,
   MEDICAL_OTHERS_LIMIT,
+  MEDICAL_RATE,
+  MEDICAL_SENIOR_AGE,
+  MEDICAL_INFANT_MAX_AGE,
+  EDUCATION_RATE,
+  DONATION_RATE_LOW,
+  DONATION_RATE_HIGH,
+  LOCAL_TAX_RATE,
+  pensionAccountCreditRate,
   CARD_LIMIT_LOW,
   CARD_LIMIT_HIGH,
   CARD_CHILD_ADD_LOW,
@@ -33,6 +44,9 @@ import {
   CHILD_CREDIT_AGE_RULES,
   type YearEndInput,
 } from '@/lib/krYearEndTax'
+import {
+  CARD_RATES_SHORT, DONATION_CUT_TEXT, MEDICAL_UNLIMITED_WHO, PENSION_RATE_TEXT, RENT_CAP_TEXT, RENT_RATE_TEXT, sameRateText,
+} from './yearEndTaxUtils'
 import RollingNumber from '@/components/RollingNumber'
 import s from './yearEndTax.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -268,14 +282,14 @@ export default function YearEndTaxClient() {
   const psEligible = Math.min(parseAmount(pensionSavings), PENSION_SAVINGS_LIMIT)
   const pensionCurrent = Math.min(psEligible + parseAmount(irp), PENSION_TOTAL_LIMIT)
   const pensionHeadroom = Math.max(0, PENSION_TOTAL_LIMIT - pensionCurrent)
-  const pensionRate = grossN <= PENSION_CREDIT_GROSS_CUT ? PENSION_CREDIT_RATE_HIGH : PENSION_CREDIT_RATE_LOW
+  const pensionRate = pensionAccountCreditRate(grossN)
   /* 한도까지 채웠을 때 실제 줄어드는 결정세액(지방세 포함) — 결정세액이 남은 만큼만 줄어든다 */
   const pensionExtraRefund = useMemo(() => {
     if (pensionHeadroom <= 0) return 0
     const rMax = calcYearEnd({ ...input, irp: input.irp + pensionHeadroom })
     return Math.max(0, r.decidedTotal - rMax.decidedTotal)
   }, [input, r.decidedTotal, pensionHeadroom])
-  const pensionUncappedRefund = Math.round(pensionHeadroom * pensionRate * 1.1)
+  const pensionUncappedRefund = Math.round(pensionHeadroom * pensionRate * (1 + LOCAL_TAX_RATE))
   const pensionTipCapped = pensionExtraRefund < pensionUncappedRefund - 10
 
   /* 자녀 수가 부양가족 수보다 많으면 lib에서 자녀 수만큼 부양가족으로 반영 — 안내용 */
@@ -494,7 +508,7 @@ export default function YearEndTaxClient() {
           <summary>
             <span className={s.groupTitle}>
               신용카드·현금영수증
-              <span className={s.groupHint}>총급여 25% 초과분 공제</span>
+              <span className={s.groupHint}>총급여 {pct(CARD_THRESHOLD_RATE)} 초과분 공제</span>
             </span>
             {chevron}
           </summary>
@@ -508,11 +522,11 @@ export default function YearEndTaxClient() {
               <div className={`${s.tipBox} ${cardOverThreshold ? s.thresholdHit : s.thresholdMiss}`}>
                 {cardOverThreshold ? (
                   <>
-                    <strong>✓ 신용카드 문턱 도달</strong> — 사용액 {manwon(cardUsed)}만원이 총급여 25%({manwon(cardThreshold)}만원)를 넘어 소득공제 <strong>{won(r.cardDeduction)}원</strong>이 적용됐습니다. 문턱 초과분은 결제수단별 공제율(신용 15%·체크/현금 30%·전통시장·대중교통 40%)이 적용됩니다.
+                    <strong>✓ 신용카드 문턱 도달</strong> — 사용액 {manwon(cardUsed)}만원이 총급여 {pct(CARD_THRESHOLD_RATE)}({manwon(cardThreshold)}만원)를 넘어 소득공제 <strong>{won(r.cardDeduction)}원</strong>이 적용됐습니다. 문턱 초과분은 결제수단별 공제율({CARD_RATES_SHORT})이 적용됩니다.
                   </>
                 ) : (
                   <>
-                    <strong>아직 문턱 미도달</strong> — 신용카드 등 소득공제는 사용액이 총급여 25%(<strong>{manwon(cardThreshold)}만원</strong>)를 넘는 분부터 적용됩니다. 현재 {manwon(cardUsed)}만원으로 약 {manwon(Math.max(0, cardThreshold - cardUsed))}만원 더 써야 공제가 시작됩니다.
+                    <strong>아직 문턱 미도달</strong> — 신용카드 등 소득공제는 사용액이 총급여 {pct(CARD_THRESHOLD_RATE)}(<strong>{manwon(cardThreshold)}만원</strong>)를 넘는 분부터 적용됩니다. 현재 {manwon(cardUsed)}만원으로 약 {manwon(Math.max(0, cardThreshold - cardUsed))}만원 더 써야 공제가 시작됩니다.
                   </>
                 )}
               </div>
@@ -526,15 +540,15 @@ export default function YearEndTaxClient() {
           <summary>
             <span className={s.groupTitle}>
               연금계좌·보험
-              <span className={s.groupHint}>연금저축 600·합산 900만 한도</span>
+              <span className={s.groupHint}>연금저축 {manwon(PENSION_SAVINGS_LIMIT)}·합산 {manwon(PENSION_TOTAL_LIMIT)}만 한도</span>
             </span>
             {chevron}
           </summary>
           <div className={s.groupBody}>
             {amountInput('yet-pension', '연금저축 납입액', pensionSavings, setPensionSavings)}
             {amountInput('yet-irp', 'IRP·퇴직연금 추가납입', irp, setIrp)}
-            {amountInput('yet-insurance', '보장성보험료', insurance, setInsurance, '0', <>한도 100만원 · 공제율 12%</>)}
-            <p className={s.groupNote}>연금저축 한도 <strong>{manwon(PENSION_SAVINGS_LIMIT)}만원</strong> · IRP 합산 한도 <strong>{manwon(PENSION_TOTAL_LIMIT)}만원</strong> · 세액공제율 총급여 5,500만 이하 15% / 초과 12%.</p>
+            {amountInput('yet-insurance', '보장성보험료', insurance, setInsurance, '0', <>한도 {manwon(INSURANCE_CREDIT_LIMIT)}만원 · 공제율 {pct(INSURANCE_CREDIT_RATE)}</>)}
+            <p className={s.groupNote}>연금저축 한도 <strong>{manwon(PENSION_SAVINGS_LIMIT)}만원</strong> · IRP 합산 한도 <strong>{manwon(PENSION_TOTAL_LIMIT)}만원</strong> · 세액공제율 총급여 {PENSION_RATE_TEXT}.</p>
           </div>
         </details>
 
@@ -542,16 +556,16 @@ export default function YearEndTaxClient() {
           <summary>
             <span className={s.groupTitle}>
               의료비·교육비·기부금
-              <span className={s.groupHint}>의료비 총급여 3% 초과분</span>
+              <span className={s.groupHint}>의료비 총급여 {pct(MEDICAL_FLOOR_RATE)} 초과분</span>
             </span>
             {chevron}
           </summary>
           <div className={s.groupBody}>
-            {amountInput('yet-medical', '의료비 — 본인·65세 이상·6세 이하·장애인 등', medical, setMedical, '0', <>한도 없음 · 두 칸 합계가 총급여 3%(약 {manwon(grossN * MEDICAL_FLOOR_RATE)}만원)를 넘는 분부터 공제</>)}
-            {amountInput('yet-medical-others', '의료비 — 그 밖의 부양가족', medicalOthers, setMedicalOthers, '0', <>3% 문턱은 이 금액에서 먼저 빼고, 남는 공제 대상은 연 {manwon(MEDICAL_OTHERS_LIMIT)}만원까지</>)}
+            {amountInput('yet-medical', `의료비 — ${MEDICAL_UNLIMITED_WHO} 등`, medical, setMedical, '0', <>한도 없음 · 두 칸 합계가 총급여 {pct(MEDICAL_FLOOR_RATE)}(약 {manwon(grossN * MEDICAL_FLOOR_RATE)}만원)를 넘는 분부터 공제</>)}
+            {amountInput('yet-medical-others', '의료비 — 그 밖의 부양가족', medicalOthers, setMedicalOthers, '0', <>{pct(MEDICAL_FLOOR_RATE)} 문턱은 이 금액에서 먼저 빼고, 남는 공제 대상은 연 {manwon(MEDICAL_OTHERS_LIMIT)}만원까지</>)}
             {amountInput('yet-education', '교육비', education, setEducation)}
             {amountInput('yet-donation', '기부금', donation, setDonation)}
-            <p className={s.groupNote}>의료비는 총급여 <strong>3% 초과분</strong>만 공제(공제율 15%)합니다. 본인·65세 이상·6세 이하·장애인·중증질환자 등의 의료비는 한도가 없고, 그 밖의 부양가족(배우자·65세 미만 부모·7세 이상 자녀 등) 의료비는 <strong>연 {manwon(MEDICAL_OTHERS_LIMIT)}만원</strong>까지입니다. 교육비·기부금 공제율 15%(기부금 1천만 초과분 30%).</p>
+            <p className={s.groupNote}>의료비는 총급여 <strong>{pct(MEDICAL_FLOOR_RATE)} 초과분</strong>만 공제(공제율 {pct(MEDICAL_RATE)})합니다. {MEDICAL_UNLIMITED_WHO}·중증질환자 등의 의료비는 한도가 없고, 그 밖의 부양가족(배우자·{MEDICAL_SENIOR_AGE}세 미만 부모·{MEDICAL_INFANT_MAX_AGE + 1}세 이상 자녀 등) 의료비는 <strong>연 {manwon(MEDICAL_OTHERS_LIMIT)}만원</strong>까지입니다. 교육비·기부금 공제율 {sameRateText(EDUCATION_RATE, DONATION_RATE_LOW)}(기부금 {DONATION_CUT_TEXT} 초과분 {pct(DONATION_RATE_HIGH)}).</p>
           </div>
         </details>
 
@@ -559,7 +573,7 @@ export default function YearEndTaxClient() {
           <summary>
             <span className={s.groupTitle}>
               월세 (무주택 세대주)
-              <span className={s.groupHint}>총급여 8천만 이하</span>
+              <span className={s.groupHint}>총급여 {RENT_CAP_TEXT} 이하</span>
             </span>
             {chevron}
           </summary>
@@ -574,9 +588,9 @@ export default function YearEndTaxClient() {
               <label htmlFor="yet-homeless">무주택 세대주입니다 (월세공제 요건)</label>
             </div>
             {amountInput('yet-rent', '월세 연 납부액', monthlyRent, setMonthlyRent, '0',
-              !isHomeless ? <>무주택 세대주 체크 시 공제가 적용됩니다.</> : grossN > RENT_GROSS_CAP ? <>총급여 8천만원 초과 — 월세 세액공제 대상이 아닙니다.</> : undefined,
+              !isHomeless ? <>무주택 세대주 체크 시 공제가 적용됩니다.</> : grossN > RENT_GROSS_CAP ? <>총급여 {RENT_CAP_TEXT}원 초과 — 월세 세액공제 대상이 아닙니다.</> : undefined,
             )}
-            <p className={s.groupNote}>무주택 세대주이고 총급여 <strong>{manwon(RENT_GROSS_CAP)}만원 이하</strong>일 때 연 월세 1,000만원 한도로 세액공제(총급여 5,500만 이하 17% / 초과 15%).</p>
+            <p className={s.groupNote}>무주택 세대주이고 총급여 <strong>{manwon(RENT_GROSS_CAP)}만원 이하</strong>일 때 연 월세 {manwon(RENT_LIMIT)}만원 한도로 세액공제(총급여 {RENT_RATE_TEXT}).</p>
           </div>
         </details>
 
@@ -590,14 +604,14 @@ export default function YearEndTaxClient() {
           </summary>
           <div className={s.groupBody}>
             <div className={s.countRows}>
-              {countRow('yet-elderly', '경로우대 수', '70세 이상', elderly, setElderly)}
+              {countRow('yet-elderly', '경로우대 수', `${ELDERLY_AGE}세 이상`, elderly, setElderly)}
               {countRow('yet-disabled', '장애인 수', null, disabled, setDisabled)}
             </div>
             <div className={s.row2}>
               {amountInput('yet-np', '국민연금 본인부담 (연)', nationalPension, setNationalPension, `비우면 추정 (약 ${won(r.pensionDeduction)}원)`)}
               {amountInput('yet-other-ins', '건강·고용보험 본인부담 (연)', otherInsurance, setOtherInsurance, `비우면 추정 (약 ${won(r.insurancePaid)}원)`)}
             </div>
-            <p className={s.groupNote}>경로우대(70세↑) 1인당 100만 추가공제 · 장애인 1인당 200만 추가공제. 국민연금·건강보험 본인부담을 비우면 총급여 기준으로 자동 추정합니다.</p>
+            <p className={s.groupNote}>경로우대({ELDERLY_AGE}세↑) 1인당 {manwon(ELDERLY_ADD)}만 추가공제 · 장애인 1인당 {manwon(DISABLED_ADD)}만 추가공제. 국민연금·건강보험 본인부담을 비우면 총급여 기준으로 자동 추정합니다.</p>
           </div>
         </details>
       </div>
@@ -619,7 +633,7 @@ export default function YearEndTaxClient() {
             </p>
             <p className={s.statValue}>{won(r.prepaidTotal)}원</p>
             <p className={s.statSub}>
-              {r.prepaidEstimated ? '의무공제만 반영한 원천징수 추정' : prepaidMode === 'income' ? '입력값 + 지방세 10% 환산' : '입력값(지방세 포함)'}
+              {r.prepaidEstimated ? '의무공제만 반영한 원천징수 추정' : prepaidMode === 'income' ? `입력값 + 지방세 ${pct(LOCAL_TAX_RATE)} 환산` : '입력값(지방세 포함)'}
             </p>
           </div>
           <div className={s.statBox}>
@@ -685,7 +699,7 @@ export default function YearEndTaxClient() {
               <tr>
                 <td>
                   {r.usedStandard ? '표준세액공제' : '특별·월세 세액공제'}
-                  {r.usedStandard && <span className={s.cellSub}><span className={`${s.estBadge} ${s.badgeFlush}`}>표준 13만 적용</span></span>}
+                  {r.usedStandard && <span className={s.cellSub}><span className={`${s.estBadge} ${s.badgeFlush}`}>표준 {manwon(STANDARD_TAX_CREDIT)}만 적용</span></span>}
                 </td>
                 <td className={s.cellMono}>−{won(r.appliedSpecialBlock)}원</td>
               </tr>
@@ -703,7 +717,7 @@ export default function YearEndTaxClient() {
           </table>
         </div>
         <p className={s.helpText}>
-          <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>은 건강·고용보험료 소득공제, 특별·월세 세액공제를 하나도 받지 않을 때만 적용됩니다. 두 경우를 모두 계산해 결정세액이 작은 쪽을 자동 적용합니다. 결정세액(소득세)에 지방소득세 10%를 더한 값이 총 결정세액입니다.
+          <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>은 건강·고용보험료 소득공제, 특별·월세 세액공제를 하나도 받지 않을 때만 적용됩니다. 두 경우를 모두 계산해 결정세액이 작은 쪽을 자동 적용합니다. 결정세액(소득세)에 지방소득세 {pct(LOCAL_TAX_RATE)}를 더한 값이 총 결정세액입니다.
         </p>
         <p className={s.helpText}>
           부양가족은 1인당 {manwon(PERSONAL_DEDUCTION)}만원 기본공제를 받습니다. 자녀세액공제(1명 {manwon(childTaxCredit(1))}만·2명 {manwon(childTaxCredit(2))}만원)는 {YEAR_END_TAX_YEAR}년 귀속부터 나이 기준이 {CHILD_RULE.minAge}세 이상{CHILD_RULE.excludeBirthYears.length > 0 && <>(단 {CHILD_RULE.excludeBirthYears.join('·')}년생 제외)</>}으로 올라, {CHILD_YEARS.from}~{CHILD_YEARS.to}년생 자녀만 받습니다. {CHILD_YEARS.to + 1}년 이후 출생 자녀는 &lsquo;그 밖의 자녀&rsquo;에 넣으면 기본공제와 카드 한도 가산만 반영됩니다. 자녀가 있으면 신용카드 공제 한도도 1인당 {manwon(CARD_CHILD_ADD_LOW)}만원(총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_CHILD_ADD_HIGH)}만원), 최대 {CARD_CHILD_ADD_MAX_KIDS}명분까지 늘어납니다.
