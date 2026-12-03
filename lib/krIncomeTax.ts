@@ -26,6 +26,28 @@ export const BRACKETS_2026: IncomeTaxBracket[] = [
  *  lib/krYearEndTax LOCAL_TAX_RATE는 이 값의 별칭 */
 export const LOCAL_INCOME_TAX_RATIO = 0.1
 
+/** 인적용역 사업소득(프리랜서·알바 '3.3%')의 원천징수세율 — 소득세법 §129①3호, 지급일 기준.
+ *  2026년 세법 개정(정부안 「인적용역 사업소득 원천징수 세율 인하」, 2026.12.2 국회 본회의 의결):
+ *  2027.1.1 이후 지급하는 소득분부터 기타 인적용역 3% → 2%. 지방소득세(LOCAL_INCOME_TAX_RATIO)를 더하면 3.3% → 2.2%.
+ *  연말정산하는 인적용역(간편장부대상 보험모집인·방문판매원·음료품배달원으로 그 소득만 있는 사람)과
+ *  의료보건용역(의사·간호사 등)은 3% 그대로 — 이 사이트 계산기는 기타 인적용역만 다룬다.
+ *  다시 바뀌면 from·after를 고친다(바뀌기 전 지급분도 계산하므로 before를 지우지 않는다). */
+export const HUMAN_SERVICE_WITHHOLDING_CHANGE = { from: '2027-01-01', before: 0.03, after: 0.02 } as const
+/** 연말정산 대상 인적용역·의료보건용역 원천징수세율 — 개정 뒤에도 3% */
+export const HUMAN_SERVICE_WITHHOLDING_SETTLED = 0.03
+
+/** 지급일('YYYY-MM-DD') 또는 지급 연도 → 기타 인적용역 원천징수세율(소득세분) */
+export function humanServiceWithholdingRateAt(when: string | number): number {
+  const day = typeof when === 'number' ? `${when}-01-01` : when.slice(0, 10)
+  const c = HUMAN_SERVICE_WITHHOLDING_CHANGE
+  return day >= c.from ? c.after : c.before
+}
+
+/** 소득세 + 지방소득세 합계율 (2026년까지 0.033, 2027년부터 0.022) — 부동소수 꼬리 없이 */
+export function humanServiceWithholdingTotalAt(when: string | number): number {
+  return Math.round(humanServiceWithholdingRateAt(when) * (1 + LOCAL_INCOME_TAX_RATIO) * 1e6) / 1e6
+}
+
 /** 근로소득 원천징수 비율 선택지 — 소득세법 시행령 §194①(근로소득 간이세액표의 적용):
  *  간이세액표 해당란 세액(1)을 기준으로, 근로자가 신청하면 100분의 80 또는 100분의 120. 기준일 2026-09 */
 export const WITHHOLDING_RATIO_OPTIONS = [0.8, 1, 1.2] as const
