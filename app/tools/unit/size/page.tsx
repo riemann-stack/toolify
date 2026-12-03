@@ -85,20 +85,20 @@ export default function SizePage() {
         ]}
       />
 
-      {/* ── 국가별 사이즈 표기 차이 (상단 박스) ── */}
-      <Callout tone="note" title="국가별 사이즈 표기 차이">
-        <ul style={{ paddingLeft: 18, margin: 0 }}>
-          <li><strong>미국(US)</strong>: 신발은 작은 숫자(남성 6~12), 옷은 알파벳(XS·S·M·L·XL)</li>
-          <li><strong>유럽(EU)</strong>: 신발은 큰 숫자(36~46), 옷은 짝수 숫자(36·38·40)</li>
-          <li><strong>영국(UK)</strong>: 신발은 남성 US보다 0.5~1, 여성 US보다 2~2.5 작은 숫자 · 여성복은 짝수(4·6·8·10)</li>
-          <li><strong>한국·일본</strong>: 신발은 발 길이 mm, 옷은 가슴·허리 둘레 cm 기반 — 가장 직관적</li>
-        </ul>
-      </Callout>
-
       <SizeClient />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+        {/* ── 국가별 사이즈 표기 차이 — 입력칸이 첫 화면에 들어오도록 계산기 위에서 해설 맨 앞으로 (2026-12) ── */}
+        <Callout tone="note" title="국가별 사이즈 표기 차이">
+          <ul style={{ paddingLeft: 18, margin: 0 }}>
+            <li><strong>미국(US)</strong>: 신발은 작은 숫자(남성 6~12), 옷은 알파벳(XS·S·M·L·XL)</li>
+            <li><strong>유럽(EU)</strong>: 신발은 큰 숫자(36~46), 옷은 짝수 숫자(36·38·40)</li>
+            <li><strong>영국(UK)</strong>: 신발은 남성 US보다 0.5~1, 여성 US보다 2~2.5 작은 숫자 · 여성복은 짝수(4·6·8·10)</li>
+            <li><strong>한국·일본</strong>: 신발은 발 길이 mm, 옷은 가슴·허리 둘레 cm 기반 — 가장 직관적</li>
+          </ul>
+        </Callout>
+
 
         {/* ── 1. 카테고리별 측정 가이드 ── */}
         <div>
