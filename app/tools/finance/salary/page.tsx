@@ -8,10 +8,14 @@ import { INSURANCE_RATES, MIN_HOURLY_WAGE, pensionBasePeriodLabel } from '@/lib/
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import { BRACKETS_2026, LOCAL_INCOME_TAX_RATIO } from '@/lib/krIncomeTax'
+import { childCreditBirthYears, YEAR_END_TAX_YEAR } from '@/lib/krYearEndTax'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import { todayStr } from '@/lib/date'
 import ToolPage from '@/components/ToolPage'
+
+/* 연말정산 자녀세액공제 대상 출생연도(2026 귀속 9세 이상·2017년생 제외, lib) — 매달 원천징수 간이세액표는 아직 8~20세(/updates 2026-09-26 항목) */
+const CHILD_BY = childCreditBirthYears(YEAR_END_TAX_YEAR)
 
 export const metadata = buildMetadata({
   path: '/tools/finance/salary',
@@ -89,7 +93,7 @@ const bracketLabel = (i: number) => {
 const FAQ_LD = [
               {
                 q: '부양가족 수가 늘어나면 실수령액이 얼마나 달라지나요?',
-                a: `근로소득세는 부양가족 수에 따라 기본공제(1인당 연 150만 원)가 적용됩니다. 연봉 5,000만 원 기준 부양가족 1인(본인)보다 3인이면 월 소득세+지방소득세가 ${wonR(DEP1.totalTax)} → ${wonR(DEP3.totalTax)}으로 <strong>약 ${man1(DEP1.totalTax - DEP3.totalTax)}</strong> 줄어듭니다. 8세~20세 자녀가 있으면 자녀세액공제가 추가로 적용되니 계산기의 자녀 수 칸에 함께 넣으세요.`,
+                a: `근로소득세는 부양가족 수에 따라 기본공제(1인당 연 150만 원)가 적용됩니다. 연봉 5,000만 원 기준 부양가족 1인(본인)보다 3인이면 월 소득세+지방소득세가 ${wonR(DEP1.totalTax)} → ${wonR(DEP3.totalTax)}으로 <strong>약 ${man1(DEP1.totalTax - DEP3.totalTax)}</strong> 줄어듭니다. 8세~20세 자녀가 있으면 매달 떼는 소득세(간이세액표)가 자녀 수만큼 줄어드니 계산기의 자녀 수 칸에 함께 넣으세요. 다만 연말정산의 자녀세액공제는 ${YEAR_END_TAX_YEAR}년 귀속부터 ${CHILD_BY.from}~${CHILD_BY.to}년생 자녀만 받으므로, 그보다 어린 자녀 몫으로 덜 뗀 세금은 연말정산에서 다시 낼 수 있습니다.`,
               },
               {
                 q: '식대 20만 원 비과세를 적용하면 실수령액이 얼마나 늘어나나요?',

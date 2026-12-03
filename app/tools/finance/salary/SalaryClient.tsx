@@ -265,6 +265,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
           <p className={styles.secHint}>ⓘ 6명 이상은 동일하게 처리됩니다 (간이세액표 한도)</p>
         </div>
         <div className={styles.sec}>
+          {/* 간이세액표(매달 원천징수)의 자녀 기준 — 연말정산 자녀세액공제(lib/krYearEndTax, 2026 귀속 9세 이상)와 다르다. 일부러 8세 (/updates 2026-09-26) */}
           <span className={styles.cardLabel} id="salary-child-l">8세 이상 20세 이하 자녀 <span className={styles.cardLabelHint}>(만 나이)</span></span>
           <div className={styles.optionRow6} role="group" aria-labelledby="salary-child-l">
             {[0, 1, 2, 3, 4, 5].map(n => (
