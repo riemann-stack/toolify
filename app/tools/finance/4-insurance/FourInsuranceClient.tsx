@@ -7,6 +7,7 @@ import {
   MIN_HOURLY_WAGE, previousPensionBase, pensionBasePeriodLabel,
   WORKERS_COMP_INDUSTRIES, WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE,
 } from '@/lib/krInsuranceRates'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { calc4Insurance, pensionBaseForYear, yearViewLabel } from './fourInsuranceUtils'
@@ -23,6 +24,17 @@ const parseComma = (v: string): number => {
 const fmt = (v: number, dp = 0): string =>
   v.toLocaleString('ko-KR', { minimumFractionDigits: dp, maximumFractionDigits: dp })
 const fmtKRW = (v: number): string => `${Math.round(v).toLocaleString('ko-KR')}원`
+/* 프리랜서(인적용역 사업소득) 원천징수 — 고른 연도 지급분 세율(lib/krIncomeTax 지급일 기준, 소득세법 §129①3호).
+   2026년까지 3% + 지방소득세 0.3%, 2027.1.1 지급분부터 2% + 0.2% (2026년 세법 개정) */
+const tidy6 = (r: number) => Math.round(r * 1e6) / 1e6
+const withholdingFor = (year: number) => {
+  const tax = humanServiceWithholdingRateAt(year)
+  const local = tidy6(tax * LOCAL_INCOME_TAX_RATIO)
+  return { tax, local, total: tidy6(tax + local) }
+}
+const pctOf = (r: number, d = 1) => `${+(r * 100).toFixed(d)}%`
+const W_CHANGE_YEAR = Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4))
+const W_NEXT = withholdingFor(W_CHANGE_YEAR)
 const fmtComma = (v: string): string => {
   const num = v.replace(/[^\d]/g, '')
   if (!num) return ''
@@ -185,8 +197,9 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
   // ─────────────────────────────────────────────
   const freelanceCalc = useMemo(() => {
     const amt = parseComma(flAmount)
-    const incomeTax = amt * 0.03
-    const localTax = amt * 0.003
+    const w = withholdingFor(year)
+    const incomeTax = amt * w.tax
+    const localTax = amt * w.local
     const flNet = amt - incomeTax - localTax
 
     const empResult = calc4Insurance({
@@ -201,7 +214,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
 
     return {
       amt,
-      freelance: { gross: amt, incomeTax, localTax, net: flNet },
+      freelance: { gross: amt, incomeTax, localTax, net: flNet, w },
       employee:  { gross: amt, deduction: empResult.employeeTotal, net: empNet },
       companyCostFree: amt,
       companyCostEmp: empResult.companyTotalCost,
@@ -255,10 +268,10 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
       ].join('\n')
     } else {
       text = [
-        `[프리랜서 3.3% vs 4대보험]`,
+        `[프리랜서 ${pctOf(freelanceCalc.freelance.w.total)} vs 4대보험]`,
         `월 지급액: ${fmtKRW(freelanceCalc.amt)}`,
         ``,
-        `프리랜서 3.3%: 실수령 ${fmtKRW(freelanceCalc.freelance.net)}`,
+        `프리랜서 ${pctOf(freelanceCalc.freelance.w.total)}: 실수령 ${fmtKRW(freelanceCalc.freelance.net)}`,
         `근로자 4대보험: 실수령 ${fmtKRW(freelanceCalc.employee.net)} (소득세 별도)`,
         `차액: ${fmtKRW(Math.abs(freelanceCalc.diffNet))} ${freelanceCalc.diffNet > 0 ? '프리랜서 ↑' : '근로자 ↑'}`,
         ``,
@@ -299,7 +312,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
         <button type="button" role="tab" aria-selected={tab === 'employee'} className={`${s.tabBtn} ${s.tabEmployee}  ${tab === 'employee'  ? s.tabActive : ''}`} onClick={() => setTab('employee')}>직장인</button>
         <button type="button" role="tab" aria-selected={tab === 'employer'} className={`${s.tabBtn} ${s.tabEmployer}  ${tab === 'employer'  ? s.tabActive : ''}`} onClick={() => setTab('employer')}>사업주</button>
         <button type="button" role="tab" aria-selected={tab === 'partTime'} className={`${s.tabBtn} ${s.tabPartTime}  ${tab === 'partTime'  ? s.tabActive : ''}`} onClick={() => setTab('partTime')}>알바</button>
-        <button type="button" role="tab" aria-selected={tab === 'freelance'} className={`${s.tabBtn} ${s.tabFreelance} ${tab === 'freelance' ? s.tabActive : ''}`} onClick={() => setTab('freelance')}>프리랜서 3.3%</button>
+        <button type="button" role="tab" aria-selected={tab === 'freelance'} className={`${s.tabBtn} ${s.tabFreelance} ${tab === 'freelance' ? s.tabActive : ''}`} onClick={() => setTab('freelance')}>프리랜서 {pctOf(withholdingFor(year).total)}</button>
       </div>
 
       {/* ──────────── TAB 1: 직장인 ──────────── */}
@@ -790,7 +803,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                   <span className={s.heroUnit}>원/월</span>
                 </div>
                 <p className={s.heroSub}>
-                  {freelanceCalc.diffNet > 0 ? '프리랜서(3.3% 후)가 더 받음' : '근로자(4대보험 후)가 더 받음'}
+                  {freelanceCalc.diffNet > 0 ? `프리랜서(${pctOf(freelanceCalc.freelance.w.total)} 후)가 더 받음` : '근로자(4대보험 후)가 더 받음'}
                   {' · '}<span className={s.heroSubAccent}>근로자 소득세 반영 시 격차 더 큼</span>
                 </p>
               </div>
@@ -802,10 +815,10 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.scenarioGrid3}>
               <div className={`${s.scenarioCard} ${s.scenarioCardP}`}>
                 <p className={s.scenarioTitle}>시나리오 A</p>
-                <p className={s.scenarioName}>프리랜서 3.3% 원천징수</p>
+                <p className={s.scenarioName}>프리랜서 {pctOf(freelanceCalc.freelance.w.total)} 원천징수</p>
                 <div className={s.scenarioRow}><span>월 지급액</span><strong>{fmtKRW(freelanceCalc.freelance.gross)}</strong></div>
-                <div className={s.scenarioRow}><span>사업소득세 3.0%</span><strong>−{fmtKRW(freelanceCalc.freelance.incomeTax)}</strong></div>
-                <div className={s.scenarioRow}><span>지방소득세 0.3%</span><strong>−{fmtKRW(freelanceCalc.freelance.localTax)}</strong></div>
+                <div className={s.scenarioRow}><span>사업소득세 {(freelanceCalc.freelance.w.tax * 100).toFixed(1)}%</span><strong>−{fmtKRW(freelanceCalc.freelance.incomeTax)}</strong></div>
+                <div className={s.scenarioRow}><span>지방소득세 {pctOf(freelanceCalc.freelance.w.local)}</span><strong>−{fmtKRW(freelanceCalc.freelance.localTax)}</strong></div>
                 <div className={s.scenarioBig}><span>실수령</span><strong>{fmtKRW(freelanceCalc.freelance.net)}</strong></div>
               </div>
               <div className={`${s.scenarioCard} ${s.scenarioCardA}`}>
@@ -845,6 +858,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           {parseComma(flAmount) > 0 && (
             <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '2px 2px 0' }}>
               * 근로자 시나리오는 <strong style={{ color: 'var(--text)' }}>4대보험만 차감</strong>한 금액으로, 소득세·지방세(간이세액·연말정산)가 추가로 빠집니다. 두 방식 모두 연 1회 정산(프리랜서 5월 종소세 / 근로자 연말정산)이 있어 <strong style={{ color: 'var(--text)' }}>실제 세후 격차는 위 값보다 큽니다</strong>. 정확한 근로자 세후는 <Link href="/tools/finance/salary">연봉 실수령액 계산기</Link>에서 확인하세요.
+              {year < W_CHANGE_YEAR && <>{' '}{W_CHANGE_YEAR}년 1월 1일 지급분부터는 프리랜서 원천징수가 {pctOf(W_NEXT.total)}(사업소득세 {pctOf(W_NEXT.tax)} + 지방소득세 {pctOf(W_NEXT.local)})로 줄어듭니다(2026년 세법 개정).</>}
             </p>
           )}
 

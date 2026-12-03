@@ -9,9 +9,11 @@ import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import {
   EXPENSE_RATES, INDUSTRIES, SIMPLE_EXCESS_THRESHOLD, simpleExcessRate, calculate, buildScenarios, yellowUmbrellaLimit,
-  YELLOW_UMBRELLA_TIERS, YELLOW_UMBRELLA_SINCE, type CalcInputs,
+  YELLOW_UMBRELLA_TIERS, YELLOW_UMBRELLA_SINCE, FREELANCE_TAX_YEAR, WITHHOLDING_RATE, WITHHOLDING_TOTAL_RATE, floorWon, type CalcInputs,
 } from './freelanceTaxUtils'
-import { BRACKETS_2026, progressiveTax } from '@/lib/krIncomeTax'
+import {
+  BRACKETS_2026, progressiveTax, LOCAL_INCOME_TAX_RATIO, HUMAN_SERVICE_WITHHOLDING_CHANGE, humanServiceWithholdingTotalAt,
+} from '@/lib/krIncomeTax'
 import { HUMAN_SERVICE_SIMPLE_LIMIT, HUMAN_SERVICE_BOOK_THRESHOLD } from '@/lib/krExpenseRates'
 import { childTaxCredit, childCreditAgeRule, childCreditBirthYears, YEAR_END_TAX_YEAR } from '@/lib/krYearEndTax'
 import ToolPage from '@/components/ToolPage'
@@ -72,10 +74,28 @@ const OTHER_RATE = EXPENSE_RATES['940909']
 const BOOK_REQ_REV = 100_000_000
 const BOOK_REQ = calculate({ ...OTHER, revenue: BOOK_REQ_REV })
 
+/* 원천징수 — 이 계산의 귀속연도(FREELANCE_TAX_YEAR) 지급분 세율, 그리고 2027.1.1 지급분부터 바뀐 세율
+   (lib/krIncomeTax 지급일 기준, 소득세법 §129①3호 — 2026년 세법 개정) */
+const pctT = (r: number) => `${+(r * 100).toFixed(2)}%`
+const W_TOTAL = pctT(WITHHOLDING_TOTAL_RATE)                              // 3.3%
+const W_TAX = pctT(WITHHOLDING_RATE)                                      // 3%
+const W_LOCAL = pctT(WITHHOLDING_RATE * LOCAL_INCOME_TAX_RATIO)           // 0.3%
+const W_CHANGE = HUMAN_SERVICE_WITHHOLDING_CHANGE
+const W_CHANGE_YEAR = Number(W_CHANGE.from.slice(0, 4))                   // 2027
+const W_NEXT_TOTAL = pctT(humanServiceWithholdingTotalAt(W_CHANGE.from))  // 2.2%
+const W_NEXT_TAX = pctT(W_CHANGE.after)                                   // 2%
+const W_NEXT_LOCAL = pctT(W_CHANGE.after * LOCAL_INCOME_TAX_RATIO)        // 0.2%
+const W_BEFORE_TOTAL = pctT(humanServiceWithholdingTotalAt(W_CHANGE_YEAR - 1))   // 3.3% (바뀌기 전)
+/** 이 계산기의 귀속연도가 아직 바뀌기 전인가 — 2026년 귀속이면 3.3%로 계산하고 2027년 귀속부터 줄어든다고 안내 */
+const W_CHANGES_LATER = FREELANCE_TAX_YEAR < W_CHANGE_YEAR
+
 /* 겸업 예시 — 근로소득 과세표준 4,800만 + 부업 사업소득금액 1,000만 */
 const JOB_BASE = 48_000_000
 const SIDE_INCOME = 10_000_000
 const SIDE_EXTRA_TAX = (progressiveTax(JOB_BASE + SIDE_INCOME) - progressiveTax(JOB_BASE)) * 1.1
+
+/** 기본값 매출에서 바뀐 세율로 줄어드는 원천징수(합계) — 원천징수는 미리 내는 돈이라 결정세액은 그대로고 환급·추가 납부만 그만큼 움직인다 */
+const W_DROP = floorWon(DEF.revenue * humanServiceWithholdingTotalAt(W_CHANGE_YEAR - 1)) - floorWon(DEF.revenue * humanServiceWithholdingTotalAt(W_CHANGE.from))
 
 export const metadata = buildMetadata({
   path: '/tools/finance/freelance-tax',
@@ -84,7 +104,7 @@ export const metadata = buildMetadata({
     '국세청 고시 업종별 단순경비율 자동 적용 + 8단계 누진세율과 노란우산·연금저축 절세 시나리오 5종 비교. 다음 5월 종합소득세 신고 D-day.',
   keywords: [
     '프리랜서 종합소득세', '종소세 계산기', '종합소득세 환급',
-    '3.3 원천징수', '프리랜서 세금', '프리랜서 환급',
+    '3.3 원천징수', `프리랜서 ${W_NEXT_TOTAL}`, '프리랜서 세금', '프리랜서 환급',
     '단순경비율', '기준경비율', '경비처리', '필요경비',
     '노란우산공제', '연금저축 세액공제', 'IRP',
     '종합소득세율', '누진세율', '한계세율', '실효세율',
@@ -109,10 +129,10 @@ const rowStyle = (i: number): React.CSSProperties => ({ borderBottom: '1px solid
 const relCard: React.CSSProperties = { display: 'block', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none' }
 
 const FAQ_LD = [
-  { q: '3.3% 원천징수만 내면 되는 거 아닌가요?', a: '아닙니다. 3.3%(소득세 3% + 지방소득세 0.3%)는 <strong>미리 떼어 둔 세금</strong>일 뿐이고, 진짜 세금은 다음 해 5월 종합소득세 신고로 정산합니다. 경비와 공제를 반영한 실제 세액(6~45% 누진)이 3.3%보다 적으면 <strong style="color:var(--success)">환급</strong>, 많으면 <strong style="color:var(--danger)">추가 납부</strong>입니다. 매출이 작고 단순경비율을 적용받는 경우는 대개 환급이, 매출이 커서 기준경비율로 넘어가거나 한계세율이 24% 이상이면 추가 납부가 흔합니다.' },
+  { q: `${W_TOTAL} 원천징수만 내면 되는 거 아닌가요?`, a: `아닙니다. ${W_TOTAL}(소득세 ${W_TAX} + 지방소득세 ${W_LOCAL})는 <strong>미리 떼어 둔 세금</strong>일 뿐이고, 진짜 세금은 다음 해 5월 종합소득세 신고로 정산합니다. 경비와 공제를 반영한 실제 세액(6~45% 누진)이 ${W_TOTAL}보다 적으면 <strong style="color:var(--success)">환급</strong>, 많으면 <strong style="color:var(--danger)">추가 납부</strong>입니다. 매출이 작고 단순경비율을 적용받는 경우는 대개 환급이, 매출이 커서 기준경비율로 넘어가거나 한계세율이 24% 이상이면 추가 납부가 흔합니다.${W_CHANGES_LATER ? ` ${W_CHANGE_YEAR}년 1월 1일 지급분부터는 미리 떼는 세금이 ${W_NEXT_TOTAL}로 줄지만, 5월에 정산하는 방식은 같습니다.` : ''}` },
   { q: '단순경비율과 장부 작성, 어느 게 유리한가요?', a: `<strong>실제 경비가 단순경비율로 인정되는 경비보다 크면 장부, 적으면 단순경비율</strong>이 유리합니다. 예: IT 개발자(단순경비율 ${EXPENSE_RATES['940926'].simpleRate}%) 매출 3천만 원 → 경비 ${manInt(30_000_000 * EXPENSE_RATES['940926'].simpleRate / 100)} 원이 자동 인정됩니다. 장비·소프트웨어·작업실에 실제로 2,500만 원을 썼다면 장부로 경비를 더 인정받습니다. 다만 장부에는 영수증·세금계산서·카드전표 같은 증빙 보관이 필요합니다. 단순경비율은 <strong>직전 연도 수입이 인적용역 ${manInt(HUMAN_SERVICE_SIMPLE_LIMIT)} 원 미만</strong>인 계속사업자, 또는 수입이 복식부기 의무 기준(인적용역 ${manInt(HUMAN_SERVICE_BOOK_THRESHOLD)} 원) 미만인 신규사업자에게만 적용됩니다. 단순경비율로 신고하는 사람의 올해 수입이 ${manInt(SIMPLE_EXCESS_THRESHOLD)} 원을 넘으면(신규사업자, 또는 직전 연도 ${manInt(HUMAN_SERVICE_SIMPLE_LIMIT)} 원 미만이었던 계속사업자) 초과분에는 더 낮은 초과율(IT 개발자 ${EXPENSE_RATES['940926'].simpleRate}% → ${simpleExcessRate(EXPENSE_RATES['940926'].simpleRate)}%)이 붙습니다.` },
   { q: '노란우산공제 vs 연금저축, 뭐가 절세 효과가 큰가요?', a: '<strong>본인 한계세율에 따라 다릅니다.</strong><ul style="margin:8px 0;padding-left:18px"><li><strong>노란우산</strong>은 소득공제라 넣은 돈 × 한계세율만큼 줄어듭니다. 한계세율 24%면 200만 원 납입 시 약 53만 원(지방세 포함).</li><li><strong>연금저축</strong>은 세액공제라 한계세율과 무관하게 종합소득금액 4,500만 원 이하 16.5%, 초과 13.2%(지방세 포함)입니다. 600만 원 납입 시 79만~99만 원.</li></ul>한계세율이 24% 이상이면 같은 돈을 넣었을 때 노란우산의 절세율(26.4%)이 더 크고, 6% 구간이면 연금저축이 유리합니다. 15% 구간은 종합소득금액이 4,500만 원 이하일 때 둘 다 16.5%로 같습니다. 두 상품은 함께 가입할 수 있고 한도도 따로라서, 여유가 있으면 둘 다 채우는 것이 가장 큽니다. 계산기 「시나리오 비교」 탭에서 본인 수치로 확인하세요.' },
-  { q: '직장인 + 부업 프리랜서, 합산 신고 어떻게 하나요?', a: `근로소득과 사업소득은 <strong>합산해 종합과세</strong>됩니다. 회사에서 연말정산을 마쳤어도 부업 사업소득이 있으면 5월에 종합소득세를 신고해야 합니다. 부업 소득은 본업 소득 위에 쌓이므로 본업의 한계세율부터 적용됩니다. 예를 들어 근로소득 과세표준이 ${manInt(JOB_BASE)} 원인 사람이 부업으로 사업소득금액(매출 − 경비) ${manInt(SIDE_INCOME)} 원을 더하면, 합산 과세표준 ${manInt(JOB_BASE + SIDE_INCOME)} 원 중 5,000만 원 초과분은 24% 구간이라 세금이 지방세 포함 약 ${manInt(SIDE_EXTRA_TAX)} 원 늘어납니다. 부업 매출에서 떼인 3.3%로는 이만큼을 채우지 못해 <strong style="color:var(--danger)">추가 납부</strong>가 생기기 쉽습니다. 본 계산기는 사업소득 단독 기준이므로, 겸업자는 홈택스 신고 화면의 근로소득 불러오기로 합산해 확인하세요.` },
+  { q: '직장인 + 부업 프리랜서, 합산 신고 어떻게 하나요?', a: `근로소득과 사업소득은 <strong>합산해 종합과세</strong>됩니다. 회사에서 연말정산을 마쳤어도 부업 사업소득이 있으면 5월에 종합소득세를 신고해야 합니다. 부업 소득은 본업 소득 위에 쌓이므로 본업의 한계세율부터 적용됩니다. 예를 들어 근로소득 과세표준이 ${manInt(JOB_BASE)} 원인 사람이 부업으로 사업소득금액(매출 − 경비) ${manInt(SIDE_INCOME)} 원을 더하면, 합산 과세표준 ${manInt(JOB_BASE + SIDE_INCOME)} 원 중 5,000만 원 초과분은 24% 구간이라 세금이 지방세 포함 약 ${manInt(SIDE_EXTRA_TAX)} 원 늘어납니다. 부업 매출에서 떼인 ${W_TOTAL}로는 이만큼을 채우지 못해 <strong style="color:var(--danger)">추가 납부</strong>가 생기기 쉽습니다. 본 계산기는 사업소득 단독 기준이므로, 겸업자는 홈택스 신고 화면의 근로소득 불러오기로 합산해 확인하세요.` },
   { q: '신고 안 하면 어떻게 되나요?', a: '기한 내에 신고하지 않으면 다음 가산세가 붙습니다.<ul style="margin:8px 0;padding-left:18px"><li><strong>무신고 가산세</strong>: 납부세액의 20%(부정 무신고 40%). 복식부기의무자는 수입금액의 0.07%와 비교해 큰 금액</li><li><strong>납부지연 가산세</strong>: 미납세액 × 하루 0.022%(연 약 8%)</li><li><strong>무기장 가산세</strong>: 장부를 쓰지 않은 사업자에게 산출세액의 20% — 신규사업자와 직전 연도 수입 4,800만 원 미만 소규모사업자는 제외</li></ul>또한 환급 대상이었어도 신고하지 않으면 환급을 받지 못합니다(기한 후 신고나 경정청구로 5년 안에 되찾을 수는 있습니다). 5월 신고 의무는 매출 규모와 무관하게 사업소득이 있는 사람 모두에게 있습니다.' },
   { q: '종소세 신고하면 건강보험료가 오른다는데?', a: '<strong>지역가입자</strong>는 종합소득세 신고로 확정된 소득이 그해 11월부터 1년간 건강보험료 산정에 반영됩니다. 매출이 크게 늘어난 해의 다음 해 11월에 보험료가 오르는 이유입니다. 다만 건보료는 매출이 아니라 <strong>소득금액(매출 − 경비)</strong> 기준이라, 장부로 경비를 제대로 인정받으면 보험료 부담도 함께 줄어듭니다. 직장가입자는 월급 외 소득(사업·이자·배당 등 합계)이 연 2,000만 원을 넘을 때만 그 초과분에 소득월액보험료가 추가로 붙습니다.' },
   { q: '장부 작성 의무는 언제부터 생기나요?', a: `직전 연도 수입금액으로 정해집니다.<ul style="margin:8px 0;padding-left:18px"><li><strong>간편장부대상자</strong>: 인적용역·서비스업 직전 연도 수입 ${manInt(HUMAN_SERVICE_BOOK_THRESHOLD)} 원 미만 (신규사업자 포함)</li><li><strong>복식부기의무자</strong>: 인적용역·부동산임대 ${manInt(HUMAN_SERVICE_BOOK_THRESHOLD)} 원 이상 / 제조·음식·숙박 1억 5천만 원 이상 / 도소매 등 3억 원 이상. 변호사·세무사 같은 전문직은 수입과 무관하게 복식부기의무자</li></ul>장부를 안 쓰면 추계(경비율)로 신고하게 되는데, 복식부기의무자는 기준경비율의 2분의 1만 적용한 소득금액과 단순경비율 소득금액의 3.4배 중 작은 금액으로 계산되고(간편장부대상자는 기준경비율 전액과 2.8배 비교) 무기장 가산세가 붙습니다. 간편장부대상자가 복식부기로 장부를 쓰면 기장세액공제(산출세액의 20%, 100만 원 한도)도 받을 수 있습니다.` },
@@ -138,18 +158,29 @@ export default function FreelanceTaxPage() {
       {/* 1. 계산 흐름 */}
       <h2 className="g-h2">계산기는 이렇게 계산합니다</h2>
       <p className="g-p">
-        종합소득세는 &lsquo;매출에서 경비를 빼고, 공제를 빼고, 세율을 곱하고, 세액공제를 뺀 뒤, 이미 떼인 3.3%와 비교하는&rsquo; 다섯 단계로 계산됩니다. 계산기도 같은 순서를 따릅니다.
+        종합소득세는 &lsquo;매출에서 경비를 빼고, 공제를 빼고, 세율을 곱하고, 세액공제를 뺀 뒤, 이미 떼인 {W_TOTAL}와 비교하는&rsquo; 다섯 단계로 계산됩니다. 계산기도 같은 순서를 따릅니다.
       </p>
       <ol className="g-list">
         <li><strong>사업소득금액</strong> = 매출 − 필요경비. 장부가 없으면 업종별 단순경비율(또는 기준경비율)로 경비를 추정합니다.</li>
         <li><strong>과세표준</strong> = 사업소득금액 − 종합소득공제(본인·부양가족 1명당 150만 원, 국민연금 납부액, 노란우산공제).</li>
         <li><strong>산출세액</strong> = 과세표준 × 세율 − 누진공제(아래 세율표).</li>
         <li><strong>결정세액</strong> = 산출세액 − 세액공제(연금저축, 표준세액공제 7만 원 등). 여기에 지방소득세 10%가 붙습니다.</li>
-        <li><strong>환급·추가납부</strong> = 1년간 원천징수된 3.3% − (결정세액 + 지방소득세).</li>
+        <li><strong>환급·추가납부</strong> = 1년간 원천징수된 {W_TOTAL} − (결정세액 + 지방소득세).</li>
       </ol>
       <p className="g-p">
-        기본값(IT 개발자, 매출 {manInt(DEF.revenue)} 원, 계속사업자)은 매출이 단순경비율 한도({manInt(HUMAN_SERVICE_SIMPLE_LIMIT)} 원)를 넘어 기준경비율 {D.expenseRate}%로 경비 {krw(D.expenseAmount)}만 인정됩니다. 사업소득금액 {krw(D.businessIncome)}에서 본인 공제 150만 원을 빼면 과세표준 {krw(D.taxableBase)}, 세금은 지방세 포함 {krw(D.totalTax)}이고, 3.3%로 떼인 {krw(DEF.revenue * 0.033)}보다 많아 <strong>추가 납부액이 {krw(-D.refund)}</strong>입니다. 같은 매출이라도 개업 첫해 신규사업자라면 단순경비율이 적용돼 세금이 {krw(D_NEW.totalTax)}까지 줄어듭니다.
+        기본값(IT 개발자, 매출 {manInt(DEF.revenue)} 원, 계속사업자)은 매출이 단순경비율 한도({manInt(HUMAN_SERVICE_SIMPLE_LIMIT)} 원)를 넘어 기준경비율 {D.expenseRate}%로 경비 {krw(D.expenseAmount)}만 인정됩니다. 사업소득금액 {krw(D.businessIncome)}에서 본인 공제 150만 원을 빼면 과세표준 {krw(D.taxableBase)}, 세금은 지방세 포함 {krw(D.totalTax)}이고, {W_TOTAL}로 떼인 {krw(DEF.revenue * WITHHOLDING_TOTAL_RATE)}보다 많아 <strong>추가 납부액이 {krw(-D.refund)}</strong>입니다. 같은 매출이라도 개업 첫해 신규사업자라면 단순경비율이 적용돼 세금이 {krw(D_NEW.totalTax)}까지 줄어듭니다.
       </p>
+      {W_CHANGES_LATER ? (
+        <Callout tone="note" title={`${W_CHANGE_YEAR}년 지급분부터 원천징수 ${W_NEXT_TOTAL}`}>
+          2026년 세법 개정으로 {W_CHANGE_YEAR}년 1월 1일 이후 지급받는 인적용역 사업소득은 소득세 {W_NEXT_TAX} + 지방소득세 {W_NEXT_LOCAL} = {W_NEXT_TOTAL}만 떼고 받습니다(소득세법 §129①3호). 이 계산기는 {FREELANCE_TAX_YEAR}년 귀속(다음 5월 신고) 기준이라 {W_TOTAL}로 계산합니다.
+          원천징수는 미리 내는 세금이라 최종 세금(결정세액)은 달라지지 않고 미리 낸 돈만 줄어, {W_CHANGE_YEAR}년 귀속({W_CHANGE_YEAR + 1}년 5월 신고)에는 같은 소득이라도 환급이 줄거나 추가 납부가 늘어납니다. 기본값 매출 {manInt(DEF.revenue)} 원이면 미리 내는 세금이 {krw(W_DROP)} 줄어듭니다.
+          연말정산으로 세금을 정산하는 보험모집인·방문판매원 등은 {pctT(W_CHANGE.before)} 그대로입니다.
+        </Callout>
+      ) : (
+        <p className="g-p">
+          {W_CHANGE_YEAR}년 1월 1일 지급분부터 원천징수가 {W_BEFORE_TOTAL}에서 {W_NEXT_TOTAL}(소득세 {W_NEXT_TAX} + 지방소득세 {W_NEXT_LOCAL})로 줄었습니다(2026년 세법 개정, 소득세법 §129①3호). 최종 세금은 같고 미리 내는 돈만 줄어, 그만큼 5월 환급이 줄거나 추가 납부가 늘어납니다.
+        </p>
+      )}
 
       {/* 2. 3,600만 원 경계 */}
       <h2 className="g-h2">매출 {manInt(HUMAN_SERVICE_SIMPLE_LIMIT)} 원 경계에서 세금이 뛰는 이유</h2>
@@ -164,7 +195,7 @@ export default function FreelanceTaxPage() {
               <th scope="col" style={th}>경비 방식</th>
               <th scope="col" style={thR}>인정 경비</th>
               <th scope="col" style={thR}>세금 (지방세 포함)</th>
-              <th scope="col" style={thR}>3.3% 원천징수</th>
+              <th scope="col" style={thR}>{W_TOTAL} 원천징수</th>
               <th scope="col" style={thR}>환급(+) / 추가납부(−)</th>
             </tr>
           </thead>
@@ -175,7 +206,7 @@ export default function FreelanceTaxPage() {
                 <td style={tdMuted}>{r.canUseSimple ? '단순경비율' : '기준경비율'}</td>
                 <td style={tdR}>{krw(r.expenseAmount)}</td>
                 <td style={tdR}>{krw(r.totalTax)}</td>
-                <td style={tdR}>{krw(rev * 0.033)}</td>
+                <td style={tdR}>{krw(rev * WITHHOLDING_TOTAL_RATE)}</td>
                 <td style={{ ...tdR, fontWeight: 700, color: r.refund >= 0 ? 'var(--success)' : 'var(--danger)' }}>{r.refund >= 0 ? '+' : '−'}{krw(Math.abs(r.refund))}</td>
               </tr>
             ))}

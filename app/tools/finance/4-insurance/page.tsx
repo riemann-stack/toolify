@@ -14,6 +14,7 @@ import {
   PENSION_RATE_LAW, pensionTotalRateFor,
 } from '@/lib/krInsuranceRates'
 import { BENEFIT_DAYS_2019 } from '@/lib/krUnemployment'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
 import { calc4Insurance } from './fourInsuranceUtils'
 import ToolPage from '@/components/ToolPage'
 
@@ -49,6 +50,15 @@ const EMP_UP_TF = calcAt(2026, SAMPLE, 200_000).employeeTotal - calcAt(2025, SAM
 const WC_CONS_AMT = calcAt(2026, SAMPLE, 0, WC_CONS + WC_EXTRA).workersEmpr
 const EMP_RATE_26 = r4(R26.pension.employee + R26.health.employee + R26.ltc.employee + R26.unemp.employee) // 근로자 부담 합계 %
 
+/* 프리랜서(인적용역 사업소득) 원천징수 — lib/krIncomeTax 지급일 기준(소득세법 §129①3호). 이 페이지의 비교는 2026년 지급분,
+   2027.1.1 지급분부터 바뀐 세율은 안내로 (2026년 세법 개정: 3% → 2%, 지방소득세 포함 3.3% → 2.2%) */
+const wPct = (r: number) => `${r4(r * 100)}%`
+const W26_TAX = humanServiceWithholdingRateAt(2026)
+const W26_TOTAL = r4(W26_TAX * (1 + LOCAL_INCOME_TAX_RATIO) * 100)          // 3.3 (%)
+const W_CHANGE_YEAR = Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4))
+const W_NEXT_TOTAL_PCT = wPct(HUMAN_SERVICE_WITHHOLDING_CHANGE.after * (1 + LOCAL_INCOME_TAX_RATIO))   // 2.2%
+const W26 = `${W26_TOTAL}%`
+
 /* 국민연금 법정 단계 인상 (2026 9.5% → 2033 13%) — lib 스케줄 */
 const PENSION_STEPS = Array.from({ length: PENSION_RATE_LAW.finalYear - 2026 + 1 }, (_, i) => 2026 + i)
   .map(y => ({ y, total: pensionTotalRateFor(y) }))
@@ -64,8 +74,8 @@ const UI_MIN = Math.min(...UI_DAYS), UI_MAX = Math.max(...UI_DAYS)
 export const metadata = buildMetadata({
   path: '/tools/finance/4-insurance',
   title: '4대보험 계산기 — 국민연금·건강보험·고용보험·산재보험 (2026년)',
-  description: '국민연금·건강보험·고용·산재 — 근로자/사업주 부담을 한눈에. 알바·프리랜서 3.3% 비교, 두루누리 지원 안내와 2026년 최신 요율 자동 반영.',
-  keywords: ['4대보험계산기', '4대보험요율', '국민연금계산', '건강보험계산', '고용보험', '산재보험', '4대보험 사업주부담', '알바 4대보험', '프리랜서 3.3%', '두루누리'],
+  description: `국민연금·건강보험·고용·산재 — 근로자/사업주 부담을 한눈에. 알바·프리랜서 ${W26} 비교, 두루누리 지원 안내와 2026년 최신 요율 자동 반영.`,
+  keywords: ['4대보험계산기', '4대보험요율', '국민연금계산', '건강보험계산', '고용보험', '산재보험', '4대보험 사업주부담', '알바 4대보험', `프리랜서 ${W26}`, `프리랜서 ${W_NEXT_TOTAL_PCT}`, '두루누리'],
 })
 
 const FAQ_LD = [
@@ -82,8 +92,8 @@ const FAQ_LD = [
                 a: '근로시간이 기준이 됩니다. <strong>월 60시간(주 15시간) 이상 일하는 알바는 국민연금·건강보험·고용보험 가입 대상</strong>이고, 산재보험은 근로시간과 관계없이 모든 근로자에게 적용됩니다. 월 60시간 미만 초단시간 근로자는 국민연금·건강보험이 원칙적으로 제외되고(본인 희망 가입 등 예외 있음), 고용보험도 원칙적으로 제외되지만 <strong>3개월 이상 계속 일하거나 일용근로자라면 고용보험이 적용</strong>됩니다. 즉 하루·며칠 단위 일용직 알바도 고용보험은 신고 대상입니다. 주 15시간 이상이면 주휴수당도 발생하니 급여 계산 시 함께 확인하세요.',
               },
               {
-                q: '프리랜서 3.3%와 4대보험 급여 중 어느 게 유리한가요?',
-                a: `같은 금액을 받는다면 떼는 비율만 보면 프리랜서가 유리해 보입니다. 프리랜서는 3.3%(사업소득세 3% + 지방소득세 0.3%)만 원천징수되고, 근로자는 2026년 기준 4대보험만 약 ${EMP_RATE_26.toFixed(2)}%가 빠집니다(차이 약 ${r4(EMP_RATE_26 - 3.3).toFixed(1)}%p, 근로자는 소득세 별도). 하지만 <strong>프리랜서는 5월 종합소득세 신고로 세금을 다시 정산</strong>하고, 국민연금·건강보험을 지역가입자로 따로 내며, 퇴직금·연차·실업급여를 받기 어렵습니다. 반대로 근로자는 회사가 연금·건강보험의 절반, 고용보험의 절반 이상(고용안정·직업능력개발분 포함), 산재보험 전액을 부담해 줍니다. 계약 형식보다 실제 일하는 방식(출퇴근·업무 지시·전속성)이 근로자라면 근로자로 인정된다는 점도 기억하세요.`,
+                q: `프리랜서 ${W26}와 4대보험 급여 중 어느 게 유리한가요?`,
+                a: `같은 금액을 받는다면 떼는 비율만 보면 프리랜서가 유리해 보입니다. 프리랜서는 ${W26}(사업소득세 ${wPct(W26_TAX)} + 지방소득세 ${wPct(W26_TAX * LOCAL_INCOME_TAX_RATIO)})만 원천징수되고(${W_CHANGE_YEAR}년 1월 1일 지급분부터 ${W_NEXT_TOTAL_PCT}), 근로자는 2026년 기준 4대보험만 약 ${EMP_RATE_26.toFixed(2)}%가 빠집니다(차이 약 ${r4(EMP_RATE_26 - W26_TOTAL).toFixed(1)}%p, 근로자는 소득세 별도). 하지만 <strong>프리랜서는 5월 종합소득세 신고로 세금을 다시 정산</strong>하고, 국민연금·건강보험을 지역가입자로 따로 내며, 퇴직금·연차·실업급여를 받기 어렵습니다. 반대로 근로자는 회사가 연금·건강보험의 절반, 고용보험의 절반 이상(고용안정·직업능력개발분 포함), 산재보험 전액을 부담해 줍니다. 계약 형식보다 실제 일하는 방식(출퇴근·업무 지시·전속성)이 근로자라면 근로자로 인정된다는 점도 기억하세요.`,
               },
               {
                 q: '두루누리 사회보험료 지원은 어떻게 신청하나요?',
@@ -351,13 +361,13 @@ export default function FourInsurancePage() {
         {/* ── 8. 프리랜서 vs 4대보험 ── */}
         <div>
           <h2 className="g-h2">
-            프리랜서 3.3% vs 근로자 4대보험 차이
+            프리랜서 {W26} vs 근로자 4대보험 차이
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 10 }}>
             <div style={{ background: 'color-mix(in srgb, var(--purple-600) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--purple-600) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: 14, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 8 }}>프리랜서 (사업소득자)</p>
               <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
-                <li>원천징수 3.3% (사업소득세 3% + 지방소득세 0.3%)</li>
+                <li>원천징수 {W26} (사업소득세 {wPct(W26_TAX)} + 지방소득세 {wPct(W26_TAX * LOCAL_INCOME_TAX_RATIO)}) — {W_CHANGE_YEAR}년 1월 1일 지급분부터 {W_NEXT_TOTAL_PCT}</li>
                 <li>5월 종합소득세 신고로 세금 정산</li>
                 <li>필요경비 공제 가능 (장부·증빙 필요)</li>
                 <li>국민연금·건강보험은 지역가입자로 본인이 전액 부담</li>
@@ -375,7 +385,7 @@ export default function FourInsurancePage() {
             </div>
           </div>
           <div style={{ marginTop: 12 }}>
-            <Callout tone="warn" title="위장 프리랜서(가짜 3.3%) 주의">
+            <Callout tone="warn" title={`위장 프리랜서(가짜 ${W26}) 주의`}>
               출퇴근 시간이 정해져 있고 회사의 업무 지시를 받는 등 실질이 근로자라면, 계약서가 프리랜서 계약이어도 근로자로 인정되어 4대보험·퇴직금·연차 대상이 됩니다. 의심되면 고용노동부 고객상담센터 <strong>1350</strong> 또는 노무사 상담을 권장합니다.
             </Callout>
           </div>

@@ -79,6 +79,7 @@ export const CASES: SearchCase[] = [
   { q: '10km 페이스', top1: ['/tools/sports/pace'], strict: true },
   { q: '연봉 3000', top1: [F + 'salary'] },
   { q: '3.3% 세금', top1: [F + 'freelance-tax'], top3: [F + 'salary'] },
+  { q: '2.2% 세금', top1: [F + 'freelance-tax'], note: '2027.1.1 지급분부터 프리랜서 원천징수 2.2%' },
 
   // ── 타이핑 중(공백 없이 접미사를 치다 만 상태) ──
   { q: '연봉계', top1: [F + 'salary'] },

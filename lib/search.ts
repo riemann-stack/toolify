@@ -231,7 +231,7 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   // 금융 추가
   '/tools/finance/savings':      ['저축', '월저축', '저축률', '재무진단', '6항아리', '청년도약', 'isa', '연금저축'],
   '/tools/finance/severance':    ['퇴직금', '퇴직', '평균임금', '퇴사일', '퇴직일'],
-  '/tools/finance/freelance-tax':['프리랜서', '3.3', '종합소득세', '사업소득', '세금'],
+  '/tools/finance/freelance-tax':['프리랜서', '3.3', '2.2', '종합소득세', '사업소득', '세금'],
   '/tools/finance/auction':      ['경매', '부동산', '부동산경매', '낙찰가'],
   '/tools/finance/acquisition-tax': ['취득세', '부동산 취득세', '주택 취득세', '아파트 취득세', '취득세율', '다주택 취득세', '취득세 중과', '생애최초',
                                   '증여 취득세', '상속 취득세', '신축 취득세', '원시취득', '오피스텔 취득세', '지방교육세', '농특세', '일시적 2주택'],

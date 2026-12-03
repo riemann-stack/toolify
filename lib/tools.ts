@@ -56,7 +56,7 @@ export const categories: Category[] = [
       { href: '/tools/finance/cost-rate', icon: '🍽️', lineIcon: 'cash-register', name: '음식점 원가율 계산기', desc: '재료비·배달 수수료·포장재 반영한 실질 원가율과 마진. 메뉴 가격 결정에 바로.' },
       { href: '/tools/finance/installment', icon: '💳', lineIcon: 'credit-card', name: '카드 할부 계산기', desc: '할부 개월수별 진짜 이자와 일시불·무이자 비교. 카드 선택의 기준을 숫자로.' },
       { href: '/tools/finance/4-insurance', icon: '🏥', lineIcon: 'umbrella', name: '4대보험 계산기', desc: '국민연금·건강·고용·산재 — 근로자/사업주 부담 정확히. 알바·프리랜서 비교까지.' },
-      { href: '/tools/finance/hourly-pay', icon: '⏰', lineIcon: 'clock-dollar', name: '알바 급여·주휴수당 계산기', desc: '시급·근무시간으로 주휴수당·월급 환산, 야간·휴일 가산과 3.3%·4대보험 실수령.' },
+      { href: '/tools/finance/hourly-pay', icon: '⏰', lineIcon: 'clock-dollar', name: '알바 급여·주휴수당 계산기', desc: '시급·근무시간으로 주휴수당·월급 환산, 야간·휴일 가산과 원천징수·4대보험 뺀 실수령.' },
       { href: '/tools/finance/annual-leave', icon: '🏖️', lineIcon: 'beach', name: '연차 계산기', desc: '입사일로 발생·잔여 연차와 연차수당, 회계연도 비례·퇴사 정산까지.' },
       { href: '/tools/finance/ipo-deposit', icon: '💰', lineIcon: 'rocket', name: '공모주 증거금 계산기', desc: '증거금 ↔ 예상 주수 양방향 + 5사6입·청약 한도 자동. 청약일 D-day 메모.', badge: 'new' },
       { href: '/tools/finance/savings', icon: '💰', lineIcon: 'moneybag', name: '저축액 계산기', desc: '수입·지출 → 저축률과 한국 평균 비교 + 6 항아리 분배. 청년도약·ISA 절세 시뮬.', badge: 'new' },

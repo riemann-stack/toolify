@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────
    finance/hourly-pay/hourlyPayUtils.ts
    알바 급여·주휴수당 계산 (순수 함수) — 법정 수치는 전부 lib 단일 소스
-     · 주휴·가산·휴게·월 환산·60시간 규칙·3.3%: lib/krHourlyPay.ts
+     · 주휴·가산·휴게·월 환산·60시간 규칙: lib/krHourlyPay.ts · 사업소득 원천징수(3.3% → 2027년 2.2%): lib/krIncomeTax.ts
      · 최저시급·월 209시간·4대보험 요율·국민연금 연도별 법정 요율·상·하한: lib/krInsuranceRates.ts
      · 지방소득세 비율·세액 끝수: lib/krFinancialIncomeTax.ts
    금액 끝수: 주급 항목은 원 미만 버림, 월 환산은 주급 × 365 ÷ 84 원 미만 버림, 세금·보험료는 10원 미만 버림.
@@ -13,7 +13,7 @@ import {
 } from '@/lib/krInsuranceRates'
 import { LOCAL_INCOME_TAX_RATIO, TAX_ROUNDING_UNIT } from '@/lib/krFinancialIncomeTax'
 import {
-  BUSINESS_WITHHOLDING_RATE, PREMIUM_RATES, PREMIUM_ROUNDING_UNIT, OVERTIME_WEEKLY_LIMIT,
+  businessWithholdingRateFor, PREMIUM_RATES, PREMIUM_ROUNDING_UNIT, OVERTIME_WEEKLY_LIMIT,
   WEEK_LEGAL_HOURS, DAY_LEGAL_HOURS, PROBATION_MIN_WAGE, BREAK_WAIVER_4H,
   weeklyHolidayHours, weeklyHolidayReason, splitLegalHours, splitHolidayHours, payMultiplier,
   requiredBreakMinutes, insuranceRatesFor, insuranceCoverage, toMonthly, tidy,
@@ -181,6 +181,8 @@ export interface HourlyPayResult {
   /** 국민연금 근로자 요율(%) — 국민연금법 부칙 §4① 연도별 법정 요율의 절반 (lib pensionTotalRateFor) */
   pensionRate: number
   pensionPeriod: PensionBasePeriod
+  /** 사업소득(인적용역) 원천징수세율 — 선택 연도 지급분 기준(2026년 0.03, 2027년부터 0.02). 지방소득세는 그 10% */
+  bizRate: number
   /** 5명 이상 · 소정근로 밖 근로(연장 + 휴일)가 주 12시간을 넘는가 (§53① 주 52시간 · 기간제법 §6①) */
   overtimeOverLimit: boolean
   /** 최저시급으로 같은 근무를 했을 때 월 급여 − 실제 월 급여 (미달일 때만 양수) */
@@ -304,10 +306,11 @@ export function calcHourlyPay(raw: HourlyPayInput): HourlyPayResult {
   const rf = insuranceRatesFor(input.year)
   const pensionRate = pensionTotalRateFor(input.year) / 2
   const pensionPeriod = pensionBaseAt(`${input.year}-12`)
+  const bizRate = businessWithholdingRateFor(input.year)   // 사업소득 원천징수세율 — 2026년 3%, 2027년 지급분부터 2%
   let deductions: DeductionLine[] = []
   let coverage: InsuranceCoverage | null = null
   if (input.deduction === 'biz33') {
-    const incomeTax = floorUnit(monthlyGross * BUSINESS_WITHHOLDING_RATE, TAX_ROUNDING_UNIT)
+    const incomeTax = floorUnit(monthlyGross * bizRate, TAX_ROUNDING_UNIT)
     const localTax = floorUnit(incomeTax * LOCAL_INCOME_TAX_RATIO, TAX_ROUNDING_UNIT)
     deductions = [
       { key: 'incomeTax', label: '사업소득세', amount: incomeTax },
@@ -347,7 +350,7 @@ export function calcHourlyPay(raw: HourlyPayInput): HourlyPayResult {
     lines, weekly, premiumWeekly, monthlyGross,
     monthlyScheduledHours, monthlyPaidHours, effectiveHourly, fullTime209,
     deductions, deductionTotal, monthlyNet: monthlyGross - deductionTotal,
-    coverage, ratesYear: rf.year, ratesFallback: rf.fallback, pensionRate, pensionPeriod,
+    coverage, ratesYear: rf.year, ratesFallback: rf.fallback, pensionRate, pensionPeriod, bizRate,
     overtimeOverLimit: fp && tidy(totalWorkHours - scheduled) > OVERTIME_WEEKLY_LIMIT,
     minWageShortfallMonthly,
   }
