@@ -215,10 +215,11 @@ export default function SwimPaceClient() {
         통용 수영 지표를 단순 산술로 환산한 참고용입니다. 단수↔장수 시간차·SWOLF 등급·영법별 속도차는 개인차가 크며 실력 판정이 아닙니다.
       </Disclaimer>
 
-      {/* ── 풀 길이 토글 ── */}
+      {/* ── 입력 — 풀 길이 · 거리 · 100m 페이스 한 카드 ── */}
+      <div className={styles.card}>
       <div className={styles.poolToggle}>
-        <span className={styles.poolLabel}>풀 길이</span>
-        <div className={styles.poolBtns}>
+        <span className={styles.poolLabel} id="swim-pool-label">풀 길이</span>
+        <div className={styles.poolBtns} role="group" aria-labelledby="swim-pool-label">
           <button type="button"
             className={`${styles.poolBtn} ${poolLen === 25 ? styles.poolBtnActive : ''}`}
             aria-pressed={poolLen === 25}
@@ -231,7 +232,7 @@ export default function SwimPaceClient() {
       </div>
 
       {/* ── 거리 × 바퀴 수(편도) ── */}
-      <div className={styles.card}>
+      <div className={styles.sec}>
         <label className={styles.cardLabel} htmlFor="swim-dist">총 거리 · 바퀴 수</label>
         <div className={styles.distGrid}>
           <div className={styles.field}>
@@ -264,7 +265,7 @@ export default function SwimPaceClient() {
             {fmtComma(distM)}m는 {poolLen}m로 정확히 나누어떨어지지 않아 약 {laps}바퀴({fmtComma(laps * poolLen)}m)로 표시됩니다.
           </p>
         )}
-        <div className={styles.quickDist}>
+        <div className={styles.quickRow5} role="group" aria-label="빠른 거리 입력">
           {[
             { m: 50, label: '50m' },
             { m: 100, label: '100m' },
@@ -273,7 +274,7 @@ export default function SwimPaceClient() {
             { m: 1500, label: '1500m' },
           ].map(q => (
             <button key={q.m} type="button"
-              className={`${styles.chip} ${distM === q.m ? styles.chipActive : ''}`}
+              className={`${styles.chip} ${styles.chipQ} ${distM === q.m ? styles.chipActive : ''}`}
               aria-pressed={distM === q.m}
               onClick={() => setDistStr(fmtComma(q.m))}>{q.label}</button>
           ))}
@@ -281,7 +282,7 @@ export default function SwimPaceClient() {
       </div>
 
       {/* ── 100m 페이스 입력 + 칩 ── */}
-      <div className={styles.card}>
+      <div className={styles.sec}>
         <label className={styles.cardLabel} htmlFor="swim-pace-min">100m 페이스</label>
         <div className={styles.paceRow}>
           <input id="swim-pace-min" className={styles.paceInput} type="text" inputMode="numeric"
@@ -297,22 +298,20 @@ export default function SwimPaceClient() {
             onBlur={() => normMMSS(paceMin, paceSec, setPaceMin, setPaceSec)} />
           <span className={styles.paceUnit}>/100m</span>
         </div>
-        <div className={styles.quickRow}>
-          <span className={styles.quickLabel}>빠른 입력</span>
-          <div className={styles.chips}>
-            {QUICK_PACES.map(q => {
-              const active = toInt(paceMin) === q.mm && toInt(paceSec) === q.ss
-              return (
-                <button key={`${q.mm}-${q.ss}`} type="button"
-                  className={`${styles.chip} ${active ? styles.chipActive : ''}`}
-                  aria-pressed={active}
-                  onClick={() => setQuick(q.mm, q.ss)}>
-                  {q.mm}:{String(q.ss).padStart(2, '0')}
-                </button>
-              )
-            })}
-          </div>
+        <div className={styles.quickRow5} role="group" aria-label="빠른 페이스 입력">
+          {QUICK_PACES.map(q => {
+            const active = toInt(paceMin) === q.mm && toInt(paceSec) === q.ss
+            return (
+              <button key={`${q.mm}-${q.ss}`} type="button"
+                className={`${styles.chip} ${styles.chipQ} ${active ? styles.chipActive : ''}`}
+                aria-pressed={active}
+                onClick={() => setQuick(q.mm, q.ss)}>
+                {q.mm}:{String(q.ss).padStart(2, '0')}
+              </button>
+            )
+          })}
         </div>
+      </div>
       </div>
 
       {/* ── 히어로 ── */}
