@@ -4,6 +4,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
+import { NON_LISTED_DUTY_FREE_LIMIT_USD, US_LIST_CLEARANCE_LIMIT_USD } from '@/lib/krCustoms'
 import s from './customs.module.css'
 import {
   COUNTRIES, ITEMS, LISTED_CATEGORIES, SCENARIOS, DEFAULT_USD_KRW,
@@ -17,6 +19,9 @@ type Tab = 'calc' | 'items' | 'countries' | 'scenarios'
 
 const STORAGE_KEY = 'youtil_customs_v1'
 
+/* 환율 요약 — 9.5원처럼 소수가 있으면 남기고(최대 둘째 자리), 1,400원은 콤마 */
+const fmtRate = (n: number) => fmt(n, Number.isInteger(n) ? 0 : 2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')
+
 export default function CustomsClient() {
   const [tab, setTab] = useState<Tab>('calc')
 
@@ -29,6 +34,8 @@ export default function CustomsClient() {
   /* 비USD 국가의 면세 판정용 USD 환율 (선택 입력) */
   const [usdRate, setUsdRate] = useState('')
   const [usage, setUsage] = useState<UsageType>('personal')
+  /* 환율·사용 목적 접힘 — 직접 넣은 환율이나 사업자가 저장돼 있으면 펼친 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
 
   /* localStorage */
   useEffect(() => {
@@ -47,6 +54,7 @@ export default function CustomsClient() {
       if (str(o.exchangeRate)) setExchangeRate(str(o.exchangeRate)!)
       if (str(o.usdRate)) setUsdRate(str(o.usdRate)!)
       if (o.usage === 'personal' || o.usage === 'business') setUsage(o.usage)
+      if (str(o.exchangeRate) || str(o.usdRate) || o.usage === 'business') setOptsOpen(true)
     } catch {}
   }, [])
   useEffect(() => {
@@ -132,10 +140,10 @@ export default function CustomsClient() {
       {/* ════════ 탭 1: 관부가세 계산 ════════ */}
       {tab === 'calc' && (
         <>
-          {/* 국가 */}
+          {/* 입력 — 국가·품목·가격을 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>출발 국가</span>
-            <div className={s.countryRow} role="group" aria-label="출발 국가">
+            <span className={s.secLabel} id="customs-country-label">출발 국가</span>
+            <div className={s.countryRow} role="group" aria-labelledby="customs-country-label">
               {COUNTRIES.map((c) => (
                 <button
                   key={c.id}
@@ -145,39 +153,37 @@ export default function CustomsClient() {
                   onClick={() => changeCountry(c.id)}
                   type="button"
                 >
-                  <span className={s.countryName}>{c.shortName}</span>
-                  <span className={s.countryLimit}>${c.dutyFreeUsd} 면세</span>
+                  {c.shortName}
                 </button>
               ))}
             </div>
-          </div>
+            {/* 고른 나라의 면세 한도 한 줄 (예전엔 버튼마다 '$150 면세' 두 줄) */}
+            <p className={s.selNote}>
+              면세 한도 <strong>${country.dutyFreeUsd}</strong>
+              {country.dutyFreeUsd > NON_LISTED_DUTY_FREE_LIMIT_USD
+                ? ` (영양제·식품은 $${NON_LISTED_DUTY_FREE_LIMIT_USD})`
+                : ` (미국발 목록통관 물품만 $${US_LIST_CLEARANCE_LIMIT_USD})`}
+            </p>
 
-          {/* 품목 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>품목 ({ITEMS.length}개)</span>
-            <div className={s.itemGrid} role="group" aria-label="품목 선택">
-              {ITEMS.map((it) => (
-                <button
-                  key={it.id}
-                  aria-pressed={itemId === it.id}
-                  aria-label={`${it.label} (관세율 ${it.dutyRate}%)`}
-                  className={`${s.itemBtn} ${itemId === it.id ? s.itemBtnActive : ''}`}
-                  onClick={() => setItemId(it.id)}
-                  type="button"
-                >
-                  <span className={s.itemLabel}>{it.shortLabel}</span>
-                  <span className={s.itemRate} style={{ color: it.dutyRate === 0 ? 'var(--teal-600)' : 'var(--accent)' }}>
-                    {it.dutyRate}%{it.dutyRate === 0 && ' ⭐'}
-                  </span>
-                </button>
-              ))}
+            {/* 품목 — 29개 두 줄 카드 격자(휴대폰 약 660px) 대신 고르기 상자, 관세율은 머리 오른쪽에 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <label className={s.secLabel} htmlFor="customs-item">품목 ({ITEMS.length}개)</label>
+                <b className={s.secValue} style={{ color: item.dutyRate === 0 ? 'var(--teal-600)' : 'var(--accent-ink)' }}>관세 {item.dutyRate}%</b>
+              </div>
+              <div className={s.selectWrap}>
+                <select id="customs-item" className={s.select} value={itemId} onChange={(e) => setItemId(e.target.value)}>
+                  {ITEMS.map((it) => (
+                    <option key={it.id} value={it.id}>{it.label} — 관세 {it.dutyRate}%</option>
+                  ))}
+                </select>
+                <span className={s.selectArrow} aria-hidden="true"><UiIcon name="chev-d" size={16} /></span>
+              </div>
+              <p className={s.selNote}>{item.isListed ? '목록통관 가능' : '목록통관 배제 (일반 수입신고)'} · HS {item.hsCode} · 세율 전체는 &lsquo;품목별 관세&rsquo; 탭</p>
             </div>
-          </div>
 
-          {/* 가격·환율·자가사용 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>가격 · 환율 · 자가사용</span>
-            <div className={s.row2}>
+            {/* 가격·배송비 — 휴대폰에서도 나란히 */}
+            <div className={`${s.sec} ${s.pair}`}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="customs-price">상품 가격 ({country.currencyUnit} {country.currency})</label>
                 <input id="customs-price" type="number" className={s.input} value={productPrice} onChange={(e) => setProductPrice(e.target.value)} min={0} step={1} aria-label={`상품 가격 (${country.currency}, 면세 한도 판정 기준)`} inputMode="decimal" />
@@ -187,9 +193,21 @@ export default function CustomsClient() {
                 <input id="customs-ship" type="number" className={s.input} value={shippingFee} onChange={(e) => setShippingFee(e.target.value)} min={0} step={1} aria-label={`국제 배송비 (${country.currency}, 과세가격엔 포함·면세 한도엔 미포함)`} inputMode="decimal" />
               </div>
             </div>
-            <p className={s.helpText}>※ 면세 한도는 <strong>상품 가격(물품가격)</strong>만으로 판정합니다. 국제 배송비는 과세 시 <strong>과세가격(CIF)</strong>에만 더해집니다. 별도 표기 안 된 운임·현지(국내) 배송비는 기준이 달라질 수 있어요.</p>
-            <div className={s.row2}>
-              <div className={s.field}>
+            <p className={s.selNote}>면세 판정은 배송비를 뺀 <strong>상품 가격</strong> 기준이에요</p>
+          </div>
+
+          {/* 환율·사용 목적 — 기본 환율·자가사용이 대부분이라 접어 두고 요약에 지금 값. 바꾼 값이 있으면 펼친 채 */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">환율·사용 목적</span>
+              <span className="ui-optsV">
+                1{country.currencyUnit}{rateBase > 1 ? `(${rateBase})` : ''} <b>{fmtRate(rateValue)}원</b>{exchangeRate ? '' : '(기본)'}
+                {' · '}<b>{usage === 'personal' ? '자가사용' : '사업자'}</b>
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.optsField}>
                 <label className={s.fieldLabel} htmlFor="customs-rate">환율 (1{country.currencyUnit}{rateBase > 1 ? `(${rateBase})` : ''} = ? 원)</label>
                 <input
                   id="customs-rate"
@@ -203,38 +221,37 @@ export default function CustomsClient() {
                   inputMode="decimal"
                 />
                 <p className={s.helpText}>기본값 {country.defaultRate}원(2026년 9월 시세 근사) · 관세청 주간 고시 환율 권장</p>
-                {!isUsd && (
-                  <>
-                    <label className={s.fieldLabel} htmlFor="customs-usd-rate" style={{ marginTop: 8 }}>USD 환율 (1$ = ? 원, 면세 판정용)</label>
-                    <input
-                      id="customs-usd-rate"
-                      type="number"
-                      className={s.input}
-                      value={usdRate}
-                      onChange={(e) => setUsdRate(e.target.value)}
-                      placeholder={String(DEFAULT_USD_KRW)}
-                      min={0}
-                      inputMode="decimal"
-                    />
-                    <p className={s.helpText}>면세 한도는 달러 기준이라, 위 환율로 원화 환산한 금액을 이 USD 환율로 나눠 판정해요. 기본값 {DEFAULT_USD_KRW}원</p>
-                  </>
-                )}
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel}>사용 목적</label>
-                <div className={s.pillRow} role="group" aria-label="사용 목적">
-                  <button aria-pressed={usage === 'personal'} className={`${s.pill} ${usage === 'personal' ? s.pillActive : ''}`} onClick={() => setUsage('personal')} type="button">
+              {!isUsd && (
+                <div className={s.optsField}>
+                  <label className={s.fieldLabel} htmlFor="customs-usd-rate">USD 환율 (1$ = ? 원, 면세 판정용)</label>
+                  <input
+                    id="customs-usd-rate"
+                    type="number"
+                    className={s.input}
+                    value={usdRate}
+                    onChange={(e) => setUsdRate(e.target.value)}
+                    placeholder={String(DEFAULT_USD_KRW)}
+                    min={0}
+                    inputMode="decimal"
+                  />
+                  <p className={s.helpText}>면세 한도는 달러 기준이라, 위 환율로 원화 환산한 금액을 이 USD 환율로 나눠 판정해요. 기본값 {DEFAULT_USD_KRW}원</p>
+                </div>
+              )}
+              <div className={s.optsField}>
+                <span className={s.fieldLabel} id="customs-usage-label">사용 목적</span>
+                <div className={s.seg2} role="group" aria-labelledby="customs-usage-label">
+                  <button aria-pressed={usage === 'personal'} className={`${s.segBtn} ${usage === 'personal' ? s.segBtnActive : ''}`} onClick={() => setUsage('personal')} type="button">
                     자가사용
                   </button>
-                  <button aria-pressed={usage === 'business'} className={`${s.pill} ${usage === 'business' ? s.pillActive : ''}`} onClick={() => setUsage('business')} type="button">
+                  <button aria-pressed={usage === 'business'} className={`${s.segBtn} ${usage === 'business' ? s.segBtnActive : ''}`} onClick={() => setUsage('business')} type="button">
                     사업자
                   </button>
                 </div>
                 <p className={s.helpText}>{usage === 'personal' ? '면세 한도 적용 가능' : '사업자 면세 X'}</p>
               </div>
             </div>
-          </div>
-
+          </details>
           {/* 메인 결과 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
@@ -291,7 +308,7 @@ export default function CustomsClient() {
           <div className={s.card}>
             <span className={s.cardLabel}>계산 상세</span>
             <div className={s.tableScroll}>
-              <table className={s.detailTable}>
+              <table className={`${s.detailTable} ${s.calcTable}`}>
                 <tbody>
                   <tr><td>상품 가격</td><td className={s.cellMono}>{fmtCurrency(parseFloat(productPrice) || 0, country.currencyUnit, 2)}</td></tr>
                   <tr><td>배송비</td><td className={s.cellMono}>{fmtCurrency(parseFloat(shippingFee) || 0, country.currencyUnit, 2)}</td></tr>
