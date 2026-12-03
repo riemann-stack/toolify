@@ -533,7 +533,7 @@ export default function BuildupClient() {
                   {hardYesterday && (
                     <div className={s.cautionCard}>
                       <strong>회복 빌드업 권장</strong>
-                      <p>전날 강도가 높았다면 회복 프리셋()으로 전환 권장. 누적 부하 ↑.</p>
+                      <p>전날 강도가 높았다면 프리셋 탭의 회복 빌드업으로 전환 권장. 누적 부하 ↑.</p>
                     </div>
                   )}
                   {painFatigue && (
