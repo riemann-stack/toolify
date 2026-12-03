@@ -21,12 +21,12 @@ type ProductId = typeof PRODUCTS[number]['id']
 /* 창문 위치 프리셋 — fromFloor: 창문 하단~바닥(cm). 대형 거실창·베란다 창은 바닥 가까이에서 시작하므로
    하단 높이도 함께 바꿔야 천장(기본 240cm)보다 높은 창이 만들어지지 않는다 */
 const LOCATIONS = [
-  { id: 'normal',  label: '일반 방 창',     hint: '120~180 × 120~150', w: 150, h: 130, fromFloor: 90 },
-  { id: 'living',  label: '거실 창 (중)',   hint: '200~250 × 150',      w: 220, h: 150, fromFloor: 70 },
-  { id: 'big',     label: '거실 창 (대형)',  hint: '300~400 × 200',      w: 350, h: 200, fromFloor: 20 },
-  { id: 'veranda', label: '베란다 창',      hint: '150 × 200~230',      w: 150, h: 220, fromFloor: 10 },
-  { id: 'small',   label: '욕실·작은 창',  hint: '60~90 × 60~90',      w: 80,  h: 80,  fromFloor: 120 },
-  { id: 'custom',  label: '직접 입력',      hint: '',                   w: 0,   h: 0,   fromFloor: 0 },
+  { id: 'normal',  label: '일반 방 창',     short: '일반 방 창', hint: '120~180 × 120~150', w: 150, h: 130, fromFloor: 90 },
+  { id: 'living',  label: '거실 창 (중)',   short: '거실 중형', hint: '200~250 × 150',      w: 220, h: 150, fromFloor: 70 },
+  { id: 'big',     label: '거실 창 (대형)',  short: '거실 대형', hint: '300~400 × 200',      w: 350, h: 200, fromFloor: 20 },
+  { id: 'veranda', label: '베란다 창',      short: '베란다 창', hint: '150 × 200~230',      w: 150, h: 220, fromFloor: 10 },
+  { id: 'small',   label: '욕실·작은 창',  short: '욕실·소형', hint: '60~90 × 60~90',      w: 80,  h: 80,  fromFloor: 120 },
+  { id: 'custom',  label: '직접 입력',      short: '직접 입력', hint: '',                   w: 0,   h: 0,   fromFloor: 0 },
 ]
 
 const INSTALL_TYPES = [
@@ -64,6 +64,12 @@ function parseClamp(s: string, min: number, max: number, fallback = min): number
   const x = parseFloat(s)
   if (!Number.isFinite(x)) return fallback
   return Math.min(max, Math.max(min, x))
+}
+/** 주름 배수 한 줄 설명 — 1.5배 가벼운 주름 · 2배 가장 흔한 기준 · 2.5~3배 호텔·고급 */
+function pleatDesc(r: number): string {
+  if (r < 2) return '가벼운 주름'
+  if (r < 2.5) return '가장 흔한 기준'
+  return '호텔·고급'
 }
 function fmt(v: number, dec = 0): string {
   return (Math.round(v * Math.pow(10, dec)) / Math.pow(10, dec)).toLocaleString('ko-KR')
@@ -232,6 +238,8 @@ export default function CurtainBlindClient() {
 
   /* 현재 설치 방식 정보 */
   const currentInstall = INSTALL_TYPES.find(i => i.id === installId)!
+  const currentProduct = PRODUCTS.find(p => p.id === productId)!
+  const currentLocation = LOCATIONS.find(l => l.id === locationId)
   const installNote = useMemo(() => {
     if (installId === 'ceiling-recessed') return { title: '천장 매립 (커튼박스)', body: '커튼박스가 있는 경우 사용. 길이는 천장에서 바닥까지로 계산. 천장 높이를 정확히 측정하세요.' }
     if (installId === 'ceiling-mount')    return { title: '천장 부착',            body: '천장에 직접 봉 또는 레일 설치. 무게 분산 고려. 콘크리트 천장은 앵커 필요, 석고보드는 보강 필요.' }
@@ -262,182 +270,145 @@ export default function CurtainBlindClient() {
       {/* ────────────── 탭 1: 사이즈 ────────────── */}
       {tab === 'size' && (
         <>
+          {/* 입력 — 제품·창문·설치·길이·주름·패널을 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
           <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>제품 종류</span>
-              <span className={styles.cardLabelHint}>5가지 중 선택</span>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="cb-prod-label">제품 종류</span>
+              <span className={styles.secHint}>{currentProduct.sub}</span>
             </div>
-            <div className={styles.productGrid}>
+            <div className={styles.productGrid} role="group" aria-labelledby="cb-prod-label">
               {PRODUCTS.map(p => (
                 <button key={p.id} type="button" aria-pressed={productId === p.id} className={`${styles.productBtn} ${styles[p.cls]} ${productId === p.id ? styles.prodActive : ''}`} onClick={() => selectProduct(p.id)}>
                   {p.label}
-                  <small>{p.sub}</small>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>창문 정보</span>
-              <span className={styles.cardLabelHint}>cm 단위</span>
-            </div>
-
-            <span className={styles.subLabel}>창문 위치 — 빠른 선택</span>
-            <div className={styles.locationGrid}>
-              {LOCATIONS.map(l => (
-                <button key={l.id} type="button" aria-pressed={locationId === l.id} className={`${styles.locationBtn} ${locationId === l.id ? styles.locationActive : ''}`} onClick={() => selectLocation(l.id)}>
-                  {l.label}
-                  {l.hint && <small>{l.hint}</small>}
                 </button>
               ))}
             </div>
 
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>창문 가로 × 세로 (cm)</span>
-            <div className={styles.dimRow}>
-              <input className={styles.bigInput} aria-label="창문 가로 (cm)" type="number" inputMode="decimal" min={1} step={1} value={winWStr} onChange={e => { setWinWStr(e.target.value); setLocationId('custom') }} />
-              <span className={styles.dimSep}>×</span>
-              <input className={styles.bigInput} aria-label="창문 세로 (cm)" type="number" inputMode="decimal" min={1} step={1} value={winHStr} onChange={e => { setWinHStr(e.target.value); setLocationId('custom') }} />
-            </div>
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="cb-loc-label">창문 위치</span>
+                <span className={styles.secHint}>빠른 선택 · cm 단위</span>
+              </div>
+              <div className={styles.locationGrid} role="group" aria-labelledby="cb-loc-label">
+                {LOCATIONS.map(l => (
+                  <button key={l.id} type="button" aria-pressed={locationId === l.id} className={`${styles.locationBtn} ${locationId === l.id ? styles.locationActive : ''}`} onClick={() => selectLocation(l.id)}>
+                    {l.short}
+                  </button>
+                ))}
+              </div>
+              {currentLocation?.hint && <p className={styles.secNote}>{currentLocation.label} · 보통 {currentLocation.hint}cm</p>}
 
-            {(productId === 'curtain') && (
-              <>
-                <div style={{ height: 12 }} />
-                <span className={styles.subLabel}>창문 하단 ~ 바닥 (cm)</span>
-                <div className={styles.inputRow}>
-                  <input className={styles.smallInput} aria-label="창문 하단에서 바닥까지 (cm)" type="number" inputMode="decimal" min={0} max={300} value={winFromFloor} onChange={e => setWinFromFloor(Math.min(300, n(e.target.value)))} />
-                  <span className={styles.unit}>cm</span>
-                </div>
-                <div style={{ height: 8 }} />
-                <span className={styles.subLabel}>천장 높이 (cm)</span>
-                <div className={styles.inputRow}>
-                  <input className={styles.smallInput} aria-label="천장 높이 (cm)" type="number" inputMode="decimal" min={150} max={500} value={ceilingHStr} onChange={e => setCeilingHStr(e.target.value)} />
-                  <span className={styles.unit}>cm</span>
-                </div>
-              </>
-            )}
+              <span className={styles.subLabel} style={{ marginTop: 12 }}>창문 가로 × 세로 (cm)</span>
+              <div className={styles.dimRow}>
+                <input className={styles.bigInput} aria-label="창문 가로 (cm)" type="number" inputMode="decimal" min={1} step={1} value={winWStr} onChange={e => { setWinWStr(e.target.value); setLocationId('custom') }} />
+                <span className={styles.dimSep}>×</span>
+                <input className={styles.bigInput} aria-label="창문 세로 (cm)" type="number" inputMode="decimal" min={1} step={1} value={winHStr} onChange={e => { setWinHStr(e.target.value); setLocationId('custom') }} />
+              </div>
 
-            {/* 인사이드 마운트 — 창문틀 깊이 (블라인드·롤·버티칼·로만) */}
-            {!isCurtainFamily && installId === 'inside-mount' && (
-              <>
-                <div style={{ height: 12 }} />
-                <span className={styles.subLabel}>창문틀 깊이 (cm)</span>
-                <div className={styles.inputRow}>
-                  <input className={styles.smallInput} aria-label="창문틀 깊이 (cm)" type="number" inputMode="decimal" min={0} max={50} value={frameDepth} onChange={e => setFrameDepth(Math.min(50, n(e.target.value)))} />
-                  <span className={styles.unit}>cm</span>
-                </div>
-                {frameDepth > 0 && frameDepth < 6 && (
-                  <div role="alert" style={{ marginTop: 8, background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '10px 12px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
-                    창문틀 깊이 {fmt(frameDepth)}cm — 인사이드 마운트는 <strong>6cm 이상</strong> 권장. 깊이가 부족하면 본체가 튀어나오니 <strong>아웃사이드(창문틀 밖)</strong>를 권장합니다.
+              {(productId === 'curtain') && (
+                <div className={styles.pair}>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="cb-from-floor">창문 하단~바닥 (cm)</label>
+                    <input id="cb-from-floor" className={styles.smallInput} type="number" inputMode="decimal" min={0} max={300} value={winFromFloor} onChange={e => setWinFromFloor(Math.min(300, n(e.target.value)))} />
                   </div>
-                )}
-              </>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="cb-ceiling">천장 높이 (cm)</label>
+                    <input id="cb-ceiling" className={styles.smallInput} type="number" inputMode="decimal" min={150} max={500} value={ceilingHStr} onChange={e => setCeilingHStr(e.target.value)} />
+                  </div>
+                </div>
+              )}
+
+              {/* 인사이드 마운트 — 창문틀 깊이 (블라인드·롤·버티칼·로만) */}
+              {!isCurtainFamily && installId === 'inside-mount' && (
+                <div className={styles.pair}>
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="cb-frame-depth">창문틀 깊이 (cm)</label>
+                    <input id="cb-frame-depth" className={styles.smallInput} type="number" inputMode="decimal" min={0} max={50} value={frameDepth} onChange={e => setFrameDepth(Math.min(50, n(e.target.value)))} />
+                  </div>
+                </div>
+              )}
+              {!isCurtainFamily && installId === 'inside-mount' && frameDepth > 0 && frameDepth < 6 && (
+                <div role="alert" style={{ marginTop: 8, background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '10px 12px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
+                  창문틀 깊이 {fmt(frameDepth)}cm — 인사이드 마운트는 <strong>6cm 이상</strong> 권장. 깊이가 부족하면 본체가 튀어나오니 <strong>아웃사이드(창문틀 밖)</strong>를 권장합니다.
+                </div>
+              )}
+            </div>
+
+            {/* 설치 방식 — 자세한 설명은 결과 아래 '설치 방식' 카드 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="cb-install-label">설치 방식</span>
+                <span className={styles.secHint}>{isCurtainFamily ? '벽면 부착이 가장 일반적' : '인사이드/아웃사이드'}</span>
+              </div>
+              <div className={isCurtainFamily ? styles.installGrid : styles.installGrid2} role="group" aria-labelledby="cb-install-label">
+                {INSTALL_TYPES
+                  .filter(i => isCurtainFamily ? i.forCurtain : i.forBlind)
+                  .map(i => (
+                    <button key={i.id} type="button" aria-pressed={installId === i.id} className={`${styles.installBtn} ${styles[i.cls]} ${installId === i.id ? styles.installActive : ''}`} onClick={() => setInstallId(i.id)}>
+                      <span>{i.label}</span>
+                      <small>{i.sub}</small>
+                    </button>
+                  ))}
+              </div>
+            </div>
+
+            {/* 길이 옵션 (커튼만) — 한 줄 4칸 + 고른 길이 한 줄 (예전엔 그림 카드 2×2) */}
+            {productId === 'curtain' && (
+              <div className={styles.sec}>
+                <div className={styles.secHead}>
+                  <span className={styles.secLabel} id="cb-length-label">커튼 길이</span>
+                  <span className={styles.secHint}>가장 무난한 건 바닥형</span>
+                </div>
+                <div className={styles.lengthGrid} role="group" aria-labelledby="cb-length-label">
+                  {LENGTH_OPTIONS.map(opt => (
+                    <button key={opt.id} type="button" aria-pressed={lengthOpt === opt.id} className={`${styles.lengthBtn} ${lengthOpt === opt.id ? styles.lengthActive : ''}`} onClick={() => setLengthOpt(opt.id)}>
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <p className={styles.secNote}>{LENGTH_OPTIONS.find(o => o.id === lengthOpt)?.label} — {LENGTH_OPTIONS.find(o => o.id === lengthOpt)?.desc}</p>
+              </div>
+            )}
+
+            {/* 주름 배수 (커튼만) */}
+            {productId === 'curtain' && (
+              <div className={styles.sec}>
+                <div className={styles.secHead}>
+                  <span className={styles.secLabel} id="cb-pleat-label">주름 배수</span>
+                  <span className={styles.secHint}>{pleatDesc(pleatRatio)}</span>
+                </div>
+                <div className={styles.pleatPills} role="group" aria-labelledby="cb-pleat-label">
+                  {[1.5, 2.0, 2.5, 3.0].map(r => (
+                    <button key={r} type="button" aria-pressed={pleatRatio === r}
+                      className={`${styles.pleatPill} ${r === 2.0 ? styles.pleatPillStd : ''} ${pleatRatio === r ? styles.pleatPillActive : ''}`}
+                      onClick={() => setPleatRatio(r)}
+                    >
+                      ×{r.toFixed(1)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 패널 구성 (커튼만) — 권장 안내는 결과 아래 */}
+            {productId === 'curtain' && (
+              <div className={styles.sec}>
+                <span className={styles.secLabel} id="cb-panel-label">패널 구성</span>
+                <div className={styles.panelGrid} role="group" aria-labelledby="cb-panel-label">
+                  {PANEL_STYLES.map(p => (
+                    <button key={p.id} type="button" aria-pressed={panelStyle === p.id} className={`${styles.panelBtn} ${panelStyle === p.id ? styles.panelActive : ''}`} onClick={() => setPanelStyle(p.id)}>
+                      {p.label}
+                      <small>{p.count}장</small>
+                    </button>
+                  ))}
+                </div>
+                <label className={styles.toggleRow}>
+                  <input type="checkbox" checked={doubleLayer} onChange={e => setDoubleLayer(e.target.checked)} />
+                  <span>이중 커튼 (시어 + 암막)</span>
+                </label>
+              </div>
             )}
           </div>
-
-          {/* 설치 방식 */}
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>설치 방식</span>
-              <span className={styles.cardLabelHint}>{isCurtainFamily ? '벽면 부착이 가장 일반적' : '인사이드/아웃사이드'}</span>
-            </div>
-            <div className={styles.installGrid}>
-              {INSTALL_TYPES
-                .filter(i => isCurtainFamily ? i.forCurtain : i.forBlind)
-                .map(i => (
-                  <button key={i.id} type="button" aria-pressed={installId === i.id} className={`${styles.installBtn} ${styles[i.cls]} ${installId === i.id ? styles.installActive : ''}`} onClick={() => setInstallId(i.id)}>
-                    <span>{i.label}</span>
-                    <small style={{ fontSize: 13, color: 'var(--muted)' }}>{i.sub}</small>
-                  </button>
-                ))}
-            </div>
-            <div className={`${styles.installNoteCard} ${styles[currentInstall.noteCls]}`} style={{ marginTop: 14 }}>
-              <strong>{installNote.title}</strong> — {installNote.body}
-            </div>
-          </div>
-
-          {/* 길이 옵션 (커튼만) */}
-          {productId === 'curtain' && (
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <span>커튼 길이 옵션</span>
-                <span className={styles.cardLabelHint}>가장 무난한 건 바닥형</span>
-              </div>
-              <div className={styles.lengthGrid}>
-                {LENGTH_OPTIONS.map(opt => {
-                  // 각 옵션별 미니 SVG (창문 + 커튼 길이 비교)
-                  const heights = { window: 35, knee: 50, floor: 70, pooling: 78 }
-                  return (
-                    <button key={opt.id} type="button" aria-pressed={lengthOpt === opt.id} className={`${styles.lengthBtn} ${lengthOpt === opt.id ? styles.lengthActive : ''}`} onClick={() => setLengthOpt(opt.id)}>
-                      <svg className={styles.lengthSvg} width="40" height="80" viewBox="0 0 40 80" aria-hidden="true">
-                        {/* 창문 */}
-                        <rect x="8" y="14" width="24" height="22" fill="color-mix(in srgb, var(--cyan-600) 15%, transparent)" stroke="var(--cyan-600)" strokeWidth="1" />
-                        {/* 커튼 */}
-                        <line x1="6" y1="12" x2="6" y2={heights[opt.id]} stroke={lengthOpt === opt.id ? 'var(--accent)' : 'var(--muted)'} strokeWidth="2" />
-                        <line x1="34" y1="12" x2="34" y2={heights[opt.id]} stroke={lengthOpt === opt.id ? 'var(--accent)' : 'var(--muted)'} strokeWidth="2" />
-                        {/* 바닥 */}
-                        <line x1="2" y1="74" x2="38" y2="74" stroke="var(--muted)" strokeWidth="0.8" strokeDasharray="2 2" opacity="0.5" />
-                      </svg>
-                      <span>{opt.label}</span>
-                      <small style={{ fontSize: 13, color: 'var(--muted)' }}>{opt.desc}</small>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* 주름 배수 (커튼만) */}
-          {productId === 'curtain' && (
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <span>주름 배수</span>
-                <span className={styles.cardLabelHint}>가장 흔한 2배</span>
-              </div>
-              <div className={styles.pleatRow}>
-                <input className={styles.slider} aria-label="주름 배수" aria-valuetext={`${pleatRatio.toFixed(1)}배`} type="range" min={1.5} max={3.0} step={0.5} value={pleatRatio} onChange={e => setPleatRatio(Number(e.target.value))} />
-                <span className={styles.sliderValue}>×{pleatRatio.toFixed(1)}</span>
-              </div>
-              <div className={styles.pleatPills}>
-                {[1.5, 2.0, 2.5, 3.0].map(r => (
-                  <button key={r} type="button" aria-pressed={pleatRatio === r}
-                    className={`${styles.pleatPill} ${r === 2.0 ? styles.pleatPillStd : ''} ${pleatRatio === r ? styles.pleatPillActive : ''}`}
-                    onClick={() => setPleatRatio(r)}
-                  >
-                    ×{r.toFixed(1)}
-                  </button>
-                ))}
-              </div>
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                <strong style={{ color: 'var(--text)' }}>1.5배</strong> 가벼운 주름 · <strong style={{ color: 'var(--text)' }}>2배</strong> 가장 흔한 기준 · <strong style={{ color: 'var(--text)' }}>2.5~3배</strong> 호텔·고급
-              </p>
-            </div>
-          )}
-
-          {/* 패널 스타일 (커튼만) */}
-          {productId === 'curtain' && (
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <span>패널 구성</span>
-              </div>
-              <div className={styles.panelGrid}>
-                {PANEL_STYLES.map(p => (
-                  <button key={p.id} type="button" aria-pressed={panelStyle === p.id} className={`${styles.panelBtn} ${panelStyle === p.id ? styles.panelActive : ''}`} onClick={() => setPanelStyle(p.id)}>
-                    {p.label}
-                    <small>{p.count}장</small>
-                  </button>
-                ))}
-              </div>
-              <label className={styles.toggleRow}>
-                <input type="checkbox" checked={doubleLayer} onChange={e => setDoubleLayer(e.target.checked)} />
-                <span>이중 커튼 (시어 + 암막)</span>
-              </label>
-              <div className={styles.panelTipCard} style={{ marginTop: 12 }}>
-                <strong>패널 권장</strong> — {panelTip.text}
-              </div>
-            </div>
-          )}
 
           {/* 입력 기하 경고 — 천장보다 창문 상단/봉 위치가 높으면 설치 불가 */}
           {productId === 'curtain' && (() => {
@@ -511,6 +482,13 @@ export default function CurtainBlindClient() {
             </div>
           </ResultBand>
 
+          {/* 패널 권장 (커튼만) — 입력 칸 사이에서 결과 아래로 옮김 */}
+          {productId === 'curtain' && (
+            <div className={styles.panelTipCard}>
+              <strong>패널 권장</strong> — {panelTip.text}
+            </div>
+          )}
+
           {/* 패널 담당 폭(봉 구간 ÷ 패널수) 과다 경고 — 200cm 초과 시 봉 처짐·작동 불량 */}
           {result.type === 'curtain' && (result.rodLength / result.panelCount) > 200 && (
             <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
@@ -530,23 +508,28 @@ export default function CurtainBlindClient() {
               <tbody>
                 {result.type === 'curtain' ? (
                   <>
-                    <tr><td>커튼봉 길이</td><td>{fmt(result.rodLength)}cm</td><td>창문 폭 + 좌우 15cm씩</td></tr>
-                    <tr><td>커튼 전체 폭</td><td>{fmt(result.totalCurtainWidth)}cm</td><td>봉 길이 × 주름 {pleatRatio}배</td></tr>
-                    <tr><td>패널 1장 폭</td><td>{fmt(result.widthPerPanel)}cm</td><td>{result.panelCount}장 분할</td></tr>
-                    <tr className={styles.highlightRow}><td>커튼 길이 (완성)</td><td>{fmt(result.curtainLength)}cm</td><td>{LENGTH_OPTIONS.find(o => o.id === lengthOpt)?.desc} · 걸었을 때 길이</td></tr>
-                    <tr><td>원단 주문 길이</td><td>{fmt(result.orderLength)}cm</td><td>재단·맞춤 시 헴 10cm 포함</td></tr>
-                    <tr><td>패널 수</td><td>{result.panelCount}장</td><td>{PANEL_STYLES.find(p => p.id === panelStyle)?.label}</td></tr>
-                    {doubleLayer && <tr><td>이중 커튼</td><td>×2</td><td>시어 + 암막 각각 동일 사이즈</td></tr>}
+                    <tr><td>커튼봉 길이<small>창문 폭 + 좌우 15cm씩</small></td><td>{fmt(result.rodLength)}cm</td></tr>
+                    <tr><td>커튼 전체 폭<small>봉 길이 × 주름 {pleatRatio}배</small></td><td>{fmt(result.totalCurtainWidth)}cm</td></tr>
+                    <tr><td>패널 1장 폭<small>{result.panelCount}장 분할</small></td><td>{fmt(result.widthPerPanel)}cm</td></tr>
+                    <tr className={styles.highlightRow}><td>커튼 길이 (완성)<small>{LENGTH_OPTIONS.find(o => o.id === lengthOpt)?.desc} · 걸었을 때 길이</small></td><td>{fmt(result.curtainLength)}cm</td></tr>
+                    <tr><td>원단 주문 길이<small>재단·맞춤 시 헴 10cm 포함</small></td><td>{fmt(result.orderLength)}cm</td></tr>
+                    <tr><td>패널 수<small>{PANEL_STYLES.find(p => p.id === panelStyle)?.label}</small></td><td>{result.panelCount}장</td></tr>
+                    {doubleLayer && <tr><td>이중 커튼<small>시어 + 암막 각각 동일 사이즈</small></td><td>×2</td></tr>}
                   </>
                 ) : (
                   <>
-                    <tr><td>{PRODUCTS.find(p => p.id === productId)?.label} 폭</td><td>{fmt(result.width)}cm</td><td>{installId === 'inside-mount' ? '창문 안쪽 -1cm (좌우 0.5씩)' : '창문 +10cm'}</td></tr>
-                    <tr className={styles.highlightRow}><td>{PRODUCTS.find(p => p.id === productId)?.label} 길이</td><td>{fmt(result.height, 1)}cm</td><td>{installId === 'inside-mount' ? '창문 안쪽 -0.5cm' : '창문 +10cm'}</td></tr>
-                    <tr><td>설치 방식</td><td>{installId === 'inside-mount' ? '인사이드' : installId === 'outside-mount' ? '아웃사이드' : '벽 부착'}</td><td>{currentInstall.label}</td></tr>
+                    <tr><td>{PRODUCTS.find(p => p.id === productId)?.label} 폭<small>{installId === 'inside-mount' ? '창문 안쪽 -1cm (좌우 0.5씩)' : '창문 +10cm'}</small></td><td>{fmt(result.width)}cm</td></tr>
+                    <tr className={styles.highlightRow}><td>{PRODUCTS.find(p => p.id === productId)?.label} 길이<small>{installId === 'inside-mount' ? '창문 안쪽 -0.5cm' : '창문 +10cm'}</small></td><td>{fmt(result.height, 1)}cm</td></tr>
+                    <tr><td>설치 방식<small>{currentInstall.label}</small></td><td>{installId === 'inside-mount' ? '인사이드' : installId === 'outside-mount' ? '아웃사이드' : '벽 부착'}</td></tr>
                   </>
                 )}
               </tbody>
             </table>
+          </div>
+
+          {/* 설치 방식 설명 — 입력 칸 사이에서 결과 아래로 옮김 */}
+          <div className={`${styles.installNoteCard} ${styles[currentInstall.noteCls]}`}>
+            <strong>{installNote.title}</strong> — {installNote.body}
           </div>
 
           {/* 시각화 SVG */}
@@ -709,15 +692,16 @@ export default function CurtainBlindClient() {
             <div className={styles.cardLabel}><span>커튼 종류 비교</span></div>
             <div style={{ overflowX: 'auto' }}>
               <table className={styles.compareTable}>
+                {/* 특징은 종류 아래 한 줄 — 네 칸이면 휴대폰에서 이름·공간이 두세 줄로 접혔다 */}
                 <thead>
-                  <tr><th scope="col">종류</th><th scope="col">특징</th><th scope="col">추천 공간</th><th scope="col">주름 배수</th></tr>
+                  <tr><th scope="col">종류 · 특징</th><th scope="col">추천 공간</th><th scope="col">주름 배수</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>일반 커튼</td><td>천 + 주름, 풍성함</td><td>거실·침실</td><td>×2</td></tr>
-                  <tr><td>암막 커튼</td><td>두꺼운 원단, 빛 차단</td><td>침실·홈시어터</td><td>×2</td></tr>
-                  <tr><td>시어 커튼</td><td>얇은 천, 빛 투과</td><td>거실·창가</td><td>×2</td></tr>
-                  <tr><td>이중 커튼</td><td>시어 + 암막</td><td>거실·침실</td><td>각 ×2</td></tr>
-                  <tr><td>발란스</td><td>위쪽 장식</td><td>고급 인테리어</td><td>—</td></tr>
+                  <tr><td>일반 커튼<small>천 + 주름, 풍성함</small></td><td>거실·침실</td><td>×2</td></tr>
+                  <tr><td>암막 커튼<small>두꺼운 원단, 빛 차단</small></td><td>침실·홈시어터</td><td>×2</td></tr>
+                  <tr><td>시어 커튼<small>얇은 천, 빛 투과</small></td><td>거실·창가</td><td>×2</td></tr>
+                  <tr><td>이중 커튼<small>시어 + 암막</small></td><td>거실·침실</td><td>각 ×2</td></tr>
+                  <tr><td>발란스<small>위쪽 장식</small></td><td>고급 인테리어</td><td>—</td></tr>
                 </tbody>
               </table>
             </div>
@@ -728,13 +712,13 @@ export default function CurtainBlindClient() {
             <div style={{ overflowX: 'auto' }}>
               <table className={styles.compareTable}>
                 <thead>
-                  <tr><th scope="col">종류</th><th scope="col">특징</th><th scope="col">추천 공간</th><th scope="col"></th></tr>
+                  <tr><th scope="col">종류 · 특징</th><th scope="col">추천 공간</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>가로형 (베네치안)</td><td>슬랫 각도 조절</td><td>거실·사무실</td><td>—</td></tr>
-                  <tr><td>세로형 (버티칼)</td><td>큰 창문·발코니</td><td>거실·사무실</td><td>—</td></tr>
-                  <tr><td>우드 블라인드</td><td>우드 슬랫</td><td>거실·서재</td><td>—</td></tr>
-                  <tr><td>알루미늄</td><td>가벼움·저렴</td><td>욕실·주방</td><td>—</td></tr>
+                  <tr><td>가로형 (베네치안)<small>슬랫 각도 조절</small></td><td>거실·사무실</td></tr>
+                  <tr><td>세로형 (버티칼)<small>큰 창문·발코니</small></td><td>거실·사무실</td></tr>
+                  <tr><td>우드 블라인드<small>우드 슬랫</small></td><td>거실·서재</td></tr>
+                  <tr><td>알루미늄<small>가벼움·저렴</small></td><td>욕실·주방</td></tr>
                 </tbody>
               </table>
             </div>
