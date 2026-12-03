@@ -14,6 +14,12 @@ import ResultBand from '@/components/ResultBand'
 const fmtGB = (n: number, d = 1) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
 const fmtCtx = (c: number) => (c >= 1024 ? `${Math.round(c / 1024)}K` : String(c))
 
+/* 모델 버튼은 한 줄 — 칸에 안 드는 긴 이름만 줄인다(전체 이름은 버튼 아래 설명 줄에) */
+const SHORT_NAME: Record<string, string> = {
+  'dsr1-qwen-14b': 'DeepSeek-R1 14B',
+  'dsr1-qwen-32b': 'DeepSeek-R1 32B',
+}
+
 const FIT_LABEL: Record<FitLevel, { text: string; cls: string }> = {
   ok: { text: '여유', cls: 'fitOk' },
   tight: { text: '빠듯', cls: 'fitTight' },
@@ -74,24 +80,26 @@ export default function LlmVramClient() {
       {/* 모델 선택 */}
       <div className={s.card}>
         <p className={s.groupLabel}>모델</p>
+        {/* 한 줄 버튼 격자 + 고른 모델의 전체 이름·파라미터 한 줄 (예전엔 이름+파라미터 두 줄 카드 14장, 휴대폰 약 520px) */}
         <div className={s.modelGrid} role="group" aria-label="모델 선택">
           {MODELS.map((m) => (
             <button key={m.id} type="button"
               className={`${s.modelBtn} ${m.id === modelId ? s.on : ''}`}
               aria-pressed={m.id === modelId}
               onClick={() => { setModelId(m.id); if (ctx > m.maxCtx) setCtx(m.maxCtx) }}>
-              <span className={s.modelName}>{m.name}</span>
-              <span className={s.modelMeta}>{m.paramsB}B{m.tag ? ` · ${m.tag}` : ''}</span>
+              {SHORT_NAME[m.id] ?? m.name}
             </button>
           ))}
           <button type="button"
             className={`${s.modelBtn} ${isCustom ? s.on : ''}`}
             aria-pressed={isCustom}
             onClick={() => setModelId('custom')}>
-            <span className={s.modelName}>직접 입력</span>
-            <span className={s.modelMeta}>파라미터·레이어</span>
+            직접 입력
           </button>
         </div>
+        <p className={s.modelMeta}>
+          {isCustom ? '파라미터·레이어·KV 헤드·head_dim 직접 입력' : `${model.name} · ${model.paramsB}B${model.tag ? ` · ${model.tag}` : ''}`}
+        </p>
 
         {isCustom && (
           <div className={s.customGrid}>
@@ -113,7 +121,7 @@ export default function LlmVramClient() {
 
         {/* 양자화 */}
         <p className={s.groupLabel} style={{ marginTop: 14 }}>양자화 (GGUF)</p>
-        <div className={s.quantRow} role="group" aria-label="양자화 선택">
+        <div className={`${s.quantRow} ${s.quantGrid}`} role="group" aria-label="양자화 선택">
           {QUANTS.map((q) => (
             <button key={q.id} type="button"
               className={`${s.pill} ${q.id === quantId ? s.on : ''}`}
@@ -129,7 +137,7 @@ export default function LlmVramClient() {
         <div className={s.ctxRow}>
           <div>
             <p className={s.groupLabel}>컨텍스트 길이</p>
-            <div className={s.quantRow} role="group" aria-label="컨텍스트 길이 선택">
+            <div className={`${s.quantRow} ${s.ctxGrid}`} role="group" aria-label="컨텍스트 길이 선택">
               {CTX_OPTIONS.map((c) => (
                 <button key={c} type="button"
                   className={`${s.pill} ${c === ctx ? s.on : ''} ${c > model.maxCtx ? s.pillOff : ''}`}

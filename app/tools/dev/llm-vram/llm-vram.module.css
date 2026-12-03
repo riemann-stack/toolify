@@ -5,20 +5,22 @@
 
 .groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
 .groupNote { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 8px 0 0; }
+.groupNote sup { font-size: 13px; line-height: 0; }   /* 10⁹ — 기본 'smaller'(11.7px)는 13px 하한 아래 */
 .miniLabel { font-size: 13px; color: var(--muted); }
 
 .on { border-color: var(--accent) !important; color: var(--accent-ink) !important; background: color-mix(in srgb, var(--accent) 10%, var(--bg)) !important; }
 
-/* 모델 그리드 */
-.modelGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-@media (max-width: 380px) { .modelGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 모델 그리드 — 한 줄 버튼. 휴대폰 2칸: 360px에서 가장 긴 'Mistral Small 3 24B'(14px ≈ 126px)가 칸(≈ 128px)에 든다 */
+.modelGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+@media (max-width: 600px) { .modelGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .modelBtn {
-  display: flex; flex-direction: column; gap: 2px; align-items: flex-start;
+  position: relative; min-height: 40px; min-width: 0;
   border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius-s);
-  padding: 9px 10px; cursor: pointer; font-family: inherit; min-width: 0; text-align: left;
+  padding: 0 8px; cursor: pointer; font-family: inherit; text-align: center;
+  font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap;
 }
-.modelName { font-size: 15px; font-weight: 700; color: var(--text); }
-.modelMeta { font-size: 13px; color: var(--muted); }
+.modelBtn::after { content: ''; position: absolute; inset: -2px 0; }   /* 누르는 영역 44px */
+.modelMeta { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
 
 /* 직접 입력 */
 .customGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
@@ -39,6 +41,12 @@
   cursor: pointer; font-family: var(--font-sans);
 }
 .pill:disabled, .pillOff { opacity: 0.35; cursor: not-allowed; }
+/* 휴대폰: 양자화 7개는 4칸 두 줄(예전 세 줄), 컨텍스트 7개는 한 줄 — 360px 칸 ≈ 39px에 '128K'(14px ≈ 34px)가 든다 */
+@media (max-width: 600px) {
+  .quantGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .ctxGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .quantGrid .pill, .ctxGrid .pill { padding: 7px 0; white-space: nowrap; }
+}
 
 .ctxRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
 
@@ -76,3 +84,8 @@
 .refTable th { padding: 8px 10px; text-align: left; color: var(--muted); font-weight: 500; font-size: 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .refTable td { padding: 8px 10px; color: var(--text); border-bottom: 1px solid var(--border); font-family: var(--font-sans); }
 .refTable .rowOn td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+/* 휴대폰: 네 칸이 카드 폭(≈ 298px)에 그대로 든다 — 최소 폭 360px 때문에 '판정' 칸이 오른쪽 밖으로 밀려 있었다 */
+@media (max-width: 640px) {
+  .refTable { min-width: 0; }
+  .refTable th, .refTable td { padding: 8px 6px; white-space: nowrap; }
+}
