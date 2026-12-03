@@ -16,10 +16,10 @@ const RATIO_UNITS: RatioUnit[] = ['px', 'cm', 'mm']
 
 /* 규격의 긴 변만 가져와 황금 분할하는 프리셋 — 라벨도 단일 치수로 표기 (규격 전체 적용 오해 방지) */
 const PRESETS: { label: string; long: number; unit: Unit }[] = [
-  { label: '명함 가로 90mm',        long: 90,   unit: 'mm' },
-  { label: 'A4 긴 변 297mm',        long: 297,  unit: 'mm' },
-  { label: '인스타 정사각 한 변 1080px', long: 1080, unit: 'px' },
-  { label: '유튜브 썸네일 가로 1280px', long: 1280, unit: 'px' },
+  { label: '명함 가로',           long: 90,   unit: 'mm' },
+  { label: 'A4 긴 변',            long: 297,  unit: 'mm' },
+  { label: '인스타 정사각 한 변', long: 1080, unit: 'px' },
+  { label: '유튜브 썸네일 가로',  long: 1280, unit: 'px' },
 ]
 
 function fmt(n: number, d: Decimals): string {
@@ -78,20 +78,20 @@ function RatioTab({ decimals }: { decimals: Decimals }) {
     <div className={styles.tabContent}>
       {/* 기준 선택 */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>기준 변 선택</div>
+        <div className={styles.cardLabel}>기준 변 선택 — 나머지를 계산</div>
         <div className={styles.modeTabs}>
           <button type="button" aria-pressed={mode === 'A'}
             className={`${styles.modeTab} ${mode === 'A' ? styles.modeTabActive : ''}`}
             onClick={() => setMode('A')}
-          >긴 변(A) → B 계산</button>
+          >긴 변(A)</button>
           <button type="button" aria-pressed={mode === 'B'}
             className={`${styles.modeTab} ${mode === 'B' ? styles.modeTabActive : ''}`}
             onClick={() => setMode('B')}
-          >짧은 변(B) → A 계산</button>
+          >짧은 변(B)</button>
           <button type="button" aria-pressed={mode === 'T'}
             className={`${styles.modeTab} ${mode === 'T' ? styles.modeTabActive : ''}`}
             onClick={() => setMode('T')}
-          >전체(T) → A·B 계산</button>
+          >전체(T)</button>
         </div>
 
         <div className={styles.inputGrid}>
@@ -142,8 +142,9 @@ function RatioTab({ decimals }: { decimals: Decimals }) {
           </div>
         </div>
 
-        <div style={{ marginTop: 14 }}>
-          <div className={styles.fieldLabel} style={{ marginBottom: 6 }}>단위</div>
+        {/* 단위 — 이름표와 버튼 한 줄. 자세한 설명은 가이드 '자주 하는 실수'에 */}
+        <div className={styles.unitRow}>
+          <div className={styles.fieldLabel}>단위</div>
           <div className={styles.selectRow}>
             {UNITS.map(u => (
               <button
@@ -153,19 +154,20 @@ function RatioTab({ decimals }: { decimals: Decimals }) {
               >{u}</button>
             ))}
           </div>
-          <p className={styles.stdNote} style={{ textAlign: 'left' }}>* 단위는 표기용 라벨입니다 — 바꿔도 입력값은 그대로 유지되며(환산 없음), 비율 계산엔 영향이 없습니다.</p>
         </div>
-      </div>
+        <p className={styles.unitNote}>* 단위는 표기용 — 바꿔도 숫자는 환산되지 않습니다.</p>
 
-      {/* 프리셋 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>프리셋 — 규격의 긴 변을 가져와 황금 분할</div>
-        <div className={styles.presetRow}>
-          {PRESETS.map(p => (
-            <button key={p.label} type="button" className={styles.presetBtn} onClick={() => applyPreset(p)}>
-              {p.label}
-            </button>
-          ))}
+        {/* 프리셋 — 같은 카드 안, 구분선 아래 */}
+        <div className={`${styles.sec} ${styles.presetSec}`}>
+          <div className={styles.cardLabel}>프리셋 — 규격의 긴 변을 가져와 황금 분할</div>
+          <div className={styles.presetRow}>
+            {PRESETS.map(p => (
+              <button key={p.label} type="button" className={styles.presetBtn} onClick={() => applyPreset(p)}>
+                <span className={styles.presetName}>{p.label}</span>{' '}
+                <span className={styles.presetVal}>{p.long}{p.unit}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -310,8 +312,8 @@ function ConvertTab({ decimals }: { decimals: Decimals }) {
             </div>
           </div>
         </div>
-        <div style={{ marginTop: 14 }}>
-          <div className={styles.fieldLabel} style={{ marginBottom: 6 }}>단위</div>
+        <div className={styles.unitRow}>
+          <div className={styles.fieldLabel}>단위</div>
           <div className={styles.selectRow}>
             {RATIO_UNITS.map(u => (
               <button
@@ -321,8 +323,8 @@ function ConvertTab({ decimals }: { decimals: Decimals }) {
               >{u}</button>
             ))}
           </div>
-          <p className={styles.stdNote} style={{ textAlign: 'left' }}>* 단위는 표기용 라벨입니다 — 바꿔도 입력값은 그대로 유지되며(환산 없음), 비율 계산엔 영향이 없습니다.</p>
         </div>
+        <p className={styles.unitNote}>* 단위는 표기용 — 바꿔도 숫자는 환산되지 않습니다.</p>
       </div>
 
       {result && 'outOfRange' in result ? (
@@ -345,7 +347,10 @@ function ConvertTab({ decimals }: { decimals: Decimals }) {
             </div>
   
             <div className={styles.diffRow}>
-              <span className={styles.diffLabel}>황금 비율({result.portrait ? '세로형 1:1.618' : '가로형 1.618:1'}) 대비 차이</span>
+              <span className={styles.diffLabel}>
+                황금 비율 대비 차이
+                <span className={styles.diffSub}>{result.portrait ? '세로형 1:1.618' : '가로형 1.618:1'} 기준</span>
+              </span>
               <span className={`${styles.diffValue} ${Math.abs(result.diffPct) < 1 ? styles.diffValueGood : ''}`}>
                 {result.diffPct >= 0 ? '+' : ''}{fmt(result.diffPct, 2)}%
               </span>
@@ -647,8 +652,7 @@ const RATIO_PRESETS: { name: string; ratio: number; sub: string; tint: string | 
 ]
 
 function RatioCompareCard() {
-  // 같은 세로(고정 32px) 기준 가로 길이 비교. 바 폭은 트랙 대비 % — 가장 긴 21:9(2.333)가 100%
-  const fixedHeight = 32
+  // 같은 세로(고정 높이 — CSS .compareBar, 휴대폰 24px) 기준 가로 길이 비교. 바 폭은 트랙 대비 % — 가장 긴 21:9(2.333)가 100%
   const maxRatio = 2.333
 
   return (
@@ -661,8 +665,8 @@ function RatioCompareCard() {
         {RATIO_PRESETS.map(p => {
           return (
             <div key={p.name} className={styles.compareRow}>
-              <div>
-                <div className={styles.compareName}>{p.name}</div>
+              <div className={styles.compareText}>
+                <div className={styles.compareName}>{p.name}</div>{' '}
                 <div className={styles.compareNameSub}>{p.sub}</div>
               </div>
               <div
@@ -671,7 +675,6 @@ function RatioCompareCard() {
                   width: `${(p.ratio / maxRatio) * 100}%`,
                   background: p.tint ? `${p.tint}25` : 'var(--border)',
                   borderColor: p.tint ? `${p.tint}55` : 'var(--border-hover)',
-                  height: fixedHeight,
                 }}
               />
               <span className={styles.compareValue} style={{ color: p.ink }}>{p.ratio.toFixed(3)}</span>
