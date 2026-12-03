@@ -53,20 +53,15 @@ export default function DehumidifierClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 면적 입력 */}
+      {/* 입력 — 카드 하나: 면적(단위는 칸 옆) → 주거 유형 → 습도 환경 */}
       <div className={s.card}>
         <div className={s.fieldHead}>
           <label className={s.fieldLabel} htmlFor="dehum-area">공간 면적</label>
-          <div className={s.unitToggle} role="group" aria-label="면적 단위">
-            {(['pyeong', 'sqm'] as AreaUnit[]).map((u) => (
-              <button key={u} type="button"
-                aria-pressed={unit === u}
-                className={`${s.unitBtn} ${unit === u ? s.unitBtnActive : ''}`}
-                onClick={() => switchUnit(u)}>
-                {u === 'pyeong' ? '평' : '㎡'}
-              </button>
-            ))}
-          </div>
+          {valid && (
+            <span className={s.subHint}>
+              ≈ {unit === 'pyeong' ? `${fmt(areaSqm)} ㎡` : `${fmt(areaSqm / 3.305785)} 평`}
+            </span>
+          )}
         </div>
         <div className={s.inputRow}>
           <input
@@ -80,44 +75,49 @@ export default function DehumidifierClient() {
             onChange={(e) => setArea(e.target.value)}
             aria-label={`공간 면적 (${unit === 'pyeong' ? '평' : '제곱미터'})`}
           />
-          <span className={s.unit}>{unit === 'pyeong' ? '평' : '㎡'}</span>
+          <div className={s.unitToggle} role="group" aria-label="면적 단위">
+            {(['pyeong', 'sqm'] as AreaUnit[]).map((u) => (
+              <button key={u} type="button"
+                aria-pressed={unit === u}
+                className={`${s.unitBtn} ${unit === u ? s.unitBtnActive : ''}`}
+                onClick={() => switchUnit(u)}>
+                {u === 'pyeong' ? '평' : '㎡'}
+              </button>
+            ))}
+          </div>
         </div>
-        {valid && (
-          <p className={s.subHint}>
-            ≈ {unit === 'pyeong' ? `${fmt(areaSqm)} ㎡` : `${fmt(areaSqm / 3.305785)} 평`}
-          </p>
-        )}
-      </div>
 
-      {/* 주거 유형 */}
-      <div className={s.card}>
-        <p className={s.groupLabel}>주거 유형</p>
-        <div className={s.btnGrid3}>
-          {HOME_TYPES.map((h) => (
-            <button key={h.id} type="button"
-              aria-pressed={home === h.id}
-              className={`${s.optBtn} ${home === h.id ? s.optBtnActive : ''}`}
-              onClick={() => setHome(h.id)}>
-              <span className={s.optName}>{h.name}</span>
-              <span className={s.optNote}>{h.note}</span>
-            </button>
-          ))}
+        <div className={s.sec}>
+          <p className={s.groupLabel} id="dehum-home-label">주거 유형</p>
+          <div className={s.chipRow} role="group" aria-labelledby="dehum-home-label">
+            {HOME_TYPES.map((h) => (
+              <button key={h.id} type="button"
+                aria-pressed={home === h.id}
+                className={`${s.chip} ${home === h.id ? s.chipActive : ''}`}
+                onClick={() => setHome(h.id)}>
+                {h.name}
+              </button>
+            ))}
+          </div>
+          <p className={s.secNote}>{homeType.note}</p>
         </div>
-      </div>
 
-      {/* 습도 환경 */}
-      <div className={s.card}>
-        <p className={s.groupLabel}>습도 환경 <span className={s.groupSub}>(중복 상황은 더 습한 쪽 선택)</span></p>
-        <div className={s.btnGrid2}>
-          {ENV_FACTORS.map((e) => (
-            <button key={e.id} type="button"
-              aria-pressed={env === e.id}
-              className={`${s.optBtn} ${env === e.id ? s.optBtnActive : ''}`}
-              onClick={() => setEnv(e.id)}>
-              <span className={s.optName}>{e.name}</span>
-              <span className={s.optNote}>{e.note}</span>
-            </button>
-          ))}
+        <div className={s.sec}>
+          <div className={s.groupHead}>
+            <p className={s.groupLabel} id="dehum-env-label">습도 환경</p>
+            <span className={s.groupSub}>중복 상황은 더 습한 쪽 선택</span>
+          </div>
+          <div className={s.chipGrid2} role="group" aria-labelledby="dehum-env-label">
+            {ENV_FACTORS.map((e) => (
+              <button key={e.id} type="button"
+                aria-pressed={env === e.id}
+                className={`${s.chip} ${env === e.id ? s.chipActive : ''}`}
+                onClick={() => setEnv(e.id)}>
+                {e.name}
+              </button>
+            ))}
+          </div>
+          <p className={s.secNote}>{envFactor.note}</p>
         </div>
       </div>
 
