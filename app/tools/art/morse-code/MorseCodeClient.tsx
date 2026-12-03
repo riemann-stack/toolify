@@ -294,8 +294,9 @@ export default function MorseCodeClient() {
               </button>
             </div>
             <div id="morse-output" role="group" aria-labelledby="morse-output-label" className={`${s.output} ${dir === 'encode' ? s.outMorse : ''}`}>{output || <span className={s.ph}>—</span>}</div>
-            {/* 결과 본문이 수천 자가 될 수 있어 통째로 라이브 영역에 넣지 않고, 짧은 요약만 알린다 */}
-            <p className={s.srOnly} role="status" aria-live="polite">
+            {/* 결과 본문이 수천 자가 될 수 있어 통째로 라이브 영역에 넣지 않고, 짧은 요약만 알린다.
+                srOnly는 globals.css의 전역 클래스 — 이 모듈에는 없어 예전에는 요약 문장이 화면에 그대로 보였다 */}
+            <p className="srOnly" role="status" aria-live="polite">
               {output ? `${dir === 'encode' ? '모스 부호' : '텍스트'} ${output.length}자를 변환했습니다.` : ''}
             </p>
             {wrongLang && (
