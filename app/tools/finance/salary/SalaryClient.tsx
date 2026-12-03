@@ -22,8 +22,10 @@ import UiIcon from '@/components/UiIcon'
 const wn = (n: number) => Math.round(n).toLocaleString('ko-KR')
 
 /* 자녀 칸 안내 — 자녀 1명 세액공제 연액(lib/krYearEndTax)과 월 환산(만원, 소수 첫째 자리) */
+/** 자녀세액공제(lib/krYearEndTax childTaxCredit) — 1명·2명 금액과 3명째부터 1명당 더하는 금액 */
 const CHILD_CREDIT_ONE = childTaxCredit(1)
-const CHILD_CREDIT_ONE_MONTHLY = `${(Math.round(CHILD_CREDIT_ONE / 12 / 1_000) / 10).toLocaleString('ko-KR')}만원`
+const CHILD_CREDIT_TWO = childTaxCredit(2)
+const CHILD_CREDIT_EACH_MORE = childTaxCredit(3) - CHILD_CREDIT_TWO
 
 /* 금액 입력 — 실시간 천 단위 콤마 (dsr 패턴) */
 const comma = (v: string): string => {
@@ -268,7 +270,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 onClick={() => setDependents(n)}>{n === 6 ? '6+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.secHint}>ⓘ 6명 이상은 동일하게 처리됩니다 (간이세액표 한도)</p>
+          <p className={styles.secHint}>ⓘ 6명 이상은 6명으로 계산합니다 — 7명 이상이면 실제 원천징수액이 이보다 적을 수 있어요</p>
         </div>
         <div className={styles.sec}>
           {/* 간이세액표(매달 원천징수)의 자녀 기준(lib/krIncomeTax WITHHOLDING_CHILD_AGE) — 연말정산 자녀세액공제(lib/krYearEndTax, 2026 귀속 9세 이상)와 다르다. 일부러 8세 (/updates 2026-09-26) */}
@@ -280,7 +282,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 onClick={() => setChildrenCount(n)}>{n === 5 ? '5+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.secHint}>ⓘ 5명 이상 동일 처리 · 자녀 1명당 연 {manwonText(CHILD_CREDIT_ONE)}<span className={styles.nw}>(월 약 {CHILD_CREDIT_ONE_MONTHLY})</span> 세액공제</p>
+          <p className={styles.secHint}>ⓘ 5명 이상 동일 처리 · 세액공제 연 1명 {manwonText(CHILD_CREDIT_ONE)}·2명 {manwonText(CHILD_CREDIT_TWO)}, 3명부터 1명당 {manwonText(CHILD_CREDIT_EACH_MORE)} 더</p>
         </div>
 
         {/* 비과세 — 접기(요약에 고른 항목·월 합계) */}
