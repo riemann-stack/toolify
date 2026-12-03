@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import RollingNumber from '@/components/RollingNumber'
 import s from './travelTip.module.css'
 import {
@@ -18,6 +19,9 @@ type Tab = 'calc' | 'manner' | 'service' | 'scenario'
 
 const STORAGE_KEY = 'youtil_traveltip_v1'
 
+/* 환율 요약 — 1,400 · 9.5 · 0.087처럼 필요한 자리만 (1보다 작은 동·루피아는 넷째 자리까지) */
+const fmtRate = (n: number) => n.toLocaleString('ko-KR', { maximumFractionDigits: n < 1 ? 4 : 2 })
+
 /* 한국인이 자주 가는 주요 국가 — 기본 노출(나머지는 "더보기"로 접어 모바일 높이 절약) */
 const POPULAR_IDS = ['us', 'jp', 'th', 'vn', 'ph', 'fr', 'it', 'sg']
 
@@ -31,6 +35,8 @@ export default function TravelTipClient() {
   const [satisfaction, setSatisfaction] = useState<Satisfaction>('good')
   const [people, setPeople] = useState('2')
   const [krwRate, setKrwRate] = useState('')
+  /* 환율 접힘 — 직접 넣은 환율이 저장돼 있으면 펼친 채로 */
+  const [rateOpen, setRateOpen] = useState(false)
 
   /* 탭 2 / 3 검색 */
   const [search, setSearch] = useState('')
@@ -54,7 +60,7 @@ export default function TravelTipClient() {
       if (typeof o.amount === 'string' && o.amount) setAmount(o.amount)
       if (typeof o.satisfaction === 'string' && SATISFACTIONS.some((sat) => sat.id === o.satisfaction)) setSatisfaction(o.satisfaction as Satisfaction)
       if (typeof o.people === 'string' && o.people) setPeople(o.people)
-      if (typeof o.krwRate === 'string' && o.krwRate) setKrwRate(o.krwRate)
+      if (typeof o.krwRate === 'string' && o.krwRate) { setKrwRate(o.krwRate); setRateOpen(true) }
     } catch {}
   }, [])
   useEffect(() => {
@@ -134,23 +140,39 @@ export default function TravelTipClient() {
       {/* ════════ 탭 1: 팁 계산 ════════ */}
       {tab === 'calc' && (
         <>
-          {/* 국가 선택 */}
+          {/* 입력 — 국가·서비스·만족도·금액·인원을 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>국가 ({COUNTRIES.length}개국)</span>
-            <input
-              type="text"
-              className={s.input}
-              aria-label="국가 검색"
-              placeholder="국가 검색 (예: 미국, 일본, 태국)"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{ marginBottom: 10 }}
-            />
-            <div className={s.countryGrid} role="group" aria-label="국가 선택">
+            <div className={s.secHead}>
+              <span className={s.secLabel} id="tt-country-label">국가</span>
+              {!search && (
+                <button
+                  type="button"
+                  className={s.moreBtn}
+                  aria-expanded={showAllCountries}
+                  onClick={() => setShowAllCountries((v) => !v)}
+                >
+                  {showAllCountries ? '주요 국가만 보기' : `전체 ${COUNTRIES.length}개국 · 검색`}
+                </button>
+              )}
+            </div>
+            {/* 검색은 전체 보기에서 (검색어가 있으면 그대로 보임) */}
+            {(showAllCountries || search) && (
+              <input
+                type="text"
+                className={s.input}
+                aria-label="국가 검색"
+                placeholder="국가 검색 (예: 미국, 일본, 태국)"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                style={{ marginBottom: 10 }}
+              />
+            )}
+            <div className={s.countryGrid} role="group" aria-labelledby="tt-country-label">
               {displayCountries.map((c) => (
                 <button
                   key={c.id}
                   aria-pressed={countryId === c.id}
+                  aria-label={`${c.shortName} (팁 ${CATEGORY_META[c.category].label})`}
                   className={`${s.countryBtn} ${countryId === c.id ? s.countryBtnActive : ''}`}
                   onClick={() => {
                     /* 통화가 다른 국가로 바꾸면 이전 통화 기준으로 입력한 환율을 비움 (EUR↔EUR 등은 유지) */
@@ -160,32 +182,21 @@ export default function TravelTipClient() {
                   type="button"
                   style={{ borderTopColor: CATEGORY_META[c.category].color }}
                 >
-                  <span className={s.countryName}>{c.shortName}</span>
-                  <span className={s.countryCat} style={{ color: CATEGORY_META[c.category].color }}>
-                    {CATEGORY_META[c.category].label}
-                  </span>
+                  {c.shortName}
                 </button>
               ))}
             </div>
-            {!search && (
-              <button
-                type="button"
-                className={s.pill}
-                style={{ marginTop: 10 }}
-                aria-expanded={showAllCountries}
-                onClick={() => setShowAllCountries((v) => !v)}
-              >
-                {showAllCountries ? '▲ 주요 국가만 보기' : `▼ 전체 ${COUNTRIES.length}개국 보기`}
-              </button>
-            )}
-          </div>
+            {/* 고른 나라의 팁 문화 한 줄 (예전엔 버튼마다 '필수·선택' 두 줄) */}
+            <p className={s.selNote}>
+              {country.shortName} 팁 <strong style={{ color: CATEGORY_META[country.category].color }}>{CATEGORY_META[country.category].label}</strong> · {CATEGORY_META[country.category].desc}
+            </p>
 
-          {/* 서비스 + 만족도 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>서비스 · 만족도</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel}>서비스</label>
-              <div className={s.pillRow} role="group" aria-label="서비스 종류">
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="tt-service-label">서비스</span>
+                <span className={s.secHint}>{service.desc}</span>
+              </div>
+              <div className={s.serviceGrid} role="group" aria-labelledby="tt-service-label">
                 {SERVICES.map((sv) => {
                   const noData = !country.rates[sv.id]
                   return (
@@ -203,87 +214,74 @@ export default function TravelTipClient() {
                   )
                 })}
               </div>
+              <div className={s.inlineRow}>
+                <span className={s.secLabel} id="tt-sat-label">만족도</span>
+                <div className={s.seg3} role="group" aria-labelledby="tt-sat-label">
+                  {SATISFACTIONS.map((sat) => (
+                    <button
+                      key={sat.id}
+                      aria-pressed={satisfaction === sat.id}
+                      className={`${s.segBtn} ${satisfaction === sat.id ? s.segBtnActive : ''}`}
+                      onClick={() => setSatisfaction(sat.id)}
+                      type="button"
+                    >
+                      {sat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className={s.field}>
-              <label className={s.fieldLabel}>만족도</label>
-              <div className={s.pillRow} role="group" aria-label="서비스 만족도">
-                {SATISFACTIONS.map((sat) => (
-                  <button
-                    key={sat.id}
-                    aria-pressed={satisfaction === sat.id}
-                    className={`${s.pill} ${satisfaction === sat.id ? s.pillActive : ''}`}
-                    onClick={() => setSatisfaction(sat.id)}
-                    type="button"
-                  >
-                    {sat.label}
+
+            {/* 금액·인원 — 휴대폰에서도 나란히, 인원 빠른 선택은 아래 한 줄 */}
+            <div className={s.sec}>
+              <div className={s.pair}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="tt-amount">결제 금액 ({country.currencyUnit} {country.currency})</label>
+                  <input id="tt-amount" type="number" inputMode="decimal" className={s.input} aria-label={`결제 금액 (${country.currency})`} value={amount} onChange={(e) => setAmount(e.target.value)} min={0} step={1} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="tt-people">인원 수</label>
+                  <input id="tt-people" type="number" inputMode="decimal" className={s.input} aria-label="인원 수" value={people} onChange={(e) => setPeople(e.target.value)} min={1} max={20} step={1} />
+                </div>
+              </div>
+              <div className={s.quickGrid} role="group" aria-label="인원 빠른 선택">
+                {[1, 2, 4, 6, 8].map((p) => (
+                  <button key={p} aria-pressed={peopleN === p} className={`${s.pill} ${peopleN === p ? s.pillActive : ''}`} onClick={() => setPeople(String(p))} type="button">
+                    {p}명
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* 금액·인원·환율 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>금액 · 인원 · 환율</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="tt-amount">결제 금액 ({country.currencyUnit} {country.currency})</label>
-                <input id="tt-amount" type="number" inputMode="decimal" className={s.input} aria-label={`결제 금액 (${country.currency})`} value={amount} onChange={(e) => setAmount(e.target.value)} min={0} step={1} />
+          {/* 환율 — 기본값이 있어 접어 두고 요약에 지금 값. 직접 넣은 값이 있으면 펼친 채 */}
+          <details className={`ui-opts ${s.opts}`} open={rateOpen} onToggle={(e) => setRateOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">환율</span>
+              <span className="ui-optsV">
+                {rateBase > 1 ? rateBase : 1} {country.currency} = <b>{fmtRate(rateN)}원</b>{rawRate > 0 ? '' : ' (기본)'}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.optsField}>
+                <label className={s.fieldLabel} htmlFor="tt-rate">환율 (1 {country.currency} = ? 원, 기본 {country.defaultRate})</label>
+                <input
+                  id="tt-rate"
+                  type="number" inputMode="decimal"
+                  className={s.input}
+                  aria-label={`환율 1 ${country.currency} 당 원화`}
+                  value={krwRate}
+                  onChange={(e) => setKrwRate(e.target.value)}
+                  placeholder={String(country.defaultRate)}
+                  step={1}
+                />
+                {country.defaultRateBase && country.defaultRateBase > 1 && (
+                  <p className={s.helpText}>※ {country.defaultRateBase}{country.currencyUnit} = {country.defaultRate}원 기준</p>
+                )}
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="tt-people">인원 수</label>
-                <input id="tt-people" type="number" inputMode="decimal" className={s.input} aria-label="인원 수" value={people} onChange={(e) => setPeople(e.target.value)} min={1} max={20} step={1} />
-                <div className={s.pillRow} style={{ marginTop: 8 }} role="group" aria-label="인원 빠른 선택">
-                  {[1, 2, 4, 6, 8].map((p) => (
-                    <button key={p} aria-pressed={peopleN === p} className={`${s.pill} ${peopleN === p ? s.pillActive : ''}`} onClick={() => setPeople(String(p))} type="button">
-                      {p}명
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
-            <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="tt-rate">환율 (1 {country.currency} = ? 원, 기본 {country.defaultRate})</label>
-              <input
-                id="tt-rate"
-                type="number" inputMode="decimal"
-                className={s.input}
-                aria-label={`환율 1 ${country.currency} 당 원화`}
-                value={krwRate}
-                onChange={(e) => setKrwRate(e.target.value)}
-                placeholder={String(country.defaultRate)}
-                step={1}
-              />
-              {country.defaultRateBase && country.defaultRateBase > 1 && (
-                <p className={s.helpText}>※ {country.defaultRateBase}{country.currencyUnit} = {country.defaultRate}원 기준</p>
-              )}
-            </div>
-          </div>
-
-          {/* 봉사료 자동 포함 안내 */}
-          {country.serviceCharge && (
-            <div className={s.warnCard}>
-              <strong>Service Charge 자동 포함 안내</strong>
-              <p>
-                {country.shortName}은 식당·호텔에 <strong>봉사료(Service Charge)가 자동 포함</strong>되는 경우가 많습니다.
-                영수증의 <strong>&quot;Service Charge&quot;·&quot;Gratuity&quot;·&quot;봉사료&quot;</strong> 표시를 확인하세요.
-                포함된 경우 추가 팁은 선택입니다.
-              </p>
-            </div>
-          )}
-
-          {/* 단체 자동 팁 안내 (강제 적용이 아니라 업장 정책 안내) */}
-          {result.groupAutoApplied && (
-            <div className={s.warnCardStrong}>
-              <strong>단체 자동 팁(서비스 차지) 안내</strong>
-              <p>
-                {country.shortName}은 <strong>{country.groupAuto?.size}명 이상 단체</strong>일 때 업장 정책에 따라
-                <strong> 자동 {country.groupAuto?.pct}% 팁(Auto Gratuity)이 청구될 수 있습니다</strong>.
-                영수증의 &quot;Gratuity·Service Charge&quot; 항목을 확인하고, 이미 포함됐다면 팁을 두 번 내지 마세요.
-                (위 계산은 선택한 만족도 기준 금액입니다.)
-              </p>
-            </div>
-          )}
+          </details>
 
           {/* 결과 — 해당 국가·서비스 데이터가 없으면 0원 대신 안내 */}
           {!country.rates[serviceId] ? (
@@ -322,6 +320,37 @@ export default function TravelTipClient() {
               )}
             </div>
           </ResultBand>
+          </>
+          )}
+
+          {/* 봉사료·단체 자동 팁 안내 — 결과 바로 아래 (예전엔 입력과 결과 사이) */}
+          {/* 봉사료 자동 포함 안내 */}
+          {country.serviceCharge && (
+            <div className={s.warnCard}>
+              <strong>Service Charge 자동 포함 안내</strong>
+              <p>
+                {country.shortName}은 식당·호텔에 <strong>봉사료(Service Charge)가 자동 포함</strong>되는 경우가 많습니다.
+                영수증의 <strong>&quot;Service Charge&quot;·&quot;Gratuity&quot;·&quot;봉사료&quot;</strong> 표시를 확인하세요.
+                포함된 경우 추가 팁은 선택입니다.
+              </p>
+            </div>
+          )}
+
+          {/* 단체 자동 팁 안내 (강제 적용이 아니라 업장 정책 안내) */}
+          {result.groupAutoApplied && (
+            <div className={s.warnCardStrong}>
+              <strong>단체 자동 팁(서비스 차지) 안내</strong>
+              <p>
+                {country.shortName}은 <strong>{country.groupAuto?.size}명 이상 단체</strong>일 때 업장 정책에 따라
+                <strong> 자동 {country.groupAuto?.pct}% 팁(Auto Gratuity)이 청구될 수 있습니다</strong>.
+                영수증의 &quot;Gratuity·Service Charge&quot; 항목을 확인하고, 이미 포함됐다면 팁을 두 번 내지 마세요.
+                (위 계산은 선택한 만족도 기준 금액입니다.)
+              </p>
+            </div>
+          )}
+
+          {country.rates[serviceId] && (
+          <>
 
           {/* 만족도별 비교 (% 모드만) */}
           {!result.isFlat && (
@@ -474,7 +503,7 @@ export default function TravelTipClient() {
                     return (
                       <tr key={c.id}>
                         <td>{c.shortName}</td>
-                        <td><span style={{ color: meta.color, fontSize: 13, fontWeight: 700 }}>{meta.label}</span></td>
+                        <td><span style={{ color: meta.color, fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap' }}>{meta.label}</span></td>
                         <td className={`${s.cellMono} ${s.cellAccent}`}>{value}</td>
                         <td style={{ fontSize: 13, color: 'var(--muted)', maxWidth: 200 }}>{r?.note ?? ''}</td>
                       </tr>
