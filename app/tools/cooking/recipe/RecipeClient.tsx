@@ -232,7 +232,7 @@ function ScaleTab() {
             </button>
           ))}
         </div>
-        <div className={s.presetGrid}>
+        <div className={`${s.presetGrid} ${s.presetScroll}`}>
           {filteredPresets.map(p => (
             <button key={p.id} className={s.presetCard} onClick={() => applyPreset(p)}>
               <div className={s.presetCardName}>{p.name}</div>
@@ -242,17 +242,13 @@ function ScaleTab() {
         </div>
       </div>
 
-      {/* 레시피 제목 */}
+      {/* 레시피 제목 + 재료 입력 — 카드 한 장(구분선 섹션) */}
       <div className={s.card}>
         <label className={s.cardLabel} htmlFor="recipe-title">레시피 제목</label>
         <input id="recipe-title" className={s.textInput} type="text"
           value={recipeTitle} onChange={e => setRecipeTitle(e.target.value)}
           placeholder="예: 우리집 김치찌개" maxLength={30} />
-      </div>
-
-      {/* 재료 입력 */}
-      <div className={s.card}>
-        <div className={s.ingredientHeader}>
+        <div className={`${s.ingredientHeader} ${s.ingredientSec}`}>
           <label className={s.cardLabel} style={{ marginBottom: 0 }}>재료 목록</label>
           <span className={s.countBadge}>{ingredients.length} / 30</span>
         </div>
@@ -304,35 +300,6 @@ function ScaleTab() {
           <option key={n} value={n} />
         ))}
       </datalist>
-
-      {/* 옵션 */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>옵션</label>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={roundHalfMode} onChange={e => setRoundHalfMode(e.target.checked)} />
-          0.5 단위 반올림 (예: 1.7 → 1.5, 1.9 → 2.0)
-        </label>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={reduceSeasoning} onChange={e => setReduceSeasoning(e.target.checked)} />
-          양념 자동 보정 (인분 늘릴 때만 — 짠맛 방지)
-        </label>
-        {reduceSeasoning && (
-          <div className={s.seasonLevelRow}>
-            {SEASONING_LEVELS.map(lv => (
-              <button
-                key={lv.id}
-                type="button"
-                aria-pressed={seasoningRatio === lv.ratio}
-                className={`${s.seasonLevelBtn} ${seasoningRatio === lv.ratio ? s.seasonLevelActive : ''}`}
-                onClick={() => setSeasoningRatio(lv.ratio)}
-              >
-                <span className={s.seasonLevelLabel}>{lv.label}</span>
-                <span className={s.seasonLevelHint}>{lv.hint}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
 
       {/* 결과 */}
       {scaled.length > 0 ? (
@@ -397,6 +364,35 @@ function ScaleTab() {
           <p>위 [빠른 시작] 프리셋으로 즉시 시작하거나 재료명·양·단위를 직접 입력하세요.</p>
         </div>
       )}
+
+      {/* 옵션 — 반올림·양념 보정(결과 뒤, 바꾸면 위 결과에 바로 반영) */}
+      <div className={s.card}>
+        <label className={s.cardLabel}>옵션</label>
+        <label className={s.toggleLabel}>
+          <input type="checkbox" checked={roundHalfMode} onChange={e => setRoundHalfMode(e.target.checked)} />
+          0.5 단위 반올림 (예: 1.7 → 1.5, 1.9 → 2.0)
+        </label>
+        <label className={s.toggleLabel}>
+          <input type="checkbox" checked={reduceSeasoning} onChange={e => setReduceSeasoning(e.target.checked)} />
+          양념 자동 보정 (인분 늘릴 때만 — 짠맛 방지)
+        </label>
+        {reduceSeasoning && (
+          <div className={s.seasonLevelRow}>
+            {SEASONING_LEVELS.map(lv => (
+              <button
+                key={lv.id}
+                type="button"
+                aria-pressed={seasoningRatio === lv.ratio}
+                className={`${s.seasonLevelBtn} ${seasoningRatio === lv.ratio ? s.seasonLevelActive : ''}`}
+                onClick={() => setSeasoningRatio(lv.ratio)}
+              >
+                <span className={s.seasonLevelLabel}>{lv.label}</span>
+                <span className={s.seasonLevelHint}>{lv.hint}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </>
   )
 }

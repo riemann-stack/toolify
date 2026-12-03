@@ -109,17 +109,19 @@
 .servingInput::-webkit-outer-spin-button, .servingInput::-webkit-inner-spin-button { -webkit-appearance: none; }
 .unitSuffix { font-size: 15px; color: var(--muted); font-family: var(--font-sans); }
 
+/* 인분 빠른 값 1~4 — 한 줄 4칸(360px에서 4가 다음 줄로 넘어가던 것) */
 .presets {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  flex-wrap: wrap;
   margin-top: 8px;
 }
 .presetBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 4px 10px;
+  padding: 4px 2px;
+  min-width: 0;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -175,7 +177,20 @@
   gap: 6px;
 }
 @media (max-width: 720px) { .presetGrid { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 480px) { .presetGrid { grid-template-columns: repeat(3, 1fr); } }
+/* 휴대폰: 인기 레시피 22개(8줄 575px)를 가로로 넘기는 2줄 띠로 — 다음 칸이 조금 보여 넘길 수 있음을 알린다 */
+@media (max-width: 480px) {
+  .presetGrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: calc((100% - 12px) / 2.3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 6px;
+  }
+  .presetCard { scroll-snap-align: start; }
+}
 .presetCard {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -770,3 +785,8 @@
   margin-top: 10px;
 }
 @media (max-width: 380px) { .shopActions { grid-template-columns: 1fr; } }
+
+/* 레시피 제목 + 재료 목록 한 카드 — 재료 머리 위 구분선 */
+.ingredientSec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+
+.presetScroll { -webkit-overflow-scrolling: touch; }
