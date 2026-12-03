@@ -585,9 +585,10 @@
 .guideTable td:nth-child(2) { font-family: var(--font-sans); font-weight: 700; color: var(--accent-ink); }
 .guideTable td:nth-child(3) { color: var(--muted-strong); font-size: 14px; }
 
+/* 칸 최소 260px — '무드 조명 (스탠드·간접·LED 줄조명)'(15px 약 230px)이 칸 안에서 한 줄 (867px 두 열이면 205px라 두 줄) */
 .lightingKindGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 8px;
 }
 .lightingKindCard {
