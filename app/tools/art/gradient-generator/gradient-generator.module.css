@@ -104,9 +104,6 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
-@media (max-width: 600px) {
-  .spaceCompare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .spaceCard {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -171,6 +168,24 @@
   border-color: var(--accent);
   color: var(--accent);
   font-weight: 700;
+}
+
+/* 고른 색공간 설명 한 줄 — 휴대폰에서만(넓은 화면은 카드 안 설명) */
+.spaceTipLine { display: none; }
+
+/* ── 휴대폰: 미리보기 낮게, 색공간 비교 네 칸 한 줄, 유형 세 칸 두 줄 ── */
+@media (max-width: 600px) {
+  .panel { padding: 16px 14px; gap: 24px; }
+  .mainPreview { height: 160px; }
+  .spaceCompare { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .spaceCard { padding: 6px; gap: 4px; }
+  .spaceCardSwatch { height: 40px; }
+  .spaceCardLabel { font-size: 14px; text-align: center; }
+  .spaceCardTip { display: none; }
+  .spaceTipLine { display: block; font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+  .spaceTipLine strong { color: var(--text); font-weight: 600; }
+  .typeRow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .typeBtn { padding: 12px 4px; white-space: nowrap; }
 }
 
 /* ── controls ───────────────── */

@@ -390,6 +390,10 @@ export default function GradientGeneratorClient() {
                 )
               })}
             </div>
+            {/* 휴대폰: 네 칸 한 줄이라 고른 색공간 설명은 카드 밖 한 줄로 */}
+            {SPACES.filter((sp) => sp.key === cfg.space).map((sp) => (
+              <p key={sp.key} className={styles.spaceTipLine}><strong>{sp.label}</strong> — {sp.tip}</p>
+            ))}
           </section>
 
           {/* 그라디언트 유형 */}
