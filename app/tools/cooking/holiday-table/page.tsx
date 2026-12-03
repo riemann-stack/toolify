@@ -105,7 +105,7 @@ export default function HolidayTablePage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/holiday-table">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />명절 상차림 계산기
+        <ToolIconBadge href="/tools/cooking/holiday-table" />명절 상차림 계산기
       </h1>
       <p className="tp-lead">
         설날·추석·제사 × 상 형식 + 인원만 입력하면 <strong style={{ color: 'var(--text)' }}>품목별 수량과 비용 자동</strong>. 주요 농산물 KAMIS 실시간 시세 + 5열 차례상 배치 가이드.

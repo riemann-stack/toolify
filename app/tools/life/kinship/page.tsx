@@ -56,7 +56,7 @@ export default function KinshipPage() {
   return (
     <ToolPage width={760} slug="/tools/life/kinship">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />가족 호칭 계산기
+        <ToolIconBadge href="/tools/life/kinship" />가족 호칭 계산기
       </h1>
       <p className="tp-lead">
         관계를 따라가면 <strong style={{ color: 'var(--text)' }}>호칭어·지칭어·촌수와 가계도</strong>가 자동으로. 시가·처가·사돈까지.

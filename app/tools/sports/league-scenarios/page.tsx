@@ -122,7 +122,7 @@ export default function LeagueScenariosPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/league-scenarios">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />축구 순위·승점 경우의 수 계산기
+        <ToolIconBadge href="/tools/sports/league-scenarios" />축구 순위·승점 경우의 수 계산기
       </h1>
       <p className="tp-lead">
         조별리그·정규 리그의 <strong style={strong}>잔여 경기 결과 조합</strong>을 모두 따져 진출 확정 경우의 수와 <strong style={strong}>자력·타력 진출 조건</strong>을 정리합니다. 월드컵·K리그·챔피언스리그 등 대회별 동점 규칙(골득실·승자승)을 프리셋으로 반영합니다. <strong style={strong}>시즌 승점</strong> 탭은 PPG로 최종 승점·목표 승점·라이벌 추격을 계산합니다.

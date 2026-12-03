@@ -68,7 +68,7 @@ export default function KeyboardLayoutPage() {
   return (
     <ToolPage width={760} slug="/tools/dev/keyboard-layout">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />한영타 변환기
+        <ToolIconBadge href="/tools/dev/keyboard-layout" />한영타 변환기
       </h1>
       <p className="tp-lead">
         한/영 전환을 깜빡하고 친 글자를 원래 의도한 글자로 되돌립니다. <code style={{ background: 'var(--bg2)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)', fontSize: 13 }}>dkssud</code> → <strong style={{ color: 'var(--text)' }}>안녕</strong>, <code style={{ background: 'var(--bg2)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)', fontSize: 13 }}>ㅗ디ㅣㅐ</code> → <strong style={{ color: 'var(--text)' }}>hello</strong>처럼 양방향으로 변환합니다.

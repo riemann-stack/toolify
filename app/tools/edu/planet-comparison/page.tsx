@@ -60,7 +60,7 @@ export default function PlanetComparisonPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/planet-comparison">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />행성 비교 계산기
+        <ToolIconBadge href="/tools/edu/planet-comparison" />행성 비교 계산기
       </h1>
       <p className="tp-lead">
         8개 행성에서 <strong style={{ color: 'var(--text)' }}>내 몸무게·나이·하루 길이</strong>가 어떻게 달라지는지 시각화.

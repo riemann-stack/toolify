@@ -209,7 +209,7 @@ export default function CarCostPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/car-cost">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />자동차 유지비 계산기
+        <ToolIconBadge href="/tools/finance/car-cost" />자동차 유지비 계산기
       </h1>
       <p className="tp-lead">
         유류·보험·세금·소모품·감가까지 합한 <strong style={{ color: 'var(--text)' }}>연간 진짜 비용</strong>. 차종·전기차 손익분기 비교.

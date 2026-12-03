@@ -119,7 +119,7 @@ export default function RentJeonsePage() {
   return (
     <ToolPage width={880} slug="/tools/finance/rent-jeonse">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />월세·전세 비교 계산기
+        <ToolIconBadge href="/tools/finance/rent-jeonse" />월세·전세 비교 계산기
       </h1>
       <p className="tp-lead">
         전세·월세·반전세 3옵션 동시 비교. <strong style={{ color: 'var(--text)' }}>대출이자·기회비용·세액공제</strong> 반영한 손익분기.

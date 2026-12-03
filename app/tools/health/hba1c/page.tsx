@@ -68,7 +68,7 @@ export default function Hba1cPage() {
   return (
     <ToolPage width={760} slug="/tools/health/hba1c">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />당화혈색소 변환기
+        <ToolIconBadge href="/tools/health/hba1c" />당화혈색소 변환기
       </h1>
       <p className="tp-lead">
         건강검진 <strong style={{ color: 'var(--text)' }}>당화혈색소(HbA1c)를 추정 평균혈당(eAG)</strong>으로 양방향 변환 + 진단 구간·환산표.

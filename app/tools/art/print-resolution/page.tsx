@@ -107,7 +107,7 @@ export default function PrintResolutionPage() {
   return (
     <ToolPage width={760} slug="/tools/art/print-resolution">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />인쇄 해상도 계산기
+        <ToolIconBadge href="/tools/art/print-resolution" />인쇄 해상도 계산기
       </h1>
       <p className="tp-lead">
         인쇄 크기와 용도(DPI)로 <strong style={{ color: 'var(--text)' }}>필요한 최소 픽셀</strong>을 구하고, 반대로 내 이미지로 <strong style={{ color: 'var(--text)' }}>인쇄 품질을 역산</strong>합니다. 사진·A4·포스터·현수막까지.

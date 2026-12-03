@@ -100,7 +100,7 @@ export default function EggTimerPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/egg-timer">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />계란 삶는 시간 계산기
+        <ToolIconBadge href="/tools/cooking/egg-timer" />계란 삶는 시간 계산기
       </h1>
       <p className="tp-lead">
         반숙·완숙·잼노른자 <strong style={{ color: 'var(--text)' }}>8단계 익힘</strong> + 계란 크기·시작 온도 자동 보정 + 실시간 타이머.

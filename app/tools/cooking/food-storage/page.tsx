@@ -40,7 +40,7 @@ export default function FoodStoragePage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/food-storage">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />식재료 보관 계산기
+        <ToolIconBadge href="/tools/cooking/food-storage" />식재료 보관 계산기
       </h1>
       <p className="tp-lead">
         냉장·냉동 식재료가 <strong style={{ color: 'var(--text)' }}>언제까지 안전한지</strong> + 소비 기한 알림으로 음식물 쓰레기 줄이기.

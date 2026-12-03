@@ -101,7 +101,7 @@ export default function CaffeinePage() {
   return (
     <ToolPage width={880} slug="/tools/health/caffeine">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />카페인 잔존량 트래커
+        <ToolIconBadge href="/tools/health/caffeine" />카페인 잔존량 트래커
       </h1>
       <p className="tp-lead">
         지금 체내 카페인 mg과 <strong style={{ color: 'var(--text)' }}>취침 시 잔존량</strong>을 반감기 5h로 실시간 추적. 24+ 한국 음료 프리셋.

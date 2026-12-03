@@ -74,7 +74,7 @@ export default function HeatHydrationPage() {
   return (
     <ToolPage width={760} slug="/tools/health/heat-hydration">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />폭염 수분·전해질 계산기
+        <ToolIconBadge href="/tools/health/heat-hydration" />폭염 수분·전해질 계산기
       </h1>
       <p className="tp-lead">
         체중·활동·폭염 단계로 <strong style={{ color: 'var(--text)' }}>오늘 마셔야 할 물의 양</strong>과 활동 중 음용 패턴 + 전해질 보충 시점.

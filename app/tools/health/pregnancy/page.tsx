@@ -61,7 +61,7 @@ export default function PregnancyPage() {
   return (
     <ToolPage width={760} slug="/tools/health/pregnancy">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />임신 주수 계산기
+        <ToolIconBadge href="/tools/health/pregnancy" />임신 주수 계산기
       </h1>
       <p className="tp-lead">
         지금 임신 몇 주차인지 + 산전 검사·태아 크기·출산 준비를 <strong style={{ color: 'var(--text)' }}>자동 타임라인</strong>으로.

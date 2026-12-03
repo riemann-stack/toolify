@@ -87,7 +87,7 @@ export default function DividendPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/dividend">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />월배당 목표 자산 계산기
+        <ToolIconBadge href="/tools/finance/dividend" />월배당 목표 자산 계산기
       </h1>
       <p className="tp-lead">
         매달 받고 싶은 배당액에서 거꾸로 — <strong style={{ color: 'var(--text)' }}>필요한 원금과 월 적립액</strong>, ISA·연금 절세까지.

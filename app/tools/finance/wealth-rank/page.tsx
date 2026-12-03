@@ -126,7 +126,7 @@ export default function WealthRankPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/wealth-rank">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />자산 순위 계산기
+        <ToolIconBadge href="/tools/finance/wealth-rank" />자산 순위 계산기
       </h1>
       <p className="tp-lead">
         내 <strong style={{ color: 'var(--text)' }}>순자산</strong>이 상위 몇 %인지 — <strong style={{ color: 'var(--text)' }}>전국·시도·연령대·세계</strong> 기준으로 한 번에. 2025 가계금융복지조사 분포와 상위 구간 보도치, UBS 세계 부 보고서를 바탕으로 계산합니다.

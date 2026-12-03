@@ -1,21 +1,17 @@
-/* components/ToolIconBadge.tsx — 도구 상세 h1 앞 분야 아이콘 칩 (스펙 §10.14 · §12, 200페이지 제자리 재스타일)
-   ─ props 불변(catId). 이모지 대신 분야 라인 아이콘을 .ui-chipIc(soft 배경 + base 아이콘) 안에 넣는다.
-   ─ 색은 data-cat 스코프의 --c / --c-soft (globals.css) — --accent는 건드리지 않는다.
-   ─ h1 인라인 스타일은 그대로 두고 인라인 그리드 요소로 제목 흐름에 얹힌다.
-   ─ 코드모드 D가 헤더를 <ToolHeader>로 바꾸면 호출부가 사라진다 → 그때 파일 삭제. */
+/* components/ToolIconBadge.tsx — 도구 상세 h1 앞 도구 아이콘 타일 (스펙 §10.14 · §12)
+   ─ 2026-12: 분야마다 같은 아이콘(생활 = 폭죽)을 붙이던 것을 도구마다 다른 선 아이콘으로(components/ToolIcon, lib/tools.ts lineIcon).
+     종이 바탕 위 카드색 타일 + 분야 잉크색 선(.ui-toolIc.ui-lg, app/styles/ui.css).
+   ─ href(도구 경로)로 찾는다. 예전 호출(catId만)은 분야 아이콘으로 그린다. */
 import { categories } from '@/lib/tools'
 import CatIcon from './CatIcon'
+import { ToolIconTile } from './ToolIcon'
 
-export default function ToolIconBadge({ catId }: { catId: string }) {
-  if (!categories.some(c => c.id === catId)) return null
+export default function ToolIconBadge({ href, catId }: { href?: string; catId?: string }) {
+  if (href) return <ToolIconTile href={href} size="lg" />
+  if (!catId || !categories.some(c => c.id === catId)) return null
   return (
-    <span
-      aria-hidden="true"
-      className="ui-chipIc"
-      data-cat={catId}
-      style={{ display: 'inline-grid', verticalAlign: 'middle', marginRight: 12 }}
-    >
-      <CatIcon id={catId} size={20} />
+    <span aria-hidden="true" className="ui-toolIc ui-lg" data-cat={catId}>
+      <CatIcon id={catId} size={24} />
     </span>
   )
 }

@@ -37,7 +37,7 @@ export default function ThawingPage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/thawing">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />해동 시간 계산기
+        <ToolIconBadge href="/tools/cooking/thawing" />해동 시간 계산기
       </h1>
       <p className="tp-lead">
         냉장·전자레인지·찬물·실온 <strong style={{ color: 'var(--text)' }}>4가지 해동법 비교</strong> + 식품별 위험도와 시작·완료 시각.

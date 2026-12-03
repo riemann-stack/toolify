@@ -63,7 +63,7 @@ export default function GoldenRatioPage() {
   return (
     <ToolPage width={760} slug="/tools/art/golden-ratio">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />황금 비율 계산기
+        <ToolIconBadge href="/tools/art/golden-ratio" />황금 비율 계산기
       </h1>
       <p className="tp-lead">
         φ = 1.618 가로·세로 + 황금 직사각형·나선 시각화 + <strong style={{ color: 'var(--text)' }}>16:9·A4·인스타·유튜브 비교</strong>.

@@ -99,7 +99,7 @@ export default function FourInsurancePage() {
   return (
     <ToolPage width={760} slug="/tools/finance/4-insurance">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />4대보험 계산기
+        <ToolIconBadge href="/tools/finance/4-insurance" />4대보험 계산기
       </h1>
       <p className="tp-lead">
         국민연금·건강·고용·산재 — 근로자/사업주 부담 정확히. <strong style={{ color: 'var(--text)' }}>알바·프리랜서 비교</strong>까지.

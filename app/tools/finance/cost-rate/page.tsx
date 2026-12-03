@@ -113,7 +113,7 @@ export default function CostRatePage() {
   return (
     <ToolPage width={760} slug="/tools/finance/cost-rate">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />음식점 원가율 계산기
+        <ToolIconBadge href="/tools/finance/cost-rate" />음식점 원가율 계산기
       </h1>
       <p className="tp-lead">
         재료비·배달 수수료·포장재까지 반영한 <strong style={{ color: 'var(--text)' }}>실질 원가율과 마진</strong>. 메뉴 가격 결정에 바로.

@@ -64,7 +64,7 @@ export default function SoundSpeedPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/sound-speed">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />음속 계산기
+        <ToolIconBadge href="/tools/edu/sound-speed" />음속 계산기
       </h1>
       <p className="tp-lead">
         천둥·번개 거리·소리 도달 시간·반향·RT60. <strong style={{ color: 'var(--text)' }}>빛 vs 소리</strong>를 직관적으로.

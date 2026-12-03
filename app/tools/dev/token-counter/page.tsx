@@ -106,7 +106,7 @@ export default function TokenCounterPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/token-counter">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />AI 프롬프트 토큰 카운터
+        <ToolIconBadge href="/tools/dev/token-counter" />AI 프롬프트 토큰 카운터
       </h1>
       <p className="tp-lead">
         GPT·Claude·Gemini 토큰 수와 컨텍스트 사용량을 한 화면에. <strong style={{ color: 'var(--text)' }}>한국어 비효율과 API 비용</strong>까지 동시 추정.

@@ -99,7 +99,7 @@ export default function NetworkTestPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/network-test">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />인터넷 회선 진단
+        <ToolIconBadge href="/tools/dev/network-test" />인터넷 회선 진단
       </h1>
       <p className="tp-lead">
         핑·지터·실패율·다운로드 + 인터파크·예스24·멜론·KBO 응답으로 <strong style={{ color: 'var(--text)' }}>티켓팅 적합도</strong> 판정.

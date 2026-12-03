@@ -57,7 +57,7 @@ export default function LaundryDryPage() {
   return (
     <ToolPage width={760} slug="/tools/life/laundry-dry">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />빨래 건조 시간 계산기
+        <ToolIconBadge href="/tools/life/laundry-dry" />빨래 건조 시간 계산기
       </h1>
       <p className="tp-lead">
         온도·습도·소재별 <strong style={{ color: 'var(--text)' }}>가장 빠른 건조 조합</strong> + 전기료 비교까지.

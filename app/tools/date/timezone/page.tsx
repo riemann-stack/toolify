@@ -100,7 +100,7 @@ export default function TimezonePage() {
   return (
     <ToolPage width={760} slug="/tools/date/timezone">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />시간대(타임존) 변환기
+        <ToolIconBadge href="/tools/date/timezone" />시간대(타임존) 변환기
       </h1>
       <p className="tp-lead">
         UTC·KST·EST·PST·BST·시드니·인도(+5:30)·이란(+3:30)·네팔(+5:45) 등 <strong style={{ color: 'var(--text)' }}>28개 도시 동시 변환</strong>.

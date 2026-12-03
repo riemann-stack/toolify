@@ -103,7 +103,7 @@ export default function CompoundPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/compound">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />복리 계산기
+        <ToolIconBadge href="/tools/finance/compound" />복리 계산기
       </h1>
       <p className="tp-lead">
         거치·적립·복리 주기·인플레이션까지 반영해, <strong style={{ color: 'var(--text)' }}>시간이 만드는 자산</strong>을 시나리오별로 비교.

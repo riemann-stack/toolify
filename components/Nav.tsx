@@ -9,10 +9,14 @@
    ─ 검색 로직은 lib/search.ts(searchTools) 그대로 — 0건이면 partial 추천('혹시 이 도구?')
    ─ 최근·즐겨찾기: localStorage youtil:nav:v1 (lib/userNav) — 키 개명 금지. 다른 탭의 변경은 storage 이벤트로 다시 읽는다.
      드로어에 [메뉴 | 최근·즐겨찾기] 탭. 하단 탭바 '최근' → OPEN_RECENT_EVENT, '검색' → OPEN_SEARCH_EVENT
+   ─ 안전 영역: 헤더가 위·좌·우 안전 영역만큼 비켜 선다(아이폰 듀오 접은 화면 카메라, 2026-12-03). 위쪽 가림막 .navSafe
+   ─ 헤더 숨김(≤900): useHideOnScroll — 내릴 때 숨고 올릴 때 나타남. <html data-nav-hidden> + CSS(--sticky-top)
    ─ 헤더의 '공유' 버튼은 제거(스펙 ⑤). 과도기 공유 버튼은 ToolBreadcrumb 행 오른쪽 끝(도구 페이지)에 있다.
    ────────────────────────────────────────────────────── */
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useHideOnScroll } from './useHideOnScroll'
+import ToolIconUse from './ToolIconUse'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import styles from './Nav.module.css'
@@ -103,13 +107,14 @@ const toolByHref = new Map(allTools.map(t => [t.href, t] as const))
 
 type DrawerTab = 'menu' | 'recent'
 
-/** 도구 아이콘 칩 — 분야 soft 배경 + 분야색 아이콘 (스펙 §12: CatIcon은 항상 칩 안) */
+/** 도구 아이콘 칩 — 분야 soft 배경 + 도구별 선 아이콘(스프라이트 /icons/tools.svg — 클라이언트라 경로 표를 번들에 넣지 않는다) */
 function ToolChip({ href, size = 16 }: { href: string; size?: number }) {
   const cat = categoryOf(href)
+  const tool = toolByHref.get(href)
   if (!cat) return null
   return (
     <span className={styles.chip} data-cat={cat.id} aria-hidden="true">
-      <CatIcon id={cat.id} size={size} />
+      {tool?.lineIcon ? <ToolIconUse name={tool.lineIcon} size={size} /> : <CatIcon id={cat.id} size={size} />}
     </span>
   )
 }
@@ -141,6 +146,8 @@ export default function Nav() {
   const cat = segs[0] === 'tools' && segs[1] && CAT_IDS.has(segs[1]) ? segs[1] : undefined
 
   useBodyScrollLock(mobileOpen)
+  // 내릴 때 숨고 올릴 때 나타나는 헤더(≤900) — 메뉴·검색이 열려 있으면 늘 보인다
+  useHideOnScroll(mobileOpen || searchOpen, pathname)
 
   // 드로어 열림 = 모달 — 가려진 본문·섹션 바·푸터·하단 탭바를 포커스/AT 트리에서 제외
   useEffect(() => {
@@ -375,6 +382,8 @@ export default function Nav() {
 
   return (
     <>
+      {/* 상태 표시줄 가림막 — 안전 영역(홈 화면 앱의 시계·카메라)이 있을 때만 높이가 생긴다 */}
+      <div className={styles.navSafe} aria-hidden="true" />
       <header className={styles.nav} data-cat={cat}>
         <div className={styles.navIn}>
           <Link className={styles.navLogo} href="/" aria-label="Youtil 홈">

@@ -86,7 +86,7 @@ export default function RealEstatePage() {
   return (
     <ToolPage width={760} slug="/tools/finance/real-estate">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />부동산 수익률 계산기
+        <ToolIconBadge href="/tools/finance/real-estate" />부동산 수익률 계산기
       </h1>
       <p className="tp-lead">
         매매가·임대·대출 레버리지를 반영한 <strong style={{ color: 'var(--text)' }}>자기자본 수익률</strong>. 진짜 남는 돈을 확인.

@@ -10,6 +10,7 @@ import { allTools, type Tool } from '@/lib/tools'
 import { searchTools, type SearchHit } from '@/lib/search'
 import AdSlot from '@/components/AdSlot'
 import CatIcon from '@/components/CatIcon'
+import ToolIconUse from '@/components/ToolIconUse'
 import UiIcon from '@/components/UiIcon'
 import styles from './tools.module.css'
 
@@ -28,7 +29,7 @@ function ToolRow({ tool, badge, catId, catName }: { tool: Tool; badge?: Badge; c
   return (
     <li>
       <Link href={tool.href} className={styles.toolCard} data-cat={catId}>
-        <span className="ui-chipIc ui-sm" aria-hidden="true">{catId && <CatIcon id={catId} size={16} />}</span>
+        <span className="ui-toolIc ui-sm" aria-hidden="true"><ToolIconUse name={tool.lineIcon} size={16} /></span>
         <span className={styles.toolInfo}>
           <span className={styles.toolName}>
             {tool.name}

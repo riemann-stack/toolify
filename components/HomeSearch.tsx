@@ -14,7 +14,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import styles from '@/app/page.module.css'
 import UiIcon from './UiIcon'
-import CatIcon from './CatIcon'
+import ToolIconUse from './ToolIconUse'
 import { loadUserNav, USER_NAV_EVENT, USER_NAV_STORAGE_KEY } from '@/lib/userNav'
 import { searchTools, type SearchHit } from '@/lib/search'
 import { categories } from '@/lib/tools'
@@ -162,7 +162,7 @@ export default function HomeSearch({ popular, popLabel = '추천' }: { popular: 
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => { setOpen(false); setQ('') }}
                   >
-                    <span className="ui-chipIc ui-sm" aria-hidden="true">{cat && <CatIcon id={cat.id} size={16} />}</span>
+                    <span className="ui-toolIc ui-sm" aria-hidden="true"><ToolIconUse name={h.tool.lineIcon} size={16} /></span>
                     <span className={styles.hmDropBody}>
                       <b>{h.tool.name}</b>
                       <span>{h.tool.desc}</span>

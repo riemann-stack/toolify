@@ -84,7 +84,7 @@ export default function ResidualValuePage() {
   return (
     <ToolPage width={760} slug="/tools/life/residual-value">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />잔존가치·보상액 계산기
+        <ToolIconBadge href="/tools/life/residual-value" />잔존가치·보상액 계산기
       </h1>
       <p className="tp-lead">
         수리불가·분실·세탁사고, 얼마 받을 수 있을까? — <strong style={{ color: 'var(--text)' }}>소비자분쟁해결기준(공정위 고시) 원문 그대로</strong> 계산.

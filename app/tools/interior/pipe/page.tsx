@@ -94,7 +94,7 @@ export default function PipePage() {
   return (
     <ToolPage width={880} slug="/tools/interior/pipe">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />배관 규격 변환기
+        <ToolIconBadge href="/tools/interior/pipe" />배관 규격 변환기
       </h1>
       <p className="tp-lead">
         A호칭·인치·DN 통합 + <strong style={{ color: 'var(--text)' }}>강관·PVC·PB·XL·동관·STS</strong> 6재질 실제 OD/ID와 유량.

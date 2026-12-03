@@ -91,7 +91,7 @@ export default function FormationPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/formation">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />축구 포메이션 생성기
+        <ToolIconBadge href="/tools/sports/formation" />축구 포메이션 생성기
       </h1>
       <p className="tp-lead">
         5·7·8·9·11인제 34개 포메이션을 <strong style={{ color: 'var(--text)' }}>그라운드 위에 시각화</strong>. 선수 카드 클릭으로 이름·번호 편집, PNG 다운로드로 단톡·블로그 공유.

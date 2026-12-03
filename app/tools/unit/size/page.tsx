@@ -69,7 +69,7 @@ export default function SizePage() {
   return (
     <ToolPage width={760} slug="/tools/unit/size">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />사이즈 변환기
+        <ToolIconBadge href="/tools/unit/size" />사이즈 변환기
       </h1>
       <p className="tp-lead">
         US·EU·UK 의류·신발·속옷·반지를 <strong style={{ color: 'var(--text)' }}>한국 사이즈로</strong> + 브랜드별 차이 가이드.

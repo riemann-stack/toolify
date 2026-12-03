@@ -7,8 +7,8 @@
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 import styles from './ToolHeader.module.css'
-import UiIcon, { hasUiIcon } from './UiIcon'
-import CatIcon from './CatIcon'
+import UiIcon from './UiIcon'
+import { ToolIconTile } from './ToolIcon'
 import { categories } from '@/lib/tools'
 import { AUTHOR, catOf, getToolMeta, metaDate, verifiedLabel, type ToolMeta } from '@/lib/toolMeta'
 
@@ -54,12 +54,11 @@ export default function ToolHeader({ slug, title, lead }: ToolHeaderProps) {
   const catId = catOf(slug)
   const cat = categories.find(c => c.id === catId)
   const meta = getToolMeta(slug)
-  const icon = meta?.iconName && hasUiIcon(meta.iconName) ? meta.iconName : undefined
   return (
     <header className={styles.th} data-cat={cat ? catId : undefined}>
       {cat && (
         <div className={styles.thEyebrow}>
-          <span className="ui-chipIc ui-sm" aria-hidden="true">{icon ? <UiIcon name={icon} size={16} /> : <CatIcon id={catId} size={16} />}</span>
+          <ToolIconTile href={slug} size="sm" />
           <Link href={`/tools/${catId}`}>{cat.name}</Link>
           {meta?.group && <span className={styles.thSub}>· {meta.group}</span>}
         </div>

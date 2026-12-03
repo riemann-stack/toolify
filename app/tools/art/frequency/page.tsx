@@ -80,7 +80,7 @@ export default function FrequencyPage() {
   return (
     <ToolPage width={760} slug="/tools/art/frequency">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />주파수↔음정 변환기
+        <ToolIconBadge href="/tools/art/frequency" />주파수↔음정 변환기
       </h1>
       <p className="tp-lead">
         Hz ↔ 음정 변환 + <strong style={{ color: 'var(--text)' }}>MIDI 번호와 파장</strong> 계산. 튜닝과 사운드 디자인용.

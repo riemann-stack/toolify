@@ -186,7 +186,7 @@ export default function PacePage() {
   return (
     <ToolPage width={760} slug="/tools/sports/pace" article="v2">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />러닝 페이스 계산기
+        <ToolIconBadge href="/tools/sports/pace" />러닝 페이스 계산기
       </h1>
       <p className="tp-lead">
         페이스 ↔ 완주 시간 1줄 입력 + 트레드밀 시속과 <strong style={{ color: 'var(--text)' }}>5km·10km·하프·풀 스플릿</strong>.

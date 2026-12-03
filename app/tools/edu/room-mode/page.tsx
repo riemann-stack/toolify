@@ -97,7 +97,7 @@ export default function RoomModePage() {
   return (
     <ToolPage width={880} slug="/tools/edu/room-mode">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />룸 모드 계산기
+        <ToolIconBadge href="/tools/edu/room-mode" />룸 모드 계산기
       </h1>
       <p className="tp-lead">
         방 가로·세로·높이로 축방향·접선·사선 모드 + <strong style={{ color: 'var(--text)' }}>슈로더 주파수와 베이스 트랩</strong> 가이드.

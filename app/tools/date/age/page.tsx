@@ -71,7 +71,7 @@ export default function AgePage() {
   return (
     <ToolPage width={880} slug="/tools/date/age">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />나이 계산기
+        <ToolIconBadge href="/tools/date/age" />나이 계산기
       </h1>
       <p className="tp-lead">
         만 나이·D-day·1만일 기념·생일 카운트다운 + <strong style={{ color: 'var(--text)' }}>인생 시간 통계</strong>까지 한 화면에.

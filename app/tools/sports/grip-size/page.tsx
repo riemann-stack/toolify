@@ -87,7 +87,7 @@ export default function GripSizePage() {
   return (
     <ToolPage width={880} slug="/tools/sports/grip-size">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />그립 사이즈 계산기
+        <ToolIconBadge href="/tools/sports/grip-size" />그립 사이즈 계산기
       </h1>
       <p className="tp-lead">
         손 측정 한 번으로 <strong style={{ color: 'var(--text)' }}>테니스·골프·배드민턴·스쿼시 4종목</strong> 그립 사이즈 동시 추천. 자·펜슬 테스트 두 방식과 오버그립·글러브 호수 보정까지.

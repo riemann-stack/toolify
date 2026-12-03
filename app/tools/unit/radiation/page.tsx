@@ -74,7 +74,7 @@ export default function RadiationPage() {
   return (
     <ToolPage width={880} slug="/tools/unit/radiation">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />방사선·전자파 단위 변환기
+        <ToolIconBadge href="/tools/unit/radiation" />방사선·전자파 단위 변환기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>Sv·rem·Gy·rad·Bq·Ci</strong> 동시 환산 + μSv/h ↔ mSv/년 + CT·치과·항공 일상 노출 비교 + EMF 참고치.

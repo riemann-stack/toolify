@@ -86,7 +86,7 @@ export default function ServingPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/serving">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />1인분 분량 계산기
+        <ToolIconBadge href="/tools/cooking/serving" />1인분 분량 계산기
       </h1>
       <p className="tp-lead">
         n인분 식단의 재료별 정확한 분량과 <strong style={{ color: 'var(--text)' }}>합산 장보기</strong>. 채식·비건·글루텐프리 필터.

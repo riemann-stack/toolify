@@ -4,19 +4,22 @@
    정직성:
    · TOP3는 GA 조회 순위(app/popular-tools.json)에서 먼저 채우고, 모자라면 편집 선정(CATEGORY_HUBS.picks)으로 채운다 — 제목·라벨로 구분
    · 배지: 인기 = GA 상위(lib/toolSignals), NEW = 공개 60일 이내(git 첫 커밋). 수기 Tool.badge 무시. 그룹당 최대 2개
-   · 행 메타(검산·기준 점검·최종 업데이트)는 lib/toolMeta에 기록이 있을 때만. 없으면 비운다(지어내지 않음)
+   · 행 메타는 카드마다 다른 것만(2026-12 목록 카드 정리): 검산 기록(lib/toolMeta verified)·최근 30일 안의 업데이트.
+     거의 모든 도구가 같은 '2026.09 기준 점검' 줄은 빼고(도구 페이지 기준 칩에 그대로 있다), 설명을 두 줄 보여 준다.
+     아이콘은 도구마다 다른 선 아이콘(components/ToolIcon) — 같은 분야 아이콘이 줄지어 훑어보기 어려웠다
    · 광고: 스펙 §11 ④ — 그룹 사이(2번째 그룹 뒤, 그룹 3개 이상일 때) 1개만. 심사 전에는 lib/ads isAdRestrictedPage가 허브를 막아 null
    분야색은 [data-cat] → --c/--c-ink/--c-soft(칩·점)에만. --accent는 바꾸지 않는다. */
 import Link from 'next/link'
 import { Fragment } from 'react'
 import styles from './CategoryView.module.css'
-import UiIcon, { hasUiIcon } from './UiIcon'
+import UiIcon from './UiIcon'
 import CatIcon from './CatIcon'
+import { ToolIconTile } from './ToolIcon'
 import CategoryGuide from './CategoryGuide'
 import AdSlot from './AdSlot'
 import { categories, type Tool } from '@/lib/tools'
 import { CATEGORY_HUBS, resolveGroups } from '@/lib/categoryGuides'
-import { dotDate, getToolMeta, metaDate, verifiedLabel } from '@/lib/toolMeta'
+import { dotDate, getToolMeta, verifiedLabel, type ToolMeta } from '@/lib/toolMeta'
 import { POPULAR, POPULAR_IS_MEASURED, popularRank, toolBadge, type ToolBadge } from '@/lib/toolSignals'
 import { todayStr } from '@/lib/date'
 
@@ -30,24 +33,33 @@ const GROUP_VISIBLE = 6
 const BADGES_PER_GROUP = 2
 const BADGE_LABEL: Record<ToolBadge, string> = { hot: '인기', new: 'NEW' }
 
-function Row({ t, catId, badge }: { t: Tool; catId: string; badge?: ToolBadge }) {
+/** 최근 업데이트 표시 — 오늘(빌드일) 기준 RECENT_DAYS일 안에 내용이 바뀐 도구만 'N월 N일 업데이트' */
+const RECENT_DAYS = 30
+const ymdUtc = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) }
+function recentUpdate(m: ToolMeta | undefined, today: string): string | null {
+  if (!m?.updated || !/^\d{4}-\d{2}-\d{2}$/.test(m.updated)) return null
+  const days = (ymdUtc(today) - ymdUtc(m.updated)) / 86_400_000
+  if (days < 0 || days > RECENT_DAYS) return null
+  const [, mo, d] = m.updated.split('-').map(Number)
+  return `${mo}월 ${d}일 업데이트`
+}
+
+function Row({ t, badge, today }: { t: Tool; badge?: ToolBadge; today: string }) {
   const m = getToolMeta(t.href)
-  const date = m ? metaDate(m) : null
+  const recent = recentUpdate(m, today)
   return (
     <Link className={styles.cvRow} href={t.href}>
-      <span className="ui-chipIc" aria-hidden="true">
-        {m?.iconName && hasUiIcon(m.iconName) ? <UiIcon name={m.iconName} size={20} /> : <CatIcon id={catId} size={20} />}
-      </span>
+      <ToolIconTile href={t.href} />
       <span className={styles.cvRowBody}>
         <span className={styles.cvRowT}>
           {t.name}
           {badge && <span className={`ui-badge ui-badge-${badge}`}>{BADGE_LABEL[badge]}</span>}
         </span>
         <span className={styles.cvRowD}>{t.desc}</span>
-        {(m?.verified || date) && (
+        {(m?.verified || recent) && (
           <span className={styles.cvRowM}>
             {m?.verified && <span className={styles.cvRowOk}><UiIcon name="shield" size={14} />{verifiedLabel(m.verified)}</span>}
-            {date && <span>{date.text}</span>}
+            {recent && <span>{recent}</span>}
           </span>
         )}
       </span>
@@ -172,9 +184,7 @@ export default function CategoryView({ catId, description }: CategoryViewProps) 
             <div className={styles.cvFeat}>
               {featured.map(({ t, m }) => m?.example && (
                 <Link key={t.href} className={styles.cvFcard} href={t.href}>
-                  <span className="ui-chipIc" aria-hidden="true">
-                    {m.iconName && hasUiIcon(m.iconName) ? <UiIcon name={m.iconName} size={20} /> : <CatIcon id={catId} size={20} />}
-                  </span>
+                  <ToolIconTile href={t.href} />
                   <h3>{t.name}</h3>
                   <p>{t.desc}</p>
                   <div className={styles.cvEx}>
@@ -196,13 +206,13 @@ export default function CategoryView({ catId, description }: CategoryViewProps) 
             <div className={styles.cvSecH}><h2 id={`${g.id}-h`}>{g.name}</h2><span>{g.tools.length}</span></div>
             {g.blurb && <p className={styles.cvSecD}>{g.blurb}</p>}
             <div className={styles.cvGrid}>
-              {g.tools.slice(0, GROUP_VISIBLE).map((t) => <Row key={t.href} t={t} catId={catId} badge={g.badges.get(t.href)} />)}
+              {g.tools.slice(0, GROUP_VISIBLE).map((t) => <Row key={t.href} t={t} badge={g.badges.get(t.href)} today={today} />)}
             </div>
             {g.tools.length > GROUP_VISIBLE && (
               <details className={styles.cvMore}>
                 <summary>{g.name} {g.tools.length - GROUP_VISIBLE}개 더 보기<UiIcon name="chev-d" size={16} /></summary>
                 <div className={styles.cvGrid}>
-                  {g.tools.slice(GROUP_VISIBLE).map((t) => <Row key={t.href} t={t} catId={catId} badge={g.badges.get(t.href)} />)}
+                  {g.tools.slice(GROUP_VISIBLE).map((t) => <Row key={t.href} t={t} badge={g.badges.get(t.href)} today={today} />)}
                 </div>
               </details>
             )}

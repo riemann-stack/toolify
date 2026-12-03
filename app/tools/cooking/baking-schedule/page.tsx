@@ -103,7 +103,7 @@ export default function BakingSchedulePage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/baking-schedule">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />제빵 타임라인 계산기
+        <ToolIconBadge href="/tools/cooking/baking-schedule" />제빵 타임라인 계산기
       </h1>
       <p className="tp-lead">
         완성 시각만 알려주세요. <strong style={{ color: 'var(--text)' }}>오토리즈·폴딩·발효·굽기 일정을 시간 단위로 역산</strong>.

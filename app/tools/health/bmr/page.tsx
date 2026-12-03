@@ -116,7 +116,7 @@ export default function BmrPage() {
   return (
     <ToolPage width={760} slug="/tools/health/bmr">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />기초대사량 계산기
+        <ToolIconBadge href="/tools/health/bmr" />기초대사량 계산기
       </h1>
       <p className="tp-lead">
         기초대사량과 하루 총 소비 칼로리 + <strong style={{ color: 'var(--text)' }}>운동일/휴식일별 목표 칼로리</strong> 자동.

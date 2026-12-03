@@ -54,7 +54,7 @@ export default function SupplementPage() {
   return (
     <ToolPage width={880} slug="/tools/health/supplement">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />영양제 중복 체크 계산기
+        <ToolIconBadge href="/tools/health/supplement" />영양제 중복 체크 계산기
       </h1>
       <p className="tp-lead">
         복용 중인 영양제 50종 자동 합산 → <strong style={{ color: 'var(--text)' }}>상한 초과·약물 상호작용</strong> 경고.

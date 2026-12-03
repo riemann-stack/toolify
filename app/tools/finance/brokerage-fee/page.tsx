@@ -146,7 +146,7 @@ export default function BrokerageFeePage() {
   return (
     <ToolPage width={760} slug="/tools/finance/brokerage-fee" article="v2">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />중개보수(복비) 계산기
+        <ToolIconBadge href="/tools/finance/brokerage-fee" />중개보수(복비) 계산기
       </h1>
       <p className="tp-lead">
         매매·전세·월세와 주택·주거용 오피스텔·토지·상가를 고르고 금액을 넣으면 <strong>법정 상한요율·한도액</strong>, 최대 중개보수와 부가세 포함액,

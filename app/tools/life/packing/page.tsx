@@ -169,7 +169,7 @@ export default function PackingPage() {
   return (
     <ToolPage width={880} slug="/tools/life/packing">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />여행 짐 계산기
+        <ToolIconBadge href="/tools/life/packing" />여행 짐 계산기
       </h1>
       <p className="tp-lead">
         일수·기온·세탁 가능·활동량으로 카테고리별 옷 개수 + <strong style={{ color: 'var(--text)' }}>최소·넉넉 2버전</strong>.

@@ -184,7 +184,7 @@ export default function DepositInterestPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/deposit-interest">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />예·적금 이자 계산기
+        <ToolIconBadge href="/tools/finance/deposit-interest" />예·적금 이자 계산기
       </h1>
       <p className="tp-lead">
         정기예금·정기적금의 세전 이자와 <strong>세금을 뗀 만기 수령액</strong>을 계산합니다. 이자소득세·지방소득세는 은행처럼 10원 미만을 버리고, 적금 금리를 예금 금리로 환산해 비교해 줍니다.

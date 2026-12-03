@@ -62,7 +62,7 @@ export default function JetLagPage() {
   return (
     <ToolPage width={760} slug="/tools/date/jet-lag">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />시차 적응 계산기
+        <ToolIconBadge href="/tools/date/jet-lag" />시차 적응 계산기
       </h1>
       <p className="tp-lead">
         여행 전·중·후 <strong style={{ color: 'var(--text)' }}>시차 적응 일정과 수면 타이밍</strong> 자동 가이드.

@@ -46,7 +46,7 @@ export default function SigFigsPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/sig-figs">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />유효숫자·과학적 표기 계산기
+        <ToolIconBadge href="/tools/edu/sig-figs" />유효숫자·과학적 표기 계산기
       </h1>
       <p className="tp-lead">
         측정값의 <strong style={{ color: 'var(--text)' }}>유효숫자를 판별·반올림</strong>하고,

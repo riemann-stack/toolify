@@ -116,7 +116,7 @@ export default function LadderPage() {
   return (
     <ToolPage width={880} slug="/tools/life/ladder">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />사다리타기
+        <ToolIconBadge href="/tools/life/ladder" />사다리타기
       </h1>
       <p className="tp-lead">
         캐릭터 16종 + 클릭·전체·역추적 공개 + <strong style={{ color: 'var(--text)' }}>결과 텍스트 복사</strong>. 진짜 한 번에 끝나는 사다리.

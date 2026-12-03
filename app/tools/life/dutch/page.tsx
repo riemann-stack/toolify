@@ -78,7 +78,7 @@ export default function DutchPage() {
   return (
     <ToolPage width={760} slug="/tools/life/dutch">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />더치페이 계산기
+        <ToolIconBadge href="/tools/life/dutch" />더치페이 계산기
       </h1>
       <p className="tp-lead">
         회식·여행 정산을 <strong style={{ color: 'var(--text)' }}>가장 적은 송금 횟수</strong>로. 술값 분리·개인 메뉴·카톡 공유.

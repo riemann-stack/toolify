@@ -41,7 +41,6 @@ export interface ToolMeta {
   verified?: ToolVerified
   method?: string              // (사람 입력) AboutTool '계산 기준' 서술
   group?: string               // (사람 입력) 허브 하위 분류 '급여·보험'
-  iconName?: string            // (사람 입력) UiIcon 이름. 없으면 분야 아이콘
   changelog?: ToolChange[]     // 최신순 — *Utils.ts 커밋(일괄 커밋 제외)
   example?: { label: string; value: string; unit: string; caption: string } // (사람 입력) 허브 대표 예시
   ymyl?: boolean               // 금융·건강 → AboutTool 4행
@@ -94,7 +93,6 @@ function parseMeta(slug: string, raw: unknown): ToolMeta | undefined {
     ...(verified && { verified }),
     ...(optStr(raw.method) && { method: raw.method as string }),
     ...(optStr(raw.group) && { group: raw.group as string }),
-    ...(optStr(raw.iconName) && { iconName: raw.iconName as string }),
     ...(changelog.length > 0 && { changelog }),
     ...(example && { example }),
     ymyl: raw.ymyl === true,

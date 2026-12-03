@@ -111,7 +111,7 @@ export default function VO2MaxPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/vo2max">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />VO₂ Max 계산기
+        <ToolIconBadge href="/tools/sports/vo2max" />VO₂ Max 계산기
       </h1>
       <p className="tp-lead">
         쿠퍼·1.5마일·락포트·노르웨이 등 <strong style={{ color: 'var(--text)' }}>6가지 방법</strong>으로 심폐 체력(VO₂max) 추정 + 동년배 5단계 등급 + 마라톤 예상 시간 + 강도별 트레이닝 페이스.

@@ -65,7 +65,7 @@ export default function CircuitSimulatorPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/circuit-simulator">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />옴의 법칙 계산기
+        <ToolIconBadge href="/tools/edu/circuit-simulator" />옴의 법칙 계산기
       </h1>
       <p className="tp-lead">
         직렬·병렬 회로 전압·전류·저항·전력 시각화 + <strong style={{ color: 'var(--text)' }}>단계별 풀이와 빈출 7문제</strong>.

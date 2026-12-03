@@ -101,7 +101,7 @@ export default function HardnessPage() {
   return (
     <ToolPage width={880} slug="/tools/unit/hardness">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />경도(Hardness) 변환기
+        <ToolIconBadge href="/tools/unit/hardness" />경도(Hardness) 변환기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>HRC·HRB·HV·HB·인장강도</strong> 동시 환산. ASTM E140 강철 표 기반. 칼덕·메이커·금속 가공용.

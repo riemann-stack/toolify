@@ -17,6 +17,7 @@ import { HomeStandards, HomePrinciples, HOME_FAQ } from '@/components/HomeIntro'
 import CollectionBanner from '@/components/CollectionBanner'
 import Faq from '@/components/Faq'
 import CatIcon from '@/components/CatIcon'
+import { ToolIconTile } from '@/components/ToolIcon'
 import UiIcon from '@/components/UiIcon'
 import { categories, type Tool } from '@/lib/tools'
 import { getFeaturedSlug } from '@/lib/collections'
@@ -148,7 +149,7 @@ export default function HomePage() {
 
             <Link className={styles.hmPreview} href="/tools/finance/salary" data-cat="finance" aria-label={`연봉 실수령액 계산기 예시 — 연봉 5,000만원이면 월 ${won(ex.netMonthly)}원`}>
               <span className={styles.hmPreviewTop}>
-                <span><span className="ui-chipIc ui-sm" aria-hidden="true"><CatIcon id="finance" size={16} /></span>연봉 실수령액 계산기</span>
+                <span><ToolIconTile href="/tools/finance/salary" size="sm" />연봉 실수령액 계산기</span>
                 <span className="ui-pill ui-pill-gray">예시</span>
               </span>
               <span className={styles.hmPreviewQ}>연봉 5,000만원이면 매달 통장에</span>
@@ -209,7 +210,7 @@ export default function HomePage() {
               if (!x) return null
               return (
                 <Link key={p.href} className={styles.hmPctC} href={p.href} data-cat={x.catId}>
-                  <span className={styles.hmPctT}><span className="ui-chipIc ui-sm" aria-hidden="true"><CatIcon id={x.catId} size={16} /></span>{x.tool.name}</span>
+                  <span className={styles.hmPctT}><ToolIconTile href={p.href} size="sm" />{x.tool.name}</span>
                   <span className={styles.hmPctQ}>{p.q}</span>
                   <span className={styles.hmPctS}>{p.src}</span>
                   <span className={styles.hmPctGo}>내 위치 보기<UiIcon name="arrow-r" size={16} /></span>
@@ -232,7 +233,7 @@ export default function HomePage() {
                 return (
                   <li key={p.href}>
                     <Link href={p.href} data-cat={x.catId}>
-                      <span className="ui-chipIc" aria-hidden="true"><CatIcon id={x.catId} size={20} /></span>
+                      <ToolIconTile href={p.href} />
                       <span className={styles.hmMonthB}><span>{p.hook}</span><b>{x.tool.name}</b></span>
                       <UiIcon name="chev-r" size={18} />
                     </Link>

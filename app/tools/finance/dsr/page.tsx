@@ -78,7 +78,7 @@ export default function DsrPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/dsr">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />DSR·LTV·스트레스DSR 계산기
+        <ToolIconBadge href="/tools/finance/dsr" />DSR·LTV·스트레스DSR 계산기
       </h1>
       <p className="tp-lead">
         연소득·기존 대출·집값·금리를 <strong style={{ color: 'var(--text)' }}>한 번만 입력</strong>하면 DSR·LTV·스트레스 DSR을 동시에 계산하고,

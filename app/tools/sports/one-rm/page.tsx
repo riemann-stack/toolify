@@ -151,7 +151,7 @@ export default function OneRMPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/one-rm">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />1RM &amp; 훈련 중량 계산기
+        <ToolIconBadge href="/tools/sports/one-rm" />1RM &amp; 훈련 중량 계산기
       </h1>
       <p className="tp-lead">
         5RM·8RM 기록으로 <strong style={{ color: 'var(--text)' }}>진짜 최대 무게</strong> 추정 + RPE 보정과 강도별 워밍업(2~6세트) 자동.

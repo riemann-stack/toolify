@@ -38,7 +38,7 @@ export default function SubstitutePage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/substitute">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />식재료 대체 계산기
+        <ToolIconBadge href="/tools/cooking/substitute" />식재료 대체 계산기
       </h1>
       <p className="tp-lead">
         버터가 없을 때, 고추장이 떨어졌을 때 — <strong style={{ color: 'var(--text)' }}>50+ 식재료 대체 비율</strong>과 비건·GF 옵션.

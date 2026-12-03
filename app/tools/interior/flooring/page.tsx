@@ -89,7 +89,7 @@ export default function FlooringPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/flooring">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />바닥재 계산기
+        <ToolIconBadge href="/tools/interior/flooring" />바닥재 계산기
       </h1>
       <p className="tp-lead">
         장판·강화마루·강마루·원목·데코타일 <strong style={{ color: 'var(--text)' }}>박스 수와 비용</strong> 견적.

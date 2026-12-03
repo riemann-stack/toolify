@@ -75,7 +75,7 @@ export default function BabyPorridgePage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/baby-porridge">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />이유식 배죽 물양 계산기
+        <ToolIconBadge href="/tools/cooking/baby-porridge" />이유식 배죽 물양 계산기
       </h1>
       <p className="tp-lead">
         10배죽부터 진밥까지 — <strong style={{ color: 'var(--text)' }}>불린쌀·생쌀·쌀가루·밥</strong> 어떤 기준이든 물양을 자동 계산. 큐브 소분 역산까지.

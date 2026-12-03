@@ -102,7 +102,7 @@ export default function UrlEncodePage() {
   return (
     <ToolPage width={880} slug="/tools/dev/url-encode">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />URL 인코더/디코더
+        <ToolIconBadge href="/tools/dev/url-encode" />URL 인코더/디코더
       </h1>
       <p className="tp-lead">
         URL 인코드/디코드 + URL 분해와 쿼리 파라미터 표 편집. <strong style={{ color: 'var(--text)' }}>UTM·추적 파라미터 일괄 정리</strong>.

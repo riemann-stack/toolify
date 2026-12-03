@@ -137,7 +137,7 @@ export default function LlmVramPage() {
   return (
     <ToolPage width={760} slug="/tools/dev/llm-vram">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />로컬 LLM VRAM 계산기
+        <ToolIconBadge href="/tools/dev/llm-vram" />로컬 LLM VRAM 계산기
       </h1>
       <p className="tp-lead">
         이 모델, 내 GPU에 돌아갈까? — <strong style={{ color: 'var(--text)' }}>양자화별 가중치 + KV 캐시 + 오버헤드</strong>를 llama.cpp 실측 기준으로.

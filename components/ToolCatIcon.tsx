@@ -2,7 +2,7 @@
    ─ 기본(variant 생략) = 기존과 같은 '분야색 아이콘만' 렌더 — 호출부 4곳 호환.
    ─ 스펙 §12: 분야 아이콘은 .ui-chipIc(soft 배경 + base 아이콘) 안에 두는 것이 원칙 → 새 코드는 variant="chip" | "chip-sm".
    ─ 클라이언트 컴포넌트(HomeClient·ToolsBrowser)에서도 쓰이므로 lib/toolMeta(서버 전용 JSON)를 import하지 않는다
-     — 도구별 아이콘(toolMeta.iconName)은 서버 컴포넌트(RelatedTools·ToolHeader)에서만 쓴다. */
+     — 도구별 선 아이콘은 서버 컴포넌트면 components/ToolIcon, 클라이언트면 components/ToolIconUse(스프라이트). */
 import { categories } from '@/lib/tools'
 import CatIcon from './CatIcon'
 

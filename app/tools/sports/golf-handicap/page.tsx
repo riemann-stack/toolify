@@ -106,7 +106,7 @@ export default function GolfHandicapPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/golf-handicap">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />골프 핸디캡 계산기
+        <ToolIconBadge href="/tools/sports/golf-handicap" />골프 핸디캡 계산기
       </h1>
       <p className="tp-lead">
         WHS 핸디캡·코스 핸디캡·스태블포드 + 라운드 자동 저장으로 <strong style={{ color: 'var(--text)' }}>발전 추이</strong>까지.

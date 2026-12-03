@@ -3,6 +3,8 @@
    (구 잉크 다크 블록·면책 밴드 폐기 — 면책은 하단 .ftLegal 한 문단) */
 .ft {
   margin-top: 80px;
+  padding-left: var(--safe-left, 0px);  /* 가로로 돌린 아이폰 — 카메라 쪽 안전 영역(배경은 끝까지) */
+  padding-right: var(--safe-right, 0px);
   background: var(--bg2);
   border-top: 1px solid var(--border);
   word-break: keep-all;

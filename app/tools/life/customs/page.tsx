@@ -138,7 +138,7 @@ export default function CustomsPage() {
   return (
     <ToolPage width={880} slug="/tools/life/customs">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />관부가세 계산기
+        <ToolIconBadge href="/tools/life/customs" />관부가세 계산기
       </h1>
       <p className="tp-lead">
         미국·중국·유럽·일본 직구 면세 한도(물품가격 기준) + 29개 품목 관세율·부가세·개소세·주세. <strong style={{ color: 'var(--text)' }}>간이 예상세액</strong> (HS·원산지·FTA 미반영).

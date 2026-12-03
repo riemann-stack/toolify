@@ -30,7 +30,7 @@
 }
 .heroSticky {
   position: sticky;
-  top: 8px;
+  top: calc(var(--sticky-top) + 8px); /* 헤더 바로 아래(헤더가 숨으면 화면 위로) — 예전 8px은 헤더 뒤에 가려졌다 */
   z-index: 10;
   backdrop-filter: blur(6px);
   background: rgba(240, 247, 255, 0.92);

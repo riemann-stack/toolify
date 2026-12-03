@@ -104,7 +104,7 @@ export default function SeverancePage() {
   return (
     <ToolPage width={880} slug="/tools/finance/severance">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />퇴직금 실수령액 계산기
+        <ToolIconBadge href="/tools/finance/severance" />퇴직금 실수령액 계산기
       </h1>
       <p className="tp-lead">
         입사·퇴사일과 3개월 급여로 <strong style={{ color: 'var(--text)' }}>퇴직금·퇴직소득세·실수령</strong> 자동. DB/DC/IRP 4모드.

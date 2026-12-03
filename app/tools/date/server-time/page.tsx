@@ -63,7 +63,7 @@ export default function ServerTimePage() {
   return (
     <ToolPage width={760} slug="/tools/date/server-time">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />실시간 서버 시간
+        <ToolIconBadge href="/tools/date/server-time" />실시간 서버 시간
       </h1>
       <p className="tp-lead">
         수강신청·티켓팅을 위한 <strong style={{ color: 'var(--text)' }}>NTP 동기화 KST를 밀리초</strong>로. 카운트다운·알림음 포함.

@@ -94,7 +94,7 @@ export default function RecipePage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/recipe">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />레시피 비율 계산기
+        <ToolIconBadge href="/tools/cooking/recipe" />레시피 비율 계산기
       </h1>
       <p className="tp-lead">
         인분만 바꾸면 모든 재료가 <strong style={{ color: 'var(--text)' }}>비례 자동</strong>. 큰술↔g↔ml 환산과 장보기 리스트까지.

@@ -266,7 +266,7 @@ export default function JsonPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/json">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />JSON 포맷터
+        <ToolIconBadge href="/tools/dev/json" />JSON 포맷터
       </h1>
       <p className="tp-lead">
         JSON 정렬·압축·검증·트리 뷰 + <strong style={{ color: 'var(--text)' }}>TypeScript 인터페이스 자동</strong> + YAML/CSV 변환.

@@ -86,7 +86,7 @@ export default function MorseCodePage() {
   return (
     <ToolPage width={760} slug="/tools/art/morse-code">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />모스 부호 · NATO 변환기
+        <ToolIconBadge href="/tools/art/morse-code" />모스 부호 · NATO 변환기
       </h1>
       <p className="tp-lead">
         텍스트 ↔ <strong style={{ color: 'var(--text)' }}>모스 부호</strong>를 한글·영문으로 양방향 변환하고 <strong style={{ color: 'var(--text)' }}>소리로 재생</strong>합니다. NATO 음성 문자 철자 변환까지.

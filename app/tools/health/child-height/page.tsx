@@ -79,7 +79,7 @@ export default function ChildHeightPage() {
   return (
     <ToolPage width={760} slug="/tools/health/child-height">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />자녀 예상 키 계산기
+        <ToolIconBadge href="/tools/health/child-height" />자녀 예상 키 계산기
       </h1>
       <p className="tp-lead">
         아버지·어머니 키만 입력하면 <strong style={{ color: 'var(--text)' }}>중간부모키(MPH) 공식</strong>으로 아들·딸의 예상 성인 키와 ±8.5cm 범위를 계산합니다. 통계적 추정이며 의학 진단이 아닙니다.

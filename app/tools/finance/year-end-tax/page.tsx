@@ -146,7 +146,7 @@ export default function YearEndTaxPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/year-end-tax">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />연말정산 환급·추가납부 시뮬레이터
+        <ToolIconBadge href="/tools/finance/year-end-tax" />연말정산 환급·추가납부 시뮬레이터
       </h1>
       <p className="tp-lead">
         총급여와 신용카드·연금저축·의료비·월세 등 공제를 넣으면 <strong style={strong}>결정세액과 기납부세액을 비교</strong>해 예상 환급·추가납부액을 추정합니다. 2026년 귀속 소득(2027년 1~2월 연말정산) 기준입니다.

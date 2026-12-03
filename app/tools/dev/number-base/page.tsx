@@ -109,7 +109,7 @@ export default function NumberBasePage() {
   return (
     <ToolPage width={760} slug="/tools/dev/number-base">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />진법 변환기
+        <ToolIconBadge href="/tools/dev/number-base" />진법 변환기
       </h1>
       <p className="tp-lead">
         2·8·10·16진 변환 + 비트 시각화 + <strong style={{ color: 'var(--text)' }}>2의 보수·ASCII·비트 연산</strong>.

@@ -118,7 +118,7 @@ export default function NutsPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/nuts">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />견과류 섭취량 계산기
+        <ToolIconBadge href="/tools/cooking/nuts" />견과류 섭취량 계산기
       </h1>
       <p className="tp-lead">
         12종 견과류 일일 권장 알 수·칼로리·영양소. 알레르기 필터와 <strong style={{ color: 'var(--text)' }}>셀레늄 자동 경고</strong>.

@@ -4,24 +4,45 @@
    z-index 층위(기존 유지 — 도구별 fixed/sticky UI와의 겹침 순서 보존):
      헤더 300 > 검색 패널 290 > 드로어 250 > 하단 탭바 200 ── */
 
-/* ═════════ 헤더 ═════════ */
+/* ═════════ 헤더 ═════════
+   안전 영역: 위(상태 표시줄·카메라)만큼 padding-top, 좌우(가로로 돌렸을 때 카메라 쪽)만큼 .navIn 여백 — 아이폰 듀오 접은 화면의
+   오른쪽 위 카메라가 검색·메뉴 버튼을 가렸다(2026-12-03). 높이: --header-h = 막대(--header-bar 64/56) + --safe-top */
 .nav {
   position: sticky;
   top: 0;
   z-index: 300;
+  padding-top: var(--safe-top, 0px);
   background: rgba(255, 253, 248, 0.94); /* = --bg2 종이 카드색, 반투명 */
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   box-shadow: inset 0 -1px 0 var(--border);
   word-break: keep-all;
+  transition: transform 240ms var(--motion-ease-out);
 }
 .nav[data-cat] { box-shadow: inset 0 -3px 0 var(--c, var(--border)); }
+/* 헤더 숨김 — 내릴 때 숨고 올릴 때 나타난다(≤900, useHideOnScroll이 <html data-nav-hidden>).
+   키보드 포커스(Tab)가 헤더로 들어오면 다시 보인다. '동작 줄이기'면 미끄러지지 않고 바로 바뀐다 */
+html[data-nav-hidden] .nav:not(:has(:focus-visible)) { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+/* 상태 표시줄 가림막 — 헤더가 숨어도 시계·카메라 밑으로 글이 지나가지 않게. 안전 영역이 0이면(일반 사파리·데스크톱) 높이 0 */
+.navSafe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-top, 0px);
+  z-index: 301;
+  background: rgba(255, 253, 248, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  pointer-events: none;
+}
 
 .navIn {
   max-width: var(--w-shell, 1156px);
   margin: 0 auto;
-  height: var(--header-h, 64px);
-  padding: 0 24px;
+  height: var(--header-bar, 64px);
+  padding: 0 max(24px, var(--safe-right, 0px)) 0 max(24px, var(--safe-left, 0px));
   display: flex;
   align-items: center;
   gap: 28px;
@@ -137,7 +158,7 @@
 @media (max-width: 900px) {
   .navMenu, .navSearch { display: none; }
   .navIcons { display: flex; }
-  .navIn { padding: 0 6px 0 16px; }
+  .navIn { padding: 0 max(6px, var(--safe-right, 0px)) 0 max(16px, var(--safe-left, 0px)); }
 }
 
 /* ═════════ 공용 조각 ═════════ */
@@ -149,7 +170,7 @@
   padding: 4px;
   border-radius: var(--radius-xs, 6px);
   background: var(--c-soft, var(--bg3));
-  color: var(--c, var(--muted));
+  color: var(--c-ink, var(--muted)); /* 도구 선 아이콘은 분야 잉크색(분야 기본색보다 또렷) */
 }
 .chip svg { display: block; }
 
@@ -248,7 +269,7 @@
 .searchBarIn {
   max-width: var(--w-shell, 1156px);
   margin: 0 auto;
-  padding: 16px 24px 8px;
+  padding: 16px max(24px, var(--safe-right, 0px)) 8px max(24px, var(--safe-left, 0px));
 }
 .searchKbd {
   flex-shrink: 0;
@@ -351,6 +372,9 @@
   background: var(--bg);
   animation: slideDown 0.2s ease;
   word-break: keep-all;
+  /* 가로로 돌렸을 때 카메라 쪽 안전 영역 */
+  padding-left: var(--safe-left, 0px);
+  padding-right: var(--safe-right, 0px);
 }
 
 /* 상단 고정: 검색 + [메뉴 | 최근·즐겨찾기] 탭 */
@@ -618,6 +642,6 @@
 
 /* ═════════ 반응형 ═════════ */
 @media (max-width: 640px) {
-  .searchBarIn { padding: 12px 16px 8px; }
+  .searchBarIn { padding: 12px max(16px, var(--safe-right, 0px)) 8px max(16px, var(--safe-left, 0px)); }
   .searchKbd { display: none; }
 }

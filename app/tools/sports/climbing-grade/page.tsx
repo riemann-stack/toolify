@@ -44,7 +44,7 @@ export default function ClimbingGradePage() {
   return (
     <ToolPage width={760} slug="/tools/sports/climbing-grade">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />클라이밍 등급 변환기
+        <ToolIconBadge href="/tools/sports/climbing-grade" />클라이밍 등급 변환기
       </h1>
       <p className="tp-lead">
         볼더링 <strong style={{ color: 'var(--text)' }}>V등급 ↔ Font</strong>, 루트 <strong style={{ color: 'var(--text)' }}>YDS ↔ French ↔ UIAA</strong> 난이도를 한 번에 환산.

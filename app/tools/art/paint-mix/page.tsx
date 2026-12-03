@@ -80,7 +80,7 @@ export default function PaintMixPage() {
   return (
     <ToolPage width={880} slug="/tools/art/paint-mix">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />색상 혼합 계산기
+        <ToolIconBadge href="/tools/art/paint-mix" />색상 혼합 계산기
       </h1>
       <p className="tp-lead">
         수채·아크릴·유화·잉크 안료 혼합 시뮬 + ml/g 환산 + <strong style={{ color: 'var(--text)' }}>ΔE 매칭과 30+ 인기 레시피</strong>.

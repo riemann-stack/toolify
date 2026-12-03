@@ -68,7 +68,7 @@ export default function CleaningPage() {
   return (
     <ToolPage width={760} slug="/tools/life/cleaning">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />상황별 청소 세제 계산기
+        <ToolIconBadge href="/tools/life/cleaning" />상황별 청소 세제 계산기
       </h1>
       <p className="tp-lead">
         상황만 고르면 <strong style={{ color: 'var(--text)' }}>맞는 세제·정확한 희석량·사용법</strong>을 자동으로. <strong style={{ color: 'var(--text)' }}>섞으면 위험한 조합</strong>까지 안전하게.

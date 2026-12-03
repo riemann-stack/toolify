@@ -65,7 +65,7 @@ export default function CarbLoadingPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/carb-loading">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />카보로딩 계산기
+        <ToolIconBadge href="/tools/sports/carb-loading" />카보로딩 계산기
       </h1>
       <p className="tp-lead">
         마라톤 대회 전 <strong style={{ color: 'var(--text)' }}>하루 탄수화물 목표량과 날짜별 플랜</strong> + 밥·바나나·젤 음식 환산.

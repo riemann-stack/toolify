@@ -16,7 +16,7 @@
 ## 도구 페이지 구조 (새 도구는 app/tools/finance/salary/page.tsx 모양을 따른다)
 ```
 <ToolPage width={760|880} slug="/tools/<cat>/<slug>">
-  <h1 className="tp-h1"><ToolIconBadge catId="<cat>" />도구명</h1>
+  <h1 className="tp-h1"><ToolIconBadge href="/tools/<cat>/<slug>" />도구명</h1>   ← 그 도구의 선 아이콘(tests/tool-icons.test.mts가 href를 확인)
   <p className="tp-lead">무엇을 넣으면 무엇이 나오는지 1~2문장</p>
   <UpdatedMeta date="2026년 9월" basis="…" sources={[{ label, href }]} />   ← toolMeta(기준일·출처)의 데이터 원천
   <XxxClient />
@@ -49,11 +49,15 @@
 - 움직임(2026-12~, 주주트립과 같은 값): 토큰 `--motion-press`(100ms)·`--motion-press-scale`(0.97, 마우스 화면 0.98)·`--motion-ease-out`·`--motion-spring-small-*`·`--motion-number`(450ms). 움직이는 것은 transform·scale·opacity뿐. 누름 반응은 globals.css가 도구 영역(`[data-tool-region]`)의 button·role=button·role=tab에 자동으로 건다(특이도 0, `scale` 속성) — 모듈이 transition을 정해 두었으면 그 목록에 scale을 넣어야 부드럽게 움직이고, 빼려면 `scale: none`. '동작 줄이기'면 크기 대신 옅어진다.
 - 솔리드 버튼 배경은 `--accent-strong` + 흰 글자. UI 키트는 전역 `ui-` 클래스(`app/styles/ui.css`).
 - 하단 고정 UI(토스트·스티키 바)는 모바일 하단 탭바 높이만큼 띄운다: `bottom: calc(var(--bottom-nav-h, 0px) + Npx)`.
+- 헤더·안전 영역(2026-12, 아이폰 듀오 카메라): `viewportFit: 'cover'`라 화면이 상태 표시줄·카메라 아래까지 들어간다. 헤더는 `--safe-top`만큼 내려 그리고(`--header-h` = 막대 `--header-bar` + 안전 영역), 본문·푸터·하단 탭은 `--safe-left/right`만큼 들인다. 휴대폰(≤900px)에서는 내리면 헤더가 숨고 올리면 나타난다(`components/useHideOnScroll` → `<html data-nav-hidden>`, 메뉴·검색이 열려 있거나 맨 위 120px 안이면 숨기지 않음). 헤더 아래 붙는 sticky 바는 `top: var(--sticky-top)`(헤더가 숨으면 안전 영역 높이로 바뀐다) — `top: 0`·`var(--header-h)`를 직접 쓰지 않는다.
 
 ## 공용 컴포넌트
 - FAQ: `<Faq items={FAQ_LD} />` (JSON-LD+화면 동시 렌더). 면책: `<Disclaimer variant sources open>` — 계산기 위(도구 영역)에서는 `open` 쓰지 않기(모바일 첫 화면에서 입력칸이 밀림). 구분선: `<GuideDivider />`. 시간 민감 수치: `<UpdatedMeta>` (기준일+공식 출처 필수).
 - 표는 `.tableScroll` 래퍼 또는 `<DataFigure>` (가로 스크롤+섀도 힌트). html/body가 `overflow-x: clip`이라 넘친 요소는 스크롤되지 않고 잘린다 — 360px에서 확인.
 - `ResultHero`(주 결과, `role="status"` 포함) · `Callout` · `RelatedTools` · `SourceNotes`(ToolPage가 자동 삽입).
+- 도구 아이콘(2026-12): 도구마다 다른 선 아이콘 — 레지스트리 `lib/tools.ts`의 `lineIcon`(Tabler Icons outline 이름, MIT) 하나가 원천이고 경로는 `lib/toolIconPaths.ts`(라이선스 전문 포함). 서버 컴포넌트는 `components/ToolIcon`(`ToolIconTile href size="sm|md|lg"` — 분야 색 칩), 클라이언트 컴포넌트는 스프라이트 `public/icons/tools.svg`를 `components/ToolIconUse`로 쓴다(경로 표를 클라이언트 번들에 넣지 않는다). 새 도구는 아직 안 쓴 아이콘을 골라 표에 경로를 더하고 `npx tsx scripts/build-tool-icons.mts` — `tests/tool-icons.test.mts`가 누락·중복·스프라이트 동기화·'use client' import를 확인한다. 분야 아이콘(`CatIcon`)은 분야 자체(분야 카드·분야 머리)에만.
+- 분야 목록 카드(`components/CategoryView`): 도구 아이콘 + 이름 + 설명 2줄. 메타 줄은 카드마다 다른 것만(검산 표시·최근 30일 안 업데이트) — 모든 카드에 같은 문구('기준 점검' 등)를 넣지 않는다.
+- 앱 아이콘(2026-12): 홈 화면·설치 아이콘(`public/icon-192·512·512-maskable.png`, `app/apple-icon.png`)과 탭 아이콘(`app/favicon.ico`·`app/icon.svg` = 헤더 로고)은 `scripts/build-app-icons.mts`가 토큰으로 그린다(코발트 잉크 바탕 + 종이 영수증). 손으로 바꾸지 말고 스크립트를 고쳐 다시 만든다 — `tests/app-icons.test.mts`가 크기·불투명을 확인.
 - 영수증 결과(2026-12): 주 결과 컨테이너에 전역 클래스 `ui-receipt`(아래 끝 톱니 + 절취선, 모듈의 배경·테두리를 덮어 한 모양으로) + 큰 숫자는 `<RollingNumber value="3,506,176" />`(값 문자열, 바뀌면 자릿수가 굴러간다. 첫 그림은 평범한 글자 → 하이드레이션 뒤 띠로, 띠의 0~9는 CSS content라 textContent·색인에 안 섞임, `data-rn`을 레일 미니 결과가 읽는다). 단위는 RollingNumber 밖 형제 span(숫자 안에서는 줄을 바꾸지 않고 끝의 단어 잇기 문자가 단위를 붙여 둔다. 숫자만 한 줄인 결과 카드는 `wrap`). 결과 큰 숫자 클래스는 `var(--font-num)` 500, 글자 그림자(text-shadow) 금지(자릿수 칸이 네모로 자른다). 화면에 도장은 찍지 않는다(공유 이미지에만). 전 도구에 붙였다(2026-12) — 결과가 한 장으로 모이지 않는 도구(단위 변환 목록·편집기·인코더·타이머·게임·실시간 시계·체크리스트·참고표·시뮬레이터)는 붙이지 않는다. 상태 색 배경은 영수증이 덮으므로 상태는 숫자 색·배지·제목으로 보인다. 새 도구도 주 결과에 `ui-receipt` + `RollingNumber` + 숫자 클래스 `var(--font-num)` 500.
 - 홈 화면 추가(2026-12): `<AddToHomeGuide title lead prepare? prepareLabel?>` — 기기별 방법(아이폰 사파리 공유 → 홈 화면에 추가 / 안드로이드 ⋮ / 설치 창이 오면 [앱으로 설치]). `prepare`는 지금 주소에 입력값을 담는 함수(history.replaceState) — 아이폰 홈 화면 아이콘은 지금 주소로 열릴 수 있고, 홈 화면 앱은 사파리와 저장 공간이 따로라(WebKit 181849) 날짜를 주소에 담아 두는 편이 안전하다. 전역일(`?e=&s=`)·D-day(`?t=이름&d=YYYY-MM-DD`)·보관함에 붙어 있다.
 - 결과 공유(2026-12): `<ShareResult card path params text fileName note?>` — 결과 아래 [결과 이미지 공유][링크 공유][링크 복사]. 이미지는 `lib/shareCard.ts`가 사이트 토큰으로 그리는 1080×1350 영수증 카드(결과가 바뀌면 미리 그려 두고 누르는 순간 공유 시트로 — 사파리 제한). 링크 쿼리는 도구가 `useUrlParams`(`components/useUrlParams.ts`, 마운트 뒤 1회·허용 값만, localStorage 복원 effect보다 뒤에 선언)로 읽는다. 개인 금액(자산·연봉 등)·몸무게는 card·params에 넣지 않고 note로 알린다. 지금 붙은 도구: 키·몸무게·체력·결혼 나이·출퇴근 시간 백분위·자산 순위·화폐가치·전역일.

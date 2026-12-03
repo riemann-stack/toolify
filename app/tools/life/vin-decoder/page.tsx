@@ -60,7 +60,7 @@ export default function VinDecoderPage() {
   return (
     <ToolPage width={880} slug="/tools/life/vin-decoder">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />차대번호(VIN) 해석기
+        <ToolIconBadge href="/tools/life/vin-decoder" />차대번호(VIN) 해석기
       </h1>
       <p className="tp-lead">
         17자리 차대번호를 자리별로 분해해 <strong style={{ color: 'var(--text)' }}>제조국·제조사·연식·공장</strong>을 해석합니다.

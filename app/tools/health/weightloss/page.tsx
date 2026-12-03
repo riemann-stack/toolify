@@ -118,7 +118,7 @@ export default function WeightLossPage() {
   return (
     <ToolPage width={760} slug="/tools/health/weightloss">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />체중 감량 기간 계산기
+        <ToolIconBadge href="/tools/health/weightloss" />체중 감량 기간 계산기
       </h1>
       <p className="tp-lead">
         목표 체중까지 며칠 — <strong style={{ color: 'var(--text)' }}>안전 감량 속도</strong>로 계산하고, 정체기·요요 방지 가이드까지. 식단·운동 칼로리 자동 분리.

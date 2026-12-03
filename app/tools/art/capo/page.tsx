@@ -35,7 +35,7 @@ export default function CapoPage() {
   return (
     <ToolPage width={760} slug="/tools/art/capo">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />기타 카포 계산기
+        <ToolIconBadge href="/tools/art/capo" />기타 카포 계산기
       </h1>
       <p className="tp-lead">
         원곡 키와 카포 위치로 <strong style={{ color: 'var(--text)' }}>변환된 코드</strong> + 쉬운 코드 추천.

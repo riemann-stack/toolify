@@ -47,7 +47,7 @@ export default function BakerPercentPage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/baker-percent">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />베이커 퍼센트 계산기
+        <ToolIconBadge href="/tools/cooking/baker-percent" />베이커 퍼센트 계산기
       </h1>
       <p className="tp-lead">
         밀가루 100% 기준 모든 재료 비율 자동 + <strong style={{ color: 'var(--text)' }}>수분율·르방</strong>. 빵 종류별 프리셋 8종.

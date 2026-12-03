@@ -123,7 +123,7 @@ export default function FreelanceTaxPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/freelance-tax">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />프리랜서 종합소득세 계산기
+        <ToolIconBadge href="/tools/finance/freelance-tax" />프리랜서 종합소득세 계산기
       </h1>
       <p className="tp-lead">
         업종별 단순경비율·8단계 누진세 자동 + <strong style={{ color: 'var(--text)' }}>노란우산·연금 절세 시나리오</strong> 5종 비교.

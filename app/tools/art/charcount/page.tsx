@@ -49,7 +49,7 @@ export default function CharCountPage() {
   return (
     <ToolPage width={760} slug="/tools/art/charcount">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />글자수 세기
+        <ToolIconBadge href="/tools/art/charcount" />글자수 세기
       </h1>
       <p className="tp-lead">
         공백 포함·제외 <strong style={{ color: 'var(--text)' }}>실시간 카운트</strong>. SNS·자소서·논문 글자 수 체크.

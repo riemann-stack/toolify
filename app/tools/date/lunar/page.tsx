@@ -54,7 +54,7 @@ export default function LunarPage() {
   return (
     <ToolPage width={760} slug="/tools/date/lunar">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />양력 음력 변환기
+        <ToolIconBadge href="/tools/date/lunar" />양력 음력 변환기
       </h1>
       <p className="tp-lead">
         양력 ↔ 음력 자유 변환 + <strong style={{ color: 'var(--text)' }}>60갑자 간지·띠</strong> 자동.

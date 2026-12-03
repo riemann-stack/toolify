@@ -145,7 +145,7 @@ export default function TirePressurePage() {
   return (
     <ToolPage width={760} slug="/tools/unit/tire-pressure">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />타이어 계산기
+        <ToolIconBadge href="/tools/unit/tire-pressure" />타이어 계산기
       </h1>
       <p className="tp-lead">
         공기압(psi·kPa·bar) 변환·체크 + <strong style={{ color: 'var(--text)' }}>규격 해석·인치업</strong>·트레드 마모·DOT 제조주차까지 한 번에.

@@ -81,7 +81,7 @@ export default function AcCapacityPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/ac-capacity">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />에어컨 평형 계산기
+        <ToolIconBadge href="/tools/interior/ac-capacity" />에어컨 평형 계산기
       </h1>
       <p className="tp-lead">
         면적·향·층수·단열을 반영한 <strong style={{ color: 'var(--text)' }}>추천 평형</strong> + BTU·W 환산.

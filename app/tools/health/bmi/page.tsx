@@ -95,7 +95,7 @@ export default function BmiPage() {
   return (
     <ToolPage width={760} slug="/tools/health/bmi">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />BMI 계산기
+        <ToolIconBadge href="/tools/health/bmi" />BMI 계산기
       </h1>
       <p className="tp-lead">
         키·몸무게로 비만도와 정상 체중 범위. <strong style={{ color: 'var(--text)' }}>허리둘레·체지방률 추정</strong>까지 한 화면에.

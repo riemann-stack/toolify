@@ -113,7 +113,7 @@ export default function LottoPage() {
   return (
     <ToolPage width={880} slug="/tools/life/lotto">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />로또 번호 생성기
+        <ToolIconBadge href="/tools/life/lotto" />로또 번호 생성기
       </h1>
       <p className="tp-lead">
         8가지 생성 모드 + 번호 통계 분석 + 가상 추첨으로 <strong style={{ color: 'var(--text)' }}>1등 체감</strong>까지.

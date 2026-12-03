@@ -145,7 +145,7 @@ export default function KnitGaugePage() {
   return (
     <ToolPage width={880} slug="/tools/art/knit-gauge">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />뜨개질 게이지 계산기
+        <ToolIconBadge href="/tools/art/knit-gauge" />뜨개질 게이지 계산기
       </h1>
       <p className="tp-lead">
         10×10cm 게이지로 패턴 코·단수 변환 + 한국 사이즈별 코 계산·<strong style={{ color: 'var(--text)' }}>늘림 균등 분배</strong>.

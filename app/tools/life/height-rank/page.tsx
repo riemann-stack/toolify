@@ -61,7 +61,7 @@ export default function HeightRankPage() {
   return (
     <ToolPage width={760} slug="/tools/life/height-rank">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />키 백분위 계산기
+        <ToolIconBadge href="/tools/life/height-rank" />키 백분위 계산기
       </h1>
       <p className="tp-lead">
         내 키, 한국에서 <strong style={{ color: 'var(--text)' }}>상위 몇 %</strong>일까? 사이즈코리아 8차 실측 통계로 100명 중 몇 번째인지 확인.

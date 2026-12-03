@@ -84,7 +84,7 @@ export default function OgPreviewPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/og-preview">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />OG 미리보기 시뮬레이터
+        <ToolIconBadge href="/tools/dev/og-preview" />OG 미리보기 시뮬레이터
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>카카오톡·페이스북·X·LinkedIn·Slack</strong>에서 공유했을 때 어떻게 보일지 한 화면에. 메타태그 검증 + 코드 생성까지.

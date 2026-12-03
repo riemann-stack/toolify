@@ -77,7 +77,7 @@ export default function CronPage() {
   return (
     <ToolPage width={760} slug="/tools/dev/cron">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />Cron 표현식 생성기·해석기
+        <ToolIconBadge href="/tools/dev/cron" />Cron 표현식 생성기·해석기
       </h1>
       <p className="tp-lead">
         크론 표현식을 입력하면 <strong style={{ color: 'var(--text)' }}>한국어 한 줄 해석</strong>과 다음 실행 시각을 보여줍니다.

@@ -117,7 +117,7 @@ export default function NationalPensionPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/national-pension">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />국민연금 예상 수령액 계산기
+        <ToolIconBadge href="/tools/finance/national-pension" />국민연금 예상 수령액 계산기
       </h1>
       <p className="tp-lead">
         가입기간·평균소득·출생연도를 넣으면 노령연금 월 예상액을 <strong style={strong}>공단 간단계산 산식</strong>으로 추정합니다. 조기수령 감액·연기연금 가산, 부양가족연금까지 한 번에 비교합니다.

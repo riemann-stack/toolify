@@ -14,7 +14,7 @@ import { COLLECTIONS, getCollection, isCollectionIndexable } from '@/lib/collect
 import { categories } from '@/lib/tools'
 import CollectionIcon from '@/components/CollectionIcon'
 import { collectionCatId, collectionStats, liveSteps } from '@/components/CollectionBanner'
-import CatIcon from '@/components/CatIcon'
+import { ToolIconTile } from '@/components/ToolIcon'
 import UiIcon from '@/components/UiIcon'
 import { SITE_OPERATOR } from '@/components/SiteJsonLd'
 import { ArticleSheet } from '@/components/Article'
@@ -132,7 +132,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
                   return (
                     <li key={t.href}>
                       <Link href={t.href} className={styles.clTool} data-cat={cat?.id}>
-                        <span className="ui-chipIc ui-sm" aria-hidden="true">{cat && <CatIcon id={cat.id} size={16} />}</span>
+                        <ToolIconTile href={t.href} size="sm" />
                         <span><b>{t.name}</b><small>{t.desc}</small></span>
                         <UiIcon name="chev-r" size={18} />
                       </Link>

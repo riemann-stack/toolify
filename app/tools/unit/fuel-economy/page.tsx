@@ -66,7 +66,7 @@ export default function FuelEconomyPage() {
   return (
     <ToolPage width={760} slug="/tools/unit/fuel-economy">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />연비 변환기
+        <ToolIconBadge href="/tools/unit/fuel-economy" />연비 변환기
       </h1>
       <p className="tp-lead">
         km/L·L/100km·mpg 변환 + 전기차 전비와 <strong style={{ color: 'var(--text)' }}>연료별 100km 비용</strong> 비교.

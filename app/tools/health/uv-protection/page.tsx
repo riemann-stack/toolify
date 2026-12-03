@@ -81,7 +81,7 @@ export default function UvProtectionPage() {
   return (
     <ToolPage width={760} slug="/tools/health/uv-protection">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />자외선 지수 계산기
+        <ToolIconBadge href="/tools/health/uv-protection" />자외선 지수 계산기
       </h1>
       <p className="tp-lead">
         오늘 UV 지수와 내 피부 타입 기준 <strong style={{ color: 'var(--text)' }}>일광화상 위험 시간</strong> + SPF 차단제 권장.

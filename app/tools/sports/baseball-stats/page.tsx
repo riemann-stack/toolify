@@ -67,7 +67,7 @@ export default function BaseballStatsPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/baseball-stats">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />야구 타율 계산기
+        <ToolIconBadge href="/tools/sports/baseball-stats" />야구 타율 계산기
       </h1>
       <p className="tp-lead">
         타율·출루율·장타율·OPS·ERA·WHIP 즉시 계산 + <strong style={{ color: 'var(--text)' }}>KBO 평균 비교</strong>.

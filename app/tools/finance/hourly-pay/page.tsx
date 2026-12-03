@@ -197,7 +197,7 @@ export default function HourlyPayPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/hourly-pay">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />알바 급여·주휴수당 계산기
+        <ToolIconBadge href="/tools/finance/hourly-pay" />알바 급여·주휴수당 계산기
       </h1>
       <p className="tp-lead">
         시급과 근무시간으로 <strong>주휴수당·주급·월 예상 급여</strong>를 계산합니다. {PREMIUM_MIN_WORKERS}인 이상 사업장의 연장·야간·휴일 가산수당, 휴게시간 점검, {BIZ_PCT}·4대보험 공제 후 실수령과 최저임금 위반 여부까지 함께 보여 줍니다.

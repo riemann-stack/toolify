@@ -98,7 +98,7 @@ export default function SleepDebtPage() {
   return (
     <ToolPage width={880} slug="/tools/health/sleep-debt">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />수면 부채 트래커
+        <ToolIconBadge href="/tools/health/sleep-debt" />수면 부채 트래커
       </h1>
       <p className="tp-lead">
         지난 7·14·30일 누적 수면 부족 시간 + <strong style={{ color: 'var(--text)' }}>회복까지 며칠 더 자야 0</strong>이 되는지 자동.

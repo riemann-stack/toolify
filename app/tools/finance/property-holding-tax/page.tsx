@@ -120,7 +120,7 @@ export default function PropertyHoldingTaxPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/property-holding-tax">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />주택 보유세 계산기
+        <ToolIconBadge href="/tools/finance/property-holding-tax" />주택 보유세 계산기
       </h1>
       <p className="tp-lead">
         공시가격을 넣으면 <strong style={strong}>재산세와 종합부동산세</strong>를 한 번에 추정합니다. 도시지역분·지방교육세·농어촌특별세까지 분해해 보여주고, 1세대 1주택 특례세율·12억 공제·고령자/장기보유 세액공제를 2026년 기준으로 반영합니다.

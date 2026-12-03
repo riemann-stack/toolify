@@ -148,7 +148,7 @@ export default function UnemploymentBenefitPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/unemployment-benefit">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />실업급여(구직급여) 계산기
+        <ToolIconBadge href="/tools/finance/unemployment-benefit" />실업급여(구직급여) 계산기
       </h1>
       <p className="tp-lead">
         퇴직 전 3개월 급여와 이직 당시 나이·고용보험 가입기간으로 2026년 구직급여가 <strong style={{ color: 'var(--text)' }}>하루 얼마, 며칠, 총 얼마</strong>인지 계산합니다. 2026년 상한 {won(UI_DAILY_CAP_2026)}원·하한 {won(UI_DAILY_FLOOR_2026)}원을 반영하고, 이직일이 {NEXT_YEAR}년이면 그해 최저시급 하한({won(FLOOR_2027)}원)으로 계산합니다.

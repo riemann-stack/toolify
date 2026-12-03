@@ -1,5 +1,5 @@
 /* app/tools/tools.module.css — 전체 도구 목록 (/tools) · Trust Ledger
-   흰 히어로 → sticky 검색(top: var(--header-h)) → 분야 칩 → 분야 › 하위 분류 › 컴팩트 행(이름 + 한 줄 설명)
+   흰 히어로 → sticky 검색(top: var(--sticky-top)) → 분야 칩 → 분야 › 하위 분류 › 컴팩트 행(이름 + 한 줄 설명)
    → 분야별로 둘러보기 → FAQ. 분야색은 [data-cat] → --c/--c-ink/--c-soft(칩·점)만. 새 hex 없음, 간격 짝수 px */
 .tl { padding-bottom: 64px; }
 .tlWrap { max-width: var(--w-shell); margin: 0 auto; padding: 0 24px; }
@@ -14,8 +14,8 @@
 .tlH1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; line-height: 1.25; letter-spacing: -0.04em; color: var(--text); }
 .tlLead { margin-top: 10px; font-size: 17px; line-height: 1.7; color: var(--muted-strong); font-variant-numeric: normal; }
 
-/* sticky 검색 — 헤더 바로 아래(모바일 56 / 데스크톱 64). z는 헤더보다 낮게 */
-.searchBar { position: sticky; top: var(--header-h); z-index: 20; padding: 12px 0; background: rgba(246, 247, 249, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+/* sticky 검색 — 헤더 바로 아래(var(--sticky-top), 헤더가 숨으면 화면 맨 위로). z는 헤더보다 낮게 */
+.searchBar { position: sticky; top: var(--sticky-top); z-index: 20; padding: 12px 0; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .searchInner { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 6px 0 16px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--field-line); transition: border-color .15s, box-shadow .15s; }
 .searchInner:hover { border-color: var(--muted); }
 .searchInner:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--focus-ring); }

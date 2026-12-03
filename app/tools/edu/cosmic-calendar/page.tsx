@@ -113,7 +113,7 @@ export default function CosmicCalendarPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/cosmic-calendar">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />코스믹 캘린더
+        <ToolIconBadge href="/tools/edu/cosmic-calendar" />코스믹 캘린더
       </h1>
       <p className="tp-lead">
         138억 년 우주 역사를 <strong style={{ color: 'var(--text)' }}>1년 달력으로 압축</strong>한 인터랙티브 타임라인.

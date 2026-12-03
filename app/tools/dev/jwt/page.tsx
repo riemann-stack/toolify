@@ -66,7 +66,7 @@ export default function JwtPage() {
   return (
     <ToolPage width={760} slug="/tools/dev/jwt">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />JWT 디코더
+        <ToolIconBadge href="/tools/dev/jwt" />JWT 디코더
       </h1>
       <p className="tp-lead">
         JWT를 붙여넣으면 header·payload를 풀어 <strong style={{ color: 'var(--text)' }}>클레임을 표로</strong> 보여주고,

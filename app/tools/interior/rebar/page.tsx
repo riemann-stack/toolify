@@ -54,7 +54,7 @@ export default function RebarPage() {
   return (
     <ToolPage width={880} slug="/tools/interior/rebar">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />철근 중량 계산기
+        <ToolIconBadge href="/tools/interior/rebar" />철근 중량 계산기
       </h1>
       <p className="tp-lead">
         KS D 3504 12규격 + 길이별 본수·중량·톤·단가 + <strong style={{ color: 'var(--text)' }}>트럭 적재 매칭</strong>.

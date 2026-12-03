@@ -115,7 +115,7 @@ export default function HttpStatusPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/http-status">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />HTTP 상태 코드 검색기
+        <ToolIconBadge href="/tools/dev/http-status" />HTTP 상태 코드 검색기
       </h1>
       <p className="tp-lead">
         HTTP 65+ 상태 코드 한국어 설명·발생 시기·해결 힌트. <strong style={{ color: 'var(--text)' }}>CORS·JWT·Lambda 시나리오</strong>.

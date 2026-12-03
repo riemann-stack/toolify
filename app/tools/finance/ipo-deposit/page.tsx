@@ -141,7 +141,7 @@ export default function IpoDepositPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/ipo-deposit">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />공모주 증거금 계산기
+        <ToolIconBadge href="/tools/finance/ipo-deposit" />공모주 증거금 계산기
       </h1>
       <p className="tp-lead">
         증거금 ↔ 예상 주수 양방향 + 5사6입·청약 한도 자동. <strong style={{ color: 'var(--text)' }}>청약일 D-day 메모</strong>.
