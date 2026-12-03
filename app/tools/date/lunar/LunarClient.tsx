@@ -2,6 +2,8 @@
 /* 양력 ↔ 음력 변환기 — 입력·결과. 음력 자료·변환·간지는 lib/krLunar(한국천문연구원 기준 단일 소스, tests/golden/lunar.test.mts).
    ─ 첫 화면은 오늘: 서버·하이드레이션은 빌드 날짜(buildDate), 그 뒤 기기 날짜(useSyncExternalStore) — 입력을 고치기 전까지 오늘을 따른다.
    ─ 방향을 바꾸면 지금 결과를 입력으로 넘긴다(양력 2026-12-03 → 음력 2026년 10월 25일).
+   ─ 음력 → 양력이면 결과 아래 '앞으로 10년' — 그 음력 날짜(생일·기일)의 해마다 양력 날짜(윤달·30일 보정과 안내 포함).
+     양력 → 음력이면 [이 음력 날짜, 해마다 양력으로 보기]가 방향을 바꿔 그 목록을 연다.
    ─ 결과 status에 data-result-label(입력 날짜) — 보관함·레일이 '양력 …의 음력'과 결과 날짜를 그대로 읽는다.
      결과는 '2025년 11월 13일 (목요일)'처럼 요일을 '(목요일)'로 끝낸다 — '(목)'이면 resultProbe가 '일 (목)'을 단위로 떼어
      '13 일 (목)'으로 저장한다. */
@@ -10,7 +12,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import {
   LUNAR_FIRST_YEAR, LUNAR_LAST_YEAR, WEEKDAYS_KO, leapMonth, lunarMonthDays, solarToLunar, lunarToSolar,
-  yearGanji, yearZodiac, monthGanji, dayGanji, weekdayOf, type LunarDate, type SolarDate,
+  yearGanji, yearZodiac, monthGanji, dayGanji, weekdayOf, lunarAnniversaries, type LunarDate, type SolarDate,
 } from '@/lib/krLunar'
 import s from './lunar.module.css'
 
@@ -21,6 +23,8 @@ type Result = { solar: SolarDate; lunar: LunarDate } | { error: string }
 const YEARS = Array.from({ length: LUNAR_LAST_YEAR - LUNAR_FIRST_YEAR + 1 }, (_, i) => LUNAR_FIRST_YEAR + i)
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
 const noopSubscribe = () => () => {}
+const DAY_MS = 86_400_000
+const utcOf = (s: SolarDate) => Date.UTC(s.y, s.m - 1, s.d)
 
 /** 'YYYY-MM-DD'(양력) → 양력 입력. 지원 범위(1900-01-31 ~ 2049-12-31) 밖이면 가까운 끝 날짜 */
 function solarInput(ymd: string): Input {
@@ -162,7 +166,17 @@ export default function LunarClient({ buildDate }: { buildDate: string }) {
       {'error' in result ? (
         <div className={s.errorBox} role="alert">{result.error}</div>
       ) : (
-        <ResultCard dir={dir} label={label} solar={result.solar} lunar={result.lunar} />
+        <>
+          <ResultCard dir={dir} label={label} solar={result.solar} lunar={result.lunar} />
+          {dir === 'l2s' ? (
+            /* 음력 생일·기일 — 고른 연도와 상관없이 오늘부터. 날짜는 요청한 날(30일이면 30일 — 29일까지인 해는 목록에서 보정) */
+            <Anniversaries m={month} d={day} isLeap={useLeap} today={today} />
+          ) : (
+            <button type="button" className={s.annSwitch} onClick={() => switchDir('l2s')}>
+              이 음력 날짜, 해마다 양력으로 보기
+            </button>
+          )}
+        </>
       )}
     </div>
   )
@@ -197,5 +211,56 @@ function ResultCard({ dir, label, solar, lunar }: { dir: Dir; label: string; sol
         사주는 입춘·절기로 해와 달을 나눠 다를 수 있습니다.
       </p>
     </div>
+  )
+}
+
+/** 음력 날짜(생일·기일)의 앞으로 10년 양력 날짜 — 오늘이 든 음력 해부터, 오늘 이후만.
+ *  윤달 날짜는 같은 윤달이 있는 해만 윤달로, 다른 해는 평달로. 30일은 29일까지인 해에 29일로(lib/krLunar lunarAnniversaries). */
+function Anniversaries({ m, d, isLeap, today }: { m: number; d: number; isLeap: boolean; today: string }) {
+  const titleId = useId()
+  const [ty, tm, td] = today.split('-').map(Number)
+  const todayLunar = solarToLunar(ty, tm, td)
+  if (!todayLunar) return null
+  const todayUtc = Date.UTC(ty, tm - 1, td)
+  // 앞 음력 해의 날짜는 모두 설날(오늘 이전) 전이라 오늘이 든 음력 해부터 본다. 그해 날짜가 지났으면 11번째 해까지
+  const rows = lunarAnniversaries(m, d, isLeap, todayLunar.y, 11).filter((r) => utcOf(r.solar) >= todayUtc).slice(0, 10)
+  if (rows.length === 0) return null
+  const leapYears = rows.filter((r) => r.lunar.isLeap).map((r) => r.year)
+  const clampedCount = rows.filter((r) => r.clamped).length
+  const daysToNext = Math.round((utcOf(rows[0].solar) - todayUtc) / DAY_MS)
+  const leapName = `윤${m}월`
+  const foot: string[] = []
+  if (isLeap) {
+    foot.push(leapYears.length > 0
+      ? `${leapName}은 이 가운데 ${leapYears.join('·')}년에만 있어 그해만 윤달로, 다른 해는 평달 ${m}월 같은 날로 계산했습니다.`
+      : `이 가운데 ${leapName}이 있는 해가 없어 모두 평달 ${m}월 같은 날로 계산했습니다.`)
+  }
+  if (clampedCount > 0) foot.push(`그달이 29일까지인 해(${clampedCount}번)는 29일로 계산했습니다.`)
+  if (foot.length > 0) foot.push(`${isLeap ? '윤달' : '30일'} 생일이나 기일을 어느 날 챙길지는 집안 관례를 따르세요.`)
+
+  return (
+    <section className={s.card} aria-labelledby={titleId}>
+      <p className={s.annTitle} id={titleId}>음력 {isLeap ? '윤' : ''}{m}월 {d}일, 앞으로 {rows.length}년</p>
+      <ol className={s.annList}>
+        {rows.map((r, i) => {
+          // 계산에 쓴 음력 날짜가 요청과 다르거나(평달·29일) 윤달일 때만 한 줄 — 까닭은 아래 안내에
+          const note = isLeap
+            ? `${r.lunar.isLeap ? leapName : `평달 ${m}월`} ${r.lunar.d}일${r.clamped ? ' — 30일이 없는 달' : ''}`
+            : r.clamped ? `${m}월 ${r.lunar.d}일로 — 그해 ${m}월은 ${r.lunar.d}일까지` : ''
+          return (
+            <li key={r.year} className={s.annRow}>
+              <span className={s.annDate}>{r.solar.y}년 {r.solar.m}월 {r.solar.d}일</span>
+              <span className={s.annWd}>{WEEKDAYS_KO[weekdayOf(r.solar.y, r.solar.m, r.solar.d)]}요일</span>
+              {i === 0 && <span className={s.annBadge}>{daysToNext === 0 ? '오늘' : `D-${daysToNext}`}</span>}
+              {note && <span className={`${s.annNote} ${r.lunar.isLeap ? s.annNoteLeap : ''}`}>{note}</span>}
+            </li>
+          )
+        })}
+      </ol>
+      {foot.length > 0 && <p className={s.annFoot}>{foot.join(' ')}</p>}
+      {rows.length < 10 && (
+        <p className={s.annFoot}>음력 자료가 {LUNAR_LAST_YEAR}년까지라 그 뒤는 계산하지 않습니다.</p>
+      )}
+    </section>
   )
 }
