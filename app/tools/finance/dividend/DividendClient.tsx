@@ -24,15 +24,20 @@ import {
   WH_PCT,
   THRESHOLD_MAN,
   TOP_BRACKET_PCT,
+  ISA_PCT, ANNUITY_PCT, CREDIT_HIGH_PCT, CREDIT_LOW_PCT, US_PCT, PENSION_AGE, ISA_FREE_RANGE, HIGH_DIV_YEARS, HIGH_DIV_RATE_RANGE, manEok,
   type Frequency,
   type PortfolioAsset,
 } from './dividendUtils'
-import { ratePct } from '@/lib/krFinancialIncomeTax'
+import { ratePct, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT } from '@/lib/krFinancialIncomeTax'
+import { PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, PENSION_CREDIT_GROSS_CUT } from '@/lib/krYearEndTax'
 import ResultBand from '@/components/ResultBand'
 import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* 종합과세 예시 세율 — 과표 5,000만~8,800만 구간(지방세 포함). lib/krIncomeTax 누진세율표에서 파생 (26.4) */
 const MID_BRACKET_PCT = ratePct(PROGRESSIVE_BRACKETS[2].rate)
+/** 「안전 한도」 — 종합과세 한도의 이 비율(이 도구의 여유 기준, 법정 수치 아님) */
+const SAFE_RATIO = 0.8
+const SAFE_INCOME = COMPREHENSIVE_TAX_THRESHOLD * SAFE_RATIO
 
 type TabId = 'goal' | 'reverse' | 'comprehensive' | 'portfolio' | 'savings'
 
@@ -40,7 +45,7 @@ const MONTHLY_PRESETS = [500_000, 1_000_000, 2_000_000, 3_000_000, 5_000_000]
 const RATE_PRESETS = [3, 4, 4.5, 5, 6, 7]
 const TAX_PRESETS = [
   { label: '국내주식', v: GEN_PCT },
-  { label: '해외ETF', v: 15.0 },
+  { label: '해외ETF', v: US_PCT },
   { label: `종합과세 (${MID_BRACKET_PCT}%)`, v: MID_BRACKET_PCT },
   { label: `종합과세 (${TOP_BRACKET_PCT}%)`, v: TOP_BRACKET_PCT, warn: true },
 ]
@@ -154,8 +159,8 @@ export default function DividendClient() {
   /* ── 탭 4: 포트폴리오 ── */
   const [assets, setAssets] = useState<PortfolioAsset[]>([
     { id: '1', name: '국내 배당주',         amount: 50_000_000, yieldPct: 4.0, frequency: 'quarterly', taxRate: GEN_PCT },
-    { id: '2', name: '미국 ETF (SCHD)',     amount: 50_000_000, yieldPct: 3.5, frequency: 'quarterly', taxRate: 15.0 },
-    { id: '3', name: '월배당 ETF (JEPI)',   amount: 30_000_000, yieldPct: 7.0, frequency: 'monthly',   taxRate: 15.0 },
+    { id: '2', name: '미국 ETF (SCHD)',     amount: 50_000_000, yieldPct: 3.5, frequency: 'quarterly', taxRate: US_PCT },
+    { id: '3', name: '월배당 ETF (JEPI)',   amount: 30_000_000, yieldPct: 7.0, frequency: 'monthly',   taxRate: US_PCT },
     { id: '4', name: '한국 리츠',           amount: 20_000_000, yieldPct: 6.0, frequency: 'quarterly', taxRate: GEN_PCT },
   ])
 
@@ -176,7 +181,7 @@ export default function DividendClient() {
   }, [portfolioResult])
 
   /* 환율 영향 — 미국 자산만 */
-  const usAssets = assets.filter(a => Math.abs(a.taxRate - 15.0) < 0.1)
+  const usAssets = assets.filter(a => Math.abs(a.taxRate - US_PCT) < 0.1)
   const [fxBase, setFxBase] = useState('1380')  // 기준 환율 (원/$) — 사용자 입력
   const fxBaseNum = Math.min(5000, Math.max(1, parseFloat(fxBase.replace(/,/g, '')) || 1380))
   const usAnnualUSD = usAssets.reduce((s, a) => s + (a.amount * a.yieldPct / 100), 0) / fxBaseNum
@@ -683,12 +688,12 @@ export default function DividendClient() {
                 <div key={row.rate} className={`${styles.tableRow} ${Math.abs(row.rate - rateV) < 0.01 ? styles.tableRowActive : ''}`}>
                   <span className={styles.tableCell}>{row.rate}%</span>
                   <span className={styles.tableCell}>{formatEok(row.principal)}</span>
-                  <span className={styles.tableCellRight}>~ {formatEok(row.principal * 0.8)}</span>
+                  <span className={styles.tableCellRight}>~ {formatEok(row.principal * SAFE_RATIO)}</span>
                 </div>
               ))}
             </div>
             <p className={styles.cardLabelHint} style={{ marginTop: 10 }}>
-              ※ 「안전 한도」는 종합과세 한도의 80% 도달 지점입니다 (연 금융소득 1,600만원 — 한도까지 400만원 여유).
+              ※ 「안전 한도」는 종합과세 한도의 {Math.round(SAFE_RATIO * 100)}% 도달 지점입니다 (연 금융소득 {manEok(SAFE_INCOME)}원 — 한도까지 {manEok(COMPREHENSIVE_TAX_THRESHOLD - SAFE_INCOME)}원 여유).
             </p>
           </div>
 
@@ -725,10 +730,10 @@ export default function DividendClient() {
 
           <div className={styles.infoBox}>
             <strong>종합과세 회피 전략:</strong><br />
-            <strong style={{ color: 'var(--cyan-600)' }}>① ISA 계좌</strong> — 200~400만 비과세 + 9.9% 분리과세, <strong>종합과세 비포함</strong> · 연 2,000만 한도 / 총 1억<br />
-            <strong style={{ color: 'var(--cyan-600)' }}>② 연금저축·IRP</strong> — 5.5% 분리과세 (55세 이후) + 16.5% 세액공제<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>① ISA 계좌</strong> — {ISA_FREE_RANGE} 비과세 + {ISA_PCT}% 분리과세, <strong>종합과세 비포함</strong> · 연 {manEok(ISA_ANNUAL_LIMIT)} 한도 / 총 {manEok(ISA_TOTAL_LIMIT)}<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>② 연금저축·IRP</strong> — {ANNUITY_PCT}% 분리과세 ({PENSION_AGE}세 이후) + {CREDIT_HIGH_PCT}% 세액공제<br />
             <strong style={{ color: 'var(--cyan-600)' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
-            <strong style={{ color: 'var(--cyan-600)' }}>④ 고배당기업 배당 분리과세</strong> — 2026~2028년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 14~30% 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>④ 고배당기업 배당 분리과세</strong> — {HIGH_DIV_YEARS}년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 {HIGH_DIV_RATE_RANGE} 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
             본 도구의 「절세 계좌」 탭에서 정량 비교 가능합니다.
           </div>
         </>
@@ -756,7 +761,7 @@ export default function DividendClient() {
                 <select className={styles.assetSelect} value={a.taxRate} aria-label={`${idx + 1}번 배당 세율`}
                   onChange={e => updateAsset(a.id, { taxRate: parseFloat(e.target.value) })}>
                   <option value={GEN_PCT}>국내 {GEN_PCT}%</option>
-                  <option value={15.0}>해외 15.0%</option>
+                  <option value={US_PCT}>해외 {US_PCT.toFixed(1)}%</option>
                 </select>
                 <button type="button" className={styles.deleteBtn}
                   onClick={() => removeAsset(a.id)}
@@ -931,7 +936,7 @@ export default function DividendClient() {
                   value={commaDisplay(totalIncomeMan)} onChange={e => setTotalIncomeMan(stripComma(e.target.value))} />
                 <span className={styles.unit}>만원</span>
               </div>
-              <p className={styles.cardDesc}>5,500만 이하 16.5%, 초과 13.2% 공제율</p>
+              <p className={styles.cardDesc}>{manEok(PENSION_CREDIT_GROSS_CUT)} 이하 {CREDIT_HIGH_PCT}%, 초과 {CREDIT_LOW_PCT}% 공제율</p>
             </div>
           </div>
 
@@ -984,7 +989,7 @@ export default function DividendClient() {
               </div>
 
               <p className={styles.cardDesc} style={{ marginTop: 4 }}>
-                ※ ISA는 총 납입 한도(1억)·연금저축 연 600만·IRP 연 900만 등 <strong>납입 한도</strong>가 있어 큰 배당 흐름 전액을 절세 계좌에 담지 못합니다. 위 비교에서 ISA 한도(약 {formatEok(100_000_000 * rateV / 100)}/년) 초과분은 일반 {GEN_PCT}% 과세로 반영했습니다. 연금·IRP는 적립 한도 기준이라 별도 분산이 필요합니다.
+                ※ ISA는 총 납입 한도({manEok(ISA_TOTAL_LIMIT)})·연금저축 연 {manEok(PENSION_SAVINGS_LIMIT)}·IRP 연 {manEok(PENSION_TOTAL_LIMIT)} 등 <strong>납입 한도</strong>가 있어 큰 배당 흐름 전액을 절세 계좌에 담지 못합니다. 위 비교에서 ISA 한도(약 {formatEok(ISA_TOTAL_LIMIT * rateV / 100)}/년) 초과분은 일반 {GEN_PCT}% 과세로 반영했습니다. 연금·IRP는 적립 한도 기준이라 별도 분산이 필요합니다.
               </p>
 
               {/* 계좌별 상세 카드 */}

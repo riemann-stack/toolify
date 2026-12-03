@@ -9,7 +9,12 @@ import { BRACKETS_2026, marginalRate } from '@/lib/krIncomeTax'
 import {
   GENERAL_DIVIDEND_TAX_RATE, DIVIDEND_WITHHOLDING_RATE, LOCAL_INCOME_TAX_RATIO, ratePct,
   COMPREHENSIVE_TAX_THRESHOLD as FIN_COMPREHENSIVE_THRESHOLD,
+  ISA_SEPARATE_TAX_RATE, ISA_TAX_FREE_LIMIT, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT,
+  PENSION_ANNUITY_TAX_RATE, PENSION_ANNUITY_START_AGE, US_DIVIDEND_TREATY_RATE, HIGH_DIVIDEND_SEPARATE,
 } from '@/lib/krFinancialIncomeTax'
+import {
+  PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, PENSION_CREDIT_GROSS_CUT, PENSION_CREDIT_RATE_HIGH, PENSION_CREDIT_RATE_LOW,
+} from '@/lib/krYearEndTax'
 
 /* 배당소득 일반과세 15.4% = 소득세 14%(소득세법 §129①2호) + 지방소득세 1.4%(지방세법 §103의13) — lib 단일 소스.
    화면 문구(page·Client)도 이 값들을 보간해 쓴다 */
@@ -21,6 +26,29 @@ export const THRESHOLD_MAN = `${(FIN_COMPREHENSIVE_THRESHOLD / 10_000).toLocaleS
 /** 종합소득세 최저·최고 한계세율(지방세 포함, %) — lib/krIncomeTax 누진세율표 양 끝 (6.6 · 49.5) */
 export const BOTTOM_BRACKET_PCT = ratePct(marginalRate(0, { localTax: true }))
 export const TOP_BRACKET_PCT = ratePct(marginalRate(Infinity, { localTax: true }))
+
+/** 원 → '400만' · '5,500만' · '1.5억' · '10억' (문구용 — '원'은 붙이지 않는다) */
+export const manEok = (v: number): string =>
+  v >= 100_000_000 ? `${+(v / 100_000_000).toFixed(2)}억` : `${Math.round(v / 10_000).toLocaleString('ko-KR')}만`
+/** 세율 합성 시 부동소수 오차 제거 (0.15 × 1.1 → 0.165) */
+const r5 = (x: number): number => Math.round(x * 100_000) / 100_000
+
+/* 절세 계좌·해외 배당 — lib 단일 소스(lib/krFinancialIncomeTax·krYearEndTax). 화면 문구(page·Client)도 이 값을 보간한다 */
+/** 연금계좌 세액공제율(지방소득세 포함) — 총급여 5,500만 이하 16.5% · 초과 13.2% */
+export const PENSION_CREDIT_HIGH = r5(PENSION_CREDIT_RATE_HIGH * (1 + LOCAL_INCOME_TAX_RATIO))
+export const PENSION_CREDIT_LOW = r5(PENSION_CREDIT_RATE_LOW * (1 + LOCAL_INCOME_TAX_RATIO))
+export const ISA_PCT = ratePct(ISA_SEPARATE_TAX_RATE)             // 9.9
+export const ANNUITY_PCT = ratePct(PENSION_ANNUITY_TAX_RATE)     // 5.5
+export const CREDIT_HIGH_PCT = ratePct(PENSION_CREDIT_HIGH)      // 16.5
+export const CREDIT_LOW_PCT = ratePct(PENSION_CREDIT_LOW)        // 13.2
+export const US_PCT = ratePct(US_DIVIDEND_TREATY_RATE)           // 15 (화면에는 '15.0%')
+export const PENSION_AGE = PENSION_ANNUITY_START_AGE              // 55
+/** ISA 비과세 한도 범위 '200~400만' */
+export const ISA_FREE_RANGE = `${Math.round(ISA_TAX_FREE_LIMIT.general / 10_000).toLocaleString('ko-KR')}~${manEok(ISA_TAX_FREE_LIMIT.saving)}`
+/** 고배당기업 분리과세 — 지급 연도 '2026~2028' · 세율 범위 '14~30%' */
+const HD = HIGH_DIVIDEND_SEPARATE
+export const HIGH_DIV_YEARS = `${HD.payYears.from}~${HD.payYears.to}`
+export const HIGH_DIV_RATE_RANGE = `${ratePct(HD.brackets[0].rate)}~${ratePct(HD.brackets[HD.brackets.length - 1].rate)}%`
 
 /* ─── 한국 배당 세제 (2026년 기준) ─── */
 export interface TaxAccount {
@@ -43,23 +71,23 @@ export const TAX_ACCOUNTS: TaxAccount[] = [
     desc: `배당소득세 ${GEN_PCT}% (소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%)`,
     pros: '제한 없음 · 자유 인출', cons: `연 ${THRESHOLD_MAN}↑ 종합과세 (최대 ${TOP_BRACKET_PCT}%)` },
   { id: 'isa-saving',     name: 'ISA (서민형)',
-    taxRate: 0.099, nonTaxableLimit: 4_000_000,
-    annualLimit: 20_000_000, totalLimit: 100_000_000, comprehensive: false,
-    desc: '서민형 400만 비과세 + 9.9% 분리과세 · 종합과세 비포함',
-    pros: '종합과세 회피 · 절세', cons: '연 2,000만 한도 · 5년 의무 · 소득 조건' },
+    taxRate: ISA_SEPARATE_TAX_RATE, nonTaxableLimit: ISA_TAX_FREE_LIMIT.saving,
+    annualLimit: ISA_ANNUAL_LIMIT, totalLimit: ISA_TOTAL_LIMIT, comprehensive: false,
+    desc: `서민형 ${manEok(ISA_TAX_FREE_LIMIT.saving)} 비과세 + ${ISA_PCT}% 분리과세 · 종합과세 비포함`,
+    pros: '종합과세 회피 · 절세', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · 5년 의무 · 소득 조건` },
   { id: 'isa-general',    name: 'ISA (일반형)',
-    taxRate: 0.099, nonTaxableLimit: 2_000_000,
-    annualLimit: 20_000_000, totalLimit: 100_000_000, comprehensive: false,
-    desc: '일반형 200만 비과세 + 9.9% 분리과세 · 종합과세 비포함',
-    pros: '종합과세 회피', cons: '연 2,000만 한도 · 3~5년 의무' },
+    taxRate: ISA_SEPARATE_TAX_RATE, nonTaxableLimit: ISA_TAX_FREE_LIMIT.general,
+    annualLimit: ISA_ANNUAL_LIMIT, totalLimit: ISA_TOTAL_LIMIT, comprehensive: false,
+    desc: `일반형 ${manEok(ISA_TAX_FREE_LIMIT.general)} 비과세 + ${ISA_PCT}% 분리과세 · 종합과세 비포함`,
+    pros: '종합과세 회피', cons: `연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 · 3~5년 의무` },
   { id: 'pension-saving', name: '연금저축',
-    taxRate: 0.055, deductionRate: 0.165, annualLimit: 6_000_000, comprehensive: false,
-    desc: '연 600만 한도, 16.5% 세액공제, 5.5% 분리과세 (55세 이후)',
-    pros: '연 99만 환급 + 5.5% 분리과세', cons: '55세 이후 수령 · 중도해지 페널티' },
+    taxRate: PENSION_ANNUITY_TAX_RATE, deductionRate: PENSION_CREDIT_HIGH, annualLimit: PENSION_SAVINGS_LIMIT, comprehensive: false,
+    desc: `연 ${manEok(PENSION_SAVINGS_LIMIT)} 한도, ${CREDIT_HIGH_PCT}% 세액공제, ${ANNUITY_PCT}% 분리과세 (${PENSION_AGE}세 이후)`,
+    pros: `연 ${manEok(PENSION_SAVINGS_LIMIT * PENSION_CREDIT_HIGH)} 환급 + ${ANNUITY_PCT}% 분리과세`, cons: `${PENSION_AGE}세 이후 수령 · 중도해지 페널티` },
   { id: 'irp',            name: 'IRP',
-    taxRate: 0.055, deductionRate: 0.165, annualLimit: 9_000_000, comprehensive: false,
-    desc: '개인형 퇴직연금 · 연금저축 합산 연 900만 한도',
-    pros: '추가 300만 세액공제', cons: '55세 이후 수령 · 중도해지 페널티' },
+    taxRate: PENSION_ANNUITY_TAX_RATE, deductionRate: PENSION_CREDIT_HIGH, annualLimit: PENSION_TOTAL_LIMIT, comprehensive: false,
+    desc: `개인형 퇴직연금 · 연금저축 합산 연 ${manEok(PENSION_TOTAL_LIMIT)} 한도`,
+    pros: `추가 ${manEok(PENSION_TOTAL_LIMIT - PENSION_SAVINGS_LIMIT)} 세액공제`, cons: `${PENSION_AGE}세 이후 수령 · 중도해지 페널티` },
 ]
 
 /* ─── 종합과세 한도 (소득세법 §14③6호 — lib 단일 소스) ─── */
@@ -73,21 +101,16 @@ export interface ProgressiveBracket {
   label: string
 }
 
-const BRACKET_LABELS = [
-  '~ 1,400만 (6.6%)', '1,400만 ~ 5,000만 (16.5%)', '5,000만 ~ 8,800만 (26.4%)',
-  '8,800만 ~ 1.5억 (38.5%)', '1.5억 ~ 3억 (41.8%)', '3억 ~ 5억 (44%)',
-  '5억 ~ 10억 (46.2%)', '10억 초과 (49.5%)',
-]
-
 export const PROGRESSIVE_BRACKETS: ProgressiveBracket[] = BRACKETS_2026.map((b, i) => {
   const min = i === 0 ? 0 : BRACKETS_2026[i - 1].upTo
-  return {
-    min,
-    max: b.upTo,
-    // 구간 내부의 한 점에서 지방세 포함 한계세율 조회 (예: 0.15 → 0.165)
-    rate: marginalRate(Number.isFinite(b.upTo) ? b.upTo : min + 1, { localTax: true }),
-    label: BRACKET_LABELS[i],
-  }
+  // 구간 내부의 한 점에서 지방세 포함 한계세율 조회 (예: 0.15 → 0.165)
+  const rate = marginalRate(Number.isFinite(b.upTo) ? b.upTo : min + 1, { localTax: true })
+  const pct = `${ratePct(rate)}%`
+  // 이름표도 누진세율표에서 — '~ 1,400만 (6.6%)' · '8,800만 ~ 1.5억 (38.5%)' · '10억 초과 (49.5%)'
+  const label = i === 0 ? `~ ${manEok(b.upTo)} (${pct})`
+    : Number.isFinite(b.upTo) ? `${manEok(min)} ~ ${manEok(b.upTo)} (${pct})`
+    : `${manEok(min)} 초과 (${pct})`
+  return { min, max: b.upTo, rate, label }
 })
 
 /* ─── 배당 주기 ─── */
@@ -368,7 +391,7 @@ export function compareTaxAccounts(input: TaxAccountCompareInput): TaxAccountCom
     let taxCreditAnnual = 0
     if (acc.deductionRate) {
       const cappedContrib = Math.min(input.annualContribution, acc.annualLimit)
-      const rate = input.totalIncome !== undefined && input.totalIncome > 55_000_000 ? 0.132 : 0.165
+      const rate = input.totalIncome !== undefined && input.totalIncome > PENSION_CREDIT_GROSS_CUT ? PENSION_CREDIT_LOW : PENSION_CREDIT_HIGH
       taxCreditAnnual = cappedContrib * rate
     }
     const taxCreditTotal = taxCreditAnnual * input.years
