@@ -239,14 +239,14 @@
 
 /* ── 추천 카드 ── */
 .recommendCard {
-  background: rgba(16,185,129,0.14);
-  border: 1px solid rgba(16,185,129,0.25);
+  background: var(--success-soft);
+  border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 20px;
 }
 .recommendLead {
   font-size: 14px;
-  color: var(--emerald-600);
+  color: var(--success);
   font-weight: 700;
   margin-bottom: 8px;
   letter-spacing: 0.04em;
@@ -347,8 +347,8 @@
   white-space: nowrap;
 }
 .ladderTagCurrent { background: var(--accent-strong); color: #ffffff; }
-.ladderTagOver { background: rgba(220,38,38,0.14); color: var(--red-600); }
-.ladderTagOk { background: rgba(16,185,129,0.16); color: var(--emerald-600); }
+.ladderTagOver { background: var(--danger-soft); color: var(--danger); }
+.ladderTagOk { background: var(--success-soft); color: var(--success); }
 
 /* ── KPI ── */
 .kpiGrid {

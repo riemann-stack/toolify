@@ -376,8 +376,8 @@
 
 /* 정보 박스 */
 .infoBox {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.30);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 15px;
@@ -385,7 +385,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--yellow-700); }
+.infoBox strong { color: var(--warning); }
 
 .detailGrid {
   display: grid;

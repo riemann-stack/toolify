@@ -136,10 +136,10 @@
   margin-top: 4px;
   font-weight: 700;
 }
-.diffEasy   { background: rgba(16,185,129,0.18); color: var(--emerald-600); }
-.diffMid    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); }
-.diffHard   { background: rgba(234,88,12,0.18); color: var(--orange-600); }
-.diffExpert { background: rgba(220,38,38,0.18); color: var(--red-600); }
+.diffEasy   { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.diffMid    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.diffHard   { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.diffExpert { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* 입력 */
 .dateInput, .textInput, .numInput {
@@ -288,7 +288,7 @@
 }
 @media (max-width: 480px) { .heroTimes { grid-template-columns: 1fr; } }
 .heroTimeBox {
-  background: rgba(0,0,0,0.18);
+  background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
@@ -309,7 +309,7 @@
   font-variant-numeric: tabular-nums;
 }
 .heroBack .heroTimeValue { color: var(--purple-600); }
-.heroDayLabel { font-size: 13px; color: var(--yellow-700); margin-left: 6px; }
+.heroDayLabel { font-size: 13px; color: var(--warning); margin-left: 6px; }
 
 .heroTotal {
   margin-top: 12px;
@@ -439,8 +439,8 @@
 }
 
 .presetNote {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 15px;
@@ -448,7 +448,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.presetNote strong { color: var(--yellow-700); }
+.presetNote strong { color: var(--warning); }
 
 /* 액션 버튼 */
 .actionBtn {
@@ -518,8 +518,8 @@
 
 /* 관찰 가이드 카드 */
 .observeBox {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.30);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
   font-size: 15px;
@@ -527,7 +527,7 @@
   color: var(--text);
   font-family: var(--font-sans);
 }
-.observeBox strong { color: var(--yellow-700); }
+.observeBox strong { color: var(--warning); }
 
 /* 내 레시피 카드 */
 .recipeGrid {

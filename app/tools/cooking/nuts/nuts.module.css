@@ -299,8 +299,8 @@
   font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--emerald-600);
+  background: var(--success-soft);
+  color: var(--success);
   border-radius: 4px;
   font-family: var(--font-sans);
 }
@@ -310,8 +310,8 @@
   font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
-  background: rgba(220, 38, 38, 0.15);
-  color: var(--red-600);
+  background: var(--danger-soft);
+  color: var(--danger);
   border-radius: 4px;
   font-family: var(--font-sans);
 }

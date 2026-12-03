@@ -303,9 +303,9 @@
 .dirEastWest  { border-color: rgba(234,88,12,0.40); }
 .dirNorth     { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .dirUnknown   { border-color: var(--border); }
-.dirSouth.dirActive    { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
-.dirEastWest.dirActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
-.dirNorth.dirActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
+.dirSouth.dirActive    { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
+.dirEastWest.dirActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
+.dirNorth.dirActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
 .dirUnknown.dirActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 
 /* ── 층수 ── */

@@ -229,7 +229,7 @@
 }
 .consumptionPillActive {
   background: rgba(234,88,12,0.18); border-color: var(--orange-600);
-  color: var(--orange-600); font-weight: 800;
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 800;
 }
 /* 직접입력 칩 — input + % 단위 */
 .consumptionCustomWrap {
@@ -253,7 +253,7 @@
   border-color: var(--orange-600);
 }
 .consumptionCustomWrap.consumptionPillActive .consumptionCustomInput,
-.consumptionCustomWrap.consumptionPillActive .consumptionCustomUnit { color: var(--orange-600); }
+.consumptionCustomWrap.consumptionPillActive .consumptionCustomUnit { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 @media (max-width: 480px) {
   .consumptionPills { gap: 4px; }
   .consumptionPill { font-size: 14px; padding: 9px 2px; }

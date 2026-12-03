@@ -630,8 +630,8 @@
 
 /* ── 경고 카드 ── */
 .warnCard {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.30);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 20px;
 }
@@ -639,7 +639,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--red-600);
+  color: var(--danger);
   margin-bottom: 10px;
 }
 .warnList {

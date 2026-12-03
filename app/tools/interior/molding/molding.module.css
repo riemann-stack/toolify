@@ -516,15 +516,15 @@
 
 /* ── 모서리 안내 ── */
 .cornerNote {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
   font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
-.cornerNote strong { color: var(--orange-600); font-family: var(--font-sans); font-weight: 800; }
+.cornerNote strong { color: var(--warning); font-family: var(--font-sans); font-weight: 800; }
 
 /* ── 빠른 참조표 ── */
 .refTable {

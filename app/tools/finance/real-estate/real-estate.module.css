@@ -236,10 +236,10 @@
 }
 .ltvCash    { border-color: rgba(16,185,129,0.35); }
 .ltvNormal  { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
-.ltvHigh    { border-color: rgba(234,88,12,0.45); color: var(--orange-600); }
-.ltvCash.ltvActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); }
+.ltvHigh    { border-color: rgba(234,88,12,0.45); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.ltvCash.ltvActive    { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); }
 .ltvNormal.ltvActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); }
-.ltvHigh.ltvActive    { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); }
+.ltvHigh.ltvActive    { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); }
 
 /* ── 토글 그리드 (주택 종류, 임대 형태 등) ── */
 .toggleGrid4 {
@@ -498,14 +498,14 @@
 
 /* ── 손익분기 카드 ── */
 .breakEvenCard {
-  background: rgba(234,88,12,0.14);
-  border: 1px solid rgba(234,88,12,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: var(--radius-card);
   padding: 18px 22px;
 }
 .breakEvenLead {
   font-size: 14px;
-  color: var(--orange-600);
+  color: var(--warning);
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-bottom: 8px;

@@ -397,9 +397,9 @@
   font-family: var(--font-sans);
   white-space: nowrap;
 }
-.cutlineOk    { background: rgba(16,185,129,0.18); color: var(--emerald-600); }
-.cutlineClose { background: rgba(217,119,6,0.18); color: var(--amber-600); }
-.cutlineNo    { background: rgba(220,38,38,0.18); color: var(--red-600); }
+.cutlineOk    { background: var(--success-soft); color: var(--success); }
+.cutlineClose { background: var(--warning-soft); color: var(--warning); }
+.cutlineNo    { background: var(--danger-soft); color: var(--danger); }
 
 /* ── 시뮬레이션 ── */
 .simGrid {
