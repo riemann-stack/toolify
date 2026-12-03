@@ -182,10 +182,11 @@ export default function FruitSyrupClient() {
         설탕 비율·숙성 기간은 일반적인 가정 담금 기준입니다. 위생(물기 완전 제거)이 보존성을 좌우하며, 곰팡이·이취가 보이면 섭취하지 말고 폐기하세요.
       </Disclaimer>
 
-      {/* 1. 과일 선택 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>과일 선택</span>
-        <div className={s.fruitGrid}>
+      {/* 입력 카드 한 장 — 과일 · 무게 · 설탕 비율 · 담근 날짜(구분선 섹션) */}
+      <div className={`${s.card} ${s.inCard}`}>
+        {/* 1. 과일 선택 */}
+        <span className={s.cardLabel} id="fs-fruit-label">과일 선택</span>
+        <div className={s.fruitGrid} role="group" aria-labelledby="fs-fruit-label">
           {FRUITS.map(f => (
             <button
               key={f.id}
@@ -199,75 +200,87 @@ export default function FruitSyrupClient() {
           ))}
         </div>
         <p className={s.prepNote}><strong>손질:</strong> {fruit.prep} <span className={s.season}>· 제철 {fruit.season}</span></p>
-      </div>
 
-      {/* 2. 과일 무게 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>과일 무게</span>
-        <div className={s.inputRow}>
-          <input
-            type="number" min={0} step={100} inputMode="decimal" className={s.numInput}
-            aria-label="과일 무게 (g)"
-            value={weightStr}
-            onChange={e => setWeightStr(e.target.value)}
-            onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0, v))) }}
-          />
-          <span className={s.unit}>g</span>
-        </div>
-        <div className={s.quickRow}>
-          {[500, 1000, 2000, 3000].map(w => (
-            <button key={w} type="button"
-              aria-pressed={weightStr === String(w)}
-              className={`${s.quickBtn} ${weightStr === String(w) ? s.quickActive : ''}`}
-              onClick={() => setWeightStr(String(w))}>
-              {w >= 1000 ? `${w / 1000}kg` : `${w}g`}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 3. 설탕 비율 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>설탕 비율 <small className={s.cardHint}>과일 : 설탕</small></span>
-        <div className={s.ratioRow}>
-          {RATIO_PRESETS.map(r => (
-            <button key={r.v} type="button"
-              aria-pressed={!ratioCustom && ratio === r.v}
-              className={`${s.ratioBtn} ${!ratioCustom && ratio === r.v ? s.ratioActive : ''}`}
-              onClick={() => { setRatio(r.v); setRatioCustom(false) }}>
-              <span className={s.ratioLabel}>{r.label}</span>
-              <span className={s.ratioSub}>{r.sub}</span>
-            </button>
-          ))}
-          <button type="button"
-            aria-pressed={ratioCustom}
-            className={`${s.ratioBtn} ${ratioCustom ? s.ratioActive : ''}`}
-            onClick={() => setRatioCustom(true)}>
-            <span className={s.ratioLabel}>직접</span>
-            <span className={s.ratioSub}>비율 입력</span>
-          </button>
-        </div>
-        {ratioCustom && (
-          <div className={s.inputRow} style={{ marginTop: 10 }}>
-            <span className={s.unit} style={{ marginRight: 8 }}>1 :</span>
-            <input type="number" inputMode="decimal" min={0.1} max={2} step={0.1} className={s.numInput} style={{ maxWidth: 120 }}
-              aria-label="설탕 비율 직접 입력 (과일 1 대비)"
-              value={ratio} onChange={e => setRatio(Math.min(2, Math.max(0, parseFloat(e.target.value) || 0)))} />
+        {/* 2. 과일 무게 — 입력칸과 빠른 값 한 줄 */}
+        <div className={s.sec}>
+          <label className={s.cardLabel} htmlFor="fs-weight">과일 무게</label>
+          <div className={s.weightRow}>
+            <div className={s.inputRow}>
+              <input
+                id="fs-weight"
+                type="number" min={0} step={100} inputMode="decimal" className={s.numInput}
+                aria-label="과일 무게 (g)"
+                value={weightStr}
+                onChange={e => setWeightStr(e.target.value)}
+                onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0, v))) }}
+              />
+              <span className={s.unit}>g</span>
+            </div>
+            <div className={s.quickRow}>
+              {[500, 1000, 2000, 3000].map(w => (
+                <button key={w} type="button"
+                  aria-pressed={weightStr === String(w)}
+                  className={`${s.quickBtn} ${weightStr === String(w) ? s.quickActive : ''}`}
+                  onClick={() => setWeightStr(String(w))}>
+                  {w >= 1000 ? `${w / 1000}kg` : `${w}g`}
+                </button>
+              ))}
+            </div>
           </div>
-        )}
-        {ratio < 1.0 && (
-          <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '10px 0 0', fontWeight: 600, color: ratio < 0.8 ? 'var(--danger)' : 'var(--warning)' }}>
-            {ratio < 0.8
-              ? '보존에 필요한 설탕이 부족합니다 (권장 최소 1:0.8). 발효·부패 위험이 큽니다.'
-              : '저당 비율 — 반드시 냉장 보관하고 1~2개월 내 소비하세요. 아래 소비기한이 자동 단축됩니다.'}
-          </p>
-        )}
-      </div>
+        </div>
 
-      {/* 4. 담근 날짜 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>담근 날짜 <small className={s.cardHint}>숙성 일정 계산용</small></span>
-        <input type="date" className={s.dateInput} aria-label="담근 날짜" value={startDate} onChange={e => setStartDate(e.target.value)} />
+        {/* 3. 설탕 비율 — 한 줄 4칸 + 고른 비율 설명 한 줄 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel} id="fs-ratio-label">설탕 비율 <small className={s.cardHint}>과일 : 설탕</small></span>
+          <div className={s.ratioRow} role="group" aria-labelledby="fs-ratio-label">
+            {RATIO_PRESETS.map(r => (
+              <button key={r.v} type="button"
+                aria-pressed={!ratioCustom && ratio === r.v}
+                className={`${s.ratioBtn} ${!ratioCustom && ratio === r.v ? s.ratioActive : ''}`}
+                onClick={() => { setRatio(r.v); setRatioCustom(false) }}>
+                <span className={s.ratioLabel}>{r.label}</span>
+              </button>
+            ))}
+            <button type="button"
+              aria-pressed={ratioCustom}
+              className={`${s.ratioBtn} ${ratioCustom ? s.ratioActive : ''}`}
+              onClick={() => setRatioCustom(true)}>
+              <span className={s.ratioLabel}>직접</span>
+            </button>
+          </div>
+          {(() => {
+            const sel = ratioCustom ? null : RATIO_PRESETS.find(r => r.v === ratio)
+            return (
+              <p className={s.selLine}>
+                {sel ? <><b>{sel.label}</b> {sel.sub}</> : <><b>직접</b> 비율 입력</>}
+              </p>
+            )
+          })()}
+          {ratioCustom && (
+            <div className={s.inputRow} style={{ marginTop: 10 }}>
+              <span className={s.unit} style={{ marginRight: 8 }}>1 :</span>
+              <input type="number" inputMode="decimal" min={0.1} max={2} step={0.1} className={s.numInput} style={{ maxWidth: 120 }}
+                aria-label="설탕 비율 직접 입력 (과일 1 대비)"
+                value={ratio} onChange={e => setRatio(Math.min(2, Math.max(0, parseFloat(e.target.value) || 0)))} />
+            </div>
+          )}
+          {ratio < 1.0 && (
+            <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '10px 0 0', fontWeight: 600, color: ratio < 0.8 ? 'var(--danger)' : 'var(--warning)' }}>
+              {ratio < 0.8
+                ? '보존에 필요한 설탕이 부족합니다 (권장 최소 1:0.8). 발효·부패 위험이 큽니다.'
+                : '저당 비율 — 반드시 냉장 보관하고 1~2개월 내 소비하세요. 아래 소비기한이 자동 단축됩니다.'}
+            </p>
+          )}
+        </div>
+
+        {/* 4. 담근 날짜 — 이름표와 날짜 칸 한 줄 */}
+        <div className={`${s.sec} ${s.dateRow}`}>
+          <label className={s.dateLabel} htmlFor="fs-date">
+            담근 날짜
+            <small className={s.dateHint}>숙성 일정 계산용</small>
+          </label>
+          <input id="fs-date" type="date" className={s.dateInput} aria-label="담근 날짜" value={startDate} onChange={e => setStartDate(e.target.value)} />
+        </div>
       </div>
 
       {/* ── 결과 ── */}
