@@ -8,7 +8,13 @@ import Disclaimer from '@/components/Disclaimer'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import { todayStr } from '@/lib/date'
-import { calcPension, pensionStartAge, NP_A_VALUE_2026, NP_EARLY_RATE, NP_DEFER_RATE } from '@/lib/krNationalPension'
+import { calcPension, pensionStartAge, NP_A_VALUE_2026, NP_EARLY_RATE, NP_DEFER_RATE, NP_MAX_ADJUST_YEARS } from '@/lib/krNationalPension'
+
+/* 조기·연기 비율 문구 — lib 값으로(손으로 치지 않기). '6%'·'0.5%'·'7.2%'·'30%' 꼴 */
+const ratePct = (r: number) => `${+(r * 100).toFixed(1)}%`
+const EARLY_Y = ratePct(NP_EARLY_RATE), EARLY_M = ratePct(NP_EARLY_RATE / 12), EARLY_MAX = ratePct(NP_EARLY_RATE * NP_MAX_ADJUST_YEARS)
+const DEFER_Y = ratePct(NP_DEFER_RATE), DEFER_M = ratePct(NP_DEFER_RATE / 12), DEFER_MAX = ratePct(NP_DEFER_RATE * NP_MAX_ADJUST_YEARS)
+const EARLY_KEEP = ratePct(1 - NP_EARLY_RATE * NP_MAX_ADJUST_YEARS), DEFER_KEEP = ratePct(1 + NP_DEFER_RATE * NP_MAX_ADJUST_YEARS)
 import { calcBreakEven, fmtWon, adjustPct } from './nationalPensionUtils'
 import { PENSION_BASE_CURRENT, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
 import ToolPage from '@/components/ToolPage'
@@ -80,11 +86,11 @@ const FAQ_LD = [
   },
   {
     q: '국민연금 조기수령하면 얼마나 깎이나요?',
-    a: '조기노령연금은 정상 개시연령보다 1년 일찍 받을 때마다 <strong>연 6%</strong>(월 0.5%)씩 감액됩니다. 최대 5년 일찍 받으면 30% 감액되어 평생 70%만 받습니다. 일찍·오래 받는 대신 월액이 줄어드는 구조라, 손익분기 연령을 넘겨 장수할수록 정상수령이 누적상 유리해집니다.',
+    a: `조기노령연금은 정상 개시연령보다 1년 일찍 받을 때마다 <strong>연 ${EARLY_Y}</strong>(월 ${EARLY_M})씩 감액됩니다. 최대 ${NP_MAX_ADJUST_YEARS}년 일찍 받으면 ${EARLY_MAX} 감액되어 평생 ${EARLY_KEEP}만 받습니다. 일찍·오래 받는 대신 월액이 줄어드는 구조라, 손익분기 연령을 넘겨 장수할수록 정상수령이 누적상 유리해집니다.`,
   },
   {
     q: '연기연금은 얼마나 더 받나요?',
-    a: '연기연금은 정상 개시연령보다 1년 늦게 받을 때마다 <strong>연 7.2%</strong>(월 0.6%)씩 가산됩니다. 최대 5년 늦추면 36% 가산되어 평생 136%를 받습니다. 수급 시기를 미룰 여유가 있고 건강·기대수명이 길다면 연기연금이 유리할 수 있습니다.',
+    a: `연기연금은 정상 개시연령보다 1년 늦게 받을 때마다 <strong>연 ${DEFER_Y}</strong>(월 ${DEFER_M})씩 가산됩니다. 최대 ${NP_MAX_ADJUST_YEARS}년 늦추면 ${DEFER_MAX} 가산되어 평생 ${DEFER_KEEP}를 받습니다. 수급 시기를 미룰 여유가 있고 건강·기대수명이 길다면 연기연금이 유리할 수 있습니다.`,
   },
   {
     q: 'A값이 무엇인가요?',
@@ -204,7 +210,7 @@ export default function NationalPensionPage() {
         <div>
           <h2 className="g-h2">조기수령 vs 연기연금 — 감액·가산과 손익분기</h2>
           <p className="g-p">
-            정상 개시연령보다 일찍 받는 <strong>조기노령연금</strong>은 1년당 <strong>{(NP_EARLY_RATE * 100).toFixed(0)}% 감액</strong>(월 0.5%, 최대 5년 30% 감액 → 70% 수령), 늦게 받는 <strong>연기연금</strong>은 1년당 <strong>{(NP_DEFER_RATE * 100).toFixed(1)}% 가산</strong>(월 0.6%, 최대 5년 36% 가산 → 136% 수령)입니다. 조기노령연금은 가입기간 10년 이상이고 소득이 있는 업무에 종사하지 않을 때 신청할 수 있고, 연기연금은 노령연금 수급권을 얻은 뒤 5년 안에서 전부 또는 일부를 늦출 수 있습니다.
+            정상 개시연령보다 일찍 받는 <strong>조기노령연금</strong>은 1년당 <strong>{EARLY_Y} 감액</strong>(월 {EARLY_M}, 최대 {NP_MAX_ADJUST_YEARS}년 {EARLY_MAX} 감액 → {EARLY_KEEP} 수령), 늦게 받는 <strong>연기연금</strong>은 1년당 <strong>{DEFER_Y} 가산</strong>(월 {DEFER_M}, 최대 {NP_MAX_ADJUST_YEARS}년 {DEFER_MAX} 가산 → {DEFER_KEEP} 수령)입니다. 조기노령연금은 가입기간 10년 이상이고 소득이 있는 업무에 종사하지 않을 때 신청할 수 있고, 연기연금은 노령연금 수급권을 얻은 뒤 5년 안에서 전부 또는 일부를 늦출 수 있습니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>

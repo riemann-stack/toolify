@@ -10,6 +10,9 @@ import {
   NP_MIN_COVERAGE_MONTHS,
   NP_DEPENDENT_SPOUSE_YEAR,
   NP_DEPENDENT_OTHER_YEAR,
+  NP_EARLY_RATE,
+  NP_DEFER_RATE,
+  NP_MAX_ADJUST_YEARS,
   type PensionMode,
 } from '@/lib/krNationalPension'
 import {
@@ -25,6 +28,9 @@ import RollingNumber from '@/components/RollingNumber'
 import s from './nationalPension.module.css'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+
+/** 법정 비율(lib) → '6%'·'7.2%'·'30%' (부동소수 끝자리 없이) */
+const ratePct = (r: number) => `${+(r * 100).toFixed(1)}%`
 
 const STORAGE_KEY = 'youtil:national-pension:inputs-v1'
 
@@ -317,8 +323,8 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
               </select>
               <p className={s.helpText}>
                 {mode === 'early'
-                  ? '조기노령연금은 연 6%씩 감액 (최대 5년 30% 감액)'
-                  : '연기연금은 연 7.2%씩 가산 (최대 5년 36% 가산)'}
+                  ? `조기노령연금은 연 ${ratePct(NP_EARLY_RATE)}씩 감액 (최대 ${NP_MAX_ADJUST_YEARS}년 ${ratePct(NP_EARLY_RATE * NP_MAX_ADJUST_YEARS)} 감액)`
+                  : `연기연금은 연 ${ratePct(NP_DEFER_RATE)}씩 가산 (최대 ${NP_MAX_ADJUST_YEARS}년 ${ratePct(NP_DEFER_RATE * NP_MAX_ADJUST_YEARS)} 가산)`}
               </p>
             </div>
           )}
@@ -466,11 +472,11 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
           <span className={s.cardLabel}>정상수령과 비교 (참고)</span>
           <div className={s.compareCard}>
             <div className={s.compareRow}>
-              <span className="label">{birthValid ? `정상수령 (만 ${startAge}세 개시)` : '정상수령'}</span>
+              <span className={s.label}>{birthValid ? `정상수령 (만 ${startAge}세 개시)` : '정상수령'}</span>
               <span className={s.val}>{fmtWon(normalResult.monthly)}원/월</span>
             </div>
             <div className={s.compareRow}>
-              <span className="label">
+              <span className={s.label}>
                 {!birthValid
                   ? (mode === 'early' ? `조기수령 (${adjustYearsN}년 일찍)` : `연기연금 (${adjustYearsN}년 늦게)`)
                   : mode === 'early' ? `조기수령 (만 ${startAge - adjustYearsN}세 개시)` : `연기연금 (만 ${startAge + adjustYearsN}세 개시)`}
@@ -478,7 +484,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
               <span className={`${s.val} ${s.valAccent}`}>{fmtWon(result.monthly)}원/월</span>
             </div>
             <div className={s.compareRow}>
-              <span className="label">월액 차이</span>
+              <span className={s.label}>월액 차이</span>
               <span className={s.val}>
                 {monthlyDiff >= 0 ? '+' : '−'}{fmtWon(Math.abs(monthlyDiff))}원
                 {' '}({adjustPct(result.adjustFactor)})
