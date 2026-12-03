@@ -13,6 +13,7 @@ import {
   won, formatEok, parseAmount,
 } from './loanUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* 금액 입력 — 실시간 천 단위 콤마 (dsr 패턴) */
 const comma = (v: string): string => {
@@ -59,6 +60,8 @@ export default function LoanClient() {
   const [months, setMonths] = useState('360')
   const [graceMonths, setGraceMonths] = useState(0)
   const [method, setMethod] = useState<RepaymentMethod>('equal-payment')
+  /* 거치기간 접는 칸 — 거치가 있으면 펼친 채 */
+  const [graceOpen, setGraceOpen] = useState(false)
 
   const principalWon = parseAmount(principal) * 10_000
   const rateNum = parseFloat(rate) || 0
@@ -232,6 +235,9 @@ export default function LoanClient() {
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* */ }
   }
 
+  /* 공통 입력(원금·금리·기간·거치)을 쓰는 탭 — 갈아타기·역산은 자기 입력만 쓴다 */
+  const usesCommon = tab === 'main' || tab === 'prepay' || tab === 'rate' || tab === 'compare'
+
   /* DSR 알림 — DSR 40% 초과 시 강한 경고 */
   const dsrWarning = dsrResult && dsrResult.dsr > 40
 
@@ -266,80 +272,91 @@ export default function LoanClient() {
         ))}
       </div>
 
-      {/* 공통 입력 — 2열 그리드 (모바일 1열) */}
-      <div className={styles.twoCol}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="loan-principal">대출 원금 (만원)</label>
-          <div className={styles.inputRow}>
-            <input id="loan-principal" className={styles.numInput} type="text" inputMode="numeric"
-              placeholder="30,000" value={principal} onChange={e => setPrincipal(comma(e.target.value))} />
-            <span className={styles.unit}>만원</span>
-          </div>
-          {parseAmount(principal) > 0 && (
-            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6 }}>
-              ≈ {formatEok(parseAmount(principal) * 10_000)}
-            </p>
-          )}
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="loan-rate">
-            연 금리 (%)
-            <span className={styles.cardLabelHint}>참고 금리 표시</span>
-          </label>
-          <div className={styles.inputRow}>
-            <input id="loan-rate" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="4.3" value={rate} step="0.05"
-              onChange={e => setRate(e.target.value)} />
-            <span className={styles.unit}>%</span>
-          </div>
-          {(() => {
-            const preset = LOAN_PRESETS.find(p => p.id === presetId)
-            const ref = preset?.rateRefId ? KOREA_LOAN_RATES.find(k => k.id === preset.rateRefId) : null
-            return ref ? (
-              <p style={{ fontSize: 14, color: 'var(--accent-ink)', marginTop: 6 }}>
-                {ref.name} 참고값 <strong>{ref.avg}%</strong> ({ref.min}~{ref.max}%)
+      {/* 공통 입력 — 기본 계산·중도상환·금리 변동·비교표가 쓴다(갈아타기·역산 탭에서는 쓰지 않아 숨김).
+          입력 카드 한 장: 원금 / 금리 · 기간 나란히 / 거치기간은 접기 (휴대폰 입력 줄이기 2026-12) */}
+      {usesCommon && (
+        <div className={`${styles.card} ${styles.inputCard}`}>
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="loan-principal">대출 원금 (만원)</label>
+            <div className={styles.inputRow}>
+              <input id="loan-principal" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder="30,000" value={principal} onChange={e => setPrincipal(comma(e.target.value))} />
+              <span className={styles.unit}>만원</span>
+            </div>
+            {parseAmount(principal) > 0 && (
+              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6 }}>
+                ≈ {formatEok(parseAmount(principal) * 10_000)}
               </p>
-            ) : null
-          })()}
+            )}
+          </div>
+          <div className={styles.sec}>
+            <div className={styles.pair}>
+              <div>
+                <label className={styles.cardLabel} htmlFor="loan-rate">연 금리 (%)</label>
+                <div className={styles.inputRow}>
+                  <input id="loan-rate" className={styles.numInput} type="number" inputMode="decimal"
+                    placeholder="4.3" value={rate} step="0.05"
+                    onChange={e => setRate(e.target.value)} />
+                  <span className={styles.unit}>%</span>
+                </div>
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="loan-period">대출 기간 (개월)</label>
+                <div className={styles.inputRow}>
+                  <input id="loan-period" className={styles.numInput} type="number" inputMode="numeric"
+                    placeholder="240" value={months} onChange={e => setMonths(e.target.value)} />
+                  <span className={styles.unit}>개월</span>
+                </div>
+              </div>
+            </div>
+            {(() => {
+              const preset = LOAN_PRESETS.find(p => p.id === presetId)
+              const ref = preset?.rateRefId ? KOREA_LOAN_RATES.find(k => k.id === preset.rateRefId) : null
+              return ref ? (
+                <p style={{ fontSize: 14, color: 'var(--accent-ink)', marginTop: 6 }}>
+                  {ref.name} 참고값 <strong>{ref.avg}%</strong> ({ref.min}~{ref.max}%)
+                </p>
+              ) : null
+            })()}
+            <div className={styles.chips} role="group" aria-label="대출 기간 빠른 선택">
+              {PERIOD_PRESETS.map(m => (
+                <button key={m} type="button" aria-pressed={months === String(m)}
+                  className={`${styles.chip} ${months === String(m) ? styles.chipActive : ''}`}
+                  onClick={() => setMonths(String(m))}>
+                  {m >= 12 ? `${m / 12}년` : `${m}개월`}
+                </button>
+              ))}
+            </div>
+          </div>
+          <details className={`ui-opts ${styles.opts}`} open={graceOpen} onToggle={e => setGraceOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">거치기간</span>
+              <span className="ui-optsV"><b>{graceMonths > 0 ? `${graceMonths}개월` : '없음'}</b></span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <label className={styles.cardLabel} htmlFor="loan-grace">거치기간 (개월)</label>
+              <div className={styles.inputRow}>
+                <input id="loan-grace" className={styles.numInput} type="number" inputMode="numeric"
+                  placeholder="0" value={graceMonths || ''}
+                  onChange={e => setGraceMonths(Math.min(MAX_MONTHS, Math.max(0, parseInt(e.target.value, 10) || 0)))} />
+                <span className={styles.unit}>개월</span>
+              </div>
+              <div className={styles.chips} role="group" aria-label="거치기간 빠른 선택">
+                {GRACE_PRESETS.map(m => (
+                  <button key={m} type="button" aria-pressed={graceMonths === m}
+                    className={`${styles.chip} ${graceMonths === m ? styles.chipActive : ''}`}
+                    onClick={() => setGraceMonths(m)}>
+                    {m === 0 ? '없음' : `${m / 12}년`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </details>
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="loan-period">대출 기간 (개월)</label>
-          <div className={styles.inputRow}>
-            <input id="loan-period" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="240" value={months} onChange={e => setMonths(e.target.value)} />
-            <span className={styles.unit}>개월</span>
-          </div>
-          <div className={styles.chips}>
-            {PERIOD_PRESETS.map(m => (
-              <button key={m} type="button" aria-pressed={months === String(m)}
-                className={`${styles.chip} ${months === String(m) ? styles.chipActive : ''}`}
-                onClick={() => setMonths(String(m))}>
-                {m >= 12 ? `${m / 12}년` : `${m}개월`}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="loan-grace">거치기간 (개월)</label>
-          <div className={styles.inputRow}>
-            <input id="loan-grace" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="0" value={graceMonths || ''}
-              onChange={e => setGraceMonths(Math.min(MAX_MONTHS, Math.max(0, parseInt(e.target.value, 10) || 0)))} />
-            <span className={styles.unit}>개월</span>
-          </div>
-          <div className={styles.chips}>
-            {GRACE_PRESETS.map(m => (
-              <button key={m} type="button" aria-pressed={graceMonths === m}
-                className={`${styles.chip} ${graceMonths === m ? styles.chipActive : ''}`}
-                onClick={() => setGraceMonths(m)}>
-                {m === 0 ? '없음' : `${m / 12}년`}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      )}
 
-      {!inputValid && (
+      {usesCommon && !inputValid && (
         <div className={styles.empty}>
           <div className={styles.emptyTitle}>{rate.trim() !== '' && (rateNum < 0 || rateNum > 100) ? '금리는 연 0~100% 범위로 입력하세요' : '대출 원금·금리·기간을 입력하세요'}</div>
         </div>
@@ -430,12 +447,9 @@ export default function LoanClient() {
       {/* ─── 탭 2: 중도상환 ─── */}
       {tab === 'prepay' && ep && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 3년 동안 남은 기간에 비례해 줄어드는 방식(3년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
-          </div>
-
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
+          {/* 중도상환 입력 카드 한 장: 금액 · 시점 · 수수료율 · 상환 모드 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="loan-amount">중도상환 금액 (만원)</label>
               <div className={styles.inputRow}>
                 <input id="loan-amount" className={styles.numInput} type="text" inputMode="numeric"
@@ -443,7 +457,7 @@ export default function LoanClient() {
                 <span className={styles.unit}>만원</span>
               </div>
             </div>
-            <div className={styles.card}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="loan-prepay-month">중도상환 시점 — {effPrepayMonth}개월차 ({(effPrepayMonth / 12).toFixed(1)}년)</label>
               <input id="loan-prepay-month" className={styles.slider} type="range"
                 min={prepaySliderMin} max={Math.max(prepaySliderMin, monthsNum - 1)} step={prepaySliderStep}
@@ -454,8 +468,8 @@ export default function LoanClient() {
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6 }}>대출 기간이 2개월 이상이어야 중도상환을 계산할 수 있습니다.</p>
               )}
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel}>수수료율 — {prepaymentFeeRate}%</label>
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>수수료율 — {prepaymentFeeRate}%</span>
               <div className={styles.optionRow4} role="group" aria-label="중도상환 수수료율">
                 {[0, 0.6, 1.2, 1.5].map(r => (
                   <button key={r} type="button" aria-pressed={prepaymentFeeRate === r}
@@ -468,21 +482,20 @@ export default function LoanClient() {
               </div>
               <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6 }}>0.6%는 2025년 1월 13일 이후 신규 주담대, 1.2~1.5%는 그 이전 약정 수준입니다.</p>
             </div>
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>상환 모드</label>
-            <div className={styles.toggleRow} role="group" aria-label="중도상환 상환 모드">
-              <button type="button" aria-pressed={prepaymentMode === 'reduce-period'}
-                className={`${styles.toggleBtn} ${prepaymentMode === 'reduce-period' ? styles.toggleActive : ''}`}
-                onClick={() => setPrepaymentMode('reduce-period')}>
-                기간 단축 (월 동일·기간 ↓)
-              </button>
-              <button type="button" aria-pressed={prepaymentMode === 'reduce-payment'}
-                className={`${styles.toggleBtn} ${prepaymentMode === 'reduce-payment' ? styles.toggleActive : ''}`}
-                onClick={() => setPrepaymentMode('reduce-payment')}>
-                월 상환액 감소 (기간 동일)
-              </button>
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>상환 모드</span>
+              <div className={styles.toggleRow} role="group" aria-label="중도상환 상환 모드">
+                <button type="button" aria-pressed={prepaymentMode === 'reduce-period'}
+                  className={`${styles.toggleBtn} ${prepaymentMode === 'reduce-period' ? styles.toggleActive : ''}`}
+                  onClick={() => setPrepaymentMode('reduce-period')}>
+                  기간 단축<small>월 동일·기간 ↓</small>
+                </button>
+                <button type="button" aria-pressed={prepaymentMode === 'reduce-payment'}
+                  className={`${styles.toggleBtn} ${prepaymentMode === 'reduce-payment' ? styles.toggleActive : ''}`}
+                  onClick={() => setPrepaymentMode('reduce-payment')}>
+                  월 상환액 감소<small>기간 동일</small>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -519,10 +532,18 @@ export default function LoanClient() {
                 </div>
               </div>
 
-              <div className={styles.warnBox}>
-                <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 3년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
-              </div>
             </>
+          )}
+
+          {/* 탭 설명 — 결과 뒤로(휴대폰에서 결과까지 덜 내리게) */}
+          <div className={styles.disclaimer}>
+            <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 3년 동안 남은 기간에 비례해 줄어드는 방식(3년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
+          </div>
+
+          {prepayResult && (
+            <div className={styles.warnBox}>
+              <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 3년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
+            </div>
           )}
         </>
       )}
@@ -530,71 +551,68 @@ export default function LoanClient() {
       {/* ─── 탭 3: 갈아타기 ─── */}
       {tab === 'refi' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>대출 갈아타기 (Refinancing)</strong> — 새 대출로 기존 대출 상환. 손익분기 = 부대비용 ÷ 월 절감액. 이 기간 이상 유지해야 갈아타기가 이득입니다. <strong>※ 기존·새 대출 모두 원리금균등 상환 기준</strong>입니다.
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>기존 대출</label>
-            <div className={styles.threeCol}>
-              <div>
-                <label htmlFor="loan-refi-remaining" style={{ fontSize: 13, color: 'var(--muted)' }}>잔액 (만원)</label>
-                <div className={styles.inputRow}>
-                  <input id="loan-refi-remaining" className={styles.numInput} type="text" inputMode="numeric" value={refiRemaining} onChange={e => setRefiRemaining(comma(e.target.value))} />
-                  <span className={styles.unit}>만</span>
-                </div>
+          {/* 갈아타기 입력 카드 한 장: 기존 대출 · 새 대출 · 부대비용 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>기존 대출</span>
+              <label htmlFor="loan-refi-remaining" className={styles.subLabel}>잔액 (만원)</label>
+              <div className={styles.inputRow}>
+                <input id="loan-refi-remaining" className={styles.numInput} type="text" inputMode="numeric" value={refiRemaining} onChange={e => setRefiRemaining(comma(e.target.value))} />
+                <span className={styles.unit}>만</span>
               </div>
-              <div>
-                <label htmlFor="loan-refi-rate" style={{ fontSize: 13, color: 'var(--muted)' }}>현재 금리 (%)</label>
-                <div className={styles.inputRow}>
-                  <input id="loan-refi-rate" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={refiCurrentRate} onChange={e => setRefiCurrentRate(e.target.value)} />
-                  <span className={styles.unit}>%</span>
+              <div className={`${styles.pair} ${styles.pairNext}`}>
+                <div>
+                  <label htmlFor="loan-refi-rate" className={styles.subLabel}>현재 금리 (%)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-refi-rate" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={refiCurrentRate} onChange={e => setRefiCurrentRate(e.target.value)} />
+                    <span className={styles.unit}>%</span>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <label htmlFor="loan-refi-months" style={{ fontSize: 13, color: 'var(--muted)' }}>남은 기간 (개월)</label>
-                <div className={styles.inputRow}>
-                  <input id="loan-refi-months" className={styles.numInput} type="number" inputMode="numeric" value={refiRemainMonths} onChange={e => setRefiRemainMonths(e.target.value)} />
-                  <span className={styles.unit}>개월</span>
+                <div>
+                  <label htmlFor="loan-refi-months" className={styles.subLabel}>남은 기간 (개월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-refi-months" className={styles.numInput} type="number" inputMode="numeric" value={refiRemainMonths} onChange={e => setRefiRemainMonths(e.target.value)} />
+                    <span className={styles.unit}>개월</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>새 대출</label>
-            <div className={styles.twoCol}>
-              <div>
-                <label htmlFor="loan-refi-new-rate" style={{ fontSize: 13, color: 'var(--muted)' }}>새 금리 (%)</label>
-                <div className={styles.inputRow}>
-                  <input id="loan-refi-new-rate" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={refiNewRate} onChange={e => setRefiNewRate(e.target.value)} />
-                  <span className={styles.unit}>%</span>
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>새 대출</span>
+              <div className={styles.pair}>
+                <div>
+                  <label htmlFor="loan-refi-new-rate" className={styles.subLabel}>새 금리 (%)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-refi-new-rate" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={refiNewRate} onChange={e => setRefiNewRate(e.target.value)} />
+                    <span className={styles.unit}>%</span>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <label htmlFor="loan-refi-new-months" style={{ fontSize: 13, color: 'var(--muted)' }}>새 기간 (개월)</label>
-                <div className={styles.inputRow}>
-                  <input id="loan-refi-new-months" className={styles.numInput} type="number" inputMode="numeric" value={refiNewMonths} onChange={e => setRefiNewMonths(e.target.value)} />
-                  <span className={styles.unit}>개월</span>
+                <div>
+                  <label htmlFor="loan-refi-new-months" className={styles.subLabel}>새 기간 (개월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-refi-new-months" className={styles.numInput} type="number" inputMode="numeric" value={refiNewMonths} onChange={e => setRefiNewMonths(e.target.value)} />
+                    <span className={styles.unit}>개월</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>부대비용 (만원)</label>
-            <div className={styles.threeCol}>
-              <div>
-                <label htmlFor="loan-refi-prepay-fee" style={{ fontSize: 13, color: 'var(--muted)' }}>중도상환수수료</label>
-                <input id="loan-refi-prepay-fee" className={styles.numInput} type="text" inputMode="numeric" value={refiPrepayFee} onChange={e => setRefiPrepayFee(comma(e.target.value))} />
-              </div>
-              <div>
-                <label htmlFor="loan-refi-origin-fee" style={{ fontSize: 13, color: 'var(--muted)' }}>취급수수료</label>
-                <input id="loan-refi-origin-fee" className={styles.numInput} type="text" inputMode="numeric" value={refiOriginFee} onChange={e => setRefiOriginFee(comma(e.target.value))} />
-              </div>
-              <div>
-                <label htmlFor="loan-refi-other-fees" style={{ fontSize: 13, color: 'var(--muted)' }}>인지·등록세</label>
-                <input id="loan-refi-other-fees" className={styles.numInput} type="text" inputMode="numeric" value={refiOtherFees} onChange={e => setRefiOtherFees(comma(e.target.value))} />
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>부대비용 (만원)</span>
+              <div className={styles.fee3}>
+                <div>
+                  <label htmlFor="loan-refi-prepay-fee" className={styles.subLabel}>중도상환수수료</label>
+                  <input id="loan-refi-prepay-fee" className={styles.numInput} type="text" inputMode="numeric" value={refiPrepayFee} onChange={e => setRefiPrepayFee(comma(e.target.value))} />
+                </div>
+                <div>
+                  <label htmlFor="loan-refi-origin-fee" className={styles.subLabel}>취급수수료</label>
+                  <input id="loan-refi-origin-fee" className={styles.numInput} type="text" inputMode="numeric" value={refiOriginFee} onChange={e => setRefiOriginFee(comma(e.target.value))} />
+                </div>
+                <div>
+                  <label htmlFor="loan-refi-other-fees" className={styles.subLabel}>인지·등록세</label>
+                  <input id="loan-refi-other-fees" className={styles.numInput} type="text" inputMode="numeric" value={refiOtherFees} onChange={e => setRefiOtherFees(comma(e.target.value))} />
+                </div>
               </div>
             </div>
           </div>
@@ -643,22 +661,23 @@ export default function LoanClient() {
               </div>
             </>
           )}
+
+          {/* 탭 설명 — 결과 뒤로 */}
+          <div className={styles.disclaimer}>
+            <strong>대출 갈아타기 (Refinancing)</strong> — 새 대출로 기존 대출 상환. 손익분기 = 부대비용 ÷ 월 절감액. 이 기간 이상 유지해야 갈아타기가 이득입니다. <strong>※ 기존·새 대출 모두 원리금균등 상환 기준</strong>입니다.
+          </div>
         </>
       )}
 
       {/* ─── 탭 4: 금리 변동 ─── */}
       {tab === 'rate' && ep && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>금리 변동 시뮬</strong> — 변동금리 대출자가 금리 인상·인하 시 월 상환액과 총 이자가 어떻게 달라지는지 확인합니다 (현재 금리 {rateNum}% 기준).
-          </div>
-
           <div className={styles.card}>
             <label className={styles.cardLabel}>금리 변화 시나리오 (현재 {rateNum}% 기준)</label>
             <div className={styles.scenarioTable}>
-              <div className={`${styles.scenarioRow} ${styles.headerRow}`}>
+              <div className={`${styles.scenarioRow} ${styles.rateRow} ${styles.headerRow}`}>
                 <span>변화</span>
-                <span style={{ textAlign: 'right' }}>새 금리</span>
+                <span>새 금리</span>
                 <span style={{ textAlign: 'right' }}>월 상환</span>
                 <span style={{ textAlign: 'right' }}>총 이자 차이</span>
               </div>
@@ -667,7 +686,7 @@ export default function LoanClient() {
                 const cls = s.delta > 0 ? styles.deltaPositive : s.delta < 0 ? styles.deltaNegative : styles.deltaZero
                 return (
                   <div key={s.delta}
-                    className={`${styles.scenarioRow} ${isBaseline ? styles.scenarioRowBaseline : ''}`}>
+                    className={`${styles.scenarioRow} ${styles.rateRow} ${isBaseline ? styles.scenarioRowBaseline : ''}`}>
                     <span className={`${styles.scenarioDelta} ${cls}`}>
                       {s.delta > 0 ? '+' : ''}{s.delta}%p
                     </span>
@@ -682,6 +701,11 @@ export default function LoanClient() {
             </div>
           </div>
 
+          {/* 탭 설명 — 표 뒤로 */}
+          <div className={styles.disclaimer}>
+            <strong>금리 변동 시뮬</strong> — 변동금리 대출자가 금리 인상·인하 시 월 상환액과 총 이자가 어떻게 달라지는지 확인합니다 (현재 금리 {rateNum}% 기준).
+          </div>
+
           <div className={styles.warnBox}>
             한국 변동금리는 보통 6개월·1년 주기로 갱신됩니다. 실제 금리 인상은 한국은행 기준금리 + 가산금리 변화에 따라 다르며, 변동금리 대출자는 비상금 6~12개월치 확보를 권장합니다.
           </div>
@@ -691,30 +715,31 @@ export default function LoanClient() {
       {/* ─── 탭 5: 역산 ─── */}
       {tab === 'reverse' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>감당 가능 대출금 역산</strong> — 월 상환 가능액·금리·기간으로 빌릴 수 있는 원금을 자동 계산. DSR도 함께 점검할 수 있습니다.
-          </div>
-
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
+          {/* 역산 입력 카드 한 장: 월 상환 가능액 / 금리 · 기간 나란히 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="loan-f6">월 상환 가능액 (만원)</label>
               <div className={styles.inputRow}>
                 <input id="loan-f6" className={styles.numInput} type="text" inputMode="numeric" value={revMonthly} onChange={e => setRevMonthly(comma(e.target.value))} />
                 <span className={styles.unit}>만원</span>
               </div>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="loan-rate-2">금리 (%)</label>
-              <div className={styles.inputRow}>
-                <input id="loan-rate-2" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={revRate} onChange={e => setRevRate(e.target.value)} />
-                <span className={styles.unit}>%</span>
-              </div>
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="loan-period-2">기간 (개월)</label>
-              <div className={styles.inputRow}>
-                <input id="loan-period-2" className={styles.numInput} type="number" value={revMonths} onChange={e => setRevMonths(e.target.value)} />
-                <span className={styles.unit}>개월</span>
+            <div className={styles.sec}>
+              <div className={styles.pair}>
+                <div>
+                  <label className={styles.cardLabel} htmlFor="loan-rate-2">금리 (%)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-rate-2" className={styles.numInput} type="number" inputMode="decimal" step="0.05" value={revRate} onChange={e => setRevRate(e.target.value)} />
+                    <span className={styles.unit}>%</span>
+                  </div>
+                </div>
+                <div>
+                  <label className={styles.cardLabel} htmlFor="loan-period-2">기간 (개월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="loan-period-2" className={styles.numInput} type="number" value={revMonths} onChange={e => setRevMonths(e.target.value)} />
+                    <span className={styles.unit}>개월</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -735,6 +760,11 @@ export default function LoanClient() {
               </div>
             </ResultBand>
           )}
+
+          {/* 탭 설명 — 결과 뒤로 */}
+          <div className={styles.disclaimer}>
+            <strong>감당 가능 대출금 역산</strong> — 월 상환 가능액·금리·기간으로 빌릴 수 있는 원금을 자동 계산. DSR도 함께 점검할 수 있습니다.
+          </div>
 
           <div className={styles.card}>
             <label className={styles.cardLabel}>DSR 참고 — 연소득과 기타 대출 입력</label>
@@ -807,10 +837,6 @@ export default function LoanClient() {
       {/* ─── 탭 6: 비교표 ─── */}
       {tab === 'compare' && inputValid && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>대출 조건별 비교</strong> — 입력한 원금({formatEok(principalWon)})·금리({rateNum}%)·기간({monthsNum}개월) 기준 다양한 시나리오를 표로 확인합니다.
-          </div>
-
           <div className={styles.card}>
             <label className={styles.cardLabel}>기간별 비교 ({rateNum}% 기준)</label>
             <div className={styles.scenarioTable}>
@@ -878,6 +904,11 @@ export default function LoanClient() {
               </div>
             </div>
           )}
+
+          {/* 탭 설명 — 표 뒤로 */}
+          <div className={styles.disclaimer}>
+            <strong>대출 조건별 비교</strong> — 입력한 원금({formatEok(principalWon)})·금리({rateNum}%)·기간({monthsNum}개월) 기준 다양한 시나리오를 표로 확인합니다.
+          </div>
         </>
       )}
 
