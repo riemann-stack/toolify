@@ -10,7 +10,8 @@
    - 기음 −10dB: 41/48(A4~E5 일곱 음이 한 옥타브 위로) → 48/48 — 옥타브 확인(correctOctaveUp)
    - 떨림 ±80센트 5.5Hz: 0/48(아무 음도 기록 안 됨) → 48/48 — ±90ms 떨림 평균(smoothMidi)
    - 깨끗한 음·사인파·잡음(SNR 9dB·고역 통과+SNR 10dB)·떨림 ±50센트: 48/48 그대로
-   알려진 한계(여기서 확인하지 않음): 기음 −20dB는 B4~D#5가 아직 틀린다, ±120센트 4.5Hz 같은 큰 떨림·SNR 7dB 이하 잡음은 기록되지 않는다. */
+   알려진 한계(여기서 확인하지 않음): 기음 −20dB는 B4~D#5가 아직 틀린다, ±120센트 4.5Hz 같은 큰 떨림·SNR 7dB 이하 잡음은 기록되지 않는다.
+   끝의 두 묶음은 결과 화면의 순수 함수(vocalData — 곡 키 맞춤 순서·성부 분류)를 확인한다. */
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { PitchDetector } from 'pitchy'
@@ -18,7 +19,10 @@ import {
   analyzeFrame, detectStableNotes, smoothMidi, correctOctaveUp, PITCH_LIMITS,
   type PitchSample, type FrameKind, type StableNote,
 } from '../app/tools/art/vocal-range/pitchAnalyzer'
-import { frequencyToMidi } from '../app/tools/art/vocal-range/noteUtils'
+import { frequencyToMidi, noteNameToMidi } from '../app/tools/art/vocal-range/noteUtils'
+import {
+  VOCAL_RANGES, LEGACY_CLASS_NAMES, KOREAN_SONGS, classifyVocalRange, headroomTier, matchSongs,
+} from '../app/tools/art/vocal-range/vocalData'
 
 /* ── 합성 음 ─────────────────────────────────────────────── */
 function mulberry32(seed: number) {
@@ -323,5 +327,69 @@ describe('smoothMidi — 시각 기준 ±ms 이동 평균', () => {
     const out = smoothMidi(s, 90)
     assert.deepEqual(out.map(x => [x.timestamp, x.frequency, x.clarity]), s.map(x => [x.timestamp, x.frequency, x.clarity]))
     assert.equal(out.length, 3)
+  })
+})
+
+describe('곡 키 맞춤 — 최고음 여유 순서', () => {
+  const n = noteNameToMidi
+  const USERS: [string, string][] = [['A2', 'A4'], ['C3', 'C5'], ['A3', 'E5'], ['F3', 'C5'], ['C4', 'E5'], ['E2', 'G4']]
+  test('여유 묶음 경계 — 1~3반음 → 4반음 이상 → 0', () => {
+    assert.deepEqual([0, 1, 2, 3, 4, 9].map(headroomTier), [2, 0, 0, 0, 1, 1])
+  })
+  for (const [lo, hi] of USERS) {
+    test(`${lo}~${hi}: 키를 맞춘 곡은 음역 안 · 가장 작은 키 변경 · 여유 = 내 최고음 − 곡 최고음`, () => {
+      const L = n(lo), H = n(hi)
+      const all = matchSongs(L, H, KOREAN_SONGS.length)
+      for (const m of all) {
+        const s = m.bestKeyShift
+        assert.ok(L <= m.songLowMidi + s && m.songHighMidi + s <= H, m.title)
+        assert.equal(m.headroom, H - (m.songHighMidi + s), m.title)
+        for (let k = 0; k < Math.abs(s); k++) {
+          for (const t of k === 0 ? [0] : [-k, k]) assert.ok(!(L <= m.songLowMidi + t && m.songHighMidi + t <= H), `${m.title} ${t}`)
+        }
+        if (s > 0) assert.ok(!(L <= m.songLowMidi - s && m.songHighMidi - s <= H), `${m.title}: 같은 폭이면 내리는 쪽`)
+      }
+      // ±6 안에서 안 맞는 곡은 빠진다
+      const fits = (lowest: string, highest: string) => {
+        for (let t = -6; t <= 6; t++) if (L <= n(lowest) + t && n(highest) + t <= H) return true
+        return false
+      }
+      assert.equal(all.length, KOREAN_SONGS.filter((x) => fits(x.lowest, x.highest)).length)
+    })
+    test(`${lo}~${hi}: 순서 — 여유 묶음 → (4반음 이상은 여유 작은 곡부터) → 키 변경 작은 곡`, () => {
+      const all = matchSongs(n(lo), n(hi), KOREAN_SONGS.length)
+      const key = (m: (typeof all)[number]) => [headroomTier(m.headroom), headroomTier(m.headroom) === 1 ? m.headroom : 0, Math.abs(m.bestKeyShift)]
+      for (let i = 1; i < all.length; i++) {
+        const a = key(all[i - 1]), b = key(all[i])
+        const cmp = a[0] - b[0] || a[1] - b[1] || a[2] - b[2]
+        assert.ok(cmp <= 0, `${all[i - 1].title} → ${all[i].title}`)
+      }
+    })
+  }
+  test('화면은 최대 12곡', () => {
+    assert.equal(matchSongs(n('E2'), n('C6')).length, 12)
+  })
+  test('4반음 폭이면 들어오는 곡이 없다', () => {
+    assert.deepEqual(matchSongs(n('C4'), n('E4')), [])
+  })
+})
+
+describe('성부 분류 — 기준표', () => {
+  const n = noteNameToMidi
+  test('알토는 기준표에서 빠지고 예전 기록 이름만 남는다', () => {
+    assert.ok(!VOCAL_RANGES.some((r) => r.id === 'alto'))
+    assert.equal(LEGACY_CLASS_NAMES.alto, '알토')
+  })
+  test('가운데 음이 가장 가까운 성부', () => {
+    assert.equal(classifyVocalRange(n('A2'), n('A4'), 'male')?.id, 'baritone')
+    assert.equal(classifyVocalRange(n('C3'), n('C5'), 'male')?.id, 'tenor')
+    assert.equal(classifyVocalRange(n('A3'), n('E5'), 'female')?.id, 'contralto')
+  })
+  test('여성 기준에 가성 최고음(A5)을 쓰면 한 단계 위 성부', () => {
+    assert.equal(classifyVocalRange(n('A3'), n('A5'), 'female')?.id, 'mezzo')
+    assert.equal(classifyVocalRange(n('C4'), n('C6'), 'female')?.id, 'soprano')
+  })
+  test('성부 색은 토큰(var(--…))만', () => {
+    for (const r of VOCAL_RANGES) assert.match(r.color, /^var\(--[a-z0-9-]+\)$/, r.id)
   })
 })

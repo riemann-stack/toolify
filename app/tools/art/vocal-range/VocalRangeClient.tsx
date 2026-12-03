@@ -13,7 +13,7 @@ import {
 } from './pitchAnalyzer'
 import { midiToNote, midiCents, NOTE_NAMES } from './noteUtils'
 import {
-  VOCAL_RANGES, classifyVocalRange, matchSongs, type VocalGender,
+  VOCAL_RANGES, LEGACY_CLASS_NAMES, classifyVocalRange, matchSongs, type VocalGender,
 } from './vocalData'
 
 type Tab = 'live' | 'measure' | 'result' | 'log'
@@ -222,17 +222,23 @@ export default function VocalRangeClient() {
   }, [measuredLowMidi, measuredHighMidi, stableNotes])
 
   /* 5반음 미만(한두 음만 측정)이면 중간점 분류가 무의미 — 분류 보류.
-     성별 미선택이면 남성·여성 기준 분류를 함께 보여줌 (남녀 분류를 섞어 비교하면 여성 음역이 카운터테너로 잡힘) */
+     성별 미선택이면 남성·여성 기준 분류를 함께 보여줌 (남녀 분류를 섞어 비교하면 여성 음역이 카운터테너로 잡힘).
+     여성 기준표(소프라노 C4~C6 등)는 두성까지 포함한 범위라, 가성 최고음을 쟀으면 여성 기준에는 그 값을 쓴다
+     — 진성 최고음만으로 비교하면 흔한 여성 음역이 한 단계 낮은 성부로 밀렸다(2026-12) */
   const classCandidates = useMemo(() => {
     if (!stats || stats.rangeSemitones < 5) return []
     const genders: VocalGender[] = gender ? [gender] : ['male', 'female']
     return genders
-      .map(g => ({ gender: g, range: classifyVocalRange(stats.lowestMidi, stats.highestMidi, g) }))
-      .filter((c): c is { gender: VocalGender; range: NonNullable<typeof c.range> } => c.range !== null)
-  }, [stats, gender])
+      .map(g => {
+        const withFalsetto = g === 'female' && falsettoHighMidi !== null && falsettoHighMidi > stats.highestMidi
+        const top = withFalsetto ? falsettoHighMidi : stats.highestMidi
+        return { gender: g, withFalsetto, range: classifyVocalRange(stats.lowestMidi, top, g) }
+      })
+      .filter((c): c is { gender: VocalGender; withFalsetto: boolean; range: NonNullable<typeof c.range> } => c.range !== null)
+  }, [stats, gender, falsettoHighMidi])
   const classification = classCandidates.length === 1 ? classCandidates[0].range : null
   const classLabel = classCandidates
-    .map(c => (gender ? c.range.name : `${c.gender === 'male' ? '남성' : '여성'}이면 ${c.range.name}`))
+    .map(c => `${gender ? '' : `${c.gender === 'male' ? '남성' : '여성'}이면 `}${c.range.name}${c.withFalsetto ? '(가성 포함 기준)' : ''}`)
     .join(' · ')
 
   const songMatches = useMemo(
@@ -598,14 +604,14 @@ export default function VocalRangeClient() {
                 )}
                 {classification ? (
                   <span className={styles.heroClass}
-                    style={{ background: `${classification.color}22`, color: 'var(--text)', border: `1px solid ${classification.color}66` }}>
-                    {classification.name}{classification.examples !== '—' && ` · ${classification.examples}`}
+                    style={{ background: `color-mix(in srgb, ${classification.color} 13%, transparent)`, color: 'var(--text)', border: `1px solid color-mix(in srgb, ${classification.color} 40%, transparent)` }}>
+                    가장 가까운 성부: {classLabel}
                   </span>
                 ) : classCandidates.length > 0 ? (
                   <>
                     <span className={styles.heroClass}
                       style={{ background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border)' }}>
-                      {classLabel}
+                      가장 가까운 성부 — {classLabel}
                     </span>
                     <div className={styles.heroKorean} style={{ marginTop: 6 }}>
                       성별을 고르면 해당 성별 기준 분류 하나로 좁혀 보여줍니다.
@@ -659,16 +665,16 @@ export default function VocalRangeClient() {
               {/* 음역 분류 안내 */}
               {classCandidates.length > 0 && (
               <div className={styles.card}>
-                <label className={styles.cardLabel}>음역대 분류 8가지</label>
+                <label className={styles.cardLabel}>성부 기준표 {VOCAL_RANGES.length}가지</label>
                 <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 8px', lineHeight: 1.7 }}>
-                  ⓘ 측정 범위의 중간점과 가장 가까운 분류를 고르는 <strong>간이 분류</strong>로, 음색·성구 전환점은 반영하지 않습니다. 참고용으로만 보세요.
+                  측정 범위의 중간점과 가장 가까운 성부를 고르는 <strong>간이 분류</strong>로, 음색·성구 전환점은 반영하지 않습니다. 여성 기준표는 두성까지 포함한 범위라 가성 최고음을 쟀으면 그 값으로 비교합니다. 참고용으로만 보세요.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {VOCAL_RANGES.map(r => {
                     const isCurrent = classCandidates.some(c => c.range.id === r.id)
                     return (
                       <div key={r.id} style={{
-                        background: isCurrent ? `${r.color}15` : 'var(--bg3)',
+                        background: isCurrent ? `color-mix(in srgb, ${r.color} 8%, var(--bg2))` : 'var(--bg3)',
                         border: `1px solid ${isCurrent ? r.color : 'var(--border)'}`,
                         borderLeft: `4px solid ${r.color}`,
                         borderRadius: 'var(--radius-s)', padding: '8px 14px',
@@ -678,13 +684,13 @@ export default function VocalRangeClient() {
                         opacity: isCurrent ? 1 : 0.7,
                       }}>
                         <span style={{ color: 'var(--text)', fontWeight: isCurrent ? 700 : 600 }}>
-                          {r.name}{isCurrent && ' ←'}
-                          <small style={{ display: 'block', color: 'var(--muted)', fontSize: 13, fontWeight: 400 }}>{r.examples}</small>
+                          {r.name}
+                          {isCurrent && <small style={{ display: 'block', color: 'var(--muted)', fontSize: 13, fontWeight: 400 }}>가장 가까움</small>}
                         </span>
                         <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 13, color: 'var(--text)' }}>
                           {r.low}~{r.high}
                         </span>
-                        <span style={{ fontSize: 13, color: 'var(--muted)' }}>{r.gender === 'male' ? '♂' : r.gender === 'female' ? '♀' : '·'}</span>
+                        <span style={{ fontSize: 13, color: 'var(--muted)' }}>{r.gender === 'male' ? '남성' : r.gender === 'female' ? '여성' : ''}</span>
                       </div>
                     )
                   })}
@@ -696,8 +702,8 @@ export default function VocalRangeClient() {
               {songMatches.length > 0 && (
                 <div className={styles.card}>
                   <label className={styles.cardLabel}>
-                    음역상 부를 수 있는 후보곡 ({songMatches.length}곡)
-                    <span style={{ fontSize: 13, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>키 ±6 시뮬</span>
+                    음역에 들어오는 곡 ({songMatches.length}곡)
+                    <span style={{ fontSize: 13, color: 'var(--muted)', textTransform: 'none', letterSpacing: 0 }}>키 ±6 안에서</span>
                   </label>
                   <div className={styles.songList}>
                     <div className={`${styles.songRow} ${styles.headerRow}`}>
@@ -716,7 +722,7 @@ export default function VocalRangeClient() {
                         <div key={i} className={styles.songRow}>
                           <span className={styles.songInfo}>
                             {s.title}
-                            <small>{s.artist} · {s.genre}</small>
+                            <small>{s.artist} · {s.headroom > 0 ? `최고음 여유 ${s.headroom}반음` : '최고음까지 꽉 참'}</small>
                           </span>
                           <span className={styles.songRange}>{s.lowest}~{s.highest}</span>
                           <span className={`${styles.songShift} ${shiftClass}`}>
@@ -728,14 +734,15 @@ export default function VocalRangeClient() {
                     })}
                   </div>
                   <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                    ⓘ 본 매칭은 단순 음역 비교 결과이며, 실제 노래 난이도는 멜로디·리듬·발성 기교에 따라 다릅니다. 키 변경은 노래방 ±6 키 기준입니다.
+                    키를 맞춘 뒤 곡 최고음이 내 최고음보다 1~3반음 낮은 곡(여유)을 먼저, 그다음 4반음 이상 낮은 곡, 내 최고음까지 꽉 차는 곡 순서로 보여 줍니다. 같은 묶음에서는 키 변경이 작은 곡이 먼저입니다.
+                    곡 음역은 이 도구가 정리한 참고값(출처 없음)이라 음원 버전·라이브 키에 따라 다를 수 있고, 최저·최고음만 비교해 멜로디·리듬·발성 난이도는 반영하지 않습니다.
                   </p>
                 </div>
               )}
 
               <div className={styles.resultActions}>
                 <button className={`${styles.copyBtn} ${copied ? styles.copied : ''}`}
-                  onClick={() => copy(`내 음역대: ${lowNote.name}~${highNote.name} · ${stats.octaves}옥타브${classLabel ? ` · ${classLabel}` : ''}${falsettoNote ? ` · 가성 ${falsettoNote.name}` : ''}`)}>
+                  onClick={() => copy(`내 음역대: ${lowNote.name}~${highNote.name} · ${stats.octaves}옥타브${classLabel ? ` · 가장 가까운 성부 ${classLabel}` : ''}${falsettoNote ? ` · 가성 ${falsettoNote.name}` : ''}`)}>
                   {copied ? '✓ 복사됨' : '결과 복사'}
                 </button>
                 <button className={`${styles.copyBtn} ${saved ? styles.copied : ''}`}
@@ -779,7 +786,7 @@ export default function VocalRangeClient() {
                     const clsNames = h.classId
                       .split('/')
                       .filter(Boolean)
-                      .map(id => VOCAL_RANGES.find(r => r.id === id)?.name ?? id)
+                      .map(id => VOCAL_RANGES.find(r => r.id === id)?.name ?? LEGACY_CLASS_NAMES[id] ?? id)
                       .join(' / ')
                     return (
                       <div key={h.id} className={styles.historyRow}>

@@ -11,11 +11,13 @@ import Callout from '@/components/Callout'
 import { midiToNote, noteNameToMidi } from './noteUtils'
 import { VOCAL_RANGES, KOREAN_SONGS, classifyVocalRange, matchSongs } from './vocalData'
 
+const SONG_COUNT = KOREAN_SONGS.length
+
 export const metadata = buildMetadata({
   path: '/tools/art/vocal-range',
   title: '음역대 측정기 — 실시간 음정 감지·최저음·최고음 자동 측정',
   description:
-    '마이크로 실시간 음정 감지로 내 최저·최고음 자동 측정 + 한국 노래 30+곡 키 매칭으로 노래방 선곡까지.',
+    `마이크로 실시간 음정 감지로 내 최저·최고음 자동 측정 + 한국 노래 ${SONG_COUNT}곡 키 매칭으로 노래방 선곡까지.`,
   keywords: [
     '음역대 측정', '보컬 음역', '음정 테스트', '최고음 측정',
     '베이스 바리톤 테너', '소프라노 알토', '보컬 트레이닝',
@@ -61,9 +63,13 @@ const RANGE_ROWS = VOCAL_RANGES.map((r) => {
   const hi = midiToNote(r.midiHigh)
   return { name: r.name, en: r.shortName, gender: r.gender, intl: `${r.low}~${r.high}`, kr: `${lo.korean} ~ ${hi.korean}`, hz: `${hz(lo.frequency)}~${hz(hi.frequency)}Hz` }
 })
+/* 곡 데이터에서 최저음으로 가장 많이 나오는 음 — 데이터가 바뀌면 문구도 따라간다 */
+const LOWEST_COUNTS = KOREAN_SONGS.reduce((m, s) => m.set(s.lowest, (m.get(s.lowest) ?? 0) + 1), new Map<string, number>())
+const A2_COUNT = LOWEST_COUNTS.get('A2') ?? 0
+const A2_IS_MODE = A2_COUNT > 0 && [...LOWEST_COUNTS.values()].every((c) => c <= A2_COUNT)
 const REF_NOTES: { note: string; memo: string }[] = [
   { note: 'E2', memo: '베이스 음역 하한으로 흔히 드는 음' },
-  { note: 'A2', memo: '이 도구의 곡 데이터에서 남성 곡 최저음으로 가장 많은 음' },
+  { note: 'A2', memo: `이 도구의 곡 데이터 ${SONG_COUNT}곡 가운데 ${A2_COUNT}곡의 최저음${A2_IS_MODE ? '(가장 많은 최저음)' : ''}` },
   { note: 'C4', memo: '가온 도(피아노 가운데 도)' },
   { note: 'A4', memo: '표준 음높이 440Hz · 남성 고음 기준으로 자주 쓰는 “2옥타브 라”' },
   { note: 'C5', memo: '남성 고음의 대표 기준 “3옥타브 도”' },
@@ -82,9 +88,9 @@ const EXAMPLES = [
   const hi = noteNameToMidi(ex.high)
   const male = classifyVocalRange(lo, hi, 'male')
   const female = classifyVocalRange(lo, hi, 'female')
-  const songs = matchSongs(lo, hi, KOREAN_SONGS.length)  // 곡 수는 데이터 전체를 센다
+  const songs = matchSongs(lo, hi, SONG_COUNT)  // 곡 수는 데이터 전체를 센다
   const screen = matchSongs(lo, hi)  // 도구 화면과 같은 호출(기본 상위 12곡)
-  const shifted = songs.filter((m) => m.bestKeyShift !== 0)
+  const keyText = (k: number) => (k === 0 ? '원키' : `키 ${k > 0 ? '+' : ''}${k}`)
   return {
     ...ex,
     semis: hi - lo,
@@ -92,12 +98,9 @@ const EXAMPLES = [
     krHigh: midiToNote(hi).korean,
     male: male?.name ?? '—',
     female: female?.name ?? '—',
-    fitCount: songs.filter((m) => m.bestKeyShift === 0).length,
-    firstSongs: songs.filter((m) => m.bestKeyShift === 0).slice(0, 3).map((m) => `${m.title}(${m.lowest}~${m.highest})`).join(', '),
-    shifted: shifted.slice(0, 2).map((m) => `${m.title}(${m.lowest}~${m.highest}) 키 ${m.bestKeyShift > 0 ? '+' : ''}${m.bestKeyShift}`).join(', '),
-    /* 원키 곡이 화면 한도(12곡)를 채우면 키 조정 곡은 화면 목록에 나오지 않는다 */
-    shiftedHidden: shifted.length > 0 && !screen.some((m) => m.bestKeyShift !== 0),
-    screenLimit: screen.length,
+    fitCount: songs.length,
+    exactCount: songs.filter((m) => m.bestKeyShift === 0).length,
+    top: screen.slice(0, 3).map((m) => `${m.title}(${m.lowest}~${m.highest}, ${keyText(m.bestKeyShift)}, 여유 ${m.headroom}반음)`).join(', '),
   }
 })
 
@@ -108,7 +111,7 @@ export default function VocalRangePage() {
         <ToolIconBadge href="/tools/art/vocal-range" />음역대 측정기
       </h1>
       <p className="tp-lead">
-        마이크로 실시간 음정 감지로 내 <strong style={{ color: 'var(--text)' }}>최저·최고음 측정</strong> + 한국 노래 30+곡 키 매칭.
+        마이크로 실시간 음정 감지로 내 <strong style={{ color: 'var(--text)' }}>최저·최고음 측정</strong> + 한국 노래 {SONG_COUNT}곡 키 매칭.
       </p>
 
       <UpdatedMeta
@@ -139,10 +142,11 @@ export default function VocalRangePage() {
 
         {/* 2. 음역대 분류 */}
         <section>
-          <h2 className="g-h2">음역대 8단계 분류</h2>
+          <h2 className="g-h2">성부 {VOCAL_RANGES.length}가지 기준표</h2>
           <p className="g-p">
             도구가 결과를 분류할 때 쓰는 기준표입니다. 국제 표기와 한국식 표기, 주파수는 도구의 변환 함수로 계산한 값이라 측정 화면에 나오는 표기와 같습니다.
             분류는 <strong>측정한 최저음과 최고음의 가운데 음</strong>을 각 성부 음역의 가운데 음과 비교해 가장 가까운 것을 고르는 간이 방식이며, 측정 폭이 5반음 미만이면 분류를 보류합니다.
+            여성 성부 범위(소프라노 C4~C6 등)는 두성까지 포함한 값이라, 3단계에서 가성 최고음을 쟀다면 여성 기준 분류에는 그 음을 최고음으로 쓰고 결과에 &lsquo;가성 포함 기준&rsquo;이라고 표시합니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
@@ -167,8 +171,8 @@ export default function VocalRangePage() {
             </table>
           </div>
           <p className="g-note">
-            ※ 위 분류는 클래식 성악 교재의 관행 범위를 따른 것이며, 바리톤을 A2~A4로 잡는 교재가 있는 등 경계는 자료마다 1~2음씩 다릅니다. 대중가수에게는 공인된 성부 분류가 없어,
-            측정 결과 화면에 함께 나오는 가수 예시는 음색·음역 관행에 따른 참고용 추정입니다. 같은 가수도 곡에 따라 전혀 다른 음역을 씁니다.
+            ※ 위 분류는 클래식 성악 교재의 관행 범위를 따른 것이며, 바리톤을 A2~A4로 잡는 교재가 있는 등 경계는 자료마다 1~2음씩 다릅니다. 대중가수에게는 공인된 성부 분류가 없어
+            결과에 가수 이름을 붙이지 않습니다. 합창 파트 이름인 알토는 독창 성부 콘트랄토와 범위가 거의 겹쳐 기준표에서 뺐습니다(예전에 저장한 기록의 &lsquo;알토&rsquo;는 그대로 보입니다).
           </p>
         </section>
 
@@ -215,7 +219,7 @@ export default function VocalRangePage() {
             <li><strong>MIDI 변환</strong> — MIDI = 69 + 12 × log₂(주파수 ÷ 440). A4(440Hz)가 69, 가운데 도(C4)가 60이고 1 차이가 반음 하나입니다.</li>
             <li><strong>품질 필터</strong> — 소리 크기(RMS) 0.01 미만, 신뢰도 85% 미만, 70~2,200Hz 밖의 값은 버립니다. 숨소리·배경 소음이 음정으로 잡히는 것을 막기 위한 장치입니다.</li>
             <li><strong>안정 음 감지</strong> — 0.5초 이상, 평균에서 0.7반음 이내로 유지된 음만 기록하고, 0.25초 넘게 끊기면 다른 발성으로 나눕니다. 스치듯 지나간 음이나 글리산도는 최저·최고음에 들어가지 않습니다.</li>
-            <li><strong>음역 분류</strong> — 측정한 최저·최고음의 가운데 음과 가장 가까운 성부를 고르는 간이 분류입니다. 성별을 고르면 해당 성별 분류로 좁히고, 고르지 않으면 남녀 기준을 함께 표시합니다.</li>
+            <li><strong>음역 분류</strong> — 측정한 최저·최고음의 가운데 음과 가장 가까운 성부를 고르는 간이 분류입니다. 성별을 고르면 해당 성별 분류로 좁히고, 고르지 않으면 남녀 기준을 함께 표시합니다. 여성 기준에는 가성 최고음을 쟀으면 그 값을 씁니다.</li>
           </ul>
         </section>
 
@@ -240,8 +244,10 @@ export default function VocalRangePage() {
         <section>
           <h2 className="g-h2">한국 노래 키 매칭 — 결과 읽는 법</h2>
           <p className="g-p">
-            도구는 한국 인기곡 <strong>30곡 이상</strong>의 최저·최고음 데이터를 갖고 있습니다. 곡의 최저음과 최고음이 모두 내 음역 안에 들어오면 원키로 부를 수 있는 곡으로 보고,
-            그렇지 않으면 키를 0에서 ±6까지 한 칸씩 옮겨 가며 <strong>들어맞는 가장 작은 키 변경</strong>을 찾습니다. 점수는 원키 100점에서 키 1칸마다 10점씩 깎고, 화면에는 점수가 높은 순으로 최대 12곡을 보여 줍니다.
+            도구는 한국 노래 <strong>{SONG_COUNT}곡</strong>의 최저·최고음 데이터를 갖고 있습니다. 곡의 최저음과 최고음이 모두 내 음역 안에 들어오면 원키로 부를 수 있는 곡으로 보고,
+            그렇지 않으면 키를 0에서 ±6까지 한 칸씩 옮겨 가며 <strong>들어맞는 가장 작은 키 변경</strong>을 찾습니다.
+            순서는 <strong>최고음 여유</strong>(키를 맞춘 뒤 곡 최고음이 내 최고음보다 낮은 반음 수)로 정합니다 — 여유가 1~3반음인 곡을 먼저, 그다음 4반음 이상인 곡(여유가 작은 곡부터), 마지막으로 내 최고음까지 꽉 차는 곡이고,
+            같은 묶음에서는 키 변경이 작은 곡이 앞에 옵니다. 화면에는 이 순서로 최대 12곡을 보여 줍니다.
           </p>
           <ul className="g-list">
             <li><strong style={{ color: 'var(--emerald-600)' }}>원키</strong> — 키 변경 없이 부를 수 있는 곡</li>
@@ -255,7 +261,7 @@ export default function VocalRangePage() {
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>측정 음역</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>폭</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>분류 (남성 / 여성 기준)</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>매칭 결과 일부</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>화면 맨 위 3곡</th>
                 </tr>
               </thead>
               <tbody>
@@ -265,9 +271,8 @@ export default function VocalRangePage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', whiteSpace: 'nowrap' }}>{ex.semis}반음</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{ex.male} / {ex.female}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>
-                      원키 {ex.fitCount}곡(데이터 {KOREAN_SONGS.length}곡 중): {ex.firstSongs}{ex.fitCount > 3 ? ' 등' : ''}
-                      {ex.shifted && <><br />키 조정: {ex.shifted}</>}
-                      {ex.shiftedHidden && <><br />(원키 곡이 {ex.screenLimit}곡을 넘어 도구 화면에는 점수 상위 {ex.screenLimit}곡, 곧 원키 곡만 보이고 키 조정 곡은 나오지 않습니다)</>}
+                      {ex.top}
+                      <br />음역에 들어오는 곡 {ex.fitCount}곡(데이터 {SONG_COUNT}곡 중, 원키 {ex.exactCount}곡)
                     </td>
                   </tr>
                 ))}
@@ -276,8 +281,8 @@ export default function VocalRangePage() {
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             키 +3은 곡 전체를 반음 3개 올린다는 뜻입니다. 예를 들어 최저음 F♯3·최고음 A4인 곡을 키 +3으로 부르면 A3~C5가 되어 예시 ②의 음역 안에 들어옵니다.
-            다만 이 매칭은 <strong>최저·최고음만 비교</strong>한 결과라, 고음이 한 번 스치는 곡과 후렴 내내 고음을 버티는 곡을 구분하지 못합니다. 실제 난이도는 멜로디 도약·리듬·발성 기교에 따라 더 어려울 수 있고,
-            곡 데이터도 음원 버전·라이브 키에 따라 달라질 수 있는 참고값입니다.
+            다만 이 매칭은 <strong>최저·최고음만 비교</strong>한 결과라, 고음이 한 번 스치는 곡과 후렴 내내 고음을 버티는 곡을 구분하지 못합니다. 실제 난이도는 멜로디 도약·리듬·발성 기교에 따라 더 어려울 수 있습니다.
+            곡의 최저·최고음은 이 도구가 정리한 <strong>참고값</strong>으로 곡마다 출처를 달지 못했고, 음원 버전·라이브 키에 따라 다를 수 있습니다.
           </p>
         </section>
 
