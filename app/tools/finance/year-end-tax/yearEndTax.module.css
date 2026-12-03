@@ -43,6 +43,24 @@
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
 
+/* 카드 안 구역 — 1px 선으로 나눔 */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+
+/* 이름표와 한 줄인 입력(휴대폰에서도) — 짧은 설명은 이름표 아래 작은 글씨 */
+.inlineField { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.inlineField + .inlineField { margin-top: 10px; }
+.inlineLabel { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.45; }
+.inlineLabel small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.inlineField .countBox { flex: 0 0 96px; width: 96px; }
+.grossRow .inlineLabel { flex: 0 0 auto; }
+.inlineField .grossBox { flex: 1 1 0; min-width: 0; max-width: 260px; }
+.countRows { margin-bottom: 12px; }
+
+/* 기납부세액 접는 칸 */
+.card .optsInCard { margin-top: 14px; }
+.optsInner { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
+.optsInner .helpText { margin-top: 0; }
+
 /* 단위 붙은 입력 (금액 '원', 수 '명') */
 .inputUnit { position: relative; }
 .inputUnit .input { padding-right: 38px; }
@@ -83,7 +101,7 @@
 }@media (hover: hover) {
   .seg:hover { color: var(--text); }
 }
-.segActive { background: var(--accent-strong); color: #ffffff; }
+.segActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 체크박스 줄 */
 .checkRow { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
@@ -112,6 +130,15 @@
   box-sizing: border-box;
 }
 .group > summary::-webkit-details-marker { display: none; }
+/* 이름 + 힌트 — 넓으면 한 줄, 좁으면 힌트가 통째로 다음 줄(들여쓰기 없이) */
+.groupTitle { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; }
+.groups { display: flex; flex-direction: column; gap: 10px; }
+.groupsHead {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
 .groupChevron {
   margin-left: auto;
   color: var(--muted);
@@ -119,7 +146,6 @@
   flex-shrink: 0;
 }
 .group[open] > summary .groupChevron { transform: rotate(180deg); }
-.groupIcon { font-size: 16px; flex-shrink: 0; }
 .groupHint {
   font-size: 13px;
   font-weight: 500;
@@ -130,7 +156,7 @@
 .groupNote {
   font-size: 14px;
   color: var(--muted);
-  margin: 0 0 14px;
+  margin: 14px 0 0;
   line-height: 1.7;
 }
 .groupNote strong { color: var(--text); }
@@ -309,7 +335,13 @@
   text-align: right;
   font-family: var(--font-sans);
   font-weight: 600;
+  white-space: nowrap;
 }
+/* 이름 뒤 괄호 설명은 아래 작은 줄로 — 좁은 화면에서 이름이 두 줄로 갈리지 않게 */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.badgeFlush { margin-left: 0; }
+.cellSub .estBadge { margin-left: 6px; }
+.cellSub .badgeFlush { margin-left: 0; }
 .detailTable tr:last-child td { border-bottom: none; }
 .cellMono { font-family: var(--font-sans); font-weight: 600; }
 .sectionRow td {
@@ -327,7 +359,6 @@
 .cellMuted { color: var(--muted); }
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.tableScroll table { min-width: 360px; }
 
 /* 크로스링크 */
 .crossLink {
@@ -348,4 +379,9 @@
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
   .input { font-size: 16px; min-height: 48px; }
+  .card { padding: 16px 14px; }
+  .cardLabel { margin-bottom: 12px; }
+  .group > summary { padding: 12px 14px; }
+  .groupBody { padding: 4px 14px 16px; }
+  .detailTable td { padding: 8px 6px; }
 }
