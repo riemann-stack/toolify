@@ -122,6 +122,9 @@ const GOLDEN = [
   // 양력 음력 변환기(2026-12) — lib/krLunar 전 날짜 KASI 대조·공휴일·윤달·간지
   { slug: '/tools/date/lunar', file: 'tests/golden/lunar.test.mts', suite: /./,
     scope: '양력↔음력·윤달·간지', full: true },
+  // 연호·연대 변환기(2026-12) — 연호 첫·마지막 해, 조선 왕 27대 실록 기년, 사건 이름의 간지, 결과 제목·연표 검색
+  { slug: '/tools/date/history-era', file: 'tests/golden/historyEra.test.mts', suite: /./,
+    scope: '연호·조선 왕 기년·간지', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */
