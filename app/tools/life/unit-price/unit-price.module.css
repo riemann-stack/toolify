@@ -100,7 +100,7 @@
 .nameBadge.cardC { background: var(--orange-600); }
 .nameInput {
   flex: 1; min-width: 0; padding: 8px 10px !important;
-  min-height: 36px !important; font-size: 15px !important;
+  min-height: 44px !important; font-size: 15px !important;
 }
 
 .removeBtn {
@@ -143,7 +143,7 @@
   font-size: 16px;  /* iOS Safari zoom 방지 */
   font-family: var(--font-sans); color: var(--text);
   outline: none; transition: border-color 0.2s;
-  min-height: 40px;  /* 모바일 터치 타깃 */
+  min-height: 44px;  /* 모바일 터치 타깃 */
 }
 .input:focus, .select:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .inputBig { font-size: 16px; font-weight: 700; }
@@ -200,8 +200,13 @@
   list-style: none; -webkit-user-select: none;
 }
 .advancedSummary::-webkit-details-marker { display: none; }
-.advancedSummary::after { content: ' ▾'; color: var(--accent); margin-left: 6px; }
-.advancedDetails[open] .advancedSummary::after { content: ' ▴'; }
+.advancedSummary::after { content: '▾'; color: var(--accent); margin-left: 6px; }
+.advancedDetails[open] .advancedSummary::after { content: '▴'; }
+/* 두 칸 카드(382~402px)에서 '실제 소비 가능량 ▾'의 화살표가 다음 줄로 넘쳤다 → 좌우 여백 10px, 한 줄 */
+@media (max-width: 500px) {
+  .advancedSummary { padding: 12px 10px; white-space: nowrap; }
+  .advancedSummary::after { margin-left: 4px; }
+}
 .advancedDetails[open] .advancedSummary { color: var(--text); border-bottom: 1px solid var(--border); }
 .advancedBody { padding: 14px 16px 16px; }
 
@@ -257,13 +262,19 @@
   display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer;
 }
 .autoBaseToggle input { accent-color: var(--accent); cursor: pointer; }
+/* '자동 추천' 누름 영역 위아래 12px 넓힘 (글자 줄 21px → 45px, 아래 칩 줄과는 머리 여백 10px로 떨어져 있음) */
+.autoBaseToggle { position: relative; }
+.autoBaseToggle::after { content: ''; position: absolute; inset: -12px -6px; }
 .basePills { display: flex; flex-wrap: wrap; gap: 6px; }
 .basePill {
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
   padding: 8px 14px; font-size: 15px; color: var(--text);
   cursor: pointer; font-family: var(--font-sans);
-  min-height: 36px; transition: all 0.15s;
-}@media (hover: hover) {
+  min-height: 40px; transition: all 0.15s;
+  position: relative;
+}
+/* 누름 영역 44px (40px + 위아래 2px, 칩 줄 사이 6px 안) */
+.basePill::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .basePill:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 }
 .basePillActive {
@@ -279,6 +290,8 @@
 }
 .sameMoneyCheck { width: 18px; height: 18px; accent-color: var(--cyan-600); cursor: pointer; }
 .sameMoneyLabel { font-size: 15px; color: var(--text); cursor: pointer; flex: 1; }
+/* 이름표를 줄 위아래 여백까지 늘려 누름 영역 44px (자리는 그대로) */
+.sameMoneyLabel { padding: 11px 0; margin: -11px 0; }
 .sameMoneyInput {
   width: 110px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: 8px 10px; font-family: var(--font-sans); font-size: 15px;
