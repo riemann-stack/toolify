@@ -367,9 +367,9 @@ export default function PaceClient() {
             </div>
 
             {/* 빠른 페이스 칩 */}
+            {/* 빠른 페이스 — 마라톤 목표(서브3~5) 다섯 칸 한 줄 */}
             <div className={styles.quickRow}>
-              <span className={styles.quickLabel}>빠른 입력</span>
-              <div className={styles.quickChips}>
+              <div className={styles.quickChips} role="group" aria-label="빠른 입력 — 마라톤 목표 페이스">
                 {QUICK_PACES.map(q => {
                   const active = parseInt(paceMin) === q.mm && parseInt(paceSec) === q.ss
                   return (
