@@ -125,6 +125,9 @@ const GOLDEN = [
   // 연호·연대 변환기(2026-12) — 연호 첫·마지막 해, 조선 왕 27대 실록 기년, 사건 이름의 간지, 결과 제목·연표 검색
   { slug: '/tools/date/history-era', file: 'tests/golden/historyEra.test.mts', suite: /./,
     scope: '연호·조선 왕 기년·간지', full: true },
+  // 군대 전역일 계산기(2026-12) — 전역일(민법 §160 초일 산입·말일 보정)·진급일(최저복무기간 뒤 첫 1일)
+  { slug: '/tools/date/military', file: 'tests/golden/military.test.mts', suite: /^(전역일|진급일)/,
+    scope: '전역일·진급일', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */

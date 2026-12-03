@@ -15,6 +15,7 @@ import {
   yearGanji, yearZodiac, monthGanji, dayGanji, weekdayOf, lunarAnniversaries, type LunarDate, type SolarDate,
 } from '@/lib/krLunar'
 import s from './lunar.module.css'
+import ResultBand from '@/components/ResultBand'
 
 type Dir = 's2l' | 'l2s'
 interface Input { dir: Dir; y: number; m: number; d: number; leap: boolean }
@@ -191,26 +192,28 @@ function ResultCard({ dir, label, solar, lunar }: { dir: Dir; label: string; sol
   const mg = monthGanji(lunar.y, lunar.m)
   const dg = dayGanji(solar.y, solar.m, solar.d)
   return (
-    <div className={`${s.resultCard} ui-receipt`}>
-      {/* role=status는 결과 날짜만 — 간지 칸까지 낭독되지 않게 */}
-      <div role="status" data-result-label={label}>
-        <p className={s.resultLead}>{dir === 's2l' ? '음력' : '양력'}</p>
-        <p className={s.resultDate}>
-          <RollingNumber value={main} />{' '}
-          <span className={s.resultWd}>({wd}요일)</span>
+    <ResultBand>
+      <div className={`${s.resultCard} ui-receipt`}>
+        {/* role=status는 결과 날짜만 — 간지 칸까지 낭독되지 않게 */}
+        <div role="status" data-result-label={label}>
+          <p className={s.resultLead}>{dir === 's2l' ? '음력' : '양력'}</p>
+          <p className={s.resultDate}>
+            <RollingNumber value={main} />{' '}
+            <span className={s.resultWd}>({wd}요일)</span>
+          </p>
+        </div>
+        <dl className={s.ganjiGrid}>
+          <div className={s.ganjiItem}><dt>띠</dt><dd>{yearZodiac(lunar.y)}띠</dd></div>
+          <div className={s.ganjiItem}><dt>세차</dt><dd>{yg.hangul}년<span className={s.ganjiHanja}>{yg.hanja}</span></dd></div>
+          <div className={s.ganjiItem}><dt>월건</dt><dd>{mg.hangul}월<span className={s.ganjiHanja}>{mg.hanja}</span></dd></div>
+          <div className={s.ganjiItem}><dt>일진</dt><dd>{dg.hangul}일<span className={s.ganjiHanja}>{dg.hanja}</span></dd></div>
+        </dl>
+        <p className={s.ganjiNote}>
+          띠·세차는 설날에, 월건은 음력 초하루에 바뀝니다{lunar.isLeap ? ` — 윤달은 평달 ${lunar.m}월과 같은 월건으로 적습니다` : ''}.
+          사주는 입춘·절기로 해와 달을 나눠 다를 수 있습니다.
         </p>
       </div>
-      <dl className={s.ganjiGrid}>
-        <div className={s.ganjiItem}><dt>띠</dt><dd>{yearZodiac(lunar.y)}띠</dd></div>
-        <div className={s.ganjiItem}><dt>세차</dt><dd>{yg.hangul}년<span className={s.ganjiHanja}>{yg.hanja}</span></dd></div>
-        <div className={s.ganjiItem}><dt>월건</dt><dd>{mg.hangul}월<span className={s.ganjiHanja}>{mg.hanja}</span></dd></div>
-        <div className={s.ganjiItem}><dt>일진</dt><dd>{dg.hangul}일<span className={s.ganjiHanja}>{dg.hanja}</span></dd></div>
-      </dl>
-      <p className={s.ganjiNote}>
-        띠·세차는 설날에, 월건은 음력 초하루에 바뀝니다{lunar.isLeap ? ` — 윤달은 평달 ${lunar.m}월과 같은 월건으로 적습니다` : ''}.
-        사주는 입춘·절기로 해와 달을 나눠 다를 수 있습니다.
-      </p>
-    </div>
+    </ResultBand>
   )
 }
 

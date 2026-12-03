@@ -15,6 +15,7 @@ import {
   daysInMonth, startOfDay, addDays, diffDays, parseYmd, monthsBefore,
   dischargeDate, promotionDate, ddayLabel, servedLongerThanNow,
 } from './militaryUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* 칩으로 바로 고르는 복무 형태 — 현역 4군 + 사회복무요원. 나머지(상근예비역·산업기능·전문연구·대체복무)와 직접 입력은 아래 목록 */
 const QUICK_IDS: readonly string[] = ['army', 'marine', 'navy', 'airforce', 'social']
@@ -392,61 +393,63 @@ export default function MilitaryClient({ buildDate }: { buildDate: string }) {
       </fieldset>
 
       {/* ─── 결과 — 히어로(주 결과는 role="status" 하나) ─── */}
-      <div className={`${styles.heroWrap} ui-receipt`} role="status">
-        <div className={styles.heroTop}>
-          <p className={styles.heroLead}>{heroLead}</p>
-          <p className={styles.heroBig}><RollingNumber value={ddayLabel(toD)} /></p>
-          <p className={styles.heroDate}>{fmtKR(result.discharge)} {result.endTerm}</p>
-          {result.todayMilestone && <p className={styles.heroBadge}>{result.todayMilestone}</p>}
-        </div>
-
-        <div className={styles.heroProgressBlock}>
-          <div
-            className={styles.heroProgressBarWrap}
-            role="progressbar"
-            aria-label="복무 진행률"
-            aria-valuenow={Math.round(result.progress)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuetext={`${result.progress.toFixed(1)}% · ${result.passedDays}/${result.totalDays}일`}
-          >
-            <div className={styles.heroProgressBarFill} style={{ width: `${result.progress}%` }} />
-            {result.show.last100 && last100Pct > 0 && last100Pct < 100 && (
-              <div className={`${styles.progressBarMarker} ${styles.markerLast100}`} style={{ left: `${last100Pct}%` }}>
-                {/* 표지 글자는 막대 위에 — 화면 읽기에서는 빼서 '33.6%' 앞에 'D-100'이 붙어 읽히지 않게 */}
-                <span className={`${styles.progressBarMarkerLabel} ${styles.last100}`} aria-hidden="true">D-100</span>
+      <ResultBand>
+        <div className={`${styles.heroWrap} ui-receipt`} role="status">
+          <div className={styles.heroTop}>
+            <p className={styles.heroLead}>{heroLead}</p>
+            <p className={styles.heroBig}><RollingNumber value={ddayLabel(toD)} /></p>
+            <p className={styles.heroDate}>{fmtKR(result.discharge)} {result.endTerm}</p>
+            {result.todayMilestone && <p className={styles.heroBadge}>{result.todayMilestone}</p>}
+          </div>
+  
+          <div className={styles.heroProgressBlock}>
+            <div
+              className={styles.heroProgressBarWrap}
+              role="progressbar"
+              aria-label="복무 진행률"
+              aria-valuenow={Math.round(result.progress)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuetext={`${result.progress.toFixed(1)}% · ${result.passedDays}/${result.totalDays}일`}
+            >
+              <div className={styles.heroProgressBarFill} style={{ width: `${result.progress}%` }} />
+              {result.show.last100 && last100Pct > 0 && last100Pct < 100 && (
+                <div className={`${styles.progressBarMarker} ${styles.markerLast100}`} style={{ left: `${last100Pct}%` }}>
+                  {/* 표지 글자는 막대 위에 — 화면 읽기에서는 빼서 '33.6%' 앞에 'D-100'이 붙어 읽히지 않게 */}
+                  <span className={`${styles.progressBarMarkerLabel} ${styles.last100}`} aria-hidden="true">D-100</span>
+                </div>
+              )}
+              <div className={styles.progressBarCurrent} style={{ left: `${result.progress}%` }} />
+            </div>
+            <p className={styles.heroProgressStatus}>
+              {result.beforeEnlist
+                ? <>입대 전 · 입대까지 <strong>{ddayLabel(result.countdown.toEnlist)}</strong></>
+                : <>복무율 <strong><RollingNumber value={result.progress.toFixed(1)} />%</strong> · {result.passedDays.toLocaleString('ko-KR')}/{result.totalDays.toLocaleString('ko-KR')}일</>}
+            </p>
+          </div>
+  
+          <div className={styles.heroInfo}>
+            <div className={styles.heroInfoRow}>
+              <span>입대일</span>
+              <strong>{fmtKR(result.enlist)}</strong>
+            </div>
+            <div className={styles.heroInfoRow}>
+              <span>복무 형태</span>
+              <strong>{serviceName} · {serviceMonths}개월</strong>
+            </div>
+            <div className={styles.heroInfoRow}>
+              <span>총 복무 일수</span>
+              <strong>{result.totalDays.toLocaleString('ko-KR')}일</strong>
+            </div>
+            {refMode === 'custom' && (
+              <div className={styles.heroInfoRow}>
+                <span>기준일</span>
+                <strong>{fmtKR(referenceDate)}</strong>
               </div>
             )}
-            <div className={styles.progressBarCurrent} style={{ left: `${result.progress}%` }} />
           </div>
-          <p className={styles.heroProgressStatus}>
-            {result.beforeEnlist
-              ? <>입대 전 · 입대까지 <strong>{ddayLabel(result.countdown.toEnlist)}</strong></>
-              : <>복무율 <strong><RollingNumber value={result.progress.toFixed(1)} />%</strong> · {result.passedDays.toLocaleString('ko-KR')}/{result.totalDays.toLocaleString('ko-KR')}일</>}
-          </p>
         </div>
-
-        <div className={styles.heroInfo}>
-          <div className={styles.heroInfoRow}>
-            <span>입대일</span>
-            <strong>{fmtKR(result.enlist)}</strong>
-          </div>
-          <div className={styles.heroInfoRow}>
-            <span>복무 형태</span>
-            <strong>{serviceName} · {serviceMonths}개월</strong>
-          </div>
-          <div className={styles.heroInfoRow}>
-            <span>총 복무 일수</span>
-            <strong>{result.totalDays.toLocaleString('ko-KR')}일</strong>
-          </div>
-          {refMode === 'custom' && (
-            <div className={styles.heroInfoRow}>
-              <span>기준일</span>
-              <strong>{fmtKR(referenceDate)}</strong>
-            </div>
-          )}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 국방개혁 2.0 단계적 단축 전·중 입대자 — 일정은 구현하지 않고 안내만 */}
       {servedLongerThanNow(serviceId, result.enlist) && (

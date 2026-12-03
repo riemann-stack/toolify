@@ -11,6 +11,7 @@ import {
   YEAR_MIN, YEAR_MAX,
   eraFromYear, convert, priceCard, valueSeries, fmtRaw, fmtMoney, fmtCompact, fmtCardWon, fmtRealPct,
 } from './historicalMoneyData'
+import ResultBand from '@/components/ResultBand'
 
 const CURRENT_YEAR = YEAR_MAX
 // 키 규칙(youtil:<slug>:…)보다 먼저 생긴 키 — 바꾸면 저장된 입력이 사라지므로 그대로 둔다
@@ -197,8 +198,8 @@ export default function HistoricalMoneyClient() {
             {(pastYear === 1953 || pastYear === 1962) && (
               <p className={s.yearWarn}>
                 {pastYear === 1953
-                  ? '⚠️ 1953년은 2월 15일 화폐개혁(100圓=1환) 이후 「환」 기준으로 계산됩니다. 개혁 전(1~2월) 圓 금액이라면 1952년을 선택하세요.'
-                  : '⚠️ 1962년은 6월 10일 화폐개혁(10환=1원) 이후 「원」 기준으로 계산됩니다. 개혁 전(1~6월) 환 금액이라면 1961년을 선택하세요.'}
+                  ? '1953년은 2월 15일 화폐개혁(100圓=1환) 이후 「환」 기준으로 계산됩니다. 개혁 전(1~2월) 圓 금액이라면 1952년을 선택하세요.'
+                  : '1962년은 6월 10일 화폐개혁(10환=1원) 이후 「원」 기준으로 계산됩니다. 개혁 전(1~6월) 환 금액이라면 1961년을 선택하세요.'}
               </p>
             )}
           </div>
@@ -238,29 +239,31 @@ export default function HistoricalMoneyClient() {
       {/* 결과 — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
       <div role="status">
       {result && valid ? (
-        <div className={`${s.hero} ui-receipt`}>
-          <div className={s.heroIn}>
-            <div className={s.heroLabel}>{direction === 'past_to_now' ? '입력 금액' : '현재 금액'}</div>
-            <div className={s.heroSmall}>
-              {fmtRaw(amt)}{' '}<strong>{inputSym}</strong>
-              <small>({direction === 'past_to_now' ? pastYear : CURRENT_YEAR}년 {direction === 'past_to_now' ? pastEra.label.split(' ')[0] : '원'})</small>
-            </div>
-          </div>
-          <div className={s.heroArrow} aria-hidden="true">≈</div>
-          <div className={s.heroOut}>
-            <div className={s.heroLabel}>{direction === 'past_to_now' ? `${CURRENT_YEAR}년 현재 가치` : `${pastYear}년 당시 가치`}</div>
-            <div className={s.heroBig}>
-              <RollingNumber value={fmtMoney(result.outputAmount)} />
-              <span className={s.heroUnit}>{result.outputEra.symbol}</span>
-            </div>
-            {direction === 'past_to_now' && result.inflationFactor > 1 && (
-              <div className={s.heroNote}>
-                누적 인플레 <strong className={s.factorAccent}>×{fmtFactor(result.inflationFactor)}</strong>
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`}>
+            <div className={s.heroIn}>
+              <div className={s.heroLabel}>{direction === 'past_to_now' ? '입력 금액' : '현재 금액'}</div>
+              <div className={s.heroSmall}>
+                {fmtRaw(amt)}{' '}<strong>{inputSym}</strong>
+                <small>({direction === 'past_to_now' ? pastYear : CURRENT_YEAR}년 {direction === 'past_to_now' ? pastEra.label.split(' ')[0] : '원'})</small>
               </div>
-            )}
-            <div className={s.heroBasis}>※ 물가 기준: {CPI_LATEST.note}</div>
+            </div>
+            <div className={s.heroArrow} aria-hidden="true">≈</div>
+            <div className={s.heroOut}>
+              <div className={s.heroLabel}>{direction === 'past_to_now' ? `${CURRENT_YEAR}년 현재 가치` : `${pastYear}년 당시 가치`}</div>
+              <div className={s.heroBig}>
+                <RollingNumber value={fmtMoney(result.outputAmount)} />
+                <span className={s.heroUnit}>{result.outputEra.symbol}</span>
+              </div>
+              {direction === 'past_to_now' && result.inflationFactor > 1 && (
+                <div className={s.heroNote}>
+                  누적 인플레 <strong className={s.factorAccent}>×{fmtFactor(result.inflationFactor)}</strong>
+                </div>
+              )}
+              <div className={s.heroBasis}>※ 물가 기준: {CPI_LATEST.note}</div>
+            </div>
           </div>
-        </div>
+        </ResultBand>
       ) : amount !== '' ? (
         // 숫자를 넣지 않는다 — 레일 미니 결과·보관함(resultProbe)이 status 안의 숫자를 결과로 읽는다
         <p className={s.amountWarn}>환산할 금액을 넣어 주세요.</p>

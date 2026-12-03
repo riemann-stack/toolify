@@ -19,6 +19,7 @@ import {
   formatTime,
   type RamenType,
 } from './ramenUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'topping' | 'preset' | 'nutrition'
 
@@ -198,19 +199,21 @@ export default function RamenClient() {
 
           {/* 결과 — 개수 바로 아래 */}
           {result && ramen && (
-            <div className={`${styles.hero} ui-receipt`} role="status"
-              data-result-label={`${shortName(ramen)} ${count}개 권장 물양`}>
-              <p className={styles.heroLabel}>권장 물양</p>
-              <p className={styles.heroNum}>
-                <RollingNumber value={result.recommendedWater.toLocaleString('ko-KR')} /><span className={styles.heroUnit}>ml</span>
-              </p>
-              <p className={styles.heroSub}>
-                {isCup ? '물 붓고' : '면 넣고'} <b>{formatTime(result.cookTimeSeconds)}</b>
-                {' · '}{isCup ? '컵 안쪽 물선까지' : <><b>{result.potDiameter}cm</b> 냄비</>}
-              </p>
-              <p className={styles.heroDesc}>{ramen.name} {count}개{isCup && count > 1 ? ' 합계' : ''} 기준</p>
-              <p className={styles.heroRange}>범위 {result.rangeMin.toLocaleString('ko-KR')}~{ml(result.rangeMax)}</p>
-            </div>
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status"
+                data-result-label={`${shortName(ramen)} ${count}개 권장 물양`}>
+                <p className={styles.heroLabel}>권장 물양</p>
+                <p className={styles.heroNum}>
+                  <RollingNumber value={result.recommendedWater.toLocaleString('ko-KR')} /><span className={styles.heroUnit}>ml</span>
+                </p>
+                <p className={styles.heroSub}>
+                  {isCup ? '물 붓고' : '면 넣고'} <b>{formatTime(result.cookTimeSeconds)}</b>
+                  {' · '}{isCup ? '컵 안쪽 물선까지' : <><b>{result.potDiameter}cm</b> 냄비</>}
+                </p>
+                <p className={styles.heroDesc}>{ramen.name} {count}개{isCup && count > 1 ? ' 합계' : ''} 기준</p>
+                <p className={styles.heroRange}>범위 {result.rangeMin.toLocaleString('ko-KR')}~{ml(result.rangeMax)}</p>
+              </div>
+            </ResultBand>
           )}
 
           {/* 경고 — 결과 바로 아래 */}

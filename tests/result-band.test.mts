@@ -9,16 +9,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PENDING = new Set([
-  'app/tools/finance/historical-money/HistoricalMoneyClient.tsx',
-  'app/tools/cooking/ramen/RamenClient.tsx',
-  'app/tools/life/height-rank/HeightRankClient.tsx',
   'app/tools/art/vocal-range/VocalRangeClient.tsx',
-  'app/tools/finance/wealth-rank/WealthRankClient.tsx',
-  'app/tools/date/lunar/LunarClient.tsx',
-  'app/tools/interior/lighting/LightingClient.tsx',
-  'app/tools/date/history-era/HistoryEraClient.tsx',
   'app/tools/dev/network-test/NetworkTestClient.tsx',
-  'app/tools/date/military/MilitaryClient.tsx',
 ])
 
 function walk(d: string, out: string[] = []): string[] {

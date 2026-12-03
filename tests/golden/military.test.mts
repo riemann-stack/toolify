@@ -12,7 +12,7 @@ import {
   SERVICE_TYPES, RANK_MONTHS,
   daysInMonth, addDays, diffDays, parseYmd, monthsBefore,
   dischargeDate, promotionDate, ddayLabel, servedLongerThanNow,
-} from '../app/tools/date/military/militaryUtils'
+} from '../../app/tools/date/military/militaryUtils'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`

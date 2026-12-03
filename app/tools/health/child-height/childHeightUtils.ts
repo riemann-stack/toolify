@@ -3,6 +3,7 @@
    자녀 예상 키 — 중간부모키법(Tanner mid-parental height, MPH)
    순수 계산 함수 (UI·부수효과 없음)
    ────────────────────────────────────────────────────── */
+import { youngAdultMean } from '@/lib/krBodySize'
 
 export type Sex = 'male' | 'female'
 
@@ -17,14 +18,13 @@ export const HEIGHT_MAX = 220
 /**
  * 비교 기준: 한국 20~24세 평균 키(cm) — 자녀가 성인이 될 무렵의 젊은 성인 세대와 비교하기 위함.
  * 출처: 사이즈코리아(국가기술표준원) 8차 한국인 인체치수조사(직접측정 2020~2021),
- *   20~24세 남 174.99 / 여 161.78cm (life/height-rank/heightRankData.ts BANDS와 동일 원자료).
+ *   20~24세 남 174.99 / 여 161.78cm — 단일 소스 lib/krBodySize.ts(키 백분위 계산기와 같은 표)의 youngAdultMean().
  *   참고로 20~69세 전체 평균은 남 172.5 / 여 159.6cm.
- * TODO: height-rank와 공유하도록 lib/ 단일 소스로 이동.
  * 단순 차이만 표시 — 백분위·우열을 단정하지 말 것.
  */
 export const KR_ADULT_AVG: Record<Sex, number> = {
-  male: 175.0,
-  female: 161.8,
+  male: Math.round(youngAdultMean('M') * 10) / 10,
+  female: Math.round(youngAdultMean('F') * 10) / 10,
 }
 /** 비교 기준 표기 (화면 라벨) */
 export const KR_AVG_LABEL = '20~24세 평균(8차 사이즈코리아)'

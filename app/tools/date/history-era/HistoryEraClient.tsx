@@ -16,6 +16,7 @@ import {
   adDisplay, adShort, eraFullName, eraHeadline, eraToAD, erasOfYear, ganjjiName, ganjjiOf, isEraBoundary, kingName, kingToAD,
   searchEvents, type EraGroup,
 } from './historyEraData'
+import ResultBand from '@/components/ResultBand'
 
 const noopSubscribe = () => () => {}
 
@@ -239,21 +240,23 @@ function EraToADTab() {
         'error' in result ? (
           <p className={styles.errorMsg} role="alert">{result.error}</p>
         ) : (
-          <div className={`${styles.resultBox} ui-receipt`}>
-            <div role="status" data-result-label={inputDesc} className={styles.resultMain}>
-              <div className={styles.resultBig}><RollingNumber value={`${adDisplay(result.ad)} · ${ganjjiName(result.ad)}년`} wrap /></div>
-              <div className={styles.resultSub}>{ganjjiSub(result.ad)}</div>
-              {eraType === 'joseon' && (
-                <div className={styles.resultSub}>조선 {currentKing.num}대 {kingName(currentKing)} {y}년</div>
+          <ResultBand>
+            <div className={`${styles.resultBox} ui-receipt`}>
+              <div role="status" data-result-label={inputDesc} className={styles.resultMain}>
+                <div className={styles.resultBig}><RollingNumber value={`${adDisplay(result.ad)} · ${ganjjiName(result.ad)}년`} wrap /></div>
+                <div className={styles.resultSub}>{ganjjiSub(result.ad)}</div>
+                {eraType === 'joseon' && (
+                  <div className={styles.resultSub}>조선 {currentKing.num}대 {kingName(currentKing)} {y}년</div>
+                )}
+              </div>
+              {isBoundaryYear && (
+                <p className={styles.mutedNote}>
+                  이 해는 연호(기년)가 바뀐 경계 연도입니다. 변환은 연 단위이므로 실제 월일에 따라
+                  이전·다음 연호가 함께 쓰였습니다.
+                </p>
               )}
             </div>
-            {isBoundaryYear && (
-              <p className={styles.mutedNote}>
-                이 해는 연호(기년)가 바뀐 경계 연도입니다. 변환은 연 단위이므로 실제 월일에 따라
-                이전·다음 연호가 함께 쓰였습니다.
-              </p>
-            )}
-          </div>
+          </ResultBand>
         )
       )}
     </div>
@@ -295,39 +298,41 @@ function ADToEraTab() {
       {invalid && <p className={styles.inputHint} id={hintId}>{YEAR_HINT}</p>}
 
       {adYear !== null && (
-        <div className={`${styles.resultBox} ui-receipt`}>
-          {/* status는 제목·한 줄만 — 표까지 감싸면 입력할 때마다 표 전체를 다시 읽는다 */}
-          <div role="status" data-result-label={adDisplay(adYear)} className={styles.resultMain}>
-            <div className={styles.resultBig}><RollingNumber value={headline} wrap /></div>
-            <div className={styles.resultSub}>{adDisplay(adYear)} · {ganjjiSub(adYear)}</div>
-          </div>
-          {matches.length > 0 ? (
-            <div className="tableScroll" style={{ marginTop: '14px' }}>
-              <table className={styles.eraTable}>
-                <thead>
-                  <tr><th scope="col">연호</th><th scope="col">재위·기년</th><th scope="col">구분</th></tr>
-                </thead>
-                <tbody>
-                  {matches.map((m) => (
-                    <tr key={m.label}>
-                      <td>{m.label}</td>
-                      <td className={styles.eraYear}>{m.value}</td>
-                      <td className={styles.eraGroup}>{GROUP_LABELS[m.group] ?? m.group}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+        <ResultBand>
+          <div className={`${styles.resultBox} ui-receipt`}>
+            {/* status는 제목·한 줄만 — 표까지 감싸면 입력할 때마다 표 전체를 다시 읽는다 */}
+            <div role="status" data-result-label={adDisplay(adYear)} className={styles.resultMain}>
+              <div className={styles.resultBig}><RollingNumber value={headline} wrap /></div>
+              <div className={styles.resultSub}>{adDisplay(adYear)} · {ganjjiSub(adYear)}</div>
             </div>
-          ) : (
-            <p className={styles.mutedNote}>해당 연도에 매핑되는 연호가 없습니다.</p>
-          )}
-          {boundary && matches.length > 0 && (
-            <p className={styles.mutedNote}>
-              이 해에 개원·종료된 연호가 있습니다. 변환은 연 단위이므로 실제 월일에 따라
-              연호가 달라질 수 있습니다 (예: 1989년은 1월 7일까지 쇼와 64년, 1월 8일부터 헤이세이 원년).
-            </p>
-          )}
-        </div>
+            {matches.length > 0 ? (
+              <div className="tableScroll" style={{ marginTop: '14px' }}>
+                <table className={styles.eraTable}>
+                  <thead>
+                    <tr><th scope="col">연호</th><th scope="col">재위·기년</th><th scope="col">구분</th></tr>
+                  </thead>
+                  <tbody>
+                    {matches.map((m) => (
+                      <tr key={m.label}>
+                        <td>{m.label}</td>
+                        <td className={styles.eraYear}>{m.value}</td>
+                        <td className={styles.eraGroup}>{GROUP_LABELS[m.group] ?? m.group}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className={styles.mutedNote}>해당 연도에 매핑되는 연호가 없습니다.</p>
+            )}
+            {boundary && matches.length > 0 && (
+              <p className={styles.mutedNote}>
+                이 해에 개원·종료된 연호가 있습니다. 변환은 연 단위이므로 실제 월일에 따라
+                연호가 달라질 수 있습니다 (예: 1989년은 1월 7일까지 쇼와 64년, 1월 8일부터 헤이세이 원년).
+              </p>
+            )}
+          </div>
+        </ResultBand>
       )}
     </div>
   )
@@ -398,33 +403,35 @@ function GanjjiTab({ curYear }: { curYear: number }) {
       </div>
 
       {nearest !== null && (
-        <div className={`${styles.resultBox} ui-receipt`}>
-          <div role="status" data-result-label={`${name}년(${hanja})`} className={styles.resultMain}>
-            <div className={styles.resultBig}><RollingNumber value={`${nearest}년 · ${name}년`} wrap /></div>
-            <div className={styles.resultSub}>
-              {gap === 0 ? '올해' : gap < 0 ? `${-gap}년 전` : `${gap}년 뒤`}가 가장 가까운 {name}년 · {ANIMALS[branchIdx]}의 해 · 60년마다
+        <ResultBand>
+          <div className={`${styles.resultBox} ui-receipt`}>
+            <div role="status" data-result-label={`${name}년(${hanja})`} className={styles.resultMain}>
+              <div className={styles.resultBig}><RollingNumber value={`${nearest}년 · ${name}년`} wrap /></div>
+              <div className={styles.resultSub}>
+                {gap === 0 ? '올해' : gap < 0 ? `${-gap}년 전` : `${gap}년 뒤`}가 가장 가까운 {name}년 · {ANIMALS[branchIdx]}의 해 · 60년마다
+              </div>
+            </div>
+            <div className={styles.yearList}>
+              {years.map((yy) => {
+                const isCur = yy === curYear
+                const isNext = yy > curYear && yy <= curYear + 60
+                const d = curYear - yy
+                // 지난 해는 '그해 태어났다면 올해 생일에 만 N세'(100년 넘게 전이면 생략), 60이면 환갑. 올해는 배지만
+                const sub = isCur ? ''
+                  : d > 0 ? `${d}년 전${d <= 100 ? ` · 그해 태어났다면 올해 생일에 만 ${d}세${d === 60 ? '(환갑)' : ''}` : ''}`
+                  : `${-d}년 뒤`
+                return (
+                  <div key={yy} className={`${styles.yearItem}${isCur ? ' ' + styles.yearCurrent : yy > curYear ? ' ' + styles.yearFuture : ''}`}>
+                    <span className={styles.yearNum}>{yy > 0 ? yy : `기원전 ${1 - yy}`}</span>
+                    <span className={styles.yearSub}>{sub}</span>
+                    {isCur && <span className={styles.yearBadge}>올해</span>}
+                    {isNext && !isCur && <span className={styles.yearBadgeNext}>다음</span>}
+                  </div>
+                )
+              })}
             </div>
           </div>
-          <div className={styles.yearList}>
-            {years.map((yy) => {
-              const isCur = yy === curYear
-              const isNext = yy > curYear && yy <= curYear + 60
-              const d = curYear - yy
-              // 지난 해는 '그해 태어났다면 올해 생일에 만 N세'(100년 넘게 전이면 생략), 60이면 환갑. 올해는 배지만
-              const sub = isCur ? ''
-                : d > 0 ? `${d}년 전${d <= 100 ? ` · 그해 태어났다면 올해 생일에 만 ${d}세${d === 60 ? '(환갑)' : ''}` : ''}`
-                : `${-d}년 뒤`
-              return (
-                <div key={yy} className={`${styles.yearItem}${isCur ? ' ' + styles.yearCurrent : yy > curYear ? ' ' + styles.yearFuture : ''}`}>
-                  <span className={styles.yearNum}>{yy > 0 ? yy : `기원전 ${1 - yy}`}</span>
-                  <span className={styles.yearSub}>{sub}</span>
-                  {isCur && <span className={styles.yearBadge}>올해</span>}
-                  {isNext && !isCur && <span className={styles.yearBadgeNext}>다음</span>}
-                </div>
-              )
-            })}
-          </div>
-        </div>
+        </ResultBand>
       )}
     </div>
   )

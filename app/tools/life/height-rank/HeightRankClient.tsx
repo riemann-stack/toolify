@@ -11,6 +11,7 @@ import {
 } from './heightRankData'
 import s from './height-rank.module.css'
 import RollingNumber from '@/components/RollingNumber'
+import ResultBand from '@/components/ResultBand'
 
 /** 정규분포 곡선 SVG (실측 평균·SD 축) + 눈금 글자(HTML, 13px — SVG 글자는 휴대폰에서 7px 아래로 작아진다) */
 function BellCurve({ mean, sd, height }: { mean: number; sd: number; height: number }) {
@@ -133,43 +134,45 @@ export default function HeightRankClient() {
       </div>
 
       {/* 결과 — 바뀌면 읽어 주는 칸(role=status)은 처음부터 두고, 결과 한 줄과 설명 한 문장만 담는다 */}
-      <div className={`${s.resultCard} ui-receipt`}>
-        <p className={s.resultLabel}>
-          같은 {gLabel} {band.label} 중에서
-        </p>
-        <div role="status">
-          {show && result && (
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`}>
+          <p className={s.resultLabel}>
+            같은 {gLabel} {band.label} 중에서
+          </p>
+          <div role="status">
+            {show && result && (
+              <>
+                <p className={s.hero}>
+                  {result.clamped ? topLabel(result.topPct, result.clamped) : (
+                    <>상위 <RollingNumber value={result.topPct.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} /><span className={s.heroUnit}>%</span></>
+                  )}
+                </p>
+                <p className={s.resultSub}>
+                  100명이 키순으로 서면 <strong>앞에서 약 {result.rankIn100}번째</strong> ·
+                  평균 {band.mean.toFixed(1)}cm보다 {result.diff >= 0 ? `${result.diff.toFixed(1)}cm 큼` : `${Math.abs(result.diff).toFixed(1)}cm 작음`}
+                </p>
+              </>
+            )}
+          </div>
+          {show && result ? (
             <>
-              <p className={s.hero}>
-                {result.clamped ? topLabel(result.topPct, result.clamped) : (
-                  <>상위 <RollingNumber value={result.topPct.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} /><span className={s.heroUnit}>%</span></>
-                )}
-              </p>
-              <p className={s.resultSub}>
-                100명이 키순으로 서면 <strong>앞에서 약 {result.rankIn100}번째</strong> ·
-                평균 {band.mean.toFixed(1)}cm보다 {result.diff >= 0 ? `${result.diff.toFixed(1)}cm 큼` : `${Math.abs(result.diff).toFixed(1)}cm 작음`}
-              </p>
+              {isFinite(h) && h > 0 && (
+                <div className={s.curveBox}>
+                  <BellCurve mean={band.mean} sd={band.sd} height={h} />
+                  <p className={s.curveNote}>
+                    {gLabel} {band.label} 분포 (평균 {band.mean.toFixed(1)} · 표준편차 {band.sd.toFixed(1)}cm, 표본 {band.n.toLocaleString('ko-KR')}명)
+                  </p>
+                </div>
+              )}
+              {result.clamped && (
+                <p className={s.tailNote}>극단 구간(상·하위 {TAIL_CLAMP_PCT}% 밖)은 정규분포 근사 오차가 커져 &lsquo;이내&rsquo;로만 표시해요.</p>
+              )}
             </>
+          ) : (
+            <p className={s.emptyNote}>키(cm)를 입력하면 사이즈코리아 8차 실측 통계 기준 백분위를 계산해요.</p>
           )}
         </div>
-        {show && result ? (
-          <>
-            {isFinite(h) && h > 0 && (
-              <div className={s.curveBox}>
-                <BellCurve mean={band.mean} sd={band.sd} height={h} />
-                <p className={s.curveNote}>
-                  {gLabel} {band.label} 분포 (평균 {band.mean.toFixed(1)} · 표준편차 {band.sd.toFixed(1)}cm, 표본 {band.n.toLocaleString('ko-KR')}명)
-                </p>
-              </div>
-            )}
-            {result.clamped && (
-              <p className={s.tailNote}>극단 구간(상·하위 {TAIL_CLAMP_PCT}% 밖)은 정규분포 근사 오차가 커져 &lsquo;이내&rsquo;로만 표시해요.</p>
-            )}
-          </>
-        ) : (
-          <p className={s.emptyNote}>키(cm)를 입력하면 사이즈코리아 8차 실측 통계 기준 백분위를 계산해요.</p>
-        )}
-      </div>
+      </ResultBand>
 
       {/* 결과 공유 — 이미지·링크(키·성별·연령대만 담는다) */}
       {show && result && isFinite(h) && h > 0 && (

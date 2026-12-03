@@ -15,6 +15,7 @@ import {
   BULB_EFFICIENCY, bulbById, lumensFromWatts, equivalentRows, annualCost, DAILY_HOURS,
   INCANDESCENT_EQUIV, quickRefRows, recommendLeds, gridLayout,
 } from './lightingUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 표시 유틸
@@ -348,18 +349,20 @@ export default function LightingClient() {
           </fieldset>
 
           {/* 결과 — HERO (주 결과는 role="status" 하나) */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>필요 조명 개수</p>
-            {calc ? (
-              <>
-                <p className={styles.heroNum}><RollingNumber value={String(calc.lightCount)} /><span className={styles.heroUnit}>개</span></p>
-                <p className={styles.heroSub}>총 <strong className={styles.heroSubAccent}>{fmt(calc.totalLumens)} lm</strong> 필요</p>
-                <p className={styles.heroMeta}>{space.name} {fmt(calc.area, 1)}㎡ · {lplLabel} 기준</p>
-              </>
-            ) : (
-              <p className={styles.heroGuide}>{calcMsg ?? '값을 확인하세요'}</p>
-            )}
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>필요 조명 개수</p>
+              {calc ? (
+                <>
+                  <p className={styles.heroNum}><RollingNumber value={String(calc.lightCount)} /><span className={styles.heroUnit}>개</span></p>
+                  <p className={styles.heroSub}>총 <strong className={styles.heroSubAccent}>{fmt(calc.totalLumens)} lm</strong> 필요</p>
+                  <p className={styles.heroMeta}>{space.name} {fmt(calc.area, 1)}㎡ · {lplLabel} 기준</p>
+                </>
+              ) : (
+                <p className={styles.heroGuide}>{calcMsg ?? '값을 확인하세요'}</p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 세부 조정 — 기본값(천장 2.4m·표준·직접·1,500 lm)으로 접어 두고 요약에 지금 값을 보인다 */}
           <details className={`${styles.card} ${styles.adjust}`}>
@@ -570,27 +573,29 @@ export default function LightingClient() {
             )}
           </div>
 
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            {!convert ? (
-              <>
-                <p className={styles.heroLead}>{convertMode === 'w-to-lm' ? '같은 밝기' : '같은 밝기를 내는 LED'}</p>
-                <p className={styles.heroGuide}>{convertMsg ?? '값을 확인하세요'}</p>
-              </>
-            ) : convertMode === 'w-to-lm' ? (
-              <>
-                <p className={styles.heroLead}>{bulb.name} {fmt(wField.value ?? 0, 1)}W의 밝기</p>
-                <p className={styles.heroNum}><RollingNumber value={fmt(convert.lm)} /><span className={styles.heroUnit}>lm</span></p>
-                <p className={styles.heroSub}>LED로는 약 <strong className={styles.heroSubAccent}>{fmt(convert.ledW, 1)}W</strong></p>
-              </>
-            ) : (
-              <>
-                <p className={styles.heroLead}>{fmt(convert.lm)} lm을 내는 LED</p>
-                <p className={styles.heroNum}><RollingNumber value={fmt(convert.ledW, 1)} /><span className={styles.heroUnit}>W</span></p>
-                <p className={styles.heroSub}>백열전구로는 약 <strong className={styles.heroSubAccent}>{fmt(convert.incW)}W</strong></p>
-                <p className={styles.heroMeta}>형광등으로는 약 {fmt(convert.fluoW, 1)}W</p>
-              </>
-            )}
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              {!convert ? (
+                <>
+                  <p className={styles.heroLead}>{convertMode === 'w-to-lm' ? '같은 밝기' : '같은 밝기를 내는 LED'}</p>
+                  <p className={styles.heroGuide}>{convertMsg ?? '값을 확인하세요'}</p>
+                </>
+              ) : convertMode === 'w-to-lm' ? (
+                <>
+                  <p className={styles.heroLead}>{bulb.name} {fmt(wField.value ?? 0, 1)}W의 밝기</p>
+                  <p className={styles.heroNum}><RollingNumber value={fmt(convert.lm)} /><span className={styles.heroUnit}>lm</span></p>
+                  <p className={styles.heroSub}>LED로는 약 <strong className={styles.heroSubAccent}>{fmt(convert.ledW, 1)}W</strong></p>
+                </>
+              ) : (
+                <>
+                  <p className={styles.heroLead}>{fmt(convert.lm)} lm을 내는 LED</p>
+                  <p className={styles.heroNum}><RollingNumber value={fmt(convert.ledW, 1)} /><span className={styles.heroUnit}>W</span></p>
+                  <p className={styles.heroSub}>백열전구로는 약 <strong className={styles.heroSubAccent}>{fmt(convert.incW)}W</strong></p>
+                  <p className={styles.heroMeta}>형광등으로는 약 {fmt(convert.fluoW, 1)}W</p>
+                </>
+              )}
+            </div>
+          </ResultBand>
 
           {convert && (
             <>

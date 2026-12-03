@@ -21,6 +21,7 @@ import {
   USD_KRW_ASOF,
   type Mode,
 } from './wealthData'
+import ResultBand from '@/components/ResultBand'
 
 const MODES: { id: Mode; label: string }[] = [
   { id: 'nation', label: '전국' },
@@ -309,18 +310,20 @@ export default function WealthRankClient() {
           안내 문구에는 숫자를 넣지 않는다(숫자가 있으면 레일 미니 결과·저장 바가 결과로 읽는다) */}
       <div role="status">
         {hasInput ? (
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>{result.basisLabel} 중 내 순자산은</p>
-            <p className={s.heroValue}>
-              <span className={s.heroPre}>상위 </span>
-              <RollingNumber value={String(result.topPercent)} />
-              <span className={s.heroUnit}>{result.beyond ? '% 이내' : '%'}</span>
-            </p>
-            <p className={s.heroSub}>
-              백분위 <strong>{result.percentile}</strong> · 10분위 중 <strong>{result.decile}분위</strong>
-              {result.isEstimate && <span className={s.estTag}>추정</span>}
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`}>
+              <p className={s.heroLabel}>{result.basisLabel} 중 내 순자산은</p>
+              <p className={s.heroValue}>
+                <span className={s.heroPre}>상위 </span>
+                <RollingNumber value={String(result.topPercent)} />
+                <span className={s.heroUnit}>{result.beyond ? '% 이내' : '%'}</span>
+              </p>
+              <p className={s.heroSub}>
+                백분위 <strong>{result.percentile}</strong> · 10분위 중 <strong>{result.decile}분위</strong>
+                {result.isEstimate && <span className={s.estTag}>추정</span>}
+              </p>
+            </div>
+          </ResultBand>
         ) : unreadable ? (
           <p className={s.inputWarn}>읽을 수 없는 값이에요. 만원 단위 숫자로 넣어 주세요.</p>
         ) : null}

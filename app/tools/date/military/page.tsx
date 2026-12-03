@@ -371,10 +371,10 @@ export default function MilitaryPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',      icon: '📅', name: 'D-Day 계산기', desc: '두 날짜 사이·페이스 통합' },
-              { href: '/tools/date/age',       icon: '🎂', name: '만 나이 계산기',    desc: '법 개정 기준 만 나이' },
-              { href: '/tools/date/jet-lag',   icon: '✈️', name: '시차 적응 계산기',  desc: '여행 시차 적응 일정' },
-              { href: '/tools/date/age?tab=life', icon: '⏳', name: '생애 시간 보기',  desc: '기대수명 기준 시간 환산' },
+              { href: '/tools/date/dday',      name: 'D-Day 계산기', desc: '두 날짜 사이·페이스 통합' },
+              { href: '/tools/date/age',       name: '만 나이 계산기',    desc: '법 개정 기준 만 나이' },
+              { href: '/tools/date/jet-lag',   name: '시차 적응 계산기',  desc: '여행 시차 적응 일정' },
+              { href: '/tools/date/age?tab=life', name: '생애 시간 보기',  desc: '기대수명 기준 시간 환산' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -389,7 +389,6 @@ export default function MilitaryPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
