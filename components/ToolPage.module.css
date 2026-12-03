@@ -1,6 +1,7 @@
 /* components/ToolPage.module.css — 도구 페이지 래퍼 (스펙 §10.1 — 200/200 인라인 래퍼를 코드모드 W로 교체)
-   ≥1200: 본문(≤760) + 48 + 레일 300 = 1108(셸 1156) · <1200: 단일 열
-   width={880}(와이드)은 컨테이너 1276, ≥1320에서만 레일 */
+   ≥1200: 본문(≤760) + 48 + 레일 300 = 1108(셸 1156) · 840~1199: 본문 + 28 + 좁은 레일 260 · <840: 단일 열
+   width={880}(와이드)은 컨테이너 1276, ≥1320에서만 레일
+   레일이 보이는 폭은 components/railMedia.ts(RailResult·RailToc·레일 광고의 media)와 같아야 한다 — tests/rail-media.test.mts */
 .tp { max-width: var(--w-shell); margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: minmax(0, var(--w-content)) var(--w-rail); gap: 48px; justify-content: center; align-items: start; }
 .tpWide { max-width: calc(var(--w-wide) + 48px + var(--w-rail) + 48px); grid-template-columns: minmax(0, var(--w-wide)) var(--w-rail); } /* 1276 */
 .tpMain { min-width: 0; }
@@ -9,10 +10,21 @@
 /* 도구 영역(머리 아래 ~ GuideDivider 전) — 레거시 결과 레이아웃의 숫자 폭 흔들림 방지(tnum). 스펙 §6.4 숫자 정책 */
 .tpTool { font-variant-numeric: tabular-nums; }
 .tpRail { min-width: 0; padding-top: 20px; display: flex; flex-direction: column; gap: 16px; align-self: stretch; }
-.tpSticky { position: sticky; top: calc(var(--header-h) + 16px); display: flex; flex-direction: column; gap: 16px; }
+/* --sticky-top: 휴대폰 폭(≤900)에서 헤더가 숨으면 안전 영역 높이로 — 좁은 레일도 따라 올라간다 */
+.tpSticky { position: sticky; top: calc(var(--sticky-top) + 16px); display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 1199px) {
   .tp { grid-template-columns: minmax(0, var(--w-content)); }
   .tpRail { display: none; }
+}
+/* 펼친 화면·태블릿 가로(840~1199, 기본 폭만 — 2026-12): 본문 + 좁은 레일 260 = sticky[미니 결과 → 목차]
+   아이폰 듀오 펼친 화면(사파리 867×537)처럼 넓고 낮은 화면에서 입력하는 동안 결과가 옆에 보이게.
+   기준 카드는 머리의 기준 칩과 같은 내용이라 빼고, 레일 광고(300×250)는 ≥1200에서만 그린다(AdSlot media).
+   본문 인라인 목차는 레일 목차와 겹치므로 숨긴다(≥1200과 같은 규칙) */
+@media (min-width: 840px) and (max-width: 1199px) {
+  .tp:not(.tpWide) { grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; }
+  .tp:not(.tpWide) .tpRail { display: flex; padding-top: 12px; }
+  .tp:not(.tpWide) .tpRail > :not(.tpSticky) { display: none; }
+  .tp:not(.tpWide) [data-inline-toc] { display: none; }
 }
 @media (max-width: 1319px) {
   .tpWide { grid-template-columns: minmax(0, var(--w-wide)); }

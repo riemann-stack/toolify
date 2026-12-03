@@ -106,8 +106,15 @@
   .cvHero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 28px; }
   .cvOther { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 900px) {
+/* 펼친 화면(840~1023, 2026-12): 머리 소개 옆에 '먼저 보면 좋은 도구'를 두어 낮은 화면에서 목록이 빨리 보이게 */
+@media (min-width: 840px) and (max-width: 1023px) {
+  .cvHero { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+}
+/* 도구 카드는 721px부터 두 칸(펼친 화면·태블릿 세로) */
+@media (max-width: 720px) {
   .cvGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
   .cvFeat { grid-template-columns: repeat(3, 82%); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px 4px; scroll-padding: 0 24px; scrollbar-width: none; }
   .cvFeat::-webkit-scrollbar { display: none; }
   .cvFcard { scroll-snap-align: start; }
