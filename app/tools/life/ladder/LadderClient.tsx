@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import { todayStr } from '@/lib/date'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import s from './ladder.module.css'
@@ -210,6 +211,8 @@ export default function LadderClient() {
   }
 
   const speedDef = ANIMATION_SPEEDS.find(sp => sp.id === speed)!
+  /* 접힌 옵션 요약에 쓰는 짧은 이름 ('보통 (권장)' → '보통') */
+  const difficultyShort = DIFFICULTIES.find(d => d.id === difficulty)!.name.split(' (')[0]
   const allRevealed = revealed.size === count && count > 0
 
   /* 결과표는 경로 애니메이션이 끝난 뒤에 노출 (느림 2초 선택 시 긴장감 유지) */
@@ -265,77 +268,92 @@ export default function LadderClient() {
           </div>
         </div>
 
+        {/* 인원 — 한 줄: [−] 4명 [+] … [순서 섞기] ('− 줄이기' 글자 버튼은 휴대폰에서 두 줄로 넘쳤다) */}
         <div className={s.countRow} style={{ marginTop: 10 }}>
-          <button className={s.countBtn} onClick={removePerson} disabled={count <= MIN_PARTICIPANTS}>− 줄이기</button>
-          <span className={s.countNum}>{count}명</span>
-          <button className={s.countBtn} onClick={addPerson} disabled={count >= MAX_PARTICIPANTS}>+ 늘리기</button>
-          <button className={s.shuffleBtn} onClick={handleShuffle} title="참가자·결과 순서 무작위 + 새 사다리">
+          <div className={s.stepper} role="group" aria-label="인원">
+            <button type="button" className={s.countBtn} onClick={removePerson} disabled={count <= MIN_PARTICIPANTS} aria-label="한 명 줄이기" title="한 명 줄이기">−</button>
+            <span className={s.countNum}>{count}명</span>
+            <button type="button" className={s.countBtn} onClick={addPerson} disabled={count >= MAX_PARTICIPANTS} aria-label="한 명 늘리기" title="한 명 늘리기">+</button>
+          </div>
+          <button type="button" className={s.shuffleBtn} onClick={handleShuffle} title="참가자·결과 순서 무작위 + 새 사다리">
             순서 섞기
           </button>
         </div>
       </div>
 
-      {/* ── 빠른 템플릿 ── */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          빠른 시작 템플릿
-          <span className={s.cardLabelHint}>한 번 클릭으로 명단·결과 채우기</span>
-        </label>
-        <div className={s.tplGrid}>
-          {LADDER_TEMPLATES.map(t => (
-            <button key={t.id} className={s.tplCard} onClick={() => applyTemplate(t.id)}>
-              <div className={s.tplName}>{t.name}</div>
-              <div className={s.tplDesc}>{t.desc}</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* ── 옵션 ── */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>옵션</label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div>
-            <span className={s.subLabel}>애니메이션 속도</span>
-            <div className={s.optionRow} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }} role="group" aria-label="애니메이션 속도 선택">
-              {ANIMATION_SPEEDS.map(sp => (
-                <button key={sp.id}
-                  type="button"
-                  aria-pressed={speed === sp.id}
-                  className={`${s.optionBtn} ${speed === sp.id ? s.optionActive : ''}`}
-                  onClick={() => setSpeed(sp.id)}>
-                  {sp.name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <span className={s.subLabel}>가로줄 난이도 (보이는 복잡도만 달라지고 확률은 같음)</span>
-            <div className={s.optionRow} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }} role="group" aria-label="가로줄 난이도 선택">
-              {DIFFICULTIES.map(d => (
-                <button key={d.id}
-                  type="button"
-                  aria-pressed={difficulty === d.id}
-                  className={`${s.optionBtn} ${difficulty === d.id ? s.optionActive : ''}`}
-                  onClick={() => setDifficulty(d.id)}>
-                  {d.name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <span className={s.subLabel}>자기 배정 피하기 (시크릿 산타)</span>
-            <div className={s.optionRow} style={{ gridTemplateColumns: '1fr' }}>
-              <button type="button"
-                aria-pressed={avoidSelf}
-                className={`${s.optionBtn} ${avoidSelf ? s.optionActive : ''}`}
-                onClick={() => { setAvoidSelf(v => !v); setRegenKey(k => k + 1) }}>
-                {avoidSelf ? '켜짐 — 참가자와 같은 이름의 결과는 본인에게 배정하지 않음' : '꺼짐 — 모든 배정이 같은 확률'}
+      {/* ── 빠른 템플릿 — 접어 둠(명단·결과는 기본값이 채워져 있어 바로 시작할 수 있다. 휴대폰에서 사다리까지 스크롤을 줄이려고, 2026-12) ── */}
+      <details className={`ui-opts ${s.opts}`}>
+        <summary>
+          <span className="ui-optsL">빠른 시작 템플릿</span>
+          <span className="ui-optsV">{LADDER_TEMPLATES.slice(0, 2).map(t => t.name).join(' · ')} 등 {LADDER_TEMPLATES.length}가지</span>
+          <span className="ui-optsBtn">고르기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <p className={s.optsNote}>한 번 클릭으로 명단·결과 채우기</p>
+          <div className={s.tplGrid}>
+            {LADDER_TEMPLATES.map(t => (
+              <button key={t.id} className={s.tplCard} onClick={() => applyTemplate(t.id)}>
+                <div className={s.tplName}>{t.name}</div>
+                <div className={s.tplDesc}>{t.desc}</div>
               </button>
+            ))}
+          </div>
+        </div>
+      </details>
+
+      {/* ── 옵션 — 접어 둠, 요약에 지금 값 ── */}
+      <details className={`ui-opts ${s.opts}`}>
+        <summary>
+          <span className="ui-optsL">옵션</span>
+          <span className="ui-optsV">
+            속도 <b>{speedDef.name}</b> · 가로줄 <b>{difficultyShort}</b> · 자기 배정 피하기 <b>{avoidSelf ? '켜짐' : '꺼짐'}</b>
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.optsGroups}>
+            <div>
+              <span className={s.subLabel}>애니메이션 속도</span>
+              <div className={s.optionRow} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }} role="group" aria-label="애니메이션 속도 선택">
+                {ANIMATION_SPEEDS.map(sp => (
+                  <button key={sp.id}
+                    type="button"
+                    aria-pressed={speed === sp.id}
+                    className={`${s.optionBtn} ${speed === sp.id ? s.optionActive : ''}`}
+                    onClick={() => setSpeed(sp.id)}>
+                    {sp.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className={s.subLabel}>가로줄 난이도 (보이는 복잡도만 달라지고 확률은 같음)</span>
+              <div className={s.optionRow} style={{ gridTemplateColumns: 'repeat(2, 1fr)' }} role="group" aria-label="가로줄 난이도 선택">
+                {DIFFICULTIES.map(d => (
+                  <button key={d.id}
+                    type="button"
+                    aria-pressed={difficulty === d.id}
+                    className={`${s.optionBtn} ${difficulty === d.id ? s.optionActive : ''}`}
+                    onClick={() => setDifficulty(d.id)}>
+                    {d.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <span className={s.subLabel}>자기 배정 피하기 (시크릿 산타)</span>
+              <div className={s.optionRow} style={{ gridTemplateColumns: '1fr' }}>
+                <button type="button"
+                  aria-pressed={avoidSelf}
+                  className={`${s.optionBtn} ${avoidSelf ? s.optionActive : ''}`}
+                  onClick={() => { setAvoidSelf(v => !v); setRegenKey(k => k + 1) }}>
+                  {avoidSelf ? '켜짐 — 참가자와 같은 이름의 결과는 본인에게 배정하지 않음' : '꺼짐 — 모든 배정이 같은 확률'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </details>
 
       {/* ── 사다리 (항상 표시) ── */}
       <div className={s.ladderBox}>

@@ -39,10 +39,11 @@
 /* ── 입력 표 (참가자·결과) ── */
 .inputSection {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-@media (max-width: 540px) { .inputSection { grid-template-columns: 1fr; } }
+/* 휴대폰도 참가자 | 결과 두 열 — 한 열로 쌓으면 4명에 약 200px 더 길어진다 (360px에서 칸 145px, '참가자10'이 든다) */
+@media (max-width: 540px) { .inputSection { gap: 8px; } }
 
 .inputCol { display: flex; flex-direction: column; gap: 5px; }
 .colHeader {
@@ -57,7 +58,7 @@
 
 .inputWithDot {
   display: grid;
-  grid-template-columns: 26px 1fr;
+  grid-template-columns: 26px minmax(0, 1fr);
   gap: 6px;
   align-items: center;
 }
@@ -82,8 +83,11 @@
   font-family: var(--font-sans);
   outline: none;
   width: 100%;
+  min-width: 0;
+  min-height: 44px;
   box-sizing: border-box;
 }
+@media (max-width: 540px) { .nameInput, .resultInput { padding: 8px 10px; } }
 .nameInput:focus, .resultInput:focus { border-color: var(--accent); }
 .resultInput { background: rgba(234,88,12,0.14); border-color: rgba(234,88,12,0.30); }
 
@@ -92,18 +96,26 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px 12px;
 }
+.stepper { display: flex; align-items: center; gap: 4px; }
+/* −·+ 44px 정사각 */
 .countBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 7px 14px;
-  font-size: 15px;
+  font-size: 20px;
+  line-height: 1;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -117,8 +129,9 @@
   color: var(--accent);
   font-size: 18px;
   font-variant-numeric: tabular-nums;
-  min-width: 60px;
+  min-width: 52px;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* ── 옵션 그룹 ── */
@@ -133,6 +146,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 9px 6px;
+  min-height: 44px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -168,6 +182,11 @@
 }
 .advancedToggle strong { color: var(--text); margin-right: 6px; }
 
+/* ── 빠른 템플릿·옵션 (접힘) ── */
+.opts { margin-top: 0; }
+.optsNote { margin: 12px 0 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.optsGroups { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+
 /* ── 빠른 템플릿 ── */
 .tplGrid {
   display: grid;
@@ -179,7 +198,7 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 8px;
+  padding: 11px 4px;
   cursor: pointer;
   text-align: center;
   transition: all 0.15s;
@@ -560,6 +579,8 @@
 .startBtnSecondary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .shuffleBtn {
+  min-height: 44px;
+  white-space: nowrap;
   background: rgba(155,89,182,0.10);
   border: 1px solid rgba(155,89,182,0.40);
   border-radius: var(--radius-s);
@@ -571,4 +592,9 @@
   cursor: pointer;
 }@media (hover: hover) {
   .shuffleBtn:hover { background: rgba(155,89,182,0.18); }
+}
+
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
 }
