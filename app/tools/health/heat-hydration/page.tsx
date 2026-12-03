@@ -108,12 +108,12 @@ export default function HeatHydrationPage() {
           }}>
             <div><span style={{ color: 'var(--muted)' }}>기본 수분</span> = 체중(kg) × 30~33 mL</div>
             <div><span style={{ color: 'var(--muted)' }}>활동 보충</span> = 활동 시간 × 발한율(L/h, 최대 1.2)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>발한율: 가벼운 활동 0.4~0.8 · 격한/폭염작업 1.0~1.8 L/h (ACSM)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>폭염 경보 이상 → 발한 상단 가정 + 휴식·행동요령 강화</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>시간당 흡수 한계 약 1.2L 초과분 → 활동 후 줄어든 체중의 약 1.5배로 보충 (ACSM)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>하루 합계는 약 11.4L에서 상한 (미 육군 TB MED 507)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>발한율: 가벼운 활동 0.4~0.8 · 격한/폭염작업 1.0~1.8 L/h (ACSM)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>폭염 경보 이상 → 발한 상단 가정 + 휴식·행동요령 강화</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>시간당 흡수 한계 약 1.2L 초과분 → 활동 후 줄어든 체중의 약 1.5배로 보충 (ACSM)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>하루 합계는 약 11.4L에서 상한 (미 육군 TB MED 507)</div>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 기본 수분은 흔히 쓰이는 체중 비례 어림식이며, 본래 음식 속 수분까지 포함한 총량 기준이라 <strong style={{ color: 'var(--text)' }}>마시는 양 목표로는 넉넉한 편</strong>입니다(2020 한국인 영양소 섭취기준 액체 충분섭취량은 19~29세 남 1.2L·여 1.0L). 폭염 특보 단계는 물의 양을 일정 배수로 곱하는 공식이 아니라(공인 계수 없음), 활동 발한 가정과 행동요령·휴식 주기를 조정하는 축으로 반영했습니다.
           </p>
         </section>
@@ -129,9 +129,9 @@ export default function HeatHydrationPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>체중</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>체중</th>
                   {SCENARIOS.map(sc => (
-                    <th scope="col" key={sc.label} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{sc.label}</th>
+                    <th scope="col" key={sc.label} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{sc.label}</th>
                   ))}
                 </tr>
               </thead>
@@ -147,7 +147,7 @@ export default function HeatHydrationPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 예를 들어 70kg인 사람이 폭염경보 날 4시간 야외 작업을 하면 목표는 약 {range(EX70_HARD.totalLo, EX70_HARD.totalHi)}L이고, 그중 작업 중에는 시간당 {fmt1(EX70_HARD.hourlyHi)}L(15분마다 약 {Math.round(EX70_HARD.hourlyHi * 1000 / 4)}mL)씩 나눠 마십니다.
             이 작업의 실제 땀은 시간당 1.8L까지 날 수 있어 작업 중에는 다 채울 수 없으므로, 끝난 뒤 줄어든 체중의 약 1.5배를 몇 시간에 걸쳐 보충합니다. 표의 값은 목표일 뿐이니 갈증·소변 색·체중 변화를 함께 확인하세요.
           </p>
@@ -164,7 +164,7 @@ export default function HeatHydrationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '절차', '포인트'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -186,7 +186,7 @@ export default function HeatHydrationPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 위 계산기는 소변량 0을 가정하므로, 중간에 화장실을 다녀왔다면 그 양만큼 &quot;마신 물&quot;에서 빼고 입력하세요. 목표는 <strong style={{ color: 'var(--text)' }}>운동 후 체중 감소 2% 이내</strong>(ACSM·NATA 공통)이고, 다음 활동까지 시간이 빠듯하다면 줄어든 체중의 <strong style={{ color: 'var(--text)' }}>약 1.5배</strong>(1kg 감소당 물 약 1.5L)를 나눠 보충합니다(ACSM 2007). 발한율이 위(胃) 흡수 한계(시간당 약 1.2L)를 넘으면 운동 중 전량 보충은 불가능하니 나머지는 운동 후에 채우세요.
           </p>
         </section>
@@ -199,7 +199,7 @@ export default function HeatHydrationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '기준(체감온도)', '핵심 행동'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -218,7 +218,7 @@ export default function HeatHydrationPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             체감온도는 기온에 습도를 반영한 값으로, 습할수록 실제 기온보다 높게 느껴집니다. 함께 도입된 <strong style={{ color: 'var(--text)' }}>열대야 주의보</strong>는 밤 최저기온이 높게 유지될 때 발령됩니다.
           </p>
         </section>
@@ -234,7 +234,7 @@ export default function HeatHydrationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['체감온도', '성격', '사업주 조치'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -253,7 +253,7 @@ export default function HeatHydrationPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             이와 별도로 옥외 작업의 그늘진 휴식 장소 제공(2017년부터 의무), <strong style={{ color: 'var(--text)' }}>소금과 깨끗한 음료수 비치</strong>, 온·습도계 비치와 체감온도 일자별 기록, 열사병 등 의심 시 <strong style={{ color: 'var(--text)' }}>지체 없이 119 신고</strong>가 규칙에 명시돼 있습니다. 보건조치 위반은 과태료가 아니라 <strong style={{ color: 'var(--text)' }}>형벌</strong>(5년 이하 징역 또는 5천만원 이하 벌금, 근로자 사망 시 7년 이하 징역 또는 1억원 이하 벌금) 대상입니다. — 근거: 산업안전보건기준에 관한 규칙 제558~571조·고용노동부 「폭염 대비 온열질환 예방 사업장 대응지침」(2026. 5.), 2026-07 현행 기준.
           </p>
         </section>
@@ -288,7 +288,7 @@ export default function HeatHydrationPage() {
               의식이 없거나 경련·고열이면 <strong>지체 없이 119</strong>. 물을 억지로 먹이면 기도로 넘어갈 수 있으니, 의식이 없으면 마시게 하지 말고 몸을 식히며 구조를 기다리세요.
             </Callout>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 응급조치 기준: 질병관리청 「대상자별 온열질환 예방 매뉴얼」(2025년 7월, 대한응급의학회·대한스포츠의학회 등 감수). 수분 보충이 권장되는 것은 열탈진·열경련처럼 의식이 명료한 경우이며, 열사병은 대응이 다릅니다.
           </p>
         </section>
@@ -314,7 +314,7 @@ export default function HeatHydrationPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 감염성 설사 치료용 경구수액(ORS)은 조성이 달라 폭염 일상 보충용으로 권장되지 않습니다. 당뇨·신장질환이 있으면 이온음료의 당분·나트륨·칼륨도 주의가 필요하니 의료진과 상의하세요.
           </p>
           <div style={{ marginTop: 12 }}>
@@ -344,7 +344,7 @@ export default function HeatHydrationPage() {
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

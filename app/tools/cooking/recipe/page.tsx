@@ -329,7 +329,7 @@ export default function RecipePage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

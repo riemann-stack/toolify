@@ -39,7 +39,7 @@ const formulaBox: React.CSSProperties = {
   lineHeight: 1.9,
 }
 
-const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 12, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 13, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', borderBottom: '1px solid var(--border)', color: 'var(--text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 
 /* ── 본문 표·예시 — 계산기와 같은 lib/krPropertyTax(calcHoldingTax)로 빌드 시점 계산 ── 단위: 원, 도시지역 가정 */
@@ -357,7 +357,7 @@ export default function PropertyHoldingTaxPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

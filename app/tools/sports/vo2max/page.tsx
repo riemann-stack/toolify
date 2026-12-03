@@ -43,7 +43,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -345,7 +345,7 @@ export default function VO2MaxPage() {
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 16px' }}>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{b.title}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{b.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{b.desc}</p>
               </div>
             ))}
           </div>
@@ -394,27 +394,27 @@ export default function VO2MaxPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/sports/race-predictor" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>마라톤 기록 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>5K·10K·하프 → 풀 예측</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>5K·10K·하프 → 풀 예측</div>
             </Link>
             <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>페이스 ↔ 완주 시간</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>페이스 ↔ 완주 시간</div>
             </Link>
             <Link href="/tools/sports/interval-training" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>인터벌 훈련</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 기반 페이스</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 기반 페이스</div>
             </Link>
             <Link href="/tools/sports/buildup" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 빌드업</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>점진 페이스 설계</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>점진 페이스 설계</div>
             </Link>
             <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>일일 소비 칼로리</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>일일 소비 칼로리</div>
             </Link>
             <Link href="/tools/health/sleep-debt" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>수면 부채 트래커</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>회복·컨디션 관리</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>회복·컨디션 관리</div>
             </Link>
           </div>
         </section>

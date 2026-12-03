@@ -108,7 +108,7 @@ export default function RadiationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['관점', 'SI 단위', '구 단위', '의미'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -149,7 +149,7 @@ export default function RadiationPage() {
               <div key={i} style={{ background: 'var(--bg2)', borderLeft: `3px solid ${g.c}`, borderRadius: 10, padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
                 <p style={{ fontSize: 16, color: 'var(--text)', fontWeight: 800, margin: '0 0 6px', fontFamily: 'var(--font-sans)' }}>{g.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
               </div>
             ))}
           </div>
@@ -168,7 +168,7 @@ export default function RadiationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['노출률', '하루 누적', '1년 누적 (8,760시간)', '참고'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -210,7 +210,7 @@ export default function RadiationPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['방사선 종류', '방사선가중치 w_R', '1 Gy 흡수 시 등가선량'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -293,7 +293,7 @@ export default function RadiationPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

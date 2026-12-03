@@ -35,7 +35,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -205,7 +205,7 @@ export default function RoofPage() {
         ].map((p, i) => (
           <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${p.color}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
             <p style={{ fontSize: '16px', color: p.color, fontWeight: 700, marginBottom: '4px', fontFamily: 'var(--font-sans)' }}>{p.len}</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{p.use}</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{p.use}</p>
           </div>
         ))}
       </div>
@@ -293,27 +293,27 @@ export default function RoofPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/interior/room-area" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>공간 면적 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>실내 벽·바닥·천장</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>실내 벽·바닥·천장</div>
         </Link>
         <Link href="/tools/interior/paint" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>페인트 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>지붕 도장 시</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>지붕 도장 시</div>
         </Link>
         <Link href="/tools/interior/wallpaper" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>도배 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>벽지 롤 수</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>벽지 롤 수</div>
         </Link>
         <Link href="/tools/interior/flooring" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>바닥재 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>장판·마루·타일</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>장판·마루·타일</div>
         </Link>
         <Link href="/tools/interior/molding" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>몰딩 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>천장·바닥 몰딩</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>천장·바닥 몰딩</div>
         </Link>
         <Link href="/tools/life/unit-price" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>단가 비교 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>자재 가격 비교</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>자재 가격 비교</div>
         </Link>
       </div>
     </ToolPage>

@@ -21,7 +21,7 @@ export const metadata = buildMetadata({
 
 /* ── 가이드 표·예시 — 빌드 시 dehumidifierData의 계수·등급·계산 함수로 생성 (손으로 옮겨 적지 않는다) ── */
 const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
-const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 12, textAlign: 'right', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 13, textAlign: 'right', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--text)', whiteSpace: 'nowrap' }
 const rowBg = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
 
@@ -108,8 +108,8 @@ export default function DehumidifierPage() {
             fontSize: '13px', color: 'var(--text)', lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>하루 제거 수분량(L)</span> = 면적(㎡) × 주거계수 × 습도보정</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>{HOME_TYPES.map(h => `${h.name} ${h.coeff}`).join(' · ')} (L/㎡·일)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>습도보정: {ENV_FACTORS.map(e => `${e.name} ×${e.mult}`).join(' · ')}</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>{HOME_TYPES.map(h => `${h.name} ${h.coeff}`).join(' · ')} (L/㎡·일)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>습도보정: {ENV_FACTORS.map(e => `${e.name} ×${e.mult}`).join(' · ')}</div>
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
             <strong style={{ color: 'var(--text)' }}>예시:</strong> 20평 아파트({nf(EX.areaSqm, 1)}㎡), 장마철<br />
@@ -239,7 +239,7 @@ export default function DehumidifierPage() {
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>{b.t}</p>
-                <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, color: 'var(--muted)', lineHeight: 1.8 }}>
+                <ul style={{ margin: 0, paddingLeft: 16, fontSize: 13, color: 'var(--muted)', lineHeight: 1.8 }}>
                   {b.items.map((it, j) => <li key={j}>{it}</li>)}
                 </ul>
               </div>
@@ -262,7 +262,7 @@ export default function DehumidifierPage() {
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

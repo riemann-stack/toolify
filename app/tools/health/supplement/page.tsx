@@ -31,7 +31,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -129,14 +129,14 @@ export default function SupplementPage() {
                       <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontWeight: 600, color: 'var(--text)' }}>{row[0]}</td>
                       <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-sans)' }}>{row[1]}</td>
                       <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-sans)', color: 'var(--warning)', fontWeight: 600 }}>{row[2]}</td>
-                      <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, color: 'var(--muted)', fontSize: 12 }}>{row[3]}</td>
+                      <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, color: 'var(--muted)', fontSize: 13 }}>{row[3]}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 「보충제 기준」 표시 성분(비타민E·엽산·마그네슘 등)은 음식이 아닌 영양제·강화식품으로 먹는 양에만 상한이 적용됩니다. 마그네슘은 권장량 범위가 보충제 상한과 겹쳐 보이지만, 권장량은 음식 포함 총량이고 상한은 보충제만의 양이라 서로 다른 기준입니다.
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function SupplementPage() {
                     <li key={t} style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.6 }}>• {t}</li>
                   ))}
                 </ul>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed var(--border)', lineHeight: 1.6 }}>{item.tip}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px', paddingTop: '8px', borderTop: '1px dashed var(--border)', lineHeight: 1.6 }}>{item.tip}</p>
               </div>
             ))}
           </div>
@@ -227,7 +227,7 @@ export default function SupplementPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 예: 「EPA 360mg + DHA 240mg」 제품 1캡슐이면 합산 600mg으로 「목표보다 높음」, 하루 2캡슐이면 1,200mg입니다. FDA는 건강 효과 근거가 제한적이라 보고 보충제 기준 2,000mg/일(총 3,000mg) 이하를 권고하며, 국내 건강기능식품 기준은 하루 0.5~2g입니다. rTG 형태가 EE 형태보다 흡수가 잘 된다는 연구가 있고, EE 형태는 특히 지방이 든 식사와 함께 먹을 때 흡수가 좋아집니다.
           </p>
         </div>
@@ -262,7 +262,7 @@ export default function SupplementPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 가장 흔한 패턴만 담았습니다. 성요한초는 본 도구의 성분 목록에 없으므로 복용 중이라면 약사에게 직접 알리세요. 정확한 평가는 단골 약사·주치의 상담이 필요합니다.
           </p>
         </div>
@@ -291,7 +291,7 @@ export default function SupplementPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 임산부 전용 종합비타민을 먹는다면 여기에 엽산·철분 단일제를 더할 때 중복을 꼭 확인하세요. 본 도구의 「약물·특수 상황」 탭에서 「임신 중」을 고르면 엽산 상한(1,000μg)·비타민A 상한 기준으로 다시 확인합니다. 산부인과 상담이 우선입니다.
           </p>
         </div>
@@ -384,7 +384,7 @@ export default function SupplementPage() {
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

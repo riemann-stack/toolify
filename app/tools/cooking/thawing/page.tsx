@@ -95,8 +95,8 @@ export default function ThawingPage() {
                     <td style={{ padding: '10px 12px', color: color as string, fontWeight: 700 }}>{m}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{sp}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{saf}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '12px' }}>{food}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '12px' }}>{note}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{food}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -150,7 +150,7 @@ export default function ThawingPage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{food}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{best}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{max}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{tip}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{tip}</td>
                   </tr>
                 ))}
               </tbody>
@@ -181,8 +181,8 @@ export default function ThawingPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px', textAlign: 'center' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 800, color: item.color, marginBottom: '4px' }}>{item.range}</p>
-                <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text)', marginBottom: '3px' }}>{item.label}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)' }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '3px' }}>{item.label}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -372,7 +372,7 @@ export default function ThawingPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

@@ -134,7 +134,7 @@ export default function TimezonePage() {
             ].map((s) => (
               <div key={s.n} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--accent-strong)', color: '#fff', fontFamily: 'var(--font-sans)', fontSize: '12px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{s.n}</span>
+                  <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--accent-strong)', color: '#fff', fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{s.n}</span>
                   <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{s.t}</strong>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{s.d}</p>
@@ -273,9 +273,9 @@ export default function TimezonePage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
                   <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{c.name}</strong>
-                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--accent)', fontWeight: 700, marginLeft: 'auto' }}>{c.off}</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginLeft: 'auto' }}>{c.off}</span>
                 </div>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.note}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.note}</p>
               </div>
             ))}
           </div>
@@ -347,7 +347,7 @@ export default function TimezonePage() {
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

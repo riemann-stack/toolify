@@ -194,13 +194,13 @@ export default function ZodiacPage() {
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-s)',
                 padding: '8px 10px',
-                fontSize: '12px',
+                fontSize: '13px',
                 lineHeight: 1.5,
               }}>
                 <div style={{ fontFamily: 'var(--font-sans)', color: 'var(--accent)', fontWeight: 700, fontSize: '15px' }}>
                   {g.hanja}
                 </div>
-                <div style={{ color: 'var(--muted)', fontSize: '11px' }}>
+                <div style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   {g.hangul} · {g.year}
                 </div>
               </div>
@@ -215,13 +215,13 @@ export default function ZodiacPage() {
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-s)',
                 padding: '8px 10px',
-                fontSize: '12px',
+                fontSize: '13px',
                 lineHeight: 1.5,
               }}>
                 <div style={{ fontFamily: 'var(--font-sans)', color: 'var(--accent)', fontWeight: 700, fontSize: '15px' }}>
                   {g.hanja}
                 </div>
-                <div style={{ color: 'var(--muted)', fontSize: '11px' }}>
+                <div style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   {g.hangul} · {g.year}
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function ZodiacPage() {
             띠별 성격 및 궁합 요약표
           </h2>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 560 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['띠', '핵심 성격', '최고 궁합', '주의 궁합'].map((h, i) => (
@@ -292,8 +292,8 @@ export default function ZodiacPage() {
                 padding: '14px 16px',
               }}>
                 <p style={{ fontSize: '14px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '6px' }}>{e.el}</p>
-                <p style={{ fontSize: '12px', color: 'var(--text)', marginBottom: '4px' }}>{e.signs}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{e.traits}</p>
+                <p style={{ fontSize: '13px', color: 'var(--text)', marginBottom: '4px' }}>{e.signs}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{e.traits}</p>
               </div>
             ))}
           </div>
@@ -525,7 +525,7 @@ export default function ZodiacPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '2px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

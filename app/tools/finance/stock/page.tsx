@@ -133,25 +133,25 @@ export default function StockPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(14,165,233,0.2)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>새 평균단가 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>새 평균단가 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 새 평단가 = (기존 평단가 × 보유 수량 + 추가 매수가 × 추가 수량)<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;÷ (보유 수량 + 추가 수량)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(8,145,178,0.2)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: '#0891B2', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>본전 탈출 필요 상승률 (수수료·거래세 포함)</p>
+              <p style={{ fontSize: '13px', color: '#0891B2', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>본전 탈출 필요 상승률 (수수료·거래세 포함)</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 본전 가격 = 새 평단가 ÷ (1 − 매수수수료 − 매도수수료 − 거래세 0.20%)<br />
                 필요 상승률 = (본전 가격 ÷ 현재가 − 1) × 100%
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(161,98,7,0.20)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: '#A16207', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>목표 평단 역산 공식</p>
+              <p style={{ fontSize: '13px', color: '#A16207', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>목표 평단 역산 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 필요 추가 수량 = 보유 수량 × (기존 평단 − 목표 평단) ÷ (목표 평단 − 현재가)
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>
                 목표 평단이 현재가에 가까울수록 필요 수량이 기하급수적으로 증가
               </p>
             </div>
@@ -198,7 +198,7 @@ export default function StockPage() {
           <p className="g-p">
             정답은 <strong style={{ color: 'var(--text)' }}>본 종목의 회복 가능성</strong>에 달려 있습니다. 「손절 vs 물타기」 탭에서 시나리오별 손익을 비교할 수 있습니다.
           </p>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '10px' }}>
             가정: 현재 −20% 손실 상태에서 기존 투자금과 동일한 금액을 물타기 또는 대안에 투입, 손익은 총투입 자본 기준.
           </p>
 
@@ -231,7 +231,7 @@ export default function StockPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             <div style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
               <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 8 }}>✓ 물타기 신호</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>회사 펀더멘털 안정·성장</li>
                 <li>일시적 시장 조정·분기 일회성 악재</li>
                 <li>한 종목 자산의 10% 이하</li>
@@ -240,7 +240,7 @@ export default function StockPage() {
             </div>
             <div style={{ background: 'rgba(220,38,38,0.04)', border: '1px solid rgba(220,38,38,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
               <p style={{ fontSize: 13, color: '#DC2626', fontWeight: 700, marginBottom: 8 }}>✕ 손절 신호</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>실적 악화·재무 위기</li>
                 <li>산업 구조적 위기·사업 모델 붕괴</li>
                 <li>한 종목 자산의 30% 이상</li>
@@ -248,7 +248,7 @@ export default function StockPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 회복 가능성을 솔직히 평가하세요. 같은 시간·자금이라도 결정에 따라 1년 후 결과가 최대 약 36%p(+8% vs −28%)까지 달라질 수 있습니다.
           </p>
         </div>
@@ -289,7 +289,7 @@ export default function StockPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 분할 매수의 본질은 「추가 하락에 대비」이며, 수익을 보장하지 않습니다. 펀더멘털 우선.
           </p>
         </div>
@@ -333,7 +333,7 @@ export default function StockPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 수수료 표: 2026년 1월 조사 기준 표준 온라인 수수료. 실시간·MTS·HTS 채널별 다를 수 있습니다. 코스피·코스닥 거래세 0.20% (2026년 인상, 금투세 폐지로 환원).
           </p>
         </div>
@@ -359,11 +359,11 @@ export default function StockPage() {
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4 }}>
                   {s.level} · {s.range}
                 </p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 권장 분산: 한 종목 10~15% 이내, 한 섹터 30% 이내. 인덱스(KOSPI200·S&P500)는 자체 분산이 되어 있어 비중을 더 가져가도 됩니다.
           </p>
         </div>
@@ -419,10 +419,10 @@ export default function StockPage() {
                    {b.name}
                 </h3>
                 <p style={{ fontSize: 13, color: 'var(--text-body)', lineHeight: 1.7, margin: '0 0 6px' }}>{b.desc}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: '0 0 4px' }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: '0 0 4px' }}>
                   <strong style={{ color: 'var(--text)' }}>예:</strong> {b.example}
                 </p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>
                   <strong style={{ color: 'var(--accent-ink)' }}>점검:</strong> {b.tip}
                 </p>
               </div>
@@ -494,7 +494,7 @@ export default function StockPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

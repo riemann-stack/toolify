@@ -26,7 +26,7 @@ const card: React.CSSProperties = {
   padding: '20px 22px',
   marginBottom: '14px',
 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap' }
 
 /* ── 표·예시는 계산기와 같은 데이터(travelBudgetUtils)에서 빌드 시 생성 — 손으로 옮겨 적지 않는다 ── */
@@ -187,7 +187,7 @@ export default function TravelBudgetPage() {
             </tbody>
           </table>
         </div>
-        <div style={{ padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }}>
+        <div style={{ padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }}>
           ※ <strong style={{ color: 'var(--text)' }}>1인 기준 숙박 1박 + 식비 1일 + 교통·투어 1일 합계</strong>(비수기), 항공권 별도. 계산기의 자동 채우기와 같은 값입니다.
           2026년 7월 재점검한 대략적 평균치(2인 1실·중급 식당 가정, 세금·팁 제외)이며 시기·환율·취향에 따라 ±30% 이상 차이.
           묶음 표기 도시(도쿄·오사카, LA·뉴욕·하와이 등)는 도시 간 편차가 큽니다.
@@ -225,7 +225,7 @@ export default function TravelBudgetPage() {
             </tbody>
           </table>
         </div>
-        <div style={{ padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }}>
+        <div style={{ padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }}>
           ※ <strong style={{ color: 'var(--text)' }}>왕복 1인 기준</strong>, 인천 출발. 비수기 4·5·9·10·11월 / 성수기 7·8·12·1월·연휴.
           2026년 7월 재점검한 대략적 관찰 평균이며 유류할증료·환율·예약 시점에 따라 변동 폭이 큽니다.
         </div>
@@ -242,14 +242,14 @@ export default function TravelBudgetPage() {
           ].map((g) => (
             <div key={g.id} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 10, padding: '12px 14px' }}>
               <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.7 }}>{g.d}</p>
-              <p style={{ fontSize: 12, color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: 0 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.7 }}>{g.d}</p>
+              <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: 0 }}>
                 하루 약 {STYLE_RANGE[g.id].min}~{STYLE_RANGE[g.id].max}만원
               </p>
             </div>
           ))}
         </div>
-        <p style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
           위 1인 하루 범위(항공 제외, 숙박+식비+교통·투어)는 18개 도시 중 가장 싼 곳과 비싼 곳의 값으로, <strong style={{ color: 'var(--text)' }}>도시별 차이가 큽니다</strong> — 동남아는 낮고 일본·유럽·미국·중동은 높습니다(위 도시 표 참고).
           한국 일반 여행객은 <strong style={{ color: 'var(--text)' }}>중간 스타일</strong>이 가장 만족도 높고, 신혼·기념일은 럭셔리, 학생·장기 여행은 배낭이 일반적.
         </p>
@@ -287,19 +287,19 @@ export default function TravelBudgetPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/life/travel-tip" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>해외여행 팁 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             19국 × 9 서비스 + 만족도
           </p>
         </Link>
         <Link href="/tools/date/jet-lag" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>시차 적응 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             여행 전·중·후 수면 타이밍
           </p>
         </Link>
         <Link href="/tools/life/dutch" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>더치페이 N빵</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             여행 일행 정산
           </p>
         </Link>

@@ -122,7 +122,7 @@ export default function FuelEconomyPage() {
               }}>
                 <span style={{ color: 'var(--text)', fontWeight: 700 }}>{c.country}</span>
                 <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: '13px' }}>{c.unit}</span>
-                <span style={{ color: 'var(--muted)', fontSize: '12px', textAlign: 'right' }}>
+                <span style={{ color: 'var(--muted)', fontSize: '13px', textAlign: 'right' }}>
                   <span style={{ color: 'var(--text)', marginRight: 6 }}>{c.dir}</span>
                   · {c.ex}
                 </span>
@@ -146,12 +146,12 @@ export default function FuelEconomyPage() {
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>1 US 갤런</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '24px', color: 'var(--accent)', fontWeight: 800, letterSpacing: '-0.5px' }}>3.78541 L</p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>23.5 mpg (US)</strong></p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>23.5 mpg (US)</strong></p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>1 UK(Imperial) 갤런</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '24px', color: 'var(--accent)', fontWeight: 800, letterSpacing: '-0.5px' }}>4.54609 L</p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>28.2 mpg (UK)</strong></p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>28.2 mpg (UK)</strong></p>
             </div>
           </div>
           <Callout tone="warn">
@@ -207,7 +207,7 @@ export default function FuelEconomyPage() {
             제조사 공인 복합연비 기준 일반적인 수치입니다. 실제 운행 환경(시내/고속, 계절, 운전 습관)에 따라 ±20% 이상 차이날 수 있습니다.
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 540 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 540 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['차량', '연료', '복합연비', '환산'].map((h, i) => (
@@ -228,9 +228,9 @@ export default function FuelEconomyPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 500 }}>{r.car}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '11px' }}>{r.fuel}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.fuel}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.v}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '11px', fontFamily: 'var(--font-sans)' }}>{r.conv}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px', fontFamily: 'var(--font-sans)' }}>{r.conv}</td>
                   </tr>
                 ))}
               </tbody>
@@ -348,9 +348,9 @@ export default function FuelEconomyPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
                   <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, margin: 0 }}>{r.t}</p>
-                  <span style={{ fontSize: '12px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.impact}</span>
+                  <span style={{ fontSize: '13px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.impact}</span>
                 </div>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{r.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{r.d}</p>
               </div>
             ))}
           </div>
@@ -374,9 +374,9 @@ export default function FuelEconomyPage() {
               { q: '40 mpg(US) vs 40 mpg(UK)', a: '17.0 vs 14.2 km/L', sub: 'UK 갤런이 더 커서 같은 mpg면 km/L↓' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>Q. {c.q}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>Q. {c.q}</p>
                 <p style={{ fontSize: '17px', color: 'var(--accent)', fontWeight: 800, fontFamily: 'var(--font-sans)', marginBottom: '4px', letterSpacing: '-0.3px' }}>{c.a}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
               </div>
             ))}
           </div>
@@ -416,7 +416,7 @@ export default function FuelEconomyPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

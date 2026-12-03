@@ -53,7 +53,7 @@ const CHECKLIST_TOTAL = Object.values(PREPARATION_CHECKLIST).reduce((a, l) => a 
 const FETAL_WEEKS = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
 const TRI_COLOR = Object.fromEntries(TRIMESTERS.map(t => [t.id, t.color])) as Record<1 | 2 | 3, string>
 
-const th: React.CSSProperties = { padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '12px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
+const th: React.CSSProperties = { padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '13px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
 const td: React.CSSProperties = { padding: '9px 10px', color: 'var(--text)', fontSize: '13px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }
 const note: React.CSSProperties = { fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }
 
@@ -95,7 +95,7 @@ export default function PregnancyPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--cat-date-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--cat-date-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
               네겔레 공식 (Naegele&apos;s Rule)
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
@@ -116,7 +116,7 @@ export default function PregnancyPage() {
                     background: item.isResult ? 'var(--cat-date-soft)' : item.isInput ? 'var(--bg3)' : 'var(--accent-soft)',
                     border: `1px solid ${item.isResult ? 'var(--cat-date)' : item.isInput ? 'var(--border)' : 'var(--accent-line)'}`,
                     borderRadius: 'var(--radius-s)', padding: '8px 12px', textAlign: 'center',
-                    fontSize: '12px', fontWeight: 600, whiteSpace: 'pre-line', lineHeight: 1.4,
+                    fontSize: '13px', fontWeight: 600, whiteSpace: 'pre-line', lineHeight: 1.4,
                     color: item.isResult ? 'var(--cat-date-ink)' : item.isInput ? 'var(--text)' : 'var(--accent-ink)',
                   }}>{item.label}</div>
               ))}
@@ -359,7 +359,7 @@ export default function PregnancyPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

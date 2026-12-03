@@ -54,7 +54,7 @@ const KR_STATS: { cat: string; item: string; value: string; basis: string }[] = 
   { cat: '교통·환경', item: '1인당 하루 음식물 쓰레기', value: '약 0.3kg', basis: '어림값' },
 ]
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -309,7 +309,7 @@ export default function FermiEstimatePage() {
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 24, fontWeight: 800, color: g.c, marginBottom: 4 }}>{g.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontStyle: 'italic' }}>{g.n}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, fontStyle: 'italic' }}>{g.n}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>{g.d}</p>
               </div>
             ))}
@@ -372,7 +372,7 @@ export default function FermiEstimatePage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

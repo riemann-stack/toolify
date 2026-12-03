@@ -121,7 +121,7 @@ export default function BmiPage() {
             대한비만학회에서는 별도 기준을 적용합니다.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '20px 22px', textAlign: 'center' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>BMI 계산 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>BMI 계산 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: 'var(--text)', marginBottom: '8px' }}>
               BMI = 체중(kg) ÷ 키(m)²
             </p>
@@ -312,7 +312,7 @@ export default function BmiPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, padding: '11px 14px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 10, alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{g.name}</p>
-                  <p style={{ fontSize: 12, color: 'var(--muted)' }}>{g.desc}</p>
+                  <p style={{ fontSize: 13, color: 'var(--muted)' }}>{g.desc}</p>
                 </div>
                 <span style={{ fontSize: 13, color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{g.range}</span>
               </div>
@@ -440,7 +440,7 @@ export default function BmiPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

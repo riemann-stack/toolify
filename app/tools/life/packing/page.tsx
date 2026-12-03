@@ -27,12 +27,12 @@ const card: React.CSSProperties = {
   padding: '20px 22px',
   marginBottom: '14px',
 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 12, fontWeight: 500 }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 13, fontWeight: 500 }
 const thL: React.CSSProperties = { ...th, textAlign: 'left' }
 const td: React.CSSProperties = { padding: '9px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 600, fontSize: 13 }
 const tdL: React.CSSProperties = { ...td, textAlign: 'left', color: 'var(--text)', fontWeight: 700 }
 const tdNote: React.CSSProperties = { ...td, textAlign: 'left', color: 'var(--muted)', fontWeight: 400 }
-const tableNote: React.CSSProperties = { padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }
+const tableNote: React.CSSProperties = { padding: '12px 14px', borderTop: '1px solid var(--border)', fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, background: 'var(--bg3)' }
 
 // ── 본문 표·예시·규칙 설명은 계산기와 같은 calcPacking과 packingUtils 상수로 빌드 시 계산 (계산식을 고치면 본문도 따라 바뀐다) ──
 /** 기준 조건: 1인 · 봄·가을(10~20°C) · 도시 관광 · 사진 보통 · 운동복/격식 없음 */
@@ -321,7 +321,7 @@ export default function PackingPage() {
             <tbody>
               {CLIMATE_ROWS.map(c => (
                 <tr key={c.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="row" style={{ ...tdL, color: c.color }}>{c.label}<br /><span style={{ fontWeight: 400, fontSize: 12, color: 'var(--muted)' }}>{c.range}</span></th>
+                  <th scope="row" style={{ ...tdL, color: c.color }}>{c.label}<br /><span style={{ fontWeight: 400, fontSize: 13, color: 'var(--muted)' }}>{c.range}</span></th>
                   <td style={tdNote}>{c.tops} / {c.outers}</td>
                   <td style={tdNote}>{c.accessories}</td>
                   <td style={td}>×{c.heat}</td>
@@ -423,19 +423,19 @@ export default function PackingPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/life/travel-budget" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>해외여행 예산 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             18 도시 × 3 스타일
           </p>
         </Link>
         <Link href="/tools/life/travel-tip" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>해외여행 팁 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             19국 × 9 서비스
           </p>
         </Link>
         <Link href="/tools/date/jet-lag" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>시차 적응 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             여행 전·중·후 수면 타이밍
           </p>
         </Link>

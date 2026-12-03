@@ -184,7 +184,7 @@ export default function SalaryPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '8px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px' }}>
             ※ 부양가족 1인 기준·비과세 미적용·2026년 4대보험 요율 반영, 소득세는 간이세액표 근사(연 결정세액÷12). 부양가족·자녀·비과세 항목을 반영한 정확한 값은 상단 계산기에서 확인하세요.
           </p>
         </section>
@@ -219,13 +219,13 @@ export default function SalaryPage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{label}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>{worker}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{employer}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--warning)', fontSize: '12px', whiteSpace: 'nowrap' }}>{change}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--warning)', fontSize: '13px', whiteSpace: 'nowrap' }}>{change}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '16px', lineHeight: 1.8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '16px', lineHeight: 1.8 }}>
             ※ <strong style={{ color: 'var(--text)' }}>국민연금</strong>은 기준소득월액 상한 <strong style={{ color: 'var(--text)' }}>{man(PB.max)}</strong>까지만 부과(초과분 적용 X)하고, 하한 {man(PB.min)} 미만이면 하한으로 부과합니다({PB_LABEL} 적용 · 매년 7월 조정). <strong style={{ color: 'var(--text)' }}>장기요양보험</strong>은 건강보험료에 연동(건보료 × {ltcRatioPct(R26)}%)됩니다.
           </p>
           <Callout tone="note" title="2026년 국민연금 인상 배경">
@@ -325,7 +325,7 @@ export default function SalaryPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ⓘ 산출세액 = 과세표준 × 세율 − 누진공제 (소득세법 §55). 예: 과세표준 3,000만원 → 3,000만 × 15% − 126만 = 324만원. 본 도구의 소득세는 간이세액표 근사(연 결정세액÷12) 추정 — 실제 연말정산은 의료비·기부금·신용카드 등 추가 공제로 달라집니다.
           </p>
         </section>
@@ -380,7 +380,7 @@ export default function SalaryPage() {
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${m.color} 25%, transparent)`, borderRadius: 10, padding: '11px 14px' }}>
                 <p style={{ fontSize: 13, color: m.color, fontWeight: 700, marginBottom: 3 }}>{m.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{m.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{m.desc}</p>
               </div>
             ))}
           </div>
@@ -440,13 +440,13 @@ export default function SalaryPage() {
               { name: '대기업 vs 중소 (월)', value: '613만 vs 307만원',  sub: '격차 약 2배 (2024.12월 기준)' },
             ].map((p, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, padding: '11px 14px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: 12, color: 'var(--muted)' }}>{p.name}</span>
+                <span style={{ fontSize: 13, color: 'var(--muted)' }}>{p.name}</span>
                 <span style={{ fontSize: 14, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{p.value}</span>
-                <span style={{ fontSize: 11, color: 'var(--muted)' }}>{p.sub}</span>
+                <span style={{ fontSize: 13, color: 'var(--muted)' }}>{p.sub}</span>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
             출처 — 평균·중위·상위 진입선·억대 연봉: <strong style={{ color: 'var(--text)' }}>국세청 2024년 귀속 연말정산 국세통계(2025-12 공표)</strong> 및 공공데이터포털 &lsquo;근로소득 백분위(천분위)&rsquo; 원자료. 진입선은 인접 백분위 구간 평균 사이의 경계 범위입니다.
             대졸 초임: 한국경영자총협회 &lsquo;우리나라 대졸 초임 분석&rsquo;(고용노동부 임금 통계 원자료, 2023년 기준·초과급여 제외) — 규모별 격차가 커서 5인 미만은 연 2,731만원(300인 이상의 54.6%)입니다.
             대기업·중소기업: 통계청(국가데이터처) 임금근로일자리 소득(2024년 12월 기준) 월평균 소득 — 단순 연 환산 시 약 7,356만원 vs 3,684만원. 본 도구의 <strong style={{ color: 'var(--text)' }}>[실수령액] 탭</strong>에서 본인 연봉의 분포 위치를 자동으로 표시합니다.
@@ -486,7 +486,7 @@ export default function SalaryPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

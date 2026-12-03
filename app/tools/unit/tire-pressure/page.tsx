@@ -289,7 +289,7 @@ export default function TirePressurePage() {
                     <td style={{ ...tdN, color: 'var(--muted)' }}>{r.t1}°C → {r.t2}°C</td>
                     <td style={tdN}>{r1(r.p)} psi</td>
                     <td style={tdK}>{signed(r.d)} psi ({signed(r.d * PSI_KPA, 0)} kPa)</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--text-body)', fontSize: '12px' }}>{r.a}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--text-body)', fontSize: '13px' }}>{r.a}</td>
                   </tr>
                 ))}
               </tbody>
@@ -320,7 +320,7 @@ export default function TirePressurePage() {
               <div key={c.type} style={card}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.type}</p>
                 <p style={{ fontSize: '14px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 800, marginBottom: '4px' }}>{c.psi}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -455,7 +455,7 @@ export default function TirePressurePage() {
               <div key={c.t} style={card}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.t}</p>
                 <p style={{ fontSize: '14px', color: 'var(--accent-ink)', fontWeight: 800, marginBottom: '4px' }}>{c.v}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -503,7 +503,7 @@ export default function TirePressurePage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

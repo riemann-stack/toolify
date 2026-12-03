@@ -137,7 +137,7 @@ export default function CardInstallmentPage() {
             <div><span style={{ color: 'var(--muted)' }}>월 원금</span> = 원금 ÷ 개월수</div>
             <div><span style={{ color: 'var(--muted)' }}>k회차 수수료</span> = 할부 잔액 × 월이자율</div>
             <div><span style={{ color: 'var(--muted)' }}>총 수수료</span> = 원금 × 월이자율 × (개월수 + 1) ÷ 2</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 원금균등 분할 + 잔액 기준 수수료 (국내 카드사 할부 수수료 산식)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 원금균등 분할 + 잔액 기준 수수료 (국내 카드사 할부 수수료 산식)</div>
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
             <strong style={{ color: 'var(--text)' }}>예시:</strong> 100만원 / 12개월 / 연 19.9%<br />
@@ -336,7 +336,7 @@ export default function CardInstallmentPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -53,7 +53,7 @@ const EX_DUAL_PCT = Math.round(((EX_DUAL - EX_SINGLE) / EX_SINGLE) * 100)
 const EX_TOTAL = calcTotalScore({ reaction: EX_RT_MEAN, stroop: EX_STROOP, dual: EX_DUAL_PCT })!.value
 const bandWord = (b: keyof typeof BAND_LABEL) => BAND_LABEL[b].replace(/ \(.*\)$/, '')
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -167,7 +167,7 @@ export default function CognitiveTestPage() {
                         {k === 0 ? '≤ ' : k === 2 ? '≥ ' : ''}{p}{r.unit}
                       </td>
                     ))}
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.bands}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.bands}</td>
                   </tr>
                 ))}
               </tbody>
@@ -333,7 +333,7 @@ export default function CognitiveTestPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

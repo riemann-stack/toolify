@@ -39,7 +39,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -178,7 +178,7 @@ export default function HolidayTablePage() {
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${b.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '12px 16px' }}>
                 <p style={{ fontSize: 14, color: b.color, fontWeight: 700, marginBottom: 6 }}>{b.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{b.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{b.desc}</p>
               </div>
             ))}
           </div>
@@ -328,27 +328,27 @@ export default function HolidayTablePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/cooking/kimjang" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>김장 양 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>배추·양념 + KAMIS 연동</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>배추·양념 + KAMIS 연동</div>
             </Link>
             <Link href="/tools/cooking/serving" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>1인분 분량 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>일상 식단·장보기</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>일상 식단·장보기</div>
             </Link>
             <Link href="/tools/cooking/recipe" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>레시피 비율 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>인분 자동 보정</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>인분 자동 보정</div>
             </Link>
             <Link href="/tools/cooking/food-storage" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 보관 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>명절 후 남은 음식</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>명절 후 남은 음식</div>
             </Link>
             <Link href="/tools/date/lunar" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>음력 변환기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>명절·제사 음력 날짜</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>명절·제사 음력 날짜</div>
             </Link>
             <Link href="/tools/life/dutch" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>더치페이 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>형제·자매 분담</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>형제·자매 분담</div>
             </Link>
           </div>
         </section>

@@ -99,10 +99,10 @@ export default function ShoeMileagePage() {
             fontSize: 13, color: 'var(--text)', lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>수명(km)</span> = 소재 기본 × 체중보정 × 착지보정 × 로테이션</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>소재: EVA 500 · TPU 600 · PEBA 데일리 550 · 카본 레이싱 400 (중앙값)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>체중: ~60kg ×1.1 · ~75 ×1.0 · ~90 ×0.9 · 90+ ×0.8</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>착지: 뒤꿈치 ×0.95 · 미드풋·앞발 ×1.0</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>2족 이상 로테이션 ×1.15 (주간 거리는 켤레 수로 나눔)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>소재: EVA 500 · TPU 600 · PEBA 데일리 550 · 카본 레이싱 400 (중앙값)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>체중: ~60kg ×1.1 · ~75 ×1.0 · ~90 ×0.9 · 90+ ×0.8</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>착지: 뒤꿈치 ×0.95 · 미드풋·앞발 ×1.0</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>2족 이상 로테이션 ×1.15 (주간 거리는 켤레 수로 나눔)</div>
           </div>
           <p className="g-note">
             소재별 기본 수명은 브랜드 가이드·러닝 문헌의 통용 범위이며, 체중·로테이션 보정은 관행 배수입니다. 실제 수명은 노면·주법·보관에 따라 달라집니다.
@@ -129,7 +129,7 @@ export default function ShoeMileagePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['소재', '기준 범위', ...BW_COLS.map((bw) => `${bw}kg`)].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i >= 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i >= 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -138,7 +138,7 @@ export default function ShoeMileagePage() {
                   <tr key={m.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', lineHeight: 1.5 }}>
                       <strong>{m.name}</strong>
-                      <span style={{ display: 'block', fontSize: 12, color: 'var(--muted)' }}>{m.desc}</span>
+                      <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)' }}>{m.desc}</span>
                     </td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', whiteSpace: 'nowrap' }}>{m.range[0]}~{m.range[1]}km</td>
                     {km.map((v, j) => (
@@ -165,7 +165,7 @@ export default function ShoeMileagePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['출처 (기준 시점)', '제시 거리', '함께 제시한 기준'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -202,7 +202,7 @@ export default function ShoeMileagePage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{c.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -220,7 +220,7 @@ export default function ShoeMileagePage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{c.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -237,7 +237,7 @@ export default function ShoeMileagePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['앱', '등록 경로', '자동 누적·알림'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -259,13 +259,13 @@ export default function ShoeMileagePage() {
             </table>
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
               <strong style={{ color: 'var(--text)' }}>스트라바 알림</strong> — 기본값은 250마일이고 800마일까지 올릴 수 있으며, 설정은 웹에서만 됩니다(공식 문서는 마일 단위로만 표기). 임계값을 넘기면 그 신발을 지정한 러닝마다 알림이 계속 오므로, 신발을 은퇴시키거나 알림을 꺼야 멈춥니다. 스트라바가 특정 교체 거리를 권장하는 것은 아닙니다.
             </p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
               <strong style={{ color: 'var(--text)' }}>수동 입력은 안 됩니다</strong> — 스트라바는 스트라바에 기록된 활동만 기어에 누적하며 누적 거리를 직접 입력할 수 없습니다. 등록 전 거리는 그 신발을 지정한 수동 활동(manual activity)으로 채워야 하고, 이미 올린 활동의 기어를 나중에 바꿔 소급 반영하는 것은 됩니다.
             </p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
               <strong style={{ color: 'var(--text)' }}>가민은 시계에서도 선택</strong> — 호환 기기(포러너 570·970, 페닉스 8 등)에서 활동 프로필의 Gear Tracking을 켜두면 활동 저장 직전에 어떤 신발을 신었는지 고를 수 있습니다. 한국어 공식 안내:{' '}
               <a href="https://support.garmin.com/ko-KR/?faq=9EtB5L0OA26gp56Yv9tyH9" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-ink)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>가민 Connect 장비 추적 기능 ↗</a>
             </p>
@@ -284,7 +284,7 @@ export default function ShoeMileagePage() {
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -23,7 +23,7 @@ const card: React.CSSProperties = {
   padding: '20px 22px',
   marginBottom: '14px',
 }
-const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 12, textAlign: 'right', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 13, textAlign: 'right', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--text)', whiteSpace: 'nowrap' }
 const rowBg = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
 const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -99,7 +99,7 @@ export default function RebarPage() {
         <div style={{ background: 'var(--bg3)', borderRadius: 'var(--radius-s)', padding: '14px 16px', marginTop: 12 }}>
           <p style={{ fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-sans)', lineHeight: 1.9 }}>
             단위중량 (kg/m) = 단면적(mm²) × <strong style={{ color: 'var(--accent-ink)' }}>7.85</strong> ÷ 1000<br />
-            <span style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--muted)' }}>
+            <span style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--muted)' }}>
               (강의 밀도 7.85 g/cm³ 기준)
             </span>
           </p>
@@ -178,12 +178,12 @@ export default function RebarPage() {
           ].map((g, i) => (
             <div key={i} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
               <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px', fontFamily: 'var(--font-sans)' }}>{g.t}</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.6 }}>{g.d}</p>
-              <p style={{ fontSize: 11, color: 'var(--accent-ink)', margin: 0, fontFamily: 'var(--font-sans)', fontWeight: 600 }}>가격 보정 {g.p}</p>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.6 }}>{g.d}</p>
+              <p style={{ fontSize: 13, color: 'var(--accent-ink)', margin: 0, fontFamily: 'var(--font-sans)', fontWeight: 600 }}>가격 보정 {g.p}</p>
             </div>
           ))}
         </div>
-        <p style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
           ※ 일반 주택·공동주택은 <strong>SD400</strong>이 표준이며, 도면에 명시된 등급으로 발주해야 합니다. 가격 보정 배수는 이 계산기의 추정용 가정값입니다.
         </p>
       </div>
@@ -204,7 +204,7 @@ export default function RebarPage() {
             <li><strong style={{ color: 'var(--text)' }}>13.7m</strong> — 11톤 카고, 초대형·플랜트 (수출·특수 주문 장척)</li>
           </ul>
         </div>
-        <p style={{ marginTop: 12, fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+        <p style={{ marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
           긴 철근일수록 <strong>이음(겹침) 횟수가 줄어 강도가 좋아지고</strong>,
           현장 가공·결속 시간도 줄어들어 인건비를 절약할 수 있습니다. 다만 운반 비용이 올라갑니다.
         </p>
@@ -235,7 +235,7 @@ export default function RebarPage() {
                 <td style={td}>~{t.maxLengthM}m</td>
                 <td style={td}>{nf(maxBars(t.capacityKg, 'D13', 6))}본</td>
                 <td style={td}>{nf(maxBars(t.capacityKg, 'D25', 6))}본</td>
-                <td style={{ ...td, textAlign: 'left', whiteSpace: 'normal', color: 'var(--muted)', fontSize: 12, minWidth: 200 }}>{t.note}</td>
+                <td style={{ ...td, textAlign: 'left', whiteSpace: 'normal', color: 'var(--muted)', fontSize: 13, minWidth: 200 }}>{t.note}</td>
               </tr>
             ))}
           </tbody>
@@ -253,19 +253,19 @@ export default function RebarPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/interior/wire" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>전선 굵기·허용전류</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             KEC 2021 + 가전 12프리셋
           </p>
         </Link>
         <Link href="/tools/interior/pipe" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>배관 규격 변환기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             A호칭·인치·DN + 6재질
           </p>
         </Link>
         <Link href="/tools/interior/screw" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>나사 규격 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             M·UNC·PT 규격 + 탭드릴·렌치 사이즈
           </p>
         </Link>

@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
 })
 
 /* ── 표 공통 스타일 ── */
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBg = (i: number) => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
@@ -329,7 +329,7 @@ export default function FightWeightPage() {
                     <td style={{ ...td, fontWeight: 600, whiteSpace: 'nowrap' }}>{r.o}</td>
                     <td style={td}>{r.t}</td>
                     <td style={{ ...td, whiteSpace: 'nowrap' }}>{r.r}</td>
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.x}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.x}</td>
                   </tr>
                 ))}
               </tbody>
@@ -512,7 +512,7 @@ export default function FightWeightPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

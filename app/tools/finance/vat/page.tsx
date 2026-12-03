@@ -267,7 +267,7 @@ export default function VatPage() {
         ].map((ex) => (
           <div key={ex.tag} style={box}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '12px', background: 'var(--accent-soft)', color: 'var(--accent-ink)', borderRadius: 'var(--radius-pill)', padding: '2px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{ex.tag}</span>
+              <span style={{ fontSize: '13px', background: 'var(--accent-soft)', color: 'var(--accent-ink)', borderRadius: 'var(--radius-pill)', padding: '2px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{ex.tag}</span>
               <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>{ex.title}</span>
             </div>
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{ex.content}</p>
@@ -486,7 +486,7 @@ export default function VatPage() {
           }}>
             <div>
               <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
             </div>
           </Link>
         ))}

@@ -203,7 +203,7 @@ export default function DdayPage() {
               <li>· 9/28(월)~10/2(금) = <strong style={{ color: 'var(--text)' }}>7영업일째</strong> → 개천절(10/3)·대체공휴일(10/5) 건너뜀</li>
               <li>· 10/6(화)~10/8(목) = 10영업일째 → 기한일 <strong style={{ color: 'var(--accent)' }}>2026-10-08(목)</strong></li>
             </ul>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.8, marginTop: '8px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, marginTop: '8px' }}>
               달력일로는 17일 — 주말 4일과 평일에 낀 공휴일 3일(추석 연휴 9/24·25, 개천절 대체 10/5)이 빠진 결과입니다. 본 도구의 영업일 계산은 이 공휴일들을 자동 제외합니다. 기산 방식(계약 당일 포함 여부)은 계약 문언에 따라 다를 수 있으니 계약서를 먼저 확인하세요.
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function DdayPage() {
           <p className="g-p">
             <strong style={{ color: 'var(--text)' }}>목표 + 총량 + 현재 완료량</strong>으로 일일 페이스를 자동 산출합니다.
           </p>
-          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text)', lineHeight: 1.8 }}>
+          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)', lineHeight: 1.8 }}>
 {`일일 목표  = 남은 분량 / 남은 일수
 현재 페이스 = 완료량 / 경과 일수
 예상 완료량 = 완료량 + 현재 페이스 × 남은 일수
@@ -294,7 +294,7 @@ export default function DdayPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '4px' }}>{c.case}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.detail}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.detail}</p>
               </div>
             ))}
           </div>
@@ -313,8 +313,8 @@ export default function DdayPage() {
               { label: '매주', items: ['정기 회의', '운동 약속', '주간 보고서', '가족 식사'] },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{g.label}</p>
-                <ul style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.85, listStyle: 'none', padding: 0, margin: 0 }}>
+                <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{g.label}</p>
+                <ul style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.85, listStyle: 'none', padding: 0, margin: 0 }}>
                   {g.items.map(it => <li key={it}>· {it}</li>)}
                 </ul>
               </div>
@@ -375,7 +375,7 @@ export default function DdayPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

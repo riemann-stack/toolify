@@ -313,7 +313,7 @@ export default function PomodoroPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '2px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

@@ -118,7 +118,7 @@ export default function UvProtectionPage() {
           }}>
             <div><span style={{ color: 'var(--muted)' }}>단순 추정</span> = (200 × 피부 타입 계수) ÷ (3 × UV 지수)</div>
             <div><span style={{ color: 'var(--muted)' }}>MED 기반</span> = MED(J/m²) ÷ (UV 지수 × 0.025 × 60)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 두 값 중 짧은(보수적인) 쪽을 쓰고, MED는 첫 발적을 일으키는 최소 자외선 양</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 두 값 중 짧은(보수적인) 쪽을 쓰고, MED는 첫 발적을 일으키는 최소 자외선 양</div>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             예시: UV 지수 6, 피부 타입 III(MED {SKIN_III.medJm2}J/㎡)이면 {SKIN_III.medJm2} ÷ (6 × 0.025 × 60) ≈ <strong>{fmtMinutes(EX_MID)}</strong>이 중앙값입니다.
@@ -140,9 +140,9 @@ export default function UvProtectionPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>피부 타입</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>피부 타입</th>
                   {UVI_COLS.map(u => (
-                    <th scope="col" key={u} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>UV {u}</th>
+                    <th scope="col" key={u} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>UV {u}</th>
                   ))}
                 </tr>
               </thead>
@@ -180,7 +180,7 @@ export default function UvProtectionPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['타입', '특징', '햇볕 반응', 'MED (도구 적용값)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -222,13 +222,13 @@ export default function UvProtectionPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: '76px 1fr', gap: 10, alignItems: 'center' }}>
                   <div style={{ lineHeight: 1.25 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: g.c, whiteSpace: 'nowrap' }}>{g.l}</div>
-                    <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>UV {g.r}</div>
+                    <div style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>UV {g.r}</div>
                   </div>
                   <div style={{ height: 16, background: 'var(--bg3)', borderRadius: 99, overflow: 'hidden' }}>
                     <div style={{ height: '100%', width: `${g.w}%`, background: g.c, borderRadius: 99 }} />
                   </div>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: '5px 0 0', paddingLeft: 86, lineHeight: 1.55 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: '5px 0 0', paddingLeft: 86, lineHeight: 1.55 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -255,7 +255,7 @@ export default function UvProtectionPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['SPF', 'UVB 차단율', '통과율'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 8px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 8px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -296,7 +296,7 @@ export default function UvProtectionPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['환경', '도구 계수', '근거·설명'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 ? 'center' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 ? 'center' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -313,7 +313,7 @@ export default function UvProtectionPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{g.t}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{g.m}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{g.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{g.d}</td>
                   </tr>
                 ))}
               </tbody>
@@ -417,7 +417,7 @@ export default function UvProtectionPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

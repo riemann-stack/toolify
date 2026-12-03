@@ -71,7 +71,7 @@ const EX_SMALL_FUND = calcSimpleSplit({ totalAmount: 10_000, peopleCount: 7, rou
 /* 술값 분리 + 1,000원 올림 */
 const EX_DRINK = calcDrinkSplit({ totalAmount: EX_TOTAL, drinkAmount: 62_000, totalPeople: EX_PEOPLE, drinkers: 4, rounding: 'ceil-1000' })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontSize: 13, whiteSpace: 'nowrap' }
 
 export default function DutchPage() {
@@ -187,7 +187,7 @@ export default function DutchPage() {
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 13px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '3px' }}>{r.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.desc}</p>
               </div>
             ))}
           </div>
@@ -305,7 +305,7 @@ export default function DutchPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '3px' }}>{s.name}</p>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, fontFamily: 'var(--font-sans)', margin: '0 0 3px' }}>{s.amount}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5, margin: 0 }}>{s.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5, margin: 0 }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -355,7 +355,7 @@ export default function DutchPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

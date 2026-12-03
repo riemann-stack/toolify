@@ -36,7 +36,7 @@ const LED_PRESET = PRESETS.find(p => p.id === 'led')
 const USB_PRESET = PRESETS.find(p => p.id === 'usb-led')
 const presetMa = (p: typeof LED_PRESET) => p ? (((p.voltage - (p.ledDropV ?? 0)) / p.resistors[0].value) * 1000).toFixed(1) : '—'
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 
 const FAQ_LD = [
               {
@@ -108,7 +108,7 @@ export default function CircuitSimulatorPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--teal-700)' }}>V</span> = <span style={{ color: 'var(--yellow-700)' }}>I</span> × <span style={{ color: 'var(--orange-600)' }}>R</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>전압(V) = 전류(A) × 저항(Ω)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>전압(V) = 전류(A) × 저항(Ω)</div>
             <div></div>
             <div><span style={{ color: 'var(--yellow-700)' }}>I</span> = V / R   <span style={{ color: 'var(--muted)' }}>(전류 = 전압 ÷ 저항)</span></div>
             <div><span style={{ color: 'var(--orange-600)' }}>R</span> = V / I   <span style={{ color: 'var(--muted)' }}>(저항 = 전압 ÷ 전류)</span></div>
@@ -194,7 +194,7 @@ export default function CircuitSimulatorPage() {
             <div>P = V × I       <span style={{ color: 'var(--muted)' }}>(기본 — 전압 × 전류)</span></div>
             <div>P = I² × R      <span style={{ color: 'var(--muted)' }}>(I = V/R 대입)</span></div>
             <div>P = V² / R      <span style={{ color: 'var(--muted)' }}>(I = V/R 대입)</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 세 공식 모두 옴의 법칙(V=IR)에서 유도되며 결과는 동일</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 세 공식 모두 옴의 법칙(V=IR)에서 유도되며 결과는 동일</div>
           </div>
           <Callout tone="note" title="검증 (12V, 300Ω 회로)">
             P = V × I = 12 × 0.04 = <strong>0.48W</strong> · P = I²R = 0.04² × 300 = <strong>0.48W</strong> · P = V²/R = 144 / 300 = <strong>0.48W</strong>
@@ -229,8 +229,8 @@ export default function CircuitSimulatorPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.s}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{r.f}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{r.ex}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{r.f}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{r.ex}</td>
                   </tr>
                 ))}
               </tbody>
@@ -262,11 +262,11 @@ export default function CircuitSimulatorPage() {
             <div><span style={{ color: 'var(--muted)' }}># 예시 (5V + 빨간 LED)</span></div>
             <div>V_LED = 2V, I_LED = 20mA</div>
             <div>R = (5 − 2) / 0.02 = <span style={{ color: 'var(--yellow-700)' }}>150Ω</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>안전 마진을 위해 220Ω 권장 (전류 약간 낮아짐 → LED 수명 ↑)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>안전 마진을 위해 220Ω 권장 (전류 약간 낮아짐 → LED 수명 ↑)</div>
           </div>
           <div className="tableScroll" style={{ marginTop: 12 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
-              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 12, color: 'var(--muted)', paddingTop: 8 }}>
+              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
                 계산값 → 올림한 E12 표준 저항 (그 저항을 썼을 때 실제 전류). 목표 전류 20mA, 도구의 빠른 계산 엔진으로 생성.
               </caption>
               <thead>
@@ -316,9 +316,9 @@ export default function CircuitSimulatorPage() {
               { n: 'STEP 6', t: 'KVL·KCL 검증', d: '합산 결과 = 입력값 확인' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--teal-600)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--teal-700)', fontWeight: 800, letterSpacing: '0.04em', marginBottom: 4 }}>{g.n}</p>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--teal-700)', fontWeight: 800, letterSpacing: '0.04em', marginBottom: 4 }}>{g.n}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{g.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -359,7 +359,7 @@ export default function CircuitSimulatorPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

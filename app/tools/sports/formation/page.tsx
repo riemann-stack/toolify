@@ -40,7 +40,7 @@ const LABEL_ROWS = ['4-2-3-1', '3-5-2', '4-4-2', '8-3-3-1', '5-1-2-1'].map((id) 
   return { name: `${f.name.replace(/\s*\(.*\)$/, '')} (${total}인)`, lines: labelsOf(f.lines) }
 })
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const ROW = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
 const TABLE: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: 13 }
@@ -374,27 +374,27 @@ export default function FormationPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/life/random" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>랜덤 추첨기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>팀 나누기·발표 순서</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>팀 나누기·발표 순서</div>
             </Link>
             <Link href="/tools/sports/league-scenarios" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>축구 순위·승점 경우의 수</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>리그·토너먼트 운영</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>리그·토너먼트 운영</div>
             </Link>
             <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>체력 훈련 페이스</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>체력 훈련 페이스</div>
             </Link>
             <Link href="/tools/sports/interval-training" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>인터벌 트레이닝</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>축구 체력 훈련</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>축구 체력 훈련</div>
             </Link>
             <Link href="/tools/sports/baseball-stats" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>야구 기록 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>스포츠 종합</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>스포츠 종합</div>
             </Link>
             <Link href="/tools/life/dutch" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>더치페이 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>모임 회식비 정산</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>모임 회식비 정산</div>
             </Link>
           </div>
         </section>

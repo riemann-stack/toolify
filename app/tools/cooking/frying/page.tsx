@@ -69,8 +69,8 @@ export default function FryingPage() {
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `4px solid ${r.color}`, borderRadius: 'var(--radius-s)', padding: '12px 16px', display: 'grid', gridTemplateColumns: '110px 80px 1fr', gap: '12px', alignItems: 'center' }}>
                 <span style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 800, color: r.color }}>{r.range}</span>
-                <span style={{ fontSize: '12px', color: 'var(--text)', fontWeight: 600 }}>{r.label}</span>
-                <span style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.desc}</span>
+                <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>{r.label}</span>
+                <span style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.desc}</span>
               </div>
             ))}
           </div>
@@ -90,11 +90,11 @@ export default function FryingPage() {
           <h2 className="g-h2">
             재료별 튀김 시간 빠른 참조표
           </h2>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px' }}>
             * 기준: 생재료, 보통 크기, 보통 튀김옷, 각 재료 권장 온도 (위 계산기와 동일). 조건이 바뀌면 계산기에서 자동 보정됩니다.
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 560 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['재료', '권장 온도', '1차', '2차', '포인트'].map((h, i) => (
@@ -164,7 +164,7 @@ export default function FryingPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: s.c, marginBottom: '4px' }}>{s.n}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '6px' }}>{s.t}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{s.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -194,7 +194,7 @@ export default function FryingPage() {
             ].map((f, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${f.c}`, borderRadius: 'var(--radius-s)', padding: '12px 16px' }}>
                 <p style={{ fontSize: '13px', color: f.c, fontWeight: 700, marginBottom: '4px' }}>{f.n}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{f.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{f.d}</p>
               </div>
             ))}
           </div>
@@ -216,7 +216,7 @@ export default function FryingPage() {
             예열 3~5분 · 중간에 한 번 뒤집기 · 바스켓에 겹치지 않게 한 층으로 · 겉면에 식용유를 살짝 뿌리면 튀김에 가까운 색과 식감. 기기 용량·출력에 따라 차이가 크니 처음에는 표의 짧은 시간에서 확인하세요.
           </Callout>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 560 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['재료', '기름 튀김', '에어프라이어', '시간 배율(중간값)'].map((h, i) => (
@@ -272,7 +272,7 @@ export default function FryingPage() {
             ].map((t, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 14px', display: 'flex', gap: '10px', alignItems: 'center' }}>
                 <span style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 800, color: 'var(--accent-ink)', flexShrink: 0, minWidth: 24 }}>{i + 1}</span>
-                <span style={{ fontSize: '12px', color: 'var(--text)', lineHeight: 1.6 }}>{t}</span>
+                <span style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.6 }}>{t}</span>
               </div>
             ))}
           </div>
@@ -296,13 +296,13 @@ export default function FryingPage() {
               { n: '어패류(생선·오징어·새우)', t: '85°C', c: 'var(--cat-health)' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.c} 27%, transparent)`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: s.c, margin: 0 }}>{s.t} 이상</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', margin: '2px 0 0' }}>중심온도 1분 이상</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '2px 0 0' }}>중심온도 1분 이상</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '18px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '18px' }}>
             출처: 식품의약품안전처 식중독 예방 6대 수칙 &lsquo;익혀먹기&rsquo;(mfds.go.kr)
           </p>
           <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>② USDA FSIS 기준 — 부위·형태별 세분</p>
@@ -314,13 +314,13 @@ export default function FryingPage() {
               { n: '생선·조개류', t: '63°C', f: '145°F', c: 'var(--cat-health)', d: '' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.c} 27%, transparent)`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: s.c, margin: 0 }}>{s.t}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', margin: '2px 0 0' }}>{s.f}{s.d ? ` ${s.d}` : ''}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: '2px 0 0' }}>{s.f}{s.d ? ` ${s.d}` : ''}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '14px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '14px' }}>
             출처: USDA FSIS, Safe Minimum Internal Temperature Chart(2025년 4월 갱신). °C는 °F 원문의 환산값(반올림).
           </p>
           <Callout tone="tip" title="어느 기준을 따라야 하나요?">
@@ -353,7 +353,7 @@ export default function FryingPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

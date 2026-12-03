@@ -88,7 +88,7 @@ export default function MoldingPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 6 }}>{g.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 6 }}>{g.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{g.s}</p>
+                <p style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{g.s}</p>
               </div>
             ))}
           </div>
@@ -107,7 +107,7 @@ export default function MoldingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', '몰딩 시공', '무몰딩', '마이너스몰딩'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -129,7 +129,7 @@ export default function MoldingPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 무몰딩·마이너스몰딩은 몰딩 자재비가 빠지는 대신 정밀 마감 공정이 늘어 총비용이 오히려 높아지는 경우가 많다는 것이 업계 통용 설명입니다 — 금액은 시공사 견적으로 확인하세요.
             무몰딩·마이너스몰딩을 계획 중이라면 본 계산기에서 <strong style={{ color: 'var(--text)' }}>천장 몰딩 체크를 해제</strong>하고 걸레받이·출입문 프레임만 계산하면 됩니다(매립 채널 자재는 프리셋 단가와 달라 재질 &lsquo;직접 입력&rsquo; 권장).
           </p>
@@ -180,7 +180,7 @@ export default function MoldingPage() {
             <div><span style={{ color: 'var(--muted)' }}>몰딩 1개</span> = <strong style={{ color: 'var(--accent)' }}>2.4m</strong> (가장 일반적)</div>
             <div><span style={{ color: 'var(--muted)' }}>몰딩 1개</span> = 3.0m (중간 사이즈)</div>
             <div><span style={{ color: 'var(--muted)' }}>몰딩 1개</span> = 3.6m (큰 사이즈, 자투리 적음)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 길이가 길수록 자투리 손실이 적지만, 운반·취급 난이도 ↑</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 길이가 길수록 자투리 손실이 적지만, 운반·취급 난이도 ↑</div>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             계산기는 몰딩 종류마다 <strong>기본 길이 × (1 + 로스율) + 모서리 4곳 × 5cm</strong>로 필요 길이를 구한 뒤, 1본 길이로 나눠 <strong>종류별로 따로 올림</strong>합니다. 천장 몰딩에서 남은 자투리를 걸레받이에 돌려 쓰지 않는다고 보는 것이라, 두 종류를 합친 길이를 한 번에 나눈 값보다 1본쯤 많게 나올 수 있습니다. 걸레받이는 문이 있는 자리에서 끊기므로 문 폭(기본 0.9m × 문 수)을 빼고, 출입문 프레임(문선)은 문마다 좌·우 높이 2.1m 두 줄과 윗변 한 줄(2 × 2.1m + 문 폭)로 계산하며 방 모서리 여유는 더하지 않습니다.
@@ -203,7 +203,7 @@ export default function MoldingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['재질', '가격(m)', '난이도', '특징'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 1 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 1 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -218,14 +218,14 @@ export default function MoldingPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 700 }}>{r.t}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.p}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 12 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 13 }}>{r.d}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{r.u}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 가격은 2026년 기준, 온라인 자재몰·시공 플랫폼 통용 범위이며 지역·브랜드·등급에 따라 달라집니다.
           </p>
           <p className="g-p" style={{ marginTop: 16 }}>
@@ -269,7 +269,7 @@ export default function MoldingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['평수', '둘레', '총 길이', '2.4m 몰딩', '3.6m 몰딩', 'MDF 자재비'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -298,7 +298,7 @@ export default function MoldingPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ <strong style={{ color: 'var(--text)' }}>단일 정사각형 공간</strong> 가정 둘레(√면적×4), 천장 몰딩 + 걸레받이(문 1개 폭 0.9m 제외) 모두 시공 기준, MDF 2,500원/m 자재비.
             아파트 전체는 방마다 둘레를 더해 더 길어지니 방별로 가로×세로 입력 또는 실측을 권장합니다.
           </p>
@@ -362,7 +362,7 @@ export default function MoldingPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

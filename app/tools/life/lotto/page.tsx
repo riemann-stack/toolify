@@ -157,7 +157,7 @@ export default function LottoPage() {
                   <tr key={row.g} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '8px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row.g}등</td>
                     <td style={{ padding: '8px 12px', color: 'var(--text)' }}>{row.cond}</td>
-                    <td style={{ padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>{nf(row.ways)} <span style={{ color: 'var(--muted)', fontSize: 12 }}>({row.how})</span></td>
+                    <td style={{ padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>{nf(row.ways)} <span style={{ color: 'var(--muted)', fontSize: 13 }}>({row.how})</span></td>
                     <td style={{ padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>1 / {row.odds}</td>
                     <td style={{ padding: '8px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>{row.per10k}회</td>
                   </tr>
@@ -230,7 +230,7 @@ export default function LottoPage() {
             ].map((m) => (
               <div key={m.name} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
               </div>
             ))}
           </div>
@@ -301,7 +301,7 @@ export default function LottoPage() {
             ].map((c) => (
               <div key={c.title} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -410,7 +410,7 @@ export default function LottoPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

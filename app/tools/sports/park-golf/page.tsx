@@ -32,7 +32,7 @@ const MID_B = playerTotal([4, 4, 5, 4], DEFAULT_PARS_9.slice(0, 4))
 const MID_RANK = rankPlayers([MID_A, MID_B])
 const toParStr = (n: number) => (n === 0 ? 'E' : n > 0 ? `+${n}` : `${n}`)
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const TDN: React.CSSProperties = { ...TD, fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }
 const ROW = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
@@ -144,7 +144,7 @@ export default function ParkGolfPage() {
                     <td style={TDN}>{par}</td>
                     {[EX_A[h], EX_B[h]].map((sc, k) => (
                       <td key={k} style={TDN}>
-                        <strong>{sc}</strong> <span style={{ color: 'var(--muted)', fontSize: 12 }}>{scoreTerm(sc, par)?.label}</span>
+                        <strong>{sc}</strong> <span style={{ color: 'var(--muted)', fontSize: 13 }}>{scoreTerm(sc, par)?.label}</span>
                       </td>
                     ))}
                   </tr>
@@ -274,7 +274,7 @@ export default function ParkGolfPage() {
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

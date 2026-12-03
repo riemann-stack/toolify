@@ -141,7 +141,7 @@ export default function GolfDistancePage() {
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '14px' }}>
             한국 아마추어 골퍼의 평균 비거리(m). 개인 스윙 스피드와 클럽 스펙에 따라 ±20~30% 편차가 있습니다.<br/>
-            <span style={{ fontSize: '12px' }}>※ 공식 통계가 아니라, 일반적으로 알려진 아마추어 비거리 범위를 Youtil이 정리한 참고 추정치입니다 (기준 2026.06).</span>
+            <span style={{ fontSize: '13px' }}>※ 공식 통계가 아니라, 일반적으로 알려진 아마추어 비거리 범위를 Youtil이 정리한 참고 추정치입니다 (기준 2026.06).</span>
           </p>
 
           {/* 남성 */}
@@ -226,9 +226,9 @@ export default function GolfDistancePage() {
               { label: '웨지 사이',     range: '10~18m', color: 'var(--orange-600)', desc: '4도 차이 = 약 10~12m 변화' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${g.color} 20%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '6px' }}>{g.label}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '6px' }}>{g.label}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: g.color, marginBottom: '6px' }}>{g.range}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{g.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{g.desc}</p>
               </div>
             ))}
           </div>
@@ -260,7 +260,7 @@ export default function GolfDistancePage() {
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${c.color} 25%, transparent)`, borderRadius: 'var(--radius-m)', padding: '16px 14px', textAlign: 'center' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '24px', fontWeight: 800, color: c.color, marginBottom: '6px' }}>{c.name}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{c.distance}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)' }}>{c.loft}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{c.loft}</p>
               </div>
             ))}
           </div>
@@ -346,7 +346,7 @@ export default function GolfDistancePage() {
               <div key={r.s} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-ink)', marginBottom: '6px' }}>{r.s} ({r.lo}~{r.hi}°C)</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', fontWeight: 800, color: 'var(--text)', marginBottom: '4px' }}>{signed(r.a)}% ~ {signed(r.b)}%</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{r.d}</p>
               </div>
             ))}
           </div>
@@ -439,7 +439,7 @@ export default function GolfDistancePage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

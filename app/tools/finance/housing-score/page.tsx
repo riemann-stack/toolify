@@ -50,7 +50,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -265,7 +265,7 @@ export default function HousingScorePage() {
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: b.ok ? 'var(--success)' : 'var(--danger)', fontWeight: 700, margin: '0 0 4px' }}>{b.ok ? '인정' : '제외'} · {b.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{b.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{b.desc}</p>
               </div>
             ))}
           </div>
@@ -500,7 +500,7 @@ export default function HousingScorePage() {
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none' }}>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>{t.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{t.desc}</div>
+                <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>{t.desc}</div>
               </Link>
             ))}
           </div>

@@ -68,7 +68,7 @@ export default function SubstitutePage() {
           {/* 버터 대체 */}
           <h3 className="g-h3">버터 대체</h3>
           <div className="tableScroll" style={{ marginBottom: '20px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 480 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['대체재', '비율', '용도', '주의'].map((h, i) => (
@@ -87,7 +87,7 @@ export default function SubstitutePage() {
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 500 }}>{r.n}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.r}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{r.u}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '11px' }}>{r.w}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.w}</td>
                   </tr>
                 ))}
               </tbody>
@@ -97,7 +97,7 @@ export default function SubstitutePage() {
           {/* 설탕 대체 */}
           <h3 className="g-h3">설탕 대체</h3>
           <div className="tableScroll" style={{ marginBottom: '20px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 480 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['대체재', '비율', '용도', '주의'].map((h, i) => (
@@ -116,7 +116,7 @@ export default function SubstitutePage() {
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 500 }}>{r.n}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.r}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{r.u}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '11px' }}>{r.w}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.w}</td>
                   </tr>
                 ))}
               </tbody>
@@ -126,7 +126,7 @@ export default function SubstitutePage() {
           {/* 생크림 대체 */}
           <h3 className="g-h3">생크림 대체</h3>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 480 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['대체재', '비율', '용도', '주의'].map((h, i) => (
@@ -144,7 +144,7 @@ export default function SubstitutePage() {
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 500 }}>{r.n}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.r}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{r.u}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '11px' }}>{r.w}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.w}</td>
                   </tr>
                 ))}
               </tbody>
@@ -232,9 +232,9 @@ export default function SubstitutePage() {
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${g.c} 20%, transparent)`, borderLeft: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 16px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 4 }}>
                   <span style={{ fontSize: '13px', color: g.c, fontWeight: 700 }}>{g.n}</span>
-                  <span style={{ fontSize: '11px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{g.r}</span>
+                  <span style={{ fontSize: '13px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{g.r}</span>
                 </div>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -438,7 +438,7 @@ export default function SubstitutePage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

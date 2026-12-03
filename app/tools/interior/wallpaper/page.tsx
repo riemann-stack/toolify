@@ -154,7 +154,7 @@ export default function WallpaperPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['천장고', '실크 1롤당 장 수', '합지 1롤당 장 수', '4×4m 방 면적 기준', '4×4m 방 장 수 기준', '최종(실크)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -190,10 +190,10 @@ export default function WallpaperPage() {
             ].map((w, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${w.color}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: w.color, marginBottom: 6 }}>{w.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.spec}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.area}</p>
-                <p style={{ fontSize: 12, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 6 }}>{w.price}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{w.tip}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.spec}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.area}</p>
+                <p style={{ fontSize: 13, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 6 }}>{w.price}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{w.tip}</p>
               </div>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function WallpaperPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['평수', '면적', '시공 면적', '실크 롤', '천장 포함'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -284,7 +284,7 @@ export default function WallpaperPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: s.c, marginBottom: 4 }}>{s.p}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{s.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -354,7 +354,7 @@ export default function WallpaperPage() {
               <li>프라이머·바인더 (벽 상태 안 좋을 때)</li>
               <li>마스킹 테이프 (보호용)</li>
             </ul>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
               * 1롤당 약 3kg는 일반 가루풀 기준 평균 추정값이며, 벽 상태·접착 농도·시공 방식에 따라 약 ±20% 차이가 날 수 있습니다.
             </p>
           </div>
@@ -374,7 +374,7 @@ export default function WallpaperPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{s.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -414,7 +414,7 @@ export default function WallpaperPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

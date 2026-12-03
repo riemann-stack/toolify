@@ -129,7 +129,7 @@ export default function VentilationPage() {
                   <tr key={sp.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <th scope="row" style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, textAlign: 'left' }}>{sp.name}</th>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--orange-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{sp.achMin}~{sp.achMax}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{sp.standard}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{sp.standard}</td>
                   </tr>
                 ))}
               </tbody>
@@ -150,7 +150,7 @@ export default function VentilationPage() {
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: 16, fontWeight: 800, color: 'var(--cyan-600)' }}>
               CADR (㎥/h) ≈ 한국 표시면적 (㎡) × 7~8
             </p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 6 }}>본 계산기는 보수적으로 7.5를 적용합니다.</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6 }}>본 계산기는 보수적으로 7.5를 적용합니다.</p>
           </div>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -171,7 +171,7 @@ export default function VentilationPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -238,7 +238,7 @@ export default function VentilationPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--emerald-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -273,7 +273,7 @@ export default function VentilationPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: row[3] as string, fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -345,7 +345,7 @@ export default function VentilationPage() {
         {/* 참고 자료 */}
         <section>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
-            <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>참고 자료</p>
+            <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>참고 자료</p>
             <ul style={{ paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {[
                 { label: '국토교통부 「건축물의 설비기준 등에 관한 규칙」 (신축 공동주택 0.5 ACH)', href: 'https://www.law.go.kr/법령/건축물의설비기준등에관한규칙' },
@@ -355,12 +355,12 @@ export default function VentilationPage() {
                 { label: 'ANSI/ASHRAE 62.1-2025 (실내공기질 환기 표준)', href: 'https://www.ashrae.org/technical-resources/bookstore/standards-62-1-62-2' },
                 { label: 'AHAM CADR / 한국 표준사용면적 (공기청정기 표준)', href: 'https://www.ahamverifide.org' },
               ].map((s, i) => (
-                <li key={i} style={{ fontSize: '12px', color: 'var(--muted)' }}>
+                <li key={i} style={{ fontSize: '13px', color: 'var(--muted)' }}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-ink)', textDecoration: 'underline' }}>{s.label}</a>
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '8px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px', lineHeight: 1.6 }}>
               ※ 국내 법령은 국가법령정보센터(law.go.kr) 현행 원문 기준. 외부 링크는 새 창에서 열립니다.
             </p>
           </div>
@@ -385,7 +385,7 @@ export default function VentilationPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

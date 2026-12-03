@@ -206,7 +206,7 @@ export default function RentJeonsePage() {
                 {row.cells.map((c, j) => (
                   <td key={j} style={tdR}>
                     {c.gap > 0 ? '+' : ''}{manInt(c.gap)}
-                    <span style={{ display: 'block', fontSize: '12px', color: c.best === 'jeonse' ? 'var(--accent-ink)' : 'var(--muted)' }}>{LABEL[c.best]} 최저</span>
+                    <span style={{ display: 'block', fontSize: '13px', color: c.best === 'jeonse' ? 'var(--accent-ink)' : 'var(--muted)' }}>{LABEL[c.best]} 최저</span>
                   </td>
                 ))}
               </tr>
@@ -360,7 +360,7 @@ export default function RentJeonsePage() {
           <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
             <div>
               <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
             </div>
           </Link>
         ))}

@@ -106,7 +106,7 @@ const FAQ_LD = [
               },
             ]
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)' }
 
 export default function CosmicCalendarPage() {
@@ -178,7 +178,7 @@ export default function CosmicCalendarPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['코스믹 날짜', '사건', '실제 연도'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 2 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 2 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -236,7 +236,7 @@ export default function CosmicCalendarPage() {
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
-              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 12, color: 'var(--muted)', paddingTop: 8 }}>
+              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
                 사건 연대는 이 도구의 값으로 같게 두고 우주 나이만 바꿔 계산했습니다(세이건 원판의 사건 연대와는 다를 수 있음).
               </caption>
               <thead>
@@ -397,7 +397,7 @@ export default function CosmicCalendarPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

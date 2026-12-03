@@ -39,7 +39,7 @@ const TH: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -588,7 +588,7 @@ export default function IntervalTrainingPage() {
             ].map(r => (
               <div key={r.d} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textAlign: 'center' }}>
                 <p style={{ fontSize: 16, color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{r.l}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{r.l}</p>
               </div>
             ))}
           </div>
@@ -682,7 +682,7 @@ export default function IntervalTrainingPage() {
               <div key={m.p} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 800, color: 'var(--accent-ink)', marginBottom: '4px' }}>{m.p}</p>
                 <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '6px' }}>{m.n}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
               </div>
             ))}
           </div>

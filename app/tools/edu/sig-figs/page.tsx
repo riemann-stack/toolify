@@ -146,7 +146,7 @@ export default function SigFigsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['연산', '결과 R', '불확도 δR (독립 오차)'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -212,7 +212,7 @@ export default function SigFigsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['함수 R', '불확도 δR', '비고·용례'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -268,7 +268,7 @@ export default function SigFigsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['기호', '이름', '배수', '예시'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -288,7 +288,7 @@ export default function SigFigsPage() {
                     <td style={{ padding: '9px 10px', color: 'var(--teal-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r[0]}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{r[1]}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r[2]}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -312,7 +312,7 @@ export default function SigFigsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['SI(십진)', '값', 'IEC(이진)', '값', '격차'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -328,7 +328,7 @@ export default function SigFigsPage() {
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r[1]}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{r[2]}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r[3]}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 12 }}>{r[4]}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 13 }}>{r[4]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -402,7 +402,7 @@ export default function SigFigsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['기호', '이름', '값', '단위'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -412,7 +412,7 @@ export default function SigFigsPage() {
                     <td style={{ padding: '9px 10px', color: 'var(--teal-600)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{c.symbol}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{c.name}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{c.value}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 12 }}>{c.unit}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: 13 }}>{c.unit}</td>
                   </tr>
                 ))}
               </tbody>
@@ -451,7 +451,7 @@ export default function SigFigsPage() {
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

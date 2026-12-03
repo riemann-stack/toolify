@@ -149,7 +149,7 @@ export default function ChildHeightPage() {
               </p>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
             같은 부모라도 아들과 딸의 예상 중앙값은 정확히 <strong style={{ color: 'var(--text)' }}>13cm 차이</strong>가 납니다(176.5 − 163.5 = 13). 보정값을 한쪽은 더하고 다른 쪽은 빼기 때문입니다.
           </p>
           <p className="g-p" style={{ marginTop: '12px' }}>
@@ -191,7 +191,7 @@ export default function ChildHeightPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             ※ 모든 칸은 중앙값이며 실제 성인 키는 각 값의 ±{BAND}cm 범위에서 흔히 나타납니다. 예를 들어 아버지 175cm·어머니 160cm의 아들은 중앙값 {round1(predictHeight(175, 160, 'male')).toFixed(1)}cm, 범위 약 {round1(predictHeight(175, 160, 'male') - BAND).toFixed(1)}~{round1(predictHeight(175, 160, 'male') + BAND).toFixed(1)}cm입니다.
           </p>
         </div>
@@ -228,14 +228,14 @@ export default function ChildHeightPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 600 }}>{r.m}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{r.i}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{r.d}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.i}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             이 계산기는 MPH만 사용합니다. 두배법은 별도 참고용으로 도구 안에 안내만 두었고 계산에는 넣지 않았습니다. 정밀한 예측이 필요하면 <strong style={{ color: 'var(--text)' }}>뼈나이 검사</strong>가 기준이 됩니다.
           </p>
         </div>
@@ -260,7 +260,7 @@ export default function ChildHeightPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             후천적 노력으로 바꿀 수 있는 폭은 제한적입니다. 다만 수면 부족·영양 불균형처럼 성장을 깎아먹는 요인을 줄이는 것은 분명한 도움이 됩니다.
           </p>
         </div>
@@ -306,7 +306,7 @@ export default function ChildHeightPage() {
               >
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

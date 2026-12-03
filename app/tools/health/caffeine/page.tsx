@@ -40,12 +40,12 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
 }
-const note: React.CSSProperties = { fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }
+const note: React.CSSProperties = { fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }
 
 /* ── 본문 표·예시 수치: CaffeineClient의 remainAtTime(지수 감쇠)과 같은 모델로 빌드 시점에 계산 ──
    잔존(mg) = 섭취량 × 0.5^(경과 시간 ÷ 반감기). 반감기 값은 CaffeineClient HALF_LIFE_PRESETS와 동일 */
@@ -359,27 +359,27 @@ export default function CaffeinePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/cooking/brew" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>커피 브루잉 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>핸드드립·콜드브루 6 추출법</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>핸드드립·콜드브루 6 추출법</div>
             </Link>
             <Link href="/tools/cooking/tea" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>차 우리기 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>9종 차·카페인 비교</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>9종 차·카페인 비교</div>
             </Link>
             <Link href="/tools/health/blood-alcohol" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>혈중알코올 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>알코올 분해 시간</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>알코올 분해 시간</div>
             </Link>
             <Link href="/tools/life/pomodoro" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>뽀모도로 타이머</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>집중 관리 + 휴식</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>집중 관리 + 휴식</div>
             </Link>
             <Link href="/tools/health/supplement" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>영양제 성분 체크</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>약물·카페인 상호작용</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>약물·카페인 상호작용</div>
             </Link>
             <Link href="/tools/date/server-time" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>실시간 서버 시간</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅·수강신청 카운트다운</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅·수강신청 카운트다운</div>
             </Link>
           </div>
         </section>

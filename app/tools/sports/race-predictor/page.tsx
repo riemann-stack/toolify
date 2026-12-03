@@ -68,7 +68,7 @@ const ENV_EX = envCorrection({ baseTime: 3 * 3600, temp: 25, humidity: 80, eleva
 const ENV_EX_HOT = envCorrection({ baseTime: 3 * 3600, temp: 30, humidity: 80, elevation: 0 })
 const AGE_BANDS: AgeBand[] = ['20-30', '30-40', '40-50', '50-60', '60+']
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const TDN: React.CSSProperties = { ...TD, fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }
 const ROW = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
@@ -172,7 +172,7 @@ export default function RacePredictorPage() {
             ].map((r, i) => (
               <tr key={i} style={ROW(i)}>
                 <td style={{ ...TD, fontWeight: 700, whiteSpace: 'nowrap' }}>{r[0]}</td>
-                <td style={{ ...TD, fontFamily: 'var(--font-mono)', fontSize: 12, whiteSpace: 'nowrap' }}>{r[1]}</td>
+                <td style={{ ...TD, fontFamily: 'var(--font-mono)', fontSize: 13, whiteSpace: 'nowrap' }}>{r[1]}</td>
                 <td style={{ ...TD, color: 'var(--muted)' }}>{r[2]}</td>
               </tr>
             ))}
@@ -378,27 +378,27 @@ export default function RacePredictorPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/sports/interval-training" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>인터벌 훈련 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 인터벌 페이스·4~16주 스케줄</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 인터벌 페이스·4~16주 스케줄</div>
         </Link>
         <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>페이스↔시간 변환·구간 스플릿</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>페이스↔시간 변환·구간 스플릿</div>
         </Link>
         <Link href="/tools/sports/buildup" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 빌드업 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 기반 빌드업 설계</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>VDOT 기반 빌드업 설계</div>
         </Link>
         <Link href="/tools/sports/carb-loading" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>카보로딩 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>대회 전 탄수화물 플랜</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>대회 전 탄수화물 플랜</div>
         </Link>
         <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>훈련일 칼로리 산정</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>훈련일 칼로리 산정</div>
         </Link>
         <Link href="/tools/date/dday" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>D-day 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>다음 마라톤까지</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>다음 마라톤까지</div>
         </Link>
       </div>
     </ToolPage>

@@ -185,7 +185,7 @@ export default function RamenPage() {
                 {RAMEN_TYPES.map((r, i) => (
                   <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                      {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 12 }}>{r.brand}</span>
+                      {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13 }}>{r.brand}</span>
                     </td>
                     <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>
                       {r.baseWater}ml{r.waterDrainMl ? '*' : ''}

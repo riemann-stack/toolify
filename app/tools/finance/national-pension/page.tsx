@@ -162,7 +162,7 @@ export default function NationalPensionPage() {
           <div style={formulaBox}>
             기본연금액 = <strong style={{ color: 'var(--accent-ink)' }}>1.29</strong> × (A값 + B값) × (1 + 0.05 × n / 12)
             <br />
-            <span style={{ fontSize: '12px', color: 'var(--muted)' }}>
+            <span style={{ fontSize: '13px', color: 'var(--muted)' }}>
               · A값: 전체 가입자 3년 평균 소득월액 · B값: 본인 평균 기준소득월액 · n: 20년(240개월) 초과 가입월수
             </span>
           </div>
@@ -322,7 +322,7 @@ export default function NationalPensionPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -147,7 +147,7 @@ export default function CostRatePage() {
             <div><span style={{ color: 'var(--muted)' }}>기본 원가율</span> = 재료비 ÷ 판매가 × 100</div>
             <div><span style={{ color: 'var(--muted)' }}>실질 원가율</span> = (재료비 + 포장재 + 부재료/소모품 + 배달앱·결제 수수료 + 배달비 부담 + 광고비) ÷ 판매가 × 100</div>
             <div><span style={{ color: 'var(--muted)' }}>1개당 마진</span> = 판매가 − 실질 변동비</div>
-            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>※ 임대료·인건비 같은 고정비는 별도로 손익분기 계산에 반영</div>
+            <div style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>※ 임대료·인건비 같은 고정비는 별도로 손익분기 계산에 반영</div>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             두 원가율은 쓰임이 다릅니다. <strong>기본 원가율</strong>은 레시피와 식자재 단가가 적정한지 보는 지표라 업종별 권장 범위와 비교할 때 씁니다. <strong>실질 원가율</strong>은 판매 채널까지 반영한 값이라 같은 메뉴라도 매장·포장·배달에서 크게 달라지고, 가격을 정하거나 배달 입점 여부를 판단할 때 씁니다. 계산기에서 판매 채널을 「매장」으로 두면 포장재·소모품·수수료·배달비·광고비가 모두 0원이 되어 두 값이 같아지고, 「포장」은 포장재·소모품만, 「배달」은 모든 항목을 넣습니다.
@@ -165,7 +165,7 @@ export default function CostRatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '금액', '판매가 대비'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -205,7 +205,7 @@ export default function CostRatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['채널', '실질 원가율', '1개당 남는 금액'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -245,7 +245,7 @@ export default function CostRatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['업종', '재료 원가율 목표', `판매가 ${won(EXAMPLE_PRICE)}일 때 재료비`].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -303,7 +303,7 @@ export default function CostRatePage() {
                 <p style={{ fontSize: 13, color: g.color, fontWeight: 700, marginBottom: 8 }}>{g.app}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   {g.items.map(([k, v], j) => (
-                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, color: 'var(--muted)' }}>
+                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13, color: 'var(--muted)' }}>
                       <span>{k}</span>
                       <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)', whiteSpace: 'nowrap' }}>{v}</span>
                     </div>
@@ -312,10 +312,10 @@ export default function CostRatePage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
             ※ 2025년 도입된 <strong style={{ color: 'var(--text)' }}>차등수수료제(3년 한시)</strong>로 배민·쿠팡이츠 중개수수료가 매출 구간별 2.0~7.8%로 적용됩니다. 위 기본값 예시에서 수수료·배달비·광고비만 합쳐도 판매가의 {pct1(((BASE.commission + DEF.delivery + DEF.ad) / DEF.price) * 100)}, 포장재·소모품까지 더하면 {pct1(((BASE.total - DEF.ingredient) / DEF.price) * 100)}가 재료비 밖에서 빠집니다. 수수료에는 부가세가 별도로 붙고, 정책은 수시로 바뀌니 각 앱 공식 페이지를 확인하세요.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: '6px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: '6px', lineHeight: 1.7 }}>
             ※ 수수료 체계는 2024년 11월 배달플랫폼-입점업체 상생협의체 합의(
             <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156660502" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>정책브리핑 보도자료 ↗</a>
             )와 <a href="https://ceo.yogiyo.co.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '2px' }}>요기요 사장님포털 ↗</a> 기준 — <strong style={{ color: 'var(--text)' }}>2026년 6월 확인</strong>.
@@ -335,7 +335,7 @@ export default function CostRatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['비용 항목', '성격', '계산기 입력 칸'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -376,7 +376,7 @@ export default function CostRatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['추천 방식', '판매가', '재료 원가율', '실질 원가율(배달)'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -491,7 +491,7 @@ export default function CostRatePage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

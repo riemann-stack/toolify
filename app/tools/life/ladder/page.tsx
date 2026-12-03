@@ -181,8 +181,8 @@ export default function LadderPage() {
                   <tr key={r.n} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <th scope="row" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--text)', fontWeight: 700 }}>{r.n}명</th>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700 }}>{pct(1 / r.n)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)' }}>{pct(r.sameN)} / {pct(r.farN)} <span style={{ color: 'var(--muted)', fontSize: 12 }}>({r.rn}행)</span></td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)' }}>{pct(r.sameH)} / {pct(r.farH)} <span style={{ color: 'var(--muted)', fontSize: 12 }}>({r.rh}행)</span></td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)' }}>{pct(r.sameN)} / {pct(r.farN)} <span style={{ color: 'var(--muted)', fontSize: 13 }}>({r.rn}행)</span></td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)' }}>{pct(r.sameH)} / {pct(r.farH)} <span style={{ color: 'var(--muted)', fontSize: 13 }}>({r.rh}행)</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -210,7 +210,7 @@ export default function LadderPage() {
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
                 <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
               </div>
             ))}
           </div>
@@ -280,7 +280,7 @@ export default function LadderPage() {
             ].map((t, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{t.desc}</p>
               </div>
             ))}
           </div>
@@ -368,7 +368,7 @@ export default function LadderPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

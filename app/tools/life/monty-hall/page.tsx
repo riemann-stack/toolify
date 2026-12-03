@@ -122,7 +122,7 @@ export default function MontyHallPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             * 이 규칙이 지켜지지 않으면(예: 진행자가 무작위로 연다면) 결과가 달라집니다. &ldquo;진행자가 의도적으로 염소를 연다&rdquo;는 조건이 2/3 확률의 핵심입니다.
           </p>
         </div>
@@ -148,9 +148,9 @@ export default function MontyHallPage() {
           {/* 증명 2: 표 */}
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 20px', marginBottom: '12px' }}>
             <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '10px' }}>증명 2 · 모든 경우 표로 확인</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '10px' }}>참가자가 항상 1번 문을 고른다고 가정(대칭이므로 일반성 유지).</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px' }}>참가자가 항상 1번 문을 고른다고 가정(대칭이므로 일반성 유지).</p>
             <div className="tableScroll">
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 480 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
                     {['자동차 위치', '진행자가 여는 문', '유지하면', '바꾸면'].map((h, i) => (
@@ -174,7 +174,7 @@ export default function MontyHallPage() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', margin: 0 }}>
               → 유지: 1/3 승, 바꾸기: 2/3 승
             </p>
           </div>
@@ -190,7 +190,7 @@ export default function MontyHallPage() {
               <span style={{ color: 'var(--accent)' }}>[P(open=3|car=2) × P(car=2)] / P(open=3)</span><br />
               = (1 × 1/3) / (1/2) = <strong>2/3</strong>
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', margin: 0 }}>
               분자에서 자동차가 2번일 때 진행자는 3번을 열 수밖에 없으므로 확률 1. 반면 자동차가 1번이면 진행자는 2·3 중 아무거나 열 수 있어 1/2. 이 비대칭이 2/3를 만듭니다.
             </p>
           </div>
@@ -230,7 +230,7 @@ export default function MontyHallPage() {
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px' }}>{z.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
               </div>
             ))}
           </div>
@@ -302,9 +302,9 @@ export default function MontyHallPage() {
             ].map((v, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${v.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
                 <p style={{ fontSize: '13px', color: v.color, fontWeight: 700, marginBottom: '6px' }}>{v.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '4px' }}>규칙: {v.rule}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '4px' }}>규칙: {v.rule}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '4px' }}>→ {v.result}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{v.insight}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{v.insight}</p>
               </div>
             ))}
           </div>
@@ -380,7 +380,7 @@ export default function MontyHallPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

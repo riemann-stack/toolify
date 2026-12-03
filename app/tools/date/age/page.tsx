@@ -154,11 +154,11 @@ export default function AgePage() {
               }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, marginBottom: 8 }}>
                   <span style={{ fontSize: 15, fontWeight: 800, color: card.color, fontFamily: 'var(--font-sans)' }}>{card.title}</span>
-                  <span style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600 }}>{card.tag}</span>
+                  <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 600 }}>{card.tag}</span>
                 </div>
                 {card.rows.map((r, j) => (
                   <div key={j} style={{ borderTop: j === 0 ? 'none' : '1px solid var(--border)', paddingTop: j === 0 ? 0 : 6, paddingBottom: 6 }}>
-                    <p style={{ fontSize: 11, color: 'var(--muted)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: 2, fontWeight: 600 }}>{r.k}</p>
+                    <p style={{ fontSize: 13, color: 'var(--muted)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: 2, fontWeight: 600 }}>{r.k}</p>
                     <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.55 }}>{r.v}</p>
                   </div>
                 ))}
@@ -246,7 +246,7 @@ export default function AgePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', '기대수명', '유병기간 제외 기대수명'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -265,12 +265,12 @@ export default function AgePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 유병기간 제외 기대수명: 질병·부상으로 활동에 제약이 없는 기간(2024년 생명표 공표값). WHO의 건강수명(HALE)과는 산출 방법이 달라
             수치 차이가 큽니다. 세계 평균 기대수명은 UN 세계인구전망(WPP 2024) 기준 약 73.3세이며, WHO 공식 최신치는 코로나 영향이 반영된
             2021년 71.4세입니다. 실제 수명은 유전·생활습관·환경에 따라 크게 달라집니다.
           </p>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px', lineHeight: 1.7 }}>
             ※ 인생 통계 탭 › 「기대수명·남은 시간」의 남성·여성 평균 프리셋은 같은 생명표의 <strong style={{ color: 'var(--text)' }}>성·연령별 기대여명</strong>(구간 선형보간 근사)으로 종점을 계산합니다 — 나이가 많을수록 종점이 80.8세·86.6세보다 늦어집니다(예: 60세 남성 종점 약 83.7세, 80세 남성 약 88.5세).
           </p>
         </section>
@@ -290,12 +290,12 @@ export default function AgePage() {
               { p: '하루 4시간', t: '6.8년' },
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textAlign: 'center' }}>
-                <p style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 4 }}>{r.p}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>{r.p}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>{r.t}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
             30대에 시작해도 50~60대에 새 분야 전문가가 될 수 있다는 의미입니다. 늦었다고 느낄 때가 가장 빠른 때.
           </p>
         </section>
@@ -313,11 +313,11 @@ export default function AgePage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{r.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 4 }}>{r.e}</p>
-                <p style={{ fontSize: 11, color: 'var(--muted)', fontStyle: 'italic' }}>출처: {r.src}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontStyle: 'italic' }}>출처: {r.src}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 운동·독서 항목은 관찰(코호트) 연구로 상관관계를 보여줄 뿐 인과를 확정하지 않으며, 효과 크기는 대상·활동량에 따라 달라집니다.
           </p>
         </section>
@@ -359,7 +359,7 @@ export default function AgePage() {
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
                 <p style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.85, fontStyle: 'italic', marginBottom: 6 }}>“{m.q}”</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>— {m.a}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>— {m.a}</p>
               </div>
             ))}
           </div>
@@ -378,7 +378,7 @@ export default function AgePage() {
             ].map(([e, n]) => (
               <div key={n} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 6px', textAlign: 'center' }}>
                 <div style={{ fontSize: '22px' }}>{e}</div>
-                <div style={{ fontSize: '12px', color: 'var(--text)', marginTop: '4px' }}>{n}</div>
+                <div style={{ fontSize: '13px', color: 'var(--text)', marginTop: '4px' }}>{n}</div>
               </div>
             ))}
           </div>
@@ -440,8 +440,8 @@ export default function AgePage() {
               ['11월', '토파즈', '국화', '진심'],
               ['12월', '터키석', '포인세티아', '축복'],
             ].map(([m, stone, flower, mean], i) => (
-              <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 12px', fontSize: '12px' }}>
-                <p style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, marginBottom: '3px' }}>{m}</p>
+              <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 12px', fontSize: '13px' }}>
+                <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '3px' }}>{m}</p>
                 <p style={{ color: 'var(--text)', fontWeight: 600 }}>{stone}</p>
                 <p style={{ color: 'var(--muted)', marginTop: '2px' }}>{flower} · {mean}</p>
               </div>
@@ -496,7 +496,7 @@ export default function AgePage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

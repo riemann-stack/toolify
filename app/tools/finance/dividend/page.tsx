@@ -113,13 +113,13 @@ export default function DividendPage() {
               { n: 'STEP 4', f: '필요 원금 = 보정 연 목표 ÷ 세후 수익률' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 16px', display: 'flex', gap: '14px', alignItems: 'center' }}>
-                <span style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', fontWeight: 800, color: 'var(--accent)', flexShrink: 0, letterSpacing: '0.06em' }}>{s.n}</span>
+                <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 800, color: 'var(--accent)', flexShrink: 0, letterSpacing: '0.06em' }}>{s.n}</span>
                 <span style={{ fontSize: '13px', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{s.f}</span>
               </div>
             ))}
           </div>
           <div style={{ background: 'rgba(14,165,233,0.05)', border: '1px solid rgba(14,165,233,0.25)', borderRadius: '10px', padding: '14px 18px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '8px' }}>예시: 월 100만원, 연 {EX_YIELD}%, 세율 {GEN_PCT}%</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '8px' }}>예시: 월 100만원, 연 {EX_YIELD}%, 세율 {GEN_PCT}%</p>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.9, margin: 0, fontFamily: 'var(--font-sans)' }}>
               → 세후수익률 = {EX_YIELD}% × (1−{GEN_PCT / 100}) = <strong style={{ color: 'var(--accent)' }}>{EX_NET_YIELD}%</strong><br />
               → 필요원금 = 1,200만원 ÷ {EX_NET_YIELD / 100} = <strong style={{ color: 'var(--accent)' }}>약 {EX_PRINCIPAL_100}</strong>
@@ -132,7 +132,7 @@ export default function DividendPage() {
           <h2 className="g-h2">
             목표 월배당금별 필요 원금
           </h2>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px' }}>
             * 세율 {GEN_PCT}%, 연 {EX_YIELD}% 배당수익률 기준 (필요 원금 = 연 배당 ÷ 세후수익률, 빌드 시 계산)
           </p>
           <div className="tableScroll">
@@ -171,7 +171,7 @@ export default function DividendPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${z.c} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: z.c, fontWeight: 700, marginBottom: '4px' }}>{z.t}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px' }}>{z.r}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.d}</p>
               </div>
             ))}
           </div>
@@ -200,14 +200,14 @@ export default function DividendPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
             * 배당수익률 4.5% 기준, 투자 원금 <strong style={{ color: 'var(--text)' }}>약 4억 4,444만원 이상</strong>이면 종합과세 구간 진입을 검토해야 합니다. ISA·연금저축 등 절세 계좌 활용 권장 — 본 도구의 「절세 계좌」 탭 참고.
             세율은 금융소득 금액만으로 정해지지 않습니다. 다른 소득이 없으면 비교과세 때문에 실제 부담이 {GEN_PCT}% 근처에 머무는 경우가 많고, 근로소득이 크면 초과분이 높은 구간에 얹힙니다.
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: '14px' }}>
             <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>2026~2028년 고배당기업 배당소득 분리과세</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
               2026년 1월부터 2028년 말까지 지급되는 배당 가운데 요건을 갖춘 국내 상장사의 배당은 금융소득 종합과세에 합산하지 않고 따로 과세받을 수 있습니다.
               대상은 배당성향 40% 이상이거나, 배당성향 25% 이상이면서 배당을 일정 비율 이상 늘린 상장사처럼 법에서 정한 요건을 갖춘 기업이며, 세부 요건은 국세청 안내로 확인하세요.
               세율은 해당 배당소득 과세표준 2,000만원 이하 14%, 3억원 이하 20%, 50억원 이하 25%, 50억원 초과 30%이고 지방소득세 10%가 별도로 붙습니다.
@@ -257,7 +257,7 @@ export default function DividendPage() {
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '17px', fontWeight: 700, color: 'var(--accent)', textAlign: 'center', margin: '0 0 6px' }}>
               &ldquo;지금 3%로 시작해도 10년 후 6%가 될 수 있다&rdquo;
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', textAlign: 'center', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', textAlign: 'center', margin: 0 }}>
               DGI(Dividend Growth Investing) — 원금 대비 yield on cost 개념
             </p>
           </div>
@@ -288,7 +288,7 @@ export default function DividendPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
             * SCHD·VIG·코카콜라·P&G 등 배당 귀족주(Dividend Aristocrats)가 이 전략의 대표 종목.
           </p>
         </div>
@@ -331,7 +331,7 @@ export default function DividendPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 시세 차익 3% + 배당 재투자 + 안전계수 100% 가정. 기간을 2배 늘리면 월 적립이 약 1/3로 감소 — <strong style={{ color: 'var(--text)' }}>일찍 시작이 핵심</strong>.
           </p>
         </div>
@@ -363,7 +363,7 @@ export default function DividendPage() {
                   ['한국 리츠 (제이알·맵스)',       '2,000만', '6.0%', '분기'],
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}{row[4] && <span style={{ marginLeft: 8, color: '#EA580C', fontSize: 11 }}>{row[4]}</span>}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}{row[4] && <span style={{ marginLeft: 8, color: '#EA580C', fontSize: 13 }}>{row[4]}</span>}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)' }}>{row[1]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[2]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[3]}</td>
@@ -372,7 +372,7 @@ export default function DividendPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 위 조합(도구 기본 프리셋·총 1.5억) → 가중평균 세전 약 4.70%(세후 3.99%) / 월 평균 약 49.8만 (세후). 「포트폴리오」 탭에서 자유롭게 조합 가능.
             JEPI·QYLD 등 커버드콜 ETF는 변동성 손실 위험이 있어 비중 신중.
           </p>
@@ -391,7 +391,7 @@ export default function DividendPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(234,88,12,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
               <p style={{ fontSize: 13, color: '#EA580C', fontWeight: 700, marginBottom: 6 }}>분기 배당 위주 단점</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>3·6·9·12월에 배당 집중</li>
                 <li>나머지 8개월은 거의 0</li>
                 <li>월별 생활비 운용 어려움</li>
@@ -399,7 +399,7 @@ export default function DividendPage() {
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
               <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 6 }}>✓ 월별 격차 줄이기</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>월배당 ETF 비중 ↑ (변동성 주의)</li>
                 <li>시기 다른 분기 ETF 분산 (1·4·7·10 vs 3·6·9·12)</li>
                 <li>채권·예금 일부 보유 → 비배당월 보충</li>
@@ -426,12 +426,12 @@ export default function DividendPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 33%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, marginBottom: 6 }}>{s.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
 
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 그 외 자산 분산(부부 명의·시점 분산), 자녀 명의(증여세 별도)도 활용 가능.
             정확한 세무 결정은 한국 국세청 126 또는 세무사 상담 권장.
           </p>
@@ -472,7 +472,7 @@ export default function DividendPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 환율 변동 대응: 환헤지 ETF (수수료 ↑), 분할 매수 (환율 평균화), 원화 + 달러 자산 분산, 장기 보유 (평균 수렴).
           </p>
         </div>
@@ -533,7 +533,7 @@ export default function DividendPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

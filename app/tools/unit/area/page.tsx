@@ -62,7 +62,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -115,7 +115,7 @@ export default function AreaPage() {
         <section>
           <h2 className="g-h2">평수 계산 공식</h2>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px', textAlign: 'center', marginBottom: 12 }}>
-            <p style={{ fontSize: 12, color: 'var(--purple-600)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12 }}>평수 환산 공식</p>
+            <p style={{ fontSize: 13, color: 'var(--purple-600)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12 }}>평수 환산 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--text)', marginBottom: 8 }}>
               1 평 = 400/121 ㎡ ≈ <strong style={{ color: 'var(--purple-600)' }}>3.305785 ㎡</strong>
             </p>
@@ -301,7 +301,7 @@ export default function AreaPage() {
               }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

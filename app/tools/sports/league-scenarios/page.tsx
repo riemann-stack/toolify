@@ -99,7 +99,7 @@ function SeasonTable({ head, rows }: { head: string[]; rows: typeof EPL_SEASONS 
       <thead>
         <tr style={{ borderBottom: '1px solid var(--border)' }}>
           {head.map((h, i) => (
-            <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+            <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
           ))}
         </tr>
       </thead>
@@ -243,7 +243,7 @@ export default function LeagueScenariosPage() {
             <li><strong style={strong}>1승 1패(승점 3)</strong> — 마지막 경기를 이겨야 가능성이 크게 열리며, 골득실·승자승 싸움이 됩니다.</li>
             <li><strong style={strong}>1무 1패(승점 1)</strong> — 마지막 경기를 이겨도 다른 경기 결과까지 맞물려야 하는 타력 상황이 많습니다.</li>
           </ul>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
             실제 진출 여부는 같은 조 다른 팀들의 승점·골득실에 따라 달라지므로, 현재 순위표를 정확히 넣고 도구로 확인하세요.
           </p>
         </div>
@@ -314,7 +314,7 @@ export default function LeagueScenariosPage() {
             18위 평균 <strong>32.2점</strong>(최저 25·최고 39). K리그1은 38경기 시즌 기준 우승 평균 <strong style={{ color: 'var(--accent)' }}>76.6점</strong>,
             12위는 27~39점에 분포합니다. “40점이면 잔류”라는 통설과 달리 2025-26 웨스트햄은 39점으로도 강등됐고, 2024 K리그1 인천도 39점으로 최하위였습니다.
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 2020 K리그1은 코로나19로 27경기 단축 시즌. 2019년은 전북·울산이 나란히 79점으로 마쳐 보조 지표로 우승이 갈렸습니다.
             2016년 전북은 심판 매수 사건 승점 9점 감점으로 67점 2위. K리그1 12위는 자동 강등이며, 10·11위는 별도 승강 플레이오프를 치릅니다.
           </p>
@@ -375,9 +375,9 @@ export default function LeagueScenariosPage() {
               { q: '수학적 우승 확정이란?',            a: '필요 승점 = 라이벌 최대 승점 + 1', sub: '남은 경기 결과와 무관하게 1위 보장' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
                 <p style={{ fontSize: 16, color: 'var(--accent)', fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4, letterSpacing: '-0.3px' }}>{c.a}</p>
-                <p style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
               </div>
             ))}
           </div>
@@ -405,7 +405,7 @@ export default function LeagueScenariosPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

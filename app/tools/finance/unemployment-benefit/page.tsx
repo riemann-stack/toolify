@@ -192,7 +192,7 @@ export default function UnemploymentBenefitPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.t}</p>
                 <p style={{ fontSize: '14px', color: 'var(--accent-ink)', fontWeight: 800, marginBottom: '4px' }}>{c.v}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -213,7 +213,7 @@ export default function UnemploymentBenefitPage() {
             <p style={{ fontSize: '14px', color: 'var(--text)', lineHeight: 1.9 }}>
               기초일액(평균임금일액·1일 통상임금 중 큰 쪽, 상한 {won(UI_WAGE_DAILY_CAP_2026)}원) → <strong>×0.60</strong> → 1일 상한 → 1일 하한 → 1일 구직급여액
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '8px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '8px' }}>
               예: 기초일액 10만원 → ×0.6 = 6만원 → 하한 {won(UI_DAILY_FLOOR_2026)}원보다 낮아 <strong style={{ color: 'var(--accent-ink)' }}>{won(UI_DAILY_FLOOR_2026)}원</strong> 지급.
             </p>
           </div>
@@ -363,7 +363,7 @@ export default function UnemploymentBenefitPage() {
               <div key={c.n} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 800, marginBottom: '4px', fontFamily: 'var(--font-sans)' }}>STEP {c.n}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.t}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -415,7 +415,7 @@ export default function UnemploymentBenefitPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

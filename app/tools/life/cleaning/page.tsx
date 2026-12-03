@@ -20,7 +20,7 @@ export const metadata = buildMetadata({
 
 const card: React.CSSProperties = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '18px 20px' }
 const cell: React.CSSProperties = { padding: '9px 11px', borderBottom: '1px solid var(--border)', fontSize: '13px', color: 'var(--text)', verticalAlign: 'top' }
-const headCell: React.CSSProperties = { padding: '9px 11px', textAlign: 'left', fontWeight: 700, fontSize: '11px', color: 'var(--muted)', borderBottom: '1px solid var(--border)', background: 'var(--bg3)', whiteSpace: 'nowrap' }
+const headCell: React.CSSProperties = { padding: '9px 11px', textAlign: 'left', fontWeight: 700, fontSize: '13px', color: 'var(--muted)', borderBottom: '1px solid var(--border)', background: 'var(--bg3)', whiteSpace: 'nowrap' }
 const tableBox: React.CSSProperties = { border: '1px solid var(--border)', borderRadius: 'var(--radius-card)' }
 
 /* ── 희석량 표: 도구(CleaningClient recipe)와 같은 식으로 빌드 시 계산 ─────────────
@@ -130,7 +130,7 @@ export default function CleaningPage() {
                 {AGENTS.map((a) => (
                   <tr key={a.id}>
                     <td style={{ ...cell, fontWeight: 700, color: a.color, whiteSpace: 'nowrap' }}>{a.name}</td>
-                    <td style={{ ...cell, whiteSpace: 'nowrap' }}>{a.type}<br /><span style={{ color: 'var(--muted)', fontSize: '11px' }}>pH {a.ph}</span></td>
+                    <td style={{ ...cell, whiteSpace: 'nowrap' }}>{a.type}<br /><span style={{ color: 'var(--muted)', fontSize: '13px' }}>pH {a.ph}</span></td>
                     <td style={cell}>{a.uses}</td>
                     <td style={{ ...cell, color: 'var(--muted)' }}>{a.tip}</td>
                   </tr>
@@ -221,7 +221,7 @@ export default function CleaningPage() {
                 {DOSE_ROWS.map((r) => (
                   <tr key={r.id}>
                     <th scope="row" style={{ ...cell, fontWeight: 700, textAlign: 'left' }}>{r.label}</th>
-                    <td style={cell}>{r.agent}<br /><span style={{ color: 'var(--muted)', fontSize: '12px' }}>{r.conc}</span></td>
+                    <td style={cell}>{r.agent}<br /><span style={{ color: 'var(--muted)', fontSize: '13px' }}>{r.conc}</span></td>
                     {r.doses.map((d, i) => (
                       <td key={i} style={{ ...cell, textAlign: 'right', whiteSpace: 'nowrap' }}>{d}</td>
                     ))}
@@ -375,7 +375,7 @@ export default function CleaningPage() {
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+                <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>
             ))}
           </div>

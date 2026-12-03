@@ -50,7 +50,7 @@ const STD_USE: Record<number, string> = {
 /* 1 USRT(미국 냉동톤) = 12,000 BTU/h */
 const USRT_PYEONG = 12000 / BTU_PER_PYEONG
 
-const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 12, textAlign: 'right', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', color: 'var(--muted)', fontWeight: 500, fontSize: 13, textAlign: 'right', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--text)', whiteSpace: 'nowrap' }
 const rowBg = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
 
@@ -119,7 +119,7 @@ export default function AcCapacityPage() {
           }}>
             <div><span style={{ color: 'var(--muted)' }}>냉방 부하 (W)</span> = 면적(㎡) × 123 × 보정 계수 + 인원 × 100W + 가전 부하</div>
             <div><span style={{ color: 'var(--muted)' }}>추천 평형</span> = 냉방 부하 ÷ 407W (1평형 정격 냉방능력)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 한국 1평형(냉방면적) ≈ 407W ≈ 1,389 BTU/h ≈ 0.41 kW — KS C 9306 부속서 D(123 W/㎡)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 한국 1평형(냉방면적) ≈ 407W ≈ 1,389 BTU/h ≈ 0.41 kW — KS C 9306 부속서 D(123 W/㎡)</div>
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
             <strong style={{ color: 'var(--text)' }}>예시:</strong> 거실 16.5㎡, 남향 8층, 일반 단열, 4명 + TV·PC<br />
@@ -238,7 +238,7 @@ export default function AcCapacityPage() {
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 8 }}>{g.t}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {g.items.map(([k, v], j) => (
-                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--muted)' }}>
+                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)' }}>
                       <span>{k}</span>
                       <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{v}</span>
                     </div>
@@ -271,7 +271,7 @@ export default function AcCapacityPage() {
                 <li key={b}>{nf(b)} BTU/h = 약 <strong style={{ color: 'var(--accent-ink)' }}>{nf(b / BTU_PER_PYEONG, 1)}평형</strong> ({nf(b * 0.29307 / 1000, 2)}kW)</li>
               ))}
             </ul>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
               ※ <strong style={{ color: 'var(--text)' }}>BTU(British Thermal Unit)</strong>는 미국·동남아 표기, 한국·일본은 평형, 유럽은 kW 표기
             </p>
           </div>
@@ -454,7 +454,7 @@ export default function AcCapacityPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -176,20 +176,20 @@ export default function LoanPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
             <div style={box}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '8px' }}>원리금균등 월 납입액 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '8px' }}>원리금균등 월 납입액 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, whiteSpace: 'nowrap', overflowX: 'auto' }}>
                 월 납입액 = 대출원금×[r(1+r)ⁿ]÷[(1+r)ⁿ-1]
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>
                 r = 월 이자율(연 금리 ÷ 12), n = 총 납입 횟수(개월 수)
               </p>
             </div>
             <div style={box}>
-              <p style={{ fontSize: '12px', color: 'var(--cyan-600)', fontWeight: 700, marginBottom: '8px' }}>원금균등 월 납입액 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--cyan-600)', fontWeight: 700, marginBottom: '8px' }}>원금균등 월 납입액 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, whiteSpace: 'nowrap', overflowX: 'auto' }}>
                 월 납입액 = (대출원금÷n)+(잔여원금×r)
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>
                 총 이자 = 원금 × r × (n + 1) ÷ 2 — 매달 원금은 같고, 이자는 잔여 원금에 비례해 감소
               </p>
             </div>
@@ -464,7 +464,7 @@ export default function LoanPage() {
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+                <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>
             ))}
           </div>

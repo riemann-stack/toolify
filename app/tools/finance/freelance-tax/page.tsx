@@ -238,7 +238,7 @@ export default function FreelanceTaxPage() {
               <tr key={r.code} style={rowStyle(i)}>
                 <td style={td}>
                   {r.code} {r.name}
-                  {r.jobs && <span style={{ display: 'block', fontSize: '12px', color: 'var(--muted)' }}>{r.jobs}</span>}
+                  {r.jobs && <span style={{ display: 'block', fontSize: '13px', color: 'var(--muted)' }}>{r.jobs}</span>}
                 </td>
                 <td style={{ ...td, fontWeight: 700 }}>{r.simpleRate.toFixed(1)}%</td>
                 <td style={tdMuted}>{simpleExcessRate(r.simpleRate).toFixed(1)}%</td>
@@ -371,7 +371,7 @@ export default function FreelanceTaxPage() {
         ].map((t, i) => (
           <Link key={i} href={t.href} style={relCard}>
             <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
           </Link>
         ))}
       </div>

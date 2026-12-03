@@ -151,7 +151,7 @@ export default function ServerTimePage() {
 
           {/* 실사용 스토리 */}
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cat-edu) 35%, transparent)', borderLeft: '3px solid var(--cat-edu)', borderRadius: 'var(--radius-card)', padding: '18px 20px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--cat-edu)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '10px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--cat-edu)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '10px' }}>
               실사용 사례 — 2026 경주 동아마라톤 접수 성공 (2026. 05. 26. 19시)
             </p>
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9, marginBottom: '10px' }}>
@@ -253,7 +253,7 @@ export default function ServerTimePage() {
               <p style={{ fontSize: 14, color: 'var(--cat-health)', fontWeight: 700, marginBottom: 6 }}>Windows</p>
               <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
                 설정 → 시간 및 언어 → 날짜 및 시간 → 「지금 동기화」<br/>
-                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 12 }}>w32tm /resync</code> (관리자 cmd)<br/>
+                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>w32tm /resync</code> (관리자 cmd)<br/>
                 NTP 서버: <strong style={{ color: 'var(--text)' }}>ntp.kriss.re.kr</strong> (KRISS 공식)
               </p>
             </div>
@@ -261,7 +261,7 @@ export default function ServerTimePage() {
               <p style={{ fontSize: 14, color: 'var(--accent-ink)', fontWeight: 700, marginBottom: 6 }}>macOS</p>
               <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
                 설정 → 일반 → 날짜 및 시간 → 자동 ON<br/>
-                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 12 }}>sudo sntp -sS time.apple.com</code><br/>
+                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>sudo sntp -sS time.apple.com</code><br/>
                 기본: timed 데몬이 수시로 자동 동기화
               </p>
             </div>
@@ -300,7 +300,7 @@ export default function ServerTimePage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

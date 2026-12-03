@@ -24,7 +24,7 @@ const card: React.CSSProperties = {
   borderRadius: 'var(--radius-card)',
   padding: '18px 20px',
 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)' }
 const bandDot: React.CSSProperties = { display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', marginRight: '7px', verticalAlign: 'middle' }
 
@@ -244,7 +244,7 @@ export default function ClimbingGradePage() {
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+                <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>
             ))}
           </div>

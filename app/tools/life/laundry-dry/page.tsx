@@ -90,7 +90,7 @@ export default function LaundryDryPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${item.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: item.color, fontWeight: 700, marginBottom: '6px' }}>{item.n} {item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }} dangerouslySetInnerHTML={{ __html: item.desc.replace(/<strong>/g, '<strong style="color: var(--text)">') }} />
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }} dangerouslySetInnerHTML={{ __html: item.desc.replace(/<strong>/g, '<strong style="color: var(--text)">') }} />
               </div>
             ))}
           </div>
@@ -184,7 +184,7 @@ export default function LaundryDryPage() {
             동일 조건 기준: 면 티셔츠, 탈수·간격 보통, 바람 약함(실내 밀폐는 무풍), 실내는 햇빛 없음
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 540 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 540 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['환경', '여름 (28°C, 80%)', '봄·가을 (18°C, 55%)', '겨울 (5°C, 60%)'].map((h, i) => (
@@ -219,7 +219,7 @@ export default function LaundryDryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--cyan-600)', fontWeight: 700, marginBottom: '10px' }}>장마철 (습도 80~90%)</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>제습기 필수 (없으면 에어컨 제습 모드)</li>
                 <li>선풍기로 바람 직접 쐬기</li>
                 <li>화장실 환풍기 틀고 욕실 건조 추천</li>
@@ -228,7 +228,7 @@ export default function LaundryDryPage() {
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--orange-600) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--orange-600)', fontWeight: 700, marginBottom: '10px' }}>겨울 실내 건조</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>난방 건조한 공기 활용 가능하지만 정전기 주의</li>
                 <li>가습기 사용 중이면 건조 효과 상쇄</li>
                 <li>라디에이터·히터 <strong style={{ color: 'var(--text)' }}>근처</strong>에 두면 빨리 마름</li>
@@ -263,7 +263,7 @@ export default function LaundryDryPage() {
                   color: 'var(--accent-ink)', minWidth: 24,
                 }}>{item.n}</span>
                 <span style={{ flex: 1, fontSize: '13px', color: 'var(--text)', fontWeight: 500 }}>{item.title}</span>
-                <span style={{ fontSize: '12px', color: 'var(--success)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{item.save}</span>
+                <span style={{ fontSize: '13px', color: 'var(--success)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{item.save}</span>
               </div>
             ))}
           </div>
@@ -308,7 +308,7 @@ export default function LaundryDryPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             * 가구 평균 약 {KRW_PER_KWH}원/kWh(기본요금·부가세 등 포함) 기준. 같은 카테고리(예: 선풍기 + 서큘레이터) 동시 사용 시 효과가 큰 쪽만 적용됩니다. 제습기·에어컨·난방의 실제 시간 단축률은 <strong style={{ color: 'var(--text)' }}>현재 습도·온도에 따라 달라집니다</strong>(고습도일수록 제습 효과 ↑) — 위 [최단 조합 추천] 탭이 환경별로 자동 계산합니다.
             예를 들어 같은 제습기(습도 -15%p)라도 습도 90%에서는 건조 시간이 약 {DEHUMID_90}% 줄지만 60%에서는 약 {DEHUMID_60}%만 줄고,
             에어컨 제습은 단독으로 약 {AIRCON_90}%(25°C·습도 90%), 서큘레이터와 함께면 약 {AIRCON_CIRC_90}% 줄어듭니다.
@@ -363,7 +363,7 @@ export default function LaundryDryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--success)', fontWeight: 700, marginBottom: '10px' }}>장점</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>작은 공간 + 환풍기 효율 ↑ (-25%)</li>
                 <li>거실·방 공간 절약</li>
                 <li>장마철 실내 체류 시 추천</li>
@@ -372,7 +372,7 @@ export default function LaundryDryPage() {
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--warning)', fontWeight: 700, marginBottom: '10px' }}>주의</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>욕실 곰팡이 발생 위험 ↑</li>
                 <li>사용 후 24시간+ 환풍기 가동 (환기)</li>
                 <li>1~2명분만 (이불·다수 X)</li>
@@ -403,7 +403,7 @@ export default function LaundryDryPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

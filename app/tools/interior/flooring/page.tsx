@@ -121,7 +121,7 @@ export default function FlooringPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['종류', '단가(㎡)', '내구', '방수', '추천 공간'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i <= 1 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i <= 1 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -137,15 +137,15 @@ export default function FlooringPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 700 }}>{r.t}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.p}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 12 }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 12 }}>{r.w}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 13 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 13 }}>{r.w}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{r.u}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 단가는 2026년 기준, 온라인 자재몰·시공 플랫폼에서 통용되는 범위이며 지역·브랜드·등급에 따라 달라집니다.
           </p>
         </div>
@@ -192,7 +192,7 @@ export default function FlooringPage() {
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 8 }}>{g.t}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {g.items.map(([k, v], j) => (
-                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--muted)' }}>
+                    <div key={j} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--muted)' }}>
                       <span>{k}</span>
                       <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{v}</span>
                     </div>
@@ -219,7 +219,7 @@ export default function FlooringPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>구매량</span> = 면적 × (1 + 기본 로스율 + 시공 추가율)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 기본 로스율(자투리·실측 오차) 5~15% + 시공 패턴별 추가 0~15%</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 기본 로스율(자투리·실측 오차) 5~15% + 시공 패턴별 추가 0~15%</div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', marginTop: 12 }}>
             {[
@@ -231,7 +231,7 @@ export default function FlooringPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${m.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: m.c, fontWeight: 700, marginBottom: 4 }}>{m.t}</p>
                 <p style={{ fontSize: 22, fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--text)', marginBottom: 4 }}>{m.v}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{m.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{m.d}</p>
               </div>
             ))}
           </div>
@@ -259,7 +259,7 @@ export default function FlooringPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['방 크기', '면적', '면적÷폭 단순 계산', '폭 배치', '구매 권장'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -291,7 +291,7 @@ export default function FlooringPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['평수', '면적(㎡)', '강화마루', '강마루', '원목마루', '데코타일'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -309,7 +309,7 @@ export default function FlooringPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 표준 박스 면적 기준(강화 2.4㎡ / 강마루 2.6㎡ / 원목 2.0㎡ / 데코타일 3.3㎡), 헤링본은 +10%, 쉐브론은 +15% 자재를 더 잡으세요(15평 강화마루면 헤링본 {EX_HB_BOX - EX_BOX}박스, 쉐브론 {EX_CV_BOX - EX_BOX}박스 추가)
           </p>
         </div>
@@ -343,7 +343,7 @@ export default function FlooringPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '계산 (기본값)', '셀프', '전문 시공'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i <= 1 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i <= 1 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -465,7 +465,7 @@ export default function FlooringPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

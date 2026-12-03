@@ -32,7 +32,7 @@ const MEDIUM_ROWS = MEDIUM_SPEEDS.map(m => ({
 const RT_ROWS = ROOM_PRESETS.map(p => ({ ...p, calc: calcRT60(p.w, p.d, p.h, p.wall, p.floor, p.ceil) }))
 const fmtM = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(2)}km` : `${Math.round(m).toLocaleString()}m`)
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -103,7 +103,7 @@ export default function SoundSpeedPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--teal-700)' }}>음속(m/s)</span> = 331.3 + 0.606 × 기온(°C)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 건조한 공기, 1기압 표준 조건</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 건조한 공기, 1기압 표준 조건</div>
             <div></div>
             <div><span style={{ color: 'var(--muted)' }}># 주요 온도</span></div>
             <div>0°C  → 약 <strong style={{ color: 'var(--teal-700)' }}>{V0.toFixed(1)} m/s</strong></div>
@@ -236,7 +236,7 @@ export default function SoundSpeedPage() {
                     <th scope="row" style={{ ...td, fontWeight: 700, textAlign: 'left', whiteSpace: 'nowrap' }}>{r.medium}</th>
                     <td style={{ ...tdNum, textAlign: 'right', fontWeight: 700 }}>{r.speed.toLocaleString()}</td>
                     <td style={{ ...tdNum, textAlign: 'right' }}>{r.speed === 0 ? '전달 안 됨' : `${r.ratio.toFixed(1)}배`}</td>
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.tableNote}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.tableNote}</td>
                   </tr>
                 ))}
               </tbody>
@@ -285,7 +285,7 @@ export default function SoundSpeedPage() {
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text)', lineHeight: 2, margin: '0 0 16px' }}>
             RT60 = 0.161 × V / A<br />
-            <span style={{ color: 'var(--muted)', fontSize: 12 }}>V: 방 부피(m³) · A: 흡음량 = Σ(면적 × 흡음률), 흡음률은 500Hz 부근 대표값</span>
+            <span style={{ color: 'var(--muted)', fontSize: 13 }}>V: 방 부피(m³) · A: 흡음량 = Σ(면적 × 흡음률), 흡음률은 500Hz 부근 대표값</span>
           </div>
           <p className="g-p">
             아래 표는 계산기 잔향 탭의 프리셋입니다. &lsquo;전형 RT60&rsquo;은 그런 공간에서 흔한 값이고, 오른쪽은 프리셋 치수·재질을 Sabine 식에 넣어 계산한 값입니다.
@@ -381,7 +381,7 @@ export default function SoundSpeedPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

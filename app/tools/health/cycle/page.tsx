@@ -49,7 +49,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -256,7 +256,7 @@ export default function CyclePage() {
         ].map((b, i) => (
           <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${b.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
             <p style={{ fontSize: '13px', color: b.color, fontWeight: 700, marginBottom: '6px' }}>{b.name}</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{b.items}</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{b.items}</p>
           </div>
         ))}
       </div>
@@ -319,27 +319,27 @@ export default function CyclePage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/health/pregnancy" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>임신 주수 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>임신 확인 후 주차·태아·검사</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>임신 확인 후 주차·태아·검사</div>
         </Link>
         <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>phase별 칼로리 일반 안내</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>phase별 칼로리 일반 안내</div>
         </Link>
         <Link href="/tools/health/bmi" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>BMI 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>체중 적정성</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>체중 적정성</div>
         </Link>
         <Link href="/tools/health/supplement" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>영양제 성분 체크</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>철분·B6 일반 안내</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>철분·B6 일반 안내</div>
         </Link>
         <Link href="/tools/health/weightloss" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>체중 감량</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>황체기 변동 이해</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>황체기 변동 이해</div>
         </Link>
         <Link href="/tools/date/dday" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>D-day 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>생리·검진 일정</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>생리·검진 일정</div>
         </Link>
       </div>
     </ToolPage>

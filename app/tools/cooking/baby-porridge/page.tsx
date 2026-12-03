@@ -123,7 +123,7 @@ export default function BabyPorridgePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '배죽', '형태', '한 끼 · 횟수'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -144,7 +144,7 @@ export default function BabyPorridgePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 초기 첫 1~2주는 5~25ml(1~5스푼)부터 시작합니다. 배죽 수·한 끼 양 모두 출처(삐뽀삐뽀 119 이유식·레시피 플랫폼·육아 포털) 간 공통 범위이며, 아기의 발달·기호에 맞춘 조절이 우선입니다.
           </p>
           <p className="g-p" style={{ marginTop: 16 }}>
@@ -165,9 +165,9 @@ export default function BabyPorridgePage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>단계 (기본 배죽)</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>단계 (기본 배죽)</th>
                   {BASES.map(b => (
-                    <th scope="col" key={b.id} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{b.label} {EX_AMOUNT}g</th>
+                    <th scope="col" key={b.id} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{b.label} {EX_AMOUNT}g</th>
                   ))}
                 </tr>
               </thead>
@@ -183,7 +183,7 @@ export default function BabyPorridgePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ &lsquo;—&rsquo;는 계산기가 다른 방법을 안내하는 칸입니다. 쌀가루는 주로 초기 미음에만 쓰고, 완료기는 밥에 물을 더해 끓이기보다 어른 밥에 국물 2~3큰술을 섞은 진밥이 통용됩니다.
           </p>
         </section>
@@ -200,7 +200,7 @@ export default function BabyPorridgePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '끼니 수', '큐브 1개', '불린쌀', '물'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -268,7 +268,7 @@ export default function BabyPorridgePage() {
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

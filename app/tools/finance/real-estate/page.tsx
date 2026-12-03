@@ -146,7 +146,7 @@ export default function RealEstatePage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--success)', fontWeight: 700, marginBottom: '8px' }}>표준세율 (1주택 등)</p>
+              <p style={{ fontSize: '13px', color: 'var(--success)', fontWeight: 700, marginBottom: '8px' }}>표준세율 (1주택 등)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
                 6억 이하 → <strong style={{ color: 'var(--accent-ink)' }}>1%</strong><br/>
                 6~9억 → <strong style={{ color: 'var(--accent-ink)' }}>(가액×2/3억−3)%</strong>, 0.01%p 단위 반올림 (7억 → {pctLabel(SEVEN_EOK.acquisitionRate)})<br/>
@@ -155,7 +155,7 @@ export default function RealEstatePage() {
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--warning)', fontWeight: 700, marginBottom: '8px' }}>중과세율</p>
+              <p style={{ fontSize: '13px', color: 'var(--warning)', fontWeight: 700, marginBottom: '8px' }}>중과세율</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
                 조정 2주택 · 비조정 3주택 → <strong style={{ color: 'var(--warning)' }}>8%</strong><br/>
                 조정 3주택+ · 비조정 4주택+ · 법인 → <strong style={{ color: 'var(--danger)' }}>12%</strong><br/>
@@ -164,7 +164,7 @@ export default function RealEstatePage() {
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--cat-finance-ink)', fontWeight: 700, marginBottom: '8px' }}>농어촌특별세 · 비주거</p>
+              <p style={{ fontSize: '13px', color: 'var(--cat-finance-ink)', fontWeight: 700, marginBottom: '8px' }}>농어촌특별세 · 비주거</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
                 전용 85㎡ 이하 주택 → 비과세<br/>
                 85㎡ 초과: 표준 0.2% · 8% 중과 0.6% · 12% 중과 1.0%<br/>
@@ -176,9 +176,9 @@ export default function RealEstatePage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>세금 합계 (85㎡ 이하 / 초과)</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>세금 합계 (85㎡ 이하 / 초과)</th>
                   {ACQ_PRICES.map(p => (
-                    <th scope="col" key={p} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }}>{eokLabel(p)}</th>
+                    <th scope="col" key={p} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }}>{eokLabel(p)}</th>
                   ))}
                 </tr>
               </thead>
@@ -188,8 +188,8 @@ export default function RealEstatePage() {
                     <th scope="row" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--text)', fontWeight: 600 }}>{row.label}</th>
                     {row.cells.map((c, j) => (
                       <td key={j} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', whiteSpace: 'nowrap' }}>
-                        {manLabel(c.le85.total)} <span style={{ color: 'var(--muted)', fontSize: '12px' }}>({pctLabel(c.le85.totalRate)})</span><br/>
-                        {manLabel(c.gt85.total)} <span style={{ color: 'var(--muted)', fontSize: '12px' }}>({pctLabel(c.gt85.totalRate)})</span>
+                        {manLabel(c.le85.total)} <span style={{ color: 'var(--muted)', fontSize: '13px' }}>({pctLabel(c.le85.totalRate)})</span><br/>
+                        {manLabel(c.gt85.total)} <span style={{ color: 'var(--muted)', fontSize: '13px' }}>({pctLabel(c.gt85.totalRate)})</span>
                       </td>
                     ))}
                   </tr>
@@ -197,7 +197,7 @@ export default function RealEstatePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '8px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px', lineHeight: 1.7 }}>
             ※ 생애최초·신혼부부 등 감면, 분양권·입주권·주거용 오피스텔의 주택 수 산입, 일시적 2주택 사후 추징, 수도권 외 읍·면(100㎡ 기준)은 반영하지 않습니다. 실제 신고 세액은 위택스·관할 지자체에서 확인하세요.
           </p>
         </div>
@@ -212,7 +212,7 @@ export default function RealEstatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['매매가 구간', '요율', '한도액'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -232,7 +232,7 @@ export default function RealEstatePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 2021.10 개정 상한요율(이 이내에서 협의 가능, 부가세 별도)이며, 매수·매도 양쪽 모두 별도로 부담합니다. 계산기의 &lsquo;중개 대상&rsquo;에서 주거용 오피스텔(전용 {OFFICETEL_FEE.maxAreaM2}㎡ 이하·전용 부엌·화장실·목욕시설)을 고르면 매매 {ppmToPct(OFFICETEL_FEE.saleRatePpm)}%,
             상가·토지와 주거용 요건을 못 갖춘 오피스텔을 고르면 {ppmToPct(OTHER_PROPERTY_FEE.ratePpm)}% 이내 협의의 상한으로 자동 산정합니다. 오피스텔은 취득세로는 모두 비주거지만 중개보수는 주거용 요건에 따라 갈립니다.
             전·월세 요율과 부가세 포함액은 <Link href="/tools/finance/brokerage-fee" style={{ color: 'var(--accent-ink)' }}>중개보수 계산기</Link>에서 확인하세요.
@@ -262,14 +262,14 @@ export default function RealEstatePage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 5억 760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 5억 760)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
                 수익 2억 − 비용 약 1,040만원 = <strong>1억 8,960만원</strong><br/>
                 <span style={{ color: 'var(--muted)' }}>ROE = 1억 8,960 ÷ 5억 760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>37.4%</strong>
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 70% (자기자본 1억 5,760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 70% (자기자본 1억 5,760)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
                 수익 2억 − 비용·이자 약 2,615만원 = <strong>1억 7,385만원</strong><br/>
                 <span style={{ color: 'var(--muted)' }}>ROE = 1억 7,385 ÷ 1억 5,760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>110.3%</strong>
@@ -340,7 +340,7 @@ export default function RealEstatePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['보유 기간', '세율', '비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -361,28 +361,28 @@ export default function RealEstatePage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px', marginTop: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--red-600)', fontWeight: 700, marginBottom: '8px' }}>다주택 중과 (조정대상지역)</p>
+              <p style={{ fontSize: '13px', color: 'var(--red-600)', fontWeight: 700, marginBottom: '8px' }}>다주택 중과 (조정대상지역)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
                 2주택 → <strong style={{ color: 'var(--orange-600)' }}>기본세율 +20%p</strong><br/>
                 3주택 이상 → <strong style={{ color: 'var(--red-600)' }}>기본세율 +30%p</strong><br/>
-                <span style={{ color: 'var(--muted)', fontSize: '12px' }}>
+                <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   2022.5.10~2026.5.9 한시 중과 배제(유예) 후 연장 없이 종료되어 2026.5.10부터 다시 적용됩니다.
                   2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있습니다.
                 </span>
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>1세대 1주택 비과세</p>
+              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>1세대 1주택 비과세</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
                 2년 이상 보유 시 양도가액 <strong style={{ color: 'var(--accent)' }}>12억원 이하 비과세</strong><br/>
-                <span style={{ color: 'var(--muted)', fontSize: '12px' }}>
+                <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   2017.8.3 이후 조정대상지역에서 취득한 주택은 2년 이상 거주 요건이 추가됩니다.
                   12억원 초과 고가주택은 초과 비율만큼의 양도차익만 과세됩니다.
                 </span>
               </p>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 2026년 6월 기준. 장기보유특별공제·감면 등에 따라 실제 세액은 달라지며, 본 계산기는 양도소득세를 반영하지 않습니다. 출처:{' '}
             <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2312&cntntsId=7711" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>국세청 — 양도소득세 세율</a>,{' '}
             <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148959488" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>대한민국 정책브리핑 — 다주택자 양도세 중과 유예 종료(2026.2)</a>.
@@ -437,7 +437,7 @@ export default function RealEstatePage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

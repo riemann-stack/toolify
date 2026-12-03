@@ -66,7 +66,7 @@ const EXAM = { total: 800, hours: 2, perMin: 2 }
 const EXAM_LOAD = examLoad(EXAM.total, EXAM.hours, EXAM.perMin)
 const EXAM_MIN_DAYS = examMinDays(EXAM_LOAD, EXAM.hours)
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -165,7 +165,7 @@ export default function ReviewIntervalPage() {
           <div style={codeBox}>
             <div><span style={{ color: 'var(--muted)' }}># 그래프용 단순 모델</span></div>
             <div>R(t) = e^(−t/S) × 100</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>R: 기억 유지율(%) · t: 마지막 복습 후 일수 · S: 기억 안정도(처음 {CURVE_BASE_STABILITY}일, 복습할 때마다 ×{CURVE_GROWTH})</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>R: 기억 유지율(%) · t: 마지막 복습 후 일수 · S: 기억 안정도(처음 {CURVE_BASE_STABILITY}일, 복습할 때마다 ×{CURVE_GROWTH})</div>
           </div>
           <p className="g-p">
             이 모델에서 복습하지 않으면 7일 뒤 유지율은 약 {Math.round(retention(7))}%까지 떨어지고, 복습할 때마다 곡선이 100%로 돌아가며 기울기가 완만해집니다.
@@ -417,7 +417,7 @@ export default function ReviewIntervalPage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

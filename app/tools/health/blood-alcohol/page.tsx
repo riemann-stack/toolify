@@ -122,7 +122,7 @@ export default function BloodAlcoholPage() {
             Widmark 공식
           </h2>
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: 'var(--radius-card)', padding: '20px 22px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '10px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Blood Alcohol Concentration</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '10px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Blood Alcohol Concentration</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: 'clamp(16px, 3vw, 18px)', fontWeight: 700, color: 'var(--text)', lineHeight: 1.6, marginBottom: '12px' }}>
               BAC(g/dL) = 알코올(g) ÷ (체중(kg) × r × 10)
             </p>
@@ -169,13 +169,13 @@ export default function BloodAlcoholPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: color as string, fontWeight: 700, fontFamily: 'var(--font-sans)' }}>{bac}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: color as string, fontWeight: 600 }}>{level}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{desc}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{desc}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             ※ 음주운전 기준은 도로교통법 제44조제4항(BAC 0.03% 이상 — {fmtLawDate(DRUNK_DRIVING_LAW_SINCE, 'ym')} 0.05→0.03 강화), 면허 정지·취소는 제93조와 시행규칙 별표28, 형사처벌은 제148조의2에 따릅니다. {DRUNK_DRIVING_REPEAT_WINDOW_YEARS}년 안에 다시 위반하면 가중처벌됩니다({REPEAT_TEXT}). 면허 결격기간은 BAC가 아니라 위반 횟수와 사고 여부로 정해집니다(제82조: {DQ_TEXT}). 음주운전으로 사람을 숨지게 하면 <strong style={{ color: 'var(--danger)' }}>무기징역까지 가능</strong>합니다. 세부 처분은 사안에 따라 달라질 수 있어 공식 기준을 확인하세요.
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function BloodAlcoholPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             최고 BAC 약 {CUMUL.peakBAC.toFixed(2)}({CUMUL_PEAK_LEVEL}). 0.03 미만 추정 시각은 {fmtTimeMin(CUMUL.suspendClearMin)}, 완전 분해 추정은 {fmtTimeMin(CUMUL.zeroMin)}입니다. {EX_WEIGHT}kg 남성·보통 식사 기준 (시간 흐름 누적 추정).
             표준잔은 나라·기관마다 정의가 달라(국내 자료에서도 7~10g) 본 도구는 1잔=알코올 8g으로 환산합니다.
           </p>
@@ -359,7 +359,7 @@ export default function BloodAlcoholPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 복용 중인 약과 알코올의 상호작용은 약사·의사에게 확인하세요. 식품의약품안전처 종합상담센터: 1577-1255
           </p>
         </div>
@@ -385,7 +385,7 @@ export default function BloodAlcoholPage() {
             <li>음주운전 목격 신고 112 · 응급 119</li>
             <li>음주 문제 상담: 정신건강 위기상담 1577-0199</li>
           </ul>
-          <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
             <strong>주요 근거</strong> — 음주운전 처벌 기준: 도로교통공단·경찰청·찾기쉬운 생활법령정보 / 표준잔·위험 음주: NIAAA·WHO / 아세트알데히드·ALDH2·음주 암 위험: 국가암정보센터·WHO IARC·Brooks 외 2009. 법령·의학 기준은 개정될 수 있으니 공식 출처를 확인하세요.
           </p>
         </Callout>
@@ -407,7 +407,7 @@ export default function BloodAlcoholPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}
