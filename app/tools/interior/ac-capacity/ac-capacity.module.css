@@ -320,7 +320,7 @@
   .floorBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .flLow      { border-color: rgba(16,185,129,0.40); }
-.flMid      { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.flMid      { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .flHigh     { border-color: rgba(234,88,12,0.40); }
 .flTop      { border-color: rgba(220,38,38,0.40); }
 .flBasement { border-color: rgba(155,89,182,0.40); }
@@ -358,7 +358,7 @@
   .insBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .insNew      { border-color: rgba(16,185,129,0.40); }
-.insNormal   { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.insNormal   { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .insOld      { border-color: rgba(234,88,12,0.40); }
 .insExpanded { border-color: rgba(220,38,38,0.40); }
 .insGlass    { border-color: rgba(255,70,70,0.40); }
