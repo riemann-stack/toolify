@@ -215,65 +215,66 @@ export default function SchengenClient() {
         쉥겐 회원국·규정은 변경될 수 있으며, 장기비자·거주허가 보유 시 별도 규칙이 적용됩니다. <strong>최종 입·출국 허가는 현지 입국심사관의 재량</strong>이며 본 계산은 참고용입니다.
       </Disclaimer>
 
-      {/* 기준일 */}
+      {/* 입력 — 기준일·출입국 기록을 카드 한 장에 (두 장이면 휴대폰에서 결과가 1,000px 가까이 밀렸다, 2026-12) */}
       <div className={s.card}>
-        <span className={s.cardLabel}>기준일</span>
+        {/* 기준일 — 이름표 옆 칸 + [오늘] */}
         <div className={s.refRow}>
+          <label className={s.refLabel} htmlFor="sg-ref">기준일</label>
           <input
+            id="sg-ref"
             className={s.input}
             type="date"
             value={refDate}
             onChange={(e) => setRefDate(e.target.value)}
-            aria-label="기준일"
           />
           <button type="button" className={s.todayBtn} onClick={() => setRefDate(todayStr())}>오늘</button>
         </div>
         <p className={s.hintText}>이 날짜 기준 직전 180일을 계산합니다. 미래 여행 계획 시 <strong>입국 예정일</strong>로 바꿔보세요.</p>
-      </div>
 
-      {/* 출입국 기록 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>출입국 기록 (쉥겐 입·출국)</span>
-        <div className={s.stayList}>
-          {stays.map((st, i) => {
-            const a = isoToDay(st.entry)
-            const b = isoToDay(st.exit)
-            const dur = a !== null && b !== null && b >= a ? b - a + 1 : null
-            const bad = (st.entry !== '' && a === null) || (st.exit !== '' && b === null) || (a !== null && b !== null && b < a)
-            const ongoing = a !== null && st.exit === '' && calc !== null && a <= calc.refDay  // 출국일 미정 → 기준일까지 체류 중으로 계산됨
-            const needExit = a !== null && st.exit === '' && calc !== null && a > calc.refDay  // 기준일 이후 입국 예정 → 출국 예정일이 있어야 계산
-            return (
-              <div key={st.id} className={s.stayRow}>
-                <div className={s.stayFields}>
-                  <div className={s.stayField}>
-                    <label className={s.fieldLabel} htmlFor={`sg-entry-${st.id}`}>입국일</label>
-                    <input id={`sg-entry-${st.id}`} className={s.input} type="date" value={st.entry} onChange={(e) => updateStay(st.id, 'entry', e.target.value)} />
+        {/* 출입국 기록 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>출입국 기록 (쉥겐 입·출국)</span>
+          <div className={s.stayList}>
+            {stays.map((st, i) => {
+              const a = isoToDay(st.entry)
+              const b = isoToDay(st.exit)
+              const dur = a !== null && b !== null && b >= a ? b - a + 1 : null
+              const bad = (st.entry !== '' && a === null) || (st.exit !== '' && b === null) || (a !== null && b !== null && b < a)
+              const ongoing = a !== null && st.exit === '' && calc !== null && a <= calc.refDay  // 출국일 미정 → 기준일까지 체류 중으로 계산됨
+              const needExit = a !== null && st.exit === '' && calc !== null && a > calc.refDay  // 기준일 이후 입국 예정 → 출국 예정일이 있어야 계산
+              return (
+                <div key={st.id} className={s.stayRow}>
+                  <div className={s.stayFields}>
+                    <div className={s.stayField}>
+                      <label className={s.fieldLabel} htmlFor={`sg-entry-${st.id}`}>입국일</label>
+                      <input id={`sg-entry-${st.id}`} className={s.input} type="date" value={st.entry} onChange={(e) => updateStay(st.id, 'entry', e.target.value)} />
+                    </div>
+                    <div className={s.stayField}>
+                      <label className={s.fieldLabel} htmlFor={`sg-exit-${st.id}`}>출국일</label>
+                      <input id={`sg-exit-${st.id}`} className={s.input} type="date" value={st.exit} onChange={(e) => updateStay(st.id, 'exit', e.target.value)} />
+                    </div>
                   </div>
-                  <div className={s.stayField}>
-                    <label className={s.fieldLabel} htmlFor={`sg-exit-${st.id}`}>출국일</label>
-                    <input id={`sg-exit-${st.id}`} className={s.input} type="date" value={st.exit} onChange={(e) => updateStay(st.id, 'exit', e.target.value)} />
+                  <div className={s.staySide}>
+                    <span className={`${s.durBadge} ${bad || needExit ? s.durBad : ''} ${ongoing ? s.durOngoing : ''}`}>
+                      {bad ? '날짜 오류' : dur !== null ? `${dur}일` : ongoing ? '체류 중' : needExit ? '출국일 필요' : '—'}
+                    </span>
+                    <button
+                      type="button"
+                      className={s.removeBtn}
+                      onClick={() => removeStay(st.id)}
+                      disabled={stays.length <= 1}
+                      aria-label={`기록 ${i + 1} 삭제`}
+                    >✕</button>
                   </div>
                 </div>
-                <div className={s.staySide}>
-                  <span className={`${s.durBadge} ${bad || needExit ? s.durBad : ''} ${ongoing ? s.durOngoing : ''}`}>
-                    {bad ? '날짜 오류' : dur !== null ? `${dur}일` : ongoing ? '체류 중' : needExit ? '출국일 필요' : '—'}
-                  </span>
-                  <button
-                    type="button"
-                    className={s.removeBtn}
-                    onClick={() => removeStay(st.id)}
-                    disabled={stays.length <= 1}
-                    aria-label={`기록 ${i + 1} 삭제`}
-                  >✕</button>
-                </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
+          <button type="button" className={s.addBtn} onClick={addStay}>＋ 기록 추가</button>
+          <p className={s.hintText}>
+            출국일을 비워 두면 <strong>기준일까지 체류 중</strong>으로 계산합니다. 출국 예정일이 정해져 있으면 입력하세요.
+          </p>
         </div>
-        <button type="button" className={s.addBtn} onClick={addStay}>＋ 기록 추가</button>
-        <p className={s.hintText}>
-          출국일을 비워 두면 <strong>기준일까지 체류 중</strong>으로 계산합니다. 출국 예정일이 정해져 있으면 입력하세요.
-        </p>
       </div>
 
       {/* 결과 */}
