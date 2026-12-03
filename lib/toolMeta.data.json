@@ -471,8 +471,8 @@
  },
  "/tools/art/vocal-range": {
   "slug": "/tools/art/vocal-range",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
   "basis": "음이름↔주파수 = 12평균율·A4 440Hz(ISO 16) · MIDI = 69 + 12·log₂(f/440) · 옥타브는 국제 표기(C4 = 가운데 도)와 한국 대중음악 관행(국제 옥타브 − 2)을 병기 · 성부 음역은 교재 관행값이라 자료마다 1~2음 차이",
   "sources": [
    {
@@ -496,6 +496,15 @@
     "href": "https://github.com/ianprime0509/pitchy"
    }
   ],
+  "verified": {
+   "cases": 52,
+   "scope": "합성 음 음높이·옥타브 확인·떨림 평균·안정 음 판정·성부 분류·곡 키 맞춤",
+   "full": false,
+   "tests": [
+    "tests/vocal-pitch.test.mts"
+   ],
+   "date": "2026-12-03"
+  },
   "ymyl": false,
   "hasResult": true
  },
@@ -1632,8 +1641,8 @@
  },
  "/tools/dev/network-test": {
   "slug": "/tools/dev/network-test",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
   "basis": "LTE·5G 평균: 과기정통부·NIA 2025 통신서비스 품질평가 (2025.12.30 발표)",
   "sources": [
    {
