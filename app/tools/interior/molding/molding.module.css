@@ -304,7 +304,7 @@
 .matLabel { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 .matPvc       { border-color: rgba(16,185,129,0.40); }
-.matMdf       { border-color: var(--accent); }
+.matMdf       { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .matWood      { border-color: rgba(155,89,182,0.40); }
 .matGypsum    { border-color: rgba(161,98,7,0.40); }
 .matStyrene   { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
@@ -380,7 +380,7 @@
   .lossBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .lossSafe { border-color: rgba(16,185,129,0.40); }
-.lossStd  { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
 .lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
