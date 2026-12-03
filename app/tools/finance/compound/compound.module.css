@@ -126,8 +126,10 @@
 .optionRow5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .optionRow6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 @media (max-width: 540px) {
-  .optionRow4, .optionRow5, .optionRow6 { grid-template-columns: repeat(2, 1fr); }
+  .optionRow5, .optionRow6 { grid-template-columns: repeat(2, 1fr); }
 }
+/* 복리 주기 네 칸('분기복리'가 가장 긺)은 360px에서도 한 줄 — 예전 2×2 (2026-12) */
+.optionRow4 > .optionBtn { white-space: nowrap; padding-left: 2px; padding-right: 2px; }
 .optionBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -596,3 +598,22 @@
   font-family: var(--font-sans);
 }
 .emptyTitle { font-size: 15px; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+/* ─── 카드 하나 안의 구분 섹션 (휴대폰 입력 줄이기 2026-12) ─── */
+.sec {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+/* 수익률 연/월 고르기 — 입력칸 옆 두 칸 */
+.rateTypeSeg { display: grid; grid-template-columns: repeat(2, auto); gap: 4px; flex-shrink: 0; }
+.rateTypeSeg > .optionBtn { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .cardLabel { margin-bottom: 10px; }
+  /* 빠른 선택 칩: 한 줄 같은 폭 칸 (예전 줄바꿈으로 두 줄) */
+  .chipGrid4, .chipGrid5 { display: grid; gap: 6px; }
+  .chipGrid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chipGrid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .chipGrid4 > .chip, .chipGrid5 > .chip { padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+}
