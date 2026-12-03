@@ -22,15 +22,15 @@
 .rhEmpty { display: grid; place-items: center; min-height: 176px; border-radius: var(--radius-m); background: var(--bg3); text-align: center; font-size: 15px; color: var(--muted); }
 /* 내역표 */
 .rhTable { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--divider); }
-.rhTableCap { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; font-size: 15px; font-weight: 700; color: var(--text); }
-.rhTableCap span { font-size: 12px; font-weight: 500; color: var(--muted); }
+.rhTableCap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; row-gap: 2px; margin-bottom: 4px; font-size: 15px; font-weight: 700; color: var(--text); }
+.rhTableCap span { font-size: 13px; font-weight: 500; color: var(--muted); }
 .rhTable table { width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-.rhTable thead th { padding: 10px 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.rhTable thead th { padding: 10px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .rhTable tbody th, .rhTable td { padding: 12px 0; text-align: right; color: var(--text-body); border-bottom: 1px solid var(--divider); white-space: nowrap; }
 .rhTable th + th, .rhTable th + td, .rhTable td + td { padding-left: 16px; }
 .rhTable thead th:first-child, .rhTable tbody th { text-align: left; white-space: normal; }
 .rhTable tbody th { color: var(--text); font-weight: 500; }
-.rhTable tbody th small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.rhTable tbody th small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .rhTable i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; vertical-align: 2px; }
 .rhSum th, .rhSum td { border-top: 1px solid var(--border-hover); border-bottom: 0; font-weight: 600; color: var(--text); }
 .rhNet th, .rhNet td { border-bottom: 0; padding-top: 12px; font-size: 15px; font-weight: 700; color: var(--accent-ink); }
