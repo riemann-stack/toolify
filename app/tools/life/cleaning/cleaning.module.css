@@ -10,12 +10,13 @@
 }
 .cardLabel {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  margin-bottom: 10px;
 }
+/* 입력 카드 안 구역 — 구분선으로 나눔 (상황 / 물 용량) */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* ── 안전 카드 ── */
 .safetyCard {
@@ -58,10 +59,13 @@
 .sitPlace { font-size: 15px; font-weight: 700; color: var(--text); }
 .sitStain { font-size: 14px; color: var(--muted); }
 
-/* ── 용량 입력 ── */
+/* ── 용량 입력 — 이름표 왼쪽 + 짧은 칸 오른쪽 ── */
 .volRow { display: flex; align-items: center; gap: 8px; }
+.volLabel { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
 .input {
-  flex: 1;
+  flex: 0 1 140px;
+  min-width: 0;
+  text-align: right;
   appearance: none;
   -webkit-appearance: none;
   box-sizing: border-box;
@@ -78,7 +82,10 @@
 .input:focus { border-color: var(--accent); }
 .unit { font-size: 15px; color: var(--muted); font-weight: 600; }
 .presetRow { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+/* 칩 40px + 위아래 2px 누름 영역 */
 .preset {
+  position: relative;
+  min-height: 40px;
   appearance: none;
   -webkit-appearance: none;
   background: var(--bg3);
@@ -91,6 +98,7 @@
   cursor: pointer;
   font-family: var(--font-sans);
 }
+.preset::after { content: ''; position: absolute; inset: -2px 0; }
 .presetActive { background: var(--accent-strong); color: #fff; border-color: var(--accent); }
 
 /* ── 결과 ── */
@@ -173,7 +181,17 @@
 
 /* 모바일: 상황 카드 2열로 축약(스크롤 단축) */
 @media (max-width: 480px) {
-  .sitGrid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .sitBtn { padding: 10px 11px; }
-  .sitStain { font-size: 13px; }
+  .sitGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .sitBtn { padding: 8px 10px; gap: 0; }
+  .sitPlace { line-height: 1.4; }
+  .sitStain { font-size: 13px; line-height: 1.4; }
+  /* 칩 세 개 한 줄(360px) */
+  .presetRow { flex-wrap: nowrap; }
+  .preset { flex: 1 1 auto; padding: 7px 8px; white-space: nowrap; }
+}
+
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card, .result { padding: 16px 14px; }
+  .safetyCard { padding: 16px 14px; }
 }
