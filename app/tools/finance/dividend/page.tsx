@@ -33,6 +33,8 @@ const PRINCIPAL_ROWS = [300_000, 500_000, 1_000_000, 2_000_000, 3_000_000, 5_000
 const EX_PRINCIPAL_100 = formatEok(requiredPrincipal(1_000_000, EX_YIELD, GEN_PCT, 100))
 /** 종합과세 한도(연 2,000만)에 닿는 원금 — 배당수익률 y% → 금융소득 ÷ 수익률 (천만 단위 반올림) */
 const EX_THRESHOLD_PRINCIPAL = formatEok(Math.round(COMPREHENSIVE_TAX_THRESHOLD / (EX_YIELD / 100) / 10_000_000) * 10_000_000)
+/** 같은 경계를 만원 미만 버림으로 — '4억 4,444만원' (종합과세 경계 표 아래 주석) */
+const EX_THRESHOLD_PRINCIPAL_EXACT = formatEok(COMPREHENSIVE_TAX_THRESHOLD / (EX_YIELD / 100))
 const SAFE_PRINCIPALS = [4, 4.5, 5, 6, 7]
   .map((y, i) => `${y}%: 약 ${+(COMPREHENSIVE_TAX_THRESHOLD / (y / 100) / 100_000_000).toFixed(1)}억${i === 0 ? '까지' : ''}`)
   .join(', ')
@@ -225,7 +227,7 @@ export default function DividendPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
-            * 배당수익률 4.5% 기준, 투자 원금 <strong style={{ color: 'var(--text)' }}>약 4억 4,444만원 이상</strong>이면 종합과세 구간 진입을 검토해야 합니다. ISA·연금저축 등 절세 계좌 활용 권장 — 본 도구의 「절세 계좌」 탭 참고.
+            * 배당수익률 {EX_YIELD}% 기준, 투자 원금 <strong style={{ color: 'var(--text)' }}>약 {EX_THRESHOLD_PRINCIPAL_EXACT} 이상</strong>이면 종합과세 구간 진입을 검토해야 합니다. ISA·연금저축 등 절세 계좌 활용 권장 — 본 도구의 「절세 계좌」 탭 참고.
             세율은 금융소득 금액만으로 정해지지 않습니다. 다른 소득이 없으면 비교과세 때문에 실제 부담이 {GEN_PCT}% 근처에 머무는 경우가 많고, 근로소득이 크면 초과분이 높은 구간에 얹힙니다.
           </p>
 
