@@ -27,7 +27,7 @@ const card: React.CSSProperties = {
 }
 
 const th: React.CSSProperties = {
-  padding: '9px 10px', textAlign: 'left', fontSize: '11px', fontWeight: 700,
+  padding: '9px 10px', textAlign: 'left', fontSize: '13px', fontWeight: 700,
   color: 'var(--muted)', letterSpacing: '0.04em', borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)', whiteSpace: 'nowrap',
 }
@@ -341,7 +341,7 @@ export default function PrintResolutionPage() {
         ].map((t, i) => (
           <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
             <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
           </Link>
         ))}
       </div>

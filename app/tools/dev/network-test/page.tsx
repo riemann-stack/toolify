@@ -43,7 +43,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -317,7 +317,7 @@ export default function NetworkTestPage() {
                     <tr key={r[0]}>
                       <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600 }}>{r[0]}</th>
                       <td style={{ ...cell, fontWeight: 700 }}>{r[1]}</td>
-                      <td style={{ ...cell, color: 'var(--muted)', fontSize: 12 }}>{r[2]}</td>
+                      <td style={{ ...cell, color: 'var(--muted)', fontSize: 13 }}>{r[2]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -340,7 +340,7 @@ export default function NetworkTestPage() {
             ].map((b) => (
               <div key={b.env} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${b.color} 30%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: b.color, fontWeight: 700, marginBottom: '6px' }}>{b.env}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{b.tips}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{b.tips}</p>
               </div>
             ))}
           </div>
@@ -385,27 +385,27 @@ export default function NetworkTestPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/date/server-time" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>실시간 서버 시간</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅·수강신청 정시</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅·수강신청 정시</div>
             </Link>
             <Link href="/tools/dev/http-status" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>HTTP 상태 코드 검색기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>429·503 의미 확인</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>429·503 의미 확인</div>
             </Link>
             <Link href="/tools/dev/curl" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>cURL 변환기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>API 요청 디버깅</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>API 요청 디버깅</div>
             </Link>
             <Link href="/tools/dev/url-encode" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>URL 인코더/디코더</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>UTM·추적 파라미터</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>UTM·추적 파라미터</div>
             </Link>
             <Link href="/tools/life/pomodoro" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>뽀모도로 타이머</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>집중 모드</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>집중 모드</div>
             </Link>
             <Link href="/tools/health/caffeine" style={{ ...card, display: 'block', textDecoration: 'none' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>카페인 잔존량 트래커</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅 직전 컨디션</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅 직전 컨디션</div>
             </Link>
           </div>
         </section>

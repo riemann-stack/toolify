@@ -277,7 +277,7 @@ export default function ColorPage() {
                   <tr key={p.name} style={rowStyle(i)}>
                     <th scope="row" style={{ ...td, fontWeight: 600, textAlign: 'left', whiteSpace: 'nowrap' }}>{p.name}</th>
                     <td style={{ ...tdMuted, whiteSpace: 'nowrap' }}>{p.rule}</td>
-                    <td style={{ ...td, ...mono, fontSize: 12 }}>
+                    <td style={{ ...td, ...mono, fontSize: 13 }}>
                       {p.hexes.map(h => (
                         <span key={h} style={{ display: 'inline-block', marginRight: 8, whiteSpace: 'nowrap' }}><span style={swatch(h)} aria-hidden="true" />{h}</span>
                       ))}
@@ -299,7 +299,7 @@ export default function ColorPage() {
           <p className="g-p">
             Tailwind, shadcn/ui, MUI, Chakra 같은 디자인 시스템은 색을 이름 붙인 변수(토큰)로 관리합니다. 본 도구는 한 색상에서 11단계 스케일과 여러 형식의 CSS 변수를 자동 생성합니다.
           </p>
-          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '14px 16px', ...mono, fontSize: '12px', color: 'var(--text)', overflow: 'auto', lineHeight: 1.8, margin: '0 0 12px' }}>{`:root {
+          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '14px 16px', ...mono, fontSize: '13px', color: 'var(--text)', overflow: 'auto', lineHeight: 1.8, margin: '0 0 12px' }}>{`:root {
   /* ${BASE_HEX} 입력 시 실제 생성 예시 (일부) */
   --color-primary-50:  ${scaleHex(50)};
   --color-primary-500: ${scaleHex(500)};  /* 명도 정규화 단계 (L 50%) */
@@ -376,7 +376,7 @@ export default function ColorPage() {
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

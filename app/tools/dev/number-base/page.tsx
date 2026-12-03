@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
   keywords: ['진법변환기', '2진수', '8진수', '10진수', '16진수', '진법변환', '비트연산', 'ASCII', '2의보수', 'binary', 'hex', '진법계산', '비트마스크'],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const thR: React.CSSProperties = { ...th, textAlign: 'right' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const tdMono: React.CSSProperties = { ...td, fontFamily: 'var(--font-mono)' }
@@ -159,7 +159,7 @@ export default function NumberBasePage() {
                     <td style={td}>{r.base}진수</td>
                     <td style={tdR}>{r.dec}</td>
                     <td style={{ ...tdMono, color: 'var(--accent-ink)' }}>{r.hex}</td>
-                    <td style={{ ...tdMono, fontSize: '12px', color: 'var(--muted)', wordBreak: 'break-all' }}>{r.bin}</td>
+                    <td style={{ ...tdMono, fontSize: '13px', color: 'var(--muted)', wordBreak: 'break-all' }}>{r.bin}</td>
                   </tr>
                 ))}
               </tbody>
@@ -202,7 +202,7 @@ export default function NumberBasePage() {
                   <tr key={i} style={rowStyle(i)}>
                     <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 700 }}>{r.f}</td>
                     <td style={{ ...tdMono, whiteSpace: 'nowrap' }}>{r.s}</td>
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.a}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.a}</td>
                   </tr>
                 ))}
               </tbody>
@@ -267,7 +267,7 @@ export default function NumberBasePage() {
                   <tr key={r.w} style={rowStyle(i)}>
                     <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.w}-bit ({r.w / 8}B)</td>
                     <td style={tdR}>{r.umax}</td>
-                    <td style={{ ...tdMono, fontSize: '12px' }}>0x{r.hex}</td>
+                    <td style={{ ...tdMono, fontSize: '13px' }}>0x{r.hex}</td>
                     <td style={tdR}>{r.smin}</td>
                     <td style={tdR}>{r.smax}</td>
                   </tr>
@@ -448,7 +448,7 @@ export default function NumberBasePage() {
                   <tr key={i} style={rowStyle(i)}>
                     <td style={{ ...tdMono, color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.o}</td>
                     <td style={td}>{r.d}</td>
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.u}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.u}</td>
                   </tr>
                 ))}
               </tbody>
@@ -487,9 +487,9 @@ export default function NumberBasePage() {
               { range: '127',    label: 'DEL',          c: 'var(--danger)', d: '천공 테이프의 구멍을 모두 뚫어 글자를 지우던 흔적' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: g.c, fontWeight: 800, marginBottom: 2 }}>{g.range}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: g.c, fontWeight: 800, marginBottom: 2 }}>{g.range}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{g.label}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -530,7 +530,7 @@ export default function NumberBasePage() {
                   <tr key={i} style={rowStyle(i)}>
                     <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.l}</td>
                     <td style={tdMono}>{r.h}</td>
-                    <td style={{ ...tdMono, fontSize: 12 }}>{r.b}</td>
+                    <td style={{ ...tdMono, fontSize: 13 }}>{r.b}</td>
                     <td style={tdMono}>{r.o}</td>
                   </tr>
                 ))}
@@ -575,7 +575,7 @@ export default function NumberBasePage() {
                 }}
               >
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -208,7 +208,7 @@ export default function VocalRangePage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.kr}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{r.midi}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{r.hz}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.memo}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.memo}</td>
                   </tr>
                 ))}
               </tbody>
@@ -276,10 +276,10 @@ export default function VocalRangePage() {
               <tbody>
                 {EXAMPLES.map((ex, i) => (
                   <tr key={ex.label} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{ex.label}<br /><span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 12 }}>{ex.krLow} ~ {ex.krHigh}</span></td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{ex.label}<br /><span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13 }}>{ex.krLow} ~ {ex.krHigh}</span></td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', whiteSpace: 'nowrap' }}>{ex.semis}반음</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{ex.male} / {ex.female}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>
                       {ex.top}
                       <br />음역에 들어오는 곡 {ex.fitCount}곡(데이터 {SONG_COUNT}곡 중, 원키 {ex.exactCount}곡)
                     </td>
@@ -311,7 +311,7 @@ export default function VocalRangePage() {
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{m.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{m.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{m.desc}</p>
               </div>
             ))}
           </div>
@@ -370,7 +370,7 @@ export default function VocalRangePage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

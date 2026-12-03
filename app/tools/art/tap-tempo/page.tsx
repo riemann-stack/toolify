@@ -70,7 +70,7 @@ export default function TapTempoPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 20%, transparent)', borderRadius: 'var(--radius-card)', padding: '20px 22px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>BPM 계산 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>BPM 계산 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.3px' }}>
               BPM = 60,000 ÷ 평균 간격(ms)
             </p>
@@ -146,9 +146,9 @@ export default function TapTempoPage() {
               { genre: '하드스타일·스피드코어', bpm: '150~',  color: 'var(--cat-art)', desc: '하드댄스, 스피드코어 — 너무 빠르면 강박만 세어 측정 후 2배' },
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${item.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '12px', color: item.color, fontWeight: 700, letterSpacing: '0.04em', marginBottom: '4px' }}>{item.genre}</p>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: 'var(--text)', marginBottom: '4px', letterSpacing: '-0.3px' }}>{item.bpm} <span style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.08em' }}>BPM</span></p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: item.color, fontWeight: 700, letterSpacing: '0.04em', marginBottom: '4px' }}>{item.genre}</p>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: 'var(--text)', marginBottom: '4px', letterSpacing: '-0.3px' }}>{item.bpm} <span style={{ fontSize: '13px', color: 'var(--muted)', letterSpacing: '0.08em' }}>BPM</span></p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function TapTempoPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '4px' }}>{item.n} {item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -282,7 +282,7 @@ export default function TapTempoPage() {
             (위 &lsquo;BPM이란?&rsquo;의 박 간격과 같은 값), 음표의 종류에 따라 추가로 나눕니다. 점음표(dotted)는 ×1.5, 셋잇단음표(triplet)는 ×⅔를 곱합니다.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 20%, transparent)', borderRadius: 'var(--radius-card)', padding: '20px 22px', textAlign: 'center', marginBottom: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>4분음표 딜레이 계산식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>4분음표 딜레이 계산식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.3px' }}>
               딜레이(ms) = 60,000 ÷ BPM
             </p>
@@ -297,9 +297,9 @@ export default function TapTempoPage() {
               { label: '16분음표',               formula: '60,000 ÷ BPM ÷ 4', example: '120BPM → 125ms' },
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--accent-ink)', marginBottom: '6px', fontWeight: 600 }}>{item.label}</p>
+                <p style={{ fontSize: '13px', color: 'var(--accent-ink)', marginBottom: '6px', fontWeight: 600 }}>{item.label}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', marginBottom: '4px', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{item.formula}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{item.example}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{item.example}</p>
               </div>
             ))}
           </div>
@@ -343,7 +343,7 @@ export default function TapTempoPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
             예: BPM 120의 8분음표 = 60,000 ÷ 120 × 0.5 = 250ms. 다른 BPM은 위 계산기의 [딜레이 계산] 탭에 입력하면 2분~16분음표 값이 자동 계산됩니다.
           </p>
         </div>
@@ -452,7 +452,7 @@ export default function TapTempoPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
             악기별로는 보컬 20~80ms, 기타 40~100ms, 드럼 5~50ms 범위가 통용되는 것으로 알려져 있습니다(<a href="https://www.izotope.com/en/learn/reverb-pre-delay" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-ink)' }}>iZotope 프리딜레이 가이드</a>, 2026-06 확인).
             프리딜레이를 박자에 꼭 맞출 필요는 없지만, 맞추고 싶다면 16분음표(60,000 ÷ BPM ÷ 4)나 32분음표(÷ 8) 값을 적용해 보세요 —
             [딜레이 계산] 탭의 16분음표 값을 절반으로 나누면 32분음표입니다.
@@ -505,7 +505,7 @@ export default function TapTempoPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

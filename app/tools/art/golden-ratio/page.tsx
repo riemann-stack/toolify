@@ -99,7 +99,7 @@ export default function GoldenRatioPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--accent-line)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>황금 비율 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>황금 비율 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.5px' }}>
               φ = (1 + √5) / 2
             </p>
@@ -179,9 +179,9 @@ export default function GoldenRatioPage() {
               { cat: '속설 · 기타', fact: false, title: '애플 로고·인체 배꼽 비율', desc: '애플 로고 디자이너는 "거의 프리핸드로 그렸다"며 황금비 사용을 부인했고, 배꼽 기준 1:1.618도 개인차가 커 인체 상수가 아님' },
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '11px', color: item.fact ? 'var(--success)' : 'var(--warning)', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '4px' }}>{item.cat}</p>
+                <p style={{ fontSize: '13px', color: item.fact ? 'var(--success)' : 'var(--warning)', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '4px' }}>{item.cat}</p>
                 <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>{item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -382,7 +382,7 @@ export default function GoldenRatioPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

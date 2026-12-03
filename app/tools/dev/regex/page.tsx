@@ -24,10 +24,10 @@ export const metadata = buildMetadata({
   ],
 })
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const ROW: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
-const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 12 }
+const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 13 }
 const codeStyle: React.CSSProperties = {
   background: 'var(--bg3)',
   padding: '2px 6px',
@@ -35,7 +35,7 @@ const codeStyle: React.CSSProperties = {
   fontFamily: 'var(--font-mono)',
   fontSize: '13px',
 }
-const PRE: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 'var(--radius-xs)', fontSize: 12, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-mono)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
+const PRE: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 'var(--radius-xs)', fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-mono)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
 
 const FAQ_LD = [
   {
@@ -195,7 +195,7 @@ export default function RegexPage() {
                 <th scope="row" style={{ ...TD, textAlign: 'left' }}><code style={codeStyle}>{r[0]}</code></th>
                 <td style={TD}>{r[1]}</td>
                 <td style={{ ...TD, ...MONO, color: 'var(--muted)' }}>{r[2]}</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -333,7 +333,7 @@ export default function RegexPage() {
                 <td style={{ ...TD, ...MONO, overflowWrap: 'anywhere', minWidth: 150 }}>{r.pattern}</td>
                 <td style={{ ...TD, ...MONO, whiteSpace: 'nowrap' }}>{r.example} <span style={{ color: r.exampleOk ? 'var(--success)' : 'var(--danger)' }}>{r.exampleOk ? '통과' : '거부'}</span></td>
                 <td style={{ ...TD, ...MONO, whiteSpace: 'nowrap' }}>{r.counter} <span style={{ color: r.counterOk ? 'var(--warning)' : 'var(--success)' }}>{r.counterOk ? '통과' : '거부'}</span></td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r.miss}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r.miss}</td>
               </tr>
             ))}
           </tbody>
@@ -391,7 +391,7 @@ export default function RegexPage() {
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>
         ))}
       </div>

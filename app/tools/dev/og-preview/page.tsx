@@ -25,10 +25,10 @@ export const metadata = buildMetadata({
 })
 
 const code: React.CSSProperties = { background: 'var(--bg3)', padding: '2px 6px', borderRadius: 'var(--radius-xs)', fontFamily: 'var(--font-mono)', overflowWrap: 'anywhere' }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top', lineHeight: 1.6 }
 const rowStyle = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
-const pre: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 6, fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--text)', overflowX: 'auto', marginBottom: '12px' }
+const pre: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 6, fontSize: 13, fontFamily: 'var(--font-mono)', color: 'var(--text)', overflowX: 'auto', marginBottom: '12px' }
 
 /* 1200×630 원본을 각 표시 비율로 중앙 크롭했을 때 잘리는 픽셀 — 빌드 시 계산 */
 const OG_W = 1200
@@ -147,9 +147,9 @@ export default function OgPreviewPage() {
               { t: '리다이렉트', d: '최종 URL 공유', desc: '단축 URL·여러 단계 리다이렉트보다 최종 주소를 직접 공유하는 편이 안전.' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px' }}>
-                <p style={{ fontSize: 12, color: 'var(--muted)', fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px', fontFamily: 'var(--font-sans)' }}>{g.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
               </div>
             ))}
           </div>
@@ -293,7 +293,7 @@ export const metadata = {
             ].map((tool, i) => (
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'block', color: 'inherit' }}>
                 <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
               </Link>
             ))}
           </div>

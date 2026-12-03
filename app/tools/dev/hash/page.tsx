@@ -24,10 +24,10 @@ export const metadata = buildMetadata({
   ],
 })
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const ROW: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
-const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 12 }
+const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 13 }
 const CODE: React.CSSProperties = { background: 'var(--bg3)', padding: '2px 6px', borderRadius: 'var(--radius-xs)', fontFamily: 'var(--font-mono)', fontSize: '0.9em' }
 
 const FAQ_LD = [
@@ -198,7 +198,7 @@ export default async function HashPage() {
                 <td style={{ ...TD, ...MONO }}>{v.bytesHex || '(없음)'}</td>
                 <td style={TD}>{v.byteLen}</td>
                 <td style={{ ...TD, ...MONO, color: 'var(--accent-ink)' }}>{v.sha256.slice(0, 16)}…</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{v.point}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{v.point}</td>
               </tr>
             ))}
           </tbody>
@@ -260,7 +260,7 @@ export default async function HashPage() {
                 <th scope="row" style={{ ...TD, textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>{r[0]}</th>
                 <td style={{ ...TD, color: 'var(--accent-ink)', fontWeight: 600 }}>{r[1]}</td>
                 <td style={{ ...TD, ...MONO }}>{r[2]}</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -325,7 +325,7 @@ export default async function HashPage() {
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>
         ))}
       </div>

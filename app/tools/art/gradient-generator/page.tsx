@@ -41,7 +41,7 @@ const rowStyle = (i: number): React.CSSProperties => ({ borderBottom: '1px solid
 const table: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '13px' }
 const pre: React.CSSProperties = {
   background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)',
-  padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text)',
+  padding: '12px 14px', fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--text)',
   overflowX: 'auto', margin: '0 0 16px', lineHeight: 1.7, whiteSpace: 'pre',
 }
 const mono: React.CSSProperties = { fontFamily: 'var(--font-mono)' }
@@ -196,7 +196,7 @@ export default function GradientGeneratorPage() {
                   <tr key={p.name} style={rowStyle(i)}>
                     <th scope="row" style={{ ...td, fontWeight: 600, textAlign: 'left', whiteSpace: 'nowrap' }}>
                       {p.name}
-                      <div style={{ ...mono, fontSize: 12, color: 'var(--muted)', fontWeight: 400, marginTop: 2 }}>
+                      <div style={{ ...mono, fontSize: 13, color: 'var(--muted)', fontWeight: 400, marginTop: 2 }}>
                         L {okL(p.a).toFixed(1)} → {okL(p.b).toFixed(1)}
                       </div>
                     </th>
@@ -205,7 +205,7 @@ export default function GradientGeneratorPage() {
                       return (
                         <td key={s.key} style={{ ...td, ...mono, whiteSpace: 'nowrap' }}>
                           <span style={swatch(hex)} aria-hidden="true" />{hex}
-                          <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>L {okL(hex).toFixed(1)}</div>
+                          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>L {okL(hex).toFixed(1)}</div>
                         </td>
                       )
                     })}
@@ -242,7 +242,7 @@ export default function GradientGeneratorPage() {
                 {TYPE_ROWS.map(([name, css, svg, swift, flutter], i) => (
                   <tr key={name} style={rowStyle(i)}>
                     <th scope="row" style={{ ...td, fontWeight: 700, textAlign: 'left', whiteSpace: 'nowrap' }}>{name}</th>
-                    <td style={{ ...td, ...mono, fontSize: 12 }}>{css}</td>
+                    <td style={{ ...td, ...mono, fontSize: 13 }}>{css}</td>
                     <td style={tdMuted}>{svg}</td>
                     <td style={tdMuted}>{swift}</td>
                     <td style={tdMuted}>{flutter}</td>

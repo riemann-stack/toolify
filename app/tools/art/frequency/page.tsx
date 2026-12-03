@@ -112,7 +112,7 @@ export default function FrequencyPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>핵심 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>핵심 공식</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {[
                 { label: 'Hz → MIDI',       formula: 'MIDI = 69 + 12 × log₂(Hz / 440)' },
@@ -121,7 +121,7 @@ export default function FrequencyPage() {
                 { label: '파장(cm)',        formula: 'λ = 34,300 cm/s ÷ Hz' },
               ].map(({ label, formula }) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 14px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--accent-ink)', fontWeight: 600, minWidth: 70, letterSpacing: '0.03em' }}>{label}</span>
+                  <span style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, minWidth: 70, letterSpacing: '0.03em' }}>{label}</span>
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text)', fontWeight: 700 }}>{formula}</span>
                 </div>
               ))}
@@ -476,7 +476,7 @@ export default function FrequencyPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

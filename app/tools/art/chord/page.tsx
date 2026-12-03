@@ -99,7 +99,7 @@ export default function ChordPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)' }}>{chord}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{notes}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{interval}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{interval}</td>
                   </tr>
                 ))}
               </tbody>
@@ -128,7 +128,7 @@ export default function ChordPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)' }}>{chord}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{notes}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{feature}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{feature}</td>
                   </tr>
                 ))}
               </tbody>
@@ -154,7 +154,7 @@ export default function ChordPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${c.color} 19%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: c.color, marginBottom: '6px' }}>{c.sym}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -200,7 +200,7 @@ export default function ChordPage() {
                     <td style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--text)' }}>{iv}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent-ink)' }}>{semi}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{note}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{used}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{used}</td>
                   </tr>
                 ))}
               </tbody>
@@ -248,7 +248,7 @@ export default function ChordPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{sel}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent-ink)' }}>{top}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{rel}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{rel}</td>
                   </tr>
                 ))}
               </tbody>
@@ -292,7 +292,7 @@ export default function ChordPage() {
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)' }}>{d.roman}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--text)' }}>{d.chord}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--muted)' }}>{d.notes}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: d.color, fontSize: 12, fontWeight: 600 }}>{d.func}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: d.color, fontSize: 13, fontWeight: 600 }}>{d.func}</td>
                   </tr>
                 ))}
               </tbody>
@@ -332,7 +332,7 @@ export default function ChordPage() {
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)' }}>{d.roman}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--text)' }}>{d.chord}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--muted)' }}>{d.notes}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{d.note}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{d.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -406,9 +406,9 @@ export default function ChordPage() {
                 <p style={{ fontSize: '14px', fontWeight: 700, color: p.color, marginBottom: '6px' }}>{p.name}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' }}>{p.deg}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>{p.ex}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{p.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{p.desc}</p>
                 {p.song && (
-                  <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--border)' }}>
                     <strong style={{ color: 'var(--text)' }}>대표곡</strong> · {p.song}
                   </p>
                 )}
@@ -489,7 +489,7 @@ export default function ChordPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', fontWeight: 800, color: 'var(--accent)' }}>{chord}</td>
                     <td style={{ padding: '10px 12px', fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{notes}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{desc}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{desc}</td>
                   </tr>
                 ))}
               </tbody>
@@ -522,7 +522,7 @@ export default function ChordPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

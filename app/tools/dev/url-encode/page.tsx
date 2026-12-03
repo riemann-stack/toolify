@@ -26,7 +26,7 @@ export const metadata = buildMetadata({
 })
 
 const tableStyle: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top', lineHeight: 1.6 }
 const tdMono: React.CSSProperties = { ...td, fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap' }
 const rowLine: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -262,8 +262,8 @@ export default function UrlEncodePage() {
             {TRACKING_GROUPS.map((g) => (
               <tr key={g.id} style={rowLine}>
                 <td style={{ ...td, fontWeight: 600, whiteSpace: 'nowrap' }}>{g.label}</td>
-                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{g.keys.join(' · ')}</td>
-                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--muted)' }}>
+                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '13px' }}>{g.keys.join(' · ')}</td>
+                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--muted)' }}>
                   {g.domainKeys ? `${g.domainKeys.keys.join(' · ')} (${g.domainKeys.domains.join(', ')})` : '—'}
                 </td>
               </tr>
@@ -282,19 +282,19 @@ export default function UrlEncodePage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/dev/json" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>JSON 포맷터</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             JSON 정렬·압축·유효성
           </p>
         </Link>
         <Link href="/tools/dev/regex" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>정규식 테스트기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             매칭·캡처·치환·치트시트
           </p>
         </Link>
         <Link href="/tools/dev/base64" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>Base64 인코더/디코더</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             텍스트 ↔ Base64·URL-safe
           </p>
         </Link>

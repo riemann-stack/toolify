@@ -40,7 +40,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -54,7 +54,7 @@ const badge = (ok: boolean): React.CSSProperties => ({
   border: `1px solid color-mix(in srgb, var(${ok ? '--success' : '--danger'}) 30%, transparent)`,
   borderRadius: 'var(--radius-xs)',
   padding: '2px 8px',
-  fontSize: '12px',
+  fontSize: '13px',
   fontWeight: 600,
 })
 
@@ -319,7 +319,7 @@ ${CLAMP_EX}
                   <tr key={row.step}>
                     <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--accent-ink)' }}>{row.step}</td>
                     <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, whiteSpace: 'nowrap' }}>{row.range}</td>
-                    <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--muted)' }}>{row.code}</td>
+                    <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--muted)' }}>{row.code}</td>
                   </tr>
                 ))}
               </tbody>
@@ -385,7 +385,7 @@ ${CLAMP_EX}
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px' }}>
               <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-ink)', marginBottom: '10px' }}>현행 방법 (aspect-ratio)</p>
               <div style={codeBox}>{`.box { aspect-ratio: 16 / 9; }`}</div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
                 <strong style={{ color: 'var(--success)' }}>장점</strong>: 직관적, 코드 단순, 자식 배치 자유<br />
                 <strong style={{ color: 'var(--danger)' }}>단점</strong>: IE 미지원
               </p>
@@ -400,7 +400,7 @@ ${CLAMP_EX}
   position: absolute;
   inset: 0;
 }`}</div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
                 <strong style={{ color: 'var(--success)' }}>장점</strong>: 모든 브라우저 지원<br />
                 <strong style={{ color: 'var(--danger)' }}>단점</strong>: 코드 복잡, absolute 포지셔닝 필요
               </p>
@@ -476,7 +476,7 @@ ${CLAMP_EX}
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}
