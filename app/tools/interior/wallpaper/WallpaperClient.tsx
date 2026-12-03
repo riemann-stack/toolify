@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react'
 import styles from './wallpaper.module.css'
 import { calcWallpaper, stripsPerRollOf, parseClamp, TRIM_M } from './wallpaperUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* ID 카운터 (모듈 레벨 — render purity 유지) */
 let _wpIdCounter = 0
@@ -56,19 +57,20 @@ function makeRoom(name: string): RoomInput {
 interface WallpaperType {
   id: string
   name: string
+  /** 한 줄 버튼에 쓰는 짧은 이름 (결과·견적에는 name) */
+  short: string
   width: number       // m
   rollLength: number  // m
   spec: string
   usage: string
   cls: string
-  badgeCls?: string
   defaultPrice: number  // 1롤 가격 (원)
 }
 const WALLPAPER_TYPES: WallpaperType[] = [
-  { id: 'silk',   name: '실크벽지', width: 1.06, rollLength: 15.6, spec: '폭 106cm × 길이 15.6m', usage: '주거용 일반', cls: 'wpSilk',   badgeCls: 'wpSilkBadge',   defaultPrice: 25000 },
-  { id: 'sturdy', name: '합지벽지', width: 0.93, rollLength: 17.75, spec: '폭 93cm × 길이 17.75m', usage: '저렴·셀프 입문', cls: 'wpSturdy', badgeCls: 'wpSturdyBadge', defaultPrice: 12000 },
-  { id: 'pvc',    name: 'PVC벽지', width: 1.06, rollLength: 15.6, spec: '폭 106cm × 길이 15.6m', usage: '욕실·주방 방수', cls: 'wpPvc',    badgeCls: 'wpPvcBadge',    defaultPrice: 40000 },
-  { id: 'custom', name: '직접 입력', width: 1.0,  rollLength: 15.0, spec: '폭·길이 직접',           usage: '',                cls: 'wpCustom',                          defaultPrice: 25000 },
+  { id: 'silk',   name: '실크벽지', short: '실크', width: 1.06, rollLength: 15.6, spec: '폭 106cm × 길이 15.6m', usage: '주거용 일반', cls: 'wpSilk',   defaultPrice: 25000 },
+  { id: 'sturdy', name: '합지벽지', short: '합지', width: 0.93, rollLength: 17.75, spec: '폭 93cm × 길이 17.75m', usage: '저렴·셀프 입문', cls: 'wpSturdy', defaultPrice: 12000 },
+  { id: 'pvc',    name: 'PVC벽지', short: 'PVC', width: 1.06, rollLength: 15.6, spec: '폭 106cm × 길이 15.6m', usage: '욕실·주방 방수', cls: 'wpPvc',    defaultPrice: 40000 },
+  { id: 'custom', name: '직접 입력', short: '직접 입력', width: 1.0,  rollLength: 15.0, spec: '폭·길이 직접',           usage: '',                cls: 'wpCustom',                          defaultPrice: 25000 },
 ]
 
 /* 가격대 프리셋 */
@@ -77,6 +79,14 @@ const PRICE_TIERS = [
   { id: 'normal',  label: '일반',     price: 25000 },
   { id: 'premium', label: '고급',     price: 45000 },
   { id: 'luxury',  label: '프리미엄', price: 80000 },
+]
+
+/* 로스율 — 한 줄 버튼(값) + 고른 값의 쓰임 한 줄 */
+const LOSS_OPTIONS = [
+  { v: 5,  label: '단색·작은 패턴',  cls: 'lossSafe' },
+  { v: 10, label: '한국 표준',        cls: 'lossStd' },
+  { v: 15, label: '큰 패턴',          cls: 'lossWarn' },
+  { v: 20, label: '셀프 + 큰 패턴',  cls: 'lossDanger' },
 ]
 
 /* 창문·문 프리셋 */
@@ -397,6 +407,12 @@ export default function WallpaperClient() {
   /* 평수 옵션 */
   const pyungOptions = [5, 7, 10, 12, 15, 18, 20, 22, 25, 28, 30, 33, 35, 40]
 
+  /* 접힌 '창문·문 차감' 요약 — 지금 계산에 쓰는 값 */
+  const winSummary = winPreset === 'custom'
+    ? (winCount > 0 ? `${winCount}개 ${winW}×${winH}m` : '없음')
+    : (OPENING_PRESETS.find(p => p.id === winPreset)?.label ?? '')
+  const doorSummary = doorW === 0.9 && doorH === 2.1 ? `${doorCount}개` : `${doorCount}개 ${doorW}×${doorH}m`
+
   /* ────────────────────────────── 렌더 ────────────────────────────── */
   return (
     <div className={styles.wrap}>
@@ -419,129 +435,140 @@ export default function WallpaperClient() {
         <button type="button" role="tab" aria-selected={tab === 'quote'} className={`${styles.tabBtn} ${tab === 'quote' ? styles.tabActive : ''}`}  onClick={() => switchTab('quote')}>비용 견적</button>
       </div>
 
-      {/* ────────────── 탭 1: 간편 계산 ────────────── */}
-      {tab === 'simple' && (
-        <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}><span>방 크기</span></div>
-
-            <div className={styles.modeToggle}>
-              <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
-              <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
-            </div>
-
-            {sizeMode === 'pyung' ? (
-              <>
-                <select className={styles.pyungSelect} aria-label="방 크기 (평수 선택)" value={pyungCustom !== null ? 'custom' : pyung} onChange={e => {
-                  if (e.target.value === 'custom') { setPyungCustom('15') }
-                  else { setPyungCustom(null); setPyung(Number(e.target.value)) }
-                }}>
-                  {pyungOptions.map(p => <option key={p} value={p}>{p}평</option>)}
-                  <option value="custom">직접 입력…</option>
-                </select>
-                {pyungCustom !== null && (
-                  <div style={{ marginTop: 8 }}>
-                    <input
-                      className={styles.smallInput}
-                      aria-label="평수 직접 입력"
-                      type="number" inputMode="decimal"
-                      min={1}
-                      max={300}
-                      value={pyungCustom}
-                      onChange={e => setPyungCustom(e.target.value)}
-                    />
-                  </div>
-                )}
-                <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (가로·세로 정사각형 가정)</p>
-              </>
-            ) : (
-              <>
-                <div className={styles.dimRow}>
-                  <input className={styles.bigInput} aria-label="방 가로 (m)" type="number" inputMode="decimal" min={0.1} step={0.1} value={widthM} onChange={e => setWidthM(e.target.value)} />
-                  <span className={styles.dimSep}>×</span>
-                  <input className={styles.bigInput} aria-label="방 세로 (m)" type="number" inputMode="decimal" min={0.1} step={0.1} value={lengthM} onChange={e => setLengthM(e.target.value)} />
-                </div>
-                <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (≈ {fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평)</p>
-              </>
-            )}
-
-            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-              ※ 간편 계산은 <strong style={{ color: 'var(--text)' }}>한 공간(방 1개)</strong> 기준입니다 — 정사각형으로 가정하므로 칸막이 벽이 많은 <strong style={{ color: 'var(--text)' }}>아파트 전체</strong>보다 적게 나옵니다. 집 전체는 <strong style={{ color: 'var(--accent)' }}>[상세 계산]</strong> 탭에서 방·거실·주방을 각각 추가해 합산하세요.
-            </p>
-
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>천장 높이</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="천장 높이 (m)" type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
-              <span className={styles.unit}>m</span>
-            </div>
-            <div className={styles.pills}>
-              {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
-                <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>창문 · 문</span>
-              <span className={styles.cardLabelHint}>차감 면적</span>
-            </div>
-
-            <span className={styles.subLabel}>창문 — 빠른 선택</span>
-            <div className={styles.presetGrid}>
-              {OPENING_PRESETS.map(p => (
-                <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            {winPreset === 'custom' && (
-              <div className={styles.openingRow}>
-                <div>
-                  <span className={styles.subLabel}>창문 개수</span>
-                  <input className={styles.smallInput} aria-label="창문 개수" type="number" inputMode="decimal" min={0} value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
-                </div>
-                <div>
-                  <span className={styles.subLabel}>가로 (m)</span>
-                  <input className={styles.smallInput} aria-label="창문 가로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={winW} onChange={e => setWinW(n(e.target.value))} />
-                </div>
-                <div>
-                  <span className={styles.subLabel}>세로 (m)</span>
-                  <input className={styles.smallInput} aria-label="창문 세로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={winH} onChange={e => setWinH(n(e.target.value))} />
-                </div>
-              </div>
-            )}
-
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>문 (기본 0.9m × 2.1m)</span>
-            <div className={styles.openingRow}>
-              <div>
-                <span className={styles.subLabel}>개수</span>
-                <input className={styles.smallInput} aria-label="문 개수" type="number" inputMode="decimal" min={0} value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
-              </div>
-              <div>
-                <span className={styles.subLabel}>가로 (m)</span>
-                <input className={styles.smallInput} aria-label="문 가로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={doorW} onChange={e => setDoorW(n(e.target.value))} />
-              </div>
-              <div>
-                <span className={styles.subLabel}>세로 (m)</span>
-                <input className={styles.smallInput} aria-label="문 세로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={doorH} onChange={e => setDoorH(n(e.target.value))} />
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* ────────────── 공통: 벽지 종류 + 로스율 (탭 1·2 모두) ────────────── */}
+      {/* ────────────── 입력 — 방 크기·창문·문·벽지·로스율을 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) ────────────── */}
       {tab !== 'quote' && (
-        <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>벽지 종류</span>
-              <span className={styles.cardLabelHint}>한국 표준</span>
+        <div className={styles.card}>
+          {tab === 'simple' && (
+            <>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="wp-size-label">방 크기</span>
+                <span className={styles.secHint}>한 공간(방 1개) 기준</span>
+              </div>
+              <div className={styles.modeToggle} role="group" aria-labelledby="wp-size-label">
+                <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
+                <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
+              </div>
+
+              {/* 평수(또는 가로·세로)와 천장 높이를 한 줄에 */}
+              <div className={sizeMode === 'pyung' ? styles.dimGrid2 : styles.dimGrid3}>
+                {sizeMode === 'pyung' ? (
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="wp-pyung">평수</label>
+                    <select id="wp-pyung" className={styles.pyungSelect} value={pyungCustom !== null ? 'custom' : pyung} onChange={e => {
+                      if (e.target.value === 'custom') { setPyungCustom('15') }
+                      else { setPyungCustom(null); setPyung(Number(e.target.value)) }
+                    }}>
+                      {pyungOptions.map(p => <option key={p} value={p}>{p}평</option>)}
+                      <option value="custom">직접 입력…</option>
+                    </select>
+                    {pyungCustom !== null && (
+                      <input
+                        className={styles.smallInput}
+                        style={{ marginTop: 8 }}
+                        aria-label="평수 직접 입력"
+                        type="number" inputMode="decimal"
+                        min={1}
+                        max={300}
+                        value={pyungCustom}
+                        onChange={e => setPyungCustom(e.target.value)}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <div className={styles.field}>
+                      <label className={styles.fieldLabel} htmlFor="wp-width">가로 (m)</label>
+                      <input id="wp-width" className={styles.smallInput} type="number" inputMode="decimal" min={0.1} step={0.1} value={widthM} onChange={e => setWidthM(e.target.value)} />
+                    </div>
+                    <div className={styles.field}>
+                      <label className={styles.fieldLabel} htmlFor="wp-length">세로 (m)</label>
+                      <input id="wp-length" className={styles.smallInput} type="number" inputMode="decimal" min={0.1} step={0.1} value={lengthM} onChange={e => setLengthM(e.target.value)} />
+                    </div>
+                  </>
+                )}
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="wp-height">천장 높이 (m)</label>
+                  <input id="wp-height" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
+                </div>
+              </div>
+              <div className={styles.pills} role="group" aria-label="천장 높이 빠른 선택">
+                {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
+                  <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
+                ))}
+              </div>
+              <p className={styles.areaShow}>
+                {sizeMode === 'pyung'
+                  ? <>약 {fmt(tab1Dims.area)}㎡ (가로·세로 정사각형 가정)</>
+                  : <>약 {fmt(tab1Dims.area)}㎡ (≈ {fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평)</>}
+              </p>
+              <label className={styles.toggleRow}>
+                <input type="checkbox" checked={includeCeiling} onChange={e => setIncludeCeiling(e.target.checked)} />
+                <span>천장도 도배 (천장 면적 추가)</span>
+              </label>
+
+              {/* 창문·문 — 기본값(표준 창 1개·문 1개)이 있어 접어 둔다. 요약에 지금 값 */}
+              <details className={`ui-opts ${styles.opts}`}>
+                <summary>
+                  <span className="ui-optsL">창문·문 차감</span>
+                  <span className="ui-optsV">창문 <b>{winSummary}</b> · 문 <b>{doorSummary}</b></span>
+                  <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+                </summary>
+                <div className="ui-optsBody">
+                  <span className={styles.secLabel} id="wp-win-label" style={{ marginTop: 14 }}>창문</span>
+                  <div className={styles.presetGrid} role="group" aria-labelledby="wp-win-label">
+                    {OPENING_PRESETS.map(p => (
+                      <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  {winPreset === 'custom' && (
+                    <div className={styles.openingRow}>
+                      <div>
+                        <label className={styles.fieldLabel} htmlFor="wp-win-count">개수</label>
+                        <input id="wp-win-count" className={styles.smallInput} type="number" inputMode="decimal" min={0} value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
+                      </div>
+                      <div>
+                        <label className={styles.fieldLabel} htmlFor="wp-win-w">가로 (m)</label>
+                        <input id="wp-win-w" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={winW} onChange={e => setWinW(n(e.target.value))} />
+                      </div>
+                      <div>
+                        <label className={styles.fieldLabel} htmlFor="wp-win-h">세로 (m)</label>
+                        <input id="wp-win-h" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={winH} onChange={e => setWinH(n(e.target.value))} />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={styles.secHead} style={{ marginTop: 14 }}>
+                    <span className={styles.secLabel}>문</span>
+                    <span className={styles.secHint}>기본 0.9m × 2.1m</span>
+                  </div>
+                  <div className={styles.openingRow}>
+                    <div>
+                      <label className={styles.fieldLabel} htmlFor="wp-door-count">개수</label>
+                      <input id="wp-door-count" className={styles.smallInput} type="number" inputMode="decimal" min={0} value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
+                    </div>
+                    <div>
+                      <label className={styles.fieldLabel} htmlFor="wp-door-w">가로 (m)</label>
+                      <input id="wp-door-w" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={doorW} onChange={e => setDoorW(n(e.target.value))} />
+                    </div>
+                    <div>
+                      <label className={styles.fieldLabel} htmlFor="wp-door-h">세로 (m)</label>
+                      <input id="wp-door-h" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={doorH} onChange={e => setDoorH(n(e.target.value))} />
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </>
+          )}
+
+          {/* 벽지 종류 — 한 줄 버튼 4칸 + 고른 벽지 규격 한 줄 (예전엔 이름·규격·용도 세 줄 카드 4장이 한 열) */}
+          <div className={tab === 'simple' ? styles.sec : undefined}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="wp-type-label">벽지 종류</span>
+              <span className={styles.secHint}>한국 표준</span>
             </div>
-            <div className={styles.wallpaperGrid}>
+            <div className={styles.wallpaperGrid} role="group" aria-labelledby="wp-type-label">
               {WALLPAPER_TYPES.map(t => (
                 <button
                   key={t.id}
@@ -550,61 +577,46 @@ export default function WallpaperClient() {
                   className={`${styles.wallpaperCard} ${styles[t.cls]} ${wpId === t.id ? styles.wpActive : ''}`}
                   onClick={() => selectWallpaper(t.id)}
                 >
-                  <p className={styles.wpName}>{t.name}</p>
-                  <p className={styles.wpSpec}>{t.spec}</p>
-                  {t.usage && t.badgeCls && (
-                    <span className={`${styles.wpUsage} ${styles[t.badgeCls]}`}>{t.usage}</span>
-                  )}
+                  {t.short}
                 </button>
               ))}
             </div>
+            <p className={styles.secNote}>{wp.name} · {wp.spec}{wp.usage && <> · {wp.usage}</>}</p>
             {wpId === 'custom' && (
               <div className={styles.customWpRow}>
                 <div>
-                  <span className={styles.subLabel}>폭 (m)</span>
-                  <input className={styles.smallInput} aria-label="벽지 폭 (m)" type="number" inputMode="decimal" step={0.01} min={0.1} value={wpCustomW} onChange={e => setWpCustomW(e.target.value)} />
+                  <label className={styles.fieldLabel} htmlFor="wp-custom-w">폭 (m)</label>
+                  <input id="wp-custom-w" className={styles.smallInput} type="number" inputMode="decimal" step={0.01} min={0.1} value={wpCustomW} onChange={e => setWpCustomW(e.target.value)} />
                 </div>
                 <div>
-                  <span className={styles.subLabel}>1롤 길이 (m)</span>
-                  <input className={styles.smallInput} aria-label="벽지 1롤 길이 (m)" type="number" inputMode="decimal" step={0.1} min={1} value={wpCustomLen} onChange={e => setWpCustomLen(e.target.value)} />
+                  <label className={styles.fieldLabel} htmlFor="wp-custom-len">1롤 길이 (m)</label>
+                  <input id="wp-custom-len" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1} value={wpCustomLen} onChange={e => setWpCustomLen(e.target.value)} />
                 </div>
               </div>
             )}
           </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>로스율 (여유분)</span>
-              <span className={styles.cardLabelHint}>10% 표준 권장</span>
+          <div className={styles.sec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="wp-loss-label">로스율 (여유분)</span>
+              <span className={styles.secHint}>10% 표준 권장</span>
             </div>
-            <div className={styles.lossGrid}>
-              {[
-                { v: 5,  label: '단색·작은 패턴',  cls: 'lossSafe',   activeCls: 'lossActive' },
-                { v: 10, label: '한국 표준',        cls: 'lossStd',    activeCls: 'lossActive' },
-                { v: 15, label: '큰 패턴',          cls: 'lossWarn',   activeCls: 'lossActive' },
-                { v: 20, label: '셀프 + 큰 패턴',  cls: 'lossDanger', activeCls: 'lossActive' },
-              ].map(o => (
+            <div className={styles.lossGrid} role="group" aria-labelledby="wp-loss-label">
+              {LOSS_OPTIONS.map(o => (
                 <button
                   key={o.v}
                   type="button"
                   aria-pressed={lossPct === o.v}
-                  className={`${styles.lossBtn} ${styles[o.cls]} ${lossPct === o.v ? styles[o.activeCls] : ''}`}
+                  className={`${styles.lossBtn} ${styles[o.cls]} ${lossPct === o.v ? styles.lossActive : ''}`}
                   onClick={() => setLossPct(o.v)}
                 >
-                  <small>{o.v}%</small>
-                  {o.label}
+                  {o.v}%
                 </button>
               ))}
             </div>
-            {/* 천장 옵션은 간편 계산에만 적용 — 상세 탭은 방별 '천장도 도배'를 따로 사용 */}
-            {tab === 'simple' && (
-              <label className={styles.toggleRow}>
-                <input type="checkbox" checked={includeCeiling} onChange={e => setIncludeCeiling(e.target.checked)} />
-                <span>천장도 도배 (천장 면적 추가)</span>
-              </label>
-            )}
+            <p className={styles.secNote}>{lossPct}% — {LOSS_OPTIONS.find(o => o.v === lossPct)?.label}</p>
           </div>
-        </>
+        </div>
       )}
 
       {/* ────────────── 탭 1 결과 ────────────── */}
@@ -617,6 +629,11 @@ export default function WallpaperClient() {
               <p className={styles.heroSub}>{wp.name} 기준 (로스율 {lossPct}% 포함)</p>
             </div>
           </ResultBand>
+
+          {/* 한 공간 기준 안내 — 입력 칸 사이에서 결과 아래로 옮김 */}
+          <p className={styles.resultNote}>
+            ※ 간편 계산은 <strong style={{ color: 'var(--text)' }}>한 공간(방 1개)</strong> 기준입니다 — 정사각형으로 가정하므로 칸막이 벽이 많은 <strong style={{ color: 'var(--text)' }}>아파트 전체</strong>보다 적게 나옵니다. 집 전체는 <strong style={{ color: 'var(--accent)' }}>[상세 계산]</strong> 탭에서 방·거실·주방을 각각 추가해 합산하세요.
+          </p>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>면적 Breakdown</span></div>
@@ -882,67 +899,74 @@ export default function WallpaperClient() {
       {tab === 'quote' && (
         <>
           <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>견적 기준</span>
-              <span className={styles.cardLabelHint}>{`현재 ${usedRolls}롤 적용 (${quoteSource === 'detail' ? '상세' : '간편'} 계산 결과)`}</span>
-            </div>
-            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
-              {quoteSource === 'detail' ? '상세' : '간편'} 계산 결과 기준 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{usedRolls}롤</strong> · 시공 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(usedArea)}㎡</strong> ({fmt(usedPyung, 1)}평)
+            <span className={styles.secLabel}>견적 기준</span>
+            <p className={styles.quoteBasis}>
+              {quoteSource === 'detail' ? '상세' : '간편'} 계산 결과 기준 <strong className={styles.quoteAccent}>{usedRolls}롤</strong> · 시공 면적 <strong>{fmt(usedArea)}㎡</strong> ({fmt(usedPyung, 1)}평)
             </p>
 
-            <span className={styles.subLabel}>벽지 1롤 가격</span>
-            <div className={styles.priceTierGrid}>
-              {PRICE_TIERS.map(t => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={priceTierId === t.id}
-                  className={`${styles.priceTierBtn} ${priceTierId === t.id ? styles.priceTierActive : ''}`}
-                  onClick={() => selectPriceTier(t.id)}
-                >
-                  {t.label}
-                  <small>{(t.price / 1000).toLocaleString()}k</small>
-                </button>
-              ))}
-            </div>
-            <div className={styles.inputRow}>
-              <input
-                className={styles.smallInput}
-                aria-label="벽지 1롤 가격 (원)"
-                type="text"
-                inputMode="numeric"
-                value={fmt(pricePerRoll, 0)}
-                onChange={e => { setPricePerRollStr(parseComma(e.target.value).toString()); setPriceTierId(null) }}
-              />
-              <span className={styles.unit}>원/롤</span>
-            </div>
-
-            <div style={{ height: 12 }} />
-            <span className={styles.subLabel}>도배풀 단가 (1kg, 보통 5,000원)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="도배풀 1kg 단가 (원)" type="number" inputMode="decimal" step={500} min={0} value={pasteUnit} onChange={e => setPasteUnit(n(e.target.value))} />
-              <span className={styles.unit}>원/kg</span>
+            <div className={styles.sec}>
+              <span className={styles.secLabel} id="wp-price-label">벽지 1롤 가격</span>
+              <div className={styles.priceTierGrid} role="group" aria-labelledby="wp-price-label">
+                {PRICE_TIERS.map(t => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={priceTierId === t.id}
+                    className={`${styles.priceTierBtn} ${priceTierId === t.id ? styles.priceTierActive : ''}`}
+                    onClick={() => selectPriceTier(t.id)}
+                  >
+                    {t.label}
+                    <small>{(t.price / 1000).toLocaleString()}k</small>
+                  </button>
+                ))}
+              </div>
+              <div className={styles.inputRow}>
+                <input
+                  className={styles.smallInput}
+                  aria-label="벽지 1롤 가격 (원)"
+                  type="text"
+                  inputMode="numeric"
+                  value={fmt(pricePerRoll, 0)}
+                  onChange={e => { setPricePerRollStr(parseComma(e.target.value).toString()); setPriceTierId(null) }}
+                />
+                <span className={styles.unit}>원/롤</span>
+              </div>
             </div>
 
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>도구비 (벽지칼·롤러·솔, 셀프 시 1회)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="도구비 (원)" type="number" inputMode="decimal" step={1000} min={0} value={toolCost} onChange={e => setToolCost(n(e.target.value))} />
-              <span className={styles.unit}>원</span>
-            </div>
-
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>사다리 (선택 · 천장·고소 작업용, 필요 없으면 0)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="사다리 비용 (원, 필요 없으면 0)" type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
-              <span className={styles.unit}>원</span>
-            </div>
-
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>전문 시공 인건비 (1롤당)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="전문 시공 인건비 (1롤당, 원)" type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerRoll} onChange={e => setProLaborPerRoll(n(e.target.value))} />
-              <span className={styles.unit}>원/롤</span>
+            {/* 풀·도구·사다리·인건비 — 네 칸을 2×2로 (예전엔 한 칸씩 네 줄) */}
+            <div className={styles.sec}>
+              <span className={styles.secLabel}>풀·도구·인건비</span>
+              <div className={styles.costGrid}>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="wp-paste">도배풀 (1kg)</label>
+                  <div className={styles.inputRow}>
+                    <input id="wp-paste" className={styles.smallInput} type="number" inputMode="decimal" step={500} min={0} value={pasteUnit} onChange={e => setPasteUnit(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="wp-tool">도구비 (셀프)</label>
+                  <div className={styles.inputRow}>
+                    <input id="wp-tool" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={toolCost} onChange={e => setToolCost(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="wp-ladder">사다리 (선택)</label>
+                  <div className={styles.inputRow}>
+                    <input id="wp-ladder" className={styles.smallInput} type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="wp-labor">전문 인건비</label>
+                  <div className={styles.inputRow}>
+                    <input id="wp-labor" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerRoll} onChange={e => setProLaborPerRoll(n(e.target.value))} />
+                    <span className={styles.unit}>원/롤</span>
+                  </div>
+                </div>
+              </div>
+              <p className={styles.secNote}>도배풀은 보통 1kg 5,000원 · 도구비는 벽지칼·롤러·솔(셀프 시 1회) · 사다리는 천장·고소 작업용(필요 없으면 0) · 인건비는 1롤당</p>
             </div>
           </div>
 
@@ -955,13 +979,13 @@ export default function WallpaperClient() {
                 </thead>
                 <tbody>
                   <tr className={styles.selfRow}>
-                    <td>벽지 ({wp.name})</td>
+                    <td>벽지 ({wp.name})<span className={styles.qUnit}>{fmt(pricePerRoll, 0)}원/롤</span></td>
                     <td>{fmt(pricePerRoll, 0)}원/롤</td>
                     <td>{usedRolls}롤</td>
                     <td>{fmtKRW(wpTotalCost)}</td>
                   </tr>
                   <tr className={styles.selfRow}>
-                    <td>도배풀</td>
+                    <td>도배풀<span className={styles.qUnit}>{fmt(pasteUnit, 0)}원/kg</span></td>
                     <td>{fmt(pasteUnit, 0)}원/kg</td>
                     <td>{pasteKg}kg</td>
                     <td>{fmtKRW(pasteTotalCost)}</td>
@@ -980,18 +1004,20 @@ export default function WallpaperClient() {
                   </tr>
                   <tr className={styles.totalRowSelf}>
                     <td>셀프 시공 합계</td>
-                    <td colSpan={2}></td>
+                    <td></td>
+                    <td></td>
                     <td>{fmtKRW(selfTotal)}</td>
                   </tr>
                   <tr className={styles.proRow}>
-                    <td>전문 시공 인건비</td>
+                    <td>전문 시공 인건비<span className={styles.qUnit}>{fmt(proLaborPerRoll, 0)}원/롤</span></td>
                     <td>{fmt(proLaborPerRoll, 0)}원/롤</td>
                     <td>{usedRolls}롤</td>
                     <td>{fmtKRW(proLaborTotal)}</td>
                   </tr>
                   <tr className={styles.totalRowPro}>
                     <td>전문 시공 합계</td>
-                    <td colSpan={2}></td>
+                    <td></td>
+                    <td></td>
                     <td>{fmtKRW(proTotal)}</td>
                   </tr>
                 </tbody>
