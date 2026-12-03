@@ -8,8 +8,8 @@
    ─ 6개 권장(같은 분야 4~5 + 다른 분야 1~2). 데스크톱 3열 카드 → ≤760 한 카드 안 리스트 행. */
 import Link from 'next/link'
 import styles from './RelatedTools.module.css'
-import UiIcon, { hasUiIcon } from './UiIcon'
-import CatIcon from './CatIcon'
+import UiIcon from './UiIcon'
+import { ToolIconTile } from './ToolIcon'
 import { categories, type Tool } from '@/lib/tools'
 import { COLLECTIONS } from '@/lib/collections'
 import { getToolMeta } from '@/lib/toolMeta'
@@ -110,20 +110,17 @@ export default function RelatedTools({ items, current, title = '함께 쓰면 �
     <section className={styles.rtSec} aria-labelledby="rel-h">
       <h2 className={styles.rtH} id="rel-h">{title}</h2>
       <div className={styles.rt}>
-        {rows.map(t => {
-          const icon = getToolMeta(t.href)?.iconName
-          return (
-            <Link key={t.href} className={styles.rtItem} href={t.href} data-cat={t.cat}>
-              <span className="ui-chipIc" aria-hidden="true">{icon && hasUiIcon(icon) ? <UiIcon name={icon} size={20} /> : <CatIcon id={t.cat} size={20} />}</span>
-              <span className={styles.rtBody}>
-                <span className={styles.rtCat}>{t.short}</span>
-                <span className={styles.rtName}>{t.name}</span>
-                <span className={styles.rtDesc}>{t.desc}</span>
-              </span>
-              <span className={styles.rtChev} aria-hidden="true"><UiIcon name="chev-r" size={18} /></span>
-            </Link>
-          )
-        })}
+        {rows.map(t => (
+          <Link key={t.href} className={styles.rtItem} href={t.href} data-cat={t.cat}>
+            <ToolIconTile href={t.href} />
+            <span className={styles.rtBody}>
+              <span className={styles.rtCat}>{t.short}</span>
+              <span className={styles.rtName}>{t.name}</span>
+              <span className={styles.rtDesc}>{t.desc}</span>
+            </span>
+            <span className={styles.rtChev} aria-hidden="true"><UiIcon name="chev-r" size={18} /></span>
+          </Link>
+        ))}
       </div>
     </section>
   )

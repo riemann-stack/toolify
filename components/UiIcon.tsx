@@ -1,6 +1,6 @@
 /* UI 글리프 라인 아이콘 — Tabler Icons(MIT) outline 경로. 탭·라벨·크롬의 이모지 대체용 (스펙 §12).
    stroke 1.8 · round cap/join · 크기 14/16/18/20/24/28. 색은 currentColor 상속 — 사용처 텍스트 색을 그대로 따라간다.
-   toolMeta.iconName(도구별 아이콘)도 이 표의 이름을 쓴다. 모르는 이름이면 null(자리만 비움). */
+   모르는 이름이면 null(자리만 비움). 도구별 아이콘은 이 표가 아니라 lib/toolIconPaths.ts(components/ToolIcon, 2026-12). */
 
 const UI_PATHS: Record<string, string[]> = {
   /* ── 크롬 · 탐색 ── */
@@ -98,7 +98,7 @@ const UI_PATHS: Record<string, string[]> = {
   news: ['M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11', 'M8 8l4 0', 'M8 12l4 0', 'M8 16l4 0'],
   calendar: ['M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z', 'M16 3v4', 'M8 3v4', 'M4 11h16'],
 
-  /* ── 도구별 아이콘 (toolMeta.iconName) ── */
+  /* ── 기타 글리프(금융·생활 — 화면 크롬·안내에서 씀) ── */
   calc: [
     'M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z',
     'M8 8h8v2h-8z',
@@ -187,7 +187,7 @@ const UI_PATHS: Record<string, string[]> = {
   ],
 }
 
-/** 이 표에 있는 아이콘 이름인지 — toolMeta.iconName 폴백 판단용 */
+/** 이 표에 있는 아이콘 이름인지 */
 export function hasUiIcon(name: string): boolean {
   return Object.prototype.hasOwnProperty.call(UI_PATHS, name)
 }

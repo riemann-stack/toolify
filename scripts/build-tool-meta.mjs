@@ -24,7 +24,8 @@
 //   ③ tests/golden — verified: 아래 GOLDEN 표의 테스트를 실제로 실행(tsx --test, TAP)해 해당 스위트의 통과 케이스 수를 센다.
 //      실패가 하나라도 있거나, 테스트가 그 도구(또는 도구가 import하는 lib 모듈)를 참조하지 않으면 verified를 붙이지 않는다.
 //   ④ 도구 폴더의 role="status" / data-result-label / <ResultHero → hasResult (레일 미니 결과 렌더 여부)
-// 사람이 채우는 필드(보존): method · group · iconName · example · changelog([{date, text}] — 사용자에게 보이는 문구) — 기존 JSON 값을 그대로 유지.
+// 사람이 채우는 필드(보존): method · group · example · changelog([{date, text}] — 사용자에게 보이는 문구) — 기존 JSON 값을 그대로 유지.
+//   도구별 아이콘은 여기가 아니라 lib/tools.ts 의 lineIcon(경로는 lib/toolIconPaths.ts, 2026-12).
 //   basis·sources는 페이지에 <UpdatedMeta>/<Disclaimer sources>가 있으면 페이지가 기준, 없으면 기존 JSON 값을 유지.
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
@@ -381,7 +382,6 @@ for (const f of pages) {
     ...(verified && { verified }),
     ...(typeof p.method === 'string' && p.method && { method: p.method }),
     ...(typeof p.group === 'string' && p.group && { group: p.group }),
-    ...(typeof p.iconName === 'string' && p.iconName && { iconName: p.iconName }),
     ...(humanLog.length && { changelog: humanLog }),
     ...(p.example && typeof p.example === 'object' && { example: p.example }),
     ymyl: YMYL.has(cat),

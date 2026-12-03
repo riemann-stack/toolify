@@ -107,7 +107,7 @@ describe('searchTools 동작', () => {
 })
 
 describe('createToolSearch (합성 데이터)', () => {
-  const T = (href: string, name: string, desc = ''): Tool => ({ href, icon: '', name, desc })
+  const T = (href: string, name: string, desc = ''): Tool => ({ href, icon: '', lineIcon: '', name, desc })
   const tools = [
     T('/t/age', '나이 계산기', '만 나이와 연 나이'),
     T('/t/hard', '경도 변환기', 'HRC HV 환산'),
@@ -174,7 +174,7 @@ describe('createToolSearch (합성 데이터)', () => {
 })
 
 describe('createToolSearch — 선택 토큰·복합어 별칭', () => {
-  const T = (href: string, name: string, desc = ''): Tool => ({ href, icon: '', name, desc })
+  const T = (href: string, name: string, desc = ''): Tool => ({ href, icon: '', lineIcon: '', name, desc })
 
   test('선택(수치) 토큰은 평균에 넣지 않는다 — 못 맞춘 도구만 ×0.92', () => {
     const s = createToolSearch(

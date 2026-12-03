@@ -28,6 +28,8 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     height: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
+    padding-left: var(--safe-left, 0px);  /* 가로로 돌렸을 때 카메라 쪽 */
+    padding-right: var(--safe-right, 0px);
     /* 0.96 — 어두운 콘텐츠가 뒤를 지나도 라벨 대비 유지 */
     background: rgba(255, 253, 248, 0.96); /* = --bg2 종이 카드색, 반투명 */
     -webkit-backdrop-filter: blur(12px);
