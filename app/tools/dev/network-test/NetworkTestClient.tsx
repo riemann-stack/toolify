@@ -2,28 +2,20 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
-import { useCallback, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import s from './network-test.module.css'
+import {
+  calcStats, rateLatency, rateJitter, rateSpeed, responseScore, verdictFor, downloadMbps, parsePop, edgeLabel,
+  PING_COUNT, SITE_TARGETS, type LatencyStats, type Tone, type VerdictLevel,
+} from './networkTestUtils'
 
 /* ─── 타입 ─── */
 type Phase = 'idle' | 'latency' | 'sites' | 'download' | 'done'
 
-interface LatencyStats {
-  samples: number[]
-  min: number
-  median: number
-  avg: number
-  p95: number
-  max: number
-  jitter: number  // 연속 샘플 차이의 평균 (RFC 3550 방식 단순화)
-  loss: number    // 실패 비율 (0~1)
-}
-
 interface SiteResult {
   url: string
   label: string
-  rttMs?: number
-  edgeRttMs?: number  // Edge → 사이트 구간 (서버 측정)
+  edgeMs?: number   // youtil 서버(Edge) → 사이트 왕복(서버가 잰 값)
   status?: number
   error?: string
 }
@@ -32,119 +24,81 @@ interface DownloadResult {
   bytes: number
   durationMs: number
   mbps: number
+  method: 'tail' | 'whole'
+  partial: boolean  // 30초 안에 다 받지 못해 받은 만큼으로 계산
 }
+type DownloadOutcome = { ok: true; result: DownloadResult } | { ok: false; reason: string }
 
-/* ─── 측정 사이트 ─── */
-const SITE_TARGETS = [
-  { url: 'https://ticket.interpark.com',        label: '🎤 인터파크 티켓' },
-  { url: 'https://ticket.yes24.com',            label: '📚 예스24 티켓' },
-  { url: 'https://www.melon.com',               label: '🎵 멜론' },
-  { url: 'https://www.ticketlink.co.kr',        label: '🎟️ 티켓링크' },
-  { url: 'https://tickets.koreabaseball.com',   label: '⚾ KBO 티켓' },
-  { url: 'https://www.google.com',              label: '🌐 Google (해외 기준)' },
-] as const
-
-/* ─── 통계 헬퍼 ─── */
-function calcStats(samples: number[], loss: number): LatencyStats {
-  const sorted = [...samples].sort((a, b) => a - b)
-  const n = sorted.length
-  const min = n > 0 ? sorted[0] : 0
-  const max = n > 0 ? sorted[n - 1] : 0
-  const median = n > 0 ? sorted[Math.floor(n / 2)] : 0
-  const p95 = n > 0 ? sorted[Math.floor(n * 0.95)] || sorted[n - 1] : 0
-  const avg = n > 0 ? sorted.reduce((a, b) => a + b, 0) / n : 0
-  // 지터 = 이웃한 샘플 간 차이의 평균 (측정 순서 기준) — 튀는 값 1개가 표준편차처럼 크게 부풀리지 않음
-  let diffSum = 0
-  for (let i = 1; i < samples.length; i++) diffSum += Math.abs(samples[i] - samples[i - 1])
-  const jitter = samples.length > 1 ? diffSum / (samples.length - 1) : 0
-  return { samples, min, median, avg, p95, max, jitter, loss }
-}
-
-/* ─── 등급 함수 ─── */
-function rateLatency(min: number): { label: string; color: string; desc: string } {
-  if (min < 20) return { label: '🟢 매우 좋음', color: '#059669', desc: '광랜·5G·우수 Wi-Fi 수준' }
-  if (min < 50) return { label: '🟢 좋음', color: '#0891B2', desc: '일반 광랜·5G 수준' }
-  if (min < 100) return { label: '🟡 보통', color: '#D97706', desc: 'LTE·Wi-Fi 5GHz 수준' }
-  if (min < 200) return { label: '🟠 느림', color: '#EA580C', desc: '혼잡한 Wi-Fi·LTE 약함' }
-  return { label: '🔴 매우 느림', color: '#DC2626', desc: '회선·라우터 점검 필요' }
-}
-function rateJitter(jitter: number): { label: string; color: string; desc: string } {
-  if (jitter < 5) return { label: '🟢 매우 안정', color: '#059669', desc: '티켓팅 적합' }
-  if (jitter < 15) return { label: '🟢 안정', color: '#0891B2', desc: '일반 사용 OK' }
-  if (jitter < 30) return { label: '🟡 약간 불안정', color: '#D97706', desc: '간헐적 지연 가능' }
-  return { label: '🔴 매우 불안정', color: '#DC2626', desc: 'Wi-Fi 채널·라우터 점검' }
-}
-function rateSpeed(mbps: number): { label: string; color: string; desc: string } {
-  if (mbps >= 100) return { label: '🟢 매우 빠름', color: '#059669', desc: '고화질 영상·대용량 다운로드도 여유' }
-  if (mbps >= 50) return { label: '🟢 빠름', color: '#0891B2', desc: '일상 사용에 충분' }
-  if (mbps >= 20) return { label: '🟡 보통', color: '#D97706', desc: '웹·영상 스트리밍 가능' }
-  if (mbps >= 5) return { label: '🟠 느림', color: '#EA580C', desc: '약한 신호·혼잡한 Wi-Fi 의심' }
-  return { label: '🔴 매우 느림', color: '#DC2626', desc: '회선 점검 필요' }
-}
+const TONE: Record<Tone, string> = { success: s.toneSuccess, warning: s.toneWarning, danger: s.toneDanger }
+const VERDICT_TONE: Record<VerdictLevel, Tone> = { good: 'success', fair: 'warning', poor: 'danger' }
 
 /* ─── 측정 함수 ─── */
-async function measureOnce(): Promise<number | null> {
+/** AbortSignal.timeout은 Safari 16부터라 그 전 iOS에서도 되게 AbortController + setTimeout으로 */
+function withTimeout(ms: number) {
+  const c = new AbortController()
+  const id = setTimeout(() => c.abort(), ms)
+  return { signal: c.signal, clear: () => clearTimeout(id) }
+}
+
+async function measureOnce(): Promise<{ ms: number | null; vercelId: string | null }> {
+  const t = withTimeout(5000)
   const t0 = performance.now()
   try {
-    const r = await fetch(`/api/time?t=${t0}-${Math.random()}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
-    })
+    const r = await fetch(`/api/time?t=${t0}-${Math.random()}`, { cache: 'no-store', signal: t.signal })
     await r.text()
-    return performance.now() - t0
+    // 사내망·공유기 차단 페이지(403·5xx)는 응답이 와도 실패로 센다
+    return { ms: r.ok ? performance.now() - t0 : null, vercelId: r.headers.get('x-vercel-id') }
   } catch {
-    return null
+    return { ms: null, vercelId: null }
+  } finally {
+    t.clear()
   }
 }
 
-async function measureSite(url: string): Promise<SiteResult> {
-  const t0 = performance.now()
+async function measureSite(url: string): Promise<Omit<SiteResult, 'label'>> {
+  const t = withTimeout(8000)
   try {
-    const r = await fetch(`/api/proxy-time?url=${encodeURIComponent(url)}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(8000),
-    })
-    const data = await r.json() as { ok: boolean; rttMs?: number; httpStatus?: number; error?: string }
-    const browserToEdge = performance.now() - t0
-    if (data.ok) {
-      // 브라우저 측정값과 Edge→사이트 RTT 둘 다 표현
-      return {
-        url, label: '', rttMs: Math.round(browserToEdge), status: data.httpStatus,
-        edgeRttMs: typeof data.rttMs === 'number' ? Math.round(data.rttMs) : undefined,
-      }
-    }
-    return { url, label: '', error: data.error || '실패' }
-  } catch (e) {
-    return { url, label: '', error: e instanceof Error ? e.message : '네트워크 오류' }
+    const r = await fetch(`/api/proxy-time?url=${encodeURIComponent(url)}`, { cache: 'no-store', signal: t.signal })
+    const data = await r.json() as { ok?: boolean; rttMs?: number; httpStatus?: number; error?: string }
+    if (data.ok && typeof data.rttMs === 'number') return { url, edgeMs: Math.round(data.rttMs), status: data.httpStatus }
+    return { url, error: data.error || '응답을 받지 못했습니다.' }
+  } catch {
+    return { url, error: '결과를 받지 못했습니다(시간 초과 또는 네트워크 오류).' }
+  } finally {
+    t.clear()
   }
 }
 
-async function measureDownload(bytes: number): Promise<DownloadResult | null> {
+async function measureDownload(bytes: number): Promise<DownloadOutcome> {
+  const t = withTimeout(30_000)
+  let t0 = 0, size = 0, sizeHalf = 0, tHalf = 0
+  const finish = (partial: boolean): DownloadOutcome => {
+    const end = performance.now()
+    const { mbps, method } = downloadMbps({ size, durMs: end - t0, sizeHalf, tailMs: tHalf ? end - tHalf : 0 })
+    return { ok: true, result: { bytes: size, durationMs: end - t0, mbps, method, partial } }
+  }
   try {
-    const r = await fetch(`/api/speedtest?bytes=${bytes}&t=${performance.now()}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(30000),
-    })
-    if (!r.ok) return null
-    // 타이머는 응답 헤더를 받은 뒤부터 — 요청 왕복·서버 처리 시간(TTFB)을 빼고 본문 전송만 잰다
-    const t0 = performance.now()
-    let size = 0
+    const r = await fetch(`/api/speedtest?bytes=${bytes}&t=${performance.now()}`, { cache: 'no-store', signal: t.signal })
+    if (!r.ok) return { ok: false, reason: `서버가 HTTP ${r.status}로 응답했습니다.` }
+    // 타이머는 응답 헤더를 받은 뒤부터 — 요청 왕복·서버 처리 시간을 빼고 본문 전송만 잰다
+    t0 = performance.now()
     if (r.body) {
       const reader = r.body.getReader()
       for (;;) {
         const { done, value } = await reader.read()
         if (done) break
         size += value.byteLength
+        if (!tHalf && size >= bytes / 2) { tHalf = performance.now(); sizeHalf = size }
       }
     } else {
       size = (await r.blob()).size
     }
-    const dur = Math.max(1, performance.now() - t0)
-    if (size === 0) return null
-    const mbps = (size * 8) / (dur / 1000) / 1_000_000
-    return { bytes: size, durationMs: dur, mbps }
+    return size > 0 ? finish(false) : { ok: false, reason: '받은 데이터가 없습니다.' }
   } catch {
-    return null
+    // 30초 제한에 걸렸으면 받은 만큼으로 계산한다 — 버리면 느린 회선일수록 결과가 없다
+    return t0 && size > 0 ? finish(true) : { ok: false, reason: '30초 안에 받지 못했거나 연결이 끊겼습니다.' }
+  } finally {
+    t.clear()
   }
 }
 
@@ -158,84 +112,101 @@ export default function NetworkTestClient() {
 
   const [latency, setLatency] = useState<LatencyStats | null>(null)
   const [sites, setSites] = useState<SiteResult[]>([])
-  const [download, setDownload] = useState<DownloadResult | null>(null)
+  const [download, setDownload] = useState<DownloadOutcome | null>(null)
   const [downloadSize, setDownloadSize] = useState<1 | 5>(1)
-  const [latencyFailed, setLatencyFailed] = useState(false)
-
-  const runFullTest = useCallback(async () => {
-    setLatency(null)
-    setSites([])
-    setDownload(null)
-    setLatencyFailed(false)
-    setProgress(0)
-
-    // ── 1) 핑·지터 (워밍업 1회 + 20회) ──
-    setPhase('latency')
-    setProgressLabel('회선 핑 측정 중…')
-    // 첫 요청은 DNS·TLS 연결 수립이 섞여 느리므로 버림
-    await measureOnce()
-    const N = 20
-    const samples: number[] = []
-    let failed = 0
-    for (let i = 0; i < N; i++) {
-      const r = await measureOnce()
-      if (r === null) failed++
-      else samples.push(r)
-      setProgress(((i + 1) / N) * 35)
-    }
-    const loss = failed / N
-    setLatency(calcStats(samples, loss))
-    if (samples.length === 0) setLatencyFailed(true)
-
-    // ── 2) 사이트 응답 시간 (병렬) ──
-    setPhase('sites')
-    setProgressLabel('주요 사이트 응답 시간 측정 중…')
-    setProgress(40)
-    const siteResults = await Promise.all(SITE_TARGETS.map(async (st) => {
-      const r = await measureSite(st.url)
-      return { ...r, url: st.url, label: st.label }
-    }))
-    setSites(siteResults)
-    setProgress(70)
-
-    // ── 3) 다운로드 ──
-    setPhase('download')
-    setProgressLabel(`다운로드 속도 측정 중 (${downloadSize}MB)…`)
-    const dl = await measureDownload(downloadSize * 1_000_000)
-    setDownload(dl)
-    setProgress(100)
-
-    setPhase('done')
-    setProgressLabel('완료')
-  }, [downloadSize])
+  const [ranSize, setRanSize] = useState<1 | 5>(1)  // 결과를 잰 크기 — 측정 뒤 칩을 바꿔도 결과 문구는 그대로
+  const [pop, setPop] = useState<ReturnType<typeof parsePop>>(null)
 
   const isRunning = phase !== 'idle' && phase !== 'done'
 
-  /* ─── 종합 판정 ─── */
-  const overall = (() => {
-    if (!latency || latency.samples.length === 0) return null
-    const lat = rateLatency(latency.min)
-    const jit = rateJitter(latency.jitter)
-    // 단순 점수: 핑 40 + 지터 30 + 다운로드 30
-    const latScore = Math.max(0, 100 - latency.min) // 100→0
-    const jitScore = Math.max(0, 100 - latency.jitter * 4)
-    const dlScore = download ? Math.min(100, (download.mbps / 100) * 100) : 50
-    const total = Math.round(latScore * 0.4 + jitScore * 0.3 + dlScore * 0.3)
-    return { lat, jit, total }
-  })()
+  /* 끝나면 결과로 — 단, 측정 중에 사용자가 직접 스크롤했으면 그 자리를 지킨다 */
+  const resultRef = useRef<HTMLDivElement>(null)
+  const startYRef = useRef(0)
+  const userScrolledRef = useRef(false)
+  const scrollPendingRef = useRef(false)
+  useEffect(() => {
+    if (!isRunning) return
+    const mark = () => { userScrolledRef.current = true }
+    const onKey = (e: KeyboardEvent) => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) mark() }
+    window.addEventListener('wheel', mark, { passive: true })
+    window.addEventListener('touchmove', mark, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('wheel', mark)
+      window.removeEventListener('touchmove', mark)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [isRunning])
+  useEffect(() => {
+    if (phase !== 'done' || !scrollPendingRef.current) return
+    scrollPendingRef.current = false
+    if (userScrolledRef.current || Math.abs(window.scrollY - startYRef.current) > 40) return
+    const el = resultRef.current
+    if (!el) return
+    const root = getComputedStyle(document.documentElement)
+    const topPad = parseFloat(root.scrollPaddingTop) || 0
+    const bottomPad = parseFloat(root.getPropertyValue('--bottom-nav-h')) || 0
+    const r = el.getBoundingClientRect()
+    if (r.top >= topPad && r.bottom <= window.innerHeight - bottomPad) return  // 이미 다 보임
+    el.scrollIntoView({ block: 'start' })
+  }, [phase])
 
-  /* ─── 추천 사항 ─── */
-  const recommendations = (() => {
-    if (!latency) return []
-    const recs: string[] = []
-    if (latency.min > 100) recs.push('📶 광랜·5G로 회선 변경 권장 (Wi-Fi 2.4GHz·LTE 약함 의심)')
-    if (latency.jitter > 15) recs.push('📡 Wi-Fi 5GHz 사용 + 라우터 5m 이내 + 채널 변경 (지터 큼)')
-    if (latency.loss > 0.05) recs.push('🛑 패킷 손실 5%+ — 유선 LAN 연결 권장 (Wi-Fi 회피)')
-    if (download && download.mbps < 20) recs.push('🐢 대용량 다운로드 속도 저조 — 회선 상품 점검 (KT/SKT/LGU+ 상담)')
-    if (recs.length === 0) recs.push('✅ 티켓팅·수강신청에 적합한 회선 상태입니다.')
-    if (latency.min < 50 && latency.jitter < 10) recs.push('🎯 새로고침 타이밍은 평소처럼 0.5~1초 전이 안전')
-    return recs
-  })()
+  const runFullTest = async () => {
+    if (isRunning) return
+    startYRef.current = window.scrollY
+    userScrolledRef.current = false
+    scrollPendingRef.current = true
+    setLatency(null)
+    setSites([])
+    setDownload(null)
+    setProgress(0)
+    setRanSize(downloadSize)
+
+    // ── 1) 응답 시간 — 첫 요청은 DNS·TLS 연결 수립이 섞여 버리고, 이어서 20번 ──
+    setPhase('latency')
+    setProgressLabel('응답 시간 재는 중')
+    const warm = await measureOnce()
+    let vercelId = warm.vercelId
+    const samples: number[] = []
+    for (let i = 0; i < PING_COUNT; i++) {
+      const r = await measureOnce()
+      if (r.ms !== null) samples.push(r.ms)
+      vercelId = vercelId ?? r.vercelId
+      setProgress(((i + 1) / PING_COUNT) * 60)
+    }
+    setPop(parsePop(vercelId))
+    setLatency(calcStats(samples, PING_COUNT))
+    if (samples.length === 0) {  // 연결이 없으면 나머지도 실패하므로 바로 끝낸다
+      setPhase('done')
+      return
+    }
+
+    // ── 2) 사이트 연결 상태(참고) — youtil 서버가 대신 요청 ──
+    setPhase('sites')
+    setProgressLabel('사이트 연결 상태 확인 중')
+    const siteResults = await Promise.all(SITE_TARGETS.map(async st => ({ ...(await measureSite(st.url)), label: st.label })))
+    setSites(siteResults)
+    setProgress(75)
+
+    // ── 3) 다운로드(참고) ──
+    setPhase('download')
+    setProgressLabel(`다운로드 속도 재는 중(${downloadSize}MB)`)
+    setDownload(await measureDownload(downloadSize * 1_000_000))
+    setProgress(100)
+    setPhase('done')
+  }
+
+  /* ─── 판정 ─── */
+  const latencyFailed = latency !== null && latency.samples.length === 0
+  const ok = latency && !latencyFailed ? latency : null
+  const score = ok ? responseScore(ok) : null
+  const verdict = ok ? verdictFor(ok) : null
+  const latGrade = ok ? rateLatency(ok.min) : null
+  const jitGrade = ok ? rateJitter(ok.jitter) : null
+  const edge = edgeLabel(pop)
+  const dl = download?.ok ? download.result : null
+  const dlGrade = dl ? rateSpeed(dl.mbps) : null
+  const done = phase === 'done'
 
   return (
     <div className={s.wrap}>
@@ -247,259 +218,179 @@ export default function NetworkTestClient() {
           { href: '/tools/dev/curl',        label: 'cURL 변환기' },
         ]}
       >
-        브라우저에서 측정 가능한 지표만 사용 (ICMP ping X). 모든 요청은 youtil Edge로 전송되며 결과는 저장되지 않습니다.
+        브라우저에서 잴 수 있는 지표만 씁니다(ICMP ping 아님). 측정 요청은 youtil 서버로만 보내고, 결과는 저장하지 않습니다.
       </Disclaimer>
 
-      {/* ─── 시작 카드 ─── */}
+      {/* ─── 시작 ─── */}
       <div className={s.startCard}>
-        <div className={s.startTitle}>회선 종합 진단</div>
-        <p className={s.startDesc}>
-          핑·지터 20회 → 한국 주요 티켓팅 사이트 응답 → 다운로드 속도까지 약 <strong>15~30초</strong> 소요.
-          티켓팅·수강신청에 적합한 회선인지 종합 판정.
-        </p>
-
-        <div className={s.sizeRow}>
-          <span className={s.sizeLabel}>다운로드 테스트 크기:</span>
-          <div className={s.sizeBtns}>
-            <button
-              type="button"
-              aria-pressed={downloadSize === 1}
-              className={`${s.sizeBtn} ${downloadSize === 1 ? s.sizeBtnActive : ''}`}
-              onClick={() => setDownloadSize(1)}
-              disabled={isRunning}
-            >1MB (빠른 측정)</button>
-            <button
-              type="button"
-              aria-pressed={downloadSize === 5}
-              className={`${s.sizeBtn} ${downloadSize === 5 ? s.sizeBtnActive : ''}`}
-              onClick={() => setDownloadSize(5)}
-              disabled={isRunning}
-            >5MB (정확도 ↑)</button>
+        <div className={s.sizeRow} role="group" aria-labelledby="nt-size-label">
+          <span id="nt-size-label" className={s.sizeLabel}>다운로드 크기</span>
+          <div className={`ui-chips ${s.sizeChips}`}>
+            <button type="button" className="ui-chip" aria-pressed={downloadSize === 1}
+              onClick={() => setDownloadSize(1)} disabled={isRunning}>1MB 빠르게</button>
+            <button type="button" className="ui-chip" aria-pressed={downloadSize === 5}
+              onClick={() => setDownloadSize(5)} disabled={isRunning}>5MB 정확하게</button>
           </div>
         </div>
-
-        <button
-          type="button"
-          className={s.runBtn}
-          onClick={runFullTest}
-          disabled={isRunning}
-        >
-          {isRunning ? '측정 중…' : phase === 'done' ? '↻ 다시 측정' : '▶ 측정 시작'}
+        <button type="button" className="ui-btn ui-btn-primary ui-btn-block" onClick={runFullTest} disabled={isRunning}>
+          {isRunning ? '측정 중…' : done ? '다시 측정' : '측정 시작'}
         </button>
-
-        {isRunning && (
+        {isRunning ? (
           <div className={s.progress}>
-            <div className={s.progressBar} style={{ width: `${progress}%` }} />
-            <div className={s.progressText}>{progressLabel} ({Math.round(progress)}%)</div>
+            <div className={s.progressTrack} aria-hidden="true">
+              <div className={s.progressBar} style={{ transform: `scaleX(${progress / 100})` }} />
+            </div>
+            <div className={s.progressText}>{progressLabel} · {Math.round(progress)}%</div>
           </div>
+        ) : (
+          <p className={s.startHint}>보통 5~10초 · 데이터 약 {downloadSize}MB</p>
         )}
       </div>
 
-      {/* 스크린리더용 결과 알림 */}
+      {/* 스크린리더용 결과 알림 — 주 결과 숫자는 아래 data-result-label */}
       <p className="srOnly" role="status">
-        {phase === 'done' && overall ? `측정 완료 — 종합 점수 ${overall.total}점` : phase === 'done' && latencyFailed ? '측정 실패 — 서버에 연결하지 못했습니다' : ''}
+        {done && score && verdict ? `측정 완료 — 응답 점수 ${score.total}점. ${verdict.title}` : done && latencyFailed ? '측정 실패 — youtil 서버에 연결하지 못했습니다' : ''}
       </p>
 
-      {latencyFailed && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>⚠️ 핑을 측정하지 못했습니다</div>
+      {latencyFailed && latency && (
+        <div ref={resultRef} className={s.card}>
+          <h3 className={s.cardTitle}>응답 시간을 재지 못했습니다</h3>
           <p className={s.note}>
-            20번의 요청이 모두 실패했습니다. 인터넷 연결이 끊겼거나, 회사·학교 방화벽·광고 차단 확장 프로그램이 요청을 막았을 수 있습니다.
+            요청 {latency.attempts}번이 모두 실패했습니다. 인터넷 연결이 끊겼거나, 회사·학교 방화벽이나 광고 차단 확장 프로그램이 요청을 막았을 수 있습니다.
             연결을 확인한 뒤 다시 측정해 주세요.
           </p>
         </div>
       )}
 
-      {/* ─── 종합 결과 ─── */}
-      {overall && (
-        <div className={`${s.overallCard} ui-receipt`}>
+      {/* ─── 응답 점수·판정 ─── */}
+      {ok && score && verdict && latGrade && jitGrade && (
+        <div ref={resultRef} className={`${s.overallCard} ui-receipt`}>
           <div className={s.overallScore}>
-            <div className={s.scoreNum}><RollingNumber value={String(overall.total)} /></div>
-            <div className={s.scoreLabel}>종합 점수 / 100</div>
+            <div className={s.scoreLabel}>응답 점수</div>
+            <div className={s.scoreNum} data-result-label="응답 점수">
+              <RollingNumber value={String(score.total)} /><span className={s.scoreNumUnit}>점</span>
+            </div>
+            <div className={s.scoreUnit}>100점 만점</div>
           </div>
           <div className={s.overallRight}>
-            <div className={s.overallBadgeRow}>
-              <span className={s.overallBadge} style={{ color: overall.lat.color, borderColor: `${overall.lat.color}55` }}>
-                응답 {overall.lat.label}
-              </span>
-              <span className={s.overallBadge} style={{ color: overall.jit.color, borderColor: `${overall.jit.color}55` }}>
-                안정성 {overall.jit.label}
-              </span>
+            <p className={`${s.verdict} ${TONE[VERDICT_TONE[verdict.level]]}`}>{verdict.title}</p>
+            <div className={s.badgeRow}>
+              <span className={`${s.badge} ${TONE[latGrade.tone]}`}>응답 {latGrade.label}</span>
+              <span className={`${s.badge} ${TONE[jitGrade.tone]}`}>안정성 {jitGrade.label}</span>
+              {ok.failed > 0 && <span className={`${s.badge} ${s.toneDanger}`}>실패 {ok.failed}/{ok.attempts}</span>}
             </div>
-            <ul className={s.recList}>
-              {recommendations.map((r, i) => <li key={i}>{r}</li>)}
-            </ul>
+            {verdict.recs.length > 0 && (
+              <ul className={s.recList}>
+                {verdict.recs.map((r, i) => <li key={i}>{r}</li>)}
+              </ul>
+            )}
+            <p className={s.scoreNote}>최소 핑·지터·요청 실패 중 가장 약한 항목으로 매깁니다(70점 이상 좋음 · 40~69 보통 · 39 이하 점검). 다운로드 속도는 넣지 않습니다.</p>
           </div>
         </div>
       )}
 
-      {/* ─── 핑·지터 결과 ─── */}
-      {latency && latency.samples.length > 0 && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>회선 응답 시간 (User → youtil Edge·서울)</div>
+      {/* ─── 응답 시간 ─── */}
+      {ok && latGrade && jitGrade && (
+        <section className={s.card} aria-labelledby="nt-lat-title">
+          <h3 id="nt-lat-title" className={s.cardTitle}>응답 시간<small>내 기기 → {edge}</small></h3>
           <div className={s.statGrid}>
-            <div className={s.statBox} style={{ borderColor: `${rateLatency(latency.min).color}66` }}>
-              <div className={s.statLabel}>최소 핑</div>
-              <div className={s.statNum} style={{ color: rateLatency(latency.min).color }}>
-                {latency.min.toFixed(1)}<span>ms</span>
-              </div>
-              <div className={s.statSub}>{rateLatency(latency.min).label}</div>
-            </div>
-            <div className={s.statBox}>
-              <div className={s.statLabel}>중앙값</div>
-              <div className={s.statNum}>{latency.median.toFixed(1)}<span>ms</span></div>
-              <div className={s.statSub}>50% 이내 응답</div>
-            </div>
-            <div className={s.statBox}>
-              <div className={s.statLabel}>평균 핑</div>
-              <div className={s.statNum}>{latency.avg.toFixed(1)}<span>ms</span></div>
-              <div className={s.statSub}>P95 {latency.p95.toFixed(0)}ms</div>
-            </div>
-            <div className={s.statBox} style={{ borderColor: `${rateJitter(latency.jitter).color}66` }}>
-              <div className={s.statLabel}>지터 (연속 차이 평균)</div>
-              <div className={s.statNum} style={{ color: rateJitter(latency.jitter).color }}>
-                {latency.jitter.toFixed(1)}<span>ms</span>
-              </div>
-              <div className={s.statSub}>{rateJitter(latency.jitter).label}</div>
-            </div>
-            <div className={s.statBox} style={{ borderColor: latency.loss > 0 ? '#DC262666' : undefined }}>
-              <div className={s.statLabel}>실패율</div>
-              <div className={s.statNum} style={{ color: latency.loss > 0 ? '#DC2626' : '#059669' }}>
-                {(latency.loss * 100).toFixed(0)}<span>%</span>
-              </div>
-              <div className={s.statSub}>{latency.samples.length}/{latency.samples.length + Math.round(latency.loss * (latency.samples.length / Math.max(1 - latency.loss, 0.01)))}회 성공</div>
-            </div>
-            <div className={s.statBox}>
-              <div className={s.statLabel}>최대</div>
-              <div className={s.statNum}>{latency.max.toFixed(0)}<span>ms</span></div>
-              <div className={s.statSub}>가장 느렸던 응답</div>
-            </div>
+            <Stat label="최소 핑" value={ok.min.toFixed(1)} unit="ms" sub={latGrade.label} tone={latGrade.tone} />
+            <Stat label="중앙값" value={ok.median.toFixed(1)} unit="ms" sub="절반은 이보다 빠름" />
+            <Stat label="평균" value={ok.avg.toFixed(1)} unit="ms" sub={`P95 ${ok.p95.toFixed(0)}ms`} />
+            <Stat label="지터" value={ok.jitter.toFixed(1)} unit="ms" sub={jitGrade.label} tone={jitGrade.tone} />
+            <Stat label="요청 실패율" value={(ok.loss * 100).toFixed(0)} unit="%" sub={`${ok.attempts - ok.failed}/${ok.attempts}회 성공`}
+              tone={ok.failed > 0 ? 'danger' : undefined} />
+            <Stat label="최대" value={ok.max.toFixed(0)} unit="ms" sub="가장 느렸던 응답" />
           </div>
-          <SampleSparkline samples={latency.samples} />
-        </div>
+          <SampleSparkline samples={ok.samples} />
+        </section>
       )}
 
-      {/* ─── 사이트 응답 ─── */}
+      {/* ─── 사이트 연결 상태(참고) ─── */}
       {sites.length > 0 && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>한국 주요 티켓팅 사이트 응답 시간</div>
+        <section className={s.card} aria-labelledby="nt-site-title">
+          <h3 id="nt-site-title" className={s.cardTitle}>티켓팅 사이트 연결 상태<small>참고 · {edge} → 사이트</small></h3>
           <p className={s.note}>
-            ⚠️ 측정값은 <strong>「내 브라우저 → youtil Edge → 사이트」</strong>의 총 왕복 시간입니다.
-            실제 티켓팅 시 「내 브라우저 → 사이트」 직접 경로와 다를 수 있습니다.
+            youtil 서버가 각 사이트에 대신 요청해 잰 값이라 <strong>내 회선 상태와는 관계없고</strong> 점수·판정에도 넣지 않습니다. 사이트가 응답하는지 확인하는 용도로 보세요.
           </p>
           <ul className={s.siteList}>
             {[...sites]
-              .sort((a, b) => (a.rttMs ?? 9999) - (b.rttMs ?? 9999))
+              .sort((a, b) => (a.edgeMs ?? Infinity) - (b.edgeMs ?? Infinity))
               .map(site => (
                 <li key={site.url} className={s.siteItem}>
-                  <div className={s.siteLeft}>
-                    <span className={s.siteLabel}>{site.label}</span>
-                    <span className={s.siteUrl}>{site.url.replace(/^https?:\/\//, '')}</span>
-                  </div>
-                  <div className={s.siteRight}>
-                    {site.rttMs !== undefined ? (
-                      <>
-                        <span className={s.siteRtt} style={{ color: rateLatency(site.rttMs).color }}>
-                          {site.rttMs}ms
-                        </span>
-                        {site.status && <span className={s.siteStatus}>HTTP {site.status}{site.edgeRttMs !== undefined ? ` · Edge→사이트 ${site.edgeRttMs}ms` : ''}</span>}
-                      </>
-                    ) : (
-                      <span className={s.siteError}>❌ {site.error}</span>
-                    )}
-                  </div>
+                  <span className={s.siteName}>
+                    {site.label}
+                    <small>{site.url.replace(/^https?:\/\//, '')}</small>
+                  </span>
+                  {site.edgeMs !== undefined
+                    ? <span className={s.siteValue}>{site.edgeMs}<small>ms</small></span>
+                    : <span className={`${s.siteValue} ${s.siteNone}`}>응답 없음</span>}
+                  <span className={`${s.siteMeta} ${site.edgeMs === undefined ? s.siteFail : ''}`}>
+                    {site.edgeMs !== undefined ? `응답함 · HTTP ${site.status ?? '—'}` : site.error}
+                  </span>
                 </li>
               ))}
           </ul>
-        </div>
+        </section>
       )}
 
-      {/* ─── 다운로드 속도 ─── */}
-      {download && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>다운로드 속도</div>
+      {/* ─── 다운로드(참고) ─── */}
+      {download && (dl && dlGrade ? (
+        <section className={s.card} aria-labelledby="nt-dl-title">
+          <h3 id="nt-dl-title" className={s.cardTitle}>다운로드 속도<small>참고 · 연결 1개로 {ranSize}MB</small></h3>
           <div className={s.dlMain}>
-            <div className={s.dlNum} style={{ color: rateSpeed(download.mbps).color }}>
-              {download.mbps.toFixed(1)}<span>Mbps</span>
-            </div>
+            <div className={s.dlNum}>{dl.mbps.toFixed(1)}<small>Mbps</small></div>
             <div className={s.dlRight}>
-              <div className={s.dlBadge} style={{ color: rateSpeed(download.mbps).color, borderColor: `${rateSpeed(download.mbps).color}55` }}>
-                {rateSpeed(download.mbps).label}
-              </div>
-              <div className={s.dlDesc}>{rateSpeed(download.mbps).desc}</div>
+              <span className={`${s.badge} ${TONE[dlGrade.tone]}`}>{dlGrade.label}</span>
+              <div className={s.dlDesc}>{dlGrade.desc}</div>
               <div className={s.dlMeta}>
-                {(download.bytes / 1_000_000).toFixed(1)}MB · {(download.durationMs / 1000).toFixed(2)}초
+                {(dl.bytes / 1_000_000).toFixed(1)}MB · {dl.durationMs < 1000 ? `${Math.round(dl.durationMs)}ms` : `${(dl.durationMs / 1000).toFixed(2)}초`}{dl.method === 'tail' ? ' · 뒤 절반으로 계산' : ''}
               </div>
             </div>
           </div>
-          <div className={s.dlBenchmark}>
-            <div className={s.benchRow}>
-              <span>📶 LTE 평균 (과기정통부 2025 평가)</span>
-              <span>96 Mbps</span>
-            </div>
-            <div className={s.benchRow}>
-              <span>📡 5G 평균 (과기정통부 2025 평가)</span>
-              <span>974 Mbps</span>
-            </div>
-            <div className={s.benchRow}>
-              <span>🏠 광랜 1Gbps 상품</span>
-              <span>최대 1,000 Mbps</span>
-            </div>
-          </div>
+          {dl.partial && <p className={s.note}>30초 안에 다 받지 못해 받은 만큼으로 계산했습니다.</p>}
           <p className={s.note}>
-            ⓘ 브라우저 한 연결로 잰 참고치라 실제 회선 최고 속도보다 낮게 나오는 게 보통입니다. 위 평균은 전국 평가 지점에서 정해진 절차로 잰 정부 평가값(2025년 12월 발표)입니다.
+            브라우저 연결 하나로 잰 참고치라 회선의 최고 속도보다 낮게 나오는 게 보통이고, 티켓팅에는 위의 응답 시간이 더 중요합니다.
+            {ranSize === 1
+              ? ' 속도가 궁금하면 5MB로 다시 재 보세요.'
+              : dl.mbps < 20 ? ' 5MB로도 20Mbps에 못 미치면 여러 연결로 재는 공식 속도 측정으로 다시 확인하고, 계속 낮으면 통신사에 문의하세요.' : ''}
           </p>
-        </div>
-      )}
-
-      {/* ─── 사용 가이드 ─── */}
-      <div className={s.guideCard}>
-        <div className={s.cardLabel}>측정값 해석 가이드</div>
-        <ul className={s.guideList}>
-          <li><strong>핑(Latency)</strong> — 요청 후 응답까지 시간. 티켓팅에서 <strong>가장 중요</strong>. 50ms 이하 권장</li>
-          <li><strong>지터(Jitter)</strong> — 핑의 변동성. 낮을수록 안정. 15ms 초과면 Wi-Fi 채널·라우터 점검</li>
-          <li><strong>실패율(Loss)</strong> — 요청이 아예 응답 없는 비율. 5% 초과면 회선 문제</li>
-          <li><strong>다운로드 속도</strong> — 티켓팅보다는 영상·다운로드용. 핑 빠르면 1MB도 즉시 받음</li>
-          <li><strong>5G ≠ 항상 빠름</strong> — 같은 5G도 기지국 거리·시간대로 핑 차이 큼. 측정 권장</li>
-          <li><strong>Wi-Fi 2.4GHz vs 5GHz</strong> — 5GHz가 간섭이 적고 빠른 대신 벽 투과·도달 거리가 짧음. 공유기 가까이에서 5GHz 권장</li>
-        </ul>
-      </div>
+        </section>
+      ) : !download.ok && (
+        <section className={s.card} aria-labelledby="nt-dl-title">
+          <h3 id="nt-dl-title" className={s.cardTitle}>다운로드 속도를 재지 못했습니다</h3>
+          <p className={s.note}>{download.reason} 응답 점수·판정에는 영향이 없습니다. 다시 측정해 보세요.</p>
+        </section>
+      ))}
     </div>
   )
 }
 
-/* ─── 샘플 스파크라인 ─── */
-function SampleSparkline({ samples }: { samples: number[] }) {
-  if (samples.length === 0) return null
-  const W = 600, H = 80, P = 8
-  const max = Math.max(...samples) * 1.1
-  const min = 0
-  const range = max - min || 1
-  const stepX = (W - P * 2) / Math.max(1, samples.length - 1)
-  const pts = samples.map((v, i) => {
-    const x = P + i * stepX
-    const y = P + (1 - (v - min) / range) * (H - P * 2)
-    return `${x.toFixed(1)},${y.toFixed(1)}`
-  })
+/* ─── 통계 칸 ─── */
+function Stat({ label, value, unit, sub, tone }: { label: string; value: string; unit: string; sub: string; tone?: Tone }) {
   return (
-    <div style={{ marginTop: 12 }}>
-      <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, textAlign: 'center' }}>
-        샘플 {samples.length}회 시계열 (낮을수록 좋음)
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 80, background: 'var(--bg3)', borderRadius: 'var(--radius-s)' }}>
-        <polyline
-          points={pts.join(' ')}
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        {samples.map((v, i) => {
-          const x = P + i * stepX
-          const y = P + (1 - (v - min) / range) * (H - P * 2)
-          return <circle key={i} cx={x} cy={y} r="2" fill="var(--accent)" />
-        })}
-      </svg>
+    <div className={s.statBox}>
+      <div className={s.statLabel}>{label}</div>
+      <div className={`${s.statNum} ${tone ? TONE[tone] : ''}`}>{value}<small>{unit}</small></div>
+      <div className={s.statSub}>{sub}</div>
     </div>
+  )
+}
+
+/* ─── 샘플 흐름 — 측정 순서대로(낮을수록 좋음). 폭에 맞춰 늘어나도 선 굵기는 그대로 ─── */
+function SampleSparkline({ samples }: { samples: number[] }) {
+  if (samples.length < 2) return null
+  const W = 600, H = 80, P = 6
+  const max = Math.max(...samples) * 1.1 || 1
+  const stepX = (W - P * 2) / (samples.length - 1)
+  const pts = samples.map((v, i) => `${(P + i * stepX).toFixed(1)},${(P + (1 - v / max) * (H - P * 2)).toFixed(1)}`)
+  return (
+    <figure className={s.spark}>
+      <figcaption className={s.sparkCaption}>요청 {samples.length}번의 응답 시간 흐름 (낮을수록 좋음)</figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={s.sparkSvg} aria-hidden="true">
+        <polyline points={pts.join(' ')} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke" />
+      </svg>
+    </figure>
   )
 }
