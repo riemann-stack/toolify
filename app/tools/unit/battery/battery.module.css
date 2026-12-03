@@ -30,6 +30,14 @@
 .cardLabelHint {
   text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.85;
 }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secLabel { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* ── 변환값 컴팩트 그리드 ── */
 .convGrid {
@@ -137,15 +145,17 @@
 
 /* ── 전압 버튼 그리드 ── */
 .voltGrid {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
-  margin-top: 12px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
 }
 .voltBtn {
-  padding: 8px 4px; border-radius: var(--radius-s); border: 1px solid var(--border);
+  position: relative; min-height: 40px; white-space: nowrap;
+  padding: 0 2px; border-radius: var(--radius-s); border: 1px solid var(--border);
   background: var(--bg3); color: var(--muted);
   font-size: 14px; font-family: var(--font-sans); font-weight: 600;
   cursor: pointer; transition: all 0.15s;
-}@media (hover: hover) {
+}
+.voltBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .voltBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .voltBtnActive {
@@ -157,15 +167,18 @@
 
 /* ── 적용 기준(국가·항공사) 버튼 그리드 ── */
 .stdGrid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  display: flex; gap: 6px;
 }
 .stdBtn {
-  padding: 10px 6px; border-radius: var(--radius-s); border: 1px solid var(--border);
+  position: relative; flex: 1 1 auto; min-height: 40px; white-space: nowrap;
+  padding: 0 6px; border-radius: var(--radius-s); border: 1px solid var(--border);
   background: var(--bg3); color: var(--muted);
   font-size: 14px; font-family: var(--font-sans); font-weight: 600;
   cursor: pointer; transition: all 0.15s;
   min-width: 0; text-align: center; line-height: 1.3;
-}@media (hover: hover) {
+}
+.stdBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .stdBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .stdBtnActive {
@@ -174,9 +187,8 @@
   color: var(--accent-ink) !important;
   font-weight: 700 !important;
 }
-/* 360px 폭: '🇰🇷 한국·ICAO'가 한 줄에 들어가게. 긴 미국 라벨은 원래대로 두 줄(nowrap 금지 — 칸을 넘친다) */
 @media (max-width: 400px) {
-  .stdBtn { font-size: 13px; padding: 10px 2px; }
+  .stdBtn { padding: 0 4px; }
 }
 
 .voltCustomRow {
@@ -208,12 +220,20 @@
   margin-top: 12px;
 }
 .presetBtn {
-  padding: 6px 12px; border-radius: var(--radius-pill);
+  position: relative; min-height: 36px; white-space: nowrap;
+  padding: 0 12px; border-radius: var(--radius-pill);
   background: var(--bg3); border: 1px solid var(--border);
   color: var(--muted); font-size: 14px; cursor: pointer;
   transition: all 0.15s;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.presetBtn::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
+/* 휴대폰: 3열 2줄로 고정 (360px에서 줄바꿈이 3줄이 되지 않게, '10,000mAh'가 한 칸 약 95px에 들어감) */
+@media (max-width: 480px) {
+  .presetRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .presetBtn { padding: 0 2px; }
+}
+@media (hover: hover) {
   .presetBtn:hover {
   color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
@@ -336,7 +356,6 @@
 
 /* ── 모바일 ── */
 @media (max-width: 600px) {
-  .voltGrid { grid-template-columns: repeat(3, 1fr); }
   .resultRow { grid-template-columns: 110px 1fr auto; padding: 10px 14px; gap: 8px; }
   .resultValue { font-size: 15px; }
   .resultHeaderValue { font-size: 18px; }

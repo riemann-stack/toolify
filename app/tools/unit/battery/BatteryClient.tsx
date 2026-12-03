@@ -238,13 +238,13 @@ export default function BatteryClient() {
         환산값은 정격 전압 기준 계산치이며 제품에 표기된 Wh가 우선합니다. 기내 반입 판정은 ICAO·국토교통부 기준(2026-04-20 시행, 기준일 2026-06) 참고용으로, 국가·항공사별 적용 시점이 다를 수 있으니 출발 전 항공사 공식 규정을 꼭 확인하세요.
       </Disclaimer>
 
-      {/* 용량 입력 */}
+      {/* 입력 — 카드 하나: 용량 → 전압 → 적용 기준 */}
       <div className={styles.card}>
-        <span className={styles.cardLabel}>용량 입력</span>
+        <label className={styles.secLabel} htmlFor="battery-capacity">용량 입력</label>
         <div className={styles.inputRow}>
           <input
+            id="battery-capacity"
             type="number" inputMode="decimal"
-            aria-label="용량 입력"
             className={`${styles.input} ${value && numValue > 0 ? styles.inputFilled : ''}`}
             value={value}
             onChange={e => setValue(e.target.value)}
@@ -269,59 +269,56 @@ export default function BatteryClient() {
             </button>
           ))}
         </div>
-      </div>
 
-      {/* 전압 선택 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>전압(V) 선택</span>
-        <div className={styles.voltGrid}>
-          {VOLTAGE_PRESETS.map(p => (
-            <button
-              key={p.v}
-              type="button"
-              aria-pressed={!isCustom && voltage === p.v}
-              className={`${styles.voltBtn} ${!isCustom && voltage === p.v ? styles.voltBtnActive : ''}`}
-              onClick={() => { setVoltage(p.v); setCustomV('') }}
-            >
-              {p.label}
-            </button>
-          ))}
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="battery-volt-label">전압(V) 선택</span>
+          <div className={styles.voltGrid} role="group" aria-labelledby="battery-volt-label">
+            {VOLTAGE_PRESETS.map(p => (
+              <button
+                key={p.v}
+                type="button"
+                aria-pressed={!isCustom && voltage === p.v}
+                className={`${styles.voltBtn} ${!isCustom && voltage === p.v ? styles.voltBtnActive : ''}`}
+                onClick={() => { setVoltage(p.v); setCustomV('') }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.voltCustomRow}>
+            <input
+              type="number" inputMode="decimal"
+              aria-label="직접 전압 입력(V)"
+              className={styles.voltCustomInput}
+              value={customV}
+              onChange={e => setCustomV(e.target.value)}
+              placeholder="직접 입력 (V)"
+              step="0.1"
+            />
+            <span className={styles.voltCustomLabel}>볼트(V)</span>
+          </div>
+          {customV.trim() !== '' && !isCustom && (
+            <p className={styles.voltWarn}>0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
+          )}
         </div>
-        <div className={styles.voltCustomRow}>
-          <input
-            type="number" inputMode="decimal"
-            aria-label="직접 전압 입력(V)"
-            className={styles.voltCustomInput}
-            value={customV}
-            onChange={e => setCustomV(e.target.value)}
-            placeholder="직접 입력 (V)"
-            step="0.1"
-          />
-          <span className={styles.voltCustomLabel}>볼트(V)</span>
-        </div>
-        {customV.trim() !== '' && !isCustom && (
-          <p className={styles.voltWarn}>0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
-        )}
-      </div>
 
-      {/* 적용 기준(국가·항공사) 선택 — 판정 수량·기내 규정이 기준별로 달라짐 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>
-          적용 기준 (국가·항공사)
-          <span className={styles.cardLabelHint}>기준에 따라 수량·기내 규정이 달라져요</span>
-        </span>
-        <div className={styles.stdGrid} role="group" aria-label="적용 기준 선택">
-          {STANDARDS.map(s => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={stdId === s.id}
-              className={`${styles.stdBtn} ${stdId === s.id ? styles.stdBtnActive : ''}`}
-              onClick={() => setStdId(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
+        {/* 적용 기준(국가·항공사) — 판정 수량·기내 규정이 기준별로 달라짐 */}
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="battery-std-label">적용 기준 (국가·항공사)</span>
+          <div className={styles.stdGrid} role="group" aria-labelledby="battery-std-label">
+            {STANDARDS.map(s => (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={stdId === s.id}
+                className={`${styles.stdBtn} ${stdId === s.id ? styles.stdBtnActive : ''}`}
+                onClick={() => setStdId(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <p className={styles.secNote}>기준에 따라 수량·기내 규정이 달라져요</p>
         </div>
       </div>
 
