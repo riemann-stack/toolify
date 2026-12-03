@@ -126,7 +126,9 @@ export default function OgPreviewClient() {
             className={`${s.modeBtn} ${mode === 'html' ? s.modeBtnActive : ''}`}
             onClick={() => setMode('html')}
           >HTML 붙여넣기</button>
-          <button type="button" className={s.sampleBtn} onClick={handleSample}>샘플 불러오기</button>
+          <button type="button" className={s.sampleBtn} onClick={handleSample} aria-label="샘플 불러오기">
+            샘플<span className={s.sampleMore}> 불러오기</span>
+          </button>
         </div>
 
         {mode === 'url' ? (

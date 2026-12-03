@@ -83,6 +83,12 @@
   font-family: var(--font-sans);
 }
 @media (hover: hover) { .sampleBtn:hover { color: var(--accent); border-color: var(--accent); } }
+/* 휴대폰 — 'URL 입력 · HTML 붙여넣기 · 샘플' 한 줄(샘플 버튼만 아래 줄로 떨어지던 것). 읽기 이름은 '샘플 불러오기' 그대로 */
+@media (max-width: 520px) {
+  .modeRow { flex-wrap: nowrap; }
+  .modeBtn, .sampleBtn { white-space: nowrap; }
+  .sampleMore { display: none; }
+}
 
 /* ── URL 모드 ── */
 .urlRow {
@@ -106,7 +112,7 @@
 @media (max-width: 640px) { .urlInput { font-size: 16px; } }
 .fetchBtn {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border: none;
   border-radius: 10px;
   padding: 11px 18px;
@@ -147,15 +153,17 @@
 }
 .htmlInput:focus { border-color: var(--accent); }
 @media (max-width: 640px) { .htmlInput { font-size: 15px; } }
+/* 휴대폰 입력칸 5줄(8줄 — 검증·미리보기가 첫 화면 한참 아래). 끌어서 늘릴 수 있다 */
+@media (max-width: 520px) { .htmlInput { height: calc(5 * 1.6em + 26px); } }
 
 /* ── 검증 ── */
-.issueList { display: flex; flex-direction: column; gap: 5px; }
+.issueList { display: flex; flex-direction: column; gap: 4px; }
 .issue {
   display: grid;
   grid-template-columns: 18px auto 1fr;
   align-items: baseline;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 6px 10px;
   border-radius: var(--radius-s);
   font-size: 15px;
   border: 1px solid;
@@ -204,7 +212,7 @@
   color: var(--muted);
   font-family: var(--font-sans);
 }
-.previewHead small { font-family: var(--font-mono); font-weight: 500; }
+.previewHead small { font-family: var(--font-mono); font-weight: 500; font-size: 13px; }
 
 /* ── 카카오톡 ── */
 .kakaoWrap {
@@ -514,3 +522,5 @@
   color: var(--muted);
   margin: 0;
 }
+/* 휴대폰 빈 상태 — 위아래 여백만 줄인다 */
+@media (max-width: 520px) { .empty { padding: 24px 16px; } }
