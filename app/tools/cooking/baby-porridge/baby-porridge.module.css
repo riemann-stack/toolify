@@ -7,17 +7,19 @@
 .groupNote { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 10px 0 0; }
 
 /* 단계 선택 */
+/* 휴대폰도 한 줄 4칸: 이름 + 개월(두 줄 버튼), 배죽·형태는 아래 한 줄(selLine) — '9~11개월'이 360px에서 한 줄 */
 .stageGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-@media (max-width: 480px) { .stageGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .stageBtn {
-  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+  display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
-  padding: 10px 10px; cursor: pointer; text-align: left; font-family: inherit;
+  padding: 6px 2px; cursor: pointer; text-align: center; font-family: inherit; min-width: 0;
 }
-.stageBtn.stageOn { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
-.stageName { font-size: 15px; font-weight: 700; color: var(--text); }
-.stageMonths { font-size: 13px; color: var(--muted); }
-.stageRatio { font-size: 13px; color: var(--accent-ink); font-weight: 600; }
+.stageBtn.stageOn { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); box-shadow: inset 0 0 0 1px var(--accent); }
+.stageName { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.stageMonths { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.stageOn .stageName { color: var(--accent-ink); }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 600; }
 
 /* 되기 조절 */
 .ratioRow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
@@ -80,6 +82,9 @@
 .refTable td { padding: 9px 10px; color: var(--text); border-bottom: 1px solid var(--border); }
 .refTable .rowOn td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .dim { color: var(--muted); font-size: 13px; font-weight: 400; }
+/* 칸 글자는 한 줄 — 넘치면 표가 가로로 스크롤(전역 tableScroll 그림자). 단계 칸만 이름·개월 두 줄 */
+.refTable td { white-space: nowrap; }
+.stageCell strong, .stageCell .dim { display: block; }
 
 .convList { padding-left: 18px; margin: 0; font-size: 15px; color: var(--text); line-height: 2; }
 .convList strong { color: var(--accent-ink); }

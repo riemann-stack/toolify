@@ -47,11 +47,14 @@ export default function BabyPorridgeClient() {
               onClick={() => { setStageId(st.id); setRatio(null) }}
             >
               <span className={s.stageName}>{st.label}</span>
-              <span className={s.stageMonths}>{st.months}</span>
-              <span className={s.stageRatio}>{st.ratioDefault}배죽 · {st.texture.split(' ')[0]}</span>
+              <span className={s.stageMonths}>{st.months.replace(/^만 /, '').replace(/ 시작$/, '')}</span>
             </button>
           ))}
         </div>
+        {/* 고른 단계 한 줄 — 단계 버튼은 이름·개월 두 줄, 배죽·형태는 여기로 */}
+        <p className={s.selLine}>
+          <b>{stage.label}</b> {stage.months} · {stage.ratioDefault}배죽 · {stage.texture.split(' ')[0]}
+        </p>
 
         {/* 배죽 조절 */}
         {stage.ratioOptions.length > 1 && (
@@ -125,7 +128,7 @@ export default function BabyPorridgeClient() {
                     <span className={s.subValue}>약 {fmt(result.yieldG[0])}~{fmt(result.yieldG[1])}g</span>
                   </div>
                   <div className={s.subItem}>
-                    <span className={s.subLabel}>{stage.label} 한 끼 {stage.mealG[0]}~{stage.mealG[1]}g 기준</span>
+                    <span className={s.subLabel}>한 끼 {stage.mealG[0]}~{stage.mealG[1]}g 기준</span>
                     <span className={s.subValue}>약 {result.meals[0]}~{result.meals[1]}끼</span>
                   </div>
                 </div>
@@ -171,7 +174,7 @@ export default function BabyPorridgeClient() {
       {/* 단계별 참고표 */}
       <div className={s.card}>
         <p className={s.groupLabel}>단계별 배죽·한 끼 양 참고표</p>
-        <div className={s.tableScroll}>
+        <div className={`${s.tableScroll} tableScroll`}>
           <table className={s.refTable}>
             <thead>
               <tr>
@@ -185,7 +188,7 @@ export default function BabyPorridgeClient() {
             <tbody>
               {STAGES.map((st) => (
                 <tr key={st.id} className={st.id === stageId ? s.rowOn : undefined}>
-                  <td><strong>{st.label}</strong> <span className={s.dim}>{st.months}</span></td>
+                  <td className={s.stageCell}><strong>{st.label}</strong> <span className={s.dim}>{st.months}</span></td>
                   <td>{st.id === 'early' ? '10배죽 (쌀가루 15~20배)' : st.ratioOptions.length > 1 ? `${st.ratioOptions[0]}~${st.ratioOptions[st.ratioOptions.length - 1]}배죽` : `${st.ratioDefault}배죽`}</td>
                   <td>{st.texture}</td>
                   <td>{st.mealG[0]}~{st.mealG[1]}g</td>
