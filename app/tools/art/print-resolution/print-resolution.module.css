@@ -280,3 +280,26 @@
 }
 .bleedActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent-strong); }
 @media (max-width: 420px) { .ucGrid { grid-template-columns: 1fr 1fr; } }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+/* 카드 안 구역 — 구분선으로 나눔 (인쇄 크기 · 용도 / 이미지 · 앉히기 · 용도) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.cardHead .cardLabel { margin-bottom: 0; }
+.headDim { font-size: 14px; color: var(--muted); white-space: nowrap; }
+/* 도련 5칸 한 줄 · 버튼 40px + 위아래 2px 누름 영역 = 44px */
+.bleedGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bleedBtn { min-height: 40px; position: relative; white-space: nowrap; }
+.bleedBtn::after { content: ''; position: absolute; inset: -2px 0; }
+.bleedGrid .bleedBtn { padding: 8px 2px; }
+/* 채우기 / 맞춤 — 두 칸, 버튼 안 두 줄(방식 / 설명) */
+.fitGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fitBtn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; }
+.fitMain { font-size: 15px; font-weight: 700; }
+.fitSub { font-size: 13px; font-weight: 500; }
+/* 직접 입력 — 이름표 왼쪽 · 입력칸 오른쪽 */
+.inlineField { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.inputShort { max-width: 110px; text-align: right; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}

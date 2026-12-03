@@ -89,9 +89,13 @@ export default function PrintResolutionClient() {
           onClick={() => setMode('reverse')}>② 인쇄 품질 역산</button>
       </div>
 
-      {/* 공통: 인쇄 크기 */}
+      {/* 공통: 인쇄 크기 — 정방향은 용도까지, 역산은 이미지·앉히기·용도까지 이 카드 하나(구분선) */}
       <div className={s.card}>
-        <span className={s.cardLabel} id="pr-size-label">인쇄 크기</span>
+        <div className={s.cardHead}>
+          <span className={s.cardLabel} id="pr-size-label">인쇄 크기</span>
+          {/* 규격 치수는 이름표 줄 오른쪽에(예전엔 선택 칸 아래 한 줄) */}
+          {!isCustom && <span className={s.headDim}>{cm1(baseMM.w)} × {cm1(baseMM.h)} cm</span>}
+        </div>
         <div className={s.selectWrap}>
           <select aria-labelledby="pr-size-label" className={s.select} value={sizeId} onChange={(e) => setSizeId(e.target.value)}>
             {(['사진', 'A규격', '기타'] as const).map((g) => (
@@ -119,19 +123,18 @@ export default function PrintResolutionClient() {
             </div>
             {sizeInvalid && <p className={s.errText} role="alert">가로·세로를 0보다 큰 값으로 입력하세요.</p>}
           </>
-        ) : (
-          <p className={s.dim}>{cm1(baseMM.w)} × {cm1(baseMM.h)} cm</p>
-        )}
+        ) : null}
 
         {/* 도련(재단 여유) — 명함·전단·포스터는 사방으로 더 크게 인쇄한 뒤 자른다 */}
         <div className={s.field} style={{ marginTop: 12 }}>
-          <span className={s.fieldLabel} id="pr-bleed-label">도련 (재단 여유)</span>
-          <div className={s.bleedRow} role="group" aria-labelledby="pr-bleed-label">
+          <span className={s.fieldLabel} id="pr-bleed-label">도련 (사방 재단 여유)</span>
+          {/* 한 줄 5칸 — '사방'은 이름표로 올리고 버튼은 mm만 (예전 '사방 1mm' 두 줄 배치) */}
+          <div className={`${s.bleedRow} ${s.bleedGrid}`} role="group" aria-labelledby="pr-bleed-label">
             {BLEED_OPTIONS.map((b) => (
               <button key={b} type="button" aria-pressed={bleed === b}
                 className={`${s.bleedBtn} ${bleed === b ? s.bleedActive : ''}`}
                 onClick={() => setBleed(b)}>
-                {b === 0 ? '없음' : `사방 ${b}mm`}
+                {b === 0 ? '없음' : `${b}mm`}
               </button>
             ))}
           </div>
@@ -141,12 +144,10 @@ export default function PrintResolutionClient() {
             </p>
           )}
         </div>
-      </div>
 
-      {mode === 'forward' ? (
-        <>
-          {/* 용도 → DPI */}
-          <div className={s.card}>
+      {mode === 'forward' && (
+          /* 용도 → DPI */
+          <div className={s.sec}>
             <span className={s.cardLabel}>용도 (권장 해상도 자동)</span>
             <div className={s.ucGrid}>
               {USE_CASES.map((u) => (
@@ -159,13 +160,76 @@ export default function PrintResolutionClient() {
                 </button>
               ))}
             </div>
-            <div className={s.field} style={{ marginTop: 12 }}>
+            {/* 이름표 왼쪽 · 입력칸 오른쪽 한 줄 */}
+            <div className={s.inlineField}>
               <label className={s.fieldLabel} htmlFor="pr-dpi">또는 해상도(PPI) 직접 입력</label>
-              <input id="pr-dpi" className={s.input} type="text" inputMode="numeric" placeholder={`${uc.dpi}`} value={dpiStr} onChange={(e) => setDpiStr(e.target.value.replace(/[^0-9]/g, ''))} />
-            {dpiInvalid && <p className={s.errText} role="alert">0보다 큰 값을 입력하세요.</p>}
+              <input id="pr-dpi" className={`${s.input} ${s.inputShort}`} type="text" inputMode="numeric" placeholder={`${uc.dpi}`} value={dpiStr} onChange={(e) => setDpiStr(e.target.value.replace(/[^0-9]/g, ''))} />
             </div>
+            {dpiInvalid && <p className={s.errText} role="alert">0보다 큰 값을 입력하세요.</p>}
+          </div>
+      )}
+
+      {mode === 'reverse' && (
+        <>
+          {/* 이미지 픽셀 */}
+          <div className={s.sec}>
+            <span className={s.cardLabel}>내 이미지 해상도 (픽셀)</span>
+            <div className={s.row2}>
+              <div className={s.field}>
+                <label className={s.fieldLabel} htmlFor="pr-img-w">가로 (px)</label>
+                <input id="pr-img-w" className={s.input} type="text" inputMode="numeric" value={imgW} onChange={(e) => setImgW(e.target.value.replace(/[^0-9]/g, ''))} />
+              </div>
+              <div className={s.field}>
+                <label className={s.fieldLabel} htmlFor="pr-img-h">세로 (px)</label>
+                <input id="pr-img-h" className={s.input} type="text" inputMode="numeric" value={imgH} onChange={(e) => setImgH(e.target.value.replace(/[^0-9]/g, ''))} />
+              </div>
+            </div>
+            {imgMp > 0 && <p className={s.dim}>약 {imgMp.toFixed(1)} 메가픽셀</p>}
           </div>
 
+          {/* 맞춤 / 채우기 — 종횡비가 다를 때 무엇을 가정하는지. 두 칸 나란히(버튼 안 두 줄) */}
+          <div className={s.sec}>
+            <span className={s.cardLabel} id="pr-fit-label">이미지를 용지에 어떻게 앉히나요?</span>
+            <div className={`${s.bleedRow} ${s.fitGrid}`} role="group" aria-labelledby="pr-fit-label">
+              <button type="button" aria-pressed={fitMode === 'fill'}
+                className={`${s.bleedBtn} ${s.fitBtn} ${fitMode === 'fill' ? s.bleedActive : ''}`}
+                onClick={() => setFitMode('fill')}><span className={s.fitMain}>채우기</span>{' '}<span className={s.fitSub}>여백 없이·일부 잘림</span></button>
+              <button type="button" aria-pressed={fitMode === 'fit'}
+                className={`${s.bleedBtn} ${s.fitBtn} ${fitMode === 'fit' ? s.bleedActive : ''}`}
+                onClick={() => setFitMode('fit')}><span className={s.fitMain}>맞춤</span>{' '}<span className={s.fitSub}>전체 유지·여백 생김</span></button>
+            </div>
+            {iw > 0 && ih > 0 && !sizeInvalid && (
+              <p className={s.dim}>
+                {fitMode === 'fill'
+                  ? ff.cropFrac > 0.005
+                    ? <>이미지의 <strong>약 {(ff.cropFrac * 100).toFixed(1)}%</strong>가 잘려 나갑니다(짧은 축 기준). 종횡비가 같으면 잘림이 없습니다.</>
+                    : <>이미지와 용지 비율이 거의 같아 잘리는 부분이 없습니다.</>
+                  : <>전체 이미지를 남기면 실제 인쇄 크기는 <strong>{cm1(ff.fitLongMm)} × {cm1(ff.fitShortMm)} cm</strong>이고 나머지는 여백입니다.</>}
+              </p>
+            )}
+          </div>
+
+          {/* 용도 — 목표 해상도 기준선 */}
+          <div className={s.sec}>
+            <span className={s.cardLabel}>어떤 용도로 인쇄하나요? (판정 기준)</span>
+            <div className={s.ucGrid}>
+              {USE_CASES.filter((u) => u.id !== 'screen').map((u) => (
+                <button key={u.id} type="button"
+                  aria-pressed={reverseUc.id === u.id}
+                  className={`${s.ucBtn} ${reverseUc.id === u.id ? s.ucActive : ''}`}
+                  onClick={() => { setUcId(u.id); setDpiStr('') }}>
+                  <span className={s.ucLabel}>{u.label}</span>
+                  <span className={s.ucDpi}>{u.dpi} DPI</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+      </div>
+
+      {mode === 'forward' ? (
+        <>
           {/* 결과 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
@@ -193,60 +257,6 @@ export default function PrintResolutionClient() {
         </>
       ) : (
         <>
-          {/* 이미지 픽셀 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>내 이미지 해상도 (픽셀)</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="pr-img-w">가로 (px)</label>
-                <input id="pr-img-w" className={s.input} type="text" inputMode="numeric" value={imgW} onChange={(e) => setImgW(e.target.value.replace(/[^0-9]/g, ''))} />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="pr-img-h">세로 (px)</label>
-                <input id="pr-img-h" className={s.input} type="text" inputMode="numeric" value={imgH} onChange={(e) => setImgH(e.target.value.replace(/[^0-9]/g, ''))} />
-              </div>
-            </div>
-            {imgMp > 0 && <p className={s.dim}>약 {imgMp.toFixed(1)} 메가픽셀</p>}
-          </div>
-
-          {/* 맞춤 / 채우기 — 종횡비가 다를 때 무엇을 가정하는지 */}
-          <div className={s.card}>
-            <span className={s.cardLabel} id="pr-fit-label">이미지를 용지에 어떻게 앉히나요?</span>
-            <div className={s.bleedRow} role="group" aria-labelledby="pr-fit-label">
-              <button type="button" aria-pressed={fitMode === 'fill'}
-                className={`${s.bleedBtn} ${fitMode === 'fill' ? s.bleedActive : ''}`}
-                onClick={() => setFitMode('fill')}>채우기 (여백 없이·일부 잘림)</button>
-              <button type="button" aria-pressed={fitMode === 'fit'}
-                className={`${s.bleedBtn} ${fitMode === 'fit' ? s.bleedActive : ''}`}
-                onClick={() => setFitMode('fit')}>맞춤 (전체 유지·여백 생김)</button>
-            </div>
-            {iw > 0 && ih > 0 && !sizeInvalid && (
-              <p className={s.dim}>
-                {fitMode === 'fill'
-                  ? ff.cropFrac > 0.005
-                    ? <>이미지의 <strong>약 {(ff.cropFrac * 100).toFixed(1)}%</strong>가 잘려 나갑니다(짧은 축 기준). 종횡비가 같으면 잘림이 없습니다.</>
-                    : <>이미지와 용지 비율이 거의 같아 잘리는 부분이 없습니다.</>
-                  : <>전체 이미지를 남기면 실제 인쇄 크기는 <strong>{cm1(ff.fitLongMm)} × {cm1(ff.fitShortMm)} cm</strong>이고 나머지는 여백입니다.</>}
-              </p>
-            )}
-          </div>
-
-          {/* 용도 — 목표 해상도 기준선 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>어떤 용도로 인쇄하나요? (판정 기준)</span>
-            <div className={s.ucGrid}>
-              {USE_CASES.filter((u) => u.id !== 'screen').map((u) => (
-                <button key={u.id} type="button"
-                  aria-pressed={reverseUc.id === u.id}
-                  className={`${s.ucBtn} ${reverseUc.id === u.id ? s.ucActive : ''}`}
-                  onClick={() => { setUcId(u.id); setDpiStr('') }}>
-                  <span className={s.ucLabel}>{u.label}</span>
-                  <span className={s.ucDpi}>{u.dpi} DPI</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* 결과 — 선택 크기 품질 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
