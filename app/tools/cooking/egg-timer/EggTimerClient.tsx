@@ -364,13 +364,13 @@ export default function EggTimerClient() {
               className={`${styles.recipeChip} ${activeRecipe === r.id ? styles.recipeChipActive : ''}`}
               aria-pressed={activeRecipe === r.id}
               onClick={() => applyRecipe(r.id)}>
-              <span className={styles.recipeLabel}>{r.label.replace(/^[^\s]+\s/, '')}</span>
+              <span className={styles.recipeLabel}>{r.label}</span>
             </button>
           ))}
         </div>
         {activeRecipeData && (
           <div className={styles.recipeTip}>
-            <strong>{activeRecipeData.label.replace(/^[^\s]+\s/, '')} 팁:</strong>
+            <strong>{activeRecipeData.label} 팁:</strong>
             <p>{activeRecipeData.tip}</p>
           </div>
         )}
