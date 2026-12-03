@@ -14,10 +14,17 @@ import {
   calcLoan, recommendLtv, recommendStressRate, mortgageCapMan, fmt, fmtMan,
 } from './auctionUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'cost' | 'loan' | 'scenario' | 'analyze'
 
 const STORAGE_KEY = 'youtil_auction_v1'
+
+/** '명도비 (이사비·강제집행)' → 이름 '명도비' + 보조 '이사비·강제집행' (표·막대에서 '체납'이 두 번 나오던 것도 해결) */
+function costName(label: string): { name: string; sub: string } {
+  const m = label.match(/^(.*?)\s*\((.*)\)$/)
+  return m ? { name: m[1], sub: m[2] } : { name: label, sub: '' }
+}
 
 export default function AuctionClient() {
   const [tab, setTab] = useState<Tab>('cost')
@@ -54,6 +61,9 @@ export default function AuctionClient() {
   const [existingMonth, setExistingMonth] = useState('0')
   const [cashOwn, setCashOwn] = useState('5000')
 
+  /* 세금·법무 자동 추정 블록 — 접어 두고, 직접 입력한 항목이 있으면 펼친다 */
+  const [autoOpen, setAutoOpen] = useState(false)
+
   /* localStorage */
   useEffect(() => {
     try {
@@ -88,6 +98,7 @@ export default function AuctionClient() {
           if (typeof src[c.id] === 'boolean') next[c.id] = src[c.id] as boolean
         })
         setAutoOn((prev) => ({ ...prev, ...next }))
+        if (Object.values(next).some((v) => !v)) setAutoOpen(true)
       }
     } catch {}
   }, [])
@@ -224,11 +235,13 @@ export default function AuctionClient() {
         ))}
       </div>
 
-      {/* ════════ 공통 입력 (탭 1·2·3·4 공유) ════════ */}
+      {/* ════════ 공통 입력 (탭 1·2·3·4 공유) — 휴대폰에서 한 줄 버튼 격자로 (2026-12) ════════ */}
       <div className={s.card}>
-        <span className={s.cardLabel}>물건·명의·지역</span>
         <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="auction-f1">낙찰가 (만원)</label>
+          <div className={s.fieldHead}>
+            <label className={s.fieldLabel} htmlFor="auction-f1">낙찰가 (만원)</label>
+            <b className={s.fieldValue}>= {fmtMan(price)}</b>
+          </div>
           <input id="auction-f1"
             type="number" inputMode="decimal"
             className={s.input}
@@ -236,8 +249,7 @@ export default function AuctionClient() {
             onChange={(e) => setPriceMan(e.target.value)}
             min={1000} max={1000000} step={100}
           />
-          <p className={s.helpText}>= <strong className={s.cellAccent}>{fmtMan(price)}</strong></p>
-          <div className={s.pillRow} style={{ marginTop: 8 }}>
+          <div className={s.quick5}>
             {[10000, 20000, 30000, 50000, 100000].map((p) => (
               <button key={p} className={s.pill} onClick={() => setPriceMan(String(p))} type="button">
                 {fmtMan(p)}
@@ -247,13 +259,13 @@ export default function AuctionClient() {
         </div>
 
         <div className={s.field}>
-          <label className={s.fieldLabel}>부동산 종류</label>
-          <div className={s.pillRow} role="group" aria-label="부동산 종류">
+          <span className={s.fieldLabel} id="auction-prop-label">부동산 종류</span>
+          <div className={`${s.optGrid} ${s.optGrid6}`} role="group" aria-labelledby="auction-prop-label">
             {PROPERTIES.map((p) => (
               <button
                 key={p.id}
                 aria-pressed={property === p.id}
-                className={`${s.pill} ${property === p.id ? s.pillActive : ''}`}
+                className={`${s.optBtn} ${property === p.id ? s.optBtnActive : ''}`}
                 onClick={() => setProperty(p.id)}
                 type="button"
               >
@@ -263,89 +275,126 @@ export default function AuctionClient() {
           </div>
         </div>
 
-        <div className={s.row2}>
-          <div className={s.field}>
-            <label className={s.fieldLabel}>명의 유형</label>
-            <div className={s.pillRow} role="group" aria-label="명의 유형">
-              {OWNERS.map((o) => (
-                <button
-                  key={o.id}
-                  aria-pressed={owner === o.id}
-                  className={`${s.pill} ${owner === o.id ? s.pillActive : ''}`}
-                  onClick={() => selectOwner(o.id)}
-                  type="button"
-                  title={o.desc}
-                >
-                  {o.shortLabel}
-                </button>
-              ))}
-            </div>
+        <div className={s.field}>
+          <span className={s.fieldLabel} id="auction-owner-label">명의 유형</span>
+          <div className={`${s.optGrid} ${s.optGrid5}`} role="group" aria-labelledby="auction-owner-label">
+            {OWNERS.map((o) => (
+              <button
+                key={o.id}
+                aria-pressed={owner === o.id}
+                className={`${s.optBtn} ${owner === o.id ? s.optBtnActive : ''}`}
+                onClick={() => selectOwner(o.id)}
+                type="button"
+                title={o.desc}
+              >
+                {o.shortLabel}
+              </button>
+            ))}
           </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel}>지역</label>
-            <div className={s.pillRow} role="group" aria-label="지역">
-              {REGIONS.map((r) => (
-                <button
-                  key={r.id}
-                  aria-pressed={region === r.id}
-                  className={`${s.pill} ${region === r.id ? s.pillActive : ''}`}
-                  onClick={() => selectRegion(r.id)}
-                  type="button"
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-            <p className={s.helpText}>
-              {getOwner(owner).label} — {getOwner(owner).desc}
-            </p>
+          <p className={s.optDesc}>{getOwner(owner).desc}</p>
+        </div>
+
+        <div className={s.field}>
+          <span className={s.fieldLabel} id="auction-region-label">지역</span>
+          <div className={`${s.optGrid} ${s.optGrid3}`} role="group" aria-labelledby="auction-region-label">
+            {REGIONS.map((r) => (
+              <button
+                key={r.id}
+                aria-pressed={region === r.id}
+                className={`${s.optBtn} ${region === r.id ? s.optBtnActive : ''}`}
+                onClick={() => selectRegion(r.id)}
+                type="button"
+              >
+                {r.label}
+              </button>
+            ))}
           </div>
         </div>
+        {/* 저가주택 중과 제외 — 자세한 요건(2025.1.2 이후 비수도권 2억, 시행령 §28의2)은 아래 해설 '취득세' 절 */}
         {isHouseProp && (
-          <label className={s.helpText} htmlFor="auction-lowvalue" style={{ display: 'flex', gap: 8, alignItems: 'flex-start', cursor: 'pointer' }}>
+          <label className={s.checkLine} htmlFor="auction-lowvalue">
             <input
               id="auction-lowvalue"
               type="checkbox"
               checked={lowValue}
               onChange={(e) => setLowValue(e.target.checked)}
-              style={{ width: 16, height: 16, marginTop: 2 }}
             />
             <span>
-              공시가격(시가표준액) <strong>1억 이하</strong> 주택 — 비수도권은 <strong>2억 이하</strong>(2025.1.2 이후 취득). 정비구역 안 주택이 아니면 다주택·법인이어도 취득세 중과에서 빠집니다. 낙찰가가 아니라 공시가격 기준이에요.
+              공시가격 <strong>1억 이하</strong> 주택 (비수도권 <strong>2억</strong>)
+              <small>정비구역 밖이면 다주택·법인도 중과 제외 · 낙찰가가 아닌 공시가격 기준</small>
             </span>
           </label>
         )}
-        <p className={s.helpText}>
-          적용 취득세율: <strong className={s.cellAccent}>{acqRate.toFixed(2)}%</strong>{' '}
+        <p className={s.rateLine}>
+          적용 취득세율 <strong className={s.cellAccent}>{acqRate.toFixed(2)}%</strong>{' '}
           ({fmtMan(acqBreakdown.total / 10_000)}) · {acqBreakdown.label}
-          {isHouseProp ? ' · 지방교육세 포함, 전용 85㎡ 이하 기준(초과 시 농어촌특별세 0.2~1.0% 추가)' : ' · 지방교육세·농어촌특별세 포함'}
+          {isHouseProp ? ' · 지방교육세 포함, 전용 85㎡ 이하 기준' : ' · 지방교육세·농어촌특별세 포함'}
         </p>
       </div>
 
       {/* ════════ 탭 1: 총비용 계산 ════════ */}
       {tab === 'cost' && (
         <>
-          {/* 자동 추정 항목 */}
+          {/* 경매 특화 비용 — 한 줄에 이름·범위 + 입력칸 (예전 항목 카드 6장 약 1,070px). 절감 팁은 '비용 분석' 탭 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>자동 추정 항목 (세금·법무)</span>
-            <div className={s.costGrid}>
-              {AUTO_ITEMS.map((c) => {
-                const isAutoMode = autoOn[c.id]
-                const value = isAutoMode ? autoValue(c.id) : Math.max(0, parseFloat(costs[c.id]) || 0)
+            <div className={s.cardHead}>
+              <span className={s.cardLabel}>경매 특화 비용 (수동 입력)</span>
+              <span className={s.cardSum}>{fmt(totalManual, 0)}만원</span>
+            </div>
+            <div className={s.costList}>
+              {MANUAL_ITEMS.map((c) => {
+                const n = costName(c.label)
                 return (
-                  <div key={c.id} className={s.costItem}>
-                    <label className={s.costLabel} htmlFor={isAutoMode ? `auction-auto-${c.id}` : `auction-cost-${c.id}`}>
-                      <strong>{c.label}</strong>
-                      <span className={s.costDesc}>{c.desc}</span>
+                  <div key={c.id} className={s.costRow}>
+                    <label className={s.costText} htmlFor={`auction-cost-${c.id}`}>
+                      <span className={s.costName}>{n.name}{n.sub && <small>{n.sub}</small>}</span>
+                      <span className={s.costHint}>{c.desc}</span>
                     </label>
-                    <div className={s.autoToggle}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, color: 'var(--muted)', cursor: 'pointer' }}>
+                    <div className={s.costField}>
+                      <input
+                        id={`auction-cost-${c.id}`}
+                        type="number" inputMode="decimal"
+                        className={s.input}
+                        value={costs[c.id]}
+                        onChange={(e) => updateCost(c.id, e.target.value)}
+                        min={0} max={100000} step={10}
+                      />
+                      <span className={s.costUnit} aria-hidden="true">만원</span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* 세금·법무 자동 추정 — 접어 두고 합계만 (직접 입력한 항목이 있으면 펼침) */}
+          <details className={`ui-opts ${s.opts}`} open={autoOpen} onToggle={(e) => setAutoOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">세금·법무 (자동)</span>
+              <span className="ui-optsV">
+                합계 <b>{fmt(totalAuto, 0)}만원</b>
+                {AUTO_ITEMS.some((c) => !autoOn[c.id]) ? ' · 직접 입력 포함' : ' · 취득세·법무비·인지세·채권'}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.costList}>
+                {AUTO_ITEMS.map((c) => {
+                  const isAutoMode = autoOn[c.id]
+                  const value = isAutoMode ? autoValue(c.id) : Math.max(0, parseFloat(costs[c.id]) || 0)
+                  const n = costName(c.label)
+                  return (
+                    <div key={c.id} className={`${s.costRow} ${s.costRowAuto}`}>
+                      <label className={s.costText} htmlFor={isAutoMode ? `auction-auto-${c.id}` : `auction-cost-${c.id}`}>
+                        <span className={s.costName}>{n.name}{n.sub && <small>{n.sub}</small>}</span>
+                        <span className={s.costHint}>{c.desc}</span>
+                      </label>
+                      <label className={s.autoCheck}>
                         <input
                           id={`auction-auto-${c.id}`}
                           type="checkbox"
                           checked={isAutoMode}
                           onChange={() => toggleAuto(c.id)}
-                          style={{ width: 14, height: 14 }}
                           aria-label={`${c.label} 자동 계산`}
                         />
                         자동
@@ -353,53 +402,24 @@ export default function AuctionClient() {
                       {isAutoMode ? (
                         <div className={s.autoValue}>{fmt(value, 0)} 만원</div>
                       ) : (
-                        <input
-                          id={`auction-cost-${c.id}`}
-                          type="number" inputMode="decimal"
-                          className={s.input}
-                          value={costs[c.id]}
-                          onChange={(e) => updateCost(c.id, e.target.value)}
-                          min={0} max={100000} step={1}
-                        />
+                        <div className={s.costField}>
+                          <input
+                            id={`auction-cost-${c.id}`}
+                            type="number" inputMode="decimal"
+                            className={s.input}
+                            value={costs[c.id]}
+                            onChange={(e) => updateCost(c.id, e.target.value)}
+                            min={0} max={100000} step={1}
+                          />
+                          <span className={s.costUnit} aria-hidden="true">만원</span>
+                        </div>
                       )}
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
-            <p className={s.helpText}>
-              자동 추정 합계: <strong className={s.cellAccent}>{fmt(totalAuto, 0)} 만원</strong>
-            </p>
-          </div>
-
-          {/* 수동 입력 항목 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>경매 특화 비용 (수동 입력)</span>
-            <div className={s.costGrid}>
-              {MANUAL_ITEMS.map((c) => (
-                <div key={c.id} className={s.costItem}>
-                  <label className={s.costLabel} htmlFor={`auction-cost-${c.id}`}>
-                    <strong>{c.label}</strong>
-                    <span className={s.costDesc}>{c.desc}</span>
-                  </label>
-                  <input
-                    id={`auction-cost-${c.id}`}
-                    type="number" inputMode="decimal"
-                    className={s.input}
-                    value={costs[c.id]}
-                    onChange={(e) => updateCost(c.id, e.target.value)}
-                    min={0} max={100000} step={10}
-                  />
-                  {c.saveTip && (
-                    <p className={s.saveTip}>{c.saveTip}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-            <p className={s.helpText}>
-              수동 입력 합계: <strong className={s.cellAccent}>{fmt(totalManual, 0)} 만원</strong>
-            </p>
-          </div>
+          </details>
 
           {/* 메인 결과 */}
           <ResultBand>
@@ -437,7 +457,7 @@ export default function AuctionClient() {
                   <tr className={s.cellSubtitle}><td colSpan={3}>자동 추정 (세금·법무)</td></tr>
                   {itemCosts.filter((c) => c.isAuto).map((c) => (
                     <tr key={c.id}>
-                      <td>{c.label.split(' ')[0]}</td>
+                      <td>{costName(c.label).name}</td>
                       <td className={s.cellMono}>{fmt(c.value, 0)} 만원</td>
                       <td className={s.cellMono}>{pctOf(c.value)}%</td>
                     </tr>
@@ -445,7 +465,7 @@ export default function AuctionClient() {
                   <tr className={s.cellSubtitle}><td colSpan={3}>수동 입력 (경매 특화)</td></tr>
                   {itemCosts.filter((c) => !c.isAuto && c.value > 0).map((c) => (
                     <tr key={c.id}>
-                      <td>{c.label.split(' ')[0]}</td>
+                      <td>{costName(c.label).name}</td>
                       <td className={s.cellMono}>{fmt(c.value, 0)} 만원</td>
                       <td className={s.cellMono}>{pctOf(c.value)}%</td>
                     </tr>
@@ -465,32 +485,33 @@ export default function AuctionClient() {
       {/* ════════ 탭 2: 대출·자기자본 ════════ */}
       {tab === 'loan' && (
         <>
+          {/* 대출 조건 — 휴대폰에서도 짧은 숫자 두 칸씩 나란히, 긴 설명은 결과 아래 'LTV·DSR 안내'로 (2026-12) */}
           <div className={s.card}>
             <span className={s.cardLabel}>대출 조건</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel}>LTV 한도 (%)</label>
-                <div className={s.pillRow} role="group" aria-label="LTV 한도">
-                  {[70, 60, 50, 40, 30, 0].map((v) => (
-                    <button
-                      key={v}
-                      aria-pressed={ltvPct === v}
-                      className={`${s.pill} ${ltvPct === v ? s.pillActive : ''}`}
-                      onClick={() => setLtvPct(v)}
-                      type="button"
-                    >
-                      {v}%
-                    </button>
-                  ))}
-                </div>
-                <p className={s.helpText}>
-                  {region === 'normal'
-                    ? '비규제지역 70% (다주택·법인 60%). 수도권은 6·27 대책 이후 다주택자의 추가 구입 주담대가 금지됐고, 1주택자는 기존 주택 처분 조건부로만 허용'
-                    : owner === 'live1'
-                      ? '규제지역 무주택자 40%, 생애최초 구입자는 70% (10·15 대책)'
-                      : '규제지역 유주택자·법인의 추가 주택 구입 주담대는 원칙적으로 0% (처분조건부 1주택은 40%)'}
-                </p>
+            <div className={s.field}>
+              <span className={s.fieldLabel} id="auction-ltv-label">LTV 한도</span>
+              <div className={`${s.optGrid} ${s.optGrid6}`} role="group" aria-labelledby="auction-ltv-label">
+                {[70, 60, 50, 40, 30, 0].map((v) => (
+                  <button
+                    key={v}
+                    aria-pressed={ltvPct === v}
+                    className={`${s.optBtn} ${ltvPct === v ? s.optBtnActive : ''}`}
+                    onClick={() => setLtvPct(v)}
+                    type="button"
+                  >
+                    {v}%
+                  </button>
+                ))}
               </div>
+              <p className={s.optDesc}>
+                {region === 'normal'
+                  ? '비규제지역 70% · 다주택·법인 60%'
+                  : owner === 'live1'
+                    ? '규제지역 무주택자 40% · 생애최초 70% (10·15 대책)'
+                    : '규제지역 유주택·법인 0% · 처분조건부 1주택 40%'}
+              </p>
+            </div>
+            <div className={s.pair}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="auction-rate">대출 금리 (연 %)</label>
                 <input id="auction-rate"
@@ -501,10 +522,22 @@ export default function AuctionClient() {
                   min={1} max={15} step={0.1}
                 />
               </div>
-            </div>
-            <div className={s.row2}>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="auction-period">대출 기간 (년)</label>
+                <label className={s.fieldLabel} htmlFor="auction-stress">스트레스 가산 (%p)</label>
+                <input id="auction-stress"
+                  type="number" inputMode="decimal"
+                  className={s.input}
+                  value={stressPct}
+                  onChange={(e) => setStressPct(e.target.value)}
+                  min={0} max={10} step={0.1}
+                  aria-describedby="auction-stress-help"
+                />
+              </div>
+            </div>
+            <p className={s.pairHelp} id="auction-stress-help">스트레스 가산은 DSR 한도 계산에만 씁니다</p>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="auction-period">대출 기간 (년)</label>
+              <div className={s.periodRow}>
                 <input id="auction-period"
                   type="number" inputMode="decimal"
                   className={s.input}
@@ -512,12 +545,12 @@ export default function AuctionClient() {
                   onChange={(e) => setYears(e.target.value)}
                   min={1} max={50} step={1}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
-                  {[10, 20, 30, 40].map((y) => (
-                    <button key={y} className={s.pill} onClick={() => setYears(String(y))} type="button">{y}년</button>
-                  ))}
-                </div>
+                {[10, 20, 30, 40].map((y) => (
+                  <button key={y} className={s.pill} onClick={() => setYears(String(y))} type="button">{y}년</button>
+                ))}
               </div>
+            </div>
+            <div className={s.pair}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="auction-income">본인 연소득 (만원)</label>
                 <input id="auction-income"
@@ -528,8 +561,6 @@ export default function AuctionClient() {
                   min={1000} max={100000} step={100}
                 />
               </div>
-            </div>
-            <div className={s.row2}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="auction-f5">기존 월 상환액 (만원)</label>
                 <input id="auction-f5"
@@ -540,29 +571,16 @@ export default function AuctionClient() {
                   min={0} max={500} step={1}
                 />
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="auction-f6">보유 현금 (만원)</label>
-                <input id="auction-f6"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={cashOwn}
-                  onChange={(e) => setCashOwn(e.target.value)}
-                  min={0} max={500000} step={100}
-                />
-              </div>
             </div>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="auction-stress">스트레스 금리 가산 (%p, DSR 심사용)</label>
-                <input id="auction-stress"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={stressPct}
-                  onChange={(e) => setStressPct(e.target.value)}
-                  min={0} max={10} step={0.1}
-                />
-                <p className={s.helpText}>DSR 한도를 계산할 때만 금리에 더합니다. 규제지역 주담대는 3%p, 그 밖의 수도권은 1.5%p가 기본이고 지방은 더 낮을 수 있어요.</p>
-              </div>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="auction-f6">보유 현금 (만원)</label>
+              <input id="auction-f6"
+                type="number" inputMode="decimal"
+                className={s.input}
+                value={cashOwn}
+                onChange={(e) => setCashOwn(e.target.value)}
+                min={0} max={500000} step={100}
+              />
             </div>
           </div>
 
@@ -598,7 +616,7 @@ export default function AuctionClient() {
                   <tr><td>총 투자금</td><td className={s.cellMono}>{fmtMan(totalInvest)}</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>대출 한도 비교</td></tr>
                   <tr><td>LTV {ltvPct}% 한도</td><td className={s.cellMono}>{fmtMan(loanResult.ltvLimit)}</td></tr>
-                  <tr><td>DSR 40% 한도 (스트레스 금리 반영)</td><td className={s.cellMono}>{fmtMan(loanResult.dsrLimit)}</td></tr>
+                  <tr><td>DSR 40% 한도<small className={s.cellSub}>스트레스 금리 반영</small></td><td className={s.cellMono}>{fmtMan(loanResult.dsrLimit)}</td></tr>
                   {Number.isFinite(loanResult.capLimit) && (
                     <tr><td>규제지역 주담대 금액 상한</td><td className={s.cellMono}>{fmtMan(loanResult.capLimit)}</td></tr>
                   )}
@@ -619,9 +637,9 @@ export default function AuctionClient() {
           <div className={s.warnCard}>
             <strong>LTV·DSR 안내</strong>
             <p>
-              • <strong>LTV (담보인정비율)</strong>: 부동산 가치 대비 대출 한도 — 비규제지역 70%(다주택·법인 60%), 규제지역 무주택자 40%(생애최초 70%), 규제지역 유주택자의 추가 구입은 0% (2025.10.16 시행 10·15 대책, 경락잔금대출도 동일)<br />
+              • <strong>LTV (담보인정비율)</strong>: 부동산 가치 대비 대출 한도 — 비규제지역 70%(다주택·법인 60%), 규제지역 무주택자 40%(생애최초 70%), 규제지역 유주택자의 추가 구입은 0%, 처분조건부 1주택은 40% (2025.10.16 시행 10·15 대책, 경락잔금대출도 동일). 수도권은 6·27 대책 이후 다주택자의 추가 구입 주담대가 금지됐고, 1주택자는 기존 주택 처분 조건부로만 허용<br />
               • <strong>금액 상한</strong>: 수도권·규제지역 주담대는 담보가 15억 이하 6억, 15~25억 4억, 25억 초과 2억까지<br />
-              • <strong>DSR (총부채원리금상환비율)</strong>: 연소득 대비 연 원리금 40% 한도 — 심사 때는 실제 금리에 스트레스 금리를 더해 계산<br />
+              • <strong>DSR (총부채원리금상환비율)</strong>: 연소득 대비 연 원리금 40% 한도 — 심사 때는 실제 금리에 스트레스 금리를 더해 계산(규제지역 주담대 3%p, 그 밖의 수도권 1.5%p가 기본이고 지방은 더 낮을 수 있음. 월 상환액은 실제 금리로 계산)<br />
               • 이 중 <strong>가장 작은 값</strong>이 실제 대출 가능액<br />
               • 대출 규제는 자주 바뀌니 입찰 전 <strong>은행·금융위원회</strong>에서 최신 기준을 확인하세요
             </p>
@@ -759,7 +777,7 @@ export default function AuctionClient() {
                 const w = totalExtra > 0 ? (c.value / totalExtra) * 100 : 0
                 return (
                   <div key={c.id} className={s.barRow}>
-                    <span className={s.barLabel}>{c.label.split(' ')[0]}</span>
+                    <span className={s.barLabel}>{costName(c.label).name}</span>
                     <div className={s.barTrack}>
                       <div className={s.barFill} style={{ width: `${Math.max(w, 3)}%` }}>
                         <span className={s.barValue}>{w.toFixed(1)}%</span>
@@ -778,7 +796,7 @@ export default function AuctionClient() {
               {COST_ITEMS.filter((c) => c.saveTip).map((c) => (
                 <div key={c.id} className={s.saveTipCard}>
                   <p className={s.saveTipHead}>
-                    <strong>{c.label.split(' ')[0]}</strong>
+                    <strong>{costName(c.label).name}</strong>
                   </p>
                   <p className={s.saveTipDesc}>{c.saveTip}</p>
                 </div>
