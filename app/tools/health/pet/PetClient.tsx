@@ -86,7 +86,7 @@ function BodyConditionCard({ body, weight, species }: { body: BodyEvaluation; we
       <div className={styles.bcsHeader}>
         <span className={styles.bcsTitle}>체중 평가</span>
         <span className={styles.bcsBadge}
-          style={{ background: `${body.color}22`, color: body.color, border: `1px solid ${body.color}66` }}>
+          style={{ background: `color-mix(in srgb, ${body.color} 13%, transparent)`, color: body.color, border: `1px solid color-mix(in srgb, ${body.color} 40%, transparent)` }}>
           {body.label}
         </span>
       </div>

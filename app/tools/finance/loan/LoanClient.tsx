@@ -792,7 +792,7 @@ export default function LoanClient() {
                 DSR {dsrResult.dsr}%
               </div>
               <div className={styles.dsrBadge}
-                style={{ background: `${dsrResult.riskColor}22`, color: dsrResult.riskColor, border: `1px solid ${dsrResult.riskColor}66` }}>
+                style={{ background: `color-mix(in srgb, ${dsrResult.riskColor} 13%, transparent)`, color: dsrResult.riskColor, border: `1px solid color-mix(in srgb, ${dsrResult.riskColor} 40%, transparent)` }}>
                 {dsrResult.riskLabel}
               </div>
               <div className={styles.dsrDesc}>{dsrResult.description}</div>

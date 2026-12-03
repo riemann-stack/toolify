@@ -355,7 +355,7 @@ export default function StockPage() {
               { range: '20~30%', level: '집중 위험',  color: '#EA580C', desc: '집중 위험 — 비중 관리 필요' },
               { range: '30%+',   level: '매우 위험',  color: '#DC2626', desc: '분산 권장 / 추가 매수 비권장' },
             ].map((s, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.color}55`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
+              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 33%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4 }}>
                   {s.level} · {s.range}
                 </p>

@@ -433,7 +433,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
             <span className={s.heroDenom}>/ 84점</span>
           </div>
-          <div className={s.heroGrade} style={{ borderColor: `${score.grade.color}55`, color: score.grade.color }}>
+          <div className={s.heroGrade} style={{ borderColor: `color-mix(in srgb, ${score.grade.color} 33%, transparent)`, color: score.grade.color }}>
             {score.grade.grade}급 — {score.grade.desc}
           </div>
   

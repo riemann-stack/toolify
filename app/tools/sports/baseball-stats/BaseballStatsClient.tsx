@@ -71,7 +71,7 @@ function WarGuide() {
             <span style={{
               flexShrink: 0, minWidth: 64, textAlign: 'center', fontWeight: 800,
               fontFamily: 'var(--font-sans)', color: t.color,
-              background: `${t.color}1a`, borderRadius: 'var(--radius-s)', padding: '4px 8px',
+              background: `color-mix(in srgb, ${t.color} 10%, transparent)`, borderRadius: 'var(--radius-s)', padding: '4px 8px',
             }}>{t.range}</span>
             <span style={{ color: 'var(--text)' }}>{t.label}</span>
           </div>

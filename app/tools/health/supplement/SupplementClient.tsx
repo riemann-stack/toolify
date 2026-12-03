@@ -643,7 +643,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
           <div className={s.omega3Row}><span>DHA</span><span>{omega3.dha.toFixed(0)} mg</span></div>
           <div className={s.omega3Total}><span>EPA + DHA 합계</span><span>{omega3.total.toFixed(0)} mg</span></div>
           <div className={s.omega3Status}
-            style={{ background: `${omega3.statusColor}1A`, color: omega3.statusColor, border: `1px solid ${omega3.statusColor}55` }}>
+            style={{ background: `color-mix(in srgb, ${omega3.statusColor} 10%, transparent)`, color: omega3.statusColor, border: `1px solid color-mix(in srgb, ${omega3.statusColor} 33%, transparent)` }}>
             {omega3.statusLabel}
           </div>
           <div className={s.omega3Interpretation}>

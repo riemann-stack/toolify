@@ -538,7 +538,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
             </span>
             <span className={s.heroUnit}>시간</span>
           </div>
-          <div className={s.heroStatus} style={{ borderColor: `${debtStatus.color}55`, color: debtStatus.color }}>
+          <div className={s.heroStatus} style={{ borderColor: `color-mix(in srgb, ${debtStatus.color} 33%, transparent)`, color: debtStatus.color }}>
             {debtStatus.label}
           </div>
           <div className={s.heroDesc}>{debtStatus.desc}</div>
@@ -692,7 +692,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
               <div className={s.consLabel}>기상 시각 변동</div>
               <div className={s.consVal}>±{Math.round(cons.wakeStdMin)}분</div>
             </div>
-            <div className={s.consBox} style={{ borderColor: `${cons.rating.color}55` }}>
+            <div className={s.consBox} style={{ borderColor: `color-mix(in srgb, ${cons.rating.color} 33%, transparent)` }}>
               <div className={s.consLabel}>종합 등급</div>
               <div className={s.consVal} style={{ color: cons.rating.color }}>{cons.rating.label}</div>
             </div>

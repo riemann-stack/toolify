@@ -266,7 +266,7 @@ export default function UvProtectionClient() {
                 <span className={s.secLabel}>UV 지수 <span className={s.secHint}>0~15</span></span>
                 <span className={s.uvNow}>
                   <b style={{ color: result.uvLevel.color }}>{uvIndex}</b>
-                  <span className={s.uvIndexBadge} style={{ background: `${result.uvLevel.color}22`, color: result.uvLevel.color }}>
+                  <span className={s.uvIndexBadge} style={{ background: `color-mix(in srgb, ${result.uvLevel.color} 13%, transparent)`, color: result.uvLevel.color }}>
                     {result.uvLevel.level}
                   </span>
                 </span>

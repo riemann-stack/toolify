@@ -136,7 +136,7 @@ function InteractiveTimeline({
           <div
             key={i}
             className={s.tlBand}
-            style={{ left: `${b.fromPct * 100}%`, width: `${(b.toPct - b.fromPct) * 100}%`, background: `${b.color}26` }}
+            style={{ left: `${b.fromPct * 100}%`, width: `${(b.toPct - b.fromPct) * 100}%`, background: `color-mix(in srgb, ${b.color} 15%, transparent)` }}
           >
             <span className={s.tlBandLabel} style={{ color: b.color }}>{b.label}</span>
           </div>
@@ -165,7 +165,7 @@ function InteractiveTimeline({
               <button
                 type="button"
                 className={s.tlDot}
-                style={{ background: p.color, boxShadow: isActive ? `0 0 0 5px ${p.color}55` : undefined }}
+                style={{ background: p.color, boxShadow: isActive ? `0 0 0 5px color-mix(in srgb, ${p.color} 33%, transparent)` : undefined }}
                 aria-label={title}
                 aria-expanded={isActive}
                 onClick={(ev) => { ev.stopPropagation(); onSelect(isActive ? null : p.key) }}

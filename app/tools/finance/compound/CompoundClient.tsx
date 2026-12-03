@@ -335,7 +335,7 @@ export default function CompoundClient() {
             연 수익률 {annualRateNum.toFixed(2)}% · 초기 원금 {formatEok(principalNum)} 가정
           </div>
           <div className={styles.feasibilityBadge}
-            style={{ background: `${reverse.feasibilityColor}1A`, color: reverse.feasibilityColor, border: `1px solid ${reverse.feasibilityColor}55` }}>
+            style={{ background: `color-mix(in srgb, ${reverse.feasibilityColor} 10%, transparent)`, color: reverse.feasibilityColor, border: `1px solid color-mix(in srgb, ${reverse.feasibilityColor} 33%, transparent)` }}>
             {reverse.feasibilityLabel}
           </div>
           <div className={styles.feasibilityNote}>{reverse.feasibilityNote}</div>

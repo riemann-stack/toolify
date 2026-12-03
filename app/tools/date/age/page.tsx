@@ -144,7 +144,7 @@ export default function AgePage() {
             ].map((card, i) => (
               <div key={i} style={{
                 background: card.accent ? 'rgba(14,165,233,0.05)' : 'var(--bg2)',
-                border: `1px solid ${card.accent ? card.color + '60' : 'var(--border)'}`,
+                border: `1px solid ${card.accent ? `color-mix(in srgb, ${card.color} 38%, transparent)` : 'var(--border)'}`,
                 borderTop: `3px solid ${card.color}`,
                 borderRadius: 'var(--radius-m)',
                 padding: '14px 16px',

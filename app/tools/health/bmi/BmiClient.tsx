@@ -388,7 +388,7 @@ export default function BmiClient() {
       </div>
 
       {ageGuide && (
-        <div className={styles.infoBox} style={{ borderColor: `${ageGuide.color}50`, background: `${ageGuide.color}10` }}>
+        <div className={styles.infoBox} style={{ borderColor: `color-mix(in srgb, ${ageGuide.color} 31%, transparent)`, background: `color-mix(in srgb, ${ageGuide.color} 6%, transparent)` }}>
           ⓘ {ageGuide.text}
         </div>
       )}
@@ -575,7 +575,7 @@ export default function BmiClient() {
           {/* 추정 체지방률 */}
           {bodyFat !== null && bfClass && (
             <>
-              <div className={styles.hero} style={{ borderColor: `${bfClass.color}50`, background: `${bfClass.color}0F` }}>
+              <div className={styles.hero} style={{ borderColor: `color-mix(in srgb, ${bfClass.color} 31%, transparent)`, background: `color-mix(in srgb, ${bfClass.color} 6%, transparent)` }}>
                 <div className={styles.heroLabel}>추정 체지방률</div>
                 <div className={styles.heroNum} style={{ color: bfClass.color }}>
                   {bodyFat.toFixed(1)}<span className={styles.heroNumUnit}>%</span>
@@ -657,7 +657,7 @@ export default function BmiClient() {
                   </div>
                 ))}
               </div>
-              <div className={styles.infoBox} style={{ marginTop: 10, background: `${judgment.color}10`, borderColor: `${judgment.color}50` }}>
+              <div className={styles.infoBox} style={{ marginTop: 10, background: `color-mix(in srgb, ${judgment.color} 6%, transparent)`, borderColor: `color-mix(in srgb, ${judgment.color} 31%, transparent)` }}>
                 <strong style={{ color: judgment.color }}>{judgment.title}</strong> — {judgment.desc}
               </div>
             </div>

@@ -295,7 +295,7 @@ export default function FryingPage() {
               { n: '육류·가금류(치킨·돈까스)', t: '75°C', c: 'var(--danger)' },
               { n: '어패류(생선·오징어·새우)', t: '85°C', c: 'var(--cat-health)' },
             ].map((s, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.c}44`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
+              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.c} 27%, transparent)`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: s.c, margin: 0 }}>{s.t} 이상</p>
                 <p style={{ fontSize: '11px', color: 'var(--muted)', margin: '2px 0 0' }}>중심온도 1분 이상</p>
@@ -313,7 +313,7 @@ export default function FryingPage() {
               { n: '통살 스테이크·찹·로스트', t: '63°C', f: '145°F', c: 'var(--warning)', d: '+ 3분 휴지 필수' },
               { n: '생선·조개류', t: '63°C', f: '145°F', c: 'var(--cat-health)', d: '' },
             ].map((s, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.c}44`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
+              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.c} 27%, transparent)`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: s.c, margin: 0 }}>{s.t}</p>
                 <p style={{ fontSize: '11px', color: 'var(--muted)', margin: '2px 0 0' }}>{s.f}{s.d ? ` ${s.d}` : ''}</p>

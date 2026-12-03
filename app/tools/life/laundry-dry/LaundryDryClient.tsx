@@ -622,7 +622,7 @@ export default function LaundryDryClient() {
               )}
             </div>
           </div>
-          <div className={styles.speedBadge} style={{ color: speed.color, borderColor: speed.color + '55' }}>
+          <div className={styles.speedBadge} style={{ color: speed.color, borderColor: `color-mix(in srgb, ${speed.color} 33%, transparent)` }}>
             현재 조건은 <strong>{speed.label}</strong>입니다
           </div>
           <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>

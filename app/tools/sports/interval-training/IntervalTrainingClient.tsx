@@ -1298,7 +1298,7 @@ export default function IntervalTrainingClient() {
                             {totalKm.toFixed(1)}km
                           </td>
                           <td style={{ textAlign: 'center' }}>
-                            <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
+                            <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
                               {w.label}
                             </span>
                           </td>
@@ -1330,7 +1330,7 @@ export default function IntervalTrainingClient() {
                   <div key={w.week} className={s.weekCard} style={{ borderLeftColor: phaseColor }}>
                     <div className={s.weekCardHead}>
                       <span className={s.weekCardNum}>{w.week}주차</span>
-                      <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
+                      <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
                         {w.label}
                       </span>
                     </div>

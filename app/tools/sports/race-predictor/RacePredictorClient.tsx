@@ -811,7 +811,7 @@ export default function RacePredictorClient() {
                 {PACE_ZONES.map((z) => {
                   const pace = paceFromVdot(vdot, z.intensity)
                   return (
-                    <div key={z.key} className={styles.zoneSimpleItem} style={{ borderColor: `${z.color}55` }}>
+                    <div key={z.key} className={styles.zoneSimpleItem} style={{ borderColor: `color-mix(in srgb, ${z.color} 33%, transparent)` }}>
                       <span className={styles.zoneKey} style={{ background: z.color, color: '#0B0B0B' }}>{z.key}</span>
                       <span className={styles.zoneName}>{z.name}</span>
                       <span className={styles.zoneSimplePace} style={{ color: z.color }}>{fmtPace(pace)}/km</span>

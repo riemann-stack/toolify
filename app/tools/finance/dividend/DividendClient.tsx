@@ -531,7 +531,7 @@ export default function DividendClient() {
                     필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
                   </div>
                   <div className={styles.feasibilityBadge}
-                    style={{ background: `${reverseResult.feasibilityColor}1A`, color: reverseResult.feasibilityColor, border: `1px solid ${reverseResult.feasibilityColor}55` }}>
+                    style={{ background: `color-mix(in srgb, ${reverseResult.feasibilityColor} 10%, transparent)`, color: reverseResult.feasibilityColor, border: `1px solid color-mix(in srgb, ${reverseResult.feasibilityColor} 33%, transparent)` }}>
                     {reverseResult.feasibilityLabel}
                   </div>
                   <div className={styles.feasibilityNote}>{reverseResult.feasibilityNote}</div>

@@ -522,7 +522,7 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
       {/* 전세사기 위험 점수 */}
       <section>
         <label className={styles.label}>전세사기 위험 점수 <span className={styles.labelSub}>(체크박스 선택)</span></label>
-        <div className={styles.riskScoreCard} style={{ borderColor: levelColor[assessment.level] + '60' }}>
+        <div className={styles.riskScoreCard} style={{ borderColor: `color-mix(in srgb, ${levelColor[assessment.level]} 38%, transparent)` }}>
           <p className={styles.riskScoreLabel}>위험 점수</p>
           <p className={styles.riskScoreBig} style={{ color: levelColor[assessment.level] }}>
             {assessment.totalScore} <span className={styles.riskScoreUnit}>/{assessment.maxScore}</span>

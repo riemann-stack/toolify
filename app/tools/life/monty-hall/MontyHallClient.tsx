@@ -631,7 +631,7 @@ function ResultCard({ label, wins, losses, rate, theory, color }: {
   label: string; wins: number; losses: number; rate: number; theory: number; color: string
 }) {
   return (
-    <div className={styles.resCard} style={{ borderColor: `${color}55` }}>
+    <div className={styles.resCard} style={{ borderColor: `color-mix(in srgb, ${color} 33%, transparent)` }}>
       <p className={styles.resLabel}>{label}</p>
       <p className={styles.resRate} style={{ color }}>{rate.toFixed(1)}%</p>
       <p className={styles.resDetail}>{wins.toLocaleString()}승 / {losses.toLocaleString()}패</p>

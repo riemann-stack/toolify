@@ -659,7 +659,7 @@ export default function CaffeineClient() {
                 </div>
                 <div className={s.sleepLabel}>취침 시 잔존 카페인</div>
               </div>
-              <div className={s.sleepStatus} style={{ color: sleepImpact.color, borderColor: `${sleepImpact.color}55` }}>
+              <div className={s.sleepStatus} style={{ color: sleepImpact.color, borderColor: `color-mix(in srgb, ${sleepImpact.color} 33%, transparent)` }}>
                 {sleepImpact.label}
               </div>
             </div>
