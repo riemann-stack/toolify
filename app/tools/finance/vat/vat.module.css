@@ -600,6 +600,7 @@
 .invoiceField strong { display: block; color: var(--text); font-size: 15px; margin-top: 2px; font-weight: 600; }
 
 .invoiceItemTable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.invoiceItemTable th, .invoiceItemTable td { white-space: nowrap; }
 .invoiceItemTable thead th {
   background: var(--bg3);
   padding: 8px 10px;

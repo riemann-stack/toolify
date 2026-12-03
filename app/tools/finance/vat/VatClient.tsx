@@ -675,28 +675,31 @@ export default function VatClient() {
               <div className={styles.invoiceField}>품목 수<strong>{quoteItems.length}건</strong></div>
             </div>
 
-            <table className={styles.invoiceItemTable}>
-              <thead>
-                <tr>
-                  <th scope="col">품목명</th>
-                  <th scope="col">수량</th>
-                  <th scope="col">단가</th>
-                  <th scope="col">공급가액</th>
-                  <th scope="col">세액</th>
-                </tr>
-              </thead>
-              <tbody>
-                {invoiceQuote.items.map((it, i) => (
-                  <tr key={i}>
-                    <td>{it.name || '(품목명 없음)'}{!it.isTaxable && ' (면세)'}</td>
-                    <td>{it.quantity}</td>
-                    <td>{formatKRW(it.unitPrice)}</td>
-                    <td>{formatKRW(it.lineSupply)}</td>
-                    <td>{formatKRW(it.lineVat)}</td>
+            {/* 휴대폰: 다섯 칸이 계산서 카드보다 넓어 세액 칸이 화면 밖에서 잘리던 것 — 가로 스크롤 */}
+            <div className="tableScroll">
+              <table className={styles.invoiceItemTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">품목명</th>
+                    <th scope="col">수량</th>
+                    <th scope="col">단가</th>
+                    <th scope="col">공급가액</th>
+                    <th scope="col">세액</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {invoiceQuote.items.map((it, i) => (
+                    <tr key={i}>
+                      <td>{it.name || '(품목명 없음)'}{!it.isTaxable && !it.name.includes('면세') && ' (면세)'}</td>
+                      <td>{it.quantity}</td>
+                      <td>{formatKRW(it.unitPrice)}</td>
+                      <td>{formatKRW(it.lineSupply)}</td>
+                      <td>{formatKRW(it.lineVat)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
             <div className={styles.invoiceTotalGrid}>
               <div className={styles.invoiceTotalCard}>
