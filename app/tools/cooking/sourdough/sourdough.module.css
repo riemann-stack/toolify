@@ -33,7 +33,7 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
 /* ── 섹션 ─────────────────────────── */
@@ -46,13 +46,18 @@
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
+.secHint { float: right; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .secDesc {
   font-size: 14px;
   color: var(--muted);
   margin: -4px 0 14px;
 }
 
-.field { margin-bottom: 18px; }
+.field { margin-bottom: 16px; }
+/* 이름표와 고르기를 한 줄에 (시작한 지 며칠째) */
+.fieldRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fieldRow .label { margin-bottom: 0; }
+.fieldRow .select { width: auto; min-width: 140px; }
 .field:last-child { margin-bottom: 0; }
 
 .label {
@@ -114,10 +119,11 @@
   color: var(--accent);
   font-weight: 700;
 }
-/* 밀가루 종류(4칸) — 360px에서 '통밀 혼합'·'강력분(백밀)'이 두 줄로 꺾이지 않게: 글자 폭만큼 나눠 갖고(auto) 한 줄로.
-   너무 좁으면(≈330px 미만) 버튼째 다음 줄로 넘어간다(넘침 없음) */
-@media (max-width: 400px) {
-  .segRowFit .segBtn { flex: 1 1 auto; white-space: nowrap; font-size: 14px; padding-left: 6px; padding-right: 6px; }
+/* 밀가루 종류(4칸) — '강력분(백밀)'·'통밀+호밀'이 두 줄로 꺾이지 않게: 카드 폭이 좁은 휴대폰은 2×2, 넓으면 한 줄 */
+.segRowFit .segBtn { white-space: nowrap; }
+@media (max-width: 520px) {
+  .segRowFit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .segRowFit .segBtn { min-width: 0; padding-left: 6px; padding-right: 6px; }
 }
 
 .customRow {
@@ -237,7 +243,7 @@
 }
 
 /* ── 체크박스 ─────────────────────── */
-.chkGroup { margin-bottom: 16px; }
+.chkGroup { margin-bottom: 14px; }
 .chkGroup:last-child { margin-bottom: 0; }
 .chkTitle {
   font-size: 14px;
@@ -247,15 +253,19 @@
   font-weight: 600;
 }
 .chkList {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
 }
+/* 가장 긴 항목('아세톤/매니큐어 냄새 (과발효 신호)')이 한 줄로 드는 폭(약 300px)일 때만 두 칸 */
+@media (min-width: 600px) { .chkList { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; } }
 .chkItem {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 14px;
+  min-height: 40px;
+  padding: 7px 12px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -267,6 +277,7 @@
 }@media (hover: hover) {
   .chkItem:hover { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 }
+.chkItem::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */
 .chkChecked {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
@@ -452,6 +463,13 @@
   color: var(--text);
   margin: 0 0 14px;
 }
+@media (max-width: 640px) { .schedCard { padding: 16px 14px; } }
+/* 급이 조건 (피크 시간·다음 급이 계산용) — 결과 아래 스케줄러 카드 안 */
+.schedConds { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--border); }
+.schedConds .segRow:not(.segRowFit) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.schedConds .segBtn { min-width: 0; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+.schedConds .field { margin-bottom: 14px; }
+.schedConds .field:last-child { margin-bottom: 0; }
 .schedRow {
   display: flex;
   align-items: center;
@@ -517,9 +535,10 @@
 }
 .condBtn {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
@@ -538,12 +557,9 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 .condBtnActive .condLabel { color: var(--accent); }
-.condDesc {
-  font-size: 13px;
-  color: var(--muted);
-}
 
 /* ── 피크 히어로 ───────────────── */
 .peakHero {

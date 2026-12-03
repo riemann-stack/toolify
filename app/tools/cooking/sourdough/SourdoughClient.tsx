@@ -14,6 +14,12 @@ type FeedFreq = 1 | 2
 type Ratio = 1 | 2 | 3 | 5
 type PFlour = 'bread' | 'whole' | 'rye'
 type Cond = 'peak' | 'afterPeak' | 'deflated' | 'fridge'
+const COND_OPTIONS: readonly { k: Cond; l: string; d: string }[] = [
+  { k: 'peak',      l: '피크에서 급이',    d: '가장 활발' },
+  { k: 'afterPeak', l: '피크 직후 급이',   d: '보통' },
+  { k: 'deflated',  l: '꺼진 후 급이',     d: '느림' },
+  { k: 'fridge',    l: '냉장 보관 후 급이', d: '가장 느림' },
+]
 
 // ── 체크박스 ─────────────────────────────
 const BUBBLES: { id: string; label: string; danger?: boolean }[] = [
@@ -305,7 +311,7 @@ export default function SourdoughClient() {
           <section>
             <h3 className={styles.secTitle}>1. 기본 정보</h3>
 
-            <div className={styles.field}>
+            <div className={`${styles.field} ${styles.fieldRow}`}>
               <label className={styles.label} htmlFor="sourdough-start">시작한 지 며칠째</label>
               <select id="sourdough-start" className={styles.select} value={day} onChange={e => setDay(+e.target.value)}>
                 {Array.from({ length: 30 }, (_, i) => i + 1).map(d => (
@@ -327,74 +333,11 @@ export default function SourdoughClient() {
               <p className={styles.tempHint}>{tempHint(temp)}</p>
             </div>
 
-            <div className={styles.field}>
-              <span className={styles.label} id="sourdough-grp-1">밀가루 종류</span>
-              <div className={`${styles.segRow} ${styles.segRowFit}`} role="group" aria-labelledby="sourdough-grp-1">
-                {([
-                  { k: 'bread',        l: '강력분(백밀)' },
-                  { k: 'mixed-whole',  l: '통밀 혼합' },
-                  { k: 'mixed-rye',    l: '호밀 혼합' },
-                  { k: 'mixed-both',   l: '통밀+호밀' },
-                ] as const).map(f => (
-                  <button key={f.k} type="button" aria-pressed={flour === f.k}
-                    className={`${styles.segBtn} ${flour === f.k ? styles.segBtnActive : ''}`}
-                    onClick={() => setFlour(f.k)}>{f.l}</button>
-                ))}
-              </div>
-            </div>
-
-            {flour !== 'bread' && (
-              <div className={styles.field}>
-                <span className={styles.label} id="sourdough-grp-2">통밀/호밀 비율</span>
-                <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-2">
-                  {([
-                    { v: 0 as WholePct,  l: '0%' },
-                    { v: 15 as WholePct, l: '10~20%' },
-                    { v: 40 as WholePct, l: '30~50%' },
-                  ] as const).map(w => (
-                    <button key={w.v} type="button" aria-pressed={wholePct === w.v}
-                      className={`${styles.segBtn} ${wholePct === w.v ? styles.segBtnActive : ''}`}
-                      onClick={() => setWholePct(w.v)}>{w.l}</button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className={styles.field}>
-              <span className={styles.label} id="sourdough-grp-3">하루 급이 횟수</span>
-              <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-3">
-                {([1, 2] as FeedFreq[]).map(f => (
-                  <button key={f} type="button" aria-pressed={freq === f}
-                    className={`${styles.segBtn} ${freq === f ? styles.segBtnActive : ''}`}
-                    onClick={() => setFreq(f)}>{f}회</button>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.field}>
-              <span className={styles.label} id="sourdough-grp-4">급이 비율 <span className={styles.labelSub}>(스타터:물:밀가루)</span></span>
-              <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-4">
-                {([1, 2, 3, 5] as Ratio[]).map(r => (
-                  <button key={r} type="button" aria-pressed={!customRatio && ratio === r}
-                    className={`${styles.segBtn} ${!customRatio && ratio === r ? styles.segBtnActive : ''}`}
-                    onClick={() => { setRatio(r); setCustomRatio('') }}>{`1:${r}:${r}`}</button>
-                ))}
-              </div>
-              <div className={styles.customRow}>
-                <span className={styles.customLabel}>직접 입력 1:</span>
-                <input type="number" inputMode="decimal" min={1} step={0.5} value={customRatio}
-                  aria-label="급이 비율 직접 입력 (스타터 1 대비 물·밀가루)"
-                  onChange={e => setCustomRatio(e.target.value)}
-                  className={styles.customInput} placeholder="예: 4" />
-                <span className={styles.customLabel}>:{customRatio || '?'}</span>
-              </div>
-            </div>
           </section>
 
           {/* 체크박스 */}
           <section>
-            <h3 className={styles.secTitle}>2. 오늘의 르방 상태</h3>
-            <p className={styles.secDesc}>해당하는 것을 모두 체크해주세요</p>
+            <h3 className={styles.secTitle}>2. 오늘의 르방 상태 <span className={styles.secHint}>해당하는 것 모두 체크</span></h3>
 
             <ChkGroup title="기포·팽창" items={BUBBLES} checks={checks} onToggle={toggleCheck} />
             <ChkGroup title="냄새"       items={SMELLS}  checks={checks} onToggle={toggleCheck} />
@@ -460,6 +403,71 @@ export default function SourdoughClient() {
             {/* 급이 스케줄러 */}
             <div className={styles.schedCard}>
               <p className={styles.schedTitle}>다음 급이 스케줄러</p>
+              {/* 급이 조건 — 진단 점수에는 쓰이지 않고 피크 시간·다음 급이 계산에만 쓰여 결과 아래로 옮김 (2026-12) */}
+              <div className={styles.schedConds}>
+                <div className={styles.field}>
+                  <span className={styles.label} id="sourdough-grp-1">밀가루 종류</span>
+                  <div className={`${styles.segRow} ${styles.segRowFit}`} role="group" aria-labelledby="sourdough-grp-1">
+                    {([
+                      { k: 'bread',        l: '강력분(백밀)' },
+                      { k: 'mixed-whole',  l: '통밀 혼합' },
+                      { k: 'mixed-rye',    l: '호밀 혼합' },
+                      { k: 'mixed-both',   l: '통밀+호밀' },
+                    ] as const).map(f => (
+                      <button key={f.k} type="button" aria-pressed={flour === f.k}
+                        className={`${styles.segBtn} ${flour === f.k ? styles.segBtnActive : ''}`}
+                        onClick={() => setFlour(f.k)}>{f.l}</button>
+                    ))}
+                  </div>
+                </div>
+
+                {flour !== 'bread' && (
+                  <div className={styles.field}>
+                    <span className={styles.label} id="sourdough-grp-2">통밀/호밀 비율</span>
+                    <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-2">
+                      {([
+                        { v: 0 as WholePct,  l: '0%' },
+                        { v: 15 as WholePct, l: '10~20%' },
+                        { v: 40 as WholePct, l: '30~50%' },
+                      ] as const).map(w => (
+                        <button key={w.v} type="button" aria-pressed={wholePct === w.v}
+                          className={`${styles.segBtn} ${wholePct === w.v ? styles.segBtnActive : ''}`}
+                          onClick={() => setWholePct(w.v)}>{w.l}</button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className={styles.field}>
+                  <span className={styles.label} id="sourdough-grp-3">하루 급이 횟수</span>
+                  <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-3">
+                    {([1, 2] as FeedFreq[]).map(f => (
+                      <button key={f} type="button" aria-pressed={freq === f}
+                        className={`${styles.segBtn} ${freq === f ? styles.segBtnActive : ''}`}
+                        onClick={() => setFreq(f)}>{f}회</button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.field}>
+                  <span className={styles.label} id="sourdough-grp-4">급이 비율 <span className={styles.labelSub}>(스타터:물:밀가루)</span></span>
+                  <div className={styles.segRow} role="group" aria-labelledby="sourdough-grp-4">
+                    {([1, 2, 3, 5] as Ratio[]).map(r => (
+                      <button key={r} type="button" aria-pressed={!customRatio && ratio === r}
+                        className={`${styles.segBtn} ${!customRatio && ratio === r ? styles.segBtnActive : ''}`}
+                        onClick={() => { setRatio(r); setCustomRatio('') }}>{`1:${r}:${r}`}</button>
+                    ))}
+                  </div>
+                  <div className={styles.customRow}>
+                    <span className={styles.customLabel}>직접 입력 1:</span>
+                    <input type="number" inputMode="decimal" min={1} step={0.5} value={customRatio}
+                      aria-label="급이 비율 직접 입력 (스타터 1 대비 물·밀가루)"
+                      onChange={e => setCustomRatio(e.target.value)}
+                      className={styles.customInput} placeholder="예: 4" />
+                    <span className={styles.customLabel}>:{customRatio || '?'}</span>
+                  </div>
+                </div>
+              </div>
               <div className={styles.schedRow}>
                 <span className={styles.schedLabel}>마지막 급이 시각</span>
                 <div className={styles.schedInputs}>
@@ -553,19 +561,17 @@ export default function SourdoughClient() {
             </div>
 
             <div className={styles.field}>
-              <span className={styles.label} id="sourdough-grp-7">스타터 상태</span>
+              {/* 고른 상태의 설명(발효 빠르기)은 이름표 오른쪽 한 줄로 — 버튼은 한 줄 2×2 */}
+              <div className={styles.label}>
+                <span id="sourdough-grp-7">스타터 상태</span>
+                <span className={styles.labelSub}>발효 {COND_OPTIONS.find(c => c.k === pCond)?.d}</span>
+              </div>
               <div className={styles.condGrid} role="group" aria-labelledby="sourdough-grp-7">
-                {([
-                  { k: 'peak' as Cond,      l: '피크에서 급이',      d: '가장 활발' },
-                  { k: 'afterPeak' as Cond, l: '피크 직후 급이',      d: '보통' },
-                  { k: 'deflated' as Cond,  l: '꺼진 후 급이',        d: '느림' },
-                  { k: 'fridge' as Cond,    l: '냉장 보관 후 급이',   d: '가장 느림' },
-                ] as const).map(c => (
+                {COND_OPTIONS.map(c => (
                   <button key={c.k} type="button" aria-pressed={pCond === c.k}
                     className={`${styles.condBtn} ${pCond === c.k ? styles.condBtnActive : ''}`}
                     onClick={() => setPCond(c.k)}>
                     <span className={styles.condLabel}>{c.l}</span>
-                    <span className={styles.condDesc}>{c.d}</span>
                   </button>
                 ))}
               </div>
