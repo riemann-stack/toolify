@@ -182,7 +182,8 @@ function TapTempoTab({ active, onUseBpm }: { active: boolean; onUseBpm: (bpm: nu
                     className={`${styles.chartBar} ${isLast ? styles.chartBarActive : ''}`}
                     style={{ height: `${heightPct}%` }}
                   />
-                  <div className={styles.chartLabel}>{iv}ms</div>
+                  {/* performance.now() 차이는 소수(크롬 0.1ms 단위 + 부동소수) — 정수 ms로 표시 */}
+                  <div className={styles.chartLabel}>{Math.round(iv)}ms</div>
                 </div>
               )
             })}
