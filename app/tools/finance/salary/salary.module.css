@@ -1,18 +1,6 @@
 /* @hover-wrapped */
 .wrap { display: flex; flex-direction: column; gap: 12px; }
 
-/* ── 면책 ── */
-.disclaimer {
-  background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
-  border-radius: var(--radius-m);
-  padding: 13px 16px;
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.85;
-}
-.disclaimer strong { color: var(--cyan-600); }
-
 /* ── 탭 ── */
 .tabs {
   display: grid;
@@ -397,7 +385,8 @@
 .targetTable { display: flex; flex-direction: column; gap: 4px; }
 .targetRow {
   display: grid;
-  grid-template-columns: 110px 1fr 90px;
+  /* 행마다 따로인 격자라 열 폭은 고정 — 360에서도 '1억 810만원'·'필요 세전 연봉'이 한 줄에 들게 가운데 열을 넓힘 */
+  grid-template-columns: 92px minmax(0, 1fr) 56px;
   gap: 10px;
   align-items: center;
   background: var(--bg3);
@@ -489,3 +478,28 @@
   font-family: var(--font-sans);
 }
 .warnBox strong { color: var(--red-600); }
+
+/* ── 입력 카드 한 장(휴대폰 입력 줄이기 2026-12): 칸 사이는 1px 구분선 ── */
+.inputCard .sec + .sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.inputCard .cardLabel { margin-bottom: 10px; }
+.presetRow { margin-top: 8px; }
+.secHint { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.opts.opts { margin-top: 14px; }
+.opts :global(.ui-optsBody) { padding-top: 12px; }
+@media (max-width: 540px) {
+  /* 부양가족·자녀 6칸, 빠른 입력 3·5칸 — 휴대폰에서도 한 줄 */
+  .inputCard .optionRow6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .inputCard .presetRow { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .inputCard .optionRow6 .optionBtn, .inputCard .presetRow .optionBtn { padding-left: 2px; padding-right: 2px; }
+}
+@media (max-width: 640px) {
+  .inputCard.inputCard { padding: 16px 14px; }
+}
+/* 결과 보조 줄은 '이름 값' 묶음 사이에서만 줄을 바꾼다 */
+.nw { white-space: nowrap; }
+.targetRow span { white-space: nowrap; }
+/* 비과세 체크: 이름·금액 한 줄, 설명은 그 아래 전체 폭 */
+.inputCard .checkItem { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; column-gap: 10px; }
+.inputCard .checkItem input { grid-row: span 2; }
+.inputCard .checkItem strong { margin-bottom: 0; }
+.inputCard .checkItem small { grid-column: 2 / -1; line-height: 1.5; }
