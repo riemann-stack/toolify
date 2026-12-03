@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import styles from './rent-jeonse.module.css'
 import {
   type CalcInputs, type OptionResult, type Option,
@@ -67,6 +68,8 @@ export default function RentJeonseClient() {
   const [tab, setTab] = useState<TabKey>('compare')
   const [inputs, setInputs] = useState<CalcInputs>(DEFAULT_INPUTS)
   const [mounted, setMounted] = useState(false)
+  // 반전세 조건(전환율·전환 비율)은 접어 두고, 저장된 값이 기본과 다르면 펼친 채로 복원
+  const [semiOpen, setSemiOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -75,6 +78,8 @@ export default function RentJeonseClient() {
         const parsed = sanitizeStored(JSON.parse(raw))
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setInputs((prev) => ({ ...prev, ...parsed }))
+        if ((parsed.conversionRate !== undefined && parsed.conversionRate !== DEFAULT_INPUTS.conversionRate)
+          || (parsed.semiJeonseRatio !== undefined && parsed.semiJeonseRatio !== DEFAULT_INPUTS.semiJeonseRatio)) setSemiOpen(true)
       }
     } catch { /* ignore */ }
     setMounted(true)
@@ -120,7 +125,7 @@ export default function RentJeonseClient() {
         ))}
       </div>
 
-      {tab === 'compare' && <CompareTab inputs={inputs} update={update} results={results} best={best} />}
+      {tab === 'compare' && <CompareTab inputs={inputs} update={update} results={results} best={best} semiOpen={semiOpen} setSemiOpen={setSemiOpen} />}
       {tab === 'sim'     && <SimTab inputs={inputs} results={results} breakeven={breakeven} />}
       {tab === 'guide'   && <GuideTab inputs={inputs} />}
 
@@ -129,146 +134,159 @@ export default function RentJeonseClient() {
 }
 
 /* ═════════════════════ TAB 1: 빠른 비교 ═════════════════════ */
-function CompareTab({ inputs, update, results, best }: {
+function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen }: {
   inputs: CalcInputs
   update: <K extends keyof CalcInputs>(k: K, v: CalcInputs[K]) => void
   results: OptionResult[]
   best: Option
+  semiOpen: boolean
+  setSemiOpen: (open: boolean) => void
 }) {
   return (
-    <div className={styles.panel}>
-      {/* 매물 시세 */}
-      <section>
-        <label className={styles.label} htmlFor="rj-market">매물 시세</label>
-        <AmountInput id="rj-market" value={inputs.marketPrice} onChange={(n) => update('marketPrice', n)} />
-      </section>
-
-      {/* 전세 옵션 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>전세 옵션</p>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-jeonse-deposit">전세 보증금</label>
-          <CompactInput id="rj-jeonse-deposit" value={inputs.jeonseDeposit} onChange={(n) => update('jeonseDeposit', n)} />
-        </div>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>전세대출 비율</span>
-            <strong>{inputs.jeonseLoanRatio}% ({fmtKRW(inputs.jeonseDeposit * inputs.jeonseLoanRatio / 100)})</strong>
+    <div className={`${styles.panel} ${styles.comparePanel}`}>
+      {/* 입력 — 한 장 안에서 구역을 줄로 나눈다(카드 안 카드 대신). 반전세 조건은 접어 둔다 */}
+      <div className={styles.inputs}>
+        <section className={styles.sec}>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-market">매물 시세</label>
+            <CompactInput id="rj-market" value={inputs.marketPrice} onChange={(n) => update('marketPrice', n)} />
           </div>
-          <input type="range" min={0} max={80} step={5} value={inputs.jeonseLoanRatio}
-            onChange={(e) => update('jeonseLoanRatio', +e.target.value)} className={styles.slider}
-            aria-label="전세대출 비율"
-            aria-valuetext={`${inputs.jeonseLoanRatio}% (${fmtKRW(inputs.jeonseDeposit * inputs.jeonseLoanRatio / 100)})`} />
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-jeonse-rate">전세대출 금리</label>
-          <PercentInput id="rj-jeonse-rate" value={inputs.jeonseLoanRate} onChange={(n) => update('jeonseLoanRate', n)} min={0} max={15} />
-        </div>
-        <label className={styles.checkLabel}>
-          <input type="checkbox" checked={inputs.hugInsurance}
-            onChange={(e) => update('hugInsurance', e.target.checked)} />
-          <span>HUG 전세보증보험 가입 (보증료 약 {(inputs.hugRateBp / 100).toFixed(3)}% 참고치)</span>
-        </label>
-        <p className={styles.smallNote}>
-          ※ 보증료율은 보증금액·주택유형·부채비율에 따라 약 0.097~0.211%로 달라집니다 (HUG 공식 산정 기준 확인 필요).
-        </p>
-        <label className={styles.checkLabel}>
-          <input type="checkbox" checked={inputs.jeonseLoanDeductionEligible}
-            onChange={(e) => update('jeonseLoanDeductionEligible', e.target.checked)} />
-          <span>전세대출 이자 소득공제 자격 (무주택 세대주 + 전용 85㎡ 이하 + 금융기관 대출)</span>
-        </label>
-      </section>
-
-      {/* 월세 옵션 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>월세 옵션</p>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-monthly-deposit">월세 보증금</label>
-          <CompactInput id="rj-monthly-deposit" value={inputs.monthlyDeposit} onChange={(n) => update('monthlyDeposit', n)} />
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-monthly-rent">월 임대료</label>
-          <CompactInput id="rj-monthly-rent" value={inputs.monthlyRent} onChange={(n) => update('monthlyRent', n)} placeholder="1,500,000" />
-        </div>
-        <label className={styles.checkLabel}>
-          <input type="checkbox" checked={inputs.monthlyTaxCreditEligible}
-            onChange={(e) => update('monthlyTaxCreditEligible', e.target.checked)} />
-          <span>월세 세액공제 자격 (무주택 + 총급여 8천만 이하)</span>
-        </label>
-        {inputs.monthlyTaxCreditEligible && (
-          <p className={styles.smallNote}>
-            {inputs.totalSalary > 80_000_000
-              ? '✗ 총급여 8천만 초과 — 공제 대상 아님'
-              : `✓ 자동 적용: 연 1,000만 한도 × ${inputs.totalSalary <= 55_000_000 ? '17%' : '15%'}`}
-          </p>
-        )}
-      </section>
-
-      {/* 반전세 (전월세 전환율) */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>반전세 시뮬 (전세 일부 → 월세 전환)</p>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-conversion">전월세 전환율</label>
-          <PercentInput id="rj-conversion" value={inputs.conversionRate} onChange={(n) => update('conversionRate', n)} min={2} max={10} />
-        </div>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>월세로 전환할 비율</span>
-            <strong>{inputs.semiJeonseRatio}% ({fmtKRW(inputs.jeonseDeposit * inputs.semiJeonseRatio / 100)})</strong>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <span>보유 예정 기간</span>
+              <strong>{Math.floor(inputs.months / 12)}년 {inputs.months % 12}개월</strong>
+            </div>
+            <input type="range" min={6} max={120} step={6} value={inputs.months}
+              onChange={(e) => update('months', +e.target.value)} className={styles.slider}
+              aria-label="보유 예정 기간"
+              aria-valuetext={`${Math.floor(inputs.months / 12)}년 ${inputs.months % 12}개월`} />
           </div>
-          <input type="range" min={10} max={70} step={5} value={inputs.semiJeonseRatio}
-            onChange={(e) => update('semiJeonseRatio', +e.target.value)} className={styles.slider}
-            aria-label="월세로 전환할 비율"
-            aria-valuetext={`${inputs.semiJeonseRatio}% (${fmtKRW(inputs.jeonseDeposit * inputs.semiJeonseRatio / 100)})`} />
-        </div>
-        <p className={styles.note}>
-          ※ 법정 한도 = 한국은행 기준금리 + 2% (주택임대차보호법). 기준금리 2.5% 기준 약 4.5% — 본인 대출금리({inputs.jeonseLoanRate}%)보다 전환율이 낮으면 반전세 유리.
-        </p>
-      </section>
+        </section>
 
-      {/* 공통 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>공통 조건</p>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-maintenance">관리비 (월)</label>
-          <CompactInput id="rj-maintenance" value={inputs.maintenance} onChange={(n) => update('maintenance', n)} placeholder="200,000" />
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-own-capital">본인 자기자본</label>
-          <CompactInput id="rj-own-capital" value={inputs.ownCapital} onChange={(n) => update('ownCapital', n)} />
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-salary">본인 총급여 (세액·소득공제용)</label>
-          <CompactInput id="rj-salary" value={inputs.totalSalary} onChange={(n) => update('totalSalary', n)} />
-        </div>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>보유 예정 기간</span>
-            <strong>{Math.floor(inputs.months / 12)}년 {inputs.months % 12}개월</strong>
+        {/* 전세 옵션 */}
+        <section className={styles.sec}>
+          <p className={styles.secTitle}>전세 옵션</p>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-jeonse-deposit">전세 보증금</label>
+            <CompactInput id="rj-jeonse-deposit" value={inputs.jeonseDeposit} onChange={(n) => update('jeonseDeposit', n)} />
           </div>
-          <input type="range" min={6} max={120} step={6} value={inputs.months}
-            onChange={(e) => update('months', +e.target.value)} className={styles.slider}
-            aria-label="보유 예정 기간"
-            aria-valuetext={`${Math.floor(inputs.months / 12)}년 ${inputs.months % 12}개월`} />
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="rj-return">기회비용 기대수익률</label>
-          <PercentInput id="rj-return" value={inputs.expectedReturn} onChange={(n) => update('expectedReturn', n)} min={0} max={20} />
-        </div>
-      </section>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <span>전세대출 비율</span>
+              <strong>{inputs.jeonseLoanRatio}% ({fmtKRW(inputs.jeonseDeposit * inputs.jeonseLoanRatio / 100)})</strong>
+            </div>
+            <input type="range" min={0} max={80} step={5} value={inputs.jeonseLoanRatio}
+              onChange={(e) => update('jeonseLoanRatio', +e.target.value)} className={styles.slider}
+              aria-label="전세대출 비율"
+              aria-valuetext={`${inputs.jeonseLoanRatio}% (${fmtKRW(inputs.jeonseDeposit * inputs.jeonseLoanRatio / 100)})`} />
+          </div>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-jeonse-rate">전세대출 금리</label>
+            <PercentInput id="rj-jeonse-rate" value={inputs.jeonseLoanRate} onChange={(n) => update('jeonseLoanRate', n)} min={0} max={15} />
+          </div>
+          <label className={styles.checkLabel}>
+            <input type="checkbox" checked={inputs.hugInsurance}
+              onChange={(e) => update('hugInsurance', e.target.checked)} />
+            <span>HUG 전세보증보험 가입<small>보증료 약 {(inputs.hugRateBp / 100).toFixed(3)}% 참고치</small></span>
+          </label>
+          <label className={styles.checkLabel}>
+            <input type="checkbox" checked={inputs.jeonseLoanDeductionEligible}
+              onChange={(e) => update('jeonseLoanDeductionEligible', e.target.checked)} />
+            <span>전세대출 이자 소득공제 자격<small>무주택 세대주 + 전용 85㎡ 이하 + 금융기관 대출</small></span>
+          </label>
+        </section>
 
-      {/* 결과 카드 3장 */}
+        {/* 월세 옵션 */}
+        <section className={styles.sec}>
+          <p className={styles.secTitle}>월세 옵션</p>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-monthly-deposit">월세 보증금</label>
+            <CompactInput id="rj-monthly-deposit" value={inputs.monthlyDeposit} onChange={(n) => update('monthlyDeposit', n)} />
+          </div>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-monthly-rent">월 임대료</label>
+            <CompactInput id="rj-monthly-rent" value={inputs.monthlyRent} onChange={(n) => update('monthlyRent', n)} placeholder="1,500,000" />
+          </div>
+          <label className={styles.checkLabel}>
+            <input type="checkbox" checked={inputs.monthlyTaxCreditEligible}
+              onChange={(e) => update('monthlyTaxCreditEligible', e.target.checked)} />
+            <span>월세 세액공제 자격<small>무주택 + 총급여 8천만 이하</small></span>
+          </label>
+          {inputs.monthlyTaxCreditEligible && (
+            <p className={styles.smallNote}>
+              {inputs.totalSalary > 80_000_000
+                ? '✗ 총급여 8천만 초과 — 공제 대상 아님'
+                : `✓ 자동 적용: 연 1,000만 한도 × ${inputs.totalSalary <= 55_000_000 ? '17%' : '15%'}`}
+            </p>
+          )}
+        </section>
+
+        {/* 공통 */}
+        <section className={styles.sec}>
+          <p className={styles.secTitle}>공통 조건</p>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-maintenance">관리비 (월)</label>
+            <CompactInput id="rj-maintenance" value={inputs.maintenance} onChange={(n) => update('maintenance', n)} placeholder="200,000" />
+          </div>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-own-capital">본인 자기자본</label>
+            <CompactInput id="rj-own-capital" value={inputs.ownCapital} onChange={(n) => update('ownCapital', n)} />
+          </div>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-salary" className={styles.labelTwo}>본인 총급여<small>세액·소득공제용</small></label>
+            <CompactInput id="rj-salary" value={inputs.totalSalary} onChange={(n) => update('totalSalary', n)} />
+          </div>
+          <div className={styles.numberRow}>
+            <label htmlFor="rj-return">기회비용 기대수익률</label>
+            <PercentInput id="rj-return" value={inputs.expectedReturn} onChange={(n) => update('expectedReturn', n)} min={0} max={20} />
+          </div>
+        </section>
+
+        {/* 반전세 (전월세 전환율) — 기본값이 있는 조건이라 접어 둔다 */}
+        <details className={`ui-opts ${styles.opts}`} open={semiOpen} onToggle={(e) => setSemiOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">반전세 조건</span>
+            <span className="ui-optsV">전환율 <b>{inputs.conversionRate}%</b> · 보증금 <b>{inputs.semiJeonseRatio}%</b> 월세 전환</span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <p className={styles.optsLead}>반전세 시뮬 (전세 일부 → 월세 전환)</p>
+            <div className={styles.numberRow}>
+              <label htmlFor="rj-conversion">전월세 전환율</label>
+              <PercentInput id="rj-conversion" value={inputs.conversionRate} onChange={(n) => update('conversionRate', n)} min={2} max={10} />
+            </div>
+            <div className={styles.sliderRow}>
+              <div className={styles.sliderHead}>
+                <span>월세로 전환할 비율</span>
+                <strong>{inputs.semiJeonseRatio}% ({fmtKRW(inputs.jeonseDeposit * inputs.semiJeonseRatio / 100)})</strong>
+              </div>
+              <input type="range" min={10} max={70} step={5} value={inputs.semiJeonseRatio}
+                onChange={(e) => update('semiJeonseRatio', +e.target.value)} className={styles.slider}
+                aria-label="월세로 전환할 비율"
+                aria-valuetext={`${inputs.semiJeonseRatio}% (${fmtKRW(inputs.jeonseDeposit * inputs.semiJeonseRatio / 100)})`} />
+            </div>
+            <p className={styles.note}>
+              ※ 법정 한도 = 한국은행 기준금리 + 2% (주택임대차보호법). 기준금리 2.5% 기준 약 4.5% — 본인 대출금리({inputs.jeonseLoanRate}%)보다 전환율이 낮으면 반전세 유리.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      {/* 결과 — 권장 한 줄(주 결과)을 먼저, 그 아래 옵션별 카드 3장 */}
       <section>
         <label className={styles.label}>비교 결과 <span className={styles.labelSub}>({Math.floor(inputs.months/12)}년 {inputs.months%12}개월 기준)</span></label>
+        <div className={styles.bestSummary} role="status">
+          <strong>권장:</strong> 입력 조건 기준 <strong className={styles.bestText}>{results.find((r) => r.option === best)?.label}</strong>가 누적 비용이 가장 낮습니다.
+          가장 비싼 옵션 대비 <strong className={styles.bestText}>{fmtKRW(Math.max(...results.map((r) => r.cumulativeCost)) - Math.min(...results.map((r) => r.cumulativeCost)))}</strong> 절약.
+        </div>
         <div className={styles.resultGrid}>
           {results.map((r) => (
             <ResultCard key={r.option} result={r} months={inputs.months} isBest={r.option === best} />
           ))}
         </div>
-        <div className={styles.bestSummary} role="status">
-          <strong>권장:</strong> 입력 조건 기준 <strong className={styles.bestText}>{results.find((r) => r.option === best)?.label}</strong>가 누적 비용이 가장 낮습니다.
-          가장 비싼 옵션 대비 <strong className={styles.bestText}>{fmtKRW(Math.max(...results.map((r) => r.cumulativeCost)) - Math.min(...results.map((r) => r.cumulativeCost)))}</strong> 절약.
-        </div>
+        <p className={styles.note}>
+          ※ HUG 보증료율은 보증금액·주택유형·부채비율에 따라 약 0.097~0.211%로 달라집니다 (HUG 공식 산정 기준 확인 필요).
+        </p>
       </section>
     </div>
   )
@@ -516,7 +534,7 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
         </div>
 
         <div className={styles.riskFactorsList}>
-          {assessment.factors.map((f) => (
+          {assessment.factors.map((f) => { const [main, sub] = splitLabel(f.safeLabel); return (
             <label key={f.id} className={`${styles.riskFactor} ${f.applied ? styles.riskFactorApplied : ''}`}>
               {f.id === 'high_ratio' ? (
                 <input type="checkbox" checked={!f.applied} disabled />
@@ -536,11 +554,11 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
                 />
               )}
               <div>
-                <span className={styles.riskFactorLabel}>{f.safeLabel}</span>
+                <span className={styles.riskFactorLabel}>{main}{sub && <small>{sub}</small>}</span>
                 <span className={styles.riskFactorWeight}>{f.applied ? `미확인 +${f.weight}점` : '확인됨'}</span>
               </div>
             </label>
-          ))}
+          ) })}
         </div>
 
         {assessment.recommendations.length > 0 && (
@@ -613,27 +631,13 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
   )
 }
 
-/* ─── 공통 입력 컴포넌트 ─── */
-function AmountInput({ id, value, onChange, placeholder }: { id?: string; value: number; onChange: (n: number) => void; placeholder?: string }) {
-  return (
-    <div className={styles.amountRow}>
-      <input
-        id={id}
-        type="text"
-        inputMode="numeric"
-        className={styles.amountInput}
-        value={value.toLocaleString()}
-        placeholder={placeholder}
-        onChange={(e) => {
-          const n = parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0
-          onChange(Math.min(100_000_000_000, n))
-        }}
-      />
-      <span className={styles.amountUnit}>원</span>
-    </div>
-  )
+/** '이름 (조건)'·'이름 — 설명' → [이름, 조건] — 좁은 화면에서 괄호 안 조건이 이름을 두 줄로 접지 않게 작은 줄로 내린다 */
+function splitLabel(s: string): [string, string] {
+  const m = /^(.+?) \((.+)\)$/.exec(s) ?? /^(.+?) — (.+)$/.exec(s)
+  return m ? [m[1], m[2]] : [s, '']
 }
 
+/* ─── 공통 입력 컴포넌트 ─── */
 function CompactInput({ id, value, onChange, placeholder }: { id?: string; value: number; onChange: (n: number) => void; placeholder?: string }) {
   return (
     <div className={styles.compactInputWrap}>
