@@ -58,6 +58,7 @@
 }
 .dateHead .cardLabel { margin-bottom: 0; }
 .todayBtn {
+  position: relative;
   min-height: 36px;
   padding: 6px 16px;
   border-radius: var(--radius-pill);
@@ -75,6 +76,8 @@
   .todayBtn:hover { border-color: var(--accent); }
 }
 .todayBtn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+/* 누름 영역 44px (36px + 위아래 4px) */
+.todayBtn::after { content: ''; position: absolute; inset: -4px 0; }
 
 /* ── 드롭다운 ── */
 .selectRow {
