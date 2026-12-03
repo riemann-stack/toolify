@@ -7,7 +7,7 @@
 /* @hover-wrapped */
 .wrap {
   --edu: var(--cat-edu);
-  --edu-ink: var(--teal-700);   /* teal-700 */
+  --edu-ink: var(--cat-edu-ink); /* 교육 분야 잉크 — 예전 청록(teal-700)은 지금의 남색 분야 바탕과 어긋나 18% 바탕 위 3.5:1 */
   display: flex; flex-direction: column; gap: 12px;
 }
 

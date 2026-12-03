@@ -79,7 +79,7 @@
   border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-m); padding: 16px 18px;
 }
-.negTitle { font-size: 15px; font-weight: 700; color: var(--cyan-600); margin: 0 0 6px; }
+.negTitle { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); margin: 0 0 6px; }
 .negDesc { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
 .negGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 480px) { .negGrid { grid-template-columns: 1fr; } }

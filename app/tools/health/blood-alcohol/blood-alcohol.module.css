@@ -222,7 +222,7 @@
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-card); padding: 18px 20px;
 }
-.safeTitle { font-size: 15px; font-weight: 700; color: var(--cyan-600); margin-bottom: 10px; }
+.safeTitle { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); margin-bottom: 10px; }
 .safeList { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); line-height: 1.7; }
 .safeList strong { color: var(--text); }
 

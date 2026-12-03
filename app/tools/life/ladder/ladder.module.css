@@ -552,7 +552,7 @@
   line-height: 1.6;
   font-family: var(--font-sans);
 }
-.clickHint strong { color: var(--cyan-600); }
+.clickHint strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 시작·공개 버튼 행 (3개) */
 .startBtnRow {

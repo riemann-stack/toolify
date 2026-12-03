@@ -460,7 +460,7 @@ function ThawTab({ safetyNote }: { safetyNote?: ReactNode }) {
           <div className={s.riskHeader}>
             <div className={s.riskTitle}>식품 안전 위험도 평가</div>
             <span className={s.riskBadge}
-              style={{ background: `color-mix(in srgb, ${risk.levelColor} 13%, transparent)`, color: risk.levelColor, border: `1px solid color-mix(in srgb, ${risk.levelColor} 33%, transparent)` }}>
+              style={{ background: `color-mix(in srgb, ${risk.levelColor} 13%, transparent)`, color: `color-mix(in srgb, ${risk.levelColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${risk.levelColor} 33%, transparent)` }}>
               {risk.levelLabel}
             </span>
           </div>

@@ -415,7 +415,7 @@
 .infoCard .infoHead {
   font-size: 14px;
   font-weight: 700;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 10px;
   letter-spacing: 0.04em;
 }

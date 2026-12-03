@@ -262,7 +262,7 @@
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-m); padding: 14px 18px; font-size: 15px; color: var(--muted); line-height: 1.7;
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 보관 기간 바 ── */
 .storageList { display: flex; flex-direction: column; gap: 10px; }
@@ -323,7 +323,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox2 strong { color: var(--cyan-600); }
+.infoBox2 strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 위험도 카드 */
 .riskCard {

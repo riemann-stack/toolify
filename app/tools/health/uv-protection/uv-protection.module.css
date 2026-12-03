@@ -533,7 +533,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 8px;
 }
 .guideCard ul { padding-left: 18px; margin: 4px 0 0; color: var(--muted); }

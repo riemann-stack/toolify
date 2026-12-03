@@ -490,7 +490,7 @@
 .costSplitPro  { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent); }
 .costSplit p:first-child { font-size: 13px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; }
 .costSplitSelf p:first-child { color: var(--accent); }
-.costSplitPro  p:first-child { color: var(--cyan-600); }
+.costSplitPro  p:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .costSplit p:last-child {
   font-family: var(--font-sans);
   font-weight: 800;

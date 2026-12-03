@@ -736,8 +736,8 @@ export default function BloodAlcoholClient() {
           <div>• <strong>카카오 T 대리 · 티맵 대리</strong> 앱으로 즉시 호출</div>
           <div>• <strong>전국 대리운전 대표번호</strong> 이용 또는 지역 대리운전</div>
           <div>• <strong>택시·지하철·버스</strong> 등 대중교통 이용</div>
-          <div style={{ color: 'var(--cyan-600)', fontWeight: 600, marginTop: '6px' }}>
-            가장 안전한 방법은 <strong style={{ color: 'var(--cyan-600)' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
+          <div style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', fontWeight: 600, marginTop: '6px' }}>
+            가장 안전한 방법은 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
           </div>
         </div>
       </div>

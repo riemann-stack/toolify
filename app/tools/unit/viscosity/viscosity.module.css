@@ -475,7 +475,7 @@
 }
 .gradeBadgeIso {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
-  color: var(--cat-health);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   border-color: color-mix(in srgb, var(--cyan-600) 30%, transparent);
 }
 .oilUse {
