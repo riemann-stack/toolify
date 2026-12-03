@@ -9,6 +9,17 @@
   border-radius: var(--radius-card);
   padding: 18px 20px;
 }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* 입력 카드 안의 구역 — 구분선으로 나눔 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.secMeta { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.diffText_easy { color: var(--success); font-weight: 700; }
+.diffText_medium { color: var(--warning); font-weight: 700; }
+.diffText_hard { color: var(--danger); font-weight: 700; }
 .cardLabel {
   display: block;
   font-size: 14px;
@@ -25,17 +36,14 @@
   font-family: var(--font-sans);
 }
 
-/* ── 신체 정보 ── */
+/* ── 신체 정보 — 휴대폰에서도 한 줄 세 칸 (예전엔 한 열로 세 줄) ── */
 .bioGrid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 10px;
-}
-@media (max-width: 540px) {
-  .bioGrid { grid-template-columns: 1fr; }
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
 }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field label, .field > span:first-child {
+.field label, .fieldLabel {
   font-size: 14px;
   color: var(--muted);
   font-weight: 600;
@@ -45,11 +53,14 @@
 .sexRow { display: flex; gap: 4px; }
 .sexBtn {
   flex: 1;
+  min-width: 0;
+  height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 9px;
+  padding: 0 2px;
   font-size: 15px;
+  white-space: nowrap;
   color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -68,9 +79,10 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 6px 12px;
-  gap: 6px;
-  min-height: 40px;
+  padding: 0 10px;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 0;
 }
 .numInputWrap:focus-within { border-color: var(--accent); }
 .numInput {
@@ -95,83 +107,59 @@
   white-space: nowrap;
 }
 
-/* ── 측정 방법 카드 ── */
+/* ── 측정 방법 — 한 줄 버튼 3×2 (예전엔 이름·설명·메타 세 줄 카드 6장, 휴대폰 약 830px) ── */
 .methodGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 .methodBtn {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 2px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
   cursor: pointer;
-  text-align: left;
-  transition: all 0.15s;
-  min-width: 0;
+  transition: border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
 @media (hover: hover) {
-  .methodBtn:hover { border-color: var(--accent); }
+  .methodBtn:hover { border-color: var(--accent); color: var(--text); }
 }
 .methodActive {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border-color: var(--accent);
-}
-.methodEmoji { font-size: 22px; line-height: 1; flex-shrink: 0; }
-.methodBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.methodName {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  font-family: var(--font-sans);
-}
-.methodActive .methodName { color: var(--accent); }
-.methodDesc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.5;
-  font-family: var(--font-sans);
-}
-.methodMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 4px;
-  font-family: var(--font-sans);
-}
-.methodDiff {
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-weight: 700;
-}
-.diff_easy { background: rgba(16,185,129,0.18); color: var(--emerald-600); }
-.diff_medium { background: rgba(217,119,6,0.18); color: var(--amber-600); }
-.diff_hard { background: rgba(220,38,38,0.18); color: var(--red-600); }
-.methodAccuracy {
   background: var(--bg2);
-  padding: 1px 6px;
-  border-radius: 4px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
 }
+/* 고른 방법의 전체 이름과 하는 법 */
+.methodLine {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.methodLine strong { color: var(--text); font-weight: 600; }
 
 /* ── 입력 폼 ── */
-.singleField { display: flex; flex-direction: column; gap: 4px; }
-.singleField > label {
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 600;
-  font-family: var(--font-sans);
-}
 .timeRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
+/* 입력 아래 도움말 — 상자 없이 한두 줄 */
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.hint strong { color: var(--text); }
 .fieldHint {
   font-size: 14px;
   color: var(--muted);
@@ -186,11 +174,8 @@
 
 .norwayGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-@media (max-width: 540px) {
-  .norwayGrid { grid-template-columns: 1fr; }
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
 }
 
 /* PA Field */
@@ -284,7 +269,8 @@
 /* ── 비슷한 연령대 비교 — 가로 5분할 차트 ── */
 .segChart {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* 양 끝 '매우 미흡'·'매우 우수'는 네 글자라 칸을 조금 넓게 — 360px에서 두 줄로 꺾이지 않게 */
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
   gap: 4px;
 }
 .seg {
@@ -317,6 +303,7 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 .segRange {
   font-family: var(--font-sans);
@@ -330,7 +317,7 @@
   top: -9px;
   font-size: 13px;
   font-weight: 800;
-  color: #fff;
+  color: var(--gray-0);
   background: var(--accent-strong);
   padding: 1px 7px;
   border-radius: var(--radius-pill);
