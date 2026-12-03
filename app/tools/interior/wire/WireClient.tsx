@@ -642,7 +642,7 @@ export default function WireClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/lighting" className={s.crossLink}>
-        조명 밝기 계산기 → 공간별 권장 루멘·조명 개수는 여기로
+        조명 밝기 계산기 → 공간별 필요 루멘·조명 개수는 여기로
       </Link>
     </div>
   )

@@ -434,7 +434,7 @@ export default function AcCapacityPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
               { href: '/tools/interior/room-area',     name: '공간 면적 계산기',           desc: '벽·바닥·천장·평수·부피' },
-              { href: '/tools/interior/lighting',      name: '조명 밝기 계산기',           desc: '공간별 권장 루멘·조명 개수' },
+              { href: '/tools/interior/lighting',      name: '조명 밝기 계산기',           desc: '공간별 필요 루멘·조명 개수' },
               { href: '/tools/interior/wallpaper',     name: '도배 계산기',         desc: '벽지 롤 수·시공 비용' },
               { href: '/tools/interior/paint',         name: '페인트 계산기',       desc: '벽·천장 페인트 양' },
               { href: '/tools/interior/curtain-blind', name: '커튼·블라인드 사이즈',       desc: '창문 사이즈로 추천 사이즈' },

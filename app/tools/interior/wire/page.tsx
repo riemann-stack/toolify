@@ -326,7 +326,7 @@ export default function WirePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/interior/lighting', name: '조명 밝기 계산기', desc: '공간별 권장 루멘·조명 개수' },
+          { href: '/tools/interior/lighting', name: '조명 밝기 계산기', desc: '공간별 필요 루멘·조명 개수' },
           { href: '/tools/interior/ac-capacity', name: '에어컨 평형 계산기', desc: '평형 추천·BTU·W 환산' },
           { href: '/tools/interior/pipe', name: '배관 규격 변환기', desc: 'A호칭·인치·DN + 6재질' },
           { href: '/tools/interior/room-area', name: '방 면적 계산기', desc: '평↔㎡·바닥/벽 면적' },

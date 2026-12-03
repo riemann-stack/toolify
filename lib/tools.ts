@@ -181,7 +181,7 @@ export const categories: Category[] = [
       { href: '/tools/interior/wallpaper',     icon: '🧱', lineIcon: 'wallpaper', name: '도배 계산기',         desc: '벽 면적으로 필요한 벽지 롤 수와 셀프 시공 비용 견적.' },
       { href: '/tools/interior/paint',         icon: '🎨', lineIcon: 'paint', name: '페인트 계산기',       desc: '벽·천장 면적과 칠할 횟수로 필요한 페인트량과 구매 조합.' },
       { href: '/tools/interior/curtain-blind', icon: '🪟', lineIcon: 'window', name: '커튼 블라인드 계산기', desc: '창문 사이즈로 커튼·블라인드·롤스크린 추천 사이즈를 자동으로.' },
-      { href: '/tools/interior/lighting',      icon: '💡', lineIcon: 'bulb', name: '조명 밝기 계산기',           desc: '공간별 권장 루멘과 조명 개수 + W↔lm 환산과 색온도 가이드.' },
+      { href: '/tools/interior/lighting',      icon: '💡', lineIcon: 'bulb', name: '조명 밝기 계산기',           desc: '공간별 필요 루멘과 조명 개수 + W↔lm 환산과 색온도 가이드.' },
       { href: '/tools/interior/ac-capacity',   icon: '❄️', lineIcon: 'air-conditioning', name: '에어컨 평형 계산기',         desc: '면적·향·층수·단열을 반영한 추천 평형 + BTU·W 환산.', badge: 'hot' },
       { href: '/tools/interior/dehumidifier',  icon: '💧', lineIcon: 'mist', name: '제습기 용량 계산기',         desc: '평수·주거유형으로 적정 제습량(L/일)과 권장 제품 용량 + 월 전기요금. 지하·장마철 보정.', badge: 'new' },
       { href: '/tools/interior/flooring',      icon: '🪵', lineIcon: 'layout-grid', name: '바닥재 계산기',       desc: '장판·강화마루·강마루·원목·데코타일 박스 수와 비용 견적.' },
