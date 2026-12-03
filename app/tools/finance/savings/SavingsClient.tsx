@@ -188,8 +188,12 @@ export default function SavingsClient() {
       {/* ════════ 탭 1: 저축 진단 ════════ */}
       {tab === 'diagnose' && (
         <>
+          {/* 입력 — 가구·수입·고정비·변동비 카드 4장을 한 장으로, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>가구·연령</span>
+            <div className={s.secHead}>
+              <span className={s.cardLabel}>가구·연령</span>
+              <span className={s.headVal}>권장 저축률 <strong>{ageMeta.rateMin}~{ageMeta.rateMax}%</strong></span>
+            </div>
             <div className={s.row2}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="savings-f1">가구 구성</label>
@@ -216,90 +220,88 @@ export default function SavingsClient() {
                 </select>
               </div>
             </div>
-            <p className={s.helpText}>
-              권장 저축률: <strong className={s.cellAccent}>{ageMeta.rateMin}~{ageMeta.rateMax}%</strong> — {ageMeta.desc}
-            </p>
-          </div>
+            <p className={s.helpText} style={{ marginTop: 6 }}>{ageMeta.desc}</p>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>월 수입 (만원)</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="savings-f3">월 실수령액</label>
-                <input id="savings-f3"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={income}
-                  onChange={(e) => setIncome(e.target.value)}
-                  min={0} max={5000} step={10}
-                />
-                <p className={s.helpText} style={{ whiteSpace: 'nowrap' }}>
-                  ▶ <Link href="/tools/finance/salary" style={{ color: 'var(--accent)' }}>연봉 실수령액 계산기</Link>
-                </p>
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.cardLabel}>월 수입 (만원)</span>
+                <Link href="/tools/finance/salary" className={s.headLink}>연봉 실수령액 계산기 →</Link>
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="savings-income">부수입 (임대·배당·부업)</label>
-                <input id="savings-income"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={extraIncome}
-                  onChange={(e) => setExtraIncome(e.target.value)}
-                  min={0} max={5000} step={5}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* 고정비 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>고정비 (필수 — 조절 어려움)</span>
-            <div className={s.expenseGrid}>
-              {FIXED_ITEMS.map((e) => (
-                <div key={e.id} className={s.expenseItem}>
-                  <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
-                    <strong>{e.label}</strong>
-                    <span className={s.expenseDesc}>{e.desc}</span>
-                  </label>
-                  <input
-                    id={`savings-exp-${e.id}`}
+              <div className={s.row2}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="savings-f3">월 실수령액</label>
+                  <input id="savings-f3"
                     type="number" inputMode="decimal"
                     className={s.input}
-                    value={expenses[e.id]}
-                    onChange={(ev) => updateExpense(e.id, ev.target.value)}
-                    min={0} max={1000} step={1}
+                    value={income}
+                    onChange={(e) => setIncome(e.target.value)}
+                    min={0} max={5000} step={10}
                   />
                 </div>
-              ))}
-            </div>
-            <p className={s.helpText} style={{ marginTop: 10 }}>
-              고정비 합계: <strong className={s.cellAccent}>{fmt(totalFixed)} 만원</strong>
-            </p>
-          </div>
-
-          {/* 변동비 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>변동비 (조절 가능)</span>
-            <div className={s.expenseGrid}>
-              {VAR_ITEMS.map((e) => (
-                <div key={e.id} className={s.expenseItem}>
-                  <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
-                    <strong>{e.label}</strong>
-                    <span className={s.expenseDesc}>{e.desc}</span>
-                  </label>
-                  <input
-                    id={`savings-exp-${e.id}`}
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="savings-income">부수입 (임대·배당·부업)</label>
+                  <input id="savings-income"
                     type="number" inputMode="decimal"
                     className={s.input}
-                    value={expenses[e.id]}
-                    onChange={(ev) => updateExpense(e.id, ev.target.value)}
-                    min={0} max={500} step={1}
+                    value={extraIncome}
+                    onChange={(e) => setExtraIncome(e.target.value)}
+                    min={0} max={5000} step={5}
                   />
                 </div>
-              ))}
+              </div>
             </div>
-            <p className={s.helpText} style={{ marginTop: 10 }}>
-              변동비 합계: <strong className={s.cellAccent}>{fmt(totalVar)} 만원</strong>
-            </p>
+
+            {/* 고정비 — 합계는 머리 오른쪽에 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.cardLabel}>고정비 (필수 — 조절 어려움)</span>
+                <span className={s.headVal}>합계 <strong>{fmt(totalFixed)} 만원</strong></span>
+              </div>
+              <div className={s.expenseGrid}>
+                {FIXED_ITEMS.map((e) => (
+                  <div key={e.id} className={s.expenseItem}>
+                    <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
+                      <strong>{e.label}</strong>
+                      <span className={s.expenseDesc}>{e.desc}</span>
+                    </label>
+                    <input
+                      id={`savings-exp-${e.id}`}
+                      type="number" inputMode="decimal"
+                      className={s.input}
+                      value={expenses[e.id]}
+                      onChange={(ev) => updateExpense(e.id, ev.target.value)}
+                      min={0} max={1000} step={1}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 변동비 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.cardLabel}>변동비 (조절 가능)</span>
+                <span className={s.headVal}>합계 <strong>{fmt(totalVar)} 만원</strong></span>
+              </div>
+              <div className={s.expenseGrid}>
+                {VAR_ITEMS.map((e) => (
+                  <div key={e.id} className={s.expenseItem}>
+                    <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
+                      <strong>{e.label}</strong>
+                      <span className={s.expenseDesc}>{e.desc}</span>
+                    </label>
+                    <input
+                      id={`savings-exp-${e.id}`}
+                      type="number" inputMode="decimal"
+                      className={s.input}
+                      value={expenses[e.id]}
+                      onChange={(ev) => updateExpense(e.id, ev.target.value)}
+                      min={0} max={500} step={1}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* 메인 결과 */}
@@ -356,11 +358,11 @@ export default function SavingsClient() {
                 <tr className={s.cellSubtitle}><td colSpan={2}>비교</td></tr>
                 {avgExp !== null ? (
                   <>
-                    <tr><td>평균 소비지출 ({HOUSEHOLD_AVG_EXPENSE[household].label}, 2024)</td><td className={s.cellMono}>{avgExp} 만원</td></tr>
+                    <tr><td>평균 소비지출<span className={s.cellSub}>{HOUSEHOLD_AVG_EXPENSE[household].label}, 2024</span></td><td className={s.cellMono}>{avgExp} 만원</td></tr>
                     <tr><td>본인 vs 평균</td><td className={s.cellMono} style={{ color: expVsAvg > 0 ? 'var(--pink-600)' : 'var(--accent)' }}>{expVsAvg > 0 ? '+' : ''}{fmt(expVsAvg)} 만원</td></tr>
                   </>
                 ) : (
-                  <tr><td>참고: 전체 가구 평균 소비지출 (2024, 가구원수 구분 없음)</td><td className={s.cellMono}>{ALL_HOUSEHOLD_AVG_EXPENSE_2024} 만원</td></tr>
+                  <tr><td>참고: 전체 가구 평균 소비지출<span className={s.cellSub}>2024, 가구원수 구분 없음</span></td><td className={s.cellMono}>{ALL_HOUSEHOLD_AVG_EXPENSE_2024} 만원</td></tr>
                 )}
                 <tr><td>권장 저축률 ({ageMeta.label.split(' ')[0]})</td><td className={s.cellMono}>{ageMeta.rateMin}~{ageMeta.rateMax}%</td></tr>
                 <tr><td>본인 vs 권장</td><td className={s.cellMono} style={{ color: savingsRate >= recoMid ? 'var(--accent)' : 'var(--amber-600)' }}>{(savingsRate - recoMid > 0 ? '+' : '')}{(savingsRate - recoMid).toFixed(1)}%p</td></tr>
@@ -486,6 +488,7 @@ export default function SavingsClient() {
       {/* ════════ 탭 3: 목표 역산 ════════ */}
       {tab === 'goal' && (
         <>
+          {/* 입력 — 프리셋·목표 입력 카드 2장을 한 장으로 (휴대폰 입력 줄이기 2026-12) */}
           <div className={s.card}>
             <span className={s.cardLabel}>인기 목표 프리셋</span>
             <div className={s.pillRow}>
@@ -503,60 +506,60 @@ export default function SavingsClient() {
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>목표 입력</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="savings-amount">목표 금액 (만원)</label>
-                <input id="savings-amount"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={goalAmount}
-                  onChange={(e) => setGoalAmount(e.target.value)}
-                  min={100} max={1000000} step={100}
-                />
-                <p className={s.helpText}>= {fmtMan(goalMan)}</p>
+            <div className={s.sec}>
+              <span className={s.cardLabel}>목표 입력</span>
+              <div className={s.row2}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="savings-amount">목표 금액 (만원)</label>
+                  <input id="savings-amount"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={goalAmount}
+                    onChange={(e) => setGoalAmount(e.target.value)}
+                    min={100} max={1000000} step={100}
+                  />
+                  <p className={s.helpText}>= {fmtMan(goalMan)}</p>
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="savings-period">목표 기간 (년)</label>
+                  <input id="savings-period"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={goalYears}
+                    onChange={(e) => setGoalYears(e.target.value)}
+                    min={1} max={50} step={1}
+                  />
+                  <div className={s.pillGrid3} style={{ marginTop: 8 }} role="group" aria-label="목표 기간 빠른 선택">
+                    {[3, 5, 7, 10, 20].map((y) => (
+                      <button key={y} className={s.pill} aria-pressed={goalYears === String(y)} onClick={() => setGoalYears(String(y))} type="button">
+                        {y}년
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="savings-period">목표 기간 (년)</label>
-                <input id="savings-period"
+                <label className={s.fieldLabel} htmlFor="savings-yield">예상 연 수익률 (%)</label>
+                <input id="savings-yield"
                   type="number" inputMode="decimal"
                   className={s.input}
-                  value={goalYears}
-                  onChange={(e) => setGoalYears(e.target.value)}
-                  min={1} max={50} step={1}
+                  value={goalRate}
+                  onChange={(e) => setGoalRate(e.target.value)}
+                  min={0} max={20} step={0.5}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
-                  {[3, 5, 7, 10, 20].map((y) => (
-                    <button key={y} className={s.pill} aria-pressed={goalYears === String(y)} onClick={() => setGoalYears(String(y))} type="button">
-                      {y}년
+                <div className={s.pillGrid4} style={{ marginTop: 8 }} role="group" aria-label="예상 연 수익률 빠른 선택">
+                  {[
+                    { v: 3, l: '예금 3%' },
+                    { v: 4, l: '채권 4%' },
+                    { v: 6, l: '적립식 6%' },
+                    { v: 8, l: '주식 8%' },
+                  ].map((r) => (
+                    <button key={r.v} className={s.pill} aria-pressed={goalRate === String(r.v)} onClick={() => setGoalRate(String(r.v))} type="button">
+                      {r.l}
                     </button>
                   ))}
                 </div>
-              </div>
-            </div>
-            <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="savings-yield">예상 연 수익률 (%)</label>
-              <input id="savings-yield"
-                type="number" inputMode="decimal"
-                className={s.input}
-                value={goalRate}
-                onChange={(e) => setGoalRate(e.target.value)}
-                min={0} max={20} step={0.5}
-              />
-              <div className={s.pillRow} style={{ marginTop: 8 }}>
-                {[
-                  { v: 3, l: '예금 3%' },
-                  { v: 4, l: '채권 4%' },
-                  { v: 6, l: '적립식 6%' },
-                  { v: 8, l: '주식 8%' },
-                ].map((r) => (
-                  <button key={r.v} className={s.pill} aria-pressed={goalRate === String(r.v)} onClick={() => setGoalRate(String(r.v))} type="button">
-                    {r.l}
-                  </button>
-                ))}
               </div>
             </div>
           </div>
@@ -582,7 +585,7 @@ export default function SavingsClient() {
           {/* 연도별 표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>연도별 누적 (적립 + 이자)</span>
-            <div className={s.tableScroll}>
+            <div className={`${s.tableScroll} tableScroll`}>
               <table className={s.compactTable}>
                 <thead>
                   <tr>
@@ -673,7 +676,7 @@ export default function SavingsClient() {
 
           <div className={s.card}>
             <span className={s.cardLabel}>절세 상품 비교 매트릭스</span>
-            <div className={s.tableScroll}>
+            <div className={`${s.tableScroll} tableScroll`}>
               <table className={s.compactTable}>
                 <thead>
                   <tr>
@@ -687,9 +690,9 @@ export default function SavingsClient() {
                   <tr><td>청년미래적금</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>3년</td><td className={`${s.cellMono} ${s.cellAccent}`}>정부기여금 6~12% 매칭</td></tr>
                   <tr><td>ISA</td><td className={s.cellMono}>2,000만원</td><td className={s.cellMono}>3년+</td><td className={`${s.cellMono} ${s.cellAccent}`}>200만원 비과세</td></tr>
                   <tr><td>연금저축</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 99만원 환급</td></tr>
-                  <tr><td>IRP</td><td className={s.cellMono}>900만원 (저축 합산)</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
+                  <tr><td>IRP</td><td className={s.cellMono}>900만원<span className={s.cellSub}>저축 합산</span></td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
                   <tr><td>주택청약</td><td className={s.cellMono}>300만원</td><td className={s.cellMono}>장기</td><td className={`${s.cellMono} ${s.cellAccent}`}>120만원 소득공제</td></tr>
-                  <tr><td>청년도약 (기존 가입자)</td><td className={s.cellMono}>840만원</td><td className={s.cellMono}>5년</td><td className={s.cellMono}>기여금 + 비과세 (신규 가입 종료)</td></tr>
+                  <tr><td>청년도약<span className={s.cellSub}>기존 가입자</span></td><td className={s.cellMono}>840만원</td><td className={s.cellMono}>5년</td><td className={s.cellMono}>기여금 + 비과세<span className={s.cellSub}>신규 가입 종료</span></td></tr>
                 </tbody>
               </table>
             </div>

@@ -58,7 +58,7 @@ export const EXPENSE_ITEMS: ExpenseItem[] = [
   { id: 'edu',      label: '교육·학원',            type: 'fixed', desc: '자녀 학원·본인 자기계발·학원비',              defaultMan: 0 },
   { id: 'fixed_etc',label: '기타 고정',            type: 'fixed', desc: '청약·연금·정기 후원',                        defaultMan: 5 },
   /* 변동비 6종 */
-  { id: 'food',     label: '식비 (장보기·배달)',  type: 'variable', desc: '식자재·배달·반찬가게',                       defaultMan: 30 },
+  { id: 'food',     label: '식비·배달',           type: 'variable', desc: '장보기·식자재·배달·반찬가게',                defaultMan: 30 },
   { id: 'eatout',   label: '외식·카페',           type: 'variable', desc: '점심·저녁·카페·술자리',                      defaultMan: 25 },
   { id: 'shop',     label: '쇼핑·생활용품',       type: 'variable', desc: '의류·뷰티·생활용품·가전',                    defaultMan: 20 },
   { id: 'leisure',  label: '문화·여가',           type: 'variable', desc: '영화·게임·취미·도서',                        defaultMan: 10 },
