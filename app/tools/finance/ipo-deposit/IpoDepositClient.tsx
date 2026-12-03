@@ -25,6 +25,11 @@ const DEPOSIT_QUICK_KRW = [1_000_000, 5_000_000, 10_000_000, 20_000_000, 50_000_
 
 function uid(): string { return Math.random().toString(36).slice(2, 10) }
 
+/* 금액 칸(공모가·내 증거금): 상태는 숫자만 담고(계산은 그대로 parseFloat), 화면에는 천 단위 쉼표 */
+const MAX_MONEY_DIGITS = 13
+const moneyDigits = (v: string): string => v.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, MAX_MONEY_DIGITS)
+const withComma = (v: string): string => (v ? Number(v).toLocaleString('ko-KR') : '')
+
 export default function IpoDepositClient() {
   const [tab, setTab] = useState<TabKey>('deposit')
 
@@ -213,8 +218,8 @@ export default function IpoDepositClient() {
         <div className={s.card}>
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="ipo-deposit-f1">공모가 (원)</label>
-            <input id="ipo-deposit-f1" type="number" inputMode="numeric" min={0} className={s.input}
-              value={publicPrice} onChange={(e) => setPublicPrice(e.target.value)} />
+            <input id="ipo-deposit-f1" type="text" inputMode="numeric" autoComplete="off" className={s.input}
+              value={withComma(publicPrice)} onChange={(e) => setPublicPrice(moneyDigits(e.target.value))} />
             <div className={s.quickRow}>
               {PRICE_QUICK.map((v) => (
                 <button key={v} className={s.quickChip} onClick={() => setPublicPrice(String(v))}>
@@ -241,8 +246,8 @@ export default function IpoDepositClient() {
           {tab === 'shares' ? (
             <div className={s.field}>
               <label className={s.fieldLabel} htmlFor="ipo-deposit-my-deposit">내 증거금 (원)</label>
-              <input id="ipo-deposit-my-deposit" type="number" inputMode="numeric" min={0} className={s.input}
-                value={myDeposit} onChange={(e) => setMyDeposit(e.target.value)} />
+              <input id="ipo-deposit-my-deposit" type="text" inputMode="numeric" autoComplete="off" className={s.input}
+                value={withComma(myDeposit)} onChange={(e) => setMyDeposit(moneyDigits(e.target.value))} />
               <div className={s.quickRow}>
                 {DEPOSIT_QUICK_KRW.map((v) => (
                   <button key={v} className={s.quickChip} onClick={() => setMyDeposit(String(v))}>
