@@ -179,6 +179,7 @@ export default function KimjangClient() {
           ? `✓ KAMIS 실시간 시세 ${liveCount}/${LIVE_TARGETS.length}종 적용 · 나머지는 평균가`
           : '※ 평균가로 계산 (KAMIS 미연동, 참고용)'
   const noPeople = adults + kids === 0
+  const selProfile = CONSUMPTION_PROFILES.find(p => p.id === profileId) ?? CONSUMPTION_PROFILES[1]
 
   return (
     <div className={s.wrap}>
@@ -192,6 +193,68 @@ export default function KimjangClient() {
       >
         배추·무·고춧가루·마늘·생강·쪽파는 KAMIS 시세, 젓갈·소금 등은 고정 평균가(2025년 11월 기준)입니다. 작황·지역·구매처로 ±30% 차이 가능 — 장보기 직전 시세 확인 권장.
       </Disclaimer>
+
+      {/* ── 입력 카드 한 장(결과 위로) — 인원 · 소비 패턴(한 줄 3칸 + 고른 패턴 한 줄) · 보관 기간 ── */}
+      <div className={s.card}>
+        <div className={s.numRow}>
+          <div className={s.numField}>
+            <label id="kimjang-adults-label">성인</label>
+            <div className={s.numCtrl} role="group" aria-labelledby="kimjang-adults-label">
+              <button type="button" aria-label="성인 한 명 줄이기" onClick={() => setAdults(Math.max(0, adults - 1))}>−</button>
+              <span>{adults}</span>
+              <button type="button" aria-label="성인 한 명 늘리기" onClick={() => setAdults(Math.min(15, adults + 1))}>+</button>
+            </div>
+          </div>
+          <div className={s.numField}>
+            <label id="kimjang-kids-label">어린이</label>
+            <div className={s.numCtrl} role="group" aria-labelledby="kimjang-kids-label">
+              <button type="button" aria-label="어린이 한 명 줄이기" onClick={() => setKids(Math.max(0, kids - 1))}>−</button>
+              <span>{kids}</span>
+              <button type="button" aria-label="어린이 한 명 늘리기" onClick={() => setKids(Math.min(10, kids + 1))}>+</button>
+            </div>
+          </div>
+        </div>
+        {noPeople && (
+          <p className={s.priceSource} style={{ marginTop: 8 }}>성인·어린이가 모두 0명이라 최소 1포기로 표시했어요. 인원을 1명 이상 입력하세요.</p>
+        )}
+
+        <div className={s.sec}>
+          <div className={s.subLabel} id="kimjang-profile-label">소비 패턴</div>
+          <div className={s.profileRow} role="group" aria-labelledby="kimjang-profile-label">
+            {CONSUMPTION_PROFILES.map(p => (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={profileId === p.id}
+                className={`${s.profileChip} ${profileId === p.id ? s.profileActive : ''}`}
+                onClick={() => setProfileId(p.id)}
+              >
+                {p.label.split(' (')[0]}
+              </button>
+            ))}
+          </div>
+          <p className={s.selLine}>
+            <b>{selProfile.label}</b> · {selProfile.desc} · 성인 {selProfile.adultDailyG}g/일
+          </p>
+        </div>
+
+        <div className={s.sec}>
+          <div className={s.subLabel} id="kimjang-months-label">보관 기간</div>
+          <div className={s.monthRow} role="group" aria-labelledby="kimjang-months-label">
+            {[1, 2, 3, 4, 6, 12].map(m => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={months === m}
+                className={`${s.monthBtn} ${months === m ? s.profileActive : ''}`}
+                onClick={() => setMonths(m)}
+              >
+                {m === 12 ? '1년' : `${m}개월`}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* ── 메인 히어로 ── */}
       <ResultBand>
@@ -228,65 +291,6 @@ export default function KimjangClient() {
           </div>
         </div>
       </ResultBand>
-
-      {/* ── 인원·소비 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>가족 구성 · 소비 패턴</div>
-
-        <div className={s.numRow}>
-          <div className={s.numField}>
-            <label id="kimjang-adults-label">성인</label>
-            <div className={s.numCtrl} role="group" aria-labelledby="kimjang-adults-label">
-              <button type="button" aria-label="성인 한 명 줄이기" onClick={() => setAdults(Math.max(0, adults - 1))}>−</button>
-              <span>{adults}</span>
-              <button type="button" aria-label="성인 한 명 늘리기" onClick={() => setAdults(Math.min(15, adults + 1))}>+</button>
-            </div>
-          </div>
-          <div className={s.numField}>
-            <label id="kimjang-kids-label">어린이</label>
-            <div className={s.numCtrl} role="group" aria-labelledby="kimjang-kids-label">
-              <button type="button" aria-label="어린이 한 명 줄이기" onClick={() => setKids(Math.max(0, kids - 1))}>−</button>
-              <span>{kids}</span>
-              <button type="button" aria-label="어린이 한 명 늘리기" onClick={() => setKids(Math.min(10, kids + 1))}>+</button>
-            </div>
-          </div>
-        </div>
-        {noPeople && (
-          <p className={s.priceSource} style={{ marginTop: 8 }}>성인·어린이가 모두 0명이라 최소 1포기로 표시했어요. 인원을 1명 이상 입력하세요.</p>
-        )}
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>소비 패턴</div>
-        <div className={s.profileGrid}>
-          {CONSUMPTION_PROFILES.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={profileId === p.id}
-              className={`${s.profileBtn} ${profileId === p.id ? s.profileActive : ''}`}
-              onClick={() => setProfileId(p.id)}
-            >
-              <div className={s.profileTitle}>{p.label}</div>
-              <div className={s.profileDesc}>{p.desc}</div>
-              <div className={s.profileMeta}>성인 {p.adultDailyG}g/일</div>
-            </button>
-          ))}
-        </div>
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>보관 기간</div>
-        <div className={s.monthRow}>
-          {[1, 2, 3, 4, 6, 12].map(m => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={months === m}
-              className={`${s.monthBtn} ${months === m ? s.profileActive : ''}`}
-              onClick={() => setMonths(m)}
-            >
-              {m === 12 ? '1년' : `${m}개월`}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* ── 부가 김치 ── */}
       <div className={s.card}>
