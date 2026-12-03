@@ -10,6 +10,7 @@
   padding: 18px 20px;
   min-width: 0;
 }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: block;
   font-size: 14px;
@@ -31,6 +32,17 @@
   margin-bottom: 6px;
   font-family: var(--font-sans);
 }
+.subLabelNote { font-size: 13px; font-weight: 400; }
+.inlineSub { font-size: 13px; color: var(--muted); font-weight: 400; }
+.toggleLabel .inlineSub { display: block; }
+/* 카드 머리 — 이름표 왼쪽, 지금 값 오른쪽 */
+.cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.cardHead .cardLabel { margin-bottom: 0; }
+.cardHeadVal { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.cardHeadVal strong { color: var(--success); font-size: 15px; }
+/* 고른 항목 설명 한 줄 */
+.optDesc { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cardNote { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
 
 /* ── 필드 ── */
 .fieldRow {
@@ -42,11 +54,21 @@
   .fieldRow { grid-template-columns: minmax(0, 1fr); }
 }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field label {
+.field label, .inlineLabel {
   font-size: 14px;
   color: var(--muted);
   font-weight: 600;
   font-family: var(--font-sans);
+}
+/* 혼인 상태 — 이름표와 두 칸을 한 줄에 */
+.inlineField { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.inlineField .inlineLabel { flex-shrink: 0; white-space: nowrap; }
+.inlineField .toggleRow { flex: 1 1 auto; max-width: 240px; }
+/* 날짜 두 칸 — 휴대폰에서도 나란히 (360px 칸 144px에 날짜·달력 아이콘이 든다) */
+.dateRow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.dateRow2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 540px) {
+  .dateRow .dateInput { padding: 11px 10px; }
 }
 .dateInput {
   background: var(--bg3);
@@ -101,26 +123,25 @@
 .toggleLabel input { accent-color: var(--accent); width: 16px; height: 16px; }
 
 /* ── 주택 상태 ── */
+/* 주택 보유 상태 — 한 줄 버튼 2×2 (360px에서 '1주택 (처분 조건)' 15px ≈ 107px이 칸 146px 안) */
 .statusRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 540px) {
-  .statusRow { grid-template-columns: minmax(0, 1fr); }
-}
 .statusBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 0 6px;
   cursor: pointer;
-  text-align: left;
   font-family: var(--font-sans);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: all 0.15s;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
   min-width: 0;
 }
 @media (hover: hover) {
@@ -129,16 +150,7 @@
 .statusActive {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
-}
-.statusBtn strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-.statusActive strong { color: var(--accent); }
-.statusBtn small {
-  font-size: 13px;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 /* ── 자동 산정 박스 ── */
