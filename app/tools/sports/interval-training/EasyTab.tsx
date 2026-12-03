@@ -216,24 +216,20 @@ export default function EasyTab() {
             <table className={s.paceTable}>
               <tbody>
                 <tr>
-                  <td className={s.pName}>임계 (템포)</td>
+                  <td className={s.pName}>임계 (템포)<span className={s.pSub}>20~40분 지속, 약간 힘든</span></td>
                   <td className={s.pVal}>{fmtPace(pace.threshold)}</td>
-                  <td className={s.pNote}>20~40분 지속, 약간 힘든</td>
                 </tr>
                 <tr>
-                  <td className={s.pName}>마라톤</td>
+                  <td className={s.pName}>마라톤<span className={s.pSub}>풀코스 목표 페이스</span></td>
                   <td className={s.pVal}>{fmtPace(pace.paceM)}</td>
-                  <td className={s.pNote}>풀코스 목표 페이스</td>
                 </tr>
                 <tr className={s.pHi}>
-                  <td className={s.pName}>이지 · LSD ✓</td>
+                  <td className={s.pName}>이지 · LSD ✓<span className={s.pSub}>훈련의 80%, 대화 가능</span></td>
                   <td className={s.pVal}>{fmtPace(pace.easyFast)}~{fmtPace(pace.easySlow)}</td>
-                  <td className={s.pNote}>훈련의 80%, 대화 가능</td>
                 </tr>
                 <tr>
-                  <td className={s.pName}>회복주</td>
+                  <td className={s.pName}>회복주<span className={s.pSub}>고강도 다음날, 더 천천히</span></td>
                   <td className={s.pVal}>{fmtPace(pace.easySlow)} 이상</td>
-                  <td className={s.pNote}>고강도 다음날, 더 천천히</td>
                 </tr>
               </tbody>
             </table>

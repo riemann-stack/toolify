@@ -13,6 +13,7 @@ import {
 } from './intervalUtils'
 import { paceFromVdot } from '@/lib/running'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 // localStorage 키 (VDOT 자동 저장) — 기존 키 유지(개명 시 데이터 유실)
 const STORAGE_KEY = 'youtil-interval-record-v1'
@@ -139,6 +140,7 @@ export default function IntervalTrainingClient() {
   const [trackOk, setTrackOk] = useState<boolean>(true)
   const [injuryHistory, setInjuryHistory] = useState<boolean>(false)
   const [intervalsPerWeek, setIntervalsPerWeek] = useState<1 | 2>(1)
+  const [raceOpen, setRaceOpen] = useState(false)
 
   // ── COPY STATE ─────────────────────────────
   const [copiedKey, setCopiedKey] = useState<string>('')
@@ -524,11 +526,13 @@ export default function IntervalTrainingClient() {
       {/* ──────────── TAB 1 ──────────── */}
       {tab === 'pace' && (
         <>
-          {/* 입력 */}
+          {/* 입력 — 기록·훈련 목적·인터벌 거리를 카드 하나의 구역으로 */}
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>기록 입력</span>
-              <span className={s.cardLabelHint}>VDOT 자동 계산</span>
+              {inputMode === 'record' && vdotInfo.vdot > 0
+                ? <span className={s.vdotInline}>VDOT ≈ {vdotInfo.vdot.toFixed(1)}</span>
+                : <span className={s.cardLabelHint}>VDOT 자동 계산</span>}
             </div>
             <div className={s.modeToggle}>
               <button type="button" aria-pressed={inputMode === 'record'} className={`${s.modeBtn} ${s.modeRecord} ${inputMode === 'record' ? s.modeActive : ''}`} onClick={() => setInputMode('record')}>최근 기록</button>
@@ -537,12 +541,12 @@ export default function IntervalTrainingClient() {
 
             {inputMode === 'record' && (
               <>
-                <p className={s.modeSubLabel}>현재 본인의 5km·10km·하프 기록을 입력하세요</p>
-                <div className={s.recordTabs}>
+                <div className={s.recordTabs} role="group" aria-label="최근 기록 거리">
                   <button type="button" aria-pressed={recordType === '5k'} className={`${s.recordTabBtn} ${recordType === '5k'   ? s.recordTabActive : ''}`} onClick={() => setRecordType('5k')}>5km</button>
                   <button type="button" aria-pressed={recordType === '10k'} className={`${s.recordTabBtn} ${recordType === '10k'  ? s.recordTabActive : ''}`} onClick={() => setRecordType('10k')}>10km</button>
                   <button type="button" aria-pressed={recordType === 'half'} className={`${s.recordTabBtn} ${recordType === 'half' ? s.recordTabActive : ''}`} onClick={() => setRecordType('half')}>하프</button>
                 </div>
+                <span className={s.subLabel}>현재 본인의 {recordType === '5k' ? '5km' : recordType === '10k' ? '10km' : '하프'} 기록 ({recordType === 'half' ? '시 : 분 : 초' : '분 : 초'})</span>
                 {recordType === '5k' && (
                   <div className={s.timeInputRow}>
                     <input className={s.timeInput} aria-label="5km 기록 분" type="number" inputMode="numeric" min="0" value={r5min} onChange={e => setR5min(e.target.value)} />
@@ -566,23 +570,15 @@ export default function IntervalTrainingClient() {
                     <input className={s.timeInput} aria-label="하프 기록 초" type="number" inputMode="numeric" min="0" max="59" value={rHsec} onChange={e => setRHsec(e.target.value)} />
                   </div>
                 )}
-                {vdotInfo.vdot > 0 && (
-                  <p className={s.vdotShow}>
-                    VDOT ≈ {vdotInfo.vdot.toFixed(1)}
-                    {lastSavedAt && (
-                      <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13, marginLeft: 8 }}>
-                        마지막 저장: {lastSavedAt}
-                      </span>
-                    )}
-                  </p>
+                {vdotInfo.vdot > 0 && lastSavedAt && (
+                  <p className={s.savedLine}>마지막 저장: {lastSavedAt}</p>
                 )}
               </>
             )}
 
             {inputMode === 'target' && (
               <>
-                <p className={s.modeSubLabel}>달성하고 싶은 목표 1km 페이스를 입력하세요 (대회 목표 등)</p>
-                <span className={s.subLabel}>목표 1km 페이스 (분 : 초)</span>
+                <span className={s.subLabel}>목표 1km 페이스 (분 : 초) — 대회 목표 등 달성하고 싶은 페이스</span>
                 <div className={s.timeInputRow}>
                   <input className={s.timeInput} aria-label="목표 1km 페이스 분" type="number" inputMode="numeric" min="0" value={targetMin} onChange={e => setTargetMin(e.target.value)} />
                   <span className={s.timeColon}>:</span>
@@ -590,57 +586,55 @@ export default function IntervalTrainingClient() {
                 </div>
               </>
             )}
-          </div>
 
-          {/* 훈련 목적 */}
-          {inputMode === 'record' && (
-            <div className={s.card}>
-              <div className={s.cardLabel}>
-                <span>훈련 목적</span>
-                <span className={s.cardLabelHint}>VDOT 강도 자동 적용</span>
+            {/* 훈련 목적 — 한 줄 다섯 칸, 고른 목적의 강도는 구역 머리 오른쪽에 */}
+            {inputMode === 'record' && (
+              <div className={s.sec}>
+                <div className={s.cardLabel}>
+                  <span id="interval-goal-label">훈련 목적</span>
+                  <span className={s.cardLabelHint}><b className={s.goalIntensityNow}>{GOAL_INTENSITY[goal]} 페이스</b> 자동 적용</span>
+                </div>
+                <div className={s.goalGrid} role="group" aria-labelledby="interval-goal-label">
+                  {GOALS.map(g => (
+                    <button
+                      key={g.key}
+                      className={`${s.goalBtn} ${g.cls} ${goal === g.key ? s.goalActive : ''}`}
+                      onClick={() => setGoal(g.key)}
+                      type="button"
+                      aria-pressed={goal === g.key}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+                {(goal === 'marathon' || goal === 'half') && (
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                    {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
+                  </p>
+                )}
               </div>
-              <div className={s.goalGrid}>
-                {GOALS.map(g => (
+            )}
+
+            {/* 인터벌 거리 — 한 줄 네 칸 */}
+            <div className={s.sec}>
+              <div className={s.cardLabel}>
+                <span id="interval-dist-label">인터벌 거리 (복수 선택)</span>
+                <span className={s.cardLabelHint}>800m = 야소 800</span>
+              </div>
+              <div className={s.distGrid} role="group" aria-labelledby="interval-dist-label">
+                {INTERVAL_DISTANCES.map(d => (
                   <button
-                    key={g.key}
-                    className={`${s.goalBtn} ${g.cls} ${goal === g.key ? s.goalActive : ''}`}
-                    onClick={() => setGoal(g.key)}
+                    key={d}
+                    className={`${s.distBtn} ${d === 800 ? s.dist800 : ''} ${selectedDistances.has(d) ? s.distActive : ''}`}
+                    onClick={() => toggleDist(d)}
                     type="button"
-                    aria-pressed={goal === g.key}
+                    aria-pressed={selectedDistances.has(d)}
                   >
-                    {goal === g.key && <span className={s.goalCheck}>✓</span>}
-                    <span className={s.goalLabel}>{g.label}</span>
-                    <span className={s.goalIntensity}>{g.intensity} 페이스</span>
+                    {d === 1600 ? '1.6km' : d >= 1000 ? `${d / 1000}km` : `${d}m`}
+                    {d === 800 && <span className={s.distYassoBadge}>야소</span>}
                   </button>
                 ))}
               </div>
-              {(goal === 'marathon' || goal === 'half') && (
-                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                  {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* 인터벌 거리 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>인터벌 거리 (복수 선택)</span>
-              <span className={s.cardLabelHint}>800m = 야소 800</span>
-            </div>
-            <div className={s.distGrid}>
-              {INTERVAL_DISTANCES.map(d => (
-                <button
-                  key={d}
-                  className={`${s.distBtn} ${d === 800 ? s.dist800 : ''} ${selectedDistances.has(d) ? s.distActive : ''}`}
-                  onClick={() => toggleDist(d)}
-                  type="button"
-                  aria-pressed={selectedDistances.has(d)}
-                >
-                  {d === 1600 ? '1.6km' : d >= 1000 ? `${d / 1000}km` : `${d}m`}
-                  {d === 800 && <span className={s.distYassoBadge}>야소</span>}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -731,7 +725,7 @@ export default function IntervalTrainingClient() {
                   <tr>
                     <th scope="col">거리</th>
                     <th scope="col">랩타임</th>
-                    <th scope="col">1바퀴(400m)</th>
+                    <th scope="col">1바퀴</th>
                     <th scope="col">트랙</th>
                     <th scope="col"></th>
                   </tr>
@@ -936,7 +930,7 @@ export default function IntervalTrainingClient() {
               <span>야소 800 모드</span>
               <span className={s.cardLabelHint}>기록 → 예측 / 목표 → 페이스 역산</span>
             </div>
-            <div className={s.modeToggle}>
+            <div className={`${s.modeToggle} ${s.modeToggleStack}`}>
               <button type="button" aria-pressed={yassoMode === 'A'} className={`${s.modeBtn} ${s.modeRecord} ${yassoMode === 'A' ? s.modeActive : ''}`} onClick={() => setYassoMode('A')}>A. 800m 기록 → 풀코스 예측</button>
               <button type="button" aria-pressed={yassoMode === 'B'} className={`${s.modeBtn} ${s.modeTarget} ${yassoMode === 'B' ? s.modeActive : ''}`} onClick={() => setYassoMode('B')}>B. 목표 풀코스 → 야소 페이스</button>
             </div>
@@ -1144,13 +1138,15 @@ export default function IntervalTrainingClient() {
       {/* ──────────── TAB 3: 훈련 스케줄 ──────────── */}
       {tab === 'schedule' && (
         <>
-          {/* 한국 인기 대회 빠른 입력 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>한국 인기 대회 빠른 선택</span>
-              <span className={s.cardLabelHint}>대회까지 남은 주 자동 계산</span>
-            </div>
-            <div className={s.raceGrid}>
+          {/* 한국 인기 대회 빠른 입력 — 고르면 남은 주·종목을 채워 주는 도우미라 접어 둔다(펼치면 약 420px) */}
+          <details className={`ui-opts ${s.opts}`} open={raceOpen} onToggle={e => setRaceOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">한국 인기 대회 빠른 선택</span>
+              <span className="ui-optsV">고르면 대회까지 남은 주·종목 자동 입력</span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+            <div className={s.raceGrid} style={{ marginTop: 14 }}>
               {KOREA_RACES.map(race => {
                 const { date, days, weeks } = raceTiming(race.rule)
                 return (
@@ -1178,7 +1174,8 @@ export default function IntervalTrainingClient() {
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 개최일은 최근 개최 요일을 기준으로 추정한 날짜라 실제와 다를 수 있으니 공식 공지를 확인하세요. 대회를 고르면 입력해 둔 기록이 같은 실력(VDOT)의 해당 종목 환산 기록으로 바뀝니다.
             </p>
-          </div>
+            </div>
+          </details>
 
           <div className={s.card}>
             <div className={s.cardLabel}>
@@ -1192,7 +1189,7 @@ export default function IntervalTrainingClient() {
 
             <div style={{ marginTop: 14 }}>
               <span className={s.subLabel}>최근 기록</span>
-              <div className={s.recordTabs}>
+              <div className={`${s.recordTabs} ${s.recordTabs4}`}>
                 <button type="button" aria-pressed={schedRaceType === '5k'} className={`${s.recordTabBtn} ${schedRaceType === '5k'   ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('5k'); setSchedRecord(SCHED_DEFAULT_RECORD['5k']) }}>5km</button>
                 <button type="button" aria-pressed={schedRaceType === '10k'} className={`${s.recordTabBtn} ${schedRaceType === '10k'  ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('10k'); setSchedRecord(SCHED_DEFAULT_RECORD['10k']) }}>10km</button>
                 <button type="button" aria-pressed={schedRaceType === 'half'} className={`${s.recordTabBtn} ${schedRaceType === 'half' ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('half'); setSchedRecord(SCHED_DEFAULT_RECORD.half) }}>하프</button>
@@ -1222,12 +1219,13 @@ export default function IntervalTrainingClient() {
               </div>
             </div>
 
-            <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
+            {/* 두 체크박스 — 한 줄에 안 들어가면 통째로 다음 줄로(예전엔 반 칸에서 '(-10%)'가 꺾임) */}
+            <div className={s.checkPair}>
+              <label className={s.checkItem}>
                 <input type="checkbox" checked={trackOk} onChange={e => setTrackOk(e.target.checked)} />
                 트랙 이용 가능
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
+              <label className={s.checkItem}>
                 <input type="checkbox" checked={injuryHistory} onChange={e => setInjuryHistory(e.target.checked)} />
                 부상 이력 있음 (-10%)
               </label>
@@ -1251,7 +1249,9 @@ export default function IntervalTrainingClient() {
             </div>
           )}
 
-          {/* 스케줄 표 (확장: 6컬럼) */}
+          {/* 스케줄 표 + 좁은 칸용 주차 카드 — 칸 폭(컨테이너)으로 바꾼다. 아이폰 듀오 펼친 화면(867px)은
+              옆 레일 때문에 칸이 좁아 6칸 표가 '800m × 6회'까지 꺾였다 */}
+          <div className={s.schedArea}>
           {schedule.weeks.length > 0 && isVdotInRange(schedule.vdot) && (
             <div className={s.card}>
               <div className={s.cardLabel}>
@@ -1347,6 +1347,7 @@ export default function IntervalTrainingClient() {
               })}
             </div>
           )}
+          </div>
 
           {/* 워밍업·쿨다운 공통 안내 (별도 카드) */}
           {schedule.weeks.length > 0 && (
