@@ -1,0 +1,39 @@
+/* cron 표현식 해석기 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치.
+   모두 .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   dev.module.css 클래스는 이 파일에서 이름으로 못 잡아 요소에 이 파일의 클래스를 함께 붙인다. */
+
+/* 카드 이름 대문자 변환 끔 — 'cron 표현식'이 'CRON 표현식'으로 보였다 */
+.root label { text-transform: none; }
+
+/* 휴대폰 카드 안쪽 여백 */
+@media (max-width: 520px) {
+  .root .card { padding: 16px 14px; }
+}
+
+/* 프리셋 10개 — 휴대폰은 옆으로 넘기는 한 줄(네 줄로 쌓여 해석 결과를 첫 화면 밖으로 밀던 것).
+   잘린 오른쪽 칩·그림자(tableScroll)가 더 있다는 표시, 초점 테두리가 잘리지 않게 위아래 여유 */
+.root .presets { margin-top: 10px; }
+@media (max-width: 520px) {
+  .root .presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 4px 2px;
+    margin: 6px -2px -4px;
+  }
+  .root .presets::-webkit-scrollbar { display: none; }
+  .root .presets > button { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* 다음 실행 시각 — 기준 시간대는 이름 아래 작은 한 줄(5회·10회 버튼 옆에서 이름이 두 줄로 꺾이던 것) */
+.labelHint { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 0; }
+.root .runsTop { align-items: flex-start; gap: 8px; }
+.root .runsTop > :last-child { flex-shrink: 0; }
+
+/* 빌더 5칸 — 휴대폰 2열, 요일은 한 줄 전체('평일(월~금) (1-5)'가 칸 안에서 잘리던 것) */
+.builderGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+@media (max-width: 520px) {
+  .builderGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .builderGrid > :last-child { grid-column: 1 / -1; }
+}
