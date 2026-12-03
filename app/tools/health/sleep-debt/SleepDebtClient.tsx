@@ -206,11 +206,11 @@ function consistency(entries: SleepEntry[], period: Period, todayDate: string): 
   const worst = Math.max(bedStd, wakeStd)
 
   let rating: { label: string; color: string }
-  if (worst < 20) rating = { label: '매우 일관적', color: '#059669' }
-  else if (worst < 40) rating = { label: '일관적', color: '#0891B2' }
-  else if (worst < 75) rating = { label: '보통', color: '#D97706' }
-  else if (worst < 120) rating = { label: '불규칙', color: '#EA580C' }
-  else rating = { label: '매우 불규칙', color: '#DC2626' }
+  if (worst < 20) rating = { label: '매우 일관적', color: 'var(--emerald-600)' }
+  else if (worst < 40) rating = { label: '일관적', color: 'var(--cyan-600)' }
+  else if (worst < 75) rating = { label: '보통', color: 'var(--amber-600)' }
+  else if (worst < 120) rating = { label: '불규칙', color: 'var(--orange-600)' }
+  else rating = { label: '매우 불규칙', color: 'var(--red-600)' }
 
   return { bedtimeStdMin: bedStd, wakeStdMin: wakeStd, rating }
 }
@@ -305,11 +305,11 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
   const debtStatus = (() => {
     const d = analysis.totalDebt
     if (analysis.daysWithData === 0) return { label: '기록 없음', color: 'var(--muted)', desc: '위에서 수면 기록을 추가하세요' }
-    if (d < 1) return { label: '✓ 정상', color: '#059669', desc: '현재 부채 거의 없음 — 잘 유지 중' }
-    if (d < 5) return { label: '양호', color: '#0891B2', desc: '경미한 부채 — 아래 회복 계획대로면 곧 0으로' }
-    if (d < 10) return { label: '경미한 부채', color: '#D97706', desc: '집중력·기분 영향 시작 — 회복 권장' }
-    if (d < 20) return { label: '누적 부채', color: '#EA580C', desc: '명확한 인지·면역 영향 — 회복 우선' }
-    return { label: '만성 부채', color: '#DC2626', desc: '심각 — 집중 회복 + 생활 점검 필요' }
+    if (d < 1) return { label: '✓ 정상', color: 'var(--emerald-600)', desc: '현재 부채 거의 없음 — 잘 유지 중' }
+    if (d < 5) return { label: '양호', color: 'var(--cyan-600)', desc: '경미한 부채 — 아래 회복 계획대로면 곧 0으로' }
+    if (d < 10) return { label: '경미한 부채', color: 'var(--amber-600)', desc: '집중력·기분 영향 시작 — 회복 권장' }
+    if (d < 20) return { label: '누적 부채', color: 'var(--orange-600)', desc: '명확한 인지·면역 영향 — 회복 우선' }
+    return { label: '만성 부채', color: 'var(--red-600)', desc: '심각 — 집중 회복 + 생활 점검 필요' }
   })()
 
   /* ─── 회복 계획 ─── */
@@ -524,7 +524,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           {entries.some(e => e.date === inputDate) ? '↻ 이 날 기록 덮어쓰기' : '+ 추가'}
         </button>
         {addError && (
-          <p style={{ color: '#DC2626', fontSize: 15, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
+          <p style={{ color: 'var(--red-600)', fontSize: 15, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
         )}
       </div>
 
@@ -641,7 +641,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
                 )
               }
               const diff = d.hours - targetHours
-              const color = diff >= 0 ? '#059669' : diff >= -2 ? '#D97706' : '#DC2626'
+              const color = diff >= 0 ? 'var(--emerald-600)' : diff >= -2 ? 'var(--amber-600)' : 'var(--red-600)'
               const y = yFromH(d.hours)
               return (
                 <g key={i}>
@@ -671,9 +671,9 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
             })}
           </svg>
           <div className={s.chartLegend}>
-            <span><span className={s.dot} style={{ background: '#059669' }} />목표 이상</span>
-            <span><span className={s.dot} style={{ background: '#D97706' }} />약간 부족</span>
-            <span><span className={s.dot} style={{ background: '#DC2626' }} />심각 부족</span>
+            <span><span className={s.dot} style={{ background: 'var(--emerald-600)' }} />목표 이상</span>
+            <span><span className={s.dot} style={{ background: 'var(--amber-600)' }} />약간 부족</span>
+            <span><span className={s.dot} style={{ background: 'var(--red-600)' }} />심각 부족</span>
             <span><span className={s.dot} style={{ background: 'var(--border-hover)' }} />기록 없음</span>
           </div>
         </div>
@@ -775,7 +775,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           <ul className={s.entryList}>
             {sortedEntries.slice(0, 30).map(e => {
               const diff = e.hours - targetHours
-              const color = diff >= 0 ? '#059669' : diff >= -2 ? '#D97706' : '#DC2626'
+              const color = diff >= 0 ? 'var(--emerald-600)' : diff >= -2 ? 'var(--amber-600)' : 'var(--red-600)'
               return (
                 <li key={e.id} className={s.entryItem}>
                   <div className={s.entryDate}>{fmtKoreanDate(e.date)}</div>

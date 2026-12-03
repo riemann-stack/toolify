@@ -16,13 +16,13 @@ import ResultBand from '@/components/ResultBand'
 // 카테고리 (색·클래스는 CSS 모듈 참조라 여기 둔다)
 // ─────────────────────────────────────────────
 const CATEGORIES: Record<CatKey, { name: string; color: string; cls: string; borderCls: string }> = {
-  cosmic:       { name: '우주 진화',  color: '#9B59B6', cls: s.catCosmic,       borderCls: s.borderCosmic },
-  solar:        { name: '태양계',     color: '#A16207', cls: s.catSolar,        borderCls: s.borderSolar },
-  earth:        { name: '지구',       color: '#0891B2', cls: s.catEarth,        borderCls: s.borderEarth },
-  life:         { name: '생명·진화',  color: '#059669', cls: s.catLife,         borderCls: s.borderLife },
-  human:        { name: '인류 진화',  color: '#EA580C', cls: s.catHuman,        borderCls: s.borderHuman },
-  civilization: { name: '문명',       color: '#DC2626', cls: s.catCivilization, borderCls: s.borderCivilization },
-  now:          { name: '현재',       color: '#0D9488', cls: s.catNow,          borderCls: s.borderNow },
+  cosmic:       { name: '우주 진화',  color: 'var(--amethyst)', cls: s.catCosmic,       borderCls: s.borderCosmic },
+  solar:        { name: '태양계',     color: 'var(--yellow-700)', cls: s.catSolar,        borderCls: s.borderSolar },
+  earth:        { name: '지구',       color: 'var(--cyan-600)', cls: s.catEarth,        borderCls: s.borderEarth },
+  life:         { name: '생명·진화',  color: 'var(--emerald-600)', cls: s.catLife,         borderCls: s.borderLife },
+  human:        { name: '인류 진화',  color: 'var(--orange-600)', cls: s.catHuman,        borderCls: s.borderHuman },
+  civilization: { name: '문명',       color: 'var(--red-600)', cls: s.catCivilization, borderCls: s.borderCivilization },
+  now:          { name: '현재',       color: 'var(--teal-600)', cls: s.catNow,          borderCls: s.borderNow },
 }
 
 /** 화면에서 쓰는 사건 — 달력 위치는 실제 연대에서 파생된다 */
@@ -306,11 +306,11 @@ export default function CosmicCalendarClient() {
   const compareBars = useMemo(() => {
     // 우주 1년 = 100% 기준, 로그 스케일로 시각화
     const items = [
-      { label: '우주 1년',       cosmicSec: DAYS_IN_COSMIC_YEAR * 24 * 3600,  color: '#9B59B6', desc: '138억 년' },
-      { label: '공룡 시대',      cosmicSec: spans.dinoYears / COSMIC_SECOND_REAL_YEARS,    color: '#EA580C', desc: spans.dinoDays },
-      { label: '인류 등장',      cosmicSec: spans.sapiensYears / COSMIC_SECOND_REAL_YEARS, color: '#A16207', desc: spans.sapiensMin },
-      { label: '인류 문명',      cosmicSec: spans.civYears / COSMIC_SECOND_REAL_YEARS,     color: '#059669', desc: spans.civSec },
-      { label: '내 나이',        cosmicSec: myLife.cosmicSeconds,             color: '#0D9488', desc: `약 ${round(myLife.cosmicSeconds, 3)}초` },
+      { label: '우주 1년',       cosmicSec: DAYS_IN_COSMIC_YEAR * 24 * 3600,  color: 'var(--amethyst)', desc: '138억 년' },
+      { label: '공룡 시대',      cosmicSec: spans.dinoYears / COSMIC_SECOND_REAL_YEARS,    color: 'var(--orange-600)', desc: spans.dinoDays },
+      { label: '인류 등장',      cosmicSec: spans.sapiensYears / COSMIC_SECOND_REAL_YEARS, color: 'var(--yellow-700)', desc: spans.sapiensMin },
+      { label: '인류 문명',      cosmicSec: spans.civYears / COSMIC_SECOND_REAL_YEARS,     color: 'var(--emerald-600)', desc: spans.civSec },
+      { label: '내 나이',        cosmicSec: myLife.cosmicSeconds,             color: 'var(--teal-600)', desc: `약 ${round(myLife.cosmicSeconds, 3)}초` },
     ]
     const max = items[0].cosmicSec
     return items.map(it => ({
@@ -360,7 +360,7 @@ export default function CosmicCalendarClient() {
 
   const dec31Bands = useMemo(() => {
     if (zoomLevel !== '24h') return []
-    return [{ fromPct: 22 / 24, toPct: 1, label: '인류는 여기부터', color: '#EA580C' }]
+    return [{ fromPct: 22 / 24, toPct: 1, label: '인류는 여기부터', color: 'var(--orange-600)' }]
   }, [zoomLevel])
 
   // 줌 변경 시 열린 팝업 닫기
@@ -488,7 +488,7 @@ export default function CosmicCalendarClient() {
       {tab === 'year' && (
         <>
           <div className={s.tlStage}>
-            <p style={{ textAlign: 'center', color: '#0F766E', fontSize: 15, fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 6 }}>
+            <p style={{ textAlign: 'center', color: 'var(--teal-700)', fontSize: 15, fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 6 }}>
               우주 138억 년 = 1년
             </p>
             <p className={s.tlHint}>점에 마우스를 올리거나 탭하면 사건 정보가 열립니다 · 숫자는 그 구간에 모인 사건 수</p>
@@ -501,7 +501,7 @@ export default function CosmicCalendarClient() {
               onTrackWidth={handleTrackWidth}
             />
             <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 8, lineHeight: 1.7 }}>
-              왼쪽 끝: 빅뱅(1월 1일) · 오른쪽 끝: <strong style={{ color: '#0F766E' }}>현재(12월 31일 24:00)</strong>
+              왼쪽 끝: 빅뱅(1월 1일) · 오른쪽 끝: <strong style={{ color: 'var(--teal-700)' }}>현재(12월 31일 24:00)</strong>
             </p>
           </div>
 
@@ -754,7 +754,7 @@ export default function CosmicCalendarClient() {
 
               {/* 해석 카드 */}
               <div className={s.saganQuote}>
-                {userName ? userName + '님의' : '당신의'} 인생은 우주 1년에서 약 <strong style={{ color: '#0F766E', fontStyle: 'normal' }}>{round(myLife.cosmicSeconds, 3)}초</strong>입니다.
+                {userName ? userName + '님의' : '당신의'} 인생은 우주 1년에서 약 <strong style={{ color: 'var(--teal-700)', fontStyle: 'normal' }}>{round(myLife.cosmicSeconds, 3)}초</strong>입니다.
                 하지만 그 짧은 시간 동안 {userName ? userName + '님은' : '당신은'} 별을 보고, 사랑하고, 생각할 수 있습니다. 우주 138억 년 중 단 한 번뿐인 시간입니다.
                 <span className={s.saganAttribution}>— 칼 세이건의 코스믹 관점</span>
               </div>
@@ -860,7 +860,7 @@ export default function CosmicCalendarClient() {
             </div>
             {compressionMode === '1km' && (
               <p style={{ marginTop: 12, fontSize: 15, color: 'var(--text)', fontStyle: 'italic', lineHeight: 1.85 }}>
-                우주 1km 산책 중 <strong style={{ color: '#DC2626' }}>마지막 1mm</strong> 안에 인류 모든 문명이 들어갑니다.
+                우주 1km 산책 중 <strong style={{ color: 'var(--red-600)' }}>마지막 1mm</strong> 안에 인류 모든 문명이 들어갑니다.
               </p>
             )}
           </div>

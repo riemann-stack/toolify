@@ -280,12 +280,12 @@
 .dangerCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 .cautionCard {
-  background: rgba(217, 119, 6, 0.06);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
   border: 1px solid rgba(217, 119, 6, 0.4);
   border-radius: var(--radius-m);
   padding: 14px 16px;
 }
-.cautionCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.cautionCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .cautionCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* ── 빈 상태 ── */

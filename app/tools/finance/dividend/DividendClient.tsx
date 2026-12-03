@@ -574,7 +574,7 @@ export default function DividendClient() {
                           <tr key={yr} className={String(yr) === revYears ? styles.bestRow : ''}>
                             <td>{yr}년{String(yr) === revYears && ' ⭐'}</td>
                             {row.map((c, i) => (
-                              <td key={i} style={{ color: c.m === null ? 'var(--muted)' : (c.m < 800_000 ? '#059669' : c.m < 2_000_000 ? '#A16207' : '#DC2626') }}>
+                              <td key={i} style={{ color: c.m === null ? 'var(--muted)' : (c.m < 800_000 ? 'var(--emerald-600)' : c.m < 2_000_000 ? 'var(--yellow-700)' : 'var(--red-600)') }}>
                                 {c.m === null ? '—' : `${Math.round(c.m / 10_000)}만`}
                               </td>
                             ))}
@@ -668,7 +668,7 @@ export default function DividendClient() {
           <div className={styles.compTaxLabels}>
             <span>0원</span>
             <span>{formatEok(COMPREHENSIVE_TAX_THRESHOLD / 2)} (50%)</span>
-            <span style={{ color: '#DC2626' }}>한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)}</span>
+            <span style={{ color: 'var(--red-600)' }}>한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)}</span>
           </div>
 
           {/* 시뮬레이션 표 — 원금별 종합과세 진입 여부 */}
@@ -708,7 +708,7 @@ export default function DividendClient() {
                     return (
                       <tr key={i}>
                         <td>{b.label.split('(')[0].trim()}</td>
-                        <td style={{ color: b.rate > 0.3 ? '#DC2626' : b.rate > 0.2 ? '#EA580C' : 'var(--text)' }}>
+                        <td style={{ color: b.rate > 0.3 ? 'var(--red-600)' : b.rate > 0.2 ? 'var(--orange-600)' : 'var(--text)' }}>
                           {(b.rate * 100).toFixed(1)}%
                         </td>
                       </tr>
@@ -724,10 +724,10 @@ export default function DividendClient() {
 
           <div className={styles.infoBox}>
             <strong>종합과세 회피 전략:</strong><br />
-            <strong style={{ color: '#0891B2' }}>① ISA 계좌</strong> — 200~400만 비과세 + 9.9% 분리과세, <strong>종합과세 비포함</strong> · 연 2,000만 한도 / 총 1억<br />
-            <strong style={{ color: '#0891B2' }}>② 연금저축·IRP</strong> — 5.5% 분리과세 (55세 이후) + 16.5% 세액공제<br />
-            <strong style={{ color: '#0891B2' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
-            <strong style={{ color: '#0891B2' }}>④ 고배당기업 배당 분리과세</strong> — 2026~2028년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 14~30% 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>① ISA 계좌</strong> — 200~400만 비과세 + 9.9% 분리과세, <strong>종합과세 비포함</strong> · 연 2,000만 한도 / 총 1억<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>② 연금저축·IRP</strong> — 5.5% 분리과세 (55세 이후) + 16.5% 세액공제<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>④ 고배당기업 배당 분리과세</strong> — 2026~2028년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 14~30% 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
             본 도구의 「절세 계좌」 탭에서 정량 비교 가능합니다.
           </div>
         </>
@@ -780,7 +780,7 @@ export default function DividendClient() {
             )}
             {assets.some(a => a.yieldPct >= 7 && a.yieldPct < 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12, background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.30)' }}>
-                <strong style={{ color: '#EA580C' }}>7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
+                <strong style={{ color: 'var(--orange-600)' }}>7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
               </div>
             )}
           </div>
@@ -849,7 +849,7 @@ export default function DividendClient() {
                     <tr key={a.id}>
                       <td>{a.name || '(이름 없음)'}</td>
                       <td>{formatEok(a.amount)}</td>
-                      <td style={{ color: a.yieldPct >= 10 ? '#DC2626' : a.yieldPct >= 7 ? '#EA580C' : 'var(--text)' }}>
+                      <td style={{ color: a.yieldPct >= 10 ? 'var(--red-600)' : a.yieldPct >= 7 ? 'var(--orange-600)' : 'var(--text)' }}>
                         {a.yieldPct}%{a.yieldPct >= 7 && ' (주의)'}
                       </td>
                       <td>{FREQUENCY_INFO.find(f => f.id === a.frequency)?.name}</td>
@@ -968,11 +968,11 @@ export default function DividendClient() {
                         <tr key={r.account.id} className={isBest ? styles.bestRow : ''}>
                           <td>{r.account.name}{isBest && ' ★'}</td>
                           <td>{formatEok(r.annualTax)}</td>
-                          <td style={{ color: '#DC2626' }}>{formatEok(r.totalTax)}</td>
-                          <td style={{ color: r.taxCreditTotal > 0 ? '#059669' : 'var(--muted)' }}>
+                          <td style={{ color: 'var(--red-600)' }}>{formatEok(r.totalTax)}</td>
+                          <td style={{ color: r.taxCreditTotal > 0 ? 'var(--emerald-600)' : 'var(--muted)' }}>
                             {r.taxCreditTotal > 0 ? `+${formatEok(r.taxCreditTotal)}` : '—'}
                           </td>
-                          <td style={{ color: r.netBenefit > 0 ? '#059669' : r.netBenefit < 0 ? '#DC2626' : 'var(--muted)' }}>
+                          <td style={{ color: r.netBenefit > 0 ? 'var(--emerald-600)' : r.netBenefit < 0 ? 'var(--red-600)' : 'var(--muted)' }}>
                             {r.netBenefit > 0 ? `+${formatEok(r.netBenefit)}` : r.netBenefit < 0 ? formatEok(r.netBenefit) : '기준'}
                           </td>
                         </tr>
@@ -997,7 +997,7 @@ export default function DividendClient() {
                       {isBest && <div className={styles.winnerBadge}>★ 최적</div>}
                       <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
                       <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? '#059669' : 'var(--muted)' }}>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? 'var(--emerald-600)' : 'var(--muted)' }}>
                         {row.netBenefit > 0 ? `+${formatEok(row.netBenefit)}` : '기준'}
                       </div>
                       <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>

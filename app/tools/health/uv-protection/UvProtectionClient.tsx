@@ -40,11 +40,11 @@ const ENVIRONMENTS: { id: EnvId; name: string; mult: number; cls: string; note: 
 
 // UV 등급
 const UV_LEVELS: { range: [number, number]; level: string; color: string; advice: string; heroCls: string; quickCls: string }[] = [
-  { range: [0, 2],   level: '낮음',     color: '#059669', advice: '특별한 보호 불필요. 야외 활동 무리 없음.',                heroCls: s.heroLow,     quickCls: s.uvQuickLow },
-  { range: [3, 5],   level: '보통',     color: '#A16207', advice: '오전 10시~오후 4시 차단제·모자 권장.',                  heroCls: s.heroMid,     quickCls: s.uvQuickMid },
-  { range: [6, 7],   level: '높음',     color: '#EA580C', advice: '차단제·모자·긴 옷 필수. 그늘 활용.',                    heroCls: s.heroHigh,    quickCls: s.uvQuickHigh },
-  { range: [8, 10],  level: '매우 높음', color: '#DC2626', advice: '오전 10시~오후 4시 야외 활동 자제. 추가 보호 필수.',     heroCls: s.heroVHigh,   quickCls: s.uvQuickVHigh },
-  { range: [11, 20], level: '위험',     color: '#9B59B6', advice: '가능한 외출 자제. 모든 보호 수단 필수.',                heroCls: s.heroExtreme, quickCls: s.uvQuickExtreme },
+  { range: [0, 2],   level: '낮음',     color: 'var(--emerald-600)', advice: '특별한 보호 불필요. 야외 활동 무리 없음.',                heroCls: s.heroLow,     quickCls: s.uvQuickLow },
+  { range: [3, 5],   level: '보통',     color: 'var(--yellow-700)', advice: '오전 10시~오후 4시 차단제·모자 권장.',                  heroCls: s.heroMid,     quickCls: s.uvQuickMid },
+  { range: [6, 7],   level: '높음',     color: 'var(--orange-600)', advice: '차단제·모자·긴 옷 필수. 그늘 활용.',                    heroCls: s.heroHigh,    quickCls: s.uvQuickHigh },
+  { range: [8, 10],  level: '매우 높음', color: 'var(--red-600)', advice: '오전 10시~오후 4시 야외 활동 자제. 추가 보호 필수.',     heroCls: s.heroVHigh,   quickCls: s.uvQuickVHigh },
+  { range: [11, 20], level: '위험',     color: 'var(--amethyst)', advice: '가능한 외출 자제. 모든 보호 수단 필수.',                heroCls: s.heroExtreme, quickCls: s.uvQuickExtreme },
 ]
 function findUvLevel(uvi: number) {
   // adjustedUvi는 환경·고도·구름 보정으로 소수가 됨 → 정수 구간([6,7] 등)에서 7.2 같은 값이
@@ -492,7 +492,7 @@ export default function UvProtectionClient() {
                 </>
               ) : reapplyCountdown.isDue ? (
                 <>
-                  <p className={s.reapplyValue} style={{ color: '#EA580C' }}>재도포 필요!<small>지금</small></p>
+                  <p className={s.reapplyValue} style={{ color: 'var(--orange-600)' }}>재도포 필요!<small>지금</small></p>
                   <button className={s.reapplyBtn} onClick={() => { setReapplyStartedAt(Date.now()); setNow(Date.now()) }} type="button">
                     다시 도포
                   </button>
@@ -611,7 +611,7 @@ export default function UvProtectionClient() {
               </table>
             </div>
             <div style={{ background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 10, padding: '12px 16px', fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
-              <strong style={{ color: '#EA580C' }}>SPF는 &quot;햇빛에 X배 더 오래 머물 수 있다&quot;는 의미가 아닙니다.</strong>
+              <strong style={{ color: 'var(--orange-600)' }}>SPF는 &quot;햇빛에 X배 더 오래 머물 수 있다&quot;는 의미가 아닙니다.</strong>
               도포량·땀·수영·시간 경과에 따라 실제 효과는 표시 SPF의 50% 수준일 수 있습니다.
             </div>
           </div>
@@ -685,7 +685,7 @@ export default function UvProtectionClient() {
           <div className={s.guideCard}>
             <p className={s.guideTitle}>실제 SPF vs 라벨 SPF</p>
             <p style={{ fontSize: 15, color: 'var(--text)', marginBottom: 8, lineHeight: 1.85 }}>
-              실제 일상 사용 시 라벨 SPF의 <strong style={{ color: '#0891B2' }}>약 50% 정도 효과</strong>입니다:
+              실제 일상 사용 시 라벨 SPF의 <strong style={{ color: 'var(--cyan-600)' }}>약 50% 정도 효과</strong>입니다:
             </p>
             <ul>
               <li>도포량 부족 (실제 0.5~1mg/cm² vs 권장 2mg/cm²)</li>
@@ -694,7 +694,7 @@ export default function UvProtectionClient() {
               <li>수영·물 접촉</li>
             </ul>
             <p style={{ fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
-              따라서 <strong style={{ color: '#0891B2' }}>라벨 SPF 50 → 실제 SPF 25 정도 효과</strong>이며,
+              따라서 <strong style={{ color: 'var(--cyan-600)' }}>라벨 SPF 50 → 실제 SPF 25 정도 효과</strong>이며,
               충분한 도포량과 2시간마다의 재도포가 매우 중요합니다.
               <br />※ <strong>「위험 시간 계산」 탭의 결과는 이미 이 약 50% 실효를 반영</strong>한 보수적 추정치입니다.
             </p>
@@ -708,10 +708,10 @@ export default function UvProtectionClient() {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8 }}>
               {[
-                { s: '봄 (3~5월)',   r: '5~8',  level: '보통~높음',   c: '#EA580C' },
-                { s: '여름 (6~8월)', r: '8~11', level: '매우 높음~위험', c: '#DC2626' },
-                { s: '가을 (9~11월)',r: '4~7',  level: '보통~높음',   c: '#A16207' },
-                { s: '겨울 (12~2월)',r: '1~4',  level: '낮음~보통',   c: '#059669' },
+                { s: '봄 (3~5월)',   r: '5~8',  level: '보통~높음',   c: 'var(--orange-600)' },
+                { s: '여름 (6~8월)', r: '8~11', level: '매우 높음~위험', c: 'var(--red-600)' },
+                { s: '가을 (9~11월)',r: '4~7',  level: '보통~높음',   c: 'var(--yellow-700)' },
+                { s: '겨울 (12~2월)',r: '1~4',  level: '낮음~보통',   c: 'var(--emerald-600)' },
               ].map((r, i) => (
                 <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${r.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                   <p style={{ fontSize: 15, color: 'var(--muted)', marginBottom: 4, fontWeight: 600 }}>{r.s}</p>
@@ -726,12 +726,12 @@ export default function UvProtectionClient() {
 
       {/* 공식 자료 출처 (모든 탭 공통 푸터) */}
       <div style={{ background: 'rgba(8,145,178,0.05)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 'var(--radius-m)', padding: '12px 16px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.85 }}>
-        <p style={{ fontWeight: 700, color: '#0891B2', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
-        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>기상청 자외선지수</a>
-        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>EPA UV Index</a>
-        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>WHO UV</a>
-        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>FDA Sunscreen</a>
-        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: '#0891B2', textDecoration: 'underline' }}>대한피부과학회</a>.
+        <p style={{ fontWeight: 700, color: 'var(--cyan-600)', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
+        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>기상청 자외선지수</a>
+        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>EPA UV Index</a>
+        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>WHO UV</a>
+        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>FDA Sunscreen</a>
+        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>대한피부과학회</a>.
         {' '}피부 이상 증상 또는 일광화상 시 즉시 피부과 전문의 상담을 받으세요.
       </div>
     </div>

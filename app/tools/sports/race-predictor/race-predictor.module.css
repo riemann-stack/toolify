@@ -826,7 +826,7 @@
   color: var(--text);
   line-height: 1.6;
 }
-.cautionCard strong { color: var(--amber-600); display: block; margin-bottom: 4px; font-size: 15px; }
+.cautionCard strong { color: var(--warning); display: block; margin-bottom: 4px; font-size: 15px; }
 .cautionCard p { margin: 0; color: var(--muted); }
 
 /* 연령·성별 */

@@ -44,13 +44,13 @@ function eraLevel(era: number): { label: string; cls: string } {
 /* WAR 가치 해석 기준표 (참고용) */
 const WAR_TIERS: Array<{ range: string; label: string; color: string }> = [
   { range: '7.0+',     label: 'MVP 유력 — 시즌을 지배하는 괴물', color: '#7C3AED' },
-  { range: '6.0~6.9',  label: '리그 MVP 경쟁 후보', color: '#9333EA' },
-  { range: '5.0~5.9',  label: '골든글러브 경쟁 후보', color: '#059669' },
-  { range: '4.0~4.9',  label: '실력으로 인정받는 리그 올스타급', color: '#0891B2' },
-  { range: '3.0~3.9',  label: '팀의 간판급 주전', color: '#0EA5E9' },
-  { range: '2.0~2.9',  label: '팀의 평균적인 주전 (밥값)', color: '#A16207' },
-  { range: '1.0~1.9',  label: '준주전·플래툰 백업', color: '#EA580C' },
-  { range: '0 이하',    label: '백업·대체선수 수준', color: '#DC2626' },
+  { range: '6.0~6.9',  label: '리그 MVP 경쟁 후보', color: 'var(--purple-600)' },
+  { range: '5.0~5.9',  label: '골든글러브 경쟁 후보', color: 'var(--emerald-600)' },
+  { range: '4.0~4.9',  label: '실력으로 인정받는 리그 올스타급', color: 'var(--cyan-600)' },
+  { range: '3.0~3.9',  label: '팀의 간판급 주전', color: 'var(--sky-500)' },
+  { range: '2.0~2.9',  label: '팀의 평균적인 주전 (밥값)', color: 'var(--yellow-700)' },
+  { range: '1.0~1.9',  label: '준주전·플래툰 백업', color: 'var(--orange-600)' },
+  { range: '0 이하',    label: '백업·대체선수 수준', color: 'var(--red-600)' },
 ]
 
 function WarGuide() {
@@ -107,7 +107,7 @@ function n(v: string): number {
 }
 
 /* 색상 팔레트 — 타격 분포 파이 */
-const PIE_COLORS = ['#0EA5E9', '#0891B2', '#EA580C', '#A16207']
+const PIE_COLORS = ['var(--sky-500)', 'var(--cyan-600)', 'var(--orange-600)', 'var(--yellow-700)']
 
 /* ─────────────────────────────────────────────────────────
  * 메인
@@ -281,11 +281,11 @@ export default function BaseballStatsClient() {
 
   function plusLevel(v: number): { label: string; color: string } {
     if (v >= 150) return { label: 'MVP·리그 최정상', color: '#7C3AED' }
-    if (v >= 130) return { label: '올스타급', color: '#059669' }
-    if (v >= 115) return { label: '간판 주전', color: '#0891B2' }
-    if (v >= 95)  return { label: '평균 주전', color: '#A16207' }
-    if (v >= 80)  return { label: '평균 이하', color: '#EA580C' }
-    return { label: '백업·교체', color: '#DC2626' }
+    if (v >= 130) return { label: '올스타급', color: 'var(--emerald-600)' }
+    if (v >= 115) return { label: '간판 주전', color: 'var(--cyan-600)' }
+    if (v >= 95)  return { label: '평균 주전', color: 'var(--yellow-700)' }
+    if (v >= 80)  return { label: '평균 이하', color: 'var(--orange-600)' }
+    return { label: '백업·교체', color: 'var(--red-600)' }
   }
   const opsPlusLv = plusLevel(opsPlus)
   const eraPlusLv = plusLevel(eraPlus)
@@ -517,7 +517,7 @@ export default function BaseballStatsClient() {
                   <span className={styles.compareTitle}>{row.title}</span>
                   <span className={styles.compareValue}>
                     {row.mine.toFixed(row.fmt)}
-                    <span style={{ color: row.mine >= row.league ? '#059669' : '#EA580C', marginLeft: 8, fontSize: 14 }}>
+                    <span style={{ color: row.mine >= row.league ? 'var(--emerald-600)' : 'var(--orange-600)', marginLeft: 8, fontSize: 14 }}>
                       ({row.mine >= row.league ? '+' : ''}{(row.mine - row.league).toFixed(row.fmt)})
                     </span>
                   </span>

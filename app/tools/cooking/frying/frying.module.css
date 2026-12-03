@@ -380,8 +380,8 @@
 
 /* warn (interior) */
 .warnBox {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.3);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   border-radius: 10px;
   padding: 12px 16px;
   margin-bottom: 12px;
@@ -389,7 +389,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.warnBox strong { color: var(--red-600); }
+.warnBox strong { color: var(--danger); }
 
 /* airfryer */
 .airBox {

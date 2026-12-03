@@ -692,7 +692,7 @@ export default function LoanClient() {
                     </span>
                     <span>{s.newRate.toFixed(2)}%</span>
                     <span>{won(s.monthlyPayment)}<br /><small style={{ color: 'var(--muted)', fontWeight: 400 }}>{s.monthlyDiff > 0 ? '+' : ''}{won(s.monthlyDiff)}/월</small></span>
-                    <span style={{ color: s.totalInterestDiff > 0 ? '#DC2626' : s.totalInterestDiff < 0 ? '#059669' : 'var(--muted)' }}>
+                    <span style={{ color: s.totalInterestDiff > 0 ? 'var(--red-600)' : s.totalInterestDiff < 0 ? 'var(--emerald-600)' : 'var(--muted)' }}>
                       {s.totalInterestDiff > 0 ? '+' : ''}{formatEok(s.totalInterestDiff)}
                     </span>
                   </div>

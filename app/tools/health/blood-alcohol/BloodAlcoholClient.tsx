@@ -673,16 +673,16 @@ export default function BloodAlcoholClient() {
               })}
               {/* 기준선 */}
               <line x1={padL} x2={chartW - padR} y1={y003} y2={y003}
-                stroke="#EA580C" strokeWidth="1.5" strokeDasharray="4 4" />
+                stroke="var(--orange-600)" strokeWidth="1.5" strokeDasharray="4 4" />
               <text x={chartW - padR - 4} y={y003 - 4}
-                fill="#EA580C" fontSize="10" textAnchor="end"
+                fill="var(--orange-600)" fontSize="10" textAnchor="end"
               >
                 0.03 면허정지
               </text>
               <line x1={padL} x2={chartW - padR} y1={y008} y2={y008}
-                stroke="#DC2626" strokeWidth="1.5" strokeDasharray="4 4" />
+                stroke="var(--red-600)" strokeWidth="1.5" strokeDasharray="4 4" />
               <text x={chartW - padR - 4} y={y008 - 4}
-                fill="#DC2626" fontSize="10" textAnchor="end"
+                fill="var(--red-600)" fontSize="10" textAnchor="end"
               >
                 0.08 면허취소
               </text>
@@ -699,8 +699,8 @@ export default function BloodAlcoholClient() {
             </svg>
             <div className={s.graphLegend}>
               <span><span className={s.legendDot} style={{ background: 'var(--accent)' }}></span>BAC 곡선</span>
-              <span><span className={s.legendDot} style={{ background: '#EA580C' }}></span>면허정지 0.03</span>
-              <span><span className={s.legendDot} style={{ background: '#DC2626' }}></span>면허취소 0.08</span>
+              <span><span className={s.legendDot} style={{ background: 'var(--orange-600)' }}></span>면허정지 0.03</span>
+              <span><span className={s.legendDot} style={{ background: 'var(--red-600)' }}></span>면허취소 0.08</span>
               <span><span className={s.legendDot} style={{ background: 'rgba(255,255,255,0.5)' }}></span>현재 시각</span>
             </div>
           </div>
@@ -736,8 +736,8 @@ export default function BloodAlcoholClient() {
           <div>• <strong>카카오 T 대리 · 티맵 대리</strong> 앱으로 즉시 호출</div>
           <div>• <strong>전국 대리운전 대표번호</strong> 이용 또는 지역 대리운전</div>
           <div>• <strong>택시·지하철·버스</strong> 등 대중교통 이용</div>
-          <div style={{ color: '#0891B2', fontWeight: 600, marginTop: '6px' }}>
-            가장 안전한 방법은 <strong style={{ color: '#0891B2' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
+          <div style={{ color: 'var(--cyan-600)', fontWeight: 600, marginTop: '6px' }}>
+            가장 안전한 방법은 <strong style={{ color: 'var(--cyan-600)' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
           </div>
         </div>
       </div>
@@ -891,12 +891,12 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
             style={{ background: result.status === 'safe' ? 'rgba(16,185,129,0.06)' : 'rgba(220,38,38,0.06)',
               borderColor: result.status === 'safe' ? 'rgba(16,185,129,0.30)' : 'rgba(220,38,38,0.30)' }}>
             <span className={s.timelineTime}
-              style={{ color: result.status === 'safe' ? '#059669' : '#DC2626' }}>
+              style={{ color: result.status === 'safe' ? 'var(--emerald-600)' : 'var(--red-600)' }}>
               {fmtTimeMin(result.morningMin)}
             </span>
             <span className={s.timelineLabel} style={{ fontWeight: 700 }}>
               확인 시각 · {fmtBAC(result.morningBAC)}
-              <span style={{ display: 'block', color: result.status === 'safe' ? '#059669' : '#DC2626' }}>
+              <span style={{ display: 'block', color: result.status === 'safe' ? 'var(--emerald-600)' : 'var(--red-600)' }}>
                 {result.status === 'safe' ? '(0 추정)' : '✕ 알코올 잔존 추정'}
               </span>
             </span>
@@ -1083,7 +1083,7 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
           <ResultBand>
             <div className={`${s.tomorrowHero} ui-receipt`} role="status">
               <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
-              <div className={s.tomorrowHeroNum} style={{ color: '#DC2626' }}>
+              <div className={s.tomorrowHeroNum} style={{ color: 'var(--red-600)' }}>
                 <RollingNumber value={fmtBAC(result.peakBAC)} />
               </div>
               <div className={s.tomorrowHeroSub}>
@@ -1098,8 +1098,8 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
             <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 200, display: 'block', background: 'var(--bg3)', borderRadius: 'var(--radius-s)' }}>
               {[BAC_SUSPEND, BAC_REVOKE].map(t => (
                 <g key={t}>
-                  <line x1={P} x2={W - P} y1={ys(t)} y2={ys(t)} stroke={t === BAC_REVOKE ? '#DC2626' : '#EA580C'} strokeWidth="1.5" strokeDasharray="4 4" />
-                  <text x={W - P - 4} y={ys(t) - 4} fill={t === BAC_REVOKE ? '#DC2626' : '#EA580C'} fontSize="10" textAnchor="end">{t === BAC_REVOKE ? '0.08 취소' : '0.03 정지'}</text>
+                  <line x1={P} x2={W - P} y1={ys(t)} y2={ys(t)} stroke={t === BAC_REVOKE ? 'var(--red-600)' : 'var(--orange-600)'} strokeWidth="1.5" strokeDasharray="4 4" />
+                  <text x={W - P - 4} y={ys(t) - 4} fill={t === BAC_REVOKE ? 'var(--red-600)' : 'var(--orange-600)'} fontSize="10" textAnchor="end">{t === BAC_REVOKE ? '0.08 취소' : '0.03 정지'}</text>
                 </g>
               ))}
               {/* 자리별 영역 */}
@@ -1197,14 +1197,14 @@ function GuideTab() {
               </tr>
             </thead>
             <tbody>
-              <tr><td>0.00~0.02</td><td style={{ color: '#059669' }}>정상</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>거의 영향 없음</td></tr>
-              <tr><td>0.02~0.03</td><td style={{ color: '#059669' }}>단속 기준 미만</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>약간 어지러움·기분 상승</td></tr>
-              <tr><td style={{ color: '#EA580C' }}>0.03~0.05</td><td style={{ color: '#EA580C' }}>일반 정지 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
-              <tr><td>0.05~0.08</td><td style={{ color: '#EA580C' }}>정지</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>운동 능력 ↓·반응 속도 ↓</td></tr>
-              <tr><td style={{ color: '#DC2626' }}>0.08~0.10</td><td style={{ color: '#DC2626' }}>취소 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
-              <tr><td>0.10~0.20</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>균형 잃음·언어 둔화</td></tr>
-              <tr><td>0.20~0.30</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>의식 혼탁·구토</td></tr>
-              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#DC2626', fontWeight: 700 }}>의식 상실 위험</td></tr>
+              <tr><td>0.00~0.02</td><td style={{ color: 'var(--emerald-600)' }}>정상</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>거의 영향 없음</td></tr>
+              <tr><td>0.02~0.03</td><td style={{ color: 'var(--emerald-600)' }}>단속 기준 미만</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>약간 어지러움·기분 상승</td></tr>
+              <tr><td style={{ color: 'var(--orange-600)' }}>0.03~0.05</td><td style={{ color: 'var(--orange-600)' }}>일반 정지 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
+              <tr><td>0.05~0.08</td><td style={{ color: 'var(--orange-600)' }}>정지</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>운동 능력 ↓·반응 속도 ↓</td></tr>
+              <tr><td style={{ color: 'var(--red-600)' }}>0.08~0.10</td><td style={{ color: 'var(--red-600)' }}>취소 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
+              <tr><td>0.10~0.20</td><td style={{ color: 'var(--red-600)' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>균형 잃음·언어 둔화</td></tr>
+              <tr><td>0.20~0.30</td><td style={{ color: 'var(--red-600)' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>의식 혼탁·구토</td></tr>
+              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: 'var(--red-600)', fontWeight: 700 }}>의식 상실 위험</td></tr>
               <tr><td style={{ color: '#FF3E3E' }}>0.40+</td><td style={{ color: '#FF3E3E' }}>응급</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#FF3E3E', fontWeight: 700 }}>사망 가능성</td></tr>
             </tbody>
           </table>
@@ -1260,7 +1260,7 @@ function GuideTab() {
                   background: d.risk === 'high' ? 'rgba(220,38,38,0.06)' : 'rgba(234,88,12,0.06)',
                   borderColor: d.risk === 'high' ? 'rgba(220,38,38,0.40)' : 'rgba(234,88,12,0.40)',
                 }}>
-                <strong style={{ color: d.risk === 'high' ? '#DC2626' : '#EA580C' }}>
+                <strong style={{ color: d.risk === 'high' ? 'var(--red-600)' : 'var(--orange-600)' }}>
                   {d.name} + 알코올
                 </strong>{' '}
                 — {d.desc}

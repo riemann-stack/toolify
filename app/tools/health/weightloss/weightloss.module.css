@@ -14,8 +14,8 @@
 .disclaimer strong { color: var(--cyan-600); }
 
 .warnBox {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.30);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 15px;
@@ -23,7 +23,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.warnBox strong { color: var(--red-600); }
+.warnBox strong { color: var(--danger); }
 
 .criticalBox {
   background: rgba(220,38,38,0.18);
@@ -516,7 +516,7 @@
   justify-content: center;
   font-family: var(--font-sans);
   font-weight: 800;
-  color: rgba(0,0,0,0.7);
+  color: var(--gray-0);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }

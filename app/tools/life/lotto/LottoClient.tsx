@@ -215,7 +215,7 @@ function GenerateTab() {
         <div className={s.numLegend}>
           {NUMBER_RANGES.map(r => (
             <span key={r.id}>
-              <strong style={{ color: r.color }}>{r.start}~{r.end}</strong> {r.name.split(' ')[1]}
+              <span aria-hidden="true" style={{ display: 'inline-block', width: 10, height: 10, marginRight: 4, borderRadius: '50%', background: r.color, verticalAlign: '-1px' }} /><strong style={{ color: 'var(--text)' }}>{r.start}~{r.end}</strong> {r.name.split(' ')[1]}
             </span>
           ))}
         </div>

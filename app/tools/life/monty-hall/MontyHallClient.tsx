@@ -292,7 +292,7 @@ function PlayTab() {
               win={stats.stayWin}
               lose={stats.stayLose}
               rate={stayRate}
-              color="#0891B2"
+              color="var(--cyan-600)"
               theory={33.3}
             />
           </div>
@@ -549,7 +549,7 @@ function SimTab() {
               losses={validN - result.stayWin}
               rate={stayRate}
               theory={result.stayTheory}
-              color="#0891B2"
+              color="var(--cyan-600)"
             />
           </div>
 
@@ -579,7 +579,7 @@ function SimTab() {
             />
             <div className={styles.graphLegend}>
               <span><span className={styles.legDot} style={{ background: 'var(--accent)' }} /> 바꾸기 실제</span>
-              <span><span className={styles.legDot} style={{ background: '#0891B2' }} /> 유지 실제</span>
+              <span><span className={styles.legDot} style={{ background: 'var(--cyan-600)' }} /> 유지 실제</span>
               <span><span className={styles.legDash} style={{ background: 'rgba(220,38,38,0.8)' }} /> 이론 {result.switchTheory.toFixed(1)}%</span>
               <span><span className={styles.legDash} style={{ background: 'rgba(8,145,178,0.8)' }} /> 이론 {result.stayTheory.toFixed(1)}%</span>
             </div>
@@ -699,7 +699,7 @@ function ConvergenceGraph({
 
       {/* 실제 곡선 */}
       <path d={pathFrom(curveSwitch)} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinejoin="round" />
-      <path d={pathFrom(curveStay)}   fill="none" stroke="#0891B2"     strokeWidth={2.5} strokeLinejoin="round" />
+      <path d={pathFrom(curveStay)}   fill="none" stroke="var(--cyan-600)"     strokeWidth={2.5} strokeLinejoin="round" />
 
       {/* 마지막 포인트 */}
       {curveSwitch.length > 0 && (
@@ -710,7 +710,7 @@ function ConvergenceGraph({
       {curveStay.length > 0 && (
         <circle cx={toX(curveStay[curveStay.length - 1].x)}
           cy={toY(curveStay[curveStay.length - 1].y)}
-          r={4} fill="#0891B2" />
+          r={4} fill="var(--cyan-600)" />
       )}
 
       <text x={W - padR - 4} y={toY(switchTheory) - 4} textAnchor="end" className={styles.graphTag} style={{ fill: 'rgba(220,38,38,0.8)' }}>{switchTheory.toFixed(0)}%</text>
@@ -735,7 +735,7 @@ function WhyTab() {
         </p>
         <div className={styles.pieRow}>
           <Pie value={1/3} label="1/3" sub="자동차" color="var(--accent)" />
-          <Pie value={2/3} label="2/3" sub="염소" color="#EA580C" />
+          <Pie value={2/3} label="2/3" sub="염소" color="var(--orange-600)" />
         </div>
       </div>
 
@@ -749,8 +749,8 @@ function WhyTab() {
         <div className={styles.branchGrid}>
           {[
             { init: '자동차', p: '1/3', switch: '🐐', stay: '🚗', initColor: 'var(--accent)' },
-            { init: '염소 A',  p: '1/3', switch: '🚗', stay: '🐐', initColor: '#EA580C' },
-            { init: '염소 B',  p: '1/3', switch: '🚗', stay: '🐐', initColor: '#EA580C' },
+            { init: '염소 A',  p: '1/3', switch: '🚗', stay: '🐐', initColor: 'var(--orange-600)' },
+            { init: '염소 B',  p: '1/3', switch: '🚗', stay: '🐐', initColor: 'var(--orange-600)' },
           ].map((b, i) => (
             <div key={i} className={styles.branchCard}>
               <div className={styles.branchHead} style={{ borderColor: b.initColor, color: b.initColor }}>

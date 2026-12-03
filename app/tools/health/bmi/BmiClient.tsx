@@ -230,8 +230,8 @@ export default function BmiClient() {
   const ageNum = parseInt(age, 10)
   const ageGuide = (() => {
     if (!Number.isFinite(ageNum) || ageNum <= 0) return null
-    if (ageNum < 18) return { color: '#EA580C', text: '본 도구는 성인(18세 이상) 기준입니다. 소아청소년은 백분위수 차트 활용을 권장합니다.' }
-    if (ageNum >= 65) return { color: '#0891B2', text: '65세 이상에서는 BMI 22~27도 적정일 수 있습니다. 근감소증·낙상 위험을 고려해 단순 BMI보다 종합 평가를 권장합니다.' }
+    if (ageNum < 18) return { color: 'var(--orange-600)', text: '본 도구는 성인(18세 이상) 기준입니다. 소아청소년은 백분위수 차트 활용을 권장합니다.' }
+    if (ageNum >= 65) return { color: 'var(--cyan-600)', text: '65세 이상에서는 BMI 22~27도 적정일 수 있습니다. 근감소증·낙상 위험을 고려해 단순 BMI보다 종합 평가를 권장합니다.' }
     return null
   })()
 
@@ -502,7 +502,7 @@ export default function BmiClient() {
                 </div>
                 <div className={styles.detailItem}>
                   <small>정상까지</small>
-                  <div style={{ color: rich.toNormal.direction === 'in' ? '#059669' : 'var(--accent)' }}>
+                  <div style={{ color: rich.toNormal.direction === 'in' ? 'var(--emerald-600)' : 'var(--accent)' }}>
                     {rich.toNormal.direction === 'in' ? '범위 내'
                       : rich.toNormal.kg === 0 ? '경계'
                       : `${rich.toNormal.direction === 'lose' ? '−' : '+'}${rich.toNormal.kg}`}

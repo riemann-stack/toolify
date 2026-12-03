@@ -164,9 +164,9 @@ export default function DividendPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '16px' }}>
             {[
-              { t: '국내 주식', c: '#0EA5E9', r: `${GEN_PCT}%`, d: `배당소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%. 증권사가 원천징수 후 입금.` },
-              { t: '해외 ETF', c: '#0891B2', r: '15.0%', d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
-              { t: '종합과세', c: '#EA580C', r: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, d: `연간 금융소득 ${THRESHOLD_MAN}원 초과 시 다른 소득과 합산. 과표 구간별 누진세율.` },
+              { t: '국내 주식', c: 'var(--sky-500)', r: `${GEN_PCT}%`, d: `배당소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%. 증권사가 원천징수 후 입금.` },
+              { t: '해외 ETF', c: 'var(--cyan-600)', r: '15.0%', d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
+              { t: '종합과세', c: 'var(--orange-600)', r: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, d: `연간 금융소득 ${THRESHOLD_MAN}원 초과 시 다른 소득과 합산. 과표 구간별 누진세율.` },
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${z.c} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: z.c, fontWeight: 700, marginBottom: '4px' }}>{z.t}</p>
@@ -222,7 +222,7 @@ export default function DividendPage() {
             고배당 함정 주의 안내
           </h2>
           <div style={{ background: 'rgba(220,38,38,0.05)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginBottom: '14px' }}>
-            <p style={{ fontSize: '13px', color: '#EA580C', fontWeight: 700, marginBottom: '6px' }}>수익률 경고 구간</p>
+            <p style={{ fontSize: '13px', color: 'var(--orange-600)', fontWeight: 700, marginBottom: '6px' }}>수익률 경고 구간</p>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
               <strong>7% 이상</strong> — 주의 필요 &nbsp;·&nbsp; <strong>10% 이상</strong> — 함정 배당 가능성 높음
             </p>
@@ -235,13 +235,13 @@ export default function DividendPage() {
               { n: '④', t: '리츠(REITs) — 금리 인상 시 주가 하락과 임대료 하락 이중 타격' },
             ].map((w, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 16px', display: 'flex', gap: '12px' }}>
-                <span style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 800, color: '#EA580C', flexShrink: 0 }}>{w.n}</span>
+                <span style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 800, color: 'var(--orange-600)', flexShrink: 0 }}>{w.n}</span>
                 <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.7, margin: 0 }}>{w.t}</p>
               </div>
             ))}
           </div>
           <div style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '10px', padding: '14px 18px' }}>
-            <p style={{ fontSize: '13px', color: '#059669', fontWeight: 700, marginBottom: '6px' }}>✓ 안전한 고배당 기준</p>
+            <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '6px' }}>✓ 안전한 고배당 기준</p>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
               배당수익률 <strong>4~6%</strong> · 배당성향 <strong>50~70%</strong> · <strong>10년 이상</strong> 배당 유지 기록
             </p>
@@ -282,7 +282,7 @@ export default function DividendPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{r.s}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.a}</td>
-                    <td style={{ padding: '10px 12px', color: '#059669', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.b}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--emerald-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.b}</td>
                   </tr>
                 ))}
               </tbody>
@@ -299,7 +299,7 @@ export default function DividendPage() {
             월 적립 역산 — &ldquo;월배당 100만 만들려면 월 얼마?&rdquo;
           </h2>
           <p className="g-p">
-            「월 적립 역산」 탭은 목표 월배당 + 기간 + 시드 + 배당 재투자 가정을 받아 <strong style={{ color: '#A16207' }}>이진 탐색</strong>으로 필요 월 적립액을 계산하고,
+            「월 적립 역산」 탭은 목표 월배당 + 기간 + 시드 + 배당 재투자 가정을 받아 <strong style={{ color: 'var(--yellow-700)' }}>이진 탐색</strong>으로 필요 월 적립액을 계산하고,
             결과를 4단계(매우 합리적/합리적/도전적/비현실적) 배지로 평가합니다.
           </p>
 
@@ -308,7 +308,7 @@ export default function DividendPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>월배당 100만 목표 + 시드 1,000만</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: '#A16207', fontWeight: 700 }}>월 적립 필요</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--yellow-700)', fontWeight: 700 }}>월 적립 필요</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>현실성</th>
                 </tr>
               </thead>
@@ -324,7 +324,7 @@ export default function DividendPage() {
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#A16207', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--yellow-700)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[2]}</td>
                   </tr>
                 ))}
@@ -351,7 +351,7 @@ export default function DividendPage() {
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>자산</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>투자금</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: '#0891B2', fontWeight: 700 }}>배당수익률</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--cyan-600)', fontWeight: 700 }}>배당수익률</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>주기</th>
                 </tr>
               </thead>
@@ -363,9 +363,9 @@ export default function DividendPage() {
                   ['한국 리츠 (제이알·맵스)',       '2,000만', '6.0%', '분기'],
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}{row[4] && <span style={{ marginLeft: 8, color: '#EA580C', fontSize: 13 }}>{row[4]}</span>}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}{row[4] && <span style={{ marginLeft: 8, color: 'var(--orange-600)', fontSize: 13 }}>{row[4]}</span>}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)' }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[2]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[3]}</td>
                   </tr>
                 ))}
@@ -390,7 +390,7 @@ export default function DividendPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(234,88,12,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#EA580C', fontWeight: 700, marginBottom: 6 }}>분기 배당 위주 단점</p>
+              <p style={{ fontSize: 13, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 6 }}>분기 배당 위주 단점</p>
               <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>3·6·9·12월에 배당 집중</li>
                 <li>나머지 8개월은 거의 0</li>
@@ -398,7 +398,7 @@ export default function DividendPage() {
               </ul>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 6 }}>✓ 월별 격차 줄이기</p>
+              <p style={{ fontSize: 13, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 6 }}>✓ 월별 격차 줄이기</p>
               <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>월배당 ETF 비중 ↑ (변동성 주의)</li>
                 <li>시기 다른 분기 ETF 분산 (1·4·7·10 vs 3·6·9·12)</li>
@@ -420,9 +420,9 @@ export default function DividendPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
             {[
-              { name: 'ISA 계좌',     color: '#0891B2',  desc: '200~400만 비과세 + 9.9% 분리과세 · 종합과세 비포함 · 연 2,000만 한도 / 총 1억' },
-              { name: '연금저축',     color: '#A16207',  desc: '5.5% 분리과세 (55세 이후) + 16.5% 세액공제 · 연 600만 한도' },
-              { name: 'IRP',          color: '#9333EA',  desc: '연금저축 합산 연 900만 한도 · 추가 300만 세액공제' },
+              { name: 'ISA 계좌',     color: 'var(--cyan-600)',  desc: '200~400만 비과세 + 9.9% 분리과세 · 종합과세 비포함 · 연 2,000만 한도 / 총 1억' },
+              { name: '연금저축',     color: 'var(--yellow-700)',  desc: '5.5% 분리과세 (55세 이후) + 16.5% 세액공제 · 연 600만 한도' },
+              { name: 'IRP',          color: 'var(--purple-600)',  desc: '연금저축 합산 연 900만 한도 · 추가 300만 세액공제' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 33%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, marginBottom: 6 }}>{s.name}</p>
@@ -452,7 +452,7 @@ export default function DividendPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>환율</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: '#0891B2', fontWeight: 700 }}>$100 → 원화</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--cyan-600)', fontWeight: 700 }}>$100 → 원화</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>변동</th>
                 </tr>
               </thead>
@@ -465,8 +465,8 @@ export default function DividendPage() {
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: row[2].startsWith('+') ? '#059669' : row[2] === '기준' ? 'var(--muted)' : '#DC2626', fontFamily: 'var(--font-sans)' }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: row[2].startsWith('+') ? 'var(--emerald-600)' : row[2] === '기준' ? 'var(--muted)' : 'var(--red-600)', fontFamily: 'var(--font-sans)' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>

@@ -394,7 +394,7 @@ function CumulativeChart({ results }: { results: OptionResult[] }) {
   const allValues = results.flatMap((r) => r.monthlySeries)
   const maxV = Math.max(...allValues, 1)
   const months = results[0]?.monthlySeries.length || 1
-  const colors: Record<Option, string> = { jeonse: '#0891B2', monthly: '#DC2626', semi: '#0EA5E9' }
+  const colors: Record<Option, string> = { jeonse: 'var(--cyan-600)', monthly: 'var(--red-600)', semi: 'var(--sky-500)' }
 
   const xOf = (i: number) => padL + (i / Math.max(1, months - 1)) * (W - padL - padR)
   const yOf = (v: number) => padT + (H - padT - padB) - (v / maxV) * (H - padT - padB)
@@ -446,7 +446,7 @@ function RoiChart({ scenarios, initial, months }: { scenarios: ReturnType<typeof
   const W = 600, H = 260, padL = 90, padR = 20, padT = 18, padB = 40
   const all = scenarios.flatMap((s) => s.series)
   const maxV = Math.max(...all, initial)
-  const colors = ['#0891B2', '#0EA5E9', '#EA580C', '#E11D48']
+  const colors = ['var(--cyan-600)', 'var(--sky-500)', 'var(--orange-600)', '#E11D48']
 
   const xOf = (i: number) => padL + (i / Math.max(1, months - 1)) * (W - padL - padR)
   const span = Math.max(1, maxV - initial * 0.95) // 자기자본 0원이면 분모 0 → NaN 좌표 방지
@@ -511,7 +511,7 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
   }), [jeonsePriceRatio, risk])
 
   const levelColor: Record<typeof assessment.level, string> = {
-    low: '#059669', medium: '#D97706', high: '#EA580C', danger: '#DC2626',
+    low: 'var(--emerald-600)', medium: 'var(--amber-600)', high: 'var(--orange-600)', danger: 'var(--red-600)',
   }
   const levelText: Record<typeof assessment.level, string> = {
     low: '낮음 ✓', medium: '주의', high: '높음', danger: '위험',

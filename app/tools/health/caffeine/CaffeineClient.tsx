@@ -386,21 +386,21 @@ export default function CaffeineClient() {
   /* ─── 상태 ─── */
   const sleepImpact = (() => {
     if (bedtimeMs === null) return null
-    if (bedtimeBodyMg < 30) return { label: '영향 거의 없음', color: '#059669' }
-    if (bedtimeBodyMg < 50) return { label: '가벼운 영향 가능', color: '#0891B2' }
-    if (bedtimeBodyMg < 100) return { label: '입면 지연 가능', color: '#D97706' }
-    if (bedtimeBodyMg < 200) return { label: '수면 질 큰 영향', color: '#EA580C' }
-    return { label: '깊은 수면 차단 수준', color: '#DC2626' }
+    if (bedtimeBodyMg < 30) return { label: '영향 거의 없음', color: 'var(--emerald-600)' }
+    if (bedtimeBodyMg < 50) return { label: '가벼운 영향 가능', color: 'var(--cyan-600)' }
+    if (bedtimeBodyMg < 100) return { label: '입면 지연 가능', color: 'var(--amber-600)' }
+    if (bedtimeBodyMg < 200) return { label: '수면 질 큰 영향', color: 'var(--orange-600)' }
+    return { label: '깊은 수면 차단 수준', color: 'var(--red-600)' }
   })()
 
   const dailyPctRaw = (todayTotalMg / dailyLimit) * 100  // 미캡 — 초과 시 100% 넘게 표시
   const dailyPct = Math.min(100, dailyPctRaw)            // 막대 너비용 (최대 100%)
   const dailyStatus =
-    todayTotalMg > dailyLimit ? { label: '기준 초과', color: '#DC2626' }
-    : dailyPctRaw >= 100 ? { label: '기준 도달', color: '#EA580C' }
-    : dailyPctRaw >= 90 ? { label: '기준 거의 도달', color: '#EA580C' }
-    : dailyPctRaw >= 60 ? { label: '기준 근접', color: '#D97706' }
-    : { label: '✓ 여유', color: '#059669' }
+    todayTotalMg > dailyLimit ? { label: '기준 초과', color: 'var(--red-600)' }
+    : dailyPctRaw >= 100 ? { label: '기준 도달', color: 'var(--orange-600)' }
+    : dailyPctRaw >= 90 ? { label: '기준 거의 도달', color: 'var(--orange-600)' }
+    : dailyPctRaw >= 60 ? { label: '기준 근접', color: 'var(--amber-600)' }
+    : { label: '✓ 여유', color: 'var(--emerald-600)' }
 
   /* ─── 차트 SVG ─── */
   const W = chartW, H = 220, PL = 44, PR = 16, PT = 18, PB = 32
@@ -725,10 +725,10 @@ export default function CaffeineClient() {
             {[30, 100, 200].filter(t => t < maxMg).map(t => (
               <g key={t}>
                 <line x1={PL} x2={W - PR} y1={yFromMg(t)} y2={yFromMg(t)}
-                  stroke={t === 30 ? '#059669' : t === 100 ? '#D97706' : '#DC2626'}
+                  stroke={t === 30 ? 'var(--emerald-600)' : t === 100 ? 'var(--amber-600)' : 'var(--red-600)'}
                   strokeWidth="1" strokeDasharray="3 4" opacity="0.6" />
                 <text x={W - PR - 4} y={yFromMg(t) - 3}
-                  fill={t === 30 ? '#059669' : t === 100 ? '#D97706' : '#DC2626'}
+                  fill={t === 30 ? 'var(--emerald-600)' : t === 100 ? 'var(--amber-600)' : 'var(--red-600)'}
                   fontSize="11" textAnchor="end">{t}mg</text>
               </g>
             ))}
@@ -751,9 +751,9 @@ export default function CaffeineClient() {
           </svg>
           <div className={s.chartLegend}>
             <span><span className={s.dot} style={{ background: 'var(--accent)' }} />체내 카페인</span>
-            <span><span className={s.dot} style={{ background: '#059669' }} />참고선 30mg</span>
-            <span><span className={s.dot} style={{ background: '#D97706' }} />참고선 100mg</span>
-            <span><span className={s.dot} style={{ background: '#DC2626' }} />참고선 200mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--emerald-600)' }} />참고선 30mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--amber-600)' }} />참고선 100mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--red-600)' }} />참고선 200mg</span>
           </div>
         </div>
       )}

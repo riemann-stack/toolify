@@ -256,7 +256,7 @@ export function calcBudget(inp: BudgetInputs): { items: ItemBreakdown[]; subTota
     { id: 'ticket',    label: '입장권·액티비티', perPerson: inp.ticket / people,    total: inp.ticket,                            isPerson: false, color: 'var(--amethyst)' },
     { id: 'comm',      label: '통신·로밍',   perPerson: inp.comm / people,          total: inp.comm,                              isPerson: false, color: 'var(--emerald-600)' },
     { id: 'insurance', label: '여행자보험',  perPerson: inp.insurance,              total: inp.insurance * people,                isPerson: true,  color: 'var(--purple-600)' },
-    { id: 'etc',       label: '기타',       perPerson: inp.etc / people,           total: inp.etc,                               isPerson: false, color: '#9B9B9B' },
+    { id: 'etc',       label: '기타',       perPerson: inp.etc / people,           total: inp.etc,                               isPerson: false, color: 'var(--muted)' },
   ]
 
   const subTotal = items.reduce((s, it) => s + it.total, 0)

@@ -47,7 +47,7 @@ function clampDensityStr(str: string, min: number, max: number, fallback: number
 
 const DOG_STAGES = ['퍼피', '청년견', '중년견', '노령견']
 const CAT_STAGES = ['키튼', '성묘', '시니어', '슈퍼시니어']
-const STAGE_COLORS = ['#0891B2', '#059669', '#0EA5E9', '#EA580C']
+const STAGE_COLORS = ['var(--cyan-600)', 'var(--emerald-600)', 'var(--sky-500)', 'var(--orange-600)']
 
 function CalCard({ title, num, unit, sub, treat = false }: {
   title: string; num: number | string; unit: string; sub: string; treat?: boolean
@@ -304,7 +304,7 @@ function DogTab() {
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="dog" />}
 
       {/* 수명 진행률 */}
-      <LifeProgressCard life={result.life} color="#FFB347" />
+      <LifeProgressCard life={result.life} color="var(--warning)" />
 
       {/* 사료 칼로리 밀도 */}
       <div className={styles.card}>
@@ -499,7 +499,7 @@ function CatTab() {
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="cat" />}
 
       {/* 수명 진행률 */}
-      <LifeProgressCard life={result.life} color="#C084FC" />
+      <LifeProgressCard life={result.life} color="var(--purple-600)" />
 
       {/* 사료 모드 */}
       <div className={styles.card}>

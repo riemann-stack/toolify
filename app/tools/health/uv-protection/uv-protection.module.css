@@ -579,18 +579,18 @@
 }
 .reapplyValue small { font-size: 15px; color: var(--muted); margin-left: 6px; font-family: var(--font-sans); font-weight: 500; }
 .reapplyBtn {
-  background: rgba(161,98,7,0.18);
-  border: 1px solid var(--yellow-700);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
   border-radius: var(--radius-s);
   padding: 8px 14px;
   font-size: 15px;
-  color: var(--yellow-700);
+  color: var(--warning);
   font-family: var(--font-sans);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }@media (hover: hover) {
-  .reapplyBtn:hover { background: rgba(161,98,7,0.20); }
+  .reapplyBtn:hover { background: color-mix(in srgb, var(--warning) 16%, var(--warning-soft)); }
 }
 
 /* ── 활동별 가이드 (탭 2) ── */

@@ -525,7 +525,7 @@ function ThawTab({ safetyNote }: { safetyNote?: ReactNode }) {
                 </div>
                 <div className={s.reverseResultRow}>
                   <span>해동 시작 권장</span>
-                  <span style={{ color: '#A16207', fontSize: 16 }}>{reverseInfo.display}</span>
+                  <span style={{ color: 'var(--yellow-700)', fontSize: 16 }}>{reverseInfo.display}</span>
                 </div>
                 <div className={s.reverseResultRow}>
                   <span>현재 시점 대비</span>
@@ -681,7 +681,7 @@ function FreezeTab() {
 
       <div className={s.warnBox}>
         <strong>냉동 전 반드시 확인</strong><br/>
-        · 조리 직후 식품은 <strong style={{ color: '#DC2626' }}>반드시 식힌 후</strong> 냉동 (1시간 이내)<br/>
+        · 조리 직후 식품은 <strong style={{ color: 'var(--red-600)' }}>반드시 식힌 후</strong> 냉동 (1시간 이내)<br/>
         · 공기 최대한 제거 · 1회분씩 소분하면 재냉동 방지<br/>
         · 해동한 생 식품의 재냉동은 식중독 위험으로 권장하지 않습니다
       </div>
@@ -701,9 +701,9 @@ function ThermometerBox() {
         {/* 4구간 바 */}
         {[
           { x: 0,   w: 140, color: '#0284C7', label: '냉동', range: '−24~−18°C' },
-          { x: 140, w: 120, color: '#0891B2', label: '냉장', range: '0~4°C' },
-          { x: 260, w: 160, color: '#DC2626', label: '위험 온도대', range: '4~60°C' },
-          { x: 420, w: 140, color: '#EA580C', label: '조리 안전', range: '60°C 이상' },
+          { x: 140, w: 120, color: 'var(--cyan-600)', label: '냉장', range: '0~4°C' },
+          { x: 260, w: 160, color: 'var(--red-600)', label: '위험 온도대', range: '4~60°C' },
+          { x: 420, w: 140, color: 'var(--orange-600)', label: '조리 안전', range: '60°C 이상' },
         ].map((seg, i) => (
           <g key={i}>
             <rect x={seg.x} y={22} width={seg.w} height={34} fill={seg.color} opacity="0.85"

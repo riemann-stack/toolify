@@ -388,10 +388,10 @@ export default function MicrowaveClient() {
                         className={s.barFill}
                         style={{
                           width: `${Math.max(w, 4)}%`,
-                          background: isMine ? 'var(--accent)' : isRef ? 'var(--cyan-600)' : 'rgba(234,88,12,0.5)',
+                          background: isMine ? 'var(--accent)' : isRef ? 'var(--cyan-600)' : 'color-mix(in srgb, var(--orange-600) 30%, transparent)',
                         }}
                       >
-                        <span className={s.barValue}>{fmtSec(c.sec)}</span>
+                        <span className={s.barValue} style={isMine || isRef ? undefined : { color: 'var(--text)' }}>{fmtSec(c.sec)}</span>
                       </div>
                     </div>
                   </div>

@@ -494,7 +494,7 @@ export default function PlanetComparisonClient() {
                 <span className={s.gravityLabel}>
                   {c.planet.name}
                   <br />
-                  <span style={{ fontSize: 13, color: c.planet.color }}>{round(c.planet.gravityRatio, 2)}g</span>
+                  <span style={{ fontSize: 13, color: 'var(--text)' }}>{round(c.planet.gravityRatio, 2)}g</span>
                 </span>
               </div>
             )

@@ -110,7 +110,7 @@ export default function AgePage() {
               {
                 title: '만 나이',
                 tag: '법령·행정 표준',
-                color: '#0EA5E9',
+                color: 'var(--sky-500)',
                 rows: [
                   { k: '계산 방법', v: '생일 기준 — 생일 전 1살 적음' },
                   { k: '적용 범위', v: '법령·행정·계약 (2023.6~)' },
@@ -122,7 +122,7 @@ export default function AgePage() {
               {
                 title: '세는 나이',
                 tag: '한국 전통',
-                color: '#A16207',
+                color: 'var(--yellow-700)',
                 rows: [
                   { k: '계산 방법', v: '태어나자마자 1세, 1월 1일 +1살' },
                   { k: '적용 범위', v: '일상 대화' },
@@ -133,7 +133,7 @@ export default function AgePage() {
               {
                 title: '연 나이',
                 tag: '병역·청보법 일부',
-                color: '#0891B2',
+                color: 'var(--cyan-600)',
                 rows: [
                   { k: '계산 방법', v: '현재 연도 − 출생 연도' },
                   { k: '적용 범위', v: '병역법·청소년 보호법 일부' },
@@ -411,7 +411,7 @@ export default function AgePage() {
               <div key={z.n} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 14px', display: 'grid', gridTemplateColumns: '28px 1fr auto', gap: '8px', alignItems: 'center', fontSize: '13px', minWidth: 0 }}>
                 <span style={{ fontSize: '22px' }}>{z.e}</span>
                 <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><strong style={{ color: 'var(--text)' }}>{z.n}</strong> · <span style={{ color: 'var(--muted)' }}>{z.r}</span></span>
-                <span style={{ color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 600, flexShrink: 0 }}>{z.x}</span>
+                <span style={{ color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 600, flexShrink: 0 }}>{z.x}</span>
               </div>
             ))}
           </div>

@@ -386,7 +386,7 @@
   border-radius: var(--radius-m);
   padding: 14px 16px;
 }
-.warningCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warningCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .warningCard p { margin: 0 0 6px; font-size: 14px; color: var(--text); line-height: 1.7; }
 .warningCard p:last-child { margin: 0; }
 .warningCard strong:nth-of-type(n+2) { display: inline; }

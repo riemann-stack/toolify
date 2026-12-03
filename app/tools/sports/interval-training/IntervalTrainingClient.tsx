@@ -744,7 +744,7 @@ export default function IntervalTrainingClient() {
                       <tr key={r.distance} className={STANDARD_DISTANCES.has(r.distance) ? s.standardRow : ''}>
                         <td>{r.distance >= 1000 ? `${r.distance / 1000}km` : `${r.distance}m`}</td>
                         <td>{time}</td>
-                        <td style={{ color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{lap400Str}</td>
+                        <td style={{ color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{lap400Str}</td>
                         <td>{r.laps}바퀴</td>
                         <td>
                           <button
@@ -1064,7 +1064,7 @@ export default function IntervalTrainingClient() {
                   <tr>
                     <td>후반</td>
                     <td>{fmtMS(yassoCalc.secondHalfAvg)}</td>
-                    <td style={{ color: yassoCalc.decline < 5 ? '#059669' : yassoCalc.decline < 10 ? '#A16207' : '#DC2626' }}>
+                    <td style={{ color: yassoCalc.decline < 5 ? 'var(--emerald-600)' : yassoCalc.decline < 10 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
                       {yassoCalc.decline > 0 ? '+' : ''}{yassoCalc.decline.toFixed(1)}초
                     </td>
                   </tr>
@@ -1089,7 +1089,7 @@ export default function IntervalTrainingClient() {
                 <li>후반 페이스 유지력</li>
               </ul>
               <p style={{ marginTop: 10, color: 'var(--text)', fontWeight: 600 }}>
-                야소 800은 <strong style={{ color: '#EA580C' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
+                야소 800은 <strong style={{ color: 'var(--orange-600)' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
               </p>
             </div>
           </div>
@@ -1124,7 +1124,7 @@ export default function IntervalTrainingClient() {
                 </tbody>
               </table>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                목표 페이스: <strong style={{ color: '#A16207', fontFamily: 'var(--font-sans)' }}>{fmtMS(yassoCalc.yassoSec)}/800m</strong>, 회복: 같은 시간({fmtMS(yassoCalc.yassoSec)}) 조깅
+                목표 페이스: <strong style={{ color: 'var(--yellow-700)', fontFamily: 'var(--font-sans)' }}>{fmtMS(yassoCalc.yassoSec)}/800m</strong>, 회복: 같은 시간({fmtMS(yassoCalc.yassoSec)}) 조깅
               </p>
             </div>
           )}
@@ -1278,11 +1278,11 @@ export default function IntervalTrainingClient() {
                       const fastKm2 = w.menu2 ? (w.menu2.dist * w.menu2.reps) / 1000 : 0
                       const totalKm = fastKm + fastKm2 + 3 * (w.menu2 ? 2 : 1) // 세션별 워밍업·쿨다운 각 3km
                       const phaseColor =
-                        w.phase === 'adapt'   ? '#059669' :
-                        w.phase === 'develop' ? '#A16207' :
-                        w.phase === 'recover' ? '#0891B2' :
-                        w.phase === 'peak'    ? '#DC2626' :
-                        '#EA580C'
+                        w.phase === 'adapt'   ? 'var(--emerald-600)' :
+                        w.phase === 'develop' ? 'var(--yellow-700)' :
+                        w.phase === 'recover' ? 'var(--cyan-600)' :
+                        w.phase === 'peak'    ? 'var(--red-600)' :
+                        'var(--orange-600)'
                       return (
                         <tr key={w.week}>
                           <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{w.week}주차</td>
@@ -1321,11 +1321,11 @@ export default function IntervalTrainingClient() {
                 const fastKm2 = w.menu2 ? (w.menu2.dist * w.menu2.reps) / 1000 : 0
                 const totalKm = fastKm + fastKm2 + 3 * (w.menu2 ? 2 : 1)
                 const phaseColor =
-                  w.phase === 'adapt'   ? '#059669' :
-                  w.phase === 'develop' ? '#A16207' :
-                  w.phase === 'recover' ? '#0891B2' :
-                  w.phase === 'peak'    ? '#DC2626' :
-                  '#EA580C'
+                  w.phase === 'adapt'   ? 'var(--emerald-600)' :
+                  w.phase === 'develop' ? 'var(--yellow-700)' :
+                  w.phase === 'recover' ? 'var(--cyan-600)' :
+                  w.phase === 'peak'    ? 'var(--red-600)' :
+                  'var(--orange-600)'
                 return (
                   <div key={w.week} className={s.weekCard} style={{ borderLeftColor: phaseColor }}>
                     <div className={s.weekCardHead}>
@@ -1359,7 +1359,7 @@ export default function IntervalTrainingClient() {
                 <li>인터벌 전날: 휴식 또는 30분 이내 가벼운 조깅</li>
                 <li>주 {intervalsPerWeek}회 인터벌 (선택값 기준)</li>
                 <li>컨디션 ↓ 또는 통증 시 즉시 중단·휴식</li>
-                {!trackOk && <li style={{ color: '#EA580C' }}>트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
+                {!trackOk && <li style={{ color: 'var(--orange-600)' }}>트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
               </ul>
             </div>
           )}

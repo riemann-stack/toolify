@@ -551,7 +551,7 @@ export default function AcCapacityClient() {
 
           {/* 전기료 비교 */}
           <div className={styles.savingCard}>
-            <div className={styles.cardLabel} style={{ marginBottom: 0, color: '#E89757' }}>
+            <div className={styles.cardLabel} style={{ marginBottom: 0, color: 'var(--warning)' }}>
               <span>월 전기료 예상 (1일 8시간 × 30일)</span>
               <span className={styles.cardLabelHint}>{calc.matched}평형 기준</span>
             </div>

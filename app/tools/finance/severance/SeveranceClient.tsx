@@ -793,7 +793,7 @@ function SeveranceBarChart({ pre, tax, net }: { pre: number; tax: number; net: n
                 justifyContent: 'flex-end',
                 padding: '0 8px',
               }}>
-                {inside && <span style={valueStyle}>{fmtMan(it.value)}</span>}
+                {inside && <span style={{ ...valueStyle, color: 'var(--gray-0)' }}>{fmtMan(it.value)}</span>}
               </div>
               {!inside && (
                 <span style={{ ...valueStyle, position: 'absolute', top: 0, bottom: 0, left: `calc(${barW}% + 6px)`, display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' }}>{fmtMan(it.value)}</span>

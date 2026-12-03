@@ -480,7 +480,7 @@ export default function BuildupClient() {
                           <td>{warmupNumKm.toFixed(1)}km</td>
                           <td className={s.cellPace}>{fmtPace(startSec)}/km</td>
                           <td className={s.cellCum}>{fmtHMS(warmSec)}</td>
-                          <td><span className={s.intensityChip} style={{ background: '#05966922', color: '#059669', borderColor: '#05966966' }}>웜업 · E</span></td>
+                          <td><span className={s.intensityChip} style={{ background: 'color-mix(in srgb, var(--success) 13%, transparent)', color: 'var(--text)', borderColor: 'color-mix(in srgb, var(--success) 40%, transparent)' }}>웜업 · E</span></td>
                         </tr>
                       )}
                       {result.segments.map((seg) => {
@@ -509,7 +509,7 @@ export default function BuildupClient() {
                           <td>{cooldownNumKm.toFixed(1)}km</td>
                           <td className={s.cellPace}>{fmtPace(startSec)}/km</td>
                           <td className={s.cellCum}>{fmtHMS(sessionSec)}</td>
-                          <td><span className={s.intensityChip} style={{ background: '#05966922', color: '#059669', borderColor: '#05966966' }}>쿨다운 · E</span></td>
+                          <td><span className={s.intensityChip} style={{ background: 'color-mix(in srgb, var(--success) 13%, transparent)', color: 'var(--text)', borderColor: 'color-mix(in srgb, var(--success) 40%, transparent)' }}>쿨다운 · E</span></td>
                         </tr>
                       )}
                     </tbody>

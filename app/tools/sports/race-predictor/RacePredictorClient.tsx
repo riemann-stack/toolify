@@ -36,11 +36,11 @@ const SUB_GOALS = [
 // intensity = Daniels %VO2max (단일 소스 lib/running.ts DANIELS_PCT). paceFromVdot로 환산 시 Daniels 공식 훈련 페이스 표 재현
 // (예: VDOT 50 → M 4:30 / T 4:15 / I 3:54 / R 3:39 — 공식표 4:31/4:15/3:55/3:40과 일치)
 const PACE_ZONES = [
-  { key: 'E', name: 'Easy',       desc: '회복·지구력 (회복일·LSD)',           intensity: DANIELS_PCT.E, color: '#0891B2' },
-  { key: 'M', name: 'Marathon',   desc: '대회 페이스 (장거리 페이스 런)',      intensity: DANIELS_PCT.M, color: '#0EA5E9' },
-  { key: 'T', name: 'Threshold',  desc: '젖산역치 (템포 런·크루즈 인터벌)',    intensity: DANIELS_PCT.T, color: '#A16207' },
-  { key: 'I', name: 'Interval',   desc: 'V̇O₂max (3~5분 인터벌·심화는 인터벌 도구)', intensity: DANIELS_PCT.I, color: '#EA580C' },
-  { key: 'R', name: 'Repetition', desc: '스피드·러닝 이코노미 (200~600m)',     intensity: DANIELS_PCT.R, color: '#DC2626' },
+  { key: 'E', name: 'Easy',       desc: '회복·지구력 (회복일·LSD)',           intensity: DANIELS_PCT.E, color: 'var(--cyan-600)' },
+  { key: 'M', name: 'Marathon',   desc: '대회 페이스 (장거리 페이스 런)',      intensity: DANIELS_PCT.M, color: 'var(--sky-500)' },
+  { key: 'T', name: 'Threshold',  desc: '젖산역치 (템포 런·크루즈 인터벌)',    intensity: DANIELS_PCT.T, color: 'var(--yellow-700)' },
+  { key: 'I', name: 'Interval',   desc: 'V̇O₂max (3~5분 인터벌·심화는 인터벌 도구)', intensity: DANIELS_PCT.I, color: 'var(--orange-600)' },
+  { key: 'R', name: 'Repetition', desc: '스피드·러닝 이코노미 (200~600m)',     intensity: DANIELS_PCT.R, color: 'var(--red-600)' },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -957,7 +957,7 @@ function RecordsChart({ records }: { records: RaceRecord[] }) {
         <text x={W - padR} y={H - 12} fill="var(--muted)" fontSize="10" textAnchor="end">{last.date.slice(2)}</text>
       </svg>
       <p className={styles.chartCaption}>
-        {days}일간 VDOT <strong style={{ color: diff >= 0 ? '#059669' : '#DC2626' }}>
+        {days}일간 VDOT <strong style={{ color: diff >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>
           {diff >= 0 ? '+' : ''}{diff.toFixed(1)}
         </strong> {diff >= 0 ? '향상' : '변화'}
         {' · '}

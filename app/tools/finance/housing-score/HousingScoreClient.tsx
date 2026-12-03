@@ -439,8 +439,8 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
   
           {/* 영역별 막대 */}
           <div className={s.barList}>
-            <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="#0891B2" />
-            <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="#059669" />
+            <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="var(--cyan-600)" />
+            <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="var(--emerald-600)" />
             <ScoreBar label="청약통장" value={score.bankbookPoints} max={17} color="#FFD93E" />
           </div>
         </div>
