@@ -162,13 +162,15 @@ export default function KnitGaugePage() {
       />
 
       {/* 면책 박스 */}
+
+      <KnitGaugeClient />
+
+      {/* 어림 계산 안내는 계산기 아래 — 위에 두면 휴대폰 첫 화면에서 입력칸이 약 180px 밀린다 */}
       <Callout tone="warn">
         본 도구는 표준 게이지·사이즈 기반 <strong>어림 계산</strong>입니다. 실 종류·블로킹 후 변화·개인 손 텐션에 따라 결과가 달라집니다.
         실제 작업은 반드시 <strong>게이지 스와치를 떠서 측정한 실제 게이지</strong>로 작업하세요.
         분야별 안전 안내는 <Link href="/disclaimer#art">면책조항</Link> 참고.
       </Callout>
-
-      <KnitGaugeClient />
 
       <GuideDivider />
 
