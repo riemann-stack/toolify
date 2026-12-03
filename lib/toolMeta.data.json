@@ -1317,7 +1317,7 @@
  "/tools/date/timezone": {
   "slug": "/tools/date/timezone",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "IANA 시간대 데이터베이스(브라우저 내장 tzdata) · 한국 표준시 UTC+9(표준시에 관한 법률)",
   "sources": [
    {
@@ -2558,7 +2558,7 @@
  "/tools/finance/compound": {
   "slug": "/tools/finance/compound",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "이자·배당소득세 15.4%(소득세 14% + 지방소득세 1.4%) 반영 · 소득세법 제129조 기준",
   "sources": [
    {
@@ -2941,7 +2941,7 @@
  "/tools/finance/housing-score": {
   "slug": "/tools/finance/housing-score",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "주택공급에 관한 규칙 별표1(가점)·별표2(예치금), 2026.6.15 개정(민영 신생아 특별공급) 반영",
   "sources": [
    {
@@ -3105,7 +3105,7 @@
  "/tools/finance/national-pension": {
   "slug": "/tools/finance/national-pension",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "A값 적용기간 2025.12~2026.11 · 기준소득월액 상·하한 2026년 7월~2027년 6월 적용분 기준",
   "sources": [
    {
@@ -3248,7 +3248,7 @@
  "/tools/finance/salary": {
   "slug": "/tools/finance/salary",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준",
   "sources": [
    {
