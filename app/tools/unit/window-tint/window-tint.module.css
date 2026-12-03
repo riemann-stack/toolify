@@ -5,18 +5,27 @@
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: 16px 18px;
 }
-.cardLabel {
-  display: block; font-size: 13px; color: var(--muted);
-  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
 }
+
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.secHint { font-size: 13px; color: var(--muted); text-align: right; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.secNote b, .secNote strong { color: var(--text-body); font-weight: 600; }
 
 /* ── 슬라이더 + 직접입력 ── */
 .sliderRow { display: flex; flex-direction: column; gap: 10px; }
 .sliderHead {
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
   gap: 10px;
 }
 .sliderName { font-size: 15px; color: var(--text); font-weight: 600; }
+.sliderName small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); font-weight: 400; }
 .sliderInputBox {
   display: flex; align-items: baseline; gap: 4px;
   background: var(--bg3); border: 1px solid var(--border);
@@ -51,17 +60,19 @@
   margin-top: 6px; line-height: 1.5;
 }
 
-/* ── 프리셋 ── */
+/* ── 프리셋 — 한 줄 5칸 ── */
 .presetRow {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px;
 }
-.presetBtn {
-  padding: 6px 12px; border-radius: var(--radius-pill);
+.presetBtn, .interpBtn {
+  position: relative; min-height: 40px; padding: 0 2px; border-radius: var(--radius-s);
   background: var(--bg3); border: 1px solid var(--border);
-  color: var(--muted); font-size: 14px; cursor: pointer;
+  color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.presetBtn::after, .interpBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */@media (hover: hover) {
   .presetBtn:hover { color: var(--accent-ink); border-color: var(--border-hover); }
 }
 .presetActive {
@@ -70,28 +81,22 @@
   color: var(--accent-ink) !important; font-weight: 700 !important;
 }
 
-/* ── 라디오(표기 해석) ── */
-.radioRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.radioBtn {
-  text-align: left; padding: 12px 14px; border-radius: var(--radius-s);
-  border: 1px solid var(--border); background: var(--bg3);
-  color: var(--muted); cursor: pointer; transition: all 0.15s;
-  font-family: var(--font-sans);
-}@media (hover: hover) {
-  .radioBtn:hover { border-color: var(--border-hover); }
+/* ── 표기 해석 — 한 줄 2칸 + 고른 쪽 설명 한 줄 ── */
+.interpRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (hover: hover) {
+  .interpBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.radioActive {
-  background: var(--accent-dim) !important;
-  border-color: var(--accent) !important;
+.interpActive {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent-ink); font-weight: 700;
 }
-.radioTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-.radioActive .radioTitle { color: var(--accent-ink); }
-.radioSub { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 /* ── 위치 칩 ── */
 .posRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .posBtn {
-  padding: 10px 6px; border-radius: var(--radius-s); border: 1px solid var(--border);
+  padding: 6px 2px; border-radius: var(--radius-s); border: 1px solid var(--border);
+  white-space: nowrap;
   background: var(--bg3); color: var(--muted);
   font-size: 14px; font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s; line-height: 1.4;
@@ -112,6 +117,7 @@
 }
 .toggleLabel { font-size: 15px; color: var(--text); font-weight: 600; }
 .toggleLabel small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.toggle::after { content: ''; position: absolute; inset: -10px -2px; } /* 히트 영역 46×46 */
 .toggle {
   position: relative; width: 46px; height: 26px; flex-shrink: 0;
   border-radius: var(--radius-pill); border: 1px solid var(--border);
@@ -245,8 +251,6 @@
 
 /* ── 모바일 ── */
 @media (max-width: 600px) {
-  .radioRow { grid-template-columns: 1fr; }
   .metricRow { grid-template-columns: 1fr; }
-  .posRow { grid-template-columns: repeat(2, 1fr); }
   .posTable th, .posTable td { padding: 9px 6px; font-size: 13px; }
 }

@@ -108,132 +108,20 @@ export default function WindowTintClient() {
 
   return (
     <div className={styles.wrap}>
-      {/* ── 입력: 원유리 ── */}
-      <div className={styles.card} style={interpret === 'applied' ? { opacity: 0.65 } : undefined}>
-        <span className={styles.cardLabel}>원유리 투과율</span>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <label htmlFor="wt-glass" className={styles.sliderName}>출고 유리 자체 투과율</label>
-            <div className={styles.sliderInputBox}>
-              <input
-                id="wt-glass" type="text" inputMode="decimal"
-                className={styles.sliderField}
-                value={glass}
-                onChange={e => setGlass(e.target.value)}
-                onBlur={() => setGlass(String(glassPct))}
-              />
-              <span className={styles.sliderUnit}>%</span>
-            </div>
-          </div>
-          <input
-            type="range" min={0} max={100} step={1}
-            className={styles.slider}
-            value={glassPct}
-            onChange={e => setGlass(e.target.value)}
-            aria-label="원유리 투과율 슬라이더"
-          />
-        </div>
-        {glassWarn && <p className={styles.inputWarn}>{glassWarn}</p>}
-        <p className={styles.metricSub} style={{ marginTop: 10 }}>
-          {interpret === 'applied'
-            ? <><strong>부착 후 합산값 모드에서는 이 값을 계산에 사용하지 않습니다</strong> — 표기값이 이미 유리+필름 합산이기 때문입니다.</>
-            : <>별도 코팅 없는 OEM 출고 유리는 보통 약 70~80%(앞유리는 더 높음). 모르면 기본 75% 그대로 두세요.</>}
-        </p>
-      </div>
-
-      {/* ── 입력: 필름 + 표기 해석 ── */}
+      {/* ── 입력 (2026-12) — 카드 하나에 구역으로: 원유리 → 필름·표기 해석 → 덧방 → 적용 위치 ── */}
       <div className={styles.card}>
-        <span className={styles.cardLabel}>필름 표기 투과율(농도)</span>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <label htmlFor="wt-film" className={styles.sliderName}>필름 농도(낮을수록 짙음)</label>
-            <div className={styles.sliderInputBox}>
-              <input
-                id="wt-film" type="text" inputMode="decimal"
-                className={styles.sliderField}
-                value={film}
-                onChange={e => setFilm(e.target.value)}
-                onBlur={() => setFilm(String(filmPct))}
-              />
-              <span className={styles.sliderUnit}>%</span>
-            </div>
-          </div>
-          <input
-            type="range" min={0} max={100} step={1}
-            className={styles.slider}
-            value={filmPct}
-            onChange={e => setFilm(e.target.value)}
-            aria-label="필름 투과율 슬라이더"
-          />
-        </div>
-        {filmWarn && <p className={styles.inputWarn}>{filmWarn}</p>}
-        <div className={styles.presetRow}>
-          {PRESETS.map(p => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={filmPct === p}
-              className={`${styles.presetBtn} ${filmPct === p ? styles.presetActive : ''}`}
-              onClick={() => setFilm(String(p))}
-            >
-              {p}% 농도
-            </button>
-          ))}
-        </div>
-
-        <span className={styles.cardLabel} style={{ marginTop: 18 }}>표기 수치 해석</span>
-        <div className={styles.radioRow} role="group" aria-label="필름 표기 수치 해석">
-          <button
-            type="button"
-            className={`${styles.radioBtn} ${interpret === 'self' ? styles.radioActive : ''}`}
-            aria-pressed={interpret === 'self'}
-            onClick={() => setInterpret('self')}
-          >
-            <div className={styles.radioTitle}>필름 자체값</div>
-            <div className={styles.radioSub}>필름만의 투과율 → 원유리와 곱함</div>
-          </button>
-          <button
-            type="button"
-            className={`${styles.radioBtn} ${interpret === 'applied' ? styles.radioActive : ''}`}
-            aria-pressed={interpret === 'applied'}
-            onClick={() => setInterpret('applied')}
-          >
-            <div className={styles.radioTitle}>부착 후 합산값</div>
-            <div className={styles.radioSub}>내 차에서 실측한 최종값 → 그대로 사용</div>
-          </button>
-        </div>
-        <p className={styles.note} style={{ marginTop: 10 }}>
-          <strong>시중 필름 표기는 &lsquo;부착 후 합산값&rsquo;인 경우가 많습니다.</strong> 표기가 합산값인데 원유리와 또 곱하면 이중계산이 됩니다. 다만 제조사 카탈로그의 합산값은 내 차가 아니라 <strong>기준 유리</strong>(국내 관행 3mm 판유리, 북미 자료는 6mm)에 붙여 잰 값이라, 실제 차 유리가 그보다 어두우면 — 특히 자외선 차단 유리(약 70~80%) — 실측은 표기보다 낮아집니다. 예: 3M SAS 35는 89% 유리에서 32%, 73% 유리에서 27%(3M 기술자료). 이 모드는 <strong>내 차에서 직접 측정한 값</strong>일 때 정확하고, 카탈로그 값만 있다면 &lsquo;필름 자체값&rsquo; 결과와 함께 폭으로 참고하세요.
-        </p>
-      </div>
-
-      {/* ── 덧방 ── */}
-      <div className={styles.card}>
-        <div className={styles.toggleBox}>
-          <span className={styles.toggleLabel}>
-            덧방(추가 필름)
-            <small>기존 필름 위에 한 겹 더 — 투과율을 누적으로 곱합니다</small>
-          </span>
-          <button
-            type="button"
-            className={`${styles.toggle} ${overlay ? styles.toggleOn : ''}`}
-            role="switch" aria-checked={overlay} aria-label="덧방 추가 필름"
-            onClick={() => setOverlay(v => !v)}
-          >
-            <span className={styles.toggleKnob} />
-          </button>
-        </div>
-        {overlay && (
-          <div className={styles.sliderRow} style={{ marginTop: 14 }}>
+        {/* 원유리 — 합산값 모드에서는 계산에 쓰지 않아 흐리게 */}
+        <div style={interpret === 'applied' ? { opacity: 0.65 } : undefined}>
+          <div className={styles.sliderRow}>
             <div className={styles.sliderHead}>
-              <label htmlFor="wt-film2" className={styles.sliderName}>둘째 필름 투과율</label>
+              <label htmlFor="wt-glass" className={styles.sliderName}>원유리 투과율<small>출고 유리 자체 투과율</small></label>
               <div className={styles.sliderInputBox}>
                 <input
-                  id="wt-film2" type="text" inputMode="decimal"
+                  id="wt-glass" type="text" inputMode="decimal"
                   className={styles.sliderField}
-                  value={film2}
-                  onChange={e => setFilm2(e.target.value)}
-                  onBlur={() => setFilm2(String(film2Pct))}
+                  value={glass}
+                  onChange={e => setGlass(e.target.value)}
+                  onBlur={() => setGlass(String(glassPct))}
                 />
                 <span className={styles.sliderUnit}>%</span>
               </div>
@@ -241,34 +129,151 @@ export default function WindowTintClient() {
             <input
               type="range" min={0} max={100} step={1}
               className={styles.slider}
-              value={film2Pct}
-              onChange={e => setFilm2(e.target.value)}
-              aria-label="둘째 필름 투과율 슬라이더"
+              value={glassPct}
+              onChange={e => setGlass(e.target.value)}
+              aria-label="원유리 투과율 슬라이더"
             />
-            {film2Warn && <p className={styles.inputWarn}>{film2Warn}</p>}
-            <p className={styles.metricSub}>
-              둘째 필름은 <strong>필름 자체값</strong> 기준으로 곱합니다. 표기가 부착 후 합산값이면 실제보다 짙게(보수적으로) 추정됩니다.
-            </p>
           </div>
-        )}
-      </div>
+          {glassWarn && <p className={styles.inputWarn}>{glassWarn}</p>}
+          <p className={styles.secNote}>
+            {interpret === 'applied'
+              ? <><strong>부착 후 합산값 모드에서는 이 값을 계산에 사용하지 않습니다</strong> — 표기값이 이미 유리+필름 합산이기 때문입니다.</>
+              : <>별도 코팅 없는 OEM 출고 유리는 보통 약 70~80%(앞유리는 더 높음). 모르면 기본 75% 그대로 두세요.</>}
+          </p>
+        </div>
 
-      {/* ── 적용 위치 ── */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>적용 위치 (법규 기준 자동 전환)</span>
-        <div className={styles.posRow}>
-          {POSITIONS.map(p => (
+        {/* 필름 + 표기 해석 */}
+        <div className={styles.sec}>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <label htmlFor="wt-film" className={styles.sliderName}>필름 표기 투과율(농도)<small>낮을수록 짙음</small></label>
+              <div className={styles.sliderInputBox}>
+                <input
+                  id="wt-film" type="text" inputMode="decimal"
+                  className={styles.sliderField}
+                  value={film}
+                  onChange={e => setFilm(e.target.value)}
+                  onBlur={() => setFilm(String(filmPct))}
+                />
+                <span className={styles.sliderUnit}>%</span>
+              </div>
+            </div>
+            <input
+              type="range" min={0} max={100} step={1}
+              className={styles.slider}
+              value={filmPct}
+              onChange={e => setFilm(e.target.value)}
+              aria-label="필름 투과율 슬라이더"
+            />
+          </div>
+          {filmWarn && <p className={styles.inputWarn}>{filmWarn}</p>}
+          <div className={styles.presetRow}>
+            {PRESETS.map(p => (
+              <button
+                key={p}
+                type="button"
+                aria-pressed={filmPct === p}
+                aria-label={`${p}% 농도`}
+                className={`${styles.presetBtn} ${filmPct === p ? styles.presetActive : ''}`}
+                onClick={() => setFilm(String(p))}
+              >
+                {p}%
+              </button>
+            ))}
+          </div>
+
+          <span className={styles.secLabel} id="wt-interp-l" style={{ marginTop: 16 }}>표기 수치 해석</span>
+          <div className={styles.interpRow} role="group" aria-labelledby="wt-interp-l">
             <button
-              key={p.id}
               type="button"
-              aria-pressed={pos === p.id}
-              className={`${styles.posBtn} ${pos === p.id ? styles.posActive : ''}`}
-              onClick={() => setPos(p.id)}
+              className={`${styles.interpBtn} ${interpret === 'self' ? styles.interpActive : ''}`}
+              aria-pressed={interpret === 'self'}
+              onClick={() => setInterpret('self')}
             >
-              {p.label}
-              <small>{p.limit === null ? '제한 없음' : `${p.limit}% 이상`}</small>
+              필름 자체값
             </button>
-          ))}
+            <button
+              type="button"
+              className={`${styles.interpBtn} ${interpret === 'applied' ? styles.interpActive : ''}`}
+              aria-pressed={interpret === 'applied'}
+              onClick={() => setInterpret('applied')}
+            >
+              부착 후 합산값
+            </button>
+          </div>
+          <p className={styles.secNote}>
+            {interpret === 'self'
+              ? <><b>필름 자체값</b> · 필름만의 투과율 → 원유리와 곱함</>
+              : <><b>부착 후 합산값</b> · 내 차에서 실측한 최종값 → 그대로 사용</>}
+          </p>
+        </div>
+
+        {/* 덧방 */}
+        <div className={styles.sec}>
+          <div className={styles.toggleBox}>
+            <span className={styles.toggleLabel}>
+              덧방(추가 필름)
+              <small>기존 필름 위에 한 겹 더 — 투과율을 누적으로 곱합니다</small>
+            </span>
+            <button
+              type="button"
+              className={`${styles.toggle} ${overlay ? styles.toggleOn : ''}`}
+              role="switch" aria-checked={overlay} aria-label="덧방 추가 필름"
+              onClick={() => setOverlay(v => !v)}
+            >
+              <span className={styles.toggleKnob} />
+            </button>
+          </div>
+          {overlay && (
+            <div className={styles.sliderRow} style={{ marginTop: 14 }}>
+              <div className={styles.sliderHead}>
+                <label htmlFor="wt-film2" className={styles.sliderName}>둘째 필름 투과율</label>
+                <div className={styles.sliderInputBox}>
+                  <input
+                    id="wt-film2" type="text" inputMode="decimal"
+                    className={styles.sliderField}
+                    value={film2}
+                    onChange={e => setFilm2(e.target.value)}
+                    onBlur={() => setFilm2(String(film2Pct))}
+                  />
+                  <span className={styles.sliderUnit}>%</span>
+                </div>
+              </div>
+              <input
+                type="range" min={0} max={100} step={1}
+                className={styles.slider}
+                value={film2Pct}
+                onChange={e => setFilm2(e.target.value)}
+                aria-label="둘째 필름 투과율 슬라이더"
+              />
+              {film2Warn && <p className={styles.inputWarn}>{film2Warn}</p>}
+              <p className={styles.metricSub}>
+                둘째 필름은 <strong>필름 자체값</strong> 기준으로 곱합니다. 표기가 부착 후 합산값이면 실제보다 짙게(보수적으로) 추정됩니다.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* 적용 위치 */}
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <span className={styles.secLabel} id="wt-pos-l">적용 위치</span>
+            <span className={styles.secHint}>법규 기준 자동 전환</span>
+          </div>
+          <div className={styles.posRow} role="group" aria-labelledby="wt-pos-l">
+            {POSITIONS.map(p => (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={pos === p.id}
+                className={`${styles.posBtn} ${pos === p.id ? styles.posActive : ''}`}
+                onClick={() => setPos(p.id)}
+              >
+                {p.label}
+                <small>{p.limit === null ? '제한 없음' : `${p.limit}% 이상`}</small>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -326,6 +331,11 @@ export default function WindowTintClient() {
           </>
         )}
       </div>
+
+      {/* 표기 수치 해석 안내 — 입력 칸 사이에 있던 긴 설명을 판정 뒤로 (2026-12) */}
+      <p className={styles.note}>
+        <strong>시중 필름 표기는 &lsquo;부착 후 합산값&rsquo;인 경우가 많습니다.</strong> 표기가 합산값인데 원유리와 또 곱하면 이중계산이 됩니다. 다만 제조사 카탈로그의 합산값은 내 차가 아니라 <strong>기준 유리</strong>(국내 관행 3mm 판유리, 북미 자료는 6mm)에 붙여 잰 값이라, 실제 차 유리가 그보다 어두우면 — 특히 자외선 차단 유리(약 70~80%) — 실측은 표기보다 낮아집니다. 예: 3M SAS 35는 89% 유리에서 32%, 73% 유리에서 27%(3M 기술자료). 이 모드는 <strong>내 차에서 직접 측정한 값</strong>일 때 정확하고, 카탈로그 값만 있다면 &lsquo;필름 자체값&rsquo; 결과와 함께 폭으로 참고하세요.
+      </p>
 
       {/* ── 보조 지표 ── */}
       <div className={styles.metricRow}>
