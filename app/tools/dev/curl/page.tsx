@@ -161,14 +161,15 @@ export default function CurlPage() {
         ]}
       />
 
+      <CurlClient />
+
+      {/* 변환 범위 안내 — 입력칸·결과보다 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="변환 범위">
         cURL 파싱·코드 생성은 모두 <strong>브라우저에서 실행</strong>되며 입력한 명령·토큰은 외부로 전송되지 않습니다.
         TLS 인증서(<code>--cert</code>)·프록시(<code>--proxy</code>)·파일 본문(<code>-d @파일</code>) 등 일부 옵션은 코드에 옮기지 못하며, 파싱 결과에 따로 표시됩니다.
         생성된 코드는 일반적인 경우를 가정한 출발점이므로 운영 환경에 넣기 전 반드시 테스트하고, Authorization·API 키 같은 민감 헤더는 환경 변수로 옮기세요.
         분야별 안내는 <Link href="/disclaimer#dev">면책조항</Link>을 참고하세요.
       </Callout>
-
-      <CurlClient />
 
       <GuideDivider />
 

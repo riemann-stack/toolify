@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import s from './curl.module.css'
+import UiIcon from '@/components/UiIcon'
 import {
   EXAMPLES, CATEGORIES, METHOD_COLORS, LANG_META,
   type LangId, type CategoryId, type GenOpts, type ParsedCurl, type ParseError,
@@ -42,6 +43,9 @@ export default function CurlClient() {
     maskSensitive: false,
   })
 
+  /* 출력 옵션 펼침 — 저장된 옵션이 기본값(async·오류 처리 없음·마스킹 끔)과 다르면 펼친다 */
+  const [optsOpen, setOptsOpen] = useState(false)
+
   /* ═══ 예시 카테고리 ═══ */
   const [filter, setFilter] = useState<CategoryId | 'all'>('all')
 
@@ -61,11 +65,13 @@ export default function CurlClient() {
       if (typeof o.input === 'string') setInput(o.input)
       if (o.opts && typeof o.opts === 'object') {
         const jo = o.opts as Record<string, unknown>
-        setOpts({
+        const restored = {
           async: typeof jo.async === 'boolean' ? jo.async : true,
           tryCatch: jo.tryCatch === true,
           maskSensitive: jo.maskSensitive === true,
-        })
+        }
+        setOpts(restored)
+        if (!restored.async || restored.tryCatch || restored.maskSensitive) setOptsOpen(true)
       }
     } catch {}
   }, [])
@@ -206,25 +212,35 @@ export default function CurlClient() {
       {/* ═════════════ 탭 1: 변환 ═════════════ */}
       {tab === 'convert' && (
         <>
-          {/* 출력 옵션 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>출력 옵션</span>
-            <div className={s.optBlock}>
-              <span className={s.optTitle}>비동기 스타일 (JS)</span>
-              <div className={s.optBtnRow}>
-                <button type="button" aria-pressed={opts.async} className={`${s.optBtn} ${opts.async ? s.optBtnActive : ''}`} onClick={() => setOpts((o) => ({ ...o, async: true }))}>async / await</button>
-                <button type="button" aria-pressed={!opts.async} className={`${s.optBtn} ${!opts.async ? s.optBtnActive : ''}`} onClick={() => setOpts((o) => ({ ...o, async: false }))}>Promise then</button>
+          {/* 출력 옵션 — 접어 두고 요약에 지금 값. 기본값과 다르면 펼친 채로(입력 → 코드 사이 200px을 한 줄로) */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">출력 옵션</span>
+              <span className="ui-optsV">
+                <b>{opts.async ? 'async / await' : 'Promise then'}</b>
+                {' · '}오류 처리 {opts.tryCatch ? <b>포함</b> : '없음'}
+                {' · '}마스킹 {opts.maskSensitive ? <b>켬</b> : '끔'}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.optBlock}>
+                <span className={s.optTitle}>비동기 스타일 (JS)</span>
+                <div className={s.optBtnRow}>
+                  <button type="button" aria-pressed={opts.async} className={`${s.optBtn} ${opts.async ? s.optBtnActive : ''}`} onClick={() => setOpts((o) => ({ ...o, async: true }))}>async / await</button>
+                  <button type="button" aria-pressed={!opts.async} className={`${s.optBtn} ${!opts.async ? s.optBtnActive : ''}`} onClick={() => setOpts((o) => ({ ...o, async: false }))}>Promise then</button>
+                </div>
               </div>
+              <label className={s.checkLabel}>
+                <input type="checkbox" checked={opts.tryCatch} onChange={(e) => setOpts((o) => ({ ...o, tryCatch: e.target.checked }))} />
+                <span>try/catch (오류 처리) 포함</span>
+              </label>
+              <label className={s.checkLabel}>
+                <input type="checkbox" checked={opts.maskSensitive} onChange={(e) => setOpts((o) => ({ ...o, maskSensitive: e.target.checked }))} />
+                <span>민감 헤더 마스킹 (Authorization·Cookie·X-API-Key → ***)</span>
+              </label>
             </div>
-            <label className={s.checkLabel}>
-              <input type="checkbox" checked={opts.tryCatch} onChange={(e) => setOpts((o) => ({ ...o, tryCatch: e.target.checked }))} />
-              <span>try/catch (오류 처리) 포함</span>
-            </label>
-            <label className={s.checkLabel}>
-              <input type="checkbox" checked={opts.maskSensitive} onChange={(e) => setOpts((o) => ({ ...o, maskSensitive: e.target.checked }))} />
-              <span>민감 헤더 마스킹 (Authorization·Cookie·X-API-Key → ***)</span>
-            </label>
-          </div>
+          </details>
 
           {/* 5 언어 코드 카드 */}
           {codes && parsed && (
