@@ -72,17 +72,17 @@ export default function HardnessClient() {
         경도 상호 환산은 ASTM E140(Table 1·2), 인장강도 추정은 ISO 18265 표 A.1(비합금·저합금강) 기반 근사치입니다. ASTM은 재료별 편차가 커서 환산 오차의 신뢰한계를 일반화할 수 없다고 명시하며(합금 성분·열처리·표면 상태에 따라 편차 상이), 스테인리스 칼 강재는 Table 1 명시 재료(탄소강·합금강·공구강) 밖이라 편차가 더 클 수 있어요. 정밀 판정은 해당 스케일 실측이 원칙. 카바이드·비철금속·고무·플라스틱(Shore)에는 적용되지 않습니다.
       </Disclaimer>
 
-      {/* 스케일 선택 */}
+      {/* 스케일 선택 + 값 입력 — 카드 한 장(구역 둘). 스케일 정식 이름은 고른 것만 아래 한 줄·결과 카드에 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>1. 입력 스케일</span>
-        <div className={s.scaleGrid}>
+        <span className={s.cardLabel} id="hardness-scale-label">1. 입력 스케일</span>
+        <div className={s.scaleGrid} role="group" aria-labelledby="hardness-scale-label">
           {SCALES.map((sc) => (
             <button key={sc.id} type="button"
               aria-pressed={scale === sc.id}
+              aria-label={`${sc.name} (${sc.fullName})`}
               className={`${s.scaleBtn} ${scale === sc.id ? s.scaleBtnActive : ''}`}
               onClick={() => setScale(sc.id)}>
-              <span className={s.scaleName}>{sc.name}</span>
-              <span className={s.scaleFull}>{sc.fullName}</span>
+              {sc.name}
             </button>
           ))}
         </div>
@@ -90,41 +90,37 @@ export default function HardnessClient() {
           <strong className={s.accent}>{SCALES.find(x => x.id === scale)?.fullName}</strong> ·
           {' '}{SCALES.find(x => x.id === scale)?.desc}
         </p>
-        <p className={s.scaleMeta}>
-          압자: <strong>{SCALES.find(x => x.id === scale)?.indenter}</strong> · 하중: <strong>{SCALES.find(x => x.id === scale)?.load}</strong> · 측정 범위: <strong>{SCALES.find(x => x.id === scale)?.range.join('~')}{SCALES.find(x => x.id === scale)?.unit ? ' ' + SCALES.find(x => x.id === scale)?.unit : ''}</strong>
-        </p>
-      </div>
 
-      {/* 값 입력 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 경도 값</span>
-        <div className={s.inputRow}>
-          <input
-            type="number"
-            inputMode="decimal"
-            step={scale === 'tensile' || scale === 'hv' || scale === 'hb' ? 1 : 0.1}
-            min={0}
-            className={s.input}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            aria-label={`${SCALES.find(x => x.id === scale)?.fullName ?? '경도'} 값 입력`}
-          />
-          <span className={s.unit}>{SCALES.find(x => x.id === scale)?.name}{SCALES.find(x => x.id === scale)?.unit ? ' ' + SCALES.find(x => x.id === scale)?.unit : ''}</span>
-        </div>
-        {valid && !inRange(scale, value) && (
-          <p className={s.warn}>
-            입력값이 {SCALES.find(x => x.id === scale)?.name}의 실용 측정 범위
-            ({SCALES.find(x => x.id === scale)?.range.join('~')})를 벗어났습니다.
-          </p>
-        )}
-        <div className={s.presetRow}>
-          {PRESETS.map((p, i) => (
-            <button key={i} type="button"
-              className={s.presetBtn}
-              onClick={() => { setScale(p.scale); setInput(String(p.value)) }}>
-              {p.label} <small>{p.value} {SCALES.find(x => x.id === p.scale)?.name}</small>
-            </button>
-          ))}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>2. 경도 값</span>
+          <div className={s.inputRow}>
+            <input
+              type="number"
+              inputMode="decimal"
+              step={scale === 'tensile' || scale === 'hv' || scale === 'hb' ? 1 : 0.1}
+              min={0}
+              className={s.input}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              aria-label={`${SCALES.find(x => x.id === scale)?.fullName ?? '경도'} 값 입력`}
+            />
+            <span className={s.unit}>{SCALES.find(x => x.id === scale)?.name}{SCALES.find(x => x.id === scale)?.unit ? ' ' + SCALES.find(x => x.id === scale)?.unit : ''}</span>
+          </div>
+          {valid && !inRange(scale, value) && (
+            <p className={s.warn}>
+              입력값이 {SCALES.find(x => x.id === scale)?.name}의 실용 측정 범위
+              ({SCALES.find(x => x.id === scale)?.range.join('~')})를 벗어났습니다.
+            </p>
+          )}
+          <div className={s.presetRow}>
+            {PRESETS.map((p, i) => (
+              <button key={i} type="button"
+                className={s.presetBtn}
+                onClick={() => { setScale(p.scale); setInput(String(p.value)) }}>
+                {p.label} <small>{p.value} {SCALES.find(x => x.id === p.scale)?.name}</small>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -168,6 +164,11 @@ export default function HardnessClient() {
           </p>
         </div>
       )}
+
+      {/* 고른 스케일의 측정 조건 — 입력과 결과 사이에서 결과 아래로 (2026-12) */}
+      <p className={s.scaleMeta}>
+        <strong>{SCALES.find(x => x.id === scale)?.name}</strong> 측정 조건 · 압자: <strong>{SCALES.find(x => x.id === scale)?.indenter}</strong> · 하중: <strong>{SCALES.find(x => x.id === scale)?.load}</strong> · 측정 범위: <strong>{SCALES.find(x => x.id === scale)?.range.join('~')}{SCALES.find(x => x.id === scale)?.unit ? ' ' + SCALES.find(x => x.id === scale)?.unit : ''}</strong>
+      </p>
 
       {/* 칼 경도 가이드 */}
       <div className={s.card}>
