@@ -10,6 +10,11 @@ import {
 import s from './shoe-mileage.module.css'
 import ResultBand from '@/components/ResultBand'
 
+// 소재 버튼 — 2×2 한 줄 이름 (전체 이름·수명 범위·설명은 버튼 아래 한 줄)
+const MIDSOLE_SHORT: Record<string, string> = {
+  eva: 'EVA 일반', tpu: 'TPU 부스트', 'peba-daily': 'PEBA 데일리', 'peba-race': '카본 레이싱화',
+}
+
 export default function ShoeMileageClient() {
   const [weekly, setWeekly] = useState('30')
   const [current, setCurrent] = useState('0')
@@ -40,25 +45,24 @@ export default function ShoeMileageClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 미드솔 소재 */}
+      {/* 입력 — 한 카드, 구획 4개 (소재 · 거리 · 체중·착지 · 로테이션) */}
       <div className={s.card}>
-        <p className={s.groupLabel}>미드솔 소재</p>
-        <div className={s.btnCol}>
+        <p className={s.groupLabel} id="sm-midsole-label">미드솔 소재</p>
+        <div className={s.optGrid} role="group" aria-labelledby="sm-midsole-label">
           {MIDSOLES.map((m) => (
             <button key={m.id} type="button"
               aria-pressed={midsoleId === m.id}
               className={`${s.optBtn} ${midsoleId === m.id ? s.optBtnActive : ''}`}
               onClick={() => setMidsoleId(m.id)}>
-              <span className={s.optName}>{m.name} <small className={s.optKm}>{m.range[0]}~{m.range[1]}km</small></span>
-              <span className={s.optNote}>{m.desc}</span>
+              {MIDSOLE_SHORT[m.id] ?? m.name}
             </button>
           ))}
         </div>
-      </div>
+        <p className={s.optLine}>
+          <strong>{midsole.name}</strong> <span className={s.optKm}>{midsole.range[0]}~{midsole.range[1]}km</span> — {midsole.desc}
+        </p>
 
-      {/* 주간 거리 · 현재 누적 */}
-      <div className={s.card}>
-        <div className={s.dualRow}>
+        <div className={`${s.sec} ${s.dualRow}`}>
           <div className={s.dualField}>
             <label className={s.fieldLabel} htmlFor="sm-weekly">주간 러닝 거리 (전체)</label>
             <div className={s.inputWrap}>
@@ -78,52 +82,56 @@ export default function ShoeMileageClient() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 체중 · 착지 */}
-      <div className={s.card}>
-        <label className={s.fieldLabel} htmlFor="sm-weight">체중</label>
-        <div className={s.inputWrap} style={{ marginBottom: 14 }}>
-          <input id="sm-weight" type="number" inputMode="decimal" min={0} step={1}
-            className={s.input} value={weight}
-            onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
-          <span className={s.unit}>kg</span>
-        </div>
-        <p className={s.groupLabel}>착지 유형 <span className={s.subtle}>(영향 작음)</span></p>
-        <div className={s.segRow} role="group" aria-label="착지 유형">
-          {LANDINGS.map((l) => (
-            <button key={l.id} type="button"
-              aria-pressed={landingId === l.id}
-              className={`${s.segBtn} ${landingId === l.id ? s.segBtnActive : ''}`}
-              onClick={() => setLandingId(l.id)}>
-              {l.name}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 로테이션 */}
-      <div className={s.card}>
-        <label className={s.checkRow}>
-          <input type="checkbox" checked={rotate}
-            onChange={(e) => setRotate(e.target.checked)} className={s.check} />
-          <span className={s.checkText}>
-            <strong>2족 이상 번갈아 신어요</strong> — 미드솔이 회복할 시간이 생겨 수명이 늘어납니다(약 +15%)
-          </span>
-        </label>
-        {rotate && (
-          <div className={s.segRow} role="group" aria-label="번갈아 신는 켤레 수"
-            style={{ marginTop: 12, gridTemplateColumns: `repeat(${ROTATION_PAIRS_MAX - ROTATION_PAIRS_MIN + 1}, minmax(0, 1fr))` }}>
-            {Array.from({ length: ROTATION_PAIRS_MAX - ROTATION_PAIRS_MIN + 1 }, (_, i) => ROTATION_PAIRS_MIN + i).map((n) => (
-              <button key={n} type="button"
-                aria-pressed={pairs === n}
-                className={`${s.segBtn} ${pairs === n ? s.segBtnActive : ''}`}
-                onClick={() => setPairs(n)}>
-                {n}켤레
-              </button>
-            ))}
+        {/* 체중 · 착지 — 한 줄 (체중 1 : 착지 2) */}
+        <div className={`${s.sec} ${s.bodyRow}`}>
+          <div className={s.dualField}>
+            <label className={s.fieldLabel} htmlFor="sm-weight">체중</label>
+            <div className={s.inputWrap}>
+              <input id="sm-weight" type="number" inputMode="decimal" min={0} step={1}
+                className={s.input} value={weight}
+                onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
+              <span className={s.unit}>kg</span>
+            </div>
           </div>
-        )}
+          <div className={s.dualField}>
+            <p className={s.fieldLabel} id="sm-landing-label">착지 유형 <span className={s.subtle}>(영향 작음)</span></p>
+            <div className={s.segRow} role="group" aria-labelledby="sm-landing-label">
+              {LANDINGS.map((l) => (
+                <button key={l.id} type="button"
+                  aria-pressed={landingId === l.id}
+                  className={`${s.segBtn} ${landingId === l.id ? s.segBtnActive : ''}`}
+                  onClick={() => setLandingId(l.id)}>
+                  {l.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 로테이션 */}
+        <div className={s.sec}>
+          <label className={s.checkRow}>
+            <input type="checkbox" checked={rotate}
+              onChange={(e) => setRotate(e.target.checked)} className={s.check} />
+            <span className={s.checkText}>
+              <strong>2족 이상 번갈아 신어요</strong> — 미드솔이 회복할 시간이 생겨 수명 약 +15%
+            </span>
+          </label>
+          {rotate && (
+            <div className={s.segRow} role="group" aria-label="번갈아 신는 켤레 수"
+              style={{ marginTop: 10, gridTemplateColumns: `repeat(${ROTATION_PAIRS_MAX - ROTATION_PAIRS_MIN + 1}, minmax(0, 1fr))` }}>
+              {Array.from({ length: ROTATION_PAIRS_MAX - ROTATION_PAIRS_MIN + 1 }, (_, i) => ROTATION_PAIRS_MIN + i).map((n) => (
+                <button key={n} type="button"
+                  aria-pressed={pairs === n}
+                  className={`${s.segBtn} ${pairs === n ? s.segBtnActive : ''}`}
+                  onClick={() => setPairs(n)}>
+                  {n}켤레
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* 결과 */}
