@@ -354,7 +354,9 @@
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: #92400E; /* amber-800 — 틴트+페이지 배경 합성 5.4 */ margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { color: #92400E; /* amber-800 — 틴트+페이지 배경 합성 5.4 */ font-family: var(--font-sans); }
+/* 블록은 상자 제목만 — 본문 안 강조(<p> 속 strong)까지 블록이 되어 '• 코너 트랩:' 뒤 숫자가 다음 줄로 끊기던 것 */
+.warnCard > strong { display: block; margin-bottom: 6px; }
 .warnCard p { margin: 0; color: var(--muted-strong); line-height: 1.7; }
 
 .warnCardStrong {
@@ -365,7 +367,8 @@
   padding: 14px 16px;
   font-size: 15px;
 }
-.warnCardStrong strong { display: block; color: #BE185D; /* pink-600은 자기 틴트 위 4.09 */ margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCardStrong strong { color: #BE185D; /* pink-600은 자기 틴트 위 4.09 */ font-family: var(--font-sans); }
+.warnCardStrong > strong { display: block; margin-bottom: 6px; }
 .warnCardStrong p { margin: 0; color: var(--text); line-height: 1.75; }
 
 /* 면책 */
