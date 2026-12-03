@@ -149,9 +149,9 @@ test('제품 자료: 컵누들은 오뚜기, 컵 대표값은 제품명을 달�
   assert.equal(RAMEN_TYPES.length, 18)
 })
 
-test('화면 코드에 장식 이모지 없음(클라이언트)', () => {
+test('화면 코드에 장식 이모지 없음(클라이언트·페이지)', () => {
   const PICTO = /\p{Extended_Pictographic}/u
-  for (const f of ['RamenClient.tsx']) {
+  for (const f of ['RamenClient.tsx', 'page.tsx']) {
     const src = readFileSync(new URL(`../app/tools/cooking/ramen/${f}`, import.meta.url), 'utf8')
     const hit = src.split('\n').findIndex(l => PICTO.test(l))
     assert.equal(hit, -1, `${f}:${hit + 1}`)
