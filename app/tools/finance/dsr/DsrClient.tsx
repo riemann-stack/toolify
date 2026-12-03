@@ -6,7 +6,7 @@ import RollingNumber from '@/components/RollingNumber'
 import UiIcon from '@/components/UiIcon'
 import s from './dsr.module.css'
 import {
-  calcDsr, fmtManwon, fmtPct, pctNum, pctText, appliedStressRate,
+  calcDsr, fmtManwon, fmtPct, pctNum, pctText, appliedStressRate, rateTypeFactor,
   STRESS_PHASES, CURRENT_PHASE, RATE_TYPE_LABEL, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT,
   type RepayMethod, type RateType,
 } from './dsrUtils'
@@ -103,6 +103,7 @@ export default function DsrClient() {
   const dsrLimitN = clampIn(dsrLimit, MAX_LIMIT)
   const ltvLimitN = clampIn(ltvLimit, MAX_LIMIT)
   const baseStressN = clampIn(baseStress, MAX_STRESS)
+  const phaseObj = STRESS_PHASES.find(p => p.id === phase) ?? CURRENT_PHASE
   const r = useMemo(() => calcDsr({
     annualIncome: num(income),
     existingAnnual: num(existing),
@@ -115,11 +116,11 @@ export default function DsrClient() {
     dsrLimitPct: dsrLimitN,
     ltvLimitPct: ltvLimitN,
     baseStressPct: baseStressN,
-    phaseRatio: STRESS_PHASES.find(p => p.id === phase)?.ratio ?? 1,
+    phase: phaseObj,
     priceCapEnabled: priceCap,
-  }), [income, existing, homePrice, loan, rateN, yearsN, method, rateType, dsrLimitN, ltvLimitN, baseStressN, phase, priceCap])
+  }), [income, existing, homePrice, loan, rateN, yearsN, method, rateType, dsrLimitN, ltvLimitN, baseStressN, phaseObj, priceCap])
 
-  const stressAddPct = appliedStressRate(baseStressN, STRESS_PHASES.find(p => p.id === phase)?.ratio ?? 1, rateType)
+  const stressAddPct = appliedStressRate(baseStressN, phaseObj, rateType)
 
   const dsrStatus = (v: number) => v <= dsrLimitN ? s.statusOk : v <= dsrLimitN + 5 ? s.statusWarn : s.statusOver
   const ltvStatus = r.ltv <= ltvLimitN ? s.statusOk : s.statusOver
@@ -285,8 +286,9 @@ export default function DsrClient() {
             </div>
           </div>
           <p className={s.note}>
-            ⓘ 적용 스트레스 금리 = 기준({fmtPct(baseStressN)}%p) × 단계율({STRESS_PHASES.find(p => p.id === phase)?.ratio}) × 유형율({RATE_TYPE_LABEL[rateType]}) = <strong>+{fmtPct(stressAddPct)}%p</strong>.
-            기본값(DSR {DSR_DEFAULTS.dsrLimitPct}%·스트레스 {DSR_DEFAULTS.baseStressPct.toFixed(2)}%p·3단계 {pctText(CURRENT_PHASE.ratio)})은 금융위 보도자료 기준 2026년 7월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
+            ⓘ 적용 스트레스 금리 = 기준({fmtPct(baseStressN)}%p) × 단계율({pctText(phaseObj.ratio)}) × 유형율({RATE_TYPE_LABEL[rateType].split(' ')[0]} {pctText(rateTypeFactor(rateType, phaseObj.id))}) = <strong>+{fmtPct(stressAddPct)}%p</strong>.
+            {(rateType === 'mixed' || rateType === 'periodic') && <> 혼합·주기형 비율은 고정기간(금리변동주기)이 만기의 30% 미만인 보통 상품 기준이에요 — 비중이 더 크면 낮아지고, 5년 미만이면 변동형과 같습니다(아래 해설 표).</>}
+            기본값(DSR {DSR_DEFAULTS.dsrLimitPct}%·스트레스 {DSR_DEFAULTS.baseStressPct.toFixed(2)}%p·3단계 {pctText(CURRENT_PHASE.ratio)})은 금융위 공고·보도자료 기준 2026년 12월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
           </p>
         </div>
       </details>

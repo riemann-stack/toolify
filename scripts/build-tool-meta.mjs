@@ -81,6 +81,8 @@ const GOLDEN = [
     scope: '취득세·지방교육세·농특세', full: false },
   { slug: '/tools/finance/auction', file: 'tests/golden/loanRules.test.mts', suite: /./,
     scope: '경락대출 LTV·DSR 한도', full: false },
+  { slug: '/tools/finance/dsr', file: 'tests/golden/loanRules.test.mts', suite: /^스트레스 DSR/,
+    scope: '스트레스 DSR 가산금리(단계·금리 유형별 적용비율)', full: false },
   { slug: '/tools/finance/real-estate', file: 'tests/golden/acquisitionTax.test.mts', suite: /^(?!.*(경매|auction))/,
     scope: '취득세·지방교육세·농특세', full: false },
   { slug: '/tools/finance/unemployment-benefit', file: 'tests/golden/unemployment.test.mts', suite: /./,

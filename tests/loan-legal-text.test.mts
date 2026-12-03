@@ -33,7 +33,7 @@ describe('dsrUtils — 계산 상수·기본값은 lib/krLoanRules에서', () =>
     assert.equal(DSR_DEFAULTS.dsrLimitPct, pctNum(DSR_LIMIT_RATIO))
     assert.equal(DSR_DEFAULTS.ltvLimitPct, LTV_NON_REGULATED)
     assert.equal(DSR_DEFAULTS.baseStressPct, STRESS_RATE_DEFAULT)
-    assert.equal(appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, 'variable'), STRESS_RATE_DEFAULT * CURRENT_PHASE.ratio)
+    assert.equal(appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE, 'variable'), STRESS_RATE_DEFAULT * CURRENT_PHASE.ratio)
   })
   test('퍼센트 글자에 부동소수 꼬리가 없다', () => {
     for (const r of [DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, DSR_CREDIT_AMORTIZING_MIN_SHARE, LEGAL_MAX_INTEREST_RATE, ...STRESS_DSR_PHASES.map(p => p.ratio)]) {
