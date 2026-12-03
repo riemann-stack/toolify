@@ -7,6 +7,9 @@ import { RACE_TYPES, FOODS, calcCarbLoading, foodEquivalent } from './carbLoadin
 import s from './carb-loading.module.css'
 import ResultBand from '@/components/ResultBand'
 
+/* 경기 시간 버튼의 짧은 이름 — 세 칸 한 줄(360px). 고른 것의 설명은 버튼 아래 한 줄 */
+const RACE_SHORT: Record<string, string> = { long: '90분 초과', mid: '60~90분', short: '60분 이내' }
+
 export default function CarbLoadingClient() {
   const [weight, setWeight] = useState('65')
   const [raceId, setRaceId] = useState('long')
@@ -22,31 +25,35 @@ export default function CarbLoadingClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 체중 */}
+      {/* 체중 + 예상 경기 시간 — 한 카드 (구역은 구분선) */}
       <div className={s.card}>
-        <label className={s.fieldLabel} htmlFor="cl-weight">체중</label>
-        <div className={s.inputRow}>
-          <input id="cl-weight" type="number" inputMode="decimal" min={0} step={1}
-            className={s.input} value={weight}
-            onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
-          <span className={s.unit}>kg</span>
+        <div className={s.weightRow}>
+          <label className={s.fieldLabel} htmlFor="cl-weight">체중</label>
+          <div className={s.inputRow}>
+            <input id="cl-weight" type="number" inputMode="decimal" min={0} step={1}
+              className={s.input} value={weight}
+              onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
+            <span className={s.unit}>kg</span>
+          </div>
         </div>
-      </div>
 
-      {/* 대회 유형 */}
-      <div className={s.card}>
-        <p className={s.groupLabel}>예상 경기 시간</p>
-        <p className={s.optNote} style={{ marginBottom: 8 }}>권고량은 종목이 아니라 경기 시간으로 나뉩니다. 하프라도 완주에 90분 넘게 걸리면 첫 번째를 고르세요.</p>
-        <div className={s.btnCol}>
-          {RACE_TYPES.map((r) => (
-            <button key={r.id} type="button"
-              aria-pressed={raceId === r.id}
-              className={`${s.optBtn} ${raceId === r.id ? s.optBtnActive : ''}`}
-              onClick={() => setRaceId(r.id)}>
-              <span className={s.optName}>{r.name}</span>
-              <span className={s.optNote}>{r.desc}</span>
-            </button>
-          ))}
+        <div className={s.sec}>
+          <div className={s.groupHead}>
+            <p className={s.groupLabel} id="cl-race-label">예상 경기 시간</p>
+            <span className={s.groupHint}>종목이 아니라 완주 시간으로</span>
+          </div>
+          <div className={s.optGrid} role="group" aria-labelledby="cl-race-label">
+            {RACE_TYPES.map((r) => (
+              <button key={r.id} type="button"
+                aria-pressed={raceId === r.id}
+                className={`${s.optBtn} ${raceId === r.id ? s.optBtnActive : ''}`}
+                onClick={() => setRaceId(r.id)}>
+                {RACE_SHORT[r.id] ?? r.name}
+              </button>
+            ))}
+          </div>
+          {/* 고른 것의 설명 한 줄 — '하프라도 90분 넘게 걸리면 첫 번째'는 첫 번째 설명과 FAQ에 */}
+          <p className={s.optLine}>{race.desc}</p>
         </div>
       </div>
 
