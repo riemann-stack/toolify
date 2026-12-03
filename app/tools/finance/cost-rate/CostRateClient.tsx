@@ -9,11 +9,12 @@ import ResultBand from '@/components/ResultBand'
 /* ─────────────────────────────────────────────────────────
  * 배달앱 프리셋
  * ───────────────────────────────────────────────────────── */
+// 버튼은 두 줄(이름 / 구간·수수료율) — 휴대폰 360px에서 4칸 한 줄에 들어가게 이름을 짧게 둔다
 const DELIVERY_APPS = [
-  { id: 'baemin',   label: '배달의민족 (중위)', commission: 6.8, cls: 'appBaemin'  },
-  { id: 'coupang',  label: '쿠팡이츠 (중위)',   commission: 6.8, cls: 'appCoupang' },
-  { id: 'yogiyo',   label: '요기요 (기본)',     commission: 9.7, cls: 'appYogiyo'  },
-  { id: 'own',      label: '자체 주문 페이지',  commission: 0,   cls: 'appOwn'     },
+  { id: 'baemin',   name: '배달의민족', tier: '중위',   commission: 6.8, cls: 'appBaemin'  },
+  { id: 'coupang',  name: '쿠팡이츠',   tier: '중위',   commission: 6.8, cls: 'appCoupang' },
+  { id: 'yogiyo',   name: '요기요',     tier: '기본',   commission: 9.7, cls: 'appYogiyo'  },
+  { id: 'own',      name: '자체 주문',  tier: '수수료', commission: 0,   cls: 'appOwn'     },
 ] as const
 type AppId = typeof DELIVERY_APPS[number]['id'] | 'custom'
 
@@ -68,6 +69,12 @@ function fmtKRW(amount: number): string {
   if (won > 0 && eok === 0 && man === 0) parts.push(`${won.toLocaleString('ko-KR')}`)
   if (parts.length === 0) return '0원'
   return `${sign}${parts.join(' ')}원`
+}
+
+/** 채널 비교 표의 채널 칸 — '배민 (6.8%)'의 괄호 부분은 아랫줄로 (휴대폰에서 표가 넘치지 않게) */
+function channelName(label: string) {
+  const m = label.match(/^(.*?)\s*\((.*)\)$/)
+  return m ? <>{m[1]}<small className={styles.cmpSub}>{m[2]}</small></> : label
 }
 
 /* 원가율 등급 */
@@ -361,51 +368,58 @@ export default function CostRateClient() {
         <button type="button" role="tab" aria-selected={tab === 'monthly'} className={`${styles.tabBtn} ${tab === 'monthly' ? styles.tabActive : ''}`}  onClick={() => setTab('monthly')}>월 수익 계산</button>
       </div>
 
-      {/* ──────────────────────── 공통 입력 (탭 1·2·3) ──────────────────────── */}
+      {/* ──────────────────────── 공통 입력 (탭 1·2) — 카드 한 장, 구분선으로 나눈 칸 ──────────────────────── */}
       {tab !== 'monthly' && (
-        <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>판매 채널</span>
-              <span className={styles.cardLabelHint}>채널별로 비용 구성 다름</span>
-            </div>
-            <div className={styles.channelGrid} role="group" aria-label="판매 채널">
-              <button type="button" aria-pressed={channel === 'store'} className={`${styles.channelBtn} ${channel === 'store' ? styles.channelActive : ''}`}    onClick={() => selectChannel('store')}>매장</button>
-              <button type="button" aria-pressed={channel === 'delivery'} className={`${styles.channelBtn} ${channel === 'delivery' ? styles.channelActive : ''}`} onClick={() => selectChannel('delivery')}>배달</button>
-              <button type="button" aria-pressed={channel === 'pickup'} className={`${styles.channelBtn} ${channel === 'pickup' ? styles.channelActive : ''}`}   onClick={() => selectChannel('pickup')}>포장</button>
-              <button type="button" aria-pressed={channel === 'all'} className={`${styles.channelBtn} ${channel === 'all' ? styles.channelActive : ''}`}      onClick={() => selectChannel('all')}>모두 비교</button>
-            </div>
+        <div className={styles.card}>
+          <div className={styles.cardLabel}>
+            <span>판매 채널</span>
+            <span className={styles.cardLabelHint}>채널별로 비용 구성 다름</span>
+          </div>
+          <div className={styles.channelGrid} role="group" aria-label="판매 채널">
+            <button type="button" aria-pressed={channel === 'store'} className={`${styles.channelBtn} ${channel === 'store' ? styles.channelActive : ''}`}    onClick={() => selectChannel('store')}>매장</button>
+            <button type="button" aria-pressed={channel === 'delivery'} className={`${styles.channelBtn} ${channel === 'delivery' ? styles.channelActive : ''}`} onClick={() => selectChannel('delivery')}>배달</button>
+            <button type="button" aria-pressed={channel === 'pickup'} className={`${styles.channelBtn} ${channel === 'pickup' ? styles.channelActive : ''}`}   onClick={() => selectChannel('pickup')}>포장</button>
+            <button type="button" aria-pressed={channel === 'all'} className={`${styles.channelBtn} ${channel === 'all' ? styles.channelActive : ''}`}      onClick={() => selectChannel('all')}>모두 비교</button>
           </div>
 
-          <div className={styles.card}>
+          <div className={styles.sec}>
             <div className={styles.cardLabel}>
               <span>메뉴 정보</span>
             </div>
-
-            <label htmlFor="cr-menu-name" className={styles.subLabel}>메뉴명</label>
-            <input id="cr-menu-name" className={styles.textInput} type="text" value={menuName} onChange={e => setMenuName(e.target.value || '메뉴 1')} />
-
-            <div style={{ height: 14 }} />
-            <label htmlFor="cr-price" className={styles.subLabel}>판매가</label>
-            <div className={styles.inputRow}>
-              <input id="cr-price" className={styles.numInput} type="text" inputMode="numeric" value={fmt(price)} onChange={e => setPriceStr(parseComma(e.target.value).toString())} />
-              <span className={styles.unit}>원</span>
-            </div>
-            {price > 0 && <p className={styles.koreanLabel}>약 {fmtKRW(price)}</p>}
-
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>재료비</span>
-            <div className={styles.miniToggle} role="group" aria-label="재료비 입력 방식">
-              <button type="button" aria-pressed={!showIngredients} className={`${styles.miniBtn} ${!showIngredients ? styles.miniActive : ''}`} onClick={() => setShowIngredients(false)}>단순 입력</button>
-              <button type="button" aria-pressed={showIngredients} className={`${styles.miniBtn} ${showIngredients ? styles.miniActive : ''}`}  onClick={() => setShowIngredients(true)}>재료별 상세</button>
-            </div>
-
-            {!showIngredients ? (
-              <div className={styles.inputRow}>
-                <input className={styles.smallInput} type="text" inputMode="numeric" aria-label="재료비 (원)" value={fmt(parseComma(ingredientStr))} onChange={e => setIngredientStr(parseComma(e.target.value).toString())} />
-                <span className={styles.unit}>원</span>
+            <div className={styles.pair}>
+              <div className={styles.field}>
+                <label htmlFor="cr-menu-name" className={styles.subLabel}>메뉴명</label>
+                <input id="cr-menu-name" className={styles.textInput} type="text" value={menuName} onChange={e => setMenuName(e.target.value || '메뉴 1')} />
               </div>
-            ) : (
+              <div className={styles.field}>
+                <div className={styles.fieldHead}>
+                  <label htmlFor="cr-price" className={styles.subLabel}>판매가</label>
+                  {price > 0 && <span className={styles.koreanLabel}>약 {fmtKRW(price)}</span>}
+                </div>
+                <div className={styles.inputRow}>
+                  <input id="cr-price" className={`${styles.smallInput} ${styles.priceInput}`} type="text" inputMode="numeric" value={fmt(price)} onChange={e => setPriceStr(parseComma(e.target.value).toString())} />
+                  <span className={styles.unit}>원</span>
+                </div>
+              </div>
+            </div>
+
+            <span className={`${styles.subLabel} ${styles.rowGap}`}>재료비</span>
+            <div className={styles.ingTop}>
+              {!showIngredients ? (
+                <div className={styles.inputRow}>
+                  <input className={styles.smallInput} type="text" inputMode="numeric" aria-label="재료비 (원)" value={fmt(parseComma(ingredientStr))} onChange={e => setIngredientStr(parseComma(e.target.value).toString())} />
+                  <span className={styles.unit}>원</span>
+                </div>
+              ) : (
+                <p className={styles.ingSum}>표 합계 <strong>{fmt(ingredientFromTable)}원</strong></p>
+              )}
+              <div className={styles.miniToggle} role="group" aria-label="재료비 입력 방식">
+                <button type="button" aria-pressed={!showIngredients} className={`${styles.miniBtn} ${!showIngredients ? styles.miniActive : ''}`} onClick={() => setShowIngredients(false)}>단순 입력</button>
+                <button type="button" aria-pressed={showIngredients} className={`${styles.miniBtn} ${showIngredients ? styles.miniActive : ''}`}  onClick={() => setShowIngredients(true)}>재료별 상세</button>
+              </div>
+            </div>
+
+            {showIngredients && (
               <>
                 <table className={styles.ingredientTable}>
                   <thead>
@@ -462,26 +476,27 @@ export default function CostRateClient() {
             )}
 
             {(channel === 'delivery' || channel === 'pickup' || channel === 'all') && (
-              <>
-                <div style={{ height: 14 }} />
-                <label htmlFor="cr-packaging" className={styles.subLabel}>포장재 비용</label>
-                <div className={styles.inputRow}>
-                  <input id="cr-packaging" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(packagingStr))} onChange={e => setPackagingStr(parseComma(e.target.value).toString())} />
-                  <span className={styles.unit}>원</span>
+              <div className={`${styles.pair} ${styles.rowGap}`}>
+                <div className={styles.field}>
+                  <label htmlFor="cr-packaging" className={styles.subLabel}>포장재 비용</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-packaging" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(packagingStr))} onChange={e => setPackagingStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
                 </div>
-
-                <div style={{ height: 10 }} />
-                <label htmlFor="cr-accessory" className={styles.subLabel}>부재료·소모품 (냅킨·1회용품)</label>
-                <div className={styles.inputRow}>
-                  <input id="cr-accessory" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(accessoryStr))} onChange={e => setAccessoryStr(parseComma(e.target.value).toString())} />
-                  <span className={styles.unit}>원</span>
+                <div className={styles.field}>
+                  <label htmlFor="cr-accessory" className={styles.subLabel}>부재료·소모품</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-accessory" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(accessoryStr))} onChange={e => setAccessoryStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
                 </div>
-              </>
+              </div>
             )}
           </div>
 
           {(channel === 'delivery' || channel === 'all') && (
-            <div className={styles.card}>
+            <div className={styles.sec}>
               <div className={styles.cardLabel}>
                 <span>배달앱 수수료</span>
                 <span className={styles.cardLabelHint}>2026 차등수수료 기준</span>
@@ -495,43 +510,82 @@ export default function CostRateClient() {
                     className={`${styles.appBtn} ${styles[a.cls]} ${appPreset === a.id ? styles.appActive : ''}`}
                     onClick={() => selectApp(a.id)}
                   >
-                    {a.label}
-                    <small>{a.commission > 0 ? `${a.commission}%` : '0%'}</small>
+                    <span>{a.name}</span>{' '}
+                    <small>{a.tier} {a.commission > 0 ? `${a.commission}%` : '0%'}</small>
                   </button>
                 ))}
               </div>
 
-              <label htmlFor="cr-app-rate" className={styles.subLabel}>배달앱 수수료율 (%)</label>
-              <div className={styles.inputRow}>
-                <input id="cr-app-rate" className={styles.smallInput} type="number" inputMode="decimal" min={0} step="0.1" value={appCommissionStr} onChange={e => { setAppCommissionStr(e.target.value); setAppPreset('custom') }} />
-                <span className={styles.unit}>%</span>
+              <div className={styles.pair}>
+                <div className={styles.field}>
+                  <label htmlFor="cr-app-rate" className={styles.subLabel}>배달앱 수수료율</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-app-rate" className={styles.smallInput} type="number" inputMode="decimal" min={0} step="0.1" value={appCommissionStr} onChange={e => { setAppCommissionStr(e.target.value); setAppPreset('custom') }} />
+                    <span className={styles.unit}>%</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor="cr-pay-rate" className={styles.subLabel}>결제 수수료율</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-pay-rate" className={styles.smallInput} type="number" inputMode="decimal" min={0} step="0.1" value={paymentRateStr} onChange={e => setPaymentRateStr(e.target.value)} />
+                    <span className={styles.unit}>%</span>
+                  </div>
+                </div>
               </div>
 
-              <div style={{ height: 10 }} />
-              <label htmlFor="cr-pay-rate" className={styles.subLabel}>결제 수수료율 (%)</label>
-              <div className={styles.inputRow}>
-                <input id="cr-pay-rate" className={styles.smallInput} type="number" inputMode="decimal" min={0} step="0.1" value={paymentRateStr} onChange={e => setPaymentRateStr(e.target.value)} />
-                <span className={styles.unit}>%</span>
+              <div className={`${styles.pair} ${styles.rowGap}`}>
+                <div className={styles.field}>
+                  <label htmlFor="cr-delivery-burden" className={styles.subLabel}>배달비 부담 (주문당)</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-delivery-burden" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(deliveryBurdenStr))} onChange={e => setDeliveryBurdenStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor="cr-ad-cost" className={styles.subLabel}>광고비 (주문당)</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-ad-cost" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(adCostStr))} onChange={e => setAdCostStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
               </div>
+              <p className={styles.help}>광고비(주문당) = 월 광고비 ÷ 월 주문 수</p>
+            </div>
+          )}
 
-              <div style={{ height: 10 }} />
-              <label htmlFor="cr-delivery-burden" className={styles.subLabel}>배달비 가게 부담 (1주문당)</label>
-              <div className={styles.inputRow}>
-                <input id="cr-delivery-burden" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(deliveryBurdenStr))} onChange={e => setDeliveryBurdenStr(parseComma(e.target.value).toString())} />
-                <span className={styles.unit}>원</span>
+          {tab === 'reverse' && (
+            <div className={styles.sec}>
+              <div className={styles.cardLabel}>
+                <span>목표 원가율</span>
+                <span className={styles.cardLabelHint}>20~50%</span>
               </div>
-
-              <div style={{ height: 10 }} />
-              <label htmlFor="cr-ad-cost" className={styles.subLabel}>광고비 (주문당 환산, 월 광고비 ÷ 월 주문수)</label>
-              <div className={styles.inputRow}>
-                <input id="cr-ad-cost" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(adCostStr))} onChange={e => setAdCostStr(parseComma(e.target.value).toString())} />
-                <span className={styles.unit}>원</span>
+              <div className={styles.basisGrid} role="group" aria-label="목표 원가율 기준">
+                <button type="button" aria-pressed={reverseBasis === 'ingredient'} className={`${styles.channelBtn} ${reverseBasis === 'ingredient' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('ingredient')}>재료 원가율 기준</button>
+                <button type="button" aria-pressed={reverseBasis === 'real'} className={`${styles.channelBtn} ${reverseBasis === 'real' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('real')}>실질 원가율 기준</button>
+              </div>
+              <p className={styles.help}>
+                {reverseBasis === 'ingredient'
+                  ? '재료비 ÷ 판매가 기준입니다. 아래 업종별 권장 원가율과 같은 기준이에요.'
+                  : '포장재·수수료·배달비·광고비까지 넣은 실질 원가율 기준입니다. 배달 채널은 이 값이 재료 원가율보다 훨씬 높게 나옵니다.'}
+              </p>
+              <div className={styles.sliderRow}>
+                <input
+                  className={`${styles.slider} ${styles.sliderUp}`}
+                  type="range"
+                  min={20}
+                  max={50}
+                  step={1}
+                  value={targetCostRate}
+                  onChange={e => setTargetCostRate(Number(e.target.value))}
+                  aria-label="목표 원가율"
+                  aria-valuetext={`${targetCostRate}%`}
+                />
+                <span className={styles.sliderValue}>{targetCostRate}%</span>
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
-
       {/* ──────────────────────── 탭 1: 원가율 계산 결과 ──────────────────────── */}
       {tab === 'main' && price > 0 && (
         <>
@@ -607,7 +661,7 @@ export default function CostRateClient() {
                 <span>채널별 비교</span>
                 <span className={styles.cardLabelHint}>가장 유리한 채널 강조</span>
               </div>
-              <div style={{ overflowX: 'auto' }}>
+              <div className="tableScroll">
                 <table className={styles.compareTable}>
                   <thead>
                     <tr><th scope="col">채널</th><th scope="col">실수령액</th><th scope="col">실질 원가율</th><th scope="col">마진율</th></tr>
@@ -615,7 +669,7 @@ export default function CostRateClient() {
                   <tbody>
                     {channelCompare.map((r, i) => (
                       <tr key={i} className={`${styles[r.cls]} ${r.isBest ? styles.bestRow : ''}`}>
-                        <td>{r.label}</td>
+                        <td>{channelName(r.label)}</td>
                         <td>{fmt(r.net)}원</td>
                         <td>{r.real.toFixed(1)}%</td>
                         <td>{r.margin.toFixed(1)}%</td>
@@ -632,36 +686,6 @@ export default function CostRateClient() {
       {/* ──────────────────────── 탭 2: 판매가 역산 ──────────────────────── */}
       {tab === 'reverse' && (
         <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>목표 원가율</span>
-              <span className={styles.cardLabelHint}>슬라이더 또는 직접 입력</span>
-            </div>
-            <div className={styles.channelGrid} role="group" aria-label="목표 원가율 기준" style={{ marginBottom: 12 }}>
-              <button type="button" aria-pressed={reverseBasis === 'ingredient'} className={`${styles.channelBtn} ${reverseBasis === 'ingredient' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('ingredient')}>재료 원가율 기준</button>
-              <button type="button" aria-pressed={reverseBasis === 'real'} className={`${styles.channelBtn} ${reverseBasis === 'real' ? styles.channelActive : ''}`} onClick={() => setReverseBasis('real')}>실질 원가율 기준</button>
-            </div>
-            <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 10px' }}>
-              {reverseBasis === 'ingredient'
-                ? '재료비 ÷ 판매가 기준입니다. 아래 업종별 권장 원가율과 같은 기준이에요.'
-                : '포장재·수수료·배달비·광고비까지 넣은 실질 원가율 기준입니다. 배달 채널은 이 값이 재료 원가율보다 훨씬 높게 나옵니다.'}
-            </p>
-            <div className={styles.sliderRow}>
-              <input
-                className={`${styles.slider} ${styles.sliderUp}`}
-                type="range"
-                min={20}
-                max={50}
-                step={1}
-                value={targetCostRate}
-                onChange={e => setTargetCostRate(Number(e.target.value))}
-                aria-label="목표 원가율"
-                aria-valuetext={`${targetCostRate}%`}
-              />
-              <span className={styles.sliderValue}>{targetCostRate}%</span>
-            </div>
-          </div>
-
           {reverseResult && reverseResult.possible ? (
             <>
               <ResultBand>
@@ -748,40 +772,50 @@ export default function CostRateClient() {
               <button type="button" className={styles.addBtn} onClick={addMonthlyMenu}>+ 메뉴 추가</button>
             )}
 
-            <div style={{ height: 14 }} />
-            <label htmlFor="cr-business-days" className={styles.subLabel}>영업일 수 / 월</label>
-            <div className={styles.inputRow}>
-              <input id="cr-business-days" className={styles.smallInput} type="text" inputMode="numeric" value={businessDaysStr} onChange={e => setBusinessDaysStr(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))} onBlur={() => setBusinessDaysStr(String(businessDays))} />
-              <span className={styles.unit}>일</span>
+            <div className={styles.inlineField}>
+              <label htmlFor="cr-business-days" className={styles.subLabel}>영업일 수 / 월</label>
+              <div className={styles.inputRow}>
+                <input id="cr-business-days" className={`${styles.smallInput} ${styles.shortInput}`} type="text" inputMode="numeric" value={businessDaysStr} onChange={e => setBusinessDaysStr(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))} onBlur={() => setBusinessDaysStr(String(businessDays))} />
+                <span className={styles.unit}>일</span>
+              </div>
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.cardLabel}>
+                <span>월 고정비</span>
+                <span className={styles.cardLabelHint}>임대료·인건비·공과금</span>
+              </div>
+              <div className={styles.pair}>
+                <div className={styles.field}>
+                  <label htmlFor="cr-rent" className={styles.subLabel}>임대료 (월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-rent" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(rentStr))} onChange={e => setRentStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor="cr-labor" className={styles.subLabel}>인건비 (월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-labor" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(laborStr))} onChange={e => setLaborStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+              </div>
+              <div className={`${styles.pair} ${styles.rowGap}`}>
+                <div className={styles.field}>
+                  <label htmlFor="cr-utility" className={styles.subLabel}>공과금·기타 (월)</label>
+                  <div className={styles.inputRow}>
+                    <input id="cr-utility" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(utilityStr))} onChange={e => setUtilityStr(parseComma(e.target.value).toString())} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <span className={styles.subLabel}>월 고정비 합계</span>
+                  <p className={styles.sumBox}>{fmtKRW(fixedCosts)}</p>
+                </div>
+              </div>
             </div>
           </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>월 고정비</span>
-              <span className={styles.cardLabelHint}>임대료·인건비·공과금</span>
-            </div>
-            <label htmlFor="cr-rent" className={styles.subLabel}>임대료 (월)</label>
-            <div className={styles.inputRow}>
-              <input id="cr-rent" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(rentStr))} onChange={e => setRentStr(parseComma(e.target.value).toString())} />
-              <span className={styles.unit}>원</span>
-            </div>
-            <div style={{ height: 8 }} />
-            <label htmlFor="cr-labor" className={styles.subLabel}>인건비 (월, 사장 인건비 포함 시)</label>
-            <div className={styles.inputRow}>
-              <input id="cr-labor" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(laborStr))} onChange={e => setLaborStr(parseComma(e.target.value).toString())} />
-              <span className={styles.unit}>원</span>
-            </div>
-            <div style={{ height: 8 }} />
-            <label htmlFor="cr-utility" className={styles.subLabel}>공과금·기타 (월)</label>
-            <div className={styles.inputRow}>
-              <input id="cr-utility" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(parseComma(utilityStr))} onChange={e => setUtilityStr(parseComma(e.target.value).toString())} />
-              <span className={styles.unit}>원</span>
-            </div>
-            <div style={{ height: 8 }} />
-            <p style={{ fontSize: 14, color: 'var(--muted)' }}>월 고정비 합계 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmtKRW(fixedCosts)}</strong></p>
-          </div>
-
           <div className={styles.kpiGrid}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiLabel}>월 매출총이익</div>

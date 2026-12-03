@@ -43,6 +43,60 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* 카드 한 장 안의 칸 — 구분선으로 나눈다 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 짧은 입력 두 칸 나란히 (휴대폰 포함) */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.field { min-width: 0; }
+.fieldHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 6px;
+  margin-bottom: 6px;
+}
+.fieldHead .subLabel { margin-bottom: 0; }
+.fieldHead .koreanLabel { margin: 0; font-size: 13px; }
+.rowGap { margin-top: 12px; }
+.help {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.help + .sliderRow { margin-top: 10px; }
+.inlineField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.inlineField .subLabel { margin-bottom: 0; }
+.inlineField .inputRow { flex: 0 0 auto; }
+.inlineField .shortInput { width: 88px; }
+.sumBox {
+  margin: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--bg3);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
 .cardLabel {
   display: flex;
   justify-content: space-between;
@@ -73,17 +127,21 @@
 /* ── 채널 선택 ── */
 .channelGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) {
-  .channelGrid { grid-template-columns: 1fr 1fr; }
+.basisGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 .channelBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 8px;
+  min-height: 44px;
+  padding: 0 2px;
+  white-space: nowrap;
   font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -104,34 +162,16 @@
 .inputRow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.numInput {
-  flex: 1;
-  min-width: 0;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 22px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 15px; }
-.numInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
-.numInput::-webkit-outer-spin-button,
-.numInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
-.numInput[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
 .smallInput {
   width: 100%;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 14px;
+  min-height: 44px;
+  padding: 10px 12px;
   font-size: 16px;       /* iOS 줌 방지 */
   font-family: var(--font-sans);
   font-weight: 600;
@@ -140,6 +180,7 @@
   box-sizing: border-box;
   transition: border-color 0.2s;
 }
+.priceInput { font-size: 18px; font-weight: 700; padding: 8px 12px; }
 .smallInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .smallInput::-webkit-outer-spin-button,
 .smallInput::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
@@ -150,7 +191,8 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 14px;
+  min-height: 44px;
+  padding: 10px 12px;
   font-size: 16px;
   font-family: var(--font-sans);
   font-weight: 500;
@@ -176,22 +218,39 @@
   font-weight: 600;
 }
 
-/* ── 토글 ── */
+/* ── 토글 (재료비 입력칸과 한 줄) ── */
+.ingTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ingTop .inputRow { flex: 1; min-width: 0; }
+.ingSum {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ingSum strong { color: var(--text); font-weight: 700; }
 .miniToggle {
   display: inline-flex;
+  flex-shrink: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 3px;
+  padding: 2px;
   gap: 2px;
-  margin-bottom: 10px;
 }
 .miniBtn {
+  position: relative;
   background: transparent;
   border: none;
   border-radius: var(--radius-pill);
-  padding: 5px 14px;
-  font-size: 13px;
+  min-height: 38px;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -199,6 +258,7 @@
 }@media (hover: hover) {
   .miniBtn:hover { color: var(--text); }
 }
+.miniBtn::after { content: ''; position: absolute; inset: -3px 0; }
 .miniActive {
   background: var(--accent-dim);
   color: var(--accent-ink);
@@ -294,35 +354,40 @@
 /* ── 배달앱 프리셋 ── */
 .appGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-@media (max-width: 480px) {
-  .appGrid { grid-template-columns: 1fr; }
+@media (max-width: 400px) {
+  .appGrid { gap: 4px; }
 }
 .appBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 12px;
-  font-size: 15px;
+  min-height: 52px;
+  padding: 6px 2px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
-  text-align: left;
+  text-align: center;
+  white-space: nowrap;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
 }@media (hover: hover) {
   .appBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .appBtn small {
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent);
-  font-size: 14px;
+  font-size: 13px;
 }
 .appBaemin    { border-color: rgba(16,185,129,0.45); }
 .appCoupang   { border-color: rgba(220,38,38,0.45); }
@@ -564,6 +629,16 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .compareTable th, .compareTable td { padding: 8px 8px; }
+}
+.cmpSub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .compareTable td:not(:first-child) {
   font-family: var(--font-sans);
