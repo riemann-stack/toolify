@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import s from '../dev.module.css'
+import nb from './number-base.module.css'
 import {
   type Base, type BitWidth, type BitOp,
   isValidInput, normalizeInput, parseBig, parseDecBig, toBase, unsignedMax, signedRange, toUnsigned, padBits,
@@ -264,17 +265,7 @@ export default function NumberBaseClient() {
   // 렌더
   // ─────────────────────────────────────────────
   return (
-    <div className={s.wrap}>
-      {/* 면책 */}
-      <div className={s.disclaimer || ''} style={{
-        background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 'var(--radius-m)',
-        padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7,
-      }}>
-        <strong style={{ color: 'var(--orange-600)' }}>참고:</strong> 정수 변환을 지원합니다. 부동소수점(IEEE 754) 변환은 별도 도구를 권장하며,
-        실제 시스템 구현 시 비트 폭·엔디안·부호 처리에 따라 결과가 다를 수 있습니다. 진법 변환은 자릿수 제한 없이 정확하게(BigInt) 계산하고,
-        비트 표현·연산은 선택한 비트 폭(8~64-bit)에 맞춰 넘치는 상위 비트를 버리고 계산합니다.
-      </div>
-
+    <div className={`${s.wrap} ${nb.root}`}>
       {/* 탭 */}
       <div className={`${s.tabs} ${s.tabsFour}`} role="tablist" aria-label="진법 변환기 모드">
         <button type="button" role="tab" aria-selected={tab === 'convert'} className={`${s.tabBtn} ${tab === 'convert' ? s.tabActive : ''}`} onClick={() => setTab('convert')}>진법 변환</button>
@@ -287,25 +278,30 @@ export default function NumberBaseClient() {
       {tab === 'convert' && (
         <>
           {/* 입력 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>입력 진법</label>
             </div>
-            <div className={s.modeRow}>
+            {/* 진법 4개 한 줄 — 이름 아래 영문(한 줄에 하나씩 4줄이던 것, 867px에서는 '10진수 (Decimal)'이 두 줄로 꺾였다) */}
+            <div className={`${s.modeRow} ${nb.baseRow}`}>
               {([
-                { b: 2, label: '2진수 (Binary)', hint: '0,1' },
-                { b: 8, label: '8진수 (Octal)', hint: '0~7' },
-                { b: 10, label: '10진수 (Decimal)', hint: '0~9' },
-                { b: 16, label: '16진수 (Hex)', hint: '0~9,A~F' },
-              ] as { b: Base; label: string; hint: string }[]).map(o => (
-                <button key={o.b} aria-pressed={fromBase === o.b} className={`${s.modeBtn} ${fromBase === o.b ? s.modeBtnActive : ''}`} onClick={() => setFromBase(o.b)} type="button">
-                  {o.label}
+                { b: 2, name: '2진수', en: 'Binary' },
+                { b: 8, name: '8진수', en: 'Octal' },
+                { b: 10, name: '10진수', en: 'Decimal' },
+                { b: 16, name: '16진수', en: 'Hex' },
+              ] as { b: Base; name: string; en: string }[]).map(o => (
+                <button key={o.b} aria-pressed={fromBase === o.b} className={`${s.modeBtn} ${nb.baseBtn} ${fromBase === o.b ? s.modeBtnActive : ''}`} onClick={() => setFromBase(o.b)} type="button">
+                  <span className={nb.baseName}>{o.name}</span>
+                  <span className={nb.baseEn}>{o.en}</span>
                 </button>
               ))}
             </div>
 
             <div className={s.cardTop} style={{ marginTop: 14 }}>
-              <label className={s.cardLabel} htmlFor="number-base-input">입력 값 (밑줄 _·공백·0x 같은 접두사는 자동 무시)</label>
+              <label className={s.cardLabel} htmlFor="number-base-input">
+                입력 값
+                <span className={nb.labelHint}>밑줄 _·공백·0x 같은 접두사는 자동 무시</span>
+              </label>
               {inputValue && <button className={s.clearBtn} onClick={() => setInputValue('')}>지우기</button>}
             </div>
             <input
@@ -344,44 +340,44 @@ export default function NumberBaseClient() {
             <>
               <div className={s.baseGrid} role="status">
                 <div className={`${s.baseCard} ${s.baseBin}`}>
-                  <div className={s.baseCardHeader}>
+                  <div className={`${s.baseCardHeader} ${nb.baseHead}`}>
                     <span className={s.baseCardLabel}>2진수 (Binary)</span>
                     <span className={s.basePrefix}>0b</span>
+                    <button className={`${s.copyBtn} ${nb.copy}`} onClick={() => copyValue(conversion.binary, 'bin')}>
+                      {copiedKey === 'bin' ? '✓ 복사됨' : '복사'}
+                    </button>
                   </div>
                   <p className={s.baseValue}>{groupBinary(conversion.binary.replace('-', ''))}{conversion.binary.startsWith('-') ? ' (negative)' : ''}</p>
-                  <button className={s.copyBtn} style={{ marginTop: 8 }} onClick={() => copyValue(conversion.binary, 'bin')}>
-                    {copiedKey === 'bin' ? '✓ 복사됨' : '복사'}
-                  </button>
                 </div>
                 <div className={`${s.baseCard} ${s.baseOct}`}>
-                  <div className={s.baseCardHeader}>
+                  <div className={`${s.baseCardHeader} ${nb.baseHead}`}>
                     <span className={s.baseCardLabel}>8진수 (Octal)</span>
                     <span className={s.basePrefix}>0o</span>
+                    <button className={`${s.copyBtn} ${nb.copy}`} onClick={() => copyValue(conversion.octal, 'oct')}>
+                      {copiedKey === 'oct' ? '✓ 복사됨' : '복사'}
+                    </button>
                   </div>
                   <p className={s.baseValue}>{conversion.octal}</p>
-                  <button className={s.copyBtn} style={{ marginTop: 8 }} onClick={() => copyValue(conversion.octal, 'oct')}>
-                    {copiedKey === 'oct' ? '✓ 복사됨' : '복사'}
-                  </button>
                 </div>
                 <div className={`${s.baseCard} ${s.baseDec}`}>
-                  <div className={s.baseCardHeader}>
+                  <div className={`${s.baseCardHeader} ${nb.baseHead}`}>
                     <span className={s.baseCardLabel}>10진수 (Decimal)</span>
                     <span className={s.basePrefix}>—</span>
+                    <button className={`${s.copyBtn} ${nb.copy}`} onClick={() => copyValue(conversion.decimal.toString(), 'dec')}>
+                      {copiedKey === 'dec' ? '✓ 복사됨' : '복사'}
+                    </button>
                   </div>
                   <p className={s.baseValue}>{conversion.decimal.toLocaleString('ko-KR')}</p>
-                  <button className={s.copyBtn} style={{ marginTop: 8 }} onClick={() => copyValue(conversion.decimal.toString(), 'dec')}>
-                    {copiedKey === 'dec' ? '✓ 복사됨' : '복사'}
-                  </button>
                 </div>
                 <div className={`${s.baseCard} ${s.baseHex}`}>
-                  <div className={s.baseCardHeader}>
+                  <div className={`${s.baseCardHeader} ${nb.baseHead}`}>
                     <span className={s.baseCardLabel}>16진수 (Hex)</span>
                     <span className={s.basePrefix}>0x</span>
+                    <button className={`${s.copyBtn} ${nb.copy}`} onClick={() => copyValue(conversion.hex, 'hex')}>
+                      {copiedKey === 'hex' ? '✓ 복사됨' : '복사'}
+                    </button>
                   </div>
                   <p className={s.baseValue}>{groupHex(conversion.hex.replace('-', ''))}{conversion.hex.startsWith('-') ? ' (negative)' : ''}</p>
-                  <button className={s.copyBtn} style={{ marginTop: 8 }} onClick={() => copyValue(conversion.hex, 'hex')}>
-                    {copiedKey === 'hex' ? '✓ 복사됨' : '복사'}
-                  </button>
                 </div>
               </div>
 
@@ -400,7 +396,7 @@ export default function NumberBaseClient() {
                 const f = fmtForLang(decimalValue)
                 if (!f) return null
                 return (
-                  <div className={s.card}>
+                  <div className={`${s.card} ${nb.card}`}>
                     <div className={s.cardTop}>
                       <label className={s.cardLabel}>프로그래밍 언어별 표기</label>
                     </div>
@@ -414,7 +410,7 @@ export default function NumberBaseClient() {
                           { l: 'CSS 색상',         hex: isRgbCandidate ? '#' + decimalValue.toString(16).toUpperCase().padStart(6, '0') : '— (0xFFFFFF 초과)', bin: '—', oct: '—' },
                         ].map((row, i) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
-                            <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14 }}>{row.l}</td>
+                            <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14, whiteSpace: 'nowrap' }}>{row.l}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--orange-600)', fontWeight: 600 }}>{row.hex}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontWeight: 600, fontSize: 13 }}>{row.bin}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--yellow-700)', fontWeight: 600 }}>{row.oct}</td>
@@ -452,7 +448,7 @@ export default function NumberBaseClient() {
       {tab === 'bit' && (
         <>
           {/* 비트 폭 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>비트 폭 선택</label>
             </div>
@@ -470,7 +466,7 @@ export default function NumberBaseClient() {
           </div>
 
           {/* 비트 토글 그리드 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>비트 토글 ({bitWidth}-bit)</label>
               <button className={s.clearBtn} onClick={() => setBitValue(B0)}>전체 0</button>
@@ -517,7 +513,7 @@ export default function NumberBaseClient() {
           </div>
 
           {/* 2의 보수 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel} htmlFor="number-base-bit">2의 보수 (음수 표현, {bitWidth}-bit)</label>
             </div>
@@ -536,9 +532,9 @@ export default function NumberBaseClient() {
               <div className="tableScroll" style={{ marginTop: 12 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
                   <tbody>
-                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 140 }}>부호 있는 (signed)</td><td style={{ fontFamily: 'var(--font-mono)', color: tcParse.value < B0 ? 'var(--red-600)' : 'var(--accent)' }}>{tcParse.value.toString()}</td></tr>
-                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>2의 보수 ({bitWidth}-bit)</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(tcParse.twosComp)}</td></tr>
-                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>부호 없는 해석 (unsigned)</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{tcParse.asUnsigned.toLocaleString('ko-KR')}</td></tr>
+                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 140 }}><span className={nb.nb}>부호 있는</span> <span className={nb.nb}>(signed)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: tcParse.value < B0 ? 'var(--red-600)' : 'var(--accent)' }}>{tcParse.value.toString()}</td></tr>
+                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}><span className={nb.nb}>2의 보수</span> <span className={nb.nb}>({bitWidth}-bit)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(tcParse.twosComp)}</td></tr>
+                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}><span className={nb.nb}>부호 없는 해석</span> <span className={nb.nb}>(unsigned)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{tcParse.asUnsigned.toLocaleString('ko-KR')}</td></tr>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>16진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--orange-600)' }}>0x{tcParse.hex}</td></tr>
                   </tbody>
                 </table>
@@ -547,7 +543,7 @@ export default function NumberBaseClient() {
           </div>
 
           {/* 비트 연산 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>비트 연산</label>
             </div>
@@ -562,18 +558,18 @@ export default function NumberBaseClient() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
               <div>
-                <label htmlFor="number-base-op-a" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>A (10진수)</label>
+                <label htmlFor="number-base-op-a" style={{ fontSize: 14, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>A (10진수)</label>
                 <input id="number-base-op-a" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opA} onChange={e => setOpA(e.target.value)} />
               </div>
               {(op === 'AND' || op === 'OR' || op === 'XOR') && (
                 <div>
-                  <label htmlFor="number-base-op-b" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>B (10진수)</label>
+                  <label htmlFor="number-base-op-b" style={{ fontSize: 14, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>B (10진수)</label>
                   <input id="number-base-op-b" type="number" inputMode="numeric" className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opB} onChange={e => setOpB(e.target.value)} />
                 </div>
               )}
               {(op === 'LSHIFT' || op === 'RSHIFT') && (
                 <div>
-                  <label htmlFor="number-base-op-shift" style={{ fontSize: 13, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>이동 수 (bits)</label>
+                  <label htmlFor="number-base-op-shift" style={{ fontSize: 14, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>이동 수 (bits)</label>
                   <input id="number-base-op-shift" type="number" inputMode="numeric" min="0" max={bitWidth} className={s.textarea} style={{ resize: 'none', minHeight: 'unset', padding: '10px 12px', fontSize: 15 }} value={opShift} onChange={e => setOpShift(e.target.value)} />
                 </div>
               )}
@@ -619,7 +615,7 @@ export default function NumberBaseClient() {
       {/* ─── TAB 3: ASCII ─── */}
       {tab === 'ascii' && (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>문자 → 코드</label>
               {textInput && <button className={s.clearBtn} onClick={() => setTextInput('')}>지우기</button>}
@@ -633,7 +629,7 @@ export default function NumberBaseClient() {
               placeholder="Hello"
             />
             {charsToCodes.length > 0 && (
-              <div style={{ overflowX: 'auto', marginTop: 12 }}>
+              <div className="tableScroll" style={{ marginTop: 12 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, minWidth: 460 }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid var(--border)' }}>
@@ -661,7 +657,7 @@ export default function NumberBaseClient() {
           </div>
 
           {/* 코드 → 문자 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>코드 → 문자</label>
             </div>
@@ -689,7 +685,7 @@ export default function NumberBaseClient() {
           </div>
 
           {/* ASCII 표 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>ASCII 표 (0~{showExtended ? 255 : 127})</label>
               <button className={s.clearBtn} onClick={() => setShowExtended(!showExtended)}>
@@ -715,11 +711,11 @@ export default function NumberBaseClient() {
       {/* ─── TAB 4: 학습 ─── */}
       {tab === 'learn' && (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>학습할 값과 진법</label>
             </div>
-            <div className={s.modeRow}>
+            <div className={`${s.modeRow} ${nb.learnRow}`}>
               {([
                 { b: 2 as Base, label: '2진수 → 10진수' },
                 { b: 16 as Base, label: '16진수 → 10진수' },
@@ -831,7 +827,7 @@ export default function NumberBaseClient() {
           )}
 
           {/* 핵심 공식 카드 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${nb.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>핵심 공식 모음</label>
             </div>
@@ -853,6 +849,16 @@ export default function NumberBaseClient() {
           </div>
         </>
       )}
+
+      {/* 참고 — 탭 위에 두면 휴대폰 첫 화면이 이 상자(6줄)로 찼다. 결과 아래로 */}
+      <div className={s.disclaimer || ''} style={{
+        background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 'var(--radius-m)',
+        padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7,
+      }}>
+        <strong style={{ color: 'var(--orange-600)' }}>참고:</strong> 정수 변환을 지원합니다. 부동소수점(IEEE 754) 변환은 별도 도구를 권장하며,
+        실제 시스템 구현 시 비트 폭·엔디안·부호 처리에 따라 결과가 다를 수 있습니다. 진법 변환은 자릿수 제한 없이 정확하게(BigInt) 계산하고,
+        비트 표현·연산은 선택한 비트 폭(8~64-bit)에 맞춰 넘치는 상위 비트를 버리고 계산합니다.
+      </div>
     </div>
   )
 }
