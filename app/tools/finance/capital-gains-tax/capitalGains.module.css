@@ -20,6 +20,26 @@
   text-transform: uppercase;
   margin-bottom: 14px;
 }
+/* 카드 하나 안의 구분 섹션 (휴대폰 입력 줄이기 2026-12) */
+.sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+/* 섹션 머리: 이름 왼쪽 + 지금 값 오른쪽 */
+.secHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.secHead .cardLabel { margin-bottom: 0; }
+.headVal { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.headVal strong { color: var(--accent); font-weight: 700; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
@@ -43,7 +63,19 @@
 .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+/* 휴대폰도 양도·취득가액, 취득·양도일 나란히 — 360px 반 칸(144px)에 '15,000,000,000'(16px 약 119px)·날짜가 들게 좌우 여백 10px */
+.dateRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.row2 > .field, .dateRow > .field { min-width: 0; }
+@media (max-width: 640px) {
+  .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row2 .input { padding-left: 10px; padding-right: 10px; }
+  .dateRow .input { padding-left: 8px; padding-right: 8px; } /* 'yyyy. mm. dd.' + 달력 아이콘 */
+}
+
+/* 이름 왼쪽 + 짧은 입력 오른쪽 한 줄 (거주기간) */
+.inlineField { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.inlineField .fieldLabel { min-width: 0; }
+.inputShort { flex: 0 0 104px; }
 
 /* 단위 붙은 입력 (거주기간 년 등) */
 .inputUnit { position: relative; }
@@ -85,7 +117,7 @@
 }@media (hover: hover) {
   .seg:hover { color: var(--text); }
 }
-.segActive { background: var(--accent-strong); color: #ffffff; }
+.segActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 토글 스위치 줄 (1세대1주택) */
 .toggleRow {
@@ -103,18 +135,6 @@
 .checkRow input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
 .checkRow label { font-size: 15px; color: var(--text); cursor: pointer; line-height: 1.6; }
 .checkRow label span { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
-
-/* 보유기간 자동산출 표시 줄 */
-.holdInfo {
-  background: var(--bg3);
-  border-radius: var(--radius-s);
-  padding: 10px 14px;
-  margin-top: 4px;
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.7;
-}
-.holdInfo strong { color: var(--accent); font-family: var(--font-sans); }
 
 /* ── 히어로 (주 결과) — clamp(44px,11vw,72px) ── */
 .hero {
@@ -255,7 +275,22 @@
 .cellTotal td:nth-child(n+2) { color: var(--accent); }
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.tableScroll table { min-width: 380px; }
+/* 세액 분해: 금액은 한 줄, 이름 칸이 남는 폭을 쓴다(예전 최소 폭 380px → 휴대폰에서 금액이 화면 밖) */
+.detailTable td:nth-child(n+2) { white-space: nowrap; }
+.cellSub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+  white-space: normal;
+}
+@media (max-width: 400px) {
+  .detailTable th, .detailTable td { padding-left: 6px; padding-right: 6px; }
+  .rowSub td:first-child { padding-left: 18px; }
+}
+/* 공제율표: 칸마다 한 줄, 넘치면 가로 스크롤 */
+.ltsdTable th, .ltsdTable td { white-space: nowrap; }
 
 /* 적용근거 칩 */
 .basisRow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

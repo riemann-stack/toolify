@@ -167,13 +167,15 @@ export default function CapitalGainsClient() {
 
   /* 적용세율 표기: 단기·분양권이면 70/60%(리터럴), 2년 이상 주택이면 한계세율(과표 구간) */
   const displayRate = marginalRate(result.taxBase)
-  const rateLabel = result.shortTerm === 'under1'
-    ? `${fmtPct(CG_SHORT_UNDER1_RATE)} (1년 미만 단기 중과)`
+  // 세율과 풀이를 따로 — 세액 분해 표에서는 풀이를 이름 아래 줄에, 복사 요약에서는 '세율 (풀이)' 한 줄
+  const [rateMain, rateNote] = result.shortTerm === 'under1'
+    ? [fmtPct(CG_SHORT_UNDER1_RATE), '1년 미만 단기 중과']
     : result.shortTerm === 'under2'
-      ? `${fmtPct(CG_SHORT_UNDER2_RATE)} (2년 미만 단기 중과)`
+      ? [fmtPct(CG_SHORT_UNDER2_RATE), '2년 미만 단기 중과']
       : result.shortTerm === 'presale'
-        ? `${fmtPct(CG_PRESALE_RATE)} (분양권 1년 이상 단일세율)`
-        : `${fmtPct(displayRate)} (한계세율)`
+        ? [fmtPct(CG_PRESALE_RATE), '분양권 1년 이상 단일세율']
+        : [fmtPct(displayRate), '한계세율']
+  const rateLabel = `${rateMain} (${rateNote})`
 
   const holdYearsLabel = period.years > 0 || period.months > 0 ? `만 ${period.years}년 ${period.months}개월` : '—'
 
@@ -209,7 +211,7 @@ export default function CapitalGainsClient() {
 
   return (
     <div className={s.wrap}>
-      {/* ── 가액 입력 ── */}
+      {/* ── 입력 — 가액·날짜·주택 종류를 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) ── */}
       <div className={s.card}>
         <span className={s.cardLabel}>양도·취득 가액</span>
         <div className={s.row2}>
@@ -249,128 +251,131 @@ export default function CapitalGainsClient() {
             onChange={(e) => setExpenses(commafy(e.target.value))}
             placeholder="0"
           />
-          <p className={s.helpText}>
-            취득세·법무비·중개수수료·발코니 확장 등 자본적지출이 경비로 인정됩니다. 도배·장판 등 수익적지출은 제외.
-          </p>
+          <p className={s.helpText}>도배·장판 같은 수익적지출은 제외</p>
         </div>
-      </div>
 
-      {/* ── 보유·거주 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>취득·양도일 · 보유 / 거주</span>
-        <div className={s.row2}>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="cg-acquire-date">취득일</label>
-            <input
-              id="cg-acquire-date"
-              type="date"
-              className={s.input}
-              value={acquireDate}
-              onChange={(e) => setAcquireDate(e.target.value)}
-            />
+        {/* 취득·양도일 — 보유기간은 머리 오른쪽에 (예전: 날짜 아래 두 줄 상자) */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.cardLabel}>취득·양도일</span>
+            {datesValid && <span className={s.headVal}>보유 <strong>{holdYearsLabel}</strong></span>}
           </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="cg-sale-date">양도일 (잔금일)</label>
-            <input
-              id="cg-sale-date"
-              type="date"
-              className={s.input}
-              value={saleDate}
-              onChange={(e) => setSaleDate(e.target.value)}
-            />
-          </div>
-        </div>
-        <p className={s.holdInfo}>
-          {datesValid ? (
-            <>보유기간 <strong>{holdYearsLabel}</strong> (취득일·양도일로 자동 산출 · 달력 만 연수 기준)
-              {isPresale
-                ? <> · <span style={{ color: 'var(--danger)' }}>분양권 → {holdYears < 1 ? '1년 미만 70%' : '1년 이상 60%'} 단일세율 적용</span></>
-                : holdYears < 2 && <> · <span style={{ color: 'var(--danger)' }}>만 2년 미만 → 단기 중과세율 적용</span></>}
-            </>
-          ) : saleDate ? (
-            <span style={{ color: 'var(--warning)' }}>양도일이 취득일보다 늦어야 합니다.</span>
-          ) : null}
-        </p>
-
-        {effOneHouse && (
-          <div className={s.field} style={{ marginTop: 14, marginBottom: 0 }}>
-            <label className={s.fieldLabel} htmlFor="cg-live-years">거주기간 (1세대1주택 장기보유공제 표2 적용용)</label>
-            <div className={s.inputUnit}>
+          <div className={s.dateRow}>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="cg-acquire-date">취득일</label>
               <input
-                id="cg-live-years"
-                type="text"
-                inputMode="numeric"
+                id="cg-acquire-date"
+                type="date"
                 className={s.input}
-                value={liveYears}
-                onChange={(e) => setLiveYears(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))}
+                value={acquireDate}
+                onChange={(e) => setAcquireDate(e.target.value)}
               />
-              <span className={s.unitSuffix}>년</span>
             </div>
-            <p className={s.helpText}>
-              보유기간 중 실제 거주한 기간만 인정됩니다(취득 전 전세·월세 거주 제외). 보유·거주 각각 공제율이 더해져 <strong>최대 80%</strong>(보유10년+거주10년)까지 공제됩니다.
-            </p>
-            {liveCapped && datesValid && (
-              <p className={s.helpText} style={{ color: 'var(--warning)' }}>
-                거주기간이 보유기간보다 길어 보유기간(만 {holdYears}년)으로 제한해 계산합니다.
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* ── 주택 종류 · 1세대1주택 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>주택 종류 · 비과세 요건</span>
-        <div className={s.segment} role="radiogroup" aria-label="주택 종류 선택">
-          {PROPERTY_TYPES.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              role="radio"
-              aria-checked={propertyType === p.id}
-              className={`${s.seg} ${propertyType === p.id ? s.segActive : ''}`}
-              onClick={() => setPropertyType(p.id)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <p className={s.helpText}>
-          분양권은 1세대1주택 비과세·장기보유특별공제가 적용되지 않습니다. 보유 1년 미만이면 70%, 1년 이상이면 기간과 관계없이 60% 단일세율로 과세됩니다.
-        </p>
-
-        {!isPresale && (
-          <>
-            <div className={s.toggleRow} style={{ marginTop: 14 }}>
-              <label className={s.toggleLabel} htmlFor="cg-onehouse">
-                1세대 1주택
-                <span>해당 세대가 국내에 주택 1채만 보유</span>
-              </label>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="cg-sale-date">양도일 (잔금일)</label>
               <input
-                id="cg-onehouse"
-                type="checkbox"
-                checked={oneHouse}
-                onChange={(e) => setOneHouse(e.target.checked)}
-                style={{ width: 22, height: 22, accentColor: 'var(--accent)', cursor: 'pointer' }}
+                id="cg-sale-date"
+                type="date"
+                className={s.input}
+                value={saleDate}
+                onChange={(e) => setSaleDate(e.target.value)}
               />
             </div>
+          </div>
+          {datesValid ? (
+            (isPresale || holdYears < 2) && (
+              <p className={s.helpText} style={{ color: 'var(--danger)' }}>
+                {isPresale
+                  ? <>분양권 → {holdYears < 1 ? '1년 미만 70%' : '1년 이상 60%'} 단일세율 적용</>
+                  : <>만 2년 미만 → 단기 중과세율 적용</>}
+              </p>
+            )
+          ) : saleDate ? (
+            <p className={s.helpText} style={{ color: 'var(--warning)' }}>양도일이 취득일보다 늦어야 합니다.</p>
+          ) : null}
+        </div>
 
-            {oneHouse && (
-              <div className={s.checkRow} style={{ marginTop: 8 }}>
-                <input
-                  id="cg-livereq"
-                  type="checkbox"
-                  checked={liveReqMet}
-                  onChange={(e) => setLiveReqMet(e.target.checked)}
-                />
-                <label htmlFor="cg-livereq">
-                  거주요건 충족
-                  <span>취득 당시 조정대상지역이었다면 2년 이상 거주해야 비과세·표2 공제 가능. 비조정지역이면 거주요건 없음(보유 2년).</span>
+        {/* 주택 종류 · 1세대1주택 · 거주 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>주택 종류 · 비과세 요건</span>
+          <div className={s.segment} role="radiogroup" aria-label="주택 종류 선택">
+            {PROPERTY_TYPES.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                role="radio"
+                aria-checked={propertyType === p.id}
+                className={`${s.seg} ${propertyType === p.id ? s.segActive : ''}`}
+                onClick={() => setPropertyType(p.id)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          {isPresale && (
+            <p className={s.helpText}>
+              분양권은 1세대1주택 비과세·장기보유특별공제가 적용되지 않습니다. 보유 1년 미만이면 70%, 1년 이상이면 기간과 관계없이 60% 단일세율로 과세됩니다.
+            </p>
+          )}
+
+          {!isPresale && (
+            <>
+              <div className={s.toggleRow} style={{ marginTop: 10 }}>
+                <label className={s.toggleLabel} htmlFor="cg-onehouse">
+                  1세대 1주택
+                  <span>해당 세대가 국내에 주택 1채만 보유</span>
                 </label>
+                <input
+                  id="cg-onehouse"
+                  type="checkbox"
+                  checked={oneHouse}
+                  onChange={(e) => setOneHouse(e.target.checked)}
+                  style={{ width: 22, height: 22, accentColor: 'var(--accent)', cursor: 'pointer' }}
+                />
               </div>
-            )}
-          </>
-        )}
+
+              {oneHouse && (
+                <div className={s.checkRow} style={{ marginTop: 4 }}>
+                  <input
+                    id="cg-livereq"
+                    type="checkbox"
+                    checked={liveReqMet}
+                    onChange={(e) => setLiveReqMet(e.target.checked)}
+                  />
+                  <label htmlFor="cg-livereq">
+                    거주요건 충족
+                    <span>취득 당시 조정대상지역이었다면 2년 이상 거주해야 비과세·표2 공제 가능 — 비조정지역은 거주요건 없음(보유 2년)</span>
+                  </label>
+                </div>
+              )}
+
+              {oneHouse && (
+                <div className={s.field} style={{ marginTop: 6, marginBottom: 0 }}>
+                  <div className={s.inlineField}>
+                    <label className={s.fieldLabel} htmlFor="cg-live-years">거주기간 (장기보유공제 표2용)</label>
+                    <div className={`${s.inputUnit} ${s.inputShort}`}>
+                      <input
+                        id="cg-live-years"
+                        type="text"
+                        inputMode="numeric"
+                        className={s.input}
+                        value={liveYears}
+                        onChange={(e) => setLiveYears(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))}
+                      />
+                      <span className={s.unitSuffix}>년</span>
+                    </div>
+                  </div>
+                  <p className={s.helpText} style={{ marginTop: 4 }}>보유 중 실제 거주한 기간만(취득 전 전·월세 제외)</p>
+                  {liveCapped && datesValid && (
+                    <p className={s.helpText} style={{ color: 'var(--warning)' }}>
+                      거주기간이 보유기간보다 길어 보유기간(만 {holdYears}년)으로 제한해 계산합니다.
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {/* ── 결과 ── */}
@@ -440,20 +445,21 @@ export default function CapitalGainsClient() {
           <div className={s.tableScroll}>
             <table className={s.detailTable}>
               <tbody>
+                {/* 이름 아래 풀이 한 줄(cellSub) — 예전 '이름 (풀이)'가 반 칸에서 두 줄로 꺾이고, 표 최소 폭 380px 때문에 휴대폰에서 금액이 오른쪽 밖으로 밀렸다 */}
                 <tr>
-                  <td>전체 양도차익 (양도가액 − 취득가액 − 필요경비)</td>
+                  <td>전체 양도차익<span className={s.cellSub}>양도가액−취득가액−필요경비</span></td>
                   <td className={s.cellMono}>{fmtWon(result.totalGain)}원</td>
                 </tr>
                 {result.highPriceApportioned && (
                   <tr className={s.rowSub}>
-                    <td>┗ 과세대상 양도차익 (12억 초과분 안분)</td>
+                    <td>┗ 과세대상 양도차익<span className={s.cellSub}>12억 초과분 안분</span></td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}>{fmtWon(result.taxableGain)}원</td>
                   </tr>
                 )}
                 <tr>
                   <td>
                     장기보유특별공제
-                    {result.ltsdTable > 0 ? ` (표${result.ltsdTable} · ${fmtPct(result.ltsdRate)})` : ' (보유 3년 미만 미적용)'}
+                    <span className={s.cellSub}>{result.ltsdTable > 0 ? `표${result.ltsdTable} · ${fmtPct(result.ltsdRate)}` : '보유 3년 미만 미적용'}</span>
                   </td>
                   <td className={`${s.cellMono} ${result.ltsd > 0 ? s.cellMinus : ''}`}>
                     {result.ltsd > 0 ? '−' : ''}{fmtWon(result.ltsd)}원
@@ -464,7 +470,7 @@ export default function CapitalGainsClient() {
                   <td className={s.cellMono}>{fmtWon(result.gainIncome)}원</td>
                 </tr>
                 <tr>
-                  <td>기본공제 (연 {fmtWon(CG_BASIC_DEDUCTION)}원)</td>
+                  <td>기본공제<span className={s.cellSub}>연 {fmtWon(CG_BASIC_DEDUCTION)}원</span></td>
                   <td className={`${s.cellMono} ${s.cellMinus}`}>−{fmtWon(Math.min(result.gainIncome, CG_BASIC_DEDUCTION))}원</td>
                 </tr>
                 <tr className={s.cellTotal}>
@@ -472,8 +478,8 @@ export default function CapitalGainsClient() {
                   <td className={s.cellMono}><strong>{fmtWon(result.taxBase)}원</strong></td>
                 </tr>
                 <tr className={s.rowNote}>
-                  <td>적용세율</td>
-                  <td className={s.cellMono}>{rateLabel}</td>
+                  <td>적용세율<span className={s.cellSub}>{rateNote}</span></td>
+                  <td className={s.cellMono}>{rateMain}</td>
                 </tr>
                 <tr>
                   <td>산출세액 (양도소득세)</td>
@@ -508,8 +514,8 @@ export default function CapitalGainsClient() {
           {/* 한계세율 안내 (2년 이상) */}
           <details className={s.formulaDetails} style={{ marginTop: 14 }}>
             <summary>장기보유특별공제 공제율표 보기</summary>
-            <div className={s.tableScroll} style={{ marginTop: 10 }}>
-              <table className={s.detailTable}>
+            <div className={`${s.tableScroll} tableScroll`} style={{ marginTop: 10 }}>
+              <table className={`${s.detailTable} ${s.ltsdTable}`}>
                 <thead>
                   <tr>
                     <th scope="col">보유 / 거주 기간</th>
