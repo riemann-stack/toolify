@@ -7,6 +7,7 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import Disclaimer from '@/components/Disclaimer'
 import ToolPage from '@/components/ToolPage'
+import { todayStr } from '@/lib/date'
 
 export const metadata = buildMetadata({
   path: '/tools/date/lunar',
@@ -69,7 +70,8 @@ export default function LunarPage() {
         ]}
       />
 
-      <LunarClient />
+      {/* 첫 화면은 오늘 — 빌드 날짜로 그리고 기기 날짜로 맞춘다(4-insurance 패턴) */}
+      <LunarClient buildDate={todayStr()} />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
