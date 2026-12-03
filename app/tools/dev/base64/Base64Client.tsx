@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react'
 import s from '../dev.module.css'
+import b from './base64.module.css'
 import { decodeB64, bytesToHex, tryDecodeEucKr, fmtTimestamp, fmtDuration, isJwtExpired } from './base64Utils'
 
 // ─────────────────────────────────────────────
@@ -226,9 +227,9 @@ export default function Base64Client() {
   }
 
   return (
-    <div className={s.wrap}>
+    <div className={`${s.wrap} ${b.root}`}>
       {/* 탭 */}
-      <div className={`${s.tabs} ${s.tabsFour}`} role="tablist" aria-label="Base64 변환 모드">
+      <div className={`${s.tabs} ${s.tabsFour} ${b.tabs}`} role="tablist" aria-label="Base64 변환 모드">
         <button type="button" role="tab" aria-selected={tab === 'text'} className={`${s.tabBtn} ${tab === 'text'  ? s.tabActive : ''}`} onClick={() => setTab('text')}>텍스트</button>
         <button type="button" role="tab" aria-selected={tab === 'file'} className={`${s.tabBtn} ${tab === 'file'  ? s.tabActive : ''}`} onClick={() => setTab('file')}>파일·이미지</button>
         <button type="button" role="tab" aria-selected={tab === 'jwt'} className={`${s.tabBtn} ${tab === 'jwt'   ? s.tabActive : ''}`} onClick={() => setTab('jwt')}>JWT 디코더</button>
@@ -238,23 +239,27 @@ export default function Base64Client() {
       {/* ─── TAB 1: 텍스트 ─── */}
       {tab === 'text' && (
         <>
-          <div className={s.modeRow}>
-            <button type="button" aria-pressed={mode === 'encode'} className={`${s.modeBtn} ${mode === 'encode' ? s.modeBtnActive : ''}`} onClick={() => setMode('encode')}>인코딩 (텍스트 → Base64)</button>
-            <button type="button" aria-pressed={mode === 'decode'} className={`${s.modeBtn} ${mode === 'decode' ? s.modeBtnActive : ''}`} onClick={() => setMode('decode')}>디코딩 (Base64 → 텍스트)</button>
+          <div className={`${s.modeRow} ${b.modeRow}`}>
+            <button type="button" aria-pressed={mode === 'encode'} className={`${s.modeBtn} ${b.modeBtn} ${mode === 'encode' ? s.modeBtnActive : ''}`} onClick={() => setMode('encode')}>
+              <span className={b.modeName}>인코딩</span>{' '}<span className={b.modeEx}>(텍스트 → Base64)</span>
+            </button>
+            <button type="button" aria-pressed={mode === 'decode'} className={`${s.modeBtn} ${b.modeBtn} ${mode === 'decode' ? s.modeBtnActive : ''}`} onClick={() => setMode('decode')}>
+              <span className={b.modeName}>디코딩</span>{' '}<span className={b.modeEx}>(Base64 → 텍스트)</span>
+            </button>
           </div>
 
           <div className={s.optionRow}>
-            <label className={s.toggleLabel}>
+            <label className={`${s.toggleLabel} ${b.toggle}`}>
               <input type="checkbox" checked={urlSafe} onChange={e => setUrlSafe(e.target.checked)} className={s.checkbox} />
               URL-safe 모드 (<code>+/=</code> → <code>-_</code>)
             </label>
           </div>
 
-          <div className={s.card}>
+          <div className={`${s.card} ${b.card}`}>
             <label className={s.cardLabel} htmlFor="b64-text-input">{mode === 'encode' ? '원문 텍스트' : 'Base64 문자열'}</label>
             <textarea
               id="b64-text-input"
-              className={s.textarea}
+              className={`${s.textarea} ${b.ta}`}
               placeholder={mode === 'encode' ? '인코딩할 텍스트를 입력하세요...' : 'Base64 문자열을 입력하세요...'}
               value={input}
               onChange={e => setInput(e.target.value)}
@@ -262,15 +267,7 @@ export default function Base64Client() {
             />
           </div>
 
-          <button
-            className={s.swapCenterBtn}
-            onClick={() => { setInput(textOutput.value); setMode(m => m === 'encode' ? 'decode' : 'encode') }}
-            disabled={!textOutput.value || !!textOutput.error}
-          >
-            ⇅ 결과를 입력으로
-          </button>
-
-          <div className={s.card}>
+          <div className={`${s.card} ${b.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>{mode === 'encode' ? 'Base64 결과' : '디코딩 결과'}</label>
               {textOutput.value && (
@@ -287,11 +284,21 @@ export default function Base64Client() {
                   : (textOutput.value || <span className={s.outputPlaceholder}>결과가 여기에 표시됩니다</span>)
               }
             </div>
+            {/* 스왑 — 결과 아래(입력과 결과 사이에 따로 한 줄이던 것) */}
+            <div className={b.swapRow}>
+              <button
+                className={s.swapCenterBtn}
+                onClick={() => { setInput(textOutput.value); setMode(m => m === 'encode' ? 'decode' : 'encode') }}
+                disabled={!textOutput.value || !!textOutput.error}
+              >
+                ⇅ 결과를 입력으로
+              </button>
+            </div>
           </div>
 
           {/* 바이너리 디코딩 결과 (이미지·압축 파일·EUC-KR 텍스트 등) */}
           {binaryInfo && (
-            <div className={s.card}>
+            <div className={`${s.card} ${b.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>
                   HEX ({binaryInfo.truncated ? '앞 4,096바이트' : `${binaryInfo.size.toLocaleString()}바이트`})
@@ -315,13 +322,13 @@ export default function Base64Client() {
 
           {/* 사이즈 분석 */}
           {sizeAnalysis && (
-            <div className={s.card}>
+            <div className={`${s.card} ${b.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>사이즈 분석</label>
               </div>
-              <div className={s.sizeRow}><span>원본 (UTF-8 바이트)</span><strong>{sizeAnalysis.origBytes.toLocaleString()} B</strong></div>
-              <div className={s.sizeRow}><span>Base64 결과</span><strong>{sizeAnalysis.encBytes.toLocaleString()} B</strong></div>
-              <div className={s.sizeRow}><span>오버헤드</span><strong style={{ color: 'var(--orange-600)' }}>+{sizeAnalysis.overhead.toFixed(1)}%</strong></div>
+              <div className={`${s.sizeRow} ${b.row}`}><span>원본 (UTF-8 바이트)</span><strong>{sizeAnalysis.origBytes.toLocaleString()} B</strong></div>
+              <div className={`${s.sizeRow} ${b.row}`}><span>Base64 결과</span><strong>{sizeAnalysis.encBytes.toLocaleString()} B</strong></div>
+              <div className={`${s.sizeRow} ${b.row}`}><span>오버헤드</span><strong style={{ color: 'var(--orange-600)' }}>+{sizeAnalysis.overhead.toFixed(1)}%</strong></div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6, lineHeight: 1.7 }}>
                 ※ Base64 인코딩은 약 33% 크기 증가 (3바이트 → 4문자)
               </p>
@@ -354,15 +361,15 @@ export default function Base64Client() {
           ) : (
             <>
               {/* 파일 정보 */}
-              <div className={s.card}>
+              <div className={`${s.card} ${b.card}`}>
                 <div className={s.cardTop}>
                   <label className={s.cardLabel}>파일 정보</label>
                   <button className={s.clearBtn} onClick={clearFile}>다른 파일</button>
                 </div>
-                <div className={s.sizeRow}><span>파일 이름</span><strong style={{ fontFamily: 'var(--font-mono)' }}>{fileName}</strong></div>
-                <div className={s.sizeRow}><span>MIME 타입</span><strong style={{ fontFamily: 'var(--font-mono)' }}>{fileType}</strong></div>
-                <div className={s.sizeRow}><span>원본 크기</span><strong>{fmtBytes(fileSize)}</strong></div>
-                <div className={s.sizeRow}><span>Base64 크기</span><strong>{fmtBytes(fileB64.length)}</strong></div>
+                <div className={`${s.sizeRow} ${b.row}`}><span>파일 이름</span><strong style={{ fontFamily: 'var(--font-mono)' }}>{fileName}</strong></div>
+                <div className={`${s.sizeRow} ${b.row}`}><span>MIME 타입</span><strong style={{ fontFamily: 'var(--font-mono)' }}>{fileType}</strong></div>
+                <div className={`${s.sizeRow} ${b.row}`}><span>원본 크기</span><strong>{fmtBytes(fileSize)}</strong></div>
+                <div className={`${s.sizeRow} ${b.row}`}><span>Base64 크기</span><strong>{fmtBytes(fileB64.length)}</strong></div>
               </div>
 
               {/* 이미지 미리보기 */}
@@ -374,7 +381,7 @@ export default function Base64Client() {
               )}
 
               {/* Base64 출력 */}
-              <div className={s.card}>
+              <div className={`${s.card} ${b.card}`}>
                 <div className={s.cardTop}>
                   <label className={s.cardLabel} htmlFor="b64-file-out">Base64 (순수)</label>
                   <button className={s.copyBtn} onClick={() => copyValue(fileB64, 'fileB64')}>
@@ -385,7 +392,7 @@ export default function Base64Client() {
               </div>
 
               {/* Data URI 출력 */}
-              <div className={s.card}>
+              <div className={`${s.card} ${b.card}`}>
                 <div className={s.cardTop}>
                   <label className={s.cardLabel} htmlFor="b64-datauri-out">Data URI (HTML/CSS 사용)</label>
                   <button className={s.copyBtn} onClick={() => copyValue(dataUri, 'dataUri')}>
@@ -405,7 +412,7 @@ export default function Base64Client() {
       {/* ─── TAB 3: JWT ─── */}
       {tab === 'jwt' && (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ${b.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel} htmlFor="b64-jwt-input">JWT 토큰 입력</label>
               {jwtToken && <button className={s.clearBtn} onClick={() => setJwtToken('')}>지우기</button>}
@@ -450,23 +457,23 @@ export default function Base64Client() {
 
               {/* 만료 정보 */}
               {jwtExpInfo && (jwtExpInfo.exp != null || jwtExpInfo.iat != null) && (
-                <div className={s.card}>
+                <div className={`${s.card} ${b.card}`}>
                   <div className={s.cardTop}>
                     <label className={s.cardLabel}>시간 클레임 분석</label>
                   </div>
                   {jwtExpInfo.iat != null && (
-                    <div className={s.sizeRow}>
+                    <div className={`${s.sizeRow} ${b.row}`}>
                       <span>iat (발급 시간)</span>
                       <strong>{fmtTimestamp(jwtExpInfo.iat)}</strong>
                     </div>
                   )}
                   {jwtExpInfo.exp != null && (
                     <>
-                      <div className={s.sizeRow}>
+                      <div className={`${s.sizeRow} ${b.row}`}>
                         <span>exp (만료 시간)</span>
                         <strong>{fmtTimestamp(jwtExpInfo.exp)}</strong>
                       </div>
-                      <div className={s.sizeRow}>
+                      <div className={`${s.sizeRow} ${b.row}`}>
                         <span>상태 (토큰을 넣은 시각 기준)</span>
                         <strong style={{ color: jwtExpInfo.isExpired ? 'var(--red-600)' : 'var(--emerald-600)' }}>
                           {jwtExpInfo.isExpired
@@ -486,7 +493,7 @@ export default function Base64Client() {
       {/* ─── TAB 4: 다중 변환 ─── */}
       {tab === 'multi' && (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ${b.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel} htmlFor="b64-multi-input">원문 텍스트 (여러 인코딩 동시 변환)</label>
               {multiInput && <button className={s.clearBtn} onClick={() => setMultiInput('')}>지우기</button>}
