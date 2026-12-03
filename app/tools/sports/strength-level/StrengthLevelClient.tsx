@@ -258,13 +258,13 @@ export default function StrengthLevelClient() {
 
   return (
     <div className={styles.wrap}>
-      {/* ── 공유 입력: 기본 정보 ── */}
+      {/* ── 공유 입력: 기본 정보 + 3대 — 한 카드 ── */}
       <div className={styles.card}>
         <span className={styles.cardLabel}>기본 정보</span>
         <div className={styles.row2}>
           <div className={styles.field}>
-            <span className={styles.fieldLabel}>성별</span>
-            <div className={styles.segment} role="group" aria-label="성별">
+            <span className={styles.fieldLabel} id="sl-sex-label">성별</span>
+            <div className={styles.segment} role="group" aria-labelledby="sl-sex-label">
               <button type="button" aria-pressed={sex === 'male'} className={`${styles.segBtn} ${sex === 'male' ? styles.segActive : ''}`} onClick={() => setSex('male')}>남성</button>
               <button type="button" aria-pressed={sex === 'female'} className={`${styles.segBtn} ${sex === 'female' ? styles.segActive : ''}`} onClick={() => setSex('female')}>여성</button>
             </div>
@@ -276,8 +276,8 @@ export default function StrengthLevelClient() {
           </div>
         </div>
         <div className={styles.field}>
-          <span className={styles.fieldLabel}>연령대</span>
-          <div className={styles.pillRow} role="group" aria-label="연령대">
+          <span className={styles.fieldLabel} id="sl-age-label">연령대</span>
+          <div className={styles.pillRow} role="group" aria-labelledby="sl-age-label">
             {(Object.keys(AGE_BAND_LABEL) as AgeBand[]).map((a) => (
               <button key={a} type="button" aria-pressed={age === a}
                 className={`${styles.pill} ${age === a ? styles.pillActive : ''}`} onClick={() => setAge(a)}>
@@ -286,10 +286,9 @@ export default function StrengthLevelClient() {
             ))}
           </div>
         </div>
-      </div>
 
-      {/* ── 공유 입력: 3대 ── */}
-      <div className={styles.card}>
+        {/* ── 공유 입력: 3대 — 같은 카드 안의 구획 (휴대폰에서도 세 칸 한 줄) ── */}
+        <div className={styles.sec}>
         <span className={styles.cardLabel}>3대 운동 최대 중량 (1RM, kg)</span>
         <div className={styles.liftInputs}>
           {LIFTS.map(({ key, label }) => {
@@ -307,6 +306,7 @@ export default function StrengthLevelClient() {
         <p className={styles.helpText}>
           1RM(1회 최대 중량)을 모르면 <a href="/tools/sports/one-rm" className={styles.link}>1RM 계산기</a>로 먼저 추정하세요.
         </p>
+        </div>
       </div>
 
       {/* ── 탭 ── */}
