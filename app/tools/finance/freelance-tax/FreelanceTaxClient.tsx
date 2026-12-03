@@ -11,6 +11,7 @@ import {
   calculate, buildScenarios, simulateDeduction, recommendSavings,
   yellowUmbrellaLimit, fmtKRW, fmtKRWPrecise,
 } from './freelanceTaxUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'quick' | 'compare' | 'optimize' | 'guide'
 
@@ -479,32 +480,33 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
 
       {/* 결과 */}
       <section>
-        <p className={styles.label}>계산 결과</p>
-        <div className={`${styles.resultMain} ui-receipt`} role="status">
-          <p className={styles.resultLabel}>예상 환급/납부</p>
-          <p className={`${styles.resultBig} ${refundColor}`}>
-            {result.refund >= 0 ? '+' : ''}<RollingNumber value={fmtKRWPrecise(result.refund)} />
-          </p>
-          <p className={styles.resultSub}>
-            {result.refund >= 0
-              ? `5월 신고 시 6~7월에 ${fmtKRW(result.refund)} 환급 예상`
-              : `5월 신고 시 ${fmtKRW(-result.refund)} 추가 납부 필요`}
-          </p>
-          <div className={styles.resultMetrics}>
-            <div>
-              <span>실효세율</span>
-              <strong>{result.effectiveRate.toFixed(2)}%</strong>
-            </div>
-            <div>
-              <span>한계세율</span>
-              <strong>{result.marginalRate.toFixed(1)}%</strong>
-            </div>
-            <div>
-              <span>적용 구간</span>
-              <strong>{result.appliedBracket.label}</strong>
+        <ResultBand>
+          <div className={`${styles.resultMain} ui-receipt`} role="status">
+            <p className={styles.resultLabel}>예상 환급/납부</p>
+            <p className={`${styles.resultBig} ${refundColor}`}>
+              {result.refund >= 0 ? '+' : ''}<RollingNumber value={fmtKRWPrecise(result.refund)} />
+            </p>
+            <p className={styles.resultSub}>
+              {result.refund >= 0
+                ? `5월 신고 시 6~7월에 ${fmtKRW(result.refund)} 환급 예상`
+                : `5월 신고 시 ${fmtKRW(-result.refund)} 추가 납부 필요`}
+            </p>
+            <div className={styles.resultMetrics}>
+              <div>
+                <span>실효세율</span>
+                <strong>{result.effectiveRate.toFixed(2)}%</strong>
+              </div>
+              <div>
+                <span>한계세율</span>
+                <strong>{result.marginalRate.toFixed(1)}%</strong>
+              </div>
+              <div>
+                <span>적용 구간</span>
+                <strong>{result.appliedBracket.label}</strong>
+              </div>
             </div>
           </div>
-        </div>
+        </ResultBand>
 
         <div className={styles.flowList}>
           {[

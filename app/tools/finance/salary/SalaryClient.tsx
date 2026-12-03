@@ -13,6 +13,7 @@ import {
   buildNetTargetTable,
   won, formatEok, parseAmount,
 } from './salaryUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* 공제 표 셀용 — 천단위 콤마만 (원 단위는 카드 라벨에 표기, 큰 금액도 열에 맞게) */
 const wn = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -284,13 +285,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
         </details>
       </div>
 
-      {/* 모바일 sticky 미니 결과 바 — 입력 스크롤 중 하단에서 실수령액 확인 (실수령액 탭 전용) */}
-      {tab === 'main' && result && (
-        <div className={styles.stickyBar} aria-hidden="true">
-          <span className={styles.stickyBarLabel}>월 실수령</span>
-          <b className={styles.stickyBarValue}>{won(result.netMonthly)}</b>
-        </div>
-      )}
+      {/* 모바일 미니 결과 바는 사이트 공용 '결과 보기' 띠(components/ResultPeek, ToolPage가 자동)로 옮겼다(2026-12) */}
 
       {tab === 'main' && !valid && (
         <div className={styles.empty}>
@@ -302,18 +297,20 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
       {/* ─────────── 탭 1: 실수령액 ─────────── */}
       {tab === 'main' && result && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>월 실수령액</div>
-            <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              <RollingNumber value={wn(result.netMonthly)} /><span className={styles.heroNumUnit}>원</span>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>월 실수령액</div>
+              <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                <RollingNumber value={wn(result.netMonthly)} /><span className={styles.heroNumUnit}>원</span>
+              </div>
+              <div className={styles.heroSub}>
+                연 실수령 {formatEok(result.netYearly)} · 실수령률 <strong style={{ color: 'var(--accent)' }}>{result.takeHomeRate.toFixed(1)}%</strong>
+              </div>
+              <div className={styles.heroDesc}>
+                세전 월급 {won(result.grossMonthly)} · 총 공제 {won(result.totalDeduction)} ({result.effectiveRate.toFixed(1)}%)
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              연 실수령 {formatEok(result.netYearly)} · 실수령률 <strong style={{ color: 'var(--accent)' }}>{result.takeHomeRate.toFixed(1)}%</strong>
-            </div>
-            <div className={styles.heroDesc}>
-              세전 월급 {won(result.grossMonthly)} · 총 공제 {won(result.totalDeduction)} ({result.effectiveRate.toFixed(1)}%)
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 도넛 + 분포 */}
           {donut && (

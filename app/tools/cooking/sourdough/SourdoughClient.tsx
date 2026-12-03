@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './sourdough.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ── 타입 ──────────────────────────────────
 type Tab = 'diagnose' | 'predict'
@@ -403,27 +404,27 @@ export default function SourdoughClient() {
 
           {/* 결과 */}
           <section>
-            <h3 className={styles.secTitle}>3. 진단 결과</h3>
-
-            {/* 상태 카드 */}
-            <div className={`${styles.statusCard} ${styles[STAGE_META[diag.stage].className]} ui-receipt`} role="status">
-              <div className={styles.statusHead}>
-                <span className={styles.statusEmoji}>{STAGE_META[diag.stage].emoji}</span>
-                <div>
-                  <p className={styles.statusLabel}>{STAGE_META[diag.stage].label}</p>
-                  <p className={styles.statusDesc}>{STAGE_META[diag.stage].desc}</p>
+            {/* 상태 카드 — '3. 진단 결과' 머리는 결과 띠가 대신(2026-12) */}
+            <ResultBand title="진단 결과">
+              <div className={`${styles.statusCard} ${styles[STAGE_META[diag.stage].className]} ui-receipt`} role="status">
+                <div className={styles.statusHead}>
+                  <span className={styles.statusEmoji}>{STAGE_META[diag.stage].emoji}</span>
+                  <div>
+                    <p className={styles.statusLabel}>{STAGE_META[diag.stage].label}</p>
+                    <p className={styles.statusDesc}>{STAGE_META[diag.stage].desc}</p>
+                  </div>
+                  <span className={styles.statusScore}><RollingNumber value={String(diag.score)} />점</span>
                 </div>
-                <span className={styles.statusScore}><RollingNumber value={String(diag.score)} />점</span>
+                <div className={styles.statusBar}>
+                  <div className={styles.statusBarFill} style={{ width: `${Math.min(100, Math.max(0, diag.score))}%` }} />
+                </div>
+                <p className={styles.statusDays}>
+                  {diag.stage === 'stable'
+                    ? '✨ 이미 안정화 완료 가능성 높습니다'
+                    : `약 ${diag.daysLeft - 2 > 0 ? diag.daysLeft - 2 : 1}~${diag.daysLeft}일 더 필요합니다`}
+                </p>
               </div>
-              <div className={styles.statusBar}>
-                <div className={styles.statusBarFill} style={{ width: `${Math.min(100, Math.max(0, diag.score))}%` }} />
-              </div>
-              <p className={styles.statusDays}>
-                {diag.stage === 'stable'
-                  ? '✨ 이미 안정화 완료 가능성 높습니다'
-                  : `약 ${diag.daysLeft - 2 > 0 ? diag.daysLeft - 2 : 1}~${diag.daysLeft}일 더 필요합니다`}
-              </p>
-            </div>
+            </ResultBand>
 
             {/* 맞춤 해석 */}
             {interpretations.length > 0 && (
@@ -576,14 +577,14 @@ export default function SourdoughClient() {
 
           {/* 결과 */}
           <section>
-            <h3 className={styles.secTitle}>3. 예측 결과</h3>
-
-            {/* 히어로 */}
-            <div className={`${styles.peakHero} ui-receipt`} role="status">
-              <p className={styles.peakLabel}>예상 피크 도달 시간</p>
-              <p className={styles.peakTime}>급이 후 약 <span><RollingNumber value={`${predict.min}~${predict.max}`} /></span>시간</p>
-              <p className={styles.peakSub}>기준 피크: {predict.base.toFixed(1)}시간</p>
-            </div>
+            {/* 히어로 — '3. 예측 결과' 머리는 결과 띠가 대신(2026-12) */}
+            <ResultBand title="예측 결과">
+              <div className={`${styles.peakHero} ui-receipt`} role="status">
+                <p className={styles.peakLabel}>예상 피크 도달 시간</p>
+                <p className={styles.peakTime}>급이 후 약 <span><RollingNumber value={`${predict.min}~${predict.max}`} /></span>시간</p>
+                <p className={styles.peakSub}>기준 피크: {predict.base.toFixed(1)}시간</p>
+              </div>
+            </ResultBand>
 
             {/* SVG 그래프 */}
             <FermentationGraph graph={graph} predict={predict} />

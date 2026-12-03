@@ -452,37 +452,6 @@
 }
 @media (max-width: 480px) { .resultActions { grid-template-columns: 1fr; } }
 
-/* ── 모바일 sticky 결과 바 ── */
-.stickyBar { display: none; }
-@media (max-width: 640px) {
-  .stickyBar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    position: sticky;
-    bottom: calc(var(--bottom-nav-h, 0px) + 8px);
-    z-index: 5;
-    background: var(--bg2);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-m);
-    padding: 10px 14px;
-  }
-  .stickyBarLabel {
-    font-size: 15px;
-    color: var(--muted);
-    font-family: var(--font-sans);
-    font-weight: 600;
-  }
-  .stickyBarValue {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-  }
-}
-
 /* ── 빈 상태 ── */
 .empty {
   text-align: center;

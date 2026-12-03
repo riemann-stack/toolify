@@ -10,6 +10,7 @@ import { readQueryParam } from '@/components/useInitialTab'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './delay.module.css'
 import { PRESETS, NOTES, rawDelay, calcDelay, normalizeBpmParam } from './delayUtils'
+import ResultBand from '@/components/ResultBand'
 
 export default function DelayTab({ initialBpm = null }: { initialBpm?: string | null } = {}) {
   // 탭 측정값이 1~300 밖이면(아주 빠른 연타 등) 120으로 바꿔치지 않고 그대로 보여 준다 → 아래 '1~300 사이' 안내가 뜬다.
@@ -78,17 +79,19 @@ export default function DelayTab({ initialBpm = null }: { initialBpm?: string | 
       {bpmNum && quarterMs !== null ? (
         <>
           {/* 히어로: 4분음표 */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>4분음표 딜레이 타임</div>
-            <div className={styles.heroNum}><RollingNumber value={String(quarterMs)} /><span className={styles.heroUnit}>ms</span></div>
-            <button
-              type="button"
-              className={`${styles.heroCopy} ${copied === 'hero' ? styles.heroCopied : ''}`}
-              onClick={() => handleCopy(String(quarterMs), 'hero')}
-            >
-              {copied === 'hero' ? '✓ 복사됨' : copied === 'fail:hero' ? '✗ 복사 실패' : '복사'}
-            </button>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>4분음표 딜레이 타임</div>
+              <div className={styles.heroNum}><RollingNumber value={String(quarterMs)} /><span className={styles.heroUnit}>ms</span></div>
+              <button
+                type="button"
+                className={`${styles.heroCopy} ${copied === 'hero' ? styles.heroCopied : ''}`}
+                onClick={() => handleCopy(String(quarterMs), 'hero')}
+              >
+                {copied === 'hero' ? '✓ 복사됨' : copied === 'fail:hero' ? '✗ 복사 실패' : '복사'}
+              </button>
+            </div>
+          </ResultBand>
 
           {/* 딜레이 테이블 */}
           <div className={`${styles.tableWrap} tableScroll`}>

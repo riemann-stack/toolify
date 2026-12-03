@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { useInitialTab } from '@/components/useInitialTab'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './tap-tempo.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // 딜레이 계산 탭(구 /tools/art/bpm) — 지연 로드로 기본 탭 번들 유지.
 // ssr:false — ?bpm= 쿼리를 초기 렌더에서 읽으므로 서버 렌더와 어긋나지 않게 클라이언트 전용
@@ -698,52 +699,54 @@ function RhythmTestTab({ active }: { active: boolean }) {
 
       {/* Result */}
       {phase === 'result' && result && (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.resultStars}>
-            {result.stars > 0 ? '⭐'.repeat(result.stars) : '💪'}
-          </div>
-          <div className={styles.resultTitle} style={{ color: result.color }}>
-            {result.title}
-          </div>
-          {result.hint && <div className={styles.resultHint}>{result.hint}</div>}
-          <div className={styles.resultRow}>
-            <div className={styles.resultBlock}>
-              <div className={styles.resultSub}>목표</div>
-              <div className={styles.resultNum}>{targetBpm}</div>
+        <ResultBand title="테스트 결과" live={false}>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.resultStars}>
+              {result.stars > 0 ? '⭐'.repeat(result.stars) : '💪'}
             </div>
-            <div className={styles.resultArrow}>vs</div>
-            <div className={styles.resultBlock}>
-              <div className={styles.resultSub}>실제 탭</div>
-              <div className={styles.resultNum}><RollingNumber value={result.actual.toFixed(1)} /></div>
+            <div className={styles.resultTitle} style={{ color: result.color }}>
+              {result.title}
+            </div>
+            {result.hint && <div className={styles.resultHint}>{result.hint}</div>}
+            <div className={styles.resultRow}>
+              <div className={styles.resultBlock}>
+                <div className={styles.resultSub}>목표</div>
+                <div className={styles.resultNum}>{targetBpm}</div>
+              </div>
+              <div className={styles.resultArrow}>vs</div>
+              <div className={styles.resultBlock}>
+                <div className={styles.resultSub}>실제 탭</div>
+                <div className={styles.resultNum}><RollingNumber value={result.actual.toFixed(1)} /></div>
+              </div>
+            </div>
+            <div className={styles.resultErrRow}>
+              <div className={styles.resultErrLabel}>오차율</div>
+              <div className={styles.resultErrBar}>
+                <div
+                  className={styles.resultErrBarFill}
+                  style={{ width: `${Math.min(100, result.errPct * 5)}%`, background: result.color }}
+                />
+              </div>
+              <div className={styles.resultErrValue}>{result.errPct.toFixed(1)}%</div>
+            </div>
+            <div className={styles.resultErrRow}>
+              <div className={styles.resultErrLabel}>간격 일관성</div>
+              <div className={styles.resultErrBar}>
+                <div
+                  className={styles.resultErrBarFill}
+                  style={{ width: `${Math.min(100, result.cvPct * 5)}%`, background: result.color }}
+                />
+              </div>
+              <div className={styles.resultErrValue}>CV {result.cvPct.toFixed(1)}%</div>
+            </div>
+            <div className={styles.resultActions}>
+              <button type="button" className={styles.ctrlBtn} onClick={reset}>↺ 다시 하기</button>
+              <button type="button" className={`${styles.ctrlBtn} ${shareCopied === 'ok' ? styles.ctrlBtnActive : ''}`} onClick={handleShare}>
+                {shareCopied === 'ok' ? '✓ 복사됨' : shareCopied === 'fail' ? '✗ 복사 실패' : '결과 복사'}
+              </button>
             </div>
           </div>
-          <div className={styles.resultErrRow}>
-            <div className={styles.resultErrLabel}>오차율</div>
-            <div className={styles.resultErrBar}>
-              <div
-                className={styles.resultErrBarFill}
-                style={{ width: `${Math.min(100, result.errPct * 5)}%`, background: result.color }}
-              />
-            </div>
-            <div className={styles.resultErrValue}>{result.errPct.toFixed(1)}%</div>
-          </div>
-          <div className={styles.resultErrRow}>
-            <div className={styles.resultErrLabel}>간격 일관성</div>
-            <div className={styles.resultErrBar}>
-              <div
-                className={styles.resultErrBarFill}
-                style={{ width: `${Math.min(100, result.cvPct * 5)}%`, background: result.color }}
-              />
-            </div>
-            <div className={styles.resultErrValue}>CV {result.cvPct.toFixed(1)}%</div>
-          </div>
-          <div className={styles.resultActions}>
-            <button type="button" className={styles.ctrlBtn} onClick={reset}>↺ 다시 하기</button>
-            <button type="button" className={`${styles.ctrlBtn} ${shareCopied === 'ok' ? styles.ctrlBtnActive : ''}`} onClick={handleShare}>
-              {shareCopied === 'ok' ? '✓ 복사됨' : shareCopied === 'fail' ? '✗ 복사 실패' : '결과 복사'}
-            </button>
-          </div>
-        </div>
+        </ResultBand>
       )}
     </div>
   )

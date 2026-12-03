@@ -8,6 +8,7 @@ import {
   ROUNDS, REACTION_DELAY_MS, REACTION_GRADES, getReactionGrade, gradeRangeText,
   STROOP_BANDS, DUAL_BANDS, interferenceBand, BAND_LABEL, bandsText, calcTotalScore,
 } from './cognitiveTestUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 상수·데이터
@@ -571,17 +572,19 @@ export default function CognitiveTestClient() {
             const heroCls = grade.key === 'excellent' ? s.heroSafe : grade.key === 'fast' ? s.heroFast : grade.key === 'avg' ? s.heroAvg : grade.key === 'below' ? s.heroBelow : s.heroSlow
             return (
               <>
-                <div className={`${s.hero} ${heroCls} ui-receipt`} role="status">
-                  <p className={s.heroLead}>평균 반응속도</p>
-                  <div>
-                    <span className={s.heroNum}><RollingNumber value={String(reactionStats.mean)} /></span>
-                    <span className={s.heroUnit}>ms</span>
+                <ResultBand title="테스트 결과" live={false}>
+                  <div className={`${s.hero} ${heroCls} ui-receipt`} role="status">
+                    <p className={s.heroLead}>평균 반응속도</p>
+                    <div>
+                      <span className={s.heroNum}><RollingNumber value={String(reactionStats.mean)} /></span>
+                      <span className={s.heroUnit}>ms</span>
+                    </div>
+                    <p className={s.heroBadge} style={{ background: `color-mix(in srgb, ${grade.color} 13%, transparent)`, color: grade.color }}>
+                      {grade.emoji} {grade.label}
+                    </p>
+                    <p className={s.heroSub}>{ROUNDS.reaction - 1}회 평균 (연습 1회 제외)</p>
                   </div>
-                  <p className={s.heroBadge} style={{ background: `color-mix(in srgb, ${grade.color} 13%, transparent)`, color: grade.color }}>
-                    {grade.emoji} {grade.label}
-                  </p>
-                  <p className={s.heroSub}>{ROUNDS.reaction - 1}회 평균 (연습 1회 제외)</p>
-                </div>
+                </ResultBand>
 
                 <div className={s.card}>
                   <div className={s.cardLabel}><span>측정 통계</span></div>
@@ -681,21 +684,23 @@ export default function CognitiveTestClient() {
 
           {sPhase === 'result' && stroopStats && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>스트룹 간섭 시간</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtSigned(stroopStats.interference)} /></span>
-                  <span className={s.heroUnit}>ms</span>
+              <ResultBand title="테스트 결과" live={false}>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>스트룹 간섭 시간</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtSigned(stroopStats.interference)} /></span>
+                    <span className={s.heroUnit}>ms</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {stroopStats.interference > 0 ? (
+                      <>불일치 조건이 일치 조건보다 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{stroopStats.interference}ms</strong> 느림</>
+                    ) : (
+                      <>이번 측정에서는 간섭이 거의 나타나지 않았습니다 (조건별 10회라 오차 범위일 수 있어요)</>
+                    )}
+                    <br />이 도구 기준: {bandsText(STROOP_BANDS, 'ms')}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {stroopStats.interference > 0 ? (
-                    <>불일치 조건이 일치 조건보다 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{stroopStats.interference}ms</strong> 느림</>
-                  ) : (
-                    <>이번 측정에서는 간섭이 거의 나타나지 않았습니다 (조건별 10회라 오차 범위일 수 있어요)</>
-                  )}
-                  <br />이 도구 기준: {bandsText(STROOP_BANDS, 'ms')}
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <div className={s.cardLabel}><span>조건별 결과</span></div>
@@ -817,21 +822,23 @@ export default function CognitiveTestClient() {
 
           {dPhase === 'result' && dualStats && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>멀티태스킹 간섭률</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtSigned(dualStats.interferencePct)} /></span>
-                  <span className={s.heroUnit}>%</span>
+              <ResultBand title="테스트 결과" live={false}>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>멀티태스킹 간섭률</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtSigned(dualStats.interferencePct)} /></span>
+                    <span className={s.heroUnit}>%</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {dualStats.interferenceMs > 0 ? (
+                      <>이중 과제에서 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{dualStats.interferenceMs}ms ({dualStats.interferencePct}%)</strong> 더 느려짐</>
+                    ) : (
+                      <>이번 측정에서는 이중 과제가 더 느려지지 않았습니다 (1단계 5회가 먼저라 익숙해진 효과일 수 있어요)</>
+                    )}
+                    <br />이 도구 기준: {bandsText(DUAL_BANDS, '%')}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {dualStats.interferenceMs > 0 ? (
-                    <>이중 과제에서 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{dualStats.interferenceMs}ms ({dualStats.interferencePct}%)</strong> 더 느려짐</>
-                  ) : (
-                    <>이번 측정에서는 이중 과제가 더 느려지지 않았습니다 (1단계 5회가 먼저라 익숙해진 효과일 수 있어요)</>
-                  )}
-                  <br />이 도구 기준: {bandsText(DUAL_BANDS, '%')}
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <div className={s.cardLabel}><span>단일 vs 이중 비교</span></div>
