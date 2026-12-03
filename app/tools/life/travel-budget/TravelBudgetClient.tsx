@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import s from './travelBudget.module.css'
 import {
   CITIES, STYLES, SEASONS, AIRLINES, REGION_LABELS,
@@ -20,6 +21,19 @@ const STORAGE_KEY = 'youtil_travelbudget_v1'
 
 /* 9개 비용 항목 id — 저장된 dirty 복원 시 검증용 */
 const ITEM_IDS = ['flight', 'hotel', 'food', 'transport', 'shopping', 'ticket', 'comm', 'insurance', 'etc']
+
+/* 9 항목 입력 칸 — 이름 + 단위(작게). 휴대폰 두 칸 격자에서 이름표가 한 줄에 들게 단위를 떼어 둔다 */
+const ITEM_FIELDS: { id: string; name: string; hint: string }[] = [
+  { id: 'flight',    name: '항공권',          hint: '왕복 1인' },
+  { id: 'hotel',     name: '숙박',            hint: '1박 1인' },
+  { id: 'food',      name: '식비',            hint: '1일 1인' },
+  { id: 'transport', name: '교통·투어',       hint: '1일 1인' },
+  { id: 'shopping',  name: '쇼핑',            hint: '총액' },
+  { id: 'ticket',    name: '입장권·액티비티', hint: '총액' },
+  { id: 'comm',      name: '통신·로밍',       hint: '총액' },
+  { id: 'insurance', name: '여행자보험',      hint: '1인' },
+  { id: 'etc',       name: '기타',            hint: '총액' },
+]
 
 /* 한국인이 자주 가는 주요 도시 — 계산 탭 기본 노출(나머지는 "더보기") */
 const POPULAR_CITY_IDS = ['tokyo', 'fukuoka', 'bangkok', 'danang', 'cebu', 'bali']
@@ -61,6 +75,8 @@ export default function TravelBudgetClient() {
 
   /* 사용자가 직접 고친 항목 — 도시·스타일·시즌·항공사를 바꿀 때 이 항목은 다시 채우지 않음 */
   const [dirty, setDirty] = useState<Record<string, boolean>>({})
+  /* 항목별 금액·환율 접힘 — 직접 고친 항목·환율이 저장돼 있으면 펼친 채로 */
+  const [itemsOpen, setItemsOpen] = useState(false)
 
   /* localStorage */
   useEffect(() => {
@@ -89,12 +105,14 @@ export default function TravelBudgetClient() {
       if (str(o.etc)) setEtc(str(o.etc)!)
       // 0%도 유효값 — falsy 체크로 버리지 않음
       if (typeof o.reservePct === 'number' && Number.isFinite(o.reservePct) && o.reservePct >= 0 && o.reservePct <= 50) setReservePct(o.reservePct)
-      if (str(o.krwRate)) setKrwRate(str(o.krwRate)!)
+      if (str(o.krwRate)) { setKrwRate(str(o.krwRate)!); setItemsOpen(true) }
       /* 직접 고친 항목 표시 — 새로고침 뒤 선택을 바꿔도 사용자 값이 평균값으로 덮이지 않게 */
       if (o.dirty && typeof o.dirty === 'object' && !Array.isArray(o.dirty)) {
-        setDirty(Object.fromEntries(
+        const restored = Object.fromEntries(
           Object.entries(o.dirty as Record<string, unknown>).filter(([k, v]) => ITEM_IDS.includes(k) && v === true),
-        ) as Record<string, boolean>)
+        ) as Record<string, boolean>
+        setDirty(restored)
+        if (Object.keys(restored).length > 0) setItemsOpen(true)
       }
     } catch {}
   }, [])
@@ -179,6 +197,20 @@ export default function TravelBudgetClient() {
   const myPerPerson = result.perPerson
   const vsAvgPct = avgPerPerson > 0 ? ((myPerPerson - avgPerPerson) / avgPerPerson) * 100 : 0
 
+  /* 9 항목 입력 칸 값 */
+  const itemState: Record<string, { v: string; set: (v: string) => void }> = {
+    flight: { v: flight, set: setFlight },
+    hotel: { v: hotel, set: setHotel },
+    food: { v: food, set: setFood },
+    transport: { v: transport, set: setTransport },
+    shopping: { v: shopping, set: setShopping },
+    ticket: { v: ticket, set: setTicket },
+    comm: { v: comm, set: setComm },
+    insurance: { v: insurance, set: setInsurance },
+    etc: { v: etc, set: setEtc },
+  }
+  const dirtyCount = Object.values(dirty).filter(Boolean).length
+
   /* 진단 (탭 3) */
   const diagnosis = useMemo(() => diagnose(inp), [inp])
 
@@ -246,9 +278,20 @@ export default function TravelBudgetClient() {
       {/* ════════ 탭 1: 예산 계산 ════════ */}
       {tab === 'calc' && (
         <>
+          {/* 입력 — 도시·스타일·시즌·항공사·기간·인원·예비비를 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>여행 도시 ({CITIES.length}개)</span>
-            <div className={s.cityGrid} role="group" aria-label="여행 도시 선택">
+            <div className={s.secHead}>
+              <span className={s.secLabel} id="tb-city-label">여행 도시</span>
+              <button
+                type="button"
+                className={s.moreBtn}
+                aria-expanded={showAllCities}
+                onClick={() => setShowAllCities((v) => !v)}
+              >
+                {showAllCities ? '주요 도시만 보기' : `전체 ${CITIES.length}개 보기`}
+              </button>
+            </div>
+            <div className={s.cityGrid} role="group" aria-labelledby="tb-city-label">
               {displayCities.map((c) => (
                 <button
                   key={c.id}
@@ -257,65 +300,56 @@ export default function TravelBudgetClient() {
                   onClick={() => changeSelection({ cityId: c.id })}
                   type="button"
                 >
-                  <span className={s.cityName}>{c.shortName}</span>
+                  {c.shortName}
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              className={s.pill}
-              style={{ marginTop: 10 }}
-              aria-expanded={showAllCities}
-              onClick={() => setShowAllCities((v) => !v)}
-            >
-              {showAllCities ? '▲ 주요 도시만 보기' : `▼ 전체 ${CITIES.length}개 도시 보기`}
-            </button>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>스타일 · 시즌 · 항공사</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel}>여행 스타일</label>
-              <div className={s.pillRow} role="group" aria-label="여행 스타일">
+            <div className={s.sec}>
+              <span className={s.secLabel} id="tb-style-label">여행 스타일</span>
+              <div className={`${s.seg} ${s.seg3}`} role="group" aria-labelledby="tb-style-label">
                 {STYLES.map((st) => (
                   <button
                     key={st.id}
                     aria-pressed={style === st.id}
-                    className={`${s.pill} ${style === st.id ? s.pillActive : ''}`}
+                    className={`${s.segBtn} ${style === st.id ? s.segBtnActive : ''}`}
                     onClick={() => changeSelection({ style: st.id })}
                     type="button"
-                    style={{ borderColor: style === st.id ? st.color : undefined }}
+                    title={st.desc}
                   >
                     {st.label}
                   </button>
                 ))}
               </div>
             </div>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel}>시즌</label>
-                <div className={s.pillRow} role="group" aria-label="여행 시즌">
+
+            {/* 시즌·항공사 — 두 칸짜리 고르기를 휴대폰에서도 나란히 */}
+            <div className={`${s.sec} ${s.pair}`}>
+              <div>
+                <span className={s.secLabel} id="tb-season-label">시즌</span>
+                <div className={`${s.seg} ${s.seg2}`} role="group" aria-labelledby="tb-season-label">
                   {SEASONS.map((sn) => (
                     <button
                       key={sn.id}
                       aria-pressed={season === sn.id}
-                      className={`${s.pill} ${season === sn.id ? s.pillActive : ''}`}
+                      className={`${s.segBtn} ${season === sn.id ? s.segBtnActive : ''}`}
                       onClick={() => changeSelection({ season: sn.id })}
                       type="button"
+                      title={sn.label}
                     >
                       {sn.label.split(' ')[0]}
                     </button>
                   ))}
                 </div>
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel}>항공사</label>
-                <div className={s.pillRow} role="group" aria-label="항공사 유형">
+              <div>
+                <span className={s.secLabel} id="tb-airline-label">항공사</span>
+                <div className={`${s.seg} ${s.seg2}`} role="group" aria-labelledby="tb-airline-label">
                   {AIRLINES.map((a) => (
                     <button
                       key={a.id}
                       aria-pressed={airline === a.id}
-                      className={`${s.pill} ${airline === a.id ? s.pillActive : ''}`}
+                      className={`${s.segBtn} ${airline === a.id ? s.segBtnActive : ''}`}
                       onClick={() => changeSelection({ airline: a.id })}
                       type="button"
                       title={a.desc}
@@ -326,16 +360,14 @@ export default function TravelBudgetClient() {
                 </div>
               </div>
             </div>
-            <button className={s.autoBtn} onClick={() => fillAuto()} type="button">
-              도시·스타일·시즌으로 9 항목 자동 채우기
-            </button>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>여행 기간 · 인원</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} id="tb-days-label">여행 일수 ({days}일)</label>
+            <div className={`${s.sec} ${s.dur}`}>
+              <div>
+                <div className={s.secHead}>
+                  <span className={s.secLabel} id="tb-days-label">여행 일수</span>
+                  {/* 숙박은 (일수 − 1)박으로 계산 — 박수를 값 옆에 */}
+                  <b className={s.secValue}>{inp.days}일 · {Math.max(0, inp.days - 1)}박</b>
+                </div>
                 <input
                   type="range"
                   min={1} max={30} step={1}
@@ -345,7 +377,7 @@ export default function TravelBudgetClient() {
                   aria-labelledby="tb-days-label"
                   aria-valuetext={`${days}일`}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }} role="group" aria-label="여행 일수 빠른 선택">
+                <div className={`${s.quickGrid} ${s.quick5}`} role="group" aria-label="여행 일수 빠른 선택">
                   {[3, 5, 7, 10, 14].map((d) => (
                     <button key={d} aria-pressed={parseInt(days) === d} className={`${s.pill} ${parseInt(days) === d ? s.pillActive : ''}`} onClick={() => setDays(String(d))} type="button">
                       {d}일
@@ -353,8 +385,11 @@ export default function TravelBudgetClient() {
                   ))}
                 </div>
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} id="tb-people-label">인원 ({people}명)</label>
+              <div>
+                <div className={s.secHead}>
+                  <span className={s.secLabel} id="tb-people-label">인원</span>
+                  <b className={s.secValue}>{inp.people}명</b>
+                </div>
                 <input
                   type="range"
                   min={1} max={10} step={1}
@@ -364,7 +399,7 @@ export default function TravelBudgetClient() {
                   aria-labelledby="tb-people-label"
                   aria-valuetext={`${people}명`}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }} role="group" aria-label="인원 빠른 선택">
+                <div className={`${s.quickGrid} ${s.quick4}`} role="group" aria-label="인원 빠른 선택">
                   {[1, 2, 4, 6].map((p) => (
                     <button key={p} aria-pressed={parseInt(people) === p} className={`${s.pill} ${parseInt(people) === p ? s.pillActive : ''}`} onClick={() => setPeople(String(p))} type="button">
                       {p}명
@@ -373,64 +408,70 @@ export default function TravelBudgetClient() {
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>9 항목 입력 (만원)</span>
-            <div className={s.itemGrid}>
-              {[
-                { id: 'flight',    label: '항공권 (왕복 1인)',  v: flight,    set: setFlight,    perPerson: true },
-                { id: 'hotel',     label: '숙박 (1박 1인)',      v: hotel,     set: setHotel,     perPerson: true },
-                { id: 'food',      label: '식비 (1일 1인)',      v: food,      set: setFood,      perPerson: true },
-                { id: 'transport', label: '교통·투어 (1일 1인)', v: transport, set: setTransport, perPerson: true },
-                { id: 'shopping',  label: '쇼핑 (총액)',         v: shopping,  set: setShopping,  perPerson: false },
-                { id: 'ticket',    label: '입장권·액티비티 (총액)', v: ticket,   set: setTicket,    perPerson: false },
-                { id: 'comm',      label: '통신·로밍 (총액)',    v: comm,      set: setComm,      perPerson: false },
-                { id: 'insurance', label: '여행자보험 (1인)',    v: insurance, set: setInsurance, perPerson: true },
-                { id: 'etc',       label: '기타 (총액)',         v: etc,       set: setEtc,       perPerson: false },
-              ].map((it) => (
-                <div key={it.id} className={s.itemCard}>
-                  <label className={s.itemLabel} htmlFor={`tb-item-${it.id}`}>
-                    {it.label}
-                  </label>
-                  <input
-                    id={`tb-item-${it.id}`}
-                    type="number" inputMode="decimal"
-                    className={s.input}
-                    aria-label={`${it.label} (만원)`}
-                    value={it.v}
-                    onChange={(e) => { it.set(e.target.value); setDirty((d) => (d[it.id] ? d : { ...d, [it.id]: true })) }}
-                    min={0}
-                    step={1}
-                  />
-                </div>
-              ))}
-            </div>
-            <p className={s.helpText}>도시·스타일·시즌·항공사를 바꾸면 직접 고치지 않은 항목은 새 조건의 평균값으로 다시 채워져요. 숙박은 <strong style={{ color: 'var(--text)' }}>(여행일수 − 1)박</strong>으로 계산됩니다 (예: 5일 → 4박, 1일 → 0박). 식비·교통은 매일 발생. 모든 항목은 <strong style={{ color: 'var(--text)' }}>1인 단위</strong> — 2인 1실·택시 분담 시 실제는 더 저렴할 수 있어요.</p>
-          </div>
-
-          <div className={s.card}>
-            <span className={s.cardLabel}>예비비 · 환율</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel}>예비비 ({reservePct}%)</label>
-                <div className={s.pillRow} role="group" aria-label="예비비 비율">
-                  {[5, 10, 15, 20].map((p) => (
-                    <button
-                      key={p}
-                      aria-pressed={reservePct === p}
-                      className={`${s.pill} ${reservePct === p ? s.pillActive : ''}`}
-                      onClick={() => setReservePct(p)}
-                      type="button"
-                    >
-                      {p}%
-                    </button>
-                  ))}
-                </div>
-                <p className={s.helpText}>일반 10%, 새 국가·장기 15~20% 권장</p>
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="tb-reserve-label">예비비</span>
+                <b className={s.secValue}>{reservePct}%</b>
               </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="tb-rate">환율 (1{city.currencyUnit}{city.defaultRateBase && city.defaultRateBase > 1 ? `(${city.defaultRateBase})` : ''} = ? 원)</label>
+              <div className={`${s.quickGrid} ${s.quick4} ${s.reserveGrid}`} role="group" aria-labelledby="tb-reserve-label">
+                {[5, 10, 15, 20].map((p) => (
+                  <button
+                    key={p}
+                    aria-pressed={reservePct === p}
+                    className={`${s.pill} ${reservePct === p ? s.pillActive : ''}`}
+                    onClick={() => setReservePct(p)}
+                    type="button"
+                  >
+                    {p}%
+                  </button>
+                ))}
+              </div>
+              <p className={s.note}>일반 10%, 새 국가·장기 15~20% 권장</p>
+            </div>
+          </div>
+
+          {/* 9 항목 금액·환율 — 도시·스타일·시즌·항공사 평균으로 자동 채워지므로 접어 둔다. 직접 고친 항목이 있으면 펼친 채 */}
+          <details className={`ui-opts ${s.opts}`} open={itemsOpen} onToggle={(e) => setItemsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">항목별 금액·환율</span>
+              <span className="ui-optsV">
+                {dirtyCount > 0 ? <><b>{dirtyCount}개</b> 직접 입력</> : <><b>평균값</b>으로 채움</>}
+                {' · '}환율 <b>{rate}원</b>{rawRate > 0 ? '' : '(기본)'}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <p className={s.optsHead}>9 항목 (만원)</p>
+              <div className={s.itemGrid}>
+                {ITEM_FIELDS.map((f) => {
+                  const it = itemState[f.id]
+                  return (
+                    <div key={f.id} className={s.itemField}>
+                      <label className={s.itemLabel} htmlFor={`tb-item-${f.id}`}>
+                        {f.name} <span className={s.itemHint}>{f.hint}</span>
+                      </label>
+                      <input
+                        id={`tb-item-${f.id}`}
+                        type="number" inputMode="decimal"
+                        className={s.input}
+                        aria-label={`${f.name} (${f.hint}, 만원)`}
+                        value={it.v}
+                        onChange={(e) => { it.set(e.target.value); setDirty((d) => (d[f.id] ? d : { ...d, [f.id]: true })) }}
+                        min={0}
+                        step={1}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+              <p className={s.note}>도시·스타일·시즌·항공사를 바꾸면 직접 고치지 않은 항목만 새 평균으로 다시 채워져요. 숙박은 (일수 − 1)박, 식비·교통은 매일, 모두 1인 단위 — 2인 1실·택시 분담이면 실제는 더 적을 수 있어요.</p>
+              <button className={s.autoBtn} onClick={() => fillAuto()} type="button">
+                평균값으로 모두 다시 채우기
+              </button>
+
+              <div className={s.rateField}>
+                <label className={s.itemLabel} htmlFor="tb-rate">환율 (1{city.currencyUnit}{city.defaultRateBase && city.defaultRateBase > 1 ? `(${city.defaultRateBase})` : ''} = ? 원)</label>
                 <input
                   id="tb-rate"
                   type="number" inputMode="decimal"
@@ -440,10 +481,10 @@ export default function TravelBudgetClient() {
                   onChange={(e) => setKrwRate(e.target.value)}
                   placeholder={String(city.defaultRate)}
                 />
-                <p className={s.helpText}>기본값 {city.defaultRate}원</p>
+                <p className={s.note}>비워 두면 기본값 {city.defaultRate}원</p>
               </div>
             </div>
-          </div>
+          </details>
 
           {/* 메인 결과 */}
           <ResultBand>
@@ -452,14 +493,15 @@ export default function TravelBudgetClient() {
               <p className={s.heroValue}>
                 총 <strong><RollingNumber value={fmtMan(result.total)} /></strong>
               </p>
+              {/* '이름 값' 묶음은 줄을 바꿔도 떨어지지 않게 */}
               <p className={s.heroSub}>
-                1인 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson)}</strong>
-                {' · '}1인 하루 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson / inp.days)}</strong>
-                {' · '}전체 하루 <strong>{fmtMan(result.perDay)}</strong>
-                <br />현지 통화 ≈ <strong>{fmtCurrency(totalNative, city.currencyUnit, totalNative > 1000 ? 0 : 2)}</strong>
-                {' · '}도시 평균 대비 <strong style={{ color: vsAvgPct > 30 ? 'var(--pink-600)' : vsAvgPct < -30 ? 'var(--teal-600)' : 'var(--text)' }}>
+                <span className={s.nw}>1인 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson)}</strong></span>
+                {' · '}<span className={s.nw}>1인 하루 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson / inp.days)}</strong></span>
+                {' · '}<span className={s.nw}>전체 하루 <strong>{fmtMan(result.perDay)}</strong></span>
+                <br /><span className={s.nw}>현지 통화 ≈ <strong>{fmtCurrency(totalNative, city.currencyUnit, totalNative > 1000 ? 0 : 2)}</strong></span>
+                {' · '}<span className={s.nw}>도시 평균 대비 <strong style={{ color: vsAvgPct > 30 ? 'var(--pink-600)' : vsAvgPct < -30 ? 'var(--teal-600)' : 'var(--text)' }}>
                   {vsAvgPct > 0 ? '+' : ''}{vsAvgPct.toFixed(0)}%
-                </strong>
+                </strong></span>
               </p>
             </div>
           </ResultBand>
@@ -495,7 +537,7 @@ export default function TravelBudgetClient() {
                   <tr className={s.cellSubtitle}><td colSpan={4}>소계의 100% (예비비 별도)</td></tr>
                   <tr><td>예비비 ({reservePct}%)</td><td className={s.cellMono}>{fmtMan(result.reserve / inp.people)}</td><td className={s.cellMono}>{fmtMan(result.reserve)}</td><td className={s.cellMono}>+{reservePct}%</td></tr>
                   <tr className={s.cellTotal}>
-                    <td><strong>총 합계 (소계+예비비)</strong></td>
+                    <td><strong>합계 (예비비 포함)</strong></td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}><strong>{fmtMan(result.perPerson)}</strong></td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}><strong>{fmtMan(result.total)}</strong></td>
                     <td className={s.cellMono}>—</td>
