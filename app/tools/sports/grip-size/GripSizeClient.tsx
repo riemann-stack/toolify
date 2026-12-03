@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import s from './grip-size.module.css'
@@ -14,6 +15,17 @@ import {
 const STORAGE_KEY = 'youtil_grip_size_v1'
 
 type Method = 'ruler' | 'pencil'
+
+const METHOD_DESC: Record<Method, string> = {
+  ruler: '정확도 ↑ · 손에 자만 있으면 OK',
+  pencil: '라켓 보유자용 · 즉시 확인',
+}
+const PENCIL_DESC = {
+  snug: '검지가 안 들어감 — 그립이 너무 작음 → 한 사이즈 ↑ 권장',
+  fit: '검지가 딱 맞게 들어감 — 현재 그립이 적당함',
+  gap: '검지보다 여유 있음 — 그립이 너무 큼 → 한 사이즈 ↓ 권장',
+} as const
+const overgripLabel = (n: number) => (n === 0 ? '없음' : `${n}겹`)
 
 export default function GripSizeClient() {
   /* 측정 방식 */
@@ -36,6 +48,10 @@ export default function GripSizeClient() {
 
   /* 손 전체 길이를 직접 조정했는지 — 조정 후엔 손바닥 값과 독립(각각 실측 입력 허용) */
   const [fullTouched, setFullTouched] = useState(false)
+
+  /* 휴대폰: 측정 그림은 접어 두고(측정 위치는 입력 이름 아래 한 줄), 세부 옵션은 기본값이면 접힘 */
+  const [figOpen, setFigOpen] = useState(false)
+  const [optsOpen, setOptsOpen] = useState(false)
 
   /* 성별·체형 빠른 프리셋 — 두 값을 일관된 쌍으로 채우고 연동 초기화 */
   const applyPreset = (palm: number) => {
@@ -77,6 +93,7 @@ export default function GripSizeClient() {
       if (j.tennisOvergrip === 0 || j.tennisOvergrip === 1 || j.tennisOvergrip === 2) setTennisOvergrip(j.tennisOvergrip)
       if (j.badmintonOvergrip === 0 || j.badmintonOvergrip === 1 || j.badmintonOvergrip === 2) setBadmintonOvergrip(j.badmintonOvergrip)
       if (j.method === 'ruler' || j.method === 'pencil') setMethod(j.method)
+      if (j.tennisOvergrip === 1 || j.tennisOvergrip === 2 || j.badmintonOvergrip === 0 || j.badmintonOvergrip === 2 || j.useDirectGlove === true) setOptsOpen(true)
     } catch {}
   }, [])
   useEffect(() => {
@@ -110,18 +127,16 @@ export default function GripSizeClient() {
         손 크기 평균 데이터 기반 일반 권장값입니다. 실제 매장 시타·시타용 그립 테스트와 함께 결정하세요.
       </Disclaimer>
 
-      {/* ── 1. 측정 방법 선택 ── */}
+      {/* ── 1. 측정 방법 + 측정값 — 한 카드 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>측정 방법</div>
-        <div className={s.methodRow}>
+        <div className={s.methodRow} role="group" aria-label="측정 방법">
           <button
             type="button"
             aria-pressed={method === 'ruler'}
             className={`${s.methodBtn} ${method === 'ruler' ? s.methodActive : ''}`}
             onClick={() => setMethod('ruler')}
           >
-            <span className={s.methodName}>자로 측정</span>
-            <span className={s.methodDesc}>정확도 ↑ · 손에 자만 있으면 OK</span>
+            자로 측정
           </button>
           <button
             type="button"
@@ -129,200 +144,213 @@ export default function GripSizeClient() {
             className={`${s.methodBtn} ${method === 'pencil' ? s.methodActive : ''}`}
             onClick={() => setMethod('pencil')}
           >
-            <span className={s.methodName}>펜슬 테스트</span>
-            <span className={s.methodDesc}>라켓 보유자용 · 즉시 확인</span>
+            펜슬 테스트
           </button>
         </div>
-      </div>
-
-      {/* ── 2. 측정값 입력 ── */}
-      {method === 'ruler' && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>손 측정 (cm)</div>
-
-          {/* SVG 가이드 */}
-          <HandMeasureSvg palmCm={palmCm} fullCm={fullCm} />
-
-          <div className={s.subLabel} style={{ marginTop: 12 }}>
-            ① 손바닥 + 약지 길이 <span className={s.hint}>(테니스 측정법)</span>
-          </div>
-          <div className={s.sliderRow}>
-            <input
-              type="range"
-              min={8} max={13} step={0.1}
-              aria-label="손바닥 + 약지 길이 (cm)"
-              value={palmCm}
-              onChange={e => onPalmChange(parseFloat(e.target.value))}
-              className={s.slider}
-            />
-            <NumStepInput value={palmCm} min={8} max={13} onCommit={onPalmChange} ariaLabel="손바닥 + 약지 길이 직접 입력 (cm)" />
-          </div>
-          <div className={s.tickRow}>
-            <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-          </div>
-
-          <div className={s.subLabel} style={{ marginTop: 14 }}>
-            ② 손 전체 길이 <span className={s.hint}>(손목 주름 ~ 중지 끝, 골프 글러브용)</span>
-          </div>
-          <div className={s.sliderRow}>
-            <input
-              type="range"
-              min={14} max={24} step={0.1}
-              aria-label="손 전체 길이 (손목 주름 ~ 중지 끝, cm)"
-              value={fullCm}
-              onChange={e => onFullChange(parseFloat(e.target.value))}
-              className={s.slider}
-            />
-            <NumStepInput value={fullCm} min={14} max={24} onCommit={onFullChange} ariaLabel="손 전체 길이 직접 입력 (cm)" />
-          </div>
-
-          <div className={s.subLabel} style={{ marginTop: 14 }}>빠른 프리셋</div>
-          <div className={s.presetRow}>
-            <button type="button" className={s.presetBtn} onClick={() => applyPreset(9.8)}>
-              <span>청소년</span>
-              <small>~ 9.8cm</small>
-            </button>
-            <button type="button" className={s.presetBtn} onClick={() => applyPreset(10.4)}>
-              <span>여성 평균</span>
-              <small>~ 10.4cm</small>
-            </button>
-            <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.0)}>
-              <span>남성 평균</span>
-              <small>~ 11.0cm</small>
-            </button>
-            <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.6)}>
-              <span>큰 손 남성</span>
-              <small>~ 11.6cm</small>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {method === 'pencil' && (
-        <div className={s.card}>
-          <div className={s.cardLabel}>펜슬 테스트 (라켓 보유자)</div>
-          <PencilTestSvg result={pencilResult} />
-
-          <ol className={s.steps}>
-            <li>지금 쓰는 라켓의 <strong>그립 사이즈</strong>(손잡이 끝이나 목에 적힌 L 번호)를 고르세요.</li>
-            <li>라켓을 <strong>이스턴 포핸드 그립</strong>으로 잡으세요 (악수하듯).</li>
-            <li>잡지 않은 손의 <strong>검지</strong>를 손가락 끝과 손바닥 사이 빈 공간에 넣어보세요.</li>
-            <li>아래에서 결과를 선택하세요.</li>
-          </ol>
-
-          <div className={s.subLabel}>지금 쓰는 라켓 그립</div>
-          <div className={s.overgripRow} role="group" aria-label="지금 쓰는 라켓 그립 사이즈" style={{ flexWrap: 'wrap', marginBottom: 12 }}>
-            {TENNIS_GRIPS.slice(0, 6).map((g, i) => (
-              <button key={g.eu} type="button"
-                aria-pressed={currentL === i}
-                aria-label={`${g.eu} (${g.size.replace('"', '인치')})`}
-                title={g.size}
-                className={`${s.overgripBtn} ${currentL === i ? s.overgripActive : ''}`}
-                onClick={() => setCurrentL(i)}>
-                {g.eu}
-              </button>
-            ))}
-          </div>
-
-          <div className={s.pencilResultRow}>
-            <button type="button" aria-pressed={pencilResult === 'snug'}
-              className={`${s.pencilBtn} ${pencilResult === 'snug' ? s.pencilActiveS : ''}`}
-              onClick={() => setPencilResult('snug')}
-            >
-              <strong>검지가 안 들어감</strong>
-              <small>그립이 너무 작음 → 한 사이즈 ↑ 권장</small>
-            </button>
-            <button type="button" aria-pressed={pencilResult === 'fit'}
-              className={`${s.pencilBtn} ${pencilResult === 'fit' ? s.pencilActiveF : ''}`}
-              onClick={() => setPencilResult('fit')}
-            >
-              <strong>검지가 딱 맞게 들어감</strong>
-              <small>현재 그립이 적당함</small>
-            </button>
-            <button type="button" aria-pressed={pencilResult === 'gap'}
-              className={`${s.pencilBtn} ${pencilResult === 'gap' ? s.pencilActiveG : ''}`}
-              onClick={() => setPencilResult('gap')}
-            >
-              <strong>검지보다 여유 있음</strong>
-              <small>그립이 너무 큼 → 한 사이즈 ↓ 권장</small>
-            </button>
-          </div>
-
-          {pencilResult && currentL === null && (
-            <p className={s.pencilNote}>
-              지금 쓰는 라켓 그립(L 번호)을 고르면 테니스 권장 사이즈를 그 기준으로 알려 드려요.
-            </p>
-          )}
-          {pencilGrip && (
-            <p className={s.pencilNote}>
-              테니스는 지금 라켓 {TENNIS_GRIPS[currentL ?? 0].eu} 기준으로 {pencilResult === 'fit' ? '그대로 쓰면 됩니다' : pencilResult === 'snug' ? '한 사이즈 크게' : '한 사이즈 작게'} 권장합니다. 배드민턴·골프·스쿼시는 「자로 측정」 손 치수(현재 {palmCm.toFixed(1)}cm) 기준이에요.
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* ── 3. 옵션: 오버그립·글러브 직접 입력 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>세부 옵션</div>
-
-        <div className={s.optBlock}>
-          <div className={s.optTitle}>테니스 오버그립</div>
-          <div className={s.overgripRow}>
-            {[0, 1, 2].map(n => (
-              <button key={n}
-                type="button"
-                aria-pressed={tennisOvergrip === n}
-                className={`${s.overgripBtn} ${tennisOvergrip === n ? s.overgripActive : ''}`}
-                onClick={() => setTennisOvergrip(n as 0 | 1 | 2)}
-              >
-                {n === 0 ? '없음' : `${n}겹`}
-              </button>
-            ))}
-          </div>
-          <p className={s.optHint}>오버그립 1겹당 그립 약 0.5단계 굵어짐 — 작은 그립 + 오버그립 활용 가능</p>
+        <div className={s.methodLineRow}>
+          <p className={s.methodLine}>{METHOD_DESC[method]}</p>
+          <button
+            type="button"
+            className={s.figToggle}
+            aria-expanded={figOpen}
+            aria-controls="gs-fig"
+            onClick={() => setFigOpen(o => !o)}
+          >
+            측정 그림<UiIcon name="chev-d" size={16} />
+          </button>
         </div>
 
-        <div className={s.optBlock}>
-          <div className={s.optTitle}>배드민턴 오버그립</div>
-          <div className={s.overgripRow}>
-            {[0, 1, 2].map(n => (
-              <button key={n}
-                type="button"
-                aria-pressed={badmintonOvergrip === n}
-                className={`${s.overgripBtn} ${badmintonOvergrip === n ? s.overgripActive : ''}`}
-                onClick={() => setBadmintonOvergrip(n as 0 | 1 | 2)}
-              >
-                {n === 0 ? '없음' : `${n}겹`}
-              </button>
-            ))}
-          </div>
-          <p className={s.optHint}>한국 동호인 80%가 1~2겹 사용 — 기본 라켓 G4 + 1겹이 표준</p>
-        </div>
+        {method === 'ruler' && (
+          <div className={s.sec}>
+            {/* SVG 가이드 — 휴대폰에선 [측정 그림]을 눌러 펼침 */}
+            <div id="gs-fig" className={`${s.figBox} ${figOpen ? s.figOpen : ''}`}>
+              <HandMeasureSvg palmCm={palmCm} fullCm={fullCm} />
+            </div>
 
-        <div className={s.optBlock}>
-          <div className={s.optTitle}>골프 글러브 호수 (직접 입력)</div>
-          <label className={s.toggleLabel}>
-            <input type="checkbox"
-              checked={useDirectGlove}
-              onChange={e => setUseDirectGlove(e.target.checked)}
-            />
-            <span>이미 알고 있는 글러브 호수로 정확히 매칭</span>
-          </label>
-          {useDirectGlove && (
-            <div className={s.sliderRow} style={{ marginTop: 8 }}>
+            <div className={s.subLabel}>① 손바닥 + 약지 길이</div>
+            <p className={s.inputHint}>손바닥 큰 주름 ~ 약지 끝 · 테니스 측정법</p>
+            <div className={s.sliderRow}>
               <input
                 type="range"
-                min={20} max={30} step={1}
-                aria-label="골프 글러브 호수"
-                value={gloveSize}
-                onChange={e => setGloveSize(parseInt(e.target.value))}
+                min={8} max={13} step={0.1}
+                aria-label="손바닥 + 약지 길이 (cm)"
+                value={palmCm}
+                onChange={e => onPalmChange(parseFloat(e.target.value))}
                 className={s.slider}
               />
-              <span className={s.sliderVal}>{gloveSize}호</span>
+              <NumStepInput value={palmCm} min={8} max={13} onCommit={onPalmChange} ariaLabel="손바닥 + 약지 길이 직접 입력 (cm)" />
             </div>
-          )}
-        </div>
+            <div className={s.tickRow}>
+              <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+            </div>
+
+            <div className={s.subLabel} style={{ marginTop: 14 }}>② 손 전체 길이</div>
+            <p className={s.inputHint}>손목 주름 ~ 중지 끝 · 골프 글러브용</p>
+            <div className={s.sliderRow}>
+              <input
+                type="range"
+                min={14} max={24} step={0.1}
+                aria-label="손 전체 길이 (손목 주름 ~ 중지 끝, cm)"
+                value={fullCm}
+                onChange={e => onFullChange(parseFloat(e.target.value))}
+                className={s.slider}
+              />
+              <NumStepInput value={fullCm} min={14} max={24} onCommit={onFullChange} ariaLabel="손 전체 길이 직접 입력 (cm)" />
+            </div>
+
+            <div className={s.subLabel} style={{ marginTop: 14 }}>빠른 프리셋</div>
+            <div className={s.presetRow}>
+              <button type="button" className={s.presetBtn} onClick={() => applyPreset(9.8)}>
+                <span>청소년</span>
+                <small>~ 9.8cm</small>
+              </button>
+              <button type="button" className={s.presetBtn} onClick={() => applyPreset(10.4)}>
+                <span>여성 평균</span>
+                <small>~ 10.4cm</small>
+              </button>
+              <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.0)}>
+                <span>남성 평균</span>
+                <small>~ 11.0cm</small>
+              </button>
+              <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.6)}>
+                <span>큰 손 남성</span>
+                <small>~ 11.6cm</small>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {method === 'pencil' && (
+          <div className={s.sec}>
+            <div id="gs-fig" className={`${s.figBox} ${figOpen ? s.figOpen : ''}`}>
+              <PencilTestSvg result={pencilResult} />
+            </div>
+
+            <ol className={s.steps}>
+              <li>지금 쓰는 라켓의 <strong>그립 사이즈</strong>(손잡이 끝이나 목에 적힌 L 번호)를 고르세요.</li>
+              <li>라켓을 <strong>이스턴 포핸드 그립</strong>으로 잡으세요 (악수하듯).</li>
+              <li>잡지 않은 손의 <strong>검지</strong>를 손가락 끝과 손바닥 사이 빈 공간에 넣어보세요.</li>
+              <li>아래에서 결과를 선택하세요.</li>
+            </ol>
+
+            <div className={s.subLabel} id="gs-cur-label">지금 쓰는 라켓 그립</div>
+            <div className={`${s.overgripRow} ${s.lRow}`} role="group" aria-labelledby="gs-cur-label">
+              {TENNIS_GRIPS.slice(0, 6).map((g, i) => (
+                <button key={g.eu} type="button"
+                  aria-pressed={currentL === i}
+                  aria-label={`${g.eu} (${g.size.replace('"', '인치')})`}
+                  title={g.size}
+                  className={`${s.overgripBtn} ${currentL === i ? s.overgripActive : ''}`}
+                  onClick={() => setCurrentL(i)}>
+                  {g.eu}
+                </button>
+              ))}
+            </div>
+
+            <div className={s.subLabel} id="gs-pencil-label">검지를 넣어 보면</div>
+            <div className={s.pencilResultRow} role="group" aria-labelledby="gs-pencil-label">
+              <button type="button" aria-pressed={pencilResult === 'snug'}
+                className={`${s.pencilBtn} ${pencilResult === 'snug' ? s.pencilActiveS : ''}`}
+                onClick={() => setPencilResult('snug')}
+              >
+                안 들어감
+              </button>
+              <button type="button" aria-pressed={pencilResult === 'fit'}
+                className={`${s.pencilBtn} ${pencilResult === 'fit' ? s.pencilActiveF : ''}`}
+                onClick={() => setPencilResult('fit')}
+              >
+                딱 맞음
+              </button>
+              <button type="button" aria-pressed={pencilResult === 'gap'}
+                className={`${s.pencilBtn} ${pencilResult === 'gap' ? s.pencilActiveG : ''}`}
+                onClick={() => setPencilResult('gap')}
+              >
+                여유 있음
+              </button>
+            </div>
+            {pencilResult && <p className={s.pencilLine}>{PENCIL_DESC[pencilResult]}</p>}
+
+            {pencilResult && currentL === null && (
+              <p className={s.pencilNote}>
+                지금 쓰는 라켓 그립(L 번호)을 고르면 테니스 권장 사이즈를 그 기준으로 알려 드려요.
+              </p>
+            )}
+            {pencilGrip && (
+              <p className={s.pencilNote}>
+                테니스는 지금 라켓 {TENNIS_GRIPS[currentL ?? 0].eu} 기준으로 {pencilResult === 'fit' ? '그대로 쓰면 됩니다' : pencilResult === 'snug' ? '한 사이즈 크게' : '한 사이즈 작게'} 권장합니다. 배드민턴·골프·스쿼시는 「자로 측정」 손 치수(현재 {palmCm.toFixed(1)}cm) 기준이에요.
+              </p>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* ── 3. 옵션: 오버그립·글러브 직접 입력 ── */}
+      <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">세부 옵션</span>
+          <span className="ui-optsV">오버그립 테니스 <b>{overgripLabel(tennisOvergrip)}</b> · 배드민턴 <b>{overgripLabel(badmintonOvergrip)}</b>{useDirectGlove && <> · 글러브 <b>{gloveSize}호</b></>}</span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.optBlock}>
+            <div className={s.optTitle}>테니스 오버그립</div>
+            <div className={s.overgripRow}>
+              {[0, 1, 2].map(n => (
+                <button key={n}
+                  type="button"
+                  aria-pressed={tennisOvergrip === n}
+                  className={`${s.overgripBtn} ${tennisOvergrip === n ? s.overgripActive : ''}`}
+                  onClick={() => setTennisOvergrip(n as 0 | 1 | 2)}
+                >
+                  {overgripLabel(n)}
+                </button>
+              ))}
+            </div>
+            <p className={s.optHint}>오버그립 1겹당 그립 약 0.5단계 굵어짐 — 작은 그립 + 오버그립 활용 가능</p>
+          </div>
+
+          <div className={s.optBlock}>
+            <div className={s.optTitle}>배드민턴 오버그립</div>
+            <div className={s.overgripRow}>
+              {[0, 1, 2].map(n => (
+                <button key={n}
+                  type="button"
+                  aria-pressed={badmintonOvergrip === n}
+                  className={`${s.overgripBtn} ${badmintonOvergrip === n ? s.overgripActive : ''}`}
+                  onClick={() => setBadmintonOvergrip(n as 0 | 1 | 2)}
+                >
+                  {overgripLabel(n)}
+                </button>
+              ))}
+            </div>
+            <p className={s.optHint}>한국 동호인 80%가 1~2겹 사용 — 기본 라켓 G4 + 1겹이 표준</p>
+          </div>
+
+          <div className={s.optBlock}>
+            <div className={s.optTitle}>골프 글러브 호수 (직접 입력)</div>
+            <label className={s.toggleLabel}>
+              <input type="checkbox"
+                checked={useDirectGlove}
+                onChange={e => setUseDirectGlove(e.target.checked)}
+              />
+              <span>이미 알고 있는 글러브 호수로 정확히 매칭</span>
+            </label>
+            {useDirectGlove && (
+              <div className={s.sliderRow} style={{ marginTop: 8 }}>
+                <input
+                  type="range"
+                  min={20} max={30} step={1}
+                  aria-label="골프 글러브 호수"
+                  value={gloveSize}
+                  onChange={e => setGloveSize(parseInt(e.target.value))}
+                  className={s.slider}
+                />
+                <span className={s.sliderVal}>{gloveSize}호</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </details>
 
       {/* ── 4. 결과 — 4종목 카드 ── */}
       <div className={s.resultGrid} role="status" aria-label="그립 사이즈 추천 결과">
@@ -391,7 +419,8 @@ export default function GripSizeClient() {
       {/* ── 5. 사이즈 차트 (참고) ── */}
       <div className={s.card}>
         <div className={s.cardLabel}>사이즈 차트 — 측정값 기준 가까운 사이즈</div>
-        <div className={s.tableWrap}>
+        {/* 360px에선 4칸이 다 안 들어가 가로로 밀어 봄 — 전역 tableScroll이 끝 그림자로 알려 줌 */}
+        <div className={`tableScroll ${s.tableWrap}`}>
           <table className={s.gripTable}>
             <thead>
               <tr>
