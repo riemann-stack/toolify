@@ -23,6 +23,10 @@ import {
   type Relation,
 } from './inheritanceUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
+
+/* 빠른 입력 칩 — 입력칸 옆에 '원'이 있어 칩에서는 뺀다(휴대폰 한 줄) */
+const chipKRW = (v: number): string => formatShortKRW(v).replace(/원$/, '')
 
 type TabKey = 'gift' | 'inherit' | 'heirs' | 'split' | 'compare'
 
@@ -219,59 +223,61 @@ function GiftTab(p: GiftTabProps) {
 
   return (
     <>
-      {/* 증여 금액 */}
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-gift-amount">증여 금액</label>
-        <div className={s.inputRow}>
-          <input id="inh-gift-amount" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(amount)}
-            onChange={e => p.setAmountStr(parseAmount(e.target.value).toString())}
-            placeholder="100,000,000" />
-          <span className={s.unit}>원</span>
+      {/* 입력 카드 한 장: 증여 금액 · 관계 · 기존 증여액 (휴대폰 입력 줄이기 2026-12) */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.sec}>
+          <label className={s.cardLabel} htmlFor="inh-gift-amount">증여 금액</label>
+          <div className={s.inputRow}>
+            <input id="inh-gift-amount" className={s.numInput} type="text" inputMode="numeric"
+              value={commaInput(amount)}
+              onChange={e => p.setAmountStr(parseAmount(e.target.value).toString())}
+              placeholder="100,000,000" />
+            <span className={s.unit}>원</span>
+          </div>
+          <div className={s.pills} role="group" aria-label="증여 금액 빠른 선택">
+            {[10_000_000, 50_000_000, 100_000_000, 500_000_000, 1_000_000_000].map(v => (
+              <button key={v}
+                aria-pressed={amount === v}
+                className={`${s.pill} ${amount === v ? s.pillActive : ''}`}
+                onClick={() => p.setAmountStr(v.toString())}>
+                {chipKRW(v)}
+              </button>
+            ))}
+          </div>
+          {amount > 0 && <div className={s.helperText}>= {formatShortKRW(amount)}</div>}
         </div>
-        <div className={s.pills} role="group" aria-label="증여 금액 빠른 선택">
-          {[10_000_000, 50_000_000, 100_000_000, 500_000_000, 1_000_000_000].map(v => (
-            <button key={v}
-              aria-pressed={amount === v}
-              className={`${s.pill} ${amount === v ? s.pillActive : ''}`}
-              onClick={() => p.setAmountStr(v.toString())}>
-              {formatShortKRW(v)}
-            </button>
-          ))}
-        </div>
-        {amount > 0 && <div className={s.helperText}>= {formatShortKRW(amount)}</div>}
-      </div>
 
-      {/* 관계 (확장: 9종) */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>받는 사람 (수증자) 관계</span>
-        <div className={s.relGrid} role="group" aria-label="수증자 관계 선택">
-          {RELATIONS.map(r => (
-            <button key={r.key}
-              aria-pressed={p.relation === r.key}
-              className={`${s.relBtn} ${s[r.cls]} ${p.relation === r.key ? s.relActive : ''}`}
-              onClick={() => p.setRelation(r.key)}>
-              {r.label}
-            </button>
-          ))}
+        {/* 관계 (확장: 9종) — 휴대폰에서도 세 칸 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel} id="inh-gift-rel-l">받는 사람 (수증자) 관계</span>
+          <div className={s.relGrid} role="group" aria-labelledby="inh-gift-rel-l">
+            {RELATIONS.map(r => (
+              <button key={r.key}
+                aria-pressed={p.relation === r.key}
+                className={`${s.relBtn} ${s[r.cls]} ${p.relation === r.key ? s.relActive : ''}`}
+                onClick={() => p.setRelation(r.key)}>
+                {r.label}
+              </button>
+            ))}
+          </div>
+          <div className={s.helperText}>
+            공제 한도: <strong style={{ color: 'var(--text)' }}>{formatShortKRW(getDeduction(p.relation))}</strong> (10년간 합산)
+            {RELATIONS.find(r => r.key === p.relation)?.note && (
+              <span style={{ color: 'var(--orange-600)', marginLeft: 8 }}>· {RELATIONS.find(r => r.key === p.relation)?.note}</span>
+            )}
+          </div>
         </div>
-        <div className={s.helperText}>
-          공제 한도: <strong style={{ color: 'var(--text)' }}>{formatShortKRW(getDeduction(p.relation))}</strong> (10년간 합산)
-          {RELATIONS.find(r => r.key === p.relation)?.note && (
-            <span style={{ color: 'var(--orange-600)', marginLeft: 8 }}>· {RELATIONS.find(r => r.key === p.relation)?.note}</span>
-          )}
-        </div>
-      </div>
 
-      {/* 10년 내 기존 증여액 */}
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-gift-prev">10년 내 동일인 기존 증여액</label>
-        <div className={s.inputRow}>
-          <input id="inh-gift-prev" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(prev)}
-            onChange={e => p.setPrevStr(parseAmount(e.target.value).toString())}
-            placeholder="없으면 0" />
-          <span className={s.unit}>원</span>
+        {/* 10년 내 기존 증여액 — 이름표와 입력칸 한 줄 */}
+        <div className={`${s.sec} ${s.inlineField}`}>
+          <label className={s.inlineLabel} htmlFor="inh-gift-prev">기존 증여액<small>10년 내 동일인</small></label>
+          <div className={`${s.inputRow} ${s.inlineInput}`}>
+            <input id="inh-gift-prev" className={s.numInput} type="text" inputMode="numeric"
+              value={commaInput(prev)}
+              onChange={e => p.setPrevStr(parseAmount(e.target.value).toString())}
+              placeholder="없으면 0" />
+            <span className={s.unit}>원</span>
+          </div>
         </div>
       </div>
 
@@ -322,9 +328,9 @@ function GiftTab(p: GiftTabProps) {
           <button aria-pressed={p.propertyMode === 'none'} className={`${s.optionBtn} ${p.propertyMode === 'none' ? s.optionActive : ''}`}
             onClick={() => p.setPropertyMode('none')}>사용 안 함</button>
           <button aria-pressed={p.propertyMode === 'simple'} className={`${s.optionBtn} ${p.propertyMode === 'simple' ? s.optionActive : ''}`}
-            onClick={() => p.setPropertyMode('simple')}>일반 부동산 증여</button>
+            onClick={() => p.setPropertyMode('simple')}>일반 증여</button>
           <button aria-pressed={p.propertyMode === 'burdened'} className={`${s.optionBtn} ${p.propertyMode === 'burdened' ? s.optionActive : ''}`}
-            onClick={() => p.setPropertyMode('burdened')}>부담부증여 (전세·대출)</button>
+            onClick={() => p.setPropertyMode('burdened')}>부담부증여<small>전세·대출</small></button>
         </div>
 
         {p.propertyMode === 'simple' && (
@@ -513,134 +519,158 @@ function InheritTab(p: InheritTabProps) {
     return simulateSpouseDeduction(totalAsset, p.childCount, debt, funeral, financialAsset, parents)
   }, [p.hasSpouse, totalAsset, p.childCount, debt, funeral, financialAsset, parents])
 
+  /* 접는 칸 — 값을 넣어 둔 채 탭을 오가면 펼친 채로 돌아온다 */
+  const [extraOpen, setExtraOpen] = useState(() => spouseActual > 0 || financialAsset > 0 || cohabitHome > 0)
+  const [costOpen, setCostOpen] = useState(() => priorGift > 0 || debt > 0 || p.funeralStr !== '5000000')
+
   return (
     <>
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-total">상속 예상 총재산</label>
-        <div className={s.inputRow}>
-          <input id="inh-total" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(totalAsset)}
-            onChange={e => p.setTotalAssetStr(parseAmount(e.target.value).toString())}
-            placeholder="5,000,000,000" />
-          <span className={s.unit}>원</span>
-        </div>
-        <div className={s.pills} role="group" aria-label="상속 총재산 빠른 선택">
-          {[500_000_000, 1_000_000_000, 3_000_000_000, 5_000_000_000, 10_000_000_000].map(v => (
-            <button key={v}
-              aria-pressed={totalAsset === v}
-              className={`${s.pill} ${totalAsset === v ? s.pillActive : ''}`}
-              onClick={() => p.setTotalAssetStr(v.toString())}>
-              {formatShortKRW(v)}
-            </button>
-          ))}
-        </div>
-        {totalAsset > 0 && <div className={s.helperText}>= {formatShortKRW(totalAsset)}</div>}
-      </div>
-
-      <div className={s.card}>
-        <span className={s.cardLabel}>상속인 구성</span>
-        <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자 여부</div>
-        <div className={s.toggleRow} role="group" aria-label="배우자 여부">
-          <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>배우자 있음</button>
-          <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>배우자 없음</button>
-        </div>
-
-        <div style={{ marginTop: 12 }}>
-          <label htmlFor="inh-children" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
-          <select id="inh-children" className={s.selectInput} value={p.childCount}
-            onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => <option key={n} value={n}>{n}명</option>)}
-          </select>
-        </div>
-        {p.hasSpouse && p.childCount === 0 && (
-          <div style={{ marginTop: 12 }}>
-            <label htmlFor="inh-parents" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>부모(직계존속) 생존 수 — 자녀가 없을 때 공동상속인</label>
-            <select id="inh-parents" className={s.selectInput} value={p.parentsAlive}
-              onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}>
-              {[0, 1, 2].map(n => <option key={n} value={n}>{n}명</option>)}
-            </select>
+      {/* 입력 카드 한 장: 총재산 · 상속인 구성 · 추가 공제(접기) · 사전 증여·채무(접기) (휴대폰 입력 줄이기 2026-12) */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.sec}>
+          <label className={s.cardLabel} htmlFor="inh-total">상속 예상 총재산</label>
+          <div className={s.inputRow}>
+            <input id="inh-total" className={s.numInput} type="text" inputMode="numeric"
+              value={commaInput(totalAsset)}
+              onChange={e => p.setTotalAssetStr(parseAmount(e.target.value).toString())}
+              placeholder="5,000,000,000" />
+            <span className={s.unit}>원</span>
           </div>
-        )}
-      </div>
+          <div className={s.pills} role="group" aria-label="상속 총재산 빠른 선택">
+            {[500_000_000, 1_000_000_000, 3_000_000_000, 5_000_000_000, 10_000_000_000].map(v => (
+              <button key={v}
+                aria-pressed={totalAsset === v}
+                className={`${s.pill} ${totalAsset === v ? s.pillActive : ''}`}
+                onClick={() => p.setTotalAssetStr(v.toString())}>
+                {chipKRW(v)}
+              </button>
+            ))}
+          </div>
+          {totalAsset > 0 && <div className={s.helperText}>= {formatShortKRW(totalAsset)}</div>}
+        </div>
 
-      {/* 강화된 공제 입력 (NEW) */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>추가 공제 항목 (선택)</span>
-        <div className={s.twoCol}>
-          {p.hasSpouse && (
+        {/* 상속인 구성 — 배우자 · 자녀 수 나란히 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>상속인 구성</span>
+          <div className={s.pairRow}>
             <div>
-              <label htmlFor="inh-spouse-actual" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자 실제 상속분 (선택)</label>
+              <div className={s.subLabel} id="inh-spouse-l">배우자</div>
+              <div className={s.toggleRow} role="group" aria-labelledby="inh-spouse-l">
+                <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>있음</button>
+                <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>없음</button>
+              </div>
+            </div>
+            <div>
+              <label className={s.subLabel} htmlFor="inh-children">자녀 수</label>
+              <select id="inh-children" className={s.selectInput} value={p.childCount}
+                onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+          </div>
+          {p.hasSpouse && p.childCount === 0 && (
+            <div style={{ marginTop: 12 }}>
+              <label htmlFor="inh-parents" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>부모(직계존속) 생존 수 — 자녀가 없을 때 공동상속인</label>
+              <select id="inh-parents" className={s.selectInput} value={p.parentsAlive}
+                onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}>
+                {[0, 1, 2].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+          )}
+        </div>
+
+        {/* 추가 공제 항목 — 접기 */}
+        <details className={`ui-opts ${s.opts}`} open={extraOpen} onToggle={e => setExtraOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">추가 공제 (선택)</span>
+            <span className="ui-optsV">
+              {p.hasSpouse && <><span className={s.nw}>배우자 상속분 <b>{spouseActual > 0 ? formatShortKRW(spouseActual) : '법정한도'}</b></span> · </>}
+              <span className={s.nw}>금융재산 <b>{formatShortKRW(financialAsset)}</b></span> · <span className={s.nw}>동거주택 <b>{formatShortKRW(cohabitHome)}</b></span>
+            </span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            {p.hasSpouse && (
+              <div className={s.optField}>
+                <label className={s.subLabel} htmlFor="inh-spouse-actual">배우자 실제 상속분 (선택)</label>
+                <div className={s.inputRow}>
+                  <input id="inh-spouse-actual" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
+                    value={commaInput(spouseActual)}
+                    onChange={e => p.setSpouseActualStr(parseAmount(e.target.value).toString())}
+                    placeholder="비우면 법정한도 자동" />
+                  <span className={s.unit}>원</span>
+                </div>
+              </div>
+            )}
+            <div className={s.optField}>
+              <label className={s.subLabel} htmlFor="inh-financial">금융재산<small>2천만↓ 전액·1억↓ 2천만·초과 20%, 최대 2억</small></label>
               <div className={s.inputRow}>
-                <input id="inh-spouse-actual" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
-                  value={commaInput(spouseActual)}
-                  onChange={e => p.setSpouseActualStr(parseAmount(e.target.value).toString())}
-                  placeholder="비우면 법정한도 자동" />
+                <input id="inh-financial" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
+                  value={commaInput(financialAsset)}
+                  onChange={e => p.setFinancialAssetStr(parseAmount(e.target.value).toString())}
+                  placeholder="0" />
                 <span className={s.unit}>원</span>
               </div>
             </div>
-          )}
-          <div>
-            <label htmlFor="inh-financial" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>금융재산 (2천만↓ 전액·1억↓ 2천만·초과 20%, 최대 2억)</label>
-            <div className={s.inputRow}>
-              <input id="inh-financial" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
-                value={commaInput(financialAsset)}
-                onChange={e => p.setFinancialAssetStr(parseAmount(e.target.value).toString())}
-                placeholder="0" />
-              <span className={s.unit}>원</span>
+            <div className={s.optField}>
+              <label className={s.subLabel} htmlFor="inh-cohabit">동거주택 가액<small>10년 동거 + 1주택 등 조건 충족 시</small></label>
+              <div className={s.inputRow}>
+                <input id="inh-cohabit" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
+                  value={commaInput(cohabitHome)}
+                  onChange={e => p.setCohabitHomeStr(parseAmount(e.target.value).toString())}
+                  placeholder="0 (조건 미충족 시)" />
+                <span className={s.unit}>원</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div className={s.twoCol} style={{ marginTop: 12 }}>
-          <div>
-            <label htmlFor="inh-cohabit" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>동거주택 가액 (10년 동거 + 1주택 등 조건 충족 시)</label>
-            <div className={s.inputRow}>
-              <input id="inh-cohabit" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
-                value={commaInput(cohabitHome)}
-                onChange={e => p.setCohabitHomeStr(parseAmount(e.target.value).toString())}
-                placeholder="0 (조건 미충족 시)" />
-              <span className={s.unit}>원</span>
-            </div>
-          </div>
-        </div>
-      </div>
+        </details>
 
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-prior-gift">10년 내 사전 증여 합산 (상속인 대상)</label>
-        <div className={s.inputRow}>
-          <input id="inh-prior-gift" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(priorGift)}
-            onChange={e => p.setPriorGiftStr(parseAmount(e.target.value).toString())}
-            placeholder="없으면 0" />
-          <span className={s.unit}>원</span>
-        </div>
-        <div className={s.helperText}>
-          사망 전 10년 이내 상속인에게 증여한 금액은 상속재산에 합산. 비상속인은 5년 이내.
-          <br />※ 합산분에 대해 이미 납부한 증여세액공제는 미반영 — 합산 입력 시 세액이 다소 높게(보수적) 추정됩니다.
-        </div>
-      </div>
-
-      <div className={s.card}>
-        <span className={s.cardLabel}>채무·공과금 차감</span>
-        <div className={s.twoCol}>
-          <div>
-            <label htmlFor="inh-funeral" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>장례비용 (증빙 없어도 500만원 공제)</label>
-            <div className={s.inputRow}>
-              <input id="inh-funeral" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
-                value={commaInput(funeral)}
-                onChange={e => p.setFuneralStr(parseAmount(e.target.value).toString())} />
-              <span className={s.unit}>원</span>
+        {/* 사전 증여 · 채무 · 장례비 — 접기 */}
+        <details className={`ui-opts ${s.opts}`} open={costOpen} onToggle={e => setCostOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">사전 증여·채무</span>
+            <span className="ui-optsV">
+              <span className={s.nw}>사전 증여 <b>{formatShortKRW(priorGift)}</b></span> · <span className={s.nw}>장례비 <b>{formatShortKRW(funeral)}</b></span> · <span className={s.nw}>채무 <b>{formatShortKRW(debt)}</b></span>
+            </span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={s.optField}>
+              <label className={s.subLabel} htmlFor="inh-prior-gift">10년 내 사전 증여 합산 (상속인 대상)</label>
+              <div className={s.inputRow}>
+                <input id="inh-prior-gift" className={s.numInput} type="text" inputMode="numeric"
+                  value={commaInput(priorGift)}
+                  onChange={e => p.setPriorGiftStr(parseAmount(e.target.value).toString())}
+                  placeholder="없으면 0" />
+                <span className={s.unit}>원</span>
+              </div>
+              <div className={s.helperText}>
+                사망 전 10년 이내 상속인에게 증여한 금액은 상속재산에 합산. 비상속인은 5년 이내.
+                <br />※ 합산분에 대해 이미 납부한 증여세액공제는 미반영 — 합산 입력 시 세액이 다소 높게(보수적) 추정됩니다.
+              </div>
+            </div>
+            <div className={s.twoCol}>
+              <div>
+                <label className={s.subLabel} htmlFor="inh-funeral">장례비용<small>증빙 없어도 500만원 공제</small></label>
+                <div className={s.inputRow}>
+                  <input id="inh-funeral" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
+                    value={commaInput(funeral)}
+                    onChange={e => p.setFuneralStr(parseAmount(e.target.value).toString())} />
+                  <span className={s.unit}>원</span>
+                </div>
+              </div>
+              <div>
+                <label className={s.subLabel} htmlFor="inh-debt">채무액</label>
+                <div className={s.inputRow}>
+                  <input id="inh-debt" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
+                    value={commaInput(debt)}
+                    onChange={e => p.setDebtStr(parseAmount(e.target.value).toString())} />
+                  <span className={s.unit}>원</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <label htmlFor="inh-debt" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>채무액</label>
-            <div className={s.inputRow}>
-              <input id="inh-debt" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
-                value={commaInput(debt)}
-                onChange={e => p.setDebtStr(parseAmount(e.target.value).toString())} />
-              <span className={s.unit}>원</span>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
 
       <ResultBand>
@@ -660,7 +690,7 @@ function InheritTab(p: InheritTabProps) {
       {/* ★ 배우자 상속공제 정량 시뮬 (NEW) ★ */}
       {p.hasSpouse && spouseSim.length > 0 && (
         <div className={s.card}>
-          <span className={s.cardLabel}>배우자 상속공제 정량 시뮬 — 실제 상속분에 따른 차이</span>
+          <span className={s.cardLabel}>배우자 상속공제 정량 시뮬<small className={s.cardLabelSub}>실제 상속분에 따른 차이</small></span>
           <div className={s.spouseSimTable}>
             <div className={`${s.spouseSimRow} ${s.headerRow}`}>
               <span>배우자 실제 상속분</span>
@@ -673,9 +703,10 @@ function InheritTab(p: InheritTabProps) {
               return (
                 <div key={i} className={`${s.spouseSimRow} ${isOptimal ? s.spouseSimRowOptimal : ''}`}>
                   <span>{row.actualShare === 0 ? '0원 (포기)' : formatShortKRW(row.actualShare)}{isOptimal && ' ★'}</span>
-                  <span>{formatShortKRW(row.appliedDeduction)}</span>
-                  <span>{formatShortKRW(row.taxableBase)}</span>
-                  <span style={{ color: row.inheritanceTax === 0 ? 'var(--emerald-600)' : 'var(--text)' }}>
+                  {/* data-label — 휴대폰에서 머리줄을 숨기는 대신 값 앞에 이름을 붙인다 */}
+                  <span data-label="적용 공제">{formatShortKRW(row.appliedDeduction)}</span>
+                  <span data-label="과세표준">{formatShortKRW(row.taxableBase)}</span>
+                  <span data-label="상속세" style={{ color: row.inheritanceTax === 0 ? 'var(--emerald-600)' : 'var(--text)' }}>
                     {formatShortKRW(row.inheritanceTax)}
                   </span>
                 </div>
@@ -788,78 +819,83 @@ function HeirsTab(p: HeirsTabProps) {
 
   const totalActualRatio = distribution.heirs.reduce((s, h) => s + h.actualRatio, 0)
 
+  /* 총 상속재산 · 예상 상속세 — 결과 바로 뒤(상속인이 없으면 경고 뒤)에 보인다 */
+  const metricsEl = totalAsset > 0 && (
+    <div className={s.metrics}>
+      <div className={s.metric}>
+        <div className={s.metricLabel}>총 상속재산</div>
+        <div className={s.metricValue}>{formatShortKRW(totalAsset)}</div>
+      </div>
+      <div className={s.metric}>
+        <div className={s.metricLabel}>예상 상속세 (총액)</div>
+        <div className={`${s.metricValue} ${s.metricValueRed}`}>{formatShortKRW(taxResult.finalTax)}</div>
+      </div>
+    </div>
+  )
+
   return (
     <>
-      <div className={s.infoBox}>
-        <strong>법정상속분 자동 계산</strong> + 협의 분할(실제 비율) 입력 가능. 각 상속인이 받는 금액·세금 부담·세후 취득을 한 번에 확인.
+      {/* 입력 카드 한 장: 총재산 · 가족 구성 (휴대폰 입력 줄이기 2026-12) */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.sec}>
+          <label className={s.cardLabel} htmlFor="inh-heirs-total">상속 총재산</label>
+          <div className={s.inputRow}>
+            <input id="inh-heirs-total" className={s.numInput} type="text" inputMode="numeric"
+              value={commaInput(totalAsset)}
+              onChange={e => p.setTotalAssetStr(parseAmount(e.target.value).toString())} />
+            <span className={s.unit}>원</span>
+          </div>
+          {totalAsset > 0 && <div className={s.helperText}>= {formatShortKRW(totalAsset)}</div>}
+        </div>
+
+        {/* 가족 구성 — 배우자 · 자녀 수 / 부모 · 형제자매 두 칸씩 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>가족 구성</span>
+          <div className={s.pairRow}>
+            <div>
+              <div className={s.subLabel} id="inh-heirs-spouse-l">배우자</div>
+              <div className={s.toggleRow} role="group" aria-labelledby="inh-heirs-spouse-l">
+                <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>있음</button>
+                <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>없음</button>
+              </div>
+            </div>
+            <div>
+              <label className={s.subLabel} htmlFor="inh-heirs-children">자녀 수</label>
+              <select id="inh-heirs-children" className={s.selectInput} value={p.childCount}
+                onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
+                {[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+          </div>
+          <div className={`${s.pairRow} ${s.pairRowNext}`}>
+            <div>
+              <label className={s.subLabel} htmlFor="inh-heirs-parents">부모 생존<small>자녀가 없을 때</small></label>
+              <select id="inh-heirs-parents" className={s.selectInput} value={p.parentsAlive}
+                onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}
+                disabled={p.childCount > 0}>
+                {[0, 1, 2].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={s.subLabel} htmlFor="inh-heirs-siblings">형제자매<small>배우자·자녀·부모 없을 때</small></label>
+              <select id="inh-heirs-siblings" className={s.selectInput} value={p.siblingsCount}
+                onChange={e => p.setSiblingsCount(parseInt(e.target.value, 10))}
+                disabled={p.hasSpouse || p.childCount > 0 || p.parentsAlive > 0}>
+                {[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* 입력 */}
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-heirs-total">상속 총재산</label>
-        <div className={s.inputRow}>
-          <input id="inh-heirs-total" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(totalAsset)}
-            onChange={e => p.setTotalAssetStr(parseAmount(e.target.value).toString())} />
-          <span className={s.unit}>원</span>
-        </div>
-        {totalAsset > 0 && <div className={s.helperText}>= {formatShortKRW(totalAsset)}</div>}
-      </div>
-
-      <div className={s.card}>
-        <span className={s.cardLabel}>가족 구성</span>
-        <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>배우자</div>
-        <div className={s.toggleRow} role="group" aria-label="배우자 여부">
-          <button aria-pressed={p.hasSpouse} className={`${s.toggleBtn} ${p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(true)}>있음</button>
-          <button aria-pressed={!p.hasSpouse} className={`${s.toggleBtn} ${!p.hasSpouse ? s.toggleActive : ''}`} onClick={() => p.setHasSpouse(false)}>없음</button>
-        </div>
-
-        <div className={s.threeCol} style={{ marginTop: 12 }}>
-          <div>
-            <label htmlFor="inh-heirs-children" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>자녀 수</label>
-            <select id="inh-heirs-children" className={s.selectInput} value={p.childCount}
-              onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
-              {[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="inh-heirs-parents" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>부모 생존 (자녀 0일 때)</label>
-            <select id="inh-heirs-parents" className={s.selectInput} value={p.parentsAlive}
-              onChange={e => p.setParentsAlive(parseInt(e.target.value, 10))}
-              disabled={p.childCount > 0}>
-              {[0, 1, 2].map(n => <option key={n} value={n}>{n}명</option>)}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="inh-heirs-siblings" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 6 }}>형제자매 (배·자·부 모두 X)</label>
-            <select id="inh-heirs-siblings" className={s.selectInput} value={p.siblingsCount}
-              onChange={e => p.setSiblingsCount(parseInt(e.target.value, 10))}
-              disabled={p.hasSpouse || p.childCount > 0 || p.parentsAlive > 0}>
-              {[0, 1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* 상속세 표시 */}
-      {totalAsset > 0 && (
-        <div className={s.metrics}>
-          <div className={s.metric}>
-            <div className={s.metricLabel}>총 상속재산</div>
-            <div className={s.metricValue}>{formatShortKRW(totalAsset)}</div>
-          </div>
-          <div className={s.metric}>
-            <div className={s.metricLabel}>예상 상속세 (총액)</div>
-            <div className={`${s.metricValue} ${s.metricValueRed}`}>{formatShortKRW(taxResult.finalTax)}</div>
-          </div>
-        </div>
-      )}
-
-      {/* 결과 표 */}
+      {/* 결과 표 — 총액 칸·설명은 결과 뒤로 (휴대폰에서 결과까지 덜 내리게) */}
       {distribution.noHeir ? (
-        <div className={s.warnBox}>
-          상속인이 없습니다. 배우자/자녀/부모/형제자매 중 하나는 입력해주세요.
-        </div>
+        <>
+          <div className={s.warnBox}>
+            상속인이 없습니다. 배우자/자녀/부모/형제자매 중 하나는 입력해주세요.
+          </div>
+          {metricsEl}
+        </>
       ) : distribution.heirs.length > 0 && totalAsset > 0 && (
         <>
           <ResultBand>
@@ -876,9 +912,15 @@ function HeirsTab(p: HeirsTabProps) {
             </div>
           </ResultBand>
 
+          {metricsEl}
+
+          <div className={s.infoBox}>
+            <strong>법정상속분 자동 계산</strong> + 협의 분할(실제 비율) 입력 가능. 각 상속인이 받는 금액·세금 부담·세후 취득을 한 번에 확인.
+          </div>
+
           <div className={s.card}>
             <span className={s.cardLabel}>법정상속분 + 협의 분할 시뮬</span>
-            <div className={s.heirsTableWrap}>
+            <div className={`tableScroll ${s.heirsTableWrap}`}>
               <table className={s.heirsTable}>
                 <thead>
                   <tr>
@@ -942,7 +984,7 @@ function HeirsTab(p: HeirsTabProps) {
           {/* 유류분 안내 */}
           <div className={s.card}>
             <span className={s.cardLabel}>유류분 (법정상속분의 1/2 또는 1/3)</span>
-            <div className={s.heirsTableWrap}>
+            <div className={`tableScroll ${s.heirsTableWrap}`}>
               <table className={s.heirsTable} style={{ minWidth: 480 }}>
                 <thead>
                   <tr>
@@ -986,7 +1028,7 @@ function HeirsTab(p: HeirsTabProps) {
       {/* 법정상속분 가이드 표 */}
       <div className={s.card}>
         <span className={s.cardLabel}>법정상속분 가이드</span>
-        <div className={s.heirsTableWrap}>
+        <div className={`tableScroll ${s.heirsTableWrap}`}>
           <table className={s.heirsTable} style={{ minWidth: 520 }}>
             <thead>
               <tr>
@@ -1035,59 +1077,59 @@ function SplitTab(p: SplitTabProps) {
 
   return (
     <>
-      <div className={s.infoBox}>
-        <strong>분산 증여로 절세 효과를 시뮬레이션</strong>합니다. 같은 금액이라도 「누구에게」 「몇 명에게」 「몇 년에 걸쳐」에 따라 세금이 크게 달라집니다.
-      </div>
-
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="inh-split-total">총 이전 금액</label>
-        <div className={s.inputRow}>
-          <input id="inh-split-total" className={s.numInput} type="text" inputMode="numeric"
-            value={commaInput(total)}
-            onChange={e => p.setTotalStr(parseAmount(e.target.value).toString())}
-            placeholder="200,000,000" />
-          <span className={s.unit}>원</span>
-        </div>
-        <div className={s.pills} role="group" aria-label="총 이전 금액 빠른 선택">
-          {[100_000_000, 200_000_000, 500_000_000, 1_000_000_000].map(v => (
-            <button key={v}
-              aria-pressed={total === v}
-              className={`${s.pill} ${total === v ? s.pillActive : ''}`}
-              onClick={() => p.setTotalStr(v.toString())}>
-              {formatShortKRW(v)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={s.twoCol}>
-        <div className={s.card}>
-          <label className={s.cardLabel} htmlFor="inh-split-children">대상 자녀 수</label>
-          <select id="inh-split-children" className={s.selectInput} value={p.childCount}
-            onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
-            {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
-          </select>
-        </div>
-        <div className={s.card}>
-          <span className={s.cardLabel}>증여 회차 (10년 주기)</span>
-          <div className={s.optionRow3} role="group" aria-label="증여 회차 선택">
-            {[1, 2, 3].map(n => (
-              <button key={n}
-                aria-pressed={p.rounds === n}
-                className={`${s.optionBtn} ${p.rounds === n ? s.optionActive : ''}`}
-                onClick={() => p.setRounds(n as 1 | 2 | 3)}>
-                {n === 1 ? '1회' : n === 2 ? '2회' : '3회'}
+      {/* 입력 카드 한 장: 총 이전 금액 · 대상 자녀 수 · 증여 회차 (휴대폰 입력 줄이기 2026-12) */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.sec}>
+          <label className={s.cardLabel} htmlFor="inh-split-total">총 이전 금액</label>
+          <div className={s.inputRow}>
+            <input id="inh-split-total" className={s.numInput} type="text" inputMode="numeric"
+              value={commaInput(total)}
+              onChange={e => p.setTotalStr(parseAmount(e.target.value).toString())}
+              placeholder="200,000,000" />
+            <span className={s.unit}>원</span>
+          </div>
+          <div className={s.pills} role="group" aria-label="총 이전 금액 빠른 선택">
+            {[100_000_000, 200_000_000, 500_000_000, 1_000_000_000].map(v => (
+              <button key={v}
+                aria-pressed={total === v}
+                className={`${s.pill} ${total === v ? s.pillActive : ''}`}
+                onClick={() => p.setTotalStr(v.toString())}>
+                {formatShortKRW(v)}
               </button>
             ))}
           </div>
-          <div className={s.helperText}>10년마다 새 공제 한도</div>
+        </div>
+
+        <div className={s.sec}>
+          <div className={s.pairRow}>
+            <div>
+              <label className={s.subLabel} htmlFor="inh-split-children">대상 자녀 수</label>
+              <select id="inh-split-children" className={s.selectInput} value={p.childCount}
+                onChange={e => p.setChildCount(parseInt(e.target.value, 10))}>
+                {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}명</option>)}
+              </select>
+            </div>
+            <div>
+              <div className={s.subLabel} id="inh-split-rounds-l">증여 회차<small>10년마다 새 공제 한도</small></div>
+              <div className={s.optionRow3} role="group" aria-labelledby="inh-split-rounds-l">
+                {[1, 2, 3].map(n => (
+                  <button key={n}
+                    aria-pressed={p.rounds === n}
+                    className={`${s.optionBtn} ${p.rounds === n ? s.optionActive : ''}`}
+                    onClick={() => p.setRounds(n as 1 | 2 | 3)}>
+                    {n === 1 ? '1회' : n === 2 ? '2회' : '3회'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* 비교 표 */}
       <div className={s.card}>
         <span className={s.cardLabel}>분산 증여 시나리오 비교</span>
-        <div className={s.heirsTableWrap}>
+        <div className={`tableScroll ${s.heirsTableWrap}`}>
           <table className={s.heirsTable} style={{ minWidth: 560 }}>
             <thead>
               <tr>
@@ -1115,6 +1157,10 @@ function SplitTab(p: SplitTabProps) {
         <div className={s.helperText} style={{ marginTop: 10 }}>
           10년마다 성인 자녀 1인당 5천만원까지 비과세 증여 가능. 부와 모가 각자 증여해도 합산해 과세하므로 공제는 두 사람을 합쳐 5천만원입니다.
         </div>
+      </div>
+
+      <div className={s.infoBox}>
+        <strong>분산 증여로 절세 효과를 시뮬레이션</strong>합니다. 같은 금액이라도 「누구에게」 「몇 명에게」 「몇 년에 걸쳐」에 따라 세금이 크게 달라집니다.
       </div>
 
       {/* 10년 주기 타임라인 */}
@@ -1189,16 +1235,6 @@ function CompareTab(p: CompareTabProps) {
 
   return (
     <>
-      <div className={s.explainCard}>
-        <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
-        증여 금액 <strong style={{ color: 'var(--accent)' }}>{formatShortKRW(p.giftAmount)}</strong>를{' '}
-        지금 <strong style={{ color: 'var(--cyan-600)' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'var(--orange-600)' }}>상속</strong>할 때.
-        <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
-          ※ 「증여세 계산」 탭의 금액·관계·기존 증여액, 「상속세 계산」 탭의 배우자·자녀 구성만 반영합니다.
-          상속 탭의 채무·장례비·금융재산·동거주택·배우자 실제 상속분 등 세부 공제는 이 비교에 반영되지 않습니다.
-        </div>
-      </div>
-
       <ResultBand>
         <div className={`${s.hero} ${s.heroPurple} ui-receipt`} role="status">
           <div className={s.heroLead}>현재 입력값 기준</div>
@@ -1228,6 +1264,16 @@ function CompareTab(p: CompareTabProps) {
       </div>
 
       <div className={s.explainCard}>
+        <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
+        증여 금액 <strong style={{ color: 'var(--accent)' }}>{formatShortKRW(p.giftAmount)}</strong>를{' '}
+        지금 <strong style={{ color: 'var(--cyan-600)' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'var(--orange-600)' }}>상속</strong>할 때.
+        <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
+          ※ 「증여세 계산」 탭의 금액·관계·기존 증여액, 「상속세 계산」 탭의 배우자·자녀 구성만 반영합니다.
+          상속 탭의 채무·장례비·금융재산·동거주택·배우자 실제 상속분 등 세부 공제는 이 비교에 반영되지 않습니다.
+        </div>
+      </div>
+
+      <div className={s.explainCard}>
         <strong>왜 차이가 발생하나요?</strong>
         <ul>
           {p.hasSpouse && <li>배우자가 있어 상속 시 최소 5억원의 배우자 공제 적용 (최대 30억).</li>}
@@ -1241,7 +1287,7 @@ function CompareTab(p: CompareTabProps) {
       {/* 세율표 (참고) */}
       <div className={s.card}>
         <span className={s.cardLabel}>증여세·상속세 세율 (동일 누진 구조)</span>
-        <div className={s.heirsTableWrap}>
+        <div className={`tableScroll ${s.heirsTableWrap}`}>
           <table className={s.heirsTable} style={{ minWidth: 420 }}>
             <thead>
               <tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr>
