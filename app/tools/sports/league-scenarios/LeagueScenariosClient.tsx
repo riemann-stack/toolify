@@ -4,6 +4,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { useInitialTab } from '@/components/useInitialTab'
 import s from './league-scenarios.module.css'
 import {
@@ -361,7 +362,6 @@ export default function LeagueScenariosClient() {
       <div className={s.panel} hidden={tab !== 'scenarios'}>
         {/* ── 대회 프리셋 ── */}
         <div className={s.card}>
-          <span className={s.cardLabel}>대회 / 순위 규칙</span>
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="ls-preset">대회 프리셋</label>
             <select
@@ -375,32 +375,38 @@ export default function LeagueScenariosClient() {
               ))}
             </select>
           </div>
-          <div className={s.presetNote}>
-            <div>{competition.note}</div>
-            <div className={s.orderChips} aria-label="동점 시 순위 결정 순서">
-              {competition.order.map((k, i) => (
-                <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  {i > 0 && <span className={s.orderArrow} aria-hidden>›</span>}
-                  <span className={s.orderChip}>
-                    <span className={s.orderNum}>{i + 1}</span>
-                    {CRITERION_LABEL[k]}
+          {/* 대회 방식·동점 기준 설명은 접어 둠(휴대폰에서 390px 남짓) — 입력이 아니라 참고 */}
+          <details className={s.ruleFold}>
+            <summary className={s.ruleSummary}>
+              <span>대회 방식 · 동점 시 순위 결정 {competition.order.length}단계</span>
+              <UiIcon name="chev-d" size={16} />
+            </summary>
+            <div className={s.presetNote}>
+              <div>{competition.note}</div>
+              <div className={s.orderChips} aria-label="동점 시 순위 결정 순서">
+                {competition.order.map((k, i) => (
+                  <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    {i > 0 && <span className={s.orderArrow} aria-hidden>›</span>}
+                    <span className={s.orderChip}>
+                      <span className={s.orderNum}>{i + 1}</span>
+                      {CRITERION_LABEL[k]}
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </div>
             </div>
-            {competition.needsHeadToHead && (
-              <div className={s.h2hBadge}>승자승 우선 — 아래 ‘이미 치른 맞대결’ 입력 권장</div>
-            )}
-            {competition.teams > 8 && (
-              <div>이 대회는 {competition.teams}팀이지만 최대 8팀까지 입력할 수 있습니다. 순위 경쟁 중인 팀만 넣고, 진출 자리를 그 팀들 기준으로 맞춰 주세요.</div>
-            )}
-          </div>
-        </div>
+          </details>
+          {competition.needsHeadToHead && (
+            <p className={s.h2hBadge}>승자승 우선 — 아래 ‘이미 치른 맞대결’ 입력 권장</p>
+          )}
+          {competition.teams > 8 && (
+            <p className={s.presetWarn}>이 대회는 {competition.teams}팀이지만 최대 8팀까지 입력할 수 있습니다. 순위 경쟁 중인 팀만 넣고, 진출 자리를 그 팀들 기준으로 맞춰 주세요.</p>
+          )}
 
-        {/* ── 현재 순위표 ── */}
-        <div className={s.card}>
+        {/* ── 현재 순위표 ── 대회·순위표·잔여 경기·진출 조건을 한 카드의 구역으로 */}
+        <div className={s.sec}>
           <span className={s.cardLabel}>현재 순위표</span>
-          <p className={s.cardDesc}>각 팀의 승·무·패·득점·실점을 입력하면 승점·경기수·골득실이 자동 계산됩니다.</p>
+          <p className={s.cardDesc}>승·무·패·득점·실점을 넣으면 승점·골득실은 자동</p>
           <div className={`tableScroll ${s.tableScroll}`}>
             <table className={s.standTable}>
               <thead>
@@ -467,9 +473,9 @@ export default function LeagueScenariosClient() {
         </div>
 
         {/* ── 잔여 경기 ── */}
-        <div className={s.card}>
+        <div className={s.sec}>
           <span className={s.cardLabel}>잔여 경기 (아직 안 치른 경기)</span>
-          <p className={s.cardDesc}>남은 경기의 홈·원정 팀을 고르세요. 이 경기들의 승/무/패 조합을 모두 따져 경우의 수를 계산합니다.</p>
+          <p className={s.cardDesc}>홈·원정을 고르면 승/무/패 조합을 모두 따집니다</p>
           {remaining.map((m, i) => (
             <div className={s.matchRow} key={i}>
               <select
@@ -505,8 +511,7 @@ export default function LeagueScenariosClient() {
         </div>
 
         {/* ── 진출 자리 + 관심 팀 ── */}
-        <div className={s.card}>
-          <span className={s.cardLabel}>진출 조건 · 관심 팀</span>
+        <div className={s.sec}>
           <div className={s.twoCol}>
             <div className={s.field}>
               <label className={s.fieldLabel} htmlFor="ls-advance">
@@ -534,6 +539,7 @@ export default function LeagueScenariosClient() {
               </select>
             </div>
           </div>
+        </div>
         </div>
 
         {/* ── 이미 치른 맞대결 (승자승 정확 계산용) ── */}
@@ -597,16 +603,6 @@ export default function LeagueScenariosClient() {
           </div>
         ) : (
           <>
-            {/* 관심 팀 시나리오 카드 */}
-            {validRemaining.length > 0 && (
-              <div className={s.focusCard}>
-                <p className={s.focusTitle}>{result.focusName} {advanceLabel} 시나리오</p>
-                {result.selfPaths.map((p, i) => (
-                  <SelfPathRow key={i} path={p} focusId={focusId} nameOf={nameOf} advance={advance} />
-                ))}
-              </div>
-            )}
-
             {/* 요약 히어로 */}
             <ResultBand>
               <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
@@ -654,6 +650,16 @@ export default function LeagueScenariosClient() {
                 </div>
               </div>
             </ResultBand>
+
+            {/* 관심 팀 시나리오 카드 — 주 결과(경우의 수) 다음에: 경기 조합마다 한 줄이라 앞에 두면 결과가 화면 아래로 밀림 */}
+            {validRemaining.length > 0 && (
+              <div className={s.focusCard}>
+                <p className={s.focusTitle}>{result.focusName} {advanceLabel} 시나리오</p>
+                {result.selfPaths.map((p, i) => (
+                  <SelfPathRow key={i} path={p} focusId={focusId} nameOf={nameOf} advance={advance} />
+                ))}
+              </div>
+            )}
 
             {/* 전체 시나리오 표 */}
             {validRemaining.length > 0 && (

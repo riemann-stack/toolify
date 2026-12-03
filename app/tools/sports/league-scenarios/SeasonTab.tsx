@@ -348,7 +348,7 @@ export default function SeasonTab() {
       <div className={styles.card}>
         <div className={styles.cardLabel}>
           <span>리그 선택</span>
-          <span className={styles.cardLabelHint}>총 경기 수 자동 입력</span>
+          <span className={styles.cardLabelHint}>총 {totalGames}경기 자동 입력</span>
         </div>
         <div className={styles.leagueGrid}>
           {LEAGUES.map(l => (
@@ -360,7 +360,6 @@ export default function SeasonTab() {
               onClick={() => selectLeague(l.id)}
             >
               {l.name}
-              {l.id !== 'custom' && <small>{l.games}경기</small>}
             </button>
           ))}
         </div>
@@ -420,6 +419,8 @@ export default function SeasonTab() {
           placeholder="우리 팀"
         />
 
+        {/* 승·무·패 3칸 + 득점·실점 2칸을 한 줄로 */}
+        <div className={styles.statRow}>
         <div className={styles.wdlGrid}>
           <div className={`${styles.wdlCell} ${styles.wdlWin}`}>
             <p className={styles.wdlLabel}>승</p>
@@ -475,6 +476,7 @@ export default function SeasonTab() {
               />
             </div>
           </div>
+        </div>
         </div>
 
         <div className={styles.gdLine}>
