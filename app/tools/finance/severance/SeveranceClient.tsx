@@ -677,17 +677,19 @@ export default function SeveranceClient() {
             </div>
           )}
 
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>퇴사월 총 입금 예상액</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmtMan(totalDeposit)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              <span className={s.nw}>퇴직금 + 마지막 월급</span>{' '}
-              <span className={s.nw}>+ 연차수당</span>{' '}
-              <span className={s.nw}>- 4대보험 - 기타 공제</span>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-label="퇴사월 총 입금 예상액">
+              <p className={s.heroLabel}>퇴사월 총 입금 예상액</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmtMan(totalDeposit)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                <span className={s.nw}>퇴직금 + 마지막 월급</span>{' '}
+                <span className={s.nw}>+ 연차수당</span>{' '}
+                <span className={s.nw}>- 4대보험 - 기타 공제</span>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 도넛 차트 + 항목 표 */}
           <div className={s.card}>
