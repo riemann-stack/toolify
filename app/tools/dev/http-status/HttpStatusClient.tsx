@@ -148,6 +148,7 @@ export default function HttpStatusClient() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="코드 번호 또는 키워드 (404, not found, 인증, timeout...)"
+              aria-label="상태 코드 번호 또는 키워드 검색"
               className={s.searchInput}
             />
             <div className={s.quickRow}>
@@ -333,7 +334,7 @@ export default function HttpStatusClient() {
           {/* 5 카테고리 의미 */}
           <div className={s.card}>
             <span className={s.cardLabel}>5+1 카테고리 의미</span>
-            <table className={s.guideTable}>
+            <div className="tableScroll"><table className={`${s.guideTable} ${s.scrollTable}`}>
               <thead>
                 <tr><th scope="col">카테고리</th><th scope="col">범위</th><th scope="col">의미</th><th scope="col">대표 코드</th></tr>
               </thead>
@@ -351,7 +352,7 @@ export default function HttpStatusClient() {
                   )
                 })}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           {/* 흔한 혼동 */}
@@ -397,7 +398,7 @@ export default function HttpStatusClient() {
           {/* 프레임워크별 응답 */}
           <div className={s.card}>
             <span className={s.cardLabel}>프레임워크별 기본 응답 코드</span>
-            <table className={s.guideTable}>
+            <div className="tableScroll"><table className={`${s.guideTable} ${s.scrollTable}`}>
               <thead>
                 <tr><th scope="col">프레임워크</th><th scope="col">패턴</th><th scope="col">기본 응답</th></tr>
               </thead>
@@ -412,7 +413,7 @@ export default function HttpStatusClient() {
                 <tr><td><strong>Django REST</strong></td><td>serializer.is_valid() 실패</td><td>400 Bad Request</td></tr>
                 <tr><td><strong>Django REST</strong></td><td>permission 실패</td><td>403 Forbidden</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           {/* 외부 링크 */}

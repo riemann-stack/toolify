@@ -133,13 +133,14 @@ export default function HttpStatusPage() {
         ]}
       />
 
+      <HttpStatusClient />
+
+      {/* 설명 범위 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="설명의 범위">
         상태 코드 설명·해결 힌트는 <strong>RFC 9110 등 표준 명세와 일반적인 운영 사례를 정리한 것</strong>이며 모든 상황을 다루지는 않습니다.
         실제 장애는 <strong>서버 로그·DevTools 네트워크 탭·CDN 대시보드</strong>로 추가 진단이 필요하고, Cloudflare(521·524)·nginx(499) 같은 비표준 코드는 해당 벤더 문서가 우선입니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev" style={{ color: 'var(--accent-ink)' }}>면책조항</Link> 참고.
       </Callout>
-
-      <HttpStatusClient />
 
       <GuideDivider />
 

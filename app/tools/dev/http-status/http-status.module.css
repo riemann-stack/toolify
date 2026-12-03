@@ -45,7 +45,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--accent); color: #ffffff; }
+.tabActive { background: var(--accent); color: var(--gray-0); }
 
 /* 검색 input */
 .searchInput {
@@ -111,7 +111,7 @@
 }
 .filterChipActive {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent);
 }
 
@@ -691,3 +691,38 @@
 }@media (hover: hover) {
   .linkList a:hover { text-decoration: underline; }
 }
+
+/* ── 휴대폰 압축 (2026-12) ── */
+/* 탭 한 줄 4칸(가장 긴 '카테고리' 14px ≈ 56px, 360px에서 칸 ≈ 76px). 2×2이던 것 */
+@media (max-width: 600px) {
+  .tabs { padding: 4px; gap: 4px; }
+  .tabs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+  /* 인기 코드 12개 6칸 2줄(5개씩 3줄이던 것) */
+  .quickRow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .quickRow .quickChip { padding-left: 2px; padding-right: 2px; text-align: center; }
+  /* 분류 칩 8개 두 줄(360px에서 '⭐ 즐겨찾기'만 셋째 줄이던 것) */
+  .filterChip { padding-left: 10px; padding-right: 10px; }
+}
+/* 코드 카드 — 숫자 옆에 이름 두 줄, 설명은 아래 한 줄(숫자·이름·한글·설명 네 줄이던 것). 별은 오른쪽 위 그대로 */
+@media (max-width: 480px) {
+  .codeCardMain {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .codeBig { grid-row: span 2; align-self: center; margin-bottom: 0; line-height: 1.2; }
+  /* 이름 두 줄만 별 자리(오른쪽 36px)를 비운다 — 설명은 카드 폭 그대로 */
+  .codeName { align-self: end; padding-right: 36px; }
+  .codeNameKr { align-self: start; padding-right: 36px; }
+  .codeShort { grid-column: 1 / -1; margin-top: 6px; }
+  .favBtn { top: 36px; }
+}
+/* 가이드 탭 표 2개 — 범위('100–' / '199')·대표 코드(4줄)·프레임워크 이름('Spring' / 'Boot')·패턴은
+   꺾지 않고 표를 가로로 밀어 본다 */
+.scrollTable { min-width: 560px; }
+.scrollTable th, .scrollTable td:nth-child(-n+2), .scrollTable td.mono { white-space: nowrap; }
