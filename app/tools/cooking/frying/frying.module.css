@@ -10,14 +10,18 @@
   width: 100%;
   box-sizing: border-box;
 }
-.cardLabel {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
+/* 입력 카드 한 장 — 구역은 1px 구분선, 이름표는 작은 글자(커피 브루잉과 같은 모양) */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secHead .secLabel { margin-bottom: 0; white-space: nowrap; }
+.secHint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+/* 재료 상태·크기·튀김옷 — 이름표 왼쪽, 고르기 오른쪽 한 줄 */
+.lineGrid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+.lineLabel { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.chipRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
 .cardSub {
   font-size: 14px;
   color: var(--muted);
@@ -26,30 +30,30 @@
 }
 
 /* ── INGREDIENT GRID ── */
+/* 재료 — 한 줄 칩(넓은 화면 5칸 2줄, 휴대폰 3칸 4줄). 40px + 위아래 2px 누름 영역 */
 .ingGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
 }
 @media (max-width: 540px) {
-  .ingGrid { grid-template-columns: repeat(2, 1fr); }
+  .ingGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .ingBtn {
   position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 6px;
-  min-height: 84px;
+  border-radius: var(--radius-s);
+  padding: 6px 4px;
+  min-height: 40px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
   cursor: pointer;
   transition: all 0.15s;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.ingBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .ingBtn:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--text);
@@ -57,47 +61,50 @@
 }
 .ingEmoji { font-size: 28px; line-height: 1; }
 .ingName {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 500;
+  white-space: nowrap;
 }
 .ingActive {
   background: var(--accent);
   border-color: var(--accent);
 }
-.ingActive .ingName { color: #ffffff; font-weight: 700; }
+.ingActive .ingName { color: var(--gray-0); font-weight: 700; }
+/* 고른 순서 — 칩 글자와 겹치지 않게 오른쪽 위 모서리에 */
 .ingBadge {
   position: absolute;
-  top: 6px; right: 6px;
-  width: 16px; height: 16px;
+  top: -6px; right: -6px;
+  z-index: 1;
+  width: 18px; height: 18px;
   background: var(--bg2);
-  color: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
   border-radius: 50%;
   font-size: 13px;
+  line-height: 1;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700;
 }
 
-/* ── CONDITION ROWS ── */
-.condRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+/* ── CONDITION CHIPS ── 한 줄(.chipRow 칸 나눔), 40px + 위아래 2px 누름 영역 */
 .condBtn {
-  flex: 1;
-  min-width: 70px;
+  position: relative;
+  min-width: 0;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 8px;
+  border-radius: var(--radius-s);
+  padding: 6px 2px;
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
   transition: all 0.15s;
   text-align: center;
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+.condBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .condBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .condActive {
@@ -132,9 +139,8 @@
   border-color: color-mix(in srgb, var(--accent) 60%, transparent) !important;
 }
 
-/* quantity — '적음 (20%)'·'많음 (80%+)'이 360px에서 두 줄로 꺾이지 않게(선택 시 굵게 700 포함) */
-.qtyBtn { white-space: nowrap; min-width: max-content; } /* 아주 좁으면 글자가 넘치지 않고 버튼째 다음 줄로 */
-@media (max-width: 400px) { .qtyBtn { font-size: 14px; padding-left: 4px; padding-right: 4px; } }
+/* quantity — '적음 (20%)'·'많음 (80%+)'이 360px 세 칸에서 한 줄(선택 시 굵게 700 포함) */
+@media (max-width: 400px) { .qtyBtn { font-size: 14px; } }
 .qtySmall.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: var(--emerald-600); }
 .qtyLarge.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: var(--orange-600); }
 
@@ -185,15 +191,18 @@
 
 /* ── OPTIONS checkbox ── */
 .optRow {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
+@media (max-width: 540px) { .optRow { grid-template-columns: minmax(0, 1fr); } }
 .optItem {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 12px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -214,6 +223,7 @@
   padding: 22px 24px;
   animation: fadeUp 0.3s ease;
 }
+@media (max-width: 540px) { .result { padding: 18px 14px; } }
 .resultHead {
   display: flex;
   align-items: center;
@@ -240,14 +250,12 @@
   font-family: var(--font-sans);
 }
 
+/* 1차·2차 — 칸이 280px보다 좁아지면(휴대폰, 레일이 붙는 867px) 한 칸씩 쌓아 시간 범위를 한 줄에 */
 .timeGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 8px;
   margin: 14px 0;
-}
-@media (max-width: 500px) {
-  .timeGrid { grid-template-columns: 1fr; }
 }
 .timeBox {
   background: var(--bg3);
@@ -271,6 +279,8 @@
 }
 .timeValueAccent { color: var(--accent); }
 .timeTilde { color: var(--muted); font-weight: 500; margin: 0 6px; }
+/* 시간 범위는 '2분 20초 ~ / 3분 6초'처럼 물결 뒤에서만 줄을 바꾼다('3분 / 6초'로 쪼개지지 않게) */
+.nw { white-space: nowrap; }
 .timeNote { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 .totalBox {

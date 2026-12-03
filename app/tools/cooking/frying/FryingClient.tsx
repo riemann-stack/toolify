@@ -229,9 +229,12 @@ export default function FryingClient() {
         튀김 시간·온도는 재료 두께·기름 양·화력에 따라 달라지는 <strong>참고용 가이드</strong>입니다. <strong>기름 과열은 화재 위험</strong>이 크니 조리 중 자리를 비우지 마시고, 기름에 불이 붙으면 물을 붓지 말고 뚜껑을 덮어 산소를 차단하세요. 어린이·반려동물 접근에 주의하세요.
       </Disclaimer>
 
-      {/* ── 1. 재료 선택 ── */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-ing">1. 재료 선택 (복수 선택 가능)</span>
+      {/* 입력 카드 한 장 — 재료(한 줄 칩) → 상태·두께·튀김옷(이름표 왼쪽 줄) → 기름 온도 → 넣는 양. 결과 표시 옵션은 결과 뒤 */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="fry-lbl-ing">재료 선택</span>
+          <span className={styles.secHint}>복수 선택 가능</span>
+        </div>
         <div className={styles.ingGrid} role="group" aria-labelledby="fry-lbl-ing">
           {FRYING_DATA.map((d) => {
             const active = selected.includes(d.key)
@@ -253,150 +256,131 @@ export default function FryingClient() {
             ✓ {selected.length}개 재료 선택됨 — 각 재료별로 결과 카드가 표시됩니다.
           </p>
         )}
-      </div>
 
-      {/* ── 2. 조건 설정 ── */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-state">2. 재료 상태</span>
-        <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-state">
-          {[
-            { k: 'fresh',  label: '생재료', cls: styles.stateFresh },
-            { k: 'fridge', label: '냉장',   cls: styles.stateFridge },
-            { k: 'frozen', label: '냉동',   cls: styles.stateFrozen },
-          ].map(s => (
-            <button key={s.k} type="button" aria-pressed={state === s.k}
-              className={`${styles.condBtn} ${s.cls} ${state === s.k ? styles.condActive : ''}`}
-              onClick={() => setState(s.k as StateK)}>
-              {s.label}
-            </button>
-          ))}
+        <div className={`${styles.sec} ${styles.lineGrid}`}>
+          <span className={styles.lineLabel} id="fry-lbl-state">재료 상태</span>
+          <div className={styles.chipRow} role="group" aria-labelledby="fry-lbl-state">
+            {[
+              { k: 'fresh',  label: '생재료', cls: styles.stateFresh },
+              { k: 'fridge', label: '냉장',   cls: styles.stateFridge },
+              { k: 'frozen', label: '냉동',   cls: styles.stateFrozen },
+            ].map(s => (
+              <button key={s.k} type="button" aria-pressed={state === s.k}
+                className={`${styles.condBtn} ${s.cls} ${state === s.k ? styles.condActive : ''}`}
+                onClick={() => setState(s.k as StateK)}>
+                {s.label}
+              </button>
+            ))}
+          </div>
+
+          <span className={styles.lineLabel} id="fry-lbl-thick">크기·두께</span>
+          <div className={styles.chipRow} role="group" aria-labelledby="fry-lbl-thick">
+            {[
+              { k: 'thin',   label: '얇음' },
+              { k: 'medium', label: '보통' },
+              { k: 'thick',  label: '두꺼움' },
+            ].map(t => (
+              <button key={t.k} type="button" aria-pressed={thick === t.k}
+                className={`${styles.condBtn} ${thick === t.k ? styles.condActive : ''}`}
+                onClick={() => setThick(t.k as ThickK)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <span className={styles.lineLabel} id="fry-lbl-batter">튀김옷</span>
+          <div className={styles.chipRow} role="group" aria-labelledby="fry-lbl-batter">
+            {[
+              { k: 'none',   label: '없음' },
+              { k: 'thin',   label: '얇음' },
+              { k: 'medium', label: '보통' },
+              { k: 'thick',  label: '두꺼움' },
+            ].map(b => (
+              <button key={b.k} type="button" aria-pressed={batter === b.k}
+                className={`${styles.condBtn} ${batter === b.k ? styles.condActive : ''}`}
+                onClick={() => setBatter(b.k as BatterK)}>
+                {b.label}
+              </button>
+            ))}
+          </div>
         </div>
         {state === 'frozen' && (
           <div className={styles.warnNote}>
             냉동 상태에서 바로 튀기면 기름 온도가 급격히 낮아질 수 있습니다. 시간 +30~40% 보정 또는 해동 후 튀김 권장.
           </div>
         )}
-      </div>
-
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-thick">3. 크기·두께</span>
-        <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-thick">
-          {[
-            { k: 'thin',   label: '얇음' },
-            { k: 'medium', label: '보통' },
-            { k: 'thick',  label: '두꺼움' },
-          ].map(t => (
-            <button key={t.k} type="button" aria-pressed={thick === t.k}
-              className={`${styles.condBtn} ${thick === t.k ? styles.condActive : ''}`}
-              onClick={() => setThick(t.k as ThickK)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-batter">4. 튀김옷</span>
-        <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-batter">
-          {[
-            { k: 'none',   label: '없음' },
-            { k: 'thin',   label: '얇음' },
-            { k: 'medium', label: '보통' },
-            { k: 'thick',  label: '두꺼움' },
-          ].map(b => (
-            <button key={b.k} type="button" aria-pressed={batter === b.k}
-              className={`${styles.condBtn} ${batter === b.k ? styles.condActive : ''}`}
-              onClick={() => setBatter(b.k as BatterK)}>
-              {b.label}
-            </button>
-          ))}
-        </div>
         {batter === 'thick' && (
           <p className={styles.cardSub}>두꺼운 튀김옷은 속까지 열이 느리게 전달됩니다. 시간 +20% 보정.</p>
         )}
-      </div>
 
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-temp">
-          5. 기름 온도
-          {recTemp && (
-            <span className={styles.recBadge}>
-              {recTemp.conflict ? '재료별 권장 온도 상이' : `권장 ${recTemp.min}~${recTemp.max}°C`}
-            </span>
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <span className={styles.secLabel} id="fry-lbl-temp">기름 온도</span>
+            {recTemp && (
+              <span className={styles.recBadge}>
+                {recTemp.conflict ? '재료별 권장 온도 상이' : `권장 ${recTemp.min}~${recTemp.max}°C`}
+              </span>
+            )}
+          </div>
+          <div className={styles.chipRow} role="group" aria-labelledby="fry-lbl-temp">
+            {[160, 170, 180, 190].map(t => {
+              const isRec = recTemp && !recTemp.conflict && t >= recTemp.min && t <= recTemp.max
+              return (
+                <button key={t} type="button" aria-pressed={oilTemp === t}
+                  className={`${styles.condBtn} ${styles.tempBtn} ${styles['temp' + t]} ${oilTemp === t ? styles.condActive : ''} ${isRec ? styles.tempRecBorder : ''}`}
+                  onClick={() => { setOilTemp(t); setCustomTemp('') }}>
+                  {t}°C
+                </button>
+              )
+            })}
+          </div>
+          {recTemp?.conflict && (
+            <div className={styles.warnNote}>
+              선택한 재료들의 권장 기름 온도가 서로 겹치지 않습니다. 함께 튀기기 어려우니 재료별로 나눠 튀기는 것을 권장합니다.
+            </div>
           )}
-        </span>
-        <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-temp">
-          {[160, 170, 180, 190].map(t => {
-            const isRec = recTemp && !recTemp.conflict && t >= recTemp.min && t <= recTemp.max
-            return (
-              <button key={t} type="button" aria-pressed={oilTemp === t}
-                className={`${styles.condBtn} ${styles.tempBtn} ${styles['temp' + t]} ${oilTemp === t ? styles.condActive : ''} ${isRec ? styles.tempRecBorder : ''}`}
-                onClick={() => { setOilTemp(t); setCustomTemp('') }}>
-                {t}°C
+          <div className={styles.customTempRow}>
+            <input
+              type="number" inputMode="decimal"
+              className={styles.customTempInput}
+              aria-label="기름 온도 직접 입력 (°C)"
+              placeholder="직접 입력"
+              value={customTemp}
+              min={100} max={220} step={1}
+              onChange={e => {
+                setCustomTemp(e.target.value)
+                const v = parseInt(e.target.value, 10)
+                if (!isNaN(v) && v >= 100 && v <= 220) setOilTemp(v)
+              }} />
+            <span style={{ fontSize: 15, color: 'var(--muted)' }}>°C</span>
+          </div>
+          {tempOutOfRange && (
+            <div className={styles.warnNote}>
+              선택한 재료 권장 온도 범위를 벗어납니다. {oilTemp < (recTemp?.min ?? 0) ? '속이 덜 익거나 기름 흡수 증가' : '겉이 타고 속이 덜 익을 위험'} 주의.
+            </div>
+          )}
+        </div>
+
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="fry-lbl-qty">한 번에 넣는 양</span>
+          <div className={styles.chipRow} role="group" aria-labelledby="fry-lbl-qty">
+            {[
+              { k: 'small',  label: '적음 (20%)',  cls: styles.qtySmall },
+              { k: 'medium', label: '보통 (50%)',  cls: '' },
+              { k: 'large',  label: '많음 (80%+)', cls: styles.qtyLarge },
+            ].map(q => (
+              <button key={q.k} type="button" aria-pressed={qty === q.k}
+                className={`${styles.condBtn} ${styles.qtyBtn} ${q.cls} ${qty === q.k ? styles.condActive : ''}`}
+                onClick={() => setQty(q.k as QtyK)}>
+                {q.label}
               </button>
-            )
-          })}
-        </div>
-        {recTemp?.conflict && (
-          <div className={styles.warnNote}>
-            선택한 재료들의 권장 기름 온도가 서로 겹치지 않습니다. 함께 튀기기 어려우니 재료별로 나눠 튀기는 것을 권장합니다.
+            ))}
           </div>
-        )}
-        <div className={styles.customTempRow}>
-          <input
-            type="number" inputMode="decimal"
-            className={styles.customTempInput}
-            aria-label="기름 온도 직접 입력 (°C)"
-            placeholder="직접 입력"
-            value={customTemp}
-            min={100} max={220} step={1}
-            onChange={e => {
-              setCustomTemp(e.target.value)
-              const v = parseInt(e.target.value, 10)
-              if (!isNaN(v) && v >= 100 && v <= 220) setOilTemp(v)
-            }} />
-          <span style={{ fontSize: 15, color: 'var(--muted)' }}>°C</span>
-        </div>
-        {tempOutOfRange && (
-          <div className={styles.warnNote}>
-            선택한 재료 권장 온도 범위를 벗어납니다. {oilTemp < (recTemp?.min ?? 0) ? '속이 덜 익거나 기름 흡수 증가' : '겉이 타고 속이 덜 익을 위험'} 주의.
-          </div>
-        )}
-      </div>
-
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-qty">6. 한 번에 넣는 양</span>
-        <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-qty">
-          {[
-            { k: 'small',  label: '적음 (20%)',  cls: styles.qtySmall },
-            { k: 'medium', label: '보통 (50%)',  cls: '' },
-            { k: 'large',  label: '많음 (80%+)', cls: styles.qtyLarge },
-          ].map(q => (
-            <button key={q.k} type="button" aria-pressed={qty === q.k}
-              className={`${styles.condBtn} ${styles.qtyBtn} ${q.cls} ${qty === q.k ? styles.condActive : ''}`}
-              onClick={() => setQty(q.k as QtyK)}>
-              {q.label}
-            </button>
-          ))}
-        </div>
-        {qty === 'large' && (
-          <div className={styles.warnNote}>
-            많이 넣으면 기름 온도 15~20°C 급락. 시간 +25% 보정됐습니다. 가능하면 나눠서 튀기세요.
-          </div>
-        )}
-      </div>
-
-      <div className={styles.card}>
-        <span className={styles.cardLabel} id="fry-lbl-opt">7. 옵션</span>
-        <div className={styles.optRow} role="group" aria-labelledby="fry-lbl-opt">
-          <label className={styles.optItem}>
-            <input type="checkbox" checked={showAir} onChange={e => setShowAir(e.target.checked)} />
-            에어프라이어 병행 안내 표시
-          </label>
-          <label className={styles.optItem}>
-            <input type="checkbox" checked={showTimer} onChange={e => setShowTimer(e.target.checked)} />
-            카운트다운 타이머 연동
-          </label>
+          {qty === 'large' && (
+            <div className={styles.warnNote}>
+              많이 넣으면 기름 온도 15~20°C 급락. 시간 +25% 보정됐습니다. 가능하면 나눠서 튀기세요.
+            </div>
+          )}
         </div>
       </div>
 
@@ -436,7 +420,7 @@ export default function FryingClient() {
                 <div className={styles.timeBox}>
                   <div className={styles.timeLabel}>1차 튀김</div>
                   <div className={styles.timeValue}>
-                    {fmtSec(t1min)}<span className={styles.timeTilde}>~</span>{fmtSec(t1max)}
+                    <span className={styles.nw}>{fmtSec(t1min)}</span><span className={styles.timeTilde}>~</span><wbr /><span className={styles.nw}>{fmtSec(t1max)}</span>
                   </div>
                 </div>
                 <div className={styles.timeBox}>
@@ -445,7 +429,7 @@ export default function FryingClient() {
                   </div>
                   {d.time2 ? (
                     <div className={styles.timeValue}>
-                      {fmtSec(t2min)}<span className={styles.timeTilde}>~</span>{fmtSec(t2max)}
+                      <span className={styles.nw}>{fmtSec(t2min)}</span><span className={styles.timeTilde}>~</span><wbr /><span className={styles.nw}>{fmtSec(t2max)}</span>
                     </div>
                   ) : (
                     <div className={`${styles.timeValue} ${styles.timeValueAccent}`} style={{ fontSize: 18 }}>
@@ -458,7 +442,7 @@ export default function FryingClient() {
               <div className={styles.totalBox}>
                 <div className={styles.totalLabel}>총 예상 시간{d.secondFry === 'optional' ? ' (1차 기준)' : ''}</div>
                 <div className={styles.totalValue}>
-                  {fmtSec(totMin)} ~ {fmtSec(totMax)}
+                  <span className={styles.nw}>{fmtSec(totMin)}</span> ~ <span className={styles.nw}>{fmtSec(totMax)}</span>
                 </div>
                 {countsSecond && (
                   <div className={styles.totalBreak}>
@@ -590,6 +574,20 @@ export default function FryingClient() {
         </div>
       )}
 
+      {/* 결과 표시 옵션 — 결과 카드의 에어프라이어 안내·타이머 버튼(둘 다 기본 켬) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <span className={styles.secLabel} id="fry-lbl-opt">결과 표시 옵션</span>
+        <div className={styles.optRow} role="group" aria-labelledby="fry-lbl-opt">
+          <label className={styles.optItem}>
+            <input type="checkbox" checked={showAir} onChange={e => setShowAir(e.target.checked)} />
+            에어프라이어 병행 안내 표시
+          </label>
+          <label className={styles.optItem}>
+            <input type="checkbox" checked={showTimer} onChange={e => setShowTimer(e.target.checked)} />
+            카운트다운 타이머 연동
+          </label>
+        </div>
+      </div>
     </div>
   )
 }
