@@ -10,6 +10,7 @@ import {
   type Level,
 } from './hyroxData'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 const STORAGE_KEY = 'youtil_hyrox_v1'
 type Tab = 'predict' | 'target' | 'weights'
@@ -23,6 +24,11 @@ const clampStr = (v: string, max: number): string => {
   const d = v.replace(/[^\d]/g, '')
   if (d === '') return ''
   return String(Math.min(max, parseInt(d, 10)))
+}
+// '썰매 밀기 (Sled Push)' → ['썰매 밀기', 'Sled Push'] — 표 첫 칸에서 영문을 아래 작은 줄로
+const splitParen = (v: string): [string, string] => {
+  const m = v.match(/^(.*?) \((.*)\)$/)
+  return m ? [m[1], m[2]] : [v, '']
 }
 
 export default function HyroxClient() {
@@ -42,6 +48,8 @@ export default function HyroxClient() {
   const [tgtH, setTgtH] = useState('1')
   const [tgtM, setTgtM] = useState('30')
 
+  const [stationsOpen, setStationsOpen] = useState(false)
+
   const [hydrated, setHydrated] = useState(false)
   useEffect(() => {
     try {
@@ -51,13 +59,19 @@ export default function HyroxClient() {
       if (j && typeof j === 'object') {
         const o = j as Record<string, unknown>
         const lv = LEVELS.find(l => l.id === o.level)
+        // 저장된 스테이션·록스존이 레벨 기본값과 다르면 접은 칸을 펼쳐 둔다
+        const preset = LEVEL_PRESETS[lv ? lv.id : 'intermediate']
         /* eslint-disable react-hooks/set-state-in-effect */
         if (lv) setLevel(lv.id)
         if (typeof o.paceMin === 'string') setPaceMin(o.paceMin.replace(/[^\d]/g, ''))
         if (typeof o.paceSec === 'string') setPaceSec(o.paceSec.replace(/[^\d]/g, ''))
-        if (typeof o.roxStr === 'string') setRoxStr(o.roxStr.replace(/[^\d]/g, ''))
+        if (typeof o.roxStr === 'string') {
+          setRoxStr(o.roxStr.replace(/[^\d]/g, ''))
+          if (o.roxStr.replace(/[^\d]/g, '') !== String(preset.roxzoneSec)) setStationsOpen(true)
+        }
         if (o.stationStr && typeof o.stationStr === 'object') {
           const src = o.stationStr as Record<string, unknown>
+          if (STATIONS.some(st => src[st.id] != null && String(src[st.id]).replace(/[^\d]/g, '') !== String(preset.stations[st.id]))) setStationsOpen(true)
           setStationStr(prev => {
             const next = { ...prev }
             for (const st of STATIONS) if (src[st.id] != null) next[st.id] = String(src[st.id]).replace(/[^\d]/g, '')
@@ -112,6 +126,11 @@ export default function HyroxClient() {
     return rows
   }, [runPaceSec, stationSec, roxzoneSec])
 
+  // 접은 스테이션 칸의 요약 — 지금 값이 레벨 기본값 그대로인지
+  const isPreset = STATIONS.every(st => (stationStr[st.id] ?? '') === String(LEVEL_PRESETS[level].stations[st.id]))
+    && roxStr === String(LEVEL_PRESETS[level].roxzoneSec)
+  const levelLabel = LEVELS.find(l => l.id === level)?.label ?? ''
+
   // 목표 역산
   const targetSec = num(tgtH) * 3600 + num(tgtM) * 60
   const reqPace = requiredPace(targetSec, result.stationTotalSec, roxzoneSec)
@@ -162,12 +181,15 @@ export default function HyroxClient() {
             </div>
           </div>
 
-          {/* 스테이션 시간 입력 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>스테이션별 예상 시간</span>
-              <span className={s.cardHint}>초 단위</span>
-            </div>
+          {/* 스테이션 시간 입력 — 레벨을 고르면 채워지는 값이라 접어 둔다(펼치면 약 470px). 기본값과 다르면 펼친 채로 */}
+          <details className={`ui-opts ${s.opts}`} open={stationsOpen} onToggle={e => setStationsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">스테이션·록스존 시간</span>
+              <span className="ui-optsV"><b>{isPreset ? `${levelLabel} 기본값` : '직접 수정'}</b> · 스테이션 <b>{fmtTime(result.stationTotalSec)}</b> · 록스존 <b>{fmtTime(result.roxzoneSec)}</b></span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+            <p className={s.optsNote}>스테이션별 예상 시간 · 초 단위</p>
             <div className={s.stationGrid}>
               {STATIONS.map(st => (
                 <div key={st.id} className={s.stationItem}>
@@ -189,10 +211,12 @@ export default function HyroxClient() {
                 <span className={s.unit}>초</span>
               </div>
             </div>
-            {STATIONS.some(st => (stationSec[st.id] || 0) <= 0) && (
-              <p className={s.zeroWarn} role="status">시간이 0초인 스테이션이 있어 예상 완주 시간이 실제보다 짧게 계산됩니다.</p>
-            )}
-          </div>
+            </div>
+          </details>
+          {/* 접혀 있어도 보이게 접은 칸 밖에 */}
+          {STATIONS.some(st => (stationSec[st.id] || 0) <= 0) && (
+            <p className={s.zeroWarn} role="status">시간이 0초인 스테이션이 있어 예상 완주 시간이 실제보다 짧게 계산됩니다.</p>
+          )}
         </>
       )}
 
@@ -294,28 +318,40 @@ export default function HyroxClient() {
       {tab === 'weights' && (
         <>
           <div className={s.card}>
-            <div className={s.cardLabel}><span>부문별 중량 (개인전)</span></div>
-            <div className={s.tableWrap}>
+            <div className={s.cardLabel}><span>부문별 중량 (개인전)</span><span className={s.cardUnit}>단위 kg</span></div>
+            <div className="tableScroll">
               <table className={s.wTable}>
                 <thead>
                   <tr>
-                    <th scope="col">스테이션</th>
-                    <th scope="col">Open 남</th>
-                    <th scope="col">Open 여</th>
-                    <th scope="col">Pro 남</th>
-                    <th scope="col">Pro 여</th>
+                    <th scope="col" rowSpan={2} className={s.wStation}>스테이션</th>
+                    <th scope="colgroup" colSpan={2}>Open</th>
+                    <th scope="colgroup" colSpan={2}>Pro</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">남</th>
+                    <th scope="col">여</th>
+                    <th scope="col">남</th>
+                    <th scope="col">여</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {WEIGHT_TABLE.map(r => (
-                    <tr key={r.station}>
-                      <td>{r.station}</td>
-                      <td>{r.open_m}</td>
-                      <td>{r.open_f}</td>
-                      <td className={s.wProMale}>{r.pro_m}</td>
-                      <td>{r.pro_f}</td>
-                    </tr>
-                  ))}
+                  {WEIGHT_TABLE.map(r => {
+                    const [name, en] = splitParen(r.station)
+                    return (
+                      <tr key={r.station}>
+                        <td>{name}{en && <span className={s.wSub}>{en}</span>}</td>
+                        {[r.open_m, r.open_f, r.pro_m, r.pro_f].map((v, i) => {
+                          // 단위 kg는 제목으로 — '6kg·100회' → 6 아래 작은 100회 (360px에서 다섯 칸이 한 화면에 들어가게)
+                          const [w, reps] = v.split('·')
+                          return (
+                            <td key={i} className={i === 2 ? s.wProMale : undefined}>
+                              {w.replace(/kg$/, '')}{reps && <span className={s.wSub}>{reps}</span>}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
@@ -324,15 +360,18 @@ export default function HyroxClient() {
 
           <div className={s.card}>
             <div className={s.cardLabel}><span>중량 무관 종목 (공통 규격)</span></div>
-            <div className={s.tableWrap}>
+            <div className="tableScroll">
               <table className={s.wTable}>
                 <tbody>
-                  {FIXED_SPECS.map(r => (
-                    <tr key={r.station}>
-                      <td>{r.station}</td>
-                      <td style={{ textAlign: 'right', fontFamily: 'var(--font-sans)' }}>{r.spec}</td>
-                    </tr>
-                  ))}
+                  {FIXED_SPECS.map(r => {
+                    const [name, en] = splitParen(r.station)
+                    return (
+                      <tr key={r.station}>
+                        <td>{name}{en && <span className={s.wSub}>{en}</span>}</td>
+                        <td className={s.wSpec}>{r.spec}</td>
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
