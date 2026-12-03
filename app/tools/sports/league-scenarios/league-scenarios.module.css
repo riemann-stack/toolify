@@ -86,6 +86,9 @@
   font-family: var(--font-sans); outline: none;
 }
 .teamNameInput:focus { border-color: var(--accent); }
+/* globals.css의 input:not(…){min-width:0}(명시도 0,3,1, 2026-12-02)이 위 min-width:86px를 덮어
+   휴대폰에서 팀 이름 칸이 22px로 줄어 이름이 안 보였다 — 명시도를 한 단계 올려 되살린다 */
+.standTable td input.teamNameInput[type='text'] { min-width: 86px; }
 .numCell {
   width: 44px; box-sizing: border-box; text-align: center;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
