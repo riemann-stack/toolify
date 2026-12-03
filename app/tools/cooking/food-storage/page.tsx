@@ -49,11 +49,10 @@ export default function FoodStoragePage() {
         이 도구는 <strong style={{ color: 'var(--text)' }}>언제까지 보관할 수 있는지(소비 기한 D-day)</strong>를 다룹니다. 냉동한 식재료를 얼마 만에 녹일 수 있는지는 <Link href="/tools/cooking/thawing" style={{ color: 'var(--accent)' }}>해동 시간 계산기</Link>에서 확인하세요.
       </p>
 
-      {/* ── 면책 조항 (상단) ── */}
-      <div style={{ marginBottom: '40px' }}>
+      {/* ── 면책 조항 (상단) — 접힌 한 줄(계산기 위에서는 open 쓰지 않기: 휴대폰 첫 화면에서 입력이 밀림) ── */}
+      <div style={{ marginBottom: '10px' }}>
         <Disclaimer
           variant="default"
-          open
           sources={[
             { label: '식약처 「식품유형별 소비기한 설정 보고서」 — 식품안전나라 소비기한 자료실', href: 'https://www.foodsafetykorea.go.kr/portal/board/board.do?menu_grp=MENU_NEW01&menu_no=4612' },
             { label: '소비기한 표시제 Q&A — 대한민국 정책브리핑', href: 'https://www.korea.kr/news/healthView.do?newsId=148911057' },

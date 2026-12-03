@@ -2,7 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import s from './food-storage.module.css'
 
 /* ────────────────────────────────────────────────
@@ -663,9 +663,9 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
           />
         </div>
 
-        {/* 기준일 라디오 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-basedate-label">기준일</span>
+        {/* 기준일 라디오 — 이름표 왼쪽 + 고르기 한 줄 */}
+        <div className={s.lineGrid}>
+          <span className={s.lineLabel} id="fs-basedate-label">기준일</span>
           <div className={s.radioRow} role="group" aria-labelledby="fs-basedate-label">
             {(['purchase','cook','open'] as BaseDateType[]).map(b => (
               <button
@@ -716,20 +716,17 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
           </div>
         </div>
 
-        {/* 보관 방식 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-storage-label">보관 방식</span>
+        {/* 보관 방식·상태 — 이름표 왼쪽 + 고르기 한 줄 */}
+        <div className={s.lineGrid}>
+          <span className={s.lineLabel} id="fs-storage-label">보관 방식</span>
           <div className={s.storageRow} role="group" aria-labelledby="fs-storage-label">
             <button aria-pressed={storage === 'roomTemp'} className={`${s.storageBtn} ${s.storageBtnRoom}    ${storage === 'roomTemp' ? s.storageBtnActive : ''}`} onClick={() => setStorage('roomTemp')}>실온</button>
             <button aria-pressed={storage === 'fridge'} className={`${s.storageBtn} ${s.storageBtnFridge}  ${storage === 'fridge'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('fridge')}>냉장</button>
             <button aria-pressed={storage === 'freezer'} className={`${s.storageBtn} ${s.storageBtnFreezer} ${storage === 'freezer'  ? s.storageBtnActive : ''}`} onClick={() => setStorage('freezer')}>냉동</button>
             <button aria-pressed={storage === 'kimchi'} className={`${s.storageBtn} ${s.storageBtnKimchi}  ${storage === 'kimchi'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('kimchi')}>김치냉장고</button>
           </div>
-        </div>
 
-        {/* 상태 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-condition-label">상태</span>
+          <span className={s.lineLabel} id="fs-condition-label">상태</span>
           <div className={s.radioRow} role="group" aria-labelledby="fs-condition-label">
             {(['raw','cooked','opened'] as Condition[]).map(c => (
               <button
@@ -810,7 +807,7 @@ function GuideTab() {
                     <th scope="col" style={{ textAlign: 'center' }}>실온</th>
                     <th scope="col" style={{ textAlign: 'center' }}>냉장</th>
                     <th scope="col" style={{ textAlign: 'center' }}>냉동</th>
-                    <th scope="col">주의사항</th>
+                    <th scope="col" className={s.guideWarnCol}>주의사항</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -820,7 +817,8 @@ function GuideTab() {
                     const fridge = info.fridgeRaw ?? info.fridgeCooked
                     const freezer = info.freezerRaw ?? info.freezerCooked
                     return (
-                      <tr key={k} className={dangerous ? s.guideRowDanger : ''}>
+                      <Fragment key={k}>
+                      <tr className={`${dangerous ? s.guideRowDanger : ''} ${info.warning ? s.guideRowHasWarn : ''}`}>
                         <td className={s.guideName}>{info.category}</td>
                         <td className={`${s.guideDays} ${info.roomTemp ? '' : s.guideDaysNone}`}>
                           {info.roomTemp ? `${info.roomTemp}일` : '×'}
@@ -831,8 +829,15 @@ function GuideTab() {
                         <td className={`${s.guideDays} ${freezer ? '' : s.guideDaysNone}`}>
                           {freezer ? (freezer >= 30 ? `${Math.round(freezer/30)}개월` : `${freezer}일`) : '×'}
                         </td>
-                        <td className={s.guideWarning}>{info.warning ?? '-'}</td>
+                        <td className={`${s.guideWarning} ${s.guideWarnCol}`}>{info.warning ?? '-'}</td>
                       </tr>
+                      {/* 휴대폰: 주의사항은 재료 아래 한 줄 전체 폭(좁은 다섯째 칸에서 여러 줄로 쪼개지지 않게) */}
+                      {info.warning && (
+                        <tr className={`${s.guideWarnRow} ${dangerous ? s.guideRowDanger : ''}`}>
+                          <td className={s.guideWarning} colSpan={4}>{info.warning}</td>
+                        </tr>
+                      )}
+                      </Fragment>
                     )
                   })}
                 </tbody>
