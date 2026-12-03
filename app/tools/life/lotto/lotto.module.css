@@ -221,6 +221,7 @@
 }
 @media (max-width: 480px) { .numGrid { grid-template-columns: repeat(7, 1fr); } }
 .numCell {
+  position: relative;
   aspect-ratio: 1;
   min-height: 0; /* 터치 기기 button min-height 44(globals.css)가 7칸×44px로 360px 화면을 넘겨 잘리던 문제 — 칸 너비로 정사각형 */
   background: var(--bg3);
@@ -239,6 +240,8 @@
 }@media (hover: hover) {
   .numCell:hover { border-color: var(--border-hover); transform: scale(1.05); }
 }
+/* 누름 영역 — 칸 사이 4px의 절반씩(390px 42 → 46px, 360px 38 → 42px) */
+.numCell::after { content: ''; position: absolute; inset: -2px; }
 .numCellFixed { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 2px rgba(14,165,233,0.20); }
 .numCellExcluded { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.40); color: var(--red-600); text-decoration: line-through; }
 .numLegend {
