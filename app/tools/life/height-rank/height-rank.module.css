@@ -13,16 +13,16 @@
 .genderBtn {
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
   font-size: 15px; font-weight: 700; padding: 10px 4px; border-radius: var(--radius-s);
-  cursor: pointer; font-family: inherit;
+  cursor: pointer; font-family: inherit; min-height: 44px;
 }
 
 /* 연령대 */
+/* 360px에서도 4칸(버튼 약 72px · '20~24세' 약 56px) — 2칸으로 접으면 4줄이 되어 결과가 첫 화면 밖으로 밀린다 */
 .bandGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-@media (max-width: 420px) { .bandGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bandBtn {
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
-  font-size: 14px; font-weight: 600; padding: 8px 2px; border-radius: var(--radius-s);
-  cursor: pointer; font-family: inherit; min-width: 0; white-space: nowrap;
+  font-size: 14px; font-weight: 600; padding: 6px 2px; border-radius: var(--radius-s);
+  cursor: pointer; font-family: inherit; min-width: 0; white-space: nowrap; min-height: 44px;
 }
 
 /* 키 입력 */
@@ -41,7 +41,7 @@
 .resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 20px; text-align: center; }
 .resultLabel { font-size: 15px; color: var(--muted); margin: 0 0 4px; }
 .hero { font-family: var(--font-num); font-size: clamp(38px, 9.5vw, 62px); font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.02em; color: var(--accent-ink); }
-.heroUnit { font-size: 0.5em; font-weight: 700; color: var(--muted); margin-left: 0.06em; }
+.heroUnit { font-size: 0.5em; font-weight: 500; color: var(--muted); margin-left: 0.06em; }
 .resultSub { font-size: 15px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
 .resultSub strong { color: var(--text); }
 .emptyNote { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 8px 0 0; }
@@ -49,11 +49,14 @@
 
 .curveBox { margin-top: 16px; }
 .curve { width: 100%; height: auto; display: block; }
+/* 눈금 글자 — SVG 안 글자는 화면 폭에 따라 7px 아래로 줄어 HTML로 둔다(left %는 SVG 눈금 위치) */
+.ticks { position: relative; height: 20px; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .curveNote { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 
 /* 연령대 비교 */
 .acrossGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-@media (max-width: 480px) { .acrossGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .acrossGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .acrossItem {
   display: flex; flex-direction: column; gap: 2px; align-items: center;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
