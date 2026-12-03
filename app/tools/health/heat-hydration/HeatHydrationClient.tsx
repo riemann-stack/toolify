@@ -53,73 +53,75 @@ export default function HeatHydrationClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 체중 */}
-      <div className={s.card}>
-        <label className={s.fieldLabel} htmlFor="hy-weight">체중</label>
-        <div className={s.inputRow}>
-          <input id="hy-weight" type="number" inputMode="decimal" min={0} step={1}
-            className={s.input} value={weight}
-            onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
-          <span className={s.unit}>kg</span>
-        </div>
-      </div>
-
-      {/* 활동 상황 */}
-      <div className={s.card}>
-        <p className={s.groupLabel}>오늘의 활동</p>
-        <div className={s.btnCol}>
-          {ACTIVITIES.map((a) => (
-            <button key={a.id} type="button"
-              aria-pressed={activityId === a.id}
-              className={`${s.optBtn} ${activityId === a.id ? s.optBtnActive : ''}`}
-              onClick={() => setActivityId(a.id)}>
-              <span className={s.optName}>{a.name}</span>
-              <span className={s.optNote}>{a.desc}</span>
-            </button>
-          ))}
-        </div>
-        {activity.needHours && (
-          <div className={s.hoursRow}>
-            <label className={s.hoursLabel} htmlFor="hy-hours">야외·활동 시간</label>
-            <div className={s.hoursInputWrap}>
-              <input id="hy-hours" type="number" inputMode="decimal" min={0} max={16} step={0.5}
-                className={s.hoursInput} value={hours}
-                onChange={(e) => setHours(e.target.value)} aria-label="야외·활동 시간(시간)"
-                aria-invalid={hoursOver || undefined} aria-describedby={hoursOver ? 'hy-hours-err' : undefined} />
-              <span className={s.hoursUnit}>시간</span>
-            </div>
+      {/* 입력 카드 한 장 — 체중 · 오늘의 활동 · 폭염 단계 · 수분 제한(구분선 섹션) */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <div className={s.lineRow}>
+          <label className={s.lineLabel} htmlFor="hy-weight">체중</label>
+          <div className={s.inputRow}>
+            <input id="hy-weight" type="number" inputMode="decimal" min={0} step={1}
+              className={s.input} value={weight}
+              onChange={(e) => setWeight(e.target.value)} aria-label="체중(kg)" />
+            <span className={s.unit}>kg</span>
           </div>
-        )}
-        {activity.needHours && hoursOver && (
-          <p id="hy-hours-err" className={s.stageCriteria}>하루 활동 시간은 최대 {HOURS_MAX}시간까지만 반영합니다.</p>
-        )}
-      </div>
-
-      {/* 폭염 단계 */}
-      <div className={s.card}>
-        <p className={s.groupLabel}>폭염 특보 단계 <span className={s.groupSub}>(기상청 2026 개편)</span></p>
-        <div className={s.stageGrid}>
-          {HEAT_STAGES.map((h) => (
-            <button key={h.id} type="button"
-              aria-pressed={stageId === h.id}
-              className={`${s.stageBtn} ${stageId === h.id ? s.stageBtnActive : ''} ${s['stage_' + h.id]}`}
-              onClick={() => setStageId(h.id)}>
-              {h.name}
-            </button>
-          ))}
         </div>
-        <p className={s.stageCriteria}>{stage.criteria}</p>
-      </div>
 
-      {/* 취약군 */}
-      <div className={s.card}>
-        <label className={s.checkRow}>
-          <input type="checkbox" checked={restricted}
-            onChange={(e) => setRestricted(e.target.checked)} className={s.check} />
-          <span className={s.checkText}>
-            <strong>수분 제한이 필요할 수 있어요</strong> — {RESTRICT_CONDITIONS.join(' · ')} 중 하나에 해당
-          </span>
-        </label>
+        {/* 활동 상황 — 이름과 설명을 한 줄에 */}
+        <div className={s.sec}>
+          <p className={s.groupLabel}>오늘의 활동</p>
+          <div className={s.btnCol}>
+            {ACTIVITIES.map((a) => (
+              <button key={a.id} type="button"
+                aria-pressed={activityId === a.id}
+                className={`${s.optBtn} ${activityId === a.id ? s.optBtnActive : ''}`}
+                onClick={() => setActivityId(a.id)}>
+                <span className={s.optName}>{a.name}</span>
+                <span className={s.optNote}>{a.desc}</span>
+              </button>
+            ))}
+          </div>
+          {activity.needHours && (
+            <div className={s.hoursRow}>
+              <label className={s.hoursLabel} htmlFor="hy-hours">야외·활동 시간</label>
+              <div className={s.hoursInputWrap}>
+                <input id="hy-hours" type="number" inputMode="decimal" min={0} max={16} step={0.5}
+                  className={s.hoursInput} value={hours}
+                  onChange={(e) => setHours(e.target.value)} aria-label="야외·활동 시간(시간)"
+                  aria-invalid={hoursOver || undefined} aria-describedby={hoursOver ? 'hy-hours-err' : undefined} />
+                <span className={s.hoursUnit}>시간</span>
+              </div>
+            </div>
+          )}
+          {activity.needHours && hoursOver && (
+            <p id="hy-hours-err" className={s.stageCriteria}>하루 활동 시간은 최대 {HOURS_MAX}시간까지만 반영합니다.</p>
+          )}
+        </div>
+
+        {/* 폭염 단계 */}
+        <div className={s.sec}>
+          <p className={s.groupLabel}>폭염 특보 단계 <span className={s.groupSub}>(기상청 2026 개편)</span></p>
+          <div className={s.stageGrid}>
+            {HEAT_STAGES.map((h) => (
+              <button key={h.id} type="button"
+                aria-pressed={stageId === h.id}
+                className={`${s.stageBtn} ${stageId === h.id ? s.stageBtnActive : ''} ${s['stage_' + h.id]}`}
+                onClick={() => setStageId(h.id)}>
+                {h.name}
+              </button>
+            ))}
+          </div>
+          <p className={s.stageCriteria}>{stage.criteria}</p>
+        </div>
+
+        {/* 취약군 */}
+        <div className={s.sec}>
+          <label className={s.checkRow}>
+            <input type="checkbox" checked={restricted}
+              onChange={(e) => setRestricted(e.target.checked)} className={s.check} />
+            <span className={s.checkText}>
+              <strong>수분 제한이 필요할 수 있어요</strong> — {RESTRICT_CONDITIONS.join(' · ')} 중 하나에 해당
+            </span>
+          </label>
+        </div>
       </div>
 
       {/* 결과 */}
@@ -256,7 +258,7 @@ export default function HeatHydrationClient() {
             <p id="hy-mhours-err" className={s.measureWarn}>운동 시간은 {MEASURE_HOURS_MIN}~{MEASURE_HOURS_MAX}시간 사이로 입력하세요.</p>
           )}
           {sweatRate && (
-            <div className={s.measureResult} role="status">
+            <div className={s.measureResult} aria-live="polite">
               시간당 발한율 <strong>{fmt(sweatRate.rate, 2)} L/h</strong>
               <span className={s.measureResultSub}>총 {fmt(sweatRate.total, 2)}L 손실 · 운동 {measureHoursNum}시간 기준</span>
               {sweatRate.rate > 2 && <span className={s.measureWarn}>발한율이 매우 높습니다 — 무리한 활동은 피하고 자주 보충하세요.</span>}
