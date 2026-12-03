@@ -130,8 +130,8 @@
 
 .gridTwo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .gridTwo { grid-template-columns: 1fr; } }
-.gridThree { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-@media (max-width: 480px) { .gridThree { grid-template-columns: 1fr; } }
+/* 칸 폭으로 단 수를 정한다 — 화면 폭 기준 3단은 펼친 화면(867px, 옆 레일)에서 이름 칸이 39px로 찌그러졌다 */
+.gridThree { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 
 .sliderRow {
   display: flex;
@@ -154,10 +154,9 @@
 /* ── 프리셋 ── */
 .presetRow {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) { .presetRow { grid-template-columns: 1fr; } }
 .presetBtn {
   background: var(--bg3);
   border: 1px solid var(--border);

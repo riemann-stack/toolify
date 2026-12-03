@@ -843,7 +843,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.meaningCard strong { color: var(--cyan-600); font-family: var(--font-sans); font-weight: 700; }
+.meaningCard strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; } /* 14% 청록 바탕 위 청록 글자는 3.95:1 — 잉크를 섞어 4.5:1 이상 */
 
 /* 결과 그리드 (CharCount 합계 4열) */
 .summaryGrid {
