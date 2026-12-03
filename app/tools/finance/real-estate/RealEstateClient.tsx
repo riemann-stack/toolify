@@ -328,7 +328,10 @@ export default function RealEstateClient() {
           <span>매물 정보</span>
         </div>
 
-        <label htmlFor="re-price" className={styles.subLabel}>매입가</label>
+        <div className={styles.fieldHead}>
+          <label htmlFor="re-price" className={styles.subLabel}>매입가</label>
+          {price > 0 && <span className={styles.headVal}>약 <b>{fmtKRW(price)}</b></span>}
+        </div>
         <div className={styles.inputRow}>
           <input id="re-price"
             className={styles.numInput}
@@ -339,11 +342,11 @@ export default function RealEstateClient() {
           />
           <span className={styles.unit}>원</span>
         </div>
-        {inlineKRW(price, true)}
 
-        <div style={{ height: 14 }} />
-
-        <label htmlFor="re-sale-price" className={styles.subLabel}>매도 예상가</label>
+        <div className={`${styles.fieldHead} ${styles.fieldGap}`}>
+          <label htmlFor="re-sale-price" className={styles.subLabel}>매도 예상가</label>
+          {salePrice > 0 && <span className={styles.headVal}>약 <b>{fmtKRW(salePrice)}</b></span>}
+        </div>
         <div className={styles.inputRow}>
           <input id="re-sale-price"
             className={styles.numInput}
@@ -354,11 +357,9 @@ export default function RealEstateClient() {
           />
           <span className={styles.unit}>원</span>
         </div>
-        {inlineKRW(salePrice, true)}
 
-        <div style={{ height: 14 }} />
-
-        <label htmlFor="re-hold-months" className={styles.subLabel}>보유 기간 (개월)</label>
+        <label htmlFor="re-hold-months" className={`${styles.subLabel} ${styles.fieldGap}`}>보유 기간 (개월)</label>
+        <div className={styles.holdRow}>
         <div className={styles.inputRow}>
           <input id="re-hold-months"
             className={styles.numInput}
@@ -371,6 +372,21 @@ export default function RealEstateClient() {
           />
           <span className={styles.unit}>개월</span>
         </div>
+        <div className={styles.holdPills} role="group" aria-label="보유 기간 빠른 선택 (개월)">
+          {[12, 24, 36, 60].map(m => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={holdMonths === m}
+              aria-label={`${m}개월`}
+              className={`${styles.pill} ${holdMonths === m ? styles.pillActive : ''}`}
+              onClick={() => setHoldMonths(m)}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+        </div>
         <div className={styles.sliderRow}>
           <input
             className={styles.slider}
@@ -382,37 +398,26 @@ export default function RealEstateClient() {
             onChange={e => setHoldMonths(Number(e.target.value))}
           />
         </div>
-        <div className={styles.pills} role="group" aria-label="보유 기간 빠른 선택">
-          {[12, 24, 36, 60].map(m => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={holdMonths === m}
-              className={`${styles.pill} ${holdMonths === m ? styles.pillActive : ''}`}
-              onClick={() => setHoldMonths(m)}
-            >
-              {m}개월
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* ── 대출 카드 ── */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>
-          <span>대출</span>
-          <span className={styles.cardLabelHint}>LTV·금리 (이자만 납부 가정)</span>
-        </div>
-
-        <div className={styles.miniToggle} role="group" aria-label="대출 입력 방식">
+        <div className={`${styles.cardLabel} ${styles.cardLabelCtl}`}>
+          <span>대출 <span className={styles.cardLabelHint}>이자만 납부 가정</span></span>
+          <div className={styles.miniToggle} role="group" aria-label="대출 입력 방식">
           <button type="button" aria-pressed={loanMode === 'ltv'} className={`${styles.miniBtn} ${loanMode === 'ltv' ? styles.miniActive : ''}`} onClick={() => setLoanMode('ltv')}>LTV(%)</button>
           <button type="button" aria-pressed={loanMode === 'amount'} className={`${styles.miniBtn} ${loanMode === 'amount' ? styles.miniActive : ''}`} onClick={() => setLoanMode('amount')}>직접 금액</button>
+          </div>
         </div>
 
         {loanMode === 'ltv' ? (
           <>
+            <div className={styles.fieldHead}>
+              <label htmlFor="re-ltv" className={styles.subLabel}>LTV (%)</label>
+              <span className={styles.headVal}>대출금 <b>{fmtKRW(loan)}</b></span>
+            </div>
             <div className={styles.inputRow}>
-              <input
+              <input id="re-ltv"
                 className={styles.numInput}
                 type="number" inputMode="decimal"
                 min={0}
@@ -423,10 +428,6 @@ export default function RealEstateClient() {
                 style={{ maxWidth: 140 }}
               />
               <span className={styles.unit}>%</span>
-            </div>
-            <div className={styles.autoResult} style={{ marginTop: 10 }}>
-              <span>대출금</span>
-              <strong>{fmtKRW(loan)}</strong>
             </div>
             <div className={styles.ltvGrid} role="group" aria-label="LTV 빠른 선택">
               {[
@@ -450,23 +451,29 @@ export default function RealEstateClient() {
             </div>
           </>
         ) : (
-          <div className={styles.inputRow}>
-            <input
-              className={styles.numInput}
-              type="text"
-              inputMode="numeric"
-              aria-label="대출 금액 (원)"
-              value={displayDigits(loanStr)}
-              onChange={e => setLoanStr(e.target.value.replace(/[^0-9]/g, ''))}
-            />
-            <span className={styles.unit}>원</span>
-          </div>
+          <>
+            <div className={styles.fieldHead}>
+              <label htmlFor="re-loan-amount" className={styles.subLabel}>대출 금액</label>
+              {parseNum(loanStr) > 0 && <span className={styles.headVal}>약 <b>{fmtKRW(parseNum(loanStr))}</b></span>}
+            </div>
+            <div className={styles.inputRow}>
+              <input id="re-loan-amount"
+                className={styles.numInput}
+                type="text"
+                inputMode="numeric"
+                aria-label="대출 금액 (원)"
+                value={displayDigits(loanStr)}
+                onChange={e => setLoanStr(e.target.value.replace(/[^0-9]/g, ''))}
+              />
+              <span className={styles.unit}>원</span>
+            </div>
+          </>
         )}
-        {loanMode === 'amount' && inlineKRW(parseNum(loanStr), true)}
 
-        <div style={{ height: 14 }} />
-
-        <label htmlFor="re-loan-rate" className={styles.subLabel}>대출 금리 (%/년)</label>
+        <div className={`${styles.fieldHead} ${styles.fieldGap}`}>
+          <label htmlFor="re-loan-rate" className={styles.subLabel}>대출 금리 (%/년)</label>
+          <span className={styles.headVal}>{holdMonths}개월 누적 이자 <b>{fmtKRW(totalInterest)}</b></span>
+        </div>
         <div className={styles.inputRow}>
           <input id="re-loan-rate"
             className={styles.smallInput}
@@ -478,30 +485,23 @@ export default function RealEstateClient() {
           />
           <span className={styles.unit}>%</span>
         </div>
-
-        <div className={styles.autoResult} style={{ marginTop: 12 }}>
-          <span>{holdMonths}개월 누적 이자 (이자만 납부 가정)</span>
-          <strong>{fmtKRW(totalInterest)}</strong>
-        </div>
       </div>
 
       {/* ── 취득세 카드 ── */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>
+        <div className={`${styles.cardLabel} ${styles.cardLabelCtl}`}>
           <span>취득세</span>
-          <span className={styles.cardLabelHint}>지방교육세·농특세 포함</span>
-        </div>
-
-        <div className={styles.miniToggle} role="group" aria-label="취득세 입력 방식">
-          <button type="button" aria-pressed={acqMode === 'auto'} className={`${styles.miniBtn} ${acqMode === 'auto' ? styles.miniActive : ''}`} onClick={() => setAcqMode('auto')}>자동 계산</button>
-          <button type="button" aria-pressed={acqMode === 'manual'} className={`${styles.miniBtn} ${acqMode === 'manual' ? styles.miniActive : ''}`} onClick={() => setAcqMode('manual')}>직접 입력</button>
+          <div className={styles.miniToggle} role="group" aria-label="취득세 입력 방식">
+            <button type="button" aria-pressed={acqMode === 'auto'} className={`${styles.miniBtn} ${acqMode === 'auto' ? styles.miniActive : ''}`} onClick={() => setAcqMode('auto')}>자동 계산</button>
+            <button type="button" aria-pressed={acqMode === 'manual'} className={`${styles.miniBtn} ${acqMode === 'manual' ? styles.miniActive : ''}`} onClick={() => setAcqMode('manual')}>직접 입력</button>
+          </div>
         </div>
 
         {acqMode === 'auto' ? (
           <>
             <div className={styles.acqGroup}>
               <span className={styles.subLabel}>취득 대상</span>
-              <div className={styles.toggleGrid2} role="group" aria-label="취득 대상">
+              <div className={`${styles.toggleGrid2} ${styles.targetGrid}`} role="group" aria-label="취득 대상">
                 {([
                   { id: 'house', label: '주택' },
                   { id: 'non',   label: '비주거 (상가·오피스텔·토지)' },
@@ -527,7 +527,7 @@ export default function RealEstateClient() {
               <>
                 <div className={styles.acqGroup}>
                   <span className={styles.subLabel}>취득 후 세대 보유 주택 수 (이번 주택 포함)</span>
-                  <div className={styles.toggleGrid4} role="group" aria-label="취득 후 주택 수">
+                  <div className={`${styles.toggleGrid4} ${styles.oneRow4}`} role="group" aria-label="취득 후 주택 수">
                     {HOME_COUNT_OPTIONS.map(o => (
                       <button
                         key={o.n}
@@ -542,44 +542,40 @@ export default function RealEstateClient() {
                   </div>
                 </div>
 
-                <div className={styles.acqGroup}>
-                  <span className={styles.subLabel}>취득 주택 소재지</span>
-                  <div className={styles.toggleGrid2} role="group" aria-label="취득 주택 소재지">
-                    {[
-                      { v: false, label: '비조정지역' },
-                      { v: true,  label: '조정대상지역' },
-                    ].map(o => (
-                      <button
-                        key={o.label}
-                        type="button"
-                        aria-pressed={adjusted === o.v}
-                        className={`${styles.toggleBtn} ${adjusted === o.v ? styles.toggleActive : ''}`}
-                        onClick={() => setAdjusted(o.v)}
-                      >
-                        {o.label}
-                      </button>
-                    ))}
-                  </div>
+                <div className={styles.inlineGroup} role="group" aria-label="취득 주택 소재지">
+                  <span className={styles.inlineLabel} aria-hidden="true">소재지</span>
+                  {[
+                    { v: false, label: '비조정지역' },
+                    { v: true,  label: '조정대상지역' },
+                  ].map(o => (
+                    <button
+                      key={o.label}
+                      type="button"
+                      aria-pressed={adjusted === o.v}
+                      className={`${styles.toggleBtn} ${adjusted === o.v ? styles.toggleActive : ''}`}
+                      onClick={() => setAdjusted(o.v)}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
                 </div>
 
-                <div className={styles.acqGroup}>
-                  <span className={styles.subLabel}>전용면적</span>
-                  <div className={styles.toggleGrid2} role="group" aria-label="전용면적">
-                    {[
-                      { v: false, label: '85㎡ 이하' },
-                      { v: true,  label: '85㎡ 초과' },
-                    ].map(o => (
-                      <button
-                        key={o.label}
-                        type="button"
-                        aria-pressed={over85 === o.v}
-                        className={`${styles.toggleBtn} ${over85 === o.v ? styles.toggleActive : ''}`}
-                        onClick={() => setOver85(o.v)}
-                      >
-                        {o.label}
-                      </button>
-                    ))}
-                  </div>
+                <div className={styles.inlineGroup} role="group" aria-label="전용면적">
+                  <span className={styles.inlineLabel} aria-hidden="true">전용면적</span>
+                  {[
+                    { v: false, label: '85㎡ 이하' },
+                    { v: true,  label: '85㎡ 초과' },
+                  ].map(o => (
+                    <button
+                      key={o.label}
+                      type="button"
+                      aria-pressed={over85 === o.v}
+                      className={`${styles.toggleBtn} ${over85 === o.v ? styles.toggleActive : ''}`}
+                      onClick={() => setOver85(o.v)}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
                 </div>
 
                 {surchargeCombo && (
@@ -624,36 +620,40 @@ export default function RealEstateClient() {
             </p>
           </>
         ) : (
-          <div className={styles.inputRow}>
-            <input
-              className={styles.numInput}
-              type="text"
-              inputMode="numeric"
-              aria-label="취득세 합계 직접 입력 (원)"
-              value={displayDigits(acqStr)}
-              onChange={e => setAcqStr(e.target.value.replace(/[^0-9]/g, ''))}
-            />
-            <span className={styles.unit}>원</span>
-          </div>
+          <>
+            <div className={styles.inputRow}>
+              <input
+                className={styles.numInput}
+                type="text"
+                inputMode="numeric"
+                aria-label="취득세 합계 직접 입력 (원)"
+                value={displayDigits(acqStr)}
+                onChange={e => setAcqStr(e.target.value.replace(/[^0-9]/g, ''))}
+              />
+              <span className={styles.unit}>원</span>
+            </div>
+            <p className={styles.acqDetail}>지방교육세·농어촌특별세까지 더한 합계</p>
+          </>
         )}
       </div>
 
       {/* ── 중개수수료 카드 ── */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>
+        <div className={`${styles.cardLabel} ${styles.cardLabelCtl}`}>
           <span>중개수수료</span>
-          <span className={styles.cardLabelHint}>{brokerMode === 'auto' ? `${brokerPropertyHint(brokerProp)} · ` : ''}매수·매도 별도</span>
-        </div>
-
-        <div className={styles.miniToggle} role="group" aria-label="중개수수료 입력 방식">
-          <button type="button" aria-pressed={brokerMode === 'auto'} className={`${styles.miniBtn} ${brokerMode === 'auto' ? styles.miniActive : ''}`} onClick={() => setBrokerMode('auto')}>자동 계산</button>
-          <button type="button" aria-pressed={brokerMode === 'manual'} className={`${styles.miniBtn} ${brokerMode === 'manual' ? styles.miniActive : ''}`} onClick={() => setBrokerMode('manual')}>직접 입력</button>
+          <div className={styles.miniToggle} role="group" aria-label="중개수수료 입력 방식">
+            <button type="button" aria-pressed={brokerMode === 'auto'} className={`${styles.miniBtn} ${brokerMode === 'auto' ? styles.miniActive : ''}`} onClick={() => setBrokerMode('auto')}>자동 계산</button>
+            <button type="button" aria-pressed={brokerMode === 'manual'} className={`${styles.miniBtn} ${brokerMode === 'manual' ? styles.miniActive : ''}`} onClick={() => setBrokerMode('manual')}>직접 입력</button>
+          </div>
         </div>
 
         {brokerMode === 'auto' ? (
           <>
             <div className={styles.acqGroup}>
-              <span className={styles.subLabel}>중개 대상</span>
+              <div className={styles.fieldHead}>
+                <span className={styles.subLabel}>중개 대상</span>
+                <span className={styles.headNote}>{brokerPropertyHint(brokerProp)} · 매수·매도 별도</span>
+              </div>
               <div className={styles.toggleGrid3} role="group" aria-label="중개 대상">
                 {BROKER_PROPERTY_OPTIONS.map(o => (
                   <button
@@ -673,13 +673,15 @@ export default function RealEstateClient() {
                 </p>
               )}
             </div>
-            <div className={styles.autoResult} style={{ marginBottom: 8 }}>
-              <span>매수 중개수수료</span>
-              <strong>{fmtKRW(brokerBuyAuto)}</strong>
-            </div>
-            <div className={styles.autoResult}>
-              <span>매도 중개수수료</span>
-              <strong>{fmtKRW(brokerSellAuto)}</strong>
+            <div className={styles.autoPair}>
+              <div className={styles.autoResult}>
+                <span>매수 중개수수료</span>
+                <strong>{fmtKRW(brokerBuyAuto)}</strong>
+              </div>
+              <div className={styles.autoResult}>
+                <span>매도 중개수수료</span>
+                <strong>{fmtKRW(brokerSellAuto)}</strong>
+              </div>
             </div>
           </>
         ) : (
@@ -1046,6 +1048,7 @@ export default function RealEstateClient() {
           <span>대출 레버리지 효과</span>
           <span className={styles.cardLabelHint}>대출 사용 vs 전액 현금</span>
         </div>
+        <div className="tableScroll">
         <table className={styles.leverageTable}>
           <thead>
             <tr><th scope="col"></th><th scope="col">대출 사용</th><th scope="col">전액 현금</th></tr>
@@ -1062,7 +1065,7 @@ export default function RealEstateClient() {
               <td>{allCashCompare.profit >= 0 ? '+' : ''}{fmtKRW(allCashCompare.profit)}</td>
             </tr>
             <tr className={styles.roeRow}>
-              <td>자기자본 수익률 (ROE)</td>
+              <td><abbr title="자기자본 수익률">ROE</abbr></td>
               <td>
                 {fmtPct(roe)}
                 {leverageMultiplier > 1.05 && allCashCompare.roe > 0 && (
@@ -1073,6 +1076,7 @@ export default function RealEstateClient() {
             </tr>
           </tbody>
         </table>
+        </div>
 
         {loan > 0 && equityPositive && allCashCompare.roe > 0 && (
           <div className={styles.leverageNote}>
