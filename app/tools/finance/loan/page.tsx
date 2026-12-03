@@ -151,7 +151,7 @@ export default function LoanPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/loan">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />대출이자 계산기
+        <ToolIconBadge href="/tools/finance/loan" />대출이자 계산기
       </h1>
       <p className="tp-lead">
         원리금균등·원금균등부터 갈아타기·중도상환·금리 변동까지 — <strong style={{ color: 'var(--text)' }}>매달 얼마 나갈지</strong> 정확하게.

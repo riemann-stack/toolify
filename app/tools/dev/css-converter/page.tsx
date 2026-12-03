@@ -105,7 +105,7 @@ export default function CssConverterPage() {
   return (
     <ToolPage width={760} slug="/tools/dev/css-converter">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />CSS 단위 변환기
+        <ToolIconBadge href="/tools/dev/css-converter" />CSS 단위 변환기
       </h1>
       <p className="tp-lead">
         px·rem·em 변환 + <strong style={{ color: 'var(--text)' }}>clamp()·aspect-ratio 자동 생성</strong>.

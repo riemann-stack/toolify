@@ -75,7 +75,7 @@ export default function VentilationPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/ventilation">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />환기량 계산기
+        <ToolIconBadge href="/tools/interior/ventilation" />환기량 계산기
       </h1>
       <p className="tp-lead">
         공간 부피·인원으로 필요 환기량 + <strong style={{ color: 'var(--text)' }}>공기청정기 CADR 매칭</strong>과 창문 환기 시간.

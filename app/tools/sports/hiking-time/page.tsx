@@ -110,7 +110,7 @@ export default function HikingTimePage() {
   return (
     <ToolPage width={880} slug="/tools/sports/hiking-time">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />등산 시간 계산기
+        <ToolIconBadge href="/tools/sports/hiking-time" />등산 시간 계산기
       </h1>
       <p className="tp-lead">
         한국 100대 명산 35+ 프리셋 + 체력·날씨 보정. <strong style={{ color: 'var(--text)' }}>일몰 전 하산</strong> 자동 진단.

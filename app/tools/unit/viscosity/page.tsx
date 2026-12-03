@@ -88,7 +88,7 @@ export default function ViscosityPage() {
   return (
     <ToolPage width={880} slug="/tools/unit/viscosity">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />점도(Viscosity) 변환기
+        <ToolIconBadge href="/tools/unit/viscosity" />점도(Viscosity) 변환기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>cP·cSt·SUS·Pa·s</strong> 동시 환산 + SAE J300 엔진오일·ISO VG 산업 윤활유 매칭. 자동차 DIY·정비용.

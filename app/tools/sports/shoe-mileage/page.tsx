@@ -70,7 +70,7 @@ export default function ShoeMileagePage() {
   return (
     <ToolPage width={760} slug="/tools/sports/shoe-mileage">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />러닝화 수명 계산기
+        <ToolIconBadge href="/tools/sports/shoe-mileage" />러닝화 수명 계산기
       </h1>
       <p className="tp-lead">
         주간 거리·체중·소재로 <strong style={{ color: 'var(--text)' }}>러닝화 예상 수명(km)과 교체 예상일</strong> + 로테이션 연장 효과.

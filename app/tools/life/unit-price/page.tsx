@@ -129,7 +129,7 @@ export default function UnitPricePage() {
   return (
     <ToolPage width={760} slug="/tools/life/unit-price">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />단가 비교 계산기
+        <ToolIconBadge href="/tools/life/unit-price" />단가 비교 계산기
       </h1>
       <p className="tp-lead">
         마트·편의점·코스트코 가격을 <strong style={{ color: 'var(--text)' }}>1ml·1g·1개당 실질 단가</strong>로 즉시. 1+1·2+1도 정확히.

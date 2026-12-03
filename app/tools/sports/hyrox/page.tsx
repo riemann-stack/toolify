@@ -87,7 +87,7 @@ export default function HyroxPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/hyrox">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />하이록스(HYROX) 계산기
+        <ToolIconBadge href="/tools/sports/hyrox" />하이록스(HYROX) 계산기
       </h1>
       <p className="tp-lead">
         8km 런 + 8개 스테이션 + 록스존을 합쳐 <strong style={{ color: 'var(--text)' }}>완주 시간을 예측</strong>하고,

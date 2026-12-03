@@ -160,7 +160,7 @@ export default function ConverterPage() {
   return (
     <ToolPage width={760} slug="/tools/unit/converter">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />단위 변환기
+        <ToolIconBadge href="/tools/unit/converter" />단위 변환기
       </h1>
       <p className="tp-lead">
         길이·면적·무게·부피·온도부터 압력·토크·당도·농도·기울기까지 <strong style={{ color: 'var(--text)' }}>14가지 분야</strong>를 한 곳에서.

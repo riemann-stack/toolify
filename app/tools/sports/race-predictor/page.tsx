@@ -129,7 +129,7 @@ export default function RacePredictorPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/race-predictor">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />마라톤 기록 계산기
+        <ToolIconBadge href="/tools/sports/race-predictor" />마라톤 기록 계산기
       </h1>
       <p className="tp-lead">
         5km·10km·하프 기록으로 <strong style={{ color: 'var(--text)' }}>풀코스 예상 시간</strong> + 기온·고도·연령 자동 보정.

@@ -50,7 +50,7 @@ export default function Base64Page() {
   return (
     <ToolPage width={760} slug="/tools/dev/base64">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />Base64 인코더/디코더
+        <ToolIconBadge href="/tools/dev/base64" />Base64 인코더/디코더
       </h1>
       <p className="tp-lead">
         텍스트 ↔ Base64 <strong style={{ color: 'var(--text)' }}>즉시 변환</strong> + URL 안전 모드.

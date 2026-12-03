@@ -107,7 +107,7 @@ export default function TeaPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/tea">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />차 우리기 계산기
+        <ToolIconBadge href="/tools/cooking/tea" />차 우리기 계산기
       </h1>
       <p className="tp-lead">
         녹차·말차·우롱·홍차·보이·허브 9종 + 온도/시간/비율 + <strong style={{ color: 'var(--text)' }}>냉침 모드와 떫음 게이지</strong>.

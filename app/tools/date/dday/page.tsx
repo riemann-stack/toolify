@@ -83,7 +83,7 @@ export default function DdayPage() {
   return (
     <ToolPage width={880} slug="/tools/date/dday">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />D-Day 계산기
+        <ToolIconBadge href="/tools/date/dday" />D-Day 계산기
       </h1>
       <p className="tp-lead">
         여러 D-day 저장 + <strong style={{ color: 'var(--text)' }}>진행률·평일·영업일</strong> 페이스 + 반복 D-day.

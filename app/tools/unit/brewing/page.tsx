@@ -87,7 +87,7 @@ export default function BrewingPage() {
   return (
     <ToolPage width={880} slug="/tools/unit/brewing">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />양조 도수·당도 변환기
+        <ToolIconBadge href="/tools/unit/brewing" />양조 도수·당도 변환기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>Brix·Plato·SG·Baumé·Oechsle</strong> 동시 환산 + ABV·Proof 계산. 자가양조·잼·과실주·치즈 메이커용.

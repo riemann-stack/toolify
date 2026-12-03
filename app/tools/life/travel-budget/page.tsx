@@ -101,7 +101,7 @@ export default function TravelBudgetPage() {
   return (
     <ToolPage width={880} slug="/tools/life/travel-budget">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />해외여행 예산 계산기
+        <ToolIconBadge href="/tools/life/travel-budget" />해외여행 예산 계산기
       </h1>
       <p className="tp-lead">
         18개 도시 × 배낭·중간·럭셔리 3스타일 평균 + <strong style={{ color: 'var(--text)' }}>9개 항목 자동 추천</strong>을 도넛 차트로.

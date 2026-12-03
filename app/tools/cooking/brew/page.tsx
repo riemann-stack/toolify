@@ -58,7 +58,7 @@ export default function BrewPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/brew">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />커피 브루잉 계산기
+        <ToolIconBadge href="/tools/cooking/brew" />커피 브루잉 계산기
       </h1>
       <p className="tp-lead">
         핸드드립·콜드브루·에어로프레스 <strong style={{ color: 'var(--text)' }}>6가지 추출법</strong> + 비율·온도·시간·분쇄도 매트릭스.

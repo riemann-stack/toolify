@@ -83,7 +83,7 @@ export default function MarriageAgePage() {
   return (
     <ToolPage width={760} slug="/tools/life/marriage-age">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />결혼 나이 백분위 계산기
+        <ToolIconBadge href="/tools/life/marriage-age" />결혼 나이 백분위 계산기
       </h1>
       <p className="tp-lead">
         첫 결혼한 나이(만)를 넣으면 {LATEST}년에 처음 결혼한 사람 100명 중 <strong style={{ color: 'var(--text)' }}>몇 번째로 이른 나이</strong>인지 알려 드려요. 통계청 혼인통계 기준.

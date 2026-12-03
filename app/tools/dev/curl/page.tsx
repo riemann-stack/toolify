@@ -145,7 +145,7 @@ export default function CurlPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/curl">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />cURL 변환기
+        <ToolIconBadge href="/tools/dev/curl" />cURL 변환기
       </h1>
       <p className="tp-lead">
         cURL 명령어를 <strong style={{ color: 'var(--text)' }}>fetch·axios·Python·Node·Go</strong> 5 언어로 즉시 변환. 한국 API 12개 예시.

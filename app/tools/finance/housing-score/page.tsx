@@ -103,7 +103,7 @@ export default function HousingScorePage() {
   return (
     <ToolPage width={880} slug="/tools/finance/housing-score">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />청약 가점 계산기
+        <ToolIconBadge href="/tools/finance/housing-score" />청약 가점 계산기
       </h1>
       <p className="tp-lead">
         생년월일·결혼일·자녀 수만 입력하면 <strong style={{ color: 'var(--text)' }}>84점 만점 자동 계산</strong> + 최근 인기 단지 커트라인 비교 + 가점 향상 시뮬 + 6가지 특별공급 자격·조건 안내.

@@ -84,7 +84,7 @@ export default function CyclePage() {
   return (
     <ToolPage width={880} slug="/tools/health/cycle">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />생리주기·배란일 계산기
+        <ToolIconBadge href="/tools/health/cycle" />생리주기·배란일 계산기
       </h1>
       <p className="tp-lead">
         마지막 생리일과 평균 주기로 다음 생리·배란·가임기를 <strong style={{ color: 'var(--text)' }}>원형 시각화</strong> + phase별 컨디션.

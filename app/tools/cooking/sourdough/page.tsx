@@ -36,7 +36,7 @@ export default function SourdoughPage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/sourdough">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />사워도우 스타터 &amp; 르방 피크 계산기
+        <ToolIconBadge href="/tools/cooking/sourdough" />사워도우 스타터 &amp; 르방 피크 계산기
       </h1>
       <p className="tp-lead">
         스타터 안정화 진단 + 피크 시간 예측 + <strong style={{ color: 'var(--text)' }}>급이 일정 자동 스케줄러</strong>.

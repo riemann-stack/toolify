@@ -166,7 +166,7 @@ export default function CarTaxPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/car-tax">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />자동차 세금 종합 계산기
+        <ToolIconBadge href="/tools/finance/car-tax" />자동차 세금 종합 계산기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>취득세·자동차세·유류세·공채·환경부담금</strong>까지 자동차 관련 모든 세금을 한 화면에. 친환경차·다자녀·장애인 감면 자동 반영 + 5/10년 누적 시뮬.

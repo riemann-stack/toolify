@@ -90,7 +90,7 @@ export default function AreaPage() {
   return (
     <ToolPage width={760} slug="/tools/unit/area">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />평수 변환기
+        <ToolIconBadge href="/tools/unit/area" />평수 변환기
       </h1>
       <p className="tp-lead">
         아파트 평형·전용·공급·계약면적 환산 + <strong style={{ color: 'var(--text)' }}>평형별 방 크기</strong> 가이드.

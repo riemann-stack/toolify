@@ -83,7 +83,7 @@ export default function Nesin5GradePage() {
   return (
     <ToolPage width={760} slug="/tools/edu/nesin-5grade">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />내신 5등급제 계산기
+        <ToolIconBadge href="/tools/edu/nesin-5grade" />내신 5등급제 계산기
       </h1>
       <p className="tp-lead">
         2025 고1부터 적용되는 <strong style={{ color: 'var(--text)' }}>내신 5등급 가중 평균</strong> + 구 9등급 환산. 석차·재적수·학점(구 이수단위)만 입력.

@@ -50,7 +50,7 @@ export default function ChordPage() {
   return (
     <ToolPage width={760} slug="/tools/art/chord">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />코드 구성음 계산기
+        <ToolIconBadge href="/tools/art/chord" />코드 구성음 계산기
       </h1>
       <p className="tp-lead">
         Cmaj7·Dm7 등 코드의 <strong style={{ color: 'var(--text)' }}>구성음과 역방향 검색</strong> + 다이아토닉 코드표.

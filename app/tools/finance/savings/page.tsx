@@ -98,7 +98,7 @@ export default function SavingsPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/savings">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />저축액 계산기
+        <ToolIconBadge href="/tools/finance/savings" />저축액 계산기
       </h1>
       <p className="tp-lead">
         수입·지출 → 저축률과 권장 수준 비교 + <strong style={{ color: 'var(--text)' }}>6 항아리 분배</strong>. 청년미래적금·ISA 절세 비교.

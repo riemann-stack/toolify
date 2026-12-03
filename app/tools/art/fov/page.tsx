@@ -95,7 +95,7 @@ export default function FovPage() {
   return (
     <ToolPage width={880} slug="/tools/art/fov">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />카메라 화각 계산기
+        <ToolIconBadge href="/tools/art/fov" />카메라 화각 계산기
       </h1>
       <p className="tp-lead">
         풀프레임~스마트폰 7종 센서 × 4-800mm 35mm 환산 + <strong style={{ color: 'var(--text)' }}>화각·시야 너비·등가 조리개</strong>.

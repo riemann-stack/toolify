@@ -120,7 +120,7 @@ export default function GradientGeneratorPage() {
   return (
     <ToolPage width={880} slug="/tools/art/gradient-generator">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />CSS 그라디언트 생성기
+        <ToolIconBadge href="/tools/art/gradient-generator" />CSS 그라디언트 생성기
       </h1>
       <p className="tp-lead">
         Linear·Radial·Conic·Mesh·반복 6유형 × OKLCH·LAB 보간 + <strong style={{ color: 'var(--text)' }}>Tailwind/SwiftUI/Flutter 코드</strong>.

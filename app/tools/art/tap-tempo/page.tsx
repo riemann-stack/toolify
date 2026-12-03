@@ -47,7 +47,7 @@ export default function TapTempoPage() {
   return (
     <ToolPage width={760} slug="/tools/art/tap-tempo">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />탭 템포 계산기
+        <ToolIconBadge href="/tools/art/tap-tempo" />탭 템포 계산기
       </h1>
       <p className="tp-lead">
         박자에 맞춰 탭하면 <strong style={{ color: 'var(--text)' }}>BPM 자동 측정</strong> + 메트로놈·박자감 테스트, [딜레이 계산] 탭에서 <strong style={{ color: 'var(--text)' }}>음표별 딜레이 ms</strong>까지.

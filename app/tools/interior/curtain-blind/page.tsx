@@ -50,7 +50,7 @@ export default function CurtainBlindPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/curtain-blind">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />커튼 블라인드 계산기
+        <ToolIconBadge href="/tools/interior/curtain-blind" />커튼 블라인드 계산기
       </h1>
       <p className="tp-lead">
         창문 사이즈로 커튼·블라인드·롤스크린 <strong style={{ color: 'var(--text)' }}>추천 사이즈</strong>를 자동으로.

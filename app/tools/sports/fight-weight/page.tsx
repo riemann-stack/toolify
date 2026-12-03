@@ -114,7 +114,7 @@ export default function FightWeightPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/fight-weight">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />격투기 체급 계산기
+        <ToolIconBadge href="/tools/sports/fight-weight" />격투기 체급 계산기
       </h1>
       <p className="tp-lead">
         복싱·UFC·MMA 체급별 <strong style={{ color: 'var(--text)' }}>감량 계획과 D-day 일정</strong> + 위험도 자동 경고.

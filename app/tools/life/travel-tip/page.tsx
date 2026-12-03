@@ -87,7 +87,7 @@ export default function TravelTipPage() {
   return (
     <ToolPage width={880} slug="/tools/life/travel-tip">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />해외여행 팁 계산기
+        <ToolIconBadge href="/tools/life/travel-tip" />해외여행 팁 계산기
       </h1>
       <p className="tp-lead">
         19개국 식당·택시·호텔·골프·마사지 <strong style={{ color: 'var(--text)' }}>적정 팁</strong>. 만족도 보정과 인원 분할.

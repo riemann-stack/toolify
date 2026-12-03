@@ -93,7 +93,7 @@ export default function RandomPage() {
   return (
     <ToolPage width={880} slug="/tools/life/random">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />랜덤 추첨기
+        <ToolIconBadge href="/tools/life/random" />랜덤 추첨기
       </h1>
       <p className="tp-lead">
         룰렛 회전으로 점심·벌칙부터 팀 나누기·자리 배치까지. 모바일에서도 <strong style={{ color: 'var(--text)' }}>빠른 칩 입력</strong>.

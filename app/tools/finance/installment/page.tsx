@@ -90,7 +90,7 @@ export default function CardInstallmentPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/installment">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />카드 할부 계산기
+        <ToolIconBadge href="/tools/finance/installment" />카드 할부 계산기
       </h1>
       <p className="tp-lead">
         할부 개월수별 진짜 이자와 <strong style={{ color: 'var(--text)' }}>일시불·무이자 비교</strong>. 카드 선택의 기준을 숫자로.

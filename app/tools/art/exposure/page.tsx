@@ -43,7 +43,7 @@ export default function ExposurePage() {
   return (
     <ToolPage width={880} slug="/tools/art/exposure">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />사진 노출 계산기
+        <ToolIconBadge href="/tools/art/exposure" />사진 노출 계산기
       </h1>
       <p className="tp-lead">
         조리개·셔터·ISO 3축을 자유롭게 + <strong style={{ color: 'var(--text)' }}>옵션 잠금으로 등가 노출</strong> 시뮬. ND·Sunny 16 포함.

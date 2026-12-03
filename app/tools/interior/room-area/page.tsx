@@ -71,7 +71,7 @@ export default function RoomAreaPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/room-area">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />공간 면적 계산기
+        <ToolIconBadge href="/tools/interior/room-area" />공간 면적 계산기
       </h1>
       <p className="tp-lead">
         벽·바닥·천장·평수·부피 한 번에 — <strong style={{ color: 'var(--text)' }}>도배·페인트·에어컨 평형</strong> 계산의 기본.

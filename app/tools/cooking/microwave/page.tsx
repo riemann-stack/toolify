@@ -89,7 +89,7 @@ export default function MicrowavePage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/microwave">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />전자레인지 출력 환산기
+        <ToolIconBadge href="/tools/cooking/microwave" />전자레인지 출력 환산기
       </h1>
       <p className="tp-lead">
         600W 레시피를 <strong style={{ color: 'var(--text)' }}>우리집 800W에선 몇 분?</strong> 한국 식품 12종 프리셋 + 카운트다운 타이머.

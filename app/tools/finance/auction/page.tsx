@@ -156,7 +156,7 @@ export default function AuctionPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/auction">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />경매 비용 계산기
+        <ToolIconBadge href="/tools/finance/auction" />경매 비용 계산기
       </h1>
       <p className="tp-lead">
         낙찰가 + 취득세·명도·체납·수리·대출까지 <strong style={{ color: 'var(--text)' }}>진짜 들어가는 비용</strong>을 시나리오별로.

@@ -151,7 +151,7 @@ export default function ScrewPage() {
   return (
     <ToolPage width={880} slug="/tools/interior/screw">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />나사 규격 계산기
+        <ToolIconBadge href="/tools/interior/screw" />나사 규격 계산기
       </h1>
       <p className="tp-lead">
         나사 종류(M·UNC·UNF·PT·NPT·목재·석고 7종)와 호칭을 고르면 탭드릴·관통홀·파일럿홀 지름이, 볼트 호칭을 고르면 스패너·알렌렌치 사이즈와 참고 토크가 나옵니다.

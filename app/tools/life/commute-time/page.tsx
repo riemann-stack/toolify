@@ -72,7 +72,7 @@ export default function CommuteTimePage() {
   return (
     <ToolPage width={760} slug="/tools/life/commute-time">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />출퇴근 시간 백분위 계산기
+        <ToolIconBadge href="/tools/life/commute-time" />출퇴근 시간 백분위 계산기
       </h1>
       <p className="tp-lead">
         편도 출근 시간을 넣으면 통근자 100명을 출근이 짧은 순으로 세웠을 때 <strong style={{ color: 'var(--text)' }}>몇 번째</strong>인지 알려 드려요. 2025 인구주택총조사 기준.

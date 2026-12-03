@@ -108,7 +108,7 @@ export default function StockPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/stock">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />주식 물타기 계산기
+        <ToolIconBadge href="/tools/finance/stock" />주식 물타기 계산기
       </h1>
       <p className="tp-lead">
         추가 매수 시 평단가가 어디까지 내려갈지 + <strong style={{ color: 'var(--text)' }}>회복까지 필요한 상승률</strong>을 즉시.

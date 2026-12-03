@@ -48,7 +48,7 @@ export default function SchengenPage() {
   return (
     <ToolPage width={760} slug="/tools/date/schengen">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />쉥겐 체류일 계산기
+        <ToolIconBadge href="/tools/date/schengen" />쉥겐 체류일 계산기
       </h1>
       <p className="tp-lead">
         출입국 기록만 입력하면 <strong style={{ color: 'var(--text)' }}>최근 180일 내 90일 규칙</strong>으로 남은 체류일·다음 입국 가능일을 자동 계산.

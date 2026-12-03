@@ -69,7 +69,7 @@ export default function DrakePage() {
   return (
     <ToolPage width={760} slug="/tools/life/drake">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />드레이크 방정식 계산기
+        <ToolIconBadge href="/tools/life/drake" />드레이크 방정식 계산기
       </h1>
       <p className="tp-lead">
         외계 문명은 몇 개나 존재할까. 7개 변수를 직접 조정하며 <strong style={{ color: 'var(--text)' }}>페르미 역설</strong>까지.

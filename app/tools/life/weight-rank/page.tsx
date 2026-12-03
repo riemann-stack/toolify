@@ -88,7 +88,7 @@ export default function WeightRankPage() {
   return (
     <ToolPage width={760} slug="/tools/life/weight-rank">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />몸무게 백분위 계산기
+        <ToolIconBadge href="/tools/life/weight-rank" />몸무게 백분위 계산기
       </h1>
       <p className="tp-lead">
         성별·나이·몸무게를 넣으면 같은 또래 100명을 가벼운 순으로 세웠을 때 <strong style={{ color: 'var(--text)' }}>몇 번째</strong>인지 알려 드려요. 2024 국민체력측정통계 기준.

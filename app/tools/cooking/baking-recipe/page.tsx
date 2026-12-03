@@ -164,7 +164,7 @@ export default function BakingRecipePage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/baking-recipe">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />제과 레시피 계산기
+        <ToolIconBadge href="/tools/cooking/baking-recipe" />제과 레시피 계산기
       </h1>
       <p className="tp-lead">
         마들렌·파운드·쿠키·머핀·마카롱 등 <strong style={{ color: 'var(--text)' }}>10종 비율 자동</strong> + 식감 보정·틀 용량 환산.

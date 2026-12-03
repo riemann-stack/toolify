@@ -81,7 +81,7 @@ export default function LightingPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/lighting">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />조명 밝기 계산기
+        <ToolIconBadge href="/tools/interior/lighting" />조명 밝기 계산기
       </h1>
       <p className="tp-lead">
         공간별 <strong style={{ color: 'var(--text)' }}>권장 루멘과 조명 개수</strong> + W↔lm 환산과 색온도 가이드.

@@ -127,7 +127,7 @@ export default function CapitalGainsTaxPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/capital-gains-tax">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />1주택 양도소득세 계산기
+        <ToolIconBadge href="/tools/finance/capital-gains-tax" />1주택 양도소득세 계산기
       </h1>
       <p className="tp-lead">
         1세대 1주택 양도세를 <strong style={strong}>2026년 국세청 기준</strong>으로 단계별로 추정합니다. 12억 비과세·고가주택 안분, 장기보유특별공제(최대 80%), 단기 중과세율까지 한 번에 계산합니다.

@@ -34,7 +34,7 @@ export default function FryingPage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/frying">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />튀김 시간 계산기
+        <ToolIconBadge href="/tools/cooking/frying" />튀김 시간 계산기
       </h1>
       <p className="tp-lead">
         재료별 <strong style={{ color: 'var(--text)' }}>최적 기름 온도와 시간</strong> + 에어프라이어 변환. 바삭함은 디테일에서.

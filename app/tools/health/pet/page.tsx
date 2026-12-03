@@ -79,7 +79,7 @@ export default function PetPage() {
   return (
     <ToolPage width={760} slug="/tools/health/pet">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />반려동물 계산기
+        <ToolIconBadge href="/tools/health/pet" />반려동물 계산기
       </h1>
       <p className="tp-lead">
         강아지·고양이 사람 나이와 사료량·체중 평가·<strong style={{ color: 'var(--text)' }}>수명 진행률</strong>을 한눈에.

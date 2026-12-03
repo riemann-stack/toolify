@@ -95,7 +95,7 @@ export default function HistoricalMoneyPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/historical-money">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />한국 화폐가치 환산기
+        <ToolIconBadge href="/tools/finance/historical-money" />한국 화폐가치 환산기
       </h1>
       <p className="tp-lead">
         圓·환·원 화폐사 + <strong style={{ color: 'var(--text)' }}>1945~2026 구매력 환산</strong>. &ldquo;1960년 짜장면 250환은 지금 얼마?&rdquo;

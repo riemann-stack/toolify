@@ -69,7 +69,7 @@ export default function BatteryPage() {
   return (
     <ToolPage width={760} slug="/tools/unit/battery">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="unit" />배터리 용량 변환기
+        <ToolIconBadge href="/tools/unit/battery" />배터리 용량 변환기
       </h1>
       <p className="tp-lead">
         mAh·Wh·Ah 변환 + <strong style={{ color: 'var(--text)' }}>비행기 반입 가능 여부</strong> 자동 판정.

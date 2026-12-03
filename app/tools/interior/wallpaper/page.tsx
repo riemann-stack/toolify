@@ -97,7 +97,7 @@ export default function WallpaperPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/wallpaper">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />도배 계산기
+        <ToolIconBadge href="/tools/interior/wallpaper" />도배 계산기
       </h1>
       <p className="tp-lead">
         벽 면적으로 필요한 <strong style={{ color: 'var(--text)' }}>벽지 롤 수</strong>와 셀프 시공 비용 견적.

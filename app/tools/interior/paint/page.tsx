@@ -67,7 +67,7 @@ export default function PaintPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/paint">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />페인트 계산기
+        <ToolIconBadge href="/tools/interior/paint" />페인트 계산기
       </h1>
       <p className="tp-lead">
         벽·천장 면적과 칠할 횟수로 <strong style={{ color: 'var(--text)' }}>필요한 페인트량</strong>과 구매 조합.

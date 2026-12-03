@@ -86,7 +86,7 @@ export default function ZodiacPage() {
   return (
     <ToolPage width={760} slug="/tools/life/zodiac">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />띠·별자리 계산기
+        <ToolIconBadge href="/tools/life/zodiac" />띠·별자리 계산기
       </h1>
       <p className="tp-lead">
         내 띠·별자리·60갑자·오행을 한 카드로 + <strong style={{ color: 'var(--text)' }}>두 사람 궁합</strong>과 가족 띠 비교까지.

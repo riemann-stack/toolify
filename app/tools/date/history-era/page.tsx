@@ -95,7 +95,7 @@ export default function HistoryEraPage() {
   return (
     <ToolPage width={760} slug="/tools/date/history-era">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="date" />연호·연대 변환기
+        <ToolIconBadge href="/tools/date/history-era" />연호·연대 변환기
       </h1>
       <p className="tp-lead">
         단기·불기·조선왕·간지·일본·중국 연호 동시 변환 + <strong style={{ color: 'var(--text)' }}>단군~현재 통합 연표</strong>.

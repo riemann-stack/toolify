@@ -181,7 +181,7 @@ export default function KimjangPage() {
   return (
     <ToolPage width={880} slug="/tools/cooking/kimjang">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />김장 양 계산기
+        <ToolIconBadge href="/tools/cooking/kimjang" />김장 양 계산기
       </h1>
       <p className="tp-lead">
         가족 수·소비·기간만 알려주면 배추 포기·양념·비용 자동. 주요 농산물은 <strong style={{ color: 'var(--text)' }}>KAMIS 실시간 시세</strong> 연동.

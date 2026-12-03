@@ -82,7 +82,7 @@ export default function DehumidifierPage() {
   return (
     <ToolPage width={760} slug="/tools/interior/dehumidifier">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />제습기 용량 계산기
+        <ToolIconBadge href="/tools/interior/dehumidifier" />제습기 용량 계산기
       </h1>
       <p className="tp-lead">
         방·집 면적으로 <strong style={{ color: 'var(--text)' }}>적정 제습량(L/일)과 권장 제품 용량</strong> + 월 전기요금까지. 아파트·주택·지하·장마철 보정.

@@ -129,7 +129,7 @@ export default function SalaryPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/salary">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />연봉 실수령액 계산기
+        <ToolIconBadge href="/tools/finance/salary" />연봉 실수령액 계산기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>2026년 최신 세법 기준</strong>, 4대보험·근로소득세를 자동 반영한 실수령액 추정 계산기.

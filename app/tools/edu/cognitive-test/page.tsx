@@ -85,7 +85,7 @@ export default function CognitiveTestPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/cognitive-test">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />인지 능력 테스트
+        <ToolIconBadge href="/tools/edu/cognitive-test" />인지 능력 테스트
       </h1>
       <p className="tp-lead">
         반응속도·스트룹·이중 과제로 <strong style={{ color: 'var(--text)' }}>집중력과 인지 처리 속도</strong>를 게임처럼 측정.

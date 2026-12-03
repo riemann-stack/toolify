@@ -175,7 +175,7 @@ export default function AnnualLeavePage() {
   return (
     <ToolPage width={760} slug="/tools/finance/annual-leave">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />연차 계산기
+        <ToolIconBadge href="/tools/finance/annual-leave" />연차 계산기
       </h1>
       <p className="tp-lead">
         입사일만 넣으면 지금 쓸 수 있는 <strong>연차 일수와 남은 연차</strong>, 쓰지 못했을 때의 <strong>연차수당</strong>을 계산합니다. 회계연도 기준 회사의 첫해 비례 연차와 퇴사 시 입사일 기준 재정산까지 함께 따집니다.

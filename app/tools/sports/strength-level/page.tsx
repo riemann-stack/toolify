@@ -90,7 +90,7 @@ export default function StrengthLevelPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/strength-level">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />파워리프팅 계산기
+        <ToolIconBadge href="/tools/sports/strength-level" />파워리프팅 계산기
       </h1>
       <p className="tp-lead">
         3대(스쿼트·벤치·데드) 합과 <strong style={{ color: 'var(--text)' }}>Wilks·DOTS·IPF GL 점수</strong>·레벨에 더해, 대회 <strong style={{ color: 'var(--text)' }}>1·2·3차 시도 전략</strong>·IPF 색상 원판·기록 추이까지.

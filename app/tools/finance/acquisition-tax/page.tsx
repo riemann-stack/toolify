@@ -157,7 +157,7 @@ export default function AcquisitionTaxPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/acquisition-tax" article="v2">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />부동산 취득세 계산기
+        <ToolIconBadge href="/tools/finance/acquisition-tax" />부동산 취득세 계산기
       </h1>
       <p className="tp-lead">
         매매·증여·상속·신축 중 <strong>취득 원인</strong>과 취득 후 주택 수, 조정대상지역, 전용 {NATIONAL_HOUSING_AREA_M2}㎡ 초과 여부를 넣으면

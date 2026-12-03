@@ -244,7 +244,7 @@ export default function IntervalTrainingPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/interval-training">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />인터벌 훈련 계산기
+        <ToolIconBadge href="/tools/sports/interval-training" />인터벌 훈련 계산기
       </h1>
       <p className="tp-lead">
         VDOT 공식 기반 인터벌 페이스 + <strong style={{ color: 'var(--text)' }}>4~16주 풀 트레이닝 스케줄</strong>.

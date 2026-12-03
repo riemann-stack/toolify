@@ -95,7 +95,7 @@ export default function GolfDistancePage() {
   return (
     <ToolPage width={760} slug="/tools/sports/golf-distance">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />골프 비거리 계산기
+        <ToolIconBadge href="/tools/sports/golf-distance" />골프 비거리 계산기
       </h1>
       <p className="tp-lead">
         드라이버·7번 기록으로 <strong style={{ color: 'var(--text)' }}>전체 클럽 비거리 추정</strong> + 바람·고도·기온 보정.

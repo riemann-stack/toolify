@@ -111,7 +111,7 @@ export default function GoldConverterPage() {
   return (
     <ToolPage width={880} slug="/tools/finance/gold-converter">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />금 단위·가격 계산기
+        <ToolIconBadge href="/tools/finance/gold-converter" />금 단위·가격 계산기
       </h1>
       <p className="tp-lead">
         돈·g·트로이온스·푼·냥 9단위 + 14K/18K/24K 환산. <strong style={{ color: 'var(--text)' }}>시세를 직접 입력</strong>하면 매수·매도 실거래가까지 — 실시간 자동 시세 연동은 아닙니다.

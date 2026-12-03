@@ -112,7 +112,7 @@ export default function AlcoholPage() {
   return (
     <ToolPage width={760} slug="/tools/life/alcohol">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />알코올 도수 계산기
+        <ToolIconBadge href="/tools/life/alcohol" />알코올 도수 계산기
       </h1>
       <p className="tp-lead">
         <strong style={{ color: 'var(--text)' }}>소맥·하이볼 황금비율</strong> + 목표 도수 희석과 같은 알코올량 비교.

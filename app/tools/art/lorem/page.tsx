@@ -50,7 +50,7 @@ export default function LoremPage() {
   return (
     <ToolPage width={880} slug="/tools/art/lorem">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />더미 텍스트 생성기
+        <ToolIconBadge href="/tools/art/lorem" />더미 텍스트 생성기
       </h1>
       <p className="tp-lead">
         문단·버튼·카드·리뷰·JSON 더미를 <strong style={{ color: 'var(--text)' }}>UI 목업에 바로</strong> 붙여 쓸 수 있게.

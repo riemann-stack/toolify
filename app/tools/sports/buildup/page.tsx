@@ -115,7 +115,7 @@ export default function BuildupPage() {
   return (
     <ToolPage width={880} slug="/tools/sports/buildup">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />러닝 빌드업 계산기
+        <ToolIconBadge href="/tools/sports/buildup" />러닝 빌드업 계산기
       </h1>
       <p className="tp-lead">
         거리·페이스·구간·프로파일 → 구간별 페이스표와 <strong style={{ color: 'var(--text)' }}>워치 포맷</strong> 자동 + 안전성 체크.

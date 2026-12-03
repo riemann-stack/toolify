@@ -99,7 +99,7 @@ export default function ReviewIntervalPage() {
   return (
     <ToolPage width={760} slug="/tools/edu/review-interval">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />복습 간격 계산기
+        <ToolIconBadge href="/tools/edu/review-interval" />복습 간격 계산기
       </h1>
       <p className="tp-lead">
         에빙하우스 망각곡선·SM-2 알고리즘으로 <strong style={{ color: 'var(--text)' }}>다음 복습일 자동</strong> + 학습 항목 관리.

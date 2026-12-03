@@ -139,7 +139,7 @@ export default function GlycemicLoadPage() {
   return (
     <ToolPage width={760} slug="/tools/health/glycemic-load">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="health" />당부하지수(GL) 계산기
+        <ToolIconBadge href="/tools/health/glycemic-load" />당부하지수(GL) 계산기
       </h1>
       <p className="tp-lead">
         음식·섭취량으로 <strong style={{ color: 'var(--text)' }}>당부하지수(GL)를 계산</strong>하고 한 끼 총 GL 합산 + 식품별 GI 조회표.

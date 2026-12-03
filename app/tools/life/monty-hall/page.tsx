@@ -64,7 +64,7 @@ export default function MontyHallPage() {
   return (
     <ToolPage width={760} slug="/tools/life/monty-hall">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />몬티홀 시뮬레이터
+        <ToolIconBadge href="/tools/life/monty-hall" />몬티홀 시뮬레이터
       </h1>
       <p className="tp-lead">
         바꿔야 유리한 진짜 이유. 3·10·100·1000문 시뮬과 <strong style={{ color: 'var(--text)' }}>베이즈 추론</strong>으로 직관을 깨다.

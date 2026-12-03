@@ -121,7 +121,7 @@ export default function VatPage() {
   return (
     <ToolPage width={760} slug="/tools/finance/vat">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />부가세 계산기
+        <ToolIconBadge href="/tools/finance/vat" />부가세 계산기
       </h1>
       <p className="tp-lead">
         공급가·세액·합계 자유 역산. 견적서·세금계산서 그대로 쓰는 <strong style={{ color: 'var(--text)' }}>사업자·프리랜서 도구</strong>.

@@ -88,7 +88,7 @@ export default function ParkGolfPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/park-golf">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />파크골프 스코어카드
+        <ToolIconBadge href="/tools/sports/park-golf" />파크골프 스코어카드
       </h1>
       <p className="tp-lead">
         9홀 파33부터 18홀까지 — <strong style={{ color: 'var(--text)' }}>최대 4인 실시간 합계·순위</strong>에 라운드 기록 저장까지. 종이 스코어카드는 이제 그만.

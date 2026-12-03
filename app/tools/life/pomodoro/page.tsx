@@ -82,7 +82,7 @@ export default function PomodoroPage() {
   return (
     <ToolPage width={760} slug="/tools/life/pomodoro">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="life" />뽀모도로 타이머
+        <ToolIconBadge href="/tools/life/pomodoro" />뽀모도로 타이머
       </h1>
       <p className="tp-lead">
         25/5분부터 딥워크·수능까지 <strong style={{ color: 'var(--text)' }}>7가지 프리셋</strong>. 일일·주간 통계와 연속일수 추적.

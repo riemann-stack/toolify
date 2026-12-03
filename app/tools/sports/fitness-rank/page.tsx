@@ -74,7 +74,7 @@ export default function FitnessRankPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/fitness-rank">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />체력 백분위 계산기
+        <ToolIconBadge href="/tools/sports/fitness-rank" />체력 백분위 계산기
       </h1>
       <p className="tp-lead">
         악력·윗몸일으키기·유연성·오래달리기 기록을 넣으면 같은 성별·나이 100명 중 <strong style={{ color: 'var(--text)' }}>상위 몇 %</strong>인지 알려 드려요. 2024 국민체력측정통계 기준.

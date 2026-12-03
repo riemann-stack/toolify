@@ -71,7 +71,7 @@ export default function FtpZonesPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/ftp-zones">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />FTP·파워존 계산기
+        <ToolIconBadge href="/tools/sports/ftp-zones" />FTP·파워존 계산기
       </h1>
       <p className="tp-lead">
         20분·램프 테스트로 <strong style={{ color: 'var(--text)' }}>FTP와 7단계 파워존(W)</strong> + W/kg 등급·즈위프트 카테고리.

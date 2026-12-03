@@ -100,7 +100,7 @@ export default async function HashPage() {
   return (
     <ToolPage width={880} slug="/tools/dev/hash">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="dev" />해시 생성기
+        <ToolIconBadge href="/tools/dev/hash" />해시 생성기
       </h1>
       <p className="tp-lead">
         MD5·SHA-1·SHA-256·SHA-512 동시 + HMAC 서명·파일 무결성·SRI 해시. <strong style={{ color: 'var(--text)' }}>전부 브라우저 처리</strong>.

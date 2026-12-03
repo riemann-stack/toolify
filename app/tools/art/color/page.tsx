@@ -128,7 +128,7 @@ export default function ColorPage() {
   return (
     <ToolPage width={880} slug="/tools/art/color">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />색상 코드 변환기
+        <ToolIconBadge href="/tools/art/color" />색상 코드 변환기
       </h1>
       <p className="tp-lead">
         HEX·RGB·HSL·OKLCH 변환 + WCAG 대비비 + 팔레트·Tailwind 매칭·<strong style={{ color: 'var(--text)' }}>이미지 색 추출</strong>.

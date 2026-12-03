@@ -54,7 +54,7 @@ export default function SwimPacePage() {
   return (
     <ToolPage width={760} slug="/tools/sports/swim-pace">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />수영 페이스·SWOLF 계산기
+        <ToolIconBadge href="/tools/sports/swim-pace" />수영 페이스·SWOLF 계산기
       </h1>
       <p className="tp-lead">
         100m 페이스 ↔ 총기록을 양방향으로 환산하고, <strong style={{ color: 'var(--text)' }}>25m·50m 풀 바퀴 수</strong>·SWOLF·인터벌 send-off를 한 화면에서 확인합니다.

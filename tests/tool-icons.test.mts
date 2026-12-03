@@ -34,6 +34,24 @@ test('스프라이트(public/icons/tools.svg)가 경로 표와 같다 — 다르
   assert.equal(readFileSync('public/icons/tools.svg', 'utf8'), buildSprite())
 })
 
+test('도구 페이지 제목 아이콘은 자기 경로를 가리킨다', () => {
+  const hrefs = new Set(allTools.map(t => t.href))
+  const bad: string[] = []
+  for (const cat of readdirSync('app/tools')) {
+    const dir = join('app/tools', cat)
+    if (!statSync(dir).isDirectory()) continue
+    for (const slug of readdirSync(dir)) {
+      const page = join(dir, slug, 'page.tsx')
+      let src: string
+      try { src = readFileSync(page, 'utf8') } catch { continue }
+      const m = src.match(/<ToolIconBadge href="([^"]+)" \/>/)
+      if (!m) { if (src.includes('<ToolIconBadge')) bad.push(`${page}: href 없음`); continue }
+      if (m[1] !== `/tools/${cat}/${slug}` || !hrefs.has(m[1])) bad.push(`${page}: ${m[1]}`)
+    }
+  }
+  assert.deepEqual(bad, [])
+})
+
 test("'use client' 파일은 경로 표(ToolIcon·toolIconPaths)를 import하지 않는다", () => {
   const offenders: string[] = []
   const walk = (dir: string) => {

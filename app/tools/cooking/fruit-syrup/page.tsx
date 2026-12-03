@@ -64,7 +64,7 @@ export default function FruitSyrupPage() {
   return (
     <ToolPage width={760} slug="/tools/cooking/fruit-syrup">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="cooking" />과일청 담그기 계산기
+        <ToolIconBadge href="/tools/cooking/fruit-syrup" />과일청 담그기 계산기
       </h1>
       <p className="tp-lead">
         매실청·레몬청·유자청·생강청까지 — <strong style={{ color: 'var(--text)' }}>설탕 비율·필요한 유리병 크기·숙성 일정</strong>을 한 번에.

@@ -146,7 +146,7 @@ export default function InheritancePage() {
   return (
     <ToolPage width={880} slug="/tools/finance/inheritance">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="finance" />상속·증여세 계산기
+        <ToolIconBadge href="/tools/finance/inheritance" />상속·증여세 계산기
       </h1>
       <p className="tp-lead">
         관계별 공제·10년 합산·배우자 공제를 반영한 상속·증여세 추정 + <strong style={{ color: 'var(--text)' }}>분산 증여 시뮬레이션</strong>.

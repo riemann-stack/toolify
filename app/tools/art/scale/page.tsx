@@ -73,7 +73,7 @@ export default function ScalePage() {
   return (
     <ToolPage width={880} slug="/tools/art/scale">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />스케일 음계 계산기
+        <ToolIconBadge href="/tools/art/scale" />스케일 음계 계산기
       </h1>
       <p className="tp-lead">
         12키 × 12스케일 + 피아노·기타 지판 시각화 + <strong style={{ color: 'var(--text)' }}>7 모드 비교와 소리 재생</strong>.

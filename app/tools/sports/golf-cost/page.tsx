@@ -105,7 +105,7 @@ export default function GolfCostPage() {
   return (
     <ToolPage width={760} slug="/tools/sports/golf-cost">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="sports" />골프 비용 계산기
+        <ToolIconBadge href="/tools/sports/golf-cost" />골프 비용 계산기
       </h1>
       <p className="tp-lead">
         그린피·카트·캐디·식사·교통 <strong style={{ color: 'var(--text)' }}>1인당 정산</strong> + 회원권 손익 분기점.

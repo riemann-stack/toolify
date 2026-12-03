@@ -86,7 +86,7 @@ export default function FermiEstimatePage() {
   return (
     <ToolPage width={760} slug="/tools/edu/fermi-estimate">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="edu" />페르미 추정 계산기
+        <ToolIconBadge href="/tools/edu/fermi-estimate" />페르미 추정 계산기
       </h1>
       <p className="tp-lead">
         막막한 문제를 변수로 쪼개고 시나리오로 비교해 <strong style={{ color: 'var(--text)' }}>대략 답을 추정</strong>하는 사고력 훈련.

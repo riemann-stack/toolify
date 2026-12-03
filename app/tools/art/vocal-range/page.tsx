@@ -105,7 +105,7 @@ export default function VocalRangePage() {
   return (
     <ToolPage width={760} slug="/tools/art/vocal-range">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="art" />음역대 측정기
+        <ToolIconBadge href="/tools/art/vocal-range" />음역대 측정기
       </h1>
       <p className="tp-lead">
         마이크로 실시간 음정 감지로 내 <strong style={{ color: 'var(--text)' }}>최저·최고음 측정</strong> + 한국 노래 30+곡 키 매칭.

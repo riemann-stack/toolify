@@ -83,7 +83,7 @@ export default function RoofPage() {
   return (
     <ToolPage width={880} slug="/tools/interior/roof">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />지붕 면적 계산기
+        <ToolIconBadge href="/tools/interior/roof" />지붕 면적 계산기
       </h1>
       <p className="tp-lead">
         박공(맞배)·모임·팔작·외쪽·평지붕 5가지 + 물매·처마·로스율 → <strong style={{ color: 'var(--text)' }}>자재 면적과 단가</strong>.

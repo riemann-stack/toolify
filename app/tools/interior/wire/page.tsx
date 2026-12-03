@@ -91,7 +91,7 @@ export default function WirePage() {
   return (
     <ToolPage width={880} slug="/tools/interior/wire">
       <h1 className="tp-h1">
-        <ToolIconBadge catId="interior" />전선 굵기 계산기
+        <ToolIconBadge href="/tools/interior/wire" />전선 굵기 계산기
       </h1>
       <p className="tp-lead">
         사용 가전 W에 맞는 <strong style={{ color: 'var(--text)' }}>전선 굵기와 차단기</strong> + 전압강하 자동. KEC 2021 기준.
