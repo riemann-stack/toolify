@@ -662,6 +662,8 @@ export default function PaintClient() {
             )}
           </div>
 
+          {/* 칠할 횟수 — 간편 계산만. 상세 계산은 방마다 '이 방의 도장 횟수'를 쓴다 */}
+          {tab === 'simple' && (
           <div className={styles.sec}>
             <div className={styles.secHead}>
               <span className={styles.secLabel} id="pt-coat-label">칠할 횟수</span>
@@ -679,6 +681,7 @@ export default function PaintClient() {
               </button>
             </div>
           </div>
+          )}
 
           <div className={styles.sec}>
             <div className={styles.secHead}>
