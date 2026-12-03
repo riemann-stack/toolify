@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { OG_IMAGE } from './ogImage'
 
 const SITE_NAME = 'Youtil'
 const SUFFIX = ` | ${SITE_NAME}`
@@ -48,13 +49,14 @@ export function buildMetadata({
       title: fullTitle,
       description,
       // 파일 컨벤션(app/opengraph-image.png)은 루트에만 적용되고 하위 라우트엔 주입되지 않음 — 명시 지정 (metadataBase가 절대 URL로 확장)
-      images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Youtil — 자주 쓰는 계산기와 무료 온라인 도구 모음' }],
+      // 주소·설명은 scripts/build-og-image.mts가 만든 lib/ogImage(?v=내용 해시 — 그림이 바뀌면 카톡 등의 이미지 캐시를 피한다)
+      images: [{ url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: ['/opengraph-image.png'],
+      images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
     },
     ...(noIndex && {
       robots: {

@@ -18,6 +18,7 @@
               (FAQ·참고 자료·면책 사이 금지 — 참고 자료는 시트 끝에 자동으로 붙으므로 끝 광고는 FAQ → 광고 → 참고 자료가 된다).
               개수는 바꾸지 않는다. in-article 슬롯(②)은 제자리
    레일(≥1200, 와이드 880은 ≥1320): 이 계산기의 기준(BasisCard) → sticky[미니 결과 → 목차 → 광고③]
+       기본 폭은 840~1199에서도 좁은 레일(260) — sticky[미니 결과 → 목차]만(펼친 화면·태블릿 가로, components/railMedia)
    JSON-LD: WebApplication 노드(@id = URL#app)에 dateModified·author·publisher·citation — 화면 바이라인과 같은 toolMeta 소스.
             AutoToolJsonLd(레이아웃)의 같은 @id 노드와 합쳐진다. 평점(aggregateRating)은 넣지 않는다.
    GuideDivider가 없으면 가이드 래핑 없이 그대로 렌더(무해). */
@@ -30,6 +31,7 @@ import UpdatedMeta from './UpdatedMeta'
 import { GuideDivider } from './ToolSection'
 import { ArticleSheet, type TocItem } from './Article'
 import { BasisCard, RailResult, RailToc } from './Rail'
+import { RAIL_MEDIA } from './railMedia'
 import SourceNotes from './SourceNotes'
 import RelatedTools, { defaultRelated, isRegisteredTool, type RelatedItem } from './RelatedTools'
 import NextTools from './NextTools'
@@ -370,11 +372,11 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
       <aside className={styles.tpRail} aria-label="이 계산기 정보">
         {meta && <BasisCard meta={meta} hasRefs={hasRefs} />}
         <div className={styles.tpSticky}>
-          {railResult && <RailResult label={resultLabel ?? '계산 결과'} />}
-          <RailToc items={tocItems.length ? tocItems : undefined} />
-          {/* 레일 광고 300×250 — 레일이 보이는 폭(ToolPage.module.css: 기본 ≥1200, 와이드 ≥1320)에서만 그린다(숨은 칸에 광고 요청 금지).
+          {railResult && <RailResult label={resultLabel ?? '계산 결과'} media={width === 880 ? RAIL_MEDIA.wide : RAIL_MEDIA.standard} />}
+          <RailToc items={tocItems.length ? tocItems : undefined} media={width === 880 ? RAIL_MEDIA.wide : RAIL_MEDIA.standard} />
+          {/* 레일 광고 300×250 — 300 레일이 보이는 폭(기본 ≥1200, 와이드 ≥1320)에서만 그린다(숨은 칸·좁은 레일 260에 광고 요청 금지).
               slotId가 없으면 AdSlot이 null(예약 높이·라벨은 AdSlot 소관). 'sidebar' = 새 AdSlot의 'rail' 호환 이름 */}
-          <AdSlot position="sidebar" slotId={AD_SLOTS.rail || undefined} media={width === 880 ? '(min-width: 1320px)' : '(min-width: 1200px)'} />
+          <AdSlot position="sidebar" slotId={AD_SLOTS.rail || undefined} media={width === 880 ? RAIL_MEDIA.wide : RAIL_MEDIA.standardAd} />
         </div>
       </aside>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}

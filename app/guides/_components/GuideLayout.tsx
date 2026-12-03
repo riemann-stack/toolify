@@ -32,6 +32,7 @@ import RelatedTools, { type RelatedItem } from '@/components/RelatedTools'
 import { ORGANIZATION_ID } from '@/components/SiteJsonLd'
 import { AUTHOR, dotDate } from '@/lib/toolMeta'
 import { buildMetadata } from '@/lib/seo'
+import { OG_IMAGE } from '@/lib/ogImage'
 import { categories } from '@/lib/tools'
 import { getGuide, guideHref, GUIDES_HUB, type GuideArticle } from '@/lib/guides'
 import { AD_SLOTS } from '@/lib/ads'
@@ -209,7 +210,7 @@ export default function GuideLayout({ slug, lead, basis, glance, sources, relate
         author: { '@type': 'Person', name: AUTHOR.name, url: `${SITE}${AUTHOR.url}`, jobTitle: AUTHOR.role },
         publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Youtil', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        image: `${SITE}/opengraph-image.png`,
+        image: `${SITE}${OG_IMAGE.url}`,
         ...(g.keywords && g.keywords.length > 0 && { keywords: g.keywords.join(', ') }),
         ...(sources.length > 0 && {
           citation: sources.map(x => ({ '@type': 'CreativeWork', name: x.label, url: x.href, ...(x.org && { publisher: { '@type': 'Organization', name: x.org } }) })),

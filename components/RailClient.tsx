@@ -1,25 +1,27 @@
 'use client'
-/* components/RailClient.tsx — 레일(≥1200) 미니 결과 + 목차 (스펙 §10.7). 도구별 수정 없이 200개 페이지에 적용된다.
+/* components/RailClient.tsx — 레일 미니 결과 + 목차 (스펙 §10.7). 도구별 수정 없이 200개 페이지에 적용된다.
+   레일이 보이는 폭은 ToolPage가 media로 넘긴다(components/railMedia — 기본 폭 ≥840 · 와이드 ≥1320). 그보다 좁으면 관찰하지 않는다.
    ─ RailResult: 도구 영역([data-tool-region])의 주 결과를 미러링한다.
        우선순위 ① [data-result-label](ResultHero) ② 도구 영역의 보이는 [role="status"] 중 숫자가 있는 첫 요소.
        레거시 결과 카드는 status 안에 라벨·보조 줄이 섞여 있으므로 '글자가 가장 큰 숫자 요소'를 히어로 숫자로 고른다.
-       결과가 나중에 마운트되거나 교체돼도 따라가도록 도구 영역 전체를 MutationObserver로 본다(≥1200에서만).
+       결과가 나중에 마운트되거나 교체돼도 따라가도록 도구 영역 전체를 MutationObserver로 본다(레일이 보일 때만).
        비용: 고른 요소를 캐시 — 글자만 바뀌면(characterData: 타이머 틱 등) 캐시 요소의 텍스트만 읽고(rAF 1프레임 1회),
        구조가 바뀔 때(childList)만 250ms 스로틀로 재스캔(getComputedStyle)한다.
        aria-hidden + tabIndex -1 → 중복 낭독 없음(주 결과의 role="status"가 유일한 라이브 영역).
    ─ RailToc: 서버가 만든 목차(ToolPage가 본문 h2에 id를 붙여 전달)를 쓰고, DOM의 본문 h2 수와 다르면
-       (컴포넌트 안에서 렌더된 h2 등) DOM 기준으로 다시 만든다. IntersectionObserver로 현재 섹션 aria-current. ≥1200에서만 동작.
+       (컴포넌트 안에서 렌더된 h2 등) DOM 기준으로 다시 만든다. IntersectionObserver로 현재 섹션 aria-current. 레일이 보일 때만 동작.
    ⚠ lib/toolMeta(서버 전용 JSON)를 import하지 않는다 — 타입만 가져온다. */
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import styles from './Rail.module.css'
 import UiIcon from './UiIcon'
 import type { TocItem } from './Article'
 import { findTarget, pick, read, type Mirror, type Pick } from './resultProbe'
+import { RAIL_MEDIA } from './railMedia'
 
-const RAIL_MQ = '(min-width: 1200px)'
 const RESCAN_MS = 250
 
-export function RailResult({ label }: { label: string }) {
+/** media: 레일이 보이는 폭(ToolPage.module.css와 같은 값 — components/railMedia) */
+export function RailResult({ label, media = RAIL_MEDIA.standard }: { label: string; media?: string }) {
   const [mirror, setMirror] = useState<Mirror | null>(null)
   const [lbl, setLbl] = useState(label)
   const targetRef = useRef<HTMLElement | null>(null)
@@ -71,13 +73,13 @@ export function RailResult({ label }: { label: string }) {
       })
       mo.observe(region, { childList: true, subtree: true, characterData: true })
     }
-    // 레일은 ≥1200에서만 보인다 — 그보다 좁으면 관찰 비용 0
-    const mq = window.matchMedia(RAIL_MQ)
+    // 레일이 보이는 폭에서만 — 그보다 좁으면 관찰 비용 0
+    const mq = window.matchMedia(media)
     const onChange = () => (mq.matches ? attach() : detach())
     onChange()
     mq.addEventListener?.('change', onChange)
     return () => { mq.removeEventListener?.('change', onChange); detach() }
-  }, [label])
+  }, [label, media])
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     const el = targetRef.current ?? document.querySelector<HTMLElement>('[data-tool-region]')
@@ -105,11 +107,11 @@ function cleanLabel(s: string): string {
   return t.length > 36 ? t.slice(0, 35) + '…' : t
 }
 
-export function RailToc({ items }: { items?: TocItem[] }) {
+export function RailToc({ items, media = RAIL_MEDIA.standard }: { items?: TocItem[]; media?: string }) {
   const [list, setList] = useState<TocItem[]>(items ?? [])
   const [cur, setCur] = useState<string>('')
   useEffect(() => {
-    // 레일(≥1200)에서만 동작 — 그보다 좁으면 목차는 ArticleSheet의 서버 인라인 목차뿐이라 h2 id 보정·관찰이 필요 없다
+    // 레일이 보이는 폭에서만 동작 — 그보다 좁으면 목차는 ArticleSheet의 서버 인라인 목차뿐이라 h2 id 보정·관찰이 필요 없다
     let io: IntersectionObserver | null = null
     const detach = () => { io?.disconnect(); io = null }
     const attach = () => {
@@ -129,13 +131,13 @@ export function RailToc({ items }: { items?: TocItem[] }) {
       io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) setCur(e.target.id) }, { rootMargin: '-20% 0px -70% 0px' })
       targets.forEach(h => io?.observe(h))
     }
-    const mq = window.matchMedia(RAIL_MQ)
+    const mq = window.matchMedia(media)
     const onChange = () => (mq.matches ? attach() : detach())
     // 첫 실행은 다음 프레임에(이펙트 본문에서 setState 직접 호출 금지 — react-hooks/set-state-in-effect)
     const raf = requestAnimationFrame(onChange)
     mq.addEventListener?.('change', onChange)
     return () => { cancelAnimationFrame(raf); mq.removeEventListener?.('change', onChange); detach() }
-  }, [items])
+  }, [items, media])
   if (list.length < 2) return null
   return (
     <nav className={`${styles.rlCard} ${styles.rlToc}`} aria-label="이 페이지 목차">

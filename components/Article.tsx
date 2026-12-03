@@ -41,7 +41,7 @@ export function ArticleSheet({ title, meta, toc, legacy, readMinutes, children }
           </p>
         </div>
         {toc && toc.length > 1 && (
-          <nav className={styles.arToc} aria-label="이 글의 목차">
+          <nav className={styles.arToc} aria-label="이 글의 목차" data-inline-toc="">
             <b>이 글의 목차</b>
             <ol>{toc.map(t => <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
           </nav>
