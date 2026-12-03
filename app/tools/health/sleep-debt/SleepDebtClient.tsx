@@ -304,7 +304,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
   /* ─── 부채 등급 ─── */
   const debtStatus = (() => {
     const d = analysis.totalDebt
-    if (analysis.daysWithData === 0) return { label: '기록 없음', color: 'var(--muted)', desc: '아래에서 수면 기록을 추가하세요' }
+    if (analysis.daysWithData === 0) return { label: '기록 없음', color: 'var(--muted)', desc: '위에서 수면 기록을 추가하세요' }
     if (d < 1) return { label: '✓ 정상', color: '#059669', desc: '현재 부채 거의 없음 — 잘 유지 중' }
     if (d < 5) return { label: '양호', color: '#0891B2', desc: '경미한 부채 — 아래 회복 계획대로면 곧 0으로' }
     if (d < 10) return { label: '경미한 부채', color: '#D97706', desc: '집중력·기분 영향 시작 — 회복 권장' }
@@ -420,83 +420,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
         본 도구는 일반 안내용입니다. 만성 불면·과수면·코골이·수면무호흡 의심 시 수면 클리닉 진단 권장.
       </Disclaimer>
 
-      {/* ─── 메인 히어로 ─── */}
-      <ResultBand>
-        <div className={`${s.heroCard} ui-receipt`} role="status">
-          <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
-          <div className={s.heroNumRow}>
-            <span className={s.heroNum} style={{ color: debtStatus.color }}>
-              <RollingNumber value={analysis.totalDebt.toFixed(1)} />
-            </span>
-            <span className={s.heroUnit}>시간</span>
-          </div>
-          <div className={s.heroStatus} style={{ borderColor: `${debtStatus.color}55`, color: debtStatus.color }}>
-            {debtStatus.label}
-          </div>
-          <div className={s.heroDesc}>{debtStatus.desc}</div>
-          <div className={s.heroMeta}>
-            <div className={s.heroMetaItem}>
-              <span className={s.heroMetaLabel}>평균 수면</span>
-              <span className={s.heroMetaVal}>
-                {analysis.avgHours > 0 ? `${analysis.avgHours.toFixed(1)}h` : '—'}
-              </span>
-            </div>
-            <div className={s.heroMetaItem}>
-              <span className={s.heroMetaLabel}>목표</span>
-              <span className={s.heroMetaVal}>{targetHours}h</span>
-            </div>
-            <div className={s.heroMetaItem}>
-              <span className={s.heroMetaLabel}>기록 일수</span>
-              <span className={s.heroMetaVal}>{analysis.daysWithData}/{analysis.daysInPeriod}</span>
-            </div>
-            <div className={s.heroMetaItem}>
-              <span className={s.heroMetaLabel}>최장 달성</span>
-              <span className={s.heroMetaVal}>{analysis.longestStreak}일 연속</span>
-            </div>
-          </div>
-          {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
-            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
-              ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
-            </div>
-          )}
-        </div>
-      </ResultBand>
-
-      {/* ─── 설정 ─── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>개인 설정</div>
-        <div className={s.subLabel}>목표 수면 시간 / 일</div>
-        <div className={s.sliderRow}>
-          <input
-            type="range"
-            min={5} max={10} step={0.5}
-            value={targetHours}
-            onChange={e => setTargetHours(parseFloat(e.target.value))}
-            className={s.slider}
-            aria-label="목표 수면 시간 (시간/일)"
-            aria-valuetext={`${targetHours}시간`}
-          />
-          <span className={s.sliderVal}>{targetHours}h</span>
-        </div>
-        <div className={s.sliderHint}>
-          성인 권장 7~9h · 청소년 8~10h · 어르신 7~8h (CDC·NSF)
-        </div>
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>분석 기간</div>
-        <div className={s.periodRow} role="group" aria-label="분석 기간 선택">
-          {([7, 14, 30] as Period[]).map(p => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={period === p}
-              className={`${s.periodBtn} ${period === p ? s.periodActive : ''}`}
-              onClick={() => setPeriod(p)}
-            >지난 {p}일</button>
-          ))}
-        </div>
-      </div>
-
-      {/* ─── 입력 ─── */}
+      {/* ─── 입력(수면 기록 추가) — 주 입력이라 맨 위, 결과는 바로 아래 ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>수면 기록 추가</div>
 
@@ -518,8 +442,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           </div>
         </div>
 
-        <div className={s.subLabel} style={{ marginTop: 12 }}>입력 방식</div>
-        <div className={s.modeRow} role="group" aria-label="입력 방식 선택">
+        <div className={`${s.modeRow} ${s.modeRowTop}`} role="group" aria-label="입력 방식 선택">
           <button type="button"
             aria-pressed={!directMode}
             className={`${s.modeBtn} ${!directMode ? s.modeActive : ''}`}
@@ -603,6 +526,82 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
         {addError && (
           <p style={{ color: '#DC2626', fontSize: 15, margin: '8px 0 0', textAlign: 'center', lineHeight: 1.5 }}>{addError}</p>
         )}
+      </div>
+
+      {/* ─── 메인 히어로 ─── */}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
+          <div className={s.heroNumRow}>
+            <span className={s.heroNum} style={{ color: debtStatus.color }}>
+              <RollingNumber value={analysis.totalDebt.toFixed(1)} />
+            </span>
+            <span className={s.heroUnit}>시간</span>
+          </div>
+          <div className={s.heroStatus} style={{ borderColor: `${debtStatus.color}55`, color: debtStatus.color }}>
+            {debtStatus.label}
+          </div>
+          <div className={s.heroDesc}>{debtStatus.desc}</div>
+          <div className={s.heroMeta}>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>평균 수면</span>
+              <span className={s.heroMetaVal}>
+                {analysis.avgHours > 0 ? `${analysis.avgHours.toFixed(1)}h` : '—'}
+              </span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>목표</span>
+              <span className={s.heroMetaVal}>{targetHours}h</span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>기록 일수</span>
+              <span className={s.heroMetaVal}>{analysis.daysWithData}/{analysis.daysInPeriod}</span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>최장 달성</span>
+              <span className={s.heroMetaVal}>{analysis.longestStreak}일 연속</span>
+            </div>
+          </div>
+          {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
+            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
+              ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
+            </div>
+          )}
+        </div>
+      </ResultBand>
+
+      {/* ─── 설정 — 목표·기간은 바꾸는 일이 드물어 결과 뒤(바꾸면 결과에 반영) ─── */}
+      <div className={s.card}>
+        <div className={s.cardLabel}>개인 설정</div>
+        <div className={s.subLabel}>목표 수면 시간 / 일</div>
+        <div className={s.sliderRow}>
+          <input
+            type="range"
+            min={5} max={10} step={0.5}
+            value={targetHours}
+            onChange={e => setTargetHours(parseFloat(e.target.value))}
+            className={s.slider}
+            aria-label="목표 수면 시간 (시간/일)"
+            aria-valuetext={`${targetHours}시간`}
+          />
+          <span className={s.sliderVal}>{targetHours}h</span>
+        </div>
+        <div className={s.sliderHint}>
+          성인 권장 7~9h · 청소년 8~10h · 어르신 7~8h (CDC·NSF)
+        </div>
+
+        <div className={s.subLabel} style={{ marginTop: 14 }}>분석 기간</div>
+        <div className={s.periodRow} role="group" aria-label="분석 기간 선택">
+          {([7, 14, 30] as Period[]).map(p => (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={period === p}
+              className={`${s.periodBtn} ${period === p ? s.periodActive : ''}`}
+              onClick={() => setPeriod(p)}
+            >지난 {p}일</button>
+          ))}
+        </div>
       </div>
 
       {/* ─── 차트 ─── */}

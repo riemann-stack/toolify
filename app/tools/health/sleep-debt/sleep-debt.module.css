@@ -625,3 +625,16 @@
   font-weight: 800;
 }
 .tipList li strong { color: var(--text); }
+
+/* ── 휴대폰 입력 줄이기: 기록 추가 카드(맨 위) — 입력 방식 이름표는 버튼이 대신, 잠든·일어난 시각 나란히, 자동 계산은 한 줄 ── */
+.modeRowTop { margin-top: 12px; }
+@media (max-width: 540px) {
+  .card { padding: 16px 14px; }
+  .timePairRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeInput { min-width: 0; width: 100%; box-sizing: border-box; padding: 8px 8px; }
+  .timeField:nth-child(3) { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .timeField:nth-child(3) .autoCalc { min-width: 96px; padding: 6px 12px; }
+  /* 별 5개('최고')가 360px 칸(97px)에서 말줄임으로 잘리던 것 — 좌우 여백 2px */
+  .qualityBtn { padding: 8px 2px; }
+}
+
