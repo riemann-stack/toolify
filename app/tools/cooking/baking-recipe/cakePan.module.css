@@ -28,6 +28,11 @@
 }
 .hoName { font-size: 15px; font-weight: 700; }
 .hoD { font-size: 13px; color: var(--muted); }
+/* 휴대폰(3열) — 호수와 지름을 한 줄에: 두 줄 칸 2줄(약 120px) → 40px 2줄 */
+@media (max-width: 480px) {
+  .hoBtn { position: relative; flex-direction: row; justify-content: center; align-items: center; gap: 4px; min-height: 40px; padding: 0 2px; white-space: nowrap; }
+  .hoBtn::after { content: ''; position: absolute; inset: -2px 0; }
+}
 
 /* 직접 입력 */
 .customRow { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }

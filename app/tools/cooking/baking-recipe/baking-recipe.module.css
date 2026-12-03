@@ -17,6 +17,20 @@
   margin-bottom: 14px;
 }
 
+/* 레시피 탭 입력 카드 한 장 — 품목 → 기준 재료·무게를 구분선 구역으로. 휴대폰은 모든 카드 여백 16/14 */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) {
+  .card, .inCard { padding: 16px 14px; }
+}
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+/* 고른 품목 이름 + 설명 한 줄(전에는 별도 카드 머리) */
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 600; }
+/* 기준 무게 — 라벨과 칸을 한 줄에 */
+.baseAmountRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 12px; }
+.baseAmountRow .fieldLabel { white-space: nowrap; }
+
 /* ── 분기 안내 ── */
 .diffNotice {
   background: var(--bg2);
@@ -117,6 +131,7 @@
 /* ── pill ── */
 .pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -126,38 +141,37 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
-}@media (hover: hover) {
+  min-height: 40px;
+  white-space: nowrap;
+}
+/* 40px 칩 + 위아래 2px 누름 영역 = 44px */
+.pill::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .pill:hover { background: var(--bg2); color: var(--text); }
 }
 .pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
 
-/* ── 품목 그리드 ── */
+/* ── 품목 — 한 줄 칩(전에는 70px 칸 2열 5줄). 360px에서 3줄 ── */
 .itemGrid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
-@media (max-width: 760px) {
-  .itemGrid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 480px) {
-  .itemGrid { grid-template-columns: repeat(2, 1fr); }
-}
 .itemBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 8px;
+  padding: 0 12px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 70px;
+  min-height: 40px;
   color: var(--text);
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+.itemBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .itemBtn:hover { background: var(--bg2); }
 }
 .itemBtnActive {
@@ -168,12 +182,6 @@
 .itemEmoji { font-size: 22px; }
 .itemName { font-size: 14px; font-weight: 600; }
 
-.itemNote {
-  font-size: 15px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin: 0 0 12px;
-}
 
 /* ── 레시피 표 ── */
 .recipeTable {
@@ -483,23 +491,22 @@
 }
 .moldIntro strong { color: var(--accent); font-family: var(--font-sans); }
 
+/* 틀 종류 — 이름 왼쪽·1개당 g 오른쪽 한 줄(전에는 두 줄 칸). 칸이 좁으면 한 열 */
 .moldGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 6px;
-}
-@media (max-width: 480px) {
-  .moldGrid { grid-template-columns: 1fr; }
 }
 .moldBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   cursor: pointer;
   font-family: var(--font-sans);
   color: var(--text);
@@ -512,12 +519,15 @@
   border-color: var(--accent);
   color: var(--accent);
 }
-.moldBtn span:first-child { font-size: 15px; font-weight: 600; }
+.moldName { font-size: 15px; font-weight: 600; min-width: 0; }
 .moldSpec {
   font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
+  white-space: nowrap;
 }
+/* 목표 개수 — 라벨 옆 칸은 짧게 */
+.countRow { grid-template-columns: auto minmax(0, 160px); margin-top: 0; }
 .moldHint {
   margin: 8px 0 0;
   font-size: 13px;
@@ -638,5 +648,5 @@
     font-size: 16px;
   }
   .input { min-height: 48px; }
-  .tab { padding: 14px 6px; min-height: 48px; }
+  .tab { padding: 10px 6px; min-height: 44px; }
 }
