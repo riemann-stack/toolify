@@ -1,4 +1,4 @@
-/* 주택 보유세·배당·연봉·연말정산 계산기 — 문구 속 법정 수치의 단일 소스(lib) 연결 회귀 테스트 (node:test)
+/* 주택 보유세·배당·연봉·연말정산·프리랜서 원천징수 — 문구 속 법정 수치의 단일 소스(lib) 연결 회귀 테스트 (node:test)
    실행: npx tsx --test tests/tax-legal-text.test.mts
    - 페이지·계산기·문구 조각 파일에 지금의 lib 값을 손으로 다시 치지 않는다(법이 바뀌면 lib 한 파일만 고치게).
      금지 문구도 lib 값으로 만든다 — 값이 바뀌면 바뀐 값이 금지된다.
@@ -21,7 +21,8 @@ import {
   ANNUITY_PCT, CREDIT_HIGH_PCT, CREDIT_LOW_PCT, HIGH_DIV_RATE_RANGE, HIGH_DIV_YEARS, ISA_FREE_RANGE, ISA_PCT, PENSION_AGE, TAX_ACCOUNTS, US_PCT, manEok,
 } from '../app/tools/finance/dividend/dividendUtils'
 import {
-  NONTAX_CHILDCARE_MAX_AGE, NONTAX_MEAL_MONTHLY, NONTAX_PRODUCTION_OVERTIME, WITHHOLDING_CHILD_AGE,
+  HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, NONTAX_CHILDCARE_MAX_AGE, NONTAX_MEAL_MONTHLY, NONTAX_PRODUCTION_OVERTIME,
+  WITHHOLDING_CHILD_AGE, humanServiceWithholdingTotalAt,
 } from '../lib/krIncomeTax'
 import { MONTHLY_WORK_HOURS, WORK_HOURS_WEEK } from '../lib/krInsuranceRates'
 import * as Y from '../lib/krYearEndTax'
@@ -152,5 +153,30 @@ describe('문구에 법정 수치를 손으로 치지 않는다 — 연말정산
     ...won.flatMap(wonForms), ...rates.flatMap(rateForms),
     `${Y.ELDERLY_AGE}세`, `${Y.MEDICAL_INFANT_MAX_AGE}세`, `${Y.MEDICAL_SENIOR_AGE}세`,
     PENSION_RATE_TEXT, RENT_RATE_TEXT, CARD_RATES_SHORT, MEDICAL_UNLIMITED_WHO,
+  ])
+})
+
+describe('문구에 법정 수치를 손으로 치지 않는다 — 프리랜서·알바 원천징수(지급일 기준)', () => {
+  // 2026년 지급분 3% + 0.3% = 3.3%, 2027.1.1 지급분부터 2% + 0.2% = 2.2% — 둘 다 lib/krIncomeTax에서 보간한다.
+  // '0.022'는 납부지연 가산세(하루 0.022%)와 겹쳐 비율 꼴만 막는다
+  const c = HUMAN_SERVICE_WITHHOLDING_CHANGE
+  const tidy = (r: number) => Math.round(r * 1e6) / 1e6
+  const rates = [c.before, c.after].flatMap(r => [r, tidy(r * LOCAL_INCOME_TAX_RATIO)])
+  const totals = [humanServiceWithholdingTotalAt(Number(c.from.slice(0, 4)) - 1), humanServiceWithholdingTotalAt(c.from)]
+  test('lib 값 — 3.3%·2.2%', () => assert.deepEqual(totals, [0.033, 0.022]))
+  const bad = [...new Set([...totals, ...rates].flatMap(rateForms)), ...[...totals.filter(t => t !== 0.022), ...rates].map(String)]
+  const HP = '../app/tools/finance/hourly-pay/'
+  const FT = '../app/tools/finance/freelance-tax/'
+  const VT = '../app/tools/finance/vat/'
+  const FI = '../app/tools/finance/4-insurance/'
+  noHandTyped([
+    `${HP}page.tsx`, `${HP}HourlyPayClient.tsx`, `${HP}hourlyPayUtils.ts`,
+    `${FT}page.tsx`, `${FT}FreelanceTaxClient.tsx`, `${FT}freelanceTaxUtils.ts`,
+    `${VT}page.tsx`, `${VT}VatClient.tsx`, `${FI}page.tsx`, `${FI}FourInsuranceClient.tsx`,
+    `${SA}page.tsx`, '../app/collections/_guides/business-owner.tsx',
+  ], bad)
+  // vatUtils의 카드 PG 수수료 '약 2.5~3.3%'는 세율이 아니라 시나리오 이름·단계 이름 꼴과 소수만 막는다
+  noHandTyped([`${VT}vatUtils.ts`], [
+    ...totals.map(t => `원천세 (${pctText(t)})`), ...totals.map(t => `직거래, ${pctText(t)}`), ...[...totals.filter(t => t !== 0.022), ...rates].map(String),
   ])
 })
