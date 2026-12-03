@@ -66,6 +66,38 @@ const INSTALL_METHODS = [
   { id: 'chevron',     name: '쉐브론',         loss: 15, hint: '+15%', cls: 'mChevron' },
 ] as const
 
+/* 바닥재 버튼의 짧은 이름 (2026-12) — 휴대폰 4칸 한 줄에 들어가게. 전체 이름은 aria-label·설명 줄 */
+const FLOORING_SHORT: Record<string, string> = {
+  vinyl: '장판', laminate: '강화마루', engineered: '강마루', hardwood: '원목마루',
+  decoTile: '데코타일', porcelain: '타일', custom: '직접 입력',
+}
+
+/* 시공 방식 무늬 — 작은 선 그림 (고른 방식만 색) */
+function MethodIcon({ id, active }: { id: typeof INSTALL_METHODS[number]['id']; active: boolean }) {
+  if (id === 'parallel') return (
+    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={active ? 'var(--accent)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
+      <line x1="2" y1="6"  x2="38" y2="6"  /><line x1="2" y1="12" x2="38" y2="12" /><line x1="2" y1="18" x2="38" y2="18" /><line x1="2" y1="24" x2="38" y2="24" />
+    </g></svg>
+  )
+  if (id === 'diagonal') return (
+    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={active ? 'var(--accent)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
+      <line x1="2" y1="2"  x2="32" y2="32" /><line x1="10" y1="2" x2="38" y2="28" /><line x1="2" y1="14" x2="20" y2="32" />
+    </g></svg>
+  )
+  if (id === 'herringbone') return (
+    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={active ? 'var(--orange-600)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
+      <polyline points="6,4 14,12 6,20" /><polyline points="14,12 22,4 30,12 22,20 30,28" />
+      <polyline points="22,20 30,28 22,32" />
+    </g></svg>
+  )
+  return (
+    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={active ? 'var(--red-600)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
+      <polyline points="6,4 14,16 6,28" /><polyline points="22,4 30,16 22,28" />
+      <polyline points="14,16 22,16" />
+    </g></svg>
+  )
+}
+
 const PYUNG_TO_M2 = 3.3058
 
 /* 유틸 */
@@ -337,9 +369,6 @@ export default function FlooringClient() {
       if (id === 'custom') setCustomPrice(f.avgPrice)
     }
   }
-  function selectBrand(id: string) {
-    setBrandId(id === brandId ? null : id)
-  }
 
   /* 방 추가/삭제·수정 */
   function addRoom() {
@@ -414,11 +443,15 @@ export default function FlooringClient() {
       {/* ────────────── 탭 1: 간편 ────────────── */}
       {tab === 'simple' && (
         <>
+          {/* 입력 (2026-12) — 카드 하나에 구역으로: 방 크기 → 바닥재 → 시공 방식 → 로스율 */}
           <div className={styles.card}>
-            <div className={styles.cardLabel}><span>방 정보</span></div>
-            <div className={styles.modeToggle}>
-              <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
-              <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
+            {/* 방 크기 — 입력 방식은 머리 오른쪽 */}
+            <div className={`${styles.secHead} ${styles.secHeadCtl}`}>
+              <span className={styles.secLabel}>방 크기</span>
+              <div className={styles.seg} role="group" aria-label="방 크기 입력 방식">
+                <button type="button" aria-pressed={sizeMode === 'pyung'} aria-label="평수로 입력" className={`${styles.segBtn} ${sizeMode === 'pyung' ? styles.segBtnActive : ''}`} onClick={() => setSizeMode('pyung')}>평수</button>
+                <button type="button" aria-pressed={sizeMode === 'meter'} aria-label="가로×세로(m)로 입력" className={`${styles.segBtn} ${sizeMode === 'meter' ? styles.segBtnActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로</button>
+              </div>
             </div>
 
             {sizeMode === 'pyung' ? (
@@ -453,108 +486,80 @@ export default function FlooringClient() {
                   : <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>가로·세로(m)를 입력하세요</p>}
               </>
             )}
-          </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>바닥재 종류</span>
-              <span className={styles.cardLabelHint}>한국 표준</span>
-            </div>
-            <div className={styles.flooringGrid}>
-              {FLOORING_TYPES.map(f => (
-                <button key={f.id} type="button" aria-pressed={flId === f.id} className={`${styles.flooringCard} ${styles[f.cls]} ${flId === f.id ? styles.flActive : ''}`} onClick={() => selectFlooring(f.id)}>
-                  <p className={styles.flooringName}>{f.name}</p>
-                  {f.unitType === 'box' && f.id !== 'custom' && <p className={styles.flooringSpec}>1박스 {f.unitArea}㎡</p>}
-                  {f.unitType === 'tile' && <p className={styles.flooringSpec}>{f.tileSize}</p>}
-                  {f.unitType === 'roll' && <p className={styles.flooringSpec}>폭 {f.rollWidth}m</p>}
-                  {f.badge && <span className={`${styles.flooringBadge} ${styles[f.badgeCls]}`}>{f.badge}</span>}
-                </button>
-              ))}
-            </div>
-
-            {flId === 'custom' && (
-              <div className={styles.customSpecRow}>
-                <div>
-                  <span className={styles.subLabel}>1박스/단위 면적 (㎡)</span>
-                  <input className={styles.smallInput} aria-label="1박스/단위 면적 (㎡)" type="number" inputMode="decimal" step={0.1} min={0.1} value={customUnitArea} onChange={e => setCustomUnitArea(n(e.target.value, 0.1))} />
-                </div>
-                <div>
-                  <span className={styles.subLabel}>1㎡당 가격</span>
-                  <input className={styles.smallInput} aria-label="1㎡당 가격" type="text" inputMode="numeric" value={fmt(customPrice, 0)} onChange={e => setCustomPrice(parseComma(e.target.value))} />
-                </div>
+            {/* 바닥재 — 한 줄 버튼 4칸(짧은 이름, 전체 이름은 aria-label) + 고른 바닥재의 규격·특징 한 줄 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="flooring-type-l">바닥재 종류</span>
+                <span className={styles.secHint}>한국 표준</span>
               </div>
-            )}
-
-            {(flId === 'laminate' || flId === 'engineered' || flId === 'hardwood') && (
-              <>
-                <span className={styles.subLabel} style={{ marginTop: 14 }}>한국 브랜드 (박스 면적 보정)</span>
-                <div className={styles.brandRow}>
-                  {BRANDS.map(b => (
-                    <button key={b.id} type="button" aria-pressed={brandId === b.id} className={`${styles.brandBtn} ${styles[b.cls]} ${brandId === b.id ? styles.brandActive : ''}`} onClick={() => selectBrand(b.id)}>
-                      {b.label}
-                    </button>
-                  ))}
-                </div>
-                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                  현재 적용 — <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>1박스 {effectiveUnitArea}㎡</strong>
-                  {brandId && ` (${BRANDS.find(b => b.id === brandId)?.label})`}
+              <div className={styles.flooringGrid} role="group" aria-labelledby="flooring-type-l">
+                {FLOORING_TYPES.map(f => (
+                  <button key={f.id} type="button" aria-pressed={flId === f.id} aria-label={f.name} className={`${styles.flooringCard} ${styles[f.cls]} ${flId === f.id ? styles.flActive : ''}`} onClick={() => selectFlooring(f.id)}>
+                    {FLOORING_SHORT[f.id] ?? f.name}
+                  </button>
+                ))}
+              </div>
+              {flId !== 'custom' && (
+                <p className={styles.secNote}>
+                  <b>{fl.name}</b> · {fl.unitType === 'tile' ? fl.tileSize : fl.unitType === 'roll' ? `폭 ${fl.rollWidth}m` : `1박스 ${effectiveUnitArea}㎡`}
+                  {fl.badge && <span className={`${styles.flooringBadge} ${styles[fl.badgeCls]}`}>{fl.badge}</span>}
                 </p>
-              </>
-            )}
-          </div>
+              )}
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>시공 방식</span>
-              <span className={styles.cardLabelHint}>방식별 추가 로스</span>
+              {flId === 'custom' && (
+                <div className={styles.customSpecRow}>
+                  <div>
+                    <label className={styles.subLabel} htmlFor="flooring-custom-area">1박스/단위 면적 (㎡)</label>
+                    <input id="flooring-custom-area" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0.1} value={customUnitArea} onChange={e => setCustomUnitArea(n(e.target.value, 0.1))} />
+                  </div>
+                  <div>
+                    <label className={styles.subLabel} htmlFor="flooring-custom-price">1㎡당 가격</label>
+                    <input id="flooring-custom-price" className={styles.smallInput} type="text" inputMode="numeric" value={fmt(customPrice, 0)} onChange={e => setCustomPrice(parseComma(e.target.value))} />
+                  </div>
+                </div>
+              )}
+
+              {/* 한국 브랜드 박스 면적 — 마루 3종만. 버튼 5개(두세 줄) → 고르기 칸 하나 */}
+              {(flId === 'laminate' || flId === 'engineered' || flId === 'hardwood') && (
+                <div className={styles.brandField}>
+                  <label className={styles.subLabel} htmlFor="flooring-brand">한국 브랜드 (박스 면적 보정)</label>
+                  <select id="flooring-brand" className={styles.brandSelect} value={brandId ?? ''} onChange={e => setBrandId(e.target.value || null)}>
+                    <option value="">선택 안 함 · 기본 {fl.unitArea}㎡</option>
+                    {BRANDS.map(b => <option key={b.id} value={b.id}>{b.label} · {b.boxArea}㎡</option>)}
+                  </select>
+                </div>
+              )}
             </div>
-            <div className={styles.methodGrid}>
-              {INSTALL_METHODS.map(m => {
-                /* 미니 SVG 방식 표현 */
-                const Icon = () => {
-                  if (m.id === 'parallel') return (
-                    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={methodId === m.id ? 'var(--accent)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
-                      <line x1="2" y1="6"  x2="38" y2="6"  /><line x1="2" y1="12" x2="38" y2="12" /><line x1="2" y1="18" x2="38" y2="18" /><line x1="2" y1="24" x2="38" y2="24" />
-                    </g></svg>
-                  )
-                  if (m.id === 'diagonal') return (
-                    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={methodId === m.id ? 'var(--accent)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
-                      <line x1="2" y1="2"  x2="32" y2="32" /><line x1="10" y1="2" x2="38" y2="28" /><line x1="2" y1="14" x2="20" y2="32" />
-                    </g></svg>
-                  )
-                  if (m.id === 'herringbone') return (
-                    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={methodId === m.id ? 'var(--orange-600)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
-                      <polyline points="6,4 14,12 6,20" /><polyline points="14,12 22,4 30,12 22,20 30,28" />
-                      <polyline points="22,20 30,28 22,32" />
-                    </g></svg>
-                  )
-                  return (
-                    <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><g stroke={methodId === m.id ? 'var(--red-600)' : 'var(--muted)'} strokeWidth="1.5" fill="none">
-                      <polyline points="6,4 14,16 6,28" /><polyline points="22,4 30,16 22,28" />
-                      <polyline points="14,16 22,16" />
-                    </g></svg>
-                  )
-                }
-                return (
+
+            {/* 시공 방식 — 한 줄 4칸(작은 무늬 + 이름 + 추가 로스) */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="flooring-method-l">시공 방식</span>
+                <span className={styles.secHint}>방식별 추가 로스</span>
+              </div>
+              <div className={styles.methodGrid} role="group" aria-labelledby="flooring-method-l">
+                {INSTALL_METHODS.map(m => (
                   <button key={m.id} type="button" aria-pressed={methodId === m.id} className={`${styles.methodBtn} ${styles[m.cls]} ${methodId === m.id ? styles.mActive : ''}`} onClick={() => setMethodId(m.id)}>
-                    <Icon />
-                    {m.name}
+                    <MethodIcon id={m.id} active={methodId === m.id} />
+                    <span className={styles.methodName}>{m.name}</span>
                     <small className={styles.methodLossLabel}>{m.hint}</small>
                   </button>
-                )
-              })}
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>로스율 (여유분)</span>
-              <span className={styles.cardLabelHint}>10% 한국 표준</span>
-            </div>
-            <div className={styles.lossGrid}>
-              <button type="button" aria-pressed={lossPct === 5} className={`${styles.lossBtn} ${styles.lossSafe} ${lossPct === 5 ? styles.lossActive : ''}`}  onClick={() => setLossPct(5)}><small>5%</small>표준 직사각형</button>
-              <button type="button" aria-pressed={lossPct === 10} className={`${styles.lossBtn} ${styles.lossStd} ${lossPct === 10 ? styles.lossActive : ''}`}  onClick={() => setLossPct(10)}><small>10%</small>한국 표준</button>
-              <button type="button" aria-pressed={lossPct === 15} className={`${styles.lossBtn} ${styles.lossWarn} ${lossPct === 15 ? styles.lossActive : ''}`} onClick={() => setLossPct(15)}><small>15%</small>큰 박스·헤링본</button>
+            {/* 로스율 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="flooring-loss-l">로스율 (여유분)</span>
+                <span className={styles.secHint}>10% 한국 표준</span>
+              </div>
+              <div className={styles.lossGrid} role="group" aria-labelledby="flooring-loss-l">
+                <button type="button" aria-pressed={lossPct === 5} className={`${styles.lossBtn} ${styles.lossSafe} ${lossPct === 5 ? styles.lossActive : ''}`}  onClick={() => setLossPct(5)}><small>5%</small><span className={styles.lossName}>표준 직사각형</span></button>
+                <button type="button" aria-pressed={lossPct === 10} className={`${styles.lossBtn} ${styles.lossStd} ${lossPct === 10 ? styles.lossActive : ''}`}  onClick={() => setLossPct(10)}><small>10%</small><span className={styles.lossName}>한국 표준</span></button>
+                <button type="button" aria-pressed={lossPct === 15} className={`${styles.lossBtn} ${styles.lossWarn} ${lossPct === 15 ? styles.lossActive : ''}`} onClick={() => setLossPct(15)}><small>15%</small><span className={styles.lossName}>큰 박스·헤링본</span></button>
+              </div>
             </div>
           </div>
 
@@ -564,7 +569,7 @@ export default function FlooringClient() {
               <p className={styles.heroLead}>필요한 {fl.unitLabel}</p>
               <p className={styles.heroNum}><RollingNumber value={String(calc.requiredUnits)} /><span className={styles.heroUnit}>{fl.unitLabel}</span></p>
               <p className={styles.heroSub}>
-                {fl.name} <strong className={styles.heroSubAccent}>{calc.displayUnitDesc}</strong> · {method.name} + 로스 {calc.totalLossPct}%
+                {fl.name} <strong className={styles.heroSubAccent}>{calc.displayUnitDesc}</strong> · <span className={styles.nowrap}>{method.name} + 로스 {calc.totalLossPct}%</span>
               </p>
             </div>
           </ResultBand>
@@ -578,7 +583,7 @@ export default function FlooringClient() {
                 {fl.unitType === 'roll' && (
                   <tr><td>롤 폭 배치·재단 여유</td><td>+{fmt(calc.layoutArea - dims.area)}㎡</td></tr>
                 )}
-                <tr className={styles.addRow}><td>총 로스 +{calc.totalLossPct}% (방식 {method.loss}% + 로스율 {lossPct}%)</td><td>+{fmt(calc.layoutArea * calc.totalLossPct / 100)}㎡</td></tr>
+                <tr className={styles.addRow}><td>총 로스 +{calc.totalLossPct}%<small className={styles.cellSub}>방식 {method.loss}% + 로스율 {lossPct}%</small></td><td>+{fmt(calc.layoutArea * calc.totalLossPct / 100)}㎡</td></tr>
                 <tr className={styles.totalRow}><td>필요 시공 면적</td><td>{fmt(calc.requiredArea)}㎡</td></tr>
                 <tr><td>1{fl.unitLabel} 면적</td><td>{effectiveUnitArea}㎡</td></tr>
                 <tr className={styles.totalRow}><td>필요 {fl.unitLabel}</td><td>{calc.requiredUnits}{fl.unitLabel}</td></tr>
@@ -694,7 +699,7 @@ export default function FlooringClient() {
               <span>평수별 빠른 참조</span>
               <span className={styles.cardLabelHint}>{fl.name} ({effectiveUnitArea}㎡/{fl.unitLabel}) · 로스 {lossPct + method.loss}%</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={styles.refTable}>
                 <thead>
                   <tr><th scope="col">평수</th><th scope="col">면적</th><th scope="col">필요 {fl.unitLabel}</th></tr>
@@ -795,7 +800,7 @@ export default function FlooringClient() {
               <span>전체 합산</span>
               <span className={styles.cardLabelHint}>{rooms.length}개 방</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={styles.summaryTable}>
                 <thead>
                   <tr><th scope="col">방</th><th scope="col">면적</th><th scope="col">바닥재</th><th scope="col">단위</th><th scope="col">비용</th></tr>
@@ -835,7 +840,7 @@ export default function FlooringClient() {
               <span>자재 가격 가이드</span>
               <span className={styles.cardLabelHint}>한국 평균 (1㎡당)</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={styles.priceGuideTable}>
                 <thead>
                   <tr><th scope="col">바닥재</th><th scope="col">1㎡당 가격</th><th scope="col">추천 공간</th></tr>
@@ -922,7 +927,7 @@ export default function FlooringClient() {
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>견적표</span></div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={styles.quoteTable}>
                 <thead>
                   <tr><th scope="col">항목</th><th scope="col">단가</th><th scope="col">수량</th><th scope="col">합계</th></tr>
@@ -967,7 +972,7 @@ export default function FlooringClient() {
                     <td>{fmtKRW(selfTotal)}</td>
                   </tr>
                   <tr className={styles.proRow}>
-                    <td>전문 시공비 {isHerringbone ? '(+50%)' : ''}</td>
+                    <td>전문 시공비{isHerringbone && <small className={styles.cellSub}>+50%</small>}</td>
                     <td>{fmt(proLaborPerPyeong * proLaborMultiplier, 0)}원/평</td>
                     <td>{fmt(usedPyung, 1)}평</td>
                     <td>{fmtKRW(proLaborTotal)}</td>
