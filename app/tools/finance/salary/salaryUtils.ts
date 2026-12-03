@@ -9,7 +9,7 @@ import {
   NONTAX_MEAL_MONTHLY, NONTAX_CAR_MONTHLY, NONTAX_CHILDCARE_MONTHLY, NONTAX_CHILDCARE_MAX_AGE, NONTAX_RESEARCH_MONTHLY,
 } from '@/lib/krIncomeTax'
 import {
-  INSURANCE_RATES, MIN_HOURLY_WAGE, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
+  INSURANCE_RATES, minHourlyWageFor, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
   PENSION_BASE_CURRENT, clampPensionBase, type PensionBasePeriod,
 } from '@/lib/krInsuranceRates'
 import { PERSONAL_DEDUCTION, childTaxCredit } from '@/lib/krYearEndTax'
@@ -289,7 +289,7 @@ export function calcHourlyWage(input: HourlyInput): HourlyResult {
 }
 
 // 2026 최저시급 (참고) — lib/krInsuranceRates 단일 소스에서 파생
-export const MIN_HOURLY_WAGE_2026 = MIN_HOURLY_WAGE[2026]
+export const MIN_HOURLY_WAGE_2026 = minHourlyWageFor(2026)
 
 /* ─── 연봉 분포 ─── */
 export interface Percentile {

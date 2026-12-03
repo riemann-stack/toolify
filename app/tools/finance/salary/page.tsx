@@ -5,7 +5,7 @@ import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from "@/components/ToolSection"
 import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE } from './salaryUtils'
 import {
-  INSURANCE_RATES, MIN_HOURLY_WAGE, pensionBasePeriodLabel, PENSION_RATE_LAW, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
+  INSURANCE_RATES, minHourlyWageFor, pensionBasePeriodLabel, PENSION_RATE_LAW, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
 } from '@/lib/krInsuranceRates'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
@@ -403,7 +403,7 @@ export default function SalaryPage() {
             ))}
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
-            <strong style={{ color: 'var(--text)' }}>참고</strong> — 2026년 최저시급 {MIN_HOURLY_WAGE[2026].toLocaleString('ko-KR')}원 / 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대, OECD 평균 약 1,750시간(연도별 변동). 왕복 출퇴근 2시간 이상 직장은 체감 시급이 최저시급 수준에 근접할 수 있습니다.
+            <strong style={{ color: 'var(--text)' }}>참고</strong> — 2026년 최저시급 {minHourlyWageFor(2026).toLocaleString('ko-KR')}원 / 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대, OECD 평균 약 1,750시간(연도별 변동). 왕복 출퇴근 2시간 이상 직장은 체감 시급이 최저시급 수준에 근접할 수 있습니다.
           </p>
         </section>
 
