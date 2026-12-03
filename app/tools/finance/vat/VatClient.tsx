@@ -548,17 +548,19 @@ export default function VatClient() {
 
           {netResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`}>
-                <div className={styles.heroLabel}>청구해야 할 총 금액</div>
-                <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>청구해야 할 총 금액</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                    <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
+                  </div>
+                  <div className={styles.heroSub}>
+                    <span className={styles.nw}>실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·</span>{' '}
+                    <span className={styles.nw}>{bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : '프리랜서 3.3%'} ·</span>{' '}
+                    <span className={styles.nw}>{platformFee.name}{platformId === 'custom' ? ` (${platformRate}%)` : ''}</span>
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  <span className={styles.nw}>실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·</span>{' '}
-                  <span className={styles.nw}>{bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : '프리랜서 3.3%'} ·</span>{' '}
-                  <span className={styles.nw}>{platformFee.name}{platformId === 'custom' ? ` (${platformRate}%)` : ''}</span>
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <div className={styles.cardLabel}>계산 단계</div>
