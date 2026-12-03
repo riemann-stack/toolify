@@ -78,7 +78,8 @@
 
 /* 세탁요금 20배 */
 .feeRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.feeRow .wonBox { flex: 0 1 200px; }
+/* min-width: 0 — 입력칸의 기본 폭(글자 20칸, 약 350px)이 200px 기준을 밀어내 360px 화면에서 오른쪽으로 넘쳐 잘리던 것 */
+.feeRow .wonBox { flex: 0 1 200px; min-width: 0; }
 .feeOut { font-size: 15px; color: var(--muted); }
 .feeOut strong { color: var(--accent-ink); font-size: 16px; font-family: var(--font-sans); }
 
