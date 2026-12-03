@@ -36,44 +36,41 @@
   margin-bottom: 10px;
 }
 @media (max-width: 540px) { .scaleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 380px) { .scaleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 한 줄 버튼(이름만) — 단위(°Bx·°P·비중…)는 입력칸 옆·결과 카드·aria-label에 */
 .scaleBtn {
+  position: relative;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 9px 6px;
+  padding: 0 4px;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
   min-width: 0;
+  white-space: nowrap;
   transition: all 0.12s;
-  font-family: var(--font-sans);
-}
-@media (hover: hover) { .scaleBtn:hover { border-color: var(--border-hover); } }
-.scaleName {
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 800;
   color: var(--text);
 }
-.scaleUnit {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
-}
+.scaleBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) { .scaleBtn:hover { border-color: var(--border-hover); } }
 .scaleBtnActive {
   background: var(--accent-dim);
   border-color: var(--accent);
+  color: var(--accent-ink);
 }
-.scaleBtnActive .scaleName,
-.scaleBtnActive .scaleUnit { color: var(--accent-ink); }
 .scaleDesc {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--muted);
-  line-height: 1.7;
+  line-height: 1.6;
   margin: 0;
+}
+/* 카드 안 구역 나눔 */
+.sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
 }
 .scaleDesc strong { color: var(--accent); }
 
@@ -112,19 +109,23 @@
 .presetRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 10px;
+  gap: 8px 6px;
+  margin-top: 12px;
 }
 .presetBtn {
+  position: relative;
+  min-height: 36px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px dashed var(--border);
   border-radius: var(--radius-pill);
-  padding: 5px 11px;
+  padding: 0 12px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
 }
+.presetBtn::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
 @media (hover: hover) { .presetBtn:hover { color: var(--accent); border-color: var(--accent); border-style: solid; } }
 
 /* ── 결과 5종 ── */
@@ -167,7 +168,7 @@
   font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
@@ -218,12 +219,16 @@
   gap: 14px;
 }
 @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; gap: 12px; } }
+/* OG·FG는 휴대폰에서도 나란히(라벨 'OG (발효 전 SG)' 약 100px — 360px 반 칸 144px) */
+@media (max-width: 600px) { .row2.row2Phone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .inputField {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
+/* 세로 칸 안의 입력칸은 늘어나지 않게(.input의 flex: 1은 가로 줄용) — 나란한 OG·FG 중 도움말이 짧은 쪽 입력칸이 길어지던 것 */
+.inputField > .input { flex: none; }
 .fieldLabel {
   font-size: 14px;
   color: var(--muted);
@@ -300,6 +305,9 @@
   border: 1px solid var(--border);
 }
 .proofBtn {
+  position: relative;
+  min-height: 36px;
+  white-space: nowrap;
   flex: 1;
   background: transparent;
   border: none;
@@ -311,8 +319,10 @@
   font-weight: 600;
   cursor: pointer;
 }
+.proofBtn::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
 .proofBtn small {
   font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
   margin-left: 4px;
   color: var(--muted);
@@ -320,9 +330,9 @@
 }
 .proofBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
 }
-.proofBtnActive small { color: #ffffff; opacity: 0.7; }
+.proofBtnActive small { color: var(--gray-0); opacity: 0.7; }
 .proofResult {
   display: flex;
   align-items: baseline;
@@ -378,7 +388,7 @@
   font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   padding: 2px 7px;
   border-radius: var(--radius-pill);
 }
