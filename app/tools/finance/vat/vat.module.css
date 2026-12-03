@@ -48,8 +48,8 @@
   border-radius: var(--radius-m);
   padding: 5px;
 }
+/* 휴대폰: 세 칸 두 줄(가장 긴 '일반 vs 간이'도 360px에서 한 줄) */
 @media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
 .tabBtn {
   background: transparent;
   border: none;
@@ -90,13 +90,6 @@
   font-weight: 600;
 }
 .cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-
-.threeCol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.twoCol   { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-@media (max-width: 540px) { .threeCol { grid-template-columns: 1fr; } .twoCol { grid-template-columns: 1fr; } }
-
-/* 입력 2열 — 모바일에서도 유지 (공급가액 · 부가세율) */
-.inputDuo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
 
 /* 입력 */
 .inputRow { display: flex; align-items: center; gap: 8px; }
@@ -404,27 +397,28 @@
 .quoteItemTaxBtnTaxable { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); border-color: var(--accent); font-weight: 700; }
 .quoteItemTaxBtnExempt  { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); font-weight: 700; }
 
+/* 휴대폰: 품목 한 개 두 줄 — 품목명 · 과세 · 삭제 / 수량 · 단가 · 할인 (네 줄이던 것) */
 @media (max-width: 720px) {
   .quoteItemRow {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 60px minmax(0, 1fr) 56px 44px;
     grid-template-areas:
-      'name name'
-      'qty unit'
-      'tax discount'
-      'delete delete';
+      'name name tax delete'
+      'qty unit discount discount';
     gap: 6px;
     padding: 10px;
     background: var(--bg3);
     border: 1px solid var(--border);
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
+  .quoteItemRow > * { min-height: 44px; }
   .quoteItemRow > *:nth-child(1) { grid-area: name; }
   .quoteItemRow > *:nth-child(2) { grid-area: qty; }
   .quoteItemRow > *:nth-child(3) { grid-area: unit; }
-  .quoteItemRow > *:nth-child(4) { grid-area: tax; }
+  .quoteItemRow > *:nth-child(4) { grid-area: tax; height: 44px; }
   .quoteItemRow > *:nth-child(5) { grid-area: discount; }
-  .quoteItemRow > *:nth-child(6) { grid-area: delete; justify-self: end; width: 100%; }
+  .quoteItemRow > *:nth-child(6) { grid-area: delete; width: 44px; height: 44px; }
+  .quoteItemRow .numInput { font-size: 16px; padding: 10px; }
 }
 
 .quoteAddBtn {
@@ -658,8 +652,10 @@
 .invoiceTotalValueAccent { color: var(--accent); }
 .invoiceTotalValueOrange { color: var(--orange-600); }
 @media (max-width: 540px) {
-  .invoiceTotalGrid { grid-template-columns: 1fr; }
-  .invoiceHeader { grid-template-columns: 1fr; }
+  /* 휴대폰: 합계 세 칸은 이름 왼쪽 · 값 오른쪽 한 줄씩, 머리 네 칸은 두 칸씩 */
+  .invoiceTotalGrid { grid-template-columns: 1fr; gap: 6px; }
+  .invoiceTotalCard { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; padding: 10px 14px; }
+  .invoiceTotalLabel { margin-bottom: 0; }
 }
 
 /* ─── 일반 vs 간이 (탭5) ─── */
@@ -729,3 +725,40 @@
   font-family: var(--font-sans);
 }
 .emptyTitle { font-size: 15px; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+
+/* ── 휴대폰 입력 줄이기(2026-12): 탭마다 입력 카드 한 장, 칸 사이 1px 구분선 ── */
+.inputCard .sec + .sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.nw { white-space: nowrap; }
+.opts.opts { margin-top: 14px; }
+.opts :global(.ui-optsBody) { padding-top: 12px; }
+.optsNext { margin-top: 16px; }
+.hintBelow { margin-top: 8px; }
+/* 세율 칸 + 빠른 선택 두 칩 — 한 줄 */
+.rateLine { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.rateLine .chips { margin-top: 0; flex-wrap: nowrap; }
+/* 입력 카드 안 칩: 누르기 쉬운 높이 */
+.inputCard .chip { min-height: 40px; }
+/* 빠른 선택 다섯 칩 — 휴대폰에서도 한 줄 다섯 칸 */
+.chips5, .chips4 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.chips4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chips5 .chip, .chips4 .chip { padding: 0 4px; }
+/* 사업자 유형: 이름 + 아래 작은 설명 줄(괄호 설명이 칸 안에서 두 줄로 넘치던 것) */
+.optionBtn small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+/* 매입 두 칸 나란히 — 오른쪽 이름이 두 줄이라 칸은 아래쪽에 맞춤 */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.labelSub { flex-wrap: wrap; }
+.labelSub small { flex-basis: 100%; margin-top: 2px; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* 업종 여섯 개: 넓은 화면 세 칸 */
+@media (min-width: 541px) { .industryGrid { grid-template-columns: repeat(3, 1fr); } }
+/* 세금계산서 입력 세 칸: 넓은 화면 한 줄, 휴대폰은 작성일자 한 줄 + 공급자 · 공급받는자 나란히 */
+.invoiceFields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 540px) {
+  .invoiceFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invoiceDateField { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .card, .invoiceCard { padding: 16px 14px; }
+  .modeBtn { padding: 10px 8px; gap: 2px; }
+  /* 계산 단계: 부호 칸을 좁혀 '부가세 신고·납부 (통과)'가 360px에서 한 줄 */
+  .stepRow { grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
+}
