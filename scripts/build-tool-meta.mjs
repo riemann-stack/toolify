@@ -380,8 +380,8 @@ for (const f of pages) {
     }
   }
 
-  // ④ 결과 요소
-  const hasResult = files.filter(n => n.endsWith('.tsx')).some(n => /role=["']status["']|data-result-label|<ResultHero\b/.test(readFileSync(join(dir, n), 'utf8')))
+  // ④ 결과 요소 — 카드가 여러 장인 결과는 첫 카드에만 role을 단다(role={i === 0 ? 'status' : undefined}, 2026-12-03 튀김·1인분)
+  const hasResult = files.filter(n => n.endsWith('.tsx')).some(n => /role=["']status["']|role=\{[^}]*["']status["']|data-result-label|<ResultHero\b/.test(readFileSync(join(dir, n), 'utf8')))
 
   const basis = umBasis ?? (typeof p.basis === 'string' ? p.basis : '')
   const sources = pageSources.length ? pageSources : (Array.isArray(p.sources) ? p.sources : [])
