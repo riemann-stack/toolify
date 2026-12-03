@@ -18,8 +18,13 @@ import {
   type ScrewSystem, type Material, type Engagement,
 } from './screwUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabKey = 'calc' | 'convert' | 'tables' | 'bolt'
+// 휴대폰 360px에서 한 줄 4칸에 들어가는 짧은 이름 — 전체 이름의 일부라 aria-label(전체 이름)에 그대로 들어 있다
+const SYSTEM_SHORT: Record<ScrewSystem, string> = {
+  metric: '미터 나사', unc: 'UNC', unf: 'UNF', pt: 'PT', npt: 'NPT', wood: '목재피스', drywall: '석고피스',
+}
 // ?tab= 딥링크 허용 목록 — 'bolt'는 구 /tools/interior/bolt-wrench 301 목적지
 const TABS: readonly TabKey[] = ['bolt', 'calc', 'convert', 'tables']
 
@@ -68,6 +73,8 @@ export default function ScrewClient() {
   // 공통 옵션
   const [material, setMaterial] = useState<Material>('steel')
   const [engagement, setEngagement] = useState<Engagement>(75)
+  const systemMeta = SYSTEMS.find((x) => x.key === system) ?? SYSTEMS[0]
+  const materialMeta = MATERIALS.find((m) => m.key === material) ?? MATERIALS[0]
 
   // ── 미터 나사 spec ───────────────────
   const metricSpec = useMemo(() => METRIC_SCREWS.find((m) => m.diameter === metricDiameter), [metricDiameter])
@@ -158,186 +165,184 @@ export default function ScrewClient() {
       {/* ══════════ TAB 1: 탭드릴 계산 ══════════ */}
       {tab === 'calc' && (
         <>
-          {/* 나사 종류 */}
+          {/* 입력 — 카드 하나, 구역은 1px 선으로 나눔 (2026-12 휴대폰 입력 줄이기) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>① 나사 종류</span>
-            <div className={s.systemGrid}>
+            {/* 나사 종류 — 한 줄 버튼(짧은 이름, 전체 이름은 aria-label) + 고른 종류 설명 한 줄 */}
+            <span className={s.secLabel} id="screw-sys-l">나사 종류</span>
+            <div className={s.systemGrid} role="group" aria-labelledby="screw-sys-l">
               {SYSTEMS.map((sys) => (
-                <button key={sys.key} type="button" aria-pressed={system === sys.key}
+                <button key={sys.key} type="button" aria-pressed={system === sys.key} aria-label={sys.label}
                   className={`${s.systemBtn} ${system === sys.key ? s.systemBtnActive : ''}`}
                   onClick={() => setSystem(sys.key)}>
-                  <span className={s.systemLabel}>{sys.label}</span>
-                  <span className={s.systemDesc}>{sys.desc}</span>
+                  {SYSTEM_SHORT[sys.key]}
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.secNote}><b>{systemMeta.label}</b> · {systemMeta.desc}</p>
 
-          {/* 미터 나사 — 사이즈·피치 */}
-          {system === 'metric' && (
-            <>
-              <div className={s.card}>
-                <span className={s.cardLabel}>② 호칭 사이즈</span>
-                <div className={s.pillRow}>
-                  {METRIC_QUICK.map((d) => (
-                    <button key={d} type="button" aria-pressed={metricDiameter === d}
-                      className={`${s.pill} ${metricDiameter === d ? s.pillActive : ''}`}
-                      onClick={() => setMetricDiameter(d)}>M{d}</button>
+            {/* 미터 나사 — 사이즈·피치 */}
+            {system === 'metric' && (
+              <>
+                <div className={s.sec}>
+                  <span className={s.secLabel} id="screw-size-l">호칭 사이즈</span>
+                  <div className={s.sizeGrid} role="group" aria-labelledby="screw-size-l">
+                    {METRIC_QUICK.map((d) => (
+                      <button key={d} type="button" aria-pressed={metricDiameter === d}
+                        className={`${s.pill} ${metricDiameter === d ? s.pillActive : ''}`}
+                        onClick={() => setMetricDiameter(d)}>M{d}</button>
+                    ))}
+                  </div>
+                  <div className={s.customInput}>
+                    <select className={s.input} aria-label="미터 나사 호칭 사이즈"
+                      value={metricDiameter}
+                      onChange={(e) => setMetricDiameter(parseFloat(e.target.value))}>
+                      {METRIC_SCREWS.map((m) => (
+                        <option key={m.diameter} value={m.diameter}>M{m.diameter} (외경 {m.diameter}mm)</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className={s.sec}>
+                  <span className={s.secLabel} id="screw-pitch-l">피치 (mm)</span>
+                  <div className={s.pitchRow} role="group" aria-labelledby="screw-pitch-l">
+                    <button type="button" aria-pressed={pitchMode === 'coarse'} className={`${s.pill} ${pitchMode === 'coarse' ? s.pillActive : ''}`}
+                      onClick={() => setPitchMode('coarse')}>
+                      표준 ({metricSpec?.pitchCoarse}mm)
+                    </button>
+                    {metricSpec?.pitchFine && (
+                      <button type="button" aria-pressed={pitchMode === 'fine'} className={`${s.pill} ${pitchMode === 'fine' ? s.pillActive : ''}`}
+                        onClick={() => setPitchMode('fine')}>
+                        정밀 ({metricSpec.pitchFine}mm)
+                      </button>
+                    )}
+                    <button type="button" aria-pressed={pitchMode === 'custom'} className={`${s.pill} ${pitchMode === 'custom' ? s.pillActive : ''}`}
+                      onClick={() => setPitchMode('custom')}>직접 입력</button>
+                  </div>
+                  {pitchMode === 'custom' && (
+                    <div className={s.customInput}>
+                      <input type="number" inputMode="decimal" min={0.25} max={3.0} step={0.05}
+                        className={s.input}
+                        aria-label="피치 직접 입력 (mm)"
+                        value={customPitchStr}
+                        onChange={(e) => setCustomPitchStr(e.target.value)} />
+                      <span className={s.unitText}>mm</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* 소재·결합률 (미터 나사만 탭드릴 보정에 반영) — 기본값(철·75%)이 있어 접어 둔다. 요약에 지금 값 */}
+                <details className={`ui-opts ${s.opts}`}>
+                  <summary>
+                    <span className="ui-optsL">탭드릴 보정</span>
+                    <span className="ui-optsV">소재 <b>{materialMeta.label}</b> · 결합률 <b>{engagement}%</b></span>
+                    <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+                  </summary>
+                  <div className="ui-optsBody">
+                    <span className={s.secLabel} id="screw-mat-l" style={{ marginTop: 14 }}>소재</span>
+                    <div className={s.materialGrid} role="group" aria-labelledby="screw-mat-l">
+                      {MATERIALS.map((m) => (
+                        <button key={m.key} type="button" aria-pressed={material === m.key}
+                          className={`${s.materialBtn} ${material === m.key ? s.materialBtnActive : ''}`}
+                          onClick={() => setMaterial(m.key)}>
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className={s.secNote}><b>{materialMeta.label}</b> · {materialMeta.note}</p>
+
+                    <span className={s.secLabel} id="screw-eng-l" style={{ marginTop: 16 }}>결합률 (탭드릴 정밀도)</span>
+                    <div className={s.engageGrid} role="group" aria-labelledby="screw-eng-l">
+                      {([50, 75, 85] as Engagement[]).map((e) => (
+                        <button key={e} type="button" aria-pressed={engagement === e} aria-label={ENGAGEMENT_LABEL[e]}
+                          className={`${s.pill} ${engagement === e ? s.pillActive : ''}`}
+                          onClick={() => setEngagement(e)}>
+                          {e}%
+                        </button>
+                      ))}
+                    </div>
+                    <p className={s.secNote}>{ENGAGEMENT_LABEL[engagement]}</p>
+                  </div>
+                </details>
+              </>
+            )}
+
+            {/* 유니파이 사이즈 */}
+            {(system === 'unc' || system === 'unf') && (
+              <div className={s.sec}>
+                <label className={s.secLabel} htmlFor="screw-unified">{system === 'unc' ? 'UNC' : 'UNF'} 사이즈</label>
+                <select id="screw-unified" className={s.input}
+                  value={unifiedSpec?.label ?? ''}
+                  onChange={(e) => setUnifiedKey(e.target.value)}>
+                  {UNIFIED_SCREWS.filter((u) => u.system === system).map((u) => (
+                    <option key={u.label} value={u.label}>
+                      {u.label} ({u.system.toUpperCase()}) · 외경 {u.diameterMm.toFixed(2)}mm · {u.tpi} TPI
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* 파이프 사이즈 */}
+            {(system === 'pt' || system === 'npt') && (
+              <div className={s.sec}>
+                <label className={s.secLabel} htmlFor="screw-pipe">{system === 'pt' ? 'PT' : 'NPT'} 사이즈</label>
+                <select id="screw-pipe" className={s.input}
+                  value={pipeSpec?.label ?? ''}
+                  onChange={(e) => setPipeKey(e.target.value)}>
+                  {PT_SCREWS.filter((p) => p.system === system).map((p) => (
+                    <option key={p.label} value={p.label}>
+                      {p.label} · 외경 {p.outerDiameterMm}mm · 산 {p.threadsPerInch}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* 목재/석고 사이즈 — 직경·길이는 각각 입력 + 빠른 선택 한 줄 5칸 */}
+            {(system === 'wood' || system === 'drywall') && (
+              <div className={s.sec}>
+                <label className={s.secLabel} htmlFor="screw-mm">직경 (mm)</label>
+                <input id="screw-mm" type="number" inputMode="decimal" min={2} max={10} step={0.5}
+                  className={s.input}
+                  value={woodDiameterStr}
+                  onChange={(e) => setWoodDiameterStr(e.target.value)} />
+                <div className={s.quickGrid}>
+                  {[3.0, 3.5, 4.0, 4.5, 5.0].map((d) => (
+                    <button key={d} type="button" aria-pressed={woodDiameter === d}
+                      className={`${s.pill} ${woodDiameter === d ? s.pillActive : ''}`}
+                      onClick={() => setWoodDiameterStr(String(d))}>{d}mm</button>
                   ))}
                 </div>
-                <div className={s.customInput}>
-                  <select className={s.input} aria-label="미터 나사 호칭 사이즈"
-                    value={metricDiameter}
-                    onChange={(e) => setMetricDiameter(parseFloat(e.target.value))}>
-                    {METRIC_SCREWS.map((m) => (
-                      <option key={m.diameter} value={m.diameter}>M{m.diameter} (외경 {m.diameter}mm)</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
 
-              <div className={s.card}>
-                <span className={s.cardLabel}>③ 피치 (mm)</span>
-                <div className={s.pillRow}>
-                  <button type="button" aria-pressed={pitchMode === 'coarse'} className={`${s.pill} ${pitchMode === 'coarse' ? s.pillActive : ''}`}
-                    onClick={() => setPitchMode('coarse')}>
-                    표준 ({metricSpec?.pitchCoarse}mm)
-                  </button>
-                  {metricSpec?.pitchFine && (
-                    <button type="button" aria-pressed={pitchMode === 'fine'} className={`${s.pill} ${pitchMode === 'fine' ? s.pillActive : ''}`}
-                      onClick={() => setPitchMode('fine')}>
-                      정밀 ({metricSpec.pitchFine}mm)
-                    </button>
-                  )}
-                  <button type="button" aria-pressed={pitchMode === 'custom'} className={`${s.pill} ${pitchMode === 'custom' ? s.pillActive : ''}`}
-                    onClick={() => setPitchMode('custom')}>직접 입력</button>
+                <label className={s.secLabel} htmlFor="screw-mm-2" style={{ marginTop: 14 }}>길이 (mm)</label>
+                <input id="screw-mm-2" type="number" inputMode="numeric" min={10} max={150} step={5}
+                  className={s.input}
+                  value={woodLengthStr}
+                  onChange={(e) => setWoodLengthStr(e.target.value)} />
+                <div className={s.quickGrid}>
+                  {[20, 30, 40, 50, 65].map((l) => (
+                    <button key={l} type="button" aria-pressed={woodLength === l}
+                      className={`${s.pill} ${woodLength === l ? s.pillActive : ''}`}
+                      onClick={() => setWoodLengthStr(String(l))}>{l}mm</button>
+                  ))}
                 </div>
-                {pitchMode === 'custom' && (
-                  <div className={s.customInput}>
-                    <input type="number" inputMode="decimal" min={0.25} max={3.0} step={0.05}
-                      className={s.input}
-                      aria-label="피치 직접 입력 (mm)"
-                      value={customPitchStr}
-                      onChange={(e) => setCustomPitchStr(e.target.value)} />
-                    <span className={s.unitText}>mm</span>
-                  </div>
+
+                {system === 'wood' && (
+                  <>
+                    <span className={s.secLabel} id="screw-wood-kind" style={{ marginTop: 14 }}>목재 종류</span>
+                    <div className={s.woodGrid} role="group" aria-labelledby="screw-wood-kind">
+                      <button type="button" aria-pressed={woodHardness === 'hard'} aria-label="경질목 (오크·메이플)" className={`${s.pill} ${woodHardness === 'hard' ? s.pillActive : ''}`}
+                        onClick={() => setWoodHardness('hard')}>경질목</button>
+                      <button type="button" aria-pressed={woodHardness === 'soft'} aria-label="연질목 (소나무·삼나무)" className={`${s.pill} ${woodHardness === 'soft' ? s.pillActive : ''}`}
+                        onClick={() => setWoodHardness('soft')}>연질목</button>
+                    </div>
+                    <p className={s.secNote}>{woodHardness === 'hard' ? <><b>경질목</b> · 오크·메이플</> : <><b>연질목</b> · 소나무·삼나무</>}</p>
+                  </>
                 )}
               </div>
-            </>
-          )}
-
-          {/* 유니파이 사이즈 */}
-          {(system === 'unc' || system === 'unf') && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>② {system === 'unc' ? 'UNC' : 'UNF'} 사이즈</span>
-              <select className={s.input} aria-label={`${system === 'unc' ? 'UNC' : 'UNF'} 나사 사이즈`}
-                value={unifiedSpec?.label ?? ''}
-                onChange={(e) => setUnifiedKey(e.target.value)}>
-                {UNIFIED_SCREWS.filter((u) => u.system === system).map((u) => (
-                  <option key={u.label} value={u.label}>
-                    {u.label} ({u.system.toUpperCase()}) · 외경 {u.diameterMm.toFixed(2)}mm · {u.tpi} TPI
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {/* 파이프 사이즈 */}
-          {(system === 'pt' || system === 'npt') && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>② {system === 'pt' ? 'PT' : 'NPT'} 사이즈</span>
-              <select className={s.input} aria-label={`${system === 'pt' ? 'PT' : 'NPT'} 파이프 나사 사이즈`}
-                value={pipeSpec?.label ?? ''}
-                onChange={(e) => setPipeKey(e.target.value)}>
-                {PT_SCREWS.filter((p) => p.system === system).map((p) => (
-                  <option key={p.label} value={p.label}>
-                    {p.label} · 외경 {p.outerDiameterMm}mm · 산 {p.threadsPerInch}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {/* 목재/석고 사이즈 */}
-          {(system === 'wood' || system === 'drywall') && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>② {system === 'wood' ? '목재피스' : '석고피스'} 사이즈</span>
-              <div className={s.row2}>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="screw-mm">직경 (mm)</label>
-                  <input id="screw-mm" type="number" inputMode="decimal" min={2} max={10} step={0.5}
-                    className={s.input}
-                    value={woodDiameterStr}
-                    onChange={(e) => setWoodDiameterStr(e.target.value)} />
-                  <div className={s.pillRow}>
-                    {[3.0, 3.5, 4.0, 4.5, 5.0].map((d) => (
-                      <button key={d} type="button" aria-pressed={woodDiameter === d}
-                        className={`${s.pill} ${woodDiameter === d ? s.pillActive : ''}`}
-                        onClick={() => setWoodDiameterStr(String(d))}>{d}mm</button>
-                    ))}
-                  </div>
-                </div>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="screw-mm-2">길이 (mm)</label>
-                  <input id="screw-mm-2" type="number" inputMode="numeric" min={10} max={150} step={5}
-                    className={s.input}
-                    value={woodLengthStr}
-                    onChange={(e) => setWoodLengthStr(e.target.value)} />
-                  <div className={s.pillRow}>
-                    {[20, 30, 40, 50, 65].map((l) => (
-                      <button key={l} type="button" aria-pressed={woodLength === l}
-                        className={`${s.pill} ${woodLength === l ? s.pillActive : ''}`}
-                        onClick={() => setWoodLengthStr(String(l))}>{l}mm</button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              {system === 'wood' && (
-                <div className={s.field} style={{ marginTop: 10 }} role="group" aria-labelledby="screw-wood-kind">
-                  <span className={s.fieldLabel} id="screw-wood-kind">목재 종류</span>
-                  <div className={s.pillRow}>
-                    <button type="button" aria-pressed={woodHardness === 'hard'} className={`${s.pill} ${woodHardness === 'hard' ? s.pillActive : ''}`}
-                      onClick={() => setWoodHardness('hard')}>경질목 (오크·메이플)</button>
-                    <button type="button" aria-pressed={woodHardness === 'soft'} className={`${s.pill} ${woodHardness === 'soft' ? s.pillActive : ''}`}
-                      onClick={() => setWoodHardness('soft')}>연질목 (소나무·삼나무)</button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* 소재 (미터 나사만 탭드릴 보정에 반영됨) */}
-          {system === 'metric' && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>④ 소재 (탭드릴 보정)</span>
-              <div className={s.materialGrid}>
-                {MATERIALS.map((m) => (
-                  <button key={m.key} type="button" aria-pressed={material === m.key}
-                    className={`${s.materialBtn} ${material === m.key ? s.materialBtnActive : ''}`}
-                    onClick={() => setMaterial(m.key)}>
-                    <span className={s.materialLabel}>{m.label}</span>
-                    <span className={s.materialNote}>{m.note}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 결합률 (M만) */}
-          {system === 'metric' && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>⑤ 결합률 (탭드릴 정밀도)</span>
-              <div className={s.pillRow}>
-                {([50, 75, 85] as Engagement[]).map((e) => (
-                  <button key={e} type="button" aria-pressed={engagement === e}
-                    className={`${s.pill} ${engagement === e ? s.pillActive : ''}`}
-                    onClick={() => setEngagement(e)}>
-                    {ENGAGEMENT_LABEL[e]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* ══════════ 결과 — 미터 ══════════ */}
           {system === 'metric' && metricSpec && metricTapDrill === null && (
@@ -520,18 +525,18 @@ export default function ScrewClient() {
                   <table className={s.detailTable}>
                     <tbody>
                       <tr className={s.rowBig}>
-                        <td>경질목 (오크·메이플·티크)</td>
+                        <td>경질목<small className={s.cellSub}>오크·메이플·티크</small></td>
                         <td className={s.cellAccent}>∅{woodSpec.hardwood.toFixed(1)}mm</td>
                       </tr>
                       <tr className={s.rowBig}>
-                        <td>연질목 (소나무·삼나무·MDF)</td>
+                        <td>연질목<small className={s.cellSub}>소나무·삼나무·MDF</small></td>
                         <td className={s.cellAccent}>∅{woodSpec.softwood.toFixed(1)}mm</td>
                       </tr>
                       <tr><td>외경 (실측 권장)</td><td>{woodDiameter}mm</td></tr>
                       <tr><td>길이</td><td>{woodLength ?? '—'}mm</td></tr>
                       <tr>
-                        <td>카운터싱크 권장 (접시머리)</td>
-                        <td>∅{(woodDiameter * 1.8).toFixed(1)}mm · 깊이 ≈ 나사 머리 두께</td>
+                        <td>카운터싱크 권장<small className={s.cellSub}>접시머리</small></td>
+                        <td>∅{(woodDiameter * 1.8).toFixed(1)}mm<small className={s.cellSub}>깊이 ≈ 나사 머리 두께</small></td>
                       </tr>
                     </tbody>
                   </table>
