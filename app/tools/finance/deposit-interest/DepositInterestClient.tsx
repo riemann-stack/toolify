@@ -84,6 +84,8 @@ export default function DepositInterestClient() {
   const [customTax, setCustomTax] = useState(String(COOP_REDUCED_TOTAL_PCTS[0] ?? GENERAL_FIN_TAX_PCT))
   const [hydrated, setHydrated] = useState(false)
   const [copied, setCopied] = useState<'result' | 'link' | null>(null)
+  /* 이자 방식 · 과세 접는 칸 — 단리·일반과세가 아닌 값을 복원하면 펼친 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const tabRefs = useRef<Record<Product, HTMLButtonElement | null>>({ deposit: null, savings: null })
 
@@ -98,6 +100,7 @@ export default function DepositInterestClient() {
       if (isStr(v.rate) && v.rate) setRate(clampDecimal(v.rate, MAX_RATE_PCT))
       if (isMethod(v.method)) setMethod(v.method)
       if (isFinTaxType(v.taxType)) setTaxType(v.taxType)
+      if ((isMethod(v.method) && v.method !== 'simple') || (isFinTaxType(v.taxType) && v.taxType !== 'general')) setOptsOpen(true)
       if (isStr(v.customTax) && v.customTax) setCustomTax(clampDecimal(v.customTax, MAX_CUSTOM_TAX_PCT))
     }
     try {
@@ -220,7 +223,7 @@ export default function DepositInterestClient() {
 
   return (
     <>
-      <div className="ui-card">
+      <div className={`ui-card ${s.card}`}>
         <div className="ui-seg" role="tablist" aria-label="상품 종류">
           {(['deposit', 'savings'] as Product[]).map(p => (
             <button
@@ -246,7 +249,8 @@ export default function DepositInterestClient() {
             <p className="ui-helper">{amountV > 0 ? <>{product === 'savings' && '월 '}<strong>{manwon(amountV)}</strong>{product === 'savings' && <> · 총 납입 <strong>{manwon(amountV * monthsV)}</strong></>}</> : '금액을 입력하세요'}</p>
           </div>
 
-          <div className="ui-row2">
+          {/* 기간 · 연이율 — 휴대폰에서도 나란히, 기간 빠른 선택은 그 아래 한 줄 네 칸 */}
+          <div className={`ui-row2 ${s.row2}`}>
             <div className="ui-field">
               <label className="ui-label" htmlFor="di-months">기간 <span className="ui-hint">1~{MAX_MONTHS}개월</span></label>
               <div className="ui-input ui-sm">
@@ -256,11 +260,6 @@ export default function DepositInterestClient() {
                 <span className="ui-unit">개월</span>
               </div>
               {monthsBad && <p className="ui-helper ui-err" id="di-months-err">기간은 1~{MAX_MONTHS}개월 사이로 입력하세요.</p>}
-              <div className="ui-chips" role="group" aria-label="기간 빠른 선택">
-                {MONTH_PRESETS.map(m => (
-                  <button key={m} type="button" className="ui-chip" aria-pressed={monthsV === m && months !== ''} onClick={() => setMonths(String(m))}>{m}개월</button>
-                ))}
-              </div>
             </div>
             <div className="ui-field">
               <label className="ui-label" htmlFor="di-rate">연이율 <span className="ui-hint">세전 · 우대 포함</span></label>
@@ -272,42 +271,57 @@ export default function DepositInterestClient() {
               <p className="ui-helper">0.01%p 단위 · 최대 {MAX_RATE_PCT}%</p>
             </div>
           </div>
+          <div className={`ui-chips ${s.monthChips}`} role="group" aria-label="기간 빠른 선택">
+            {MONTH_PRESETS.map(m => (
+              <button key={m} type="button" className="ui-chip" aria-pressed={monthsV === m && months !== ''} onClick={() => setMonths(String(m))}>{m}개월</button>
+            ))}
+          </div>
 
-          <fieldset className="ui-field ui-fieldset">
-            <legend className="ui-label">이자 방식</legend>
-            <div className="ui-chips" role="group" aria-label="이자 방식">
-              {(['simple', 'monthly'] as Method[]).map(m => (
-                <button key={m} type="button" className="ui-chip" aria-pressed={method === m} onClick={() => setMethod(m)}>{methodLabel(m)}</button>
-              ))}
-            </div>
-            <p className="ui-helper">대부분의 시중은행 정기예금·적금은 <strong>단리</strong>입니다. 상품설명서에 &lsquo;월복리&rsquo;라고 적힌 경우만 바꾸세요.</p>
-          </fieldset>
-
-          <fieldset className="ui-field ui-fieldset">
-            <legend className="ui-label">과세 유형</legend>
-            <div className="ui-chips" role="group" aria-label="과세 유형">
-              {TAX_OPTIONS.map(t => (
-                <button key={t.id} type="button" className="ui-chip" aria-pressed={taxType === t.id} onClick={() => setTaxType(t.id)}>{t.name}</button>
-              ))}
-            </div>
-            <p className="ui-helper">{TAX_HELP[taxType]}</p>
-            {taxType === 'coopExempt' && <p className={s.taxNote}>{COOP_CAVEAT}</p>}
-            {taxType === 'custom' && (
-              <div className="ui-field">
-                <label className="ui-label" htmlFor="di-custom-tax">합계 세율 <span className="ui-hint">농어촌특별세 포함 · 예: {[...COOP_REDUCED_TOTAL_PCTS, GENERAL_FIN_TAX_PCT].join(', ')}</span></label>
-                <div className="ui-input ui-sm">
-                  <input id="di-custom-tax" type="text" inputMode="decimal" autoComplete="off"
-                    value={customTax} onChange={e => onCustom(e.target.value)} />
-                  <span className="ui-unit">%</span>
-                </div>
-                <div className="ui-chips" role="group" aria-label="합계 세율 빠른 선택">
-                  {CUSTOM_PRESETS.map(c => (
-                    <button key={c.pct} type="button" className="ui-chip" aria-pressed={parseFloat(customTax) === c.pct} onClick={() => setCustomTax(String(c.pct))}>{c.label}</button>
+          {/* 이자 방식 · 과세 유형 — 대부분 단리·일반과세라 접어 두고 지금 값을 보여 준다 */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">이자 방식 · 과세</span>
+              <span className="ui-optsV"><b>{methodLabel(method)}</b> · <b>{taxType === 'custom' ? `직접 입력 ${taxPctLabel}%` : TAX_OPTIONS.find(t => t.id === taxType)?.name}</b></span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <fieldset className="ui-field ui-fieldset">
+                <legend className="ui-label">이자 방식</legend>
+                <div className="ui-chips" role="group" aria-label="이자 방식">
+                  {(['simple', 'monthly'] as Method[]).map(m => (
+                    <button key={m} type="button" className="ui-chip" aria-pressed={method === m} onClick={() => setMethod(m)}>{methodLabel(m)}</button>
                   ))}
                 </div>
-              </div>
-            )}
-          </fieldset>
+                <p className="ui-helper">대부분의 시중은행 정기예금·적금은 <strong>단리</strong>입니다. 상품설명서에 &lsquo;월복리&rsquo;라고 적힌 경우만 바꾸세요.</p>
+              </fieldset>
+
+              <fieldset className="ui-field ui-fieldset">
+                <legend className="ui-label">과세 유형</legend>
+                <div className="ui-chips" role="group" aria-label="과세 유형">
+                  {TAX_OPTIONS.map(t => (
+                    <button key={t.id} type="button" className="ui-chip" aria-pressed={taxType === t.id} onClick={() => setTaxType(t.id)}>{t.name}</button>
+                  ))}
+                </div>
+                <p className="ui-helper">{TAX_HELP[taxType]}</p>
+                {taxType === 'coopExempt' && <p className={s.taxNote}>{COOP_CAVEAT}</p>}
+                {taxType === 'custom' && (
+                  <div className="ui-field">
+                    <label className="ui-label" htmlFor="di-custom-tax">합계 세율 <span className="ui-hint">농어촌특별세 포함 · 예: {[...COOP_REDUCED_TOTAL_PCTS, GENERAL_FIN_TAX_PCT].join(', ')}</span></label>
+                    <div className="ui-input ui-sm">
+                      <input id="di-custom-tax" type="text" inputMode="decimal" autoComplete="off"
+                        value={customTax} onChange={e => onCustom(e.target.value)} />
+                      <span className="ui-unit">%</span>
+                    </div>
+                    <div className="ui-chips" role="group" aria-label="합계 세율 빠른 선택">
+                      {CUSTOM_PRESETS.map(c => (
+                        <button key={c.pct} type="button" className="ui-chip" aria-pressed={parseFloat(customTax) === c.pct} onClick={() => setCustomTax(String(c.pct))}>{c.label}</button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </fieldset>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -317,7 +331,7 @@ export default function DepositInterestClient() {
         unit="원"
         pill={ready ? `세후 이자 +${won(r.netInterest)}원` : undefined}
         empty={emptyMsg}
-        sub={<>세전 이자 <b>{won(r.grossInterest)}원</b> · 세금 <b>{won(r.taxTotal)}원</b>({taxPctLabel}%) · 원금 <b>{won(r.principal)}원</b></>}
+        sub={<>{/* 한 덩이씩 끊어지게(줄 끝에 ·) — '세금 …원'과 '(15.4%)'가 갈라지던 것 */}<span className={s.nw}>세전 이자 <b>{won(r.grossInterest)}원</b> ·</span><span className={s.nw}>세금 <b>{won(r.taxTotal)}원</b>({taxPctLabel}%) ·</span><span className={s.nw}>원금 <b>{won(r.principal)}원</b></span></>}
         formula={formula}
         actions={
           <div className="ui-btnRow">
