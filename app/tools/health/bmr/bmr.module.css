@@ -144,6 +144,72 @@
   .fieldRow4 .toggleBtn { padding: 6px 2px; font-size: 15px; }
 }
 
+/* ── 입력 카드 한 장 (휴대폰 입력 줄이기) — 신체 정보 + 활동 수준/목표를 구분선 섹션으로 ── */
+.inCard { padding: 16px 18px; }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHeadNext { margin-top: 16px; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secHead .secLabel { margin-bottom: 0; }
+.secHint { font-size: 13px; color: var(--muted); text-align: right; }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 600; }
+.teenBox { margin-top: 12px; }
+
+.statRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.statCell { min-width: 0; }
+.statLabel { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+
+/* 단순 5단계: 휴대폰 3+2(6칸 격자에 2칸·3칸씩), 넓으면 한 줄 5칸. 가장 긴 '거의 안 움직임'이 360px에서 한 줄 */
+.activityGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.activityChip {
+  grid-column: span 2;
+  position: relative;
+  min-height: 40px;
+  padding: 6px 4px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.activityChip:nth-child(n+4) { grid-column: span 3; }
+.activityChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
+  .activityChip:hover { color: var(--text); border-color: var(--border-hover); }
+}
+.activityChipActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+/* 한 줄 5칸은 칸이 92px 이상일 때만 — 840~859px은 좁은 레일(260) 때문에 칸이 좁아 3+2 유지 */
+@media (min-width: 560px) and (max-width: 839px), (min-width: 860px) {
+  .activityGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .activityChip, .activityChip:nth-child(n+4) { grid-column: auto; }
+}
+
+/* 고급 입력(접힘) */
+.opts.opts { margin-top: 0; }
+.optsNote { margin: 12px 0 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.pairRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.optsSec { margin-top: 14px; }
+.formulaGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.fallbackLine { margin: 0; font-size: 14px; line-height: 1.6; color: var(--warning); }
+
+@media (max-width: 480px) {
+  .inCard { padding: 14px 14px 16px; }
+  .statRow { gap: 6px; }
+  .statLabel { text-align: center; }
+  .statRow .numInput { font-size: 16px; padding: 6px 4px; } /* 16px 미만이면 iOS Safari가 포커스 시 확대 */
+  .statRow .inputRow { gap: 2px; }
+  .statRow .unit { font-size: 13px; }
+  .statRow .toggleRow { gap: 4px; }
+  .statRow .toggleBtn { padding: 6px 2px; font-size: 15px; }
+}
+
 /* ── 옵션 ── */
 .toggleRow {
   display: grid;
@@ -254,6 +320,7 @@
   font-variant-numeric: tabular-nums;
 }
 .heroNumUnit { font-size: 0.32em; color: var(--text); margin-left: 6px; letter-spacing: 0; }
+.heroSubUnit { font-size: max(14px, 0.4em); margin-left: 6px; letter-spacing: 0; }
 .heroSub2 {
   font-family: var(--font-num);
   font-weight: 500;
@@ -583,6 +650,8 @@
   margin-left: auto;
 }
 .budgetSwatch { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+/* 휴대폰: 2칸이면 '기본 생명유지 (BMR)'가 세 줄로 접혀 한 칸씩 */
+@media (max-width: 480px) { .budgetLegend { grid-template-columns: 1fr; } }
 
 /* 매크로 */
 .macroTable { display: flex; flex-direction: column; gap: 4px; }

@@ -15,6 +15,7 @@ import {
   loadBmrHistory, saveBmrHistory, newBmrId, BmrRecord,
 } from './bmrUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'bmr' | 'budget'
 type ActivityMode = 'simple' | 'detailed'
@@ -45,6 +46,7 @@ export default function BmrClient() {
   const [formula, setFormula] = useState<FormulaId>('mifflin')
   const [actIdx, setActIdx]   = useState(2)
   const [actMode, setActMode] = useState<ActivityMode>('simple')
+  const [optsOpen, setOptsOpen] = useState(false)
 
   const heightN = parseFloat(height)
   const weightN = parseFloat(weight)
@@ -194,79 +196,208 @@ export default function BmrClient() {
         ))}
       </div>
 
-      {/* 공통 입력 — 성별·키·체중·나이 (모바일에서도 1줄 4열) */}
-      <div className={styles.fieldRow4}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel}>성별</label>
-          <div className={styles.toggleRow} role="group" aria-label="성별">
-            <button type="button" className={`${styles.toggleBtn} ${gender === 'male' ? styles.toggleActive : ''}`}
-              onClick={() => setGender('male')} aria-label="남성" aria-pressed={gender === 'male'}>♂</button>
-            <button type="button" className={`${styles.toggleBtn} ${gender === 'female' ? styles.toggleActive : ''}`}
-              onClick={() => setGender('female')} aria-label="여성" aria-pressed={gender === 'female'}>♀</button>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmr-height">키</label>
-          <div className={styles.inputRow}>
-            <input id="bmr-height" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="170" value={height} onChange={e => setHeight(e.target.value)} />
-            <span className={styles.unit}>cm</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmr-weight">체중</label>
-          <div className={styles.inputRow}>
-            <input id="bmr-weight" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="65" value={weight} onChange={e => setWeight(e.target.value)} />
-            <span className={styles.unit}>kg</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmr-age">나이</label>
-          <div className={styles.inputRow}>
-            <input id="bmr-age" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
-            <span className={styles.unit}>세</span>
-          </div>
-        </div>
-      </div>
-
-      {teenWarn && (
-        <div className={styles.criticalBox}>
-          <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기 영양 필요량이 성인 공식과 다릅니다.
-          소아청소년과 전문의 상담을 권장합니다.
-        </div>
-      )}
-
-      {/* 고급 입력 */}
-      <details className={styles.advanced}>
-        <summary>고급 입력 (Katch-McArdle / Cunningham 공식용)</summary>
-        <div className={styles.fieldRow}>
-          <div>
-            <label className={styles.subLabel} htmlFor="bmr-bodyfat">체지방률 (%)</label>
-            <div className={styles.inputRow}>
-              <input id="bmr-bodyfat" className={styles.numInput} type="number" inputMode="decimal"
-                placeholder="18" value={bodyFat} onChange={e => setBodyFat(e.target.value)} />
-              <span className={styles.unit}>%</span>
+      {/* 입력 카드 한 장 — 신체 정보(1줄 4칸) + BMR 탭은 활동 수준, 예산 탭은 목표 */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.statRow}>
+          <div className={styles.statCell}>
+            <span className={styles.statLabel} id="bmr-gender-label">성별</span>
+            <div className={styles.toggleRow} role="group" aria-labelledby="bmr-gender-label">
+              <button type="button" className={`${styles.toggleBtn} ${gender === 'male' ? styles.toggleActive : ''}`}
+                onClick={() => setGender('male')} aria-label="남성" aria-pressed={gender === 'male'}>♂</button>
+              <button type="button" className={`${styles.toggleBtn} ${gender === 'female' ? styles.toggleActive : ''}`}
+                onClick={() => setGender('female')} aria-label="여성" aria-pressed={gender === 'female'}>♀</button>
             </div>
           </div>
-          <div>
-            <label className={styles.subLabel} htmlFor="bmr-lbm">제지방량 (LBM, kg)</label>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmr-height">키</label>
             <div className={styles.inputRow}>
-              <input id="bmr-lbm" className={styles.numInput} type="number" inputMode="decimal"
-                placeholder="55" value={leanMass} onChange={e => setLeanMass(e.target.value)} />
+              <input id="bmr-height" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="170" value={height} onChange={e => setHeight(e.target.value)} />
+              <span className={styles.unit}>cm</span>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmr-weight">체중</label>
+            <div className={styles.inputRow}>
+              <input id="bmr-weight" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="65" value={weight} onChange={e => setWeight(e.target.value)} />
               <span className={styles.unit}>kg</span>
             </div>
           </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmr-age">나이</label>
+            <div className={styles.inputRow}>
+              <input id="bmr-age" className={styles.numInput} type="number" inputMode="numeric"
+                placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
+              <span className={styles.unit}>세</span>
+            </div>
+          </div>
         </div>
-      </details>
 
-      {/* ────── 탭 1: BMR·TDEE ────── */}
-      {tab === 'bmr' && (
-        <>
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>공식 선택</label>
+        {teenWarn && (
+          <div className={`${styles.criticalBox} ${styles.teenBox}`}>
+            <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기 영양 필요량이 성인 공식과 다릅니다.
+            소아청소년과 전문의 상담을 권장합니다.
+          </div>
+        )}
+
+        {/* BMR 탭: 활동 수준 — 단순 5단계는 한 줄 버튼 + 고른 단계 한 줄 */}
+        {tab === 'bmr' && (
+          <div className={styles.sec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel}>활동 수준</span>
+              <span className={styles.secHint}>{actMode === 'simple' ? '빠른 추정 — BMR × 활동 계수' : '직업·걸음·운동 따로 계산'}</span>
+            </div>
+            <div className={styles.optionRow} role="group" aria-label="활동 수준 입력 방식">
+              <button type="button" aria-pressed={actMode === 'simple'}
+                className={`${styles.optionBtn} ${actMode === 'simple' ? styles.optionActive : ''}`}
+                onClick={() => setActMode('simple')}>
+                단순 (5단계)
+              </button>
+              <button type="button" aria-pressed={actMode === 'detailed'}
+                className={`${styles.optionBtn} ${actMode === 'detailed' ? styles.optionActive : ''}`}
+                onClick={() => setActMode('detailed')}>
+                정밀 (직업·걸음·운동)
+              </button>
+            </div>
+            {actMode === 'simple' ? (
+              <>
+                <div className={styles.activityGrid} role="group" aria-label="활동 수준 (단순 5단계)">
+                  {ACTIVITY_FACTORS.map((a, i) => (
+                    <button key={a.id} type="button" aria-pressed={actIdx === i}
+                      className={`${styles.activityChip} ${actIdx === i ? styles.activityChipActive : ''}`}
+                      onClick={() => setActIdx(i)}>
+                      {a.name}
+                    </button>
+                  ))}
+                </div>
+                <p className={styles.selLine}>
+                  <b>{ACTIVITY_FACTORS[actIdx].name} ×{ACTIVITY_FACTORS[actIdx].factor}</b> · {ACTIVITY_FACTORS[actIdx].desc}
+                </p>
+              </>
+            ) : (
+              <p className={styles.secNote}>
+                직업 활동·일일 걸음·주간 운동을 분리하고 운동 칼로리에 체중(MET)까지 반영해 더 현실적으로 추정합니다.
+              </p>
+            )}
+          </div>
+        )}
+
+        {tab === 'bmr' && actMode === 'detailed' && (
+          <>
+            <div className={styles.sec}>
+              <span className={styles.secLabel}>직업 활동량</span>
+              <div className={styles.optionRow4}>
+                {JOB_ACTIVITY_LEVELS.map(j => (
+                  <button key={j.id} type="button" aria-pressed={jobLevel === j.id}
+                    className={`${styles.optionBtn} ${jobLevel === j.id ? styles.optionActive : ''}`}
+                    onClick={() => setJobLevel(j.id)} title={j.desc}>
+                    {j.name}
+                    <br />
+                    <small style={{ fontSize: 13, opacity: 0.7 }}>{j.desc}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>운동 외 일일 걸음</span>
+                <span className={styles.secValue}>{fmt(dailySteps)}보</span>
+              </div>
+              <input className={styles.slider} type="range"
+                min="0" max="20000" step="100"
+                aria-label="일일 걸음 수" aria-valuetext={`${fmt(dailySteps)}보`}
+                value={dailySteps} onChange={e => setDailySteps(parseInt(e.target.value, 10))} />
+              <p className={styles.secNote}>한국 성인 평균 약 5,800보</p>
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>주간 운동 횟수</span>
+                <span className={styles.secValue}>{weeklyExercises}회</span>
+              </div>
+              <input className={styles.slider} type="range"
+                min="0" max="7" step="1"
+                aria-label="주간 운동 횟수" aria-valuetext={`주 ${weeklyExercises}회`}
+                value={weeklyExercises} onChange={e => setWeeklyExercises(parseInt(e.target.value, 10))} />
+              <div className={`${styles.secHead} ${styles.secHeadNext}`}>
+                <span className={styles.secLabel}>1회 운동 시간</span>
+                <span className={styles.secValue}>{exerciseDuration}분</span>
+              </div>
+              <input className={styles.slider} type="range"
+                min="0" max="180" step="5"
+                aria-label="1회 운동 시간" aria-valuetext={`${exerciseDuration}분`}
+                value={exerciseDuration} onChange={e => setExerciseDuration(parseInt(e.target.value, 10))} />
+            </div>
+
+            <div className={styles.sec}>
+              <span className={styles.secLabel}>운동 강도</span>
+              <div className={styles.optionRow4}>
+                {EXERCISE_INTENSITIES.map(e => (
+                  <button key={e.id} type="button" aria-pressed={exerciseIntensity === e.id}
+                    className={`${styles.optionBtn} ${exerciseIntensity === e.id ? styles.optionActive : ''}`}
+                    onClick={() => setExerciseIntensity(e.id)}>
+                    {e.name}
+                    <br />
+                    <small style={{ fontSize: 13, opacity: 0.7 }}>약 {fmt(e.met * (weightN || 70))}kcal/h</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* 예산 탭: 목표 */}
+        {tab === 'budget' && !teenWarn && !!bmr && !!tdeeSimple && !!budgetGoal && (
+          <div className={styles.sec}>
+            <span className={styles.secLabel}>목표 선택</span>
             <div className={styles.optionRow4}>
+              {allGoals.filter(g =>
+                ['lose-normal', 'lose-slow', 'maintain', 'bulk-slow'].includes(g.id),
+              ).map(g => (
+                <button key={g.id} type="button" aria-pressed={budgetGoalId === g.id}
+                  className={`${styles.optionBtn} ${budgetGoalId === g.id ? styles.optionActive : ''}`}
+                  onClick={() => setBudgetGoalId(g.id)}>{g.name}</button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 고급 입력 — 공식·체성분(바꾸는 사람이 적어 접어 둠, 요약 줄에 지금 값) */}
+      <details className={`ui-opts ${styles.opts}`} open={optsOpen}
+        onToggle={e => setOptsOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>
+          <span className="ui-optsL">고급 입력</span>
+          <span className="ui-optsV">
+            공식 <b>{FORMULAS.find(f => f.id === formula)?.name}</b> · 체지방률 <b>{bodyFat ? `${bodyFat}%` : '—'}</b> · LBM <b>{leanMass ? `${leanMass}kg` : '—'}</b>
+          </span>
+          <span className="ui-optsBtn" aria-hidden="true"><UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <p className={styles.optsNote}>체지방률은 Katch-McArdle, 제지방량(LBM)은 Cunningham 공식에 씁니다.</p>
+          <div className={styles.pairRow}>
+            <div>
+              <label className={styles.subLabel} htmlFor="bmr-bodyfat">체지방률 (%)</label>
+              <div className={styles.inputRow}>
+                <input id="bmr-bodyfat" className={styles.numInput} type="number" inputMode="decimal"
+                  placeholder="18" value={bodyFat} onChange={e => setBodyFat(e.target.value)} />
+                <span className={styles.unit}>%</span>
+              </div>
+            </div>
+            <div>
+              <label className={styles.subLabel} htmlFor="bmr-lbm">제지방량 (LBM, kg)</label>
+              <div className={styles.inputRow}>
+                <input id="bmr-lbm" className={styles.numInput} type="number" inputMode="decimal"
+                  placeholder="55" value={leanMass} onChange={e => setLeanMass(e.target.value)} />
+                <span className={styles.unit}>kg</span>
+              </div>
+            </div>
+          </div>
+          <div className={styles.optsSec}>
+            <span className={styles.secLabel}>공식 선택</span>
+            <div className={styles.formulaGrid}>
               {FORMULAS.map(f => {
                 const r = allFormulas.find(x => x.id === f.id)
                 const disabled = r ? !r.available : false
@@ -282,119 +413,44 @@ export default function BmrClient() {
                 )
               })}
             </div>
-            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+            <p className={styles.secNote}>
               {FORMULAS.find(f => f.id === formula)?.desc} · 정확도: {FORMULAS.find(f => f.id === formula)?.accuracy}
             </p>
-            {formulaFallback && (
-              <p style={{ fontSize: 14, color: 'var(--warning)', marginTop: 4, lineHeight: 1.7 }}>
-                선택한 공식에 필요한 {formula === 'katch-mcardle' ? '체지방률(1~59%)' : '제지방량(LBM)'}이 없어 Mifflin-St Jeor로 계산하고 있습니다. 고급 입력에서 값을 넣어주세요.
-              </p>
-            )}
           </div>
+        </div>
+      </details>
+      {formulaFallback && (
+        <p className={styles.fallbackLine}>
+          선택한 공식에 필요한 {formula === 'katch-mcardle' ? '체지방률(1~59%)' : '제지방량(LBM)'}이 없어 Mifflin-St Jeor로 계산하고 있습니다. 고급 입력에서 값을 넣어주세요.
+        </p>
+      )}
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>활동 수준 입력 방식</label>
-            <div className={styles.optionRow}>
-              <button type="button" aria-pressed={actMode === 'simple'}
-                className={`${styles.optionBtn} ${actMode === 'simple' ? styles.optionActive : ''}`}
-                onClick={() => setActMode('simple')}>
-                단순 (5단계)
-              </button>
-              <button type="button" aria-pressed={actMode === 'detailed'}
-                className={`${styles.optionBtn} ${actMode === 'detailed' ? styles.optionActive : ''}`}
-                onClick={() => setActMode('detailed')}>
-                정밀 (직업·걸음·운동)
-              </button>
-            </div>
-            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-              {actMode === 'simple'
-                ? '빠른 추정 — 5단계 활동 계수로 BMR × 계수.'
-                : '직업 활동·일일 걸음·주간 운동을 분리하고 운동 칼로리에 체중(MET)까지 반영해 더 현실적으로 추정합니다.'}
-            </p>
-          </div>
-
-          {actMode === 'simple' ? (
-            <div className={styles.card}>
-              <label className={styles.cardLabel}>활동 수준 (단순 5단계)</label>
-              <div className={styles.activityList}>
-                {ACTIVITY_FACTORS.map((a, i) => (
-                  <button key={a.id} type="button" aria-pressed={actIdx === i}
-                    className={`${styles.activityBtn} ${actIdx === i ? styles.activityActive : ''}`}
-                    onClick={() => setActIdx(i)}>
-                    <span className={styles.activityName}>
-                      {a.name}<small>×{a.factor}</small>
-                    </span>
-                    <span className={styles.activityDesc}>{a.desc}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
+      {/* ────── 탭 1: BMR·TDEE ────── */}
+      {tab === 'bmr' && (
+        <>
+          {bmr !== null && tdeeSimple !== null ? (
             <>
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>직업 활동량</label>
-                <div className={styles.optionRow4}>
-                  {JOB_ACTIVITY_LEVELS.map(j => (
-                    <button key={j.id} type="button" aria-pressed={jobLevel === j.id}
-                      className={`${styles.optionBtn} ${jobLevel === j.id ? styles.optionActive : ''}`}
-                      onClick={() => setJobLevel(j.id)} title={j.desc}>
-                      {j.name}
-                      <br />
-                      <small style={{ fontSize: 13, opacity: 0.7 }}>{j.desc}</small>
-                    </button>
-                  ))}
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>BMR · 기초대사량</div>
+                  <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                    <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
+                  </div>
+                  <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
+                  <div className={styles.heroSub2}>
+                    <RollingNumber value={fmt(tdeeSimple)} /><span className={styles.heroSubUnit}>kcal</span>
+                  </div>
+                  <div className={styles.heroDesc}>
+                    {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
+                  </div>
+                  <div className={styles.heroDisclaimer}>
+                    BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
+                  </div>
                 </div>
-              </div>
+              </ResultBand>
 
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>운동 외 일일 걸음 — {fmt(dailySteps)}보 <span className={styles.cardLabelHint}>한국 성인 평균 약 5,800보</span></label>
-                <div className={styles.sliderRow}>
-                  <input className={styles.slider} type="range"
-                    min="0" max="20000" step="100"
-                    aria-label="일일 걸음 수" aria-valuetext={`${fmt(dailySteps)}보`}
-                    value={dailySteps} onChange={e => setDailySteps(parseInt(e.target.value, 10))} />
-                  <span className={styles.sliderVal}>{fmt(dailySteps)}</span>
-                </div>
-              </div>
-
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>주간 운동 횟수 — {weeklyExercises}회</label>
-                <div className={styles.sliderRow}>
-                  <input className={styles.slider} type="range"
-                    min="0" max="7" step="1"
-                    aria-label="주간 운동 횟수" aria-valuetext={`주 ${weeklyExercises}회`}
-                    value={weeklyExercises} onChange={e => setWeeklyExercises(parseInt(e.target.value, 10))} />
-                  <span className={styles.sliderVal}>{weeklyExercises}</span>
-                </div>
-              </div>
-
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>1회 운동 시간 — {exerciseDuration}분</label>
-                <div className={styles.sliderRow}>
-                  <input className={styles.slider} type="range"
-                    min="0" max="180" step="5"
-                    aria-label="1회 운동 시간" aria-valuetext={`${exerciseDuration}분`}
-                    value={exerciseDuration} onChange={e => setExerciseDuration(parseInt(e.target.value, 10))} />
-                  <span className={styles.sliderVal}>{exerciseDuration}분</span>
-                </div>
-              </div>
-
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>운동 강도</label>
-                <div className={styles.optionRow4}>
-                  {EXERCISE_INTENSITIES.map(e => (
-                    <button key={e.id} type="button" aria-pressed={exerciseIntensity === e.id}
-                      className={`${styles.optionBtn} ${exerciseIntensity === e.id ? styles.optionActive : ''}`}
-                      onClick={() => setExerciseIntensity(e.id)}>
-                      {e.name}
-                      <br />
-                      <small style={{ fontSize: 13, opacity: 0.7 }}>약 {fmt(e.met * (weightN || 70))}kcal/h</small>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {detailed && (
+              {/* 정밀 분석 — 결과의 내역이라 결과 뒤에 */}
+              {actMode === 'detailed' && detailed && (
                 <div className={styles.card}>
                   <label className={styles.cardLabel}>정밀 분석 — 주간 평균 / 휴식·운동일</label>
                   <div className={styles.detailTable}>
@@ -416,29 +472,6 @@ export default function BmrClient() {
                   </div>
                 </div>
               )}
-            </>
-          )}
-
-          {bmr !== null && tdeeSimple !== null ? (
-            <>
-              <ResultBand>
-                <div className={`${styles.hero} ui-receipt`} role="status">
-                  <div className={styles.heroLabel}>BMR · 기초대사량</div>
-                  <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-                    <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
-                  </div>
-                  <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
-                  <div className={styles.heroSub2}>
-                    <RollingNumber value={fmt(tdeeSimple)} /><span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
-                  </div>
-                  <div className={styles.heroDesc}>
-                    {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
-                  </div>
-                  <div className={styles.heroDisclaimer}>
-                    BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
-                  </div>
-                </div>
-              </ResultBand>
 
               {/* BMR vs TDEE 가로 막대 */}
               {tdeeBarSplit && (
@@ -555,10 +588,6 @@ export default function BmrClient() {
       {/* ────── 탭 2: 칼로리 예산 ────── */}
       {tab === 'budget' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>칼로리 = 돈</strong> — BMR은 고정 지출(월세), 활동은 변동 지출, 운동은 추가 지출, 감량 목표는 저축. 직관적으로 식단을 설계할 수 있습니다.
-          </div>
-
           {teenWarn ? (
             <div className={styles.criticalBox}>
               <strong>18세 미만</strong>은 성장기 영양 기준이 성인 공식과 달라 <strong>칼로리 예산·목표를 제공하지 않습니다.</strong> 소아청소년과 전문의와 상담하세요.
@@ -569,28 +598,24 @@ export default function BmrClient() {
               상단 입력값을 확인해주세요
             </div>
           ) : (
-            <>
-              <div className={styles.card}>
-                <label className={styles.cardLabel}>목표 선택</label>
-                <div className={styles.optionRow4}>
-                  {allGoals.filter(g =>
-                    ['lose-normal', 'lose-slow', 'maintain', 'bulk-slow'].includes(g.id),
-                  ).map(g => (
-                    <button key={g.id} type="button" aria-pressed={budgetGoalId === g.id}
-                      className={`${styles.optionBtn} ${budgetGoalId === g.id ? styles.optionActive : ''}`}
-                      onClick={() => setBudgetGoalId(g.id)}>{g.name}</button>
-                  ))}
-                </div>
-              </div>
-
-              <div className={`${styles.hero} ui-receipt`}>
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>오늘의 칼로리 예산</div>
                 <div className={styles.heroNum} style={{ color: 'var(--cyan-600)' }}>
                   <RollingNumber value={fmt(budgetGoal.daily)} /><span className={styles.heroNumUnit}>kcal</span>
                 </div>
                 <div className={styles.heroDesc}>{budgetGoal.name} 목표 적용</div>
               </div>
+            </ResultBand>
+          )}
 
+          {/* 설명 — 입력과 결과 사이에 있던 것을 결과 뒤로 */}
+          <div className={styles.disclaimer}>
+            <strong>칼로리 = 돈</strong> — BMR은 고정 지출(월세), 활동은 변동 지출, 운동은 추가 지출, 감량 목표는 저축. 직관적으로 식단을 설계할 수 있습니다.
+          </div>
+
+          {teenWarn || !bmr || !tdeeSimple || !budgetGoal ? null : (
+            <>
               {/* 칼로리 분포 막대 */}
               <div className={styles.card}>
                 <label className={styles.cardLabel}>칼로리 구성</label>
