@@ -12,6 +12,8 @@ import {
 import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_gpa_v1'
+// 환산 방식 버튼 — 360px에서 세 칸 한 줄에 들어가는 짧은 이름 (선택한 방식의 전체 이름·설명은 버튼 아래 한 줄)
+const METHOD_LABEL: Record<MethodId, string> = { linear: '비례 환산', wes: 'WES 기준', korean: '한국 평어' }
 
 export default function GpaConverterClient() {
   const [scale, setScale] = useState<ScaleId>('4.5')
@@ -57,6 +59,7 @@ export default function GpaConverterClient() {
 
   const percent = useMemo(() => toPercent(gpa, scale), [gpa, scale])
   const active = results[activeMethod]
+  const activeMethodObj = METHODS.find(m => m.id === activeMethod) ?? METHODS[0]
 
   // 역산
   const reverseUsNum = parseFloat(reverseUs) || 0
@@ -79,7 +82,7 @@ export default function GpaConverterClient() {
       {/* 입력 */}
       <div className={s.card}>
         <span className={s.cardLabel}>1. 한국 학점 입력</span>
-        <div className={s.scaleRow}>
+        <div className={s.scaleRow} role="group" aria-label="만점 기준">
           {SCALES.map((sc) => (
             <button key={sc.id} type="button" aria-pressed={scale === sc.id}
               className={`${s.scaleBtn} ${scale === sc.id ? s.scaleBtnActive : ''}`}
@@ -91,8 +94,7 @@ export default function GpaConverterClient() {
                   setInput(sc.id === '100' ? '90' : (sc.max - 0.5).toFixed(1))
                 }
               }}>
-              {sc.short}
-              <small>{sc.id === '100' ? '백분율' : '만점'}</small>
+              {sc.id === '100' ? '백분율' : `${sc.short} 만점`}
             </button>
           ))}
         </div>
@@ -117,47 +119,22 @@ export default function GpaConverterClient() {
         {!valid && (
           <p className={s.warn}>학점은 0 초과 {scaleObj.max} 이하 값이어야 합니다.</p>
         )}
-      </div>
 
-      {/* 한국 만점 상호 환산 — 4.3 ↔ 4.5 ↔ 5.0 */}
-      {valid && (
-        <div className={s.card}>
-          <span className={s.cardLabel}>
-            한국 만점 상호 환산
-            <span className={s.cardHint}>4.3 ↔ 4.5 ↔ 5.0 (백분율 비례)</span>
-          </span>
-          <div className={s.crossGrid}>
-            {KR_SCALES.map((target) => {
-              const isSource = target === scale
-              const val = isSource ? gpa : crossConvert(gpa, scale, target)
-              return (
-                <div key={target} className={`${s.crossCell} ${isSource ? s.crossCellSource : ''}`}>
-                  <span className={s.crossScale}>{target} 만점</span>
-                  <span className={s.crossValue}>{val.toFixed(2)}</span>
-                  <span className={s.crossMax}>/ {target}</span>
-                  {isSource && <span className={s.crossSourceTag}>입력값</span>}
-                </div>
-              )
-            })}
+        {/* 환산 방식 — 한 줄 버튼 3칸 + 고른 방식 설명 한 줄 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel} id="gpa-method-label">2. 환산 방식 선택</span>
+          <div className={s.methodRow} role="group" aria-labelledby="gpa-method-label">
+            {METHODS.map((m) => (
+              <button key={m.id} type="button" aria-pressed={activeMethod === m.id}
+                className={`${s.methodBtn} ${activeMethod === m.id ? s.methodBtnActive : ''}`}
+                onClick={() => setActiveMethod(m.id)}>
+                {METHOD_LABEL[m.id]}
+              </button>
+            ))}
           </div>
-          <p className={s.note}>
-            백분율을 경유한 단순 비례 환산입니다. 평어(A+/B0 등) 분포가 만점별로 달라 실제 성적표 환산과 차이가 날 수 있으니 참고용으로만 사용하세요.
+          <p className={s.methodLine}>
+            <strong>{activeMethodObj.name}</strong> — {activeMethodObj.desc}
           </p>
-        </div>
-      )}
-
-      {/* 환산 방식 토글 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 환산 방식 선택</span>
-        <div className={s.methodRow}>
-          {METHODS.map((m) => (
-            <button key={m.id} type="button" aria-pressed={activeMethod === m.id}
-              className={`${s.methodBtn} ${activeMethod === m.id ? s.methodBtnActive : ''}`}
-              onClick={() => setActiveMethod(m.id)}>
-              <span className={s.methodName}>{m.name}</span>
-              <span className={s.methodDesc}>{m.desc}</span>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -166,7 +143,7 @@ export default function GpaConverterClient() {
       {valid && (
         <ResultBand>
           <div className={`${s.hero} ui-receipt`}>
-            <div className={s.heroLabel}>{METHODS.find(m => m.id === activeMethod)?.name} 결과</div>
+            <div className={s.heroLabel}>{activeMethodObj.name} 결과</div>
             <div className={s.heroRow}>
               <div className={s.heroBlock}>
                 <div className={s.heroSub}>미국 4.0 GPA</div>
@@ -218,6 +195,33 @@ export default function GpaConverterClient() {
               )
             })}
           </div>
+        </div>
+      )}
+
+      {/* 한국 만점 상호 환산 — 4.3 ↔ 4.5 ↔ 5.0 */}
+      {valid && (
+        <div className={s.card}>
+          <span className={s.cardLabel}>
+            한국 만점 상호 환산
+            <span className={s.cardHint}>4.3 ↔ 4.5 ↔ 5.0 (백분율 비례)</span>
+          </span>
+          <div className={s.crossGrid}>
+            {KR_SCALES.map((target) => {
+              const isSource = target === scale
+              const val = isSource ? gpa : crossConvert(gpa, scale, target)
+              return (
+                <div key={target} className={`${s.crossCell} ${isSource ? s.crossCellSource : ''}`}>
+                  <span className={s.crossScale}>{target} 만점</span>
+                  <span className={s.crossValue}>{val.toFixed(2)}</span>
+                  <span className={s.crossMax}>/ {target}</span>
+                  {isSource && <span className={s.crossSourceTag}>입력값</span>}
+                </div>
+              )
+            })}
+          </div>
+          <p className={s.note}>
+            백분율을 경유한 단순 비례 환산입니다. 평어(A+/B0 등) 분포가 만점별로 달라 실제 성적표 환산과 차이가 날 수 있으니 참고용으로만 사용하세요.
+          </p>
         </div>
       )}
 
@@ -284,12 +288,17 @@ export default function GpaConverterClient() {
         <div className={s.tableWrap}>
           <table className={s.table}>
             <thead>
+              {/* 머리 두 줄(한국 / 4.5·4.3, 미국 / 4.0) — 360px에서 '한국 4.5'가 두 줄로 꺾이던 것 */}
               <tr>
-                <th scope="col">평어</th>
-                <th scope="col">백분율</th>
-                <th scope="col">한국 4.5</th>
-                <th scope="col">한국 4.3</th>
-                <th scope="col">미국 4.0</th>
+                <th scope="col" rowSpan={2} className={s.thBottom}>평어</th>
+                <th scope="col" rowSpan={2} className={s.thBottom}>백분율</th>
+                <th scope="colgroup" colSpan={2} className={s.thGroup}>한국</th>
+                <th scope="col">미국</th>
+              </tr>
+              <tr>
+                <th scope="col">4.5</th>
+                <th scope="col">4.3</th>
+                <th scope="col">4.0</th>
               </tr>
             </thead>
             <tbody>
