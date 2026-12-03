@@ -79,7 +79,7 @@ export default function SeveranceClient() {
   const [insuranceAdj, setInsuranceAdj] = useState('0')
   const [otherDeduct, setOtherDeduct] = useState('0')
 
-  /* 탭 3: 시뮬레이터 슬라이더 (퇴사일 ±일) */
+  /* 탭 3: 시뮬레이터 슬라이더 (퇴사일 −30~+90일) */
   const [simOffset, setSimOffset] = useState(0)
 
   /* localStorage */
@@ -147,7 +147,7 @@ export default function SeveranceClient() {
   const serviceYearsTax = datesValid ? taxServiceYears(startDate, endDate) : 0
   const tax = useMemo(() => calcSeveranceTax(displaySev, serviceYearsTax), [displaySev, serviceYearsTax])
 
-  /* 시뮬레이터: 퇴사일 ±90일 */
+  /* 시뮬레이터: 퇴사일 −30~+90일 */
   const simData = useMemo(() => {
     const points: { offset: number; days: number; severance: number }[] = []
     for (let off = -30; off <= 90; off += 1) {
@@ -341,9 +341,9 @@ export default function SeveranceClient() {
         {/* 탭 3 입력 */}
         {datesValid && tab === 'sim' && (
           <div className={s.sec}>
-            <span className={s.cardLabel}>퇴사일 ±90일 슬라이더</span>
+            <span className={s.cardLabel}>퇴사일 −30~+90일 슬라이더</span>
             <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="severance-sim">현재 퇴사일 ({fmtDate(endDate)}) 기준 ±일</label>
+              <label className={s.fieldLabel} htmlFor="severance-sim">현재 퇴사일 ({fmtDate(endDate)}) 기준 −30~+90일</label>
               <input
                 id="severance-sim"
                 type="range"
