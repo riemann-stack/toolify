@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './molding.module.css'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 const PYUNG_TO_M2 = 3.3058
 
@@ -46,6 +47,13 @@ const MATERIALS: {
   { key: 'custom',  name: '직접 입력', pricePerM: 2000, label: '사용자 가격', cls: s.matCustom },
 ]
 
+type InputMode = 'pyung' | 'meter' | 'perimeter'
+const MODES: { key: InputMode; label: string }[] = [
+  { key: 'pyung',     label: '평수' },
+  { key: 'meter',     label: '가로×세로' },
+  { key: 'perimeter', label: '둘레 직접' },
+]
+
 const PYUNG_OPTIONS = [
   5, 7, 10, 12, 15, 17, 20, 24, 25, 27, 30, 32, 34, 35, 40, 45, 50,
 ]
@@ -67,7 +75,7 @@ export default function MoldingClient() {
   const [tab, setTab] = useState<'calc' | 'guide'>('calc')
 
   // 입력 모드
-  const [mode, setMode] = useState<'pyung' | 'meter' | 'perimeter'>('pyung')
+  const [mode, setMode] = useState<InputMode>('pyung')
   const [pyungValue, setPyungValue] = useState<string>('24')
   const [width, setWidth] = useState<string>('5.0')
   const [depth, setDepth] = useState<string>('4.0')
@@ -189,6 +197,9 @@ export default function MoldingClient() {
       proTotal: grandCost + proLaborCost,
     }
   }, [dims.perimeter, selectedTypes, excludeDoors, doorCount, doorWidth, lossRate, effectiveUnitLen, effectivePrice, cornerCount, cornerExtraCm])
+
+  const unitLenMeta = UNIT_LENGTHS.find(u => u.v === unitLen) ?? UNIT_LENGTHS[0]
+  const lossMeta = LOSS_OPTIONS.find(l => l.v === lossRate) ?? LOSS_OPTIONS[1]
 
   function toggleType(k: MoldingTypeKey) {
     setSelectedTypes(prev => {
@@ -340,16 +351,24 @@ export default function MoldingClient() {
 
       {tab === 'calc' && (
         <>
-          {/* ── 1. 방 정보 ── */}
+          {/* ── 입력 (2026-12) — 카드 하나에 구역으로: 방 크기 → 몰딩 종류 → 재질. 1개 길이·로스율은 기본값이 있어 접어 둔다 ── */}
           <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>방 정보</span>
-              <span className={s.cardLabelHint}>평수 · 가로×세로 · 둘레 직접 입력</span>
-            </div>
-            <div className={s.modeToggle3}>
-              <button type="button" aria-pressed={mode === 'pyung'} className={`${s.modeBtn} ${s.modePyung}     ${mode === 'pyung'     ? s.modeActive : ''}`} onClick={() => setMode('pyung')}>평수</button>
-              <button type="button" aria-pressed={mode === 'meter'} className={`${s.modeBtn} ${s.modeMeter}     ${mode === 'meter'     ? s.modeActive : ''}`} onClick={() => setMode('meter')}>가로×세로</button>
-              <button type="button" aria-pressed={mode === 'perimeter'} className={`${s.modeBtn} ${s.modePerimeter} ${mode === 'perimeter' ? s.modeActive : ''}`} onClick={() => setMode('perimeter')}>둘레 직접</button>
+            {/* 방 크기 — 입력 방식(평수·가로×세로·둘레 직접)은 머리 오른쪽 */}
+            <div className={`${s.secHead} ${s.secHeadCtl}`}>
+              <span className={s.secLabel}>방 크기</span>
+              <div className={s.seg} role="group" aria-label="방 크기 입력 방식">
+                {MODES.map(m => (
+                  <button
+                    key={m.key}
+                    type="button"
+                    aria-pressed={mode === m.key}
+                    className={`${s.segBtn} ${mode === m.key ? s.segBtnActive : ''}`}
+                    onClick={() => setMode(m.key)}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {mode === 'pyung' && (
@@ -358,7 +377,6 @@ export default function MoldingClient() {
                   {PYUNG_OPTIONS.map(p => (<option key={p} value={p}>{p}평</option>))}
                 </select>
                 <p className={s.areaShow}>≈ {fmt(dims.area, 1)} ㎡ · 정사각형 가정 둘레 ≈ {fmt(dims.perimeter, 1)} m</p>
-                <p className={s.areaShow} style={{ fontSize: 13, color: 'var(--muted)' }}>※ 단일 정사각형 공간 가정. 아파트 전체는 방마다 둘레를 더해 더 길어지니 방별로 <strong>가로×세로</strong>를 쓰거나 실측을 권장합니다.</p>
               </>
             )}
 
@@ -385,155 +403,161 @@ export default function MoldingClient() {
                 <p className={s.areaShow}>둘레 {fmt(dims.perimeter, 1)} m</p>
               </>
             )}
-          </div>
 
-          {/* ── 2. 몰딩 종류 ── */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>몰딩 종류 (복수 선택)</span>
-              <span className={s.cardLabelHint}>선택된 항목만 계산</span>
+            {/* 몰딩 종류 — 2×2 체크 버튼(이름 + 위치 한 줄) */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="molding-type-l">몰딩 종류</span>
+                <span className={s.secHint}>복수 선택 · 선택한 항목만 계산</span>
+              </div>
+              <div className={s.moldingTypeGrid} role="group" aria-labelledby="molding-type-l">
+                {MOLDING_TYPES.map(t => {
+                  const active = selectedTypes.has(t.key)
+                  return (
+                    <button
+                      key={t.key}
+                      aria-pressed={active}
+                      className={`${s.typeCard} ${t.cls} ${active ? s.tActive : ''}`}
+                      onClick={() => toggleType(t.key)}
+                      type="button"
+                    >
+                      <span className={s.typeCheckbox} aria-hidden="true">{active ? '✓' : ''}</span>
+                      <span className={s.typeBody}>
+                        <span className={s.typeName}>{t.name}</span>
+                        <span className={s.typeDesc}>{t.desc}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* 문 옵션 (걸레받이 또는 출입문 프레임 선택 시) */}
+              {(selectedTypes.has('baseboard') || selectedTypes.has('door')) && (
+                <div className={s.doorOption}>
+                  {/* 걸레받이 문 폭 제외 체크는 걸레받이에만 영향 */}
+                  {selectedTypes.has('baseboard') && (
+                    <label className={s.doorOptionHeader}>
+                      <input type="checkbox" checked={excludeDoors} onChange={e => setExcludeDoors(e.target.checked)} />
+                      걸레받이에서 문 폭 제외 (문 있는 곳은 걸레받이가 끊김)
+                    </label>
+                  )}
+                  {/* 문 개수·폭 입력 — 출입문 프레임 산정 또는 걸레받이 문 폭 제외에 사용 */}
+                  {(selectedTypes.has('door') || (selectedTypes.has('baseboard') && excludeDoors)) && (
+                    <div className={s.doorOptionInputs}>
+                      <div>
+                        <label className={s.subLabel} htmlFor="molding-door-count">문 개수</label>
+                        <input id="molding-door-count" className={s.smallInput} type="number" inputMode="numeric" min="0" step="1" value={doorCount}
+                          onChange={e => setDoorCount(e.target.value)} />
+                      </div>
+                      <div>
+                        <label className={s.subLabel} htmlFor="molding-door-width">문 폭 (m)</label>
+                        <input id="molding-door-width" className={s.smallInput} type="number" inputMode="decimal" min="0" step="0.1" value={doorWidth}
+                          onChange={e => setDoorWidth(e.target.value)} />
+                      </div>
+                    </div>
+                  )}
+                  {selectedTypes.has('door') && (
+                    <p className={s.doorNote}>
+                      ※ 출입문 프레임은 위 걸레받이 체크와 <strong>무관하게</strong> 문 개수·폭으로 항상 산정됩니다 (문 1개 ㄷ자 3면 = 2×높이 2.1m + 폭 ≈ 5.1m).
+                    </p>
+                  )}
+                  {selectedTypes.has('door') && n(doorCount, 0) <= 0 && (
+                    <p className={s.warnNote}>출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
+                  )}
+                </div>
+              )}
             </div>
-            <div className={s.moldingTypeGrid}>
-              {MOLDING_TYPES.map(t => {
-                const active = selectedTypes.has(t.key)
-                return (
+
+            {/* 재질 — 한 줄 버튼 + 고른 재질의 단가·특징 한 줄 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="molding-mat-l">몰딩 재질</span>
+                <span className={s.secHint}>한국 시판 평균가</span>
+              </div>
+              <div className={s.materialGrid} role="group" aria-labelledby="molding-mat-l">
+                {MATERIALS.map(m => (
                   <button
-                    key={t.key}
-                    aria-pressed={active}
-                    className={`${s.typeCard} ${t.cls} ${active ? s.tActive : ''}`}
-                    onClick={() => toggleType(t.key)}
+                    key={m.key}
+                    aria-pressed={material === m.key}
+                    className={`${s.matCard} ${m.cls} ${material === m.key ? s.matActive : ''}`}
+                    onClick={() => setMaterial(m.key)}
                     type="button"
                   >
-                    <span className={s.typeCheckbox}>{active ? '✓' : ''}</span>
-                    <span className={s.typeBody}>
-                      <span className={s.typeName}>{t.name}</span>
-                      <span className={s.typeDesc}>{t.desc}</span>
-                    </span>
+                    {m.name}
                   </button>
-                )
-              })}
+                ))}
+              </div>
+              {material === 'custom' ? (
+                <div className={s.customPriceRow}>
+                  <label className={s.subLabel} htmlFor="molding-custom-price">m당 가격 (원)</label>
+                  <input id="molding-custom-price" className={s.smallInput} type="number" inputMode="numeric" min="0" step="100" value={customPrice}
+                    onChange={e => setCustomPrice(e.target.value)} />
+                </div>
+              ) : (
+                <p className={s.secNote}><b>{selectedMaterial.name}</b> · {fmt(effectivePrice)}원/m · {selectedMaterial.label}</p>
+              )}
+              {material === 'custom' && n(customPrice, 0) <= 0 && (
+                <p className={s.warnNote}>m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
+              )}
             </div>
 
-            {/* 문 옵션 (걸레받이 또는 출입문 프레임 선택 시) */}
-            {(selectedTypes.has('baseboard') || selectedTypes.has('door')) && (
-              <div className={s.doorOption}>
-                {/* 걸레받이 문 폭 제외 체크는 걸레받이에만 영향 */}
-                {selectedTypes.has('baseboard') && (
-                  <label className={s.doorOptionHeader}>
-                    <input type="checkbox" checked={excludeDoors} onChange={e => setExcludeDoors(e.target.checked)} />
-                    걸레받이에서 문 폭 제외 (문 있는 곳은 걸레받이가 끊김)
-                  </label>
-                )}
-                {/* 문 개수·폭 입력 — 출입문 프레임 산정 또는 걸레받이 문 폭 제외에 사용 */}
-                {(selectedTypes.has('door') || (selectedTypes.has('baseboard') && excludeDoors)) && (
-                  <div className={s.doorOptionInputs}>
-                    <div>
-                      <span className={s.subLabel}>문 개수</span>
-                      <input className={s.smallInput} aria-label="문 개수" type="number" inputMode="numeric" min="0" step="1" value={doorCount}
-                        onChange={e => setDoorCount(e.target.value)} />
-                    </div>
-                    <div>
-                      <span className={s.subLabel}>문 폭 (m)</span>
-                      <input className={s.smallInput} aria-label="문 폭 (m)" type="number" inputMode="decimal" min="0" step="0.1" value={doorWidth}
-                        onChange={e => setDoorWidth(e.target.value)} />
-                    </div>
+            {/* 몰딩 1개 길이·로스율 — 기본값(2.4m·+10%)이 있어 접어 둔다. 요약에 지금 값 */}
+            <details className={`ui-opts ${s.opts}`}>
+              <summary>
+                <span className="ui-optsL">몰딩 1개 길이·로스율</span>
+                <span className="ui-optsV">1개 <b>{effectiveUnitLen}m</b> · 로스 <b>+{lossRate}%</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={s.secHead} style={{ marginTop: 14 }}>
+                  <span className={s.secLabel} id="molding-len-l">몰딩 1개 길이</span>
+                  <span className={s.secHint}>한국 표준 2.4m</span>
+                </div>
+                <div className={s.unitLenGrid} role="group" aria-labelledby="molding-len-l">
+                  {UNIT_LENGTHS.map(u => (
+                    <button
+                      key={u.v}
+                      aria-pressed={unitLen === u.v}
+                      aria-label={u.v === 0 ? '직접 입력' : `${u.v}m ${u.label}`}
+                      className={`${s.unitLenBtn} ${unitLen === u.v ? s.unitLenActive : ''}`}
+                      onClick={() => setUnitLen(u.v)}
+                      type="button"
+                    >
+                      {u.v === 0 ? '직접' : `${u.v}m`}
+                    </button>
+                  ))}
+                </div>
+                {unitLen === 0 ? (
+                  <div className={s.customLenRow}>
+                    <label className={s.subLabel} htmlFor="molding-custom-len">몰딩 1개 길이 (m)</label>
+                    <input id="molding-custom-len" className={s.smallInput} type="number" inputMode="decimal" min="0.1" step="0.1" value={customLen}
+                      onChange={e => setCustomLen(e.target.value)} />
                   </div>
+                ) : (
+                  <p className={s.secNote}><b>{unitLen}m</b> · {unitLenMeta.label}</p>
                 )}
-                {selectedTypes.has('door') && (
-                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                    ※ 출입문 프레임은 위 걸레받이 체크와 <strong style={{ color: 'var(--text)' }}>무관하게</strong> 문 개수·폭으로 항상 산정됩니다 (문 1개 ㄷ자 3면 = 2×높이 2.1m + 폭 ≈ 5.1m).
-                  </p>
-                )}
-                {selectedTypes.has('door') && n(doorCount, 0) <= 0 && (
-                  <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
-                )}
-              </div>
-            )}
-          </div>
 
-          {/* ── 3. 재질 ── */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>몰딩 재질</span>
-              <span className={s.cardLabelHint}>한국 시판 평균가</span>
-            </div>
-            <div className={s.materialGrid}>
-              {MATERIALS.map(m => (
-                <button
-                  key={m.key}
-                  aria-pressed={material === m.key}
-                  className={`${s.matCard} ${m.cls} ${material === m.key ? s.matActive : ''}`}
-                  onClick={() => setMaterial(m.key)}
-                  type="button"
-                >
-                  <div className={s.matName}>{m.name}</div>
-                  <div className={s.matPrice}>{fmt(m.pricePerM)}원/m</div>
-                  <div className={s.matLabel}>{m.label}</div>
-                </button>
-              ))}
-            </div>
-            {material === 'custom' && (
-              <div className={s.customPriceRow}>
-                <span className={s.subLabel}>m당 가격 (원)</span>
-                <input className={s.smallInput} aria-label="m당 가격 (원)" type="number" inputMode="numeric" min="0" step="100" value={customPrice}
-                  onChange={e => setCustomPrice(e.target.value)} />
+                <div className={s.secHead} style={{ marginTop: 16 }}>
+                  <span className={s.secLabel} id="molding-loss-l">로스율 (절단 여유)</span>
+                  <span className={s.secHint}>+ 모서리 {cornerCount}×{cornerExtraCm}cm</span>
+                </div>
+                <div className={s.lossGrid} role="group" aria-labelledby="molding-loss-l">
+                  {LOSS_OPTIONS.map(l => (
+                    <button
+                      key={l.v}
+                      aria-pressed={lossRate === l.v}
+                      aria-label={`+${l.v}% ${l.label}`}
+                      className={`${s.lossBtn} ${l.cls} ${lossRate === l.v ? s.lossActive : ''}`}
+                      onClick={() => setLossRate(l.v)}
+                      type="button"
+                    >
+                      +{l.v}%
+                    </button>
+                  ))}
+                </div>
+                <p className={s.secNote}><b>{lossMeta.label}</b> · {lossMeta.hint}</p>
               </div>
-            )}
-            {material === 'custom' && n(customPrice, 0) <= 0 && (
-              <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
-            )}
-            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>※ 단가는 <strong style={{ color: 'var(--text)' }}>1m당</strong> 가격입니다 — 몰딩 1본(2.4m) 가격은 ×2.4. 매장·폭·등급에 따라 편차가 큽니다.</p>
-          </div>
-
-          {/* ── 4. 단위 길이 ── */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>몰딩 1개 길이</span>
-              <span className={s.cardLabelHint}>한국 표준 2.4m</span>
-            </div>
-            <div className={s.unitLenGrid}>
-              {UNIT_LENGTHS.map(u => (
-                <button
-                  key={u.v}
-                  aria-pressed={unitLen === u.v}
-                  className={`${s.unitLenBtn} ${unitLen === u.v ? s.unitLenActive : ''}`}
-                  onClick={() => setUnitLen(u.v)}
-                  type="button"
-                >
-                  <small>{u.v === 0 ? '직접' : `${u.v}m`}</small>
-                  {u.label}
-                </button>
-              ))}
-            </div>
-            {unitLen === 0 && (
-              <div className={s.customLenRow}>
-                <span className={s.subLabel}>몰딩 1개 길이 (m)</span>
-                <input className={s.smallInput} aria-label="몰딩 1개 길이 (m)" type="number" inputMode="decimal" min="0.1" step="0.1" value={customLen}
-                  onChange={e => setCustomLen(e.target.value)} />
-              </div>
-            )}
-          </div>
-
-          {/* ── 5. 로스율 ── */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>로스율 (절단 여유)</span>
-              <span className={s.cardLabelHint}>+ 모서리 {cornerCount}×{cornerExtraCm}cm</span>
-            </div>
-            <div className={s.lossGrid}>
-              {LOSS_OPTIONS.map(l => (
-                <button
-                  key={l.v}
-                  aria-pressed={lossRate === l.v}
-                  className={`${s.lossBtn} ${l.cls} ${lossRate === l.v ? s.lossActive : ''}`}
-                  onClick={() => setLossRate(l.v)}
-                  type="button"
-                >
-                  <small>+{l.v}%</small>
-                  {l.label}
-                </button>
-              ))}
-            </div>
+            </details>
           </div>
 
           {/* ── HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 ── */}
@@ -554,6 +578,11 @@ export default function MoldingClient() {
             </ResultBand>
           )}
           </div>
+
+          {/* 평수 입력의 가정 — 입력 칸 아래에 있던 안내를 결과 뒤로 (2026-12) */}
+          {mode === 'pyung' && selectedTypes.size > 0 && dims.perimeter > 0 && (
+            <p className={s.afterNote}>※ 단일 정사각형 공간 가정. 아파트 전체는 방마다 둘레를 더해 더 길어지니 방별로 <strong>가로×세로</strong>를 쓰거나 실측을 권장합니다.</p>
+          )}
 
           {/* ── 종류별 분석 표 ── */}
           {selectedTypes.size > 0 && dims.perimeter > 0 && (
@@ -608,11 +637,11 @@ export default function MoldingClient() {
                 <strong>{fmt(calc.grandTotal, 1)}m</strong>
               </div>
               <div className={s.costRow}>
-                <span>자재비 ({calc.grandCount}개 × {effectiveUnitLen}m)</span>
+                <span>자재비<small className={s.costSub}>{calc.grandCount}개 × {effectiveUnitLen}m</small></span>
                 <strong>{fmtKRW(calc.grandCost)}</strong>
               </div>
               <div className={s.costRow}>
-                <span>전문 시공비 (설치 {fmt(calc.grandBase, 1)}m × 5,000원)</span>
+                <span>전문 시공비<small className={s.costSub}>설치 {fmt(calc.grandBase, 1)}m × 5,000원</small></span>
                 <strong>{fmtKRW(calc.proLaborCost)}</strong>
               </div>
               <div className={s.costSplit}>
@@ -625,6 +654,8 @@ export default function MoldingClient() {
                   <p>{fmtKRW(calc.proTotal)}</p>
                 </div>
               </div>
+              {/* 재질 칸 아래에 있던 단가 안내 (2026-12) */}
+              <p className={s.costNote}>※ 단가는 <strong>1m당</strong> 가격입니다 — 몰딩 1본(2.4m) 가격은 ×2.4. 매장·폭·등급에 따라 편차가 큽니다.</p>
             </div>
           )}
 
