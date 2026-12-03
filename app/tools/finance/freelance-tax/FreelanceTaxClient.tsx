@@ -12,6 +12,7 @@ import {
   yellowUmbrellaLimit, fmtKRW, fmtKRWPrecise,
 } from './freelanceTaxUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabKey = 'quick' | 'compare' | 'optimize' | 'guide'
 
@@ -222,6 +223,26 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
   const rates = effectiveRates(inputs)
   const refundColor = result.refund >= 0 ? styles.refundPos : styles.refundNeg
 
+  /* 휴대폰 입력 줄이기(2026-12) — 경비율 세부·공제는 접어 두고 요약만. 기본값과 다르면(저장값 복원 포함) 펼친다 */
+  const rateCustom = inputs.isNewBusiness || inputs.customRates || legacyIndustry
+  const dedCustom = inputs.spouseExempt || inputs.dependents > 0 || inputs.pensionPaid > 0 || inputs.yellowUmbrella > 0
+    || inputs.pensionSavings > 0 || inputs.donations > 0 || !inputs.useStandard
+  const [rateOpen, setRateOpen] = useState(rateCustom)
+  const [dedOpen, setDedOpen] = useState(dedCustom)
+  const [prevCustom, setPrevCustom] = useState({ rate: rateCustom, ded: dedCustom })
+  if (prevCustom.rate !== rateCustom || prevCustom.ded !== dedCustom) {
+    setPrevCustom({ rate: rateCustom, ded: dedCustom })
+    if (rateCustom && !prevCustom.rate) setRateOpen(true)
+    if (dedCustom && !prevCustom.ded) setDedOpen(true)
+  }
+  const dedParts: string[] = []
+  if (inputs.spouseExempt) dedParts.push('배우자')
+  if (inputs.dependents > 0) dedParts.push(`부양가족 ${inputs.dependents}명`)
+  if (inputs.pensionPaid > 0) dedParts.push(`국민연금 ${fmtKRW(inputs.pensionPaid)}`)
+  if (inputs.yellowUmbrella > 0) dedParts.push(`노란우산 ${fmtKRW(inputs.yellowUmbrella)}`)
+  if (inputs.pensionSavings > 0) dedParts.push(`연금저축 ${fmtKRW(inputs.pensionSavings)}`)
+  if (inputs.donations > 0 && result.donationEligible) dedParts.push(`기부금 ${fmtKRW(inputs.donations)}`)
+
   return (
     <div className={styles.panel}>
       {/* 업종 + 매출 */}
@@ -246,32 +267,43 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
             이전에 고른 업종은 목록에서 빠져 ‘기타 인적용역’으로 바꿔 두었습니다. 홈택스에서 조회한 본인 업종 경비율을 아래에 직접 입력하세요.
           </p>
         )}
-        <p className={styles.note}>
-          {industry.desc} · 업종코드 <strong>{industry.code}</strong> · 단순경비율 <strong>{industry.simpleRate}%</strong>(4,000만원 초과분 {simpleExcessRate(industry.simpleRate)}%) · 기준경비율 <strong>{industry.baseRate}%</strong> · 단순경비율 한도 <strong>{fmtKRW(result.appliedSimpleLimit)}</strong>
-          {inputs.isNewBusiness ? ' (신규·복식부기 기준)' : ' (계속·직전연도 기준)'}
-        </p>
-        <label className={styles.checkLabel} style={{ marginTop: 6 }}>
-          <input type="checkbox" checked={inputs.isNewBusiness} onChange={(e) => update('isNewBusiness', e.target.checked)} />
-          <span>개업 첫해(신규사업자) — 단순경비율 한도가 복식부기 의무 기준까지 확대</span>
-        </label>
-        <p className={styles.note} style={{ marginTop: 6 }}>
-          경비율은 국세청 2024년 귀속 경비율 고시 기준 <strong>참고값</strong>입니다(매년 3월 새로 고시). 본인 정확한 코드는 <a href="https://hometax.go.kr" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>홈택스</a> 신고 화면이나 지급명세서에서 확인하세요. 940909는 별도 세분 코드가 없을 때의 ‘기타 자영업’ 분류로, 직군별 전용 코드가 있으면 그쪽이 우선입니다.
-        </p>
-        <label className={styles.checkLabel} style={{ marginTop: 6 }}>
-          <input type="checkbox" checked={inputs.customRates} onChange={(e) => update('customRates', e.target.checked)} />
-          <span>목록에 없는 직군이거나 올해 고시값이 다르면 — 홈택스에서 조회한 경비율 직접 입력</span>
-        </label>
-        {inputs.customRates && (
-          <div style={{ marginTop: 6 }}>
-            <RateInput id="ft-custom-simple" label="단순경비율 (일반율)" value={inputs.customSimpleRate} onChange={(v) => update('customSimpleRate', v)} />
-            <RateInput id="ft-custom-base" label="기준경비율" value={inputs.customBaseRate} onChange={(v) => update('customBaseRate', v)} />
+        <details className={`ui-opts ${styles.opts}`} open={rateOpen} onToggle={(e) => setRateOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">경비율·사업자</span>
+            <span className="ui-optsV">
+              <b>{inputs.isNewBusiness ? '신규사업자' : '계속사업자'}</b> · {rates.custom ? '직접 입력 경비율' : '국세청 고시 경비율'}
+            </span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
             <p className={styles.note}>
-              {rates.custom
-                ? `직접 입력한 경비율로 계산 중 (4,000만원 초과분 초과율 ${rates.excessRate}%)`
-                : '두 칸을 모두 입력하면 직접 입력값으로 계산합니다. 그 전까지는 위 업종의 경비율을 씁니다.'}
+              {industry.desc} · 업종코드 <strong>{industry.code}</strong> · 단순경비율 <strong>{industry.simpleRate}%</strong>(4,000만원 초과분 {simpleExcessRate(industry.simpleRate)}%) · 기준경비율 <strong>{industry.baseRate}%</strong> · 단순경비율 한도 <strong>{fmtKRW(result.appliedSimpleLimit)}</strong>
+              {inputs.isNewBusiness ? ' (신규·복식부기 기준)' : ' (계속·직전연도 기준)'}
             </p>
+            <label className={styles.checkLabel} style={{ marginTop: 10 }}>
+              <input type="checkbox" checked={inputs.isNewBusiness} onChange={(e) => update('isNewBusiness', e.target.checked)} />
+              <span>개업 첫해(신규사업자) — 단순경비율 한도가 복식부기 의무 기준까지 확대</span>
+            </label>
+            <p className={styles.note} style={{ marginTop: 6 }}>
+              경비율은 국세청 2024년 귀속 경비율 고시 기준 <strong>참고값</strong>입니다(매년 3월 새로 고시). 본인 정확한 코드는 <a href="https://hometax.go.kr" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>홈택스</a> 신고 화면이나 지급명세서에서 확인하세요. 940909는 별도 세분 코드가 없을 때의 ‘기타 자영업’ 분류로, 직군별 전용 코드가 있으면 그쪽이 우선입니다.
+            </p>
+            <label className={styles.checkLabel} style={{ marginTop: 10 }}>
+              <input type="checkbox" checked={inputs.customRates} onChange={(e) => update('customRates', e.target.checked)} />
+              <span>목록에 없는 직군이거나 올해 고시값이 다르면 — 홈택스에서 조회한 경비율 직접 입력</span>
+            </label>
+            {inputs.customRates && (
+              <div style={{ marginTop: 6 }}>
+                <RateInput id="ft-custom-simple" label="단순경비율 (일반율)" value={inputs.customSimpleRate} onChange={(v) => update('customSimpleRate', v)} />
+                <RateInput id="ft-custom-base" label="기준경비율" value={inputs.customBaseRate} onChange={(v) => update('customBaseRate', v)} />
+                <p className={styles.note}>
+                  {rates.custom
+                    ? `직접 입력한 경비율로 계산 중 (4,000만원 초과분 초과율 ${rates.excessRate}%)`
+                    : '두 칸을 모두 입력하면 직접 입력값으로 계산합니다. 그 전까지는 위 업종의 경비율을 씁니다.'}
+                </p>
+              </div>
+            )}
           </div>
-        )}
+        </details>
       </section>
 
       <section>
@@ -289,7 +321,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           />
           <span className={styles.amountUnit}>원</span>
         </div>
-        <div className={styles.quickChips}>
+        <div className={`${styles.quickChips} ${styles.chipScroll}`}>
           {[
             { v: 20_000_000,  l: '2,000만원' },
             { v: 30_000_000,  l: '3,000만원' },
@@ -305,10 +337,10 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
         </div>
       </section>
 
-      {/* 경비 */}
+      {/* 경비 — 한도 초과·복식부기 경고는 결과 바로 아래 */}
       <section>
-        <label className={styles.label}>필요경비 적용 방식</label>
-        <div className={styles.pillRow} role="group" aria-label="필요경비 적용 방식">
+        <span className={styles.label} id="ft-expense-label">필요경비 적용 방식</span>
+        <div className={styles.pillRow} role="group" aria-labelledby="ft-expense-label">
           <button
             type="button"
             aria-pressed={inputs.expenseMode === 'simple'}
@@ -331,6 +363,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
               inputMode="numeric"
               className={styles.amountInput}
               value={inputs.bookExpenses.toLocaleString()}
+              aria-label="실경비 금액"
               onChange={(e) => {
                 const n = parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0
                 update('bookExpenses', n)
@@ -343,111 +376,111 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
         {inputs.expenseMode === 'book' && (
           <p className={styles.note}>지역 건강보험료는 소득공제가 아니라 장부의 필요경비로 넣습니다. 실경비 금액에 포함하세요.</p>
         )}
-        {!result.canUseSimple && inputs.expenseMode === 'simple' && (
-          <p className={styles.warn}>
-            단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? '(복식부기의무자는 기준경비율의 1/2)' : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
-          </p>
-        )}
-        {result.isComplexBookRequired && (
-          <p className={styles.warn}>
-            매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 20%.
-          </p>
-        )}
       </section>
 
-      {/* 종합소득공제 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>종합소득공제</p>
+      {/* 종합소득공제·세액공제 — 접어 두고 요약 */}
+      <details className={`ui-opts ${styles.opts}`} open={dedOpen} onToggle={(e) => setDedOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">소득·세액공제</span>
+          <span className="ui-optsV">
+            {dedParts.length > 0 ? <b>{dedParts.join(' · ')}</b> : '본인 기본공제만'}
+            {inputs.useStandard ? ' · 표준세액공제 7만원' : ''}
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className={`ui-optsBody ${styles.dedBody}`}>
+          <p className={styles.gapTitle}>종합소득공제 <span className={styles.labelSub}>(연간)</span></p>
 
-        <div className={styles.checkRow}>
-          <label className={styles.checkLabel}>
-            <input type="checkbox" checked={inputs.spouseExempt} onChange={(e) => update('spouseExempt', e.target.checked)} />
-            <span>배우자 공제 (연소득 100만원 이하)</span>
+          <div className={styles.checkRow}>
+            <label className={styles.checkLabel}>
+              <input type="checkbox" checked={inputs.spouseExempt} onChange={(e) => update('spouseExempt', e.target.checked)} />
+              <span>배우자 공제<small className={styles.checkSub}>연소득 100만원 이하</small></span>
+            </label>
+          </div>
+
+          <div className={styles.numberRow}>
+            <label htmlFor="freelance-tax-f2">부양가족<small className={styles.rowSub}>배우자 외</small></label>
+            <input id="freelance-tax-f2"
+              type="number" inputMode="decimal" min={0} max={10}
+              className={styles.smallNumber}
+              value={inputs.dependents}
+              onChange={(e) => update('dependents', Math.max(0, Math.min(10, +e.target.value || 0)))}
+            />
+            <span>명</span>
+          </div>
+
+          <div className={styles.numberRow}>
+            <label htmlFor="freelance-tax-f3">국민연금 납부액</label>
+            <input id="freelance-tax-f3"
+              type="text"
+              inputMode="numeric"
+              className={styles.midInput}
+              value={inputs.pensionPaid.toLocaleString()}
+              onChange={(e) => update('pensionPaid', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
+            />
+            <span>원</span>
+          </div>
+
+          <p className={styles.note}>
+            지역 건강보험료는 사업소득만 있으면 소득공제 대상이 아닙니다(근로소득자 전용 특별소득공제). 장부로 신고할 때 필요경비로 넣을 수 있어요.
+          </p>
+
+          <div className={styles.numberRow}>
+            <label htmlFor="freelance-tax-f5">노란우산공제<small className={styles.rowSub}>한도 {fmtKRW(yellowUmbrellaLimit(result.businessIncome))}</small></label>
+            <input id="freelance-tax-f5"
+              type="text"
+              inputMode="numeric"
+              className={styles.midInput}
+              value={inputs.yellowUmbrella.toLocaleString()}
+              onChange={(e) => update('yellowUmbrella', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
+            />
+            <span>원</span>
+          </div>
+
+          <p className={styles.gapTitle} style={{ marginTop: 14 }}>세액공제 <span className={styles.labelSub}>(연간)</span></p>
+
+          <div className={styles.numberRow}>
+            <label htmlFor="freelance-tax-saving">연금저축 납입액<small className={styles.rowSub}>한도 600만</small></label>
+            <input id="freelance-tax-saving"
+              type="text"
+              inputMode="numeric"
+              className={styles.midInput}
+              value={inputs.pensionSavings.toLocaleString()}
+              onChange={(e) => update('pensionSavings', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
+            />
+            <span>원</span>
+          </div>
+
+          <div className={styles.numberRow}>
+            <label htmlFor="freelance-tax-f7">기부금</label>
+            <input id="freelance-tax-f7"
+              type="text"
+              inputMode="numeric"
+              className={styles.midInput}
+              value={inputs.donations.toLocaleString()}
+              disabled={!result.donationEligible}
+              aria-describedby="freelance-tax-f7-note"
+              onChange={(e) => update('donations', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
+            />
+            <span>원</span>
+          </div>
+          <p className={styles.note} id="freelance-tax-f7-note">
+            {result.donationEligible
+              ? '연말정산 대상 사업소득자(보험설계사 등)는 기부금 세액공제를 받을 수 있습니다.'
+              : '사업소득만 있으면 기부금 세액공제 대상이 아닙니다(연말정산 대상 사업소득자 제외). 장부로 신고할 때 필요경비에 넣는 방법을 검토하세요.'}
+          </p>
+
+          <label className={styles.checkLabel} style={{ marginTop: 8 }}>
+            <input type="checkbox" checked={inputs.useStandard} onChange={(e) => update('useStandard', e.target.checked)} />
+            <span>표준세액공제 7만원 적용</span>
           </label>
         </div>
+      </details>
 
-        <div className={styles.numberRow}>
-          <label htmlFor="freelance-tax-f2">부양가족 (배우자 외)</label>
-          <input id="freelance-tax-f2"
-            type="number" inputMode="decimal" min={0} max={10}
-            className={styles.smallNumber}
-            value={inputs.dependents}
-            onChange={(e) => update('dependents', Math.max(0, Math.min(10, +e.target.value || 0)))}
-          />
-          <span>명</span>
-        </div>
-
-        <div className={styles.numberRow}>
-          <label htmlFor="freelance-tax-f3">국민연금 납부액</label>
-          <input id="freelance-tax-f3"
-            type="text"
-            inputMode="numeric"
-            className={styles.midInput}
-            value={inputs.pensionPaid.toLocaleString()}
-            onChange={(e) => update('pensionPaid', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
-          />
-          <span>원/연</span>
-        </div>
-
-        <p className={styles.note}>
-          지역 건강보험료는 사업소득만 있으면 소득공제 대상이 아닙니다(근로소득자 전용 특별소득공제). 장부로 신고할 때 필요경비로 넣을 수 있어요.
-        </p>
-
-        <div className={styles.numberRow}>
-          <label htmlFor="freelance-tax-f5">노란우산공제 <span className={styles.smallNote}>(한도 {fmtKRW(yellowUmbrellaLimit(result.businessIncome))})</span></label>
-          <input id="freelance-tax-f5"
-            type="text"
-            inputMode="numeric"
-            className={styles.midInput}
-            value={inputs.yellowUmbrella.toLocaleString()}
-            onChange={(e) => update('yellowUmbrella', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
-          />
-          <span>원/연</span>
-        </div>
-
-        <p className={styles.gapTitle} style={{ marginTop: 14 }}>세액공제</p>
-
-        <div className={styles.numberRow}>
-          <label htmlFor="freelance-tax-saving">연금저축 납입액 <span className={styles.smallNote}>(한도 600만)</span></label>
-          <input id="freelance-tax-saving"
-            type="text"
-            inputMode="numeric"
-            className={styles.midInput}
-            value={inputs.pensionSavings.toLocaleString()}
-            onChange={(e) => update('pensionSavings', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
-          />
-          <span>원/연</span>
-        </div>
-
-        <div className={styles.numberRow}>
-          <label htmlFor="freelance-tax-f7">기부금</label>
-          <input id="freelance-tax-f7"
-            type="text"
-            inputMode="numeric"
-            className={styles.midInput}
-            value={inputs.donations.toLocaleString()}
-            disabled={!result.donationEligible}
-            aria-describedby="freelance-tax-f7-note"
-            onChange={(e) => update('donations', parseInt(e.target.value.replace(/[^0-9]/g, '')) || 0)}
-          />
-          <span>원/연</span>
-        </div>
-        <p className={styles.note} id="freelance-tax-f7-note">
-          {result.donationEligible
-            ? '연말정산 대상 사업소득자(보험설계사 등)는 기부금 세액공제를 받을 수 있습니다.'
-            : '사업소득만 있으면 기부금 세액공제 대상이 아닙니다(연말정산 대상 사업소득자 제외). 장부로 신고할 때 필요경비에 넣는 방법을 검토하세요.'}
-        </p>
-
-        <label className={styles.checkLabel} style={{ marginTop: 8 }}>
-          <input type="checkbox" checked={inputs.useStandard} onChange={(e) => update('useStandard', e.target.checked)} />
-          <span>표준세액공제 7만원 적용</span>
-        </label>
-      </section>
-
-      {/* 원천징수 옵션 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>원천징수 (이미 떼인 세금)</p>
-        <div className={styles.pillRow} role="group" aria-label="원천징수 입력 방식">
+      {/* 원천징수 */}
+      <section>
+        <span className={styles.label} id="ft-withholding-label">원천징수 <span className={styles.labelSub}>(이미 떼인 세금)</span></span>
+        <div className={styles.pillRow} role="group" aria-labelledby="ft-withholding-label">
           <button
             type="button"
             aria-pressed={inputs.withholdingMode === 'auto'}
@@ -507,6 +540,17 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
             </div>
           </div>
         </ResultBand>
+
+        {!result.canUseSimple && inputs.expenseMode === 'simple' && (
+          <p className={styles.warn}>
+            단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? '(복식부기의무자는 기준경비율의 1/2)' : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
+          </p>
+        )}
+        {result.isComplexBookRequired && (
+          <p className={styles.warn}>
+            매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 20%.
+          </p>
+        )}
 
         <div className={styles.flowList}>
           {[
