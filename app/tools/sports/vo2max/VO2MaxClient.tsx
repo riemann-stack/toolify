@@ -305,7 +305,7 @@ export default function VO2MaxClient() {
           </div>
           {levelMeta && (
             <div className={s.heroGrade}
-              style={{ background: `${levelMeta.color}1A`, color: levelMeta.color, borderColor: `${levelMeta.color}55` }}>
+              style={{ background: `color-mix(in srgb, ${levelMeta.color} 10%, transparent)`, color: levelMeta.color, borderColor: `color-mix(in srgb, ${levelMeta.color} 33%, transparent)` }}>
               {levelMeta.label} — {levelMeta.desc}
             </div>
           )}

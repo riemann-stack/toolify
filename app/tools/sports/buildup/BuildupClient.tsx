@@ -493,7 +493,7 @@ export default function BuildupClient() {
                             <td className={s.cellCum}>{fmtHMS(warmSec + seg.cumTime)}</td>
                             <td>
                               {meta ? (
-                                <span className={s.intensityChip} style={{ background: `${meta.color}22`, color: 'var(--text)', borderColor: `${meta.color}66` }}>
+                                <span className={s.intensityChip} style={{ background: `color-mix(in srgb, ${meta.color} 13%, transparent)`, color: 'var(--text)', borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}>
                                   {seg.intensity} · {meta.label}
                                 </span>
                               ) : (
@@ -640,7 +640,7 @@ export default function BuildupClient() {
                       return (
                         <tr key={k}>
                           <td>
-                            <span className={s.intensityChip} style={{ background: `${meta.color}22`, color: 'var(--text)', borderColor: `${meta.color}66` }}>
+                            <span className={s.intensityChip} style={{ background: `color-mix(in srgb, ${meta.color} 13%, transparent)`, color: 'var(--text)', borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}>
                               {k} · {meta.label}
                             </span>
                           </td>
