@@ -128,6 +128,7 @@
 .pill {
   appearance: none;
   -webkit-appearance: none;
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -137,11 +138,32 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
-}@media (hover: hover) {
+  min-height: 40px;
+}
+/* 40px 알약 + 위아래 2px 누름 영역 = 44px */
+.pill::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .pill:hover { border-color: var(--accent); color: var(--text); }
 }
 .pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
+
+/* ── 주기 캘린더 입력 카드 한 장 — ①~⑤ 구역(구분선), 휴대폰 안쪽 여백 16/14 ── */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+/* ① 날짜 — 라벨 왼쪽, 칸 오른쪽 */
+.dateLine { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.dateLine .fieldLabel { white-space: nowrap; }
+/* 빠른 선택 — 한 줄 칸(② 5칸, ③ 6칸, ④·⑤ 3칸). 360px에서 '24일' 30px < 칸 44px */
+.chipGrid5, .chipGrid6, .chipGrid3 { display: grid; gap: 4px; }
+.chipGrid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.chipGrid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.chipGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chipGrid5 > .pill, .chipGrid6 > .pill, .chipGrid3 > .pill { padding: 0 2px; white-space: nowrap; }
+/* ④ 규칙성 — 이름 + 변동 폭 두 줄 칸 */
+.chipGrid3 > .stackChip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; border-radius: var(--radius-s); line-height: 1.3; }
+.stackName { font-size: 14px; }
+.stackSub { font-size: 13px; font-weight: 500; opacity: 0.85; }
 
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }

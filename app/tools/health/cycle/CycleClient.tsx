@@ -267,17 +267,19 @@ export default function CycleClient() {
       {/* ══════════ TAB 1: 주기 캘린더 ══════════ */}
       {tab === 'calendar' && (
         <div className={s.tabPanel} role="tabpanel" id="cycle-panel-calendar" aria-labelledby="cycle-tab-calendar">
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="cycle-last-period">① 마지막 생리 시작일</label>
+          {/* 입력 카드 한 장 — ①~⑤를 구분선 구역으로(전에는 카드 5장). 날짜는 라벨 옆 칸, 빠른 선택은 한 줄 칸 */}
+          <div className={`${s.card} ${s.inCard}`}>
+          <div className={s.dateLine}>
+            <label className={s.fieldLabel} htmlFor="cycle-last-period">① 마지막 생리 시작일</label>
             <input id="cycle-last-period" type="date" className={s.input}
               max={today ? isoDate(today) : undefined}
               value={lastPeriodIso}
               onChange={(e) => setLastPeriodIso(e.target.value)} />
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>② 생리 기간 (일)</span>
-            <div className={s.pillRow} role="group" aria-label="생리 기간 선택">
+          <div className={s.sec}>
+            <span className={s.secLabel}>② 생리 기간 (일)</span>
+            <div className={`${s.pillRow} ${s.chipGrid5}`} role="group" aria-label="생리 기간 선택">
               {PERIOD_LEN_QUICK.map((d) => (
                 <button key={d} type="button" aria-pressed={periodLength === d} className={`${s.pill} ${periodLength === d ? s.pillActive : ''}`}
                   onClick={() => setPeriodLength(d)}>{d}일</button>
@@ -285,9 +287,9 @@ export default function CycleClient() {
             </div>
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>③ 평균 주기 (일) — 생리 첫날 ~ 다음 생리 첫날</span>
-            <div className={s.pillRow} role="group" aria-label="평균 주기 빠른 선택">
+          <div className={s.sec}>
+            <span className={s.secLabel}>③ 평균 주기 (일) — 생리 첫날 ~ 다음 생리 첫날</span>
+            <div className={`${s.pillRow} ${s.chipGrid6}`} role="group" aria-label="평균 주기 빠른 선택">
               {CYCLE_QUICK.map((d) => (
                 <button key={d} type="button" aria-pressed={avgCycle === d} className={`${s.pill} ${avgCycle === d ? s.pillActive : ''}`}
                   onClick={() => applyAvgCycle(d)}>{d}일</button>
@@ -314,24 +316,31 @@ export default function CycleClient() {
             )}
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>④ 주기 규칙성 (선택)</span>
-            <div className={s.pillRow} role="group" aria-label="주기 규칙성 선택">
-              {(Object.keys(REGULARITY_LABEL) as Regularity[]).map((r) => (
-                <button key={r} type="button" aria-pressed={regularity === r} className={`${s.pill} ${regularity === r ? s.pillActive : ''}`}
-                  onClick={() => setRegularity(r)}>{REGULARITY_LABEL[r]}</button>
-              ))}
+          <div className={s.sec}>
+            <span className={s.secLabel}>④ 주기 규칙성 (선택)</span>
+            {/* '규칙적 (변동 ±3일)' → 이름과 변동 폭을 칸 안 두 줄로(전에는 긴 알약 3개가 두 줄로 흘렀다) */}
+            <div className={`${s.pillRow} ${s.chipGrid3}`} role="group" aria-label="주기 규칙성 선택">
+              {(Object.keys(REGULARITY_LABEL) as Regularity[]).map((r) => {
+                const m = /^(.*?) \((.*)\)$/.exec(REGULARITY_LABEL[r])
+                return (
+                  <button key={r} type="button" aria-pressed={regularity === r} className={`${s.pill} ${s.stackChip} ${regularity === r ? s.pillActive : ''}`}
+                    onClick={() => setRegularity(r)}>
+                    {m ? <><span className={s.stackName}>{m[1]}</span><span className={s.stackSub}>{m[2]}</span></> : REGULARITY_LABEL[r]}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>⑤ PMS 강도 (선택)</span>
-            <div className={s.pillRow} role="group" aria-label="PMS 강도 선택">
+          <div className={s.sec}>
+            <span className={s.secLabel}>⑤ PMS 강도 (선택)</span>
+            <div className={`${s.pillRow} ${s.chipGrid3}`} role="group" aria-label="PMS 강도 선택">
               {(Object.keys(PMS_LEVEL_LABEL) as PMSLevel[]).map((l) => (
                 <button key={l} type="button" aria-pressed={pmsLevel === l} className={`${s.pill} ${pmsLevel === l ? s.pillActive : ''}`}
                   onClick={() => setPmsLevel(l)}>{PMS_LEVEL_LABEL[l]}</button>
               ))}
             </div>
+          </div>
           </div>
 
           {!mounted && <div className={s.empty}>불러오는 중…</div>}
