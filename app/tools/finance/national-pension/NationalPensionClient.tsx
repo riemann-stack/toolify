@@ -24,6 +24,7 @@ import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './nationalPension.module.css'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 const STORAGE_KEY = 'youtil:national-pension:inputs-v1'
 
@@ -72,6 +73,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
   const [adjustYears, setAdjustYears] = useState('5')
   const [spouse, setSpouse] = useState(false)
   const [dependents, setDependents] = useState('0')
+  const [depOpen, setDepOpen] = useState(false) // 부양가족 접는 칸 — 저장값이 기본과 다르면 펼친 채
   const [copied, setCopied] = useState(false)
 
   /* localStorage 복원 — 무검증 as 금지: 타입·범위·enum 검증 */
@@ -90,6 +92,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
       if (typeof j.adjustYears === 'string' && /^[0-5]$/.test(j.adjustYears)) setAdjustYears(j.adjustYears)
       if (typeof j.spouse === 'boolean') setSpouse(j.spouse)
       if (typeof j.dependents === 'string' && /^\d$/.test(j.dependents)) setDependents(j.dependents)
+      if (j.spouse === true || (typeof j.dependents === 'string' && /^[1-9]$/.test(j.dependents))) setDepOpen(true)
     } catch {}
   }, [])
 
@@ -196,10 +199,32 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
 
   return (
     <div className={s.wrap}>
-      {/* ── 입력 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>출생연도 · 가입기간</span>
-        <div className={s.row2}>
+      {/* ── 입력 카드 한 장: 소득 → 출생연도·가입기간 → 수급 방식 → 부양가족(접기) (휴대폰 입력 줄이기 2026-12) ── */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.field}>
+          <label className={s.fieldLabel} htmlFor="np-income">평균 기준소득월액 (B)</label>
+          <input
+            id="np-income"
+            type="text"
+            inputMode="numeric"
+            className={s.input}
+            value={income}
+            onChange={(e) => setIncome(commafy(e.target.value))}
+            placeholder="2,500,000"
+          />
+          <p className={s.helpText}>
+            현재 월소득 수준 입력 (원)
+            {incomeClamped && (
+              <>
+                {' · '}
+                <span className={s.cellAccent}>{fmtWon(result.B)}원으로 적용</span> (상·하한 {fmtWon(incomeBase.min)}~{fmtWon(incomeBase.max)}원 · {pensionBasePeriodLabel(incomeBase)})
+              </>
+            )}
+          </p>
+        </div>
+
+        {/* 출생연도 · 가입기간(연·개월) — 휴대폰에서도 한 줄 세 칸 */}
+        <div className={s.row3}>
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="np-birth">출생연도</label>
             <input
@@ -210,45 +235,11 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
               value={birthYear}
               onChange={(e) => setBirthYear(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
               placeholder="1985"
+              aria-describedby="np-birth-help"
             />
-            <p className={s.helpText}>
-              {birthValid ? (
-                <>
-                  <strong>{birthYearN}년생</strong>은 만 <strong className={s.cellAccent}>{startAge}세</strong>부터 노령연금 수급
-                </>
-              ) : birthYear.length === 4 ? (
-                `${MIN_BIRTH_YEAR}~${CURRENT_YEAR}년 사이 연도를 입력하세요`
-              ) : (
-                '4자리 연도 입력 (예: 1985) → 수급개시연령 표시'
-              )}
-            </p>
           </div>
           <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="np-income">평균 기준소득월액 (B)</label>
-            <input
-              id="np-income"
-              type="text"
-              inputMode="numeric"
-              className={s.input}
-              value={income}
-              onChange={(e) => setIncome(commafy(e.target.value))}
-              placeholder="2,500,000"
-            />
-            <p className={s.helpText}>
-              현재 월소득 수준 입력 (원)
-              {incomeClamped && (
-                <>
-                  {' · '}
-                  <span className={s.cellAccent}>{fmtWon(result.B)}원으로 적용</span> (상·하한 {fmtWon(incomeBase.min)}~{fmtWon(incomeBase.max)}원 · {pensionBasePeriodLabel(incomeBase)})
-                </>
-              )}
-            </p>
-          </div>
-        </div>
-
-        <div className={s.row2}>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="np-years">총 가입기간 — 연</label>
+            <label className={s.fieldLabel} htmlFor="np-years">총 가입기간</label>
             <div className={s.inputUnit}>
               <input
                 id="np-years"
@@ -262,7 +253,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
             </div>
           </div>
           <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="np-months">개월</label>
+            <label className={s.fieldLabel} htmlFor="np-months"><span className="srOnly">총 가입기간 </span>개월</label>
             <div className={s.inputUnit}>
               <input
                 id="np-months"
@@ -276,79 +267,96 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
             </div>
           </div>
         </div>
-        <p className={s.helpText}>
+        <p className={s.helpText} id="np-birth-help">
+          {birthValid ? (
+            <>
+              <strong>{birthYearN}년생</strong>은 만 <strong className={s.cellAccent}>{startAge}세</strong>부터 노령연금 수급
+            </>
+          ) : birthYear.length === 4 ? (
+            `${MIN_BIRTH_YEAR}~${CURRENT_YEAR}년 사이 연도를 입력하세요`
+          ) : (
+            '4자리 연도 입력 (예: 1985) → 수급개시연령 표시'
+          )}
+        </p>
+        <p className={`${s.helpText} ${s.helpTight}`}>
           총 가입월수 <strong className={s.cellAccent}>{totalMonths}개월</strong> ({yearsN}년 {monthsN}개월)
           {' · '}최소 가입 <strong>{NP_MIN_COVERAGE_MONTHS}개월(10년)</strong> 이상부터 노령연금 수급
         </p>
-      </div>
 
-      {/* ── 수급 방식 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>수급 방식</span>
-        <div className={s.segment} role="group" aria-label="수급 방식 선택">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={`${s.seg} ${mode === m.id ? s.segActive : ''}`}
-              onClick={() => setMode(m.id)}
-              aria-pressed={mode === m.id}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        {mode !== 'normal' && (
-          <div className={s.field} style={{ marginTop: 14, marginBottom: 0 }}>
-            <label className={s.fieldLabel} htmlFor="np-adjust">
-              {mode === 'early' ? '조기수령 연수 (정상보다 일찍)' : '연기 연수 (정상보다 늦게)'}
-            </label>
-            <select
-              id="np-adjust"
-              className={s.select}
-              value={adjustYears}
-              onChange={(e) => setAdjustYears(e.target.value)}
-            >
-              {[1, 2, 3, 4, 5].map((y) => (
-                <option key={y} value={String(y)}>{y}년</option>
-              ))}
-            </select>
-            <p className={s.helpText}>
-              {mode === 'early'
-                ? '조기노령연금은 연 6%씩 감액 (최대 5년 30% 감액)'
-                : '연기연금은 연 7.2%씩 가산 (최대 5년 36% 가산)'}
-            </p>
+        {/* ── 수급 방식 ── */}
+        <div className={`${s.field} ${s.sec}`}>
+          <span className={s.fieldLabel} id="np-mode-l">수급 방식</span>
+          <div className={s.segment} role="group" aria-labelledby="np-mode-l">
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={`${s.seg} ${mode === m.id ? s.segActive : ''}`}
+                onClick={() => setMode(m.id)}
+                aria-pressed={mode === m.id}
+              >
+                {m.label}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
 
-      {/* ── 부양가족 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>부양가족 (부양가족연금 가산)</span>
-        <div className={s.checkRow}>
-          <input
-            id="np-spouse"
-            type="checkbox"
-            checked={spouse}
-            onChange={(e) => setSpouse(e.target.checked)}
-          />
-          <label htmlFor="np-spouse">배우자 있음 (연 {fmtWon(NP_DEPENDENT_SPOUSE_YEAR)}원 가산)</label>
+          {mode !== 'normal' && (
+            <div className={s.field} style={{ marginTop: 8, marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="np-adjust">
+                {mode === 'early' ? '조기수령 연수 (정상보다 일찍)' : '연기 연수 (정상보다 늦게)'}
+              </label>
+              <select
+                id="np-adjust"
+                className={s.select}
+                value={adjustYears}
+                onChange={(e) => setAdjustYears(e.target.value)}
+              >
+                {[1, 2, 3, 4, 5].map((y) => (
+                  <option key={y} value={String(y)}>{y}년</option>
+                ))}
+              </select>
+              <p className={s.helpText}>
+                {mode === 'early'
+                  ? '조기노령연금은 연 6%씩 감액 (최대 5년 30% 감액)'
+                  : '연기연금은 연 7.2%씩 가산 (최대 5년 36% 가산)'}
+              </p>
+            </div>
+          )}
         </div>
-        <div className={s.field} style={{ marginTop: 8, marginBottom: 0 }}>
-          <label className={s.fieldLabel} htmlFor="np-dependents">자녀·부모 수 (1인당 연 {fmtWon(NP_DEPENDENT_OTHER_YEAR)}원)</label>
-          <div className={s.inputUnit}>
-            <input
-              id="np-dependents"
-              type="text"
-              inputMode="numeric"
-              className={s.input}
-              value={dependents}
-              onChange={(e) => setDependents(e.target.value.replace(/[^0-9]/g, '').slice(0, 1))}
-            />
-            <span className={s.unitSuffix}>명</span>
+
+        {/* ── 부양가족 — 접기(요약에 지금 값) ── */}
+        <details className={`ui-opts ${s.opts}`} open={depOpen} onToggle={(e) => setDepOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">부양가족 가산</span>
+            <span className="ui-optsV">배우자 <b>{spouse ? '있음' : '없음'}</b> · 자녀·부모 <b>{dependentsN}명</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={s.checkRow}>
+              <input
+                id="np-spouse"
+                type="checkbox"
+                checked={spouse}
+                onChange={(e) => setSpouse(e.target.checked)}
+              />
+              <label htmlFor="np-spouse">배우자 있음 (연 {fmtWon(NP_DEPENDENT_SPOUSE_YEAR)}원 가산)</label>
+            </div>
+            <div className={s.field} style={{ marginTop: 8, marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="np-dependents">자녀·부모 수 (1인당 연 {fmtWon(NP_DEPENDENT_OTHER_YEAR)}원)</label>
+              <div className={s.inputUnit}>
+                <input
+                  id="np-dependents"
+                  type="text"
+                  inputMode="numeric"
+                  className={s.input}
+                  value={dependents}
+                  onChange={(e) => setDependents(e.target.value.replace(/[^0-9]/g, '').slice(0, 1))}
+                />
+                <span className={s.unitSuffix}>명</span>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
 
       {/* ── 결과: 히어로 ── */}
@@ -403,7 +411,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
                   <td className={s.cellMono}>{Math.round(result.payRate * 1000) / 10}%</td>
                 </tr>
                 <tr>
-                  <td>┗ 노령연금액 (기본 × 지급률, 연)</td>
+                  <td>┗ 노령연금액 (연)<small className={s.cellSub}>기본 × 지급률</small></td>
                   <td className={s.cellMono}>{fmtWon(result.oldAgeAnnual)}원</td>
                 </tr>
                 {mode !== 'normal' && (
@@ -500,7 +508,8 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
         href="/tools/finance/4-insurance"
         className={s.crossLink}
       >
-        4대보험 계산기 → 매달 내는 국민연금 보험료부터 확인
+        <strong>4대보험 계산기 →</strong>
+        <small>매달 내는 국민연금 보험료부터 확인</small>
       </Link>
     </div>
   )

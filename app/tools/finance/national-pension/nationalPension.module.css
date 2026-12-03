@@ -308,3 +308,26 @@
 @media (max-width: 640px) {
   .input, .select { font-size: 16px; min-height: 48px; }
 }
+
+/* ── 휴대폰 입력 줄이기(2026-12): 입력 카드 한 장 ── */
+/* 출생연도 · 가입 연 · 개월 — 휴대폰에서도 한 줄 세 칸 */
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.row3 .field { margin-bottom: 0; }
+.helpTight { margin-top: 2px; }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); margin-bottom: 0; }
+.opts.opts { margin-top: 14px; }
+.opts :global(.ui-optsBody) { padding-top: 10px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  /* 내역 분해 표: 두 칸 표라 가로 스크롤 대신 카드 폭에 맞춤(금액이 오른쪽에서 잘려 보이던 것) */
+  .tableScroll table { min-width: 0; }
+}
+@media (max-width: 400px) {
+  .row3 .inputUnit .input { padding-left: 10px; padding-right: 34px; }
+  .row3 .unitSuffix { right: 10px; }
+}
+/* 표 이름표의 괄호 설명은 아래 작은 줄, 교차 링크는 제목 + 설명 두 줄 */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.crossLink strong { display: block; font-weight: 600; }
+.crossLink small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.detailTable td:nth-child(n+2) { white-space: nowrap; }
