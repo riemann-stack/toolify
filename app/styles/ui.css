@@ -134,7 +134,7 @@
 
 /* ── 상세 조건 (점진적 공개) — 요약행에 현재값 노출, 기본값과 다르면 open 유지 ── */
 .ui-opts { margin-top: 20px; border-radius: var(--radius-m); border: 1px solid var(--border); background: var(--bg2); }
-.ui-opts > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px 8px 16px; cursor: pointer; }
+.ui-opts > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-height: 56px; padding: 8px 12px 8px 16px; cursor: pointer; container: ui-opts / inline-size; }
 .ui-opts > summary::-webkit-details-marker { display: none; }
 .ui-optsL { flex-shrink: 0; font-size: 14px; font-weight: 600; color: var(--text); }
 .ui-optsV { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); }
@@ -142,10 +142,13 @@
 .ui-optsBtn { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: var(--radius-s); background: var(--bg3); font-size: 13px; font-weight: 600; color: var(--muted-strong); }
 .ui-opts[open] .ui-optsBtn svg { transform: rotate(180deg); }
 .ui-optsBody { padding: 0 16px 20px; border-top: 1px solid var(--divider); }
-@media (max-width: 640px) {
-  .ui-opts > summary { flex-wrap: wrap; row-gap: 2px; padding: 12px 12px 12px 14px; }
+/* 요약 줄이 좁으면(휴대폰, 펼친 듀오의 두 칸 배치·반 폭 칸) 현재값을 이름·버튼 아래 한 줄로 — 화면 폭이 아니라 요약 줄 자체의 폭으로 판단 */
+@container ui-opts (max-width: 600px) {
   .ui-optsV { order: 3; flex-basis: 100%; font-size: 13px; }
   .ui-optsBtn { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .ui-opts > summary { padding: 12px 12px 12px 14px; }
   .ui-optsBody { padding: 0 14px 18px; }
 }
 
