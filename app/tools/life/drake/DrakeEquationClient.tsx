@@ -366,7 +366,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
                   v.log, v.min, v.max
                 )}
                 style={{
-                  background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--bg3) ${pct}%, var(--bg3) 100%)`,
+                  backgroundImage: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--bg3) ${pct}%, var(--bg3) 100%)`,
                 }}
               />
               {v.log && (
