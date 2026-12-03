@@ -12,6 +12,7 @@ import {
   nearestApertureIdx, nearestShutterIdx, nearestIsoIdx, idxByValue, fmtStops, handheldCheck,
 } from './exposureUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type AxisId = 'aperture' | 'shutter' | 'iso'
 
@@ -36,6 +37,8 @@ export default function ExposureClient() {
   /* ND 필터 */
   const [ndId, setNdId] = useState<string>('nd8')
   const [ndStack, setNdStack] = useState<string>('none') // 추가 적층
+  /* 추가 적층 접는 칸 — 저장된 적층이 있으면 펼친다 */
+  const [stackOpen, setStackOpen] = useState(false)
 
   /* 가이드 */
   const [crop, setCrop] = useState<CropFactor>('ff')
@@ -64,6 +67,7 @@ export default function ExposureClient() {
       if (CROPS.some((c) => c.id === j.crop)) setCrop(j.crop as CropFactor)
       if (ND_FILTERS.some((f) => f.id === j.ndId)) setNdId(j.ndId)
       if (j.ndStack === 'none' || ND_FILTERS.some((f) => f.id === j.ndStack)) setNdStack(j.ndStack)
+      if (ND_FILTERS.some((f) => f.id === j.ndStack)) setStackOpen(true)
       if (typeof j.focalLength === 'number' && Number.isFinite(j.focalLength) &&
           j.focalLength >= 8 && j.focalLength <= 400) setFocalLength(j.focalLength)
     } catch {}
@@ -239,9 +243,8 @@ export default function ExposureClient() {
       {tab === 'expo' && (
         <>
           {/* 슬라이더 3축 — 먼저 자유롭게 움직여 보기 */}
+          {/* 슬라이더 3축 + 축 잠금 — 카드 하나(구분선). 슬라이더마다 이름표가 있어 카드 이름표는 뺐다 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>3축 슬라이더</span>
-
             {/* 조리개 */}
             <div className={s.sliderBlock}>
               <div className={s.sliderHead}>
@@ -323,10 +326,9 @@ export default function ExposureClient() {
                 <span>51200</span>
               </div>
             </div>
-          </div>
 
           {/* 잠금 토글 (옵션) — 각 축 독립, 최대 2개 */}
-          <div className={s.card}>
+          <div className={s.sec}>
             <span className={s.cardLabel}>
               축 잠금 (옵션)
               <span className={s.lockCounter}>{lockCount}/2</span>
@@ -368,6 +370,7 @@ export default function ExposureClient() {
                 <><strong>1축 자유 모드</strong> — 두 축이 고정됐으므로 남은 한 축을 움직이면 EV가 바뀝니다(노출이 달라짐).</>
               )}
             </p>
+          </div>
           </div>
 
           {/* EV 결과 */}
@@ -477,9 +480,9 @@ export default function ExposureClient() {
             <p className={s.lockHint}>
               노출 환산 탭에서 설정한 값을 사용합니다. ND 적용 시 셔터스피드만 변경됩니다.
             </p>
-          </div>
 
-          <div className={s.card}>
+          {/* 현재 노출과 한 카드(구분선). 휴대폰도 4칸 두 줄 */}
+          <div className={s.sec}>
             <span className={s.cardLabel}>ND 필터 선택</span>
             <div className={s.ndGrid}>
               {ND_FILTERS.map((f) => (
@@ -496,10 +499,19 @@ export default function ExposureClient() {
             </div>
             <p className={s.ndUse}>{nd.use}</p>
           </div>
+          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>추가 적층 (옵션)</span>
-            <div className={s.ndGrid}>
+          {/* 추가 적층 — 접는 칸(요약에 지금 적층). 저장된 적층이 있으면 펼친 채 */}
+          <details className={`ui-opts ${s.opts}`} open={stackOpen} onToggle={(e) => setStackOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">추가 적층 (옵션)</span>
+              <span className="ui-optsV">
+                {ndStackFilter ? <>지금 <b>+{ndStackFilter.label}</b> (+{ndStackFilter.stopsLabel} stop)</> : '필터 두 장 겹쳐 끼우기 — 없음'}
+              </span>
+              <span className="ui-optsBtn">{stackOpen ? '접기' : '펼치기'}<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+            <div className={`${s.ndGrid} ${s.stackGrid}`}>
               <button type="button" aria-pressed={ndStack === 'none'} className={`${s.ndBtn} ${ndStack === 'none' ? s.ndBtnActive : ''}`} onClick={() => setNdStack('none')}>
                 <span className={s.ndLabel}>없음</span>
                 <span className={s.ndStops}>0 stop</span>
@@ -517,7 +529,8 @@ export default function ExposureClient() {
               ))}
             </div>
             <p className={s.lockHint}>두 ND 필터를 같이 끼우면 차단량이 곱해져 stop이 합산됩니다 (ND8 3 + ND64 6 = 9 stop).</p>
-          </div>
+            </div>
+          </details>
 
           <ResultBand>
             <div className={`${s.heroCard} ui-receipt`} role="status">
@@ -539,7 +552,7 @@ export default function ExposureClient() {
           {/* ND 사용 시나리오 */}
           <div className={s.card}>
             <span className={s.cardLabel}>장노출 시나리오 — ND별 권장</span>
-            <div className={s.tableScroll}><table className={s.dataTable}>
+            <div className={s.tableScroll}><table className={`${s.dataTable} ${s.numCols}`}>
               <thead>
                 <tr>
                   <th scope="col">효과</th>
@@ -640,8 +653,8 @@ export default function ExposureClient() {
               <tbody>
                 {VIDEO_FPS.map((v) => (
                   <tr key={v.fps}>
-                    <td><strong>{v.label}</strong></td>
-                    <td className={s.mono}>{v.shutterLabel}</td>
+                    <td className={s.nowrap}><strong>{v.label}</strong></td>
+                    <td className={`${s.mono} ${s.nowrap}`}>{v.shutterLabel}</td>
                     <td>fps × 2 = 셔터 분모 (180° = 1/(2×fps))</td>
                   </tr>
                 ))}

@@ -632,3 +632,28 @@
   color: var(--text);
   line-height: 1.7;
 }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+/* 카드 안 구역 — 구분선으로 나눔 (슬라이더 · 축 잠금 / 현재 노출 · ND 선택) */
+.sec { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+.ndLabel, .ndStops { white-space: nowrap; }
+/* 표 — 머리·숫자 범위는 한 줄(표는 가로 스크롤), 설명 문장 칸만 줄바꿈 */
+.dataTable th, .nowrap, .numCols td:nth-child(n+2) { white-space: nowrap; }
+/* 잠금 버튼(≤380px 40px) + 위아래 2px 누름 영역 = 44px */
+.lockBtn { position: relative; }
+.lockBtn::after { content: ''; position: absolute; inset: -2px 0; }
+@media (max-width: 600px) {
+  /* 탭 한 줄 4칸 — 칸 폭은 글자 길이대로 */
+  .tabs4 { grid-template-columns: repeat(4, auto); gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+  /* ND 8개 4칸 두 줄 (예전 2칸 네 줄) — 360px 칸 ≈ 70px에 'ND1000'·'약 8⅔ stop'이 든다 */
+  .ndGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ndBtn { padding: 8px 2px; min-height: 52px; gap: 2px; }
+  /* 적층 9개는 '+약 8⅔ stop'이 길어 3칸 세 줄 */
+  .stackGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
