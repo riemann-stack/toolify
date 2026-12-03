@@ -144,47 +144,42 @@
 
 /* ── 프리셋 카드 8개 ── */
 .presetGrid {
+  /* 이름만 한 줄 버튼 — 휴대폰 4칸×2줄, 넓으면 8칸 한 줄 (설명은 아래 한 줄, 2026-12) */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
-@media (max-width: 720px) { .presetGrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .presetGrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .presetGrid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
 .presetCard {
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 10px;
+  border-radius: var(--radius-s);
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 2px;
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
   font-family: var(--font-sans);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   position: relative;
-}@media (hover: hover) {
+}
+.presetCard::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */@media (hover: hover) {
   .presetCard:hover { border-color: var(--border-hover); }
 }
 .presetIcon { font-size: 28px; }
-.presetName { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 4px; }
-.presetNote { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.presetName { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.presetNoteLine { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.presetNoteLine b { color: var(--text); font-weight: 700; margin-right: 4px; }
 .presetActive {
   background: var(--accent-dim);
   border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent); /* 테두리 두 겹 — 색 외 단서 */
 }
-.presetActive .presetName { color: var(--accent-ink); }
-.presetActive::after {
-  content: '✓';
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 14px;
-}
+.presetActive .presetName { color: var(--accent-ink); font-weight: 800; }
 
 /* ── 빠른 스케일 버튼 ── */
 .scaleRow {
@@ -234,6 +229,13 @@
   .flourQuickBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .flourQuickActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); }
+/* 총 반죽량 빠른 선택('바게트 3개 (750g)')은 한 칸에 130px 이상 필요 — 4칸은 넓은 화면에서만 */
+.totalQuickRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.totalQuickRow .flourQuickBtn { position: relative; min-height: 40px; padding: 8px 4px; white-space: nowrap; }
+.totalQuickRow .flourQuickBtn::after { content: ''; position: absolute; inset: -2px 0; }
+@media (min-width: 1000px) {
+  .totalQuickRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* ── 카테고리 선택 ── */
 .catSelect {
@@ -262,12 +264,12 @@
 .ingredientList {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 .ingredientRow {
   /* 컬럼 순서: × · 카테고리 · dot · 재료명 · 입력 · 결과 */
   display: grid;
-  grid-template-columns: 28px 96px 10px 1fr 100px 70px;
+  grid-template-columns: 32px 96px 10px 1fr 100px 70px;
   gap: 8px;
   align-items: center;
   background: var(--bg3);
@@ -281,13 +283,14 @@
      2줄 배치. 1줄: × · dot · 재료명 · 결과 / 2줄: 카테고리 · 입력 */
   .card { padding: 16px 14px; }
   .ingredientRow {
-    grid-template-columns: 26px 10px minmax(0, 1fr) minmax(0, 1fr) 64px;
+    grid-template-columns: 32px 10px minmax(0, 1fr) minmax(0, 1fr) 64px;
     grid-template-areas:
       "rm  dot name name out"
       "cat cat cat  in   in";
     gap: 6px;
-    padding: 6px 8px;
+    padding: 4px 8px 6px;
   }
+  .ingredientRow .catSelect { height: 34px; }
   .ingredientRow .removeBtn  { grid-area: rm; }
   .ingredientRow .dotIcon    { grid-area: dot; }
   .ingredientRow .nameCell   { grid-area: name; min-width: 0; }
@@ -316,12 +319,14 @@
 .ingOther    { border-left-color: var(--muted); }
 
 .removeBtn {
+  position: relative;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0;
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
+  min-height: 0; /* 휴대폰 전역 44px 대신 ::after로 히트 영역 44(아래 줄 칸과 겹치지 않게 6px) */
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
@@ -349,6 +354,7 @@
   .addRowBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 
+.removeBtn::after { content: ''; position: absolute; inset: -6px; }
 .dotIcon { width: 8px; height: 8px; border-radius: 50%; }
 .dotFlour    { background: var(--accent); }
 .dotLiquid   { background: var(--cyan-600); }
@@ -574,7 +580,7 @@
   border: 1px solid rgba(0,0,0,0.18);
 }
 .pieLegendName  { color: var(--text); font-weight: 600; }
-.pieLegendName small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.pieLegendName small { color: var(--muted); font-weight: 400; margin-left: 4px; font-size: 13px; }
 .pieLegendWeight {
   font-family: var(--font-sans);
   font-weight: 700;

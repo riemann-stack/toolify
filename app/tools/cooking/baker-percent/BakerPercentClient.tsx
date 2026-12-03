@@ -885,10 +885,13 @@ export default function BakerPercentClient() {
                   }}
                 >
                   <span className={s.presetName}>{p.name}</span>
-                  <span className={s.presetNote}>{p.note}</span>
                 </button>
               ))}
             </div>
+            {/* 고른 프리셋의 설명 — 버튼은 이름만 한 줄(2026-12) */}
+            <p className={s.presetNoteLine}>
+              {(() => { const sel = PRESETS.find(x => x.key === presetKey1); return sel ? <><b>{sel.name}</b> {sel.note}</> : null })()}
+            </p>
           </div>
 
           <div className={s.card}>
@@ -1036,10 +1039,13 @@ export default function BakerPercentClient() {
                   type="button"
                 >
                   <span className={s.presetName}>{p.name}</span>
-                  <span className={s.presetNote}>{p.note}</span>
                 </button>
               ))}
             </div>
+            {/* 고른 프리셋의 설명 — 버튼은 이름만 한 줄(2026-12) */}
+            <p className={s.presetNoteLine}>
+              {(() => { const sel = PRESETS.find(x => x.key === presetKey); return sel ? <><b>{sel.name}</b> {sel.note}</> : null })()}
+            </p>
           </div>
 
           {/* 밀가루 양 */}
@@ -1237,10 +1243,13 @@ export default function BakerPercentClient() {
                   type="button"
                 >
                   <span className={s.presetName}>{p.name}</span>
-                  <span className={s.presetNote}>{p.note}</span>
                 </button>
               ))}
             </div>
+            {/* 고른 프리셋의 설명 — 버튼은 이름만 한 줄(2026-12) */}
+            <p className={s.presetNoteLine}>
+              {(() => { const sel = PRESETS.find(x => x.key === presetKey3); return sel ? <><b>{sel.name}</b> {sel.note}</> : null })()}
+            </p>
           </div>
 
           <div className={s.card}>
@@ -1268,7 +1277,7 @@ export default function BakerPercentClient() {
               />
               <span className={s.unit}>g</span>
             </div>
-            <div className={s.flourQuickRow}>
+            <div className={`${s.flourQuickRow} ${s.totalQuickRow}`}>
               {[
                 { l: '식빵 1개 (500g)',  v: 500 },
                 { l: '식빵 2개 (1000g)', v: 1000 },
