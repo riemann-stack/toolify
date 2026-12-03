@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import styles from './laundry-dry.module.css'
 import {
   LAUNDRY_EQUIPMENT, recommendCombos, evaluateCombo,
@@ -151,6 +152,9 @@ export default function LaundryDryClient() {
   const [dehumid, setDehumid]     = useState(false)
   const [heating, setHeating]     = useState(false)
   const [windowOpen, setWindowOpen] = useState(false)
+  /* 접어 둔 입력 — 소재·두께·탈수·간격, 추가 옵션 */
+  const [detailOpen, setDetailOpen] = useState(false)
+  const [optOpen, setOptOpen]       = useState(false)
 
   /* 실내 아닐 때 창문 개방 리셋 */
   useEffect(() => {
@@ -334,10 +338,10 @@ export default function LaundryDryClient() {
       )}
 
       <div role="tabpanel" id="ld-panel-main" aria-labelledby="ld-tab-main" hidden={tab !== 'main'} className={styles.panel}>
-      {/* ── 섹션 1: 환경 ── */}
+      {/* ── 섹션 1: 환경 — 환경·온도·습도·바람·햇빛을 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) ── */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>① 건조 환경</div>
-        <div className={styles.envRow}>
+        <div className={styles.cardLabel} id="ld-env-label">① 건조 환경</div>
+        <div className={styles.envRow} role="group" aria-labelledby="ld-env-label">
           {ENV_META.map(e => (
             <button
               key={e.id}
@@ -346,126 +350,127 @@ export default function LaundryDryClient() {
               className={`${styles.envBtn} ${styles['envBtn_' + e.id]} ${env === e.id ? styles.envBtnActive : ''}`}
               onClick={() => setEnv(e.id)}
             >
-              <span className={styles.envName}>{e.name}</span>
-              <span className={styles.envSub}>{e.sub}</span>
+              {e.name}
             </button>
           ))}
         </div>
+        {/* 고른 환경의 설명 한 줄 (예전엔 버튼마다 두 줄 — 360px에서 '환기 가능한 실내'가 넘침) */}
+        <p className={styles.envDesc}>{ENV_META.find(e => e.id === env)!.sub}</p>
+
+        {/* 온도 */}
+        <div className={styles.sec}>
+          <div className={styles.rowLabel}>
+            <span className={styles.secLabel}>온도</span>
+            <span className={`${styles.rowValue} ${tempColorClass(temp, styles)}`}>{temp}°C</span>
+          </div>
+          <input
+            className={`${styles.slider} ${styles.sliderTemp}`}
+            type="range" min={-10} max={40} step={1}
+            value={temp}
+            aria-label="온도"
+            aria-valuetext={`${temp}°C`}
+            onChange={e => setTemp(parseInt(e.target.value))}
+          />
+          <div className={styles.presetRow}>
+            {[
+              { t: 5,  label: '겨울' },
+              { t: 18, label: '봄·가을' },
+              { t: 28, label: '여름' },
+              { t: 35, label: '한여름' },
+            ].map(p => (
+              <button
+                key={p.t}
+                type="button"
+                aria-pressed={temp === p.t}
+                className={`${styles.pBtn} ${temp === p.t ? styles.pBtnActive : ''}`}
+                onClick={() => setTemp(p.t)}
+              >
+                <span className={styles.pBtnLabel}>{p.label}</span>
+                <span className={styles.pBtnVal}>{p.t}°C</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 습도 */}
+        <div className={styles.sec}>
+          <div className={styles.rowLabel}>
+            <span className={styles.secLabel}>습도</span>
+            <span className={`${styles.rowValue} ${humidColorClass(humidity, styles)}`}>{humidity}%</span>
+          </div>
+          <input
+            className={`${styles.slider} ${styles.sliderHumid}`}
+            type="range" min={20} max={100} step={5}
+            value={humidity}
+            aria-label="습도"
+            aria-valuetext={`${humidity}%`}
+            onChange={e => setHumidity(parseInt(e.target.value))}
+          />
+          <div className={styles.presetRow}>
+            {[
+              { h: 30, label: '건조' },
+              { h: 50, label: '쾌적' },
+              { h: 65, label: '보통' },
+              { h: 80, label: '습함' },
+              { h: 90, label: '장마' },
+            ].map(p => (
+              <button
+                key={p.h}
+                type="button"
+                aria-pressed={humidity === p.h}
+                className={`${styles.pBtn} ${humidity === p.h ? styles.pBtnActive : ''}`}
+                onClick={() => setHumidity(p.h)}
+              >
+                <span className={styles.pBtnLabel}>{p.label}</span>
+                <span className={styles.pBtnVal}>{p.h}%</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 바람·햇빛 — 이름표를 왼쪽에 두고 한 줄씩 */}
+        <div className={styles.sec}>
+          <div className={styles.inlineRow}>
+            <span className={styles.inlineLabel} id="ld-wind-label">바람</span>
+            <div className={styles.segRow4} role="group" aria-labelledby="ld-wind-label">
+              {WIND_META.map(w => (
+                <button
+                  key={w.id}
+                  type="button"
+                  aria-pressed={wind === w.id}
+                  className={`${styles.segBtn} ${wind === w.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setWind(w.id)}
+                >{w.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.inlineRow}>
+            <span className={styles.inlineLabel} id="ld-sun-label">햇빛</span>
+            <div className={styles.segRow3} role="group" aria-labelledby="ld-sun-label">
+              {SUN_META.map(s => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={sun === s.id}
+                  className={`${styles.segBtn} ${sun === s.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setSun(s.id)}
+                  disabled={env === 'indoor' && s.id !== 'none'}
+                >
+                  <span>{s.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          {env === 'indoor' && (
+            <p className={styles.note}>실내 환경에서는 햇빛이 자동으로 &lsquo;없음&rsquo;으로 설정됩니다</p>
+          )}
+        </div>
       </div>
 
-      {/* 온도 */}
+      {/* ── 섹션 2: 세탁물 — 한 줄 칩 4칸 ── */}
       <div className={styles.card}>
-        <div className={styles.rowLabel}>
-          <span className={styles.cardLabel} style={{ marginBottom: 0 }}>온도</span>
-          <span className={`${styles.rowValue} ${tempColorClass(temp, styles)}`}>{temp}°C</span>
-        </div>
-        <input
-          className={`${styles.slider} ${styles.sliderTemp}`}
-          type="range" min={-10} max={40} step={1}
-          value={temp}
-          aria-label="온도"
-          aria-valuetext={`${temp}°C`}
-          onChange={e => setTemp(parseInt(e.target.value))}
-        />
-        <div className={styles.presetRow}>
-          {[
-            { t: 5,  label: '겨울' },
-            { t: 18, label: '봄·가을' },
-            { t: 28, label: '여름' },
-            { t: 35, label: '한여름' },
-          ].map(p => (
-            <button
-              key={p.t}
-              type="button"
-              aria-pressed={temp === p.t}
-              className={`${styles.pBtn} ${temp === p.t ? styles.pBtnActive : ''}`}
-              onClick={() => setTemp(p.t)}
-            >
-              <span className={styles.pBtnLabel}>{p.label}</span>
-              <span className={styles.pBtnVal}>{p.t}°C</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 습도 */}
-      <div className={styles.card}>
-        <div className={styles.rowLabel}>
-          <span className={styles.cardLabel} style={{ marginBottom: 0 }}>습도</span>
-          <span className={`${styles.rowValue} ${humidColorClass(humidity, styles)}`}>{humidity}%</span>
-        </div>
-        <input
-          className={`${styles.slider} ${styles.sliderHumid}`}
-          type="range" min={20} max={100} step={5}
-          value={humidity}
-          aria-label="습도"
-          aria-valuetext={`${humidity}%`}
-          onChange={e => setHumidity(parseInt(e.target.value))}
-        />
-        <div className={styles.presetRow}>
-          {[
-            { h: 30, label: '건조' },
-            { h: 50, label: '쾌적' },
-            { h: 65, label: '보통' },
-            { h: 80, label: '습함' },
-            { h: 90, label: '장마' },
-          ].map(p => (
-            <button
-              key={p.h}
-              type="button"
-              aria-pressed={humidity === p.h}
-              className={`${styles.pBtn} ${humidity === p.h ? styles.pBtnActive : ''}`}
-              onClick={() => setHumidity(p.h)}
-            >
-              <span className={styles.pBtnLabel}>{p.label}</span>
-              <span className={styles.pBtnVal}>{p.h}%</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 바람 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>바람</div>
-        <div className={styles.segRow4}>
-          {WIND_META.map(w => (
-            <button
-              key={w.id}
-              type="button"
-              aria-pressed={wind === w.id}
-              className={`${styles.segBtn} ${wind === w.id ? styles.segBtnActive : ''}`}
-              onClick={() => setWind(w.id)}
-            >{w.label}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* 햇빛 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>햇빛</div>
-        <div className={styles.segRow3}>
-          {SUN_META.map(s => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={sun === s.id}
-              className={`${styles.segBtn} ${sun === s.id ? styles.segBtnActive : ''}`}
-              onClick={() => setSun(s.id)}
-              disabled={env === 'indoor' && s.id !== 'none'}
-            >
-              <span>{s.label}</span>
-            </button>
-          ))}
-        </div>
-        {env === 'indoor' && (
-          <p className={styles.note}>실내 환경에서는 햇빛이 자동으로 &lsquo;없음&rsquo;으로 설정됩니다</p>
-        )}
-      </div>
-
-      {/* ── 섹션 2: 세탁물 ── */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>② 세탁물 종류 (복수 선택 가능)</div>
-        <div className={styles.itemGrid}>
+        <div className={styles.cardLabel} id="ld-items-label">② 세탁물 종류 (복수 선택 가능)</div>
+        <div className={styles.itemGrid} role="group" aria-labelledby="ld-items-label">
           {ITEM_META.map(it => {
             const active = items.has(it.id)
             return (
@@ -476,8 +481,7 @@ export default function LaundryDryClient() {
                 className={`${styles.itemBtn} ${active ? styles.itemBtnActive : ''}`}
                 onClick={() => toggleItem(it.id)}
               >
-                {active && <span className={styles.itemCheck} aria-hidden="true">✓</span>}
-                <span className={styles.itemName}>{it.name}</span>
+                {it.name}
               </button>
             )
           })}
@@ -491,88 +495,106 @@ export default function LaundryDryClient() {
         )}
       </div>
 
-      {/* 소재 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>소재</div>
-        <div className={styles.segRow5}>
-          {MATERIAL_META.map(m => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={material === m.id}
-              className={`${styles.segBtn} ${material === m.id ? styles.segBtnActive : ''}`}
-              onClick={() => setMaterial(m.id)}
-            >
-              <span>{m.name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 두께 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>두께</div>
-        <div className={styles.segRow3}>
-          {THICK_META.map(t => (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={thick === t.id}
-              className={`${styles.segBtn} ${thick === t.id ? styles.segBtnActive : ''}`}
-              onClick={() => setThick(t.id)}
-            >{t.label}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* 탈수 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>탈수 강도</div>
-        <div className={styles.segRow3}>
-          {SPIN_META.map(s => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={spin === s.id}
-              className={`${styles.segBtn} ${spin === s.id ? styles.segBtnActive : ''}`}
-              onClick={() => setSpin(s.id)}
-            >{s.label}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* 간격 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>걸어놓는 간격</div>
-        <div className={styles.segRow3}>
-          {SPACE_META.map(s => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={space === s.id}
-              className={`${styles.segBtn} ${space === s.id ? styles.segBtnActive : ''}`}
-              onClick={() => setSpace(s.id)}
-            >{s.label}</button>
-          ))}
-        </div>
-        {space === 'narrow' && (
-          <p className={styles.noteWarn}>빨래 간격이 좁으면 통풍이 안 돼 건조 시간이 30% 이상 늘어납니다</p>
-        )}
-      </div>
-
-      {/* ── 섹션 3: 추가 옵션 ── */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>③ 추가 옵션</div>
-        <div className={styles.optList}>
-          <ToggleRow label="선풍기·서큘레이터 사용" sub="건조 시간 약 30% 단축" on={fan} onChange={setFan} />
-          <ToggleRow label="제습기 사용"            sub="습도 -15% 보정"        on={dehumid} onChange={setDehumid} />
-          <ToggleRow label="실내 난방"              sub="온도 +5°C 보정"        on={heating} onChange={setHeating} />
-          {env === 'indoor' && (
-            <ToggleRow label="창문 개방" sub="바람 한 단계 상향" on={windowOpen} onChange={setWindowOpen} />
+      {/* 소재·두께·탈수·간격 — 기본값(면·보통)이 대부분이라 접어 두고 요약에 지금 값 */}
+      <details className={`ui-opts ${styles.opts}`} open={detailOpen} onToggle={e => setDetailOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">소재·두께·탈수·간격</span>
+          <span className="ui-optsV">
+            <b>{MATERIAL_META.find(m => m.id === material)!.name}</b>
+            {' · '}두께 <b>{THICK_META.find(t => t.id === thick)!.label}</b>
+            {' · '}탈수 <b>{SPIN_META.find(s => s.id === spin)!.label}</b>
+            {' · '}간격 <b>{SPACE_META.find(s => s.id === space)!.label}</b>
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.optsSec}>
+            <span className={styles.secLabel} id="ld-material-label">소재</span>
+            <div className={styles.segRow5} role="group" aria-labelledby="ld-material-label">
+              {MATERIAL_META.map(m => (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={material === m.id}
+                  className={`${styles.segBtn} ${material === m.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setMaterial(m.id)}
+                >
+                  <span>{m.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.inlineRow}>
+            <span className={styles.inlineLabel} id="ld-thick-label">두께</span>
+            <div className={styles.segRow3} role="group" aria-labelledby="ld-thick-label">
+              {THICK_META.map(t => (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-pressed={thick === t.id}
+                  className={`${styles.segBtn} ${thick === t.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setThick(t.id)}
+                >{t.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.inlineRow}>
+            <span className={styles.inlineLabel} id="ld-spin-label">탈수 강도</span>
+            <div className={styles.segRow3} role="group" aria-labelledby="ld-spin-label">
+              {SPIN_META.map(s => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={spin === s.id}
+                  className={`${styles.segBtn} ${spin === s.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setSpin(s.id)}
+                >{s.label}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.inlineRow}>
+            <span className={styles.inlineLabel} id="ld-space-label">널기 간격</span>
+            <div className={styles.segRow3} role="group" aria-labelledby="ld-space-label">
+              {SPACE_META.map(s => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={space === s.id}
+                  className={`${styles.segBtn} ${space === s.id ? styles.segBtnActive : ''}`}
+                  onClick={() => setSpace(s.id)}
+                >{s.label}</button>
+              ))}
+            </div>
+          </div>
+          {space === 'narrow' && (
+            <p className={styles.noteWarn}>빨래 간격이 좁으면 통풍이 안 돼 건조 시간이 30% 이상 늘어납니다</p>
           )}
         </div>
-      </div>
+      </details>
 
+      {/* ── 섹션 3: 추가 옵션 — 모두 꺼진 채 시작하므로 접어 두고 요약에 켬·끔 ── */}
+      <details className={`ui-opts ${styles.opts}`} open={optOpen} onToggle={e => setOptOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">③ 추가 옵션</span>
+          <span className="ui-optsV">
+            선풍기 <b>{fan ? '켬' : '끔'}</b>
+            {' · '}제습기 <b>{dehumid ? '켬' : '끔'}</b>
+            {' · '}난방 <b>{heating ? '켬' : '끔'}</b>
+            {env === 'indoor' && <>{' · '}창문 <b>{windowOpen ? '엶' : '닫음'}</b></>}
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.optList}>
+            <ToggleRow label="선풍기·서큘레이터 사용" sub="건조 시간 약 30% 단축" on={fan} onChange={setFan} />
+            <ToggleRow label="제습기 사용"            sub="습도 -15% 보정"        on={dehumid} onChange={setDehumid} />
+            <ToggleRow label="실내 난방"              sub="온도 +5°C 보정"        on={heating} onChange={setHeating} />
+            {env === 'indoor' && (
+              <ToggleRow label="창문 개방" sub="바람 한 단계 상향" on={windowOpen} onChange={setWindowOpen} />
+            )}
+          </div>
+        </div>
+      </details>
       {/* ── 결과 ── */}
       <ResultBand>
         <div className={`${styles.hero} ui-receipt`}>

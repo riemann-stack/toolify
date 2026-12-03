@@ -49,6 +49,9 @@
 .compareTable th { padding: 8px 10px; text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--border); }
 .compareTable td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .tableNum { font-family: var(--font-sans); font-weight: 700; color: var(--text); text-align: right; }
+/* 시간·전기료·시나리오 이름은 한 줄로 — 긴 장비 조합 칸만 줄을 바꾼다 (휴대폰에서 '1시간 1분'·'약 55원'이 두 줄로 넘치던 것) */
+.compareTable th, .compareTable .tableNum, .compareTable td:first-child { white-space: nowrap; }
+@media (max-width: 500px) { .compareTable th, .compareTable td { padding: 8px 6px; } }
 
 /* ── 빈 상태 ── */
 .empty {
@@ -76,6 +79,18 @@
   color: var(--text); letter-spacing: -0.5px;
 }
 .note      { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 10px 0 0; }
+
+/* 입력 카드 안 구역 — 구분선으로 나눔 (온도·습도·바람/햇빛) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secLabel { display: block; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.optsSec { margin: 14px 0 12px; }
+.optsSec .secLabel { margin-bottom: 8px; }
+/* 이름표 왼쪽 + 고르기 한 줄 (바람·햇빛 / 두께·탈수·간격) */
+.inlineRow { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 8px; }
+.inlineRow + .inlineRow { margin-top: 8px; }
+.inlineLabel { font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.opts { margin-top: 0; }
+.opts .inlineRow { grid-template-columns: 68px minmax(0, 1fr); }
 .noteWarn  { font-size: 14px; color: var(--orange-600); line-height: 1.6; margin: 10px 0 0; font-weight: 500; }
 
 /* ── 환경 버튼 3개 ── */
@@ -83,33 +98,30 @@
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
 }
 .envBtn {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 14px 6px; border-radius: var(--radius-m);
+  min-height: 44px; padding: 0 4px; border-radius: var(--radius-s);
   background: var(--bg2); border: 1px solid var(--border);
-  color: var(--text); cursor: pointer; transition: all 0.18s;
-  font-family: var(--font-sans);
+  color: var(--text); cursor: pointer; transition: background 0.18s, border-color 0.18s, color 0.18s, scale var(--motion-press) var(--motion-ease-out);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 700; white-space: nowrap;
 }
-.envIcon { font-size: 22px; line-height: 1; margin-bottom: 4px; }
-.envName { font-size: 15px; font-weight: 700; line-height: 1; }
-.envSub  { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+.envDesc { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
 .envBtn_indoor  { border-color: color-mix(in srgb, var(--cyan-600) 35%, transparent); }@media (hover: hover) {
   .envBtn_indoor:hover  { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); }
 }
 .envBtn_indoor.envBtnActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: var(--cyan-600); }
-.envBtn_indoor.envBtnActive .envName { color: var(--cyan-600); }
+.envBtn_indoor.envBtnActive { color: var(--cyan-600); }
 
 .envBtn_balcony { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }@media (hover: hover) {
   .envBtn_balcony:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 }
 .envBtn_balcony.envBtnActive { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
-.envBtn_balcony.envBtnActive .envName { color: var(--accent); }
+.envBtn_balcony.envBtnActive { color: var(--accent); }
 
 .envBtn_outdoor { border-color: rgba(161,98,7,0.4); }@media (hover: hover) {
   .envBtn_outdoor:hover { background: rgba(161,98,7,0.14); }
 }
 .envBtn_outdoor.envBtnActive { background: rgba(161,98,7,0.18); border-color: var(--yellow-700); }
-.envBtn_outdoor.envBtnActive .envName { color: var(--yellow-700); }
+.envBtn_outdoor.envBtnActive { color: var(--yellow-700); }
 
 /* ── 슬라이더 ── */
 .slider {
@@ -189,32 +201,21 @@
 }
 
 /* ── 세탁물 그리드 ── */
+/* 한 줄 칩 4칸 (예전엔 두 줄 카드 2칸 × 4줄, 약 330px) — 고른 칸은 진한 바탕(바람·햇빛 고르기와 같은 모양) */
 .itemGrid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
 }
 .itemBtn {
-  position: relative;
-  min-height: 82px; padding: 8px 4px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m);
-  color: var(--text); cursor: pointer; transition: all 0.15s;
-  font-family: var(--font-sans);
+  min-height: 44px; padding: 0 2px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
+  color: var(--muted-strong); cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+  font-family: var(--font-sans); font-size: 14px; font-weight: 600; white-space: nowrap;
 }@media (hover: hover) {
-  .itemBtn:hover { border-color: var(--accent); }
+  .itemBtn:hover { border-color: var(--accent); color: var(--text); }
 }
 .itemBtnActive {
-  background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
-  border-color: var(--accent) !important;
-}
-.itemIcon { font-size: 26px; line-height: 1; }
-.itemName { font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center; }
-.itemBtnActive .itemName { color: var(--accent); font-weight: 700; }
-.itemCheck {
-  position: absolute; top: 4px; right: 6px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--accent-strong); color: #ffffff;
-  font-size: 13px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-strong) !important; color: var(--gray-0) !important;
+  border-color: var(--accent-strong) !important; font-weight: 700;
 }
 
 /* ── 토글 ── */
@@ -397,11 +398,6 @@
 @media (max-width: 500px) {
   .card, .hero { padding: 16px 14px; }
   .envRow { gap: 6px; }
-  .envBtn { padding: 12px 4px; }
-  .envName { font-size: 14px; }
-  .envSub { font-size: 13px; }
-  .itemGrid { grid-template-columns: repeat(2, 1fr); }
-  .itemBtn { min-height: 76px; }
   .segRow5 { grid-template-columns: repeat(3, 1fr); }
   .presetRow { grid-template-columns: repeat(4, 1fr); }
   .pBtnLabel { font-size: 13px; }
@@ -412,6 +408,6 @@
   .rowValue { font-size: 18px; }
   .impactLabel { font-size: 13px; }
   .impactVal { font-size: 14px; }
-  .tabBtn { font-size: 13px; padding: 9px 2px; }
+  .tabBtn { font-size: 14px; padding: 9px 2px; white-space: nowrap; }
   .eqGrid { grid-template-columns: repeat(2, 1fr); }
 }
