@@ -8,6 +8,14 @@
   padding: 20px 22px;
   box-sizing: border-box;
 }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* 입력 카드 안의 구역 — 구분선으로 나눔 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+/* 계산 공식·반올림 접기 — 카드 사이 간격(wrap gap)을 그대로 쓴다 */
+.opts { margin-top: 0; }
 .cardLabel {
   display: block;
   font-size: 13px;
@@ -68,61 +76,83 @@
 }
 .input:focus { border-color: var(--accent); }
 
-/* ── 종목 버튼 그리드 ── */
+/* ── 종목 버튼 — 한 줄 버튼 (휴대폰 3칸 × 4줄, 예전엔 2칸 × 6줄 · 50px) ── */
 .exerciseGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
 @media (max-width: 640px) {
-  .exerciseGrid { grid-template-columns: repeat(2, 1fr); }
+  .exerciseGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 40px 버튼 + 위아래 2px 누름 영역(::after) = 44px */
 .exerciseBtn {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 40px;
+  padding: 0 2px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 8px;
+  border-radius: var(--radius-s);
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 600;
-  transition: all 0.15s;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: center;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.exerciseBtn::after { content: ''; position: absolute; inset: -2px 0; }
+/* 360px에서 가장 긴 '오버헤드프레스'(14px ≈ 87px)가 칸(≈ 89px) 안에 든다 */
+@media (max-width: 640px) {
+  .exerciseBtn { font-size: 14px; }
 }
 .exerciseBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent);
 }
-.exerciseEmoji { font-size: 22px; line-height: 1; }
 
 /* ── 단위 토글 ── */
 .unitToggle {
   display: inline-flex;
+  flex-shrink: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 3px;
 }
+/* 32px 버튼 + 위아래 6px 누름 영역(::after) = 44px — 전역 44px 최소 높이 대신 */
 .unitBtn {
+  position: relative;
+  min-height: 0;
+  height: 32px;
   background: transparent;
   border: none;
   border-radius: var(--radius-pill);
-  padding: 5px 14px;
+  padding: 0 14px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 700;
 }
+.unitBtn::after { content: ''; position: absolute; inset: -6px 0; }
 .unitBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
 }
+/* 바벨 종류 — 한 줄 버튼 4칸 (휴대폰 2×2) */
+.barGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 640px) {
+  .barGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.barGrid .pill { min-height: 44px; padding: 0 4px; border-radius: var(--radius-s); white-space: nowrap; }
+.labelSub { font-weight: 400; }
+/* 중량 입력칸 + kg·lb 한 줄 */
+.weightRow { display: flex; align-items: center; gap: 8px; }
+.weightRow .input { flex: 1; min-width: 0; }
 
 /* ── 체크박스 ── */
 .checkRow {
@@ -207,7 +237,7 @@
 }
 .pillActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent);
 }
 
@@ -264,6 +294,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border-bottom: 1px solid var(--border);
+  white-space: nowrap;
 }
 .resultTable td {
   padding: 10px 10px;
@@ -288,16 +319,25 @@
   font-family: var(--font-sans);
   font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
 }
 .formulaNote {
   font-size: 14px;
   color: var(--muted);
 }
+/* 이름 아래 한 줄 설명(공식 특징·워밍업 메모) */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.4; }
+.rowAccent .cellSub { color: var(--accent-ink); }
+.nowrap { white-space: nowrap; }
+.resultTable .thRight, .resultTable .tdRight { text-align: right; }
+@media (max-width: 640px) {
+  .resultTable th, .resultTable td { padding-left: 8px; padding-right: 8px; }
+}
 
 /* ── 훈련 표 ── */
 .intensityRow {
   display: grid;
-  grid-template-columns: 60px 1fr 1fr 1fr 40px;
+  grid-template-columns: 60px 1fr 1fr 1fr 58px;
   gap: 10px;
   align-items: center;
   padding: 10px 14px;
@@ -334,22 +374,29 @@
   font-size: 14px;
   color: var(--text);
 }
+/* 32px 버튼 + 위아래 6px 누름 영역(::after) = 44px. '복사됨'까지 한 줄 */
 .intensityCopy {
+  position: relative;
+  min-height: 0;
+  height: 32px;
+  width: 100%;
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 0 4px;
   font-size: 13px;
   color: var(--muted);
+  white-space: nowrap;
   cursor: pointer;
-}@media (hover: hover) {
+}
+.intensityCopy::after { content: ''; position: absolute; inset: -6px 0; }@media (hover: hover) {
   .intensityCopy:hover { color: var(--accent); border-color: var(--accent); }
 }
 .intensityCopyDone { color: var(--emerald-600); border-color: var(--emerald-600); }
 
 @media (max-width: 640px) {
   .intensityRow {
-    grid-template-columns: 50px 1fr 1fr 40px;
+    grid-template-columns: 50px 1fr 1fr 58px;
   }
   .intensityPurpose { display: none; }
 }
@@ -405,6 +452,7 @@
   font-family: var(--font-sans);
   text-align: center;
 }
+.levelNote { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 /* ── 원판 계산 ── */
 .plateGrid {
@@ -413,10 +461,15 @@
   gap: 6px;
 }
 .plateCheck {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 8px 10px;
+  padding: 0 4px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
@@ -425,6 +478,7 @@
   text-align: center;
   user-select: none;
 }
+.plateCheck::after { content: ''; position: absolute; inset: -2px 0; }
 .plateCheckActive {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   border-color: var(--accent);
@@ -616,9 +670,11 @@
 /* ════════════════════════════════════════════════════════════
    v2 추가 — 4탭 / RPE / 성·연령 / 워밍업 / 기록 탭
    ════════════════════════════════════════════════════════════ */
-.tabs4 { grid-template-columns: repeat(4, 1fr); }
+.tabs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 휴대폰도 한 줄 4칸 — 360px에서 가장 긴 '1RM 계산'(14px ≈ 57px)이 칸(≈ 66px) 안에 든다 */
 @media (max-width: 480px) {
-  .tabs4 { grid-template-columns: repeat(2, 1fr); }
+  .tabs4 { gap: 4px; }
+  .tabs4 .tab { padding: 0 2px; font-size: 14px; white-space: nowrap; }
 }
 
 /* RPE */
@@ -645,6 +701,43 @@
   align-items: stretch;
   flex-wrap: wrap;
 }
+/* 체중·성별·연령대 한 줄 세 칸 */
+.bwGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 8px;
+  align-items: end;
+}
+.bwGrid .select { width: 100%; min-width: 0; padding: 0 8px; height: 48px; }
+.unitInput { position: relative; }
+.unitInput .input { padding-right: 34px; }
+.unitSuffix {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.genderRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+.genderBtn {
+  min-width: 0;
+  height: 48px;
+  padding: 0 2px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* RPE 6~10 한 줄 다섯 칸 */
+.rpeGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.rpeGrid .pill { padding: 6px 2px; white-space: nowrap; }
 .select {
   background: var(--bg3);
   border: 1px solid var(--border);

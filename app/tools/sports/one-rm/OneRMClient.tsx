@@ -12,6 +12,7 @@ import {
   type Gender, type AgeBand, type WarmupSet,
 } from './oneRMUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* ════════════════════════════════════════════════════════════
    데이터
@@ -431,11 +432,15 @@ function CalcTab(props: CalcTabProps) {
     addRecord, historyCount,
   } = props
 
+  const [optsOpen, setOptsOpen] = useState(false)
+  const formulaLabel = formulaKey === 'auto' ? '자동 평균' : FORMULA_META.find((f) => f.key === formulaKey)?.name ?? formulaKey
+
   return (
     <>
+      {/* 입력 — 한 장의 카드, 구분선으로 나눈 구역 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>운동 종목</span>
-        <div className={s.exerciseGrid}>
+        <span className={s.secLabel} id="one-rm-ex-label">운동 종목</span>
+        <div className={s.exerciseGrid} role="group" aria-labelledby="one-rm-ex-label">
           {EXERCISES.map((e) => (
             <button
               key={e.key}
@@ -444,158 +449,177 @@ function CalcTab(props: CalcTabProps) {
               className={`${s.exerciseBtn} ${exerciseKey === e.key ? s.exerciseBtnActive : ''}`}
               onClick={() => setExerciseKey(e.key)}
             >
-              <span>{e.name}</span>
+              {e.name}
             </button>
           ))}
         </div>
-      </div>
 
-      <div className={s.card}>
-        <span className={s.cardLabel}>중량 · 반복</span>
-
-        <div className={s.field}>
-          <div className={s.rowInline} style={{ justifyContent: 'space-between' }}>
-            <label className={s.fieldLabel}>중량</label>
-            <div className={s.unitToggle}>
-              <button type="button" aria-pressed={unit === 'kg'} className={`${s.unitBtn} ${unit === 'kg' ? s.unitBtnActive : ''}`} onClick={() => setUnit('kg')}>kg</button>
-              <button type="button" aria-pressed={unit === 'lb'} className={`${s.unitBtn} ${unit === 'lb' ? s.unitBtnActive : ''}`} onClick={() => setUnit('lb')}>lb</button>
+        <div className={s.sec}>
+          <div className={s.field}>
+            <label className={s.fieldLabel} htmlFor="one-rm-weight">{isBodyweight ? '추가 중량' : '중량'}</label>
+            {/* 입력칸 오른쪽에 kg·lb — 이름표 줄을 따로 두지 않는다 */}
+            <div className={s.weightRow}>
+              <input id="one-rm-weight" type="number" inputMode="decimal" className={s.input} value={weight} min={0}
+                aria-label={isBodyweight ? `추가 중량 (${unit})` : `중량 (${unit})`}
+                onChange={(e) => setWeight(e.target.value)} />
+              <div className={s.unitToggle} role="group" aria-label="무게 단위">
+                <button type="button" aria-pressed={unit === 'kg'} className={`${s.unitBtn} ${unit === 'kg' ? s.unitBtnActive : ''}`} onClick={() => setUnit('kg')}>kg</button>
+                <button type="button" aria-pressed={unit === 'lb'} className={`${s.unitBtn} ${unit === 'lb' ? s.unitBtnActive : ''}`} onClick={() => setUnit('lb')}>lb</button>
+              </div>
             </div>
+            {isBodyweight ? (
+              <p className={s.rpeHint} style={{ marginTop: 4 }}>※ 체중을 뺀 <strong>추가 중량</strong>만 입력하세요 (예: 풀업 벨트 20kg, 맨몸이면 0). 계산은 아래 <strong>체중</strong>을 더한 전체 부하로 합니다.</p>
+            ) : (
+              <label className={s.checkRow} style={{ marginTop: 4 }}>
+                <input type="checkbox" checked={includesBar} onChange={(e) => setIncludesBar(e.target.checked)} />
+                바벨 무게 포함 <span style={{ color: 'var(--muted)' }}>(해제 시 봉 {STD_BAR[unit]}{unit} 가산)</span>
+              </label>
+            )}
           </div>
-          <input type="number" inputMode="decimal" className={s.input} value={weight} min={0}
-            aria-label={isBodyweight ? `추가 중량 (${unit})` : `중량 (${unit})`}
-            onChange={(e) => setWeight(e.target.value)} />
-          {isBodyweight ? (
-            <p className={s.rpeHint} style={{ marginTop: 4 }}>※ 체중을 뺀 <strong>추가 중량</strong>만 입력하세요 (예: 풀업 벨트 20kg, 맨몸이면 0). 계산은 아래 <strong>체중</strong>을 더한 전체 부하로 합니다.</p>
-          ) : (
-            <label className={s.checkRow} style={{ marginTop: 4 }}>
-              <input type="checkbox" checked={includesBar} onChange={(e) => setIncludesBar(e.target.checked)} />
-              바벨 무게 포함 <span style={{ color: 'var(--muted)' }}>(해제 시 봉 {STD_BAR[unit]}{unit} 가산)</span>
+
+          <div className={s.field}>
+            <label className={s.fieldLabel} htmlFor="one-rm-reps">반복 횟수</label>
+            <div className={s.sliderRow}>
+              <input
+                type="range"
+                min={1}
+                max={15}
+                step={1}
+                value={reps}
+                aria-label="반복 횟수"
+                aria-valuetext={`${reps}회`}
+                onChange={(e) => setReps(parseInt(e.target.value))}
+                className={`${s.slider} ${reps > 10 ? s.sliderWarn : ''}`}
+              />
+              <input
+                id="one-rm-reps"
+                type="number" inputMode="numeric"
+                min={1}
+                max={15}
+                value={reps}
+                aria-label="반복 횟수 직접 입력"
+                onChange={(e) => setReps(Math.max(1, Math.min(15, parseInt(e.target.value) || 1)))}
+                className={s.sliderValInput}
+              />
+            </div>
+            {reps > 10 && (
+              <div className={s.warnMsg}>10회 이상은 오차가 커질 수 있습니다.</div>
+            )}
+          </div>
+
+          <div className={s.field} style={{ marginBottom: 0 }}>
+            <label className={s.checkRow}>
+              <input type="checkbox" checked={useRpe} onChange={(e) => setUseRpe(e.target.checked)} />
+              RPE 보정 사용 (체감 강도)
             </label>
-          )}
-        </div>
-
-        <div className={s.field}>
-          <label className={s.fieldLabel}>반복 횟수</label>
-          <div className={s.sliderRow}>
-            <input
-              type="range"
-              min={1}
-              max={15}
-              step={1}
-              value={reps}
-              aria-label="반복 횟수"
-              aria-valuetext={`${reps}회`}
-              onChange={(e) => setReps(parseInt(e.target.value))}
-              className={`${s.slider} ${reps > 10 ? s.sliderWarn : ''}`}
-            />
-            <input
-              type="number" inputMode="numeric"
-              min={1}
-              max={15}
-              value={reps}
-              aria-label="반복 횟수 직접 입력"
-              onChange={(e) => setReps(Math.max(1, Math.min(15, parseInt(e.target.value) || 1)))}
-              className={s.sliderValInput}
-            />
+            {useRpe && (
+              <div className={s.rpeRow}>
+                <div className={s.rpeGrid}>
+                  {[6, 7, 8, 9, 10].map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      aria-pressed={rpe === v}
+                      className={`${s.pill} ${rpe === v ? s.pillActive : ''}`}
+                      onClick={() => setRpe(v)}
+                    >RPE {v}</button>
+                  ))}
+                </div>
+                <div className={s.rpeHint}>
+                  {rpe === 10 && '한 번도 더 불가능 (AMRAP)'}
+                  {rpe === 9 && '1회 더 가능'}
+                  {rpe === 8 && '2회 더 가능'}
+                  {rpe === 7 && '3회 더 가능'}
+                  {rpe === 6 && '4회 이상 가능 (워밍업)'}
+                </div>
+              </div>
+            )}
           </div>
-          {reps > 10 && (
-            <div className={s.warnMsg}>10회 이상은 오차가 커질 수 있습니다.</div>
-          )}
         </div>
 
-        <div className={s.field}>
-          <label className={s.checkRow}>
-            <input type="checkbox" checked={useRpe} onChange={(e) => setUseRpe(e.target.checked)} />
-            RPE 보정 사용 (체감 강도)
-          </label>
-          {useRpe && (
-            <div className={s.rpeRow}>
-              <div className={s.pillRow}>
-                {[6, 7, 8, 9, 10].map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    aria-pressed={rpe === v}
-                    className={`${s.pill} ${rpe === v ? s.pillActive : ''}`}
-                    onClick={() => setRpe(v)}
-                  >RPE {v}</button>
+        {/* 체중·성별·연령대 — 수준 판정(맨몸 종목은 체중 필수). 휴대폰에서도 한 줄 세 칸 */}
+        <div className={s.sec}>
+          <div className={s.bwGrid}>
+            <div className={s.field} style={{ marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="one-rm-kg">{isBodyweight ? '체중 (필수)' : '체중 (선택)'}</label>
+              <div className={s.unitInput}>
+                <input id="one-rm-kg" type="number" inputMode="decimal" className={s.input} placeholder="75" value={bodyWeight} min={0} onChange={(e) => setBodyWeight(e.target.value)} />
+                <span className={s.unitSuffix} aria-hidden="true">kg</span>
+              </div>
+            </div>
+            <div className={s.field} style={{ marginBottom: 0 }}>
+              <span className={s.fieldLabel} id="one-rm-gender-label">성별</span>
+              <div className={s.genderRow} role="group" aria-labelledby="one-rm-gender-label">
+                <button type="button" aria-pressed={gender === 'male'} className={`${s.genderBtn} ${gender === 'male' ? s.pillActive : ''}`} onClick={() => setGender('male')}>남성</button>
+                <button type="button" aria-pressed={gender === 'female'} className={`${s.genderBtn} ${gender === 'female' ? s.pillActive : ''}`} onClick={() => setGender('female')}>여성</button>
+              </div>
+            </div>
+            <div className={s.field} style={{ marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="one-rm-age">연령대</label>
+              <select
+                id="one-rm-age"
+                className={s.select}
+                value={ageBand}
+                onChange={(e) => setAgeBand(e.target.value as AgeBand)}
+              >
+                {(Object.keys(AGE_BAND_LABEL) as AgeBand[]).map((k) => (
+                  <option key={k} value={k}>{AGE_BAND_LABEL[k]}</option>
                 ))}
-              </div>
-              <div className={s.rpeHint}>
-                {rpe === 10 && '한 번도 더 불가능 (AMRAP)'}
-                {rpe === 9 && '1회 더 가능'}
-                {rpe === 8 && '2회 더 가능'}
-                {rpe === 7 && '3회 더 가능'}
-                {rpe === 6 && '4회 이상 가능 (워밍업)'}
-              </div>
+              </select>
             </div>
-          )}
-        </div>
-
-        <div className={s.field}>
-          <label className={s.fieldLabel}>계산 공식</label>
-          <div className={s.pillRow}>
-            {(['auto', 'epley', 'brzycki', 'lombardi', 'oconner'] as FormulaKey[]).map((k) => {
-              const label = k === 'auto' ? '자동 평균' : FORMULA_META.find((f) => f.key === k)?.name ?? k
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={formulaKey === k}
-                  className={`${s.pill} ${formulaKey === k ? s.pillActive : ''}`}
-                  onClick={() => setFormulaKey(k)}
-                >{label}</button>
-              )
-            })}
           </div>
-        </div>
-
-        <div className={s.field}>
-          <label className={s.fieldLabel}>반올림 단위</label>
-          <div className={s.pillRow}>
-            {[0.5, 1, 2.5, 5].map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={roundUnit === v}
-                className={`${s.pill} ${roundUnit === v ? s.pillActive : ''}`}
-                onClick={() => setRoundUnit(v)}
-              >{v}{unit}</button>
-            ))}
-          </div>
-        </div>
-
-        <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="one-rm-kg">{isBodyweight ? '체중 (kg) — 맨몸 종목은 필수' : '체중 (선택, kg) — 수준 판정용'}</label>
-          <input id="one-rm-kg" type="number" inputMode="decimal" className={s.input} placeholder="75" value={bodyWeight} min={0} onChange={(e) => setBodyWeight(e.target.value)} />
-          {isBodyweight && !validBw && (
+          {isBodyweight && !validBw ? (
             <div className={s.warnMsg}>맨몸 종목은 체중을 입력해야 1RM을 계산할 수 있어요. 반복 공식은 체중+추가 중량 전체에 적용됩니다.</div>
-          )}
-        </div>
-
-        <div className={s.field} style={{ marginBottom: 0 }}>
-          <label className={s.fieldLabel}>성별 · 연령대 (선택) — 수준 보정</label>
-          <div className={s.ageGenderRow}>
-            <div className={s.pillRow} style={{ flex: 1 }}>
-              <button type="button" aria-pressed={gender === 'male'} className={`${s.pill} ${gender === 'male' ? s.pillActive : ''}`} onClick={() => setGender('male')}>남성</button>
-              <button type="button" aria-pressed={gender === 'female'} className={`${s.pill} ${gender === 'female' ? s.pillActive : ''}`} onClick={() => setGender('female')}>여성</button>
+          ) : (
+            <div className={s.rpeHint} style={{ marginTop: 6 }}>
+              체중 대비 수준 판정용 (성별·연령대로 보정)
             </div>
-            <select
-              className={s.select}
-              value={ageBand}
-              onChange={(e) => setAgeBand(e.target.value as AgeBand)}
-              aria-label="연령대"
-            >
-              {(Object.keys(AGE_BAND_LABEL) as AgeBand[]).map((k) => (
-                <option key={k} value={k}>{AGE_BAND_LABEL[k]}</option>
-              ))}
-            </select>
-          </div>
-          <div className={s.rpeHint} style={{ marginTop: 6 }}>
-            여성·고연령일수록 같은 무게가 더 높은 수준으로 평가됩니다.
-          </div>
+          )}
         </div>
       </div>
+
+      {/* 계산 공식·반올림 — 기본값(자동 평균·2.5)이면 접어 둠 */}
+      <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">계산 공식 · 반올림</span>
+          <span className="ui-optsV"><b>{formulaLabel}</b> · <b>{roundUnit}{unit}</b> 단위</span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.field} style={{ marginTop: 14 }}>
+            <span className={s.fieldLabel} id="one-rm-formula-label">계산 공식</span>
+            <div className={s.pillRow} role="group" aria-labelledby="one-rm-formula-label">
+              {(['auto', 'epley', 'brzycki', 'lombardi', 'oconner'] as FormulaKey[]).map((k) => {
+                const label = k === 'auto' ? '자동 평균' : FORMULA_META.find((f) => f.key === k)?.name ?? k
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={formulaKey === k}
+                    className={`${s.pill} ${formulaKey === k ? s.pillActive : ''}`}
+                    onClick={() => setFormulaKey(k)}
+                  >{label}</button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className={s.field} style={{ marginBottom: 0 }}>
+            <span className={s.fieldLabel} id="one-rm-round-label">반올림 단위</span>
+            <div className={s.pillRow} role="group" aria-labelledby="one-rm-round-label">
+              {[0.5, 1, 2.5, 5].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={roundUnit === v}
+                  className={`${s.pill} ${roundUnit === v ? s.pillActive : ''}`}
+                  onClick={() => setRoundUnit(v)}
+                >{v}{unit}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </details>
 
       {oneRMs && (
         <>
@@ -622,11 +646,11 @@ function CalcTab(props: CalcTabProps) {
           <div className={s.card}>
             <span className={s.cardLabel}>공식별 비교</span>
             <table className={s.resultTable}>
+              {/* 공식 이름 아래에 특징 한 줄 — 세 칸이던 표의 특징 칸이 휴대폰에서 두세 줄로 꺾이던 것 */}
               <thead>
                 <tr>
-                  <th scope="col">공식</th>
-                  <th scope="col">1RM 추정값</th>
-                  <th scope="col">특징</th>
+                  <th scope="col">공식 · 특징</th>
+                  <th scope="col" className={s.thRight}>1RM 추정값</th>
                 </tr>
               </thead>
               <tbody>
@@ -635,16 +659,14 @@ function CalcTab(props: CalcTabProps) {
                   const display = dispRound(val, unit, roundUnit)
                   return (
                     <tr key={f.key}>
-                      <td className={s.formulaName}>{f.name}</td>
-                      <td className={s.formulaVal}>{fmt(display, 1)}{unit}</td>
-                      <td className={s.formulaNote}>{f.note}</td>
+                      <td className={s.formulaName}>{f.name}<span className={s.cellSub}>{f.note}</span></td>
+                      <td className={`${s.formulaVal} ${s.tdRight}`}>{fmt(display, 1)}{unit}</td>
                     </tr>
                   )
                 })}
                 <tr className={s.rowAccent}>
-                  <td className={s.formulaName}>평균</td>
-                  <td className={s.formulaVal}>{fmt(dispRound(oneRMs.auto, unit, roundUnit), 1)}{unit}</td>
-                  <td className={s.formulaNote}>4개 공식 평균</td>
+                  <td className={s.formulaName}>평균<span className={s.cellSub}>4개 공식 평균</span></td>
+                  <td className={`${s.formulaVal} ${s.tdRight}`}>{fmt(dispRound(oneRMs.auto, unit, roundUnit), 1)}{unit}</td>
                 </tr>
               </tbody>
             </table>
@@ -675,6 +697,7 @@ function CalcTab(props: CalcTabProps) {
                   <span>엘리트 ×{adjustedLevels.엘리트}</span>
                 </div>
               </div>
+              <p className={s.levelNote}>여성·고연령일수록 같은 무게가 더 높은 수준으로 평가됩니다.</p>
             </div>
           )}
 
@@ -790,23 +813,22 @@ function TrainingTab({ oneRMKg, bodyLoadKg, noBar, formulaKey, unit, setUnit, ro
   return (
     <>
       <div className={s.card}>
-        <span className={s.cardLabel}>1RM 입력</span>
-        <div className={s.rowInline} style={{ justifyContent: 'space-between', marginBottom: 10 }}>
-          <label className={s.fieldLabel} htmlFor="one-rm-training-override">직접 입력 (비우면 계산 탭 값 사용)</label>
-          <div className={s.unitToggle}>
+        <label className={s.fieldLabel} htmlFor="one-rm-training-override">1RM 직접 입력 <span className={s.labelSub}>(비우면 계산 탭 값 사용)</span></label>
+        <div className={s.weightRow} style={{ marginTop: 6 }}>
+          <input
+            id="one-rm-training-override"
+            type="number"
+            inputMode="decimal"
+            className={s.input}
+            placeholder={hasOneRM ? `${fmt(unit === 'kg' ? oneRMKg : kgToLb(oneRMKg), 1)}${unit} (계산 탭 값)` : '예: 100'}
+            value={trainingOverride}
+            onChange={(e) => setTrainingOverride(e.target.value)}
+          />
+          <div className={s.unitToggle} role="group" aria-label="무게 단위">
             <button type="button" aria-pressed={unit === 'kg'} className={`${s.unitBtn} ${unit === 'kg' ? s.unitBtnActive : ''}`} onClick={() => setUnit('kg')}>kg</button>
             <button type="button" aria-pressed={unit === 'lb'} className={`${s.unitBtn} ${unit === 'lb' ? s.unitBtnActive : ''}`} onClick={() => setUnit('lb')}>lb</button>
           </div>
         </div>
-        <input
-          id="one-rm-training-override"
-          type="number"
-          inputMode="decimal"
-          className={s.input}
-          placeholder={hasOneRM ? `${fmt(unit === 'kg' ? oneRMKg : kgToLb(oneRMKg), 1)}${unit} (계산 탭 값)` : '예: 100'}
-          value={trainingOverride}
-          onChange={(e) => setTrainingOverride(e.target.value)}
-        />
         {isBw && (
           <p className={s.rpeHint} style={{ marginTop: 6 }}>
             ※ 맨몸 종목은 1RM을 <strong>추가 중량</strong>으로 입력합니다. 아래 처방 중량은 체중 {fmt(bodyLoadKg, 1)}kg을 포함한 전체 부하의 %에서 체중을 뺀 값이며, &lsquo;보조&rsquo;는 밴드·머신으로 덜어 낼 무게입니다.
@@ -873,10 +895,10 @@ function TrainingTab({ oneRMKg, bodyLoadKg, noBar, formulaKey, unit, setUnit, ro
                       const display = dispRound(w.weightKg, unit, roundUnit)
                       return (
                         <tr key={w.setNumber}>
-                          <td className={s.formulaName}>{w.setNumber}세트 ({Math.round(w.weightPercent)}%)</td>
+                          <td className={s.formulaName}><span className={s.nowrap}>{w.setNumber}세트 ({Math.round(w.weightPercent)}%)</span>{w.notes && <span className={s.cellSub}>{w.notes}</span>}</td>
                           <td className={s.formulaVal}>{fmt(display, 1)}{unit}</td>
-                          <td className={s.formulaNote}>×{w.reps}회</td>
-                          <td className={s.formulaNote}>{w.restSec}초{w.notes ? ` · ${w.notes}` : ''}</td>
+                          <td className={`${s.formulaNote} ${s.nowrap}`}>×{w.reps}회</td>
+                          <td className={`${s.formulaNote} ${s.nowrap}`}>{w.restSec}초</td>
                         </tr>
                       )
                     })}
@@ -1096,29 +1118,28 @@ function PlateTab({
   }, [result])
 
   const displayWeight = (kg: number) => unit === 'kg' ? fmt(kg, 1) : fmt(kgToLb(kg), 1)
+  const [platesOpen, setPlatesOpen] = useState(false)
 
   return (
     <>
       <div className={s.card}>
-        <span className={s.cardLabel}>입력</span>
-
         <div className={s.field}>
-          <div className={s.rowInline} style={{ justifyContent: 'space-between' }}>
-            <label className={s.fieldLabel} htmlFor="one-rm-plate-target">목표 중량</label>
-            <div className={s.unitToggle}>
+          <label className={s.fieldLabel} htmlFor="one-rm-plate-target">목표 중량</label>
+          <div className={s.weightRow}>
+            <input id="one-rm-plate-target" type="number" inputMode="decimal" className={s.input} value={targetWeight} min={0} onChange={(e) => setTargetWeight(e.target.value)} />
+            <div className={s.unitToggle} role="group" aria-label="무게 단위">
               <button type="button" aria-pressed={unit === 'kg'} className={`${s.unitBtn} ${unit === 'kg' ? s.unitBtnActive : ''}`} onClick={() => setUnit('kg')}>kg</button>
               <button type="button" aria-pressed={unit === 'lb'} className={`${s.unitBtn} ${unit === 'lb' ? s.unitBtnActive : ''}`} onClick={() => setUnit('lb')}>lb</button>
             </div>
           </div>
-          <input id="one-rm-plate-target" type="number" inputMode="decimal" className={s.input} value={targetWeight} min={0} onChange={(e) => setTargetWeight(e.target.value)} />
           {targetOverLimit && (
             <div className={s.warnMsg}>목표 중량은 {unit === 'kg' ? `${PLATE_TARGET_MAX_KG.toLocaleString('ko-KR')}kg` : `${Math.floor(kgToLb(PLATE_TARGET_MAX_KG)).toLocaleString('ko-KR')}lb`} 이하로 입력하세요.</div>
           )}
         </div>
 
-        <div className={s.field}>
-          <label className={s.fieldLabel}>바벨 종류</label>
-          <div className={s.pillRow}>
+        <div className={s.field} style={{ marginBottom: 0 }}>
+          <span className={s.fieldLabel} id="one-rm-bar-label">바벨 종류</span>
+          <div className={s.barGrid} role="group" aria-labelledby="one-rm-bar-label">
             {[
               { v: 20, label: '올림픽 (20kg)' },
               { v: 15, label: '여성용 (15kg)' },
@@ -1148,9 +1169,17 @@ function PlateTab({
           )}
         </div>
 
-        <div className={s.field} style={{ marginBottom: 0 }}>
-          <label className={s.fieldLabel}>사용 가능 원판 (kg)</label>
-          <div className={s.plateGrid}>
+      </div>
+
+      {/* 사용 가능 원판 — 기본은 8종 모두라 접어 둠 */}
+      <details className={`ui-opts ${s.opts}`} open={platesOpen} onToggle={(e) => setPlatesOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">사용 가능 원판</span>
+          <span className="ui-optsV">{enabledPlates.size === DEFAULT_PLATES.length ? <><b>8종 모두</b> (25~0.5kg)</> : enabledPlates.size === 0 ? <b>고른 원판 없음</b> : <><b>{available.length}종</b> ({available.join('·')}kg)</>}</span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.plateGrid} style={{ marginTop: 14 }}>
             {DEFAULT_PLATES.map((p) => (
               <div
                 key={p}
@@ -1165,10 +1194,11 @@ function PlateTab({
             ))}
           </div>
         </div>
-      </div>
+      </details>
 
       {result && (
-        <div className={`${s.card} ui-receipt`}>
+        <ResultBand>
+        <div className={`${s.card} ui-receipt`} role="status">
           <span className={s.cardLabel}>원판 조합</span>
 
           <div className={s.plateResult}>
@@ -1218,6 +1248,7 @@ function PlateTab({
             </div>
           )}
         </div>
+        </ResultBand>
       )}
     </>
   )
