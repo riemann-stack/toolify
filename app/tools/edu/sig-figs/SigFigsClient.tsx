@@ -27,17 +27,6 @@ export default function SigFigsClient() {
 
   return (
     <div className={s.wrap}>
-      <Disclaimer
-        variant="default"
-        related={[
-          { href: '/tools/edu/fermi-estimate', label: '페르미 추정' },
-          { href: '/tools/unit/converter', label: '단위 변환기' },
-          { href: '/tools/edu/sound-speed', label: '음속 계산기' },
-        ]}
-      >
-        교육·실험 보고서 참고용입니다. 유효숫자·반올림 관례는 분야(물리·화학·공학)와 교재에 따라 조금씩 다를 수 있으니, 제출 기준을 함께 확인하세요. 오차 전파는 측정 오차가 <strong>서로 독립</strong>이라고 가정합니다. 과학적 표기 탭의 물리 상수는 CODATA·SI 정의값 기준이며, 측정·계산 시 유효숫자와 단위를 함께 확인하세요.
-      </Disclaimer>
-
       <div className={s.tabs} role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'sigfig'} className={`${s.tabBtn} ${tab === 'sigfig' ? s.tabActive : ''}`} onClick={() => setTab('sigfig')}>유효숫자·반올림</button>
         <button type="button" role="tab" aria-selected={tab === 'error'} className={`${s.tabBtn} ${tab === 'error' ? s.tabActive : ''}`} onClick={() => setTab('error')}>오차 계산</button>
@@ -49,6 +38,18 @@ export default function SigFigsClient() {
       {tab === 'error' && <ErrorTab />}
       {tab === 'propagate' && <PropagateTab />}
       {tab === 'notation' && <NotationTab />}
+
+      {/* 면책 — 입력·결과 뒤 (휴대폰 첫 화면에 입력칸·결과가 먼저) */}
+      <Disclaimer
+        variant="default"
+        related={[
+          { href: '/tools/edu/fermi-estimate', label: '페르미 추정' },
+          { href: '/tools/unit/converter', label: '단위 변환기' },
+          { href: '/tools/edu/sound-speed', label: '음속 계산기' },
+        ]}
+      >
+        교육·실험 보고서 참고용입니다. 유효숫자·반올림 관례는 분야(물리·화학·공학)와 교재에 따라 조금씩 다를 수 있으니, 제출 기준을 함께 확인하세요. 오차 전파는 측정 오차가 <strong>서로 독립</strong>이라고 가정합니다. 과학적 표기 탭의 물리 상수는 CODATA·SI 정의값 기준이며, 측정·계산 시 유효숫자와 단위를 함께 확인하세요.
+      </Disclaimer>
     </div>
   )
 }
@@ -159,8 +160,8 @@ function ErrorTab() {
   return (
     <>
       <div className={s.segRow}>
-        <button type="button" className={`${s.seg} ${mode === 'accuracy' ? s.segActive : ''}`} onClick={() => setMode('accuracy')}>참값 비교 (정확도)</button>
-        <button type="button" className={`${s.seg} ${mode === 'uncertainty' ? s.segActive : ''}`} onClick={() => setMode('uncertainty')}>불확도 표현</button>
+        <button type="button" aria-pressed={mode === 'accuracy'} className={`${s.seg} ${mode === 'accuracy' ? s.segActive : ''}`} onClick={() => setMode('accuracy')}>참값 비교 (정확도)</button>
+        <button type="button" aria-pressed={mode === 'uncertainty'} className={`${s.seg} ${mode === 'uncertainty' ? s.segActive : ''}`} onClick={() => setMode('uncertainty')}>불확도 표현</button>
       </div>
 
       {mode === 'accuracy' ? (
@@ -226,12 +227,12 @@ function ErrorTab() {
 }
 
 /* ─────────────── 탭 3: 오차 전파 ─────────────── */
-const OPS: { id: PropOp; label: string; sym: string }[] = [
-  { id: 'add', label: '덧셈', sym: '+' },
-  { id: 'sub', label: '뺄셈', sym: '−' },
-  { id: 'mul', label: '곱셈', sym: '×' },
-  { id: 'div', label: '나눗셈', sym: '÷' },
-  { id: 'pow', label: '거듭제곱', sym: 'Aⁿ' },
+const OPS: { id: PropOp; label: string; sym: string; expr: string }[] = [
+  { id: 'add', label: '덧셈', sym: '+', expr: 'R = A + B' },
+  { id: 'sub', label: '뺄셈', sym: '−', expr: 'R = A − B' },
+  { id: 'mul', label: '곱셈', sym: '×', expr: 'R = A × B' },
+  { id: 'div', label: '나눗셈', sym: '÷', expr: 'R = A ÷ B' },
+  { id: 'pow', label: '거듭제곱', sym: 'Aⁿ', expr: 'R = Aⁿ' },
 ]
 function PropagateTab() {
   const [op, setOp] = useState<PropOp>('mul')
@@ -249,28 +250,27 @@ function PropagateTab() {
   ), [op, a, da, b, db, n])
 
   const isPow = op === 'pow'
+  const opDef = OPS.find((o) => o.id === op) ?? OPS[2]
   const fmt = res ? formatMeasurement(res.value, res.errQuad) : null
   const fmtMax = res ? formatMeasurement(res.value, res.errMax) : null
 
   return (
     <>
+      {/* 연산 + A·B(또는 지수) — 한 카드 (구역은 구분선) */}
       <div className={s.card}>
-        <div className={s.cardLabel}><span>연산 선택</span></div>
-        <div className={s.opRow}>
+        <div className={s.cardLabel}><span id="sig-figs-op-label">연산 선택</span><span className={s.cardHint}>{opDef.label} · {opDef.expr}</span></div>
+        <div className={s.opRow} role="group" aria-labelledby="sig-figs-op-label">
           {OPS.map((o) => (
-            <button key={o.id} type="button" className={`${s.opBtn} ${op === o.id ? s.opActive : ''}`} onClick={() => setOp(o.id)}>
+            <button key={o.id} type="button" aria-pressed={op === o.id} className={`${s.opBtn} ${op === o.id ? s.opActive : ''}`} onClick={() => setOp(o.id)}>
               <span className={s.opSym}>{o.sym}</span>
               <span className={s.opLbl}>{o.label}</span>
             </button>
           ))}
         </div>
-      </div>
 
-      <div className={s.card}>
-        <div className={s.cardLabel}><span>측정값 A ± δA</span></div>
-        <div className={s.twoCol}>
+        <div className={`${s.sec} ${s.twoCol}`}>
           <div>
-            <label className={s.miniLabel} htmlFor="sig-figs-f5">A</label>
+            <label className={s.miniLabel} htmlFor="sig-figs-f5">측정값 A</label>
             <input id="sig-figs-f5" className={s.numInput} type="number" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="12.0" />
           </div>
           <div>
@@ -278,19 +278,16 @@ function PropagateTab() {
             <input id="sig-figs-da" className={s.numInput} type="number" inputMode="decimal" value={da} onChange={(e) => setDa(e.target.value)} placeholder="0.2" />
           </div>
         </div>
-      </div>
 
-      {isPow ? (
-        <div className={s.card}>
-          <div className={s.cardLabel}><label htmlFor="sig-figs-n">지수 n</label><span className={s.cardHint}>R = Aⁿ</span></div>
-          <input id="sig-figs-n" className={s.numInput} type="number" inputMode="decimal" value={n} onChange={(e) => setN(e.target.value)} placeholder="2" />
-        </div>
-      ) : (
-        <div className={s.card}>
-          <div className={s.cardLabel}><span>측정값 B ± δB</span></div>
-          <div className={s.twoCol}>
+        {isPow ? (
+          <div className={s.sec}>
+            <div className={s.cardLabel}><label htmlFor="sig-figs-n">지수 n</label><span className={s.cardHint}>R = Aⁿ</span></div>
+            <input id="sig-figs-n" className={s.numInput} type="number" inputMode="decimal" value={n} onChange={(e) => setN(e.target.value)} placeholder="2" />
+          </div>
+        ) : (
+          <div className={`${s.sec} ${s.twoCol}`}>
             <div>
-              <label className={s.miniLabel} htmlFor="sig-figs-f6">B</label>
+              <label className={s.miniLabel} htmlFor="sig-figs-f6">측정값 B</label>
               <input id="sig-figs-f6" className={s.numInput} type="number" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="3.40" />
             </div>
             <div>
@@ -298,8 +295,8 @@ function PropagateTab() {
               <input id="sig-figs-f7" className={s.numInput} type="number" inputMode="decimal" value={db} onChange={(e) => setDb(e.target.value)} placeholder="0.05" />
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {res && fmt && fmtMax ? (
         <ResultBand>

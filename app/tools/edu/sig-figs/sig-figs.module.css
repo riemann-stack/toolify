@@ -42,6 +42,8 @@
   font-size: 13px; color: var(--muted); letter-spacing: 0.02em;
   font-weight: 600; margin-bottom: 12px;
 }
+/* 한 카드 안의 구역 — 1px 구분선 */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .cardHint { text-transform: none; letter-spacing: 0; font-weight: 400; }
 
 /* 입력 */
@@ -102,9 +104,8 @@
   word-break: break-all;
 }
 
-/* 연산 선택 */
-.opRow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-@media (max-width: 460px) { .opRow { grid-template-columns: repeat(3, 1fr); } }
+/* 연산 선택 — 휴대폰도 다섯 칸 한 줄: 기호만 보이고 이름은 화면 읽기용(고른 연산 이름·식은 머리 오른쪽) */
+.opRow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .opBtn {
   display: flex; flex-direction: column; align-items: center; gap: 3px;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
@@ -115,6 +116,11 @@
 .opSym { font-family: var(--font-sans); font-size: 18px; font-weight: 800; color: var(--text); }
 .opActive .opSym { color: var(--teal-600); }
 .opLbl { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 600; }
+/* 휴대폰 — 기호만(이름은 화면 읽기용으로 남김), 칸 높이 44px */
+@media (max-width: 460px) {
+  .opBtn { position: relative; justify-content: center; height: 44px; padding: 0 2px; }
+  .opLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* 공식·경고·노트 */
 .formula {
