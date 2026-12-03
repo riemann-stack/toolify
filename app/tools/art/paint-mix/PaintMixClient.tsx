@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import s from './paint-mix.module.css'
 import {
@@ -13,6 +13,7 @@ import {
   type MixModel, type PaletteId, type VolumeUnit,
 } from './paintMixUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'mix' | 'volume' | 'match' | 'recipe'
 
@@ -28,6 +29,13 @@ const DEFAULT_SLOTS: Slot[] = [
   { hex: '#F9DC5C', weight: 1 },  /* 노랑 */
 ]
 
+/* 혼합 모델 — 한 줄 버튼 3칸 + 고른 모델 설명 한 줄 (영문 이름은 설명 줄에) */
+const MODEL_OPTIONS: { id: MixModel; label: string; desc: string }[] = [
+  { id: 'subtractive', label: '물감', desc: 'Subtractive · 섞을수록 어두워짐 (물감·잉크, 기본)' },
+  { id: 'additive',    label: '빛',   desc: 'Additive · 섞을수록 밝아짐 (모니터·조명)' },
+  { id: 'ryb',         label: 'RYB',  desc: 'RYB (전통) · 학교 미술의 빨강·노랑·파랑 3원색' },
+]
+
 export default function PaintMixClient() {
   const [tab, setTab] = useState<Tab>('mix')
 
@@ -39,6 +47,7 @@ export default function PaintMixClient() {
   const [totalAmount, setTotalAmount] = useState<number>(100)
   const [unit, setUnit] = useState<VolumeUnit>('ml')
   const [pigmentScale, setPigmentScale] = useState<number>(1)
+  const [scaleOpen, setScaleOpen] = useState(false)   /* 사용량 보정 펼침 — 저장된 배수가 1×가 아니면 펼친다 */
 
   /* 컬러 매칭 (탭 3) */
   const [targetHex, setTargetHex] = useState<string>('#90BE6D')
@@ -73,7 +82,10 @@ export default function PaintMixClient() {
       if (MODELS.includes(j.model)) setModel(j.model)
       if (typeof j.totalAmount === 'number' && isFinite(j.totalAmount) && j.totalAmount > 0) setTotalAmount(Math.min(1e6, j.totalAmount))
       if (UNITS_OK.includes(j.unit)) setUnit(j.unit)
-      if (typeof j.pigmentScale === 'number' && j.pigmentScale >= 0.5 && j.pigmentScale <= 2) setPigmentScale(j.pigmentScale)
+      if (typeof j.pigmentScale === 'number' && j.pigmentScale >= 0.5 && j.pigmentScale <= 2) {
+        setPigmentScale(j.pigmentScale)
+        if (j.pigmentScale !== 1) setScaleOpen(true)
+      }
       if (typeof j.targetHex === 'string' && normalizeHex(j.targetHex)) setTargetHex(normalizeHex(j.targetHex) as string)
       if (PALS.includes(j.matchPalette)) setMatchPalette(j.matchPalette)
     } catch {}
@@ -207,15 +219,11 @@ export default function PaintMixClient() {
       {/* ═════════════ 탭 1: 색 혼합 시뮬레이터 ═════════════ */}
       {tab === 'mix' && (
         <>
-          {/* 모델 토글 */}
+          {/* 모델 + 색 슬롯 — 카드 하나, 구분선으로 나눔 (예전엔 모델 버튼 3개가 휴대폰에서 세로로 쌓인 카드 2장) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>혼합 모델</span>
+            <span className={`${s.cardLabel} ${s.cardLabelTight}`}>혼합 모델</span>
             <div className={s.modelRow}>
-              {([
-                { id: 'subtractive', label: 'Subtractive (물감)' },
-                { id: 'additive',    label: 'Additive (빛)' },
-                { id: 'ryb',         label: 'RYB (전통)' },
-              ] as { id: MixModel; label: string }[]).map((m) => (
+              {MODEL_OPTIONS.map((m) => (
                 <button
                   key={m.id} type="button" aria-pressed={model === m.id}
                   className={`${s.modelBtn} ${model === m.id ? s.modelBtnActive : ''}`}
@@ -225,29 +233,29 @@ export default function PaintMixClient() {
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.modelDesc}>{MODEL_OPTIONS.find((m) => m.id === model)?.desc}</p>
 
-          {/* 색 슬롯 */}
-          <div className={s.card}>
-            <div className={s.slotHead}>
-              <span className={s.cardLabel}>혼합할 색 ({slots.length}/4)</span>
-              <div className={s.slotActions}>
-                <button type="button" className={s.smBtn} onClick={resetEqual}>균등</button>
-                <button type="button" className={s.smBtn} onClick={addSlot} disabled={slots.length >= 4}>+ 색 추가</button>
+            <div className={s.sec}>
+              <div className={s.slotHead}>
+                <span className={`${s.cardLabel} ${s.cardLabelInline}`}>혼합할 색 ({slots.length}/4)</span>
+                <div className={s.slotActions}>
+                  <button type="button" className={s.smBtn} onClick={resetEqual}>균등</button>
+                  <button type="button" className={s.smBtn} onClick={addSlot} disabled={slots.length >= 4}>+ 색 추가</button>
+                </div>
               </div>
-            </div>
 
-            {slots.map((sl, i) => (
-              <SlotEditor
-                key={i}
-                index={i}
-                slot={sl}
-                totalParts={totalParts}
-                onChange={(p) => updateSlot(i, p)}
-                onRemove={() => removeSlot(i)}
-                canRemove={slots.length > 2}
-              />
-            ))}
+              {slots.map((sl, i) => (
+                <SlotEditor
+                  key={i}
+                  index={i}
+                  slot={sl}
+                  totalParts={totalParts}
+                  onChange={(p) => updateSlot(i, p)}
+                  onRemove={() => removeSlot(i)}
+                  canRemove={slots.length > 2}
+                />
+              ))}
+            </div>
           </div>
 
           {/* 영웅 결과 카드 */}
@@ -314,27 +322,34 @@ export default function PaintMixClient() {
             </div>
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>사용량 보정 (옵션)</span>
-            <div className={s.sliderHead}>
-              <span className={s.sliderLabel}>사용량 배수</span>
-              <span className={s.sliderValue}>×{pigmentScale.toFixed(2)}</span>
+          {/* 사용량 보정은 선택 — 접어 두고 요약에 지금 배수. 1×가 아니면 펼친 채로 */}
+          <details className={`ui-opts ${s.opts}`} open={scaleOpen} onToggle={(e) => setScaleOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">사용량 보정</span>
+              <span className="ui-optsV">배수 <b>×{pigmentScale.toFixed(2)}</b>{pigmentScale === 1 ? ' (옵션)' : ''}</span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.sliderHead}>
+                <span className={s.sliderLabel}>사용량 배수</span>
+                <span className={s.sliderValue}>×{pigmentScale.toFixed(2)}</span>
+              </div>
+              <input
+                type="range" min={0.5} max={2.0} step={0.05}
+                aria-label="사용량 배수"
+                value={pigmentScale}
+                onChange={(e) => setPigmentScale(Number(e.target.value))}
+                className={s.slider}
+              />
+              <div className={s.sliderTicks}>
+                <span>0.5×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
+              </div>
+              <p className={s.hint}>
+                푸드컬러 젤·진한 잉크는 <strong>0.5×</strong>(절반만 사용), 흐린 수채화는 <strong>1.5×~2×</strong>로 보정.
+                배수는 모든 색에 동일하게 적용되므로 <strong>혼합 비율과 결과 색은 바뀌지 않고 전체 사용량만</strong> 늘거나 줍니다.
+              </p>
             </div>
-            <input
-              type="range" min={0.5} max={2.0} step={0.05}
-              aria-label="사용량 배수"
-              value={pigmentScale}
-              onChange={(e) => setPigmentScale(Number(e.target.value))}
-              className={s.slider}
-            />
-            <div className={s.sliderTicks}>
-              <span>0.5×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
-            </div>
-            <p className={s.hint}>
-              푸드컬러 젤·진한 잉크는 <strong>0.5×</strong>(절반만 사용), 흐린 수채화는 <strong>1.5×~2×</strong>로 보정.
-              배수는 모든 색에 동일하게 적용되므로 <strong>혼합 비율과 결과 색은 바뀌지 않고 전체 사용량만</strong> 늘거나 줍니다.
-            </p>
-          </div>
+          </details>
 
           {/* 분량 표 */}
           <ResultBand>
@@ -411,20 +426,21 @@ export default function PaintMixClient() {
                 <HexInput value={targetHex} onChange={(hex) => { setTargetHex(hex); setMatchResult(null) }} />
               </div>
             </div>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>사용 가능한 색 팔레트</span>
-            <div className={s.paletteRow}>
-              {PALETTES.map((p) => (
-                <button
-                  key={p.id} type="button" aria-pressed={matchPalette === p.id}
-                  className={`${s.paletteBtn} ${matchPalette === p.id ? s.paletteBtnActive : ''}`}
-                  onClick={() => { setMatchPalette(p.id); setMatchResult(null) }}
-                >
-                  {p.name}
-                </button>
-              ))}
+            {/* 목표 색 + 팔레트 — 카드 하나, 구분선으로 나눔 */}
+            <div className={s.sec}>
+              <span className={s.cardLabel}>사용 가능한 색 팔레트</span>
+              <div className={s.paletteRow}>
+                {PALETTES.map((p) => (
+                  <button
+                    key={p.id} type="button" aria-pressed={matchPalette === p.id}
+                    className={`${s.paletteBtn} ${matchPalette === p.id ? s.paletteBtnActive : ''}`}
+                    onClick={() => { setMatchPalette(p.id); setMatchResult(null) }}
+                  >
+                    {p.name}
+                  </button>
+                ))}
+              </div>
             </div>
             <p className={s.hint}>
               팔레트가 클수록 매칭이 정확해지지만 계산이 잠시 걸릴 수 있습니다. 매칭은 물감(Subtractive) 모델 기준입니다.
@@ -575,7 +591,10 @@ export default function PaintMixClient() {
                     <div className={s.recipePreview} style={{ background: preview }} />
                     <p className={s.recipeCardName}>{r.name}</p>
                     <p className={s.recipeCardMix}>
-                      {r.mix.map((m) => `${m[0]} ${m[1]}`).join(' + ')}
+                      {/* 줄은 ' + ' 앞에서만 바뀌게 — '노랑' / '1'처럼 숫자만 다음 줄로 가지 않도록 */}
+                      {r.mix.map((m, j) => (
+                        <Fragment key={j}>{j > 0 && ' '}<span className={s.mixPart}>{j > 0 ? '+ ' : ''}{`${m[0]} ${m[1]}`}</span></Fragment>
+                      ))}
                     </p>
                     <p className={s.recipeCardDesc}>{r.desc}</p>
                   </button>

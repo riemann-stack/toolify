@@ -96,13 +96,14 @@ export default function PaintMixPage() {
         ]}
       />
 
+      <PaintMixClient />
+
+      {/* 근사 안내는 계산기 아래 — 위에 두면 휴대폰 첫 화면에서 입력칸이 약 160px 밀린다 */}
       <Callout tone="warn">
         본 도구의 색 시뮬레이션은 <strong>디지털 RGB 공간의 근사</strong>이며, 실제 물감·잉크의 안료 농도·매체(수성/유성)·건조 후 변색을 완전히 반영하지 않습니다.
         정확한 색은 <strong>반드시 소량 테스트</strong> 후 작업하세요. 분야별 안전 안내는{' '}
         <Link href="/disclaimer#art">면책조항</Link> 참고.
       </Callout>
-
-      <PaintMixClient />
 
       <GuideDivider />
 
