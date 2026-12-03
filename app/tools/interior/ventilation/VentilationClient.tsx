@@ -41,6 +41,7 @@ export default function VentilationClient() {
   const [occupants, setOccupants] = useState(2)
   const [targetAch, setTargetAch] = useState(0.8)
 
+  const space = SPACE_STANDARDS.find(s => s.id === spaceTypeId)
   const areaN = Math.min(10000, Math.max(0, parseFloat(area) || 0))
   const ceilingN = Math.min(20, Math.max(0, parseFloat(ceilingHeight) || 0))
 
@@ -83,6 +84,8 @@ export default function VentilationClient() {
   const [windowMode, setWindowMode] = useState('cross')
   const [windSpeed, setWindSpeed] = useState('moderate')
   const [cycles, setCycles] = useState(1)
+  const windowModeSel = WINDOW_MODES.find(m => m.id === windowMode) ?? WINDOW_MODES[0]
+  const windSpeedSel = WIND_SPEEDS.find(w => w.id === windSpeed) ?? WIND_SPEEDS[0]
   const window = useMemo(() => {
     const v = main?.volume ?? 0
     if (v <= 0) return null
@@ -93,6 +96,7 @@ export default function VentilationClient() {
   const [co2Duration, setCo2Duration] = useState(60)
   const [co2Activity, setCo2Activity] = useState('study')
   const [co2Airflow, setCo2Airflow] = useState(0)
+  const activitySel = CO2_BY_ACTIVITY.find(a => a.id === co2Activity) ?? CO2_BY_ACTIVITY[0]
   const co2 = useMemo(() => {
     const v = main?.volume ?? 0
     if (v <= 0) return null
@@ -145,67 +149,67 @@ export default function VentilationClient() {
         ))}
       </div>
 
-      {/* 공통 입력 */}
-      <div className={styles.fieldRow3}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ventilation-area">면적</label>
-          <div className={styles.inputRow}>
-            <input id="ventilation-area" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="20" value={area} onChange={e => setArea(e.target.value)} />
-            <span className={styles.unit}>㎡</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ventilation-height">천장 높이</label>
-          <div className={styles.inputRow}>
-            <input id="ventilation-height" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="2.4" value={ceilingHeight} onChange={e => setCeilingHeight(e.target.value)} />
-            <span className={styles.unit}>m</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ventilation-people">인원 수</label>
-          <div className={styles.inputRow}>
-            <input id="ventilation-people" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="2" value={occupants} min={0} max={50}
-              onChange={e => setOccupants(Math.max(0, parseInt(e.target.value, 10) || 0))} />
-            <span className={styles.unit}>명</span>
-          </div>
-        </div>
-      </div>
-
+      {/* 공통 입력 — 카드 하나: 면적·천장·인원 한 줄 → 공간 용도(한 줄 칩 + 고른 용도 한 줄) → 목표 ACH */}
       <div className={styles.card}>
-        <span className={styles.cardLabel} id="ventilation-space-label">
-          공간 용도 <span className={styles.cardLabelHint}>선택 시 권장 ACH 자동 적용</span>
-        </span>
-        <div className={styles.spaceGrid} role="group" aria-labelledby="ventilation-space-label">
-          {SPACE_STANDARDS.map(s => (
-            <button key={s.id}
-              type="button" aria-pressed={spaceTypeId === s.id}
-              className={`${styles.spaceCard} ${spaceTypeId === s.id ? styles.spaceCardActive : ''}`}
-              onClick={() => handleSpaceChange(s.id)}>
-              <span className={styles.spaceCardName}>{s.name}</span>
-              <span className={styles.spaceCardAch}>{s.achMin}~{s.achMax} ACH</span>
-            </button>
-          ))}
+        <div className={styles.dimGrid3}>
+          <div className={styles.field}>
+            <label className={styles.fieldLabel} htmlFor="ventilation-area">면적</label>
+            <div className={styles.inputRow}>
+              <input id="ventilation-area" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="20" value={area} onChange={e => setArea(e.target.value)} />
+              <span className={styles.unit}>㎡</span>
+            </div>
+          </div>
+          <div className={styles.field}>
+            <label className={styles.fieldLabel} htmlFor="ventilation-height">천장 높이</label>
+            <div className={styles.inputRow}>
+              <input id="ventilation-height" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="2.4" value={ceilingHeight} onChange={e => setCeilingHeight(e.target.value)} />
+              <span className={styles.unit}>m</span>
+            </div>
+          </div>
+          <div className={styles.field}>
+            <label className={styles.fieldLabel} htmlFor="ventilation-people">인원 수</label>
+            <div className={styles.inputRow}>
+              <input id="ventilation-people" className={styles.numInput} type="number" inputMode="numeric"
+                placeholder="2" value={occupants} min={0} max={50}
+                onChange={e => setOccupants(Math.max(0, parseInt(e.target.value, 10) || 0))} />
+              <span className={styles.unit}>명</span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.cardLabel} htmlFor="ventilation-ach">
-          목표 ACH (시간당 환기 횟수) — {targetAch.toFixed(1)} 회/h
-        </label>
-        <div className={styles.sliderRow}>
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <span className={styles.secLabel} id="ventilation-space-label">공간 용도</span>
+            <span className={styles.secHint}>선택 시 권장 ACH 자동 적용</span>
+          </div>
+          <div className={styles.spaceGrid} role="group" aria-labelledby="ventilation-space-label">
+            {SPACE_STANDARDS.map(s => (
+              <button key={s.id}
+                type="button" aria-pressed={spaceTypeId === s.id}
+                className={`${styles.spaceBtn} ${spaceTypeId === s.id ? styles.spaceBtnActive : ''}`}
+                onClick={() => handleSpaceChange(s.id)}>
+                {s.name}
+              </button>
+            ))}
+          </div>
+          {space && (
+            <p className={styles.secNote}>
+              <b>{space.name}</b> 권장 {space.achMin}~{space.achMax} ACH · {space.standard}
+            </p>
+          )}
+        </div>
+
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <label className={styles.secLabel} htmlFor="ventilation-ach">목표 ACH (시간당 환기 횟수)</label>
+            <span className={styles.secValue}>{targetAch.toFixed(1)} 회/h</span>
+          </div>
           <input id="ventilation-ach" className={styles.slider} type="range"
             min="0.3" max="15" step="0.1"
             value={targetAch} onChange={e => setTargetAch(parseFloat(e.target.value))} />
-          <span className={styles.sliderVal}>{targetAch.toFixed(1)}</span>
         </div>
-        {main?.achInfo && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-            ⓘ <strong style={{ color: 'var(--orange-600)' }}>{SPACE_STANDARDS.find(s => s.id === spaceTypeId)?.name}</strong> 권장: {main.achInfo.min}~{main.achInfo.max} ACH ({main.achInfo.standard})
-          </p>
-        )}
       </div>
 
       {!main && (
@@ -279,10 +283,6 @@ export default function VentilationClient() {
       {/* ─── 탭 2: CADR ─── */}
       {tab === 'cadr' && main && cadr && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>공기청정기 CADR</strong>는 미국 AHAM 표준 (㎥/h). 한국 공기청정기는 <strong>표시면적(㎡)</strong>으로 표기하며 본 계산기가 환산합니다.
-          </div>
-
           <ResultBand>
             <div className={`${styles.hero} ui-receipt`} role="status">
               <div className={styles.heroLabel}>권장 CADR</div>
@@ -295,6 +295,10 @@ export default function VentilationClient() {
               </div>
             </div>
           </ResultBand>
+
+          <div className={styles.disclaimer}>
+            <strong>공기청정기 CADR</strong>는 미국 AHAM 표준 (㎥/h). 한국 공기청정기는 <strong>표시면적(㎡)</strong>으로 표기하며 본 계산기가 환산합니다.
+          </div>
 
           <div className={styles.card}>
             <span className={styles.cardLabel}>CADR 등급별 권장</span>
@@ -321,19 +325,15 @@ export default function VentilationClient() {
       {/* ─── 탭 3: 성능 평가 ─── */}
       {tab === 'perf' && main && perf && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>현재 환풍기·전열교환기 성능</strong>이 목표 환기율을 달성하는지 평가합니다. 제품 사양의 풍량(㎥/h)을 입력하세요.
-          </div>
-
           <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="ventilation-current">현재 풍량 (제품 사양)</label>
+            <label className={styles.fieldLabel} htmlFor="ventilation-current">현재 풍량 (제품 사양)</label>
             <div className={styles.inputRow}>
               <input id="ventilation-current" className={styles.numInput} type="number" inputMode="numeric"
                 placeholder="120" value={currentAirflow} onChange={e => setCurrentAirflow(e.target.value)} />
               <span className={styles.unit}>㎥/h</span>
             </div>
-            <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-              ⓘ 환풍기 사양에 보통 표기되어 있습니다. 신축 아파트 전열교환기는 약 100~250 ㎥/h.
+            <p className={styles.secNote}>
+              환풍기 사양에 보통 표기되어 있습니다. 신축 아파트 전열교환기는 약 100~250 ㎥/h.
             </p>
           </div>
 
@@ -355,6 +355,10 @@ export default function VentilationClient() {
             </div>
           </ResultBand>
 
+          <div className={styles.disclaimer}>
+            <strong>현재 환풍기·전열교환기 성능</strong>이 목표 환기율을 달성하는지 평가합니다. 제품 사양의 풍량(㎥/h)을 입력하세요.
+          </div>
+
           {!perf.isAdequate && perf.shortageAirflow > 0 && (
             <div className={styles.warnBox}>
               <strong>목표 ACH 대비 약 {Math.round((1 - perf.currentAch / targetAch) * 100)}% 부족</strong>
@@ -375,12 +379,11 @@ export default function VentilationClient() {
       {/* ─── 탭 4: 창문 환기 ─── */}
       {tab === 'window' && main && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>창문 자연환기 시간</strong> 추정 — 창문 개방 방식 + 바람 세기로 1회 이상 공기 교체 시간 계산.
-          </div>
-
           <div className={styles.card}>
-            <span className={styles.cardLabel} id="ventilation-window-mode-label">창문 개방 방식</span>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="ventilation-window-mode-label">창문 개방 방식</span>
+              <span className={styles.secValue}>{windowModeSel.achMin}~{windowModeSel.achMax} ACH</span>
+            </div>
             <div className={styles.optionRow} role="group" aria-labelledby="ventilation-window-mode-label">
               {WINDOW_MODES.map(m => (
                 <button key={m.id}
@@ -388,40 +391,43 @@ export default function VentilationClient() {
                   className={`${styles.optionBtn} ${windowMode === m.id ? styles.optionActive : ''}`}
                   onClick={() => setWindowMode(m.id)}>
                   {m.name}
-                  <br />
-                  <small style={{ fontSize: 13, opacity: 0.7 }}>{m.achMin}~{m.achMax} ACH</small>
                 </button>
               ))}
             </div>
-          </div>
+            <p className={styles.secNote}>{windowModeSel.desc}</p>
 
-          <div className={styles.card}>
-            <span className={styles.cardLabel} id="ventilation-wind-label">바람 세기</span>
-            <div className={styles.optionRow4} role="group" aria-labelledby="ventilation-wind-label">
-              {WIND_SPEEDS.map(w => (
-                <button key={w.id}
-                  type="button" aria-pressed={windSpeed === w.id}
-                  className={`${styles.optionBtn} ${windSpeed === w.id ? styles.optionActive : ''}`}
-                  onClick={() => setWindSpeed(w.id)}>
-                  {w.name}
-                  <br />
-                  <small style={{ fontSize: 13, opacity: 0.7 }}>×{w.factor}</small>
-                </button>
-              ))}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ventilation-wind-label">바람 세기</span>
+                <span className={styles.secValue}>×{windSpeedSel.factor}</span>
+              </div>
+              <div className={styles.optionRow4} role="group" aria-labelledby="ventilation-wind-label">
+                {WIND_SPEEDS.map(w => (
+                  <button key={w.id}
+                    type="button" aria-pressed={windSpeed === w.id}
+                    className={`${styles.optionBtn} ${windSpeed === w.id ? styles.optionActive : ''}`}
+                    onClick={() => setWindSpeed(w.id)}>
+                    {w.name}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <span className={styles.cardLabel} id="ventilation-cycles-label">목표 교체 횟수 — {cycles}회</span>
-            <div className={styles.optionRow4} role="group" aria-labelledby="ventilation-cycles-label">
-              {[1, 2, 3, 5].map(n => (
-                <button key={n}
-                  type="button" aria-pressed={cycles === n}
-                  className={`${styles.optionBtn} ${cycles === n ? styles.optionActive : ''}`}
-                  onClick={() => setCycles(n)}>
-                  {n}회
-                </button>
-              ))}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ventilation-cycles-label">목표 교체 횟수</span>
+                <span className={styles.secValue}>{cycles}회</span>
+              </div>
+              <div className={styles.optionRow4} role="group" aria-labelledby="ventilation-cycles-label">
+                {[1, 2, 3, 5].map(n => (
+                  <button key={n}
+                    type="button" aria-pressed={cycles === n}
+                    className={`${styles.optionBtn} ${cycles === n ? styles.optionActive : ''}`}
+                    onClick={() => setCycles(n)}>
+                    {n}회
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -438,6 +444,10 @@ export default function VentilationClient() {
                   </div>
                 </div>
               </ResultBand>
+
+              <div className={styles.disclaimer}>
+                <strong>창문 자연환기 시간</strong> 추정 — 창문 개방 방식 + 바람 세기로 1회 이상 공기 교체 시간 계산.
+              </div>
 
               <div className={styles.infoBox}>
                 {window.recommendation}
@@ -472,39 +482,43 @@ export default function VentilationClient() {
       {/* ─── 탭 5: CO₂ ─── */}
       {tab === 'co2' && main && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>CO₂ 위험도 추정</strong> — 인원·체류 시간·활동 수준·환기량으로 실내 CO₂ 농도를 추정합니다.
-            정확한 측정은 CO₂ 센서 사용을 권장하며 본 결과는 ±50% 오차가 가능합니다.
-          </div>
-
-          <div className={styles.fieldRow}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="ventilation-time">체류 시간 — {co2Duration}분</label>
-              <input id="ventilation-time" className={styles.slider} type="range"
-                min="10" max="240" step="10"
-                value={co2Duration} onChange={e => setCo2Duration(parseInt(e.target.value, 10))} />
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="ventilation-f7">환기량 ({co2Airflow === 0 ? '무환기' : `${co2Airflow}㎥/h`})</label>
-              <input id="ventilation-f7" className={styles.slider} type="range"
-                min="0" max="500" step="10"
-                value={co2Airflow} onChange={e => setCo2Airflow(parseInt(e.target.value, 10))} />
-            </div>
-          </div>
-
           <div className={styles.card}>
-            <span className={styles.cardLabel} id="ventilation-activity-label">활동 수준</span>
-            <div className={styles.optionRow5} role="group" aria-labelledby="ventilation-activity-label">
-              {CO2_BY_ACTIVITY.map(a => (
-                <button key={a.id}
-                  type="button" aria-pressed={co2Activity === a.id}
-                  className={`${styles.optionBtn} ${co2Activity === a.id ? styles.optionActive : ''}`}
-                  onClick={() => setCo2Activity(a.id)}>
-                  {a.name}
-                  <br />
-                  <small style={{ fontSize: 13, opacity: 0.7 }}>{a.co2LperHour}L/h</small>
-                </button>
-              ))}
+            <div className={styles.sliderPair}>
+              <div className={styles.field}>
+                <div className={styles.secHead}>
+                  <label className={styles.secLabel} htmlFor="ventilation-time">체류 시간</label>
+                  <span className={styles.secValue}>{co2Duration}분</span>
+                </div>
+                <input id="ventilation-time" className={styles.slider} type="range"
+                  min="10" max="240" step="10"
+                  value={co2Duration} onChange={e => setCo2Duration(parseInt(e.target.value, 10))} />
+              </div>
+              <div className={styles.field}>
+                <div className={styles.secHead}>
+                  <label className={styles.secLabel} htmlFor="ventilation-f7">환기량</label>
+                  <span className={styles.secValue}>{co2Airflow === 0 ? '무환기' : `${co2Airflow}㎥/h`}</span>
+                </div>
+                <input id="ventilation-f7" className={styles.slider} type="range"
+                  min="0" max="500" step="10"
+                  value={co2Airflow} onChange={e => setCo2Airflow(parseInt(e.target.value, 10))} />
+              </div>
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel} id="ventilation-activity-label">활동 수준</span>
+                <span className={styles.secValue}>1인당 {activitySel.co2LperHour}L/h</span>
+              </div>
+              <div className={styles.optionRow5} role="group" aria-labelledby="ventilation-activity-label">
+                {CO2_BY_ACTIVITY.map(a => (
+                  <button key={a.id}
+                    type="button" aria-pressed={co2Activity === a.id}
+                    className={`${styles.optionBtn} ${co2Activity === a.id ? styles.optionActive : ''}`}
+                    onClick={() => setCo2Activity(a.id)}>
+                    {a.name}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -528,6 +542,11 @@ export default function VentilationClient() {
                   </div>
                 </div>
               </ResultBand>
+
+              <div className={styles.disclaimer}>
+                <strong>CO₂ 위험도 추정</strong> — 인원·체류 시간·활동 수준·환기량으로 실내 CO₂ 농도를 추정합니다.
+                정확한 측정은 CO₂ 센서 사용을 권장하며 본 결과는 ±50% 오차가 가능합니다.
+              </div>
 
               <div className={styles.card}>
                 <span className={styles.cardLabel}>CO₂ 농도별 영향</span>
