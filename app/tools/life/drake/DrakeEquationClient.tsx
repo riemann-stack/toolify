@@ -576,6 +576,9 @@ function CountUp({ value }: { value: number }) {
 }
 
 /* ──────────────────────── 은하 SVG ──────────────────────── */
+/* 좌표는 소수 둘째 자리로 — Math.cos·sin 끝자리가 서버(Node)와 브라우저에서 달라 하이드레이션 불일치가 났다 */
+const r2 = (n: number) => Math.round(n * 100) / 100
+
 function Galaxy({ highlightCount }: { highlightCount: number }) {
   const gradId = `galaxyCore-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   // 씨드 고정 — 별 위치가 재렌더마다 변하지 않도록
@@ -606,7 +609,7 @@ function Galaxy({ highlightCount }: { highlightCount: number }) {
         y = 150 + Math.sin(th) * r
       }
       s.push({
-        x, y,
+        x: r2(x), y: r2(y),
         r: 0.4 + rand() * 1.0,
         o: 0.3 + rand() * 0.5,
       })
@@ -626,8 +629,8 @@ function Galaxy({ highlightCount }: { highlightCount: number }) {
 
   // 태양 위치 (은하 중심에서 약 26,000광년 / 50,000 = 0.52)
   // viewBox 300 기준, 중심(150,150)에서 0.52 × 130 ≈ 67.6 떨어진 위치
-  const SUN_X = 150 + Math.cos(Math.PI * 0.7) * 67.6  // ≈ 109.3
-  const SUN_Y = 150 + Math.sin(Math.PI * 0.7) * 67.6  // ≈ 204.7
+  const SUN_X = r2(150 + Math.cos(Math.PI * 0.7) * 67.6)  // ≈ 109.3
+  const SUN_Y = r2(150 + Math.sin(Math.PI * 0.7) * 67.6)  // ≈ 204.7
   const RADIO_RANGE_R = 8  // 시각적 강조 (실제 100ly는 너무 작음)
 
   // 가장 가까운 강조 별 (태양 기준)
