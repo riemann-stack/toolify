@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import s from './severance.module.css'
 import {
   PENSIONS,
@@ -53,6 +54,8 @@ export default function SeveranceClient() {
   }, [])
   const [weekHours, setWeekHours] = useState('40')
   const [dailyHours, setDailyHours] = useState('8')
+  /* 소정 근로시간 접는 칸 — 기본값(주 40·하루 8)이 아니게 복원되면 펼쳐 둔다 */
+  const [hoursOpen, setHoursOpen] = useState(false)
 
   /* 월별 임금 (3구간) */
   const [m1Base, setM1Base] = useState('250')
@@ -91,6 +94,7 @@ export default function SeveranceClient() {
       if (isValidIso(j.endIso)) setEndIso(j.endIso)
       if (isNumStr(j.weekHours)) setWeekHours(j.weekHours)
       if (isNumStr(j.dailyHours)) setDailyHours(j.dailyHours)
+      if ((isNumStr(j.weekHours) && j.weekHours !== '40') || (isNumStr(j.dailyHours) && j.dailyHours !== '8')) setHoursOpen(true)
       if (isNumStr(j.m1Base)) setM1Base(j.m1Base)
       if (isNumStr(j.m2Base)) setM2Base(j.m2Base)
       if (isNumStr(j.m3Base)) setM3Base(j.m3Base)
@@ -206,24 +210,6 @@ export default function SeveranceClient() {
         사용 안내 이 계산기는 <strong>입력값 기준 모의계산</strong>이며, 실제 퇴직금은 임금 항목·해석·회사 정산에 따라 달라질 수 있습니다. 평균임금·통상임금 판단은 노무사 영역입니다. 퇴직소득세는 <strong>2023년 개정 세법</strong> 기준이며, 매년 변동될 수 있습니다.
       </Disclaimer>
 
-      {/* 저장 안내 + 초기화 */}
-      <div className={s.card}>
-        <p className={s.helpText} style={{ margin: 0 }}>
-          입력한 입사·퇴사일·급여·상여·연차 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제 시 사라지며, 공용 PC라면 사용 후 초기화하세요.
-        </p>
-        <button
-          type="button"
-          onClick={resetAll}
-          style={{
-            marginTop: 10, padding: '8px 16px', fontSize: 15, fontWeight: 600,
-            background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-s)', cursor: 'pointer',
-          }}
-        >
-          입력값 초기화
-        </button>
-      </div>
-
       {/* 탭 */}
       <div className={`${s.tabs} ${s.tabs4}`} role="tablist" aria-label="퇴직금 계산 탭">
         {([
@@ -245,39 +231,188 @@ export default function SeveranceClient() {
         ))}
       </div>
 
-      {/* 공통: 입사일·퇴사일·근로시간 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>근무 기간 · 소정 근로시간</span>
-        <div className={s.row2}>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="severance-f1">입사일</label>
-            <input id="severance-f1" type="date" className={s.input} value={startIso} onChange={(e) => setStartIso(e.target.value)} />
+      {/* 입력 카드 한 장 — 근무 기간(공통) + 탭별 입력, 칸 사이 구분선 */}
+      <div className={`${s.card} ${s.inputCard}`}>
+        <div className={s.sec}>
+          <span className={s.cardLabel}>근무 기간 · 소정 근로시간</span>
+          <div className={`${s.row2} ${s.pair}`}>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="severance-f1">입사일</label>
+              <input id="severance-f1" type="date" className={s.input} value={startIso} onChange={(e) => setStartIso(e.target.value)} />
+            </div>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="severance-f2">퇴사일</label>
+              <input id="severance-f2" type="date" className={s.input} value={endIso} onChange={(e) => setEndIso(e.target.value)} />
+            </div>
           </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="severance-f2">퇴사일</label>
-            <input id="severance-f2" type="date" className={s.input} value={endIso} onChange={(e) => setEndIso(e.target.value)} />
+          <div className={s.helpText}>
+            {datesValid ? (
+              <>
+                재직일수: <strong className={s.cellAccent}>{eligibility.daysWorked.toLocaleString()}일</strong>
+                {' · '}<strong>{eligibility.yearsRaw.toFixed(2)}년</strong>
+              </>
+            ) : (
+              <>입사일과 퇴사일을 입력하면 재직일수가 계산됩니다</>
+            )}
           </div>
+          <details className={`ui-opts ${s.opts}`} open={hoursOpen} onToggle={(e) => setHoursOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">소정 근로시간</span>
+              <span className="ui-optsV"><b>주 {weekHours || '—'}시간</b> · <b>하루 {dailyHours || '—'}시간</b></span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.row2}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-time">주 소정 근로시간 (시간)</label>
+                  <input id="severance-time" type="number" inputMode="decimal" className={s.input} value={weekHours} onChange={(e) => setWeekHours(e.target.value)} min={1} max={70} step={1} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-time-2">1일 소정 근로시간 (시간)</label>
+                  <input id="severance-time-2" type="number" inputMode="decimal" className={s.input} value={dailyHours} onChange={(e) => setDailyHours(e.target.value)} min={1} max={12} step={0.5} />
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
-        <div className={s.row2}>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="severance-time">주 소정 근로시간 (시간)</label>
-            <input id="severance-time" type="number" inputMode="decimal" className={s.input} value={weekHours} onChange={(e) => setWeekHours(e.target.value)} min={1} max={70} step={1} />
+
+        {/* 탭 1 입력 — 3개월 급여는 한 표(행: 달, 열: 기본급 · 고정수당) */}
+        {datesValid && tab === 'calc' && (
+          <>
+            <div className={s.sec}>
+              <span className={s.cardLabel}>퇴사 직전 3개월 급여 (만원)</span>
+              <div className={s.monthTable}>
+                <span className={s.mtHead} aria-hidden="true" />
+                <span className={s.mtHead} aria-hidden="true">기본급</span>
+                <span className={s.mtHead} aria-hidden="true">고정수당<small>식대·교통 등</small></span>
+                {['3개월 전', '2개월 전', '직전 1개월'].map((mLabel, i) => {
+                  const baseGetter = [m1Base, m2Base, m3Base][i]
+                  const baseSetter = [setM1Base, setM2Base, setM3Base][i]
+                  const allowGetter = [m1Allow, m2Allow, m3Allow][i]
+                  const allowSetter = [setM1Allow, setM2Allow, setM3Allow][i]
+                  return (
+                    <Fragment key={i}>
+                      <span className={s.mtRow} aria-hidden="true">{mLabel}</span>
+                      <div>
+                        <label className="srOnly" htmlFor={`severance-m${i + 1}-base`}>{mLabel} 급여 — 기본급 (만원)</label>
+                        <input id={`severance-m${i + 1}-base`} type="number" inputMode="decimal" className={s.input} value={baseGetter} onChange={(e) => baseSetter(e.target.value)} min={0} max={5000} step={1} />
+                      </div>
+                      <div>
+                        <label className="srOnly" htmlFor={`severance-m${i + 1}-allow`}>{mLabel} 급여 — 고정수당 (식대·교통 등, 만원)</label>
+                        <input id={`severance-m${i + 1}-allow`} type="number" inputMode="decimal" className={s.input} value={allowGetter} onChange={(e) => allowSetter(e.target.value)} min={0} max={500} step={1} />
+                      </div>
+                    </Fragment>
+                  )
+                })}
+              </div>
+              <p className={s.helpLine}>
+                <span className={s.nw}>평균임금 산정기간 <strong className={s.cellAccent}>{period.days}일</strong></span>{' '}
+                <span className={s.nw}>({fmtDate(period.start)} ~ {fmtDate(period.end)})</span>
+              </p>
+            </div>
+
+            <div className={s.sec}>
+              <span className={s.cardLabel}>상여금 · 연차수당 (만원)</span>
+              <div className={`${s.row2} ${s.pair}`}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-f5">최근 1년 상여금 총액<span className="srOnly"> (만원)</span></label>
+                  <input id="severance-f5" type="number" inputMode="decimal" className={s.input} value={yearlyBonus} onChange={(e) => setYearlyBonus(e.target.value)} min={0} max={20000} step={10} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-f6">미사용 연차수당<span className="srOnly"> (만원)</span></label>
+                  <input id="severance-f6" type="number" inputMode="decimal" className={s.input} value={unusedLeave} onChange={(e) => setUnusedLeave(e.target.value)} min={0} max={5000} step={10} />
+                </div>
+              </div>
+              <p className={s.helpLine}>상여금·연차수당은 × 3/12 만큼 평균임금에 반영</p>
+            </div>
+          </>
+        )}
+
+        {/* 탭 2 입력 */}
+        {datesValid && tab === 'compare' && (
+          <div className={s.sec}>
+            <div className={s.field}>
+              <label className={`${s.fieldLabel} ${s.labelSub}`} htmlFor="severance-f7">월 통상임금 (만원)<small>기본급 + 고정수당 + 정기상여금÷12</small></label>
+              <input id="severance-f7" type="number" inputMode="decimal" className={s.input} value={monthlyOrdinary} onChange={(e) => setMonthlyOrdinary(e.target.value)} min={0} max={5000} step={1} />
+            </div>
           </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="severance-time-2">1일 소정 근로시간 (시간)</label>
-            <input id="severance-time-2" type="number" inputMode="decimal" className={s.input} value={dailyHours} onChange={(e) => setDailyHours(e.target.value)} min={1} max={12} step={0.5} />
+        )}
+
+        {/* 탭 3 입력 */}
+        {datesValid && tab === 'sim' && (
+          <div className={s.sec}>
+            <span className={s.cardLabel}>퇴사일 ±90일 슬라이더</span>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="severance-sim">현재 퇴사일 ({fmtDate(endDate)}) 기준 ±일</label>
+              <input
+                id="severance-sim"
+                type="range"
+                min={-30}
+                max={90}
+                step={1}
+                value={simOffset}
+                onChange={(e) => setSimOffset(parseInt(e.target.value))}
+                className={s.slider}
+                aria-label="퇴사일 조정 (일)"
+                aria-valuetext={`${simOffset > 0 ? `+${simOffset}` : simOffset}일 (${fmtDate(addDays(endDate, simOffset))})`}
+              />
+              <div className={s.helpText}>
+                슬라이더 위치: <strong className={s.cellAccent}>{simOffset > 0 ? `+${simOffset}` : simOffset}일</strong>
+                {' '}(퇴사일 → {fmtDate(addDays(endDate, simOffset))})
+              </div>
+            </div>
           </div>
-        </div>
-        <div className={s.helpText}>
-          {datesValid ? (
-            <>
-              재직일수: <strong className={s.cellAccent}>{eligibility.daysWorked.toLocaleString()}일</strong>
-              {' · '}<strong>{eligibility.yearsRaw.toFixed(2)}년</strong>
-            </>
-          ) : (
-            <>입사일과 퇴사일을 입력하면 재직일수가 계산됩니다</>
-          )}
-        </div>
+        )}
+
+        {/* 탭 4 입력 */}
+        {datesValid && tab === 'total' && (
+          <>
+            <div className={s.sec}>
+              <span className={s.cardLabel}>퇴직 제도 모드</span>
+              <div className={`${s.pillRow} ${s.pillGrid}`} role="group" aria-label="퇴직 제도 모드 선택">
+                {PENSIONS.map((p) => (
+                  <button
+                    key={p.id}
+                    className={`${s.pill} ${pensionMode === p.id ? s.pillActive : ''}`}
+                    onClick={() => setPensionMode(p.id)}
+                    type="button"
+                    title={p.desc}
+                    aria-pressed={pensionMode === p.id}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+              <p className={s.helpLine}>
+                {PENSIONS.find((p) => p.id === pensionMode)!.desc}
+              </p>
+            </div>
+
+            <div className={s.sec}>
+              <span className={s.cardLabel}>마지막 월급·수당·공제 (만원)</span>
+              <div className={`${s.row2} ${s.pair}`}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-salary">마지막 월급 (실수령)<span className="srOnly"> (만원)</span></label>
+                  <input id="severance-salary" type="number" inputMode="decimal" className={s.input} value={lastSalary} onChange={(e) => setLastSalary(e.target.value)} min={0} max={5000} step={10} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-f9">미사용 연차수당<span className="srOnly"> (만원)</span></label>
+                  <input id="severance-f9" type="number" inputMode="decimal" className={s.input} value={extraLeave} onChange={(e) => setExtraLeave(e.target.value)} min={0} max={5000} step={10} />
+                </div>
+              </div>
+              <div className={`${s.row2} ${s.pair} ${s.pairNext}`}>
+                <div className={s.field}>
+                  <label className={`${s.fieldLabel} ${s.labelSub}`} htmlFor="severance-f10">4대보험 정산<span className="srOnly"> (만원)</span><small>환급은 음수</small></label>
+                  <input id="severance-f10" type="number" inputMode="decimal" className={s.input} value={insuranceAdj} onChange={(e) => setInsuranceAdj(e.target.value)} min={-200} max={500} step={1} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="severance-f11">기타 공제<span className="srOnly"> (만원)</span></label>
+                  <input id="severance-f11" type="number" inputMode="decimal" className={s.input} value={otherDeduct} onChange={(e) => setOtherDeduct(e.target.value)} min={0} max={500} step={1} />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* 적격성 경고 — 날짜가 유효할 때만 판정 (NaN 비교는 자격 충족으로 오판됨) */}
@@ -305,74 +440,6 @@ export default function SeveranceClient() {
       {/* ════════ 탭 1: 퇴직금 계산 ════════ */}
       {datesValid && tab === 'calc' && (
         <>
-          {/* 산정기간 자동 표시 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>평균임금 산정기간 (퇴사 전 3개월)</span>
-            <div className={s.periodBox}>
-              <p>
-                기간: <strong>{fmtDate(period.start)}</strong> ~ <strong>{fmtDate(period.end)}</strong>
-              </p>
-              <p>
-                총일수: <strong className={s.cellAccent}>{period.days}일</strong>
-              </p>
-            </div>
-            <p className={s.helpText}>
-              퇴직금 계산은 퇴사 전 3개월의 임금 총액을 총일수로 나눈 1일 평균임금이 기준입니다.
-              월마다 89~92일로 다르니 자동 계산이 안전.
-            </p>
-          </div>
-
-          {/* 월별 임금 입력 — 퇴사 직전 3개월 급여 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>퇴사 직전 3개월 급여</span>
-            <div className={s.monthGrid}>
-              {['3개월 전', '2개월 전', '직전 1개월'].map((mLabel, i) => {
-                const baseGetter = [m1Base, m2Base, m3Base][i]
-                const baseSetter = [setM1Base, setM2Base, setM3Base][i]
-                const allowGetter = [m1Allow, m2Allow, m3Allow][i]
-                const allowSetter = [setM1Allow, setM2Allow, setM3Allow][i]
-                return (
-                  <div key={i} className={s.monthCard}>
-                    <p className={s.monthLabel}>{mLabel} 급여</p>
-                    <div className={s.field}>
-                      <label className={s.fieldLabel} htmlFor={`severance-m${i + 1}-base`}>
-                        기본급 (만원)<span className="srOnly"> — {mLabel}</span>
-                      </label>
-                      <input id={`severance-m${i + 1}-base`} type="number" inputMode="decimal" className={s.input} value={baseGetter} onChange={(e) => baseSetter(e.target.value)} min={0} max={5000} step={1} />
-                    </div>
-                    <div className={s.field}>
-                      <label className={s.fieldLabel} htmlFor={`severance-m${i + 1}-allow`}>
-                        고정수당 (식대·교통 등, 만원)<span className="srOnly"> — {mLabel}</span>
-                      </label>
-                      <input id={`severance-m${i + 1}-allow`} type="number" inputMode="decimal" className={s.input} value={allowGetter} onChange={(e) => allowSetter(e.target.value)} min={0} max={500} step={1} />
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-            <p className={s.helpText}>
-              퇴사 직전 3개월의 월 급여를 각각 입력하세요 (월급제는 월 급여 그대로).
-              평균임금 = (3개월 급여 합 + 상여·연차 환산) ÷ 산정기간 {period.days}일.
-              산정기간이 달력상 4개월에 걸쳐도 3개월치 급여로 계산합니다.
-            </p>
-          </div>
-
-          <div className={s.card}>
-            <span className={s.cardLabel}>상여금 · 연차수당</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-f5">최근 1년 상여금 총액 (만원)</label>
-                <input id="severance-f5" type="number" inputMode="decimal" className={s.input} value={yearlyBonus} onChange={(e) => setYearlyBonus(e.target.value)} min={0} max={20000} step={10} />
-                <p className={s.helpText}>상여금 × 3/12 만큼 평균임금에 반영</p>
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-f6">미사용 연차수당 (만원)</label>
-                <input id="severance-f6" type="number" inputMode="decimal" className={s.input} value={unusedLeave} onChange={(e) => setUnusedLeave(e.target.value)} min={0} max={5000} step={10} />
-                <p className={s.helpText}>연차수당 × 3/12 만큼 평균임금에 반영</p>
-              </div>
-            </div>
-          </div>
-
           {/* 메인 결과 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status" aria-label="예상 퇴직금">
@@ -422,6 +489,14 @@ export default function SeveranceClient() {
               평균임금({fmt(dailyAvgWage * 10000, 0)}원) {dailyAvgWage >= dailyOrdWage ? '≥' : '<'} 통상임금({fmt(dailyOrdWage * 10000, 0)}원)
               → <strong>{appliedReason}</strong> (근로기준법 §2)
             </div>
+            {/* 입력 칸 사이에 있던 산정 방법 설명 — 결과 뒤로 */}
+            <p className={s.helpText}>
+              퇴직금 계산은 퇴사 전 3개월의 임금 총액을 총일수로 나눈 1일 평균임금이 기준입니다.
+              월마다 89~92일로 다르니 자동 계산이 안전.
+              퇴사 직전 3개월의 월 급여를 각각 입력하세요 (월급제는 월 급여 그대로).
+              평균임금 = (3개월 급여 합 + 상여·연차 환산) ÷ 산정기간 {period.days}일.
+              산정기간이 달력상 4개월에 걸쳐도 3개월치 급여로 계산합니다.
+            </p>
           </div>
 
           {/* 퇴직소득세 상세 */}
@@ -455,15 +530,21 @@ export default function SeveranceClient() {
       {/* ════════ 탭 2: 평균 vs 통상 비교 ════════ */}
       {datesValid && tab === 'compare' && (
         <>
-          <div className={s.card}>
-            <span className={s.cardLabel}>월 통상임금 입력</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="severance-f7">월 통상임금 (기본급 + 고정수당 + 정기상여금÷12, 만원)</label>
-              <input id="severance-f7" type="number" inputMode="decimal" className={s.input} value={monthlyOrdinary} onChange={(e) => setMonthlyOrdinary(e.target.value)} min={0} max={5000} step={1} />
-              <p className={s.helpText}>
-                통상임금 = 소정근로 대가로 정기적·일률적으로 지급하기로 정한 임금 — 기본급·고정수당(직책수당·식대 등)에 정기상여금 연액÷12를 더합니다. 재직조건이 붙어도 포함(대법원 2024.12.19. 2020다247190 전원합의체), 성과급·연장수당은 제외
-              </p>
-            </div>
+          <div className={`${s.hero} ui-receipt`}>
+            <p className={s.heroLabel}>적용 결과</p>
+            <p className={s.heroValue}>
+              {/* 문장 결과 — 결과 숫자 서체(DM Mono)가 아닌 본문 서체, 줄은 괄호 앞에서만 */}
+              <strong className={s.heroText} style={{ color: 'var(--accent)' }}>
+                {appliedReason.split(' (').map((part, i) => (
+                  <Fragment key={i}>{i > 0 && ' '}<span className={s.nw}>{i > 0 ? `(${part}` : part}</span></Fragment>
+                ))}
+              </strong>
+            </p>
+            <p className={s.heroSub}>
+              {dailyAvgWage >= dailyOrdWage
+                ? '평균임금이 통상임금 이상이라 평균임금이 적용됩니다.'
+                : <>계산된 평균임금이 통상임금보다 낮아, 통상임금을 평균임금으로 봅니다 <span className={s.nw}>(근로기준법 §2).</span></>}
+            </p>
           </div>
 
           <div className={s.compareGrid}>
@@ -496,18 +577,6 @@ export default function SeveranceClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>적용 결과</p>
-            <p className={s.heroValue}>
-              <strong style={{ color: 'var(--accent)' }}>{appliedReason}</strong>
-            </p>
-            <p className={s.heroSub}>
-              {dailyAvgWage >= dailyOrdWage
-                ? '평균임금이 통상임금 이상이라 평균임금이 적용됩니다.'
-                : '계산된 평균임금이 통상임금보다 낮아, 통상임금을 평균임금으로 봅니다 (근로기준법 §2).'}
-            </p>
-          </div>
-
           <div className={s.warnCard}>
             <strong>평균임금 vs 통상임금</strong>
             <p>
@@ -515,7 +584,9 @@ export default function SeveranceClient() {
               → 근로자에게 유리한 큰 금액 적용 원칙.<br />
               <br />
               일반적으로 성과급·연장근로수당 같은 변동급이 많은 직장은 평균임금이 더 크지만,
-              고정급(정기상여금 포함) 위주라면 통상임금이 더 클 수 있어요.
+              고정급(정기상여금 포함) 위주라면 통상임금이 더 클 수 있어요.<br />
+              <br />
+              통상임금 = 소정근로 대가로 정기적·일률적으로 지급하기로 정한 임금 — 기본급·고정수당(직책수당·식대 등)에 정기상여금 연액÷12를 더합니다. 재직조건이 붙어도 포함(대법원 2024.12.19. 2020다247190 전원합의체), 성과급·연장수당은 제외
             </p>
           </div>
         </>
@@ -524,29 +595,6 @@ export default function SeveranceClient() {
       {/* ════════ 탭 3: 퇴사일 시뮬레이터 ════════ */}
       {datesValid && tab === 'sim' && (
         <>
-          <div className={s.card}>
-            <span className={s.cardLabel}>퇴사일 ±90일 슬라이더</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="severance-sim">현재 퇴사일 ({fmtDate(endDate)}) 기준 ±일</label>
-              <input
-                id="severance-sim"
-                type="range"
-                min={-30}
-                max={90}
-                step={1}
-                value={simOffset}
-                onChange={(e) => setSimOffset(parseInt(e.target.value))}
-                className={s.slider}
-                aria-label="퇴사일 조정 (일)"
-                aria-valuetext={`${simOffset > 0 ? `+${simOffset}` : simOffset}일 (${fmtDate(addDays(endDate, simOffset))})`}
-              />
-              <div className={s.helpText}>
-                슬라이더 위치: <strong className={s.cellAccent}>{simOffset > 0 ? `+${simOffset}` : simOffset}일</strong>
-                {' '}(퇴사일 → {fmtDate(addDays(endDate, simOffset))})
-              </div>
-            </div>
-          </div>
-
           <SimChart points={simData} highlight={simOffset} />
 
           {/* 마일스톤 */}
@@ -570,8 +618,8 @@ export default function SeveranceClient() {
           {/* 비교표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>퇴사일별 비교 (±5/15/30일)</span>
-            <div className={s.tableScroll}>
-              <table className={s.detailTable}>
+            <div className={`tableScroll ${s.tableScroll}`}>
+              <table className={`${s.detailTable} ${s.wideTable}`}>
                 <thead>
                   <tr>
                     <th scope="col">퇴사일</th>
@@ -617,27 +665,6 @@ export default function SeveranceClient() {
       {/* ════════ 탭 4: 퇴사월 총 입금액 ════════ */}
       {datesValid && tab === 'total' && (
         <>
-          <div className={s.card}>
-            <span className={s.cardLabel}>퇴직 제도 모드</span>
-            <div className={s.pillRow} role="group" aria-label="퇴직 제도 모드 선택">
-              {PENSIONS.map((p) => (
-                <button
-                  key={p.id}
-                  className={`${s.pill} ${pensionMode === p.id ? s.pillActive : ''}`}
-                  onClick={() => setPensionMode(p.id)}
-                  type="button"
-                  title={p.desc}
-                  aria-pressed={pensionMode === p.id}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            <div className={s.tipBox}>
-              {PENSIONS.find((p) => p.id === pensionMode)!.desc}
-            </div>
-          </div>
-
           {pensionMode === 'dc' && (
             <div className={s.warnCardStrong}>
               <strong>DC형은 별도 계산 필요</strong>
@@ -650,37 +677,15 @@ export default function SeveranceClient() {
             </div>
           )}
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>마지막 월급·수당·공제</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-salary">마지막 월급 (실수령, 만원)</label>
-                <input id="severance-salary" type="number" inputMode="decimal" className={s.input} value={lastSalary} onChange={(e) => setLastSalary(e.target.value)} min={0} max={5000} step={10} />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-f9">미사용 연차수당 (만원)</label>
-                <input id="severance-f9" type="number" inputMode="decimal" className={s.input} value={extraLeave} onChange={(e) => setExtraLeave(e.target.value)} min={0} max={5000} step={10} />
-              </div>
-            </div>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-f10">4대보험 정산 (만원, 환급은 음수)</label>
-                <input id="severance-f10" type="number" inputMode="decimal" className={s.input} value={insuranceAdj} onChange={(e) => setInsuranceAdj(e.target.value)} min={-200} max={500} step={1} />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="severance-f11">기타 공제 (만원)</label>
-                <input id="severance-f11" type="number" inputMode="decimal" className={s.input} value={otherDeduct} onChange={(e) => setOtherDeduct(e.target.value)} min={0} max={500} step={1} />
-              </div>
-            </div>
-          </div>
-
           <div className={`${s.hero} ui-receipt`}>
             <p className={s.heroLabel}>퇴사월 총 입금 예상액</p>
             <p className={s.heroValue}>
               <strong><RollingNumber value={fmtMan(totalDeposit)} /></strong>
             </p>
             <p className={s.heroSub}>
-              퇴직금 + 마지막 월급 + 연차수당 - 4대보험 - 기타 공제
+              <span className={s.nw}>퇴직금 + 마지막 월급</span>{' '}
+              <span className={s.nw}>+ 연차수당</span>{' '}
+              <span className={s.nw}>- 4대보험 - 기타 공제</span>
             </p>
           </div>
 
@@ -727,6 +732,24 @@ export default function SeveranceClient() {
           </div>
         </>
       )}
+
+      {/* 저장 안내 + 초기화 — 입력 전에 읽을 필요가 없어 결과 뒤로 */}
+      <div className={s.card}>
+        <p className={s.helpText} style={{ margin: 0 }}>
+          입력한 입사·퇴사일·급여·상여·연차 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제 시 사라지며, 공용 PC라면 사용 후 초기화하세요.
+        </p>
+        <button
+          type="button"
+          onClick={resetAll}
+          style={{
+            marginTop: 10, padding: '8px 16px', fontSize: 15, fontWeight: 600,
+            background: 'var(--bg3)', color: 'var(--text)', border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-s)', cursor: 'pointer',
+          }}
+        >
+          입력값 초기화
+        </button>
+      </div>
 
       {/* 크로스링크 */}
       <Link href="/tools/finance/savings" className={s.crossLink}>
