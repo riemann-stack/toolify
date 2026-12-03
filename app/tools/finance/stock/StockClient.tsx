@@ -22,6 +22,7 @@ import {
   parseAmount,
 } from './stockUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabId = 'main' | 'reverse' | 'dca' | 'recovery' | 'compare'
 
@@ -47,6 +48,9 @@ export default function StockClient() {
 
   /* ── 종목 비중 ── */
   const [totalAssets, setTotalAssets] = useState('')   // 만원 (선택)
+
+  /* ── 증권사 수수료 접는 칸 (휴대폰 입력 줄이기 2026-12) ── */
+  const [brokerOpen, setBrokerOpen] = useState(false)
 
   /* ── 탭1: 메인 ── */
   const [inputMode, setInputMode] = useState<'shares' | 'amount' | 'slider'>('slider')
@@ -391,83 +395,20 @@ export default function StockClient() {
         ))}
       </div>
 
-      {/* 공통 기본 입력 */}
-      <div className={styles.threeCol}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-avg">기존 평단가</label>
-          <div className={styles.inputRow}>
-            <input id="stock-avg" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
-              value={currentAvg} onChange={e => setCurrentAvg(e.target.value)} />
-            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-shares">보유 수량</label>
-          <div className={styles.inputRow}>
-            <input id="stock-shares" className={styles.numInput} type="number" inputMode="numeric"
-              value={currentShares} onChange={e => setCurrentShares(e.target.value)} />
-            <span className={styles.unit}>주</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-price">현재 주가</label>
-          <div className={styles.inputRow}>
-            <input id="stock-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
-              value={currentPrice} onChange={e => setCurrentPrice(e.target.value)} />
-            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
-          </div>
-          <div className={styles.chips}>
-            {PRICE_PRESETS.map(p => (
-              <button key={p} type="button" aria-pressed={currentPrice === String(p)}
-                className={`${styles.chip} ${currentPrice === String(p) ? styles.chipActive : ''}`}
-                onClick={() => setCurrentPrice(String(p))}
-              >{(p / 1000).toLocaleString()}천</button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 손실률 표시 + 분할 추천 */}
-      {validBase && (
-        <div className={`${styles.infoBox}`}>
-          <strong>현재 손실률 {formatPct(baseLossPct)}</strong> · {dcaReco.desc}
-        </div>
-      )}
-
-      {/* 증권사 + 미국주식 토글 */}
+      {/* 공통 기본 입력 — 카드 한 장(휴대폰 입력 줄이기 2026-12): 시장 → 평단·수량·현재가 → 증권사 수수료(접기) */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>증권사 / 시장</div>
-        <div className={styles.optionRow5} role="group" aria-label="증권사 선택">
-          {KOREA_BROKER_FEES.slice(0, 8).map(b => (
-            <button key={b.id} type="button" aria-pressed={brokerId === b.id}
-              className={`${styles.optionBtn} ${brokerId === b.id ? styles.optionActive : ''}`}
-              onClick={() => setBrokerId(b.id)}
-            >{b.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{b.rate}%</span></button>
-          ))}
-          <button type="button" aria-pressed={brokerId === 'custom'}
-            className={`${styles.optionBtn} ${brokerId === 'custom' ? styles.optionActive : ''}`}
-            onClick={() => setBrokerId('custom')}
-          >직접 입력</button>
-        </div>
-        {brokerId === 'custom' && (
-          <div className={styles.inputRow} style={{ marginTop: 10 }}>
-            <input id="stock-custom-fee" aria-label="매수 수수료율 직접 입력 (%)" className={styles.numInput} type="number" inputMode="decimal" step={0.001}
-              value={customFee} onChange={e => setCustomFee(e.target.value)} />
-            <span className={styles.unit}>%</span>
-          </div>
-        )}
-        <div className={styles.toggleRow} style={{ marginTop: 12 }}>
+        <div className={styles.toggleRow} role="group" aria-label="시장">
           <button type="button" aria-pressed={!isUsStock}
             className={`${styles.toggleBtn} ${!isUsStock ? styles.toggleActive : ''}`}
             onClick={() => setIsUsStock(false)}
-          >한국 주식 (거래세 0.20%)</button>
+          >한국 주식{' '}<small>거래세 {(KR_TRANSACTION_TAX_RATE * 100).toFixed(2)}%</small></button>
           <button type="button" aria-pressed={isUsStock}
             className={`${styles.toggleBtn} ${isUsStock ? styles.toggleActive : ''}`}
             onClick={() => setIsUsStock(true)}
-          >미국 주식 (환율 + 양도세)</button>
+          >미국 주식{' '}<small>환율 + 양도세</small></button>
         </div>
         {isUsStock && (
-          <div className={styles.twoCol} style={{ marginTop: 10 }}>
+          <div className={`${styles.twoCol} ${styles.pair} ${styles.gapTop}`}>
             <div>
               <label className={styles.cardLabel} htmlFor="stock-buy-fx">매수 시 환율</label>
               <div className={styles.inputRow}>
@@ -486,6 +427,77 @@ export default function StockClient() {
             </div>
           </div>
         )}
+
+        <div className={`${styles.twoCol} ${styles.pair} ${styles.gapTop}`}>
+          <div>
+            <label className={styles.cardLabel} htmlFor="stock-avg">기존 평단가</label>
+            <div className={styles.inputRow}>
+              <input id="stock-avg" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
+                value={currentAvg} onChange={e => setCurrentAvg(e.target.value)} />
+              <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
+            </div>
+          </div>
+          <div>
+            <label className={styles.cardLabel} htmlFor="stock-shares">보유 수량</label>
+            <div className={styles.inputRow}>
+              <input id="stock-shares" className={styles.numInput} type="number" inputMode="numeric"
+                value={currentShares} onChange={e => setCurrentShares(e.target.value)} />
+              <span className={styles.unit}>주</span>
+            </div>
+          </div>
+        </div>
+        <div className={styles.gapTop}>
+          <label className={styles.cardLabel} htmlFor="stock-price">현재 주가</label>
+          <div className={styles.inputRow}>
+            <input id="stock-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
+              value={currentPrice} onChange={e => setCurrentPrice(e.target.value)} />
+            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
+          </div>
+          <div className={styles.chips}>
+            {PRICE_PRESETS.map(p => (
+              <button key={p} type="button" aria-pressed={currentPrice === String(p)}
+                className={`${styles.chip} ${currentPrice === String(p) ? styles.chipActive : ''}`}
+                onClick={() => setCurrentPrice(String(p))}
+              >{(p / 1000).toLocaleString()}천</button>
+            ))}
+          </div>
+        </div>
+
+        {/* 손실률 + 분할 추천 — 한 줄 */}
+        {validBase && (
+          <p className={styles.lossLine}>
+            <strong>현재 손실률 {formatPct(baseLossPct)}</strong> · {dcaReco.desc}
+          </p>
+        )}
+
+        <details className={`ui-opts ${styles.opts}`} open={brokerOpen} onToggle={e => setBrokerOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">증권사 수수료</span>
+            <span className="ui-optsV"><b>{brokerId === 'custom' ? `직접 입력 ${feeRate}%` : `${broker.name} ${broker.rate}%`}</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={styles.brokerGrid} role="group" aria-label="증권사 선택">
+              {KOREA_BROKER_FEES.slice(0, 8).map(b => (
+                <button key={b.id} type="button" aria-pressed={brokerId === b.id}
+                  className={`${styles.optionBtn} ${brokerId === b.id ? styles.optionActive : ''}`}
+                  onClick={() => setBrokerId(b.id)}
+                >{b.name}{' '}<small>{b.rate}%</small></button>
+              ))}
+              <button type="button" aria-pressed={brokerId === 'custom'}
+                className={`${styles.optionBtn} ${brokerId === 'custom' ? styles.optionActive : ''}`}
+                onClick={() => setBrokerId('custom')}
+              >직접 입력</button>
+            </div>
+            {brokerId === 'custom' && (
+              <div className={styles.inputRow} style={{ marginTop: 10 }}>
+                <input id="stock-custom-fee" aria-label="매수 수수료율 직접 입력 (%)" className={styles.numInput} type="number" inputMode="decimal" step={0.001}
+                  value={customFee} onChange={e => setCustomFee(e.target.value)} />
+                <span className={styles.unit}>%</span>
+              </div>
+            )}
+          </div>
+        </details>
       </div>
 
       {/* ──────────── TAB 1: 메인 ──────────── */}
@@ -1081,32 +1093,34 @@ export default function StockClient() {
               ※ 미국 주식 모드 — 추가 가능 현금(만원)은 현재 환율로 달러 환산해 비교하며, <strong>거래세 0 기준</strong>이고 양도세·환율 변동은 미반영입니다. 원화 손익은 「물타기 계산」 탭을 참고하세요.
             </div>
           )}
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="stock-cash">추가 가능 현금</label>
-              <div className={styles.inputRow}>
-                <input id="stock-cash" className={styles.numInput} type="number" inputMode="numeric"
-                  value={additionalCash} onChange={e => setAdditionalCash(e.target.value)} />
-                <span className={styles.unit}>만원</span>
+          <div className={styles.card}>
+            <div className={`${styles.twoCol} ${styles.pair}`}>
+              <div>
+                <label className={styles.cardLabel} htmlFor="stock-cash">추가 가능 현금</label>
+                <div className={styles.inputRow}>
+                  <input id="stock-cash" className={styles.numInput} type="number" inputMode="numeric"
+                    value={additionalCash} onChange={e => setAdditionalCash(e.target.value)} />
+                  <span className={styles.unit}>만원</span>
+                </div>
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="stock-alt-return">대안 투자 수익률 (1년)</label>
+                <div className={styles.inputRow}>
+                  <input id="stock-alt-return" className={styles.numInput} type="number" inputMode="decimal" step={0.5}
+                    value={alternativeReturn} onChange={e => setAlternativeReturn(e.target.value)} />
+                  <span className={styles.unit}>%</span>
+                </div>
+                <div className={styles.chips}>
+                  {ALT_RETURN_PRESETS.map(r => (
+                    <button key={r} type="button" aria-pressed={alternativeReturn === String(r)}
+                      className={`${styles.chip} ${alternativeReturn === String(r) ? styles.chipActive : ''}`}
+                      onClick={() => setAlternativeReturn(String(r))}
+                    >{r}%</button>
+                  ))}
+                </div>
               </div>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="stock-alt-return">대안 투자 예상 수익률 (1년)</label>
-              <div className={styles.inputRow}>
-                <input id="stock-alt-return" className={styles.numInput} type="number" inputMode="decimal" step={0.5}
-                  value={alternativeReturn} onChange={e => setAlternativeReturn(e.target.value)} />
-                <span className={styles.unit}>%</span>
-              </div>
-              <div className={styles.chips}>
-                {ALT_RETURN_PRESETS.map(r => (
-                  <button key={r} type="button" aria-pressed={alternativeReturn === String(r)}
-                    className={`${styles.chip} ${alternativeReturn === String(r) ? styles.chipActive : ''}`}
-                    onClick={() => setAlternativeReturn(String(r))}
-                  >{r}%</button>
-                ))}
-              </div>
-            </div>
-            <div className={styles.card}>
+            <div className={styles.gapTop}>
               <label className={styles.cardLabel} htmlFor="stock-recovery-price">본 종목 회복 가정 가격</label>
               <div className={styles.inputRow}>
                 <input id="stock-recovery-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
