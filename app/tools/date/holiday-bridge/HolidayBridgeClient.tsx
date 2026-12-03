@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import s from './holidayBridge.module.css'
 import {
   computeBridge, planSummaryText, loadSettings, saveSettings,
@@ -22,6 +23,8 @@ export default function HolidayBridgeClient() {
   const [loaded, setLoaded] = useState(false)
   const [companyInput, setCompanyInput] = useState('')
   const [toast, setToast] = useState<string | null>(null)
+  /* 근무 조건 접힘 — 기본값과 다르게 저장돼 있으면 펼친 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
   // 이 페이지는 SSG라 렌더 중에 오늘을 읽으면 빌드 날짜가 정적 HTML에 박힌다.
   // 마운트 후에만 채워 하이드레이션 불일치를 피한다 (그전엔 기간 전체를 보여줌).
   const [today, setToday] = useState<string | null>(null)
@@ -36,6 +39,7 @@ export default function HolidayBridgeClient() {
     const savedYear = typeof saved.year === 'number' && saved.year >= cy ? saved.year : undefined
     setSettings(prev => ({ ...prev, ...saved, year: savedYear ?? clampYear(cy) }))
     if (typeof saved.k === 'number') setKText(String(saved.k))
+    if (saved.saturdayWork === true || saved.laborDay === false || (saved.companyHolidays?.length ?? 0) > 0) setOptsOpen(true)
     setToday(t)
     setLoaded(true)
   }, [])
@@ -114,15 +118,14 @@ export default function HolidayBridgeClient() {
 
   return (
     <div className={s.wrap}>
-      {/* 입력 카드 */}
+      {/* 입력 카드 — 연차·기간·사용 선호 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12). 회사 휴일·토요일·노동절은 아래에 접어 둠 */}
       <div className={s.card}>
-        <p className={s.cardLabel}>설정</p>
-        <div className={s.grid}>
-          {/* 연차 K */}
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="hb-k">
-              보유 연차 <span className={s.fieldHint}>(0~20일)</span>
-            </label>
+        {/* 연차 K — 이름표 옆 짧은 칸 */}
+        <div className={s.kRow}>
+          <label className={s.fieldLabel} htmlFor="hb-k">
+            보유 연차 <span className={s.fieldHint}>(0~20일)</span>
+          </label>
+          <div className={s.kInputWrap}>
             <input
               id="hb-k"
               className={s.numInput}
@@ -132,44 +135,12 @@ export default function HolidayBridgeClient() {
               onChange={e => onKChange(e.target.value)}
               placeholder="3"
             />
-          </div>
-
-          {/* 회사 지정 휴일 */}
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="hb-company">
-              회사 지정 휴일 <span className={s.fieldHint}>(창립기념일 등)</span>
-            </label>
-            <div className={s.addRow}>
-              <input
-                id="hb-company"
-                className={s.dateInput}
-                type="date"
-                min={`${settings.year}-01-01`}
-                max={`${settings.year}-12-31`}
-                value={companyInput}
-                onChange={e => setCompanyInput(e.target.value)}
-              />
-              <button type="button" className={s.addBtn} onClick={addCompany} disabled={!YMD_RE.test(companyInput)}>
-                추가
-              </button>
-            </div>
+            <span className={s.kUnit}>일</span>
           </div>
         </div>
 
-        {/* 회사휴일 칩 (선택 연도분만) */}
-        {yearCompany.length > 0 && (
-          <div className={s.chipRow}>
-            {yearCompany.map(d => (
-              <span key={d} className={s.chip}>
-                {longKo(d)}
-                <button type="button" className={s.chipX} onClick={() => removeCompany(d)} aria-label={`${d} 삭제`}>×</button>
-              </span>
-            ))}
-          </div>
-        )}
-
         {/* 탐색 기간 */}
-        <div className={s.field} style={{ marginTop: 16 }}>
+        <div className={`${s.sec} ${s.field}`}>
           <span className={s.fieldLabel}>탐색 기간</span>
           <div className={`${s.segment} ${s.segment5}`} role="group" aria-label="탐색 연도">
             {SELECTABLE_YEARS.map(y => (
@@ -201,10 +172,10 @@ export default function HolidayBridgeClient() {
           </div>
         </div>
 
-        {/* 전략 */}
-        <div className={s.field} style={{ marginTop: 16 }}>
-          <span className={s.fieldLabel}>연차 사용 선호</span>
-          <div className={s.segment} role="group" aria-label="연차 사용 전략">
+        {/* 전략 — 이름표 옆 두 칸 */}
+        <div className={`${s.sec} ${s.stratRow}`}>
+          <span className={s.fieldLabel} id="hb-strategy-label">연차 사용 선호</span>
+          <div className={s.segment} role="group" aria-labelledby="hb-strategy-label">
             {([['focus', '최대 한 방'], ['spread', '골고루 분산']] as ['focus' | 'spread', string][]).map(([v, label]) => (
               <button
                 type="button"
@@ -218,24 +189,67 @@ export default function HolidayBridgeClient() {
             ))}
           </div>
         </div>
-
-        {/* 토글 */}
-        <div style={{ marginTop: 8 }}>
-          <Toggle
-            on={settings.saturdayWork}
-            onClick={() => update({ saturdayWork: !settings.saturdayWork })}
-            label="토요일 근무"
-            hint={settings.saturdayWork ? '토요일을 평일(연차 후보)로 계산' : '토요일은 휴무로 계산'}
-          />
-          <Toggle
-            on={settings.laborDay}
-            onClick={() => update({ laborDay: !settings.laborDay })}
-            label="노동절(5/1) 휴무 포함"
-            hint="2026년부터 공휴일 · 병원·교대제 등 근무하는 곳은 끄세요"
-          />
-        </div>
       </div>
 
+      {/* 근무 조건 — 회사 지정 휴일·토요일 근무·노동절. 기본값이 있어 접어 두고 요약에 지금 값 (기본값과 다르게 저장돼 있으면 펼친 채) */}
+      <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">근무 조건</span>
+          <span className="ui-optsV">
+            토요일 <b>{settings.saturdayWork ? '근무' : '휴무'}</b> · 노동절 <b>{settings.laborDay ? '휴무' : '근무'}</b> · 회사 휴일 <b>{yearCompany.length}일</b>
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          {/* 회사 지정 휴일 */}
+          <div className={`${s.field} ${s.optsField}`}>
+            <label className={s.fieldLabel} htmlFor="hb-company">
+              회사 지정 휴일 <span className={s.fieldHint}>(창립기념일 등)</span>
+            </label>
+            <div className={s.addRow}>
+              <input
+                id="hb-company"
+                className={s.dateInput}
+                type="date"
+                min={`${settings.year}-01-01`}
+                max={`${settings.year}-12-31`}
+                value={companyInput}
+                onChange={e => setCompanyInput(e.target.value)}
+              />
+              <button type="button" className={s.addBtn} onClick={addCompany} disabled={!YMD_RE.test(companyInput)}>
+                추가
+              </button>
+            </div>
+            {/* 회사휴일 칩 (선택 연도분만) */}
+            {yearCompany.length > 0 && (
+              <div className={s.chipRow}>
+                {yearCompany.map(d => (
+                  <span key={d} className={s.chip}>
+                    {longKo(d)}
+                    <button type="button" className={s.chipX} onClick={() => removeCompany(d)} aria-label={`${d} 삭제`}>×</button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* 토글 */}
+          <div className={s.toggles}>
+            <Toggle
+              on={settings.saturdayWork}
+              onClick={() => update({ saturdayWork: !settings.saturdayWork })}
+              label="토요일 근무"
+              hint={settings.saturdayWork ? '토요일을 평일(연차 후보)로 계산' : '토요일은 휴무로 계산'}
+            />
+            <Toggle
+              on={settings.laborDay}
+              onClick={() => update({ laborDay: !settings.laborDay })}
+              label="노동절(5/1) 휴무 포함"
+              hint="2026년부터 공휴일 · 병원·교대제 등 근무하는 곳은 끄세요"
+            />
+          </div>
+        </div>
+      </details>
       {/* 히어로 */}
       {isFocus ? (
         <ResultBand>

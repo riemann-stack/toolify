@@ -11,19 +11,21 @@
   width: 100%;
   box-sizing: border-box;
 }
-.cardLabel {
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
+/* 입력 카드 안 구역 — 구분선으로 나눔 (연차 / 탐색 기간 / 사용 선호) */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 보유 연차 — 이름표 왼쪽 + 짧은 칸 오른쪽 */
+.kRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kInputWrap { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.kInputWrap .numInput { width: 72px; text-align: center; }
+.kUnit { font-size: 15px; color: var(--muted); }
+/* 연차 사용 선호 — 이름표 옆 두 칸 */
+.stratRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.stratRow .fieldLabel { white-space: nowrap; }
+.stratRow .segBtn { white-space: nowrap; padding: 8px 4px; }
+/* 근무 조건 (접힘) */
+.opts { margin-top: 0; }
+.optsField { margin-top: 14px; }
+.toggles { margin-top: 6px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .fieldLabel {
   font-size: 15px;
@@ -75,8 +77,10 @@
   grid-template-columns: repeat(5, 1fr);
 }
 .segBtn {
+  position: relative;
   flex: 1 1 auto;
   min-width: 56px;
+  min-height: 40px;
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
@@ -88,6 +92,8 @@
   cursor: pointer;
   transition: all 0.15s;
 }
+/* 누름 영역 44px (40px + 위아래 2px, 세그먼트 안쪽 여백 4px 안) */
+.segBtn::after { content: ''; position: absolute; inset: -2px 0; }
 /* 그리드 칸이 내용보다 좁아질 수 있게 — min-width:56px가 칸을 밀어내지 않도록 */
 .segment5 .segBtn { min-width: 0; }
 @media (max-width: 380px) {
@@ -123,6 +129,8 @@
   transition: background 0.15s, border-color 0.15s;
   padding: 0;
 }
+/* 누름 영역 44px (스위치 26px + 위아래 9px) */
+.switch::after { content: ''; position: absolute; inset: -9px -4px; }
 .switchOn { background: var(--accent-strong); border-color: var(--accent-strong); }
 .knob {
   position: absolute;
@@ -151,6 +159,7 @@
   font-family: var(--font-sans);
 }
 .chipX {
+  position: relative;
   background: none;
   border: none;
   color: var(--muted);
@@ -159,6 +168,8 @@
   line-height: 1;
   padding: 0;
 }
+/* × 누름 영역 넓힘 (칩 안쪽 여백까지) */
+.chipX::after { content: ''; position: absolute; inset: -14px -8px -14px -4px; }
 .addRow { display: flex; gap: 8px; align-items: stretch; }
 .addBtn {
   flex: 0 0 auto;
@@ -356,3 +367,8 @@
   font-family: var(--font-sans);
 }
 .remainBar strong { color: var(--accent-ink); font-weight: 800; }
+
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
