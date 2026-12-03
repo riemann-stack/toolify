@@ -36,40 +36,54 @@
   font-family: var(--font-sans);
 }
 
-/* 한국 요리 프리셋 */
-.recipeGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
-}
-.recipeChip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 10px 14px;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  text-align: left;
-  transition: all .15s;
-  min-height: 48px;
-}@media (hover: hover) {
-  .recipeChip:hover { border-color: var(--accent); }
-}
-.recipeChipActive {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  border-color: var(--accent);
-}
-.recipeEmoji { font-size: 22px; flex-shrink: 0; }
-.recipeLabel {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-}
-.recipeChipActive .recipeLabel { color: var(--accent); }
+/* ── 입력 한 장 (2026-12 휴대폰 입력 줄이기) — 카드 6장 → 한 장, 구역은 1px 선 ── */
+.inCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; }
+@media (max-width: 640px) { .inCard { padding: 16px 14px; } }
+.sec + .sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secLabel { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 8px; font-family: var(--font-sans); }
+.secHead .secLabel { margin-bottom: 0; }
+.secValue { font-size: 14px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+.inCard :global(.ui-opts) { margin-top: 14px; }
 
+/* 요리 프리셋 — 넓으면 줄바꿈, 휴대폰은 한 줄 가로 스크롤(카드 안쪽 여백까지 끝을 넓혀 잘린 칩이 다음을 암시) */
+.recipeScroll { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .recipeScroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 2px 14px; scrollbar-width: none; }
+  .recipeScroll::-webkit-scrollbar { display: none; }
+  .recipeScroll > :global(.ui-chip) { flex-shrink: 0; }
+}
+
+/* 계란 크기 — 이름 + 새 명칭 두 줄, 다섯 칸 한 줄 */
+.sizeGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sizeBtn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  min-height: 48px; padding: 4px 2px; min-width: 0;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  font-family: var(--font-sans); transition: border-color .15s, background .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.sizeName { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; line-height: 1.3; }
+.sizeCode { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; line-height: 1.3; }
+.sizeBtnActive { background: color-mix(in srgb, var(--accent) 6%, transparent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.sizeBtnActive .sizeName, .sizeBtnActive .sizeCode { color: var(--accent-ink); }
+
+/* 시작 온도 — 크기 버튼과 같은 두 줄 버튼, 세 칸 */
+.sizeGrid.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 한 줄 버튼 (조리 방법) */
+.segBtn {
+  position: relative; min-height: 40px; padding: 0 4px; min-width: 0;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--muted-strong); white-space: nowrap;
+  transition: border-color .15s, background .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.segBtn::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */
+.segBtnActive { background: color-mix(in srgb, var(--accent) 6%, transparent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover) {
+  .sizeBtn:hover, .segBtn:hover { border-color: var(--accent); }
+}
+
+/* 한국 요리 프리셋 */
 .recipeTip {
   margin-top: 12px;
   padding: 12px 16px;
@@ -125,21 +139,20 @@
   margin: 0;
 }
 .donenessDesc {
-  margin: 12px 0 0;
-  padding: 10px 14px;
-  background: var(--bg3);
-  border-radius: var(--radius-s);
-  font-size: 15px;
-  color: var(--text);
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted-strong);
   line-height: 1.6;
 }
 
 /* ── 익힘 단계 — 입력용 컴팩트 (이미지 X) ── */
 .donenessCompactGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
+/* 4칸이면 ‘부드러운 완숙’·‘흐름 노른자’가 두 줄로 꺾이는 폭 → 3칸 */
+@media (max-width: 520px) { .donenessCompactGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .donenessCompact {
   display: flex;
   flex-direction: column;
@@ -179,11 +192,9 @@
 }
 .donenessCompactActive .donenessCompactTime { color: var(--accent); }
 @media (max-width: 480px) {
-  .donenessCompactGrid { gap: 4px; }
-  .donenessCompact { padding: 8px 4px; min-height: 48px; border-radius: var(--radius-s); }
-  .donenessCompactLabel { font-size: 13px; }
-  .donenessCompactTime { font-size: 13px; }
+  .donenessCompact { padding: 6px 4px; min-height: 48px; border-radius: var(--radius-s); }
 }
+.donenessCompactLabel { white-space: nowrap; }
 
 /* ── 추가 옵션 — 한 줄 레이아웃 ── */
 .optionCompact {
@@ -255,81 +266,9 @@
   .optionValue { font-size: 14px; }
 }
 
-/* pill 공통 */
-.pillRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.pill {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 8px 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all .15s;
-}@media (hover: hover) {
-  .pill:hover { color: var(--text); border-color: var(--accent); }
-}
-.pillActive {
-  background: var(--accent-strong);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-.pillSub {
-  font-size: 13px;
-  opacity: 0.7;
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
-
-/* 조리법 카드 */
-.methodGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
-}
-.methodCard {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  cursor: pointer;
-  text-align: left;
-  transition: all .15s;
-}@media (hover: hover) {
-  .methodCard:hover { border-color: var(--accent); }
-}
-.methodCardActive {
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  border-color: var(--accent);
-}
-.methodEmoji { font-size: 22px; flex-shrink: 0; }
-.methodLabel {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 2px;
-  font-family: var(--font-sans);
-}
-.methodCardActive .methodLabel { color: var(--accent); }
-.methodNote {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.5;
-}
+/* 조리 방법 — 한 줄 버튼 2×2, 넓으면 4칸 (고른 방법의 설명은 아래 한 줄) */
+.methodGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 600px) { .methodGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* 슬라이더 */
 .sliderRow { margin-bottom: 14px; }
