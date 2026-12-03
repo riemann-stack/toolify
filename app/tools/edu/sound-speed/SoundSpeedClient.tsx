@@ -13,6 +13,7 @@ import {
   type WallMat, type FloorMat, type CeilMat,
 } from './soundData'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabId = 'thunder' | 'arrival' | 'vs' | 'echo'
 const TAB_DEFS: { id: TabId; label: string }[] = [
@@ -28,6 +29,8 @@ const TAB_DEFS: { id: TabId; label: string }[] = [
 export default function SoundSpeedClient() {
   const [tab, setTab] = useState<TabId>('thunder')
   const [tempC, setTempC] = useState<number>(20)
+  /* 기온은 보통 20°C 그대로 — 접어 두고 요약 줄에 기온·음속을 보인다 */
+  const [tempOpen, setTempOpen] = useState<boolean>(false)
   const soundSpeed = useMemo(() => calcSoundSpeed(tempC), [tempC])
   /* SVG gradient id는 인스턴스별 고유화 */
   const gradId = `lightning-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
@@ -208,21 +211,28 @@ export default function SoundSpeedClient() {
         ))}
       </div>
 
-      {/* 공통: 온도 슬라이더 */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>
-          <label htmlFor="ss-temp">외부 기온 (°C)</label>
-          <span className={s.cardLabelHint}>음속 = 331.3 + 0.606 × T</span>
+      {/* 공통: 기온 — 모든 탭의 음속에 쓰인다. 접힌 요약 줄에 기온·음속 */}
+      <details className={`ui-opts ${s.opts}`} open={tempOpen} onToggle={e => setTempOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">기온</span>
+          <span className="ui-optsV"><b>{tempC}°C</b> · 음속 <b>{soundSpeed.toFixed(1)} m/s</b></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={`${s.cardLabel} ${s.optsHead}`}>
+            <label htmlFor="ss-temp">외부 기온 (°C)</label>
+            <span className={s.cardLabelHint}>음속 = 331.3 + 0.606 × T</span>
+          </div>
+          <div className={s.sliderRow}>
+            <input id="ss-temp" type="range" min={-20} max={40} step={1} value={tempC} onChange={e => setTempC(parseFloat(e.target.value))} />
+            <span className={s.sliderValue}>{tempC}°C</span>
+          </div>
+          <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7, textAlign: 'center' }}>
+            현재 음속: <strong style={{ color: 'var(--teal-700)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{soundSpeed.toFixed(1)} m/s</strong>
+            {' '}≈ {(soundSpeed * 3.6).toFixed(0)} km/h = <strong style={{ color: 'var(--teal-700)' }}>1마하</strong> (이 온도 기준)
+          </p>
         </div>
-        <div className={s.sliderRow}>
-          <input id="ss-temp" type="range" min={-20} max={40} step={1} value={tempC} onChange={e => setTempC(parseFloat(e.target.value))} />
-          <span className={s.sliderValue}>{tempC}°C</span>
-        </div>
-        <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7, textAlign: 'center' }}>
-          현재 음속: <strong style={{ color: 'var(--teal-700)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{soundSpeed.toFixed(1)} m/s</strong>
-          {' '}≈ {(soundSpeed * 3.6).toFixed(0)} km/h = <strong style={{ color: 'var(--teal-700)' }}>1마하</strong> (이 온도 기준)
-        </p>
-      </div>
+      </details>
 
       {/* ─── TAB 1: 천둥 번개 거리 ─── */}
       {tab === 'thunder' && (
@@ -595,19 +605,15 @@ export default function SoundSpeedClient() {
       {/* ─── TAB 4: 반향·에코 ─── */}
       {tab === 'echo' && (
         <div role="tabpanel" id="ss-panel-echo" aria-labelledby="ss-tab-echo" className={s.tabPanel}>
+          {/* 계산 방식 + 그 방식의 입력을 한 카드에 (구역은 구분선) */}
           <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>모드 선택</span>
-            </div>
-            <div className={s.modeRow}>
+            <div className={s.modeRow} role="group" aria-label="계산 방식">
               <button type="button" aria-pressed={echoMode === 'simple'} className={`${s.modeBtn} ${echoMode === 'simple' ? s.modeActive : ''}`} onClick={() => setEchoMode('simple')}>단순 에코 (벽 반사)</button>
-              <button type="button" aria-pressed={echoMode === 'rt60'} className={`${s.modeBtn} ${echoMode === 'rt60' ? s.modeActive : ''}`} onClick={() => setEchoMode('rt60')}>잔향 시간 (RT60 / Sabine)</button>
+              <button type="button" aria-pressed={echoMode === 'rt60'} className={`${s.modeBtn} ${echoMode === 'rt60' ? s.modeActive : ''}`} onClick={() => setEchoMode('rt60')}>잔향 시간 (RT60)</button>
             </div>
-          </div>
 
-          {echoMode === 'simple' && (
-            <>
-              <div className={s.card}>
+            {echoMode === 'simple' && (
+              <div className={s.sec}>
                 <div className={s.cardLabel}>
                   <label htmlFor="ss-wall">벽까지 거리 (m)</label>
                   <span className={s.cardLabelHint}>5~200m</span>
@@ -617,7 +623,86 @@ export default function SoundSpeedClient() {
                   <span className={s.sliderValue}>{wallM}m</span>
                 </div>
               </div>
+            )}
 
+            {echoMode === 'rt60' && (
+              <>
+                <div className={s.sec}>
+                  <div className={s.cardLabel}>
+                    <span>공간 프리셋</span>
+                    <span className={s.cardLabelHint}>치수·재질 자동 입력</span>
+                  </div>
+                  <div className={s.distPresetGrid}>
+                    {ROOM_PRESETS.map(p => (
+                      <button key={p.name} type="button" aria-pressed={activeRoom === p.name}
+                        className={`${s.distPresetBtn} ${activeRoom === p.name ? s.distPresetActive : ''}`}
+                        onClick={() => applyRoomPreset(p)}>
+                        {p.name}<span className={s.distPresetMeta}>{p.w}×{p.d}×{p.h}m</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={s.sec}>
+                  <div className={s.cardLabel}>
+                    <span>공간 크기 (m)</span>
+                  </div>
+                  <div className={s.dimGrid}>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-room-w">가로 (W)</label>
+                      <input id="ss-room-w" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('w', roomW, setRoomW, 200)} />
+                    </div>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-room-d">세로 (D)</label>
+                      <input id="ss-room-d" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('d', roomD, setRoomD, 200)} />
+                    </div>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-room-h">높이 (H)</label>
+                      <input id="ss-room-h" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('h', roomH, setRoomH, 50)} />
+                    </div>
+                  </div>
+                </div>
+
+                <div className={s.sec}>
+                  <div className={s.cardLabel}>
+                    <span>표면 재질 (흡음률 자동)</span>
+                  </div>
+                  <div className={s.matGrid}>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-mat-wall">벽</label>
+                      <select id="ss-mat-wall" className={s.bigInput} value={wallMat} onChange={e => { setWallMat(e.target.value as WallMat); setActiveRoom('') }}>
+                        <option value="concrete">콘크리트 (0.02)</option>
+                        <option value="brick">벽돌 (0.03)</option>
+                        <option value="wood">나무 (0.10)</option>
+                        <option value="gypsum">석고 (0.15)</option>
+                        <option value="panel">흡음 패널 (0.30)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-mat-floor">바닥</label>
+                      <select id="ss-mat-floor" className={s.bigInput} value={floorMat} onChange={e => { setFloorMat(e.target.value as FloorMat); setActiveRoom('') }}>
+                        <option value="concrete">콘크리트 (0.02)</option>
+                        <option value="tile">타일 (0.03)</option>
+                        <option value="wood">원목/마루 (0.07)</option>
+                        <option value="carpet">카펫 (0.30)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className={s.subLabel} htmlFor="ss-mat-ceil">천장</label>
+                      <select id="ss-mat-ceil" className={s.bigInput} value={ceilMat} onChange={e => { setCeilMat(e.target.value as CeilMat); setActiveRoom('') }}>
+                        <option value="concrete">콘크리트 (0.02)</option>
+                        <option value="gypsum">석고 (0.10)</option>
+                        <option value="panel">흡음 패널 (0.40)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          {echoMode === 'simple' && (
+            <>
               <ResultBand>
                 <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                   <p className={s.heroLead}>에코 지연 시간</p>
@@ -650,77 +735,6 @@ export default function SoundSpeedClient() {
 
           {echoMode === 'rt60' && (
             <>
-              <div className={s.card}>
-                <div className={s.cardLabel}>
-                  <span>공간 프리셋</span>
-                  <span className={s.cardLabelHint}>치수·재질 자동 입력</span>
-                </div>
-                <div className={s.distPresetGrid}>
-                  {ROOM_PRESETS.map(p => (
-                    <button key={p.name} type="button" aria-pressed={activeRoom === p.name}
-                      className={`${s.distPresetBtn} ${activeRoom === p.name ? s.distPresetActive : ''}`}
-                      onClick={() => applyRoomPreset(p)}>
-                      {p.name}<span className={s.distPresetMeta}>{p.w}×{p.d}×{p.h}m</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className={s.card}>
-                <div className={s.cardLabel}>
-                  <span>공간 크기 (m)</span>
-                </div>
-                <div className={s.gridThree}>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-room-w">가로 (W)</label>
-                    <input id="ss-room-w" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('w', roomW, setRoomW, 200)} />
-                  </div>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-room-d">세로 (D)</label>
-                    <input id="ss-room-d" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('d', roomD, setRoomD, 200)} />
-                  </div>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-room-h">높이 (H)</label>
-                    <input id="ss-room-h" className={s.bigInput} type="text" inputMode="decimal" {...roomInput('h', roomH, setRoomH, 50)} />
-                  </div>
-                </div>
-              </div>
-
-              <div className={s.card}>
-                <div className={s.cardLabel}>
-                  <span>표면 재질 (흡음률 자동)</span>
-                </div>
-                <div className={s.gridThree}>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-mat-wall">벽</label>
-                    <select id="ss-mat-wall" className={s.bigInput} value={wallMat} onChange={e => { setWallMat(e.target.value as WallMat); setActiveRoom('') }}>
-                      <option value="concrete">콘크리트 (0.02)</option>
-                      <option value="brick">벽돌 (0.03)</option>
-                      <option value="wood">나무 (0.10)</option>
-                      <option value="gypsum">석고 (0.15)</option>
-                      <option value="panel">흡음 패널 (0.30)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-mat-floor">바닥</label>
-                    <select id="ss-mat-floor" className={s.bigInput} value={floorMat} onChange={e => { setFloorMat(e.target.value as FloorMat); setActiveRoom('') }}>
-                      <option value="concrete">콘크리트 (0.02)</option>
-                      <option value="tile">타일 (0.03)</option>
-                      <option value="wood">원목/마루 (0.07)</option>
-                      <option value="carpet">카펫 (0.30)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className={s.subLabel} htmlFor="ss-mat-ceil">천장</label>
-                    <select id="ss-mat-ceil" className={s.bigInput} value={ceilMat} onChange={e => { setCeilMat(e.target.value as CeilMat); setActiveRoom('') }}>
-                      <option value="concrete">콘크리트 (0.02)</option>
-                      <option value="gypsum">석고 (0.10)</option>
-                      <option value="panel">흡음 패널 (0.40)</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
               <ResultBand>
                 <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
                   <p className={s.heroLead}>잔향 시간 RT60 (간이 추정)</p>
