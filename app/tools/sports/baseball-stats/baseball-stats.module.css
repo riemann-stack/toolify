@@ -13,37 +13,31 @@
 }
 .disclaimer strong { color: var(--red-600); }
 
-/* ── 리그 프리셋 ── */
+/* ── 리그 프리셋 — 한 줄 칩 5개 (글자 폭만큼 + 남는 폭 나눔, 360px에서 한 줄) ── */
 .leagueGrid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
-@media (max-width: 700px) {
-  .leagueGrid { grid-template-columns: repeat(2, 1fr); }
-}
 .leagueBtn {
+  position: relative;
+  flex: 1 0 auto;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
+  min-height: 0;
+  height: 40px;
+  padding: 0 8px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
-  line-height: 1.5;
+  white-space: nowrap;
 }
-.leagueBtn small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  margin-top: 2px;
-  opacity: 0.85;
-}@media (hover: hover) {
+.leagueBtn::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
   .leagueBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .leagueKBO    { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
@@ -53,11 +47,10 @@
 .leagueCustom { border-color: var(--border); }
 .leagueActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent);
   font-weight: 700;
 }
-.leagueActive small { color: #ffffff; opacity: 0.75; }
 
 /* ── 탭 ── */
 .tabs {
@@ -98,6 +91,7 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: flex;
   justify-content: space-between;
@@ -129,42 +123,34 @@
 }
 .groupHeader:first-child { margin-top: 0; }
 
-/* ── 입력 그리드 ── */
-.statGrid {
+/* ── 입력 그리드 — 휴대폰에서도 네 칸 (가장 긴 이름 '희생플라이'가 360px 칸 안에 한 줄) ── */
+.statGrid4 {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-}
-@media (max-width: 600px) {
-  .statGrid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 380px) {
-  .statGrid { grid-template-columns: repeat(2, 1fr); }
-}
-.statGrid3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-@media (max-width: 380px) {
-  .statGrid3 { grid-template-columns: repeat(2, 1fr); }
 }
 
 .statCell {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px 8px;
+  padding: 6px 2px;
   text-align: center;
+  min-width: 0;
 }
+/* 이름 한 줄 + 영문 약자 한 줄 */
 .statLabel {
+  display: block;
   font-size: 13px;
   color: var(--muted);
-  letter-spacing: 0.04em;
+  line-height: 1.35;
   margin-bottom: 2px;
   font-family: var(--font-sans);
+  white-space: nowrap;
 }
 .statLabel small {
+  display: block;
+  font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 700;
   opacity: 0.7;
@@ -307,6 +293,7 @@
   border-radius: var(--radius-card);
   padding: 18px 22px;
 }
+@media (max-width: 640px) { .compareCard { padding: 16px 14px; } }
 .compareRow {
   margin-bottom: 12px;
 }
@@ -469,6 +456,8 @@
   border-bottom: 1px solid var(--border);
 }
 .legendTable th:first-child, .legendTable td:first-child { text-align: left; }
+.legendTable th, .legendTable td:first-child { white-space: nowrap; }
+@media (max-width: 640px) { .legendTable th, .legendTable td { padding: 8px 6px; } }
 .legendTable th {
   font-size: 13px;
   color: var(--muted);

@@ -375,7 +375,7 @@ export default function BaseballStatsClient() {
   function StatCell(label: string, abbr: string, value: string, setter: (v: string) => void, cls?: string) {
     return (
       <div className={`${styles.statCell} ${cls ?? ''}`}>
-        <label htmlFor={`bs-${abbr}`} className={styles.statLabel} style={{ display: 'block' }}>{label} <small>({abbr})</small></label>
+        <label htmlFor={`bs-${abbr}`} className={styles.statLabel}>{label}<small>{abbr}</small></label>
         <input id={`bs-${abbr}`} className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label={`${label} (${abbr})`} value={value} onChange={e => setter(e.target.value)} />
       </div>
     )
@@ -399,9 +399,10 @@ export default function BaseballStatsClient() {
       <div className={styles.card}>
         <div className={styles.cardLabel}>
           <span>리그 선택</span>
-          <span className={styles.cardLabelHint}>리그 평균과 자동 비교</span>
+          <span className={styles.cardLabelHint}>{league.id !== 'custom' && `시즌 ${league.games}경기 · `}리그 평균과 자동 비교</span>
         </div>
-        <div className={styles.leagueGrid}>
+        {/* 한 줄 칩 5개 — 시즌 경기 수는 고른 리그만 위 제목 줄에 */}
+        <div className={styles.leagueGrid} role="group" aria-label="리그">
           {LEAGUES.map(l => (
             <button
               key={l.id}
@@ -411,7 +412,6 @@ export default function BaseballStatsClient() {
               onClick={() => setLeagueId(l.id)}
             >
               {l.name}
-              {l.id !== 'custom' && <small>{l.games}경기</small>}
             </button>
           ))}
         </div>
@@ -433,17 +433,14 @@ export default function BaseballStatsClient() {
               <span className={styles.cardLabelHint}>타석 자동 = {calc.pa}</span>
             </div>
 
-            <div className={styles.groupHeader}>기본 타격</div>
-            <div className={styles.statGrid}>
+            {/* 기본 타격 5칸 + 출루 3칸 → 네 칸씩 두 줄 (칸 왼쪽 색 띠가 묶음을 나눈다) */}
+            <div className={styles.groupHeader}>기본 타격 · 출루</div>
+            <div className={styles.statGrid4}>
               {StatCell('타수', 'AB', ab, setAb)}
               {StatCell('안타', 'H',  h,  setH,  styles.cellH)}
               {StatCell('2루타','2B', b2, setB2)}
               {StatCell('3루타','3B', b3, setB3)}
               {StatCell('홈런', 'HR', hr, setHr, styles.cellHR)}
-            </div>
-
-            <div className={styles.groupHeader}>출루</div>
-            <div className={styles.statGrid3}>
               {StatCell('볼넷',     'BB',  bb,  setBb,  styles.cellWalk)}
               {StatCell('사구',     'HBP', hbp, setHbp, styles.cellWalk)}
               {StatCell('희생플라이','SF',  sf,  setSf,  styles.cellOut)}
@@ -455,14 +452,12 @@ export default function BaseballStatsClient() {
             {showAdv && (
               <>
                 <div className={styles.groupHeader}>고급 — 클러치·주루</div>
-                <div className={styles.statGrid}>
+                <div className={styles.statGrid4}>
                   {StatCell('삼진',    'K',   k,   setK,   styles.cellOut)}
                   {StatCell('도루',    'SB',  sb,  setSb,  styles.cellRun)}
                   {StatCell('도루실패','CS',  cs,  setCs)}
                   {StatCell('타점',    'RBI', rbi, setRbi, styles.cellRun)}
                   {StatCell('득점',    'R',   run, setRun, styles.cellRun)}
-                </div>
-                <div className={styles.statGrid3} style={{ marginTop: 6 }}>
                   {StatCell('희생번트','SH', sh, setSh)}
                 </div>
               </>
@@ -654,27 +649,24 @@ export default function BaseballStatsClient() {
               <span className={styles.cardLabelHint}>이닝 5.1 = 5⅓</span>
             </div>
 
-            <div className={styles.groupHeader}>기본 — 이닝·실점·피안타</div>
-            <div className={styles.statGrid}>
+            {/* 기본 5칸 + 볼넷·삼진 3칸 → 네 칸씩 두 줄 */}
+            <div className={styles.groupHeader}>이닝·실점·피안타·볼넷·삼진</div>
+            <div className={styles.statGrid4}>
               <div className={styles.statCell}>
-                <div className={styles.statLabel}>투구이닝 <small>(IP)</small></div>
-                <input className={styles.statInput} type="number" inputMode="decimal" min={0} step={0.1} aria-label="투구이닝 (IP) — 5.1은 5와 3분의 1이닝" value={pIp} onChange={e => setPIp(e.target.value)} />
+                <label htmlFor="bs-IP" className={styles.statLabel}>투구이닝<small>IP</small></label>
+                <input id="bs-IP" className={styles.statInput} type="number" inputMode="decimal" min={0} step={0.1} aria-label="투구이닝 (IP) — 5.1은 5와 3분의 1이닝" value={pIp} onChange={e => setPIp(e.target.value)} />
               </div>
               {StatCell('자책점', 'ER', pEr, setPEr, styles.cellOut)}
               {StatCell('실점',   'R',  pR,  setPR)}
               {StatCell('피안타', 'H',  pH,  setPH, styles.cellH)}
               {StatCell('피홈런', 'HR', pHr, setPHr, styles.cellHR)}
-            </div>
-
-            <div className={styles.groupHeader}>볼넷·삼진</div>
-            <div className={styles.statGrid3}>
               {StatCell('볼넷', 'BB',  pBb,  setPBb, styles.cellWalk)}
               {StatCell('사구', 'HBP', pHbp, setPHbp, styles.cellWalk)}
               {StatCell('탈삼진','K',  pK,   setPK,  styles.cellRun)}
             </div>
 
             <div className={styles.groupHeader}>승·패·세이브·홀드</div>
-            <div className={styles.statGrid}>
+            <div className={styles.statGrid4}>
               {StatCell('승',     'W',  pWin,  setPWin,  styles.cellWin)}
               {StatCell('패',     'L',  pLoss, setPLoss, styles.cellLoss)}
               {StatCell('세이브', 'SV', pSave, setPSave)}
@@ -792,10 +784,10 @@ export default function BaseballStatsClient() {
               <span>시즌 페이스 환산 입력</span>
               <span className={styles.cardLabelHint}>{league.name} {league.games}경기 기준</span>
             </div>
-            <div className={styles.statGrid3}>
+            <div className={styles.statGrid4}>
               <div className={styles.statCell}>
-                <div className={styles.statLabel}>출전 경기 <small>(G)</small></div>
-                <input className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label="출전 경기 수 (G)" value={gPlayed} onChange={e => setGPlayed(e.target.value)} />
+                <label htmlFor="bs-G" className={styles.statLabel}>출전 경기<small>G</small></label>
+                <input id="bs-G" className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label="출전 경기 수 (G)" value={gPlayed} onChange={e => setGPlayed(e.target.value)} />
               </div>
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
