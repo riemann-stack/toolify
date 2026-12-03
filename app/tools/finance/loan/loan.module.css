@@ -653,7 +653,7 @@
 }
 
 /* 시나리오 표 */
-.scenarioTable { display: flex; flex-direction: column; gap: 4px; }
+.scenarioTable { display: flex; flex-direction: column; gap: 4px; container: scen / inline-size; }
 .scenarioRow {
   display: grid;
   grid-template-columns: 90px 1fr 1fr 1fr;
@@ -693,11 +693,20 @@
 .deltaPositive { color: var(--red-600); }
 .deltaNegative { color: var(--emerald-600); }
 .deltaZero { color: var(--muted); }
-/* ≤480: 4열 표(금리 변동·역산·비교표)가 360~390px 카드 안에 들어가게 — 첫 열 90→72px, 좌우 여백 14→8px, 숫자 13px.
-   (15px 그대로면 '1,484,602원 | 2억 3,445만원 | 5억 3,445만원' 줄이 화면 밖으로 잘림. 72px = '원리금균등' 13px 굵게) */
-@media (max-width: 480px) {
-  .scenarioRow { grid-template-columns: 72px repeat(3, 1fr); gap: 6px; padding: 9px 8px; font-size: 13px; }
-  .scenarioRow.headerRow { padding: 3px 8px; }
+/* 원금균등 월 상환: 첫 달 금액 아래 작은 줄로 마지막 달 — 한 칸에 '1,908,333원~836,319원'을 넣으면 116~131px 칸에서 꺾였다 */
+.rangeEnd { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+/* 좁은 표(표 폭 480px 미만 — 휴대폰, 481~540px 창). 화면 폭이 아니라 표 폭으로 바꾼다.
+   네 칸 그대로면 '2억 3,720만원'이 63~92px 칸에서 두 줄로 꺾였다(360px: 역산 32곳·비교표 24곳, 481px: 역산 31곳).
+   → 줄마다 두 줄 카드: 첫 줄 이름 + 주 값(오른쪽), 둘째 줄 나머지 값. 값마다 data-label 이름을 앞에 붙이고 머리 줄은 숨긴다.
+   금리 변동 표(.rateRow)는 따로 세 칸 배치(아래). */
+@container scen (max-width: 479px) {
+  .scenarioRow:not(.rateRow) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 0; padding: 10px 12px; }
+  .scenarioRow.headerRow:not(.rateRow) { display: none; }
+  /* 둘째 줄로 넘기는 빈 칸 */
+  .scenarioRow:not(.rateRow)::after { content: ''; order: 3; flex-basis: 100%; }
+  .scenarioRow:not(.rateRow) > span:nth-child(2) { order: 2; margin-left: auto; white-space: nowrap; }
+  .scenarioRow:not(.rateRow) > span:nth-child(n+3) { order: 4; margin-top: 4px; white-space: nowrap; font-size: 13px; font-weight: 600; text-align: left; }
+  .scenarioRow:not(.rateRow) > span[data-label]::before { content: attr(data-label) ' '; font-size: 13px; font-weight: 500; color: var(--muted); }
 }
 
 /* DSR 결과 */
@@ -744,9 +753,10 @@
 }
 /* 금리 변동 표: 월 차액 작은 글자 13px(기본 small이면 11px) */
 .scenarioRow small { font-size: 13px; }
-@media (max-width: 480px) {
-  /* 휴대폰: 새 금리는 변화 아래 작은 줄, 나머지 두 칸은 오른쪽 — 네 칸이면 '총 이자 차이'·'+1억 3,402만원'이 두 줄로 넘쳤다 */
-  .rateRow { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'd m i' 'r m i'; column-gap: 12px; row-gap: 0; }
+@container scen (max-width: 479px) {
+  /* 좁은 표: 새 금리는 변화 아래 작은 줄, 나머지 두 칸은 오른쪽 — 네 칸이면 '총 이자 차이'·'+1억 3,402만원'이 두 줄로 넘쳤다(481px 창 포함) */
+  .rateRow { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'd m i' 'r m i'; column-gap: 12px; row-gap: 0; padding: 9px 8px; font-size: 13px; }
+  .rateRow.headerRow { padding: 3px 8px; }
   .rateRow > span:nth-child(1) { grid-area: d; }
   .rateRow > span:nth-child(2) { grid-area: r; text-align: left; font-weight: 500; color: var(--muted); }
   .rateRow > span:nth-child(3) { grid-area: m; }
