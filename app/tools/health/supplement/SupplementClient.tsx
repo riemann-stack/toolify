@@ -360,24 +360,27 @@ const KOREA_PRESET_CATEGORIES: KoreaPreset['category'][] = ['종합비타민', '
 function RegisterTab({ sups, addSup, removeSup, updateSup, addIng, removeIng, updateIng, applyPreset, applyKorea, reset }: RegisterTabProps) {
   return (
     <>
-      <div className={s.card}>
-        <span className={s.cardLabel}>빠른 입력 프리셋</span>
+      {/* 프리셋 카드 — 빠른 입력 4개(초기화는 머리 오른쪽) → 한국 인기 영양제 15종 한 줄 칩(분류별 작은 제목) */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <div className={s.secHead}>
+          <span className={s.secLabel}>빠른 입력 프리셋</span>
+          <button type="button" className={s.resetBtn} onClick={reset}>초기화</button>
+        </div>
         <div className={s.presetRow}>
           {PRESETS.map((p) => (
             <button key={p.label} type="button" className={s.presetBtn} onClick={() => applyPreset(p)}>{p.label}</button>
           ))}
-          <button type="button" className={s.resetBtn} onClick={reset} style={{ marginLeft: 'auto' }}>초기화</button>
         </div>
 
-        <div className={s.sectionDivider} />
-        <span className={s.cardLabel}>한국 인기 영양제 (라벨 함량 그대로 입력)</span>
+        <div className={s.sec}>
+        <span className={s.secLabel}>한국 인기 영양제 (라벨 함량 그대로 입력)</span>
         <div className={s.koreaPresetSection}>
-          {KOREA_PRESET_CATEGORIES.map((cat) => {
+          {KOREA_PRESET_CATEGORIES.map((cat, ci) => {
             const items = KOREA_POPULAR_PRESETS.filter((p) => p.category === cat)
             if (items.length === 0) return null
             return (
-              <div key={cat} className={s.koreaPresetCategory}>
-                <div className={s.koreaPresetTitle}>{cat}</div>
+              <div key={cat} className={s.koreaPresetCategory} role="group" aria-labelledby={`supplement-kcat-${ci}`}>
+                <div className={s.koreaPresetTitle} id={`supplement-kcat-${ci}`}>{cat}</div>
                 <div className={s.koreaPresetGrid}>
                   {items.map((p) => (
                     <button
@@ -394,6 +397,7 @@ function RegisterTab({ sups, addSup, removeSup, updateSup, addIng, removeIng, up
               </div>
             )
           })}
+        </div>
         </div>
       </div>
 
@@ -652,7 +656,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
       {/* 합산표 */}
       <div className={s.card}>
         <span className={s.cardLabel}>성분별 합산 · 상태</span>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="tableScroll">
           <table className={s.resultTable}>
             <thead>
               <tr>
