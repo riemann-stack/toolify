@@ -10,7 +10,15 @@ import ToolPage from '@/components/ToolPage'
 import {
   GEN_PCT, WH_PCT, LOCAL_PCT, THRESHOLD_MAN, BOTTOM_BRACKET_PCT, TOP_BRACKET_PCT,
   requiredPrincipal, formatEok,
+  COMPREHENSIVE_TAX_THRESHOLD, ISA_PCT, ANNUITY_PCT, CREDIT_HIGH_PCT, US_PCT, PENSION_AGE, PENSION_CREDIT_HIGH,
+  ISA_FREE_RANGE, HIGH_DIV_YEARS, manEok,
 } from './dividendUtils'
+import {
+  GENERAL_DIVIDEND_TAX_RATE, ISA_SEPARATE_TAX_RATE, PENSION_ANNUITY_TAX_RATE, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT,
+  HIGH_DIVIDEND_SEPARATE as HD, LOCAL_INCOME_TAX_RATIO, ratePct,
+} from '@/lib/krFinancialIncomeTax'
+import { PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, PENSION_CREDIT_GROSS_CUT } from '@/lib/krYearEndTax'
+import { BRACKETS_2026 } from '@/lib/krIncomeTax'
 
 /* 배당소득세·종합과세 기준 문구는 lib 단일 소스(lib/krFinancialIncomeTax·krIncomeTax)에서 보간 */
 const GEN_KEEP = 1 - GEN_PCT / 100                                  // 세후 비율 0.846
@@ -23,6 +31,24 @@ const PRINCIPAL_ROWS = [300_000, 500_000, 1_000_000, 2_000_000, 3_000_000, 5_000
   m: `월 ${formatEok(m)}`, a: formatEok(m * 12), p: `약 ${formatEok(requiredPrincipal(m, EX_YIELD, GEN_PCT, 100))}`,
 }))
 const EX_PRINCIPAL_100 = formatEok(requiredPrincipal(1_000_000, EX_YIELD, GEN_PCT, 100))
+/** 종합과세 한도(연 2,000만)에 닿는 원금 — 배당수익률 y% → 금융소득 ÷ 수익률 (천만 단위 반올림) */
+const EX_THRESHOLD_PRINCIPAL = formatEok(Math.round(COMPREHENSIVE_TAX_THRESHOLD / (EX_YIELD / 100) / 10_000_000) * 10_000_000)
+/** 같은 경계를 만원 미만 버림으로 — '4억 4,444만원' (종합과세 경계 표 아래 주석) */
+const EX_THRESHOLD_PRINCIPAL_EXACT = formatEok(COMPREHENSIVE_TAX_THRESHOLD / (EX_YIELD / 100))
+const SAFE_PRINCIPALS = [4, 4.5, 5, 6, 7]
+  .map((y, i) => `${y}%: 약 ${+(COMPREHENSIVE_TAX_THRESHOLD / (y / 100) / 100_000_000).toFixed(1)}억${i === 0 ? '까지' : ''}`)
+  .join(', ')
+/* 절세 계좌 FAQ 예시 — 30년 누적 배당 1.8억, ISA 비과세 누적 2,000만, 월 30만(연 360만) 납입 가정. 세율·한도는 lib 값으로 계산 */
+const EX30_YEARS = 30
+const EX30_DIV = 180_000_000
+const EX30_ISA_FREE = 20_000_000
+const EX30_CONTRIB = 3_600_000
+/** 종합소득세 최고세율 구간의 하한(10억) */
+const TOP_BRACKET_FROM = BRACKETS_2026[BRACKETS_2026.length - 2].upTo
+/** 고배당기업 분리과세 세율 '2,000만원 이하 14%, 3억원 이하 20%, 50억원 이하 25%, 50억원 초과 30%' */
+const HD_BRACKETS_TEXT = HD.brackets
+  .map((b, i, a) => (Number.isFinite(b.upTo) ? `${manEok(b.upTo)}원 이하 ${ratePct(b.rate)}%` : `${manEok(a[i - 1].upTo)}원 초과 ${ratePct(b.rate)}%`))
+  .join(', ')
 
 export const metadata = buildMetadata({
   path: '/tools/finance/dividend',
@@ -51,7 +77,7 @@ const FAQ_LD = [
               },
               {
                 q: '금융소득 종합과세는 언제부터 해당되나요?',
-                a: `이자소득과 배당소득의 합계가 연간 ${THRESHOLD_MAN}원을 초과하면 종합과세 대상이 됩니다. 배당수익률 4.5% 기준으로는 약 4억 4,000만원 이상 투자 시 해당될 수 있습니다. 이 경우 세율이 최대 ${TOP_BRACKET_PCT}%까지 올라가므로 ISA 계좌, 연금저축 등 절세 계좌를 활용해야 합니다. 본 도구의 「종합과세 경계」 탭에서 한도 진행률을 확인할 수 있습니다.`,
+                a: `이자소득과 배당소득의 합계가 연간 ${THRESHOLD_MAN}원을 초과하면 종합과세 대상이 됩니다. 배당수익률 ${EX_YIELD}% 기준으로는 약 ${EX_THRESHOLD_PRINCIPAL} 이상 투자 시 해당될 수 있습니다. 이 경우 세율이 최대 ${TOP_BRACKET_PCT}%까지 올라가므로 ISA 계좌, 연금저축 등 절세 계좌를 활용해야 합니다. 본 도구의 「종합과세 경계」 탭에서 한도 진행률을 확인할 수 있습니다.`,
               },
               {
                 q: '배당주 투자와 채권 이자 중 어느 게 더 유리한가요?',
@@ -63,7 +89,7 @@ const FAQ_LD = [
               },
               {
                 q: '종합과세에 진입하지 않는 안전한 투자 원금은 얼마인가요?',
-                a: `배당수익률에 따라 다름 — 4%: 약 5억까지, 4.5%: 약 4.4억, 5%: 약 4억, 6%: 약 3.3억, 7%: 약 2.9억 (모두 연 ${THRESHOLD_MAN} 도달 기준). 초과 시 ISA·연금저축·IRP로 분산 권장. 특히 ISA는 종합과세 비포함이므로 「한도 외」 효과가 있습니다.`,
+                a: `배당수익률에 따라 다름 — ${SAFE_PRINCIPALS} (모두 연 ${THRESHOLD_MAN} 도달 기준). 초과 시 ISA·연금저축·IRP로 분산 권장. 특히 ISA는 종합과세 비포함이므로 「한도 외」 효과가 있습니다.`,
               },
               {
                 q: '분기 배당주만 투자하면 월별 현금흐름이 들쭉날쭉한가요?',
@@ -71,7 +97,7 @@ const FAQ_LD = [
               },
               {
                 q: 'ISA·연금저축 같은 절세 계좌가 진짜 효과 있나요?',
-                a: `네, 장기일수록 효과 큼. 같은 30년 / 4.5% / 월 적립 30만 가정 — 일반(${GEN_PCT}%): 누적 세금 약 2,772만, ISA(9.9%): 약 1,584만, 연금저축·IRP(5.5%): 약 990만 + 세액공제 30년 누적 약 1,780만(연 360만 × 16.5%). 연금저축·IRP는 매년 납입액의 16.5%를 세액공제(총급여 5,500만 이하)받아, 연금저축 한도 600만원을 채우면 연 99만원, 30년이면 약 2,970만원을 돌려받습니다. ISA·연금저축은 의무 기간이 있으므로 본인 자금 흐름 고려 후 선택.`,
+                a: `네, 장기일수록 효과 큼. 같은 ${EX30_YEARS}년 / ${EX_YIELD}% / 월 적립 ${manEok(EX30_CONTRIB / 12)} 가정 — 일반(${GEN_PCT}%): 누적 세금 약 ${manEok(EX30_DIV * GENERAL_DIVIDEND_TAX_RATE)}, ISA(${ISA_PCT}%): 약 ${manEok((EX30_DIV - EX30_ISA_FREE) * ISA_SEPARATE_TAX_RATE)}, 연금저축·IRP(${ANNUITY_PCT}%): 약 ${manEok(EX30_DIV * PENSION_ANNUITY_TAX_RATE)} + 세액공제 ${EX30_YEARS}년 누적 약 ${manEok(Math.round((EX30_CONTRIB * PENSION_CREDIT_HIGH * EX30_YEARS) / 100_000) * 100_000)}(연 ${manEok(EX30_CONTRIB)} × ${CREDIT_HIGH_PCT}%). 연금저축·IRP는 매년 납입액의 ${CREDIT_HIGH_PCT}%를 세액공제(총급여 ${manEok(PENSION_CREDIT_GROSS_CUT)} 이하)받아, 연금저축 한도 ${manEok(PENSION_SAVINGS_LIMIT)}원을 채우면 연 ${manEok(PENSION_SAVINGS_LIMIT * PENSION_CREDIT_HIGH)}원, ${EX30_YEARS}년이면 약 ${manEok(PENSION_SAVINGS_LIMIT * PENSION_CREDIT_HIGH * EX30_YEARS)}원을 돌려받습니다. ISA·연금저축은 의무 기간이 있으므로 본인 자금 흐름 고려 후 선택.`,
               },
               {
                 q: '미국 배당 ETF는 환율 변동을 어떻게 고려해야 하나요?',
@@ -93,7 +119,7 @@ export default function DividendPage() {
         매달 받고 싶은 배당액에서 거꾸로 — <strong style={{ color: 'var(--text)' }}>필요한 원금과 월 적립액</strong>, ISA·연금 절세까지.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis={`배당소득세 ${GEN_PCT}%(소득세 ${WH_PCT}%+지방세 ${LOCAL_PCT}%)·금융소득 종합과세 ${THRESHOLD_MAN}원 기준·ISA 9.9%·연금저축/IRP 5.5% 분리과세 및 16.5% 세액공제·고배당기업 배당소득 분리과세(2026~2028년 지급분) 반영 (2026년)`} sources={[{"label":"국세청","href":"https://www.nts.go.kr"},{"label":"홈택스","href":"https://hometax.go.kr"},{"label":"기획재정부 (2025년 세법개정)","href":"https://www.moef.go.kr"}]} />
+      <UpdatedMeta date="2026년 9월" basis={`배당소득세 ${GEN_PCT}%(소득세 ${WH_PCT}%+지방세 ${LOCAL_PCT}%)·금융소득 종합과세 ${THRESHOLD_MAN}원 기준·ISA ${ISA_PCT}%·연금저축/IRP ${ANNUITY_PCT}% 분리과세 및 ${CREDIT_HIGH_PCT}% 세액공제·고배당기업 배당소득 분리과세(${HIGH_DIV_YEARS}년 지급분) 반영 (2026년)`} sources={[{"label":"국세청","href":"https://www.nts.go.kr"},{"label":"홈택스","href":"https://hometax.go.kr"},{"label":"기획재정부 (2025년 세법개정)","href":"https://www.moef.go.kr"}]} />
 
       <DividendClient />
 
@@ -165,7 +191,7 @@ export default function DividendPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '16px' }}>
             {[
               { t: '국내 주식', c: 'var(--sky-500)', r: `${GEN_PCT}%`, d: `배당소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%. 증권사가 원천징수 후 입금.` },
-              { t: '해외 ETF', c: 'var(--cyan-600)', r: '15.0%', d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
+              { t: '해외 ETF', c: 'var(--cyan-600)', r: `${US_PCT.toFixed(1)}%`, d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
               { t: '종합과세', c: 'var(--orange-600)', r: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, d: `연간 금융소득 ${THRESHOLD_MAN}원 초과 시 다른 소득과 합산. 과표 구간별 누진세율.` },
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${z.c} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
@@ -189,7 +215,7 @@ export default function DividendPage() {
                 {[
                   { r: `금융소득 ${THRESHOLD_MAN}원 이하`,   t: `${GEN_PCT}%`,      n: '분리과세 (원천징수로 종결)' },
                   { r: `금융소득 ${THRESHOLD_MAN}원 초과분`, t: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, n: `근로·사업소득 등과 합산해 종합소득 과세표준 구간 세율 적용 (${THRESHOLD_MAN}원까지는 ${WH_PCT}% 유지, 비교과세)` },
-                  { r: '종합소득 과세표준 10억원 초과', t: `${TOP_BRACKET_PCT}%`, n: '최고 세율' },
+                  { r: `종합소득 과세표준 ${manEok(TOP_BRACKET_FROM)}원 초과`, t: `${TOP_BRACKET_PCT}%`, n: '최고 세율' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{r.r}</td>
@@ -201,16 +227,16 @@ export default function DividendPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
-            * 배당수익률 4.5% 기준, 투자 원금 <strong style={{ color: 'var(--text)' }}>약 4억 4,444만원 이상</strong>이면 종합과세 구간 진입을 검토해야 합니다. ISA·연금저축 등 절세 계좌 활용 권장 — 본 도구의 「절세 계좌」 탭 참고.
+            * 배당수익률 {EX_YIELD}% 기준, 투자 원금 <strong style={{ color: 'var(--text)' }}>약 {EX_THRESHOLD_PRINCIPAL_EXACT} 이상</strong>이면 종합과세 구간 진입을 검토해야 합니다. ISA·연금저축 등 절세 계좌 활용 권장 — 본 도구의 「절세 계좌」 탭 참고.
             세율은 금융소득 금액만으로 정해지지 않습니다. 다른 소득이 없으면 비교과세 때문에 실제 부담이 {GEN_PCT}% 근처에 머무는 경우가 많고, 근로소득이 크면 초과분이 높은 구간에 얹힙니다.
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: '14px' }}>
-            <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>2026~2028년 고배당기업 배당소득 분리과세</p>
+            <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>{HIGH_DIV_YEARS}년 고배당기업 배당소득 분리과세</p>
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
-              2026년 1월부터 2028년 말까지 지급되는 배당 가운데 요건을 갖춘 국내 상장사의 배당은 금융소득 종합과세에 합산하지 않고 따로 과세받을 수 있습니다.
-              대상은 배당성향 40% 이상이거나, 배당성향 25% 이상이면서 배당을 일정 비율 이상 늘린 상장사처럼 법에서 정한 요건을 갖춘 기업이며, 세부 요건은 국세청 안내로 확인하세요.
-              세율은 해당 배당소득 과세표준 2,000만원 이하 14%, 3억원 이하 20%, 50억원 이하 25%, 50억원 초과 30%이고 지방소득세 10%가 별도로 붙습니다.
+              {HD.payYears.from}년 1월부터 {HD.payYears.to}년 말까지 지급되는 배당 가운데 요건을 갖춘 국내 상장사의 배당은 금융소득 종합과세에 합산하지 않고 따로 과세받을 수 있습니다.
+              대상은 배당성향 {ratePct(HD.payoutRatioMin)}% 이상이거나, 배당성향 {ratePct(HD.payoutRatioWithGrowthMin)}% 이상이면서 배당을 일정 비율 이상 늘린 상장사처럼 법에서 정한 요건을 갖춘 기업이며, 세부 요건은 국세청 안내로 확인하세요.
+              세율은 해당 배당소득 과세표준 {HD_BRACKETS_TEXT}이고 지방소득세 {ratePct(LOCAL_INCOME_TAX_RATIO)}%가 별도로 붙습니다.
               국내 고배당주를 직접 보유한 경우에만 해당하며 해외주식·ETF·리츠 분배금과 이자는 대상이 아니라서, 이런 자산은 위 종합과세 기준이 그대로 적용됩니다.
             </p>
           </div>
@@ -420,9 +446,9 @@ export default function DividendPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
             {[
-              { name: 'ISA 계좌',     color: 'var(--cyan-600)',  desc: '200~400만 비과세 + 9.9% 분리과세 · 종합과세 비포함 · 연 2,000만 한도 / 총 1억' },
-              { name: '연금저축',     color: 'var(--yellow-700)',  desc: '5.5% 분리과세 (55세 이후) + 16.5% 세액공제 · 연 600만 한도' },
-              { name: 'IRP',          color: 'var(--purple-600)',  desc: '연금저축 합산 연 900만 한도 · 추가 300만 세액공제' },
+              { name: 'ISA 계좌',     color: 'var(--cyan-600)',  desc: `${ISA_FREE_RANGE} 비과세 + ${ISA_PCT}% 분리과세 · 종합과세 비포함 · 연 ${manEok(ISA_ANNUAL_LIMIT)} 한도 / 총 ${manEok(ISA_TOTAL_LIMIT)}` },
+              { name: '연금저축',     color: 'var(--yellow-700)',  desc: `${ANNUITY_PCT}% 분리과세 (${PENSION_AGE}세 이후) + ${CREDIT_HIGH_PCT}% 세액공제 · 연 ${manEok(PENSION_SAVINGS_LIMIT)} 한도` },
+              { name: 'IRP',          color: 'var(--purple-600)',  desc: `연금저축 합산 연 ${manEok(PENSION_TOTAL_LIMIT)} 한도 · 추가 ${manEok(PENSION_TOTAL_LIMIT - PENSION_SAVINGS_LIMIT)} 세액공제` },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 33%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, marginBottom: 6 }}>{s.name}</p>

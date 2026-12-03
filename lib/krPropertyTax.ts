@@ -7,7 +7,7 @@
 
 export type HouseCount = 1 | 2 | 3 // 3 = 3주택 이상
 
-interface RateBand {
+export interface RateBand {
   upTo: number   // 과세표준 상한(이하)
   rate: number   // 한계세율
   base: number   // 하한까지 누적 세액
@@ -26,12 +26,18 @@ function marginalTax(taxBase: number, bands: RateBand[]): number {
 
 /* ── 재산세(주택분) ── */
 
-/** 1세대1주택 재산세 공정시장가액비율 특례(2026 한시): 3억↓ 43% / 3~6억 44% / 6억↑ 45%. 그 외 60% */
+/** 1세대1주택 재산세 공정시장가액비율 특례(2026 한시, 지방세법 시행령 제109조): 공시가격 상한(이하)별 비율 — 3억↓ 43% / 3~6억 44% / 6억↑ 45% */
+export const PROP_FMV_ONEHOUSE_STEPS: readonly { upTo: number; ratio: number }[] = [
+  { upTo: 300_000_000, ratio: 0.43 },
+  { upTo: 600_000_000, ratio: 0.44 },
+  { upTo: Infinity, ratio: 0.45 },
+]
+/** 그 외(다주택·법인 등) 재산세 공정시장가액비율 */
+export const PROP_FMV_GENERAL = 0.6
+
 export function propertyFmvRatio(publicPrice: number, oneHouse: boolean): number {
-  if (!oneHouse) return 0.6
-  if (publicPrice <= 300_000_000) return 0.43
-  if (publicPrice <= 600_000_000) return 0.44
-  return 0.45
+  if (!oneHouse) return PROP_FMV_GENERAL
+  return (PROP_FMV_ONEHOUSE_STEPS.find(s => publicPrice <= s.upTo) ?? PROP_FMV_ONEHOUSE_STEPS[PROP_FMV_ONEHOUSE_STEPS.length - 1]).ratio
 }
 
 // 재산세 표준세율 (과표 6천만/1.5억/3억 경계)
@@ -86,8 +92,8 @@ export const COMP_DEDUCT_GENERAL = 900_000_000 // 일반 기본공제 9억
 export const COMP_FMV_RATIO = 0.6 // 종부세 공정시장가액비율 60%
 export const COMP_RURAL_RATE = 0.2 // 농어촌특별세 = 결정세액 × 20%
 
-// 종부세 일반세율(2주택 이하)
-const COMP_GENERAL_BANDS: RateBand[] = [
+// 종부세 일반세율(2주택 이하, 종합부동산세법 제9조①)
+export const COMP_GENERAL_BANDS: RateBand[] = [
   { upTo: 300_000_000, rate: 0.005, base: 0 },
   { upTo: 600_000_000, rate: 0.007, base: 1_500_000 },
   { upTo: 1_200_000_000, rate: 0.01, base: 3_600_000 },
@@ -97,7 +103,7 @@ const COMP_GENERAL_BANDS: RateBand[] = [
   { upTo: Infinity, rate: 0.027, base: 152_000_000 },
 ]
 // 종부세 중과세율(3주택 이상) — 12억까지 일반과 동일, 초과분 중과
-const COMP_HEAVY_BANDS: RateBand[] = [
+export const COMP_HEAVY_BANDS: RateBand[] = [
   { upTo: 300_000_000, rate: 0.005, base: 0 },
   { upTo: 600_000_000, rate: 0.007, base: 1_500_000 },
   { upTo: 1_200_000_000, rate: 0.01, base: 3_600_000 },
@@ -107,20 +113,35 @@ const COMP_HEAVY_BANDS: RateBand[] = [
   { upTo: Infinity, rate: 0.05, base: 286_600_000 },
 ]
 
+/** 종부세 1세대1주택 고령자 세액공제(종합부동산세법 제9조): 만 나이 from 이상 → 공제율 (오름차순) */
+export const COMP_ELDER_STEPS: readonly { from: number; rate: number }[] = [
+  { from: 60, rate: 0.2 },
+  { from: 65, rate: 0.3 },
+  { from: 70, rate: 0.4 },
+]
+/** 종부세 1세대1주택 장기보유 세액공제(종합부동산세법 제9조): 보유 from년 이상 → 공제율 (오름차순) */
+export const COMP_LONGHOLD_STEPS: readonly { from: number; rate: number }[] = [
+  { from: 5, rate: 0.2 },
+  { from: 10, rate: 0.4 },
+  { from: 15, rate: 0.5 },
+]
+/** 고령자 + 장기보유 세액공제 합산 한도 */
+export const COMP_CREDIT_CAP = 0.8
+
+function stepRate(v: number, steps: readonly { from: number; rate: number }[]): number {
+  let rate = 0
+  for (const s of steps) if (v >= s.from) rate = s.rate
+  return rate
+}
+
 /** 종부세 고령자 세액공제율 (만나이) */
 export function compElderRate(age: number): number {
-  if (age >= 70) return 0.4
-  if (age >= 65) return 0.3
-  if (age >= 60) return 0.2
-  return 0
+  return stepRate(age, COMP_ELDER_STEPS)
 }
 
 /** 종부세 장기보유 세액공제율 (보유년) */
 export function compLongHoldRate(holdYears: number): number {
-  if (holdYears >= 15) return 0.5
-  if (holdYears >= 10) return 0.4
-  if (holdYears >= 5) return 0.2
-  return 0
+  return stepRate(holdYears, COMP_LONGHOLD_STEPS)
 }
 
 export interface CompTaxResult {
@@ -146,7 +167,7 @@ export function calcCompTax(
   holdYears: number,
   age: number,
   propStandardBaseTax: number,
-  propFmvRatio: number = 0.6,
+  propFmvRatio: number = PROP_FMV_GENERAL,
   propLeviedBaseTax: number = propStandardBaseTax,
 ): CompTaxResult {
   const P = Math.max(0, publicPrice)
@@ -167,11 +188,25 @@ export function calcCompTax(
   const propOverlap = Math.min(computedTax, Math.round(Math.max(0, propLeviedBaseTax) * overlapRatio))
 
   // 1세대1주택 세액공제(고령자+장기보유, 상한 80%)
-  const creditRate = oneHouse ? Math.min(0.8, compElderRate(age) + compLongHoldRate(holdYears)) : 0
+  const creditRate = oneHouse ? Math.min(COMP_CREDIT_CAP, compElderRate(age) + compLongHoldRate(holdYears)) : 0
   const decidedTax = Math.max(0, Math.round((computedTax - propOverlap) * (1 - creditRate)))
   const ruralTax = Math.round(decidedTax * COMP_RURAL_RATE)
   return { taxable: true, deduction, taxBase, computedTax, propOverlap, creditRate, decidedTax, ruralTax, total: decidedTax + ruralTax }
 }
+
+/* ── 안내용 법정 수치(계산 미반영) — 페이지·계산기 문구가 읽는다 ── */
+
+/** 재산세 세부담 상한(지방세법 제122조): 직전 연도 세액 대비 — 공시 3억 이하 105% · 3~6억 110% · 6억 초과 130%.
+ *  주택은 과세표준 상한제와 함께 적용된다(과세표준 상한제가 세부담 상한을 대신하는 시점은 법령 원문 확인). 전년 세액이 필요해 계산기에는 반영하지 않는다. */
+export const PROP_BURDEN_CAP_STEPS: readonly { upTo: number; cap: number }[] = [
+  { upTo: 300_000_000, cap: 1.05 },
+  { upTo: 600_000_000, cap: 1.1 },
+  { upTo: Infinity, cap: 1.3 },
+]
+/** 재산세(주택분) 연세액이 이 금액 이하면 조례에 따라 7월에 한 번에 부과(지방세법 제115조① 단서) */
+export const PROP_LUMP_SUM_MAX = 200_000
+/** 분납 — 납부세액이 이 금액을 넘으면 나눠 낼 수 있다(재산세 지방세법 제118조, 종부세 종합부동산세법 제20조) */
+export const HOLDING_TAX_INSTALLMENT_OVER = 2_500_000
 
 /* ── 총 보유세 ── */
 

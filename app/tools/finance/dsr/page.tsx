@@ -6,7 +6,17 @@ import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from '@/components/ToolSection'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
-import { calcDsr, principalFromAnnual, appliedStressRate, fmtManwon, type RateType } from './dsrUtils'
+import {
+  calcDsr, principalFromAnnual, appliedStressRate, fmtManwon, pctText, dotDay, untilText, type RateType,
+  STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
+} from './dsrUtils'
+import {
+  DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, LTV_NON_REGULATED, LTV_FIRST_TIME_MAX, LTV_REGULATED_NO_HOME,
+  STRESS_RATE_DEFAULT, STRESS_RATE_REGULATED, STRESS_RATE_FLOOR, STRESS_RATE_CEILING,
+  CREDIT_LOAN_STRESS_OVER_MAN, DSR_BORROWER_TOTAL_LOAN_OVER_MAN, DSR_EXEMPT_SMALL_LOAN_MAN, MORTGAGE_MAX_YEARS_REGULATED,
+  DSR_DEBT_TERM_YEARS as TERM, DSR_CREDIT_AMORTIZING_MIN_SHARE, DSR_OFFICETEL_GRACE_MAX_YEARS,
+  STRESS_LOCAL_MORTGAGE_DEFERRAL as LOCAL_DEFERRAL,
+} from '@/lib/krLoanRules'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 
@@ -18,22 +28,31 @@ export const metadata = buildMetadata({
   keywords: [
     'DSR 계산기', 'LTV 계산기', '스트레스DSR 계산기', '스트레스 DSR 3단계',
     '총부채원리금상환비율', '담보인정비율', '주택담보대출 한도', '대출 한도 계산',
-    'DSR 40%', 'LTV 70%', '변동금리 스트레스금리', '주담대 한도',
+    `DSR ${DSR_LIMIT_PCT}%`, `LTV ${LTV_NON_REGULATED}%`, '변동금리 스트레스금리', '주담대 한도',
   ],
 })
 
 const card: React.CSSProperties = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }
 
-/* ── 본문 예시·표 — 계산기와 같은 엔진(dsrUtils)으로 빌드 시점 계산 ── 금액 단위: 만원 */
+/* ── 본문 예시·표 — 계산기와 같은 엔진(dsrUtils)·같은 규제 수치(lib/krLoanRules)로 빌드 시점 계산 ── 금액 단위: 만원
+   문구 속 규제 숫자(DSR·LTV 한도, 스트레스 금리, 주택가격별 한도, 〈표 3〉 산정만기 등)도 모두 lib 값을 보간한다 */
 const approx = (man: number) => `약 ${fmtManwon(Math.round(man / 100) * 100)}`
-/** 본문 예시: 연소득 6,000만 · 기존 대출 연 300만 · 집값 5억 · 4.5% · 30년 · 변동형 · 3단계(기준 1.5%p) · DSR 40% · LTV 70% */
+const num = (man: number) => Math.round(man).toLocaleString('ko-KR')
+/** 계산기 기본값(3단계·변동형)의 스트레스 가산(%p) = 기준 스트레스 금리 × 단계율 × 유형율(변동형 전액) */
+const DEFAULT_VARIABLE_ADD = appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, 'variable')
+/** 지방(수도권 외) 주담대 유예 — 2단계 적용률, 기한은 lib STRESS_LOCAL_MORTGAGE_DEFERRAL */
+const PHASE2 = STRESS_PHASES.find(p => p.id === 2)!
+/** 본문 예시: 연소득 6,000만 · 기존 대출 연 300만 · 집값 5억 · 4.5% · 30년 · 변동형 · 계산기 기본 규제값(DSR_DEFAULTS · 3단계) */
+const EX_RATE = 4.5
 const EX = calcDsr({
-  annualIncome: 6_000, existingAnnual: 300, homePrice: 50_000, loanAmount: 30_000, ratePct: 4.5, years: 30,
-  method: 'equal', rateType: 'variable', dsrLimitPct: 40, ltvLimitPct: 70, baseStressPct: 1.5, phaseRatio: 1,
+  annualIncome: 6_000, existingAnnual: 300, homePrice: 50_000, loanAmount: 30_000, ratePct: EX_RATE, years: 30,
+  method: 'equal', rateType: 'variable',
+  dsrLimitPct: DSR_DEFAULTS.dsrLimitPct, ltvLimitPct: DSR_DEFAULTS.ltvLimitPct, baseStressPct: DSR_DEFAULTS.baseStressPct,
+  phaseRatio: CURRENT_PHASE.ratio,
 })
 /** 스트레스 가산으로 줄어드는 한도 비율 — 변동형 3단계(+1.5%p), 명목 4.0%·30년 */
-const STRESS_CUT_PCT = (1 - principalFromAnnual(100, 4.0 + 1.5, 30, 'equal') / principalFromAnnual(100, 4.0, 30, 'equal')) * 100
-/** 연소득별 한도 표 — 명목 4.0% · 40년 · 원리금균등 · 기존 대출 0 · DSR 40% · 기준 스트레스 1.5%p · 3단계 */
+const STRESS_CUT_PCT = (1 - principalFromAnnual(100, 4.0 + DEFAULT_VARIABLE_ADD, 30, 'equal') / principalFromAnnual(100, 4.0, 30, 'equal')) * 100
+/** 연소득별 한도 표 — 명목 4.0% · 40년 · 원리금균등 · 기존 대출 0 · 은행권 DSR 한도 · 기준 스트레스 1.5%p · 3단계 */
 const MATRIX_RATE = 4.0
 const MATRIX_YEARS = 40
 const MATRIX_INCOMES = [4_000, 6_000, 8_000]
@@ -43,30 +62,44 @@ const MATRIX_TYPES: { t: RateType; label: string }[] = [
   { t: 'periodic', label: '주기형 — 대표 30%' },
 ]
 const MATRIX = MATRIX_TYPES.map(({ t, label }) => {
-  const rate = MATRIX_RATE + appliedStressRate(1.5, 1, t)
-  return { label, rate, cells: MATRIX_INCOMES.map((inc) => principalFromAnnual(inc * 0.4, rate, MATRIX_YEARS, 'equal')) }
+  const rate = MATRIX_RATE + appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, t)
+  return { label, rate, cells: MATRIX_INCOMES.map((inc) => principalFromAnnual(inc * DSR_LIMIT_RATIO, rate, MATRIX_YEARS, 'equal')) }
 })
+/** 단계표 — 적용률은 lib, 변동형 가산 = 기준 스트레스 금리 하한 × 적용률(각 단계 시행 당시 기준 금리가 하한), 시행 시기·범위는 이력 */
+const PHASE_SCOPE: Record<1 | 2 | 3, string> = {
+  1: '2024.2월 — 은행 주담대',
+  2: '2024.9월 — 은행 주담대·신용, 2금융 주담대',
+  3: '2025.7.1 — 전 업권 사실상 모든 가계대출',
+}
+const PHASE_ROWS = STRESS_PHASES.map(p => [`${p.id}단계`, pctText(p.ratio), `+${(STRESS_RATE_FLOOR * p.ratio).toFixed(2)}%p`, PHASE_SCOPE[p.id]])
+/** 마이너스통장 예시(〈표 3〉 주1 + 신용대출 분할상환 외) — 한도 5,000만을 한 푼도 안 써도 한도 ÷ 산정만기가 연 원금,
+    연소득 6,000만의 DSR 한도 상환여력 중 그 비중 */
+const MINUS_LIMIT = 5_000
+const MINUS_INCOME = 6_000
+const MINUS_PRINCIPAL = MINUS_LIMIT / TERM.credit
+const MINUS_CAPACITY = MINUS_INCOME * DSR_LIMIT_RATIO
+const MINUS_SHARE_PCT = (MINUS_PRINCIPAL / MINUS_CAPACITY) * 100
 
 const FAQ_LD = [
               {
                 q: 'DSR과 DTI는 어떻게 다른가요?',
-                a: '<strong>DSR</strong>은 「모든 대출」의 연간 원리금을, <strong>DTI</strong>는 「주택담보대출 원리금 + 기타 대출은 이자만」을 따집니다. 즉 DSR이 더 엄격합니다. 현재 한국의 대출 규제는 DSR 중심이며, DSR 40%(은행권)가 핵심 기준입니다.',
+                a: `<strong>DSR</strong>은 「모든 대출」의 연간 원리금을, <strong>DTI</strong>는 「주택담보대출 원리금 + 기타 대출은 이자만」을 따집니다. 즉 DSR이 더 엄격합니다. 현재 한국의 대출 규제는 DSR 중심이며, DSR ${DSR_LIMIT_PCT}%(은행권)가 핵심 기준입니다.`,
               },
               {
                 q: '스트레스 DSR이 적용되면 한도가 얼마나 줄어드나요?',
-                a: `같은 조건에서 변동형 + 3단계(가산 +1.5%p)면 대략 <strong>15% 안팎 한도가 감소</strong>합니다. 예를 들어 명목금리 4.0%·만기 30년·원리금균등이면 한도가 약 ${STRESS_CUT_PCT.toFixed(1)}% 줄어듭니다(계산기 엔진 기준). 만기가 길수록, 가산금리가 클수록, 금리 변동 위험이 큰 상품(변동형)일수록 감소폭이 커집니다. 순수 고정금리는 스트레스 가산이 0이라 한도 손해가 없습니다.`,
+                a: `같은 조건에서 변동형 + 3단계(가산 +${DEFAULT_VARIABLE_ADD.toFixed(1)}%p)면 대략 <strong>15% 안팎 한도가 감소</strong>합니다. 예를 들어 명목금리 4.0%·만기 30년·원리금균등이면 한도가 약 ${STRESS_CUT_PCT.toFixed(1)}% 줄어듭니다(계산기 엔진 기준). 만기가 길수록, 가산금리가 클수록, 금리 변동 위험이 큰 상품(변동형)일수록 감소폭이 커집니다. 순수 고정금리는 스트레스 가산이 0이라 한도 손해가 없습니다.`,
               },
               {
                 q: '왜 LTV는 충분한데 대출이 안 나오나요?',
-                a: '소득 대비 부담(DSR)에서 막혔기 때문입니다. 집값이 비싸 LTV 여유가 있어도, 연소득이 적거나 기존 대출이 많으면 DSR 40%를 먼저 초과합니다. 본 계산기는 「최종 한도」 옆에 LTV/DSR 중 어디에 묶였는지 표시합니다.',
+                a: `소득 대비 부담(DSR)에서 막혔기 때문입니다. 집값이 비싸 LTV 여유가 있어도, 연소득이 적거나 기존 대출이 많으면 DSR ${DSR_LIMIT_PCT}%를 먼저 초과합니다. 본 계산기는 「최종 한도」 옆에 LTV/DSR 중 어디에 묶였는지 표시합니다.`,
               },
               {
                 q: '신용대출도 DSR에 포함되나요?',
-                a: '네. 다만 대출 종류마다 <strong>부채산정방식이 서로 다릅니다</strong> — 은행업감독업무시행세칙 [별표18] 「표 3」(총부채원리금상환비율 부채산정방식)에 규정된 사항이지 통용 관행이 아닙니다. 신용대출은 <strong>대출총액 ÷ 5년</strong>(분할상환 외)이 기본값이고, 「5~10년」은 거치기간 없이 분기별·월별로 균등분할상환하면서 분할상환 금액이 총 대출액의 40% 이상인 분할상환 신용대출에만 적용되는 예외(약정만기 5년 이상 10년 이내)입니다. 마이너스통장 같은 한도대출은 주1)에 따라 <strong>쓰지 않은 한도까지 포함한 한도금액</strong>이 대출총액이 됩니다. 반면 장기카드대출(카드론)은 약정만기(분할상환 5년 이내·그 외 3년 이내), 자동차할부·학자금대출·단기카드대출·대부업대출 등 「기타대출」은 <strong>향후 1년간 실제 상환액</strong>으로 잡혀 산정 논리가 아예 다릅니다(다만 할부·리스·단기카드대출은 같은 별표18의 「DSR 적용 제외」 목록에도 함께 열거돼 있어, 실제 반영 여부는 거래 금융회사에 확인해야 합니다). 이자는 전 항목 공통으로 실제 부담액이 반영됩니다. 여기에 2025.6.27 대책으로 신용대출 총한도 자체도 차주 연소득 이내로 제한되며, 잔액이 1억원을 초과하면 신용대출에도 스트레스 금리가 붙습니다. 주담대 한도를 늘리려면 기존 대출부터 정리하는 게 효과적입니다.',
+                a: `네. 다만 대출 종류마다 <strong>부채산정방식이 서로 다릅니다</strong> — 은행업감독업무시행세칙 [별표18] 「표 3」(총부채원리금상환비율 부채산정방식)에 규정된 사항이지 통용 관행이 아닙니다. 신용대출은 <strong>대출총액 ÷ ${TERM.credit}년</strong>(분할상환 외)이 기본값이고, 「${TERM.creditAmortizingMin}~${TERM.creditAmortizingMax}년」은 거치기간 없이 분기별·월별로 균등분할상환하면서 분할상환 금액이 총 대출액의 ${pctText(DSR_CREDIT_AMORTIZING_MIN_SHARE)} 이상인 분할상환 신용대출에만 적용되는 예외(약정만기 ${TERM.creditAmortizingMin}년 이상 ${TERM.creditAmortizingMax}년 이내)입니다. 마이너스통장 같은 한도대출은 주1)에 따라 <strong>쓰지 않은 한도까지 포함한 한도금액</strong>이 대출총액이 됩니다. 반면 장기카드대출(카드론)은 약정만기(분할상환 ${TERM.cardLoanAmortizingMax}년 이내·그 외 ${TERM.cardLoanOtherMax}년 이내), 자동차할부·학자금대출·단기카드대출·대부업대출 등 「기타대출」은 <strong>향후 ${TERM.otherLoanYears}년간 실제 상환액</strong>으로 잡혀 산정 논리가 아예 다릅니다(다만 할부·리스·단기카드대출은 같은 별표18의 「DSR 적용 제외」 목록에도 함께 열거돼 있어, 실제 반영 여부는 거래 금융회사에 확인해야 합니다). 이자는 전 항목 공통으로 실제 부담액이 반영됩니다. 여기에 2025.6.27 대책으로 신용대출 총한도 자체도 차주 연소득 이내로 제한되며, 잔액이 ${fmtManwon(CREDIT_LOAN_STRESS_OVER_MAN)}을 초과하면 신용대출에도 스트레스 금리가 붙습니다. 주담대 한도를 늘리려면 기존 대출부터 정리하는 게 효과적입니다.`,
               },
               {
-                q: '계산기의 기본값(DSR 40%·LTV 70%·스트레스 1.5%p)을 믿어도 되나요?',
-                a: '기본값은 <strong>비규제지역 일반 기준과 일치</strong>합니다 — DSR 40%는 은행업감독규정, 스트레스 1.5%p는 3단계 기준 스트레스 금리(2025.7.1 시행)가 근거입니다. 다만 수도권·규제지역 주담대는 스트레스 금리 3.0%p·LTV 40%·주택가격별 한도(6억/4억/2억)가 별도 적용되는 등 지역·상품에 따라 달라지므로, 정확한 본인 적용값은 거래 은행이나 금융위 공시로 확인하고 [규제 기준값 수정]에서 직접 넣어 보세요. 주택가격별 한도는 「수도권·규제지역 주택 구입 목적 주담대」를 체크하면 함께 반영됩니다.',
+                q: `계산기의 기본값(DSR ${DSR_DEFAULTS.dsrLimitPct}%·LTV ${DSR_DEFAULTS.ltvLimitPct}%·스트레스 ${DSR_DEFAULTS.baseStressPct.toFixed(1)}%p)을 믿어도 되나요?`,
+                a: `기본값은 <strong>비규제지역 일반 기준과 일치</strong>합니다 — DSR ${DSR_DEFAULTS.dsrLimitPct}%는 은행업감독규정, 스트레스 ${DSR_DEFAULTS.baseStressPct.toFixed(1)}%p는 3단계 기준 스트레스 금리(2025.7.1 시행)가 근거입니다. 다만 수도권·규제지역 주담대는 스트레스 금리 ${STRESS_RATE_REGULATED.toFixed(1)}%p·LTV ${LTV_REGULATED_NO_HOME}%·주택가격별 한도(${PRICE_CAP_AMOUNTS})가 별도 적용되는 등 지역·상품에 따라 달라지므로, 정확한 본인 적용값은 거래 은행이나 금융위 공시로 확인하고 [규제 기준값 수정]에서 직접 넣어 보세요. 주택가격별 한도는 「수도권·규제지역 주택 구입 목적 주담대」를 체크하면 함께 반영됩니다.`,
               },
               {
                 q: '전세자금대출도 DSR에 들어가나요?',
@@ -83,7 +116,7 @@ export default function DsrPage() {
       <p className="tp-lead">
         연소득·기존 대출·집값·금리를 <strong style={{ color: 'var(--text)' }}>한 번만 입력</strong>하면 DSR·LTV·스트레스 DSR을 동시에 계산하고,
         세 기준 중 가장 빡빡한 쪽으로 <strong style={{ color: 'var(--text)' }}>예상 최대 대출 한도</strong>를 알려드려요.
-        <br /><span style={{ fontSize: '13px' }}>※ 혼합·주기형의 스트레스 적용률은 고정기간 비중에 따라 달라져 본 계산기는 <strong style={{ color: 'var(--text)' }}>대표값(60%/30%)</strong>을 씁니다. 수도권·규제지역 주담대는 기준 스트레스 금리가 3.0%p로 다르니 [규제 기준값 수정]에서 직접 바꿔 보세요.</span>
+        <br /><span style={{ fontSize: '13px' }}>※ 혼합·주기형의 스트레스 적용률은 고정기간 비중에 따라 달라져 본 계산기는 <strong style={{ color: 'var(--text)' }}>대표값(60%/30%)</strong>을 씁니다. 수도권·규제지역 주담대는 기준 스트레스 금리가 {STRESS_RATE_REGULATED.toFixed(1)}%p로 다르니 [규제 기준값 수정]에서 직접 바꿔 보세요.</span>
       </p>
 
       <UpdatedMeta date="2026년 7월" basis="스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)" sources={[
@@ -108,12 +141,12 @@ export default function DsrPage() {
               {
                 t: 'DSR — 소득 대비 빚 갚는 부담', c: 'var(--emerald-600)',
                 d: '총부채원리금상환비율. 내 연소득에서 「모든 대출의 1년치 원리금」이 차지하는 비율입니다. 주택담보대출뿐 아니라 신용대출·자동차할부·카드론까지 전부 합산해요.',
-                f: 'DSR(%) = (모든 대출 연간 원리금 ÷ 연소득) × 100  ·  은행 40% / 2금융권 50% 이내',
+                f: `DSR(%) = (모든 대출 연간 원리금 ÷ 연소득) × 100  ·  은행 ${pctText(DSR_LIMIT_RATIO)} / 2금융권 ${pctText(DSR_LIMIT_RATIO_NONBANK)} 이내`,
               },
               {
                 t: 'LTV — 집값 대비 빌릴 수 있는 한도', c: 'var(--cyan-600)',
                 d: '담보인정비율. 담보로 잡는 주택 가격 대비 대출 가능 비율입니다. 규제지역·주택 수·생애최초 여부에 따라 한도가 달라집니다.',
-                f: 'LTV(%) = (대출금 ÷ 주택가격) × 100  ·  비규제 70% / 생애최초 최대 80% / 규제지역 40%(2025.10 대책) 등',
+                f: `LTV(%) = (대출금 ÷ 주택가격) × 100  ·  비규제 ${LTV_NON_REGULATED}% / 생애최초 최대 ${LTV_FIRST_TIME_MAX}% / 규제지역 ${LTV_REGULATED_NO_HOME}%(2025.10 대책) 등`,
               },
               {
                 t: '스트레스 DSR — 금리 오를 걸 미리 반영', c: 'var(--amber-600)',
@@ -136,14 +169,14 @@ export default function DsrPage() {
           <p className="g-p">
             대출 한도는 LTV와 (스트레스)DSR을 <strong style={{ color: 'var(--text)' }}>각각 계산한 뒤 더 작은 쪽</strong>으로 정해집니다.
             집값이 비싸 LTV 여유가 있어도 소득이 적으면 DSR에서 막히고, 반대로 소득이 충분해도 집값 대비 대출이 크면 LTV에서 막혀요.
-            수도권·규제지역에서 집을 사는 주담대라면 여기에 주택가격별 한도(15억 이하 6억 · 25억 이하 4억 · 초과 2억)가 더해져 셋 중 가장 작은 값이 한도가 됩니다.
+            수도권·규제지역에서 집을 사는 주담대라면 여기에 주택가격별 한도({PRICE_CAP_TEXT})가 더해져 셋 중 가장 작은 값이 한도가 됩니다.
             본 계산기는 이 값들을 모두 따져 「최종 한도」와 어디에 묶였는지(LTV/DSR/가격별 한도)를 함께 보여줍니다.
           </p>
           <div style={{ ...card }}>
             <p style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.85 }}>
               <strong>예시</strong> — 연소득 6,000만원 / 기존 대출 연 300만원 / 집값 5억 / 금리 4.5% / 30년 / 변동형
-              <br />• LTV 70% → 최대 {fmtManwon(EX.ltvMaxLoan)}
-              <br />• 스트레스 DSR 40%(가산 +1.5%p → 심사금리 6.0%) → 신규 대출에 쓸 연 상환여력 {fmtManwon(EX.dsrCapacityAnnual)} → {approx(EX.stressMaxLoan)}
+              <br />• LTV {DSR_DEFAULTS.ltvLimitPct}% → 최대 {fmtManwon(EX.ltvMaxLoan)}
+              <br />• 스트레스 DSR {DSR_DEFAULTS.dsrLimitPct}%(가산 +{DEFAULT_VARIABLE_ADD.toFixed(1)}%p → 심사금리 {(EX_RATE + DEFAULT_VARIABLE_ADD).toFixed(1)}%) → 신규 대출에 쓸 연 상환여력 {fmtManwon(EX.dsrCapacityAnnual)} → {approx(EX.stressMaxLoan)}
               <br />→ <strong style={{ color: 'var(--success)' }}>실제 한도 {approx(EX.finalMaxLoan)} ({EX.binding === 'DSR' ? 'DSR' : 'LTV'}에 묶임)</strong>
             </p>
           </div>
@@ -153,7 +186,7 @@ export default function DsrPage() {
         <section>
           <h2 className="g-h2">스트레스 DSR — 단계와 가산금리</h2>
           <p className="g-p">
-            기준 스트레스 금리는 「과거 5년 중 최고 월별 가계대출 가중평균금리 − 현재 금리」로 산정하되 <strong style={{ color: 'var(--text)' }}>하한 1.5%p·상한 3.0%p</strong>를 둡니다(금융위원회).
+            기준 스트레스 금리는 「과거 5년 중 최고 월별 가계대출 가중평균금리 − 현재 금리」로 산정하되 <strong style={{ color: 'var(--text)' }}>하한 {STRESS_RATE_FLOOR.toFixed(1)}%p·상한 {STRESS_RATE_CEILING.toFixed(1)}%p</strong>를 둡니다(금융위원회).
             여기에 단계별 적용률과 금리유형별 적용비율을 곱한 값이 실제 가산금리 — 단계가 올라갈수록, 금리 변동 위험이 클수록(변동형 &gt; 혼합형 &gt; 주기형 &gt; 고정형) 가산폭이 커져 한도가 줄어듭니다.
           </p>
           <div className="tableScroll">
@@ -166,11 +199,7 @@ export default function DsrPage() {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ['1단계', '25%', '+0.38%p', '2024.2월 — 은행 주담대'],
-                  ['2단계', '50%', '+0.75%p', '2024.9월 — 은행 주담대·신용, 2금융 주담대'],
-                  ['3단계', '100%', '+1.50%p', '2025.7.1 — 전 업권 사실상 모든 가계대출'],
-                ].map((row, i) => (
+                {PHASE_ROWS.map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
@@ -183,7 +212,7 @@ export default function DsrPage() {
           </div>
           <p className="g-note">
             ※ 가산치는 각 단계 시행 당시 실제 적용된 변동형 기준 확정 수치입니다(금융위 보도자료).
-            신용대출은 <strong style={{ color: 'var(--text)' }}>잔액이 1억원을 초과하는 경우에만</strong> 스트레스 금리가 부과되며, 가산금리는 한도 산정에만 쓰이고 실제 대출금리에는 붙지 않습니다.
+            신용대출은 <strong style={{ color: 'var(--text)' }}>잔액이 {fmtManwon(CREDIT_LOAN_STRESS_OVER_MAN)}을 초과하는 경우에만</strong> 스트레스 금리가 부과되며, 가산금리는 한도 산정에만 쓰이고 실제 대출금리에는 붙지 않습니다.
             혼합형·주기형의 적용비율은 만기 중 고정(금리변동주기) 기간 비중에 따라 달라져(예: 만기 30년·고정 5~9년 혼합형은 100%가 아닌 80%) 본 계산기는 대표값 60%/30%를 기본값으로 씁니다 —
             [규제 기준값 수정]에서 직접 바꿔 시뮬레이션할 수 있습니다.
           </p>
@@ -194,7 +223,7 @@ export default function DsrPage() {
           <h2 className="g-h2">연소득별 한도 감 잡기</h2>
           <p className="g-p">
             같은 소득이라도 금리 유형에 따라 스트레스 가산이 달라 한도가 벌어집니다. 아래는{' '}
-            <strong style={{ color: 'var(--text)' }}>명목금리 연 4.0% · 만기 40년 · 원리금균등 · 기존 대출 0원 · DSR 40% · 스트레스 3단계(기준 1.5%p)</strong>{' '}
+            <strong style={{ color: 'var(--text)' }}>명목금리 연 4.0% · 만기 40년 · 원리금균등 · 기존 대출 0원 · DSR {DSR_LIMIT_PCT}% · 스트레스 3단계(기준 {DSR_DEFAULTS.baseStressPct.toFixed(1)}%p)</strong>{' '}
             조건에서 본 계산기와 같은 엔진으로 산출한 스트레스 DSR 기준 최대 한도입니다.
           </p>
           <div className="tableScroll">
@@ -220,8 +249,8 @@ export default function DsrPage() {
           </div>
           <p className="g-note">
             ※ 스트레스 DSR 한도만 따진 예시입니다. 실제 한도는 LTV·규제지역·은행 심사에 따라 달라지며,
-            특히 수도권·규제지역 주담대는 기준 스트레스 금리 3.0%p·주택가격별 한도(6억/4억/2억)·<strong style={{ color: 'var(--text)' }}>만기 최장 30년 제한</strong>이 별도로 적용돼
-            위 40년 만기 표는 그 외 지역 기준입니다. 검산: 변동형·연소득 6,000만이면 연 상환여력 2,400만(월 200만) → {MATRIX[0].rate.toFixed(1)}%·40년 원리금균등 역산 시 {fmtManwon(MATRIX[0].cells[1])}.
+            특히 수도권·규제지역 주담대는 기준 스트레스 금리 {STRESS_RATE_REGULATED.toFixed(1)}%p·주택가격별 한도({PRICE_CAP_AMOUNTS})·<strong style={{ color: 'var(--text)' }}>만기 최장 {MORTGAGE_MAX_YEARS_REGULATED}년 제한</strong>이 별도로 적용돼
+            위 40년 만기 표는 그 외 지역 기준입니다. 검산: 변동형·연소득 {num(MATRIX_INCOMES[1])}만이면 연 상환여력 {num(MATRIX_INCOMES[1] * DSR_LIMIT_RATIO)}만(월 {num(MATRIX_INCOMES[1] * DSR_LIMIT_RATIO / 12)}만) → {MATRIX[0].rate.toFixed(1)}%·40년 원리금균등 역산 시 {fmtManwon(MATRIX[0].cells[1])}.
           </p>
         </section>
 
@@ -238,23 +267,23 @@ export default function DsrPage() {
             {[
               {
                 t: '기준 스트레스 금리 — 3원화',
-                d: '① 일반(신용·기타대출 및 그 외 주담대) 1.50%p ② 수도권·규제지역 주담대 3.00%p(하한 상향, 2025.10.16~) ③ 지방(규제지역 외) 주담대 2단계 0.75%p 유예 — 금융위 공식 연장 확인분은 2026년 상반기까지이며, 이후 적용은 은행·금융위 공시로 확인하세요.',
+                d: `① 일반(신용·기타대출 및 그 외 주담대) ${STRESS_RATE_DEFAULT.toFixed(2)}%p ② 수도권·규제지역 주담대 ${STRESS_RATE_REGULATED.toFixed(2)}%p(하한 상향, 2025.10.16~) ③ 지방(수도권 외) 주담대 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p 유예 — 금융위가 ${dotDay(LOCAL_DEFERRAL.announced)} 발표로 ${untilText(LOCAL_DEFERRAL.until)}까지 연장했고, 이후 적용은 은행·금융위 공시로 확인하세요.`,
               },
               {
-                t: 'DSR 한도 비율 — 총대출액 1억원 초과 차주',
-                d: '은행 40%, 저축은행·카드/캐피탈(여전업권) 50%는 각 감독규정 원문으로 확인된 수치입니다. 상호금융·보험은 통용상 50%로 알려져 있습니다. 차주단위 DSR 자체가 총대출액(신청분 포함) 1억원 초과 차주에게 적용됩니다.',
+                t: `DSR 한도 비율 — 총대출액 ${fmtManwon(DSR_BORROWER_TOTAL_LOAN_OVER_MAN)} 초과 차주`,
+                d: `은행 ${pctText(DSR_LIMIT_RATIO)}, 저축은행·카드/캐피탈(여전업권) ${pctText(DSR_LIMIT_RATIO_NONBANK)}는 각 감독규정 원문으로 확인된 수치입니다. 상호금융·보험은 통용상 ${pctText(DSR_LIMIT_RATIO_NONBANK)}로 알려져 있습니다. 차주단위 DSR 자체가 총대출액(신청분 포함) ${fmtManwon(DSR_BORROWER_TOTAL_LOAN_OVER_MAN)} 초과 차주에게 적용됩니다.`,
               },
               {
                 t: 'DSR 적용이 제외되는 대출 (그 대출을 신규 취급할 때)',
-                d: '전세자금대출(단, 전세보증금담보대출은 포함), 분양 중도금·재건축 이주비·추가분담금 중도금대출, 보금자리론(DTI로 심사·DSR 미적용 — 특례보금자리론 보도자료 기준), 300만원 이하 소액대출, 주택연금, 보험계약대출, 예·적금담보대출, 새희망홀씨 등 서민금융상품, 할부·리스·단기카드대출 등(은행업감독규정 별표6 제4호마목·시행세칙 별표18 제12호 나목). 이 목록은 규정 원문이 「…인정한 대출을 신규 취급할 경우」라고 적고 있듯 그 대출을 새로 받을 때 DSR 심사를 적용하지 않는다는 뜻이고, 이미 보유한 대출을 다른 대출 심사에서 부채로 잡을 때의 방식은 아래 〈표 3〉이 따로 정합니다 — 할부(자동차할부)·리스·단기카드대출도 〈표 3〉에서는 「기타대출」로 분류돼 향후 1년간 실제 상환액이 부채로 산정됩니다. 원금 자체가 빠지는 것은 〈표 3〉이 「불포함」으로 정한 전세자금대출·예적금담보대출·보험계약대출입니다.',
+                d: `전세자금대출(단, 전세보증금담보대출은 포함), 분양 중도금·재건축 이주비·추가분담금 중도금대출, 보금자리론(DTI로 심사·DSR 미적용 — 특례보금자리론 보도자료 기준), ${fmtManwon(DSR_EXEMPT_SMALL_LOAN_MAN)} 이하 소액대출, 주택연금, 보험계약대출, 예·적금담보대출, 새희망홀씨 등 서민금융상품, 할부·리스·단기카드대출 등(은행업감독규정 별표6 제4호마목·시행세칙 별표18 제12호 나목). 이 목록은 규정 원문이 「…인정한 대출을 신규 취급할 경우」라고 적고 있듯 그 대출을 새로 받을 때 DSR 심사를 적용하지 않는다는 뜻이고, 이미 보유한 대출을 다른 대출 심사에서 부채로 잡을 때의 방식은 아래 〈표 3〉이 따로 정합니다 — 할부(자동차할부)·리스·단기카드대출도 〈표 3〉에서는 「기타대출」로 분류돼 향후 ${TERM.otherLoanYears}년간 실제 상환액이 부채로 산정됩니다. 원금 자체가 빠지는 것은 〈표 3〉이 「불포함」으로 정한 전세자금대출·예적금담보대출·보험계약대출입니다.`,
               },
               {
                 t: '수도권·규제지역 주담대 — 6.27 → 10.15',
-                d: '주택 구입 목적 주담대 최대한도는 6.27 방안의 일률 6억원에서 10.15 방안으로 주택가격별 차등(15억원 이하 6억 / 15억~25억 4억 / 25억 초과 2억)으로 개편됐습니다. 2주택 이상 보유자의 추가 주택구입 목적 주담대는 금지, 1주택자는 기존주택 6개월 내 처분 조건이며, 만기 최장 30년·6개월 내 전입 의무·규제지역 LTV 40%가 함께 적용됩니다(기존 대출 소급 없음).',
+                d: `주택 구입 목적 주담대 최대한도는 6.27 방안의 일률 6억원에서 10.15 방안으로 주택가격별 차등(${PRICE_CAP_RANGE_TEXT})으로 개편됐습니다. 2주택 이상 보유자의 추가 주택구입 목적 주담대는 금지, 1주택자는 기존주택 6개월 내 처분 조건이며, 만기 최장 ${MORTGAGE_MAX_YEARS_REGULATED}년·6개월 내 전입 의무·규제지역 LTV ${LTV_REGULATED_NO_HOME}%가 함께 적용됩니다(기존 대출 소급 없음).`,
               },
               {
                 t: '신용대출·전세대출',
-                d: '신용대출 한도는 차주 연소득 이내로 제한되고(6.27), 잔액이 1억원을 초과하는 경우에만 스트레스 금리가 부과됩니다. 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 DSR에 반영됩니다(2025.10.29 시행, 원금은 미반영).',
+                d: `신용대출 한도는 차주 연소득 이내로 제한되고(6.27), 잔액이 ${fmtManwon(CREDIT_LOAN_STRESS_OVER_MAN)}을 초과하는 경우에만 스트레스 금리가 부과됩니다. 1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 DSR에 반영됩니다(2025.10.29 시행, 원금은 미반영).`,
               },
             ].map((x, i) => (
               <div key={i} style={{ ...card, borderLeft: '4px solid var(--accent)' }}>
@@ -290,22 +319,22 @@ export default function DsrPage() {
                   {
                     t: '주택담보대출 (개별 주담대·잔금대출)',
                     m: ['원금 전액 분할상환', '원금 일부 분할상환', '원금 일시 상환'],
-                    f: ['분할상환 개시 이후 실제 상환액', '분할상환 개시 이후 실제 상환액 + 만기상환액 ÷ (대출기간 − 거치기간)', '대출총액 ÷ 대출기간 (최대 10년)'],
+                    f: ['분할상환 개시 이후 실제 상환액', '분할상환 개시 이후 실제 상환액 + 만기상환액 ÷ (대출기간 − 거치기간)', `대출총액 ÷ 대출기간 (최대 ${TERM.mortgageBulletMax}년)`],
                   },
-                  { t: '중도금 및 이주비', m: ['상환방식 무관'], f: ['대출총액 ÷ 25년'] },
+                  { t: '중도금 및 이주비', m: ['상환방식 무관'], f: [`대출총액 ÷ ${TERM.interimRelocation}년`] },
                   { t: '전세자금대출 · 예·적금담보대출 · 보험계약대출', m: ['상환방식 무관'], f: ['원금 불포함 (이자는 공통 적용)'] },
-                  { t: '전세보증금담보대출', m: ['상환방식 무관'], f: ['대출총액 ÷ 4년'] },
-                  { t: '비주택담보대출 (오피스텔 外)', m: ['상환방식 무관'], f: ['대출총액 ÷ 8년'] },
+                  { t: '전세보증금담보대출', m: ['상환방식 무관'], f: [`대출총액 ÷ ${TERM.jeonseDepositCollateral}년`] },
+                  { t: '비주택담보대출 (오피스텔 外)', m: ['상환방식 무관'], f: [`대출총액 ÷ ${TERM.nonHousingCollateral}년`] },
                   {
                     t: '오피스텔 담보대출 (주4)',
                     m: ['원금 전액 분할상환', '원금 일부 분할상환', '원금 일시 상환'],
-                    f: ['분할상환 개시 이후 실제 상환액', '분할상환 개시 이후 실제 상환액 + 만기상환액 ÷ (대출기간 − 거치기간)', '대출총액 ÷ 8년'],
+                    f: ['분할상환 개시 이후 실제 상환액', '분할상환 개시 이후 실제 상환액 + 만기상환액 ÷ (대출기간 − 거치기간)', `대출총액 ÷ ${TERM.officetelBullet}년`],
                   },
-                  { t: '유가증권담보대출', m: ['상환방식 무관'], f: ['대출총액 ÷ 8년'] },
-                  { t: '기타담보대출 (주5 — 지급보증담보대출, 유가증권 외 기타담보대출 등)', m: ['상환방식 무관'], f: ['대출총액 ÷ 10년'] },
-                  { t: '신용대출', m: ['분할상환 외 (만기일시상환 등)', '분할상환 (주3)'], f: ['대출총액 ÷ 5년', '대출총액 ÷ 약정만기 (5년 이상, 10년 이내)'] },
-                  { t: '장기카드대출 (카드론)', m: ['분할상환 (주6)', '분할상환 외'], f: ['대출총액 ÷ 약정만기 (5년 이내)', '대출총액 ÷ 약정만기 (3년 이내)'] },
-                  { t: '기타대출 (주7 — 할부대출(자동차할부 등), 리스, 단기카드대출, 학자금대출, 대부업대출 등)', m: ['상환방식 무관'], f: ['향후 1년간 실제 상환액'] },
+                  { t: '유가증권담보대출', m: ['상환방식 무관'], f: [`대출총액 ÷ ${TERM.securitiesCollateral}년`] },
+                  { t: '기타담보대출 (주5 — 지급보증담보대출, 유가증권 외 기타담보대출 등)', m: ['상환방식 무관'], f: [`대출총액 ÷ ${TERM.otherCollateral}년`] },
+                  { t: '신용대출', m: ['분할상환 외 (만기일시상환 등)', '분할상환 (주3)'], f: [`대출총액 ÷ ${TERM.credit}년`, `대출총액 ÷ 약정만기 (${TERM.creditAmortizingMin}년 이상, ${TERM.creditAmortizingMax}년 이내)`] },
+                  { t: '장기카드대출 (카드론)', m: ['분할상환 (주6)', '분할상환 외'], f: [`대출총액 ÷ 약정만기 (${TERM.cardLoanAmortizingMax}년 이내)`, `대출총액 ÷ 약정만기 (${TERM.cardLoanOtherMax}년 이내)`] },
+                  { t: '기타대출 (주7 — 할부대출(자동차할부 등), 리스, 단기카드대출, 학자금대출, 대부업대출 등)', m: ['상환방식 무관'], f: [`향후 ${TERM.otherLoanYears}년간 실제 상환액`] },
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontWeight: 700, lineHeight: 1.6 }}>{row.t}</td>
@@ -323,9 +352,9 @@ export default function DsrPage() {
           <p className="g-note">
             ※ <strong style={{ color: 'var(--text)' }}>이자는 전 항목 공통으로 「실제 부담액」</strong>입니다 — 〈표 3〉의 이자 열이 표 전체를 관통하는 하나의 병합 항목이라,
             원금이 「불포함」인 전세자금대출·예적금담보대출·보험계약대출도 〈표 3〉 자체가 이자까지 빠진다고 정하고 있지는 않습니다.
-            <br />※ 전세자금대출(원금 불포함)과 전세보증금담보대출(대출총액 ÷ 4년)은 서로 다른 항목입니다(구분 기준은 주2에 규정) — 이름이 비슷해 혼동하기 쉽습니다.
-            <br />※ 주1) 「한도대출인 경우에는 원금 및 이자 산정시 대출총액을 한도금액으로 적용」 · 주3) 「별도의 거치기간이 없이 분기별 또는 월별로 균등분할상환되는 구조로 분할상환 금액이 총 대출액의 40% 이상인 상환형태」 ·
-            주4) 「분할상환 시 거치기간이 1년을 초과하는 경우, 원금 일시 상환으로 간주」
+            <br />※ 전세자금대출(원금 불포함)과 전세보증금담보대출(대출총액 ÷ {TERM.jeonseDepositCollateral}년)은 서로 다른 항목입니다(구분 기준은 주2에 규정) — 이름이 비슷해 혼동하기 쉽습니다.
+            <br />※ 주1) 「한도대출인 경우에는 원금 및 이자 산정시 대출총액을 한도금액으로 적용」 · 주3) 「별도의 거치기간이 없이 분기별 또는 월별로 균등분할상환되는 구조로 분할상환 금액이 총 대출액의 {pctText(DSR_CREDIT_AMORTIZING_MIN_SHARE)} 이상인 상환형태」 ·
+            주4) 「분할상환 시 거치기간이 {DSR_OFFICETEL_GRACE_MAX_YEARS}년을 초과하는 경우, 원금 일시 상환으로 간주」
             <br />※ 〈표 3〉은 <strong style={{ color: 'var(--text)' }}>「부채산정방식」만</strong> 정한 표라, 위 「DSR 적용이 제외되는 대출」 목록과는 층위가 다릅니다 —
             그 목록은 규정 원문상 「…인정한 대출을 <strong style={{ color: 'var(--text)' }}>신규 취급할 경우</strong>」(은행업감독규정 별표6 제4호마목(5))에 걸리는 이야기이고,
             전세자금대출·예적금담보대출·보험계약대출·할부·리스·단기카드대출처럼 <strong style={{ color: 'var(--text)' }}>같은 별표18 안에서 양쪽에 모두 등장하는 항목</strong>이 있으니
@@ -336,8 +365,8 @@ export default function DsrPage() {
             <p>
               〈표 3〉 주1)은 「한도대출인 경우에는 원금 및 이자 산정시 대출총액을 한도금액으로 적용」한다고 정합니다.
               마이너스통장처럼 한도만 열어 두고 실제로는 거의 쓰지 않는 대출도, DSR에서는 <strong>잔액이 아니라 한도금액 전액</strong>이 대출총액이 됩니다.
-              여기에 신용대출 「분할상환 외」 산정방식(대출총액 ÷ 5년)이 얹히면, 한도 5,000만원짜리 마이너스통장을 한 푼도 쓰지 않았어도 <strong>연 1,000만원(5,000만 ÷ 5년)</strong>이 원금으로 잡힙니다.
-              연소득 6,000만원 차주라면 이 한 줄만으로 DSR 40% 한도인 연 2,400만원 중 약 41.7%가 먼저 나가는 셈입니다(이자 실제 부담액은 여기에 별도로 더해집니다).
+              여기에 신용대출 「분할상환 외」 산정방식(대출총액 ÷ {TERM.credit}년)이 얹히면, 한도 {num(MINUS_LIMIT)}만원짜리 마이너스통장을 한 푼도 쓰지 않았어도 <strong>연 {num(MINUS_PRINCIPAL)}만원({num(MINUS_LIMIT)}만 ÷ {TERM.credit}년)</strong>이 원금으로 잡힙니다.
+              연소득 {num(MINUS_INCOME)}만원 차주라면 이 한 줄만으로 DSR {DSR_LIMIT_PCT}% 한도인 연 {num(MINUS_CAPACITY)}만원 중 약 {MINUS_SHARE_PCT.toFixed(1)}%가 먼저 나가는 셈입니다(이자 실제 부담액은 여기에 별도로 더해집니다).
             </p>
             <p>
               〈표 3〉에 「마이너스통장」이라는 별도 행이 있는 것은 아니고, 주1)의 한도대출 규정과 신용대출 항목이 결합된 결과입니다.
@@ -368,7 +397,7 @@ export default function DsrPage() {
           <h2 className="g-h2">대출 한도를 늘리는 현실적인 방법</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
             {[
-              { t: '만기를 늘린다', d: '30년 → 40년으로 늘리면 연 원리금이 줄어 DSR 한도가 올라갑니다. 단 총이자는 늘고, 수도권·규제지역 주담대는 만기 최장 30년 제한(6.27 대책)이 있어요.' },
+              { t: '만기를 늘린다', d: `30년 → 40년으로 늘리면 연 원리금이 줄어 DSR 한도가 올라갑니다. 단 총이자는 늘고, 수도권·규제지역 주담대는 만기 최장 ${MORTGAGE_MAX_YEARS_REGULATED}년 제한(6.27 대책)이 있어요.` },
               { t: '기존 대출을 줄인다', d: '신용대출·카드론·자동차할부도 전부 DSR에 잡힙니다. 먼저 갚으면 주담대 여력이 커져요.' },
               { t: '고정·혼합금리 선택', d: '순수 고정형은 스트레스 가산이 0, 혼합형은 변동형보다 작아 같은 조건에서 한도가 더 나옵니다.' },
               { t: '소득 합산', d: '은행이 배우자 소득 합산을 인정하면 DSR 분모(연소득)가 커져 한도가 늘어납니다. 이때 배우자의 기존 대출도 함께 합산되니 두 사람 부채를 모두 넣어 계산해 보세요.' },

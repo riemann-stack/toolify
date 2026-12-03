@@ -1,14 +1,18 @@
 /* ──────────────────────────────────────────────────────
    finance/salary/salaryUtils.ts
    2026년 실수령액·역산·인상 시뮬·시급·연봉표·비과세
-   요율·세율표 단일 소스: lib/krInsuranceRates.ts · lib/krIncomeTax.ts
+   요율·세율표·공제 단일 소스: lib/krInsuranceRates.ts · lib/krIncomeTax.ts · lib/krYearEndTax.ts
    ────────────────────────────────────────────────────── */
 
-import { progressiveTax, earnedIncomeDeduction, earnedTaxCredit, LOCAL_INCOME_TAX_RATIO } from '@/lib/krIncomeTax'
 import {
-  INSURANCE_RATES, MIN_HOURLY_WAGE,
+  progressiveTax, earnedIncomeDeduction, earnedTaxCredit, LOCAL_INCOME_TAX_RATIO,
+  NONTAX_MEAL_MONTHLY, NONTAX_CAR_MONTHLY, NONTAX_CHILDCARE_MONTHLY, NONTAX_CHILDCARE_MAX_AGE, NONTAX_RESEARCH_MONTHLY,
+} from '@/lib/krIncomeTax'
+import {
+  INSURANCE_RATES, minHourlyWageFor, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
   PENSION_BASE_CURRENT, clampPensionBase, type PensionBasePeriod,
 } from '@/lib/krInsuranceRates'
+import { PERSONAL_DEDUCTION, childTaxCredit } from '@/lib/krYearEndTax'
 
 /* ─── 2026년 4대보험 요율 (근로자 부담분) — lib/krInsuranceRates에서 파생 ─── */
 const R26 = INSURANCE_RATES[2026]
@@ -38,14 +42,18 @@ export interface NonTaxableItem {
   recommended: boolean
 }
 
+/** 원 → 'N만원' (만 단위로 나눠떨어지는 법정 금액 문구용, 반올림 없음) */
+export const manwonText = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
+
+/* 한도는 lib/krIncomeTax 비과세 한도(소득세법 §12 3호·시행령 §12) 단일 소스 */
 export const NON_TAXABLE_ITEMS: NonTaxableItem[] = [
-  { id: 'meal',      name: '식대',           monthlyMax: 200_000,
-    desc: '월 20만원까지 비과세', recommended: true },
-  { id: 'transport', name: '자가운전보조금', monthlyMax: 200_000,
-    desc: '본인 차량 업무 사용 시 월 20만원',     recommended: false },
-  { id: 'childcare', name: '육아수당',       monthlyMax: 200_000,
-    desc: '6세 이하 자녀 1명당 월 20만원 (1명 기준)', recommended: false },
-  { id: 'research',  name: '연구활동비',     monthlyMax: 200_000,
+  { id: 'meal',      name: '식대',           monthlyMax: NONTAX_MEAL_MONTHLY,
+    desc: `월 ${manwonText(NONTAX_MEAL_MONTHLY)}까지 비과세`, recommended: true },
+  { id: 'transport', name: '자가운전보조금', monthlyMax: NONTAX_CAR_MONTHLY,
+    desc: `본인 차량 업무 사용 시 월 ${manwonText(NONTAX_CAR_MONTHLY)}`,     recommended: false },
+  { id: 'childcare', name: '육아수당',       monthlyMax: NONTAX_CHILDCARE_MONTHLY,
+    desc: `${NONTAX_CHILDCARE_MAX_AGE}세 이하 자녀 1명당 월 ${manwonText(NONTAX_CHILDCARE_MONTHLY)} (1명 기준)`, recommended: false },
+  { id: 'research',  name: '연구활동비',     monthlyMax: NONTAX_RESEARCH_MONTHLY,
     desc: '연구원 등 특정 직군',                 recommended: false },
 ]
 
@@ -66,15 +74,13 @@ function getMonthlyIncomeTax(
   const annualGross = taxableMonthly * 12
   if (annualGross <= 0) return 0
   const earnedIncome = Math.max(0, annualGross - earnedIncomeDeduction(annualGross))
-  const personalDeduction = 1_500_000 * Math.max(1, dependents)  // 기본공제 (본인+부양 1인당 150만)
+  const personalDeduction = PERSONAL_DEDUCTION * Math.max(1, dependents)  // 기본공제 (본인+부양 1인당, lib/krYearEndTax)
   const taxBase = Math.max(0, earnedIncome - personalDeduction - annualPension - annualOtherInsurance)
   const computedTax = progressiveTax(taxBase)
   const credit = earnedTaxCredit(computedTax, annualGross)
-  // 자녀세액공제 (8~20세): 1명 25만·2명 55만·3명 이상 55만 + 40만/명
-  const childCredit = childrenCount <= 0 ? 0
-    : childrenCount === 1 ? 250_000
-    : childrenCount === 2 ? 550_000
-    : 550_000 + (childrenCount - 2) * 400_000
+  // 자녀세액공제 금액(1명 25만·2명 55만·3명 이상 55만 + 40만/명, lib/krYearEndTax) — 자녀 수는 간이세액표 기준
+  // 나이(lib/krIncomeTax WITHHOLDING_CHILD_AGE, 8~20세)로 센 값
+  const childCredit = childTaxCredit(childrenCount)
   const decidedAnnual = Math.max(0, computedTax - credit - childCredit)
   return Math.floor(decidedAnnual / 12 / 10) * 10
 }
@@ -252,18 +258,18 @@ export function calcHourlyWage(input: HourlyInput): HourlyResult {
   const weeksPerYear = 52
   const workingDays = Math.max(1, 5 * weeksPerYear - input.vacationDays)
 
-  // 공식(법정) 시급 — 주 40시간 + 주휴 = 월 209시간 기준.
+  // 공식(법정) 시급 — 주 40시간 + 주휴 = 월 209시간 기준 (lib/krInsuranceRates WORK_HOURS_WEEK·MONTHLY_WORK_HOURS).
   // 주 40시간 미만(단시간)은 소정근로·주휴가 근로시간에 비례하므로 기준시간도 비례 축소
   // (주 20시간이면 월 약 104.5시간). 슬라이더 하한이 20시간이라 주휴 요건(주 15시간 이상)은 항상 충족.
-  const contractWeekly = Math.min(40, Math.max(1, input.weeklyHours))
-  const baseMonthlyHours = 209 * contractWeekly / 40
+  const contractWeekly = Math.min(WORK_HOURS_WEEK, Math.max(1, input.weeklyHours))
+  const baseMonthlyHours = MONTHLY_WORK_HOURS * contractWeekly / WORK_HOURS_WEEK
   const baseAnnualHours = baseMonthlyHours * 12  // 주 40시간이면 2,508h
   const baseHourlyGross = input.yearly / baseAnnualHours
   const baseHourlyNet = input.netYearly / baseAnnualHours
 
   // 실질·체감 시급은 '법정 기준시간 위에' 초과근무·출퇴근을 더해 산정 → 더 일할수록 시급 ↓
   // (40시간 초과 근무 + 야근)을 추가 노동시간으로 환산
-  const extraWeeklyHours = Math.max(0, input.weeklyHours - 40) + input.weeklyOvertime
+  const extraWeeklyHours = Math.max(0, input.weeklyHours - WORK_HOURS_WEEK) + input.weeklyOvertime
   const realAnnualHours = baseAnnualHours + extraWeeklyHours * (workingDays / 5)
   const realHourlyNet = input.netYearly / realAnnualHours
 
@@ -283,7 +289,7 @@ export function calcHourlyWage(input: HourlyInput): HourlyResult {
 }
 
 // 2026 최저시급 (참고) — lib/krInsuranceRates 단일 소스에서 파생
-export const MIN_HOURLY_WAGE_2026 = MIN_HOURLY_WAGE[2026]
+export const MIN_HOURLY_WAGE_2026 = minHourlyWageFor(2026)
 
 /* ─── 연봉 분포 ─── */
 export interface Percentile {

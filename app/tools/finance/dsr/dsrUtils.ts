@@ -4,7 +4,16 @@
    ── 모든 금액 단위: 만원 ──
    ⚠️ 규제 수치(DSR 한도·LTV 한도·스트레스 금리)는 정책에 따라 바뀝니다.
       기본값은 참고용이며 사용자가 직접 수정할 수 있게 설계.
+      수치의 원천은 lib/krLoanRules(단일 소스) — 계산 상수와 페이지·계산기 문구 모두 그 값을 쓴다.
    ────────────────────────────────────────────────────── */
+import {
+  DSR_LIMIT_RATIO,
+  LTV_NON_REGULATED,
+  MORTGAGE_CAP_TIERS_MAN,
+  STRESS_DSR_PHASES,
+  STRESS_RATE_DEFAULT,
+  mortgagePriceCapMan,
+} from '@/lib/krLoanRules'
 
 export type RepayMethod = 'equal' | 'principal' // 원리금균등 / 원금균등
 export type RateType = 'variable' | 'mixed' | 'periodic' | 'fixed' // 변동형/혼합형/주기형/고정형
@@ -45,11 +54,14 @@ export function principalFromAnnual(annualCapacity: number, annualRatePct: numbe
 
 // ─── 스트레스 DSR 파라미터 (참고 기본값, 수정 가능) ───
 export interface StressPhase { id: 1 | 2 | 3; label: string; ratio: number }
-export const STRESS_PHASES: StressPhase[] = [
-  { id: 1, label: '1단계 (25%)', ratio: 0.25 },
-  { id: 2, label: '2단계 (50%)', ratio: 0.50 },
-  { id: 3, label: '3단계 (100%)', ratio: 1.00 },
-]
+/** 단계별 적용률 — lib/krLoanRules STRESS_DSR_PHASES (라벨 예: '1단계 (25%)') */
+export const STRESS_PHASES: StressPhase[] = STRESS_DSR_PHASES.map(p => ({
+  id: p.phase,
+  label: `${p.phase}단계 (${pctText(p.ratio)})`,
+  ratio: p.ratio,
+}))
+/** 현행 3단계(2025.7.1 시행) — 계산기 기본 단계·본문 예시 */
+export const CURRENT_PHASE: StressPhase = STRESS_PHASES.find(p => p.id === 3)!
 
 /** 금리 유형별 스트레스 적용률 — 변동 100%·혼합 60%·주기 30%는 금융위 규정 표의 대표값
     (혼합·주기형은 만기 대비 고정기간 비율에 따라 세분되므로 여기 값은 대표 구간) */
@@ -72,12 +84,10 @@ export function appliedStressRate(baseStressPct: number, phaseRatio: number, rat
   return baseStressPct * phaseRatio * RATE_TYPE_FACTOR[rateType]
 }
 
-/** 수도권·규제지역 주택구입 목적 주담대 — 주택가격별 최대 한도(만원). 2025.10.15 가계부채 관리 강화 방안
-    (시가 15억 이하 6억 / 15억 초과~25억 이하 4억 / 25억 초과 2억). 정책 변경 시 이 함수만 고치면 된다. */
+/** 수도권·규제지역 주택구입 목적 주담대 — 주택가격별 최대 한도(만원, 2025.10.15 대책).
+    구간은 lib/krLoanRules MORTGAGE_CAP_TIERS_MAN — 정책이 바뀌면 lib만 고치면 계산과 문구가 함께 바뀐다. */
 export function priceCapLoan(homePrice: number): number {
-  if (homePrice <= 150_000) return 60_000
-  if (homePrice <= 250_000) return 40_000
-  return 20_000
+  return mortgagePriceCapMan(homePrice)
 }
 
 // ─── 결과 ───
@@ -164,3 +174,54 @@ export function fmtPct(v: number): string {
   if (!Number.isFinite(v)) return '-'
   return v.toLocaleString('ko-KR', { maximumFractionDigits: 1 })
 }
+
+// ─── 규제 수치 → 문구 — 페이지·계산기 문구의 규제 숫자는 lib/krLoanRules 값을 보간한다(손으로 치지 않기) ───
+/** 비율 → 퍼센트 숫자 (0.4 → 40, 0.25 → 25) — 부동소수 꼬리(0.4 × 100 = 40.00000000000001) 제거 */
+export function pctNum(ratio: number): number {
+  return +(ratio * 100).toFixed(2)
+}
+/** 비율 → '40%' */
+export function pctText(ratio: number): string {
+  return `${pctNum(ratio)}%`
+}
+/** 'YYYY-MM-DD' → '2026.6.18' (발표일 문구) */
+export function dotDay(iso: string): string {
+  return iso.split('-').map(Number).join('.')
+}
+/** 'YYYY-MM-DD' → 기한 문구 — 12월 31일은 '2026년 말', 6월 30일은 '2026년 상반기', 그 밖은 '2026.3.31' */
+export function untilText(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  if (m === 12 && d === 31) return `${y}년 말`
+  if (m === 6 && d === 30) return `${y}년 상반기`
+  return `${y}.${m}.${d}`
+}
+/** 만원 → 억 단위 글자 ('6억', '15억') — 억으로 나눠떨어지는 규제 금액용 */
+export function eokText(man: number): string {
+  return `${man / 10_000}억`
+}
+
+/** 은행권 DSR 한도 (%) — lib DSR_LIMIT_RATIO(비율)를 퍼센트 숫자로 */
+export const DSR_LIMIT_PCT = pctNum(DSR_LIMIT_RATIO)
+
+/** 계산기 규제 기준값의 기본값 = 비규제지역 일반 기준 — 은행권 DSR 한도 · 비규제 LTV · 기준 스트레스 금리(일반)
+    (단계는 CURRENT_PHASE). 계산기 입력칸 초기값·'펼친 채로' 판단·본문 예시가 같이 쓴다 */
+export const DSR_DEFAULTS = {
+  dsrLimitPct: DSR_LIMIT_PCT,
+  ltvLimitPct: LTV_NON_REGULATED,
+  baseStressPct: STRESS_RATE_DEFAULT,
+} as const
+
+/** 주택가격별 한도 — '15억 이하 6억 · 25억 이하 4억 · 초과 2억' (계산기 체크박스 안내·본문) */
+export const PRICE_CAP_TEXT = MORTGAGE_CAP_TIERS_MAN
+  .map(t => Number.isFinite(t.upTo) ? `${eokText(t.upTo)} 이하 ${eokText(t.cap)}` : `초과 ${eokText(t.cap)}`)
+  .join(' · ')
+/** 주택가격별 한도 금액만 — '6억/4억/2억' */
+export const PRICE_CAP_AMOUNTS = MORTGAGE_CAP_TIERS_MAN.map(t => eokText(t.cap)).join('/')
+/** 주택가격별 한도 구간 — '15억원 이하 6억 / 15억~25억 4억 / 25억 초과 2억' (현행 규제 요약) */
+export const PRICE_CAP_RANGE_TEXT = MORTGAGE_CAP_TIERS_MAN
+  .map((t, i, all) => {
+    if (i === 0) return `${eokText(t.upTo)}원 이하 ${eokText(t.cap)}`
+    const from = eokText(all[i - 1].upTo)
+    return Number.isFinite(t.upTo) ? `${from}~${eokText(t.upTo)} ${eokText(t.cap)}` : `${from} 초과 ${eokText(t.cap)}`
+  })
+  .join(' / ')

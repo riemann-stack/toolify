@@ -55,6 +55,44 @@ export const TAX_ROUNDING_UNIT = 10
 export const SMALL_TAX_EXEMPT_LIMIT = 1_000
 export const SMALL_TAX_EXEMPT_APPLIES_TO_INTEREST = false
 
+/* ── 절세 계좌·해외 배당·고배당기업 분리과세 — finance/dividend의 문구·계산이 읽는다(2026-12-03, 기준 2026년 9월) ── */
+
+/** ISA(개인종합자산관리계좌, 조세특례제한법 §91의18) — 비과세 한도를 넘는 이자·배당은 9% 분리과세(+지방소득세 10% → 9.9%) */
+export const ISA_SEPARATE_WITHHOLDING_RATE = 0.09
+export const ISA_SEPARATE_TAX_RATE = r5(ISA_SEPARATE_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))
+/** ISA 비과세 한도 — 일반형 200만원 · 서민형(농어민형 포함) 400만원 */
+export const ISA_TAX_FREE_LIMIT = { general: 2_000_000, saving: 4_000_000 } as const
+/** ISA 납입 한도 — 연 2,000만원 · 총 1억원 */
+export const ISA_ANNUAL_LIMIT = 20_000_000
+export const ISA_TOTAL_LIMIT = 100_000_000
+/** ISA 의무 가입 기간 — 3년(일반형·서민형 같음, 조세특례제한법 §91의18). 3년이 지나기 전에 해지하면 감면받은 세액을 추징한다.
+ *  (2016년 처음 나온 ISA는 일반형 5년·서민형 3년이었다) */
+export const ISA_MIN_HOLD_YEARS = 3
+
+/** 연금계좌(연금저축·IRP)에서 연금으로 받을 때 원천징수(소득세법 §129①5호의2) — 70세 미만 5%(+지방소득세 → 5.5%).
+ *  70~79세 4%·80세 이상 3%는 배당 계산기에서 다루지 않는다(가장 높은 세율 하나로 단순화) */
+export const PENSION_ANNUITY_WITHHOLDING_RATE = 0.05
+export const PENSION_ANNUITY_TAX_RATE = r5(PENSION_ANNUITY_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))
+/** 연금계좌에서 연금으로 받을 수 있는 나이(소득세법 시행령 §40의2) */
+export const PENSION_ANNUITY_START_AGE = 55
+
+/** 미국 주식·ETF 배당 — 한미 조세조약의 배당 제한세율 15%를 현지에서 원천징수(금융소득 2,000만원 이하면 국내 추가 과세 없음) */
+export const US_DIVIDEND_TREATY_RATE = 0.15
+
+/** 고배당기업 배당소득 분리과세(2025년 12월 개정 조세특례제한법) — 2026~2028년 지급분, 요건을 갖춘 국내 상장사 배당.
+ *  대상: 배당성향 40% 이상, 또는 25% 이상이면서 배당을 일정 비율 이상 늘린 기업. 세율은 해당 배당소득 과세표준 구간별(지방소득세 10% 별도) */
+export const HIGH_DIVIDEND_SEPARATE = {
+  payYears: { from: 2026, to: 2028 },
+  payoutRatioMin: 0.4,
+  payoutRatioWithGrowthMin: 0.25,
+  brackets: [
+    { upTo: 20_000_000, rate: 0.14 },
+    { upTo: 300_000_000, rate: 0.2 },
+    { upTo: 5_000_000_000, rate: 0.25 },
+    { upTo: Infinity, rate: 0.3 },
+  ],
+} as const
+
 /* ── 조합 등 예탁금 (농협·수협·신협·산림조합·새마을금고) — 조세특례제한법 §89의3 ── */
 
 export interface CoopDepositPhase {

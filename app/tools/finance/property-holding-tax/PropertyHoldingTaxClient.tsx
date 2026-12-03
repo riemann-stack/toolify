@@ -11,8 +11,21 @@ import {
   URBAN_AREA_RATE,
   LOCAL_EDU_RATE,
   COMP_RURAL_RATE,
+  PROP_STD_TOP_RATE,
   type HouseCount,
 } from '@/lib/krPropertyTax'
+import {
+  BURDEN_CAP_TEXT,
+  CREDIT_CAP_TEXT,
+  DEDUCT_GENERAL,
+  DEDUCT_ONE,
+  ELDER_TEXT,
+  HEAVY_FROM,
+  LONGHOLD_TEXT,
+  RATE_GENERAL_RANGE,
+  RATE_HEAVY_TOP,
+  eokText,
+} from './propertyHoldingTaxUtils'
 import RollingNumber from '@/components/RollingNumber'
 import UiIcon from '@/components/UiIcon'
 import s from './propertyHoldingTax.module.css'
@@ -293,8 +306,8 @@ export default function PropertyHoldingTaxClient() {
           </div>
           <p className={s.helpText}>
             {houses >= 3
-              ? '3주택 이상: 종부세 과세표준 12억 초과분에 중과세율(최대 5.0%)'
-              : '2주택 이하: 종부세 일반세율(0.5~2.7%)'}
+              ? `3주택 이상: 종부세 과세표준 ${eokText(HEAVY_FROM)} 초과분에 중과세율(최대 ${RATE_HEAVY_TOP})`
+              : `2주택 이하: 종부세 일반세율(${RATE_GENERAL_RANGE})`}
           </p>
         </div>
 
@@ -322,7 +335,7 @@ export default function PropertyHoldingTaxClient() {
                 아니오
               </button>
             </div>
-            <span className={s.toggleDesc}>재산세 특례세율, 종부세 12억 공제·세액공제 대상</span>
+            <span className={s.toggleDesc}>재산세 특례세율, 종부세 {DEDUCT_ONE} 공제·세액공제 대상</span>
           </div>
 
           <div className={s.toggleRow}>
@@ -388,7 +401,7 @@ export default function PropertyHoldingTaxClient() {
                   </div>
                 </div>
                 <p className={s.helpText}>
-                  장기보유: 5년 20% · 10년 40% · 15년 50% / 고령자: 60세 20% · 65세 30% · 70세 40% (합산 한도 80%) — 종부세 과세 시에만 적용
+                  장기보유: {LONGHOLD_TEXT} / 고령자: {ELDER_TEXT} (합산 한도 {CREDIT_CAP_TEXT}) — 종부세 과세 시에만 적용
                 </p>
               </div>
             </details>
@@ -449,7 +462,7 @@ export default function PropertyHoldingTaxClient() {
             </div>
             {!c.taxable && (
               <p className={s.helpText}>
-                공시가격이 기본공제({isOneHouseEffective ? '1세대1주택 12억' : '일반 9억'}) 이하라 <strong>종합부동산세는 부과되지 않습니다</strong>. 재산세만 납부합니다.
+                공시가격이 기본공제({isOneHouseEffective ? `1세대1주택 ${DEDUCT_ONE}` : `일반 ${DEDUCT_GENERAL}`}) 이하라 <strong>종합부동산세는 부과되지 않습니다</strong>. 재산세만 납부합니다.
               </p>
             )}
           </div>
@@ -500,7 +513,7 @@ export default function PropertyHoldingTaxClient() {
             <span className={s.cardLabel}>종합부동산세 분해</span>
             {!c.taxable ? (
               <div className={s.tipBox}>
-                과세표준이 기본공제(<strong>{isOneHouseEffective ? '1세대1주택 12억원' : '일반 9억원'}</strong>) 이하 — 종합부동산세 비과세입니다.
+                과세표준이 기본공제(<strong>{isOneHouseEffective ? `1세대1주택 ${DEDUCT_ONE}원` : `일반 ${DEDUCT_GENERAL}원`}</strong>) 이하 — 종합부동산세 비과세입니다.
                 공시가격이 {eokLabel(c.deduction)}을 넘는 시점부터 종부세가 발생합니다.
               </div>
             ) : (
@@ -550,7 +563,7 @@ export default function PropertyHoldingTaxClient() {
             )}
             {c.taxable && (
               <p className={s.helpText}>
-                ※ 재산세 중복분 공제는 종부세 과세표준에 해당하는 재산세 상당액(과세표준 × 재산세 공정시장가액비율 × 0.4%)을 부과된 재산세 비율로 환산한 값입니다(세부담상한 미반영). 세액공제(고령·장기)는 1세대 1주택자만 적용되며 합산 한도 80%입니다.
+                ※ 재산세 중복분 공제는 종부세 과세표준에 해당하는 재산세 상당액(과세표준 × 재산세 공정시장가액비율 × {pct2(PROP_STD_TOP_RATE)})을 부과된 재산세 비율로 환산한 값입니다(세부담상한 미반영). 세액공제(고령·장기)는 1세대 1주택자만 적용되며 합산 한도 {CREDIT_CAP_TEXT}입니다.
               </p>
             )}
           </div>
@@ -582,7 +595,7 @@ export default function PropertyHoldingTaxClient() {
         <div className={s.warnCard}>
           <strong>세부담 상한 안내 (약식 · 미반영)</strong>
           <p>
-            재산세는 전년 대비 일정 비율(공시 3억 이하 105% · 3~6억 110% · 6억 초과 130%)을 넘지 못하는 세부담 상한이 있습니다.
+            재산세는 전년 대비 일정 비율({BURDEN_CAP_TEXT})을 넘지 못하는 세부담 상한이 있습니다.
             입력한 전년 재산세 본세 <strong style={{ color: 'var(--text)' }}>{fmtWon(prevPropTaxN)}원</strong> 기준,
             올해 본세 {fmtWon(p.baseTax)}원이 상한을 넘으면 실제 고지액은 더 낮아질 수 있습니다.
             본 계산기는 상한을 <strong style={{ color: 'var(--text)' }}>반영하지 않으므로</strong> 정확한 고지액은 위택스에서 확인하세요.

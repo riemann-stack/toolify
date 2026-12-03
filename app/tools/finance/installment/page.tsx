@@ -8,6 +8,8 @@ import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
+import { LEGAL_MAX_INTEREST_RATE, CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN, INSTALLMENT_MIN_PAYMENTS } from '@/lib/krLoanRules'
+import { GENERAL_FIN_TAX_PCT } from '@/lib/krFinancialIncomeTax'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/installment',
@@ -24,6 +26,11 @@ const feeSum = (amount: number, months: number, annualRate: number, payMonths: n
 }
 const won = (v: number) => `${Math.round(v).toLocaleString('ko-KR')}원`
 const pct = (v: number, d = 1) => `${v.toFixed(d)}%`
+/* ── 문구 속 법정 수치 — lib 값을 보간한다(손으로 치지 않기) ──
+   법정 최고금리(대부업법 제15조①·시행령 제9조①)·할부 항변권 기준(할부거래법 제16조·시행령)은 lib/krLoanRules,
+   이자소득 원천징수 합계 세율은 lib/krFinancialIncomeTax. 카드사 실무 상한 19.9%는 법정 수치가 아니라 그대로 둔다 */
+/** 법정 최고금리 (연 %) — lib 비율을 퍼센트 숫자로 */
+const LEGAL_MAX_PCT = +(LEGAL_MAX_INTEREST_RATE * 100).toFixed(2)
 
 const AMT = 1_000_000
 const FEE_MONTHS = [3, 6, 10, 12, 24, 36]
@@ -82,7 +89,7 @@ const FAQ_LD = [
               },
               {
                 q: '할부 수수료율 상한은 얼마인가요?',
-                a: '카드사 같은 여신금융기관이 받을 수 있는 이자율은 대부업법(여신금융기관의 이자율 제한)과 시행령에 따라 <strong>법정 최고금리 연 20%</strong>를 넘을 수 없고, 실무적으로 대부분 카드사가 <strong>연 19.9%를 상한</strong>으로 운용합니다. 즉 아무리 긴 할부라도 연 20%를 넘지 않습니다. 반대로 시중 신용대출 금리보다는 높은 편이라, 금액이 크고 기간이 길다면 할부보다 신용대출이 유리할 수 있습니다.',
+                a: `카드사 같은 여신금융기관이 받을 수 있는 이자율은 대부업법(여신금융기관의 이자율 제한)과 시행령에 따라 <strong>법정 최고금리 연 ${LEGAL_MAX_PCT}%</strong>를 넘을 수 없고, 실무적으로 대부분 카드사가 <strong>연 19.9%를 상한</strong>으로 운용합니다. 즉 아무리 긴 할부라도 연 ${LEGAL_MAX_PCT}%를 넘지 않습니다. 반대로 시중 신용대출 금리보다는 높은 편이라, 금액이 크고 기간이 길다면 할부보다 신용대출이 유리할 수 있습니다.`,
               },
             ]
 
@@ -98,7 +105,7 @@ export default function CardInstallmentPage() {
 
       <UpdatedMeta
         date="2026년 9월"
-        basis="원금균등 분할 + 할부 잔액 기준 수수료 산식 · 법정 최고금리 연 20% · 할부거래법(청약철회·항변권)"
+        basis={`원금균등 분할 + 할부 잔액 기준 수수료 산식 · 법정 최고금리 연 ${LEGAL_MAX_PCT}% · 할부거래법(청약철회·항변권)`}
         sources={[
           { label: '금융감독원', href: 'https://www.fss.or.kr' },
           { label: '여신금융협회', href: 'https://www.crefia.or.kr' },
@@ -157,7 +164,7 @@ export default function CardInstallmentPage() {
             할부 수수료율은 어떻게 정해지나
           </h2>
           <p className="g-p">
-            카드 할부 수수료율은 카드사별로 고정된 하나의 값이 아니라 <strong>① 할부 기간(개월)</strong>과 <strong>② 회원 신용·이용 등급</strong>에 따라 차등 적용됩니다. 보통 기간이 길수록 수수료율이 높아지고, 상한은 법정 최고금리(연 20%) 아래에서 정해져 실무상 연 19.9%가 가장 높은 값입니다. 카드사마다 구간이 달라 본인 수수료율은 여신금융협회 공시실, 카드사 앱, 결제 화면에서 확인해야 합니다.
+            카드 할부 수수료율은 카드사별로 고정된 하나의 값이 아니라 <strong>① 할부 기간(개월)</strong>과 <strong>② 회원 신용·이용 등급</strong>에 따라 차등 적용됩니다. 보통 기간이 길수록 수수료율이 높아지고, 상한은 법정 최고금리(연 {LEGAL_MAX_PCT}%) 아래에서 정해져 실무상 연 19.9%가 가장 높은 값입니다. 카드사마다 구간이 달라 본인 수수료율은 여신금융협회 공시실, 카드사 앱, 결제 화면에서 확인해야 합니다.
           </p>
           <p className="g-p">
             아래 표는 100만원을 할부했을 때 수수료율과 개월수에 따라 총 수수료가 어떻게 달라지는지 계산기와 같은 산식으로 구한 값입니다. 개월수가 두 배가 되면 총 수수료도 거의 두 배가 되고, 수수료율이 같다면 금액에 정확히 비례합니다(300만원이면 표의 3배).
@@ -198,7 +205,7 @@ export default function CardInstallmentPage() {
             {[
               { t: '무이자 할부', c: 'var(--emerald-600)', items: ['수수료 0원', '카드사·가맹점이 부담', '가전·가구·여행 행사 때 자주 제공', '보통 2~12개월 (행사 따라 더 김)', '사용자에게 가장 유리'] },
               { t: '부분 무이자', c: 'var(--yellow-700)', items: ['일부 회차만 무이자', '예: 10개월 중 1~3회차 고객부담', '앞 회차 수수료만 내고 뒤 회차는 면제', '긴 무이자 광고 상당수가 부분 무이자'] },
-              { t: '유이자 할부', c: 'var(--red-600)', items: ['기간·등급별 수수료율 (연 20% 미만)', '시중 대출 금리보다 높은 편', `연 19.9%·24개월이면 원금의 약 ${Math.round(F24 / AMT * 100)}%`, '가능하면 피하기'] },
+              { t: '유이자 할부', c: 'var(--red-600)', items: [`기간·등급별 수수료율 (연 ${LEGAL_MAX_PCT}% 미만)`, '시중 대출 금리보다 높은 편', `연 19.9%·24개월이면 원금의 약 ${Math.round(F24 / AMT * 100)}%`, '가능하면 피하기'] },
             ].map((g) => (
               <div key={g.t} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, marginBottom: 8 }}>{g.t}</p>
@@ -239,7 +246,7 @@ export default function CardInstallmentPage() {
               </tbody>
             </table>
           </div>
-          <p className="g-note">표의 값보다 일시불 할인율이 높으면 일시불이, 낮으면 무이자 할부 + 운용이 유리합니다. 이자소득세 15.4%를 떼면 운용이자가 줄어 손익분기 할인율도 그만큼 낮아집니다.</p>
+          <p className="g-note">표의 값보다 일시불 할인율이 높으면 일시불이, 낮으면 무이자 할부 + 운용이 유리합니다. 이자소득세 {GENERAL_FIN_TAX_PCT}%를 떼면 운용이자가 줄어 손익분기 할인율도 그만큼 낮아집니다.</p>
           <Callout tone="tip" title="할인이 1~2%라도 일시불이 이기는 경우가 많습니다">
             무이자 12개월·파킹 연 3%라도 손익분기 할인율은 {pct(beDiscount(3, 12), 1)}입니다. 일시불 할인이 {pct(beDiscount(3, 12), 1)}를 넘으면 일시불이 낫고, 할인이 없거나 그보다 작을 때만 무이자 할부 + 운용이 유리합니다. 다만 비상금이 부족해 목돈을 한 번에 빼기 어렵다면 현금 흐름을 우선하세요.
           </Callout>
@@ -280,7 +287,7 @@ export default function CardInstallmentPage() {
             <strong>청약철회</strong>: 신용카드 할부 구매는 할부거래법상 간접할부계약이어서, 계약서를 받은 날(물건을 늦게 받았다면 받은 날)부터 <strong>7일 이내</strong>에 청약을 철회할 수 있습니다(할부거래에 관한 법률 제8조). 다만 소비자 잘못으로 물건이 훼손됐거나, 사용해서 가치가 크게 떨어진 경우 등은 철회가 제한됩니다.
           </p>
           <p className="g-p">
-            <strong>할부 항변권</strong>: 물건이 오지 않거나, 계약이 해제·취소됐거나, 판매자가 하자 수리를 해 주지 않으면 카드사에 남은 할부금 지급을 거절할 수 있습니다(같은 법 제16조). 신용카드는 <strong>할부가격 20만원 이상·3개월 이상 할부</strong>일 때 적용되므로, 쇼핑몰 폐업 위험이 있는 선결제형 상품(헬스장·학원 장기 이용권 등)은 일시불보다 3개월 이상 할부가 소비자 보호에 유리할 수 있습니다. 항변권은 카드사에 서면으로 통지해야 효력이 분명해집니다.
+            <strong>할부 항변권</strong>: 물건이 오지 않거나, 계약이 해제·취소됐거나, 판매자가 하자 수리를 해 주지 않으면 카드사에 남은 할부금 지급을 거절할 수 있습니다(같은 법 제16조). 신용카드는 <strong>할부가격 {CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN}만원 이상·{INSTALLMENT_MIN_PAYMENTS}개월 이상 할부</strong>일 때 적용되므로, 쇼핑몰 폐업 위험이 있는 선결제형 상품(헬스장·학원 장기 이용권 등)은 일시불보다 {INSTALLMENT_MIN_PAYMENTS}개월 이상 할부가 소비자 보호에 유리할 수 있습니다. 항변권은 카드사에 서면으로 통지해야 효력이 분명해집니다.
           </p>
           <Callout tone="warn" title="긴 유이자 할부는 비용이 원금의 20~30%까지">
             연 19.9% 기준 24개월 할부의 수수료는 원금의 {pct(F24 / AMT * 100)}, 36개월은 {pct(F36 / AMT * 100)}입니다. 월 부담을 낮추려고 개월을 늘리기 전에, 더 낮은 금리의 대출이나 구매 시점 조정이 가능한지 먼저 따져 보세요.
