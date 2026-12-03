@@ -406,6 +406,8 @@
 
 /* ─── 탭 2 분량 환산 ─── */
 .wrap > .opts { margin-top: 0; }
+/* 접는 칸 안쪽 — 전역 .ui-optsBody는 위 여백이 0이라 첫 줄이 구분선에 붙는다 */
+.opts :global(.ui-optsBody) { padding-top: 14px; }
 .volRow {
   display: grid;
   grid-template-columns: 1fr 160px;

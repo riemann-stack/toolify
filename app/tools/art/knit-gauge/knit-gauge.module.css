@@ -589,6 +589,7 @@
 
 /* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
 .wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
 /* 단위가 든 이름표('1cm 당')가 대문자 '1CM'로 바뀌지 않게 */
 .heroLabel, .cardLabel { text-transform: none; }
 .optsHint { margin: 0 0 14px; }
