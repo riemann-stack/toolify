@@ -272,30 +272,31 @@ export default function LoremClient() {
                 영문은 고전 Lorem Ipsum(의사 라틴어)이라 <strong>톤 구분이 적용되지 않습니다</strong>. 톤은 한글 문단에만 반영됩니다.
               </p>
             )}
-          </div>
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>길이 프리셋</label>
-            <div className={styles.optRow}>
-              {LENGTH_PRESETS.map(p => (
-                <button type="button" key={p.key}
-                  aria-pressed={pLen === p.key}
-                  className={`${styles.optBtn} ${pLen === p.key ? styles.optActive : ''}`}
-                  onClick={() => setPLen(p.key)}>
-                  {p.label}
-                </button>
-              ))}
+            {/* 길이·문단 수 — 언어와 한 카드, 구분선 아래 */}
+            <div className={styles.sec}>
+              <label className={styles.cardLabel}>길이 프리셋</label>
+              <div className={styles.optRow}>
+                {LENGTH_PRESETS.map(p => (
+                  <button type="button" key={p.key}
+                    aria-pressed={pLen === p.key}
+                    className={`${styles.optBtn} ${pLen === p.key ? styles.optActive : ''}`}
+                    onClick={() => setPLen(p.key)}>
+                    {p.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="lorem-f1">
-              문단 수
-              <span className={styles.cardLabelHint}>{pCount}개</span>
-            </label>
-            <div className={styles.sliderRow}>
-              <input id="lorem-f1" type="range" min={1} max={20} value={pCount} onChange={e => setPCount(parseInt(e.target.value))} />
-              <span className={styles.sliderValue}>{pCount}</span>
+            <div className={styles.sec}>
+              <label className={styles.cardLabel} htmlFor="lorem-f1">
+                문단 수
+                <span className={styles.cardLabelHint}>{pCount}개</span>
+              </label>
+              <div className={styles.sliderRow}>
+                <input id="lorem-f1" type="range" min={1} max={20} value={pCount} onChange={e => setPCount(parseInt(e.target.value))} />
+                <span className={styles.sliderValue}>{pCount}</span>
+              </div>
             </div>
           </div>
 
