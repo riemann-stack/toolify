@@ -3,18 +3,20 @@
 
 /* ── 탭 ── */
 .tabs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: 6px;
 }
 .tab {
-  padding: 12px 6px; border-radius: 10px; border: none;
+  position: relative; min-height: 40px; white-space: nowrap;
+  padding: 0 6px; border-radius: 10px; border: none;
   font-size: 15px; font-family: var(--font-sans); font-weight: 500;
   color: var(--muted); background: transparent; cursor: pointer; transition: all 0.18s;
 }@media (hover: hover) {
   .tab:hover { color: var(--text); }
 }
-.tabActive { background: var(--accent) !important; color: #fff !important; font-weight: 700 !important; }
+.tab::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+.tabActive { background: var(--accent-strong) !important; color: var(--gray-0) !important; font-weight: 700 !important; }
 
 /* ── 카드 ── */
 .card {
@@ -58,13 +60,15 @@
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
 }
 .vehicleBtn {
-  padding: 10px 6px; border-radius: var(--radius-s); border: 1px solid var(--border);
+  position: relative; min-height: 40px; white-space: nowrap;
+  padding: 0 6px; border-radius: var(--radius-s); border: 1px solid var(--border);
   background: var(--bg3); color: var(--muted);
   font-size: 14px; font-family: var(--font-sans);
   cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
   .vehicleBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
+.vehicleBtn::after { content: ''; position: absolute; inset: -2px; }
 .vehicleBtnActive {
   background: var(--accent-dim) !important;
   border-color: color-mix(in srgb, var(--accent) 50%, transparent) !important;
@@ -74,16 +78,19 @@
 
 /* ── 프리셋 ── */
 .presetRow {
-  display: flex; flex-wrap: wrap; gap: 6px;
+  display: flex; flex-wrap: wrap; gap: 8px 6px;
   margin-top: 12px;
 }
 .presetBtn {
-  padding: 6px 12px; border-radius: var(--radius-pill);
+  position: relative; min-height: 36px; white-space: nowrap;
+  padding: 0 12px; border-radius: var(--radius-pill);
   background: var(--bg3); border: 1px solid var(--border);
   color: var(--muted); font-size: 14px; cursor: pointer;
   transition: all 0.15s;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.presetBtn::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .presetBtn:hover {
   color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
@@ -107,9 +114,10 @@
   color: var(--accent); letter-spacing: -0.5px;
 }
 
+/* 이름 칸은 글자 길이만큼(auto) — 고정 110/90px에서 '미국·한국 (운전자 일반)'·'단면폭 (트레드 폭)'이 두 줄로 넘치던 것 */
 .resultRow {
   display: grid;
-  grid-template-columns: 110px 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 12px; align-items: center;
   padding: 12px 18px;
   border-bottom: 1px solid var(--border);
@@ -143,7 +151,9 @@
   color: var(--muted); cursor: pointer; transition: all 0.15s;
   font-size: 13px; font-family: var(--font-sans);
   flex-shrink: 0; min-width: 50px;
-}@media (hover: hover) {
+  position: relative; min-height: 40px;
+}
+.copyBtn::after { content: ''; position: absolute; inset: -2px; }@media (hover: hover) {
   .copyBtn:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 }
 .copyBtnDone {
@@ -151,11 +161,13 @@
   border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important;
 }
 
-/* ── 입력 그리드 (권장/현재) ── */
-/* minmax(0) — 입력칸의 기본 폭(약 20자)이 칸을 화면 밖으로 밀어 단위(psi·km·년)가 잘리던 것 */
+/* ── 입력 그리드 (권장/현재) — minmax(0)로 입력칸 기본 폭(약 20자)이 칸을 화면 밖으로 밀지 않게 ── */
 .dualInput {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   margin-top: 10px;
+}
+.dualNote {
+  margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5;
 }
 .dualCell {
   background: var(--bg3); border: 1px solid var(--border);
@@ -277,11 +289,13 @@
 
 /* ── 모바일 ── */
 @media (max-width: 600px) {
-  .resultRow { grid-template-columns: 90px 1fr auto; padding: 10px 14px; gap: 8px; }
+  .card { padding: 16px 14px; }
+  .tabs { gap: 4px; padding: 4px; }
+  .tab { font-size: 14px; padding: 0 2px; }
+  .resultRow { padding: 10px 14px; gap: 8px; }
   .resultValue { font-size: 15px; }
   .resultHeaderValue { font-size: 18px; }
   .vehicleGrid { grid-template-columns: repeat(2, 1fr); }
-  .dualInput { grid-template-columns: minmax(0, 1fr); }
   .impactGrid { grid-template-columns: 1fr; }
   .refTable th, .refTable td { padding: 8px 6px; font-size: 13px; }
 }

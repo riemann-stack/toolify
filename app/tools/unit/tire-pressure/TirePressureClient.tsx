@@ -319,7 +319,7 @@ function CheckTab() {
 
         <div className={styles.dualInput}>
           <div className={styles.dualCell}>
-            <div className={styles.dualLabel}>권장 공기압 (매뉴얼 기준)</div>
+            <div className={styles.dualLabel}>권장 공기압</div>
             <div className={styles.dualInputBox}>
               <input
                 type="number" inputMode="decimal"
@@ -349,6 +349,7 @@ function CheckTab() {
             </div>
           </div>
         </div>
+        <p className={styles.dualNote}>권장 공기압은 차량 매뉴얼 기준</p>
       </div>
 
       {/* 판정 */}
