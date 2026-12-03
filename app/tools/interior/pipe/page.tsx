@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
   keywords: ['배관 규격', '15A 몇 mm', 'A호칭 인치 변환', 'DN 호칭', '강관 외경', 'PVC VG1 VG2', 'PB XL 차이', '동관 K L M', '스테인리스 배관', '배관 유량 계산'],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const thR: React.CSSProperties = { ...th, textAlign: 'right' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13 }
 const tdNum: React.CSSProperties = { ...td, textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
@@ -312,20 +312,19 @@ export default function PipePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/interior/screw', icon: '🔩', name: '나사 규격 계산기', desc: 'PT 나사·관통홀·인치↔mm' },
-          { href: '/tools/interior/screw?tab=bolt', icon: '🔧', name: '볼트·너트 스패너 사이즈', desc: 'ISO/JIS · 알렌·와셔·토크' },
-          { href: '/tools/interior/molding', icon: '📏', name: '몰딩 계산기', desc: '천장·걸레받이·문틀 둘레' },
-          { href: '/tools/interior/wire', icon: '⚡', name: '전선 굵기 계산기', desc: '허용전류·차단기·전압강하' },
+          { href: '/tools/interior/screw', name: '나사 규격 계산기', desc: 'PT 나사·관통홀·인치↔mm' },
+          { href: '/tools/interior/screw?tab=bolt', name: '볼트·너트 스패너 사이즈', desc: 'ISO/JIS · 알렌·와셔·토크' },
+          { href: '/tools/interior/molding', name: '몰딩 계산기', desc: '천장·걸레받이·문틀 둘레' },
+          { href: '/tools/interior/wire', name: '전선 굵기 계산기', desc: '허용전류·차단기·전압강하' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-              <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+              <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
             </div>
           </Link>
         ))}

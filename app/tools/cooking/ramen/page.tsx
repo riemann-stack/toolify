@@ -1,10 +1,14 @@
-import Link from 'next/link'
 import RamenClient from './RamenClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
-import { RAMEN_TYPES, formatTime, calcRamen, MULTI_RAMEN_ADJUSTMENT, TOPPINGS, NOODLE_TEXTURE, POT_SIZE_RECOMMENDATIONS, WHO_DAILY_SODIUM } from './ramenUtils'
+import {
+  RAMEN_TYPES, formatTime, calcRamen, MULTI_RAMEN_ADJUSTMENT, TOPPINGS, NOODLE_TEXTURE, BROTH_STRENGTH,
+  POT_SIZE_RECOMMENDATIONS, WHO_DAILY_SODIUM, KR_DAILY_VALUE, MEAL_KCAL, BAG_MULTI_PACK, POT_FILL_WARN,
+  DRAIN_EXTRA_PER_PACK, type RamenType,
+} from './ramenUtils'
 import Faq from '@/components/Faq'
-import Callout from '@/components/Callout'
+import Disclaimer from '@/components/Disclaimer'
+import RelatedTools from '@/components/RelatedTools'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
@@ -25,59 +29,113 @@ export const metadata = buildMetadata({
 /* 영양 정렬용(나트륨 내림차순) — 데이터(RAMEN_TYPES)에서 자동 생성 */
 const RAMEN_BY_SODIUM = [...RAMEN_TYPES].sort((a, b) => b.sodium - a.sodium)
 
-/* ── 가이드 표·예시 — 도구의 calcRamen()·보정 데이터로 빌드 시 생성 (신라면 기준) ── */
-const SHIN = RAMEN_TYPES.find(r => r.id === 'shin')!
-const shinWater = (count: number) =>
-  calcRamen({ ramenId: 'shin', count, brothStrengthId: 'normal', textureId: 'normal', toppings: [] })!.recommendedWater
+/* ── 가이드 표·예시·FAQ 숫자 — 도구의 calcRamen()·보정 데이터로 빌드 시 생성(손으로 치지 않는다) ── */
+const byId = (id: string) => RAMEN_TYPES.find(r => r.id === id)!
+const water = (ramenId: string, count: number, brothStrengthId = 'normal', toppings: string[] = []) =>
+  calcRamen({ ramenId, count, brothStrengthId, textureId: 'normal', toppings })!.recommendedWater
+const SHIN = byId('shin')
+const JIN = byId('jin')
+const JJAPA = byId('jjapaghetti')
+const BULDAK = byId('buldak')
+const BIBIM = byId('bibim')
+const shinWater = (count: number) => water('shin', count)
 const MULTI_ROWS = MULTI_RAMEN_ADJUSTMENT.map(m => ({ count: m.count, naive: SHIN.baseWater * m.count, rec: shinWater(m.count), mult: m.multiplier }))
-const EX = calcRamen({ ramenId: 'shin', count: 2, brothStrengthId: 'mild', textureId: 'firm', toppings: ['egg', 'rice-cake'] })!
+const MULT2 = MULTI_RAMEN_ADJUSTMENT.find(m => m.count === 2)!.multiplier
+const EX_INPUT = { ramenId: 'shin', count: 2, brothStrengthId: 'mild', textureId: 'firm', toppings: ['egg', 'rice-cake'] }
+const EX = calcRamen(EX_INPUT)!
 const JJA2 = calcRamen({ ramenId: 'jjapaghetti', count: 2, brothStrengthId: 'normal', textureId: 'normal', toppings: [] })!
-const TEXTURE_COLS = ['shin', 'neoguri', 'jjapaghetti', 'bibim'].map(id => RAMEN_TYPES.find(r => r.id === id)!)
+const TEXTURE_COLS = ['shin', 'neoguri', 'jjapaghetti', 'bibim'].map(byId)
 const fmtMl = (ml: number) => `${ml.toLocaleString('ko-KR')}ml`
-const fmtDelta = (ml: number) => (ml > 0 ? `+${ml}ml` : ml < 0 ? `−${Math.abs(ml)}ml` : '0')
+const fmtDelta = (ml: number) => (ml > 0 ? `+${ml}ml` : ml < 0 ? `−${Math.abs(ml)}ml` : '0ml')
+const spoons = (ml: number) => Math.round(ml / 15)
+const topping = (id: string) => TOPPINGS.find(t => t.id === id)!
+const broth = (id: string) => BROTH_STRENGTH.find(b => b.id === id)!
+const texture = (id: string) => NOODLE_TEXTURE.find(t => t.id === id)!
+const names = (list: RamenType[]) => list.map(r => r.short ?? r.name).join('·')
+
+/* FAQ 1 — 2개 물양: 1개 물양별로 묶어 계산 */
+const BROTHS = RAMEN_TYPES.filter(r => r.type === 'broth')
+/** 2개 물양 예로 드는 1개 550ml 제품 — 물양이 바뀐 제품은 빠진다 */
+const BROTH_550 = ['shin', 'ansung', 'neoguri', 'samyang'].map(byId).filter(r => r.type === 'broth' && r.baseWater === 550).slice(0, 3)
+const BROTH_500 = BROTHS.filter(r => r.baseWater === 500)
+const JIN_BAG_TWO = BAG_MULTI_PACK.jin?.[2]
+const JIN_TWO = water('jin', 2)
+/* FAQ 5·8 — 국물라면 나트륨 범위 */
+const BROTH_SODIUM = { min: Math.min(...BROTHS.map(r => r.sodium)), max: Math.max(...BROTHS.map(r => r.sodium)) }
+const pctWho = (mg: number) => Math.round(mg / WHO_DAILY_SODIUM * 100)
+/* FAQ 9 — 신라면 2개 + 만두(+떡) */
+const DUMPLING = topping('dumpling')
+const RICE_CAKE = topping('rice-cake')
+const SHIN2_RAW = SHIN.baseWater * MULT2
+const SHIN2_DUMPLING = water('shin', 2, 'normal', ['dumpling'])
+const SHIN2_DUMPLING_RICE = water('shin', 2, 'normal', ['dumpling', 'rice-cake'])
+/* FAQ 10·냄비 표 — 권장 물양이 냄비 용량에서 차지하는 비율 */
+const POT_FILLS = POT_SIZE_RECOMMENDATIONS.map(p => shinWater(p.count) / (p.liters * 1000) * 100)
+const POT3 = POT_SIZE_RECOMMENDATIONS.find(p => p.count === 3)!
+const POT4 = POT_SIZE_RECOMMENDATIONS.find(p => p.count === 4)!
+const POT1 = POT_SIZE_RECOMMENDATIONS.find(p => p.count === 1)!
+const FILL_LABEL = POT_FILL_WARN === 2 / 3 ? '3분의 2' : `${Math.round(POT_FILL_WARN * 100)}%`
+/* 짜장·볶음 — 남길 물 */
+const DRAIN_TYPES = RAMEN_TYPES.filter(r => (r.waterDrainMl ?? 0) > 0)
+const DRAIN_KEEP = DRAIN_TYPES[0]?.waterDrainMl ?? 0
+const DRAIN_CARDS = [
+  { r: JJAPA, color: 'var(--cat-cooking-ink)', steps: [`${fmtMl(JJAPA.baseWater)}로 끓이기 (${formatTime(JJAPA.cookTime)})`, `면이 익으면 ${spoons(JJAPA.waterDrainMl ?? 0)}큰술(${fmtMl(JJAPA.waterDrainMl ?? 0)})만 남기고 따라냄`, '분말스프 + 올리브유 + 비비기'] },
+  { r: BULDAK, color: 'var(--danger)', steps: [`${fmtMl(BULDAK.baseWater)}로 끓이기 (${formatTime(BULDAK.cookTime)})`, `${spoons(BULDAK.waterDrainMl ?? 0)}큰술 남기고 따라냄`, '액상소스 + 후레이크 + 김 비비기'] },
+  { r: BIBIM, color: 'var(--success)', steps: [`${fmtMl(BIBIM.baseWater)}로 면만 익히기 (${formatTime(BIBIM.cookTime)})`, '물 전부 따라내고 찬물에 헹굼', '비빔장 + 비비기'] },
+]
+/* 익힘 보정 범위 */
+const TEX_MIN = Math.min(...NOODLE_TEXTURE.map(t => t.timeDelta))
+const TEX_MAX = Math.max(...NOODLE_TEXTURE.map(t => t.timeDelta))
+/* 계산 예시 분해 */
+const EX_RAW = SHIN.baseWater * MULT2
+const EX_BROTH = broth(EX_INPUT.brothStrengthId).delta * EX_INPUT.count
+const EX_SUM = EX_RAW + EX_BROTH + EX_INPUT.toppings.reduce((s, id) => s + topping(id).waterDelta, 0)
+const EX_TEX = texture(EX_INPUT.textureId)
+/* 칼로리 — 신라면 2개만으로 한 끼 기준의 몇 배 */
+const SHIN2_KCAL = SHIN.kcal * 2
 
 const FAQ_LD = [
-              {
-                q: '라면 2개 끓일 때 물양은 얼마가 적당한가요?',
-                a: '1개 물양이 550ml인 대부분의 국물라면(신라면·진라면·안성탕면 등)은 <strong>약 940ml</strong>, 1개 600ml인 진짬뽕은 약 1,020ml입니다. 「550ml × 2 = 1,100ml」로 넣으면 싱거워지기 쉬워 본 도구는 단순 2배 대신 1.7배(도구 추정 배수)를 씁니다. 신라면 2개 기준으로 짜게(진하게) 먹으려면 약 840ml, 싱겁게는 약 1,040ml, 국물을 넉넉하게 하려면 약 1,140ml입니다. 본 도구의 「물양 계산」 탭에서 자동 보정됩니다.',
-              },
-              {
-                q: '짜파게티 물양과 끓이는 법은?',
-                a: '짜파게티 1개 기준 600ml로 끓인 뒤 면이 익으면 물 8큰술(약 120ml)만 남기고 따라냅니다. 그 후 분말스프 + 올리브유 + 비벼서 완성. 2개일 때는 약 1,150ml로 끓인 뒤 240ml(16큰술) 남김. 불닭볶음면도 같은 방식.',
-              },
-              {
-                q: '라면에 계란을 넣으면 물양을 늘려야 하나요?',
-                a: '거의 영향 없음. 계란 1개 추가해도 물양 그대로 유지 가능. 다만 국물이 약간 묽어질 수 있어서 풀어 넣으면(계란찜 형태) 국물 약간 묽어지고, 통째로(반숙) 넣으면 거의 영향 없음. 마지막 1분 전에 투입 권장. 본 도구는 16종 토핑별 물양 보정 자동.',
-              },
-              {
-                q: '라면 봉지 권장량과 본 도구의 권장량이 다른 이유는?',
-                a: '봉지는 1개 기준 표준 권장량입니다. 본 도구는 다음을 추가 반영: ① 다개수 보정 (단순 ×N X), ② 국물 농도 (짜게~싱겁게 5단계), ③ 토핑 영향 (16종), ④ 면 익힘 정도 (5단계). 봉지 권장량은 「기본」이고 취향과 상황에 맞게 조정 가능합니다.',
-              },
-              {
-                q: '라면 매일 먹으면 건강에 어떤 영향이 있나요?',
-                a: '국물라면 1봉의 나트륨은 제품 표기 기준 대략 1,400~1,900mg(신라면 1,790mg)으로, WHO 성인 권고량(하루 2,000mg 미만)의 70~90%대를 한 끼에 채웁니다. 매일 먹으면 ① 나트륨 과다 → 혈압 상승 위험, ② 튀긴 면의 포화지방 누적, ③ 단백질·채소·비타민 부족으로 식단이 한쪽으로 쏠리기 쉽습니다. 먹는다면 ① 횟수를 정해 두고, ② 계란·콩나물·대파처럼 단백질·채소 토핑을 더하고, ③ 국물을 남기고, ④ 그날 다른 끼니를 싱겁게 하는 것이 현실적인 방법입니다. 칼로리 관리는 BMR 계산기를 참고하세요.',
-              },
-              {
-                q: '비빔면 물양은 얼마인가요?',
-                a: '팔도 비빔면 1개 기준 600ml로 면만 끓이기(3분). 익은 면을 체에 받쳐 물 전부 따라내고 찬물(또는 얼음물)에 헹굼. 그 후 비빔장 + 비빔. 찬물 헹굼이 핵심 — 면이 쫄깃해지고 식감이 살아남.',
-              },
-              {
-                q: '컵라면 물양은 어떻게 정하나요?',
-                a: '컵라면은 용기 안쪽에 표시된 「물 붓는 선」까지 끓는 물을 부으면 됩니다. 본 도구의 대표값은 ① 큰컵(왕뚜껑·신컵류) 약 460ml / 4분, ② 작은컵(육개장·새우탕류) 약 320ml / 3분, ③ 컵누들 약 350ml / 3분이지만 제품마다 선 위치가 다르니 용기 표시가 우선입니다. 여러 컵이면 컵 수만큼 그대로 곱하면 되고(국물라면처럼 줄이지 않음), 토핑을 넣어도 물은 선까지만 붓습니다. 정수기 온수는 끓는 물보다 온도가 낮아 표시 시간에 면이 덜 익을 수 있으니 1분쯤 더 두세요.',
-              },
-              {
-                q: '라면 국물을 다 먹으면 나트륨이 얼마나 들어가나요?',
-                a: '국물을 다 마시면 봉지에 표기된 나트륨(신라면 1,790mg)을 거의 그대로 먹는 셈입니다. 수프의 나트륨은 대부분 국물에 녹아 있고 면에 스며드는 양은 일부라서, <strong>국물을 남길수록 실제 섭취량이 크게 줄어듭니다</strong>. 면과 국물에 나뉘는 비율은 제품·물양·조리 시간에 따라 달라 정확한 값은 없지만, 국물을 절반만 먹어도 한 끼 나트륨을 수백 mg 줄일 수 있습니다. 수프를 처음부터 2/3만 넣고 「싱겁게」 농도로 끓이는 것도 같은 효과입니다.',
-              },
-              {
-                q: '라면 2개 + 만두를 끓이면 물양은?',
-                a: '예: 신라면 2개(935ml) + 만두 2개(+80ml) = 1,015ml → 10ml 단위로 반올림해 약 1,020ml. 만두는 면보다 2분 먼저 넣어야(냉동 만두는 속까지 익는 데 시간이 더 걸림) 면과 함께 다 익습니다. 떡 100g까지 추가하면 +80ml로 약 1,100ml. 본 도구의 「물양 계산」 탭에서 토핑을 고르면 자동 보정됩니다.',
-              },
-              {
-                q: '라면 3개 끓일 때 냄비 크기는?',
-                a: '22cm(2.5L) 깊은 양수냄비 권장. 18cm 라면냄비로는 물 넘침 위험 큼. 4개 이상은 24cm(3L) 또는 냄비 2개 분리 권장. 물 1.5L 넘으면 끓는 시간이 길어지고 면이 풀어지기 시작합니다 — 큰 냄비 + 강한 화력이 핵심.',
-              },
-            ]
+  {
+    q: '라면 2개 끓일 때 물양은 얼마가 적당한가요?',
+    a: `1개 물양이 ${fmtMl(550)}인 국물라면(${names(BROTH_550)} 등)은 <strong>약 ${fmtMl(water(BROTH_550[0].id, 2))}</strong>, 1개 ${fmtMl(500)}인 ${names(BROTH_500)}은 약 ${fmtMl(JIN_TWO)}입니다${JIN_BAG_TWO === JIN_TWO ? `(진라면 봉지에도 2개 ${fmtMl(JIN_BAG_TWO)}로 적혀 있어요)` : ''}. 「${fmtMl(550)} × 2 = ${fmtMl(550 * 2)}」로 넣으면 싱거워지기 쉬워 본 도구는 단순 2배 대신 ${MULT2}배(도구 추정 배수)를 씁니다. 신라면 2개 기준으로 짜게(진하게) 먹으려면 약 ${fmtMl(water('shin', 2, 'strong'))}, 싱겁게는 약 ${fmtMl(water('shin', 2, 'mild'))}, 국물을 넉넉하게 하려면 약 ${fmtMl(water('shin', 2, 'extra-broth'))}입니다. 본 도구의 「물양 계산」 탭에서 자동 보정됩니다.`,
+  },
+  {
+    q: '짜파게티 물양과 끓이는 법은?',
+    a: `짜파게티 1개 기준 ${fmtMl(JJAPA.baseWater)}로 끓인 뒤(${formatTime(JJAPA.cookTime)}) 면이 익으면 물 ${spoons(JJAPA.waterDrainMl ?? 0)}큰술(약 ${fmtMl(JJAPA.waterDrainMl ?? 0)})만 남기고 따라냅니다. 그 후 분말스프 + 올리브유를 넣고 비벼서 완성. 2개일 때는 약 ${fmtMl(JJA2.recommendedWater)}로 끓인 뒤 ${fmtMl(JJA2.keepWaterMl ?? 0)}(${spoons(JJA2.keepWaterMl ?? 0)}큰술)를 남깁니다. 불닭볶음면(1개 ${fmtMl(BULDAK.baseWater)} · ${fmtMl(BULDAK.waterDrainMl ?? 0)} 남김)도 같은 방식이에요.`,
+  },
+  {
+    q: '라면에 계란을 넣으면 물양을 늘려야 하나요?',
+    a: `거의 영향 없어요. 계란은 물을 거의 흡수하지 않아 도구도 물양 보정을 ${fmtDelta(topping('egg').waterDelta)}로 둡니다. 풀어 넣으면 국물이 약간 묽어지고, 통째로(반숙) 넣으면 거의 영향이 없어요. 넣는 때는 「${topping('egg').timeAt}」. 본 도구는 토핑 ${TOPPINGS.length}종의 물양 보정을 국물라면에 자동으로 더합니다.`,
+  },
+  {
+    q: '라면 봉지 권장량과 본 도구의 권장량이 다른 이유는?',
+    a: `봉지는 1개 기준 표준 권장량입니다. 본 도구는 다음을 추가 반영: ① 다개수 보정 (단순 ×N 대신 도구 추정 배수), ② 국물 농도 (${BROTH_STRENGTH.length}단계, 국물라면만), ③ 토핑 영향 (${TOPPINGS.length}종, 국물라면만), ④ 면 익힘 정도 (${NOODLE_TEXTURE.length}단계). 농도·익힘의 「기본」이 봉지 권장량·봉지 표기 시간이고, 취향과 상황에 맞게 조정할 수 있습니다.`,
+  },
+  {
+    q: '라면 매일 먹으면 건강에 어떤 영향이 있나요?',
+    a: `국물라면 1봉의 나트륨은 제품 표기 기준 ${BROTH_SODIUM.min.toLocaleString('ko-KR')}~${BROTH_SODIUM.max.toLocaleString('ko-KR')}mg(신라면 ${SHIN.sodium.toLocaleString('ko-KR')}mg)으로, WHO 성인 권고량(하루 ${WHO_DAILY_SODIUM.toLocaleString('ko-KR')}mg 미만)의 ${pctWho(BROTH_SODIUM.min)}~${pctWho(BROTH_SODIUM.max)}%를 한 끼에 채웁니다. 매일 먹으면 ① 나트륨 과다 → 혈압 상승 위험, ② 튀긴 면의 포화지방 누적, ③ 단백질·채소·비타민 부족으로 식단이 한쪽으로 쏠리기 쉽습니다. 먹는다면 ① 횟수를 정해 두고, ② 계란·콩나물·대파처럼 단백질·채소 토핑을 더하고, ③ 국물을 남기고, ④ 그날 다른 끼니를 싱겁게 하는 것이 현실적인 방법입니다. 칼로리 관리는 BMR 계산기를 참고하세요.`,
+  },
+  {
+    q: '비빔면 물양은 얼마인가요?',
+    a: `팔도 비빔면 1개 기준 ${fmtMl(BIBIM.baseWater)}로 면만 끓이기(${formatTime(BIBIM.cookTime)}). 익은 면을 체에 받쳐 물 전부 따라내고 찬물(또는 얼음물)에 헹굼. 그 후 비빔장 + 비빔. 찬물 헹굼이 핵심 — 면이 쫄깃해지고 식감이 살아남.`,
+  },
+  {
+    q: '컵라면 물양은 어떻게 정하나요?',
+    a: `컵라면은 용기 안쪽에 표시된 「물 붓는 선」까지 끓는 물을 부으면 됩니다. 본 도구의 대표값은 ${RAMEN_TYPES.filter(r => r.type === 'cup').map((r, i) => `${'①②③④⑤'[i]} ${r.name} 약 ${fmtMl(r.baseWater)} / ${formatTime(r.cookTime)}`).join(', ')}이지만 제품마다 선 위치가 다르니 용기 표시가 우선입니다. 여러 컵이면 컵 수만큼 그대로 곱하면 되고(국물라면처럼 줄이지 않음), 토핑을 넣어도 물은 선까지만 붓습니다. 정수기 온수는 끓는 물보다 온도가 낮아 표시 시간에 면이 덜 익을 수 있으니 1분쯤 더 두세요.`,
+  },
+  {
+    q: '라면 국물을 다 먹으면 나트륨이 얼마나 들어가나요?',
+    a: `국물을 다 마시면 봉지에 표기된 나트륨(신라면 ${SHIN.sodium.toLocaleString('ko-KR')}mg)을 거의 그대로 먹는 셈입니다. 수프의 나트륨은 대부분 국물에 녹아 있고 면에 스며드는 양은 일부라서, <strong>국물을 남길수록 실제 섭취량이 크게 줄어듭니다</strong>. 면과 국물에 나뉘는 비율은 제품·물양·조리 시간에 따라 달라 정확한 값은 없지만, 국물을 절반만 먹어도 한 끼 나트륨을 수백 mg 줄일 수 있습니다. 수프를 처음부터 2/3만 넣고 「싱겁게」 농도로 끓이는 것도 같은 효과입니다.`,
+  },
+  {
+    q: '라면 2개 + 만두를 끓이면 물양은?',
+    a: `예: 신라면 2개(${fmtMl(SHIN2_RAW)}) + 만두 2개(${fmtDelta(DUMPLING.waterDelta)}) = ${fmtMl(SHIN2_RAW + DUMPLING.waterDelta)} → 10ml 단위로 반올림해 약 ${fmtMl(SHIN2_DUMPLING)}. 만두는 면보다 ${Math.abs(DUMPLING.timeOffsetSec) / 60}분 먼저 넣어야(냉동 만두는 속까지 익는 데 시간이 더 걸림) 면과 함께 다 익습니다. 떡 100g까지 추가하면 ${fmtDelta(RICE_CAKE.waterDelta)}로 약 ${fmtMl(SHIN2_DUMPLING_RICE)}. 토핑 물 보정은 국물라면에만 더하고, 본 도구의 「물양 계산」 탭에서 토핑을 고르면 자동 보정됩니다.`,
+  },
+  {
+    q: '라면 3개 끓일 때 냄비 크기는?',
+    a: `${POT3.diameter}cm(${POT3.liters.toFixed(1)}L) 깊은 양수냄비 권장. ${POT1.diameter}cm 라면냄비(${POT1.liters.toFixed(1)}L)로는 물 넘침 위험이 큽니다. 4개 이상은 ${POT4.diameter}cm(${POT4.liters.toFixed(1)}L) 또는 냄비 2개 분리 권장. 물이 많을수록 다시 끓어오르는 데 오래 걸려 면이 먼저 퍼지기 쉬우니 큰 냄비 + 강한 화력이 핵심입니다. 본 도구는 물이 권장 냄비 용량의 ${FILL_LABEL}를 넘으면 경고를 보여 줍니다.`,
+  },
+]
 
 export default function RamenPage() {
   return (
@@ -90,10 +148,11 @@ export default function RamenPage() {
       </p>
       <UpdatedMeta
         date="2026년 9월"
-        basis="물양·시간·영양은 제조사 봉지/용기 표기(1개) 기준, 개수·농도·토핑 보정은 도구 자체 경험값 · 나트륨 비교는 WHO 성인 권고(하루 2,000mg 미만)"
+        basis={`물양·시간·영양은 제조사 봉지/용기 표기(1개) 기준, 개수·농도·토핑 보정은 도구 자체 추정값 · 나트륨 비교는 WHO 성인 권고(하루 ${WHO_DAILY_SODIUM.toLocaleString('ko-KR')}mg 미만) · 영양 %는 식약처 1일 영양성분 기준치`}
         sources={[
           { label: 'WHO Sodium reduction 팩트시트', href: 'https://www.who.int/news-room/fact-sheets/detail/sodium-reduction' },
           { label: '식약처 식품영양성분 데이터베이스', href: 'https://various.foodsafetykorea.go.kr/nutrient/' },
+          { label: '국가법령정보센터 — 식품등의 표시기준(1일 영양성분 기준치)', href: 'https://www.law.go.kr/행정규칙/식품등의표시기준' },
         ]}
       />
 
@@ -126,7 +185,7 @@ export default function RamenPage() {
                 {RAMEN_TYPES.map((r, i) => (
                   <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                      {r.emoji} {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 11 }}>{r.brand}</span>
+                      {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13 }}>{r.brand}</span>
                     </td>
                     <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>
                       {r.baseWater}ml{r.waterDrainMl ? '*' : ''}
@@ -140,7 +199,7 @@ export default function RamenPage() {
             </table>
           </div>
           <p className="g-note">
-            * 짜파게티·불닭볶음면은 끓인 뒤 물 8큰술(약 120ml)만 남기고 따라냅니다. 영양정보는 제조사 봉지/용기 표기(1개) 기준이며 리뉴얼 시 달라질 수 있습니다.
+            * {names(DRAIN_TYPES)}은 끓인 뒤 물 {spoons(DRAIN_KEEP)}큰술(약 {fmtMl(DRAIN_KEEP)})만 남기고 따라냅니다. 영양정보는 제조사 봉지/용기 표기(1개) 기준이며 리뉴얼 시 달라질 수 있습니다.
           </p>
         </div>
 
@@ -150,12 +209,12 @@ export default function RamenPage() {
             라면 2개에 단순 ×2가 안 되는 이유
           </h2>
           <p className="g-p">
-            봉지 표기(1개 550ml)를 개수만큼 곱해 「550ml × 2 = 1,100ml」를 넣으면 <strong style={{ color: 'var(--danger)' }}>국물이 싱거워지기 쉽습니다</strong>. 수프는 개수만큼 늘지만 물은 그보다 덜 늘려야 같은 농도가 되는 이유는 이렇습니다.
+            봉지 표기(1개 {fmtMl(SHIN.baseWater)})를 개수만큼 곱해 「{fmtMl(SHIN.baseWater)} × 2 = {fmtMl(SHIN.baseWater * 2)}」를 넣으면 <strong style={{ color: 'var(--danger)' }}>국물이 싱거워지기 쉽습니다</strong>. 수프는 개수만큼 늘지만 물은 그보다 덜 늘려야 같은 농도가 되는 이유는 이렇습니다.
           </p>
           <ul className="g-list">
             <li>봉지 물양에는 끓는 동안 날아가는 물이 포함돼 있는데, 같은 냄비에서 비슷한 시간 끓이면 증발량은 개수만큼 두 배, 세 배로 늘지 않습니다.</li>
             <li>물이 많을수록 면을 넣은 뒤 다시 끓어오르는 데 오래 걸려 면이 먼저 퍼지기 쉽습니다 — 물을 덜 넣으면 이 시간도 줄어듭니다.</li>
-            <li>그래서 계산기는 국물라면에 2개 1.7배 · 3개 2.45배 · 4개 3.2배 · 5개 3.9배의 배수를 씁니다. 이 배수는 제조사 공식 수치가 아닌 도구 자체의 추정값이므로, 제조사가 여러 개 조리 시 물양을 따로 안내하는 제품이라면 그 안내를 우선하세요. 넓고 얕은 냄비로 오래 끓이면 증발이 늘어나니 결과 범위(±5%)의 위쪽을 고르세요.</li>
+            <li>그래서 계산기는 국물라면에 {MULTI_RAMEN_ADJUSTMENT.filter(m => m.count > 1).map(m => `${m.count}개 ${m.multiplier}배`).join(' · ')}의 배수를 씁니다. 이 배수는 제조사 공식 수치가 아닌 도구 자체의 추정값이므로, 제조사가 여러 개 조리 시 물양을 따로 안내하는 제품이라면 그 안내를 우선하세요. 넓고 얕은 냄비로 오래 끓이면 증발이 늘어나니 결과 범위(±5%)의 위쪽을 고르세요.</li>
           </ul>
 
           <div className="tableScroll">
@@ -181,7 +240,8 @@ export default function RamenPage() {
             </table>
           </div>
           <p className="g-note">
-            ※ 신라면(1개 550ml) 기준, 10ml 단위 반올림. 이 배수는 국물라면에만 씁니다 — 물을 따라내는 짜장·볶음·비빔면은 면 삶을 물이라 거의 개수만큼(2개째부터 0.92배씩) 늘리고, 컵라면은 컵 수만큼 그대로 곱합니다.
+            ※ 신라면(1개 {fmtMl(SHIN.baseWater)}) 기준, 10ml 단위 반올림. 이 배수는 국물라면에만 씁니다 — 물을 따라내는 짜장·볶음·비빔면은 면 삶을 물이라 거의 개수만큼(2개째부터 {DRAIN_EXTRA_PER_PACK}배씩) 늘리고, 컵라면은 컵 수만큼 그대로 곱합니다.
+            {JIN_BAG_TWO === JIN_TWO && <> 진라면은 봉지에 2개 물양({fmtMl(JIN_BAG_TWO)})이 따로 적혀 있는데, {fmtMl(JIN.baseWater)} × {MULT2}배와 같은 값입니다.</>}
           </p>
         </div>
 
@@ -192,14 +252,10 @@ export default function RamenPage() {
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
-            {[
-              { emoji: '⚫', name: '짜파게티', color: 'var(--cat-cooking-ink)', steps: ['600ml로 끓이기 (5분)', '면이 익으면 8큰술(120ml)만 남기고 따라냄', '분말스프 + 올리브유 + 비비기'] },
-              { emoji: '🔥', name: '불닭볶음면', color: 'var(--danger)', steps: ['600ml로 끓이기 (5분)', '8큰술 남기고 따라냄', '액상소스 + 후레이크 + 김 비비기'] },
-              { emoji: '❄️', name: '비빔면', color: 'var(--cat-health)', steps: ['600ml로 면만 익히기 (3분)', '물 전부 따라내고 찬물에 헹굼', '비빔장 + 비비기'] },
-            ].map((s, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.color}55`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
+            {DRAIN_CARDS.map((s, i) => (
+              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 35%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 14, color: s.color, fontWeight: 700, marginBottom: 10, fontFamily: 'var(--font-sans)' }}>
-                  {s.emoji} {s.name}
+                  {s.r.short ?? s.r.name}
                 </p>
                 <ol style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 20, margin: 0 }}>
                   {s.steps.map((step, j) => <li key={j}>{step}</li>)}
@@ -215,7 +271,7 @@ export default function RamenPage() {
             토핑 추가 시 물양 보정
           </h2>
           <p className="g-p">
-            <strong>물양 보정 기준</strong> — 끓이는 동안 재료가 흡수·증발시키는 물을 더하거나 빼서 국물 농도를 유지합니다.
+            <strong>물양 보정 기준</strong> — 끓이는 동안 재료가 흡수·증발시키는 물을 더하거나 빼서 국물 농도를 유지합니다(국물라면만).
             전분류(떡·만두·면사리)는 물을 흡수하므로 <strong style={{ color: 'var(--warning)' }}>보충(+)</strong>, 순두부처럼 자체 수분이 많은 재료는
             <strong style={{ color: 'var(--cat-health)' }}> 차감(−)</strong>, 계란·치즈·대파처럼 물 흡수가 거의 없는 재료는 <strong>0</strong>입니다.
           </p>
@@ -249,7 +305,7 @@ export default function RamenPage() {
             </table>
           </div>
           <p className="g-note">
-            ※ 본 도구의 「물양 계산」 탭에서 {TOPPINGS.length}종 토핑 자동 반영, 「토핑·시간」 탭에서 전체 영향 확인. 컵라면은 물 붓는 선까지만 붓기 때문에 토핑 물양 보정을 하지 않습니다. 치즈·김치·햄·스팸은 나트륨을 크게 올리니 국물 농도를 「싱겁게」로 두는 편이 좋습니다.
+            ※ 본 도구의 「물양 계산」 탭에서 {TOPPINGS.length}종 토핑 자동 반영, 「토핑·시간」 탭에서 전체 영향 확인. 짜장·볶음·비빔면은 끓인 물을 따라내고, 컵라면은 물 붓는 선까지만 붓기 때문에 토핑 물양 보정을 하지 않습니다. 비빔면에 얹는 토핑은 헹군 면 위에 올리도록 안내합니다. 치즈·김치·햄·스팸은 나트륨을 크게 올리니 국물 농도를 「싱겁게」로 두는 편이 좋습니다.
           </p>
         </div>
 
@@ -267,7 +323,7 @@ export default function RamenPage() {
                   {TEXTURE_COLS.map(r => (
                     <th scope="col" key={r.id} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>{r.name}</th>
                   ))}
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>추천</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>설명</th>
                 </tr>
               </thead>
               <tbody>
@@ -295,7 +351,7 @@ export default function RamenPage() {
             라면 칼로리·나트륨 비교 (나트륨 많은 순)
           </h2>
           <p className="g-p">
-            제조사 표기 기준 1봉/1용기 영양정보입니다. WHO는 성인 나트륨 섭취를 <strong>하루 2,000mg 미만</strong>(소금 5g 미만)으로 권고하므로, <strong style={{ color: 'var(--danger)' }}>나트륨 1,800mg이면 그 90%</strong>를 한 봉지에 채우는 셈입니다(식약처 영양성분 표시의 1일 기준치도 나트륨 2,000mg).
+            제조사 표기 기준 1봉/1용기 영양정보입니다. WHO는 성인 나트륨 섭취를 <strong>하루 {WHO_DAILY_SODIUM.toLocaleString('ko-KR')}mg 미만</strong>(소금 5g 미만)으로 권고하므로, 표에서 나트륨이 가장 많은 <strong style={{ color: 'var(--danger)' }}>제품({RAMEN_BY_SODIUM[0].short ?? RAMEN_BY_SODIUM[0].name} {RAMEN_BY_SODIUM[0].sodium.toLocaleString('ko-KR')}mg)은 한 봉지로 그 {pctWho(RAMEN_BY_SODIUM[0].sodium)}%</strong>를 채우는 셈입니다(식약처 영양성분 표시의 1일 기준치도 나트륨 {KR_DAILY_VALUE.sodium.toLocaleString('ko-KR')}mg).
             표의 &lsquo;WHO 대비&rsquo;는 표기 나트륨 ÷ {WHO_DAILY_SODIUM.toLocaleString()}mg이며, 국물라면은 국물을 남기는 만큼 실제 섭취량이 줄어듭니다.
           </p>
           <div className="tableScroll">
@@ -312,9 +368,9 @@ export default function RamenPage() {
               <tbody>
                 {RAMEN_BY_SODIUM.map((r, i) => (
                   <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.emoji} {r.name}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.name}</td>
                     <td style={{ padding: '9px 12px', textAlign: 'right', color: r.sodium >= 1800 ? 'var(--danger)' : 'var(--warning)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.sodium.toLocaleString()}mg</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{Math.round(r.sodium / 2000 * 100)}%</td>
+                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{pctWho(r.sodium)}%</td>
                     <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.kcal}kcal</td>
                     <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.protein}g</td>
                   </tr>
@@ -324,7 +380,7 @@ export default function RamenPage() {
           </div>
           <p className="g-note">
             짜장·볶음류(짜파게티·불닭)는 표기 나트륨이 국물라면보다 낮지만, 소스를 면에 전부 비벼 먹기 때문에 표기량을 거의 그대로 섭취합니다. 반대로 국물라면은 표기량이 높아도 국물을 남기면 실제 섭취가 줄어듭니다.
-            라면 2개에 토핑을 더하면 하루 2,000kcal를 세 끼로 나눈 한 끼(약 700kcal)의 1.5배를 쉽게 넘습니다. 정확한 값은 제품 포장이나 식약처 식품영양성분 데이터베이스에서 확인하세요.
+            신라면 2개만으로 {SHIN2_KCAL.toLocaleString('ko-KR')}kcal — 1일 기준치 {KR_DAILY_VALUE.kcal.toLocaleString('ko-KR')}kcal를 세 끼로 나눈 한 끼(약 {MEAL_KCAL}kcal)의 약 {(SHIN2_KCAL / MEAL_KCAL).toFixed(1)}배이고, 토핑을 더하면 더 늘어납니다. 정확한 값은 제품 포장이나 식약처 식품영양성분 데이터베이스에서 확인하세요.
           </p>
         </div>
 
@@ -356,7 +412,7 @@ export default function RamenPage() {
             </table>
           </div>
           <p className="g-note">
-            표의 냄비는 권장 물양이 냄비 용량의 약 40~60%가 되는 크기입니다. 라면은 끓어오를 때 거품이 크게 부풀고 면·토핑 부피가 더해지므로, 물이 용량의 3분의 2를 넘는 냄비는 넘치기 쉽습니다. 4개 이상이면 냄비 두 개로 나눠 끓이는 편이 면 익힘도 고릅니다.
+            표의 냄비는 신라면 권장 물양이 냄비 용량의 약 {Math.round(Math.min(...POT_FILLS))}~{Math.round(Math.max(...POT_FILLS))}%가 되는 크기입니다. 라면은 끓어오를 때 거품이 크게 부풀고 면·토핑 부피가 더해지므로, 물이 용량의 {FILL_LABEL}를 넘는 냄비는 넘치기 쉽습니다(계산기도 이때 경고를 보여 줍니다). 4개 이상이면 냄비 두 개로 나눠 끓이는 편이 면 익힘도 고릅니다.
           </p>
         </div>
 
@@ -364,14 +420,14 @@ export default function RamenPage() {
         <div>
           <h2 className="g-h2">물양·시간 계산 방식과 예시</h2>
           <p className="g-p">
-            계산기는 제품별 1개 물양(봉지 표기)에서 출발해 네 단계로 보정합니다. ① <strong>개수</strong>: 국물라면은 위 표의 도구 추정 배수(2개 1.7배 등), 물을 따라내는 라면은 1 + 0.92 × (개수 − 1), 컵라면은 컵 수 그대로. ② <strong>국물 농도</strong>: 국물라면에만 1개당 매우 진하게 −100ml · 짜게 −50ml · 싱겁게 +50ml · 국물 넉넉 +100ml. ③ <strong>토핑</strong>: 위 표의 물양 보정을 합산(컵라면 제외). ④ 합계를 10ml 단위로 반올림하고 ±5%를 허용 범위로 보여줍니다.
-            조리 시간은 봉지 표기 시간에 면 익힘 보정(−90초~+90초)만 더하고, 냄비 크기는 개수로 정합니다.
+            계산기는 제품별 1개 물양(봉지 표기)에서 출발해 네 단계로 보정합니다. ① <strong>개수</strong>: 국물라면은 위 표의 도구 추정 배수(2개 {MULT2}배 등), 물을 따라내는 라면은 1 + {DRAIN_EXTRA_PER_PACK} × (개수 − 1), 컵라면은 컵 수 그대로. ② <strong>국물 농도</strong>: 국물라면에만 1개당 {BROTH_STRENGTH.filter(b => b.delta !== 0).map(b => `${b.name} ${fmtDelta(b.delta)}`).join(' · ')}. ③ <strong>토핑</strong>: 위 표의 물양 보정을 합산(국물라면만). ④ 합계를 10ml 단위로 반올림하고 ±5%를 허용 범위로 보여줍니다.
+            조리 시간은 봉지 표기 시간에 면 익힘 보정({TEX_MIN < 0 ? '−' : ''}{Math.abs(TEX_MIN)}초~+{TEX_MAX}초)만 더하고, 냄비 크기는 개수로 정합니다.
           </p>
           <p className="g-p">
-            예를 들어 <strong>신라면 2개 · 싱겁게 · 꼬들 · 떡 100g + 계란</strong>이면 550 × 1.7 = 935ml에 싱겁게 +100ml(2개), 떡 +80ml, 계란 0을 더해 1,115ml → <strong>{fmtMl(EX.recommendedWater)}</strong>(범위 {fmtMl(EX.rangeMin)}~{fmtMl(EX.rangeMax)})이 나옵니다.
-            시간은 4분 30초 − 30초 = <strong>{formatTime(EX.cookTimeSeconds)}</strong>이고, 떡은 면보다 1분 먼저, 계란은 불 끄기 1분 전에 넣으라는 타임라인이 함께 표시됩니다.
+            예를 들어 <strong>신라면 2개 · {broth(EX_INPUT.brothStrengthId).name} · {EX_TEX.name} · 떡 100g + 계란</strong>이면 {SHIN.baseWater} × {MULT2} = {fmtMl(EX_RAW)}에 {broth(EX_INPUT.brothStrengthId).name} {fmtDelta(EX_BROTH)}(2개), 떡 {fmtDelta(RICE_CAKE.waterDelta)}, 계란 {fmtDelta(topping('egg').waterDelta)}까지 더해 {fmtMl(EX_SUM)} → <strong>{fmtMl(EX.recommendedWater)}</strong>(범위 {fmtMl(EX.rangeMin)}~{fmtMl(EX.rangeMax)})이 나옵니다.
+            시간은 {formatTime(SHIN.cookTime)} − {Math.abs(EX_TEX.timeDelta)}초 = <strong>{formatTime(EX.cookTimeSeconds)}</strong>이고, 떡은 면보다 {Math.abs(RICE_CAKE.timeOffsetSec) / 60}분 먼저, 계란은 불 끄기 {(topping('egg').beforeEndSec ?? 0) / 60}분 전에 넣으라는 타임라인이 함께 표시됩니다.
             영양은 라면 2개 표기값에 토핑을 더해 {EX.totalKcal.toLocaleString()}kcal · 나트륨 {EX.totalSodium.toLocaleString()}mg(WHO 권고의 {Math.round(EX.totalSodium / WHO_DAILY_SODIUM * 100)}%)으로, 국물을 다 마신다고 가정한 최대치입니다.
-            짜파게티 2개는 {fmtMl(JJA2.recommendedWater)}로 끓인 뒤 물을 {fmtMl((JJA2.ramenInfo.waterDrainMl ?? 0) * 2)}(16큰술)만 남기고 따라내라는 안내가 나옵니다.
+            짜파게티 2개는 {fmtMl(JJA2.recommendedWater)}로 끓인 뒤 물을 {fmtMl(JJA2.keepWaterMl ?? 0)}({spoons(JJA2.keepWaterMl ?? 0)}큰술)만 남기고 따라내라는 안내가 나옵니다.
           </p>
         </div>
 
@@ -380,36 +436,24 @@ export default function RamenPage() {
           <Faq items={FAQ_LD} />
         </div>
 
-        {/* 9. 면책 */}
-        <Callout tone="note" title="면책">
-          본 도구의 권장 물양은 <strong>일반 가이드</strong>입니다. 라면 브랜드·종류·생산 시기(리뉴얼), 냄비 크기·재질, 화력·고도, 개인 취향에 따라 알맞은 양이 달라질 수 있으니 봉지 표기를 기본으로 취향에 맞게 조정하세요. 영양정보는 제조사 표기 기준이며 제품 리뉴얼 시 바뀔 수 있습니다.
-        </Callout>
+        <Disclaimer
+          variant="default"
+          related={[
+            { href: '/tools/cooking/recipe', label: '레시피 비율 계산기' },
+            { href: '/tools/cooking/microwave', label: '전자레인지 환산' },
+            { href: '/tools/cooking/egg-timer', label: '계란 삶는 시간' },
+          ]}
+        >
+          권장 물양·시간은 봉지 표기를 기준으로 한 일반 가이드예요. 제품이 리뉴얼되면 봉지 표기를 따르세요. 냄비 크기·재질, 화력, 취향에 따라 알맞은 양이 달라질 수 있고, 영양정보는 제조사 표기 기준이라 리뉴얼 때 바뀔 수 있습니다.
+        </Disclaimer>
 
-        {/* 10. 함께 쓰면 좋은 도구 */}
-        <div>
-          <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-            {[
-              { href: '/tools/cooking/recipe',  icon: '📐', name: '레시피 비율 계산기', desc: '인분 환산 + 단위 변환' },
-              { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기', desc: '쌀·고기·파스타 분량' },
-              { href: '/tools/health/bmr',      icon: '💪', name: 'BMR 계산기',          desc: '1일 권장 칼로리' },
-              { href: '/tools/health/bmi',      icon: '📊', name: 'BMI 계산기',          desc: '체질량 지수' },
-              { href: '/tools/cooking/thawing', icon: '🧊', name: '냉동·해동 시간',     desc: '식품 안전 가이드' },
-            ].map(t => (
-              <Link key={t.href} href={t.href} style={{
-                display: 'flex', alignItems: 'center', gap: '12px',
-                background: 'var(--bg2)', border: '1px solid var(--border)',
-                borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
-              }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <RelatedTools items={[
+          { href: '/tools/cooking/recipe', desc: '인분 환산 + 단위 변환' },
+          { href: '/tools/cooking/serving', desc: '쌀·고기·파스타 분량' },
+          { href: '/tools/health/bmr', desc: '1일 권장 칼로리' },
+          { href: '/tools/health/bmi', desc: '체질량 지수' },
+          { href: '/tools/cooking/thawing', desc: '식품 안전 가이드' },
+        ]} />
 
       </div>
     </ToolPage>

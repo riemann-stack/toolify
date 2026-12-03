@@ -55,52 +55,52 @@ export const PRENATAL_TESTS: PrenatalTest[] = [
 
 /* ─── 태아 크기 비유 (일반 정보, 개체차 큼) ─── */
 export interface FetalSize {
-  size: string; length: string; emoji: string; development: string
+  size: string; length: string; development: string
 }
 
 export const FETAL_SIZE_COMPARISON: Record<number, FetalSize> = {
-  4:  { size: '양귀비씨',  length: '~2mm',  emoji: '🌱', development: '신경관 형성, 심장 박동 시작 직전' },
-  5:  { size: '참깨',      length: '~2mm',  emoji: '🌾', development: '심장 박동 시작 (초음파로 보일 수 있음)' },
-  6:  { size: '렌즈콩',    length: '~5mm',  emoji: '🌰', development: '얼굴 윤곽 형성 시작' },
-  7:  { size: '블루베리',  length: '~10mm', emoji: '🫐', development: '팔·다리 싹 형성, 뇌 빠르게 발달' },
-  8:  { size: '강낭콩',    length: '~16mm', emoji: '🥜', development: '손가락·발가락 형성 시작' },
-  9:  { size: '체리',      length: '~23mm', emoji: '🍒', development: '주요 장기 거의 모두 형성' },
-  10: { size: '딸기',      length: '~3cm',  emoji: '🍓', development: '관절 움직임 시작 (느낌 X)' },
-  11: { size: '라임',      length: '~4cm',  emoji: '🟢', development: '얼굴 표정·삼키기 시작' },
-  12: { size: '자두',      length: '~5cm',  emoji: '🟣', development: '반사 운동 시작, 손가락 빨기 가능' },
-  13: { size: '복숭아',    length: '~7cm',  emoji: '🍑', development: '성대 형성, 1삼분기 마지막 주' },
-  14: { size: '레몬',      length: '~9cm',  emoji: '🍋', development: '안정기 진입, 입덧 감소 시작' },
-  15: { size: '사과',      length: '~10cm', emoji: '🍎', development: '뼈 단단해지기 시작' },
-  16: { size: '아보카도',  length: '~11cm', emoji: '🥑', development: '머리카락 형성 시작' },
-  17: { size: '배',        length: '~13cm', emoji: '🍐', development: '청각 발달 (소리 인식 시작)' },
-  18: { size: '피망',      length: '~14cm', emoji: '🫑', development: '태동 느낌 시작 가능 (초산모는 20~22주)' },
-  19: { size: '망고',      length: '~15cm', emoji: '🥭', development: '피부 보호막(태지) 형성' },
-  20: { size: '바나나',    length: '~17cm', emoji: '🍌', development: '임신 중반, 정밀 초음파 시기' },
+  4:  { size: '양귀비씨',  length: '~2mm',  development: '신경관 형성, 심장 박동 시작 직전' },
+  5:  { size: '참깨',      length: '~2mm',  development: '심장 박동 시작 (초음파로 보일 수 있음)' },
+  6:  { size: '렌즈콩',    length: '~5mm',  development: '얼굴 윤곽 형성 시작' },
+  7:  { size: '블루베리',  length: '~10mm', development: '팔·다리 싹 형성, 뇌 빠르게 발달' },
+  8:  { size: '강낭콩',    length: '~16mm', development: '손가락·발가락 형성 시작' },
+  9:  { size: '체리',      length: '~23mm', development: '주요 장기 거의 모두 형성' },
+  10: { size: '딸기',      length: '~3cm',  development: '관절 움직임 시작 (느낌 X)' },
+  11: { size: '라임',      length: '~4cm',  development: '얼굴 표정·삼키기 시작' },
+  12: { size: '자두',      length: '~5cm',  development: '반사 운동 시작, 손가락 빨기 가능' },
+  13: { size: '복숭아',    length: '~7cm',  development: '성대 형성, 1삼분기 마지막 주' },
+  14: { size: '레몬',      length: '~9cm',  development: '안정기 진입, 입덧 감소 시작' },
+  15: { size: '사과',      length: '~10cm', development: '뼈 단단해지기 시작' },
+  16: { size: '아보카도',  length: '~11cm', development: '머리카락 형성 시작' },
+  17: { size: '배',        length: '~13cm', development: '청각 발달 (소리 인식 시작)' },
+  18: { size: '피망',      length: '~14cm', development: '태동 느낌 시작 가능 (초산모는 20~22주)' },
+  19: { size: '망고',      length: '~15cm', development: '피부 보호막(태지) 형성' },
+  20: { size: '바나나',    length: '~17cm', development: '임신 중반, 정밀 초음파 시기' },
   // 21주부터는 머리~발끝 길이(그 전은 머리~엉덩이 길이)라 수치가 크게 늘어난다
-  21: { size: '당근',      length: '~26cm', emoji: '🥕', development: '눈썹·속눈썹 형성 (이 주부터 머리~발끝 길이)' },
-  22: { size: '큰 양배추', length: '~28cm', emoji: '🥬', development: '체지방 축적 시작' },
-  23: { size: '큰 망고',   length: '~29cm', emoji: '🥭', development: '청각 매우 발달, 심장 소리 들음' },
-  24: { size: '옥수수',    length: '~30cm', emoji: '🌽', development: '폐 발달 (외부 생존 가능 시기 시작)' },
-  25: { size: '콜리플라워', length: '~34cm', emoji: '🥦', development: '균형감각 발달' },
-  26: { size: '콜라드',    length: '~35cm', emoji: '🥬', development: '눈 뜨기 시작' },
-  27: { size: '꽃양배추',  length: '~36cm', emoji: '🥦', development: '2삼분기 마지막 주' },
-  28: { size: '큰 가지',   length: '~37cm', emoji: '🍆', development: '3삼분기 진입, 급성장 시기' },
-  29: { size: '큰 호박',   length: '~38cm', emoji: '🎃', development: '근육·신경 빠르게 발달' },
-  30: { size: '큰 양배추', length: '~40cm', emoji: '🥬', development: '눈 색깔 결정 시작' },
-  31: { size: '코코넛',    length: '~41cm', emoji: '🥥', development: '폐 surfactant 생산 (호흡 준비)' },
-  32: { size: '단호박',    length: '~42cm', emoji: '🎃', development: '태아 위치 (머리 아래) 자리잡기' },
-  33: { size: '파인애플',  length: '~43cm', emoji: '🍍', development: '뼈 단단해짐 (두개골 제외)' },
-  34: { size: '큰 멜론',   length: '~45cm', emoji: '🍈', development: '면역 체계 발달' },
-  35: { size: '큰 멜론',   length: '~46cm', emoji: '🍈', development: '막달 검진 준비기 (GBS 검사 36~37주)' },
-  36: { size: '파파야',    length: '~47cm', emoji: '🍈', development: '태아 성숙 거의 완료' },
-  37: { size: '근대 한 단', length: '~48cm', emoji: '🥬', development: '만삭 진입 (정상 분만 가능)' },
-  38: { size: '리크',      length: '~49cm', emoji: '🌿', development: '태아 거의 모든 발달 완료' },
-  39: { size: '미니 수박', length: '~50cm', emoji: '🍉', development: '출산 임박' },
-  40: { size: '큰 수박',   length: '~51cm', emoji: '🍉', development: '출산 예정일! (±2주는 정상)' },
+  21: { size: '당근',      length: '~26cm', development: '눈썹·속눈썹 형성 (이 주부터 머리~발끝 길이)' },
+  22: { size: '큰 양배추', length: '~28cm', development: '체지방 축적 시작' },
+  23: { size: '큰 망고',   length: '~29cm', development: '청각 매우 발달, 심장 소리 들음' },
+  24: { size: '옥수수',    length: '~30cm', development: '폐 발달 (외부 생존 가능 시기 시작)' },
+  25: { size: '콜리플라워', length: '~34cm', development: '균형감각 발달' },
+  26: { size: '콜라드',    length: '~35cm', development: '눈 뜨기 시작' },
+  27: { size: '꽃양배추',  length: '~36cm', development: '2삼분기 마지막 주' },
+  28: { size: '큰 가지',   length: '~37cm', development: '3삼분기 진입, 급성장 시기' },
+  29: { size: '큰 호박',   length: '~38cm', development: '근육·신경 빠르게 발달' },
+  30: { size: '큰 양배추', length: '~40cm', development: '눈 색깔 결정 시작' },
+  31: { size: '코코넛',    length: '~41cm', development: '폐 surfactant 생산 (호흡 준비)' },
+  32: { size: '단호박',    length: '~42cm', development: '태아 위치 (머리 아래) 자리잡기' },
+  33: { size: '파인애플',  length: '~43cm', development: '뼈 단단해짐 (두개골 제외)' },
+  34: { size: '큰 멜론',   length: '~45cm', development: '면역 체계 발달' },
+  35: { size: '큰 멜론',   length: '~46cm', development: '막달 검진 준비기 (GBS 검사 36~37주)' },
+  36: { size: '파파야',    length: '~47cm', development: '태아 성숙 거의 완료' },
+  37: { size: '근대 한 단', length: '~48cm', development: '만삭 진입 (정상 분만 가능)' },
+  38: { size: '리크',      length: '~49cm', development: '태아 거의 모든 발달 완료' },
+  39: { size: '미니 수박', length: '~50cm', development: '출산 임박' },
+  40: { size: '큰 수박',   length: '~51cm', development: '출산 예정일! (±2주는 정상)' },
 }
 
 export function getFetalSize(week: number): FetalSize {
-  if (week < 4)  return { size: '점', length: '~1mm', emoji: '✨', development: '착상기' }
+  if (week < 4)  return { size: '점', length: '~1mm', development: '착상기' }
   if (week > 40) return FETAL_SIZE_COMPARISON[40]
   return FETAL_SIZE_COMPARISON[week] ?? FETAL_SIZE_COMPARISON[Math.min(40, Math.max(4, Math.round(week)))]
 }

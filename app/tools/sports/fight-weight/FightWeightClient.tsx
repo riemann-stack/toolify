@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState } from 'react'
 import styles from './fight-weight.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 체급 데이터
@@ -19,7 +20,6 @@ interface WeightClass {
 
 interface Sport {
   id: string
-  flag: string
   label: string
   cls: string
   classes: WeightClass[]
@@ -178,14 +178,14 @@ const WRESTLING_FREE: WeightClass[] = [
 ]
 
 const SPORTS: Sport[] = [
-  { id: 'boxing', flag: '🥊', label: '복싱',         cls: 'sportBoxing', classes: BOXING,          policy: '시합 전날 또는 당일 계체 (단체별 차이) · 재수화 시간 충분 → 큰 차이 가능', weighInHours: 24 },
-  { id: 'ufc',    flag: '🥋', label: 'UFC (MMA)',   cls: 'sportUFC',    classes: UFC,              policy: '시합 전날 오전 계체 · 약 30~36시간 재수화 가능 → 계체 체중보다 무겁게 경기', weighInHours: 30 },
-  { id: 'one',    flag: '🌿', label: 'ONE',          cls: 'sportONE',    classes: ONE_FC,           policy: '수분 감량 금지(2015~) · 계체 때 소변 비중 검사로 수분 상태 확인', weighInHours: 0 },
-  { id: 'kick',   flag: '🦵', label: '킥복싱(K-1)', cls: 'sportKick',   classes: KICKBOXING,       policy: '대회별 다양 · 일반적으로 시합 전날 계체', weighInHours: 18 },
-  { id: 'judo',   flag: '🥋', label: '유도',         cls: 'sportJudo',   classes: JUDO,             policy: '국제 대회(IJF)는 전날 저녁 공식 계체 + 당일 아침 무작위 계체(한도 +5% 이내) · 재수화 제한적', weighInHours: 12, maxRegainPct: 5 },
-  { id: 'tkd',    flag: '🦿', label: '태권도',       cls: 'sportTKD',    classes: TAEKWONDO,        policy: '시합 당일 또는 전날 계체 · 대회별 차이 큼', weighInHours: 12 },
-  { id: 'muay',   flag: '🥊', label: '무에타이',     cls: 'sportMuay',   classes: MUAY_THAI,        policy: '시합 전날 계체 · 재수화 일반적', weighInHours: 18 },
-  { id: 'wrest',  flag: '🤼', label: '레슬링(자유)', cls: 'sportWrest',  classes: WRESTLING_FREE,   policy: '국제 대회 시합 당일 새벽 계체 · 재수화 시간 매우 짧음', weighInHours: 3 },
+  { id: 'boxing', label: '복싱',         cls: 'sportBoxing', classes: BOXING,          policy: '시합 전날 또는 당일 계체 (단체별 차이) · 재수화 시간 충분 → 큰 차이 가능', weighInHours: 24 },
+  { id: 'ufc',    label: 'UFC (MMA)',   cls: 'sportUFC',    classes: UFC,              policy: '시합 전날 오전 계체 · 약 30~36시간 재수화 가능 → 계체 체중보다 무겁게 경기', weighInHours: 30 },
+  { id: 'one',    label: 'ONE',          cls: 'sportONE',    classes: ONE_FC,           policy: '수분 감량 금지(2015~) · 계체 때 소변 비중 검사로 수분 상태 확인', weighInHours: 0 },
+  { id: 'kick',   label: '킥복싱(K-1)', cls: 'sportKick',   classes: KICKBOXING,       policy: '대회별 다양 · 일반적으로 시합 전날 계체', weighInHours: 18 },
+  { id: 'judo',   label: '유도',         cls: 'sportJudo',   classes: JUDO,             policy: '국제 대회(IJF)는 전날 저녁 공식 계체 + 당일 아침 무작위 계체(한도 +5% 이내) · 재수화 제한적', weighInHours: 12, maxRegainPct: 5 },
+  { id: 'tkd',    label: '태권도',       cls: 'sportTKD',    classes: TAEKWONDO,        policy: '시합 당일 또는 전날 계체 · 대회별 차이 큼', weighInHours: 12 },
+  { id: 'muay',   label: '무에타이',     cls: 'sportMuay',   classes: MUAY_THAI,        policy: '시합 전날 계체 · 재수화 일반적', weighInHours: 18 },
+  { id: 'wrest',  label: '레슬링(자유)', cls: 'sportWrest',  classes: WRESTLING_FREE,   policy: '국제 대회 시합 당일 새벽 계체 · 재수화 시간 매우 짧음', weighInHours: 3 },
 ]
 
 /* 성별 필터 — forGender 미지정은 남자 체급 */
@@ -220,12 +220,12 @@ function recommendClasses(height: number, weight: number, classes: WeightClass[]
 
 /* 위험도 평가 */
 function evalRisk(weeklyLossKg: number, currentWeight: number): { level: 'safe' | 'caution' | 'danger' | 'severe'; cls: string; label: string } {
-  if (currentWeight <= 0) return { level: 'safe', cls: styles.riskSafe, label: '✅ 입력 대기' }
+  if (currentWeight <= 0) return { level: 'safe', cls: styles.riskSafe, label: '✓ 입력 대기' }
   const pct = (weeklyLossKg / currentWeight) * 100
-  if (pct <= 1.0) return { level: 'safe',    cls: styles.riskSafe,    label: '✅ 안전' }
-  if (pct <= 1.5) return { level: 'caution', cls: styles.riskCaution, label: '🔶 주의' }
-  if (pct <= 2.0) return { level: 'danger',  cls: styles.riskDanger,  label: '🚨 위험' }
-  return { level: 'severe', cls: styles.riskSevere, label: '❌ 매우 위험' }
+  if (pct <= 1.0) return { level: 'safe',    cls: styles.riskSafe,    label: '✓ 안전' }
+  if (pct <= 1.5) return { level: 'caution', cls: styles.riskCaution, label: '주의' }
+  if (pct <= 2.0) return { level: 'danger',  cls: styles.riskDanger,  label: '위험' }
+  return { level: 'severe', cls: styles.riskSevere, label: '✕ 매우 위험' }
 }
 
 /* kg → lbs */
@@ -402,7 +402,7 @@ export default function FightWeightClient() {
       } else if (d === 0) {
         target = targetClass ? targetClass.limit : weight - needToLose
         phase = 'dday'
-        advice = '계체 통과 🎯'
+        advice = '계체 통과'
       } else {
         // d === -1: 재수화
         target = (targetClass ? targetClass.limit : weight - needToLose) + rehydrateKg
@@ -582,7 +582,24 @@ export default function FightWeightClient() {
             </div>
           </div>
 
-          {/* 적정 체급 추천 */}
+          {/* 현재 체급 */}
+          <div role="status">
+            {currentClass && (
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`}>
+                  <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
+                  <p className={styles.heroClassName}>{currentClass.name}</p>
+                  <p className={styles.heroSub}>
+                    체중 {weight}kg · {currentClass.limit === Infinity ? '무제한급' : `한도 ${currentClass.limit}kg 이하`}
+                    {currentClass.limit !== Infinity && weight <= currentClass.limit && ` · 한도까지 ${(currentClass.limit - weight).toFixed(1)}kg`}
+                    {currentClass.limit !== Infinity && weight > currentClass.limit && ` · ${(weight - currentClass.limit).toFixed(1)}kg 초과`}
+                  </p>
+                </div>
+              </ResultBand>
+            )}
+          </div>
+
+          {/* 적정 체급 추천 — 보조 결과라 현재 체급(주 결과) 아래 */}
           {recommended.length > 0 && (
             <div className={styles.recommendCard}>
               <p className={styles.recommendLead}>적정 체급 추천</p>
@@ -592,21 +609,6 @@ export default function FightWeightClient() {
               </p>
             </div>
           )}
-
-          {/* 현재 체급 */}
-          <div role="status">
-            {currentClass && (
-              <div className={`${styles.hero} ui-receipt`}>
-                <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
-                <p className={styles.heroClassName}>{currentClass.name}</p>
-                <p className={styles.heroSub}>
-                  체중 {weight}kg · {currentClass.limit === Infinity ? '무제한급' : `한도 ${currentClass.limit}kg 이하`}
-                  {currentClass.limit !== Infinity && weight <= currentClass.limit && ` · 한도까지 ${(currentClass.limit - weight).toFixed(1)}kg`}
-                  {currentClass.limit !== Infinity && weight > currentClass.limit && ` · ${(weight - currentClass.limit).toFixed(1)}kg 초과`}
-                </p>
-              </div>
-            )}
-          </div>
 
           {/* 체급 사다리 */}
           {ladder.length > 0 && (
@@ -663,14 +665,12 @@ export default function FightWeightClient() {
 
           {!validDate && (
             <div className={styles.healthWarn} style={{ background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.45)', color: 'var(--text)' }}>
-              <span className={styles.warnIcon}>📅</span>
               <div><p><strong>계체 예정일을 선택하세요.</strong> 날짜를 입력해야 D-day·감량 일정·위험도가 계산됩니다.</p></div>
             </div>
           )}
 
           {pastDate && (
             <div className={styles.healthWarn} style={{ background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.45)', color: 'var(--text)' }}>
-              <span className={styles.warnIcon}>📅</span>
               <div>
                 <p><strong>계체 예정일이 오늘이거나 이미 지났습니다.</strong> 내일 이후 날짜를 선택해야 감량 일정과 위험도를 계산할 수 있습니다.</p>
                 <p style={{ marginTop: 6 }}>계체 당일 남은 체중을 사우나·수분 제한으로 한꺼번에 빼는 것은 가장 위험한 방식입니다. 한도를 넘는다면 체급 조정을 먼저 상의하세요.</p>
@@ -681,21 +681,23 @@ export default function FightWeightClient() {
           {planReady && (<>
           {/* 히어로 — 감량 필요량 */}
           {targetClass && (
-            <div className={`${styles.hero} ui-receipt`} role="status">
-              <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
-              {needToLose > 0 ? (
-                <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
-                  <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
+                <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
+                {needToLose > 0 ? (
+                  <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
+                    <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
+                  </p>
+                ) : (
+                  <p className={styles.heroNum}>
+                    ✓<span className={styles.heroUnit}>이미 통과</span>
+                  </p>
+                )}
+                <p className={styles.heroSub}>
+                  현재 {weight}kg → 목표 {targetClass.limit === Infinity ? '무제한' : `${targetClass.limit}kg 이하`} · 계체까지 D-{daysToWeighIn}
                 </p>
-              ) : (
-                <p className={styles.heroNum}>
-                  ✓<span className={styles.heroUnit}>이미 통과</span>
-                </p>
-              )}
-              <p className={styles.heroSub}>
-                현재 {weight}kg → 목표 {targetClass.limit === Infinity ? '무제한' : `${targetClass.limit}kg 이하`} · 계체까지 D-{daysToWeighIn}
-              </p>
-            </div>
+              </div>
+            </ResultBand>
           )}
 
           {/* KPI — 일평균/주간/비율 */}
@@ -761,7 +763,8 @@ export default function FightWeightClient() {
               <div className="tableScroll">
                 <table className={styles.scheduleTable}>
                   <thead>
-                    <tr><th scope="col">D-day</th><th scope="col">목표 체중</th><th scope="col">단계</th><th scope="col">권장 활동</th></tr>
+                    {/* 단계 칩과 권장 활동을 한 칸에 — 휴대폰에서 활동 문장이 112px 칸에 두세 줄로 꺾이던 것 */}
+                    <tr><th scope="col">D-day</th><th scope="col">목표 체중</th><th scope="col">단계 · 권장 활동</th></tr>
                   </thead>
                   <tbody>
                     {schedule.map((r, i) => (
@@ -782,8 +785,8 @@ export default function FightWeightClient() {
                           }`}>
                             {r.phase === 'fat' ? '체지방' : r.phase === 'water' ? '수분' : r.phase === 'dday' ? '계체' : '재수화'}
                           </span>
+                          <span className={styles.adviceLine}>{r.advice}</span>
                         </td>
-                        <td style={{ fontSize: 14, color: 'var(--muted)' }}>{r.advice}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -801,7 +804,6 @@ export default function FightWeightClient() {
           {/* 탈수·급속 감량 경고 — 7일 이내에 체중의 1% 넘게 빼거나 수분 감량분이 체중의 2% 이상 */}
           {rapidCut && (
             <div className={styles.healthWarn}>
-              <span className={styles.warnIcon}>🚨</span>
               <div>
                 <p><strong>
                   {rapidShort
@@ -824,7 +826,6 @@ export default function FightWeightClient() {
           {/* 건강 경고 */}
           {(risk.level === 'danger' || risk.level === 'severe') && (
             <div className={styles.healthWarn}>
-              <span className={styles.warnIcon}>⚠️</span>
               <div>
                 <p><strong>주당 {weeklyLossKg.toFixed(2)}kg 감량은 의학적 권장(1%/주)을 초과합니다.</strong></p>
                 <ul>
@@ -840,7 +841,6 @@ export default function FightWeightClient() {
           {/* 체급 변경 권장 */}
           {recommendNextClass && (
             <div className={styles.healthWarn} style={{ background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.45)', color: 'var(--text)' }}>
-              <span className={styles.warnIcon}>🔶</span>
               <div>
                 <p><strong style={{ color: 'var(--warning)' }}>{daysToWeighIn}일 이내 {needToLose.toFixed(2)}kg 감량은 권장되지 않습니다.</strong></p>
                 <p style={{ marginTop: 6 }}>

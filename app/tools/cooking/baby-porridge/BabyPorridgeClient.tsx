@@ -9,6 +9,7 @@ import {
   type StageId, type BasisId,
 } from './babyPorridgeData'
 import s from './baby-porridge.module.css'
+import ResultBand from '@/components/ResultBand'
 
 export default function BabyPorridgeClient() {
   const [stageId, setStageId] = useState<StageId>('early')
@@ -46,11 +47,14 @@ export default function BabyPorridgeClient() {
               onClick={() => { setStageId(st.id); setRatio(null) }}
             >
               <span className={s.stageName}>{st.label}</span>
-              <span className={s.stageMonths}>{st.months}</span>
-              <span className={s.stageRatio}>{st.ratioDefault}배죽 · {st.texture.split(' ')[0]}</span>
+              <span className={s.stageMonths}>{st.months.replace(/^만 /, '').replace(/ 시작$/, '')}</span>
             </button>
           ))}
         </div>
+        {/* 고른 단계 한 줄 — 단계 버튼은 이름·개월 두 줄, 배죽·형태는 여기로 */}
+        <p className={s.selLine}>
+          <b>{stage.label}</b> {stage.months} · {stage.ratioDefault}배죽 · {stage.texture.split(' ')[0]}
+        </p>
 
         {/* 배죽 조절 */}
         {stage.ratioOptions.length > 1 && (
@@ -103,41 +107,43 @@ export default function BabyPorridgeClient() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{stage.label} {basis === 'bap' ? '밥죽' : basis === 'flour' ? '쌀가루 미음' : `${activeRatio}배죽`} — 물양</p>
-        {result.waterMl !== null ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={fmt(result.waterMl)} /><span className={s.heroUnit}>ml</span>
-            </p>
-            <p className={s.resultSub}>
-              {basisInfo.label} {fmt(parseFloat(amount))}g
-              {result.soakedEquivG !== null && basis === 'dry' && <> (불린쌀 약 {fmt(result.soakedEquivG)}g)</>}
-              {' '}: 물 {fmt(result.waterMl)}ml
-              {basis !== 'soaked' && result.effectiveRatio !== null && <> · 입력 기준 약 {result.effectiveRatio}배</>}
-            </p>
-            {result.yieldG && result.meals && (
-              <div className={s.subGrid}>
-                <div className={s.subItem}>
-                  <span className={s.subLabel}>예상 완성량</span>
-                  <span className={s.subValue}>약 {fmt(result.yieldG[0])}~{fmt(result.yieldG[1])}g</span>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{stage.label} {basis === 'bap' ? '밥죽' : basis === 'flour' ? '쌀가루 미음' : `${activeRatio}배죽`} — 물양</p>
+          {result.waterMl !== null ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={fmt(result.waterMl)} /><span className={s.heroUnit}>ml</span>
+              </p>
+              <p className={s.resultSub}>
+                {basisInfo.label} {fmt(parseFloat(amount))}g
+                {result.soakedEquivG !== null && basis === 'dry' && <> (불린쌀 약 {fmt(result.soakedEquivG)}g)</>}
+                {' '}: 물 {fmt(result.waterMl)}ml
+                {basis !== 'soaked' && result.effectiveRatio !== null && <> · 입력 기준 약 {result.effectiveRatio}배</>}
+              </p>
+              {result.yieldG && result.meals && (
+                <div className={s.subGrid}>
+                  <div className={s.subItem}>
+                    <span className={s.subLabel}>예상 완성량</span>
+                    <span className={s.subValue}>약 {fmt(result.yieldG[0])}~{fmt(result.yieldG[1])}g</span>
+                  </div>
+                  <div className={s.subItem}>
+                    <span className={s.subLabel}>한 끼 {stage.mealG[0]}~{stage.mealG[1]}g 기준</span>
+                    <span className={s.subValue}>약 {result.meals[0]}~{result.meals[1]}끼</span>
+                  </div>
                 </div>
-                <div className={s.subItem}>
-                  <span className={s.subLabel}>{stage.label} 한 끼 {stage.mealG[0]}~{stage.mealG[1]}g 기준</span>
-                  <span className={s.subValue}>약 {result.meals[0]}~{result.meals[1]}끼</span>
-                </div>
-              </div>
-            )}
-            <p className={s.yieldNote}>완성량은 끓이는 시간·화력에 따라 줄어드는 정도가 달라요 (참고치).</p>
-          </>
-        ) : (
-          <p className={s.emptyNote}>{result.notice ?? `${basisInfo.label} 양(g)을 입력하면 물양을 계산해요.`}</p>
-        )}
-      </div>
+              )}
+              <p className={s.yieldNote}>완성량은 끓이는 시간·화력에 따라 줄어드는 정도가 달라요 (참고치).</p>
+            </>
+          ) : (
+            <p className={s.emptyNote}>{result.notice ?? `${basisInfo.label} 양(g)을 입력하면 물양을 계산해요.`}</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 역방향: 큐브 소분 */}
       <div className={s.card}>
-        <p className={s.groupLabel}>🧊 며칠치 만들까? — 큐브 소분 역산</p>
+        <p className={s.groupLabel}>며칠치 만들까? — 큐브 소분 역산</p>
         <div className={s.daysRow} role="group" aria-label="만들 일수 선택">
           {[2, 3, 4, 5].map((d) => (
             <button
@@ -168,7 +174,7 @@ export default function BabyPorridgeClient() {
       {/* 단계별 참고표 */}
       <div className={s.card}>
         <p className={s.groupLabel}>단계별 배죽·한 끼 양 참고표</p>
-        <div className={s.tableScroll}>
+        <div className={`${s.tableScroll} tableScroll`}>
           <table className={s.refTable}>
             <thead>
               <tr>
@@ -182,7 +188,7 @@ export default function BabyPorridgeClient() {
             <tbody>
               {STAGES.map((st) => (
                 <tr key={st.id} className={st.id === stageId ? s.rowOn : undefined}>
-                  <td><strong>{st.label}</strong> <span className={s.dim}>{st.months}</span></td>
+                  <td className={s.stageCell}><strong>{st.label}</strong> <span className={s.dim}>{st.months}</span></td>
                   <td>{st.id === 'early' ? '10배죽 (쌀가루 15~20배)' : st.ratioOptions.length > 1 ? `${st.ratioOptions[0]}~${st.ratioOptions[st.ratioOptions.length - 1]}배죽` : `${st.ratioDefault}배죽`}</td>
                   <td>{st.texture}</td>
                   <td>{st.mealG[0]}~{st.mealG[1]}g</td>

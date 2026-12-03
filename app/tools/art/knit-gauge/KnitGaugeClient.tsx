@@ -14,10 +14,19 @@ import {
   getBodyPart, getSize, getYarn,
   fmt, fmtInt, fmtSign,
 } from './knitGaugeUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'gauge' | 'pattern' | 'size' | 'tools'
 
 const STORAGE_KEY = 'youtil_knit_gauge_v1'
+
+/* 측정 단위 — 한 줄 버튼 3칸 + 고른 단위 설명 한 줄 (예전엔 '10×10cm (한국·유럽 표준)' 등 세로 세 줄) */
+const UNIT_OPTIONS: { id: GaugeUnit; label: string; desc: string }[] = [
+  { id: '10cm',  label: '10×10cm', desc: '10×10cm 안의 코·단 수 — 한국·유럽 표준' },
+  { id: '4inch', label: '4×4인치', desc: '4×4인치(10.16cm) 안의 코·단 수 — 미국' },
+  { id: '1cm',   label: '1×1cm',   desc: '1×1cm 안의 코·단 수 — 정밀' },
+]
 
 /**
  * 숫자 입력 클램프.
@@ -65,6 +74,8 @@ export default function KnitGaugeClient() {
   /* 완성 여유분 cm — CYC Classic fit 구간(+5~+10)의 대표값에서 시작 */
   const [fitEaseCm, setFitEaseCm] = useState<number>(7.5)
   const [workMode, setWorkMode] = useState<'flat' | 'round'>('flat')
+  /* 참고 치수 칩 칸 펼침 — 저장된 사이즈가 있으면 펼친다 */
+  const [sizeOpen, setSizeOpen] = useState(false)
 
   /* ═══ 탭 4: 늘림·줄임·실 양 ═══ */
   const [currentSts, setCurrentSts] = useState<number>(60)
@@ -128,7 +139,7 @@ export default function KnitGaugeClient() {
       set(num(j.skeinM, 0, 5000), setSkeinM)
       set(num(j.extraPct, 0, 50), setExtraPct)
       /* sizeBaseId는 null이 정상값이라 oneOf로 걸러 유효한 id일 때만 복원 */
-      set(oneOf(j.sizeBaseId, ALL_SIZES.map((sz) => sz.id)), setSizeBaseId)
+      set(oneOf(j.sizeBaseId, ALL_SIZES.map((sz) => sz.id)), (v) => { setSizeBaseId(v); setSizeOpen(true) })
     } catch {}
   }, [])
   useEffect(() => {
@@ -287,14 +298,11 @@ export default function KnitGaugeClient() {
       {/* ═══════════════════ 탭 1: 게이지 입력 ═══════════════════ */}
       {tab === 'gauge' && (
         <>
+          {/* 측정 단위 + 게이지 입력 — 카드 하나 (단위는 한 줄 3칸 + 고른 단위 설명 한 줄) */}
           <div className={s.card}>
-            <span className={s.cardLabel} id="knit-gauge-unit-label">측정 단위</span>
-            <div className={s.unitRow} role="group" aria-labelledby="knit-gauge-unit-label">
-              {([
-                { id: '10cm',  label: '10×10cm (한국·유럽 표준)' },
-                { id: '4inch', label: '4×4인치 (미국)' },
-                { id: '1cm',   label: '1×1cm (정밀)' },
-              ] as { id: GaugeUnit; label: string }[]).map((u) => (
+            <span className={`${s.cardLabel} ${s.cardLabelTight}`} id="knit-gauge-unit-label">측정 단위</span>
+            <div className={`${s.unitRow} ${s.unitRow3}`} role="group" aria-labelledby="knit-gauge-unit-label">
+              {UNIT_OPTIONS.map((u) => (
                 <button type="button"
                   key={u.id}
                   aria-pressed={unit === u.id}
@@ -305,9 +313,9 @@ export default function KnitGaugeClient() {
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.unitDesc}>{UNIT_OPTIONS.find((u) => u.id === unit)?.desc}</p>
 
-          <div className={s.card}>
+            <div className={s.sec}>
             <span className={s.cardLabel}>내 게이지 입력</span>
 
             {/* 코 게이지 */}
@@ -382,45 +390,48 @@ export default function KnitGaugeClient() {
                 )
               })}
             </div>
+            </div>
           </div>
 
           {/* 결과 영웅 카드 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>1cm 당</p>
-              <p className={s.heroBig}>
-                <span className={s.heroNum}><RollingNumber value={fmt(perCm.stsPerCm, 2)} /></span> 코{' '}
-                × <span className={s.heroNum}><RollingNumber value={fmt(perCm.rowsPerCm, 2)} /></span> 단
-              </p>
-              <p className={s.heroSub}>
-                10×10cm 기준 <strong>{fmt(stsPer10cm, 1)}코 × {fmt(rowsPer10cm, 1)}단</strong>
-                <br />
-                1코 = {fmt(perCm.mmPerSt, 2)}mm · 1단 = {fmt(perCm.mmPerRow, 2)}mm
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>1cm 당</p>
+                <p className={s.heroBig}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(perCm.stsPerCm, 2)} /></span> 코{' '}
+                  × <span className={s.heroNum}><RollingNumber value={fmt(perCm.rowsPerCm, 2)} /></span> 단
+                </p>
+                <p className={s.heroSub}>
+                  10×10cm 기준 <strong>{fmt(stsPer10cm, 1)}코 × {fmt(rowsPer10cm, 1)}단</strong>
+                  <br />
+                  1코 = {fmt(perCm.mmPerSt, 2)}mm · 1단 = {fmt(perCm.mmPerRow, 2)}mm
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>실 굵기 추정</p>
+                <p className={s.heroEst}>{gaugeReady ? yarnEst.shortLabel : '—'}</p>
+                <p className={s.heroSub}>
+                  {gaugeReady ? (
+                    <>
+                      CYC {yarnEst.cyc} · {yarnEst.cycName}<br />
+                      권장 바늘 {fmt(needleEst.recommended, 2)}mm{needleEst.label ? ' 이상' : ''}<br />
+                      <span className={s.muted}>
+                        ({needleEst.label ? `${needleEst.min}mm 이상` : `${needleEst.min}–${needleEst.max} mm`})
+                      </span>
+                    </>
+                  ) : '코·단 수를 입력하세요'}
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>실 굵기 추정</p>
-              <p className={s.heroEst}>{gaugeReady ? yarnEst.shortLabel : '—'}</p>
-              <p className={s.heroSub}>
-                {gaugeReady ? (
-                  <>
-                    CYC {yarnEst.cyc} · {yarnEst.cycName}<br />
-                    권장 바늘 {fmt(needleEst.recommended, 2)}mm{needleEst.label ? ' 이상' : ''}<br />
-                    <span className={s.muted}>
-                      ({needleEst.label ? `${needleEst.min}mm 이상` : `${needleEst.min}–${needleEst.max} mm`})
-                    </span>
-                  </>
-                ) : '코·단 수를 입력하세요'}
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* SVG 게이지 시각화 */}
           <div className={s.card}>
             <span className={s.cardLabel}>10×10cm 게이지 시각화</span>
             <GaugeSvg stsPer10cm={stsPer10cm} rowsPer10cm={rowsPer10cm} ready={gaugeReady} />
             <p className={s.hint}>
-              💡 격자가 빽빽할수록 가는 실(높은 게이지). 빨간 점선 = 5코·5단 단위 안내선.
+              격자가 빽빽할수록 가는 실(높은 게이지). 빨간 점선 = 5코·5단 단위 안내선.
             </p>
           </div>
 
@@ -441,7 +452,7 @@ export default function KnitGaugeClient() {
               </li>
             </ol>
             <p className={s.hint}>
-              ⚠️ 흔한 실수: 스와치를 작게 떠서 측정(부정확) / 블로킹 생략 / 너무 빠듯하게 측정.
+              흔한 실수: 스와치를 작게 떠서 측정(부정확) / 블로킹 생략 / 너무 빠듯하게 측정.
             </p>
           </div>
         </>
@@ -452,9 +463,10 @@ export default function KnitGaugeClient() {
         <>
           <div className={s.card}>
             <span className={s.cardLabel}>패턴 정보 (도안에서)</span>
-            <div className={s.gridTwo}>
+            {/* 휴대폰도 두 칸 — 카드 이름이 '패턴 정보'라 칸 이름의 '패턴'은 뺐다 */}
+            <div className={`${s.gridTwo} ${s.gridTwoPhone}`}>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="knit-gauge-cm">패턴 코 게이지 / 10cm</label>
+                <label className={s.fieldLabel} htmlFor="knit-gauge-cm">코 게이지 /10cm</label>
                 <input id="knit-gauge-cm"
                   type="number" inputMode="decimal" min={4} max={60} step={0.5}
                   value={patternStsGauge}
@@ -463,7 +475,7 @@ export default function KnitGaugeClient() {
                 />
               </div>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="knit-gauge-cm-2">패턴 단 게이지 / 10cm</label>
+                <label className={s.fieldLabel} htmlFor="knit-gauge-cm-2">단 게이지 /10cm</label>
                 <input id="knit-gauge-cm-2"
                   type="number" inputMode="decimal" min={4} max={80} step={0.5}
                   value={patternRowsGauge}
@@ -472,9 +484,9 @@ export default function KnitGaugeClient() {
                 />
               </div>
             </div>
-            <div className={s.gridTwo}>
+            <div className={`${s.gridTwo} ${s.gridTwoPhone}`}>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="knit-gauge-start">패턴 코 수 (예: 시작 코)</label>
+                <label className={s.fieldLabel} htmlFor="knit-gauge-start">코 수 (시작 코)</label>
                 <input id="knit-gauge-start"
                   type="number" inputMode="numeric" step={1} min={1} max={1000}
                   value={patternSts}
@@ -483,7 +495,7 @@ export default function KnitGaugeClient() {
                 />
               </div>
               <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="knit-gauge-length">패턴 단 수 (총 길이)</label>
+                <label className={s.fieldLabel} htmlFor="knit-gauge-length">단 수 (총 길이)</label>
                 <input id="knit-gauge-length"
                   type="number" inputMode="numeric" step={1} min={1} max={5000}
                   value={patternRows}
@@ -499,43 +511,45 @@ export default function KnitGaugeClient() {
             <p className={s.bigGaugeText}>
               <strong>{fmt(stsPer10cm, 1)}</strong>코 × <strong>{fmt(rowsPer10cm, 1)}</strong>단 / 10cm
               <br />
-              <span className={s.muted}>📐 변경하려면 [게이지] 탭에서 수정하세요.</span>
+              <span className={s.muted}>변경하려면 [게이지] 탭에서 수정하세요.</span>
             </p>
           </div>
 
           {/* 결과 */}
-          <div className={`${s.heroCard} ui-receipt`}>
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>내 게이지로 환산</p>
-              <p className={s.heroBig} role="status">
-                {conversion.invalid ? (
-                  <span className={s.heroNum}>—</span>
-                ) : (
-                  <>
-                    <span className={s.heroNum}><RollingNumber value={String(conversion.newSts)} /></span> 코{' '}
-                    × <span className={s.heroNum}><RollingNumber value={String(conversion.newRows)} /></span> 단
-                  </>
-                )}
-              </p>
-              <p className={s.heroSub}>
-                {conversion.invalid ? (
-                  '게이지를 0보다 큰 값으로 입력하세요.'
-                ) : (
-                  <>
-                    패턴 {patternSts}코 → <strong>{conversion.newSts}코</strong> ({fmtSign(conversion.newSts - patternSts, 0)})<br />
-                    패턴 {patternRows}단 → <strong>{conversion.newRows}단</strong> ({fmtSign(conversion.newRows - patternRows, 0)})
-                  </>
-                )}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`}>
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>내 게이지로 환산</p>
+                <p className={s.heroBig} role="status">
+                  {conversion.invalid ? (
+                    <span className={s.heroNum}>—</span>
+                  ) : (
+                    <>
+                      <span className={s.heroNum}><RollingNumber value={String(conversion.newSts)} /></span> 코{' '}
+                      × <span className={s.heroNum}><RollingNumber value={String(conversion.newRows)} /></span> 단
+                    </>
+                  )}
+                </p>
+                <p className={s.heroSub}>
+                  {conversion.invalid ? (
+                    '게이지를 0보다 큰 값으로 입력하세요.'
+                  ) : (
+                    <>
+                      패턴 {patternSts}코 → <strong>{conversion.newSts}코</strong> ({fmtSign(conversion.newSts - patternSts, 0)})<br />
+                      패턴 {patternRows}단 → <strong>{conversion.newRows}단</strong> ({fmtSign(conversion.newRows - patternRows, 0)})
+                    </>
+                  )}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>게이지 차이</p>
+                <p className={s.deltaPct}>
+                  코 {fmtSign(conversion.stsDeltaPct, 1)}%<br />
+                  단 {fmtSign(conversion.rowsDeltaPct, 1)}%
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>게이지 차이</p>
-              <p className={s.deltaPct}>
-                코 {fmtSign(conversion.stsDeltaPct, 1)}%<br />
-                단 {fmtSign(conversion.rowsDeltaPct, 1)}%
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 무늬 반복 보정 — 환산 코 수는 대개 무늬 배수에 맞지 않는다 */}
           <div className={s.card}>
@@ -597,7 +611,7 @@ export default function KnitGaugeClient() {
             <p className={s.adviceText}>{conversion.needleAdvice}</p>
             {conversion.ratioWarning && (
               <p className={s.warnText}>
-                ⚠️ 코·단 비율 차이가 큽니다 ({Math.abs(conversion.stsDeltaPct - conversion.rowsDeltaPct).toFixed(1)}%p).
+                코·단 비율 차이가 큽니다 ({Math.abs(conversion.stsDeltaPct - conversion.rowsDeltaPct).toFixed(1)}%p).
                 길이는 단 수 대신 <strong>cm로 측정</strong>해 작업하세요.
               </p>
             )}
@@ -618,43 +632,43 @@ export default function KnitGaugeClient() {
                   className={`${s.bodyPartBtn} ${bodyPartId === b.id ? s.bodyPartBtnActive : ''}`}
                   onClick={() => applyBodyPart(b.id)}
                 >
-                  {b.emoji} {b.name}
+                  {b.name}
                 </button>
               ))}
             </div>
             <p className={s.hint}>{bodyPart.note}</p>
-          </div>
 
-          {/* 작업 방식 — 이 선택이 시작 코 수의 의미를 바꾼다 */}
+          {/* 작업 방식 — 이 선택이 시작 코 수의 의미를 바꾼다. 부위와 한 카드(구분선) */}
           {canChooseMode && (
-            <div className={s.card}>
-              <span className={s.cardLabel} id="knit-gauge-mode-label">작업 방식</span>
-              <div className={s.unitRow} role="group" aria-labelledby="knit-gauge-mode-label">
+            <div className={s.sec}>
+              <span className={`${s.cardLabel} ${s.cardLabelTight}`} id="knit-gauge-mode-label">작업 방식</span>
+              {/* 휴대폰도 두 칸 나란히 — 버튼 한 줄(방식 + 설명). 셀비지·봉합 코 설명은 FAQ에 있다 */}
+              <div className={`${s.unitRow} ${s.modeRow2}`} role="group" aria-labelledby="knit-gauge-mode-label">
                 <button type="button"
                   aria-pressed={workMode === 'flat'}
-                  className={`${s.unitBtn} ${workMode === 'flat' ? s.unitBtnActive : ''}`}
+                  className={`${s.unitBtn} ${s.modeBtn2} ${workMode === 'flat' ? s.unitBtnActive : ''}`}
                   onClick={() => applyWorkMode('flat')}
-                >{bodyPartId === 'sweater_body' ? '평면 — 앞·뒤판 따로' : '평면 — 펼쳐 뜨고 봉합'}</button>
+                ><span className={s.modeMain}>평면</span>{' '}<span className={s.modeSub}>{bodyPartId === 'sweater_body' ? '앞·뒤판 따로' : '펼쳐 뜨고 봉합'}</span></button>
                 <button type="button"
                   aria-pressed={workMode === 'round'}
-                  className={`${s.unitBtn} ${workMode === 'round' ? s.unitBtnActive : ''}`}
+                  className={`${s.unitBtn} ${s.modeBtn2} ${workMode === 'round' ? s.unitBtnActive : ''}`}
                   onClick={() => applyWorkMode('round')}
-                >{bodyPartId === 'sweater_body' ? '원형 — 한 번에' : '원형 — 통으로'}</button>
+                ><span className={s.modeMain}>원형</span>{' '}<span className={s.modeSub}>{bodyPartId === 'sweater_body' ? '한 번에' : '통으로'}</span></button>
               </div>
               <p className={s.hint}>
-                💡 평면은 완성 둘레의 <strong>절반</strong>이 한 장의 폭이고, 원형은 <strong>완성 둘레 전체</strong>를
-                한 번에 잡습니다. 같은 부위라도 원형 시작 코 수가 평면 한 장의 약 2배입니다.
-                {' '}평면은 봉합에 각 조각 1코씩(이음매당 2코)이 접혀 들어가므로 도안에 따라 셀비지 코가 더해집니다.
+                평면은 완성 둘레의 <strong>절반</strong>이 한 장의 폭, 원형은 <strong>완성 둘레 전체</strong>를 한 번에 잡습니다(원형 시작 코 ≈ 평면 한 장의 2배).
               </p>
             </div>
           )}
+          </div>
 
           {/* 완성 여유분 — CYC 「Bust/Chest Fit and Ease Chart」
               CYC의 여유분 권장은 **가슴둘레에만** 있으므로 소매에는 띄우지 않는다
               (소매·암홀·힙에 대한 CYC 여유분 수치는 존재하지 않는다). */}
+          <div className={s.card}>
           {bodyPartId === 'sweater_body' && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>완성 여유분 (ease)</span>
+            <>
+              <span className={`${s.cardLabel} ${s.cardLabelTight}`}>완성 여유분 (ease)</span>
               <div className={s.quickRow}>
                 {FIT_PRESETS.map((f) => (
                   <button type="button"
@@ -685,14 +699,12 @@ export default function KnitGaugeClient() {
                     : isBelowFitRange(fitEaseCm)
                       ? <>CYC가 제시한 <strong>가장 작은 구간(−10cm)보다도 작은</strong> 값입니다. 그대로 써도 되지만 CYC 구간명은 붙지 않습니다.</>
                       : <>CYC가 대표값만 제시해 <strong>등급 사이 공백</strong>에 해당하는 값입니다(−5~0cm, 0~+5cm). 그대로 써도 되지만 CYC 구간명은 붙지 않습니다.</>}
-                  <br />
-                  CYC 「Bust/Chest Fit and Ease Chart」 기준 — 여유분은 <strong>가슴둘레에만</strong> 정해져 있고,
-                  CYC 스스로 이 표를 규정이 아니라 가이드라인이라고 밝힙니다.
+                  {' '}<span className={s.muted}>(CYC 가슴둘레 기준)</span>
                 </p>
               </div>
               {baseSize && finishedCircumference !== null && (
                 <p className={s.resultText}>
-                  📐 {baseSize.label} 실제 가슴 {baseSize.bust}cm {fitEaseCm >= 0 ? '+' : '−'} {fmt(Math.abs(fitEaseCm), 1)}cm
+                  {baseSize.label} 실제 가슴 {baseSize.bust}cm {fitEaseCm >= 0 ? '+' : '−'} {fmt(Math.abs(fitEaseCm), 1)}cm
                   {' '}= <strong>완성 둘레 {fmt(finishedCircumference, 1)}cm</strong>
                   {' → '}
                   {effectiveMode === 'round'
@@ -700,12 +712,12 @@ export default function KnitGaugeClient() {
                     : <>평면이므로 <strong>한 장 {fmt(finishedCircumference / 2, 1)}cm</strong> × 2장</>}
                 </p>
               )}
-            </div>
+            </>
           )}
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>치수 입력</span>
-            <div className={s.gridTwo}>
+            <div className={bodyPartId === 'sweater_body' ? s.sec : undefined}>
+            <span className={`${s.cardLabel} ${s.cardLabelTight}`}>치수 입력</span>
+            <div className={`${s.gridTwo} ${s.gridTwoPhone} ${s.dimGrid}`}>
               <div className={s.field}>
                 <div className={s.fieldHead}>
                   <label className={s.fieldLabel} htmlFor="knit-gauge-width">
@@ -760,21 +772,28 @@ export default function KnitGaugeClient() {
                   className={s.slider}
                 />
                 <p className={s.hint}>
-                  💡 음수 = 둘레보다 작게 떠 늘어났을 때 잘 맞음. 모자·양말은 보통 −10%.
+                  음수 = 둘레보다 작게 떠 늘어났을 때 잘 맞음. 모자·양말은 보통 −10%.
                   {' '}이 보정은 <strong>둘레(가로)에만</strong> 적용되고 높이·발 길이는 그대로 둡니다
                   {lengthEaseCm !== 0 && `(양말 발 길이만 ${Math.abs(lengthEaseCm)}cm 짧게)`}.
                 </p>
               </div>
             )}
+            </div>
           </div>
 
-          {/* 빠른 사이즈 칩 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>
-              참고 치수 (스웨터 몸통 기준) — 클릭 시 [실제 가슴둘레 + 여유분]에서 {workMode === 'round' ? '둘레와' : '한 장 폭과'} 길이를 자동 계산
-            </span>
-            <p className={s.hint} style={{ marginTop: 0 }}>
-              표의 가슴둘레는 <strong>몸을 잰 치수</strong>입니다. 칩을 누르면 위에서 고른 여유분을 더해 완성 치수로 바꾼 뒤
+          {/* 빠른 사이즈 칩 — 접는 칸(요약에 지금 고른 사이즈). 저장된 사이즈가 있으면 펼친 채 */}
+          <details className={`ui-opts ${s.opts}`} open={sizeOpen} onToggle={(e) => setSizeOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">참고 치수로 채우기</span>
+              <span className="ui-optsV">
+                {baseSize ? <>지금 <b>{baseSize.label}</b> (가슴 {baseSize.bust}cm)</> : '여성·남성·키즈 — 스웨터 몸통 기준'}
+              </span>
+              <span className="ui-optsBtn">{sizeOpen ? '접기' : '펼치기'}<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+            <p className={`${s.hint} ${s.optsHint}`}>
+              칩을 누르면 [실제 가슴둘레 + 여유분]에서 {workMode === 'round' ? '둘레와' : '한 장 폭과'} 길이를 자동 계산합니다.
+              {' '}표의 가슴둘레는 <strong>몸을 잰 치수</strong>라 위에서 고른 여유분을 더해 완성 치수로 바꾼 뒤
               작업 방식에 맞는 가로 치수를 넣습니다. 다른 부위를 보던 중에 누르면 <strong>스웨터 몸통으로 전환</strong>됩니다.
             </p>
             <div className={s.sizeChipGroup}>
@@ -816,40 +835,43 @@ export default function KnitGaugeClient() {
                 ))}
               </div>
             </div>
-          </div>
+            </div>
+          </details>
 
           {/* 결과 */}
-          <div className={`${s.heroCard} ui-receipt`}>
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>
-                {widthIsCircumference ? '시작 코 수 (둘레 한 바퀴) × 총 단 수' : '시작 코 수 (한 장) × 총 단 수'}
-              </p>
-              <p className={s.heroBig} role="status">
-                <span className={s.heroNum}><RollingNumber value={String(sizeResult.sts)} /></span> 코{' '}
-                × <span className={s.heroNum}><RollingNumber value={String(sizeResult.rows)} /></span> 단
-              </p>
-              <p className={s.heroSub}>
-                {widthIsCircumference ? '둘레' : '폭'} {fmt(widthCm, 1)} × 길이 {fmt(heightCm, 1)} cm
-                {ease !== 0 ? ` (신축 ${(ease * 100).toFixed(0)}%)` : ''}
-                <br />
-                {effectiveMode === 'flat' && bodyPartId === 'sweater_body' && (
-                  <>앞·뒤판 두 장 합계 <strong>{sizeResult.sts * 2}코</strong> · 봉합 시접은 별도<br /></>
-                )}
-                실수치: {fmt(sizeResult.stsRaw, 1)}코 × {fmt(sizeResult.rowsRaw, 1)}단
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`}>
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>
+                  {widthIsCircumference ? '시작 코 수 (둘레 한 바퀴) × 총 단 수' : '시작 코 수 (한 장) × 총 단 수'}
+                </p>
+                <p className={s.heroBig} role="status">
+                  <span className={s.heroNum}><RollingNumber value={String(sizeResult.sts)} /></span> 코{' '}
+                  × <span className={s.heroNum}><RollingNumber value={String(sizeResult.rows)} /></span> 단
+                </p>
+                <p className={s.heroSub}>
+                  {widthIsCircumference ? '둘레' : '폭'} {fmt(widthCm, 1)} × 길이 {fmt(heightCm, 1)} cm
+                  {ease !== 0 ? ` (신축 ${(ease * 100).toFixed(0)}%)` : ''}
+                  <br />
+                  {effectiveMode === 'flat' && bodyPartId === 'sweater_body' && (
+                    <>앞·뒤판 두 장 합계 <strong>{sizeResult.sts * 2}코</strong> · 봉합 시접은 별도<br /></>
+                  )}
+                  실수치: {fmt(sizeResult.stsRaw, 1)}코 × {fmt(sizeResult.rowsRaw, 1)}단
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>권장</p>
+                <p className={s.heroEst}>
+                  짝수 {sizeResult.evenSts}<br />
+                  홀수 {sizeResult.oddSts}
+                </p>
+                <p className={s.muted} style={{ fontSize: 13 }}>
+                  스웨터·소매는 보통 짝수,<br />
+                  가운데 무늬 있으면 홀수
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>권장</p>
-              <p className={s.heroEst}>
-                짝수 {sizeResult.evenSts}<br />
-                홀수 {sizeResult.oddSts}
-              </p>
-              <p className={s.muted} style={{ fontSize: 13 }}>
-                스웨터·소매는 보통 짝수,<br />
-                가운데 무늬 있으면 홀수
-              </p>
-            </div>
-          </div>
+          </ResultBand>
         </>
       )}
 
@@ -859,7 +881,7 @@ export default function KnitGaugeClient() {
           {/* 섹션 A — 늘림·줄임 분배 */}
           <div className={s.card}>
             <span className={s.cardLabel}>늘림 / 줄임 균등 분배</span>
-            <div className={s.gridTwo}>
+            <div className={`${s.gridTwo} ${s.gridTwoPhone}`}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="knit-gauge-current">
                   {incDecUnit === '단' ? '구간 시작 코 수' : '현재 코 수'}
@@ -969,7 +991,7 @@ export default function KnitGaugeClient() {
                 </p>
                 <p className={s.resultText}>{shapingResult.label}</p>
                 {shapingResult.note && (
-                  <p className={s.warnText} style={{ marginTop: 8 }}>⚠️ {shapingResult.note}</p>
+                  <p className={s.warnText} style={{ marginTop: 8 }}>{shapingResult.note}</p>
                 )}
                 {!shapingResult.overRange && shapingResult.events > 0 && (
                   <p className={s.muted} style={{ fontSize: 14, marginTop: 8 }}>
@@ -1015,7 +1037,7 @@ export default function KnitGaugeClient() {
               <label className={s.fieldLabel} htmlFor="knit-gauge-f9">작품 종류</label>
               <select id="knit-gauge-f9" value={projectId} onChange={(e) => setProjectId(e.target.value as ProjectId)} className={s.select}>
                 {PROJECTS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.emoji} {p.label}</option>
+                  <option key={p.id} value={p.id}>{p.label}</option>
                 ))}
               </select>
             </div>
@@ -1098,13 +1120,13 @@ export default function KnitGaugeClient() {
                   </div>
                 </div>
                 <p className={s.hint}>
-                  💡 {yarnEstimate.note}
+                  {yarnEstimate.note}
                   {extraPct > 0 && ` · 표 근사 ${fmtInt(yarnEstimate.grams)}g + 여유 ${extraPct}%`}
                   {' '}· 평직 기준입니다.
                 </p>
               </>
             ) : (
-              <p className={s.hint} role="status">💡 {yarnEstimate.note}</p>
+              <p className={s.hint} role="status">{yarnEstimate.note}</p>
             )}
             <p className={s.hint}>
               ※ 출발점이 되는 g 값은 통용 관행 근사이며 공식 표준이 아닙니다. 같은 굵기라도 실마다 g당 길이가 크게 달라
@@ -1145,7 +1167,7 @@ export default function KnitGaugeClient() {
               </table>
             </div>
             <p className={s.hint}>
-              💡 강조 행은 현재 게이지({fmt(stsPer10cm, 1)}코/10cm)의 권장 바늘({fmt(needleEst.recommended, 2)}mm
+              강조 행은 현재 게이지({fmt(stsPer10cm, 1)}코/10cm)의 권장 바늘({fmt(needleEst.recommended, 2)}mm
               {needleEst.label ? ' 이상' : ''})에 가장 가까운 호수입니다. CYC 7(Jumbo)은 12.75mm 이상으로 상한이 없어
               표에 없는 더 굵은 바늘(팔뚝뜨기 포함)을 쓰기도 합니다.
             </p>

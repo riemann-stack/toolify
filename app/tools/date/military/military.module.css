@@ -10,73 +10,33 @@
   box-sizing: border-box;
   width: 100%;
 }
+@media (max-width: 400px) { .card { padding: 18px 18px; } }
 .cardLabel {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 13px;
+  gap: 8px;
+  font-size: 14px;
   color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 12px;
   font-weight: 600;
 }
 .cardLabelHint {
-  text-transform: none;
   letter-spacing: 0;
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
-}
-.subLabel {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 6px;
-  font-family: var(--font-sans);
+  text-align: right;
 }
 
-/* ── 빠른 프리셋 (가로 스크롤) ── */
-.presetScroll {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 2px 2px 6px;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
-.presetScroll::-webkit-scrollbar { height: 4px; }
-.presetScroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-pill); }
-.presetBtn {
-  flex-shrink: 0;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 8px 12px;
-  font-size: 14px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}@media (hover: hover) {
-  .presetBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.presetBtn.presetActive {
-  background: var(--accent-dim);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-weight: 700;
-}
+/* fieldset·legend — 카드 모양 그대로 쓴다. legend를 float하면 테두리 위에 걸리는 '그려진 legend'가 아니라
+   일반 상자가 되어 flex(제목 + 오른쪽 힌트)가 그대로 먹는다. 다음 요소는 clear로 아래에 둔다 */
+.fieldset { margin: 0; min-width: 0; }
+.legend { float: left; width: 100%; padding: 0; }
+.legend + * { clear: both; }
 
-.modeActive {
-  background: var(--accent-dim);
-  color: var(--accent-ink);
-  font-weight: 700;
-}
-
-/* ── 드롭다운 (년/월/일) ── */
+/* ── 드롭다운 (년/월/일 · 그 밖의 복무 형태) ── */
 .dobRow {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
@@ -105,225 +65,50 @@
   box-sizing: border-box;
   min-width: 0;
 }
-.dobSelect:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.dobSelect:focus-visible { border-color: var(--accent); }
 .dobSelect option { background: var(--bg2); color: var(--text); }
 
-/* ── 직접 타이핑 입력 ── */
-.directInput {
-  width: 100%;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 16px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--text);
-  outline: none;
-  box-sizing: border-box;
-  letter-spacing: 0.04em;
-}
-.directInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-.directInput.invalid { border-color: rgba(220,38,38,0.5); }
-.validMsg {
-  font-size: 14px;
-  color: var(--danger);
-  margin-top: 6px;
-}
-
-/* ── 달력 popover ── */
-.calendarToggle {
-  width: 100%;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 15px;
-  font-family: var(--font-sans);
-  color: var(--text);
-  cursor: pointer;
-  text-align: center;
-  transition: border-color 0.15s;
-  box-sizing: border-box;
-}@media (hover: hover) {
-  .calendarToggle:hover { border-color: var(--accent); color: var(--accent); }
-}
-
-.modalBackdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.modal {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 20px;
-  width: min(380px, calc(100vw - 32px));
-  max-height: 90vh;
-  overflow-y: auto;
-  box-sizing: border-box;
-}
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.modalNav {
-  display: flex;
-  gap: 6px;
-}
-.modalNavBtn {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-s);
-  width: 32px;
-  height: 32px;
-  font-size: 15px;
-  color: var(--muted);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-weight: 700;
-}@media (hover: hover) {
-  .modalNavBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.modalTitle {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--text);
-}
-.modalClose {
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 20px;
-  cursor: pointer;
-  padding: 4px;
-}@media (hover: hover) {
-  .modalClose:hover { color: var(--text); }
-}
-
-.calGrid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-bottom: 8px;
-}
-.calHead {
-  font-size: 13px;
-  color: var(--muted);
-  text-align: center;
-  padding: 6px 0;
-  font-family: var(--font-sans);
-  font-weight: 700;
-}
-.calCell {
-  aspect-ratio: 1;
-  background: var(--bg3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-s);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--text);
-  cursor: pointer;
-  transition: all 0.12s;
-}@media (hover: hover) {
-  .calCell:hover { border-color: var(--accent); }
-}
-.calCellEmpty { background: transparent; cursor: default; }@media (hover: hover) {
-  .calCellEmpty:hover { border-color: transparent; }
-}
-.calCellSelected {
-  background: var(--accent-strong);
-  color: #ffffff;
-  font-weight: 800;
-}
-.calCellToday {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* ── 복무 형태 그리드 (그룹별) ── */
-.serviceGroup { margin-bottom: 14px; }
-.serviceGroup:last-child { margin-bottom: 0; }
-.serviceGroupLabel {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-.serviceGroupLabel small {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--muted);
-  opacity: 0.7;
-}
-.serviceRow {
+/* ── 복무 형태 칩 (이름 + 개월) ── */
+.serviceChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 .serviceBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 14px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 8px 14px;
+  border-radius: var(--radius-m);
   font-size: 15px;
-  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.15s;
   white-space: nowrap;
-}@media (hover: hover) {
-  .serviceBtn:hover { color: var(--text); border-color: var(--border-hover); }
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
-.svc18 { border-color: rgba(16,185,129,0.40); }
-.svc20 { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.svc21 { border-color: rgba(161,98,7,0.40); }
-.svc23 { border-color: rgba(234,88,12,0.40); }
-.svc34 { border-color: rgba(220,38,38,0.40); }
-.svc36 { border-color: rgba(155,89,182,0.40); }
-.svcCustom { border-color: var(--border); }
-
-.svc18.serviceActive  { background: rgba(16,185,129,0.18);  color: var(--success); border-color: var(--success); font-weight: 700; }
-.svc20.serviceActive  { background: var(--accent-dim);       color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.svc21.serviceActive  { background: rgba(161,98,7,0.18);   color: var(--cat-sports); border-color: var(--cat-sports); font-weight: 700; }
-.svc23.serviceActive  { background: rgba(234,88,12,0.18);  color: var(--cat-life); border-color: var(--cat-life); font-weight: 700; }
-.svc34.serviceActive  { background: rgba(220,38,38,0.18); color: var(--danger); border-color: var(--danger); font-weight: 700; }
-.svc36.serviceActive  { background: rgba(155,89,182,0.15);  color: var(--cat-art); border-color: var(--cat-art); font-weight: 700; }
-.svcCustom.serviceActive { background: var(--accent-dim);    color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-
-/* ── 직접 입력 (커스텀 복무기간) ── */
-.customMonthRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
+.serviceBtn small { font-size: 13px; font-weight: 500; color: var(--muted); }
+@media (hover: hover) {
+  .serviceBtn:hover { border-color: var(--border-hover); }
 }
+.serviceActive { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); }
+.serviceActive small { color: var(--accent-ink); }
+
+.moreSelect { margin-top: 10px; }
+.moreSelectActive { background-color: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* ── 직접 입력 (개월 수) ── */
 .sliderRow {
   display: grid;
-  grid-template-columns: 1fr 80px;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: center;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .slider {
   appearance: none;
@@ -348,8 +133,9 @@
   width: 18px; height: 18px; background: var(--accent);
   border-radius: 50%; cursor: pointer; border: none;
 }
+.numWithUnit { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--muted); }
 .smallNum {
-  width: 100%;
+  width: 72px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
@@ -362,76 +148,27 @@
   text-align: center;
   box-sizing: border-box;
 }
+.smallNum:focus-visible { border-color: var(--accent); }
 .smallNum::-webkit-outer-spin-button,
 .smallNum::-webkit-inner-spin-button { -webkit-appearance: none; appearance: none; }
 .smallNum[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
-/* ── 폐지 제도 안내 ── */
+/* ── 목록에 없는 복무 형태 안내 (직접 입력일 때만) ── */
 .deprecatedNote {
-  background: rgba(234,88,12,0.14);
-  border: 1px solid rgba(234,88,12,0.25);
+  background: var(--bg3);
+  border: 1px solid var(--border);
   border-radius: var(--radius-s);
   padding: 8px 12px;
   font-size: 14px;
   color: var(--muted);
-  margin-top: 12px;
+  margin: 12px 0 0;
   line-height: 1.6;
 }
 
-/* ── 기준일 토글 (오늘 / 특정 날짜) ── */
-.refToggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.refBtn {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 8px;
-  font-size: 15px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: all 0.15s;
-}@media (hover: hover) {
-  .refBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.refActive {
-  background: var(--accent-dim);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-weight: 700;
-}
-
-/* ── 오늘 알림 카드 ── */
-.todayBanner {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-card);
-  padding: 18px 22px;
-  text-align: center;
-  font-size: 16px;
-  color: var(--text);
-  font-weight: 700;
-  font-family: var(--font-sans);
-  animation: bannerFade 0.6s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.todayBanner strong { color: var(--accent); font-family: var(--font-sans); font-weight: 800; }
-@keyframes bannerFade {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── 히어로: 진행바 + 핵심 ── */
+/* ── 히어로: 큰 D-day + 전역일 → 진행바 → 핵심 정보 ── */
 .heroWrap {
   background: var(--bg2);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border: 1px solid var(--border-hover);
   border-radius: var(--radius-card);
   padding: 24px;
   display: flex;
@@ -441,8 +178,42 @@
 @media (max-width: 600px) {
   .heroWrap { padding: 20px; gap: 14px; }
 }
+.heroTop { text-align: center; }
+.heroLead {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* 결과 큰 숫자 — var(--font-num) 500, 글자 그림자 없음(RollingNumber 자릿수 칸이 네모로 자른다) */
+.heroBig {
+  margin: 0;
+  font-family: var(--font-num);
+  font-weight: 500;
+  font-size: clamp(44px, 11vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--accent-ink);
+}
+.heroDate {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.heroBadge {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-dim);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
 
-/* 히어로 내 진행바 — 차트만 + 현재 복무율·일수 표기 */
+/* 히어로 내 진행바 — 위 24px는 D-100 표지 글자 자리(막대 아래에 두면 복무율 줄과 겹쳤다) */
 .heroProgressBlock {
   width: 100%;
 }
@@ -451,7 +222,7 @@
   height: 14px;
   background: var(--bg3);
   border-radius: var(--radius-pill);
-  margin: 6px 0 18px;
+  margin: 24px 0 14px;
 }
 .heroProgressBarFill {
   position: absolute;
@@ -467,134 +238,38 @@
   color: var(--muted);
   text-align: center;
   margin: 0;
-  letter-spacing: -0.01em;
 }
 .heroProgressStatus strong {
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 18px;
-  margin-right: 4px;
-}
-
-.heroInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-family: var(--font-sans);
-  width: 100%;
-}
-@media (max-width: 600px) { .heroInfo { text-align: center; } }
-.heroInfoRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 15px;
-  color: var(--muted);
-  border-bottom: 1px dashed var(--border);
-  padding-bottom: 6px;
-}
-.heroInfoRow:last-child { border-bottom: none; }
-.heroInfoRow strong {
-  color: var(--text);
-  font-family: var(--font-sans);
+  color: var(--accent-ink);
   font-weight: 700;
-  font-size: 15px;
-}
-.heroInfoRow strong.dischargeAccent { color: var(--accent); }
-
-/* ── D-day 카드 4개 ── */
-.dDayGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-@media (max-width: 700px) {
-  .dDayGrid { grid-template-columns: 1fr 1fr; }
-}
-.dDayCard {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 16px 14px;
-  text-align: center;
-}
-.dDayLabel {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 6px;
-  letter-spacing: 0.04em;
-  font-family: var(--font-sans);
-}
-.dDayValue {
-  font-family: var(--font-num);
-  font-weight: 500;
-  font-size: 28px;
-  color: var(--accent);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.dDayValue.passed { color: var(--success); }
-.dDayValue.warn { color: var(--cat-life); }
-.dDayValue.danger { color: var(--danger); }
-.dDaySub {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-  font-family: var(--font-sans);
-  line-height: 1.5;
-}
-.dDayPassed {
-  font-size: 15px;
-  color: var(--success);
-  font-weight: 700;
-  font-family: var(--font-sans);
+  font-size: 16px;
 }
 
-/* ── 가로 진행 바 + 마커 ── */
-.progressBarWrap {
-  position: relative;
-  height: 12px;
-  background: var(--bg3);
-  border-radius: var(--radius-pill);
-  margin: 30px 0 8px;
-}
-.progressBarFill {
-  position: absolute;
-  top: 0; left: 0;
-  height: 100%;
-  background: linear-gradient(90deg, var(--success), var(--accent));
-  border-radius: var(--radius-pill);
-  transition: width 0.6s ease;
-}
 .progressBarMarker {
   position: absolute;
   top: 50%;
-  width: 4px;
+  width: 3px;
   height: 18px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
   border-radius: 2px;
   transform: translate(-50%, -50%);
 }
 .progressBarMarker.markerLast100 {
   background: var(--danger);
-  border-color: var(--danger);
-  width: 3px;
 }
 .progressBarMarkerLabel {
   position: absolute;
-  top: 100%;
-  margin-top: 6px;
+  bottom: 100%;
+  margin-bottom: 4px;
   transform: translateX(-50%);
   font-size: 13px;
+  line-height: 1.3;
   color: var(--muted);
   white-space: nowrap;
   font-family: var(--font-sans);
   font-weight: 700;
 }
 .progressBarMarkerLabel.last100 { color: var(--danger); }
-/* 다크 테마 잔재였다 — 흰 점 + 흰 글로우라 라이트 배경(카드 --bg2 #fff, 트랙 --bg3 #f8fafc)에서
-   대비 1.00~1.05:1로 사실상 보이지 않았다. 어두운 점 + 흰 테두리로 뒤집는다. */
+/* 현재 위치 점 — 어두운 점 + 카드색 테두리(밝은 트랙 위에서도 보이게) */
 .progressBarCurrent {
   position: absolute;
   top: 50%;
@@ -609,43 +284,190 @@
   z-index: 2;
 }
 
+.heroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans);
+  width: 100%;
+}
+.heroInfoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+}
+.heroInfoRow:last-child { border-bottom: none; }
+.heroInfoRow strong {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: right;
+}
+
+/* ── 결과 아래 안내 한 줄 (단계적 단축 전·중 입대자) ── */
+.resultNote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── D-day 카드 (절반·말년·100일) ── */
+.dDayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .dDayGrid { grid-template-columns: 1fr 1fr; }
+  .dDayCard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.dDayCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 16px 14px;
+  text-align: center;
+}
+.dDayLabel {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+}
+.dDayValue {
+  font-family: var(--font-num);
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--accent-ink);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.dDayValue.passed { color: var(--success); }
+.dDayValue.danger { color: var(--danger); }
+.dDaySub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* ── 빠른 입대일 (가로 스크롤) ── */
+.presetScroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.presetScroll::-webkit-scrollbar { height: 4px; }
+.presetScroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-pill); }
+.presetBtn {
+  flex-shrink: 0;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .presetBtn:hover { color: var(--text); border-color: var(--border-hover); }
+}
+.presetBtn.presetActive {
+  background: var(--accent-dim);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── 기준일 (빠른 입대일과 같은 카드 안) ── */
+.refFieldset {
+  border: 0;
+  border-top: 1px dashed var(--border);
+  padding: 16px 0 0;
+  margin-top: 14px;
+}
+.refToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.refToggle + .dobRow { margin-top: 12px; }
+.refBtn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 15px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+}
+@media (hover: hover) {
+  .refBtn:hover { color: var(--text); border-color: var(--border-hover); }
+}
+.refActive {
+  background: var(--accent-dim);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
 /* ── 마일스톤 타임라인 ── */
 .milestoneTimeline {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 6px;
 }
 .milestoneItem {
   display: grid;
-  grid-template-columns: 24px 1fr auto;
+  grid-template-columns: 12px 1fr auto;
   gap: 10px;
   align-items: center;
   padding: 10px 12px;
   background: var(--bg3);
   border-radius: 10px;
   border: 1px solid transparent;
-  transition: all 0.2s;
 }
 .milestoneReached {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   border-color: color-mix(in srgb, var(--accent) 20%, transparent);
 }
-.milestoneToday {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  border-color: var(--accent);
-  animation: msPulse 2s ease-in-out infinite;
+.milestoneToday { border-color: var(--accent); }
+/* 단계 점 — 지난 단계는 채운 점, 남은 단계는 빈 점 */
+.milestoneDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--border-hover);
+  background: var(--bg2);
+  box-sizing: border-box;
+  justify-self: center;
 }
-@keyframes msPulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); }
-  50% { box-shadow: 0 0 0 6px rgba(14,165,233,0); }
-}
-.milestoneIcon {
-  font-size: 16px;
-  text-align: center;
-}
-.milestoneIcon.reached { color: var(--accent); }
-.milestoneIcon.muted { color: var(--muted); opacity: 0.4; }
+.milestoneDot.dotReached { background: var(--accent); border-color: var(--accent); }
+.milestoneToday .milestoneDot { box-shadow: 0 0 0 3px var(--accent-dim); }
 .milestoneTitle {
   font-size: 15px;
   color: var(--text);
@@ -663,10 +485,9 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   white-space: nowrap;
 }
-.milestoneItem.milestoneReached .milestoneDate { color: var(--accent); }
 
 /* ── 복무 형태 정보 카드 ── */
 .serviceInfoCard {
@@ -680,7 +501,7 @@
 }
 .serviceInfoCard strong { color: var(--text); }
 
-/* ── 결과 복사 ── */
+/* ── 결과 복사·홈에 고정 ── */
 .copyBtn {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -690,21 +511,11 @@
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
   width: 100%;
   text-align: center;
-}@media (hover: hover) {
-  .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
+}
+@media (hover: hover) {
+  .copyBtn:hover { border-color: var(--accent); color: var(--accent-ink); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-
-/* ── 빈 상태 ── */
-.empty {
-  padding: 32px;
-  text-align: center;
-  font-size: 15px;
-  color: var(--muted);
-  background: var(--bg2);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-card);
-}

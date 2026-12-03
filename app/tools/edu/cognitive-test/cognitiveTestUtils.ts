@@ -6,13 +6,13 @@ export const ROUNDS = { reaction: 6, stroop: 20, dualSingle: 5, dualDouble: 10 }
 /** 반응 속도 자극 대기 시간(ms) — 누른 뒤 이 범위의 무작위 시점에 화면이 바뀐다 */
 export const REACTION_DELAY_MS = { min: 1500, max: 5000 } as const
 
-export type Grade = { key: string; label: string; emoji: string; range: [number, number]; color: string }
+export type Grade = { key: string; label: string; range: [number, number]; color: string }
 export const REACTION_GRADES: Grade[] = [
-  { key: 'excellent', label: '매우 빠름',   emoji: '🚀', range: [0, 200],     color: 'var(--teal-600)' },
-  { key: 'fast',      label: '빠름',         emoji: '✨', range: [201, 250],   color: 'var(--emerald-600)' },
-  { key: 'avg',       label: '평균',         emoji: '⭐', range: [251, 300],   color: 'var(--accent)' },
-  { key: 'below',     label: '평균 이하',    emoji: '👍', range: [301, 350],   color: 'var(--yellow-700)' },
-  { key: 'slow',      label: '느림',         emoji: '🐢', range: [351, 9999],  color: 'var(--orange-600)' },
+  { key: 'excellent', label: '매우 빠름',   range: [0, 200],     color: 'var(--teal-600)' },
+  { key: 'fast',      label: '빠름',         range: [201, 250],   color: 'var(--emerald-600)' },
+  { key: 'avg',       label: '평균',         range: [251, 300],   color: 'var(--accent)' },
+  { key: 'below',     label: '평균 이하',    range: [301, 350],   color: 'var(--yellow-700)' },
+  { key: 'slow',      label: '느림',         range: [351, 9999],  color: 'var(--orange-600)' },
 ]
 export function getReactionGrade(ms: number): Grade {
   return REACTION_GRADES.find(g => ms >= g.range[0] && ms <= g.range[1]) ?? REACTION_GRADES[4]

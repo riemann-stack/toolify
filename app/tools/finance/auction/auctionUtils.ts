@@ -12,19 +12,18 @@ export type Region = 'normal' | 'adjusted' | 'speculative'
 /* 부동산 종류 메타 */
 export interface PropertyMeta {
   id: PropertyType
-  emoji: string
   label: string
   shortLabel: string
   isHouse: boolean   // 주택 여부 (취득세 차등 적용)
 }
 
 export const PROPERTIES: PropertyMeta[] = [
-  { id: 'apt',    emoji: '🏢', label: '아파트',          shortLabel: '아파트',  isHouse: true  },
-  { id: 'villa',  emoji: '🏘️', label: '빌라·다세대',      shortLabel: '빌라',    isHouse: true  },
-  { id: 'house',  emoji: '🏠', label: '단독주택',         shortLabel: '단독',    isHouse: true  },
-  { id: 'office', emoji: '🏬', label: '오피스텔',         shortLabel: '오피',    isHouse: false },
-  { id: 'shop',   emoji: '🏪', label: '상가·근린생활',    shortLabel: '상가',    isHouse: false },
-  { id: 'land',   emoji: '🌳', label: '토지',             shortLabel: '토지',    isHouse: false },
+  { id: 'apt',    label: '아파트',          shortLabel: '아파트',  isHouse: true  },
+  { id: 'villa',  label: '빌라·다세대',      shortLabel: '빌라',    isHouse: true  },
+  { id: 'house',  label: '단독주택',         shortLabel: '단독',    isHouse: true  },
+  { id: 'office', label: '오피스텔',         shortLabel: '오피',    isHouse: false },
+  { id: 'shop',   label: '상가·근린생활',    shortLabel: '상가',    isHouse: false },
+  { id: 'land',   label: '토지',             shortLabel: '토지',    isHouse: false },
 ]
 
 export const getProperty = (id: PropertyType) => PROPERTIES.find((p) => p.id === id)!
@@ -156,7 +155,6 @@ export function calcHousingBond(priceMan: number, property: PropertyType): numbe
 
 export interface CostItem {
   id: string
-  emoji: string
   label: string
   desc: string
   defaultMan: number
@@ -167,24 +165,24 @@ export interface CostItem {
 
 export const COST_ITEMS: CostItem[] = [
   /* 자동 추정 — 세금·법무 */
-  { id: 'tax_acq',  emoji: '🏛️', label: '취득세 (지방교육세 포함)',  desc: '주택 1.1~12.4%, 비주택 4.6%', defaultMan: 0, isAuto: true, category: 'tax',
+  { id: 'tax_acq',  label: '취득세 (지방교육세 포함)',  desc: '주택 1.1~12.4%, 비주택 4.6%', defaultMan: 0, isAuto: true, category: 'tax',
     saveTip: '생애최초·신혼부부 등 취득세 감면 요건 확인 (양도세 비과세와는 별개)' },
-  { id: 'legal',    emoji: '⚖️', label: '법무비 (등기 위임)',             desc: '낙찰가 × 0.2%, 30~200만원',  defaultMan: 0, isAuto: true, category: 'legal',
+  { id: 'legal',    label: '법무비 (등기 위임)',             desc: '낙찰가 × 0.2%, 30~200만원',  defaultMan: 0, isAuto: true, category: 'legal',
     saveTip: '셀프 등기 시 0원 (난이도 ★★★, 시간 5~10시간)' },
-  { id: 'stamp',    emoji: '📋', label: '인지세',                        desc: '구간별 2~35만원 (정액)',     defaultMan: 0, isAuto: true, category: 'tax' },
-  { id: 'bond',     emoji: '🎟️', label: '국민주택채권 (즉시 매도 손실)',   desc: '주택 0.5% / 비주택 1.2%',   defaultMan: 0, isAuto: true, category: 'tax',
+  { id: 'stamp',    label: '인지세',                        desc: '구간별 2~35만원 (정액)',     defaultMan: 0, isAuto: true, category: 'tax' },
+  { id: 'bond',     label: '국민주택채권 (즉시 매도 손실)',   desc: '주택 0.5% / 비주택 1.2%',   defaultMan: 0, isAuto: true, category: 'tax',
     saveTip: '5년 보유 시 손실 회피 가능 (이자 수익 있음)' },
 
   /* 경매 특화 — 수동 입력 */
-  { id: 'eviction', emoji: '🚪', label: '명도비 (이사비·강제집행)',       desc: '50~500만원, 평균 200만원',  defaultMan: 200, isAuto: false, category: 'auction',
+  { id: 'eviction', label: '명도비 (이사비·강제집행)',       desc: '50~500만원, 평균 200만원',  defaultMan: 200, isAuto: false, category: 'auction',
     saveTip: '이사비 협상 시 50~70% 절감, 강제집행은 최후 수단' },
-  { id: 'mngfee',   emoji: '💸', label: '체납 관리비',                   desc: '평균 100~500만원',           defaultMan: 100, isAuto: false, category: 'auction',
+  { id: 'mngfee',   label: '체납 관리비',                   desc: '평균 100~500만원',           defaultMan: 100, isAuto: false, category: 'auction',
     saveTip: '입찰 전 관리사무소 방문해 정확한 금액 확인 필수' },
-  { id: 'utility',  emoji: '⚡', label: '체납 공과금 (전기·수도·가스)',    desc: '대부분 100만원 이내',         defaultMan: 30, isAuto: false, category: 'auction' },
-  { id: 'repair',   emoji: '🔨', label: '수리비 (도배·바닥·주방·욕실)',     desc: '평당 30~100만원, 노후 시 ↑', defaultMan: 500, isAuto: false, category: 'auction',
+  { id: 'utility',  label: '체납 공과금 (전기·수도·가스)',    desc: '대부분 100만원 이내',         defaultMan: 30, isAuto: false, category: 'auction' },
+  { id: 'repair',   label: '수리비 (도배·바닥·주방·욕실)',     desc: '평당 30~100만원, 노후 시 ↑', defaultMan: 500, isAuto: false, category: 'auction',
     saveTip: 'DIY·셀프 인테리어 시 30~50% 절감 가능' },
-  { id: 'broker',   emoji: '🤝', label: '중개수수료',                     desc: '경매는 보통 0, 매매 0.4~0.9%', defaultMan: 0, isAuto: false, category: 'extra' },
-  { id: 'extra',    emoji: '📦', label: '기타 (감정·자문·세무)',          desc: '전문가 자문 필요 시',         defaultMan: 50, isAuto: false, category: 'extra' },
+  { id: 'broker',   label: '중개수수료',                     desc: '경매는 보통 0, 매매 0.4~0.9%', defaultMan: 0, isAuto: false, category: 'extra' },
+  { id: 'extra',    label: '기타 (감정·자문·세무)',          desc: '전문가 자문 필요 시',         defaultMan: 50, isAuto: false, category: 'extra' },
 ]
 
 export const AUTO_ITEMS = COST_ITEMS.filter((c) => c.isAuto)

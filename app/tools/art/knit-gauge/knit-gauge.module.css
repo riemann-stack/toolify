@@ -28,7 +28,6 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -66,7 +65,7 @@
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 600;
-  min-height: 42px;
+  min-height: 44px;
 }@media (hover: hover) {
   .unitBtn:hover { border-color: var(--cat-art); }
 }
@@ -75,6 +74,16 @@
   color: #ffffff;
   border-color: var(--cat-art);
 }
+.unitBtn { white-space: nowrap; }
+.unitDesc { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cardLabelTight { margin-bottom: 10px; }
+/* 카드 안 구역 — 구분선으로 나눔 (측정 단위 · 게이지 입력) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 작업 방식 — 버튼 한 줄(방식 + 설명), 두 칸 */
+.modeRow2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modeBtn2 { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; column-gap: 6px; padding: 10px 6px; }
+.modeMain { font-size: 15px; font-weight: 700; }
+.modeSub { font-size: 13px; font-weight: 500; opacity: 0.85; }
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
@@ -173,8 +182,11 @@
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 600;
-  min-height: 32px;
-}@media (hover: hover) {
+  min-height: 40px;
+  position: relative;
+}
+.quickChip::after, .sizeChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
   .quickChip:hover { color: var(--cat-art); border-color: var(--cat-art); }
 }
 .sizeChipActive {
@@ -363,7 +375,8 @@
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 600;
-  min-height: 36px;
+  min-height: 40px;
+  position: relative;
 }@media (hover: hover) {
   .sizeChip:hover { color: var(--cat-art); border-color: var(--cat-art); }
 }
@@ -555,6 +568,9 @@
 }
 .dataTable tr:last-child td { border-bottom: none; }
 .mono { font-family: var(--font-sans); font-weight: 700; }
+/* 바늘 표 — 숫자 범위('1.5–2.25')가 칸에서 두 줄로 갈리지 않게(표는 가로 스크롤). 'mm' 머리가 'MM'으로 바뀌지 않게 */
+.dataTable td.mono, .dataTable th { white-space: nowrap; }
+.dataTable th { text-transform: none; }
 .rowHighlight { background: rgba(147, 51, 234, 0.10); }
 
 /* 스와치 가이드 */
@@ -569,4 +585,28 @@
   font-size: 15px;
   color: var(--text);
   line-height: 1.7;
+}
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+/* 단위가 든 이름표('1cm 당')가 대문자 '1CM'로 바뀌지 않게 */
+.heroLabel, .cardLabel { text-transform: none; }
+.optsHint { margin: 0 0 14px; }
+@media (max-width: 600px) {
+  /* 탭 한 줄 4칸 — 360px에서 가장 긴 '늘림·실 양'(14px)이 칸(≈ 75px)에 든다 */
+  .tabs4 { gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+  /* 측정 단위 한 줄 3칸 — '10×10cm'(15px ≈ 62px)가 360px 칸(≈ 95px)에 든다 */
+  .unitRow3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 부위 6개 3칸 두 줄 — '스웨터 몸통'(15px ≈ 72px)이 칸에 든다 */
+  .bodyPartRow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bodyPartBtn { padding: 10px 4px; white-space: nowrap; }
+  .gridTwoPhone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gridTwoPhone .numInput { max-width: none; }
+  /* 치수 두 칸 나란히 — 칸 안에서 이름 / 입력 / 슬라이더 세로로 */
+  .dimGrid .fieldHead { flex-direction: column; align-items: stretch; gap: 6px; }
+}
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
 }

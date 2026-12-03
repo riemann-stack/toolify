@@ -8,17 +8,23 @@
 }
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
 /* ── 면적 입력 ── */
 .fieldHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
 .fieldLabel { font-size: 15px; font-weight: 600; color: var(--text); }
 
-.unitToggle { display: inline-flex; gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 3px; }
+.unitToggle { display: inline-flex; flex-shrink: 0; gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 3px; }
 .unitBtn {
+  position: relative; min-height: 40px; min-width: 44px;
   border: none; background: transparent; color: var(--muted);
-  font-size: 15px; font-weight: 600; padding: 5px 14px; border-radius: var(--radius-pill);
-  cursor: pointer; transition: background 0.15s, color 0.15s;
+  font-size: 15px; font-weight: 600; padding: 0 12px; border-radius: var(--radius-pill);
+  cursor: pointer; transition: background 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
-.unitBtnActive { background: var(--accent-strong); color: #fff; }
+.unitBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+.unitBtnActive { background: var(--accent-strong); color: var(--gray-0); }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
 .input {
@@ -28,25 +34,29 @@
   padding: 12px 14px; font-family: var(--font-sans);
 }
 .input:focus { outline: none; border-color: var(--accent); }
-.unit { font-size: 15px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
-.subHint { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.subHint { font-size: 14px; color: var(--muted); white-space: nowrap; }
 
 /* ── 옵션 그룹 ── */
 .groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
-.groupSub { font-size: 14px; color: var(--muted); font-weight: 400; }
+.groupHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.groupHead .groupLabel { margin: 0; white-space: nowrap; }
+.groupSub { font-size: 13px; color: var(--muted); font-weight: 400; text-align: right; }
 
-.btnGrid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.btnGrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-
-.optBtn {
-  display: flex; flex-direction: column; gap: 3px; text-align: left;
-  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
-  padding: 10px 12px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+/* 한 줄 칩 — 주거 유형은 글자 폭만큼(360px에서 세 이름 합 약 250px), 습도 환경은 2열 */
+.chipRow { display: flex; gap: 6px; }
+.chipRow .chip { flex: 1 1 auto; }
+.chipGrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.chip {
+  position: relative; min-height: 40px; padding: 0 6px; white-space: nowrap;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text);
+  cursor: pointer; transition: border-color 0.15s, background-color 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
-.optBtnActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); }
-.optName { font-size: 15px; font-weight: 700; color: var(--text); }
-.optNote { font-size: 13px; color: var(--muted); line-height: 1.4; }
-@media (hover: hover) { .optBtn:hover { border-color: var(--border-hover); } }
+.chip::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+.chipActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); color: var(--accent-ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover) { .chip:hover { border-color: var(--border-hover); } .chipActive:hover { border-color: var(--accent); } }
+@media (max-width: 400px) { .chip { font-size: 14px; padding: 0 4px; } }
+
 
 /* ── 결과 ── */
 .resultCard {
@@ -100,4 +110,4 @@
 .tierRowL { font-size: 15px; font-weight: 800; color: var(--accent-ink); font-family: var(--font-sans); flex-shrink: 0; min-width: 52px; }
 .tierRowSpace { font-size: 14px; color: var(--muted); flex: 1; min-width: 0; }
 .tierRowWatt { font-size: 14px; color: var(--text); font-weight: 600; flex-shrink: 0; }
-.tierRowBadge { font-size: 13px; font-weight: 700; color: #fff; background: var(--accent-strong); border-radius: var(--radius-pill); padding: 2px 8px; flex-shrink: 0; }
+.tierRowBadge { font-size: 13px; font-weight: 700; color: var(--gray-0); background: var(--accent-strong); border-radius: var(--radius-pill); padding: 2px 8px; flex-shrink: 0; }

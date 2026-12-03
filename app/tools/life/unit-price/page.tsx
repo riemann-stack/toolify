@@ -167,7 +167,7 @@ export default function UnitPricePage() {
                 <p style={{ margin: '0 0 6px' }}>다 쓰지 못하면 실제 단가는 올라갑니다.</p>
                 <p style={{ margin: '0 0 6px' }}>실질 단가 = 단가 ÷ (소비 가능량 ÷ 100) — 예: 50%만 쓰면 단가의 <strong style={{ color: 'var(--accent-ink)' }}>2배</strong></p>
                 <p style={{ margin: 0 }}>각 상품 카드의 [실제 소비 가능량]에서 설정하세요.</p>
-                <p style={{ margin: '8px 0 0', fontSize: '12px' }}>※ 배송비·쿠폰 입력란은 따로 없습니다 — 단독 주문해 배송비가 붙거나 쿠폰을 적용한다면 <strong style={{ color: 'var(--text)' }}>실제 결제 금액을 가격란에 직접</strong> 입력하세요.</p>
+                <p style={{ margin: '8px 0 0', fontSize: '13px' }}>※ 배송비·쿠폰 입력란은 따로 없습니다 — 단독 주문해 배송비가 붙거나 쿠폰을 적용한다면 <strong style={{ color: 'var(--text)' }}>실제 결제 금액을 가격란에 직접</strong> 입력하세요.</p>
               </div>
             </details>
           </div>
@@ -228,7 +228,7 @@ export default function UnitPricePage() {
                 <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>{ex.la}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>{ex.lb}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, fontWeight: 700, marginBottom: '8px' }}>→ {ex.verdict} (비교 기준 {ex.base})</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, paddingTop: '8px', borderTop: '1px dashed var(--border)' }}>{ex.note}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, paddingTop: '8px', borderTop: '1px dashed var(--border)' }}>{ex.note}</p>
               </div>
             ))}
           </div>
@@ -286,7 +286,7 @@ export default function UnitPricePage() {
             ].map((item) => (
               <div key={item.title} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-ink)', marginBottom: '4px' }}>{item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -417,16 +417,15 @@ export default function UnitPricePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/dutch',         emoji: '🍻', name: '더치페이 계산기',   desc: '공동구매 정산' },
-              { href: '/tools/cooking/substitute', emoji: '🔁', name: '식재료 대체 비율',   desc: '대체 음식·양 변환' },
-              { href: '/tools/unit/converter',     emoji: '⚖️', name: '단위 변환기',         desc: '길이·무게·부피 등 변환' },
-              { href: '/tools/finance/vat',        emoji: '🧾', name: '부가세 계산기',       desc: '공급가액 분리 계산' },
+              { href: '/tools/life/dutch',         name: '더치페이 계산기',   desc: '공동구매 정산' },
+              { href: '/tools/cooking/substitute', name: '식재료 대체 비율',   desc: '대체 음식·양 변환' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',         desc: '길이·무게·부피 등 변환' },
+              { href: '/tools/finance/vat',        name: '부가세 계산기',       desc: '공급가액 분리 계산' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '22px' }}>{t.emoji}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

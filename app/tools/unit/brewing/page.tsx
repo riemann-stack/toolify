@@ -116,7 +116,7 @@ export default function BrewingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단위', '의미', '주 사용', '특이'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -154,7 +154,7 @@ export default function BrewingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['Brix·Plato', 'SG', 'Baumé', 'Oechsle', '완전 발효 시 예상 ABV'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -219,7 +219,7 @@ export default function BrewingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['예시', 'OG', 'FG', '단순식', '보정식', '차이'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -255,15 +255,15 @@ export default function BrewingPage() {
           <h2 className="g-h2">측정 도구 — 비중계 vs 굴절계</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
             {[
-              { t: '🌡️ 비중계 (Hydrometer)', d: 'SG 직접', desc: '시료 200ml+ 필요. 알코올 있어도 정확. 시간이 다소 걸림. 발효 추적의 표준.', c: 'var(--cat-health)' },
-              { t: '💎 굴절계 (Refractometer)', d: 'Brix 직접', desc: '2~3방울이면 됨. 빠름·소량. 단 알코올 있으면 보정식 필요(post-fermentation).', c: 'var(--success)' },
-              { t: '🔬 디지털 비중계', d: 'SG·Brix·Temp', desc: '진동관(U자관) 방식 휴대용 밀도계. 수 ml 소량 시료로 SG를 소수 넷째 자리까지 표시하고 온도 보정도 자동. 비중계보다 훨씬 비싸 동호회·소규모 양조장에서 주로 씀.', c: 'var(--cat-art)' },
-              { t: '⚗️ pH 미터', d: 'pH·온도', desc: '발효 산도 측정. 사용 전 pH 4·7 표준 완충액으로 2점 교정이 기본이고, 전극은 건조되지 않게 보관액에 보관.', c: 'var(--danger)' },
+              { t: '비중계 (Hydrometer)', d: 'SG 직접', desc: '시료 200ml+ 필요. 알코올 있어도 정확. 시간이 다소 걸림. 발효 추적의 표준.', c: 'var(--cat-health)' },
+              { t: '굴절계 (Refractometer)', d: 'Brix 직접', desc: '2~3방울이면 됨. 빠름·소량. 단 알코올 있으면 보정식 필요(post-fermentation).', c: 'var(--success)' },
+              { t: '디지털 비중계', d: 'SG·Brix·Temp', desc: '진동관(U자관) 방식 휴대용 밀도계. 수 ml 소량 시료로 SG를 소수 넷째 자리까지 표시하고 온도 보정도 자동. 비중계보다 훨씬 비싸 동호회·소규모 양조장에서 주로 씀.', c: 'var(--cat-art)' },
+              { t: 'pH 미터', d: 'pH·온도', desc: '발효 산도 측정. 사용 전 pH 4·7 표준 완충액으로 2점 교정이 기본이고, 전극은 건조되지 않게 보관액에 보관.', c: 'var(--danger)' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', borderTop: `3px solid ${g.c}`, borderRadius: 10, padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px', fontFamily: 'var(--font-sans)' }}>{g.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
               </div>
             ))}
           </div>
@@ -280,7 +280,7 @@ export default function BrewingPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['시료 온도', '20°C 교정 비중계', '15.6°C(60°F) 교정 비중계'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -383,18 +383,17 @@ export default function BrewingPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/unit/hardness',           icon: '🛠️', name: '경도 변환기',           desc: 'HRC·HV·HB 강철 경도' },
-              { href: '/tools/unit/viscosity',          icon: '🛢️', name: '점도 변환기',           desc: 'cP·cSt·SAE J300 윤활유' },
-              { href: '/tools/unit/converter',          icon: '📐', name: '단위 변환기',            desc: '길이·무게·부피 일반' },
-              { href: '/tools/cooking/sourdough',       icon: '🍞', name: '사워도우 스타터',        desc: '발효 진단·급이 일정' },
-              { href: '/tools/cooking/recipe',          icon: '📏', name: '레시피 비율',           desc: '재료·인분 환산' },
-              { href: '/tools/cooking/baking-schedule', icon: '🥖', name: '제빵 타임라인',         desc: '폴딩·발효·굽기 역산' },
+              { href: '/tools/unit/hardness',           name: '경도 변환기',           desc: 'HRC·HV·HB 강철 경도' },
+              { href: '/tools/unit/viscosity',          name: '점도 변환기',           desc: 'cP·cSt·SAE J300 윤활유' },
+              { href: '/tools/unit/converter',          name: '단위 변환기',            desc: '길이·무게·부피 일반' },
+              { href: '/tools/cooking/sourdough',       name: '사워도우 스타터',        desc: '발효 진단·급이 일정' },
+              { href: '/tools/cooking/recipe',          name: '레시피 비율',           desc: '재료·인분 환산' },
+              { href: '/tools/cooking/baking-schedule', name: '제빵 타임라인',         desc: '폴딩·발효·굽기 역산' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

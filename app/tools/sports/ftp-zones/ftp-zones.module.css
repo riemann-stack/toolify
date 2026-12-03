@@ -11,11 +11,20 @@
   font-size: 14px; font-weight: 700; padding: 10px 4px; border-radius: var(--radius-s);
   cursor: pointer; transition: all 0.15s; line-height: 1.3;
 }
-.methodBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.methodBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
 .methodDesc { font-size: 14px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
 
 .fieldLabel { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
 .optional { font-size: 14px; color: var(--muted); font-weight: 400; }
+/* 한 카드 안의 구역 — 1px 구분선 */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 파워 · 체중 두 칸 나란히 — 체중 라벨('체중 (W/kg·카테고리용)')이 길어 오른쪽 칸을 조금 넓게, 360px에서 한 줄 */
+.inputPair { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; }
+.inputPair .fieldLabel { margin-bottom: 8px; white-space: nowrap; }
+@media (max-width: 480px) {
+  .inputPair .optional { font-size: 13px; }
+  .input { font-size: 20px; padding: 10px 12px; }
+}
 .inputRow { display: flex; align-items: center; gap: 10px; }
 .input {
   flex: 1; min-width: 0; font-size: 22px; font-weight: 700; color: var(--text);

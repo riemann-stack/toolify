@@ -31,36 +31,31 @@
   font-weight: 400;
 }
 
-/* ── 만점 선택 ── */
+/* ── 만점 선택 — 한 줄 버튼 4칸 (40px + 위아래 2px 누름 영역) ── */
 .scaleRow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .scaleBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 9px 6px;
+  min-height: 0;
+  height: 40px;
+  padding: 0 4px;
   cursor: pointer;
   font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
+  white-space: nowrap;
   min-width: 0;
   transition: all 0.12s;
 }
-.scaleBtn small {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  font-family: var(--font-sans);
-}
+.scaleBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) {
   .scaleBtn:hover { border-color: var(--border-hover); }
 }
@@ -69,7 +64,6 @@
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-.scaleBtnActive small { color: var(--accent-ink); opacity: 0.85; }
 
 /* ── 입력 ── */
 .inputRow {
@@ -123,44 +117,50 @@
   font-family: var(--font-sans);
 }
 
-/* ── 환산 방식 ── */
+/* ── 환산 방식 — 같은 카드 안의 구획, 한 줄 버튼 3칸 + 고른 방식 설명 한 줄 ── */
+.sec {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
 .methodRow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) { .methodRow { grid-template-columns: 1fr; } }
 .methodBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 12px;
-  text-align: left;
+  min-height: 0;
+  height: 40px;
+  padding: 0 4px;
   cursor: pointer;
   font-family: var(--font-sans);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  min-width: 0;
   transition: all 0.12s;
 }
+.methodBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) {
   .methodBtn:hover { border-color: var(--border-hover); }
 }
 .methodBtnActive {
   background: var(--accent-dim);
   border-color: var(--accent);
+  color: var(--accent-ink);
 }
-.methodName {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-.methodBtnActive .methodName { color: var(--accent-ink); }
-.methodDesc {
+.methodLine {
+  margin: 8px 0 0;
   font-size: 14px;
+  line-height: 1.6;
   color: var(--muted);
-  line-height: 1.5;
 }
+.methodLine strong { color: var(--text); font-weight: 700; }
 
 /* ── 히어로 ── */
 .hero {
@@ -420,8 +420,11 @@
   background: var(--bg3);
   letter-spacing: 0.04em;
   border-bottom: 1px solid var(--border);
+  white-space: nowrap;
 }
-.table th:first-child { text-align: left; }
+.table tr:first-child th:first-child { text-align: left; }
+.table th.thGroup { text-align: center; }
+.table th.thBottom { vertical-align: bottom; }
 .table td {
   padding: 8px 10px;
   text-align: right;

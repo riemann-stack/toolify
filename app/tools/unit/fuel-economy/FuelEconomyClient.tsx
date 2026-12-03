@@ -122,11 +122,11 @@ const FUEL_UNIT_META: { id: FuelUnit; label: string; sub: string }[] = [
 // 에너지소비효율등급 (산업통상자원부 고시, 복합연비 km/L 기준 — 2012년 강화 기준 현행)
 function fuelGrade(kml: number): { className: string; title: string; desc: string } {
   if (kml <= 0)    return { className: 'gradeEmpty', title: '연비를 입력하세요', desc: '0보다 큰 연비를 입력하면 에너지소비효율등급 참고치를 보여드립니다.' }
-  if (kml >= 16)   return { className: 'gradeStar', title: '🌟 1등급 수준', desc: '하이브리드·고효율 소형차 수준 (복합 16.0 km/L 이상).' }
-  if (kml >= 13.8) return { className: 'gradeGood', title: '✅ 2등급 수준', desc: '소형 가솔린차의 우수한 연비 (13.8~15.9 km/L).' }
+  if (kml >= 16)   return { className: 'gradeStar', title: '1등급 수준', desc: '하이브리드·고효율 소형차 수준 (복합 16.0 km/L 이상).' }
+  if (kml >= 13.8) return { className: 'gradeGood', title: '✓ 2등급 수준', desc: '소형 가솔린차의 우수한 연비 (13.8~15.9 km/L).' }
   if (kml >= 11.6) return { className: 'gradeMid',  title: '3등급 수준',    desc: '준중형·중형 가솔린차의 평균적인 연비 (11.6~13.7 km/L).' }
-  if (kml >= 9.4)  return { className: 'gradeLow',  title: '🔶 4등급 수준', desc: '대형 세단·SUV 수준 (9.4~11.5 km/L).' }
-  return              { className: 'gradeBad',  title: '❌ 5등급 수준', desc: '대형 SUV·고성능차 수준 (9.3 km/L 이하).' }
+  if (kml >= 9.4)  return { className: 'gradeLow',  title: '4등급 수준', desc: '대형 세단·SUV 수준 (9.4~11.5 km/L).' }
+  return              { className: 'gradeBad',  title: '✕ 5등급 수준', desc: '대형 SUV·고성능차 수준 (9.3 km/L 이하).' }
 }
 
 function FuelTab({ value, setValue, unit, setUnit, fuelPrice, setFuelPrice }: {
@@ -251,7 +251,7 @@ function FuelTab({ value, setValue, unit, setUnit, fuelPrice, setFuelPrice }: {
         <div className={styles.gradeTitle}>{grade.title}{baseKml > 0 ? ` (${formatNumber(baseKml)} km/L)` : ''}</div>
         <div className={styles.gradeDesc}>{grade.desc}</div>
         <div className={styles.gradeDesc} style={{ opacity: 0.75, marginTop: 4 }}>
-          🇰🇷 산업통상자원부·한국에너지공단 자동차 에너지소비효율등급(복합연비 기준) 참고치 — 실제 표시등급은 공인 복합연비로 결정됩니다
+          산업통상자원부·한국에너지공단 자동차 에너지소비효율등급(복합연비 기준) 참고치 — 실제 표시등급은 공인 복합연비로 결정됩니다
         </div>
       </div>
 
@@ -303,11 +303,11 @@ const EV_UNIT_META: { id: EvUnit; label: string; sub: string }[] = [
 
 function evGrade(kmkwh: number): { className: string; title: string; desc: string } {
   if (kmkwh <= 0) return { className: 'gradeEmpty', title: '전비를 입력하세요', desc: '0보다 큰 전비를 입력하면 효율 참고치를 보여드립니다.' }
-  if (kmkwh >= 6) return { className: 'gradeStar', title: '🌟 매우 우수', desc: '아이오닉·테슬라 모델3 등 효율 최상위권.' }
-  if (kmkwh >= 5) return { className: 'gradeGood', title: '✅ 우수',      desc: '대부분의 소·중형 전기차의 우수한 효율.' }
+  if (kmkwh >= 6) return { className: 'gradeStar', title: '매우 우수', desc: '아이오닉·테슬라 모델3 등 효율 최상위권.' }
+  if (kmkwh >= 5) return { className: 'gradeGood', title: '✓ 우수',      desc: '대부분의 소·중형 전기차의 우수한 효율.' }
   if (kmkwh >= 4) return { className: 'gradeMid',  title: '보통',         desc: '중형 SUV 전기차의 일반적인 효율.' }
-  if (kmkwh >= 3) return { className: 'gradeLow',  title: '🔶 평균 이하',  desc: '대형 SUV·고출력 전기차 수준.' }
-  return            { className: 'gradeBad',  title: '❌ 낮음',        desc: '대형 픽업·고성능 EV. 또는 겨울철 일시적 효율 저하.' }
+  if (kmkwh >= 3) return { className: 'gradeLow',  title: '평균 이하',  desc: '대형 SUV·고출력 전기차 수준.' }
+  return            { className: 'gradeBad',  title: '✕ 낮음',        desc: '대형 픽업·고성능 EV. 또는 겨울철 일시적 효율 저하.' }
 }
 
 function EvTab({ value, setValue, unit, setUnit, slowRate, setSlowRate, fastRate, setFastRate }: {

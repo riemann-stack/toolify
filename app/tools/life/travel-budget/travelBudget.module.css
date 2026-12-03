@@ -27,7 +27,11 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰도 한 줄 4칸(14px) — 2×2보다 약 50px 낮다. 360px에서 가장 긴 '도시별 평균'이 칸 안에 든다 */
+@media (max-width: 600px) {
+  .tabs4 { gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -47,8 +51,6 @@
 .tabActive { background: var(--accent-strong); color: #ffffff; }
 
 /* 입력 */
-.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.fieldLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
 .input {
   appearance: none;
   -webkit-appearance: none;
@@ -65,22 +67,109 @@
 }
 .input:focus { border-color: var(--accent); }
 
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+/* 입력 카드 안 구역 — 구분선으로 나눔 (도시·스타일·시즌/항공사·기간/인원·예비비) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secValue { font-size: 15px; font-weight: 700; color: var(--accent-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 두 칸 고르기(시즌·항공사)를 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+/* 여행 일수·인원 — 넓은 화면은 나란히, 휴대폰은 위아래 */
+.dur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+@media (max-width: 600px) { .dur { grid-template-columns: 1fr; gap: 16px; } }
 
-/* 슬라이더 */
+/* 한 줄 고르기 버튼 */
+.seg { display: grid; gap: 4px; }
+.seg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.segBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}@media (hover: hover) {
+  .segBtn:hover { border-color: var(--accent); color: var(--text); }
+}
+.segBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
+
+/* 빠른 선택 칩 한 줄 격자 */
+.quickGrid { display: grid; gap: 6px; margin-top: 10px; }
+.quick4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.quick5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.quickGrid .pill { padding: 8px 2px; white-space: nowrap; }
+/* 칩 누름 영역 44px (40px + 위아래 2px) */
+.quickGrid .pill { position: relative; min-height: 40px; }
+.quickGrid .pill::after { content: ''; position: absolute; inset: -2px 0; }
+/* 일수·인원 — 슬라이더 상자(32px)가 이름표·칩 사이 여백을 대신 */
+.dur .secHead { margin-bottom: 2px; }
+.dur .quickGrid { margin-top: 4px; }
+.reserveGrid { max-width: 420px; }
+
+/* 한 줄 도움말 */
+.note { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+/* 도시 '전체 보기' — 구역 머리 오른쪽 (36px + 위아래 4px 누름 영역) */
+.moreBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.moreBtn::after { content: ''; position: absolute; inset: -4px 0; }
+@media (hover: hover) {
+  .moreBtn:hover { border-color: var(--accent); }
+}
+
+/* 항목별 금액·환율 (접힘) */
+.opts { margin-top: 0; }
+.optsHead { margin: 14px 0 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+
+/* 슬라이더 — 입력 상자는 32px(손가락으로 잡기 쉽게), 트랙 6px은 pseudo로 */
 .slider {
   -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+}
+.slider::-webkit-slider-runnable-track {
   height: 6px;
   background: var(--bg3);
   border-radius: 3px;
-  outline: none;
+}
+.slider::-moz-range-track {
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 22px;
   height: 22px;
+  margin-top: -8px; /* (트랙 6px − 손잡이 22px) / 2 */
   background: var(--accent);
   border-radius: 50%;
   cursor: pointer;
@@ -96,7 +185,6 @@
 }
 
 /* pill */
-.pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill {
   appearance: none;
   -webkit-appearance: none;
@@ -119,32 +207,33 @@
 .cityGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
+/* 도시 — 한 줄 버튼 (휴대폰 2칸 · 넓은 화면 6칸) */
 .cityBtn {
   appearance: none;
   -webkit-appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  min-height: 44px;
+  padding: 0 6px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 8px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
   text-align: center;
+  white-space: nowrap;
 }@media (hover: hover) {
-  .cityBtn:hover { border-color: var(--accent); }
+  .cityBtn:hover { border-color: var(--accent); color: var(--text); }
 }
 .cityBtnActive {
   background: var(--bg2);
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
 }
-.cityFlag { font-size: 22px; line-height: 1; }
-.cityName { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
 
 /* 도시 카드 그리드 (탭 2) */
 .cityCardGrid {
@@ -217,47 +306,46 @@
   font-size: 13px;
 }
 
-/* 자동 채우기 버튼 */
+/* 평균값으로 다시 채우기 (항목별 금액 안) */
 .autoBtn {
   width: 100%;
-  background: var(--accent-strong);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 18px;
+  min-height: 44px;
+  background: var(--bg2);
+  color: var(--accent-ink);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-s);
+  padding: 0 14px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   font-family: var(--font-sans);
-  margin-top: 8px;
+  margin-top: 12px;
+  white-space: nowrap;
 }@media (hover: hover) {
-  .autoBtn:hover { background: var(--amber-600); }
+  .autoBtn:hover { border-color: var(--accent); }
 }
 
-/* 9 항목 그리드 */
+/* 9 항목 그리드 — 이름표 + 칸 (휴대폰 두 칸) */
 .itemGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: 10px;
 }
-.itemCard {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
+@media (max-width: 600px) { .itemGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.itemField { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .itemLabel {
   font-size: 14px;
   color: var(--text);
   font-weight: 600;
+  white-space: nowrap;
 }
-.itemCard .input {
+.itemHint { font-size: 13px; font-weight: 500; color: var(--muted); }
+.itemField .input {
   padding: 8px 10px;
   font-size: 15px;
 }
+.rateField { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.rateField .note { margin-top: 2px; }
 
 /* 히어로 */
 .hero {
@@ -279,6 +367,7 @@
 .heroValue strong { color: var(--accent); font-family: var(--font-num); font-weight: 500; }
 .heroSub { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.7; }
 .heroSub strong { color: var(--text); }
+.nw { white-space: nowrap; }
 
 /* 도움말 */
 .helpText {
@@ -329,6 +418,13 @@
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tableScroll table { min-width: 360px; }
+/* 휴대폰: 네 칸 표를 카드 폭(약 300px)에 그대로 — 최소 폭 360px 때문에 비중 칸이 오른쪽에서 잘리던 것을 풂 */
+@media (max-width: 640px) {
+  .tableScroll table.detailTable { min-width: 0; }
+  .detailTable { font-size: 14px; }
+  .detailTable th, .detailTable td { padding: 8px 6px; }
+  .detailTable th, .detailTable td:nth-child(n+2) { white-space: nowrap; }
+}
 
 /* 진단 카드 */
 .diagGrid {
@@ -511,13 +607,13 @@
 
 /* 안내 */
 .warnCard {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 /* 면책 */
@@ -545,13 +641,14 @@
 }
 .disclaimer ul strong { display: inline; color: var(--text); margin: 0; }
 
-/* iOS zoom 방지 — .itemCard .input(14px)이 specificity로 덮지 않도록 함께 지정 */
+/* iOS zoom 방지 — .itemField .input(15px)이 specificity로 덮지 않도록 함께 지정 · 휴대폰 카드 여백 줄임 */
 @media (max-width: 640px) {
   .input,
-  .itemCard .input { font-size: 16px; min-height: 48px; }
+  .itemField .input { font-size: 16px; min-height: 48px; }
+  .card { padding: 16px 14px; }
 }
 
 /* 도넛 모바일 대응 */
 @media (max-width: 600px) {
-  :global(.donut-wrap) { grid-template-columns: 1fr !important; justify-items: center; }
+  .wrap :global(.donut-wrap) { grid-template-columns: 1fr !important; justify-items: center; }
 }

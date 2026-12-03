@@ -309,8 +309,8 @@ export default function CapitalGainsTaxPage() {
         <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
           {[
-            { href: '/tools/finance/real-estate', icon: '🏠', name: '부동산 수익률 계산기', desc: '자기자본 수익률·레버리지 효과' },
-            { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '평균/통상 자동 + 퇴직소득세' },
+            { href: '/tools/finance/real-estate', name: '부동산 수익률 계산기', desc: '자기자본 수익률·레버리지 효과' },
+            { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '평균/통상 자동 + 퇴직소득세' },
           ].map((t, i) => (
             <Link
               key={i}
@@ -325,9 +325,8 @@ export default function CapitalGainsTaxPage() {
                 transition: 'border-color 0.15s',
               }}
             >
-              <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
               <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
             </Link>
           ))}
         </div>

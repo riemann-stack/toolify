@@ -56,7 +56,6 @@ export const STRENGTH_META: Record<Strength, StrengthMeta> = {
 /* 트럭 종류 */
 export interface TruckMeta {
   id: string
-  emoji: string
   label: string
   capacityKg: number
   maxLengthM: number  // 적재 가능 최대 철근 길이 (현장 관행)
@@ -68,11 +67,11 @@ export interface TruckMeta {
 }
 
 export const TRUCKS: TruckMeta[] = [
-  { id: 't1',   emoji: '🚐', label: '1톤 (포터·봉고)',  capacityKg: 1000,  maxLengthM: 6,    legalLenM: 5.6, costRange: '8~15만원',  note: '소량 운반용. 전장 약 5.1m라 법정 적재길이는 약 5.6m' },
-  { id: 't15',  emoji: '🚚', label: '1.5톤',             capacityKg: 1500,  maxLengthM: 6,    costRange: '12~20만원', note: '중간 규모. 차 길이에 따라 6m도 적재길이 한도를 넘을 수 있음' },
-  { id: 't25',  emoji: '🚛', label: '2.5톤',             capacityKg: 2500,  maxLengthM: 8,    costRange: '15~25만원', note: '8m는 차 길이×1.1 한도를 넘는 경우가 많아 차량 전장 확인' },
-  { id: 't5',   emoji: '🛻', label: '5톤 카고',           capacityKg: 5000,  maxLengthM: 12,   costRange: '25~40만원', note: '12m 철근 운반에 주로 쓰임(장축 차량). 적재길이 한도 확인' },
-  { id: 't11',  emoji: '🚜', label: '11톤',               capacityKg: 11000, maxLengthM: 13.7, costRange: '40~70만원', note: '대형 현장. 13.7m는 차 길이에 따라 허가 필요' },
+  { id: 't1',   label: '1톤 (포터·봉고)',  capacityKg: 1000,  maxLengthM: 6,    legalLenM: 5.6, costRange: '8~15만원',  note: '소량 운반용. 전장 약 5.1m라 법정 적재길이는 약 5.6m' },
+  { id: 't15',  label: '1.5톤',             capacityKg: 1500,  maxLengthM: 6,    costRange: '12~20만원', note: '중간 규모. 차 길이에 따라 6m도 적재길이 한도를 넘을 수 있음' },
+  { id: 't25',  label: '2.5톤',             capacityKg: 2500,  maxLengthM: 8,    costRange: '15~25만원', note: '8m는 차 길이×1.1 한도를 넘는 경우가 많아 차량 전장 확인' },
+  { id: 't5',   label: '5톤 카고',           capacityKg: 5000,  maxLengthM: 12,   costRange: '25~40만원', note: '12m 철근 운반에 주로 쓰임(장축 차량). 적재길이 한도 확인' },
+  { id: 't11',  label: '11톤',               capacityKg: 11000, maxLengthM: 13.7, costRange: '40~70만원', note: '대형 현장. 13.7m는 차 길이에 따라 허가 필요' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -132,7 +131,6 @@ export function truckTrips(totalKg: number, truckId: string): number {
 
 export interface RebarPlan {
   id: string
-  emoji: string
   label: string
   desc: string
   spec: string
@@ -146,7 +144,6 @@ export interface RebarPlan {
 export const REBAR_PLANS: RebarPlan[] = [
   {
     id: 'wall',
-    emoji: '🏗️',
     label: '옹벽 (높이 1m, 단면 200mm)',
     desc: '담장·소형 옹벽. 높이 1m 미만 권장.',
     spec: 'D10 @200, 격자 양면',
@@ -158,7 +155,6 @@ export const REBAR_PLANS: RebarPlan[] = [
   },
   {
     id: 'foundation',
-    emoji: '🧱',
     label: '슬래브 기초 (200mm 두께)',
     desc: '주택·창고·카포트 기초. 더블 레이어.',
     spec: 'D13 @200, 상하 더블 격자',
@@ -170,7 +166,6 @@ export const REBAR_PLANS: RebarPlan[] = [
   },
   {
     id: 'stair',
-    emoji: '🪜',
     label: '콘크리트 계단',
     desc: '참고용 짧은 옥외 계단 예시 (최대 5단).',
     spec: 'D10 @150, 사선 배근',
@@ -182,7 +177,6 @@ export const REBAR_PLANS: RebarPlan[] = [
   },
   {
     id: 'carport',
-    emoji: '🚗',
     label: '카포트 기초 (1.5×1.5m)',
     desc: '독립 기초. 1.5m × 1.5m × 깊이 0.5m.',
     spec: 'D10 @300, 격자 1단',

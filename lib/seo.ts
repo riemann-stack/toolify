@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { OG_IMAGE } from './ogImage'
+import { toolOgImage } from './toolOgImage'
 
 const SITE_NAME = 'Youtil'
 const SUFFIX = ` | ${SITE_NAME}`
@@ -35,6 +36,8 @@ export function buildMetadata({
   // template과 충돌 방지 — 입력에 이미 ' | Youtil'이 있으면 제거 후 template에 맡김
   const cleanTitle = title.endsWith(SUFFIX) ? title.slice(0, -SUFFIX.length) : title
   const fullTitle = cleanTitle + SUFFIX
+  // 도구 페이지는 도구별 그림(lib/toolOgImage — 이름·설명이 적힌 영수증, 빌드 때 그림), 그 밖은 사이트 기본 그림(lib/ogImage)
+  const image = toolOgImage(path) ?? OG_IMAGE
 
   return {
     title: cleanTitle,
@@ -49,14 +52,14 @@ export function buildMetadata({
       title: fullTitle,
       description,
       // 파일 컨벤션(app/opengraph-image.png)은 루트에만 적용되고 하위 라우트엔 주입되지 않음 — 명시 지정 (metadataBase가 절대 URL로 확장)
-      // 주소·설명은 scripts/build-og-image.mts가 만든 lib/ogImage(?v=내용 해시 — 그림이 바뀌면 카톡 등의 이미지 캐시를 피한다)
-      images: [{ url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt }],
+      // 주소의 ?v=는 그림 내용의 해시 — 그림이 바뀌면 주소가 바뀌어 카톡 등의 이미지 캐시를 피한다
+      images: [{ url: image.url, width: image.width, height: image.height, alt: image.alt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
+      images: [{ url: image.url, alt: image.alt }],
     },
     ...(noIndex && {
       robots: {

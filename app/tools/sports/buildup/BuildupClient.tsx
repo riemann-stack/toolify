@@ -5,6 +5,7 @@ import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { todayStr } from '@/lib/date'
 import s from './buildup.module.css'
 import {
@@ -17,6 +18,7 @@ import {
   type Profile, type SplitMode, type Intensity,
   type BuildupRoutine, type Preset,
 } from './buildupUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'design' | 'race' | 'preset' | 'routines'
 
@@ -24,6 +26,15 @@ function uid(): string { return Math.random().toString(36).slice(2, 10) }
 function pad2(n: number) { return String(n).padStart(2, '0') }
 // 페이스 입력 select가 5초 단위라, VDOT 파생 페이스를 5초 그리드에 스냅 → 표시값=계산값 일치
 function round5(sec: number) { return Math.round(sec / 5) * 5 }
+
+/* 구간 분할 버튼 글자 — 한 줄 5칸(360px 칸 약 56px). 전체 이름(SPLIT_LABEL)은 구역 머리 오른쪽 */
+const SPLIT_SHORT: Record<SplitMode, string> = {
+  'equal-3': '3구간',
+  'equal-4': '4구간',
+  'equal-5': '5구간',
+  'equal-6': '6구간',
+  'per-km':  '1km씩',
+}
 
 /* ─── 페이스 입력 — 분·초 드롭다운 ─── */
 const PACE_MIN_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10]
@@ -133,6 +144,8 @@ export default function BuildupClient() {
   // 자가체크
   const [hardYesterday, setHardYesterday] = useState(false)
   const [painFatigue, setPainFatigue] = useState(false)
+  // VDOT 접힘
+  const [vdotOpen, setVdotOpen] = useState(false)
 
   // ── 파싱 ───────────────────────────────
   const numKm = Math.max(0, parseFloat(totalKm) || 0)
@@ -187,7 +200,7 @@ export default function BuildupClient() {
     const coolSec = cooldownNumKm * startSec
     const sessionSec = warmSec + result.totalSec + coolSec
     const lines: string[] = []
-    lines.push(`# 📈 ${sessionKm.toFixed(1)}km 빌드업 (${today})`)
+    lines.push(`# ${sessionKm.toFixed(1)}km 빌드업 (${today})`)
     lines.push(`프로파일: ${PROFILE_LABEL[profile]}`)
     lines.push('')
     lines.push('| 구간 | 거리 | 페이스 | 누적 | 강도 |')
@@ -304,18 +317,18 @@ export default function BuildupClient() {
 
       {/* ── 탭 ── */}
       <div className={`${s.tabs} ${s.tabs4}`} role="tablist" aria-label="빌드업 기능">
-        <button type="button" role="tab" aria-selected={tab === 'design'} className={`${s.tab} ${tab === 'design' ? s.tabActive : ''}`} onClick={() => setTab('design')}>📈 빌드업 설계</button>
-        <button type="button" role="tab" aria-selected={tab === 'race'} className={`${s.tab} ${tab === 'race' ? s.tabActive : ''}`} onClick={() => setTab('race')}>🏅 레이스 기반</button>
-        <button type="button" role="tab" aria-selected={tab === 'preset'} className={`${s.tab} ${tab === 'preset' ? s.tabActive : ''}`} onClick={() => setTab('preset')}>📋 프리셋</button>
-        <button type="button" role="tab" aria-selected={tab === 'routines'} className={`${s.tab} ${tab === 'routines' ? s.tabActive : ''}`} onClick={() => setTab('routines')}>💾 내 루틴</button>
+        <button type="button" role="tab" aria-selected={tab === 'design'} className={`${s.tab} ${tab === 'design' ? s.tabActive : ''}`} onClick={() => setTab('design')}>빌드업 설계</button>
+        <button type="button" role="tab" aria-selected={tab === 'race'} className={`${s.tab} ${tab === 'race' ? s.tabActive : ''}`} onClick={() => setTab('race')}>레이스 기반</button>
+        <button type="button" role="tab" aria-selected={tab === 'preset'} className={`${s.tab} ${tab === 'preset' ? s.tabActive : ''}`} onClick={() => setTab('preset')}>프리셋</button>
+        <button type="button" role="tab" aria-selected={tab === 'routines'} className={`${s.tab} ${tab === 'routines' ? s.tabActive : ''}`} onClick={() => setTab('routines')}>내 루틴</button>
       </div>
 
       {/* ══════════ TAB 1: 설계 ══════════ */}
       {tab === 'design' && (
         <>
-          {/* 통합 입력 카드: 거리 + 시작 페이스 + 끝 페이스 (3-col / 모바일 2-col) */}
+          {/* 입력 — 휴대폰 입력 줄이기(2026-12): 카드 6장 → 한 장의 구역 + VDOT 접기.
+              프로파일 2줄 카드 4장 → 한 줄 버튼 2×2 + 고른 프로파일 설명 한 줄, 자가체크는 결과 아래 안전성 체크로 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>빌드업 본체</span>
             <div className={s.coreInputGrid}>
               <div className={`${s.field} ${s.distanceField}`}>
                 <label className={s.fieldLabel} htmlFor="buildup-km">총 거리 (km)</label>
@@ -324,115 +337,99 @@ export default function BuildupClient() {
               </div>
               <PaceField label="시작 페이스" value={startPace} onChange={setStartPace} />
               <PaceField label="끝 페이스" value={endPace} onChange={setEndPace} />
-            </div>
-            <div className={s.quickRow} style={{ marginTop: 8 }}>
-              {DIST_PRESETS_KM.map((d) => (
-                <button key={d} className={s.quickChip} onClick={() => setTotalKm(String(d))}>{d}km</button>
-              ))}
-            </div>
-          </div>
-
-          {/* 웜업·쿨다운 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>웜업·쿨다운 (선택)</span>
-            <div className={s.warmCoolGrid}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="buildup-km-2">웜업 (km)</label>
-                <input id="buildup-km-2" type="number" inputMode="decimal" min={0} max={5} step={0.5} className={s.input}
-                  value={warmupKm} onChange={(e) => setWarmupKm(e.target.value)} />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="buildup-km-3">쿨다운 (km)</label>
-                <input id="buildup-km-3" type="number" inputMode="decimal" min={0} max={5} step={0.5} className={s.input}
-                  value={cooldownKm} onChange={(e) => setCooldownKm(e.target.value)} />
+              {/* 거리 빠른 선택 — 휴대폰에서는 거리 칸 바로 아래(order), 넓은 화면은 세 칸 아래 한 줄 */}
+              <div className={`${s.quickRow} ${s.quickInGrid}`}>
+                {DIST_PRESETS_KM.map((d) => (
+                  <button key={d} className={s.quickChip} onClick={() => setTotalKm(String(d))}>{d}km</button>
+                ))}
               </div>
             </div>
-            <p className={s.helperText}>
-              💡 시작 페이스(가장 느린 페이스)로 웜업·쿨다운 자동 계산. 0으로 두면 본 빌드업만 표시.
-            </p>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>구간 분할</span>
-            <div className={s.pillRow}>
-              {(Object.keys(SPLIT_LABEL) as SplitMode[]).map((m) => (
-                <button key={m} type="button" aria-pressed={splitMode === m}
-                  className={`${s.pill} ${splitMode === m ? s.pillActive : ''}`}
-                  onClick={() => setSplitMode(m)}>{SPLIT_LABEL[m]}</button>
-              ))}
+            <div className={s.sec}>
+              <div className={s.warmCoolGrid}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="buildup-km-2">웜업 (km)</label>
+                  <input id="buildup-km-2" type="number" inputMode="decimal" min={0} max={5} step={0.5} className={s.input}
+                    value={warmupKm} onChange={(e) => setWarmupKm(e.target.value)} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="buildup-km-3">쿨다운 (km)</label>
+                  <input id="buildup-km-3" type="number" inputMode="decimal" min={0} max={5} step={0.5} className={s.input}
+                    value={cooldownKm} onChange={(e) => setCooldownKm(e.target.value)} />
+                </div>
+              </div>
+              <p className={s.secNote}>선택 — 시작 페이스로 계산, 0이면 빌드업만</p>
             </div>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>빌드업 프로파일</span>
-            <div className={s.profileGrid}>
-              {(Object.keys(PROFILE_LABEL) as Profile[]).map((p) => (
-                <button key={p} type="button" aria-pressed={profile === p}
-                  className={`${s.profileBtn} ${profile === p ? s.profileBtnActive : ''}`}
-                  onClick={() => setProfile(p)}>
-                  <span className={s.profileName}>{PROFILE_LABEL[p]}</span>
-                  <span className={s.profileDesc}>{PROFILE_DESC[p]}</span>
-                </button>
-              ))}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="buildup-split-label">구간 분할</span>
+                <span className={s.secValue}>{SPLIT_LABEL[splitMode]}</span>
+              </div>
+              <div className={s.splitGrid} role="group" aria-labelledby="buildup-split-label">
+                {(Object.keys(SPLIT_LABEL) as SplitMode[]).map((m) => (
+                  <button key={m} type="button" aria-pressed={splitMode === m}
+                    className={`${s.optBtn} ${splitMode === m ? s.optBtnActive : ''}`}
+                    onClick={() => setSplitMode(m)}>{SPLIT_SHORT[m]}</button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* VDOT 입력 (선택) */}
-          <div className={s.optionCard}>
-            <p className={s.optionTitle}>VDOT 추정 (선택 — 강도 라벨·정확한 안전성 체크)</p>
-            <div className={s.vdotRow}>
-              <div className={s.pillRow}>
-                {(['5k', '10k', 'half'] as const).map((d) => (
-                  <button key={d} type="button" aria-pressed={refDist === d} className={`${s.pill} ${refDist === d ? s.pillActive : ''}`}
-                    onClick={() => setRefDist(d)}>
-                    {d === 'half' ? '하프' : d.toUpperCase()}
+            <div className={s.sec}>
+              <span className={s.secLabel} id="buildup-profile-label">빌드업 프로파일</span>
+              <div className={s.profileGrid} role="group" aria-labelledby="buildup-profile-label">
+                {(Object.keys(PROFILE_LABEL) as Profile[]).map((p) => (
+                  <button key={p} type="button" aria-pressed={profile === p}
+                    className={`${s.optBtn} ${profile === p ? s.optBtnActive : ''}`}
+                    onClick={() => setProfile(p)}>
+                    {PROFILE_LABEL[p]}
                   </button>
                 ))}
               </div>
-              <HMSField label="기록"
-                value={refTime}
-                onChange={setRefTime}
-                withHours={refDist === 'half' || refDist === '10k'}
-              />
+              <p className={s.secNote}>{PROFILE_DESC[profile]}</p>
             </div>
-            {vdot && (
-              <p className={s.optionHint}>
-                VDOT 약 <strong>{vdot.toFixed(1)}</strong> · E {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.E.pct))} ·
-                M {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.M.pct))} · T {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.T.pct))} ·
-                I {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.I.pct))}
-              </p>
-            )}
-            {!vdot && (
-              <p className={s.optionHint}>
-                ⚠️ VDOT 미입력 시 강도 라벨·끝 페이스 안전성 체크 일부 비활성화
-              </p>
-            )}
           </div>
 
-          {/* 자가체크 */}
-          <div className={s.optionCard}>
-            <p className={s.optionTitle}>자가체크 (선택)</p>
-            <label className={s.checkRow}>
-              <input type="checkbox" checked={hardYesterday} onChange={(e) => setHardYesterday(e.target.checked)} />
-              <span>전날 강도 높은 훈련을 했다</span>
-            </label>
-            <label className={s.checkRow}>
-              <input type="checkbox" checked={painFatigue} onChange={(e) => setPainFatigue(e.target.checked)} />
-              <span>통증·심한 피로가 있다</span>
-            </label>
-            {hardYesterday && (
-              <div className={s.cautionCard}>
-                <strong>⚠️ 회복 빌드업 권장</strong>
-                <p>전날 강도가 높았다면 회복 프리셋(🌱)으로 전환 권장. 누적 부하 ↑.</p>
+          {/* VDOT 입력 (선택) — 강도 라벨·안전성 체크에만 쓰여 접어 둠, 요약에 지금 기록·VDOT */}
+          <details className="ui-opts" style={{ marginTop: 0 }} open={vdotOpen} onToggle={(e) => setVdotOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">VDOT 추정 (선택)</span>
+              <span className="ui-optsV">
+                {refDist === 'half' ? '하프' : refDist.toUpperCase()} <b>{refTime}</b>{vdot ? <> · VDOT <b>{vdot.toFixed(1)}</b></> : ' · 미입력'}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <p className={s.secNote} style={{ marginTop: 14, marginBottom: 10 }}>최근 기록으로 강도 라벨(E·M·T·I)과 끝 페이스 안전성 체크를 정확하게</p>
+              <div className={s.vdotRow}>
+                <div className={s.pillRow}>
+                  {(['5k', '10k', 'half'] as const).map((d) => (
+                    <button key={d} type="button" aria-pressed={refDist === d} className={`${s.pill} ${refDist === d ? s.pillActive : ''}`}
+                      onClick={() => setRefDist(d)}>
+                      {d === 'half' ? '하프' : d.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+                <HMSField label="기록"
+                  value={refTime}
+                  onChange={setRefTime}
+                  withHours={refDist === 'half' || refDist === '10k'}
+                />
               </div>
-            )}
-            {painFatigue && (
-              <div className={s.dangerCard}>
-                <strong>🔴 즉시 휴식</strong>
-                <p>통증·심한 피로 시 본 도구 사용 X. 휴식 우선, 의심 시 정형외과·재활의학과.</p>
-              </div>
-            )}
-          </div>
+              {vdot && (
+                <p className={s.optionHint}>
+                  VDOT 약 <strong>{vdot.toFixed(1)}</strong> · E {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.E.pct))} ·
+                  M {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.M.pct))} · T {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.T.pct))} ·
+                  I {fmtPace(paceFromVdot(vdot, INTENSITY_LABEL.I.pct))}
+                </p>
+              )}
+              {!vdot && (
+                <p className={s.optionHint}>
+                  VDOT 미입력 시 강도 라벨·끝 페이스 안전성 체크 일부 비활성화
+                </p>
+              )}
+            </div>
+          </details>
 
           {!valid && (
             <div className={s.empty}>총 거리·시작·끝 페이스를 입력하세요.</div>
@@ -447,15 +444,17 @@ export default function BuildupClient() {
             return (
               <>
                 {/* 히어로 */}
-                <div className={`${s.hero} ui-receipt`} role="status">
-                  <p className={s.heroLabel}>{sessionKm.toFixed(1)}km {PROFILE_LABEL[profile]}</p>
-                  <p className={s.heroValue}>약 <RollingNumber value={fmtHMS(sessionSec)} /></p>
-                  <p className={s.heroSub}>
-                    평균 {fmtPace(sessionAvg)}/km · {result.segments.length}구간
-                    {(warmupNumKm > 0 || cooldownNumKm > 0) &&
-                      ` · 웜 ${warmupNumKm}km + 본 ${result.totalKm.toFixed(1)}km + 쿨 ${cooldownNumKm}km`}
-                  </p>
-                </div>
+                <ResultBand>
+                  <div className={`${s.hero} ui-receipt`} role="status">
+                    <p className={s.heroLabel}>{sessionKm.toFixed(1)}km {PROFILE_LABEL[profile]}</p>
+                    <p className={s.heroValue}>약 <RollingNumber value={fmtHMS(sessionSec)} /></p>
+                    <p className={s.heroSub}>
+                      평균 {fmtPace(sessionAvg)}/km · {result.segments.length}구간
+                      {(warmupNumKm > 0 || cooldownNumKm > 0) &&
+                        ` · 웜 ${warmupNumKm}km + 본 ${result.totalKm.toFixed(1)}km + 쿨 ${cooldownNumKm}km`}
+                    </p>
+                  </div>
+                </ResultBand>
 
                 {/* 시각화 (SVG 막대) */}
                 <BuildupChart result={result} />
@@ -481,7 +480,7 @@ export default function BuildupClient() {
                           <td>{warmupNumKm.toFixed(1)}km</td>
                           <td className={s.cellPace}>{fmtPace(startSec)}/km</td>
                           <td className={s.cellCum}>{fmtHMS(warmSec)}</td>
-                          <td><span className={s.intensityChip} style={{ background: '#05966922', color: '#059669', borderColor: '#05966966' }}>웜업 · E</span></td>
+                          <td><span className={s.intensityChip} style={{ background: 'color-mix(in srgb, var(--success) 13%, transparent)', color: 'var(--text)', borderColor: 'color-mix(in srgb, var(--success) 40%, transparent)' }}>웜업 · E</span></td>
                         </tr>
                       )}
                       {result.segments.map((seg) => {
@@ -494,7 +493,7 @@ export default function BuildupClient() {
                             <td className={s.cellCum}>{fmtHMS(warmSec + seg.cumTime)}</td>
                             <td>
                               {meta ? (
-                                <span className={s.intensityChip} style={{ background: `${meta.color}22`, color: 'var(--text)', borderColor: `${meta.color}66` }}>
+                                <span className={s.intensityChip} style={{ background: `color-mix(in srgb, ${meta.color} 13%, transparent)`, color: 'var(--text)', borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}>
                                   {seg.intensity} · {meta.label}
                                 </span>
                               ) : (
@@ -510,7 +509,7 @@ export default function BuildupClient() {
                           <td>{cooldownNumKm.toFixed(1)}km</td>
                           <td className={s.cellPace}>{fmtPace(startSec)}/km</td>
                           <td className={s.cellCum}>{fmtHMS(sessionSec)}</td>
-                          <td><span className={s.intensityChip} style={{ background: '#05966922', color: '#059669', borderColor: '#05966966' }}>쿨다운 · E</span></td>
+                          <td><span className={s.intensityChip} style={{ background: 'color-mix(in srgb, var(--success) 13%, transparent)', color: 'var(--text)', borderColor: 'color-mix(in srgb, var(--success) 40%, transparent)' }}>쿨다운 · E</span></td>
                         </tr>
                       )}
                     </tbody>
@@ -518,9 +517,32 @@ export default function BuildupClient() {
                   </div>
                 </div>
 
-              {/* 안전성 체크 */}
+              {/* 안전성 체크 — 자가체크(선택)는 빌드업 결과에 들어가지 않아 입력 위에서 여기로(2026-12) */}
               <div className={s.card}>
                 <span className={s.cardLabel}>안전성 체크</span>
+                <div className={s.selfCheck}>
+                  <p className={s.selfCheckTitle}>자가체크 (선택)</p>
+                  <label className={s.checkRow}>
+                    <input type="checkbox" checked={hardYesterday} onChange={(e) => setHardYesterday(e.target.checked)} />
+                    <span>전날 강도 높은 훈련을 했다</span>
+                  </label>
+                  <label className={s.checkRow}>
+                    <input type="checkbox" checked={painFatigue} onChange={(e) => setPainFatigue(e.target.checked)} />
+                    <span>통증·심한 피로가 있다</span>
+                  </label>
+                  {hardYesterday && (
+                    <div className={s.cautionCard}>
+                      <strong>회복 빌드업 권장</strong>
+                      <p>전날 강도가 높았다면 프리셋 탭의 회복 빌드업으로 전환 권장. 누적 부하 ↑.</p>
+                    </div>
+                  )}
+                  {painFatigue && (
+                    <div className={s.dangerCard}>
+                      <strong>즉시 휴식</strong>
+                      <p>통증·심한 피로 시 본 도구 사용 X. 휴식 우선, 의심 시 정형외과·재활의학과.</p>
+                    </div>
+                  )}
+                </div>
                 <div className={s.warnList}>
                   {warnings.map((w, i) => (
                     <div key={i} className={`${s.warnItem} ${s[`warnLevel_${w.level}`]}`}>
@@ -550,7 +572,7 @@ export default function BuildupClient() {
                     value={routineNameDraft}
                     onChange={(e) => setRoutineNameDraft(e.target.value)} />
                   <button className={s.saveBtn} onClick={saveCurrentAsRoutine} disabled={!routineNameDraft.trim()}>
-                    💾 내 루틴 저장
+                    내 루틴 저장
                   </button>
                 </div>
               </div>
@@ -589,11 +611,13 @@ export default function BuildupClient() {
 
           {vdot && (
             <>
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLabel}>VDOT 추정</p>
-                <p className={s.heroValue}><RollingNumber value={vdot.toFixed(1)} /></p>
-                <p className={s.heroSub}>{refDist.toUpperCase()} {refTime} 기준</p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>VDOT 추정</p>
+                  <p className={s.heroValue}><RollingNumber value={vdot.toFixed(1)} /></p>
+                  <p className={s.heroSub}>{refDist.toUpperCase()} {refTime} 기준</p>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>강도별 페이스</span>
@@ -616,7 +640,7 @@ export default function BuildupClient() {
                       return (
                         <tr key={k}>
                           <td>
-                            <span className={s.intensityChip} style={{ background: `${meta.color}22`, color: 'var(--text)', borderColor: `${meta.color}66` }}>
+                            <span className={s.intensityChip} style={{ background: `color-mix(in srgb, ${meta.color} 13%, transparent)`, color: 'var(--text)', borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}>
                               {k} · {meta.label}
                             </span>
                           </td>
@@ -634,10 +658,10 @@ export default function BuildupClient() {
                 <span className={s.cardLabel}>능력 기준 추천 빌드업</span>
                 <div className={s.recoList}>
                   {[
-                    { name: '🌱 회복 빌드업', km: 6, profile: 'sprint-finish' as Profile, sM: 'equal-3' as SplitMode, end: 'M' as Intensity, eOff: 30 },
-                    { name: '🎯 10K 대비', km: 8, profile: 'linear' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
-                    { name: '🏃 하프 대비', km: 14, profile: 'race-pace-ladder' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
-                    { name: '💪 풀 대비', km: 20, profile: 'back-loaded' as Profile, sM: 'equal-4' as SplitMode, end: 'M' as Intensity, eOff: 30 },
+                    { name: '회복 빌드업', km: 6, profile: 'sprint-finish' as Profile, sM: 'equal-3' as SplitMode, end: 'M' as Intensity, eOff: 30 },
+                    { name: '10K 대비', km: 8, profile: 'linear' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
+                    { name: '하프 대비', km: 14, profile: 'race-pace-ladder' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
+                    { name: '풀 대비', km: 20, profile: 'back-loaded' as Profile, sM: 'equal-4' as SplitMode, end: 'M' as Intensity, eOff: 30 },
                   ].map((r, i) => {
                     const pp = presetPaces(vdot, r.eOff, r.end)
                     const startS = round5(pp.startSec)
@@ -664,8 +688,8 @@ export default function BuildupClient() {
               </div>
 
               <div className={s.warnCard}>
-                <p>📊 더 정확한 분석 → <Link href="/tools/sports/race-predictor" className={s.link}>마라톤 기록 계산기</Link></p>
-                <p>🏃 인터벌·역치 풀 가이드 → <Link href="/tools/sports/interval-training" className={s.link}>인터벌 훈련 계산기</Link></p>
+                <p>더 정확한 분석 → <Link href="/tools/sports/race-predictor" className={s.link}>마라톤 기록 계산기</Link></p>
+                <p>인터벌·역치 풀 가이드 → <Link href="/tools/sports/interval-training" className={s.link}>인터벌 훈련 계산기</Link></p>
               </div>
             </>
           )}
@@ -694,7 +718,7 @@ export default function BuildupClient() {
                         {p.totalKm}km · {PROFILE_LABEL[p.profile]} · {SPLIT_LABEL[p.splitMode]}
                       </span>
                       <span className={s.presetNote}>{p.note}</span>
-                      <span className={s.presetScenario}>📅 {p.scenario}</span>
+                      <span className={s.presetScenario}>{p.scenario}</span>
                     </button>
                   ))}
                 </div>
@@ -720,7 +744,7 @@ export default function BuildupClient() {
           ) : routines.length === 0 ? (
             <div className={s.empty}>
               저장된 루틴이 없습니다.<br />
-              <strong>📈 빌드업 설계</strong> 탭에서 결과 하단의 &ldquo;💾 내 루틴 저장&rdquo; 버튼으로 추가하세요.
+              <strong>빌드업 설계</strong> 탭에서 결과 하단의 &ldquo; 내 루틴 저장&rdquo; 버튼으로 추가하세요.
             </div>
           ) : (
             <>

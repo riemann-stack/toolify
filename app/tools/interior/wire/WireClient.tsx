@@ -14,6 +14,8 @@ import {
   correctedAmpacity, recommendWireSizeWithDrop,
   maxBreakerForAmpacity, breakerToSizes, getWireKind, fmt,
 } from './wireUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'pw' | 'reverse' | 'drop' | 'preset'
 
@@ -30,6 +32,8 @@ export default function WireClient() {
   const [env, setEnv] = useState<Environment>('expose')
   const [tempC, setTempC] = useState<30 | 40 | 50>(30)
   const [app, setApp] = useState<Application>('home')
+  /* 회로 조건 접기 — 저장해 둔 값이 기본값과 다르면 펼친 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
 
   /* 탭 1: 전력 → 전선 */
   const [powerKw, setPowerKw] = useState('2')
@@ -64,6 +68,9 @@ export default function WireClient() {
       if (own(DROP_LIMIT, o.app)) setApp(o.app as Application)
       if (typeof o.powerKw === 'string') setPowerKw(o.powerKw)
       if (typeof o.lengthM === 'string') setLengthM(o.lengthM)
+      if ((own(LOAD_PF, o.load) && o.load !== 'mixed') || (WIRE_KINDS.some((k) => k.id === o.kind) && o.kind !== 'hiv')
+        || (own(ENV_FACTOR, o.env) && o.env !== 'expose') || o.tempC === 40 || o.tempC === 50
+        || (own(DROP_LIMIT, o.app) && o.app !== 'home')) setOptsOpen(true)
     } catch {}
   }, [])
   useEffect(() => {
@@ -124,7 +131,7 @@ export default function WireClient() {
           { href: '/tools/interior/room-area', label: '방 면적 계산' }
         ]}
       >
-        사용·시공 안내 (반드시 읽어주세요) 🚨 <strong>일반인의 옥내·옥외 배선 자가시공은 전기공사업법상 불가능</strong>합니다. 시공은 반드시 <strong>전기기능사·전기공사기능사·전기공사업 등록 사업자</strong>에게 의뢰하세요. 자가시공 시 <strong>감전사·화재·법적 처벌·보험 거부</strong> 위험.
+        사용·시공 안내 (반드시 읽어주세요) <strong>일반인의 옥내·옥외 배선 자가시공은 전기공사업법상 불가능</strong>합니다. 시공은 반드시 <strong>전기기능사·전기공사기능사·전기공사업 등록 사업자</strong>에게 의뢰하세요. 자가시공 시 <strong>감전사·화재·법적 처벌·보험 거부</strong> 위험.
       </Disclaimer>
 
       {/* 탭 */}
@@ -148,79 +155,11 @@ export default function WireClient() {
         ))}
       </div>
 
-      {/* ════════ 회로 조건 (탭별로 실제 계산에 쓰이는 항목만 노출) ════════ */}
+      {/* ════════ 입력 (2026-12) — 카드 하나: (전력→전선) 소비전력·거리 → 전압·상 → 회로 조건은 접기 ════════ */}
       {tab !== 'preset' && (
         <div className={s.card}>
-          <span className={s.cardLabel}>회로 조건</span>
-
-          <div className={s.row2}>
-            {/* 전압 — 모든 탭 */}
-            <div className={s.field} role="group" aria-labelledby="wire-volt-label">
-              <span className={s.fieldLabel} id="wire-volt-label">전압 · 상</span>
-              <div className={s.pillRow}>
-                <button aria-pressed={voltage === 220} className={`${s.pill} ${voltage === 220 ? s.pillActive : ''}`} onClick={() => setVoltage(220)} type="button">단상 220V</button>
-                <button aria-pressed={voltage === 380} className={`${s.pill} ${voltage === 380 ? s.pillActive : ''}`} onClick={() => setVoltage(380)} type="button">삼상 380V</button>
-              </div>
-            </div>
-
-            {/* 전압강하 한도 — 전력→전선 · 전압강하 탭 */}
-            {(tab === 'pw' || tab === 'drop') && (
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="wire-f1">적용 (전압강하 한도)</label>
-                <select id="wire-f1" className={s.input} value={app} onChange={(e) => setApp(e.target.value as Application)}>
-                  {(Object.keys(DROP_LIMIT) as Application[]).map((a) => (
-                    <option key={a} value={a}>{DROP_LIMIT[a].label} ({DROP_LIMIT[a].pct}%)</option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {/* 아래 4개는 허용전류 계산에 쓰임 — 전력→전선 · 전선 용량 조회 탭 */}
-            {(tab === 'pw' || tab === 'reverse') && (
-              <>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="wire-f2">부하 종류</label>
-                  <select id="wire-f2" className={s.input} value={load} onChange={(e) => setLoad(e.target.value as LoadType)}>
-                    {(Object.keys(LOAD_PF) as LoadType[]).map((l) => (
-                      <option key={l} value={l}>{LOAD_PF[l].label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="wire-f3">전선 종류</label>
-                  <select id="wire-f3" className={s.input} value={kind} onChange={(e) => setKind(e.target.value as WireKind)}>
-                    {WIRE_KINDS.map((k) => (
-                      <option key={k.id} value={k.id}>{k.label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="wire-f4">부설 환경</label>
-                  <select id="wire-f4" className={s.input} value={env} onChange={(e) => setEnv(e.target.value as Environment)}>
-                    {(Object.keys(ENV_FACTOR) as Environment[]).map((ev) => (
-                      <option key={ev} value={ev}>{ENV_FACTOR[ev].label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className={s.field}>
-                  <label className={s.fieldLabel} htmlFor="wire-temp">주위 온도</label>
-                  <select id="wire-temp" className={s.input} value={tempC} onChange={(e) => setTempC(Number(e.target.value) as 30 | 40 | 50)}>
-                    <option value={30}>30°C</option>
-                    <option value={40}>40°C</option>
-                    <option value={50}>50°C</option>
-                  </select>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* ════════ 탭 1: 전력 → 전선 ════════ */}
-      {tab === 'pw' && (
-        <>
-          <div className={s.card}>
-            <span className={s.cardLabel}>부하 입력</span>
+          {/* 탭 1: 부하 입력 */}
+          {tab === 'pw' && (
             <div className={s.row2Tight}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="wire-kw">소비전력 (kW)</label>
@@ -233,7 +172,7 @@ export default function WireClient() {
                   max={500}
                   step={0.1}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
+                <div className={s.quickGrid}>
                   {[1, 2, 3.5, 7].map((p) => (
                     <button key={p} className={s.pill} onClick={() => setPowerKw(String(p))} type="button">
                       {p}kW
@@ -252,7 +191,7 @@ export default function WireClient() {
                   max={300}
                   step={1}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
+                <div className={s.quickGrid}>
                   {[5, 10, 20, 50].map((m) => (
                     <button key={m} className={s.pill} onClick={() => setLengthM(String(m))} type="button">
                       {m}m
@@ -261,40 +200,130 @@ export default function WireClient() {
                 </div>
               </div>
             </div>
+          )}
+
+          {/* 전압·상 — 모든 탭. 고르기는 구역 머리 오른쪽 */}
+          <div className={tab === 'pw' ? s.sec : undefined}>
+            <div className={`${s.secHead} ${s.secHeadCtl}`}>
+              <span className={s.secLabel} id="wire-volt-label">전압 · 상</span>
+              <div className={s.seg} role="group" aria-labelledby="wire-volt-label">
+                <button aria-pressed={voltage === 220} className={`${s.segBtn} ${voltage === 220 ? s.segBtnActive : ''}`} onClick={() => setVoltage(220)} type="button">단상 220V</button>
+                <button aria-pressed={voltage === 380} className={`${s.segBtn} ${voltage === 380 ? s.segBtnActive : ''}`} onClick={() => setVoltage(380)} type="button">삼상 380V</button>
+              </div>
+            </div>
           </div>
 
+          {/* 전압강하 탭 — 적용(한도)만 더 쓴다 */}
+          {tab === 'drop' && (
+            <div className={s.field} style={{ marginTop: 12, marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="wire-f1">적용 (전압강하 한도)</label>
+              <select id="wire-f1" className={s.input} value={app} onChange={(e) => setApp(e.target.value as Application)}>
+                {(Object.keys(DROP_LIMIT) as Application[]).map((a) => (
+                  <option key={a} value={a}>{DROP_LIMIT[a].label} ({DROP_LIMIT[a].pct}%)</option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {/* 허용전류 보정 조건 — 기본값이 있어 접어 둔다(바꾼 값을 저장해 두었으면 펼침). 요약에 지금 값 */}
+          {(tab === 'pw' || tab === 'reverse') && (
+            <details className={`ui-opts ${s.opts}`} open={optsOpen || undefined}>
+              <summary>
+                <span className="ui-optsL">회로 조건</span>
+                <span className="ui-optsV">
+                  <b>{LOAD_PF[load].label.split('·')[0]}</b> 부하 · <b>{getWireKind(kind).label.split(' ')[0]}</b> · <b>{ENV_FACTOR[env].label.replace(/ \(.*\)$/, '')}</b> · <b>{tempC}°C</b>
+                  {tab === 'pw' && <> · 강하 한도 <b>{DROP_LIMIT[app].pct}%</b></>}
+                </span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={s.row2} style={{ marginTop: 14 }}>
+                  {tab === 'pw' && (
+                    <div className={s.field}>
+                      <label className={s.fieldLabel} htmlFor="wire-f1">적용 (전압강하 한도)</label>
+                      <select id="wire-f1" className={s.input} value={app} onChange={(e) => setApp(e.target.value as Application)}>
+                        {(Object.keys(DROP_LIMIT) as Application[]).map((a) => (
+                          <option key={a} value={a}>{DROP_LIMIT[a].label} ({DROP_LIMIT[a].pct}%)</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+                  <div className={s.field}>
+                    <label className={s.fieldLabel} htmlFor="wire-f2">부하 종류</label>
+                    <select id="wire-f2" className={s.input} value={load} onChange={(e) => setLoad(e.target.value as LoadType)}>
+                      {(Object.keys(LOAD_PF) as LoadType[]).map((l) => (
+                        <option key={l} value={l}>{LOAD_PF[l].label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className={s.field}>
+                    <label className={s.fieldLabel} htmlFor="wire-f3">전선 종류</label>
+                    <select id="wire-f3" className={s.input} value={kind} onChange={(e) => setKind(e.target.value as WireKind)}>
+                      {WIRE_KINDS.map((k) => (
+                        <option key={k.id} value={k.id}>{k.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className={s.field}>
+                    <label className={s.fieldLabel} htmlFor="wire-f4">부설 환경</label>
+                    <select id="wire-f4" className={s.input} value={env} onChange={(e) => setEnv(e.target.value as Environment)}>
+                      {(Object.keys(ENV_FACTOR) as Environment[]).map((ev) => (
+                        <option key={ev} value={ev}>{ENV_FACTOR[ev].label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className={s.field}>
+                    <label className={s.fieldLabel} htmlFor="wire-temp">주위 온도</label>
+                    <select id="wire-temp" className={s.input} value={tempC} onChange={(e) => setTempC(Number(e.target.value) as 30 | 40 | 50)}>
+                      <option value={30}>30°C</option>
+                      <option value={40}>40°C</option>
+                      <option value={50}>50°C</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+          )}
+        </div>
+      )}
+
+      {/* ════════ 탭 1: 전력 → 전선 ════════ */}
+      {tab === 'pw' && (
+        <>
           {/* 결과 카드 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{powerKw}kW · {voltage}V {phase === 'three' ? '삼상' : '단상'} · {LOAD_PF[load].label}</p>
-            <p className={s.heroValue}>
-              예상 전류 <strong><RollingNumber value={fmt(current, 1)} /> A</strong>
-            </p>
-            <p className={s.heroSub}>
-              {current <= 0 ? (
-                '소비전력(kW)을 입력하세요'
-              ) : (
-                <>
-                  권장 전선 굵기{' '}
-                  <strong style={{ color: 'var(--accent)' }}>
-                    {reco.finalSize ? `${reco.finalSize} sq` : '허용전류 범위 초과'}
-                  </strong>
-                  {' · '}
-                  권장 차단기{' '}
-                  <strong style={{ color: 'var(--accent)' }}>
-                    {breakerReco ? `${breakerReco}A` : '—'}
-                  </strong>
-                </>
-              )}
-            </p>
-            {current > 0 && !reco.finalSize && (
-              <p className={s.heroSub} style={{ color: 'var(--warning)', marginTop: 4 }}>
-                ⚠️ {reco.ampacitySize
-                  ? `차단기 ${breakerReco}A를 보호할 수 있는(허용전류 ≥ ${breakerReco}A) 단일 전선이 표(최대 240sq)에 없습니다.`
-                  : `이 부하(${fmt(current, 0)}A)를 견디는 단일 전선이 표(최대 240sq)에 없습니다.`}
-                {' '}회로 분할·상위 규격 검토가 필요합니다.
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{powerKw}kW · {voltage}V {phase === 'three' ? '삼상' : '단상'} · {LOAD_PF[load].label}</p>
+              <p className={s.heroValue}>
+                예상 전류 <strong><RollingNumber value={fmt(current, 1)} /> A</strong>
               </p>
-            )}
-          </div>
+              <p className={s.heroSub}>
+                {current <= 0 ? (
+                  '소비전력(kW)을 입력하세요'
+                ) : (
+                  <>
+                    권장 전선 굵기{' '}
+                    <strong style={{ color: 'var(--accent)' }}>
+                      {reco.finalSize ? `${reco.finalSize} sq` : '허용전류 범위 초과'}
+                    </strong>
+                    {' · '}
+                    권장 차단기{' '}
+                    <strong style={{ color: 'var(--accent)' }}>
+                      {breakerReco ? `${breakerReco}A` : '—'}
+                    </strong>
+                  </>
+                )}
+              </p>
+              {current > 0 && !reco.finalSize && (
+                <p className={s.heroSub} style={{ color: 'var(--warning)', marginTop: 4 }}>
+                  {reco.ampacitySize
+                    ? `차단기 ${breakerReco}A를 보호할 수 있는(허용전류 ≥ ${breakerReco}A) 단일 전선이 표(최대 240sq)에 없습니다.`
+                    : `이 부하(${fmt(current, 0)}A)를 견디는 단일 전선이 표(최대 240sq)에 없습니다.`}
+                  {' '}회로 분할·상위 규격 검토가 필요합니다.
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 상세표 */}
           <div className={s.card}>
@@ -308,8 +337,8 @@ export default function WireClient() {
                   <tr><td>전류 I</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmt(current, 2)} A</td></tr>
                   <tr><td>차단기 (I × 1.25)</td><td className={s.cellMono}>{fmt(current * 1.25, 1)} A → {breakerReco ?? '—'}A</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>전선 굵기 후보</td></tr>
-                  <tr><td>허용전류 기준 (I × 1.25)</td><td className={s.cellMono}>{reco.ampacitySize ?? '—'} sq</td></tr>
-                  <tr><td>차단기 보호 기준 (허용전류 ≥ {breakerReco ?? '—'}A)</td><td className={s.cellMono}>{breakerReco ? (reco.protectSize ?? '—') : '—'} sq</td></tr>
+                  <tr><td>허용전류 기준<small className={s.cellSub}>I × 1.25</small></td><td className={s.cellMono}>{reco.ampacitySize ?? '—'} sq</td></tr>
+                  <tr><td>차단기 보호 기준<small className={s.cellSub}>허용전류 ≥ {breakerReco ?? '—'}A</small></td><td className={s.cellMono}>{breakerReco ? (reco.protectSize ?? '—') : '—'} sq</td></tr>
                   <tr><td>전압강하 기준 ({DROP_LIMIT[app].pct}%)</td><td className={s.cellMono}>{reco.dropSize ?? '—'} sq</td></tr>
                   <tr><td>최종 권장</td><td className={`${s.cellMono} ${s.cellAccent}`}>{reco.finalSize ?? '—'} sq</td></tr>
                   <tr><td>최종 전압강하</td><td className={s.cellMono}>{fmt(finalDrop, 2)} V ({fmt(finalDropPct, 2)}%)</td></tr>
@@ -318,7 +347,7 @@ export default function WireClient() {
                   <tr><td>부설 환경</td><td className={s.cellMono}>×{ENV_FACTOR[env].factor}</td></tr>
                   <tr><td>주위 온도</td><td className={s.cellMono}>×{TEMP_FACTOR[tempC]}</td></tr>
                   {reco.finalSize && (
-                    <tr><td>보정 후 실허용전류{phase === 'three' ? ' (3선 부하)' : ''}</td><td className={s.cellMono}>{fmt(correctedAmpacity(reco.finalSize, kind, env, tempC, phase), 1)} A</td></tr>
+                    <tr><td>보정 후 실허용전류{phase === 'three' && <small className={s.cellSub}>3선 부하</small>}</td><td className={s.cellMono}>{fmt(correctedAmpacity(reco.finalSize, kind, env, tempC, phase), 1)} A</td></tr>
                   )}
                 </tbody>
               </table>
@@ -444,7 +473,7 @@ export default function WireClient() {
         <>
           <div className={s.card}>
             <span className={s.cardLabel}>전압강하 계산 입력</span>
-            <div className={s.row2}>
+            <div className={s.row2Tight}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="wire-f8">부하 전류 (A)</label>
                 <input id="wire-f8"
@@ -490,29 +519,31 @@ export default function WireClient() {
           </div>
 
           {/* 강하 게이지 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>전압강하 (한도 {dropLimit}%)</p>
-            <p className={s.heroValue}>
-              <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
-            </p>
-            <p className={s.heroSub}>
-              {dropPct <= dropLimit ? '✅ 한도 이내' : '⚠️ 한도 초과 — 한 단계 굵게'}
-            </p>
-
-            {/* SVG 게이지 */}
-            <svg viewBox="0 0 400 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="전압 강하율 게이지">
-              <rect x="0" y="20" width="400" height="20" rx="10" fill="var(--bg3)" />
-              <rect x="0" y="20" width={Math.min((dropPct / 5) * 400, 400)} height="20" rx="10"
-                fill={dropPct <= dropLimit ? 'var(--teal-600)' : dropPct <= 5 ? 'var(--amber-600)' : 'var(--pink-600)'} />
-              {/* 한도 라인 */}
-              <line x1={(dropLimit / 5) * 400} y1="10" x2={(dropLimit / 5) * 400} y2="50" stroke="var(--amber-600)" strokeWidth="2" strokeDasharray="3,2" />
-              <text x={(dropLimit / 5) * 400} y="8" fill="var(--amber-600)" fontSize="10" textAnchor="middle">한도 {dropLimit}%</text>
-              {/* 0~5% 눈금 */}
-              {[0, 1, 2, 3, 4, 5].map((v) => (
-                <text key={v} x={(v / 5) * 400} y="55" fill="var(--muted)" fontSize="10" textAnchor="middle">{v}%</text>
-              ))}
-            </svg>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>전압강하 (한도 {dropLimit}%)</p>
+              <p className={s.heroValue}>
+                <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
+              </p>
+              <p className={s.heroSub}>
+                {dropPct <= dropLimit ? '✓ 한도 이내' : '한도 초과 — 한 단계 굵게'}
+              </p>
+  
+              {/* SVG 게이지 */}
+              <svg viewBox="0 0 400 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="전압 강하율 게이지">
+                <rect x="0" y="20" width="400" height="20" rx="10" fill="var(--bg3)" />
+                <rect x="0" y="20" width={Math.min((dropPct / 5) * 400, 400)} height="20" rx="10"
+                  fill={dropPct <= dropLimit ? 'var(--teal-600)' : dropPct <= 5 ? 'var(--amber-600)' : 'var(--pink-600)'} />
+                {/* 한도 라인 */}
+                <line x1={(dropLimit / 5) * 400} y1="10" x2={(dropLimit / 5) * 400} y2="50" stroke="var(--amber-600)" strokeWidth="2" strokeDasharray="3,2" />
+                <text x={(dropLimit / 5) * 400} y="8" fill="var(--amber-600)" fontSize="10" textAnchor="middle">한도 {dropLimit}%</text>
+                {/* 0~5% 눈금 */}
+                {[0, 1, 2, 3, 4, 5].map((v) => (
+                  <text key={v} x={(v / 5) * 400} y="55" fill="var(--muted)" fontSize="10" textAnchor="middle">{v}%</text>
+                ))}
+              </svg>
+            </div>
+          </ResultBand>
 
           {/* 한 단계 큰 굵기 비교 */}
           {oneStepBigger && (
@@ -550,7 +581,7 @@ export default function WireClient() {
               </div>
               <p className={s.helpText}>
                 ※ 강하율 한도는 <strong>가정 2% / 옥내 일반 3% / 옥외·간선 5%</strong>가 일반 권장입니다.
-                회로 조건의 &quot;적용&quot;에서 변경할 수 있어요.
+                위 &quot;적용 (전압강하 한도)&quot;에서 변경할 수 있어요.
               </p>
             </div>
           )}
@@ -577,7 +608,7 @@ export default function WireClient() {
             <div className={s.presetGrid}>
               {APPLIANCES.map((a) => (
                 <div key={a.id} className={s.presetCard}>
-                  <p className={s.presetTitle}>{a.emoji} {a.label}</p>
+                  <p className={s.presetTitle}>{a.label}</p>
                   <div className={s.presetSpecs}>
                     <span><b>{a.voltage}V</b> {a.phase === 'three' ? '삼상' : '단상'}</span>
                     <span>차단기 <b>{a.breaker}A</b></span>
@@ -637,7 +668,7 @@ export default function WireClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/lighting" className={s.crossLink}>
-        💡 조명 밝기 계산기 → 공간별 권장 루멘·조명 개수는 여기로
+        조명 밝기 계산기 → 공간별 필요 루멘·조명 개수는 여기로
       </Link>
     </div>
   )

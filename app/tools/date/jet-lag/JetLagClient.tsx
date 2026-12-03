@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './jet-lag.module.css'
+import ResultBand from '@/components/ResultBand'
 
 type City = { name: string; tz: string; offset: number }
 
@@ -187,9 +188,8 @@ export default function JetLagClient() {
         시차 적응 일정·광노출·수면 권장은 일반 가이드라인이며 <strong>개인의 컨디션·나이·여행 패턴에 따라 차이</strong>가 큽니다. 수면제·멜라토닌 등 약물 복용은 의사·약사와 상담하세요.
       </Disclaimer>
 
-      {/* ─── 공통 입력 (컴팩트) ─── */}
+      {/* ─── 공통 입력 (컴팩트) — 휴대폰에서 스크롤을 줄여 결과까지 (2026-12: 카드 이름표 빼고 출발일·이륙 시각은 이름표 옆 칸) ─── */}
       <div className={s.card}>
-        <span className={s.cardLabel}>여행 기본 정보</span>
 
         {/* 출발지·도착지 */}
         <div className={s.row2}>
@@ -277,44 +277,46 @@ export default function JetLagClient() {
       </div>
 
       {/* ─── 시차 히어로 ─── */}
-      <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone} ui-receipt`} role="status">
-        <p className={s.heroLead}>
-          {from.name} → {to.name}
-        </p>
-        <div className={s.heroValue}>
-          <RollingNumber value={String(wallDiff)} /><span className={s.heroUnit}>시간</span>
-        </div>
-        <div className={`${s.heroDir} ${direction === 'east' ? s.dirEast : direction === 'west' ? s.dirWest : s.dirNone}`}>
-          {direction === 'east' ? `→ 생체시계 ${absDiff}시간 앞당김 (동쪽 · ${absDiff <= 3 ? '가벼움' : '어려움'})`
-            : direction === 'west' ? `← 생체시계 ${absDiff}시간 늦춤 (서쪽 · ${absDiff >= 8 ? '큰 지연·오래 걸림' : '상대적 쉬움'})`
-            : '시차 없음'}
-        </div>
-        {/* 실제 시계 차이 ≠ 생체시계 위상이동인 경우(12시간 초과 노선) 안내 */}
-        {direction !== 'none' && wallDiff !== absDiff && (
-          <p className={s.heroDesc} style={{ marginBottom: 4 }}>
-            현지 시각은 <strong>{wallDiff}시간</strong> 차이지만, 생체시계는 더 짧은 <strong>{absDiff}시간 {direction === 'east' ? '앞당김(동쪽)' : '늦춤(서쪽)'}</strong>으로 적응합니다.
+      <ResultBand>
+        <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone} ui-receipt`} role="status">
+          <p className={s.heroLead}>
+            {from.name} → {to.name}
           </p>
-        )}
-        <p className={s.heroDesc}>
-          {absDiff === 0
-            ? <>시차가 없어 <strong>별도 적응 기간이 필요하지 않습니다.</strong></>
-            : stayDays <= 3
-              ? <>체류 {stayDays}일 — 완전 적응보다 <strong>한국 시간 유지 전략</strong>을 추천합니다.</>
-              : <>완전 적응까지 <strong>약 {adaptDays}일</strong> 예상</>
-          }
-        </p>
-
-        {/* 방향 설명 (펼쳐보기) */}
-        {direction !== 'none' && (
-          <details className={s.dirDetails}>
-            <summary>동쪽/서쪽 · 시차가 12시간을 넘으면?</summary>
-            <div className={s.dirDetailsBody}>
-              시차 적응의 「동쪽(앞당김)/서쪽(늦춤)」은 비행 경로가 아니라 <strong>생체시계를 어느 쪽으로 옮기느냐</strong>입니다. 도착지 시각이 앞서면 앞당김(동쪽·어려움), 뒤지면 늦춤(서쪽·상대적 쉬움) — 인간 내재주기가 24.2h로 약간 길어 늦추기가 더 쉽습니다.<br/><br/>
-              생체시계 오정렬의 최대치는 12시간이라, <strong>시계 차이가 12시간을 넘으면 더 짧은 반대 방향으로 적응</strong>합니다. 예) 서울→호놀룰루는 시계상 19시간 뒤지지만 실제로는 <strong>5시간 앞당김(동쪽)</strong>이 더 짧습니다. 다만 서울→뉴욕(약 14시간)처럼 앞당김이 8시간을 넘는 대이동은 신체가 오히려 늦춤(지연)으로 재동조하는 경향이 있어 「서쪽」으로 처리합니다.
-            </div>
-          </details>
-        )}
-      </div>
+          <div className={s.heroValue}>
+            <RollingNumber value={String(wallDiff)} /><span className={s.heroUnit}>시간</span>
+          </div>
+          <div className={`${s.heroDir} ${direction === 'east' ? s.dirEast : direction === 'west' ? s.dirWest : s.dirNone}`}>
+            {direction === 'east' ? `→ 생체시계 ${absDiff}시간 앞당김 (동쪽 · ${absDiff <= 3 ? '가벼움' : '어려움'})`
+              : direction === 'west' ? `← 생체시계 ${absDiff}시간 늦춤 (서쪽 · ${absDiff >= 8 ? '큰 지연·오래 걸림' : '상대적 쉬움'})`
+              : '시차 없음'}
+          </div>
+          {/* 실제 시계 차이 ≠ 생체시계 위상이동인 경우(12시간 초과 노선) 안내 */}
+          {direction !== 'none' && wallDiff !== absDiff && (
+            <p className={s.heroDesc} style={{ marginBottom: 4 }}>
+              현지 시각은 <strong>{wallDiff}시간</strong> 차이지만, 생체시계는 더 짧은 <strong>{absDiff}시간 {direction === 'east' ? '앞당김(동쪽)' : '늦춤(서쪽)'}</strong>으로 적응합니다.
+            </p>
+          )}
+          <p className={s.heroDesc}>
+            {absDiff === 0
+              ? <>시차가 없어 <strong>별도 적응 기간이 필요하지 않습니다.</strong></>
+              : stayDays <= 3
+                ? <>체류 {stayDays}일 — 완전 적응보다 <strong>한국 시간 유지 전략</strong>을 추천합니다.</>
+                : <>완전 적응까지 <strong>약 {adaptDays}일</strong> 예상</>
+            }
+          </p>
+  
+          {/* 방향 설명 (펼쳐보기) */}
+          {direction !== 'none' && (
+            <details className={s.dirDetails}>
+              <summary>동쪽/서쪽 · 시차가 12시간을 넘으면?</summary>
+              <div className={s.dirDetailsBody}>
+                시차 적응의 「동쪽(앞당김)/서쪽(늦춤)」은 비행 경로가 아니라 <strong>생체시계를 어느 쪽으로 옮기느냐</strong>입니다. 도착지 시각이 앞서면 앞당김(동쪽·어려움), 뒤지면 늦춤(서쪽·상대적 쉬움) — 인간 내재주기가 24.2h로 약간 길어 늦추기가 더 쉽습니다.<br/><br/>
+                생체시계 오정렬의 최대치는 12시간이라, <strong>시계 차이가 12시간을 넘으면 더 짧은 반대 방향으로 적응</strong>합니다. 예) 서울→호놀룰루는 시계상 19시간 뒤지지만 실제로는 <strong>5시간 앞당김(동쪽)</strong>이 더 짧습니다. 다만 서울→뉴욕(약 14시간)처럼 앞당김이 8시간을 넘는 대이동은 신체가 오히려 늦춤(지연)으로 재동조하는 경향이 있어 「서쪽」으로 처리합니다.
+              </div>
+            </details>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 탭 */}
       <div className={s.tabs}>
@@ -439,7 +441,7 @@ function PreTab({ timeDiff, direction, bedtime, waketime, absDiff, fromName, toN
           <li>낮에 잘못 복용하면 오히려 졸음·적응 지연 — 도착지 밤 시각에 맞추세요</li>
         </ul>
         <div className={s.warnCard} style={{ marginTop: 10 }}>
-          ⚠️ 한국에서 멜라토닌은 전문의약품(서카딘 등)으로 처방이 필요합니다. 기관별 입장도 갈립니다 — 영국 NHS는 근거 부족을 이유로 시차 목적 사용을 권장하지 않습니다. 복용 전 반드시 의사·약사와 상담하고, 임산부·청소년은 특히 주의하세요.
+          한국에서 멜라토닌은 전문의약품(서카딘 등)으로 처방이 필요합니다. 기관별 입장도 갈립니다 — 영국 NHS는 근거 부족을 이유로 시차 목적 사용을 권장하지 않습니다. 복용 전 반드시 의사·약사와 상담하고, 임산부·청소년은 특히 주의하세요.
         </div>
       </div>
 
@@ -582,7 +584,7 @@ function FlightTab({ flightHours, timeDiff, departTime, bedtime, fromName, toNam
           </div>
         </div>
         <p className={s.sub} style={{ marginTop: 10 }}>
-          💡 민감하다면 −1시간(보수적), 둔감하다면 +1시간으로 조정. 임신·고혈압 등 상황별 의사 안내를 우선하세요.
+          민감하다면 −1시간(보수적), 둔감하다면 +1시간으로 조정. 임신·고혈압 등 상황별 의사 안내를 우선하세요.
         </p>
       </div>
     </>
@@ -780,7 +782,7 @@ function PostTab({ arrivalLocalH, flightHours, direction, adaptDays, stayDays, a
           현지 {formatHours(arrivalLocalH)} 도착 직후 낮잠 권장 여부.
         </p>
         <div className={s.napStatus}>
-          {napDecision.status === 'sleep' ? '🌙 바로 취침' : napDecision.status === 'ok' ? '✅ 낮잠 OK' : napDecision.status === 'warn' ? '⚠️ 주의 — 15분 이내' : '❌ 낮잠 금지'}
+          {napDecision.status === 'sleep' ? '바로 취침' : napDecision.status === 'ok' ? '✓ 낮잠 OK' : napDecision.status === 'warn' ? '주의 — 15분 이내' : '✕ 낮잠 금지'}
         </div>
         <div className={s.napBig}>{napDecision.status === 'sleep' ? '정상 취침' : napDecision.max > 0 ? `${napDecision.max}분 이내` : '0분'}</div>
         <div className={s.napNote}>{napDecision.note}</div>

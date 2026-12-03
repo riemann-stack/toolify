@@ -11,6 +11,12 @@
 
 /* ── 공통 카드 ── */
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
+/* 카드 안 구역 (2. 음주 시각 · 3. 음주 항목) — 구분선으로 나눔 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* 줄 앞 이름표 (체중·시작·종료·현재 시각) */
+.rowLabel { font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
 .cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 .cardTitle { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: var(--font-sans); }
 
@@ -51,24 +57,26 @@
 }
 
 /* ── 체중 입력 ── */
-.weightRow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.weightRow { display: grid; grid-template-columns: auto 88px auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; }
 .weightInput {
-  flex: 1; min-width: 0; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 14px; font-size: 22px; font-family: var(--font-sans); font-weight: 700;
+  width: 100%; min-width: 0; height: 44px; box-sizing: border-box; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0 12px; font-size: 20px; font-family: var(--font-sans); font-weight: 700; text-align: right;
   color: var(--text); outline: none; transition: border-color 0.2s;
   -moz-appearance: textfield; appearance: textfield;
 }
 .weightInput::-webkit-inner-spin-button, .weightInput::-webkit-outer-spin-button { -webkit-appearance: none; }
 .weightInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .weightUnit { font-size: 16px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; flex-shrink: 0; }
-.slider { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; display: block; margin-bottom: 6px; }
-.sliderLabels { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
+.slider { width: 100%; min-width: 0; accent-color: var(--accent); cursor: pointer; height: 44px; display: block; margin: 0; }
 
 /* ── 시각 드롭다운 ── */
+/* 시작·종료 — '이름표 · 시 : 분' 한 줄씩 (두 칸으로 나누면 레일이 있는 폭에서 '19시'가 화살표에 가려진다) */
+.timeGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.timeField { display: grid; grid-template-columns: 64px minmax(0, 360px); align-items: center; gap: 8px; }
 .timeRow { display: flex; align-items: center; gap: 8px; }
 .timeSelect {
   flex: 1; min-width: 0; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 10px 32px 10px 14px; font-size: 16px;
+  height: 44px; padding: 0 32px 0 14px; font-size: 16px;
   font-family: var(--font-sans); font-weight: 700; color: var(--text);
   outline: none; cursor: pointer;
   appearance: none; -webkit-appearance: none;
@@ -78,26 +86,27 @@
 .timeColon { font-family: var(--font-sans); font-weight: 700; color: var(--muted); font-size: 18px; }
 
 /* ── 주류 프리셋 ── */
-.presetGrid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 6px; margin-bottom: 12px;
-}
+/* 이름만 한 줄 칩 (용량·도수는 누르면 아래 줄에 채워짐) — 예전엔 이름+용량 두 줄 버튼 7개가 두 열 */
+.presetGrid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .presetBtn {
-  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 8px 10px; font-size: 14px; color: var(--muted); cursor: pointer;
-  font-family: var(--font-sans); transition: all 0.15s; text-align: left;
-}@media (hover: hover) {
-  .presetBtn:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent); }
+  position: relative; flex: 0 0 auto;
+  min-height: 40px; padding: 0 12px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600; color: var(--muted-strong); cursor: pointer; white-space: nowrap;
+  font-family: var(--font-sans); transition: border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
-.presetBtn span { font-family: var(--font-sans); font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+.presetBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
+  .presetBtn:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent-ink); }
+}
 
 /* ── 음주 항목 행 ── */
-.drinkList { display: flex; flex-direction: column; gap: 8px; }
-.drinkRow {
-  background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
-  padding: 12px 14px;
-  display: grid; grid-template-columns: 1fr 90px 90px auto; gap: 8px; align-items: end;
-}
+/* 주류 · 용량 · 도수 · 삭제 — 한 줄씩, 칸 이름은 맨 위 한 번 */
+.drinkList { display: flex; flex-direction: column; gap: 6px; }
+.drinkHead,
+.drinkRow { display: grid; grid-template-columns: minmax(0, 1fr) 84px 72px 36px; gap: 6px; align-items: center; }
+.drinkHead { font-size: 13px; color: var(--muted); }
+.drinkRow > input { height: 44px; box-sizing: border-box; }
 .drinkInput {
   width: 100%; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius-s); padding: 8px 10px; font-size: 15px;
@@ -115,34 +124,40 @@
 .drinkLabel { font-size: 13px; color: var(--muted); display: block; margin-bottom: 3px; letter-spacing: 0.04em; }
 .drinkDelete {
   background: transparent; border: none; color: var(--muted); cursor: pointer;
-  font-size: 20px; line-height: 1; padding: 6px 8px; border-radius: 6px;
+  width: 36px; height: 44px; font-size: 20px; line-height: 1; padding: 0; border-radius: 6px;
   transition: all 0.15s;
 }@media (hover: hover) {
   .drinkDelete:hover { color: var(--red-600); background: rgba(220,38,38,0.1); }
 }
 
-.addBtn {
-  width: 100%; background: var(--bg3); border: 1px dashed var(--border); border-radius: 10px;
-  padding: 12px; cursor: pointer; color: var(--muted);
-  font-size: 15px; font-family: var(--font-sans); transition: all 0.15s;
-  margin-top: 10px;
-}@media (hover: hover) {
-  .addBtn:hover { border-color: var(--accent); color: var(--accent); }
+/* 구역 머리 — 이름표 + 오른쪽 작은 버튼 (+ 주류 추가) */
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.secHead .cardLabel { margin-bottom: 0; }
+.addBtnSm {
+  position: relative; flex-shrink: 0;
+  min-height: 36px; padding: 0 12px;
+  background: var(--bg3); border: 1px dashed var(--border-hover); border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600; color: var(--muted-strong); font-family: var(--font-sans);
+  white-space: nowrap; cursor: pointer;
 }
-
+.addBtnSm::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
+.addBtnSm:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) {
+  .addBtnSm:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-ink); }
+}
 /* ── BAC 히어로 ── */
 .hero {
   background: var(--bg2);
   border: 1px solid rgba(16,185,129,0.3);
   border-radius: var(--radius-card); padding: 24px 26px;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   animation: bacFadeUp 0.25s ease;
   transition: border-color 0.3s;
 }
 .heroWarn { border-color: rgba(234,88,12,0.35); }
 .heroDanger { border-color: rgba(220,38,38,0.5); } /* !important 없음 — 결과 카드는 ui-receipt(영수증)가 테두리를 덮는다 */
 
-.heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.heroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 8px; }
 .heroNum { font-family: var(--font-num); font-size: clamp(40px, 10vw, 60px); font-weight: 500; line-height: 1; color: var(--accent); }
 .heroNumWarn { color: var(--orange-600) !important; }
 .heroNumDanger { color: var(--red-600) !important; }
@@ -151,7 +166,7 @@
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 8px; }
 
 .statusBadge {
-  display: inline-block; padding: 6px 14px; border-radius: var(--radius-lg);
+  display: inline-block; padding: 6px 14px; border-radius: var(--radius-lg); white-space: nowrap;
   font-size: 14px; font-weight: 700; font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
@@ -207,7 +222,7 @@
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
   border-radius: var(--radius-card); padding: 18px 20px;
 }
-.safeTitle { font-size: 15px; font-weight: 700; color: var(--cyan-600); margin-bottom: 10px; }
+.safeTitle { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); margin-bottom: 10px; }
 .safeList { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); line-height: 1.7; }
 .safeList strong { color: var(--text); }
 
@@ -218,11 +233,11 @@
 
 @media (max-width: 520px) {
   .row2 { grid-template-columns: 1fr; }
-  .drinkRow { grid-template-columns: 1fr 1fr auto; grid-auto-rows: auto; }
-  .drinkRow > div:first-child { grid-column: 1 / -1; }
+  .drinkHead,
+  .drinkRow { grid-template-columns: minmax(0, 1fr) 76px 64px 36px; }
   .summaryGrid { grid-template-columns: 1fr; }
   .heroNum { font-size: 36px; }
-  .presetGrid { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 20px 18px; }
 }
 
 /* ─── 4탭 (NEW) ─── */
@@ -255,6 +270,10 @@
 .tabActiveCumul     { background: rgba(220,38,38,0.18); color: var(--red-600); font-weight: 700; }
 .tabActiveGuide     { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
 
+/* 다음날 아침 — 빠른 시각 5칸 한 줄 (예전엔 4칸 + 12:00 한 칸이 한 줄을 차지) */
+.quickRow5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.quickRow5 .toggleBtn { min-height: 44px; padding: 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 /* 정보 박스 */
 .infoBox {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
@@ -269,8 +288,8 @@
 .infoBox strong { color: var(--cyan-600); }
 
 .warnBox {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.30);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 15px;
@@ -278,7 +297,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.warnBox strong { color: var(--red-600); }
+.warnBox strong { color: var(--danger); }
 
 /* 다음날 아침 히어로 */
 .tomorrowHero {
@@ -288,7 +307,7 @@
   padding: 22px 22px;
   text-align: center;
 }
-.tomorrowHeroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
+.tomorrowHeroLabel { font-size: 14px; color: var(--muted); letter-spacing: 0.02em; font-weight: 700; margin-bottom: 8px; font-family: var(--font-sans); }
 .tomorrowHeroNum {
   font-family: var(--font-num);
   font-weight: 500;
@@ -318,7 +337,7 @@
 }
 .timelineRow {
   display: grid;
-  grid-template-columns: 130px 1fr;
+  grid-template-columns: 112px minmax(0, 1fr);
   gap: 10px;
   align-items: center;
   background: var(--bg3);
@@ -328,12 +347,22 @@
   font-size: 15px;
 }
 .timelineTime {
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .timelineLabel { color: var(--text); }
+/* 시각 칸 = 가장 긴 시각('02:22 (다음날)') 폭 — 행마다 배경이 있어 subgrid로 열만 맞춤 */
+@supports (grid-template-columns: subgrid) {
+  .timelineList { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+  .timelineRow { grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
+@media (max-width: 520px) { .timelineRow { padding: 10px 12px; } }
+/* 탭 첫머리 한 줄 안내 */
+.tabLead { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.tabLead strong { color: var(--text); }
 .timelineRowSafe   { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.30); }
 .timelineRowSafe   .timelineTime { color: var(--emerald-600); }
 .timelineRowDanger { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.30); }
@@ -359,32 +388,40 @@
   color: var(--accent);
   font-family: var(--font-sans);
 }
+.sessionTools { display: inline-flex; align-items: center; gap: 8px; }
 .sessionDelBtn {
+  position: relative;
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  width: 32px; height: 32px;
+  width: 36px; height: 36px;
   cursor: pointer;
   color: var(--muted);
   font-size: 16px;
-}@media (hover: hover) {
+}
+.sessionDelBtn::after { content: ''; position: absolute; inset: -4px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .sessionDelBtn:hover { color: var(--red-600); border-color: var(--red-600); }
 }
 
 .sessionTimeRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-bottom: 10px;
 }
+/* 시작·종료를 '이름표 · 시 : 분' 한 줄씩 — 두 칸으로 나누면 칸이 좁아 '19시'의 '시'가 화살표에 가려졌다 */
+.sessionTimeRow .timeField { grid-template-columns: 48px minmax(0, 360px); }
+@media (max-width: 520px) { .sessionCard { padding: 12px 12px; } }
 .sessionAlcoholRow {
   display: grid;
-  grid-template-columns: 1fr 110px 80px 32px;
+  grid-template-columns: minmax(0, 1fr) 110px 80px 36px;
   gap: 6px;
   margin-bottom: 6px;
   align-items: center;
 }
-@media (max-width: 540px) { .sessionAlcoholRow { grid-template-columns: 1fr 1fr 80px 32px; } }
+.sessionAlcoholRow > input { height: 44px; box-sizing: border-box; }
+@media (max-width: 540px) { .sessionAlcoholRow { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 64px 36px; } }
 
 .addSessionBtn {
   width: 100%;
@@ -410,6 +447,7 @@
   min-width: 480px;
 }
 .cumTable thead th {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
@@ -431,6 +469,7 @@
   color: var(--text);
 }
 .cumTable tbody td:first-child {
+  white-space: nowrap;
   text-align: left;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -438,9 +477,17 @@
 .cumTable tbody tr.totalRow { background: var(--accent-dim); }
 .cumTable tbody tr.totalRow td:first-child { color: var(--accent); }
 
-/* 옵션 버튼 */
+/* 정밀 보정 (접힘) */
+.opts.opts { margin-top: 0; }
+.optLabel { margin: 16px 0 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+/* 옵션 버튼 — 넓은 화면은 5칸(이름 아래 값), 휴대폰은 2칸 한 줄(이름 · 값) */
 .optionRow5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-@media (max-width: 540px) { .optionRow5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.optionSub { display: block; font-size: 13px; color: var(--muted); }
+@media (max-width: 540px) {
+  .optionRow5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .optionRow5 .optionBtn { min-height: 44px; padding: 0 6px; white-space: nowrap; }
+  .optionSub { display: inline; margin-left: 2px; }
+}
 .optionBtn {
   background: var(--bg3);
   border: 1px solid var(--border);

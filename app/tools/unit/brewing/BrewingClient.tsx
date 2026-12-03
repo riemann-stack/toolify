@@ -106,57 +106,56 @@ export default function BrewingClient() {
         환산식은 ASBC·OIV 표준 다항식 기반 추정치(±0.1°, 40°Bx를 넘는 잼·시럽 구간은 참고값). 굴절계·Brix 표는 20°C 기준이라 다른 온도에서는 보정 필요. ABV 공식은 일반 양조용 — 상업 도수 표기는 증류·블렌딩 후 실측이 우선입니다.
       </Disclaimer>
 
-      {/* 스케일 선택 */}
+      {/* 스케일 선택 + 값 입력 — 카드 한 장(구역 둘). 단위(°Bx 등)는 입력칸 옆·결과 카드·aria-label에 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>1. 입력 스케일</span>
-        <div className={s.scaleGrid}>
+        <span className={s.cardLabel} id="brewing-scale-label">1. 입력 스케일</span>
+        <div className={s.scaleGrid} role="group" aria-labelledby="brewing-scale-label">
           {SCALES.map((sc) => (
             <button key={sc.id} type="button"
               aria-pressed={scale === sc.id}
+              aria-label={`${sc.name} (${sc.unit || '비중'})`}
               className={`${s.scaleBtn} ${scale === sc.id ? s.scaleBtnActive : ''}`}
               onClick={() => setScale(sc.id)}>
-              <span className={s.scaleName}>{sc.name}</span>
-              <span className={s.scaleUnit}>{sc.unit || '비중'}</span>
+              {sc.name}
             </button>
           ))}
         </div>
         <p className={s.scaleDesc}>
           <strong className={s.accent}>{SCALES.find(x => x.id === scale)?.fullName}</strong> — {SCALES.find(x => x.id === scale)?.desc}
         </p>
-      </div>
 
-      {/* 값 입력 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 값 입력</span>
-        <div className={s.inputRow}>
-          <input
-            id="brewing-value"
-            type="number"
-            inputMode="decimal"
-            step={scale === 'sg' ? 0.001 : scale === 'oechsle' ? 1 : 0.1}
-            min={0}
-            className={s.input}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            aria-label={`${SCALES.find(x => x.id === scale)?.fullName ?? '당도'} 값`}
-          />
-          <span className={s.unit}>
-            {SCALES.find(x => x.id === scale)?.unit || 'SG'}
-          </span>
-        </div>
-        {rangeWarn && (
-          <p className={s.warn}>
-            ⚠️ 입력값이 {scaleInfo?.name}의 실용 범위({scaleInfo?.range[0]}~{scaleInfo?.range[1]}{scaleInfo?.unit ? ' ' + scaleInfo.unit : ''})를 벗어났습니다. 환산값이 물리적으로 유효하지 않을 수 있어요.
-          </p>
-        )}
-        <div className={s.presetRow}>
-          {SCALE_PRESETS.map((p, i) => (
-            <button key={i} type="button"
-              className={s.presetBtn}
-              onClick={() => { setScale(p.scale); setInput(String(p.value)) }}>
-              {p.label}
-            </button>
-          ))}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>2. 값 입력</span>
+          <div className={s.inputRow}>
+            <input
+              id="brewing-value"
+              type="number"
+              inputMode="decimal"
+              step={scale === 'sg' ? 0.001 : scale === 'oechsle' ? 1 : 0.1}
+              min={0}
+              className={s.input}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              aria-label={`${SCALES.find(x => x.id === scale)?.fullName ?? '당도'} 값`}
+            />
+            <span className={s.unit}>
+              {SCALES.find(x => x.id === scale)?.unit || 'SG'}
+            </span>
+          </div>
+          {rangeWarn && (
+            <p className={s.warn}>
+              입력값이 {scaleInfo?.name}의 실용 범위({scaleInfo?.range[0]}~{scaleInfo?.range[1]}{scaleInfo?.unit ? ' ' + scaleInfo.unit : ''})를 벗어났습니다. 환산값이 물리적으로 유효하지 않을 수 있어요.
+            </p>
+          )}
+          <div className={s.presetRow}>
+            {SCALE_PRESETS.map((p, i) => (
+              <button key={i} type="button"
+                className={s.presetBtn}
+                onClick={() => { setScale(p.scale); setInput(String(p.value)) }}>
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -210,7 +209,7 @@ export default function BrewingClient() {
       {/* ABV 계산기 — OG·FG */}
       <div className={s.card}>
         <span className={s.cardLabel}>3. 발효 ABV 계산 (OG·FG)</span>
-        <div className={s.row2}>
+        <div className={`${s.row2} ${s.row2Phone}`}>
           <div className={s.inputField}>
             <label className={s.fieldLabel} htmlFor="brewing-og-sg">OG (발효 전 SG)</label>
             <input id="brewing-og-sg"
@@ -284,7 +283,7 @@ export default function BrewingClient() {
           </div>
         </div>
         {abvOverRange && (
-          <p className={s.warn}>⚠️ ABV는 0~100% 범위입니다. 범위를 벗어난 값의 Proof는 실제로 존재하지 않습니다.</p>
+          <p className={s.warn}>ABV는 0~100% 범위입니다. 범위를 벗어난 값의 Proof는 실제로 존재하지 않습니다.</p>
         )}
         <div className={s.proofResult} role="status">
           <strong>{abvNum.toFixed(1)}% ABV</strong>
@@ -308,7 +307,6 @@ export default function BrewingClient() {
             return (
               <div key={g.name} className={`${s.guideCard} ${inRange ? s.guideCardMatch : ''}`}>
                 <div className={s.guideHead}>
-                  <span className={s.guideEmoji}>{g.emoji}</span>
                   <strong className={s.guideName}>{g.name}</strong>
                   {inRange && <span className={s.matchBadge}>현재 범위</span>}
                 </div>
@@ -339,7 +337,7 @@ export default function BrewingClient() {
           ))}
         </div>
         <p className={s.note}>
-          ⚠️ pH(로그 스케일)와 <strong>TA(Titratable Acidity, 산도 적정)</strong>는 별개의 측정량입니다. 와인·치즈는 두 값을 모두 측정해야 발효 진행도를 정확히 알 수 있어요. 직접 변환은 불가.
+          pH(로그 스케일)와 <strong>TA(Titratable Acidity, 산도 적정)</strong>는 별개의 측정량입니다. 와인·치즈는 두 값을 모두 측정해야 발효 진행도를 정확히 알 수 있어요. 직접 변환은 불가.
         </p>
       </div>
     </div>

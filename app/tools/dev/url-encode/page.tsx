@@ -26,7 +26,7 @@ export const metadata = buildMetadata({
 })
 
 const tableStyle: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top', lineHeight: 1.6 }
 const tdMono: React.CSSProperties = { ...td, fontFamily: 'var(--font-mono)', whiteSpace: 'nowrap' }
 const rowLine: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -44,7 +44,7 @@ const CHAR_ROWS = [' ', '!', '#', '%', '&', "'", '*', '+', '/', ':', '=', '?', '
 }))
 
 /* UTF-8 바이트 분해 — 도구의 analyzeKorean()과 같은 함수 */
-const UTF8_ROWS = analyzeKorean('한국안녕韓é😀')
+const UTF8_ROWS = analyzeKorean('한국안녕韓é')
 const EX_TEXT = '서울 맛집'
 const EX_ENC = encodeURIComponent(EX_TEXT)
 
@@ -118,13 +118,14 @@ export default function UrlEncodePage() {
         ]}
       />
 
+      <UrlEncodeClient />
+
+      {/* 입력·정리 결과 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="입력과 정리 결과">
         인코드·디코드·파싱은 모두 <strong>브라우저에서 실행</strong>되며 입력 URL은 외부로 전송되지 않습니다(입력 최대 100KB).
         추적 파라미터 정리는 일반적인 광고 추적 키를 지우는 것이라 <strong>일부 사이트의 캠페인 분기 같은 기능</strong>도 함께 사라질 수 있으니 결과를 확인한 뒤 쓰세요.
         OAuth state·CSRF 토큰 같은 보안 값은 수정하거나 공유하지 마세요. 분야별 안전 안내는 <Link href="/disclaimer#dev" style={{ color: 'var(--accent-ink)' }}>면책조항</Link> 참고.
       </Callout>
-
-      <UrlEncodeClient />
 
       <GuideDivider />
 
@@ -261,8 +262,8 @@ export default function UrlEncodePage() {
             {TRACKING_GROUPS.map((g) => (
               <tr key={g.id} style={rowLine}>
                 <td style={{ ...td, fontWeight: 600, whiteSpace: 'nowrap' }}>{g.label}</td>
-                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{g.keys.join(' · ')}</td>
-                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--muted)' }}>
+                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '13px' }}>{g.keys.join(' · ')}</td>
+                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--muted)' }}>
                   {g.domainKeys ? `${g.domainKeys.keys.join(' · ')} (${g.domainKeys.domains.join(', ')})` : '—'}
                 </td>
               </tr>
@@ -281,19 +282,19 @@ export default function UrlEncodePage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/dev/json" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>JSON 포맷터</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             JSON 정렬·압축·유효성
           </p>
         </Link>
         <Link href="/tools/dev/regex" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>정규식 테스트기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             매칭·캡처·치환·치트시트
           </p>
         </Link>
         <Link href="/tools/dev/base64" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>Base64 인코더/디코더</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             텍스트 ↔ Base64·URL-safe
           </p>
         </Link>

@@ -11,7 +11,6 @@ export type Airline = 'lcc' | 'full'
 
 export interface CityData {
   id: string
-  flag: string
   name: string
   shortName: string
   region: 'jp' | 'sea' | 'us' | 'eu' | 'au' | 'mid'
@@ -23,7 +22,7 @@ export interface CityData {
 }
 
 export const CITIES: CityData[] = [
-  { id: 'tokyo', flag: '🇯🇵', name: '도쿄·오사카', shortName: '도쿄·오사카', region: 'jp',
+  { id: 'tokyo', name: '도쿄·오사카', shortName: '도쿄·오사카', region: 'jp',
     currency: 'JPY', currencyUnit: '¥', defaultRate: 9.5, defaultRateBase: 1,
     styles: {
       backpack: { hotel: 8, food: 5, transport: 12 },
@@ -31,7 +30,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 25, food: 15, transport: 35 },
     },
   },
-  { id: 'fukuoka', flag: '🇯🇵', name: '후쿠오카·삿포로', shortName: '후쿠오카·삿포로', region: 'jp',
+  { id: 'fukuoka', name: '후쿠오카·삿포로', shortName: '후쿠오카·삿포로', region: 'jp',
     currency: 'JPY', currencyUnit: '¥', defaultRate: 9.5, defaultRateBase: 1,
     styles: {
       backpack: { hotel: 7, food: 4, transport: 10 },
@@ -39,7 +38,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 20, food: 12, transport: 30 },
     },
   },
-  { id: 'bangkok', flag: '🇹🇭', name: '방콕·푸켓', shortName: '방콕·푸켓', region: 'sea',
+  { id: 'bangkok', name: '방콕·푸켓', shortName: '방콕·푸켓', region: 'sea',
     currency: 'THB', currencyUnit: '฿', defaultRate: 41,
     styles: {
       backpack: { hotel: 4, food: 3, transport: 6 },
@@ -47,7 +46,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 15, food: 10, transport: 25 },
     },
   },
-  { id: 'danang', flag: '🇻🇳', name: '다낭·하노이', shortName: '다낭·하노이', region: 'sea',
+  { id: 'danang', name: '다낭·하노이', shortName: '다낭·하노이', region: 'sea',
     currency: 'VND', currencyUnit: '₫', defaultRate: 0.06,
     styles: {
       backpack: { hotel: 4, food: 3, transport: 5 },
@@ -55,7 +54,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 13, food: 8, transport: 22 },
     },
   },
-  { id: 'cebu', flag: '🇵🇭', name: '세부·보라카이', shortName: '세부·보라카이', region: 'sea',
+  { id: 'cebu', name: '세부·보라카이', shortName: '세부·보라카이', region: 'sea',
     currency: 'PHP', currencyUnit: '₱', defaultRate: 25,
     styles: {
       backpack: { hotel: 5, food: 4, transport: 7 },
@@ -63,7 +62,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 18, food: 12, transport: 28 },
     },
   },
-  { id: 'bali', flag: '🇮🇩', name: '발리', shortName: '발리', region: 'sea',
+  { id: 'bali', name: '발리', shortName: '발리', region: 'sea',
     currency: 'IDR', currencyUnit: 'Rp', defaultRate: 0.087,
     styles: {
       backpack: { hotel: 4, food: 3, transport: 6 },
@@ -71,7 +70,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 18, food: 12, transport: 28 },
     },
   },
-  { id: 'singapore', flag: '🇸🇬', name: '싱가포르', shortName: '싱가포르', region: 'sea',
+  { id: 'singapore', name: '싱가포르', shortName: '싱가포르', region: 'sea',
     currency: 'SGD', currencyUnit: 'S$', defaultRate: 1030,
     styles: {
       backpack: { hotel: 10, food: 6, transport: 15 },
@@ -79,7 +78,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 35, food: 25, transport: 50 },
     },
   },
-  { id: 'hongkong', flag: '🇭🇰', name: '홍콩', shortName: '홍콩', region: 'sea',
+  { id: 'hongkong', name: '홍콩', shortName: '홍콩', region: 'sea',
     currency: 'HKD', currencyUnit: 'HK$', defaultRate: 178,
     styles: {
       backpack: { hotel: 12, food: 8, transport: 18 },
@@ -87,7 +86,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 40, food: 30, transport: 60 },
     },
   },
-  { id: 'taiwan', flag: '🇹🇼', name: '대만', shortName: '대만', region: 'sea',
+  { id: 'taiwan', name: '대만', shortName: '대만', region: 'sea',
     currency: 'TWD', currencyUnit: 'NT$', defaultRate: 44,
     styles: {
       backpack: { hotel: 6, food: 4, transport: 8 },
@@ -95,7 +94,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 18, food: 12, transport: 28 },
     },
   },
-  { id: 'us', flag: '🇺🇸', name: 'LA·뉴욕·하와이', shortName: 'LA·NY·하와이', region: 'us',
+  { id: 'us', name: 'LA·뉴욕·하와이', shortName: 'LA·NY·하와이', region: 'us',
     currency: 'USD', currencyUnit: '$', defaultRate: 1400,
     styles: {
       backpack: { hotel: 18, food: 12, transport: 25 },
@@ -103,7 +102,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 60, food: 40, transport: 90 },
     },
   },
-  { id: 'canada', flag: '🇨🇦', name: '캐나다', shortName: '캐나다', region: 'us',
+  { id: 'canada', name: '캐나다', shortName: '캐나다', region: 'us',
     currency: 'CAD', currencyUnit: 'C$', defaultRate: 1020,
     styles: {
       backpack: { hotel: 15, food: 10, transport: 22 },
@@ -111,7 +110,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 50, food: 35, transport: 75 },
     },
   },
-  { id: 'paris', flag: '🇫🇷', name: '파리', shortName: '파리', region: 'eu',
+  { id: 'paris', name: '파리', shortName: '파리', region: 'eu',
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     styles: {
       backpack: { hotel: 15, food: 10, transport: 22 },
@@ -119,7 +118,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 50, food: 35, transport: 75 },
     },
   },
-  { id: 'italy', flag: '🇮🇹', name: '이탈리아', shortName: '이탈리아', region: 'eu',
+  { id: 'italy', name: '이탈리아', shortName: '이탈리아', region: 'eu',
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     styles: {
       backpack: { hotel: 12, food: 9, transport: 20 },
@@ -127,7 +126,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 45, food: 32, transport: 68 },
     },
   },
-  { id: 'spain', flag: '🇪🇸', name: '스페인', shortName: '스페인', region: 'eu',
+  { id: 'spain', name: '스페인', shortName: '스페인', region: 'eu',
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     styles: {
       backpack: { hotel: 10, food: 8, transport: 18 },
@@ -135,7 +134,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 38, food: 28, transport: 58 },
     },
   },
-  { id: 'uk', flag: '🇬🇧', name: '영국 (런던)', shortName: '영국', region: 'eu',
+  { id: 'uk', name: '영국 (런던)', shortName: '영국', region: 'eu',
     currency: 'GBP', currencyUnit: '£', defaultRate: 1750,
     styles: {
       backpack: { hotel: 18, food: 12, transport: 28 },
@@ -143,7 +142,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 65, food: 45, transport: 90 },
     },
   },
-  { id: 'germany', flag: '🇩🇪', name: '독일', shortName: '독일', region: 'eu',
+  { id: 'germany', name: '독일', shortName: '독일', region: 'eu',
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     styles: {
       backpack: { hotel: 12, food: 9, transport: 18 },
@@ -151,7 +150,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 45, food: 30, transport: 65 },
     },
   },
-  { id: 'australia', flag: '🇦🇺', name: '호주', shortName: '호주', region: 'au',
+  { id: 'australia', name: '호주', shortName: '호주', region: 'au',
     currency: 'AUD', currencyUnit: 'A$', defaultRate: 920,
     styles: {
       backpack: { hotel: 15, food: 12, transport: 22 },
@@ -159,7 +158,7 @@ export const CITIES: CityData[] = [
       luxury:   { hotel: 55, food: 38, transport: 75 },
     },
   },
-  { id: 'dubai', flag: '🇦🇪', name: '두바이', shortName: '두바이', region: 'mid',
+  { id: 'dubai', name: '두바이', shortName: '두바이', region: 'mid',
     currency: 'AED', currencyUnit: 'د.إ', defaultRate: 380,
     styles: {
       backpack: { hotel: 18, food: 12, transport: 30 },
@@ -188,15 +187,15 @@ export const FLIGHT_PRICES: Record<string, Record<Airline, Record<Season, number
 }
 
 /* 스타일·시즌·항공사 메타 */
-export const STYLES: { id: Style; emoji: string; label: string; desc: string; color: string }[] = [
-  { id: 'backpack', emoji: '🎒', label: '배낭여행',  desc: '호스텔·로컬 식당·대중교통',         color: 'var(--teal-600)' },
-  { id: 'middle',   emoji: '🧳', label: '중간',      desc: '3~4성 호텔·일반 식당·기본 투어',    color: 'var(--amber-600)' },
-  { id: 'luxury',   emoji: '🥂', label: '럭셔리',    desc: '5성 호텔·고급 식당·프라이빗 투어',  color: 'var(--pink-600)' },
+export const STYLES: { id: Style; label: string; desc: string; color: string }[] = [
+  { id: 'backpack', label: '배낭여행',  desc: '호스텔·로컬 식당·대중교통',         color: 'var(--teal-600)' },
+  { id: 'middle',   label: '중간',      desc: '3~4성 호텔·일반 식당·기본 투어',    color: 'var(--amber-600)' },
+  { id: 'luxury',   label: '럭셔리',    desc: '5성 호텔·고급 식당·프라이빗 투어',  color: 'var(--pink-600)' },
 ]
 
-export const SEASONS: { id: Season; emoji: string; label: string }[] = [
-  { id: 'low',  emoji: '🍂', label: '비수기 (4·5·9·10·11월)' },
-  { id: 'high', emoji: '☀️', label: '성수기 (7·8·12·1월·연휴)' },
+export const SEASONS: { id: Season; label: string }[] = [
+  { id: 'low',  label: '비수기 (4·5·9·10·11월)' },
+  { id: 'high', label: '성수기 (7·8·12·1월·연휴)' },
 ]
 
 export const AIRLINES: { id: Airline; label: string; desc: string }[] = [
@@ -235,7 +234,6 @@ export interface BudgetInputs {
 /** 항목별 총액 (만원) */
 export interface ItemBreakdown {
   id: string
-  emoji: string
   label: string
   perPerson: number    // 1인 합계
   total: number        // 인원 합계
@@ -250,15 +248,15 @@ export function calcBudget(inp: BudgetInputs): { items: ItemBreakdown[]; subTota
   const nights = Math.max(0, days - 1)
 
   const items: ItemBreakdown[] = [
-    { id: 'flight',    emoji: '✈️', label: '항공권',     perPerson: inp.flight,                total: inp.flight * people,                  isPerson: true,  color: 'var(--cyan-600)' },
-    { id: 'hotel',     emoji: '🏨', label: `숙박 (${nights}박)`, perPerson: inp.hotel * nights,    total: inp.hotel * nights * people,           isPerson: true,  color: 'var(--orange-600)' },
-    { id: 'food',      emoji: '🍽️', label: '식비',       perPerson: inp.food * days,            total: inp.food * days * people,              isPerson: true,  color: 'var(--amber-600)' },
-    { id: 'transport', emoji: '🚕', label: '교통·투어',  perPerson: inp.transport * days,       total: inp.transport * days * people,         isPerson: true,  color: 'var(--teal-600)' },
-    { id: 'shopping',  emoji: '🛍️', label: '쇼핑',       perPerson: inp.shopping / people,      total: inp.shopping,                          isPerson: false, color: 'var(--pink-600)' },
-    { id: 'ticket',    emoji: '🎟️', label: '입장권·액티비티', perPerson: inp.ticket / people,    total: inp.ticket,                            isPerson: false, color: 'var(--amethyst)' },
-    { id: 'comm',      emoji: '📱', label: '통신·로밍',   perPerson: inp.comm / people,          total: inp.comm,                              isPerson: false, color: 'var(--emerald-600)' },
-    { id: 'insurance', emoji: '🛡️', label: '여행자보험',  perPerson: inp.insurance,              total: inp.insurance * people,                isPerson: true,  color: 'var(--purple-600)' },
-    { id: 'etc',       emoji: '💵', label: '기타',       perPerson: inp.etc / people,           total: inp.etc,                               isPerson: false, color: '#9B9B9B' },
+    { id: 'flight',    label: '항공권',     perPerson: inp.flight,                total: inp.flight * people,                  isPerson: true,  color: 'var(--cyan-600)' },
+    { id: 'hotel',     label: `숙박 (${nights}박)`, perPerson: inp.hotel * nights,    total: inp.hotel * nights * people,           isPerson: true,  color: 'var(--orange-600)' },
+    { id: 'food',      label: '식비',       perPerson: inp.food * days,            total: inp.food * days * people,              isPerson: true,  color: 'var(--amber-600)' },
+    { id: 'transport', label: '교통·투어',  perPerson: inp.transport * days,       total: inp.transport * days * people,         isPerson: true,  color: 'var(--teal-600)' },
+    { id: 'shopping',  label: '쇼핑',       perPerson: inp.shopping / people,      total: inp.shopping,                          isPerson: false, color: 'var(--pink-600)' },
+    { id: 'ticket',    label: '입장권·액티비티', perPerson: inp.ticket / people,    total: inp.ticket,                            isPerson: false, color: 'var(--amethyst)' },
+    { id: 'comm',      label: '통신·로밍',   perPerson: inp.comm / people,          total: inp.comm,                              isPerson: false, color: 'var(--emerald-600)' },
+    { id: 'insurance', label: '여행자보험',  perPerson: inp.insurance,              total: inp.insurance * people,                isPerson: true,  color: 'var(--purple-600)' },
+    { id: 'etc',       label: '기타',       perPerson: inp.etc / people,           total: inp.etc,                               isPerson: false, color: 'var(--muted)' },
   ]
 
   const subTotal = items.reduce((s, it) => s + it.total, 0)
@@ -273,7 +271,6 @@ export function calcBudget(inp: BudgetInputs): { items: ItemBreakdown[]; subTota
 /** 도시·스타일 평균과 비교 */
 export interface DiagnosisItem {
   id: string
-  emoji: string
   label: string
   user: number          // 본인 1인 단위
   avg: number           // 평균 1인 단위
@@ -286,11 +283,11 @@ export function diagnose(inp: BudgetInputs): DiagnosisItem[] {
   const sty = city.styles[inp.style]
   const days = Math.max(1, inp.days)
 
-  const items: { id: string; emoji: string; label: string; user: number; avg: number }[] = [
-    { id: 'hotel',     emoji: '🏨', label: '숙박 (1박/인)',      user: inp.hotel,         avg: Math.round(sty.hotel * SEASON_HOTEL_MUL[inp.season] * 10) / 10 },
-    { id: 'food',      emoji: '🍽️', label: '식비 (1일/인)',      user: inp.food,          avg: sty.food },
-    { id: 'transport', emoji: '🚕', label: '교통+투어 (1일/인)', user: inp.transport,     avg: sty.transport },
-    { id: 'flight',    emoji: '✈️', label: '항공권 (왕복/인)',   user: inp.flight,        avg: getFlight(city.region, inp.airline, inp.season) },
+  const items: { id: string; label: string; user: number; avg: number }[] = [
+    { id: 'hotel',     label: '숙박 (1박/인)',      user: inp.hotel,         avg: Math.round(sty.hotel * SEASON_HOTEL_MUL[inp.season] * 10) / 10 },
+    { id: 'food',      label: '식비 (1일/인)',      user: inp.food,          avg: sty.food },
+    { id: 'transport', label: '교통+투어 (1일/인)', user: inp.transport,     avg: sty.transport },
+    { id: 'flight',    label: '항공권 (왕복/인)',   user: inp.flight,        avg: getFlight(city.region, inp.airline, inp.season) },
   ]
 
   return items.map((it) => {

@@ -15,8 +15,8 @@
 .disclaimer strong { color: var(--red-600); }
 
 .warnBox {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.30);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 15px;
@@ -24,7 +24,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.warnBox strong { color: var(--red-600); }
+.warnBox strong { color: var(--danger); }
 
 .infoBox {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
@@ -49,7 +49,8 @@
   padding: 5px;
 }
 @media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰: 3칸 두 줄(3+2) — 예전 2칸 세 줄. '종합과세 경계'가 360px에서 한 칸에 들어간다 (2026-12) */
+@media (max-width: 480px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tabBtn { white-space: nowrap; } }
 .tabBtn {
   background: transparent;
   border: none;
@@ -171,7 +172,7 @@
 .optionRow4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .optionRow5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 @media (max-width: 540px) {
-  .optionRow4, .optionRow5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .optionRow5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .optionBtn {
   background: var(--bg3);
@@ -485,14 +486,14 @@
   min-width: 0;
 }
 .assetRow > * { min-width: 0; }
+/* 휴대폰: 삭제 버튼을 이름 줄 끝으로 — 자산마다 네 줄 → 세 줄 (휴대폰 입력 줄이기 2026-12) */
 @media (max-width: 720px) {
   .assetRow {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
     grid-template-areas:
-      'name name'
-      'amount yield'
-      'freq tax'
-      'delete delete';
+      'name name name delete'
+      'amount amount yield yield'
+      'freq freq tax tax';
     gap: 6px;
     padding: 10px;
     background: var(--bg3);
@@ -505,7 +506,7 @@
   .assetRow > *:nth-child(3) { grid-area: yield; }
   .assetRow > *:nth-child(4) { grid-area: freq; }
   .assetRow > *:nth-child(5) { grid-area: tax; }
-  .assetRow > *:nth-child(6) { grid-area: delete; justify-self: end; width: 100%; }
+  .assetRow > *:nth-child(6) { grid-area: delete; width: 44px; height: 44px; }
 }
 
 .assetSelect {
@@ -670,4 +671,46 @@
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── 카드 하나 안의 구분 섹션 + 머리 오른쪽 값 (휴대폰 입력 줄이기 2026-12) ─── */
+.sec {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+.secHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.secHead .cardLabel { margin-bottom: 0; }
+.headVal { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.headVal strong { color: var(--accent-ink); font-weight: 700; }
+/* 짧은 숫자 두 칸 — 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pair .cardLabel { margin-bottom: 8px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .cardLabel { margin-bottom: 10px; }
+  /* 빠른 선택 칩: 한 줄 같은 폭 칸 (예전 줄바꿈으로 두 줄) */
+  .presetGrid2, .presetGrid5, .presetGrid6 { display: grid; gap: 6px; }
+  .presetGrid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presetGrid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .presetGrid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .presetGrid5 > button, .presetGrid6 > button { padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+}
+
+/* 표 — 가로 스크롤 표의 머리·값은 한 줄(좁은 칸에서 '연 배당 (세후)'·'7% (주의)'가 두 줄로 넘치던 것),
+   두 칸짜리 누진세율 표는 360px에 그대로 들어가 min-width를 풀어 스크롤을 없앤다 (2026-12) */
+.compareTable th, .compareTable td { white-space: nowrap; }
+.compareTable.compareTableFit { min-width: 0; }
+.compareTableFit td, .compareTableFit th { white-space: normal; }
+@media (max-width: 640px) {
+  /* 세 칸 표: 값 칸을 넓게 — '6억 6,666만원'·'~ 5억 3,333만원'이 두 줄로 넘치던 것 */
+  .tableGoal .tableHead, .tableGoal .tableRow { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.35fr); }
+  .tableComp .tableHead, .tableComp .tableRow { grid-template-columns: 64px minmax(0, 0.9fr) minmax(0, 1fr); }
+  .tableComp .tableRow { font-size: 14px; }
 }

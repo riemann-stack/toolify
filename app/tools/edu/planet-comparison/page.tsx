@@ -29,7 +29,7 @@ const yearLabel = (p: Planet) =>
   p.yearDays < 1000 ? `${fmt(p.yearDays, 0)}일` : `${fmt(p.yearDays, 0)}일 (${round(p.yearDays / 365.25, 1)}년)`
 const hoursLabel = (h: number) => (h >= 48 ? `${fmt(round(h / 24, 1), 1)}일` : `${round(h, 1)}시간`)
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', whiteSpace: 'nowrap' }
 const zebra = (i: number): React.CSSProperties => ({ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' })
 
@@ -129,12 +129,12 @@ export default function PlanetComparisonPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>무게(W)</span> = <span style={{ color: 'var(--muted)' }}>질량(m)</span> × <span style={{ color: 'var(--muted)' }}>중력 가속도(g)</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>지구에서 75kg → 무게 75 × 9.81 = <strong style={{ color: 'var(--text)' }}>736 N</strong></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>화성에서는 75 × 3.70 = <strong style={{ color: 'var(--text)' }}>277 N</strong> → 체중계는 <strong style={{ color: 'var(--text)' }}>28.3kg</strong>을 가리킴</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>지구에서 75kg → 무게 75 × 9.81 = <strong style={{ color: 'var(--text)' }}>736 N</strong></div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>화성에서는 75 × 3.70 = <strong style={{ color: 'var(--text)' }}>277 N</strong> → 체중계는 <strong style={{ color: 'var(--text)' }}>28.3kg</strong>을 가리킴</div>
           </div>
           <div className="tableScroll" style={{ marginTop: 12 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
-              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 12, color: 'var(--muted)', paddingTop: 8 }}>
+              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
                 질량 {REF_KG}kg · 지구 제자리 점프 50cm 기준. 도구와 같은 표면중력비(NASA)로 계산했습니다.
               </caption>
               <thead>
@@ -256,7 +256,7 @@ export default function PlanetComparisonPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['행성', '온도 범위', '평균', '특징'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i <= 2 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i <= 2 ? 'right' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -303,7 +303,7 @@ export default function PlanetComparisonPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${c.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{c.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{c.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -327,12 +327,12 @@ export default function PlanetComparisonPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/unit/converter',      icon: '📐', name: '단위 변환기',         desc: '길이·무게·시간 등 14종 통합 변환' },
-              { href: '/tools/edu/cosmic-calendar', icon: '🌌', name: '코스믹 캘린더',       desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/edu/sound-speed',     icon: '🔊', name: '음속 계산기',         desc: '천둥·번개 거리·소리 도달 시간' },
-              { href: '/tools/date/age',            icon: '🎂', name: '만 나이 계산기',      desc: '법 개정 기준 만 나이' },
-              { href: '/tools/unit/area',           icon: '🏠', name: '평수 변환기',         desc: '아파트 면적 단위 변환' },
-              { href: '/tools/edu',                 icon: '🔬', name: '교육·학습 카테고리',  desc: '추가 교육 도구 더보기' },
+              { href: '/tools/unit/converter',      name: '단위 변환기',         desc: '길이·무게·시간 등 14종 통합 변환' },
+              { href: '/tools/edu/cosmic-calendar', name: '코스믹 캘린더',       desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/edu/sound-speed',     name: '음속 계산기',         desc: '천둥·번개 거리·소리 도달 시간' },
+              { href: '/tools/date/age',            name: '만 나이 계산기',      desc: '법 개정 기준 만 나이' },
+              { href: '/tools/unit/area',           name: '평수 변환기',         desc: '아파트 면적 단위 변환' },
+              { href: '/tools/edu',                 name: '교육·학습 카테고리',  desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -347,9 +347,8 @@ export default function PlanetComparisonPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

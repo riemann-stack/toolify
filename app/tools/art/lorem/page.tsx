@@ -88,15 +88,14 @@ export default function LoremPage() {
           <h2 className="g-h2">6가지 탭 활용 가이드</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px' }}>
             {[
-              { icon: '📝', title: '문단', desc: '5단계 길이(아주 짧게~매우 길게) × 9가지 톤의 한글 문단. 영문은 고전 Lorem Ipsum(톤 무관). 1~20문단.' },
-              { icon: '🎨', title: 'UI 요소', desc: '타이틀·서브타이틀·버튼·카드 제목·상품명·리뷰·댓글·알림·에러·빈 상태·온보딩·가격 플랜·FAQ 질문/답변 19종.' },
-              { icon: '📊', title: 'JSON 더미 데이터', desc: '회원·상품·주문·리뷰·게시글·거래·댓글·이벤트·주소·할일 10종 × JSON/JSONL/CSV/YAML/Markdown/HTML/JSX/TS 8개 포맷.' },
-              { icon: '🃏', title: '카드 UI 목업', desc: '상품·아티클·프로필 3가지 스타일로 실제 카드를 시각적으로 렌더링. 그대로 스크린샷 가능.' },
-              { icon: '✍️', title: 'UX 라이팅', desc: '로그인 실패·결제 실패·삭제 확인·빈 상태 등 5가지 시나리오를 톤별로 자동 작성. 제목·본문·버튼 카피 한 세트.' },
-              { icon: '📏', title: '길이 테스트', desc: '5단계 길이 샘플 + truncate 1·2·3줄 비교 + 띄어쓰기 없는 한글, URL, 이모지 등 오버플로 케이스 박스.' },
+              { title: '문단', desc: '5단계 길이(아주 짧게~매우 길게) × 9가지 톤의 한글 문단. 영문은 고전 Lorem Ipsum(톤 무관). 1~20문단.' },
+              { title: 'UI 요소', desc: '타이틀·서브타이틀·버튼·카드 제목·상품명·리뷰·댓글·알림·에러·빈 상태·온보딩·가격 플랜·FAQ 질문/답변 19종.' },
+              { title: 'JSON 더미 데이터', desc: '회원·상품·주문·리뷰·게시글·거래·댓글·이벤트·주소·할일 10종 × JSON/JSONL/CSV/YAML/Markdown/HTML/JSX/TS 8개 포맷.' },
+              { title: '카드 UI 목업', desc: '상품·아티클·프로필 3가지 스타일로 실제 카드를 시각적으로 렌더링. 그대로 스크린샷 가능.' },
+              { title: 'UX 라이팅', desc: '로그인 실패·결제 실패·삭제 확인·빈 상태 등 5가지 시나리오를 톤별로 자동 작성. 제목·본문·버튼 카피 한 세트.' },
+              { title: '길이 테스트', desc: '5단계 길이 샘플 + truncate 1·2·3줄 비교 + 띄어쓰기 없는 한글, URL, 이모지 등 오버플로 케이스 박스.' },
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px' }}>
-                <div style={{ fontSize: '22px', marginBottom: '8px' }}>{item.icon}</div>
                 <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '6px' }}>{item.title}</p>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, overflowWrap: 'anywhere' }}>{item.desc}</p>
               </div>
@@ -126,7 +125,7 @@ export default function LoremPage() {
               { tone: '게임', sample: '전투 시작!' },
             ].map((t, i) => (
               <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 12px', textAlign: 'center' }}>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '4px' }}>{t.tone}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '4px' }}>{t.tone}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>{t.sample}</p>
               </div>
             ))}
@@ -168,7 +167,7 @@ export default function LoremPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '4px' }}>{c.case}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.why}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.why}</p>
               </div>
             ))}
           </div>
@@ -236,7 +235,7 @@ export default function LoremPage() {
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>
               &quot;1500년대에 어느 무명 인쇄공이 활자 견본용으로 만들었다&quot;는 유명한 이야기는 매클린톡 본인의 미확인 회고가 출처였습니다. 정작 본인도 그 옛 견본집을 다시 찾지 못했고, 확실히 추적된 가장 오래된 사용은 <strong style={{ color: 'var(--text)' }}>1966년 Letraset 전사(레터링) 시트</strong>라고 인정했습니다. 통설의 진원지였던 lipsum.com조차 최근 이 서술을 공식 개정해(2026-07 확인 기준), 지금은 1966년 Letraset이 런던 세인트브라이드 인쇄도서관 사서 제임스 모즐리(James Mosley)와 함께 1914년판 키케로 번역본을 재배열해 만들었다는 설명으로 바뀌었습니다(모즐리가 직접 재배열까지 했는지 자문에 그쳤는지는 자료마다 서술이 다릅니다). 한국어 웹 상당수에는 아직 옛 &apos;1500년대&apos; 서술이 그대로 남아 있습니다. 이후 1980년대 후반 Aldus PageMaker에 더미 텍스트로 실리면서 데스크톱 출판과 함께 업계 표준으로 굳어졌습니다.
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.8, marginTop: '10px', paddingTop: '10px', borderTop: '1px solid var(--border)' }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, marginTop: '10px', paddingTop: '10px', borderTop: '1px solid var(--border)' }}>
               <strong style={{ color: 'var(--text)' }}>어디까지가 확인된 사실인가</strong> — 실제 Letraset 견본 시트 스캔은 <a href="https://commons.wikimedia.org/wiki/File:Letraset_Lorem_Ipsum.jpg" style={{ color: 'var(--accent-ink)', textDecoration: 'underline' }} target="_blank" rel="noopener nofollow">위키미디어 공용에 1점(품번 PM169)</a> 공개돼 있지만, 제작 연도가 &lsquo;1970년경(불확실)&rsquo;으로만 적혀 있어 <strong style={{ color: 'var(--text)' }}>1966년을 직접 증명하지는 못합니다</strong>. 1966년이라는 연도와 모즐리의 관여는 Letraset 초기 디자이너 데이브 페리(Dave Farey)의 회고에 기대고 있으며, 당시 사내 문서가 공개된 것은 아닙니다. PageMaker에 실린 정확한 버전·연도도 자료마다 엇갈려(1985년 초판설·1987년설·3.0/1988년설) 확정할 수 없습니다. 이 문단은 그래서 &lsquo;확인된 물증&rsquo;과 &lsquo;증언&rsquo;을 구분해 적었습니다.
             </p>
           </div>
@@ -244,7 +243,7 @@ export default function LoremPage() {
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, fontStyle: 'italic', marginBottom: '8px' }}>
               &quot;No one rejects, dislikes or avoids pleasure itself, because it is pleasure, but because those who do not know how to pursue pleasure rationally encounter consequences that are extremely painful.&quot;
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
               — H. Rackham 영역(1914년 Loeb판). 자체 번역: &quot;쾌락 그 자체를 거부하거나 싫어하거나 피하는 사람은 없다. 다만 쾌락을 이성적으로 추구할 줄 모르는 이들에게 극심한 고통이라는 결과가 따르기 때문이다.&quot; 쾌락과 고통에 관한 진지한 윤리학 논증이 &apos;의미 없는 채움글&apos;의 원료가 된 셈입니다.
             </p>
           </div>
@@ -359,18 +358,17 @@ export default function LoremPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {[
-              { href: '/tools/art/charcount',     icon: '🔡', name: '글자수 세기',          desc: '공백 포함·제외 실시간 카운트' },
-              { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·유효성 검사' },
-              { href: '/tools/dev/base64',        icon: '🔐', name: 'Base64 인코더/디코더',  desc: '텍스트 ↔ Base64 즉시 변환' },
-              { href: '/tools/art/color',         icon: '🎨', name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 즉시 변환' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',         desc: 'px·rem·clamp() 변환' },
-              { href: '/tools/dev/number-base',   icon: '🔢', name: '진법 변환기',           desc: '2·8·10·16진 + 비트 시각화' },
+              { href: '/tools/art/charcount',     name: '글자수 세기',          desc: '공백 포함·제외 실시간 카운트' },
+              { href: '/tools/dev/json',          name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·유효성 검사' },
+              { href: '/tools/dev/base64',        name: 'Base64 인코더/디코더',  desc: '텍스트 ↔ Base64 즉시 변환' },
+              { href: '/tools/art/color',         name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 즉시 변환' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',         desc: 'px·rem·clamp() 변환' },
+              { href: '/tools/dev/number-base',   name: '진법 변환기',           desc: '2·8·10·16진 + 비트 시각화' },
             ].map((tool, i) => (
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

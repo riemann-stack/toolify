@@ -94,7 +94,7 @@ export default function KinshipPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['관계', '호칭어 (부를 때)', '지칭어 (남에게)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -136,7 +136,7 @@ export default function KinshipPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['관계 경로', '화자', '호칭어', '지칭어', '촌수', '민법상 친족'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -148,7 +148,7 @@ export default function KinshipPage() {
                     <td style={{ padding: '9px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row.call}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted-strong)' }}>{row.ref}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 700, whiteSpace: 'nowrap' }}>{row.chon}</td>
-                    <td style={{ padding: '9px 12px', color: 'var(--muted-strong)', fontSize: 12 }}>{row.legal}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--muted-strong)', fontSize: 13 }}>{row.legal}</td>
                   </tr>
                 ))}
               </tbody>
@@ -168,7 +168,7 @@ export default function KinshipPage() {
           }}>
             <div>부모 ↔ 자식 = <strong style={{ color: 'var(--accent-ink)' }}>1촌</strong></div>
             <div>공통 조상까지 <span style={{ color: 'var(--accent-ink)' }}>올라간 수</span> + <span style={{ color: 'var(--accent-ink)' }}>내려온 수</span> = 촌수</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>
               형제 = 나→부모(1) + 부모→형제(1) = 2촌<br />
               사촌 = 나→조부모(2) + 조부모→사촌(2) = 4촌<br />
               당숙 = 나→증조(3) + 증조→당숙(2) = 5촌
@@ -194,7 +194,7 @@ export default function KinshipPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', '범위', '민법'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -226,7 +226,7 @@ export default function KinshipPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['관계', '호칭', '한자 지칭', '촌수'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i >= 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i >= 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -284,7 +284,7 @@ export default function KinshipPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 시가 쪽 동서 서열은 <strong style={{ color: 'var(--text)' }}>남편 형제의 서열</strong>, 처가 쪽 동서 서열은
             {' '}<strong style={{ color: 'var(--text)' }}>나이</strong>를 따르는 것이 표준 언어 예절의 안내입니다.
           </p>
@@ -320,12 +320,12 @@ export default function KinshipPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/age',    icon: '🎂', name: '나이 계산기',       desc: '만 나이·세는 나이·띠·전통 나이 호칭' },
-              { href: '/tools/life/zodiac', icon: '🐯', name: '띠·별자리 계산기',   desc: '가족 띠 비교·궁합까지' },
-              { href: '/tools/date/lunar',  icon: '🌙', name: '양력↔음력 변환기',  desc: '제사·명절 날짜 계산' },
-              { href: '/tools/date/dday',   icon: '📅', name: 'D-day 계산기',      desc: '명절·가족 행사 카운트다운' },
-              { href: '/tools/life/gift-money', icon: '💌', name: '경조사비 가이드', desc: '관계별 축의금·부의금 적정선' },
-              { href: '/tools/life',        icon: '🍀', name: '생활·일상 카테고리', desc: '더 많은 생활 도구' },
+              { href: '/tools/date/age',    name: '나이 계산기',       desc: '만 나이·세는 나이·띠·전통 나이 호칭' },
+              { href: '/tools/life/zodiac', name: '띠·별자리 계산기',   desc: '가족 띠 비교·궁합까지' },
+              { href: '/tools/date/lunar',  name: '양력↔음력 변환기',  desc: '제사·명절 날짜 계산' },
+              { href: '/tools/date/dday',   name: 'D-day 계산기',      desc: '명절·가족 행사 카운트다운' },
+              { href: '/tools/life/gift-money', name: '경조사비 가이드', desc: '관계별 축의금·부의금 적정선' },
+              { href: '/tools/life',        name: '생활·일상 카테고리', desc: '더 많은 생활 도구' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -336,9 +336,8 @@ export default function KinshipPage() {
                   textDecoration: 'none', transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

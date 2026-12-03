@@ -276,16 +276,15 @@ export default function JetLagPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',      emoji: '📅', name: 'D-Day 계산기', desc: '여행 출발 D-day·기간' },
-              { href: '/tools/life/pomodoro',  emoji: '🍅', name: '뽀모도로 타이머',   desc: '기내 활동 루틴' },
-              { href: '/tools/date/age',       emoji: '🎂', name: '만 나이 계산기',    desc: '여권 만료 확인용' },
-              { href: '/tools/date/lunar',     emoji: '🌙', name: '음양력 변환기',     desc: '여행지 명절 확인' },
+              { href: '/tools/date/dday',      name: 'D-Day 계산기', desc: '여행 출발 D-day·기간' },
+              { href: '/tools/life/pomodoro',  name: '뽀모도로 타이머',   desc: '기내 활동 루틴' },
+              { href: '/tools/date/age',       name: '만 나이 계산기',    desc: '여권 만료 확인용' },
+              { href: '/tools/date/lunar',     name: '음양력 변환기',     desc: '여행지 명절 확인' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '22px' }}>{t.emoji}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

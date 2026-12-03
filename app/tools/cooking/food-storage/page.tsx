@@ -49,11 +49,10 @@ export default function FoodStoragePage() {
         이 도구는 <strong style={{ color: 'var(--text)' }}>언제까지 보관할 수 있는지(소비 기한 D-day)</strong>를 다룹니다. 냉동한 식재료를 얼마 만에 녹일 수 있는지는 <Link href="/tools/cooking/thawing" style={{ color: 'var(--accent)' }}>해동 시간 계산기</Link>에서 확인하세요.
       </p>
 
-      {/* ── 면책 조항 (상단) ── */}
-      <div style={{ marginBottom: '40px' }}>
+      {/* ── 면책 조항 (상단) — 접힌 한 줄(계산기 위에서는 open 쓰지 않기: 휴대폰 첫 화면에서 입력이 밀림) ── */}
+      <div style={{ marginBottom: '10px' }}>
         <Disclaimer
           variant="default"
-          open
           sources={[
             { label: '식약처 「식품유형별 소비기한 설정 보고서」 — 식품안전나라 소비기한 자료실', href: 'https://www.foodsafetykorea.go.kr/portal/board/board.do?menu_grp=MENU_NEW01&menu_no=4612' },
             { label: '소비기한 표시제 Q&A — 대한민국 정책브리핑', href: 'https://www.korea.kr/news/healthView.do?newsId=148911057' },
@@ -274,20 +273,19 @@ export default function FoodStoragePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/thawing', icon: '🧊', name: '해동 시간 계산기',  desc: '고기 해동 시간·안전 가이드' },
-              { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기',     desc: '인분별 장보기 분량 가이드' },
-              { href: '/tools/cooking/recipe',  icon: '📐', name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 조정' },
-              { href: '/tools/date/dday',       icon: '📅', name: 'D-day 계산기',          desc: '소비 기한·기념일 D-day' },
+              { href: '/tools/cooking/thawing', name: '해동 시간 계산기',  desc: '고기 해동 시간·안전 가이드' },
+              { href: '/tools/cooking/serving', name: '1인분 분량 계산기',     desc: '인분별 장보기 분량 가이드' },
+              { href: '/tools/cooking/recipe',  name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 조정' },
+              { href: '/tools/date/dday',       name: 'D-day 계산기',          desc: '소비 기한·기념일 D-day' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }} aria-hidden="true">{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

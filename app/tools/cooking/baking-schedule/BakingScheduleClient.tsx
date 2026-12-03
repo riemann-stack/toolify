@@ -2,7 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import s from './baking-schedule.module.css'
 import {
   BREAD_PRESETS, FERMENTATION_MODES, MIXING_METHODS,
@@ -16,6 +16,7 @@ import {
   calcWaterTemp, seasonalWaterGuide,
   type ScheduleResult, type ScheduleStep, type SavedRecipe,
 } from './bakingUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'forward' | 'backward' | 'preset' | 'recipe'
 
@@ -59,7 +60,7 @@ function stepOverlapsSleep(start: Date, end: Date, ss: number, se: number): bool
   }
   return isInSleepWindow(new Date(lastMs), ss, se)
 }
-function findSleepConflicts(steps: { id: string; name: string; emoji: string; startTime: Date; endTime: Date }[], sleepStart: string, sleepEnd: string) {
+function findSleepConflicts(steps: { id: string; name: string; startTime: Date; endTime: Date }[], sleepStart: string, sleepEnd: string) {
   const ss = parseHHMM(sleepStart)
   const se = parseHHMM(sleepEnd)
   return steps.filter(st => isActiveStep(st.id) && stepOverlapsSleep(st.startTime, st.endTime, ss, se))
@@ -198,12 +199,13 @@ type CommonInputsProps = {
   setMixingMethod: (m: MixingMethod) => void
 }
 
-function CommonInputs(p: CommonInputsProps) {
+function CommonInputs(p: CommonInputsProps & { children?: ReactNode }) {
   const tempInfo = getTempInfo(p.roomTempC)
   const presetObj = BREAD_PRESETS.find(b => b.id === p.presetId)
   const presetShortName = presetObj?.name.split(' ')[0] ?? ''
   const builtInCold = !!presetObj?.steps.some(st => st.observationKey === 'cold-proof')
   const supModes = presetObj ? supportedModesOf(presetObj) : FERMENTATION_MODES.map(m => m.id)
+  const selMode = FERMENTATION_MODES.find(m => m.id === p.fermentationMode)
   const tempCls =
     tempInfo.band === 'cold'   ? s.tempCold :
     tempInfo.band === 'normal' ? s.tempNormal :
@@ -212,98 +214,97 @@ function CommonInputs(p: CommonInputsProps) {
 
   return (
     <>
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          빵 종류
+      {/* 입력 카드 한 장 — 빵 종류(한 줄 칩 4칸) → 발효 방식(2×2) → 실내 온도 → 선택 단계 → 수면 시간 → 시작/완성 시간(children) */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <div className={s.secHead}>
+          <span className={s.secLabel} id="bs-lbl-bread">빵 종류</span>
           <span className={s.cardLabelHint}>8가지 표준 일정</span>
-        </label>
-        <div className={s.breadGrid}>
+        </div>
+        <div className={s.breadChipGrid} role="group" aria-labelledby="bs-lbl-bread">
           {BREAD_PRESETS.map(bp => (
-            <button key={bp.id} className={`${s.breadCard} ${p.presetId === bp.id ? s.breadCardActive : ''}`}
+            <button key={bp.id} type="button" className={`${s.breadChip} ${p.presetId === bp.id ? s.breadChipActive : ''}`}
               onClick={() => p.setPresetId(bp.id)} aria-pressed={p.presetId === bp.id}>
-              <div className={s.breadCardEmoji}>{bp.icon}</div>
-              <div className={s.breadCardName}>{bp.name.split(' ')[0]}</div>
-              <div className={s.breadCardMeta}>약 {bp.totalTimeHours}시간</div>
-              <span className={`${s.diffBadge} ${diffBadgeClass(bp.difficulty)}`}>{bp.difficulty}</span>
+              {bp.name.split(' ')[0]}
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={s.card}>
-        <label className={s.cardLabel}>발효 방식</label>
-        <div className={s.fermRow}>
-          {FERMENTATION_MODES.map(m => {
-            const supported = supModes.includes(m.id)
-            return (
-              <button key={m.id} className={`${s.fermBtn} ${p.fermentationMode === m.id ? s.fermActive : ''}`}
-                onClick={() => p.setFermentationMode(m.id)} aria-pressed={p.fermentationMode === m.id}
-                disabled={!supported} style={supported ? undefined : { opacity: 0.45, cursor: 'not-allowed' }}>
-                <strong>{m.name}</strong>
-                <small>{m.desc}</small>
-              </button>
-            )
-          })}
-        </div>
-        {presetObj?.modeNote && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            💡 {presetObj.modeNote}
+        {presetObj && (
+          <p className={s.selLine}>
+            <b>{presetObj.name}</b> · 약 {presetObj.totalTimeHours}시간
+            <span className={`${s.diffBadge} ${diffBadgeClass(presetObj.difficulty)}`}>{presetObj.difficulty}</span>
           </p>
         )}
-        {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            💡 <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
-          </p>
-        )}
-      </div>
 
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          실내 온도
-          <span className={s.cardLabelHint}>1차·2차 발효 시간 보정</span>
-        </label>
-        <div className={s.tempBox}>
-          <div className={s.tempRow}>
-            <span className={s.tempLabelMin}>16℃</span>
-            <input type="range" className={s.tempSlider} min={16} max={32} step={1}
-              value={p.roomTempC} onChange={e => p.setRoomTempC(Number(e.target.value))}
-              aria-label="실내 온도 (℃)" />
-            <span className={s.tempValue}>{p.roomTempC}℃</span>
+        <div className={s.sec}>
+          <span className={s.secLabel} id="bs-lbl-ferm">발효 방식</span>
+          <div className={s.fermRow} role="group" aria-labelledby="bs-lbl-ferm">
+            {FERMENTATION_MODES.map(m => {
+              const supported = supModes.includes(m.id)
+              return (
+                <button key={m.id} type="button" className={`${s.fermBtn} ${p.fermentationMode === m.id ? s.fermActive : ''}`}
+                  onClick={() => p.setFermentationMode(m.id)} aria-pressed={p.fermentationMode === m.id}
+                  disabled={!supported} style={supported ? undefined : { opacity: 0.45, cursor: 'not-allowed' }}>
+                  {m.name}
+                </button>
+              )
+            })}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-            <span className={s.tempLabelMin}>차가움</span>
+          {selMode && (
+            <p className={s.selLine}><b>{selMode.name}</b> · {selMode.desc}</p>
+          )}
+          {presetObj?.modeNote && (
+            <p className={s.secNote}>
+              {presetObj.modeNote}
+            </p>
+          )}
+          {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
+            <p className={s.secNote}>
+              <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
+            </p>
+          )}
+        </div>
+
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <label className={s.secLabel} htmlFor="bs-room-temp">실내 온도</label>
+            <span className={s.secValue}>{p.roomTempC}℃</span>
+          </div>
+          <input id="bs-room-temp" type="range" className={s.tempSlider} min={16} max={32} step={1}
+            value={p.roomTempC} onChange={e => p.setRoomTempC(Number(e.target.value))}
+            aria-valuetext={`${p.roomTempC}℃`} />
+          <div className={s.tempScale}>
+            <span className={s.tempLabelMin}>16℃ 차가움</span>
             <span className={s.tempLabelMax}>32℃ 더움</span>
           </div>
           <div className={`${s.tempInfo} ${tempCls}`}>
             <strong>{tempInfo.warning}</strong> · 1차·2차 발효 시간 ×{tempInfo.multiplier}배
           </div>
         </div>
-      </div>
 
-      <div className={s.card}>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={p.includeOptional}
-            onChange={e => p.setIncludeOptional(e.target.checked)} />
-          오토리즈 등 선택적 단계 포함
-        </label>
-      </div>
-
-      {/* 수면 시간 — 야간에 손이 가야 하는 단계 자동 경고 */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>
-          수면 시간
-          <span className={s.cardLabelHint}>이 시간대에 작업이 잡히면 경고합니다</span>
-        </label>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
-            value={p.sleepStart} onChange={e => p.setSleepStart(e.target.value)} aria-label="취침 시각" />
-          <span style={{ color: 'var(--muted)' }}>~</span>
-          <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
-            value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
-          <span style={{ fontSize: 14, color: 'var(--muted)' }}>
-            💡 야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
-          </span>
+        <div className={s.sec}>
+          <label className={s.toggleLabel}>
+            <input type="checkbox" checked={p.includeOptional}
+              onChange={e => p.setIncludeOptional(e.target.checked)} />
+            오토리즈 등 선택적 단계 포함
+          </label>
         </div>
+
+        {/* 수면 시간 — 야간에 손이 가야 하는 단계 자동 경고 */}
+        <div className={s.sec}>
+          <span className={s.secLabel} id="bs-lbl-sleep">수면 시간</span>
+          <div className={s.sleepRow} role="group" aria-labelledby="bs-lbl-sleep">
+            <input type="time" className={s.dateInput}
+              value={p.sleepStart} onChange={e => p.setSleepStart(e.target.value)} aria-label="취침 시각" />
+            <span style={{ color: 'var(--muted)' }}>~</span>
+            <input type="time" className={s.dateInput}
+              value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
+          </div>
+          <p className={s.secNote}>
+            이 시간대에 작업이 잡히면 경고합니다 · 야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
+          </p>
+        </div>
+
+        {p.children}
       </div>
 
       {/* 고급 옵션 — DDT 토글 */}
@@ -366,7 +367,7 @@ function DDTPanel(p: CommonInputsProps) {
             onChange={e => p.setTargetDoughC(Number(e.target.value) || 25)} />
           {preset?.ddtTargetC !== undefined && (
             <span style={{ fontSize: 13, color: 'var(--muted)' }}>
-              {preset.icon} {preset.name.split(' ')[0]} 권장: {preset.ddtTargetC}℃
+              {preset.name.split(' ')[0]} 권장: {preset.ddtTargetC}℃
             </span>
           )}
         </div>
@@ -431,7 +432,7 @@ function DDTPanel(p: CommonInputsProps) {
       </div>
 
       <div className={s.ddtDisclaimer}>
-        ⚠️ <strong style={{ color: 'var(--text)' }}>마찰열은 믹서 종류·반죽 시간·반죽량에 따라 다릅니다.</strong> 표시값은 일반적 평균이며 첫 반죽 후 실측해 다음 회 보정하세요. <strong style={{ color: 'var(--text)' }}>반죽 온도계 사용을 권장합니다.</strong>
+        <strong style={{ color: 'var(--text)' }}>마찰열은 믹서 종류·반죽 시간·반죽량에 따라 다릅니다.</strong> 표시값은 일반적 평균이며 첫 반죽 후 실측해 다음 회 보정하세요. <strong style={{ color: 'var(--text)' }}>반죽 온도계 사용을 권장합니다.</strong>
       </div>
     </div>
   )
@@ -489,11 +490,10 @@ function TimelineList({ result }: { result: ScheduleResult }) {
             <input type="checkbox" className={s.tlChk} checked={isChecked} onChange={() => toggle(r.idx)}
               aria-label={`${fmtTime(step.startTime)} ${step.name} 완료`} />
             <span className={s.tlTime}>{fmtTime(step.startTime)}</span>
-            <span className={s.tlEmoji}>{step.emoji}</span>
             <span className={s.tlBody}>
               {step.name}
               {step.guide && <small>{step.guide}</small>}
-              {step.warning && <small style={{ color: 'var(--yellow-700)' }}>⚠️ {step.warning}</small>}
+              {step.warning && <small style={{ color: 'var(--yellow-700)' }}>{step.warning}</small>}
             </span>
             <span className={s.tlDuration}>{fmtDuration(step.duration)}</span>
           </div>
@@ -505,13 +505,13 @@ function TimelineList({ result }: { result: ScheduleResult }) {
 
 /* ─── 결과 텍스트로 변환 (복사용) ─── */
 function scheduleToText(result: ScheduleResult, mode: 'forward' | 'backward'): string {
-  const head = `${result.preset.icon} ${result.preset.name} · ${FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 ${result.roomTempC}℃`
+  const head = `${result.preset.name} · ${FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 ${result.roomTempC}℃`
   const meta = mode === 'forward'
     ? `시작: ${fmtDateTimeKo(result.startTime)}\n완성: ${fmtDateTimeKo(result.endTime)}\n총 소요: ${fmtDuration(result.totalMinutes)}`
     : `완성: ${fmtDateTimeKo(result.endTime)}\n시작: ${fmtDateTimeKo(result.startTime)}\n총 소요: ${fmtDuration(result.totalMinutes)}`
   const body = result.steps.map(st => {
     const t = `${st.startTime.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric' })} ${fmtTime(st.startTime)}`
-    return `${t}  ${st.emoji} ${st.name} (${fmtDuration(st.duration)})`
+    return `${t}  ${st.name} (${fmtDuration(st.duration)})`
   }).join('\n')
   return `${head}\n${meta}\n\n${body}\n\n— youtil.kr 제빵 타임라인 계산기`
 }
@@ -541,43 +541,44 @@ function ForwardTab(p: CommonInputsProps) {
 
   return (
     <>
-      <CommonInputs {...p} />
-
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="baking-schedule-time">시작 시간</label>
-        <input id="baking-schedule-time" className={s.dateInput} type="datetime-local" value={startStr}
-          onChange={e => setStartStr(e.target.value)} />
-      </div>
+      <CommonInputs {...p}>
+        <div className={s.sec}>
+          <label className={s.secLabel} htmlFor="baking-schedule-time">시작 시간</label>
+          <input id="baking-schedule-time" className={s.dateInput} type="datetime-local" value={startStr}
+            onChange={e => setStartStr(e.target.value)} />
+        </div>
+      </CommonInputs>
 
       {!result && <div className={s.empty}>시작 시간을 선택하면 일정이 생성됩니다</div>}
 
       {result && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroEmoji}>{result.preset.icon}</div>
-            <div className={s.heroTitle}>{result.preset.name}</div>
-            <div className={s.heroMeta}>
-              {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃ · {result.preset.difficulty}
-            </div>
-            <div className={s.heroTimes}>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>시작</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroTitle}>{result.preset.name}</div>
+              <div className={s.heroMeta}>
+                {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃ · {result.preset.difficulty}
               </div>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>완성 예상</div>
-                <div className={s.heroTimeValue}>
-                  {fmtDateTimeKo(result.endTime)}
-                  {dayDiffLabel(result.startTime, result.endTime) && (
-                    <span className={s.heroDayLabel}>· {dayDiffLabel(result.startTime, result.endTime)}</span>
-                  )}
+              <div className={s.heroTimes}>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>시작</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+                </div>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>완성 예상</div>
+                  <div className={s.heroTimeValue}>
+                    {fmtDateTimeKo(result.endTime)}
+                    {dayDiffLabel(result.startTime, result.endTime) && (
+                      <span className={s.heroDayLabel}>· {dayDiffLabel(result.startTime, result.endTime)}</span>
+                    )}
+                  </div>
                 </div>
               </div>
+              <div className={s.heroTotal}>
+                총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
+              </div>
             </div>
-            <div className={s.heroTotal}>
-              총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           <SleepConflictBanner result={result} sleepStart={p.sleepStart} sleepEnd={p.sleepEnd} />
 
@@ -642,42 +643,43 @@ function BackwardTab(p: CommonInputsProps) {
 
   return (
     <>
-      <CommonInputs {...p} />
-
-      <div className={s.card}>
-        <label className={s.cardLabel} htmlFor="baking-schedule-time-2">완성 시간 (먹고 싶은 시간)</label>
-        <input id="baking-schedule-time-2" className={s.dateInput} type="datetime-local" value={endStr}
-          onChange={e => setEndStr(e.target.value)} />
-      </div>
+      <CommonInputs {...p}>
+        <div className={s.sec}>
+          <label className={s.secLabel} htmlFor="baking-schedule-time-2">완성 시간 (먹고 싶은 시간)</label>
+          <input id="baking-schedule-time-2" className={s.dateInput} type="datetime-local" value={endStr}
+            onChange={e => setEndStr(e.target.value)} />
+        </div>
+      </CommonInputs>
 
       {!result && <div className={s.empty}>완성 시간을 선택하면 시작 시간이 역산됩니다</div>}
 
       {result && (
         <>
-          <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
-            <div className={s.heroEmoji}>{result.preset.icon}</div>
-            <div className={s.heroTitle}>{result.preset.name}</div>
-            <div className={s.heroMeta}>
-              {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃
-            </div>
-            <div className={s.heroTimes}>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>⚠️ 시작해야 할 시간</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
+              <div className={s.heroTitle}>{result.preset.name}</div>
+              <div className={s.heroMeta}>
+                {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃
               </div>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>완성 (목표)</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.endTime)}</div>
+              <div className={s.heroTimes}>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>시작해야 할 시간</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+                </div>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>완성 (목표)</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.endTime)}</div>
+                </div>
+              </div>
+              <div className={s.heroTotal}>
+                총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
               </div>
             </div>
-            <div className={s.heroTotal}>
-              총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           {(isEarlyMorning || isLateNight) && (
             <div className={`${s.tempInfo} ${s.tempDanger}`} style={{ marginTop: 0 }}>
-              {isEarlyMorning ? '⚠️ 새벽 시간 시작이 필요합니다' : '⚠️ 밤늦은 시간 시작이 필요합니다'}.
+              {isEarlyMorning ? '새벽 시간 시작이 필요합니다' : '밤늦은 시간 시작이 필요합니다'}.
               {' '}다른 옵션을 고려하세요:
               <strong> 냉장 발효 활용</strong>(전날 반죽 → 다음날 굽기) 또는
               <strong> 더 단순한 빵</strong>(식빵·포카치아) 또는
@@ -726,7 +728,6 @@ function PresetTab({ onApply }: { onApply: (id: string) => void }) {
           {BREAD_PRESETS.map(bp => (
             <button key={bp.id} className={`${s.breadCard} ${selectedId === bp.id ? s.breadCardActive : ''}`}
               onClick={() => setSelectedId(bp.id)} aria-pressed={selectedId === bp.id}>
-              <div className={s.breadCardEmoji}>{bp.icon}</div>
               <div className={s.breadCardName}>{bp.name.split(' ')[0]}</div>
               <div className={s.breadCardMeta}>약 {bp.totalTimeHours}시간</div>
               <span className={`${s.diffBadge} ${diffBadgeClass(bp.difficulty)}`}>{bp.difficulty}</span>
@@ -737,7 +738,6 @@ function PresetTab({ onApply }: { onApply: (id: string) => void }) {
 
       <div className={s.presetDetail}>
         <div className={s.presetDetailHeader}>
-          <span className={s.presetDetailEmoji}>{preset.icon}</span>
           <div>
             <div className={s.presetDetailName}>{preset.name}</div>
             <div className={s.presetDetailDesc}>{preset.description}</div>
@@ -914,7 +914,7 @@ function RecipeTab({
                 const fm = FERMENTATION_MODES.find(m => m.id === currentSettings.fermentationMode)
                 return (
                   <>
-                    {bp?.icon} <strong>{bp?.name}</strong> · {fm?.name} · 실내 {currentSettings.roomTempC}℃
+                    <strong>{bp?.name}</strong> · {fm?.name} · 실내 {currentSettings.roomTempC}℃
                     {currentSettings.includeOptional ? ' · 선택 단계 포함' : ' · 선택 단계 제외'}
                   </>
                 )
@@ -959,7 +959,7 @@ function RecipeTab({
             return (
               <div key={r.id} className={s.recipeCard}>
                 <div className={s.recipeCardHeader}>
-                  <div className={s.recipeCardTitle}>{bp?.icon} {r.name}</div>
+                  <div className={s.recipeCardTitle}>{r.name}</div>
                 </div>
                 <div className={s.recipeCardMeta}>
                   마지막 수정: {new Date(r.updatedAt).toLocaleDateString('ko-KR')}
@@ -1011,12 +1011,12 @@ function SleepConflictBanner({ result, sleepStart, sleepEnd }: { result: Schedul
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
         {conflicts.map((c, i) => (
           <div key={i} style={{ fontSize: 14, color: 'var(--muted)' }}>
-            · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.emoji} {c.name}
+            · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.name}
           </div>
         ))}
       </div>
       <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
-        💡 권장: <strong style={{ color: 'var(--text)' }}>시작 시간 변경</strong> 또는 <strong style={{ color: 'var(--text)' }}>냉장 발효 모드</strong>로 변환 (전날 반죽 → 다음날 굽기). 수면 중에 능동 단계(폴딩·성형·굽기 등)가 잡히면 휴식이 깨집니다.
+        권장: <strong style={{ color: 'var(--text)' }}>시작 시간 변경</strong> 또는 <strong style={{ color: 'var(--text)' }}>냉장 발효 모드</strong>로 변환 (전날 반죽 → 다음날 굽기). 수면 중에 능동 단계(폴딩·성형·굽기 등)가 잡히면 휴식이 깨집니다.
       </p>
     </div>
   )

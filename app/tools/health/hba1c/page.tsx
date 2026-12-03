@@ -56,12 +56,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/health/bmi', icon: '⚖️', name: 'BMI 계산기', desc: '비만도·정상 체중' },
-  { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
-  { href: '/tools/health/weightloss', icon: '🎯', name: '체중 감량 계산기', desc: '목표까지 기간' },
-  { href: '/tools/cooking/nuts', icon: '🥜', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
-  { href: '/tools/health/blood-alcohol', icon: '🍺', name: '혈중알코올 계산기', desc: '음주 후 BAC' },
-  { href: '/tools/health/caffeine', icon: '☕', name: '카페인 잔존량 트래커', desc: '체내 카페인' },
+  { href: '/tools/health/bmi', name: 'BMI 계산기', desc: '비만도·정상 체중' },
+  { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
+  { href: '/tools/health/weightloss', name: '체중 감량 계산기', desc: '목표까지 기간' },
+  { href: '/tools/cooking/nuts', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
+  { href: '/tools/health/blood-alcohol', name: '혈중알코올 계산기', desc: '음주 후 BAC' },
+  { href: '/tools/health/caffeine', name: '카페인 잔존량 트래커', desc: '체내 카페인' },
 ]
 
 export default function Hba1cPage() {
@@ -100,9 +100,9 @@ export default function Hba1cPage() {
           }}>
             <div><span style={{ color: 'var(--muted)' }}>eAG (mg/dL)</span> = 28.7 × HbA1c − 46.7</div>
             <div><span style={{ color: 'var(--muted)' }}>eAG (mmol/L)</span> = mg/dL ÷ 18</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>예: HbA1c 6.0% → eAG 126mg/dL (7.0mmol/L)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>예: HbA1c 6.0% → eAG 126mg/dL (7.0mmol/L)</div>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ ADAG(A1c-Derived Average Glucose) 연구의 공인 회귀식입니다. eAG는 2~3개월 평균 혈당의 <strong style={{ color: 'var(--text)' }}>추정치</strong>로, 자가혈당 측정값과는 다를 수 있습니다.
           </p>
           <p className="g-p" style={{ marginTop: 14 }}>
@@ -123,7 +123,7 @@ export default function Hba1cPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['HbA1c', 'eAG (mg/dL)', 'eAG (mmol/L)', '구간'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '9px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '9px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -133,19 +133,19 @@ export default function Hba1cPage() {
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 700, fontFamily: 'var(--font-sans)' }}>{r.a1c.toFixed(1)}%</td>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.mg}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted)' }}>{r.mmol.toFixed(1)}</td>
-                    <td style={{ padding: '9px 12px', color: r.band.color, fontSize: 12, fontWeight: 600 }}>{r.band.label}</td>
+                    <td style={{ padding: '9px 12px', color: r.band.color, fontSize: 13, fontWeight: 600 }}>{r.band.label}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 출처: Nathan DM 등, 「Translating the A1C Assay Into Estimated Average Glucose Values」, Diabetes Care 2008;31(8):1473-1478 — 원문 회귀식은 eAG(mg/dL) = 28.7 × A1c − 46.7 (R² = 0.84), mmol/L 직접식은 1.59 × A1c − 2.59입니다. 위 표의 mmol/L은 학회 표 4-1.1과 같은 경로(mg/dL ÷ 18)로 냈기 때문에, 논문의 mmol/L 직접식으로 계산한 값과 일부 행에서 0.1 차이가 납니다(예: 7.0% → 8.6 vs 8.5).
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
             ※ <strong style={{ color: 'var(--text)' }}>같은 수치라도 개인차가 큽니다.</strong> ADAG 연구에서 당화혈색소 8%의 평균 혈당은 183mg/dL이지만 개인별 95% 구간은 147~217mg/dL(8.1~12.1mmol/L)이었습니다. 같은 8%인 사람들 사이에서 실제 평균 혈당이 30mg/dL 이상 벌어질 수 있다는 뜻이라, 표의 eAG는 대표값이지 내 평균 혈당의 확정값이 아닙니다.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
             ※ ADAG는 10개 국제 센터에서 507명(1형당뇨병 268명·2형당뇨병 159명·당뇨병 없는 성인 80명)을 3개월간 추적해 1인당 약 2,700건의 혈당을 측정한 연구지만, 참여자 83%(422명)가 비히스패닉 백인이고 동아시아인은 포함되지 않았습니다. 대한당뇨병학회 지침도 ADAG 연구가 동양인 대상은 아니어서 인종 간 차이가 있을 수 있다고 명시하고 있고, 2026년 7월 현재 한국인 전용 환산식은 공식 지침에 없습니다.
           </p>
         </section>
@@ -169,7 +169,7 @@ export default function Hba1cPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', 'HbA1c', '추정 평균혈당', '공복혈당(참고)'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -189,7 +189,7 @@ export default function Hba1cPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 대한당뇨병학회 2025 진료지침 제9판 표 1-1.1·ADA 2026 기준. 다만 학회의 &lsquo;정상혈당&rsquo; 정의는 8시간 이상 금식 후 혈장포도당 100mg/dL 미만·75g 경구포도당부하 2시간 후 140mg/dL 미만만 규정하고 당화혈색소 항목이 없으므로, 위 표의 &lsquo;정상&rsquo;은 <strong style={{ color: 'var(--text)' }}>당뇨병전단계 기준(5.7%) 미만</strong>이라는 뜻으로 읽어야 정확합니다. 당화혈색소 단독이 아니라 공복혈당·경구당부하검사 등과 함께 의료진이 진단합니다.
           </p>
         </section>
@@ -217,11 +217,11 @@ export default function Hba1cPage() {
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${b.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: b.c, margin: '0 0 6px' }}>{b.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>{b.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75, margin: 0 }}>{b.d}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 국민건강보험공단 일반건강검진의 1차 공통 혈액검사 항목은 혈색소·공복혈당·AST·ALT·γ-GTP·혈청크레아티닌·e-GFR이며 <strong style={{ color: 'var(--text)' }}>당화혈색소는 1차 항목에 없습니다.</strong> 당화혈색소는 당뇨병 의심자의 2차 확진검사(진찰·공복혈당·당화혈색소)에서 실시하므로, 검진 결과지에 당화혈색소가 보이지 않는 경우가 많습니다. 또 학회 지침은 혈색소병증·임신·HIV·혈액투석 등의 조건에서 당화혈색소 검사의 정확도가 떨어질 수 있다고 밝히고 있습니다.
           </p>
         </section>
@@ -238,11 +238,11 @@ export default function Hba1cPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{c.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 일반적인 생활 정보이며, 약물·인슐린 조절은 반드시 의료진과 상의하세요.
           </p>
         </section>
@@ -258,9 +258,8 @@ export default function Hba1cPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

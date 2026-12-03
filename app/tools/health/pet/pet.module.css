@@ -26,6 +26,22 @@
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px 20px; }
 .cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
+/* ── 입력 카드 한 장 (휴대폰 입력 줄이기) — 이름표 왼쪽 64px, 값 오른쪽 ── */
+.inCard { display: flex; flex-direction: column; gap: 10px; }
+.fieldLine { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; }
+.lineLabel { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.sec { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.inCard .ageRow { gap: 8px; }
+.inCard .ageSelect { min-width: 0; padding: 10px 30px 10px 12px; background-position: right 10px center; }
+.inCard .weightRow { margin-bottom: 0; gap: 8px; }
+.inCard .weightInput { font-size: 20px; padding: 8px 12px; }
+.inCard .breedHint { margin-top: -2px; padding-left: 72px; font-size: 13px; }
+.inCard .toggleBtn { min-width: 0; padding: 10px 4px; white-space: nowrap; }
+@media (max-width: 480px) {
+  .card { padding: 16px 14px; }
+  .inCard .breedHint { padding-left: 0; }
+}
+
 /* ── 나이 ── */
 .ageRow { display: flex; gap: 10px; }
 .ageSelect {

@@ -29,7 +29,6 @@ interface SubstituteOption {
 
 interface SubstituteData {
   original: string
-  emoji: string
   category: string
   group: string
   options: SubstituteOption[]
@@ -38,28 +37,28 @@ interface SubstituteData {
 // ──────────────────────────────────────
 // 등급 정보
 // ──────────────────────────────────────
-const GRADE_INFO: Record<Grade, { label: string; icon: string; cardClass: string; badgeClass: string; dotClass: string }> = {
-  perfect: { label: '완벽 대체',    icon: '⭐', cardClass: styles.optionCardPerfect, badgeClass: styles.gradePerfect, dotClass: styles.browseOptionDotPerfect },
-  good:    { label: '훌륭한 대체',  icon: '✅', cardClass: styles.optionCardGood,    badgeClass: styles.gradeGood,    dotClass: styles.browseOptionDotGood },
-  okay:    { label: '가능한 대체',  icon: '🔶', cardClass: styles.optionCardOkay,    badgeClass: styles.gradeOkay,    dotClass: styles.browseOptionDotOkay },
-  caution: { label: '주의 필요',    icon: '⚠️', cardClass: styles.optionCardCaution, badgeClass: styles.gradeCaution, dotClass: styles.browseOptionDotCaution },
+const GRADE_INFO: Record<Grade, { label: string; cardClass: string; badgeClass: string; dotClass: string }> = {
+  perfect: { label: '완벽 대체',    cardClass: styles.optionCardPerfect, badgeClass: styles.gradePerfect, dotClass: styles.browseOptionDotPerfect },
+  good:    { label: '훌륭한 대체',  cardClass: styles.optionCardGood,    badgeClass: styles.gradeGood,    dotClass: styles.browseOptionDotGood },
+  okay:    { label: '가능한 대체',  cardClass: styles.optionCardOkay,    badgeClass: styles.gradeOkay,    dotClass: styles.browseOptionDotOkay },
+  caution: { label: '주의 필요',    cardClass: styles.optionCardCaution, badgeClass: styles.gradeCaution, dotClass: styles.browseOptionDotCaution },
 }
 const GRADE_RANK: Record<Grade, number> = { perfect: 0, good: 1, okay: 2, caution: 3 }
 
 // ──────────────────────────────────────
 // 카테고리 그룹
 // ──────────────────────────────────────
-const GROUPS: { id: string; label: string; emoji: string }[] = [
-  { id: 'fat',     label: '유지방류', emoji: '🧈' },
-  { id: 'dairy',   label: '유제품',   emoji: '🥛' },
-  { id: 'sweet',   label: '감미료',   emoji: '🍯' },
-  { id: 'protein', label: '단백질',   emoji: '🥚' },
-  { id: 'flour',   label: '가루류',   emoji: '🌾' },
-  { id: 'acid',    label: '산미',     emoji: '🍋' },
-  { id: 'season',  label: '양념',     emoji: '🧄' },
-  { id: 'herb',    label: '허브·향신료', emoji: '🌿' },
-  { id: 'plant',   label: '식물성',   emoji: '🥥' },
-  { id: 'korean',  label: '한국 식재료', emoji: '🇰🇷' },
+const GROUPS: { id: string; label: string }[] = [
+  { id: 'fat',     label: '유지방류' },
+  { id: 'dairy',   label: '유제품' },
+  { id: 'sweet',   label: '감미료' },
+  { id: 'protein', label: '단백질' },
+  { id: 'flour',   label: '가루류' },
+  { id: 'acid',    label: '산미' },
+  { id: 'season',  label: '양념' },
+  { id: 'herb',    label: '허브·향신료' },
+  { id: 'plant',   label: '식물성' },
+  { id: 'korean',  label: '한국 식재료' },
 ]
 
 // ──────────────────────────────────────
@@ -96,7 +95,7 @@ function matchPurpose(opt: SubstituteOption, purpose: string): boolean {
 // ──────────────────────────────────────
 const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
   butter: {
-    original: '버터', emoji: '🧈', category: '유지방', group: 'fat',
+    original: '버터', category: '유지방', group: 'fat',
     options: [
       { name: '식물성 오일 (카놀라/포도씨)', ratio: 0.75, substituteUnit: 'ml', ratioNote: '버터 100g → 오일 75ml', grade: 'good', useFor: ['일반 요리', '머핀', '브라우니'], taste: '풍미가 약간 줄어듦', texture: '더 촉촉함, 부드러움', warning: '쿠키나 페이스트리에는 부적합 (모양 유지 X)' },
       { name: '코코넛 오일',                 ratio: 1.0,  ratioNote: '동량 대체 (실온 고체 상태로 사용)',     grade: 'good', useFor: ['베이킹 전반', '쿠키'],     taste: '약간의 코코넛 향',    texture: '버터와 가장 유사' },
@@ -106,7 +105,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   margarine: {
-    original: '마가린', emoji: '🧈', category: '유지방', group: 'fat',
+    original: '마가린', category: '유지방', group: 'fat',
     options: [
       { name: '버터',         ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '더 풍부한 풍미', texture: '동일' },
       { name: '식물성 오일',   ratio: 0.75, substituteUnit: 'ml', grade: 'good', useFor: ['머핀', '브라우니'], taste: '풍미 약함', texture: '더 촉촉' },
@@ -114,7 +113,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   shortening: {
-    original: '쇼트닝', emoji: '🧈', category: '유지방', group: 'fat',
+    original: '쇼트닝', category: '유지방', group: 'fat',
     options: [
       { name: '버터', ratio: 1.0, grade: 'good', useFor: ['쿠키', '파이 크러스트'], taste: '더 풍부한 풍미', texture: '약간 더 무거움', warning: '플레이키한 식감은 약간 줄어듦' },
       { name: '라드 (정제)', ratio: 1.0, grade: 'perfect', useFor: ['파이 크러스트', '비스킷'], taste: '약간의 동물성 풍미', texture: '동일하거나 더 플레이키' },
@@ -122,7 +121,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   lard: {
-    original: '라드', emoji: '🧈', category: '유지방', group: 'fat',
+    original: '라드', category: '유지방', group: 'fat',
     options: [
       { name: '쇼트닝', ratio: 1.0, grade: 'perfect', useFor: ['파이', '비스킷'], taste: '풍미 없음 (라드보다 깔끔)', texture: '동일' },
       { name: '버터',   ratio: 1.0, grade: 'good',    useFor: ['파이', '튀김'],  taste: '더 진한 유지방 풍미', texture: '약간 다름' },
@@ -130,7 +129,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   milk: {
-    original: '우유', emoji: '🥛', category: '유제품', group: 'dairy',
+    original: '우유', category: '유제품', group: 'dairy',
     options: [
       { name: '두유 (무가당)',     ratio: 1.0, grade: 'perfect', useFor: ['거의 모든 용도'], taste: '약간의 콩 풍미', texture: '동일' },
       { name: '아몬드밀크 (무가당)', ratio: 1.0, grade: 'good',    useFor: ['베이킹', '시리얼'], taste: '약한 너트 향',  texture: '약간 묽음' },
@@ -140,7 +139,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   cream: {
-    original: '생크림', emoji: '🥛', category: '유제품', group: 'dairy',
+    original: '생크림', category: '유제품', group: 'dairy',
     options: [
       { name: '우유 + 버터',          ratio: 1.0, ratioNote: '생크림 1컵 = 우유 3/4컵 + 버터 1/4컵 녹여서', grade: 'good', useFor: ['소스', '수프', '카레'], taste: '거의 동일', texture: '거품 안 남, 휘핑용 X', combinedWith: '버터 (생크림 양의 1/4)', warning: '휘핑크림 용도로는 사용 불가' },
       { name: '코코넛 크림',           ratio: 1.0, grade: 'good', useFor: ['카레', '수프', '비건 디저트'], taste: '코코넛 향 강함', texture: '비슷하지만 더 진함' },
@@ -149,7 +148,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   sourCream: {
-    original: '사워크림', emoji: '🥛', category: '유제품', group: 'dairy',
+    original: '사워크림', category: '유제품', group: 'dairy',
     options: [
       { name: '그릭요거트 (플레인)', ratio: 1.0, grade: 'perfect', useFor: ['딥', '드레싱', '베이킹'], taste: '거의 동일', texture: '약간 더 묽음' },
       { name: '크림치즈 + 우유',    ratio: 1.0, ratioNote: '크림치즈 4 : 우유 1 비율로 풀어 사용', combinedWith: '우유 약간', grade: 'good', useFor: ['딥', '소스'], taste: '더 진함', texture: '진함' },
@@ -157,7 +156,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   yogurt: {
-    original: '요거트', emoji: '🥛', category: '유제품', group: 'dairy',
+    original: '요거트', category: '유제품', group: 'dairy',
     options: [
       { name: '사워크림',     ratio: 1.0, grade: 'perfect', useFor: ['딥', '베이킹'], taste: '거의 동일', texture: '약간 진함' },
       { name: '버터밀크',     ratio: 1.0, grade: 'good',    useFor: ['베이킹', '드레싱'], taste: '비슷한 신맛', texture: '훨씬 묽음' },
@@ -165,7 +164,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   creamCheese: {
-    original: '크림치즈', emoji: '🥛', category: '유제품', group: 'dairy',
+    original: '크림치즈', category: '유제품', group: 'dairy',
     options: [
       { name: '마스카포네',           ratio: 1.0, grade: 'perfect', useFor: ['치즈케이크', '디저트'], taste: '더 부드럽고 단맛', texture: '약간 더 부드러움' },
       { name: '리코타치즈 + 그릭요거트', ratio: 1.0, ratioNote: '리코타 1/2 + 그릭요거트 1/2', grade: 'good', useFor: ['치즈케이크', '딥'], taste: '약간 다름', texture: '비슷' },
@@ -173,7 +172,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   sugar: {
-    original: '설탕', emoji: '🍯', category: '감미료', group: 'sweet',
+    original: '설탕', category: '감미료', group: 'sweet',
     options: [
       { name: '꿀',         ratio: 0.75, ratioNote: '설탕 100g → 꿀 75g, 다른 액체 약 13ml 줄이기 (꿀 1컵 340g당 1/4컵)', grade: 'good', useFor: ['머핀', '쿠키', '드레싱'], taste: '꿀 특유의 향', texture: '더 촉촉, 갈색 더 진함', warning: '오븐 온도 약 15°C(25°F) 낮추기 — 꿀이 빨리 갈변' },
       { name: '메이플시럽',  ratio: 0.75, substituteUnit: 'ml', ratioNote: '설탕 100g → 시럽 75ml, 액체 줄이기', grade: 'good', useFor: ['팬케이크', '머핀', '쿠키'], taste: '메이플 향, 풍부함', texture: '약간 더 촉촉' },
@@ -185,7 +184,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   brownSugar: {
-    original: '황설탕', emoji: '🍯', category: '감미료', group: 'sweet',
+    original: '황설탕', category: '감미료', group: 'sweet',
     options: [
       { name: '백설탕 + 당밀',     ratio: 1.0, ratioNote: '백설탕 1컵 + 당밀 1큰술', combinedWith: '당밀 (1컵당 1큰술)', grade: 'perfect', useFor: ['모든 용도'], taste: '거의 동일', texture: '동일' },
       { name: '백설탕',           ratio: 1.0, grade: 'good',    useFor: ['일반 베이킹'], taste: '캐러멜 풍미 없음', texture: '약간 덜 촉촉' },
@@ -194,7 +193,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   honey: {
-    original: '꿀', emoji: '🍯', category: '감미료', group: 'sweet',
+    original: '꿀', category: '감미료', group: 'sweet',
     options: [
       { name: '메이플시럽', ratio: 1.0, grade: 'perfect', useFor: ['거의 모든 용도'], taste: '메이플 향', texture: '동일' },
       { name: '아가베시럽', ratio: 1.0, grade: 'good',    useFor: ['음료', '디저트'], taste: '깔끔한 단맛', texture: '약간 묽음' },
@@ -202,7 +201,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   mapleSyrup: {
-    original: '메이플시럽', emoji: '🍯', category: '감미료', group: 'sweet',
+    original: '메이플시럽', category: '감미료', group: 'sweet',
     options: [
       { name: '꿀',          ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '꿀 향', texture: '동일' },
       { name: '아가베시럽',  ratio: 1.0, grade: 'good',    useFor: ['팬케이크', '음료'], taste: '깔끔한 단맛', texture: '약간 묽음' },
@@ -210,7 +209,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   egg: {
-    original: '계란 (1개)', emoji: '🥚', category: '단백질', group: 'protein',
+    original: '계란 (1개)', category: '단백질', group: 'protein',
     options: [
       { name: '플랙스에그 (아마씨 + 물)', ratio: 1.0, ratioNote: '계란 1개 = 아마씨 1큰술 + 물 3큰술 (5분 불림)', combinedWith: '물 3큰술', grade: 'good', useFor: ['쿠키', '머핀', '비건 베이킹'], taste: '약한 너트향', texture: '약간 더 진한 색' },
       { name: '치아씨드 + 물',           ratio: 1.0, ratioNote: '계란 1개 = 치아씨드 1큰술 + 물 3큰술 (10분 불림)', combinedWith: '물 3큰술', grade: 'good', useFor: ['머핀', '브레드'], taste: '거의 무미', texture: '약간 젤리 같은 질감' },
@@ -221,7 +220,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   flour: {
-    original: '밀가루', emoji: '🌾', category: '가루류', group: 'flour',
+    original: '밀가루', category: '가루류', group: 'flour',
     options: [
       { name: '쌀가루 + 잔탄검',   ratio: 1.0, ratioNote: '쌀가루 1컵 + 잔탄검 1/4작은술 (글루텐프리)', combinedWith: '잔탄검 1/4작은술', grade: 'good', useFor: ['글루텐프리 베이킹'], taste: '약한 쌀 풍미', texture: '약간 푸석함' },
       { name: '아몬드 가루',       ratio: 1.0, ratioNote: '액체를 약간 줄이기', grade: 'good', useFor: ['쿠키', '케이크'], taste: '너트 향', texture: '진한 색·촉촉', warning: '글루텐 없어 부풂이 약함, 부피 감소' },
@@ -230,34 +229,34 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   cakeFlour: {
-    original: '박력분', emoji: '🌾', category: '가루류', group: 'flour',
+    original: '박력분', category: '가루류', group: 'flour',
     options: [
       { name: '중력분 + 콘스타치', ratio: 1.0, ratioNote: '중력분 1컵에서 2큰술 빼고 콘스타치 2큰술 추가', combinedWith: '콘스타치 (1컵당 2큰술)', grade: 'perfect', useFor: ['스폰지케이크', '롤케이크'], taste: '동일', texture: '거의 동일' },
       { name: '중력분만',          ratio: 1.0, grade: 'okay', useFor: ['일반 베이킹'], taste: '동일', texture: '약간 더 단단함' },
     ],
   },
   breadFlour: {
-    original: '강력분', emoji: '🌾', category: '가루류', group: 'flour',
+    original: '강력분', category: '가루류', group: 'flour',
     options: [
       { name: '중력분 + 글루텐가루', ratio: 1.0, ratioNote: '중력분 1컵 + 글루텐가루 1큰술', combinedWith: '글루텐가루 1큰술', grade: 'perfect', useFor: ['빵', '피자도우'], taste: '동일', texture: '동일' },
       { name: '중력분만',           ratio: 1.0, grade: 'okay', useFor: ['포카치아', '간단한 빵'], taste: '동일', texture: '쫄깃함이 약함' },
     ],
   },
   bakingPowder: {
-    original: '베이킹파우더', emoji: '🧁', category: '팽창제', group: 'flour',
+    original: '베이킹파우더', category: '팽창제', group: 'flour',
     options: [
       { name: '베이킹소다 + 산성재료', ratio: 0.25, ratioNote: '베이킹파우더 1작은술 = 베이킹소다 1/4작은술 + 식초/레몬즙 1/2작은술', combinedWith: '식초 또는 레몬즙 1/2작은술', grade: 'good', useFor: ['머핀', '팬케이크'], taste: '거의 동일', texture: '동일', warning: '반드시 산성 재료(식초·레몬즙·요거트)와 함께 사용' },
       { name: '계란 흰자 (휘핑)',     ratio: 0,    ratioNote: '머랭으로 베이킹파우더 일부 대체 가능', grade: 'caution', useFor: ['수플레', '시폰케이크'], taste: '거의 동일', texture: '훨씬 가볍고 부드러움', warning: '대체보다는 보완용. 레시피 변형 필요' },
     ],
   },
   bakingSoda: {
-    original: '베이킹소다', emoji: '🥄', category: '팽창제', group: 'flour',
+    original: '베이킹소다', category: '팽창제', group: 'flour',
     options: [
       { name: '베이킹파우더', ratio: 3.0, ratioNote: '베이킹소다 1작은술 = 베이킹파우더 3작은술', grade: 'okay', useFor: ['일부 베이킹'], taste: '거의 동일', texture: '약간의 차이', warning: '3배를 넣어야 해 쓴맛이 날 수 있고, 레시피 속 산(버터밀크·요거트)이 중화되지 않아 신맛이 남고 색이 옅어짐' },
     ],
   },
   lemonJuice: {
-    original: '레몬즙', emoji: '🍋', category: '산미', group: 'acid',
+    original: '레몬즙', category: '산미', group: 'acid',
     options: [
       { name: '식초 (사과식초/화이트)', ratio: 0.5, ratioNote: '레몬즙 1큰술 = 식초 1/2큰술', grade: 'good', useFor: ['드레싱', '베이킹', '마리네이드'], taste: '레몬 향이 없음', texture: '동일', warning: '맛에서 레몬 향이 핵심인 음식엔 부적합' },
       { name: '라임즙',                ratio: 1.0, grade: 'perfect', useFor: ['거의 모든 용도'], taste: '약간 더 강한 시트러스', texture: '동일' },
@@ -266,14 +265,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   limeJuice: {
-    original: '라임즙', emoji: '🍋', category: '산미', group: 'acid',
+    original: '라임즙', category: '산미', group: 'acid',
     options: [
       { name: '레몬즙',  ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '약간 다른 시트러스', texture: '동일' },
       { name: '식초',    ratio: 0.5, grade: 'okay',    useFor: ['드레싱', '마리네이드'], taste: '시트러스 향 없음', texture: '동일', warning: '향이 중요한 멕시칸 요리엔 부적합' },
     ],
   },
   vinegar: {
-    original: '식초', emoji: '🍋', category: '산미', group: 'acid',
+    original: '식초', category: '산미', group: 'acid',
     options: [
       { name: '레몬즙',     ratio: 2.0, ratioNote: '식초 1큰술 = 레몬즙 2큰술', grade: 'good', useFor: ['드레싱', '소스'], taste: '레몬 향', texture: '동일' },
       { name: '라임즙',     ratio: 2.0, grade: 'good', useFor: ['드레싱'], taste: '시트러스 향', texture: '동일' },
@@ -281,14 +280,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   gingerPaste: {
-    original: '다진생강', emoji: '🧄', category: '양념', group: 'season',
+    original: '다진생강', category: '양념', group: 'season',
     options: [
       { name: '생강가루',         ratio: 0.08, ratioNote: '다진생강 1큰술 = 생강가루 1/4 작은술', grade: 'good', useFor: ['베이킹', '드레싱'], taste: '약간 다른 풍미', texture: '식감 없음' },
       { name: '생강 (생, 으깬 것)', ratio: 1.0, grade: 'perfect', useFor: ['모든 요리'], taste: '신선하고 더 매운', texture: '동일' },
     ],
   },
   basil: {
-    original: '바질 (생)', emoji: '🌿', category: '허브', group: 'herb',
+    original: '바질 (생)', category: '허브', group: 'herb',
     options: [
       { name: '말린 바질', ratio: 0.33, ratioNote: '생 바질 1큰술 = 말린 바질 1작은술', grade: 'good', useFor: ['파스타', '소스'], taste: '풍미 약함', texture: '식감 없음' },
       { name: '오레가노 + 민트', ratio: 1.0, grade: 'okay', useFor: ['이탈리안 요리'], taste: '약간 다른 향', texture: '동일' },
@@ -296,7 +295,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   parsley: {
-    original: '파슬리 (생)', emoji: '🌿', category: '허브', group: 'herb',
+    original: '파슬리 (생)', category: '허브', group: 'herb',
     options: [
       { name: '말린 파슬리', ratio: 0.33, ratioNote: '생 파슬리 1큰술 = 말린 파슬리 1작은술', grade: 'good', useFor: ['수프', '드레싱'], taste: '풍미 약함', texture: '식감 없음' },
       { name: '실란트로(고수)', ratio: 1.0, grade: 'okay', useFor: ['장식', '샐러드'], taste: '강한 향, 호불호 큼', texture: '동일' },
@@ -304,14 +303,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   oregano: {
-    original: '오레가노', emoji: '🌿', category: '허브', group: 'herb',
+    original: '오레가노', category: '허브', group: 'herb',
     options: [
       { name: '바질 + 타임', ratio: 1.0, grade: 'good', useFor: ['이탈리안 요리'], taste: '비슷한 허브 향', texture: '동일' },
       { name: '마조람',     ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '매우 비슷', texture: '동일' },
     ],
   },
   pepper: {
-    original: '후추 (검정)', emoji: '🌿', category: '향신료', group: 'herb',
+    original: '후추 (검정)', category: '향신료', group: 'herb',
     options: [
       { name: '백후추',     ratio: 1.0, grade: 'good',  useFor: ['하얀 소스', '수프'], taste: '비슷, 약간 흙맛', texture: '비슷' },
       { name: '핑크페퍼콘', ratio: 1.0, grade: 'okay', useFor: ['장식', '샐러드'], taste: '과일 향, 매운맛 약함', texture: '동일' },
@@ -319,7 +318,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   coconutMilk: {
-    original: '코코넛밀크', emoji: '🥥', category: '식물성', group: 'plant',
+    original: '코코넛밀크', category: '식물성', group: 'plant',
     options: [
       { name: '코코넛 크림 + 물',  ratio: 1.0, ratioNote: '코코넛 크림 1/2 + 물 1/2', combinedWith: '같은 양의 물', grade: 'perfect', useFor: ['카레', '디저트'], taste: '동일', texture: '동일' },
       { name: '두유 + 코코넛 오일', ratio: 1.0, ratioNote: '두유 1컵 + 코코넛 오일 1큰술', combinedWith: '코코넛 오일 1큰술', grade: 'good', useFor: ['카레', '베이킹'], taste: '코코넛 향 약함', texture: '비슷' },
@@ -327,7 +326,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   soyMilk: {
-    original: '두유', emoji: '🥥', category: '식물성', group: 'plant',
+    original: '두유', category: '식물성', group: 'plant',
     options: [
       { name: '아몬드밀크', ratio: 1.0, grade: 'perfect', useFor: ['거의 모든 용도'], taste: '너트 향', texture: '약간 묽음' },
       { name: '귀리밀크',   ratio: 1.0, grade: 'perfect', useFor: ['거의 모든 용도'], taste: '단맛 약간', texture: '크리미함' },
@@ -335,7 +334,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   almondMilk: {
-    original: '아몬드밀크', emoji: '🥥', category: '식물성', group: 'plant',
+    original: '아몬드밀크', category: '식물성', group: 'plant',
     options: [
       { name: '두유',     ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '콩 풍미', texture: '약간 진함' },
       { name: '귀리밀크', ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '단맛', texture: '크리미함' },
@@ -344,7 +343,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
   },
   // ─── 한국 식재료 (NEW, 14종) ───
   sesameOil: {
-    original: '참기름', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '참기름', category: '한국 식재료', group: 'korean',
     options: [
       { name: '들기름',          ratio: 1.0, grade: 'perfect', useFor: ['나물·비빔·미역국'], taste: '비슷·들깨 향 ↑', texture: '동일', warning: '오메가3 ↑ 건강' },
       { name: '땅콩기름',        ratio: 1.0, grade: 'good',    useFor: ['한·중식'], taste: '비슷한 고소함', texture: '동일', warning: '땅콩 알레르기 주의' },
@@ -353,14 +352,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   perillaOil: {
-    original: '들기름', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '들기름', category: '한국 식재료', group: 'korean',
     options: [
       { name: '참기름',     ratio: 1.0, grade: 'good', useFor: ['나물·비빔'], taste: '비슷·고소함 ↑', texture: '동일' },
       { name: '아마씨 오일', ratio: 1.0, grade: 'okay', useFor: ['저온 조리'], taste: '비슷한 향', texture: '동일', warning: '고온 X (산화 빠름)' },
     ],
   },
   gochujang: {
-    original: '고추장', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '고추장', category: '한국 식재료', group: 'korean',
     options: [
       { name: '미소된장 + 고춧가루 + 설탕', ratio: 1.0, ratioNote: '미소 1큰술 + 고춧가루 1큰술 + 설탕 0.5작은술', combinedWith: '고춧가루+설탕', grade: 'good', useFor: ['비빔·찌개·볶음'], taste: '비슷한 단·매·짠맛', texture: '비슷', warning: '약간 짜짐' },
       { name: '스리라차 + 미소', ratio: 1.0, ratioNote: '스리라차 1큰술 + 미소 0.5큰술', combinedWith: '미소', grade: 'okay', useFor: ['비비기'], taste: '동남아 풍', texture: '비슷' },
@@ -368,7 +367,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   doenjangKr: {
-    original: '된장', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '된장', category: '한국 식재료', group: 'korean',
     options: [
       { name: '일본 미소된장 (적·백)', ratio: 1.0, grade: 'good', useFor: ['국·찌개·쌈장'], taste: '비슷·발효 깊이 ↓', texture: '비슷', warning: '발효 짧아 깊이 X' },
       { name: '낫토 (으깬 것)',        ratio: 0.5, grade: 'okay', useFor: ['찌개·소스'], taste: '비슷한 발효감', texture: '끈적', warning: '식감 다름' },
@@ -376,7 +375,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   soySauceKr: {
-    original: '간장 (양조)', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '간장 (양조)', category: '한국 식재료', group: 'korean',
     options: [
       { name: '타마리 간장 (글루텐프리)', ratio: 1.0, grade: 'perfect', useFor: ['모든 용도'], taste: '약간 더 진하고 깊음', texture: '동일', warning: '글루텐프리 옵션' },
       { name: '진간장',        ratio: 0.7, grade: 'good', useFor: ['조림·구이'], taste: '단맛 ↑', texture: '동일' },
@@ -386,7 +385,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   fishSauce: {
-    original: '멸치액젓', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '멸치액젓', category: '한국 식재료', group: 'korean',
     options: [
       { name: '까나리액젓',   ratio: 1.0, grade: 'perfect', useFor: ['김치·국'], taste: '비슷', texture: '동일' },
       { name: '베트남 느억맘', ratio: 1.0, grade: 'good', useFor: ['김치 응급'], taste: '비슷·동남아 풍', texture: '동일', warning: '한식 풍 약간 다름' },
@@ -394,7 +393,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   dashida: {
-    original: '다시다', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '다시다', category: '한국 식재료', group: 'korean',
     options: [
       { name: '멸치 다시팩 (10~15분 우림)', ratio: 1.0, grade: 'good', useFor: ['국·전골·국수'], taste: '깊은 천연 감칠맛', texture: '동일', warning: '시간 ↑ (10~15분 우림)' },
       { name: '진한 멸치 육수',           ratio: 1.0, grade: 'good', useFor: ['국·찌개'], taste: '비슷', texture: '동일' },
@@ -402,14 +401,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   makgeolli: {
-    original: '막걸리 (요리용)', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '막걸리 (요리용)', category: '한국 식재료', group: 'korean',
     options: [
       { name: '청주 + 물 + 설탕', ratio: 1.0, ratioNote: '청주 1/2 + 물 1/2 + 설탕 1작은술', combinedWith: '물+설탕', grade: 'okay', useFor: ['탕수육·잡채'], taste: '비슷', texture: '맑음' },
       { name: '사케',          ratio: 0.7, grade: 'okay', useFor: ['요리용'], taste: '맑음·도수 ↑', texture: '맑음', warning: '도수 ↑로 적게' },
     ],
   },
   cheongju: {
-    original: '청주 (요리용)', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '청주 (요리용)', category: '한국 식재료', group: 'korean',
     options: [
       { name: '미림',           ratio: 0.7, grade: 'good', useFor: ['조림·구이'], taste: '단맛 ↑', texture: '동일', warning: '단맛 강해 적게' },
       { name: '맛술',           ratio: 1.0, grade: 'good', useFor: ['모든 용도'], taste: '비슷', texture: '동일' },
@@ -418,7 +417,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   gochugaru: {
-    original: '고춧가루', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '고춧가루', category: '한국 식재료', group: 'korean',
     options: [
       { name: '카이엔페퍼 + 파프리카', ratio: 1.0, ratioNote: '파프리카 가루 위주 + 카이엔 소량 (카이엔이 훨씬 매움 — 맛보며 조절)', combinedWith: '파프리카', grade: 'good', useFor: ['김치·고추장 응급'], taste: '비슷한 색·매운맛 조절 필요', texture: '입자 더 고움', warning: '카이엔을 반씩 섞으면 고춧가루보다 훨씬 매워짐' },
       { name: '레드 페퍼 플레이크',   ratio: 0.7, grade: 'okay', useFor: ['파스타·이탈리안'], taste: '비슷·거친 입자', texture: '거침' },
@@ -426,7 +425,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   cheongyang: {
-    original: '청양고추', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '청양고추', category: '한국 식재료', group: 'korean',
     options: [
       { name: '할라피뇨',     ratio: 1.0, grade: 'good', useFor: ['찌개·요리'], taste: '비슷·약간 단맛', texture: '동일' },
       { name: '세라노 고추',   ratio: 1.0, grade: 'good', useFor: ['찌개·요리'], taste: '약간 매움', texture: '동일' },
@@ -435,7 +434,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   buchu: {
-    original: '부추', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '부추', category: '한국 식재료', group: 'korean',
     options: [
       { name: '쪽파',         ratio: 1.0, grade: 'good', useFor: ['전·국·반찬'], taste: '비슷·약간 더 매움', texture: '동일' },
       { name: '실파',         ratio: 1.0, grade: 'good', useFor: ['모든 용도'], taste: '비슷', texture: '동일' },
@@ -444,7 +443,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   tteok: {
-    original: '떡볶이 떡', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '떡볶이 떡', category: '한국 식재료', group: 'korean',
     options: [
       { name: '가래떡 (썰어서)', ratio: 1.0, grade: 'good', useFor: ['떡볶이·궁중떡볶이'], taste: '동일', texture: '약간 단단', warning: '식감 약간 단단' },
       { name: '떡국 떡',        ratio: 1.0, grade: 'okay', useFor: ['응급 대체'], taste: '동일', texture: '얇음', warning: '얇아서 빨리 풀어짐' },
@@ -452,14 +451,14 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   kimchi: {
-    original: '김치', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '김치', category: '한국 식재료', group: 'korean',
     options: [
       { name: '사우어크라우트 + 고춧가루 + 마늘', ratio: 1.0, ratioNote: '사우어크라우트 1컵 + 고춧가루 1큰술 + 다진 마늘', combinedWith: '고춧가루+마늘', grade: 'okay', useFor: ['찌개·볶음밥'], taste: '비슷한 발효·매운맛', texture: '비슷', warning: '한국 김치 향 X' },
       { name: '독일식 자우어크라우트', ratio: 1.0, grade: 'okay', useFor: ['응급 대체'], taste: '신맛만', texture: '비슷', warning: '한국 김치 향 X' },
     ],
   },
   moolyeot: {
-    original: '물엿', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '물엿', category: '한국 식재료', group: 'korean',
     options: [
       { name: '꿀',          ratio: 0.7, grade: 'good', useFor: ['조림·반찬'], taste: '단맛 ↑·향 추가', texture: '동일', warning: '물엿보다 쉽게 타므로 약불에서 마지막에 넣기' },
       { name: '옥수수시럽',   ratio: 1.0, grade: 'good', useFor: ['모든 용도'], taste: '비슷', texture: '동일' },
@@ -469,7 +468,7 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
     ],
   },
   mincedGarlic: {
-    original: '다진 마늘', emoji: '🇰🇷', category: '한국 식재료', group: 'korean',
+    original: '다진 마늘', category: '한국 식재료', group: 'korean',
     options: [
       { name: '마늘가루',     ratio: 0.125, ratioNote: '다진 마늘 1작은술 = 마늘가루 1/8작은술', grade: 'good', useFor: ['드레싱·소스'], taste: '비슷', texture: '식감 없음' },
       { name: '마늘즙',       ratio: 0.5, grade: 'good', useFor: ['양념·소스'], taste: '비슷·신선', texture: '액체' },
@@ -484,7 +483,6 @@ const SUBSTITUTE_DATA: Record<string, SubstituteData> = {
 const SEARCH_INDEX = Object.entries(SUBSTITUTE_DATA).map(([key, data]) => ({
   key,
   original: data.original,
-  emoji: data.emoji,
   category: data.category,
   group: data.group,
 }))
@@ -519,13 +517,13 @@ export default function SubstituteClient() {
   const suggestions = useMemo(() => {
     const q = searchTerm.trim().toLowerCase()
     if (!q) return []
-    const out: { key: string; original: string; emoji: string; category: string; via: string | null }[] = []
+    const out: { key: string; original: string; category: string; via: string | null }[] = []
     for (const s of SEARCH_INDEX) {
       if (s.original.toLowerCase().includes(q) || s.category.toLowerCase().includes(q)) {
-        out.push({ key: s.key, original: s.original, emoji: s.emoji, category: s.category, via: null })
+        out.push({ key: s.key, original: s.original, category: s.category, via: null })
       } else {
         const opt = SUBSTITUTE_DATA[s.key].options.find(o => o.name.toLowerCase().includes(q))
-        if (opt) out.push({ key: s.key, original: s.original, emoji: s.emoji, category: s.category, via: opt.name })
+        if (opt) out.push({ key: s.key, original: s.original, category: s.category, via: opt.name })
       }
     }
     // 원재료/카테고리 매칭을 대체재 매칭보다 먼저
@@ -610,7 +608,7 @@ function SearchTab(props: {
   setSearchTerm: (s: string) => void
   showSuggestions: boolean
   setShowSuggestions: (b: boolean) => void
-  suggestions: { key: string; original: string; emoji: string; category: string; via: string | null }[]
+  suggestions: { key: string; original: string; category: string; via: string | null }[]
   handleSelect: (key: string) => void
   amount: string
   setAmount: (s: string) => void
@@ -644,7 +642,6 @@ function SearchTab(props: {
         {/* 검색 + 카테고리 드롭다운 한 줄 */}
         <div className={styles.searchRow}>
           <div className={styles.searchInputWrap} onClick={e => e.stopPropagation()}>
-            <span className={styles.searchIcon}>🔍</span>
             <input
               type="text"
               className={styles.searchInput}
@@ -663,7 +660,6 @@ function SearchTab(props: {
                     <div key={s.key} className={styles.suggestionItem} onClick={() => handleSelect(s.key)}
                       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSelect(s.key) } }}
                       role="option" aria-selected={s.key === selectedKey} tabIndex={0}>
-                      <span className={styles.suggestionEmoji}>{s.emoji}</span>
                       <span>{s.original}</span>
                       <span className={styles.suggestionMeta}>{s.via ? `${s.via} 대체` : s.category}</span>
                     </div>
@@ -683,7 +679,7 @@ function SearchTab(props: {
                 const items = Object.entries(SUBSTITUTE_DATA).filter(([, d]) => d.group === g.id)
                 if (items.length === 0) return null
                 return (
-                  <optgroup key={g.id} label={`${g.emoji} ${g.label}`}>
+                  <optgroup key={g.id} label={`${g.label}`}>
                     {items.map(([key, d]) => (
                       <option key={key} value={key}>{d.original}</option>
                     ))}
@@ -741,7 +737,6 @@ function SearchTab(props: {
 
       {/* 원재료 정보 */}
       <div className={styles.originalCard}>
-        <span className={styles.originalEmoji}>{selected.emoji}</span>
         <div className={styles.originalInfo}>
           <div className={styles.originalName}>{selected.original}</div>
           <div className={styles.originalAmount}>
@@ -754,7 +749,6 @@ function SearchTab(props: {
       {/* 옵션 카드 */}
       {filteredOptions.length === 0 ? (
         <div className={styles.emptyState}>
-          <div className={styles.emptyEmoji}>🤔</div>
           <div className={styles.emptyTitle}>해당 목적에 맞는 대체재가 없습니다</div>
           <div className={styles.emptyDesc}>다른 목적을 선택하거나 &lsquo;전체&rsquo;를 선택해 보세요.</div>
         </div>
@@ -788,7 +782,7 @@ function OptionCard({ opt, amount, unit }: { opt: SubstituteOption; amount: numb
       <div className={styles.optionHeader}>
         <div className={styles.optionName}>{opt.name}</div>
         <span className={`${styles.gradeBadge} ${grade.badgeClass}`}>
-          {grade.icon} {grade.label}
+          {grade.label}
         </span>
       </div>
 
@@ -817,11 +811,9 @@ function OptionCard({ opt, amount, unit }: { opt: SubstituteOption; amount: numb
       {/* 메타 */}
       <div className={styles.optionMeta}>
         <div className={styles.optionMetaRow}>
-          <span className={styles.optionMetaIcon}>🌟</span>
           <span className={styles.optionMetaText}><strong>맛:</strong> {opt.taste}</span>
         </div>
         <div className={styles.optionMetaRow}>
-          <span className={styles.optionMetaIcon}>🥄</span>
           <span className={styles.optionMetaText}><strong>질감:</strong> {opt.texture}</span>
         </div>
       </div>
@@ -829,7 +821,6 @@ function OptionCard({ opt, amount, unit }: { opt: SubstituteOption; amount: numb
       {/* 주의 */}
       {opt.warning && (
         <div className={styles.warningBox}>
-          <span>⚠️</span>
           <span><strong>주의:</strong> {opt.warning}</span>
         </div>
       )}
@@ -837,7 +828,6 @@ function OptionCard({ opt, amount, unit }: { opt: SubstituteOption; amount: numb
       {/* 추가 재료 */}
       {opt.combinedWith && (
         <div className={styles.combinedBox}>
-          <span>💡</span>
           <span><strong>함께 필요:</strong> {opt.combinedWith}</span>
         </div>
       )}
@@ -868,7 +858,6 @@ function BrowseTab({ onDetail }: { onDetail: (key: string) => void }) {
         return (
           <div key={g.id} className={styles.browseSection}>
             <button className={styles.browseHeader} aria-expanded={isOpen} onClick={() => toggle(g.id)}>
-              <span className={styles.browseHeaderEmoji}>{g.emoji}</span>
               <span>{g.label}</span>
               <span className={styles.browseCount}>({items.length}종)</span>
               <span className={`${styles.browseHeaderArrow} ${isOpen ? styles.browseHeaderArrowOpen : ''}`}>▼</span>
@@ -878,7 +867,6 @@ function BrowseTab({ onDetail }: { onDetail: (key: string) => void }) {
                 {items.map(([key, d]) => (
                   <div key={key} className={styles.browseItem}>
                     <div className={styles.browseItemHeader}>
-                      <span className={styles.browseItemEmoji}>{d.emoji}</span>
                       <span className={styles.browseItemName}>{d.original}</span>
                       <button className={styles.browseItemDetailLink} onClick={() => onDetail(key)}>
                         자세히 →

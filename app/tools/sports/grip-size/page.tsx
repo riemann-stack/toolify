@@ -43,7 +43,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -430,34 +430,28 @@ export default function GripSizePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/sports/golf-distance" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎯</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>골프 비거리 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>클럽별 비거리·환경 보정</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>클럽별 비거리·환경 보정</div>
             </Link>
             <Link href="/tools/sports/golf-handicap" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>⛳</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>골프 핸디캡</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>WHS 핸디캡 자동 관리</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>WHS 핸디캡 자동 관리</div>
             </Link>
             <Link href="/tools/sports/golf-cost" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏌️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>골프 비용 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>그린피·정산</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>그린피·정산</div>
             </Link>
             <Link href="/tools/sports/one-rm" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏋️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>1RM 계산기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>최대 무게 추정</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>최대 무게 추정</div>
             </Link>
             <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏃</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>훈련 페이스</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>훈련 페이스</div>
             </Link>
             <Link href="/tools/unit/size" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🛍️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>사이즈 변환기</div>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>의류·신발 한국 사이즈</div>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>의류·신발 한국 사이즈</div>
             </Link>
           </div>
         </section>

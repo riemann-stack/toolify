@@ -120,7 +120,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -436,34 +436,28 @@ export default function CarTaxPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/finance/car-cost" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🚗</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>자동차 유지비 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>유류·보험·감가 포함 연간 진짜 비용</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>유류·보험·감가 포함 연간 진짜 비용</div>
         </Link>
         <Link href="/tools/finance/loan" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💳</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>대출이자 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>자동차 할부·금리 비교</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>자동차 할부·금리 비교</div>
         </Link>
         <Link href="/tools/finance/installment" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💳</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>카드 할부 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>일시불 vs 무이자 비교</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>일시불 vs 무이자 비교</div>
         </Link>
         <Link href="/tools/finance/freelance-tax" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💼</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>프리랜서 종소세</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>사업용 차량 경비 처리</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>사업용 차량 경비 처리</div>
         </Link>
         <Link href="/tools/unit/fuel-economy" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>⛽</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>연비 변환기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>km/L·mpg·전기차 전비</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>km/L·mpg·전기차 전비</div>
         </Link>
         <Link href="/tools/unit/tire-pressure" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🛞</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>타이어 공기압</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>psi·kPa·bar 변환</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>psi·kPa·bar 변환</div>
         </Link>
       </div>
     </ToolPage>

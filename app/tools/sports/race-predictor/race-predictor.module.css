@@ -231,11 +231,11 @@
   .predCardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .predCard { padding: 14px 10px 12px; }
 }
+/* uppercase 빼기 — '5km'·'10km'가 '5KM'·'10KM'로 보이던 것 */
 .predCardLabel {
   font-size: 13px;
   color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   font-weight: 600;
   margin: 0;
 }
@@ -316,8 +316,10 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  min-width: 500px;
 }
+/* 6칸(거리·Riegel·VDOT·Cameron·평균·페이스) 표만 최소 폭 — 3~4칸 표(목표 역산·스플릿)는 휴대폰에서 가로 스크롤 없이 */
+.tableWide { min-width: 500px; }
+.predTable td, .splitsTable td, .predTable th, .splitsTable th { white-space: nowrap; }
 .predTable thead th,
 .splitsTable thead th {
   padding: 10px 12px;
@@ -661,6 +663,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   padding: 6px 14px;
+  white-space: nowrap;
   font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -823,7 +826,7 @@
   color: var(--text);
   line-height: 1.6;
 }
-.cautionCard strong { color: var(--amber-600); display: block; margin-bottom: 4px; font-size: 15px; }
+.cautionCard strong { color: var(--warning); display: block; margin-bottom: 4px; font-size: 15px; }
 .cautionCard p { margin: 0; color: var(--muted); }
 
 /* 연령·성별 */
@@ -843,7 +846,7 @@
 }@media (hover: hover) {
   .pill:hover { border-color: var(--accent); color: var(--accent); }
 }
-.pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
+.pillActive { background: var(--accent-strong); color: var(--gray-0); border-color: var(--accent); }
 .select {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -936,10 +939,12 @@
   font-size: 14px;
 }
 @media (max-width: 600px) {
+  /* 이름 칸 70px에선 'Repetition'이 글자 중간에서 쪼개짐 → 88px */
   .zoneSimpleItem {
-    grid-template-columns: 32px 70px 110px;
+    grid-template-columns: 32px 88px minmax(0, 1fr);
     grid-template-rows: auto auto;
   }
+  .zoneName { white-space: nowrap; }
   .zoneSimpleDesc { grid-column: 1 / -1; padding-left: 42px; }
 }
 .zoneKey {
@@ -979,6 +984,9 @@
 /* 스플릿 marker */
 .segMark { font-size: 13px; color: var(--accent); margin-left: 4px; }
 
+/* 한국 시즌 표 — 휴대폰에서 2칸(시즌+기온·평가 / 주요 대회) */
+.seasonM, .seasonMetaM { display: none; }
+
 /* 저장 버튼·기록 */
 .saveBtn {
   width: 100%;
@@ -988,7 +996,7 @@
   padding: 12px;
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--gray-0);
   cursor: pointer;
   font-family: var(--font-sans);
   min-height: 44px;
@@ -1120,4 +1128,36 @@
   .timeInputBox { font-size: 16px; min-height: 48px; }
   .customInput { font-size: 16px; min-height: 48px; }
   .select { font-size: 16px; min-height: 48px; }
+}
+
+/* ── 휴대폰 입력 줄이기 — 카드 여백·구역 간격, 거리 한 줄, 예측 거리 4칸, 빠른 입력 다섯 칸 한 줄 ── */
+@media (max-width: 640px) {
+  .wrap { gap: 16px; }
+  .panel { padding: 16px 14px; gap: 20px; }
+  .label { margin-bottom: 10px; }
+  /* 기준 거리 5칸(5km·10km·하프·풀·커스텀) · 목표 거리 4칸 — 개수와 상관없이 한 줄 */
+  .distGrid { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 6px; }
+  .distBtn { position: relative; min-height: 0; height: 44px; padding: 0 2px; white-space: nowrap; min-width: 0; }
+  .targetGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .targetBtn { position: relative; min-height: 0; height: 40px; padding: 0 2px; white-space: nowrap; min-width: 0; }
+  .targetBtn::after { content: ''; position: absolute; inset: -2px 0; }
+  /* 빠른 입력: 가로 스크롤(마지막 칩이 잘려 보임) → 다섯 칸 한 줄, 라벨은 묶음 aria-label */
+  .quickLabel { display: none; }
+  .quickChips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; overflow: visible; width: 100%; }
+  .quickChip { position: relative; min-height: 0; height: 40px; padding: 0 2px; min-width: 0; }
+  .quickChip::after { content: ''; position: absolute; inset: -2px 0; }
+  .predTable thead th, .splitsTable thead th { padding: 10px 8px; }
+  .predTable tbody td, .splitsTable tbody td { padding: 11px 8px; }
+  .koreaCard, .optionCard { padding: 16px 14px; }
+}
+@media (max-width: 480px) {
+  /* 스플릿 표: '마의 30km' 같은 표시는 구간 아래 줄로 — 4칸이 화면 안에 */
+  .segMark { display: block; margin-left: 0; }
+  .splitsTable thead th, .splitsTable tbody td { padding-left: 6px; padding-right: 6px; }
+  .thUnit { display: block; font-size: 13px; }
+  .seasonD { display: none; }
+  .seasonM { display: inline; }
+  .seasonMetaM { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .seasonName { white-space: nowrap; }
+  .seasonTable th { white-space: nowrap; letter-spacing: 0; }
 }

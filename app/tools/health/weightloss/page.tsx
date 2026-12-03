@@ -26,7 +26,7 @@ export const metadata = buildMetadata({
   ],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '12px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '13px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: '13px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, textAlign: 'right', whiteSpace: 'nowrap' }
 const note: React.CSSProperties = { fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.75 }
@@ -143,7 +143,7 @@ export default function WeightLossPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ ...box, padding: '18px 22px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>감량 소요 기간 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>감량 소요 기간 공식</p>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2.2, background: 'var(--bg3)', borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
                 <p>총 필요 칼로리 적자 = 목표 감량(kg) × <span style={{ color: 'var(--accent-ink)' }}>{n0(KCAL_PER_KG)}</span>kcal</p>
                 <p>소요 기간(일) = 총 필요 칼로리 적자 ÷ <span style={{ color: 'var(--accent-ink)' }}>하루 칼로리 적자</span></p>
@@ -353,7 +353,7 @@ export default function WeightLossPage() {
             ].map((m, i) => (
               <div key={i} style={{ ...box, padding: '11px 14px' }}>
                 <p style={{ fontSize: 13, color: m.color, fontWeight: 700, marginBottom: 3 }}>{m.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{m.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{m.desc}</p>
               </div>
             ))}
           </div>
@@ -423,22 +423,21 @@ export default function WeightLossPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmr',     icon: '🔥', name: '기초대사량 계산기',     desc: 'BMR·TDEE 4공식 비교, 정밀 활동' },
-              { href: '/tools/health/bmi',     icon: '⚖️', name: 'BMI 계산기',             desc: '체질량지수·키별 정상 체중·허리둘레' },
-              { href: '/tools/sports/pace',    icon: '🏃', name: '러닝 페이스 계산기',    desc: '달리기로 칼로리 소모' },
-              { href: '/tools/health/supplement', icon: '💊', name: '영양제 성분 체크',  desc: '영양제 중복·상한량 체크' },
-              { href: '/tools/date/age',       icon: '🎂', name: '만 나이 계산기',         desc: '나이별 건강 관리 계획' },
-              { href: '/tools/date/dday',      icon: '📅', name: 'D-day 계산기',           desc: '목표 달성일 카운트다운' },
+              { href: '/tools/health/bmr',     name: '기초대사량 계산기',     desc: 'BMR·TDEE 4공식 비교, 정밀 활동' },
+              { href: '/tools/health/bmi',     name: 'BMI 계산기',             desc: '체질량지수·키별 정상 체중·허리둘레' },
+              { href: '/tools/sports/pace',    name: '러닝 페이스 계산기',    desc: '달리기로 칼로리 소모' },
+              { href: '/tools/health/supplement', name: '영양제 성분 체크',  desc: '영양제 중복·상한량 체크' },
+              { href: '/tools/date/age',       name: '만 나이 계산기',         desc: '나이별 건강 관리 계획' },
+              { href: '/tools/date/dday',      name: 'D-day 계산기',           desc: '목표 달성일 카운트다운' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

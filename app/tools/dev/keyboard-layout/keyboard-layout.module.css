@@ -1,0 +1,72 @@
+/* 한영 자판 변환기 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치.
+   모두 .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   dev.module.css 클래스는 이 파일에서 이름으로 못 잡아 요소에 이 파일의 클래스를 함께 붙인다. */
+
+/* 휴대폰 카드 안쪽 여백, 입력칸 2줄(3줄이던 것 — 예시가 한 단어·한 문장이라 2줄로 충분, 끌어서 늘릴 수 있다) */
+@media (max-width: 520px) {
+  .root .card { padding: 16px 14px; }
+  .root .ta { height: calc(2 * 1.7em + 30px); }
+}
+
+/* 변환 방향 접는 칸 — 전역 margin-top 20px 대신 목록 간격만 */
+.root > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+
+/* 자동 전환 체크 — 누르는 영역은 44px */
+.autoLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 22px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.autoLabel::after { content: ''; position: absolute; inset: -11px 0; }
+.autoLabel input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--cat-dev); cursor: pointer; }
+.autoNote { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.autoNote strong { color: var(--cat-dev); }
+
+/* 변환 방향 — 휴대폰도 두 칸 한 줄(위아래로 쌓이던 것), 방향 + 예시 두 줄짜리 버튼 */
+.root .modeRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.root .modeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 6px;
+  line-height: 1.3;
+}
+.modeName { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.modeEx { font-size: 13px; white-space: nowrap; opacity: 0.85; }
+
+/* 결과를 입력으로 — 결과 아래 오른쪽(입력과 결과 사이에 따로 한 줄이던 것) */
+.swapRow { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* 두벌식 자판 — 줄마다 한 줄(휴대폰에서 'I O P'·'M'이 아래로 떨어져 커다란 키가 되던 것) */
+.kbRows { display: flex; flex-direction: column; gap: 4px; }
+.kbRow { display: flex; gap: 4px; }
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  padding: 6px 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+.keyEn { font-size: 13px; color: var(--muted); }
+.keyKo { font-size: 17px; color: var(--cat-dev); font-weight: 700; line-height: 1.3; }
+.keyShift { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.shiftMark { margin-right: 2px; }
+@media (max-width: 520px) {
+  .kbRow { gap: 3px; }
+  .key { padding: 6px 0; }
+  .shiftMark { margin-right: 0; }
+}

@@ -101,7 +101,7 @@
 }
 .optBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent-strong);
 }
 
@@ -379,7 +379,7 @@
   padding: 14px 18px;
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--gray-0);
   cursor: pointer;
   font-family: var(--font-sans);
   width: 100%;
@@ -411,7 +411,7 @@
 }
 .categoryBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent-strong);
 }
 
@@ -461,5 +461,15 @@
   font-weight: 700;
   margin-top: auto;
 }@media (hover: hover) {
-  .applyBtn:hover { background: var(--accent-strong); color: #ffffff; }
+  .applyBtn:hover { background: var(--accent-strong); color: var(--gray-0); }
+}
+
+/* ── 휴대폰 압축 (2026-12) ──
+   옵션은 접는 칸(ui-opts) — 전역 margin-top 20px 대신 목록 간격만 */
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+  /* 입력칸 200px(280px — 입력·결과가 위아래로 쌓여 결과가 한참 아래). 끌어서 늘릴 수 있다 */
+  .inputTa { min-height: 200px; }
 }

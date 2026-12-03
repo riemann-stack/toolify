@@ -99,7 +99,7 @@ function SeasonTable({ head, rows }: { head: string[]; rows: typeof EPL_SEASONS 
       <thead>
         <tr style={{ borderBottom: '1px solid var(--border)' }}>
           {head.map((h, i) => (
-            <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+            <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
           ))}
         </tr>
       </thead>
@@ -138,7 +138,7 @@ export default function LeagueScenariosPage() {
       />
 
       <Disclaimer variant="default">
-        본 축구 순위·승점 경우의 수 계산기는 경우의 수 참고 도구입니다. 모든 잔여 경기 결과(승/무/패) 조합을 기준으로 계산하며, 확률은 “모든 결과가 동일하게 나온다”는 단순 가정의 수치로 팀 전력을 반영하지 않습니다. ‘시즌 승점’ 탭의 예상 최종 승점은 현재 경기당 승점(PPG)이 유지된다는 가정의 참고치로, 남은 일정의 난이도를 반영하지 못합니다. 타이브레이커(동점 시 순위)는 대회별 규정 기준이며 시즌·대회별로 바뀔 수 있으니 정확한 규정은 해당 대회 공식 발표를 확인하세요. ⚠️ 본 도구는 베팅·도박 목적이 아니며, 실시간 경기 연동·전력 기반 승률 예측·선수/전술 분석을 제공하지 않습니다.
+        본 축구 순위·승점 경우의 수 계산기는 경우의 수 참고 도구입니다. 모든 잔여 경기 결과(승/무/패) 조합을 기준으로 계산하며, 확률은 “모든 결과가 동일하게 나온다”는 단순 가정의 수치로 팀 전력을 반영하지 않습니다. ‘시즌 승점’ 탭의 예상 최종 승점은 현재 경기당 승점(PPG)이 유지된다는 가정의 참고치로, 남은 일정의 난이도를 반영하지 못합니다. 타이브레이커(동점 시 순위)는 대회별 규정 기준이며 시즌·대회별로 바뀔 수 있으니 정확한 규정은 해당 대회 공식 발표를 확인하세요. 본 도구는 베팅·도박 목적이 아니며, 실시간 경기 연동·전력 기반 승률 예측·선수/전술 분석을 제공하지 않습니다.
       </Disclaimer>
 
       <LeagueScenariosClient />
@@ -243,7 +243,7 @@ export default function LeagueScenariosPage() {
             <li><strong style={strong}>1승 1패(승점 3)</strong> — 마지막 경기를 이겨야 가능성이 크게 열리며, 골득실·승자승 싸움이 됩니다.</li>
             <li><strong style={strong}>1무 1패(승점 1)</strong> — 마지막 경기를 이겨도 다른 경기 결과까지 맞물려야 하는 타력 상황이 많습니다.</li>
           </ul>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
             실제 진출 여부는 같은 조 다른 팀들의 승점·골득실에 따라 달라지므로, 현재 순위표를 정확히 넣고 도구로 확인하세요.
           </p>
         </div>
@@ -314,7 +314,7 @@ export default function LeagueScenariosPage() {
             18위 평균 <strong>32.2점</strong>(최저 25·최고 39). K리그1은 38경기 시즌 기준 우승 평균 <strong style={{ color: 'var(--accent)' }}>76.6점</strong>,
             12위는 27~39점에 분포합니다. “40점이면 잔류”라는 통설과 달리 2025-26 웨스트햄은 39점으로도 강등됐고, 2024 K리그1 인천도 39점으로 최하위였습니다.
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 2020 K리그1은 코로나19로 27경기 단축 시즌. 2019년은 전북·울산이 나란히 79점으로 마쳐 보조 지표로 우승이 갈렸습니다.
             2016년 전북은 심판 매수 사건 승점 9점 감점으로 67점 2위. K리그1 12위는 자동 강등이며, 10·11위는 별도 승강 플레이오프를 치릅니다.
           </p>
@@ -375,9 +375,9 @@ export default function LeagueScenariosPage() {
               { q: '수학적 우승 확정이란?',            a: '필요 승점 = 라이벌 최대 승점 + 1', sub: '남은 경기 결과와 무관하게 1위 보장' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
                 <p style={{ fontSize: 16, color: 'var(--accent)', fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4, letterSpacing: '-0.3px' }}>{c.a}</p>
-                <p style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
               </div>
             ))}
           </div>
@@ -393,20 +393,19 @@ export default function LeagueScenariosPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/formation', icon: '⚽', name: '축구 포메이션 생성기', desc: '5·7·9·11인제 포메이션 + 명단 시각화·PNG 저장' },
-              { href: '/tools/date/dday', icon: '📅', name: 'D-day 계산기', desc: '대회·경기 일정까지 남은 날짜' },
-              { href: '/tools/sports/baseball-stats', icon: '⚾', name: '야구 타율 계산기', desc: '타율·OPS·ERA·WHIP + 리그 평균 비교' },
-              { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스↔완주 시간·구간 스플릿' },
+              { href: '/tools/sports/formation', name: '축구 포메이션 생성기', desc: '5·7·9·11인제 포메이션 + 명단 시각화·PNG 저장' },
+              { href: '/tools/date/dday', name: 'D-day 계산기', desc: '대회·경기 일정까지 남은 날짜' },
+              { href: '/tools/sports/baseball-stats', name: '야구 타율 계산기', desc: '타율·OPS·ERA·WHIP + 리그 평균 비교' },
+              { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스↔완주 시간·구간 스플릿' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

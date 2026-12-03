@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import s from './hash.module.css'
+import UiIcon from '@/components/UiIcon'
 import {
   ALGORITHMS, HMAC_ALGORITHMS, WEBHOOK_PRESETS,
   type AlgorithmId, type HmacAlgorithmId,
@@ -23,6 +24,8 @@ const OUTPUT_FORMATS: OutputFormat[] = ['hex_lower', 'hex_upper', 'base64', 'bas
 const TEXT_ENCODINGS: TextEncoding[] = ['utf8', 'ascii']
 const KEY_FORMATS: KeyFormat[] = ['text', 'base64', 'hex']
 const HMAC_IDS = HMAC_ALGORITHMS.map((a) => a.id as HmacAlgorithmId)
+/** 옵션 요약에 쓰는 출력 형식 이름(버튼 글자와 같다) */
+const FORMAT_LABEL: Record<OutputFormat, string> = { hex_lower: 'hex', hex_upper: 'HEX', base64: 'Base64', base64url: 'Base64URL' }
 function pick<T extends string>(v: unknown, allowed: readonly T[]): T | null {
   return typeof v === 'string' && (allowed as readonly string[]).includes(v) ? (v as T) : null
 }
@@ -38,6 +41,7 @@ export default function HashClient() {
   const [textEncoding, setTextEncoding] = useState<TextEncoding>('utf8')
   const [textFormat, setTextFormat] = useState<OutputFormat>('hex_lower')
   const [textHashes, setTextHashes] = useState<Record<AlgorithmId, string>>(emptyHashes)
+  const [optsOpen, setOptsOpen] = useState(false) // 옵션 접는 칸 — 저장된 값이 기본과 다르면 펼친 채로
 
   /* ═══ 탭 2: 파일 해시 ═══ */
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -72,6 +76,7 @@ export default function HashClient() {
       const o = j as Record<string, unknown>
       const te = pick(o.textEncoding, TEXT_ENCODINGS); if (te) setTextEncoding(te)
       const tf = pick(o.textFormat, OUTPUT_FORMATS); if (tf) setTextFormat(tf)
+      if ((te && te !== 'utf8') || (tf && tf !== 'hex_lower')) setOptsOpen(true)
       const va = pick(o.verifyAlgorithm, ALGO_IDS); if (va) setVerifyAlgorithm(va)
       const ha = pick(o.hmacAlg, HMAC_IDS); if (ha) setHmacAlg(ha)
       const hk = pick(o.hmacKeyFormat, KEY_FORMATS); if (hk) setHmacKeyFormat(hk)
@@ -214,7 +219,7 @@ export default function HashClient() {
               onChange={(e) => setTextInput(e.target.value)}
               placeholder="해시할 텍스트 입력 (예: hello world)"
               rows={5}
-              className={s.textarea}
+              className={`${s.textarea} ${s.taText}`}
             />
             <div className={s.statRow}>
               <span>글자수 <strong>{stats.chars.toLocaleString('ko-KR')}</strong></span>
@@ -224,26 +229,36 @@ export default function HashClient() {
             </div>
           </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>옵션</span>
-            <div className={s.optRow}>
-              <div className={s.optGroup}>
-                <span className={s.optLabel}>인코딩</span>
-                <button type="button" aria-pressed={textEncoding === 'utf8'} className={`${s.optBtn} ${textEncoding === 'utf8' ? s.optBtnActive : ''}`} onClick={() => setTextEncoding('utf8')}>UTF-8</button>
-                <button type="button" aria-pressed={textEncoding === 'ascii'} className={`${s.optBtn} ${textEncoding === 'ascii' ? s.optBtnActive : ''}`} onClick={() => setTextEncoding('ascii')}>ASCII</button>
-              </div>
-              {textEncoding === 'ascii' && hasNonAscii(textInput) && (
-                <p className={s.warnText} role="status">⚠️ ASCII 모드에서는 한글·이모지 등 ASCII 밖 문자가 모두 ?(0x3F)로 바뀐 뒤 해시됩니다. 원문 그대로의 해시가 필요하면 UTF-8을 쓰세요.</p>
-              )}
-              <div className={s.optGroup}>
-                <span className={s.optLabel}>출력</span>
-                <button type="button" aria-pressed={textFormat === 'hex_lower'} className={`${s.optBtn} ${textFormat === 'hex_lower' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('hex_lower')}>hex</button>
-                <button type="button" aria-pressed={textFormat === 'hex_upper'} className={`${s.optBtn} ${textFormat === 'hex_upper' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('hex_upper')}>HEX</button>
-                <button type="button" aria-pressed={textFormat === 'base64'} className={`${s.optBtn} ${textFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('base64')}>Base64</button>
-                <button type="button" aria-pressed={textFormat === 'base64url'} className={`${s.optBtn} ${textFormat === 'base64url' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('base64url')}>Base64URL</button>
+          {/* 옵션 — 접어 두고 요약에 지금 값(옵션 카드 230px → 한 줄). 기본값과 다르면 펼친 채로 */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">옵션</span>
+              <span className="ui-optsV">
+                인코딩 <b>{textEncoding === 'utf8' ? 'UTF-8' : 'ASCII'}</b> · 출력 <b>{FORMAT_LABEL[textFormat]}</b>
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.optRow}>
+                <div className={s.optGroup}>
+                  <span className={s.optLabel}>인코딩</span>
+                  <button type="button" aria-pressed={textEncoding === 'utf8'} className={`${s.optBtn} ${textEncoding === 'utf8' ? s.optBtnActive : ''}`} onClick={() => setTextEncoding('utf8')}>UTF-8</button>
+                  <button type="button" aria-pressed={textEncoding === 'ascii'} className={`${s.optBtn} ${textEncoding === 'ascii' ? s.optBtnActive : ''}`} onClick={() => setTextEncoding('ascii')}>ASCII</button>
+                </div>
+                <div className={s.optGroup}>
+                  <span className={s.optLabel}>출력</span>
+                  <button type="button" aria-pressed={textFormat === 'hex_lower'} className={`${s.optBtn} ${textFormat === 'hex_lower' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('hex_lower')}>hex</button>
+                  <button type="button" aria-pressed={textFormat === 'hex_upper'} className={`${s.optBtn} ${textFormat === 'hex_upper' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('hex_upper')}>HEX</button>
+                  <button type="button" aria-pressed={textFormat === 'base64'} className={`${s.optBtn} ${textFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('base64')}>Base64</button>
+                  <button type="button" aria-pressed={textFormat === 'base64url'} className={`${s.optBtn} ${textFormat === 'base64url' ? s.optBtnActive : ''}`} onClick={() => setTextFormat('base64url')}>Base64URL</button>
+                </div>
               </div>
             </div>
-          </div>
+          </details>
+          {/* ASCII 경고는 접는 칸 밖 — 접어 두어도 보이게 */}
+          {textEncoding === 'ascii' && hasNonAscii(textInput) && (
+            <p className={`${s.warnText} ${s.warnFlush}`} role="status">ASCII 모드에서는 한글·이모지 등 ASCII 밖 문자가 모두 ?(0x3F)로 바뀐 뒤 해시됩니다. 원문 그대로의 해시가 필요하면 UTF-8을 쓰세요.</p>
+          )}
 
           {/* 알고리즘별 결과 */}
           {ALGORITHMS.map((alg) => (
@@ -270,7 +285,6 @@ export default function HashClient() {
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click() } }}
             role="button" aria-label="해시를 계산할 파일 선택" tabIndex={0}
           >
-            <p className={s.dropZoneIcon}>📁</p>
             <p className={s.dropZoneText}>
               <strong>파일을 드래그</strong>하거나 클릭해 선택
             </p>
@@ -308,7 +322,7 @@ export default function HashClient() {
               />
             </div>
             <p className={s.hint}>
-              💡 다운로드 사이트가 제공한 해시를 붙여넣으세요. SHA256SUMS의 한 줄(해시 + 파일명)이나 certutil 출력을 통째로 넣어도 해시 부분만 골라 비교합니다.
+              다운로드 사이트가 제공한 해시를 붙여넣으세요. SHA256SUMS의 한 줄(해시 + 파일명)이나 certutil 출력을 통째로 넣어도 해시 부분만 골라 비교합니다.
             </p>
           </div>
 
@@ -332,7 +346,7 @@ export default function HashClient() {
                   <button className={s.smBtn} onClick={() => removeFile(entry.id)}>제거</button>
                 </div>
                 {isLarge && entry.computing && (
-                  <p className={s.warnText}>⚠️ 100MB 초과 — 메모리 사용↑, 시간 소요. 잠시 기다려 주세요.</p>
+                  <p className={s.warnText}>100MB 초과 — 메모리 사용↑, 시간 소요. 잠시 기다려 주세요.</p>
                 )}
                 {entry.computing && (
                   <div className={s.progressWrap}>
@@ -343,12 +357,12 @@ export default function HashClient() {
                 {!entry.computing && verified && (
                   <div className={`${s.verifyBox} ${verified.status === 'match' ? s.verifyOk : s.verifyFail}`} role="status">
                     {verified.status === 'match'
-                      ? `✅ ${algName} 무결성 확인됨 — 파일 변조 없음`
+                      ? `✓ ${algName} 무결성 확인됨 — 파일 변조 없음`
                       : verified.status === 'mismatch'
-                        ? `❌ ${algName} 해시 불일치 — 파일 손상 또는 변조 의심`
+                        ? `✕ ${algName} 해시 불일치 — 파일 손상 또는 변조 의심`
                         : verified.status === 'wrong-length'
-                          ? `⚠️ 입력한 해시는 ${verified.length}자라 ${algName}(${getAlgorithm(verifyAlgorithm).hexLen}자)와 길이가 다릅니다${verified.guess ? ` — 알고리즘을 ${getAlgorithm(verified.guess).name}(으)로 바꿔 비교하세요` : ''}`
-                          : '⚠️ 입력값에서 해시(16진수 32~128자)를 찾지 못했습니다'}
+                          ? `입력한 해시는 ${verified.length}자라 ${algName}(${getAlgorithm(verifyAlgorithm).hexLen}자)와 길이가 다릅니다${verified.guess ? ` — 알고리즘을 ${getAlgorithm(verified.guess).name}(으)로 바꿔 비교하세요` : ''}`
+                          : '입력값에서 해시(16진수 32~128자)를 찾지 못했습니다'}
                   </div>
                 )}
                 {/* 4 알고리즘 작은 표 */}
@@ -357,7 +371,7 @@ export default function HashClient() {
                     {ALGORITHMS.map((alg) => (
                       <tr key={alg.id}>
                         <td>
-                          <span className={s.algBadge} style={{ borderColor: alg.badgeColor + '60' }}>
+                          <span className={s.algBadge} style={{ borderColor: `color-mix(in srgb, ${alg.badgeColor} 38%, transparent)` }}>
                             <strong style={{ color: alg.badgeColor }}>{alg.name}</strong>
                             <span className={s.algBits}>{alg.bits}</span>
                           </span>
@@ -372,7 +386,7 @@ export default function HashClient() {
                             disabled={!entry.hashes[alg.id as AlgorithmId]}
                             aria-label={`${alg.name} 복사`}
                           >
-                            {copiedKey === `file-${entry.id}-${alg.id}` ? '✓' : '📋'}
+                            {copiedKey === `file-${entry.id}-${alg.id}` ? '복사됨' : '복사'}
                           </button>
                         </td>
                       </tr>
@@ -394,7 +408,7 @@ export default function HashClient() {
                           disabled={!entry.sri}
                           aria-label="SRI integrity 값 복사"
                         >
-                          {copiedKey === `file-${entry.id}-sri` ? '✓' : '📋'}
+                          {copiedKey === `file-${entry.id}-sri` ? '복사됨' : '복사'}
                         </button>
                       </td>
                     </tr>
@@ -409,6 +423,7 @@ export default function HashClient() {
       {/* ═════════════ 탭 3: HMAC ═════════════ */}
       {tab === 'hmac' && (
         <>
+          {/* 알고리즘·키·메시지·출력 형식을 한 카드의 구역으로(카드 4장이던 것) */}
           <div className={s.card}>
             <span className={s.cardLabel}>HMAC 알고리즘</span>
             <div className={s.algRow}>
@@ -425,48 +440,48 @@ export default function HashClient() {
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="hash-hmac-key">Secret Key</label>
-            <div className={s.optGroup} style={{ marginBottom: 10 }}>
-              <span className={s.optLabel}>형식</span>
-              <button type="button" aria-pressed={hmacKeyFormat === 'text'} className={`${s.optBtn} ${hmacKeyFormat === 'text' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('text')}>Text</button>
-              <button type="button" aria-pressed={hmacKeyFormat === 'base64'} className={`${s.optBtn} ${hmacKeyFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('base64')}>Base64</button>
-              <button type="button" aria-pressed={hmacKeyFormat === 'hex'} className={`${s.optBtn} ${hmacKeyFormat === 'hex' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('hex')}>Hex</button>
+            <div className={s.sec}>
+              <label className={s.cardLabel} htmlFor="hash-hmac-key">Secret Key</label>
+              <div className={s.optGroup} style={{ marginBottom: 10 }}>
+                <span className={s.optLabel}>형식</span>
+                <button type="button" aria-pressed={hmacKeyFormat === 'text'} className={`${s.optBtn} ${hmacKeyFormat === 'text' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('text')}>Text</button>
+                <button type="button" aria-pressed={hmacKeyFormat === 'base64'} className={`${s.optBtn} ${hmacKeyFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('base64')}>Base64</button>
+                <button type="button" aria-pressed={hmacKeyFormat === 'hex'} className={`${s.optBtn} ${hmacKeyFormat === 'hex' ? s.optBtnActive : ''}`} onClick={() => setHmacKeyFormat('hex')}>Hex</button>
+              </div>
+              <input
+                id="hash-hmac-key"
+                type="text"
+                value={hmacKey}
+                onChange={(e) => setHmacKey(e.target.value)}
+                placeholder="Secret Key 입력"
+                className={s.input}
+              />
             </div>
-            <input
-              id="hash-hmac-key"
-              type="text"
-              value={hmacKey}
-              onChange={(e) => setHmacKey(e.target.value)}
-              placeholder="Secret Key 입력"
-              className={s.input}
-            />
-          </div>
 
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="hash-hmac-message">Message</label>
-            <textarea
-              id="hash-hmac-message"
-              value={hmacMessage}
-              onChange={(e) => setHmacMessage(e.target.value)}
-              placeholder="서명할 메시지 (UTF-8)"
-              rows={4}
-              className={s.textarea}
-            />
-          </div>
-
-          <div className={s.card}>
-            <span className={s.cardLabel}>출력 형식</span>
-            <div className={s.optGroup}>
-              <button type="button" aria-pressed={hmacFormat === 'hex_lower'} className={`${s.optBtn} ${hmacFormat === 'hex_lower' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('hex_lower')}>hex</button>
-              <button type="button" aria-pressed={hmacFormat === 'hex_upper'} className={`${s.optBtn} ${hmacFormat === 'hex_upper' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('hex_upper')}>HEX</button>
-              <button type="button" aria-pressed={hmacFormat === 'base64'} className={`${s.optBtn} ${hmacFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('base64')}>Base64</button>
-              <button type="button" aria-pressed={hmacFormat === 'base64url'} className={`${s.optBtn} ${hmacFormat === 'base64url' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('base64url')}>Base64URL (JWT)</button>
+            <div className={s.sec}>
+              <label className={s.cardLabel} htmlFor="hash-hmac-message">Message</label>
+              <textarea
+                id="hash-hmac-message"
+                value={hmacMessage}
+                onChange={(e) => setHmacMessage(e.target.value)}
+                placeholder="서명할 메시지 (UTF-8)"
+                rows={4}
+                className={`${s.textarea} ${s.taMsg}`}
+              />
             </div>
-            <button className={s.primaryBtn} onClick={runHmac}>서명 생성</button>
-            {hmacError && <p className={s.warnText}>⚠️ {hmacError}</p>}
+
+            <div className={s.sec}>
+              <span className={s.cardLabel}>출력 형식</span>
+              <div className={s.optGroup}>
+                <button type="button" aria-pressed={hmacFormat === 'hex_lower'} className={`${s.optBtn} ${hmacFormat === 'hex_lower' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('hex_lower')}>hex</button>
+                <button type="button" aria-pressed={hmacFormat === 'hex_upper'} className={`${s.optBtn} ${hmacFormat === 'hex_upper' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('hex_upper')}>HEX</button>
+                <button type="button" aria-pressed={hmacFormat === 'base64'} className={`${s.optBtn} ${hmacFormat === 'base64' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('base64')}>Base64</button>
+                <button type="button" aria-pressed={hmacFormat === 'base64url'} className={`${s.optBtn} ${hmacFormat === 'base64url' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('base64url')}>Base64URL (JWT)</button>
+              </div>
+              <button className={s.primaryBtn} onClick={runHmac}>서명 생성</button>
+              {hmacError && <p className={s.warnText}>{hmacError}</p>}
+            </div>
           </div>
 
           {hmacResult && (
@@ -493,7 +508,7 @@ export default function HashClient() {
             <div className={s.presetGrid}>
               {WEBHOOK_PRESETS.map((p) => (
                 <button key={p.id} className={s.presetCard} onClick={() => applyWebhookPreset(p)}>
-                  <p className={s.presetTitle}>{p.emoji} {p.name}</p>
+                  <p className={s.presetTitle}>{p.name}</p>
                   <p className={s.presetSpec}>
                     <span>{getHmacAlgorithm(p.algorithm).name}</span>
                     <span> · </span>
@@ -515,7 +530,7 @@ export default function HashClient() {
           {/* 알고리즘 비교 */}
           <div className={s.card}>
             <span className={s.cardLabel}>알고리즘 비교</span>
-            <table className={s.compareTable}>
+            <div className="tableScroll"><table className={`${s.compareTable} ${s.algTable}`}>
               <thead>
                 <tr>
                   <th scope="col">알고리즘</th>
@@ -536,12 +551,12 @@ export default function HashClient() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           {/* 보안 경고 */}
           <div className={s.dangerBox}>
-            <p className={s.dangerTitle}>🚨 보안 경고 — MD5/SHA-1 사용 금지 사례</p>
+            <p className={s.dangerTitle}>보안 경고 — MD5/SHA-1 사용 금지 사례</p>
             <ul className={s.dangerList}>
               <li><strong>비밀번호 해싱</strong> 절대 금지 — bcrypt·scrypt·Argon2 (서버 측 KDF) 사용</li>
               <li><strong>디지털 서명</strong> 부적합 — SHA-256 이상 + RSA·ECDSA 조합</li>
@@ -549,14 +564,14 @@ export default function HashClient() {
               <li><strong>토큰·세션</strong>은 SHA-256 이상 또는 HMAC-SHA256 권장</li>
             </ul>
             <p className={s.dangerSub}>
-              📅 알려진 충돌 공격: <strong>MD5 (2004)</strong>, <strong>SHA-1 SHAttered (2017, Google)</strong>
+              알려진 충돌 공격: <strong>MD5 (2004)</strong>, <strong>SHA-1 SHAttered (2017, Google)</strong>
             </p>
           </div>
 
           {/* 무결성 vs 비밀번호 vs 서명 */}
           <div className={s.card}>
             <span className={s.cardLabel}>용도별 선택 가이드</span>
-            <table className={s.compareTable}>
+            <div className="tableScroll"><table className={`${s.compareTable} ${s.algTable}`}>
               <thead>
                 <tr>
                   <th scope="col">용도</th>
@@ -565,15 +580,15 @@ export default function HashClient() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>📥 파일 무결성 (체크섬)</td><td>SHA-256, MD5(legacy)</td><td>본 도구의 [📁 파일] 탭 사용</td></tr>
-                <tr><td>🔐 비밀번호 해싱</td><td><strong>bcrypt·scrypt·Argon2</strong></td><td>본 도구는 미지원, 서버 KDF 라이브러리</td></tr>
-                <tr><td>✍️ 디지털 서명</td><td>SHA-256 + RSA/ECDSA</td><td>비대칭 암호 별도 필요</td></tr>
-                <tr><td>🔗 API 인증 (HMAC)</td><td>HMAC-SHA256</td><td>본 도구의 [🔑 HMAC] 탭</td></tr>
-                <tr><td>🌐 SRI (CDN 검증)</td><td>SHA-384 + Base64</td><td>HTML <code>integrity=&quot;sha384-...&quot;</code></td></tr>
-                <tr><td>📦 캐시 키·중복 검출</td><td>MD5, SHA-256</td><td>충돌 무관 단순 식별자</td></tr>
-                <tr><td>🪙 블록체인 (Bitcoin)</td><td>SHA-256 (이중 해싱)</td><td>Ethereum은 Keccak-256</td></tr>
+                <tr><td>파일 무결성 (체크섬)</td><td>SHA-256, MD5(legacy)</td><td>본 도구의 [파일] 탭 사용</td></tr>
+                <tr><td>비밀번호 해싱</td><td><strong>bcrypt·scrypt·Argon2</strong></td><td>본 도구는 미지원, 서버 KDF 라이브러리</td></tr>
+                <tr><td>디지털 서명</td><td>SHA-256 + RSA/ECDSA</td><td>비대칭 암호 별도 필요</td></tr>
+                <tr><td>API 인증 (HMAC)</td><td>HMAC-SHA256</td><td>본 도구의 [HMAC] 탭</td></tr>
+                <tr><td>SRI (CDN 검증)</td><td>SHA-384 + Base64</td><td>HTML <code>integrity=&quot;sha384-...&quot;</code></td></tr>
+                <tr><td>캐시 키·중복 검출</td><td>MD5, SHA-256</td><td>충돌 무관 단순 식별자</td></tr>
+                <tr><td>블록체인 (Bitcoin)</td><td>SHA-256 (이중 해싱)</td><td>Ethereum은 Keccak-256</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           {/* SRI 사용법 */}
@@ -581,7 +596,7 @@ export default function HashClient() {
             <span className={s.cardLabel}>SRI (Subresource Integrity) 사용법</span>
             <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, margin: '0 0 10px' }}>
               CDN에서 로드하는 외부 스크립트가 변조되지 않았는지 검증하는 W3C 표준입니다.
-              스크립트 파일을 본 도구의 [📁 파일] 탭에 넣으면 <strong>SRI</strong> 행에서 <code>sha384-…</code> 값을 그대로 복사할 수 있습니다.
+              스크립트 파일을 본 도구의 [파일] 탭에 넣으면 <strong>SRI</strong> 행에서 <code>sha384-…</code> 값을 그대로 복사할 수 있습니다.
               텍스트 탭에 코드를 붙여넣으면 줄바꿈(CRLF)이 LF로 바뀌어 실제 파일과 해시가 달라질 수 있으니 파일 탭을 권장합니다.
             </p>
             <pre className={s.codeBlock}>
@@ -597,7 +612,7 @@ export default function HashClient() {
           {/* CLI 명령 비교 */}
           <div className={s.card}>
             <span className={s.cardLabel}>CLI 명령 대조</span>
-            <table className={s.compareTable}>
+            <div className="tableScroll"><table className={`${s.compareTable} ${s.algTable}`}>
               <thead>
                 <tr>
                   <th scope="col">알고리즘</th>
@@ -613,9 +628,9 @@ export default function HashClient() {
                 <tr><td>SHA-512</td><td><code>shasum -a 512 file</code></td><td><code>certutil -hashfile FILE SHA512</code></td></tr>
                 <tr><td>HMAC-SHA256</td><td><code>openssl dgst -sha256 -hmac KEY file</code></td><td>(PowerShell HMACSHA256 클래스)</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <p className={s.hint}>
-              💡 본 도구의 결과는 위 CLI 명령과 정확히 동일합니다. 같은 파일·같은 알고리즘이면 출력 hex 100% 일치.
+              본 도구의 결과는 위 CLI 명령과 정확히 동일합니다. 같은 파일·같은 알고리즘이면 출력 hex 100% 일치.
             </p>
           </div>
         </>

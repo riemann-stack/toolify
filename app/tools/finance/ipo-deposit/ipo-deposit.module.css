@@ -280,12 +280,12 @@
 .dangerCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 .cautionCard {
-  background: rgba(217, 119, 6, 0.06);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
   border: 1px solid rgba(217, 119, 6, 0.4);
   border-radius: var(--radius-m);
   padding: 14px 16px;
 }
-.cautionCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.cautionCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .cautionCard p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 
 /* ── 빈 상태 ── */
@@ -460,4 +460,31 @@
   .input, .miniInput { font-size: 16px; }
   .input { min-height: 48px; }
   .miniInput { min-height: 40px; }
+}
+
+/* ── 휴대폰 입력 줄이기(2026-12): 입력 카드 한 장 + 청약 조건 접기 ── */
+.opts { margin-top: 2px; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+/* 청약 한도: 체크와 입력칸 한 줄 */
+.limitRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.limitInput { display: inline-flex; align-items: center; gap: 4px; }
+.limitInput .miniInput { width: 96px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* 표: 금액 칸은 한 줄, 긴 이름표의 괄호 설명은 아래 작은 줄로 */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.detailTable td:last-child { white-space: nowrap; }
+.scenarioTable th, .scenarioTable td { white-space: nowrap; }
+@media (max-width: 400px) {
+  .detailTable td { padding: 10px 8px; }
+  .scenarioTable th, .scenarioTable td { padding-left: 6px; padding-right: 6px; }
+}
+/* 접힌 요약은 '이름 값' 묶음 사이에서만 줄을 바꾼다 */
+.optsV > span { white-space: nowrap; }
+/* 균등 기대 0·0.5·1·2주 + 직접 입력이 360에서 한 줄에 */
+@media (max-width: 400px) {
+  .opts .pillRow .pill { padding-left: 10px; padding-right: 10px; }
+  .opts .pillRow .miniInput { width: 56px; }
+  .opts .limitInput .miniInput { width: 88px; }
 }

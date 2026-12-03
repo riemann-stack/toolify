@@ -3,7 +3,6 @@
 
 export interface City {
   id: string
-  flag: string
   city: string         // 한글 도시명
   cityEn: string       // 영문
   country: string      // 한글 국가
@@ -14,34 +13,34 @@ export interface City {
 }
 
 export const CITIES: City[] = [
-  { id: 'seoul',     flag: '🇰🇷', city: '서울',     cityEn: 'Seoul',        country: '한국',     timeZone: 'Asia/Seoul',         abbr: 'KST',  offsetLabel: '+9:00' },
-  { id: 'tokyo',     flag: '🇯🇵', city: '도쿄',     cityEn: 'Tokyo',        country: '일본',     timeZone: 'Asia/Tokyo',         abbr: 'JST',  offsetLabel: '+9:00' },
-  { id: 'beijing',   flag: '🇨🇳', city: '베이징',   cityEn: 'Beijing',      country: '중국',     timeZone: 'Asia/Shanghai',      abbr: 'CST',  offsetLabel: '+8:00' },
-  { id: 'hk',        flag: '🇭🇰', city: '홍콩',     cityEn: 'Hong Kong',    country: '홍콩',     timeZone: 'Asia/Hong_Kong',     abbr: 'HKT',  offsetLabel: '+8:00' },
-  { id: 'singapore', flag: '🇸🇬', city: '싱가포르', cityEn: 'Singapore',    country: '싱가포르', timeZone: 'Asia/Singapore',     abbr: 'SGT',  offsetLabel: '+8:00' },
-  { id: 'bangkok',   flag: '🇹🇭', city: '방콕',     cityEn: 'Bangkok',      country: '태국',     timeZone: 'Asia/Bangkok',       abbr: 'ICT',  offsetLabel: '+7:00' },
-  { id: 'yangon',    flag: '🇲🇲', city: '양곤',     cityEn: 'Yangon',       country: '미얀마',   timeZone: 'Asia/Yangon',        abbr: 'MMT',  offsetLabel: '+6:30' },
-  { id: 'delhi',     flag: '🇮🇳', city: '뉴델리',   cityEn: 'New Delhi',    country: '인도',     timeZone: 'Asia/Kolkata',       abbr: 'IST',  offsetLabel: '+5:30' },
-  { id: 'kathmandu', flag: '🇳🇵', city: '카트만두', cityEn: 'Kathmandu',    country: '네팔',     timeZone: 'Asia/Kathmandu',     abbr: 'NPT',  offsetLabel: '+5:45' },
-  { id: 'kabul',     flag: '🇦🇫', city: '카불',     cityEn: 'Kabul',        country: '아프가니스탄', timeZone: 'Asia/Kabul',     abbr: 'AFT',  offsetLabel: '+4:30' },
-  { id: 'tehran',    flag: '🇮🇷', city: '테헤란',   cityEn: 'Tehran',       country: '이란',     timeZone: 'Asia/Tehran',        abbr: 'IRST', offsetLabel: '+3:30' },
-  { id: 'dubai',     flag: '🇦🇪', city: '두바이',   cityEn: 'Dubai',        country: 'UAE',      timeZone: 'Asia/Dubai',         abbr: 'GST',  offsetLabel: '+4:00' },
-  { id: 'moscow',    flag: '🇷🇺', city: '모스크바', cityEn: 'Moscow',       country: '러시아',   timeZone: 'Europe/Moscow',      abbr: 'MSK',  offsetLabel: '+3:00' },
-  { id: 'berlin',    flag: '🇩🇪', city: '베를린',   cityEn: 'Berlin',       country: '독일',     timeZone: 'Europe/Berlin',      abbr: 'CET',  dstAbbr: 'CEST', offsetLabel: '+1:00' },
-  { id: 'paris',     flag: '🇫🇷', city: '파리',     cityEn: 'Paris',        country: '프랑스',   timeZone: 'Europe/Paris',       abbr: 'CET',  dstAbbr: 'CEST', offsetLabel: '+1:00' },
-  { id: 'london',    flag: '🇬🇧', city: '런던',     cityEn: 'London',       country: '영국',     timeZone: 'Europe/London',      abbr: 'GMT',  dstAbbr: 'BST',  offsetLabel: '+0:00' },
-  { id: 'utc',       flag: '🌍', city: 'UTC',      cityEn: 'UTC',          country: '협정세계시', timeZone: 'UTC',                abbr: 'UTC',  offsetLabel: '+0:00' },
-  { id: 'sao',       flag: '🇧🇷', city: '상파울루', cityEn: 'São Paulo',    country: '브라질',   timeZone: 'America/Sao_Paulo',  abbr: 'BRT',  offsetLabel: '-3:00' },
-  { id: 'stjohns',   flag: '🇨🇦', city: '세인트존스', cityEn: "St. John's", country: '캐나다 뉴펀들랜드', timeZone: 'America/St_Johns', abbr: 'NST', dstAbbr: 'NDT', offsetLabel: '-3:30' },
-  { id: 'nyc',       flag: '🇺🇸', city: '뉴욕',     cityEn: 'New York',     country: '미국',     timeZone: 'America/New_York',   abbr: 'EST',  dstAbbr: 'EDT', offsetLabel: '-5:00' },
-  { id: 'toronto',   flag: '🇨🇦', city: '토론토',   cityEn: 'Toronto',      country: '캐나다',   timeZone: 'America/Toronto',    abbr: 'EST',  dstAbbr: 'EDT', offsetLabel: '-5:00' },
-  { id: 'chicago',   flag: '🇺🇸', city: '시카고',   cityEn: 'Chicago',      country: '미국',     timeZone: 'America/Chicago',    abbr: 'CST',  dstAbbr: 'CDT', offsetLabel: '-6:00' },
-  { id: 'denver',    flag: '🇺🇸', city: '덴버',     cityEn: 'Denver',       country: '미국',     timeZone: 'America/Denver',     abbr: 'MST',  dstAbbr: 'MDT', offsetLabel: '-7:00' },
-  { id: 'la',        flag: '🇺🇸', city: 'LA',       cityEn: 'Los Angeles',  country: '미국',     timeZone: 'America/Los_Angeles', abbr: 'PST', dstAbbr: 'PDT', offsetLabel: '-8:00' },
-  { id: 'vancouver', flag: '🇨🇦', city: '밴쿠버',   cityEn: 'Vancouver',    country: '캐나다',   timeZone: 'America/Vancouver',  abbr: 'PST',  dstAbbr: 'PDT', offsetLabel: '-8:00' },
-  { id: 'honolulu',  flag: '🇺🇸', city: '호놀룰루', cityEn: 'Honolulu',     country: '미국',     timeZone: 'Pacific/Honolulu',   abbr: 'HST',  offsetLabel: '-10:00' },
-  { id: 'sydney',    flag: '🇦🇺', city: '시드니',   cityEn: 'Sydney',       country: '호주',     timeZone: 'Australia/Sydney',   abbr: 'AEST', dstAbbr: 'AEDT', offsetLabel: '+10:00' },
-  { id: 'auckland',  flag: '🇳🇿', city: '오클랜드', cityEn: 'Auckland',     country: '뉴질랜드', timeZone: 'Pacific/Auckland',   abbr: 'NZST', dstAbbr: 'NZDT', offsetLabel: '+12:00' },
+  { id: 'seoul',     city: '서울',     cityEn: 'Seoul',        country: '한국',     timeZone: 'Asia/Seoul',         abbr: 'KST',  offsetLabel: '+9:00' },
+  { id: 'tokyo',     city: '도쿄',     cityEn: 'Tokyo',        country: '일본',     timeZone: 'Asia/Tokyo',         abbr: 'JST',  offsetLabel: '+9:00' },
+  { id: 'beijing',   city: '베이징',   cityEn: 'Beijing',      country: '중국',     timeZone: 'Asia/Shanghai',      abbr: 'CST',  offsetLabel: '+8:00' },
+  { id: 'hk',        city: '홍콩',     cityEn: 'Hong Kong',    country: '홍콩',     timeZone: 'Asia/Hong_Kong',     abbr: 'HKT',  offsetLabel: '+8:00' },
+  { id: 'singapore', city: '싱가포르', cityEn: 'Singapore',    country: '싱가포르', timeZone: 'Asia/Singapore',     abbr: 'SGT',  offsetLabel: '+8:00' },
+  { id: 'bangkok',   city: '방콕',     cityEn: 'Bangkok',      country: '태국',     timeZone: 'Asia/Bangkok',       abbr: 'ICT',  offsetLabel: '+7:00' },
+  { id: 'yangon',    city: '양곤',     cityEn: 'Yangon',       country: '미얀마',   timeZone: 'Asia/Yangon',        abbr: 'MMT',  offsetLabel: '+6:30' },
+  { id: 'delhi',     city: '뉴델리',   cityEn: 'New Delhi',    country: '인도',     timeZone: 'Asia/Kolkata',       abbr: 'IST',  offsetLabel: '+5:30' },
+  { id: 'kathmandu', city: '카트만두', cityEn: 'Kathmandu',    country: '네팔',     timeZone: 'Asia/Kathmandu',     abbr: 'NPT',  offsetLabel: '+5:45' },
+  { id: 'kabul',     city: '카불',     cityEn: 'Kabul',        country: '아프가니스탄', timeZone: 'Asia/Kabul',     abbr: 'AFT',  offsetLabel: '+4:30' },
+  { id: 'tehran',    city: '테헤란',   cityEn: 'Tehran',       country: '이란',     timeZone: 'Asia/Tehran',        abbr: 'IRST', offsetLabel: '+3:30' },
+  { id: 'dubai',     city: '두바이',   cityEn: 'Dubai',        country: 'UAE',      timeZone: 'Asia/Dubai',         abbr: 'GST',  offsetLabel: '+4:00' },
+  { id: 'moscow',    city: '모스크바', cityEn: 'Moscow',       country: '러시아',   timeZone: 'Europe/Moscow',      abbr: 'MSK',  offsetLabel: '+3:00' },
+  { id: 'berlin',    city: '베를린',   cityEn: 'Berlin',       country: '독일',     timeZone: 'Europe/Berlin',      abbr: 'CET',  dstAbbr: 'CEST', offsetLabel: '+1:00' },
+  { id: 'paris',     city: '파리',     cityEn: 'Paris',        country: '프랑스',   timeZone: 'Europe/Paris',       abbr: 'CET',  dstAbbr: 'CEST', offsetLabel: '+1:00' },
+  { id: 'london',    city: '런던',     cityEn: 'London',       country: '영국',     timeZone: 'Europe/London',      abbr: 'GMT',  dstAbbr: 'BST',  offsetLabel: '+0:00' },
+  { id: 'utc',       city: 'UTC',      cityEn: 'UTC',          country: '협정세계시', timeZone: 'UTC',                abbr: 'UTC',  offsetLabel: '+0:00' },
+  { id: 'sao',       city: '상파울루', cityEn: 'São Paulo',    country: '브라질',   timeZone: 'America/Sao_Paulo',  abbr: 'BRT',  offsetLabel: '-3:00' },
+  { id: 'stjohns',   city: '세인트존스', cityEn: "St. John's", country: '캐나다 뉴펀들랜드', timeZone: 'America/St_Johns', abbr: 'NST', dstAbbr: 'NDT', offsetLabel: '-3:30' },
+  { id: 'nyc',       city: '뉴욕',     cityEn: 'New York',     country: '미국',     timeZone: 'America/New_York',   abbr: 'EST',  dstAbbr: 'EDT', offsetLabel: '-5:00' },
+  { id: 'toronto',   city: '토론토',   cityEn: 'Toronto',      country: '캐나다',   timeZone: 'America/Toronto',    abbr: 'EST',  dstAbbr: 'EDT', offsetLabel: '-5:00' },
+  { id: 'chicago',   city: '시카고',   cityEn: 'Chicago',      country: '미국',     timeZone: 'America/Chicago',    abbr: 'CST',  dstAbbr: 'CDT', offsetLabel: '-6:00' },
+  { id: 'denver',    city: '덴버',     cityEn: 'Denver',       country: '미국',     timeZone: 'America/Denver',     abbr: 'MST',  dstAbbr: 'MDT', offsetLabel: '-7:00' },
+  { id: 'la',        city: 'LA',       cityEn: 'Los Angeles',  country: '미국',     timeZone: 'America/Los_Angeles', abbr: 'PST', dstAbbr: 'PDT', offsetLabel: '-8:00' },
+  { id: 'vancouver', city: '밴쿠버',   cityEn: 'Vancouver',    country: '캐나다',   timeZone: 'America/Vancouver',  abbr: 'PST',  dstAbbr: 'PDT', offsetLabel: '-8:00' },
+  { id: 'honolulu',  city: '호놀룰루', cityEn: 'Honolulu',     country: '미국',     timeZone: 'Pacific/Honolulu',   abbr: 'HST',  offsetLabel: '-10:00' },
+  { id: 'sydney',    city: '시드니',   cityEn: 'Sydney',       country: '호주',     timeZone: 'Australia/Sydney',   abbr: 'AEST', dstAbbr: 'AEDT', offsetLabel: '+10:00' },
+  { id: 'auckland',  city: '오클랜드', cityEn: 'Auckland',     country: '뉴질랜드', timeZone: 'Pacific/Auckland',   abbr: 'NZST', dstAbbr: 'NZDT', offsetLabel: '+12:00' },
 ]
 
 export const DEFAULT_SELECTED = ['seoul', 'nyc', 'london', 'la', 'sydney']
@@ -179,11 +178,11 @@ export function classifyHour(hour: number, workStart = 9, workEnd = 18): TimeBuc
 }
 
 export const BUCKET_LABEL: Record<TimeBucket, string> = {
-  sleep:   '🌙 자는 시간',
-  morning: '🌅 이른 아침',
-  work:    '☀️ 근무 시간',
-  evening: '🌆 저녁 시간',
-  late:    '🌌 늦은 밤',
+  sleep:   '자는 시간',
+  morning: '이른 아침',
+  work:    '근무 시간',
+  evening: '저녁 시간',
+  late:    '늦은 밤',
 }
 
 // 회의 슬롯 품질: 모든 도시가 근무시간이면 green, 전원이 확장 허용폭(시작 1시간 전 ~ 종료 2시간 후)이면 yellow, 그 외 red

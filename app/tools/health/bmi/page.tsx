@@ -83,7 +83,7 @@ const FAQ_LD = [
               },
               {
                 q: '본 BMI 계산기 결과를 저장할 수 있나요?',
-                a: '네, <strong>"💾 기록 저장"</strong> 버튼으로 BMI·체중·허리둘레·체지방률을 localStorage에 저장합니다. 회원가입·로그인 불필요, 같은 브라우저·기기에서만 접근 가능 (다른 기기는 백업 필요), 캐시 삭제 시 사라집니다. 최대 60개까지 저장되어 다이어트 진행 추적에 활용할 수 있습니다.',
+                a: '네, <strong>"기록 저장"</strong> 버튼으로 BMI·체중·허리둘레·체지방률을 localStorage에 저장합니다. 회원가입·로그인 불필요, 같은 브라우저·기기에서만 접근 가능 (다른 기기는 백업 필요), 캐시 삭제 시 사라집니다. 최대 60개까지 저장되어 다이어트 진행 추적에 활용할 수 있습니다.',
               },
               {
                 q: '체중 강박·다이어트 중독이 걱정됩니다.',
@@ -121,7 +121,7 @@ export default function BmiPage() {
             대한비만학회에서는 별도 기준을 적용합니다.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '20px 22px', textAlign: 'center' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>BMI 계산 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>BMI 계산 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '22px', fontWeight: 800, color: 'var(--text)', marginBottom: '8px' }}>
               BMI = 체중(kg) ÷ 키(m)²
             </p>
@@ -303,17 +303,16 @@ export default function BmiPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { icon: '👤', name: '일반 성인',          range: 'BMI 21~22',                       desc: '국내 표준체중 산정에 흔히 쓰는 값(남 22·여 21 등)' },
-              { icon: '💪', name: '운동·근육 관리',     range: 'BMI 22~24',                       desc: '근육량이 많으면 23대도 체지방률은 정상일 수 있음 — 체지방률로 판단' },
-              { icon: '🥗', name: '다이어트 중',        range: 'BMI 18.5~22.9',                   desc: '한국 정상 범위 안에서, 무리하지 않게' },
-              { icon: '🧓', name: '노인 (65세+)',       range: 'BMI 22~27',                       desc: '근감소증·낙상 위험 고려, 적정 가능' },
-              { icon: '🏃', name: '마라톤·지구력',     range: 'BMI 18.5~21',                     desc: '저체중(18.5 미만)으로 내려가지 않게 — 근육·골밀도 유지가 우선' },
+              { name: '일반 성인',          range: 'BMI 21~22',                       desc: '국내 표준체중 산정에 흔히 쓰는 값(남 22·여 21 등)' },
+              { name: '운동·근육 관리',     range: 'BMI 22~24',                       desc: '근육량이 많으면 23대도 체지방률은 정상일 수 있음 — 체지방률로 판단' },
+              { name: '다이어트 중',        range: 'BMI 18.5~22.9',                   desc: '한국 정상 범위 안에서, 무리하지 않게' },
+              { name: '노인 (65세+)',       range: 'BMI 22~27',                       desc: '근감소증·낙상 위험 고려, 적정 가능' },
+              { name: '마라톤·지구력',     range: 'BMI 18.5~21',                     desc: '저체중(18.5 미만)으로 내려가지 않게 — 근육·골밀도 유지가 우선' },
             ].map((g, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, padding: '11px 14px', display: 'grid', gridTemplateColumns: '32px 1fr auto', gap: 10, alignItems: 'center' }}>
-                <span style={{ fontSize: 22 }}>{g.icon}</span>
+              <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, padding: '11px 14px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 10, alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{g.name}</p>
-                  <p style={{ fontSize: 12, color: 'var(--muted)' }}>{g.desc}</p>
+                  <p style={{ fontSize: 13, color: 'var(--muted)' }}>{g.desc}</p>
                 </div>
                 <span style={{ fontSize: 13, color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{g.range}</span>
               </div>
@@ -335,12 +334,11 @@ export default function BmiPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
             {[
-              { icon: '⚡', color: 'var(--accent-ink)', title: '체중과 러닝 기록의 관계',   content: '체중이 1% 줄면 기록도 대략 1% 단축된다는 경험칙이 있습니다. 예를 들어 70kg 러너가 1kg을 빼면 10km에서 약 30~40초, 풀코스에서 약 2~3분 정도입니다. 근육량을 유지한 채 체지방을 줄였을 때의 이야기이며 개인차가 큽니다.' },
-              { icon: '⚠️', color: 'var(--orange-600)', title: '무리한 감량의 위험',         content: '마라톤과 같은 지구력 운동에서 낮은 BMI가 유리할 수 있지만, 무리한 체중 감량은 피로 골절, 근육 손실, 면역력 저하 등 부상 위험을 크게 높입니다. 특히 여성 러너의 경우 지나친 저체중은 골밀도 감소와 호르몬 이상을 유발할 수 있습니다.' },
-              { icon: '🎯', color: 'var(--cyan-600)', title: '러너에게 권장하는 BMI 범위', content: '엘리트 마라토너의 평균 BMI는 남성 약 18~20, 여성 약 17~19 수준이지만, 일반 러너는 정상 범위(18.5~22.9)를 목표로 하는 것이 건강하고 지속 가능합니다.' },
+              { color: 'var(--accent-ink)', title: '체중과 러닝 기록의 관계',   content: '체중이 1% 줄면 기록도 대략 1% 단축된다는 경험칙이 있습니다. 예를 들어 70kg 러너가 1kg을 빼면 10km에서 약 30~40초, 풀코스에서 약 2~3분 정도입니다. 근육량을 유지한 채 체지방을 줄였을 때의 이야기이며 개인차가 큽니다.' },
+              { color: 'var(--orange-600)', title: '무리한 감량의 위험',         content: '마라톤과 같은 지구력 운동에서 낮은 BMI가 유리할 수 있지만, 무리한 체중 감량은 피로 골절, 근육 손실, 면역력 저하 등 부상 위험을 크게 높입니다. 특히 여성 러너의 경우 지나친 저체중은 골밀도 감소와 호르몬 이상을 유발할 수 있습니다.' },
+              { color: 'var(--cyan-600)', title: '러너에게 권장하는 BMI 범위', content: '엘리트 마라토너의 평균 BMI는 남성 약 18~20, 여성 약 17~19 수준이지만, 일반 러너는 정상 범위(18.5~22.9)를 목표로 하는 것이 건강하고 지속 가능합니다.' },
             ].map((tip, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${tip.color} 19%, transparent)`, borderRadius: 'var(--radius-m)', padding: '16px 20px', display: 'flex', gap: '14px' }}>
-                <span style={{ fontSize: '22px', flexShrink: 0, marginTop: '2px' }}>{tip.icon}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 600, color: tip.color, marginBottom: '6px' }}>{tip.title}</p>
                   <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{tip.content}</p>
@@ -428,22 +426,21 @@ export default function BmiPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmr',         icon: '🔥', name: '기초대사량(BMR) 계산기',     desc: '하루 기본 소비 칼로리 계산' },
-              { href: '/tools/health/weightloss',  icon: '🎯', name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
-              { href: '/tools/sports/pace',        icon: '🏃', name: '러닝 페이스 계산기',         desc: '목표 기록별 적정 페이스' },
-              { href: '/tools/health/supplement',  icon: '💊', name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
-              { href: '/tools/date/age',           icon: '🎂', name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
-              { href: '/tools/health/pregnancy',   icon: '🤰', name: '임신 주수·예정일 계산기',    desc: '임신 중 체중 증가 가이드' },
+              { href: '/tools/health/bmr',         name: '기초대사량(BMR) 계산기',     desc: '하루 기본 소비 칼로리 계산' },
+              { href: '/tools/health/weightloss',  name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
+              { href: '/tools/sports/pace',        name: '러닝 페이스 계산기',         desc: '목표 기록별 적정 페이스' },
+              { href: '/tools/health/supplement',  name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
+              { href: '/tools/date/age',           name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
+              { href: '/tools/health/pregnancy',   name: '임신 주수·예정일 계산기',    desc: '임신 중 체중 증가 가이드' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

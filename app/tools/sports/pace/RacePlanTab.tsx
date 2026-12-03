@@ -12,6 +12,7 @@ import {
   parsePace, parseClock, fmtPace, fmtHMS, fmtClock,
   type DistKey, type Strategy, type Segment,
 } from './racePlanUtils'
+import ResultBand from '@/components/ResultBand'
 
 const MAX_KM = 100   // 100K 울트라까지 지원 (긴 거리는 구간 리스트 접기로 처리)
 
@@ -147,7 +148,7 @@ export default function RacePlanTab() {
 
   const handleCopy = async () => {
     if (!hasValid) return
-    const lines = [`🏁 레이스 페이스 플랜 — ${distKm.toLocaleString()}km`]
+    const lines = [`레이스 페이스 플랜 — ${distKm.toLocaleString()}km`]
     lines.push(`예상 완주 ${fmtHMS(result.finishSec)} · 평균 ${fmtPace(result.avgPaceSec)}/km`)
     if (result.hasElev) lines.push(`상승 ${result.ascent.toFixed(0)}m · 하강 ${result.descent.toFixed(0)}m`)
     splits.forEach(sp => { if (sp.t != null) lines.push(`${sp.label} 통과 ${fmtHMS(sp.t)}${sp.clock != null ? ` (${fmtClock(sp.clock)})` : ''}`) })
@@ -162,17 +163,19 @@ export default function RacePlanTab() {
     <div className={s.wrap}>
       {/* ── 히어로 결과 ── */}
       {hasValid ? (
-        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-          <div className={s.heroMain}>
-            <span className={s.heroLabel}>예상 완주 시간</span>
-            <span className={s.heroTime}><RollingNumber value={fmtHMS(result.finishSec)} /></span>
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+            <div className={s.heroMain}>
+              <span className={s.heroLabel}>예상 완주 시간</span>
+              <span className={s.heroTime}><RollingNumber value={fmtHMS(result.finishSec)} /></span>
+            </div>
+            <div className={s.heroSub}>
+              <span>평균 <strong>{fmtPace(result.avgPaceSec)}</strong>/km</span>
+              <span>{distKm.toLocaleString()}km</span>
+              {result.hasElev && <span>↑{result.ascent.toFixed(0)}m ↓{result.descent.toFixed(0)}m</span>}
+            </div>
           </div>
-          <div className={s.heroSub}>
-            <span>평균 <strong>{fmtPace(result.avgPaceSec)}</strong>/km</span>
-            <span>{distKm.toLocaleString()}km</span>
-            {result.hasElev && <span>↑{result.ascent.toFixed(0)}m ↓{result.descent.toFixed(0)}m</span>}
-          </div>
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.empty}>구간 페이스를 입력하면 예상 완주 시간이 즉시 계산됩니다.</div>
       )}
@@ -379,7 +382,7 @@ export default function RacePlanTab() {
 
           {warnings.length > 0 && (
             <div className={s.warnBox}>
-              {warnings.map((w, i) => <p key={i} className={s.warnItem}><span aria-hidden="true">⚠️ </span>{w}</p>)}
+              {warnings.map((w, i) => <p key={i} className={s.warnItem}>{w}</p>)}
             </div>
           )}
 

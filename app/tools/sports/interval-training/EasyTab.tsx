@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import { riegelTime } from '@/lib/running'
 import s from './easy.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 상수·유틸
@@ -143,12 +144,12 @@ export default function EasyTab() {
   function handleCopy() {
     if (!pace) return
     const lines = [
-      '🏃 LSD·이지런 페이스',
+      'LSD·이지런 페이스',
       `기준 기록: ${DIST_PRESETS.find(d => d.km === distKm)?.label ?? distKm + 'km'} ${fmtDur(raceSec)}`,
       `이지/LSD 페이스: ${fmtPace(pace.easyFast)} ~ ${fmtPace(pace.easySlow)} /km`,
       `마라톤 페이스: ${fmtPace(pace.paceM)} · 임계(템포): ${fmtPace(pace.threshold)} /km`,
       hr ? `존2 심박: ${hr.z2Lo}~${hr.z2Hi} bpm (최대 ${hr.maxHr})` : '',
-      `🚦 ${fmtPace(pace.easyFast)}보다 빠른 이지런은 회색지대(정크 마일)`,
+      `${fmtPace(pace.easyFast)}보다 빠른 이지런은 회색지대(정크 마일)`,
       'youtil.kr/tools/sports/interval-training?tab=easy',
     ].filter(Boolean)
     navigator.clipboard?.writeText(lines.join('\n')).then(() => {
@@ -194,15 +195,17 @@ export default function EasyTab() {
       {/* ── 결과: 이지 페이스 ── */}
       {pace ? (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLead}>나의 이지·LSD 페이스</div>
-            <div className={s.heroNum}><RollingNumber value={fmtPace(pace.easyFast)} /> ~ <RollingNumber value={fmtPace(pace.easySlow)} /></div>
-            <div className={s.heroSub}>분 / km · 이 구간 안에서 &lsquo;대화 가능한&rsquo; 속도로</div>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLead}>나의 이지·LSD 페이스</div>
+              <div className={s.heroNum}><RollingNumber value={fmtPace(pace.easyFast)} /> ~ <RollingNumber value={fmtPace(pace.easySlow)} /></div>
+              <div className={s.heroSub}>분 / km · 이 구간 안에서 &lsquo;대화 가능한&rsquo; 속도로</div>
+            </div>
+          </ResultBand>
 
           {/* 회색지대 경고 */}
           <div className={s.grayCard}>
-            🚦 <strong>{fmtPace(pace.easyFast)}보다 빠른 이지런은 &lsquo;회색지대(정크 마일)&rsquo;</strong>입니다.
+            <strong>{fmtPace(pace.easyFast)}보다 빠른 이지런은 &lsquo;회색지대(정크 마일)&rsquo;</strong>입니다.
             마라톤 페이스({fmtPace(pace.paceM)})와 이지 페이스 사이는 &ldquo;힘들진 않은데 회복도 안 되는&rdquo; 애매한 구간 —
             여기서 매일 뛰면 피로만 쌓이고 유산소 토대는 안 늘어납니다. <strong>의식적으로 더 느리게.</strong>
           </div>
@@ -213,24 +216,20 @@ export default function EasyTab() {
             <table className={s.paceTable}>
               <tbody>
                 <tr>
-                  <td className={s.pName}>임계 (템포)</td>
+                  <td className={s.pName}>임계 (템포)<span className={s.pSub}>20~40분 지속, 약간 힘든</span></td>
                   <td className={s.pVal}>{fmtPace(pace.threshold)}</td>
-                  <td className={s.pNote}>20~40분 지속, 약간 힘든</td>
                 </tr>
                 <tr>
-                  <td className={s.pName}>마라톤</td>
+                  <td className={s.pName}>마라톤<span className={s.pSub}>풀코스 목표 페이스</span></td>
                   <td className={s.pVal}>{fmtPace(pace.paceM)}</td>
-                  <td className={s.pNote}>풀코스 목표 페이스</td>
                 </tr>
                 <tr className={s.pHi}>
-                  <td className={s.pName}>이지 · LSD ✓</td>
+                  <td className={s.pName}>이지 · LSD ✓<span className={s.pSub}>훈련의 80%, 대화 가능</span></td>
                   <td className={s.pVal}>{fmtPace(pace.easyFast)}~{fmtPace(pace.easySlow)}</td>
-                  <td className={s.pNote}>훈련의 80%, 대화 가능</td>
                 </tr>
                 <tr>
-                  <td className={s.pName}>회복주</td>
+                  <td className={s.pName}>회복주<span className={s.pSub}>고강도 다음날, 더 천천히</span></td>
                   <td className={s.pVal}>{fmtPace(pace.easySlow)} 이상</td>
-                  <td className={s.pNote}>고강도 다음날, 더 천천히</td>
                 </tr>
               </tbody>
             </table>
@@ -256,7 +255,7 @@ export default function EasyTab() {
               </div>
             )}
             <div className={s.infoBox}>
-              💬 <strong>대화 테스트</strong> — 옆 사람과 문장을 끊김 없이 말할 수 있고, 코로만 호흡해도 버틸 정도면 이지 강도입니다. 말이 끊기면 너무 빠른 것.
+              <strong>대화 테스트</strong> — 옆 사람과 문장을 끊김 없이 말할 수 있고, 코로만 호흡해도 버틸 정도면 이지 강도입니다. 말이 끊기면 너무 빠른 것.
             </div>
           </div>
 
@@ -297,7 +296,7 @@ export default function EasyTab() {
                   </div>
                 </div>
                 <div className={s.infoBox}>
-                  🦵 마라톤 준비는 거리보다 <strong>&lsquo;발 위에서 보낸 시간(time on feet)&rsquo;</strong>이 핵심입니다. 처음 5~10분은 더 천천히 워밍업하고, 컨디션이 좋으면 마지막 구간만 살짝 올리세요(네거티브 스플릿).
+                  마라톤 준비는 거리보다 <strong>&lsquo;발 위에서 보낸 시간(time on feet)&rsquo;</strong>이 핵심입니다. 처음 5~10분은 더 천천히 워밍업하고, 컨디션이 좋으면 마지막 구간만 살짝 올리세요(네거티브 스플릿).
                 </div>
               </>
             )}

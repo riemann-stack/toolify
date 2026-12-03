@@ -53,7 +53,7 @@ const CHECKLIST_TOTAL = Object.values(PREPARATION_CHECKLIST).reduce((a, l) => a 
 const FETAL_WEEKS = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40]
 const TRI_COLOR = Object.fromEntries(TRIMESTERS.map(t => [t.id, t.color])) as Record<1 | 2 | 3, string>
 
-const th: React.CSSProperties = { padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '12px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
+const th: React.CSSProperties = { padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '13px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
 const td: React.CSSProperties = { padding: '9px 10px', color: 'var(--text)', fontSize: '13px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }
 const note: React.CSSProperties = { fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }
 
@@ -95,7 +95,7 @@ export default function PregnancyPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--cat-date-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--cat-date-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
               네겔레 공식 (Naegele&apos;s Rule)
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
@@ -116,7 +116,7 @@ export default function PregnancyPage() {
                     background: item.isResult ? 'var(--cat-date-soft)' : item.isInput ? 'var(--bg3)' : 'var(--accent-soft)',
                     border: `1px solid ${item.isResult ? 'var(--cat-date)' : item.isInput ? 'var(--border)' : 'var(--accent-line)'}`,
                     borderRadius: 'var(--radius-s)', padding: '8px 12px', textAlign: 'center',
-                    fontSize: '12px', fontWeight: 600, whiteSpace: 'pre-line', lineHeight: 1.4,
+                    fontSize: '13px', fontWeight: 600, whiteSpace: 'pre-line', lineHeight: 1.4,
                     color: item.isResult ? 'var(--cat-date-ink)' : item.isInput ? 'var(--text)' : 'var(--accent-ink)',
                   }}>{item.label}</div>
               ))}
@@ -345,22 +345,21 @@ export default function PregnancyPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-day 계산기',           desc: '출산 예정일 카운트다운' },
-              { href: '/tools/health/bmi',        icon: '⚖️', name: 'BMI 계산기',             desc: '임신 전·후 적정 체중' },
-              { href: '/tools/health/weightloss', icon: '🎯', name: '체중 감량 기간 계산기',   desc: '산후 체중 관리 (출산 후)' },
-              { href: '/tools/date/age',          icon: '🎂', name: '만 나이 계산기',         desc: '아이 나이·예방접종 일정' },
-              { href: '/tools/health/bmr',        icon: '🔥', name: '기초대사량 계산기',       desc: '하루 소비 칼로리 (임신 중엔 별도 기준)' },
-              { href: '/tools/date/lunar',        icon: '🌙', name: '음양력 변환기',           desc: '명리·전통 활용 시' },
+              { href: '/tools/date/dday',         name: 'D-day 계산기',           desc: '출산 예정일 카운트다운' },
+              { href: '/tools/health/bmi',        name: 'BMI 계산기',             desc: '임신 전·후 적정 체중' },
+              { href: '/tools/health/weightloss', name: '체중 감량 기간 계산기',   desc: '산후 체중 관리 (출산 후)' },
+              { href: '/tools/date/age',          name: '만 나이 계산기',         desc: '아이 나이·예방접종 일정' },
+              { href: '/tools/health/bmr',        name: '기초대사량 계산기',       desc: '하루 소비 칼로리 (임신 중엔 별도 기준)' },
+              { href: '/tools/date/lunar',        name: '음양력 변환기',           desc: '명리·전통 활용 시' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

@@ -46,8 +46,9 @@
 .mealTotalVal small { font-size: 0.6em; }
 .mealTotalSub { font-size: 14px; color: var(--muted); }
 
-.catRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-.catBtn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 14px; font-weight: 700; padding: 9px 4px; border-radius: var(--radius-s); cursor: pointer; transition: all 0.15s; }
+/* 칸은 글자 폭 + 남는 폭을 나눠 — '당·음료·간식'이 360px에서 한 줄(같은 너비 4칸이면 70px로 두 줄) */
+.catRow { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; margin-bottom: 12px; }
+.catBtn { border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 14px; font-weight: 700; padding: 9px 4px; border-radius: var(--radius-s); cursor: pointer; transition: all 0.15s; white-space: nowrap; }
 .catBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }

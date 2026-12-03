@@ -27,58 +27,54 @@
 }
 .note strong { color: var(--text); }
 
-/* ── 스케일 선택 ── */
+/* ── 스케일 선택 — 한 줄 칩 5개(글자 길이만큼, 360px에서 한 줄), 정식 이름은 아래 한 줄 ── */
 .scaleGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 10px;
 }
-@media (max-width: 720px) { .scaleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .scaleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .scaleBtn {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 9px 6px;
+  padding: 0 10px;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 0;
+  white-space: nowrap;
   transition: all 0.12s;
-  font-family: var(--font-sans);
-}
-@media (hover: hover) { .scaleBtn:hover { border-color: var(--border-hover); } }
-.scaleName {
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 800;
   color: var(--text);
 }
-.scaleFull {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
-}
+.scaleBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) { .scaleBtn:hover { border-color: var(--border-hover); } }
 .scaleBtnActive {
   background: var(--accent-dim);
   border-color: var(--accent);
+  color: var(--accent-ink);
 }
-.scaleBtnActive .scaleName,
-.scaleBtnActive .scaleFull { color: var(--accent-ink); }
 .scaleDesc {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--muted);
-  line-height: 1.7;
-  margin: 0 0 4px;
+  line-height: 1.6;
+  margin: 0;
+}
+/* 카드 안 구역 나눔 */
+.sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
 }
 .scaleDesc strong { color: var(--accent); }
 .scaleMeta {
   font-size: 14px;
   color: var(--muted);
-  margin: 4px 0 0;
+  margin: 0;
+  padding: 0 4px;
   line-height: 1.7;
   font-family: var(--font-sans);
 }
@@ -129,21 +125,26 @@
 .presetRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px 6px;
   margin-top: 12px;
 }
 .presetBtn {
+  position: relative;
+  min-height: 36px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 5px 11px;
+  padding: 0 12px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
 }
+.presetBtn::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
 .presetBtn small {
   font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
   margin-left: 4px;
 }
@@ -191,7 +192,7 @@
   font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   padding: 1px 6px;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
@@ -206,7 +207,7 @@
 }
 .resCardInput .resValue { color: var(--accent); }
 .resUnit {
-  font-size: 0.5em;
+  font-size: max(0.5em, 13px);
   color: var(--muted);
   font-weight: 600;
   margin-left: 4px;
@@ -276,7 +277,7 @@
   font-size: 13px;
   font-weight: 800;
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   padding: 2px 7px;
   border-radius: var(--radius-pill);
   white-space: nowrap;

@@ -361,12 +361,12 @@ export function newFamilyId(): string {
 /* ─── 관계별 궁합 팁 ─── */
 export type RelationKind = 'lover' | 'friend' | 'family' | 'colleague' | 'business'
 
-export const RELATION_KINDS: { id: RelationKind; label: string; emoji: string }[] = [
-  { id: 'lover',     label: '연인·부부',          emoji: '💕' },
-  { id: 'friend',    label: '친구',              emoji: '👯' },
-  { id: 'family',    label: '가족',              emoji: '👨‍👩‍👧' },
-  { id: 'colleague', label: '동료',              emoji: '👔' },
-  { id: 'business',  label: '비즈니스 파트너',    emoji: '🤝' },
+export const RELATION_KINDS: { id: RelationKind; label: string }[] = [
+  { id: 'lover',     label: '연인·부부' },
+  { id: 'friend',    label: '친구' },
+  { id: 'family',    label: '가족' },
+  { id: 'colleague', label: '동료' },
+  { id: 'business',  label: '비즈니스 파트너' },
 ]
 
 export function relationTip(kind: RelationKind, score: CompatScore): string {

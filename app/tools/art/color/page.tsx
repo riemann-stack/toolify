@@ -277,7 +277,7 @@ export default function ColorPage() {
                   <tr key={p.name} style={rowStyle(i)}>
                     <th scope="row" style={{ ...td, fontWeight: 600, textAlign: 'left', whiteSpace: 'nowrap' }}>{p.name}</th>
                     <td style={{ ...tdMuted, whiteSpace: 'nowrap' }}>{p.rule}</td>
-                    <td style={{ ...td, ...mono, fontSize: 12 }}>
+                    <td style={{ ...td, ...mono, fontSize: 13 }}>
                       {p.hexes.map(h => (
                         <span key={h} style={{ display: 'inline-block', marginRight: 8, whiteSpace: 'nowrap' }}><span style={swatch(h)} aria-hidden="true" />{h}</span>
                       ))}
@@ -299,7 +299,7 @@ export default function ColorPage() {
           <p className="g-p">
             Tailwind, shadcn/ui, MUI, Chakra 같은 디자인 시스템은 색을 이름 붙인 변수(토큰)로 관리합니다. 본 도구는 한 색상에서 11단계 스케일과 여러 형식의 CSS 변수를 자동 생성합니다.
           </p>
-          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '14px 16px', ...mono, fontSize: '12px', color: 'var(--text)', overflow: 'auto', lineHeight: 1.8, margin: '0 0 12px' }}>{`:root {
+          <pre style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '14px 16px', ...mono, fontSize: '13px', color: 'var(--text)', overflow: 'auto', lineHeight: 1.8, margin: '0 0 12px' }}>{`:root {
   /* ${BASE_HEX} 입력 시 실제 생성 예시 (일부) */
   --color-primary-50:  ${scaleHex(50)};
   --color-primary-500: ${scaleHex(500)};  /* 명도 정규화 단계 (L 50%) */
@@ -367,17 +367,16 @@ export default function ColorPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
             {[
-              { href: '/tools/art/lorem',         icon: '📝', name: '더미 텍스트 생성기', desc: '문단·버튼·카드·JSON 더미 데이터' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',     desc: 'px·rem·clamp() 변환' },
-              { href: '/tools/art/charcount',     icon: '🔡', name: '글자수 세기',        desc: '공백 포함·제외 실시간 카운트' },
-              { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',        desc: 'JSON 정렬·압축·유효성' },
-              { href: '/tools/dev/number-base',   icon: '🔢', name: '진법 변환기',         desc: '2·8·10·16진 + 비트 시각화' },
+              { href: '/tools/art/lorem',         name: '더미 텍스트 생성기', desc: '문단·버튼·카드·JSON 더미 데이터' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',     desc: 'px·rem·clamp() 변환' },
+              { href: '/tools/art/charcount',     name: '글자수 세기',        desc: '공백 포함·제외 실시간 카운트' },
+              { href: '/tools/dev/json',          name: 'JSON 포맷터',        desc: 'JSON 정렬·압축·유효성' },
+              { href: '/tools/dev/number-base',   name: '진법 변환기',         desc: '2·8·10·16진 + 비트 시각화' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

@@ -104,10 +104,14 @@
 .textInput::placeholder { color: var(--muted); opacity: 0.7; }
 .textInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
+/* 이름표 왼쪽 + 고르기 한 줄(기준일·보관 방식·상태) — 이름표 칸 폭을 맞춰 줄마다 고르기가 같은 곳에서 시작 */
+.lineGrid { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 8px 10px; }
+.lineLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+
 /* 라디오 버튼 그룹 */
-.radioRow { display: flex; gap: 6px; flex-wrap: wrap; }
+.radioRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .radioBtn {
-  flex: 1; min-width: 80px;
+  min-width: 0; white-space: nowrap;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 10px 6px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
@@ -122,8 +126,9 @@
 }
 
 /* 보관 방식 색상별 라디오 */
-.storageRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.storageRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 6px; } /* '김치냉장고' 칸만 넓게 */
 .storageBtn {
+  min-width: 0; white-space: nowrap;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 10px 4px; font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
@@ -299,7 +304,7 @@
   padding: 10px; border-bottom: 1px solid var(--border);
   color: var(--text); font-size: 14px;
 }
-.guideName { font-weight: 600; color: var(--text); }
+.guideName { font-weight: 600; color: var(--text); white-space: nowrap; } /* '햄·소시지(개봉전)'·'생선(생)'이 두 줄로 꺾이지 않게 */
 .guideDays {
   font-family: var(--font-sans); font-weight: 700; color: var(--text);
   text-align: center;
@@ -307,6 +312,14 @@
 .guideDaysNone { color: var(--muted); font-weight: 400; }
 .guideWarning { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .guideRowDanger { border-left: 3px solid var(--orange-600); }
+/* 휴대폰(≤520): 주의사항 칸을 숨기고 재료 줄 아래 한 줄 전체 폭으로 */
+.guideWarnRow { display: none; }
+@media (max-width: 520px) {
+  .guideWarnCol { display: none; }
+  .guideWarnRow { display: table-row; }
+  .guideWarnRow .guideWarning { padding-top: 0; }
+  .guideRowHasWarn td { border-bottom: none; }
+}
 
 /* 안내 박스 */
 .tipCard {
@@ -324,10 +337,14 @@
 }
 
 @media (max-width: 520px) {
-  .summaryGrid { grid-template-columns: repeat(2, 1fr); }
+  /* 요약 네 칸은 휴대폰에서도 한 줄('주의·위급'·'기한 초과'가 360px 한 칸 약 69px에 들어간다) */
+  .summaryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .summaryCell { padding: 10px 4px; }
+  .summaryLabel { white-space: nowrap; }
   .dateRow { grid-template-columns: 1fr 1fr 1fr; }
-  .storageRow { grid-template-columns: repeat(2, 1fr); }
+  .storageRow, .radioRow { gap: 4px; }
+  .storageBtn { padding-left: 2px; padding-right: 2px; }
   .summaryValue { font-size: 18px; }
   .guideTable th, .guideTable td { padding: 7px 6px; font-size: 13px; }
-  .card { padding: 16px 14px; }
+  .card, .guideSection { padding: 16px 14px; }
 }

@@ -244,13 +244,13 @@ export function findUnit(key: string): UnitInfo | null {
 }
 
 /* ─── 장보기 그룹 라벨 ─── */
-export const SHOP_GROUP_LABELS: Record<IngredientShoppingGroup, { label: string; emoji: string }> = {
-  vegetable:    { label: '채소',          emoji: '🥦' },
-  meat:         { label: '육류·해산물',    emoji: '🥩' },
-  dairy:        { label: '유제품·계란',    emoji: '🥛' },
-  'grain-noodle': { label: '곡물·면류',    emoji: '🌾' },
-  'sauce-spice': { label: '양념·소스',     emoji: '🌶️' },
-  canned:       { label: '통조림·가공',    emoji: '🥫' },
-  'fruit-snack':{ label: '과일·간식',      emoji: '🍎' },
-  other:        { label: '기타',          emoji: '🍴' },
+export const SHOP_GROUP_LABELS: Record<IngredientShoppingGroup, { label: string }> = {
+  vegetable:    { label: '채소' },
+  meat:         { label: '육류·해산물' },
+  dairy:        { label: '유제품·계란' },
+  'grain-noodle': { label: '곡물·면류' },
+  'sauce-spice': { label: '양념·소스' },
+  canned:       { label: '통조림·가공' },
+  'fruit-snack':{ label: '과일·간식' },
+  other:        { label: '기타' },
 }

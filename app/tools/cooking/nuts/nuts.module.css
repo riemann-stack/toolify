@@ -9,89 +9,113 @@
   width: 100%;
   box-sizing: border-box;
 }
-.cardLabel {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.cardSub {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-top: 10px;
-}
+/* 휴대폰 카드 여백 줄임 (2026-12) */
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 
-/* ── NUT GRID ── */
-.nutGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-@media (max-width: 560px) {
-  .nutGrid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 400px) {
-  .nutGrid { grid-template-columns: repeat(2, 1fr); }
-}
-.nutBtn {
-  position: relative;
+/* 카드 안 구역 (인기 믹스·견과류·가공) — 구분선으로 나눔 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secHint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.secNote strong { color: var(--text); font-weight: 600; }
+.secNoteWarn { color: var(--warning); }
+
+/* 인기 믹스 — 한 줄 버튼 3×2 (넓은 화면 한 줄 6칸). 예전엔 이름·설명·구성 세 줄 카드 6장이 한 열 */
+.mixGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 700px) { .mixGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.mixBtn,
+.nutChip {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 4px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 6px;
-  min-height: 92px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s;
-  font-family: var(--font-sans);
 }@media (hover: hover) {
-  .nutBtn:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  .mixBtn:hover:not(:disabled),
+  .nutChip:hover { border-color: var(--accent); color: var(--text); }
 }
+.mixBtnActive { background: var(--bg2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); color: var(--accent-ink); }
+
+/* 견과류 — 이름만 한 줄 칩 (예전엔 이름·칼로리·권장량 세 줄 카드 12장이 두 열로 약 600px) */
+.nutChips { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.nutChipActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
+.nutChipDanger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); color: var(--danger); }
+.nutChipDanger.nutChipActive { background: var(--danger); border-color: var(--danger); color: var(--gray-0); }
+
+/* 고른 견과의 양 — 이름 · g 입력 · 알 수와 권장량 (한 격자라 열이 맞는다) */
+.pickList {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  margin-top: 12px;
 }
-.nutEmoji { font-size: 26px; line-height: 1; }
-.nutName {
-  font-size: 14px;
-  color: var(--text);
-  font-weight: 500;
-}
-.nutKcal {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
-}
-.nutActive {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.nutActive .nutName { color: #ffffff; font-weight: 700; }
-.nutActive .nutKcal { color: #ffffff; opacity: 0.7; }
-.nutBadge {
-  position: absolute;
-  top: 5px; right: 5px;
-  width: 16px; height: 16px;
+.pickName { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.pickAmt { display: inline-flex; align-items: center; gap: 4px; }
+.pickMeta { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.pickMetaOver { color: var(--warning); font-weight: 600; }
+.pickMetaDanger { color: var(--danger); font-weight: 700; }
+.nutAmountInput {
+  width: 72px;
+  height: 40px;
   background: var(--bg2);
-  color: var(--accent);
-  border-radius: 50%;
-  font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-xs);
+  text-align: right;
+  font-size: 16px;  /* iOS 자동줌 방지 */
+  font-family: var(--font-sans);
   font-weight: 700;
+  color: var(--accent-ink);
+  padding: 0 8px;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.nutAmountInput:focus { border-color: var(--accent); }
+.nutAmountInput::-webkit-outer-spin-button,
+.nutAmountInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.nutUnit { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
+
+/* 가공 상태 — 글자 폭대로 한 줄 칩 (360px에서 두 줄 칩 → 칩 두 줄) */
+.procRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.procBtn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}@media (hover: hover) {
+  .procBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 
+/* 알레르기·하루 목표 (접힘) */
+.opts.opts { margin-top: 0; }
+.optGroup { margin-top: 16px; }
+.optHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.optHead .optLabel { margin-bottom: 0; }
+.optLabel { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+.optHint { font-size: 13px; font-weight: 400; color: var(--muted); }
+.optHint strong { color: var(--accent-ink); }
+.goalRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.goalRow .condBtn { min-width: 0; min-height: 44px; padding: 0 4px; white-space: nowrap; }
+
 /* ── CONDITION BUTTONS ── */
-.condRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 .condBtn {
   flex: 1;
   min-width: 90px;
@@ -124,13 +148,9 @@
 }
 
 /* ── SLIDER ── */
-.sliderRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 .slider {
-  flex: 1;
+  display: block;
+  width: 100%;
   -webkit-appearance: none;
   appearance: none;
   height: 6px;
@@ -157,12 +177,10 @@
   border: 2px solid #0D0D0D;
 }
 .sliderValue {
-  font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--accent);
-  min-width: 64px;
-  text-align: right;
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 
 .numInput {
@@ -281,8 +299,8 @@
   font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--emerald-600);
+  background: var(--success-soft);
+  color: var(--success);
   border-radius: 4px;
   font-family: var(--font-sans);
 }
@@ -292,8 +310,8 @@
   font-size: 13px;
   font-weight: 700;
   padding: 2px 6px;
-  background: rgba(220, 38, 38, 0.15);
-  color: var(--red-600);
+  background: var(--danger-soft);
+  color: var(--danger);
   border-radius: 4px;
   font-family: var(--font-sans);
 }
@@ -388,8 +406,7 @@
 .summaryHead {
   font-size: 13px;
   color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   margin-bottom: 14px;
 }
 .summaryKcal {
@@ -452,18 +469,6 @@
   .summaryNutri { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* processing warning card */
-.procWarn {
-  background: rgba(234,88,12,0.14);
-  border: 1px solid rgba(234,88,12,0.3);
-  border-radius: var(--radius-m);
-  padding: 14px 18px;
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.7;
-}
-.procWarn strong { color: var(--orange-600); }
-
 .disclaimer {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
@@ -494,43 +499,12 @@
    v2 — 이모지 다양화·혼합 입력·알레르기·셀레늄·프리셋
    ════════════════════════════════════════════════════════════ */
 
-/* 인기 믹스 프리셋 */
-.presetGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-@media (max-width: 760px) {
-  .presetGrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  .presetGrid { grid-template-columns: 1fr; }
-}
-.presetBtn {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  text-align: left;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  color: var(--text);
-  transition: border-color 0.15s, background 0.15s;
-}@media (hover: hover) {
-  .presetBtn:hover { border-color: var(--accent); background: var(--bg2); }
-}
+/* 인기 믹스 프리셋 — 알레르기 그룹 포함 믹스 */
 .presetBtnBlocked {
   opacity: 0.4;
   cursor: not-allowed;
   text-decoration: line-through;
 }
-.presetName { font-size: 15px; font-weight: 700; color: var(--text); }
-.presetDesc { font-size: 13px; color: var(--muted); }
-.presetItems { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-
 /* 알레르기 필터 */
 .allergyRow {
   display: flex;
@@ -538,6 +512,7 @@
   flex-wrap: wrap;
 }
 .allergyChip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -550,136 +525,33 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
-}@media (hover: hover) {
+  min-height: 40px;
+  white-space: nowrap;
+}
+.allergyChip::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .allergyChip:hover { border-color: var(--accent); color: var(--text); }
 }
 .allergyChipActive {
-  background: rgba(220, 38, 38, 0.12);
-  border-color: rgba(220, 38, 38, 0.5);
-  color: var(--red-600);
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+/* 체크 표시 — 색 외 단서 */
+.allergyChipActive::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin-left: -2px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .allergyHint {
   margin-top: 8px;
   font-size: 13px;
   color: var(--muted);
   line-height: 1.6;
-}
-
-/* 견과류 카드 (확장) — 세로 레이아웃으로 모바일 오버플로 방지 */
-.nutCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  transition: border-color 0.15s;
-  min-width: 0;
-}@media (hover: hover) {
-  .nutCard:hover { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
-}
-.nutCardActive { border-color: var(--accent); background: var(--bg2); }
-.nutCardDanger { border-color: rgba(220, 38, 38, 0.4); }
-.nutCardDanger.nutCardActive { border-color: var(--red-600); background: rgba(220, 38, 38, 0.08); }
-
-.nutToggle {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: inherit;
-  text-align: left;
-  width: 100%;
-  min-width: 0;
-}
-.nutToggle > * { min-width: 0; }
-.nutColorDot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  border: 1px solid rgba(15,23,42,0.08);
-}
-.nutHeadRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-.nutIcon { font-size: 18px; flex-shrink: 0; }
-.nutName { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nutKcal { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
-
-/* 권장량 표시 — 항상 보이게 */
-.nutDailyRec {
-  font-size: 13px;
-  color: var(--emerald-600);
-  font-weight: 700;
-  font-family: var(--font-sans);
-  background: rgba(16, 185, 129, 0.10);
-  padding: 2px 6px;
-  border-radius: 4px;
-  margin-top: 2px;
-  display: inline-block;
-  align-self: flex-start;
-}
-.nutDailyRecDanger {
-  color: var(--red-600);
-  background: rgba(220, 38, 38, 0.10);
-}
-
-/* 권장량 초과 즉시 경고 */
-.nutOverWarn {
-  margin-top: 4px;
-  padding: 4px 8px;
-  background: rgba(217, 119, 6, 0.12);
-  color: var(--amber-600);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  font-family: var(--font-sans);
-  text-align: center;
-}
-
-.nutAmountRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.nutAmountInput {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  height: 36px;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  text-align: right;
-  font-size: 16px;  /* iOS 자동줌 방지 */
-  font-family: var(--font-sans);
-  font-weight: 700;
-  color: var(--accent);
-  padding: 0 8px;
-  outline: none;
-}
-.nutAmountInput:focus { border-color: var(--accent); }
-.nutAmountInput::-webkit-outer-spin-button,
-.nutAmountInput::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.nutUnit { font-size: 14px; color: var(--muted); font-family: var(--font-sans); }
-.nutCount {
-  font-size: 13px;
-  color: var(--muted);
-  margin-left: auto;
-  font-family: var(--font-sans);
 }
 
 /* 셀레늄 바 */

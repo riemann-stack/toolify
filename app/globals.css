@@ -232,7 +232,7 @@ body > main { padding-left: var(--safe-left); padding-right: var(--safe-right); 
    음수는 h1·h2 에만(레거시 인라인 h2 827곳 전부 18px 이상, 18 미만 0곳). h3·h4 는 18px 미만 레거시 소제목·라벨
    (인라인 28곳 + 모듈 소형 h4)이 있어 자간을 지정하지 않고 상속(body 0)한다 — 51a509f 처럼 컨테이너 자간도 그대로 상속.
    18px 제목 h3 는 .g-h3 · :where(.prose) h3 · 컴포넌트가 −0.02em 을 직접 지정 */
-h1, h2, h3, h4 { font-weight: 700; line-height: 1.35; font-variant-numeric: normal; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.35; font-variant-numeric: normal; text-wrap: balance; } /* 두 줄 제목의 마지막 줄에 어절 하나만 남지 않게(휴대폰 가이드 h2) */
 h1, h2 { letter-spacing: -0.025em; }
 h1 { line-height: 1.3; letter-spacing: -0.035em; }
 
@@ -262,7 +262,17 @@ img, video { max-width: 100%; height: auto; }
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* 직접 정한 광고 자리(components/AdSlot) — 광고가 채워지지 않으면 AdSense가 ins에 data-ad-status="unfilled"를 단다(Google 문서의 숨기는 방법).
+/* 직접 정한 광고 자리(components/AdSlot) — '광고' 표시 + 위아래 구분선(/ads-policy 약속 — 계산기·추천 도구로 오해하지 않게) */
+.adSlot { margin: 28px 0; padding: 8px 0 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.adSlot[data-ad-pos='sidebar'] { margin: 0; }
+.adSlot > .adLabel { margin: 0 0 6px; max-width: none; font-size: 12px; line-height: 1.5; color: var(--muted); font-family: var(--font-sans); }
+/* 휴대폰: 결과 아래·인아티클 광고 자리는 감싼 칸의 좌우 안쪽 여백(--bleed-x: 도구 페이지 16px, 해설 종이 20px) 밖으로 나가
+   화면 폭 그대로 선다 — 광고가 스스로 넓어지는 계산(full-width responsive)은 AdSlot이 끈다(어긋나면 오른쪽 밖으로 넘쳐 잘림) */
+@media (max-width: 640px) {
+  .adSlot[data-bleed] { margin-inline: calc(-1 * var(--bleed-x, 0px)); }
+  .adSlot[data-bleed] > .adLabel { padding-inline: var(--bleed-x, 0px); }
+}
+/* 광고가 채워지지 않으면 AdSense가 ins에 data-ad-status="unfilled"를 단다(Google 문서의 숨기는 방법).
    그때는 '광고' 표시·구분선까지 통째로 숨겨 빈 상자를 남기지 않는다(/ads-policy 약속). 승인 전 도메인(미리보기)도 여기서 숨는다 */
 .adSlot:has(ins.adsbygoogle[data-ad-status='unfilled']) { display: none; }
 
@@ -331,6 +341,7 @@ svg.i.s24 { width: 24px; height: 24px; } svg.i.s28 { width: 28px; height: 28px; 
 :where(.prose) :is(p, li) a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :where(.prose) :is(ul, ol) { max-width: var(--w-read); margin: 0 0 16px; padding-left: 22px; }
 :where(.prose) li { margin-bottom: 4px; font-size: 16px; line-height: 1.8; color: var(--text-body); font-variant-numeric: normal; }
+:where(.prose) :is(p, li), .g-p, .tp-lead { text-wrap: pretty; } /* 문단 끝 줄에 한 어절만 떨어지지 않게(지원 안 하는 브라우저는 그대로) */
 @media (max-width: 640px) { :where(.prose) h2 { margin-top: 40px; font-size: 20px; } }
 
 /* 스크롤바 (토큰) */

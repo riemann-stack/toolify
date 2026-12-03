@@ -25,7 +25,6 @@ export type UsageType = 'personal' | 'business'
 
 export interface CountryMeta {
   id: CountryId
-  flag: string
   name: string
   shortName: string
   /** 면세 한도 (USD 환산 기준) */
@@ -45,7 +44,7 @@ export interface CountryMeta {
 
 export const COUNTRIES: CountryMeta[] = [
   {
-    id: 'us', flag: '🇺🇸', name: '미국 (United States)', shortName: '미국',
+    id: 'us', name: '미국 (United States)', shortName: '미국',
     dutyFreeUsd: US_LIST_CLEARANCE_LIMIT_USD,
     currency: 'USD', currencyUnit: '$', defaultRate: 1400, toUsdRate: 1,
     popular: 'Amazon · eBay · Best Buy · iHerb(영양제는 $150)',
@@ -53,7 +52,7 @@ export const COUNTRIES: CountryMeta[] = [
     recommend: '노트북·핸드폰·운동화·가전 ($200 면세는 목록통관 물품만, 영양제·식품은 $150)',
   },
   {
-    id: 'cn', flag: '🇨🇳', name: '중국·홍콩 (China·HK)', shortName: '중국·홍콩',
+    id: 'cn', name: '중국·홍콩 (China·HK)', shortName: '중국·홍콩',
     dutyFreeUsd: DUTY_FREE_LIMIT_USD,
     currency: 'CNY', currencyUnit: '¥', defaultRate: 192, toUsdRate: 0.137,
     popular: 'AliExpress · Temu · Shein · TaoBao',
@@ -61,7 +60,7 @@ export const COUNTRIES: CountryMeta[] = [
     recommend: '생활용품·소품·의류 (150달러 이내 분할 권장)',
   },
   {
-    id: 'eu', flag: '🇪🇺', name: '유럽 (Europe)', shortName: '유럽',
+    id: 'eu', name: '유럽 (Europe)', shortName: '유럽',
     dutyFreeUsd: DUTY_FREE_LIMIT_USD,
     /* 기본 환율은 USD 1,400원 기준으로 EUR/USD 약 1.14(2026년 9월 시세 근사)에 맞춘 참고치 */
     currency: 'EUR', currencyUnit: '€', defaultRate: 1600, toUsdRate: 1.14,
@@ -70,7 +69,7 @@ export const COUNTRIES: CountryMeta[] = [
     recommend: '명품·가방·신발 (대부분 과세 — 한도 무관)',
   },
   {
-    id: 'jp', flag: '🇯🇵', name: '일본 (Japan)', shortName: '일본',
+    id: 'jp', name: '일본 (Japan)', shortName: '일본',
     dutyFreeUsd: DUTY_FREE_LIMIT_USD,
     currency: 'JPY', currencyUnit: '¥', defaultRate: 9.5, defaultRateBase: 1, toUsdRate: 0.0067,
     popular: 'Rakuten · Amazon JP · ZOZOTOWN · 무인양품',
@@ -78,7 +77,7 @@ export const COUNTRIES: CountryMeta[] = [
     recommend: '의류·뷰티·문구·만화책 (한도 도달 빠름 → 분할)',
   },
   {
-    id: 'uk', flag: '🇬🇧', name: '영국 (United Kingdom)', shortName: '영국',
+    id: 'uk', name: '영국 (United Kingdom)', shortName: '영국',
     dutyFreeUsd: DUTY_FREE_LIMIT_USD,
     /* GBP/USD 약 1.33(2026년 9월 시세 근사) × USD 1,400원 */
     currency: 'GBP', currencyUnit: '£', defaultRate: 1860, toUsdRate: 1.33,
@@ -87,7 +86,7 @@ export const COUNTRIES: CountryMeta[] = [
     recommend: '뷰티·향수·디자이너 의류',
   },
   {
-    id: 'other', flag: '🌏', name: '기타 국가', shortName: '기타',
+    id: 'other', name: '기타 국가', shortName: '기타',
     dutyFreeUsd: DUTY_FREE_LIMIT_USD,
     currency: 'USD', currencyUnit: '$', defaultRate: 1400, toUsdRate: 1,
     popular: '직구 사이트별 다름',
@@ -109,7 +108,6 @@ export const DEFAULT_USD_KRW = 1400
 
 export interface ItemMeta {
   id: string
-  emoji: string
   label: string
   shortLabel: string
   dutyRate: number          // 관세율 (%)
@@ -128,48 +126,48 @@ export interface ItemMeta {
    세율 값은 lib/krCustoms.ts CUSTOMS_ITEM_DUTY_RATE_PCT (id 키) */
 export const ITEMS: ItemMeta[] = [
   /* 의류·신발·가방 */
-  { id: 'cloth_knit', emoji: '👕', label: '의류 (편직물·니트)',     shortLabel: '의류 (니트)', dutyRate: DUTY.cloth_knit, isListed: true, hsCode: '6109~6111' },
-  { id: 'cloth_woven',emoji: '👔', label: '의류 (직물·셔츠·바지)',  shortLabel: '의류',        dutyRate: DUTY.cloth_woven, isListed: true, hsCode: '6203·6204' },
-  { id: 'shoe_sport', emoji: '👟', label: '운동화 (합성)',           shortLabel: '운동화',     dutyRate: DUTY.shoe_sport, isListed: true, hsCode: '6402' },
-  { id: 'shoe_leather',emoji: '👞', label: '가죽 신발',              shortLabel: '가죽화',     dutyRate: DUTY.shoe_leather, isListed: true, hsCode: '6403', note: '신발류(64류)는 소재와 관계없이 기본세율 13%' },
-  { id: 'bag',        emoji: '👜', label: '가방·핸드백 (가죽)',     shortLabel: '가방',        dutyRate: DUTY.bag,  isListed: true,
+  { id: 'cloth_knit', label: '의류 (편직물·니트)',     shortLabel: '의류 (니트)', dutyRate: DUTY.cloth_knit, isListed: true, hsCode: '6109~6111' },
+  { id: 'cloth_woven',label: '의류 (직물·셔츠·바지)',  shortLabel: '의류',        dutyRate: DUTY.cloth_woven, isListed: true, hsCode: '6203·6204' },
+  { id: 'shoe_sport', label: '운동화 (합성)',           shortLabel: '운동화',     dutyRate: DUTY.shoe_sport, isListed: true, hsCode: '6402' },
+  { id: 'shoe_leather',label: '가죽 신발',              shortLabel: '가죽화',     dutyRate: DUTY.shoe_leather, isListed: true, hsCode: '6403', note: '신발류(64류)는 소재와 관계없이 기본세율 13%' },
+  { id: 'bag',        label: '가방·핸드백 (가죽)',     shortLabel: '가방',        dutyRate: DUTY.bag,  isListed: true,
     excise: LUXURY_EXCISE, hsCode: '4202', note: '1개당 200만원 초과분 개별소비세 20%' },
-  { id: 'wallet',     emoji: '👛', label: '지갑·소품',               shortLabel: '지갑',        dutyRate: DUTY.wallet,  isListed: true, hsCode: '4202' },
-  { id: 'jewelry',    emoji: '💍', label: '주얼리·보석',             shortLabel: '주얼리',     dutyRate: DUTY.jewelry,  isListed: true,
+  { id: 'wallet',     label: '지갑·소품',               shortLabel: '지갑',        dutyRate: DUTY.wallet,  isListed: true, hsCode: '4202' },
+  { id: 'jewelry',    label: '주얼리·보석',             shortLabel: '주얼리',     dutyRate: DUTY.jewelry,  isListed: true,
     excise: JEWELRY_EXCISE, hsCode: '7113·7117', note: '보석·귀금속 제품은 1개당 500만원 초과분 개소세 20%' },
-  { id: 'watch',      emoji: '⌚', label: '시계',                    shortLabel: '시계',        dutyRate: DUTY.watch,  isListed: true,
+  { id: 'watch',      label: '시계',                    shortLabel: '시계',        dutyRate: DUTY.watch,  isListed: true,
     excise: LUXURY_EXCISE, hsCode: '9101·9102', note: '1개당 200만원 초과분 개소세 20%' },
-  { id: 'sunglasses', emoji: '👓', label: '선글라스',                shortLabel: '선글라스',   dutyRate: DUTY.sunglasses,  isListed: true, hsCode: '9004' },
-  { id: 'backpack',   emoji: '🎒', label: '백팩',                    shortLabel: '백팩',        dutyRate: DUTY.backpack,  isListed: true, hsCode: '4202' },
+  { id: 'sunglasses', label: '선글라스',                shortLabel: '선글라스',   dutyRate: DUTY.sunglasses,  isListed: true, hsCode: '9004' },
+  { id: 'backpack',   label: '백팩',                    shortLabel: '백팩',        dutyRate: DUTY.backpack,  isListed: true, hsCode: '4202' },
 
   /* 뷰티 */
-  { id: 'cosmetic',   emoji: '💄', label: '화장품',                  shortLabel: '화장품',     dutyRate: DUTY.cosmetic, isListed: true, hsCode: '3304' },
-  { id: 'haircare',   emoji: '🧴', label: '헤어·바디 케어',          shortLabel: '헤어바디',   dutyRate: DUTY.haircare, isListed: true, hsCode: '3305·3307' },
-  { id: 'perfume',    emoji: '🌸', label: '향수',                    shortLabel: '향수',        dutyRate: DUTY.perfume,  isListed: true, hsCode: '3303' },
+  { id: 'cosmetic',   label: '화장품',                  shortLabel: '화장품',     dutyRate: DUTY.cosmetic, isListed: true, hsCode: '3304' },
+  { id: 'haircare',   label: '헤어·바디 케어',          shortLabel: '헤어바디',   dutyRate: DUTY.haircare, isListed: true, hsCode: '3305·3307' },
+  { id: 'perfume',    label: '향수',                    shortLabel: '향수',        dutyRate: DUTY.perfume,  isListed: true, hsCode: '3303' },
 
   /* 영양제·건강 */
-  { id: 'supplement', emoji: '💊', label: '영양제 (오메가3·비타민)', shortLabel: '영양제',     dutyRate: DUTY.supplement,  isListed: false, hsCode: '2106·3004', note: '건강기능식품은 목록통관 배제 → 수입신고 대상이라 면세 한도가 $150(미국발도 동일)이고, 자가사용은 6병까지 인정됩니다' },
+  { id: 'supplement', label: '영양제 (오메가3·비타민)', shortLabel: '영양제',     dutyRate: DUTY.supplement,  isListed: false, hsCode: '2106·3004', note: '건강기능식품은 목록통관 배제 → 수입신고 대상이라 면세 한도가 $150(미국발도 동일)이고, 자가사용은 6병까지 인정됩니다' },
 
   /* 전자 */
-  { id: 'laptop',     emoji: '💻', label: '노트북·태블릿',           shortLabel: '노트북',      dutyRate: DUTY.laptop,  isListed: true, hsCode: '8471', note: '⭐ 무관세 (한도 초과 시 부가세 10%)' },
-  { id: 'phone',      emoji: '📱', label: '스마트폰',                shortLabel: '스마트폰',   dutyRate: DUTY.phone,  isListed: true, hsCode: '8517', note: '⭐ 무관세 (한도 초과 시 부가세 10%)' },
-  { id: 'monitor',    emoji: '🖥️', label: '컴퓨터 모니터',           shortLabel: '모니터',     dutyRate: DUTY.monitor,  isListed: true, hsCode: '8528.52', note: '⭐ 컴퓨터용 모니터는 정보기술협정(ITA) 품목이라 무관세. TV 수신 기능이 있으면 TV로 분류돼 8%' },
-  { id: 'earphone',   emoji: '🎧', label: '이어폰·헤드폰',           shortLabel: '이어폰',     dutyRate: DUTY.earphone,  isListed: true, hsCode: '8518' },
-  { id: 'keyboard',   emoji: '⌨️', label: '키보드·마우스',           shortLabel: '키보드',     dutyRate: DUTY.keyboard,  isListed: true, hsCode: '8471.60', note: '⭐ 컴퓨터 입출력장치(ITA 품목)라 무관세 (한도 초과 시 부가세 10%)' },
-  { id: 'camera',     emoji: '📷', label: '디지털카메라',            shortLabel: '카메라',     dutyRate: DUTY.camera,  isListed: true, hsCode: '8525.89', note: '⭐ 디지털카메라 본체는 ITA 품목이라 무관세. 교환렌즈 단품(9002)은 8%' },
-  { id: 'console',    emoji: '🎮', label: '게임기·콘솔',             shortLabel: '게임기',     dutyRate: DUTY.console,  isListed: true, hsCode: '9504.50', note: '⭐ 비디오게임 콘솔은 기본세율 8%지만 WTO 협정세율 0%가 적용돼 무관세 (한도 초과 시 부가세 10%). 완구(9503)로 분류되는 제품은 8%' },
+  { id: 'laptop',     label: '노트북·태블릿',           shortLabel: '노트북',      dutyRate: DUTY.laptop,  isListed: true, hsCode: '8471', note: '⭐ 무관세 (한도 초과 시 부가세 10%)' },
+  { id: 'phone',      label: '스마트폰',                shortLabel: '스마트폰',   dutyRate: DUTY.phone,  isListed: true, hsCode: '8517', note: '⭐ 무관세 (한도 초과 시 부가세 10%)' },
+  { id: 'monitor',    label: '컴퓨터 모니터',           shortLabel: '모니터',     dutyRate: DUTY.monitor,  isListed: true, hsCode: '8528.52', note: '⭐ 컴퓨터용 모니터는 정보기술협정(ITA) 품목이라 무관세. TV 수신 기능이 있으면 TV로 분류돼 8%' },
+  { id: 'earphone',   label: '이어폰·헤드폰',           shortLabel: '이어폰',     dutyRate: DUTY.earphone,  isListed: true, hsCode: '8518' },
+  { id: 'keyboard',   label: '키보드·마우스',           shortLabel: '키보드',     dutyRate: DUTY.keyboard,  isListed: true, hsCode: '8471.60', note: '⭐ 컴퓨터 입출력장치(ITA 품목)라 무관세 (한도 초과 시 부가세 10%)' },
+  { id: 'camera',     label: '디지털카메라',            shortLabel: '카메라',     dutyRate: DUTY.camera,  isListed: true, hsCode: '8525.89', note: '⭐ 디지털카메라 본체는 ITA 품목이라 무관세. 교환렌즈 단품(9002)은 8%' },
+  { id: 'console',    label: '게임기·콘솔',             shortLabel: '게임기',     dutyRate: DUTY.console,  isListed: true, hsCode: '9504.50', note: '⭐ 비디오게임 콘솔은 기본세율 8%지만 WTO 협정세율 0%가 적용돼 무관세 (한도 초과 시 부가세 10%). 완구(9503)로 분류되는 제품은 8%' },
 
   /* 기타 */
-  { id: 'toy',        emoji: '🧸', label: '완구',                    shortLabel: '완구',        dutyRate: DUTY.toy,  isListed: true, hsCode: '9503' },
-  { id: 'book',       emoji: '📚', label: '도서',                    shortLabel: '도서',        dutyRate: DUTY.book,  isListed: true, hsCode: '4901', note: '⭐ 무관세 + 부가세 면제' },
-  { id: 'sports',     emoji: '🏋️', label: '운동기구·용품',           shortLabel: '운동용품',   dutyRate: DUTY.sports,  isListed: true, hsCode: '9506' },
-  { id: 'baby',       emoji: '👶', label: '유아 의류·용품',          shortLabel: '유아용품',   dutyRate: DUTY.baby, isListed: true, hsCode: '6111' },
-  { id: 'art',        emoji: '🎨', label: '미술용품',                shortLabel: '미술',        dutyRate: DUTY.art,  isListed: true, hsCode: '9608' },
+  { id: 'toy',        label: '완구',                    shortLabel: '완구',        dutyRate: DUTY.toy,  isListed: true, hsCode: '9503' },
+  { id: 'book',       label: '도서',                    shortLabel: '도서',        dutyRate: DUTY.book,  isListed: true, hsCode: '4901', note: '⭐ 무관세 + 부가세 면제' },
+  { id: 'sports',     label: '운동기구·용품',           shortLabel: '운동용품',   dutyRate: DUTY.sports,  isListed: true, hsCode: '9506' },
+  { id: 'baby',       label: '유아 의류·용품',          shortLabel: '유아용품',   dutyRate: DUTY.baby, isListed: true, hsCode: '6111' },
+  { id: 'art',        label: '미술용품',                shortLabel: '미술',        dutyRate: DUTY.art,  isListed: true, hsCode: '9608' },
 
   /* 식품·주류 */
-  { id: 'snack',      emoji: '🍫', label: '초콜릿·과자',             shortLabel: '과자',        dutyRate: DUTY.snack,  isListed: false, hsCode: '1806', note: '식품류는 목록통관 배제 → 수입신고 대상이라 면세 한도 $150(미국발도 동일). 가공식품 관세율은 품목에 따라 8~30%로 다양' },
-  { id: 'cheese',     emoji: '🧀', label: '치즈',                    shortLabel: '치즈',        dutyRate: DUTY.cheese, isListed: false, hsCode: '0406', note: '치즈 36% 고세율' },
-  { id: 'wine',       emoji: '🍷', label: '와인',                    shortLabel: '와인',        dutyRate: DUTY.wine, isListed: false, dutyFreeExcluded: true, liquor: { rate: WINE_LIQUOR_TAX_PCT }, hsCode: '2204', note: `소액면세 배제(주류) — 1병(${LIQUOR_DUTY_EXEMPT.maxLiters}L 이하)·물품가격 $${LIQUOR_DUTY_EXEMPT.maxUsd} 이하면 관세만 면제되고 주세 30%·교육세·부가세는 과세. $${LIQUOR_DUTY_EXEMPT.maxUsd} 초과면 관세 15%까지 모두 과세. 도구는 1병으로 보고 계산하므로 여러 병이면 관세청(125)에 확인하세요` },
+  { id: 'snack',      label: '초콜릿·과자',             shortLabel: '과자',        dutyRate: DUTY.snack,  isListed: false, hsCode: '1806', note: '식품류는 목록통관 배제 → 수입신고 대상이라 면세 한도 $150(미국발도 동일). 가공식품 관세율은 품목에 따라 8~30%로 다양' },
+  { id: 'cheese',     label: '치즈',                    shortLabel: '치즈',        dutyRate: DUTY.cheese, isListed: false, hsCode: '0406', note: '치즈 36% 고세율' },
+  { id: 'wine',       label: '와인',                    shortLabel: '와인',        dutyRate: DUTY.wine, isListed: false, dutyFreeExcluded: true, liquor: { rate: WINE_LIQUOR_TAX_PCT }, hsCode: '2204', note: `소액면세 배제(주류) — 1병(${LIQUOR_DUTY_EXEMPT.maxLiters}L 이하)·물품가격 $${LIQUOR_DUTY_EXEMPT.maxUsd} 이하면 관세만 면제되고 주세 30%·교육세·부가세는 과세. $${LIQUOR_DUTY_EXEMPT.maxUsd} 초과면 관세 15%까지 모두 과세. 도구는 1병으로 보고 계산하므로 여러 병이면 관세청(125)에 확인하세요` },
 ]
 
 export const getItem = (id: string) => ITEMS.find((i) => i.id === id) ?? ITEMS[0]
@@ -256,25 +254,25 @@ export function calcCustoms(inp: CustomsInputs): CustomsResult {
   let reason = ''
 
   if (inp.usage === 'business') {
-    reason = '🚫 사업자 직구는 면세 X — 일반통관 (관세·부가세 부과)'
+    reason = '사업자 직구는 면세 X — 일반통관 (관세·부가세 부과)'
   } else if (item.liquor && productUsd <= LIQUOR_DUTY_EXEMPT.maxUsd) {
     /* 주류 자가사용 인정기준: 1병(1L 이하)·$150 이하 → 관세 면제, 내국세(주세·교육세·부가세) 과세. 입력을 1병으로 봄 */
     liquorDutyExempt = true
-    reason = `⚠️ 주류 1병(${LIQUOR_DUTY_EXEMPT.maxLiters}L 이하) · 물품가격 $${productUsd.toFixed(2)} ≤ $${LIQUOR_DUTY_EXEMPT.maxUsd} → 관세만 면제, 주세·교육세·부가세는 과세 (1병 기준 계산)`
+    reason = `주류 1병(${LIQUOR_DUTY_EXEMPT.maxLiters}L 이하) · 물품가격 $${productUsd.toFixed(2)} ≤ $${LIQUOR_DUTY_EXEMPT.maxUsd} → 관세만 면제, 주세·교육세·부가세는 과세 (1병 기준 계산)`
   } else if (item.dutyFreeExcluded) {
     reason = item.liquor
-      ? `❌ 주류 물품가격 $${productUsd.toFixed(2)} > $${LIQUOR_DUTY_EXEMPT.maxUsd} → 관세 면제 불가, 관세·주세·교육세·부가세 모두 과세`
-      : `⚠️ ${item.label}은(는) 소액면세 배제 품목 — 한도와 무관하게 과세`
+      ? `✕ 주류 물품가격 $${productUsd.toFixed(2)} > $${LIQUOR_DUTY_EXEMPT.maxUsd} → 관세 면제 불가, 관세·주세·교육세·부가세 모두 과세`
+      : `${item.label}은(는) 소액면세 배제 품목 — 한도와 무관하게 과세`
   } else if (productUsd <= dutyFreeLimit) {
     isDutyFree = true
     isListedClearance = item.isListed
     reason = item.isListed
-      ? `✅ 물품가격 $${productUsd.toFixed(2)} ≤ ${country.shortName} 면세 한도 $${dutyFreeLimit} + 자가사용 + 목록통관 품목 → 면세 (배송비 제외 기준)`
-      : `✅ 물품가격 $${productUsd.toFixed(2)} ≤ 한도 $${dutyFreeLimit} + 자가사용 → 소액면세 (목록통관 배제 품목이라 수입신고 절차)`
+      ? `✓ 물품가격 $${productUsd.toFixed(2)} ≤ ${country.shortName} 면세 한도 $${dutyFreeLimit} + 자가사용 + 목록통관 품목 → 면세 (배송비 제외 기준)`
+      : `✓ 물품가격 $${productUsd.toFixed(2)} ≤ 한도 $${dutyFreeLimit} + 자가사용 → 소액면세 (목록통관 배제 품목이라 수입신고 절차)`
   } else {
     reason = item.isListed || country.dutyFreeUsd <= NON_LISTED_DUTY_FREE_LIMIT_USD
-      ? `❌ 물품가격 $${productUsd.toFixed(2)}가 면세 한도 $${dutyFreeLimit} 초과 → 과세 (배송비 제외 물품가격 기준)`
-      : `❌ 물품가격 $${productUsd.toFixed(2)}가 면세 한도 $${dutyFreeLimit} 초과 → 과세 (목록통관 배제 품목은 미국발도 $150 한도)`
+      ? `✕ 물품가격 $${productUsd.toFixed(2)}가 면세 한도 $${dutyFreeLimit} 초과 → 과세 (배송비 제외 물품가격 기준)`
+      : `✕ 물품가격 $${productUsd.toFixed(2)}가 면세 한도 $${dutyFreeLimit} 초과 → 과세 (목록통관 배제 품목은 미국발도 $150 한도)`
   }
 
   /* 세금 계산 (수입 과세 적층: 관세 → 개소세/주세 → 교육세 → 부가세) */
@@ -329,13 +327,13 @@ export function calcCustoms(inp: CustomsInputs): CustomsResult {
    ───────────────────────────────────────────── */
 
 export const LISTED_CATEGORIES = [
-  '👕 의류', '👟 신발', '👜 가방·핸드백', '👛 지갑·소품',
-  '💍 액세서리·주얼리', '⌚ 시계', '👓 선글라스',
-  '🧸 완구', '✏️ 문구', '🏋️ 운동용품',
-  '💄 화장품', '🌸 향수', '🧴 헤어·바디',
-  '📚 도서', '💿 CD·DVD',
-  '🎵 악기', '🔧 공구', '⚡ 전기제품',
-  '🧹 생활용품',
+  '의류', '신발', '가방·핸드백', '지갑·소품',
+  '액세서리·주얼리', '시계', '선글라스',
+  '완구', '문구', '운동용품',
+  '화장품', '향수', '헤어·바디',
+  '도서', 'CD·DVD',
+  '악기', '공구', '전기제품',
+  '생활용품',
 ]
 
 /* ─────────────────────────────────────────────
@@ -344,7 +342,6 @@ export const LISTED_CATEGORIES = [
 
 export interface CustomsScenario {
   id: string
-  emoji: string
   title: string
   desc: string
   countryId: CountryId
@@ -357,69 +354,63 @@ export interface CustomsScenario {
 export const SCENARIOS: CustomsScenario[] = [
   {
     id: 'amazon',
-    emoji: '🛒',
     title: '아마존 (미국·전자)',
     desc: '노트북·헤드폰 — 200달러 면세 활용',
     countryId: 'us',
     itemId: 'laptop',
     productPrice: 999,
     shippingFee: 25,
-    notes: ['💡 노트북·핸드폰은 무관세 (부가세 10%만)', '⭐ 200달러 미만 + 자가사용 면세', '📦 미국 직배 vs 배대지 비교'],
+    notes: ['노트북·핸드폰은 무관세 (부가세 10%만)', '⭐ 200달러 미만 + 자가사용 면세', '미국 직배 vs 배대지 비교'],
   },
   {
     id: 'aliexpress',
-    emoji: '🛍️',
     title: '알리·테무 (중국 생활용품)',
     desc: '소품·의류·잡화 — 거의 면세',
     countryId: 'cn',
     itemId: 'cloth_knit',
     productPrice: 50,
     shippingFee: 5,
-    notes: ['💡 대부분 150달러 이하 → 면세', '⚠️ 같은 날·같은 판매자 구매분은 합산', '📦 알리 표준 5~14일'],
+    notes: ['대부분 150달러 이하 → 면세', '같은 날·같은 판매자 구매분은 합산', '알리 표준 5~14일'],
   },
   {
     id: 'matchesfashion',
-    emoji: '👜',
     title: 'Matchesfashion (유럽 명품)',
     desc: '명품 가방·신발 — 거의 과세',
     countryId: 'eu',
     itemId: 'bag',
     productPrice: 1500,
     shippingFee: 30,
-    notes: ['⚠️ 명품은 거의 과세 (한도 초과)', '💎 1개당 200만원 초과분 개소세 20%', '🇰🇷 국내가와 비교는 A/S·반품 조건까지 함께'],
+    notes: ['명품은 거의 과세 (한도 초과)', '1개당 200만원 초과분 개소세 20%', '국내가와 비교는 A/S·반품 조건까지 함께'],
   },
   {
     id: 'rakuten',
-    emoji: '👗',
     title: '일본 라쿠텐 (의류·뷰티)',
     desc: '의류·화장품 — 한도 도달 빠름',
     countryId: 'jp',
     itemId: 'cloth_knit',
     productPrice: 12000,
     shippingFee: 2000,
-    notes: ['⚠️ 환율 ↑ 시 빠르게 한도 도달', '💡 의류 13% 관세 + 부가세', '📦 EMS 5~7일'],
+    notes: ['환율 ↑ 시 빠르게 한도 도달', '의류 13% 관세 + 부가세', 'EMS 5~7일'],
   },
   {
     id: 'us_apparel',
-    emoji: '👚',
     title: '미국 발송 의류 (아마존 등)',
     desc: '미국에서 발송되는 의류 — $200까지 면세',
     countryId: 'us',
     itemId: 'cloth_knit',
     productPrice: 180,
     shippingFee: 0,
-    notes: ['💡 미국 발송 목록통관 물품은 200달러 이하 → 면세', '⚠️ 셰인처럼 중국 창고에서 발송되면 150달러 한도', '⚠️ 같은 날·같은 판매자 추가 구매 시 합산'],
+    notes: ['미국 발송 목록통관 물품은 200달러 이하 → 면세', '셰인처럼 중국 창고에서 발송되면 150달러 한도', '같은 날·같은 판매자 추가 구매 시 합산'],
   },
   {
     id: 'phone_laptop',
-    emoji: '📱',
     title: '핸드폰·노트북 (무관세)',
     desc: '아이폰·맥북 — 부가세만 10%',
     countryId: 'us',
     itemId: 'phone',
     productPrice: 999,
     shippingFee: 30,
-    notes: ['⭐ 노트북·핸드폰은 관세 0%', '💡 부가세 10%만 부담', '🔌 국내 A/S 가능 여부·전파인증은 구매 전 확인'],
+    notes: ['⭐ 노트북·핸드폰은 관세 0%', '부가세 10%만 부담', '국내 A/S 가능 여부·전파인증은 구매 전 확인'],
   },
 ]
 

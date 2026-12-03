@@ -109,7 +109,7 @@ export default function BaseballStatsPage() {
             <div><span style={{ color: 'var(--muted)' }}>타율 (AVG)</span> = 안타 ÷ 타수</div>
             <div><span style={{ color: 'var(--muted)' }}>출루율 (OBP)</span> = (안타 + 볼넷 + 사구) ÷ (타수 + 볼넷 + 사구 + 희생플라이)</div>
             <div><span style={{ color: 'var(--muted)' }}>장타율 (SLG)</span> = 루타수 ÷ 타수</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 루타수 = 1루타 + 2루타×2 + 3루타×3 + 홈런×4</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 루타수 = 1루타 + 2루타×2 + 3루타×3 + 홈런×4</div>
             <div><span style={{ color: 'var(--muted)' }}>OPS</span> = 출루율 + 장타율</div>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function BaseballStatsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['지표', '대입', '결과'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -180,7 +180,7 @@ export default function BaseballStatsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['기록 항목', '타수(AB)', '출루율 분모', '지표에 미치는 영향'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -225,7 +225,7 @@ export default function BaseballStatsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['OPS', '평가', '해석'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -269,8 +269,8 @@ export default function BaseballStatsPage() {
             <div><span style={{ color: 'var(--muted)' }}>K/9</span> = (탈삼진 × 9) ÷ 투구이닝</div>
             <div><span style={{ color: 'var(--muted)' }}>K/BB</span> = 탈삼진 ÷ 볼넷</div>
             <div><span style={{ color: 'var(--muted)' }}>FIP (간이)</span> = (13×HR + 3×(BB+HBP) − 2×K) ÷ IP + 리그 상수</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 상수는 리그·시즌마다 다름. 이 도구는 리그별 근사 상수 사용 (MLB·NPB 3.1, KBO 3.55)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ FIP = 수비·운 요소 제거한 투수 진짜 실력</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 상수는 리그·시즌마다 다름. 이 도구는 리그별 근사 상수 사용 (MLB·NPB 3.1, KBO 3.55)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ FIP = 수비·운 요소 제거한 투수 진짜 실력</div>
           </div>
         </div>
 
@@ -290,7 +290,7 @@ export default function BaseballStatsPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['리그', '시즌 경기수', '규정타석 (×3.1)', '규정이닝 (×1.0)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -331,9 +331,9 @@ export default function BaseballStatsPage() {
               { name: 'FIP', kor: '수비 무관 ERA', formula: 'HR·BB·K만 사용', tip: 'ERA보다 낮으면 운 나빴음, 높으면 운 좋았음 신호.', color: 'var(--orange-600)' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: s.color, marginBottom: 6, fontFamily: 'var(--font-sans)' }}>{s.name} <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>— {s.kor}</span></p>
-                <p style={{ fontSize: 12, color: 'var(--text)', fontFamily: 'var(--font-mono)', marginBottom: 6, opacity: 0.85 }}>{s.formula}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{s.tip}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: s.color, marginBottom: 6, fontFamily: 'var(--font-sans)' }}>{s.name} <span style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 400 }}>— {s.kor}</span></p>
+                <p style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-mono)', marginBottom: 6, opacity: 0.85 }}>{s.formula}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.tip}</p>
               </div>
             ))}
           </div>
@@ -382,9 +382,9 @@ export default function BaseballStatsPage() {
               { q: '퀄리티스타트 (QS)',  a: '선발 6이닝+ / 자책 3점 이하', sub: '선발 투수의 기본 평가 지표' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, fontWeight: 600 }}>Q. {c.q}</p>
                 <p style={{ fontSize: 16, color: 'var(--accent)', fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4, letterSpacing: '-0.3px' }}>{c.a}</p>
-                <p style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
               </div>
             ))}
           </div>
@@ -405,11 +405,11 @@ export default function BaseballStatsPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/league-scenarios', icon: '⚽', name: '축구 승점·경우의 수 계산기', desc: '시즌 승점 예측·조별리그 경우의 수' },
-              { href: '/tools/sports/golf-handicap',     icon: '⛳', name: '골프 핸디캡 계산기',       desc: 'WHS 방식 핸디캡·코스 핸디캡' },
-              { href: '/tools/sports/golf-distance',     icon: '🎯', name: '골프 비거리 계산기', desc: '클럽별 비거리·Gap 분석' },
-              { href: '/tools/sports/golf-cost',         icon: '🏌️', name: '골프 비용 계산기', desc: '그린피·카트·캐디 1인 정산' },
-              { href: '/tools/life/random',            icon: '🎲', name: '랜덤 추첨기',             desc: '대진표·순서 무작위 추첨' },
+              { href: '/tools/sports/league-scenarios', name: '축구 승점·경우의 수 계산기', desc: '시즌 승점 예측·조별리그 경우의 수' },
+              { href: '/tools/sports/golf-handicap',     name: '골프 핸디캡 계산기',       desc: 'WHS 방식 핸디캡·코스 핸디캡' },
+              { href: '/tools/sports/golf-distance',     name: '골프 비거리 계산기', desc: '클럽별 비거리·Gap 분석' },
+              { href: '/tools/sports/golf-cost',         name: '골프 비용 계산기', desc: '그린피·카트·캐디 1인 정산' },
+              { href: '/tools/life/random',            name: '랜덤 추첨기',             desc: '대진표·순서 무작위 추첨' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -424,9 +424,8 @@ export default function BaseballStatsPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

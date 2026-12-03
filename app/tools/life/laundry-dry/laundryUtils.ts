@@ -11,7 +11,6 @@ import {
 export type Equipment = {
   id: string
   name: string
-  icon: string
   desc: string
   timeReduction?: number     // 0~1 (예: 0.30 = 시간 30% 단축)
   humidityReduction?: number // 절대값 (예: 15 = 습도 -15%p)
@@ -25,23 +24,23 @@ export type Equipment = {
 // 한국 가정 장비 8종 (★ 표시는 한국 특화)
 export const LAUNDRY_EQUIPMENT: Equipment[] = [
   // 바람 계열
-  { id: 'fan',          name: '선풍기',          icon: '💨', desc: '보편적·저전력',           timeReduction: 0.30, powerW: 50,   category: 'wind' },
-  { id: 'circulator',   name: '서큘레이터',      icon: '🌀', desc: '강력한 바람·집중 통풍',   timeReduction: 0.40, powerW: 30,   category: 'wind' },
+  { id: 'fan',          name: '선풍기',          desc: '보편적·저전력',           timeReduction: 0.30, powerW: 50,   category: 'wind' },
+  { id: 'circulator',   name: '서큘레이터',      desc: '강력한 바람·집중 통풍',   timeReduction: 0.40, powerW: 30,   category: 'wind' },
   // 욕실 환풍기는 '작은 밀폐 공간 + 배기' 효과로, 일반 바람(선풍기 등)과 별도로 누적된다
-  { id: 'bathroom-fan', name: '욕실 환풍기 ★',   icon: '🚿', desc: '한국 가정 표준 (작은 공간 효율)', timeReduction: 0.25, powerW: 30, category: 'bathroom' },
+  { id: 'bathroom-fan', name: '욕실 환풍기 ★',   desc: '한국 가정 표준 (작은 공간 효율)', timeReduction: 0.25, powerW: 30, category: 'bathroom' },
 
   // 습도 계열
-  { id: 'dehumidifier', name: '제습기',          icon: '💧', desc: '장마·겨울 실내 핵심',     humidityReduction: 15, powerW: 200, category: 'humidity' },
-  { id: 'aircon-dry',   name: '에어컨 제습',     icon: '❄️', desc: '강력하지만 전력 ↑',       humidityReduction: 20, tempDecrease: 3, powerW: 800, category: 'humidity' },
+  { id: 'dehumidifier', name: '제습기',          desc: '장마·겨울 실내 핵심',     humidityReduction: 15, powerW: 200, category: 'humidity' },
+  { id: 'aircon-dry',   name: '에어컨 제습',     desc: '강력하지만 전력 ↑',       humidityReduction: 20, tempDecrease: 3, powerW: 800, category: 'humidity' },
 
   // 온도 계열
-  { id: 'heater',       name: '난방·라디에이터', icon: '🔥', desc: '겨울 효과·전기료 ↑',      tempIncrease: 5, powerW: 1500, category: 'temp' },
+  { id: 'heater',       name: '난방·라디에이터', desc: '겨울 효과·전기료 ↑',      tempIncrease: 5, powerW: 1500, category: 'temp' },
 
   // 공간·통풍
-  { id: 'two-racks',    name: '건조대 2개',      icon: '📐', desc: '간격 ↑·통풍 ↑·전력 0',   timeReduction: 0.15, powerW: 0,   category: 'rack' },
+  { id: 'two-racks',    name: '건조대 2개',      desc: '간격 ↑·통풍 ↑·전력 0',   timeReduction: 0.15, powerW: 0,   category: 'rack' },
 
   // 탈수 추가
-  { id: 'extra-spin',   name: '추가 탈수 1회',   icon: '🌪️', desc: '15~20% 단축, 짧게 사용', timeReduction: 0.18, powerW: 100, runtimeMin: 10, category: 'spin' },
+  { id: 'extra-spin',   name: '추가 탈수 1회',   desc: '15~20% 단축, 짧게 사용', timeReduction: 0.18, powerW: 100, runtimeMin: 10, category: 'spin' },
 ]
 
 // 전기료 계산 단가·한전 누진 단계표 — lib/krElectricityRates.ts 단일 소스

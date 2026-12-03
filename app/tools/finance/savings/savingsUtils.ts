@@ -42,7 +42,6 @@ export const isAgeGroup = (v: unknown): v is AgeGroup => AGE_GROUPS.some((a) => 
 
 export interface ExpenseItem {
   id: string
-  emoji: string
   label: string
   type: 'fixed' | 'variable'
   desc: string
@@ -51,20 +50,20 @@ export interface ExpenseItem {
 
 export const EXPENSE_ITEMS: ExpenseItem[] = [
   /* 고정비 7종 */
-  { id: 'rent',     emoji: '🏠', label: '월세/관리비',         type: 'fixed', desc: '월세·관리비·전기·수도·가스',                  defaultMan: 60 },
-  { id: 'loan',     emoji: '🏦', label: '대출 원리금',          type: 'fixed', desc: '전세대출·신용·자동차·학자금',                defaultMan: 40 },
-  { id: 'comm',     emoji: '📱', label: '통신·구독',            type: 'fixed', desc: '인터넷·모바일·OTT·음악·뉴스',                defaultMan: 10 },
-  { id: 'transport',emoji: '🚗', label: '교통비',               type: 'fixed', desc: '대중교통·정기권·자동차 할부·주유비',          defaultMan: 15 },
-  { id: 'insure',   emoji: '🛡️', label: '보험',                type: 'fixed', desc: '실손·자동차·생명·암·치아',                   defaultMan: 15 },
-  { id: 'edu',      emoji: '📚', label: '교육·학원',            type: 'fixed', desc: '자녀 학원·본인 자기계발·학원비',              defaultMan: 0 },
-  { id: 'fixed_etc',emoji: '💼', label: '기타 고정',            type: 'fixed', desc: '청약·연금·정기 후원',                        defaultMan: 5 },
+  { id: 'rent',     label: '월세/관리비',         type: 'fixed', desc: '월세·관리비·전기·수도·가스',                  defaultMan: 60 },
+  { id: 'loan',     label: '대출 원리금',          type: 'fixed', desc: '전세대출·신용·자동차·학자금',                defaultMan: 40 },
+  { id: 'comm',     label: '통신·구독',            type: 'fixed', desc: '인터넷·모바일·OTT·음악·뉴스',                defaultMan: 10 },
+  { id: 'transport',label: '교통비',               type: 'fixed', desc: '대중교통·정기권·자동차 할부·주유비',          defaultMan: 15 },
+  { id: 'insure',   label: '보험',                type: 'fixed', desc: '실손·자동차·생명·암·치아',                   defaultMan: 15 },
+  { id: 'edu',      label: '교육·학원',            type: 'fixed', desc: '자녀 학원·본인 자기계발·학원비',              defaultMan: 0 },
+  { id: 'fixed_etc',label: '기타 고정',            type: 'fixed', desc: '청약·연금·정기 후원',                        defaultMan: 5 },
   /* 변동비 6종 */
-  { id: 'food',     emoji: '🍽️', label: '식비 (장보기·배달)',  type: 'variable', desc: '식자재·배달·반찬가게',                       defaultMan: 30 },
-  { id: 'eatout',   emoji: '🍻', label: '외식·카페',           type: 'variable', desc: '점심·저녁·카페·술자리',                      defaultMan: 25 },
-  { id: 'shop',     emoji: '👕', label: '쇼핑·생활용품',       type: 'variable', desc: '의류·뷰티·생활용품·가전',                    defaultMan: 20 },
-  { id: 'leisure',  emoji: '🎮', label: '문화·여가',           type: 'variable', desc: '영화·게임·취미·도서',                        defaultMan: 10 },
-  { id: 'travel',   emoji: '✈️', label: '여행·기타',            type: 'variable', desc: '여행·경조사·기타',                           defaultMan: 10 },
-  { id: 'health',   emoji: '💊', label: '의료·건강',           type: 'variable', desc: '병원·약·건강식품·운동',                      defaultMan: 5 },
+  { id: 'food',     label: '식비·배달',           type: 'variable', desc: '장보기·식자재·배달·반찬가게',                defaultMan: 30 },
+  { id: 'eatout',   label: '외식·카페',           type: 'variable', desc: '점심·저녁·카페·술자리',                      defaultMan: 25 },
+  { id: 'shop',     label: '쇼핑·생활용품',       type: 'variable', desc: '의류·뷰티·생활용품·가전',                    defaultMan: 20 },
+  { id: 'leisure',  label: '문화·여가',           type: 'variable', desc: '영화·게임·취미·도서',                        defaultMan: 10 },
+  { id: 'travel',   label: '여행·기타',            type: 'variable', desc: '여행·경조사·기타',                           defaultMan: 10 },
+  { id: 'health',   label: '의료·건강',           type: 'variable', desc: '병원·약·건강식품·운동',                      defaultMan: 5 },
 ]
 
 export const FIXED_ITEMS = EXPENSE_ITEMS.filter((e) => e.type === 'fixed')
@@ -78,17 +77,16 @@ export interface SavingsGrade {
   grade: 'S' | 'A' | 'B' | 'C' | 'D'
   rateMin: number
   label: string
-  emoji: string
   color: string
   desc: string
 }
 
 export const GRADES: SavingsGrade[] = [
-  { grade: 'S', rateMin: 50, label: '절약왕',     emoji: '🏆', color: 'var(--teal-600)', desc: '수입의 절반 이상을 모으는 단계. 자산 형성이 빠르게 진행됩니다' },
-  { grade: 'A', rateMin: 35, label: '우수',       emoji: '⭐', color: 'var(--emerald-600)', desc: '권장 구간의 상단. 목표 달성이 빠릅니다' },
-  { grade: 'B', rateMin: 20, label: '양호',       emoji: '👍', color: 'var(--cyan-600)', desc: '일반적으로 권하는 저축 수준입니다' },
-  { grade: 'C', rateMin: 10, label: '보통',       emoji: '😐', color: 'var(--amber-600)', desc: '저축은 되고 있지만 권장 수준보다 낮아요. 변동비를 점검해 보세요' },
-  { grade: 'D', rateMin: 0,  label: '점검 필요',  emoji: '⚠️', color: 'var(--pink-600)', desc: '저축액 부족. 고정비·변동비 재구성 필요' },
+  { grade: 'S', rateMin: 50, label: '절약왕',     color: 'var(--teal-600)', desc: '수입의 절반 이상을 모으는 단계. 자산 형성이 빠르게 진행됩니다' },
+  { grade: 'A', rateMin: 35, label: '우수',       color: 'var(--emerald-600)', desc: '권장 구간의 상단. 목표 달성이 빠릅니다' },
+  { grade: 'B', rateMin: 20, label: '양호',       color: 'var(--cyan-600)', desc: '일반적으로 권하는 저축 수준입니다' },
+  { grade: 'C', rateMin: 10, label: '보통',       color: 'var(--amber-600)', desc: '저축은 되고 있지만 권장 수준보다 낮아요. 변동비를 점검해 보세요' },
+  { grade: 'D', rateMin: 0,  label: '점검 필요',  color: 'var(--pink-600)', desc: '저축액 부족. 고정비·변동비 재구성 필요' },
 ]
 
 export function getGrade(savingsRate: number): SavingsGrade {
@@ -101,7 +99,6 @@ export function getGrade(savingsRate: number): SavingsGrade {
 
 export interface JarMeta {
   id: string
-  emoji: string
   label: string
   shortLabel: string
   pct: number
@@ -111,12 +108,12 @@ export interface JarMeta {
 }
 
 export const JARS: JarMeta[] = [
-  { id: 'nec',  emoji: '🍽️', label: '생활비 (NEC)',         shortLabel: '생활비',  pct: 55, desc: 'Necessities — 의식주·교통·통신 등 기본 생활', color: 'var(--cyan-600)', examples: '월세·식비·교통·통신·공과금' },
-  { id: 'edu',  emoji: '📚', label: '교육·자기개발 (EDU)',  shortLabel: '교육',    pct: 10, desc: 'Education — 책·강의·세미나·자격증',           color: 'var(--amber-600)', examples: '책·인강·세미나·자격증·코칭' },
-  { id: 'play', emoji: '🎮', label: '놀이·취미 (PLAY)',      shortLabel: '놀이',    pct: 10, desc: 'Play — 즐거움·여행·취미·외식',                color: 'var(--orange-600)', examples: '여행·외식·취미·문화·여가' },
-  { id: 'ffa',  emoji: '📈', label: '재정자유·투자 (FFA)',   shortLabel: '투자',    pct: 10, desc: 'Financial Freedom — 투자·불로소득용, 원금은 쓰지 않음', color: 'var(--teal-600)', examples: 'ETF·주식·배당·연금저축·IRP' },
-  { id: 'ltss', emoji: '💰', label: '장기 목적 저축 (LTSS)', shortLabel: '목적저축', pct: 10, desc: 'Long-Term Savings for Spending — 여행·차·주택 계약금 등 큰 지출 대비 저축', color: 'var(--pink-600)', examples: '여행·자동차·주택 계약금·가전 교체 자금' },
-  { id: 'give', emoji: '🎁', label: '기부·나눔 (GIVE)',      shortLabel: '기부',    pct: 5,  desc: 'Give — 기부·후원·선물',                       color: 'var(--amethyst)', examples: '정기 후원·선물·경조사' },
+  { id: 'nec',  label: '생활비 (NEC)',         shortLabel: '생활비',  pct: 55, desc: 'Necessities — 의식주·교통·통신 등 기본 생활', color: 'var(--cyan-600)', examples: '월세·식비·교통·통신·공과금' },
+  { id: 'edu',  label: '교육·자기개발 (EDU)',  shortLabel: '교육',    pct: 10, desc: 'Education — 책·강의·세미나·자격증',           color: 'var(--amber-600)', examples: '책·인강·세미나·자격증·코칭' },
+  { id: 'play', label: '놀이·취미 (PLAY)',      shortLabel: '놀이',    pct: 10, desc: 'Play — 즐거움·여행·취미·외식',                color: 'var(--orange-600)', examples: '여행·외식·취미·문화·여가' },
+  { id: 'ffa',  label: '재정자유·투자 (FFA)',   shortLabel: '투자',    pct: 10, desc: 'Financial Freedom — 투자·불로소득용, 원금은 쓰지 않음', color: 'var(--teal-600)', examples: 'ETF·주식·배당·연금저축·IRP' },
+  { id: 'ltss', label: '장기 목적 저축 (LTSS)', shortLabel: '목적저축', pct: 10, desc: 'Long-Term Savings for Spending — 여행·차·주택 계약금 등 큰 지출 대비 저축', color: 'var(--pink-600)', examples: '여행·자동차·주택 계약금·가전 교체 자금' },
+  { id: 'give', label: '기부·나눔 (GIVE)',      shortLabel: '기부',    pct: 5,  desc: 'Give — 기부·후원·선물',                       color: 'var(--amethyst)', examples: '정기 후원·선물·경조사' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -172,7 +169,6 @@ export function simulateGrowth(monthlyMan: number, years: number, annualRatePct:
 
 export interface TaxProduct {
   id: string
-  emoji: string
   label: string
   shortLabel: string
   qualify: string         // 자격
@@ -190,7 +186,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   {
     // 2026년 6월 출시 (정책브리핑). 소득 요건·우대형 대상 등 세부는 금융위원회 공고로 확인 — 확인 안 된 수치는 싣지 않음
     id: 'youth_future',
-    emoji: '🌱',
     label: '청년미래적금',
     shortLabel: '청년미래',
     qualify: '만 19~34세 · 소득 요건 있음 (2026년 6월 출시, 매년 6월·12월 모집 — 금융위원회 공고 확인)',
@@ -205,7 +200,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   },
   {
     id: 'isa',
-    emoji: '💼',
     label: 'ISA 계좌',
     shortLabel: 'ISA',
     qualify: '만 19세 이상 (근로소득 있는 만 15세 이상 포함) · 직전 3년 내 금융소득종합과세 대상자 제외',
@@ -220,7 +214,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   },
   {
     id: 'pension_save',
-    emoji: '🏦',
     label: '연금저축',
     shortLabel: '연금저축',
     qualify: '나이·소득 제한 없음 (누구나 가입)',
@@ -235,7 +228,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   },
   {
     id: 'irp',
-    emoji: '📊',
     label: 'IRP (개인형 퇴직연금)',
     shortLabel: 'IRP',
     qualify: '소득 있는 모든 근로자·자영업자',
@@ -250,7 +242,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   },
   {
     id: 'house',
-    emoji: '🏠',
     label: '주택청약 종합저축',
     shortLabel: '주택청약',
     qualify: '누구나 가입 (1인 1계좌) · 소득공제는 무주택 세대주만',
@@ -265,7 +256,6 @@ export const TAX_PRODUCTS: TaxProduct[] = [
   },
   {
     id: 'youth_jump',
-    emoji: '🌿',
     label: '청년도약계좌 (기존 가입자)',
     shortLabel: '청년도약',
     qualify: '신규 가입은 2025년 12월 종료 — 이미 가입한 사람의 유지·만기 참고용',
@@ -286,19 +276,18 @@ export const TAX_PRODUCTS: TaxProduct[] = [
 
 export interface GoalPreset {
   id: string
-  emoji: string
   label: string
   amountMan: number   // 만원
   yearsDefault: number
 }
 
 export const GOAL_PRESETS: GoalPreset[] = [
-  { id: 'm1',    emoji: '💰', label: '1억 모으기',         amountMan: 10000,  yearsDefault: 7  },
-  { id: 'wed',   emoji: '💍', label: '결혼 자금 5천',      amountMan: 5000,   yearsDefault: 3  },
-  { id: 'jeonse',emoji: '🏘️', label: '전세 자금 3억',       amountMan: 30000,  yearsDefault: 8  },
-  { id: 'home',  emoji: '🏠', label: '내 집 마련 5억',     amountMan: 50000,  yearsDefault: 12 },
-  { id: 'edu',   emoji: '🎓', label: '자녀 교육비 1억',    amountMan: 10000,  yearsDefault: 15 },
-  { id: 'ret',   emoji: '🏖️', label: '은퇴 자산 10억',     amountMan: 100000, yearsDefault: 20 },
+  { id: 'm1',    label: '1억 모으기',         amountMan: 10000,  yearsDefault: 7  },
+  { id: 'wed',   label: '결혼 자금 5천',      amountMan: 5000,   yearsDefault: 3  },
+  { id: 'jeonse',label: '전세 자금 3억',       amountMan: 30000,  yearsDefault: 8  },
+  { id: 'home',  label: '내 집 마련 5억',     amountMan: 50000,  yearsDefault: 12 },
+  { id: 'edu',   label: '자녀 교육비 1억',    amountMan: 10000,  yearsDefault: 15 },
+  { id: 'ret',   label: '은퇴 자산 10억',     amountMan: 100000, yearsDefault: 20 },
 ]
 
 /* ─────────────────────────────────────────────

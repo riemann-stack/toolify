@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import s from './chord.module.css'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* ────────────────────────────────────────────────
  * 음 정의
@@ -176,6 +178,11 @@ const TYPE_GROUPS: { label: string; types: string[] }[] = [
   { label: '추가 변형',        types: ['6','m6','6/9','7sus4','7sus2','7b5','7#5','9b5','9#5'] },
 ]
 
+/* 휴대폰 입력 줄이기 — 기본·7th는 늘 보이고, 텐션(9·11·13th)·추가 변형 18종은 접는 칸에 (고른 코드가 그 안이면 펼친 채) */
+const BASIC_GROUPS = TYPE_GROUPS.slice(0, 2)
+const EXT_GROUPS = TYPE_GROUPS.slice(2)
+const EXT_TYPES = new Set(EXT_GROUPS.flatMap(g => g.types))
+
 const ALL_ROOTS_SHARP = NOTES_SHARP
 
 function chordSuffix(type: string): string {
@@ -341,6 +348,11 @@ export default function ChordClient() {
   // 다이아토닉 표에서 넘어온 조성 철자(E#·Cb 등) — 표와 상세 탭 철자를 맞추기 위해 유지
   const [rootSpelling, setRootSpelling] = useState<string | null>(null)
   const [chordType, setChordType] = useState<string>('maj7')
+  const [extOpen, setExtOpen] = useState(false)   // 텐션·변형 코드 칸 펼침
+  const selectType = (t: string) => {
+    setChordType(t)
+    if (EXT_TYPES.has(t)) setExtOpen(true)
+  }
 
   // 역방향 검색
   const [selectedNotes, setSelectedNotes] = useState<number[]>([]) // pitch class indices
@@ -452,7 +464,7 @@ export default function ChordClient() {
   const goToFind = (r: string, type: string, keepSpelling = false) => {
     setRoot(r)
     setRootSpelling(keepSpelling ? r : null)
-    setChordType(type)
+    selectType(type)
     setTab('find')
   }
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null)
@@ -479,44 +491,44 @@ export default function ChordClient() {
       {/* ── 탭 1: 코드 → 구성음 ── */}
       {tab === 'find' && (
         <div className={s.tabContent}>
-          {/* Root + Notation */}
+          {/* Root + Notation · Chord type — 카드 하나, 구분선으로 나눔 */}
           <div className={s.card}>
             <div className={s.cardLabelRow}>
               <span className={s.cardLabel}>근음 (Root) 선택</span>
               <NotationToggle value={notation} onChange={changeNotation} />
             </div>
             <KeyGrid value={root} onChange={pickRoot} notation={notation} />
-          </div>
 
-          {/* Chord type */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>코드 타입 선택</span>
-            {TYPE_GROUPS.map(group => (
-              <div key={group.label} className={s.typeSection}>
-                <span className={s.typeSectionLabel}>{group.label}</span>
-                <div className={s.typeRow}>
-                  {group.types.map(t => (
-                    <button
-                      key={t}
-                      type="button"
-                      aria-pressed={chordType === t}
-                      className={`${s.typeBtn} ${chordType === t ? s.typeBtnActive : ''}`}
-                      onClick={() => setChordType(t)}
-                    >
-                      {t}
-                    </button>
+            <div className={s.sec}>
+              <span className={s.cardLabel}>코드 타입 선택</span>
+              {BASIC_GROUPS.map(group => (
+                <TypeGroup key={group.label} label={group.label} types={group.types} value={chordType} onPick={selectType} />
+              ))}
+              <details className={`ui-opts ${s.extOpts}`} open={extOpen} onToggle={e => setExtOpen(e.currentTarget.open)}>
+                <summary>
+                  <span className="ui-optsL">텐션·변형 코드</span>
+                  <span className="ui-optsV">
+                    {EXT_TYPES.has(chordType) ? <>지금 <b>{chordType}</b></> : <>9·11·13th · 6 · 7sus4 · 7b5 등 {EXT_TYPES.size}종</>}
+                  </span>
+                  <span className="ui-optsBtn">{extOpen ? '접기' : '펼치기'}<UiIcon name="chev-d" size={16} /></span>
+                </summary>
+                <div className="ui-optsBody">
+                  {EXT_GROUPS.map(group => (
+                    <TypeGroup key={group.label} label={group.label} types={group.types} value={chordType} onPick={selectType} />
                   ))}
                 </div>
-              </div>
-            ))}
+              </details>
+            </div>
           </div>
 
           {/* Hero */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLabel}>Chord</div>
-            <div className={s.heroChord}>{chordFullStr}</div>
-            <div className={s.heroSub}>{chordNotes.length}음 코드</div>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLabel}>Chord</div>
+              <div className={s.heroChord}>{chordFullStr}</div>
+              <div className={s.heroSub}>{chordNotes.length}음 코드</div>
+            </div>
+          </ResultBand>
 
           {/* Chips */}
           <div className={s.card}>
@@ -535,8 +547,14 @@ export default function ChordClient() {
           <div className={s.card}>
             <span className={s.cardLabel}>피아노 건반</span>
             <div className={s.pianoWrap}>
+              {/* 휴대폰은 한 옥타브(음이름 위치라 두 옥타브와 같은 정보) — 두 옥타브는 460px 이상이라 오른쪽이 잘렸다 */}
               <div className={s.pianoSvgBox}>
-                <PianoKeyboard chordPCs={getChordPCs(displayRoot, chordType)} rootPC={noteToIndex(displayRoot)} notation={notation} />
+                <div className={s.pianoTwo}>
+                  <PianoKeyboard chordPCs={getChordPCs(displayRoot, chordType)} rootPC={noteToIndex(displayRoot)} notation={notation} />
+                </div>
+                <div className={s.pianoOne}>
+                  <PianoKeyboard chordPCs={getChordPCs(displayRoot, chordType)} rootPC={noteToIndex(displayRoot)} notation={notation} octaves={1} />
+                </div>
               </div>
               <div className={s.pianoLegend}>
                 <span><span className={s.pianoDotRoot}></span> 근음</span>
@@ -568,7 +586,7 @@ export default function ChordClient() {
                         const t = m[2] || 'Major'
                         if (CHORD_INTERVALS[t]) {
                           pickRoot(reverse)
-                          setChordType(t)
+                          selectType(t)
                         }
                       }
                     }}
@@ -672,6 +690,7 @@ export default function ChordClient() {
                         : m.relation === 'contains' ? '선택음 전부 포함'
                         : m.relation === 'within' ? '선택음 일부로 구성'
                         : '부분 일치'
+                      const relShort = m.relation === 'contains' ? '전부 포함' : m.relation === 'within' ? '일부로 구성' : relLabel
                       return (
                         <tr key={i} className={full ? s.matchRowFull : ''}>
                           <td>
@@ -683,7 +702,15 @@ export default function ChordClient() {
                           </td>
                           <td className={s.matchNotes}>{m.displayNotes.join(', ')}</td>
                           <td className={`${s.matchPct} ${full ? s.matchPctFull : s.matchPctPart}`}>
-                            {full ? '완전 일치' : `${relLabel} · ${m.matched}/${m.denom}`}
+                            {/* 휴대폰: '전부 포함' / '3/4' 두 줄로 나눠 둔다(긴 이름은 아래 주석과 같은 말) — 예전엔 '선택음 전부 / 포함 · 3/4'로 끊겼다 */}
+                            {full ? '완전 일치' : (
+                              <>
+                                <span className={s.relLong}>{relLabel}</span>
+                                <span className={s.relShort}>{relShort}</span>
+                                <span className={s.relSep}> · </span>
+                                <span className={s.relRatio}>{m.matched}/{m.denom}</span>
+                              </>
+                            )}
                           </td>
                         </tr>
                       )
@@ -828,6 +855,27 @@ function NotationToggle({ value, onChange }: { value: Notation; onChange: (v: No
   )
 }
 
+function TypeGroup({ label, types, value, onPick }: { label: string; types: string[]; value: string; onPick: (t: string) => void }) {
+  return (
+    <div className={s.typeSection}>
+      <span className={s.typeSectionLabel}>{label}</span>
+      <div className={s.typeRow}>
+        {types.map(t => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={value === t}
+            className={`${s.typeBtn} ${value === t ? s.typeBtnActive : ''}`}
+            onClick={() => onPick(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function KeyGrid({ value, onChange, notation }: { value: string; onChange: (v: string) => void; notation: Notation }) {
   const valueIdx = noteToIndex(value)
   return (
@@ -859,7 +907,7 @@ function KeyGrid({ value, onChange, notation }: { value: string; onChange: (v: s
 /* ────────────────────────────────────────────────
  * 피아노 건반 SVG (2 옥타브, C3~B4)
  * ──────────────────────────────────────────────── */
-function PianoKeyboard({ chordPCs, rootPC, notation }: { chordPCs: number[]; rootPC: number; notation: Notation }) {
+function PianoKeyboard({ chordPCs, rootPC, notation, octaves = 2 }: { chordPCs: number[]; rootPC: number; notation: Notation; octaves?: number }) {
   const whiteW = 36, whiteH = 100, blackW = 22, blackH = 62
   const whitePCs = [0, 2, 4, 5, 7, 9, 11] // C, D, E, F, G, A, B
   const whiteLabels = notation === '#' ? ['C','D','E','F','G','A','B'] : ['C','D','E','F','G','A','B']
@@ -867,7 +915,6 @@ function PianoKeyboard({ chordPCs, rootPC, notation }: { chordPCs: number[]; roo
   const blackPCs = [1, 3, 6, 8, 10]
   const blackLabels = notation === '#' ? ['C#','D#','F#','G#','A#'] : ['Db','Eb','Gb','Ab','Bb']
 
-  const octaves = 2
   const totalWhite = whitePCs.length * octaves
   const width = totalWhite * whiteW
   const height = whiteH + 22 // label area below

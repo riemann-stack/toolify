@@ -27,7 +27,7 @@ const card: React.CSSProperties = {
 }
 
 const th: React.CSSProperties = {
-  padding: '9px 10px', textAlign: 'left', fontSize: '11px', fontWeight: 700,
+  padding: '9px 10px', textAlign: 'left', fontSize: '13px', fontWeight: 700,
   color: 'var(--muted)', letterSpacing: '0.04em', borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)', whiteSpace: 'nowrap',
 }
@@ -334,15 +334,14 @@ export default function PrintResolutionPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
         {[
-          { href: '/tools/art/fov', icon: '📷', name: '카메라 화각 계산기', desc: '센서·초점거리·화각' },
-          { href: '/tools/art/exposure', icon: '📸', name: '사진 노출 계산기', desc: '조리개·셔터·ISO' },
-          { href: '/tools/art/golden-ratio', icon: '🌀', name: '황금 비율 계산기', desc: '구도·비율 설계' },
-          { href: '/tools/art/color', icon: '🎨', name: '색상 코드 변환기', desc: 'HEX·RGB·CMYK 참고' },
+          { href: '/tools/art/fov', name: '카메라 화각 계산기', desc: '센서·초점거리·화각' },
+          { href: '/tools/art/exposure', name: '사진 노출 계산기', desc: '조리개·셔터·ISO' },
+          { href: '/tools/art/golden-ratio', name: '황금 비율 계산기', desc: '구도·비율 설계' },
+          { href: '/tools/art/color', name: '색상 코드 변환기', desc: 'HEX·RGB·CMYK 참고' },
         ].map((t, i) => (
           <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
-            <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
             <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
           </Link>
         ))}
       </div>

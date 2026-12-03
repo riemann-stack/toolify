@@ -44,7 +44,7 @@ const FAQ_LD = [
               },
               {
                 q: '평단을 X원으로 낮추려면 몇 주 더 사야 하나요?',
-                a: '본 도구의 「목표 평단 역산」 탭 사용. 공식: 추가 수량 = 기존 수량 × (기존 평단 − 목표 평단) ÷ (목표 평단 − 현재가). 예: 평단 50,000원 / 100주 / 현재가 40,000원 / 목표 45,000원 → 추가 100주, 약 400만원 필요. ⚠️ 목표 평단이 현재가에 가까울수록 추가 수량이 기하급수적으로 증가합니다.',
+                a: '본 도구의 「목표 평단 역산」 탭 사용. 공식: 추가 수량 = 기존 수량 × (기존 평단 − 목표 평단) ÷ (목표 평단 − 현재가). 예: 평단 50,000원 / 100주 / 현재가 40,000원 / 목표 45,000원 → 추가 100주, 약 400만원 필요. 목표 평단이 현재가에 가까울수록 추가 수량이 기하급수적으로 증가합니다.',
               },
               {
                 q: '분할 매수는 몇 차로 하는 게 좋나요?',
@@ -56,7 +56,7 @@ const FAQ_LD = [
               },
               {
                 q: '미국 주식 물타기 시 환율도 고려해야 하나요?',
-                a: '네, 매수 환율·현재 환율·양도세 모두 영향. 예: 매수 환율 1,300원에 $100 매수 (13만원), 현재 환율 1,400원에 $90 (12.6만원) → 달러 -10%지만 원화 -3% 손실. 본 도구의 「🇺🇸 미국 주식」 토글은 매수·현재 환율을 반영한 원화 평가액·손익을 계산합니다. 다만 매도 시 양도세 22%(연 250만 공제)는 계산기에 미반영이므로 별도로 고려하세요.',
+                a: '네, 매수 환율·현재 환율·양도세 모두 영향. 예: 매수 환율 1,300원에 $100 매수 (13만원), 현재 환율 1,400원에 $90 (12.6만원) → 달러 -10%지만 원화 -3% 손실. 본 도구의 「미국 주식」 토글은 매수·현재 환율을 반영한 원화 평가액·손익을 계산합니다. 다만 매도 시 양도세 22%(연 250만 공제)는 계산기에 미반영이므로 별도로 고려하세요.',
               },
               {
                 q: '한 종목에 자산을 얼마나 투자해도 될까요?',
@@ -64,7 +64,7 @@ const FAQ_LD = [
               },
               {
                 q: '-50% 이상 큰 손실인데 어떻게 해야 하나요?',
-                a: '신중한 검토가 필요합니다. 1) 회사 펀더멘털 재점검(실적·재무·산업), 2) 한 종목 비중 확인, 3) 회복 가능성 평가, 4) 가족·전문가 상담. 손절 강력 검토 신호: 실적 악화, 산업 구조적 위기, 사업 모델 붕괴, 회계 부정. 신중 보유 신호: 시장 전체 조정(펀더멘털 안정), 일회성 악재. ⚠️ 큰 손실로 인한 정신적 어려움 시: 한국 정신건강 위기상담 1577-0199, 한국 금융감독원 e-금융민원 1332.',
+                a: '신중한 검토가 필요합니다. 1) 회사 펀더멘털 재점검(실적·재무·산업), 2) 한 종목 비중 확인, 3) 회복 가능성 평가, 4) 가족·전문가 상담. 손절 강력 검토 신호: 실적 악화, 산업 구조적 위기, 사업 모델 붕괴, 회계 부정. 신중 보유 신호: 시장 전체 조정(펀더멘털 안정), 일회성 악재. 큰 손실로 인한 정신적 어려움 시: 한국 정신건강 위기상담 1577-0199, 한국 금융감독원 e-금융민원 1332.',
               },
               {
                 q: '본 계산기는 매수·매도를 추천해주나요?',
@@ -73,33 +73,26 @@ const FAQ_LD = [
             ]
 
 // 행동경제학 편향 7개 — 구 /tools/finance/stock-decision 「왜 지는가」 탭에서 이관 (교육용 · 투자 권유 아님)
-const BIASES: { name: string; emoji: string; desc: string; example: string; tip: string }[] = [
-  { name: 'FOMO (놓침의 두려움)', emoji: '😰',
-    desc: '남이 다 사는데 나만 안 사면 손해라는 두려움. 고점 매수로 이어지기 쉬움.',
+const BIASES: { name: string; desc: string; example: string; tip: string }[] = [
+  { name: 'FOMO (놓침의 두려움)', desc: '남이 다 사는데 나만 안 사면 손해라는 두려움. 고점 매수로 이어지기 쉬움.',
     example: '"○○ 코인 10배 갔대" → 다음날 매수 → 고점 폭락',
     tip: '오르는 종목보다 "왜 오르는지 설명 가능한가"를 먼저 자문' },
-  { name: '손실 회피', emoji: '🛡️',
-    desc: '같은 크기의 이익보다 손실이 약 2배 더 아프게 느껴짐 (Kahneman·Tversky).',
+  { name: '손실 회피', desc: '같은 크기의 이익보다 손실이 약 2배 더 아프게 느껴짐 (Kahneman·Tversky).',
     example: '+10%엔 무덤덤, -10%엔 잠 못 잠 → 너무 빨리 매도',
     tip: '매수 전 "-30% 견딜 수 있는 금액인가" 사전 점검' },
-  { name: '매몰 비용', emoji: '🪨',
-    desc: '이미 들어간 비용이 아까워서 손절 못함. "본전만 오면 팔 텐데"의 함정.',
+  { name: '매몰 비용', desc: '이미 들어간 비용이 아까워서 손절 못함. "본전만 오면 팔 텐데"의 함정.',
     example: '-50%인데 "이미 잃었으니 버텨야지" → -80%까지 버팀',
     tip: '"오늘 처음 보는 종목이라면 살까?" 자문 → 답이 No면 보유 이유부터 재점검' },
-  { name: '확증 편향', emoji: '🔍',
-    desc: '내가 산 종목의 호재만 찾고 악재는 무시함.',
+  { name: '확증 편향', desc: '내가 산 종목의 호재만 찾고 악재는 무시함.',
     example: '관련 유튜브 긍정 채널만 구독, 부정 분석은 "안티"로 치부',
     tip: '주 1회 일부러 부정적 분석을 찾아 읽기' },
-  { name: '과신', emoji: '💪',
-    desc: '운으로 1~2번 맞춘 후 "내가 잘한다"고 확신.',
+  { name: '과신', desc: '운으로 1~2번 맞춘 후 "내가 잘한다"고 확신.',
     example: '단타 3회 성공 → 신용·미수까지 → 한 번에 큰 손실',
     tip: '월별 수익률 기록 → 1년 평균이 코스피보다 나은가 자문' },
-  { name: '앵커링', emoji: '⚓',
-    desc: '처음 본 가격(매수가·52주 고점)에 집착해 객관적 판단 X.',
+  { name: '앵커링', desc: '처음 본 가격(매수가·52주 고점)에 집착해 객관적 판단 X.',
     example: '"10만 원에 샀으니 9만 원에 팔면 손해야"',
     tip: '본인 매수가 모른 척 + 지금 처음 보는 종목으로 판단' },
-  { name: '군중 심리', emoji: '👥',
-    desc: '대중이 사면 안전, 팔면 위험하다고 느낌.',
+  { name: '군중 심리', desc: '대중이 사면 안전, 팔면 위험하다고 느낌.',
     example: '"개미 90%가 매수" 뉴스 → 대형 매도 시작 신호일 수 있음',
     tip: '시장이 한 방향으로 쏠릴 때 본인 결정을 한 번 더 점검' },
 ]
@@ -140,25 +133,25 @@ export default function StockPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '16px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(14,165,233,0.2)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>새 평균단가 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>새 평균단가 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 새 평단가 = (기존 평단가 × 보유 수량 + 추가 매수가 × 추가 수량)<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;÷ (보유 수량 + 추가 수량)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(8,145,178,0.2)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: '#0891B2', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>본전 탈출 필요 상승률 (수수료·거래세 포함)</p>
+              <p style={{ fontSize: '13px', color: 'var(--cyan-600)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>본전 탈출 필요 상승률 (수수료·거래세 포함)</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 본전 가격 = 새 평단가 ÷ (1 − 매수수수료 − 매도수수료 − 거래세 0.20%)<br />
                 필요 상승률 = (본전 가격 ÷ 현재가 − 1) × 100%
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(161,98,7,0.20)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: '#A16207', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>목표 평단 역산 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--yellow-700)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>목표 평단 역산 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
                 필요 추가 수량 = 보유 수량 × (기존 평단 − 목표 평단) ÷ (목표 평단 − 현재가)
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '6px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>
                 목표 평단이 현재가에 가까울수록 필요 수량이 기하급수적으로 증가
               </p>
             </div>
@@ -167,7 +160,7 @@ export default function StockPage() {
           {/* 예시 시나리오 (기존 보존) */}
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
             <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '10px' }}>
-              📌 계산 예시 — 평단 50,000원 / 100주 보유 시 현재가 40,000원에 25주 추가 매수 <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(수수료·세금 제외 단순 예시)</span>
+              계산 예시 — 평단 50,000원 / 100주 보유 시 현재가 40,000원에 25주 추가 매수 <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(수수료·세금 제외 단순 예시)</span>
             </p>
             <div className="tableScroll">
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -200,12 +193,12 @@ export default function StockPage() {
         {/* ── 2. 물타기 vs 손절 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            ⚖️ 물타기 vs 손절 — 어느 게 유리한가?
+            물타기 vs 손절 — 어느 게 유리한가?
           </h2>
           <p className="g-p">
             정답은 <strong style={{ color: 'var(--text)' }}>본 종목의 회복 가능성</strong>에 달려 있습니다. 「손절 vs 물타기」 탭에서 시나리오별 손익을 비교할 수 있습니다.
           </p>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '10px' }}>
             가정: 현재 −20% 손실 상태에서 기존 투자금과 동일한 금액을 물타기 또는 대안에 투입, 손익은 총투입 자본 기준.
           </p>
 
@@ -215,7 +208,7 @@ export default function StockPage() {
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>시나리오</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>가정</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: '#A16207', fontWeight: 700 }}>1년 후 손익</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--yellow-700)', fontWeight: 700 }}>1년 후 손익</th>
                 </tr>
               </thead>
               <tbody>
@@ -228,7 +221,7 @@ export default function StockPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: row[2].startsWith('+') ? '#059669' : '#DC2626', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[2]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: row[2].startsWith('+') ? 'var(--emerald-600)' : 'var(--red-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -237,8 +230,8 @@ export default function StockPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             <div style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 8 }}>✅ 물타기 신호</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <p style={{ fontSize: 13, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 8 }}>✓ 물타기 신호</p>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>회사 펀더멘털 안정·성장</li>
                 <li>일시적 시장 조정·분기 일회성 악재</li>
                 <li>한 종목 자산의 10% 이하</li>
@@ -246,8 +239,8 @@ export default function StockPage() {
               </ul>
             </div>
             <div style={{ background: 'rgba(220,38,38,0.04)', border: '1px solid rgba(220,38,38,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#DC2626', fontWeight: 700, marginBottom: 8 }}>❌ 손절 신호</p>
-              <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
+              <p style={{ fontSize: 13, color: 'var(--red-600)', fontWeight: 700, marginBottom: 8 }}>✕ 손절 신호</p>
+              <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>실적 악화·재무 위기</li>
                 <li>산업 구조적 위기·사업 모델 붕괴</li>
                 <li>한 종목 자산의 30% 이상</li>
@@ -255,7 +248,7 @@ export default function StockPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 회복 가능성을 솔직히 평가하세요. 같은 시간·자금이라도 결정에 따라 1년 후 결과가 최대 약 36%p(+8% vs −28%)까지 달라질 수 있습니다.
           </p>
         </div>
@@ -263,7 +256,7 @@ export default function StockPage() {
         {/* ── 3. 분할 매수 (DCA) 가이드 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            📊 분할 매수(DCA) — 손실률별 추천 차수
+            분할 매수(DCA) — 손실률별 추천 차수
           </h2>
           <p className="g-p">
             「코스트 에버리지(Cost Average)」 효과를 살리려면 한 번에 다 사지 말고, 하락 가능성에 대비해 분할해서 매수합니다.
@@ -275,7 +268,7 @@ export default function StockPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>현재 손실률</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'center', color: '#0891B2', fontWeight: 700 }}>추천 차수</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--cyan-600)', fontWeight: 700 }}>추천 차수</th>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>비고</th>
                 </tr>
               </thead>
@@ -289,14 +282,14 @@ export default function StockPage() {
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{row[0]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{row[1]}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 분할 매수의 본질은 「추가 하락에 대비」이며, 수익을 보장하지 않습니다. 펀더멘털 우선.
           </p>
         </div>
@@ -304,7 +297,7 @@ export default function StockPage() {
         {/* ── 4. 본전 필요 상승률 — 수수료·세금 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            🧾 본전 필요 상승률 — 수수료·거래세 포함 (미국 양도세는 참고)
+            본전 필요 상승률 — 수수료·거래세 포함 (미국 양도세는 참고)
           </h2>
           <p className="g-p">
             진짜 본전은 <strong style={{ color: 'var(--text)' }}>매수 수수료 + 매도 수수료 + 거래세(코스피·코스닥 0.20%)</strong>를 모두 회수해야 합니다.
@@ -340,7 +333,7 @@ export default function StockPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
             ※ 수수료 표: 2026년 1월 조사 기준 표준 온라인 수수료. 실시간·MTS·HTS 채널별 다를 수 있습니다. 코스피·코스닥 거래세 0.20% (2026년 인상, 금투세 폐지로 환원).
           </p>
         </div>
@@ -348,7 +341,7 @@ export default function StockPage() {
         {/* ── 5. 종목 비중 관리 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            📊 종목 비중 관리 — 한 종목에 몰빵해도 될까?
+            종목 비중 관리 — 한 종목에 몰빵해도 될까?
           </h2>
           <p className="g-p">
             물타기를 반복하면 한 종목 비중이 커집니다. 분산 효과가 깨지면 한 종목이 망할 때 자산 전체가 흔들립니다.
@@ -357,20 +350,20 @@ export default function StockPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { range: '0~10%',  level: '🟢 안전',       color: '#059669', desc: '한 종목 10% 이내 — 분산 적정' },
-              { range: '10~20%', level: '🟡 주의',       color: '#A16207', desc: '약간 집중 — 추가 매수 신중히' },
-              { range: '20~30%', level: '🟠 집중 위험',  color: '#EA580C', desc: '집중 위험 — 비중 관리 필요' },
-              { range: '30%+',   level: '🔴 매우 위험',  color: '#DC2626', desc: '분산 권장 / 추가 매수 비권장' },
+              { range: '0~10%',  level: '안전',       color: 'var(--emerald-600)', desc: '한 종목 10% 이내 — 분산 적정' },
+              { range: '10~20%', level: '주의',       color: 'var(--yellow-700)', desc: '약간 집중 — 추가 매수 신중히' },
+              { range: '20~30%', level: '집중 위험',  color: 'var(--orange-600)', desc: '집중 위험 — 비중 관리 필요' },
+              { range: '30%+',   level: '매우 위험',  color: 'var(--red-600)', desc: '분산 권장 / 추가 매수 비권장' },
             ].map((s, i) => (
-              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.color}55`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
+              <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${s.color} 33%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4 }}>
                   {s.level} · {s.range}
                 </p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 12 }}>
             ※ 권장 분산: 한 종목 10~15% 이내, 한 섹터 30% 이내. 인덱스(KOSPI200·S&P500)는 자체 분산이 되어 있어 비중을 더 가져가도 됩니다.
           </p>
         </div>
@@ -378,30 +371,30 @@ export default function StockPage() {
         {/* ── 6. 미국 주식 (서학개미) (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            🇺🇸 미국 주식 (서학개미) — 환율·양도세까지 포함
+            미국 주식 (서학개미) — 환율·양도세까지 포함
           </h2>
           <p className="g-p">
             미국 주식 본전은 <strong style={{ color: 'var(--text)' }}>달러 가격 회복 + 환율 동일 + 세후</strong>가 모두 충족되어야 합니다.
-            「물타기 계산」 탭에서 「🇺🇸 미국 주식」 토글을 켜면 매수 환율·현재 환율 입력 후 원화 평가액·손익을 자동 계산합니다.
+            「물타기 계산」 탭에서 「미국 주식」 토글을 켜면 매수 환율·현재 환율 입력 후 원화 평가액·손익을 자동 계산합니다.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(8,145,178,0.20)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#0891B2', fontWeight: 700, marginBottom: 6 }}>💱 환율 변동 영향</p>
+              <p style={{ fontSize: 13, color: 'var(--cyan-600)', fontWeight: 700, marginBottom: 6 }}>환율 변동 영향</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
                 매수 환율 1,300원, $100 매수 → 13만원 / 현재 환율 1,400원, $90 → 12.6만원 (원화 -3% 손실).
                 달러로는 -10%지만 원화로는 -3% — 환율이 평가손익을 크게 좌우합니다.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(234,88,12,0.20)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#EA580C', fontWeight: 700, marginBottom: 6 }}>🧾 양도소득세 22% (연 250만 공제)</p>
+              <p style={{ fontSize: 13, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 6 }}>양도소득세 22% (연 250만 공제)</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
                 해외주식 차익은 연 250만원 초과분에 대해 22% (지방세 포함) 양도소득세 부과.
                 예: 1,000만 원 차익 → (1,000 − 250) × 22% = 165만원 세금.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(155,89,182,0.20)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#9333EA', fontWeight: 700, marginBottom: 6 }}>💸 배당세 15% (미국 원천징수)</p>
+              <p style={{ fontSize: 13, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>배당세 15% (미국 원천징수)</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
                 미국 주식 배당금은 미국에서 15% 원천징수 후 한국으로 송금됩니다 (한미 조세조약). 배당 재투자 시 세후 금액 기준.
               </p>
@@ -412,7 +405,7 @@ export default function StockPage() {
         {/* ── 7. 투자자 7대 편향 (구 stock-decision 가이드 이관) ── */}
         <div>
           <h2 className="g-h2">
-            🧠 투자자가 빠지는 7대 편향 — 물타기·손절 전 심리 점검
+            투자자가 빠지는 7대 편향 — 물타기·손절 전 심리 점검
           </h2>
           <p className="g-p">
             물타기·손절 결정은 계산보다 <strong>감정</strong>에 먼저 흔들리기 쉽습니다.
@@ -423,13 +416,13 @@ export default function StockPage() {
             {BIASES.map((b) => (
               <div key={b.name} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', lineHeight: 1.5, margin: '0 0 6px' }}>
-                  <span aria-hidden="true">{b.emoji}</span> {b.name}
+                   {b.name}
                 </h3>
                 <p style={{ fontSize: 13, color: 'var(--text-body)', lineHeight: 1.7, margin: '0 0 6px' }}>{b.desc}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: '0 0 4px' }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: '0 0 4px' }}>
                   <strong style={{ color: 'var(--text)' }}>예:</strong> {b.example}
                 </p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>
                   <strong style={{ color: 'var(--accent-ink)' }}>점검:</strong> {b.tip}
                 </p>
               </div>
@@ -489,20 +482,19 @@ export default function StockPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/compound', icon: '📈', name: '복리 계산기',          desc: '평단 낮춘 후 장기 보유하면 얼마나 불어날까?' },
-              { href: '/tools/finance/salary',   icon: '💰', name: '연봉 실수령액 계산기', desc: '매월 투자 가능한 금액 파악' },
-              { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',      desc: '투자 대출 시 이자 비용 (신중)' },
-              { href: '/tools/finance/dividend', icon: '💰', name: '월배당 자산 계산기',   desc: '배당주 장기 보유 시 월배당 목표' },
+              { href: '/tools/finance/compound', name: '복리 계산기',          desc: '평단 낮춘 후 장기 보유하면 얼마나 불어날까?' },
+              { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '매월 투자 가능한 금액 파악' },
+              { href: '/tools/finance/loan',     name: '대출이자 계산기',      desc: '투자 대출 시 이자 비용 (신중)' },
+              { href: '/tools/finance/dividend', name: '월배당 자산 계산기',   desc: '배당주 장기 보유 시 월배당 목표' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

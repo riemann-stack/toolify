@@ -68,7 +68,7 @@ export default function CapoPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--accent-line)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>카포 계산 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>카포 계산 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.3px' }}>
               실제 울리는 키 = 연주 코드 + 카포 프렛 수(반음)
             </p>
@@ -86,7 +86,7 @@ export default function CapoPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '4px' }}>{item.n} {item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -142,7 +142,7 @@ export default function CapoPage() {
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>
                 C · G · D · Em · Am · A · E · Dm
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
                 개방현(아무 프렛도 안 누른 현)을 활용하여 손가락 부담이 적은 코드.
                 입문자가 가장 먼저 배우는 코드이며 풍부한 울림이 특징입니다.
               </p>
@@ -152,7 +152,7 @@ export default function CapoPage() {
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>
                 F · B♭ · E♭ · A♭ · D♭ · G♭ · B + Bm · Cm · F♯m · Gm 등
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
                 검지로 여러 현을 동시에 누르는(바레) 코드. 악력과 정확한 폼이 필요해 입문자에게 진입장벽이 높습니다.
                 카포로 상당 부분 오픈 코드로 대체할 수 있지만, 키·진행에 따라 일부 바레(Bm 등)는 남습니다.
               </p>
@@ -308,12 +308,12 @@ export default function CapoPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '4px' }}>{item.n} {item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{item.desc}</p>
               </div>
             ))}
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--accent-line)', borderRadius: 'var(--radius-card)', padding: '20px 22px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>실전 예시 — 밤편지를 남성 키로</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>실전 예시 — 밤편지를 남성 키로</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px', letterSpacing: '-0.3px' }}>
               원곡 E♭ (카포 3 + C키 모양) → 3키 내려 C키
             </p>
@@ -364,20 +364,19 @@ export default function CapoPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/vocal-range', icon: '🎤', name: '음역대 측정기',      desc: '내 음역대 측정 → 부르기 편한 키 결정' },
-              { href: '/tools/art/frequency',   icon: '🎵', name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI·파장' },
-              { href: '/tools/art/tap-tempo',   icon: '🥁', name: '탭 템포',            desc: '박자에 맞춰 탭해 BPM 측정' },
-              { href: '/tools/art/chord',       icon: '🎹', name: '코드 구성음 계산기', desc: '코드 이름 → 구성음·역방향 검색' },
+              { href: '/tools/art/vocal-range', name: '음역대 측정기',      desc: '내 음역대 측정 → 부르기 편한 키 결정' },
+              { href: '/tools/art/frequency',   name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI·파장' },
+              { href: '/tools/art/tap-tempo',   name: '탭 템포',            desc: '박자에 맞춰 탭해 BPM 측정' },
+              { href: '/tools/art/chord',       name: '코드 구성음 계산기', desc: '코드 이름 → 구성음·역방향 검색' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

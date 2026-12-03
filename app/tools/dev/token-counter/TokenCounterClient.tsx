@@ -8,6 +8,7 @@ import {
   MODELS, SAMPLES, VENDOR_COLOR, PRICE_CHECKED, MAX_CONTEXT,
   countTokens, koreanRatio, estimateEnglishTokens, priceFor, fmtContext,
 } from './tokenCounterData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_token_counter_v1'
 const BULK_PRESETS = [1, 100, 1_000, 10_000, 100_000]
@@ -100,16 +101,17 @@ export default function TokenCounterClient() {
       <div className={s.card}>
         <div className={s.cardHead}>
           <label htmlFor="tc-text" className={s.cardLabel}>프롬프트 / 텍스트 입력</label>
+          {/* 휴대폰: 1줄 = 이름표 + 비우기, 2줄 = 예시 4개 (예전엔 예시 줄이 두 줄로 갈려 '비우기'만 따로 남았다) */}
           <div className={s.sampleRow}>
             {SAMPLES.map((sm) => (
               <button key={sm.id} type="button" className={s.sampleBtn} onClick={() => setText(sm.text)}>
                 {sm.label}
               </button>
             ))}
-            <button type="button" className={`${s.sampleBtn} ${s.clearBtn}`} onClick={() => setText('')}>
-              비우기
-            </button>
           </div>
+          <button type="button" className={`${s.sampleBtn} ${s.clearBtn}`} onClick={() => setText('')}>
+            비우기
+          </button>
         </div>
         <textarea
           id="tc-text"
@@ -134,15 +136,17 @@ export default function TokenCounterClient() {
       </div>
 
       {/* 히어로 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
-        <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
-        <div className={s.heroSub}>
-          GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
-          {' · '}Claude <strong>{fmtTokens(counts.claude.tokens)}</strong>
-          {' · '}Gemini <strong>{fmtTokens(counts.gemini.tokens)}</strong>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
+          <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
+          <div className={s.heroSub}>
+            GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
+            {' · '}Claude <strong>{fmtTokens(counts.claude.tokens)}</strong>
+            {' · '}Gemini <strong>{fmtTokens(counts.gemini.tokens)}</strong>
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* 한국어 효율 인사이트 */}
       {krRatio > 0.25 && gptCount.chars > 20 && (
@@ -224,7 +228,7 @@ export default function TokenCounterClient() {
               <div key={m.id} className={s.modelCard} style={{ borderTopColor: VENDOR_COLOR[m.vendor] }}>
                 <div className={s.modelHead}>
                   <div>
-                    <span className={s.vendorTag} style={{ color: VENDOR_COLOR[m.vendor] }}>{m.vendorLabel}</span>
+                    <span className={s.vendorTag} style={{ color: `color-mix(in srgb, ${VENDOR_COLOR[m.vendor]} 60%, var(--text))` }}>{m.vendorLabel}</span>
                     <div className={s.modelName}>{m.name}</div>
                   </div>
                   {m.badge && <span className={s.badge}>{m.badge}</span>}

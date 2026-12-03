@@ -172,7 +172,7 @@ export interface MaintenanceResult {
   tenYearExcl: number
   tenYearIncl: number
   perKm: number
-  breakdown: { key: string; label: string; icon: string; value: number; color: string }[]
+  breakdown: { key: string; label: string; value: number; color: string }[]
 }
 
 export function calcMaintenance(input: MaintenanceInput): MaintenanceResult {
@@ -207,15 +207,15 @@ export function calcMaintenance(input: MaintenanceInput): MaintenanceResult {
   const perKm = input.monthlyKm > 0 ? monthlyInclDepr / input.monthlyKm : 0
 
   const breakdown = [
-    { key: 'fuel', label: input.fuelType === 'ev' ? '충전비' : '유류비', icon: input.fuelType === 'ev' ? '🔌' : '🛢️', value: fuelMonthly, color: 'var(--orange-600)' },
-    { key: 'ins',  label: '보험료',     icon: '🛡️', value: insuranceMonthly, color: 'var(--cyan-600)' },
-    { key: 'tax',  label: '자동차세',   icon: '🏛️', value: carTaxMonthly,    color: 'var(--yellow-700)' },
-    { key: 'park', label: '주차비',     icon: '🅿️', value: input.parkingMonthly, color: 'var(--amethyst)' },
-    { key: 'loan', label: '할부금',     icon: '💳', value: input.loanMonthly, color: 'var(--sky-500)' },
-    { key: 'var',  label: '소모품·정비', icon: '🔧', value: variableMonthly,  color: 'var(--emerald-600)' },
+    { key: 'fuel', label: input.fuelType === 'ev' ? '충전비' : '유류비', value: fuelMonthly, color: 'var(--orange-600)' },
+    { key: 'ins',  label: '보험료',     value: insuranceMonthly, color: 'var(--cyan-600)' },
+    { key: 'tax',  label: '자동차세',   value: carTaxMonthly,    color: 'var(--yellow-700)' },
+    { key: 'park', label: '주차비',     value: input.parkingMonthly, color: 'var(--amethyst)' },
+    { key: 'loan', label: '할부금',     value: input.loanMonthly, color: 'var(--sky-500)' },
+    { key: 'var',  label: '소모품·정비', value: variableMonthly,  color: 'var(--emerald-600)' },
   ]
   if (input.depreciationOn) {
-    breakdown.push({ key: 'depr', label: '감가상각', icon: '📉', value: input.depreciationMonthly, color: 'var(--red-600)' })
+    breakdown.push({ key: 'depr', label: '감가상각', value: input.depreciationMonthly, color: 'var(--red-600)' })
   }
 
   return {
@@ -275,7 +275,7 @@ export function comparePurchaseModes(input: PurchaseInput): {
   const cashTotal = cashDepCost + baseTotalNoLoan
   const cash: ModeResult = {
     mode: '현금', totalCost: cashTotal, monthly: cashTotal / months,
-    ownership: '✅ 즉시 소유',
+    ownership: '✓ 즉시 소유',
     detail: `차량 ${formatKoreanCurrency(input.carPrice)} 일시 지불 · ${years}년 후 매각가 약 ${formatKoreanCurrency(finalValue)}`,
     pros: '이자 X · 가장 저렴',
     cons: '초기 자금 큼 · 다른 투자 기회 손실',
@@ -304,7 +304,7 @@ export function comparePurchaseModes(input: PurchaseInput): {
   const loanTotal = loanCostInPeriod - finalValue + baseTotalNoLoan
   const loan: ModeResult = {
     mode: '할부', totalCost: loanTotal, monthly: loanTotal / months,
-    ownership: '✅ 할부 종료 후 소유',
+    ownership: '✓ 할부 종료 후 소유',
     detail: `선수금 ${formatKoreanCurrency(input.loanDownPayment)} + 월 ${formatKoreanCurrency(monthlyLoanPayment)} × ${input.loanMonths}개월 (이자 ${formatKoreanCurrency(totalLoanInterest)})`,
     pros: '초기 자금 ↓ · 신용 점수 향상',
     cons: `이자 약 ${formatKoreanCurrency(totalLoanInterest)} 추가 부담`,
@@ -315,7 +315,7 @@ export function comparePurchaseModes(input: PurchaseInput): {
   const leaseTotal = leaseMonthly * months
   const lease: ModeResult = {
     mode: '리스', totalCost: leaseTotal, monthly: leaseMonthly,
-    ownership: '❌ 비소유 (잔존가치 인수 옵션)',
+    ownership: '✕ 비소유 (잔존가치 인수 옵션)',
     detail: `월 리스료 ${formatKoreanCurrency(input.monthlyLeaseRate ?? input.carPrice * 0.025)} (보험·정비 별도)`,
     pros: '사업자 비용 처리 · 신차 자주 교체',
     cons: '총비용 큼 · 잔존가치·중도 해지 페널티',
@@ -326,7 +326,7 @@ export function comparePurchaseModes(input: PurchaseInput): {
   const rentTotal = rentMonthly * months
   const rent: ModeResult = {
     mode: '장기렌트', totalCost: rentTotal, monthly: rentMonthly,
-    ownership: '❌ 비소유',
+    ownership: '✕ 비소유',
     detail: `월 렌트료 ${formatKoreanCurrency(input.monthlyRentRate ?? input.carPrice * 0.028)} (보험·정비 포함, 연료 별도)`,
     pros: '관리 편함 · 보험·정비 포함',
     cons: '가장 비쌈 · 차량 손상 시 추가 비용',
@@ -467,7 +467,6 @@ export function compareOwnVsShare(
 export interface Consumable {
   key: string
   name: string
-  icon: string
   cost: number
   cycleKm: number | null
   cycleMon: number | null
@@ -475,14 +474,14 @@ export interface Consumable {
 }
 
 export const DEFAULT_CONSUMABLES: Omit<Consumable, 'enabled'>[] = [
-  { key: 'oil',     name: '엔진오일',      icon: '🛢️', cost:  80_000, cycleKm: 10_000, cycleMon: 12 },
-  { key: 'air',     name: '에어컨 필터',   icon: '🌬️', cost:  20_000, cycleKm:   null, cycleMon:  6 },
-  { key: 'wiper',   name: '와이퍼',        icon: '🧹', cost:  30_000, cycleKm:   null, cycleMon: 12 },
-  { key: 'tire',    name: '타이어 (4개)',  icon: '⚫', cost: 600_000, cycleKm: 40_000, cycleMon: null },
-  { key: 'battery', name: '배터리',        icon: '🔋', cost: 150_000, cycleKm:   null, cycleMon: 36 },
-  { key: 'brake',   name: '브레이크 패드', icon: '⚙️', cost: 150_000, cycleKm: 40_000, cycleMon: null },
-  { key: 'inspect', name: '정기검사',      icon: '📋', cost:  50_000, cycleKm:   null, cycleMon: 24 },
-  { key: 'wash',    name: '세차비',        icon: '🚿', cost:  20_000, cycleKm:   null, cycleMon:  1 },
+  { key: 'oil',     name: '엔진오일',      cost:  80_000, cycleKm: 10_000, cycleMon: 12 },
+  { key: 'air',     name: '에어컨 필터',   cost:  20_000, cycleKm:   null, cycleMon:  6 },
+  { key: 'wiper',   name: '와이퍼',        cost:  30_000, cycleKm:   null, cycleMon: 12 },
+  { key: 'tire',    name: '타이어 (4개)',  cost: 600_000, cycleKm: 40_000, cycleMon: null },
+  { key: 'battery', name: '배터리',        cost: 150_000, cycleKm:   null, cycleMon: 36 },
+  { key: 'brake',   name: '브레이크 패드', cost: 150_000, cycleKm: 40_000, cycleMon: null },
+  { key: 'inspect', name: '정기검사',      cost:  50_000, cycleKm:   null, cycleMon: 24 },
+  { key: 'wash',    name: '세차비',        cost:  20_000, cycleKm:   null, cycleMon:  1 },
 ]
 
 export function calcMonthlyConsumable(c: Consumable, monthlyKm: number): number {

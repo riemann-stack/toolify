@@ -13,8 +13,20 @@ import {
   PA_FREQ_LABELS, PA_INTENSITY_LABELS, PA_DURATION_LABELS,
   type MethodId, type Sex,
 } from './vo2maxData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_vo2max_v1'
+
+/** 측정 방법 버튼의 한 줄 이름 — 360px에서 3칸에 들어가는 길이. 전체 이름은 버튼 aria-label과 아래 설명 줄에 */
+const METHOD_SHORT: Record<MethodId, string> = {
+  cooper: '쿠퍼 12분',
+  mile1_5: '1.5마일',
+  rockport: '락포트 걷기',
+  queens: '퀸즈 스텝',
+  norway: '비운동 추정',
+  hrr: '안정시 심박',
+}
+const DIFF_LABEL = { easy: '쉬움', medium: '보통', hard: '어려움' } as const
 
 /** 복원값 범위 클램프 — 변조·구버전 저장값이 그대로 계산에 새지 않도록 */
 const clampN = (v: unknown, lo: number, hi: number): number | null =>
@@ -129,191 +141,179 @@ export default function VO2MaxClient() {
         건강한 성인 대상. 심장질환·고혈압·관절 통증 있으면 의사 상담 후 측정. 격렬한 테스트는 충분한 워밍업 + 본인 한계 존중.
       </Disclaimer>
 
-      {/* ── 1. 신체 정보 ── */}
+      {/* ── 1~3. 입력 — 한 장의 카드, 구분선으로 나눈 구역 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>신체 정보 (공통)</div>
+        {/* 신체 정보 — 휴대폰에서도 한 줄 세 칸 */}
         <div className={s.bioGrid}>
           <div className={s.field}>
-            <label>성별</label>
-            <div className={s.sexRow}>
+            <span className={s.fieldLabel} id="vo2-sex-label">성별</span>
+            <div className={s.sexRow} role="group" aria-labelledby="vo2-sex-label">
               <button type="button" aria-pressed={sex === 'male'}
                 className={`${s.sexBtn} ${sex === 'male' ? s.sexActive : ''}`}
-                onClick={() => setSex('male')}>♂ 남성</button>
+                onClick={() => setSex('male')}>남성</button>
               <button type="button" aria-pressed={sex === 'female'}
                 className={`${s.sexBtn} ${sex === 'female' ? s.sexActive : ''}`}
-                onClick={() => setSex('female')}>♀ 여성</button>
+                onClick={() => setSex('female')}>여성</button>
             </div>
           </div>
           <div className={s.field}>
-            <label>나이</label>
-            <NumInput value={age} onChange={setAge} min={10} max={90} step={1} unit="세" ariaLabel="나이" />
+            <label htmlFor="vo2-age">나이</label>
+            <NumInput id="vo2-age" value={age} onChange={setAge} min={10} max={90} step={1} unit="세" />
           </div>
           <div className={s.field}>
-            <label>체중</label>
-            <NumInput value={weightKg} onChange={setWeightKg} min={30} max={150} step={0.5} unit="kg" ariaLabel="체중" />
+            <label htmlFor="vo2-weight">체중</label>
+            <NumInput id="vo2-weight" value={weightKg} onChange={setWeightKg} min={30} max={150} step={0.5} unit="kg" />
           </div>
         </div>
-      </div>
 
-      {/* ── 2. 측정 방법 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>측정 방법 선택</div>
-        <div className={s.methodGrid}>
-          {METHODS.map(m => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={methodId === m.id}
-              className={`${s.methodBtn} ${methodId === m.id ? s.methodActive : ''}`}
-              onClick={() => setMethodId(m.id)}
-            >
-              <span className={s.methodEmoji}>{m.emoji}</span>
-              <div className={s.methodBody}>
-                <div className={s.methodName}>{m.name}</div>
-                <div className={s.methodDesc}>{m.desc}</div>
-                <div className={s.methodMeta}>
-                  <span>⏱️ {m.duration}</span>
-                  <span className={`${s.methodDiff} ${s[`diff_${m.difficulty}`]}`}>
-                    {m.difficulty === 'easy' ? '쉬움' : m.difficulty === 'medium' ? '보통' : '어려움'}
-                  </span>
-                  <span className={s.methodAccuracy}>정확도 {m.accuracy}</span>
+        {/* 측정 방법 — 한 줄 버튼 3×2 + 고른 방법 설명 한 줄 */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.secLabel} id="vo2-method-label">측정 방법</span>
+            <span className={s.secMeta}>
+              {currentMethod.duration} · <span className={s[`diffText_${currentMethod.difficulty}`]}>{DIFF_LABEL[currentMethod.difficulty]}</span> · 정확도 {currentMethod.accuracy}
+            </span>
+          </div>
+          <div className={s.methodGrid} role="group" aria-labelledby="vo2-method-label">
+            {METHODS.map(m => (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={methodId === m.id}
+                className={`${s.methodBtn} ${methodId === m.id ? s.methodActive : ''}`}
+                onClick={() => setMethodId(m.id)}
+              >
+                {METHOD_SHORT[m.id]}
+              </button>
+            ))}
+          </div>
+          <p className={s.methodLine}><strong>{currentMethod.name}</strong> — {currentMethod.desc}</p>
+        </div>
+
+        {/* 방법별 측정값 */}
+        <div className={s.sec}>
+          {methodId === 'cooper' && (
+            <div className={s.field}>
+              <label htmlFor="vo2-cooper">12분 동안 달린 거리</label>
+              <NumInput id="vo2-cooper" value={cooperDistM} onChange={setCooperDistM} min={500} max={5000} step={50} unit="m" />
+              <p className={s.hint}>트랙 400m 기준 6바퀴 = 2,400m. 일반 성인 평균 2,100~2,400m.</p>
+            </div>
+          )}
+
+          {methodId === 'mile1_5' && (
+            <div className={s.field}>
+              <label htmlFor="vo2-mile-min">2.4km(1.5마일) 완주 시간</label>
+              <div className={s.timeRow}>
+                <NumInput id="vo2-mile-min" value={mile15Min} onChange={setMile15Min} min={5} max={30} step={1} unit="분" ariaLabel="1.5마일 완주 분" />
+                <NumInput value={mile15Sec} onChange={setMile15Sec} min={0} max={59} step={1} unit="초" ariaLabel="1.5마일 완주 초" />
+              </div>
+              <p className={s.hint}>미군 표준: 남성 14분·여성 17분. 일반 성인 13~18분.</p>
+            </div>
+          )}
+
+          {methodId === 'rockport' && (
+            <>
+              <div className={s.field}>
+                <label htmlFor="vo2-rock-min">1마일(1.6km) 빠르게 걷기 시간</label>
+                <div className={s.timeRow}>
+                  <NumInput id="vo2-rock-min" value={rockportMin} onChange={setRockportMin} min={8} max={30} step={1} unit="분" ariaLabel="걷기 분" />
+                  <NumInput value={rockportSec} onChange={setRockportSec} min={0} max={59} step={1} unit="초" ariaLabel="걷기 초" />
                 </div>
               </div>
-            </button>
-          ))}
-        </div>
-      </div>
+              <div className={s.field} style={{ marginTop: 10 }}>
+                <label htmlFor="vo2-rock-hr">도착 직후 심박수</label>
+                <NumInput id="vo2-rock-hr" value={rockportHR} onChange={setRockportHR} min={80} max={200} step={1} unit="bpm" />
+              </div>
+              <p className={s.hint}>
+                측정 직후 손목·목 동맥에서 15초 카운트 × 4. 일반 도착 직후 HR: 120~170 bpm.
+              </p>
+            </>
+          )}
 
-      {/* ── 3. 방법별 입력 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>{currentMethod.emoji} {currentMethod.name} — 측정값 입력</div>
-
-        {methodId === 'cooper' && (
-          <div className={s.singleField}>
-            <label>12분 동안 달린 거리</label>
-            <NumInput value={cooperDistM} onChange={setCooperDistM} min={500} max={5000} step={50} unit="m" ariaLabel="12분 동안 달린 거리" />
-            <p className={s.fieldHint}>
-              💡 트랙 400m 기준 6바퀴 = 2,400m. 일반 성인 평균 2,100~2,400m.
-            </p>
-          </div>
-        )}
-
-        {methodId === 'mile1_5' && (
-          <div className={s.singleField}>
-            <label>2.4km(1.5마일) 완주 시간</label>
-            <div className={s.timeRow}>
-              <NumInput value={mile15Min} onChange={setMile15Min} min={5} max={30} step={1} unit="분" ariaLabel="1.5마일 완주 분" />
-              <NumInput value={mile15Sec} onChange={setMile15Sec} min={0} max={59} step={1} unit="초" ariaLabel="1.5마일 완주 초" />
-            </div>
-            <p className={s.fieldHint}>
-              💡 미군 표준: 남성 14분·여성 17분. 일반 성인 13~18분.
-            </p>
-          </div>
-        )}
-
-        {methodId === 'rockport' && (
-          <>
+          {methodId === 'queens' && (
             <div className={s.field}>
-              <label>1마일(1.6km) 빠르게 걷기 시간</label>
-              <div className={s.timeRow}>
-                <NumInput value={rockportMin} onChange={setRockportMin} min={8} max={30} step={1} unit="분" ariaLabel="걷기 분" />
-                <NumInput value={rockportSec} onChange={setRockportSec} min={0} max={59} step={1} unit="초" ariaLabel="걷기 초" />
-              </div>
+              <label htmlFor="vo2-queens">스텝 종료 5초 후 ~ 20초 측정 심박수</label>
+              <NumInput id="vo2-queens" value={queensHR} onChange={setQueensHR} min={100} max={200} step={1} unit="bpm" />
+              <p className={s.hint}>
+                41cm 높이 스텝 박스(또는 의자). 남성 24회/분, 여성 22회/분, 3분간 일정 박자.
+                종료 직후 5초 쉬고 15초 동안 심박 카운트 × 4.
+              </p>
             </div>
-            <div className={s.field} style={{ marginTop: 10 }}>
-              <label>도착 직후 심박수 (15초 동안 측정 × 4)</label>
-              <NumInput value={rockportHR} onChange={setRockportHR} min={80} max={200} step={1} unit="bpm" ariaLabel="도착 직후 심박수" />
-            </div>
-            <p className={s.fieldHint}>
-              💡 측정 직후 손목·목 동맥에서 15초 카운트 × 4. 일반 도착 직후 HR: 120~170 bpm.
-            </p>
-          </>
-        )}
+          )}
 
-        {methodId === 'queens' && (
-          <div className={s.singleField}>
-            <label>스텝 종료 5초 후 ~ 20초 측정 심박수</label>
-            <NumInput value={queensHR} onChange={setQueensHR} min={100} max={200} step={1} unit="bpm" ariaLabel="스텝 종료 후 심박수" />
-            <p className={s.fieldHint}>
-              💡 41cm 높이 스텝 박스(또는 의자). 남성 24회/분, 여성 22회/분, 3분간 일정 박자.
-              종료 직후 5초 쉬고 15초 동안 심박 카운트 × 4.
-            </p>
-          </div>
-        )}
-
-        {methodId === 'norway' && (
-          <>
-            <div className={s.norwayGrid}>
-              <div className={s.field}>
-                <label>허리둘레 (cm)</label>
-                <NumInput value={waistCm} onChange={setWaistCm} min={50} max={150} step={1} unit="cm" ariaLabel="허리둘레" />
+          {methodId === 'norway' && (
+            <>
+              <div className={s.norwayGrid}>
+                <div className={s.field}>
+                  <label htmlFor="vo2-waist">허리둘레</label>
+                  <NumInput id="vo2-waist" value={waistCm} onChange={setWaistCm} min={50} max={150} step={1} unit="cm" />
+                </div>
+                <div className={s.field}>
+                  <label htmlFor="vo2-rest-n">안정시 심박수</label>
+                  <NumInput id="vo2-rest-n" value={hrRest} onChange={setHrRest} min={40} max={120} step={1} unit="bpm" />
+                </div>
               </div>
-              <div className={s.field}>
-                <label>안정시 심박수 (아침 기상 직후)</label>
-                <NumInput value={hrRest} onChange={setHrRest} min={40} max={120} step={1} unit="bpm" ariaLabel="안정시 심박수" />
-              </div>
+              <p className={s.hint}>안정시 심박수는 아침 기상 직후. 허리둘레는 평형호흡 끝 배꼽 위 측정.</p>
+
+              <div className={s.subLabel} style={{ marginTop: 14 }}>운동 활동 수준 (PA Index)</div>
+
+              <PAField
+                label="운동 빈도"
+                options={PA_FREQ_LABELS}
+                value={paFreq}
+                onChange={(v) => setPaFreq(v as 0 | 1 | 2 | 3)}
+              />
+              <PAField
+                label="운동 강도"
+                options={PA_INTENSITY_LABELS}
+                value={paIntensity}
+                onChange={(v) => setPaIntensity(v as 0 | 1 | 2 | 3)}
+              />
+              <PAField
+                label="1회 운동 시간"
+                options={PA_DURATION_LABELS}
+                value={paDuration}
+                onChange={(v) => setPaDuration(v as 0 | 1 | 2 | 3)}
+              />
+
+              <p className={s.hint}>NTNU(노르웨이과학기술대) 연구 — 운동 없이도 일상 데이터로 추정.</p>
+            </>
+          )}
+
+          {methodId === 'hrr' && (
+            <div className={s.field}>
+              <label htmlFor="vo2-rest-h">안정시 심박수 (아침 기상 직후)</label>
+              <NumInput id="vo2-rest-h" value={hrRest} onChange={setHrRest} min={40} max={120} step={1} unit="bpm" />
+              <p className={s.hint}>
+                아침에 눈 뜬 뒤 일어나기 전 1분간 측정. 일반인 60~80, 운동인 50~60, 엘리트 35~50.
+                가장 간단하지만 <strong>정확도는 낮음</strong> — 참고용으로만 활용.
+              </p>
             </div>
-
-            <div className={s.subLabel} style={{ marginTop: 14 }}>운동 활동 수준 (PA Index)</div>
-
-            <PAField
-              label="운동 빈도"
-              options={PA_FREQ_LABELS}
-              value={paFreq}
-              onChange={(v) => setPaFreq(v as 0 | 1 | 2 | 3)}
-            />
-            <PAField
-              label="운동 강도"
-              options={PA_INTENSITY_LABELS}
-              value={paIntensity}
-              onChange={(v) => setPaIntensity(v as 0 | 1 | 2 | 3)}
-            />
-            <PAField
-              label="1회 운동 시간"
-              options={PA_DURATION_LABELS}
-              value={paDuration}
-              onChange={(v) => setPaDuration(v as 0 | 1 | 2 | 3)}
-            />
-
-            <p className={s.fieldHint}>
-              💡 NTNU(노르웨이과학기술대) 연구 — 운동 없이도 일상 데이터로 추정.
-              허리둘레는 평형호흡 끝 배꼽 위 측정.
-            </p>
-          </>
-        )}
-
-        {methodId === 'hrr' && (
-          <div className={s.singleField}>
-            <label>안정시 심박수 (아침 기상 직후)</label>
-            <NumInput value={hrRest} onChange={setHrRest} min={40} max={120} step={1} unit="bpm" ariaLabel="안정시 심박수" />
-            <p className={s.fieldHint}>
-              💡 아침에 눈 뜬 뒤 일어나기 전 1분간 측정. 일반인 60~80, 운동인 50~60, 엘리트 35~50.
-              <br />
-              ⚠️ 가장 간단하지만 <strong>정확도는 낮음</strong> — 참고용으로만 활용.
-            </p>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* ── 4. 결과 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status" aria-live="polite">
-        <div className={s.heroLabel}>예상 VO₂ Max</div>
-        <div className={s.heroRow}>
-          <span className={s.heroNum} style={{ color: levelMeta?.color ?? 'var(--accent)' }}>
-            {vo2 > 0 ? <RollingNumber value={vo2.toFixed(1)} /> : '—'}
-          </span>
-          <span className={s.heroUnit}>mL/kg/min</span>
-        </div>
-        {levelMeta && (
-          <div className={s.heroGrade}
-            style={{ background: `${levelMeta.color}1A`, color: levelMeta.color, borderColor: `${levelMeta.color}55` }}>
-            {levelMeta.label} — {levelMeta.desc}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status" aria-live="polite">
+          <div className={s.heroLabel}>예상 VO₂ Max</div>
+          <div className={s.heroRow}>
+            <span className={s.heroNum} style={{ color: levelMeta?.color ?? 'var(--accent)' }}>
+              {vo2 > 0 ? <RollingNumber value={vo2.toFixed(1)} /> : '—'}
+            </span>
+            <span className={s.heroUnit}>mL/kg/min</span>
           </div>
-        )}
-        <div className={s.heroMethod}>
-          {currentMethod.emoji} {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
+          {levelMeta && (
+            <div className={s.heroGrade}
+              style={{ background: `color-mix(in srgb, ${levelMeta.color} 10%, transparent)`, color: levelMeta.color, borderColor: `color-mix(in srgb, ${levelMeta.color} 33%, transparent)` }}>
+              {levelMeta.label} — {levelMeta.desc}
+            </div>
+          )}
+          <div className={s.heroMethod}>
+            {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* ── 5. 비슷한 연령대 비교 — 가로 5분할 차트 ── */}
       {vo2 > 0 && (
@@ -383,7 +383,7 @@ export default function VO2MaxClient() {
             </div>
           </div>
           <p className={s.fieldHint}>
-            ⚠️ Daniels VDOT 공식 기반 추정 — 실제 페이스는 훈련량·환경·전략에 따라 달라집니다.
+            Daniels VDOT 공식 기반 추정 — 실제 페이스는 훈련량·환경·전략에 따라 달라집니다.
             실제 레이스 기록 기반 정밀 예측(3공식 평균·환경/연령 보정·목표 역산)은{' '}
             <Link href="/tools/sports/race-predictor" style={{ color: 'var(--accent)' }}>마라톤 기록 계산기</Link>에서 확인하세요.
           </p>
@@ -396,11 +396,11 @@ export default function VO2MaxClient() {
           <div className={s.cardLabel}>강도별 트레이닝 페이스</div>
           <div className={s.paceGrid}>
             {[
-              { id: 'E', name: 'Easy (회복)', desc: '대화 가능. 70~75% HRmax', sec: paces.E, color: '#059669' },
-              { id: 'M', name: '마라톤',       desc: '풀코스 race pace',         sec: paces.M, color: '#0891B2' },
-              { id: 'T', name: 'Threshold (역치)', desc: '1시간 race pace · 20~40분', sec: paces.T, color: '#A16207' },
-              { id: 'I', name: 'Interval',     desc: 'VO₂max 자극 · 3~5분 반복',  sec: paces.I, color: '#EA580C' },
-              { id: 'R', name: 'Repetition',   desc: '스피드 · 200~600m 반복',    sec: paces.R, color: '#DC2626' },
+              { id: 'E', name: 'Easy (회복)', desc: '대화 가능. 70~75% HRmax', sec: paces.E, color: 'var(--emerald-600)' },
+              { id: 'M', name: '마라톤',       desc: '풀코스 race pace',         sec: paces.M, color: 'var(--cyan-600)' },
+              { id: 'T', name: 'Threshold (역치)', desc: '1시간 race pace · 20~40분', sec: paces.T, color: 'var(--yellow-700)' },
+              { id: 'I', name: 'Interval',     desc: 'VO₂max 자극 · 3~5분 반복',  sec: paces.I, color: 'var(--orange-600)' },
+              { id: 'R', name: 'Repetition',   desc: '스피드 · 200~600m 반복',    sec: paces.R, color: 'var(--red-600)' },
             ].map(p => (
               <div key={p.id} className={s.paceRow}
                 style={{ borderLeftColor: p.color }}>
@@ -424,7 +424,7 @@ export default function VO2MaxClient() {
             <div key={i} className={s.improveCard}>
               <div className={s.improveTitle}>{t.title}</div>
               <p className={s.improveDesc}>{t.desc}</p>
-              <div className={s.improveWeeks}>📈 {t.weeks}</div>
+              <div className={s.improveWeeks}>{t.weeks}</div>
             </div>
           ))}
         </div>
@@ -434,7 +434,8 @@ export default function VO2MaxClient() {
 }
 
 /* ─── 숫자 입력 (모바일 친화) ─── */
-function NumInput({ value, onChange, min, max, step, unit, ariaLabel }: {
+function NumInput({ id, value, onChange, min, max, step, unit, ariaLabel }: {
+  id?: string
   value: number
   onChange: (v: number) => void
   min: number
@@ -446,9 +447,10 @@ function NumInput({ value, onChange, min, max, step, unit, ariaLabel }: {
   return (
     <div className={s.numInputWrap}>
       <input
+        id={id}
         type="number"
         inputMode="decimal"
-        aria-label={ariaLabel ?? unit}
+        aria-label={ariaLabel ?? (id ? undefined : unit)}
         min={min}
         max={max}
         step={step}

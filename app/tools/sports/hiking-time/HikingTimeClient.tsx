@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import styles from './hiking-time.module.css'
 import {
   type CalcInputs, type TimelineStep,
@@ -12,6 +13,7 @@ import {
   calculate, buildTimeline, monthlySeoulSunset,
   fmtHHMM, fmtDuration, parseHHMM,
 } from './hikingUtils'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:hiking-time:v1'
 
@@ -37,6 +39,8 @@ export default function HikingTimeClient() {
   const [mounted, setMounted] = useState(false)
   // 일몰을 사용자가 직접 입력했는지 — 아니면 매번 이번 달 서울 평균으로 채운다
   const [sunsetUserSet, setSunsetUserSet] = useState(false)
+  // 세부 조건(지형·배낭·인원·휴식) 접힘 — 복원한 값이 기본값과 다르면 펼쳐 둔다
+  const [condOpen, setCondOpen] = useState(false)
 
   /* localStorage 복원 — 손상·변조 방어 (무검증 spread 시 NaN 결과 가능) */
   useEffect(() => {
@@ -74,6 +78,8 @@ export default function HikingTimeClient() {
           }
           // eslint-disable-next-line react-hooks/set-state-in-effect
           setInputs(safe)
+          if (safe.terrain !== DEFAULT_INPUTS.terrain || safe.pack !== DEFAULT_INPUTS.pack
+            || safe.group !== DEFAULT_INPUTS.group || safe.restMode !== DEFAULT_INPUTS.restMode) setCondOpen(true)
         }
       }
     } catch { /* ignore */ }
@@ -112,12 +118,17 @@ export default function HikingTimeClient() {
 
   /* 안전도 텍스트 */
   const safetyMessage = result.isDanger
-    ? `🚨 일몰(${inputs.sunsetTime}) 이후 도착 — 야간 산행 위험!`
+    ? `일몰(${inputs.sunsetTime}) 이후 도착 — 야간 산행 위험!`
     : result.isRisky
-      ? `⚠️ 일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이후 도착 — 헤드랜턴 필수`
+      ? `일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이후 도착 — 헤드랜턴 필수`
       : `✓ 일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이전 도착 — 안전`
 
   const activePresetData = activePreset ? MOUNTAINS.find((m) => m.id === activePreset) : null
+  const fitnessDef = FITNESS.find((f) => f.id === inputs.fitness) ?? FITNESS[1]
+  const terrainDef = TERRAIN.find((t) => t.id === inputs.terrain) ?? TERRAIN[1]
+  const packDef    = PACK.find((p) => p.id === inputs.pack) ?? PACK[0]
+  const groupDef   = GROUP.find((g) => g.id === inputs.group) ?? GROUP[0]
+  const weatherDef = WEATHER.find((w) => w.id === inputs.weather) ?? WEATHER[0]
 
   return (
     <div className={styles.wrap}>
@@ -139,10 +150,14 @@ export default function HikingTimeClient() {
         개인 페이스·날씨·등산로 상태에 따라 <strong>±20% 차이</strong> 가능. 일몰 1시간 전 하산을 권장하며, 동계·우천·야간 산행은 경험자만 시도하세요. 응급 상황 시 <strong>119</strong> 즉시 신고 (산림청 산림안전 앱으로 GPS 좌표 전송). 국립공원·도립공원은 계절별 입산 시간 제한이 있으니 사전 확인 필수.
       </Disclaimer>
 
-      {/* ════════ 1. 한국 100대 명산 프리셋 ════════ */}
-      <section>
-        <p className={styles.label}>한국 100대 명산 프리셋 ({MOUNTAINS.length}개)</p>
-        <div className={styles.regionTabs}>
+      {/* ════════ 1. 코스 — 명산 프리셋 + 거리·표고차 (휴대폰 입력 줄이기 2026-12: 산 카드 10장 한 열 → 한 줄 이름 칩 + 고른 산 한 줄) ════════ */}
+      <div className={styles.inputs}>
+      <section className={styles.inCard}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="hk-mt-label">한국 100대 명산 프리셋</span>
+          <span className={styles.secMeta}>{MOUNTAINS.length}곳</span>
+        </div>
+        <div className={styles.regionTabs} role="group" aria-label="지역">
           {REGIONS.map((r) => (
             <button key={r} type="button" aria-pressed={region === r}
               className={`${styles.regionTab} ${region === r ? styles.regionTabActive : ''}`}
@@ -151,245 +166,259 @@ export default function HikingTimeClient() {
             </button>
           ))}
         </div>
-        <div className={styles.mountainGrid}>
+        <div className={styles.mountainChips} role="group" aria-labelledby="hk-mt-label">
           {filteredMountains.map((m) => (
             <button key={m.id} type="button" aria-pressed={activePreset === m.id}
-              className={`${styles.mountainCard} ${activePreset === m.id ? styles.mountainCardActive : ''}`}
+              className={`${styles.mountainChip} ${activePreset === m.id ? styles.mountainChipActive : ''}`}
               onClick={() => applyPreset(m.id)}>
-              <div className={styles.mountainHead}>
-                <span className={styles.mountainName}>{m.name}</span>
-                <span className={`${styles.diffBadge} ${styles[`diff_${m.difficulty}`]}`}>{m.difficulty}</span>
-              </div>
-              <p className={styles.mountainStats}>
-                <span>📏 {m.distanceKm}km</span>
-                <span>📈 +{m.elevGainM}m</span>
-                <span>⏱️ {m.baseHours}h</span>
-              </p>
-              <p className={styles.mountainDesc}>{m.description}</p>
+              {m.name}
             </button>
           ))}
         </div>
-        {activePresetData && (
-          <div className={styles.presetTip}>
-            <strong>{activePresetData.name}</strong>
-            <span>· 거리 {activePresetData.distanceKm}km · 표고차 +{activePresetData.elevGainM}m / -{activePresetData.elevLossM}m · {activePresetData.difficulty} · 표준 {activePresetData.baseHours}시간</span>
-            <span className={styles.presetTipNote}>※ 표준 시간은 이 산의 <strong>지형 난이도({activePresetData.difficulty})가 반영된</strong> 일반 페이스 추정입니다. 아래 체력·지형·날씨 보정은 본인 조건에 맞춰 추가로 조정하세요.</span>
-          </div>
+        {activePresetData ? (
+          <p className={styles.presetLine}>
+            <span className={`${styles.diffBadge} ${styles[`diff_${activePresetData.difficulty}`]}`}>{activePresetData.difficulty}</span>
+            <span className={styles.presetStats}>{activePresetData.distanceKm}km · +{activePresetData.elevGainM}m / −{activePresetData.elevLossM}m · 표준 {activePresetData.baseHours}시간</span>
+            <span className={styles.presetDesc}>{activePresetData.description}</span>
+          </p>
+        ) : (
+          <p className={styles.presetLine}><span className={styles.presetDesc}>산을 고르면 거리·표고차가 채워집니다.</span></p>
         )}
+
+        <div className={styles.sec}>
+          <span className={styles.secLabel}>거리 · 표고차</span>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <span>거리</span>
+              <span className={styles.headInput}>
+                <NumField min={1} max={50} inputMode="decimal"
+                  ariaLabel="거리 직접 입력 (km)" value={inputs.distanceKm}
+                  onCommit={(v) => update('distanceKm', v)}
+                  className={styles.headNumber} />
+                <span className={styles.headUnit}>km</span>
+              </span>
+            </div>
+            <input type="range" min={1} max={50} step={0.5} value={inputs.distanceKm}
+              aria-label="거리 (km)" aria-valuetext={`${inputs.distanceKm.toFixed(1)}km`}
+              onChange={(e) => update('distanceKm', +e.target.value)} className={styles.slider} />
+          </div>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <span>오르막 표고차</span>
+              <span className={styles.headInput}>
+                <NumField min={0} max={2000} inputMode="numeric"
+                  ariaLabel="오르막 표고차 직접 입력 (m)" value={inputs.elevGainM}
+                  onCommit={(v) => update('elevGainM', v)}
+                  className={styles.headNumber} />
+                <span className={styles.headUnit}>m</span>
+              </span>
+            </div>
+            <input type="range" min={0} max={2000} step={10} value={inputs.elevGainM}
+              aria-label="오르막 표고차 (m)" aria-valuetext={`${inputs.elevGainM}m`}
+              onChange={(e) => update('elevGainM', +e.target.value)} className={styles.slider} />
+          </div>
+          <div className={styles.sliderRow}>
+            <div className={styles.sliderHead}>
+              <span>내리막 표고차</span>
+              <span className={styles.headInput}>
+                <NumField min={0} max={2000} inputMode="numeric"
+                  ariaLabel="내리막 표고차 직접 입력 (m)" value={inputs.elevLossM}
+                  onCommit={(v) => update('elevLossM', v)}
+                  className={styles.headNumber} />
+                <span className={styles.headUnit}>m</span>
+              </span>
+            </div>
+            <input type="range" min={0} max={2000} step={10} value={inputs.elevLossM}
+              aria-label="내리막 표고차 (m)" aria-valuetext={`${inputs.elevLossM}m`}
+              onChange={(e) => update('elevLossM', +e.target.value)} className={styles.slider} />
+          </div>
+        </div>
       </section>
 
-      {/* ════════ 2. 입력 영역 ════════ */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>거리 · 표고차 (수동 입력 가능)</p>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>거리</span>
-            <span className={styles.headInput}>
-              <NumField min={1} max={50} inputMode="decimal"
-                ariaLabel="거리 직접 입력 (km)" value={inputs.distanceKm}
-                onCommit={(v) => update('distanceKm', v)}
-                className={styles.headNumber} />
-              <span className={styles.headUnit}>km</span>
-            </span>
-          </div>
-          <input type="range" min={1} max={50} step={0.5} value={inputs.distanceKm}
-            aria-label="거리 (km)" aria-valuetext={`${inputs.distanceKm.toFixed(1)}km`}
-            onChange={(e) => update('distanceKm', +e.target.value)} className={styles.slider} />
+      {/* ════════ 2. 조건 — 체력·날씨·시각 (자주 바꾸는 것), 지형·배낭·인원·휴식은 접어 둠 ════════ */}
+      <section className={styles.inCard}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="hk-fit-label">체력 등급</span>
+          <b className={styles.secValue}>×{fitnessDef.factor.toFixed(2)}</b>
         </div>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>오르막 표고차</span>
-            <span className={styles.headInput}>
-              <NumField min={0} max={2000} inputMode="numeric"
-                ariaLabel="오르막 표고차 직접 입력 (m)" value={inputs.elevGainM}
-                onCommit={(v) => update('elevGainM', v)}
-                className={styles.headNumber} />
-              <span className={styles.headUnit}>m</span>
-            </span>
-          </div>
-          <input type="range" min={0} max={2000} step={10} value={inputs.elevGainM}
-            aria-label="오르막 표고차 (m)" aria-valuetext={`${inputs.elevGainM}m`}
-            onChange={(e) => update('elevGainM', +e.target.value)} className={styles.slider} />
-        </div>
-        <div className={styles.sliderRow}>
-          <div className={styles.sliderHead}>
-            <span>내리막 표고차</span>
-            <span className={styles.headInput}>
-              <NumField min={0} max={2000} inputMode="numeric"
-                ariaLabel="내리막 표고차 직접 입력 (m)" value={inputs.elevLossM}
-                onCommit={(v) => update('elevLossM', v)}
-                className={styles.headNumber} />
-              <span className={styles.headUnit}>m</span>
-            </span>
-          </div>
-          <input type="range" min={0} max={2000} step={10} value={inputs.elevLossM}
-            aria-label="내리막 표고차 (m)" aria-valuetext={`${inputs.elevLossM}m`}
-            onChange={(e) => update('elevLossM', +e.target.value)} className={styles.slider} />
-        </div>
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>체력 등급</p>
-        <div className={styles.pillRow}>
+        <div className={`${styles.optGrid} ${styles.optGrid4}`} role="group" aria-labelledby="hk-fit-label">
           {FITNESS.map((f) => (
             <button key={f.id} type="button" aria-pressed={inputs.fitness === f.id}
-              className={`${styles.pill} ${inputs.fitness === f.id ? styles.pillActive : ''}`}
+              className={`${styles.optBtn} ${inputs.fitness === f.id ? styles.optBtnActive : ''}`}
               onClick={() => update('fitness', f.id as FitnessLevel)}
               title={f.desc}>
               {f.label}
-              <span className={styles.pillSub}>×{f.factor.toFixed(2)}</span>
             </button>
           ))}
         </div>
-        <p className={styles.note}>{FITNESS.find((f) => f.id === inputs.fitness)?.desc}</p>
-      </section>
+        <p className={styles.optNote}>{fitnessDef.desc}</p>
 
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>지형 유형</p>
-        <div className={styles.pillRow}>
-          {TERRAIN.map((t) => (
-            <button key={t.id} type="button" aria-pressed={inputs.terrain === t.id}
-              className={`${styles.pill} ${inputs.terrain === t.id ? styles.pillActive : ''}`}
-              onClick={() => update('terrain', t.id as TerrainType)}>
-              {t.label}
-              <span className={styles.pillSub}>×{t.factor.toFixed(2)}</span>
-            </button>
-          ))}
-        </div>
-        <p className={styles.note}>{TERRAIN.find((t) => t.id === inputs.terrain)?.desc}</p>
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>배낭 무게</p>
-        <div className={styles.pillRow}>
-          {PACK.map((p) => (
-            <button key={p.id} type="button" aria-pressed={inputs.pack === p.id}
-              className={`${styles.pill} ${inputs.pack === p.id ? styles.pillActive : ''}`}
-              onClick={() => update('pack', p.id as PackWeight)}>
-              {p.label} {p.weightKg}kg
-              <span className={styles.pillSub}>×{p.factor.toFixed(2)}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>그룹 인원</p>
-        <div className={styles.pillRow}>
-          {GROUP.map((g) => (
-            <button key={g.id} type="button" aria-pressed={inputs.group === g.id}
-              className={`${styles.pill} ${inputs.group === g.id ? styles.pillActive : ''}`}
-              onClick={() => update('group', g.id as GroupType)}>
-              {g.label}
-              <span className={styles.pillSub}>×{g.factor.toFixed(2)}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>계절·날씨</p>
-        <div className={styles.pillRow}>
-          {WEATHER.map((w) => (
-            <button key={w.id} type="button" aria-pressed={inputs.weather === w.id}
-              className={`${styles.pill} ${inputs.weather === w.id ? styles.pillActive : ''}`}
-              onClick={() => update('weather', w.id as WeatherType)}>
-              {w.label}
-              <span className={styles.pillSub}>×{w.factor.toFixed(2)}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>시작·일몰 시각</p>
-        <div className={styles.timeRow}>
-          <div className={styles.timeInputBlock}>
-            <label htmlFor="hiking-time-time">출발 시각</label>
-            <input id="hiking-time-time" type="time" className={styles.timeInput}
-              value={inputs.startTime}
-              onChange={(e) => update('startTime', e.target.value)} />
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <span className={styles.secLabel} id="hk-wx-label">계절·날씨</span>
+            <b className={styles.secValue}>×{weatherDef.factor.toFixed(2)}</b>
           </div>
-          <div className={styles.timeInputBlock}>
-            <label htmlFor="hiking-time-time-2">일몰 시각</label>
-            <input id="hiking-time-time-2" type="time" className={styles.timeInput}
-              value={inputs.sunsetTime}
-              onChange={(e) => { update('sunsetTime', e.target.value); setSunsetUserSet(true) }} />
-          </div>
-        </div>
-        <p className={styles.note}>
-          {sunsetUserSet ? '직접 입력한 일몰 시각을 씁니다.' : '일몰 시각은 이번 달 서울 평균값(추정)으로 채워 둡니다.'}
-          {' '}정확한 값은 네이버에서 &quot;[지역명] 일몰&quot; 검색 후 입력하거나 아래 안전 가이드의 월별 평균표를 참고하세요.
-          {sunsetUserSet && (
-            <>
-              {' '}
-              <button type="button" className={styles.linkBtn}
-                onClick={() => { setSunsetUserSet(false); setInputs((prev) => ({ ...prev, sunsetTime: monthlySeoulSunset(new Date()) })) }}>
-                이번 달 평균으로 되돌리기
+          <div className={`${styles.optGrid} ${styles.optGrid5}`} role="group" aria-labelledby="hk-wx-label">
+            {WEATHER.map((w) => (
+              <button key={w.id} type="button" aria-pressed={inputs.weather === w.id}
+                className={`${styles.optBtn} ${inputs.weather === w.id ? styles.optBtnActive : ''}`}
+                onClick={() => update('weather', w.id as WeatherType)}>
+                {w.label}
               </button>
-            </>
-          )}
-        </p>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.sec}>
+          <div className={styles.timeRow}>
+            <div className={styles.timeInputBlock}>
+              <label htmlFor="hiking-time-time">출발 시각</label>
+              <input id="hiking-time-time" type="time" className={styles.timeInput}
+                value={inputs.startTime}
+                onChange={(e) => update('startTime', e.target.value)} />
+            </div>
+            <div className={styles.timeInputBlock}>
+              <label htmlFor="hiking-time-time-2">일몰 시각</label>
+              <input id="hiking-time-time-2" type="time" className={styles.timeInput}
+                value={inputs.sunsetTime}
+                onChange={(e) => { update('sunsetTime', e.target.value); setSunsetUserSet(true) }} />
+            </div>
+          </div>
+          {/* 정확한 일몰 시각 찾는 법(한국천문연구원·'[지역명] 일몰' 검색)은 결과 아래 월별 일출·일몰 표의 안내에 있다 */}
+          <p className={styles.optNote}>
+            {sunsetUserSet ? '직접 입력한 일몰 시각을 씁니다.' : '일몰은 이번 달 서울 평균(추정)으로 채워 둡니다.'}
+            {sunsetUserSet && (
+              <>
+                {' '}
+                <button type="button" className={styles.linkBtn}
+                  onClick={() => { setSunsetUserSet(false); setInputs((prev) => ({ ...prev, sunsetTime: monthlySeoulSunset(new Date()) })) }}>
+                  이번 달 평균으로 되돌리기
+                </button>
+              </>
+            )}
+          </p>
+        </div>
       </section>
 
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>휴식 시간</p>
-        <div className={styles.pillRow}>
-          <button type="button" aria-pressed={inputs.restMode === 'auto'}
-            className={`${styles.pill} ${inputs.restMode === 'auto' ? styles.pillActive : ''}`}
-            onClick={() => update('restMode', 'auto')}>
-            자동 (50분 보행 + 10분 휴식)
-          </button>
-          <button type="button" aria-pressed={inputs.restMode === 'manual'}
-            className={`${styles.pill} ${inputs.restMode === 'manual' ? styles.pillActive : ''}`}
-            onClick={() => update('restMode', 'manual')}>
-            수동 입력
-          </button>
-        </div>
-        {inputs.restMode === 'manual' && (
-          <div className={styles.numberRow} style={{ marginTop: 10 }}>
-            <label htmlFor="hiking-time-time-3">총 휴식 시간 (분)</label>
-            <NumField id="hiking-time-time-3" min={0} max={300} inputMode="numeric"
-              className={styles.smallNumber}
-              value={inputs.manualRestMin}
-              onCommit={(v) => update('manualRestMin', v)}
-            />
-            <span>분</span>
+      <details className="ui-opts" open={condOpen} onToggle={(e) => setCondOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">세부 조건</span>
+          <span className="ui-optsV">지형 <b>{terrainDef.label}</b> · 배낭 <b>{packDef.label} {packDef.weightKg}kg</b> · <b>{groupDef.label}</b> · 휴식 <b>{inputs.restMode === 'auto' ? '자동' : `${inputs.manualRestMin}분`}</b></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.optSec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="hk-ter-label">지형 유형</span>
+              <b className={styles.secValue}>×{terrainDef.factor.toFixed(2)}</b>
+            </div>
+            <div className={`${styles.optGrid} ${styles.optGrid3}`} role="group" aria-labelledby="hk-ter-label">
+              {TERRAIN.map((t) => (
+                <button key={t.id} type="button" aria-pressed={inputs.terrain === t.id}
+                  className={`${styles.optBtn} ${inputs.terrain === t.id ? styles.optBtnActive : ''}`}
+                  onClick={() => update('terrain', t.id as TerrainType)}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <p className={styles.optNote}>{terrainDef.desc}</p>
           </div>
-        )}
-      </section>
+
+          <div className={styles.optSec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="hk-pack-label">배낭 무게</span>
+              <b className={styles.secValue}>×{packDef.factor.toFixed(2)}</b>
+            </div>
+            <div className={`${styles.optGrid} ${styles.optGrid3}`} role="group" aria-labelledby="hk-pack-label">
+              {PACK.map((p) => (
+                <button key={p.id} type="button" aria-pressed={inputs.pack === p.id}
+                  className={`${styles.optBtn} ${inputs.pack === p.id ? styles.optBtnActive : ''}`}
+                  onClick={() => update('pack', p.id as PackWeight)}>
+                  {p.label} {p.weightKg}kg
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.optSec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="hk-grp-label">그룹 인원</span>
+              <b className={styles.secValue}>×{groupDef.factor.toFixed(2)}</b>
+            </div>
+            <div className={`${styles.optGrid} ${styles.optGrid3}`} role="group" aria-labelledby="hk-grp-label">
+              {GROUP.map((g) => (
+                <button key={g.id} type="button" aria-pressed={inputs.group === g.id}
+                  className={`${styles.optBtn} ${inputs.group === g.id ? styles.optBtnActive : ''}`}
+                  onClick={() => update('group', g.id as GroupType)}>
+                  {g.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.optSec}>
+            <span className={styles.secLabel} id="hk-rest-label">휴식 시간</span>
+            <div className={styles.restRow} role="group" aria-labelledby="hk-rest-label">
+              <button type="button" aria-pressed={inputs.restMode === 'auto'}
+                className={`${styles.optBtn} ${inputs.restMode === 'auto' ? styles.optBtnActive : ''}`}
+                onClick={() => update('restMode', 'auto')}>
+                자동 (50분 보행 + 10분 휴식)
+              </button>
+              <button type="button" aria-pressed={inputs.restMode === 'manual'}
+                className={`${styles.optBtn} ${inputs.restMode === 'manual' ? styles.optBtnActive : ''}`}
+                onClick={() => update('restMode', 'manual')}>
+                수동 입력
+              </button>
+            </div>
+            {inputs.restMode === 'manual' && (
+              <div className={styles.numberRow} style={{ marginTop: 10 }}>
+                <label htmlFor="hiking-time-time-3">총 휴식 시간 (분)</label>
+                <NumField id="hiking-time-time-3" min={0} max={300} inputMode="numeric"
+                  className={styles.smallNumber}
+                  value={inputs.manualRestMin}
+                  onCommit={(v) => update('manualRestMin', v)}
+                />
+                <span>분</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </details>
+      </div>
 
       {/* ════════ 3. 결과 카드 ════════ */}
       <section>
-        <div role="status" aria-live="polite" className={`${styles.resultMain} ui-receipt ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
-          <div className={styles.resultLeft}>
-            <p className={styles.resultLabel}>총 소요 시간 (한국 표준 기준)</p>
-            <p className={styles.resultBig}><RollingNumber value={fmtDuration(result.totalMin)} /></p>
-            <p className={styles.resultSub}>
-              {mounted
-                ? <>출발 {inputs.startTime} → 도착 <strong>{fmtHHMM(result.arrivalMinutes)}</strong></>
-                : '계산 중…'}
-            </p>
-            <p className={`${styles.safetyMsg} ${result.isDanger ? styles.dangerMsg : result.isRisky ? styles.riskyMsg : styles.safeMsg}`}>
-              {safetyMessage}
-            </p>
+        <ResultBand>
+          <div role="status" aria-live="polite" className={`${styles.resultMain} ui-receipt ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
+            <div className={styles.resultLeft}>
+              <p className={styles.resultLabel}>총 소요 시간 (한국 표준 기준)</p>
+              <p className={styles.resultBig}><RollingNumber value={fmtDuration(result.totalMin)} /></p>
+              <p className={styles.resultSub}>
+                {mounted
+                  ? <>출발 {inputs.startTime} → 도착 <strong>{fmtHHMM(result.arrivalMinutes)}</strong></>
+                  : '계산 중…'}
+              </p>
+              <p className={`${styles.safetyMsg} ${result.isDanger ? styles.dangerMsg : result.isRisky ? styles.riskyMsg : styles.safeMsg}`}>
+                {safetyMessage}
+              </p>
+            </div>
+  
+            <div className={styles.resultBreakdown}>
+              <div>
+                <span>오르막</span>
+                <strong>{fmtDuration(result.selected.ascendMin)}</strong>
+              </div>
+              <div>
+                <span>내리막·평지</span>
+                <strong>{fmtDuration(result.selected.descendMin + result.selected.flatMin)}</strong>
+              </div>
+              <div>
+                <span>휴식</span>
+                <strong>{fmtDuration(result.restMin)}</strong>
+              </div>
+            </div>
           </div>
-
-          <div className={styles.resultBreakdown}>
-            <div>
-              <span>오르막</span>
-              <strong>{fmtDuration(result.selected.ascendMin)}</strong>
-            </div>
-            <div>
-              <span>내리막·평지</span>
-              <strong>{fmtDuration(result.selected.descendMin + result.selected.flatMin)}</strong>
-            </div>
-            <div>
-              <span>휴식</span>
-              <strong>{fmtDuration(result.restMin)}</strong>
-            </div>
-          </div>
-        </div>
+        </ResultBand>
 
         {/* 보정 내역 */}
         <div className={styles.adjustmentsBox}>
@@ -401,6 +430,9 @@ export default function HikingTimeClient() {
               </span>
             ))}
           </div>
+          {activePresetData && (
+            <p className={styles.adjNote}>※ {activePresetData.name}의 표준 {activePresetData.baseHours}시간은 이 산의 <strong>지형 난이도({activePresetData.difficulty})가 반영된</strong> 일반 페이스 추정입니다. 체력·지형·날씨 보정은 본인 조건에 맞춰 추가로 조정하세요.</p>
+          )}
         </div>
 
         {/* 3공식 비교 */}
@@ -448,7 +480,7 @@ export default function HikingTimeClient() {
         {/* 일출·일몰 평균표 */}
         <div className={styles.optionCard}>
           <p className={styles.gapTitle}>월별 일출·일몰 평균 (한국 도시별)</p>
-          <div className={styles.tableWrap}>
+          <div className={`${styles.tableWrap} tableScroll`}>
             <table className={styles.sunTable}>
               <thead>
                 <tr>
@@ -475,7 +507,7 @@ export default function HikingTimeClient() {
 
         {/* 비상 연락 */}
         <div className={styles.emergencyCard}>
-          <p className={styles.gapTitle}>🚨 비상 연락처</p>
+          <p className={styles.gapTitle}>비상 연락처</p>
           <div className={styles.emergencyGrid}>
             <a href="tel:119" className={styles.emergencyItem}>
               <span className={styles.emergencyNum}>119</span>
@@ -486,7 +518,6 @@ export default function HikingTimeClient() {
               <span>국립공원공단 고객센터<br/>(예약·일반 문의, 사고는 119)</span>
             </a>
             <div className={styles.emergencyItem}>
-              <span className={styles.emergencyApp}>📱</span>
               <span>산림청 &quot;산림안전&quot; 앱<br/>(GPS 좌표 신고)</span>
             </div>
           </div>
@@ -504,7 +535,7 @@ export default function HikingTimeClient() {
 
         {/* 비상 대응 */}
         <div className={styles.optionCard}>
-          <p className={styles.gapTitle}>🆘 비상 상황 대응</p>
+          <p className={styles.gapTitle}>비상 상황 대응</p>
           <div className={styles.emergencySteps}>
             {EMERGENCY.map((e, i) => (
               <div key={i} className={styles.emergencyStep}>
@@ -578,7 +609,7 @@ function TimelineSvg({ timeline, sunsetMinutes, startMinutes }: { timeline: Time
           <>
             <line x1={sunsetX} y1={padT-10} x2={sunsetX} y2={H-padB+10} stroke="var(--red-600)" strokeWidth="2" strokeDasharray="4 3" />
             <text x={sunsetX} y={padT-12} fill="var(--red-600)" fontSize="10" textAnchor="middle" fontWeight="700">
-              🌅 일몰 {fmtHHMM(sunsetMinutes)}
+              일몰 {fmtHHMM(sunsetMinutes)}
             </text>
           </>
         )}
@@ -598,7 +629,7 @@ function TimelineSvg({ timeline, sunsetMinutes, startMinutes }: { timeline: Time
                 </text>
               )}
               {step.isSummit && (
-                <text x={x} y={H/2 - 14} fontSize="14" textAnchor="middle">🏔️</text>
+                <text x={x} y={H/2 - 14} fill="var(--text)" fontSize="10" textAnchor="middle" fontWeight="700">정상</text>
               )}
             </g>
           )

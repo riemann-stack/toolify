@@ -42,13 +42,13 @@ const FAQ_LD = [
               { q: '빨래건조지수란 무엇인가요?',
                 a: '기온·습도·바람·햇빛을 종합해 빨래가 얼마나 잘 마르는 날씨인지 단계로 나타낸 생활 날씨 지표입니다. 제공처와 단계 구분은 날씨 서비스마다 다릅니다. 본 계산기는 이와 유사한 방식으로 각 조건을 종합해 예상 건조 시간을 계산합니다.' },
               { q: '보유 장비별 가장 빠른 건조 조합은?',
-                a: '본 도구의 [⚡ 최단 조합 추천] 탭에서 보유 장비별 모든 조합을 자동 계산합니다. <strong>단축률은 습도가 높을수록 제습 효과가 커져 환경에 따라 달라집니다.</strong> 장마철(습도 90%) 예시:<br/>• <strong>1순위:</strong> 제습기 + 서큘레이터 + 추가 탈수 (약 -67%)<br/>• 제습기 + 서큘레이터 (약 -60%)<br/>• 제습기가 없으면 서큘레이터 + 추가 탈수 (약 -51%, 거의 무료)<br/>• 가장 저렴: 서큘레이터만 (약 -40%)<br/>※ 에어컨 제습은 단독으로 약 -35~40%, 서큘레이터와 함께 쓰면 -60%대로 강력하지만 전력(800W)이 큽니다. 습도가 낮은 봄·가을엔 제습 효과가 작아 서큘레이터·추가 탈수가 더 효율적, 겨울은 난방을 권장합니다. 탭 결과가 가장 정확합니다.' },
+                a: '본 도구의 [최단 조합 추천] 탭에서 보유 장비별 모든 조합을 자동 계산합니다. <strong>단축률은 습도가 높을수록 제습 효과가 커져 환경에 따라 달라집니다.</strong> 장마철(습도 90%) 예시:<br/>• <strong>1순위:</strong> 제습기 + 서큘레이터 + 추가 탈수 (약 -67%)<br/>• 제습기 + 서큘레이터 (약 -60%)<br/>• 제습기가 없으면 서큘레이터 + 추가 탈수 (약 -51%, 거의 무료)<br/>• 가장 저렴: 서큘레이터만 (약 -40%)<br/>※ 에어컨 제습은 단독으로 약 -35~40%, 서큘레이터와 함께 쓰면 -60%대로 강력하지만 전력(800W)이 큽니다. 습도가 낮은 봄·가을엔 제습 효과가 작아 서큘레이터·추가 탈수가 더 효율적, 겨울은 난방을 권장합니다. 탭 결과가 가장 정확합니다.' },
               { q: '빨래 건조에 전기료 얼마나 드나요?',
                 a: `5시간 사용 기준 (기본요금·부가세 등 포함 가구 평균 약 ${KRW_PER_KWH}원/kWh):<br/>• 선풍기: <strong>약 50원</strong><br/>• 서큘레이터: 약 30원 (★ 가장 효율적)<br/>• 제습기: 약 200원 (장마철 필수)<br/>• 에어컨 제습: 약 800원 (전기료 ↑)<br/>• 난방·라디에이터: 약 1,500원<br/>가장 저렴한 옵션은 서큘레이터만 사용. 누진제 3단계(월 400kWh 초과) 가구는 추가로 쓰는 전기의 단가가 높아 실제 비용이 이보다 더 나옵니다.` },
               { q: '욕실에서 빨래 건조해도 되나요?',
                 a: '한국 가정 인기 방법, 단 주의 필요:<br/><strong>장점</strong> — 작은 공간 + 환풍기 효율 ↑ (-25%), 거실 공간 절약<br/><strong>주의</strong> — 욕실 곰팡이 ↑ 가능성 / 사용 후 24시간+ 환풍기 가동 / 1~2명분만 (이불·다수 X) / 대안으로 발코니·베란다 우선 권장.' },
               { q: '오늘 저녁 6시까지 빨래 마르나요?',
-                a: '본 도구의 [🎯 목표 시간 역산] 탭 활용. 목표 시각·보유 장비를 입력하면 ① 가장 빠른 ② 균형 ③ 최저 비용 ④ 자연 건조 4가지 시나리오를 자동 비교합니다. 일반 가이드 (티셔츠 기준): 2시간 → 실외 + 직사광 + 서큘 / 4시간 → 베란다 + 제습기 / 6시간 → 실내 + 자연 건조 + 선풍기 / 12시간 → 장마철 자연 건조(무리).' },
+                a: '본 도구의 [목표 시간 역산] 탭 활용. 목표 시각·보유 장비를 입력하면 ① 가장 빠른 ② 균형 ③ 최저 비용 ④ 자연 건조 4가지 시나리오를 자동 비교합니다. 일반 가이드 (티셔츠 기준): 2시간 → 실외 + 직사광 + 서큘 / 4시간 → 베란다 + 제습기 / 6시간 → 실내 + 자연 건조 + 선풍기 / 12시간 → 장마철 자연 건조(무리).' },
               { q: '빨래 곰팡이·세균 냄새 어떻게 예방하나요?',
                 a: '모락셀라균(Moraxella osloensis)이 주범. 예방법:<br/>1. <strong>세탁 후 30분 이내 건조 시작</strong><br/>2. 건조 시간 6시간 이내 목표<br/>3. 세탁 시 구연산·베이킹소다 (반 컵)<br/>4. 통풍·바람 (선풍기 필수)<br/>5. 빨래 간격 손바닥 1개 이상<br/>6. 60°C 이상 삶기 (수건·속옷, 주 1회)<br/>7. 세탁기 통세척 (월 1회)<br/>장마철은 제습기 + 욕실 환풍기를 함께 쓰고 삶는 빈도를 늘리세요. 이미 밴 냄새는 다시 말려도 잘 빠지지 않으므로 60°C 이상 온수 세탁이나 산소계 표백제로 한 번 더 빨고, 곰팡이 얼룩까지 생겼다면 교체를 고려하세요.' },
             ]
@@ -90,7 +90,7 @@ export default function LaundryDryPage() {
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${item.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: item.color, fontWeight: 700, marginBottom: '6px' }}>{item.n} {item.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }} dangerouslySetInnerHTML={{ __html: item.desc.replace(/<strong>/g, '<strong style="color: var(--text)">') }} />
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }} dangerouslySetInnerHTML={{ __html: item.desc.replace(/<strong>/g, '<strong style="color: var(--text)">') }} />
               </div>
             ))}
           </div>
@@ -184,7 +184,7 @@ export default function LaundryDryPage() {
             동일 조건 기준: 면 티셔츠, 탈수·간격 보통, 바람 약함(실내 밀폐는 무풍), 실내는 햇빛 없음
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 540 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 540 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['환경', '여름 (28°C, 80%)', '봄·가을 (18°C, 55%)', '겨울 (5°C, 60%)'].map((h, i) => (
@@ -219,7 +219,7 @@ export default function LaundryDryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--cyan-600)', fontWeight: 700, marginBottom: '10px' }}>장마철 (습도 80~90%)</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>제습기 필수 (없으면 에어컨 제습 모드)</li>
                 <li>선풍기로 바람 직접 쐬기</li>
                 <li>화장실 환풍기 틀고 욕실 건조 추천</li>
@@ -228,7 +228,7 @@ export default function LaundryDryPage() {
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--orange-600) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--orange-600)', fontWeight: 700, marginBottom: '10px' }}>겨울 실내 건조</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>난방 건조한 공기 활용 가능하지만 정전기 주의</li>
                 <li>가습기 사용 중이면 건조 효과 상쇄</li>
                 <li>라디에이터·히터 <strong style={{ color: 'var(--text)' }}>근처</strong>에 두면 빨리 마름</li>
@@ -245,13 +245,13 @@ export default function LaundryDryPage() {
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { n: '1', icon: '💨', title: '선풍기·서큘레이터 직접 바람 쐬기', save: '30~40% 단축' },
-              { n: '2', icon: '↔️', title: '빨래 간격 손 하나 이상 벌려 널기',   save: '25% 단축' },
-              { n: '3', icon: '🌀', title: '탈수 한 번 더 강하게 돌리기',        save: '15~20% 단축' },
-              { n: '4', icon: '🧻', title: '수건으로 남은 물기 눌러서 제거',     save: '10% 단축' },
-              { n: '5', icon: '🔄', title: '청바지·후드는 뒤집어서 건조',        save: '균일 건조' },
-              { n: '6', icon: '🔀', title: '두꺼운 것은 자주 위치 바꾸기',       save: '얼룩 방지' },
-              { n: '7', icon: '☀️', title: '오전 10시~오후 2시 습도 낮은 시간대', save: '자연 건조 최적' },
+              { n: '1', title: '선풍기·서큘레이터 직접 바람 쐬기', save: '30~40% 단축' },
+              { n: '2', title: '빨래 간격 손 하나 이상 벌려 널기',   save: '25% 단축' },
+              { n: '3', title: '탈수 한 번 더 강하게 돌리기',        save: '15~20% 단축' },
+              { n: '4', title: '수건으로 남은 물기 눌러서 제거',     save: '10% 단축' },
+              { n: '5', title: '청바지·후드는 뒤집어서 건조',        save: '균일 건조' },
+              { n: '6', title: '두꺼운 것은 자주 위치 바꾸기',       save: '얼룩 방지' },
+              { n: '7', title: '오전 10시~오후 2시 습도 낮은 시간대', save: '자연 건조 최적' },
             ].map((item, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
@@ -262,9 +262,8 @@ export default function LaundryDryPage() {
                   fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '16px',
                   color: 'var(--accent-ink)', minWidth: 24,
                 }}>{item.n}</span>
-                <span style={{ fontSize: '20px', flexShrink: 0 }}>{item.icon}</span>
                 <span style={{ flex: 1, fontSize: '13px', color: 'var(--text)', fontWeight: 500 }}>{item.title}</span>
-                <span style={{ fontSize: '12px', color: 'var(--success)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{item.save}</span>
+                <span style={{ fontSize: '13px', color: 'var(--success)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{item.save}</span>
               </div>
             ))}
           </div>
@@ -309,7 +308,7 @@ export default function LaundryDryPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             * 가구 평균 약 {KRW_PER_KWH}원/kWh(기본요금·부가세 등 포함) 기준. 같은 카테고리(예: 선풍기 + 서큘레이터) 동시 사용 시 효과가 큰 쪽만 적용됩니다. 제습기·에어컨·난방의 실제 시간 단축률은 <strong style={{ color: 'var(--text)' }}>현재 습도·온도에 따라 달라집니다</strong>(고습도일수록 제습 효과 ↑) — 위 [최단 조합 추천] 탭이 환경별로 자동 계산합니다.
             예를 들어 같은 제습기(습도 -15%p)라도 습도 90%에서는 건조 시간이 약 {DEHUMID_90}% 줄지만 60%에서는 약 {DEHUMID_60}%만 줄고,
             에어컨 제습은 단독으로 약 {AIRCON_90}%(25°C·습도 90%), 서큘레이터와 함께면 약 {AIRCON_CIRC_90}% 줄어듭니다.
@@ -364,7 +363,7 @@ export default function LaundryDryPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--success)', fontWeight: 700, marginBottom: '10px' }}>장점</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>작은 공간 + 환풍기 효율 ↑ (-25%)</li>
                 <li>거실·방 공간 절약</li>
                 <li>장마철 실내 체류 시 추천</li>
@@ -373,7 +372,7 @@ export default function LaundryDryPage() {
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--warning)', fontWeight: 700, marginBottom: '10px' }}>주의</p>
-              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 <li>욕실 곰팡이 발생 위험 ↑</li>
                 <li>사용 후 24시간+ 환풍기 가동 (환기)</li>
                 <li>1~2명분만 (이불·다수 X)</li>
@@ -393,19 +392,18 @@ export default function LaundryDryPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/pomodoro',    icon: '🍅', name: '뽀모도로 타이머',  desc: '건조 시간 동안 집중 작업' },
-              { href: '/tools/date/dday',        icon: '📅', name: 'D-Day 계산기', desc: '두 날짜 사이·시간 단위 기간' },
-              { href: '/tools/unit/converter',   icon: '📐', name: '단위 변환기',       desc: '온도·길이·무게 등 14종 통합 변환' },
+              { href: '/tools/life/pomodoro',    name: '뽀모도로 타이머',  desc: '건조 시간 동안 집중 작업' },
+              { href: '/tools/date/dday',        name: 'D-Day 계산기', desc: '두 날짜 사이·시간 단위 기간' },
+              { href: '/tools/unit/converter',   name: '단위 변환기',       desc: '온도·길이·무게 등 14종 통합 변환' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

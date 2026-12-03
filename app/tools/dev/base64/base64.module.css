@@ -1,0 +1,51 @@
+/* Base64 변환기 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치.
+   모두 .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   dev.module.css 클래스는 이 파일에서 이름으로 못 잡아 요소에 이 파일의 클래스를 함께 붙인다. */
+
+/* 카드 이름 대문자 변환 끔 — 'Base64 결과'가 'BASE64 결과', 'Data URI'가 'DATA URI'로 보였다 */
+.root label { text-transform: none; }
+
+/* 휴대폰 카드 안쪽 여백 */
+@media (max-width: 520px) {
+  .root .card { padding: 16px 14px; }
+}
+
+/* 탭 4개 한 줄 — 글자 길이만큼 나눠 가진다(휴대폰 2×2이던 것) */
+.root .tabs { display: flex; }
+.root .tabs > button { flex: 1 1 auto; white-space: nowrap; }
+@media (max-width: 400px) {
+  .root .tabs { gap: 4px; padding: 4px; }
+}
+
+/* 인코딩·디코딩 — 휴대폰도 두 칸 한 줄(위아래로 쌓이던 것), 이름 + 방향 두 줄짜리 버튼 */
+.root .modeRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.root .modeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 6px;
+  line-height: 1.3;
+}
+.modeName { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.modeEx { font-size: 13px; white-space: nowrap; opacity: 0.85; }
+
+/* URL-safe 체크 — 누르는 영역은 44px */
+.toggle { position: relative; }
+.toggle::after { content: ''; position: absolute; inset: -10px 0; }
+.root .toggle input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+
+/* 입력칸 — 휴대폰 4줄(5줄이던 것, 끌어서 늘릴 수 있다) */
+@media (max-width: 520px) {
+  .root .ta { height: calc(4 * 1.7em + 30px); }
+}
+
+/* 결과를 입력으로 — 결과 아래 오른쪽(입력과 결과 사이에 따로 한 줄이던 것) */
+.swapRow { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* 이름 · 값 줄 — 값이 길면 이름 아래 줄 오른쪽으로(360px에서 'iat (발급 / 시간)'·'… 10:30:22 / (KST)'처럼 둘 다 두 줄로 꺾이던 것) */
+.root .row { flex-wrap: wrap; column-gap: 12px; }
+.root .row > span { white-space: nowrap; }
+.root .row > strong { min-width: 0; margin-left: auto; text-align: right; overflow-wrap: anywhere; }

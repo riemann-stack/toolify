@@ -13,6 +13,8 @@ import {
   buildNetTargetTable,
   won, formatEok, parseAmount,
 } from './salaryUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* 공제 표 셀용 — 천단위 콤마만 (원 단위는 카드 라벨에 표기, 큰 금액도 열에 맞게) */
 const wn = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -78,6 +80,12 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
     sum += parseAmount(extraNonTaxable)
     return sum
   }, [nonTaxableSelected, extraNonTaxable])
+
+  /* 접힌 비과세 칸 요약 — 고른 항목 이름(+ 직접 입력) */
+  const nonTaxablePicked = useMemo(() => [
+    ...NON_TAXABLE_ITEMS.filter(it => nonTaxableSelected[it.id]).map(it => it.name),
+    ...(parseAmount(extraNonTaxable) > 0 ? ['기타'] : []),
+  ], [nonTaxableSelected, extraNonTaxable])
 
   const valid = annualGross >= 1_000_000 && annualGross <= 5_000_000_000
 
@@ -199,98 +207,114 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
         ))}
       </div>
 
-      {/* 세전 연봉 — 실수령액 탭에서만 필요 */}
-      {tab === 'main' && (
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="salary-salary">세전 연봉 (만원)</label>
-          <div className={styles.inputRow}>
-            <input id="salary-salary" className={styles.numInput} type="text" inputMode="numeric"
-              placeholder="5,000" value={annualMan} onChange={e => setAnnualMan(comma(e.target.value))} />
-            <span className={styles.unit}>만원</span>
+      {/* 입력 카드 한 장 — 탭별 주 입력 · 부양가족 · 자녀 · 비과세(접기) (휴대폰 입력 줄이기 2026-12) */}
+      <div className={`${styles.card} ${styles.inputCard}`}>
+        {tab === 'main' ? (
+          /* 세전 연봉 — 실수령액 탭 */
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="salary-salary">세전 연봉 (만원)</label>
+            <div className={styles.inputRow}>
+              <input id="salary-salary" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder="5,000" value={annualMan} onChange={e => setAnnualMan(comma(e.target.value))} />
+              <span className={styles.unit}>만원</span>
+            </div>
+            <div className={`${styles.optionRow5} ${styles.presetRow}`}>
+              {PRESETS.map(p => (
+                <button key={p.value} type="button"
+                  aria-pressed={parseAmount(annualMan) * 10_000 === p.value}
+                  className={`${styles.optionBtn} ${parseAmount(annualMan) * 10_000 === p.value ? styles.optionActive : ''}`}
+                  onClick={() => setAnnualMan(comma(String(p.value / 10_000)))}>
+                  {p.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className={styles.optionRow5} style={{ marginTop: 8 }}>
-            {PRESETS.map(p => (
-              <button key={p.value} type="button"
-                aria-pressed={parseAmount(annualMan) * 10_000 === p.value}
-                className={`${styles.optionBtn} ${parseAmount(annualMan) * 10_000 === p.value ? styles.optionActive : ''}`}
-                onClick={() => setAnnualMan(comma(String(p.value / 10_000)))}>
-                {p.label}
-              </button>
-            ))}
+        ) : (
+          /* 원하는 월 실수령액 — 역산 탭 */
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="salary-f6">원하는 월 실수령액 (만원)</label>
+            <div className={styles.inputRow}>
+              <input id="salary-f6" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder="300" value={targetNetMan} onChange={e => setTargetNetMan(comma(e.target.value))}
+                aria-describedby="salary-f6-help" />
+              <span className={styles.unit}>만원/월</span>
+            </div>
+            <div className={`${styles.optionRow5} ${styles.presetRow}`}>
+              {[200, 250, 300, 400, 500].map(v => (
+                <button key={v} type="button" aria-pressed={parseAmount(targetNetMan) === v}
+                  className={`${styles.optionBtn} ${parseAmount(targetNetMan) === v ? styles.optionActive : ''}`}
+                  onClick={() => setTargetNetMan(String(v))}>
+                  {v}만
+                </button>
+              ))}
+            </div>
+            <p className={styles.secHint} id="salary-f6-help">월 실수령액 → 필요한 세전 연봉을 거꾸로 계산합니다</p>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* 부양가족 + 자녀 — 모든 탭 공통(공제 계산에 사용) */}
-      <div className={styles.fieldRow}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel}>부양가족 (본인 포함)</label>
-          <div className={styles.optionRow6}>
+        {/* 부양가족 + 자녀 — 모든 탭 공통(공제 계산에 사용), 휴대폰에서도 한 줄 6칸 */}
+        <div className={styles.sec}>
+          <span className={styles.cardLabel} id="salary-dep-l">부양가족 (본인 포함)</span>
+          <div className={styles.optionRow6} role="group" aria-labelledby="salary-dep-l">
             {[1, 2, 3, 4, 5, 6].map(n => (
               <button key={n} type="button" aria-pressed={dependents === n}
                 className={`${styles.optionBtn} ${dependents === n ? styles.optionActive : ''}`}
                 onClick={() => setDependents(n)}>{n === 6 ? '6+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 13 }}>
-            ⓘ 6명 이상은 동일하게 처리됩니다 (간이세액표 한도)
-          </p>
+          <p className={styles.secHint}>ⓘ 6명 이상은 동일하게 처리됩니다 (간이세액표 한도)</p>
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel}>8세 이상 20세 이하 자녀 <span className={styles.cardLabelHint}>(만 나이)</span></label>
-          <div className={styles.optionRow6}>
+        <div className={styles.sec}>
+          {/* 간이세액표(매달 원천징수)의 자녀 기준 — 연말정산 자녀세액공제(lib/krYearEndTax, 2026 귀속 9세 이상)와 다르다. 일부러 8세 (/updates 2026-09-26) */}
+          <span className={styles.cardLabel} id="salary-child-l">8세 이상 20세 이하 자녀 <span className={styles.cardLabelHint}>(만 나이)</span></span>
+          <div className={styles.optionRow6} role="group" aria-labelledby="salary-child-l">
             {[0, 1, 2, 3, 4, 5].map(n => (
               <button key={n} type="button" aria-pressed={childrenCount === n}
                 className={`${styles.optionBtn} ${childrenCount === n ? styles.optionActive : ''}`}
                 onClick={() => setChildrenCount(n)}>{n === 5 ? '5+' : `${n}명`}</button>
             ))}
           </div>
-          <p className={styles.cardLabelHint} style={{ marginTop: 4, fontSize: 13 }}>
-            ⓘ 5명 이상 동일 처리 · 자녀 1명당 연 25만원(월 약 2.1만원) 세액공제
-          </p>
+          <p className={styles.secHint}>ⓘ 5명 이상 동일 처리 · 자녀 1명당 연 25만원<span className={styles.nw}>(월 약 2.1만원)</span> 세액공제</p>
         </div>
-      </div>
 
-      {/* 비과세 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>
-          비과세 항목 (선택)
-          <span className={styles.cardLabelHint}>월 합계: <b style={{ color: 'var(--accent)' }}>{won(nonTaxableMonthly)}</b></span>
-        </label>
-        <div className={styles.checkRow}>
-          {NON_TAXABLE_ITEMS.map(it => (
-            <label key={it.id}
-              className={`${styles.checkItem} ${nonTaxableSelected[it.id] ? styles.checkItemActive : ''}`}>
-              <input type="checkbox"
-                checked={!!nonTaxableSelected[it.id]}
-                onChange={e => setNonTaxableSelected({ ...nonTaxableSelected, [it.id]: e.target.checked })} />
-              <div>
-                <strong>{it.name}{it.recommended && ' ★'}</strong>
-                <small>{it.desc}</small>
-              </div>
-              <span className={styles.checkAmount}>월 {won(it.monthlyMax)}</span>
-            </label>
-          ))}
-        </div>
-        <details style={{ marginTop: 8 }}>
-          <summary style={{ cursor: 'pointer', fontSize: 14, color: 'var(--muted)' }}>
-            기타 비과세 직접 입력
+        {/* 비과세 — 접기(요약에 고른 항목·월 합계) */}
+        <details className={`ui-opts ${styles.opts}`}>
+          <summary>
+            <span className="ui-optsL">비과세 항목</span>
+            <span className="ui-optsV">
+              {nonTaxablePicked.length > 0 ? nonTaxablePicked.join('·') : '식대 등 (선택)'} · 월 <b>{won(nonTaxableMonthly)}</b>
+            </span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
           </summary>
-          <div className={styles.inputRow} style={{ marginTop: 8 }}>
-            <input id="salary-extra-nontax" aria-label="기타 비과세 금액 (원/월)" className={styles.numInput} type="text" inputMode="numeric"
-              placeholder="0" value={extraNonTaxable} onChange={e => setExtraNonTaxable(comma(e.target.value))} />
-            <span className={styles.unit}>원/월</span>
+          <div className="ui-optsBody">
+            <div className={styles.checkRow}>
+              {NON_TAXABLE_ITEMS.map(it => (
+                <label key={it.id}
+                  className={`${styles.checkItem} ${nonTaxableSelected[it.id] ? styles.checkItemActive : ''}`}>
+                  <input type="checkbox"
+                    checked={!!nonTaxableSelected[it.id]}
+                    onChange={e => setNonTaxableSelected({ ...nonTaxableSelected, [it.id]: e.target.checked })} />
+                  <strong>{it.name}{it.recommended && ' ★'}</strong>
+                  <span className={styles.checkAmount}>월 {won(it.monthlyMax)}</span>
+                  <small>{it.desc}</small>
+                </label>
+              ))}
+            </div>
+            <details style={{ marginTop: 8 }}>
+              <summary style={{ cursor: 'pointer', fontSize: 14, color: 'var(--muted)' }}>
+                기타 비과세 직접 입력
+              </summary>
+              <div className={styles.inputRow} style={{ marginTop: 8 }}>
+                <input id="salary-extra-nontax" aria-label="기타 비과세 금액 (원/월)" className={styles.numInput} type="text" inputMode="numeric"
+                  placeholder="0" value={extraNonTaxable} onChange={e => setExtraNonTaxable(comma(e.target.value))} />
+                <span className={styles.unit}>원/월</span>
+              </div>
+            </details>
           </div>
         </details>
       </div>
 
-      {/* 모바일 sticky 미니 결과 바 — 입력 스크롤 중 하단에서 실수령액 확인 (실수령액 탭 전용) */}
-      {tab === 'main' && result && (
-        <div className={styles.stickyBar} aria-hidden="true">
-          <span className={styles.stickyBarLabel}>월 실수령</span>
-          <b className={styles.stickyBarValue}>{won(result.netMonthly)}</b>
-        </div>
-      )}
+      {/* 모바일 미니 결과 바는 사이트 공용 '결과 보기' 띠(components/ResultPeek, ToolPage가 자동)로 옮겼다(2026-12) */}
 
       {tab === 'main' && !valid && (
         <div className={styles.empty}>
@@ -302,18 +326,20 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
       {/* ─────────── 탭 1: 실수령액 ─────────── */}
       {tab === 'main' && result && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>월 실수령액</div>
-            <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              <RollingNumber value={wn(result.netMonthly)} /><span className={styles.heroNumUnit}>원</span>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>월 실수령액</div>
+              <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                <RollingNumber value={wn(result.netMonthly)} /><span className={styles.heroNumUnit}>원</span>
+              </div>
+              <div className={styles.heroSub}>
+                연 실수령 {formatEok(result.netYearly)} · 실수령률 <strong style={{ color: 'var(--accent)' }}>{result.takeHomeRate.toFixed(1)}%</strong>
+              </div>
+              <div className={styles.heroDesc}>
+                <span className={styles.nw}>세전 월급 {won(result.grossMonthly)}</span> · <span className={styles.nw}>총 공제 {won(result.totalDeduction)} ({result.effectiveRate.toFixed(1)}%)</span>
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              연 실수령 {formatEok(result.netYearly)} · 실수령률 <strong style={{ color: 'var(--accent)' }}>{result.takeHomeRate.toFixed(1)}%</strong>
-            </div>
-            <div className={styles.heroDesc}>
-              세전 월급 {won(result.grossMonthly)} · 총 공제 {won(result.totalDeduction)} ({result.effectiveRate.toFixed(1)}%)
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 도넛 + 분포 */}
           {donut && (
@@ -440,7 +466,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
             <label className={`${styles.checkItem} ${showHourly ? styles.checkItemActive : ''}`} style={{ margin: 0 }}>
               <input type="checkbox" checked={showHourly} onChange={e => setShowHourly(e.target.checked)} />
               <div>
-                <strong>⏰ 체감 시급 보기</strong>
+                <strong>체감 시급 보기</strong>
                 <small>야근·출퇴근 시간을 포함한 실질 시급까지 계산</small>
               </div>
             </label>
@@ -523,13 +549,13 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
 
               {hourly.perceivedHourlyNet < MIN_HOURLY_WAGE_2026 && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>체감 시급이 2026년 최저시급({won(MIN_HOURLY_WAGE_2026)})보다 낮습니다.</strong>
+                  <strong>체감 시급이 2026년 최저시급({won(MIN_HOURLY_WAGE_2026)})보다 낮습니다.</strong>
                   {' '}출퇴근·야근 부담이 큰 직장 환경입니다. 직장 환경 점검을 권장합니다.
                 </div>
               )}
 
               <div className={styles.infoBox}>
-                💡 <strong>참고</strong> — 2026년 최저시급 {won(MIN_HOURLY_WAGE_2026)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
+                <strong>참고</strong> — 2026년 최저시급 {won(MIN_HOURLY_WAGE_2026)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
               </div>
             </>
           )}
@@ -546,45 +572,25 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
       {/* ─────────── 탭 2: 역산 ─────────── */}
       {tab === 'reverse' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>월 실수령 → 세전 연봉 역산</strong> — &lsquo;월 300만원 받으려면 연봉 얼마?&rsquo; — 원하는 월 실수령액을 입력하면 필요한 세전 연봉을 자동 계산합니다.
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="salary-f6">원하는 월 실수령액 (만원)</label>
-            <div className={styles.inputRow}>
-              <input id="salary-f6" className={styles.numInput} type="text" inputMode="numeric"
-                placeholder="300" value={targetNetMan} onChange={e => setTargetNetMan(comma(e.target.value))} />
-              <span className={styles.unit}>만원/월</span>
-            </div>
-            <div className={styles.optionRow5} style={{ marginTop: 8 }}>
-              {[200, 250, 300, 400, 500].map(v => (
-                <button key={v} type="button" aria-pressed={parseAmount(targetNetMan) === v}
-                  className={`${styles.optionBtn} ${parseAmount(targetNetMan) === v ? styles.optionActive : ''}`}
-                  onClick={() => setTargetNetMan(String(v))}>
-                  {v}만
-                </button>
-              ))}
-            </div>
-          </div>
-
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ui-receipt`}>
+              <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>필요 세전 연봉</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
                   <RollingNumber value={formatEok(reverseResult.grossYearly)} />
                 </div>
                 <div className={styles.heroSub}>
-                  월 세전 {won(reverseResult.grossMonthly)} · 월 실수령 {won(reverseResult.netMonthly)}
+                  <span className={styles.nw}>월 세전 {won(reverseResult.grossMonthly)}</span> · <span className={styles.nw}>월 실수령 {won(reverseResult.netMonthly)}</span>
                 </div>
                 <div className={styles.heroDesc}>
                   실수령률 {reverseResult.takeHomeRate.toFixed(1)}% · 월 공제 약 {won(reverseResult.totalDeduction)}
                 </div>
               </div>
+              </ResultBand>
 
               <div className={styles.infoBox}>
-                💡 <strong>협상 안정 범위</strong> — {formatEok(reverseResult.rangeLow)} ~ {formatEok(reverseResult.rangeHigh)}.
+                <strong>협상 안정 범위</strong> — {formatEok(reverseResult.rangeLow)} ~ {formatEok(reverseResult.rangeHigh)}.
                 이직·연봉 협상 시 본 범위로 시작하면 안정적으로 목표 월 실수령에 도달할 수 있습니다.
               </div>
 

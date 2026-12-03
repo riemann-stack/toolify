@@ -15,6 +15,7 @@ import {
 import {
   DAY_MILESTONES, AGE_MILESTONES, KOREAN_AGE_NAMES,
 } from './zodiacData'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'age' | 'dday' | 'stats' | 'milestone' | 'culture'
 type RefPreset = 'today' | 'eoy' | 'eoyNext' | 'custom'
@@ -251,7 +252,7 @@ function AgeTab({ birth, refDate, now, refPreset, setRefPreset, customRef, setCu
   return (
     <>
       {isBirthdayToday && (
-        <div className={s.birthdayBanner} role="status">🎉 오늘은 생일입니다! 축하드립니다!</div>
+        <div className={s.birthdayBanner} role="status">오늘은 생일입니다! 축하드립니다!</div>
       )}
 
       {refBeforeBirth ? (
@@ -262,15 +263,17 @@ function AgeTab({ birth, refDate, now, refPreset, setRefPreset, customRef, setCu
       ) : (
         <>
           {/* 만 나이 히어로 */}
-          <div className={`${s.ageHero} ui-receipt`} role="status">
-            <div className={s.ageHeroLabel}>만 나이 (기준일: {refKor})</div>
-            <div className={s.ageHeroNum}>
-              <RollingNumber value={String(age)} /><span className={s.ageHeroUnit}>세</span>
+          <ResultBand>
+            <div className={`${s.ageHero} ui-receipt`} role="status">
+              <div className={s.ageHeroLabel}>만 나이 (기준일: {refKor})</div>
+              <div className={s.ageHeroNum}>
+                <RollingNumber value={String(age)} /><span className={s.ageHeroUnit}>세</span>
+              </div>
+              <div className={s.ageHeroSub}>
+                {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)', whiteSpace: 'nowrap' }}>D-{next.daysUntil}</strong>
+              </div>
             </div>
-            <div className={s.ageHeroSub}>
-              {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)', whiteSpace: 'nowrap' }}>D-{next.daysUntil}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 3가지 나이 비교 */}
           <div className={s.card}>
@@ -337,7 +340,7 @@ function AgeTab({ birth, refDate, now, refPreset, setRefPreset, customRef, setCu
       {/* 2월 29일 출생자 안내 — 평년에는 다음 생일을 3월 1일로 계산 */}
       {birth.getMonth() === 1 && birth.getDate() === 29 && (
         <p className={s.leapNote}>
-          ℹ️ 2월 29일생입니다. 본 도구는 <strong>평년(2월 29일이 없는 해)의 생일을 3월 1일로 계산</strong>합니다.
+          2월 29일생입니다. 본 도구는 <strong>평년(2월 29일이 없는 해)의 생일을 3월 1일로 계산</strong>합니다.
           한국 민법상 나이는 2월 28일이 지나는 시점(3월 1일 0시)에 한 살 늘어나므로 이 기준을 따릅니다. 관습적으로 2월 28일에 생일을 챙기는 경우도 있습니다.
         </p>
       )}
@@ -366,7 +369,6 @@ function DdayTab({ birth, now }: { birth: Date; now: Date }) {
     .filter(m => m.age > calcAge(birth, now))
     .map(m => ({
       ...m,
-      icon: m.emoji,
       label: m.name,
       date: dateAtAge(birth, m.age),
       daysUntil: ddayUntil(dateAtAge(birth, m.age), now),
@@ -374,52 +376,56 @@ function DdayTab({ birth, now }: { birth: Date; now: Date }) {
 
   type Upcoming = { name: string; date: Date; daysUntil: number; icon?: string }
   const allUpcoming: Upcoming[] = [
-    { name: `다음 생일 (만 ${next.age}세)`, date: next.date, daysUntil: next.daysUntil, icon: '🎂' },
-    ...upcomingDays.map(u => ({ name: u.name, date: u.date, daysUntil: u.daysUntil, icon: u.emoji })),
-    ...upcomingAges.map(u => ({ name: u.label, date: u.date, daysUntil: u.daysUntil, icon: u.icon })),
+    { name: `다음 생일 (만 ${next.age}세)`, date: next.date, daysUntil: next.daysUntil },
+    ...upcomingDays.map(u => ({ name: u.name, date: u.date, daysUntil: u.daysUntil })),
+    ...upcomingAges.map(u => ({ name: u.label, date: u.date, daysUntil: u.daysUntil })),
   ].sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 10)
 
   return (
     <>
       {/* 메인 D-day 히어로 — 생일 당일이면 D-Day 축하로 전환 */}
       {next.isBirthdayToday ? (
-        <div className={`${s.ddayHero} ui-receipt`} role="status">
-          <div className={s.ddayHeroLabel}>🎂 오늘은 생일</div>
-          <div className={s.ddayHeroNum}>D-Day</div>
-          <div className={s.ddayHeroSub}>
-            <strong>만 {todayAge}세가 되셨어요 — 축하드립니다!</strong><br />
-            다음 생일까지 <span style={{ whiteSpace: 'nowrap' }}>D-{next.daysUntil}</span> · {fmtDateKo(next.date)}
-            {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+        <ResultBand>
+          <div className={`${s.ddayHero} ui-receipt`} role="status">
+            <div className={s.ddayHeroLabel}>오늘은 생일</div>
+            <div className={s.ddayHeroNum}>D-Day</div>
+            <div className={s.ddayHeroSub}>
+              <strong>만 {todayAge}세가 되셨어요 — 축하드립니다!</strong><br />
+              다음 생일까지 <span style={{ whiteSpace: 'nowrap' }}>D-{next.daysUntil}</span> · {fmtDateKo(next.date)}
+              {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+            </div>
           </div>
-        </div>
+        </ResultBand>
       ) : (
-        <div className={`${s.ddayHero} ui-receipt`} role="status">
-          <div className={s.ddayHeroLabel}>다음 생일까지</div>
-          <div className={s.ddayHeroNum}><RollingNumber value={`D-${next.daysUntil}`} /></div>
-          <div className={s.ddayHeroSub}>
-            <strong>만 {next.age}세 생일</strong> — {fmtDateKo(next.date)}
-            {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+        <ResultBand>
+          <div className={`${s.ddayHero} ui-receipt`} role="status">
+            <div className={s.ddayHeroLabel}>다음 생일까지</div>
+            <div className={s.ddayHeroNum}><RollingNumber value={`D-${next.daysUntil}`} /></div>
+            <div className={s.ddayHeroSub}>
+              <strong>만 {next.age}세 생일</strong> — {fmtDateKo(next.date)}
+              {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+            </div>
+  
+            <div className={s.countdownLive}>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{dDays}</div>
+                <div className={s.countdownLabel}>일</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dHours).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>시간</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dMins).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>분</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dSecs).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>초</div>
+              </div>
+            </div>
           </div>
-
-          <div className={s.countdownLive}>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{dDays}</div>
-              <div className={s.countdownLabel}>일</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dHours).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>시간</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dMins).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>분</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dSecs).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>초</div>
-            </div>
-          </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* 가까운 마일스톤 표 */}
@@ -432,7 +438,6 @@ function DdayTab({ birth, now }: { birth: Date; now: Date }) {
           {allUpcoming.map((u, i) => (
             <div key={i} className={s.upcomingRow}>
               <span className={s.upcomingName}>
-                {u.icon && <span style={{ marginRight: 6 }}>{u.icon}</span>}
                 {u.name}
               </span>
               <span className={s.upcomingDate}>{fmtDate(u.date)}</span>
@@ -453,8 +458,8 @@ function StatsTab({ birth, now, view, setView }: StatsTabProps) {
       {/* 보기 전환 — 시간 통계(기본) / 기대수명·남은 시간(구 life-time, 지연 로드) */}
       <div className={s.subTabs} role="group" aria-label="인생 통계 보기 전환">
         {([
-          ['time', '⏱️ 시간 통계'],
-          ['life', '⏳ 기대수명·남은 시간'],
+          ['time', '시간 통계'],
+          ['life', '기대수명·남은 시간'],
         ] as [StatsView, string][]).map(([key, label]) => (
           <button key={key}
             type="button"
@@ -535,15 +540,14 @@ function TimeStats({ birth, now }: { birth: Date; now: Date }) {
         </label>
         <div className={s.funStatsList}>
           {[
-            { icon: '😴', label: '잠잔 시간',   sub: '인생의 약 33%',           value: `${formatBigKor(stats.sleepHours)} 시간` },
-            { icon: '🍽️', label: '식사 횟수',   sub: '하루 3끼 기준',           value: `${formatBigKor(stats.mealsCount)} 끼` },
-            { icon: '❤️', label: '심장 박동',   sub: '평균 70 BPM 기준',        value: `${formatBigKor(stats.heartbeats)} 회` },
-            { icon: '🫁', label: '호흡',         sub: '분당 16회 기준',          value: `${formatBigKor(stats.breaths)} 회` },
-            { icon: '👁️', label: '눈 깜빡임',   sub: '깨어있는 시간 분당 17회', value: `${formatBigKor(stats.blinks)} 회` },
-            { icon: '👟', label: '예상 걸음 수', sub: '하루 7,000보 기준',       value: `${formatBigKor(stats.stepsAvg)} 보` },
+            { label: '잠잔 시간',   sub: '인생의 약 33%',           value: `${formatBigKor(stats.sleepHours)} 시간` },
+            { label: '식사 횟수',   sub: '하루 3끼 기준',           value: `${formatBigKor(stats.mealsCount)} 끼` },
+            { label: '심장 박동',   sub: '평균 70 BPM 기준',        value: `${formatBigKor(stats.heartbeats)} 회` },
+            { label: '호흡',         sub: '분당 16회 기준',          value: `${formatBigKor(stats.breaths)} 회` },
+            { label: '눈 깜빡임',   sub: '깨어있는 시간 분당 17회', value: `${formatBigKor(stats.blinks)} 회` },
+            { label: '예상 걸음 수', sub: '하루 7,000보 기준',       value: `${formatBigKor(stats.stepsAvg)} 보` },
           ].map((row, i) => (
             <div key={i} className={s.funStatRow}>
-              <span className={s.funStatIcon}>{row.icon}</span>
               <span className={s.funStatLabel}>
                 {row.label}
                 <small>{row.sub}</small>
@@ -612,7 +616,7 @@ function MilestoneTab({ birth, now }: { birth: Date; now: Date }) {
         <div className={s.milestoneGroup}>
           {dayItems.map((m, i) => (
             <div key={i} className={`${s.milestoneRow} ${m.passed ? s.milestonePassed : ''} ${m === nextDayMs ? s.milestoneNext : ''}`}>
-              <span className={s.milestoneIcon}>{m.passed ? '✅' : (m === nextDayMs ? '🎯' : m.emoji)}</span>
+              <span className={s.milestoneIcon}>{m.passed ? '✓' : (m === nextDayMs ? '●' : '○')}</span>
               <span className={s.milestoneName}>{m.name}</span>
               <span className={s.milestoneDate}>{fmtDate(m.date)}</span>
               <span className={`${s.milestoneDday} ${m.passed ? s.ddayFar : ddayClass(m.daysUntil)}`}>
@@ -632,7 +636,7 @@ function MilestoneTab({ birth, now }: { birth: Date; now: Date }) {
         <div className={s.milestoneGroup}>
           {ageItems.map((m, i) => (
             <div key={i} className={`${s.milestoneRow} ${m.passed ? s.milestonePassed : ''} ${m === nextAgeMs ? s.milestoneNext : ''}`}>
-              <span className={s.milestoneIcon}>{m.passed ? '✅' : (m === nextAgeMs ? '🎯' : m.emoji)}</span>
+              <span className={s.milestoneIcon}>{m.passed ? '✓' : (m === nextAgeMs ? '●' : '○')}</span>
               <span className={s.milestoneName}>{m.name}</span>
               <span className={s.milestoneDate}>{fmtDate(m.date)}</span>
               <span className={`${s.milestoneDday} ${m.passed ? s.ddayFar : ddayClass(m.daysUntil)}`}>
@@ -642,7 +646,7 @@ function MilestoneTab({ birth, now }: { birth: Date; now: Date }) {
           ))}
         </div>
         <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
-          ⚠️ 법적 기준은 변경될 수 있으니 실제 신청·계약 시 관련 법령을 확인하세요. 일부 제도(병역법·학교 입학 등)는 만 나이가 아닌 별도 기준을 사용합니다.
+          법적 기준은 변경될 수 있으니 실제 신청·계약 시 관련 법령을 확인하세요. 일부 제도(병역법·학교 입학 등)는 만 나이가 아닌 별도 기준을 사용합니다.
         </p>
       </div>
     </>
@@ -676,7 +680,7 @@ function CultureTab({ birth, now }: { birth: Date; now: Date }) {
           </div>
           {earlyMonth && (
             <div className={s.zodiacCaveat}>
-              ⚠️ 음력설·입춘 이전(1~2월 초) 출생 시 전년도 띠일 수 있어요.
+              음력설·입춘 이전(1~2월 초) 출생 시 전년도 띠일 수 있어요.
               <a href="/tools/date/lunar" className={s.zodiacCaveatLink}>음양력 변환기</a>로 확인하세요.
             </div>
           )}
@@ -689,7 +693,6 @@ function CultureTab({ birth, now }: { birth: Date; now: Date }) {
           </div>
         </div>
         <div className={s.cultureCard}>
-          <div className={s.cultureEmoji}>💎</div>
           <div className={s.cultureName}>{gift.stone}</div>
           <div className={s.cultureMeta}>{birth.getMonth() + 1}월 탄생석 · {gift.stoneEn}</div>
           <div className={s.cultureTraits}>
@@ -697,7 +700,6 @@ function CultureTab({ birth, now }: { birth: Date; now: Date }) {
           </div>
         </div>
         <div className={s.cultureCard}>
-          <div className={s.cultureEmoji}>🌹</div>
           <div className={s.cultureName}>{gift.flower}</div>
           <div className={s.cultureMeta}>{birth.getMonth() + 1}월 탄생화</div>
         </div>

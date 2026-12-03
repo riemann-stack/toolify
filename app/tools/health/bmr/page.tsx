@@ -26,7 +26,7 @@ export const metadata = buildMetadata({
   ],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '12px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 600, fontSize: '13px', background: 'var(--bg3)', borderBottom: '1px solid var(--border)' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: '13px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, textAlign: 'right', whiteSpace: 'nowrap', fontWeight: 600 }
 const note: React.CSSProperties = { fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.75 }
@@ -142,14 +142,14 @@ export default function BmrPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '16px' }}>
             <div style={{ ...box, padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>BMR</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>BMR</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>기초대사량</p>
               <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
                 완전한 안정 상태에서 생명 유지에 필요한 최소 칼로리. 아무것도 안 해도 소모됩니다.
               </p>
             </div>
             <div style={{ ...box, padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--cat-health-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>TDEE</p>
+              <p style={{ fontSize: '13px', color: 'var(--cat-health-ink)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>TDEE</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>총 일일 에너지 소비량</p>
               <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
                 BMR에 활동량을 반영한 <strong style={{ color: 'var(--text)' }}>하루 실제 소비 칼로리</strong>. 다이어트·식단 설계의 기준이 됩니다.
@@ -187,7 +187,7 @@ export default function BmrPage() {
                 {FORMULA_ROWS.map(f => (
                   <tr key={f.name}>
                     <th scope="row" style={{ ...td, fontWeight: 700, textAlign: 'left' }}>{f.name}</th>
-                    <td style={{ ...td, fontSize: '12px' }}>{f.formula}<br /><span style={{ color: 'var(--muted)' }}>{f.note}</span></td>
+                    <td style={{ ...td, fontSize: '13px' }}>{f.formula}<br /><span style={{ color: 'var(--muted)' }}>{f.note}</span></td>
                     <td style={td}>{f.needs}</td>
                     <td style={tdNum}>{won(f.bmr)}kcal</td>
                   </tr>
@@ -225,7 +225,7 @@ export default function BmrPage() {
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ (4.799 × 키<span style={{ color: 'var(--cat-health-ink)' }}>cm</span>)<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− (5.677 × 나이<span style={{ color: 'var(--cat-health-ink)' }}>세</span>)
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>
                 예시: 30세 남성, 70kg, 175cm → BMR = 88.362 + {HB_M.w.toFixed(1)} + {HB_M.h.toFixed(1)} − {HB_M.a.toFixed(1)} =
                 <strong style={{ color: 'var(--cat-health-ink)' }}> 약 {won(HB_M.total)}kcal</strong>
               </p>
@@ -239,7 +239,7 @@ export default function BmrPage() {
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ (3.098 × 키<span style={{ color: 'var(--cat-date-ink)' }}>cm</span>)<br />
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− (4.330 × 나이<span style={{ color: 'var(--cat-date-ink)' }}>세</span>)
               </p>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>
                 예시: 30세 여성, 55kg, 163cm → BMR = 447.593 + {HB_F.w.toFixed(1)} + {HB_F.h.toFixed(1)} − {HB_F.a.toFixed(1)} =
                 <strong style={{ color: 'var(--cat-date-ink)' }}> 약 {won(HB_F.total)}kcal</strong>
               </p>
@@ -515,22 +515,21 @@ export default function BmrPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi',         icon: '⚖️', name: 'BMI 계산기',                 desc: '체질량지수·키별 정상 체중·허리둘레' },
-              { href: '/tools/health/weightloss',  icon: '🎯', name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
-              { href: '/tools/sports/pace',        icon: '🏃', name: '러닝 페이스 계산기',         desc: '마라톤 훈련 시 목표 페이스' },
-              { href: '/tools/health/supplement',  icon: '💊', name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
-              { href: '/tools/date/age',           icon: '🎂', name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
-              { href: '/tools/life/pomodoro',      icon: '🍅', name: '뽀모도로 타이머',            desc: '식사·운동 루틴 집중 관리' },
+              { href: '/tools/health/bmi',         name: 'BMI 계산기',                 desc: '체질량지수·키별 정상 체중·허리둘레' },
+              { href: '/tools/health/weightloss',  name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
+              { href: '/tools/sports/pace',        name: '러닝 페이스 계산기',         desc: '마라톤 훈련 시 목표 페이스' },
+              { href: '/tools/health/supplement',  name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
+              { href: '/tools/date/age',           name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
+              { href: '/tools/life/pomodoro',      name: '뽀모도로 타이머',            desc: '식사·운동 루틴 집중 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

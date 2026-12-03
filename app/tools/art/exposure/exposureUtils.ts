@@ -221,7 +221,6 @@ export const getCrop = (id: CropFactor) => CROPS.find((c) => c.id === id) ?? CRO
    ───────────────────────────────────────────── */
 export interface SceneGuide {
   id: string
-  emoji: string
   label: string
   desc: string
   aperture: number
@@ -234,7 +233,6 @@ export interface SceneGuide {
 export const SCENES: SceneGuide[] = [
   {
     id: 'sunny',
-    emoji: '☀️',
     label: 'Sunny 16 (밝은 햇빛)',
     desc: '한낮 야외, 그림자 뚜렷',
     aperture: 16, shutter: 1/100, iso: 100,
@@ -242,7 +240,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'cloudy_bright',
-    emoji: '⛅',
     label: '약간 흐림',
     desc: '햇빛 부드러움, 그림자 흐릿',
     aperture: 11, shutter: 1/100, iso: 100,
@@ -250,7 +247,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'overcast',
-    emoji: '☁️',
     label: '흐림',
     desc: '흐린 날, 그림자 X',
     aperture: 8, shutter: 1/100, iso: 100,
@@ -258,7 +254,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'sunset',
-    emoji: '🌅',
     label: '일몰·황혼',
     desc: '해질녘 골든 아워',
     /* 이전 값 f/2.8·1/30·ISO400은 EV100 5.9로, 같은 도구의 Sunny 16 표(일몰 f/4 ≈ EV 10.6)와
@@ -268,7 +263,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'indoor',
-    emoji: '🏠',
     label: '실내 (창가)',
     desc: '낮 시간 실내 자연광',
     /* 이전 값 f/2.8·1/60·ISO800은 EV100 5.9로, 같은 도구 EV 표의 '실내 밝음 7~9'와 어긋났다. */
@@ -277,7 +271,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'night',
-    emoji: '🌃',
     label: '야경 (도시)',
     desc: '도시 야경 + 삼각대',
     aperture: 8, shutter: 30, iso: 100,
@@ -286,7 +279,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'star',
-    emoji: '⭐',
     label: '별 사진 (점광원)',
     desc: '은하수·별 사진 + 삼각대',
     aperture: 2.8, shutter: 20, iso: 1600,
@@ -295,7 +287,6 @@ export const SCENES: SceneGuide[] = [
   },
   {
     id: 'concert',
-    emoji: '🎤',
     label: '콘서트·실내 무대',
     desc: '조명 변화 큼 + 움직임',
     aperture: 2.8, shutter: 1/250, iso: 3200,
@@ -505,30 +496,30 @@ export function handheldCheck(shutter: number, focalLength: number, cropFactor: 
    ───────────────────────────────────────────── */
 
 /** 심도 평가 (조리개 기준) */
-export function dofRating(aperture: number): { label: string; emoji: string; desc: string; level: number } {
-  if (aperture <= 2.0)  return { label: '매우 얕음', emoji: '🌸', desc: '극단 아웃포커싱, 인물 클로즈업', level: 5 }
-  if (aperture <= 2.8)  return { label: '얕음',     emoji: '👤', desc: '인물·물건 부각, 배경 흐림',     level: 4 }
-  if (aperture <= 5.6)  return { label: '중간',     emoji: '🚶', desc: '일상·스트리트, 적당한 보케',    level: 3 }
-  if (aperture <= 11.0) return { label: '깊음',     emoji: '🏞️', desc: '풍경·단체 사진, 모두 또렷',     level: 2 }
-  return                       { label: '매우 깊음', emoji: '🗻', desc: '극풍경·접사, 회절 주의',        level: 1 }
+export function dofRating(aperture: number): { label: string; desc: string; level: number } {
+  if (aperture <= 2.0)  return { label: '매우 얕음', desc: '극단 아웃포커싱, 인물 클로즈업', level: 5 }
+  if (aperture <= 2.8)  return { label: '얕음',     desc: '인물·물건 부각, 배경 흐림',     level: 4 }
+  if (aperture <= 5.6)  return { label: '중간',     desc: '일상·스트리트, 적당한 보케',    level: 3 }
+  if (aperture <= 11.0) return { label: '깊음',     desc: '풍경·단체 사진, 모두 또렷',     level: 2 }
+  return                       { label: '매우 깊음', desc: '극풍경·접사, 회절 주의',        level: 1 }
 }
 
 /** 흔들림 위험 (셔터 기준) */
-export function blurRating(shutter: number): { label: string; emoji: string; desc: string; level: number; tripod: boolean } {
-  if (shutter >= 1)        return { label: '극도 흔들림 위험', emoji: '🚨', desc: '삼각대 필수, 1초+ 장노출',      level: 5, tripod: true }
-  if (shutter >= 1/30)     return { label: '흔들림 위험',     emoji: '⚠️', desc: '삼각대 권장, 손떨림 보정 활용', level: 4, tripod: true }
-  if (shutter >= 1/125)    return { label: '주의',           emoji: '🤚', desc: '광각·표준 손떨림 OK, 망원 위험', level: 3, tripod: false }
-  if (shutter >= 1/500)    return { label: '안전',           emoji: '✅', desc: '대부분 손떨림 정지',            level: 2, tripod: false }
-  return                          { label: '움직임 정지',     emoji: '⚡', desc: '스포츠·새 액션 정지',           level: 1, tripod: false }
+export function blurRating(shutter: number): { label: string; desc: string; level: number; tripod: boolean } {
+  if (shutter >= 1)        return { label: '극도 흔들림 위험', desc: '삼각대 필수, 1초+ 장노출',      level: 5, tripod: true }
+  if (shutter >= 1/30)     return { label: '흔들림 위험',     desc: '삼각대 권장, 손떨림 보정 활용', level: 4, tripod: true }
+  if (shutter >= 1/125)    return { label: '주의',           desc: '광각·표준 손떨림 OK, 망원 위험', level: 3, tripod: false }
+  if (shutter >= 1/500)    return { label: '안전',           desc: '대부분 손떨림 정지',            level: 2, tripod: false }
+  return                          { label: '움직임 정지',     desc: '스포츠·새 액션 정지',           level: 1, tripod: false }
 }
 
 /** 노이즈 평가 (ISO 기준) */
-export function noiseRating(iso: number): { label: string; emoji: string; desc: string; level: number } {
-  if (iso <= 200)   return { label: '극저 노이즈', emoji: '✨', desc: '인쇄·전시 수준, 매우 깨끗',         level: 1 }
-  if (iso <= 800)   return { label: '저 노이즈',  emoji: '🌟', desc: '일반 인쇄·웹용 OK',                 level: 2 }
-  if (iso <= 3200)  return { label: '중 노이즈',  emoji: '📷', desc: '실내·야간 일반 — 디테일 살짝 손실', level: 3 }
-  if (iso <= 12800) return { label: '높은 노이즈', emoji: '⚠️', desc: '야경·실내 어둠 — 흑백 권장',        level: 4 }
-  return                   { label: '극심 노이즈', emoji: '🚨', desc: '극한 상황 한정, 디테일 큰 손실',    level: 5 }
+export function noiseRating(iso: number): { label: string; desc: string; level: number } {
+  if (iso <= 200)   return { label: '극저 노이즈', desc: '인쇄·전시 수준, 매우 깨끗',         level: 1 }
+  if (iso <= 800)   return { label: '저 노이즈',  desc: '일반 인쇄·웹용 OK',                 level: 2 }
+  if (iso <= 3200)  return { label: '중 노이즈',  desc: '실내·야간 일반 — 디테일 살짝 손실', level: 3 }
+  if (iso <= 12800) return { label: '높은 노이즈', desc: '야경·실내 어둠 — 흑백 권장',        level: 4 }
+  return                   { label: '극심 노이즈', desc: '극한 상황 한정, 디테일 큰 손실',    level: 5 }
 }
 
 /* ─────────────────────────────────────────────

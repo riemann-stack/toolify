@@ -72,7 +72,7 @@ export default function SourdoughPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '6px' }}>{c.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -152,7 +152,7 @@ export default function SourdoughPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             ※ 피크 속도는 <strong style={{ color: 'var(--text)' }}>24°C·백밀·피크에서 급이</strong> 기준으로 위 계산기와 같은 식에서 나온 값입니다(피크 직후에 급이하면 약 1.2배 늘어남). 온도가 10°C 낮아지면 약 2배 느려지고, 통밀·호밀을 섞으면 빨라집니다. &lsquo;적합 온도&rsquo;는 각 비율에 권장하는 보관 환경입니다.
           </p>
         </div>
@@ -189,7 +189,7 @@ export default function SourdoughPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${z.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 800, color: 'var(--text)', marginBottom: '4px' }}>{z.t}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '6px' }}>{z.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
               </div>
             ))}
           </div>
@@ -230,7 +230,7 @@ export default function SourdoughPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             ※ 급이를 며칠에서 몇 주 걸러도 대부분 되살릴 수 있다는 것이 King Arthur의 공식 입장입니다. 단, &lsquo;며칠이면 된다&rsquo;는 날짜가 아니라 <strong style={{ color: 'var(--text)' }}>6~8시간 안에 2~3배 팽창</strong>이라는 상태가 판정 기준입니다. (2026-07 확인 · King Arthur Baking 공식 가이드, Colorado State University Extension, South Dakota State University Extension)
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginTop: '14px' }}>
@@ -240,7 +240,7 @@ export default function SourdoughPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '6px' }}>{c.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -261,11 +261,11 @@ export default function SourdoughPage() {
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${z.c}`, borderRadius: 'var(--radius-s)', padding: '14px 18px' }}>
                 <p style={{ fontSize: '13px', color: z.c, fontWeight: 700, marginBottom: '6px' }}>{z.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>{z.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>{z.desc}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             ※ 분홍·주황 줄무늬는 스타터 표면뿐 아니라 용기 벽에 말라붙은 부분에도 나타나므로 함께 살펴보세요. 이 절의 기준은 King Arthur Baking 공식 문서와 콜로라도·사우스다코타 주립대 익스텐션 자료입니다(2026-07 확인). 국내 공공기관이 배포한 가정용 사워도우 스타터 관리 지침은 확인되지 않았습니다.
           </p>
         </div>
@@ -285,7 +285,7 @@ export default function SourdoughPage() {
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${m.c}`, borderRadius: 'var(--radius-s)', padding: '14px 18px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>{m.p}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>{m.s}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>{m.s}</p>
               </div>
             ))}
           </div>
@@ -306,7 +306,7 @@ export default function SourdoughPage() {
             ].map((f, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${f.color}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '6px' }}>{f.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{f.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{f.desc}</p>
               </div>
             ))}
           </div>
@@ -327,19 +327,18 @@ export default function SourdoughPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/recipe',  icon: '📐', name: '레시피 비율 계산기',    desc: '르방 양에 맞춰 재료 비율 자동 계산' },
-              { href: '/tools/date/dday',       icon: '📅', name: 'D-day 계산기',          desc: '베이킹 날까지 카운트다운' },
-              { href: '/tools/life/pomodoro',   icon: '🍅', name: '뽀모도로 타이머',       desc: '반죽 휴지 시간 관리' },
+              { href: '/tools/cooking/recipe',  name: '레시피 비율 계산기',    desc: '르방 양에 맞춰 재료 비율 자동 계산' },
+              { href: '/tools/date/dday',       name: 'D-day 계산기',          desc: '베이킹 날까지 카운트다운' },
+              { href: '/tools/life/pomodoro',   name: '뽀모도로 타이머',       desc: '반죽 휴지 시간 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

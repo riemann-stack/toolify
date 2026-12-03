@@ -30,4 +30,4 @@
   .tpWide { grid-template-columns: minmax(0, var(--w-wide)); }
   .tpWide .tpRail { display: none; }
 }
-@media (max-width: 640px) { .tp { padding: 0 16px 48px; } }
+@media (max-width: 640px) { .tp { padding: 0 16px 48px; --bleed-x: 16px; } } /* --bleed-x: 광고 자리가 화면 폭으로 나갈 몫(globals.css .adSlot[data-bleed]) */

@@ -186,12 +186,12 @@ export default function PetPage() {
           <h2 className="g-h2">칼로리 계산 공식 (RER / DER)</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--orange-600)', fontWeight: 600, letterSpacing: '0.04em', marginBottom: '8px' }}>RER — 기초 에너지 요구량 (Resting Energy Requirement)</p>
+              <p style={{ fontSize: '13px', color: 'var(--orange-600)', fontWeight: 600, letterSpacing: '0.04em', marginBottom: '8px' }}>RER — 기초 에너지 요구량 (Resting Energy Requirement)</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: 'var(--text)', marginBottom: '6px' }}>RER = 70 × 체중(kg)⁰·⁷⁵</p>
               <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>적정 온도에서 쉬고 있을 때 필요한 열량입니다. 체중을 그대로 쓰지 않고 0.75 거듭제곱(대사체중)을 쓰는 것은 몸집이 클수록 kg당 필요한 열량이 줄어드는 관계(클라이버 법칙)를 반영하기 위해서입니다. 같은 이유로 10kg 개의 RER은 5kg 개의 2배가 아니라 약 1.7배입니다.</p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.04em', marginBottom: '8px' }}>DER — 일일 에너지 요구량 (Daily Energy Requirement)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.04em', marginBottom: '8px' }}>DER — 일일 에너지 요구량 (Daily Energy Requirement)</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: 'var(--text)', marginBottom: '10px' }}>DER = RER × 생활계수</p>
               <div className="tableScroll">
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -223,7 +223,7 @@ export default function PetPage() {
                   </tbody>
                 </table>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
                 본 도구는 <strong style={{ color: 'var(--text)' }}>중성화 × 활동량 6가지 조합</strong>을 개·고양이에 같은 표로 적용하고, 퍼피·키튼은 <strong style={{ color: 'var(--text)' }}>생후 4개월</strong>을 기준으로 급성장기·성장기를 구분합니다.
                 노령(개는 대형 7세·중형 8세·소형 9세, 고양이는 11세부터)에는 같은 조합의 성견 계수에 {SENIOR_FACTOR_RATIO}를 곱합니다.
               </p>
@@ -313,7 +313,7 @@ export default function PetPage() {
               ]
               return (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${ex.color} 19%, transparent)`, borderRadius: 'var(--radius-card)', padding: '18px 20px' }}>
-                <p style={{ fontSize: '11px', color: ex.color, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>{ex.label}</p>
+                <p style={{ fontSize: '13px', color: ex.color, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>{ex.label}</p>
                 <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '12px' }}>{desc}</p>
                 {items.map((item, j) => (
                   <p key={j} style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
@@ -392,7 +392,7 @@ export default function PetPage() {
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 600 }}>{row.label}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{row.l.avg}년</td>
                     <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{row.l.max}년</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{row.l.note}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{row.l.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -431,7 +431,7 @@ export default function PetPage() {
             <strong>혼합 (건식 + 습식)</strong> — 보관·가성비는 건식, 수분·기호성은 습식으로 보완하는 방식입니다. 정해진 표준 비율은 없으며, 본 도구의 <strong>고양이 [건식+습식] 모드</strong>는 편의상 하루 칼로리를
             <strong> 건식 70% : 습식 30%</strong>로 나눈 뒤 각 사료의 칼로리 밀도로 그램 수를 계산합니다. 무게 비율이 아니라 칼로리 비율이라, 습식의 그램 수가 더 크게 나오는 것이 정상입니다.
           </p>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
             ※ 건식 사료의 치석 감소 효과는 일반 건식 전체가 아니라 <strong style={{ color: 'var(--text)' }}>치과 전용·섬유질 설계(VOHC 인증 등)</strong> 사료에 한정됩니다. 일반 건식만으로 치석을 충분히 막기는 어려우며, 칫솔질·스케일링 병행을 권장합니다.
           </p>
         </section>
@@ -449,10 +449,10 @@ export default function PetPage() {
               { pet: '고양이', stage: '시니어·슈퍼시니어 (7세~)', color: 'var(--orange-600)', items: ['갑상선 기능 항진증 검사', '신장 기능 (BUN·크레아티닌) 정기 확인', '혈압 측정 및 인지 기능 저하 관찰'] },
             ].map((item, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px' }}>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '4px' }}>{item.pet}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' }}>{item.pet}</p>
                 <p style={{ fontSize: '14px', fontWeight: 600, color: item.color, marginBottom: '10px' }}>{item.stage}</p>
                 {item.items.map((it, j) => (
-                  <p key={j} style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+                  <p key={j} style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
                     <span style={{ color: item.color, flexShrink: 0 }}>•</span>{it}
                   </p>
                 ))}
@@ -483,20 +483,19 @@ export default function PetPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi',        icon: '⚖️', name: 'BMI 계산기',          desc: '보호자 건강도 챙기세요' },
-              { href: '/tools/health/weightloss',  icon: '🎯', name: '체중 감량 기간 계산기', desc: '칼로리 적자로 달성일 예측' },
-              { href: '/tools/health/bmr',         icon: '🔥', name: '기초대사량 계산기',     desc: '보호자 일일 칼로리 계산' },
-              { href: '/tools/date/dday',          icon: '📅', name: 'D-day 계산기',         desc: '예방접종·검진 일정 관리' },
+              { href: '/tools/health/bmi',        name: 'BMI 계산기',          desc: '보호자 건강도 챙기세요' },
+              { href: '/tools/health/weightloss',  name: '체중 감량 기간 계산기', desc: '칼로리 적자로 달성일 예측' },
+              { href: '/tools/health/bmr',         name: '기초대사량 계산기',     desc: '보호자 일일 칼로리 계산' },
+              { href: '/tools/date/dday',          name: 'D-day 계산기',         desc: '예방접종·검진 일정 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

@@ -5,6 +5,8 @@ import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState, type ReactNode } from 'react'
 import styles from './paint.module.css'
 import { recommendCans, parseClamp, EXTRA_AREA_MAX } from './paintUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 /* ID 카운터 (모듈 레벨) */
 let _paintIdCounter = 0
@@ -61,30 +63,31 @@ function makeRoom(name: string): RoomInput {
 interface PaintType {
   id: string
   name: string
+  /** 한 줄 버튼에 쓰는 짧은 이름 (결과·복사 글에는 name) */
+  short: string
   coveragePerL: number
   badge: string
-  badgeCls: string
   cls: string
   defaultPrice: number
 }
 const PAINT_TYPES: PaintType[] = [
-  { id: 'water',    name: '수성 페인트',  coveragePerL: 10, badge: '실내 표준',  badgeCls: 'bgWater',    cls: 'pntWater',    defaultPrice: 10000 },
-  { id: 'oil',      name: '유성 페인트',  coveragePerL: 12, badge: '나무·금속',  badgeCls: 'bgOil',      cls: 'pntOil',      defaultPrice: 13000 },
-  { id: 'enamel',   name: '에나멜',       coveragePerL: 14, badge: '광택',       badgeCls: 'bgEnamel',   cls: 'pntEnamel',   defaultPrice: 16000 },
-  { id: 'exterior', name: '외부용',       coveragePerL: 8,  badge: '방수',       badgeCls: 'bgExterior', cls: 'pntExterior', defaultPrice: 14000 },
-  { id: 'primer',   name: '프라이머',     coveragePerL: 9,  badge: '밑칠',       badgeCls: 'bgPrimer',   cls: 'pntPrimer',   defaultPrice: 8000 },
-  { id: 'eco',      name: '친환경 (저VOC)', coveragePerL: 10, badge: '아이방',  badgeCls: 'bgEco',      cls: 'pntEco',      defaultPrice: 18000 },
-  { id: 'custom',   name: '직접 입력',   coveragePerL: 10, badge: '',           badgeCls: 'bgWater',    cls: 'pntCustom',   defaultPrice: 10000 },
+  { id: 'water',    name: '수성 페인트',  short: '수성',     coveragePerL: 10, badge: '실내 표준',  cls: 'pntWater',    defaultPrice: 10000 },
+  { id: 'oil',      name: '유성 페인트',  short: '유성',     coveragePerL: 12, badge: '나무·금속',  cls: 'pntOil',      defaultPrice: 13000 },
+  { id: 'enamel',   name: '에나멜',       short: '에나멜',   coveragePerL: 14, badge: '광택',       cls: 'pntEnamel',   defaultPrice: 16000 },
+  { id: 'exterior', name: '외부용',       short: '외부용',   coveragePerL: 8,  badge: '방수',       cls: 'pntExterior', defaultPrice: 14000 },
+  { id: 'primer',   name: '프라이머',     short: '프라이머', coveragePerL: 9,  badge: '밑칠',       cls: 'pntPrimer',   defaultPrice: 8000 },
+  { id: 'eco',      name: '친환경 (저VOC)', short: '친환경', coveragePerL: 10, badge: '아이방',  cls: 'pntEco',      defaultPrice: 18000 },
+  { id: 'custom',   name: '직접 입력',   short: '직접 입력', coveragePerL: 10, badge: '',           cls: 'pntCustom',   defaultPrice: 10000 },
 ]
 
 /* 한국 브랜드 프리셋 — 실내 수성 제품군 도포면적이라 수성·친환경 페인트에만 적용 */
 const BRAND_PAINT_IDS = ['water', 'eco']
 const BRANDS = [
-  { id: 'samhwa',   label: '삼화 (홈앤톤즈)', coverage: 9.5,  cls: 'brandSamhwa' },
-  { id: 'kcc',      label: 'KCC (숲으로)',     coverage: 10,   cls: 'brandKcc' },
-  { id: 'noroo',    label: '노루 (순앤수)',    coverage: 9.5,  cls: 'brandNoroo' },
-  { id: 'dunn',     label: '던에드워드',        coverage: 10,   cls: 'brandDunn' },
-  { id: 'benjamin', label: '벤자민무어',        coverage: 10,   cls: 'brandBenjamin' },
+  { id: 'samhwa',   label: '삼화 (홈앤톤즈)', coverage: 9.5 },
+  { id: 'kcc',      label: 'KCC (숲으로)',     coverage: 10 },
+  { id: 'noroo',    label: '노루 (순앤수)',    coverage: 9.5 },
+  { id: 'dunn',     label: '던에드워드',        coverage: 10 },
+  { id: 'benjamin', label: '벤자민무어',        coverage: 10 },
 ]
 
 /* 가격 프리셋 (1L) */
@@ -345,9 +348,6 @@ export default function PaintClient() {
       setPriceTierId(null)
     }
   }
-  function selectBrand(id: string) {
-    setBrandId(id === brandId ? null : id)
-  }
 
   /* 방 추가/삭제·벽 수정 (탭 2) */
   function addRoom() {
@@ -394,7 +394,7 @@ export default function PaintClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '🎨 페인트 소요량 계산 결과',
+        '페인트 소요량 계산 결과',
         `공간: ${fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평 (${tab1Dims.width.toFixed(2)}m × ${tab1Dims.length.toFixed(2)}m × ${heightM}m)`,
         `페인트: ${paintName} (1L당 ${coverage}㎡)`,
         `시공 면적: ${fmt(t1.totalArea)}㎡ × ${coats}회 도장 + 로스율 ${lossPct}% = ${fmt(t1.requiredPaint, 2)}L 필요`,
@@ -410,7 +410,7 @@ export default function PaintClient() {
         lines.push(`추천 구매: ${partsStr} = ${c.total}L (여유 ${c.surplus.toFixed(1)}L)`)
       }
     } else if (tab === 'detail') {
-      lines.push('🎨 페인트 소요량 (상세)')
+      lines.push('페인트 소요량 (상세)')
       t2Rows.forEach(r => {
         lines.push(`  ${r.roomName} ${r.part}: ${fmt(r.area)}㎡ × ${r.coats}회 = ${fmt(r.paintL, 2)}L`)
       })
@@ -421,7 +421,7 @@ export default function PaintClient() {
       }
     } else {
       lines.push(
-        '🎨 페인트 견적',
+        '페인트 견적',
         `${paintName} ${totalCans}L × ${fmtKRW(pricePerL)} = ${fmtKRW(paintTotalCost)}`,
         `셀프 시공 합계: ${fmtKRW(selfTotal)}`,
         `전문 시공 합계: ${fmtKRW(proTotal)}`,
@@ -434,6 +434,13 @@ export default function PaintClient() {
   }
 
   const pyungOptions = [5, 7, 10, 12, 15, 18, 20, 22, 25, 28, 30, 33, 35, 40]
+
+  /* 접힌 '창문·문 · 기타 면적' 요약 — 지금 계산에 쓰는 값 */
+  const showOpenings = paintWalls || paintDoors || paintFrame
+  const winSummary = winPreset === 'custom'
+    ? (winCount > 0 ? `${winCount}개 ${winW}×${winH}m` : '없음')
+    : (WIN_PRESETS.find(p => p.id === winPreset)?.label ?? '')
+  const doorSummary = doorW === 0.9 && doorH === 2.1 ? `${doorCount}개` : `${doorCount}개 ${doorW}×${doorH}m`
 
   /* ────────────────────────────── 렌더 ────────────────────────────── */
   return (
@@ -456,218 +463,213 @@ export default function PaintClient() {
         <button type="button" role="tab" aria-selected={tab === 'quote'} className={`${styles.tabBtn} ${tab === 'quote' ? styles.tabActive : ''}`}  onClick={() => switchTab('quote')}>비용 견적</button>
       </div>
 
-      {/* ────────────── 탭 1: 간편 ────────────── */}
-      {tab === 'simple' && (
-        <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}><span>공간 정보</span></div>
-            <div className={styles.modeToggle}>
-              <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
-              <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
-            </div>
-
-            {sizeMode === 'pyung' ? (
-              <>
-                <select className={styles.pyungSelect} aria-label="평수 선택" value={pyungCustom !== null ? 'custom' : pyung} onChange={e => {
-                  if (e.target.value === 'custom') { setPyungCustom('15') }
-                  else { setPyungCustom(null); setPyung(Number(e.target.value)) }
-                }}>
-                  {pyungOptions.map(p => <option key={p} value={p}>{p}평</option>)}
-                  <option value="custom">직접 입력…</option>
-                </select>
-                {pyungCustom !== null && (
-                  <div style={{ marginTop: 8 }}>
-                    <input className={styles.smallInput} aria-label="평수 직접 입력" type="number" inputMode="decimal" min={1} max={300}
-                      value={pyungCustom}
-                      onChange={e => setPyungCustom(e.target.value)} />
-                  </div>
-                )}
-                <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (정사각형 가정)</p>
-              </>
-            ) : (
-              <>
-                <div className={styles.dimRow}>
-                  <input className={styles.bigInput} aria-label="가로 (m)" type="number" inputMode="decimal" min={0.1} step={0.1} value={widthM} onChange={e => setWidthM(e.target.value)} />
-                  <span className={styles.dimSep}>×</span>
-                  <input className={styles.bigInput} aria-label="세로 (m)" type="number" inputMode="decimal" min={0.1} step={0.1} value={lengthM} onChange={e => setLengthM(e.target.value)} />
-                </div>
-                <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (≈ {fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평)</p>
-              </>
-            )}
-
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>천장 높이</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="천장 높이 (m)" type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
-              <span className={styles.unit}>m</span>
-            </div>
-            <div className={styles.pills}>
-              {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
-                <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>칠할 부위</span>
-              <span className={styles.cardLabelHint}>복수 선택 가능</span>
-            </div>
-            <div className={styles.partsGrid}>
-              <label className={`${styles.partCard} ${styles.partWalls} ${paintWalls ? styles.partActive : ''}`}>
-                <input type="checkbox" checked={paintWalls} onChange={e => setPaintWalls(e.target.checked)} />
-                <div>
-                  <div className={styles.partLabel}>🟩 벽</div>
-                  <span className={styles.partSub}>4면 둘레 × 천장 높이</span>
-                </div>
-              </label>
-              <label className={`${styles.partCard} ${styles.partCeiling} ${paintCeiling ? styles.partActive : ''}`}>
-                <input type="checkbox" checked={paintCeiling} onChange={e => setPaintCeiling(e.target.checked)} />
-                <div>
-                  <div className={styles.partLabel}>⬜ 천장</div>
-                  <span className={styles.partSub}>방 면적</span>
-                </div>
-              </label>
-              <label className={`${styles.partCard} ${styles.partDoors} ${paintDoors ? styles.partActive : ''}`}>
-                <input type="checkbox" checked={paintDoors} onChange={e => setPaintDoors(e.target.checked)} />
-                <div>
-                  <div className={styles.partLabel}>🚪 문 (양면)</div>
-                  <span className={styles.partSub}>1개당 약 3.78㎡ (0.9×2.1 양면 합산)</span>
-                </div>
-              </label>
-              <label className={`${styles.partCard} ${styles.partFrame} ${paintFrame ? styles.partActive : ''}`}>
-                <input type="checkbox" checked={paintFrame} onChange={e => setPaintFrame(e.target.checked)} />
-                <div>
-                  <div className={styles.partLabel}>🪟 창틀·몰딩</div>
-                  <span className={styles.partSub}>창문 1개당 약 0.5㎡</span>
-                </div>
-              </label>
-            </div>
-
-            <div style={{ height: 12 }} />
-            <span className={styles.subLabel}>기타 도장 면적 (㎡)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="기타 도장 면적 (㎡)" type="text" inputMode="decimal" value={extraAreaStr} onChange={e => setExtraAreaStr(e.target.value.replace(/[^0-9.]/g, ''))} />
-              <span className={styles.unit}>㎡</span>
-            </div>
-          </div>
-
-          {(paintWalls || paintDoors || paintFrame) && (
-            <div className={styles.card}>
-              <div className={styles.cardLabel}>
-                <span>창문 · 문</span>
-                <span className={styles.cardLabelHint}>{paintWalls ? '벽 면적에서 차감' : '문·창틀 도장 개수'}</span>
+      {/* ────────────── 입력 — 공간·칠할 부위·페인트·횟수·로스를 카드 하나에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) ────────────── */}
+      {tab !== 'quote' && (
+        <div className={styles.card}>
+          {tab === 'simple' && (
+            <>
+              <span className={styles.secLabel} id="pt-space-label">공간</span>
+              <div className={styles.modeToggle} role="group" aria-labelledby="pt-space-label">
+                <button type="button" aria-pressed={sizeMode === 'pyung'} className={`${styles.modeBtn} ${styles.modePyung} ${sizeMode === 'pyung' ? styles.modeActive : ''}`} onClick={() => setSizeMode('pyung')}>평수로 입력</button>
+                <button type="button" aria-pressed={sizeMode === 'meter'} className={`${styles.modeBtn} ${styles.modeMeter} ${sizeMode === 'meter' ? styles.modeActive : ''}`} onClick={() => setSizeMode('meter')}>가로×세로(m)</button>
               </div>
-              <span className={styles.subLabel}>창문 — 빠른 선택</span>
-              <div className={styles.presetGrid}>
-                {WIN_PRESETS.map(p => (
-                  <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
-                    {p.label}
-                  </button>
+
+              {/* 평수(또는 가로·세로)와 천장 높이를 한 줄에 */}
+              <div className={sizeMode === 'pyung' ? styles.dimGrid2 : styles.dimGrid3}>
+                {sizeMode === 'pyung' ? (
+                  <div className={styles.field}>
+                    <label className={styles.fieldLabel} htmlFor="pt-pyung">평수</label>
+                    <select id="pt-pyung" className={styles.pyungSelect} value={pyungCustom !== null ? 'custom' : pyung} onChange={e => {
+                      if (e.target.value === 'custom') { setPyungCustom('15') }
+                      else { setPyungCustom(null); setPyung(Number(e.target.value)) }
+                    }}>
+                      {pyungOptions.map(p => <option key={p} value={p}>{p}평</option>)}
+                      <option value="custom">직접 입력…</option>
+                    </select>
+                    {pyungCustom !== null && (
+                      <input className={styles.smallInput} style={{ marginTop: 8 }} aria-label="평수 직접 입력" type="number" inputMode="decimal" min={1} max={300}
+                        value={pyungCustom}
+                        onChange={e => setPyungCustom(e.target.value)} />
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <div className={styles.field}>
+                      <label className={styles.fieldLabel} htmlFor="pt-width">가로 (m)</label>
+                      <input id="pt-width" className={styles.smallInput} type="number" inputMode="decimal" min={0.1} step={0.1} value={widthM} onChange={e => setWidthM(e.target.value)} />
+                    </div>
+                    <div className={styles.field}>
+                      <label className={styles.fieldLabel} htmlFor="pt-length">세로 (m)</label>
+                      <input id="pt-length" className={styles.smallInput} type="number" inputMode="decimal" min={0.1} step={0.1} value={lengthM} onChange={e => setLengthM(e.target.value)} />
+                    </div>
+                  </>
+                )}
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="pt-height">천장 높이 (m)</label>
+                  <input id="pt-height" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
+                </div>
+              </div>
+              <div className={styles.pills} role="group" aria-label="천장 높이 빠른 선택">
+                {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
+                  <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
                 ))}
               </div>
-              {winPreset === 'custom' && (
-                <div className={styles.openingRow}>
-                  <div>
-                    <span className={styles.subLabel}>개수</span>
-                    <input className={styles.smallInput} aria-label="창문 개수" type="number" inputMode="decimal" min={0} value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
-                  </div>
-                  <div>
-                    <span className={styles.subLabel}>가로 (m)</span>
-                    <input className={styles.smallInput} aria-label="창문 가로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={winW} onChange={e => setWinW(n(e.target.value))} />
-                  </div>
-                  <div>
-                    <span className={styles.subLabel}>세로 (m)</span>
-                    <input className={styles.smallInput} aria-label="창문 세로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={winH} onChange={e => setWinH(n(e.target.value))} />
-                  </div>
-                </div>
-              )}
+              <p className={styles.areaShow}>
+                {sizeMode === 'pyung'
+                  ? <>약 {fmt(tab1Dims.area)}㎡ (정사각형 가정)</>
+                  : <>약 {fmt(tab1Dims.area)}㎡ (≈ {fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평)</>}
+              </p>
 
-              <div style={{ height: 12 }} />
-              <span className={styles.subLabel}>문 (기본 0.9 × 2.1m)</span>
-              <div className={styles.openingRow}>
-                <div>
-                  <span className={styles.subLabel}>개수</span>
-                  <input className={styles.smallInput} aria-label="문 개수" type="number" inputMode="decimal" min={0} value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
+              <div className={styles.sec}>
+                <div className={styles.secHead}>
+                  <span className={styles.secLabel} id="pt-parts-label">칠할 부위</span>
+                  <span className={styles.secHint}>복수 선택 가능</span>
                 </div>
-                <div>
-                  <span className={styles.subLabel}>가로 (m)</span>
-                  <input className={styles.smallInput} aria-label="문 가로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={doorW} onChange={e => setDoorW(n(e.target.value))} />
+                <div className={styles.partsGrid} role="group" aria-labelledby="pt-parts-label">
+                  <label className={`${styles.partCard} ${styles.partWalls} ${paintWalls ? styles.partActive : ''}`}>
+                    <input type="checkbox" checked={paintWalls} onChange={e => setPaintWalls(e.target.checked)} />
+                    <span className={styles.partLabel}>벽</span>
+                  </label>
+                  <label className={`${styles.partCard} ${styles.partCeiling} ${paintCeiling ? styles.partActive : ''}`}>
+                    <input type="checkbox" checked={paintCeiling} onChange={e => setPaintCeiling(e.target.checked)} />
+                    <span className={styles.partLabel}>천장</span>
+                  </label>
+                  <label className={`${styles.partCard} ${styles.partDoors} ${paintDoors ? styles.partActive : ''}`}>
+                    <input type="checkbox" checked={paintDoors} onChange={e => setPaintDoors(e.target.checked)} />
+                    <span className={styles.partLabel}>문 (양면)</span>
+                  </label>
+                  <label className={`${styles.partCard} ${styles.partFrame} ${paintFrame ? styles.partActive : ''}`}>
+                    <input type="checkbox" checked={paintFrame} onChange={e => setPaintFrame(e.target.checked)} />
+                    <span className={styles.partLabel}>창틀·몰딩</span>
+                  </label>
                 </div>
-                <div>
-                  <span className={styles.subLabel}>세로 (m)</span>
-                  <input className={styles.smallInput} aria-label="문 세로 (m)" type="number" inputMode="decimal" step={0.1} min={0} value={doorH} onChange={e => setDoorH(n(e.target.value))} />
-                </div>
+                <p className={styles.secNote}>문 1개 양면 약 3.78㎡ · 창틀은 창 1개당 약 0.5㎡</p>
+
+                {/* 창문·문 크기와 기타 면적 — 기본값(표준 창 1개·문 1개·기타 0㎡)이 있어 접어 둔다. 요약에 지금 값 */}
+                <details className={`ui-opts ${styles.opts}`}>
+                  <summary>
+                    <span className="ui-optsL">{showOpenings ? '창문·문 · 기타 면적' : '기타 면적'}</span>
+                    <span className="ui-optsV">
+                      {showOpenings && <>창문 <b>{winSummary}</b> · 문 <b>{doorSummary}</b> · </>}기타 <b>{fmt(t1.extraArea)}㎡</b>
+                    </span>
+                    <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+                  </summary>
+                  <div className="ui-optsBody">
+                    {showOpenings && (
+                      <>
+                        <div className={styles.secHead} style={{ marginTop: 14 }}>
+                          <span className={styles.secLabel} id="pt-win-label">창문</span>
+                          <span className={styles.secHint}>{paintWalls ? '벽 면적에서 차감' : '창틀 도장 개수'}</span>
+                        </div>
+                        <div className={styles.presetGrid} role="group" aria-labelledby="pt-win-label">
+                          {WIN_PRESETS.map(p => (
+                            <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
+                              {p.label}
+                            </button>
+                          ))}
+                        </div>
+                        {winPreset === 'custom' && (
+                          <div className={styles.openingRow}>
+                            <div>
+                              <label className={styles.fieldLabel} htmlFor="pt-win-count">개수</label>
+                              <input id="pt-win-count" className={styles.smallInput} type="number" inputMode="decimal" min={0} value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
+                            </div>
+                            <div>
+                              <label className={styles.fieldLabel} htmlFor="pt-win-w">가로 (m)</label>
+                              <input id="pt-win-w" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={winW} onChange={e => setWinW(n(e.target.value))} />
+                            </div>
+                            <div>
+                              <label className={styles.fieldLabel} htmlFor="pt-win-h">세로 (m)</label>
+                              <input id="pt-win-h" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={winH} onChange={e => setWinH(n(e.target.value))} />
+                            </div>
+                          </div>
+                        )}
+
+                        <div className={styles.secHead} style={{ marginTop: 14 }}>
+                          <span className={styles.secLabel}>문</span>
+                          <span className={styles.secHint}>{paintWalls ? '벽에서 차감' : '문 도장'} · 기본 0.9 × 2.1m</span>
+                        </div>
+                        <div className={styles.openingRow}>
+                          <div>
+                            <label className={styles.fieldLabel} htmlFor="pt-door-count">개수</label>
+                            <input id="pt-door-count" className={styles.smallInput} type="number" inputMode="decimal" min={0} value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
+                          </div>
+                          <div>
+                            <label className={styles.fieldLabel} htmlFor="pt-door-w">가로 (m)</label>
+                            <input id="pt-door-w" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={doorW} onChange={e => setDoorW(n(e.target.value))} />
+                          </div>
+                          <div>
+                            <label className={styles.fieldLabel} htmlFor="pt-door-h">세로 (m)</label>
+                            <input id="pt-door-h" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} value={doorH} onChange={e => setDoorH(n(e.target.value))} />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    <div className={styles.inlineField} style={{ marginTop: 14 }}>
+                      <label className={styles.fieldLabel} htmlFor="pt-extra">기타 도장 면적</label>
+                      <div className={styles.inputRow}>
+                        <input id="pt-extra" className={styles.smallInput} type="text" inputMode="decimal" value={extraAreaStr} onChange={e => setExtraAreaStr(e.target.value.replace(/[^0-9.]/g, ''))} />
+                        <span className={styles.unit}>㎡</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
               </div>
-            </div>
+            </>
           )}
-        </>
-      )}
 
-      {/* ────────────── 공통: 페인트·횟수·로스 ────────────── */}
-      {tab !== 'quote' && (
-        <>
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>페인트 종류</span>
-              <span className={styles.cardLabelHint}>1L당 도장 면적</span>
+          {/* 페인트 종류 — 한 줄 버튼 4칸 + 고른 페인트 한 줄 (예전엔 이름·도포면적·배지 세 줄 카드 7장이 한 열) */}
+          <div className={tab === 'simple' ? styles.sec : undefined}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="pt-paint-label">페인트 종류</span>
+              <b className={styles.secValue}>1L당 {coverage}㎡</b>
             </div>
-            <div className={styles.paintGrid}>
-              {PAINT_TYPES.filter(p => p.id !== 'custom').map(p => (
+            <div className={styles.paintGrid} role="group" aria-labelledby="pt-paint-label">
+              {PAINT_TYPES.map(p => (
                 <button key={p.id} type="button" aria-pressed={paintId === p.id} className={`${styles.paintCard} ${styles[p.cls]} ${paintId === p.id ? styles.pntActive : ''}`} onClick={() => selectPaint(p.id)}>
-                  <p className={styles.paintName}>{p.name}</p>
-                  <p className={styles.paintCoverage}>1L당 약 {p.coveragePerL}㎡</p>
-                  {p.badge && <span className={`${styles.paintBadge} ${styles[p.badgeCls]}`}>{p.badge}</span>}
+                  {p.short}
                 </button>
               ))}
-              <button type="button" aria-pressed={paintId === 'custom'} className={`${styles.paintCard} ${styles.pntCustom} ${paintId === 'custom' ? styles.pntActive : ''}`} onClick={() => selectPaint('custom')}>
-                <p className={styles.paintName}>⚙️ 직접 입력</p>
-                <p className={styles.paintCoverage}>제품별 다름</p>
-              </button>
             </div>
+            <p className={styles.secNote}>
+              {paintId === 'custom'
+                ? '제품별 다름 — 통 라벨의 도포면적을 넣으세요'
+                : <>{pt.name} · {pt.badge} · 평균 1L당 약 {pt.coveragePerL}㎡{brandId && brandApplies && <> → {BRANDS.find(b => b.id === brandId)?.label} 보정</>}</>}
+            </p>
 
             {brandApplies && (
-              <>
-                <span className={styles.subLabel} style={{ marginTop: 14 }}>한국 브랜드 프리셋 (선택, 실내 수성 제품 도포면적 보정)</span>
-                <div className={styles.brandRow}>
-                  {BRANDS.map(b => (
-                    <button key={b.id} type="button" aria-pressed={brandId === b.id} className={`${styles.brandBtn} ${styles[b.cls]} ${brandId === b.id ? styles.brandActive : ''}`} onClick={() => selectBrand(b.id)}>
-                      {b.label}
-                    </button>
-                  ))}
-                </div>
-                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                  현재 적용 — <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>1L당 {coverage}㎡</strong>
-                  {brandId && ` (${BRANDS.find(b => b.id === brandId)?.label} 보정)`}
-                </p>
-              </>
-            )}
-            {paintId !== 'custom' && !brandApplies && (
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
-                현재 적용 — <strong style={{ color: 'var(--text)' }}>1L당 {coverage}㎡</strong> ({pt.name} 평균). 제품마다 다르니 통 라벨의 도포면적을 확인하세요.
-              </p>
+              <div className={styles.brandField}>
+                <label className={styles.fieldLabel} htmlFor="pt-brand">브랜드 보정 <span className={styles.fieldHint}>(선택)</span></label>
+                <select id="pt-brand" className={styles.pyungSelect} value={brandId ?? ''} onChange={e => setBrandId(e.target.value || null)}>
+                  <option value="">선택 안 함</option>
+                  {BRANDS.map(b => <option key={b.id} value={b.id}>{b.label} · {b.coverage}㎡</option>)}
+                </select>
+              </div>
             )}
 
             {paintId === 'custom' && (
               <div className={styles.coverageInputRow}>
                 <div>
-                  <span className={styles.subLabel}>제품명</span>
-                  <input className={styles.textInput} aria-label="제품명" type="text" value={customName} onChange={e => setCustomName(e.target.value)} />
+                  <label className={styles.fieldLabel} htmlFor="pt-custom-name">제품명</label>
+                  <input id="pt-custom-name" className={styles.textInput} type="text" value={customName} onChange={e => setCustomName(e.target.value)} />
                 </div>
                 <div>
-                  <span className={styles.subLabel}>1L당 도장 면적 (㎡)</span>
-                  <input className={styles.smallInput} aria-label="1L당 도장 면적 (㎡)" type="number" inputMode="decimal" step={0.5} min={1} value={customCoverage} onChange={e => setCustomCoverage(e.target.value)} />
+                  <label className={styles.fieldLabel} htmlFor="pt-custom-cov">1L당 면적 (㎡)</label>
+                  <input id="pt-custom-cov" className={styles.smallInput} type="number" inputMode="decimal" step={0.5} min={1} value={customCoverage} onChange={e => setCustomCoverage(e.target.value)} />
                 </div>
               </div>
             )}
           </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>칠할 횟수</span>
-              <span className={styles.cardLabelHint}>2회 표준 권장</span>
+          {/* 칠할 횟수 — 간편 계산만. 상세 계산은 방마다 '이 방의 도장 횟수'를 쓴다 */}
+          {tab === 'simple' && (
+          <div className={styles.sec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="pt-coat-label">칠할 횟수</span>
+              <span className={styles.secHint}>2회 표준 권장</span>
             </div>
-            <div className={styles.coatGrid}>
+            <div className={styles.coatGrid} role="group" aria-labelledby="pt-coat-label">
               <button type="button" aria-pressed={coats === 1} className={`${styles.coatBtn} ${styles.coatOnce} ${coats === 1 ? styles.coatActive : ''}`}  onClick={() => setCoats(1)}>
                 <small>1회</small>덧칠·간단
               </button>
@@ -679,13 +681,14 @@ export default function PaintClient() {
               </button>
             </div>
           </div>
+          )}
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>로스율 (여유분)</span>
-              <span className={styles.cardLabelHint}>10% 표준 권장</span>
+          <div className={styles.sec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel} id="pt-loss-label">로스율 (여유분)</span>
+              <span className={styles.secHint}>10% 표준 권장</span>
             </div>
-            <div className={styles.lossGrid}>
+            <div className={styles.lossGrid} role="group" aria-labelledby="pt-loss-label">
               <button type="button" aria-pressed={lossPct === 5} className={`${styles.lossBtn} ${styles.lossSafe} ${lossPct === 5 ? styles.lossActive : ''}`}  onClick={() => setLossPct(5)}>
                 <small>5%</small>단순 평면
               </button>
@@ -697,17 +700,19 @@ export default function PaintClient() {
               </button>
             </div>
           </div>
-        </>
+        </div>
       )}
 
       {/* ────────────── 탭 1 결과 ────────────── */}
       {tab === 'simple' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>필요한 페인트</p>
-            <p className={styles.heroNum}><RollingNumber value={fmt(t1.requiredPaint, 1)} /><span className={styles.heroUnit}>L</span></p>
-            <p className={styles.heroSub}>{paintName} · {coats}회 도장 · 로스율 {lossPct}% 포함</p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>필요한 페인트</p>
+              <p className={styles.heroNum}><RollingNumber value={fmt(t1.requiredPaint, 1)} /><span className={styles.heroUnit}>L</span></p>
+              <p className={styles.heroSub}>{paintName} · {coats}회 도장 · 로스율 {lossPct}% 포함</p>
+            </div>
+          </ResultBand>
 
           {t1Cans.best && (
             <div className={styles.canRecCard}>
@@ -764,7 +769,7 @@ export default function PaintClient() {
                 {t1.wallAreaGross > 0 && <tr><td>벽 면적 (둘레 × 높이)</td><td>{fmt(t1.wallAreaGross)}㎡</td></tr>}
                 {t1.windowArea > 0 && paintWalls && <tr className={styles.subRow}><td>창문 차감 ({winCount}개)</td><td>−{fmt(t1.windowArea)}㎡</td></tr>}
                 {t1.doorAreaSubtract > 0 && paintWalls && <tr className={styles.subRow}><td>문 면적 차감 ({doorCount}개)</td><td>−{fmt(t1.doorAreaSubtract)}㎡</td></tr>}
-                {t1.ceilingArea > 0 && <tr className={styles.addRow}><td>천장 추가</td><td>+{fmt(t1.ceilingArea)}㎡</td></tr>}
+                {t1.ceilingArea > 0 && <tr className={styles.addRow}><td>천장 추가 (방 면적)</td><td>+{fmt(t1.ceilingArea)}㎡</td></tr>}
                 {t1.doorPaintArea > 0 && <tr className={styles.addRow}><td>문 도장 (양면)</td><td>+{fmt(t1.doorPaintArea)}㎡</td></tr>}
                 {t1.windowFrameArea > 0 && <tr className={styles.addRow}><td>창틀 도장</td><td>+{fmt(t1.windowFrameArea)}㎡</td></tr>}
                 {t1.extraArea > 0 && <tr className={styles.addRow}><td>기타 면적</td><td>+{fmt(t1.extraArea)}㎡</td></tr>}
@@ -775,7 +780,7 @@ export default function PaintClient() {
               </tbody>
             </table>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
-              💡 1L당 도장 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{coverage}㎡</strong> 기준 → 정확 필요량 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(t1.requiredPaint, 2)}L</strong>
+              1L당 도장 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{coverage}㎡</strong> 기준 → 정확 필요량 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(t1.requiredPaint, 2)}L</strong>
             </p>
           </div>
 
@@ -1007,56 +1012,65 @@ export default function PaintClient() {
       {tab === 'quote' && (
         <>
           <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>견적 기준</span>
-              <span className={styles.cardLabelHint}>{tab === 'quote' ? `필요 ${fmt(usedPaintL, 1)}L · 구매 ${totalCans}L` : ''}</span>
-            </div>
-            <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85, marginBottom: 12 }}>
-              {quoteSource === 'detail' ? '상세' : '간편'} 계산 기준 — 시공 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(usedArea)}㎡</strong> · 필요 페인트 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(usedPaintL, 1)}L</strong> · 추천 구매 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{totalCans}L</strong>
+            <span className={styles.secLabel}>견적 기준</span>
+            <p className={styles.quoteBasis}>
+              {quoteSource === 'detail' ? '상세' : '간편'} 계산 기준 — 시공 면적 <strong>{fmt(usedArea)}㎡</strong> · 필요 페인트 <strong className={styles.quoteAccent}>{fmt(usedPaintL, 1)}L</strong> · 추천 구매 <strong className={styles.quoteAccent}>{totalCans}L</strong>
             </p>
 
-            <span className={styles.subLabel}>페인트 1L 가격</span>
-            <div className={styles.priceTierGrid}>
-              {PRICE_TIERS.map(t => (
-                <button key={t.id} type="button" aria-pressed={priceTierId === t.id} className={`${styles.priceTierBtn} ${priceTierId === t.id ? styles.priceTierActive : ''}`} onClick={() => selectPriceTier(t.id)}>
-                  {t.label}
-                  <small>{(t.price / 1000).toLocaleString()}k</small>
-                </button>
-              ))}
-            </div>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="페인트 1L 가격 (원)" type="text" inputMode="numeric"
-                value={fmt(pricePerL, 0)}
-                onChange={e => { setPricePerLStr(parseComma(e.target.value).toString()); setPriceTierId(null) }} />
-              <span className={styles.unit}>원/L</span>
-            </div>
-
-            <div style={{ height: 12 }} />
-            <span className={styles.subLabel}>롤러·트레이 세트 (셀프, 1회)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="롤러·트레이 세트 비용 (원)" type="number" inputMode="decimal" step={1000} min={0} value={rollerCost} onChange={e => setRollerCost(n(e.target.value))} />
-              <span className={styles.unit}>원</span>
+            <div className={styles.sec}>
+              <span className={styles.secLabel} id="pt-price-label">페인트 1L 가격</span>
+              <div className={styles.priceTierGrid} role="group" aria-labelledby="pt-price-label">
+                {PRICE_TIERS.map(t => (
+                  <button key={t.id} type="button" aria-pressed={priceTierId === t.id} className={`${styles.priceTierBtn} ${priceTierId === t.id ? styles.priceTierActive : ''}`} onClick={() => selectPriceTier(t.id)}>
+                    {t.label}
+                    <small>{(t.price / 1000).toLocaleString()}k</small>
+                  </button>
+                ))}
+              </div>
+              <div className={styles.inputRow}>
+                <input className={styles.smallInput} aria-label="페인트 1L 가격 (원)" type="text" inputMode="numeric"
+                  value={fmt(pricePerL, 0)}
+                  onChange={e => { setPricePerLStr(parseComma(e.target.value).toString()); setPriceTierId(null) }} />
+                <span className={styles.unit}>원/L</span>
+              </div>
             </div>
 
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>붓·테이프·커버 (셀프, 1세트)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="붓·테이프·커버 비용 (원)" type="number" inputMode="decimal" step={1000} min={0} value={brushTapeCost} onChange={e => setBrushTapeCost(n(e.target.value))} />
-              <span className={styles.unit}>원</span>
-            </div>
-
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>사다리 (천장 도장 시)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="사다리 비용 (원)" type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
-              <span className={styles.unit}>원</span>
-            </div>
-
-            <div style={{ height: 8 }} />
-            <span className={styles.subLabel}>전문 시공 인건비 (1L당)</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="전문 시공 인건비 1L당 (원)" type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerL} onChange={e => setProLaborPerL(n(e.target.value))} />
-              <span className={styles.unit}>원/L</span>
+            {/* 도구·인건비 — 네 칸을 2×2로 (예전엔 한 칸씩 네 줄) */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>도구·인건비</span>
+                <span className={styles.secHint}>셀프 1세트 · 전문 1L당</span>
+              </div>
+              <div className={styles.costGrid}>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="pt-roller">롤러·트레이</label>
+                  <div className={styles.inputRow}>
+                    <input id="pt-roller" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={rollerCost} onChange={e => setRollerCost(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="pt-brush">붓·테이프·커버</label>
+                  <div className={styles.inputRow}>
+                    <input id="pt-brush" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={brushTapeCost} onChange={e => setBrushTapeCost(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="pt-ladder">사다리 <span className={styles.fieldHint}>(천장 시)</span></label>
+                  <div className={styles.inputRow}>
+                    <input id="pt-ladder" className={styles.smallInput} type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
+                    <span className={styles.unit}>원</span>
+                  </div>
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor="pt-labor">전문 인건비</label>
+                  <div className={styles.inputRow}>
+                    <input id="pt-labor" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerL} onChange={e => setProLaborPerL(n(e.target.value))} />
+                    <span className={styles.unit}>원/L</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1069,7 +1083,7 @@ export default function PaintClient() {
                 </thead>
                 <tbody>
                   <tr className={styles.selfRow}>
-                    <td>페인트 ({paintName})</td>
+                    <td>페인트 ({paintName})<span className={styles.qUnit}>{fmt(pricePerL, 0)}원/L</span></td>
                     <td>{fmt(pricePerL, 0)}원/L</td>
                     <td>{totalCans}L</td>
                     <td>{fmtKRW(paintTotalCost)}</td>
@@ -1096,18 +1110,20 @@ export default function PaintClient() {
                   )}
                   <tr className={styles.totalRowSelf}>
                     <td>셀프 시공 합계</td>
-                    <td colSpan={2}></td>
+                    <td></td>
+                    <td></td>
                     <td>{fmtKRW(selfTotal)}</td>
                   </tr>
                   <tr className={styles.proRow}>
-                    <td>전문 시공 인건비</td>
+                    <td>전문 시공 인건비<span className={styles.qUnit}>{fmt(proLaborPerL, 0)}원/L</span></td>
                     <td>{fmt(proLaborPerL, 0)}원/L</td>
                     <td>{fmt(usedPaintL, 1)}L</td>
                     <td>{fmtKRW(proLaborTotal)}</td>
                   </tr>
                   <tr className={styles.totalRowPro}>
                     <td>전문 시공 합계</td>
-                    <td colSpan={2}></td>
+                    <td></td>
+                    <td></td>
                     <td>{fmtKRW(proTotal)}</td>
                   </tr>
                 </tbody>

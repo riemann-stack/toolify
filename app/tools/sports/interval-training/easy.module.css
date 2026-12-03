@@ -64,6 +64,9 @@
 .pName { color: var(--text); font-weight: 600; white-space: nowrap; }
 .pVal { color: var(--text); font-family: var(--font-sans); font-weight: 800; text-align: right; white-space: nowrap; }
 .pNote { color: var(--muted); font-size: 14px; text-align: right; }
+/* 이름 아래 한 줄 설명 — 세 번째 칸이 휴대폰에서 두 줄로 꺾이던 것 */
+.pSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: normal; }
+.pHi .pName .pSub { color: var(--muted); }
 .pHi { background: color-mix(in srgb, var(--success) 12%, transparent); }
 .pHi .pName, .pHi .pVal { color: var(--success); }
 

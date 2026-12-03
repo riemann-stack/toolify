@@ -11,17 +11,17 @@ import { SHOE_M, SHOE_F } from './sizeData'
 type Category = 'shoes' | 'top' | 'bottom' | 'bra' | 'ring' | 'hat' | 'glove' | 'belt'
 type Gender = 'm' | 'f'
 
-const CLOTHING: { id: Category; label: string; emoji: string }[] = [
-  { id: 'shoes',  label: '신발',  emoji: '👟' },
-  { id: 'top',    label: '상의',  emoji: '👕' },
-  { id: 'bottom', label: '하의',  emoji: '👖' },
-  { id: 'bra',    label: '속옷',  emoji: '👙' },
+const CLOTHING: { id: Category; label: string; }[] = [
+  { id: 'shoes',  label: '신발' },
+  { id: 'top',    label: '상의' },
+  { id: 'bottom', label: '하의' },
+  { id: 'bra',    label: '속옷' },
 ]
-const ACCESSORY: { id: Category; label: string; emoji: string }[] = [
-  { id: 'ring',  label: '반지', emoji: '💍' },
-  { id: 'hat',   label: '모자', emoji: '🧢' },
-  { id: 'glove', label: '장갑', emoji: '🧤' },
-  { id: 'belt',  label: '벨트', emoji: '🪢' },
+const ACCESSORY: { id: Category; label: string; }[] = [
+  { id: 'ring',  label: '반지' },
+  { id: 'hat',   label: '모자' },
+  { id: 'glove', label: '장갑' },
+  { id: 'belt',  label: '벨트' },
 ]
 
 const HAS_GENDER: Category[] = ['shoes', 'top', 'bottom', 'glove']
@@ -173,14 +173,14 @@ const BELT_DATA = [
 // 카테고리 메타
 // ──────────────────────────────────────
 const CATEGORY_META: Record<Category, { title: string; subtitle: string; hint: string }> = {
-  shoes:  { title: '👟 신발 사이즈', subtitle: '한국 mm ↔ US/UK/EU 변환', hint: '📏 발 길이: 종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정 (양쪽 발 중 더 긴 쪽 기준)' },
-  top:    { title: '👕 상의 사이즈', subtitle: '가슴둘레 기반 한국 ↔ US/EU/UK 변환', hint: '📏 가슴둘레: 양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정' },
-  bottom: { title: '👖 하의 사이즈', subtitle: '허리 인치·cm 동시 표시', hint: '📏 허리둘레: 배꼽 위 1~2cm, 가장 가는 부분을 수평으로 측정 (청바지 인치는 허리 둘레의 인치)' },
-  bra:    { title: '👙 브라 사이즈', subtitle: '밑가슴 + 컵 사이즈 변환', hint: '📏 밴드: 가슴 바로 아래 갈비뼈 둘레 측정 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레' },
-  ring:   { title: '💍 반지 사이즈', subtitle: '한국 호 ↔ US/UK/EU/일본', hint: '📏 손가락 둘레: 종이를 손가락에 감아 표시 후 펜으로 표시한 길이를 자로 측정 (관절을 통과해야 함)' },
-  hat:    { title: '🧢 모자 사이즈', subtitle: '머리 둘레 기반 변환', hint: '📏 머리 둘레: 이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정' },
-  glove:  { title: '🧤 장갑 사이즈', subtitle: '손바닥 둘레 기반 변환', hint: '📏 손바닥 둘레: 엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정' },
-  belt:   { title: '🪢 벨트 사이즈', subtitle: '허리 둘레 기반 변환', hint: '📏 벨트: 기존에 잘 맞는 바지의 허리 사이즈 + 5cm 또는 직접 허리 둘레 측정 (벨트 총 길이 = 허리 + 12~15cm)' },
+  shoes:  { title: '신발 사이즈', subtitle: '한국 mm ↔ US/UK/EU 변환', hint: '발 길이: 종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정 (양쪽 발 중 더 긴 쪽 기준)' },
+  top:    { title: '상의 사이즈', subtitle: '가슴둘레 기반 한국 ↔ US/EU/UK 변환', hint: '가슴둘레: 양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정' },
+  bottom: { title: '하의 사이즈', subtitle: '허리 인치·cm 동시 표시', hint: '허리둘레: 배꼽 위 1~2cm, 가장 가는 부분을 수평으로 측정 (청바지 인치는 허리 둘레의 인치)' },
+  bra:    { title: '브라 사이즈', subtitle: '밑가슴 + 컵 사이즈 변환', hint: '밴드: 가슴 바로 아래 갈비뼈 둘레 측정 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레' },
+  ring:   { title: '반지 사이즈', subtitle: '한국 호 ↔ US/UK/EU/일본', hint: '손가락 둘레: 종이를 손가락에 감아 표시 후 펜으로 표시한 길이를 자로 측정 (관절을 통과해야 함)' },
+  hat:    { title: '모자 사이즈', subtitle: '머리 둘레 기반 변환', hint: '머리 둘레: 이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정' },
+  glove:  { title: '장갑 사이즈', subtitle: '손바닥 둘레 기반 변환', hint: '손바닥 둘레: 엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정' },
+  belt:   { title: '벨트 사이즈', subtitle: '허리 둘레 기반 변환', hint: '벨트: 기존에 잘 맞는 바지의 허리 사이즈 + 5cm 또는 직접 허리 둘레 측정 (벨트 총 길이 = 허리 + 12~15cm)' },
 }
 
 // ──────────────────────────────────────
@@ -245,7 +245,7 @@ export default function SizeClient() {
                 className={`${styles.tab} ${getActiveClass(c.id)}`}
                 onClick={() => selectCategory(c.id)}
               >
-                {c.emoji} {c.label}
+                {c.label}
               </button>
             ))}
           </div>
@@ -261,7 +261,7 @@ export default function SizeClient() {
                 className={`${styles.tab} ${getActiveClass(c.id)}`}
                 onClick={() => selectCategory(c.id)}
               >
-                {c.emoji} {c.label}
+                {c.label}
               </button>
             ))}
           </div>
@@ -282,13 +282,13 @@ export default function SizeClient() {
                 aria-pressed={gender === 'm'}
                 className={`${styles.genderBtn} ${gender === 'm' ? styles.genderBtnActive : ''}`}
                 onClick={() => setGender('m')}
-              >👨 남성</button>
+              >남성</button>
               <button
                 type="button"
                 aria-pressed={gender === 'f'}
                 className={`${styles.genderBtn} ${gender === 'f' ? styles.genderBtnActive : ''}`}
                 onClick={() => setGender('f')}
-              >👩 여성</button>
+              >여성</button>
             </div>
           )}
         </div>
@@ -371,7 +371,7 @@ function Recommend({ label, value, meta, warn }: { label: string; value: string;
       <span className={styles.recommendLabel}>{label}</span>
       <span className={styles.recommendValue}>{value}</span>
       {meta && <span className={styles.recommendMeta}>{meta}</span>}
-      {warn && <span className={styles.recommendWarn}>⚠️ {warn}</span>}
+      {warn && <span className={styles.recommendWarn}>{warn}</span>}
     </div>
   )
 }

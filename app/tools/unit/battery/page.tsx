@@ -103,13 +103,13 @@ export default function BatteryPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>mAh (밀리암페어시)</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>mAh (밀리암페어시)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.7 }}>
                 전류량 × 시간. <strong>전압이 다르면 직접 비교 불가</strong>. 예) 3.7V 10,000mAh와 5V 10,000mAh는 다른 에너지.
               </p>
             </div>
             <div style={{ background: 'color-mix(in srgb, var(--accent) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent)', marginBottom: '4px', fontWeight: 700 }}>Wh (와트시)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', marginBottom: '4px', fontWeight: 700 }}>Wh (와트시)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.7 }}>
                 전압 × 전류 × 시간 = <strong>실제 에너지량</strong>. 항공 규정·노트북·전기차 모두 Wh 기준.
               </p>
@@ -129,7 +129,7 @@ export default function BatteryPage() {
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 800, color: 'var(--text)', letterSpacing: '-0.5px', marginBottom: '6px' }}>
               Wh = (<span style={{ color: 'var(--accent)' }}>mAh</span> × <span style={{ color: 'var(--accent)' }}>V</span>) ÷ 1000
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
               역산: mAh = (Wh ÷ V) × 1000
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function BatteryPage() {
               { ex: '5,000mAh × 5V',     res: '25 Wh' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 12px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{c.ex}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{c.ex}</p>
                 <p style={{ fontSize: '15px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800, marginTop: '2px' }}>= {c.res}</p>
               </div>
             ))}
@@ -157,7 +157,7 @@ export default function BatteryPage() {
             대표 브랜드의 보조배터리를 3.7V 기준으로 환산한 표입니다. 실제 제품 표기 Wh가 우선이며, 제조사 공식 Wh는 셀 정격전압(대개 3.6~3.65V)을 쓰기 때문에 3.7V 환산치보다 약간 낮을 수 있습니다(예: Anker 737 공식 86.4Wh). 반입 판정(100Wh·160Wh 경계)에는 영향이 없습니다. 맨 아래 EcoFlow RIVER 2는 <strong style={{ color: 'var(--text)' }}>보조배터리가 아니라 포터블 파워스테이션</strong>(LiFePO4·AC 콘센트 내장)으로, 별개 제품군이며 대부분 160Wh를 초과해 기내 반입이 불가합니다.
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 540 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 540 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['브랜드 / 모델', 'mAh', 'Wh (3.7V)', '반입'].map((h, i) => (
@@ -167,15 +167,15 @@ export default function BatteryPage() {
               </thead>
               <tbody>
                 {[
-                  { n: 'Anker PowerCore 10000',   m: '10,000', w: '37',    s: '✅', c: 'var(--success)' },
-                  { n: 'Anker PowerCore 20100',   m: '20,100', w: '74.4',  s: '✅', c: 'var(--success)' },
-                  { n: 'Anker PowerCore 26800',   m: '26,800', w: '99.2',  s: '✅', c: 'var(--success)' },
-                  { n: '샤오미 Mi 10000mAh',      m: '10,000', w: '37',    s: '✅', c: 'var(--success)' },
-                  { n: '샤오미 Mi 20000mAh',      m: '20,000', w: '74',    s: '✅', c: 'var(--success)' },
-                  { n: 'RAVPower 26800',          m: '26,800', w: '99.2',  s: '✅', c: 'var(--success)' },
-                  { n: 'Anker 737 (PowerCore 24K)',m: '24,000', w: '88.8',  s: '✅', c: 'var(--success)' },
-                  { n: 'Zendure SuperTank',       m: '27,000', w: '99.9',  s: '✅ 한계', c: 'var(--success)' },
-                  { n: 'EcoFlow RIVER 2 (파워스테이션)', m: '—', w: '256',   s: '❌', c: 'var(--danger)' },
+                  { n: 'Anker PowerCore 10000',   m: '10,000', w: '37',    s: '✓', c: 'var(--success)' },
+                  { n: 'Anker PowerCore 20100',   m: '20,100', w: '74.4',  s: '✓', c: 'var(--success)' },
+                  { n: 'Anker PowerCore 26800',   m: '26,800', w: '99.2',  s: '✓', c: 'var(--success)' },
+                  { n: '샤오미 Mi 10000mAh',      m: '10,000', w: '37',    s: '✓', c: 'var(--success)' },
+                  { n: '샤오미 Mi 20000mAh',      m: '20,000', w: '74',    s: '✓', c: 'var(--success)' },
+                  { n: 'RAVPower 26800',          m: '26,800', w: '99.2',  s: '✓', c: 'var(--success)' },
+                  { n: 'Anker 737 (PowerCore 24K)',m: '24,000', w: '88.8',  s: '✓', c: 'var(--success)' },
+                  { n: 'Zendure SuperTank',       m: '27,000', w: '99.9',  s: '✓ 한계', c: 'var(--success)' },
+                  { n: 'EcoFlow RIVER 2 (파워스테이션)', m: '—', w: '256',   s: '✕', c: 'var(--danger)' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 500 }}>{r.n}</td>
@@ -199,17 +199,17 @@ export default function BatteryPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
             {[
-              { air: '🇰🇷 대한항공 (KE)',     limit: '160Wh 이하 1인당 최대 2개 (100~160Wh는 승인 필요)', note: '160Wh 초과 반입 불가. 2026-01-26부터 기내 사용·충전 금지.' },
-              { air: '🇰🇷 아시아나 (OZ)',     limit: '보조배터리 최대 2개 / 교체용 배터리 100Wh 이하 5개',  note: '100~160Wh는 승인 필요·교체용과 합산 2개. 기내 사용·충전 금지, 예비 배터리는 모두 기내 휴대만 가능.' },
-              { air: '🇺🇸 델타 (DL)',         limit: '보조배터리 1인 2개 · 개당 100Wh 이하', note: '100~160Wh 보조배터리는 반입 불가 (2026-05-01~). Hoverboard·전동 킥보드 배터리는 전면 금지.' },
-              { air: '🇺🇸 유나이티드 (UA)',   limit: '100Wh 이하 승인 불필요 / 100~160Wh 승인 시 2개', note: 'FAA 규정에 따라 위탁 수하물 절대 금지. 개수·기내 사용 제한은 노선·시점별 항공사 공지 확인.' },
-              { air: '🇯🇵 일본항공 (JL)',     limit: '160Wh 이하 (160Wh 초과 불가)',    note: '일본 국토교통성 방침에 따라 보조배터리는 선반이 아닌 손이 닿는 곳에 보관하도록 안내(항공사 공지 기준, 출발 전 확인). 훼손·부풀어 오른 배터리는 반입 거부.' },
-              { air: '🇸🇬 싱가포르항공 (SQ)', limit: '100Wh 이하 승인 불필요 / 100~160Wh 승인 시 2개', note: '기내에서 보조배터리 사용·충전 금지, 자회사 스쿠트도 동일(항공사 공지 기준, 출발 전 확인).' },
+              { air: '대한항공 (KE)',     limit: '160Wh 이하 1인당 최대 2개 (100~160Wh는 승인 필요)', note: '160Wh 초과 반입 불가. 2026-01-26부터 기내 사용·충전 금지.' },
+              { air: '아시아나 (OZ)',     limit: '보조배터리 최대 2개 / 교체용 배터리 100Wh 이하 5개',  note: '100~160Wh는 승인 필요·교체용과 합산 2개. 기내 사용·충전 금지, 예비 배터리는 모두 기내 휴대만 가능.' },
+              { air: '델타 (DL)',         limit: '보조배터리 1인 2개 · 개당 100Wh 이하', note: '100~160Wh 보조배터리는 반입 불가 (2026-05-01~). Hoverboard·전동 킥보드 배터리는 전면 금지.' },
+              { air: '유나이티드 (UA)',   limit: '100Wh 이하 승인 불필요 / 100~160Wh 승인 시 2개', note: 'FAA 규정에 따라 위탁 수하물 절대 금지. 개수·기내 사용 제한은 노선·시점별 항공사 공지 확인.' },
+              { air: '일본항공 (JL)',     limit: '160Wh 이하 (160Wh 초과 불가)',    note: '일본 국토교통성 방침에 따라 보조배터리는 선반이 아닌 손이 닿는 곳에 보관하도록 안내(항공사 공지 기준, 출발 전 확인). 훼손·부풀어 오른 배터리는 반입 거부.' },
+              { air: '싱가포르항공 (SQ)', limit: '100Wh 이하 승인 불필요 / 100~160Wh 승인 시 2개', note: '기내에서 보조배터리 사용·충전 금지, 자회사 스쿠트도 동일(항공사 공지 기준, 출발 전 확인).' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '6px' }}>{c.air}</p>
-                <p style={{ fontSize: '12px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: '4px' }}>{c.limit}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.note}</p>
+                <p style={{ fontSize: '13px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: '4px' }}>{c.limit}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.note}</p>
               </div>
             ))}
           </div>
@@ -252,9 +252,9 @@ export default function BatteryPage() {
               },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: '4px' }}>{c.d}</p>
+                <p style={{ fontSize: '13px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: '4px' }}>{c.d}</p>
                 <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '6px' }}>{c.t}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>{c.body}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{c.body}</p>
               </div>
             ))}
           </div>
@@ -279,7 +279,7 @@ export default function BatteryPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['전압', '주로 쓰이는 곳', '100Wh 이하', '160Wh 이하'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -287,7 +287,7 @@ export default function BatteryPage() {
                 {V_ROWS.map((r, i) => (
                   <tr key={r.v} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.v}V</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{r.use}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.use}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{mahAt(100, r.v).toLocaleString('en-US')} mAh</td>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{mahAt(160, r.v).toLocaleString('en-US')} mAh</td>
                   </tr>
@@ -308,17 +308,17 @@ export default function BatteryPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
             {[
-              { q: '10,000mAh는 몇 Wh?',           a: '37 Wh',           sub: '10,000 × 3.7 ÷ 1000 = 37Wh — 휴대 반입 OK ✅' },
-              { q: '20,000mAh 비행기 반입 가능?',   a: '74 Wh — 가능 ✅', sub: '100Wh 미만, 일반 휴대 반입 가능 (위탁은 불가)' },
+              { q: '10,000mAh는 몇 Wh?',           a: '37 Wh',           sub: '10,000 × 3.7 ÷ 1000 = 37Wh — 휴대 반입 OK ✓' },
+              { q: '20,000mAh 비행기 반입 가능?',   a: '74 Wh — 가능 ✓', sub: '100Wh 미만, 일반 휴대 반입 가능 (위탁은 불가)' },
               { q: '100Wh 한도는 몇 mAh?',          a: '~27,027 mAh',     sub: '3.7V 기준: 100Wh × 1000 ÷ 3.7 = 약 27,027mAh' },
               { q: '5,000mAh × 5V는?',              a: '25 Wh',           sub: '계산은 맞지만 5V는 USB 출력 전압 — 셀 용량(mAh)에 곱하면 에너지를 부풀려 계산하게 됨. 반입 판정은 셀 전압(3.6~3.7V) 기준 Wh로' },
-              { q: '50,000mAh 비행기 반입?',        a: '185 Wh — 불가 ❌', sub: '160Wh 초과로 일반 항공기 반입 불가' },
+              { q: '50,000mAh 비행기 반입?',        a: '185 Wh — 불가 ✕', sub: '160Wh 초과로 일반 항공기 반입 불가' },
               { q: '27,000mAh가 한계인 이유?',      a: '99.9 Wh',         sub: '3.7V 기준 27,000mAh = 99.9Wh로 100Wh 직전. 더 큰 용량은 사전 승인 필요' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>Q. {c.q}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px', fontWeight: 600 }}>Q. {c.q}</p>
                 <p style={{ fontSize: '17px', color: 'var(--accent)', fontWeight: 800, fontFamily: 'var(--font-sans)', marginBottom: '4px', letterSpacing: '-0.3px' }}>{c.a}</p>
-                <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.sub}</p>
               </div>
             ))}
           </div>
@@ -339,10 +339,10 @@ export default function BatteryPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/jet-lag',   icon: '✈️', name: '시차 적응 계산기',   desc: '여행 전·중·후 시차 적응 일정' },
-              { href: '/tools/life/unit-price',icon: '🏷️', name: '단가 비교 계산기',   desc: '보조배터리 mAh당 가격 비교' },
-              { href: '/tools/unit/converter', icon: '📐', name: '단위 변환기',         desc: '길이·무게·시간 등 14종 통합 변환' },
-              { href: '/tools/life/packing',   icon: '🧳', name: '여행 짐 계산기',     desc: '일수·기온별 짐 개수·체크리스트' },
+              { href: '/tools/date/jet-lag',   name: '시차 적응 계산기',   desc: '여행 전·중·후 시차 적응 일정' },
+              { href: '/tools/life/unit-price',name: '단가 비교 계산기',   desc: '보조배터리 mAh당 가격 비교' },
+              { href: '/tools/unit/converter', name: '단위 변환기',         desc: '길이·무게·시간 등 14종 통합 변환' },
+              { href: '/tools/life/packing',   name: '여행 짐 계산기',     desc: '일수·기온별 짐 개수·체크리스트' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -357,9 +357,8 @@ export default function BatteryPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -13,15 +13,16 @@ import {
   fmtDateKo, fmtDateInput,
   saveProfile, loadProfile, clearProfile,
 } from './pregnancyUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'main' | 'tests' | 'fetal' | 'checklist' | 'reverse'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'main',      name: '주수 계산',  icon: '' },
-  { id: 'tests',     name: '산전 검사',  icon: '' },
-  { id: 'fetal',     name: '태아 크기',   icon: '' },
-  { id: 'checklist', name: '체크리스트', icon: '' },
-  { id: 'reverse',   name: '예정일 역산', icon: '' },
+const TABS: { id: Tab; name: string }[] = [
+  { id: 'main',      name: '주수 계산' },
+  { id: 'tests',     name: '산전 검사' },
+  { id: 'fetal',     name: '태아 크기' },
+  { id: 'checklist', name: '체크리스트' },
+  { id: 'reverse',   name: '예정일 역산' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -222,24 +223,24 @@ export default function PregnancyClient() {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }}>{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
 
       {loadedFromStorage && (
         <div className={styles.infoBox}>
-          💾 저장된 임신 정보를 불러왔습니다. 오늘 기준 주수가 자동 갱신됩니다.
+          저장된 임신 정보를 불러왔습니다. 오늘 기준 주수가 자동 갱신됩니다.
         </div>
       )}
 
-      {/* 공통 입력 */}
-      <div className={styles.card}>
-        <label className={styles.label}>
-          입력 방식
+      {/* 공통 입력 — 카드 한 장: 입력 방식(한 줄 3칸) → 날짜·태명(라벨 옆 칸) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="pregnancy-mode-label">입력 방식</span>
           <span className={styles.labelHint}>기본: 마지막 생리일</span>
-        </label>
-        <div className={styles.optionRow} role="group" aria-label="입력 방식">
+        </div>
+        <div className={styles.optionRow} role="group" aria-labelledby="pregnancy-mode-label">
           {([
             { v: 'lmp',        label: '마지막 생리일' },
             { v: 'conception', label: '수정일 (배란일)' },
@@ -252,26 +253,24 @@ export default function PregnancyClient() {
             </button>
           ))}
         </div>
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.label} htmlFor="pregnancy-date">
-          {inputMode === 'lmp' ? '마지막 생리 시작일' : inputMode === 'conception' ? '수정일' : '출산 예정일'}
-        </label>
-        <input id="pregnancy-date" className={styles.dateInput} type="date"
-          min={inputMode === 'duedate' ? undefined : (minDate || undefined)}
-          max={inputMode === 'duedate' ? undefined : (maxDate || undefined)}
-          value={date} onChange={e => setDate(e.target.value)} />
-      </div>
+        <div className={`${styles.sec} ${styles.fieldGrid}`}>
+          <label className={styles.fieldLabel} htmlFor="pregnancy-date">
+            {inputMode === 'lmp' ? '마지막 생리 시작일' : inputMode === 'conception' ? '수정일' : '출산 예정일'}
+          </label>
+          <input id="pregnancy-date" className={styles.dateInput} type="date"
+            min={inputMode === 'duedate' ? undefined : (minDate || undefined)}
+            max={inputMode === 'duedate' ? undefined : (maxDate || undefined)}
+            value={date} onChange={e => setDate(e.target.value)} />
 
-      <div className={styles.card}>
-        <label className={styles.label} htmlFor="pregnancy-f1">
-          태명 <span className={styles.labelHint}>선택</span>
-        </label>
-        <input id="pregnancy-f1" className={styles.dateInput} type="text"
-          placeholder="예: 콩이, 복덩이, 하늘이..."
-          value={babyName} maxLength={10}
-          onChange={e => setBabyName(e.target.value)} />
+          <label className={styles.fieldLabel} htmlFor="pregnancy-f1">
+            태명 <span className={styles.labelHint}>선택</span>
+          </label>
+          <input id="pregnancy-f1" className={styles.dateInput} type="text"
+            placeholder="예: 콩이, 복덩이, 하늘이..."
+            value={babyName} maxLength={10}
+            onChange={e => setBabyName(e.target.value)} />
+        </div>
       </div>
 
       <details className={styles.advanced}>
@@ -300,7 +299,7 @@ export default function PregnancyClient() {
         </div>
         {isMultiple && (
           <div className={styles.warnBox} style={{ marginTop: 8 }}>
-            ⚠️ <strong>쌍태아 임신은 검진 빈도가 더 잦고(2~3주 간격), 절반 이상이 37주 전에 태어나는 등</strong> 단태아와 다릅니다.
+            <strong>쌍태아 임신은 검진 빈도가 더 잦고(2~3주 간격), 절반 이상이 37주 전에 태어나는 등</strong> 단태아와 다릅니다.
             <strong> 본 도구의 예정일·산전 검사·마일스톤은 단태아 40주 기준 그대로 표시되며 쌍태아용으로 조정되지 않습니다</strong> — 실제 일정은 담당 산부인과 안내를 우선하세요.
           </div>
         )}
@@ -323,22 +322,24 @@ export default function PregnancyClient() {
         <>
           {overdue && (
             <div className={styles.warnBox}>
-              ⚠️ <strong>임신 {result.currentWeek}주는 정상 분만 범위(보통 37~42주)를 벗어납니다.</strong> 입력한 날짜·입력 방식을 다시 확인하세요. 실제로 예정일이 지났다면 즉시 산부인과 진료가 필요합니다.
+              <strong>임신 {result.currentWeek}주는 정상 분만 범위(보통 37~42주)를 벗어납니다.</strong> 입력한 날짜·입력 방식을 다시 확인하세요. 실제로 예정일이 지났다면 즉시 산부인과 진료가 필요합니다.
             </div>
           )}
-          <div className={`${styles.heroCard} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>
-              {babyName ? `🤱 ${babyName}` : '현재 임신 주수'}
+          <ResultBand>
+            <div className={`${styles.heroCard} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>
+                {babyName ? `${babyName}` : '현재 임신 주수'}
+              </div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.currentWeek)} />주 <RollingNumber value={String(result.currentDay)} />일</div>
+              <div className={styles.heroSub}>
+                {result.isPast
+                  ? '출산 예정일이 지났습니다'
+                  : babyName
+                    ? `${babyName}와의 만남까지 D-${result.daysToDue}`
+                    : `출산 예정일까지 D-${result.daysToDue}`}
+              </div>
             </div>
-            <div className={styles.heroNum}><RollingNumber value={String(result.currentWeek)} />주 <RollingNumber value={String(result.currentDay)} />일</div>
-            <div className={styles.heroSub}>
-              {result.isPast
-                ? '출산 예정일이 지났습니다 🎉'
-                : babyName
-                  ? `${babyName}와의 만남까지 D-${result.daysToDue} 💕`
-                  : `출산 예정일까지 D-${result.daysToDue}`}
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 삼분기 진행 게이지 */}
           <div className={styles.card}>
@@ -411,7 +412,6 @@ export default function PregnancyClient() {
           {fetal && (
             <div className={styles.fetalBig} style={{ padding: '18px 20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center' }}>
-                <span style={{ fontSize: 36 }}>{fetal.emoji}</span>
                 <div>
                   <div style={{ fontSize: 15, color: 'var(--text)', fontWeight: 700, fontFamily: 'var(--font-sans)' }}>
                     {result.currentWeek}주차 — <span style={{ color: 'var(--pink-600)' }}>{fetal.size} 크기 ({fetal.length})</span>
@@ -436,7 +436,7 @@ export default function PregnancyClient() {
       {tab === 'tests' && result && (
         <>
           <div className={styles.warnBox}>
-            ⚠️ <strong>본 일정은 보건복지부·대한산부인과학회의 일반 가이드라인이며 의학적 처방이 아닙니다.</strong>
+            <strong>본 일정은 보건복지부·대한산부인과학회의 일반 가이드라인이며 의학적 처방이 아닙니다.</strong>
             검사 시기·항목은 병원·산모 상태·고위험 임신·쌍태아 여부에 따라 달라집니다. 실제 일정은 담당 산부인과 안내를 우선하세요.
           </div>
 
@@ -453,7 +453,7 @@ export default function PregnancyClient() {
                   <div key={t.test.id} className={`${styles.testRow} ${cls}`}>
                     <div>
                       <div className={styles.testName}>
-                        {t.status === 'past' ? '○' : t.status === 'current' ? '🟡' : '📅'}
+                        {t.status === 'past' ? '✓' : t.status === 'current' ? '●' : '○'}
                         {' '}{t.test.name}
                         {t.test.importance === 'essential' && (
                           <span style={{ marginLeft: 6, fontSize: 13, color: 'var(--orange-600)', fontWeight: 700 }}>핵심</span>
@@ -479,7 +479,7 @@ export default function PregnancyClient() {
           </div>
 
           <div className={styles.infoBox}>
-            💡 <strong>국민건강보험에서 일부 검사 비용을 지원</strong>합니다 (본인부담률 차이 있음). 검사 비용·필요성은 담당 산부인과·국민건강보험공단 1577-1000으로 문의하세요.
+            <strong>국민건강보험에서 일부 검사 비용을 지원</strong>합니다 (본인부담률 차이 있음). 검사 비용·필요성은 담당 산부인과·국민건강보험공단 1577-1000으로 문의하세요.
           </div>
 
           <div className={styles.resultActions}>
@@ -499,12 +499,11 @@ export default function PregnancyClient() {
       {tab === 'fetal' && result && fetal && (
         <>
           <div className={styles.warnBox}>
-            ⚠️ <strong>본 정보는 일반적 발달 패턴이며 의학적 진단이 아닙니다.</strong>
+            <strong>본 정보는 일반적 발달 패턴이며 의학적 진단이 아닙니다.</strong>
             태아 크기·발달은 개체차가 매우 크며 정상 범위 내에서도 다양한 차이가 있습니다. 정확한 평가는 산부인과 초음파로만 가능합니다.
           </div>
 
           <div className={styles.fetalBig}>
-            <span className={styles.fetalEmojiBig}>{fetal.emoji}</span>
             <div className={styles.fetalSizeBig}>{fetal.size} 크기</div>
             <div className={styles.fetalLength}>{fetal.length} · {result.currentWeek}주차</div>
             <div className={styles.fetalDev}>{fetal.development}</div>
@@ -514,7 +513,7 @@ export default function PregnancyClient() {
             <label className={styles.label}>임산부 가이드 (현재 주차)</label>
             <div className={styles.guideGrid}>
               <div className={styles.guideCard}>
-                <div className={`${styles.guideTitle} ${styles.guideTitleGood}`}>✅ 추천 활동</div>
+                <div className={`${styles.guideTitle} ${styles.guideTitleGood}`}>✓ 추천 활동</div>
                 <ul className={styles.guideList}>
                   <li>임산부 요가·필라테스</li>
                   <li>가벼운 산책 (30분)</li>
@@ -523,7 +522,7 @@ export default function PregnancyClient() {
                 </ul>
               </div>
               <div className={styles.guideCard}>
-                <div className={`${styles.guideTitle} ${styles.guideTitleBad}`}>🚫 피해야 할 것</div>
+                <div className={`${styles.guideTitle} ${styles.guideTitleBad}`}>피해야 할 것</div>
                 <ul className={styles.guideList}>
                   <li>음주·흡연</li>
                   <li>카페인 과다 (200mg↑)</li>
@@ -533,7 +532,7 @@ export default function PregnancyClient() {
                 </ul>
               </div>
               <div className={styles.guideCard}>
-                <div className={`${styles.guideTitle} ${styles.guideTitleTip}`}>🌱 영양 권장</div>
+                <div className={`${styles.guideTitle} ${styles.guideTitleTip}`}>영양 권장</div>
                 <ul className={styles.guideList}>
                   <li>엽산 (1삼분기 핵심)</li>
                   <li>철분 (2삼분기 이후)</li>
@@ -558,7 +557,6 @@ export default function PregnancyClient() {
                   <div key={w} className={`${styles.fetalCell} ${active ? styles.fetalCellActive : ''}`}
                     title={`${w}주차 — ${data.size} (${data.length}) · ${data.development}`}>
                     <div className={styles.fetalCellWeek}>{w}주</div>
-                    <div className={styles.fetalCellEmoji}>{data.emoji}</div>
                     <div className={styles.fetalCellSize}>{data.length}</div>
                   </div>
                 )
@@ -636,7 +634,7 @@ export default function PregnancyClient() {
                 ([1, 2, 3] as const).map(tri =>
                   `[${TRIMESTERS.find(t => t.id === tri)!.name}]\n` +
                   PREPARATION_CHECKLIST[tri].map(it =>
-                    `${checklistProgress[it.id] ? '☑' : '☐'} ${it.name}`,
+                    `${checklistProgress[it.id] ? '✓' : '☐'} ${it.name}`,
                   ).join('\n'),
                 ).join('\n\n'),
               )}>
@@ -654,7 +652,7 @@ export default function PregnancyClient() {
       {tab === 'reverse' && (
         <>
           <div className={styles.warnBox}>
-            🎯 <strong>출산 예정일 → 마지막 생리일·수정일·현재 주수</strong> 자동 역산. 산부인과에서 받은 예정일을 입력해 일정 관리에 활용하세요.
+            <strong>출산 예정일 → 마지막 생리일·수정일·현재 주수</strong> 자동 역산. 산부인과에서 받은 예정일을 입력해 일정 관리에 활용하세요.
           </div>
 
           <div className={styles.card}>
@@ -666,7 +664,7 @@ export default function PregnancyClient() {
 
           {reverseDate && !reverseResult && (
             <div className={styles.warnBox}>
-              ⚠️ 입력한 예정일은 280일(40주) 넘게 남아 있어 아직 임신 기간이 시작되기 전입니다. 예정일을 다시 확인하세요.
+              입력한 예정일은 280일(40주) 넘게 남아 있어 아직 임신 기간이 시작되기 전입니다. 예정일을 다시 확인하세요.
             </div>
           )}
 
@@ -674,7 +672,7 @@ export default function PregnancyClient() {
             <>
               {reverseOverdue && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>현재 {reverseResult.currentWeek}주는 정상 범위를 벗어납니다.</strong> 입력한 출산 예정일을 다시 확인하세요.
+                  <strong>현재 {reverseResult.currentWeek}주는 정상 범위를 벗어납니다.</strong> 입력한 출산 예정일을 다시 확인하세요.
                 </div>
               )}
               <div className={`${styles.heroCard} ui-receipt`}>

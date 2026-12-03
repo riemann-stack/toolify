@@ -196,7 +196,7 @@ export default function FormationClient() {
   const copyMarkdown = async () => {
     if (!currentFormation) return
     const lines: string[] = [
-      `## ⚽ ${teamName} — ${currentFormation.name} (${total}인)`,
+      `## ${teamName} — ${currentFormation.name} (${total}인)`,
       '',
     ]
     positions.forEach(pos => {
@@ -274,10 +274,10 @@ export default function FormationClient() {
         모든 데이터는 본인 브라우저에 저장되며, 명단·등번호·포메이션은 새로고침해도 유지됩니다.
       </Disclaimer>
 
-      {/* ── 인원 수 ── */}
+      {/* ── 인원 수 + 포메이션 — 한 카드 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>인원 수</div>
-        <div className={s.countRow}>
+        <div className={s.cardLabel} id="fm-count-label">인원 수</div>
+        <div className={s.countRow} role="group" aria-labelledby="fm-count-label">
           {TOTALS.map(n => (
             <button
               key={n}
@@ -291,51 +291,53 @@ export default function FormationClient() {
             </button>
           ))}
         </div>
-      </div>
 
-      {/* ── 포메이션 선택 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>포메이션 (총 {total}인 = GK 1 + 필드 {total - 1})</div>
-        <div className={s.formationGrid}>
-          {formations.map(f => {
-            const on = !customLines && formationId === f.id
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={on}
-                className={`${s.formBtn} ${on ? s.formActive : ''}`}
-                onClick={() => { setFormationId(f.id); setCustomLines(null) }}
-              >
-                <div className={s.formName}>{f.name}</div>
-                <div className={s.formDesc}>{f.desc}</div>
+        {/* ── 포메이션 선택 — 이름만 한 줄 칩 + 고른 포메이션 설명 한 줄 ── */}
+        <div className={s.sec}>
+          <div className={s.cardLabel} id="fm-form-label">포메이션 (총 {total}인 = GK 1 + 필드 {total - 1})</div>
+          <div className={`${s.formationGrid} ${formations.some(f => f.name.length > 7) ? s.formationGridWide : ''}`} role="group" aria-labelledby="fm-form-label">
+            {formations.map(f => {
+              const on = !customLines && formationId === f.id
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={on}
+                  className={`${s.formBtn} ${on ? s.formActive : ''}`}
+                  onClick={() => { setFormationId(f.id); setCustomLines(null) }}
+                >
+                  {f.name}
+                </button>
+              )
+            })}
+          </div>
+          {currentFormation && (
+            <p className={s.formLine}>{customLines ? `커스텀 ${currentFormation.name}` : currentFormation.desc}</p>
+          )}
+          <div className={s.customRow}>
+            <span className={s.subLabel}>커스텀:</span>
+            <input
+              type="text"
+              className={s.customInput}
+              aria-label="커스텀 포메이션 (예: 4-2-3-1)"
+              value={customInput}
+              onChange={e => { setCustomInput(e.target.value); if (customError) setCustomError('') }}
+              aria-invalid={customError !== ''}
+              placeholder="예: 4-2-3-1"
+              onKeyDown={e => { if (e.key === 'Enter') applyCustom() }}
+            />
+            <button type="button" className={s.miniBtn} onClick={applyCustom}>적용</button>
+            {customLines && (
+              <button type="button" className={s.miniBtn}
+                onClick={() => { setCustomLines(null); setCustomInput(''); setCustomError('') }}>
+                ✕ 해제
               </button>
-            )
-          })}
-        </div>
-        <div className={s.customRow}>
-          <span className={s.subLabel}>커스텀:</span>
-          <input
-            type="text"
-            className={s.customInput}
-            aria-label="커스텀 포메이션 (예: 4-2-3-1)"
-            value={customInput}
-            onChange={e => { setCustomInput(e.target.value); if (customError) setCustomError('') }}
-            aria-invalid={customError !== ''}
-            placeholder="예: 4-2-3-1"
-            onKeyDown={e => { if (e.key === 'Enter') applyCustom() }}
-          />
-          <button type="button" className={s.miniBtn} onClick={applyCustom}>적용</button>
-          {customLines && (
-            <button type="button" className={s.miniBtn}
-              onClick={() => { setCustomLines(null); setCustomInput(''); setCustomError('') }}>
-              ✕ 해제
-            </button>
+            )}
+          </div>
+          {customError && (
+            <p role="alert" style={{ fontSize: 14, color: 'var(--danger)', margin: '6px 0 0' }}>{customError}</p>
           )}
         </div>
-        {customError && (
-          <p role="alert" style={{ fontSize: 14, color: 'var(--danger)', margin: '6px 0 0' }}>{customError}</p>
-        )}
       </div>
 
       {/* ── 옵션 (컴팩트) ── */}

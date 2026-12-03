@@ -10,9 +10,9 @@
 }
 .seg {
   flex: 1 1 0; background: transparent; border: none; border-radius: var(--radius-s);
-  padding: 9px 6px; font-family: var(--font-sans);
+  padding: 9px 4px; font-family: var(--font-sans);
   font-size: 15px; font-weight: 600; color: var(--muted);
-  cursor: pointer; min-width: 0;
+  cursor: pointer; min-width: 0; white-space: nowrap;
 }
 .segActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); color: var(--teal-600); font-weight: 700; }
 
@@ -26,8 +26,8 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 .cardLabel {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-  font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
-  text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
+  font-size: 13px; color: var(--muted); letter-spacing: 0.02em;
+  font-weight: 600; margin-bottom: 12px;
 }
 .cardHint { text-transform: none; letter-spacing: 0; font-weight: 400; }
 
@@ -107,8 +107,18 @@
 .constTable td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
 .constTable tr:last-child td { border-bottom: none; }
 .constSym { font-family: var(--font-sans); font-weight: 800; color: var(--teal-600); white-space: nowrap; }
-.constVal { font-family: var(--font-sans); font-variant-numeric: tabular-nums; word-break: break-all; }
+.constVal { font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .constUnit { color: var(--muted); white-space: nowrap; font-family: var(--font-sans); }
+/* 휴대폰 — 네 칸이면 값(숫자)이 두 줄로 쪼개져 두 칸으로: [기호 / 이름] [값 / 단위] */
+.constSymM, .constUnitM { display: none; }
+@media (max-width: 480px) {
+  .constTable th:first-child, .constTable th:last-child, .constSym, .constUnit { display: none; }
+  .constTable th, .constTable td { padding-left: 4px; padding-right: 4px; }
+  .constSymM { display: block; font-weight: 800; color: var(--teal-600); }
+  .constUnitM { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .constTable td:nth-child(3) { text-align: right; }
+  .constTable th:nth-child(3) { text-align: right; }
+}
 
 .note { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; font-family: var(--font-sans); }
 .note strong { color: var(--text); }

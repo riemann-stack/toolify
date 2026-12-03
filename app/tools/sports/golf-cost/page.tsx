@@ -178,7 +178,7 @@ export default function GolfCostPage() {
               <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px', lineHeight: 1.7 }}>
                 그린피 21만(인당) · 카트비 10만(팀) · 캐디피 15만(팀) · 식사 1.5만(인당) · 자차 카풀
               </p>
-              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
+              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
                 그린피 21만 × 4 = 84만<br/>
                 카트비 10만 (팀 부담)<br/>
                 캐디피 15만 + 팁 4만 = 19만 (팀 부담)<br/>
@@ -186,7 +186,7 @@ export default function GolfCostPage() {
                 교통비 8만 (자차 카풀, 팀 분담)<br/>
                 <span style={{ color: 'var(--sky-500)' }}>팀 합계 = 127만</span> → <strong style={{ color: 'var(--accent-ink)' }}>1인당 약 32만원</strong>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>→ 2025년 대중형 평균 주말 그린피를 넣은 경우입니다.</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>→ 2025년 대중형 평균 주말 그린피를 넣은 경우입니다.</p>
             </div>
 
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
@@ -194,7 +194,7 @@ export default function GolfCostPage() {
               <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px', lineHeight: 1.7 }}>
                 그린피 17만(인당) · 카트비 10만(팀) · 캐디 미사용 · 식사 1.5만(인당) · KTX 이동
               </p>
-              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
+              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
                 그린피 17만 × 4 = 68만<br/>
                 카트비 10만 (팀)<br/>
                 캐디피 0 (노캐디)<br/>
@@ -202,7 +202,7 @@ export default function GolfCostPage() {
                 교통비 4만 × 4 = 16만 (KTX 왕복 인당)<br/>
                 <span style={{ color: 'var(--cyan-600)' }}>팀 합계 = 100만</span> → <strong style={{ color: 'var(--accent-ink)' }}>1인당 약 25만원</strong>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>→ 노캐디로 팀당 캐디피 15만원(1인 약 3.8만원)을 아꼈지만, KTX 이동비가 붙어 절약분이 상당 부분 상쇄됩니다.</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>→ 노캐디로 팀당 캐디피 15만원(1인 약 3.8만원)을 아꼈지만, KTX 이동비가 붙어 절약분이 상당 부분 상쇄됩니다.</p>
             </div>
 
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--yellow-700) 25%, transparent)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
@@ -210,7 +210,7 @@ export default function GolfCostPage() {
               <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px', lineHeight: 1.7 }}>
                 그린피 25만(인당) · 카트비 10만(팀) · 캐디피 14만(팀) + 팁 6만 · 식사 2만 · 자차
               </p>
-              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
+              <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '12px 14px', fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, marginBottom: '8px' }}>
                 그린피 25만 × 4 = 100만<br/>
                 카트비 10만<br/>
                 캐디피 14만 + 팁 6만 = 20만<br/>
@@ -218,7 +218,7 @@ export default function GolfCostPage() {
                 교통비 8만 (자차 카풀)<br/>
                 <span style={{ color: 'var(--yellow-700)' }}>팀 합계 = 146만</span> → <strong style={{ color: 'var(--accent-ink)' }}>1인당 약 36.5만원</strong>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)' }}>→ 회원이 동반해 회원·동반자 그린피 할인을 받으면 그린피 차액만큼 1인 비용이 줄어듭니다.</p>
+              <p style={{ fontSize: '13px', color: 'var(--muted)' }}>→ 회원이 동반해 회원·동반자 그린피 할인을 받으면 그린피 차액만큼 1인 비용이 줄어듭니다.</p>
             </div>
 
           </div>
@@ -412,22 +412,21 @@ export default function GolfCostPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/dutch',          icon: '🍻', name: '더치페이 계산기',       desc: '식사·카트비 N빵 정산' },
-              { href: '/tools/sports/golf-distance',  icon: '🎯', name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
-              { href: '/tools/sports/golf-handicap',  icon: '⛳', name: '골프 핸디캡 계산기',    desc: 'WHS 핸디캡 지수·코스 핸디캡' },
-              { href: '/tools/finance/car-cost',    icon: '🚗', name: '자동차 유지비 계산기',  desc: '골프장 왕복 유류비 시뮬' },
-              { href: '/tools/life/unit-price',     icon: '🏷️', name: '단가 비교 계산기',      desc: '연습장 비용 비교' },
-              { href: '/tools/date/dday',           icon: '📅', name: 'D-day 계산기',           desc: '다음 라운딩까지' },
+              { href: '/tools/life/dutch',          name: '더치페이 계산기',       desc: '식사·카트비 N빵 정산' },
+              { href: '/tools/sports/golf-distance',  name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
+              { href: '/tools/sports/golf-handicap',  name: '골프 핸디캡 계산기',    desc: 'WHS 핸디캡 지수·코스 핸디캡' },
+              { href: '/tools/finance/car-cost',    name: '자동차 유지비 계산기',  desc: '골프장 왕복 유류비 시뮬' },
+              { href: '/tools/life/unit-price',     name: '단가 비교 계산기',      desc: '연습장 비용 비교' },
+              { href: '/tools/date/dday',           name: 'D-day 계산기',           desc: '다음 라운딩까지' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

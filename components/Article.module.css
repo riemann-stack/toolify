@@ -25,6 +25,6 @@
 .arRef { font-size: 11px; font-weight: 700; line-height: 0; vertical-align: super; margin-left: 2px; }
 .arRef a { padding: 6px 2px; color: var(--accent-ink); text-decoration: none; } /* 인라인 각주 — 패딩으로 히트 영역만 확장(줄 높이 불변) */
 @media (max-width: 640px) {
-  .ar { margin: 40px -16px 0; padding: 32px 20px 36px; border-radius: 0; border-left: 0; border-right: 0; }
+  .ar { margin: 40px -16px 0; padding: 32px 20px 36px; border-radius: 0; border-left: 0; border-right: 0; --bleed-x: 20px; }
   .arTitle { font-size: 22px; }
 }

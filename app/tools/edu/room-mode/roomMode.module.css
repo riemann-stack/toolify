@@ -9,12 +9,15 @@
   padding: 20px 22px;
   box-sizing: border-box;
 }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
+/* 온도·잔향 접는 칸 (방 치수 카드 안) */
+.opts { margin-top: 2px; }
+/* 대문자 변환 없음 — 'Hz'·'m'가 'HZ'·'M'로 보이던 것 */
 .cardLabel {
   display: block;
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 14px;
 }
 
@@ -27,8 +30,12 @@
   border-radius: var(--radius-m);
   padding: 6px;
 }
-.tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+.tabs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 휴대폰에서도 네 탭 한 줄 — 가장 긴 '비율 진단'(14px 54px)이 360px 칸(65px)에 들어간다 */
+@media (max-width: 600px) {
+  .tabs4 { gap: 4px; padding: 4px; }
+  .tabs4 .tab { padding: 0 2px; font-size: 14px; white-space: nowrap; }
+}
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -341,13 +348,15 @@
 
 /* 안내·경고 */
 .warnCard {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: #92400E; /* amber-800 — 틴트+페이지 배경 합성 5.4 */ margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { color: #92400E; /* amber-800 — 틴트+페이지 배경 합성 5.4 */ font-family: var(--font-sans); }
+/* 블록은 상자 제목만 — 본문 안 강조(<p> 속 strong)까지 블록이 되어 '• 코너 트랩:' 뒤 숫자가 다음 줄로 끊기던 것 */
+.warnCard > strong { display: block; margin-bottom: 6px; }
 .warnCard p { margin: 0; color: var(--muted-strong); line-height: 1.7; }
 
 .warnCardStrong {
@@ -358,7 +367,8 @@
   padding: 14px 16px;
   font-size: 15px;
 }
-.warnCardStrong strong { display: block; color: #BE185D; /* pink-600은 자기 틴트 위 4.09 */ margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCardStrong strong { color: #BE185D; /* pink-600은 자기 틴트 위 4.09 */ font-family: var(--font-sans); }
+.warnCardStrong > strong { display: block; margin-bottom: 6px; }
 .warnCardStrong p { margin: 0; color: var(--text); line-height: 1.75; }
 
 /* 면책 */
@@ -391,7 +401,15 @@
   .input { font-size: 16px; min-height: 48px; }
 }
 
-/* 위치 직접 입력 (평면도 표) */
+/* 위치 직접 입력 (평면도 표) — 휴대폰 폭에 네 칸이 들어가게 */
+.tableScroll .posTable { min-width: 0; }
+.posTable th, .posTable td:first-child { white-space: nowrap; }
+.posTable td { vertical-align: top; }
+@media (max-width: 640px) {
+  .posTable th, .posTable td { padding: 8px 6px; }
+  .posTable .posInput { width: 56px; font-size: 16px; }  /* 16px — 아이폰이 입력 때 확대하지 않게 */
+}
+.posSub { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .posInput {
   width: 64px;
   background: var(--bg3);

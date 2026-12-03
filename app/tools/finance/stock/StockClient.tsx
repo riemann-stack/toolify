@@ -21,6 +21,8 @@ import {
   formatPct,
   parseAmount,
 } from './stockUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabId = 'main' | 'reverse' | 'dca' | 'recovery' | 'compare'
 
@@ -46,6 +48,9 @@ export default function StockClient() {
 
   /* ── 종목 비중 ── */
   const [totalAssets, setTotalAssets] = useState('')   // 만원 (선택)
+
+  /* ── 증권사 수수료 접는 칸 (휴대폰 입력 줄이기 2026-12) ── */
+  const [brokerOpen, setBrokerOpen] = useState(false)
 
   /* ── 탭1: 메인 ── */
   const [inputMode, setInputMode] = useState<'shares' | 'amount' | 'slider'>('slider')
@@ -252,7 +257,7 @@ export default function StockClient() {
         {/* 현재가 가로선 */}
         {cPrice >= minAvg && cPrice <= maxAvg && (
           <line x1={P} x2={W - P} y1={ys(cPrice)} y2={ys(cPrice)}
-            stroke="#EA580C" strokeWidth="1.5" strokeDasharray="5 4" />
+            stroke="var(--orange-600)" strokeWidth="1.5" strokeDasharray="5 4" />
         )}
         <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2.5" />
         {/* 핀 */}
@@ -298,12 +303,12 @@ export default function StockClient() {
         ))}
         {cPrice >= minY && cPrice <= maxY && (
           <line x1={P} x2={W - P} y1={ys(cPrice)} y2={ys(cPrice)}
-            stroke="#EA580C" strokeWidth="1.5" strokeDasharray="5 4" />
+            stroke="var(--orange-600)" strokeWidth="1.5" strokeDasharray="5 4" />
         )}
         <path d={avgPath} fill="none" stroke="var(--accent)" strokeWidth="2.5" />
         {dcaResult.map((d, i) => (
           <g key={i}>
-            <circle cx={xs(i)} cy={ys(d.price)} r="4" fill="#0891B2" />
+            <circle cx={xs(i)} cy={ys(d.price)} r="4" fill="var(--cyan-600)" />
             <circle cx={xs(i)} cy={ys(d.cumulativeAvg)} r="5" fill="var(--accent)" stroke="var(--bg)" strokeWidth="1.5" />
             <text x={xs(i)} y={H - 8} textAnchor="middle" fill="var(--muted)" fontSize="10">{i === 0 ? '초기' : `${i}차`}</text>
           </g>
@@ -334,11 +339,11 @@ export default function StockClient() {
           <line x1={P} x2={W - P} y1={ys(0)} y2={ys(0)}
             stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="5 4" />
         )}
-        <path d={path} fill="none" stroke="#EA580C" strokeWidth="2.5" />
+        <path d={path} fill="none" stroke="var(--orange-600)" strokeWidth="2.5" />
         {recoveryRows.map((r, i) => (
           <g key={i}>
             <circle cx={xs(i)} cy={ys(r.roi)} r="4"
-              fill={r.roi >= 0 ? '#059669' : '#DC2626'} />
+              fill={r.roi >= 0 ? 'var(--emerald-600)' : 'var(--red-600)'} />
             {(r.delta === 0 || r.delta === RECOVERY_DELTAS[RECOVERY_DELTAS.length - 1]) && (
               <text x={xs(i)} y={H - 8} textAnchor="middle" fill="var(--muted)"
                 fontSize="10">
@@ -390,83 +395,20 @@ export default function StockClient() {
         ))}
       </div>
 
-      {/* 공통 기본 입력 */}
-      <div className={styles.threeCol}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-avg">기존 평단가</label>
-          <div className={styles.inputRow}>
-            <input id="stock-avg" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
-              value={currentAvg} onChange={e => setCurrentAvg(e.target.value)} />
-            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-shares">보유 수량</label>
-          <div className={styles.inputRow}>
-            <input id="stock-shares" className={styles.numInput} type="number" inputMode="numeric"
-              value={currentShares} onChange={e => setCurrentShares(e.target.value)} />
-            <span className={styles.unit}>주</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="stock-price">현재 주가</label>
-          <div className={styles.inputRow}>
-            <input id="stock-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
-              value={currentPrice} onChange={e => setCurrentPrice(e.target.value)} />
-            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
-          </div>
-          <div className={styles.chips}>
-            {PRICE_PRESETS.map(p => (
-              <button key={p} type="button" aria-pressed={currentPrice === String(p)}
-                className={`${styles.chip} ${currentPrice === String(p) ? styles.chipActive : ''}`}
-                onClick={() => setCurrentPrice(String(p))}
-              >{(p / 1000).toLocaleString()}천</button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 손실률 표시 + 분할 추천 */}
-      {validBase && (
-        <div className={`${styles.infoBox}`}>
-          <strong>현재 손실률 {formatPct(baseLossPct)}</strong> · {dcaReco.desc}
-        </div>
-      )}
-
-      {/* 증권사 + 미국주식 토글 */}
+      {/* 공통 기본 입력 — 카드 한 장(휴대폰 입력 줄이기 2026-12): 시장 → 평단·수량·현재가 → 증권사 수수료(접기) */}
       <div className={styles.card}>
-        <div className={styles.cardLabel}>증권사 / 시장</div>
-        <div className={styles.optionRow5} role="group" aria-label="증권사 선택">
-          {KOREA_BROKER_FEES.slice(0, 8).map(b => (
-            <button key={b.id} type="button" aria-pressed={brokerId === b.id}
-              className={`${styles.optionBtn} ${brokerId === b.id ? styles.optionActive : ''}`}
-              onClick={() => setBrokerId(b.id)}
-            >{b.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{b.rate}%</span></button>
-          ))}
-          <button type="button" aria-pressed={brokerId === 'custom'}
-            className={`${styles.optionBtn} ${brokerId === 'custom' ? styles.optionActive : ''}`}
-            onClick={() => setBrokerId('custom')}
-          >직접 입력</button>
-        </div>
-        {brokerId === 'custom' && (
-          <div className={styles.inputRow} style={{ marginTop: 10 }}>
-            <input id="stock-custom-fee" aria-label="매수 수수료율 직접 입력 (%)" className={styles.numInput} type="number" inputMode="decimal" step={0.001}
-              value={customFee} onChange={e => setCustomFee(e.target.value)} />
-            <span className={styles.unit}>%</span>
-          </div>
-        )}
-        <div className={styles.toggleRow} style={{ marginTop: 12 }}>
+        <div className={styles.toggleRow} role="group" aria-label="시장">
           <button type="button" aria-pressed={!isUsStock}
             className={`${styles.toggleBtn} ${!isUsStock ? styles.toggleActive : ''}`}
             onClick={() => setIsUsStock(false)}
-          >한국 주식 (거래세 0.20%)</button>
+          >한국 주식{' '}<small>거래세 {(KR_TRANSACTION_TAX_RATE * 100).toFixed(2)}%</small></button>
           <button type="button" aria-pressed={isUsStock}
             className={`${styles.toggleBtn} ${isUsStock ? styles.toggleActive : ''}`}
             onClick={() => setIsUsStock(true)}
-          >미국 주식 (환율 + 양도세)</button>
+          >미국 주식{' '}<small>환율 + 양도세</small></button>
         </div>
         {isUsStock && (
-          <div className={styles.twoCol} style={{ marginTop: 10 }}>
+          <div className={`${styles.twoCol} ${styles.pair} ${styles.gapTop}`}>
             <div>
               <label className={styles.cardLabel} htmlFor="stock-buy-fx">매수 시 환율</label>
               <div className={styles.inputRow}>
@@ -485,6 +427,77 @@ export default function StockClient() {
             </div>
           </div>
         )}
+
+        <div className={`${styles.twoCol} ${styles.pair} ${styles.gapTop}`}>
+          <div>
+            <label className={styles.cardLabel} htmlFor="stock-avg">기존 평단가</label>
+            <div className={styles.inputRow}>
+              <input id="stock-avg" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
+                value={currentAvg} onChange={e => setCurrentAvg(e.target.value)} />
+              <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
+            </div>
+          </div>
+          <div>
+            <label className={styles.cardLabel} htmlFor="stock-shares">보유 수량</label>
+            <div className={styles.inputRow}>
+              <input id="stock-shares" className={styles.numInput} type="number" inputMode="numeric"
+                value={currentShares} onChange={e => setCurrentShares(e.target.value)} />
+              <span className={styles.unit}>주</span>
+            </div>
+          </div>
+        </div>
+        <div className={styles.gapTop}>
+          <label className={styles.cardLabel} htmlFor="stock-price">현재 주가</label>
+          <div className={styles.inputRow}>
+            <input id="stock-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
+              value={currentPrice} onChange={e => setCurrentPrice(e.target.value)} />
+            <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
+          </div>
+          <div className={styles.chips}>
+            {PRICE_PRESETS.map(p => (
+              <button key={p} type="button" aria-pressed={currentPrice === String(p)}
+                className={`${styles.chip} ${currentPrice === String(p) ? styles.chipActive : ''}`}
+                onClick={() => setCurrentPrice(String(p))}
+              >{(p / 1000).toLocaleString()}천</button>
+            ))}
+          </div>
+        </div>
+
+        {/* 손실률 + 분할 추천 — 한 줄 */}
+        {validBase && (
+          <p className={styles.lossLine}>
+            <strong>현재 손실률 {formatPct(baseLossPct)}</strong> · {dcaReco.desc}
+          </p>
+        )}
+
+        <details className={`ui-opts ${styles.opts}`} open={brokerOpen} onToggle={e => setBrokerOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">증권사 수수료</span>
+            <span className="ui-optsV"><b>{brokerId === 'custom' ? `직접 입력 ${feeRate}%` : `${broker.name} ${broker.rate}%`}</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={styles.brokerGrid} role="group" aria-label="증권사 선택">
+              {KOREA_BROKER_FEES.slice(0, 8).map(b => (
+                <button key={b.id} type="button" aria-pressed={brokerId === b.id}
+                  className={`${styles.optionBtn} ${brokerId === b.id ? styles.optionActive : ''}`}
+                  onClick={() => setBrokerId(b.id)}
+                >{b.name}{' '}<small>{b.rate}%</small></button>
+              ))}
+              <button type="button" aria-pressed={brokerId === 'custom'}
+                className={`${styles.optionBtn} ${brokerId === 'custom' ? styles.optionActive : ''}`}
+                onClick={() => setBrokerId('custom')}
+              >직접 입력</button>
+            </div>
+            {brokerId === 'custom' && (
+              <div className={styles.inputRow} style={{ marginTop: 10 }}>
+                <input id="stock-custom-fee" aria-label="매수 수수료율 직접 입력 (%)" className={styles.numInput} type="number" inputMode="decimal" step={0.001}
+                  value={customFee} onChange={e => setCustomFee(e.target.value)} />
+                <span className={styles.unit}>%</span>
+              </div>
+            )}
+          </div>
+        </details>
       </div>
 
       {/* ──────────── TAB 1: 메인 ──────────── */}
@@ -570,19 +583,21 @@ export default function StockClient() {
           {mainResult && finalAddShares > 0 ? (
             <>
               {/* 히어로 */}
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>물타기 후 새 평단가</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>
-                  <RollingNumber value={fmtPrice(mainResult.newAvg)} />
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>물타기 후 새 평단가</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>
+                    <RollingNumber value={fmtPrice(mainResult.newAvg)} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    보유 {mainResult.newShares.toLocaleString()}주 · 총 투자 {fmtMoney(mainResult.totalInvestment)}
+                    {isUsStock && mainResult.krwTotalInvestment !== undefined && <> (원화 약 {formatEok(mainResult.krwTotalInvestment)})</>}
+                  </div>
+                  <div className={styles.rateBadge}>
+                    본전까지 {formatPct(mainResult.breakEvenRise)} 상승 필요
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  보유 {mainResult.newShares.toLocaleString()}주 · 총 투자 {fmtMoney(mainResult.totalInvestment)}
-                  {isUsStock && mainResult.krwTotalInvestment !== undefined && <> (원화 약 {formatEok(mainResult.krwTotalInvestment)})</>}
-                </div>
-                <div className={styles.rateBadge}>
-                  본전까지 {formatPct(mainResult.breakEvenRise)} 상승 필요
-                </div>
-              </div>
+              </ResultBand>
 
               {/* 4-카드 실시간 통계 */}
               <div className={styles.statGrid}>
@@ -641,7 +656,7 @@ export default function StockClient() {
                   <div className={styles.chartWrap}>{renderSliderChart()}</div>
                   <div className={styles.chartLegend}>
                     <span><i style={{ background: 'var(--accent)' }} />새 평단가</span>
-                    <span><i style={{ background: '#EA580C' }} />현재 주가</span>
+                    <span><i style={{ background: 'var(--orange-600)' }} />현재 주가</span>
                   </div>
                 </div>
               )}
@@ -688,7 +703,7 @@ export default function StockClient() {
                 {concentration && (
                   <>
                     <div className={styles.concBadge}
-                      style={{ background: `${concentration.level.color}1A`, color: concentration.level.color, border: `1px solid ${concentration.level.color}55` }}>
+                      style={{ background: `color-mix(in srgb, ${concentration.level.color} 10%, transparent)`, color: concentration.level.color, border: `1px solid color-mix(in srgb, ${concentration.level.color} 33%, transparent)` }}>
                       {concentration.level.label} · 이 종목 {concentration.pct.toFixed(1)}%
                     </div>
                     <div className={styles.concNote}>{concentration.level.note}</div>
@@ -718,7 +733,7 @@ export default function StockClient() {
           {/* 위험 경고 */}
           {validBase && baseLossPct <= -50 && (
             <div className={styles.riskCard}>
-              <strong>⚠️ -50% 이상 큰 손실 + 물타기 = 위험</strong>
+              <strong>-50% 이상 큰 손실 + 물타기 = 위험</strong>
               <ul>
                 <li>회사 펀더멘털 재점검 (실적·재무·산업)</li>
                 <li>한 종목 비중 확인 (자산의 X%)</li>
@@ -730,7 +745,7 @@ export default function StockClient() {
           )}
           {concentration && concentration.pct >= 30 && (
             <div className={styles.riskCard}>
-              <strong>⚠️ 한 종목에 자산 30% 이상 집중</strong>
+              <strong>한 종목에 자산 30% 이상 집중</strong>
               <ul>
                 <li>물타기로 비중이 더 커지면 분산 효과 ↓ · 리스크 ↑</li>
                 <li>분산 투자 권장 (한 종목 10~20% 이내)</li>
@@ -765,23 +780,25 @@ export default function StockClient() {
           </div>
 
           {reverseResult && reverseResult.reasonable && reverseResult.requiredShares !== null && (
-            <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
-              <div className={styles.heroLabel}>평단 {fmtPrice(parseAmount(targetAvg))} 만들려면</div>
-              <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                <RollingNumber value={reverseResult.requiredShares.toLocaleString()} />주 추가
+            <ResultBand>
+              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
+                <div className={styles.heroLabel}>평단 {fmtPrice(parseAmount(targetAvg))} 만들려면</div>
+                <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
+                  <RollingNumber value={reverseResult.requiredShares.toLocaleString()} />주 추가
+                </div>
+                <div className={styles.heroSub}>
+                  필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
+                  {isUsStock && <> (원화 약 {formatEok((reverseResult.requiredAmount ?? 0) * fx)})</>}
+                </div>
+                <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: 'var(--yellow-700)', borderColor: 'rgba(161,98,7,0.40)' }}>
+                  추가 후 본전까지 {formatPct(reverseResult.breakEvenRiseAfter ?? 0)} 상승 필요
+                </div>
               </div>
-              <div className={styles.heroSub}>
-                필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
-                {isUsStock && <> (원화 약 {formatEok((reverseResult.requiredAmount ?? 0) * fx)})</>}
-              </div>
-              <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: '#A16207', borderColor: 'rgba(161,98,7,0.40)' }}>
-                추가 후 본전까지 {formatPct(reverseResult.breakEvenRiseAfter ?? 0)} 상승 필요
-              </div>
-            </div>
+            </ResultBand>
           )}
 
           {reverseResult && !reverseResult.reasonable && (
-            <div className={styles.warnBox}><strong>⚠️</strong> {reverseResult.warning}</div>
+            <div className={styles.warnBox}> {reverseResult.warning}</div>
           )}
 
           {reverseResult && reverseResult.reasonable && reverseResult.requiredShares !== null && (
@@ -835,7 +852,7 @@ export default function StockClient() {
           )}
 
           <div className={styles.warnBox}>
-            <strong>⚠️</strong> 평단을 현재가에 가깝게 낮추려면 매수량이 기하급수적으로 증가합니다.
+             평단을 현재가에 가깝게 낮추려면 매수량이 기하급수적으로 증가합니다.
             무리한 평단 낮추기는 한 종목 비중을 위험하게 키울 수 있으며, 주가가 더 떨어지면 손실이 커집니다.
           </div>
         </>
@@ -889,26 +906,28 @@ export default function StockClient() {
 
           {dcaResult.length > 1 && dcaFinal && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>{dcaResult.length - 1}차 분할 매수 후</div>
-                <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  <RollingNumber value={fmtPrice(dcaFinal.cumulativeAvg)} />
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>{dcaResult.length - 1}차 분할 매수 후</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                    <RollingNumber value={fmtPrice(dcaFinal.cumulativeAvg)} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
+                  </div>
+                  <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: 'var(--cyan-600)', borderColor: 'rgba(8,145,178,0.40)' }}>
+                    평단 {px(cAvg)} → {px(dcaFinal.cumulativeAvg)} ({formatPct((dcaFinal.cumulativeAvg / cAvg - 1) * 100)})
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
-                </div>
-                <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: '#0891B2', borderColor: 'rgba(8,145,178,0.40)' }}>
-                  평단 {px(cAvg)} → {px(dcaFinal.cumulativeAvg)} ({formatPct((dcaFinal.cumulativeAvg / cAvg - 1) * 100)})
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <div className={styles.cardLabel}>차수별 평단가 변화</div>
                 <div className={styles.chartWrap}>{renderDCAChart()}</div>
                 <div className={styles.chartLegend}>
                   <span><i style={{ background: 'var(--accent)' }} />누적 평단가</span>
-                  <span><i style={{ background: '#0891B2' }} />차수별 매수가</span>
-                  <span><i style={{ background: '#EA580C' }} />현재 주가</span>
+                  <span><i style={{ background: 'var(--cyan-600)' }} />차수별 매수가</span>
+                  <span><i style={{ background: 'var(--orange-600)' }} />현재 주가</span>
                 </div>
               </div>
 
@@ -927,7 +946,7 @@ export default function StockClient() {
                       <span>{d.shares.toLocaleString()}</span>
                       <span>{d.cumulativeShares.toLocaleString()}</span>
                       <span style={{ color: 'var(--accent)' }}>{px(d.cumulativeAvg)}</span>
-                      <span style={{ color: d.unrealizedROI >= 0 ? '#059669' : '#DC2626' }}>{formatPct(d.unrealizedROI)}</span>
+                      <span style={{ color: d.unrealizedROI >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(d.unrealizedROI)}</span>
                     </div>
                   ))}
                 </div>
@@ -945,16 +964,16 @@ export default function StockClient() {
                         {r.delta > 0 ? `+${r.delta}%` : `${r.delta}%`}
                       </span>
                       <span>{px(r.price)}</span>
-                      <span style={{ color: r.roi >= 0 ? '#059669' : '#DC2626' }}>{formatPct(r.roi)}</span>
+                      <span style={{ color: r.roi >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(r.roi)}</span>
                       <span>{fmtMoney(r.value)}</span>
-                      <span style={{ color: r.pl >= 0 ? '#059669' : '#DC2626' }}>{fmtMoney(r.pl)}</span>
+                      <span style={{ color: r.pl >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{fmtMoney(r.pl)}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️ 분할 매수가 만능이 아닙니다.</strong> 주가가 계속 떨어지면 손실 누적이 더 커집니다.
+                <strong>분할 매수가 만능이 아닙니다.</strong> 주가가 계속 떨어지면 손실 누적이 더 커집니다.
                 펀더멘털 확인 + 손절선 설정 후 진행하세요. 분할 매수의 본질은 「추가 하락에 대비」이지
                 「수익 보장」이 아닙니다.
               </div>
@@ -966,24 +985,26 @@ export default function StockClient() {
       {/* ──────────── TAB 4: 회복 시나리오 ──────────── */}
       {tab === 'recovery' && mainResult && (
         <>
-          <div className={`${styles.hero} ${styles.heroOrange} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>본전까지 필요 상승</div>
-            <div className={`${styles.heroNum} ${styles.heroNumOrange}`}>
-              <RollingNumber value={formatPct(mainResult.breakEvenRise)} />
+          <ResultBand>
+            <div className={`${styles.hero} ${styles.heroOrange} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>본전까지 필요 상승</div>
+              <div className={`${styles.heroNum} ${styles.heroNumOrange}`}>
+                <RollingNumber value={formatPct(mainResult.breakEvenRise)} />
+              </div>
+              <div className={styles.heroSub}>
+                새 평단 {fmtPrice(mainResult.newAvg)} · 본전 가격 {fmtPrice(mainResult.breakEvenPrice)}
+              </div>
+              <div className={styles.heroDesc}>
+                {sellAllFee} 모두 회수해야 진짜 본전
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              새 평단 {fmtPrice(mainResult.newAvg)} · 본전 가격 {fmtPrice(mainResult.breakEvenPrice)}
-            </div>
-            <div className={styles.heroDesc}>
-              {sellAllFee} 모두 회수해야 진짜 본전
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}>주가별 수익률 곡선</div>
             <div className={styles.chartWrap}>{renderRecoveryChart()}</div>
             <div className={styles.chartLegend}>
-              <span><i style={{ background: '#EA580C' }} />수익률</span>
+              <span><i style={{ background: 'var(--orange-600)' }} />수익률</span>
               <span><i style={{ background: 'var(--accent)' }} />0% (평가손익 기준)</span>
             </div>
             <p className={styles.cardLabelHint} style={{ marginTop: 8 }}>
@@ -1006,9 +1027,9 @@ export default function StockClient() {
                       {r.delta > 0 ? `+${r.delta}%` : `${r.delta}%`}
                     </span>
                     <span>{px(r.price)}</span>
-                    <span style={{ color: r.roi >= 0 ? '#059669' : '#DC2626' }}>{formatPct(r.roi)}</span>
+                    <span style={{ color: r.roi >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(r.roi)}</span>
                     <span>{fmtMoney(r.value)}</span>
-                    <span style={{ color: r.pl >= 0 ? '#059669' : '#DC2626' }}>{fmtMoney(r.pl)}</span>
+                    <span style={{ color: r.pl >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{fmtMoney(r.pl)}</span>
                   </div>
                 )
               })}
@@ -1050,7 +1071,7 @@ export default function StockClient() {
           </div>
 
           <div className={styles.warnBox}>
-            <strong>⚠️ 시나리오는 가정이며 실제 주가 회복 보장 X.</strong>
+            <strong>시나리오는 가정이며 실제 주가 회복 보장 X.</strong>
             한국 주식 특성상 3년 이상 본전 회복 못 한 종목 다수.
             손실이 -30% 이상이면 손절 검토 권장 (탭 5).
           </div>
@@ -1072,32 +1093,34 @@ export default function StockClient() {
               ※ 미국 주식 모드 — 추가 가능 현금(만원)은 현재 환율로 달러 환산해 비교하며, <strong>거래세 0 기준</strong>이고 양도세·환율 변동은 미반영입니다. 원화 손익은 「물타기 계산」 탭을 참고하세요.
             </div>
           )}
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="stock-cash">추가 가능 현금</label>
-              <div className={styles.inputRow}>
-                <input id="stock-cash" className={styles.numInput} type="number" inputMode="numeric"
-                  value={additionalCash} onChange={e => setAdditionalCash(e.target.value)} />
-                <span className={styles.unit}>만원</span>
+          <div className={styles.card}>
+            <div className={`${styles.twoCol} ${styles.pair}`}>
+              <div>
+                <label className={styles.cardLabel} htmlFor="stock-cash">추가 가능 현금</label>
+                <div className={styles.inputRow}>
+                  <input id="stock-cash" className={styles.numInput} type="number" inputMode="numeric"
+                    value={additionalCash} onChange={e => setAdditionalCash(e.target.value)} />
+                  <span className={styles.unit}>만원</span>
+                </div>
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="stock-alt-return">대안 투자 수익률 (1년)</label>
+                <div className={styles.inputRow}>
+                  <input id="stock-alt-return" className={styles.numInput} type="number" inputMode="decimal" step={0.5}
+                    value={alternativeReturn} onChange={e => setAlternativeReturn(e.target.value)} />
+                  <span className={styles.unit}>%</span>
+                </div>
+                <div className={styles.chips}>
+                  {ALT_RETURN_PRESETS.map(r => (
+                    <button key={r} type="button" aria-pressed={alternativeReturn === String(r)}
+                      className={`${styles.chip} ${alternativeReturn === String(r) ? styles.chipActive : ''}`}
+                      onClick={() => setAlternativeReturn(String(r))}
+                    >{r}%</button>
+                  ))}
+                </div>
               </div>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="stock-alt-return">대안 투자 예상 수익률 (1년)</label>
-              <div className={styles.inputRow}>
-                <input id="stock-alt-return" className={styles.numInput} type="number" inputMode="decimal" step={0.5}
-                  value={alternativeReturn} onChange={e => setAlternativeReturn(e.target.value)} />
-                <span className={styles.unit}>%</span>
-              </div>
-              <div className={styles.chips}>
-                {ALT_RETURN_PRESETS.map(r => (
-                  <button key={r} type="button" aria-pressed={alternativeReturn === String(r)}
-                    className={`${styles.chip} ${alternativeReturn === String(r) ? styles.chipActive : ''}`}
-                    onClick={() => setAlternativeReturn(String(r))}
-                  >{r}%</button>
-                ))}
-              </div>
-            </div>
-            <div className={styles.card}>
+            <div className={styles.gapTop}>
               <label className={styles.cardLabel} htmlFor="stock-recovery-price">본 종목 회복 가정 가격</label>
               <div className={styles.inputRow}>
                 <input id="stock-recovery-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
@@ -1125,7 +1148,7 @@ export default function StockClient() {
                   {compareResult.avgDownIsBetter && <div className={styles.winnerBadge}>★ 유리</div>}
                   <p className={styles.compareCardTitle}>A. 물타기 (추가 매수)</p>
                   <p className={styles.compareCardDesc}>본 종목 회복 가정 시</p>
-                  <p className={styles.compareCardMain} style={{ color: compareResult.avgDown.profit >= 0 ? '#059669' : '#DC2626' }}>
+                  <p className={styles.compareCardMain} style={{ color: compareResult.avgDown.profit >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>
                     {compareResult.avgDown.profit >= 0 ? '+' : ''}{fmtMoney(compareResult.avgDown.profit)}
                   </p>
                   <p className={styles.compareCardLabel}>{formatPct(compareResult.avgDown.profitPct)} · 회복 가정 매도 시</p>
@@ -1140,12 +1163,12 @@ export default function StockClient() {
                   {!compareResult.avgDownIsBetter && <div className={styles.winnerBadge}>★ 유리</div>}
                   <p className={styles.compareCardTitle}>B. 손절 + 대안 투자</p>
                   <p className={styles.compareCardDesc}>대안 {alternativeReturn}% 수익 가정</p>
-                  <p className={styles.compareCardMain} style={{ color: compareResult.cutLoss.netProfit >= 0 ? '#059669' : '#DC2626' }}>
+                  <p className={styles.compareCardMain} style={{ color: compareResult.cutLoss.netProfit >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>
                     {compareResult.cutLoss.netProfit >= 0 ? '+' : ''}{fmtMoney(compareResult.cutLoss.netProfit)}
                   </p>
                   <p className={styles.compareCardLabel}>{formatPct(compareResult.cutLoss.netProfitPct)} · 1년 후</p>
                   <div className={styles.compareCardDivider} />
-                  <div className={styles.compareCardRow}><span>실현 손익</span><span style={{ color: '#DC2626' }}>{fmtMoney(compareResult.cutLoss.realizedLoss)}</span></div>
+                  <div className={styles.compareCardRow}><span>실현 손익</span><span style={{ color: 'var(--red-600)' }}>{fmtMoney(compareResult.cutLoss.realizedLoss)}</span></div>
                   <div className={styles.compareCardRow}><span>총 투자금</span><span>{fmtMoney(compareResult.cutLoss.totalInvested)}</span></div>
                   <div className={styles.compareCardRow}><span>1년 후 평가액</span><span>{fmtMoney(compareResult.cutLoss.finalValue)}</span></div>
                 </div>
@@ -1163,7 +1186,7 @@ export default function StockClient() {
             <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-sans)' }}>손절 vs 물타기 결정 가이드</h3>
             <div className={styles.decisionList}>
               <div>
-                <h4 style={{ color: '#DC2626' }}>❌ 손절 검토 신호</h4>
+                <h4 style={{ color: 'var(--red-600)' }}>✕ 손절 검토 신호</h4>
                 <ul>
                   <li>손실률 -30% 이상</li>
                   <li>3개월 이상 회복 없음</li>
@@ -1175,7 +1198,7 @@ export default function StockClient() {
                 </ul>
               </div>
               <div>
-                <h4 style={{ color: '#059669' }}>✅ 물타기 검토 신호</h4>
+                <h4 style={{ color: 'var(--emerald-600)' }}>✓ 물타기 검토 신호</h4>
                 <ul>
                   <li>일시적 시장 조정 (전체 하락)</li>
                   <li>회사 펀더멘털 안정·성장</li>
@@ -1189,7 +1212,7 @@ export default function StockClient() {
           </div>
 
           <div className={styles.warnBox}>
-            <strong>⚠️ 본 비교는 가정 시나리오입니다.</strong>
+            <strong>본 비교는 가정 시나리오입니다.</strong>
             주가 회복·대안 수익률은 보장되지 않으며, 실제 결정은 본인 분석·책임입니다.
             투자 도움 필요 시: 한국 금융감독원 e-금융민원 <strong>1332</strong> · 거래 증권사 상담 권장.
           </div>

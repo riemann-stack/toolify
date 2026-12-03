@@ -116,7 +116,7 @@ function CircuitDiagram({ voltage, type, perResistor, ledDropV = 0 }: { voltage:
               <text x={cx} y={y - 4}  fontSize="11" fill="var(--muted)" textAnchor="middle">{fmtR(r.resistance)}</text>
               <text x={cx} y={y + rectH + 14} fontSize="11" fill="var(--teal-700)" textAnchor="middle" fontWeight={700}>{fmtV(r.voltage)}</text>
               <text x={cx} y={y + rectH + 28} fontSize="10" fill={r.powerExceeded ? 'var(--red-600)' : 'var(--muted)'} textAnchor="middle">
-                {fmtW(r.power)}{r.powerExceeded ? ' ⚠️' : ''}
+                {fmtW(r.power)}
               </text>
             </g>
           )
@@ -484,7 +484,6 @@ export default function CircuitSimulatorClient() {
                   onClick={() => applyPreset(p)}
                   type="button"
                 >
-                  <span className={s.presetIcon}>{p.icon}</span>
                   <span className={s.presetName}>{p.name}</span>
                   <span className={s.presetGrade}>{p.grade}</span>
                 </button>
@@ -524,7 +523,7 @@ export default function CircuitSimulatorClient() {
             {type === 'series' && (
               <div className={s.ledDropRow}>
                 <label className={s.ledDropLabel} htmlFor="cs-leddrop">
-                  💡 LED 전압강하 <span className={s.ledDropHint}>직렬 LED가 있으면 입력</span>
+                  LED 전압강하 <span className={s.ledDropHint}>직렬 LED가 있으면 입력</span>
                 </label>
                 <div className={s.sliderRow}>
                   <input id="cs-leddrop" type="range" min={0} max={4} step={0.1} value={ledDropV}
@@ -538,7 +537,7 @@ export default function CircuitSimulatorClient() {
                 )}
                 {ledDropV > 0 && ledDropV >= voltage && (
                   <p className={s.ledDropWarn}>
-                    ⚠️ LED 전압강하({ledDropV.toFixed(1)}V)가 전원({fmtV(voltage)}) 이상이라 LED가 켜지지 않습니다.
+                    LED 전압강하({ledDropV.toFixed(1)}V)가 전원({fmtV(voltage)}) 이상이라 LED가 켜지지 않습니다.
                   </p>
                 )}
               </div>
@@ -619,7 +618,7 @@ export default function CircuitSimulatorClient() {
               <p className={s.resultValue}>{result.resistorVoltage.toFixed(1)}<span className={s.resultUnit}>V</span></p>
               {result.ledDropV > 0 && (
                 <p className={s.resultSub}>
-                  {result.ledNotLit ? '⚠️ LED 미점등 — Vf ≥ 전원' : `전원 ${voltage.toFixed(1)}V − LED ${result.ledDropV.toFixed(1)}V`}
+                  {result.ledNotLit ? 'LED 미점등 — Vf ≥ 전원' : `전원 ${voltage.toFixed(1)}V − LED ${result.ledDropV.toFixed(1)}V`}
                 </p>
               )}
             </div>
@@ -664,7 +663,7 @@ export default function CircuitSimulatorClient() {
                       <td>{fmtR(r.resistance)}</td>
                       <td className={s.colVoltage}>{fmtV(r.voltage)}</td>
                       <td className={s.colCurrent}>{fmtA(r.current)}</td>
-                      <td className={`${s.colPower} ${r.powerExceeded ? s.powerWarn : r.powerMarginal ? s.powerCaution : ''}`}>{fmtW(r.power)}{r.powerExceeded ? ' ⚠️' : r.powerMarginal ? ' △' : ''}</td>
+                      <td className={`${s.colPower} ${r.powerExceeded ? s.powerWarn : r.powerMarginal ? s.powerCaution : ''}`}>{fmtW(r.power)}{r.powerExceeded ? ' ✕' : r.powerMarginal ? ' △' : ''}</td>
                       <td>{POWER_RATINGS.find(p => p.value === r.powerRating)?.label ?? '-'}</td>
                     </tr>
                   ))}
@@ -676,7 +675,7 @@ export default function CircuitSimulatorClient() {
           {/* 정격 초과·마진 부족 경고 — 본문의 "2배 이상 정격 권장"과 같은 기준 */}
           {hasPowerWarning && (
             <div className={s.warnCard}>
-              <strong>⚠️ 정격 초과:</strong> 일부 저항의 전력 소비가 정격을 초과합니다.
+              <strong>정격 초과:</strong> 일부 저항의 전력 소비가 정격을 초과합니다.
               실제 회로에서는 발열·손상으로 이어질 수 있어 더 큰 정격(예: 1/2W, 1W)의 저항으로 교체하거나 안전 마진(2배 이상)을 두세요.
             </div>
           )}
@@ -783,7 +782,7 @@ export default function CircuitSimulatorClient() {
           </div>
           {ohmCalc.warn && (
             <div className={s.cautionCard}>
-              <strong>ℹ️ 안내:</strong> {ohmCalc.warn}
+              <strong>안내:</strong> {ohmCalc.warn}
             </div>
           )}
 
@@ -818,8 +817,8 @@ export default function CircuitSimulatorClient() {
             </div>
             <div className={s.voltQuickRow} style={{ marginTop: 8, gridTemplateColumns: 'repeat(5, 1fr)' }}>
               {[
-                { c: '🔴 빨강', vf: 2.0 }, { c: '🟡 노랑', vf: 2.1 }, { c: '🟢 녹색', vf: 2.2 },
-                { c: '⚪ 흰색', vf: 3.2 }, { c: '🔵 파랑', vf: 3.4 },
+                { c: '빨강', vf: 2.0 }, { c: '노랑', vf: 2.1 }, { c: '녹색', vf: 2.2 },
+                { c: '흰색', vf: 3.2 }, { c: '파랑', vf: 3.4 },
               ].map(x => (
                 <button key={x.c} type="button" className={`${s.voltQuickBtn} ${Math.abs(parseFloat(ledVf) - x.vf) < 0.001 ? s.voltQuickActive : ''}`}
                   aria-pressed={Math.abs(parseFloat(ledVf) - x.vf) < 0.001}
@@ -845,7 +844,7 @@ export default function CircuitSimulatorClient() {
               </div>
             ) : (
               <div className={s.cautionCard} style={{ marginTop: 10 }}>
-                <strong>ℹ️ 안내:</strong> {ledCalc.reason}
+                <strong>안내:</strong> {ledCalc.reason}
               </div>
             )}
           </div>

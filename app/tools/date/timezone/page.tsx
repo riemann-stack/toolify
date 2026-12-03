@@ -31,11 +31,11 @@ const FAQ_LD = [
               },
               {
                 q: '회의 슬롯의 "근무시간"은 어떻게 정의되나요?',
-                a: '기본값은 <strong>09:00~18:00</strong>이지만, 직접 6:00~24:00 범위에서 조정 가능합니다. 모든 선택 도시가 근무시간 안에 들면 <strong>🟢 녹색</strong>, 전원이 확장 허용폭(<strong>근무 시작 1시간 전~종료 2시간 후</strong>, 기본값 기준 08~20시) 안에 들면 <strong>🟡 노랑</strong>, 그 외엔 불가(회색)로 평가합니다.',
+                a: '기본값은 <strong>09:00~18:00</strong>이지만, 직접 6:00~24:00 범위에서 조정 가능합니다. 모든 선택 도시가 근무시간 안에 들면 <strong> 녹색</strong>, 전원이 확장 허용폭(<strong>근무 시작 1시간 전~종료 2시간 후</strong>, 기본값 기준 08~20시) 안에 들면 <strong> 노랑</strong>, 그 외엔 불가(회색)로 평가합니다.',
               },
               {
                 q: '베스트 슬롯 3개는 어떻게 추천되나요?',
-                a: '24시간을 15분 단위(총 96슬롯)로 나누어 각 슬롯을 평가한 뒤, <strong>연속된 같은 색 구간</strong>을 묶어 길이가 긴 순으로 정렬합니다. 🟢 구간이 있으면 🟢 우선, 없으면 🟡 구간을 보여주고, 둘 다 없으면 <strong>가장 많은 도시가 근무·허용 시간대인 차선 구간(⚪)</strong>을 제시합니다. 각 후보에는 도시별 현지 시각이 함께 표시되며, LIVE 모드에서는 이미 지난 오늘 슬롯은 추천에서 제외합니다.',
+                a: '24시간을 15분 단위(총 96슬롯)로 나누어 각 슬롯을 평가한 뒤, <strong>연속된 같은 색 구간</strong>을 묶어 길이가 긴 순으로 정렬합니다. 모든 도시가 근무시간인 <strong>초록(전원 근무시간)</strong> 구간이 있으면 그것을 우선하고, 없으면 <strong>노랑(확장 허용 — 근무 시작 1시간 전·종료 2시간 뒤까지)</strong> 구간을 보여주며, 둘 다 없으면 <strong>가장 많은 도시가 근무·허용 시간대인 차선 구간</strong>을 제시합니다. 각 후보에는 도시별 현지 시각이 함께 표시되며, LIVE 모드에서는 이미 지난 오늘 슬롯은 추천에서 제외합니다.',
               },
               {
                 q: 'UTC와 GMT의 차이가 뭔가요?',
@@ -127,14 +127,14 @@ export default function TimezonePage() {
           <h2 className="g-h2">이렇게 쓰세요</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             {[
-              { n: '1', t: '기준 도시 선택', d: '회의를 잡고 싶은 본인 위치 (보통 🇰🇷 서울)' },
+              { n: '1', t: '기준 도시 선택', d: '회의를 잡고 싶은 본인 위치 (보통 서울)' },
               { n: '2', t: '날짜/시각 입력', d: '"지금"으로 라이브 토글 가능 (30초마다 갱신)' },
               { n: '3', t: '도시 추가', d: '뉴욕·런던·LA·시드니 등 ＋ 버튼으로 추가' },
               { n: '4', t: '회의 슬롯 확인', d: '24시간 막대그래프와 베스트 슬롯 3개 자동' },
             ].map((s) => (
               <div key={s.n} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--accent-strong)', color: '#fff', fontFamily: 'var(--font-sans)', fontSize: '12px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{s.n}</span>
+                  <span style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--accent-strong)', color: '#fff', fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{s.n}</span>
                   <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{s.t}</strong>
                 </div>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{s.d}</p>
@@ -263,20 +263,19 @@ export default function TimezonePage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             {[
-              { flag: '🇮🇳', name: '인도 (뉴델리·뭄바이)', off: 'UTC+5:30', note: '국토 동서가 넓지만 통일된 표준시 사용. 1906년 도입된 영국 식민지 시기의 유산.' },
-              { flag: '🇳🇵', name: '네팔 (카트만두)',     off: 'UTC+5:45', note: '가우리샹카르산(86°15′E) 자오선 기준, 1986년 채택. 인도와의 15분 차이는 독자성 상징으로 해석.' },
-              { flag: '🇮🇷', name: '이란 (테헤란)',       off: 'UTC+3:30', note: '2022년 9월 마지막 서머타임 종료 후 DST 폐지 — 연중 +3:30 고정.' },
-              { flag: '🇦🇫', name: '아프가니스탄 (카불)', off: 'UTC+4:30', note: '인접국과 다른 단독 오프셋.' },
-              { flag: '🇲🇲', name: '미얀마 (양곤)',       off: 'UTC+6:30', note: '인도(+5:30)와 태국(+7:00) 중간.' },
-              { flag: '🇨🇦', name: '뉴펀들랜드 (캐나다)', off: 'UTC-3:30', note: '캐나다 동쪽 끝. 표준시 −3:30, 3~11월 서머타임(NDT)엔 −2:30.' },
+              { name: '인도 (뉴델리·뭄바이)', off: 'UTC+5:30', note: '국토 동서가 넓지만 통일된 표준시 사용. 1906년 도입된 영국 식민지 시기의 유산.' },
+              { name: '네팔 (카트만두)',     off: 'UTC+5:45', note: '가우리샹카르산(86°15′E) 자오선 기준, 1986년 채택. 인도와의 15분 차이는 독자성 상징으로 해석.' },
+              { name: '이란 (테헤란)',       off: 'UTC+3:30', note: '2022년 9월 마지막 서머타임 종료 후 DST 폐지 — 연중 +3:30 고정.' },
+              { name: '아프가니스탄 (카불)', off: 'UTC+4:30', note: '인접국과 다른 단독 오프셋.' },
+              { name: '미얀마 (양곤)',       off: 'UTC+6:30', note: '인도(+5:30)와 태국(+7:00) 중간.' },
+              { name: '뉴펀들랜드 (캐나다)', off: 'UTC-3:30', note: '캐나다 동쪽 끝. 표준시 −3:30, 3~11월 서머타임(NDT)엔 −2:30.' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '18px' }}>{c.flag}</span>
                   <strong style={{ fontSize: '14px', color: 'var(--text)' }}>{c.name}</strong>
-                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--accent)', fontWeight: 700, marginLeft: 'auto' }}>{c.off}</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginLeft: 'auto' }}>{c.off}</span>
                 </div>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.note}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.note}</p>
               </div>
             ))}
           </div>
@@ -340,16 +339,15 @@ export default function TimezonePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             {[
-              { href: '/tools/date/jet-lag',     emoji: '✈️', name: '시차 적응 계산기',  desc: '여행 전·중·후 수면 일정' },
-              { href: '/tools/date/server-time', emoji: '⏱️', name: '실시간 서버 시간',  desc: 'NTP 동기화 KST 밀리초' },
-              { href: '/tools/date/dday',        emoji: '📅', name: 'D-Day 계산기',     desc: '회의 D-day·기간 계산' },
-              { href: '/tools/date/age',         emoji: '🎂', name: '나이 계산기',       desc: '여권·만 나이 확인용' },
+              { href: '/tools/date/jet-lag',     name: '시차 적응 계산기',  desc: '여행 전·중·후 수면 일정' },
+              { href: '/tools/date/server-time', name: '실시간 서버 시간',  desc: 'NTP 동기화 KST 밀리초' },
+              { href: '/tools/date/dday',        name: 'D-Day 계산기',     desc: '회의 D-day·기간 계산' },
+              { href: '/tools/date/age',         name: '나이 계산기',       desc: '여권·만 나이 확인용' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '22px' }}>{t.emoji}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

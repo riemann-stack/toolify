@@ -12,10 +12,19 @@ import {
   type PipeSize, type Material,
   getDim, getMaterial, getSizeMeta, calcFlow, fmt,
 } from './pipeUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'convert' | 'compare' | 'fitting' | 'flow'
 
 const STORAGE_KEY = 'youtil_pipe_v1'
+
+/* 칩에 보이는 짧은 이름 (2026-12, 휴대폰 한 줄) — 전체 이름은 aria-label과 고른 항목 설명 줄에 */
+const shortMat = (label: string) => label.split(' ')[0]
+const GRADE_SHORT: Record<string, string> = {
+  sgp_white: '백관', sgp_black: '흑관', sch40: 'Sch 40', sch80: 'Sch 80',
+  vg1: 'VG1', vg2: 'VG2', hi_vg: 'HI-VG',
+  k: 'K Type', l: 'L Type', m: 'M Type',
+}
 const VEL_MAX = 30   // 유속 상한 (m/s) — 비현실적 입력 클램프
 
 export default function PipeClient() {
@@ -144,32 +153,33 @@ export default function PipeClient() {
       {/* ════════ 탭 1: 호칭 변환 ════════ */}
       {tab === 'convert' && (
         <>
-          {/* 재질 선택 */}
+          {/* 입력 — 카드 하나: 재질(한 줄 칩) → 호칭 → 등급 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>배관 재질</span>
-            <div className={s.systemGrid}>
+            <div className={s.secHead}>
+              <span className={s.secLabel} id="pipe-material-label">배관 재질</span>
+            </div>
+            <div className={s.matGrid} role="group" aria-labelledby="pipe-material-label">
               {MATERIALS.map((m) => (
                 <button
                   key={m.id}
                   aria-pressed={material === m.id}
-                  className={`${s.systemBtn} ${material === m.id ? s.systemBtnActive : ''}`}
+                  aria-label={m.label}
+                  className={`${s.matBtn} ${material === m.id ? s.matBtnActive : ''}`}
                   onClick={() => setMaterial(m.id)}
                   type="button"
                 >
-                  <span className={s.systemLabel}>{m.label}</span>
-                  <span className={s.systemDesc}>{m.use}</span>
+                  {shortMat(m.label)}
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.secNote}><b>{matMeta.label}</b> · {matMeta.use}</p>
 
-          {/* 호칭 + 등급 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>호칭경 · 등급</span>
-
-            <div className={s.field} role="group" aria-labelledby="pipe-size-label">
-              <span className={s.fieldLabel} id="pipe-size-label">호칭 (A호칭·인치·DN — 모두 같은 값)</span>
-              <div className={s.pillRow}>
+            <div className={s.sec} role="group" aria-labelledby="pipe-size-label">
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="pipe-size-label">호칭</span>
+                <span className={s.secHint}>A호칭·인치·DN — 모두 같은 값</span>
+              </div>
+              <div className={s.sizeGrid}>
                 {PIPE_SIZES.map((p) => {
                   const m = getSizeMeta(p)
                   return (
@@ -189,52 +199,58 @@ export default function PipeClient() {
             </div>
 
             {matMeta.grades && matMeta.grades.length > 0 && (
-              <div className={s.field} role="group" aria-labelledby="pipe-grade-label">
-                <span className={s.fieldLabel} id="pipe-grade-label">등급 / 두께 종류</span>
-                <div className={s.pillRow}>
+              <div className={s.sec} role="group" aria-labelledby="pipe-grade-label">
+                <div className={s.secHead}>
+                  <span className={s.secLabel} id="pipe-grade-label">등급 / 두께 종류</span>
+                </div>
+                <div className={`${s.gradeGrid} ${matMeta.grades.length >= 4 ? s.gradeGrid4 : ''}`}>
                   {matMeta.grades.map((g) => (
                     <button
                       key={g.id}
                       aria-pressed={grade === g.id}
+                      aria-label={g.label}
                       className={`${s.pill} ${grade === g.id ? s.pillActive : ''}`}
                       onClick={() => setGrade(g.id)}
                       type="button"
                       title={g.note}
                     >
-                      {g.label}
+                      {GRADE_SHORT[g.id] ?? g.label}
                     </button>
                   ))}
                 </div>
-                <p className={s.helpText}>
-                  {matMeta.grades.find((g) => g.id === grade)?.note}
-                </p>
+                {(() => {
+                  const g = matMeta.grades.find((x) => x.id === grade)
+                  return g ? <p className={s.secNote}><b>{g.label}</b> · {g.note}</p> : null
+                })()}
               </div>
             )}
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>
-              {matMeta.label} · {size}
-            </p>
-            <p className={s.heroValue}>
-              외경 OD <strong><RollingNumber value={fmt(dim.od, 2)} /> mm</strong>
-            </p>
-            <p className={s.heroSub}>
-              내경 ID {fmt(dim.id, 2)} mm · 두께 {fmt(dim.t, 2)} mm
-            </p>
-            <div className={s.aliasRow}>
-              <div className={s.aliasChip}><span>A호칭</span><strong>{meta.a}</strong></div>
-              <div className={s.aliasChip}><span>인치 (B)</span><strong>{meta.inch}</strong></div>
-              <div className={s.aliasChip}><span>DN (ISO)</span><strong>{meta.dn}</strong></div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>
+                {matMeta.label} · {size}
+              </p>
+              <p className={s.heroValue}>
+                외경 OD <strong><RollingNumber value={fmt(dim.od, 2)} /> mm</strong>
+              </p>
+              <p className={s.heroSub}>
+                내경 ID {fmt(dim.id, 2)} mm · 두께 {fmt(dim.t, 2)} mm
+              </p>
+              <div className={s.aliasRow}>
+                <div className={s.aliasChip}><span>A호칭</span><strong>{meta.a}</strong></div>
+                <div className={s.aliasChip}><span>인치 (B)</span><strong>{meta.inch}</strong></div>
+                <div className={s.aliasChip}><span>DN (ISO)</span><strong>{meta.dn}</strong></div>
+              </div>
             </div>
-          </div>
+          </ResultBand>
 
           {/* 상세표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>{size} · {matMeta.label} 상세 사양</span>
             <div>
-              <table className={s.detailTable}>
+              <table className={`${s.detailTable} ${s.specTable}`}>
                 <thead>
                   <tr><th scope="col">항목</th><th scope="col">값</th></tr>
                 </thead>
@@ -245,9 +261,9 @@ export default function PipeClient() {
                   <tr><td>관 두께 (t)</td><td className={s.cellMono}>{fmt(dim.t, 2)} mm</td></tr>
                   <tr><td>단면적</td><td className={s.cellMono}>{fmt(Math.PI * Math.pow(dim.id / 2, 2), 1)} mm²</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>호칭 시스템</td></tr>
-                  <tr><td>A호칭 (한국·일본 KS B 1503)</td><td className={s.cellMono}>{meta.a}</td></tr>
-                  <tr><td>B호칭 (미국 ASME 인치)</td><td className={s.cellMono}>{meta.inch}</td></tr>
-                  <tr><td>DN (ISO/EN 6708)</td><td className={s.cellMono}>{meta.dn}</td></tr>
+                  <tr><td>A호칭<span className={s.cellSub}>한국·일본 KS B 1503</span></td><td className={s.cellMono}>{meta.a}</td></tr>
+                  <tr><td>B호칭<span className={s.cellSub}>미국 ASME 인치</span></td><td className={s.cellMono}>{meta.inch}</td></tr>
+                  <tr><td>DN<span className={s.cellSub}>ISO/EN 6708</span></td><td className={s.cellMono}>{meta.dn}</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>표준·시공</td></tr>
                   <tr><td>표준 규격</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{matMeta.std}</td></tr>
                   <tr><td>주 사용처</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{matMeta.use}</td></tr>
@@ -259,7 +275,7 @@ export default function PipeClient() {
           </div>
 
           <div className={s.warnCard}>
-            <strong>⚠️ 주의 — 호칭 ≠ 외경</strong>
+            <strong>주의 — 호칭 ≠ 외경</strong>
             <p>
               {size}는 <strong style={{ color: 'var(--amber-600)' }}>모든 재질에서 같은 호칭</strong>이지만,
               실제 외경은 재질별로 <strong>{size} 기준 최대 {fmt(odSpread, 1)}mm까지 차이</strong>가 납니다
@@ -275,8 +291,8 @@ export default function PipeClient() {
       {tab === 'compare' && (
         <>
           <div className={s.card}>
-            <span className={s.cardLabel}>비교할 호칭</span>
-            <div className={s.pillRow}>
+            <span className={s.secLabel} id="pipe-compare-size-label">비교할 호칭</span>
+            <div className={s.sizeGrid} role="group" aria-labelledby="pipe-compare-size-label">
               {PIPE_SIZES.map((p) => (
                 <button
                   key={p}
@@ -291,11 +307,13 @@ export default function PipeClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{size} ({meta.inch} · {meta.dn}) 재질별 외경 비교</p>
-            <p className={s.heroValue}><strong>최대 <RollingNumber value={fmt(odSpread, 2)} /> mm 차이</strong></p>
-            <p className={s.heroSub}>같은 호칭이지만 재질·표준에 따라 외경 다름</p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{size} ({meta.inch} · {meta.dn}) 재질별 외경 비교</p>
+              <p className={s.heroValue}><strong>최대 <RollingNumber value={fmt(odSpread, 2)} /> mm 차이</strong></p>
+              <p className={s.heroSub}>같은 호칭이지만 재질·표준에 따라 외경 다름</p>
+            </div>
+          </ResultBand>
 
           {/* SVG 막대그래프 */}
           <div className={s.card}>
@@ -350,7 +368,7 @@ export default function PipeClient() {
           </div>
 
           <div className={s.warnCard}>
-            <strong>🚨 같은 {size}지만 외경이 모두 다릅니다</strong>
+            <strong>같은 {size}지만 외경이 모두 다릅니다</strong>
             <p>
               호칭은 &quot;그 정도 사이즈&quot;를 묶은 분류 이름일 뿐이며, 실제 외경은 재질·표준별로 모두 다릅니다.
               <br />→ 부속(엘보·티·소켓) 교차 사용 불가
@@ -365,21 +383,22 @@ export default function PipeClient() {
       {tab === 'fitting' && (
         <>
           <div className={s.card}>
-            <span className={s.cardLabel}>재질 선택</span>
-            <div className={s.systemGrid}>
+            <span className={s.secLabel} id="pipe-fit-material-label">재질 선택</span>
+            <div className={s.matGrid} role="group" aria-labelledby="pipe-fit-material-label">
               {MATERIALS.map((m) => (
                 <button
                   key={m.id}
                   aria-pressed={fitMaterial === m.id}
-                  className={`${s.systemBtn} ${fitMaterial === m.id ? s.systemBtnActive : ''}`}
+                  aria-label={m.label}
+                  className={`${s.matBtn} ${fitMaterial === m.id ? s.matBtnActive : ''}`}
                   onClick={() => setFitMaterial(m.id)}
                   type="button"
                 >
-                  <span className={s.systemLabel}>{m.label}</span>
-                  <span className={s.systemDesc}>{m.std}</span>
+                  {shortMat(m.label)}
                 </button>
               ))}
             </div>
+            <p className={s.secNote}><b>{fitMatMeta.label}</b> · {fitMatMeta.std}</p>
           </div>
 
           <div className={s.hero} role="status">
@@ -500,19 +519,21 @@ export default function PipeClient() {
             </div>
             {velExceeded && (
               <p className={s.helpText} style={{ marginTop: 4, color: 'var(--warning)' }}>
-                ⚠️ 유속은 최대 {VEL_MAX} m/s까지만 계산합니다 (배관 실무 상한). 입력값 {fmt(rawV, 0)} → {VEL_MAX} m/s로 제한해 표시합니다.
+                유속은 최대 {VEL_MAX} m/s까지만 계산합니다 (배관 실무 상한). 입력값 {fmt(rawV, 0)} → {VEL_MAX} m/s로 제한해 표시합니다.
               </p>
             )}
           </div>
 
           {flow && (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{flowMatMeta.label} {flowSize}{flowGrade && flowMatMeta.grades ? ` (${flowMatMeta.grades.find((g) => g.id === flowGrade)?.label ?? ''})` : ''} · 유속 {velExceeded ? VEL_MAX : velocity} m/s</p>
-              <p className={s.heroValue}><strong><RollingNumber value={fmt(flow.lpm, 1)} /> L/min</strong></p>
-              <p className={s.heroSub}>
-                = {fmt(flow.m3h, 2)} m³/h · 단면적 {fmt(Math.PI * Math.pow(flowDim.id / 2, 2), 0)} mm²
-              </p>
-            </div>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLabel}>{flowMatMeta.label} {flowSize}{flowGrade && flowMatMeta.grades ? ` (${flowMatMeta.grades.find((g) => g.id === flowGrade)?.label ?? ''})` : ''} · 유속 {velExceeded ? VEL_MAX : velocity} m/s</p>
+                <p className={s.heroValue}><strong><RollingNumber value={fmt(flow.lpm, 1)} /> L/min</strong></p>
+                <p className={s.heroSub}>
+                  = {fmt(flow.m3h, 2)} m³/h · 단면적 {fmt(Math.PI * Math.pow(flowDim.id / 2, 2), 0)} mm²
+                </p>
+              </div>
+            </ResultBand>
           )}
 
           <div className={s.card}>
@@ -529,7 +550,7 @@ export default function PipeClient() {
                 <tbody>
                   {FLOW_GUIDES.map((g) => (
                     <tr key={g.use}>
-                      <td>{g.emoji} {g.use}</td>
+                      <td>{g.use}</td>
                       <td className={s.cellMono}>
                         {g.min === 0 ? `최대 ${g.max}` : `${g.min} ~ ${g.max}`}
                       </td>
@@ -586,7 +607,7 @@ export default function PipeClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/screw" className={s.crossLink}>
-        🔩 나사 규격 계산기 → 배관 부속 나사(PT) 사이즈는 여기로
+        나사 규격 계산기 → 배관 부속 나사(PT) 사이즈는 여기로
       </Link>
     </div>
   )

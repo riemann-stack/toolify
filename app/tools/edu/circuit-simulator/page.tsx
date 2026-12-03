@@ -36,7 +36,7 @@ const LED_PRESET = PRESETS.find(p => p.id === 'led')
 const USB_PRESET = PRESETS.find(p => p.id === 'usb-led')
 const presetMa = (p: typeof LED_PRESET) => p ? (((p.voltage - (p.ledDropV ?? 0)) / p.resistors[0].value) * 1000).toFixed(1) : '—'
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 
 const FAQ_LD = [
               {
@@ -53,7 +53,7 @@ const FAQ_LD = [
               },
               {
                 q: '저항의 정격(W)을 초과하면 어떻게 되나요?',
-                a: '저항이 소비하는 전력이 정격(예: 1/4W = 0.25W)을 초과하면 <strong>저항이 발열로 손상</strong>됩니다. 저항값이 변형되거나 외부 코팅이 그을릴 수 있고, 심한 경우 화재 위험이 있습니다. 본 시뮬레이터는 각 저항의 전력 소비를 계산하고 정격을 넘으면 ⚠️ 경고, 정격의 절반을 넘으면 △ 주의를 표시합니다. 일반적으로 안전 마진을 위해 <strong>계산된 전력의 2배 이상 정격</strong> 저항 사용을 권장합니다.',
+                a: '저항이 소비하는 전력이 정격(예: 1/4W = 0.25W)을 초과하면 <strong>저항이 발열로 손상</strong>됩니다. 저항값이 변형되거나 외부 코팅이 그을릴 수 있고, 심한 경우 화재 위험이 있습니다. 본 시뮬레이터는 각 저항의 전력 소비를 계산하고 정격을 넘으면 경고, 정격의 절반을 넘으면 △ 주의를 표시합니다. 일반적으로 안전 마진을 위해 <strong>계산된 전력의 2배 이상 정격</strong> 저항 사용을 권장합니다.',
               },
               {
                 q: '중·고등학교 과학 시험에 자주 나오는 회로 패턴은?',
@@ -108,7 +108,7 @@ export default function CircuitSimulatorPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--teal-700)' }}>V</span> = <span style={{ color: 'var(--yellow-700)' }}>I</span> × <span style={{ color: 'var(--orange-600)' }}>R</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>전압(V) = 전류(A) × 저항(Ω)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>전압(V) = 전류(A) × 저항(Ω)</div>
             <div></div>
             <div><span style={{ color: 'var(--yellow-700)' }}>I</span> = V / R   <span style={{ color: 'var(--muted)' }}>(전류 = 전압 ÷ 저항)</span></div>
             <div><span style={{ color: 'var(--orange-600)' }}>R</span> = V / I   <span style={{ color: 'var(--muted)' }}>(저항 = 전압 ÷ 전류)</span></div>
@@ -194,7 +194,7 @@ export default function CircuitSimulatorPage() {
             <div>P = V × I       <span style={{ color: 'var(--muted)' }}>(기본 — 전압 × 전류)</span></div>
             <div>P = I² × R      <span style={{ color: 'var(--muted)' }}>(I = V/R 대입)</span></div>
             <div>P = V² / R      <span style={{ color: 'var(--muted)' }}>(I = V/R 대입)</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 세 공식 모두 옴의 법칙(V=IR)에서 유도되며 결과는 동일</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 세 공식 모두 옴의 법칙(V=IR)에서 유도되며 결과는 동일</div>
           </div>
           <Callout tone="note" title="검증 (12V, 300Ω 회로)">
             P = V × I = 12 × 0.04 = <strong>0.48W</strong> · P = I²R = 0.04² × 300 = <strong>0.48W</strong> · P = V²/R = 144 / 300 = <strong>0.48W</strong>
@@ -229,8 +229,8 @@ export default function CircuitSimulatorPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.s}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{r.f}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{r.ex}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{r.f}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{r.ex}</td>
                   </tr>
                 ))}
               </tbody>
@@ -262,11 +262,11 @@ export default function CircuitSimulatorPage() {
             <div><span style={{ color: 'var(--muted)' }}># 예시 (5V + 빨간 LED)</span></div>
             <div>V_LED = 2V, I_LED = 20mA</div>
             <div>R = (5 − 2) / 0.02 = <span style={{ color: 'var(--yellow-700)' }}>150Ω</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>안전 마진을 위해 220Ω 권장 (전류 약간 낮아짐 → LED 수명 ↑)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>안전 마진을 위해 220Ω 권장 (전류 약간 낮아짐 → LED 수명 ↑)</div>
           </div>
           <div className="tableScroll" style={{ marginTop: 12 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
-              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 12, color: 'var(--muted)', paddingTop: 8 }}>
+              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
                 계산값 → 올림한 E12 표준 저항 (그 저항을 썼을 때 실제 전류). 목표 전류 20mA, 도구의 빠른 계산 엔진으로 생성.
               </caption>
               <thead>
@@ -316,9 +316,9 @@ export default function CircuitSimulatorPage() {
               { n: 'STEP 6', t: 'KVL·KCL 검증', d: '합산 결과 = 입력값 확인' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--teal-600)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontFamily: 'var(--font-sans)', fontSize: 11, color: 'var(--teal-700)', fontWeight: 800, letterSpacing: '0.04em', marginBottom: 4 }}>{g.n}</p>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--teal-700)', fontWeight: 800, letterSpacing: '0.04em', marginBottom: 4 }}>{g.n}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{g.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -338,12 +338,12 @@ export default function CircuitSimulatorPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
-              { href: '/tools/edu/cosmic-calendar',   icon: '🌌', name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/dev/css-converter',     icon: '🎨', name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/art/frequency',       icon: '🎵', name: '주파수↔음정 변환기',     desc: 'Hz ↔ 음정·MIDI·파장' },
-              { href: '/tools/unit/battery',          icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
-              { href: '/tools/edu',                   icon: '🔬', name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
+              { href: '/tools/edu/cosmic-calendar',   name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/dev/css-converter',     name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/art/frequency',       name: '주파수↔음정 변환기',     desc: 'Hz ↔ 음정·MIDI·파장' },
+              { href: '/tools/unit/battery',          name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/edu',                   name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -358,9 +358,8 @@ export default function CircuitSimulatorPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -130,7 +130,6 @@ export const ukProofToAbv = (uk: number) => uk * 0.5715
 
 // ─── 카테고리별 권장 범위 ────────────────────────────────
 export interface CategoryGuide {
-  emoji: string
   name: string
   ogRangeSG?: [number, number]   // 발효 전 (또는 측정 시) SG 범위 — SG로 규격화하지 않는 식품(김치 등)은 생략
   fgRangeSG?: [number, number]   // 발효 후 SG (있을 때)
@@ -143,33 +142,33 @@ export interface CategoryGuide {
 
 export const CATEGORY_GUIDES: CategoryGuide[] = [
   {
-    emoji: '🍷', name: '와인 머스트',
+    name: '와인 머스트',
     ogRangeSG: [1.075, 1.115], brix: [18, 28], abv: [11, 16], ph: [3.0, 4.0], ta: '5~9 g/L',
     note: '품종·지역별 권장: 화이트 19~22 Brix / 레드 22~26 Brix. 25 Brix↑ 디저트 와인',
   },
   {
-    emoji: '🍺', name: '비어 워트',
+    name: '비어 워트',
     ogRangeSG: [1.040, 1.075], fgRangeSG: [1.008, 1.018], brix: [10, 18], abv: [4, 9], ph: [4.0, 4.6],
     note: '라거 10~12°P / 페일에일 11~14°P / 스타우트·IPA 14~18°P. 당화 중 pH 5.2~5.6',
   },
   {
-    emoji: '🍎', name: '사이다·과실주',
+    name: '사이다·과실주',
     ogRangeSG: [1.045, 1.080], fgRangeSG: [0.998, 1.005], brix: [11, 19], abv: [4.5, 10], ph: [3.2, 3.8], ta: '4~8 g/L',
     note: '사과 즙 자체로 발효 가능. FG 0.998 가까이 떨어지면 드라이 — 당 첨가로 조정',
   },
   {
-    emoji: '🍯', name: '잼·시럽',
+    name: '잼·시럽',
     // SG 하한은 이 도구의 Brix→SG 다항식 값(65°Bx → 1.3183)에 맞춤 — 1.319면 '잼 65 Brix' 프리셋이 현재 범위로 안 잡힘
     ogRangeSG: [1.318, 1.363], brix: [65, 72],
     note: '잼은 65°Bx↑이 보존성 기준점. 70°Bx↑은 결정화 위험. 굴절계 측정 필수(Brix↔SG 다항식 검증범위 밖이라 SG는 참고값)',
   },
   {
-    emoji: '🧀', name: '치즈 (커드)',
+    name: '치즈 (커드)',
     ogRangeSG: [1.020, 1.035], ph: [4.6, 6.6], ta: '0.1~1.0% 락트산',
     note: '카드 pH 6.0~6.6 / 숙성·표면 pH 5.0~5.5 / 페타·블루 4.6~5.0',
   },
   {
-    emoji: '🥬', name: '김치 (한국 발효)',
+    name: '김치 (한국 발효)',
     ph: [4.0, 4.5], ta: '0.6~0.8%',
     note: '김치는 SG(비중)가 아니라 pH·산도로 숙성을 판정합니다. 갓 담근 김치 pH 5.5~6.0 → 익으면 4.0~4.5(최적 ~4.2) / 군내 4.0 미만은 과발효',
   },

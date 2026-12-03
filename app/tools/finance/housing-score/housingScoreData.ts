@@ -102,21 +102,20 @@ export interface RegionCutline {
 }
 
 export const CUTLINES: RegionCutline[] = [
-  { region: '🏙️ 서울 강남·서초·송파',   avg: 72, min: 67, desc: '래미안·디에이치·아크로 등 최상위 단지' },
-  { region: '🏙️ 서울 마포·성동·용산',   avg: 67, min: 60, desc: '한강뷰·도심접근 우수' },
-  { region: '🏙️ 서울 일반구',           avg: 60, min: 54, desc: '동작·관악·구로·노원·은평 등' },
-  { region: '🏘️ 수도권 인기',           avg: 58, min: 50, desc: '판교·과천·분당·동탄2' },
-  { region: '🏘️ 수도권 일반',           avg: 48, min: 40, desc: '용인·시흥·평택·의정부' },
-  { region: '🏞️ 지방 광역시 인기',      avg: 50, min: 42, desc: '부산 해운대·대구 수성·대전 유성' },
-  { region: '🏞️ 지방 광역시 일반',      avg: 40, min: 32, desc: '광주·울산·대전 일반구' },
-  { region: '🌾 지방 중소도시',          avg: 32, min: 22, desc: '특별공급 추천 — 일반 가점 낮음' },
+  { region: '서울 강남·서초·송파',   avg: 72, min: 67, desc: '래미안·디에이치·아크로 등 최상위 단지' },
+  { region: '서울 마포·성동·용산',   avg: 67, min: 60, desc: '한강뷰·도심접근 우수' },
+  { region: '서울 일반구',           avg: 60, min: 54, desc: '동작·관악·구로·노원·은평 등' },
+  { region: '수도권 인기',           avg: 58, min: 50, desc: '판교·과천·분당·동탄2' },
+  { region: '수도권 일반',           avg: 48, min: 40, desc: '용인·시흥·평택·의정부' },
+  { region: '지방 광역시 인기',      avg: 50, min: 42, desc: '부산 해운대·대구 수성·대전 유성' },
+  { region: '지방 광역시 일반',      avg: 40, min: 32, desc: '광주·울산·대전 일반구' },
+  { region: '지방 중소도시',          avg: 32, min: 22, desc: '특별공급 추천 — 일반 가점 낮음' },
 ]
 
 /* ─── 특별공급 자격 (점수 무관) ─── */
 export interface SpecialSupply {
   id: string
   name: string
-  emoji: string
   ratio: string       // 공급 비율
   desc: string
   conditions: string[]
@@ -126,7 +125,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'newlywed',
     name: '신혼부부',
-    emoji: '💑',
     ratio: '민영·공공 모두 (비율은 입주자모집공고 확인)',
     desc: '혼인 7년 이내 무주택 신혼부부 (만 6세 이하 자녀를 둔 한부모가족 포함)',
     conditions: [
@@ -139,7 +137,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'first-life',
     name: '생애최초',
-    emoji: '🆕',
     ratio: '민영·공공 모두 (비율은 입주자모집공고 확인)',
     desc: '세대원 전원이 과거 주택을 소유한 적 없는 세대 — 일반·생애최초 모두 가능',
     conditions: [
@@ -153,7 +150,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'newborn',
     name: '신생아',
-    emoji: '👶',
     ratio: '민영 10% (2026.6.15 신설) / 공공 신생아 특공',
     desc: '입주자모집공고일 기준 만 2세 미만 자녀(임신·입양 포함) 가구 — 혼인 기간 무관',
     conditions: [
@@ -166,7 +162,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'multi-child',
     name: '다자녀',
-    emoji: '👨‍👩‍👧‍👦',
     ratio: '민영 10% / 공공 10%',
     desc: '미성년 자녀 2명 이상 (2024년 3월 25일부터 3자녀 → 2자녀 완화)',
     conditions: [
@@ -179,7 +174,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'elderly',
     name: '노부모부양',
-    emoji: '👴',
     ratio: '민영 3% / 공공 5%',
     desc: '만 65세 이상 직계존속 3년 이상 동거 부양',
     conditions: [
@@ -192,7 +186,6 @@ export const SPECIAL_SUPPLIES: SpecialSupply[] = [
   {
     id: 'institution',
     name: '기관추천',
-    emoji: '🏛️',
     ratio: '민영 10% / 공공 15%',
     desc: '국가유공자·장애인·장기복무군인·중소기업 종사자 등',
     conditions: [
@@ -285,7 +278,6 @@ export function calcTotalScore(opts: {
 /* ─── 시뮬레이션 시나리오 ─── */
 export interface Simulation {
   label: string
-  emoji: string
   desc: string
   apply: (current: { unhomedYears: number | null; dependentCount: number; bankbookYears: number }) => {
     unhomedYears: number | null
@@ -297,7 +289,6 @@ export interface Simulation {
 export const SIMULATIONS: Simulation[] = [
   {
     label: '1년 더 기다리면',
-    emoji: '⏳',
     desc: '무주택 1년 + 통장 1년 추가',
     apply: (c) => ({
       unhomedYears: c.unhomedYears === null ? null : c.unhomedYears + 1,
@@ -307,7 +298,6 @@ export const SIMULATIONS: Simulation[] = [
   },
   {
     label: '자녀 1명 더 생기면',
-    emoji: '👶',
     desc: '부양가족 +1',
     apply: (c) => ({
       unhomedYears: c.unhomedYears,
@@ -317,7 +307,6 @@ export const SIMULATIONS: Simulation[] = [
   },
   {
     label: '결혼하면 (미혼 가정)',
-    emoji: '💍',
     desc: '배우자 +1 (무주택 기간 별도 재산정 필요)',
     apply: (c) => ({
       unhomedYears: c.unhomedYears,
@@ -327,7 +316,6 @@ export const SIMULATIONS: Simulation[] = [
   },
   {
     label: '3년 더 기다리면',
-    emoji: '⏰',
     desc: '무주택 +3년 + 통장 +3년',
     apply: (c) => ({
       unhomedYears: c.unhomedYears === null ? null : c.unhomedYears + 3,
@@ -337,7 +325,6 @@ export const SIMULATIONS: Simulation[] = [
   },
   {
     label: '무주택 15년 (만점)',
-    emoji: '🏆',
     desc: '무주택 기간 32점 만점 달성',
     apply: (c) => ({
       unhomedYears: 15,
@@ -347,7 +334,6 @@ export const SIMULATIONS: Simulation[] = [
   },
   {
     label: '통장 15년 (만점)',
-    emoji: '💳',
     desc: '청약통장 17점 만점 달성',
     apply: (c) => ({
       unhomedYears: c.unhomedYears,

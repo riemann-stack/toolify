@@ -27,7 +27,11 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰도 한 줄 4칸(14px) — 2×2보다 약 50px 낮다. 360px에서 가장 긴 '서비스 가이드'도 한 줄에 든다 */
+@media (max-width: 600px) {
+  .tabs4 { gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -67,8 +71,73 @@
 .input::-webkit-outer-spin-button,
 .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+/* 입력 카드 안 구역 — 구분선으로 나눔 (국가·서비스/만족도·금액/인원) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: 10px; }
+.secLabel { display: block; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.secHint { min-width: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.selNote { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+/* 짧은 숫자 두 칸 — 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pair .field { margin-bottom: 0; min-width: 0; }
+.pair .fieldLabel { white-space: nowrap; }
+/* 이름표 왼쪽 + 고르기 한 줄 (만족도) */
+.inlineRow { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; }
+.seg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.segBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}@media (hover: hover) {
+  .segBtn:hover { border-color: var(--accent); color: var(--text); }
+}
+.segBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
+/* 서비스 9종 — 칩 격자(휴대폰 5칸 × 2줄) */
+.serviceGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+@media (max-width: 600px) { .serviceGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.serviceGrid .pill { padding: 8px 2px; white-space: nowrap; }
+.serviceGrid .pill:disabled { opacity: 0.4; cursor: not-allowed; }
+/* 인원 빠른 선택 한 줄 */
+.quickGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; max-width: 420px; }
+.quickGrid .pill { padding: 8px 2px; white-space: nowrap; }
+/* 칩 누름 영역 44px (40px + 위아래 2px) */
+.serviceGrid .pill, .quickGrid .pill { position: relative; min-height: 40px; }
+.serviceGrid .pill::after, .quickGrid .pill::after { content: ''; position: absolute; inset: -2px 0; }
+/* 국가 '전체 보기·검색' — 구역 머리 오른쪽 (36px + 위아래 4px 누름 영역) */
+.moreBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.moreBtn::after { content: ''; position: absolute; inset: -4px 0; }
+@media (hover: hover) {
+  .moreBtn:hover { border-color: var(--accent); }
+}
+/* 환율 (접힘) */
+.opts { margin-top: 0; }
+.optsField { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.optsField .helpText { margin-top: 0; font-size: 13px; }
 
 /* pill */
 .pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -91,36 +160,38 @@
 .pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
 
 /* 국가 카드 */
+/* 국가 — 한 줄 버튼 4칸 (위 테두리 색 = 팁 문화, 글자 설명은 아래 한 줄). 예전엔 이름+분류 두 줄 2칸 */
 .countryGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
 }
+@media (max-width: 600px) { .countryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .countryBtn {
   appearance: none;
   -webkit-appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  min-height: 44px;
+  padding: 0 2px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-top: 3px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 8px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
   text-align: center;
+  white-space: nowrap;
 }@media (hover: hover) {
-  .countryBtn:hover { border-color: var(--accent); }
+  .countryBtn:hover { border-color: var(--accent); color: var(--text); }
 }
 .countryBtnActive {
   background: var(--bg2);
   box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
 }
-.countryFlag { font-size: 26px; line-height: 1; }
-.countryName { font-size: 14px; font-weight: 700; color: var(--text); }
-.countryCat { font-size: 13px; font-weight: 700; }
 
 /* 히어로 */
 .hero {
@@ -377,13 +448,13 @@
 
 /* 안내 */
 .warnCard {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 .warnCardStrong {
@@ -422,7 +493,8 @@
 }
 .disclaimer ul strong { display: inline; color: var(--text); margin: 0; }
 
-/* iOS zoom 방지 */
+/* iOS zoom 방지 · 휴대폰 카드 여백 줄임 */
 @media (max-width: 640px) {
   .input { font-size: 16px; min-height: 48px; }
+  .card { padding: 16px 14px; }
 }

@@ -53,7 +53,7 @@ const EX_DUAL_PCT = Math.round(((EX_DUAL - EX_SINGLE) / EX_SINGLE) * 100)
 const EX_TOTAL = calcTotalScore({ reaction: EX_RT_MEAN, stroop: EX_STROOP, dual: EX_DUAL_PCT })!.value
 const bandWord = (b: keyof typeof BAND_LABEL) => BAND_LABEL[b].replace(/ \(.*\)$/, '')
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -167,7 +167,7 @@ export default function CognitiveTestPage() {
                         {k === 0 ? '≤ ' : k === 2 ? '≥ ' : ''}{p}{r.unit}
                       </td>
                     ))}
-                    <td style={{ ...td, color: 'var(--muted)', fontSize: 12 }}>{r.bands}</td>
+                    <td style={{ ...td, color: 'var(--muted)', fontSize: 13 }}>{r.bands}</td>
                   </tr>
                 ))}
               </tbody>
@@ -312,12 +312,12 @@ export default function CognitiveTestPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
-              { href: '/tools/edu/cosmic-calendar',   icon: '🌌', name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/edu/circuit-simulator', icon: '⚡', name: '옴의 법칙 계산기',  desc: '직렬·병렬 회로 시각화' },
-              { href: '/tools/edu/sound-speed',       icon: '🔊', name: '음속 계산기',       desc: '천둥·번개 거리·반향·잔향' },
-              { href: '/tools/edu/review-interval',   icon: '🧠', name: '복습 간격 계산기',       desc: '망각곡선·SM-2 알고리즘 학습 일정' },
-              { href: '/tools/edu',                   icon: '🔬', name: '교육·학습 카테고리',    desc: '추가 교육 도구 더보기' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
+              { href: '/tools/edu/cosmic-calendar',   name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/edu/circuit-simulator', name: '옴의 법칙 계산기',  desc: '직렬·병렬 회로 시각화' },
+              { href: '/tools/edu/sound-speed',       name: '음속 계산기',       desc: '천둥·번개 거리·반향·잔향' },
+              { href: '/tools/edu/review-interval',   name: '복습 간격 계산기',       desc: '망각곡선·SM-2 알고리즘 학습 일정' },
+              { href: '/tools/edu',                   name: '교육·학습 카테고리',    desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -332,9 +332,8 @@ export default function CognitiveTestPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -37,8 +37,8 @@ const laundryRange = (y: number, i: number) => {
   const lo = i === 0 ? 0 : b[i - 1] + 1
   return `${lo.toLocaleString('ko-KR')}~${b[i].toLocaleString('ko-KR')}일`
 }
-const thS: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
-const tdS: React.CSSProperties = { padding: '8px 10px', textAlign: 'right', color: 'var(--text)', fontSize: 12, whiteSpace: 'nowrap' }
+const thS: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
+const tdS: React.CSSProperties = { padding: '8px 10px', textAlign: 'right', color: 'var(--text)', fontSize: 13, whiteSpace: 'nowrap' }
 
 const FAQ_LD = [
   {
@@ -72,12 +72,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/life/customs', icon: '📦', name: '관부가세 계산기', desc: '직구 세금·면세 한도' },
-  { href: '/tools/life/unit-price', icon: '🏷️', name: '단가 비교 계산기', desc: '실질 단가 비교' },
-  { href: '/tools/life/laundry-dry', icon: '🧺', name: '빨래 건조 시간', desc: '소재별 건조 조합' },
-  { href: '/tools/interior/dehumidifier', icon: '💧', name: '제습기 용량 계산기', desc: '평수별 제습 용량' },
-  { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '근속·평균임금 산정' },
-  { href: '/tools/life/gift-money', icon: '🧧', name: '축의금 계산기', desc: '관계별 적정 금액' },
+  { href: '/tools/life/customs', name: '관부가세 계산기', desc: '직구 세금·면세 한도' },
+  { href: '/tools/life/unit-price', name: '단가 비교 계산기', desc: '실질 단가 비교' },
+  { href: '/tools/life/laundry-dry', name: '빨래 건조 시간', desc: '소재별 건조 조합' },
+  { href: '/tools/interior/dehumidifier', name: '제습기 용량 계산기', desc: '평수별 제습 용량' },
+  { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '근속·평균임금 산정' },
+  { href: '/tools/life/gift-money', name: '축의금 계산기', desc: '관계별 적정 금액' },
 ]
 
 export default function ResidualValuePage() {
@@ -133,7 +133,7 @@ export default function ResidualValuePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['내용연수', '품목'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -155,7 +155,7 @@ export default function ResidualValuePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 현행 별표Ⅳ는 내용연수를 부품보유기간과 통일했습니다(2016년 개정). 사업자가 보증서에 더 긴 기간을 표시했다면 그 기간이 우선하고,
             표에 없는 품목(가구·안경 등)은 유사품목 준용 → 불가 시 5년입니다. 옛 고정 연수표(TV 7년 등) 인용 자료와 혼동하지 마세요.
           </p>
@@ -208,7 +208,7 @@ export default function ResidualValuePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 사용일수 = 구입일 ~ 세탁 의뢰일. 세트 의류는 전체 가격 기준으로 계산한 뒤 상·하의는 상의 65%·하의 35%, 상·중·하의는 상의 55%·하의 35%·중의(조끼) 10%로 나누고, 구입가격을 입증하지 못하면 세탁요금의 20배를 배상액으로 합니다.
           </p>
         </section>
@@ -253,9 +253,8 @@ export default function ResidualValuePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

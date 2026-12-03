@@ -63,12 +63,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/cooking/recipe', icon: '📐', name: '레시피 비율 계산기', desc: '인분 바꾸면 재료 자동' },
-  { href: '/tools/cooking/thawing', icon: '🧊', name: '해동 시간 계산기', desc: '큐브 해동법·시간 비교' },
-  { href: '/tools/cooking/food-storage', icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한' },
-  { href: '/tools/health/child-height', icon: '📏', name: '자녀 키 예측 계산기', desc: '부모 키로 예상 키' },
-  { href: '/tools/cooking/microwave', icon: '🔥', name: '전자레인지 출력 환산기', desc: '와트별 데우기 시간' },
-  { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기', desc: 'n인분 재료 분량' },
+  { href: '/tools/cooking/recipe', name: '레시피 비율 계산기', desc: '인분 바꾸면 재료 자동' },
+  { href: '/tools/cooking/thawing', name: '해동 시간 계산기', desc: '큐브 해동법·시간 비교' },
+  { href: '/tools/cooking/food-storage', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한' },
+  { href: '/tools/health/child-height', name: '자녀 키 예측 계산기', desc: '부모 키로 예상 키' },
+  { href: '/tools/cooking/microwave', name: '전자레인지 출력 환산기', desc: '와트별 데우기 시간' },
+  { href: '/tools/cooking/serving', name: '1인분 분량 계산기', desc: 'n인분 재료 분량' },
 ]
 
 export default function BabyPorridgePage() {
@@ -123,7 +123,7 @@ export default function BabyPorridgePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '배죽', '형태', '한 끼 · 횟수'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -144,7 +144,7 @@ export default function BabyPorridgePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 초기 첫 1~2주는 5~25ml(1~5스푼)부터 시작합니다. 배죽 수·한 끼 양 모두 출처(삐뽀삐뽀 119 이유식·레시피 플랫폼·육아 포털) 간 공통 범위이며, 아기의 발달·기호에 맞춘 조절이 우선입니다.
           </p>
           <p className="g-p" style={{ marginTop: 16 }}>
@@ -165,9 +165,9 @@ export default function BabyPorridgePage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>단계 (기본 배죽)</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>단계 (기본 배죽)</th>
                   {BASES.map(b => (
-                    <th scope="col" key={b.id} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{b.label} {EX_AMOUNT}g</th>
+                    <th scope="col" key={b.id} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{b.label} {EX_AMOUNT}g</th>
                   ))}
                 </tr>
               </thead>
@@ -183,7 +183,7 @@ export default function BabyPorridgePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ &lsquo;—&rsquo;는 계산기가 다른 방법을 안내하는 칸입니다. 쌀가루는 주로 초기 미음에만 쓰고, 완료기는 밥에 물을 더해 끓이기보다 어른 밥에 국물 2~3큰술을 섞은 진밥이 통용됩니다.
           </p>
         </section>
@@ -200,7 +200,7 @@ export default function BabyPorridgePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['단계', '끼니 수', '큐브 1개', '불린쌀', '물'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -267,9 +267,8 @@ export default function BabyPorridgePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

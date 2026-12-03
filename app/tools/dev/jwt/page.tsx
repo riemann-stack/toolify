@@ -119,7 +119,7 @@ export default function JwtPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['부분', '원래 JSON', 'Base64URL (토큰에 들어가는 값)'].map((hh) => (
-                    <th scope="col" key={hh} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={hh} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -127,13 +127,13 @@ export default function JwtPage() {
                 {EX_ROWS.map((r) => (
                   <tr key={r.part} style={{ borderBottom: '1px solid var(--border)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{r.part}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 12, wordBreak: 'break-all' }}>{r.json}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontSize: 12, wordBreak: 'break-all' }}>{r.enc}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 13, wordBreak: 'break-all' }}>{r.json}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontSize: 13, wordBreak: 'break-all' }}>{r.enc}</td>
                   </tr>
                 ))}
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>Signature</td>
-                  <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }} colSpan={2}>HMAC-SHA256(header.payload, 비밀키)의 32바이트 결과를 Base64URL로 — 비밀키가 없으면 계산할 수 없음</td>
+                  <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }} colSpan={2}>HMAC-SHA256(header.payload, 비밀키)의 32바이트 결과를 Base64URL로 — 비밀키가 없으면 계산할 수 없음</td>
                 </tr>
               </tbody>
             </table>
@@ -157,7 +157,7 @@ export default function JwtPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['클레임', '이름', '의미'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -174,7 +174,7 @@ export default function JwtPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{r.k}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.n}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
@@ -223,7 +223,7 @@ export default function JwtPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['공격', '조작', '통하는 조건'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -234,8 +234,8 @@ export default function JwtPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{r.k}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, fontSize: 12 }}>{r.n}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, fontSize: 13 }}>{r.n}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
@@ -267,7 +267,7 @@ export default function JwtPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', 'exp − iat 예시', '역할'].map((hh, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{hh}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
                   ))}
                 </tr>
               </thead>
@@ -277,9 +277,9 @@ export default function JwtPage() {
                   { k: '리프레시 토큰', n: '수 일~수 주', d: '만료된 액세스 토큰을 재발급받는 용도. 노출 위험이 커 회전이 필요' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 700, fontSize: 12 }}>{r.k}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 12 }}>{r.n}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 700, fontSize: 13 }}>{r.k}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 13 }}>{r.n}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
@@ -309,9 +309,9 @@ export default function JwtPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·URL 안전 Base64 변환' },
-              { href: '/tools/dev/hash',   icon: '🔒', name: '해시 생성기',          desc: 'SHA-256·HMAC — JWT 서명에 쓰는 해시' },
-              { href: '/tools/dev/json',   icon: '📋', name: 'JSON 포맷터',          desc: '디코드한 payload 정렬·트리 뷰' },
+              { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·URL 안전 Base64 변환' },
+              { href: '/tools/dev/hash',   name: '해시 생성기',          desc: 'SHA-256·HMAC — JWT 서명에 쓰는 해시' },
+              { href: '/tools/dev/json',   name: 'JSON 포맷터',          desc: '디코드한 payload 정렬·트리 뷰' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -325,9 +325,8 @@ export default function JwtPage() {
                   textDecoration: 'none',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

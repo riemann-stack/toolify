@@ -8,6 +8,7 @@ import {
   calculateAll, BodyEvaluation, LifeProgress,
   DOG_BREEDS, DOG_SIZE_GROUPS, sizeOfBreed,
 } from './petUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─── 타입 ───────────────────────────────────────────────────────────────────
 
@@ -46,7 +47,7 @@ function clampDensityStr(str: string, min: number, max: number, fallback: number
 
 const DOG_STAGES = ['퍼피', '청년견', '중년견', '노령견']
 const CAT_STAGES = ['키튼', '성묘', '시니어', '슈퍼시니어']
-const STAGE_COLORS = ['#0891B2', '#059669', '#0EA5E9', '#EA580C']
+const STAGE_COLORS = ['var(--cyan-600)', 'var(--emerald-600)', 'var(--sky-500)', 'var(--orange-600)']
 
 function CalCard({ title, num, unit, sub, treat = false }: {
   title: string; num: number | string; unit: string; sub: string; treat?: boolean
@@ -85,7 +86,7 @@ function BodyConditionCard({ body, weight, species }: { body: BodyEvaluation; we
       <div className={styles.bcsHeader}>
         <span className={styles.bcsTitle}>체중 평가</span>
         <span className={styles.bcsBadge}
-          style={{ background: `${body.color}22`, color: body.color, border: `1px solid ${body.color}66` }}>
+          style={{ background: `color-mix(in srgb, ${body.color} 13%, transparent)`, color: body.color, border: `1px solid color-mix(in srgb, ${body.color} 40%, transparent)` }}>
           {body.label}
         </span>
       </div>
@@ -155,7 +156,7 @@ const PetDisclaimer = () => (
       { label: 'WSAVA', href: 'https://wsava.org' },
     ]}
   >
-    ⚠️ 본 계산기는 수의영양학 기반 참고용 도구입니다. 의료 진단·약물 용량·영양제 추천 X. 개별 반려동물의 건강 상태·질병 유무에 따라 실제 필요량은 다를 수 있으니 정확한 영양 관리는 수의사와 상담하세요.
+    본 계산기는 수의영양학 기반 참고용 도구입니다. 의료 진단·약물 용량·영양제 추천 X. 개별 반려동물의 건강 상태·질병 유무에 따라 실제 필요량은 다를 수 있으니 정확한 영양 관리는 수의사와 상담하세요.
   </Disclaimer>
 )
 
@@ -210,7 +211,7 @@ function DogTab() {
 
   function handleCopy() {
     copy(
-      `🐶 강아지 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
+      `강아지 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
       `일일 권장 칼로리: ${result.der}kcal (RER ${result.rerVal} × ${result.derFactor})\n` +
       `사료 권장량: ${foodG ?? '—'}g/일 (${calDen ?? '—'}kcal/100g 기준)\n` +
       `간식 허용: ${result.treatKcal}kcal/일\n권장 수분: ${result.waterMl}ml/일\n` +
@@ -220,89 +221,90 @@ function DogTab() {
 
   return (
     <div className={`${styles.section} ${styles.dogSection}`}>
-      {/* 나이 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>나이</span>
-        <div className={styles.ageRow}>
-          <select aria-label="나이(년)" className={styles.ageSelect} value={ageYrs} onChange={e => setAgeYrs(Number(e.target.value))}>
-            {Array.from({ length: 21 }, (_, i) => <option key={i} value={i}>{i}년</option>)}
-          </select>
-          <select aria-label="나이(개월)" className={styles.ageSelect} value={ageMos} onChange={e => setAgeMos(Number(e.target.value))}>
-            {Array.from({ length: 12 }, (_, i) => <option key={i} value={i}>{i}개월</option>)}
-          </select>
-        </div>
-      </div>
-
-      {/* 체중 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>체중</span>
-        <div className={styles.weightRow}>
-          <input type="number" inputMode="decimal" aria-label="체중(kg)" min={0.5} max={80} step={0.5} className={styles.weightInput}
-            value={weightStr}
-            onChange={e => setWeightStr(e.target.value)}
-            onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0.5, Math.min(80, v)))) }} />
-          <span className={styles.weightUnit}>kg</span>
-        </div>
-      </div>
-
-      {/* 품종 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>품종</span>
-        <select aria-label="품종" className={styles.breedSelect} value={breedId} onChange={e => setBreedId(e.target.value)}>
-          {DOG_SIZE_GROUPS.map(g => (
-            <optgroup key={g.size} label={g.label}>
-              {DOG_BREEDS.filter(b => b.size === g.size).map(b => (
-                <option key={b.id} value={b.id}>{b.name}</option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        <div className={styles.breedHint}>선택한 품종의 표준 체중과 크기 기준으로 나이·적정 체중·수명을 계산합니다.</div>
-      </div>
-
-      {/* 중성화 + 활동량 */}
-      <div className={styles.row2}>
-        <div className={styles.card}>
-          <span className={styles.cardLabel}>중성화</span>
-          <div className={styles.btnGroup} role="group" aria-label="중성화 여부">
-            {([true, false] as const).map(v => (
-              <button key={String(v)} type="button" aria-pressed={neutered === v}
-                className={`${styles.toggleBtn}${neutered === v ? ' ' + styles.petBtnActive : ''}`}
-                onClick={() => setNeutered(v)}>{v ? '예' : '아니오'}</button>
-            ))}
+      {/* 입력 카드 한 장 — 이름표는 왼쪽, 값은 오른쪽 한 줄씩 */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.fieldLine}>
+          <span className={styles.lineLabel} id="dog-age-label">나이</span>
+          <div className={styles.ageRow} role="group" aria-labelledby="dog-age-label">
+            <select aria-label="나이(년)" className={styles.ageSelect} value={ageYrs} onChange={e => setAgeYrs(Number(e.target.value))}>
+              {Array.from({ length: 21 }, (_, i) => <option key={i} value={i}>{i}년</option>)}
+            </select>
+            <select aria-label="나이(개월)" className={styles.ageSelect} value={ageMos} onChange={e => setAgeMos(Number(e.target.value))}>
+              {Array.from({ length: 12 }, (_, i) => <option key={i} value={i}>{i}개월</option>)}
+            </select>
           </div>
         </div>
-        <div className={styles.card}>
-          <span className={styles.cardLabel}>활동량</span>
-          <div className={styles.btnGroup} role="group" aria-label="활동량">
-            {([['low', '낮음'], ['normal', '보통'], ['high', '높음']] as [Activity, string][]).map(([v, l]) => (
-              <button key={v} type="button" aria-pressed={activity === v}
-                className={`${styles.toggleBtn}${activity === v ? ' ' + styles.petBtnActive : ''}`}
-                onClick={() => setActivity(v)}>{l}</button>
+
+        <div className={styles.fieldLine}>
+          <label className={styles.lineLabel} htmlFor="dog-weight">체중</label>
+          <div className={styles.weightRow}>
+            <input id="dog-weight" type="number" inputMode="decimal" aria-label="체중(kg)" min={0.5} max={80} step={0.5} className={styles.weightInput}
+              value={weightStr}
+              onChange={e => setWeightStr(e.target.value)}
+              onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0.5, Math.min(80, v)))) }} />
+            <span className={styles.weightUnit}>kg</span>
+          </div>
+        </div>
+
+        <div className={styles.fieldLine}>
+          <label className={styles.lineLabel} htmlFor="dog-breed">품종</label>
+          <select id="dog-breed" aria-label="품종" className={styles.breedSelect} value={breedId} onChange={e => setBreedId(e.target.value)}>
+            {DOG_SIZE_GROUPS.map(g => (
+              <optgroup key={g.size} label={g.label}>
+                {DOG_BREEDS.filter(b => b.size === g.size).map(b => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </optgroup>
             ))}
+          </select>
+        </div>
+        <div className={styles.breedHint}>선택한 품종의 표준 체중과 크기 기준으로 나이·적정 체중·수명을 계산합니다.</div>
+
+        <div className={styles.sec}>
+          <div className={styles.fieldLine}>
+            <span className={styles.lineLabel}>중성화</span>
+            <div className={styles.btnGroup} role="group" aria-label="중성화 여부">
+              {([true, false] as const).map(v => (
+                <button key={String(v)} type="button" aria-pressed={neutered === v}
+                  className={`${styles.toggleBtn}${neutered === v ? ' ' + styles.petBtnActive : ''}`}
+                  onClick={() => setNeutered(v)}>{v ? '예' : '아니오'}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.fieldLine}>
+            <span className={styles.lineLabel}>활동량</span>
+            <div className={styles.btnGroup} role="group" aria-label="활동량">
+              {([['low', '낮음'], ['normal', '보통'], ['high', '높음']] as [Activity, string][]).map(([v, l]) => (
+                <button key={v} type="button" aria-pressed={activity === v}
+                  className={`${styles.toggleBtn}${activity === v ? ' ' + styles.petBtnActive : ''}`}
+                  onClick={() => setActivity(v)}>{l}</button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
       {/* 결과 */}
-      <div className={`${styles.heroCard} ui-receipt`} role="status">
-        <div className={styles.heroLeft}>
-          <div className={styles.heroTop}>
-            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
-            <span className={styles.heroUnit}>세</span>
+      <ResultBand>
+        <div className={`${styles.heroCard} ui-receipt`} role="status">
+          <div className={styles.heroLeft}>
+            <div className={styles.heroTop}>
+              <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
+              <span className={styles.heroUnit}>세</span>
+            </div>
+            <div className={styles.heroSub}>사람 나이 환산</div>
           </div>
-          <div className={styles.heroSub}>사람 나이 환산</div>
+          <div className={styles.heroRight}>
+            <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
+          </div>
         </div>
-        <div className={styles.heroRight}>
-          <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 체중 평가 */}
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="dog" />}
 
       {/* 수명 진행률 */}
-      <LifeProgressCard life={result.life} color="#FFB347" />
+      <LifeProgressCard life={result.life} color="var(--warning)" />
 
       {/* 사료 칼로리 밀도 */}
       <div className={styles.card}>
@@ -337,7 +339,6 @@ function DogTab() {
           <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
 
           <div className={styles.waterCard}>
-            <span className={styles.waterIcon}>💧</span>
             <div>
               <span className={styles.waterNum}>{result.waterMl}ml</span>
               <span className={styles.waterLabel}> 권장 수분 섭취량 / 일</span>
@@ -403,7 +404,7 @@ function CatTab() {
       foodMode === 'wet' ? `습식 ${wetG ?? '—'}g` :
       `건식 ${mixDryG ?? '—'}g + 습식 ${mixWetG ?? '—'}g`
     copy(
-      `🐱 고양이 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
+      `고양이 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
       `일일 권장 칼로리: ${result.der}kcal (RER ${result.rerVal} × ${result.derFactor})\n` +
       `사료 권장량: ${foodTxt}/일\n간식 허용: ${result.treatKcal}kcal/일\n` +
       `체중 평가: ${result.body.label} · 수명 진행률: ${Math.round(result.life.progressPercent)}%`,
@@ -412,93 +413,93 @@ function CatTab() {
 
   return (
     <div className={`${styles.section} ${styles.catSection}`}>
-      {/* 나이 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>나이</span>
-        <div className={styles.ageRow}>
-          <select aria-label="나이(년)" className={styles.ageSelect} value={ageYrs} onChange={e => setAgeYrs(Number(e.target.value))}>
-            {Array.from({ length: 26 }, (_, i) => <option key={i} value={i}>{i}년</option>)}
-          </select>
-          <select aria-label="나이(개월)" className={styles.ageSelect} value={ageMos} onChange={e => setAgeMos(Number(e.target.value))}>
-            {Array.from({ length: 12 }, (_, i) => <option key={i} value={i}>{i}개월</option>)}
-          </select>
-        </div>
-      </div>
-
-      {/* 체중 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>체중</span>
-        <div className={styles.weightRow}>
-          <input type="number" inputMode="decimal" aria-label="체중(kg)" min={0.5} max={15} step={0.1} className={styles.weightInput}
-            value={weightStr}
-            onChange={e => setWeightStr(e.target.value)}
-            onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0.5, Math.min(15, v)))) }} />
-          <span className={styles.weightUnit}>kg</span>
-        </div>
-      </div>
-
-      {/* 중성화 + 환경 */}
-      <div className={styles.row2}>
-        <div className={styles.card}>
-          <span className={styles.cardLabel}>중성화</span>
-          <div className={styles.btnGroup} role="group" aria-label="중성화 여부">
-            {([true, false] as const).map(v => (
-              <button key={String(v)} type="button" aria-pressed={neutered === v}
-                className={`${styles.toggleBtn}${neutered === v ? ' ' + styles.petBtnActive : ''}`}
-                onClick={() => setNeutered(v)}>{v ? '예' : '아니오'}</button>
-            ))}
+      {/* 입력 카드 한 장 — 이름표는 왼쪽, 값은 오른쪽 한 줄씩 */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.fieldLine}>
+          <span className={styles.lineLabel} id="cat-age-label">나이</span>
+          <div className={styles.ageRow} role="group" aria-labelledby="cat-age-label">
+            <select aria-label="나이(년)" className={styles.ageSelect} value={ageYrs} onChange={e => setAgeYrs(Number(e.target.value))}>
+              {Array.from({ length: 26 }, (_, i) => <option key={i} value={i}>{i}년</option>)}
+            </select>
+            <select aria-label="나이(개월)" className={styles.ageSelect} value={ageMos} onChange={e => setAgeMos(Number(e.target.value))}>
+              {Array.from({ length: 12 }, (_, i) => <option key={i} value={i}>{i}개월</option>)}
+            </select>
           </div>
         </div>
-        <div className={styles.card}>
-          <span className={styles.cardLabel}>생활 환경</span>
-          <div className={styles.btnGroup} role="group" aria-label="생활 환경">
-            {([['indoor', '🏠실내'], ['both', '🏡겸용'], ['outdoor', '🌳실외']] as [CatEnv, string][]).map(([v, l]) => (
-              <button key={v} type="button" aria-pressed={env === v}
-                className={`${styles.toggleBtn}${env === v ? ' ' + styles.petBtnActive : ''}`}
-                onClick={() => setEnv(v)}>{l}</button>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* 활동량 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>활동량</span>
-        <div className={styles.btnGroup} role="group" aria-label="활동량">
-          {([['low', '낮음'], ['normal', '보통'], ['high', '높음']] as [Activity, string][]).map(([v, l]) => (
-            <button key={v} type="button" aria-pressed={activity === v}
-              className={`${styles.toggleBtn}${activity === v ? ' ' + styles.petBtnActive : ''}`}
-              onClick={() => setActivity(v)}>{l}</button>
-          ))}
-        </div>
-        {effectiveActivity !== activity && (
-          <div className={styles.factorBadge} style={{ marginTop: 8 }}>
-            ⓘ <b>{env === 'outdoor' ? '실외' : '겸용'}</b> 환경 보정으로 활동 <b>{
-              effectiveActivity === 'high' ? '높음' : effectiveActivity === 'normal' ? '보통' : '낮음'
-            }</b>으로 적용
+        <div className={styles.fieldLine}>
+          <label className={styles.lineLabel} htmlFor="cat-weight">체중</label>
+          <div className={styles.weightRow}>
+            <input id="cat-weight" type="number" inputMode="decimal" aria-label="체중(kg)" min={0.5} max={15} step={0.1} className={styles.weightInput}
+              value={weightStr}
+              onChange={e => setWeightStr(e.target.value)}
+              onBlur={() => { const v = parseFloat(weightStr); setWeightStr(isNaN(v) ? '' : String(Math.max(0.5, Math.min(15, v)))) }} />
+            <span className={styles.weightUnit}>kg</span>
           </div>
-        )}
+        </div>
+
+        <div className={styles.sec}>
+          <div className={styles.fieldLine}>
+            <span className={styles.lineLabel}>중성화</span>
+            <div className={styles.btnGroup} role="group" aria-label="중성화 여부">
+              {([true, false] as const).map(v => (
+                <button key={String(v)} type="button" aria-pressed={neutered === v}
+                  className={`${styles.toggleBtn}${neutered === v ? ' ' + styles.petBtnActive : ''}`}
+                  onClick={() => setNeutered(v)}>{v ? '예' : '아니오'}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.fieldLine}>
+            <span className={styles.lineLabel}>생활 환경</span>
+            <div className={styles.btnGroup} role="group" aria-label="생활 환경">
+              {([['indoor', '실내'], ['both', '겸용'], ['outdoor', '실외']] as [CatEnv, string][]).map(([v, l]) => (
+                <button key={v} type="button" aria-pressed={env === v}
+                  className={`${styles.toggleBtn}${env === v ? ' ' + styles.petBtnActive : ''}`}
+                  onClick={() => setEnv(v)}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className={styles.fieldLine}>
+            <span className={styles.lineLabel}>활동량</span>
+            <div className={styles.btnGroup} role="group" aria-label="활동량">
+              {([['low', '낮음'], ['normal', '보통'], ['high', '높음']] as [Activity, string][]).map(([v, l]) => (
+                <button key={v} type="button" aria-pressed={activity === v}
+                  className={`${styles.toggleBtn}${activity === v ? ' ' + styles.petBtnActive : ''}`}
+                  onClick={() => setActivity(v)}>{l}</button>
+              ))}
+            </div>
+          </div>
+          {effectiveActivity !== activity && (
+            <div className={styles.factorBadge} style={{ marginTop: 8 }}>
+              ⓘ <b>{env === 'outdoor' ? '실외' : '겸용'}</b> 환경 보정으로 활동 <b>{
+                effectiveActivity === 'high' ? '높음' : effectiveActivity === 'normal' ? '보통' : '낮음'
+              }</b>으로 적용
+            </div>
+          )}
+        </div>
       </div>
 
       {/* 결과 */}
-      <div className={`${styles.heroCard} ui-receipt`} role="status">
-        <div className={styles.heroLeft}>
-          <div className={styles.heroTop}>
-            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
-            <span className={styles.heroUnit}>세</span>
+      <ResultBand>
+        <div className={`${styles.heroCard} ui-receipt`} role="status">
+          <div className={styles.heroLeft}>
+            <div className={styles.heroTop}>
+              <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
+              <span className={styles.heroUnit}>세</span>
+            </div>
+            <div className={styles.heroSub}>사람 나이 환산</div>
           </div>
-          <div className={styles.heroSub}>사람 나이 환산</div>
+          <div className={styles.heroRight}>
+            <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
+          </div>
         </div>
-        <div className={styles.heroRight}>
-          <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 체중 평가 */}
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="cat" />}
 
       {/* 수명 진행률 */}
-      <LifeProgressCard life={result.life} color="#C084FC" />
+      <LifeProgressCard life={result.life} color="var(--purple-600)" />
 
       {/* 사료 모드 */}
       <div className={styles.card}>
@@ -583,7 +584,7 @@ function CatTab() {
       )}
 
       <div className={styles.waterTip}>
-        💧 <strong style={{ color: 'var(--text)' }}>고양이 수분 섭취 팁:</strong> 고양이는 본능적으로 물을 잘 마시지 않아 만성 탈수와 신장병 위험이 높습니다. 습식 사료(수분 약 70~80%)를 활용하거나, 흐르는 물 분수를 사용하면 수분 섭취를 늘릴 수 있습니다.
+        <strong style={{ color: 'var(--text)' }}>고양이 수분 섭취 팁:</strong> 고양이는 본능적으로 물을 잘 마시지 않아 만성 탈수와 신장병 위험이 높습니다. 습식 사료(수분 약 70~80%)를 활용하거나, 흐르는 물 분수를 사용하면 수분 섭취를 늘릴 수 있습니다.
       </div>
 
       {hasWeight && (

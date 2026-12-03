@@ -305,20 +305,19 @@ export default function FruitSyrupPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/kimjang',      icon: '🥬', name: '김장 양 계산기',     desc: '배추·양념·비용 자동 계산' },
-              { href: '/tools/cooking/food-storage', icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한 관리' },
-              { href: '/tools/cooking/recipe',       icon: '📐', name: '레시피 비율 계산기', desc: '인분·단위 환산' },
-              { href: '/tools/date/dday',            icon: '📅', name: 'D-Day 계산기',       desc: '숙성 완료일 카운트다운' },
+              { href: '/tools/cooking/kimjang',      name: '김장 양 계산기',     desc: '배추·양념·비용 자동 계산' },
+              { href: '/tools/cooking/food-storage', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한 관리' },
+              { href: '/tools/cooking/recipe',       name: '레시피 비율 계산기', desc: '인분·단위 환산' },
+              { href: '/tools/date/dday',            name: 'D-Day 계산기',       desc: '숙성 완료일 카운트다운' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

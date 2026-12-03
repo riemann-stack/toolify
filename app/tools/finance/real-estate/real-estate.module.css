@@ -236,10 +236,10 @@
 }
 .ltvCash    { border-color: rgba(16,185,129,0.35); }
 .ltvNormal  { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
-.ltvHigh    { border-color: rgba(234,88,12,0.45); color: var(--orange-600); }
-.ltvCash.ltvActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); }
+.ltvHigh    { border-color: rgba(234,88,12,0.45); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.ltvCash.ltvActive    { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); }
 .ltvNormal.ltvActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); }
-.ltvHigh.ltvActive    { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); }
+.ltvHigh.ltvActive    { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); }
 
 /* ── 토글 그리드 (주택 종류, 임대 형태 등) ── */
 .toggleGrid4 {
@@ -344,7 +344,7 @@
   word-break: keep-all;
 }
 .heroNumLoss {
-  color: #FF4646;
+  color: var(--danger);
 }
 .heroSub {
   font-size: 15px;
@@ -390,7 +390,7 @@
 }
 .kpiValueAccent { color: var(--accent); }
 .kpiValuePos    { color: var(--emerald-600); }
-.kpiValueNeg    { color: #FF4646; }
+.kpiValueNeg    { color: var(--danger); }
 
 /* ── 비용/수익 표 ── */
 .breakdownTable {
@@ -427,7 +427,7 @@
 .rowTotal td:last-child  { color: var(--accent-ink); font-size: 18px; }
 .posValue { color: var(--emerald-600) !important; }
 .negValue { color: var(--red-600) !important; }
-.totalNeg td:last-child { color: #FF4646 !important; }
+.totalNeg td:last-child { color: var(--danger) !important; }
 
 /* ── 매도 시나리오 3 카드 ── */
 .scenarioGrid {
@@ -485,7 +485,7 @@
   margin-bottom: 4px;
 }
 .scenarioProfit.posValue { color: var(--emerald-600); }
-.scenarioProfit.negValue { color: #FF4646; }
+.scenarioProfit.negValue { color: var(--danger); }
 .scenarioROE {
   font-size: 14px;
   color: var(--muted);
@@ -498,14 +498,14 @@
 
 /* ── 손익분기 카드 ── */
 .breakEvenCard {
-  background: rgba(234,88,12,0.14);
-  border: 1px solid rgba(234,88,12,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: var(--radius-card);
   padding: 18px 22px;
 }
 .breakEvenLead {
   font-size: 14px;
-  color: var(--orange-600);
+  color: var(--warning);
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-bottom: 8px;
@@ -603,16 +603,17 @@
   font-weight: 800;
   color: var(--accent);
 }
-.monthlyLine strong.lossText { color: #FF4646; }
+.monthlyLine strong.lossText { color: var(--danger); }
 
 /* ── 손실 경고 ── */
+/* 글자색이 옛 어두운 테마의 #FFD0D0(종이 바탕에서 거의 안 보임)이던 것 → 본문 잉크, 바탕·테두리는 --danger 토큰 */
 .lossWarn {
-  background: rgba(255,70,70,0.08);
-  border: 2px solid rgba(255,70,70,0.4);
+  background: var(--danger-soft);
+  border: 2px solid color-mix(in srgb, var(--danger) 40%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 20px;
   font-size: 15px;
-  color: #FFD0D0;
+  color: var(--text);
   line-height: 1.7;
   display: flex;
   gap: 12px;
@@ -696,4 +697,50 @@
 }
 .acqDetail strong {
   color: var(--text);
+}
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ── */
+/* 입력 이름 줄 — 오른쪽에 한국어 금액·대출금·누적 이자 (예전엔 입력 아래 한 줄·점선 상자) */
+.fieldHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 6px; }
+.fieldHead .subLabel { margin-bottom: 0; }
+.fieldGap { margin-top: 14px; }
+.headVal { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.headVal b { color: var(--accent-ink); font-weight: 700; }
+.headNote { font-size: 13px; color: var(--muted); }
+/* 카드 머리 오른쪽에 자동·직접 토글 (예전엔 머리 아래 한 줄) */
+.cardLabelCtl { align-items: center; gap: 8px; }
+.cardLabelCtl .miniToggle { margin-bottom: 0; text-transform: none; letter-spacing: 0; flex-shrink: 0; }
+.miniBtn { position: relative; min-height: 34px; padding: 0 12px; white-space: nowrap; }
+.miniBtn::after { content: ''; position: absolute; inset: -5px 0; }
+/* 보유 기간: 입력칸 옆에 빠른 선택(단위 개월은 입력칸 옆) */
+.holdRow { display: flex; align-items: center; gap: 8px; }
+.holdRow .inputRow { flex: 0 0 auto; margin-bottom: 0; }
+.holdRow .numInput { width: 92px; }
+.holdPills { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.holdPills .pill { min-height: 40px; padding: 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 취득 대상: '비주거 (상가·오피스텔·토지)'가 한 줄에 들게 칸을 6:14로 */
+.toggleGrid2.targetGrid { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); }
+.targetGrid .toggleBtn { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+/* 주택 수: 휴대폰도 4칸 한 줄 */
+.toggleGrid4.oneRow4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 소재지·전용면적: 이름 왼쪽 + 두 버튼 한 줄 */
+.inlineGroup { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px; margin-bottom: 8px; }
+.inlineLabel { font-size: 13px; color: var(--muted); }
+.inlineGroup .toggleBtn { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+/* 매수·매도 중개수수료 나란히 */
+.autoPair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.autoPair .autoResult { flex-wrap: wrap; gap: 2px 8px; padding: 10px 12px; }
+.autoPair .autoResult span { white-space: nowrap; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  /* 중개 대상 3칸 — 글자 길이만큼 나눠 '주거용 오피스텔'이 한 줄에 */
+  .toggleGrid3 { display: flex; }
+  .toggleGrid3 > .toggleBtn { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+}
+/* 레버리지 표: 금액·배수가 칸 안에서 두 줄로 꺾이지 않게(넘치면 가로 스크롤), 휴대폰은 칸 여백을 줄여 360px에 듦 */
+.leverageTable th, .leverageTable td { white-space: nowrap; }
+.leverageTable abbr { text-decoration: none; }
+@media (max-width: 640px) {
+  .leverageTable th, .leverageTable td { padding: 10px 6px; }
+  .leverageMultiplier { margin-left: 4px; padding: 2px 6px; font-size: 13px; }
 }

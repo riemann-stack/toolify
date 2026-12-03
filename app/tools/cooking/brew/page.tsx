@@ -253,14 +253,13 @@ export default function BrewPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
             {[
-              { href: '/tools/cooking/recipe', icon: '📐', name: '레시피 비율·단위 변환', desc: '인분·큰술·g 환산' },
-              { href: '/tools/health/caffeine', icon: '☕', name: '카페인 잔존량 트래커', desc: '시간대별 체내 카페인' },
-              { href: '/tools/cooking/baker-percent', icon: '🥖', name: '베이커 퍼센트 계산기', desc: '제빵 배합비·수분율' },
+              { href: '/tools/cooking/recipe', name: '레시피 비율·단위 변환', desc: '인분·큰술·g 환산' },
+              { href: '/tools/health/caffeine', name: '카페인 잔존량 트래커', desc: '시간대별 체내 카페인' },
+              { href: '/tools/cooking/baker-percent', name: '베이커 퍼센트 계산기', desc: '제빵 배합비·수분율' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-                <p style={{ fontSize: 20, margin: '0 0 4px' }} aria-hidden="true">{t.icon}</p>
                 <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -13,6 +13,8 @@ import {
   fmtSqm, fmtPyeong, fmtKrw, fmtKrwShort,
   type RoofType, type RoofInput, type RoofMaterial,
 } from './roofUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabKey = 'area' | 'material'
 
@@ -21,6 +23,10 @@ const MOEMAE_QUICK = [3, 4, 5, 6]
 const EAVES_QUICK_CM = [0, 30, 45, 60, 90]
 const LOSS_QUICK = [5, 10, 15, 20]
 const PRICE_PER_SQM_QUICK = [20000, 30000, 50000, 80000, 100000]
+// 휴대폰 360px에서 다섯 칸 한 줄에 들어가는 짧은 이름(전체 이름은 아래 설명 줄과 aria-label)
+const TYPE_SHORT: Record<RoofType, string> = {
+  gable: '박공', hip: '모임', shed: '외쪽', flat: '평지붕', paljak: '팔작',
+}
 
 export default function RoofClient() {
   const [tab, setTab] = useState<TabKey>('area')
@@ -75,6 +81,8 @@ export default function RoofClient() {
     [input, validationError],
   )
 
+  const typeMeta = ROOF_TYPES.find((r) => r.key === type) ?? ROOF_TYPES[0]
+
   // 경사 toggle handler
   const setMoemae = (n: number) => setPitchDeg(moemaeToDeg(n))
   const currentMoemae = degToMoemae(pitchDeg)
@@ -118,169 +126,173 @@ export default function RoofClient() {
       {/* ══════════ TAB 1: 면적 계산 ══════════ */}
       {tab === 'area' && (
         <>
-          {/* 지붕 형태 */}
+          {/* 입력 — 카드 하나, 구역은 1px 선으로 나눔 (2026-12 휴대폰 입력 줄이기) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>① 지붕 형태</span>
-            <div className={s.typeGrid}>
+            {/* 지붕 형태 — 한 줄 버튼 5칸 + 고른 형태 설명 한 줄 */}
+            <span className={s.secLabel} id="roof-type-l">지붕 형태</span>
+            <div className={s.typeGrid} role="group" aria-labelledby="roof-type-l">
               {ROOF_TYPES.map((rt) => (
-                <button key={rt.key} type="button" aria-pressed={type === rt.key}
+                <button key={rt.key} type="button" aria-pressed={type === rt.key} aria-label={rt.label}
                   className={`${s.typeBtn} ${type === rt.key ? s.typeBtnActive : ''}`}
                   onClick={() => setType(rt.key)}>
-                  <span className={s.typeEmoji} aria-hidden="true">{rt.emoji}</span>
-                  <span className={s.typeName}>{rt.label}</span>
-                  <span className={s.typeDesc}>{rt.desc}</span>
+                  {TYPE_SHORT[rt.key]}
                 </button>
               ))}
             </div>
-            <p className={s.fieldHint} style={{ marginTop: 10 }}>
-              💡 경사형 4종(박공·모임·외쪽·팔작)은 같은 치수·물매면 <strong>표면적이 동일</strong>합니다(수평투영 면적 정리). 형태는 능선 디테일·통상 물매·자투리(로스) 차이일 뿐이며, 로스율은 ⑤에서 직접 조정하세요.
-            </p>
-          </div>
+            <p className={s.secNote}><strong>{typeMeta.label}</strong> · {typeMeta.desc}</p>
 
-          {/* 치수 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>② 건물 치수 (m)</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="roof-f1">가로 (정면)</label>
-                <input id="roof-f1" type="number" inputMode="decimal" min={1} step={0.1} className={s.input}
-                  value={L} onChange={(e) => setL(e.target.value)} />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="roof-f2">세로 (측면)</label>
-                <input id="roof-f2" type="number" inputMode="decimal" min={1} step={0.1} className={s.input}
-                  value={W} onChange={(e) => setW(e.target.value)} />
+            {/* 치수 */}
+            <div className={s.sec}>
+              <span className={s.secLabel}>건물 치수 (m)</span>
+              <div className={s.dimGrid2}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="roof-f1">가로 (정면)</label>
+                  <input id="roof-f1" type="number" inputMode="decimal" min={1} step={0.1} className={s.input}
+                    value={L} onChange={(e) => setL(e.target.value)} />
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="roof-f2">세로 (측면)</label>
+                  <input id="roof-f2" type="number" inputMode="decimal" min={1} step={0.1} className={s.input}
+                    value={W} onChange={(e) => setW(e.target.value)} />
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* 경사 */}
-          {type !== 'flat' && (
-            <div className={s.card}>
-              <span className={s.cardLabel}>③ 지붕 경사 (물매 또는 경사각)</span>
-              <div className={s.modeToggle}>
-                <button type="button" aria-pressed={pitchMode === 'moemae'} className={`${s.modeBtn} ${pitchMode === 'moemae' ? s.modeBtnActive : ''}`}
-                  onClick={() => setPitchMode('moemae')}>물매 (한국 표준)</button>
-                <button type="button" aria-pressed={pitchMode === 'angle'} className={`${s.modeBtn} ${pitchMode === 'angle' ? s.modeBtnActive : ''}`}
-                  onClick={() => setPitchMode('angle')}>경사각 (도)</button>
-              </div>
-
-              {pitchMode === 'moemae' ? (
-                <div className={s.field}>
-                  <div className={s.sliderRow}>
-                    <input type="range" min={1} max={10} step={0.5} className={s.slider}
-                      aria-label="물매 (지붕 경사)"
-                      value={Math.min(10, Math.round(currentMoemae * 2) / 2)}
-                      onChange={(e) => setMoemae(parseFloat(e.target.value))} />
-                    <span className={s.sliderValue}>{fmtMoemae(currentMoemae)}</span>
+            {/* 경사 — 입력 방식(물매·경사각)은 구역 머리 오른쪽 */}
+            {type !== 'flat' && (
+              <div className={s.sec}>
+                <div className={`${s.secHead} ${s.secHeadCtl}`}>
+                  <span className={s.secLabel}>지붕 경사</span>
+                  <div className={s.seg} role="group" aria-label="경사 입력 방식">
+                    <button type="button" aria-pressed={pitchMode === 'moemae'} className={`${s.segBtn} ${pitchMode === 'moemae' ? s.segBtnActive : ''}`}
+                      onClick={() => setPitchMode('moemae')}>물매</button>
+                    <button type="button" aria-pressed={pitchMode === 'angle'} className={`${s.segBtn} ${pitchMode === 'angle' ? s.segBtnActive : ''}`}
+                      onClick={() => setPitchMode('angle')}>경사각</button>
                   </div>
-                  <div className={s.quickRow}>
-                    {MOEMAE_QUICK.map((m) => (
-                      <button key={m} type="button" aria-pressed={Math.abs(currentMoemae - m) < 0.3}
-                        className={`${s.quickChip} ${Math.abs(currentMoemae - m) < 0.3 ? s.quickChipActive : ''}`}
-                        onClick={() => setMoemae(m)}>{m}물매</button>
-                    ))}
-                  </div>
-                  <p className={s.fieldHint}>= 경사각 약 {pitchDeg.toFixed(1)}°</p>
                 </div>
-              ) : (
-                <div className={s.field}>
-                  <div className={s.sliderRow}>
-                    <input type="range" min={0} max={45} step={1} className={s.slider}
-                      aria-label="경사각 (도)"
-                      value={Math.round(pitchDeg)}
-                      onChange={(e) => setPitchDeg(parseFloat(e.target.value))} />
-                    <span className={s.sliderValue}>{Math.round(pitchDeg)}°</span>
-                  </div>
-                  <div className={s.quickRow}>
-                    {ANGLE_QUICK.map((a) => (
-                      <button key={a} type="button" aria-pressed={Math.abs(pitchDeg - a) < 1}
-                        className={`${s.quickChip} ${Math.abs(pitchDeg - a) < 1 ? s.quickChipActive : ''}`}
-                        onClick={() => setPitchDeg(a)}>{a}°</button>
-                    ))}
-                  </div>
-                  <p className={s.fieldHint}>= {fmtMoemae(currentMoemae)}</p>
-                </div>
-              )}
-            </div>
-          )}
 
-          {/* 처마 (경사형 전용 — 평지붕은 처마 개념 없음) */}
-          {type !== 'flat' ? (
-            <div className={s.card}>
-              <span className={s.cardLabel}>④ 처마 길이 (m)</span>
-              <label className={s.checkRow}>
-                <input type="checkbox" checked={eavesAdvanced}
-                  onChange={(e) => setEavesAdvanced(e.target.checked)} />
-                <span>4면 개별 입력 (앞·뒤·좌·우 다름)</span>
-              </label>
-
-              {!eavesAdvanced ? (
-                <>
-                  <div className={s.sliderRow}>
-                    <input type="range" min={0} max={1.5} step={0.05} className={s.slider}
-                      aria-label="처마 길이 (cm)"
-                      value={eavesUniform}
-                      onChange={(e) => setEavesUniform(parseFloat(e.target.value))} />
-                    <span className={s.sliderValue}>{(eavesUniform * 100).toFixed(0)}cm</span>
-                  </div>
-                  <div className={s.quickRow}>
-                    {EAVES_QUICK_CM.map((cm) => (
-                      <button key={cm} type="button" aria-pressed={Math.abs(eavesUniform * 100 - cm) < 1}
-                        className={`${s.quickChip} ${Math.abs(eavesUniform * 100 - cm) < 1 ? s.quickChipActive : ''}`}
-                        onClick={() => setEavesUniform(cm / 100)}>{cm}cm</button>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <div className={s.row2}>
-                  {([
-                    { label: '앞', value: eavesFront, setter: setEavesFront },
-                    { label: '뒤', value: eavesBack, setter: setEavesBack },
-                    { label: '좌', value: eavesLeft, setter: setEavesLeft },
-                    { label: '우', value: eavesRight, setter: setEavesRight },
-                  ] as const).map(({ label, value, setter }) => (
-                    <div key={label} className={s.field}>
-                      <label className={s.fieldLabel} htmlFor={`roof-eave-${label}`}>{label}</label>
-                      <input id={`roof-eave-${label}`} type="number" inputMode="decimal" min={0} max={2} step={0.05} className={s.input}
-                        aria-label={`${label} 처마 길이 (m)`}
-                        value={value} onChange={(e) => setter(Math.max(0, parseFloat(e.target.value) || 0))} />
+                {pitchMode === 'moemae' ? (
+                  <>
+                    <div className={s.sliderRow}>
+                      <input type="range" min={1} max={10} step={0.5} className={s.slider}
+                        aria-label="물매 (지붕 경사)"
+                        value={Math.min(10, Math.round(currentMoemae * 2) / 2)}
+                        onChange={(e) => setMoemae(parseFloat(e.target.value))} />
+                      <span className={s.sliderValue}>{fmtMoemae(currentMoemae)}</span>
                     </div>
+                    <div className={`${s.chipGrid} ${s.chipGrid4}`}>
+                      {MOEMAE_QUICK.map((m) => (
+                        <button key={m} type="button" aria-pressed={Math.abs(currentMoemae - m) < 0.3}
+                          className={`${s.quickChip} ${Math.abs(currentMoemae - m) < 0.3 ? s.quickChipActive : ''}`}
+                          onClick={() => setMoemae(m)}>{m}물매</button>
+                      ))}
+                    </div>
+                    <p className={s.secNote}>= 경사각 약 {pitchDeg.toFixed(1)}° · 물매는 한국 표준 표기</p>
+                  </>
+                ) : (
+                  <>
+                    <div className={s.sliderRow}>
+                      <input type="range" min={0} max={45} step={1} className={s.slider}
+                        aria-label="경사각 (도)"
+                        value={Math.round(pitchDeg)}
+                        onChange={(e) => setPitchDeg(parseFloat(e.target.value))} />
+                      <span className={s.sliderValue}>{Math.round(pitchDeg)}°</span>
+                    </div>
+                    <div className={`${s.chipGrid} ${s.chipGrid6}`}>
+                      {ANGLE_QUICK.map((a) => (
+                        <button key={a} type="button" aria-pressed={Math.abs(pitchDeg - a) < 1}
+                          className={`${s.quickChip} ${Math.abs(pitchDeg - a) < 1 ? s.quickChipActive : ''}`}
+                          onClick={() => setPitchDeg(a)}>{a}°</button>
+                      ))}
+                    </div>
+                    <p className={s.secNote}>= {fmtMoemae(currentMoemae)}</p>
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* 처마 (경사형 전용 — 평지붕은 처마 개념 없음) */}
+            {type !== 'flat' ? (
+              <div className={s.sec}>
+                <div className={`${s.secHead} ${s.secHeadCtl}`}>
+                  <span className={s.secLabel}>처마 길이</span>
+                  <label className={s.checkRow}>
+                    <input type="checkbox" checked={eavesAdvanced}
+                      onChange={(e) => setEavesAdvanced(e.target.checked)} />
+                    <span>4면 개별 입력</span>
+                  </label>
+                </div>
+
+                {!eavesAdvanced ? (
+                  <>
+                    <div className={s.sliderRow}>
+                      <input type="range" min={0} max={1.5} step={0.05} className={s.slider}
+                        aria-label="처마 길이 (cm)"
+                        value={eavesUniform}
+                        onChange={(e) => setEavesUniform(parseFloat(e.target.value))} />
+                      <span className={s.sliderValue}>{(eavesUniform * 100).toFixed(0)}cm</span>
+                    </div>
+                    <div className={`${s.chipGrid} ${s.chipGrid5}`}>
+                      {EAVES_QUICK_CM.map((cm) => (
+                        <button key={cm} type="button" aria-pressed={Math.abs(eavesUniform * 100 - cm) < 1}
+                          className={`${s.quickChip} ${Math.abs(eavesUniform * 100 - cm) < 1 ? s.quickChipActive : ''}`}
+                          onClick={() => setEavesUniform(cm / 100)}>{cm}cm</button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className={s.dimGrid4}>
+                    {([
+                      { label: '앞', value: eavesFront, setter: setEavesFront },
+                      { label: '뒤', value: eavesBack, setter: setEavesBack },
+                      { label: '좌', value: eavesLeft, setter: setEavesLeft },
+                      { label: '우', value: eavesRight, setter: setEavesRight },
+                    ] as const).map(({ label, value, setter }) => (
+                      <div key={label} className={s.field}>
+                        <label className={s.fieldLabel} htmlFor={`roof-eave-${label}`}>{label} (m)</label>
+                        <input id={`roof-eave-${label}`} type="number" inputMode="decimal" min={0} max={2} step={0.05} className={s.input}
+                          aria-label={`${label} 처마 길이 (m)`}
+                          value={value} onChange={(e) => setter(Math.max(0, parseFloat(e.target.value) || 0))} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className={s.sec}>
+                <span className={s.secLabel}>평지붕(옥상) 방수 면적 기준</span>
+                <p className={s.secNote}>
+                  옥상 방수 면적은 <strong>바닥(가로×세로)</strong> 기준입니다 — 처마는 적용하지 않습니다.
+                  우레탄·시트 방수 시 <strong>파라펫(방수턱) 입상부</strong>(보통 둘레 × 0.3~0.5m)는 별도로 가산하세요.
+                </p>
+              </div>
+            )}
+
+            {/* 로스율 — 기본 10%, 바꾸는 사람이 적어 접어 둔다. 요약에 지금 값 */}
+            <details className={`ui-opts ${s.opts}`}>
+              <summary>
+                <span className="ui-optsL">로스율</span>
+                <span className="ui-optsV">자재 손실·여유분 <b>{lossPct}%</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={s.sliderRow} style={{ marginTop: 14 }}>
+                  <input type="range" min={0} max={30} step={1} className={s.slider}
+                    aria-label="로스율 (자재 손실·여유분, %)"
+                    value={lossPct}
+                    onChange={(e) => setLossPct(parseInt(e.target.value))} />
+                  <span className={s.sliderValue}>{lossPct}%</span>
+                </div>
+                <div className={`${s.chipGrid} ${s.chipGrid4}`}>
+                  {LOSS_QUICK.map((p) => (
+                    <button key={p} type="button" aria-pressed={lossPct === p}
+                      className={`${s.quickChip} ${lossPct === p ? s.quickChipActive : ''}`}
+                      onClick={() => setLossPct(p)}>{p}%</button>
                   ))}
                 </div>
-              )}
-            </div>
-          ) : (
-            <div className={s.card}>
-              <span className={s.cardLabel}>④ 평지붕(옥상) 방수 면적 기준</span>
-              <p className={s.cardSub}>
-                옥상 방수 면적은 <strong>바닥(가로×세로)</strong> 기준입니다 — 처마는 적용하지 않습니다.
-                우레탄·시트 방수 시 <strong>파라펫(방수턱) 입상부</strong>(보통 둘레 × 0.3~0.5m)는 별도로 가산하세요.
-              </p>
-            </div>
-          )}
-
-          {/* 로스율 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>⑤ 로스율 (자재 손실·여유분)</span>
-            <div className={s.sliderRow}>
-              <input type="range" min={0} max={30} step={1} className={s.slider}
-                aria-label="로스율 (자재 손실·여유분, %)"
-                value={lossPct}
-                onChange={(e) => setLossPct(parseInt(e.target.value))} />
-              <span className={s.sliderValue}>{lossPct}%</span>
-            </div>
-            <div className={s.quickRow}>
-              {LOSS_QUICK.map((p) => (
-                <button key={p} type="button" aria-pressed={lossPct === p}
-                  className={`${s.quickChip} ${lossPct === p ? s.quickChipActive : ''}`}
-                  onClick={() => setLossPct(p)}>{p}%</button>
-              ))}
-            </div>
+              </div>
+            </details>
           </div>
-
-          {/* 시각화 */}
-          <RoofVisualization input={input} />
 
           {validationError && (
             <div className={s.empty}>{validationError}</div>
@@ -289,23 +301,25 @@ export default function RoofClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>
-                  {ROOF_TYPES.find((r) => r.key === type)?.emoji} {ROOF_TYPES.find((r) => r.key === type)?.label}
-                  {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
-                </p>
-                <p className={s.heroValue}>
-                  표면 약 <strong><RollingNumber value={result.surfaceArea.toFixed(1)} />㎡</strong>
-                  <span className={s.heroSubVal}> ({result.surfacePyeong.toFixed(1)}평)</span>
-                </p>
-                <p className={s.heroSub}>
-                  로스 {lossPct}% 포함 자재 구매: <strong>{result.materialArea.toFixed(1)}㎡</strong> ({result.materialPyeong.toFixed(1)}평)
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>
+                    {ROOF_TYPES.find((r) => r.key === type)?.label}
+                    {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
+                  </p>
+                  <p className={s.heroValue}>
+                    표면 약 <strong><RollingNumber value={result.surfaceArea.toFixed(1)} />㎡</strong>
+                    <span className={s.heroSubVal}> ({result.surfacePyeong.toFixed(1)}평)</span>
+                  </p>
+                  <p className={s.heroSub}>
+                    로스 {lossPct}% 포함 자재 구매: <strong>{result.materialArea.toFixed(1)}㎡</strong> ({result.materialPyeong.toFixed(1)}평)
+                  </p>
+                </div>
+              </ResultBand>
 
               {/* 상세 */}
               <div className={s.card}>
-                <span className={s.cardLabel}>상세 결과</span>
+                <span className={s.secLabel}>상세 결과</span>
                 <table className={s.detailTable}>
                   <tbody>
                     <tr>
@@ -338,16 +352,25 @@ export default function RoofClient() {
                     )}
                   </tbody>
                 </table>
+                <p className={s.secNote}>
+                  경사형 4종(박공·모임·외쪽·팔작)은 같은 치수·물매면 <strong>표면적이 동일</strong>합니다(수평투영 면적 정리). 형태는 능선 디테일·통상 물매·자투리(로스) 차이일 뿐이며, 로스율은 입력 카드의 &lsquo;로스율&rsquo;에서 직접 조정하세요.
+                </p>
               </div>
+
+              {/* 시각화 — 입력 확인용 평면도·측면도 (결과 아래로) */}
+              <RoofVisualization input={input} />
 
               {/* 자재 견적 안내 */}
               <div className={s.crossLinkCard}>
                 <p>
-                  💰 자재별 단가·예상 비용은 <button type="button" className={s.linkBtn} onClick={() => setTab('material')}>자재 견적 탭 →</button>
+                  자재별 단가·예상 비용은 <button type="button" className={s.linkBtn} onClick={() => setTab('material')}>자재 견적 탭 →</button>
                 </p>
               </div>
             </>
           )}
+
+          {/* 결과가 없을 때도 그림은 보이게 (입력 오류 확인용) */}
+          {!result && <RoofVisualization input={input} />}
         </>
       )}
 
@@ -366,7 +389,7 @@ export default function RoofClient() {
                   {ROOF_TYPES.find((r) => r.key === type)?.label} · 표면 {result.surfaceArea.toFixed(1)}㎡ · <strong style={{ color: 'var(--accent)' }}>로스 {lossPct}% 포함 {result.materialArea.toFixed(1)}㎡ ({result.materialPyeong.toFixed(1)}평)</strong>
                 </p>
                 <p className={s.fieldHint} style={{ marginTop: 8 }}>
-                  💡 {type === 'flat'
+                  {type === 'flat'
                     ? '평지붕은 우레탄·시트 등 방수재 위주로 검토하세요. 지붕재(슁글·기와)는 경사 지붕용입니다.'
                     : '경사 지붕은 슁글·기와·금속 등 지붕재 위주로 검토하세요. 방수재는 평지붕(옥상)용입니다.'}
                 </p>
@@ -397,7 +420,6 @@ export default function RoofClient() {
                           <div key={m.key}
                             className={`${s.materialItem} ${selected ? s.materialItemActive : ''}`}>
                             <button type="button" aria-expanded={selected} className={s.materialHead} onClick={() => toggleMaterial(m)}>
-                              <span className={s.materialEmoji} aria-hidden="true">{m.emoji}</span>
                               <div className={s.materialInfo}>
                                 <span className={s.materialName}>{m.name}</span>
                                 <span className={s.materialNote}>{m.note}</span>
@@ -416,12 +438,14 @@ export default function RoofClient() {
                                     value={raw ?? ''}
                                     onChange={(e) => setMaterialPrice(m.key, e.target.value)} />
                                 </div>
-                                <div className={s.quickRow} style={{ marginTop: 6 }}>
+                                {/* 빠른 단가 — 단위(원/㎡)는 위 칸 이름에, 버튼은 '2만'처럼 짧게 해 한 줄 5칸 */}
+                                <div className={`${s.chipGrid} ${s.chipGrid5}`}>
                                   {PRICE_PER_SQM_QUICK.map((p) => (
                                     <button key={p} type="button" aria-pressed={userPrice === p}
+                                      aria-label={`${fmtKrwShort(p)}/㎡`}
                                       className={`${s.quickChip} ${userPrice === p ? s.quickChipActive : ''}`}
                                       onClick={() => setMaterialPrice(m.key, String(p))}>
-                                      {fmtKrwShort(p)}/㎡
+                                      {p / 10_000}만
                                     </button>
                                   ))}
                                 </div>
@@ -445,7 +469,7 @@ export default function RoofClient() {
               })}
 
               <div className={s.warnCard}>
-                <strong>⚠️ 가격은 참고용</strong>
+                <strong>가격은 참고용</strong>
                 <p>
                   위 단가는 2026 한국 일반 가격 범위. 실제 가격은 자재·지역·시즌·구매처별 ±30% 변동 가능.
                   정확한 가격은 <Link href="/tools/life/unit-price" className={s.link}>단가 비교 계산기</Link>·실제 견적 확인.
@@ -453,8 +477,8 @@ export default function RoofClient() {
               </div>
 
               <div className={s.crossLinkCard}>
-                <p>🎨 지붕 도장 시 페인트 양 → <Link href="/tools/interior/paint" className={s.link}>페인트 계산기</Link></p>
-                <p>📐 실내 면적 (벽·바닥·천장) → <Link href="/tools/interior/room-area" className={s.link}>공간 면적 계산기</Link></p>
+                <p>지붕 도장 시 페인트 양 → <Link href="/tools/interior/paint" className={s.link}>페인트 계산기</Link></p>
+                <p>실내 면적 (벽·바닥·천장) → <Link href="/tools/interior/room-area" className={s.link}>공간 면적 계산기</Link></p>
               </div>
             </>
           )}

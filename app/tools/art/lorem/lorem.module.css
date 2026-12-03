@@ -27,12 +27,13 @@
   padding: 5px;
 }
 @media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
 .tabBtn {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
+  min-height: 40px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -53,6 +54,9 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 480px) { .card { padding: 16px 14px; } }
+/* 카드 안 두 번째 묶음 — 구분선 아래 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .cardLabel {
   display: flex;
   justify-content: space-between;
@@ -73,9 +77,11 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 5px;
 }
-@media (max-width: 600px) { .toneRow { grid-template-columns: repeat(3, 1fr); } }
+/* 휴대폰도 5칸 두 줄(세 칸 세 줄이던 것) — 가장 긴 '친근체·전문가·커머스'가 56px 칸에 듦 */
+@media (max-width: 600px) { .toneRow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } }
 
 .toneBtn {
+  position: relative; min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -90,6 +96,8 @@
 }@media (hover: hover) {
   .toneBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
+@media (max-width: 600px) { .toneBtn { padding: 7px 2px; } }
+.toneBtn::after, .optBtn::after, .formatBtn::after { content: ''; position: absolute; inset: -2px 0; } /* 누를 칸 44px */
 .toneActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 
 /* ── 길이·개수 토글 ── */
@@ -100,6 +108,7 @@
 }
 @media (max-width: 480px) { .optRow { grid-template-columns: repeat(3, 1fr); } }
 .optBtn {
+  position: relative; min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
@@ -201,14 +210,15 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
-@media (max-width: 720px) { .elementGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 380px) { .elementGrid { grid-template-columns: 1fr; } }
+/* 휴대폰도 3칸 — 360px에서 한 열 19줄로 쌓이던 것. 가장 긴 '서브타이틀'이 96px 칸에 듦 */
 
 .elementCard {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
+  padding: 10px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -249,13 +259,14 @@
   gap: 6px;
 }
 @media (max-width: 720px) { .dataTypeGrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .dataTypeGrid { grid-template-columns: repeat(2, 1fr); } }
 
 .dataTypeBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 12px 6px;
+  padding: 10px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -276,6 +287,7 @@
 @media (max-width: 480px) { .formatRow { grid-template-columns: repeat(2, 1fr); } }
 
 .formatBtn {
+  position: relative; min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
@@ -378,10 +390,12 @@
 @media (max-width: 480px) { .scenarioGrid { grid-template-columns: repeat(2, 1fr); } }
 
 .scenarioBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 6px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);

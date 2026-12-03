@@ -85,20 +85,20 @@ export default function SizePage() {
         ]}
       />
 
-      {/* ── 국가별 사이즈 표기 차이 (상단 박스) ── */}
-      <Callout tone="note" title="국가별 사이즈 표기 차이">
-        <ul style={{ paddingLeft: 18, margin: 0 }}>
-          <li><strong>미국(US)</strong>: 신발은 작은 숫자(남성 6~12), 옷은 알파벳(XS·S·M·L·XL)</li>
-          <li><strong>유럽(EU)</strong>: 신발은 큰 숫자(36~46), 옷은 짝수 숫자(36·38·40)</li>
-          <li><strong>영국(UK)</strong>: 신발은 남성 US보다 0.5~1, 여성 US보다 2~2.5 작은 숫자 · 여성복은 짝수(4·6·8·10)</li>
-          <li><strong>한국·일본</strong>: 신발은 발 길이 mm, 옷은 가슴·허리 둘레 cm 기반 — 가장 직관적</li>
-        </ul>
-      </Callout>
-
       <SizeClient />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+        {/* ── 국가별 사이즈 표기 차이 — 입력칸이 첫 화면에 들어오도록 계산기 위에서 해설 맨 앞으로 (2026-12) ── */}
+        <Callout tone="note" title="국가별 사이즈 표기 차이">
+          <ul style={{ paddingLeft: 18, margin: 0 }}>
+            <li><strong>미국(US)</strong>: 신발은 작은 숫자(남성 6~12), 옷은 알파벳(XS·S·M·L·XL)</li>
+            <li><strong>유럽(EU)</strong>: 신발은 큰 숫자(36~46), 옷은 짝수 숫자(36·38·40)</li>
+            <li><strong>영국(UK)</strong>: 신발은 남성 US보다 0.5~1, 여성 US보다 2~2.5 작은 숫자 · 여성복은 짝수(4·6·8·10)</li>
+            <li><strong>한국·일본</strong>: 신발은 발 길이 mm, 옷은 가슴·허리 둘레 cm 기반 — 가장 직관적</li>
+          </ul>
+        </Callout>
+
 
         {/* ── 1. 카테고리별 측정 가이드 ── */}
         <div>
@@ -107,18 +107,17 @@ export default function SizePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
             {[
-              { icon: '👟', name: '신발',  tip: '종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정. 양쪽 발 중 더 긴 쪽 기준.' },
-              { icon: '👕', name: '상의',  tip: '양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정.' },
-              { icon: '👖', name: '하의',  tip: '배꼽 위 1~2cm, 허리의 가장 가는 부분을 수평으로 측정. 청바지 인치 = 허리 둘레의 인치.' },
-              { icon: '👙', name: '브라',  tip: '밴드: 가슴 바로 아래 갈비뼈 둘레 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레.' },
-              { icon: '💍', name: '반지',  tip: '종이로 손가락을 감아 표시 후 펜으로 표시한 길이를 자로 측정. 관절을 통과해야 함.' },
-              { icon: '🧢', name: '모자',  tip: '이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정.' },
-              { icon: '🧤', name: '장갑',  tip: '엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정.' },
-              { icon: '🪢', name: '벨트',  tip: '잘 맞는 바지의 허리 사이즈 + 5cm. 벨트 총 길이 = 허리 + 12~15cm.' },
+              { name: '신발',  tip: '종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정. 양쪽 발 중 더 긴 쪽 기준.' },
+              { name: '상의',  tip: '양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정.' },
+              { name: '하의',  tip: '배꼽 위 1~2cm, 허리의 가장 가는 부분을 수평으로 측정. 청바지 인치 = 허리 둘레의 인치.' },
+              { name: '브라',  tip: '밴드: 가슴 바로 아래 갈비뼈 둘레 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레.' },
+              { name: '반지',  tip: '종이로 손가락을 감아 표시 후 펜으로 표시한 길이를 자로 측정. 관절을 통과해야 함.' },
+              { name: '모자',  tip: '이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정.' },
+              { name: '장갑',  tip: '엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정.' },
+              { name: '벨트',  tip: '잘 맞는 바지의 허리 사이즈 + 5cm. 벨트 총 길이 = 허리 + 12~15cm.' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                  <span style={{ fontSize: 18 }}>{g.icon}</span>
                   <span style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700 }}>{g.name}</span>
                 </div>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.tip}</p>
@@ -140,17 +139,17 @@ export default function SizePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['품목', '체계', '숫자의 뜻', '한 단계 간격'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {SYSTEM_ROWS.map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.item}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.item}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 700 }}>{r.sys}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted)' }}>{r.basis}</td>
-                    <td style={{ padding: '9px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 12 }}>{r.step}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 13 }}>{r.step}</td>
                   </tr>
                 ))}
               </tbody>
@@ -186,7 +185,7 @@ export default function SizePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['사이트', '사이즈 가이드 위치', '치수 단위'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 11 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -202,8 +201,8 @@ export default function SizePage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500 }}>{r.n}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.p}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 12 }}>{r.u}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.p}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 13 }}>{r.u}</td>
                   </tr>
                 ))}
               </tbody>
@@ -227,7 +226,7 @@ export default function SizePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['구분', '브랜드', '사이즈 성향·표기'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -246,7 +245,7 @@ export default function SizePage() {
                   { k: '의류', n: 'ASOS',     d: '입점 브랜드별 편차 큼 — 상품별 실측값 확인 필수' },
                 ].map((b, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--muted)', fontSize: 12 }}>{b.k}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--muted)', fontSize: 13 }}>{b.k}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 700 }}>{b.n}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted)' }}>{b.d}</td>
                   </tr>
@@ -264,7 +263,7 @@ export default function SizePage() {
 
           <h3 className="g-h3">남성 상의</h3>
           <div className="tableScroll" style={{ marginBottom: '20px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 460 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 460 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['한국', 'US', 'EU', 'UK', '가슴(cm)'].map((h, i) => (
@@ -295,7 +294,7 @@ export default function SizePage() {
 
           <h3 className="g-h3">여성 상의</h3>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 460 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 460 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['한국', 'US', 'EU', 'UK', '가슴(cm)'].map((h, i) => (
@@ -336,7 +335,7 @@ export default function SizePage() {
 
           <h3 className="g-h3">남성 신발 (240~290mm)</h3>
           <div className="tableScroll" style={{ marginBottom: '20px' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 400 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 400 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['한국 (mm)', 'US', 'UK', 'EU'].map((h, i) => (
@@ -359,7 +358,7 @@ export default function SizePage() {
 
           <h3 className="g-h3">여성 신발 (220~265mm)</h3>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 400 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 400 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['한국 (mm)', 'US', 'UK', 'EU'].map((h, i) => (
@@ -393,7 +392,7 @@ export default function SizePage() {
             한국 호수는 반지 안쪽 둘레·안지름에 번호를 붙인 관행 체계이고, US 호수는 안지름 기준의 미국식 체계, 국제 표준 ISO 8653은 안쪽 둘레(mm)를 그대로 호수로 씁니다(유럽 표기와 같음). 대표 호수만 추린 요약표로, 짝수 호수와 UK·EU·일본 표기는 위 변환기에서 확인할 수 있습니다.
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 400 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 400 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['한국 호수', '내경 (mm)', '둘레 (mm)', 'US'].map((h, i) => (
@@ -447,7 +446,7 @@ export default function SizePage() {
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: 18, color: 'var(--accent)', fontWeight: 800 }}>{s.n}</span>
                   <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700 }}>{s.t}</span>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: 0, marginLeft: 28 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0, marginLeft: 28 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -473,7 +472,7 @@ export default function SizePage() {
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: 18, color: 'var(--accent)', fontWeight: 800 }}>{s.n}</span>
                   <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700 }}>{s.t}</span>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, margin: 0, marginLeft: 28 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0, marginLeft: 28 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -499,20 +498,19 @@ export default function SizePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/unit/converter',  icon: '📐', name: '단위 변환기',     desc: '길이·무게·온도 통합 변환' },
-              { href: '/tools/life/packing',    icon: '🧳', name: '여행 짐 체크리스트', desc: '해외여행 준비물·옷 관리' },
-              { href: '/tools/health/bmi',      icon: '💪', name: 'BMI 계산기',     desc: '체형 파악으로 사이즈 가늠' },
-              { href: '/tools/life/unit-price', icon: '💰', name: '단가 비교 계산기', desc: '직구 가격·국내 가격 비교' },
+              { href: '/tools/unit/converter',  name: '단위 변환기',     desc: '길이·무게·온도 통합 변환' },
+              { href: '/tools/life/packing',    name: '여행 짐 체크리스트', desc: '해외여행 준비물·옷 관리' },
+              { href: '/tools/health/bmi',      name: 'BMI 계산기',     desc: '체형 파악으로 사이즈 가늠' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기', desc: '직구 가격·국내 가격 비교' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

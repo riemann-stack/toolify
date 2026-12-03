@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import HistoricalMoneyClient from './HistoricalMoneyClient'
 import { buildMetadata } from '@/lib/seo'
 import UpdatedMeta from '@/components/UpdatedMeta'
@@ -8,19 +7,20 @@ import Callout from '@/components/Callout'
 import DataFigure from '@/components/DataFigure'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
-import { ERAS, PRICE_ITEMS, YEAR_MAX, convert, cpi, eraFromYear, fmtCompact, fmtMoney } from './historicalMoneyData'
+import RelatedTools from '@/components/RelatedTools'
+import { CPI_LATEST, ERAS, PRICE_ITEMS, YEAR_MAX, convert, cpi, eraFromYear, fmtMoney, fmtRealPct, priceCard } from './historicalMoneyData'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/historical-money',
   title: '한국 화폐가치 환산기 — 圓·환·원 + 1945~2026 구매력 계산',
   description:
-    '1960년 50환, 1980년 만원의 현재 가치는? 한국 圓·환·원 화폐사 + 통계청 CPI 기반 구매력 환산. 화폐개혁 환산표와 시대별 짜장면·집값·월급 비교.',
+    '1960년 50환, 1980년 만원의 현재 가치는? 한국 圓·환·원 화폐사 + 통계청 CPI 기반 구매력 환산. 화폐개혁 환산표와 시대별 짜장면·버스요금·라면·소주 값 비교.',
   keywords: [
     '한국 화폐사', '화폐 가치 환산', '구매력 환산', '인플레이션 계산기',
     '환 원 변환', '1953 화폐개혁', '1962 화폐개혁',
     '옛날 돈 가치', '과거 화폐 가치',
     '한국 CPI', '소비자물가지수', '인플레이션',
-    '1960년 짜장면', '1970년 월급', '1980년 집값',
+    '1970년 짜장면', '옛날 버스요금', '옛날 라면값',
     '圓 환 원', '환 원 환산', '한국은행 화폐사',
   ],
 })
@@ -47,18 +47,16 @@ const ERA_CONTEXT: Record<string, string> = {
 
 const EX_1950 = convert(10_000, 1950, NOW)       // 1만 圓
 const EX_1970 = convert(10_000, 1970, NOW)
-const EX_JJM = convert(250, 1960, NOW)          // 1960년 짜장면 250환
-const EX_JJM_WRONG = convert(25, 1960, NOW)     // '25원'으로 이미 환산된 값을 1960년에 넣은 경우
+const EX_250H = convert(250, 1960, NOW)         // 1960년 250환(원문 단위 그대로)
+const EX_25H = convert(25, 1960, NOW)           // '25원'으로 이미 바꿔 적은 값을 1960년에 넣은 경우(= 25환으로 읽힘)
 const EX_1980 = convert(10_000_000, 1980, NOW)
 const EX_BACK = convert(1_000_000, NOW, 1980)   // 현재 → 과거
 const EX_BACK_1990 = convert(1_000_000, NOW, 1990)
 const EX_1961 = convert(10_000, 1961, NOW)
 const EX_1962 = convert(10_000, 1962, NOW)
-/** 임금 비교 — 도구의 가격 카드(PRICE_ITEMS) 값을 그대로 읽어 카드와 본문이 어긋나지 않게 */
-const WAGE_PRICES = PRICE_ITEMS.find(p => p.name === '근로자 월평균 임금')?.prices
-const WAGE = WAGE_PRICES?.[1970] && WAGE_PRICES?.[2024]
-  ? { y1970: WAGE_PRICES[1970], y2024: WAGE_PRICES[2024], conv: convert(WAGE_PRICES[1970], 1970, 2024).outputAmount }
-  : null
+/** 짜장면 예시 — 도구의 가격 카드(PRICE_ITEMS, 값마다 출처) 그대로 읽어 카드·리드·FAQ·본문이 어긋나지 않게 */
+const JJM_ITEM = PRICE_ITEMS.find(p => p.id === 'jjajang')
+const JJM = JJM_ITEM ? priceCard(JJM_ITEM) : null
 
 const FAQ_LD = [
               {
@@ -67,19 +65,19 @@ const FAQ_LD = [
               },
               {
                 q: '왜 1965년 이전 데이터는 추정치인가요?',
-                a: '통계청의 공식 소비자물가지수 시계열은 <strong>1965년부터 시작</strong>합니다. 그 이전(1945~1964)은 한국은행·역사 자료를 바탕으로 몇 개의 기준 연도 값을 정하고, 사이 연도는 <strong>선형 보간</strong>으로 채운 추정치입니다. 한국전쟁기와 그 직후의 초인플레이션 시기는 해마다 물가 흐름이 고르지 않았고 자료 자체도 불완전해 오차가 큽니다. 1965년 이후끼리 비교하면 공식 통계만 쓰게 됩니다.',
+                a: '통계청의 공식 소비자물가지수 시계열은 <strong>1965년부터 시작</strong>합니다. 그 이전(1945~1964)은 공식 지수가 없어, 1965년 공식 값에 이어지도록 몇 개 기준 연도의 값을 추정해 두고 사이 연도는 해마다 같은 비율로 오른다고 보고 이은 <strong>자릿수 참고용 추정</strong>입니다. 한국전쟁기와 그 직후의 초인플레이션 시기는 해마다 물가 흐름이 고르지 않았고 자료 자체도 불완전해 오차가 큽니다. 1965년 이후끼리 비교하면 공식 통계만 쓰게 됩니다.',
               },
-              {
-                q: '1960년 짜장면이 250환인데 단순 환산하면 왜 몇천 원밖에 안 되나요?',
-                a: `본 도구는 <strong>전체 소비자물가</strong> 기준 환산입니다. 250환(1960)은 화폐개혁 단위로 25원(현재 단위)이고, 누적 물가를 곱하면 ${NOW}년 가치 약 ${won(EX_JJM.outputAmount)} 수준이에요. 그런데 도구의 가격 카드에 넣은 2024년 짜장면 값은 7,000원이죠 — 외식비가 평균 CPI보다 빠르게 올랐다는 뜻입니다(인건비·임대료 비중이 큰 품목). 옛 가격 자료는 출처마다 차이가 크다는 점도 감안하세요. 시대별 가격 비교 카드의 "실질 +X%"는 <strong>실질가격 변동률</strong>이며, 양수면 CPI보다 더 빠르게 올랐다는 뜻입니다.`,
-              },
+              ...(JJM ? [{
+                q: '옛날 짜장면 값을 환산하면 왜 요즘 값보다 훨씬 싸게 나오나요?',
+                a: `본 도구는 <strong>전체 소비자물가</strong> 기준 환산이기 때문입니다. 한국물가정보 조사로 ${JJM.firstYear}년 짜장면은 ${JJM.firstPrice.toLocaleString('ko-KR')}원이었고, 누적 물가를 곱하면 ${NOW}년 가치 약 ${won(JJM.firstNowValue)} 수준이에요. 물가만큼만 올랐다면 ${JJM.lastYear}년에 약 ${won(JJM.firstAtLastYear)}이었을 텐데, 같은 조사의 ${JJM.lastYear}년 전국 평균은 ${JJM.lastPrice.toLocaleString('ko-KR')}원입니다 — 외식비가 평균 CPI보다 빠르게 올랐다는 뜻입니다(인건비·임대료 비중이 큰 품목). 시대별 가격 비교 카드의 "실질 ${fmtRealPct(JJM.realChange)}" 같은 값은 <strong>실질가격 변동률</strong>이며, 양수면 CPI보다 더 빠르게, 음수면 더 느리게 올랐다는 뜻입니다.`,
+              }] : []),
               {
                 q: '1950년 월급이 만원(圓)이었는데 지금 얼마예요?',
                 a: `1만 圓(1950) = 100환(1953) = 10원(현재 단위). 거기에 1950~${NOW}년 누적 물가를 곱하면 <strong>현재 가치 약 ${won(EX_1950.outputAmount)}</strong> 수준이 나옵니다. 1950년은 전쟁 발발 직후 초인플레이션 시기라 추정 오차가 특히 큽니다. 월급처럼 소득을 비교할 때는 물가 환산값보다 지금의 임금 수준과 견주는 편이 체감에 가깝습니다 — 한국은 1960년대 이후 실질 임금이 물가보다 훨씬 빠르게 올랐기 때문입니다.`,
               },
               {
                 q: '집값은 왜 일반 CPI보다 훨씬 많이 올랐나요?',
-                a: `소비자물가지수에는 <strong>주택 매매가격이 들어가지 않습니다</strong>. 주거비는 전세·월세 가격으로만 반영되고, 자기 집에 사는 비용(자가주거비)은 본 지수가 아닌 보조지표로 따로 봅니다. 그래서 평균 CPI로 환산한 1980년 1천만원은 ${NOW}년 가치로 약 ${won(EX_1980.outputAmount)}이지만, 도구의 가격 카드(서울 아파트 평균 1980년 1,100만원 → 2024년 11억원)로는 약 100배가 올랐습니다. 자산 가격 상승과 소비자 물가 상승은 서로 다른 현상입니다.`,
+                a: `소비자물가지수에는 <strong>주택 매매가격이 들어가지 않습니다</strong>. 주거비는 전세·월세 가격으로만 반영되고, 자기 집에 사는 비용(자가주거비)은 본 지수가 아닌 보조지표로 따로 봅니다. 그래서 평균 CPI로 환산한 1980년 1천만원은 ${NOW}년 가치로 약 ${won(EX_1980.outputAmount)}이지만, 집값은 이 배수와 따로 움직입니다 — 서울 아파트처럼 같은 기간 물가보다 훨씬 많이 오른 자산도 있습니다. 자산 가격 상승과 소비자 물가 상승은 서로 다른 현상이므로, 집값 비교에는 주택가격지수를 따로 보세요.`,
               },
               {
                 q: '제3차 화폐개혁이 있을까요?',
@@ -98,10 +96,11 @@ export default function HistoricalMoneyPage() {
         <ToolIconBadge href="/tools/finance/historical-money" />한국 화폐가치 환산기
       </h1>
       <p className="tp-lead">
-        圓·환·원 화폐사 + <strong style={{ color: 'var(--text)' }}>1945~2026 구매력 환산</strong>. &ldquo;1960년 짜장면 250환은 지금 얼마?&rdquo;
+        圓·환·원 화폐사 + <strong style={{ color: 'var(--text)' }}>1945~{NOW} 구매력 환산</strong>.{' '}
+        {JJM ? <>&ldquo;{JJM.firstYear}년 짜장면 {JJM.firstPrice.toLocaleString('ko-KR')}원은 지금 얼마?&rdquo;</> : <>&ldquo;옛날 돈은 지금 얼마?&rdquo;</>}
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis="통계청 소비자물가지수(CPI, 2020=100) 기반 · 1965~2025년 연도별 공식 통계, 이전은 추정치 · 2026년 물가 추정(전년 대비 +2%)" sources={[{"label":"통계청 KOSIS","href":"https://kosis.kr"},{"label":"한국은행 경제통계시스템","href":"https://ecos.bok.or.kr"},{"label":"KOSIS 소비자물가지수(2020=100)","href":"https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1J22003"},{"label":"한국은행(화폐 발행)","href":"https://www.bok.or.kr"}]} />
+      <UpdatedMeta date="2026년 12월" basis={`통계청 소비자물가지수(CPI, 2020=100) 기반 · 1965~2025년 연도별 공식 통계 · ${CPI_LATEST.note} · 1965년 이전은 자릿수 참고용 추정 · 가격 카드는 값마다 자료 표기`} sources={[{"label":"통계청 KOSIS","href":"https://kosis.kr"},{"label":"한국은행 경제통계시스템","href":"https://ecos.bok.or.kr"},{"label":"KOSIS 소비자물가지수(2020=100)","href":"https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1J22003"},{"label":"한국은행(화폐 발행)","href":"https://www.bok.or.kr"}]} />
 
       <HistoricalMoneyClient />
 
@@ -155,9 +154,9 @@ export default function HistoricalMoneyPage() {
         <li><strong>CPI 비율 곱셈</strong> — <code>현재가치 = 단위 통일 금액 × CPI(대상 연도) ÷ CPI(입력 연도)</code>. 2020=100으로 맞춘 연간 지수를 씁니다. 대상 연도가 1962년 이전이면 마지막에 그해 단위로 되돌려 표시합니다.</li>
       </ol>
       <p className="g-p">
-        CPI 시계열은 세 구간으로 이뤄집니다. 1965~2025년은 통계청 연간 지수(연간 상승률 공표치로 2020=100에서 역산), 2026년은 전년 대비 +2%를 가정한 추정치, 1945~1964년은 몇 개 기준 연도의 추정값 사이를 직선으로 이은 값입니다. 아래 표는 도구가 실제로 쓰는 지수와, 그해 1만(당시 단위)이 {NOW}년에 얼마인지를 계산 엔진에서 그대로 뽑은 것입니다.
+        CPI 시계열은 세 구간으로 이뤄집니다. 1965~2025년은 통계청 연간 지수(연간 상승률 공표치로 2020=100에서 역산), {CPI_LATEST.year}년은 연간 지수가 아직 나오지 않아 공표된 달의 지수 평균({CPI_LATEST.value})을 쓴 잠정치({CPI_LATEST.note}), 1945~1964년은 몇 개 기준 연도의 추정값 사이를 해마다 같은 비율로 오르게 이은 자릿수 참고용 추정입니다. 아래 표는 도구가 실제로 쓰는 지수와, 그해 1만(당시 단위)이 {NOW}년에 얼마인지를 계산 엔진에서 그대로 뽑은 것입니다.
       </p>
-      <DataFigure n={2} title={`연도별 소비자물가지수와 ${NOW}년까지의 누적 배수`} unit="지수: 2020=100 · 금액: 원" source={<>자료: 통계청 소비자물가지수(1965~2025), 1965년 이전·{NOW}년은 추정 — 도구 계산 엔진에서 생성</>}>
+      <DataFigure n={2} title={`연도별 소비자물가지수와 ${NOW}년까지의 누적 배수`} unit="지수: 2020=100 · 금액: 원" source={<>자료: 통계청 소비자물가지수(1965~2025) · {CPI_LATEST.note} · 1965년 이전은 자릿수 참고용 추정 — 도구 계산 엔진에서 생성</>}>
         <table>
           <thead>
             <tr><th scope="col">연도</th><th scope="col" className="r">CPI</th><th scope="col" className="r">{NOW}년까지 배수</th><th scope="col" className="r">당시 1만 → {NOW}년 가치</th></tr>
@@ -176,7 +175,7 @@ export default function HistoricalMoneyPage() {
       </DataFigure>
       <p className="g-p">
         <strong>계산 예시</strong> — 1970년 1만원은 CPI가 {cpiStr(cpi(1970))}에서 {cpiStr(cpi(NOW))}로 올랐으므로 ×{factorStr(EX_1970.inflationFactor)}, 곧 {NOW}년 가치 약 <strong>{won(EX_1970.outputAmount)}</strong>입니다.
-        1960년 짜장면 250환은 25원으로 바꾼 뒤 물가를 곱해 약 {won(EX_JJM.outputAmount)}이 됩니다.
+        1960년 250환은 25원으로 바꾼 뒤 물가를 곱해 약 {won(EX_250H.outputAmount)}이 됩니다.
         방향을 바꿔 {NOW}년 100만원을 1980년으로 되돌리면 약 {won(EX_BACK.outputAmount)}입니다.
       </p>
       <p className="g-p">
@@ -185,12 +184,10 @@ export default function HistoricalMoneyPage() {
 
       <h2 className="g-h2">결과를 해석할 때 자주 하는 실수</h2>
       <ul className="g-list">
-        <li><strong>이미 원으로 환산된 옛 가격을 다시 넣기</strong> — 요즘 기사나 책은 1960년 짜장면을 &lsquo;25원&rsquo;처럼 현재 단위로 바꿔 적기도 합니다. 이 값을 1960년에 그대로 넣으면 도구는 25환으로 읽어 약 {won(EX_JJM_WRONG.outputAmount)}을 내놓습니다 — 10배 작게 나오는 것이죠. 1962년 이전 자료는 원문 단위(환·圓)인지 먼저 확인하세요.</li>
-        {WAGE && (
-          <li><strong>물가 환산값을 임금과 바로 비교하기</strong> — 도구의 가격 카드 기준 1970년 월평균 임금 {won(WAGE.y1970)}은 2024년 물가로 약 {won(WAGE.conv)}인데, 가격 카드의 2024년 월평균 임금({fmtCompact(WAGE.y2024)}원)은 그 약 {(WAGE.y2024 / WAGE.conv).toFixed(1)}배입니다. 물가 배수는 &lsquo;같은 물건을 사는 데 드는 돈&rsquo;이지 &lsquo;그 돈이 얼마나 큰 소득이었나&rsquo;가 아닙니다.</li>
-        )}
-        <li><strong>1965년 이전 결과를 정밀한 값으로 읽기</strong> — 기준 연도 사이를 직선으로 이었기 때문에 전쟁기처럼 물가가 한 해에 몇 배씩 뛴 시기는 연도별 편차가 뭉개집니다. 자릿수와 대략의 크기를 보는 용도로 쓰세요.</li>
-        <li><strong>{NOW}년 값을 확정치로 보기</strong> — 올해 지수는 전년 대비 +2%를 가정한 추정입니다. 통계청 연간 지수가 나오면 결과가 조금 달라질 수 있습니다.</li>
+        <li><strong>이미 원으로 환산된 옛 가격을 다시 넣기</strong> — 요즘 기사나 책은 1962년 이전 금액을 &lsquo;250환 → 25원&rsquo;처럼 현재 단위로 바꿔 적기도 합니다. 이 25를 1960년에 그대로 넣으면 도구는 25환으로 읽어 약 {won(EX_25H.outputAmount)}을 내놓습니다 — 원문 단위 250환으로 넣었을 때(약 {won(EX_250H.outputAmount)})보다 10배 작게 나오는 것이죠. 1962년 이전 자료는 원문 단위(환·圓)인지 먼저 확인하세요.</li>
+        <li><strong>물가 환산값을 소득과 바로 비교하기</strong> — 물가 배수는 &lsquo;같은 물건을 사는 데 드는 돈&rsquo;이지 &lsquo;그 돈이 얼마나 큰 소득이었나&rsquo;가 아닙니다. 1960년대 이후 임금은 물가보다 훨씬 빠르게 올라서, 옛 월급을 물가로만 환산하면 당시 그 돈의 무게를 작게 보게 됩니다.</li>
+        <li><strong>1965년 이전 결과를 정밀한 값으로 읽기</strong> — 기준 연도 몇 개의 추정값 사이를 해마다 같은 비율로 오른다고 보고 이었을 뿐이라, 전쟁기처럼 물가가 한 해에 몇 배씩 뛴 시기의 연도별 차이는 드러나지 않습니다. 자릿수와 대략의 크기를 보는 용도로 쓰세요.</li>
+        <li><strong>{NOW}년 값을 확정치로 보기</strong> — {CPI_LATEST.note}입니다. 통계청 연간 지수가 나오면 결과가 조금 달라질 수 있습니다.</li>
       </ul>
       <Callout tone="note" title="법적 금액 산정과는 다릅니다">
         이 도구의 값은 소비자물가로 본 &lsquo;체감 구매력&rsquo;입니다. 오래된 채권·배상금·재산 가액처럼 법적 효력이 걸린 금액은 법원·세무 기준에 따라 따로 산정되므로 전문가와 확인하세요.
@@ -198,28 +195,14 @@ export default function HistoricalMoneyPage() {
 
       <Faq items={FAQ_LD} />
 
-      {/* 함께 쓰면 좋은 도구 */}
-      <section>
-        <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
-          {[
-            { href: '/tools/finance/compound',     icon: '📈', name: '복리 계산기',           desc: '시간이 만드는 자산 시뮬' },
-            { href: '/tools/finance/salary',       icon: '💰', name: '연봉 실수령액',          desc: '현재 기준 월급·세후' },
-            { href: '/tools/finance/savings',      icon: '💰', name: '저축액 계산기',          desc: '월 저축으로 자산 만들기' },
-            { href: '/tools/finance/inheritance',  icon: '🏛️', name: '상속·증여세 계산기',     desc: '관계별 공제·10년 합산' },
-            { href: '/tools/finance/real-estate',  icon: '🏘️', name: '부동산 수익률',          desc: '매매 vs 임대 ROI' },
-            { href: '/tools/finance/gold-converter', icon: '🥇', name: '금시세·돈 환산',       desc: '한돈·g·돈 단위 변환' },
-          ].map((tool, i) => (
-            <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-              <span style={{ fontSize: '22px' }}>{tool.icon}</span>
-              <div>
-                <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <RelatedTools items={[
+        { href: '/tools/finance/compound', desc: '시간이 만드는 자산 시뮬' },
+        { href: '/tools/finance/salary', desc: '현재 기준 월급·세후' },
+        { href: '/tools/finance/savings', desc: '월 저축으로 자산 만들기' },
+        { href: '/tools/finance/inheritance', desc: '관계별 공제·10년 합산' },
+        { href: '/tools/finance/real-estate', desc: '매매 vs 임대 ROI' },
+        { href: '/tools/finance/gold-converter', desc: '한돈·g·돈 단위 변환' },
+      ]} />
     </ToolPage>
   )
 }

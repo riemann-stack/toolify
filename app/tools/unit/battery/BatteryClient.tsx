@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './battery.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ──────────────────────────────────────
 // 핵심 계산
@@ -30,20 +31,20 @@ function flightStatus(wh: number): { status: FlightStatus; label: string; base: 
   if (wh <= 100) {
     return {
       status: 'safe',
-      label: '✅ 휴대 반입 가능',
+      label: '✓ 휴대 반입 가능',
       base: '기내 휴대 반입 OK — 위탁 수하물(체크인)은 절대 금지.',
     }
   }
   if (wh <= 160) {
     return {
       status: 'warning',
-      label: '🔶 사전 승인 필요',
+      label: '사전 승인 필요',
       base: '항공사 사전 승인을 받아야 반입할 수 있습니다.',
     }
   }
   return {
     status: 'banned',
-    label: '❌ 반입 불가',
+    label: '✕ 반입 불가',
     base: '일반 항공기 반입 불가 — 위탁·휴대 모두 금지. 산업·의료용은 별도 신청이 필요합니다.',
   }
 }
@@ -65,7 +66,7 @@ interface FlightStandard {
 const STANDARDS: FlightStandard[] = [
   {
     id: 'kr',
-    label: '🇰🇷 한국·ICAO',
+    label: '한국·ICAO',
     region: '한국 출발·도착 · ICAO 2026 신기준',
     qty: (s) =>
       s === 'safe' || s === 'warning'
@@ -83,7 +84,7 @@ const STANDARDS: FlightStandard[] = [
   },
   {
     id: 'us',
-    label: '🇺🇸 미국 (FAA·항공사)',
+    label: '미국 (FAA·항공사)',
     region: '미국 출발·도착 · FAA + 주요 항공사',
     qty: (s) =>
       s === 'safe'
@@ -103,7 +104,7 @@ const STANDARDS: FlightStandard[] = [
   },
   {
     id: 'intl',
-    label: '🌐 국제 기본',
+    label: '국제 기본',
     region: '대부분 국가 · IATA/ICAO 기본',
     qty: (s) =>
       s === 'safe'
@@ -204,10 +205,10 @@ export default function BatteryClient() {
   const refRows = [5000, 10000, 20000, 27000, 30000, 40000, 50000].map(m => {
     const w = calcWh(m, 3.7)
     const f = flightStatus(w)
-    let mark = '✅'
-    if (f.status === 'warning') mark = '🔶'
-    else if (f.status === 'banned') mark = '❌'
-    if (m === 27000) mark = '✅ (한계)'
+    let mark = '✓'
+    if (f.status === 'warning') mark = '△'
+    else if (f.status === 'banned') mark = '✕'
+    if (m === 27000) mark = '✓ (한계)'
     return { mAh: m, whAt37: w, status: f.status, mark }
   })
 
@@ -237,13 +238,13 @@ export default function BatteryClient() {
         환산값은 정격 전압 기준 계산치이며 제품에 표기된 Wh가 우선합니다. 기내 반입 판정은 ICAO·국토교통부 기준(2026-04-20 시행, 기준일 2026-06) 참고용으로, 국가·항공사별 적용 시점이 다를 수 있으니 출발 전 항공사 공식 규정을 꼭 확인하세요.
       </Disclaimer>
 
-      {/* 용량 입력 */}
+      {/* 입력 — 카드 하나: 용량 → 전압 → 적용 기준 */}
       <div className={styles.card}>
-        <span className={styles.cardLabel}>용량 입력</span>
+        <label className={styles.secLabel} htmlFor="battery-capacity">용량 입력</label>
         <div className={styles.inputRow}>
           <input
+            id="battery-capacity"
             type="number" inputMode="decimal"
-            aria-label="용량 입력"
             className={`${styles.input} ${value && numValue > 0 ? styles.inputFilled : ''}`}
             value={value}
             onChange={e => setValue(e.target.value)}
@@ -268,81 +269,80 @@ export default function BatteryClient() {
             </button>
           ))}
         </div>
-      </div>
 
-      {/* 전압 선택 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>전압(V) 선택</span>
-        <div className={styles.voltGrid}>
-          {VOLTAGE_PRESETS.map(p => (
-            <button
-              key={p.v}
-              type="button"
-              aria-pressed={!isCustom && voltage === p.v}
-              className={`${styles.voltBtn} ${!isCustom && voltage === p.v ? styles.voltBtnActive : ''}`}
-              onClick={() => { setVoltage(p.v); setCustomV('') }}
-            >
-              {p.label}
-            </button>
-          ))}
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="battery-volt-label">전압(V) 선택</span>
+          <div className={styles.voltGrid} role="group" aria-labelledby="battery-volt-label">
+            {VOLTAGE_PRESETS.map(p => (
+              <button
+                key={p.v}
+                type="button"
+                aria-pressed={!isCustom && voltage === p.v}
+                className={`${styles.voltBtn} ${!isCustom && voltage === p.v ? styles.voltBtnActive : ''}`}
+                onClick={() => { setVoltage(p.v); setCustomV('') }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.voltCustomRow}>
+            <input
+              type="number" inputMode="decimal"
+              aria-label="직접 전압 입력(V)"
+              className={styles.voltCustomInput}
+              value={customV}
+              onChange={e => setCustomV(e.target.value)}
+              placeholder="직접 입력 (V)"
+              step="0.1"
+            />
+            <span className={styles.voltCustomLabel}>볼트(V)</span>
+          </div>
+          {customV.trim() !== '' && !isCustom && (
+            <p className={styles.voltWarn}>0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
+          )}
         </div>
-        <div className={styles.voltCustomRow}>
-          <input
-            type="number" inputMode="decimal"
-            aria-label="직접 전압 입력(V)"
-            className={styles.voltCustomInput}
-            value={customV}
-            onChange={e => setCustomV(e.target.value)}
-            placeholder="직접 입력 (V)"
-            step="0.1"
-          />
-          <span className={styles.voltCustomLabel}>볼트(V)</span>
-        </div>
-        {customV.trim() !== '' && !isCustom && (
-          <p className={styles.voltWarn}>⚠️ 0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
-        )}
-      </div>
 
-      {/* 적용 기준(국가·항공사) 선택 — 판정 수량·기내 규정이 기준별로 달라짐 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>
-          적용 기준 (국가·항공사)
-          <span className={styles.cardLabelHint}>기준에 따라 수량·기내 규정이 달라져요</span>
-        </span>
-        <div className={styles.stdGrid} role="group" aria-label="적용 기준 선택">
-          {STANDARDS.map(s => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={stdId === s.id}
-              className={`${styles.stdBtn} ${stdId === s.id ? styles.stdBtnActive : ''}`}
-              onClick={() => setStdId(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
+        {/* 적용 기준(국가·항공사) — 판정 수량·기내 규정이 기준별로 달라짐 */}
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="battery-std-label">적용 기준 (국가·항공사)</span>
+          <div className={styles.stdGrid} role="group" aria-labelledby="battery-std-label">
+            {STANDARDS.map(s => (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={stdId === s.id}
+                className={`${styles.stdBtn} ${stdId === s.id ? styles.stdBtnActive : ''}`}
+                onClick={() => setStdId(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <p className={styles.secNote}>기준에 따라 수량·기내 규정이 달라져요</p>
         </div>
       </div>
 
       {/* 비행기 반입 판정 — 핵심 결과 */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={`${styles.flightCard} ${
+      <ResultBand>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`${styles.flightCard} ${
           flight.status === 'empty' ? styles.flightEmpty :
           flight.status === 'safe' ? styles.flightSafe :
           flight.status === 'warning' ? styles.flightWarn : styles.flightBanned
         } ui-receipt`}
-      >
-        {flight.status !== 'empty' && (
-          <div className={styles.flightStdTag}>{std.region} 기준</div>
-        )}
-        <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : <><RollingNumber value={formatNumber(result.wh)} /> Wh</>}</div>
-        <div className={styles.flightTitle}>{flight.label}</div>
-        <div className={styles.flightDesc}>
-          {flight.base}{std.qty(flight.status) ? ' ' + std.qty(flight.status) : ''}
+        >
+          {flight.status !== 'empty' && (
+            <div className={styles.flightStdTag}>{std.region} 기준</div>
+          )}
+          <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : <><RollingNumber value={formatNumber(result.wh)} /> Wh</>}</div>
+          <div className={styles.flightTitle}>{flight.label}</div>
+          <div className={styles.flightDesc}>
+            {flight.base}{std.qty(flight.status) ? ' ' + std.qty(flight.status) : ''}
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* 변환값 — 컴팩트 그리드 (탭하면 복사) */}
       <div className={styles.card}>

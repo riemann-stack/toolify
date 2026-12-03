@@ -132,7 +132,7 @@ export default function PaintPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['종류', '1L당 면적 (1회)', '추천 용도'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 1 ? 'center' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 1 ? 'center' : 'left'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -182,7 +182,7 @@ export default function PaintPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['평수', '도장 면적', '필요 페인트', '추천 구매'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -192,7 +192,7 @@ export default function PaintPage() {
                     <th scope="row" style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700, fontFamily: 'var(--font-sans)', textAlign: 'left' }}>{r.py}평</th>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{Math.round(r.net)}㎡</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.liters.toFixed(1)}L</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontSize: '12px' }}>{comboText(r.combo)}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontSize: '13px' }}>{comboText(r.combo)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -217,7 +217,7 @@ export default function PaintPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px', textAlign: 'center' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 26, fontWeight: 800, color: s.c, marginBottom: 4 }}>{s.s}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.t}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.t}</p>
               </div>
             ))}
           </div>
@@ -240,7 +240,7 @@ export default function PaintPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${s.color}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: s.color, fontWeight: 700, marginBottom: 4 }}>{s.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -257,13 +257,13 @@ export default function PaintPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontWeight: 700, marginBottom: 6 }}>벽지 위에 칠해도 되나 — 합지 vs 실크</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.75 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>
                 LX하우시스 공식 구분으로 <strong style={{ color: 'var(--text)' }}>합지벽지는 종이 위에 종이를 붙인 종이 벽지</strong>, <strong style={{ color: 'var(--text)' }}>실크벽지는 종이 위에 PVC(염화비닐수지)를 코팅한 비닐 벽지</strong>입니다(물걸레로 닦아도 되는 쪽이 실크). 통용 시공 관행으로는 들뜸·기포 없이 밀착된 합지는 그 위에 바로 도장하는 경우가 많고, 표면이 PVC인 실크벽지는 수성 페인트가 잘 붙지 않아 부착용 프라이머(젯소)를 먼저 칠하거나 벽지를 제거한 뒤 도장하는 쪽이 권장됩니다. 1L당 면적 보정은 위 &lsquo;면 종류별 흡수율&rsquo;을 참고하세요.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--danger)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: 'var(--danger)', fontWeight: 700, marginBottom: 6 }}>곰팡이 벽 — 페인트로 바로 덮지 않기</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.75 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>
                 통용 시공 원칙은 <strong style={{ color: 'var(--text)' }}>제거 → 건조 → 원인 해결 → 도장</strong> 순서입니다. 곰팡이 위에 바로 칠하면 도막 아래에서 재발하기 쉬우므로, 곰팡이를 먼저 제거하고 벽을 완전히 말린 뒤 결로·누수 같은 원인을 잡고 나서 도장하세요. 곰팡이 방지 기능성 도료를 쓰더라도 제거·건조가 선행돼야 한다는 것이 업계 공통 안내입니다.
               </p>
             </div>
@@ -288,7 +288,7 @@ export default function PaintPage() {
                 <span style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent-ink)', minWidth: 24 }}>{s.n}</span>
                 <div>
                   <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{s.t}</p>
-                  <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{s.d}</p>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.d}</p>
                 </div>
               </div>
             ))}
@@ -320,7 +320,7 @@ export default function PaintPage() {
               </ul>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             ※ 비용은 2026년 기준, 온라인 자재몰·시공 플랫폼 통용 범위이며 지역·브랜드·등급에 따라 달라집니다.
           </p>
         </div>
@@ -336,13 +336,13 @@ export default function PaintPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--success)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: 'var(--success)', fontWeight: 700, marginBottom: 6 }}>① 유역환경청 소량 지정폐기물 수거</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.75 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>
                 가정에서 나온 폐페인트·폐락카 등 <strong style={{ color: 'var(--text)' }}>소량 지정폐기물 7종</strong>을 전화 신청으로 방문 수거합니다. 처리비 <strong style={{ color: 'var(--text)' }}>kg당 600원</strong> + 방문 수거비 <strong style={{ color: 'var(--text)' }}>회당 1만~2만원</strong>(지역 안내마다 다름)이며, 지정 접수처로 직접 가져가면 방문비가 면제됩니다(10kg 미만 직접 운반 가능, 위험성이 낮으면 20kg까지). 서울권은 한강유역환경청, 세종권은 금강유역환경청 등 관할 유역환경청에 신청합니다. (서울 중구청·세종시·인천시 안내 기준)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--accent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontWeight: 700, marginBottom: 6 }}>② 서울시 — 특수규격마대 배출</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.75 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>
                 서울시 분리배출 기준은 <strong style={{ color: 'var(--text)' }}>내용물이 남아 있는 페인트·락카 통</strong>을 일반 종량제봉투가 아니라 불연성 폐기물용 <strong style={{ color: 'var(--text)' }}>특수규격마대</strong>로 배출하도록 안내합니다. 폭발·화재 우려가 있는 경우에는 한강유역환경청에 수거를 신청해 별도 처리합니다.
               </p>
             </div>
@@ -367,10 +367,10 @@ export default function PaintPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/interior/wallpaper', icon: '🧱', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
-              { href: '/tools/unit/area',          icon: '🏠', name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',          desc: '길이·면적·무게 등 14종 통합 변환' },
-              { href: '/tools/life/unit-price',    icon: '🏷️', name: '단가 비교 계산기',     desc: '페인트 가성비 단가 비교' },
+              { href: '/tools/interior/wallpaper', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
+              { href: '/tools/unit/area',          name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',          desc: '길이·면적·무게 등 14종 통합 변환' },
+              { href: '/tools/life/unit-price',    name: '단가 비교 계산기',     desc: '페인트 가성비 단가 비교' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -385,9 +385,8 @@ export default function PaintPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

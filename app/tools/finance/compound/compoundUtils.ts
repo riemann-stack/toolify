@@ -193,7 +193,7 @@ export function reverseCalcContribution(input: ReverseInput): ReverseResult | nu
   if (noContrib.finalValue >= input.goal) {
     return {
       requiredMonthly: 0, requiredYearly: 0,
-      feasibility: 'easy', feasibilityLabel: '🟢 추가 적립 불필요',
+      feasibility: 'easy', feasibilityLabel: '추가 적립 불필요',
       feasibilityColor: 'var(--emerald-600)',
       feasibilityNote: '현재 자산만으로 목표 도달 가능 (추가 적립 0)',
     }
@@ -220,19 +220,19 @@ export function reverseCalcContribution(input: ReverseInput): ReverseResult | nu
   let feasibilityColor: string
   let feasibilityNote: string
   if (requiredMonthly < 200_000) {
-    feasibility = 'easy'; feasibilityLabel = '🟢 매우 합리적'
+    feasibility = 'easy'; feasibilityLabel = '매우 합리적'
     feasibilityColor = 'var(--emerald-600)'
     feasibilityNote = '월 소득의 5% 미만 수준 — 충분히 도달 가능'
   } else if (requiredMonthly < 600_000) {
-    feasibility = 'reasonable'; feasibilityLabel = '🔵 합리적'
+    feasibility = 'reasonable'; feasibilityLabel = '합리적'
     feasibilityColor = 'var(--cyan-600)'
     feasibilityNote = '월 소득의 10~15% 수준 — 일반 직장인 가능'
   } else if (requiredMonthly < 1_500_000) {
-    feasibility = 'tight'; feasibilityLabel = '🟡 도전적'
+    feasibility = 'tight'; feasibilityLabel = '도전적'
     feasibilityColor = 'var(--yellow-700)'
     feasibilityNote = '월 소득의 25% 이상 — 검토 필요'
   } else {
-    feasibility = 'unrealistic'; feasibilityLabel = '🔴 비현실적'
+    feasibility = 'unrealistic'; feasibilityLabel = '비현실적'
     feasibilityColor = 'var(--red-600)'
     feasibilityNote = '월 소득 50%+ — 기간 늘리거나 목표 조정 권장'
   }

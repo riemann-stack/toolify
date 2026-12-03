@@ -39,7 +39,7 @@ const GOAL_ROWS = ([[1e8, 10, 7], [1e8, 20, 7], [3e8, 20, 7], [5e8, 30, 7], [1e9
   const r = reverseCalcContribution({ goal, principal: 0, years, annualRate: rate, contributionFreqId: 'monthly', compoundFreqId: 'monthly' })
   const monthly = r?.requiredMonthly ?? 0
   const paid = monthly * 12 * years
-  return { goal, years, rate, monthly, paid, label: r?.feasibilityLabel.replace(/^\S+\s/, '') ?? '' }
+  return { goal, years, rate, monthly, paid, label: r?.feasibilityLabel ?? '' }
 })
 
 /** 인플레이션 — 30년 뒤 명목 1억·10억의 오늘 구매력 */
@@ -156,33 +156,33 @@ export default function CompoundPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>거치식 복리 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>거치식 복리 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '16px', color: 'var(--text)', marginBottom: '8px' }}>
                 FV = PV × (1 + r)ⁿ
               </p>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 FV = 미래 가치(Future Value) · PV = 현재 원금(Present Value)<br />
                 r = 복리 주기당 이율(월복리면 연 수익률 ÷ 12) · n = 복리 횟수(월복리면 개월 수)
               </div>
             </div>
 
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>적립식 복리 공식 (매월 초 납입)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>적립식 복리 공식 (매월 초 납입)</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '16px', color: 'var(--text)', marginBottom: '8px' }}>
                 FV = PMT × [(1 + r)ⁿ − 1] ÷ r × (1 + r)
               </p>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 PMT = 매월 납입금(Payment) · r = 월 이율(연 수익률 ÷ 12) · n = 총 납입 횟수(월 수)<br />
                 마지막 × (1 + r)을 빼면 월말 납입(기말) 공식 — 같은 조건에서 한 달치 이자만큼 적게 나옵니다.
               </div>
             </div>
 
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>실질 수익률 — Fisher 공식</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent-ink)', letterSpacing: '0.06em', marginBottom: '10px', fontWeight: 700 }}>실질 수익률 — Fisher 공식</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '16px', color: 'var(--text)', marginBottom: '8px' }}>
                 r_real = (1 + r_nominal) / (1 + π) − 1
               </p>
-              <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.9 }}>
+              <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9 }}>
                 r_real = 실질 수익률 · r_nominal = 명목 수익률 · π = 물가 상승률(인플레이션)
               </div>
             </div>
@@ -319,7 +319,7 @@ export default function CompoundPage() {
                     <th scope="row" style={TDL}>{row[0]}</th>
                     <td style={{ ...TD, textAlign: 'center', fontWeight: 700 }}>{row[1]}</td>
                     <td style={TD}>{row[2]}</td>
-                    <td style={{ ...TD, textAlign: 'left', color: 'var(--muted)', fontSize: 12, lineHeight: 1.6, whiteSpace: 'normal' }}>{row[3]}</td>
+                    <td style={{ ...TD, textAlign: 'left', color: 'var(--muted)', fontSize: 13, lineHeight: 1.6, whiteSpace: 'normal' }}>{row[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -387,7 +387,7 @@ export default function CompoundPage() {
               <div key={sc.name} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${sc.color}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, marginBottom: 6 }}>{sc.name}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginBottom: 4 }}>{sc.desc}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{sc.warn}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{sc.warn}</p>
               </div>
             ))}
           </div>
@@ -441,20 +441,19 @@ export default function CompoundPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/salary',   icon: '💰', name: '연봉 실수령액 계산기', desc: '매월 얼마를 투자할 수 있는지 확인' },
-              { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',      desc: '대출 상환 vs 투자, 어느 쪽이 유리?' },
-              { href: '/tools/finance/stock',    icon: '📉', name: '주식 물타기 계산기',   desc: '추가 매수 시 평단가 시뮬레이션' },
-              { href: '/tools/life/dutch',       icon: '🍻', name: '더치페이 계산기',     desc: '여러 명이 모은 자금 정산' },
+              { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '매월 얼마를 투자할 수 있는지 확인' },
+              { href: '/tools/finance/loan',     name: '대출이자 계산기',      desc: '대출 상환 vs 투자, 어느 쪽이 유리?' },
+              { href: '/tools/finance/stock',    name: '주식 물타기 계산기',   desc: '추가 매수 시 평단가 시뮬레이션' },
+              { href: '/tools/life/dutch',       name: '더치페이 계산기',     desc: '여러 명이 모은 자금 정산' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

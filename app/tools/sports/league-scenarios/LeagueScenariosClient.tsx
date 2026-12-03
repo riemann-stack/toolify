@@ -4,6 +4,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { useInitialTab } from '@/components/useInitialTab'
 import s from './league-scenarios.module.css'
 import {
@@ -13,6 +14,7 @@ import {
 import {
   COMPETITIONS, getCompetition, CRITERION_LABEL,
 } from './tiebreakers'
+import ResultBand from '@/components/ResultBand'
 
 /* ── 탭 ── 'scenarios'(기본) = 조별·잔여 경기 경우의 수 / 'season' = 시즌 승점 예측(구 /tools/sports/football-points 301 목적지) */
 type Tab = 'scenarios' | 'season'
@@ -301,11 +303,11 @@ export default function LeagueScenariosClient() {
   const shareText = useMemo(() => {
     if (result.tooMany) return ''
     const lines: string[] = []
-    lines.push(`⚽ ${result.focusName} ${advanceLabel} 경우의 수 (${competition.name})`)
+    lines.push(`${result.focusName} ${advanceLabel} 경우의 수 (${competition.name})`)
     lines.push(`진출 확정 ${result.advanceCount} / 전체 ${result.total}가지` +
       (result.undeterminedCount > 0 ? ` · 갈림 ${result.undeterminedCount}가지` : '') +
       (result.thirdPlaceCount > 0 ? ` · 조 ${advance + 1}위(타 조 비교) ${result.thirdPlaceCount}가지` : ''))
-    lines.push(result.selfAdvancePossible ? '자력 진출 가능 ✅' : '자력 진출 불가(타 경기 결과 필요)')
+    lines.push(result.selfAdvancePossible ? '자력 진출 가능 ✓' : '자력 진출 불가(타 경기 결과 필요)')
     const adv = result.selfPaths.filter((p) => p.verdict === 'always_advance')
     if (adv.length > 0 && adv[0].ownMatches.length > 0) {
       const words = adv.map((p) =>
@@ -360,7 +362,6 @@ export default function LeagueScenariosClient() {
       <div className={s.panel} hidden={tab !== 'scenarios'}>
         {/* ── 대회 프리셋 ── */}
         <div className={s.card}>
-          <span className={s.cardLabel}>대회 / 순위 규칙</span>
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="ls-preset">대회 프리셋</label>
             <select
@@ -374,32 +375,38 @@ export default function LeagueScenariosClient() {
               ))}
             </select>
           </div>
-          <div className={s.presetNote}>
-            <div>{competition.note}</div>
-            <div className={s.orderChips} aria-label="동점 시 순위 결정 순서">
-              {competition.order.map((k, i) => (
-                <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  {i > 0 && <span className={s.orderArrow} aria-hidden>›</span>}
-                  <span className={s.orderChip}>
-                    <span className={s.orderNum}>{i + 1}</span>
-                    {CRITERION_LABEL[k]}
+          {/* 대회 방식·동점 기준 설명은 접어 둠(휴대폰에서 390px 남짓) — 입력이 아니라 참고 */}
+          <details className={s.ruleFold}>
+            <summary className={s.ruleSummary}>
+              <span>대회 방식 · 동점 시 순위 결정 {competition.order.length}단계</span>
+              <UiIcon name="chev-d" size={16} />
+            </summary>
+            <div className={s.presetNote}>
+              <div>{competition.note}</div>
+              <div className={s.orderChips} aria-label="동점 시 순위 결정 순서">
+                {competition.order.map((k, i) => (
+                  <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    {i > 0 && <span className={s.orderArrow} aria-hidden>›</span>}
+                    <span className={s.orderChip}>
+                      <span className={s.orderNum}>{i + 1}</span>
+                      {CRITERION_LABEL[k]}
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </div>
             </div>
-            {competition.needsHeadToHead && (
-              <div className={s.h2hBadge}>승자승 우선 — 아래 ‘이미 치른 맞대결’ 입력 권장</div>
-            )}
-            {competition.teams > 8 && (
-              <div>이 대회는 {competition.teams}팀이지만 최대 8팀까지 입력할 수 있습니다. 순위 경쟁 중인 팀만 넣고, 진출 자리를 그 팀들 기준으로 맞춰 주세요.</div>
-            )}
-          </div>
-        </div>
+          </details>
+          {competition.needsHeadToHead && (
+            <p className={s.h2hBadge}>승자승 우선 — 아래 ‘이미 치른 맞대결’ 입력 권장</p>
+          )}
+          {competition.teams > 8 && (
+            <p className={s.presetWarn}>이 대회는 {competition.teams}팀이지만 최대 8팀까지 입력할 수 있습니다. 순위 경쟁 중인 팀만 넣고, 진출 자리를 그 팀들 기준으로 맞춰 주세요.</p>
+          )}
 
-        {/* ── 현재 순위표 ── */}
-        <div className={s.card}>
+        {/* ── 현재 순위표 ── 대회·순위표·잔여 경기·진출 조건을 한 카드의 구역으로 */}
+        <div className={s.sec}>
           <span className={s.cardLabel}>현재 순위표</span>
-          <p className={s.cardDesc}>각 팀의 승·무·패·득점·실점을 입력하면 승점·경기수·골득실이 자동 계산됩니다.</p>
+          <p className={s.cardDesc}>승·무·패·득점·실점을 넣으면 승점·골득실은 자동</p>
           <div className={`tableScroll ${s.tableScroll}`}>
             <table className={s.standTable}>
               <thead>
@@ -466,9 +473,9 @@ export default function LeagueScenariosClient() {
         </div>
 
         {/* ── 잔여 경기 ── */}
-        <div className={s.card}>
+        <div className={s.sec}>
           <span className={s.cardLabel}>잔여 경기 (아직 안 치른 경기)</span>
-          <p className={s.cardDesc}>남은 경기의 홈·원정 팀을 고르세요. 이 경기들의 승/무/패 조합을 모두 따져 경우의 수를 계산합니다.</p>
+          <p className={s.cardDesc}>홈·원정을 고르면 승/무/패 조합을 모두 따집니다</p>
           {remaining.map((m, i) => (
             <div className={s.matchRow} key={i}>
               <select
@@ -504,8 +511,7 @@ export default function LeagueScenariosClient() {
         </div>
 
         {/* ── 진출 자리 + 관심 팀 ── */}
-        <div className={s.card}>
-          <span className={s.cardLabel}>진출 조건 · 관심 팀</span>
+        <div className={s.sec}>
           <div className={s.twoCol}>
             <div className={s.field}>
               <label className={s.fieldLabel} htmlFor="ls-advance">
@@ -533,6 +539,7 @@ export default function LeagueScenariosClient() {
               </select>
             </div>
           </div>
+        </div>
         </div>
 
         {/* ── 이미 치른 맞대결 (승자승 정확 계산용) ── */}
@@ -596,7 +603,55 @@ export default function LeagueScenariosClient() {
           </div>
         ) : (
           <>
-            {/* 관심 팀 시나리오 카드 */}
+            {/* 요약 히어로 */}
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+                <p className={s.heroTop}>{result.focusName} 진출 확정 경우의 수</p>
+                <p className={s.heroNum}>
+                  <RollingNumber value={String(result.advanceCount)} />
+                  <span className={s.heroNumSep}>/</span>
+                  <span className={s.heroDen}><RollingNumber value={String(result.total)} /></span>
+                  <span className={s.heroUnit}>가지</span>
+                </p>
+                <div className={s.heroBadges}>
+                  <span className={`${s.badge} ${result.selfAdvancePossible ? s.badgeOk : ''}`}>
+                    {result.selfAdvancePossible ? '자력 진출 가능' : '자력 진출 불가'}
+                  </span>
+                  {result.eliminatedCount > 0 && (
+                    <span className={s.badge}>탈락 {result.eliminatedCount}가지</span>
+                  )}
+                  {result.undeterminedCount > 0 && (
+                    <span className={`${s.badge} ${s.badgeWarn}`}>경계서 갈림 {result.undeterminedCount}가지</span>
+                  )}
+                  {result.thirdPlaceCount > 0 && (
+                    <span className={`${s.badge} ${s.badgeWarn}`}>조 {advance + 1}위 {result.thirdPlaceCount}가지</span>
+                  )}
+                </div>
+                {result.thirdPlaceCount > 0 && (
+                  <p className={s.heroAux}>
+                    {result.thirdPlaceCount}가지는 조 {advance + 1}위로 끝나며, 다른 조 {advance + 1}위들과 성적을 비교해 진출 여부가 정해집니다(이 도구는 타 조 비교를 계산하지 않음).
+                  </p>
+                )}
+                {result.undeterminedCount > 0 && (
+                  <p className={s.heroAux}>
+                    {result.undeterminedCount}가지는 승점이 같아 골득실·승자승 등 세부 기준에 따라 진출이 갈립니다.
+                  </p>
+                )}
+  
+                {/* 진출 확률(참고) */}
+                <div className={s.probBox}>
+                  <div className={s.probRow}>
+                    <span className={s.probLabel}>진출 확률(참고)</span>
+                    <span className={s.probVal}>{probPct}%</span>
+                  </div>
+                  <p className={s.probWarn}>
+                    모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
+                  </p>
+                </div>
+              </div>
+            </ResultBand>
+
+            {/* 관심 팀 시나리오 카드 — 주 결과(경우의 수) 다음에: 경기 조합마다 한 줄이라 앞에 두면 결과가 화면 아래로 밀림 */}
             {validRemaining.length > 0 && (
               <div className={s.focusCard}>
                 <p className={s.focusTitle}>{result.focusName} {advanceLabel} 시나리오</p>
@@ -605,52 +660,6 @@ export default function LeagueScenariosClient() {
                 ))}
               </div>
             )}
-
-            {/* 요약 히어로 */}
-            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-              <p className={s.heroTop}>{result.focusName} 진출 확정 경우의 수</p>
-              <p className={s.heroNum}>
-                <RollingNumber value={String(result.advanceCount)} />
-                <span className={s.heroNumSep}>/</span>
-                <span className={s.heroDen}><RollingNumber value={String(result.total)} /></span>
-                <span className={s.heroUnit}>가지</span>
-              </p>
-              <div className={s.heroBadges}>
-                <span className={`${s.badge} ${result.selfAdvancePossible ? s.badgeOk : ''}`}>
-                  {result.selfAdvancePossible ? '자력 진출 가능' : '자력 진출 불가'}
-                </span>
-                {result.eliminatedCount > 0 && (
-                  <span className={s.badge}>탈락 {result.eliminatedCount}가지</span>
-                )}
-                {result.undeterminedCount > 0 && (
-                  <span className={`${s.badge} ${s.badgeWarn}`}>경계서 갈림 {result.undeterminedCount}가지</span>
-                )}
-                {result.thirdPlaceCount > 0 && (
-                  <span className={`${s.badge} ${s.badgeWarn}`}>조 {advance + 1}위 {result.thirdPlaceCount}가지</span>
-                )}
-              </div>
-              {result.thirdPlaceCount > 0 && (
-                <p className={s.heroAux}>
-                  {result.thirdPlaceCount}가지는 조 {advance + 1}위로 끝나며, 다른 조 {advance + 1}위들과 성적을 비교해 진출 여부가 정해집니다(이 도구는 타 조 비교를 계산하지 않음).
-                </p>
-              )}
-              {result.undeterminedCount > 0 && (
-                <p className={s.heroAux}>
-                  {result.undeterminedCount}가지는 승점이 같아 골득실·승자승 등 세부 기준에 따라 진출이 갈립니다.
-                </p>
-              )}
-
-              {/* 진출 확률(참고) */}
-              <div className={s.probBox}>
-                <div className={s.probRow}>
-                  <span className={s.probLabel}>진출 확률(참고)</span>
-                  <span className={s.probVal}>{probPct}%</span>
-                </div>
-                <p className={s.probWarn}>
-                  ⚠️ 모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
-                </p>
-              </div>
-            </div>
 
             {/* 전체 시나리오 표 */}
             {validRemaining.length > 0 && (
@@ -683,12 +692,12 @@ export default function LeagueScenariosClient() {
                             <td className={s.cellOther}>{other.length > 0 ? other.join(' · ') : '—'}</td>
                             <td className={s.cellRank}>{rank}</td>
                             <td>
-                              {c.focusStatus === 'advance' && <span className={s.statusAdv}>✅ 진출</span>}
-                              {c.focusStatus === 'eliminated' && <span className={s.statusElim}>❌ 탈락</span>}
-                              {c.focusStatus === 'thirdPlace' && <span className={s.statusUnd}>🔶 {advance + 1}위 — 타 조 성적에 따라 진출 가능</span>}
+                              {c.focusStatus === 'advance' && <span className={s.statusAdv}>✓ 진출</span>}
+                              {c.focusStatus === 'eliminated' && <span className={s.statusElim}>✕ 탈락</span>}
+                              {c.focusStatus === 'thirdPlace' && <span className={s.statusUnd}>{advance + 1}위 — 타 조 성적에 따라 진출 가능</span>}
                               {c.focusStatus === 'undetermined' && (
                                 <span className={s.statusUnd}>
-                                  🔶 {c.undeterminedBy ? `${CRITERION_LABEL[c.undeterminedBy]}에 따라 갈림` : '세부 기준에 따라 갈림'}
+                                  {c.undeterminedBy ? `${CRITERION_LABEL[c.undeterminedBy]}에 따라 갈림` : '세부 기준에 따라 갈림'}
                                 </span>
                               )}
                             </td>
@@ -742,21 +751,21 @@ function SelfPathRow({ path, focusId, nameOf, advance }: { path: SelfPath; focus
 
   const advRatio = `${path.advanceCount}/${path.total}`
   let rowClass = s.pathRow
-  let icon = '🔶'
+  let icon = '△'
   let verdict: React.ReactNode
   if (path.verdict === 'always_advance') {
     rowClass += ` ${s.pathAdvance}`
-    icon = '✅'
+    icon = '✓'
     verdict = <>다른 경기 결과와 무관하게 <strong>진출 확정</strong><span className={s.selfTag}>자력</span></>
   } else if (path.verdict === 'always_eliminated') {
     rowClass += ` ${s.pathElim}`
-    icon = '❌'
+    icon = '✕'
     verdict = <>다른 경기 결과와 무관하게 <strong>탈락</strong></>
   } else if (path.verdict === 'always_third') {
-    icon = '🔶'
+    icon = '△'
     verdict = <>다른 경기 결과와 무관하게 <strong>조 {advance + 1}위 확정</strong> — 다른 조 {advance + 1}위들과 성적을 비교해 진출이 정해집니다</>
   } else {
-    icon = '🔶'
+    icon = '△'
     verdict = <>다른 경기 결과에 따라 갈림 — {advRatio} 조합에서 진출{path.undeterminedCount > 0 ? `, ${path.undeterminedCount}가지는 골득실·승자승서 갈림` : ''}{path.thirdPlaceCount > 0 ? `, ${path.thirdPlaceCount}가지는 조 ${advance + 1}위(타 조 비교)` : ''}<span className={s.depTag}>타력</span></>
   }
 

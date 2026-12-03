@@ -48,6 +48,15 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
+/* 휴대폰 — 카드 여백·구역 간격 줄임 (2026-12) */
+@media (max-width: 640px) {
+  .wrap { gap: 14px; }
+  .panel { gap: 20px; padding: 16px 14px; }
+}
+/* 접는 칸(ui-opts) — 패널 안 간격에 맞춤 */
+.opts { margin-top: 0; }
+section > .opts { margin-top: 10px; }
+.dedBody { padding-top: 14px; }
 
 /* 라벨 */
 .label {
@@ -135,9 +144,10 @@
   gap: 6px;
   margin-top: 10px;
 }
+/* 휴대폰: 빠른 금액은 가로로 밀어 보는 한 줄 (넘친 칩은 이 칸 안에서만 가려짐) */
 @media (max-width: 600px) {
-  .quickChips { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-  .quickChips::-webkit-scrollbar { display: none; }
+  .chipScroll { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .chipScroll::-webkit-scrollbar { display: none; }
 }
 .quickChip {
   background: var(--bg3);
@@ -160,7 +170,8 @@
 .pillRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill {
   flex: 1;
-  min-width: 130px;
+  min-width: 0;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -208,7 +219,8 @@
   color: var(--text);
   font-family: var(--font-sans);
 }
-.checkLabel input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.checkLabel input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+.checkSub, .rowSub { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .numberRow {
   display: grid;
   grid-template-columns: 1fr auto auto;
@@ -217,6 +229,7 @@
   margin-bottom: 8px;
 }
 .numberRow label {
+  min-width: 0;
   font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -256,6 +269,9 @@
 
 @media (max-width: 640px) {
   .amountInput, .smallNumber, .midInput, .select { font-size: 16px; }
+  .midInput { width: 120px; }
+  /* 두 칸 고르기 — 360px에서 '단순경비율 (64.1%)'(15px ≈ 126px)가 한 줄에 들게 */
+  .pill { padding: 10px 6px; }
 }
 
 /* 결과 메인 */

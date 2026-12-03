@@ -7,16 +7,15 @@ export type RoofType = 'gable' | 'hip' | 'shed' | 'flat' | 'paljak'
 export interface RoofMeta {
   key: RoofType
   label: string
-  emoji: string
   desc: string
 }
 
 export const ROOF_TYPES: RoofMeta[] = [
-  { key: 'gable',   label: '박공지붕', emoji: '🔺', desc: '두 사면(맞배) — 가장 흔함 (단독주택)' },
-  { key: 'hip',     label: '모임지붕', emoji: '🏔️', desc: '4사면 — 전원주택·풍압 강함' },
-  { key: 'shed',    label: '외쪽지붕', emoji: '📐', desc: '한 사면 — 창고·증축' },
-  { key: 'flat',    label: '평지붕',   emoji: '🟦', desc: '거의 평면 — 옥상·방수' },
-  { key: 'paljak',  label: '팔작지붕', emoji: '🏯', desc: '한옥 — 모임지붕 위에 박공면, 처마 깊음' },
+  { key: 'gable',   label: '박공지붕', desc: '두 사면(맞배) — 가장 흔함 (단독주택)' },
+  { key: 'hip',     label: '모임지붕', desc: '4사면 — 전원주택·풍압 강함' },
+  { key: 'shed',    label: '외쪽지붕', desc: '한 사면 — 창고·증축' },
+  { key: 'flat',    label: '평지붕',   desc: '거의 평면 — 옥상·방수' },
+  { key: 'paljak',  label: '팔작지붕', desc: '한옥 — 모임지붕 위에 박공면, 처마 깊음' },
 ]
 
 // ── 단위 변환 ──────────────────────────
@@ -122,7 +121,6 @@ export function calcRoof(input: RoofInput): RoofResult {
 export interface RoofMaterial {
   key: string
   name: string
-  emoji: string
   category: '지붕재' | '방수재' | '특수'
   priceMin: number    // 원/㎡
   priceMax: number    // 원/㎡
@@ -131,22 +129,22 @@ export interface RoofMaterial {
 
 export const ROOF_MATERIALS: RoofMaterial[] = [
   // 지붕재
-  { key: 'shingle',    name: '아스팔트 슁글',  emoji: '🟫', category: '지붕재',
+  { key: 'shingle',    name: '아스팔트 슁글',  category: '지붕재',
     priceMin: 30000, priceMax: 50000, note: '가장 흔함 · 시공 단순 · 제품군별 장기 보증 상품' },
-  { key: 'cementTile', name: '시멘트 기와',    emoji: '🟧', category: '지붕재',
+  { key: 'cementTile', name: '시멘트 기와',    category: '지붕재',
     priceMin: 25000, priceMax: 45000, note: '내구성 ↑ · 무거움 · 점토보다 저렴' },
-  { key: 'metalPanel', name: '금속 패널 (칼라강판·리얼징크)', emoji: '⬜', category: '지붕재',
+  { key: 'metalPanel', name: '금속 패널 (칼라강판·리얼징크)', category: '지붕재',
     priceMin: 40000, priceMax: 120000, note: '칼라강판(저가)~리얼징크(고가) · 경량·내구성 ↑ · 단열 약함' },
-  { key: 'clayTile',   name: '점토 기와',      emoji: '🟦', category: '지붕재',
+  { key: 'clayTile',   name: '점토 기와',      category: '지붕재',
     priceMin: 60000, priceMax: 130000, note: '한옥 전통 · 자연 단열 · 무거움 · 구조 보강 필요' },
-  { key: 'polycarb',   name: '폴리카보네이트', emoji: '⚫', category: '특수',
+  { key: 'polycarb',   name: '폴리카보네이트', category: '특수',
     priceMin: 30000, priceMax: 70000, note: '투명 · 베란다·테라스용' },
   // 방수재 (평지붕)
-  { key: 'urethane',   name: '우레탄 도막 방수', emoji: '🌫️', category: '방수재',
+  { key: 'urethane',   name: '우레탄 도막 방수', category: '방수재',
     priceMin: 25000, priceMax: 50000, note: '평지붕 표준 · 5~10년 주기' },
-  { key: 'sheet',      name: '시트 방수',      emoji: '🟧', category: '방수재',
+  { key: 'sheet',      name: '시트 방수',      category: '방수재',
     priceMin: 30000, priceMax: 60000, note: '내구성 ↑ · 시공 까다로움' },
-  { key: 'asphalt',    name: '아스팔트 방수',  emoji: '⚫', category: '방수재',
+  { key: 'asphalt',    name: '아스팔트 방수',  category: '방수재',
     priceMin: 20000, priceMax: 40000, note: '저렴 · 냄새 · 환기 필수' },
 ]
 

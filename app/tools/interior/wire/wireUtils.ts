@@ -70,16 +70,15 @@ export interface WireKindMeta {
   tempC: number
   factor: number   // HIV 대비 허용전류 보정 계수
   use: string
-  emoji: string
 }
 
 export const WIRE_KINDS: WireKindMeta[] = [
-  { id: 'hiv',  label: 'HIV (내열비닐절연전선)',     std: 'KS C IEC 60227-3', tempC: 70, factor: 1.00, use: '옥내 일반·콘센트·조명 (한국 표준)',  emoji: '🟦' },
-  { id: 'iv',   label: 'IV (절연전선, 구형)',        std: 'KS C 3303',         tempC: 60, factor: 0.85, use: '옛 옥내 배선 (HIV로 교체 권장)',     emoji: '⬜' },
-  { id: 'vct',  label: 'VCT (캡타이어 케이블)',      std: 'KS C IEC 60245-4', tempC: 60, factor: 0.90, use: '이동·노출·가전·작업등',             emoji: '🟧' },
-  { id: 'fcv',  label: 'F-CV (가교폴리에틸렌)',      std: 'KS C IEC 60502',    tempC: 90, factor: 1.20, use: '옥외·매설·고압 케이블',             emoji: '🟩' },
-  { id: 'kiv',  label: 'KIV (제어용)',               std: 'KS C 3340',         tempC: 70, factor: 0.95, use: '분전반 내부·제어 회로',             emoji: '🟫' },
-  { id: 'frcv', label: 'FR-CV (난연)',              std: 'KS C IEC 60332',    tempC: 90, factor: 1.20, use: '소방·통신·공동주택·아파트 간선',     emoji: '🟥' },
+  { id: 'hiv',  label: 'HIV (내열비닐절연전선)',     std: 'KS C IEC 60227-3', tempC: 70, factor: 1.00, use: '옥내 일반·콘센트·조명 (한국 표준)' },
+  { id: 'iv',   label: 'IV (절연전선, 구형)',        std: 'KS C 3303',         tempC: 60, factor: 0.85, use: '옛 옥내 배선 (HIV로 교체 권장)' },
+  { id: 'vct',  label: 'VCT (캡타이어 케이블)',      std: 'KS C IEC 60245-4', tempC: 60, factor: 0.90, use: '이동·노출·가전·작업등' },
+  { id: 'fcv',  label: 'F-CV (가교폴리에틸렌)',      std: 'KS C IEC 60502',    tempC: 90, factor: 1.20, use: '옥외·매설·고압 케이블' },
+  { id: 'kiv',  label: 'KIV (제어용)',               std: 'KS C 3340',         tempC: 70, factor: 0.95, use: '분전반 내부·제어 회로' },
+  { id: 'frcv', label: 'FR-CV (난연)',              std: 'KS C IEC 60332',    tempC: 90, factor: 1.20, use: '소방·통신·공동주택·아파트 간선' },
 ]
 
 export const getWireKind = (id: WireKind) => WIRE_KINDS.find((w) => w.id === id)!
@@ -100,10 +99,10 @@ export const TEMP_FACTOR: Record<number, number> = {
 }
 
 /* 부하 종류 → 역률 */
-export const LOAD_PF: Record<LoadType, { pf: number; label: string; emoji: string }> = {
-  heater: { pf: 1.00, label: '전열·인덕션·EV·조명',  emoji: '🔥' },   // PFC 인덕션 역률 ≈0.95~1.0
-  mixed:  { pf: 0.85, label: '혼합·콘센트·일반', emoji: '🔌' },
-  motor:  { pf: 0.80, label: '모터·인버터·펌프', emoji: '⚙️' },
+export const LOAD_PF: Record<LoadType, { pf: number; label: string; }> = {
+  heater: { pf: 1.00, label: '전열·인덕션·EV·조명' },   // PFC 인덕션 역률 ≈0.95~1.0
+  mixed:  { pf: 0.85, label: '혼합·콘센트·일반' },
+  motor:  { pf: 0.80, label: '모터·인버터·펌프' },
 }
 
 /* 권장 전압강하율 (%) */
@@ -280,7 +279,6 @@ export function breakerToSizes(
 
 export interface AppliancePreset {
   id: string
-  emoji: string
   label: string
   powerW: number
   voltage: Voltage
@@ -292,18 +290,18 @@ export interface AppliancePreset {
 }
 
 export const APPLIANCES: AppliancePreset[] = [
-  { id: 'ac15',   emoji: '🌬️', label: '에어컨 1.5RT (1.8kW)',     powerW: 1800, voltage: 220, phase: 'single', load: 'motor',  sq: 2.5, breaker: 15 },
-  { id: 'ac30',   emoji: '🌬️', label: '에어컨 3RT (3.5kW)',        powerW: 3500, voltage: 220, phase: 'single', load: 'motor',  sq: 4,   breaker: 20 },
-  { id: 'ac70',   emoji: '🌬️', label: '시스템 에어컨 7kW',         powerW: 7000, voltage: 220, phase: 'single', load: 'motor',  sq: 6,   breaker: 40 },
-  { id: 'ind1',   emoji: '🍳',  label: '인덕션 1구 (1.8kW)',         powerW: 1800, voltage: 220, phase: 'single', load: 'heater', sq: 2.5, breaker: 15 },
-  { id: 'ind3',   emoji: '🍳',  label: '인덕션 3구 (7kW)',           powerW: 7000, voltage: 220, phase: 'single', load: 'heater', sq: 6,   breaker: 40, note: '단독 분기 + 누전차단기 필수' },
-  { id: 'water',  emoji: '🔥',  label: '전기온수기 5kW',             powerW: 5000, voltage: 220, phase: 'single', load: 'heater', sq: 4,   breaker: 30 },
-  { id: 'ev7',    emoji: '🚗',  label: 'EV 완속 충전기 7kW ⭐',      powerW: 7000, voltage: 220, phase: 'single', load: 'heater', sq: 6,   breaker: 40, note: '한전 신청·완속 충전기 표준' },
-  { id: 'ev11',   emoji: '🚗',  label: 'EV 완속 11kW (삼상)',        powerW: 11000, voltage: 380, phase: 'three',  load: 'heater', sq: 4,   breaker: 20 },
-  { id: 'ev22',   emoji: '🚗',  label: 'EV 22kW (삼상)',             powerW: 22000, voltage: 380, phase: 'three',  load: 'heater', sq: 6,   breaker: 40 },
-  { id: 'cmp',    emoji: '🏕️', label: '캠핑 인버터 1500W (DC)',     powerW: 1500, voltage: 220, phase: 'single', load: 'mixed',  sq: 1.5, breaker: 10, note: '배터리 측은 12V·130A 별도 계산' },
-  { id: 'pc',     emoji: '💻',  label: '데스크탑 PC 500W',           powerW: 500,  voltage: 220, phase: 'single', load: 'mixed',  sq: 1.5, breaker: 15 },
-  { id: 'office', emoji: '🖥️', label: '사무실 콘센트 2kW',          powerW: 2000, voltage: 220, phase: 'single', load: 'mixed',  sq: 2.5, breaker: 15 },
+  { id: 'ac15',   label: '에어컨 1.5RT (1.8kW)',     powerW: 1800, voltage: 220, phase: 'single', load: 'motor',  sq: 2.5, breaker: 15 },
+  { id: 'ac30',   label: '에어컨 3RT (3.5kW)',        powerW: 3500, voltage: 220, phase: 'single', load: 'motor',  sq: 4,   breaker: 20 },
+  { id: 'ac70',   label: '시스템 에어컨 7kW',         powerW: 7000, voltage: 220, phase: 'single', load: 'motor',  sq: 6,   breaker: 40 },
+  { id: 'ind1',   label: '인덕션 1구 (1.8kW)',         powerW: 1800, voltage: 220, phase: 'single', load: 'heater', sq: 2.5, breaker: 15 },
+  { id: 'ind3',   label: '인덕션 3구 (7kW)',           powerW: 7000, voltage: 220, phase: 'single', load: 'heater', sq: 6,   breaker: 40, note: '단독 분기 + 누전차단기 필수' },
+  { id: 'water',  label: '전기온수기 5kW',             powerW: 5000, voltage: 220, phase: 'single', load: 'heater', sq: 4,   breaker: 30 },
+  { id: 'ev7',    label: 'EV 완속 충전기 7kW ⭐',      powerW: 7000, voltage: 220, phase: 'single', load: 'heater', sq: 6,   breaker: 40, note: '한전 신청·완속 충전기 표준' },
+  { id: 'ev11',   label: 'EV 완속 11kW (삼상)',        powerW: 11000, voltage: 380, phase: 'three',  load: 'heater', sq: 4,   breaker: 20 },
+  { id: 'ev22',   label: 'EV 22kW (삼상)',             powerW: 22000, voltage: 380, phase: 'three',  load: 'heater', sq: 6,   breaker: 40 },
+  { id: 'cmp',    label: '캠핑 인버터 1500W (DC)',     powerW: 1500, voltage: 220, phase: 'single', load: 'mixed',  sq: 1.5, breaker: 10, note: '배터리 측은 12V·130A 별도 계산' },
+  { id: 'pc',     label: '데스크탑 PC 500W',           powerW: 500,  voltage: 220, phase: 'single', load: 'mixed',  sq: 1.5, breaker: 15 },
+  { id: 'office', label: '사무실 콘센트 2kW',          powerW: 2000, voltage: 220, phase: 'single', load: 'mixed',  sq: 2.5, breaker: 15 },
 ]
 
 /* ─────────────────────────────────────────────

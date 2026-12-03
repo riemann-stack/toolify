@@ -57,7 +57,7 @@ function diagnoseMadeleine(r: Partial<Record<IngredientKey, number>>): Diagnosis
 
   if ((r.bakingPowder ?? 0) > 4) warnings.push({
     ingredient: '베이킹파우더',
-    message: '⚠️ 베이킹파우더 과다. 쓴맛·금속 맛 가능. 3% 권장.',
+    message: '베이킹파우더 과다. 쓴맛·금속 맛 가능. 3% 권장.',
     severity: 'warning',
   })
 
@@ -77,9 +77,9 @@ function diagnoseMadeleine(r: Partial<Record<IngredientKey, number>>): Diagnosis
     desc: (r.butter ?? 0) > 105 ? '진한 풍미' : '균형',
   })
 
-  if ((r.honey ?? 0) < 5) recommendations.push('💡 꿀 5~10% 추가 시 촉촉함·풍미 ↑')
-  if ((r.bakingPowder ?? 0) < 2) recommendations.push('💡 베이킹파우더 2~3% 권장 (배꼽 형성)')
-  recommendations.push('💡 반죽 후 냉장 30분 휴지 → 마들렌 배꼽 형성에 유리')
+  if ((r.honey ?? 0) < 5) recommendations.push('꿀 5~10% 추가 시 촉촉함·풍미 ↑')
+  if ((r.bakingPowder ?? 0) < 2) recommendations.push('베이킹파우더 2~3% 권장 (배꼽 형성)')
+  recommendations.push('반죽 후 냉장 30분 휴지 → 마들렌 배꼽 형성에 유리')
 
   return { warnings, predictions, recommendations }
 }
@@ -119,10 +119,10 @@ function diagnosePoundcake(r: Partial<Record<IngredientKey, number>>): Diagnosis
   })
 
   if ((r.sourCream ?? 0) === 0 && (r.milk ?? 0) === 0)
-    recommendations.push('💡 사워크림 +20% 또는 우유 +10% → 촉촉함 ↑')
+    recommendations.push('사워크림 +20% 또는 우유 +10% → 촉촉함 ↑')
   if ((r.bakingPowder ?? 0) > 3)
-    recommendations.push('💡 베이킹파우더는 2% 권장 (1:1:1:1 클래식 기준)')
-  recommendations.push('💡 버터·계란 모두 실온 (18~22°C) → 분리 방지')
+    recommendations.push('베이킹파우더는 2% 권장 (1:1:1:1 클래식 기준)')
+  recommendations.push('버터·계란 모두 실온 (18~22°C) → 분리 방지')
 
   return { warnings, predictions, recommendations }
 }
@@ -172,9 +172,9 @@ function diagnoseCookie(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: totalSugar > 80 ? '강함' : totalSugar < 50 ? '덜 단' : '적당',
   })
 
-  if (butterFlourRatio > 0.7) recommendations.push('💡 냉장 휴지 30분~1시간 권장 (퍼짐 ↓)')
-  if (totalSugar > 80) recommendations.push('💡 단맛 강함 → 소금 0.7% 추가 시 균형')
-  if ((r.bakingSoda ?? 0) > 1.2) recommendations.push('💡 베이킹소다 ↓ → 베이킹파우더로 일부 대체')
+  if (butterFlourRatio > 0.7) recommendations.push('냉장 휴지 30분~1시간 권장 (퍼짐 ↓)')
+  if (totalSugar > 80) recommendations.push('단맛 강함 → 소금 0.7% 추가 시 균형')
+  if ((r.bakingSoda ?? 0) > 1.2) recommendations.push('베이킹소다 ↓ → 베이킹파우더로 일부 대체')
 
   return { warnings, predictions, recommendations }
 }
@@ -193,7 +193,7 @@ function diagnoseMuffin(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     '설탕 ↓. 푸석할 수 있음.'))
   if ((r.bakingPowder ?? 0) > 5) warnings.push({
     ingredient: '베이킹파우더',
-    message: '⚠️ 베이킹파우더 과다. 쓴맛 가능.',
+    message: '베이킹파우더 과다. 쓴맛 가능.',
     severity: 'warning',
   })
 
@@ -213,8 +213,8 @@ function diagnoseMuffin(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: (r.bakingPowder ?? 4) >= 3.5 ? '잘 부풂' : '보통',
   })
 
-  if (liquid < 150) recommendations.push('💡 우유 +10~20% → 촉촉함 ↑')
-  recommendations.push('💡 가루+액체 따로 섞고 합칠 때 10초만 (글루텐 X)')
+  if (liquid < 150) recommendations.push('우유 +10~20% → 촉촉함 ↑')
+  recommendations.push('가루+액체 따로 섞고 합칠 때 10초만 (글루텐 X)')
 
   return { warnings, predictions, recommendations }
 }
@@ -251,9 +251,9 @@ function diagnoseMacaron(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: ap >= 120 && ap <= 135 ? '매끈' : '균열 가능',
   })
 
-  recommendations.push('💡 흰자는 실온 1일 이상 숙성 → 머랭 안정성 ↑')
-  recommendations.push('💡 마카로나주 (반죽 섞기) 30~40회 → 리본 형태')
-  recommendations.push('💡 팬닝 후 실온 30~60분 건조 → 표면 막')
+  recommendations.push('흰자는 실온 1일 이상 숙성 → 머랭 안정성 ↑')
+  recommendations.push('마카로나주 (반죽 섞기) 30~40회 → 리본 형태')
+  recommendations.push('팬닝 후 실온 30~60분 건조 → 표면 막')
 
   return { warnings, predictions, recommendations }
 }
@@ -281,9 +281,9 @@ function diagnoseScone(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: (r.sugar ?? 15) > 20 ? '단 편' : (r.sugar ?? 15) < 12 ? '덜 단' : '적당',
   })
 
-  recommendations.push('💡 버터는 차가운 상태 (5°C 이하)로 콩알 크기로 섞기')
-  recommendations.push('💡 반죽은 최소 → 글루텐 막으면 부서짐 ↓')
-  recommendations.push('💡 굽기 전 윗면에 우유·계란물 → 광택')
+  recommendations.push('버터는 차가운 상태 (5°C 이하)로 콩알 크기로 섞기')
+  recommendations.push('반죽은 최소 → 글루텐 막으면 부서짐 ↓')
+  recommendations.push('굽기 전 윗면에 우유·계란물 → 광택')
 
   return { warnings, predictions, recommendations }
 }
@@ -313,8 +313,8 @@ function diagnoseFinancier(r: Partial<Record<IngredientKey, number>>): Diagnosis
     desc: '균형',
   })
 
-  recommendations.push('💡 버터는 갈색까지 가열 (뵈르 누아제트) → 견과 풍미')
-  recommendations.push('💡 반죽 1일 냉장 숙성 → 풍미 ↑↑')
+  recommendations.push('버터는 갈색까지 가열 (뵈르 누아제트) → 견과 풍미')
+  recommendations.push('반죽 1일 냉장 숙성 → 풍미 ↑↑')
 
   return { warnings, predictions, recommendations }
 }
@@ -344,9 +344,9 @@ function diagnoseCastella(r: Partial<Record<IngredientKey, number>>): Diagnosis 
     desc: '곱고 부드러움',
   })
 
-  recommendations.push('💡 강력분 사용 → 글루텐으로 결 형성')
-  recommendations.push('💡 계란 거품은 따뜻하게 (40°C) → 안정성 ↑')
-  recommendations.push('💡 굽고 식힌 뒤 1일 숙성 → 풍미 ↑·결 안정')
+  recommendations.push('강력분 사용 → 글루텐으로 결 형성')
+  recommendations.push('계란 거품은 따뜻하게 (40°C) → 안정성 ↑')
+  recommendations.push('굽고 식힌 뒤 1일 숙성 → 풍미 ↑·결 안정')
 
   return { warnings, predictions, recommendations }
 }
@@ -375,9 +375,9 @@ function diagnoseBrownie(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: '진함',
   })
 
-  recommendations.push('💡 다크 초콜릿(70%+) 사용 → 진한 풍미')
-  recommendations.push('💡 굽고 충분히 식힌 뒤 자르기 → 깔끔한 단면')
-  if (flour > 45) recommendations.push('💡 fudgy 원하면 밀가루 30~40%까지 ↓')
+  recommendations.push('다크 초콜릿(70%+) 사용 → 진한 풍미')
+  recommendations.push('굽고 충분히 식힌 뒤 자르기 → 깔끔한 단면')
+  if (flour > 45) recommendations.push('fudgy 원하면 밀가루 30~40%까지 ↓')
 
   return { warnings, predictions, recommendations }
 }
@@ -408,9 +408,9 @@ function diagnoseCustard(r: Partial<Record<IngredientKey, number>>): Diagnosis {
     desc: '진함',
   })
 
-  recommendations.push('💡 우유 데울 때 끓이지 말고 김 올라올 정도까지')
-  recommendations.push('💡 노른자에 설탕·전분 먼저 섞고, 따뜻한 우유 천천히 부어 템퍼링')
-  recommendations.push('💡 만든 직후 표면에 랩 밀착 → 막 형성 방지')
+  recommendations.push('우유 데울 때 끓이지 말고 김 올라올 정도까지')
+  recommendations.push('노른자에 설탕·전분 먼저 섞고, 따뜻한 우유 천천히 부어 템퍼링')
+  recommendations.push('만든 직후 표면에 랩 밀착 → 막 형성 방지')
 
   return { warnings, predictions, recommendations }
 }
@@ -554,9 +554,9 @@ export function buildRecipeMarkdown(
   ingredientLabel: Record<IngredientKey, string>,
 ): string {
   const lines: string[] = []
-  lines.push(`# ${item.icon} ${item.name}`)
+  lines.push(`# ${item.name}`)
   lines.push('')
-  lines.push(`📊 비율 (${ingredientLabel[base.key]} ${base.amount}g 기준)`)
+  lines.push(`비율 (${ingredientLabel[base.key]} ${base.amount}g 기준)`)
   lines.push('')
   lines.push('| 재료 | 비율 | 무게 |')
   lines.push('|---|---|---|')
@@ -569,11 +569,11 @@ export function buildRecipeMarkdown(
   }
   if (item.bakingTemp) {
     lines.push('')
-    lines.push(`🔥 굽기: ${item.bakingTemp.celsius}°C / ${item.bakingTemp.minutes}분`)
-    if (item.bakingTemp.drying) lines.push(`💨 건조: ${item.bakingTemp.drying}`)
+    lines.push(`굽기: ${item.bakingTemp.celsius}°C / ${item.bakingTemp.minutes}분`)
+    if (item.bakingTemp.drying) lines.push(`건조: ${item.bakingTemp.drying}`)
   }
   lines.push('')
-  lines.push(`📌 ${item.notes}`)
+  lines.push(`${item.notes}`)
   lines.push('')
   lines.push('— youtil.kr / 제과 레시피 계산기')
   return lines.join('\n')

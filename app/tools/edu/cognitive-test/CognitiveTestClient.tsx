@@ -8,6 +8,7 @@ import {
   ROUNDS, REACTION_DELAY_MS, REACTION_GRADES, getReactionGrade, gradeRangeText,
   STROOP_BANDS, DUAL_BANDS, interferenceBand, BAND_LABEL, bandsText, calcTotalScore,
 } from './cognitiveTestUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 상수·데이터
@@ -454,11 +455,11 @@ export default function CognitiveTestClient() {
 
   async function copyShare() {
     const lines = [
-      `🧠 인지 능력 테스트 결과`,
+      `인지 능력 테스트 결과`,
       ``,
-      records.lastReaction !== undefined ? `🚀 반응속도: ${records.lastReaction}ms` : `🚀 반응속도: 미측정`,
-      records.lastStroop   !== undefined ? `🎨 스트룹 간섭: ${fmtSigned(records.lastStroop)}ms` : `🎨 스트룹 간섭: 미측정`,
-      records.lastDual     !== undefined ? `🔄 이중 과제 간섭: ${fmtSigned(records.lastDual)}%` : `🔄 이중 과제 간섭: 미측정`,
+      records.lastReaction !== undefined ? `반응속도: ${records.lastReaction}ms` : `반응속도: 미측정`,
+      records.lastStroop   !== undefined ? `스트룹 간섭: ${fmtSigned(records.lastStroop)}ms` : `스트룹 간섭: 미측정`,
+      records.lastDual     !== undefined ? `이중 과제 간섭: ${fmtSigned(records.lastDual)}%` : `이중 과제 간섭: 미측정`,
       ``,
       totalScore !== null ? `${totalScore.count === 3 ? '종합 점수' : `점수(${totalScore.count}/3개 테스트)`}: ${totalScore.value} / 100` : '',
       `※ 게임형 참고 지표 — 의학 진단 X`,
@@ -508,7 +509,6 @@ export default function CognitiveTestClient() {
         <>
           {rPhase === 'idle' && rTimes.length === 0 && (
             <div className={`${s.card} ${s.startCard}`}>
-              <p style={{ fontSize: 36, marginBottom: 8 }}>🚀</p>
               <p className={s.startTitle}>반응 속도 테스트</p>
               <p className={s.startDesc}>
                 <strong style={{ color: '#FF4444' }}>화면이 빨간색</strong>일 때는 기다리고,
@@ -541,19 +541,19 @@ export default function CognitiveTestClient() {
               )}
               {rPhase === 'waiting' && (
                 <>
-                  <p className={s.stageBigText}>🛑 기다리세요...</p>
+                  <p className={s.stageBigText}>기다리세요...</p>
                   <p className={s.stageSubText}>초록색으로 바뀌면 즉시 클릭</p>
                 </>
               )}
               {rPhase === 'go' && (
                 <>
-                  <p className={s.stageBigText}>⚡ 지금!</p>
+                  <p className={s.stageBigText}>지금!</p>
                   <p className={s.stageSubText}>클릭하세요</p>
                 </>
               )}
               {rPhase === 'early' && (
                 <>
-                  <p className={s.stageBigText}>😅 너무 빨라요!</p>
+                  <p className={s.stageBigText}>너무 빨라요!</p>
                   <p className={s.stageSubText}>(early count: {rEarlyCount}) — 다시 클릭하세요</p>
                 </>
               )}
@@ -571,17 +571,19 @@ export default function CognitiveTestClient() {
             const heroCls = grade.key === 'excellent' ? s.heroSafe : grade.key === 'fast' ? s.heroFast : grade.key === 'avg' ? s.heroAvg : grade.key === 'below' ? s.heroBelow : s.heroSlow
             return (
               <>
-                <div className={`${s.hero} ${heroCls} ui-receipt`} role="status">
-                  <p className={s.heroLead}>평균 반응속도</p>
-                  <div>
-                    <span className={s.heroNum}><RollingNumber value={String(reactionStats.mean)} /></span>
-                    <span className={s.heroUnit}>ms</span>
+                <ResultBand title="테스트 결과" live={false}>
+                  <div className={`${s.hero} ${heroCls} ui-receipt`} role="status">
+                    <p className={s.heroLead}>평균 반응속도</p>
+                    <div>
+                      <span className={s.heroNum}><RollingNumber value={String(reactionStats.mean)} /></span>
+                      <span className={s.heroUnit}>ms</span>
+                    </div>
+                    <p className={s.heroBadge} style={{ background: `color-mix(in srgb, ${grade.color} 13%, transparent)`, color: grade.color }}>
+                      {grade.label}
+                    </p>
+                    <p className={s.heroSub}>{ROUNDS.reaction - 1}회 평균 (연습 1회 제외)</p>
                   </div>
-                  <p className={s.heroBadge} style={{ background: `color-mix(in srgb, ${grade.color} 13%, transparent)`, color: grade.color }}>
-                    {grade.emoji} {grade.label}
-                  </p>
-                  <p className={s.heroSub}>{ROUNDS.reaction - 1}회 평균 (연습 1회 제외)</p>
-                </div>
+                </ResultBand>
 
                 <div className={s.card}>
                   <div className={s.cardLabel}><span>측정 통계</span></div>
@@ -602,7 +604,6 @@ export default function CognitiveTestClient() {
                   <div className={s.gradeList}>
                     {REACTION_GRADES.map(g => (
                       <div key={g.key} className={`${s.gradeRow} ${grade.key === g.key ? s.gradeRowActive : ''}`} style={{ color: g.color }}>
-                        <span className={s.gradeEmoji}>{g.emoji}</span>
                         <span className={s.gradeLabel}>{g.label}</span>
                         <span className={s.gradeRange} style={{ color: g.color }}>{gradeRangeText(g)}</span>
                       </div>
@@ -625,7 +626,6 @@ export default function CognitiveTestClient() {
         <>
           {sPhase === 'idle' && (
             <div className={`${s.card} ${s.startCard}`}>
-              <p style={{ fontSize: 36, marginBottom: 8 }}>🎨</p>
               <p className={s.startTitle}>스트룹 효과 테스트</p>
               <p className={s.startDesc}>
                 글자의 <strong style={{ color: 'var(--red-600)' }}>의미가 아닌</strong> 글자 <strong style={{ color: 'var(--teal-600)' }}>색상</strong>을 선택하세요.
@@ -670,7 +670,7 @@ export default function CognitiveTestClient() {
           {sPhase === 'result' && !stroopStats && stroopAcc && (
             <>
               <div className={s.warnCard} role="status">
-                ⚠️ <strong>유효 응답 부족:</strong> 일치 조건 정답 {stroopAcc.congCorrect}/{stroopAcc.congTotal}개, 불일치 조건 정답 {stroopAcc.incCorrect}/{stroopAcc.incTotal}개라 간섭 시간을 계산할 수 없습니다.
+                <strong>유효 응답 부족:</strong> 일치 조건 정답 {stroopAcc.congCorrect}/{stroopAcc.congTotal}개, 불일치 조건 정답 {stroopAcc.incCorrect}/{stroopAcc.incTotal}개라 간섭 시간을 계산할 수 없습니다.
                 글자의 뜻이 아니라 <strong>글자 색</strong>을 골라 다시 해 보세요.
               </div>
               <div className={s.actionRow}>
@@ -681,21 +681,23 @@ export default function CognitiveTestClient() {
 
           {sPhase === 'result' && stroopStats && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>스트룹 간섭 시간</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtSigned(stroopStats.interference)} /></span>
-                  <span className={s.heroUnit}>ms</span>
+              <ResultBand title="테스트 결과" live={false}>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>스트룹 간섭 시간</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtSigned(stroopStats.interference)} /></span>
+                    <span className={s.heroUnit}>ms</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {stroopStats.interference > 0 ? (
+                      <>불일치 조건이 일치 조건보다 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{stroopStats.interference}ms</strong> 느림</>
+                    ) : (
+                      <>이번 측정에서는 간섭이 거의 나타나지 않았습니다 (조건별 10회라 오차 범위일 수 있어요)</>
+                    )}
+                    <br />이 도구 기준: {bandsText(STROOP_BANDS, 'ms')}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {stroopStats.interference > 0 ? (
-                    <>불일치 조건이 일치 조건보다 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{stroopStats.interference}ms</strong> 느림</>
-                  ) : (
-                    <>이번 측정에서는 간섭이 거의 나타나지 않았습니다 (조건별 10회라 오차 범위일 수 있어요)</>
-                  )}
-                  <br />이 도구 기준: {bandsText(STROOP_BANDS, 'ms')}
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <div className={s.cardLabel}><span>조건별 결과</span></div>
@@ -725,7 +727,7 @@ export default function CognitiveTestClient() {
               </div>
 
               <div className={s.interpretCard}>
-                💡 <strong>스트룹 효과</strong>는 1935년 J.R. Stroop이 발견한 인지 간섭 현상입니다.
+                <strong>스트룹 효과</strong>는 1935년 J.R. Stroop이 발견한 인지 간섭 현상입니다.
                 글자 의미를 읽는 자동 처리가 색상 판단을 방해해 반응이 느려집니다.
                 간섭이 적을수록 선택적 주의력과 실행 기능이 좋다고 알려져 있지만, 이는 임상 검사가 아닌 게임 결과이므로 참고만 하세요.
               </div>
@@ -744,7 +746,6 @@ export default function CognitiveTestClient() {
         <>
           {dPhase === 'idle' && (
             <div className={`${s.card} ${s.startCard}`}>
-              <p style={{ fontSize: 36, marginBottom: 8 }}>🔄</p>
               <p className={s.startTitle}>이중 과제 테스트</p>
               <p className={s.startDesc}>
                 <strong>1단계 (단일):</strong> 숫자가 표시되면 <strong>홀수/짝수</strong> 선택 (5회)
@@ -786,7 +787,7 @@ export default function CognitiveTestClient() {
                     onClick={() => setDDotPressed(true)}
                     disabled={dDotPressed}
                   >
-                    {dDotPressed ? '✓ 빨간 점 감지함' : '🔴 빨간 점 보임'}
+                    {dDotPressed ? '✓ 빨간 점 감지함' : '빨간 점 보임'}
                   </button>
                 )}
                 <p className={s.dualKeyboardHint}>
@@ -806,7 +807,7 @@ export default function CognitiveTestClient() {
           {dPhase === 'result' && !dualStats && dualAcc && (
             <>
               <div className={s.warnCard} role="status">
-                ⚠️ <strong>유효 응답 부족:</strong> 1단계 정답 {dualAcc.singleCorrect}/{dualAcc.singleTotal}개, 2단계 정답 {dualAcc.dualCorrect}/{dualAcc.dualTotal}개라 간섭률을 계산할 수 없습니다.
+                <strong>유효 응답 부족:</strong> 1단계 정답 {dualAcc.singleCorrect}/{dualAcc.singleTotal}개, 2단계 정답 {dualAcc.dualCorrect}/{dualAcc.dualTotal}개라 간섭률을 계산할 수 없습니다.
                 숫자의 홀수·짝수를 정확히 골라 다시 해 보세요.
               </div>
               <div className={s.actionRow}>
@@ -817,21 +818,23 @@ export default function CognitiveTestClient() {
 
           {dPhase === 'result' && dualStats && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>멀티태스킹 간섭률</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtSigned(dualStats.interferencePct)} /></span>
-                  <span className={s.heroUnit}>%</span>
+              <ResultBand title="테스트 결과" live={false}>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>멀티태스킹 간섭률</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtSigned(dualStats.interferencePct)} /></span>
+                    <span className={s.heroUnit}>%</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {dualStats.interferenceMs > 0 ? (
+                      <>이중 과제에서 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{dualStats.interferenceMs}ms ({dualStats.interferencePct}%)</strong> 더 느려짐</>
+                    ) : (
+                      <>이번 측정에서는 이중 과제가 더 느려지지 않았습니다 (1단계 5회가 먼저라 익숙해진 효과일 수 있어요)</>
+                    )}
+                    <br />이 도구 기준: {bandsText(DUAL_BANDS, '%')}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {dualStats.interferenceMs > 0 ? (
-                    <>이중 과제에서 <strong style={{ color: 'var(--teal-600)', fontFamily: 'var(--font-sans)' }}>{dualStats.interferenceMs}ms ({dualStats.interferencePct}%)</strong> 더 느려짐</>
-                  ) : (
-                    <>이번 측정에서는 이중 과제가 더 느려지지 않았습니다 (1단계 5회가 먼저라 익숙해진 효과일 수 있어요)</>
-                  )}
-                  <br />이 도구 기준: {bandsText(DUAL_BANDS, '%')}
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <div className={s.cardLabel}><span>단일 vs 이중 비교</span></div>
@@ -862,7 +865,7 @@ export default function CognitiveTestClient() {
               </div>
 
               <div className={s.interpretCard}>
-                💡 <strong>이중 과제 간섭</strong>은 두 작업을 동시에 수행할 때 인지 자원이 분산되는 정도입니다.
+                <strong>이중 과제 간섭</strong>은 두 작업을 동시에 수행할 때 인지 자원이 분산되는 정도입니다.
                 두 과제가 &lsquo;어떤 반응을 할지 고르는 단계&rsquo;에서 겹치면 한쪽이 기다려야 해(Pashler 1994), 둘 다 주의가 필요한 일을 동시에 하면 반응이 느려지거나 틀리기 쉽습니다.
                 아주 익숙한 동작끼리는 간섭이 작습니다.
               </div>
@@ -902,7 +905,6 @@ export default function CognitiveTestClient() {
           {/* 3가지 결과 한눈에 */}
           <div className={s.summaryGrid}>
             <div className={`${s.summaryCard} ${records.lastReaction === undefined ? s.summaryEmpty : ''}`}>
-              <p className={s.summaryEmoji}>🚀</p>
               <p className={s.summaryLabel}>반응 속도</p>
               <p className={s.summaryValue}>
                 {records.lastReaction !== undefined ? records.lastReaction : '-'}<span className={s.summaryUnit}>ms</span>
@@ -912,7 +914,6 @@ export default function CognitiveTestClient() {
               </p>
             </div>
             <div className={`${s.summaryCard} ${records.lastStroop === undefined ? s.summaryEmpty : ''}`}>
-              <p className={s.summaryEmoji}>🎨</p>
               <p className={s.summaryLabel}>스트룹 간섭</p>
               <p className={s.summaryValue}>
                 {records.lastStroop !== undefined ? fmtSigned(records.lastStroop) : '-'}<span className={s.summaryUnit}>ms</span>
@@ -924,7 +925,6 @@ export default function CognitiveTestClient() {
               </p>
             </div>
             <div className={`${s.summaryCard} ${records.lastDual === undefined ? s.summaryEmpty : ''}`}>
-              <p className={s.summaryEmoji}>🔄</p>
               <p className={s.summaryLabel}>이중 과제 간섭</p>
               <p className={s.summaryValue}>
                 {records.lastDual !== undefined ? fmtSigned(records.lastDual) : '-'}<span className={s.summaryUnit}>%</span>
@@ -979,23 +979,23 @@ export default function CognitiveTestClient() {
           {/* 공유 카드 */}
           {totalScore !== null && (
             <div className={s.shareCard}>
-              <p className={s.shareTitle}>🧠 내 인지 능력 결과</p>
+              <p className={s.shareTitle}>내 인지 능력 결과</p>
               <div className={s.shareList}>
                 {records.lastReaction !== undefined && (
-                  <div className={s.shareItem}><span>🚀 반응 속도</span><strong>{records.lastReaction}ms</strong></div>
+                  <div className={s.shareItem}><span>반응 속도</span><strong>{records.lastReaction}ms</strong></div>
                 )}
                 {records.lastStroop !== undefined && (
-                  <div className={s.shareItem}><span>🎨 스트룹 간섭</span><strong>{fmtSigned(records.lastStroop)}ms</strong></div>
+                  <div className={s.shareItem}><span>스트룹 간섭</span><strong>{fmtSigned(records.lastStroop)}ms</strong></div>
                 )}
                 {records.lastDual !== undefined && (
-                  <div className={s.shareItem}><span>🔄 이중 과제 간섭</span><strong>{fmtSigned(records.lastDual)}%</strong></div>
+                  <div className={s.shareItem}><span>이중 과제 간섭</span><strong>{fmtSigned(records.lastDual)}%</strong></div>
                 )}
               </div>
               <div className={s.shareScore}>
                 <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)', marginBottom: 4 }}>{totalScore.count === 3 ? '종합 점수' : `점수 (${totalScore.count}/3개 테스트)`}</p>
                 <p className={s.shareScoreNum}>{totalScore.value} <small style={{ fontSize: 16, color: 'rgba(255,255,255,0.7)' }}>/ 100</small></p>
               </div>
-              <div className={s.shareWatermark}>youtil.kr 🧠</div>
+              <div className={s.shareWatermark}>youtil.kr</div>
             </div>
           )}
 

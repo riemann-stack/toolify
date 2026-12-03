@@ -51,14 +51,14 @@ export const getIndent = (id: IndentId) =>
 /* ─────────────────────────────────────────────
    카테고리
    ───────────────────────────────────────────── */
-export const CATEGORIES: { id: CategoryId | 'all'; emoji: string; label: string }[] = [
-  { id: 'all',     emoji: '✨', label: '전체' },
-  { id: 'k8s',     emoji: '☸️', label: 'Kubernetes' },
-  { id: 'docker',  emoji: '🐳', label: 'Docker' },
-  { id: 'ci',      emoji: '🐙', label: 'CI/CD' },
-  { id: 'spring',  emoji: '🍃', label: 'Spring' },
-  { id: 'openapi', emoji: '🔌', label: 'OpenAPI' },
-  { id: 'node',    emoji: '📦', label: 'Node.js' },
+export const CATEGORIES: { id: CategoryId | 'all'; label: string }[] = [
+  { id: 'all',     label: '전체' },
+  { id: 'k8s',     label: 'Kubernetes' },
+  { id: 'docker',  label: 'Docker' },
+  { id: 'ci',      label: 'CI/CD' },
+  { id: 'spring',  label: 'Spring' },
+  { id: 'openapi', label: 'OpenAPI' },
+  { id: 'node',    label: 'Node.js' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -66,7 +66,6 @@ export const CATEGORIES: { id: CategoryId | 'all'; emoji: string; label: string 
    ───────────────────────────────────────────── */
 export interface Example {
   id: string
-  emoji: string
   name: string
   category: CategoryId
   format: 'yaml' | 'json'
@@ -76,7 +75,7 @@ export interface Example {
 
 export const EXAMPLES: Example[] = [
   {
-    id: 'k8s-pod', emoji: '☸️', name: 'Kubernetes Pod', category: 'k8s', format: 'yaml',
+    id: 'k8s-pod', name: 'Kubernetes Pod', category: 'k8s', format: 'yaml',
     desc: 'apiVersion·kind·spec 가장 단순한 파드 정의',
     code: `apiVersion: v1
 kind: Pod
@@ -97,7 +96,7 @@ spec:
 `,
   },
   {
-    id: 'k8s-deployment', emoji: '☸️', name: 'Kubernetes Deployment', category: 'k8s', format: 'yaml',
+    id: 'k8s-deployment', name: 'Kubernetes Deployment', category: 'k8s', format: 'yaml',
     desc: 'replicas + selector + template 표준 디플로이먼트',
     code: `apiVersion: apps/v1
 kind: Deployment
@@ -121,7 +120,7 @@ spec:
 `,
   },
   {
-    id: 'k8s-configmap', emoji: '☸️', name: 'Kubernetes ConfigMap', category: 'k8s', format: 'yaml',
+    id: 'k8s-configmap', name: 'Kubernetes ConfigMap', category: 'k8s', format: 'yaml',
     desc: '환경 변수·설정 파일 보관',
     code: `apiVersion: v1
 kind: ConfigMap
@@ -136,7 +135,7 @@ data:
 `,
   },
   {
-    id: 'docker-compose', emoji: '🐳', name: 'Docker Compose', category: 'docker', format: 'yaml',
+    id: 'docker-compose', name: 'Docker Compose', category: 'docker', format: 'yaml',
     desc: 'services·volumes·networks — 멀티 컨테이너',
     code: `services:
   web:
@@ -164,7 +163,7 @@ volumes:
 `,
   },
   {
-    id: 'github-actions', emoji: '🐙', name: 'GitHub Actions Workflow', category: 'ci', format: 'yaml',
+    id: 'github-actions', name: 'GitHub Actions Workflow', category: 'ci', format: 'yaml',
     desc: 'CI/CD 워크플로 — Node.js 빌드·테스트',
     code: `name: CI
 on:
@@ -191,7 +190,7 @@ jobs:
 `,
   },
   {
-    id: 'gitlab-ci', emoji: '🐙', name: 'GitLab CI', category: 'ci', format: 'yaml',
+    id: 'gitlab-ci', name: 'GitLab CI', category: 'ci', format: 'yaml',
     desc: 'stages + jobs — GitLab 표준 CI 파이프라인',
     code: `stages:
   - build
@@ -224,7 +223,7 @@ deploy:
 `,
   },
   {
-    id: 'spring-app', emoji: '🍃', name: 'Spring application.yml', category: 'spring', format: 'yaml',
+    id: 'spring-app', name: 'Spring application.yml', category: 'spring', format: 'yaml',
     desc: 'server·datasource·jpa — 기본 Spring Boot 설정',
     code: `server:
   port: 8080
@@ -252,7 +251,7 @@ logging:
 `,
   },
   {
-    id: 'spring-multi', emoji: '🍃', name: 'Spring 멀티 프로파일', category: 'spring', format: 'yaml',
+    id: 'spring-multi', name: 'Spring 멀티 프로파일', category: 'spring', format: 'yaml',
     desc: '--- 구분자로 dev·prod 환경 분리',
     code: `spring:
   profiles:
@@ -280,7 +279,7 @@ spring:
 `,
   },
   {
-    id: 'openapi', emoji: '🔌', name: 'OpenAPI 3.0', category: 'openapi', format: 'yaml',
+    id: 'openapi', name: 'OpenAPI 3.0', category: 'openapi', format: 'yaml',
     desc: 'paths·schemas·components — Swagger 스펙',
     code: `openapi: 3.0.3
 info:
@@ -329,7 +328,7 @@ components:
 `,
   },
   {
-    id: 'package-json', emoji: '📦', name: 'package.json', category: 'node', format: 'json',
+    id: 'package-json', name: 'package.json', category: 'node', format: 'json',
     desc: 'Node.js 프로젝트 표준 설정 파일',
     code: `{
   "name": "my-app",
@@ -360,7 +359,7 @@ components:
 }`,
   },
   {
-    id: 'tsconfig', emoji: '⚙️', name: 'tsconfig.json', category: 'node', format: 'json',
+    id: 'tsconfig', name: 'tsconfig.json', category: 'node', format: 'json',
     desc: 'TypeScript 컴파일러 설정',
     code: `{
   "compilerOptions": {
@@ -384,7 +383,7 @@ components:
 }`,
   },
   {
-    id: 'helm-values', emoji: '⛵', name: 'Helm values.yaml', category: 'k8s', format: 'yaml',
+    id: 'helm-values', name: 'Helm values.yaml', category: 'k8s', format: 'yaml',
     desc: 'Helm 차트 변수 — 환경별 오버라이드용',
     code: `replicaCount: 3
 
@@ -482,7 +481,7 @@ export function yamlToJson(yamlText: string, opts: ConvertOpts): ConvertResult {
     if (docs.length > 1) {
       parsed = docs
       isMultiDoc = true
-      warnings.push('📚 멀티 도큐먼트 YAML — JSON 배열로 변환됨')
+      warnings.push('멀티 도큐먼트 YAML — JSON 배열로 변환됨')
     } else if (docs.length === 1) {
       parsed = docs[0]
     } else {
@@ -580,11 +579,11 @@ export function detectLossyFeatures(yamlText: string): LossyFeatures {
   const stripped = lines.join('\n')
   /* # 주석: 줄 맨 앞이거나 공백 뒤의 # */
   const hasComments = lines.some((l) => /(^|\s)#/.test(l))
-  if (hasComments) messages.push('💬 주석(#) 발견 — JSON 변환 시 사라집니다')
+  if (hasComments) messages.push('주석(#) 발견 — JSON 변환 시 사라집니다')
 
   /* & 앵커 / * 별칭 */
   const hasAnchors = /(\s|^)[&*]\w/.test(stripped)
-  if (hasAnchors) messages.push('🔗 앵커(&)/별칭(*) 발견 — 펼쳐져 데이터 중복으로 변환됩니다')
+  if (hasAnchors) messages.push('앵커(&)/별칭(*) 발견 — 펼쳐져 데이터 중복으로 변환됩니다')
 
   /* --- 멀티 도큐먼트 */
   const docCount = (yamlText.match(/^---\s*$/gm) || []).length
@@ -593,7 +592,7 @@ export function detectLossyFeatures(yamlText: string): LossyFeatures {
 
   /* !!tag 커스텀 태그 — 값 맨 앞(키: 뒤·리스트 - 뒤·줄 시작)에 올 때만. ${{ !cancelled() }} 같은 식은 제외 */
   const hasTags = /(?:^[ \t]*|:[ \t]+|^[ \t]*-[ \t]+)!{1,2}[A-Za-z][\w/.:-]*(?=\s|$)/m.test(stripped)
-  if (hasTags) messages.push('🏷️ 커스텀 태그(!!) 발견 — 일부 환경에서 동작 다름')
+  if (hasTags) messages.push('커스텀 태그(!!) 발견 — 일부 환경에서 동작 다름')
 
   return { hasComments, hasAnchors, isMultiDoc, hasTags, lossyMessages: messages }
 }

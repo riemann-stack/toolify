@@ -2,7 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import s from './food-storage.module.css'
 
 /* ────────────────────────────────────────────────
@@ -10,7 +10,6 @@ import s from './food-storage.module.css'
  * ──────────────────────────────────────────────── */
 interface StorageInfo {
   category: string
-  emoji: string
   group: GroupKey
   roomTemp?: number
   fridgeRaw?: number
@@ -24,55 +23,55 @@ interface StorageInfo {
 }
 
 type GroupKey = 'meat' | 'seafood' | 'dairy' | 'veggie' | 'grain' | 'processed'
-const GROUP_META: Record<GroupKey, { emoji: string; label: string }> = {
-  meat:      { emoji: '🥩', label: '육류' },
-  seafood:   { emoji: '🐟', label: '해산물' },
-  dairy:     { emoji: '🥚', label: '유제품·계란' },
-  veggie:    { emoji: '🥦', label: '채소·과일' },
-  grain:     { emoji: '🍚', label: '곡류·반찬' },
-  processed: { emoji: '🍱', label: '가공식품' },
+const GROUP_META: Record<GroupKey, { label: string }> = {
+  meat:      { label: '육류' },
+  seafood:   { label: '해산물' },
+  dairy:     { label: '유제품·계란' },
+  veggie:    { label: '채소·과일' },
+  grain:     { label: '곡류·반찬' },
+  processed: { label: '가공식품' },
 }
 
 const STORAGE_DATA: Record<string, StorageInfo> = {
-  beefRaw:        { category: '소고기(생)',    emoji: '🥩', group: 'meat', fridgeRaw: 3, freezerRaw: 180, freezeRecommendDay: 2, defaultCondition: 'raw',    defaultStorage: 'fridge' },
-  beefCooked:     { category: '소고기(조리)',  emoji: '🥩', group: 'meat', fridgeCooked: 4, freezerCooked: 90, freezeRecommendDay: 3, defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  porkRaw:        { category: '돼지고기(생)',  emoji: '🥩', group: 'meat', fridgeRaw: 3, freezerRaw: 120, freezeRecommendDay: 2, defaultCondition: 'raw',    defaultStorage: 'fridge' },
-  porkCooked:     { category: '돼지고기(조리)',emoji: '🥩', group: 'meat', fridgeCooked: 4, freezerCooked: 90, defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  chickenRaw:     { category: '닭고기(생)',    emoji: '🍗', group: 'meat', fridgeRaw: 2, freezerRaw: 270, warning: '살모넬라 위험. 신선 시 즉시 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  chickenCooked:  { category: '닭고기(조리)',  emoji: '🍗', group: 'meat', fridgeCooked: 3, freezerCooked: 90, defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  groundMeat:     { category: '다진고기',      emoji: '🍖', group: 'meat', fridgeRaw: 1, freezerRaw: 90, warning: '표면적이 넓어 부패가 빠릅니다. 즉시 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  ham:            { category: '햄·소시지(개봉전)', emoji: '🌭', group: 'meat', fridgeRaw: 14, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  hamOpened:      { category: '햄·소시지(개봉후)', emoji: '🌭', group: 'meat', fridgeRaw: 5, freezerRaw: 60, defaultCondition: 'opened', defaultStorage: 'fridge' },
-  bacon:          { category: '베이컨',        emoji: '🥓', group: 'meat', fridgeRaw: 7, freezerRaw: 30, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  beefRaw:        { category: '소고기(생)',    group: 'meat', fridgeRaw: 3, freezerRaw: 180, freezeRecommendDay: 2, defaultCondition: 'raw',    defaultStorage: 'fridge' },
+  beefCooked:     { category: '소고기(조리)',  group: 'meat', fridgeCooked: 4, freezerCooked: 90, freezeRecommendDay: 3, defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  porkRaw:        { category: '돼지고기(생)',  group: 'meat', fridgeRaw: 3, freezerRaw: 120, freezeRecommendDay: 2, defaultCondition: 'raw',    defaultStorage: 'fridge' },
+  porkCooked:     { category: '돼지고기(조리)',group: 'meat', fridgeCooked: 4, freezerCooked: 90, defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  chickenRaw:     { category: '닭고기(생)',    group: 'meat', fridgeRaw: 2, freezerRaw: 270, warning: '살모넬라 위험. 신선 시 즉시 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  chickenCooked:  { category: '닭고기(조리)',  group: 'meat', fridgeCooked: 3, freezerCooked: 90, defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  groundMeat:     { category: '다진고기',      group: 'meat', fridgeRaw: 1, freezerRaw: 90, warning: '표면적이 넓어 부패가 빠릅니다. 즉시 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  ham:            { category: '햄·소시지(개봉전)', group: 'meat', fridgeRaw: 14, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  hamOpened:      { category: '햄·소시지(개봉후)', group: 'meat', fridgeRaw: 5, freezerRaw: 60, defaultCondition: 'opened', defaultStorage: 'fridge' },
+  bacon:          { category: '베이컨',        group: 'meat', fridgeRaw: 7, freezerRaw: 30, defaultCondition: 'raw', defaultStorage: 'fridge' },
 
-  fishRaw:        { category: '생선(생)',      emoji: '🐟', group: 'seafood', fridgeRaw: 2, freezerRaw: 90, warning: '비린내·부패가 빠릅니다. 손질 후 즉시 사용 또는 냉동', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  shrimpRaw:      { category: '새우(생)',      emoji: '🦐', group: 'seafood', fridgeRaw: 2, freezerRaw: 90, freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  sashimi:        { category: '회',            emoji: '🍣', group: 'seafood', fridgeRaw: 1, warning: '당일 소비 강력 권장. 다음날까지가 한계입니다', defaultCondition: 'raw', defaultStorage: 'fridge' },
+  fishRaw:        { category: '생선(생)',      group: 'seafood', fridgeRaw: 2, freezerRaw: 90, warning: '비린내·부패가 빠릅니다. 손질 후 즉시 사용 또는 냉동', freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  shrimpRaw:      { category: '새우(생)',      group: 'seafood', fridgeRaw: 2, freezerRaw: 90, freezeRecommendDay: 1, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  sashimi:        { category: '회',            group: 'seafood', fridgeRaw: 1, warning: '당일 소비 강력 권장. 다음날까지가 한계입니다', defaultCondition: 'raw', defaultStorage: 'fridge' },
 
-  egg:            { category: '계란',          emoji: '🥚', group: 'dairy', fridgeRaw: 35, warning: '냉장 보관 필수. 깨진 계란은 즉시 사용', defaultCondition: 'raw', defaultStorage: 'fridge' },
-  milkUnopened:   { category: '우유(개봉전)',  emoji: '🥛', group: 'dairy', fridgeRaw: 14, warning: '유통기한 확인 필수', defaultCondition: 'raw', defaultStorage: 'fridge' },
-  milkOpened:     { category: '우유(개봉후)',  emoji: '🥛', group: 'dairy', fridgeRaw: 4, defaultCondition: 'opened', defaultStorage: 'fridge' },
-  cheese:         { category: '치즈',          emoji: '🧀', group: 'dairy', fridgeRaw: 14, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  yogurt:         { category: '요거트',        emoji: '🥛', group: 'dairy', fridgeRaw: 7, defaultCondition: 'opened', defaultStorage: 'fridge' },
-  butter:         { category: '버터',          emoji: '🧈', group: 'dairy', fridgeRaw: 30, freezerRaw: 270, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  egg:            { category: '계란',          group: 'dairy', fridgeRaw: 35, warning: '냉장 보관 필수. 깨진 계란은 즉시 사용', defaultCondition: 'raw', defaultStorage: 'fridge' },
+  milkUnopened:   { category: '우유(개봉전)',  group: 'dairy', fridgeRaw: 14, warning: '유통기한 확인 필수', defaultCondition: 'raw', defaultStorage: 'fridge' },
+  milkOpened:     { category: '우유(개봉후)',  group: 'dairy', fridgeRaw: 4, defaultCondition: 'opened', defaultStorage: 'fridge' },
+  cheese:         { category: '치즈',          group: 'dairy', fridgeRaw: 14, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  yogurt:         { category: '요거트',        group: 'dairy', fridgeRaw: 7, defaultCondition: 'opened', defaultStorage: 'fridge' },
+  butter:         { category: '버터',          group: 'dairy', fridgeRaw: 30, freezerRaw: 270, defaultCondition: 'raw', defaultStorage: 'fridge' },
 
-  leafyVegetable: { category: '잎채소',        emoji: '🥬', group: 'veggie', fridgeRaw: 5, warning: '키친타올로 감싸서 보관', defaultCondition: 'raw', defaultStorage: 'fridge' },
-  rootVegetable:  { category: '뿌리채소',      emoji: '🥕', group: 'veggie', fridgeRaw: 14, roomTemp: 7, defaultCondition: 'raw', defaultStorage: 'fridge' },
-  onionGarlic:    { category: '양파·마늘',     emoji: '🧅', group: 'veggie', roomTemp: 30, fridgeRaw: 60, warning: '서늘하고 어두운 곳 보관', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
-  tomato:         { category: '토마토',        emoji: '🍅', group: 'veggie', roomTemp: 5, fridgeRaw: 7, warning: '실온 보관이 풍미 유지에 좋습니다', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
-  berries:        { category: '베리류',        emoji: '🫐', group: 'veggie', fridgeRaw: 3, freezerRaw: 180, warning: '씻지 않고 보관, 먹기 직전에 세척', defaultCondition: 'raw', defaultStorage: 'fridge' },
-  applePear:      { category: '사과·배',       emoji: '🍎', group: 'veggie', fridgeRaw: 30, roomTemp: 7, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  leafyVegetable: { category: '잎채소',        group: 'veggie', fridgeRaw: 5, warning: '키친타올로 감싸서 보관', defaultCondition: 'raw', defaultStorage: 'fridge' },
+  rootVegetable:  { category: '뿌리채소',      group: 'veggie', fridgeRaw: 14, roomTemp: 7, defaultCondition: 'raw', defaultStorage: 'fridge' },
+  onionGarlic:    { category: '양파·마늘',     group: 'veggie', roomTemp: 30, fridgeRaw: 60, warning: '서늘하고 어두운 곳 보관', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
+  tomato:         { category: '토마토',        group: 'veggie', roomTemp: 5, fridgeRaw: 7, warning: '실온 보관이 풍미 유지에 좋습니다', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
+  berries:        { category: '베리류',        group: 'veggie', fridgeRaw: 3, freezerRaw: 180, warning: '씻지 않고 보관, 먹기 직전에 세척', defaultCondition: 'raw', defaultStorage: 'fridge' },
+  applePear:      { category: '사과·배',       group: 'veggie', fridgeRaw: 30, roomTemp: 7, defaultCondition: 'raw', defaultStorage: 'fridge' },
 
-  riceCooked:     { category: '밥(조리)',      emoji: '🍚', group: 'grain', fridgeCooked: 2, freezerCooked: 30, warning: '냉장 시 굳어 풍미가 떨어집니다. 1회분씩 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  noodleCooked:   { category: '면(조리)',      emoji: '🍜', group: 'grain', fridgeCooked: 2, warning: '시간이 지나면 식감이 크게 저하됩니다', defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  bread:          { category: '빵',            emoji: '🍞', group: 'grain', roomTemp: 3, freezerRaw: 90, warning: '냉장은 빨리 굳습니다. 장기 보관은 냉동 권장', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
+  riceCooked:     { category: '밥(조리)',      group: 'grain', fridgeCooked: 2, freezerCooked: 30, warning: '냉장 시 굳어 풍미가 떨어집니다. 1회분씩 냉동 권장', freezeRecommendDay: 1, defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  noodleCooked:   { category: '면(조리)',      group: 'grain', fridgeCooked: 2, warning: '시간이 지나면 식감이 크게 저하됩니다', defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  bread:          { category: '빵',            group: 'grain', roomTemp: 3, freezerRaw: 90, warning: '냉장은 빨리 굳습니다. 장기 보관은 냉동 권장', defaultCondition: 'raw', defaultStorage: 'roomTemp' },
   // 가정에서 담근 김치 기준(공인 기준 없음). 시판 포장 김치는 포장의 소비기한(식약처 참고값 35일)을 따르도록 안내
-  kimchi:         { category: '김치(가정 담금)', emoji: '🌶️', group: 'grain', fridgeRaw: 180, warning: '익을수록 신맛이 증가. 김치냉장고 권장. 시판 포장 김치는 포장에 표시된 소비기한을 따르세요', defaultCondition: 'raw', defaultStorage: 'kimchi' },
-  banchan:        { category: '밑반찬',        emoji: '🥢', group: 'grain', fridgeCooked: 5, warning: '국물이 있는 반찬은 더 빨리 상합니다', defaultCondition: 'cooked', defaultStorage: 'fridge' },
-  soup:           { category: '국·찌개',       emoji: '🍲', group: 'grain', fridgeCooked: 3, freezerCooked: 30, warning: '다시 끓여도 보관 기한은 늘어나지 않습니다(일부 세균의 포자·독소는 남음). 먹을 만큼만 덜어 데우고, 남는 양은 1회분씩 냉동하세요', freezeRecommendDay: 2, defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  kimchi:         { category: '김치(가정 담금)', group: 'grain', fridgeRaw: 180, warning: '익을수록 신맛이 증가. 김치냉장고 권장. 시판 포장 김치는 포장에 표시된 소비기한을 따르세요', defaultCondition: 'raw', defaultStorage: 'kimchi' },
+  banchan:        { category: '밑반찬',        group: 'grain', fridgeCooked: 5, warning: '국물이 있는 반찬은 더 빨리 상합니다', defaultCondition: 'cooked', defaultStorage: 'fridge' },
+  soup:           { category: '국·찌개',       group: 'grain', fridgeCooked: 3, freezerCooked: 30, warning: '다시 끓여도 보관 기한은 늘어나지 않습니다(일부 세균의 포자·독소는 남음). 먹을 만큼만 덜어 데우고, 남는 양은 1회분씩 냉동하세요', freezeRecommendDay: 2, defaultCondition: 'cooked', defaultStorage: 'fridge' },
 
   // 개봉 후 기준(3~4일). 미개봉 제품은 포장의 소비기한(식약처 참고값 23일)을 따르도록 안내
-  tofu:           { category: '두부(개봉 후)', emoji: '⬜', group: 'processed', fridgeRaw: 4, warning: '개봉 후 물에 담가 보관, 매일 물 교체 권장 (냉동 시 식감 변화). 미개봉 두부는 포장에 표시된 소비기한을 따르세요', defaultCondition: 'opened', defaultStorage: 'fridge' },
+  tofu:           { category: '두부(개봉 후)', group: 'processed', fridgeRaw: 4, warning: '개봉 후 물에 담가 보관, 매일 물 교체 권장 (냉동 시 식감 변화). 미개봉 두부는 포장에 표시된 소비기한을 따르세요', defaultCondition: 'opened', defaultStorage: 'fridge' },
 }
 
 const CATEGORY_KEYS = Object.keys(STORAGE_DATA)
@@ -105,10 +104,10 @@ const STORAGE_KEY = 'youtil-food-storage-v1'
 const MAX_ITEMS = 30
 
 const STORAGE_BADGE_LABEL: Record<StorageMethod, string> = {
-  roomTemp: '🌡️ 실온',
-  fridge:   '❄️ 냉장',
-  freezer:  '🧊 냉동',
-  kimchi:   '🌶️ 김치냉장고',
+  roomTemp: '실온',
+  fridge:   '냉장',
+  freezer:  '냉동',
+  kimchi:   '김치냉장고',
 }
 
 const CONDITION_LABEL: Record<Condition, string> = {
@@ -125,11 +124,11 @@ const BASE_DATE_LABEL: Record<BaseDateType, string> = {
 }
 
 const STATUS_LABEL: Record<Status, string> = {
-  safe:     '✅ 안전',
-  warning:  '🔶 주의',
-  urgent:   '🚨 위급',
-  expired:  '❌ 기한 초과',
-  unknown:  '❓ 정보 없음',
+  safe:     '✓ 안전',
+  warning:  '주의',
+  urgent:   '위급',
+  expired:  '✕ 기한 초과',
+  unknown:  '정보 없음',
 }
 
 /* ────────────────────────────────────────────────
@@ -386,14 +385,13 @@ export default function FoodStorageClient() {
           {/* 빨리 먹어야 하는 카드 */}
           {urgentTop.length > 0 && (
             <div className={s.urgentCard}>
-              <div className={s.urgentLabel}>⚠️ 오늘 우선 먹어야 할 식재료</div>
+              <div className={s.urgentLabel}>오늘 우선 먹어야 할 식재료</div>
               <div className={s.urgentList}>
                 {urgentTop.map(({ item, calc }) => {
                   const info = STORAGE_DATA[item.category]
                   return (
                     <div key={item.id} className={s.urgentItem}>
                       <span className={s.urgentItemName}>
-                        <span className={s.foodEmoji}>{info?.emoji ?? '🍽️'}</span>
                         {item.customName || info?.category || item.category}
                       </span>
                       <span className={s.urgentItemDday} style={{
@@ -518,7 +516,6 @@ function FoodCard({
     <div className={`${s.foodItem} ${cardCls}`}>
       <div className={s.foodHead}>
         <div className={s.foodTitle}>
-          <span className={s.foodEmoji}>{info?.emoji ?? '🍽️'}</span>
           <div>
             <div>{item.customName || info?.category || item.category}</div>
             <div className={s.foodMemo}>
@@ -549,20 +546,20 @@ function FoodCard({
 
       {calc.status === 'unknown' && (
         <div className={s.foodWarning}>
-          <span>❓</span><span>이 보관 방식·상태 조합은 기준 보관 기간 정보가 없어 D-day를 계산할 수 없습니다. 카드를 지우고 보관 방식·상태를 바꿔 다시 등록해보세요.</span>
+          <span>이 보관 방식·상태 조합은 기준 보관 기간 정보가 없어 D-day를 계산할 수 없습니다. 카드를 지우고 보관 방식·상태를 바꿔 다시 등록해보세요.</span>
         </div>
       )}
 
       {info?.warning && (
         <div className={s.foodWarning}>
-          <span>💬</span><span>{info.warning}</span>
+          <span>{info.warning}</span>
         </div>
       )}
 
       {calc.freezeRecommend && freezerExtraDays && (
         <div className={s.freezeCard}>
           <div className={s.freezeText}>
-            💡 <strong>{info?.category}</strong>를 냉동 보관으로 전환하면 보관 기간이 약 <strong>{fmtDuration(freezerExtraDays)}</strong>까지 늘어납니다.
+            <strong>{info?.category}</strong>를 냉동 보관으로 전환하면 보관 기간이 약 <strong>{fmtDuration(freezerExtraDays)}</strong>까지 늘어납니다.
           </div>
           <button className={s.freezeBtn} onClick={onSwitchToFreezer}>냉동으로 변경</button>
         </div>
@@ -642,9 +639,9 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
           <div className={s.selectWrap}>
             <select id="fs-category" className={s.select} value={category} onChange={e => setCategory(e.target.value)}>
               {(Object.keys(groupedKeys) as GroupKey[]).map(g => (
-                <optgroup key={g} label={`${GROUP_META[g].emoji} ${GROUP_META[g].label}`}>
+                <optgroup key={g} label={`${GROUP_META[g].label}`}>
                   {groupedKeys[g].map(k => (
-                    <option key={k} value={k}>{STORAGE_DATA[k].emoji} {STORAGE_DATA[k].category}</option>
+                    <option key={k} value={k}>{STORAGE_DATA[k].category}</option>
                   ))}
                 </optgroup>
               ))}
@@ -666,9 +663,9 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
           />
         </div>
 
-        {/* 기준일 라디오 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-basedate-label">기준일</span>
+        {/* 기준일 라디오 — 이름표 왼쪽 + 고르기 한 줄 */}
+        <div className={s.lineGrid}>
+          <span className={s.lineLabel} id="fs-basedate-label">기준일</span>
           <div className={s.radioRow} role="group" aria-labelledby="fs-basedate-label">
             {(['purchase','cook','open'] as BaseDateType[]).map(b => (
               <button
@@ -719,20 +716,17 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
           </div>
         </div>
 
-        {/* 보관 방식 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-storage-label">보관 방식</span>
+        {/* 보관 방식·상태 — 이름표 왼쪽 + 고르기 한 줄 */}
+        <div className={s.lineGrid}>
+          <span className={s.lineLabel} id="fs-storage-label">보관 방식</span>
           <div className={s.storageRow} role="group" aria-labelledby="fs-storage-label">
-            <button aria-pressed={storage === 'roomTemp'} className={`${s.storageBtn} ${s.storageBtnRoom}    ${storage === 'roomTemp' ? s.storageBtnActive : ''}`} onClick={() => setStorage('roomTemp')}>🌡️ 실온</button>
-            <button aria-pressed={storage === 'fridge'} className={`${s.storageBtn} ${s.storageBtnFridge}  ${storage === 'fridge'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('fridge')}>❄️ 냉장</button>
-            <button aria-pressed={storage === 'freezer'} className={`${s.storageBtn} ${s.storageBtnFreezer} ${storage === 'freezer'  ? s.storageBtnActive : ''}`} onClick={() => setStorage('freezer')}>🧊 냉동</button>
-            <button aria-pressed={storage === 'kimchi'} className={`${s.storageBtn} ${s.storageBtnKimchi}  ${storage === 'kimchi'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('kimchi')}>🌶️ 김치냉장고</button>
+            <button aria-pressed={storage === 'roomTemp'} className={`${s.storageBtn} ${s.storageBtnRoom}    ${storage === 'roomTemp' ? s.storageBtnActive : ''}`} onClick={() => setStorage('roomTemp')}>실온</button>
+            <button aria-pressed={storage === 'fridge'} className={`${s.storageBtn} ${s.storageBtnFridge}  ${storage === 'fridge'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('fridge')}>냉장</button>
+            <button aria-pressed={storage === 'freezer'} className={`${s.storageBtn} ${s.storageBtnFreezer} ${storage === 'freezer'  ? s.storageBtnActive : ''}`} onClick={() => setStorage('freezer')}>냉동</button>
+            <button aria-pressed={storage === 'kimchi'} className={`${s.storageBtn} ${s.storageBtnKimchi}  ${storage === 'kimchi'   ? s.storageBtnActive : ''}`} onClick={() => setStorage('kimchi')}>김치냉장고</button>
           </div>
-        </div>
 
-        {/* 상태 */}
-        <div>
-          <span className={s.fieldLabel} id="fs-condition-label">상태</span>
+          <span className={s.lineLabel} id="fs-condition-label">상태</span>
           <div className={s.radioRow} role="group" aria-labelledby="fs-condition-label">
             {(['raw','cooked','opened'] as Condition[]).map(c => (
               <button
@@ -770,7 +764,7 @@ function AddForm({ onAdd, onCancel }: { onAdd: (it: FoodItem) => void; onCancel:
             color: 'var(--muted)',
             lineHeight: 1.6,
           }}>
-            ⚠️ 선택한 <strong style={{ color: 'var(--orange-600)' }}>보관 방식·상태</strong> 조합은 이 식재료의 기준 보관 기간이 없어 D-day가 표시되지 않습니다. 보관 방식이나 상태를 바꿔보세요.
+            선택한 <strong style={{ color: 'var(--orange-600)' }}>보관 방식·상태</strong> 조합은 이 식재료의 기준 보관 기간이 없어 D-day가 표시되지 않습니다. 보관 방식이나 상태를 바꿔보세요.
           </div>
         )}
 
@@ -803,7 +797,6 @@ function GuideTab() {
         return (
           <div key={group} className={s.guideSection}>
             <div className={s.guideHead}>
-              <span className={s.guideEmoji}>{GROUP_META[group].emoji}</span>
               <span>{GROUP_META[group].label}</span>
             </div>
             <div style={{ overflowX: 'auto' }}>
@@ -814,7 +807,7 @@ function GuideTab() {
                     <th scope="col" style={{ textAlign: 'center' }}>실온</th>
                     <th scope="col" style={{ textAlign: 'center' }}>냉장</th>
                     <th scope="col" style={{ textAlign: 'center' }}>냉동</th>
-                    <th scope="col">주의사항</th>
+                    <th scope="col" className={s.guideWarnCol}>주의사항</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -824,7 +817,8 @@ function GuideTab() {
                     const fridge = info.fridgeRaw ?? info.fridgeCooked
                     const freezer = info.freezerRaw ?? info.freezerCooked
                     return (
-                      <tr key={k} className={dangerous ? s.guideRowDanger : ''}>
+                      <Fragment key={k}>
+                      <tr className={`${dangerous ? s.guideRowDanger : ''} ${info.warning ? s.guideRowHasWarn : ''}`}>
                         <td className={s.guideName}>{info.category}</td>
                         <td className={`${s.guideDays} ${info.roomTemp ? '' : s.guideDaysNone}`}>
                           {info.roomTemp ? `${info.roomTemp}일` : '×'}
@@ -835,8 +829,15 @@ function GuideTab() {
                         <td className={`${s.guideDays} ${freezer ? '' : s.guideDaysNone}`}>
                           {freezer ? (freezer >= 30 ? `${Math.round(freezer/30)}개월` : `${freezer}일`) : '×'}
                         </td>
-                        <td className={s.guideWarning}>{info.warning ?? '-'}</td>
+                        <td className={`${s.guideWarning} ${s.guideWarnCol}`}>{info.warning ?? '-'}</td>
                       </tr>
+                      {/* 휴대폰: 주의사항은 재료 아래 한 줄 전체 폭(좁은 다섯째 칸에서 여러 줄로 쪼개지지 않게) */}
+                      {info.warning && (
+                        <tr className={`${s.guideWarnRow} ${dangerous ? s.guideRowDanger : ''}`}>
+                          <td className={s.guideWarning} colSpan={4}>{info.warning}</td>
+                        </tr>
+                      )}
+                      </Fragment>
                     )
                   })}
                 </tbody>

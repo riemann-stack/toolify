@@ -355,16 +355,15 @@ export default function HikingTimePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { href: '/tools/sports/race-predictor', icon: '🏃', name: '마라톤 기록 계산기', desc: 'Riegel·VDOT 3공식' },
-              { href: '/tools/sports/pace', icon: '⏱️', name: '러닝 페이스 계산기', desc: '페이스↔시간 변환' },
-              { href: '/tools/sports/interval-training', icon: '🔁', name: '인터벌 훈련 계산기', desc: 'VDOT 기반 훈련' },
-              { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '등산 칼로리 추정' },
+              { href: '/tools/sports/race-predictor', name: '마라톤 기록 계산기', desc: 'Riegel·VDOT 3공식' },
+              { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스↔시간 변환' },
+              { href: '/tools/sports/interval-training', name: '인터벌 훈련 계산기', desc: 'VDOT 기반 훈련' },
+              { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '등산 칼로리 추정' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

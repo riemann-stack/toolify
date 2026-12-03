@@ -9,6 +9,7 @@ import {
   type ItemId, type Sex, type ItemDef, type MeanSd,
 } from './fitnessRankData'
 import s from './fitness-rank.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
 const ITEM_IDS = ITEMS.map((it) => it.id)
@@ -110,20 +111,23 @@ export default function FitnessRankClient() {
             </button>
           ))}
         </div>
-        <div className={s.sexRow} role="group" aria-label="성별 선택">
-          {(['M', 'F'] as const).map((g) => (
-            <button key={g} type="button" className={`${s.sexBtn} ${sex === g ? s.on : ''}`}
-              aria-pressed={sex === g} onClick={() => setSex(g)}>{SEX_LABEL[g]}</button>
-          ))}
+        {/* 성별 + 나이 한 줄 — 연령대 13칸(4줄 격자)은 고르기 목록으로 */}
+        <div className={s.sexAgeRow}>
+          <div className={s.sexRow} role="group" aria-label="성별 선택">
+            {(['M', 'F'] as const).map((g) => (
+              <button key={g} type="button" className={`${s.sexBtn} ${sex === g ? s.on : ''}`}
+                aria-pressed={sex === g} onClick={() => setSex(g)}>{SEX_LABEL[g]}</button>
+            ))}
+          </div>
+          <div className={s.ageField}>
+            <label className={s.ageLabel} htmlFor="fr-band">나이(만)</label>
+            <select id="fr-band" className={s.ageSelect} value={band} onChange={(e) => setBandId(e.target.value)}
+              aria-describedby={itemId !== 'grip' ? 'fr-band-note' : undefined}>
+              {bands.map((b) => <option key={b} value={b}>{BAND_LABEL[b]}</option>)}
+            </select>
+          </div>
         </div>
-
-        <p className={s.bandLabel} id="fr-band-label">나이(만){itemId !== 'grip' && ' — 이 항목은 64세까지 통계가 있어요'}</p>
-        <div className={s.bandGrid} role="group" aria-labelledby="fr-band-label">
-          {bands.map((b) => (
-            <button key={b} type="button" className={`${s.bandBtn} ${b === band ? s.on : ''}`}
-              aria-pressed={b === band} onClick={() => setBandId(b)}>{BAND_LABEL[b]}</button>
-          ))}
-        </div>
+        {itemId !== 'grip' && <p className={s.bandNote} id="fr-band-note">이 항목은 64세까지 통계가 있어요.</p>}
 
         <div className={s.inputRow}>
           <label className={s.inputLabel} htmlFor="fr-value">{item.name}</label>
@@ -141,54 +145,56 @@ export default function FitnessRankClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>같은 {sexLabel} {bandLabel} 100명 중 {item.name} 기록이</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              {result.clamped ? topText(result) : (
-                <>상위 <RollingNumber value={f1(result.topPct)} /><span className={s.heroUnit}>%</span></>
-              )}
-            </p>
-            <p className={s.resultSub}>
-              기록 좋은 쪽부터 세면 <strong>{result.rank}번째</strong> · 평균 {fmt1(item, ms[0])}보다{' '}
-              {result.diff === 0 ? '차이 없음' : `${fmt1(item, Math.abs(result.diff))} ${result.diff > 0 ? '높음' : '낮음'}`}
-            </p>
-            <div className={s.curveBox}>
-              <DistCurve item={item} ms={ms} value={result.value} />
-              <div className={s.ticks} aria-hidden="true">
-                <span>하위 10% <b>{fmt(item, marks[4].value)}</b></span>
-                <span>가운데 <b>{fmt(item, marks[2].value)}</b></span>
-                <span>상위 10% <b>{fmt(item, marks[0].value)}</b></span>
-              </div>
-              <p className={s.curveNote}>
-                칠한 부분이 나보다 기록이 낮은 사람이에요. {sexLabel} {bandLabel} 평균 {fmt1(item, ms[0])} · 표준편차 {f1(ms[1])}{item.unit}(2024 국민체력측정통계),
-                {item.model === 'lognormal' ? ' 오른쪽 꼬리가 긴 로그정규분포' : ' 정규분포'}로 그렸습니다.
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>같은 {sexLabel} {bandLabel} 100명 중 {item.name} 기록이</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                {result.clamped ? topText(result) : (
+                  <>상위 <RollingNumber value={f1(result.topPct)} /><span className={s.heroUnit}>%</span></>
+                )}
               </p>
-            </div>
-            {result.nfaCut && (
-              <div className={s.nfa}>
-                <p className={s.nfaTitle}>국민체력100 인증기준({sexLabel} {bandLabel})</p>
-                <div className={s.nfaGrid}>
-                  {result.nfaCut.map((c, i) => (
-                    <div key={i} className={`${s.nfaCell} ${result.nfaGrade !== null && result.nfaGrade > 0 && result.nfaGrade <= i + 1 ? s.nfaPass : ''}`}>
-                      <b>{i + 1}등급</b><span>{item.decimal ? f1(c) : c}{item.unit} 이상</span>
-                    </div>
-                  ))}
+              <p className={s.resultSub}>
+                기록 좋은 쪽부터 세면 <strong>{result.rank}번째</strong> · 평균 {fmt1(item, ms[0])}보다{' '}
+                {result.diff === 0 ? '차이 없음' : `${fmt1(item, Math.abs(result.diff))} ${result.diff > 0 ? '높음' : '낮음'}`}
+              </p>
+              <div className={s.curveBox}>
+                <DistCurve item={item} ms={ms} value={result.value} />
+                <div className={s.ticks} aria-hidden="true">
+                  <span>하위 10% <b>{fmt(item, marks[4].value)}</b></span>
+                  <span>가운데 <b>{fmt(item, marks[2].value)}</b></span>
+                  <span>상위 10% <b>{fmt(item, marks[0].value)}</b></span>
                 </div>
-                <p className={s.nfaNote}>
-                  {result.nfaGrade && result.nfaGrade > 0
-                    ? `이 항목만 보면 ${result.nfaGrade}등급 기준을 넘어요.`
-                    : '이 항목은 3등급 기준에 아직 못 미쳐요.'}
-                  {' '}실제 인증 등급은 여러 항목을 함께 봐서 정해집니다.
+                <p className={s.curveNote}>
+                  칠한 부분이 나보다 기록이 낮은 사람이에요. {sexLabel} {bandLabel} 평균 {fmt1(item, ms[0])} · 표준편차 {f1(ms[1])}{item.unit}(2024 국민체력측정통계),
+                  {item.model === 'lognormal' ? ' 오른쪽 꼬리가 긴 로그정규분포' : ' 정규분포'}로 그렸습니다.
                 </p>
               </div>
-            )}
-          </>
-        ) : (
-          <p className={s.emptyNote}>{item.name} 기록({item.unit})을 넣으면 2024 국민체력측정통계로 같은 또래 중 상위 몇 %인지 계산해요.</p>
-        )}
-      </div>
+              {result.nfaCut && (
+                <div className={s.nfa}>
+                  <p className={s.nfaTitle}>국민체력100 인증기준({sexLabel} {bandLabel})</p>
+                  <div className={s.nfaGrid}>
+                    {result.nfaCut.map((c, i) => (
+                      <div key={i} className={`${s.nfaCell} ${result.nfaGrade !== null && result.nfaGrade > 0 && result.nfaGrade <= i + 1 ? s.nfaPass : ''}`}>
+                        <b>{i + 1}등급</b><span>{item.decimal ? f1(c) : c}{item.unit} 이상</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className={s.nfaNote}>
+                    {result.nfaGrade && result.nfaGrade > 0
+                      ? `이 항목만 보면 ${result.nfaGrade}등급 기준을 넘어요.`
+                      : '이 항목은 3등급 기준에 아직 못 미쳐요.'}
+                    {' '}실제 인증 등급은 여러 항목을 함께 봐서 정해집니다.
+                  </p>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className={s.emptyNote}>{item.name} 기록({item.unit})을 넣으면 2024 국민체력측정통계로 같은 또래 중 상위 몇 %인지 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 결과 공유 */}
       {result && (

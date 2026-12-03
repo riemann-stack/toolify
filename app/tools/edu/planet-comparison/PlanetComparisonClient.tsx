@@ -174,15 +174,15 @@ export default function PlanetComparisonClient() {
   async function copyShare() {
     const shown = shareCalcs
     const lines = [
-      `🪐 우주 속의 ${userName ? userName + '님' : '나'}`,
+      `우주 속의 ${userName ? userName + '님' : '나'}`,
       ``,
       `지구의 ${age}세 ${weight}kg인 ${userName ? userName + '님은' : '나는'}...`,
       ``,
-      ...shown.map(c => `🌟 ${c.planet.name}: ${round(c.ageOnPlanet, 1)}세, 체중계 ${round(c.weightOnPlanet, 1)}kg`),
+      ...shown.map(c => `${c.planet.name}: ${round(c.ageOnPlanet, 1)}세, 체중계 ${round(c.weightOnPlanet, 1)}kg`),
       ``,
-      `가장 추천: ${recommended.planet.name} 🚀`,
+      `가장 추천: ${recommended.planet.name}`,
       ``,
-      `youtil.kr 🌌`,
+      `youtil.kr`,
     ]
     try {
       await navigator.clipboard.writeText(lines.join('\n'))
@@ -494,7 +494,7 @@ export default function PlanetComparisonClient() {
                 <span className={s.gravityLabel}>
                   {c.planet.name}
                   <br />
-                  <span style={{ fontSize: 13, color: c.planet.color }}>{round(c.planet.gravityRatio, 2)}g</span>
+                  <span style={{ fontSize: 13, color: 'var(--text)' }}>{round(c.planet.gravityRatio, 2)}g</span>
                 </span>
               </div>
             )
@@ -601,32 +601,32 @@ export default function PlanetComparisonClient() {
           </table>
         </div>
         <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-          💡 화성에 메시지를 보내면 빛의 속도로도 가장 가까울 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.minLightMin) : '4분'}</strong>, 가장 멀 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.maxLightMin) : '21분'}</strong>이 걸립니다. 해왕성까지는 약 <strong style={{ color: '#3E5BFF' }}>{neptuneDist ? fmtLightTime(neptuneDist.minLightMin) : '4시간'}</strong>.
+          화성에 메시지를 보내면 빛의 속도로도 가장 가까울 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.minLightMin) : '4분'}</strong>, 가장 멀 때 약 <strong style={{ color: 'var(--red-600)' }}>{marsDist ? fmtLightTime(marsDist.maxLightMin) : '21분'}</strong>이 걸립니다. 해왕성까지는 약 <strong style={{ color: '#3E5BFF' }}>{neptuneDist ? fmtLightTime(neptuneDist.minLightMin) : '4시간'}</strong>.
         </p>
       </div>
 
       {/* 공유 카드 */}
       <div className={s.shareCard}>
-        <p className={s.shareTitle}>🪐 우주 속의 {userName ? userName + '님' : '나'}</p>
+        <p className={s.shareTitle}>우주 속의 {userName ? userName + '님' : '나'}</p>
         <p className={s.shareSubtitle}>
           지구의 <strong>{age}세 {weight}kg</strong>인 {userName ? userName + '님은' : '나는'}...
         </p>
         <div className={s.shareList}>
           {shareCalcs.map(c => (
             <div key={c.planet.id} className={s.shareListItem}>
-              <span>🌟 {c.planet.name}에서</span>
+              <span>{c.planet.name}에서</span>
               <strong>{round(c.ageOnPlanet, 1)}세, {round(c.weightOnPlanet, 1)}kg</strong>
             </div>
           ))}
         </div>
         <div className={s.shareRecommend}>
-          가장 추천: <strong>{recommended.planet.name} 🚀</strong>
+          가장 추천: <strong>{recommended.planet.name}</strong>
           <br />
           <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)' }}>
             중력 {round(recommended.planet.gravityRatio, 2)}g (체중계 {round(recommended.weightOnPlanet, 1)}kg) · 하루 {recommended.dayLengthHours >= 48 ? `${round(recommended.dayLengthHours / 24, 1)}일` : `${round(recommended.dayLengthHours, 1)}h`} · 평균 {recommended.planet.surfaceTempC.avg}°C
           </span>
         </div>
-        <div className={s.shareWatermark}>youtil.kr 🌌</div>
+        <div className={s.shareWatermark}>youtil.kr</div>
       </div>
 
       <button className={`${s.copyBtn} ${copied ? s.copied : ''}`} onClick={copyShare} type="button">
@@ -635,7 +635,7 @@ export default function PlanetComparisonClient() {
 
       {/* 안내 카드 */}
       <div className={s.warningCard}>
-        <strong>⚠️ 실제로 인간이 다른 행성에 가면...</strong>
+        <strong>실제로 인간이 다른 행성에 가면...</strong>
         <ul>
           <li><strong style={{ color: 'var(--text)' }}>수성·금성:</strong> 표면 온도가 너무 극단적이라 즉시 사망 (수성 -173~427°C, 금성 464°C)</li>
           <li><strong style={{ color: 'var(--text)' }}>화성:</strong> 산소 X, 기압 0.01 → 우주복 필수</li>

@@ -15,6 +15,7 @@ import {
   TEE_LABEL, WEATHER_LABEL,
   type RoundRecord, type SavedCourse, type TeeColor, type Weather,
 } from './golfHandicapUtils'
+import ResultBand from '@/components/ResultBand'
 
 /** 9홀↔18홀 전환 시 CR을 같이 환산 (18홀 CR을 9홀에 그대로 두면 디퍼런셜이 −50대로 무너짐) */
 function convertCrForHoles(cr: string, to9: boolean): string {
@@ -135,19 +136,21 @@ function HandicapIndexTab({
       {/* 히어로 결과 */}
       <div role="status">
         {handicapIndex !== null && grade && (
-          <div className={`${s.hero} ui-receipt`}>
-            <div className={s.heroLeft}>
-              <div className={s.heroLabel}>Handicap Index</div>
-              <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
-              <div className={s.heroSub}>
-                {validRounds.length}라운드 중 최저 {usedCount}개 평균
-                {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`}>
+              <div className={s.heroLeft}>
+                <div className={s.heroLabel}>Handicap Index</div>
+                <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
+                <div className={s.heroSub}>
+                  {validRounds.length}라운드 중 최저 {usedCount}개 평균
+                  {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
+                </div>
+              </div>
+              <div className={s.heroRight}>
+                <span className={`${s.gradeBadge} ${grade.cls}`}>{grade.label}</span>
               </div>
             </div>
-            <div className={s.heroRight}>
-              <span className={`${s.gradeBadge} ${grade.cls}`}>{grade.label}</span>
-            </div>
-          </div>
+          </ResultBand>
         )}
       </div>
 
@@ -322,9 +325,9 @@ function CourseHandicapTab({
           />
           <span className={s.inputUnit}>HI</span>
         </div>
-      </div>
 
-      <div className={s.card}>
+        {/* 핸디캡 지수·코스 정보를 한 카드로(구분선) */}
+        <div className={s.sec}>
         <span className={s.cardLabel}>코스 정보</span>
         <div className={s.presetRow}>
           {COURSE_PRESETS.map((p, i) => (
@@ -370,6 +373,7 @@ function CourseHandicapTab({
               placeholder="-"
             />
           </div>
+        </div>
         </div>
       </div>
 
@@ -489,11 +493,10 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
             />
           </div>
         </div>
-      </div>
 
-      {mode === 'stroke' && (
-        <>
-          <div className={s.card}>
+        {/* 스트로크 플레이: 그로스 스코어도 같은 카드의 구역으로 */}
+        {mode === 'stroke' && (
+          <div className={s.sec}>
             <label className={s.cardLabel} htmlFor="golf-handicap-score-gross">그로스 스코어 (18홀 총 타수)</label>
             <div className={s.inputRow}>
               <input id="golf-handicap-score-gross"
@@ -505,7 +508,11 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
               <span className={s.inputUnit}>strokes</span>
             </div>
           </div>
+        )}
+      </div>
 
+      {mode === 'stroke' && (
+        <>
           {netScore !== null && (
             <div className={s.resultGrid}>
               <div className={s.resultCard}>
@@ -535,7 +542,7 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
       {mode === 'stable' && (
         <>
           <div className={s.infoBox}>
-            ⚠️ 홀별 파는 <strong>표준 예시(파 72)</strong>이고, 핸디캡 스트로크는 1번 홀부터 순서대로 배분합니다. 실제 스태블포드는 코스의 홀별 파·<strong>스트로크 인덱스(난이도 순서)</strong>를 따르므로 결과가 다를 수 있어요.
+            홀별 파는 <strong>표준 예시(파 72)</strong>이고, 핸디캡 스트로크는 1번 홀부터 순서대로 배분합니다. 실제 스태블포드는 코스의 홀별 파·<strong>스트로크 인덱스(난이도 순서)</strong>를 따르므로 결과가 다를 수 있어요.
           </div>
           <div className={s.card}>
             <span className={s.cardLabel}>홀별 스코어 (Out · 1~9홀)</span>
@@ -834,11 +841,11 @@ function RecordsTab() {
           )}
           {stats.bestDifferential !== null && (
             <p className={s.bestRound}>
-              🏆 최고 라운드: {stats.bestRoundDate} (디퍼런셜 {stats.bestDifferential.toFixed(1)})
+              최고 라운드: {stats.bestRoundDate} (디퍼런셜 {stats.bestDifferential.toFixed(1)})
             </p>
           )}
           <p className={s.encourageHint}>
-            💪 꾸준한 발전이 가장 중요. 핸디캡은 결과, 즐거움이 본질. 부상 시 즉시 휴식·코치 상담.
+            꾸준한 발전이 가장 중요. 핸디캡은 결과, 즐거움이 본질. 부상 시 즉시 휴식·코치 상담.
           </p>
         </div>
       )}

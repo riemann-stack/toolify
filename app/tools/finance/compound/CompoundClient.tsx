@@ -14,6 +14,7 @@ import {
   formatEok,
   parseAmount,
 } from './compoundUtils'
+import ResultBand from '@/components/ResultBand'
 
 const PRINCIPAL_PRESETS = [
   { label: '1,000만', value: 1000 },
@@ -173,36 +174,35 @@ export default function CompoundClient() {
         투자 자문 도구가 아닙니다.
       </Disclaimer>
 
-      {/* ─── 입력: 6개 카드, 3열 그리드 ─── */}
-      <div className={styles.threeCol}>
+      {/* ─── 입력 — 주 결과(최종 금액)에 쓰이는 원금·기간·적립액·수익률을 카드 하나에, 구분선으로 나눔.
+           목표 금액·물가 상승률은 아래 목표 역산·실질 가치에만 쓰여 결과 뒤로 (휴대폰 입력 줄이기 2026-12) ─── */}
+      <div className={styles.card}>
 
         {/* 1. 초기 원금 */}
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="compound-principal">초기 원금<span className={styles.cardLabelHint}>거치 시작 금액</span></label>
-          <div className={styles.inputRow}>
-            <input id="compound-principal" className={styles.numInput} type="text" inputMode="decimal"
-              value={principal} onChange={e => setPrincipal(commaDecimal(e.target.value))} />
-            <span className={styles.unit}>만원</span>
-          </div>
-          <div className={styles.chips}>
-            {PRINCIPAL_PRESETS.map(p => (
-              <button key={p.value} type="button" aria-pressed={parseAmount(principal) === p.value}
-                className={`${styles.chip} ${parseAmount(principal) === p.value ? styles.chipActive : ''}`}
-                onClick={() => setPrincipal(commaDecimal(String(p.value)))}
-              >{p.label}</button>
-            ))}
-          </div>
+        <label className={styles.cardLabel} htmlFor="compound-principal">초기 원금<span className={styles.cardLabelHint}>거치 시작 금액</span></label>
+        <div className={styles.inputRow}>
+          <input id="compound-principal" className={styles.numInput} type="text" inputMode="decimal"
+            value={principal} onChange={e => setPrincipal(commaDecimal(e.target.value))} />
+          <span className={styles.unit}>만원</span>
+        </div>
+        <div className={`${styles.chips} ${styles.chipGrid4}`}>
+          {PRINCIPAL_PRESETS.map(p => (
+            <button key={p.value} type="button" aria-pressed={parseAmount(principal) === p.value}
+              className={`${styles.chip} ${parseAmount(principal) === p.value ? styles.chipActive : ''}`}
+              onClick={() => setPrincipal(commaDecimal(String(p.value)))}
+            >{p.label}</button>
+          ))}
         </div>
 
         {/* 2. 투자 기간 */}
-        <div className={styles.card}>
+        <div className={styles.sec}>
           <label className={styles.cardLabel} htmlFor="compound-years">투자 기간</label>
           <div className={styles.inputRow}>
             <input id="compound-years" className={styles.numInput} type="number" inputMode="numeric"
               value={years} onChange={e => setYears(e.target.value)} />
             <span className={styles.unit}>년</span>
           </div>
-          <div className={styles.chips}>
+          <div className={`${styles.chips} ${styles.chipGrid5}`}>
             {YEAR_PRESETS.map(y => (
               <button key={y} type="button" aria-pressed={years === String(y)}
                 className={`${styles.chip} ${years === String(y) ? styles.chipActive : ''}`}
@@ -213,14 +213,14 @@ export default function CompoundClient() {
         </div>
 
         {/* 3. 적립액 + 주기 */}
-        <div className={styles.card}>
+        <div className={styles.sec}>
           <label className={styles.cardLabel} htmlFor="compound-contribution">정기 적립액<span className={styles.cardLabelHint}>주기당</span></label>
           <div className={styles.inputRow}>
             <input id="compound-contribution" className={styles.numInput} type="text" inputMode="decimal"
               value={contribution} onChange={e => setContribution(commaDecimal(e.target.value))} />
             <span className={styles.unit}>만원</span>
           </div>
-          <div className={styles.chips}>
+          <div className={`${styles.chips} ${styles.chipGrid4}`} role="group" aria-label="적립 주기">
             {SIMPLE_CONTRIB_FREQS.map(f => (
               <button key={f.id} type="button" aria-pressed={contributionFreqId === f.id}
                 className={`${styles.chip} ${contributionFreqId === f.id ? styles.chipActive : ''}`}
@@ -230,8 +230,8 @@ export default function CompoundClient() {
           </div>
         </div>
 
-        {/* 4. 수익률 (월/년 선택) + 복리 주기 */}
-        <div className={styles.card}>
+        {/* 4. 수익률 (월/년 선택) + 복리 주기 — 연/월 고르기는 입력칸 옆에 (예전 따로 한 줄) */}
+        <div className={styles.sec}>
           <label className={styles.cardLabel} htmlFor="compound-rate">
             수익률
             <span className={styles.cardLabelHint}>
@@ -242,21 +242,20 @@ export default function CompoundClient() {
             <input id="compound-rate" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
               value={rateInput} onChange={e => setRateInput(e.target.value)} />
             <span className={styles.unit}>%</span>
-          </div>
-          {/* 월/년 토글 */}
-          <div className={styles.optionRow} style={{ marginTop: 8 }} role="group" aria-label="수익률 입력 단위">
-            <button type="button" aria-pressed={rateType === 'yearly'}
-              className={`${styles.optionBtn} ${rateType === 'yearly' ? styles.optionActive : ''}`}
-              onClick={() => setRateType('yearly')}
-            >연 수익률</button>
-            <button type="button" aria-pressed={rateType === 'monthly'}
-              className={`${styles.optionBtn} ${rateType === 'monthly' ? styles.optionActive : ''}`}
-              onClick={() => setRateType('monthly')}
-            >월 수익률</button>
+            <div className={styles.rateTypeSeg} role="group" aria-label="수익률 입력 단위">
+              <button type="button" aria-pressed={rateType === 'yearly'}
+                className={`${styles.optionBtn} ${rateType === 'yearly' ? styles.optionActive : ''}`}
+                onClick={() => setRateType('yearly')}
+              >연 수익률</button>
+              <button type="button" aria-pressed={rateType === 'monthly'}
+                className={`${styles.optionBtn} ${rateType === 'monthly' ? styles.optionActive : ''}`}
+                onClick={() => setRateType('monthly')}
+              >월 수익률</button>
+            </div>
           </div>
           {/* 연 수익률 모드일 때만 빠른 프리셋 노출 */}
           {rateType === 'yearly' && (
-            <div className={styles.chips}>
+            <div className={`${styles.chips} ${styles.chipGrid5}`}>
               {RATE_PRESETS.map(r => (
                 <button key={r} type="button" aria-pressed={rateInput === String(r)}
                   className={`${styles.chip} ${rateInput === String(r) ? styles.chipActive : ''}`}
@@ -282,42 +281,6 @@ export default function CompoundClient() {
           )}
         </div>
 
-        {/* 5. 목표 금액 */}
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="compound-goal">목표 금액<span className={styles.cardLabelHint}>{yearsNum}년 후 달성</span></label>
-          <div className={styles.inputRow}>
-            <input id="compound-goal" className={styles.numInput} type="text" inputMode="decimal"
-              value={goal} onChange={e => setGoal(commaDecimal(e.target.value))} />
-            <span className={styles.unit}>만원</span>
-          </div>
-          <div className={styles.chips}>
-            {GOAL_PRESETS.map(g => (
-              <button key={g.value} type="button" aria-pressed={parseAmount(goal) === g.value}
-                className={`${styles.chip} ${parseAmount(goal) === g.value ? styles.chipActive : ''}`}
-                onClick={() => setGoal(commaDecimal(String(g.value)))}
-              >{g.label}</button>
-            ))}
-          </div>
-        </div>
-
-        {/* 6. 물가 상승률 */}
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="compound-inflation">물가 상승률<span className={styles.cardLabelHint}>인플레이션</span></label>
-          <div className={styles.inputRow}>
-            <input id="compound-inflation" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
-              value={inflationRate} onChange={e => setInflationRate(e.target.value)} />
-            <span className={styles.unit}>%/년</span>
-          </div>
-          <div className={styles.chips}>
-            {INFLATION_PRESETS.map(p => (
-              <button key={p.rate} type="button" aria-pressed={parseFloat(inflationRate) === p.rate}
-                className={`${styles.chip} ${parseFloat(inflationRate) === p.rate ? styles.chipActive : ''}`}
-                onClick={() => setInflationRate(String(p.rate))}
-              >{p.rate}%</button>
-            ))}
-          </div>
-        </div>
-
       </div>
 
       {/* ─────────────── 결과 ─────────────── */}
@@ -328,8 +291,8 @@ export default function CompoundClient() {
           <p>원금 또는 적립액, 수익률(&gt;0), 투자 기간(&gt;0)을 입력하면 계산됩니다.</p>
         </div>
       ) : (
-        <>
-          {/* 1. 메인 결과 — 최종 자산 */}
+        /* 1. 메인 결과 — 최종 자산 */
+        <ResultBand>
           <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
             <div className={styles.heroLabel}>{yearsNum}년 후 최종 금액</div>
             <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatEok(result.finalValue)} wrap /></div>
@@ -340,56 +303,96 @@ export default function CompoundClient() {
               실효 연 수익률 {result.effectiveAnnualReturn.toFixed(2)}%
             </div>
           </div>
+        </ResultBand>
+      )}
 
-          {/* 2. 목표 역산 */}
-          {reverse && (
-            <div className={`${styles.hero} ${styles.heroGold}`}>
-              <div className={styles.heroLabel}>{yearsNum}년 후 {formatEok(goalNum)} 달성</div>
-              <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                {reverse.requiredMonthly === 0 ? '0원' : `매월 ${formatEok(reverse.requiredMonthly)}`}
-              </div>
-              <div className={styles.heroSub}>
-                연 수익률 {annualRateNum.toFixed(2)}% · 초기 원금 {formatEok(principalNum)} 가정
-              </div>
-              <div className={styles.feasibilityBadge}
-                style={{ background: `${reverse.feasibilityColor}1A`, color: reverse.feasibilityColor, border: `1px solid ${reverse.feasibilityColor}55` }}>
-                {reverse.feasibilityLabel}
-              </div>
-              <div className={styles.feasibilityNote}>{reverse.feasibilityNote}</div>
+      {/* 5. 목표 금액 — 아래 목표 역산에만 쓰여 결과 뒤로 */}
+      <div className={styles.card}>
+        <label className={styles.cardLabel} htmlFor="compound-goal">목표 금액<span className={styles.cardLabelHint}>{yearsNum}년 후 달성</span></label>
+        <div className={styles.inputRow}>
+          <input id="compound-goal" className={styles.numInput} type="text" inputMode="decimal"
+            value={goal} onChange={e => setGoal(commaDecimal(e.target.value))} />
+          <span className={styles.unit}>만원</span>
+        </div>
+        <div className={`${styles.chips} ${styles.chipGrid5}`}>
+          {GOAL_PRESETS.map(g => (
+            <button key={g.value} type="button" aria-pressed={parseAmount(goal) === g.value}
+              className={`${styles.chip} ${parseAmount(goal) === g.value ? styles.chipActive : ''}`}
+              onClick={() => setGoal(commaDecimal(String(g.value)))}
+            >{g.label}</button>
+          ))}
+        </div>
+      </div>
+
+      {/* 2. 목표 역산 */}
+      {result && reverse && (
+        <div className={`${styles.hero} ${styles.heroGold}`}>
+          <div className={styles.heroLabel}>{yearsNum}년 후 {formatEok(goalNum)} 달성</div>
+          <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
+            {reverse.requiredMonthly === 0 ? '0원' : `매월 ${formatEok(reverse.requiredMonthly)}`}
+          </div>
+          <div className={styles.heroSub}>
+            연 수익률 {annualRateNum.toFixed(2)}% · 초기 원금 {formatEok(principalNum)} 가정
+          </div>
+          <div className={styles.feasibilityBadge}
+            style={{ background: `color-mix(in srgb, ${reverse.feasibilityColor} 10%, transparent)`, color: `color-mix(in srgb, ${reverse.feasibilityColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${reverse.feasibilityColor} 33%, transparent)` }}>
+            {reverse.feasibilityLabel}
+          </div>
+          <div className={styles.feasibilityNote}>{reverse.feasibilityNote}</div>
+        </div>
+      )}
+
+      {/* 6. 물가 상승률 — 아래 실질 가치에만 쓰여 결과 뒤로 */}
+      <div className={styles.card}>
+        <label className={styles.cardLabel} htmlFor="compound-inflation">물가 상승률<span className={styles.cardLabelHint}>인플레이션</span></label>
+        <div className={styles.inputRow}>
+          <input id="compound-inflation" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
+            value={inflationRate} onChange={e => setInflationRate(e.target.value)} />
+          <span className={styles.unit}>%/년</span>
+        </div>
+        <div className={`${styles.chips} ${styles.chipGrid5}`}>
+          {INFLATION_PRESETS.map(p => (
+            <button key={p.rate} type="button" aria-pressed={parseFloat(inflationRate) === p.rate}
+              className={`${styles.chip} ${parseFloat(inflationRate) === p.rate ? styles.chipActive : ''}`}
+              onClick={() => setInflationRate(String(p.rate))}
+            >{p.rate}%</button>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. 인플레이션 실질 가치 */}
+      {result && realValue && (
+        <>
+          <div className={styles.compareGrid}>
+            <div className={styles.compareCard}>
+              <p className={styles.compareTitle}>명목 가치 (Nominal)</p>
+              <p className={styles.compareDesc}>계산기에 표시되는 금액</p>
+              <p className={`${styles.compareMain} ${styles.compareMainAccent}`}>{formatEok(result.finalValue)}</p>
+              <p className={styles.compareLabel}>{yearsNum}년 후 통장 잔고</p>
             </div>
-          )}
+            <div className={`${styles.compareCard} ${styles.compareCardCyan}`}>
+              <p className={styles.compareTitle}>실질 가치 (Real)</p>
+              <p className={styles.compareDesc}>오늘의 구매력 기준</p>
+              <p className={`${styles.compareMain} ${styles.compareMainCyan}`}>{formatEok(realValue.realValue)}</p>
+              <p className={styles.compareLabel}>물가상승률 {inflationNum}% 적용</p>
+            </div>
+          </div>
 
-          {/* 3. 인플레이션 실질 가치 */}
-          {realValue && (
-            <>
-              <div className={styles.compareGrid}>
-                <div className={styles.compareCard}>
-                  <p className={styles.compareTitle}>명목 가치 (Nominal)</p>
-                  <p className={styles.compareDesc}>계산기에 표시되는 금액</p>
-                  <p className={`${styles.compareMain} ${styles.compareMainAccent}`}>{formatEok(result.finalValue)}</p>
-                  <p className={styles.compareLabel}>{yearsNum}년 후 통장 잔고</p>
-                </div>
-                <div className={`${styles.compareCard} ${styles.compareCardCyan}`}>
-                  <p className={styles.compareTitle}>실질 가치 (Real)</p>
-                  <p className={styles.compareDesc}>오늘의 구매력 기준</p>
-                  <p className={`${styles.compareMain} ${styles.compareMainCyan}`}>{formatEok(realValue.realValue)}</p>
-                  <p className={styles.compareLabel}>물가상승률 {inflationNum}% 적용</p>
-                </div>
-              </div>
+          <div className={`${styles.hero} ${styles.heroCyan}`}>
+            <div className={styles.heroLabel}>실질 연 수익률 (Fisher 공식)</div>
+            <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>{realValue.realReturnRate.toFixed(2)}%</div>
+            <div className={styles.heroSub}>
+              명목 {annualRateNum.toFixed(2)}% − 인플레이션 {inflationNum}% ≈ 실질 {realValue.realReturnRate.toFixed(2)}%
+            </div>
+            <div className={styles.heroDesc}>
+              구매력 손실: {realValue.purchasingPowerLossPercent}% · 실질 가치 = 명목 ÷ (1+인플레이션)^{yearsNum}
+            </div>
+          </div>
+        </>
+      )}
 
-              <div className={`${styles.hero} ${styles.heroCyan}`}>
-                <div className={styles.heroLabel}>실질 연 수익률 (Fisher 공식)</div>
-                <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>{realValue.realReturnRate.toFixed(2)}%</div>
-                <div className={styles.heroSub}>
-                  명목 {annualRateNum.toFixed(2)}% − 인플레이션 {inflationNum}% ≈ 실질 {realValue.realReturnRate.toFixed(2)}%
-                </div>
-                <div className={styles.heroDesc}>
-                  구매력 손실: {realValue.purchasingPowerLossPercent}% · 실질 가치 = 명목 ÷ (1+인플레이션)^{yearsNum}
-                </div>
-              </div>
-            </>
-          )}
-
+      {result && (
+        <>
           {/* 4. 시나리오 비교 */}
           <div className={styles.card}>
             <div className={styles.cardLabel}>수익률 시나리오 비교 — {yearsNum}년 후 자산</div>
@@ -408,7 +411,7 @@ export default function CompoundClient() {
                   <div key={scenario.id}
                     className={`${styles.scenarioRow} ${isBaseline ? styles.scenarioRowBaseline : ''}`}>
                     <span className={styles.scenarioName} style={{ color: scenario.color }}>
-                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: '#EA580C', marginLeft: 6 }}>⚠ {scenario.warning}</span>}
+                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: 'var(--orange-600)', marginLeft: 6 }}>{scenario.warning}</span>}
                     </span>
                     <span className={styles.scenarioRate} style={{ color: scenario.color }}>{scenario.rate}%</span>
                     <span className={styles.scenarioValue}>{formatEok(r.finalValue)}</span>

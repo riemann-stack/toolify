@@ -60,15 +60,24 @@
   margin-bottom: 10px;
   font-weight: 600;
 }
-.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-@media (max-width: 480px) { .fieldRow { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* ㎡·평 두 칸은 휴대폰에서도 나란히 (360px 한 칸 약 145px) */
+.fieldRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.field { min-width: 0; }
+/* ── 카드 안 구역 (2026-12) ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* 입력 */
+.inputRow { display: flex; align-items: center; gap: 6px; }
 .numInput {
+  flex: 1;
+  min-width: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 12px 50px 12px 14px;
+  padding: 12px 12px;
   font-family: var(--font-sans);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -84,9 +93,7 @@
 .numInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .numInput { -moz-appearance: textfield; appearance: textfield; }
 .unit {
-  position: absolute;
-  right: 30px;
-  bottom: 28px;
+  flex-shrink: 0;
   font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -97,13 +104,16 @@
 .quickRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
 }
 .quickChip {
+  position: relative;
+  min-height: 36px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 7px 14px;
+  padding: 0 14px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -112,8 +122,9 @@
 }@media (hover: hover) {
   .quickChip:hover { color: var(--purple-600); border-color: rgba(124,58,237,0.40); }
 }
+.quickChip::after { content: ''; position: absolute; inset: -4px -2px; } /* 히트 영역 44 */
 /* 360px: 14px 칩 8개가 3줄로 늘지 않게(2줄 유지) 좌우 여백만 조금 줄인다 */
-@media (max-width: 380px) { .quickChip { padding: 7px 11px; } }
+@media (max-width: 380px) { .quickChip { padding: 0 11px; } }
 .quickChipActive {
   background: rgba(124,58,237,0.15);
   color: var(--purple-600);
@@ -216,7 +227,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 액션 */
 .copyBtn {

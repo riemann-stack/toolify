@@ -43,87 +43,91 @@
   .resetBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 
-/* ── 명절 선택 ── */
+/* ── 입력 카드 한 장 (휴대폰 입력 줄이기) ── */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secHead .subLabel { margin-bottom: 0; }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 700; }
+@media (max-width: 480px) {
+  .card { padding: 16px 14px; }
+}
+
+/* ── 명절 선택 — 한 줄 3칸 + 고른 명절 설명 한 줄 ── */
 .holidayRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
-@media (max-width: 540px) { .holidayRow { grid-template-columns: 1fr; } }
 
 .holidayBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 12px;
+  border-radius: var(--radius-s);
+  min-height: 40px;
+  padding: 6px 4px;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   font-family: var(--font-sans);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   transition: all 0.15s;
   min-width: 0;
 }
+.holidayBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) {
   .holidayBtn:hover { border-color: var(--accent); }
 }
 .holidayActive {
   background: linear-gradient(140deg, rgba(217,119,6,0.18), rgba(220,38,38,0.14));
   border-color: var(--amber-600);
+  box-shadow: inset 0 0 0 1px var(--amber-600);
 }
-.holidayEmoji { font-size: 26px; line-height: 1; }
 .holidayName {
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--text);
+  white-space: nowrap;
 }
 .holidayActive .holidayName { color: var(--amber-600); }
-.holidayDesc {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.5;
-}
 
-/* ── 상 형식 ── */
+/* ── 상 형식 — 한 줄 3칸. 첫 칸('5열 차례상 (정석)')이 길어 넓게 ── */
 .formatRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
 }
-@media (max-width: 540px) { .formatRow { grid-template-columns: 1fr; } }
 .formatBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  min-height: 40px;
+  padding: 6px 4px;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   font-family: var(--font-sans);
   transition: all 0.15s;
   min-width: 0;
 }
+.formatBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) {
   .formatBtn:hover { border-color: var(--accent); }
 }
 .formatActive {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .formatName {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
-  margin-bottom: 2px;
+  white-space: nowrap;
 }
-.formatActive .formatName { color: var(--accent); }
-.formatDesc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-}
+.formatActive .formatName { color: var(--accent-ink); }
 
-/* ── 인원 슬라이더 ── */
+/* ── 인원 슬라이더 + 빠른 값 한 줄 6칸 ── */
 .peopleRow {
   display: flex;
   flex-direction: column;
@@ -131,25 +135,30 @@
 }
 .slider { width: 100%; accent-color: var(--accent); }
 .peopleQuick {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 5px;
-  flex-wrap: wrap;
 }
 .quickBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 6px 12px;
+  min-height: 40px;
+  padding: 0 2px;
   font-size: 14px;
   color: var(--text);
   font-family: var(--font-sans);
+  white-space: nowrap;
   cursor: pointer;
 }
+.quickBtn::after { content: ''; position: absolute; inset: -2px 0; }
 .quickActive {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 /* ── 히어로 카드 ── */

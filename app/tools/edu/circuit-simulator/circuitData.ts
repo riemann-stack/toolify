@@ -51,7 +51,6 @@ export type CircuitType = 'series' | 'parallel'
 export type Preset = {
   id: string
   name: string
-  icon: string
   desc: string
   voltage: number
   type: CircuitType
@@ -65,13 +64,13 @@ export type Preset = {
 }
 
 export const PRESETS: Preset[] = [
-  { id: 'simple',    name: '단일 저항',   icon: '⚡',  desc: '옴의 법칙 V=IR 기본',         voltage: 12, type: 'series',   resistors: [{ value: 100, label: 'R1' }], grade: '중학 과학 기초' },
-  { id: 'series-2',  name: '직렬 2개',    icon: '━',   desc: '전류 일정·전압 분배',          voltage: 12, type: 'series',   resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }], grade: '중학 과학' },
-  { id: 'parallel-2',name: '병렬 2개',    icon: '▥',   desc: '전압 일정·전류 분배',          voltage: 12, type: 'parallel', resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }], grade: '중학 과학' },
-  { id: 'series-3',  name: '직렬 3개',    icon: '═',   desc: '분압 회로',                  voltage: 9,  type: 'series',   resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }, { value: 300, label: 'R3' }], grade: '고교 물리학 빈출' },
-  { id: 'parallel-3',name: '병렬 3개',    icon: '⫴',   desc: '저항 3개 병렬',               voltage: 12, type: 'parallel', resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }, { value: 300, label: 'R3' }], grade: '고교 물리학' },
-  { id: 'led',       name: 'LED 회로',    icon: '💡',  desc: '5V + 빨간 LED(2V) + 220Ω',    voltage: 5,  type: 'series',   resistors: [{ value: 220, label: 'R(전류제한)' }], grade: 'DIY 실용', note: '빨간 LED 전압강하 2V 반영 — 저항엔 3V가 걸립니다', ledDropV: 2 },
-  { id: 'usb-led',   name: 'USB 전원 LED', icon: '🔌', desc: 'USB 5V + 빨간 LED + 330Ω',    voltage: 5,  type: 'series',   resistors: [{ value: 330, label: 'R(전류제한)' }], grade: 'DIY 실용', note: '전류를 낮춰 더 안전 — 저항엔 3V가 걸립니다', ledDropV: 2 },
+  { id: 'simple',    name: '단일 저항',   desc: '옴의 법칙 V=IR 기본',         voltage: 12, type: 'series',   resistors: [{ value: 100, label: 'R1' }], grade: '중학 과학 기초' },
+  { id: 'series-2',  name: '직렬 2개',    desc: '전류 일정·전압 분배',          voltage: 12, type: 'series',   resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }], grade: '중학 과학' },
+  { id: 'parallel-2',name: '병렬 2개',    desc: '전압 일정·전류 분배',          voltage: 12, type: 'parallel', resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }], grade: '중학 과학' },
+  { id: 'series-3',  name: '직렬 3개',    desc: '분압 회로',                  voltage: 9,  type: 'series',   resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }, { value: 300, label: 'R3' }], grade: '고교 물리학 빈출' },
+  { id: 'parallel-3',name: '병렬 3개',    desc: '저항 3개 병렬',               voltage: 12, type: 'parallel', resistors: [{ value: 100, label: 'R1' }, { value: 200, label: 'R2' }, { value: 300, label: 'R3' }], grade: '고교 물리학' },
+  { id: 'led',       name: 'LED 회로',    desc: '5V + 빨간 LED(2V) + 220Ω',    voltage: 5,  type: 'series',   resistors: [{ value: 220, label: 'R(전류제한)' }], grade: 'DIY 실용', note: '빨간 LED 전압강하 2V 반영 — 저항엔 3V가 걸립니다', ledDropV: 2 },
+  { id: 'usb-led',   name: 'USB 전원 LED', desc: 'USB 5V + 빨간 LED + 330Ω',    voltage: 5,  type: 'series',   resistors: [{ value: 330, label: 'R(전류제한)' }], grade: 'DIY 실용', note: '전류를 낮춰 더 안전 — 저항엔 3V가 걸립니다', ledDropV: 2 },
 ]
 
 // 전력 정격 옵션
@@ -84,12 +83,12 @@ export const POWER_RATINGS = [
 ]
 
 export const VOLTAGE_QUICK = [
-  { v: 1.5, l: '🔋 1.5V', n: '건전지 AA' },
-  { v: 3.0, l: '🔋 3V',   n: 'CR2032' },
-  { v: 5.0, l: '🔌 5V',   n: 'USB' },
-  { v: 9.0, l: '🔋 9V',   n: '각형 건전지' },
-  { v: 12,  l: '🚗 12V',  n: '자동차' },
-  { v: 24,  l: '⚙️ 24V',  n: '산업용' },
+  { v: 1.5, l: '1.5V', n: '건전지 AA' },
+  { v: 3.0, l: '3V',   n: 'CR2032' },
+  { v: 5.0, l: '5V',   n: 'USB' },
+  { v: 9.0, l: '9V',   n: '각형 건전지' },
+  { v: 12,  l: '12V',  n: '자동차' },
+  { v: 24,  l: '24V',  n: '산업용' },
 ]
 
 export type CalcResult = {

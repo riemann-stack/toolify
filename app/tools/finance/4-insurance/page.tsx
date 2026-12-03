@@ -126,7 +126,7 @@ export default function FourInsurancePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['보험', '총 요율', '근로자', '사업주'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -149,7 +149,7 @@ export default function FourInsurancePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             * 장기요양보험은 보수월액 기준 {R26.ltc.rateOfSalary}% (건강보험료의 약 {ltcOfHealth(R26)}%로 환산)<br />
             * 고용안정·직업능력개발 요율은 150인 미만 {R26.unemp.extra.under150}%, 150인 이상 우선지원대상기업 0.45%, 150인 이상 1,000인 미만 {R26.unemp.extra.under1000}%, 1,000인 이상 {R26.unemp.extra.over1000}%로 사업주만 냅니다(계산기는 우선지원대상기업 구간을 따로 두지 않았습니다).<br />
             * 산재보험은 사업종류별 고시 요율(예: 금융·보험업 {WC_FIN}%, 건설업 {WC_CONS}%)에 출퇴근재해 {WORKERS_COMP_COMMUTE_PERMILLE / 10}%가 더해지고, 임금채권부담금 {WAGE_CLAIM_LEVY_PERMILLE / 10}%도 사업주가 함께 냅니다. 광업·임업 등 고위험 업종은 요율이 더 높습니다.
@@ -166,7 +166,7 @@ export default function FourInsurancePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '2025년', '2026년', '변화'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -186,7 +186,7 @@ export default function FourInsurancePage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.k}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{r.a}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.b}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 12 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
@@ -208,7 +208,7 @@ export default function FourInsurancePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['연도', '총 요율', '근로자 부담', '월 300만원 본인 부담'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -260,7 +260,7 @@ export default function FourInsurancePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '근로자', '사업주'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -323,7 +323,7 @@ export default function FourInsurancePage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['보험', '가입 대상', '주요 적용 제외'].map(h => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -396,12 +396,12 @@ export default function FourInsurancePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/salary',     icon: '💰', name: '연봉 실수령액 계산기',  desc: '2026년 기준 세후 월 실수령액' },
-              { href: '/tools/finance/installment',icon: '💳', name: '카드 할부 계산기',      desc: '월 납부액·일시불 vs 무이자 비교' },
-              { href: '/tools/finance/vat',        icon: '🧾', name: '부가세 계산기',         desc: '공급가액·부가세 역산 계산' },
-              { href: '/tools/finance/cost-rate',  icon: '🍽️', name: '음식점 원가율 계산기',    desc: '재료비·배달 수수료·실질 원가율' },
-              { href: '/tools/finance/car-cost',   icon: '🚗', name: '자동차 유지비 계산기',  desc: '유류비·보험·소모품·감가상각' },
-              { href: '/tools/finance/loan',       icon: '💳', name: '대출이자 계산기',       desc: '원리금균등·원금균등 비교' },
+              { href: '/tools/finance/salary',     name: '연봉 실수령액 계산기',  desc: '2026년 기준 세후 월 실수령액' },
+              { href: '/tools/finance/installment',name: '카드 할부 계산기',      desc: '월 납부액·일시불 vs 무이자 비교' },
+              { href: '/tools/finance/vat',        name: '부가세 계산기',         desc: '공급가액·부가세 역산 계산' },
+              { href: '/tools/finance/cost-rate',  name: '음식점 원가율 계산기',    desc: '재료비·배달 수수료·실질 원가율' },
+              { href: '/tools/finance/car-cost',   name: '자동차 유지비 계산기',  desc: '유류비·보험·소모품·감가상각' },
+              { href: '/tools/finance/loan',       name: '대출이자 계산기',       desc: '원리금균등·원금균등 비교' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -416,9 +416,8 @@ export default function FourInsurancePage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

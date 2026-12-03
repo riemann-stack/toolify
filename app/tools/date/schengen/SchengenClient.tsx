@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './schengen.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 쉥겐 90/180 규칙
@@ -179,7 +180,7 @@ export default function SchengenClient() {
         : '기준일에는 입국 불가 (90일 소진)',
       calc.nextEntry !== null ? `다음 입국 가능일: ${dayToISO(calc.nextEntry)}` : '향후 1년 내 입국 가능일 없음',
       calc.violFirst !== null && calc.violLast !== null
-        ? `⚠️ ${calc.violFirst > calc.refDay ? '계획대로면 초과 체류 예정' : '초과 체류 감지'}: ${dayToISO(calc.violFirst)}~${dayToISO(calc.violLast)} (최대 ${calc.violMax}일 초과)` : null,
+        ? `${calc.violFirst > calc.refDay ? '계획대로면 초과 체류 예정' : '초과 체류 감지'}: ${dayToISO(calc.violFirst)}~${dayToISO(calc.violLast)} (최대 ${calc.violMax}일 초과)` : null,
       calc.ongoing > 0 ? `※ 출국일 미입력 ${calc.ongoing}건은 기준일까지 체류 중으로 계산` : null,
       calc.invalid > 0 ? `※ 잘못된 기록 ${calc.invalid}건은 계산에서 제외` : null,
       'youtil.kr/tools/date/schengen',
@@ -214,112 +215,115 @@ export default function SchengenClient() {
         쉥겐 회원국·규정은 변경될 수 있으며, 장기비자·거주허가 보유 시 별도 규칙이 적용됩니다. <strong>최종 입·출국 허가는 현지 입국심사관의 재량</strong>이며 본 계산은 참고용입니다.
       </Disclaimer>
 
-      {/* 기준일 */}
+      {/* 입력 — 기준일·출입국 기록을 카드 한 장에 (두 장이면 휴대폰에서 결과가 1,000px 가까이 밀렸다, 2026-12) */}
       <div className={s.card}>
-        <span className={s.cardLabel}>기준일</span>
+        {/* 기준일 — 이름표 옆 칸 + [오늘] */}
         <div className={s.refRow}>
+          <label className={s.refLabel} htmlFor="sg-ref">기준일</label>
           <input
+            id="sg-ref"
             className={s.input}
             type="date"
             value={refDate}
             onChange={(e) => setRefDate(e.target.value)}
-            aria-label="기준일"
           />
           <button type="button" className={s.todayBtn} onClick={() => setRefDate(todayStr())}>오늘</button>
         </div>
         <p className={s.hintText}>이 날짜 기준 직전 180일을 계산합니다. 미래 여행 계획 시 <strong>입국 예정일</strong>로 바꿔보세요.</p>
-      </div>
 
-      {/* 출입국 기록 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>출입국 기록 (쉥겐 입·출국)</span>
-        <div className={s.stayList}>
-          {stays.map((st, i) => {
-            const a = isoToDay(st.entry)
-            const b = isoToDay(st.exit)
-            const dur = a !== null && b !== null && b >= a ? b - a + 1 : null
-            const bad = (st.entry !== '' && a === null) || (st.exit !== '' && b === null) || (a !== null && b !== null && b < a)
-            const ongoing = a !== null && st.exit === '' && calc !== null && a <= calc.refDay  // 출국일 미정 → 기준일까지 체류 중으로 계산됨
-            const needExit = a !== null && st.exit === '' && calc !== null && a > calc.refDay  // 기준일 이후 입국 예정 → 출국 예정일이 있어야 계산
-            return (
-              <div key={st.id} className={s.stayRow}>
-                <div className={s.stayFields}>
-                  <div className={s.stayField}>
-                    <label className={s.fieldLabel} htmlFor={`sg-entry-${st.id}`}>입국일</label>
-                    <input id={`sg-entry-${st.id}`} className={s.input} type="date" value={st.entry} onChange={(e) => updateStay(st.id, 'entry', e.target.value)} />
+        {/* 출입국 기록 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>출입국 기록 (쉥겐 입·출국)</span>
+          <div className={s.stayList}>
+            {stays.map((st, i) => {
+              const a = isoToDay(st.entry)
+              const b = isoToDay(st.exit)
+              const dur = a !== null && b !== null && b >= a ? b - a + 1 : null
+              const bad = (st.entry !== '' && a === null) || (st.exit !== '' && b === null) || (a !== null && b !== null && b < a)
+              const ongoing = a !== null && st.exit === '' && calc !== null && a <= calc.refDay  // 출국일 미정 → 기준일까지 체류 중으로 계산됨
+              const needExit = a !== null && st.exit === '' && calc !== null && a > calc.refDay  // 기준일 이후 입국 예정 → 출국 예정일이 있어야 계산
+              return (
+                <div key={st.id} className={s.stayRow}>
+                  <div className={s.stayFields}>
+                    <div className={s.stayField}>
+                      <label className={s.fieldLabel} htmlFor={`sg-entry-${st.id}`}>입국일</label>
+                      <input id={`sg-entry-${st.id}`} className={s.input} type="date" value={st.entry} onChange={(e) => updateStay(st.id, 'entry', e.target.value)} />
+                    </div>
+                    <div className={s.stayField}>
+                      <label className={s.fieldLabel} htmlFor={`sg-exit-${st.id}`}>출국일</label>
+                      <input id={`sg-exit-${st.id}`} className={s.input} type="date" value={st.exit} onChange={(e) => updateStay(st.id, 'exit', e.target.value)} />
+                    </div>
                   </div>
-                  <div className={s.stayField}>
-                    <label className={s.fieldLabel} htmlFor={`sg-exit-${st.id}`}>출국일</label>
-                    <input id={`sg-exit-${st.id}`} className={s.input} type="date" value={st.exit} onChange={(e) => updateStay(st.id, 'exit', e.target.value)} />
+                  <div className={s.staySide}>
+                    <span className={`${s.durBadge} ${bad || needExit ? s.durBad : ''} ${ongoing ? s.durOngoing : ''}`}>
+                      {bad ? '날짜 오류' : dur !== null ? `${dur}일` : ongoing ? '체류 중' : needExit ? '출국일 필요' : '—'}
+                    </span>
+                    <button
+                      type="button"
+                      className={s.removeBtn}
+                      onClick={() => removeStay(st.id)}
+                      disabled={stays.length <= 1}
+                      aria-label={`기록 ${i + 1} 삭제`}
+                    >✕</button>
                   </div>
                 </div>
-                <div className={s.staySide}>
-                  <span className={`${s.durBadge} ${bad || needExit ? s.durBad : ''} ${ongoing ? s.durOngoing : ''}`}>
-                    {bad ? '날짜 오류' : dur !== null ? `${dur}일` : ongoing ? '체류 중' : needExit ? '출국일 필요' : '—'}
-                  </span>
-                  <button
-                    type="button"
-                    className={s.removeBtn}
-                    onClick={() => removeStay(st.id)}
-                    disabled={stays.length <= 1}
-                    aria-label={`기록 ${i + 1} 삭제`}
-                  >✕</button>
-                </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
+          <button type="button" className={s.addBtn} onClick={addStay}>＋ 기록 추가</button>
+          <p className={s.hintText}>
+            출국일을 비워 두면 <strong>기준일까지 체류 중</strong>으로 계산합니다. 출국 예정일이 정해져 있으면 입력하세요.
+          </p>
         </div>
-        <button type="button" className={s.addBtn} onClick={addStay}>＋ 기록 추가</button>
-        <p className={s.hintText}>
-          출국일을 비워 두면 <strong>기준일까지 체류 중</strong>으로 계산합니다. 출국 예정일이 정해져 있으면 입력하세요.
-        </p>
       </div>
 
       {/* 결과 */}
       {calc && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLead}>최근 180일 잔여 체류 가능일</p>
-            <div className={s.heroValue} style={{ color: remainColor }}>
-              <RollingNumber value={String(over ? 0 : calc.remaining)} /><span className={s.heroUnit}>일</span>
-            </div>
-            <p className={s.heroSub}>
-              {dayToISO(calc.winStart)} ~ {dayToISO(calc.refDay)} 중 <strong>{calc.used} / 90일</strong> 사용
-            </p>
-            {!refIsToday && (
-              <p className={s.invalidNote}>
-                ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
-                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLead}>최근 180일 잔여 체류 가능일</p>
+              <div className={s.heroValue} style={{ color: remainColor }}>
+                <RollingNumber value={String(over ? 0 : calc.remaining)} /><span className={s.heroUnit}>일</span>
+              </div>
+              <p className={s.heroSub}>
+                {dayToISO(calc.winStart)} ~ {dayToISO(calc.refDay)} 중 <strong>{calc.used} / 90일</strong> 사용
               </p>
-            )}
-            <div className={s.usageBar}>
-              <div className={s.usageFill} style={{ width: `${usedPct}%`, background: remainColor }} />
+              {!refIsToday && (
+                <p className={s.invalidNote}>
+                  ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
+                  <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+                </p>
+              )}
+              <div className={s.usageBar}>
+                <div className={s.usageFill} style={{ width: `${usedPct}%`, background: remainColor }} />
+              </div>
+              {over && (
+                <p className={s.overWarn}>이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
+              )}
+              {calc.violFirst !== null && calc.violLast !== null && (
+                <p className={s.overWarn} role="alert">
+                  {calc.violFirst > calc.refDay ? (
+                    <>입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
+                  ) : (
+                    <>기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
+                  )}
+                </p>
+              )}
+              {calc.count === 0 && (
+                <p className={s.invalidNote}>※ 최근 180일 내 쉥겐 체류가 <strong>없다는 가정</strong>의 결과입니다. 체류가 있었다면 위에 기록을 추가하세요.</p>
+              )}
+              {calc.ongoing > 0 && (
+                <p className={s.invalidNote}>※ 출국일이 빈 기록 {calc.ongoing}건은 <strong>기준일까지 체류 중</strong>으로 계산했습니다.</p>
+              )}
+              {calc.overlap && (
+                <p className={s.invalidNote}>※ 기록끼리 <strong>겹치는 구간</strong>이 있습니다 — 중복 입력이 아닌지 확인하세요. 계산은 겹친 날을 한 번만 셉니다.</p>
+              )}
+              {calc.invalid > 0 && (
+                <p className={s.invalidNote}>※ 날짜가 비었거나 잘못된 기록 {calc.invalid}건은 계산에서 제외했습니다.</p>
+              )}
             </div>
-            {over && (
-              <p className={s.overWarn}>⚠️ 이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
-            )}
-            {calc.violFirst !== null && calc.violLast !== null && (
-              <p className={s.overWarn} role="alert">
-                {calc.violFirst > calc.refDay ? (
-                  <>⚠️ 입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
-                ) : (
-                  <>⚠️ 기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
-                )}
-              </p>
-            )}
-            {calc.count === 0 && (
-              <p className={s.invalidNote}>※ 최근 180일 내 쉥겐 체류가 <strong>없다는 가정</strong>의 결과입니다. 체류가 있었다면 위에 기록을 추가하세요.</p>
-            )}
-            {calc.ongoing > 0 && (
-              <p className={s.invalidNote}>※ 출국일이 빈 기록 {calc.ongoing}건은 <strong>기준일까지 체류 중</strong>으로 계산했습니다.</p>
-            )}
-            {calc.overlap && (
-              <p className={s.invalidNote}>※ 기록끼리 <strong>겹치는 구간</strong>이 있습니다 — 중복 입력이 아닌지 확인하세요. 계산은 겹친 날을 한 번만 셉니다.</p>
-            )}
-            {calc.invalid > 0 && (
-              <p className={s.invalidNote}>※ 날짜가 비었거나 잘못된 기록 {calc.invalid}건은 계산에서 제외했습니다.</p>
-            )}
-          </div>
+          </ResultBand>
 
           <div className={s.statGrid}>
             <div className={s.statCard}>
@@ -368,7 +372,7 @@ export default function SchengenClient() {
           </button>
 
           <p className={s.note}>
-            🔒 입력한 출입국 날짜는 <strong>이 브라우저에만 저장</strong>되며 서버로 전송되지 않습니다. 입국일·출국일은 각각 체류 1일로 계산합니다.
+            입력한 출입국 날짜는 <strong>이 브라우저에만 저장</strong>되며 서버로 전송되지 않습니다. 입국일·출국일은 각각 체류 1일로 계산합니다.
           </p>
         </>
       )}

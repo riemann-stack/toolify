@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import styles from './capo.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'] as const
 type Note = typeof NOTES[number]
@@ -164,18 +165,17 @@ function CapoTab() {
 
   return (
     <div className={styles.tabContent}>
-      {/* 원래 키 */}
+      {/* 원래 키 + 카포 위치 — 카드 하나(구분선) */}
       <div className={styles.card}>
         <div className={styles.cardLabel}>① 원래 키 (곡의 실제 키 · 장조 기준)</div>
         <KeyGrid value={targetKey} onChange={setTargetKey} />
+        {/* 왜 그대로 적용되는지(같은 조표·다이아토닉 구성)는 FAQ에 있다 */}
         <p className={styles.note}>
-          * 장조 기준 계산기입니다. 단조 곡은 나란한 장조로 선택하세요 (Am→C, Em→G, Bm→D) —
-          조표와 다이아토닉 코드 구성이 같아 결과가 그대로 적용됩니다.
+          * 단조 곡은 나란한 장조로 고르세요 (Am→C, Em→G, Bm→D).
         </p>
-      </div>
 
       {/* 카포 위치 */}
-      <div className={styles.card}>
+      <div className={styles.sec}>
         <div className={styles.cardLabel}>② 카포 위치</div>
         <div className={styles.fretRow}>
           {[0,1,2,3,4,5,6,7].map(f => (
@@ -188,7 +188,6 @@ function CapoTab() {
             >
               <span className={styles.fretBtnNum}>{f === 0 ? '없음' : f}</span>
               {f !== 0 && <span className={styles.fretBtnSub}>fret</span>}
-              {recommendedFrets.has(f) && <span className={styles.fretBtnBadge}>✨</span>}
             </button>
           ))}
         </div>
@@ -200,29 +199,32 @@ function CapoTab() {
           aria-label="카포 프렛"
         />
       </div>
+      </div>
 
       {/* 결과 히어로 */}
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <div className={styles.heroLabel}>
-          카포 {fret === 0 ? '없음' : `${fret}프렛`}에서
-        </div>
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>연주 키(코드 모양)</div>
-            <div className={styles.heroChord}>{keyName(playPc)}</div>
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <div className={styles.heroLabel}>
+            카포 {fret === 0 ? '없음' : `${fret}프렛`}에서
           </div>
-          <div className={styles.heroArrow}>→</div>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>실제 울리는 키</div>
-            <div className={styles.heroChord}>{keyName(targetPc)}</div>
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>연주 키(코드 모양)</div>
+              <div className={styles.heroChord}>{keyName(playPc)}</div>
+            </div>
+            <div className={styles.heroArrow}>→</div>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>실제 울리는 키</div>
+              <div className={styles.heroChord}>{keyName(targetPc)}</div>
+            </div>
+          </div>
+          <div className={styles.heroNote}>
+            {fret === 0
+              ? <>카포 없이 {keyName(playPc)} 코드 모양 그대로 = <strong>{keyName(targetPc)}</strong> 소리</>
+              : <>{keyName(playPc)} 코드 모양 + 카포 {fret}프렛 = <strong>{keyName(targetPc)}</strong> 소리</>}
           </div>
         </div>
-        <div className={styles.heroNote}>
-          {fret === 0
-            ? <>카포 없이 {keyName(playPc)} 코드 모양 그대로 = <strong>{keyName(targetPc)}</strong> 소리</>
-            : <>{keyName(playPc)} 코드 모양 + 카포 {fret}프렛 = <strong>{keyName(targetPc)}</strong> 소리</>}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 카포별 코드 변환 표 */}
       <div className={styles.card}>
@@ -431,9 +433,9 @@ function TransposeTab() {
         <p className={styles.note}>
           * 건반과 다이아토닉 코드 변환 표는 장조 기준입니다. 단조 곡의 코드는 나란한 장조(Am→C) 표에서 찾으면 됩니다.
         </p>
-      </div>
 
-      <div className={styles.card}>
+      {/* 원래 키 · 이동 방향 · 반음 수 — 카드 하나(구분선) */}
+      <div className={styles.sec}>
         <div className={styles.cardLabel}>② 이동 방향</div>
         <div className={styles.dirRow}>
           <button
@@ -449,7 +451,7 @@ function TransposeTab() {
         </div>
       </div>
 
-      <div className={styles.card}>
+      <div className={styles.sec}>
         <div className={styles.cardLabel}>③ 이동 반음 수</div>
         <div className={styles.semiRow}>
           {[1,2,3,4,5,6].map(s => (
@@ -463,23 +465,26 @@ function TransposeTab() {
           ))}
         </div>
       </div>
-
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <div className={styles.heroLabel}>
-          {keyName(origPc)} 키 {direction === 'up' ? '↑' : '↓'} {semitones}반음 전조
-        </div>
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>원래 키</div>
-            <div className={styles.heroChord}>{keyName(origPc)}</div>
-          </div>
-          <div className={styles.heroArrow}>→</div>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>전조 후 키</div>
-            <div className={styles.heroChordBlue}>{keyName(newPc)}</div>
-          </div>
-        </div>
       </div>
+
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <div className={styles.heroLabel}>
+            {keyName(origPc)} 키 {direction === 'up' ? '↑' : '↓'} {semitones}반음 전조
+          </div>
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>원래 키</div>
+              <div className={styles.heroChord}>{keyName(origPc)}</div>
+            </div>
+            <div className={styles.heroArrow}>→</div>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>전조 후 키</div>
+              <div className={styles.heroChordBlue}>{keyName(newPc)}</div>
+            </div>
+          </div>
+        </div>
+      </ResultBand>
 
       {/* Piano */}
       <div className={styles.card}>

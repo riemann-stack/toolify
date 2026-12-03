@@ -290,17 +290,16 @@ export function checkEligibility(start: Date, end: Date, weekHours: number): Eli
 
 export interface PensionMeta {
   id: PensionMode
-  emoji: string
   label: string
   desc: string
   calculatedSame: boolean   // 일반 퇴직금과 동일 계산?
 }
 
 export const PENSIONS: PensionMeta[] = [
-  { id: 'normal', emoji: '💼', label: '일반 퇴직금',  desc: '근로기준법 기준 법정 퇴직금. 회사가 직접 지급.', calculatedSame: true },
-  { id: 'db',     emoji: '🏦', label: 'DB형 퇴직연금', desc: '확정급여형 — 평균임금 × 30 × 근속/365 (일반과 동일).',  calculatedSame: true },
-  { id: 'dc',     emoji: '📊', label: 'DC형 퇴직연금', desc: '확정기여형 — 회사 적립 + 근로자 운용. 결과 변동.',     calculatedSame: false },
-  { id: 'irp',    emoji: '🏛️', label: 'IRP 수령',     desc: '300만원 초과 퇴직급여는 IRP 의무 이전(55세 미만). 연금 수령 시 절세.', calculatedSame: true },
+  { id: 'normal', label: '일반 퇴직금',  desc: '근로기준법 기준 법정 퇴직금. 회사가 직접 지급.', calculatedSame: true },
+  { id: 'db',     label: 'DB형 퇴직연금', desc: '확정급여형 — 평균임금 × 30 × 근속/365 (일반과 동일).',  calculatedSame: true },
+  { id: 'dc',     label: 'DC형 퇴직연금', desc: '확정기여형 — 회사 적립 + 근로자 운용. 결과 변동.',     calculatedSame: false },
+  { id: 'irp',    label: 'IRP 수령',     desc: '300만원 초과 퇴직급여는 IRP 의무 이전(55세 미만). 연금 수령 시 절세.', calculatedSame: true },
 ]
 
 /* ─────────────────────────────────────────────

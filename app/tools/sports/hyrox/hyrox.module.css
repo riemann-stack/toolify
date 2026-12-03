@@ -34,6 +34,9 @@
   box-sizing: border-box;
 }
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
+/* 접는 칸(ui-opts) — 카드 사이 간격은 wrap gap이 맡는다 */
+.opts { margin-top: 0; }
+.optsNote { margin: 14px 0 10px; font-size: 13px; color: var(--muted); }
 .cardLabel {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
   font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
@@ -142,15 +145,19 @@
 .splitCum { font-family: var(--font-sans); color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* 중량표 */
-.tableWrap { overflow-x: auto; }
-.wTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); min-width: 420px; }
+/* 휴대폰 폭에 들어가게: 부문은 머리 두 줄(Open·Pro / 남·여), 영문 이름·횟수는 칸 아래 작은 줄.
+   칸 안에서는 꺾지 않고, 더 좁으면 .tableScroll이 가로로 민다 */
+.wTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); }
 .wTable th {
-  padding: 9px 8px; color: var(--muted); font-weight: 600; font-size: 13px;
-  border-bottom: 1px solid var(--border); text-align: center;
+  padding: 8px 6px; color: var(--muted); font-weight: 600; font-size: 13px;
+  border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap;
 }
-.wTable th:first-child { text-align: left; }
-.wTable td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: center; font-family: var(--font-sans); font-weight: 700; color: var(--text); }
+.wTable th.wStation { text-align: left; vertical-align: bottom; }
+.wTable td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: center; font-family: var(--font-sans); font-weight: 700; color: var(--text); white-space: nowrap; vertical-align: top; }
 .wTable td:first-child { text-align: left; font-family: var(--font-sans); color: var(--text); font-weight: 600; }
+.wTable td.wSpec { text-align: right; }
+.cardUnit { text-transform: none; letter-spacing: 0; }
+.wSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .wTable tr:last-child td { border-bottom: none; }
 .wProMale { color: var(--red-600); }
 
@@ -159,7 +166,7 @@
   font-family: var(--font-sans);
 }
 .zeroWarn {
-  font-size: 14px; color: var(--warning); line-height: 1.6; margin: 10px 0 0;
+  font-size: 14px; color: var(--warning); line-height: 1.6; margin: 0;
   font-family: var(--font-sans); font-weight: 600;
 }
 .note strong { color: var(--text); }

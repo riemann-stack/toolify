@@ -474,3 +474,26 @@
   line-height: 1.85;
 }
 .disclaimer ul strong { display: inline; color: var(--text); margin: 0; }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+.nowrap { white-space: nowrap; }
+/* pill 40px + 위아래 2px 누름 영역 = 44px */
+.pill { min-height: 40px; position: relative; }
+.pill::after { content: ''; position: absolute; inset: -2px 0; }
+/* 작은 재생 버튼(모드·진행 카드) 36px + 위아래 4px 누름 영역 = 44px */
+.playBtnSm { min-height: 36px; position: relative; }
+.playBtnSm::after { content: ''; position: absolute; inset: -4px 0; }
+@media (max-width: 600px) {
+  /* 탭 한 줄 4칸 — 칸 폭은 글자 길이대로 */
+  .tabs4 { grid-template-columns: repeat(4, auto); gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  /* 스케일 12개 3칸 네 줄 (예전 2칸 여섯 줄) — 360px 칸 ≈ 96px에 'Major Pent'(14px ≈ 80px)가 든다 */
+  .scaleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .scaleBtn { padding: 8px 4px; min-height: 44px; align-items: center; justify-content: center; text-align: center; }
+  .scaleLabel { font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}

@@ -320,6 +320,7 @@
   margin-left: auto;
 }
 .workInputs select {
+  min-height: 44px;  /* 누름 영역 44px (36px였다) */
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 6px;

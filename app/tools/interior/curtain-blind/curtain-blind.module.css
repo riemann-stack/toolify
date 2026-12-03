@@ -79,21 +79,37 @@
   font-family: var(--font-sans);
 }
 
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secHint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.field { min-width: 0; }
+.fieldLabel { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+/* 짧은 숫자 두 칸 — 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+
 /* ── 제품 종류 5개 ── */
 .productGrid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
+/* 휴대폰 3칸 — 가장 긴 '로만쉐이드'(15px ≈ 75px)가 360px 칸(≈ 96px)에 든다 */
 @media (max-width: 700px) {
-  .productGrid { grid-template-columns: repeat(2, 1fr); }
+  .productGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .productBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 10px;
-  font-size: 14px;
+  border-radius: var(--radius-s);
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
@@ -102,14 +118,6 @@
   position: relative;
 }@media (hover: hover) {
   .productBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.productBtn span.icon { display: block; font-size: 22px; margin-bottom: 6px; }
-.productBtn small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 4px;
-  font-weight: 600;
 }
 .prodCurtain { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .prodBlind   { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
@@ -174,30 +182,24 @@
 /* ── 창문 위치 프리셋 ── */
 .locationGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 .locationBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  padding: 0 2px;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--muted-strong);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
-  text-align: left;
+  text-align: center;
+  white-space: nowrap;
 }@media (hover: hover) {
   .locationBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.locationBtn small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 2px;
-  font-family: var(--font-sans);
-  font-weight: 700;
 }
 .locationActive {
   background: var(--accent-dim);
@@ -209,17 +211,20 @@
 /* ── 설치 방식 ── */
 .installGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) {
-  .installGrid { grid-template-columns: 1fr 1fr; }
+.installGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 .installBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
+  padding: 6px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -229,9 +234,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   line-height: 1.4;
-}@media (hover: hover) {
+}
+.installBtn small { font-size: 13px; color: var(--muted); font-weight: 400; }
+@media (hover: hover) {
   .installBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .installCeilingRecessed { border-color: rgba(155,89,182,0.40); }
@@ -248,31 +255,25 @@
 /* ── 길이 옵션 (커튼만) ── */
 .lengthGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 480px) {
-  .lengthGrid { grid-template-columns: 1fr 1fr; }
-}
 .lengthBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 6px;
-  font-size: 14px;
-  color: var(--muted);
+  border-radius: var(--radius-s);
+  padding: 0 2px;
+  font-size: 15px;
+  color: var(--muted-strong);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
 }@media (hover: hover) {
   .lengthBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.lengthSvg { display: block; }
 .lengthActive {
   background: var(--accent-dim);
   color: var(--accent-ink);
@@ -280,54 +281,19 @@
   font-weight: 700;
 }
 
-/* ── 주름 배수 슬라이더 ── */
-.pleatRow {
-  display: grid;
-  grid-template-columns: 1fr 60px;
-  gap: 12px;
-  align-items: center;
-}
-.slider {
-  appearance: none;
-  -webkit-appearance: none;
-  height: 4px;
-  background: var(--bg3);
-  border-radius: var(--radius-pill);
-  outline: none;
-  cursor: pointer;
-}
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  background: var(--accent);
-  border-radius: 50%;
-  cursor: pointer;
-  border: none;
-}
-.slider::-moz-range-thumb {
-  width: 18px; height: 18px; background: var(--accent);
-  border-radius: 50%; cursor: pointer; border: none;
-}
-.sliderValue {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 18px;
-  color: var(--accent);
-  text-align: right;
-}
+/* ── 주름 배수 — 한 줄 4칸 (슬라이더는 같은 네 값이라 뺐다) ── */
 .pleatPills {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 10px;
 }
 .pleatPill {
+  position: relative;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 6px 12px;
+  padding: 0 4px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
@@ -338,6 +304,7 @@
   .pleatPill:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .pleatPillStd { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); color: var(--accent); }
+.pleatPill::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
 .pleatPillActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 800; }
 
 /* ── 패널 스타일 ── */
@@ -350,7 +317,8 @@
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 6px;
+  padding: 6px 4px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -363,7 +331,6 @@
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 15px;
-  margin-top: 2px;
 }@media (hover: hover) {
   .panelBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
@@ -374,10 +341,11 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  min-height: 44px;
   font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
-  margin-top: 12px;
+  margin-top: 4px;
   cursor: pointer;
 }
 .toggleRow input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
@@ -437,11 +405,14 @@
   color: var(--text);
   white-space: nowrap;
 }
-.sizeTable td:last-child {
+/* 항목 아래 한 줄 설명 (예전엔 셋째 칸 — 휴대폰에서 항목·설명이 두 줄로 접혔다) */
+.sizeTable td:first-child small {
+  display: block;
+  margin-top: 2px;
   font-size: 13px;
+  font-weight: 400;
   color: var(--muted);
   font-family: var(--font-sans);
-  padding-left: 12px;
 }
 .sizeTable .highlightRow td {
   background: var(--accent-dim);
@@ -450,6 +421,7 @@
   border-top: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .sizeTable .highlightRow td:first-child { color: var(--accent); }
+.sizeTable .highlightRow td:first-child small { color: var(--muted-strong); }
 .sizeTable .highlightRow td:nth-child(2) { color: var(--accent); font-size: 15px; }
 
 /* ── 시각화 SVG ── */
@@ -485,15 +457,15 @@
 
 /* ── 패널 안내 ── */
 .panelTipCard {
-  background: rgba(234,88,12,0.14);
-  border: 1px solid rgba(234,88,12,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
   font-size: 15px;
   color: var(--text);
   line-height: 1.85;
 }
-.panelTipCard strong { color: var(--orange-600); font-family: var(--font-sans); font-weight: 700; }
+.panelTipCard strong { color: var(--warning); font-family: var(--font-sans); font-weight: 700; }
 
 /* ── 종류별 비교표 (탭 2) ── */
 .compareTable {
@@ -513,15 +485,21 @@
   text-transform: uppercase;
   font-weight: 600;
 }
+.compareTable th { white-space: nowrap; }
+.compareTable th:last-child { text-align: right; }
 .compareTable td:first-child { color: var(--text); font-weight: 700; }
-.compareTable td:nth-child(2) { color: var(--muted); }
-.compareTable td:nth-child(3) { color: var(--accent); font-family: var(--font-sans); font-weight: 700; font-size: 15px; }
+/* 특징 — 종류 아래 한 줄 */
+.compareTable td:first-child small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); word-break: keep-all; }
+.compareTable td:nth-child(2) { color: var(--accent); font-family: var(--font-sans); font-weight: 700; font-size: 15px; white-space: nowrap; }
 .compareTable td:last-child {
   font-family: var(--font-sans);
   font-weight: 800;
   color: var(--accent);
   text-align: right;
   white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .compareTable th, .compareTable td { padding: 10px 6px; }
 }
 
 /* 측정 가이드 */
@@ -562,3 +540,8 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* 휴대폰 카드 여백 줄임 (2026-12) */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}

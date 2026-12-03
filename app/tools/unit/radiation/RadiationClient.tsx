@@ -280,7 +280,6 @@ export default function RadiationClient() {
             const isClose = currentMSv > 0 && Math.abs(Math.log10(e.mSv) - Math.log10(currentMSv)) < 0.11
             return (
               <div key={i} className={`${s.expRow} ${isClose ? s.expRowMatch : ''}`}>
-                <span className={s.expEmoji}>{e.emoji}</span>
                 <span className={s.expLabel}>{e.label}</span>
                 <span className={s.expValue}>{fmtSci(e.mSv, 4)}<small>mSv</small></span>
                 <span className={s.expCat}>
@@ -302,7 +301,7 @@ export default function RadiationClient() {
 
       {/* ─── 6. 안전 한도 ─── */}
       <div className={s.card}>
-        <span className={s.cardLabel}>⚠️ 안전 한도 (ICRP · 한국 원안위)</span>
+        <span className={s.cardLabel}>안전 한도 (ICRP · 한국 원안위)</span>
         <div className={s.limitList}>
           {LIMITS.map((l, i) => {
             const exceeded = currentMSv > 0 && currentMSv >= l.mSv
@@ -332,7 +331,6 @@ export default function RadiationClient() {
         <div className={s.emfList}>
           {EMF_REFS.map((e, i) => (
             <div key={i} className={`${s.emfRow} ${s['emfCat_' + e.cat]}`}>
-              <span className={s.emfEmoji}>{e.emoji}</span>
               <span className={s.emfLabel}>{e.label}</span>
               <span className={s.emfValue}>{e.value}</span>
               <span className={s.emfSource}>{e.source}</span>

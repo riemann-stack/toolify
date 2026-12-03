@@ -11,6 +11,7 @@ import {
   DEFROST_UNIT_G,
   fmtSec, fmtTimer, splitMinSec,
 } from './microwaveUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'convert' | 'food' | 'timer' | 'guide'
 
@@ -269,7 +270,7 @@ export default function MicrowaveClient() {
           <div className={s.card}>
             <div className={s.compactRow}>
               <div className={s.compactField}>
-                <label className={s.compactLabel} htmlFor="microwave-ref-w">기준 출력 (W)</label>
+                <label className={s.compactLabel} htmlFor="microwave-ref-w">기준 출력</label>
                 <div className={s.compactWInput}>
                   <select
                     id="microwave-ref-w"
@@ -309,7 +310,7 @@ export default function MicrowaveClient() {
                 </div>
               </div>
               <div className={s.compactField}>
-                <label className={s.compactLabel} htmlFor="microwave-my-w">변환할 출력 (W)</label>
+                <label className={s.compactLabel} htmlFor="microwave-my-w">변환할 출력</label>
                 <div className={s.compactWInput}>
                   <select
                     id="microwave-my-w"
@@ -340,31 +341,33 @@ export default function MicrowaveClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{refW}W {fmtSec(refSecTotal)} → {myW}W</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmtSec(convertedSec)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
-                {diff > 0 ? '+' : ''}{Math.round(diff)}초
-              </strong>
-              {' · '}{myW > refW ? '⬇️ 더 짧게' : myW < refW ? '⬆️ 더 길게' : '동일'}
-            </p>
-            <button
-              className={s.playBtn}
-              onClick={() => {
-                setTab('timer')
-                const t = splitMinSec(convertedSec)
-                setTimerMin(String(t.m))
-                setTimerSec(String(t.s))
-                startTimer(convertedSec)
-              }}
-              type="button"
-            >
-              이 시간으로 타이머 시작
-            </button>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{refW}W {fmtSec(refSecTotal)} → {myW}W</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmtSec(convertedSec)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
+                  {diff > 0 ? '+' : ''}{Math.round(diff)}초
+                </strong>
+                {' · '}{myW > refW ? '↓ 더 짧게' : myW < refW ? '↑ 더 길게' : '동일'}
+              </p>
+              <button
+                className={s.playBtn}
+                onClick={() => {
+                  setTab('timer')
+                  const t = splitMinSec(convertedSec)
+                  setTimerMin(String(t.m))
+                  setTimerSec(String(t.s))
+                  startTimer(convertedSec)
+                }}
+                type="button"
+              >
+                이 시간으로 타이머 시작
+              </button>
+            </div>
+          </ResultBand>
 
           {/* W별 비교 막대 */}
           <div className={s.card}>
@@ -378,17 +381,17 @@ export default function MicrowaveClient() {
                 return (
                   <div key={c.w} className={s.barRow}>
                     <span className={s.barLabel}>
-                      {c.w}W{isMine && ' 👤'}{isRef && !isMine && ' 📋'}
+                      {c.w}W{isMine && ' 변환'}{isRef && !isMine && ' 기준'}
                     </span>
                     <div className={s.barTrack}>
                       <div
                         className={s.barFill}
                         style={{
                           width: `${Math.max(w, 4)}%`,
-                          background: isMine ? 'var(--accent)' : isRef ? 'var(--cyan-600)' : 'rgba(234,88,12,0.5)',
+                          background: isMine ? 'var(--accent)' : isRef ? 'var(--cyan-600)' : 'color-mix(in srgb, var(--orange-600) 30%, transparent)',
                         }}
                       >
-                        <span className={s.barValue}>{fmtSec(c.sec)}</span>
+                        <span className={s.barValue} style={isMine || isRef ? undefined : { color: 'var(--text)' }}>{fmtSec(c.sec)}</span>
                       </div>
                     </div>
                   </div>
@@ -412,6 +415,7 @@ export default function MicrowaveClient() {
       {/* ════════ 탭 2: 식품 프리셋 ════════ */}
       {tab === 'food' && (
         <>
+          {/* 입력 카드 한 장 — 식품(휴대폰 4칸) + 출력 W + 인분·시작 온도를 구분선 섹션으로 */}
           <div className={s.card}>
             <span className={s.cardLabel}>식품 종류 (12가지)</span>
             <div className={s.foodGrid}>
@@ -423,117 +427,118 @@ export default function MicrowaveClient() {
                   aria-pressed={foodId === f.id}
                   type="button"
                 >
-                  <span className={s.foodEmoji}>{f.emoji}</span>
                   <span className={s.foodLabel}>{f.shortLabel}</span>
                 </button>
               ))}
             </div>
+
+            {!food.forbidden && (
+              <>
+                <div className={s.sec}>
+                  {food.defrostMode ? (
+                    <div className={s.warnNote}>
+                      해동은 <strong>해동 모드(약 200W)</strong> 기준입니다. 일반 출력(W) 환산과 무관하니 전자레인지의 해동 버튼을 사용하세요.
+                    </div>
+                  ) : (
+                    <>
+                      <span className={s.secLabel} id="microwave-foodw-label">내 전자레인지 W</span>
+                      <div className={s.wGrid} role="group" aria-labelledby="microwave-foodw-label">
+                        {POWER_OPTIONS.map((w) => (
+                          <button
+                            key={w}
+                            aria-pressed={foodMyW === w}
+                            className={`${s.pill} ${s.gridPill} ${foodMyW === w ? s.pillActive : ''}`}
+                            onClick={() => setFoodMyW(w)}
+                            type="button"
+                          >
+                            {w}W
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div className={s.sec}>
+                  {/* 인분: 1~5 버튼(같은 값의 슬라이더는 뺌) — 시간 배수는 섹션 머리 오른쪽 */}
+                  <div className={s.secHead}>
+                    <span className={s.secLabel} id="microwave-qty-label">{food.defrostMode ? '무게' : '인분'}</span>
+                    <span className={s.secValue}>{qtyLabel} → 시간 ×{qtyMul.toFixed(2)}</span>
+                  </div>
+                  <div className={s.qtyGrid} role="group" aria-labelledby="microwave-qty-label">
+                    {[1, 2, 3, 4, 5].map((p) => (
+                      <button key={p} aria-pressed={portionN === p} className={`${s.pill} ${s.gridPill} ${portionN === p ? s.pillActive : ''}`} onClick={() => setPortions(String(p))} type="button">
+                        {food.defrostMode ? `${p * DEFROST_UNIT_G}g` : `${p}인분`}
+                      </button>
+                    ))}
+                  </div>
+                  {!food.defrostMode && (
+                    <>
+                      <div className={s.tempLine}>
+                        <span className={s.lineLabel} id="microwave-temp-label">시작 온도</span>
+                        <div className={s.tempGrid} role="group" aria-labelledby="microwave-temp-label">
+                          {TEMPS.map((t) => (
+                            <button
+                              key={t.id}
+                              className={`${s.pill} ${s.gridPill} ${startTemp === t.id ? s.pillActive : ''}`}
+                              onClick={() => setStartTemp(t.id)}
+                              aria-pressed={startTemp === t.id}
+                              type="button"
+                            >
+                              {t.label.split(' ')[0]}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <p className={s.secNote}>{tempHelp}</p>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           {food.forbidden ? (
             <div className={s.warnCardStrong}>
-              <strong>🚨 {food.label}</strong>
+              <strong>{food.label}</strong>
               <p>{food.warning}</p>
               <p style={{ marginTop: 8 }}>{food.tip}</p>
             </div>
           ) : (
             <>
-              <div className={s.card}>
-                <span className={s.cardLabel}>전자레인지·양·온도</span>
-                {food.defrostMode ? (
-                  <div className={s.warnNote} style={{ marginBottom: 12 }}>
-                    🧊 해동은 <strong>해동 모드(약 200W)</strong> 기준입니다. 일반 출력(W) 환산과 무관하니 전자레인지의 해동 버튼을 사용하세요.
-                  </div>
-                ) : (
-                  <div className={s.field}>
-                    <span className={s.fieldLabel} id="microwave-foodw-label">내 전자레인지 W</span>
-                    <div className={s.pillRow} role="group" aria-labelledby="microwave-foodw-label">
-                      {POWER_OPTIONS.map((w) => (
-                        <button
-                          key={w}
-                          aria-pressed={foodMyW === w}
-                          className={`${s.pill} ${foodMyW === w ? s.pillActive : ''}`}
-                          onClick={() => setFoodMyW(w)}
-                          type="button"
-                        >
-                          {w}W
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <div className={s.row2}>
-                  <div className={s.field}>
-                    <label className={s.fieldLabel} htmlFor="microwave-time">{food.defrostMode ? '무게' : '인분'} ({qtyLabel} → 시간 ×{qtyMul.toFixed(2)})</label>
-                    <input id="microwave-time"
-                      type="range"
-                      min={1}
-                      max={5}
-                      step={1}
-                      value={portions}
-                      onChange={(e) => setPortions(e.target.value)}
-                      className={s.slider}
-                    />
-                    <div className={s.pillRow} style={{ marginTop: 8 }}>
-                      {[1, 2, 3, 4, 5].map((p) => (
-                        <button key={p} aria-pressed={portionN === p} className={`${s.pill} ${portionN === p ? s.pillActive : ''}`} onClick={() => setPortions(String(p))} type="button">
-                          {food.defrostMode ? `${p * DEFROST_UNIT_G}g` : `${p}인분`}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  {!food.defrostMode && (
-                  <div className={s.field}>
-                    <span className={s.fieldLabel} id="microwave-temp-label">시작 온도</span>
-                    <div className={s.pillRow} role="group" aria-labelledby="microwave-temp-label">
-                      {TEMPS.map((t) => (
-                        <button
-                          key={t.id}
-                          className={`${s.pill} ${startTemp === t.id ? s.pillActive : ''}`}
-                          onClick={() => setStartTemp(t.id)}
-                          aria-pressed={startTemp === t.id}
-                          type="button"
-                        >
-                          {t.emoji} {t.label.split(' ')[0]}
-                        </button>
-                      ))}
-                    </div>
-                    <p className={s.helpText}>{tempHelp}</p>
-                  </div>
-                  )}
-                </div>
-              </div>
 
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{food.emoji} {food.label} · {qtyLabel}</p>
-                <p className={s.heroValue}>
-                  <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
-                </p>
-                <p className={s.heroSub}>
-                  {food.defrostMode
-                    ? <>해동 모드(약 200W) · {qtyLabel}</>
-                    : <>표준 {food.baseW}W {fmtSec(food.baseSec)} → 내 {foodMyW}W ({tempMeta.label})</>}
-                  {food.restSec > 0 && (
-                    <><br />⏸️ 휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
-                  )}
-                </p>
-                <button
-                  className={s.playBtn}
-                  onClick={() => {
-                    setTab('timer')
-                    const t = splitMinSec(foodConverted)
-                    setTimerMin(String(t.m))
-                    setTimerSec(String(t.s))
-                    const seq = [{ label: '가열', sec: foodConverted }]
-                    if (food.restSec > 0) seq.push({ label: '휴지', sec: food.restSec })
-                    if (foodRest > 0) seq.push({ label: '추가 가열', sec: foodRest })
-                    startSequence(seq)
-                  }}
-                  type="button"
-                >
-                  {food.restSec > 0 ? '전체 과정 타이머' : '타이머 시작'}
-                </button>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>{food.label} · {qtyLabel}</p>
+                  <p className={s.heroValue}>
+                    <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
+                  </p>
+                  <p className={s.heroSub}>
+                    {food.defrostMode
+                      ? <>해동 모드(약 200W) · {qtyLabel}</>
+                      : <>표준 {food.baseW}W {fmtSec(food.baseSec)} → 내 {foodMyW}W ({tempMeta.label})</>}
+                    {food.restSec > 0 && (
+                      <><br />휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
+                    )}
+                  </p>
+                  <button
+                    className={s.playBtn}
+                    onClick={() => {
+                      setTab('timer')
+                      const t = splitMinSec(foodConverted)
+                      setTimerMin(String(t.m))
+                      setTimerSec(String(t.s))
+                      const seq = [{ label: '가열', sec: foodConverted }]
+                      if (food.restSec > 0) seq.push({ label: '휴지', sec: food.restSec })
+                      if (foodRest > 0) seq.push({ label: '추가 가열', sec: foodRest })
+                      startSequence(seq)
+                    }}
+                    type="button"
+                  >
+                    {food.restSec > 0 ? '전체 과정 타이머' : '타이머 시작'}
+                  </button>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>{food.label} 가이드</span>
@@ -542,7 +547,7 @@ export default function MicrowaveClient() {
                 </div>
                 {food.warning && (
                   <div className={s.warnNote}>
-                    ⚠️ {food.warning}
+                    {food.warning}
                   </div>
                 )}
                 <div className={s.tableScroll} style={{ marginTop: 12 }}>
@@ -560,7 +565,7 @@ export default function MicrowaveClient() {
                       <tr><td>용기 메모</td><td>{food.container}</td></tr>
                       <tr><td>{food.defrostMode ? `${DEFROST_UNIT_G}g → ${qtyLabel} 보정` : `1인분 → ${portionN}인분 보정`}</td><td className={s.cellMono}>×{qtyMul.toFixed(2)}</td></tr>
                       {!food.defrostMode && (
-                        <tr><td>{tempMeta.emoji} 온도 보정 (라벨 {labelTempMeta.label.split(' ')[0]} 기준)</td><td className={s.cellMono}>×{tempMul.toFixed(2)}</td></tr>
+                        <tr><td>온도 보정<span className={s.cellSub}>라벨 {labelTempMeta.label.split(' ')[0]} 기준</span></td><td className={s.cellMono}>×{tempMul.toFixed(2)}</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -680,17 +685,17 @@ export default function MicrowaveClient() {
                     ▶ 계속
                   </button>
                   <button className={s.resetBtn} onClick={resetTimer} type="button">
-                    ⏹ 리셋
+                    ■ 리셋
                   </button>
                 </>
               )}
               {running && (
                 <>
                   <button className={s.pauseBtn} onClick={() => setRunning(false)} type="button">
-                    ⏸ 일시정지
+                    일시정지
                   </button>
                   <button className={s.resetBtn} onClick={resetTimer} type="button">
-                    ⏹ 리셋
+                    ■ 리셋
                   </button>
                 </>
               )}
@@ -712,17 +717,17 @@ export default function MicrowaveClient() {
         <>
           {VESSELS.map((v) => {
             const titles = {
-              safe: { emoji: '✅', label: '사용 가능 용기', color: 'var(--teal-600)' },
-              caution: { emoji: '⚠️', label: '주의 용기', color: 'var(--amber-600)' },
-              forbidden: { emoji: '❌', label: '절대 금지', color: 'var(--pink-600)' },
+              safe: { label: '사용 가능 용기', color: 'var(--teal-600)' },
+              caution: { label: '주의 용기', color: 'var(--amber-600)' },
+              forbidden: { label: '절대 금지', color: 'var(--pink-600)' },
             }[v.category]
             return (
               <div key={v.category} className={s.card}>
-                <span className={s.cardLabel} style={{ color: titles.color }}>{titles.emoji} {titles.label}</span>
+                <span className={s.cardLabel} style={{ color: titles.color }}>{titles.label}</span>
                 <div className={s.vesselGrid}>
                   {v.items.map((it, i) => (
                     <div key={i} className={s.vesselCard} style={{ borderLeftColor: titles.color }}>
-                      <p className={s.vesselHead}><span className={s.vesselEmoji}>{it.emoji}</span> <strong>{it.label}</strong></p>
+                      <p className={s.vesselHead}> <strong>{it.label}</strong></p>
                       <p className={s.vesselDesc}>{it.desc}</p>
                     </div>
                   ))}
@@ -736,7 +741,7 @@ export default function MicrowaveClient() {
             <div className={s.tipsGrid}>
               {GOLDEN_TIPS.map((t, i) => (
                 <div key={i} className={s.tipCard}>
-                  <p className={s.tipHead}>{t.emoji} <strong>{t.title}</strong></p>
+                  <p className={s.tipHead}><strong>{t.title}</strong></p>
                   <p className={s.tipDesc}>{t.desc}</p>
                 </div>
               ))}
@@ -744,7 +749,7 @@ export default function MicrowaveClient() {
           </div>
 
           <div className={s.warnCardStrong}>
-            <strong>🚨 절대 금지 5가지</strong>
+            <strong>절대 금지 5가지</strong>
             <p>
               1. <strong>계란 통째 가열</strong> — 폭발 (노른자 칼집 + 흰자 풀기)<br />
               2. <strong>알루미늄 호일·캔</strong> — 스파크 → 화재<br />

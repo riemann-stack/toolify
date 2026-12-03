@@ -25,3 +25,24 @@
   .dayInput { height: 44px; }
   .fact { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; }
 }
+
+/* ── 휴대폰 입력 줄이기(2026-12) ── */
+/* 적용 연도: 칩 두 줄 → 한 줄 두 칸(ui-seg 모양, 고르기라 aria-pressed) */
+.yearSeg > button { min-height: 44px; height: 44px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.yearSeg > button[aria-pressed='true'] { background: var(--bg2); color: var(--text); box-shadow: var(--shadow-pop); }
+/* 짧은 숫자 두 칸(근무일수·하루 시간, 연장·야간, 휴일 일수·시간) — 휴대폰에서도 나란히.
+   이름표가 칸보다 길면 보조 글(ui-hint)만 다음 줄로 내리고, 입력칸은 아래 끝을 맞춘다 */
+.card .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.card .row2 :global(.ui-label) { flex-wrap: wrap; row-gap: 2px; }
+/* 하루 휴게시간: 이름표와 입력칸 한 줄 */
+.inlineField { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.inlineLabel { min-width: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.inlineLabel small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.inlineField .inlineInput { flex: 0 0 140px; width: 140px; }
+
+@media (max-width: 640px) {
+  .card.card { padding: 16px 14px; }
+  .card :global(.ui-field) { margin-top: 16px; }
+  .card .row2 :global(.ui-field) { margin-top: 12px; }
+  .card :global(.ui-opts) { margin-top: 12px; }
+}

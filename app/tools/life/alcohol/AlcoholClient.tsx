@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import styles from './alcohol.module.css'
 import {
   KOREAN_GLASS_PRESETS, DILUTION_OPTIONS, KOREAN_COCKTAIL_PRESETS,
@@ -12,6 +13,7 @@ import {
   calcAlcohol, calcDilutionAmount, equivConvert,
   riskLevel, fmtMl, GlassPreset,
 } from './alcoholUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'mix' | 'dilute' | 'equiv' | 'party'
 
@@ -116,7 +118,6 @@ function MixTab() {
         <div className={styles.glassGrid}>
           {filteredGlasses.map(g => (
             <button key={g.id} type="button" aria-label={`${g.name} ${g.ml}ml${g.abv !== null ? ` ${g.abv}%` : ''} 적용`} className={styles.glassCard} onClick={() => applyGlass(g)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
               <span className={styles.glassName}>{g.name}</span>
               <span className={styles.glassMeta}>
                 {g.ml}ml{g.abv !== null ? ` · ${g.abv}%` : ''}
@@ -126,18 +127,24 @@ function MixTab() {
         </div>
       </div>
 
-      {/* 인기 칵테일 프리셋 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>한국 인기 칵테일 (자동 채우기)</label>
-        <div className={styles.cocktailGrid}>
-          {KOREAN_COCKTAIL_PRESETS.map(c => (
-            <button key={c.id} type="button" aria-label={`${c.name} 자동 채우기`} className={styles.cocktailCard} onClick={() => applyCocktail(c.id)}>
-              <div className={styles.cocktailTitle}>{c.emoji} {c.name}</div>
-              <div className={styles.cocktailDesc}>{c.desc}</div>
-            </button>
-          ))}
+      {/* 인기 칵테일 프리셋 — 접어 둠(누르면 술 A·B를 한 번에 채움. 휴대폰에서 6장이 약 400px이라, 2026-12) */}
+      <details className={`ui-opts ${styles.opts}`}>
+        <summary>
+          <span className="ui-optsL">한국 인기 칵테일 (자동 채우기)</span>
+          <span className="ui-optsV">{KOREAN_COCKTAIL_PRESETS.slice(0, 2).map(c => c.name.replace(/\s*\(.*\)$/, '')).join(' · ')} 등 {KOREAN_COCKTAIL_PRESETS.length}가지</span>
+          <span className="ui-optsBtn">고르기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.cocktailGrid} style={{ marginTop: 14 }}>
+            {KOREAN_COCKTAIL_PRESETS.map(c => (
+              <button key={c.id} type="button" aria-label={`${c.name} 자동 채우기`} className={styles.cocktailCard} onClick={() => applyCocktail(c.id)}>
+                <div className={styles.cocktailTitle}>{c.name}</div>
+                <div className={styles.cocktailDesc}>{c.desc}</div>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </details>
 
       {/* 재료 행 */}
       <div className={styles.itemList}>
@@ -153,7 +160,7 @@ function MixTab() {
                   onClick={() => setItems(prev => prev.filter(x => x.id !== it.id))}>×</button>
               )}
             </div>
-            <div className={styles.itemInputs} style={{ gridTemplateColumns: '1fr', gap: 8 }}>
+            <div className={`${styles.itemInputs} ${styles.itemInputsMix}`}>
               <div className={styles.fieldGroup}>
                 <label className={styles.fieldLabel} htmlFor={`alc-vol-${it.id}`}>용량</label>
                 <div className={styles.inputRow}>
@@ -190,52 +197,54 @@ function MixTab() {
 
       {/* 결과 */}
       {result ? (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          {skippedCount > 0 && (
-            <p className={styles.errorMsg} style={{ marginBottom: 10 }}>
-              도수가 비어 있거나 0~100%를 벗어난 {skippedCount}개 행은 계산에서 빠졌어요. 물·탄산수라면 도수에 0을 입력하세요.
+        <ResultBand>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            {skippedCount > 0 && (
+              <p className={styles.errorMsg} style={{ marginBottom: 10 }}>
+                도수가 비어 있거나 0~100%를 벗어난 {skippedCount}개 행은 계산에서 빠졌어요. 물·탄산수라면 도수에 0을 입력하세요.
+              </p>
+            )}
+            <div className={styles.heroRow}>
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>혼합 도수</div>
+                <div className={styles.heroNum}><RollingNumber value={String(result.mixedAbv)} /><span className={styles.heroUnit}>%</span></div>
+              </div>
+              <div className={styles.heroDivider} />
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>총 용량</div>
+                <div className={styles.heroNum}><RollingNumber value={String(result.totalVol)} /><span className={styles.heroUnit}>ml</span></div>
+              </div>
+            </div>
+            <div className={styles.alcInfoGrid3}>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{result.alcMl}ml</div>
+                <div className={styles.alcInfoLabel}>알코올 부피</div>
+              </div>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{result.alcG}g</div>
+                <div className={styles.alcInfoLabel}>알코올 무게</div>
+              </div>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{result.kcal} kcal</div>
+                <div className={styles.alcInfoLabel}>알코올 칼로리</div>
+              </div>
+            </div>
+            <div className={styles.alcInfoGrid}>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{result.standard} 잔</div>
+                <div className={styles.alcInfoLabel}>표준 음주량</div>
+              </div>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{(result.kcal / 314).toFixed(1)} 공기</div>
+                <div className={styles.alcInfoLabel}>밥 환산 (1공기 314kcal)</div>
+              </div>
+            </div>
+            <p className={styles.stdNote}>
+              * 표시용 1잔 = 알코올 8g 환산(정의는 기관별 상이 — 복지부 7g·WHO 10g) · 밀도 0.79g/ml · 1g=7kcal<br />
+              * 혼합 도수는 얼음 용해·부피 수축을 제외한 이론값으로, 실제 제조 도수와 다를 수 있습니다.
             </p>
-          )}
-          <div className={styles.heroRow}>
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>혼합 도수</div>
-              <div className={styles.heroNum}><RollingNumber value={String(result.mixedAbv)} /><span className={styles.heroUnit}>%</span></div>
-            </div>
-            <div className={styles.heroDivider} />
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>총 용량</div>
-              <div className={styles.heroNum}><RollingNumber value={String(result.totalVol)} /><span className={styles.heroUnit}>ml</span></div>
-            </div>
           </div>
-          <div className={styles.alcInfoGrid3}>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{result.alcMl}ml</div>
-              <div className={styles.alcInfoLabel}>알코올 부피</div>
-            </div>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{result.alcG}g</div>
-              <div className={styles.alcInfoLabel}>알코올 무게</div>
-            </div>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{result.kcal} kcal</div>
-              <div className={styles.alcInfoLabel}>알코올 칼로리</div>
-            </div>
-          </div>
-          <div className={styles.alcInfoGrid}>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{result.standard} 잔</div>
-              <div className={styles.alcInfoLabel}>표준 음주량</div>
-            </div>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{(result.kcal / 314).toFixed(1)} 공기</div>
-              <div className={styles.alcInfoLabel}>밥 환산 (1공기 314kcal)</div>
-            </div>
-          </div>
-          <p className={styles.stdNote}>
-            * 표시용 1잔 = 알코올 8g 환산(정의는 기관별 상이 — 복지부 7g·WHO 10g) · 밀도 0.79g/ml · 1g=7kcal<br />
-            * 혼합 도수는 얼음 용해·부피 수축을 제외한 이론값으로, 실제 제조 도수와 다를 수 있습니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={styles.empty}>두 가지 이상의 술 정보를 입력하면 혼합 도수가 계산됩니다</div>
       )}
@@ -253,6 +262,7 @@ function DilutionTab() {
   const [dilutionId, setDilutionId] = useState('water')
 
   const dilution = DILUTION_OPTIONS.find(d => d.id === dilutionId) ?? DILUTION_OPTIONS[0]
+  const dilPresets = KOREAN_GLASS_PRESETS.filter(g => g.abv !== null)
 
   const applyGlass = useCallback((g: GlassPreset) => {
     setOriginalMl(String(g.ml))
@@ -295,21 +305,26 @@ function DilutionTab() {
 
   return (
     <div className={styles.tabContent}>
-      {/* 잔 프리셋 (원액) */}
-      <div className={styles.presetCard}>
-        <span className={styles.presetLabel}>원액 (잔/병 빠른 선택)</span>
-        <div className={styles.glassGrid} style={{ marginTop: 10 }}>
-          {KOREAN_GLASS_PRESETS.filter(g => g.abv !== null).map(g => (
-            <button key={g.id} type="button" aria-label={`원액 ${g.name} ${g.ml}ml ${g.abv}% 선택`} className={styles.glassCard} onClick={() => applyGlass(g)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
-              <span className={styles.glassName}>{g.name}</span>
-              <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
-            </button>
-          ))}
+      {/* 잔 프리셋 (원액) — 접어 둠(아래 원액 칸에 바로 넣어도 된다. 휴대폰에서 14장이 약 500px이라, 2026-12) */}
+      <details className={`ui-opts ${styles.opts}`}>
+        <summary>
+          <span className="ui-optsL">원액 (잔/병 빠른 선택)</span>
+          <span className="ui-optsV">{dilPresets.slice(0, 2).map(g => g.name).join(' · ')} 등 {dilPresets.length}가지</span>
+          <span className="ui-optsBtn">고르기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.glassGrid} style={{ marginTop: 14 }}>
+            {dilPresets.map(g => (
+              <button key={g.id} type="button" aria-label={`원액 ${g.name} ${g.ml}ml ${g.abv}% 선택`} className={styles.glassCard} onClick={() => applyGlass(g)}>
+                <span className={styles.glassName}>{g.name}</span>
+                <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </details>
 
-      {/* 원액 입력 */}
+      {/* 입력 — 원액·희석 재료·목표 도수를 카드 한 장에 (구분선) */}
       <div className={styles.card}>
         <label className={styles.cardLabel}>원액 정보</label>
         <div className={styles.itemInputs}>
@@ -330,35 +345,37 @@ function DilutionTab() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 희석 재료 선택 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>희석 재료</label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 6 }}>
-          {DILUTION_OPTIONS.map(d => (
-            <button key={d.id}
-              type="button"
-              aria-pressed={dilutionId === d.id}
-              aria-label={`희석 재료 ${d.name.replace(/[^가-힣a-zA-Z0-9.% ()]/g, '').trim()} 선택`}
-              className={`${styles.glassCard} ${dilutionId === d.id ? styles.glassCardActive : ''}`}
-              onClick={() => setDilutionId(d.id)}>
-              <span className={styles.glassName} style={{ fontSize: 15 }}>{d.name}</span>
-              <span className={styles.glassDesc}>{d.desc}</span>
-            </button>
-          ))}
+        {/* 희석 재료 — 한 줄 버튼 + 고른 재료 설명 한 줄 */}
+        <div className={styles.sec}>
+          <span className={styles.cardLabel} id="alc-dil-mixer-label">희석 재료</span>
+          <div className={styles.dilGrid} role="group" aria-labelledby="alc-dil-mixer-label">
+            {DILUTION_OPTIONS.map(d => (
+              <button key={d.id}
+                type="button"
+                aria-pressed={dilutionId === d.id}
+                aria-label={`희석 재료 ${d.name.replace(/[^가-힣a-zA-Z0-9.% ()]/g, '').trim()} 선택`}
+                title={d.desc}
+                className={`${styles.dilBtn} ${dilutionId === d.id ? styles.dilBtnActive : ''}`}
+                onClick={() => setDilutionId(d.id)}>
+                {d.name}
+              </button>
+            ))}
+          </div>
+          <p className={styles.dilDesc}><b>{dilution.name}</b> — {dilution.desc}</p>
         </div>
-      </div>
 
-      {/* 목표 도수 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel} htmlFor="alc-dil-target">목표 도수</label>
-        <div className={styles.inputRow}>
-          <input id="alc-dil-target" className={`${styles.numInput} ${invalidTarget ? styles.numInputError : ''}`}
-            type="number" inputMode="decimal"
-            placeholder="7" value={targetAbv} aria-label="목표 도수 (%)" onChange={e => setTargetAbv(e.target.value)} />
-          <span className={styles.unit}>%</span>
-        </div>
+        {/* 목표 도수 — 이름표 옆 칸 */}
+        <div className={styles.sec}>
+          <div className={styles.targetRow}>
+            <label className={styles.cardLabel} htmlFor="alc-dil-target">목표 도수</label>
+            <div className={styles.inputRow}>
+              <input id="alc-dil-target" className={`${styles.numInput} ${invalidTarget ? styles.numInputError : ''}`}
+                type="number" inputMode="decimal"
+                placeholder="7" value={targetAbv} aria-label="목표 도수 (%)" onChange={e => setTargetAbv(e.target.value)} />
+              <span className={styles.unit}>%</span>
+            </div>
+          </div>
         {(parseFloat(originalAbv) > 100 || parseFloat(targetAbv) > 100) && (
           <p className={styles.errorMsg}>도수는 0~100% 범위로 입력하세요</p>
         )}
@@ -368,36 +385,39 @@ function DilutionTab() {
         {!invalidTarget && parseFloat(originalAbv) <= 100 && parseFloat(targetAbv) > 0 && parseFloat(targetAbv) <= dilution.abv && (
           <p className={styles.errorMsg}>희석재료 도수({dilution.abv}%) 이하로는 만들 수 없습니다 (다른 재료 선택)</p>
         )}
+        </div>
       </div>
 
       {/* 결과 */}
       {result ? (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.heroRow}>
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>추가할 {dilution.name.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*/u, '')}</div>
-              <div className={styles.heroNum}><RollingNumber value={String(result.dilutionMl)} /><span className={styles.heroUnit}>ml</span></div>
+        <ResultBand>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.heroRow}>
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>추가할 {dilution.name.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*/u, '')}</div>
+                <div className={styles.heroNum}><RollingNumber value={String(result.dilutionMl)} /><span className={styles.heroUnit}>ml</span></div>
+              </div>
+              <div className={styles.heroDivider} />
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>최종 용량</div>
+                <div className={styles.heroNum}><RollingNumber value={String(result.totalMl)} /><span className={styles.heroUnit}>ml</span></div>
+              </div>
             </div>
-            <div className={styles.heroDivider} />
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>최종 용량</div>
-              <div className={styles.heroNum}><RollingNumber value={String(result.totalMl)} /><span className={styles.heroUnit}>ml</span></div>
+            <div className={styles.alcInfoGrid}>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{alcG}g</div>
+                <div className={styles.alcInfoLabel}>순수 알코올 (변하지 않음)</div>
+              </div>
+              <div className={styles.alcInfoItem}>
+                <div className={styles.alcInfoNum}>{result.finalAbv}%</div>
+                <div className={styles.alcInfoLabel}>최종 도수</div>
+              </div>
             </div>
+            <p className={styles.stdNote}>
+              원액에 {dilution.name}을(를) {result.dilutionMl}ml 추가하면 약 {fmtMl(result.totalMl)}, 도수 {result.finalAbv}% 음료가 됩니다.
+            </p>
           </div>
-          <div className={styles.alcInfoGrid}>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{alcG}g</div>
-              <div className={styles.alcInfoLabel}>순수 알코올 (변하지 않음)</div>
-            </div>
-            <div className={styles.alcInfoItem}>
-              <div className={styles.alcInfoNum}>{result.finalAbv}%</div>
-              <div className={styles.alcInfoLabel}>최종 도수</div>
-            </div>
-          </div>
-          <p className={styles.stdNote}>
-            원액에 {dilution.name}을(를) {result.dilutionMl}ml 추가하면 약 {fmtMl(result.totalMl)}, 도수 {result.finalAbv}% 음료가 됩니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={styles.empty}>원액 정보와 목표 도수를 입력하면 희석량이 계산됩니다</div>
       )}
@@ -429,7 +449,7 @@ function DilutionTab() {
             </table>
           </div>
           <p className={styles.stdNote} style={{ marginTop: 8 }}>
-            ⚠️ 맥주(4.5%) 등 도수 있는 재료로 희석할 때는 목표 도수가 그 재료 도수보다 높아야 가능합니다.
+            맥주(4.5%) 등 도수 있는 재료로 희석할 때는 목표 도수가 그 재료 도수보다 높아야 가능합니다.
           </p>
         </div>
       )}
@@ -463,7 +483,6 @@ function EquivTab() {
               aria-label={`기준 술 ${g.name} ${g.ml}ml ${g.abv}% 선택`}
               className={`${styles.glassCard} ${glassId === g.id ? styles.glassCardActive : ''}`}
               onClick={() => setGlassId(g.id)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
               <span className={styles.glassName}>{g.name}</span>
               <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
             </button>
@@ -480,42 +499,44 @@ function EquivTab() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={`${styles.resultCard} ui-receipt`} role="status">
-        <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
-          <div className={styles.heroLabel}>{glass.icon} {glass.name} {qty}잔</div>
-          <div className={styles.heroNum}><RollingNumber value={String(calc.alcoholG)} /><span className={styles.heroUnit}>g</span></div>
-          <div className={styles.stdNote} style={{ marginTop: 4 }}>
-            ({totalMl}ml × {abv}% = 알코올 {calc.alcoholMl}ml · {calc.standard} 표준잔)
+      <ResultBand>
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
+          <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
+            <div className={styles.heroLabel}>{glass.name} {qty}잔</div>
+            <div className={styles.heroNum}><RollingNumber value={String(calc.alcoholG)} /><span className={styles.heroUnit}>g</span></div>
+            <div className={styles.stdNote} style={{ marginTop: 4 }}>
+              ({totalMl}ml × {abv}% = 알코올 {calc.alcoholMl}ml · {calc.standard} 표준잔)
+            </div>
+          </div>
+  
+          <label className={styles.cardLabel}>같은 알코올량을 다른 술로 환산</label>
+          <div className="tableScroll">
+            <table className={styles.compareTable}>
+              <thead>
+                <tr>
+                  <th scope="col">술</th>
+                  <th scope="col">도수</th>
+                  <th scope="col" style={{ textAlign: 'right' }}>환산량</th>
+                  <th scope="col" style={{ textAlign: 'right' }}>{glass.id === 'soju-glass' ? '비교' : '잔'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {EQUIV_TARGETS.map(t => {
+                  const conv = equivConvert(calc.alcoholG, t)
+                  return (
+                    <tr key={t.name}>
+                      <td>{t.name}</td>
+                      <td style={{ color: 'var(--muted)' }}>{t.abv}%</td>
+                      <td className={styles.num}>{conv.ml}ml</td>
+                      <td className={styles.num} style={{ color: 'var(--text)' }}>{conv.units} {t.unitLabel}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
-
-        <label className={styles.cardLabel}>같은 알코올량을 다른 술로 환산</label>
-        <div className="tableScroll">
-          <table className={styles.compareTable}>
-            <thead>
-              <tr>
-                <th scope="col">술</th>
-                <th scope="col">도수</th>
-                <th scope="col" style={{ textAlign: 'right' }}>환산량</th>
-                <th scope="col" style={{ textAlign: 'right' }}>{glass.id === 'soju-glass' ? '비교' : '잔'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {EQUIV_TARGETS.map(t => {
-                const conv = equivConvert(calc.alcoholG, t)
-                return (
-                  <tr key={t.name}>
-                    <td>{t.emoji} {t.name}</td>
-                    <td style={{ color: 'var(--muted)' }}>{t.abv}%</td>
-                    <td className={styles.num}>{conv.ml}ml</td>
-                    <td className={styles.num} style={{ color: 'var(--text)' }}>{conv.units} {t.unitLabel}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 위험도 */}
       <div className={styles.card}>
@@ -540,7 +561,7 @@ function EquivTab() {
         </div>
         {risk.level === 'high' || risk.level === 'very-high' ? (
           <p className={styles.stdNote} style={{ marginTop: 10, textAlign: 'left', color: 'var(--orange-600)', lineHeight: 1.7 }}>
-            ⚠️ 이 정도 마셨다면: 절대 운전 금지 · 충분한 수분 · 다음날 운전도 자제(혈중알코올 도구 확인) · 대리운전 앱(카카오 T·티맵)·대중교통 이용
+            이 정도 마셨다면: 절대 운전 금지 · 충분한 수분 · 다음날 운전도 자제(혈중알코올 도구 확인) · 대리운전 앱(카카오 T·티맵)·대중교통 이용
           </p>
         ) : null}
       </div>
@@ -588,7 +609,7 @@ function PartyTab() {
       const c = calcAlcohol(ml, preset.abv)
       totalAlcG += c.alcoholG
       totalMl += ml
-      rows.push({ name: `${preset.icon} ${preset.name}`, ml: preset.ml, abv: preset.abv, alcG: c.alcoholG, qty: d.qty })
+      rows.push({ name: `${preset.name}`, ml: preset.ml, abv: preset.abv, alcG: c.alcoholG, qty: d.qty })
     }
     return { totalAlcG: +totalAlcG.toFixed(1), totalMl, rows }
   }, [drinks])
@@ -616,7 +637,7 @@ function PartyTab() {
                   padding: '8px 10px', fontSize: 16, fontFamily: 'var(--font-sans)',
                 }}>
                 {KOREAN_GLASS_PRESETS.filter(p => p.abv !== null).map(p => (
-                  <option key={p.id} value={p.id}>{p.icon} {p.name} ({p.ml}ml, {p.abv}%)</option>
+                  <option key={p.id} value={p.id}>{p.name} ({p.ml}ml, {p.abv}%)</option>
                 ))}
               </select>
               <div className={styles.qtyControls} role="group" aria-label="개수">
@@ -659,39 +680,41 @@ function PartyTab() {
       {/* 결과 */}
       {totals.rows.length > 0 ? (
         <>
-          <div className={`${styles.resultCard} ui-receipt`} role="status">
-            <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
-              <div className={styles.heroLabel}>음주자 1인당 알코올</div>
-              <div className={styles.heroNum}><RollingNumber value={perPerson.toFixed(1)} /><span className={styles.heroUnit}>g</span></div>
-              <div className={styles.stdNote} style={{ marginTop: 4 }}>
-                = {perPersonStd.toFixed(1)} 표준잔 · {perPersonKcal} kcal
+          <ResultBand>
+            <div className={`${styles.resultCard} ui-receipt`} role="status">
+              <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
+                <div className={styles.heroLabel}>음주자 1인당 알코올</div>
+                <div className={styles.heroNum}><RollingNumber value={perPerson.toFixed(1)} /><span className={styles.heroUnit}>g</span></div>
+                <div className={styles.stdNote} style={{ marginTop: 4 }}>
+                  = {perPersonStd.toFixed(1)} 표준잔 · {perPersonKcal} kcal
+                </div>
+              </div>
+  
+              <label className={styles.cardLabel}>입력 요약 (총 {totals.totalAlcG}g)</label>
+              <div className="tableScroll">
+              <table className={styles.compareTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">술</th>
+                    <th scope="col">개수</th>
+                    <th scope="col" style={{ textAlign: 'right' }}>총 ml</th>
+                    <th scope="col" style={{ textAlign: 'right' }}>알코올</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {totals.rows.map((r, i) => (
+                    <tr key={i}>
+                      <td>{r.name}</td>
+                      <td style={{ color: 'var(--muted)' }}>{r.qty}</td>
+                      <td className={styles.num}>{r.ml * r.qty}</td>
+                      <td className={styles.num} style={{ color: 'var(--text)' }}>{r.alcG.toFixed(1)}g</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
               </div>
             </div>
-
-            <label className={styles.cardLabel}>입력 요약 (총 {totals.totalAlcG}g)</label>
-            <div className="tableScroll">
-            <table className={styles.compareTable}>
-              <thead>
-                <tr>
-                  <th scope="col">술</th>
-                  <th scope="col">개수</th>
-                  <th scope="col" style={{ textAlign: 'right' }}>총 ml</th>
-                  <th scope="col" style={{ textAlign: 'right' }}>알코올</th>
-                </tr>
-              </thead>
-              <tbody>
-                {totals.rows.map((r, i) => (
-                  <tr key={i}>
-                    <td>{r.name}</td>
-                    <td style={{ color: 'var(--muted)' }}>{r.qty}</td>
-                    <td className={styles.num}>{r.ml * r.qty}</td>
-                    <td className={styles.num} style={{ color: 'var(--text)' }}>{r.alcG.toFixed(1)}g</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 위험도 */}
           <div className={styles.card}>
@@ -716,7 +739,7 @@ function PartyTab() {
             </div>
             {(risk.level === 'high' || risk.level === 'very-high') && (
               <p className={styles.stdNote} style={{ marginTop: 10, textAlign: 'left', color: 'var(--red-600)', lineHeight: 1.7 }}>
-                🔴 위험 수준 음주: 절대 운전 X · 다음날 출근 운전도 단속 가능(BAC 잔류) · 일주일 이상 간격 권장 · 대리운전 앱·대중교통 이용 · 상담 보건복지상담센터 129
+                위험 수준 음주: 절대 운전 X · 다음날 출근 운전도 단속 가능(BAC 잔류) · 일주일 이상 간격 권장 · 대리운전 앱·대중교통 이용 · 상담 보건복지상담센터 129
               </p>
             )}
           </div>
@@ -812,11 +835,11 @@ export default function AlcoholClient() {
               </thead>
               <tbody>
                 {[
-                  { name: '🍶 소주', abv: convSojuAbv, bottle: 360 },
-                  { name: '🍺 맥주 (4.5%)', abv: 4.5, bottle: 500 },
-                  { name: '🥣 막걸리 (6%)', abv: 6, bottle: 750 },
-                  { name: '🍷 와인 (13%)', abv: 13, bottle: 750 },
-                  { name: '🥃 위스키 (40%)', abv: 40, bottle: 700 },
+                  { name: '소주', abv: convSojuAbv, bottle: 360 },
+                  { name: '맥주 (4.5%)', abv: 4.5, bottle: 500 },
+                  { name: '막걸리 (6%)', abv: 6, bottle: 750 },
+                  { name: '와인 (13%)', abv: 13, bottle: 750 },
+                  { name: '위스키 (40%)', abv: 40, bottle: 700 },
                 ].map((r, i) => {
                   const ml = (parseFloat(convAlcG) / ALCOHOL_DENSITY) * (100 / r.abv)
                   const bottles = ml / r.bottle
@@ -836,8 +859,8 @@ export default function AlcoholClient() {
             </p>
           </div>
         )}
-        <details style={{ marginTop: 10 }}>
-          <summary style={{ fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>주요 한국 소주 브랜드 도수 보기</summary>
+        <details style={{ marginTop: 2 }}>
+          <summary style={{ fontSize: 14, color: 'var(--muted)', cursor: 'pointer', padding: '11px 0' }}>주요 한국 소주 브랜드 도수 보기</summary>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }} role="group" aria-label="브랜드 도수로 슬라이더 맞추기">
             {SOJU_BRANDS.map(b => (
               <button key={b.brand} type="button"

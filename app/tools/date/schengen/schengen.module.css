@@ -10,12 +10,13 @@
 }
 .cardLabel {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  margin-bottom: 10px;
 }
+/* 입력 카드 안 구역 — 구분선으로 나눔 (기준일 / 출입국 기록) */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* ── 입력 ── */
 .input {
@@ -43,8 +44,9 @@
 .hintText { font-size: 14px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
 .hintText strong { color: var(--text); }
 
-/* 기준일 */
+/* 기준일 — 이름표 왼쪽 + 날짜 칸 + [오늘] */
 .refRow { display: flex; gap: 8px; align-items: stretch; }
+.refLabel { flex: none; align-self: center; margin-right: 2px; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
 .refRow .input { flex: 1; }
 .todayBtn {
   flex-shrink: 0;
@@ -72,7 +74,12 @@
   padding: 12px;
 }
 .stayFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-@media (max-width: 520px) { .stayFields { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .stayFields { grid-template-columns: 1fr; }
+  /* 휴대폰: 입국일·출국일 이름표를 칸 왼쪽에 — 칸 위에 두면 기록마다 50px 길어졌다 */
+  .stayField { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .stayField .fieldLabel { margin: 0; font-size: 14px; letter-spacing: 0; }
+}
 .stayField { min-width: 0; }
 .stayField .input { background: var(--bg2); }
 .staySide { display: flex; align-items: center; justify-content: space-between; }
@@ -100,6 +107,8 @@
 }
 @media (hover: hover) { .removeBtn:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); } }
 .removeBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+/* 손가락: 44×44 (높이는 전역 44px, 폭 30px였다) */
+@media (pointer: coarse) { .removeBtn { width: 44px; } }
 
 .addBtn {
   margin-top: 12px;
@@ -204,4 +213,6 @@
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
   .input { font-size: 16px; min-height: 48px; }
+  /* 휴대폰 카드 여백 줄임 */
+  .card { padding: 16px 14px; }
 }

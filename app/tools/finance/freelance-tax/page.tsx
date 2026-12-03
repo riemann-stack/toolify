@@ -238,7 +238,7 @@ export default function FreelanceTaxPage() {
               <tr key={r.code} style={rowStyle(i)}>
                 <td style={td}>
                   {r.code} {r.name}
-                  {r.jobs && <span style={{ display: 'block', fontSize: '12px', color: 'var(--muted)' }}>{r.jobs}</span>}
+                  {r.jobs && <span style={{ display: 'block', fontSize: '13px', color: 'var(--muted)' }}>{r.jobs}</span>}
                 </td>
                 <td style={{ ...td, fontWeight: 700 }}>{r.simpleRate.toFixed(1)}%</td>
                 <td style={tdMuted}>{simpleExcessRate(r.simpleRate).toFixed(1)}%</td>
@@ -363,16 +363,15 @@ export default function FreelanceTaxPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
         {[
-          { href: '/tools/finance/salary',      icon: '💰', name: '연봉 실수령액 계산기', desc: '본업 + 부업 합산 시 실수령' },
-          { href: '/tools/finance/4-insurance', icon: '🏥', name: '4대보험 계산기',       desc: '국민연금·건강보험 부담액' },
-          { href: '/tools/finance/vat',         icon: '🧾', name: '부가세 계산기',         desc: '과세사업자 부가세 (별개 세금)' },
-          { href: '/tools/finance/severance',   icon: '💼', name: '퇴직금 실수령액 계산기', desc: '퇴직 후 프리랜서 전환 시' },
-          { href: '/tools/finance/savings',     icon: '💰', name: '저축액 계산기',         desc: '환급액으로 절세 상품 시뮬' },
+          { href: '/tools/finance/salary',      name: '연봉 실수령액 계산기', desc: '본업 + 부업 합산 시 실수령' },
+          { href: '/tools/finance/4-insurance', name: '4대보험 계산기',       desc: '국민연금·건강보험 부담액' },
+          { href: '/tools/finance/vat',         name: '부가세 계산기',         desc: '과세사업자 부가세 (별개 세금)' },
+          { href: '/tools/finance/severance',   name: '퇴직금 실수령액 계산기', desc: '퇴직 후 프리랜서 전환 시' },
+          { href: '/tools/finance/savings',     name: '저축액 계산기',         desc: '환급액으로 절세 상품 시뮬' },
         ].map((t, i) => (
           <Link key={i} href={t.href} style={relCard}>
-            <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
             <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
           </Link>
         ))}
       </div>

@@ -411,3 +411,33 @@
   color: var(--text);
   line-height: 1.75;
 }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+.cardLabelTight { margin-bottom: 10px; }
+/* 카드 안 구역 — 구분선으로 나눔 (센서 · 초점거리 · 조리개) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.labelSub { font-size: 14px; font-weight: 500; }
+/* 칩 40px + 위아래 2px 누름 영역 = 44px */
+.quickChip { min-height: 40px; position: relative; white-space: nowrap; }
+.quickChip::after { content: ''; position: absolute; inset: -2px 0; }
+/* 초점거리 칩 10개 — 5칸 두 줄. 360px 칸 ≈ 55px에 '105mm'(14px ≈ 48px)가 든다 */
+.quickGrid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.quickGrid5 .quickChip { padding: 6px 2px; }
+.quickGrid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* 칩 칸 안 직접 입력 — 칸 폭에 맞춤(3자리 '800' ≈ 46px) */
+.focalInCell { width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; }
+/* 표 — 숫자·단위('18.0 cm')와 머리는 한 줄(넘치면 .tableScroll 가로 스크롤) */
+.dataTable th, .dataTable td.mono, .tableNowrap td { white-space: nowrap; }
+@media (max-width: 640px) {
+  .dataTable th, .dataTable td { padding: 8px 6px; }
+}
+/* 단위가 든 이름표('35mm 환산', '3.00 m 거리')가 대문자 'MM'·'M'으로 바뀌지 않게 */
+.cardLabel, .heroLabel, .aovLabel, .dataTable th { text-transform: none; }
+@media (max-width: 600px) {
+  /* 탭 한 줄 4칸 — 칸 폭은 글자 길이대로(360px에서 합 ≈ 295px ≤ 314px) */
+  .tabs4 { grid-template-columns: repeat(4, auto); gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}

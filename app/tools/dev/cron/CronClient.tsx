@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import s from '../dev.module.css'
+import cr from './cron.module.css'
 
 // ─────────────────────────────────────────────
 // 타입
@@ -386,7 +387,7 @@ export default function CronClient() {
   }
 
   return (
-    <div className={s.wrap}>
+    <div className={`${s.wrap} ${cr.root}`}>
       {/* 모드 탭 */}
       <div className={`${s.tabs}`} style={{ gridTemplateColumns: '1fr 1fr' }} role="tablist" aria-label="크론 표현식 모드">
         <button role="tab" aria-selected={mode === 'parse'} className={`${s.tabBtn} ${mode === 'parse' ? s.tabActive : ''}`} onClick={() => setMode('parse')} type="button">
@@ -399,11 +400,11 @@ export default function CronClient() {
 
       {/* ─── 빌더 ─── */}
       {mode === 'build' && (
-        <div className={s.card}>
+        <div className={`${s.card} ${cr.card}`}>
           <div className={s.cardTop}>
             <label className={s.cardLabel}>필드별 선택 (변경 시 표현식 자동 생성)</label>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10 }}>
+          <div className={cr.builderGrid}>
             <BuilderSelect
               label="분"
               value={b.minute}
@@ -477,7 +478,7 @@ export default function CronClient() {
       )}
 
       {/* ─── 표현식 입력 ─── */}
-      <div className={s.card}>
+      <div className={`${s.card} ${cr.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel} htmlFor="cron-input">cron 표현식 (분 시 일 월 요일)</label>
           <button className={s.copyBtn} onClick={copyExpr} type="button">
@@ -496,7 +497,7 @@ export default function CronClient() {
           autoCapitalize="off"
           autoCorrect="off"
         />
-        <div className={s.subActionRow} style={{ marginTop: 10 }}>
+        <div className={`${s.subActionRow} ${cr.presets} tableScroll`}>
           {PRESETS.map(p => (
             <button key={p.expr} className={s.subActionBtn} onClick={() => applyPreset(p.expr)} type="button" title={p.expr}>
               {p.label}
@@ -508,7 +509,7 @@ export default function CronClient() {
       {/* ─── 결과 (role=status) ─── */}
       <div role="status" aria-live="polite">
         {!input.trim() && (
-          <div className={s.card} style={{ color: 'var(--muted)', fontSize: 15 }}>
+          <div className={`${s.card} ${cr.card}`} style={{ color: 'var(--muted)', fontSize: 15 }}>
             표현식을 입력하거나 위 프리셋·빌더를 사용하세요.
           </div>
         )}
@@ -527,11 +528,11 @@ export default function CronClient() {
               <strong style={{ fontSize: 16 }}>{result.desc}</strong>
             </div>
             {result.warns.map((w, i) => (
-              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 15, lineHeight: 1.7 }}>⚠️ {w}</div>
+              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 15, lineHeight: 1.7 }}>{w}</div>
             ))}
 
             {/* 필드 분해 */}
-            <div className={s.card} style={{ marginTop: 10 }}>
+            <div className={`${s.card} ${cr.card}`} style={{ marginTop: 10 }}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>필드 분해</label>
               </div>
@@ -552,9 +553,9 @@ export default function CronClient() {
             </div>
 
             {/* 다음 실행 시각 */}
-            <div className={s.card} style={{ marginTop: 10 }}>
-              <div className={s.cardTop}>
-                <label className={s.cardLabel}>다음 실행 시각 (이 기기 시간대 기준)</label>
+            <div className={`${s.card} ${cr.card}`} style={{ marginTop: 10 }}>
+              <div className={`${s.cardTop} ${cr.runsTop}`}>
+                <label className={s.cardLabel}>다음 실행 시각 <span className={cr.labelHint}>(이 기기 시간대 기준)</span></label>
                 <div style={{ display: 'flex', gap: 4 }}>
                   {[5, 10].map(n => (
                     <button

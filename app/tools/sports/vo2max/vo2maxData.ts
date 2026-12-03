@@ -10,7 +10,6 @@ export type Sex = 'male' | 'female'
 export interface Method {
   id: MethodId
   name: string
-  emoji: string
   desc: string
   duration: string
   difficulty: 'easy' | 'medium' | 'hard'
@@ -20,17 +19,17 @@ export interface Method {
 }
 
 export const METHODS: Method[] = [
-  { id: 'cooper',   name: '쿠퍼 12분 달리기',     emoji: '🏃',    desc: '평지 트랙·러닝머신에서 12분 동안 최대한 멀리 달리기',
+  { id: 'cooper',   name: '쿠퍼 12분 달리기',     desc: '평지 트랙·러닝머신에서 12분 동안 최대한 멀리 달리기',
     duration: '12분', difficulty: 'hard', needsRun: true,  accuracy: '높음', source: 'Kenneth H. Cooper, 1968' },
-  { id: 'mile1_5',  name: '1.5마일(2.4km) 달리기', emoji: '🏃‍♂️', desc: '1.5마일(2.4km)을 최대한 빠르게 — 미군·소방관 체력 표준',
+  { id: 'mile1_5',  name: '1.5마일(2.4km) 달리기', desc: '1.5마일(2.4km)을 최대한 빠르게 — 미군·소방관 체력 표준',
     duration: '약 10~16분', difficulty: 'hard', needsRun: true,  accuracy: '높음', source: 'George ⋅ Vehrs, 1993' },
-  { id: 'rockport', name: '락포트 1마일 걷기',     emoji: '🚶',    desc: '1마일(1.6km)을 최대 속도로 걷고 도착 직후 심박수 측정 — 초보·고령자 적합',
+  { id: 'rockport', name: '락포트 1마일 걷기',     desc: '1마일(1.6km)을 최대 속도로 걷고 도착 직후 심박수 측정 — 초보·고령자 적합',
     duration: '약 12~20분', difficulty: 'easy', needsRun: false, accuracy: '보통', source: 'Kline et al., 1987' },
-  { id: 'queens',   name: '퀸즈칼리지 스텝테스트', emoji: '🪜',    desc: '41cm 스텝을 3분 (남 24/분·여 22/분) + 5초 후 심박수',
+  { id: 'queens',   name: '퀸즈칼리지 스텝테스트', desc: '41cm 스텝을 3분 (남 24/분·여 22/분) + 5초 후 심박수',
     duration: '3분', difficulty: 'medium', needsRun: false, accuracy: '보통', source: 'McArdle et al., 1972' },
-  { id: 'norway',   name: '노르웨이 비운동 추정',  emoji: '📋',    desc: '운동 X — 나이·성별·허리둘레·안정시 심박·운동 습관으로 추정',
+  { id: 'norway',   name: '노르웨이 비운동 추정',  desc: '운동 X — 나이·성별·허리둘레·안정시 심박·운동 습관으로 추정',
     duration: '1분', difficulty: 'easy', needsRun: false, accuracy: '보통', source: 'NTNU · Nes et al., 2011' },
-  { id: 'hrr',      name: '안정시 심박수 비율법',  emoji: '❤️',    desc: '깨어난 직후 안정시 심박과 추정 최대 심박만으로 — 가장 간단',
+  { id: 'hrr',      name: '안정시 심박수 비율법',  desc: '깨어난 직후 안정시 심박과 추정 최대 심박만으로 — 가장 간단',
     duration: '30초', difficulty: 'easy', needsRun: false, accuracy: '낮음', source: 'Uth · Sørensen · Overgaard, 2004' },
 ]
 
@@ -217,32 +216,32 @@ export function trainingPaces(vo2: number): TrainingPaces {
    나머지 항목은 연구마다 대상·기간이 달라 단일 향상 폭을 제시하지 않는다. */
 export const IMPROVE_TIPS = [
   {
-    title: '🏃 LSD (Long Slow Distance)',
+    title: 'LSD (Long Slow Distance)',
     desc: '주 1회 60~120분, 대화 가능한 페이스 (E 강도). 모세혈관·미토콘드리아 발달 → 고강도 훈련을 버티는 기반.',
     weeks: '몇 달 단위로 꾸준히 — 기반 체력',
   },
   {
-    title: '⚡ HIIT (고강도 인터벌)',
+    title: 'HIIT (고강도 인터벌)',
     desc: '4분 (최대심박 90~95%) + 3분 회복(약 70%) × 4세트. VO2max를 직접 자극하는 대표 훈련.',
     weeks: '주 3회 8주에 약 7% (Helgerud 2007)',
   },
   {
-    title: '🎯 역치 훈련 (Tempo)',
+    title: '역치 훈련 (Tempo)',
     desc: '20~40분 T 페이스 (약 1시간 레이스 강도). 젖산 역치 향상 → 같은 VO2max로 더 오래 빠르게.',
     weeks: 'VO2max보다 지속 능력을 키움',
   },
   {
-    title: '💪 하체 근력',
+    title: '하체 근력',
     desc: '주 2회 스쿼트·런지 등 하체 근력 운동. VO2max를 직접 올리는 훈련은 아니고 부상 예방용 보조 훈련.',
     weeks: '보조 훈련 — VO2max 직접 효과는 작음',
   },
   {
-    title: '🛌 회복·수면',
+    title: '회복·수면',
     desc: '주 1~2일 완전 휴식 + 7~9시간 수면. 회복이 부족하면 훈련 효과가 쌓이지 않고 기록이 정체되기 쉬움.',
     weeks: '훈련 효과가 쌓이는 조건',
   },
   {
-    title: '🍎 체중 관리',
+    title: '체중 관리',
     desc: 'VO2max는 체중 1kg당 값(mL/kg/min) — 심폐 능력이 같아도 체중이 줄면 수치가 오름 (예: 70kg·45 → 69kg이면 약 45.7). 급격한 감량은 금물.',
     weeks: '점진 감량 (근육 손실 주의)',
   },

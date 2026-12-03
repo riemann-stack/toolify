@@ -13,13 +13,15 @@ import {
   fundamentalFreq, speakerFeedback,
   fmt,
 } from './roomModeUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'modes' | 'plan' | 'ratio' | 'traps'
 
 const TAB_DEFS: { id: Tab; label: string }[] = [
   { id: 'modes', label: '모드 분석' },
   { id: 'plan',  label: '방 평면도' },
-  { id: 'ratio', label: '방 비율 진단' },
+  { id: 'ratio', label: '비율 진단' },  // 360px에서 탭 네 개 한 줄 (본문도 '비율 진단 탭')
   { id: 'traps', label: '트랩·튜닝' },
 ]
 
@@ -34,6 +36,8 @@ export default function RoomModeClient() {
   const [H, setH] = useState('2.4')   // 높이
   const [tempC, setTempC] = useState('20')
   const [rt60, setRt60] = useState(0.4)
+  // 온도·잔향(RT60) 접는 칸 — 기본값(20°C·0.40초)과 다른 값이 저장돼 있으면 열린 채로
+  const [condOpen, setCondOpen] = useState(false)
 
   /* 탭 2: 평면도 */
   // 정규화 좌표 (0~1) — yRel = 길이 방향 (L), xRel = 가로 방향 (W)
@@ -62,8 +66,8 @@ export default function RoomModeClient() {
       if (numStr(j.W, 0.5, 20)) setW(j.W)
       if (numStr(j.L, 0.5, 20)) setL(j.L)
       if (numStr(j.H, 1.5, 6)) setH(j.H)
-      if (numStr(j.tempC, -10, 40)) setTempC(j.tempC)
-      if (typeof j.rt60 === 'number' && j.rt60 >= 0.2 && j.rt60 <= 1.0) setRt60(j.rt60)
+      if (numStr(j.tempC, -10, 40)) { setTempC(j.tempC); if (parseFloat(j.tempC) !== 20) setCondOpen(true) }
+      if (typeof j.rt60 === 'number' && j.rt60 >= 0.2 && j.rt60 <= 1.0) { setRt60(j.rt60); if (j.rt60 !== 0.4) setCondOpen(true) }
       if (point(j.speakerL)) setSpeakerL(j.speakerL)
       if (point(j.speakerR)) setSpeakerR(j.speakerR)
       if (point(j.listener)) setListener(j.listener)
@@ -181,36 +185,48 @@ export default function RoomModeClient() {
             <input id="room-mode-height" type="number" inputMode="decimal" className={s.input} value={H} onChange={(e) => setH(e.target.value)} onBlur={() => setH(String(Hn))} min={1.5} max={6} step={0.05} />
           </div>
         </div>
-        <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="room-mode-temp">온도 ({tempC}°C → 음속 {fmt(c, 1)} m/s)</label>
-          <input id="room-mode-temp" type="range" min={-10} max={40} step={1} value={tempC} onChange={(e) => setTempC(e.target.value)} className={s.slider} />
-        </div>
-        <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="room-mode-rt60">RT60 잔향시간 가정 ({rt60.toFixed(2)}초 — 슈로더 주파수에만 영향)</label>
-          <input id="room-mode-rt60" type="range" min={0.2} max={1.0} step={0.05} value={rt60} onChange={(e) => setRt60(parseFloat(e.target.value))} className={s.slider} />
-        </div>
+        {/* 온도·RT60 — 바꿀 일이 적은 가정값이라 접는다 (요약 줄에 지금 값) */}
+        <details className={`ui-opts ${s.opts}`} open={condOpen} onToggle={(e) => setCondOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">온도·잔향 가정</span>
+            <span className="ui-optsV"><b>{tempC}°C</b> · 음속 <b>{fmt(c, 1)} m/s</b> · RT60 <b>{rt60.toFixed(2)}초</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={s.field} style={{ marginTop: 14 }}>
+              <label className={s.fieldLabel} htmlFor="room-mode-temp">온도 ({tempC}°C → 음속 {fmt(c, 1)} m/s)</label>
+              <input id="room-mode-temp" type="range" min={-10} max={40} step={1} value={tempC} onChange={(e) => setTempC(e.target.value)} className={s.slider} />
+            </div>
+            <div className={s.field} style={{ marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="room-mode-rt60">RT60 잔향시간 가정 ({rt60.toFixed(2)}초 — 슈로더 주파수에만 영향)</label>
+              <input id="room-mode-rt60" type="range" min={0.2} max={1.0} step={0.05} value={rt60} onChange={(e) => setRt60(parseFloat(e.target.value))} className={s.slider} />
+            </div>
+          </div>
+        </details>
         <p className={s.helpText}>
           체적 <strong>{fmt(Wn * Ln * Hn, 1)} m³</strong> ·
           슈로더 주파수 <strong className={s.cellAccent}>{fmt(fSchroeder, 1)} Hz</strong>
-          {' '}(RT60 {rt60.toFixed(2)}초 가정 — 이 미만에서 룸 모드 지배)
+          {' '}— 이 미만에서 룸 모드 지배
         </p>
       </div>
 
       {/* ════════ 탭 1: 모드 분석 ════════ */}
       {tab === 'modes' && (
         <div role="tabpanel" id="rm-panel-modes" aria-labelledby="rm-tab-modes" className={s.tabPanel}>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>룸 모드 분석</p>
-            <p className={s.heroValue}>
-              총 <strong><RollingNumber value={String(modes.length)} />개</strong> 모드 (20~300Hz)
-            </p>
-            <p className={s.heroSub}>
-              기본 모드 <strong>{fmt(fFund, 1)}Hz</strong>{fFund < 20 ? ' (표시 범위 20Hz~ 밖)' : ''} ·
-              20Hz 이상 첫 모드 <strong>{fmt(firstShown, 1)}Hz</strong> ·
-              슈로더 <strong>{fmt(fSchroeder, 1)}Hz</strong>
-              {gap.gap > 0 && ` · 최대 갭 ${fmt(gap.gap, 1)}Hz (${fmt(gap.from, 1)}→${fmt(gap.to, 1)})`}
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>룸 모드 분석</p>
+              <p className={s.heroValue}>
+                총 <strong><RollingNumber value={String(modes.length)} />개</strong> 모드 (20~300Hz)
+              </p>
+              <p className={s.heroSub}>
+                기본 모드 <strong>{fmt(fFund, 1)}Hz</strong>{fFund < 20 ? ' (표시 범위 20Hz~ 밖)' : ''} ·
+                20Hz 이상 첫 모드 <strong>{fmt(firstShown, 1)}Hz</strong> ·
+                슈로더 <strong>{fmt(fSchroeder, 1)}Hz</strong>
+                {gap.gap > 0 && ` · 최대 갭 ${fmt(gap.gap, 1)}Hz (${fmt(gap.from, 1)}→${fmt(gap.to, 1)})`}
+              </p>
+            </div>
+          </ResultBand>
 
           {/* SVG 막대 차트 */}
           <div className={s.card}>
@@ -230,7 +246,7 @@ export default function RoomModeClient() {
           {/* 부밍 위험 구간 */}
           {booming.length > 0 && (
             <div className={s.warnCardStrong}>
-              <strong>🚨 부밍 위험 구간 ({booming.length}곳)</strong>
+              <strong>부밍 위험 구간 ({booming.length}곳)</strong>
               <p>
                 다음 주파수 부근 5Hz 이내에 모드 3개 이상 몰림 — 부밍·먹먹함 위험:<br />
                 {booming.map((b) => `${fmt(b.freq, 1)}Hz (×${b.count})`).join(' · ')}<br />
@@ -294,8 +310,8 @@ export default function RoomModeClient() {
             <div className={s.legend}>
               <span><span className={s.legendBox} style={{ background: 'rgba(219, 39, 119, 0.5)' }}/>1차 모드 피크 (저음 부스트)</span>
               <span><span className={s.legendBox} style={{ background: 'rgba(13, 148, 136, 0.4)' }}/>1차 모드 딥 (저음 급감)</span>
-              <span>🔊 스피커</span>
-              <span>🪑 청취자</span>
+              <span>스피커</span>
+              <span>청취자</span>
               <span style={{ borderTop: '1px dashed var(--accent)', paddingTop: 2 }}>38% 라인</span>
             </div>
             <p className={s.helpText}>
@@ -310,9 +326,9 @@ export default function RoomModeClient() {
               <div className={s.card}>
                 <span className={s.cardLabel}>스피커 배치 가이드 (마커 드래그 반영)</span>
                 <p className={s.tipBox}>
-                  좌우 대칭 {fb.symmetric ? '✅' : '❌ (좌우 스피커의 측벽 거리·앞벽 거리를 맞추세요)'}
+                  좌우 대칭 {fb.symmetric ? '✓' : '✕ (좌우 스피커의 측벽 거리·앞벽 거리를 맞추세요)'}
                   {' · '}청취각 <strong>{fmt(fb.angleDeg, 0)}°</strong> (정삼각형 기준 60°)
-                  {' · '}정삼각형 {fb.equilateral ? '✅ (±15% 이내)' : '❌'}
+                  {' · '}정삼각형 {fb.equilateral ? '✓ (±15% 이내)' : '✕'}
                 </p>
               </div>
             )
@@ -320,16 +336,17 @@ export default function RoomModeClient() {
 
           <div className={s.card}>
             <span className={s.cardLabel}>위치 정보 (벽에서 거리, m — 직접 입력 가능)</span>
+            {/* 단위 m는 머리로, 청취자 % 는 칸 아래 작은 줄 — 360px에서 '좌 스피커'·'m (38%)'가 두 줄로 꺾이던 것 */}
             <div className={s.tableScroll}>
-              <table className={s.detailTable}>
+              <table className={`${s.detailTable} ${s.posTable}`}>
                 <thead>
-                  <tr><th scope="col">위치</th><th scope="col">가로 (W)</th><th scope="col">세로 (L)</th><th scope="col">점수</th></tr>
+                  <tr><th scope="col">위치</th><th scope="col">가로 W (m)</th><th scope="col">세로 L (m)</th><th scope="col">점수</th></tr>
                 </thead>
                 <tbody>
                   {([
-                    { key: 'sL', label: '🔊 좌 스피커', p: speakerL, set: setSpeakerL, score: null },
-                    { key: 'sR', label: '🔊 우 스피커', p: speakerR, set: setSpeakerR, score: null },
-                    { key: 'ls', label: '🪑 청취자', p: listener, set: setListener, score: listenerScore(listener.x, listener.y) },
+                    { key: 'sL', label: '좌 스피커', p: speakerL, set: setSpeakerL, score: null },
+                    { key: 'sR', label: '우 스피커', p: speakerR, set: setSpeakerR, score: null },
+                    { key: 'ls', label: '청취자', p: listener, set: setListener, score: listenerScore(listener.x, listener.y) },
                   ] as const).map((row) => (
                     <tr key={row.key}>
                       <td>{row.label}</td>
@@ -345,7 +362,7 @@ export default function RoomModeClient() {
                             if (Number.isFinite(n) && n >= 0 && n <= Wn) row.set({ ...row.p, x: n / Wn })
                           }}
                           onBlur={() => setPosDrafts((prev) => { const next = { ...prev }; delete next[`${row.key}x`]; return next })}
-                        />m
+                        />
                       </td>
                       <td className={s.cellMono}>
                         <input
@@ -359,7 +376,8 @@ export default function RoomModeClient() {
                             if (Number.isFinite(n) && n >= 0 && n <= Ln) row.set({ ...row.p, y: n / Ln })
                           }}
                           onBlur={() => setPosDrafts((prev) => { const next = { ...prev }; delete next[`${row.key}y`]; return next })}
-                        />m{row.key === 'ls' ? ` (${fmt(listener.y * 100, 0)}%)` : ''}
+                        />
+                        {row.key === 'ls' && <span className={s.posSub}>길이 {fmt(listener.y * 100, 0)}%</span>}
                       </td>
                       <td className={`${s.cellMono} ${row.score !== null ? s.cellAccent : ''}`}>{row.score !== null ? `${row.score}/100` : '—'}</td>
                     </tr>
@@ -407,7 +425,7 @@ export default function RoomModeClient() {
                   <tr><td>본인 방 (H:W:L)</td><td className={s.cellMono}>1 : {fmt(Wn / Hn, 2)} : {fmt(Ln / Hn, 2)}</td></tr>
                   <tr><td>Sepmeyer 권장비 (A)</td><td className={s.cellMono}>1 : 1.14 : 1.39</td></tr>
                   <tr><td>Walker 조건식 (EBU·ITU)*</td><td className={s.cellMono} style={{ color: inBoltArea(Wn / Hn, Ln / Hn) ? 'var(--accent-ink)' : '#BE185D' }}>
-                    {inBoltArea(Wn / Hn, Ln / Hn) ? '✅ 충족' : '❌ 미충족'}
+                    {inBoltArea(Wn / Hn, Ln / Hn) ? '✓ 충족' : '✕ 미충족'}
                   </td></tr>
                 </tbody>
               </table>
@@ -452,7 +470,7 @@ export default function RoomModeClient() {
                           background: bad ? '#BE185D' : (b.count === 0 ? '#444' : 'var(--teal-700)'),
                         }}
                       >
-                        <span className={s.bonelloVal}>{b.count}{b.coincidentViolation ? ' ⚠' : ''}</span>
+                        <span className={s.bonelloVal}>{b.count}</span>
                       </div>
                     </div>
                   </div>
@@ -460,8 +478,8 @@ export default function RoomModeClient() {
               })}
             </div>
             <p className={s.helpText}>
-              Bonello(1981) 두 조건 — ✅ <strong style={{ color: 'var(--teal-700)' }}>비감소</strong>: 위 대역으로 갈수록 모드 수가 줄지 않아야
-              (급증은 정상) · ⚠ <strong style={{ color: '#BE185D' }}>중복 모드</strong>: 같은 주파수에 겹친 모드는
+              Bonello(1981) 두 조건 — ✓ <strong style={{ color: 'var(--teal-700)' }}>비감소</strong>: 위 대역으로 갈수록 모드 수가 줄지 않아야
+              (급증은 정상) · <strong style={{ color: '#BE185D' }}>중복 모드</strong>: 같은 주파수에 겹친 모드는
               그 대역 모드 수가 5개 이상일 때만 허용<br />
               ※ 원 기준 대역 10~200Hz 중 20Hz 이상 표시. 참고 지표 — 충족이 좋은 저역 응답을
               보장하지는 않습니다(Welti 2009, AES 7849).
@@ -490,7 +508,6 @@ export default function RoomModeClient() {
               {TRAPS.map((t) => (
                 <div key={t.id} className={s.trapCard} style={{ borderTopColor: t.color }}>
                   <p className={s.trapHead}>
-                    <span className={s.trapEmoji}>{t.emoji}</span>
                     <strong>{t.label}</strong>
                   </p>
                   <p className={s.trapEffective}>유효 주파수 <strong>{t.effectiveFrom}Hz~</strong></p>
@@ -515,7 +532,7 @@ export default function RoomModeClient() {
               4. 부밍 주파수 특정되면 <strong>멤브레인·헬름홀츠</strong> 추가<br />
               5. 측정 마이크 + REW로 사후 검증<br />
               <br />
-              💰 일반 거실 기본 패키지 <strong>50~100만원 (DIY)</strong> / <strong>100~300만원 (완제품)</strong>
+              일반 거실 기본 패키지 <strong>50~100만원 (DIY)</strong> / <strong>100~300만원 (완제품)</strong>
             </p>
           </div>
 
@@ -534,7 +551,7 @@ export default function RoomModeClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/edu/sound-speed" className={s.crossLink}>
-        🔊 음속 계산기 → 천둥 거리·반향·RT60·에코까지
+        음속 계산기 → 천둥 거리·반향·RT60·에코까지
       </Link>
     </div>
   )
@@ -836,7 +853,7 @@ function BoltAreaSVG({ W, L, H }: { W: number; L: number; H: number }) {
         <text x={xScale(1.14) + 8} y={yScale(1.39) + 4} fill="#B45309" fontSize="9">Sepmeyer ⭐</text>
         {/* 정육면체 (위험) */}
         <circle cx={xScale(1.0)} cy={yScale(1.0)} r={5} fill="var(--pink-600)" stroke="#000" strokeWidth="0.5" />
-        <text x={xScale(1.0) + 7} y={yScale(1.0) + 4} fill="#BE185D" fontSize="9">정육면체 ⚠️</text>
+        <text x={xScale(1.0) + 7} y={yScale(1.0) + 4} fill="#BE185D" fontSize="9">정육면체</text>
         {/* 본인 방 (범위 밖이면 가장자리 클램프 + 표시) */}
         <g>
           <circle cx={xScale(dotWl)} cy={yScale(dotLl)} r={9} fill="var(--accent)" stroke="#000" strokeWidth="1.5" />

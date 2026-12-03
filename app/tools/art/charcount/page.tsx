@@ -106,7 +106,7 @@ export default function CharCountPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['인코딩', '한글 1자', '영문 1자', '이모지', '주요 사용처'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 4 ? 'left' : 'right'), color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : (i === 4 ? 'left' : 'right'), color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -147,7 +147,7 @@ export default function CharCountPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['입력', '눈에 보이는 글자(그래핌)', '본 도구 총 글자수', '코드포인트', 'UTF-8'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -190,8 +190,8 @@ export default function CharCountPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 14, color: g.c, fontWeight: 700, marginBottom: 6 }}>{g.t}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 18, color: 'var(--text)', marginBottom: 4 }}>{g.b}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{g.ko}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)' }}>{g.en}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{g.ko}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)' }}>{g.en}</p>
               </div>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function CharCountPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 4, fontFamily: 'var(--font-mono)' }}>{g.t}</p>
                 <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 14, color: 'var(--text)', marginBottom: 4 }}>{g.range}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.65 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.65 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -242,7 +242,7 @@ export default function CharCountPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '한도', '비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -285,7 +285,7 @@ export default function CharCountPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['제한 (공백 포함)', '200자 원고지', '묵독 (300자/분)', '소리 내 읽기 (150자/분)', '한글만일 때 UTF-8'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -343,14 +343,14 @@ export default function CharCountPage() {
           }}>
             <div><span style={{ color: 'var(--muted)' }}>묵독 시간(분)</span> = 글자수 ÷ 300</div>
             <div><span style={{ color: 'var(--muted)' }}>발화 시간(분)</span> = 글자수 ÷ 150</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 300·150은 계산기에 설정된 가정값이며 공식 평균 통계가 아닙니다. 글자수는 공백 포함 기준입니다.</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 300·150은 계산기에 설정된 가정값이며 공식 평균 통계가 아닙니다. 글자수는 공백 포함 기준입니다.</div>
           </div>
           <div className="tableScroll" style={{ marginTop: 12 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 420 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['예시 분량', '묵독', '발화'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -392,12 +392,12 @@ export default function CharCountPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/dev/base64',        icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
-              { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',          desc: 'JSON 정렬·압축·트리·검증' },
-              { href: '/tools/art/lorem',         icon: '📝', name: '더미 텍스트 생성기',   desc: 'Lorem Ipsum·한글 더미' },
-              { href: '/tools/art/color',         icon: '🎨', name: '색상 코드 변환기',     desc: 'HEX·RGB·HSL 변환' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/unit/converter',    icon: '📐', name: '단위 변환기',           desc: '시간·길이·무게 등 14종 통합 변환' },
+              { href: '/tools/dev/base64',        name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
+              { href: '/tools/dev/json',          name: 'JSON 포맷터',          desc: 'JSON 정렬·압축·트리·검증' },
+              { href: '/tools/art/lorem',         name: '더미 텍스트 생성기',   desc: 'Lorem Ipsum·한글 더미' },
+              { href: '/tools/art/color',         name: '색상 코드 변환기',     desc: 'HEX·RGB·HSL 변환' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/unit/converter',    name: '단위 변환기',           desc: '시간·길이·무게 등 14종 통합 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -412,9 +412,8 @@ export default function CharCountPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

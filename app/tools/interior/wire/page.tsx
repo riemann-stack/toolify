@@ -20,7 +20,7 @@ export const metadata = buildMetadata({
   keywords: ['전선 굵기 계산기', '허용전류 sq', '차단기 용량', 'KEC 2021', '전압강하 계산', '에어컨 전선', 'EV 충전기 전선', '인덕션 차단기', 'HIV IV VCT', '단상 삼상'],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const thR: React.CSSProperties = { ...th, textAlign: 'right' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13 }
 const tdNum: React.CSSProperties = { ...td, textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
@@ -326,20 +326,19 @@ export default function WirePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/interior/lighting', icon: '💡', name: '조명 밝기 계산기', desc: '공간별 권장 루멘·조명 개수' },
-          { href: '/tools/interior/ac-capacity', icon: '❄️', name: '에어컨 평형 계산기', desc: '평형 추천·BTU·W 환산' },
-          { href: '/tools/interior/pipe', icon: '🔧', name: '배관 규격 변환기', desc: 'A호칭·인치·DN + 6재질' },
-          { href: '/tools/interior/room-area', icon: '📐', name: '방 면적 계산기', desc: '평↔㎡·바닥/벽 면적' },
+          { href: '/tools/interior/lighting', name: '조명 밝기 계산기', desc: '공간별 필요 루멘·조명 개수' },
+          { href: '/tools/interior/ac-capacity', name: '에어컨 평형 계산기', desc: '평형 추천·BTU·W 환산' },
+          { href: '/tools/interior/pipe', name: '배관 규격 변환기', desc: 'A호칭·인치·DN + 6재질' },
+          { href: '/tools/interior/room-area', name: '방 면적 계산기', desc: '평↔㎡·바닥/벽 면적' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-              <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+              <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
             </div>
           </Link>
         ))}

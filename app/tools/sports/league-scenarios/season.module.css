@@ -2,20 +2,21 @@
 /* 축구 순위·승점 경우의 수 계산기 ▸ 「시즌 승점」 탭 스타일 (구 football-points.module.css 이동) */
 .wrap { display: flex; flex-direction: column; gap: 12px; }
 
-/* ── 리그 프리셋 ── */
+/* ── 리그 프리셋 — 이름만 한 줄(3칸), 고른 리그의 총 경기 수는 카드 머리 오른쪽에 ── */
 .leagueGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 700px) {
-  .leagueGrid { grid-template-columns: repeat(2, 1fr); }
-}
 .leagueBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
+  height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+  min-width: 0;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -37,11 +38,11 @@
 }
 .leagueActive {
   background: var(--accent-strong);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--accent);
   font-weight: 700;
 }
-.leagueActive small { color: #ffffff; opacity: 0.75; }
+.leagueActive small { color: var(--gray-0); opacity: 0.75; }
 .leagueK {
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -92,7 +93,6 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 12px;
 }
 .cardLabelHint {
@@ -122,6 +122,12 @@
 }
 .teamNameInput:focus { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 
+/* ── 승무패(3) + 득점·실점(2) 한 줄 ── */
+.statRow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 8px;
+}
 /* ── 승무패 입력 (3열) ── */
 .wdlGrid {
   display: grid;
@@ -142,7 +148,6 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 4px;
   font-family: var(--font-sans);
 }
@@ -167,7 +172,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 12px;
 }
 .gfCell {
   background: var(--bg3);
@@ -178,7 +182,6 @@
 .gfLabel {
   font-size: 13px;
   color: var(--muted);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 4px;
 }
@@ -805,3 +808,18 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* ── 휴대폰 입력 줄이기 — 카드 여백, 리그 버튼 한 줄, 승·무·패·득점·실점 다섯 칸 ── */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .leagueBtn { height: 40px; min-height: 0; }
+  .leagueBtn::after { content: ''; position: absolute; inset: -2px 0; }
+  .statRow { gap: 6px; }
+  .wdlGrid, .gfGrid { gap: 6px; }
+  .wdlCell, .gfCell { padding: 8px 2px; text-align: center; }
+  .wdlLabel, .gfLabel { letter-spacing: 0; }
+  .wdlInput, .gfInput { font-size: 20px; padding: 2px 0; text-align: center; }
+  .gfInputRow { justify-content: center; }
+  .gfSign { display: none; }
+  .teamNameInput { margin-bottom: 10px; }
+}

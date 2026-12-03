@@ -16,7 +16,6 @@ export const PHASES: Record<Phase, { label: string; color: string; defaultMin: n
 export type Preset = {
   id: string
   name: string
-  emoji: string
   focus: number
   short: number
   long: number
@@ -29,7 +28,6 @@ export const POMODORO_PRESETS: Preset[] = [
   {
     id: 'classic',
     name: '클래식 (25/5)',
-    emoji: '🍅',
     focus: 25, short: 5, long: 15, every: 4,
     desc: '뽀모도로 기법 원조. 처음 입문자에게 가장 추천.',
     badge: '추천',
@@ -37,42 +35,36 @@ export const POMODORO_PRESETS: Preset[] = [
   {
     id: 'student',
     name: '학생용 (30/10)',
-    emoji: '📚',
     focus: 30, short: 10, long: 30, every: 4,
     desc: '한 단원 학습 + 충분한 정리 시간. 중·고등학생에게 적합.',
   },
   {
     id: 'pro',
     name: '프로 (50/10)',
-    emoji: '💼',
     focus: 50, short: 10, long: 30, every: 3,
     desc: '딥워크형. 프로그래밍·디자인·논문 등 깊은 몰입 필요한 작업.',
   },
   {
     id: 'ultra',
     name: '울트라 딥워크 (90/20)',
-    emoji: '🧠',
     focus: 90, short: 20, long: 30, every: 2,
     desc: '90분 집중 + 20분 휴식. 인지 리듬(ultradian rhythm) 기반.',
   },
   {
     id: 'desktime',
     name: 'DeskTime (52/17)',
-    emoji: '📊',
     focus: 52, short: 17, long: 30, every: 3,
     desc: 'DeskTime 분석에서 가장 생산성이 높은 직장인의 평균 패턴.',
   },
   {
     id: 'suneung',
     name: '수능형 (80/20)',
-    emoji: '🎓',
     focus: 80, short: 20, long: 30, every: 2,
     desc: '수능 1교시 시간(80분)에 맞춘 모의 학습용.',
   },
   {
     id: 'reverse',
     name: '리버스 (5/25)',
-    emoji: '🔄',
     focus: 5, short: 25, long: 30, every: 4,
     desc: '집중 시작이 어려운 날. 5분만 일하고 25분 쉬는 부담 없는 모드.',
   },
@@ -92,11 +84,11 @@ export type SoundTheme = {
 }
 
 export const SOUND_THEMES: SoundTheme[] = [
-  { id: 'bell',     name: '🔔 종소리',  desc: '맑고 부드러운 종소리', freq: 880, type: 'sine',     duration: 0.8, pulses: 1 },
-  { id: 'beep',     name: '📢 알람',    desc: '뚜렷한 디지털 비프',   freq: 1000, type: 'square',  duration: 0.3, pulses: 3 },
-  { id: 'soft',     name: '🌊 부드러움', desc: '낮은 진동의 따뜻한 톤', freq: 440, type: 'sine',    duration: 1.2, pulses: 1 },
-  { id: 'crisp',    name: '✨ 청량음',  desc: '높고 짧은 주의환기',    freq: 1320, type: 'triangle', duration: 0.4, pulses: 2 },
-  { id: 'silent',   name: '🔇 무음',    desc: '소리 끄기 (브라우저 알림만)', freq: 0, type: 'sine', duration: 0, pulses: 0 },
+  { id: 'bell',     name: '종소리',  desc: '맑고 부드러운 종소리', freq: 880, type: 'sine',     duration: 0.8, pulses: 1 },
+  { id: 'beep',     name: '알람',    desc: '뚜렷한 디지털 비프',   freq: 1000, type: 'square',  duration: 0.3, pulses: 3 },
+  { id: 'soft',     name: '부드러움', desc: '낮은 진동의 따뜻한 톤', freq: 440, type: 'sine',    duration: 1.2, pulses: 1 },
+  { id: 'crisp',    name: '청량음',  desc: '높고 짧은 주의환기',    freq: 1320, type: 'triangle', duration: 0.4, pulses: 2 },
+  { id: 'silent',   name: '무음',    desc: '소리 끄기 (브라우저 알림만)', freq: 0, type: 'sine', duration: 0, pulses: 0 },
 ]
 
 /* AudioContext는 모듈 싱글턴으로 재사용 — 알림음마다 새로 만들면 닫히지 않은 컨텍스트가 쌓인다 */
@@ -134,14 +126,14 @@ export function playSound(theme: SoundTheme) {
 // 백색소음·앰비언트 (가이드용 추천 목록)
 // ─────────────────────────────────────────────────────────────
 export const AMBIENT_SOUNDS = [
-  { id: 'rain',    emoji: '🌧️', name: '빗소리',         desc: '핑크 노이즈 계열의 고른 소리. 독서·수면용으로 인기' },
-  { id: 'cafe',    emoji: '☕', name: '카페 소음',       desc: '약 70dB 주변 소음. 창의적 과제에 도움된다는 연구 보고' },
-  { id: 'forest',  emoji: '🌲', name: '숲·새소리',       desc: '자연음. 스트레스 후 회복을 돕는다는 연구 보고' },
-  { id: 'wave',    emoji: '🌊', name: '파도소리',       desc: '리듬감 있는 저주파, 명상·휴식에 적합' },
-  { id: 'fire',    emoji: '🔥', name: '장작 타는 소리', desc: '겨울철 따뜻한 분위기. ASMR 효과' },
-  { id: 'fan',     emoji: '💨', name: '선풍기·환풍기',   desc: '고른 광대역 소음. 주변 소리를 가리는 데 유용' },
-  { id: 'lofi',    emoji: '🎧', name: 'Lo-Fi 비트',     desc: '가사 없는 부드러운 비트. 학습·코딩에 인기' },
-  { id: 'silence', emoji: '🤫', name: '완전한 정적',     desc: '암기·고난도 과제에 무난. 작은 소리에 더 민감해질 수 있음' },
+  { id: 'rain',    name: '빗소리',         desc: '핑크 노이즈 계열의 고른 소리. 독서·수면용으로 인기' },
+  { id: 'cafe',    name: '카페 소음',       desc: '약 70dB 주변 소음. 창의적 과제에 도움된다는 연구 보고' },
+  { id: 'forest',  name: '숲·새소리',       desc: '자연음. 스트레스 후 회복을 돕는다는 연구 보고' },
+  { id: 'wave',    name: '파도소리',       desc: '리듬감 있는 저주파, 명상·휴식에 적합' },
+  { id: 'fire',    name: '장작 타는 소리', desc: '겨울철 따뜻한 분위기. ASMR 효과' },
+  { id: 'fan',     name: '선풍기·환풍기',   desc: '고른 광대역 소음. 주변 소리를 가리는 데 유용' },
+  { id: 'lofi',    name: 'Lo-Fi 비트',     desc: '가사 없는 부드러운 비트. 학습·코딩에 인기' },
+  { id: 'silence', name: '완전한 정적',     desc: '암기·고난도 과제에 무난. 작은 소리에 더 민감해질 수 있음' },
 ]
 
 // ─────────────────────────────────────────────────────────────

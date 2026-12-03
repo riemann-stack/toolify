@@ -12,6 +12,8 @@ import {
   calcVDOT, getPace, KOREA_RACES, raceTiming, SCHED_DIST_M, SCHED_DEFAULT_RECORD, convertRecord, recoveryRule,
 } from './intervalUtils'
 import { paceFromVdot } from '@/lib/running'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 // localStorage 키 (VDOT 자동 저장) — 기존 키 유지(개명 시 데이터 유실)
 const STORAGE_KEY = 'youtil-interval-record-v1'
@@ -72,12 +74,12 @@ const GOAL_INTENSITY: Record<'speed' | '5k' | '10k' | 'half' | 'marathon', Inten
   marathon: 'I',
 }
 
-const GOALS: { key: 'speed' | '5k' | '10k' | 'half' | 'marathon'; icon: string; label: string; intensity: string; cls: string }[] = [
-  { key: 'speed',    icon: '🚀', label: '스피드',  intensity: 'R', cls: s.goalSpeed },
-  { key: '5k',       icon: '🎯', label: '5km',     intensity: 'I', cls: s.goal5k },
-  { key: '10k',      icon: '🎯', label: '10km',    intensity: 'I', cls: s.goal10k },
-  { key: 'half',     icon: '🏃',  label: '하프',    intensity: 'T', cls: s.goalHalf },
-  { key: 'marathon', icon: '🏁', label: '풀코스',  intensity: 'I', cls: s.goalMar },
+const GOALS: { key: 'speed' | '5k' | '10k' | 'half' | 'marathon'; label: string; intensity: string; cls: string }[] = [
+  { key: 'speed',    label: '스피드',  intensity: 'R', cls: s.goalSpeed },
+  { key: '5k',       label: '5km',     intensity: 'I', cls: s.goal5k },
+  { key: '10k',      label: '10km',    intensity: 'I', cls: s.goal10k },
+  { key: 'half',     label: '하프',    intensity: 'T', cls: s.goalHalf },
+  { key: 'marathon', label: '풀코스',  intensity: 'I', cls: s.goalMar },
 ]
 
 const INTERVAL_DISTANCES = [200, 400, 600, 800, 1000, 1200, 1600]
@@ -138,6 +140,7 @@ export default function IntervalTrainingClient() {
   const [trackOk, setTrackOk] = useState<boolean>(true)
   const [injuryHistory, setInjuryHistory] = useState<boolean>(false)
   const [intervalsPerWeek, setIntervalsPerWeek] = useState<1 | 2>(1)
+  const [raceOpen, setRaceOpen] = useState(false)
 
   // ── COPY STATE ─────────────────────────────
   const [copiedKey, setCopiedKey] = useState<string>('')
@@ -523,11 +526,13 @@ export default function IntervalTrainingClient() {
       {/* ──────────── TAB 1 ──────────── */}
       {tab === 'pace' && (
         <>
-          {/* 입력 */}
+          {/* 입력 — 기록·훈련 목적·인터벌 거리를 카드 하나의 구역으로 */}
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>기록 입력</span>
-              <span className={s.cardLabelHint}>VDOT 자동 계산</span>
+              {inputMode === 'record' && vdotInfo.vdot > 0
+                ? <span className={s.vdotInline}>VDOT ≈ {vdotInfo.vdot.toFixed(1)}</span>
+                : <span className={s.cardLabelHint}>VDOT 자동 계산</span>}
             </div>
             <div className={s.modeToggle}>
               <button type="button" aria-pressed={inputMode === 'record'} className={`${s.modeBtn} ${s.modeRecord} ${inputMode === 'record' ? s.modeActive : ''}`} onClick={() => setInputMode('record')}>최근 기록</button>
@@ -536,12 +541,12 @@ export default function IntervalTrainingClient() {
 
             {inputMode === 'record' && (
               <>
-                <p className={s.modeSubLabel}>현재 본인의 5km·10km·하프 기록을 입력하세요</p>
-                <div className={s.recordTabs}>
+                <div className={s.recordTabs} role="group" aria-label="최근 기록 거리">
                   <button type="button" aria-pressed={recordType === '5k'} className={`${s.recordTabBtn} ${recordType === '5k'   ? s.recordTabActive : ''}`} onClick={() => setRecordType('5k')}>5km</button>
                   <button type="button" aria-pressed={recordType === '10k'} className={`${s.recordTabBtn} ${recordType === '10k'  ? s.recordTabActive : ''}`} onClick={() => setRecordType('10k')}>10km</button>
                   <button type="button" aria-pressed={recordType === 'half'} className={`${s.recordTabBtn} ${recordType === 'half' ? s.recordTabActive : ''}`} onClick={() => setRecordType('half')}>하프</button>
                 </div>
+                <span className={s.subLabel}>현재 본인의 {recordType === '5k' ? '5km' : recordType === '10k' ? '10km' : '하프'} 기록 ({recordType === 'half' ? '시 : 분 : 초' : '분 : 초'})</span>
                 {recordType === '5k' && (
                   <div className={s.timeInputRow}>
                     <input className={s.timeInput} aria-label="5km 기록 분" type="number" inputMode="numeric" min="0" value={r5min} onChange={e => setR5min(e.target.value)} />
@@ -565,23 +570,15 @@ export default function IntervalTrainingClient() {
                     <input className={s.timeInput} aria-label="하프 기록 초" type="number" inputMode="numeric" min="0" max="59" value={rHsec} onChange={e => setRHsec(e.target.value)} />
                   </div>
                 )}
-                {vdotInfo.vdot > 0 && (
-                  <p className={s.vdotShow}>
-                    VDOT ≈ {vdotInfo.vdot.toFixed(1)}
-                    {lastSavedAt && (
-                      <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13, marginLeft: 8 }}>
-                        💾 마지막 저장: {lastSavedAt}
-                      </span>
-                    )}
-                  </p>
+                {vdotInfo.vdot > 0 && lastSavedAt && (
+                  <p className={s.savedLine}>마지막 저장: {lastSavedAt}</p>
                 )}
               </>
             )}
 
             {inputMode === 'target' && (
               <>
-                <p className={s.modeSubLabel}>달성하고 싶은 목표 1km 페이스를 입력하세요 (대회 목표 등)</p>
-                <span className={s.subLabel}>목표 1km 페이스 (분 : 초)</span>
+                <span className={s.subLabel}>목표 1km 페이스 (분 : 초) — 대회 목표 등 달성하고 싶은 페이스</span>
                 <div className={s.timeInputRow}>
                   <input className={s.timeInput} aria-label="목표 1km 페이스 분" type="number" inputMode="numeric" min="0" value={targetMin} onChange={e => setTargetMin(e.target.value)} />
                   <span className={s.timeColon}>:</span>
@@ -589,58 +586,55 @@ export default function IntervalTrainingClient() {
                 </div>
               </>
             )}
-          </div>
 
-          {/* 훈련 목적 */}
-          {inputMode === 'record' && (
-            <div className={s.card}>
-              <div className={s.cardLabel}>
-                <span>훈련 목적</span>
-                <span className={s.cardLabelHint}>VDOT 강도 자동 적용</span>
+            {/* 훈련 목적 — 한 줄 다섯 칸, 고른 목적의 강도는 구역 머리 오른쪽에 */}
+            {inputMode === 'record' && (
+              <div className={s.sec}>
+                <div className={s.cardLabel}>
+                  <span id="interval-goal-label">훈련 목적</span>
+                  <span className={s.cardLabelHint}><b className={s.goalIntensityNow}>{GOAL_INTENSITY[goal]} 페이스</b> 자동 적용</span>
+                </div>
+                <div className={s.goalGrid} role="group" aria-labelledby="interval-goal-label">
+                  {GOALS.map(g => (
+                    <button
+                      key={g.key}
+                      className={`${s.goalBtn} ${g.cls} ${goal === g.key ? s.goalActive : ''}`}
+                      onClick={() => setGoal(g.key)}
+                      type="button"
+                      aria-pressed={goal === g.key}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+                {(goal === 'marathon' || goal === 'half') && (
+                  <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+                    {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
+                  </p>
+                )}
               </div>
-              <div className={s.goalGrid}>
-                {GOALS.map(g => (
+            )}
+
+            {/* 인터벌 거리 — 한 줄 네 칸 */}
+            <div className={s.sec}>
+              <div className={s.cardLabel}>
+                <span id="interval-dist-label">인터벌 거리 (복수 선택)</span>
+                <span className={s.cardLabelHint}>800m = 야소 800</span>
+              </div>
+              <div className={s.distGrid} role="group" aria-labelledby="interval-dist-label">
+                {INTERVAL_DISTANCES.map(d => (
                   <button
-                    key={g.key}
-                    className={`${s.goalBtn} ${g.cls} ${goal === g.key ? s.goalActive : ''}`}
-                    onClick={() => setGoal(g.key)}
+                    key={d}
+                    className={`${s.distBtn} ${d === 800 ? s.dist800 : ''} ${selectedDistances.has(d) ? s.distActive : ''}`}
+                    onClick={() => toggleDist(d)}
                     type="button"
-                    aria-pressed={goal === g.key}
+                    aria-pressed={selectedDistances.has(d)}
                   >
-                    {goal === g.key && <span className={s.goalCheck}>✓</span>}
-                    <span className={s.goalIcon}>{g.icon}</span>
-                    <span className={s.goalLabel}>{g.label}</span>
-                    <span className={s.goalIntensity}>{g.intensity} 페이스</span>
+                    {d === 1600 ? '1.6km' : d >= 1000 ? `${d / 1000}km` : `${d}m`}
+                    {d === 800 && <span className={s.distYassoBadge}>야소</span>}
                   </button>
                 ))}
               </div>
-              {(goal === 'marathon' || goal === 'half') && (
-                <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                  💡 {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* 인터벌 거리 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>인터벌 거리 (복수 선택)</span>
-              <span className={s.cardLabelHint}>800m = 야소 800</span>
-            </div>
-            <div className={s.distGrid}>
-              {INTERVAL_DISTANCES.map(d => (
-                <button
-                  key={d}
-                  className={`${s.distBtn} ${d === 800 ? s.dist800 : ''} ${selectedDistances.has(d) ? s.distActive : ''}`}
-                  onClick={() => toggleDist(d)}
-                  type="button"
-                  aria-pressed={selectedDistances.has(d)}
-                >
-                  {d === 1600 ? '1.6km' : d >= 1000 ? `${d / 1000}km` : `${d}m`}
-                  {d === 800 && <span className={s.distYassoBadge}>야소</span>}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -648,7 +642,7 @@ export default function IntervalTrainingClient() {
           <div role="status">
             {vdotOutOfRange && (
               <div className={s.warnCard}>
-                <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
+                <p className={s.warnTitle}>기록을 확인해 주세요</p>
                 <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                   입력한 기록의 VDOT는 {vdotInfo.vdot.toFixed(1)}로, 페이스를 계산하는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다.
                   {vdotInfo.vdot < VDOT_MIN
@@ -658,26 +652,28 @@ export default function IntervalTrainingClient() {
               </div>
             )}
             {intervalPaceSec > 0 && (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
-                  <span className={s.heroUnit}>/km</span>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
+                    <span className={s.heroUnit}>/km</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {inputMode === 'record' ? (
+                      <>
+                        {vdotInfo.vdot > 0 && (
+                          <>VDOT <span className={s.heroSubAccent}>{vdotInfo.vdot.toFixed(1)}</span> 러너 · </>
+                        )}
+                        {GOALS.find(g => g.key === goal)?.label} 목적 ·
+                        {' '}<span className={s.heroSubAccent}>{GOAL_INTENSITY[goal]} 페이스</span>
+                      </>
+                    ) : (
+                      <span className={s.heroSubAccent}>입력한 목표 페이스</span>
+                    )}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {inputMode === 'record' ? (
-                    <>
-                      {vdotInfo.vdot > 0 && (
-                        <>VDOT <span className={s.heroSubAccent}>{vdotInfo.vdot.toFixed(1)}</span> 러너 · </>
-                      )}
-                      {GOALS.find(g => g.key === goal)?.label} 목적 ·
-                      {' '}<span className={s.heroSubAccent}>{GOAL_INTENSITY[goal]} 페이스</span>
-                    </>
-                  ) : (
-                    <span className={s.heroSubAccent}>입력한 목표 페이스</span>
-                  )}
-                </p>
-              </div>
+              </ResultBand>
             )}
           </div>
 
@@ -729,7 +725,7 @@ export default function IntervalTrainingClient() {
                   <tr>
                     <th scope="col">거리</th>
                     <th scope="col">랩타임</th>
-                    <th scope="col">1바퀴(400m)</th>
+                    <th scope="col">1바퀴</th>
                     <th scope="col">트랙</th>
                     <th scope="col"></th>
                   </tr>
@@ -748,7 +744,7 @@ export default function IntervalTrainingClient() {
                       <tr key={r.distance} className={STANDARD_DISTANCES.has(r.distance) ? s.standardRow : ''}>
                         <td>{r.distance >= 1000 ? `${r.distance / 1000}km` : `${r.distance}m`}</td>
                         <td>{time}</td>
-                        <td style={{ color: '#0891B2', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{lap400Str}</td>
+                        <td style={{ color: 'var(--cyan-600)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{lap400Str}</td>
                         <td>{r.laps}바퀴</td>
                         <td>
                           <button
@@ -765,7 +761,7 @@ export default function IntervalTrainingClient() {
                 </tbody>
               </table>
               <p className={s.lapHint}>
-                💡 <strong>1바퀴(400m) 페이스 일정성</strong>이 인터벌 효과 ★. 첫 바퀴 너무 빠르면 후반 무너짐. GPS 시계로 200m·400m별 페이스 확인 권장.
+                <strong>1바퀴(400m) 페이스 일정성</strong>이 인터벌 효과 ★. 첫 바퀴 너무 빠르면 후반 무너짐. GPS 시계로 200m·400m별 페이스 확인 권장.
               </p>
             </div>
           )}
@@ -809,9 +805,9 @@ export default function IntervalTrainingClient() {
                 const sessionIntensity: Intensity = inputMode === 'record'
                   ? GOAL_INTENSITY[goal]
                   : customDist <= 400 ? 'R' : customDist <= 1200 ? 'I' : 'T'
-                const intensityLabel = sessionIntensity === 'R' ? '🔴 R · 스피드 (반복주)'
-                  : sessionIntensity === 'I' ? '🟡 I · V̇O₂max (인터벌)'
-                  : '🔵 T · 역치 (템포)'
+                const intensityLabel = sessionIntensity === 'R' ? 'R · 스피드 (반복주)'
+                  : sessionIntensity === 'I' ? 'I · V̇O₂max (인터벌)'
+                  : 'T · 역치 (템포)'
                 // 회복은 강도 규칙을 따른다(예전엔 거리만 보고 200/400/600m로 잡아 R·T 회복이 아래 표와 어긋남)
                 const rec = recoveryPlan(sessionIntensity, customDist, lapSec) ?? { what: '가벼운 조깅', time: '', sec: 0 }
                 // Daniels: R은 한 번 2분 이내, I는 3~5분 반복이 기준 — 넘으면 거리를 줄이라는 안내
@@ -876,7 +872,7 @@ export default function IntervalTrainingClient() {
                 )
               })()}
               <p className={s.recoHint}>
-                💡 초보는 위 횟수의 50~70%부터, 컨디션이 좋으면 1~2회 추가. 회복 조깅을 너무 빠르게 하면 다음 구간이 무너집니다.
+                초보는 위 횟수의 50~70%부터, 컨디션이 좋으면 1~2회 추가. 회복 조깅을 너무 빠르게 하면 다음 구간이 무너집니다.
               </p>
             </div>
           )}
@@ -908,7 +904,7 @@ export default function IntervalTrainingClient() {
 
           {/* 과훈련 경고 */}
           <div className={s.warnCard}>
-            <p className={s.warnTitle}>⚠️ 안전한 인터벌 훈련을 위해</p>
+            <p className={s.warnTitle}>안전한 인터벌 훈련을 위해</p>
             <ul className={s.warnList}>
               <li>1회 세션의 빠른 구간은 주간 거리의 T 10%·I 8%·R 5% 이내</li>
               <li>인터벌은 보통 주 1~2회까지 (초보 주 1회)</li>
@@ -934,7 +930,7 @@ export default function IntervalTrainingClient() {
               <span>야소 800 모드</span>
               <span className={s.cardLabelHint}>기록 → 예측 / 목표 → 페이스 역산</span>
             </div>
-            <div className={s.modeToggle}>
+            <div className={`${s.modeToggle} ${s.modeToggleStack}`}>
               <button type="button" aria-pressed={yassoMode === 'A'} className={`${s.modeBtn} ${s.modeRecord} ${yassoMode === 'A' ? s.modeActive : ''}`} onClick={() => setYassoMode('A')}>A. 800m 기록 → 풀코스 예측</button>
               <button type="button" aria-pressed={yassoMode === 'B'} className={`${s.modeBtn} ${s.modeTarget} ${yassoMode === 'B' ? s.modeActive : ''}`} onClick={() => setYassoMode('B')}>B. 목표 풀코스 → 야소 페이스</button>
             </div>
@@ -1009,34 +1005,38 @@ export default function IntervalTrainingClient() {
           {/* HERO */}
           <div role="status">
           {yassoCalc.mode === 'A' && yassoCalc.avg800 > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>야소 800 풀코스 예측</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>야소 800 풀코스 예측</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
+                </div>
+                <p className={s.heroSub}>
+                  평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
+                </p>
+                <span className={`${s.relBadge} ${yassoCalc.reliability === 'high' ? s.relHigh : yassoCalc.reliability === 'mid' ? s.relMid : s.relLow}`}>
+                  {yassoCalc.reliability === 'high' ? '높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✓ 일반적 신뢰도' : '참고 수준 (안정성 부족)'}
+                </span>
+                {!yassoCalc.hasSplits && yReps >= 10 && (
+                  <p className={s.heroSub} style={{ marginTop: 8 }}>회별 기록을 입력하면 편차를 확인해 신뢰도를 더 정확히 판정합니다.</p>
+                )}
               </div>
-              <p className={s.heroSub}>
-                평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
-              </p>
-              <span className={`${s.relBadge} ${yassoCalc.reliability === 'high' ? s.relHigh : yassoCalc.reliability === 'mid' ? s.relMid : s.relLow}`}>
-                {yassoCalc.reliability === 'high' ? '🌟 높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✅ 일반적 신뢰도' : '🔶 참고 수준 (안정성 부족)'}
-              </span>
-              {!yassoCalc.hasSplits && yReps >= 10 && (
-                <p className={s.heroSub} style={{ marginTop: 8 }}>회별 기록을 입력하면 편차를 확인해 신뢰도를 더 정확히 판정합니다.</p>
-              )}
-            </div>
+            </ResultBand>
           )}
 
           {yassoCalc.mode === 'B' && yassoCalc.yassoSec > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>필요 야소 800 페이스</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
-                <span className={s.heroUnit}>/800m</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>필요 야소 800 페이스</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
+                  <span className={s.heroUnit}>/800m</span>
+                </div>
+                <p className={s.heroSub}>
+                  목표 풀코스 <span className={s.heroSubAccent}>{tgH}:{pad(n(tgM, 0))}:00</span> 기준
+                </p>
               </div>
-              <p className={s.heroSub}>
-                목표 풀코스 <span className={s.heroSubAccent}>{tgH}:{pad(n(tgM, 0))}:00</span> 기준
-              </p>
-            </div>
+            </ResultBand>
           )}
           </div>
 
@@ -1064,7 +1064,7 @@ export default function IntervalTrainingClient() {
                   <tr>
                     <td>후반</td>
                     <td>{fmtMS(yassoCalc.secondHalfAvg)}</td>
-                    <td style={{ color: yassoCalc.decline < 5 ? '#059669' : yassoCalc.decline < 10 ? '#A16207' : '#DC2626' }}>
+                    <td style={{ color: yassoCalc.decline < 5 ? 'var(--emerald-600)' : yassoCalc.decline < 10 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
                       {yassoCalc.decline > 0 ? '+' : ''}{yassoCalc.decline.toFixed(1)}초
                     </td>
                   </tr>
@@ -1078,7 +1078,7 @@ export default function IntervalTrainingClient() {
 
           {/* 야소 800 안내 카드 */}
           <div className={s.yassoNote}>
-            <p className={s.yassoNoteTitle}>⚠️ 야소 800은 풀코스 기록을 보장하는 공식이 아닙니다</p>
+            <p className={s.yassoNoteTitle}>야소 800은 풀코스 기록을 보장하는 공식이 아닙니다</p>
             <div className={s.yassoNoteText}>
               실제 풀코스 기록은 다음에 크게 좌우됩니다:
               <ul>
@@ -1089,7 +1089,7 @@ export default function IntervalTrainingClient() {
                 <li>후반 페이스 유지력</li>
               </ul>
               <p style={{ marginTop: 10, color: 'var(--text)', fontWeight: 600 }}>
-                야소 800은 <strong style={{ color: '#EA580C' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
+                야소 800은 <strong style={{ color: 'var(--orange-600)' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
               </p>
             </div>
           </div>
@@ -1124,7 +1124,7 @@ export default function IntervalTrainingClient() {
                 </tbody>
               </table>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                목표 페이스: <strong style={{ color: '#A16207', fontFamily: 'var(--font-sans)' }}>{fmtMS(yassoCalc.yassoSec)}/800m</strong>, 회복: 같은 시간({fmtMS(yassoCalc.yassoSec)}) 조깅
+                목표 페이스: <strong style={{ color: 'var(--yellow-700)', fontFamily: 'var(--font-sans)' }}>{fmtMS(yassoCalc.yassoSec)}/800m</strong>, 회복: 같은 시간({fmtMS(yassoCalc.yassoSec)}) 조깅
               </p>
             </div>
           )}
@@ -1138,13 +1138,15 @@ export default function IntervalTrainingClient() {
       {/* ──────────── TAB 3: 훈련 스케줄 ──────────── */}
       {tab === 'schedule' && (
         <>
-          {/* 한국 인기 대회 빠른 입력 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>한국 인기 대회 빠른 선택</span>
-              <span className={s.cardLabelHint}>대회까지 남은 주 자동 계산</span>
-            </div>
-            <div className={s.raceGrid}>
+          {/* 한국 인기 대회 빠른 입력 — 고르면 남은 주·종목을 채워 주는 도우미라 접어 둔다(펼치면 약 420px) */}
+          <details className={`ui-opts ${s.opts}`} open={raceOpen} onToggle={e => setRaceOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">한국 인기 대회 빠른 선택</span>
+              <span className="ui-optsV">고르면 대회까지 남은 주·종목 자동 입력</span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+            <div className={s.raceGrid} style={{ marginTop: 14 }}>
               {KOREA_RACES.map(race => {
                 const { date, days, weeks } = raceTiming(race.rule)
                 return (
@@ -1172,7 +1174,8 @@ export default function IntervalTrainingClient() {
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               ※ 개최일은 최근 개최 요일을 기준으로 추정한 날짜라 실제와 다를 수 있으니 공식 공지를 확인하세요. 대회를 고르면 입력해 둔 기록이 같은 실력(VDOT)의 해당 종목 환산 기록으로 바뀝니다.
             </p>
-          </div>
+            </div>
+          </details>
 
           <div className={s.card}>
             <div className={s.cardLabel}>
@@ -1186,7 +1189,7 @@ export default function IntervalTrainingClient() {
 
             <div style={{ marginTop: 14 }}>
               <span className={s.subLabel}>최근 기록</span>
-              <div className={s.recordTabs}>
+              <div className={`${s.recordTabs} ${s.recordTabs4}`}>
                 <button type="button" aria-pressed={schedRaceType === '5k'} className={`${s.recordTabBtn} ${schedRaceType === '5k'   ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('5k'); setSchedRecord(SCHED_DEFAULT_RECORD['5k']) }}>5km</button>
                 <button type="button" aria-pressed={schedRaceType === '10k'} className={`${s.recordTabBtn} ${schedRaceType === '10k'  ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('10k'); setSchedRecord(SCHED_DEFAULT_RECORD['10k']) }}>10km</button>
                 <button type="button" aria-pressed={schedRaceType === 'half'} className={`${s.recordTabBtn} ${schedRaceType === 'half' ? s.recordTabActive : ''}`} onClick={() => { setSchedRaceType('half'); setSchedRecord(SCHED_DEFAULT_RECORD.half) }}>하프</button>
@@ -1216,12 +1219,13 @@ export default function IntervalTrainingClient() {
               </div>
             </div>
 
-            <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
+            {/* 두 체크박스 — 한 줄에 안 들어가면 통째로 다음 줄로(예전엔 반 칸에서 '(-10%)'가 꺾임) */}
+            <div className={s.checkPair}>
+              <label className={s.checkItem}>
                 <input type="checkbox" checked={trackOk} onChange={e => setTrackOk(e.target.checked)} />
                 트랙 이용 가능
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--muted)', cursor: 'pointer' }}>
+              <label className={s.checkItem}>
                 <input type="checkbox" checked={injuryHistory} onChange={e => setInjuryHistory(e.target.checked)} />
                 부상 이력 있음 (-10%)
               </label>
@@ -1238,14 +1242,16 @@ export default function IntervalTrainingClient() {
 
           {schedule.vdot > 0 && !isVdotInRange(schedule.vdot) && (
             <div className={s.warnCard} role="status">
-              <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
+              <p className={s.warnTitle}>기록을 확인해 주세요</p>
               <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                 입력한 기록의 VDOT는 {schedule.vdot.toFixed(1)}로, 스케줄을 만드는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다. 기록이 선택한 종목(5km·10km·하프·풀)의 기록인지, 분·초가 맞는지 확인하세요.
               </p>
             </div>
           )}
 
-          {/* 스케줄 표 (확장: 6컬럼) */}
+          {/* 스케줄 표 + 좁은 칸용 주차 카드 — 칸 폭(컨테이너)으로 바꾼다. 아이폰 듀오 펼친 화면(867px)은
+              옆 레일 때문에 칸이 좁아 6칸 표가 '800m × 6회'까지 꺾였다 */}
+          <div className={s.schedArea}>
           {schedule.weeks.length > 0 && isVdotInRange(schedule.vdot) && (
             <div className={s.card}>
               <div className={s.cardLabel}>
@@ -1272,17 +1278,11 @@ export default function IntervalTrainingClient() {
                       const fastKm2 = w.menu2 ? (w.menu2.dist * w.menu2.reps) / 1000 : 0
                       const totalKm = fastKm + fastKm2 + 3 * (w.menu2 ? 2 : 1) // 세션별 워밍업·쿨다운 각 3km
                       const phaseColor =
-                        w.phase === 'adapt'   ? '#059669' :
-                        w.phase === 'develop' ? '#A16207' :
-                        w.phase === 'recover' ? '#0891B2' :
-                        w.phase === 'peak'    ? '#DC2626' :
-                        '#EA580C'
-                      const phaseEmoji =
-                        w.phase === 'adapt'   ? '🟢' :
-                        w.phase === 'develop' ? '🟡' :
-                        w.phase === 'recover' ? '🔵' :
-                        w.phase === 'peak'    ? '🔴' :
-                        '🟠'
+                        w.phase === 'adapt'   ? 'var(--emerald-600)' :
+                        w.phase === 'develop' ? 'var(--yellow-700)' :
+                        w.phase === 'recover' ? 'var(--cyan-600)' :
+                        w.phase === 'peak'    ? 'var(--red-600)' :
+                        'var(--orange-600)'
                       return (
                         <tr key={w.week}>
                           <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{w.week}주차</td>
@@ -1298,8 +1298,8 @@ export default function IntervalTrainingClient() {
                             {totalKm.toFixed(1)}km
                           </td>
                           <td style={{ textAlign: 'center' }}>
-                            <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
-                              {phaseEmoji} {w.label}
+                            <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
+                              {w.label}
                             </span>
                           </td>
                         </tr>
@@ -1321,23 +1321,17 @@ export default function IntervalTrainingClient() {
                 const fastKm2 = w.menu2 ? (w.menu2.dist * w.menu2.reps) / 1000 : 0
                 const totalKm = fastKm + fastKm2 + 3 * (w.menu2 ? 2 : 1)
                 const phaseColor =
-                  w.phase === 'adapt'   ? '#059669' :
-                  w.phase === 'develop' ? '#A16207' :
-                  w.phase === 'recover' ? '#0891B2' :
-                  w.phase === 'peak'    ? '#DC2626' :
-                  '#EA580C'
-                const phaseEmoji =
-                  w.phase === 'adapt'   ? '🟢' :
-                  w.phase === 'develop' ? '🟡' :
-                  w.phase === 'recover' ? '🔵' :
-                  w.phase === 'peak'    ? '🔴' :
-                  '🟠'
+                  w.phase === 'adapt'   ? 'var(--emerald-600)' :
+                  w.phase === 'develop' ? 'var(--yellow-700)' :
+                  w.phase === 'recover' ? 'var(--cyan-600)' :
+                  w.phase === 'peak'    ? 'var(--red-600)' :
+                  'var(--orange-600)'
                 return (
                   <div key={w.week} className={s.weekCard} style={{ borderLeftColor: phaseColor }}>
                     <div className={s.weekCardHead}>
                       <span className={s.weekCardNum}>{w.week}주차</span>
-                      <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
-                        {phaseEmoji} {w.label}
+                      <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
+                        {w.label}
                       </span>
                     </div>
                     <div className={s.weekCardBody}>
@@ -1353,6 +1347,7 @@ export default function IntervalTrainingClient() {
               })}
             </div>
           )}
+          </div>
 
           {/* 워밍업·쿨다운 공통 안내 (별도 카드) */}
           {schedule.weeks.length > 0 && (
@@ -1364,7 +1359,7 @@ export default function IntervalTrainingClient() {
                 <li>인터벌 전날: 휴식 또는 30분 이내 가벼운 조깅</li>
                 <li>주 {intervalsPerWeek}회 인터벌 (선택값 기준)</li>
                 <li>컨디션 ↓ 또는 통증 시 즉시 중단·휴식</li>
-                {!trackOk && <li style={{ color: '#EA580C' }}>⚠️ 트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
+                {!trackOk && <li style={{ color: 'var(--orange-600)' }}>트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
               </ul>
             </div>
           )}
@@ -1372,7 +1367,7 @@ export default function IntervalTrainingClient() {
           {/* 마라톤 추가 안내 */}
           {schedRaceType === 'marathon' && (
             <div className={s.marathonExtra}>
-              <strong>⚠️ 인터벌만으로는 풀코스 준비가 부족합니다</strong>
+              <strong>인터벌만으로는 풀코스 준비가 부족합니다</strong>
               <p style={{ marginTop: 6, color: 'var(--muted)' }}>다음 훈련도 함께 필요합니다:</p>
               <ul>
                 <li>주말 장거리주 (점진적 증가, 30km까지)</li>

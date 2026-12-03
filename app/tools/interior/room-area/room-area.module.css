@@ -42,6 +42,9 @@
 }
 .cardLabel {
   display: flex;
+  flex-wrap: wrap;            /* 좁은 폭에서는 안내가 통째로 다음 줄로 (안내 글자 자체는 한 줄) */
+  column-gap: 8px;
+  row-gap: 2px;
   justify-content: space-between;
   align-items: baseline;
   font-size: 13px;
@@ -52,6 +55,7 @@
   font-weight: 600;
 }
 .cardLabelHint {
+  white-space: nowrap;
   text-transform: none;
   letter-spacing: 0;
   font-size: 13px;
@@ -179,6 +183,26 @@
 .textInput:focus { border-color: var(--accent); }
 
 .inputRow { display: flex; align-items: center; gap: 10px; }
+/* ── 카드 안 구역 (2026-12) — 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+/* 천장 높이: 머리글을 입력칸 왼쪽에 */
+.heightRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin-top: 14px; }
+.heightLabel { font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+/* 평수 모드의 정사각형 가정 안내 — 결과 카드 뒤 */
+.squareNote {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--warning-soft);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-body);
+  font-family: var(--font-sans);
+}
+.squareNote strong { color: var(--warning); }
 .unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 
 .areaShow {
@@ -190,19 +214,24 @@
 }
 
 /* ── 천장 높이 프리셋 ── */
-.pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .pill {
+  position: relative;
+  min-height: 40px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 7px 12px;
+  padding: 0 2px;
   font-size: 14px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
   font-weight: 700;
   transition: all 0.15s;
-}@media (hover: hover) {
+}
+.pill::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .pill:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .pillActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); }
@@ -210,25 +239,27 @@
 /* ── 창문·문 프리셋 ── */
 .presetGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
-@media (max-width: 480px) {
-  .presetGrid { grid-template-columns: repeat(2, 1fr); }
-}
 .presetBtn {
+  position: relative;
+  min-height: 40px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px;
+  padding: 0 2px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
-}@media (hover: hover) {
+}
+.presetBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */
+@media (hover: hover) {
   .presetBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .presetActive {
@@ -414,7 +445,7 @@
   border-radius: var(--radius-m);
   padding: 14px 16px;
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: center;
   text-decoration: none;

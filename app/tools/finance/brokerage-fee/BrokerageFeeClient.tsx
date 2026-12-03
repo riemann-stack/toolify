@@ -29,13 +29,15 @@ type CopyFlash = '' | CopyKind | `${CopyKind}-fail`
 interface SegOpt<T> { id: T; label: string }
 
 /** 네이티브 라디오 세그먼트 — 화살표 키 이동·라벨 연결을 브라우저가 처리 */
-function Seg<T extends string>({ name, legend, value, options, onChange }: {
+function Seg<T extends string>({ name, legend, value, options, onChange, fit }: {
   name: string; legend: string; value: T; options: SegOpt<T>[]; onChange: (v: T) => void
+  /** 칸 폭을 글자 길이에 맞춘다 — '주거용 오피스텔'이 같은 폭 세 칸에서 두 줄로 넘치던 것 */
+  fit?: boolean
 }) {
   return (
     <fieldset className={`ui-fieldset ${s.fs}`}>
       <legend className="ui-label">{legend}</legend>
-      <div className={s.seg}>
+      <div className={fit ? `${s.seg} ${s.segFit}` : s.seg}>
         {options.map(o => (
           <label key={o.id} className={s.segOpt}>
             <input type="radio" name={name} value={o.id} checked={value === o.id} onChange={() => onChange(o.id)} />
@@ -61,7 +63,7 @@ function MoneyField({ id, label, hint, value, onChange, helper, presets }: {
       </div>
       <p className="ui-helper" id={`${id}-help`}>{helper}</p>
       {presets && (
-        <div className="ui-chips" role="group" aria-label={`${label} 빠른 입력`}>
+        <div className={`ui-chips ${s.presets}`} role="group" aria-label={`${label} 빠른 입력`}>
           {presets.map(p => (
             <button key={p} type="button" className="ui-chip" aria-pressed={n === p} onClick={() => onChange(commaInput(String(p)))}>
               {presetLabel(p)}
@@ -77,6 +79,8 @@ export default function BrokerageFeeClient() {
   const [st, setSt] = useState<FeeState>(DEFAULT_STATE)
   const [hydrated, setHydrated] = useState(false)
   const [copied, setCopied] = useState<CopyFlash>('')
+  /* 협의 요율 · 부가세 접는 칸 — 요율을 넣었거나 부가세를 뺀 값을 복원하면 펼친 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   /* 복원 — 공유 링크(?d=…) 우선, 없으면 localStorage. 둘 다 mergeState로 검증 */
@@ -92,6 +96,7 @@ export default function BrokerageFeeClient() {
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (next) setSt(next)
+    if (next && (next.rate !== '' || !next.vat)) setOptsOpen(true)
     setHydrated(true)
   }, [])
   useEffect(() => {
@@ -146,7 +151,7 @@ export default function BrokerageFeeClient() {
     <div className={s.wrap}>
       <section className="ui-card" aria-label="거래 조건 입력">
         <Seg name="bf-deal" legend="거래 종류" value={st.deal} options={DEALS} onChange={x => set('deal', x)} />
-        <Seg name="bf-prop" legend="중개대상물" value={st.property} options={PROPERTIES.map(p => ({ id: p.id, label: p.label }))} onChange={x => set('property', x)} />
+        <Seg name="bf-prop" legend="중개대상물" value={st.property} options={PROPERTIES.map(p => ({ id: p.id, label: p.label }))} onChange={x => set('property', x)} fit />
         <p className={s.propNote}>
           {st.property === 'house' && <>아파트·빌라·단독·다가구 등. 주택과 상가가 섞인 건물은 <b>주택 면적이 절반 이상</b>이면 주택 요율입니다.</>}
           {st.property === 'officetel' && <>전용 <b>{OFFICETEL_FEE.maxAreaM2}㎡ 이하</b>이고 상·하수도가 갖춰진 <b>전용 입식 부엌·수세식 화장실·목욕시설</b>을 모두 갖춘 오피스텔만 해당합니다. 하나라도 빠지면 &lsquo;토지·상가 등&rsquo;을 고르세요.</>}
@@ -161,54 +166,54 @@ export default function BrokerageFeeClient() {
           <MoneyField id="bf-jeonse" label="전세 보증금" value={st.jeonse} onChange={x => set('jeonse', x)}
             helper={<strong>{koreanWon(v.amount)}</strong>} presets={JEONSE_PRESETS} />
         )}
-        {st.deal === 'monthly' && (<>
+        {st.deal === 'monthly' && (
           <div className="ui-row2">
             <MoneyField id="bf-deposit" label="보증금" value={st.deposit} onChange={x => set('deposit', x)} helper={<strong>{koreanWon(v.amount)}</strong>} />
             <MoneyField id="bf-rent" label="월세" hint="월 차임" value={st.rent} onChange={x => set('rent', x)} helper={<strong>{koreanWon(v.rent)}</strong>} />
           </div>
-          {r.lease && r.lease.multiplier && (
-            <p className={s.info}>
-              <UiIcon name="calc" size={16} />
-              <span>
-                보증금 + 월세 × {L.multiplier} = <b>{manWon(r.lease.amount100)}</b>
-                {r.lease.multiplier === L.lowMultiplier
-                  ? <> → {manWon(L.lowThreshold)} 미만이라 × {L.lowMultiplier}으로 다시 계산: <b>{manWon(r.lease.amount)}</b></>
-                  : <> ({manWon(L.lowThreshold)} 이상이라 그대로 거래금액)</>}
-              </span>
-            </p>
-          )}
-        </>)}
+        )}
 
-        <div className="ui-field">
-          <label className="ui-label" htmlFor="bf-rate">협의 요율 <span className="ui-hint">선택 · 비우면 상한 {maxPct}</span></label>
-          <div className="ui-input ui-sm">
-            <input id="bf-rate" type="text" inputMode="decimal" autoComplete="off" placeholder={pctPpm(r.maxRatePpm).replace('%', '')}
-              aria-invalid={rateErr ? true : undefined} aria-describedby="bf-rate-help"
-              value={st.rate} onChange={e => set('rate', rateInput(e.target.value))} />
-            <span className="ui-unit">%</span>
-          </div>
-          <p className={`ui-helper ${rateErr ? 'ui-err' : ''}`} id="bf-rate-help">
-            {rateErr ?? '중개사무소와 미리 합의한 요율이 있으면 넣으세요. 상한을 넘는 약정은 넘는 부분이 무효입니다.'}
-          </p>
-        </div>
+        {/* 협의 요율 · 부가세 — 비우면 상한·부가세 포함이 기본이라 접어 두고 지금 값을 보여 준다 */}
+        <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">요율 · 부가세</span>
+            <span className="ui-optsV"><b>{r.negotiated && !r.rateClamped ? `협의 ${pctPpm(r.appliedRatePpm)}` : `상한 ${maxPct}`}</b> · <b>부가세 {VAT_PCT_TEXT} {st.vat ? '포함' : '별도'}</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="bf-rate">협의 요율 <span className="ui-hint">선택 · 비우면 상한 {maxPct}</span></label>
+              <div className="ui-input ui-sm">
+                <input id="bf-rate" type="text" inputMode="decimal" autoComplete="off" placeholder={pctPpm(r.maxRatePpm).replace('%', '')}
+                  aria-invalid={rateErr ? true : undefined} aria-describedby="bf-rate-help"
+                  value={st.rate} onChange={e => set('rate', rateInput(e.target.value))} />
+                <span className="ui-unit">%</span>
+              </div>
+              <p className={`ui-helper ${rateErr ? 'ui-err' : ''}`} id="bf-rate-help">
+                {rateErr ?? '중개사무소와 미리 합의한 요율이 있으면 넣으세요. 상한을 넘는 약정은 넘는 부분이 무효입니다.'}
+              </p>
+            </div>
 
-        <div className="ui-field">
-          <div className="ui-checks">
-            <label className="ui-check">
-              <input type="checkbox" checked={st.vat} onChange={e => set('vat', e.target.checked)} />
-              <span>부가세 {VAT_PCT_TEXT} 포함<small>세금계산서 발급 사무소 기준 — 간이과세자는 아래 안내 참고</small></span>
-            </label>
+            <div className="ui-field">
+              <div className="ui-checks">
+                <label className="ui-check">
+                  <input type="checkbox" checked={st.vat} onChange={e => set('vat', e.target.checked)} />
+                  <span>부가세 {VAT_PCT_TEXT} 포함<small>세금계산서 발급 사무소 기준 — 간이과세자는 아래 안내 참고</small></span>
+                </label>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </section>
 
       <ResultHero
         label={`${r.negotiated && !r.rateClamped ? '협의' : '최대'} 중개보수 (한쪽${st.vat ? '·부가세 포함' : ''})`}
         value={hasValue ? num(v.shown) : undefined}
         unit="원"
-        pill={hasValue ? `상한요율 ${maxPct}` : undefined}
         empty="금액을 입력하면 법정 상한 중개보수가 표시됩니다"
-        sub={<>{r.bracketText} · 한도액 <b>{r.cap === null ? '없음' : manWon(r.cap)}</b> · 양측 합계 <b>{won(v.shownBoth)}</b></>}
+        sub={<>{/* 상한요율은 라벨 옆 알약 대신 여기 맨 앞 — 360~384px에서 라벨이 두 줄로 넘치던 것. 한 덩이씩 끊어지게 */}
+          <span className={s.nw}>상한요율 <b>{maxPct}</b> ·</span><span className={s.nw}>{r.bracketText} ·</span>
+          <span className={s.nw}>한도액 <b>{r.cap === null ? '없음' : manWon(r.cap)}</b> ·</span><span className={s.nw}>양측 합계 <b>{won(v.shownBoth)}</b></span></>}
         formula={formula}
         actions={
           <div className="ui-btnRow">
@@ -222,6 +227,17 @@ export default function BrokerageFeeClient() {
         }
       >
         <BreakdownTable caption="중개보수 내역" unit="원" head={['항목', '금액']} rows={bd} />
+        {r.lease && r.lease.multiplier && (
+          <p className={s.info}>
+            <UiIcon name="calc" size={16} />
+            <span>
+              보증금 + 월세 × {L.multiplier} = <b>{manWon(r.lease.amount100)}</b>
+              {r.lease.multiplier === L.lowMultiplier
+                ? <> → {manWon(L.lowThreshold)} 미만이라 × {L.lowMultiplier}으로 다시 계산: <b>{manWon(r.lease.amount)}</b></>
+                : <> ({manWon(L.lowThreshold)} 이상이라 그대로 거래금액)</>}
+            </span>
+          </p>
+        )}
         {rateErr && <p className={s.warn}><UiIcon name="alert" size={16} />{rateErr}. 법정 한도를 넘는 약정은 넘는 범위에서 무효입니다.</p>}
         <p className={s.info}>
           <UiIcon name="info" size={16} />

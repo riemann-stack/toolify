@@ -142,7 +142,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -604,7 +604,7 @@ export default function CarCostPage() {
         ].map(t => (
           <Link key={t.href} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
             <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>{t.name}</div>
-            <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>{t.desc}</div>
+            <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>{t.desc}</div>
           </Link>
         ))}
       </div>

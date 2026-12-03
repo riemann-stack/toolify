@@ -96,13 +96,14 @@ export default function PaintMixPage() {
         ]}
       />
 
+      <PaintMixClient />
+
+      {/* 근사 안내는 계산기 아래 — 위에 두면 휴대폰 첫 화면에서 입력칸이 약 160px 밀린다 */}
       <Callout tone="warn">
         본 도구의 색 시뮬레이션은 <strong>디지털 RGB 공간의 근사</strong>이며, 실제 물감·잉크의 안료 농도·매체(수성/유성)·건조 후 변색을 완전히 반영하지 않습니다.
         정확한 색은 <strong>반드시 소량 테스트</strong> 후 작업하세요. 분야별 안전 안내는{' '}
         <Link href="/disclaimer#art">면책조항</Link> 참고.
       </Callout>
-
-      <PaintMixClient />
 
       <GuideDivider />
 
@@ -131,21 +132,21 @@ export default function PaintMixPage() {
             안료가 빛을 <strong>흡수</strong>하고 남은 빛을 반사. 섞을수록 어두워짐.
             <strong> 3원색 = Cyan·Magenta·Yellow (CMY)</strong>, 이론상 모두 합치면 검정에 가까워집니다.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>수채·아크릴·유화·잉크·인쇄·머리 염색</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>수채·아크릴·유화·잉크·인쇄·머리 염색</p>
         </div>
         <div style={{ background: 'var(--bg2)', borderTop: '3px solid var(--warning)', borderRadius: 'var(--radius-s)', padding: '14px 16px' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px' }}>Additive (빛)</p>
           <p style={{ fontSize: 13, color: 'var(--text-body)', margin: '0 0 6px', lineHeight: 1.7 }}>
             빛이 <strong>더해질수록</strong> 밝아짐. <strong>3원색 = Red·Green·Blue (RGB)</strong>, 모두 합치면 흰색.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>모니터·LED·무대 조명·프로젝터</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>모니터·LED·무대 조명·프로젝터</p>
         </div>
         <div style={{ background: 'var(--bg2)', borderTop: '3px solid var(--cat-health)', borderRadius: 'var(--radius-s)', padding: '14px 16px' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px' }}>RYB (전통)</p>
           <p style={{ fontSize: 13, color: 'var(--text-body)', margin: '0 0 6px', lineHeight: 1.7 }}>
             학교 미술의 <strong>빨강·노랑·파랑</strong> 3원색. 직관적이지만 과학적으론 부정확 (CMY가 더 정확).
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>학교 미술·전통 회화·아동 교육</p>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0 }}>학교 미술·전통 회화·아동 교육</p>
         </div>
       </div>
 
@@ -177,7 +178,7 @@ export default function PaintMixPage() {
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border)' }}>
               {['조합 (1:1)', '물감 (기본)', '빛', 'RYB'].map((h) => (
-                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>{h}</th>
+                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -214,7 +215,7 @@ export default function PaintMixPage() {
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border)' }}>
               {['주색', '보색', '혼합 결과', '활용'].map((h) => (
-                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>{h}</th>
+                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -256,14 +257,14 @@ export default function PaintMixPage() {
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border)' }}>
               {['분류', '색 이름', '비율', '도구 결과'].map((h) => (
-                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>{h}</th>
+                <th key={h} scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {RECIPE_ROWS.map((r) => (
               <tr key={r.name} style={{ borderBottom: '1px solid var(--border)' }}>
-                <td style={{ padding: '7px 10px', color: 'var(--muted)', fontSize: 12, whiteSpace: 'nowrap' }}>{r.category}</td>
+                <td style={{ padding: '7px 10px', color: 'var(--muted)', fontSize: 13, whiteSpace: 'nowrap' }}>{r.category}</td>
                 <td style={{ padding: '7px 10px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.name}</td>
                 <td style={{ padding: '7px 10px', color: 'var(--text)' }}>{r.mix}</td>
                 <td style={{ padding: '7px 10px', color: 'var(--text)', whiteSpace: 'nowrap' }}>{swatch(r.hex)}{r.hex}</td>
@@ -294,20 +295,19 @@ export default function PaintMixPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/art/color', icon: '🎨', name: '색상 코드 변환기', desc: 'HEX·RGB·HSL·OKLCH·WCAG 대비비' },
-          { href: '/tools/art/golden-ratio', icon: '🌀', name: '황금 비율 계산기', desc: 'φ = 1.618 디자인 비율' },
-          { href: '/tools/unit/converter', icon: '📐', name: '단위 변환기', desc: 'ml·g·큰술·당도·농도 환산' },
-          { href: '/tools/art/gradient-generator', icon: '🌈', name: '그라디언트 생성기', desc: 'CSS·OKLCH 보간 그라디언트' },
+          { href: '/tools/art/color', name: '색상 코드 변환기', desc: 'HEX·RGB·HSL·OKLCH·WCAG 대비비' },
+          { href: '/tools/art/golden-ratio', name: '황금 비율 계산기', desc: 'φ = 1.618 디자인 비율' },
+          { href: '/tools/unit/converter', name: '단위 변환기', desc: 'ml·g·큰술·당도·농도 환산' },
+          { href: '/tools/art/gradient-generator', name: '그라디언트 생성기', desc: 'CSS·OKLCH 보간 그라디언트' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-              <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+              <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
             </div>
           </Link>
         ))}

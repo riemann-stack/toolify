@@ -12,6 +12,7 @@ import {
   getMethod, coffeeToWater, waterToCoffee,
   buildPourSchedule, getIntensity, fmtTime, fmt,
 } from './brewUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'ratio' | 'pour' | 'intensity' | 'cost'
 
@@ -134,6 +135,7 @@ export default function BrewClient() {
     : Math.max(1, calcWater / (mlPerCupNum || 250))
   const intensity = getIntensity(ratio)
   // 방식별 해석 — 현재 추출법 권장 범위 대비 위치
+  const methodFitShort = ratio < m.ratioMin ? '권장보다 진함' : ratio > m.ratioMax ? '권장보다 연함' : '권장 범위 안'
   const methodFit = ratio < m.ratioMin ? `${m.shortName} 권장보다 진함`
     : ratio > m.ratioMax ? `${m.shortName} 권장보다 연함`
     : `${m.shortName} 권장 범위`
@@ -202,10 +204,10 @@ export default function BrewClient() {
       {/* ════════ 탭 1: 비율 계산 ════════ */}
       {tab === 'ratio' && (
         <>
-          {/* 추출법 선택 */}
+          {/* 입력 — 추출법·비율·양을 카드 하나에 (휴대폰에서 스크롤 없이 결과까지, 2026-12) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>추출법 선택</span>
-            <div className={s.methodGrid}>
+            <span className={s.secLabel} id="brew-method-label">추출법</span>
+            <div className={s.methodGrid} role="group" aria-labelledby="brew-method-label">
               {BREW_METHODS.map((bm) => (
                 <button
                   key={bm.id}
@@ -214,20 +216,20 @@ export default function BrewClient() {
                   onClick={() => selectMethod(bm.id)}
                   type="button"
                 >
-                  <span className={s.methodEmoji}>{bm.emoji}</span>
-                  <span className={s.methodLabel}>{bm.shortName}</span>
-                  <span className={s.methodDesc}>1:{bm.ratioMin}~{bm.ratioMax} · {bm.tempMin}~{bm.tempMax}°C</span>
+                  {bm.shortName}
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.methodSpec}>
+              1:{m.ratioMin}~{m.ratioMax} · {m.tempMin}~{m.tempMax}°C · {m.timeMin === m.timeMax ? fmtTime(m.timeMin) : `${fmtTime(m.timeMin)}~${fmtTime(m.timeMax)}`}
+            </p>
 
-          {/* 비율 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>{isEspresso ? '원두 : 샷 비율 (인풋:아웃풋)' : '원두 : 물 비율'}</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel}>비율 프리셋</label>
-              <div className={s.pillRow}>
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <label className={s.secLabel} htmlFor="brew-f1">{isEspresso ? '원두 : 샷 비율 (인풋:아웃풋)' : '원두 : 물 비율'}</label>
+                <b className={s.secValue}>1:{ratio.toFixed(1)}</b>
+              </div>
+              <div className={s.presetGrid} role="group" aria-label="비율 프리셋">
                 {ratioPresets.map((r) => (
                   <button
                     key={r}
@@ -240,9 +242,6 @@ export default function BrewClient() {
                   </button>
                 ))}
               </div>
-            </div>
-            <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="brew-f1">또는 직접 (1:{ratio.toFixed(1)})</label>
               <input id="brew-f1"
                 type="range"
                 min={sliderMin}
@@ -252,89 +251,76 @@ export default function BrewClient() {
                 onChange={(e) => setRatio(parseFloat(e.target.value))}
                 className={s.slider}
               />
-              <div className={s.helpText}>
-                {intensity.emoji} <strong style={{ color: intensity.color }}>{intensity.label}</strong> — {intensity.desc}
-                <br /><strong style={{ color: 'var(--accent)' }}>{methodFit}</strong>
-              </div>
+              <p className={s.ratioNote}>
+                <strong style={{ color: intensity.color }}>{intensity.label}</strong> · <span className={s.ratioFit}>{m.shortName} {methodFitShort}</span>
+              </p>
             </div>
-          </div>
 
-          {/* 입력 모드 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>{isEspresso ? '원두 인풋 → 샷 아웃풋' : '입력 방식'}</span>
-            {!isEspresso && (
-              <div className={s.pillRow}>
-                <button
-                  aria-pressed={inputMode === 'coffee'}
-                  className={`${s.pill} ${inputMode === 'coffee' ? s.pillActive : ''}`}
-                  onClick={() => setInputMode('coffee')}
-                  type="button"
-                >
-                  ☕ 원두 → 물
-                </button>
-                <button
-                  aria-pressed={inputMode === 'water'}
-                  className={`${s.pill} ${inputMode === 'water' ? s.pillActive : ''}`}
-                  onClick={() => setInputMode('water')}
-                  type="button"
-                >
-                  💧 물 → 원두
-                </button>
-                <button
-                  aria-pressed={inputMode === 'cups'}
-                  className={`${s.pill} ${inputMode === 'cups' ? s.pillActive : ''}`}
-                  onClick={() => setInputMode('cups')}
-                  type="button"
-                >
-                  🥤 잔수 기준
-                </button>
-              </div>
-            )}
-
-            {effMode === 'coffee' && (
-              <div className={s.field} style={{ marginTop: 12 }}>
-                <label className={s.fieldLabel} htmlFor="brew-coffee">{isEspresso ? '원두 인풋 (g)' : '원두 (g)'}</label>
-                <input id="brew-coffee"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={coffeeG}
-                  onChange={(e) => setCoffeeG(e.target.value)}
-                  min={1} max={500} step={1}
-                />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
-                  {[10, 15, 20, 30, 40].map((g) => (
-                    <button key={g} className={s.pill} onClick={() => setCoffeeG(String(g))} type="button">
-                      {g}g
+            <div className={s.sec}>
+              <span className={s.secLabel} id="brew-mode-label">{isEspresso ? '원두 인풋 → 샷 아웃풋' : '입력 방식'}</span>
+              {!isEspresso && (
+                <div className={s.modeSeg} role="group" aria-labelledby="brew-mode-label">
+                  {([
+                    { id: 'coffee', label: '원두 → 물' },
+                    { id: 'water', label: '물 → 원두' },
+                    { id: 'cups', label: '잔수 기준' },
+                  ] as { id: InputMode; label: string }[]).map((o) => (
+                    <button
+                      key={o.id}
+                      aria-pressed={inputMode === o.id}
+                      className={`${s.modeBtn} ${inputMode === o.id ? s.modeBtnActive : ''}`}
+                      onClick={() => setInputMode(o.id)}
+                      type="button"
+                    >
+                      {o.label}
                     </button>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
 
-            {effMode === 'water' && (
-              <div className={s.field} style={{ marginTop: 12 }}>
-                <label className={s.fieldLabel} htmlFor="brew-ml">물 (ml)</label>
-                <input id="brew-ml"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={waterMl}
-                  onChange={(e) => setWaterMl(e.target.value)}
-                  min={50} max={5000} step={10}
-                />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
-                  {[200, 300, 500, 750, 1000].map((w) => (
-                    <button key={w} className={s.pill} onClick={() => setWaterMl(String(w))} type="button">
-                      {w}ml
-                    </button>
-                  ))}
+              {effMode === 'coffee' && (
+                <div className={s.amountRow}>
+                  <label className={s.fieldLabel} htmlFor="brew-coffee">{isEspresso ? '원두 인풋 (g)' : '원두 (g)'}</label>
+                  <input id="brew-coffee"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={coffeeG}
+                    onChange={(e) => setCoffeeG(e.target.value)}
+                    min={1} max={500} step={1}
+                  />
+                  <div className={s.quickRow}>
+                    {[10, 15, 20, 30, 40].map((g) => (
+                      <button key={g} className={s.pill} onClick={() => setCoffeeG(String(g))} type="button">
+                        {g}g
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {effMode === 'cups' && (
-              <>
-                <div className={s.row2} style={{ marginTop: 12 }}>
-                  <div className={s.field}>
+              {effMode === 'water' && (
+                <div className={s.amountRow}>
+                  <label className={s.fieldLabel} htmlFor="brew-ml">물 (ml)</label>
+                  <input id="brew-ml"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={waterMl}
+                    onChange={(e) => setWaterMl(e.target.value)}
+                    min={50} max={5000} step={10}
+                  />
+                  <div className={s.quickRow}>
+                    {[200, 300, 500, 750, 1000].map((w) => (
+                      <button key={w} className={s.pill} onClick={() => setWaterMl(String(w))} type="button">
+                        {w}ml
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {effMode === 'cups' && (
+                <div className={s.cupsGrid}>
+                  <div className={s.amountRow}>
                     <label className={s.fieldLabel} htmlFor="brew-f3">잔수</label>
                     <input id="brew-f3"
                       type="number" inputMode="decimal"
@@ -343,7 +329,7 @@ export default function BrewClient() {
                       onChange={(e) => setCups(e.target.value)}
                       min={1} max={20} step={1}
                     />
-                    <div className={s.pillRow} style={{ marginTop: 8 }}>
+                    <div className={s.quickRow}>
                       {[1, 2, 3, 4, 6].map((c) => (
                         <button key={c} className={s.pill} onClick={() => setCups(String(c))} type="button">
                           {c}잔
@@ -351,7 +337,7 @@ export default function BrewClient() {
                       ))}
                     </div>
                   </div>
-                  <div className={s.field}>
+                  <div className={s.amountRow}>
                     <label className={s.fieldLabel} htmlFor="brew-ml-2">1잔 ml</label>
                     <input id="brew-ml-2"
                       type="number" inputMode="decimal"
@@ -360,7 +346,7 @@ export default function BrewClient() {
                       onChange={(e) => setMlPerCup(e.target.value)}
                       min={50} max={1000} step={10}
                     />
-                    <div className={s.pillRow} style={{ marginTop: 8 }}>
+                    <div className={s.quickRow}>
                       {CUP_SIZES.map((c) => (
                         <button
                           key={c.id}
@@ -369,40 +355,42 @@ export default function BrewClient() {
                           onClick={() => setMlPerCup(String(c.ml))}
                           type="button"
                         >
-                          {c.emoji} {c.ml}ml
+                          {c.ml}ml
                         </button>
                       ))}
                     </div>
                   </div>
                 </div>
-              </>
-            )}
-          </div>
-
-          {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{m.emoji} {m.shortName} · 1:{ratio.toFixed(1)}</p>
-            <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
-              <div className={s.heroBlock}>
-                <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
-                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcCoffee, 1)} /> g</strong>
-              </div>
-              <div className={s.heroBlock}>
-                <span className={s.heroBlockLabel}>{isEspresso ? '샷 (아웃풋)' : '물'}</span>
-                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcWater, 0)} /> {isEspresso ? 'g' : 'ml'}</strong>
-              </div>
-              {!isEspresso && (
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>잔수</span>
-                  <strong className={s.heroBlockValue}>{cupsCount}잔</strong>
-                </div>
               )}
             </div>
           </div>
 
+          {/* 메인 결과 */}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{m.shortName} · 1:{ratio.toFixed(1)}</p>
+              <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
+                <div className={s.heroBlock}>
+                  <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
+                  <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcCoffee, 1)} /> g</strong>
+                </div>
+                <div className={s.heroBlock}>
+                  <span className={s.heroBlockLabel}>{isEspresso ? '샷 (아웃풋)' : '물'}</span>
+                  <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcWater, 0)} /> {isEspresso ? 'g' : 'ml'}</strong>
+                </div>
+                {!isEspresso && (
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>잔수</span>
+                    <strong className={s.heroBlockValue}>{cupsCount}잔</strong>
+                  </div>
+                )}
+              </div>
+            </div>
+          </ResultBand>
+
           {isEspresso && (
             <div className={s.tipBox}>
-              💡 <strong>에스프레소</strong>는 비율이 <strong>원두(인풋) : 샷(아웃풋)</strong>을 무게(g)로 잰 값입니다.
+              <strong>에스프레소</strong>는 비율이 <strong>원두(인풋) : 샷(아웃풋)</strong>을 무게(g)로 잰 값입니다.
               위 <strong>샷</strong>은 추출되는 액체 무게이며 <strong>부어넣는 물 양이 아닙니다</strong>. (예: 원두 18g · 1:2 → 샷 36g)
             </div>
           )}
@@ -413,13 +401,13 @@ export default function BrewClient() {
             <div className={s.tableScroll}>
               <table className={s.detailTable}>
                 <tbody>
-                  <tr><td>권장 비율</td><td className={s.cellMono}>1:{m.ratioMin}~1:{m.ratioMax} (default 1:{m.ratioDefault})</td></tr>
+                  <tr><td>권장 비율</td><td className={s.cellMono}>1:{m.ratioMin}~1:{m.ratioMax} (기본 1:{m.ratioDefault})</td></tr>
                   <tr><td>물 온도</td><td className={s.cellMono}>{m.tempMin}~{m.tempMax}°C</td></tr>
                   <tr><td>추출 시간</td><td className={s.cellMono}>{fmtTime(m.timeMin)} ~ {fmtTime(m.timeMax)}</td></tr>
-                  <tr><td>분쇄도</td><td className={s.cellMono}>{m.grindEmoji} {m.grind}</td></tr>
+                  <tr><td>분쇄도</td><td className={s.cellMono}>{m.grind}</td></tr>
                   <tr><td>TDS 권장</td><td className={s.cellMono}>{m.tdsMin}~{m.tdsMax}%</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>강도 진단</td></tr>
-                  <tr><td>현재 비율 분석</td><td className={s.cellMono} style={{ color: intensity.color }}>{intensity.emoji} {intensity.label}</td></tr>
+                  <tr><td>현재 비율 분석</td><td className={s.cellMono} style={{ color: intensity.color }}>{intensity.label}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -438,7 +426,7 @@ export default function BrewClient() {
             <p className={s.helpText} style={{ marginBottom: 14 }}>
               표준 3푸어 방식 (Bloom → 1차 → 2차) 기준. V60·하리오·칼리타·케맥스에 공통 적용.
             </p>
-            <div className={s.row2}>
+            <div className={s.pair}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="brew-f5">원두 (g)</label>
                 <input id="brew-f5"
@@ -462,13 +450,15 @@ export default function BrewClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>총 추출 정보</p>
-            <p className={s.heroValue}>
-              원두 <strong>{fmt(pourCoffee, 0)}g</strong> · 물 <strong>{fmt(pourWater, 0)}ml</strong>
-            </p>
-            <p className={s.heroSub}>1:{pourRatio} · 총 시간 약 2:30~3:30</p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>총 추출 정보</p>
+              <p className={s.heroValue}>
+                원두 <strong>{fmt(pourCoffee, 0)}g</strong> · 물 <strong>{fmt(pourWater, 0)}ml</strong>
+              </p>
+              <p className={s.heroSub}>1:{pourRatio} · 총 시간 약 2:30~3:30</p>
+            </div>
+          </ResultBand>
 
           {/* SVG 타임라인 */}
           <div className={s.card}>
@@ -481,7 +471,7 @@ export default function BrewClient() {
                   <g key={i}>
                     <rect x={x1} y={20} width={w - 1} height={28} fill={step.color} rx={3} />
                     <text x={x1 + w / 2} y={38} fill="#0D0D0D" fontSize="11" textAnchor="middle" fontWeight="700">
-                      {step.emoji}
+                      {step.label.split(' (')[0]}
                     </text>
                     <text x={x1 + w / 2} y={62} fill="var(--muted)" fontSize="9" textAnchor="middle">
                       {step.startSec}~{step.endSec}s
@@ -506,7 +496,6 @@ export default function BrewClient() {
               {schedule.map((step, i) => (
                 <div key={i} className={s.stepCard} style={{ borderLeftColor: step.color }}>
                   <p className={s.stepHead}>
-                    <span className={s.stepEmoji}>{step.emoji}</span>
                     <strong>{step.label}</strong>
                     <span className={s.stepTime}>{step.startSec}~{step.endSec}s</span>
                   </p>
@@ -601,7 +590,7 @@ export default function BrewClient() {
             <div className={s.hero} style={{ marginTop: 12 }}>
               <p className={s.heroLabel}>현재 추출 강도</p>
               <p className={s.heroValue} style={{ color: intensity.color }}>
-                {intensity.emoji} <strong>{intensity.label}</strong>
+                <strong>{intensity.label}</strong>
               </p>
               <p className={s.heroSub}>{intensity.desc} · <strong style={{ color: 'var(--accent)' }}>{m.shortName} 1:{ratio.toFixed(1)} — {methodFit.replace(m.shortName + ' ', '')}</strong></p>
             </div>
@@ -620,7 +609,6 @@ export default function BrewClient() {
                     background: ratio >= z.ratioMin && ratio < z.ratioMax ? 'var(--bg2)' : 'transparent',
                   }}
                 >
-                  <span className={s.zoneEmoji}>{z.emoji}</span>
                   <div style={{ flex: 1 }}>
                     <p className={s.zoneLabel} style={{ color: z.color }}>
                       {z.label}{' '}
@@ -734,20 +722,22 @@ export default function BrewClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>홈브루 1잔 원가</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmt(homeCostPerCup, 0)} /> 원</strong>
-            </p>
-            <p className={s.heroSub}>
-              vs 카페 {cafePrice.toLocaleString()}원 ={' '}
-              <strong style={{ color: cafePrice >= homeCostPerCup ? 'var(--accent)' : 'var(--danger)' }}>
-                {cafePrice >= homeCostPerCup
-                  ? `1잔당 ${fmt(cafePrice - homeCostPerCup, 0)}원 절감`
-                  : `카페보다 1잔당 ${fmt(homeCostPerCup - cafePrice, 0)}원 비쌈`}
-              </strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>홈브루 1잔 원가</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmt(homeCostPerCup, 0)} /> 원</strong>
+              </p>
+              <p className={s.heroSub}>
+                vs 카페 {cafePrice.toLocaleString()}원 ={' '}
+                <strong style={{ color: cafePrice >= homeCostPerCup ? 'var(--accent)' : 'var(--danger)' }}>
+                  {cafePrice >= homeCostPerCup
+                    ? `1잔당 ${fmt(cafePrice - homeCostPerCup, 0)}원 절감`
+                    : `카페보다 1잔당 ${fmt(homeCostPerCup - cafePrice, 0)}원 비쌈`}
+                </strong>
+              </p>
+            </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>절감액 시뮬레이션</span>
@@ -782,7 +772,7 @@ export default function BrewClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/cooking/recipe" className={s.crossLink}>
-        📐 레시피 비율 계산기 → 다른 음료·음식 비율 환산은 여기로
+        레시피 비율 계산기 → 다른 음료·음식 비율 환산은 여기로
       </Link>
     </div>
   )

@@ -23,8 +23,13 @@
   border-radius: var(--radius-m);
   padding: 5px;
 }
-@media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+/* 좁은 화면: 탭 5개를 3+2 두 줄로 — 휴대폰에서 2열 세 줄이면 탭만 150px라 결과가 첫 화면 밖으로 밀렸다(2026-12).
+   360px에서 칸 102px, 가장 긴 '하루 목표 계산'(82px)이 한 줄에 든다. 560px 넘으면 다섯 개 한 줄 */
+@media (max-width: 560px) {
+  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tabs > .tabBtn { grid-column: span 2; white-space: nowrap; }
+  .tabs > .tabBtn:nth-child(n+4) { grid-column: span 3; }
+}
 .tabBtn {
   background: transparent;
   border: none;
@@ -54,6 +59,8 @@
   width: 100%;
   box-sizing: border-box;
 }
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: flex;
   justify-content: space-between;
@@ -93,6 +100,11 @@
 .fieldRow3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
 @media (max-width: 540px) {
   .fieldRow, .fieldRow3 { grid-template-columns: 1fr; }
+  /* 바로 계산·하루 목표·두 날짜·N일 후 입력: 이름표 왼쪽 + 칸 오른쪽 한 줄
+     (이름표를 칸 위에 두면 칸마다 26px씩 길어져 결과가 첫 화면 밖으로 밀렸다, 2026-12) */
+  .fieldInline { gap: 10px; }
+  .fieldInline > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 10px; }
+  .fieldInline .inlineLabel { margin: 0; font-size: 14px; letter-spacing: 0; color: var(--muted-strong); }
 }
 
 .inlineLabel {

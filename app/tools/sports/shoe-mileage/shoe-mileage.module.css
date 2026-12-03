@@ -6,21 +6,30 @@
 .groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
 .subtle { font-size: 14px; color: var(--muted); font-weight: 400; }
 
-.btnCol { display: flex; flex-direction: column; gap: 8px; }
+/* 같은 카드 안의 구획 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+
+/* 미드솔 소재 — 2×2 한 줄 버튼 (40px + 위아래 2px 누름 영역) + 고른 소재 설명 한 줄 */
+.optGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 641px) { .optGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .optBtn {
-  display: flex; flex-direction: column; gap: 3px; text-align: left;
-  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
-  padding: 11px 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  position: relative; min-height: 0; height: 40px; padding: 0 6px; min-width: 0;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-s);
+  font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
 }
-.optBtnActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); }
-.optName { font-size: 15px; font-weight: 700; color: var(--text); }
-.optKm { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-.optNote { font-size: 14px; color: var(--muted); }
+.optBtn::after { content: ''; position: absolute; inset: -2px 0; }
+.optBtnActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); color: var(--accent-ink); font-weight: 700; }
+.optLine { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.optLine strong { color: var(--text); font-weight: 700; }
+.optKm { color: var(--text); font-weight: 600; white-space: nowrap; }
 @media (hover: hover) { .optBtn:hover { border-color: var(--border-hover); } }
 
 .dualRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* 체중(짧은 숫자) 1 : 착지 세 칸 2 */
+.bodyRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; }
 .dualField { display: flex; flex-direction: column; min-width: 0; }
-.fieldLabel { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.fieldLabel { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 8px; white-space: nowrap; }
 .inputWrap { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 10px 12px; }
 .input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 20px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
 .input:focus { outline: none; }
@@ -29,10 +38,10 @@
 .segRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .segBtn {
   border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-  font-size: 15px; font-weight: 600; padding: 10px 4px; border-radius: var(--radius-s);
-  cursor: pointer; transition: all 0.15s;
+  font-size: 15px; font-weight: 600; padding: 10px 2px; border-radius: var(--radius-s);
+  cursor: pointer; transition: all 0.15s; white-space: nowrap; min-width: 0;
 }
-.segBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.segBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
 
 .checkRow { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
 .check { margin-top: 2px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); }

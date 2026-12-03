@@ -380,24 +380,20 @@ export default function InheritancePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/finance/compound" style={relCard}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>📈</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>복리 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>증여 후 자산 성장 시뮬레이션</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>증여 후 자산 성장 시뮬레이션</div>
         </Link>
         <Link href="/tools/finance/dividend" style={relCard}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💰</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>월배당 목표 자산</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>상속 자산 운용</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>상속 자산 운용</div>
         </Link>
         <Link href="/tools/finance/loan" style={relCard}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💳</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>대출이자 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>부동산 자금 계획</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>부동산 자금 계획</div>
         </Link>
         <Link href="/tools/finance/salary" style={relCard}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💰</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>연봉 실수령액</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>세후 소득 파악</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>세후 소득 파악</div>
         </Link>
       </div>
 

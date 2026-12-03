@@ -32,7 +32,7 @@ export default function LottoClient() {
           { href: '/tools/life/monty-hall', label: '몬티홀 시뮬' }
         ]}
       >
-        로또 번호 생성은 <strong>재미·참고용</strong>이며 당첨을 보장하지 않습니다. 모든 번호 조합의 당첨 확률은 동일하며, 분석·패턴은 통계적 흥미일 뿐 예측력이 없습니다. 복권 구매는 <strong>여유 자금 범위에서</strong> 하시고 과도한 구매·도박 중독에 주의하세요. 도박문제 상담 ☎ <strong>1336</strong>.
+        로또 번호 생성은 <strong>재미·참고용</strong>이며 당첨을 보장하지 않습니다. 모든 번호 조합의 당첨 확률은 동일하며, 분석·패턴은 통계적 흥미일 뿐 예측력이 없습니다. 복권 구매는 <strong>여유 자금 범위에서</strong> 하시고 과도한 구매·도박 중독에 주의하세요. 도박문제 상담 <strong>1336</strong>.
       </Disclaimer>
 
       <div className={s.tabs} role="tablist" aria-label="로또 도구 탭">
@@ -190,10 +190,10 @@ function GenerateTab() {
         <div className={s.fixExcludeToggle} role="group" aria-label="고정/제외 편집 모드">
           <button type="button" aria-pressed={editMode === 'fix'}
             className={`${s.fixExcludeBtn} ${editMode === 'fix' ? s.fixActive : ''}`}
-            onClick={() => setEditMode('fix')}>📌 고정 번호 (최대 5)</button>
+            onClick={() => setEditMode('fix')}>고정 번호 (최대 5)</button>
           <button type="button" aria-pressed={editMode === 'excl'}
             className={`${s.fixExcludeBtn} ${editMode === 'excl' ? s.exclActive : ''}`}
-            onClick={() => setEditMode('excl')}>🚫 제외 번호</button>
+            onClick={() => setEditMode('excl')}>제외 번호</button>
         </div>
         <div className={s.numGrid} role="group" aria-label="번호판 (고정·제외 선택)">
           {Array.from({ length: 45 }, (_, i) => i + 1).map(n => {
@@ -215,7 +215,7 @@ function GenerateTab() {
         <div className={s.numLegend}>
           {NUMBER_RANGES.map(r => (
             <span key={r.id}>
-              <strong style={{ color: r.color }}>{r.start}~{r.end}</strong> {r.name.split(' ')[1]}
+              <span aria-hidden="true" style={{ display: 'inline-block', width: 10, height: 10, marginRight: 4, borderRadius: '50%', background: r.color, verticalAlign: '-1px' }} /><strong style={{ color: 'var(--text)' }}>{r.start}~{r.end}</strong> {r.name.split(' ')[1]}
             </span>
           ))}
         </div>
@@ -320,7 +320,7 @@ function SavedList({ saved, onChange }: { saved: SavedNumber[]; onChange: (next:
               <div className={s.savedNumbers}>
                 {s2.numbers.map(n => <Ball key={n} n={n} size="sm" />)}
                 <span className={s.savedMeta}>
-                  {mode?.icon} {new Date(s2.savedAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
+                  {new Date(s2.savedAt).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
                 </span>
               </div>
               <button className={`${s.miniBtn} ${s.miniDanger}`} onClick={() => handleDelete(s2.id)}>×</button>
@@ -489,7 +489,7 @@ function AnalyzeTab() {
               {interpretAnalysis(analysis)}
             </p>
             <div className={s.warningBox}>
-              <strong>⚠️ 통계 학습 목적</strong>입니다. 위 패턴은 통계적 분류일 뿐 <strong>당첨 확률에는 영향이 없습니다.</strong> 모든 6개 번호 조합의 1등 확률은 1/8,145,060로 동일합니다.
+              <strong>통계 학습 목적</strong>입니다. 위 패턴은 통계적 분류일 뿐 <strong>당첨 확률에는 영향이 없습니다.</strong> 모든 6개 번호 조합의 1등 확률은 1/8,145,060로 동일합니다.
             </div>
           </div>
         </>
@@ -599,7 +599,7 @@ function SimulatorTab() {
           </div>
 
           <div className={s.warningBox}>
-            <strong>⚠️ 시뮬레이션 결과 해석</strong> — 본 시뮬레이션은 무작위 추첨을 {result.totalGames.toLocaleString()}회 반복한 통계 결과이며, 실제 당첨을 예측하지 않습니다. 시뮬레이션 결과가 좋게 나와도 실제 구매 시 동일한 결과가 보장되지 않습니다. 1등 확률은 매 게임 1/8,145,060로 동일합니다.
+            <strong>시뮬레이션 결과 해석</strong> — 본 시뮬레이션은 무작위 추첨을 {result.totalGames.toLocaleString()}회 반복한 통계 결과이며, 실제 당첨을 예측하지 않습니다. 시뮬레이션 결과가 좋게 나와도 실제 구매 시 동일한 결과가 보장되지 않습니다. 1등 확률은 매 게임 1/8,145,060로 동일합니다.
             <br /><br />
             로또는 오락 목적으로 즐기시고, 무리한 구매는 자제하세요. 도박 의존 우려 시 <a href="tel:1336">한국도박문제예방치유원 1336</a>(24시간·365일, 무료·익명)에서 상담받으실 수 있습니다.
           </div>
@@ -707,7 +707,6 @@ function JackpotTab() {
       {result && (
         <>
           <div className={s.jackpotHero} role="status" aria-live="polite">
-            <div className={s.jackpotEmoji}>{result.reached ? '🎉' : '🕰️'}</div>
             <div className={s.jackpotTitle}>
               {result.reached ? '1등까지 걸린 시간' : '1000년 동안 1등 X'}
             </div>
@@ -742,7 +741,7 @@ function JackpotTab() {
           </div>
 
           <div className={s.warningBox}>
-            <strong>⚠️ 1등 체감 의미</strong> — 수학적으로 매주 {weeklyGames}게임씩 평균 <strong>{avgYears.toFixed(0)}년</strong>을 사야 1등 한 번 나오는 확률입니다. 실제로는 더 빠를 수도, 평생 못 볼 수도 있습니다.
+            <strong>1등 체감 의미</strong> — 수학적으로 매주 {weeklyGames}게임씩 평균 <strong>{avgYears.toFixed(0)}년</strong>을 사야 1등 한 번 나오는 확률입니다. 실제로는 더 빠를 수도, 평생 못 볼 수도 있습니다.
             <br /><br />
             로또는 일확천금이 아닌 <strong>&quot;재미&quot;</strong>로 접근하시기를 권장합니다. 사용 예산을 미리 정하고 그 안에서만 즐기세요. 도박 의존 우려 시 <a href="tel:1336">한국도박문제예방치유원 1336</a>.
           </div>

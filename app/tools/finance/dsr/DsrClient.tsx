@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import s from './dsr.module.css'
 import {
   calcDsr, fmtManwon, fmtPct,
   STRESS_PHASES, RATE_TYPE_LABEL,
   type RepayMethod, type RateType,
 } from './dsrUtils'
+import ResultBand from '@/components/ResultBand'
 
 // 키 형식이 컨벤션(youtil:<slug>:<용도>-v<n>)과 다르지만 저장값 유실을 막기 위해 개명하지 않는다
 const STORAGE_KEY = 'youtil_dsr_v1'
@@ -50,6 +52,8 @@ export default function DsrClient() {
   const [baseStress, setBaseStress] = useState('1.5')
   const [phase, setPhase] = useState<1 | 2 | 3>(3)
   const [priceCap, setPriceCap] = useState(false) // 수도권·규제지역 주택구입 → 주택가격별 한도
+  /* 규제 기준값 접는 칸 — 저장값이 기본값(DSR 40·LTV 70·스트레스 1.5·3단계)과 다르면 펼친 채로 */
+  const [regOpen, setRegOpen] = useState(false)
 
   // 복원/저장
   const [hydrated, setHydrated] = useState(false)
@@ -74,6 +78,8 @@ export default function DsrClient() {
         if (isStr(j.baseStress) && j.baseStress) setBaseStress(j.baseStress)
         if (j.phase === 1 || j.phase === 2 || j.phase === 3) setPhase(j.phase)
         if (typeof j.priceCap === 'boolean') setPriceCap(j.priceCap)
+        const differs = (v: unknown, d: number) => isStr(v) && v !== '' && num(v) !== d
+        if (differs(j.dsrLimit, 40) || differs(j.ltvLimit, 70) || differs(j.baseStress, 1.5) || j.phase === 1 || j.phase === 2) setRegOpen(true)
       }
     } catch {}
     setHydrated(true)
@@ -148,7 +154,7 @@ export default function DsrClient() {
             </div>
           </div>
           <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="dsr-f2">기존 대출 연 상환액 <span className={s.fieldHint}>원리금/년</span></label>
+            <label className={s.fieldLabel} htmlFor="dsr-f2">기존 대출 연 원리금</label>
             <div className={s.inputRow}>
               <input id="dsr-f2" className={s.numInput} inputMode="numeric" value={existing} onChange={e => setExisting(comma(e.target.value))} />
               <span className={s.unit}>만원</span>
@@ -214,20 +220,72 @@ export default function DsrClient() {
       </div>
 
       {/* 최종 한도 히어로 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLabel}>예상 최대 대출 한도</div>
-        <div className={s.heroNum}><RollingNumber value={fmtManwon(r.finalMaxLoan)} /></div>
-        <p className={s.heroSub}>
-          {num(homePrice) > 0
-            ? <>LTV {fmtManwon(r.ltvMaxLoan)} · 스트레스DSR {fmtManwon(r.stressMaxLoan)}{r.priceCapMaxLoan != null && <> · 가격별 한도 {fmtManwon(r.priceCapMaxLoan)}</>} 중 <strong>가장 작은 값</strong></>
-            : <>주택 가격을 입력하면 담보(LTV)와 소득(스트레스DSR) 기준 중 작은 값으로 한도를 계산합니다</>}
-        </p>
-        {r.binding !== '-' && (
-          <span className={s.bindBadge}>
-            {r.binding === 'LTV' ? 'LTV(담보)에 묶임' : r.binding === 'CAP' ? '주택가격별 한도에 묶임' : 'DSR(소득)에 묶임'}
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLabel}>예상 최대 대출 한도</div>
+          <div className={s.heroNum}><RollingNumber value={fmtManwon(r.finalMaxLoan)} /></div>
+          <p className={s.heroSub}>
+            {num(homePrice) > 0
+              ? <>LTV {fmtManwon(r.ltvMaxLoan)} · 스트레스DSR {fmtManwon(r.stressMaxLoan)}{r.priceCapMaxLoan != null && <> · 가격별 한도 {fmtManwon(r.priceCapMaxLoan)}</>} 중 <strong>가장 작은 값</strong></>
+              : <>주택 가격을 입력하면 담보(LTV)와 소득(스트레스DSR) 기준 중 작은 값으로 한도를 계산합니다</>}
+          </p>
+          {r.binding !== '-' && (
+            <span className={s.bindBadge}>
+              {r.binding === 'LTV' ? 'LTV(담보)에 묶임' : r.binding === 'CAP' ? '주택가격별 한도에 묶임' : 'DSR(소득)에 묶임'}
+            </span>
+          )}
+        </div>
+      </ResultBand>
+
+      {/* 규제 기준값 — 결과 바로 아래 접는 칸(요약에 지금 값). 바꾸면 위 한도가 바로 바뀐다 */}
+      <details className={`ui-opts ${s.regOpts}`} open={regOpen} onToggle={e => setRegOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">규제 기준값</span>
+          <span className="ui-optsV">
+            DSR <b>{fmtPct(dsrLimitN)}%</b> · LTV <b>{fmtPct(ltvLimitN)}%</b> · 스트레스 <b>{fmtPct(baseStressN)}%p</b> · <b>{phase}단계</b>
           </span>
-        )}
-      </div>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={`${s.inputGrid} ${s.regGrid}`}>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="dsr-dsr">DSR 한도 <span className={s.fieldHint}>은행 40 / 2금융 50</span></label>
+              <div className={s.inputRow}>
+                <input id="dsr-dsr" className={s.numInput} inputMode="decimal" value={dsrLimit} onChange={e => setDsrLimit(e.target.value)} />
+                <span className={s.unit}>%</span>
+              </div>
+            </div>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="dsr-ltv">LTV 한도 <span className={s.fieldHint}>비규제 70 / 생애최초 80</span></label>
+              <div className={s.inputRow}>
+                <input id="dsr-ltv" className={s.numInput} inputMode="decimal" value={ltvLimit} onChange={e => setLtvLimit(e.target.value)} />
+                <span className={s.unit}>%</span>
+              </div>
+            </div>
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="dsr-rate-2">기준 스트레스 금리 <span className={s.fieldHint}>하한 1.5 ~ 상한 3.0</span></label>
+              <div className={s.inputRow}>
+                <input id="dsr-rate-2" className={s.numInput} inputMode="decimal" value={baseStress} onChange={e => setBaseStress(e.target.value)} />
+                <span className={s.unit}>%p</span>
+              </div>
+            </div>
+            <div className={s.field}>
+              <label className={s.fieldLabel}>스트레스 단계</label>
+              <div className={s.segRow} role="group" aria-label="스트레스 단계">
+                {STRESS_PHASES.map(p => (
+                  <button key={p.id} type="button" aria-pressed={phase === p.id} className={`${s.segBtn} ${phase === p.id ? s.segBtnActive : ''}`} onClick={() => setPhase(p.id)}>
+                    {p.id}단계
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className={s.note}>
+            ⓘ 적용 스트레스 금리 = 기준({fmtPct(baseStressN)}%p) × 단계율({STRESS_PHASES.find(p => p.id === phase)?.ratio}) × 유형율({RATE_TYPE_LABEL[rateType]}) = <strong>+{fmtPct(stressAddPct)}%p</strong>.
+            기본값(DSR 40%·스트레스 1.50%p·3단계 100%)은 금융위 보도자료 기준 2026년 7월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
+          </p>
+        </div>
+      </details>
 
       {/* DSR 결과 */}
       <div className={s.card}>
@@ -267,8 +325,8 @@ export default function DsrClient() {
         </div>
         <p className={s.note}>
           {r.stressDsr <= dsrLimitN
-            ? <>✅ 스트레스 DSR <strong>{fmtPct(r.stressDsr)}%</strong>로 한도({fmtPct(dsrLimitN)}%) 이내입니다.</>
-            : <>⚠️ 스트레스 DSR <strong className={s.statusOver}>{fmtPct(r.stressDsr)}%</strong>가 한도({fmtPct(dsrLimitN)}%)를 초과합니다. 대출 금액을 줄이거나 만기를 늘려야 합니다.</>}
+            ? <>✓ 스트레스 DSR <strong>{fmtPct(r.stressDsr)}%</strong>로 한도({fmtPct(dsrLimitN)}%) 이내입니다.</>
+            : <>스트레스 DSR <strong className={s.statusOver}>{fmtPct(r.stressDsr)}%</strong>가 한도({fmtPct(dsrLimitN)}%)를 초과합니다. 대출 금액을 줄이거나 만기를 늘려야 합니다.</>}
         </p>
         {method === 'principal' && (
           <p className={s.note}>
@@ -296,52 +354,11 @@ export default function DsrClient() {
         </div>
         <p className={s.note}>
           {r.ltv <= ltvLimitN
-            ? <>✅ LTV <strong>{fmtPct(r.ltv)}%</strong>로 한도({fmtPct(ltvLimitN)}%) 이내입니다.</>
-            : <>⚠️ LTV <strong className={s.statusOver}>{fmtPct(r.ltv)}%</strong>가 한도를 초과합니다. 담보 대비 대출이 과합니다.</>}
+            ? <>✓ LTV <strong>{fmtPct(r.ltv)}%</strong>로 한도({fmtPct(ltvLimitN)}%) 이내입니다.</>
+            : <>LTV <strong className={s.statusOver}>{fmtPct(r.ltv)}%</strong>가 한도를 초과합니다. 담보 대비 대출이 과합니다.</>}
         </p>
       </div>
 
-      {/* 규제 파라미터 (수정) */}
-      <details className={s.advanced}>
-        <summary>규제 기준값 직접 수정 (DSR 한도·LTV 한도·스트레스 금리)</summary>
-        <div className={s.inputGrid} style={{ marginTop: 4 }}>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="dsr-dsr">DSR 한도 <span className={s.fieldHint}>은행 40 / 2금융 50</span></label>
-            <div className={s.inputRow}>
-              <input id="dsr-dsr" className={s.numInput} inputMode="decimal" value={dsrLimit} onChange={e => setDsrLimit(e.target.value)} />
-              <span className={s.unit}>%</span>
-            </div>
-          </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="dsr-ltv">LTV 한도 <span className={s.fieldHint}>비규제 70 / 생애최초 80</span></label>
-            <div className={s.inputRow}>
-              <input id="dsr-ltv" className={s.numInput} inputMode="decimal" value={ltvLimit} onChange={e => setLtvLimit(e.target.value)} />
-              <span className={s.unit}>%</span>
-            </div>
-          </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="dsr-rate-2">기준 스트레스 금리 <span className={s.fieldHint}>하한 1.5 ~ 상한 3.0</span></label>
-            <div className={s.inputRow}>
-              <input id="dsr-rate-2" className={s.numInput} inputMode="decimal" value={baseStress} onChange={e => setBaseStress(e.target.value)} />
-              <span className={s.unit}>%p</span>
-            </div>
-          </div>
-          <div className={s.field}>
-            <label className={s.fieldLabel}>스트레스 단계</label>
-            <div className={s.segRow} role="group" aria-label="스트레스 단계">
-              {STRESS_PHASES.map(p => (
-                <button key={p.id} type="button" aria-pressed={phase === p.id} className={`${s.segBtn} ${phase === p.id ? s.segBtnActive : ''}`} onClick={() => setPhase(p.id)}>
-                  {p.id}단계
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <p className={s.note}>
-          ⓘ 적용 스트레스 금리 = 기준({fmtPct(baseStressN)}%p) × 단계율({STRESS_PHASES.find(p => p.id === phase)?.ratio}) × 유형율({RATE_TYPE_LABEL[rateType]}) = <strong>+{fmtPct(stressAddPct)}%p</strong>.
-          기본값(DSR 40%·스트레스 1.50%p·3단계 100%)은 금융위 보도자료 기준 2026년 7월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
-        </p>
-      </details>
     </div>
   )
 }

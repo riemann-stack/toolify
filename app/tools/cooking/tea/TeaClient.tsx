@@ -13,6 +13,7 @@ import {
   caffeineMg, tanninRisk, tanninZoneColor, tanninLabel,
   buildSteepSchedule, fmt, fmtTime,
 } from './teaUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'guide'
 
@@ -150,8 +151,9 @@ export default function TeaClient() {
       {/* ════════ 탭 1: 우리기 계산 ════════ */}
       {tab === 'calc' && (
         <>
-          {/* 차 종류 — 3열 컴팩트 */}
-          <div className={s.card}>
+          {/* 입력 카드 한 장 — 차 종류 · 다구·진하기 · 찻잎·물 · 냉침을 구분선 섹션으로 */}
+          <div className={`${s.card} ${s.inCard}`}>
+            {/* 차 종류 — 3×3 한 줄 버튼 + 고른 차의 온도·비율 한 줄 */}
             <span className={s.cardLabel}>차 종류 (9종)</span>
             <div className={s.teaGrid}>
               {TEAS.map((t) => (
@@ -162,22 +164,20 @@ export default function TeaClient() {
                   onClick={() => selectTea(t.id)}
                   type="button"
                 >
-                  <span className={s.teaHead}>
-                    <span className={s.teaEmoji}>{t.emoji}</span>
-                    <span className={s.teaLabel}>{t.shortName}</span>
-                  </span>
-                  <span className={s.teaDesc}>{t.tempMin}~{t.tempMax}°C · 1:{t.ratioWaterPerLeaf}</span>
+                  <span className={s.teaLabel}>{t.shortName}</span>
                 </button>
               ))}
             </div>
-          </div>
+            <p className={s.selLine}>
+              <b>{tea.shortName}</b> {tea.tempMin}~{tea.tempMax}°C · 찻잎:물 1:{tea.ratioWaterPerLeaf}
+            </p>
 
-          {/* 다구·진하기 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>다구 · 진하기</span>
-            <div className={s.field}>
-              <label className={s.fieldLabel}>다구</label>
-              <div className={s.pillRow}>
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel} id="tea-vessel-label">다구</span>
+                <span className={s.secHint}>{tea.shortName} 추천: <strong>{getVessel(tea.vessel).label}</strong></span>
+              </div>
+              <div className={s.pillRow} role="group" aria-labelledby="tea-vessel-label">
                 {VESSELS.filter((v) => allowedVessels.includes(v.id)).map((v) => (
                   <button
                     key={v.id}
@@ -187,156 +187,157 @@ export default function TeaClient() {
                     type="button"
                     title={v.desc}
                   >
-                    {v.emoji} {v.label}
+                    {v.label}
                   </button>
                 ))}
               </div>
-              <p className={s.helpText}>
-                💡 {tea.shortName} 추천: {getVessel(tea.vessel).emoji} <strong>{getVessel(tea.vessel).label}</strong>
-              </p>
-            </div>
-
-            <div className={s.field}>
-              <label className={s.fieldLabel}>진하기</label>
-              <div className={s.pillRow}>
-                {(Object.keys(STRENGTHS) as Strength[]).map((st) => (
-                  <button
-                    key={st}
-                    aria-pressed={strength === st}
-                    className={`${s.pill} ${strength === st ? s.pillActive : ''}`}
-                    onClick={() => setStrength(st)}
-                    type="button"
-                  >
-                    {STRENGTHS[st].emoji} {STRENGTHS[st].label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* 찻잎·물 — 항상 2-column */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>찻잎 · 물</span>
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="tea-f1">찻잎 (g)</label>
-                <input id="tea-f1"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={leafG}
-                  onChange={(e) => setLeafG(e.target.value)}
-                  min={0.5} max={50} step={0.5}
-                />
-                <div className={s.pillRow} style={{ marginTop: 6 }}>
-                  {LEAF_PRESETS.map((g) => (
-                    <button key={g} aria-pressed={parseFloat(leafG) === g}
-                      className={`${s.pill} ${parseFloat(leafG) === g ? s.pillActive : ''}`}
-                      onClick={() => setLeafG(String(g))} type="button">
-                      {g}g
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="tea-ml">물 (ml)</label>
-                <input id="tea-ml"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={waterMl}
-                  onChange={(e) => setWaterMl(e.target.value)}
-                  min={50} max={2000} step={10}
-                />
-                <div className={s.pillRow} style={{ marginTop: 6 }}>
-                  {WATER_PRESETS.map((w) => (
-                    <button key={w} aria-pressed={parseFloat(waterMl) === w}
-                      className={`${s.pill} ${parseFloat(waterMl) === w ? s.pillActive : ''}`}
-                      onClick={() => setWaterMl(String(w))} type="button">
-                      {w}ml
+              <div className={s.inlineRow}>
+                <span className={s.secLabel} id="tea-strength-label">진하기</span>
+                <div className={s.pillRow} role="group" aria-labelledby="tea-strength-label">
+                  {(Object.keys(STRENGTHS) as Strength[]).map((st) => (
+                    <button
+                      key={st}
+                      aria-pressed={strength === st}
+                      className={`${s.pill} ${strength === st ? s.pillActive : ''}`}
+                      onClick={() => setStrength(st)}
+                      type="button"
+                    >
+                      {STRENGTHS[st].label}
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            <label className={s.coldToggle}>
-              <input
-                type="checkbox"
-                checked={coldOn}
-                onChange={(e) => setColdOn(e.target.checked)}
-              />
-              🧊 냉침 모드 (상온·냉장 장시간 추출)
-            </label>
-            {coldOn && (
-              <div className={s.pillRow} style={{ marginTop: 8 }}>
-                {COLD_GUIDES.map((g) => (
-                  <button
-                    key={g.mode}
-                    aria-pressed={coldMode === g.mode}
-                    className={`${s.pill} ${coldMode === g.mode ? s.pillActive : ''}`}
-                    onClick={() => setColdMode(g.mode)}
-                    type="button"
-                  >
-                    {g.mode === 'fridge' ? '❄️' : '🌡️'} {g.label}
-                  </button>
-                ))}
+            {/* 찻잎·물 — 휴대폰에서도 두 칸, 빠른 값은 칸 아래 3칸 */}
+            <div className={s.sec}>
+              <div className={s.row2}>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="tea-f1">찻잎 (g)</label>
+                  <input id="tea-f1"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={leafG}
+                    onChange={(e) => setLeafG(e.target.value)}
+                    min={0.5} max={50} step={0.5}
+                  />
+                  <div className={s.presetGrid}>
+                    {LEAF_PRESETS.map((g) => (
+                      <button key={g} aria-pressed={parseFloat(leafG) === g}
+                        className={`${s.presetChip} ${parseFloat(leafG) === g ? s.pillActive : ''}`}
+                        onClick={() => setLeafG(String(g))} type="button">
+                        {g}g
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className={s.field}>
+                  <label className={s.fieldLabel} htmlFor="tea-ml">물 (ml)</label>
+                  <input id="tea-ml"
+                    type="number" inputMode="decimal"
+                    className={s.input}
+                    value={waterMl}
+                    onChange={(e) => setWaterMl(e.target.value)}
+                    min={50} max={2000} step={10}
+                  />
+                  <div className={s.presetGrid}>
+                    {WATER_PRESETS.map((w) => (
+                      <button key={w} aria-pressed={parseFloat(waterMl) === w}
+                        className={`${s.presetChip} ${parseFloat(waterMl) === w ? s.pillActive : ''}`}
+                        onClick={() => setWaterMl(String(w))} type="button">
+                        {w}ml
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            )}
+            </div>
+
+            <div className={s.sec}>
+              <label className={s.coldToggle}>
+                <input
+                  type="checkbox"
+                  checked={coldOn}
+                  onChange={(e) => setColdOn(e.target.checked)}
+                />
+                냉침 모드 (상온·냉장 장시간 추출)
+              </label>
+              {coldOn && (
+                <div className={s.pillRow} style={{ marginTop: 8 }}>
+                  {COLD_GUIDES.map((g) => (
+                    <button
+                      key={g.mode}
+                      aria-pressed={coldMode === g.mode}
+                      className={`${s.pill} ${coldMode === g.mode ? s.pillActive : ''}`}
+                      onClick={() => setColdMode(g.mode)}
+                      type="button"
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* 메인 결과 — 냉침 OFF/ON 분기 */}
           {coldOn ? (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {coldGuide.label}</p>
-              <div className={s.heroResult}>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>물 온도</span>
-                  <strong className={s.heroBlockValue}>
-                    {coldMode === 'room' ? '~20°C' : '~4°C'}
-                  </strong>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLabel}>{tea.shortName} · {coldGuide.label}</p>
+                <div className={s.heroResult}>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>물 온도</span>
+                    <strong className={s.heroBlockValue}>
+                      {coldMode === 'room' ? '~20°C' : '~4°C'}
+                    </strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>우림 시간</span>
+                    <strong className={s.heroBlockValue}>{coldGuide.hourMin}~{coldGuide.hourMax}시간</strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>예상 카페인</span>
+                    <strong className={s.heroBlockValue}>{fmt(caffeine * 0.6, 0)} mg</strong>
+                  </div>
                 </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>우림 시간</span>
-                  <strong className={s.heroBlockValue}>{coldGuide.hourMin}~{coldGuide.hourMax}시간</strong>
-                </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>예상 카페인</span>
-                  <strong className={s.heroBlockValue}>{fmt(caffeine * 0.6, 0)} mg</strong>
-                </div>
+                <p className={s.heroSub} style={{ marginTop: 12 }}>
+                  찻잎 {leaf}g + 물 {water}ml · 핫 추출 대비 카페인·탄닌 약 40~50% 적음
+                </p>
               </div>
-              <p className={s.heroSub} style={{ marginTop: 12 }}>
-                찻잎 {leaf}g + 물 {water}ml · 핫 추출 대비 카페인·탄닌 약 40~50% 적음
-              </p>
-            </div>
+            </ResultBand>
           ) : (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {STRENGTHS[strength].emoji} {STRENGTHS[strength].label}</p>
-              <div className={s.heroResult}>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>물 온도</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={`${tempReco.min}~${tempReco.max}`} />°C</strong>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLabel}>{tea.shortName} · {STRENGTHS[strength].label}</p>
+                <div className={s.heroResult}>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>물 온도</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={`${tempReco.min}~${tempReco.max}`} />°C</strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>1탕 시간</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={fmtTime(timeReco)} /></strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>권장 물</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={String(recoWater)} />ml</strong>
+                  </div>
                 </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>1탕 시간</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={fmtTime(timeReco)} /></strong>
-                </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>권장 물</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={String(recoWater)} />ml</strong>
-                </div>
+                <p className={s.heroSub} style={{ marginTop: 12 }}>
+                  찻잎:물 {leaf > 0 ? `1:${Math.round(water / leaf)}` : '—'} (입력) vs 권장 1:{Math.round(tea.ratioWaterPerLeaf * STRENGTHS[strength].ratioMul)}
+                  {water > 0 && <> · 물 {water}ml 기준 권장 찻잎 <strong>{recoLeaf}g</strong></>}
+                </p>
               </div>
-              <p className={s.heroSub} style={{ marginTop: 12 }}>
-                찻잎:물 {leaf > 0 ? `1:${Math.round(water / leaf)}` : '—'} (입력) vs 권장 1:{Math.round(tea.ratioWaterPerLeaf * STRENGTHS[strength].ratioMul)}
-                {water > 0 && <> · 물 {water}ml 기준 권장 찻잎 <strong>{recoLeaf}g</strong></>}
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 냉침 비교표 (냉침 ON일 때만) */}
           {coldOn && (
             <div className={s.card}>
               <span className={s.cardLabel}>핫 추출 vs 냉침</span>
-              <div className={s.tableScroll}>
-                <table className={s.detailTable}>
+              <div className={`${s.tableScroll} tableScroll`}>
+                <table className={`${s.detailTable} ${s.fitTable}`}>
                   <thead>
                     <tr><th scope="col">항목</th><th scope="col">핫 추출</th><th scope="col">냉침</th></tr>
                   </thead>
@@ -349,7 +350,7 @@ export default function TeaClient() {
                 </table>
               </div>
               <p className={s.helpText} style={{ marginTop: 10 }}>
-                💡 위생: 끓인 후 식힌 물·정수기물 권장, 추출 후 24~48시간 내 음용. 너무 진하면 물·우유로 희석.
+                위생: 끓인 후 식힌 물·정수기물 권장, 추출 후 24~48시간 내 음용. 너무 진하면 물·우유로 희석.
               </p>
             </div>
           )}
@@ -412,10 +413,10 @@ export default function TeaClient() {
             <div className={s.tipCard}>
               <strong>진하게 마시고 싶다면</strong>
               <ul>
-                <li>✅ <strong>찻잎 양 1.5배</strong> (3g → 4.5g)</li>
-                <li>✅ <strong>물 줄이기</strong> (1:50 → 1:40)</li>
-                <li>✅ <strong>온도 ±5°C</strong> 미세 조정</li>
-                <li>❌ <strong>시간 늘리기 금지</strong> — 떫음·쓴맛이 폭증해 마실 수 없게 됨</li>
+                <li>✓ <strong>찻잎 양 1.5배</strong> (3g → 4.5g)</li>
+                <li>✓ <strong>물 줄이기</strong> (1:50 → 1:40)</li>
+                <li>✓ <strong>온도 ±5°C</strong> 미세 조정</li>
+                <li>✕ <strong>시간 늘리기 금지</strong> — 떫음·쓴맛이 폭증해 마실 수 없게 됨</li>
               </ul>
             </div>
           )}
@@ -430,7 +431,6 @@ export default function TeaClient() {
                 {steepSchedule.map((step) => (
                   <div key={step.id} className={s.stepCard} style={{ borderLeftColor: step.color }}>
                     <p className={s.stepHead}>
-                      <span className={s.stepEmoji}>{step.emoji}</span>
                       <strong>{step.label}</strong>
                       <span className={s.stepTime}>{fmtTime(step.sec)}</span>
                     </p>
@@ -439,7 +439,7 @@ export default function TeaClient() {
                 ))}
               </div>
               <p className={s.helpText} style={{ marginTop: 8 }}>
-                💡 기본 <strong>{tea.maxSteeps}탕</strong> 스케줄{tea.rinse ? ' · 세차(헹굼) 후 본 추출' : ''}. 탕마다 향·바디가 달라집니다.{tea.id === 'oolong' ? ' 이후에도 시간을 늘리면 7~8탕까지 가능해요.' : tea.id === 'puer' ? ' 이후에도 시간을 늘리면 8~10탕까지 가능해요.' : ''}
+                기본 <strong>{tea.maxSteeps}탕</strong> 스케줄{tea.rinse ? ' · 세차(헹굼) 후 본 추출' : ''}. 탕마다 향·바디가 달라집니다.{tea.id === 'oolong' ? ' 이후에도 시간을 늘리면 7~8탕까지 가능해요.' : tea.id === 'puer' ? ' 이후에도 시간을 늘리면 8~10탕까지 가능해요.' : ''}
               </p>
             </div>
           )}
@@ -461,14 +461,14 @@ export default function TeaClient() {
           {/* 차 상세 */}
           <div className={s.card}>
             <span className={s.cardLabel}>{tea.label} 상세 정보</span>
-            <div className={s.tableScroll}>
-              <table className={s.detailTable}>
+            <div className={`${s.tableScroll} tableScroll`}>
+              <table className={`${s.detailTable} ${s.fitTable}`}>
                 <tbody>
                   <tr><td>권장 온도</td><td className={s.cellMono}>{tea.tempMin}~{tea.tempMax}°C</td></tr>
                   <tr><td>표준 비율</td><td className={s.cellMono}>1:{tea.ratioWaterPerLeaf}</td></tr>
                   <tr><td>카페인</td><td className={s.cellMono}>{tea.caffeineMgPerG} mg/g · 추정 {fmt(caffeine, 0)} mg</td></tr>
                   <tr><td>다탕 스케줄</td><td className={s.cellMono}>{isWhisked ? '격불 1회' : `기본 ${tea.maxSteeps}탕 (${tea.rinse ? '세차 후' : '바로'})`}</td></tr>
-                  <tr><td>추천 다구</td><td>{getVessel(tea.vessel).emoji} {getVessel(tea.vessel).label}</td></tr>
+                  <tr><td>추천 다구</td><td>{getVessel(tea.vessel).label}</td></tr>
                   <tr><td>주요 산지</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{tea.origin}</td></tr>
                 </tbody>
               </table>
@@ -485,7 +485,7 @@ export default function TeaClient() {
         <>
           <div className={s.card}>
             <span className={s.cardLabel}>9종 매트릭스</span>
-            <div className={s.tableScroll}>
+            <div className={`${s.tableScroll} tableScroll`}>
               <table className={s.detailTable}>
                 <thead>
                   <tr>
@@ -499,7 +499,7 @@ export default function TeaClient() {
                 <tbody>
                   {TEAS.map((t) => (
                     <tr key={t.id}>
-                      <td>{t.emoji} {t.shortName}</td>
+                      <td>{t.shortName}</td>
                       <td className={s.cellMono}>{t.tempMin}~{t.tempMax}°C</td>
                       <td className={s.cellMono}>{fmtTime(t.steeps[0])}</td>
                       <td className={s.cellMono}>1:{t.ratioWaterPerLeaf}</td>
@@ -518,7 +518,7 @@ export default function TeaClient() {
                 const w = maxCaff > 0 ? (t.caffeineMgPerG / maxCaff) * 100 : 0
                 return (
                   <div key={t.id} className={s.barRow}>
-                    <span className={s.barLabel}>{t.emoji} {t.shortName}</span>
+                    <span className={s.barLabel}>{t.shortName}</span>
                     <div className={s.barTrack}>
                       <div
                         className={s.barFill}
@@ -536,13 +536,13 @@ export default function TeaClient() {
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
               ※ 같은 1g당 카페인(말차는 일본식품표준성분표 8정 기준 32mg/g). 우려 마시는 차는 잎 속 카페인이 다 우러나지 않아 실제 1잔 카페인은 이보다 적고, 가루째 마시는 말차는 거의 전부를 섭취합니다.
-              <br />⚠️ 임산부·아이·수면 민감자: 카페인 없는 루이보스를 권장해요. 허브티는 종류별로 임신 중 안전성이 달라 확인이 필요하고, 백차는 녹차와 카페인이 비슷해 저카페인 차가 아닙니다.
+              <br />임산부·아이·수면 민감자: 카페인 없는 루이보스를 권장해요. 허브티는 종류별로 임신 중 안전성이 달라 확인이 필요하고, 백차는 녹차와 카페인이 비슷해 저카페인 차가 아닙니다.
             </p>
           </div>
 
           <div className={s.card}>
             <span className={s.cardLabel}>다구별 권장 매트릭스</span>
-            <div className={s.tableScroll}>
+            <div className={`${s.tableScroll} tableScroll`}>
               <table className={s.detailTable}>
                 <thead>
                   <tr>
@@ -554,7 +554,7 @@ export default function TeaClient() {
                 <tbody>
                   {VESSELS.map((v) => (
                     <tr key={v.id}>
-                      <td>{v.emoji} {v.label}</td>
+                      <td>{v.label}</td>
                       <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.desc}</td>
                       <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.recommend}</td>
                     </tr>
@@ -568,7 +568,7 @@ export default function TeaClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/cooking/brew" className={s.crossLink}>
-        ☕ 커피 브루잉 계산기 → 6 추출법·푸어 스케줄·강도 진단
+        커피 브루잉 계산기 → 6 추출법·푸어 스케줄·강도 진단
       </Link>
     </div>
   )

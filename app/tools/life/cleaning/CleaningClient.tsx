@@ -60,36 +60,10 @@ export default function CleaningClient() {
         <strong>안전이 최우선입니다.</strong> 한 번에 한 가지 세제만 쓰고, <strong>락스는 물로만 희석·단독·환기</strong>하세요. 락스를 산성(구연산·식초)·암모니아·과탄산과 섞으면 <strong>유독가스</strong>가 발생합니다. 희석량은 일반 권장 근사치이며 제품 라벨을 우선하세요.
       </Disclaimer>
 
-      {/* 안전 — 혼합 금지 (항상 노출) */}
-      <div className={s.safetyCard}>
-        <div className={s.safetyHead}>🚫 절대 섞으면 안 되는 조합</div>
-        <ul className={s.safetyList}>
-          {MIX_RISKS.map((m, i) => (
-            <li key={i} className={m.level === 'danger' ? s.riskDanger : s.riskCaution}>
-              <strong>{m.combo}</strong> → {m.result}
-            </li>
-          ))}
-        </ul>
-        <p className={s.note} style={{ marginTop: 8 }}>
-          아래 가이드의 <strong>세제별 특징 표</strong>에 10종의 pH·용도·주의사항이 정리돼 있습니다.
-        </p>
-      </div>
-
-      {/* 응급 — 혼합 사고 시 */}
-      <div className={s.safetyCard} style={{ background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.35)' }}>
-        <div className={s.safetyHead} style={{ color: 'var(--orange-600)' }}>🆘 가스 흡입·혼합 사고 시</div>
-        <ul className={s.safetyList}>
-          <li>즉시 그 자리를 벗어나 창문·문을 열고 신선한 공기를 마신다</li>
-          <li>피부·눈에 닿았으면 흐르는 물로 <strong>15분 이상</strong> 씻는다</li>
-          <li>기침·호흡곤란·어지럼이 지속되면 <strong>119</strong>에 신고</li>
-          <li>일반 면·부직포 마스크는 <strong>염소가스를 막지 못합니다</strong> — 애초에 섞지 않는 것이 유일한 예방입니다</li>
-        </ul>
-      </div>
-
-      {/* 상황 선택 */}
+      {/* 입력 — 청소 상황·물 용량을 카드 한 장에 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>청소 상황 선택</span>
-        <div className={s.sitGrid}>
+        <span className={s.cardLabel} id="cl-sit-label">청소 상황 선택</span>
+        <div className={s.sitGrid} role="group" aria-labelledby="cl-sit-label">
           {SITUATIONS.map((x) => (
             <button
               key={x.id}
@@ -99,49 +73,48 @@ export default function CleaningClient() {
               className={`${s.sitBtn} ${sitId === x.id ? s.sitActive : ''}`}
               onClick={() => setSitId(x.id)}
             >
-              <span className={s.sitEmoji} aria-hidden="true">{x.emoji}</span>
               <span className={s.sitPlace}>{x.place}</span>
               <span className={s.sitStain}>{x.stain}</span>
             </button>
           ))}
         </div>
-      </div>
 
-      {/* 물 용량 (정량 사용 상황에선 숨김) */}
-      {usesVolume && (
-      <div className={s.card}>
-        <span className={s.cardLabel}>만들 물 용량</span>
-        <div className={s.volRow}>
-          <input
-            className={s.input}
-            type="text"
-            inputMode="numeric"
-            aria-label="만들 물 용량 (ml)"
-            placeholder="50~20000"
-            value={volStr}
-            onChange={(e) => setVolStr(e.target.value.replace(/[^0-9]/g, '').slice(0, 5))}
-            onBlur={() => { const v = parseVolume(volStr); if (v != null) setVolStr(String(v)) }}
-          />
-          <span className={s.unit}>ml</span>
+        {/* 물 용량 (정량 사용 상황에선 숨김) — 이름표 옆 칸 */}
+        {usesVolume && (
+        <div className={s.sec}>
+          <div className={s.volRow}>
+            <label className={s.volLabel} htmlFor="cl-volume">만들 물 용량</label>
+            <input
+              id="cl-volume"
+              className={s.input}
+              type="text"
+              inputMode="numeric"
+              aria-label="만들 물 용량 (ml)"
+              placeholder="50~20000"
+              value={volStr}
+              onChange={(e) => setVolStr(e.target.value.replace(/[^0-9]/g, '').slice(0, 5))}
+              onBlur={() => { const v = parseVolume(volStr); if (v != null) setVolStr(String(v)) }}
+            />
+            <span className={s.unit}>ml</span>
+          </div>
+          <div className={s.presetRow}>
+            {PRESETS.map((p) => (
+              <button
+                key={p.v}
+                type="button"
+                aria-pressed={volume === p.v}
+                className={`${s.preset} ${volume === p.v ? s.presetActive : ''}`}
+                onClick={() => setVolStr(String(p.v))}
+              >{p.label}</button>
+            ))}
+          </div>
         </div>
-        <div className={s.presetRow}>
-          {PRESETS.map((p) => (
-            <button
-              key={p.v}
-              type="button"
-              aria-pressed={volume === p.v}
-              className={`${s.preset} ${volume === p.v ? s.presetActive : ''}`}
-              onClick={() => setVolStr(String(p.v))}
-            >{p.label}</button>
-          ))}
-        </div>
+        )}
       </div>
-      )}
 
       {/* 결과 — 레시피 */}
       <div className={s.result}>
         <div className={s.resultHead}>
-          <span className={s.resultEmoji}>{sit.emoji}</span>
           {sit.place} · {sit.stain}
         </div>
 
@@ -178,8 +151,35 @@ export default function CleaningClient() {
         </div>
 
         <div className={s.neverBox}>
-          🚫 <strong>이 상황에서 함께 쓰지 마세요:</strong> {sit.never}
+          <strong>이 상황에서 함께 쓰지 마세요:</strong> {sit.never}
         </div>
+      </div>
+
+      {/* 안전 — 혼합 금지 (항상 노출). 결과 바로 아래 — 입력 위에 두면 휴대폰에서 첫 입력칸이 1,000px 아래로 밀렸다(2026-12).
+          고른 상황에서 피할 세제는 결과 카드의 '이 상황에서 함께 쓰지 마세요'가 먼저 보여 준다 */}
+      <div className={s.safetyCard}>
+        <div className={s.safetyHead}>절대 섞으면 안 되는 조합</div>
+        <ul className={s.safetyList}>
+          {MIX_RISKS.map((m, i) => (
+            <li key={i} className={m.level === 'danger' ? s.riskDanger : s.riskCaution}>
+              <strong>{m.combo}</strong> → {m.result}
+            </li>
+          ))}
+        </ul>
+        <p className={s.note} style={{ marginTop: 8 }}>
+          아래 가이드의 <strong>세제별 특징 표</strong>에 10종의 pH·용도·주의사항이 정리돼 있습니다.
+        </p>
+      </div>
+
+      {/* 응급 — 혼합 사고 시 */}
+      <div className={s.safetyCard} style={{ background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.35)' }}>
+        <div className={s.safetyHead} style={{ color: 'var(--orange-600)' }}>가스 흡입·혼합 사고 시</div>
+        <ul className={s.safetyList}>
+          <li>즉시 그 자리를 벗어나 창문·문을 열고 신선한 공기를 마신다</li>
+          <li>피부·눈에 닿았으면 흐르는 물로 <strong>15분 이상</strong> 씻는다</li>
+          <li>기침·호흡곤란·어지럼이 지속되면 <strong>119</strong>에 신고</li>
+          <li>일반 면·부직포 마스크는 <strong>염소가스를 막지 못합니다</strong> — 애초에 섞지 않는 것이 유일한 예방입니다</li>
+        </ul>
       </div>
 
       {/* 세제별 특징 10종 전체 표는 아래 가이드가 담당 — 같은 페이지 중복 노출 방지.

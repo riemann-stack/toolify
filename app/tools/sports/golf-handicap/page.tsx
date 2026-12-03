@@ -494,22 +494,21 @@ export default function GolfHandicapPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/golf-distance', icon: '🎯', name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
-              { href: '/tools/sports/golf-cost',     icon: '🏌️', name: '골프 비용 계산기',  desc: '그린피·캐디·1인당 정산' },
-              { href: '/tools/date/dday',          icon: '📅', name: 'D-day 계산기',           desc: '다음 라운드까지' },
-              { href: '/tools/finance/car-cost',   icon: '🚗', name: '자동차 유지비 계산기',    desc: '골프장 왕복 유류비' },
-              { href: '/tools/life/dutch',         icon: '🍻', name: '더치페이 계산기',         desc: '내기 골프 정산·N빵' },
-              { href: '/tools/life/pomodoro',      icon: '🍅', name: '뽀모도로 타이머',         desc: '스윙 연습 루틴' },
+              { href: '/tools/sports/golf-distance', name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
+              { href: '/tools/sports/golf-cost',     name: '골프 비용 계산기',  desc: '그린피·캐디·1인당 정산' },
+              { href: '/tools/date/dday',          name: 'D-day 계산기',           desc: '다음 라운드까지' },
+              { href: '/tools/finance/car-cost',   name: '자동차 유지비 계산기',    desc: '골프장 왕복 유류비' },
+              { href: '/tools/life/dutch',         name: '더치페이 계산기',         desc: '내기 골프 정산·N빵' },
+              { href: '/tools/life/pomodoro',      name: '뽀모도로 타이머',         desc: '스윙 연습 루틴' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

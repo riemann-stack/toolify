@@ -10,6 +10,7 @@ import {
   type CaseType,
 } from './residualData'
 import s from './residual-value.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const fmtWon = (n: number) => n.toLocaleString('ko-KR')
 const parseWon = (v: string) => parseInt(v.replace(/[^0-9]/g, ''), 10)
@@ -64,12 +65,12 @@ export default function ResidualValueClient() {
         <button type="button" role="tab" aria-selected={tab === 'product'}
           className={`${s.tabBtn} ${tab === 'product' ? s.on : ''}`}
           onClick={() => setTab('product')}>
-          🔌 가전·공산품
+          가전·공산품
         </button>
         <button type="button" role="tab" aria-selected={tab === 'laundry'}
           className={`${s.tabBtn} ${tab === 'laundry' ? s.on : ''}`}
           onClick={() => setTab('laundry')}>
-          👔 세탁물·의류
+          세탁물·의류
         </button>
       </div>
 
@@ -85,7 +86,8 @@ export default function ResidualValueClient() {
                   ))}
                 </select>
               </label>
-              <label className={s.field}>
+              {/* 휴대폰에서는 이름표 옆 칸 (구입가격·사용 기간) */}
+              <label className={`${s.field} ${s.inlineField}`}>
                 <span className={s.miniLabel}>구입가격</span>
                 <span className={s.wonBox}>
                   <input className={s.wonInput} type="text" inputMode="numeric" value={price}
@@ -95,7 +97,7 @@ export default function ResidualValueClient() {
               </label>
             </div>
             <div className={s.fieldGrid}>
-              <div className={s.field}>
+              <div className={`${s.field} ${s.inlineField}`}>
                 <span className={s.miniLabel}>사용 기간</span>
                 <span className={s.periodRow}>
                   <input className={s.numInput} type="text" inputMode="numeric" value={years}
@@ -107,6 +109,7 @@ export default function ResidualValueClient() {
                 </span>
               </div>
             </div>
+            {/* 배상 유형 — 한 줄 버튼 3개, 고른 유형의 설명은 아래 한 줄 (예전엔 버튼마다 두세 줄) */}
             <div className={s.caseGroup} role="group" aria-label="배상 유형 선택">
               {CASES.map((c) => (
                 <button key={c.id} type="button"
@@ -114,48 +117,50 @@ export default function ResidualValueClient() {
                   aria-pressed={caseType === c.id}
                   onClick={() => setCaseType(c.id)}>
                   <span className={s.caseName}>{c.label}</span>
-                  <span className={s.caseDesc}>{c.desc}</span>
                 </button>
               ))}
             </div>
+            <p className={s.caseDesc}>{CASES.find((c) => c.id === caseType)!.desc}</p>
           </div>
 
-          <div className={`${s.resultCard} ui-receipt`} role="status">
-            <p className={s.resultLabel}>
-              {item.label} · 내용연수 {item.years}년 · {usedMonths}개월 사용
-            </p>
-            {productResult ? (
-              <>
-                <p className={s.hero}>
-                  <RollingNumber value={fmtWon(productResult.payout)} wrap /><span className={s.heroUnit}>원</span>
-                </p>
-                <p className={s.resultSub}>
-                  {caseType === 'inWarranty'
-                    ? '품질보증기간 내 수리불가 — 감가 없이 구입가 환급 (또는 제품교환)'
-                    : <>정액감가 잔여금 {fmtWon(productResult.residual)}원
-                      {productResult.bonus > 0 && <> + 구입가 10% 가산 {fmtWon(productResult.bonus)}원 (한도: 구입가)</>}</>}
-                </p>
-                {caseType !== 'inWarranty' && (
-                  <div className={s.barBox} aria-hidden>
-                    <div className={s.bar}>
-                      <div className={s.barFill} style={{ width: `${Math.max(2, (productResult.residual / Math.max(1, parseWon(price))) * 100)}%` }} />
+          <ResultBand>
+            <div className={`${s.resultCard} ui-receipt`} role="status">
+              <p className={s.resultLabel}>
+                {item.label} · 내용연수 {item.years}년 · {usedMonths}개월 사용
+              </p>
+              {productResult ? (
+                <>
+                  <p className={s.hero}>
+                    <RollingNumber value={fmtWon(productResult.payout)} wrap /><span className={s.heroUnit}>원</span>
+                  </p>
+                  <p className={s.resultSub}>
+                    {caseType === 'inWarranty'
+                      ? '품질보증기간 내 수리불가 — 감가 없이 구입가 환급 (또는 제품교환)'
+                      : <>정액감가 잔여금 {fmtWon(productResult.residual)}원
+                        {productResult.bonus > 0 && <> + 구입가 10% 가산 {fmtWon(productResult.bonus)}원 (한도: 구입가)</>}</>}
+                  </p>
+                  {caseType !== 'inWarranty' && (
+                    <div className={s.barBox} aria-hidden>
+                      <div className={s.bar}>
+                        <div className={s.barFill} style={{ width: `${Math.max(2, (productResult.residual / Math.max(1, parseWon(price))) * 100)}%` }} />
+                      </div>
+                      <p className={s.barNote}>
+                        감가상각비 {fmtWon(productResult.depreciation)}원 ({usedMonths}/{productResult.lifeMonths}개월 경과)
+                      </p>
                     </div>
-                    <p className={s.barNote}>
-                      감가상각비 {fmtWon(productResult.depreciation)}원 ({usedMonths}/{productResult.lifeMonths}개월 경과)
-                    </p>
-                  </div>
-                )}
-                {productResult.expired && caseType === 'noParts' && (
-                  <p className={s.warnNote}>내용연수가 다 지나 잔여금은 0원이지만, 부품보유기간 내 수리불가·분실이라면 10% 가산분은 환급 대상이에요.</p>
-                )}
-                {productResult.expired && caseType === 'residual' && (
-                  <p className={s.warnNote}>내용연수 경과 — 기준상 잔존가치는 0원입니다.</p>
-                )}
-              </>
-            ) : (
-              <p className={s.emptyNote}>구입가격과 사용 기간을 입력하면 기준상 배상액을 계산해요.</p>
-            )}
-          </div>
+                  )}
+                  {productResult.expired && caseType === 'noParts' && (
+                    <p className={s.warnNote}>내용연수가 다 지나 잔여금은 0원이지만, 부품보유기간 내 수리불가·분실이라면 10% 가산분은 환급 대상이에요.</p>
+                  )}
+                  {productResult.expired && caseType === 'residual' && (
+                    <p className={s.warnNote}>내용연수 경과 — 기준상 잔존가치는 0원입니다.</p>
+                  )}
+                </>
+              ) : (
+                <p className={s.emptyNote}>구입가격과 사용 기간을 입력하면 기준상 배상액을 계산해요.</p>
+              )}
+            </div>
+          </ResultBand>
         </>
       ) : (
         <>
@@ -193,23 +198,25 @@ export default function ResidualValueClient() {
             <p className={s.groupNote}>사용일수는 실제 착용 여부와 상관없이 구입일부터 세탁 의뢰일까지로 계산해요 (고시 원문 기준).</p>
           </div>
 
-          <div className={`${s.resultCard} ui-receipt`} role="status">
-            <p className={s.resultLabel}>{lItem.label} · 내용연수 {lItem.years}년{days !== null && days >= 0 && <> · 사용 {fmtWon(days)}일</>}</p>
-            {laundryResult ? (
-              <>
-                <p className={s.hero}>
-                  <RollingNumber value={fmtWon(laundryResult.payout)} wrap /><span className={s.heroUnit}>원</span>
-                </p>
-                <p className={s.resultSub}>
-                  배상액 = 구입가 {lPrice}원 × 배상비율 <strong>{laundryResult.rate}%</strong>
-                </p>
-              </>
-            ) : days !== null && days < 0 ? (
-              <p className={s.emptyNote}>세탁 의뢰일이 구입일보다 빠를 수 없어요 — 날짜를 확인해 주세요.</p>
-            ) : (
-              <p className={s.emptyNote}>구입가격과 구입일을 입력하면 배상비율표 기준 배상액을 계산해요.</p>
-            )}
-          </div>
+          <ResultBand>
+            <div className={`${s.resultCard} ui-receipt`} role="status">
+              <p className={s.resultLabel}>{lItem.label} · 내용연수 {lItem.years}년{days !== null && days >= 0 && <> · 사용 {fmtWon(days)}일</>}</p>
+              {laundryResult ? (
+                <>
+                  <p className={s.hero}>
+                    <RollingNumber value={fmtWon(laundryResult.payout)} wrap /><span className={s.heroUnit}>원</span>
+                  </p>
+                  <p className={s.resultSub}>
+                    배상액 = 구입가 {lPrice}원 × 배상비율 <strong>{laundryResult.rate}%</strong>
+                  </p>
+                </>
+              ) : days !== null && days < 0 ? (
+                <p className={s.emptyNote}>세탁 의뢰일이 구입일보다 빠를 수 없어요 — 날짜를 확인해 주세요.</p>
+              ) : (
+                <p className={s.emptyNote}>구입가격과 구입일을 입력하면 배상비율표 기준 배상액을 계산해요.</p>
+              )}
+            </div>
+          </ResultBand>
 
           <div className={s.card}>
             <p className={s.groupLabel}>영수증이 없다면? — 세탁요금 20배 규칙</p>

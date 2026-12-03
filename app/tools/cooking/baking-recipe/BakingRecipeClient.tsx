@@ -182,16 +182,6 @@ export default function BakingRecipeClient() {
         본 도구는 일반 가이드입니다. 레시피 비율은 출발점이고 정확한 결과는 직접 구워 확인해야 합니다. 가정용 오븐은 설정 온도와 실제 온도가 다른 경우가 많고, 재료(특히 버터·밀가루) 브랜드별로도 차이가 있습니다. 케이크 팬 탭의 배율은 팬 부피 비율 기준 산술값이며, 호수 규격(1호 15cm·호당 +3cm·높은팬 7cm)은 베이킹 자재상 판매 규격을 교차 확인한 값입니다(2026년 7월 점검). 사각팬·파운드(오란다)팬은 표준 규격이 없어 실측 치수를 입력하세요.
       </Disclaimer>
 
-      <div className={s.diffNotice}>
-        <strong>어떤 도구가 맞나요?</strong>
-        <div className={s.diffRow}>
-          <span>🍞 빵 (식빵·바게트·치아바타·발효 반죽) → <Link href="/tools/cooking/baker-percent" className={s.diffLink}>베이커 퍼센트 계산기</Link></span>
-        </div>
-        <div className={s.diffRow}>
-          <span>🧁 제과 (마들렌·파운드·쿠키·머핀·디저트) → 본 도구</span>
-        </div>
-      </div>
-
       <div className={s.tabs} role="tablist" aria-label="제과 레시피 계산기 메뉴">
         <button role="tab" aria-selected={tab === 'recipe'} className={`${s.tab} ${tab === 'recipe' ? s.tabActive : ''}`} onClick={() => selectTab('recipe')}>레시피</button>
         <button role="tab" aria-selected={tab === 'diagnose'} className={`${s.tab} ${tab === 'diagnose' ? s.tabActive : ''}`} onClick={() => selectTab('diagnose')}>비율 진단</button>
@@ -259,6 +249,17 @@ export default function BakingRecipeClient() {
         </div>
       )}
 
+      {/* 분기 안내 — 입력 위에서 약 130px를 차지하던 것을 도구 끝으로(문구 그대로) */}
+      <div className={s.diffNotice}>
+        <strong>어떤 도구가 맞나요?</strong>
+        <div className={s.diffRow}>
+          <span>빵 (식빵·바게트·치아바타·발효 반죽) → <Link href="/tools/cooking/baker-percent" className={s.diffLink}>베이커 퍼센트 계산기</Link></span>
+        </div>
+        <div className={s.diffRow}>
+          <span>제과 (마들렌·파운드·쿠키·머핀·디저트) → 본 도구</span>
+        </div>
+      </div>
+
     </div>
   )
 }
@@ -313,32 +314,31 @@ function RecipeTab(props: RecipeTabProps) {
 
   return (
     <>
-      <div className={s.card}>
-        <span className={s.cardLabel}>품목 선택</span>
-        <div className={s.itemGrid}>
+      {/* 입력 카드 한 장 — 품목(한 줄 칩) + 고른 품목 설명 한 줄 → 기준 재료·무게 */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <span className={s.secLabel} id="baking-lbl-item">품목 선택</span>
+        <div className={s.itemGrid} role="group" aria-labelledby="baking-lbl-item">
           {BAKING_ITEMS.map((it) => (
             <button
               key={it.id}
+              type="button"
               aria-pressed={itemId === it.id}
               className={`${s.itemBtn} ${itemId === it.id ? s.itemBtnActive : ''}`}
               onClick={() => handleItemChange(it.id)}
             >
-              <span className={s.itemEmoji}>{it.icon}</span>
               <span className={s.itemName}>{it.name}</span>
             </button>
           ))}
         </div>
-      </div>
+        <p className={s.selLine}><b>{item.name}</b> · {item.notes}</p>
 
-      <div className={s.card}>
-        <span className={s.cardLabel}>{item.icon} {item.name} — 기준 재료</span>
-        <p className={s.itemNote}>{item.notes}</p>
-        <div className={s.field}>
-          <label className={s.fieldLabel}>기준 재료 (이 재료 무게로 전체 환산)</label>
-          <div className={s.pillRow}>
+        <div className={s.sec}>
+          <span className={s.secLabel} id="baking-lbl-base">기준 재료 (이 재료 무게로 전체 환산)</span>
+          <div className={s.pillRow} role="group" aria-labelledby="baking-lbl-base">
             {item.baseOptions.map((k) => (
               <button
                 key={k}
+                type="button"
                 aria-pressed={baseKey === k}
                 className={`${s.pill} ${baseKey === k ? s.pillActive : ''}`}
                 onClick={() => setBaseKey(k)}
@@ -346,7 +346,7 @@ function RecipeTab(props: RecipeTabProps) {
             ))}
           </div>
         </div>
-        <div className={s.field} style={{ marginBottom: 0 }}>
+        <div className={s.baseAmountRow}>
           <label className={s.fieldLabel} htmlFor="baking-base-amount">{INGREDIENT_LABEL[baseKey]} 무게 (g)</label>
           <input
             id="baking-base-amount"
@@ -427,7 +427,7 @@ function RecipeTab(props: RecipeTabProps) {
             )}
           </div>
           <div className={s.bakeWarn}>
-            ⚠️ 가정용 오븐은 설정 온도와 실제 온도가 다른 경우가 많아요. 첫 시도는 권장 시간 1분 전에 확인. 표면 갈색 + 가운데 살짝 통통하면 완성.
+            가정용 오븐은 설정 온도와 실제 온도가 다른 경우가 많아요. 첫 시도는 권장 시간 1분 전에 확인. 표면 갈색 + 가운데 살짝 통통하면 완성.
           </div>
         </div>
       )}
@@ -471,7 +471,6 @@ function RecipeTab(props: RecipeTabProps) {
               const it = BAKING_ITEMS.find((b) => b.id === r.itemId)
               return (
                 <div key={r.id} className={s.savedItem}>
-                  <span className={s.savedIcon}>{it?.icon ?? '📋'}</span>
                   <div className={s.savedInfo}>
                     <span className={s.savedName}>{r.name}</span>
                     <span className={s.savedMeta}>{it?.name ?? r.itemId} · {r.createdAt}</span>
@@ -513,15 +512,15 @@ function DiagnoseTab({ item, ratios, setRatios }: DiagnoseTabProps) {
     warning: 'var(--danger)',
   }
   const sevIcon: Record<string, string> = {
-    info: 'ℹ️',
-    caution: '⚠️',
-    warning: '🚨',
+    info: '참고',
+    caution: '주의',
+    warning: '경고',
   }
 
   return (
     <>
       <div className={s.card}>
-        <span className={s.cardLabel}>{item.icon} {item.name} 비율 진단</span>
+        <span className={s.cardLabel}>{item.name} 비율 진단</span>
         <p className={s.diagIntro}>
           현재 입력된 비율을 분석해 식감·풍미를 예측하고, 권장 범위를 벗어난 재료에 대한 조정안을 제시합니다.
         </p>
@@ -530,7 +529,7 @@ function DiagnoseTab({ item, ratios, setRatios }: DiagnoseTabProps) {
       <div className={s.card}>
         <span className={s.cardLabel}>경고 / 참고</span>
         {result.warnings.length === 0 ? (
-          <p className={s.diagOk}>✅ 모든 재료가 권장 범위 안입니다.</p>
+          <p className={s.diagOk}>✓ 모든 재료가 권장 범위 안입니다.</p>
         ) : (
           <ul className={s.warningList}>
             {result.warnings.map((w, i) => (
@@ -642,54 +641,57 @@ function MoldTab({ item, ratios, baseKey, totalG, weights, onOpenPan }: MoldTabP
 
   return (
     <>
-      <div className={s.card}>
-        <span className={s.cardLabel}>현재 레시피</span>
+      {/* 입력 카드 한 장 — 현재 반죽 한 줄 → 틀 종류(이름·1개당 g 한 줄) → 목표 개수 */}
+      <div className={`${s.card} ${s.inCard}`}>
         <p className={s.moldIntro}>
           현재 입력된 레시피 총 반죽: <strong>{fmt(totalG, 1)}g</strong> ({INGREDIENT_LABEL[baseKey]} {ratios[baseKey] ?? 100}% 기준)
         </p>
-      </div>
 
-      <div className={s.card}>
-        <span className={s.cardLabel}>틀 종류</span>
-        <div className={s.moldGrid}>
-          {moldList.map((m, i) => (
-            <button
-              key={i}
-              aria-pressed={moldIdx === i}
-              className={`${s.moldBtn} ${moldIdx === i ? s.moldBtnActive : ''}`}
-              onClick={() => setMoldIdx(i)}
-            >
-              <span>{m.name}</span>
-              <span className={s.moldSpec}>
-                {m.perPiece != null ? `1개당 ${m.perPiece}g` : `반죽 약 ${m.volume}g`}
-              </span>
-            </button>
-          ))}
-        </div>
-        {!isPiece && (item.id === 'poundcake' || item.id === 'castella') && (
-          <p className={s.moldHint}>※ 틀 부피 ÷ 비용적({item.id === 'poundcake' ? '파운드 2.4' : '카스테라 약 3.5'}cm³/g)으로 구한 적정 반죽량입니다. 부풀 공간을 남기고 틀 높이의 절반~60% 정도만 채우는 양이에요.</p>
-        )}
-        <p className={s.moldHint}>※ 원형 케이크틀(미니~5호)·무스링·사각팬의 호수·치수 간 환산은 <button type="button" className={s.linkBtn} onClick={onOpenPan}>케이크 팬 탭</button>을 쓰세요.</p>
-      </div>
-
-      {isPiece && (
-        <div className={s.card}>
-          <span className={s.cardLabel}>목표 개수{item.id === 'macaron' ? ' (껍질 기준)' : ''}</span>
-          <input
-            type="number"
-            inputMode="numeric"
-            className={s.input}
-            aria-label="목표 개수"
-            value={count}
-            onChange={(e) => setCount(e.target.value)}
-            min={1}
-            max={500}
-          />
-          {item.id === 'macaron' && (
-            <p className={s.moldHint}>※ 1개당 g은 <strong>껍질 1장</strong> 기준 — 완성품 1개 = 껍질 2장. 50개(껍질) ≈ 25쌍. 흰자 100g 반죽이면 4cm 껍질 60~70장 정도 나옵니다.</p>
+        <div className={s.sec}>
+          <span className={s.secLabel} id="baking-lbl-mold">틀 종류</span>
+          <div className={s.moldGrid} role="group" aria-labelledby="baking-lbl-mold">
+            {moldList.map((m, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-pressed={moldIdx === i}
+                className={`${s.moldBtn} ${moldIdx === i ? s.moldBtnActive : ''}`}
+                onClick={() => setMoldIdx(i)}
+              >
+                <span className={s.moldName}>{m.name}</span>
+                <span className={s.moldSpec}>
+                  {m.perPiece != null ? `1개당 ${m.perPiece}g` : `반죽 약 ${m.volume}g`}
+                </span>
+              </button>
+            ))}
+          </div>
+          {!isPiece && (item.id === 'poundcake' || item.id === 'castella') && (
+            <p className={s.moldHint}>※ 틀 부피 ÷ 비용적({item.id === 'poundcake' ? '파운드 2.4' : '카스테라 약 3.5'}cm³/g)으로 구한 적정 반죽량입니다. 부풀 공간을 남기고 틀 높이의 절반~60% 정도만 채우는 양이에요.</p>
           )}
+          <p className={s.moldHint}>※ 원형 케이크틀(미니~5호)·무스링·사각팬의 호수·치수 간 환산은 <button type="button" className={s.linkBtn} onClick={onOpenPan}>케이크 팬 탭</button>을 쓰세요.</p>
         </div>
-      )}
+
+        {isPiece && (
+          <div className={s.sec}>
+            <div className={`${s.baseAmountRow} ${s.countRow}`}>
+              <label className={s.fieldLabel} htmlFor="baking-mold-count">목표 개수{item.id === 'macaron' ? ' (껍질 기준)' : ''}</label>
+              <input
+                id="baking-mold-count"
+                type="number"
+                inputMode="numeric"
+                className={s.input}
+                value={count}
+                onChange={(e) => setCount(e.target.value)}
+                min={1}
+                max={500}
+              />
+            </div>
+            {item.id === 'macaron' && (
+              <p className={s.moldHint}>※ 1개당 g은 <strong>껍질 1장</strong> 기준 — 완성품 1개 = 껍질 2장. 50개(껍질) ≈ 25쌍. 흰자 100g 반죽이면 4cm 껍질 60~70장 정도 나옵니다.</p>
+            )}
+          </div>
+        )}
+      </div>
 
       <div className={s.card}>
         <span className={s.cardLabel}>환산 결과</span>
@@ -785,7 +787,7 @@ function PresetTab({ itemId, handleItemChange, setRatios, setTab }: PresetTabPro
               aria-pressed={filter === it.id}
               className={`${s.pill} ${filter === it.id ? s.pillActive : ''}`}
               onClick={() => setFilter(it.id)}
-            >{it.icon} {it.name}</button>
+            >{it.name}</button>
           ))}
         </div>
       </div>
@@ -801,7 +803,6 @@ function PresetTab({ itemId, handleItemChange, setRatios, setTab }: PresetTabPro
             return (
               <button key={i} className={s.presetCard} onClick={() => apply(r)}>
                 <div className={s.presetHead}>
-                  <span className={s.presetIcon}>{it?.icon ?? '📋'}</span>
                   <span className={s.presetName}>{r.name}</span>
                 </div>
                 <p className={s.presetRatios}>{top}…</p>

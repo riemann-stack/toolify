@@ -13,7 +13,6 @@ export const MAX_DECODE_ITERATIONS = 5
    ───────────────────────────────────────────── */
 export interface TrackingGroup {
   id: string
-  emoji: string
   label: string
   desc: string
   keys: string[]   /* 'utm_*' 같은 와일드카드 지원 — 어느 사이트에서든 추적용 */
@@ -24,7 +23,7 @@ export interface TrackingGroup {
 
 export const TRACKING_GROUPS: TrackingGroup[] = [
   {
-    id: 'google', emoji: '🌐', label: 'Google Analytics·Ads',
+    id: 'google', label: 'Google Analytics·Ads',
     desc: 'Google 검색·광고·Analytics 추적',
     keys: [
       'utm_*',     /* utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id */
@@ -33,25 +32,25 @@ export const TRACKING_GROUPS: TrackingGroup[] = [
     ],
   },
   {
-    id: 'facebook', emoji: '📘', label: 'Facebook·Meta',
+    id: 'facebook', label: 'Facebook·Meta',
     desc: 'Facebook·Instagram·Meta 광고 추적',
     keys: ['fbclid', 'fb_action_ids', 'fb_action_types', 'fb_source', 'fb_ref', '_fbp', '_fbc'],
   },
   {
-    id: 'naver', emoji: '🇰🇷', label: '네이버',
+    id: 'naver', label: '네이버',
     desc: '네이버 검색·쇼핑·검색광고 추적',
     keys: ['n_media', 'n_query', 'n_rank', 'n_ad_group', 'n_ad', 'n_keyword',
            'n_campaign_type', 'n_keyword_id', 'n_ad_group_id', 'n_match',
            'n_ad_id', 'n_keyword_uniq', 'NaPm'],
   },
   {
-    id: 'kakao', emoji: '💬', label: '카카오·다음',
+    id: 'kakao', label: '카카오·다음',
     desc: '카카오톡·카카오 모먼트·다음 추적',
     keys: ['kakao_share_id', 'kakao_chat_id', 'kakao_ref', 'kakao_referer'],
     domainKeys: { domains: ['kakao.com', 'daum.net', 'kakaocorp.com'], keys: ['taid', 'pid'] },
   },
   {
-    id: 'coupang', emoji: '🛍️', label: '쿠팡',
+    id: 'coupang', label: '쿠팡',
     desc: '쿠팡 파트너스·검색·광고 추적',
     keys: ['_xts_', 'wPcid', 'wRef'],
     domainKeys: {
@@ -60,12 +59,12 @@ export const TRACKING_GROUPS: TrackingGroup[] = [
     },
   },
   {
-    id: 'microsoft', emoji: '🟦', label: 'Microsoft·Bing',
+    id: 'microsoft', label: 'Microsoft·Bing',
     desc: 'Bing·Microsoft 광고 클릭 추적',
     keys: ['msclkid'],
   },
   {
-    id: 'other', emoji: '📊', label: '기타 마케팅',
+    id: 'other', label: '기타 마케팅',
     desc: 'X·LinkedIn·Yandex·Mailchimp·Marketo·HubSpot·Branch 등 기타 추적 도구',
     keys: ['igshid', 'twclid', 'li_fat_id', 'yclid', 'piwik_*',
            'mc_eid', 'mc_cid', 'mkt_tok', '_branch_match_id',
@@ -296,7 +295,6 @@ export function buildUrl(parts: ParsedUrl, params: QueryParam[]): string {
 export interface TrackingMatch {
   groupId: string
   groupLabel: string
-  groupEmoji: string
   key: string
   value: string
 }
@@ -311,7 +309,6 @@ export function detectTrackingParams(url: string): TrackingMatch[] {
       matches.push({
         groupId: group.id,
         groupLabel: group.label,
-        groupEmoji: group.emoji,
         key: p.key,
         value: p.value,
       })

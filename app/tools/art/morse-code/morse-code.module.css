@@ -20,7 +20,7 @@
   color: var(--muted); cursor: pointer; font-family: var(--font-sans);
   min-height: 48px;
 }
-.modeActive { background: var(--accent-strong); color: #fff; }
+.modeActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* ── 카드 ── */
 .card {
@@ -29,18 +29,27 @@
 }
 .cardLabel {
   display: block; font-size: 13px; color: var(--muted);
-  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+  letter-spacing: 0.06em; margin-bottom: 12px;
+}
+/* 휴대폰 카드 안쪽 여백 */
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
 }
 
-/* ── 컨트롤(방향·언어) ── */
-/* ⚠️ `1fr`의 최소 크기는 min-content인데 .segBtn이 nowrap이라 '텍스트 → 모스'가 82px을
-      요구했다. 320px에서 첫 트랙이 178px을 먹고 언어 그룹이 카드(오른쪽 296px) 밖 311px까지
-      밀렸다. 트랙이 줄 수 있게 minmax(0,…)을 쓰고, 아주 좁으면 세로로 쌓는다. */
-.ctrlRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-@media (max-width: 400px) { .ctrlRow { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-.ctrlGroup { display: flex; flex-direction: column; gap: 8px; }
-.ctrlLabel { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
+/* ── 컨트롤(방향·언어) + 입력 — 한 카드 ──
+   카드 폭으로 열을 고른다(컨테이너). 좁으면 '방향 [  |  ]' · '언어 [  |  ]' 두 줄(라벨 왼쪽),
+   넓으면 두 묶음을 나란히. ⚠️ 예전 2열(401px~)은 묶음 폭이 157px이라 nowrap인
+   '텍스트 → 모스'·'모스 → 텍스트'(각 89px)가 칸 밖으로 밀려 '모스 → 텍스'로 잘렸다(402px). */
+.inCard { container-type: inline-size; }
+.ctrlRow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container (min-width: 440px) {
+  .ctrlRow { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+}
+.ctrlGroup { display: flex; align-items: center; gap: 10px; }
+.ctrlLabel { flex-shrink: 0; min-width: 32px; font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; }
+.inSec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .segment {
+  flex: 1; min-width: 0;
   display: flex; gap: 4px; background: var(--bg3);
   border: 1px solid var(--border); border-radius: var(--radius-s); padding: 4px;
 }
@@ -51,18 +60,21 @@
   color: var(--muted); cursor: pointer; font-family: var(--font-sans);
   min-height: 40px; white-space: nowrap;
 }
-.segActive { background: var(--accent-strong); color: #fff; }
+.segActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* ── 입출력 ── */
 .ioHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .ioHead .cardLabel { margin-bottom: 0; }
 .miniBtn {
+  position: relative;
   appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 7px;
   padding: 6px 11px; font-size: 14px; font-weight: 700; color: var(--text);
   cursor: pointer; font-family: var(--font-sans);
 }
 .miniBtn:disabled { opacity: 0.4; cursor: default; }
+/* 보이는 크기는 그대로, 누르는 영역만 44px */
+.miniBtn::after { content: ''; position: absolute; inset: -5px 0; }
 .textarea {
   width: 100%; box-sizing: border-box; resize: vertical;
   background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
@@ -113,7 +125,7 @@
 .playBtn {
   flex: 1; appearance: none; -webkit-appearance: none;
   background: var(--accent-strong); border: none; border-radius: 10px;
-  padding: 13px; font-size: 15px; font-weight: 800; color: #fff;
+  padding: 13px; font-size: 15px; font-weight: 800; color: var(--gray-0);
   cursor: pointer; font-family: var(--font-sans); min-height: 50px;
 }
 .playBtn:disabled { opacity: 0.4; cursor: default; }
@@ -188,7 +200,7 @@
   appearance: none; -webkit-appearance: none;
   background: var(--accent-strong); border: none; border-radius: 6px;
   padding: 5px 10px; margin-left: 2px;
-  font-size: 14px; font-weight: 700; color: #fff;
+  font-size: 14px; font-weight: 700; color: var(--gray-0);
   cursor: pointer; font-family: var(--font-sans);
   min-height: 28px;
 }

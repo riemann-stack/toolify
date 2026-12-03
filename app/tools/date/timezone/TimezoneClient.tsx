@@ -229,13 +229,13 @@ export default function TimezoneClient() {
   function shareText(): string {
     if (!baseUtc || !basePartsForOffset) return ''
     const lines: string[] = []
-    lines.push(`📅 시간대 비교`)
+    lines.push(`시간대 비교`)
     orderedIds.forEach(id => {
       const c = CITIES.find(cc => cc.id === id)
       if (!c) return
       const p = partsInZone(baseUtc, c.timeZone)
       const dateOff = dateOffsetLabel(basePartsForOffset.year, basePartsForOffset.month, basePartsForOffset.day, p.year, p.month, p.day)
-      lines.push(`${c.flag} ${c.city} ${formatTime24(p)} ${dateOff ? `(${dateOff})` : ''}`.trim())
+      lines.push(`${c.city} ${formatTime24(p)} ${dateOff ? `(${dateOff})` : ''}`.trim())
     })
     return lines.join('\n')
   }
@@ -285,7 +285,7 @@ export default function TimezoneClient() {
             aria-label="기준 도시"
           >
             {CITIES.map(c => (
-              <option key={c.id} value={c.id}>{c.flag} {c.city} ({c.abbr})</option>
+              <option key={c.id} value={c.id}>{c.city} ({c.abbr})</option>
             ))}
           </select>
           <button
@@ -304,12 +304,12 @@ export default function TimezoneClient() {
         )}
         {dstEdge === 'nonexistent' && baseUtc && (
           <p className={styles.baseWarn} role="alert">
-            ⚠️ 입력한 시각은 {baseCity.city}의 서머타임 시작(시계 1시간 전진)으로 <strong>존재하지 않는 시각</strong>입니다 — {formatLocalInput(baseUtc, baseCity.timeZone).replace('T', ' ')}로 해석해 계산합니다.
+            입력한 시각은 {baseCity.city}의 서머타임 시작(시계 1시간 전진)으로 <strong>존재하지 않는 시각</strong>입니다 — {formatLocalInput(baseUtc, baseCity.timeZone).replace('T', ' ')}로 해석해 계산합니다.
           </p>
         )}
         {dstEdge === 'ambiguous' && (
           <p className={styles.baseWarn} role="alert">
-            ⚠️ 입력한 시각은 서머타임 종료(시계 1시간 후퇴)로 <strong>두 번 존재하는 시각</strong>입니다 — 앞선 시점(서머타임 적용 중)으로 계산합니다.
+            입력한 시각은 서머타임 종료(시계 1시간 후퇴)로 <strong>두 번 존재하는 시각</strong>입니다 — 앞선 시점(서머타임 적용 중)으로 계산합니다.
           </p>
         )}
       </div>
@@ -335,7 +335,6 @@ export default function TimezoneClient() {
               <div key={id} className={`${styles.resCard} ${isBase ? styles.resCardBase : ''} ${bucketCls}`}>
                 <div className={styles.resHead}>
                   <div className={styles.resCity}>
-                    <span className={styles.resFlag}>{c.flag}</span>
                     <span>{c.city}</span>
                   </div>
                   {!isBase && (
@@ -392,7 +391,6 @@ export default function TimezoneClient() {
                     disabled={isSel}
                     onClick={() => addCity(c.id)}
                   >
-                    <span className={styles.cityChipFlag}>{c.flag}</span>
                     <span className={styles.cityChipName}>{c.city}</span>
                     <span className={styles.cityChipOff}>UTC{baseUtc ? formatOffset(offsetMinutes(baseUtc, c.timeZone)) : c.offsetLabel}</span>
                   </button>
@@ -434,7 +432,6 @@ export default function TimezoneClient() {
             return (
               <div key={id} className={styles.cityBar}>
                 <div className={styles.cityBarLabel}>
-                  <span>{c.flag}</span>
                   <span>{c.city}</span>
                 </div>
                 <div className={styles.barTrack}>
@@ -463,7 +460,6 @@ export default function TimezoneClient() {
           {/* 전체 판정 바 — 상단 범례(녹/노/회)가 가리키는 행 */}
           <div className={styles.cityBar} style={{ marginTop: 4 }}>
             <div className={styles.cityBarLabel}>
-              <span>🎯</span>
               <span>전체 판정</span>
             </div>
             <div className={styles.barTrack}>
@@ -528,13 +524,13 @@ export default function TimezoneClient() {
                           const inWork = h >= workStart && h < workEnd
                           return (
                             <span key={id} className={inWork ? styles.cityTimeOk : styles.cityTimeOff}>
-                              {c.flag} {formatTime24(cp)}
+                              {formatTime24(cp)}
                             </span>
                           )
                         })}
                       </div>
                     </div>
-                    <div className={styles.bestSlotMeta}>{run.quality === 'green' ? '🟢' : run.quality === 'yellow' ? '🟡' : `⚪ ${startSlot.greenCount}/${orderedIds.length} 근무`}</div>
+                    <div className={styles.bestSlotMeta}>{run.quality === 'green' ? <><span className={`${styles.slotDot} ${styles.slotDotGreen}`} />전원 근무</> : run.quality === 'yellow' ? <><span className={`${styles.slotDot} ${styles.slotDotYellow}`} />확장 허용</> : `${startSlot.greenCount}/${orderedIds.length} 근무`}</div>
                   </div>
                 )
               })}

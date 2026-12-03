@@ -147,7 +147,6 @@ export function isBelowFitRange(easeCm: number): boolean {
    ───────────────────────────────────────────── */
 export interface BodyPart {
   id: BodyPartId
-  emoji: string
   name: string
   defaultW: number      // 가로 cm (모자·양말은 둘레)
   defaultH: number      // 세로 cm (모자는 높이, 양말은 발 길이)
@@ -168,12 +167,12 @@ export interface BodyPart {
 }
 
 export const BODY_PARTS: BodyPart[] = [
-  { id: 'sweater_body',   emoji: '👕', name: '스웨터 몸통',   defaultW: 50, defaultH: 60, widthMeaning: 'either', note: '앞·뒤판을 따로 떠서 옆선을 봉합하거나(평면), 몸통을 원형으로 한 번에 뜹니다. 아래에서 작업 방식을 고르면 시작 코 수 기준이 바뀝니다.', isCircular: false },
-  { id: 'sweater_sleeve', emoji: '💪', name: '스웨터 소매',   defaultW: 25, defaultH: 55, widthMeaning: 'either', note: '손목은 좁게 시작해 위로 갈수록 넓힙니다. 늘림 분배는 [늘림·실 양] 탭의 세로(단) 모드를 쓰세요.', isCircular: false },
-  { id: 'hat',            emoji: '🎩', name: '모자 (비니)',   defaultW: 56, defaultH: 22, ease: -0.10, widthMeaning: 'circumference', note: '가로 입력은 머리 둘레입니다. 이즈는 둘레에만 적용 — 높이(22cm 안팎)는 그대로 둡니다. 원형 작업 권장.', isCircular: true },
-  { id: 'sock',           emoji: '🧦', name: '양말 발등',     defaultW: 22, defaultH: 25, ease: -0.10, lengthEaseCm: -1, widthMeaning: 'circumference', note: '가로 입력은 발 둘레입니다. 둘레는 발보다 약 10% 작게, 발 길이는 약 1cm만 짧게(Kate Atherley 기준). 원형 4-DPN 또는 매직 루프.', isCircular: true },
-  { id: 'scarf',          emoji: '🧣', name: '스카프',        defaultW: 20, defaultH: 150, widthMeaning: 'width', note: '평직 작업. 양 끝 무늬 통일이 중요.', isCircular: false },
-  { id: 'blanket',        emoji: '🛌', name: '담요',          defaultW: 100, defaultH: 130, widthMeaning: 'width', note: '대형 작품. 색상 블록·모티브 결합 인기. 실 양 충분히 준비.', isCircular: false },
+  { id: 'sweater_body',   name: '스웨터 몸통',   defaultW: 50, defaultH: 60, widthMeaning: 'either', note: '앞·뒤판을 따로 떠서 옆선을 봉합하거나(평면), 몸통을 원형으로 한 번에 뜹니다. 아래에서 작업 방식을 고르면 시작 코 수 기준이 바뀝니다.', isCircular: false },
+  { id: 'sweater_sleeve', name: '스웨터 소매',   defaultW: 25, defaultH: 55, widthMeaning: 'either', note: '손목은 좁게 시작해 위로 갈수록 넓힙니다. 늘림 분배는 [늘림·실 양] 탭의 세로(단) 모드를 쓰세요.', isCircular: false },
+  { id: 'hat',            name: '모자 (비니)',   defaultW: 56, defaultH: 22, ease: -0.10, widthMeaning: 'circumference', note: '가로 입력은 머리 둘레입니다. 이즈는 둘레에만 적용 — 높이(22cm 안팎)는 그대로 둡니다. 원형 작업 권장.', isCircular: true },
+  { id: 'sock',           name: '양말 발등',     defaultW: 22, defaultH: 25, ease: -0.10, lengthEaseCm: -1, widthMeaning: 'circumference', note: '가로 입력은 발 둘레입니다. 둘레는 발보다 약 10% 작게, 발 길이는 약 1cm만 짧게(Kate Atherley 기준). 원형 4-DPN 또는 매직 루프.', isCircular: true },
+  { id: 'scarf',          name: '스카프',        defaultW: 20, defaultH: 150, widthMeaning: 'width', note: '평직 작업. 양 끝 무늬 통일이 중요.', isCircular: false },
+  { id: 'blanket',        name: '담요',          defaultW: 100, defaultH: 130, widthMeaning: 'width', note: '대형 작품. 색상 블록·모티브 결합 인기. 실 양 충분히 준비.', isCircular: false },
 ]
 
 /**
@@ -387,9 +386,9 @@ export function convertPattern(input: PatternConversionInput): PatternConversion
   /* 바늘 코칭 — 내 게이지가 헐거우면(코 적음) 작은 바늘로 */
   let needleAdvice = '✓ 패턴 게이지와 거의 일치 — 바늘 호수 그대로 진행'
   if (stsDeltaPct < -8) {
-    needleAdvice = '🔼 내 게이지가 헐거움 (코 수 ↓) — 한 호수 작은 바늘 권장'
+    needleAdvice = '▲ 내 게이지가 헐거움 (코 수 ↓) — 한 호수 작은 바늘 권장'
   } else if (stsDeltaPct > 8) {
-    needleAdvice = '🔽 내 게이지가 빽빽함 (코 수 ↑) — 한 호수 큰 바늘 권장'
+    needleAdvice = '▼ 내 게이지가 빽빽함 (코 수 ↑) — 한 호수 큰 바늘 권장'
   }
 
   /* 비율 경고 — 코와 단 게이지 차이 % 격차가 큰 경우 */
@@ -819,14 +818,14 @@ export function projectLabelById(id: ProjectId): string {
   }
 }
 
-export const PROJECTS: { id: ProjectId; emoji: string; label: string; sizeRequired: boolean }[] = [
-  { id: 'sweater',  emoji: '👕', label: '스웨터',   sizeRequired: true },
-  { id: 'cardigan', emoji: '🧥', label: '가디건',   sizeRequired: true },
-  { id: 'hat',      emoji: '🎩', label: '모자',     sizeRequired: false },
-  { id: 'sock',     emoji: '🧦', label: '양말',     sizeRequired: false },
-  { id: 'scarf',    emoji: '🧣', label: '스카프',   sizeRequired: false },
-  { id: 'blanket',  emoji: '🛌', label: '담요',     sizeRequired: false },
-  { id: 'baby',     emoji: '👶', label: '아기 옷',  sizeRequired: false },
+export const PROJECTS: { id: ProjectId; label: string; sizeRequired: boolean }[] = [
+  { id: 'sweater',  label: '스웨터',   sizeRequired: true },
+  { id: 'cardigan', label: '가디건',   sizeRequired: true },
+  { id: 'hat',      label: '모자',     sizeRequired: false },
+  { id: 'sock',     label: '양말',     sizeRequired: false },
+  { id: 'scarf',    label: '스카프',   sizeRequired: false },
+  { id: 'blanket',  label: '담요',     sizeRequired: false },
+  { id: 'baby',     label: '아기 옷',  sizeRequired: false },
 ]
 
 /* ─────────────────────────────────────────────

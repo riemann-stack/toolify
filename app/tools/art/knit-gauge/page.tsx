@@ -162,13 +162,15 @@ export default function KnitGaugePage() {
       />
 
       {/* 면책 박스 */}
+
+      <KnitGaugeClient />
+
+      {/* 어림 계산 안내는 계산기 아래 — 위에 두면 휴대폰 첫 화면에서 입력칸이 약 180px 밀린다 */}
       <Callout tone="warn">
         본 도구는 표준 게이지·사이즈 기반 <strong>어림 계산</strong>입니다. 실 종류·블로킹 후 변화·개인 손 텐션에 따라 결과가 달라집니다.
         실제 작업은 반드시 <strong>게이지 스와치를 떠서 측정한 실제 게이지</strong>로 작업하세요.
         분야별 안전 안내는 <Link href="/disclaimer#art">면책조항</Link> 참고.
       </Callout>
-
-      <KnitGaugeClient />
 
       <GuideDivider />
 
@@ -201,10 +203,10 @@ export default function KnitGaugePage() {
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 640 }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border)' }}>
-              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>계산</th>
-              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>공식</th>
-              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>예시 입력</th>
-              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 12 }}>도구 결과</th>
+              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>계산</th>
+              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>공식</th>
+              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>예시 입력</th>
+              <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>도구 결과</th>
             </tr>
           </thead>
           <tbody>
@@ -265,11 +267,11 @@ export default function KnitGaugePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 600 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>CYC</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>공식 이름</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>실 종류 (CYC 원문)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>코 수 / 4in(10cm)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>바늘 mm</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>CYC</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>공식 이름</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>실 종류 (CYC 원문)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>코 수 / 4in(10cm)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>바늘 mm</th>
               </tr>
             </thead>
             <tbody>
@@ -303,7 +305,7 @@ export default function KnitGaugePage() {
           </p>
           <p>CYC는 &quot;Size 8&quot; 신설을 예고해 두었지만 2026년 8월 현재 공개 표는 0~7까지이고 8번의 게이지·바늘 수치는 아직 공표되지 않았습니다.</p>
         </Callout>
-        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)', lineHeight: 1.9 }}>
+        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--muted)', lineHeight: 1.9 }}>
           <li>CYC 스스로 이 표를 <strong>&quot;GUIDELINES ONLY&quot;</strong>(가장 흔히 쓰이는 게이지·바늘을 모은 것)로 규정합니다. 규격이 아니라 안내값입니다.</li>
           <li>0번 레이스는 CYC가 <strong>&quot;게이지 범위를 정하기 어렵다&quot;</strong>고 각주로 밝혀 두었습니다 — 반드시 패턴에 적힌 게이지를 따르세요.</li>
           <li>코바늘 게이지는 <strong>별도 규정</strong>이며 값이 완전히 다릅니다. 같은 4번 Medium이 대바늘 16–20코, 코바늘(짧은뜨기) 11–14코입니다.</li>
@@ -337,11 +339,11 @@ export default function KnitGaugePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>사이즈</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>가슴(cm)</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>길이</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>소매</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>어깨</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>사이즈</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>가슴(cm)</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>길이</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>소매</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>어깨</th>
               </tr>
             </thead>
             <tbody>
@@ -370,11 +372,11 @@ export default function KnitGaugePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>사이즈</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>가슴(cm)</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>길이</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>소매</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>어깨</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>사이즈</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>가슴(cm)</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>길이</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>소매</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>어깨</th>
               </tr>
             </thead>
             <tbody>
@@ -401,11 +403,11 @@ export default function KnitGaugePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>사이즈</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>가슴(cm)</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>길이</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>소매</th>
-                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>어깨</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>사이즈</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>가슴(cm)</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>길이</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>소매</th>
+                <th scope="col" style={{ padding: '6px 8px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>어깨</th>
               </tr>
             </thead>
             <tbody>
@@ -446,9 +448,9 @@ export default function KnitGaugePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>핏 (CYC 명칭)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>여유분</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>설명</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>핏 (CYC 명칭)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>여유분</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>설명</th>
               </tr>
             </thead>
             <tbody>
@@ -468,7 +470,7 @@ export default function KnitGaugePage() {
             </tbody>
           </table>
         </div>
-        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)', lineHeight: 1.9 }}>
+        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--muted)', lineHeight: 1.9 }}>
           <li>세 번째 구간의 CYC 정식 명칭은 <strong>Classic fit</strong>입니다. 흔히 보이는 &quot;standard fit&quot;은 CYC 문서에 없는 표현입니다.</li>
           <li>CYC가 대표값만 제시해 <strong>−5~0cm, 0~+5cm는 어느 등급에도 속하지 않는 공백</strong>입니다. 그 값을 써도 되지만 CYC 구간명은 붙지 않습니다.</li>
           <li>CYC 원문은 이 표를 <strong>&quot;simply guidelines&quot;</strong>(단순 가이드라인)라고 못 박습니다. 규정이 아닙니다.</li>
@@ -511,14 +513,14 @@ export default function KnitGaugePage() {
         </p>
         <div className="tableScroll" style={{ marginTop: 12 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 460 }}>
-            <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 11, color: 'var(--muted)', paddingBottom: 8 }}>
+            <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingBottom: 8 }}>
               참고: Lion Brand 공식 작품별 소요량 (전부 야드 표기, 1야드 ≈ 0.91m)
             </caption>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>작품</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>실 굵기</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--muted)', fontSize: 11 }}>권장 길이</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>작품</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>실 굵기</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>권장 길이</th>
               </tr>
             </thead>
             <tbody>
@@ -546,16 +548,16 @@ export default function KnitGaugePage() {
 
         <div className="tableScroll" style={{ marginTop: 14 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 560 }}>
-            <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 11, color: 'var(--muted)', paddingBottom: 8 }}>
+            <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingBottom: 8 }}>
               스웨터·카디건 소요 길이 교차 확인 (Interweave 공개 표 · 매끈한 실 + 무늬 없거나 가벼운 무늬 기준)
             </caption>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>대상</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>Fingering (1)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>Sport (2)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>Worsted (4)</th>
-                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 11 }}>Bulky (5)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>대상</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>Fingering (1)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>Sport (2)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>Worsted (4)</th>
+                <th scope="col" style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontSize: 13 }}>Bulky (5)</th>
               </tr>
             </thead>
             <tbody>
@@ -577,7 +579,7 @@ export default function KnitGaugePage() {
             </tbody>
           </table>
         </div>
-        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--muted)', lineHeight: 1.9 }}>
+        <ul style={{ margin: '12px 0 0', paddingLeft: 18, fontSize: 13, color: 'var(--muted)', lineHeight: 1.9 }}>
           <li><strong>카디건은 풀오버 값에 +5%</strong>(앞단·단추밴드 몫). 흔히 도는 &quot;10~20% 더&quot;는 1차 출처를 찾지 못했습니다 — 확인된 출판사 수치는 +5%뿐이라 <strong>본 도구의 가디건 추정치도 스웨터 값에 +5%</strong>를 적용합니다.</li>
           <li>전면 케이블처럼 무늬가 무겁거나 오버사이즈면 <strong>375~550m</strong>를 더 잡으라고 안내합니다. 2색 이상 배색은 뒤로 건너가는 실 때문에 더 늘어납니다.</li>
           <li>같은 무게라도 길이는 크게 다릅니다 — Lion Brand는 같은 worsted 굵기라도 <strong>8온스당 최대 100야드</strong>까지 차이가 날 수 있다고 밝히며, 패턴에 야드가 없어 무게에 의존해야 할 때는 오차 여유를 훨씬 크게 두라고 안내합니다.</li>
@@ -599,23 +601,20 @@ export default function KnitGaugePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/art/paint-mix" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>🎨</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>물감·잉크 혼합 비율</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             색 시뮬레이터 + 컬러 매칭
           </p>
         </Link>
         <Link href="/tools/unit/converter" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>📐</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>단위 변환기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             cm·인치·g·온스 환산
           </p>
         </Link>
         <Link href="/tools/art/golden-ratio" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>🌀</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>황금 비율 계산기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             φ = 1.618 디자인 비율
           </p>
         </Link>

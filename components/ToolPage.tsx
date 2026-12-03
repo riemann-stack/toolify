@@ -36,6 +36,7 @@ import SourceNotes from './SourceNotes'
 import RelatedTools, { defaultRelated, isRegisteredTool, type RelatedItem } from './RelatedTools'
 import NextTools from './NextTools'
 import SaveResultBar from './SaveResultBar'
+import ResultPeek from './ResultPeek'
 import Disclaimer from './Disclaimer'
 import Faq from './Faq'
 import AdSlot from './AdSlot'
@@ -354,6 +355,8 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
         {head}
         {needByline && meta && <ToolByline meta={meta} refsAnchor={hasRefs} className={styles.tpByline} />}
         {tool.length > 0 && <div className={styles.tpTool} data-tool-region="">{tool}</div>}
+        {/* 휴대폰 '결과 보기' 띠 — 레일 미니 결과가 없는 폭에서, 결과가 화면 아래 밖에 있을 때만(components/ResultPeek) */}
+        {tool.length > 0 && railResult && <ResultPeek label={resultLabel ?? '계산 결과'} railMedia={width === 880 ? RAIL_MEDIA.wide : RAIL_MEDIA.standard} />}
         {tool.length > 0 && saveBar && <SaveResultBar href={slug} toolName={toolName} />}
         {tool.length > 0 && <NextTools items={nextItems} />}
         {/* 광고① 결과 블록 아래 — slotId(lib/ads AD_SLOTS)가 비어 있으면 프로덕션에서 아무것도 그리지 않는다 */}

@@ -9,9 +9,16 @@ import {
   type KvTypeId, type ModelSpec, type FitLevel,
 } from './llmVramData'
 import s from './llm-vram.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const fmtGB = (n: number, d = 1) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
 const fmtCtx = (c: number) => (c >= 1024 ? `${Math.round(c / 1024)}K` : String(c))
+
+/* 모델 버튼은 한 줄 — 칸에 안 드는 긴 이름만 줄인다(전체 이름은 버튼 아래 설명 줄에) */
+const SHORT_NAME: Record<string, string> = {
+  'dsr1-qwen-14b': 'DeepSeek-R1 14B',
+  'dsr1-qwen-32b': 'DeepSeek-R1 32B',
+}
 
 const FIT_LABEL: Record<FitLevel, { text: string; cls: string }> = {
   ok: { text: '여유', cls: 'fitOk' },
@@ -73,24 +80,26 @@ export default function LlmVramClient() {
       {/* 모델 선택 */}
       <div className={s.card}>
         <p className={s.groupLabel}>모델</p>
+        {/* 한 줄 버튼 격자 + 고른 모델의 전체 이름·파라미터 한 줄 (예전엔 이름+파라미터 두 줄 카드 14장, 휴대폰 약 520px) */}
         <div className={s.modelGrid} role="group" aria-label="모델 선택">
           {MODELS.map((m) => (
             <button key={m.id} type="button"
               className={`${s.modelBtn} ${m.id === modelId ? s.on : ''}`}
               aria-pressed={m.id === modelId}
               onClick={() => { setModelId(m.id); if (ctx > m.maxCtx) setCtx(m.maxCtx) }}>
-              <span className={s.modelName}>{m.name}</span>
-              <span className={s.modelMeta}>{m.paramsB}B{m.tag ? ` · ${m.tag}` : ''}</span>
+              {SHORT_NAME[m.id] ?? m.name}
             </button>
           ))}
           <button type="button"
             className={`${s.modelBtn} ${isCustom ? s.on : ''}`}
             aria-pressed={isCustom}
             onClick={() => setModelId('custom')}>
-            <span className={s.modelName}>직접 입력</span>
-            <span className={s.modelMeta}>파라미터·레이어</span>
+            직접 입력
           </button>
         </div>
+        <p className={s.modelMeta}>
+          {isCustom ? '파라미터·레이어·KV 헤드·head_dim 직접 입력' : `${model.name} · ${model.paramsB}B${model.tag ? ` · ${model.tag}` : ''}`}
+        </p>
 
         {isCustom && (
           <div className={s.customGrid}>
@@ -112,7 +121,7 @@ export default function LlmVramClient() {
 
         {/* 양자화 */}
         <p className={s.groupLabel} style={{ marginTop: 14 }}>양자화 (GGUF)</p>
-        <div className={s.quantRow} role="group" aria-label="양자화 선택">
+        <div className={`${s.quantRow} ${s.quantGrid}`} role="group" aria-label="양자화 선택">
           {QUANTS.map((q) => (
             <button key={q.id} type="button"
               className={`${s.pill} ${q.id === quantId ? s.on : ''}`}
@@ -128,7 +137,7 @@ export default function LlmVramClient() {
         <div className={s.ctxRow}>
           <div>
             <p className={s.groupLabel}>컨텍스트 길이</p>
-            <div className={s.quantRow} role="group" aria-label="컨텍스트 길이 선택">
+            <div className={`${s.quantRow} ${s.ctxGrid}`} role="group" aria-label="컨텍스트 길이 선택">
               {CTX_OPTIONS.map((c) => (
                 <button key={c} type="button"
                   className={`${s.pill} ${c === ctx ? s.on : ''} ${c > model.maxCtx ? s.pillOff : ''}`}
@@ -140,7 +149,7 @@ export default function LlmVramClient() {
               ))}
             </div>
             {effCtx > model.nativeCtx && (
-              <p className={s.groupNote}>⚠️ 네이티브 {fmtCtx(model.nativeCtx)} 초과 — YaRN 등 컨텍스트 확장 설정이 필요해요.</p>
+              <p className={s.groupNote}>네이티브 {fmtCtx(model.nativeCtx)} 초과 — YaRN 등 컨텍스트 확장 설정이 필요해요.</p>
             )}
           </div>
           <div>
@@ -160,34 +169,36 @@ export default function LlmVramClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{model.name} · {quant.id} · {fmtCtx(effCtx)} 컨텍스트</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={fmtGB(result.totalGB)} /><span className={s.heroUnit}>GB</span>
-            </p>
-            <p className={s.resultSub}>
-              가중치 {fmtGB(result.weightsGB)} + KV 캐시 {fmtGB(result.kvGB)} + 오버헤드 약 {fmtGB(result.overheadGB)}GB
-            </p>
-            <div className={s.stack} aria-hidden>
-              <div className={s.stackSeg} style={{ width: `${pct(result.weightsGB)}%`, background: 'var(--accent)' }} />
-              <div className={s.stackSeg} style={{ width: `${pct(result.kvGB)}%`, background: 'var(--cat-health)' }} />
-              <div className={s.stackSeg} style={{ width: `${pct(result.overheadGB)}%`, background: 'var(--border-hover)' }} />
-            </div>
-            <div className={s.legend}>
-              <span><i className={s.dot} style={{ background: 'var(--accent)' }} />가중치</span>
-              <span><i className={s.dot} style={{ background: 'var(--cat-health)' }} />KV 캐시</span>
-              <span><i className={s.dot} style={{ background: 'var(--border-hover)' }} />오버헤드(관행)</span>
-            </div>
-            {model.swa && (
-              <p className={s.swaNote}>Gemma 3는 슬라이딩 윈도 어텐션이라 KV 캐시가 일반 공식보다 훨씬 작게 계산됐어요 (llama.cpp iSWA 기준).</p>
-            )}
-          </>
-        ) : (
-          <p className={s.emptyNote}>모델 스펙을 입력하면 필요 VRAM을 계산해요.</p>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{model.name} · {quant.id} · {fmtCtx(effCtx)} 컨텍스트</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={fmtGB(result.totalGB)} /><span className={s.heroUnit}>GB</span>
+              </p>
+              <p className={s.resultSub}>
+                가중치 {fmtGB(result.weightsGB)} + KV 캐시 {fmtGB(result.kvGB)} + 오버헤드 약 {fmtGB(result.overheadGB)}GB
+              </p>
+              <div className={s.stack} aria-hidden>
+                <div className={s.stackSeg} style={{ width: `${pct(result.weightsGB)}%`, background: 'var(--accent)' }} />
+                <div className={s.stackSeg} style={{ width: `${pct(result.kvGB)}%`, background: 'var(--cat-health)' }} />
+                <div className={s.stackSeg} style={{ width: `${pct(result.overheadGB)}%`, background: 'var(--border-hover)' }} />
+              </div>
+              <div className={s.legend}>
+                <span><i className={s.dot} style={{ background: 'var(--accent)' }} />가중치</span>
+                <span><i className={s.dot} style={{ background: 'var(--cat-health)' }} />KV 캐시</span>
+                <span><i className={s.dot} style={{ background: 'var(--border-hover)' }} />오버헤드(관행)</span>
+              </div>
+              {model.swa && (
+                <p className={s.swaNote}>Gemma 3는 슬라이딩 윈도 어텐션이라 KV 캐시가 일반 공식보다 훨씬 작게 계산됐어요 (llama.cpp iSWA 기준).</p>
+              )}
+            </>
+          ) : (
+            <p className={s.emptyNote}>모델 스펙을 입력하면 필요 VRAM을 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* GPU 판정 */}
       <div className={s.card}>
@@ -209,7 +220,7 @@ export default function LlmVramClient() {
           <p className={s.fitLine}>
             필요 {fmtGB(result.totalGB)}GB / 가용 {fmtGB(gpuDecGb)}GB ({gpu.id === 'mac' ? fmtGB(gpuGb) : gpuGb}GiB) →{' '}
             <strong className={s[FIT_LABEL[fit].cls]}>
-              {fit === 'ok' ? '✅ 여유 있게 구동 가능' : fit === 'tight' ? '⚠️ 빠듯함 — 컨텍스트·KV 축소 권장' : '❌ 초과 — 더 작은 양자화·모델 필요'}
+              {fit === 'ok' ? '✓ 여유 있게 구동 가능' : fit === 'tight' ? '빠듯함 — 컨텍스트·KV 축소 권장' : '✕ 초과 — 더 작은 양자화·모델 필요'}
             </strong>
           </p>
         )}

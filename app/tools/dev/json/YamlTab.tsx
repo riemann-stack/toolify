@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import s from './yamlJson.module.css'
+import UiIcon from '@/components/UiIcon'
 import {
   EXAMPLES, CATEGORIES, INDENT_OPTIONS,
   type Direction, type IndentId, type CategoryId, type Example,
@@ -48,6 +49,8 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
   const [indent, setIndent] = useState<IndentId>('2')
   const [jsonCompact, setJsonCompact] = useState<boolean>(false)
   const [sortKeys, setSortKeys] = useState<boolean>(false)
+  /* 옵션 접는 칸 — 저장된 옵션이 기본값과 다르면 펼쳐 둔다 */
+  const [optsOpen, setOptsOpen] = useState<boolean>(false)
 
   /* ═══ 검증 탭 (독립 입력) ═══ */
   const [validateInput, setValidateInput] = useState<string>('')
@@ -72,6 +75,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
           if (typeof j.jsonCompact === 'boolean') setJsonCompact(j.jsonCompact)
           if (typeof j.sortKeys === 'boolean') setSortKeys(j.sortKeys)
           if (typeof j.validateInput === 'string') setValidateInput(j.validateInput)
+          if ((DIRECTIONS.includes(j.direction) && j.direction !== 'auto') || (INDENT_OPTIONS.some((o) => o.id === j.indent) && j.indent !== '2') || j.jsonCompact === true || j.sortKeys === true) setOptsOpen(true)
         }
       } catch {}
     }
@@ -95,7 +99,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
   /* ═══ 입력 길이 제한 ═══ */
   const onInputChange = (val: string) => {
     if (byteLength(val) > MAX_INPUT_BYTES) {
-      setToast('⚠️ 500KB 초과 — 추가 입력 차단')
+      setToast('500KB 초과 — 추가 입력 차단')
       setTimeout(() => setToast(''), 3000)
       let cut = val
       while (byteLength(cut) > MAX_INPUT_BYTES) cut = cut.slice(0, Math.floor(cut.length * 0.95))
@@ -212,59 +216,69 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
       {/* ═════════════ 하위 탭 1: 변환 ═════════════ */}
       {tab === 'convert' && (
         <>
-          {/* 옵션 행 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>옵션</span>
-
-            <div className={s.optBlock}>
-              <span className={s.optTitle}>방향</span>
-              <div className={s.optBtnRow}>
-                <button type="button" aria-pressed={direction === 'auto'} className={`${s.optBtn} ${direction === 'auto' ? s.optBtnActive : ''}`} onClick={() => setDirection('auto')}>
-                  자동 감지
-                </button>
-                <button type="button" aria-pressed={direction === 'y2j'} className={`${s.optBtn} ${direction === 'y2j' ? s.optBtnActive : ''}`} onClick={() => setDirection('y2j')}>
-                  YAML → JSON
-                </button>
-                <button type="button" aria-pressed={direction === 'j2y'} className={`${s.optBtn} ${direction === 'j2y' ? s.optBtnActive : ''}`} onClick={() => setDirection('j2y')}>
-                  JSON → YAML
-                </button>
-              </div>
-            </div>
-
-            <div className={s.optBlock}>
-              <span className={s.optTitle}>들여쓰기</span>
-              <div className={s.optBtnRow}>
-                {INDENT_OPTIONS.map((o) => (
-                  <button
-                    key={o.id}
-                    type="button"
-                    aria-pressed={indent === o.id}
-                    className={`${s.optBtn} ${indent === o.id ? s.optBtnActive : ''}`}
-                    onClick={() => setIndent(o.id)}
-                  >
-                    {o.label}
+          {/* 옵션 — 접는 칸, 요약에 지금 값(입력 위에 카드 한 장으로 펼쳐 있던 것) */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">옵션</span>
+              <span className="ui-optsV">
+                <b>{direction === 'auto' ? '자동 감지' : direction === 'y2j' ? 'YAML → JSON' : 'JSON → YAML'}</b>
+                {' · '}들여쓰기 <b>{indent === 'tab' ? 'Tab' : `${indent} spaces`}</b>
+                {' · '}<b>{jsonCompact ? 'Compact' : 'Pretty'}</b>
+                {sortKeys && <>{' · '}<b>키 정렬</b></>}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.optBlock}>
+                <span className={s.optTitle}>방향</span>
+                <div className={s.optBtnRow}>
+                  <button type="button" aria-pressed={direction === 'auto'} className={`${s.optBtn} ${direction === 'auto' ? s.optBtnActive : ''}`} onClick={() => setDirection('auto')}>
+                    자동 감지
                   </button>
-                ))}
+                  <button type="button" aria-pressed={direction === 'y2j'} className={`${s.optBtn} ${direction === 'y2j' ? s.optBtnActive : ''}`} onClick={() => setDirection('y2j')}>
+                    YAML → JSON
+                  </button>
+                  <button type="button" aria-pressed={direction === 'j2y'} className={`${s.optBtn} ${direction === 'j2y' ? s.optBtnActive : ''}`} onClick={() => setDirection('j2y')}>
+                    JSON → YAML
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className={s.optBlock}>
-              <span className={s.optTitle}>JSON 출력</span>
-              <div className={s.optBtnRow}>
-                <button type="button" aria-pressed={!jsonCompact} className={`${s.optBtn} ${!jsonCompact ? s.optBtnActive : ''}`} onClick={() => setJsonCompact(false)}>
-                  Pretty (들여쓰기)
-                </button>
-                <button type="button" aria-pressed={jsonCompact} className={`${s.optBtn} ${jsonCompact ? s.optBtnActive : ''}`} onClick={() => setJsonCompact(true)}>
-                  Compact (한 줄)
-                </button>
+              <div className={s.optBlock}>
+                <span className={s.optTitle}>들여쓰기</span>
+                <div className={s.optBtnRow}>
+                  {INDENT_OPTIONS.map((o) => (
+                    <button
+                      key={o.id}
+                      type="button"
+                      aria-pressed={indent === o.id}
+                      className={`${s.optBtn} ${indent === o.id ? s.optBtnActive : ''}`}
+                      onClick={() => setIndent(o.id)}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <label className={s.checkLabel}>
-              <input type="checkbox" checked={sortKeys} onChange={(e) => setSortKeys(e.target.checked)} />
-              <span>키 알파벳 순 정렬</span>
-            </label>
-          </div>
+              <div className={s.optBlock}>
+                <span className={s.optTitle}>JSON 출력</span>
+                <div className={s.optBtnRow}>
+                  <button type="button" aria-pressed={!jsonCompact} className={`${s.optBtn} ${!jsonCompact ? s.optBtnActive : ''}`} onClick={() => setJsonCompact(false)}>
+                    Pretty (들여쓰기)
+                  </button>
+                  <button type="button" aria-pressed={jsonCompact} className={`${s.optBtn} ${jsonCompact ? s.optBtnActive : ''}`} onClick={() => setJsonCompact(true)}>
+                    Compact (한 줄)
+                  </button>
+                </div>
+              </div>
+
+              <label className={s.checkLabel}>
+                <input type="checkbox" checked={sortKeys} onChange={(e) => setSortKeys(e.target.checked)} />
+                <span>키 알파벳 순 정렬</span>
+              </label>
+            </div>
+          </details>
 
           {/* 좌우 분할 입출력 */}
           <div className={s.splitGrid}>
@@ -274,7 +288,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                 <label className={s.paneLabel} htmlFor="yaml-json-input">입력</label>
                 <div className={s.paneActions}>
                   <span className={s.paneStat}>{formatBytes(inputBytes)}</span>
-                  <button className={s.smBtn} onClick={() => setInput('')} disabled={!input} aria-label="입력 지우기">🗑️</button>
+                  <button className={s.smBtn} onClick={() => setInput('')} disabled={!input} aria-label="입력 지우기">지우기</button>
                 </div>
               </div>
               <textarea
@@ -282,15 +296,15 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                 value={input}
                 onChange={(e) => onInputChange(e.target.value)}
                 placeholder="YAML 또는 JSON 붙여넣기..."
-                className={s.textarea}
+                className={`${s.textarea} ${s.inputTa}`}
                 spellCheck={false}
               />
               <p className={s.detectInfo}>
                 자동 감지: <strong>{
-                  detectedFormat === 'json' ? '🟩 JSON' :
-                  detectedFormat === 'yaml' ? '🟦 YAML' :
-                  detectedFormat === 'ambiguous' ? '🟧 모호 (JSON 먼저, 실패 시 YAML)' :
-                  '⚪ 빈 입력'
+                  detectedFormat === 'json' ? 'JSON' :
+                  detectedFormat === 'yaml' ? 'YAML' :
+                  detectedFormat === 'ambiguous' ? '모호 (JSON 먼저, 실패 시 YAML)' :
+                  '빈 입력'
                 }</strong>
                 {(resolvedDirection ?? actualDirection) && <> · 변환: <strong>{(resolvedDirection ?? actualDirection) === 'y2j' ? 'YAML → JSON' : 'JSON → YAML'}</strong></>}
               </p>
@@ -307,10 +321,10 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                     <span className={s.paneStat}>{fmtMs(convertResult.stats.ms)}</span>
                   )}
                   <button className={s.smBtn} onClick={() => copy('result', convertResult?.result || '')} disabled={!convertResult?.success} aria-label="결과 복사">
-                    {copiedKey === 'result' ? '✓' : '📋'}
+                    {copiedKey === 'result' ? '복사됨' : '복사'}
                   </button>
                   <button className={s.smBtn} onClick={download} disabled={!convertResult?.success} aria-label="파일로 저장">
-                    💾
+                    저장
                   </button>
                 </div>
               </div>
@@ -333,7 +347,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
           {/* 오류 표시 */}
           {convertResult && !convertResult.success && (
             <div className={s.errorBox} role="status">
-              ❌ <strong>변환 오류</strong>: {convertResult.error}
+              ✕ <strong>변환 오류</strong>: {convertResult.error}
               {convertResult.errorLine && (
                 <span className={s.errorPos}> (줄 {convertResult.errorLine}{convertResult.errorCol ? `, 열 ${convertResult.errorCol}` : ''})</span>
               )}
@@ -346,7 +360,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
           {/* 손실 경고 */}
           {convertResult?.warnings && convertResult.warnings.length > 0 && (
             <div className={s.warnBox}>
-              <p className={s.warnTitle}>⚠️ 변환 시 손실 정보</p>
+              <p className={s.warnTitle}>변환 시 손실 정보</p>
               <ul className={s.warnList}>
                 {convertResult.warnings.map((w, i) => <li key={i}>{w}</li>)}
               </ul>
@@ -368,7 +382,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
               value={validateInput}
               onChange={(e) => setValidateInput(e.target.value)}
               placeholder="검증할 YAML 또는 JSON 붙여넣기..."
-              className={s.textarea}
+              className={`${s.textarea} ${s.inputTa}`}
               rows={10}
               spellCheck={false}
             />
@@ -383,12 +397,12 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                     validation.detectedAs === 'yaml' ? s.badgeYaml :
                     validation.detectedAs === 'invalid' ? s.badgeInvalid : s.badgeEmpty
                   }`}>
-                    {validation.detectedAs === 'json' ? '🟩 JSON' :
-                     validation.detectedAs === 'yaml' ? '🟦 YAML' :
-                     validation.detectedAs === 'invalid' ? '🟥 오류' : '⚪ 빈 입력'}
+                    {validation.detectedAs === 'json' ? 'JSON' :
+                     validation.detectedAs === 'yaml' ? 'YAML' :
+                     validation.detectedAs === 'invalid' ? '오류' : '빈 입력'}
                   </span>
                   <span className={validation.valid ? s.validOk : s.validFail} role="status">
-                    {validation.valid ? '✅ 유효' : '❌ 오류'}
+                    {validation.valid ? '✓ 유효' : '✕ 오류'}
                   </span>
                 </div>
 
@@ -402,7 +416,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                 )}
 
                 {validation.note && (
-                  <p className={s.statText} style={{ marginTop: 10 }}>ℹ️ {validation.note}</p>
+                  <p className={s.statText} style={{ marginTop: 10 }}>{validation.note}</p>
                 )}
 
                 {validation.valid && validation.stats && (
@@ -457,7 +471,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
                   className={`${s.categoryBtn} ${filter === c.id ? s.categoryBtnActive : ''}`}
                   onClick={() => setFilter(c.id as CategoryId | 'all')}
                 >
-                  {c.emoji} {c.label}
+                  {c.label}
                 </button>
               ))}
             </div>
@@ -467,7 +481,7 @@ export default function YamlTab({ seedInput, onSeedApplied }: YamlTabProps = {})
             {filteredExamples.map((ex) => (
               <div key={ex.id} className={s.exampleCard}>
                 <div className={s.exampleHeader}>
-                  <p className={s.exampleName}>{ex.emoji} {ex.name}</p>
+                  <p className={s.exampleName}>{ex.name}</p>
                   <span className={`${s.formatBadge} ${ex.format === 'json' ? s.badgeJson : s.badgeYaml}`}>
                     {ex.format.toUpperCase()}
                   </span>

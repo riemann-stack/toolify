@@ -41,7 +41,7 @@ const REQ_80 = requiredPace(80 * 60, MID_RES.stationTotalSec, MID.roxzoneSec)
 // 스테이션을 합계 5분 줄였을 때 같은 80분 목표에 필요한 페이스
 const REQ_80_FAST = requiredPace(80 * 60, MID_RES.stationTotalSec - 300, MID.roxzoneSec)
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TDN: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }
 
 const FAQ_LD = [
@@ -129,9 +129,9 @@ export default function HyroxPage() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 420 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>순서</th>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>스테이션</th>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>규격</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>순서</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>스테이션</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>규격</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -257,9 +257,9 @@ export default function HyroxPage() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 420 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>대회</th>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>일정 · 장소</th>
-                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>규모</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>대회</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>일정 · 장소</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>규모</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -301,16 +301,15 @@ export default function HyroxPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스 ↔ 완주 시간 환산' },
-              { href: '/tools/sports/vo2max', icon: '🫁', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
-              { href: '/tools/sports/interval-training', icon: '🏃‍♂️', name: '인터벌 훈련 계산기', desc: '런 스피드 강화' },
-              { href: '/tools/sports/one-rm', icon: '🏋️', name: '1RM 계산기', desc: '근력 훈련 최대 중량' },
+              { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스 ↔ 완주 시간 환산' },
+              { href: '/tools/sports/vo2max', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
+              { href: '/tools/sports/interval-training', name: '인터벌 훈련 계산기', desc: '런 스피드 강화' },
+              { href: '/tools/sports/one-rm', name: '1RM 계산기', desc: '근력 훈련 최대 중량' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

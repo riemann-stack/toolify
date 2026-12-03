@@ -24,10 +24,10 @@ export const metadata = buildMetadata({
   ],
 })
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const ROW: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
-const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 12 }
+const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 13 }
 const codeStyle: React.CSSProperties = {
   background: 'var(--bg3)',
   padding: '2px 6px',
@@ -35,7 +35,7 @@ const codeStyle: React.CSSProperties = {
   fontFamily: 'var(--font-mono)',
   fontSize: '13px',
 }
-const PRE: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 'var(--radius-xs)', fontSize: 12, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-mono)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
+const PRE: React.CSSProperties = { background: 'var(--bg2)', padding: '8px 12px', borderRadius: 'var(--radius-xs)', fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-mono)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
 
 const FAQ_LD = [
   {
@@ -64,7 +64,7 @@ const FAQ_LD = [
   },
   {
     q: 'u flag가 왜 필요한가요?',
-    a: 'u flag가 없으면 JS 정규식은 문자열을 UTF-16 코드 단위로 봅니다. 그래서 이모지처럼 기본 다국어 평면(BMP) 밖 문자는 <code>.</code> 하나에 매치되지 않고(😀는 코드 단위 2개), <code>\\p{L}</code>은 유니코드 속성이 아니라 글자 <code>p{L}</code>로 해석돼 <strong>오류 없이 엉뚱한 결과</strong>가 나옵니다. u를 켜면 <code>\\p{L}</code>(모든 문자), <code>\\p{N}</code>(숫자), <code>\\p{Script=Hangul}</code>(한글 문자 체계), <code>\\p{Extended_Pictographic}</code>(그림 이모지)를 쓸 수 있습니다. 대신 u 모드는 문법이 엄격해 <code>\\-</code> 같은 불필요한 이스케이프를 오류로 처리합니다.',
+    a: 'u flag가 없으면 JS 정규식은 문자열을 UTF-16 코드 단위로 봅니다. 그래서 이모지처럼 기본 다국어 평면(BMP) 밖 문자는 <code>.</code> 하나에 매치되지 않고(는 코드 단위 2개), <code>\\p{L}</code>은 유니코드 속성이 아니라 글자 <code>p{L}</code>로 해석돼 <strong>오류 없이 엉뚱한 결과</strong>가 나옵니다. u를 켜면 <code>\\p{L}</code>(모든 문자), <code>\\p{N}</code>(숫자), <code>\\p{Script=Hangul}</code>(한글 문자 체계), <code>\\p{Extended_Pictographic}</code>(그림 이모지)를 쓸 수 있습니다. 대신 u 모드는 문법이 엄격해 <code>\\-</code> 같은 불필요한 이스케이프를 오류로 처리합니다.',
   },
   {
     q: '한글·이모지 매칭은 어떻게 하나요?',
@@ -143,13 +143,14 @@ export default function RegexPage() {
         ]}
       />
 
-      <Callout tone="warn" title="개인정보 검증은 정규식만으로 끝내지 마세요">
+      <RegexClient />
+
+      {/* 개인정보·실행 제한 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
+      <Callout tone="warn" title="개인정보는 정규식만으로 검증하지 마세요">
         정규식 매칭은 모두 브라우저에서 실행되며 입력 데이터는 외부로 전송되지 않습니다. 주민등록번호·카드번호 패턴은 형식만 확인하므로 실제 서비스의 검증·저장은 관련 법령과
         KISA·OWASP 가이드를 따르세요. 잘못된 정규식이 브라우저를 멈추지 않도록 별도 스레드에서 실행하고 <strong>입력 100KB · 매치 1만 개 · 실행 1초</strong>로 제한합니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev">면책조항</Link> 참고.
       </Callout>
-
-      <RegexClient />
 
       <GuideDivider />
 
@@ -194,7 +195,7 @@ export default function RegexPage() {
                 <th scope="row" style={{ ...TD, textAlign: 'left' }}><code style={codeStyle}>{r[0]}</code></th>
                 <td style={TD}>{r[1]}</td>
                 <td style={{ ...TD, ...MONO, color: 'var(--muted)' }}>{r[2]}</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -332,7 +333,7 @@ export default function RegexPage() {
                 <td style={{ ...TD, ...MONO, overflowWrap: 'anywhere', minWidth: 150 }}>{r.pattern}</td>
                 <td style={{ ...TD, ...MONO, whiteSpace: 'nowrap' }}>{r.example} <span style={{ color: r.exampleOk ? 'var(--success)' : 'var(--danger)' }}>{r.exampleOk ? '통과' : '거부'}</span></td>
                 <td style={{ ...TD, ...MONO, whiteSpace: 'nowrap' }}>{r.counter} <span style={{ color: r.counterOk ? 'var(--warning)' : 'var(--success)' }}>{r.counterOk ? '통과' : '거부'}</span></td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r.miss}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r.miss}</td>
               </tr>
             ))}
           </tbody>
@@ -384,14 +385,13 @@ export default function RegexPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         {[
-          { href: '/tools/dev/hash', icon: '🔒', name: '해시 생성기', desc: 'MD5·SHA·HMAC·파일 무결성' },
-          { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
-          { href: '/tools/dev/json', icon: '📋', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·유효성 검사' },
+          { href: '/tools/dev/hash', name: '해시 생성기', desc: 'MD5·SHA·HMAC·파일 무결성' },
+          { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
+          { href: '/tools/dev/json', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·유효성 검사' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-            <p style={{ fontSize: 22, margin: '0 0 4px' }}>{t.icon}</p>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>
         ))}
       </div>

@@ -16,6 +16,7 @@ import 'server-only'
 import data from './toolMeta.data.json'
 import { SITE_OPERATOR, ORGANIZATION_ID } from '@/components/SiteJsonLd'
 import { allTools } from './tools'
+import { toolOgImage } from './toolOgImage'
 
 export interface ToolSource {
   label: string   // '근로소득 간이세액표 (소득세법 시행령 별표 2)'
@@ -170,6 +171,7 @@ export function toolLdExtras(slug: string): Record<string, unknown> | null {
   if (!m) return null
   const t = allTools.find(x => x.href === m.slug)
   if (!t) return null // 이름 없는 SoftwareApplication 노드는 무효 — 레지스트리에 없는 경로면 내지 않는다
+  const og = toolOgImage(m.slug) // 공유 미리보기와 같은 도구별 그림
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -177,6 +179,7 @@ export function toolLdExtras(slug: string): Record<string, unknown> | null {
     name: t.name,
     description: t.desc,
     url: `${SITE}${m.slug}`,
+    ...(og && { image: `${SITE}${og.url}` }),
     ...APP_BASE,
     author: { '@type': 'Person', name: AUTHOR.name, url: `${SITE}${AUTHOR.url}`, jobTitle: AUTHOR.role },
     publisher: { '@id': ORGANIZATION_ID },

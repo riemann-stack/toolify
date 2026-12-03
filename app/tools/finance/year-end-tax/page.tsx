@@ -36,7 +36,7 @@ const strong: React.CSSProperties = { color: 'var(--text)' }
 const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }
 const tdLabel: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }
 
-const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 12, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 13, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', borderBottom: '1px solid var(--border)', color: 'var(--text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 
 /* ── 본문 표 — 계산기와 같은 lib/krYearEndTax(calcYearEnd)로 빌드 시점 계산 ──
@@ -313,7 +313,7 @@ export default function YearEndTaxPage() {
             ].map(([k, v], i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', margin: '0 0 4px' }}>{k}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{v}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{v}</p>
               </div>
             ))}
           </div>
@@ -337,10 +337,10 @@ export default function YearEndTaxPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/salary', icon: '💰', name: '연봉 실수령액 계산기', desc: '매달 떼이는 세금·4대보험·세후 월급' },
-              { href: '/tools/finance/freelance-tax', icon: '🧑‍💻', name: '프리랜서 3.3% 계산기', desc: '원천징수·종합소득세 신고 정산' },
-              { href: '/tools/finance/4-insurance', icon: '🧾', name: '4대보험 계산기', desc: '국민연금·건강·고용 보험료 본인부담' },
-              { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '평균임금·퇴직소득세 자동 계산' },
+              { href: '/tools/finance/salary', name: '연봉 실수령액 계산기', desc: '매달 떼이는 세금·4대보험·세후 월급' },
+              { href: '/tools/finance/freelance-tax', name: '프리랜서 3.3% 계산기', desc: '원천징수·종합소득세 신고 정산' },
+              { href: '/tools/finance/4-insurance', name: '4대보험 계산기', desc: '국민연금·건강·고용 보험료 본인부담' },
+              { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '평균임금·퇴직소득세 자동 계산' },
             ].map((t) => (
               <Link
                 key={t.href}
@@ -351,10 +351,9 @@ export default function YearEndTaxPage() {
                   borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
                 }}
               >
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

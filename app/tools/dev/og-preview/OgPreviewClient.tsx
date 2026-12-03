@@ -126,7 +126,9 @@ export default function OgPreviewClient() {
             className={`${s.modeBtn} ${mode === 'html' ? s.modeBtnActive : ''}`}
             onClick={() => setMode('html')}
           >HTML 붙여넣기</button>
-          <button type="button" className={s.sampleBtn} onClick={handleSample}>샘플 불러오기</button>
+          <button type="button" className={s.sampleBtn} onClick={handleSample} aria-label="샘플 불러오기">
+            샘플<span className={s.sampleMore}> 불러오기</span>
+          </button>
         </div>
 
         {mode === 'url' ? (
@@ -149,7 +151,7 @@ export default function OgPreviewClient() {
             <p className={s.note}>
               ⓘ 서버를 통해 페이지를 받아와 메타태그를 추출합니다. 일부 사이트는 봇 차단으로 실패할 수 있으니, 그럴 땐 <strong>HTML 붙여넣기</strong> 모드를 사용하세요.
             </p>
-            {error && <div className={s.errBox} role="alert">⚠️ {error}</div>}
+            {error && <div className={s.errBox} role="alert">{error}</div>}
           </>
         ) : (
           <>
@@ -217,7 +219,7 @@ export default function OgPreviewClient() {
       {!hasData && (
         <div className={s.empty}>
           <p className={s.emptyTitle}>위 입력칸에 URL이나 HTML을 넣으면 5개 플랫폼 미리보기가 표시됩니다</p>
-          <p>지원: 🇰🇷 카카오톡 · Facebook · X(Twitter) · LinkedIn · Slack</p>
+          <p>지원: 카카오톡 · Facebook · X(Twitter) · LinkedIn · Slack</p>
         </div>
       )}
     </div>

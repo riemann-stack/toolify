@@ -13,7 +13,6 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 14px;
   font-weight: 600;
 }
@@ -45,7 +44,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--sky-500); color: #ffffff; }
+.tabActive { background: var(--sky-500); color: var(--gray-0); }
 
 /* textarea / input */
 .textarea {
@@ -147,7 +146,7 @@
 }
 .optBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 
@@ -283,7 +282,7 @@
   padding: 14px 20px;
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--gray-0);
   cursor: pointer;
   font-family: var(--font-sans);
   min-height: 48px;
@@ -301,7 +300,7 @@
   padding: 14px 18px;
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--gray-0);
   cursor: pointer;
   font-family: var(--font-sans);
   width: 100%;
@@ -341,7 +340,7 @@
 }
 .algBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 .algBtnBadge {
@@ -350,7 +349,7 @@
   font-weight: 600;
   opacity: 0.85;
 }
-.algBtnActive .algBtnBadge { color: #ffffff; }
+.algBtnActive .algBtnBadge { color: var(--gray-0); }
 
 /* 시나리오 프리셋 */
 .presetGrid {
@@ -398,7 +397,7 @@
 }
 .presetHeader code {
   font-family: var(--font-num);
-  word-break: break-all;
+  overflow-wrap: anywhere; /* 빈칸에서 먼저 꺾는다('sha256=<he' / 'x>'로 갈리던 것) */
 }
 .presetDesc {
   font-size: 14px;
@@ -683,3 +682,33 @@
   line-height: 1.7;
   white-space: pre;
 }
+
+/* ── 휴대폰 압축 (2026-12) ──
+   텍스트 탭 옵션은 접는 칸(ui-opts) — 전역 margin-top 20px 대신 목록 간격만.
+   HMAC 탭은 알고리즘·키·메시지·출력 형식을 한 카드의 구역(.sec)으로 */
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+.warnFlush { margin: 0; }
+/* 옵션·형식 버튼 — 누르는 높이 40px(32px이던 것) */
+.optBtn { min-height: 40px; }
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 복사·초기화·제거 — 보이는 크기는 그대로, 누르는 영역만 44px */
+.smBtn { position: relative; }
+.smBtn::after { content: ''; position: absolute; inset: -6px -2px; }
+/* 탭 한 줄 4칸(가장 긴 'HMAC'·'가이드' 14px ≈ 40px, 360px에서 칸 ≈ 76px). 2×2이던 것 */
+@media (max-width: 600px) {
+  .tabs { padding: 4px; gap: 4px; }
+  .tabs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+  /* HMAC 알고리즘 2×2(한 줄에 하나씩 4줄이던 것 — 'HMAC-SHA256' ≈ 100px, 칸 146px) */
+  .algRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+  .resultCard { padding: 14px; }
+  /* 입력·메시지 칸 3줄 — 끌어서 늘릴 수 있다 */
+  .taText, .taMsg { min-height: 0; height: calc(3 * 1.5em + 26px); }
+}
+/* 가이드 탭 표 3개 — 이름('SHA-' / '256')·용도·비트 수·명령은 꺾지 않고 표를 가로로 밀어 본다(360px에서 칸이 69px로 눌려 3~5줄) */
+.algTable { min-width: 600px; }
+.algTable td:first-child, .algTable td.mono, .algTable code { white-space: nowrap; }

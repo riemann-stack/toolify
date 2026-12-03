@@ -149,7 +149,7 @@ export default function ChildHeightPage() {
               </p>
             </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
             같은 부모라도 아들과 딸의 예상 중앙값은 정확히 <strong style={{ color: 'var(--text)' }}>13cm 차이</strong>가 납니다(176.5 − 163.5 = 13). 보정값을 한쪽은 더하고 다른 쪽은 빼기 때문입니다.
           </p>
           <p className="g-p" style={{ marginTop: '12px' }}>
@@ -191,7 +191,7 @@ export default function ChildHeightPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             ※ 모든 칸은 중앙값이며 실제 성인 키는 각 값의 ±{BAND}cm 범위에서 흔히 나타납니다. 예를 들어 아버지 175cm·어머니 160cm의 아들은 중앙값 {round1(predictHeight(175, 160, 'male')).toFixed(1)}cm, 범위 약 {round1(predictHeight(175, 160, 'male') - BAND).toFixed(1)}~{round1(predictHeight(175, 160, 'male') + BAND).toFixed(1)}cm입니다.
           </p>
         </div>
@@ -228,14 +228,14 @@ export default function ChildHeightPage() {
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', color: 'var(--text)', fontWeight: 600 }}>{r.m}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{r.i}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '12px' }}>{r.d}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.i}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontSize: '13px' }}>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             이 계산기는 MPH만 사용합니다. 두배법은 별도 참고용으로 도구 안에 안내만 두었고 계산에는 넣지 않았습니다. 정밀한 예측이 필요하면 <strong style={{ color: 'var(--text)' }}>뼈나이 검사</strong>가 기준이 됩니다.
           </p>
         </div>
@@ -248,12 +248,11 @@ export default function ChildHeightPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { icon: '😴', t: '수면', d: '성장호르몬은 잠든 뒤 처음 찾아오는 깊은 잠(서파수면) 구간에 가장 많이 분비됩니다. 흔히 말하는 「밤 10시~새벽 2시」처럼 시계 시각이 정해진 것이 아니라 잠드는 시점을 따라 움직이므로, 규칙적인 취침과 충분한 수면 시간이 핵심입니다. 초등학생 9~11시간, 청소년 8~10시간 수면이 권장됩니다.' },
-              { icon: '🥗', t: '영양', d: '근육·뼈를 만드는 단백질, 뼈 성장의 칼슘과 흡수를 돕는 비타민D가 중요합니다. 다만 과도한 열량으로 비만이 되면 사춘기가 빨라져 오히려 최종 키에 불리할 수 있습니다.' },
-              { icon: '🏃', t: '운동', d: '점프·달리기·스트레칭처럼 뼈에 적당한 자극을 주는 활동이 성장판을 돕습니다. 반대로 지나친 고강도 훈련·과도한 체중 부하는 역효과일 수 있습니다.' },
+              { t: '수면', d: '성장호르몬은 잠든 뒤 처음 찾아오는 깊은 잠(서파수면) 구간에 가장 많이 분비됩니다. 흔히 말하는 「밤 10시~새벽 2시」처럼 시계 시각이 정해진 것이 아니라 잠드는 시점을 따라 움직이므로, 규칙적인 취침과 충분한 수면 시간이 핵심입니다. 초등학생 9~11시간, 청소년 8~10시간 수면이 권장됩니다.' },
+              { t: '영양', d: '근육·뼈를 만드는 단백질, 뼈 성장의 칼슘과 흡수를 돕는 비타민D가 중요합니다. 다만 과도한 열량으로 비만이 되면 사춘기가 빨라져 오히려 최종 키에 불리할 수 있습니다.' },
+              { t: '운동', d: '점프·달리기·스트레칭처럼 뼈에 적당한 자극을 주는 활동이 성장판을 돕습니다. 반대로 지나친 고강도 훈련·과도한 체중 부하는 역효과일 수 있습니다.' },
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', display: 'flex', gap: '14px' }}>
-                <span style={{ fontSize: '22px', flexShrink: 0, marginTop: '2px' }}>{r.icon}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{r.t}</p>
                   <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{r.d}</p>
@@ -261,7 +260,7 @@ export default function ChildHeightPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             후천적 노력으로 바꿀 수 있는 폭은 제한적입니다. 다만 수면 부족·영양 불균형처럼 성장을 깎아먹는 요인을 줄이는 것은 분명한 도움이 됩니다.
           </p>
         </div>
@@ -293,8 +292,8 @@ export default function ChildHeightPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi', icon: '⚖️', name: 'BMI 계산기', desc: '키·체중으로 비만도와 정상 체중 범위' },
-              { href: '/tools/date/age', icon: '🎂', name: '만 나이 계산기', desc: '아이 나이·생일 기준 정확한 만 나이' },
+              { href: '/tools/health/bmi', name: 'BMI 계산기', desc: '키·체중으로 비만도와 정상 체중 범위' },
+              { href: '/tools/date/age', name: '만 나이 계산기', desc: '아이 나이·생일 기준 정확한 만 나이' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -305,10 +304,9 @@ export default function ChildHeightPage() {
                   borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
                 }}
               >
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

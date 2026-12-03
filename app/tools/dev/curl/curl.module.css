@@ -13,7 +13,6 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 14px;
   font-weight: 600;
 }
@@ -53,7 +52,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--sky-500); color: #ffffff; }
+.tabActive { background: var(--sky-500); color: var(--gray-0); }
 
 /* 토스트 */
 .toast {
@@ -207,7 +206,7 @@
 }
 .optBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 .optLabel {
@@ -458,17 +457,18 @@
 }
 .categoryBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 
 /* 예시 */
 .exampleGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-@media (max-width: 760px) { .exampleGrid { grid-template-columns: 1fr; } }
+/* minmax(0, …) — 1fr이면 미리보기 pre(줄바꿈 없음)의 가장 긴 줄만큼 칸이 넓어져 카드가 화면 밖으로 나갔다 */
+@media (max-width: 760px) { .exampleGrid { grid-template-columns: minmax(0, 1fr); } }
 .exampleCard {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -518,7 +518,7 @@
   font-weight: 700;
   margin-top: 4px;
 }@media (hover: hover) {
-  .applyBtn:hover { background: var(--sky-500); color: #ffffff; }
+  .applyBtn:hover { background: var(--sky-500); color: var(--gray-0); }
 }
 
 /* 가이드 */
@@ -613,3 +613,24 @@
   font-weight: 800;
   margin: 0 0 10px;
 }
+
+/* ── 휴대폰 압축 (2026-12) ──
+   탭 한 줄 4칸(가장 긴 '요청 구조' 14px ≈ 60px, 360px에서 칸 ≈ 74px), 카드 안쪽 여백 16px 14px.
+   출력 옵션은 접는 칸(ui-opts) — 전역 margin-top 20px 대신 목록 간격만 */
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+.opts .optBtn { min-height: 40px; }
+.opts .checkLabel { min-height: 40px; }
+/* 복사·비우기 — 보이는 크기는 그대로, 누르는 영역만 44px */
+.smBtn { position: relative; }
+.smBtn::after { content: ''; position: absolute; inset: -8px -2px; }
+@media (max-width: 600px) {
+  .tabs4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+}
+/* 가이드 탭 표 — 머리·옵션 이름(-X·--request)·항목 이름은 꺾지 않는다(칸이 좁아 '-' / 'X'로 갈렸다). 표는 가로로 밀어 본다 */
+.guideTable th { white-space: nowrap; text-transform: none; }
+.guideTable td:first-child, .guideTable td:first-child + td:has(> code) { white-space: nowrap; }

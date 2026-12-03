@@ -39,7 +39,7 @@ const formulaBox: React.CSSProperties = {
   lineHeight: 1.9,
 }
 
-const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 12, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, fontSize: 13, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '9px 10px', textAlign: 'right', borderBottom: '1px solid var(--border)', color: 'var(--text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 
 /* ── 본문 표·예시 — 계산기와 같은 lib/krPropertyTax(calcHoldingTax)로 빌드 시점 계산 ── 단위: 원, 도시지역 가정 */
@@ -340,8 +340,8 @@ export default function PropertyHoldingTaxPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/real-estate', icon: '🏘️', name: '부동산 수익률 계산기', desc: '매매·임대·대출 레버리지 반영한 자기자본 수익률' },
-              { href: '/tools/finance/auction', icon: '🏛️', name: '경매 비용 계산기', desc: '낙찰가 + 취득세·명도·수리·대출까지 진짜 비용' },
+              { href: '/tools/finance/real-estate', name: '부동산 수익률 계산기', desc: '매매·임대·대출 레버리지 반영한 자기자본 수익률' },
+              { href: '/tools/finance/auction', name: '경매 비용 계산기', desc: '낙찰가 + 취득세·명도·수리·대출까지 진짜 비용' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -356,9 +356,8 @@ export default function PropertyHoldingTaxPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

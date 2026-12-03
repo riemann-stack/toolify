@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './fermi-estimate.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 타입
@@ -25,7 +26,6 @@ type Template = {
   id: string
   category: CategoryKey
   title: string
-  icon: string
   description: string
   variables: Omit<Variable, 'id'>[]
   formula: string
@@ -34,16 +34,16 @@ type Template = {
   teaching?: string
 }
 
-const CATEGORIES: { key: CategoryKey; label: string; emoji: string; cls: string; tplCls: string }[] = [
-  { key: 'daily',       label: '생활·소비', emoji: '🌟', cls: s.catDaily,       tplCls: s.tplDaily },
-  { key: 'environment', label: '환경',     emoji: '🌍', cls: s.catEnvironment, tplCls: s.tplEnvironment },
-  { key: 'business',    label: '비즈니스', emoji: '💼', cls: s.catBusiness,    tplCls: s.tplBusiness },
-  { key: 'education',   label: '교육·고전', emoji: '🎓', cls: s.catEducation,   tplCls: s.tplEducation },
+const CATEGORIES: { key: CategoryKey; label: string; cls: string; tplCls: string }[] = [
+  { key: 'daily',       label: '생활·소비', cls: s.catDaily,       tplCls: s.tplDaily },
+  { key: 'environment', label: '환경',     cls: s.catEnvironment, tplCls: s.tplEnvironment },
+  { key: 'business',    label: '비즈니스', cls: s.catBusiness,    tplCls: s.tplBusiness },
+  { key: 'education',   label: '교육·고전', cls: s.catEducation,   tplCls: s.tplEducation },
 ]
 
 const TEMPLATES: Template[] = [
   // 생활·소비
-  { id: 'seoul-coffee', category: 'daily', icon: '☕', title: '서울 하루 아메리카노 판매량', description: '카페·편의점·자판기 통합', resultUnit: '잔/일',
+  { id: 'seoul-coffee', category: 'daily', title: '서울 하루 아메리카노 판매량', description: '카페·편의점·자판기 통합', resultUnit: '잔/일',
     formula: 'A * (B/100) * C * (D/100)', expectedRange: '약 100만 ~ 300만 잔',
     variables: [
       { name: '서울 인구', value: 9_400_000, unit: '명', source: '서울시 2024', sliderMin: 9_000_000, sliderMax: 10_000_000 },
@@ -53,14 +53,14 @@ const TEMPLATES: Template[] = [
     ],
     teaching: '인구→비율→빈도→비중 4단계 분해 표준 예시',
   },
-  { id: 'pizza-shops-korea', category: 'daily', icon: '🍕', title: '한국 전국 피자집 개수', description: '프랜차이즈·동네 피자 모두 포함', resultUnit: '개',
+  { id: 'pizza-shops-korea', category: 'daily', title: '한국 전국 피자집 개수', description: '프랜차이즈·동네 피자 모두 포함', resultUnit: '개',
     formula: 'A / B', expectedRange: '약 1만 ~ 2.5만 개',
     variables: [
       { name: '한국 인구', value: 51_000_000, unit: '명' },
       { name: '피자집 1개당 서비스 인구', value: 5_000, unit: '명', sliderMin: 2_000, sliderMax: 10_000 },
     ],
   },
-  { id: 'lifetime-rice', category: 'daily', icon: '🍚', title: '한 사람이 평생 먹는 쌀알 개수', description: '평생 식사 횟수 × 1인분 쌀알', resultUnit: '개',
+  { id: 'lifetime-rice', category: 'daily', title: '한 사람이 평생 먹는 쌀알 개수', description: '평생 식사 횟수 × 1인분 쌀알', resultUnit: '개',
     formula: 'A * 365 * B * (C/100) * D', expectedRange: '약 1.5억 ~ 3억 개',
     variables: [
       { name: '평균 수명', value: 83, unit: '세', source: '한국 평균', sliderMin: 70, sliderMax: 90 },
@@ -69,7 +69,7 @@ const TEMPLATES: Template[] = [
       { name: '1회 쌀알 개수', value: 4_000, unit: '알', source: '1공기 약 4,000~5,000알', sliderMin: 2_000, sliderMax: 6_000 },
     ],
   },
-  { id: 'delivery-orders', category: 'daily', icon: '🛵', title: '인구 5만 동네 하루 배달 주문', description: '배달의민족·요기요·쿠팡이츠 통합', resultUnit: '건/일',
+  { id: 'delivery-orders', category: 'daily', title: '인구 5만 동네 하루 배달 주문', description: '배달의민족·요기요·쿠팡이츠 통합', resultUnit: '건/일',
     formula: 'A * (B/100) * C / 7', expectedRange: '약 5,000 ~ 10,000 건',
     variables: [
       { name: '동네 인구', value: 50_000, unit: '명' },
@@ -79,7 +79,7 @@ const TEMPLATES: Template[] = [
   },
 
   // 환경
-  { id: 'paper-cups', category: 'environment', icon: '🥤', title: '한국 하루 일회용 컵 폐기', description: '카페·편의점·자판기', resultUnit: '개/일',
+  { id: 'paper-cups', category: 'environment', title: '한국 하루 일회용 컵 폐기', description: '카페·편의점·자판기', resultUnit: '개/일',
     formula: 'A * (B/100) * (C/100)', expectedRange: '약 1,000만 ~ 1,500만 개',
     variables: [
       { name: '한국 인구', value: 51_000_000, unit: '명' },
@@ -87,14 +87,14 @@ const TEMPLATES: Template[] = [
       { name: '일회용 컵 비율', value: 80, unit: '%', sliderMin: 50, sliderMax: 95 },
     ],
   },
-  { id: 'food-waste', category: 'environment', icon: '🗑️', title: '한국 한 달 음식물 쓰레기', description: '환경부 통계 기반', resultUnit: '톤',
+  { id: 'food-waste', category: 'environment', title: '한국 한 달 음식물 쓰레기', description: '환경부 통계 기반', resultUnit: '톤',
     formula: 'A * B * 30 / 1000', expectedRange: '약 30만 ~ 75만 톤',
     variables: [
       { name: '한국 인구', value: 51_000_000, unit: '명' },
       { name: '1인당 일일 음식물 쓰레기 (kg)', value: 0.3, unit: 'kg', source: '환경부 통계', sliderMin: 0.2, sliderMax: 0.5 },
     ],
   },
-  { id: 'ev-charging', category: 'environment', icon: '🔌', title: '한국 전기차 하루 충전 전력량', description: '전체 전기차 충전량 추정', resultUnit: 'MWh/일',
+  { id: 'ev-charging', category: 'environment', title: '한국 전기차 하루 충전 전력량', description: '전체 전기차 충전량 추정', resultUnit: 'MWh/일',
     formula: 'A * B * C / 1000', expectedRange: '약 3,000 ~ 8,000 MWh',
     variables: [
       { name: '전기차 등록 대수', value: 1_100_000, unit: '대', source: '국토교통부 2026년 6월 약 110만 대', sliderMin: 500_000, sliderMax: 1_500_000 },
@@ -104,7 +104,7 @@ const TEMPLATES: Template[] = [
   },
 
   // 비즈니스
-  { id: 'cafe-revenue', category: 'business', icon: '💼', title: '동네 카페 하루 예상 매출', description: '신규 카페 창업 매출 추정', resultUnit: '원/일',
+  { id: 'cafe-revenue', category: 'business', title: '동네 카페 하루 예상 매출', description: '신규 카페 창업 매출 추정', resultUnit: '원/일',
     formula: 'A * (B/100) * C', expectedRange: '약 50만 ~ 200만원',
     variables: [
       { name: '하루 유동인구', value: 3_000, unit: '명', sliderMin: 500, sliderMax: 10_000 },
@@ -112,7 +112,7 @@ const TEMPLATES: Template[] = [
       { name: '평균 객단가 (원)', value: 6_500, unit: '원', sliderMin: 3_000, sliderMax: 15_000 },
     ],
   },
-  { id: 'app-mau', category: 'business', icon: '📱', title: '신규 앱 6개월 후 MAU 추정', description: '월간 활성 사용자 추정', resultUnit: '명',
+  { id: 'app-mau', category: 'business', title: '신규 앱 6개월 후 MAU 추정', description: '월간 활성 사용자 추정', resultUnit: '명',
     formula: 'A * (B/100) * (C/100) * (D/100)', expectedRange: '약 6만 ~ 50만',
     variables: [
       { name: '타겟 인구', value: 15_000_000, unit: '명', source: '예: 25-40세' },
@@ -121,14 +121,14 @@ const TEMPLATES: Template[] = [
       { name: '월간 활성 비율', value: 40, unit: '%', sliderMin: 20, sliderMax: 70 },
     ],
   },
-  { id: 'blog-pv', category: 'business', icon: '✍️', title: '블로그 월 100만원 광고 수익 → 필요 PV', description: 'RPM 기반 역산', resultUnit: 'PV',
+  { id: 'blog-pv', category: 'business', title: '블로그 월 100만원 광고 수익 → 필요 PV', description: 'RPM 기반 역산', resultUnit: 'PV',
     formula: 'A / B * 1000', expectedRange: '약 12만 ~ 200만 PV',
     variables: [
       { name: '목표 월 수익 (원)', value: 1_000_000, unit: '원', sliderMin: 500_000, sliderMax: 10_000_000 },
       { name: 'RPM (1,000PV당 수익, 원)', value: 2_000, unit: '원', source: '한국 블로그 평균', sliderMin: 500, sliderMax: 8_000 },
     ],
   },
-  { id: 'tam-saas', category: 'business', icon: '📊', title: 'SaaS 한국 TAM (시장 규모)', description: '신규 B2B SaaS 시장 규모', resultUnit: '원/년',
+  { id: 'tam-saas', category: 'business', title: 'SaaS 한국 TAM (시장 규모)', description: '신규 B2B SaaS 시장 규모', resultUnit: '원/년',
     formula: 'A * (B/100) * (C/100) * D', expectedRange: '약 100억 ~ 1,000억',
     variables: [
       { name: '대상 기업 수 (한국)', value: 700_000, unit: '개', source: '예: 중소기업', sliderMin: 100_000, sliderMax: 1_000_000 },
@@ -139,7 +139,7 @@ const TEMPLATES: Template[] = [
   },
 
   // 교육·고전
-  { id: 'piano-tuners', category: 'education', icon: '🎹', title: '서울 피아노 조율사 수', description: '엔리코 페르미의 시카고 문제 한국 버전', resultUnit: '명',
+  { id: 'piano-tuners', category: 'education', title: '서울 피아노 조율사 수', description: '엔리코 페르미의 시카고 문제 한국 버전', resultUnit: '명',
     formula: 'A * (B/100) * C / D', expectedRange: '약 100 ~ 500명',
     variables: [
       { name: '서울 가구 수', value: 4_000_000, unit: '가구', sliderMin: 3_500_000, sliderMax: 4_500_000 },
@@ -149,7 +149,7 @@ const TEMPLATES: Template[] = [
     ],
     teaching: '페르미 추정의 가장 유명한 문제. 5단계 분해.',
   },
-  { id: 'windows-korea', category: 'education', icon: '🪟', title: '한국 창문 총 개수', description: '주거+상업 시설', resultUnit: '개',
+  { id: 'windows-korea', category: 'education', title: '한국 창문 총 개수', description: '주거+상업 시설', resultUnit: '개',
     formula: 'A * B * (1 + C/100)', expectedRange: '약 1.5억 ~ 2.5억 개',
     variables: [
       { name: '한국 가구 수', value: 22_500_000, unit: '가구', source: '2025 인구주택총조사 일반가구 약 2,250만' },
@@ -157,7 +157,7 @@ const TEMPLATES: Template[] = [
       { name: '상업 시설 추가 비율', value: 50, unit: '%', source: '주거 외 추가', sliderMin: 30, sliderMax: 100 },
     ],
   },
-  { id: 'sand-grains', category: 'education', icon: '🏖️', title: '지구 모든 해변의 모래알 개수', description: '천문학적 숫자도 추정 가능', resultUnit: '알',
+  { id: 'sand-grains', category: 'education', title: '지구 모든 해변의 모래알 개수', description: '천문학적 숫자도 추정 가능', resultUnit: '알',
     // km² → cm²(×1e10), 깊이 m → cm(×100) 후 cm³당 개수를 곱한다
     formula: 'A * 1e10 * (B * 100) * C', expectedRange: '약 7.5×10²² 개',
     variables: [
@@ -166,7 +166,7 @@ const TEMPLATES: Template[] = [
       { name: '1cm³당 모래알 개수', value: 8_000, unit: '개', sliderMin: 5_000, sliderMax: 15_000 },
     ],
   },
-  { id: 'cells-human', category: 'education', icon: '🧬', title: '인간 몸의 세포 개수', description: '체중 기반 추정', resultUnit: '개',
+  { id: 'cells-human', category: 'education', title: '인간 몸의 세포 개수', description: '체중 기반 추정', resultUnit: '개',
     formula: 'A * 1000 * B', expectedRange: '약 30조 ~ 100조 개',
     variables: [
       { name: '평균 체중 (kg)', value: 70, unit: 'kg', sliderMin: 50, sliderMax: 100 },
@@ -400,12 +400,12 @@ export default function FermiEstimateClient() {
       return f.value + (f.unit ? ` ${f.unit}` : '') + (resultUnit ? ` ${resultUnit}` : '')
     }
     const text = [
-      `📊 페르미 추정`,
+      `페르미 추정`,
       question ? `질문: ${question}` : '',
       ``,
-      `🟦 보수적: ${fmtFn(scenarios.low)}`,
-      `🟢 기준: ${fmtFn(scenarios.base)}`,
-      `🟡 낙관적: ${fmtFn(scenarios.high)}`,
+      `보수적: ${fmtFn(scenarios.low)}`,
+      `기준: ${fmtFn(scenarios.base)}`,
+      `낙관적: ${fmtFn(scenarios.high)}`,
       ``,
       `※ 입력 가정에 따라 크게 달라지는 추정값입니다.`,
       ``,
@@ -428,7 +428,6 @@ export default function FermiEstimateClient() {
     if (vars.length === 0 || baseResult === null) {
       return (
         <div className={s.card} style={{ textAlign: 'center', padding: 30 }}>
-          <p style={{ fontSize: 32, marginBottom: 8 }}>🧮</p>
           <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.85 }}>
             템플릿을 선택하거나 변수를 추가해 추정을 시작하세요.
           </p>
@@ -439,20 +438,22 @@ export default function FermiEstimateClient() {
     // 계산식 문자열
     const calcStr = vars.map(v => `${v.name} ${formatNumber(v.value)}`).join(' × ')
     return (
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <p className={s.heroLead}>{question || '추정 결과'} (기준 시나리오)</p>
-        <div>
-          <span className={s.heroNum}>약 <RollingNumber value={f.value} /></span>
-          <span className={s.heroUnit}>{f.unit}{resultUnit && ` ${resultUnit}`}</span>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <p className={s.heroLead}>{question || '추정 결과'} (기준 시나리오)</p>
+          <div>
+            <span className={s.heroNum}>약 <RollingNumber value={f.value} /></span>
+            <span className={s.heroUnit}>{f.unit}{resultUnit && ` ${resultUnit}`}</span>
+          </div>
+          <p className={s.heroSub}>
+            정확한 값 ≈ <strong style={{ fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{Math.round(baseResult).toLocaleString('ko-KR')}</strong>
+          </p>
+          <div className={s.heroCalc}>
+            {calcStr}<br />
+            공식: <code style={{ background: 'var(--bg2)', padding: '2px 6px', borderRadius: 4 }}>{formula}</code>
+          </div>
         </div>
-        <p className={s.heroSub}>
-          정확한 값 ≈ <strong style={{ fontFamily: 'var(--font-sans)', color: 'var(--text)' }}>{Math.round(baseResult).toLocaleString('ko-KR')}</strong>
-        </p>
-        <div className={s.heroCalc}>
-          {calcStr}<br />
-          공식: <code style={{ background: 'var(--bg2)', padding: '2px 6px', borderRadius: 4 }}>{formula}</code>
-        </div>
-      </div>
+      </ResultBand>
     )
   }
 
@@ -515,7 +516,7 @@ export default function FermiEstimateClient() {
                     <span className={s.varSliderRange}>{formatNumber(min)} ~ {formatNumber(max)}</span>
                   </div>
                 )}
-                {v.source && <p className={s.varSource}>📚 {v.source}</p>}
+                {v.source && <p className={s.varSource}>{v.source}</p>}
               </div>
             )
           })}
@@ -543,7 +544,7 @@ export default function FermiEstimateClient() {
             placeholder="A * B * (C/100)"
           />
           {!formulaValid && vars.length > 0 && (
-            <p className={s.formulaError}>⚠️ 공식 평가 오류 — 변수와 연산자를 확인하세요.</p>
+            <p className={s.formulaError}>공식 평가 오류 — 변수와 연산자를 확인하세요.</p>
           )}
           <p className={s.formulaHint}>
             예: <code>A * B</code> · <code>A * (B/100) * C</code> · <code>A / B</code> · <code>A * 1e10 * B</code> (지수 표기 가능)
@@ -612,7 +613,6 @@ export default function FermiEstimateClient() {
                 type="button"
               >
                 <div className={s.templateHeader}>
-                  <span className={s.templateIcon}>{t.icon}</span>
                   <span className={s.templateTitle}>{t.title}</span>
                 </div>
                 <p className={s.templateDesc}>{t.description}</p>
@@ -687,7 +687,6 @@ export default function FermiEstimateClient() {
         <>
           {vars.length === 0 || !scenarios ? (
             <div className={s.card} style={{ textAlign: 'center', padding: 30 }}>
-              <p style={{ fontSize: 32, marginBottom: 8 }}>📊</p>
               <p style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.85 }}>
                 먼저 <strong style={{ color: 'var(--teal-600)' }}>템플릿 시작</strong> 또는 <strong style={{ color: 'var(--teal-600)' }}>자유 추정</strong> 탭에서 추정을 입력해주세요.
               </p>
@@ -696,7 +695,7 @@ export default function FermiEstimateClient() {
             <>
               <div className={s.scenarioGrid}>
                 <div className={`${s.scenarioCard} ${s.scenarioLow}`}>
-                  <p className={s.scenarioLabel}>🟦 보수적</p>
+                  <p className={s.scenarioLabel}>보수적</p>
                   <p className={s.scenarioName}>가장 낮은 가정</p>
                   <div>
                     <span className={s.scenarioValue}>약 {formatLargeNumber(scenarios.low).value}</span>
@@ -705,7 +704,7 @@ export default function FermiEstimateClient() {
                   <p className={s.scenarioDesc}>결과를 낮추는 쪽 범위값</p>
                 </div>
                 <div className={`${s.scenarioCard} ${s.scenarioBase}`}>
-                  <p className={s.scenarioLabel}>🟢 기준</p>
+                  <p className={s.scenarioLabel}>기준</p>
                   <p className={s.scenarioName}>평균 가정</p>
                   <div>
                     <span className={s.scenarioValue}>약 {formatLargeNumber(scenarios.base).value}</span>
@@ -714,7 +713,7 @@ export default function FermiEstimateClient() {
                   <p className={s.scenarioDesc}>현재 입력값</p>
                 </div>
                 <div className={`${s.scenarioCard} ${s.scenarioHigh}`}>
-                  <p className={s.scenarioLabel}>🟡 낙관적</p>
+                  <p className={s.scenarioLabel}>낙관적</p>
                   <p className={s.scenarioName}>가장 높은 가정</p>
                   <div>
                     <span className={s.scenarioValue}>약 {formatLargeNumber(scenarios.high).value}</span>
@@ -754,31 +753,31 @@ export default function FermiEstimateClient() {
                     })}
                   </div>
                   <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
-                    💡 가장 민감한 변수에 대해서는 더 정확한 데이터를 찾는 것이 추정 정확도 향상에 효과적입니다.
+                    가장 민감한 변수에 대해서는 더 정확한 데이터를 찾는 것이 추정 정확도 향상에 효과적입니다.
                   </p>
                 </div>
               )}
 
               {/* 공유 카드 */}
               <div className={s.shareCard}>
-                <p className={s.shareTitle}>📊 페르미 추정 결과</p>
+                <p className={s.shareTitle}>페르미 추정 결과</p>
                 <p className={s.shareSub}>{question || '추정'}</p>
                 <p className={s.shareBig}>
                   약 {formatLargeNumber(scenarios.base).value} {formatLargeNumber(scenarios.base).unit}{resultUnit && ` ${resultUnit}`}
                 </p>
                 <div className={s.shareScenario}>
-                  <span>🟦 보수적</span>
+                  <span>보수적</span>
                   <strong>약 {formatLargeNumber(scenarios.low).value} {formatLargeNumber(scenarios.low).unit}</strong>
                 </div>
                 <div className={s.shareScenario}>
-                  <span>🟢 기준</span>
+                  <span>기준</span>
                   <strong>약 {formatLargeNumber(scenarios.base).value} {formatLargeNumber(scenarios.base).unit}</strong>
                 </div>
                 <div className={s.shareScenario}>
-                  <span>🟡 낙관적</span>
+                  <span>낙관적</span>
                   <strong>약 {formatLargeNumber(scenarios.high).value} {formatLargeNumber(scenarios.high).unit}</strong>
                 </div>
-                <div className={s.shareWatermark}>youtil.kr 🧮</div>
+                <div className={s.shareWatermark}>youtil.kr</div>
               </div>
 
               <button className={`${s.copyBtn} ${copied ? s.copied : ''}`} onClick={copyResult} type="button">
@@ -828,7 +827,6 @@ export default function FermiEstimateClient() {
             </div>
             {library.length === 0 ? (
               <p className={s.libEmpty}>
-                <span style={{ fontSize: 32, display: 'block', marginBottom: 8 }}>📚</span>
                 저장된 추정이 없습니다. 자유 추정 후 저장해보세요.
               </p>
             ) : (
@@ -858,7 +856,7 @@ export default function FermiEstimateClient() {
           </div>
 
           <div className={s.warnCard}>
-            ⚠️ <strong>로컬 저장:</strong> 저장된 추정은 이 브라우저에만 보관됩니다. 캐시 삭제·시크릿 모드 시 사라질 수 있습니다.
+            <strong>로컬 저장:</strong> 저장된 추정은 이 브라우저에만 보관됩니다. 캐시 삭제·시크릿 모드 시 사라질 수 있습니다.
           </div>
         </>
       )}

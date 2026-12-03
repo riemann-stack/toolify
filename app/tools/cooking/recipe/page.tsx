@@ -319,18 +319,17 @@ export default function RecipePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/cooking/baker-percent',    icon: '🥖', name: '베이커 퍼센트 계산기',    desc: '제빵 정밀 비율·수분율' },
-              { href: '/tools/cooking/baking-schedule',  icon: '🍞', name: '제빵 타임라인 계산기',    desc: '발효·굽기 일정 자동' },
-              { href: '/tools/cooking/serving',          icon: '🍽️', name: '1인분 분량 계산기',         desc: '재료별 적정 분량' },
-              { href: '/tools/cooking/food-storage',     icon: '🧊', name: '식재료 보관 계산기',   desc: '냉장·냉동 유통기한' },
-              { href: '/tools/cooking/substitute',       icon: '🔄', name: '식재료 대체 계산기',   desc: '버터·설탕·계란 대체' },
-              { href: '/tools/unit/converter',           icon: '⚖️', name: '단위 변환기',              desc: '무게·부피·온도 등 14종 통합 변환' },
+              { href: '/tools/cooking/baker-percent',    name: '베이커 퍼센트 계산기',    desc: '제빵 정밀 비율·수분율' },
+              { href: '/tools/cooking/baking-schedule',  name: '제빵 타임라인 계산기',    desc: '발효·굽기 일정 자동' },
+              { href: '/tools/cooking/serving',          name: '1인분 분량 계산기',         desc: '재료별 적정 분량' },
+              { href: '/tools/cooking/food-storage',     name: '식재료 보관 계산기',   desc: '냉장·냉동 유통기한' },
+              { href: '/tools/cooking/substitute',       name: '식재료 대체 계산기',   desc: '버터·설탕·계란 대체' },
+              { href: '/tools/unit/converter',           name: '단위 변환기',              desc: '무게·부피·온도 등 14종 통합 변환' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }} aria-hidden="true">{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

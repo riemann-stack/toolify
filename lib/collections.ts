@@ -92,7 +92,7 @@ export const COLLECTIONS: Collection[] = [
     emoji: '🎫',
     color: 'var(--purple-600)',
     steps: [
-      { title: '회선·환경 점검', note: '예매는 0.1초 싸움입니다. 핑·지터·실패율로 내 인터넷이 티켓팅에 적합한지, 예매처 응답이 빠른지 먼저 진단하세요.', toolHrefs: ['/tools/dev/network-test'] },
+      { title: '회선·환경 점검', note: '예매는 0.1초 싸움입니다. 핑·지터·실패율로 내 인터넷이 티켓팅에 적합한지 먼저 진단하세요.', toolHrefs: ['/tools/dev/network-test'] },
       { title: '정확한 시각 맞추기', note: '내 컴퓨터 시계는 몇 초씩 어긋나 있을 수 있습니다. 서버 시간으로 맞추고, 해외 예매라면 현지 시각도 확인하세요.', toolHrefs: ['/tools/date/server-time', '/tools/date/timezone'] },
       { title: 'D-day·카운트다운', note: '오픈까지 남은 날짜와 시간을 미리 세어두면 마음의 준비가 됩니다.', toolHrefs: ['/tools/date/dday'] },
     ],

@@ -41,7 +41,6 @@ export const getSizeMeta = (a: PipeSize) => SIZE_META.find((m) => m.a === a)!
 
 export interface MaterialMeta {
   id: Material
-  emoji: string
   label: string
   std: string
   desc: string
@@ -52,7 +51,7 @@ export interface MaterialMeta {
 
 export const MATERIALS: MaterialMeta[] = [
   {
-    id: 'steel', emoji: '🔩', label: '강관 (SPP/SPPS)',
+    id: 'steel', label: '강관 (SPP/SPPS)',
     std: 'KS D 3507 / D 3562',
     desc: '가장 전통적인 배관. 압력·내구성 우수. 부식 방지 위해 백관(아연도금)·코팅 사용.',
     use: '소방·산업 압력·증기·일반 배관',
@@ -64,7 +63,7 @@ export const MATERIALS: MaterialMeta[] = [
     ],
   },
   {
-    id: 'pvc', emoji: '🔵', label: 'PVC관 (경질염화비닐)',
+    id: 'pvc', label: 'PVC관 (경질염화비닐)',
     std: 'KS M 3404 (VG 등급)',
     desc: '경량·내약품·시공 쉬움. 자외선·고온 약함. 옥내 급수·배수·통기 표준.',
     use: '급수·배수·환기·통신관',
@@ -75,19 +74,19 @@ export const MATERIALS: MaterialMeta[] = [
     ],
   },
   {
-    id: 'pb', emoji: '🟠', label: 'PB관 (폴리부틸렌)',
+    id: 'pb', label: 'PB관 (폴리부틸렌)',
     std: 'KS M 3363',
     desc: '유연·내열·녹슬지 않음. 그립링+슬리브 시공. 한일·슈퍼 부속 호환 주의.',
     use: '급수·급탕·바닥난방·세대내 배관',
   },
   {
-    id: 'xl', emoji: '🟢', label: 'XL관 (PE-X 가교폴리에틸렌)',
+    id: 'xl', label: 'XL관 (PE-X 가교폴리에틸렌)',
     std: 'KS M 3357',
     desc: '내열·내압·유연. 바닥난방·온수 분배기 표준. 17/20 외경이 한국 표준.',
     use: '바닥난방·급탕 분배·온수 코일',
   },
   {
-    id: 'copper', emoji: '🟤', label: '동관 (Copper)',
+    id: 'copper', label: '동관 (Copper)',
     std: 'KS D 5301',
     desc: '항균·내식·열전도 우수. 가스·냉매·의료용 표준. 두께 등급 K/L/M.',
     use: '도시가스·LPG·에어컨 냉매·의료용',
@@ -98,7 +97,7 @@ export const MATERIALS: MaterialMeta[] = [
     ],
   },
   {
-    id: 'sts', emoji: '⚪', label: '스테인리스관 (STS)',
+    id: 'sts', label: '스테인리스관 (STS)',
     std: 'STS 위생관 일반치 (제조사 도면 우선)',
     desc: '내식·위생 최강. 박벽으로 가벼움. 프레스·메탈터치 시공. 외경은 시스템(프레스·에이콘 등)·제조사별 상이.',
     use: '음용수·위생관·식품·화학·고급 주택',
@@ -302,7 +301,7 @@ export const FITTINGS: Record<Material, FittingInfo[]> = {
   ],
   pb: [
     { name: '그립링+인서트+슬리브', desc: '한국 PB 표준 시공법. 전용 공구 필요.', difficulty: 2,
-      note: '⚠️ 한일 vs 슈퍼 부속 호환성 다름 — 같은 브랜드로 통일' },
+      note: '한일 vs 슈퍼 부속 호환성 다름 — 같은 브랜드로 통일' },
     { name: '몰코·푸시핏',           desc: '원터치 결합. 점검·재시공 쉬움.',         difficulty: 1 },
   ],
   xl: [
@@ -348,15 +347,14 @@ export interface FlowGuide {
   use: string
   min: number
   max: number
-  emoji: string
 }
 
 export const FLOW_GUIDES: FlowGuide[] = [
-  { use: '급수', min: 1.5, max: 2.5,  emoji: '💧' },
-  { use: '급탕', min: 1.0, max: 2.0,  emoji: '🔥' },
-  { use: '배수', min: 0.6, max: 3.0,  emoji: '🚽' },
-  { use: '냉온수 순환', min: 0.6, max: 1.5, emoji: '♻️' },
-  { use: '가스', min: 0,   max: 25,   emoji: '🔥' },
+  { use: '급수', min: 1.5, max: 2.5 },
+  { use: '급탕', min: 1.0, max: 2.0 },
+  { use: '배수', min: 0.6, max: 3.0 },
+  { use: '냉온수 순환', min: 0.6, max: 1.5 },
+  { use: '가스', min: 0,   max: 25 },
 ]
 
 /* 유량 계산: Q (m³/s) = π/4 × d² × v */

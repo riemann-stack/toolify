@@ -109,7 +109,7 @@ export default function Base64Page() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['입력', 'UTF-8 바이트', '표준 Base64', '패딩', 'URL-safe (패딩 제거)'].map((h) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -164,7 +164,7 @@ export default function Base64Page() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '표준 Base64', 'URL-safe (RFC 4648 §5)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -227,7 +227,7 @@ export default function Base64Page() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '① 레거시 패턴', '② TextEncoder', '③ Node Buffer'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -271,20 +271,20 @@ export default function Base64Page() {
             lineHeight: 2,
           }}>
             <div><span style={{ color: 'var(--red-600)' }}>HEADER</span>.<span style={{ color: 'var(--accent)' }}>PAYLOAD</span>.<span style={{ color: 'var(--cyan-600)' }}>SIGNATURE</span></div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 각 부분은 URL-safe Base64로 인코딩된 JSON</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 각 부분은 URL-safe Base64로 인코딩된 JSON</div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginTop: 12 }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--red-600)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
               <p style={{ fontSize: 13, color: 'var(--red-600)', fontWeight: 700, marginBottom: 6 }}>HEADER</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>알고리즘(alg)·토큰 타입(typ). 예: <code>HS256</code>, <code>RS256</code></p>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>알고리즘(alg)·토큰 타입(typ). 예: <code>HS256</code>, <code>RS256</code></p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
               <p style={{ fontSize: 13, color: 'var(--accent)', fontWeight: 700, marginBottom: 6 }}>PAYLOAD (Claims)</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>사용자 정보·만료 시간(exp)·발급(iat)·발급자(iss)·대상(aud)</p>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>사용자 정보·만료 시간(exp)·발급(iat)·발급자(iss)·대상(aud)</p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--cyan-600)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
               <p style={{ fontSize: 13, color: 'var(--cyan-600)', fontWeight: 700, marginBottom: 6 }}>SIGNATURE</p>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>HEADER.PAYLOAD를 비밀키로 서명. 위변조 검증용.</p>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>HEADER.PAYLOAD를 비밀키로 서명. 위변조 검증용.</p>
             </div>
           </div>
           <Callout tone="warn" title="보안 주의">
@@ -361,8 +361,8 @@ export default function Base64Page() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginTop: 12 }}>
             {[
-              { t: '✅ 적합한 경우',  c: 'var(--emerald-600)', items: ['작은 아이콘 (< 5KB)', 'CSS 배경 이미지 단일 파일', '오프라인 HTML 이메일 템플릿', '캐시 분리가 불필요한 경우'] },
-              { t: '❌ 부적합한 경우', c: 'var(--red-600)', items: ['큰 이미지 (> 50KB)', '여러 페이지에서 재사용', '브라우저 캐싱이 중요할 때', '이미지 최적화·CDN 활용 필요'] },
+              { t: '✓ 적합한 경우',  c: 'var(--emerald-600)', items: ['작은 아이콘 (< 5KB)', 'CSS 배경 이미지 단일 파일', '오프라인 HTML 이메일 템플릿', '캐시 분리가 불필요한 경우'] },
+              { t: '✕ 부적합한 경우', c: 'var(--red-600)', items: ['큰 이미지 (> 50KB)', '여러 페이지에서 재사용', '브라우저 캐싱이 중요할 때', '이미지 최적화·CDN 활용 필요'] },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 8 }}>{g.t}</p>
@@ -384,7 +384,7 @@ export default function Base64Page() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['인코딩', '결과', '주요 용도'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -439,12 +439,12 @@ export default function Base64Page() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/charcount',     icon: '🔡', name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
-              { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·트리·검증' },
-              { href: '/tools/art/lorem',         icon: '📝', name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
-              { href: '/tools/art/color',         icon: '🎨', name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/unit/battery',      icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/art/charcount',     name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
+              { href: '/tools/dev/json',          name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·트리·검증' },
+              { href: '/tools/art/lorem',         name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
+              { href: '/tools/art/color',         name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/unit/battery',      name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -459,9 +459,8 @@ export default function Base64Page() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

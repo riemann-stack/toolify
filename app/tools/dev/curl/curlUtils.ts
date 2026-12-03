@@ -47,18 +47,17 @@ export function maskValue(value: string, hint = 4): string {
 /* ─────────────────────────────────────────────
    카테고리 + 예시
    ───────────────────────────────────────────── */
-export const CATEGORIES: { id: CategoryId | 'all'; emoji: string; label: string }[] = [
-  { id: 'all',     emoji: '✨', label: '전체' },
-  { id: 'korean',  emoji: '🇰🇷', label: '한국 API' },
-  { id: 'global',  emoji: '🌐', label: '글로벌 API' },
-  { id: 'auth',    emoji: '🔐', label: '인증' },
-  { id: 'upload',  emoji: '📤', label: '업로드' },
-  { id: 'graphql', emoji: '🔌', label: 'GraphQL' },
+export const CATEGORIES: { id: CategoryId | 'all'; label: string }[] = [
+  { id: 'all',     label: '전체' },
+  { id: 'korean',  label: '한국 API' },
+  { id: 'global',  label: '글로벌 API' },
+  { id: 'auth',    label: '인증' },
+  { id: 'upload',  label: '업로드' },
+  { id: 'graphql', label: 'GraphQL' },
 ]
 
 export interface Example {
   id: string
-  emoji: string
   category: CategoryId
   name: string
   desc: string
@@ -68,7 +67,7 @@ export interface Example {
 export const EXAMPLES: Example[] = [
   /* ─── 한국 API (5) ─── */
   {
-    id: 'kakao-msg', emoji: '💬', category: 'korean', name: '카카오 메시지 보내기',
+    id: 'kakao-msg', category: 'korean', name: '카카오 메시지 보내기',
     desc: 'POST + Bearer 토큰 (talk_message/default_send_me)',
     command: `curl -v -X POST "https://kapi.kakao.com/v2/api/talk/memo/default/send" \\
   -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \\
@@ -76,7 +75,7 @@ export const EXAMPLES: Example[] = [
   --data-urlencode 'template_object={"object_type":"text","text":"안녕하세요!","link":{"web_url":"https://example.com"}}'`,
   },
   {
-    id: 'kakao-oauth', emoji: '💬', category: 'korean', name: '카카오 OAuth 토큰 발급',
+    id: 'kakao-oauth', category: 'korean', name: '카카오 OAuth 토큰 발급',
     desc: 'authorization_code → access_token (form-urlencoded)',
     command: `curl -X POST "https://kauth.kakao.com/oauth/token" \\
   -H "Content-Type: application/x-www-form-urlencoded" \\
@@ -86,14 +85,14 @@ export const EXAMPLES: Example[] = [
   -d "code=AUTH_CODE_HERE"`,
   },
   {
-    id: 'naver-search', emoji: '🇰🇷', category: 'korean', name: '네이버 검색 API',
+    id: 'naver-search', category: 'korean', name: '네이버 검색 API',
     desc: 'GET + X-Naver-Client-Id/Secret 헤더 (블로그 검색)',
     command: `curl -X GET "https://openapi.naver.com/v1/search/blog.json?query=%EB%89%B4%EC%8A%A4&display=10&start=1&sort=sim" \\
   -H "X-Naver-Client-Id: YOUR_CLIENT_ID" \\
   -H "X-Naver-Client-Secret: YOUR_CLIENT_SECRET"`,
   },
   {
-    id: 'toss-confirm', emoji: '💳', category: 'korean', name: '토스페이먼츠 결제 승인',
+    id: 'toss-confirm', category: 'korean', name: '토스페이먼츠 결제 승인',
     desc: 'POST + Basic Auth + JSON body',
     command: `curl -X POST "https://api.tosspayments.com/v1/payments/confirm" \\
   -H "Authorization: Basic dGVzdF9za19QOWRlMm9QTjk6" \\
@@ -101,7 +100,7 @@ export const EXAMPLES: Example[] = [
   -d '{"paymentKey":"PAYMENT_KEY_HERE","orderId":"order-12345","amount":15000}'`,
   },
   {
-    id: 'coupang-search', emoji: '🛍️', category: 'korean', name: '쿠팡 파트너스 검색',
+    id: 'coupang-search', category: 'korean', name: '쿠팡 파트너스 검색',
     desc: 'HMAC-SHA256 서명 헤더 (제휴 상품 검색)',
     command: `curl -X GET "https://api-gateway.coupang.com/v2/providers/affiliate_open_api/apis/openapi/v1/products/search?keyword=%EB%85%B8%ED%8A%B8%EB%B6%81&limit=20" \\
   -H "Authorization: CEA algorithm=HmacSHA256, access-key=YOUR_KEY, signed-date=240505T120000Z, signature=HMAC_SIGNATURE" \\
@@ -110,7 +109,7 @@ export const EXAMPLES: Example[] = [
 
   /* ─── 글로벌 API (4) ─── */
   {
-    id: 'github-user', emoji: '🐙', category: 'global', name: 'GitHub API — 사용자 정보',
+    id: 'github-user', category: 'global', name: 'GitHub API — 사용자 정보',
     desc: 'GET + Bearer 토큰 (Personal Access Token)',
     command: `curl -X GET "https://api.github.com/user" \\
   -H "Authorization: Bearer ghp_YOUR_TOKEN_HERE" \\
@@ -118,7 +117,7 @@ export const EXAMPLES: Example[] = [
   -H "X-GitHub-Api-Version: 2022-11-28"`,
   },
   {
-    id: 'openai-chat', emoji: '🤖', category: 'global', name: 'OpenAI Chat Completions',
+    id: 'openai-chat', category: 'global', name: 'OpenAI Chat Completions',
     desc: 'POST + Bearer + JSON (GPT-4 호출)',
     command: `curl -X POST "https://api.openai.com/v1/chat/completions" \\
   -H "Authorization: Bearer sk-YOUR_API_KEY" \\
@@ -133,18 +132,18 @@ export const EXAMPLES: Example[] = [
   }'`,
   },
   {
-    id: 'slack-webhook', emoji: '💬', category: 'global', name: 'Slack 웹훅 메시지',
+    id: 'slack-webhook', category: 'global', name: 'Slack 웹훅 메시지',
     desc: 'POST + JSON (Incoming Webhook)',
     command: `curl -X POST "https://hooks.slack.com/services/T00000/B00000/XXXXXXXX" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "text": "🚀 배포 완료!",
+    "text": "배포 완료!",
     "channel": "#dev",
     "username": "deploy-bot"
   }'`,
   },
   {
-    id: 'aws-s3-put', emoji: '☁️', category: 'global', name: 'AWS S3 PUT 객체',
+    id: 'aws-s3-put', category: 'global', name: 'AWS S3 PUT 객체',
     desc: 'PUT + AWS Signature V4 헤더',
     command: `curl -X PUT "https://my-bucket.s3.ap-northeast-2.amazonaws.com/path/to/file.txt" \\
   -H "Authorization: AWS4-HMAC-SHA256 Credential=AKIAYOUR/20240505/ap-northeast-2/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=YOUR_SIG" \\
@@ -155,7 +154,7 @@ export const EXAMPLES: Example[] = [
 
   /* ─── 인증·업로드·GraphQL (3) ─── */
   {
-    id: 'multipart-upload', emoji: '📤', category: 'upload', name: 'multipart 파일 업로드',
+    id: 'multipart-upload', category: 'upload', name: 'multipart 파일 업로드',
     desc: 'POST + -F (multipart/form-data)',
     command: `curl -X POST "https://api.example.com/upload" \\
   -H "Authorization: Bearer TOKEN" \\
@@ -164,7 +163,7 @@ export const EXAMPLES: Example[] = [
   -F "description=업로드 테스트"`,
   },
   {
-    id: 'graphql-query', emoji: '🔌', category: 'graphql', name: 'GraphQL 쿼리 (POST JSON)',
+    id: 'graphql-query', category: 'graphql', name: 'GraphQL 쿼리 (POST JSON)',
     desc: 'POST + query 필드 (변수 포함)',
     command: `curl -X POST "https://api.github.com/graphql" \\
   -H "Authorization: Bearer ghp_YOUR_TOKEN" \\
@@ -175,7 +174,7 @@ export const EXAMPLES: Example[] = [
   }'`,
   },
   {
-    id: 'basic-auth', emoji: '🔐', category: 'auth', name: 'Basic Auth (-u 옵션)',
+    id: 'basic-auth', category: 'auth', name: 'Basic Auth (-u 옵션)',
     desc: '-u user:password 자동 Base64 인코딩',
     command: `curl -X GET "https://api.example.com/protected" \\
   -u "myuser:mypassword" \\
@@ -1342,10 +1341,10 @@ export function fmtInt(n: number): string {
 }
 
 /* 언어 메타 */
-export const LANG_META: { id: LangId; emoji: string; name: string }[] = [
-  { id: 'fetch',  emoji: '🟨', name: 'JavaScript (fetch)' },
-  { id: 'axios',  emoji: '🟦', name: 'JavaScript (axios)' },
-  { id: 'python', emoji: '🐍', name: 'Python (requests)' },
-  { id: 'node',   emoji: '🟩', name: 'Node.js (http/https)' },
-  { id: 'go',     emoji: '🐹', name: 'Go (net/http)' },
+export const LANG_META: { id: LangId; name: string }[] = [
+  { id: 'fetch',  name: 'JavaScript (fetch)' },
+  { id: 'axios',  name: 'JavaScript (axios)' },
+  { id: 'python', name: 'Python (requests)' },
+  { id: 'node',   name: 'Node.js (http/https)' },
+  { id: 'go',     name: 'Go (net/http)' },
 ]

@@ -40,7 +40,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -54,7 +54,7 @@ const badge = (ok: boolean): React.CSSProperties => ({
   border: `1px solid color-mix(in srgb, var(${ok ? '--success' : '--danger'}) 30%, transparent)`,
   borderRadius: 'var(--radius-xs)',
   padding: '2px 8px',
-  fontSize: '12px',
+  fontSize: '13px',
   fontWeight: 600,
 })
 
@@ -238,11 +238,11 @@ export default function CssConverterPage() {
 {`html { font-size: 62.5%; }    /* 1rem = 10px */
 
 /* 내 코드 — 의도대로 */
-h1   { font-size: 3.2rem; }   /* 32px ✅ */
+h1   { font-size: 3.2rem; }   /* 32px ✓ */
 
 /* 1rem = 16px 전제의 서드파티 — 함께 축소 */
-.btn { font-size: 1rem; }     /* 기대 16px → 실제 10px ❌ */
-.p-4 { padding: 1rem; }       /* Tailwind 4단위, 기대 16px → 10px ❌ */`}
+.btn { font-size: 1rem; }     /* 기대 16px → 실제 10px ✕ */
+.p-4 { padding: 1rem; }       /* Tailwind 4단위, 기대 16px → 10px ✕ */`}
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             타이포그래피·여백 기본값을 rem으로 정의한 Bootstrap 5, spacing 1단위 = 0.25rem인 Tailwind CSS, rem을 쓰는 임베드 위젯(댓글·결제창 등)이 대표적인 충돌 지점입니다. 게다가 이 트릭은 프로젝트 전체를 한 번에 바꾸는 일괄 전환만 가능해, 이미 rem이 섞인 코드베이스에 점진적으로 도입할 수 없습니다. 62.5%가 고정 <span style={mono}>font-size: 10px</span> 선언보다 나은 점은 사용자의 브라우저 글꼴 크기 설정에 비례해 확대된다는 것 하나인데, 루트를 100%로 두어도 같은 이점을 얻습니다. 결론적으로 외부 CSS를 전부 통제할 수 없다면 루트를 100%(16px)로 유지하고 px ÷ 16 나눗셈은 변환기에 맡기는 편이 안전합니다 — 이 변환기의 root font-size 기본값이 16인 이유입니다.
@@ -319,7 +319,7 @@ ${CLAMP_EX}
                   <tr key={row.step}>
                     <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--accent-ink)' }}>{row.step}</td>
                     <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, whiteSpace: 'nowrap' }}>{row.range}</td>
-                    <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--muted)' }}>{row.code}</td>
+                    <td style={{ ...cell, borderBottom: i === arr.length - 1 ? 'none' : cell.borderBottom, fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--muted)' }}>{row.code}</td>
                   </tr>
                 ))}
               </tbody>
@@ -385,7 +385,7 @@ ${CLAMP_EX}
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px' }}>
               <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-ink)', marginBottom: '10px' }}>현행 방법 (aspect-ratio)</p>
               <div style={codeBox}>{`.box { aspect-ratio: 16 / 9; }`}</div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
                 <strong style={{ color: 'var(--success)' }}>장점</strong>: 직관적, 코드 단순, 자식 배치 자유<br />
                 <strong style={{ color: 'var(--danger)' }}>단점</strong>: IE 미지원
               </p>
@@ -400,7 +400,7 @@ ${CLAMP_EX}
   position: absolute;
   inset: 0;
 }`}</div>
-              <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
+              <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px' }}>
                 <strong style={{ color: 'var(--success)' }}>장점</strong>: 모든 브라우저 지원<br />
                 <strong style={{ color: 'var(--danger)' }}>단점</strong>: 코드 복잡, absolute 포지셔닝 필요
               </p>
@@ -423,9 +423,9 @@ ${CLAMP_EX}
 /* 자식 */
 .child  { font-size: 12px; }
 
-/* unitless (1.5)   → 자식 line-height = 12px × 1.5 = 18px  ✅ */
-/* em (1.5em)       → 자식 line-height = 20px × 1.5 = 30px  ❌ (부모 값 그대로 상속) */
-/* % (150%)         → 자식 line-height = 20px × 1.5 = 30px  ❌ */`}
+/* unitless (1.5)   → 자식 line-height = 12px × 1.5 = 18px  ✓ */
+/* em (1.5em)       → 자식 line-height = 20px × 1.5 = 30px  ✕ (부모 값 그대로 상속) */
+/* % (150%)         → 자식 line-height = 20px × 1.5 = 30px  ✕ */`}
           </div>
         </div>
 
@@ -476,7 +476,7 @@ ${CLAMP_EX}
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</p>
                 </div>
               </Link>
             ))}

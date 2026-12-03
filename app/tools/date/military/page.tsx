@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import MilitaryClient from './MilitaryClient'
-import AdSlot from '@/components/AdSlot'
+import { todayStr } from '@/lib/date'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
 import Faq from '@/components/Faq'
@@ -45,7 +45,7 @@ const FAQ_LD = [
               },
               {
                 q: '특정 날짜 기준으로도 복무율을 계산할 수 있나요?',
-                a: '네. 본 계산기는 <strong>"특정 날짜 기준"</strong> 옵션을 제공합니다. 다음 휴가 복귀일, 새해, 생일 등 임의의 날짜를 기준으로 한 복무율과 D-day를 계산할 수 있어 일정 계획에 유용합니다.',
+                a: '네. 결과 아래 <strong>「기준일」</strong>에서 <strong>「특정 날짜」</strong>를 고르면 다음 휴가 복귀일, 새해, 생일 등 원하는 날짜를 기준으로 한 복무율과 D-day를 볼 수 있습니다.',
               },
               {
                 q: '입대 100일이 일병 진급일인가요?',
@@ -74,26 +74,23 @@ export default function MilitaryPage() {
       <p className="tp-lead">
         입대일 기준 <strong style={{ color: 'var(--text)' }}>전역일과 복무율</strong>을 시각화.
       </p>
+      <UpdatedMeta
+        date="2026년 12월"
+        basis="복무기간 = 병무청 병역이행안내(2026년 7월 확인) / 전역일 산정 = 「병역법」 제18조·시행령 제27조 + 「행정기본법」 제6조제1항에 따라 준용하는 「민법」 제160조 / 진급 = 「군인사법 시행규칙」 제32조(현행 국방부령 제1217호, 2026-08-04 시행 — 제32조는 2025-10-24 개정 그대로, 2026년 12월 확인)"
+        sources={[
+          { label: '병역법 제18조(현역의 복무) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/병역법/제18조' },
+          { label: '군인사법 시행규칙 제32조(병의 진급 등) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/군인사법시행규칙/제32조' },
+          { label: '군인사법 시행규칙 제·개정문 목록 — 국가법령정보센터', href: 'https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=006831&chrClsCd=010102' },
+          { label: '행정기본법 제6조(행정에 관한 기간의 계산) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/행정기본법/제6조' },
+          { label: '민법 제160조(역에 의한 계산) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/민법/제160조' },
+          { label: '병무청 병역이행안내', href: 'https://www.mma.go.kr/contents.do?mc=usr0000041' },
+        ]}
+      />
 
-      <MilitaryClient />
-
-      {/* 본문 광고 */}
-      <AdSlot position="in-article" minHeight={200} />
+      <MilitaryClient buildDate={todayStr()} />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-
-        {/* ── 1. 기준일·출처 ── */}
-        <UpdatedMeta
-          date="2026년 7월"
-          basis="복무기간 = 병무청 병역이행안내 / 전역일 산정 = 「병역법」 제18조·시행령 제27조 + 「민법」 제160조 / 진급 = 「군인사법 시행규칙」 제32조 (국방부령 제1207호, 시행 2026-03-01)"
-          sources={[
-            { label: '병역법 제18조(현역의 복무) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/병역법/제18조' },
-            { label: '군인사법 시행규칙 제32조(병의 진급 등) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/군인사법시행규칙/제32조' },
-            { label: '민법 제160조(역에 의한 계산) — 국가법령정보센터', href: 'https://www.law.go.kr/법령/민법/제160조' },
-            { label: '병무청 병역이행안내', href: 'https://www.mma.go.kr/contents.do?mc=usr0000041' },
-          ]}
-        />
 
         {/* ── 2. 복무 기간·형태 통합표 ── */}
         <div>
@@ -110,7 +107,7 @@ export default function MilitaryPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['복무 형태', '기간', '일수', '특징'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -131,7 +128,7 @@ export default function MilitaryPage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500 }}>{r.t}</td>
                     <td style={{ padding: '10px 12px', color: r.c, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.p}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '12px' }}>{r.note}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{r.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -149,17 +146,16 @@ export default function MilitaryPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
             {[
-              { i: '🎒', t: '신병교육 수료',      d: '육군 5주 · 해병대 6주 후 자대 배치', color: 'var(--cat-health)' },
-              { i: '🎖️', t: '일병 진급 (2개월)',  d: '이병 최저복무기간 2개월 경과',       color: 'var(--accent)' },
-              { i: '🥇', t: '입대 100일',        d: '면회·100일 휴가 문화 (진급일 아님)',  color: 'var(--cat-art)' },
-              { i: '⏱️', t: '복무 50% (반환점)', d: '절반 통과',                          color: 'var(--cat-sports)' },
-              { i: '🔥', t: '전역 D-100',        d: '"말년" 시작 — 18개월 기준 약 82%',   color: 'var(--warning)' },
-              { i: '👑', t: '전역 D-30',         d: '"왕고" 시기',                        color: 'var(--danger)' },
+              { t: '신병교육 수료',      d: '육군 5주 · 해병대 6주 후 자대 배치', color: 'var(--cat-health)' },
+              { t: '일병 진급 (2개월)',  d: '이병 최저복무기간 2개월 경과',       color: 'var(--accent)' },
+              { t: '입대 100일',        d: '면회·100일 휴가 문화 (진급일 아님)',  color: 'var(--cat-art)' },
+              { t: '복무 50% (반환점)', d: '절반 통과',                          color: 'var(--cat-sports)' },
+              { t: '전역 D-100',        d: '"말년" 시작 — 18개월 기준 약 82%',   color: 'var(--warning)' },
+              { t: '전역 D-30',         d: '"왕고" 시기',                        color: 'var(--danger)' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${m.color}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: 18, marginBottom: 4 }}>{m.i}</p>
-                <p style={{ fontSize: 13, color: m.color, fontWeight: 700, marginBottom: 2 }}>{m.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
+                <p style={{ fontSize: 14, color: m.color, fontWeight: 700, marginBottom: 2 }}>{m.t}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
               </div>
             ))}
           </div>
@@ -177,40 +173,40 @@ export default function MilitaryPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--danger)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--danger)', fontWeight: 700, marginBottom: 6 }}>📉 전역이 밀리는 3가지 (법정)</p>
+              <p style={{ fontSize: 13, color: 'var(--danger)', fontWeight: 700, marginBottom: 6 }}>전역이 밀리는 3가지 (법정)</p>
               <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
                 <li>징역·금고·구류형의 <strong>집행일수</strong></li>
                 <li><strong>군기교육처분일수</strong></li>
                 <li><strong>복무이탈일수</strong></li>
               </ul>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
                 해당 일수 <strong style={{ color: 'var(--text)' }}>전부</strong>가 미산입입니다 — 면제되는 하한(예: 며칠 이내)은 없습니다.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--success)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--success)', fontWeight: 700, marginBottom: 6 }}>= 모든 휴가 (영향 없음)</p>
+              <p style={{ fontSize: 13, color: 'var(--success)', fontWeight: 700, marginBottom: 6 }}>모든 휴가 — 전역일 영향 없음</p>
               <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
                 <li>정기휴가 · 공가</li>
                 <li>청원휴가 (본인·가족 질병, 혼인 등)</li>
                 <li>특별휴가 = <strong>포상</strong>·위로·보상휴가</li>
               </ul>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
                 휴가는 <strong style={{ color: 'var(--text)' }}>승인된 복무 중 부재</strong>라 복무기간에 그대로 산입됩니다.
                 <strong style={{ color: 'var(--text)' }}> 포상휴가를 많이 받아도 전역일은 당겨지지 않습니다</strong> — 나가는 휴가 일수가 늘 뿐입니다.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--cat-health)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--cat-health)', fontWeight: 700, marginBottom: 6 }}>🏥 병가 — 신분에 따라 다름</p>
+              <p style={{ fontSize: 13, color: 'var(--cat-health)', fontWeight: 700, marginBottom: 6 }}>병가 — 신분에 따라 다름</p>
               <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
                 <li><strong>현역병</strong>: 청원휴가로 산입 → 전역일 불변</li>
                 <li><strong>사회복무요원</strong>: 공무 외 병가는 통산 30일까지만 산입, 초과분만큼 연장복무</li>
               </ul>
-              <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
+              <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
                 병가는 「병역법」 제18조제3항의 미산입 3사유에 <strong style={{ color: 'var(--text)' }}>포함되지 않습니다</strong>.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--warning)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--warning)', fontWeight: 700, marginBottom: 6 }}>⚠️ 군기교육 (영창 대체)</p>
+              <p style={{ fontSize: 13, color: 'var(--warning)', fontWeight: 700, marginBottom: 6 }}>군기교육 (영창 대체)</p>
               <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: 'var(--text)', lineHeight: 1.85 }}>
                 <li>2020년 8월 영창 폐지 → 군기교육으로 대체</li>
                 <li>「군인사법」 제57조상 <strong>15일 이내</strong></li>
@@ -240,7 +236,7 @@ export default function MilitaryPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['계급', '진급 최저복무기간', '입대 기준 누적', '비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -255,7 +251,7 @@ export default function MilitaryPage() {
                     <td style={{ padding: '10px 12px', color: r.c, fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.r}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{r.t}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '12px' }}>{r.note}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: '13px' }}>{r.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -294,7 +290,7 @@ export default function MilitaryPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['시점', '육군', '해군', '공군', '비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -313,7 +309,7 @@ export default function MilitaryPage() {
                     <td style={{ padding: '8px 12px', textAlign: 'center', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r[1]}</td>
                     <td style={{ padding: '8px 12px', textAlign: 'center', color: 'var(--muted)' }}>{r[2]}</td>
                     <td style={{ padding: '8px 12px', textAlign: 'center', color: 'var(--muted)' }}>{r[3]}</td>
-                    <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 12 }}>{r[4]}</td>
+                    <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 13 }}>{r[4]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -351,7 +347,7 @@ export default function MilitaryPage() {
           <Callout tone="warn" title="월말에 입영했다면 — 「−1일」이 그대로 통하지 않습니다">
             <p>
               8월 31일에 18개월로 입영하면 「+18개월」이 <strong>2월 31일</strong>이라 존재하지 않습니다.
-              「병역법」에는 만료일 계산 규칙이 없어 <strong>「민법」 제155조</strong>에 따라 민법 기간 규정이 준용되는데,
+              「병역법」에는 만료일 계산 규칙이 없어 <strong>「행정기본법」 제6조제1항</strong>에 따라 「민법」의 기간 규정을 준용하는데,
               제160조제2항은 해당일이 있으면 <strong>그 전일</strong>에(= 통념 공식의 −1일), 제160조제3항은 해당일이 없으면
               <strong> 그 달의 말일</strong>에 기간이 만료한다고 정합니다. 즉 <strong>2월 말일이 곧 전역일</strong>이며
               여기서 다시 1일을 빼지 않습니다. 본 계산기는 이 규정대로 산정합니다.
@@ -362,9 +358,6 @@ export default function MilitaryPage() {
             </p>
           </Callout>
         </div>
-
-        {/* FAQ 직후 광고 슬롯 */}
-        <AdSlot position="between-tools" minHeight={250} />
 
         {/* ── 7. FAQ ── */}
         <div>
@@ -378,10 +371,10 @@ export default function MilitaryPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',      icon: '📅', name: 'D-Day 계산기', desc: '두 날짜 사이·페이스 통합' },
-              { href: '/tools/date/age',       icon: '🎂', name: '만 나이 계산기',    desc: '법 개정 기준 만 나이' },
-              { href: '/tools/date/jet-lag',   icon: '✈️', name: '시차 적응 계산기',  desc: '여행 시차 적응 일정' },
-              { href: '/tools/date/age?tab=life', icon: '⏳', name: '생애 시간 보기',  desc: '기대수명 기준 시간 환산' },
+              { href: '/tools/date/dday',      name: 'D-Day 계산기', desc: '두 날짜 사이·페이스 통합' },
+              { href: '/tools/date/age',       name: '만 나이 계산기',    desc: '법 개정 기준 만 나이' },
+              { href: '/tools/date/jet-lag',   name: '시차 적응 계산기',  desc: '여행 시차 적응 일정' },
+              { href: '/tools/date/age?tab=life', name: '생애 시간 보기',  desc: '기대수명 기준 시간 환산' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -396,9 +389,8 @@ export default function MilitaryPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>
@@ -412,7 +404,7 @@ export default function MilitaryPage() {
             { label: '병무청 병역이행안내', href: 'https://www.mma.go.kr/contents.do?mc=usr0000041' },
           ]}
         >
-          전역일은 <strong>「병역법」 제18조·시행령 제27조(입영일 기산)</strong>와 <strong>「민법」 제160조(기간 만료)</strong>에 따른 산정입니다.
+          전역일은 <strong>「병역법」 제18조·시행령 제27조(입영일 기산)</strong>와 「행정기본법」 제6조제1항에 따라 준용하는 <strong>「민법」 제160조(기간 만료)</strong>에 따른 산정입니다.
           병무청이 공식 전역일 계산기를 제공하지 않아 <strong>월말 입영 사례의 실무 처리는 1차출처로 확인하지 못했습니다</strong>.
           군기교육·형 집행·복무이탈이 있었다면 그 일수만큼 전역이 밀리며, 전역 보류 사유(제18조제4항)도 있을 수 있습니다.
           정확한 전역일·복무 일수는 <strong>병무청 민원24</strong>(mma.go.kr) 또는 소속 부대 인사처에서 확인하세요.

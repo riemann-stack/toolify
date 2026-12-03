@@ -141,7 +141,7 @@ export default function PomodoroClient() {
         ? ((completed + 1) % longEvery === 0 ? 'long' : 'short')
         : 'focus'
       sendNotif(
-        completedPhase === 'focus' ? '🍅 집중 완료!' : '✅ 휴식 완료!',
+        completedPhase === 'focus' ? '집중 완료!' : '✓ 휴식 완료!',
         completedPhase === 'focus'
           ? `잘하셨어요. ${PHASES[nextPhase].label}을 시작하세요.`
           : '다시 집중할 시간입니다.'
@@ -233,8 +233,7 @@ export default function PomodoroClient() {
     const mins = Math.floor(seconds / 60)
     const secs = seconds % 60
     const t = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-    const emoji = phase === 'focus' ? '🍅' : (phase === 'short' ? '☕' : '🌙')
-    const next = `${emoji} ${t} — ${PHASES[phase].label}`
+    const next = `${t} — ${PHASES[phase].label}`
     document.title = next
     lastSetTitleRef.current = next
   }, [seconds, phase, running, tickTitle])
@@ -490,7 +489,7 @@ export default function PomodoroClient() {
             </div>
             <div className={styles.bigStat}>
               <div className={styles.bigStatLabel}>연속 일수</div>
-              <div className={styles.bigStatValue}>{insights.streak}일 🔥</div>
+              <div className={styles.bigStatValue}>{insights.streak}일</div>
               <div className={styles.bigStatHint}>매일 1회 이상 집중 시 카운트</div>
             </div>
           </div>
@@ -516,7 +515,6 @@ export default function PomodoroClient() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {insights.bestHour !== null && (
               <div className={styles.insightCard}>
-                <span className={styles.insightIcon}>🌅</span>
                 <div>
                   <div className={styles.insightTitle}>가장 집중 잘 되는 시간대</div>
                   <div className={styles.insightDesc}>
@@ -527,7 +525,6 @@ export default function PomodoroClient() {
             )}
             {insights.bestDayOfWeek !== null && (
               <div className={styles.insightCard}>
-                <span className={styles.insightIcon}>📅</span>
                 <div>
                   <div className={styles.insightTitle}>가장 생산적인 요일</div>
                   <div className={styles.insightDesc}>
@@ -537,7 +534,6 @@ export default function PomodoroClient() {
               </div>
             )}
             <div className={styles.insightCard}>
-              <span className={styles.insightIcon}>📊</span>
               <div>
                 <div className={styles.insightTitle}>전체 누적</div>
                 <div className={styles.insightDesc}>
@@ -551,7 +547,7 @@ export default function PomodoroClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel}>오늘 완료한 세션</label>
             {todayHistory.length === 0 ? (
-              <div className={styles.emptyState}>아직 기록이 없습니다. 첫 세션을 시작해 보세요 🍅</div>
+              <div className={styles.emptyState}>아직 기록이 없습니다. 첫 세션을 시작해 보세요</div>
             ) : (
               <div className={styles.historyList}>
                 {todayHistory.map(s => {
@@ -561,7 +557,7 @@ export default function PomodoroClient() {
                     <div key={s.id} className={styles.historyRow}>
                       <span className={styles.historyTime}>{t}</span>
                       <span className={styles.historyTask}>
-                        {s.phase === 'focus' ? '🍅' : (s.phase === 'short' ? '☕' : '🌙')} {s.task}
+                        {s.task}
                       </span>
                       <span className={styles.historyDur}>{s.durationMin}분</span>
                     </div>
@@ -626,7 +622,7 @@ export default function PomodoroClient() {
                   className={`${styles.presetCard} ${activePreset === p.id ? styles.presetCardActive : ''}`}
                   onClick={() => applyPreset(p.id)}>
                   {p.badge && <span className={styles.presetBadge}>{p.badge}</span>}
-                  <div className={styles.presetTitle}>{p.emoji} {p.name}</div>
+                  <div className={styles.presetTitle}>{p.name}</div>
                   <div className={styles.presetTime}>집중 {p.focus}분 · 휴식 {p.short}분 · 긴 휴식 {p.long}분 ({p.every}회마다)</div>
                   <div className={styles.presetDesc}>{p.desc}</div>
                 </button>
@@ -756,7 +752,6 @@ export default function PomodoroClient() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {AMBIENT_SOUNDS.map(s => (
                 <div key={s.id} className={styles.guideCard}>
-                  <span className={styles.guideEmoji}>{s.emoji}</span>
                   <div>
                     <div className={styles.guideTitle}>{s.name}</div>
                     <div className={styles.guideDesc}>{s.desc}</div>
@@ -773,16 +768,15 @@ export default function PomodoroClient() {
             <label className={styles.cardLabel}>집중력 향상 팁 7가지</label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {[
-                { e: '📵', t: '알림 끄기', d: '스마트폰을 무음·뒤집어 놓거나 다른 방에 두세요. 한 연구(G. Mark 등)에선 한 번 흐트러지면 원래 작업으로 돌아오는 데 평균 약 23분이 걸린다고 보고합니다.' },
-                { e: '🧘', t: '한 번에 하나만', d: '동시에 여러 일을 하면 작업 전환 비용 때문에 생산성과 정확도가 떨어진다는 연구가 많습니다. 한 뽀모도로 = 한 작업.' },
-                { e: '💧', t: '수분 보충', d: '가벼운 탈수도 집중력·기분에 부정적 영향을 줄 수 있습니다. 휴식마다 한 모금씩.' },
-                { e: '🪟', t: '시야 환기', d: '20-20-20 규칙: 20분마다 20피트(6m) 떨어진 곳을 20초간 보세요. 안구 피로 ↓' },
-                { e: '🍫', t: '간단한 보상', d: '4사이클 완료 시 좋아하는 음악·간식 등으로 도파민을 보상해 습관화.' },
-                { e: '📝', t: '딴 생각 메모', d: '집중 중 떠오른 다른 일은 즉시 종이에 적고 다음 휴식에 처리.' },
-                { e: '😴', t: '수면이 우선', d: '6시간 이하 수면은 뽀모도로 효과를 반감시킵니다. 7시간 이상 권장.' },
+                { t: '알림 끄기', d: '스마트폰을 무음·뒤집어 놓거나 다른 방에 두세요. 한 연구(G. Mark 등)에선 한 번 흐트러지면 원래 작업으로 돌아오는 데 평균 약 23분이 걸린다고 보고합니다.' },
+                { t: '한 번에 하나만', d: '동시에 여러 일을 하면 작업 전환 비용 때문에 생산성과 정확도가 떨어진다는 연구가 많습니다. 한 뽀모도로 = 한 작업.' },
+                { t: '수분 보충', d: '가벼운 탈수도 집중력·기분에 부정적 영향을 줄 수 있습니다. 휴식마다 한 모금씩.' },
+                { t: '시야 환기', d: '20-20-20 규칙: 20분마다 20피트(6m) 떨어진 곳을 20초간 보세요. 안구 피로 ↓' },
+                { t: '간단한 보상', d: '4사이클 완료 시 좋아하는 음악·간식 등으로 도파민을 보상해 습관화.' },
+                { t: '딴 생각 메모', d: '집중 중 떠오른 다른 일은 즉시 종이에 적고 다음 휴식에 처리.' },
+                { t: '수면이 우선', d: '6시간 이하 수면은 뽀모도로 효과를 반감시킵니다. 7시간 이상 권장.' },
               ].map((it, i) => (
                 <div key={i} className={styles.guideCard}>
-                  <span className={styles.guideEmoji}>{it.e}</span>
                   <div>
                     <div className={styles.guideTitle}>{it.t}</div>
                     <div className={styles.guideDesc}>{it.d}</div>
@@ -796,7 +790,7 @@ export default function PomodoroClient() {
 
       {/* 면책 */}
       <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, padding: '10px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', lineHeight: 1.7 }}>
-        ⚠️ 본 도구는 집중 보조용 타이머이며, 학습·업무 효과는 개인의 컨디션·환경·작업 성격에 따라 달라집니다. 충분한 수면·휴식·운동이 어떤 시간 관리 기법보다 우선합니다. 무리한 연속 사용은 권장하지 않습니다.
+        본 도구는 집중 보조용 타이머이며, 학습·업무 효과는 개인의 컨디션·환경·작업 성격에 따라 달라집니다. 충분한 수면·휴식·운동이 어떤 시간 관리 기법보다 우선합니다. 무리한 연속 사용은 권장하지 않습니다.
       </p>
     </div>
   )

@@ -127,19 +127,22 @@
 .teaBtn {
   appearance: none;
   -webkit-appearance: none;
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 6px;
+  min-height: 40px;
+  padding: 6px 4px;
   cursor: pointer;
   font-family: var(--font-sans);
   text-align: center;
   min-width: 0;
-}@media (hover: hover) {
+}
+.teaBtn::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
   .teaBtn:hover { border-color: var(--accent); }
 }
 .teaBtnActive {
@@ -147,24 +150,46 @@
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent);
 }
-.teaHead {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.teaEmoji { font-size: 16px; line-height: 1; }
-.teaLabel { font-size: 15px; font-weight: 700; color: var(--text); }
-.teaDesc {
-  font-size: 13px;
+.teaLabel { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.teaBtnActive .teaLabel { color: var(--accent-ink); }
+
+/* ── 입력 카드 한 장 (휴대폰 입력 줄이기) ── */
+.inCard .cardLabel { margin-bottom: 10px; }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secLabel { font-size: 14px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.secHint { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.5; }
+.secHint strong { color: var(--text); font-weight: 600; }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
+.selLine b { color: var(--text); font-weight: 700; }
+.inlineRow { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.inCard .row2 .field { margin-bottom: 0; }
+/* 물 빠른 값(200ml)이 찻잎(2g)보다 길어 물 칸을 넓게 — 360px에서 칩 글자가 테두리에 붙지 않게 */
+.inCard .row2 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.presetGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.presetChip {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  min-height: 40px;
+  padding: 0 2px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border);
+  background: var(--bg3);
   color: var(--muted);
-  line-height: 1.4;
   font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
-@media (max-width: 380px) {
-  .teaLabel { font-size: 14px; }
-  .teaDesc  { font-size: 13px; }
+.presetChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
+  .presetChip:hover { border-color: var(--accent); color: var(--text); }
+}
+.sec .coldToggle { margin-top: 0; padding-top: 0; border-top: none; min-height: 40px; }
+@media (max-width: 480px) {
+  .card { padding: 16px 14px; }
 }
 
 /* 히어로 */
@@ -286,6 +311,11 @@
 .detailTable tr:last-child td { border-bottom: none; }
 .cellAccent { color: var(--accent); }
 .cellMono { font-family: var(--font-sans); }
+/* 표는 가로 스크롤 안 — 머리·숫자+단위 칸('1분 15초', '25 mg/g')은 한 줄로 */
+.detailTable th, .detailTable .cellMono { white-space: nowrap; }
+@media (max-width: 480px) {
+  .detailTable th, .detailTable td { padding-left: 8px; padding-right: 8px; }
+}
 
 .tableScroll {
   overflow-x: auto;
@@ -294,6 +324,9 @@
 .tableScroll table {
   min-width: 360px;
 }
+/* 두세 칸 표는 휴대폰 폭에 맞춤 — 360px 최소 폭이면 오른쪽 값이 잘려 보였다 */
+.tableScroll .fitTable { min-width: 0; }
+.fitTable td:first-child { white-space: nowrap; }
 
 /* 도움말 */
 .helpText {
@@ -446,13 +479,13 @@
 
 /* 안내 */
 .warnCard {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 /* 면책 */

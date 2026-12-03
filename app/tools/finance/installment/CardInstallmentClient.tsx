@@ -4,6 +4,8 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './installment.module.css'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 // ─────────────────────────────────────────────
 // 유틸
@@ -102,6 +104,8 @@ export default function CardInstallmentClient() {
   const [payMonths, setPayMonths] = useState<string>('4')
   const [cashDiscount, setCashDiscount] = useState<string>('0')
   const [rewardPoints, setRewardPoints] = useState<string>('0')
+  /* 일시불 할인·포인트 접는 칸 — 결과 아래(일시불 비교용) */
+  const [cashOpen, setCashOpen] = useState(false)
 
   // ─ TAB 2 ─
   const [cmpAmount, setCmpAmount] = useState<string>('1,000,000')
@@ -268,9 +272,9 @@ export default function CardInstallmentClient() {
         `[일시불 vs 할부 비교]`,
         `구매금액: ${fmtKRW(cmpCalc.amt)}`,
         ``,
-        `🟢 일시불 (${pctIn(cmpDiscount, 30)}% 할인): ${fmtKRW(cmpCalc.cash)}`,
-        `🟡 무이자 ${cmpFreeMonths}개월: ${fmtKRW(cmpCalc.free.total)} (월 ${fmtKRW(cmpCalc.free.monthlyPayment)})`,
-        `🔴 유이자 ${cmpPaidMonths}개월 (${pctIn(cmpRate, 30)}%): ${fmtKRW(cmpCalc.paid.total)} (1회차 ${fmtKRW(cmpCalc.paid.monthlyPayment)})`,
+        `일시불 (${pctIn(cmpDiscount, 30)}% 할인): ${fmtKRW(cmpCalc.cash)}`,
+        `무이자 ${cmpFreeMonths}개월: ${fmtKRW(cmpCalc.free.total)} (월 ${fmtKRW(cmpCalc.free.monthlyPayment)})`,
+        `유이자 ${cmpPaidMonths}개월 (${pctIn(cmpRate, 30)}%): ${fmtKRW(cmpCalc.paid.total)} (1회차 ${fmtKRW(cmpCalc.paid.monthlyPayment)})`,
         ``,
         `해석: ${cmpInterpretation.text}`,
         ``,
@@ -382,7 +386,7 @@ export default function CardInstallmentClient() {
       {/* ──────────── TAB 1 ──────────── */}
       {tab === 'calc' && (
         <>
-          {/* 구매금액 */}
+          {/* 입력 한 카드 — 구매금액 · 할부 개월 · 할부 종류(+수수료율) */}
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>구매금액</span>
@@ -400,184 +404,163 @@ export default function CardInstallmentClient() {
               />
               <span className={s.unit}>원</span>
             </div>
-          </div>
 
-          {/* 할부 개월 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>할부 개월</span>
-              <span className={s.cardLabelHint}>한국 카드 표준</span>
-            </div>
-            <div className={s.monthsGrid} role="group" aria-label="할부 개월">
-              {MONTH_OPTIONS.map(m => (
+            <div className={s.sec}>
+              <div className={s.cardLabel}>
+                <span>할부 개월</span>
+                <span className={s.cardLabelHint}>한국 카드 표준 · <strong className={s.headVal}>{months === 0 ? '직접 입력' : `${months}개월`}</strong></span>
+              </div>
+              {/* 휴대폰에서는 6칸 두 줄 — 단추에는 숫자만 보이고 '개월'은 화면 읽기용으로 남긴다(위 제목이 단위) */}
+              <div className={s.monthsGrid} role="group" aria-label="할부 개월">
+                {MONTH_OPTIONS.map(m => (
+                  <button
+                    key={m}
+                    aria-pressed={months === m}
+                    className={`${s.monthBtn} ${months === m ? s.monthActive : ''}`}
+                    onClick={() => setMonths(m)}
+                    type="button"
+                  >
+                    {m}<span className={s.monthUnit}>개월</span>
+                  </button>
+                ))}
                 <button
-                  key={m}
-                  aria-pressed={months === m}
-                  className={`${s.monthBtn} ${months === m ? s.monthActive : ''}`}
-                  onClick={() => setMonths(m)}
+                  aria-pressed={months === 0}
+                  className={`${s.monthBtn} ${months === 0 ? s.monthActive : ''}`}
+                  onClick={() => setMonths(0)}
                   type="button"
                 >
-                  {m}개월
+                  직접
                 </button>
-              ))}
-              <button
-                aria-pressed={months === 0}
-                className={`${s.monthBtn} ${months === 0 ? s.monthActive : ''}`}
-                onClick={() => setMonths(0)}
-                type="button"
-              >
-                직접
-              </button>
-            </div>
-            {months === 0 && (
-              <div className={s.monthCustomRow}>
-                <label htmlFor="inst-custom-month" className={s.subLabel}>개월 수 직접 입력</label>
-                <input id="inst-custom-month"
-                  className={s.smallInput}
-                  type="number"
-                  inputMode="numeric"
-                  min="1"
-                  max={MAX_CUSTOM_MONTHS}
-                  step="1"
-                  value={customMonth}
-                  onChange={e => setCustomMonth(e.target.value)}
-                  placeholder="예: 15"
-                />
               </div>
-            )}
-          </div>
-
-          {/* 할부 종류 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>할부 종류</span>
-              <span className={s.cardLabelHint}>이자 발생 여부</span>
-            </div>
-            <div className={s.typeGrid} role="group" aria-label="할부 종류">
-              <button
-                aria-pressed={installType === 'free'}
-                className={`${s.typeBtn} ${s.typeFree} ${installType === 'free' ? s.typeActive : ''}`}
-                onClick={() => setInstallType('free')}
-                type="button"
-              >
-                <span>🟢 무이자</span>
-                <span className={s.typeBadge}>0% 이자</span>
-              </button>
-              <button
-                aria-pressed={installType === 'partial'}
-                className={`${s.typeBtn} ${s.typePartial} ${installType === 'partial' ? s.typeActive : ''}`}
-                onClick={() => setInstallType('partial')}
-                type="button"
-              >
-                <span>🟡 부분무이자</span>
-                <span className={s.typeBadge}>일부 무이자</span>
-              </button>
-              <button
-                aria-pressed={installType === 'paid'}
-                className={`${s.typeBtn} ${s.typePaid} ${installType === 'paid' ? s.typeActive : ''}`}
-                onClick={() => setInstallType('paid')}
-                type="button"
-              >
-                <span>🔴 유이자</span>
-                <span className={s.typeBadge}>이자 발생</span>
-              </button>
+              {months === 0 && (
+                <div className={`${s.monthCustomRow} ${s.inlineRow}`}>
+                  <label htmlFor="inst-custom-month" className={s.inlineLabel}>개월 수 직접 입력</label>
+                  <div className={s.inputRow}>
+                    <input id="inst-custom-month"
+                      className={`${s.smallInput} ${s.shortInput}`}
+                      type="number"
+                      inputMode="numeric"
+                      min="1"
+                      max={MAX_CUSTOM_MONTHS}
+                      step="1"
+                      value={customMonth}
+                      onChange={e => setCustomMonth(e.target.value)}
+                      placeholder="예: 15"
+                    />
+                    <span className={s.unit}>개월</span>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {installType !== 'free' && (
-              <div className={s.rateRow}>
-                <label htmlFor="inst-rate" className={s.subLabel}>연 수수료율 (%)</label>
-                <div className={s.inputRow}>
-                  <input id="inst-rate"
-                    className={s.smallInput}
-                    type="number"
-                    inputMode="decimal"
-                    min="0"
-                    max="50"
-                    step="0.1"
-                    value={rate}
-                    onChange={e => setRate(e.target.value)}
-                  />
-                  <span className={s.unit}>% / 년</span>
-                </div>
-                <p className={s.rateHint}>
-                  카드사·할부 기간·이용자에 따라 수수료율이 다릅니다. 정확한 값은 카드사 앱·고객센터 또는 결제 화면에서 확인 후 입력하세요.
-                </p>
+            <div className={s.sec}>
+              <div className={s.cardLabel}>
+                <span>할부 종류</span>
+                <span className={`${s.cardLabelHint} ${s.typeNote} ${installType === 'free' ? s.typeNoteFree : installType === 'partial' ? s.typeNotePartial : s.typeNotePaid}`}>
+                  {installType === 'free' ? '0% 이자' : installType === 'partial' ? '일부 무이자' : '이자 발생'}
+                </span>
               </div>
-            )}
+              <div className={s.typeGrid} role="group" aria-label="할부 종류">
+                <button
+                  aria-pressed={installType === 'free'}
+                  className={`${s.typeBtn} ${s.typeFree} ${installType === 'free' ? s.typeActive : ''}`}
+                  onClick={() => setInstallType('free')}
+                  type="button"
+                >
+                  무이자
+                </button>
+                <button
+                  aria-pressed={installType === 'partial'}
+                  className={`${s.typeBtn} ${s.typePartial} ${installType === 'partial' ? s.typeActive : ''}`}
+                  onClick={() => setInstallType('partial')}
+                  type="button"
+                >
+                  부분무이자
+                </button>
+                <button
+                  aria-pressed={installType === 'paid'}
+                  className={`${s.typeBtn} ${s.typePaid} ${installType === 'paid' ? s.typeActive : ''}`}
+                  onClick={() => setInstallType('paid')}
+                  type="button"
+                >
+                  유이자
+                </button>
+              </div>
 
-            {installType === 'partial' && (
-              <div className={s.rateRow}>
-                <label htmlFor="inst-pay-months" className={s.subLabel}>고객부담 회차 (1회차부터 N회차까지 수수료 부담)</label>
-                <div className={s.inputRow}>
-                  <input
-                    id="inst-pay-months"
-                    className={s.smallInput}
-                    type="number"
-                    inputMode="numeric"
-                    min="0"
-                    max={effMonths}
-                    step="1"
-                    value={payMonths}
-                    onChange={e => setPayMonths(e.target.value)}
-                  />
-                  <span className={s.unit}>회 / {effMonths}회 중</span>
+              {installType !== 'free' && (
+                <div className={s.rateRow}>
+                  <div className={s.inlineRow}>
+                    <label htmlFor="inst-rate" className={s.inlineLabel}>연 수수료율</label>
+                    <div className={s.inputRow}>
+                      <input id="inst-rate"
+                        className={`${s.smallInput} ${s.shortInput}`}
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        max="50"
+                        step="0.1"
+                        value={rate}
+                        onChange={e => setRate(e.target.value)}
+                      />
+                      <span className={s.unit}>% / 년</span>
+                    </div>
+                  </div>
+                  <p className={s.rateHint}>카드사·기간·등급마다 다름 — 결제 화면에서 확인</p>
                 </div>
-                <p className={s.rateHint}>
-                  카드사 부분 무이자는 보통 앞 회차에 수수료를 내고 뒤 회차가 면제됩니다(예: 12개월 중 1~4회차 고객부담, 5~12회차 면제).
-                </p>
-              </div>
-            )}
-          </div>
+              )}
 
-          {/* 추가 옵션 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>추가 옵션 (선택)</span>
-              <span className={s.cardLabelHint}>일시불 비교용</span>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <div>
-                <label htmlFor="inst-cash-discount" className={s.subLabel}>일시불 할인율 (%)</label>
-                <div className={s.inputRow}>
-                  <input id="inst-cash-discount" className={s.smallInput} type="number" inputMode="decimal" min="0" max="30" step="0.5" value={cashDiscount} onChange={e => setCashDiscount(e.target.value)} />
-                  <span className={s.unit}>%</span>
+              {installType === 'partial' && (
+                <div className={s.rateRow}>
+                  <label htmlFor="inst-pay-months" className={s.subLabel}>고객부담 회차 (1회차부터 N회차까지 수수료 부담)</label>
+                  <div className={s.inputRow}>
+                    <input
+                      id="inst-pay-months"
+                      className={`${s.smallInput} ${s.shortInput}`}
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      max={effMonths}
+                      step="1"
+                      value={payMonths}
+                      onChange={e => setPayMonths(e.target.value)}
+                    />
+                    <span className={s.unit}>회 / {effMonths}회 중</span>
+                  </div>
+                  <p className={s.rateHint}>
+                    카드사 부분 무이자는 보통 앞 회차에 수수료를 내고 뒤 회차가 면제됩니다(예: 12개월 중 1~4회차 고객부담, 5~12회차 면제).
+                  </p>
                 </div>
-              </div>
-              <div>
-                <label htmlFor="inst-points" className={s.subLabel}>카드 포인트·캐시백 (원)</label>
-                <div className={s.inputRow}>
-                  <input id="inst-points" className={s.smallInput} type="text" inputMode="numeric" value={rewardPoints} onChange={e => setRewardPoints(fmtComma(e.target.value))} placeholder="0" />
-                  <span className={s.unit}>원</span>
-                </div>
-              </div>
+              )}
             </div>
           </div>
 
           {/* HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
           <div role="status">
           {parseComma(amount) > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>{installType === 'free' ? '월 납부액' : '월 납부액 (1회차)'}</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(calc.monthlyPayment))} /></span>
-                <span className={s.heroUnit}>원</span>
-              </div>
-              <p className={s.heroSub}>
-                {fmtKRW(parseComma(amount))} / {effMonths}개월 /
-                {' '}<span className={s.heroSubAccent}>
-                  {installType === 'free' ? '무이자' : installType === 'partial' ? (() => { const pm = Math.min(effMonths, Math.max(0, Math.floor(parseComma(payMonths)))); return pm > 0 ? `부분 무이자 (1~${pm}회차 고객부담)` : '부분 무이자 (고객부담 회차 없음)' })() : `연 ${pctIn(rate, 50)}%`}
-                </span>
-              </p>
-              {installType !== 'free' && calc.totalInterest > 0 && (
-                <p className={s.heroSub}>잔액이 줄면서 수수료도 줄어 마지막 회차는 {fmtKRW(calc.lastPayment)}입니다.</p>
-              )}
-              {calc.totalInterest > 0 && (
-                <p className={s.heroInterest}>
-                  +{fmtKRW(calc.totalInterest)}
-                  <small>총 이자 (원금 대비 {((calc.totalInterest / parseComma(amount)) * 100).toFixed(1)}%)</small>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>{installType === 'free' ? '월 납부액' : '월 납부액 (1회차)'}</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(Math.round(calc.monthlyPayment))} /></span>
+                  <span className={s.heroUnit}>원</span>
+                </div>
+                <p className={s.heroSub}>
+                  {fmtKRW(parseComma(amount))} / {effMonths}개월 /
+                  {' '}<span className={s.heroSubAccent}>
+                    {installType === 'free' ? '무이자' : installType === 'partial' ? (() => { const pm = Math.min(effMonths, Math.max(0, Math.floor(parseComma(payMonths)))); return pm > 0 ? `부분 무이자 (1~${pm}회차 고객부담)` : '부분 무이자 (고객부담 회차 없음)' })() : `연 ${pctIn(rate, 50)}%`}
+                  </span>
                 </p>
-              )}
-            </div>
+                {installType !== 'free' && calc.totalInterest > 0 && (
+                  <p className={s.heroSub}>잔액이 줄면서 수수료도 줄어 마지막 회차는 {fmtKRW(calc.lastPayment)}입니다.</p>
+                )}
+                {calc.totalInterest > 0 && (
+                  <p className={s.heroInterest}>
+                    +{fmtKRW(calc.totalInterest)}
+                    <small>총 이자 (원금 대비 {((calc.totalInterest / parseComma(amount)) * 100).toFixed(1)}%)</small>
+                  </p>
+                )}
+              </div>
+            </ResultBand>
           )}
           </div>
 
@@ -595,7 +578,7 @@ export default function CardInstallmentClient() {
                   {installType === 'free' ? (
                     <tr><td>월 납부액</td><td>{fmtKRW(calc.monthlyPayment)}</td></tr>
                   ) : (
-                    <tr><td>월 납부액 (1회차 → 마지막)</td><td>{fmtKRW(calc.monthlyPayment)} → {fmtKRW(calc.lastPayment)}</td></tr>
+                    <tr><td>월 납부액<span className={s.cellSub}>1회차 → 마지막</span></td><td>{fmtKRW(calc.monthlyPayment)} → {fmtKRW(calc.lastPayment)}</td></tr>
                   )}
                   <tr className={s.totalRow}><td>총 납부액</td><td>{fmtKRW(calc.totalPayment)}</td></tr>
                   {calc.totalInterest > 0 && (
@@ -608,6 +591,33 @@ export default function CardInstallmentClient() {
               </table>
             </div>
           )}
+
+          {/* 일시불 할인·포인트 — 일시불 비교(아래 막대·해석·분석 표의 일시불 실결제액)에만 쓰여 결과 뒤 접는 칸으로 */}
+          <details className={`ui-opts ${s.cashOpts}`} open={cashOpen} onToggle={e => setCashOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">일시불 할인·포인트</span>
+              <span className="ui-optsV">할인 <b>{pctIn(cashDiscount, 30)}%</b> · 포인트 <b>{fmtKRW(parseComma(rewardPoints))}</b> · 일시불 비교용</span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.cashGrid}>
+                <div>
+                  <label htmlFor="inst-cash-discount" className={s.subLabel}>일시불 할인율 (%)</label>
+                  <div className={s.inputRow}>
+                    <input id="inst-cash-discount" className={s.smallInput} type="number" inputMode="decimal" min="0" max="30" step="0.5" value={cashDiscount} onChange={e => setCashDiscount(e.target.value)} />
+                    <span className={s.unit}>%</span>
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="inst-points" className={s.subLabel}>카드 포인트·캐시백 (원)</label>
+                  <div className={s.inputRow}>
+                    <input id="inst-points" className={s.smallInput} type="text" inputMode="numeric" value={rewardPoints} onChange={e => setRewardPoints(fmtComma(e.target.value))} placeholder="0" />
+                    <span className={s.unit}>원</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
 
           {/* 비교 막대 그래프 */}
           {parseComma(amount) > 0 && (calc.totalInterest > 0 || hasCashAdjust) && (
@@ -719,7 +729,7 @@ export default function CardInstallmentClient() {
                 </div>
               </div>
               <div>
-                <label htmlFor="inst-cmp-rate" className={s.subLabel}>유이자 할부 연 수수료율 (%)</label>
+                <label htmlFor="inst-cmp-rate" className={s.subLabel}>유이자 연 수수료율 (%)</label>
                 <div className={s.inputRow}>
                   <input id="inst-cmp-rate" className={s.smallInput} type="number" inputMode="decimal" min="0" max="30" step="0.1" value={cmpRate} onChange={e => setCmpRate(e.target.value)} />
                   <span className={s.unit}>%</span>
@@ -744,7 +754,7 @@ export default function CardInstallmentClient() {
           {parseComma(cmpAmount) > 0 && (
             <div className={s.compare3Grid}>
               <div className={`${s.compareCard} ${s.cmpCash}`}>
-                <p className={s.compareTitle}>🟢 시나리오 1</p>
+                <p className={s.compareTitle}>시나리오 1</p>
                 <p className={s.compareScenarioName}>일시불 + 할인</p>
                 <p className={s.compareTotalLabel}>실결제액 ({pctIn(cmpDiscount, 30)}% 할인)</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.cash)}</p>
@@ -755,7 +765,7 @@ export default function CardInstallmentClient() {
                 </div>
               </div>
               <div className={`${s.compareCard} ${s.cmpFree}`}>
-                <p className={s.compareTitle}>🟡 시나리오 2</p>
+                <p className={s.compareTitle}>시나리오 2</p>
                 <p className={s.compareScenarioName}>무이자 {cmpFreeMonths}개월</p>
                 <p className={s.compareTotalLabel}>실결제액</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.amt)}</p>
@@ -766,7 +776,7 @@ export default function CardInstallmentClient() {
                 </div>
               </div>
               <div className={`${s.compareCard} ${s.cmpPaid}`}>
-                <p className={s.compareTitle}>🔴 시나리오 3</p>
+                <p className={s.compareTitle}>시나리오 3</p>
                 <p className={s.compareScenarioName}>유이자 {cmpPaidMonths}개월</p>
                 <p className={s.compareTotalLabel}>실결제액 (이자 포함)</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.paid.total)}</p>
@@ -889,7 +899,7 @@ export default function CardInstallmentClient() {
                 <span>개월수별 비교</span>
                 <span className={s.cardLabelHint}>부담률 = {tblIsFree ? '월 납부액' : '1회차 납부액'} / 원금</span>
               </div>
-              <div>
+              <div className="tableScroll">
                 <table className={s.compareTable}>
                   <thead>
                     <tr>
@@ -955,7 +965,7 @@ export default function CardInstallmentClient() {
           {/* 경고 */}
           {!tblIsFree && parseComma(tblAmount) > 0 && (
             <div className={s.warnCard}>
-              <strong>⚠️ 주의:</strong> 24개월 이상 유이자 할부는 총 이자가 원금의 20%에 달합니다.
+              <strong>주의:</strong> 24개월 이상 유이자 할부는 총 이자가 원금의 20%에 달합니다.
               가능하면 단축하거나 일시불을 고려하세요.
             </div>
           )}

@@ -88,7 +88,7 @@ export default function BakerPercentPage() {
             lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>베이커 %</span> = (재료 무게 ÷ 밀가루 무게) × 100</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 밀가루를 항상 100%로 두고 다른 재료의 비율을 표시</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 밀가루를 항상 100%로 두고 다른 재료의 비율을 표시</div>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             일반 요리 레시피의 %는 &lsquo;전체 중 몇 %&rsquo;지만, 제빵의 베이커 퍼센트는 <strong>밀가루 무게 하나를 분모로 고정</strong>합니다.
@@ -116,7 +116,7 @@ export default function BakerPercentPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['빵 종류', '통용 수분율', '소금', '이스트', '프리셋 총 배합률', '프리셋 표시 수분율'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -143,7 +143,7 @@ export default function BakerPercentPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 통용 범위는 참고값이며 레시피마다 차이가 있습니다. 브리오슈 프리셋은 계란 40%·우유 20%로 물을 넣지 않아, 액체 비율 합(60%)과 달리 수분 환산 후 48.0%로 표시됩니다. 크루아상은 충전용 버터 50%까지 총 배합률에 포함됩니다. 피자 도우 프리셋은 가정용 오븐(250℃ 안팎)을 전제로 올리브오일 3%를 넣은 배합입니다. 나폴리 피자 협회(AVPN) 국제 규정의 나폴리 피자는 반죽에 기름·설탕을 넣지 않고(밀가루·물·소금·효모만), 밀가루는 연질밀 00(또는 0) 타입(W 250~320)이 기본입니다. 나폴리식에 가깝게 만들려면 올리브오일 행을 지우고 강력분 자리에 00 밀가루를 쓰세요.
           </p>
         </div>
@@ -175,8 +175,8 @@ export default function BakerPercentPage() {
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, fontFamily: 'var(--font-sans)', marginBottom: 4 }}>{g.r}</p>
-                <p style={{ fontSize: 12, color: 'var(--text)', fontWeight: 700, marginBottom: 6 }}>{g.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 6 }}>{g.t}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{g.d}</p>
               </div>
             ))}
           </div>
@@ -225,7 +225,7 @@ export default function BakerPercentPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['종류', '환산 비율', '5g 기준'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -245,7 +245,7 @@ export default function BakerPercentPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ King Arthur Baking 전문가 레퍼런스의 환산은 생이스트 : 액티브 드라이 : 인스턴트 = 3 : 1.2 : 1이며, 이 계산기는 가정용 계량 관행(인스턴트 1작은술 = 액티브 1¼작은술)에 맞춰 1.25를 씁니다. 액티브 드라이는 따뜻한 물에 풀어 활성화해야 하고, 생이스트는 냉장 보관·짧은 유효기간에 주의하세요.
           </p>
         </div>
@@ -343,12 +343,12 @@ export default function BakerPercentPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/sourdough',     icon: '🍞', name: '사워도우 스타터 계산기', desc: '르방 안정화·피크 시간·급이 스케줄' },
-              { href: '/tools/cooking/recipe',        icon: '📐', name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 자동' },
-              { href: '/tools/cooking/serving',       icon: '🍽️', name: '1인분 분량 계산기',       desc: '파스타·고기·쌀 분량 가이드' },
-              { href: '/tools/cooking/food-storage',  icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간 추적' },
-              { href: '/tools/cooking/substitute',    icon: '🔄', name: '식재료 대체 계산기', desc: '버터·설탕·계란 대체 비율' },
-              { href: '/tools/unit/converter',        icon: '⚖️', name: '단위 변환기',             desc: '무게·부피·온도 등 14종 통합 변환' },
+              { href: '/tools/cooking/sourdough',     name: '사워도우 스타터 계산기', desc: '르방 안정화·피크 시간·급이 스케줄' },
+              { href: '/tools/cooking/recipe',        name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 자동' },
+              { href: '/tools/cooking/serving',       name: '1인분 분량 계산기',       desc: '파스타·고기·쌀 분량 가이드' },
+              { href: '/tools/cooking/food-storage',  name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간 추적' },
+              { href: '/tools/cooking/substitute',    name: '식재료 대체 계산기', desc: '버터·설탕·계란 대체 비율' },
+              { href: '/tools/unit/converter',        name: '단위 변환기',             desc: '무게·부피·온도 등 14종 통합 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -363,9 +363,8 @@ export default function BakerPercentPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

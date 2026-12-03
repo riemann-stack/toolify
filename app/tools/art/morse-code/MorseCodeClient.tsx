@@ -247,8 +247,8 @@ export default function MorseCodeClient() {
 
       {mode === 'morse' ? (
         <div className={s.panel} role="tabpanel" id="morse-panel-morse" aria-labelledby="morse-tab-morse">
-          {/* 방향 + 언어 */}
-          <div className={s.card}>
+          {/* 방향·언어 + 입력 — 한 카드(휴대폰은 라벨을 왼쪽에 두어 두 줄로) */}
+          <div className={`${s.card} ${s.inCard}`}>
             <div className={s.ctrlRow}>
               <div className={s.ctrlGroup}>
                 <span className={s.ctrlLabel}>방향</span>
@@ -265,23 +265,22 @@ export default function MorseCodeClient() {
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* 입력 */}
-          <div className={s.card}>
-            <div className={s.ioHead}>
-              <label className={s.cardLabel} htmlFor="morse-input">{dir === 'encode' ? '텍스트 입력' : '모스 부호 입력 (· − / 공백)'}</label>
-              <button type="button" className={s.miniBtn} onClick={swapDir}>⇅ 방향 바꾸기</button>
+            <div className={s.inSec}>
+              <div className={s.ioHead}>
+                <label className={s.cardLabel} htmlFor="morse-input">{dir === 'encode' ? '텍스트 입력' : '모스 부호 입력 (· − / 공백)'}</label>
+                <button type="button" className={s.miniBtn} onClick={swapDir}>⇅ 방향 바꾸기</button>
+              </div>
+              {/* ⚠️ 예전에는 디코드 입력에서 `.`/`-` 외 문자를 즉시 삭제했다. 이 페이지의 부호표는
+                  ·(U+00B7)·−(U+2212)로 렌더링하므로 **표에서 복사해 붙여 넣으면 전부 사라졌다.**
+                  이제 원문을 그대로 두고 해석 단계에서 정규화한다. */}
+              <textarea className={s.textarea} rows={3}
+                id="morse-input"
+                maxLength={MAX_INPUT}
+                value={input}
+                placeholder={dir === 'encode' ? (lang === 'ko' ? '예) 안녕하세요' : '예) HELLO') : '예) .... . .-.. .-.. ---   (· − 도 됩니다)'}
+                onChange={(e) => setInput(e.target.value)} />
             </div>
-            {/* ⚠️ 예전에는 디코드 입력에서 `.`/`-` 외 문자를 즉시 삭제했다. 이 페이지의 부호표는
-                ·(U+00B7)·−(U+2212)로 렌더링하므로 **표에서 복사해 붙여 넣으면 전부 사라졌다.**
-                이제 원문을 그대로 두고 해석 단계에서 정규화한다. */}
-            <textarea className={s.textarea} rows={3}
-              id="morse-input"
-              maxLength={MAX_INPUT}
-              value={input}
-              placeholder={dir === 'encode' ? (lang === 'ko' ? '예) 안녕하세요' : '예) HELLO') : '예) .... . .-.. .-.. ---   (· − 도 됩니다)'}
-              onChange={(e) => setInput(e.target.value)} />
           </div>
 
           {/* 출력 */}
@@ -294,8 +293,9 @@ export default function MorseCodeClient() {
               </button>
             </div>
             <div id="morse-output" role="group" aria-labelledby="morse-output-label" className={`${s.output} ${dir === 'encode' ? s.outMorse : ''}`}>{output || <span className={s.ph}>—</span>}</div>
-            {/* 결과 본문이 수천 자가 될 수 있어 통째로 라이브 영역에 넣지 않고, 짧은 요약만 알린다 */}
-            <p className={s.srOnly} role="status" aria-live="polite">
+            {/* 결과 본문이 수천 자가 될 수 있어 통째로 라이브 영역에 넣지 않고, 짧은 요약만 알린다.
+                srOnly는 globals.css의 전역 클래스 — 이 모듈에는 없어 예전에는 요약 문장이 화면에 그대로 보였다 */}
+            <p className="srOnly" role="status" aria-live="polite">
               {output ? `${dir === 'encode' ? '모스 부호' : '텍스트'} ${output.length}자를 변환했습니다.` : ''}
             </p>
             {wrongLang && (

@@ -9,6 +9,15 @@
   border-radius: var(--radius-card);
   padding: 18px 20px;
 }
+/* 카드 하나 안의 구분 섹션 (휴대폰 입력 줄이기 2026-12) */
+.sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+@media (max-width: 640px) {
+  .card, .tipCard { padding: 16px 14px; }
+}
 .cardLabel {
   display: block;
   font-size: 14px;
@@ -35,12 +44,8 @@
 .fieldHint {
   font-size: 14px;
   color: var(--muted);
-  margin-top: 4px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border-left: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  padding: 6px 10px;
-  border-radius: 6px;
-  line-height: 1.6;
+  margin: 6px 0 0;
+  line-height: 1.5;
 }
 .fieldHint strong { color: var(--text); }
 
@@ -138,6 +143,11 @@
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
+  white-space: nowrap;
+}
+/* 휴대폰: 5칸을 3칸 두 줄로(예전 2칸 세 줄). 가운데 칸이 가장 긴 '경차 (1000cc↓)'(15px 약 104px)를 담는다 */
+@media (max-width: 640px) {
+  .typeGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
 }
 .typeActive {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -146,39 +156,41 @@
   font-weight: 700;
 }
 
-/* 감면 옵션 */
-.exemptionList { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* 감면 옵션 — 한 줄 버튼(360px에서 3칸 두 줄, 넓으면 한 줄) + 고른 것의 정식 이름·내용 한 줄 */
+.exemptionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 6px;
+}
 .exemptionBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 10px 12px;
-  text-align: left;
+  padding: 9px 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
   cursor: pointer;
   font-family: var(--font-sans);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  white-space: nowrap;
   transition: all 0.15s;
   min-width: 0;
-}
-.exemptionBtn strong {
-  font-size: 15px;
-  color: var(--text);
-  font-weight: 700;
 }
 .exemptionActive {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
 }
-.exemptionActive strong { color: var(--accent); }
-.exemptionBtn span {
+.optDesc {
+  margin: 6px 0 0;
   font-size: 14px;
   color: var(--muted);
   line-height: 1.5;
 }
+.optDesc strong { color: var(--text); font-weight: 600; }
 
-.toggleRow { margin-top: 14px; }
+.toggleRow { margin-top: 8px; }
 .toggleLabel {
   display: flex;
   align-items: center;
@@ -306,6 +318,7 @@
   font-variant-numeric: tabular-nums;
 }
 .yearlyTable th {
+  white-space: nowrap;
   background: var(--bg3);
   color: var(--muted);
   font-size: 13px;

@@ -66,6 +66,25 @@
   font-weight: 400;
   opacity: 0.85;
 }
+/* ── 입력 한 장 (2026-12 휴대폰 입력 줄이기) — 카드 4장 → 한 장, 구역은 1px 선 ── */
+.inCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+@media (max-width: 640px) { .inCard { padding: 16px 14px; } }
+.sec + .sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-height: 28px; }
+.secLabel { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
+.secHint { font-size: 13px; font-weight: 400; color: var(--muted); font-family: var(--font-sans); }
+.secLabel .secHint { margin-left: 4px; }
+.secNote { margin-top: 8px; font-size: 14px; color: var(--muted-strong); line-height: 1.5; font-family: var(--font-sans); }
+.secNote b { color: var(--text); font-weight: 700; margin-right: 4px; }
+/* 지금 UV 지수 + 등급(머리 오른쪽) */
+.uvNow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); }
+.uvNow b { font-size: 24px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+
 .subLabel {
   display: block;
   font-size: 13px;
@@ -77,7 +96,7 @@
 /* ── UV 지수 슬라이더 ── */
 .uvSliderWrap {
   position: relative;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .uvSliderTrack {
   position: relative;
@@ -135,43 +154,44 @@
   font-family: var(--font-sans);
   font-weight: 700;
 }
-.uvIndexNum {
-  text-align: center;
-  margin-top: 12px;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 32px;
-  letter-spacing: -1px;
-}
 .uvIndexBadge {
   display: inline-block;
-  font-size: 15px;
-  padding: 5px 14px;
+  font-size: 14px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-weight: 700;
   font-family: var(--font-sans);
-  margin-top: 6px;
+  white-space: nowrap;
 }
 
 .uvQuickRow {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  margin-top: 12px;
+  /* 다섯 칸 한 줄 — 글자 폭만큼(‘매우 높음’ 칸이 조금 넓게) 나눠 가짐 */
+  grid-template-columns: repeat(5, auto);
+  gap: 4px;
 }
-@media (max-width: 600px) { .uvQuickRow { grid-template-columns: repeat(3, 1fr); } }
 .uvQuickBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
-  padding: 8px 4px;
-  font-size: 13px;
+  padding: 4px 2px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
-}@media (hover: hover) {
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.uvQuickBtn small { font-size: 13px; font-weight: 500; }@media (hover: hover) {
   .uvQuickBtn:hover { color: var(--text); }
 }
 .uvQuickActive { font-weight: 700; }
@@ -187,68 +207,65 @@
 .uvQuickExtreme.uvQuickActive  { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); }
 
 .uvSourceLink {
-  background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cyan-600) 25%, transparent);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.7;
-  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 8px;
 }
 .uvSourceLink a { color: var(--cyan-600); text-decoration: underline; }
 
 /* ── 피부 타입 카드 6개 ── */
 .skinGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
-@media (max-width: 600px) { .skinGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 380px) { .skinGrid { grid-template-columns: 1fr; } }
+@media (min-width: 600px) { .skinGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
+/* 견본 + 이름 한 줄 칩 (설명은 구역 아래 한 줄) */
 .skinCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 12px 14px;
+  border-radius: var(--radius-s);
+  padding: 0 4px;
   cursor: pointer;
   transition: all 0.15s;
-  text-align: center;
   font-family: var(--font-sans);
   position: relative;
-}@media (hover: hover) {
+}
+.skinCard::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */@media (hover: hover) {
   .skinCard:hover { border-color: var(--border-hover); }
 }
 .skinSwatch {
-  width: 44px;
-  height: 44px;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  margin: 0 auto 8px;
-  box-shadow: 0 0 0 2px var(--bg3), 0 0 0 3px rgba(255,255,255,0.1);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .skinName {
   font-family: var(--font-sans);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
   color: var(--text);
-  letter-spacing: -0.5px;
+  white-space: nowrap;
 }
-.skinDesc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
 .skinKoreanRatio {
   display: inline-block;
+  margin-left: 6px;
   font-size: 13px;
-  padding: 2px 7px;
+  padding: 1px 8px;
   border-radius: var(--radius-pill);
-  background: var(--bg2);
-  color: var(--muted);
-  margin-top: 6px;
-  font-weight: 600;
-}
-.skinKoreanCommon .skinKoreanRatio {
   background: color-mix(in srgb, var(--cyan-600) 18%, transparent);
   color: var(--cyan-600);
   font-weight: 700;
+  white-space: nowrap;
 }
 .skinKoreanCommon { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .skinActive {
@@ -256,49 +273,41 @@
   border-color: var(--cyan-600);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--cyan-600) 20%, transparent);
 }
-.skinActive::after {
-  content: '✓';
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  color: var(--cyan-600);
-  font-weight: 800;
-  font-size: 15px;
-}
+.skinActive .skinName { color: var(--cyan-600); font-weight: 800; }
+/* 고른 칩은 견본에 고리(색 외 단서) */
+.skinActive .skinSwatch { box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--cyan-600); }
 
 /* ── SPF 카드 ── */
 .spfGrid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) { .spfGrid { grid-template-columns: repeat(3, 1fr); } }
 
 .spfCard {
+  position: relative;
+  min-height: 40px;
+  min-width: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 6px;
+  padding: 0 2px;
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.spfCard::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */
+.spfCard { color: var(--text); }
+.spfActive, .envActive { box-shadow: inset 0 0 0 1px currentColor; } /* 고른 칸은 테두리 두 겹(색 외 단서) */@media (hover: hover) {
   .spfCard:hover { border-color: var(--border-hover); }
 }
 .spfName {
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 15px;
-  color: var(--text);
-  letter-spacing: -0.5px;
-}
-.spfBlocks {
-  font-size: 13px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  margin-top: 2px;
+  color: inherit;
+  white-space: nowrap;
 }
 
 .spfNone     { border-color: rgba(220,38,38,0.40); }
@@ -316,25 +325,29 @@
 /* ── 환경 카드 7개 ── */
 .envGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) { .envGrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .envGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .envCard {
+  position: relative;
+  min-height: 40px;
+  min-width: 0;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 6px;
+  padding: 0 2px;
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.envCard::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */@media (hover: hover) {
   .envCard:hover { border-color: var(--border-hover); }
 }
 .envIcon { font-size: 22px; }
-.envName { font-size: 14px; color: var(--text); font-weight: 600; margin-top: 4px; }
+.envName { font-size: 14px; color: var(--text); font-weight: 600; white-space: nowrap; }
 .envBeach    { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .envSnow     { border-color: rgba(220,38,38,0.40); }
 .envHiking   { border-color: rgba(234,88,12,0.40); }
@@ -520,7 +533,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 8px;
 }
 .guideCard ul { padding-left: 18px; margin: 4px 0 0; color: var(--muted); }
@@ -538,8 +551,8 @@
 
 /* ── 재도포 카운트다운 ── */
 .reapplyCard {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.30);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 20px;
 }
@@ -547,7 +560,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--yellow-700);
+  color: var(--warning);
   margin-bottom: 8px;
 }
 .reapplyTimer {
@@ -566,18 +579,18 @@
 }
 .reapplyValue small { font-size: 15px; color: var(--muted); margin-left: 6px; font-family: var(--font-sans); font-weight: 500; }
 .reapplyBtn {
-  background: rgba(161,98,7,0.18);
-  border: 1px solid var(--yellow-700);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
   border-radius: var(--radius-s);
   padding: 8px 14px;
   font-size: 15px;
-  color: var(--yellow-700);
+  color: var(--warning);
   font-family: var(--font-sans);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }@media (hover: hover) {
-  .reapplyBtn:hover { background: rgba(161,98,7,0.20); }
+  .reapplyBtn:hover { background: color-mix(in srgb, var(--warning) 16%, var(--warning-soft)); }
 }
 
 /* ── 활동별 가이드 (탭 2) ── */

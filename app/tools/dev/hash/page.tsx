@@ -24,10 +24,10 @@ export const metadata = buildMetadata({
   ],
 })
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const ROW: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
-const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 12 }
+const MONO: React.CSSProperties = { fontFamily: 'var(--font-mono)', fontSize: 13 }
 const CODE: React.CSSProperties = { background: 'var(--bg3)', padding: '2px 6px', borderRadius: 'var(--radius-xs)', fontFamily: 'var(--font-mono)', fontSize: '0.9em' }
 
 const FAQ_LD = [
@@ -117,13 +117,14 @@ export default async function HashPage() {
         ]}
       />
 
+      <HashClient />
+
+      {/* MD5·SHA-1 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래. 결과 카드에도 '무결성 전용' 표시) */}
       <Callout tone="warn" title="MD5·SHA-1은 보안 용도에 쓰지 마세요">
         두 알고리즘은 충돌 공격이 실증돼 비밀번호 저장·디지털 서명·인증서에 쓸 수 없습니다. 파일 손상 확인(체크섬)처럼 비보안 용도로만 쓰고,
         비밀번호는 서버에서 Argon2id·bcrypt·scrypt로 처리하세요. 모든 계산은 브라우저에서 이뤄지며 입력은 외부로 전송되지 않습니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev">면책조항</Link> 참고.
       </Callout>
-
-      <HashClient />
 
       <GuideDivider />
 
@@ -197,7 +198,7 @@ export default async function HashPage() {
                 <td style={{ ...TD, ...MONO }}>{v.bytesHex || '(없음)'}</td>
                 <td style={TD}>{v.byteLen}</td>
                 <td style={{ ...TD, ...MONO, color: 'var(--accent-ink)' }}>{v.sha256.slice(0, 16)}…</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{v.point}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{v.point}</td>
               </tr>
             ))}
           </tbody>
@@ -259,7 +260,7 @@ export default async function HashPage() {
                 <th scope="row" style={{ ...TD, textAlign: 'left', fontWeight: 600, whiteSpace: 'nowrap' }}>{r[0]}</th>
                 <td style={{ ...TD, color: 'var(--accent-ink)', fontWeight: 600 }}>{r[1]}</td>
                 <td style={{ ...TD, ...MONO }}>{r[2]}</td>
-                <td style={{ ...TD, color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                <td style={{ ...TD, color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
               </tr>
             ))}
           </tbody>
@@ -318,14 +319,13 @@ export default async function HashPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         {[
-          { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
-          { href: '/tools/dev/jwt', icon: '🔑', name: 'JWT 디코더', desc: '헤더·페이로드 클레임·만료 시각 확인' },
-          { href: '/tools/dev/number-base', icon: '🔢', name: '진법 변환기', desc: '2·8·10·16진 + 비트 연산' },
+          { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
+          { href: '/tools/dev/jwt', name: 'JWT 디코더', desc: '헤더·페이로드 클레임·만료 시각 확인' },
+          { href: '/tools/dev/number-base', name: '진법 변환기', desc: '2·8·10·16진 + 비트 연산' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-            <p style={{ fontSize: 22, margin: '0 0 4px' }}>{t.icon}</p>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
+            <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>
         ))}
       </div>

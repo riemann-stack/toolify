@@ -14,18 +14,17 @@ export const BOLT_SIZES: BoltSize[] = [
 
 export interface BoltTypeInfo {
   id: BoltType
-  emoji: string
   label: string
   desc: string
   toolType: 'spanner' | 'allen'
 }
 
 export const BOLT_TYPES: BoltTypeInfo[] = [
-  { id: 'hex',    emoji: '🔩', label: '육각볼트',     desc: '외부 6각 머리. 스패너·소켓으로 조임.',       toolType: 'spanner' },
-  { id: 'socket', emoji: '⚙️', label: '소켓캡(알렌)', desc: '내부 6각 홈. 알렌렌치(L자) 사용.',           toolType: 'allen'   },
-  { id: 'button', emoji: '🔘', label: '버튼헤드',     desc: '둥글고 낮은 머리 + 내부 6각. 작은 알렌.',    toolType: 'allen'   },
-  { id: 'flat',   emoji: '🔻', label: '플랫헤드',     desc: '접시머리 + 내부 6각. 면 일치 마감.',         toolType: 'allen'   },
-  { id: 'set',    emoji: '➖', label: '무두볼트',     desc: '머리 없음(세트스크류). 매우 작은 알렌.',     toolType: 'allen'   },
+  { id: 'hex',    label: '육각볼트',     desc: '외부 6각 머리. 스패너·소켓으로 조임.',       toolType: 'spanner' },
+  { id: 'socket', label: '소켓캡(알렌)', desc: '내부 6각 홈. 알렌렌치(L자) 사용.',           toolType: 'allen'   },
+  { id: 'button', label: '버튼헤드',     desc: '둥글고 낮은 머리 + 내부 6각. 작은 알렌.',    toolType: 'allen'   },
+  { id: 'flat',   label: '플랫헤드',     desc: '접시머리 + 내부 6각. 면 일치 마감.',         toolType: 'allen'   },
+  { id: 'set',    label: '무두볼트',     desc: '머리 없음(세트스크류). 매우 작은 알렌.',     toolType: 'allen'   },
 ]
 
 /* ─────────────────────────────────────────────
@@ -93,7 +92,6 @@ export const BOLT_DATA_EXTRA = {
 
 export interface NutTypeInfo {
   id: string
-  emoji: string
   label: string
   std: string
   desc: string
@@ -101,13 +99,13 @@ export interface NutTypeInfo {
 }
 
 export const NUT_TYPES: NutTypeInfo[] = [
-  { id: 'std',    emoji: '⬡', label: '일반 6각 너트',     std: 'KS B 1012 / ISO 4032', desc: '가장 표준적인 너트. 표준 높이.',                       reuse: '재사용 가능' },
-  { id: 'thin',   emoji: '◇', label: '박형(薄形) 너트',    std: 'ISO 4035',             desc: '두께 절반. 공간 좁을 때, 록너트로 더블 너트 구성.',     reuse: '재사용 가능' },
-  { id: 'flange', emoji: '🔘', label: '플랜지 너트',       std: 'KS B 1063 / DIN 6923', desc: '와셔 일체형. 진동 풀림 방지·접촉면 넓음.',              reuse: '재사용 가능' },
-  { id: 'eye',    emoji: '👁️', label: '아이너트',          std: 'KS B 1336 / DIN 582',  desc: '리프팅 후크용. 인양·고정용.',                          reuse: '재사용 가능' },
-  { id: 'cap',    emoji: '🎩', label: '캡(돔) 너트',       std: 'KS B 1015 / DIN 1587', desc: '나사산 노출 없는 마감용. 안전·미관.',                  reuse: '재사용 가능' },
-  { id: 'nyloc',  emoji: '🟦', label: '나일론락 너트',     std: 'ISO 7040 / DIN 985',   desc: '나일론 인서트로 풀림 방지. 진동 환경에 강함.',         reuse: '재사용 비권장' },
-  { id: 'wing',   emoji: '🦋', label: '윙(나비) 너트',     std: 'KS B 1014 / DIN 315',  desc: '손으로 조이는 너트. 자주 풀고 잠그는 곳.',             reuse: '재사용 가능' },
+  { id: 'std',    label: '일반 6각 너트',     std: 'KS B 1012 / ISO 4032', desc: '가장 표준적인 너트. 표준 높이.',                       reuse: '재사용 가능' },
+  { id: 'thin',   label: '박형(薄形) 너트',    std: 'ISO 4035',             desc: '두께 절반. 공간 좁을 때, 록너트로 더블 너트 구성.',     reuse: '재사용 가능' },
+  { id: 'flange', label: '플랜지 너트',       std: 'KS B 1063 / DIN 6923', desc: '와셔 일체형. 진동 풀림 방지·접촉면 넓음.',              reuse: '재사용 가능' },
+  { id: 'eye',    label: '아이너트',          std: 'KS B 1336 / DIN 582',  desc: '리프팅 후크용. 인양·고정용.',                          reuse: '재사용 가능' },
+  { id: 'cap',    label: '캡(돔) 너트',       std: 'KS B 1015 / DIN 1587', desc: '나사산 노출 없는 마감용. 안전·미관.',                  reuse: '재사용 가능' },
+  { id: 'nyloc',  label: '나일론락 너트',     std: 'ISO 7040 / DIN 985',   desc: '나일론 인서트로 풀림 방지. 진동 환경에 강함.',         reuse: '재사용 비권장' },
+  { id: 'wing',   label: '윙(나비) 너트',     std: 'KS B 1014 / DIN 315',  desc: '손으로 조이는 너트. 자주 풀고 잠그는 곳.',             reuse: '재사용 가능' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -116,7 +114,6 @@ export const NUT_TYPES: NutTypeInfo[] = [
 
 export interface WasherTypeInfo {
   id: string
-  emoji: string
   label: string
   std: string
   desc: string
@@ -124,11 +121,11 @@ export interface WasherTypeInfo {
 }
 
 export const WASHER_TYPES: WasherTypeInfo[] = [
-  { id: 'flat',    emoji: '⚪', label: '평와셔',         std: 'KS B 1326 / ISO 7089', desc: '하중 분산. 모재 손상 방지.',                  use: '대부분의 일반 체결' },
-  { id: 'spring',  emoji: '🌀', label: '스프링와셔',     std: 'KS B 1324 / DIN 127',  desc: '풀림 방지(축력 보강). 진동 약간.',            use: '진동 있는 곳·일반 풀림 방지' },
-  { id: 'tooth',   emoji: '🔆', label: '이붙이와셔',     std: 'KS B 1325 / DIN 6797', desc: '톱니로 모재 파고들어 풀림 방지·접지.',        use: '전기 접지·풀림 강력 방지' },
-  { id: 'belle',   emoji: '🔺', label: '접시(벨빌) 와셔', std: 'DIN 6796',             desc: '원뿔형. 강한 스프링력. 큰 진동·열변동.',      use: '고진동·열변동 환경' },
-  { id: 'lock',    emoji: '🛑', label: '스토퍼(혀붙이) 와셔', std: 'DIN 463 / 93',     desc: '혀를 굽혀 너트 회전 봉쇄. 1회용.',            use: '풀림 절대 금지 안전부품' },
+  { id: 'flat',    label: '평와셔',         std: 'KS B 1326 / ISO 7089', desc: '하중 분산. 모재 손상 방지.',                  use: '대부분의 일반 체결' },
+  { id: 'spring',  label: '스프링와셔',     std: 'KS B 1324 / DIN 127',  desc: '풀림 방지(축력 보강). 진동 약간.',            use: '진동 있는 곳·일반 풀림 방지' },
+  { id: 'tooth',   label: '이붙이와셔',     std: 'KS B 1325 / DIN 6797', desc: '톱니로 모재 파고들어 풀림 방지·접지.',        use: '전기 접지·풀림 강력 방지' },
+  { id: 'belle',   label: '접시(벨빌) 와셔', std: 'DIN 6796',             desc: '원뿔형. 강한 스프링력. 큰 진동·열변동.',      use: '고진동·열변동 환경' },
+  { id: 'lock',    label: '스토퍼(혀붙이) 와셔', std: 'DIN 463 / 93',     desc: '혀를 굽혀 너트 회전 봉쇄. 1회용.',            use: '풀림 절대 금지 안전부품' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -268,7 +265,6 @@ export function findClosestMetric(
 
 export interface ToolKit {
   id: string
-  emoji: string
   label: string
   desc: string
   items: { type: string; sizes: string }[]
@@ -278,7 +274,6 @@ export interface ToolKit {
 export const TOOL_KITS: ToolKit[] = [
   {
     id: 'bike',
-    emoji: '🚲',
     label: '자전거 정비',
     desc: '로드·MTB·하이브리드 가정 정비. 알렌이 핵심.',
     items: [
@@ -291,7 +286,6 @@ export const TOOL_KITS: ToolKit[] = [
   },
   {
     id: 'diy',
-    emoji: '🪑',
     label: '가구·DIY',
     desc: '이케아·한샘 조립, 선반·문 경첩, 일반 집수리.',
     items: [
@@ -304,7 +298,6 @@ export const TOOL_KITS: ToolKit[] = [
   },
   {
     id: 'car',
-    emoji: '🚗',
     label: '자동차 가정 정비',
     desc: '오일·필터·등화·휠 교환, 일반 점검.',
     items: [
@@ -318,7 +311,6 @@ export const TOOL_KITS: ToolKit[] = [
   },
   {
     id: 'industrial',
-    emoji: '🏭',
     label: '산업·기계 정비',
     desc: '공장·플랜트·중장비 작업. 임팩트·고토크 필수.',
     items: [

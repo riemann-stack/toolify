@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './baseball-stats.module.css'
 import { KBO_SEASON_RECORDS, KBO_LEGENDS, KBO_RECORDS_CHECKED } from './kboRecords'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 리그 프리셋
@@ -13,43 +14,43 @@ import { KBO_SEASON_RECORDS, KBO_LEGENDS, KBO_RECORDS_CHECKED } from './kboRecor
 //  MLB ≈ 3.1(FanGraphs guts 최근 시즌 약 3.1~3.3). KBO는 MLB 3.1을 평균 ERA 차이만큼 올린 근사(3.55).
 //  NPB는 홈런이 적어 같은 방식으로 내리면 과소(2.4)가 되므로 추정 범위(2.8~3.1) 상단 3.1 사용.
 //  사회인은 공식 통계가 없어 평균 ERA 5.00 기준 근사(3.9).
-const LEAGUES: Array<{ id: string; flag: string; name: string; games: number; cls: string; avgAVG: number; avgOPS: number; avgERA: number; avgWHIP: number; fipConst: number }> = [
-  { id: 'kbo',     flag: '🇰🇷', name: 'KBO',     games: 144, cls: 'leagueKBO',     avgAVG: 0.275, avgOPS: 0.760, avgERA: 4.65, avgWHIP: 1.40, fipConst: 3.55 },
-  { id: 'mlb',     flag: '🇺🇸', name: 'MLB',     games: 162, cls: 'leagueMLB',     avgAVG: 0.247, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
-  { id: 'npb',     flag: '🇯🇵', name: 'NPB',     games: 143, cls: 'leagueNPB',     avgAVG: 0.250, avgOPS: 0.700, avgERA: 3.50, avgWHIP: 1.27, fipConst: 3.10 },
-  { id: 'amateur', flag: '🥎',   name: '사회인',  games: 30,  cls: 'leagueAmateur', avgAVG: 0.250, avgOPS: 0.700, avgERA: 5.00, avgWHIP: 1.50, fipConst: 3.90 },
-  { id: 'custom',  flag: '⚙️',   name: '직접 입력', games: 100, cls: 'leagueCustom', avgAVG: 0.260, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
+const LEAGUES: Array<{ id: string; name: string; games: number; cls: string; avgAVG: number; avgOPS: number; avgERA: number; avgWHIP: number; fipConst: number }> = [
+  { id: 'kbo',     name: 'KBO',     games: 144, cls: 'leagueKBO',     avgAVG: 0.275, avgOPS: 0.760, avgERA: 4.65, avgWHIP: 1.40, fipConst: 3.55 },
+  { id: 'mlb',     name: 'MLB',     games: 162, cls: 'leagueMLB',     avgAVG: 0.247, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
+  { id: 'npb',     name: 'NPB',     games: 143, cls: 'leagueNPB',     avgAVG: 0.250, avgOPS: 0.700, avgERA: 3.50, avgWHIP: 1.27, fipConst: 3.10 },
+  { id: 'amateur', name: '사회인',  games: 30,  cls: 'leagueAmateur', avgAVG: 0.250, avgOPS: 0.700, avgERA: 5.00, avgWHIP: 1.50, fipConst: 3.90 },
+  { id: 'custom',  name: '직접 입력', games: 100, cls: 'leagueCustom', avgAVG: 0.260, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
 ]
 
 /* OPS 수준 평가 */
 function opsLevel(ops: number): { label: string; cls: string } {
-  if (ops >= 1.000) return { label: '🌟 MVP급',     cls: styles.lvMVP }
-  if (ops >= 0.900) return { label: '✅ 올스타급',  cls: styles.lvAllStar }
+  if (ops >= 1.000) return { label: 'MVP급',     cls: styles.lvMVP }
+  if (ops >= 0.900) return { label: '✓ 올스타급',  cls: styles.lvAllStar }
   if (ops >= 0.800) return { label: '주전급',        cls: styles.lvRegular }
   if (ops >= 0.700) return { label: '평균',          cls: styles.lvAvg }
-  if (ops >= 0.600) return { label: '🔶 평균 이하',  cls: styles.lvBelow }
-  return { label: '❌ 백업·교체', cls: styles.lvBackup }
+  if (ops >= 0.600) return { label: '평균 이하',  cls: styles.lvBelow }
+  return { label: '✕ 백업·교체', cls: styles.lvBackup }
 }
 
 /* ERA 수준 평가 (KBO 기준) */
 function eraLevel(era: number): { label: string; cls: string } {
-  if (era < 2.50) return { label: '🌟 에이스급',     cls: styles.lvMVP }
-  if (era < 3.50) return { label: '✅ 선발급',        cls: styles.lvAllStar }
+  if (era < 2.50) return { label: '에이스급',     cls: styles.lvMVP }
+  if (era < 3.50) return { label: '✓ 선발급',        cls: styles.lvAllStar }
   if (era < 4.50) return { label: '평균',             cls: styles.lvAvg }
-  if (era < 5.50) return { label: '🔶 평균 이하',     cls: styles.lvBelow }
-  return { label: '❌ 마이너급', cls: styles.lvBackup }
+  if (era < 5.50) return { label: '평균 이하',     cls: styles.lvBelow }
+  return { label: '✕ 마이너급', cls: styles.lvBackup }
 }
 
 /* WAR 가치 해석 기준표 (참고용) */
 const WAR_TIERS: Array<{ range: string; label: string; color: string }> = [
   { range: '7.0+',     label: 'MVP 유력 — 시즌을 지배하는 괴물', color: '#7C3AED' },
-  { range: '6.0~6.9',  label: '리그 MVP 경쟁 후보', color: '#9333EA' },
-  { range: '5.0~5.9',  label: '골든글러브 경쟁 후보', color: '#059669' },
-  { range: '4.0~4.9',  label: '실력으로 인정받는 리그 올스타급', color: '#0891B2' },
-  { range: '3.0~3.9',  label: '팀의 간판급 주전', color: '#0EA5E9' },
-  { range: '2.0~2.9',  label: '팀의 평균적인 주전 (밥값)', color: '#A16207' },
-  { range: '1.0~1.9',  label: '준주전·플래툰 백업', color: '#EA580C' },
-  { range: '0 이하',    label: '백업·대체선수 수준', color: '#DC2626' },
+  { range: '6.0~6.9',  label: '리그 MVP 경쟁 후보', color: 'var(--purple-600)' },
+  { range: '5.0~5.9',  label: '골든글러브 경쟁 후보', color: 'var(--emerald-600)' },
+  { range: '4.0~4.9',  label: '실력으로 인정받는 리그 올스타급', color: 'var(--cyan-600)' },
+  { range: '3.0~3.9',  label: '팀의 간판급 주전', color: 'var(--sky-500)' },
+  { range: '2.0~2.9',  label: '팀의 평균적인 주전 (밥값)', color: 'var(--yellow-700)' },
+  { range: '1.0~1.9',  label: '준주전·플래툰 백업', color: 'var(--orange-600)' },
+  { range: '0 이하',    label: '백업·대체선수 수준', color: 'var(--red-600)' },
 ]
 
 function WarGuide() {
@@ -70,7 +71,7 @@ function WarGuide() {
             <span style={{
               flexShrink: 0, minWidth: 64, textAlign: 'center', fontWeight: 800,
               fontFamily: 'var(--font-sans)', color: t.color,
-              background: `${t.color}1a`, borderRadius: 'var(--radius-s)', padding: '4px 8px',
+              background: `color-mix(in srgb, ${t.color} 10%, transparent)`, borderRadius: 'var(--radius-s)', padding: '4px 8px',
             }}>{t.range}</span>
             <span style={{ color: 'var(--text)' }}>{t.label}</span>
           </div>
@@ -106,7 +107,7 @@ function n(v: string): number {
 }
 
 /* 색상 팔레트 — 타격 분포 파이 */
-const PIE_COLORS = ['#0EA5E9', '#0891B2', '#EA580C', '#A16207']
+const PIE_COLORS = ['var(--sky-500)', 'var(--cyan-600)', 'var(--orange-600)', 'var(--yellow-700)']
 
 /* ─────────────────────────────────────────────────────────
  * 메인
@@ -280,11 +281,11 @@ export default function BaseballStatsClient() {
 
   function plusLevel(v: number): { label: string; color: string } {
     if (v >= 150) return { label: 'MVP·리그 최정상', color: '#7C3AED' }
-    if (v >= 130) return { label: '올스타급', color: '#059669' }
-    if (v >= 115) return { label: '간판 주전', color: '#0891B2' }
-    if (v >= 95)  return { label: '평균 주전', color: '#A16207' }
-    if (v >= 80)  return { label: '평균 이하', color: '#EA580C' }
-    return { label: '백업·교체', color: '#DC2626' }
+    if (v >= 130) return { label: '올스타급', color: 'var(--emerald-600)' }
+    if (v >= 115) return { label: '간판 주전', color: 'var(--cyan-600)' }
+    if (v >= 95)  return { label: '평균 주전', color: 'var(--yellow-700)' }
+    if (v >= 80)  return { label: '평균 이하', color: 'var(--orange-600)' }
+    return { label: '백업·교체', color: 'var(--red-600)' }
   }
   const opsPlusLv = plusLevel(opsPlus)
   const eraPlusLv = plusLevel(eraPlus)
@@ -328,10 +329,10 @@ export default function BaseballStatsClient() {
 
   /* ───── 마일스톤 ───── */
   function milestoneStatus(current: number, target: number): { cls: string; label: string } {
-    if (current >= target) return { cls: styles.msReach, label: '✅ 달성' }
-    if (current >= target * 0.9) return { cls: styles.msReach, label: '✅ 가능' }
-    if (current >= target * 0.7) return { cls: styles.msHard,  label: '🔶 어려움' }
-    return { cls: styles.msImpossible, label: '❌ 매우 어려움' }
+    if (current >= target) return { cls: styles.msReach, label: '✓ 달성' }
+    if (current >= target * 0.9) return { cls: styles.msReach, label: '✓ 가능' }
+    if (current >= target * 0.7) return { cls: styles.msHard,  label: '어려움' }
+    return { cls: styles.msImpossible, label: '✕ 매우 어려움' }
   }
 
   /* 결과 복사 */
@@ -374,7 +375,7 @@ export default function BaseballStatsClient() {
   function StatCell(label: string, abbr: string, value: string, setter: (v: string) => void, cls?: string) {
     return (
       <div className={`${styles.statCell} ${cls ?? ''}`}>
-        <label htmlFor={`bs-${abbr}`} className={styles.statLabel} style={{ display: 'block' }}>{label} <small>({abbr})</small></label>
+        <label htmlFor={`bs-${abbr}`} className={styles.statLabel}>{label}<small>{abbr}</small></label>
         <input id={`bs-${abbr}`} className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label={`${label} (${abbr})`} value={value} onChange={e => setter(e.target.value)} />
       </div>
     )
@@ -398,9 +399,10 @@ export default function BaseballStatsClient() {
       <div className={styles.card}>
         <div className={styles.cardLabel}>
           <span>리그 선택</span>
-          <span className={styles.cardLabelHint}>리그 평균과 자동 비교</span>
+          <span className={styles.cardLabelHint}>{league.id !== 'custom' && `시즌 ${league.games}경기 · `}리그 평균과 자동 비교</span>
         </div>
-        <div className={styles.leagueGrid}>
+        {/* 한 줄 칩 5개 — 시즌 경기 수는 고른 리그만 위 제목 줄에 */}
+        <div className={styles.leagueGrid} role="group" aria-label="리그">
           {LEAGUES.map(l => (
             <button
               key={l.id}
@@ -409,8 +411,7 @@ export default function BaseballStatsClient() {
               className={`${styles.leagueBtn} ${styles[l.cls]} ${leagueId === l.id ? styles.leagueActive : ''}`}
               onClick={() => setLeagueId(l.id)}
             >
-              {l.flag} {l.name}
-              {l.id !== 'custom' && <small>{l.games}경기</small>}
+              {l.name}
             </button>
           ))}
         </div>
@@ -432,17 +433,14 @@ export default function BaseballStatsClient() {
               <span className={styles.cardLabelHint}>타석 자동 = {calc.pa}</span>
             </div>
 
-            <div className={styles.groupHeader}>기본 타격</div>
-            <div className={styles.statGrid}>
+            {/* 기본 타격 5칸 + 출루 3칸 → 네 칸씩 두 줄 (칸 왼쪽 색 띠가 묶음을 나눈다) */}
+            <div className={styles.groupHeader}>기본 타격 · 출루</div>
+            <div className={styles.statGrid4}>
               {StatCell('타수', 'AB', ab, setAb)}
               {StatCell('안타', 'H',  h,  setH,  styles.cellH)}
               {StatCell('2루타','2B', b2, setB2)}
               {StatCell('3루타','3B', b3, setB3)}
               {StatCell('홈런', 'HR', hr, setHr, styles.cellHR)}
-            </div>
-
-            <div className={styles.groupHeader}>출루</div>
-            <div className={styles.statGrid3}>
               {StatCell('볼넷',     'BB',  bb,  setBb,  styles.cellWalk)}
               {StatCell('사구',     'HBP', hbp, setHbp, styles.cellWalk)}
               {StatCell('희생플라이','SF',  sf,  setSf,  styles.cellOut)}
@@ -454,14 +452,12 @@ export default function BaseballStatsClient() {
             {showAdv && (
               <>
                 <div className={styles.groupHeader}>고급 — 클러치·주루</div>
-                <div className={styles.statGrid}>
+                <div className={styles.statGrid4}>
                   {StatCell('삼진',    'K',   k,   setK,   styles.cellOut)}
                   {StatCell('도루',    'SB',  sb,  setSb,  styles.cellRun)}
                   {StatCell('도루실패','CS',  cs,  setCs)}
                   {StatCell('타점',    'RBI', rbi, setRbi, styles.cellRun)}
                   {StatCell('득점',    'R',   run, setRun, styles.cellRun)}
-                </div>
-                <div className={styles.statGrid3} style={{ marginTop: 6 }}>
                   {StatCell('희생번트','SH', sh, setSh)}
                 </div>
               </>
@@ -469,18 +465,20 @@ export default function BaseballStatsClient() {
 
             {calc.validMsgs.length > 0 && (
               <div className={styles.validMsg}>
-                ⚠️ {calc.validMsgs.join(' / ')}
+                {calc.validMsgs.join(' / ')}
               </div>
             )}
           </div>
 
           {/* 히어로 */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>OPS</p>
-            <p className={styles.heroNum}><RollingNumber value={calc.ops.toFixed(3)} /></p>
-            <span className={`${styles.heroBadge} ${opsLv.cls}`}>{opsLv.label}</span>
-            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 OPS+ 참고</p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>OPS</p>
+              <p className={styles.heroNum}><RollingNumber value={calc.ops.toFixed(3)} /></p>
+              <span className={`${styles.heroBadge} ${opsLv.cls}`}>{opsLv.label}</span>
+              <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 OPS+ 참고</p>
+            </div>
+          </ResultBand>
 
           {/* 4 KPI */}
           <div className={styles.kpiGrid}>
@@ -506,7 +504,7 @@ export default function BaseballStatsClient() {
           <div className={styles.compareCard}>
             <div className={styles.cardLabel}>
               <span>{league.name} 평균 비교</span>
-              <span className={styles.cardLabelHint}>{league.flag} {league.games}경기 평균</span>
+              <span className={styles.cardLabelHint}>{league.games}경기 평균</span>
             </div>
             {[
               { title: '타율', mine: calc.avg, league: league.avgAVG, max: compareMax.avg, fmt: 3 },
@@ -519,7 +517,7 @@ export default function BaseballStatsClient() {
                   <span className={styles.compareTitle}>{row.title}</span>
                   <span className={styles.compareValue}>
                     {row.mine.toFixed(row.fmt)}
-                    <span style={{ color: row.mine >= row.league ? '#059669' : '#EA580C', marginLeft: 8, fontSize: 14 }}>
+                    <span style={{ color: row.mine >= row.league ? 'var(--emerald-600)' : 'var(--orange-600)', marginLeft: 8, fontSize: 14 }}>
                       ({row.mine >= row.league ? '+' : ''}{(row.mine - row.league).toFixed(row.fmt)})
                     </span>
                   </span>
@@ -651,27 +649,24 @@ export default function BaseballStatsClient() {
               <span className={styles.cardLabelHint}>이닝 5.1 = 5⅓</span>
             </div>
 
-            <div className={styles.groupHeader}>기본 — 이닝·실점·피안타</div>
-            <div className={styles.statGrid}>
+            {/* 기본 5칸 + 볼넷·삼진 3칸 → 네 칸씩 두 줄 */}
+            <div className={styles.groupHeader}>이닝·실점·피안타·볼넷·삼진</div>
+            <div className={styles.statGrid4}>
               <div className={styles.statCell}>
-                <div className={styles.statLabel}>투구이닝 <small>(IP)</small></div>
-                <input className={styles.statInput} type="number" inputMode="decimal" min={0} step={0.1} aria-label="투구이닝 (IP) — 5.1은 5와 3분의 1이닝" value={pIp} onChange={e => setPIp(e.target.value)} />
+                <label htmlFor="bs-IP" className={styles.statLabel}>투구이닝<small>IP</small></label>
+                <input id="bs-IP" className={styles.statInput} type="number" inputMode="decimal" min={0} step={0.1} aria-label="투구이닝 (IP) — 5.1은 5와 3분의 1이닝" value={pIp} onChange={e => setPIp(e.target.value)} />
               </div>
               {StatCell('자책점', 'ER', pEr, setPEr, styles.cellOut)}
               {StatCell('실점',   'R',  pR,  setPR)}
               {StatCell('피안타', 'H',  pH,  setPH, styles.cellH)}
               {StatCell('피홈런', 'HR', pHr, setPHr, styles.cellHR)}
-            </div>
-
-            <div className={styles.groupHeader}>볼넷·삼진</div>
-            <div className={styles.statGrid3}>
               {StatCell('볼넷', 'BB',  pBb,  setPBb, styles.cellWalk)}
               {StatCell('사구', 'HBP', pHbp, setPHbp, styles.cellWalk)}
               {StatCell('탈삼진','K',  pK,   setPK,  styles.cellRun)}
             </div>
 
             <div className={styles.groupHeader}>승·패·세이브·홀드</div>
-            <div className={styles.statGrid}>
+            <div className={styles.statGrid4}>
               {StatCell('승',     'W',  pWin,  setPWin,  styles.cellWin)}
               {StatCell('패',     'L',  pLoss, setPLoss, styles.cellLoss)}
               {StatCell('세이브', 'SV', pSave, setPSave)}
@@ -679,24 +674,26 @@ export default function BaseballStatsClient() {
             </div>
             {pcalc.ipNotationWarn && (
               <div className={styles.validMsg}>
-                ⚠️ 이닝은 <strong>.1(⅓)·.2(⅔)</strong>까지만 유효합니다. <strong>{pIp}</strong>의 소수점 이하 .3~.9는 야구 표기가 아닙니다 — 5⅓이닝은 <strong>5.1</strong>로 입력하세요. (현재는 입력값을 그대로 소수 이닝으로 계산 중)
+                이닝은 <strong>.1(⅓)·.2(⅔)</strong>까지만 유효합니다. <strong>{pIp}</strong>의 소수점 이하 .3~.9는 야구 표기가 아닙니다 — 5⅓이닝은 <strong>5.1</strong>로 입력하세요. (현재는 입력값을 그대로 소수 이닝으로 계산 중)
               </div>
             )}
           </div>
 
           {/* 히어로 */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>ERA</p>
-            <p className={styles.heroNum}>{hasIp ? <RollingNumber value={pcalc.era.toFixed(2)} /> : '—'}</p>
-            {hasIp ? (
-              <>
-                <span className={`${styles.heroBadge} ${eraLv.cls}`}>{eraLv.label}</span>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 ERA+ 참고</p>
-              </>
-            ) : (
-              <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>투구 이닝을 입력하세요</p>
-            )}
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>ERA</p>
+              <p className={styles.heroNum}>{hasIp ? <RollingNumber value={pcalc.era.toFixed(2)} /> : '—'}</p>
+              {hasIp ? (
+                <>
+                  <span className={`${styles.heroBadge} ${eraLv.cls}`}>{eraLv.label}</span>
+                  <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>등급은 KBO 절대 기준 · 리그 보정은 아래 간이 ERA+ 참고</p>
+                </>
+              ) : (
+                <p style={{ fontSize: 15, color: 'var(--muted)', marginTop: 8, lineHeight: 1.5 }}>투구 이닝을 입력하세요</p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 4 KPI */}
           <div className={styles.kpiGrid}>
@@ -738,7 +735,7 @@ export default function BaseballStatsClient() {
           <div className={styles.compareCard}>
             <div className={styles.cardLabel}>
               <span>{league.name} 투수 평균 비교</span>
-              <span className={styles.cardLabelHint}>{league.flag} 평균 ERA {league.avgERA.toFixed(2)} / WHIP {league.avgWHIP.toFixed(2)}</span>
+              <span className={styles.cardLabelHint}>평균 ERA {league.avgERA.toFixed(2)} / WHIP {league.avgWHIP.toFixed(2)}</span>
             </div>
             <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
               {hasIp ? (<>
@@ -787,10 +784,10 @@ export default function BaseballStatsClient() {
               <span>시즌 페이스 환산 입력</span>
               <span className={styles.cardLabelHint}>{league.name} {league.games}경기 기준</span>
             </div>
-            <div className={styles.statGrid3}>
+            <div className={styles.statGrid4}>
               <div className={styles.statCell}>
-                <div className={styles.statLabel}>출전 경기 <small>(G)</small></div>
-                <input className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label="출전 경기 수 (G)" value={gPlayed} onChange={e => setGPlayed(e.target.value)} />
+                <label htmlFor="bs-G" className={styles.statLabel}>출전 경기<small>G</small></label>
+                <input id="bs-G" className={styles.statInput} type="number" inputMode="numeric" min={0} aria-label="출전 경기 수 (G)" value={gPlayed} onChange={e => setGPlayed(e.target.value)} />
               </div>
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
@@ -802,16 +799,18 @@ export default function BaseballStatsClient() {
             <>
               {pace.over && (
                 <div className={styles.validMsg}>
-                  ⚠️ 입력한 경기 수가 {league.name} 정규시즌({pace.total}경기)보다 많습니다. 더 줄어드는 환산은 의미가 없어 <strong>현재 기록을 그대로</strong> 시즌 예상으로 표시합니다.
+                  입력한 경기 수가 {league.name} 정규시즌({pace.total}경기)보다 많습니다. 더 줄어드는 환산은 의미가 없어 <strong>현재 기록을 그대로</strong> 시즌 예상으로 표시합니다.
                 </div>
               )}
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <p className={styles.heroLead}>시즌 종료 예상 기록</p>
-                <p className={styles.heroNum}><RollingNumber value={String(pace.projHits)} /><span style={{ fontSize: 18, color: 'var(--muted)', marginLeft: 6, verticalAlign: 'middle' }}>안타</span></p>
-                <p style={{ marginTop: 8, fontSize: 15, color: 'var(--muted)' }}>
-                  현재 페이스 × <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.ratio.toFixed(2)}</strong>
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <p className={styles.heroLead}>시즌 종료 예상 기록</p>
+                  <p className={styles.heroNum}><RollingNumber value={String(pace.projHits)} /><span style={{ fontSize: 18, color: 'var(--muted)', marginLeft: 6, verticalAlign: 'middle' }}>안타</span></p>
+                  <p style={{ marginTop: 8, fontSize: 15, color: 'var(--muted)' }}>
+                    현재 페이스 × <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{pace.ratio.toFixed(2)}</strong>
+                  </p>
+                </div>
+              </ResultBand>
 
               <div className={styles.kpiGrid}>
                 <div className={styles.kpiCard}>
@@ -868,7 +867,7 @@ export default function BaseballStatsClient() {
                 {(() => {
                   const ok = pace.projHr >= 30 && pace.projSb >= 30
                   const cls = ok ? styles.msReach : pace.projHr >= 25 && pace.projSb >= 25 ? styles.msHard : styles.msImpossible
-                  const label = ok ? '✅ 가능' : pace.projHr >= 25 && pace.projSb >= 25 ? '🔶 도전권' : '❌ 매우 어려움'
+                  const label = ok ? '✓ 가능' : pace.projHr >= 25 && pace.projSb >= 25 ? '도전권' : '✕ 매우 어려움'
                   return (
                     <div className={styles.milestoneCard}>
                       <div className={styles.milestoneInfo}>

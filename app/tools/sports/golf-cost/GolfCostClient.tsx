@@ -3,6 +3,7 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { useEffect, useMemo, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './golf-cost.module.css'
@@ -12,6 +13,7 @@ import {
   COURSE_PRESETS, DEFAULT_COURSE, TODAY_DEFAULTS, MEMBERSHIP_DEFAULTS,
   type SavedGolfCourse, type CourseType, type CartMode,
 } from './golfCostUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'membership' | 'courses'
 
@@ -116,6 +118,8 @@ export default function GolfCostClient() {
 
   // 복사
   const [copied, setCopied] = useState(false)
+  // 기타 비용 접힘 (기본 0원)
+  const [miscOpen, setMiscOpen] = useState(false)
 
   // 코스 프리셋 변경 시 값 자동 적용
   useEffect(() => {
@@ -195,7 +199,7 @@ export default function GolfCostClient() {
 
   // 복사
   const copyText = useMemo(() => {
-    const lines = ['⛳ 오늘 골프 비용', `1인당 총비용: ${fmt(perPerson)}`, '──────────────']
+    const lines = ['오늘 골프 비용', `1인당 총비용: ${fmt(perPerson)}`, '──────────────']
     breakdown.forEach(b => lines.push(`${b.label}: ${fmt(b.perp)}`))
     lines.push('──────────────')
     lines.push(`팀 총액: ${fmt(teamTotal)} (${players}명 기준)`)
@@ -222,7 +226,7 @@ export default function GolfCostClient() {
           { href: '/tools/sports/one-rm', label: '1RM 계산기' }
         ]}
       >
-        ⛳ 입력값 기반 예상 비용입니다. 실제 비용은 골프장·시즌·요일·코스 컨디션·식음료 메뉴에 따라 크게 달라질 수 있습니다.
+        입력값 기반 예상 비용입니다. 실제 비용은 골프장·시즌·요일·코스 컨디션·식음료 메뉴에 따라 크게 달라질 수 있습니다.
       </Disclaimer>
 
       {/* 탭 네비 */}
@@ -267,10 +271,11 @@ export default function GolfCostClient() {
       )}
 
       {tab === 'main' && (<>
-      {/* 코스 프리셋 */}
+      {/* 입력 — 휴대폰 입력 줄이기(2026-12): 요금 카드 5장 → 카드 하나의 구역, 짧은 금액 두 칸은 나란히, 기타 비용은 접음.
+          내기·참여자별 정산은 1인당 결과에 들어가지 않아 결과 아래로 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>① 골프장 타입</span>
-        <div className={s.courseGrid}>
+        <span className={s.secLabel} id="gc-course-label">골프장 타입</span>
+        <div className={s.courseGrid} role="group" aria-labelledby="gc-course-label">
           {COURSE_LABELS.map(c => (
             <button
               key={c.key} type="button" aria-pressed={courseType === c.key}
@@ -281,240 +286,305 @@ export default function GolfCostClient() {
             </button>
           ))}
         </div>
-        <div className={s.helperText}>
-          프리셋을 고르면 한국레저산업연구소가 조사한 평균 그린피(퍼블릭은 2025년, 회원제는 2026년 5월 비회원 기준)와 팀당 카트비 10만·캐디피 15만원이 들어갑니다. 실제 요금으로 고쳐 쓰세요.
-        </div>
+        {/* 조사 연도·카트비·캐디피 근거는 기준 칩과 가이드 '골프장 타입별 평균 비용 (참고)'에 */}
+        <p className={s.secNote}>한국레저산업연구소 조사 평균이 채워집니다. 실제 요금으로 고쳐 쓰세요.</p>
 
-        <div className={`${s.subLabel} ${s.subLabelTop}`}>인원 수</div>
-        <div className={s.playerRow}>
-          {([2, 3, 4] as PlayerCount[]).map(n => (
-            <button
-              key={n} type="button" aria-pressed={players === n}
-              className={`${s.playerBtn} ${players === n ? s.playerActive : ''}`}
-              onClick={() => setPlayers(n)}
-            >
-              {n}명{n === 4 && ' (표준)'}
-            </button>
-          ))}
+        <div className={s.sec}>
+          <span className={s.secLabel} id="gc-players-label">인원 수</span>
+          <div className={s.playerRow} role="group" aria-labelledby="gc-players-label">
+            {([2, 3, 4] as PlayerCount[]).map(n => (
+              <button
+                key={n} type="button" aria-pressed={players === n}
+                className={`${s.playerBtn} ${players === n ? s.playerActive : ''}`}
+                onClick={() => setPlayers(n)}
+              >
+                {n}명{n === 4 && ' (표준)'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* 그린피 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <span className={s.cardLabel}>그린피</span>
-        <div className={s.subLabel}>1인당 그린피</div>
+      <div className={s.card}>
+        {/* 그린피 */}
+        <label className={s.secLabel} htmlFor="gc-green">그린피 (1인당)</label>
         <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="1인당 그린피" value={moneyInput(greenFee)} onChange={e => setGreenFee(parseAmount(e.target.value))} />
+          <input id="gc-green" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(greenFee)} onChange={e => setGreenFee(parseAmount(e.target.value))} />
           <span className={s.unit}>원</span>
         </div>
         <div className={s.liveHint}>
           {players}명 × {fmt(greenFee)} = {fmt(greenTotal)}
         </div>
-      </div>
 
-      {/* 카트비 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <span className={s.cardLabel}>카트비</span>
-        <div className={s.subLabel}>부과 방식</div>
-        <div className={s.toggleRow}>
-          <button type="button" aria-pressed={cartMode === 'team'} className={`${s.toggleBtn} ${cartMode === 'team' ? s.toggleOn : s.toggleOff}`} onClick={() => setCartMode('team')}>팀당</button>
-          <button type="button" aria-pressed={cartMode === 'perPerson'} className={`${s.toggleBtn} ${cartMode === 'perPerson' ? s.toggleOn : s.toggleOff}`} onClick={() => setCartMode('perPerson')}>1인당</button>
-        </div>
-        <div className={`${s.subLabel} ${s.subLabelTop}`}>{cartMode === 'team' ? '팀당 카트비' : '1인당 카트비'}</div>
-        <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="카트비 금액" value={moneyInput(cartFee)} onChange={e => setCartFee(parseAmount(e.target.value))} />
-          <span className={s.unit}>원</span>
-        </div>
-        <div className={s.liveHint}>
-          팀 총액 {fmt(cartTotal)} · 1인당 {fmt(cartTotal / players)}
-        </div>
-      </div>
-
-      {/* 캐디 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <div className={s.toggleHeader}>
-          <span className={s.cardLabel} style={{ marginBottom: 0 }}>캐디피</span>
-          <div className={s.toggleRow} style={{ width: 200 }}>
-            <button type="button" aria-pressed={caddieEnabled} className={`${s.toggleBtn} ${caddieEnabled ? s.toggleOn : s.toggleOff}`} onClick={() => setCaddieEnabled(true)}>있음</button>
-            <button type="button" aria-pressed={!caddieEnabled} className={`${s.toggleBtn} ${!caddieEnabled ? s.toggleOn : s.toggleOff}`} onClick={() => setCaddieEnabled(false)}>노캐디</button>
+        {/* 카트비 */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <label className={s.secLabel} htmlFor="gc-cart">{cartMode === 'team' ? '카트비 (팀당)' : '카트비 (1인당)'}</label>
+            <div className={s.miniSeg} role="group" aria-label="카트비 부과 방식">
+              <button type="button" aria-pressed={cartMode === 'team'} className={`${s.miniSegBtn} ${cartMode === 'team' ? s.miniSegOn : ''}`} onClick={() => setCartMode('team')}>팀당</button>
+              <button type="button" aria-pressed={cartMode === 'perPerson'} className={`${s.miniSegBtn} ${cartMode === 'perPerson' ? s.miniSegOn : ''}`} onClick={() => setCartMode('perPerson')}>1인당</button>
+            </div>
+          </div>
+          <div className={s.inputRow}>
+            <input id="gc-cart" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(cartFee)} onChange={e => setCartFee(parseAmount(e.target.value))} />
+            <span className={s.unit}>원</span>
+          </div>
+          <div className={s.liveHint}>
+            팀 총액 {fmt(cartTotal)} · 1인당 {fmt(cartTotal / players)}
           </div>
         </div>
 
-        {caddieEnabled ? (
-          <>
-            <div className={s.subLabel}>팀당 캐디피</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="팀당 캐디피" value={moneyInput(caddieFee)} onChange={e => setCaddieFee(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
+        {/* 캐디 */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.secLabel}>캐디피</span>
+            <div className={s.miniSeg} role="group" aria-label="캐디 동반">
+              <button type="button" aria-pressed={caddieEnabled} className={`${s.miniSegBtn} ${caddieEnabled ? s.miniSegOn : ''}`} onClick={() => setCaddieEnabled(true)}>있음</button>
+              <button type="button" aria-pressed={!caddieEnabled} className={`${s.miniSegBtn} ${!caddieEnabled ? s.miniSegOn : ''}`} onClick={() => setCaddieEnabled(false)}>노캐디</button>
             </div>
-
-            <div className={`${s.subLabel} ${s.subLabelTop}`}>봉사료(팁)</div>
-            <div className={s.pills}>
-              {[0, 10_000, 20_000, 30_000].map(v => (
-                <button key={v} type="button" aria-pressed={tipAmount === v} className={`${s.pill} ${tipAmount === v ? s.pillActive : ''}`} onClick={() => setTipAmount(v)}>
-                  {v === 0 ? '없음' : `+${(v / 10_000).toFixed(0)}만원`}
-                </button>
-              ))}
-            </div>
-            <div className={s.inputRow} style={{ marginTop: 8 }}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="캐디 봉사료(팁)" value={moneyInput(tipAmount)} onChange={e => setTipAmount(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-              <span className={s.unit}>원</span>
-            </div>
-
-            <div className={s.liveHint}>
-              ({fmt(caddieFee)} + {fmt(tipAmount)}) ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong> / 1인
-            </div>
-            <div className={s.helperText}>
-              💡 캐디피는 팀당 금액으로, 인원 수로 나눠 정산합니다.
-            </div>
-          </>
-        ) : (
-          <div className={s.helperText}>
-            노캐디 선택 — 캐디피 0원. 일부 골프장은 노캐디를 허용하지 않을 수 있습니다.
           </div>
-        )}
-      </div>
 
-      {/* 식사·그늘집 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <span className={s.cardLabel}>식사·그늘집</span>
-        <div className={s.subLabel}>식사비 부과 방식</div>
-        <div className={s.toggleRow}>
-          <button type="button" aria-pressed={mealMode === 'each'} className={`${s.toggleBtn} ${mealMode === 'each' ? s.toggleOn : s.toggleOff}`} onClick={() => setMealMode('each')}>각자 결제</button>
-          <button type="button" aria-pressed={mealMode === 'team'} className={`${s.toggleBtn} ${mealMode === 'team' ? s.toggleOn : s.toggleOff}`} onClick={() => setMealMode('team')}>팀 일괄</button>
-        </div>
-
-        <div className={`${s.subLabel} ${s.subLabelTop}`}>{mealMode === 'each' ? '1인당 식사비' : '팀 식사비 총액'}</div>
-        <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="식사비" value={moneyInput(mealAmount)} onChange={e => setMealAmount(parseAmount(e.target.value))} />
-          <span className={s.unit}>원</span>
-        </div>
-
-        <div className={`${s.subLabel} ${s.subLabelTop}`}>그늘집 비용 (팀당)</div>
-        <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="그늘집 비용(팀당)" value={moneyInput(shadeAmount)} onChange={e => setShadeAmount(parseAmount(e.target.value))} />
-          <span className={s.unit}>원</span>
-        </div>
-
-        <div className={s.liveHint}>
-          팀 총액 {fmt(mealTotal + shadeTotal)} · 1인당 {fmt((mealTotal + shadeTotal) / players)}
-        </div>
-      </div>
-
-      {/* 교통비 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <span className={s.cardLabel}>교통비</span>
-        <div className={s.subLabel}>교통 수단</div>
-        <div className={`${s.courseGrid} ${s.courseGrid4}`}>
-          {([
-            { key: 'self', label: '자차' },
-            { key: 'carpool', label: '카풀' },
-            { key: 'bus', label: '버스·셔틀' },
-            { key: 'transit', label: '대중교통' },
-          ] as { key: TransportMode; label: string }[]).map(m => (
-            <button
-              key={m.key} type="button" aria-pressed={transportMode === m.key}
-              className={`${s.courseBtn} ${transportMode === m.key ? s.courseActive : ''}`}
-              style={{ borderStyle: 'solid' }}
-              onClick={() => setTransportMode(m.key)}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        {transportMode === 'self' && (
-          <>
-            <div className={s.twoCol} style={{ marginTop: 12 }}>
-              <div>
-                <div className={s.subLabel}>왕복 거리</div>
-                <div className={s.inputRow}>
-                  <input className={s.numInput} type="number" inputMode="decimal" aria-label="왕복 거리(km)" value={tripDistance || ''} onChange={e => setTripDistance(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-                  <span className={s.unit}>km</span>
+          {caddieEnabled ? (
+            <>
+              <div className={s.pair}>
+                <div>
+                  <label className={s.subLabel} htmlFor="gc-caddie">팀당 캐디피</label>
+                  <div className={s.inputRow}>
+                    <input id="gc-caddie" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(caddieFee)} onChange={e => setCaddieFee(parseAmount(e.target.value))} />
+                    <span className={s.unit}>원</span>
+                  </div>
+                </div>
+                <div>
+                  <label className={s.subLabel} htmlFor="gc-tip">봉사료(팁)</label>
+                  <div className={s.inputRow}>
+                    <input id="gc-tip" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(tipAmount)} onChange={e => setTipAmount(parseAmount(e.target.value))} />
+                    <span className={s.unit}>원</span>
+                  </div>
                 </div>
               </div>
-              <div>
-                <div className={s.subLabel}>연비</div>
-                <div className={s.inputRow}>
-                  <input className={s.numInput} type="number" inputMode="decimal" step="0.1" aria-label="연비(km/L)" value={efficiency || ''} onChange={e => setEfficiency(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-                  <span className={s.unit}>km/L</span>
-                </div>
+              <div className={s.tipGrid} role="group" aria-label="봉사료 빠른 선택">
+                {[0, 10_000, 20_000, 30_000].map(v => (
+                  <button key={v} type="button" aria-pressed={tipAmount === v} className={`${s.pill} ${tipAmount === v ? s.pillActive : ''}`} onClick={() => setTipAmount(v)}>
+                    {v === 0 ? '팁 없음' : `+${(v / 10_000).toFixed(0)}만원`}
+                  </button>
+                ))}
               </div>
+
+              <div className={s.liveHint}>
+                ({fmt(caddieFee)} + {fmt(tipAmount)}) ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong> / 1인
+              </div>
+            </>
+          ) : (
+            <div className={s.secNote}>
+              노캐디 — 캐디피 0원. 일부 골프장은 노캐디를 허용하지 않을 수 있습니다.
             </div>
-            <div style={{ marginTop: 10 }}>
-              <div className={s.subLabel}>유가</div>
+          )}
+        </div>
+
+        {/* 식사·그늘집 */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.secLabel}>식사·그늘집</span>
+            <div className={s.miniSeg} role="group" aria-label="식사비 부과 방식">
+              <button type="button" aria-pressed={mealMode === 'each'} className={`${s.miniSegBtn} ${mealMode === 'each' ? s.miniSegOn : ''}`} onClick={() => setMealMode('each')}>각자 결제</button>
+              <button type="button" aria-pressed={mealMode === 'team'} className={`${s.miniSegBtn} ${mealMode === 'team' ? s.miniSegOn : ''}`} onClick={() => setMealMode('team')}>팀 일괄</button>
+            </div>
+          </div>
+          <div className={s.pair}>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-meal">{mealMode === 'each' ? '1인당 식사비' : '팀 식사비 총액'}</label>
               <div className={s.inputRow}>
-                <input className={s.numInput} type="text" inputMode="numeric" aria-label="유가(원/L)" value={moneyInput(fuelPrice)} onChange={e => setFuelPrice(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-                <span className={s.unit}>원/L</span>
+                <input id="gc-meal" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(mealAmount)} onChange={e => setMealAmount(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
               </div>
             </div>
-            <div className={s.liveHint}>예상 유류비 {fmt(fuelCost)} (전체)</div>
-          </>
-        )}
-
-        {transportMode === 'carpool' && (
-          <>
-            <div className={s.subLabel} style={{ marginTop: 12 }}>총 교통비 (유류비·통행료 합산)</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="총 교통비(유류비·통행료)" value={moneyInput(carpoolTotal)} onChange={e => setCarpoolTotal(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
-            </div>
-            <div className={s.liveHint}>{players}명이 나누면 1인당 {fmt(carpoolTotal / players)}</div>
-          </>
-        )}
-
-        {transportMode === 'bus' && (
-          <>
-            <div className={s.subLabel} style={{ marginTop: 12 }}>1인당 버스·셔틀 요금</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="1인당 버스·셔틀 요금" value={moneyInput(busPerPerson)} onChange={e => setBusPerPerson(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
-            </div>
-            <div className={s.liveHint}>팀 합계 {fmt(busPerPerson * players)}</div>
-          </>
-        )}
-
-        {transportMode === 'transit' && (
-          <>
-            <div className={s.subLabel} style={{ marginTop: 12 }}>1인당 대중교통비</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="1인당 대중교통비" value={moneyInput(transitPerPerson)} onChange={e => setTransitPerPerson(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
-            </div>
-            <div className={s.liveHint}>팀 합계 {fmt(transitPerPerson * players)}</div>
-          </>
-        )}
-      </div>
-
-      {/* 기타 비용 */}
-      <div className={`${s.card} ${s.cardAccent}`}>
-        <span className={s.cardLabel}>기타 비용 (1인당)</span>
-        <div className={s.twoCol}>
-          <div>
-            <div className={s.subLabel}>장갑/볼/티</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="장갑·볼·티(1인당)" value={moneyInput(glovesCost)} onChange={e => setGlovesCost(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-              <span className={s.unit}>원</span>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-shade">그늘집 (팀당)</label>
+              <div className={s.inputRow}>
+                <input id="gc-shade" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(shadeAmount)} onChange={e => setShadeAmount(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
             </div>
           </div>
-          <div>
-            <div className={s.subLabel}>로커비</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="로커비(1인당)" value={moneyInput(lockerFee)} onChange={e => setLockerFee(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-              <span className={s.unit}>원</span>
-            </div>
+          <div className={s.liveHint}>
+            팀 총액 {fmt(mealTotal + shadeTotal)} · 1인당 {fmt((mealTotal + shadeTotal) / players)}
           </div>
         </div>
-        <div className={`${s.subLabel} ${s.subLabelTop}`}>기타</div>
-        <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="기타 비용(1인당)" value={moneyInput(otherCost)} onChange={e => setOtherCost(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
-          <span className={s.unit}>원</span>
-        </div>
-        <div className={s.liveHint}>
-          1인당 {fmt(glovesCost + lockerFee + otherCost)} · 팀 {fmt(miscTotal)}
+
+        {/* 교통비 */}
+        <div className={s.sec}>
+          <span className={s.secLabel} id="gc-trans-label">교통비</span>
+          <div className={s.transGrid} role="group" aria-labelledby="gc-trans-label">
+            {([
+              { key: 'self', label: '자차' },
+              { key: 'carpool', label: '카풀' },
+              { key: 'bus', label: '버스·셔틀' },
+              { key: 'transit', label: '대중교통' },
+            ] as { key: TransportMode; label: string }[]).map(m => (
+              <button
+                key={m.key} type="button" aria-pressed={transportMode === m.key}
+                className={`${s.courseBtn} ${transportMode === m.key ? s.courseActive : ''}`}
+                style={{ borderStyle: 'solid' }}
+                onClick={() => setTransportMode(m.key)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
+          {transportMode === 'self' && (
+            <>
+              <div className={s.pair} style={{ marginTop: 10 }}>
+                <div>
+                  <label className={s.subLabel} htmlFor="gc-trip">왕복 거리</label>
+                  <div className={s.inputRow}>
+                    <input id="gc-trip" className={s.numInput} type="number" inputMode="decimal" value={tripDistance || ''} onChange={e => setTripDistance(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+                    <span className={s.unit}>km</span>
+                  </div>
+                </div>
+                <div>
+                  <label className={s.subLabel} htmlFor="gc-eff">연비</label>
+                  <div className={s.inputRow}>
+                    <input id="gc-eff" className={s.numInput} type="number" inputMode="decimal" step="0.1" value={efficiency || ''} onChange={e => setEfficiency(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+                    <span className={s.unit}>km/L</span>
+                  </div>
+                </div>
+              </div>
+              <div style={{ marginTop: 10 }}>
+                <label className={s.subLabel} htmlFor="gc-fuel">유가</label>
+                <div className={s.inputRow}>
+                  <input id="gc-fuel" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(fuelPrice)} onChange={e => setFuelPrice(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+                  <span className={s.unit}>원/L</span>
+                </div>
+              </div>
+              <div className={s.liveHint}>예상 유류비 {fmt(fuelCost)} (전체)</div>
+            </>
+          )}
+
+          {transportMode === 'carpool' && (
+            <>
+              <label className={s.subLabel} htmlFor="gc-carpool" style={{ marginTop: 10 }}>총 교통비 (유류비·통행료 합산)</label>
+              <div className={s.inputRow}>
+                <input id="gc-carpool" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(carpoolTotal)} onChange={e => setCarpoolTotal(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
+              <div className={s.liveHint}>{players}명이 나누면 1인당 {fmt(carpoolTotal / players)}</div>
+            </>
+          )}
+
+          {transportMode === 'bus' && (
+            <>
+              <label className={s.subLabel} htmlFor="gc-bus" style={{ marginTop: 10 }}>1인당 버스·셔틀 요금</label>
+              <div className={s.inputRow}>
+                <input id="gc-bus" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(busPerPerson)} onChange={e => setBusPerPerson(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
+              <div className={s.liveHint}>팀 합계 {fmt(busPerPerson * players)}</div>
+            </>
+          )}
+
+          {transportMode === 'transit' && (
+            <>
+              <label className={s.subLabel} htmlFor="gc-transit" style={{ marginTop: 10 }}>1인당 대중교통비</label>
+              <div className={s.inputRow}>
+                <input id="gc-transit" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(transitPerPerson)} onChange={e => setTransitPerPerson(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
+              <div className={s.liveHint}>팀 합계 {fmt(transitPerPerson * players)}</div>
+            </>
+          )}
         </div>
       </div>
 
+      {/* 기타 비용 (1인당) — 기본 0원이라 접어 둠, 하나라도 넣으면 펼친 채로 */}
+      <details className="ui-opts" style={{ marginTop: 0 }} open={miscOpen} onToggle={e => setMiscOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">기타 비용 (1인당)</span>
+          <span className="ui-optsV">장갑/볼/티 <b>{fmt(glovesCost)}</b> · 로커비 <b>{fmt(lockerFee)}</b> · 기타 <b>{fmt(otherCost)}</b></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.pair} style={{ marginTop: 14 }}>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-gloves">장갑/볼/티</label>
+              <div className={s.inputRow}>
+                <input id="gc-gloves" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(glovesCost)} onChange={e => setGlovesCost(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+                <span className={s.unit}>원</span>
+              </div>
+            </div>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-locker">로커비</label>
+              <div className={s.inputRow}>
+                <input id="gc-locker" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(lockerFee)} onChange={e => setLockerFee(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+                <span className={s.unit}>원</span>
+              </div>
+            </div>
+          </div>
+          <label className={`${s.subLabel} ${s.subLabelTop}`} htmlFor="gc-other">기타</label>
+          <div className={s.inputRow}>
+            <input id="gc-other" className={s.numInput} type="text" inputMode="numeric" value={moneyInput(otherCost)} onChange={e => setOtherCost(parseAmount(e.target.value))} style={{ fontSize: 16 }} />
+            <span className={s.unit}>원</span>
+          </div>
+          <div className={s.liveHint}>
+            1인당 {fmt(glovesCost + lockerFee + otherCost)} · 팀 {fmt(miscTotal)}
+          </div>
+        </div>
+      </details>
+
+      {/* ── 결과 ── */}
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>오늘 라운딩 1인당 비용</div>
+          <div className={s.heroNum}><RollingNumber value={fmtNum(perPerson)} />원</div>
+          <div className={s.heroSub}>팀 총액 {fmt(teamTotal)} · {players}명 기준</div>
+        </div>
+      </ResultBand>
+
+      {/* breakdown */}
+      <div className={s.card}>
+        <span className={s.cardLabel}>비용 항목 분석</span>
+        <div className="tableScroll">
+        <table className={s.breakdownTable}>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col" style={{ textAlign: 'right' }}>팀 총액</th>
+              <th scope="col" style={{ textAlign: 'right' }}>1인당</th>
+            </tr>
+          </thead>
+          <tbody>
+            {breakdown.map(b => {
+              const isMax = b.key === maxItem.key
+              return (
+                <tr key={b.key} className={isMax ? s.maxRow : ''}>
+                  <td>{b.label}</td>
+                  <td className={s.numCell}>{fmt(b.team)}</td>
+                  <td className={s.numCell}>{fmt(b.perp)}</td>
+                </tr>
+              )
+            })}
+            <tr className={s.totalRow}>
+              <td>합계</td>
+              <td className={s.numCell}>{fmt(teamTotal)}</td>
+              <td className={s.numCell}>{fmt(perPerson)}</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      {/* 캐디피 정산 안내 */}
+      {caddieEnabled && caddieTotal > 0 && (
+        <div className={s.infoCard}>
+          <strong>캐디피 정산 안내</strong><br />
+          {tipAmount > 0
+            ? <>캐디피 {fmt(caddieFee)} + 봉사료 {fmt(tipAmount)} = {fmt(caddieTotal)} ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong></>
+            : <>캐디피 {fmt(caddieTotal)} ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong></>
+          }
+        </div>
+      )}
+
+      {/* 나눠 낼 때 — 내기·참여자별 조정(1인당 결과에는 들어가지 않고 사람별 최종 금액만 바꾼다) */}
       {/* 내기 (선택) */}
       <div className={s.card}>
         <div className={s.toggleHeader}>
@@ -575,7 +645,7 @@ export default function GolfCostClient() {
             ))}
             <div className={`${s.bettingSum} ${bettingSum === 0 ? s.bettingSumOk : s.bettingSumWarn}`}>
               합계: {bettingSum > 0 ? '+' : ''}{fmtNum(bettingSum)}원
-              {bettingSum === 0 ? ' ✓ 정산 일치' : ' ⚠ 합이 0이 아닙니다'}
+              {bettingSum === 0 ? ' ✓ 정산 일치' : ' 합이 0이 아닙니다'}
             </div>
           </>
         )}
@@ -648,60 +718,12 @@ export default function GolfCostClient() {
               참여자 합계 {fmtNum(settlementSum)}원 · 팀 총액 {fmtNum(teamTotal)}원
               {settlementDiff === 0
                 ? ' ✓ 일치'
-                : ` ⚠ ${settlementDiff > 0 ? '+' : ''}${fmtNum(settlementDiff)}원 — 조정·내기 합이 상쇄되지 않아 정산이 맞지 않습니다`}
+                : ` ${settlementDiff > 0 ? '+' : ''}${fmtNum(settlementDiff)}원 — 조정·내기 합이 상쇄되지 않아 정산이 맞지 않습니다`}
             </div>
           </>
         )}
       </div>
 
-      {/* ── 결과 ── */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>오늘 라운딩 1인당 비용</div>
-        <div className={s.heroNum}><RollingNumber value={fmtNum(perPerson)} />원</div>
-        <div className={s.heroSub}>팀 총액 {fmt(teamTotal)} · {players}명 기준</div>
-      </div>
-
-      {/* breakdown */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>비용 항목 분석</span>
-        <table className={s.breakdownTable}>
-          <thead>
-            <tr>
-              <th scope="col">항목</th>
-              <th scope="col" style={{ textAlign: 'right' }}>팀 총액</th>
-              <th scope="col" style={{ textAlign: 'right' }}>1인당</th>
-            </tr>
-          </thead>
-          <tbody>
-            {breakdown.map(b => {
-              const isMax = b.key === maxItem.key
-              return (
-                <tr key={b.key} className={isMax ? s.maxRow : ''}>
-                  <td>{b.label}</td>
-                  <td className={s.numCell}>{fmt(b.team)}</td>
-                  <td className={s.numCell}>{fmt(b.perp)}</td>
-                </tr>
-              )
-            })}
-            <tr className={s.totalRow}>
-              <td>합계</td>
-              <td className={s.numCell}>{fmt(teamTotal)}</td>
-              <td className={s.numCell}>{fmt(perPerson)}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      {/* 캐디피 정산 안내 */}
-      {caddieEnabled && caddieTotal > 0 && (
-        <div className={s.infoCard}>
-          <strong>캐디피 정산 안내</strong><br />
-          {tipAmount > 0
-            ? <>캐디피 {fmt(caddieFee)} + 봉사료 {fmt(tipAmount)} = {fmt(caddieTotal)} ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong></>
-            : <>캐디피 {fmt(caddieTotal)} ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong></>
-          }
-        </div>
-      )}
 
       {/* 월·연간 예상 */}
       <div className={s.card}>
@@ -747,7 +769,6 @@ export default function GolfCostClient() {
           <a
             href={`/tools/life/dutch?total=${Math.round(teamTotal)}&people=${players}&context=골프`}
             className={s.crossLinkBtn}>
-            <span className={s.crossLinkIcon}>🍻</span>
             <span>
               <strong>더치페이 도구 열기 →</strong>
               <span className={s.crossLinkSub}>총 {fmt(teamTotal)} · {players}명을 넣어 카톡방 정산 문구 만들기</span>
@@ -836,16 +857,16 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
 
   return (
     <>
+      {/* 입력 — 휴대폰 입력 줄이기(2026-12): 카드 두 장 → 한 장의 구역, 짧은 칸 둘은 나란히 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>① 회원권 정보</span>
-        <div className={s.subLabel}>회원권 가격</div>
+        <label className={s.secLabel} htmlFor="gc-mprice">회원권 가격</label>
         <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="회원권 가격(원)"
+          <input id="gc-mprice" className={s.numInput} type="text" inputMode="numeric"
             value={moneyInput(membershipPrice)}
             onChange={e => setMembershipPrice(parseAmount(e.target.value))} />
           <span className={s.unit}>원</span>
         </div>
-        <div className={s.pills} style={{ marginTop: 6 }}>
+        <div className={s.priceGrid} role="group" aria-label="회원권 가격 빠른 선택">
           {MEMBERSHIP_PRICE_PRESETS.map(p => (
             <button key={p.value} type="button" aria-pressed={membershipPrice === p.value}
               className={`${s.pill} ${membershipPrice === p.value ? s.pillActive : ''}`}
@@ -854,89 +875,91 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
             </button>
           ))}
         </div>
-        <div className={s.twoCol} style={{ marginTop: 14 }}>
+        <div className={s.pair} style={{ marginTop: 14 }}>
           <div>
-            <div className={s.subLabel}>연회비</div>
+            <label className={s.subLabel} htmlFor="gc-mfee">연회비</label>
             <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="연회비(원)"
+              <input id="gc-mfee" className={s.numInput} type="text" inputMode="numeric"
                 value={moneyInput(annualFee)}
                 onChange={e => setAnnualFee(parseAmount(e.target.value))} />
               <span className={s.unit}>원</span>
             </div>
           </div>
           <div>
-            <div className={s.subLabel}>보유 기간</div>
+            <label className={s.subLabel} htmlFor="gc-myears">보유 기간</label>
             <div className={s.inputRow}>
-              <input className={s.numInput} type="number" inputMode="decimal" aria-label="보유 기간(년)"
+              <input id="gc-myears" className={s.numInput} type="number" inputMode="decimal"
                 value={holdingYears || ''}
                 onChange={e => setHoldingYears(parseAmount(e.target.value))} />
               <span className={s.unit}>년</span>
             </div>
           </div>
         </div>
-        <div className={s.subLabel} style={{ marginTop: 14 }}>매각 시 잔존가치 (예상)</div>
+        <label className={`${s.subLabel} ${s.subLabelTop}`} htmlFor="gc-mresale">매각 시 잔존가치 (예상)</label>
         <div className={s.inputRow}>
-          <input className={s.numInput} type="text" inputMode="numeric" aria-label="매각 시 잔존가치(원)"
+          <input id="gc-mresale" className={s.numInput} type="text" inputMode="numeric"
             value={moneyInput(resaleValue)}
             onChange={e => setResaleValue(parseAmount(e.target.value))} />
           <span className={s.unit}>원</span>
         </div>
-        <p className={s.helperText}>회원권 시세는 골프장·경기에 따라 크게 오르내리니, 회원권 거래소 시세를 보고 보수적으로 잡으세요.</p>
-      </div>
+        <p className={s.secNote}>회원권 시세는 골프장·경기에 따라 크게 오르내리니, 회원권 거래소 시세를 보고 보수적으로 잡으세요.</p>
 
-      <div className={s.card}>
-        <span className={s.cardLabel}>② 라운딩 비용</span>
-        <div className={s.twoCol}>
-          <div>
-            <div className={s.subLabel}>비회원 1인당 비용</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="비회원 1인당 라운딩 비용(원)"
-                value={moneyInput(nonMemberCost)}
-                onChange={e => setNonMemberCost(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
+        <div className={s.sec}>
+          <div className={s.pair}>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-mnon">비회원 1인당 비용</label>
+              <div className={s.inputRow}>
+                <input id="gc-mnon" className={s.numInput} type="text" inputMode="numeric"
+                  value={moneyInput(nonMemberCost)}
+                  onChange={e => setNonMemberCost(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
             </div>
-            {defaultNonMemberCost > 0 && (
-              <p className={s.helperText}>오늘 정산 결과 자동 불러옴</p>
-            )}
-          </div>
-          <div>
-            <div className={s.subLabel}>회원 1인당 비용</div>
-            <div className={s.inputRow}>
-              <input className={s.numInput} type="text" inputMode="numeric" aria-label="회원 1인당 라운딩 비용(원)"
-                value={moneyInput(memberRoundCost)}
-                onChange={e => setMemberRoundCost(parseAmount(e.target.value))} />
-              <span className={s.unit}>원</span>
+            <div>
+              <label className={s.subLabel} htmlFor="gc-mmem">회원 1인당 비용</label>
+              <div className={s.inputRow}>
+                <input id="gc-mmem" className={s.numInput} type="text" inputMode="numeric"
+                  value={moneyInput(memberRoundCost)}
+                  onChange={e => setMemberRoundCost(parseAmount(e.target.value))} />
+                <span className={s.unit}>원</span>
+              </div>
             </div>
-            <p className={s.helperText}>회원 그린피 + 카트·캐디·식사</p>
           </div>
-        </div>
-        <div className={s.subLabel} style={{ marginTop: 14 }}>연 라운딩 횟수</div>
-        <div className={s.pills}>
-          {ANNUAL_ROUNDS_PRESETS.map(p => (
-            <button key={p.value} type="button" aria-pressed={annualRounds === p.value}
-              className={`${s.pill} ${annualRounds === p.value ? s.pillActive : ''}`}
-              onClick={() => setAnnualRounds(p.value)}>
-              {p.label}
-            </button>
-          ))}
+          <p className={s.secNote}>
+            {defaultNonMemberCost > 0 && <>비회원은 오늘 정산 결과 자동 불러옴 · </>}회원은 회원 그린피 + 카트·캐디·식사
+          </p>
+          <span className={`${s.secLabel} ${s.subLabelTop}`} id="gc-mrounds-label">연 라운딩 횟수</span>
+          <div className={s.roundsGrid} role="group" aria-labelledby="gc-mrounds-label">
+            {ANNUAL_ROUNDS_PRESETS.map(p => (
+              <button key={p.value} type="button" aria-pressed={annualRounds === p.value}
+                className={`${s.pill} ${annualRounds === p.value ? s.pillActive : ''}`}
+                onClick={() => setAnnualRounds(p.value)}>
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* 결과 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>
-          <span style={{ color: result.recoColor, fontWeight: 700 }}>{result.recoLabel}</span>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>
+            <span style={{ color: result.recoColor, fontWeight: 700 }}>{result.recoLabel}</span>
+          </div>
+          {/* 금액만 큰 줄에 — '비회원 1억 6,144만원 절약'이 360px에서 '절약'만 둘째 줄로 넘쳤다 */}
+          <div className={s.heroNum} style={{ fontSize: 'clamp(28px, 7vw, 44px)' }}>
+            {fmtKrw(Math.abs(result.netSaving))}
+          </div>
+          <div className={s.heroSub}>
+            {result.netSaving < 0 ? '회원' : '비회원'}이 {holdingYears}년간 절약 · 연 {annualRounds}회 라운딩
+          </div>
         </div>
-        <div className={s.heroNum} style={{ fontSize: 'clamp(28px, 7vw, 44px)' }}>
-          {result.netSaving < 0 ? `회원 ${fmtKrw(Math.abs(result.netSaving))} 절약` : `비회원 ${fmtKrw(Math.abs(result.netSaving))} 절약`}
-        </div>
-        <div className={s.heroSub}>
-          {holdingYears}년 기준 · 연 {annualRounds}회 라운딩
-        </div>
-      </div>
+      </ResultBand>
 
       <div className={s.card}>
         <span className={s.cardLabel}>회원 vs 비회원 비교 ({holdingYears}년 총)</span>
+        <div className="tableScroll">
         <table className={s.breakdownTable}>
           <thead>
             <tr>
@@ -973,8 +996,9 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
             </tr>
           </tbody>
         </table>
+        </div>
         <div className={s.infoCard} style={{ marginTop: 12 }}>
-          💡 연 절약: <strong>{fmtKrw(result.annualSaving)}/년</strong>
+          연 절약: <strong>{fmtKrw(result.annualSaving)}/년</strong>
           {isFinite(result.breakevenYears) && result.breakevenYears > 0 && (
             <> · 손익분기: 약 <strong>{result.breakevenYears.toFixed(1)}년</strong> ({Math.round(result.breakevenRounds)}회 라운딩)</>
           )}
@@ -982,7 +1006,7 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
       </div>
 
       <div className={s.warnCard}>
-        <p className={s.warnTitle}>⚠️ 회원권 구매 전 체크리스트</p>
+        <p className={s.warnTitle}>회원권 구매 전 체크리스트</p>
         <ul className={s.warnList}>
           <li>골프장 재무 안정성 확인 (공시·뉴스)</li>
           <li>회원권 시세 (에이스·동아 등 회원권 거래소 시세)</li>

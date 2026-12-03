@@ -8,6 +8,7 @@ import {
   HOLIDAYS, ITEMS, calcRows, CHARYE_LAYOUT, SAVING_TIPS,
   type Category, type HolidayId, type FormatId,
 } from './holidayData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_holiday_table_v1'
 const FORMAT_IDS: FormatId[] = ['formal', 'simple', 'meal']
@@ -153,7 +154,7 @@ export default function HolidayTableClient() {
     const cfg = HOLIDAYS[holidayId]
     const fmt = cfg.formats[formatId]
     const lines: string[] = [
-      `# ${cfg.emoji} ${cfg.name} ${fmt.name} (${people}${unitWord})`,
+      `# ${cfg.name} ${fmt.name} (${people}${unitWord})`,
       ``,
       `_예상 총 비용 **${grandTotal.toLocaleString()}원** · 1${unitWord}당 **${perPersonCost.toLocaleString()}원**_`,
       ``,
@@ -195,10 +196,10 @@ export default function HolidayTableClient() {
         최근 시장 평균가 + KAMIS 실시간 시세. 지역·구매처·작황별 ±30% 차이 가능 — 장보기 직전 시세 확인 권장.
       </Disclaimer>
 
-      {/* ── 명절 선택 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>명절</div>
-        <div className={s.holidayRow}>
+      {/* ── 입력 카드 한 장 — 명절 · 상 형식 · 인원(구분선 섹션) ── */}
+      <div className={`${s.card} ${s.inCard}`}>
+        <div className={s.cardLabel} id="holiday-label">명절</div>
+        <div className={s.holidayRow} role="group" aria-labelledby="holiday-label">
           {(Object.keys(HOLIDAYS) as HolidayId[]).map(id => {
             const h = HOLIDAYS[id]
             const on = holidayId === id
@@ -210,111 +211,114 @@ export default function HolidayTableClient() {
                 className={`${s.holidayBtn} ${on ? s.holidayActive : ''}`}
                 onClick={() => setHolidayId(id)}
               >
-                <span className={s.holidayEmoji}>{h.emoji}</span>
                 <span className={s.holidayName}>{h.name}</span>
-                <span className={s.holidayDesc}>{h.description}</span>
               </button>
             )
           })}
         </div>
-      </div>
+        <p className={s.selLine}><b>{cfg.name}</b> {cfg.description}</p>
 
-      {/* ── 상 형식·인원 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>상 형식 + 인원</div>
-
-        <div className={s.subLabel}>상 형식</div>
-        <div className={s.formatRow}>
-          {(['formal', 'simple', 'meal'] as FormatId[]).map(fid => {
-            const f = cfg.formats[fid]
-            const on = formatId === fid
-            return (
-              <button
-                key={fid}
-                type="button"
-                aria-pressed={on}
-                className={`${s.formatBtn} ${on ? s.formatActive : ''}`}
-                onClick={() => setFormatId(fid)}
-              >
-                <div className={s.formatName}>{f.name}</div>
-                <div className={s.formatDesc}>{f.desc}</div>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>{countTitle} — {people}{unitWord}</div>
-        <div className={s.peopleRow}>
-          <input
-            type="range"
-            min={1} max={20} step={1}
-            aria-label={countTitle}
-            aria-valuetext={`${people}${unitWord}`}
-            value={people}
-            onChange={e => setPeople(parseInt(e.target.value))}
-            className={s.slider}
-          />
-          <div className={s.peopleQuick}>
-            {[2, 4, 6, 8, 10, 15].map(n => (
-              <button key={n}
-                type="button"
-                aria-pressed={people === n}
-                className={`${s.quickBtn} ${people === n ? s.quickActive : ''}`}
-                onClick={() => setPeople(n)}
-              >{n}{unitWord}</button>
-            ))}
+        <div className={s.sec}>
+          <div className={s.subLabel} id="holiday-format-label">상 형식</div>
+          <div className={s.formatRow} role="group" aria-labelledby="holiday-format-label">
+            {(['formal', 'simple', 'meal'] as FormatId[]).map(fid => {
+              const f = cfg.formats[fid]
+              const on = formatId === fid
+              return (
+                <button
+                  key={fid}
+                  type="button"
+                  aria-pressed={on}
+                  className={`${s.formatBtn} ${on ? s.formatActive : ''}`}
+                  onClick={() => setFormatId(fid)}
+                >
+                  <span className={s.formatName}>{f.name}</span>
+                </button>
+              )
+            })}
           </div>
+          <p className={s.selLine}>{fmt.desc}</p>
         </div>
-        {isJesaRitual && (
-          <p className={s.layoutNote} style={{ marginTop: 10 }}>
-            ℹ️ 제사 정석·간소 차림은 <strong>조상 1위(位)당</strong> 분량입니다. 참석 인원이 아니라 <strong>모시는 위(位) 수(보통 1~2위)</strong>를 입력하세요. (제사 후 음복 식사는 「음복 식사」 형식 + 참석 인원 기준)
-          </p>
-        )}
+
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.subLabel}>{countTitle}</span>
+            <span className={s.secValue}>{people}{unitWord}</span>
+          </div>
+          <div className={s.peopleRow}>
+            <input
+              type="range"
+              min={1} max={20} step={1}
+              aria-label={countTitle}
+              aria-valuetext={`${people}${unitWord}`}
+              value={people}
+              onChange={e => setPeople(parseInt(e.target.value))}
+              className={s.slider}
+            />
+            <div className={s.peopleQuick}>
+              {[2, 4, 6, 8, 10, 15].map(n => (
+                <button key={n}
+                  type="button"
+                  aria-pressed={people === n}
+                  className={`${s.quickBtn} ${people === n ? s.quickActive : ''}`}
+                  onClick={() => setPeople(n)}
+                >{n}{unitWord}</button>
+              ))}
+            </div>
+          </div>
+          {isJesaRitual && (
+            <p className={s.layoutNote} style={{ marginTop: 10 }}>
+              제사 정석·간소 차림은 <strong>조상 1위(位)당</strong> 분량입니다. 참석 인원이 아니라 <strong>모시는 위(位) 수(보통 1~2위)</strong>를 입력하세요. (제사 후 음복 식사는 「음복 식사」 형식 + 참석 인원 기준)
+            </p>
+          )}
+        </div>
       </div>
 
       {/* ── 메인 결과 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`}>
-        {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
-        <div role="status">
-        <div className={s.heroLabel}>
-          {cfg.emoji} {cfg.name} {fmt.name} · {people}{unitWord}
-        </div>
-        <div className={s.heroBigRow}>
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}>
-              <RollingNumber value={grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)} />
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`}>
+          {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
+          <div role="status">
+          <div className={s.heroLabel}>
+            {cfg.name} {fmt.name} · {people}{unitWord}
+          </div>
+          <div className={s.heroBigRow}>
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}>
+                <RollingNumber value={grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)} />
+              </div>
+              <div className={s.heroUnit}>{grandTotal >= 100000 ? '만원' : '천원'}</div>
+              <div className={s.heroSub}>총 비용 ({grandTotal.toLocaleString()}원)</div>
             </div>
-            <div className={s.heroUnit}>{grandTotal >= 100000 ? '만원' : '천원'}</div>
-            <div className={s.heroSub}>총 비용 ({grandTotal.toLocaleString()}원)</div>
+            <div className={s.heroDivider} />
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={perPersonCost.toLocaleString()} /></div>
+              <div className={s.heroUnit}>원</div>
+              <div className={s.heroSub}>1{unitWord}당 비용</div>
+            </div>
           </div>
-          <div className={s.heroDivider} />
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={perPersonCost.toLocaleString()} /></div>
-            <div className={s.heroUnit}>원</div>
-            <div className={s.heroSub}>1{unitWord}당 비용</div>
+          </div>
+          <div className={s.heroFootRow}>
+            <span className={s.priceSource}>
+              {priceError
+                ? '※ 시세 조회 실패 — 평균가 적용 (참고용)'
+                : liveTargetsHere.length > 0 && liveCount === liveTargetsHere.length
+                  ? `✓ KAMIS 실시간 시세 적용 (농산물 ${liveTargetsHere.length}종)`
+                  : liveCount > 0
+                    ? `✓ KAMIS 실시간 시세 ${liveCount}/${liveTargetsHere.length}종 적용 · 나머지는 평균가`
+                    : '※ 최근 시장 평균가 (참고용)'}
+            </span>
+            <button
+              type="button"
+              className={s.refreshBtn}
+              onClick={fetchLivePrices}
+              disabled={priceLoading}
+            >
+              {priceLoading ? '조회 중…' : '↻ 최신 시세'}
+            </button>
           </div>
         </div>
-        </div>
-        <div className={s.heroFootRow}>
-          <span className={s.priceSource}>
-            {priceError
-              ? '※ 시세 조회 실패 — 평균가 적용 (참고용)'
-              : liveTargetsHere.length > 0 && liveCount === liveTargetsHere.length
-                ? `✓ KAMIS 실시간 시세 적용 (농산물 ${liveTargetsHere.length}종)`
-                : liveCount > 0
-                  ? `✓ KAMIS 실시간 시세 ${liveCount}/${liveTargetsHere.length}종 적용 · 나머지는 평균가`
-                  : '※ 최근 시장 평균가 (참고용)'}
-          </span>
-          <button
-            type="button"
-            className={s.refreshBtn}
-            onClick={fetchLivePrices}
-            disabled={priceLoading}
-          >
-            {priceLoading ? '조회 중…' : '↻ 최신 시세'}
-          </button>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ── 카테고리별 품목 ── */}
       <div className={s.card}>
@@ -404,7 +408,7 @@ export default function HolidayTableClient() {
             ))}
           </div>
           <p className={s.layoutNote}>
-            💡 방향은 제주가 신위를 바라보는 기준으로, <strong>제주의 오른쪽이 동쪽</strong>입니다. <strong>어동육서</strong>는 생선을 오른쪽(동), 고기를 왼쪽(서)에 놓는다는 뜻이고, <strong>홍동백서</strong>는 붉은 과일을 오른쪽, 흰 과일을 왼쪽에 둡니다. <strong>조율이시</strong>는 왼쪽부터 대추·밤·배·감(곶감) 순서인데, 홍동백서와 겹치는 부분은 집안마다 따르는 방식이 다릅니다.
+            방향은 제주가 신위를 바라보는 기준으로, <strong>제주의 오른쪽이 동쪽</strong>입니다. <strong>어동육서</strong>는 생선을 오른쪽(동), 고기를 왼쪽(서)에 놓는다는 뜻이고, <strong>홍동백서</strong>는 붉은 과일을 오른쪽, 흰 과일을 왼쪽에 둡니다. <strong>조율이시</strong>는 왼쪽부터 대추·밤·배·감(곶감) 순서인데, 홍동백서와 겹치는 부분은 집안마다 따르는 방식이 다릅니다.
           </p>
         </div>
       )}

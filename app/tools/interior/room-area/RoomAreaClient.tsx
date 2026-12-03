@@ -265,7 +265,7 @@ export default function RoomAreaClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '📐 공간 면적 계산 결과',
+        '공간 면적 계산 결과',
         `방: ${tab1Dims.width.toFixed(2)}m × ${tab1Dims.length.toFixed(2)}m × ${heightM}m`,
         `바닥: ${fmt(t1.floorArea)}㎡ (${fmt(t1.floorPyeong, 1)}평)`,
         `벽 (전체): ${fmt(t1.totalWallArea)}㎡ / 실제 시공: ${fmt(t1.netWallArea)}㎡`,
@@ -273,7 +273,7 @@ export default function RoomAreaClient() {
         `총 표면적: ${fmt(t1.totalSurface)}㎡`,
       )
     } else {
-      lines.push('📐 공간 면적 (방별)')
+      lines.push('공간 면적 (방별)')
       t2RoomCalcs.forEach(r => {
         lines.push(`  ${r.name}: 바닥 ${fmt(r.floor)}㎡ · 벽(실) ${fmt(r.wallNet)}㎡ · 부피 ${fmt(r.volume, 1)}㎥`)
       })
@@ -341,9 +341,6 @@ export default function RoomAreaClient() {
                   </div>
                 )}
                 <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (정사각형 가정)</p>
-                <p style={{ fontSize: 14, color: 'var(--warning)', lineHeight: 1.6, marginTop: 6, fontFamily: 'var(--font-sans)' }}>
-                  ⚠️ 바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
-                </p>
               </>
             ) : (
               <>
@@ -356,63 +353,64 @@ export default function RoomAreaClient() {
               </>
             )}
 
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>천장 높이</span>
-            <div className={styles.inputRow}>
-              <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1.5} max={5} aria-label="천장 높이 (m)" value={heightStr} onChange={e => setHeightStr(e.target.value)} />
-              <span className={styles.unit}>m</span>
+            <div className={styles.heightRow}>
+              <label className={styles.heightLabel} htmlFor="room-area-height">천장 높이</label>
+              <div className={styles.inputRow}>
+                <input id="room-area-height" className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={1.5} max={5} value={heightStr} onChange={e => setHeightStr(e.target.value)} />
+                <span className={styles.unit}>m</span>
+              </div>
             </div>
             <div className={styles.pills}>
               {[2.3, 2.4, 2.5, 2.7, 3.0].map(h => (
                 <button key={h} type="button" aria-pressed={heightM === h} className={`${styles.pill} ${heightM === h ? styles.pillActive : ''}`} onClick={() => setHeightStr(String(h))}>{h}m</button>
               ))}
             </div>
-          </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>
-              <span>창문 · 문</span>
-              <span className={styles.cardLabelHint}>실제 벽 면적에서 차감</span>
-            </div>
-            <span className={styles.subLabel}>창문 — 빠른 선택</span>
-            <div className={styles.presetGrid}>
-              {WIN_PRESETS.map(p => (
-                <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            {winPreset === 'custom' && (
+            <div className={styles.sec}>
+              <div className={styles.cardLabel}>
+                <span>창문 · 문</span>
+                <span className={styles.cardLabelHint}>실제 벽 면적에서 차감</span>
+              </div>
+              <span className={styles.subLabel}>창문 — 빠른 선택</span>
+              <div className={styles.presetGrid}>
+                {WIN_PRESETS.map(p => (
+                  <button key={p.id} type="button" aria-pressed={winPreset === p.id} className={`${styles.presetBtn} ${winPreset === p.id ? styles.presetActive : ''}`} onClick={() => applyWinPreset(p.id)}>
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+              {winPreset === 'custom' && (
+                <div className={styles.openingRow}>
+                  <div>
+                    <span className={styles.subLabel}>개수</span>
+                    <input className={styles.smallInput} type="number" inputMode="decimal" min={0} aria-label="창문 개수" value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
+                  </div>
+                  <div>
+                    <span className={styles.subLabel}>가로 (m)</span>
+                    <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="창문 가로 (m)" value={winW} onChange={e => setWinW(n(e.target.value))} />
+                  </div>
+                  <div>
+                    <span className={styles.subLabel}>세로 (m)</span>
+                    <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="창문 세로 (m)" value={winH} onChange={e => setWinH(n(e.target.value))} />
+                  </div>
+                </div>
+              )}
+
+              <div style={{ height: 14 }} />
+              <span className={styles.subLabel}>문 (기본 0.9 × 2.1m)</span>
               <div className={styles.openingRow}>
                 <div>
                   <span className={styles.subLabel}>개수</span>
-                  <input className={styles.smallInput} type="number" inputMode="decimal" min={0} aria-label="창문 개수" value={winCount} onChange={e => setWinCount(Math.max(0, Number(e.target.value) || 0))} />
+                  <input className={styles.smallInput} type="number" inputMode="decimal" min={0} aria-label="문 개수" value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
                 </div>
                 <div>
                   <span className={styles.subLabel}>가로 (m)</span>
-                  <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="창문 가로 (m)" value={winW} onChange={e => setWinW(n(e.target.value))} />
+                  <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="문 가로 (m)" value={doorW} onChange={e => setDoorW(n(e.target.value))} />
                 </div>
                 <div>
                   <span className={styles.subLabel}>세로 (m)</span>
-                  <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="창문 세로 (m)" value={winH} onChange={e => setWinH(n(e.target.value))} />
+                  <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="문 세로 (m)" value={doorH} onChange={e => setDoorH(n(e.target.value))} />
                 </div>
-              </div>
-            )}
-
-            <div style={{ height: 14 }} />
-            <span className={styles.subLabel}>문 (기본 0.9 × 2.1m)</span>
-            <div className={styles.openingRow}>
-              <div>
-                <span className={styles.subLabel}>개수</span>
-                <input className={styles.smallInput} type="number" inputMode="decimal" min={0} aria-label="문 개수" value={doorCount} onChange={e => setDoorCount(Math.max(0, Number(e.target.value) || 0))} />
-              </div>
-              <div>
-                <span className={styles.subLabel}>가로 (m)</span>
-                <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="문 가로 (m)" value={doorW} onChange={e => setDoorW(n(e.target.value))} />
-              </div>
-              <div>
-                <span className={styles.subLabel}>세로 (m)</span>
-                <input className={styles.smallInput} type="number" inputMode="decimal" step={0.1} min={0} aria-label="문 세로 (m)" value={doorH} onChange={e => setDoorH(n(e.target.value))} />
               </div>
             </div>
           </div>
@@ -450,6 +448,12 @@ export default function RoomAreaClient() {
               <p className={styles.areaSub}>벽 + 바닥 + 천장</p>
             </div>
           </div>
+
+          {sizeMode === 'pyung' && (
+            <p className={styles.squareNote}>
+              평수로 입력하면 정사각형으로 가정합니다. 바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
+            </p>
+          )}
 
           {/* 차감 breakdown */}
           {(t1.windowArea > 0 || t1.doorArea > 0) && (
@@ -590,7 +594,6 @@ export default function RoomAreaClient() {
             </div>
             <div className={styles.usageGrid}>
               <Link href="/tools/interior/wallpaper" className={`${styles.usageCard} ${styles.usageWallpaper}`}>
-                <span className={styles.usageIcon}>🧱</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>도배 시공</span>
                   <span className={styles.usageDesc}>실제 벽 {fmt(t1.netWallArea)}㎡ → 실크벽지 약 <strong>{wallpaperRolls}롤</strong> 필요 (10% 로스율)</span>
@@ -599,7 +602,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/paint" className={`${styles.usageCard} ${styles.usagePaint}`}>
-                <span className={styles.usageIcon}>🎨</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>페인트 시공</span>
                   <span className={styles.usageDesc}>실제 벽 {fmt(t1.netWallArea)}㎡ × 2회 도장 → 수성 페인트 약 <strong>{paintL}L</strong></span>
@@ -608,7 +610,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/ac-capacity" className={`${styles.usageCard} ${styles.usageAirCon}`}>
-                <span className={styles.usageIcon}>❄️</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>에어컨 평형</span>
                   <span className={styles.usageDesc}>바닥 {fmt(t1.floorArea)}㎡ · 천장 {heightM}m → 약 <strong>{airConP}평형</strong> (기본 부하만 본 약식 — 향·층·인원 보정은 에어컨 평형 계산기에서)</span>
@@ -617,7 +618,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/lighting" className={`${styles.usageCard} ${styles.usageLighting}`}>
-                <span className={styles.usageIcon}>💡</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>조명 밝기</span>
                   <span className={styles.usageDesc}>거실 기준 약 <strong>{lumen.low.toLocaleString()}~{lumen.high.toLocaleString()} 루멘</strong> 권장</span>

@@ -6,7 +6,6 @@ export type InputMode = 'coffee' | 'water' | 'cups'
 
 export interface BrewMethodMeta {
   id: BrewMethod
-  emoji: string
   label: string
   shortName: string
   ratioMin: number   // 1:N 의 N
@@ -17,7 +16,6 @@ export interface BrewMethodMeta {
   timeMin: number    // 초
   timeMax: number
   grind: string      // 분쇄도 비유
-  grindEmoji: string
   tdsMin: number     // mg/L (TDS%로 100배)
   tdsMax: number
   tip: string
@@ -26,79 +24,73 @@ export interface BrewMethodMeta {
 export const BREW_METHODS: BrewMethodMeta[] = [
   {
     id: 'drip',
-    emoji: '☕',
+    
     label: '핸드드립 (V60·하리오·칼리타)',
     shortName: '핸드드립',
     ratioMin: 15, ratioMax: 17, ratioDefault: 16,
     tempMin: 90, tempMax: 93,
     timeMin: 150, timeMax: 210,
     grind: '중간 (설탕 입자)',
-    grindEmoji: '🧂',
     tdsMin: 1.15, tdsMax: 1.35,
     tip: '드리퍼·종이필터로 깔끔한 추출. 블루밍 30초 → 1차 → 2차 단계 푸어가 표준.',
   },
   {
     id: 'french',
-    emoji: '🪶',
+    
     label: '프렌치프레스',
     shortName: '프렌치프레스',
     ratioMin: 15, ratioMax: 17, ratioDefault: 16,
     tempMin: 92, tempMax: 95,
     timeMin: 240, timeMax: 240,
     grind: '굵게 (코셔솔트)',
-    grindEmoji: '🧂',
     tdsMin: 1.20, tdsMax: 1.45,
     tip: '4분 침지 후 천천히 플런저 누름. 침전물 적게 따르려면 마지막 1cm 남기기.',
   },
   {
     id: 'aero',
-    emoji: '💉',
+    
     label: '에어로프레스',
     shortName: '에어로프레스',
     ratioMin: 13, ratioMax: 15, ratioDefault: 14,
     tempMin: 80, tempMax: 85,
     timeMin: 90, timeMax: 120,
     grind: '중세 (소금 + 설탕 사이)',
-    grindEmoji: '🧂',
     tdsMin: 1.30, tdsMax: 1.55,
     tip: '저온·짧은 시간 추출로 산미·단맛 강조. 인버티드 방식도 인기.',
   },
   {
     id: 'cold',
-    emoji: '🧊',
+    
     label: '콜드브루',
     shortName: '콜드브루',
     ratioMin: 8, ratioMax: 10, ratioDefault: 9,
     tempMin: 4, tempMax: 22,
     timeMin: 43200, timeMax: 86400,
     grind: '굵게 (코셔솔트)',
-    grindEmoji: '🧂',
     tdsMin: 2.0, tdsMax: 3.5,
     tip: '12~24시간 침지 후 필터. 보통 농축액으로 만들고 마실 때 1:1 희석.',
   },
   {
     id: 'moka',
-    emoji: '☕',
+    
     label: '모카포트 (비알레티)',
     shortName: '모카포트',
     ratioMin: 7, ratioMax: 10, ratioDefault: 8,
     tempMin: 95, tempMax: 100,
     timeMin: 240, timeMax: 360,
     grind: '매우 가늘게 (밀가루 + 설탕)',
-    grindEmoji: '🌾',
     tdsMin: 5.0, tdsMax: 7.0,
     tip: '약불 + 뚜껑 열고 추출 시작 시 즉시 끄기. 탬핑·다지기 X.',
   },
   {
     id: 'espresso',
-    emoji: '💪',
+    
     label: '에스프레소',
     shortName: '에스프레소',
     ratioMin: 1.5, ratioMax: 2.5, ratioDefault: 2,
     tempMin: 92, tempMax: 94,
     timeMin: 25, timeMax: 30,
     grind: '매우 가늘게 (밀가루)',
-    grindEmoji: '🌾',
     tdsMin: 8.0, tdsMax: 12.0,
     tip: '9bar 압력 + 25~30초 추출이 표준. 비율은 인풋(원두):아웃풋(샷) 기준.',
   },
@@ -112,15 +104,14 @@ export const RATIO_PRESETS = [12, 13, 15, 16, 17, 18, 20] as const
 /* 한국 잔 사이즈 프리셋 (ml) */
 export interface CupSize {
   id: string
-  emoji: string
   label: string
   ml: number
 }
 export const CUP_SIZES: CupSize[] = [
-  { id: 'paper',   emoji: '🥤', label: '종이컵',          ml: 180 },
-  { id: 'mug',     emoji: '☕', label: '한국 머그 (표준)',  ml: 250 },
-  { id: 'regular', emoji: '🥃', label: '카페 레귤러',      ml: 350 },
-  { id: 'tumbler', emoji: '🧋', label: '라지 텀블러',      ml: 500 },
+  { id: 'paper',   label: '종이컵',          ml: 180 },
+  { id: 'mug',     label: '한국 머그 (표준)',  ml: 250 },
+  { id: 'regular', label: '카페 레귤러',      ml: 350 },
+  { id: 'tumbler', label: '라지 텀블러',      ml: 500 },
 ]
 
 /* 로스팅 메타 */
@@ -173,7 +164,6 @@ export const fmtTime = (s: number): string => {
 export interface PourStep {
   id: string
   label: string
-  emoji: string
   startSec: number
   endSec: number
   waterMl: number
@@ -200,7 +190,7 @@ export function buildPourSchedule(coffeeG: number, totalWaterMl: number): PourSt
     {
       id: 'bloom',
       label: '블루밍 (Bloom)',
-      emoji: '🌱',
+      
       startSec: 0, endSec: 30,
       waterMl: bloomMl, cumulativeMl: bloomMl,
       desc: `원두 무게 × 2 = ${bloomMl}ml의 물로 적셔 30초 휴지. CO₂ 가스가 빠지며 부풀어요.`,
@@ -209,7 +199,7 @@ export function buildPourSchedule(coffeeG: number, totalWaterMl: number): PourSt
     {
       id: 'first',
       label: '1차 푸어',
-      emoji: '💧',
+      
       startSec: 30, endSec: 90,
       waterMl: second1st, cumulativeMl: target1st,
       desc: `누적 ${target1st}ml까지 (전체의 60%). 가운데서 원형으로 천천히.`,
@@ -218,7 +208,7 @@ export function buildPourSchedule(coffeeG: number, totalWaterMl: number): PourSt
     {
       id: 'second',
       label: '2차 푸어',
-      emoji: '💧',
+      
       startSec: 90, endSec: 150,
       waterMl: pour2nd, cumulativeMl: target2nd,
       desc: `누적 ${target2nd}ml까지 (전체의 100%). 안쪽 원만 따라.`,
@@ -227,7 +217,7 @@ export function buildPourSchedule(coffeeG: number, totalWaterMl: number): PourSt
     {
       id: 'drain',
       label: '추출 마무리 (Drain)',
-      emoji: '⏳',
+      
       startSec: 150, endSec: 210,
       waterMl: 0, cumulativeMl: target2nd,
       desc: '드리퍼의 물이 모두 빠질 때까지 대기. 총 추출 시간 2:30~3:30 권장.',
@@ -245,18 +235,17 @@ export interface IntensityZone {
   ratioMin: number
   ratioMax: number
   label: string
-  emoji: string
   desc: string
   color: string
 }
 
 export const INTENSITY_ZONES: IntensityZone[] = [
-  { id: 'espresso', ratioMin: 0,  ratioMax: 12, label: '초고농축',            emoji: '💪', desc: '매우 진함 · 에스프레소·모카포트·콜드브루 농축', color: 'var(--pink-600)' },
-  { id: 'strong',   ratioMin: 12, ratioMax: 15, label: '스트롱',              emoji: '🔥', desc: '진한 추출 · 다크 로스팅·콜드브루 농축', color: 'var(--amber-600)' },
+  { id: 'espresso', ratioMin: 0,  ratioMax: 12, label: '초고농축',            desc: '매우 진함 · 에스프레소·모카포트·콜드브루 농축', color: 'var(--pink-600)' },
+  { id: 'strong',   ratioMin: 12, ratioMax: 15, label: '스트롱',              desc: '진한 추출 · 다크 로스팅·콜드브루 농축', color: 'var(--amber-600)' },
   // SCA 골든컵 비율은 물 1L당 원두 55g ±10% (≈1:16.5~1:20, 중심 1:18). 1:15~17은 국내 핸드드립 통용 범위.
-  { id: 'golden',   ratioMin: 15, ratioMax: 17, label: '핸드드립 표준 ⭐',     emoji: '🏆', desc: '국내 핸드드립에서 흔히 쓰는 균형 영역 (SCA 골든컵보다 조금 진함)', color: 'var(--teal-600)' },
-  { id: 'sig',      ratioMin: 17, ratioMax: 20, label: '깔끔·SCA 기준',        emoji: '🌿', desc: '가볍고 깔끔한 추출 · SCA 골든컵 중심(물 1L당 원두 55g ≈ 1:18) 포함', color: 'var(--cyan-600)' },
-  { id: 'weak',     ratioMin: 20, ratioMax: 99, label: '너무 묽음',            emoji: '💧', desc: '추출 부족 · 묽고 향 약함',            color: '#9B9B9B' },
+  { id: 'golden',   ratioMin: 15, ratioMax: 17, label: '핸드드립 표준 ⭐',     desc: '국내 핸드드립에서 흔히 쓰는 균형 영역 (SCA 골든컵보다 조금 진함)', color: 'var(--teal-600)' },
+  { id: 'sig',      ratioMin: 17, ratioMax: 20, label: '깔끔·SCA 기준',        desc: '가볍고 깔끔한 추출 · SCA 골든컵 중심(물 1L당 원두 55g ≈ 1:18) 포함', color: 'var(--cyan-600)' },
+  { id: 'weak',     ratioMin: 20, ratioMax: 99, label: '너무 묽음',            desc: '추출 부족 · 묽고 향 약함',            color: '#9B9B9B' },
 ]
 
 export function getIntensity(ratio: number): IntensityZone {

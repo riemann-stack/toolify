@@ -9,6 +9,7 @@ import {
   equiv35, aov, frameSize, equivAperture, rule500, rule300, safeNum, geoCrop,
   fmt, fmtInt, fmtDistance, aovDescription,
 } from './fovUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'equiv' | 'frame' | 'compare' | 'guide'
 
@@ -68,7 +69,8 @@ export default function FovClient() {
     <div className={s.wrap}>
       {/* 탭 */}
       <div className={`${s.tabs} ${s.tabs4}`}>
-        <button type="button" aria-pressed={tab === 'equiv'} className={`${s.tab} ${tab === 'equiv' ? s.tabActive : ''}`} onClick={() => setTab('equiv')}>35mm 환산·화각</button>
+        {/* 휴대폰 한 줄 4칸 — '35mm 환산·화각'은 360px 칸에 들지 않아 '환산·화각'(탭 4 안내문도 이 이름) */}
+        <button type="button" aria-pressed={tab === 'equiv'} className={`${s.tab} ${tab === 'equiv' ? s.tabActive : ''}`} onClick={() => setTab('equiv')}>환산·화각</button>
         <button type="button" aria-pressed={tab === 'frame'} className={`${s.tab} ${tab === 'frame' ? s.tabActive : ''}`} onClick={() => setTab('frame')}>시야 너비</button>
         <button type="button" aria-pressed={tab === 'compare'} className={`${s.tab} ${tab === 'compare' ? s.tabActive : ''}`} onClick={() => setTab('compare')}>화각 비교</button>
         <button type="button" aria-pressed={tab === 'guide'} className={`${s.tab} ${tab === 'guide' ? s.tabActive : ''}`} onClick={() => setTab('guide')}>용도별 가이드</button>
@@ -77,8 +79,9 @@ export default function FovClient() {
       {/* ───── 탭 1: 35mm 환산·화각 ───── */}
       {tab === 'equiv' && (
         <>
+          {/* 센서 · 초점거리 · 조리개 — 카드 하나(구분선) */}
           <div className={s.card}>
-            <span className={s.cardLabel} id="fov-sensor-label">카메라 센서</span>
+            <span className={`${s.cardLabel} ${s.cardLabelTight}`} id="fov-sensor-label">카메라 센서</span>
             <select aria-labelledby="fov-sensor-label" value={sensorId} onChange={(e) => setSensorId(e.target.value as SensorId)} className={s.input}>
               {SENSORS.map((sm) => (
                 <option key={sm.id} value={sm.id}>
@@ -94,12 +97,10 @@ export default function FovClient() {
               <br />
               <span className={s.muted}>예: {sensor.example}</span>
             </p>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>실제 초점거리 (mm)</span>
+            <div className={s.sec}>
             <div className={s.sliderHead}>
-              <label className={s.sliderLabel} htmlFor="fov-fl-input">렌즈 표기 mm (직접 입력)</label>
+              <label className={s.sliderLabel} htmlFor="fov-fl-input">실제 초점거리 <span className={s.labelSub}>(렌즈 표기)</span></label>
               <span className={s.sliderValue}>
                 <FocalInput id="fov-fl-input" value={focalLength} onCommit={setFocalLength} className={s.focalInput} /> mm
               </span>
@@ -114,17 +115,17 @@ export default function FovClient() {
             <div className={s.sliderTicks}>
               <span>4</span><span>14</span><span>50</span><span>200</span><span>400</span><span>800</span>
             </div>
-            <div className={s.quickRow}>
+            {/* 10개 칩 5칸 두 줄 (예전엔 자유 배치 세 줄) */}
+            <div className={`${s.quickRow} ${s.quickGrid5}`}>
               {[14, 24, 35, 50, 85, 105, 200, 300, 400, 600].map((f) => (
                 <button type="button" key={f} className={s.quickChip} onClick={() => setFocalLength(f)}>{f}mm</button>
               ))}
             </div>
-          </div>
+            </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>조리개 (등가 조리개 환산용)</span>
+            <div className={s.sec}>
             <div className={s.sliderHead}>
-              <span className={s.sliderLabel}>f/N</span>
+              <span className={s.sliderLabel}>조리개 <span className={s.labelSub}>(등가 조리개 환산용)</span></span>
               <span className={s.sliderValue}>f/{fmt(aperture, 1)}</span>
             </div>
             <input
@@ -137,35 +138,40 @@ export default function FovClient() {
             <div className={s.sliderTicks}>
               <span>f/1</span><span>f/2.8</span><span>f/5.6</span><span>f/11</span><span>f/22</span>
             </div>
+            </div>
           </div>
 
+
+          {/* 결과 — 35mm 환산 */}
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>35mm 환산 초점거리</p>
+                <p className={s.heroValue}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(fl35, 0)} /></span> mm 환산
+                </p>
+                <p className={s.heroSub}>
+                  실제 <strong>{focalLength}mm</strong> × 크롭 ×{sensor.cropFactor} = <strong>{fmt(fl35, 1)} mm</strong> (풀프레임 환산)
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>
+                  <strong>{lensCat.name}</strong>
+                  <br />
+                  <span className={s.muted}>{lensCat.use}</span>
+                </p>
+              </div>
+            </div>
+          </ResultBand>
+
+          {/* 어안 경고 — 결과 아래(입력과 결과 사이에 두면 광각에서 결과가 약 100px 내려간다) */}
           {fl35 < 24 && (
             <p className={s.warnHint}>
-              ⚠️ <strong>어안(fisheye) 렌즈에는 이 화각이 맞지 않습니다.</strong> 여기 쓰는 공식은 직선사영(rectilinear) 전용이라,
+              <strong>어안(fisheye) 렌즈에는 이 화각이 맞지 않습니다.</strong> 여기 쓰는 공식은 직선사영(rectilinear) 전용이라,
               같은 초점거리라도 어안은 훨씬 넓습니다 — 15mm 어안은 실제 180°인데 이 공식은 약 110°를 냅니다.
               어안은 초점거리가 아니라 <strong>사영 방식</strong>으로 구분되므로 렌즈 사양의 화각 표기를 그대로 쓰세요.
             </p>
           )}
-
-          {/* 결과 — 35mm 환산 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>35mm 환산 초점거리</p>
-              <p className={s.heroValue}>
-                <span className={s.heroNum}><RollingNumber value={fmt(fl35, 0)} /></span> mm 환산
-              </p>
-              <p className={s.heroSub}>
-                실제 <strong>{focalLength}mm</strong> × 크롭 ×{sensor.cropFactor} = <strong>{fmt(fl35, 1)} mm</strong> (풀프레임 환산)
-              </p>
-            </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>
-                {lensCat.emoji} <strong>{lensCat.name}</strong>
-                <br />
-                <span className={s.muted}>{lensCat.use}</span>
-              </p>
-            </div>
-          </div>
 
           {/* 화각 결과 */}
           <div className={s.card}>
@@ -216,13 +222,13 @@ export default function FovClient() {
               </div>
             </div>
             <p className={s.hint}>
-              💡 <strong>등가 조리개</strong> — 지금 설정(f/{fmt(aperture, 1)})으로 찍은 사진의 <strong>배경 흐림 정도</strong>가
+              <strong>등가 조리개</strong> — 지금 설정(f/{fmt(aperture, 1)})으로 찍은 사진의 <strong>배경 흐림 정도</strong>가
               풀프레임 f/{fmt(equivAp, 1)}로 찍은 것과 비슷하다는 뜻입니다(같은 환산 화각·같은 거리·같은 출력 크기 기준).
             </p>
             {/* 풀프레임(×1.0)은 등가 조리개가 그대로라 '0.0 stop 어두워짐' 같은 무의미한 경고가 떴다 */}
             {sensor.cropFactor !== 1 && (
               <p className={s.warnHint}>
-                ⚠️ <strong>카메라를 f/{fmt(equivAp, 1)}로 바꾸라는 뜻이 아닙니다.</strong> 노출은 센서 크기와 무관하므로
+                <strong>카메라를 f/{fmt(equivAp, 1)}로 바꾸라는 뜻이 아닙니다.</strong> 노출은 센서 크기와 무관하므로
                 그렇게 조이면 {fmt(2 * Math.log2(sensor.cropFactor), 1)} stop 어두워지기만 합니다.
                 밝기까지 같게 맞추려면 ISO도 크롭²배(×{fmt(sensor.cropFactor * sensor.cropFactor, 1)}) 해야 합니다.
               </p>
@@ -245,13 +251,14 @@ export default function FovClient() {
               </select>
             </div>
             <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="fov-mm-mm-mm-mm">실제 초점거리 (mm) — {fmt(focalLength, 0)} mm · 35mm 환산 {fmt(fl35, 0)}mm</label>
+              <label className={s.fieldLabel} htmlFor="fov-mm-mm-mm-mm">실제 초점거리 {fmt(focalLength, 0)}mm · 35mm 환산 {fmt(fl35, 0)}mm</label>
               <input id="fov-mm-mm-mm-mm" type="range" min={4} max={800} step={1}
                 value={focalLength}
                 onChange={(e) => setFocalLength(Number(e.target.value))}
                 className={s.slider} />
-              <div className={s.quickRow}>
-                <FocalInput value={focalLength} onCommit={setFocalLength} className={s.focalInput} ariaLabel="실제 초점거리 직접 입력(mm)" />
+              {/* 직접 입력 + 칩 8개 — 5칸 두 줄 */}
+              <div className={`${s.quickRow} ${s.quickGrid5}`}>
+                <FocalInput value={focalLength} onCommit={setFocalLength} className={`${s.focalInput} ${s.focalInCell}`} ariaLabel="실제 초점거리 직접 입력(mm)" />
                 {[14, 24, 35, 50, 85, 105, 200, 400].map((f) => (
                   <button type="button" key={f} className={s.quickChip} onClick={() => setFocalLength(f)}>{f}mm</button>
                 ))}
@@ -263,37 +270,38 @@ export default function FovClient() {
                 value={distance}
                 onChange={(e) => setDistance(Number(e.target.value))}
                 className={s.slider} />
-              <div className={s.quickRow}>
+              <div className={`${s.quickRow} ${s.quickGrid4}`}>
                 {[0.5, 1, 2, 3, 5, 10, 20, 50].map((d) => (
                   <button type="button" key={d} className={s.quickChip} onClick={() => setDistance(d)}>{d < 1 ? `${d * 100}cm` : `${d}m`}</button>
                 ))}
               </div>
             </div>
+            {/* 근사의 한계(매크로·최단 촬영거리)는 계산기 바로 아래 '계산 전제와 한계'에 같은 내용이 있다 */}
             <p className={s.hint}>
-              ⓘ 이 계산은 <strong>무한원 초점의 직선사영 근사</strong>입니다(프레임 = 거리 × 센서변 ÷ 초점거리).
-              가까울수록 실제보다 넓게 나오고, 등배(1:1) 매크로에서는 실제 화각이 절반 수준까지 좁아집니다.
-              렌즈의 <strong>최단 촬영거리</strong>보다 가까운 값을 넣으면 애초에 초점이 맞지 않습니다.
+              ⓘ <strong>무한원 초점의 직선사영 근사</strong> — 가까울수록 실제보다 넓게 나옵니다(아래 &lsquo;계산 전제와 한계&rsquo;).
             </p>
           </div>
 
           {/* 결과 — 시야 너비/높이 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>{fmtDistance(distance)} 거리에서 프레임 크기</p>
-              <p className={s.heroValue}>
-                <span className={s.heroNum}><RollingNumber value={fmt(frameW, 2)} /></span> × <span className={s.heroNum}><RollingNumber value={fmt(frameH, 2)} /></span> m
-              </p>
-              <p className={s.heroSub}>
-                가로 {fmtDistance(frameW)} · 세로 {fmtDistance(frameH)}
-                {' · '}대각 {fmtDistance(Math.sqrt(frameW * frameW + frameH * frameH))}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>{fmtDistance(distance)} 거리에서 프레임 크기</p>
+                <p className={s.heroValue}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(frameW, 2)} /></span> × <span className={s.heroNum}><RollingNumber value={fmt(frameH, 2)} /></span> m
+                </p>
+                <p className={s.heroSub}>
+                  가로 {fmtDistance(frameW)} · 세로 {fmtDistance(frameH)}
+                  {' · '}대각 {fmtDistance(Math.sqrt(frameW * frameW + frameH * frameH))}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>
+                  공식: 너비 = 거리 × 센서변 / 초점거리
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>
-                공식: 너비 = 거리 × 센서변 / 초점거리
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 거리별 비교 표 */}
           <div className={s.card}>
@@ -329,7 +337,7 @@ export default function FovClient() {
               </tbody>
             </table></div>
             <p className={s.hint}>
-              💡 시야 너비는 <strong>거리에 비례</strong>합니다. 거리 2배 → 시야 너비 2배.
+              시야 너비는 <strong>거리에 비례</strong>합니다. 거리 2배 → 시야 너비 2배.
             </p>
           </div>
         </>
@@ -357,11 +365,11 @@ export default function FovClient() {
             <div className={s.compareSvgWrap}>
               <CompareDiagram sensor={getSensor(compareSensorId)} />
             </div>
-            <div className={s.tableScroll}><table className={s.dataTable}>
+            <div className={s.tableScroll}><table className={`${s.dataTable} ${s.tableNowrap}`}>
               <thead>
                 <tr>
                   <th scope="col">35mm 환산</th>
-                  <th scope="col">{getSensor(compareSensorId).label} 실제</th>
+                  <th scope="col">{getSensor(compareSensorId).label.split(' ')[0]} 실제</th>
                   <th scope="col">수평 화각</th>
                   <th scope="col">대각 화각</th>
                   <th scope="col">분류</th>
@@ -383,7 +391,7 @@ export default function FovClient() {
                       <td className={s.mono}>{fmt(actualFL, 1)} mm</td>
                       <td className={s.mono}>{fmt(aovHorz, 1)}°</td>
                       <td className={s.mono}>{fmt(aovDiag, 1)}°</td>
-                      <td>{cat.emoji} {cat.name}</td>
+                      <td>{cat.name}</td>
                     </tr>
                   )
                 })}
@@ -397,7 +405,7 @@ export default function FovClient() {
             <div className={s.lensCatList}>
               {LENS_CATEGORIES.map((cat, i) => (
                 <div key={i} className={s.lensCatCard}>
-                  <p className={s.lensCatName}>{cat.emoji} <strong>{cat.name}</strong> · {cat.range[0]}–{cat.range[1] === 1200 ? '∞' : cat.range[1]}mm</p>
+                  <p className={s.lensCatName}><strong>{cat.name}</strong> · {cat.range[0]}–{cat.range[1] === 1200 ? '∞' : cat.range[1]}mm</p>
                   <p className={s.lensCatUse}>{cat.use}</p>
                   <p className={s.lensCatExamples}>예: {cat.examples}</p>
                 </div>
@@ -421,7 +429,6 @@ export default function FovClient() {
                   setTab('equiv')
                 }}>
                   <div className={s.useHead}>
-                    <span className={s.useEmoji}>{u.emoji}</span>
                     <div>
                       <p className={s.useName}>{u.name}</p>
                       <p className={s.usePrimary}>주력 {u.primary}mm 환산</p>
@@ -437,7 +444,7 @@ export default function FovClient() {
               ))}
             </div>
             <p className={s.hint}>
-              💡 카드 클릭 시 35mm 환산 추천값을 현재 센서(<strong>{sensor.label}</strong>)의 <strong>실제 mm</strong>로 환산해 환산·화각 탭에 적용됩니다.
+              카드 클릭 시 35mm 환산 추천값을 현재 센서(<strong>{sensor.label}</strong>)의 <strong>실제 mm</strong>로 환산해 환산·화각 탭에 적용됩니다.
             </p>
           </div>
 

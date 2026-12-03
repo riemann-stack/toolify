@@ -177,7 +177,7 @@
 }
 .expRow {
   display: grid;
-  grid-template-columns: 28px 1fr 110px 50px;
+  grid-template-columns: 1fr 110px 50px;
   align-items: center;
   gap: 8px;
   padding: 8px 4px;
@@ -236,7 +236,7 @@
   margin-top: -2px;
 }
 @media (max-width: 540px) {
-  .expRow { grid-template-columns: 24px 1fr 75px; gap: 6px; font-size: 15px; }
+  .expRow { grid-template-columns: 1fr 75px; gap: 6px; font-size: 15px; }
   .expCat { display: none; }
 }
 
@@ -319,7 +319,7 @@
 }
 .emfRow {
   display: grid;
-  grid-template-columns: 26px 1fr 150px 110px;
+  grid-template-columns: 1fr 150px 110px;
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
@@ -349,9 +349,13 @@
   font-family: var(--font-sans);
 }
 @media (max-width: 600px) {
-  .emfRow { grid-template-columns: 22px 1fr 120px; gap: 2px 6px; font-size: 14px; }
-  /* 출처는 숨기지 않고 라벨 아래 줄로 내려 표기 (신뢰도 정보 유지) */
-  .emfSource { grid-column: 2 / -1; text-align: left; font-size: 13px; }
+  .emfCard { padding: 16px 14px; }
+  /* 이름은 한 줄 통째로(값 칸 120px 옆 133~175px에서 '휴대폰 SAR 한도 (한국·미국)' 등이 두 줄로 넘치던 것),
+     값과 출처는 다음 줄 — 출처는 값 옆에 자리가 없으면 그 아래 줄 오른쪽으로 (신뢰도 정보 유지) */
+  .emfRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+  .emfLabel { flex: 1 0 100%; }
+  .emfValue { text-align: left; }
+  .emfSource { margin-left: auto; font-size: 13px; }
 }
 
 .inputWarn {

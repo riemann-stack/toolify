@@ -10,6 +10,7 @@ import {
   type Difficulty, type Intensity, scheduleOffsets, addDays, diffDays, buildSimpleSchedule, sm2,
   CURVE_BASE_STABILITY, CURVE_GROWTH, examLoad, examShortage, DAILY_REVIEW_SHARE, DAILY_REVIEW_MAX, REVIEW_COST_RATIO,
 } from './reviewIntervalUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 데이터·상수
@@ -17,12 +18,12 @@ import {
 // 난이도·강도 간격, SM-2, 망각곡선 모델, 시험일 역산식은 reviewIntervalUtils (가이드 표와 단일 소스)
 
 const SCORE_OPTIONS = [
-  { v: 0, l: '전혀 기억 X', emoji: '😵' },
-  { v: 1, l: '거의 기억 X', emoji: '😣' },
-  { v: 2, l: '힌트 필요',   emoji: '😟' },
-  { v: 3, l: '어렵게 기억', emoji: '😐' },
-  { v: 4, l: '조금 고민 후', emoji: '🙂' },
-  { v: 5, l: '바로 기억',   emoji: '😎' },
+  { v: 0, l: '전혀 기억 X' },
+  { v: 1, l: '거의 기억 X' },
+  { v: 2, l: '힌트 필요' },
+  { v: 3, l: '어렵게 기억' },
+  { v: 4, l: '조금 고민 후' },
+  { v: 5, l: '바로 기억' },
 ]
 
 // ─────────────────────────────────────────────
@@ -518,7 +519,7 @@ export default function ReviewIntervalClient() {
         `[시험일 역산 학습 계획]`,
         `시험일: ${examTargetDate} (D-${examPlan.daysLeft})`,
         `매일 신규 ${examPlan.newItemsPerDay}개 · 일평균 ${examPlan.itemsPerDay}개 처리`,
-        `${examPlan.isShortage ? '⚠️ 일정 부족 가능성' : '✓ 일정 가능'}`,
+        `${examPlan.isShortage ? '일정 부족 가능성' : '✓ 일정 가능'}`,
         ``,
         `https://youtil.kr/tools/edu/review-interval`,
       ].join('\n')
@@ -572,18 +573,18 @@ export default function ReviewIntervalClient() {
             <div style={{ marginTop: 14 }}>
               <span className={s.subLabel}>학습 난이도</span>
               <div className={s.choiceRow}>
-                <button type="button" aria-pressed={difficulty === 'easy'} className={`${s.choiceBtn} ${s.choiceEasy}   ${difficulty === 'easy' ? s.choiceActive : ''}`} onClick={() => setDifficulty('easy')}>🟢 쉬움</button>
-                <button type="button" aria-pressed={difficulty === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal} ${difficulty === 'normal' ? s.choiceActive : ''}`} onClick={() => setDifficulty('normal')}>🟡 보통</button>
-                <button type="button" aria-pressed={difficulty === 'hard'} className={`${s.choiceBtn} ${s.choiceHard}   ${difficulty === 'hard' ? s.choiceActive : ''}`} onClick={() => setDifficulty('hard')}>🔴 어려움</button>
+                <button type="button" aria-pressed={difficulty === 'easy'} className={`${s.choiceBtn} ${s.choiceEasy}   ${difficulty === 'easy' ? s.choiceActive : ''}`} onClick={() => setDifficulty('easy')}>쉬움</button>
+                <button type="button" aria-pressed={difficulty === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal} ${difficulty === 'normal' ? s.choiceActive : ''}`} onClick={() => setDifficulty('normal')}>보통</button>
+                <button type="button" aria-pressed={difficulty === 'hard'} className={`${s.choiceBtn} ${s.choiceHard}   ${difficulty === 'hard' ? s.choiceActive : ''}`} onClick={() => setDifficulty('hard')}>어려움</button>
               </div>
             </div>
 
             <div style={{ marginTop: 14 }}>
               <span className={s.subLabel}>복습 강도</span>
               <div className={s.choiceRow}>
-                <button type="button" aria-pressed={intensity === 'fast'} className={`${s.choiceBtn} ${s.choiceFast}    ${intensity === 'fast' ? s.choiceActive : ''}`} onClick={() => setIntensity('fast')}>⚡ 빠르게</button>
-                <button type="button" aria-pressed={intensity === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal}  ${intensity === 'normal' ? s.choiceActive : ''}`} onClick={() => setIntensity('normal')}>⚙️ 일반</button>
-                <button type="button" aria-pressed={intensity === 'relaxed'} className={`${s.choiceBtn} ${s.choiceRelaxed} ${intensity === 'relaxed' ? s.choiceActive : ''}`} onClick={() => setIntensity('relaxed')}>🌊 여유있게</button>
+                <button type="button" aria-pressed={intensity === 'fast'} className={`${s.choiceBtn} ${s.choiceFast}    ${intensity === 'fast' ? s.choiceActive : ''}`} onClick={() => setIntensity('fast')}>빠르게</button>
+                <button type="button" aria-pressed={intensity === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal}  ${intensity === 'normal' ? s.choiceActive : ''}`} onClick={() => setIntensity('normal')}>일반</button>
+                <button type="button" aria-pressed={intensity === 'relaxed'} className={`${s.choiceBtn} ${s.choiceRelaxed} ${intensity === 'relaxed' ? s.choiceActive : ''}`} onClick={() => setIntensity('relaxed')}>여유있게</button>
               </div>
             </div>
           </div>
@@ -591,13 +592,15 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {simpleSchedule.length > 0 && (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>다음 복습일</p>
-                <p className={s.heroNum}>{fmtKorean(simpleSchedule[0].date)}</p>
-                <p className={s.heroSub}>
-                  <strong>{dDay(simpleSchedule[0].date)}</strong> · 1차 복습 ({simpleSchedule[0].interval}일 후)
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>다음 복습일</p>
+                  <p className={s.heroNum}>{fmtKorean(simpleSchedule[0].date)}</p>
+                  <p className={s.heroSub}>
+                    <strong>{dDay(simpleSchedule[0].date)}</strong> · 1차 복습 ({simpleSchedule[0].interval}일 후)
+                  </p>
+                </div>
+              </ResultBand>
             )}
             {mounted && simpleSchedule.length === 0 && (
               <div className={s.warnCard}>
@@ -626,7 +629,7 @@ export default function ReviewIntervalClient() {
                       <tr key={i} className={isToday ? s.rowToday : isMissed ? s.rowMissed : isFinal ? s.rowFinal : ''}>
                         <td>{isFinal ? '최종' : r.round + '차'}</td>
                         <td>
-                          {fmtDate(r.date)} {isToday && '⏰'}
+                          {fmtDate(r.date)}
                           <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{dDay(r.date)}</div>
                         </td>
                         <td>{r.interval}일 후</td>
@@ -646,7 +649,7 @@ export default function ReviewIntervalClient() {
 
           {minPreRetention !== null && (
             <div className={s.interpretCard}>
-              💡 <strong>해석:</strong> 위 그래프의 단순 모델에서는 복습하지 않으면 7일 뒤 유지율이 약 <strong>{Math.round(noReview7)}%</strong>까지 떨어집니다.
+              <strong>해석:</strong> 위 그래프의 단순 모델에서는 복습하지 않으면 7일 뒤 유지율이 약 <strong>{Math.round(noReview7)}%</strong>까지 떨어집니다.
               이 일정대로 복습하면 복습 직전에도 최소 약 <strong>{Math.round(minPreRetention)}%</strong>가 남습니다.
               실제 망각 속도는 사람과 학습 내용에 따라 크게 다르니 흐름을 보는 참고용으로 활용하세요.
             </div>
@@ -704,7 +707,7 @@ export default function ReviewIntervalClient() {
                   type="button"
                 >
                   <small>{o.v}</small>
-                  {o.emoji}<br />
+                  <br />
                   {o.l}
                 </button>
               ))}
@@ -714,14 +717,16 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {!mounted ? null : sm2Result.dateValid ? (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>다음 복습일</p>
-                <p className={s.heroNum}>{fmtKorean(sm2Result.nextDate)}</p>
-                <p className={s.heroSub}>
-                  <strong>{dDay(sm2Result.nextDate)}</strong> ·
-                  {sm2Quality < 3 ? ' 처음부터 다시 (간격 1일)' : ` 간격 ${sm2Result.nextInterval}일`}
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>다음 복습일</p>
+                  <p className={s.heroNum}>{fmtKorean(sm2Result.nextDate)}</p>
+                  <p className={s.heroSub}>
+                    <strong>{dDay(sm2Result.nextDate)}</strong> ·
+                    {sm2Quality < 3 ? ' 처음부터 다시 (간격 1일)' : ` 간격 ${sm2Result.nextInterval}일`}
+                  </p>
+                </div>
+              </ResultBand>
             ) : (
               <div className={s.warnCard}>마지막 복습일을 선택하면 다음 복습일을 계산합니다. (다음 간격 {sm2Result.nextInterval}일)</div>
             )}
@@ -794,7 +799,7 @@ export default function ReviewIntervalClient() {
           {/* 오늘 복습 강조 */}
           {dueItems.length > 0 && (
             <div className={s.todayBanner}>
-              <p className={s.todayBannerTitle}>⏰ 복습할 항목 ({dueItems.length}개)</p>
+              <p className={s.todayBannerTitle}>복습할 항목 ({dueItems.length}개)</p>
               <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>
                 {missedItems.length > 0 && <>놓친 항목 <strong style={{ color: 'var(--red-600)' }}>{missedItems.length}개</strong> · </>}
                 {todayItems.length > 0 && <>오늘 복습 <strong style={{ color: 'var(--teal-600)' }}>{todayItems.length}개</strong></>}
@@ -836,17 +841,17 @@ export default function ReviewIntervalClient() {
                 <div>
                   <span className={s.subLabel}>난이도</span>
                   <div className={s.choiceRow}>
-                    <button type="button" aria-pressed={newDiff === 'easy'} className={`${s.choiceBtn} ${s.choiceEasy}   ${newDiff === 'easy' ? s.choiceActive : ''}`} onClick={() => setNewDiff('easy')}>🟢 쉬움</button>
-                    <button type="button" aria-pressed={newDiff === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal} ${newDiff === 'normal' ? s.choiceActive : ''}`} onClick={() => setNewDiff('normal')}>🟡 보통</button>
-                    <button type="button" aria-pressed={newDiff === 'hard'} className={`${s.choiceBtn} ${s.choiceHard}   ${newDiff === 'hard' ? s.choiceActive : ''}`} onClick={() => setNewDiff('hard')}>🔴 어려움</button>
+                    <button type="button" aria-pressed={newDiff === 'easy'} className={`${s.choiceBtn} ${s.choiceEasy}   ${newDiff === 'easy' ? s.choiceActive : ''}`} onClick={() => setNewDiff('easy')}>쉬움</button>
+                    <button type="button" aria-pressed={newDiff === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal} ${newDiff === 'normal' ? s.choiceActive : ''}`} onClick={() => setNewDiff('normal')}>보통</button>
+                    <button type="button" aria-pressed={newDiff === 'hard'} className={`${s.choiceBtn} ${s.choiceHard}   ${newDiff === 'hard' ? s.choiceActive : ''}`} onClick={() => setNewDiff('hard')}>어려움</button>
                   </div>
                 </div>
                 <div>
                   <span className={s.subLabel}>복습 강도</span>
                   <div className={s.choiceRow}>
-                    <button type="button" aria-pressed={newIntens === 'fast'} className={`${s.choiceBtn} ${s.choiceFast}    ${newIntens === 'fast' ? s.choiceActive : ''}`} onClick={() => setNewIntens('fast')}>⚡ 빠르게</button>
-                    <button type="button" aria-pressed={newIntens === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal}  ${newIntens === 'normal' ? s.choiceActive : ''}`} onClick={() => setNewIntens('normal')}>⚙️ 일반</button>
-                    <button type="button" aria-pressed={newIntens === 'relaxed'} className={`${s.choiceBtn} ${s.choiceRelaxed} ${newIntens === 'relaxed' ? s.choiceActive : ''}`} onClick={() => setNewIntens('relaxed')}>🌊 여유</button>
+                    <button type="button" aria-pressed={newIntens === 'fast'} className={`${s.choiceBtn} ${s.choiceFast}    ${newIntens === 'fast' ? s.choiceActive : ''}`} onClick={() => setNewIntens('fast')}>빠르게</button>
+                    <button type="button" aria-pressed={newIntens === 'normal'} className={`${s.choiceBtn} ${s.choiceNormal}  ${newIntens === 'normal' ? s.choiceActive : ''}`} onClick={() => setNewIntens('normal')}>일반</button>
+                    <button type="button" aria-pressed={newIntens === 'relaxed'} className={`${s.choiceBtn} ${s.choiceRelaxed} ${newIntens === 'relaxed' ? s.choiceActive : ''}`} onClick={() => setNewIntens('relaxed')}>여유</button>
                   </div>
                 </div>
                 <div className={s.itemActions}>
@@ -860,7 +865,6 @@ export default function ReviewIntervalClient() {
           {/* 항목 목록 */}
           {items.length === 0 ? (
             <div className={s.itemEmpty}>
-              <p style={{ fontSize: 32, marginBottom: 8 }}>📚</p>
               저장된 학습 항목이 없습니다.
               <br />위의 [+ 새 학습 항목 추가] 버튼으로 시작하세요.
             </div>
@@ -890,7 +894,7 @@ export default function ReviewIntervalClient() {
                       <span>{item.repetitions}회차 (EF {item.ef.toFixed(2)})</span>
                     </div>
                     {item.memo && (
-                      <p style={{ fontSize: 14, color: 'var(--muted)', fontStyle: 'italic', marginBottom: 6 }}>💭 {item.memo}</p>
+                      <p style={{ fontSize: 14, color: 'var(--muted)', fontStyle: 'italic', marginBottom: 6 }}>{item.memo}</p>
                     )}
                     {isScoring ? (
                       <div className={s.scoreInline}>
@@ -904,7 +908,6 @@ export default function ReviewIntervalClient() {
                               type="button"
                             >
                               <small>{o.v}</small>
-                              {o.emoji}
                             </button>
                           ))}
                         </div>
@@ -972,22 +975,24 @@ export default function ReviewIntervalClient() {
           </div>
 
           {examPlan && 'error' in examPlan && (
-            <div className={s.warnCard}>⚠️ {examPlan.error}</div>
+            <div className={s.warnCard}>{examPlan.error}</div>
           )}
 
           {examPlan && !('error' in examPlan) && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>일별 권장 학습량</p>
-                <p className={s.heroNum}>매일 신규 <RollingNumber value={String(examPlan.newItemsPerDay)} />개</p>
-                <p className={s.heroSub}>
-                  <strong>D-{examPlan.daysLeft}</strong> · 일평균 약 {examPlan.itemsPerDay}개 처리 · 하루 {dailyHours}시간 권장
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>일별 권장 학습량</p>
+                  <p className={s.heroNum}>매일 신규 <RollingNumber value={String(examPlan.newItemsPerDay)} />개</p>
+                  <p className={s.heroSub}>
+                    <strong>D-{examPlan.daysLeft}</strong> · 일평균 약 {examPlan.itemsPerDay}개 처리 · 하루 {dailyHours}시간 권장
+                  </p>
+                </div>
+              </ResultBand>
 
               {examPlan.isShortage && (
                 <div className={s.warnCard}>
-                  ⚠️ <strong>일정 부족 가능성:</strong> 현재 일정으로는 시험 전 학습 완료가 어려울 수 있습니다{examPlan.totalRequiredHours > examPlan.totalAvailableHours ? ` (필요 약 ${examPlan.totalRequiredHours.toFixed(1)}시간 > 가능 ${examPlan.totalAvailableHours.toFixed(1)}시간)` : ''}.
+                  <strong>일정 부족 가능성:</strong> 현재 일정으로는 시험 전 학습 완료가 어려울 수 있습니다{examPlan.totalRequiredHours > examPlan.totalAvailableHours ? ` (필요 약 ${examPlan.totalRequiredHours.toFixed(1)}시간 > 가능 ${examPlan.totalAvailableHours.toFixed(1)}시간)` : ''}.
                   하루 학습 시간을 늘리거나, 학습 항목 수를 줄이거나, 복습 강도를 조정(빠르게)하는 것을 검토하세요.
                 </div>
               )}

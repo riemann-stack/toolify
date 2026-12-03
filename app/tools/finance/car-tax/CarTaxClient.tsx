@@ -11,6 +11,7 @@ import {
   bondRateFor, carAgeFromYears, annualTaxAgeDiscount, dieselEnvFeeApplies, ACQUISITION_TAX_RATES,
   type CarType, type FuelType, type RegionId, type Exemption,
 } from './carTaxData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_car_tax_v1' // 규칙 외 키지만 개명 금지(저장값 유실)
 
@@ -18,6 +19,15 @@ const STORAGE_KEY = 'youtil_car_tax_v1' // 규칙 외 키지만 개명 금지(�
 const EFF_MIN = 3
 const EFF_MAX = 40
 const EFF_RE = /^\d+(\.\d+)?$/
+
+/* 감면 자격 버튼의 짧은 이름 — 정식 이름(EXEMPTION_LABEL.name)과 내용은 버튼 아래 한 줄에 */
+const EXEMPTION_CHIP: Record<Exemption, string> = {
+  none: '해당 없음',
+  two_child: '다자녀 2명',
+  multi_child: '다자녀 3명+',
+  disabled: '장애인',
+  merit: '상이유공자',
+}
 
 const isOneOf = <T extends string>(list: readonly T[], v: unknown): v is T =>
   typeof v === 'string' && (list as readonly string[]).includes(v)
@@ -135,7 +145,7 @@ export default function CarTaxClient() {
         2026년 기준 자동차 세제 + 시장 평균 유류세. 친환경차 감면·다자녀 등 제도는 매년 일부 변경 — 등록 직전 정부24·홈택스 확인.
       </Disclaimer>
 
-      {/* ── 1. 차량 정보 ── */}
+      {/* ── 입력 — 차량·운행·옵션을 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) ── */}
       <div className={s.card}>
         <div className={s.cardLabel}>1. 차량 정보</div>
 
@@ -155,8 +165,8 @@ export default function CarTaxClient() {
           </div>
         </div>
 
-        <div className={s.subLabel} style={{ marginTop: 14 }}>차종</div>
-        <div className={s.typeGrid} role="group" aria-label="차종 선택">
+        <div className={s.subLabel} id="car-tax-type-label" style={{ marginTop: 12 }}>차종</div>
+        <div className={s.typeGrid} role="group" aria-labelledby="car-tax-type-label">
           {(Object.keys(CAR_TYPE_LABEL) as CarType[]).map(t => (
             <button key={t} type="button"
               aria-pressed={carType === t}
@@ -167,7 +177,7 @@ export default function CarTaxClient() {
           ))}
         </div>
 
-        <div className={s.grid2} style={{ marginTop: 14 }}>
+        <div className={s.grid2} style={{ marginTop: 12 }}>
           <div className={s.field}>
             <label htmlFor="car-tax-f2">연료</label>
             <select id="car-tax-f2" className={s.select}
@@ -181,7 +191,7 @@ export default function CarTaxClient() {
             </select>
           </div>
           <div className={s.field}>
-            <label htmlFor="car-tax-cc">배기량 (cc) {carType === 'ev' && '— 전기차 N/A'}</label>
+            <label htmlFor="car-tax-cc">{carType === 'ev' ? '배기량 — 전기차 무관' : '배기량 (cc)'}</label>
             <input id="car-tax-cc" type="number" inputMode="numeric"
               className={s.numInput}
               value={cc}
@@ -191,16 +201,14 @@ export default function CarTaxClient() {
           </div>
         </div>
 
-        <div className={s.grid2} style={{ marginTop: 14 }}>
+        <div className={s.grid2} style={{ marginTop: 12 }}>
           <div className={s.field}>
-            <label htmlFor="car-tax-f4">경과 년수 (올해 − 최초 등록연도)</label>
+            <label htmlFor="car-tax-f4">최초 등록 후 경과 년수</label>
             <input id="car-tax-f4" type="number" inputMode="numeric"
               className={s.numInput}
               value={yearsSinceReg} min={0} max={20} step={1}
+              aria-describedby="car-tax-age-hint"
               onChange={e => setYearsSinceReg(Math.min(20, Math.max(0, parseInt(e.target.value) || 0)))} />
-            <div className={s.fieldHint}>
-              {regYear}년 등록 · 올해 차령 {carAgeNow}년 → {ageDiscountPct === 0 ? '자동차세 경감 없음' : `자동차세 ${ageDiscountPct}% 경감`}
-            </div>
           </div>
           <div className={s.field}>
             <label htmlFor="car-tax-f5">거주 지역</label>
@@ -215,98 +223,102 @@ export default function CarTaxClient() {
             </select>
           </div>
         </div>
-      </div>
+        <p className={s.fieldHint} id="car-tax-age-hint">
+          {regYear}년 등록 · 올해 차령 {carAgeNow}년 → {ageDiscountPct === 0 ? '자동차세 경감 없음' : `자동차세 ${ageDiscountPct}% 경감`}
+        </p>
 
-      {/* ── 2. 운행 정보 (유류세용) ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>2. 운행 정보 — 유류세 추정용</div>
-        <div className={s.grid2}>
-          <div className={s.field}>
-            <label htmlFor="car-tax-distance">월 주행거리</label>
-            <div className={s.priceRow}>
-              <input id="car-tax-distance" type="number" inputMode="numeric"
+        {/* 2. 운행 정보 (유류세용) */}
+        <div className={s.sec}>
+          <div className={s.cardLabel}>2. 운행 정보 — 유류세 추정용</div>
+          <div className={s.grid2}>
+            <div className={s.field}>
+              <label htmlFor="car-tax-distance">월 주행거리</label>
+              <div className={s.priceRow}>
+                <input id="car-tax-distance" type="number" inputMode="numeric"
+                  className={s.numInput}
+                  value={monthlyKm} min={0} max={5000} step={100}
+                  onChange={e => setMonthlyKm(parseInt(e.target.value) || 0)} />
+                <span className={s.unit}>km</span>
+              </div>
+            </div>
+            <div className={s.field}>
+              <label htmlFor="car-tax-f7">연비 ({fuelType === 'electric' ? 'km/kWh' : 'km/L'})</label>
+              <input id="car-tax-f7" type="text" inputMode="decimal"
                 className={s.numInput}
-                value={monthlyKm} min={0} max={5000} step={100}
-                onChange={e => setMonthlyKm(parseInt(e.target.value) || 0)} />
-              <span className={s.unit}>km</span>
+                placeholder="12"
+                value={fuelType === 'electric' ? '' : effStr}
+                disabled={fuelType === 'electric'}
+                onChange={e => setEffStr(e.target.value.replace(/[^\d.]/g, ''))} />
+              {showEffHint && (
+                <div className={s.fieldHint}>연비를 {EFF_MIN}~{EFF_MAX}km/L로 입력하면 유류세가 추정됩니다.</div>
+              )}
             </div>
           </div>
-          <div className={s.field}>
-            <label htmlFor="car-tax-f7">연비 ({fuelType === 'electric' ? 'km/kWh' : 'km/L'})</label>
-            <input id="car-tax-f7" type="text" inputMode="decimal"
-              className={s.numInput}
-              placeholder="12"
-              value={fuelType === 'electric' ? '' : effStr}
-              disabled={fuelType === 'electric'}
-              onChange={e => setEffStr(e.target.value.replace(/[^\d.]/g, ''))} />
-            {showEffHint && (
-              <div className={s.fieldHint}>연비를 {EFF_MIN}~{EFF_MAX}km/L로 입력하면 유류세가 추정됩니다.</div>
-            )}
-          </div>
+          <p className={s.fieldHint}>
+            {fuelType === 'electric' ? '전기차는 유류세 면제' : '평균 휘발유 12 · 디젤 14 · 하이브리드 18km/L'}
+          </p>
         </div>
-        <p className={s.fieldHint}>
-          💡 한국 평균 휘발유 12km/L · 디젤 14km/L · 하이브리드 18km/L. 전기차는 유류세 면제.
-        </p>
-      </div>
 
-      {/* ── 3. 옵션 ── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>3. 옵션</div>
+        {/* 3. 옵션 */}
+        <div className={s.sec}>
+          <div className={s.cardLabel}>3. 옵션</div>
 
-        <div className={s.subLabel}>감면 자격</div>
-        <div className={s.exemptionList} role="group" aria-label="감면 자격 선택">
-          {(Object.keys(EXEMPTION_LABEL) as Exemption[]).map(k => {
-            const meta = EXEMPTION_LABEL[k]
-            return (
+          <div className={s.subLabel} id="car-tax-ex-label">감면 자격</div>
+          <div className={s.exemptionGrid} role="group" aria-labelledby="car-tax-ex-label">
+            {EXEMPTION_KEYS.map(k => (
               <button key={k} type="button"
                 aria-pressed={exemption === k}
                 className={`${s.exemptionBtn} ${exemption === k ? s.exemptionActive : ''}`}
                 onClick={() => setExemption(k)}>
-                <strong>{meta.name}</strong>
-                <span>{meta.desc}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className={s.toggleRow}>
-          <label className={s.toggleLabel}>
-            <input type="checkbox" checked={prepay} onChange={e => setPrepay(e.target.checked)} />
-            <span>🗓️ 자동차세 1월 연납 할인 적용 (약 4.6% ↓)</span>
-          </label>
-        </div>
-
-        <div className={s.field} style={{ marginTop: 14 }}>
-          <label>보유 시뮬레이션 기간</label>
-          <div className={s.holdRow} role="group" aria-label="보유 시뮬레이션 기간 선택">
-            {[1, 3, 5, 7, 10].map(y => (
-              <button key={y} type="button"
-                aria-pressed={yearsToHold === y}
-                className={`${s.holdBtn} ${yearsToHold === y ? s.holdActive : ''}`}
-                onClick={() => setYearsToHold(y)}>
-                {y}년
+                {EXEMPTION_CHIP[k]}
               </button>
             ))}
           </div>
-        </div>
-      </div>
+          {/* 고른 감면의 정식 이름·내용 한 줄 (예전: 버튼마다 이름+설명 두세 줄) */}
+          <p className={s.optDesc}>
+            <strong>{EXEMPTION_LABEL[exemption].name}</strong> · {EXEMPTION_LABEL[exemption].desc}
+          </p>
 
-      {/* ── 메인 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>
-          {yearsToHold}년 보유 시 총 세금
-          {exemption !== 'none' && result.exemptionSaved > 0 &&
-            ` · 감면 ${fmtMan(result.exemptionSaved)} 절감`}
-        </div>
-        <div className={s.heroRow}>
-          <span className={s.heroNum}>
-            <RollingNumber value={fmtMan(result.totalForPeriod)} />
-          </span>
-        </div>
-        <div className={s.heroSub}>
-          취득 {fmtMan(result.initialTotal)} + 매년 약 {fmtMan(result.annualTotal)}
+          <div className={s.toggleRow}>
+            <label className={s.toggleLabel}>
+              <input type="checkbox" checked={prepay} onChange={e => setPrepay(e.target.checked)} />
+              <span>자동차세 1월 연납 할인 적용 (약 4.6% ↓)</span>
+            </label>
+          </div>
+
+          <div className={s.field} style={{ marginTop: 8 }}>
+            <span className={s.subLabel} id="car-tax-hold-label">보유 시뮬레이션 기간</span>
+            <div className={s.holdRow} role="group" aria-labelledby="car-tax-hold-label">
+              {[1, 3, 5, 7, 10].map(y => (
+                <button key={y} type="button"
+                  aria-pressed={yearsToHold === y}
+                  className={`${s.holdBtn} ${yearsToHold === y ? s.holdActive : ''}`}
+                  onClick={() => setYearsToHold(y)}>
+                  {y}년
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
+      {/* ── 메인 히어로 ── */}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>
+            {yearsToHold}년 보유 시 총 세금
+            {exemption !== 'none' && result.exemptionSaved > 0 &&
+              ` · 감면 ${fmtMan(result.exemptionSaved)} 절감`}
+          </div>
+          <div className={s.heroRow}>
+            <span className={s.heroNum}>
+              <RollingNumber value={fmtMan(result.totalForPeriod)} />
+            </span>
+          </div>
+          <div className={s.heroSub}>
+            취득 {fmtMan(result.initialTotal)} + 매년 약 {fmtMan(result.annualTotal)}
+          </div>
+        </div>
+      </ResultBand>
 
       {/* ── 취득 시 세금 ── */}
       <div className={s.card}>
@@ -414,7 +426,7 @@ export default function CarTaxClient() {
       {/* ── 연도별 누적 ── */}
       <div className={s.card}>
         <div className={s.cardLabel}>{yearsToHold}년간 연도별 누적</div>
-        <div className={s.tableWrap}>
+        <div className={`${s.tableWrap} tableScroll`}>
           <table className={s.yearlyTable}>
             <thead>
               <tr>

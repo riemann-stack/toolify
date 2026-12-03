@@ -16,6 +16,10 @@
   text-transform: uppercase;
   margin-bottom: 14px;
 }
+.cardLabelTight { margin-bottom: 10px; }
+.cardLabelInline { margin-bottom: 0; }
+/* 카드 안 구역 — 구분선으로 나눔 (모델·색 슬롯, 목표 색·팔레트) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* 탭 */
 .tabs {
@@ -27,7 +31,11 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰도 한 줄 4칸 — 2×2보다 50px 낮다. 360px에서 가장 긴 '레시피·색환'(14px)이 칸(≈ 75px)에 든다 */
+@media (max-width: 600px) {
+  .tabs4 { gap: 4px; }
+  .tabs4 .tab { padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+}
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -46,13 +54,13 @@
 }
 .tabActive { background: #9333EA; color: #ffffff; }
 
-/* 모델 토글 */
+/* 모델 토글 — 휴대폰도 한 줄 3칸(물감·빛·RYB) + 고른 모델 설명 한 줄 */
 .modelRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) { .modelRow { grid-template-columns: 1fr; } }
+.modelDesc { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 .modelBtn {
   appearance: none;
   -webkit-appearance: none;
@@ -66,6 +74,7 @@
   cursor: pointer;
   font-family: var(--font-sans);
   min-height: 44px;
+  white-space: nowrap;
 }@media (hover: hover) {
   .modelBtn:hover { border-color: #9333EA; }
 }
@@ -113,14 +122,15 @@
   margin-bottom: 8px;
 }
 @media (max-width: 600px) {
-  /* 삭제 버튼까지 한 행에 두면 4색일 때 비율 슬라이더가 ~8px로 붕괴 →
-     1행: 미리보기+삭제, 2행: 입력 전폭 */
+  /* 휴대폰: 미리보기는 왼쪽 세로 색 띠(컬러 피커 칸에도 색이 보인다), 입력 두 줄(색 · 비율), 삭제는 오른쪽.
+     예전엔 미리보기 줄 · 색 줄 · 프리셋 줄 · 비율 줄 네 줄(색 하나에 약 210px) */
   .slotRow {
-    grid-template-columns: 48px 1fr auto;
+    grid-template-columns: 6px minmax(0, 1fr) auto;
     gap: 8px;
     padding: 10px;
+    align-items: stretch;
   }
-  .slotInputs { grid-column: 1 / -1; grid-row: 2; }
+  .slotRow > .iconBtn { align-self: center; padding: 6px 8px; font-size: 14px; }
 }
 .slotPreview {
   width: 80px;
@@ -129,7 +139,7 @@
   border: 2px solid var(--border);
 }
 @media (max-width: 600px) {
-  .slotPreview { width: 48px; height: 48px; }
+  .slotPreview { width: 6px; height: auto; border-width: 1px; border-radius: 3px; }
 }
 .slotInputs {
   display: flex;
@@ -145,8 +155,10 @@
   align-items: center;
 }
 @media (max-width: 600px) {
-  .colorInputRow { grid-template-columns: 32px 1fr; }
-  .colorInputRow > select { grid-column: 1 / -1; }
+  /* 색 줄: 피커 · HEX · 프리셋 — 360px·4색(삭제 버튼 있음)에서도 HEX(15px 굵게 ≈ 64px)가 다 보이게 프리셋 폭을 고정 */
+  .colorInputRow { grid-template-columns: 32px minmax(0, 1fr) 78px; }
+  .colorInputRow .hexInput { padding: 7px 8px; }
+  .colorInputRow .presetSelect { width: 78px; max-width: none; padding: 7px 4px 7px 8px; }
 }
 .colorPicker {
   width: 36px;
@@ -194,6 +206,7 @@
   gap: 8px;
   align-items: center;
 }
+@media (max-width: 600px) { .weightRow { grid-template-columns: minmax(0, 1fr) 52px 40px; } }
 .weightNum {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -296,6 +309,10 @@
 @media (max-width: 600px) {
   .heroCard { grid-template-columns: 1fr; padding: 18px; }
 }
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
 .previewBox {
   width: 120px;
   height: 120px;
@@ -347,8 +364,8 @@
   color: var(--muted);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;   /* '분량 (ml)'이 두 줄로 — 대문자 변환('ML')도 뺌 */
 }
 .dataTable td {
   padding: 10px;
@@ -388,12 +405,16 @@
 }
 
 /* ─── 탭 2 분량 환산 ─── */
+.wrap > .opts { margin-top: 0; }
+/* 접는 칸 안쪽 — 전역 .ui-optsBody는 위 여백이 0이라 첫 줄이 구분선에 붙는다 */
+.opts :global(.ui-optsBody) { padding-top: 14px; }
 .volRow {
   display: grid;
   grid-template-columns: 1fr 160px;
   gap: 8px;
 }
-@media (max-width: 600px) { .volRow { grid-template-columns: 1fr; } }
+/* 휴대폰도 총량·단위 나란히 — 가장 긴 '방울 (0.05ml)'이 든다 */
+@media (max-width: 600px) { .volRow { grid-template-columns: minmax(0, 1fr) 148px; } }
 .numInput {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -456,9 +477,9 @@
   align-items: center;
 }
 @media (max-width: 600px) {
-  /* 320px에서 HEX 입력이 ~34px로 붕괴 → 미리보기를 위 행으로 */
-  .targetRow { grid-template-columns: 1fr; }
-  .targetRow > .previewBox { margin: 0 auto; }
+  /* 미리보기를 64px로 줄여 입력과 한 줄 (120px 그대로면 320px에서 HEX 입력이 ~34px로 붕괴했다) */
+  .targetRow { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .targetRow > .previewBox { width: 64px; height: 64px; margin: 0; }
 }
 .targetInputs {
   display: grid;
@@ -472,7 +493,8 @@
   gap: 8px;
   margin-bottom: 14px;
 }
-@media (max-width: 600px) { .paletteRow { grid-template-columns: 1fr; } }
+/* 휴대폰도 2칸 — 가장 긴 '만년필 잉크 10종'이 360px 칸에 든다 */
+@media (max-width: 600px) { .paletteRow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .paletteBtn { padding: 12px 8px; white-space: nowrap; } }
 .paletteBtn {
   appearance: none;
   -webkit-appearance: none;
@@ -682,8 +704,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-@media (max-width: 768px) { .recipeGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .recipeGrid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .recipeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .recipeCard {
   appearance: none;
   -webkit-appearance: none;
@@ -722,11 +743,18 @@
   font-family: var(--font-sans);
   font-weight: 600;
 }
+.mixPart { white-space: nowrap; }
 .recipeCardDesc {
   font-size: 13px;
   color: var(--muted);
   margin: 0;
   line-height: 1.5;
+}
+/* 휴대폰도 2칸 — 한 칸에 하나씩이면 30여 장이 5,000px을 넘는다. 미리보기 띠를 낮춘다 */
+@media (max-width: 480px) {
+  .recipeGrid { gap: 8px; }
+  .recipeCard { padding: 10px; gap: 4px; }
+  .recipePreview { height: 40px; }
 }
 
 .fieldList {

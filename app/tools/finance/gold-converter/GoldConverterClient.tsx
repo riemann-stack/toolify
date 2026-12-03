@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import UiIcon from '@/components/UiIcon'
 import styles from './gold-converter.module.css'
 import {
   type WeightUnit, type PriceInputs, type AssetItem, type GoldProduct,
@@ -177,14 +178,13 @@ function ConvertTab({ weight, unit, karat, setWeight, setUnit, setKarat, grams }
 
   return (
     <div className={styles.panel}>
-      {/* 빠른 선택 — PC: 카드 그리드 / 모바일: 드롭다운 */}
-      <section>
+      {/* 빠른 선택 — PC: 카드 그리드 / 휴대폰: 무게 칸 머리 오른쪽의 드롭다운(따로 한 칸을 차지하지 않게) */}
+      <section className={styles.scenarioSec}>
         <label className={styles.label}>빠른 선택</label>
         <div className={styles.scenarioGrid}>
           {SCENARIOS.map((s) => (
             <button key={s.id} className={styles.scenarioCard}
               onClick={() => applyScenario(s.id)}>
-              <span className={styles.scenarioEmoji}>{s.emoji}</span>
               <div>
                 <p className={styles.scenarioLabel}>{s.label}</p>
                 <p className={styles.scenarioDesc}>{s.desc}</p>
@@ -192,22 +192,24 @@ function ConvertTab({ weight, unit, karat, setWeight, setUnit, setKarat, grams }
             </button>
           ))}
         </div>
-        <select
-          className={styles.scenarioSelect}
-          defaultValue=""
-          onChange={(e) => { if (e.target.value) applyScenario(e.target.value); e.target.value = '' }}
-          aria-label="빠른 선택 (모바일)"
-        >
-          <option value="">— 시나리오 선택 —</option>
-          {SCENARIOS.map((s) => (
-            <option key={s.id} value={s.id}>{s.emoji} {s.label} · {s.desc}</option>
-          ))}
-        </select>
       </section>
 
       {/* 무게 + 단위 */}
       <section>
-        <label className={styles.label} htmlFor="gold-weight">무게 입력</label>
+        <div className={styles.weightHead}>
+          <label className={styles.label} htmlFor="gold-weight">무게 입력</label>
+          <select
+            className={styles.scenarioSelect}
+            defaultValue=""
+            onChange={(e) => { if (e.target.value) applyScenario(e.target.value); e.target.value = '' }}
+            aria-label="빠른 선택 (돌반지·골드바 등)"
+          >
+            <option value="">빠른 선택</option>
+            {SCENARIOS.map((s) => (
+              <option key={s.id} value={s.id}>{s.label} · {s.desc}</option>
+            ))}
+          </select>
+        </div>
         <div className={styles.weightInputRow}>
           <DecimalField
             id="gold-weight"
@@ -335,6 +337,10 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
     setPrice({ ...price, productType: pt, spreadPercent: d.spread, feePercent: d.fee, vatIncluded: false })
   }
   const isBar = price.productType === 'bar'
+  // 거래 비용이 이 상품의 기본값(세공비 0원)과 다르면 접는 칸을 펼친 채로 연다 — 탭을 열 때 한 번 판단하고, 그 뒤는 사용자가 연 대로
+  const d0 = PRODUCT_DEFAULTS[price.productType]
+  const [costOpen, setCostOpen] = useState(() =>
+    price.spreadPercent !== d0.spread || price.feePercent !== d0.fee || price.craftFee !== 0)
 
   const result = useMemo(() => calculatePrice(grams, karat, price), [grams, karat, price])
   const premium = useMemo(() => koreaPremium(price), [price])
@@ -377,7 +383,6 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
               aria-pressed={price.productType === pt}
               className={`${styles.productBtn} ${price.productType === pt ? styles.productBtnActive : ''}`}
               onClick={() => setProduct(pt)}>
-              <span>{PRODUCT_DEFAULTS[pt].emoji}</span>
               {PRODUCT_DEFAULTS[pt].label}
             </button>
           ))}
@@ -388,14 +393,14 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
       {/* 시세 입력 */}
       <section className={styles.optionCard}>
         <p className={styles.gapTitle}>24K 1g 시세 (KRW)</p>
-        <p className={styles.note}>
-          오늘 시세는 <a href="https://www.koreagoldx.co.kr" target="_blank" rel="noreferrer">한국금거래소</a>·<a href="https://www.komsco.com" target="_blank" rel="noreferrer">한국조폐공사</a>·은행 사이트에서 확인 후 입력하세요. 처음 보이는 기본값은 {DEFAULT_PRICE_ASOF} 시세를 대략 맞춘 값이라 오늘 시세와 다를 수 있어요.
-        </p>
-        <div className={styles.numberRow}>
+        <div className={`${styles.numberRow} ${styles.rowInline}`}>
           <label htmlFor="gold-price-g">1g 시세</label>
           <CompactInput id="gold-price-g" value={price.pricePerGram24k} onChange={(n) => updatePrice('pricePerGram24k', n)} />
         </div>
-        <div className={styles.numberRow}>
+        <p className={styles.inputHint}>
+          기본값은 {DEFAULT_PRICE_ASOF} 시세 근사값 — 오늘 시세는 <a href="https://www.koreagoldx.co.kr" target="_blank" rel="noreferrer">한국금거래소</a>·<a href="https://www.komsco.com" target="_blank" rel="noreferrer">한국조폐공사</a>·은행에서 확인해 넣으세요.
+        </p>
+        <div className={`${styles.numberRow} ${styles.rowInline}`}>
           <label>1돈 시세 (자동)</label>
           <span className={styles.autoValue}>{fmtKRW(price.pricePerGram24k * 3.75)}</span>
         </div>
@@ -410,48 +415,56 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
         )}
       </section>
 
-      {/* 거래 비용 */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>거래 비용</p>
-        <div className={styles.numberRow}>
-          <label>매수-매도 스프레드</label>
-          <div className={styles.presetRow} role="group" aria-label="매수-매도 스프레드 프리셋">
-            {SPREAD_PRESETS.map((s) => (
-              <button key={s}
-                type="button"
-                aria-pressed={price.spreadPercent === s}
-                className={`${styles.preset} ${price.spreadPercent === s ? styles.presetActive : ''}`}
-                onClick={() => updatePrice('spreadPercent', s)}>
-                {s}%
-              </button>
-            ))}
-            <input
-              type="number" inputMode="decimal" step={0.1} min={0} max={MAX_SPREAD}
-              aria-label="매수-매도 스프레드 직접 입력 (%)"
-              className={styles.smallNumber}
-              value={price.spreadPercent}
-              onChange={(e) => updatePrice('spreadPercent', pctIn(e.target.value, MAX_SPREAD))}
-            />
-            <span>%</span>
+      {/* 거래 비용 — 상품 유형을 고르면 기본값이 들어가므로 접어 두고, 요약 줄에 지금 값을 보인다(기본값과 다르면 펼친 채로) */}
+      <details className={`ui-opts ${styles.costOpts}`} open={costOpen} onToggle={(e) => setCostOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">거래 비용</span>
+          <span className="ui-optsV">스프레드 <b>{price.spreadPercent}%</b> · 수수료 <b>{price.feePercent}%</b> · 세공비 <b>{fmtKRW(price.craftFee)}</b></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.costBody}>
+            <div className={styles.numberRow}>
+              <label htmlFor="gold-spread">매수-매도 스프레드</label>
+              <div className={`${styles.presetRow} ${styles.spreadRow}`} role="group" aria-label="매수-매도 스프레드 프리셋">
+                {SPREAD_PRESETS.map((s) => (
+                  <button key={s}
+                    type="button"
+                    aria-pressed={price.spreadPercent === s}
+                    className={`${styles.preset} ${price.spreadPercent === s ? styles.presetActive : ''}`}
+                    onClick={() => updatePrice('spreadPercent', s)}>
+                    {s}%
+                  </button>
+                ))}
+                <input id="gold-spread"
+                  type="number" inputMode="decimal" step={0.1} min={0} max={MAX_SPREAD}
+                  aria-label="매수-매도 스프레드 직접 입력 (%)"
+                  className={styles.smallNumber}
+                  value={price.spreadPercent}
+                  onChange={(e) => updatePrice('spreadPercent', pctIn(e.target.value, MAX_SPREAD))}
+                />
+                <span>%</span>
+              </div>
+            </div>
+            <div className={`${styles.numberRow} ${styles.rowInline}`}>
+              <label htmlFor="gold-converter-f1">거래 수수료</label>
+              <div className={styles.presetRow}>
+                <input id="gold-converter-f1"
+                  type="number" inputMode="decimal" step={0.1} min={0} max={MAX_FEE}
+                  className={styles.smallNumber}
+                  value={price.feePercent}
+                  onChange={(e) => updatePrice('feePercent', pctIn(e.target.value, MAX_FEE))}
+                />
+                <span>%</span>
+              </div>
+            </div>
+            <div className={`${styles.numberRow} ${styles.rowInline}`}>
+              <label htmlFor="gold-craft">세공비 (보석류)</label>
+              <CompactInput id="gold-craft" value={price.craftFee} onChange={(n) => updatePrice('craftFee', n)} placeholder="0" />
+            </div>
           </div>
         </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="gold-converter-f1">거래 수수료</label>
-          <div className={styles.presetRow}>
-            <input id="gold-converter-f1"
-              type="number" inputMode="decimal" step={0.1} min={0} max={MAX_FEE}
-              className={styles.smallNumber}
-              value={price.feePercent}
-              onChange={(e) => updatePrice('feePercent', pctIn(e.target.value, MAX_FEE))}
-            />
-            <span>%</span>
-          </div>
-        </div>
-        <div className={styles.numberRow}>
-          <label htmlFor="gold-craft">세공비 (보석류)</label>
-          <CompactInput id="gold-craft" value={price.craftFee} onChange={(n) => updatePrice('craftFee', n)} placeholder="0" />
-        </div>
-      </section>
+      </details>
 
       {/* 매수/매도 결과 */}
       <section>
@@ -489,7 +502,7 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
         </div>
 
         <div className={styles.spreadInfo}>
-          <p>💡 <strong>매수→매도 손실:</strong> {fmtKRW(result.spreadLoss)} ({(result.spreadLoss / Math.max(1, result.buyCost) * 100).toFixed(1)}%)</p>
+          <p><strong>매수→매도 손실:</strong> {fmtKRW(result.spreadLoss)} ({(result.spreadLoss / Math.max(1, result.buyCost) * 100).toFixed(1)}%)</p>
           <p className={styles.note}>
             {isBar
               ? `골드바를 사서 바로 팔면 부가세 10% + 스프레드 + 수수료로 약 ${Math.round(((result.spreadLoss) / Math.max(1, result.buyCost)) * 100)}% 손실. 단기 거래는 KRX 금현물 권장.`
@@ -550,7 +563,7 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
           </div>
         </div>
         <p className={styles.note}>
-          {premium.premiumPercent > 5 && '⚠️ 코리아 프리미엄 5% 초과 — 국내 매수 시 비싸게 사는 셈. 환율·국제 시세 모니터링 필요.'}
+          {premium.premiumPercent > 5 && '코리아 프리미엄 5% 초과 — 국내 매수 시 비싸게 사는 셈. 환율·국제 시세 모니터링 필요.'}
           {premium.premiumPercent <= 5 && premium.premiumPercent >= -5 && '국제 시세와 큰 차이 없음 (정상 범위).'}
           {premium.premiumPercent < -5 && '국내가 국제 대비 저렴 — 매수 유리 시점 가능성.'}
         </p>
@@ -626,7 +639,6 @@ function GuideTab() {
           {[
             {
               title: 'KRX 금현물',
-              emoji: '📊',
               color: 'var(--emerald-600)',
               recommend: '단기·중기 투자',
               vat: '면제 ✓',
@@ -638,7 +650,6 @@ function GuideTab() {
             },
             {
               title: '골드바',
-              emoji: '🪙',
               color: 'var(--yellow-700)',
               recommend: '선물·증여·실물 보유',
               vat: '10% 부담 ✗',
@@ -650,7 +661,6 @@ function GuideTab() {
             },
             {
               title: '금통장 (KB·신한 등)',
-              emoji: '💳',
               color: 'var(--cyan-600)',
               recommend: '소액 적립·환금성',
               vat: '면제 ✓',
@@ -663,7 +673,6 @@ function GuideTab() {
           ].map((item) => (
             <div key={item.title} className={styles.compareCard} style={{ ['--c-color' as string]: item.color }}>
               <div className={styles.compareHead}>
-                <span className={styles.compareEmoji}>{item.emoji}</span>
                 <span className={styles.compareTitle}>{item.title}</span>
               </div>
               <div className={styles.compareRows}>
@@ -719,7 +728,7 @@ function GuideTab() {
           </div>
         </div>
         <p className={styles.note}>
-          ⚠️ 골드바 단기 매매 (몇 개월 내) 시 부가세 + 스프레드로 약 15~20% 손실 가능. 장기 보유 또는 KRX 금현물 권장.
+          골드바 단기 매매 (몇 개월 내) 시 부가세 + 스프레드로 약 15~20% 손실 가능. 장기 보유 또는 KRX 금현물 권장.
         </p>
       </section>
 

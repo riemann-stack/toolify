@@ -24,7 +24,7 @@ const card: CSSProperties = {
 const tableBox: CSSProperties = { border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', marginBottom: '14px' }
 const strong: CSSProperties = { color: 'var(--text)' }
 const cell: CSSProperties = { padding: '10px 14px', borderBottom: '1px solid var(--border)', fontSize: '13px', color: 'var(--text)', verticalAlign: 'top' }
-const headCell: CSSProperties = { padding: '10px 14px', textAlign: 'left', fontWeight: 700, fontSize: '12px', color: 'var(--muted)', borderBottom: '1px solid var(--border)', background: 'var(--bg3)' }
+const headCell: CSSProperties = { padding: '10px 14px', textAlign: 'left', fontWeight: 700, fontSize: '13px', color: 'var(--muted)', borderBottom: '1px solid var(--border)', background: 'var(--bg3)' }
 const codeCell: CSSProperties = { ...cell, fontFamily: 'var(--font-mono)', fontWeight: 700, letterSpacing: '0.06em', whiteSpace: 'nowrap' }
 const numCell: CSSProperties = { ...cell, textAlign: 'center', padding: '8px 6px', fontFamily: 'var(--font-mono)' }
 

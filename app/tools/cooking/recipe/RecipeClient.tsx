@@ -228,14 +228,13 @@ function ScaleTab() {
             <button key={c.id} type="button" aria-pressed={activeCategory === c.id}
               className={`${s.catChip} ${activeCategory === c.id ? s.catActive : ''}`}
               onClick={() => setActiveCategory(c.id)}>
-              {c.emoji} {c.name}
+              {c.name}
             </button>
           ))}
         </div>
-        <div className={s.presetGrid}>
+        <div className={`${s.presetGrid} ${s.presetScroll}`}>
           {filteredPresets.map(p => (
             <button key={p.id} className={s.presetCard} onClick={() => applyPreset(p)}>
-              <div className={s.presetCardEmoji}>{p.emoji}</div>
               <div className={s.presetCardName}>{p.name}</div>
               <div className={s.presetCardMeta}>{p.basePeople}인분 · {p.ingredients.length}재료</div>
             </button>
@@ -243,17 +242,13 @@ function ScaleTab() {
         </div>
       </div>
 
-      {/* 레시피 제목 */}
+      {/* 레시피 제목 + 재료 입력 — 카드 한 장(구분선 섹션) */}
       <div className={s.card}>
         <label className={s.cardLabel} htmlFor="recipe-title">레시피 제목</label>
         <input id="recipe-title" className={s.textInput} type="text"
           value={recipeTitle} onChange={e => setRecipeTitle(e.target.value)}
           placeholder="예: 우리집 김치찌개" maxLength={30} />
-      </div>
-
-      {/* 재료 입력 */}
-      <div className={s.card}>
-        <div className={s.ingredientHeader}>
+        <div className={`${s.ingredientHeader} ${s.ingredientSec}`}>
           <label className={s.cardLabel} style={{ marginBottom: 0 }}>재료 목록</label>
           <span className={s.countBadge}>{ingredients.length} / 30</span>
         </div>
@@ -295,7 +290,7 @@ function ScaleTab() {
         {/* 양념 자동 인식 안내 */}
         {ingredients.some(i => isSeasoning(i.name)) && (
           <p style={{ fontSize: 14, color: 'var(--orange-600)', marginTop: 8, lineHeight: 1.6, fontFamily: 'var(--font-sans)' }}>
-            🌶️ 양념·향신료가 자동 감지되었습니다. &quot;양념 자동 보정&quot;이 활성화된 경우 인분 늘릴 때 보정값이 적용됩니다.
+            양념·향신료가 자동 감지되었습니다. &quot;양념 자동 보정&quot;이 활성화된 경우 인분 늘릴 때 보정값이 적용됩니다.
           </p>
         )}
       </div>
@@ -305,35 +300,6 @@ function ScaleTab() {
           <option key={n} value={n} />
         ))}
       </datalist>
-
-      {/* 옵션 */}
-      <div className={s.card}>
-        <label className={s.cardLabel}>옵션</label>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={roundHalfMode} onChange={e => setRoundHalfMode(e.target.checked)} />
-          0.5 단위 반올림 (예: 1.7 → 1.5, 1.9 → 2.0)
-        </label>
-        <label className={s.toggleLabel}>
-          <input type="checkbox" checked={reduceSeasoning} onChange={e => setReduceSeasoning(e.target.checked)} />
-          양념 자동 보정 (인분 늘릴 때만 — 짠맛 방지)
-        </label>
-        {reduceSeasoning && (
-          <div className={s.seasonLevelRow}>
-            {SEASONING_LEVELS.map(lv => (
-              <button
-                key={lv.id}
-                type="button"
-                aria-pressed={seasoningRatio === lv.ratio}
-                className={`${s.seasonLevelBtn} ${seasoningRatio === lv.ratio ? s.seasonLevelActive : ''}`}
-                onClick={() => setSeasoningRatio(lv.ratio)}
-              >
-                <span className={s.seasonLevelLabel}>{lv.label}</span>
-                <span className={s.seasonLevelHint}>{lv.hint}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
 
       {/* 결과 */}
       {scaled.length > 0 ? (
@@ -365,7 +331,7 @@ function ScaleTab() {
                     <span className={s.resultName}>
                       {r.name}
                       {r.note && <small>({r.note})</small>}
-                      {r.seasoningCorrected && <span className={s.seasonBadge}>🌶️ 보정</span>}
+                      {r.seasoningCorrected && <span className={s.seasonBadge}>보정</span>}
                     </span>
                     <span className={s.resultBaseTag}>{r.baseAmount}{baseU?.name ?? r.baseUnit}</span>
                     <span className={s.resultVal}>
@@ -398,6 +364,35 @@ function ScaleTab() {
           <p>위 [빠른 시작] 프리셋으로 즉시 시작하거나 재료명·양·단위를 직접 입력하세요.</p>
         </div>
       )}
+
+      {/* 옵션 — 반올림·양념 보정(결과 뒤, 바꾸면 위 결과에 바로 반영) */}
+      <div className={s.card}>
+        <label className={s.cardLabel}>옵션</label>
+        <label className={s.toggleLabel}>
+          <input type="checkbox" checked={roundHalfMode} onChange={e => setRoundHalfMode(e.target.checked)} />
+          0.5 단위 반올림 (예: 1.7 → 1.5, 1.9 → 2.0)
+        </label>
+        <label className={s.toggleLabel}>
+          <input type="checkbox" checked={reduceSeasoning} onChange={e => setReduceSeasoning(e.target.checked)} />
+          양념 자동 보정 (인분 늘릴 때만 — 짠맛 방지)
+        </label>
+        {reduceSeasoning && (
+          <div className={s.seasonLevelRow}>
+            {SEASONING_LEVELS.map(lv => (
+              <button
+                key={lv.id}
+                type="button"
+                aria-pressed={seasoningRatio === lv.ratio}
+                className={`${s.seasonLevelBtn} ${seasoningRatio === lv.ratio ? s.seasonLevelActive : ''}`}
+                onClick={() => setSeasoningRatio(lv.ratio)}
+              >
+                <span className={s.seasonLevelLabel}>{lv.label}</span>
+                <span className={s.seasonLevelHint}>{lv.hint}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </>
   )
 }
@@ -458,11 +453,11 @@ function ConvertTab() {
 
         {info ? (
           <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
-            ✓ <strong style={{ color: 'var(--text)' }}>{info.name}</strong> 인식됨 — 밀도 {info.gPerMl} g/ml{info.isSeasoning && ' · 🌶️ 양념'}
+            ✓ <strong style={{ color: 'var(--text)' }}>{info.name}</strong> 인식됨 — 밀도 {info.gPerMl} g/ml{info.isSeasoning && ' · 양념'}
           </p>
         ) : (
           <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>
-            ⚠️ 재료 밀도 정보 없음 — 부피 ↔ 무게 변환은 물(1.0 g/ml)로 가정됩니다.
+            재료 밀도 정보 없음 — 부피 ↔ 무게 변환은 물(1.0 g/ml)로 가정됩니다.
           </p>
         )}
       </div>
@@ -492,7 +487,7 @@ function ConvertTab() {
           ) : (
             <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.75, fontFamily: 'var(--font-sans)', margin: 0 }}>
               {isCountUnit
-                ? <>⚠️ <strong style={{ color: 'var(--text)' }}>개·반 개·쪽·단</strong> 같은 개수 단위는 무게·부피로 변환할 수 없습니다. <strong style={{ color: 'var(--text)' }}>g·ml·컵·큰술</strong> 등으로 입력해 주세요.</>
+                ? <><strong style={{ color: 'var(--text)' }}>개·반 개·쪽·단</strong> 같은 개수 단위는 무게·부피로 변환할 수 없습니다. <strong style={{ color: 'var(--text)' }}>g·ml·컵·큰술</strong> 등으로 입력해 주세요.</>
                 : <>변환할 수 있는 결과가 없습니다. 재료명·양·단위를 확인해 주세요.</>}
             </p>
           )}
@@ -699,8 +694,8 @@ function SavedTab({ active }: { active: boolean }) {
             <div>
               <label className={s.subLabel} htmlFor="recipe-form-category">카테고리</label>
               <select id="recipe-form-category" className={s.selectInput} value={category} onChange={e => setCategory(e.target.value)}>
-                {RECIPE_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
-                <option value="custom">📌 기타</option>
+                {RECIPE_CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                <option value="custom">기타</option>
               </select>
             </div>
             <div>
@@ -767,7 +762,7 @@ function SavedTab({ active }: { active: boolean }) {
 
       {recipes.length > 0 && (
         <div className={s.card}>
-          <input className={s.searchInput} type="text" placeholder="🔍 레시피 검색" aria-label="레시피 검색"
+          <input className={s.searchInput} type="text" placeholder="레시피 검색" aria-label="레시피 검색"
             value={searchQ} onChange={e => setSearchQ(e.target.value)} />
         </div>
       )}
@@ -785,7 +780,7 @@ function SavedTab({ active }: { active: boolean }) {
             const cat = RECIPE_CATEGORIES.find(c => c.id === r.category)
             return (
               <div key={r.id} className={s.savedCard}>
-                <div className={s.savedCardTitle}>{r.emoji ?? cat?.emoji ?? '🍴'} {r.title}</div>
+                <div className={s.savedCardTitle}>{r.emoji ? `${r.emoji} ` : ''}{r.title}</div>
                 <div className={s.savedCardMeta}>
                   {cat ? `${cat.name} · ` : ''}{r.basePeople}인분 · {r.ingredients.length}재료 · {new Date(r.updatedAt).toLocaleDateString('ko-KR')}
                 </div>
@@ -840,7 +835,6 @@ function ShoppingTab({ active }: { active: boolean }) {
     RECIPE_PRESETS.map(p => ({
       id: 'preset-' + p.id,
       title: p.name,
-      emoji: p.emoji,
       category: p.category,
       basePeople: p.basePeople,
       ingredients: p.ingredients.map(i => ({ id: 'pi-' + i.name, name: i.name, amount: i.amount, unit: i.unit, note: i.note })),
@@ -850,8 +844,8 @@ function ShoppingTab({ active }: { active: boolean }) {
     })), [])
 
   const recipeChoices = useMemo(() => {
-    const my = allRecipes.map(r => ({ value: r.id, label: `${r.emoji ?? '🍴'} ${r.title} (내 레시피, ${r.basePeople}인분)` }))
-    const presets = presetSavedAsRecipe.map(r => ({ value: r.id, label: `${r.emoji} ${r.title} (프리셋, ${r.basePeople}인분)` }))
+    const my = allRecipes.map(r => ({ value: r.id, label: `${r.title} (내 레시피, ${r.basePeople}인분)` }))
+    const presets = presetSavedAsRecipe.map(r => ({ value: r.id, label: `${r.title} (프리셋, ${r.basePeople}인분)` }))
     return [...my, ...presets]
   }, [allRecipes, presetSavedAsRecipe])
 
@@ -930,7 +924,7 @@ function ShoppingTab({ active }: { active: boolean }) {
           <div className={s.shopEntries}>
             {entries.map((e, i) => (
               <div key={i} className={s.shopEntry}>
-                <span><strong>{e.recipe.emoji ?? '🍴'} {e.recipe.title}</strong></span>
+                <span><strong>{e.recipe.title}</strong></span>
                 <span className={s.shopEntryPeople}>{e.people}인분</span>
                 <button className={s.removeBtn} onClick={() => handleRemove(i)} aria-label="제거">×</button>
               </div>
@@ -960,7 +954,7 @@ function ShoppingTab({ active }: { active: boolean }) {
           </label>
           {groups.map(g => (
             <div key={g.group} className={s.shopGroup}>
-              <div className={s.shopGroupTitle}>{g.emoji} {g.label} ({g.items.length})</div>
+              <div className={s.shopGroupTitle}>{g.label} ({g.items.length})</div>
               <div className={s.shopList}>
                 {g.items.map((it, idx) => {
                   const key = `${it.name}::${it.unit}`
@@ -988,7 +982,7 @@ function ShoppingTab({ active }: { active: boolean }) {
             </div>
           ))}
           <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.6 }}>
-            ⚠️ 같은 재료라도 단위가 다르면(g vs ml) 합산되지 않습니다. 같은 단위로 입력하면 자동 합산됩니다.
+            같은 재료라도 단위가 다르면(g vs ml) 합산되지 않습니다. 같은 단위로 입력하면 자동 합산됩니다.
           </p>
         </div>
       )}

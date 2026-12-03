@@ -18,6 +18,7 @@ import {
   type RGB, type HSL,
 } from './colorUtils'
 import { TAILWIND_COLORS, BRAND_COLORS, GRADIENT_PRESETS } from './tailwindColors'
+import ResultBand from '@/components/ResultBand'
 
 /* ───────── 타입 ───────── */
 type Tab = 'convert' | 'a11y' | 'palette' | 'css' | 'gradient' | 'extract'
@@ -501,7 +502,21 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
         </div>
       </div>
 
-      {/* 미리보기 */}
+      {/* 대비비 결과 */}
+      <ResultBand>
+        <div className={`${styles.contrastHero} ui-receipt`} role="status">
+          <div className={styles.contrastValue}
+            style={{ color: grade.level === 'AAA' || grade.level === 'AA' ? 'var(--success)' : grade.level === 'AA Large' ? 'var(--warning)' : 'var(--danger)' }}>
+            <RollingNumber value={fmtRatio(ratio)} /> : 1
+          </div>
+          <div className={styles.contrastLabel}>WCAG 대비비 — 등급 {grade.level}</div>
+          <p style={{ marginTop: 12, fontSize: 15, color: interpretation.color, lineHeight: 1.6 }}>
+            {interpretation.msg}
+          </p>
+        </div>
+      </ResultBand>
+
+      {/* 미리보기 — 대비비 결과 바로 아래(입력 → 결과 사이를 비움) */}
       <div className={styles.card}>
         <label className={styles.cardLabel}>실제 미리보기</label>
         <div className={styles.a11yPreview} style={{ background: bgHex, color: textHex }}>
@@ -509,18 +524,6 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
           <div className={styles.a11yPreviewBody}>본문 텍스트 16px — 가독성 확인용 한글 샘플 ABC 123 가나다 라마바</div>
           <div className={styles.a11yPreviewSmall}>작은 텍스트 13px — 캡션이나 부가 정보에 사용되는 작은 글씨</div>
         </div>
-      </div>
-
-      {/* 대비비 결과 */}
-      <div className={`${styles.contrastHero} ui-receipt`} role="status">
-        <div className={styles.contrastValue}
-          style={{ color: grade.level === 'AAA' || grade.level === 'AA' ? 'var(--success)' : grade.level === 'AA Large' ? 'var(--warning)' : 'var(--danger)' }}>
-          <RollingNumber value={fmtRatio(ratio)} /> : 1
-        </div>
-        <div className={styles.contrastLabel}>WCAG 대비비 — 등급 {grade.level}</div>
-        <p style={{ marginTop: 12, fontSize: 15, color: interpretation.color, lineHeight: 1.6 }}>
-          {interpretation.msg}
-        </p>
       </div>
 
       {/* 등급 표 */}
@@ -717,30 +720,30 @@ function PaletteTab({ hex, setHex, copiedKey, copy }: PaletteTabProps) {
           <HexDraftInput className={styles.hexInput} label="기준 색상 코드"
             value={hex} onCommit={setHex} />
         </div>
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>팔레트 유형</label>
-        <div className={styles.paletteTypeGrid}>
-          {([
-            ['tailwind',        '🎨', 'Tailwind 스케일', '11단계'],
-            ['complementary',   '⚖️', '보색',           '180°'],
-            ['analogous',       '🌊', '유사색',         '±30°'],
-            ['triadic',         '🔺', '삼각',           '120°'],
-            ['tetradic',        '🟦', '사각',           '90°'],
-            ['splitComplement', '✂️', '분할 보색',      '+150°'],
-            ['monochromatic',   '🌗', '단색 (명도)',    '5단계'],
-            ['shades',          '💧', '톤 (채도)',      '5단계'],
-          ] as [PaletteType, string, string, string][]).map(([key, icon, label, hint]) => (
-            <button key={key} type="button"
-              aria-pressed={type === key}
-              className={`${styles.paletteTypeBtn} ${type === key ? styles.paletteTypeActive : ''}`}
-              onClick={() => setType(key)}>
-              <small>{icon}</small>
-              <div>{label}</div>
-              <div style={{ fontSize: 13, opacity: 0.7, marginTop: 2 }}>{hint}</div>
-            </button>
-          ))}
+        {/* 팔레트 유형 — 같은 카드, 구분선 아래 */}
+        <div className={styles.sec}>
+          <label className={styles.cardLabel}>팔레트 유형</label>
+          <div className={styles.paletteTypeGrid}>
+            {([
+              ['tailwind',        'Tailwind',       '11단계'],  // 결과 카드 이름 'Tailwind 11단계'와 같게 — 360px 두 칸에서 한 줄
+              ['complementary',   '보색',           '180°'],
+              ['analogous',       '유사색',         '±30°'],
+              ['triadic',         '삼각',           '120°'],
+              ['tetradic',        '사각',           '90°'],
+              ['splitComplement', '분할 보색',      '+150°'],
+              ['monochromatic',   '단색 (명도)',    '5단계'],
+              ['shades',          '톤 (채도)',      '5단계'],
+            ] as [PaletteType, string, string][]).map(([key, label, hint]) => (
+              <button key={key} type="button"
+                aria-pressed={type === key}
+                className={`${styles.paletteTypeBtn} ${type === key ? styles.paletteTypeActive : ''}`}
+                onClick={() => setType(key)}>
+                <span className={styles.ptLabel}>{label}</span>{' '}
+                <span className={styles.ptHint}>{hint}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -917,18 +920,19 @@ function CssTab({ hex, setHex, copiedKey, copy }: CssTabProps) {
         <input id="color-css-prefix" className={styles.colorNameInput} type="text"
           value={colorNameRaw} onChange={e => setColorNameRaw(e.target.value.replace(/[^a-zA-Z0-9-]/g, ''))}
           placeholder="primary" maxLength={20} />
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>
-          기준 색상
-          <span className={styles.cardLabelHint}>{hex.toUpperCase()}</span>
-        </label>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <input className={styles.colorPicker} type="color" aria-label="기준 색상 선택"
-            value={hex} onChange={e => setHex(e.target.value.toUpperCase())} />
-          <HexDraftInput className={styles.hexInput} label="기준 색상 코드"
-            value={hex} onCommit={setHex} />
+        {/* 기준 색상 — 같은 카드, 구분선 아래 */}
+        <div className={styles.sec}>
+          <label className={styles.cardLabel}>
+            기준 색상
+            <span className={styles.cardLabelHint}>{hex.toUpperCase()}</span>
+          </label>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            <input className={styles.colorPicker} type="color" aria-label="기준 색상 선택"
+              value={hex} onChange={e => setHex(e.target.value.toUpperCase())} />
+            <HexDraftInput className={styles.hexInput} label="기준 색상 코드"
+              value={hex} onCommit={setHex} />
+          </div>
         </div>
       </div>
 
@@ -1105,22 +1109,23 @@ background: conic-gradient(from 0deg, ${stopStr});`
             </button>
           ))}
         </div>
-      </div>
 
-      {(type === 'linear' || type === 'conic') && (
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="color-f2">
-            각도
-            <span className={styles.cardLabelHint}>{angle}°</span>
-          </label>
-          <div className={styles.gradAngleRow}>
-            <span style={{ fontSize: 13, color: 'var(--muted)' }}>0°</span>
-            <input id="color-f2" className={styles.gradAngleSlider} type="range" min={0} max={360}
-              value={angle} onChange={e => setAngle(parseInt(e.target.value))} />
-            <span className={styles.gradAngleValue}>{angle}°</span>
+        {/* 각도 — 종류와 같은 카드, 구분선 아래 (직선·원뿔만) */}
+        {(type === 'linear' || type === 'conic') && (
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="color-f2">
+              각도
+              <span className={styles.cardLabelHint}>{angle}°</span>
+            </label>
+            <div className={styles.gradAngleRow}>
+              <span style={{ fontSize: 13, color: 'var(--muted)' }}>0°</span>
+              <input id="color-f2" className={styles.gradAngleSlider} type="range" min={0} max={360}
+                value={angle} onChange={e => setAngle(parseInt(e.target.value))} />
+              <span className={styles.gradAngleValue}>{angle}°</span>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className={styles.card}>
         <label className={styles.cardLabel}>
@@ -1331,7 +1336,6 @@ function ExtractTab({ copiedKey, copy }: { copiedKey: string | null; copy: (k: s
           onDragOver={e => { e.preventDefault(); setDragActive(true) }}
           onDragLeave={() => setDragActive(false)}
           onDrop={onDrop}>
-          <div className={styles.dropAreaIcon}>🖼️</div>
           <div className={styles.dropAreaText}>이미지를 드래그하거나 클릭해 업로드</div>
           <div className={styles.dropAreaHint}>JPG · PNG · WebP — 최대 5MB</div>
           <input ref={fileRef} type="file" accept="image/*" hidden

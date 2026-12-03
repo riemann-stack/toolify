@@ -34,6 +34,8 @@ export default function ViscosityClient() {
   const [input, setInput] = useState('10')
   const [density, setDensity] = useState('0.87')
   const [tempRef, setTempRef] = useState<TempRef>('100')
+  // 밀도 빠른 선택에서 고른 유체(화면 표시용) — 같은 밀도(우유·바닷물 1.03)가 둘이라 고른 쪽을 기억
+  const [pickedFluid, setPickedFluid] = useState('')
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -70,6 +72,34 @@ export default function ViscosityClient() {
   const saeMatches = useMemo(() => result && tempRef === '100' ? matchSae(result.cst) : [], [result, tempRef])
   const isoMatch = useMemo(() => result && tempRef === '40' ? matchIsoVg(result.cst) : null, [result, tempRef])
 
+  const rhoNow = parseFloat(density)
+  const fluidSel = (DENSITY_PRESETS.find((p) => p.id === pickedFluid && p.rho === rhoNow)
+    ?? DENSITY_PRESETS.find((p) => p.rho === rhoNow))?.id ?? ''
+
+  // 측정 온도 — 4개 단위 환산에는 쓰이지 않고 아래 SAE J300·ISO VG 등급 매칭만 바꾸므로 그 카드 맨 위에 둔다
+  const tempToggle = (
+    <div className={s.tempRow}>
+      <span className={s.tempLabel} id="viscosity-temp-label">측정 온도</span>
+      <div className={s.tempToggle} role="group" aria-labelledby="viscosity-temp-label">
+        <button type="button"
+          aria-pressed={tempRef === '40'}
+          className={`${s.tempBtn} ${tempRef === '40' ? s.tempBtnActive : ''}`}
+          onClick={() => setTempRef('40')}>
+          @ 40°C <small>ISO VG</small>
+        </button>
+        <button type="button"
+          aria-pressed={tempRef === '100'}
+          className={`${s.tempBtn} ${tempRef === '100' ? s.tempBtnActive : ''}`}
+          onClick={() => setTempRef('100')}>
+          @ 100°C <small>SAE J300</small>
+        </button>
+      </div>
+      <span className={s.tempHint}>
+        엔진오일 등급은 100°C, 산업용 윤활유는 40°C 기준
+      </span>
+    </div>
+  )
+
   const fmt = (n: number, scaleId: Scale): string => {
     if (!isFinite(n) || n <= 0) return '—'
     if (scaleId === 'pas') return n < 0.001 ? n.toExponential(2) : n.toFixed(4)
@@ -98,117 +128,103 @@ export default function ViscosityClient() {
         SUS 환산은 ASTM D2161 공식 계산식(100°F 기준), SAE J300·ISO 3448은 표준 규격 기반입니다. 점도는 <strong>온도에 매우 민감</strong>해 측정 온도(@40°C·@100°C)가 다르면 직접 비교 불가. cP ↔ cSt 환산에 사용하는 밀도도 시료 온도에 따라 변하므로 ±5% 오차가 흔합니다.
       </Disclaimer>
 
-      {/* 스케일 선택 */}
+      {/* 스케일 + 값·밀도 — 카드 한 장(구역 둘). 점도 종류(절대·동·시간)는 고른 스케일 설명 줄·결과 카드에 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>1. 입력 스케일</span>
-        <div className={s.scaleGrid}>
+        <span className={s.cardLabel} id="viscosity-scale-label">1. 입력 스케일</span>
+        <div className={s.scaleGrid} role="group" aria-labelledby="viscosity-scale-label">
           {SCALES.map((sc) => (
             <button key={sc.id} type="button"
               aria-pressed={scale === sc.id}
+              aria-label={`${sc.name} (${sc.type === 'dynamic' ? '절대점도' : sc.type === 'kinematic' ? '동점도' : '시간'})`}
               className={`${s.scaleBtn} ${scale === sc.id ? s.scaleBtnActive : ''}`}
               onClick={() => setScale(sc.id)}>
-              <span className={s.scaleName}>{sc.name}</span>
-              <span className={s.scaleType}>{sc.type === 'dynamic' ? '절대' : sc.type === 'kinematic' ? '동' : '시간'}</span>
+              {sc.name}
             </button>
           ))}
         </div>
         <p className={s.scaleDesc}>
           <strong className={s.accent}>{SCALES.find(x => x.id === scale)?.fullName}</strong> — {SCALES.find(x => x.id === scale)?.desc}
         </p>
-      </div>
 
-      {/* 값 + 밀도 + 온도 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 값 · 밀도 · 측정 온도</span>
-        <div className={s.inputGrid}>
-          <div className={s.inputField}>
-            <label className={s.fieldLabel} htmlFor="viscosity-f1">점도 값</label>
-            <div className={s.inputRow}>
-              <input id="viscosity-f1"
-                type="number"
-                inputMode="decimal"
-                step="0.01"
-                min={0}
-                className={s.input}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-              />
-              <span className={s.unit}>{SCALES.find(x => x.id === scale)?.unit}</span>
+        <div className={s.sec}>
+          <span className={s.cardLabel}>2. 값 · 밀도</span>
+          <div className={s.inputGrid}>
+            <div className={s.inputField}>
+              <label className={s.fieldLabel} htmlFor="viscosity-f1">점도 값</label>
+              <div className={s.inputRow}>
+                <input id="viscosity-f1"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min={0}
+                  className={s.input}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                />
+                <span className={s.unit}>{SCALES.find(x => x.id === scale)?.unit}</span>
+              </div>
+            </div>
+            <div className={s.inputField}>
+              <label className={s.fieldLabel} htmlFor="viscosity-cm">밀도 ρ (g/cm³)</label>
+              <div className={s.inputRow}>
+                <input id="viscosity-cm"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min={0.5}
+                  max={2.0}
+                  className={s.input}
+                  value={density}
+                  onChange={(e) => setDensity(e.target.value)}
+                />
+                <span className={s.unit}>g/cm³</span>
+              </div>
             </div>
           </div>
-          <div className={s.inputField}>
-            <label className={s.fieldLabel} htmlFor="viscosity-cm">밀도 ρ (g/cm³)</label>
-            <div className={s.inputRow}>
-              <input id="viscosity-cm"
-                type="number"
-                inputMode="decimal"
-                step="0.01"
-                min={0.5}
-                max={2.0}
-                className={s.input}
-                value={density}
-                onChange={(e) => setDensity(e.target.value)}
-              />
-              <span className={s.unit}>g/cm³</span>
-            </div>
-            <div className={s.densityPresets}>
-              {DENSITY_PRESETS.map((p) => (
-                <button key={p.id} type="button"
-                  aria-pressed={parseFloat(density) === p.rho}
-                  className={`${s.densityBtn} ${parseFloat(density) === p.rho ? s.densityBtnActive : ''}`}
-                  onClick={() => setDensity(String(p.rho))}
-                  title={p.temp ?? ''}>
-                  {p.label} <small>{p.rho}</small>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
 
-        <div className={s.tempRow}>
-          <span className={s.tempLabel}>측정 온도</span>
-          <div className={s.tempToggle}>
-            <button type="button"
-              aria-pressed={tempRef === '40'}
-              className={`${s.tempBtn} ${tempRef === '40' ? s.tempBtnActive : ''}`}
-              onClick={() => setTempRef('40')}>
-              @ 40°C <small>ISO VG</small>
-            </button>
-            <button type="button"
-              aria-pressed={tempRef === '100'}
-              className={`${s.tempBtn} ${tempRef === '100' ? s.tempBtnActive : ''}`}
-              onClick={() => setTempRef('100')}>
-              @ 100°C <small>SAE J300</small>
-            </button>
-          </div>
-          <span className={s.tempHint}>
-            엔진오일 등급은 100°C, 산업용 윤활유는 40°C 기준
-          </span>
-        </div>
-
-        {susBelowRange && (
-          <p className={s.warnNote}>
-            ⚠️ SUS는 <strong>32.0초부터 정의</strong>됩니다(ASTM D2161 측정 하한 = 1.81 cSt). 32 미만 값은 환산할 수 없습니다.
-          </p>
-        )}
-        {rhoOutOfRange && (
-          <p className={s.warnNote}>
-            ⚠️ 밀도가 일반 액체 범위(0.5~2.0 g/cm³)를 벗어났습니다 — 입력값 그대로 계산하지만 cP↔cSt 결과를 확인하세요.
-          </p>
-        )}
-
-        <div className={s.presetRow}>
-          {PRESETS.map((p, i) => (
-            <button key={i} type="button"
-              className={s.presetBtn}
-              onClick={() => {
-                setScale(p.scale); setInput(String(p.value))
-                if (p.temp) setTempRef(p.temp)
-                if (p.density !== undefined) setDensity(String(p.density))
+          {/* 밀도 빠른 선택 — 칩 9개(휴대폰 3~4줄) → 고르기 칸 한 줄 */}
+          <div className={s.densityRow}>
+            <label className={s.fieldLabel} htmlFor="viscosity-fluid">밀도 빠른 선택</label>
+            <select id="viscosity-fluid"
+              className={s.densitySelect}
+              value={fluidSel}
+              onChange={(e) => {
+                const p = DENSITY_PRESETS.find((x) => x.id === e.target.value)
+                if (!p) return
+                setPickedFluid(p.id)
+                setDensity(String(p.rho))
               }}>
-              {p.label}
-            </button>
-          ))}
+              <option value="" disabled>직접 입력</option>
+              {DENSITY_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>{p.label} {p.rho}{p.temp ? ` (${p.temp})` : ''}</option>
+              ))}
+            </select>
+          </div>
+
+          {susBelowRange && (
+            <p className={s.warnNote}>
+              SUS는 <strong>32.0초부터 정의</strong>됩니다(ASTM D2161 측정 하한 = 1.81 cSt). 32 미만 값은 환산할 수 없습니다.
+            </p>
+          )}
+          {rhoOutOfRange && (
+            <p className={s.warnNote}>
+              밀도가 일반 액체 범위(0.5~2.0 g/cm³)를 벗어났습니다 — 입력값 그대로 계산하지만 cP↔cSt 결과를 확인하세요.
+            </p>
+          )}
+
+          <div className={s.presetRow}>
+            {PRESETS.map((p, i) => (
+              <button key={i} type="button"
+                className={s.presetBtn}
+                onClick={() => {
+                  setScale(p.scale); setInput(String(p.value))
+                  if (p.temp) setTempRef(p.temp)
+                  if (p.density !== undefined) setDensity(String(p.density))
+                }}>
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -250,6 +266,7 @@ export default function ViscosityClient() {
       {/* SAE J300 매칭 */}
       {tempRef === '100' && result && valid && (
         <div className={s.card}>
+          {tempToggle}
           <span className={s.cardLabel}>
             SAE J300 엔진오일 등급 매칭
             <span className={s.cardHint}>{result.cst.toFixed(2)} cSt @100°C 기준</span>
@@ -291,6 +308,7 @@ export default function ViscosityClient() {
       {/* ISO VG 매칭 */}
       {tempRef === '40' && result && valid && (
         <div className={s.card}>
+          {tempToggle}
           <span className={s.cardLabel}>
             ISO VG (3448) 산업 윤활유 등급
             <span className={s.cardHint}>{result.cst.toFixed(2)} cSt @40°C 기준</span>
@@ -341,7 +359,7 @@ export default function ViscosityClient() {
           ))}
         </div>
         <p className={s.note}>
-          💡 기어유 75W-90·80W-90·85W-140은 <strong>SAE J306(기어유 점도 분류)</strong> 등급으로, 엔진오일 SAE J300 숫자와 직접 비교할 수 없습니다(기어유 90등급 ≈ 엔진오일 40~50 상당). 위 J300 매칭에 기어유 점도를 넣으면 엔진 등급으로 잘못 매칭됩니다.
+          기어유 75W-90·80W-90·85W-140은 <strong>SAE J306(기어유 점도 분류)</strong> 등급으로, 엔진오일 SAE J300 숫자와 직접 비교할 수 없습니다(기어유 90등급 ≈ 엔진오일 40~50 상당). 위 J300 매칭에 기어유 점도를 넣으면 엔진 등급으로 잘못 매칭됩니다.
         </p>
       </div>
 
@@ -351,7 +369,6 @@ export default function ViscosityClient() {
         <div className={s.fluidList}>
           {FLUID_ANCHORS.map((f) => (
             <div key={f.name} className={s.fluidRow}>
-              <span className={s.fluidEmoji}>{f.emoji}</span>
               <span className={s.fluidName}>{f.name}</span>
               <span className={s.fluidCp}>{f.cp}</span>
               <span className={s.fluidTemp}>{f.temp ?? ''}</span>
@@ -360,7 +377,7 @@ export default function ViscosityClient() {
           ))}
         </div>
         <p className={s.note}>
-          💡 공기(0.018 cP)에서 꿀(~10,000 cP)까지 약 <strong>55만 배</strong> 차이입니다. 케첩·땅콩버터처럼 전단속도에 따라 점도가 변하는 <strong>비뉴턴 유체</strong>를 포함한 전체 목록은 아래 <strong>일상 유체 점도 한눈에</strong> 표에 있습니다.
+          공기(0.018 cP)에서 꿀(~10,000 cP)까지 약 <strong>55만 배</strong> 차이입니다. 케첩·땅콩버터처럼 전단속도에 따라 점도가 변하는 <strong>비뉴턴 유체</strong>를 포함한 전체 목록은 아래 <strong>일상 유체 점도 한눈에</strong> 표에 있습니다.
         </p>
       </div>
     </div>

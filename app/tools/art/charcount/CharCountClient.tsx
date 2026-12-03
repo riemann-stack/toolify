@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import s from '../../dev/dev.module.css'
+import cc from './charcount.module.css'
 import {
   twitterCount, reverseText, countSentences, fmtMin,
   eucKrBytes as eucKrCount, utf8Bytes, utf16Bytes, graphemes, countFor,
@@ -32,6 +33,10 @@ function isSpace(ch: string): boolean {
 }
 
 const fmt = (v: number) => v.toLocaleString('ko-KR')
+
+/* 'UTF-16'·'EUC-KR' 같은 이름은 하이픈에서 꺾지 않는다(좁은 화면에서 'UTF-' / '16 길이'로 갈리던 것) */
+const keepNames = (t: string) =>
+  t.split(/(UTF-\d+|EUC-KR)/).map((part, i) => (i % 2 ? <span key={i} className={cc.nb}>{part}</span> : part))
 
 // ─────────────────────────────────────────────
 // 컴포넌트
@@ -207,8 +212,32 @@ export default function CharCountClient() {
     setText(value)
   }
 
+  /* 글 안내(EUC-KR 밖 문자·X 가중치) — 실시간 통계 탭은 그 값(EUC-KR·X 가중치) 바로 아래, 다른 탭은 입력 아래 */
+  const notices = (
+    <>
+      {stats.eucUnsupported.length > 0 && (
+        /* role="status"가 아니라 aria-live — 도구 영역의 status는 주 결과(총 글자수) 하나여야 결과 보기 띠·보관함이 이 경고의 '1개'를 결과로 읽지 않는다 */
+        <p aria-live="polite" aria-atomic="true" className={cc.warn}>
+          EUC-KR로 표현할 수 없는 문자가 <strong>{stats.eucUnsupported.length}개</strong> 있습니다
+          ({[...new Set(stats.eucUnsupported)].slice(0, 8).join(' ')}
+          {new Set(stats.eucUnsupported).size > 8 ? ' …' : ''}).
+          {' '}SMS/LMS는 EUC-KR 기반이라 이모지는 바이트 수에 포함하지 않았습니다 — 실제 발송 시 제거되거나
+          MMS로 전환될 수 있으니 문자 발송 서비스의 안내를 확인하세요.
+        </p>
+      )}
+
+      {(stats.twc.urlCount > 0 || stats.twc.emojiCount > 0) && (
+        <p className={cc.info}>
+          ⓘ X 가중치 {fmt(stats.tw)} / {TWITTER_CONFIG.maxWeightedTweetLength} —
+          {stats.twc.urlCount > 0 && ` URL ${stats.twc.urlCount}개는 실제 길이와 무관하게 각 ${TWITTER_CONFIG.transformedURLLength}자로 계산됩니다.`}
+          {stats.twc.emojiCount > 0 && ` 이모지 ${stats.twc.emojiCount}개는 결합 여부와 무관하게 각 2자입니다.`}
+        </p>
+      )}
+    </>
+  )
+
   return (
-    <div className={s.wrap}>
+    <div className={`${s.wrap} ${cc.root}`}>
       {/* 탭 */}
       <div className={`${s.tabs} ${s.tabsThree}`}>
         <button type="button" aria-pressed={tab === 'count'} className={`${s.tabBtn} ${tab === 'count'     ? s.tabActive : ''}`} onClick={() => setTab('count')}>실시간 통계</button>
@@ -216,59 +245,46 @@ export default function CharCountClient() {
         <button type="button" aria-pressed={tab === 'tools'} className={`${s.tabBtn} ${tab === 'tools'     ? s.tabActive : ''}`} onClick={() => setTab('tools')}>변환·찾기·빈도</button>
       </div>
 
-      {/* 입력 — 모든 탭 공통 */}
-      <div className={s.card}>
+      {/* 입력 — 모든 탭 공통. 실시간 통계 탭은 바로 아래에 총 글자수(목표·저장 설정은 그 뒤) */}
+      <div className={`${s.card} ${cc.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel} htmlFor="cc-text">텍스트 입력</label>
-          {text && <button type="button" className={s.clearBtn} onClick={() => setText('')}>지우기</button>}
+          {text && <button type="button" className={`${s.clearBtn} ${cc.clear}`} onClick={() => setText('')}>지우기</button>}
         </div>
         <textarea
           id="cc-text"
-          className={s.textarea}
+          className={`${s.textarea} ${cc.ta} ${tab === 'count' ? cc.taCount : cc.taOther}`}
           placeholder="여기에 텍스트를 입력하세요..."
           value={text}
           onChange={e => setText(e.target.value)}
           rows={tab === 'count' ? 6 : 8}
         />
+      </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, fontSize: 14, color: 'var(--muted)' }}>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-            <input
-              type="checkbox"
-              checked={saveEnabled}
-              onChange={(e) => setSaveEnabled(e.target.checked)}
-            />
-            <span>이 브라우저에 자동 저장</span>
-          </label>
-          <span>
-            — 입력한 글은 <strong>이 기기의 브라우저 저장소</strong>에만 남고 서버로 전송되지 않습니다.
-            자기소개서처럼 민감한 글을 공용 PC에서 다룬다면 저장을 끄세요(끄면 저장된 내용도 바로 지워집니다).
-          </span>
+      {/* ─── TAB 1: 실시간 통계 — 핵심 4개 요약(주 결과) ─── */}
+      {tab === 'count' && (
+        <div className={`${s.summaryGrid} ${cc.summary}`}>
+          <div className={`${s.summaryItem} ${s.summaryItemBig}`} role="status">
+            <p className={s.summaryItemLabel}>총 글자수</p>
+            <p className={s.summaryItemNum}>{fmt(stats.len)}</p>
+          </div>
+          <div className={s.summaryItem}>
+            <p className={s.summaryItemLabel}>공백 제외</p>
+            <p className={s.summaryItemNum}>{fmt(stats.lenNoSpace)}</p>
+          </div>
+          <div className={s.summaryItem}>
+            <p className={s.summaryItemLabel}>단어수</p>
+            <p className={s.summaryItemNum}>{fmt(stats.words)}</p>
+          </div>
+          <div className={s.summaryItem}>
+            <p className={s.summaryItemLabel}>UTF-8 바이트</p>
+            <p className={s.summaryItemNum}>{fmt(stats.utf8)}</p>
+          </div>
         </div>
+      )}
 
-        {stats.eucUnsupported.length > 0 && (
-          <p role="status" style={{
-            marginTop: 10, fontSize: 14, lineHeight: 1.75, color: 'var(--text)',
-            background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
-            borderRadius: 'var(--radius-s)', padding: '10px 12px',
-          }}>
-            ⚠️ EUC-KR로 표현할 수 없는 문자가 <strong>{stats.eucUnsupported.length}개</strong> 있습니다
-            ({[...new Set(stats.eucUnsupported)].slice(0, 8).join(' ')}
-            {new Set(stats.eucUnsupported).size > 8 ? ' …' : ''}).
-            {' '}SMS/LMS는 EUC-KR 기반이라 이모지는 바이트 수에 포함하지 않았습니다 — 실제 발송 시 제거되거나
-            MMS로 전환될 수 있으니 문자 발송 서비스의 안내를 확인하세요.
-          </p>
-        )}
-
-        {(stats.twc.urlCount > 0 || stats.twc.emojiCount > 0) && (
-          <p style={{ marginTop: 10, fontSize: 14, color: 'var(--muted)', lineHeight: 1.75 }}>
-            ⓘ X 가중치 {fmt(stats.tw)} / {TWITTER_CONFIG.maxWeightedTweetLength} —
-            {stats.twc.urlCount > 0 && ` URL ${stats.twc.urlCount}개는 실제 길이와 무관하게 각 ${TWITTER_CONFIG.transformedURLLength}자로 계산됩니다.`}
-            {stats.twc.emojiCount > 0 && ` 이모지 ${stats.twc.emojiCount}개는 결합 여부와 무관하게 각 2자입니다.`}
-          </p>
-        )}
-
+      {/* 목표 글자수·자동 저장 — 모든 탭 공통 */}
+      <div className={`${s.card} ${cc.card}`}>
         {/* 목표 글자수 — 실시간 카운트다운 */}
         {(() => {
           const targetN = parseInt(targetLimit, 10)
@@ -276,62 +292,56 @@ export default function CharCountClient() {
           const over = hasTarget && stats.len > targetN
           const pct = hasTarget ? Math.min((stats.len / targetN) * 100, 100) : 0
           return (
-            <div style={{ marginTop: 10 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <label htmlFor="cc-target" style={{ fontSize: 14, color: 'var(--muted)' }}>목표 글자수</label>
+            <>
+              <div className={cc.targetRow}>
+                <label htmlFor="cc-target" className={cc.targetLabel}>목표 글자수</label>
                 <input id="cc-target"
+                  className={cc.targetInput}
                   type="number" inputMode="numeric" min={0} placeholder="예: 500"
                   value={targetLimit}
                   onChange={e => setTargetLimit(e.target.value.replace(/[^\d]/g, ''))}
-                  style={{
-                    width: 110, background: 'var(--bg3)', border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-s)', padding: '7px 10px', fontFamily: 'var(--font-mono)',
-                    fontSize: 15, color: 'var(--text)', textAlign: 'right',
-                  }}
                 />
-                <span style={{ fontSize: 14, color: 'var(--muted)' }}>자 (공백 포함)</span>
-                {hasTarget && (
-                  <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 15, color: over ? 'var(--danger)' : 'var(--accent-ink)' }}>
-                    {over ? `초과 ${fmt(stats.len - targetN)}자` : `남은 ${fmt(targetN - stats.len)}자`}
-                    <span style={{ color: 'var(--muted)', fontWeight: 600, fontSize: 14, marginLeft: 6 }}>{fmt(stats.len)} / {fmt(targetN)}</span>
-                  </span>
-                )}
+                <span className={cc.targetUnit}>자 (공백 포함)</span>
               </div>
               {hasTarget && (
-                <div className={s.progressBar} style={{ marginTop: 8 }}>
-                  <div className={`${s.progressFill} ${over ? s.progressOver : ''}`} style={{ width: `${pct}%` }} />
+                <div className={cc.targetProg}>
+                  <div className={`${s.progressBar} ${cc.bar}`}>
+                    <div className={`${s.progressFill} ${over ? s.progressOver : ''}`} style={{ width: `${pct}%` }} />
+                  </div>
+                  <span className={`${cc.left} ${over ? cc.leftOver : ''}`}>
+                    {over ? `초과 ${fmt(stats.len - targetN)}자` : `남은 ${fmt(targetN - stats.len)}자`}
+                    <span className={cc.leftSub}>{fmt(stats.len)} / {fmt(targetN)}</span>
+                  </span>
                 </div>
               )}
-            </div>
+            </>
           )
         })()}
+
+        <div className={cc.save}>
+          <label className={cc.saveLabel}>
+            <input
+              type="checkbox"
+              checked={saveEnabled}
+              onChange={(e) => setSaveEnabled(e.target.checked)}
+              aria-describedby="cc-save-note"
+            />
+            <span>이 브라우저에 자동 저장</span>
+          </label>
+          <p id="cc-save-note" className={cc.saveNote}>
+            입력한 글은 <strong>이 기기의 브라우저 저장소</strong>에만 남고 서버로 전송되지 않습니다.
+            자기소개서처럼 민감한 글을 공용 PC에서 다룬다면 저장을 끄세요(끄면 저장된 내용도 바로 지워집니다).
+          </p>
+        </div>
       </div>
 
-      {/* ─── TAB 1: 실시간 통계 ─── */}
+      {tab !== 'count' && notices}
+
+      {/* ─── TAB 1: 실시간 통계 — 나머지 ─── */}
       {tab === 'count' && (
         <>
-          {/* 핵심 4개 요약 */}
-          <div className={s.summaryGrid}>
-            <div className={`${s.summaryItem} ${s.summaryItemBig}`} role="status">
-              <p className={s.summaryItemLabel}>총 글자수</p>
-              <p className={s.summaryItemNum}>{fmt(stats.len)}</p>
-            </div>
-            <div className={s.summaryItem}>
-              <p className={s.summaryItemLabel}>공백 제외</p>
-              <p className={s.summaryItemNum}>{fmt(stats.lenNoSpace)}</p>
-            </div>
-            <div className={s.summaryItem}>
-              <p className={s.summaryItemLabel}>단어수</p>
-              <p className={s.summaryItemNum}>{fmt(stats.words)}</p>
-            </div>
-            <div className={s.summaryItem}>
-              <p className={s.summaryItemLabel}>UTF-8 바이트</p>
-              <p className={s.summaryItemNum}>{fmt(stats.utf8)}</p>
-            </div>
-          </div>
-
-          {/* 6개 부가 통계 */}
-          <div className={s.statsGrid6}>
+          {/* 부가 통계 7칸 */}
+          <div className={`${s.statsGrid6} ${cc.stats7}`}>
             <div className={s.miniStat}><p className={s.miniStatLabel}>줄수</p>          <p className={s.miniStatValue}>{fmt(stats.lines)}</p></div>
             <div className={s.miniStat}><p className={s.miniStatLabel}>문장수</p>        <p className={s.miniStatValue}>{fmt(stats.sentences)}</p></div>
             <div className={s.miniStat}><p className={s.miniStatLabel}>단락수</p>        <p className={s.miniStatValue}>{fmt(stats.paragraphs)}</p></div>
@@ -341,8 +351,10 @@ export default function CharCountClient() {
             <div className={s.miniStat}><p className={s.miniStatLabel}>그래핌(눈에 보이는 글자)</p><p className={s.miniStatValue}>{fmt(stats.graphemeCount)}</p></div>
           </div>
 
+          {notices}
+
           {/* 문자 종류별 분석 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${cc.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>문자 종류별 분석</label>
             </div>
@@ -350,14 +362,14 @@ export default function CharCountClient() {
               <div className={s.miniStat}><p className={s.miniStatLabel}>한글</p>     <p className={s.miniStatValue}>{fmt(stats.hangul)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>영문</p>     <p className={s.miniStatValue}>{fmt(stats.latin)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>숫자</p>     <p className={s.miniStatValue}>{fmt(stats.digit)}</p></div>
-              <div className={s.miniStat}><p className={s.miniStatLabel}>·  특수</p>     <p className={s.miniStatValue}>{fmt(stats.special)}</p></div>
+              <div className={s.miniStat}><p className={s.miniStatLabel}>특수</p>     <p className={s.miniStatValue}>{fmt(stats.special)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>한자</p>     <p className={s.miniStatValue}>{fmt(stats.cjk)}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>이모지</p>   <p className={s.miniStatValue}>{fmt(stats.emoji)}</p></div>
             </div>
           </div>
 
           {/* 원고지·읽기·말하기 시간 + 추출 */}
-          <div className={s.statsGrid4}>
+          <div className={`${s.statsGrid4} ${cc.stats6}`}>
             <div className={s.miniStat}><p className={s.miniStatLabel}>원고지(200자)</p> <p className={s.miniStatValue}>{fmt(stats.manuscript200)}매</p></div>
             <div className={s.miniStat}><p className={s.miniStatLabel}>묵독 시간</p>     <p className={s.miniStatValue}>{fmtMin(stats.readingMin)}</p></div>
             <div className={s.miniStat}><p className={s.miniStatLabel}>발화 시간</p>     <p className={s.miniStatValue}>{fmtMin(stats.speakingMin)}</p></div>
@@ -374,7 +386,7 @@ export default function CharCountClient() {
 
       {/* ─── TAB 2: 플랫폼별 제한 ─── */}
       {tab === 'platforms' && (
-        <div className={s.card}>
+        <div className={`${s.card} ${cc.card}`}>
           {PLATFORM_GROUPS.map((g, gi) => (
             <div key={gi}>
               <p className={s.platformGroupTitle}>{g.group}</p>
@@ -385,7 +397,7 @@ export default function CharCountClient() {
                   const over = cur > p.limit
                   return (
                     <div key={p.name} className={s.limitRow}>
-                      <div className={s.limitMeta}>
+                      <div className={`${s.limitMeta} ${cc.meta}`}>
                         <span className={s.limitName}>
                           {p.name}
                           <span
@@ -400,11 +412,11 @@ export default function CharCountClient() {
                             {p.tier === 'official' ? '공식' : p.tier === 'community' ? '통용값' : '프리셋'}
                           </span>
                           <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 6 }}>
-                            · {METHOD_LABEL[p.method]}
+                            · {keepNames(METHOD_LABEL[p.method])}
                           </span>
-                          {p.note && <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 6 }}>· {p.note}</span>}
+                          {p.note && <span style={{ color: 'var(--muted)', fontSize: 13, marginLeft: 6 }}>· {keepNames(p.note)}</span>}
                         </span>
-                        <span className={`${s.limitCount} ${over ? s.limitOver : ''}`}>
+                        <span className={`${s.limitCount} ${cc.count} ${over ? s.limitOver : ''}`}>
                           {fmt(cur)} / {fmt(p.limit)}{p.method.endsWith('Bytes') ? 'B' : ''}
                         </span>
                       </div>
@@ -439,7 +451,7 @@ export default function CharCountClient() {
         <>
           {/* 대소문자·케이스 변환 */}
           {conversions && (
-            <div className={s.card}>
+            <div className={`${s.card} ${cc.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>케이스 변환 (클릭 시 입력 텍스트에 적용)</label>
               </div>
@@ -458,7 +470,7 @@ export default function CharCountClient() {
 
           {/* 줄 정리 도구 */}
           {conversions && (
-            <div className={s.card}>
+            <div className={`${s.card} ${cc.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>줄 정리 (클릭 시 입력 텍스트에 적용)</label>
               </div>
@@ -472,7 +484,7 @@ export default function CharCountClient() {
           )}
 
           {/* 찾기 / 바꾸기 */}
-          <div className={s.card}>
+          <div className={`${s.card} ${cc.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel}>찾기·바꾸기</label>
               {findReplaceResult && (
@@ -523,7 +535,7 @@ export default function CharCountClient() {
 
           {/* 빈도 분석 */}
           {freqTop.length > 0 && (
-            <div className={s.card}>
+            <div className={`${s.card} ${cc.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>가장 많이 쓰인 글자 Top 10</label>
               </div>

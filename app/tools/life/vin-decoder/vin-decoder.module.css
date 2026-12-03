@@ -57,12 +57,15 @@
   color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px 6px; text-decoration: underline;
 }
 .sampleRow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+/* 예시 칩 40px + 위아래 2px 누름 영역(줄 사이 6px라 겹치지 않음) */
 .sampleBtn {
+  position: relative;
   appearance: none; -webkit-appearance: none;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-pill);
   padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--muted);
-  cursor: pointer; font-family: var(--font-mono); min-height: 34px;
+  cursor: pointer; font-family: var(--font-mono); min-height: 40px;
 }
+.sampleBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) { .sampleBtn:hover { border-color: var(--accent); color: var(--text); } }
 
 /* ── 경고 ── */
@@ -102,7 +105,7 @@
 /* ── 결과 카드 ── */
 .resultList { display: flex; flex-direction: column; gap: 10px; }
 .resRow {
-  display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start;
+  display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 16px;
 }
 .resIcon { font-size: 20px; line-height: 1.2; }

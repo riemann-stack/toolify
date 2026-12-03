@@ -15,15 +15,24 @@
 }
 .cardHint { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
 
+/* 입력 카드 한 장 (휴대폰 입력 줄이기) */
+.inCard .cardLabel { margin-bottom: 10px; }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 700; }
+@media (max-width: 480px) { .inCard { padding: 16px 14px; } }
+
 /* 과일 선택 */
 .fruitGrid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 480px) { .fruitGrid { grid-template-columns: repeat(4, 1fr); } }
 .fruitBtn {
-  padding: 10px 4px;
+  position: relative;
+  min-height: 40px;
+  padding: 6px 2px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -34,13 +43,16 @@
   font-family: var(--font-sans);
   transition: all 0.15s;
 }
+.fruitBtn::after { content: ''; position: absolute; inset: -2px 0; }
 @media (hover: hover) { .fruitBtn:hover { border-color: var(--border-hover); } }
 .fruitActive {
   background: rgba(217,119,6,0.15);
   border-color: var(--amber-600);
   color: var(--amber-600);
+  box-shadow: inset 0 0 0 1px var(--amber-600);
 }
-.prepNote { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
+@media (max-width: 400px) { .fruitBtn { font-size: 14px; } }
+.prepNote { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
 .prepNote strong { color: var(--text); }
 .season { color: var(--amber-600); font-weight: 600; }
 
@@ -56,26 +68,35 @@
 .numInput::-webkit-inner-spin-button, .numInput::-webkit-outer-spin-button { -webkit-appearance: none; }
 .unit { font-size: 16px; font-weight: 700; color: var(--muted); font-family: var(--font-sans); flex-shrink: 0; }
 
-.quickRow { display: flex; gap: 6px; margin-top: 10px; }
+/* 무게: 입력칸 + 빠른 값 4칸 한 줄 */
+.weightRow { display: flex; align-items: center; gap: 8px; }
+.weightRow .inputRow { flex: 1 1 0; min-width: 96px; gap: 6px; }
+.quickRow { display: grid; grid-template-columns: repeat(4, minmax(42px, 52px)); gap: 4px; }
 .quickBtn {
-  flex: 1; padding: 8px 4px; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: var(--radius-s); font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer;
-  font-family: var(--font-sans); transition: all 0.15s;
+  position: relative; min-height: 44px; padding: 0 2px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-s); font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer;
+  font-family: var(--font-sans); transition: all 0.15s; white-space: nowrap;
 }
-.quickActive { background: rgba(217,119,6,0.15); border-color: var(--amber-600); color: var(--amber-600); }
+.quickActive { background: rgba(217,119,6,0.15); border-color: var(--amber-600); color: var(--amber-600); box-shadow: inset 0 0 0 1px var(--amber-600); }
 
 /* 비율 */
-.ratioRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ratioRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .ratioBtn {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 10px 4px; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; cursor: pointer; transition: all 0.15s;
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 6px 4px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
-.ratioActive { background: rgba(217,119,6,0.15); border-color: var(--amber-600); }
+.ratioBtn::after { content: ''; position: absolute; inset: -2px 0; }
+.ratioActive { background: rgba(217,119,6,0.15); border-color: var(--amber-600); box-shadow: inset 0 0 0 1px var(--amber-600); }
 .ratioLabel { font-size: 15px; font-weight: 700; color: var(--text); font-family: var(--font-sans); }
 .ratioActive .ratioLabel { color: var(--amber-600); }
 .ratioSub { font-size: 13px; color: var(--muted); font-family: var(--font-sans); }
 
+/* 담근 날짜: 이름표(+도움말)와 날짜 칸 한 줄 */
+.dateRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dateLabel { display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 700; color: var(--text); }
+.dateHint { font-size: 13px; font-weight: 500; color: var(--muted); }
+.dateRow .dateInput { width: auto; flex: 0 1 180px; min-width: 0; }
 .dateInput {
   width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
   padding: 11px 14px; font-size: 15px; font-weight: 600; color: var(--text);

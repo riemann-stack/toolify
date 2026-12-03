@@ -11,6 +11,7 @@ import { todayStr } from '@/lib/date'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { calc4Insurance, pensionBaseForYear, yearViewLabel } from './fourInsuranceUtils'
 import s from './four-insurance.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 유틸
@@ -333,21 +334,23 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
 
           {/* HERO */}
           {parseComma(salary) > 0 && (
-            <div role="status" className={`${s.hero} ${s.heroEmployee} ui-receipt`}>
-              <p className={s.heroLead}>월급에서 빠지는 4대보험</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(empCalc.employeeTotal))} /></span>
-                <span className={s.heroUnit}>원</span>
+            <ResultBand>
+              <div role="status" className={`${s.hero} ${s.heroEmployee} ui-receipt`}>
+                <p className={s.heroLead}>월급에서 빠지는 4대보험</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(Math.round(empCalc.employeeTotal))} /></span>
+                  <span className={s.heroUnit}>원</span>
+                </div>
+                <p className={s.heroSub}>
+                  요율 합계 <span className={s.heroSubAccent}>{(empCalc.rates.pension.employee + empCalc.rates.health.employee + empCalc.rates.ltc.employee + empCalc.rates.unemp.employee).toFixed(3)}%</span>
+                  {' · '}<span className={s.heroSubAccent}>{viewLabel} 기준</span>
+                </p>
+                <div className={s.heroSecondary}>
+                  실수령 (4대보험만 차감): <strong>{fmtKRW(empCalc.netSalary)}</strong>
+                  <p style={{ fontSize: 13, marginTop: 4, color: 'var(--muted)' }}>※ 소득세·지방세 별도</p>
+                </div>
               </div>
-              <p className={s.heroSub}>
-                요율 합계 <span className={s.heroSubAccent}>{(empCalc.rates.pension.employee + empCalc.rates.health.employee + empCalc.rates.ltc.employee + empCalc.rates.unemp.employee).toFixed(3)}%</span>
-                {' · '}<span className={s.heroSubAccent}>{viewLabel} 기준</span>
-              </p>
-              <div className={s.heroSecondary}>
-                실수령 (4대보험만 차감): <strong>{fmtKRW(empCalc.netSalary)}</strong>
-                <p style={{ fontSize: 13, marginTop: 4, color: 'var(--muted)' }}>※ 소득세·지방세 별도</p>
-              </div>
-            </div>
+            </ResultBand>
           )}
 
           {/* 항목별 표 */}
@@ -377,7 +380,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               {/* 국민연금 상하한 안내 */}
               {(empCalc.isPensionMinApplied || empCalc.isPensionMaxApplied) && (
                 <div className={s.pensionCapNote}>
-                  📌 국민연금 기준소득월액 <strong>{empCalc.isPensionMinApplied ? '하한' : '상한'}</strong> 적용 — 실제 보수
+                  국민연금 기준소득월액 <strong>{empCalc.isPensionMinApplied ? '하한' : '상한'}</strong> 적용 — 실제 보수
                   {empCalc.isPensionMinApplied
                     ? ` ${fmtKRW(parseComma(salary) - parseComma(taxFree))} → 하한 ${fmtKRW(empCalc.pensionPeriod.min)} 기준 부과`
                     : ` ${fmtKRW(parseComma(salary) - parseComma(taxFree))} → 상한 ${fmtKRW(empCalc.pensionPeriod.max)} 기준 부과`}
@@ -477,9 +480,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                   <span className={s.unit}>%</span>
                 </div>
               )}
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
-                산재 요율은 직무가 아니라 사업장의 사업종류로 정해집니다. 정확한 요율은 근로복지공단 고지서에서 확인하세요.
-              </p>
+              <p className={s.oneHint}>사업장의 사업종류 기준 · 근로복지공단 고지서로 확인</p>
             </div>
 
             <div className={s.yearToggle} role="group" aria-label="적용 연도">
@@ -490,20 +491,22 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
 
           {/* HERO */}
           {parseComma(empSalary) > 0 && (
-            <div role="status" className={`${s.hero} ${s.heroEmployer} ui-receipt`}>
-              <p className={s.heroLead}>직원 1명당 월 총 인건비</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(employerCalc.companyTotalCost))} /></span>
-                <span className={s.heroUnit}>원</span>
+            <ResultBand>
+              <div role="status" className={`${s.hero} ${s.heroEmployer} ui-receipt`}>
+                <p className={s.heroLead}>직원 1명당 월 총 인건비</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(Math.round(employerCalc.companyTotalCost))} /></span>
+                  <span className={s.heroUnit}>원</span>
+                </div>
+                <p className={s.heroSub}>
+                  월 부담 (4대보험): <span className={s.heroSubAccent}>{fmtKRW(employerCalc.employerTotal)}</span>
+                </p>
+                <div className={s.heroSecondary}>
+                  연간 총 부담 ({headN}명): <strong>{fmtKRW(annualTotal)}</strong>
+                  <p style={{ fontSize: 13, marginTop: 4, color: 'var(--muted)' }}>※ 퇴직금·연차수당·상여 추가 별도</p>
+                </div>
               </div>
-              <p className={s.heroSub}>
-                월 부담 (4대보험): <span className={s.heroSubAccent}>{fmtKRW(employerCalc.employerTotal)}</span>
-              </p>
-              <div className={s.heroSecondary}>
-                연간 총 부담 ({headN}명): <strong>{fmtKRW(annualTotal)}</strong>
-                <p style={{ fontSize: 13, marginTop: 4, color: 'var(--muted)' }}>※ 퇴직금·연차수당·상여 추가 별도</p>
-              </div>
-            </div>
+            </ResultBand>
           )}
 
           {/* 부담 분리 표 */}
@@ -513,8 +516,8 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                 <span>근로자 vs 사업주 부담</span>
                 <span className={s.cardLabelHint}>{year}년 요율</span>
               </div>
-              <div style={{ overflowX: 'auto' }}>
-                <table className={s.dualTable} style={{ minWidth: 460 }}>
+              <div className="tableScroll">
+                <table className={s.dualTable}>
                   <thead>
                     <tr>
                       <th scope="col">항목</th>
@@ -524,17 +527,17 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                   </thead>
                   <tbody>
                     <tr className={s.rowPension}>
-                      <td>국민연금 ({employerCalc.rates.pension.employee}%)</td>
+                      <td>국민연금<span className={s.cellSub}>{employerCalc.rates.pension.employee}%</span></td>
                       <td className={s.colEmployee}>{fmtKRW(employerCalc.pensionEmp)}</td>
                       <td className={s.colEmployer}>{fmtKRW(employerCalc.pensionEmpr)}</td>
                     </tr>
                     <tr className={s.rowHealth}>
-                      <td>건강보험 ({employerCalc.rates.health.employee}%)</td>
+                      <td>건강보험<span className={s.cellSub}>{employerCalc.rates.health.employee}%</span></td>
                       <td className={s.colEmployee}>{fmtKRW(employerCalc.healthEmp)}</td>
                       <td className={s.colEmployer}>{fmtKRW(employerCalc.healthEmpr)}</td>
                     </tr>
                     <tr className={s.rowLtc}>
-                      <td>장기요양 ({employerCalc.rates.ltc.employee}%)</td>
+                      <td>장기요양<span className={s.cellSub}>{employerCalc.rates.ltc.employee}%</span></td>
                       <td className={s.colEmployee}>{fmtKRW(employerCalc.ltcEmp)}</td>
                       <td className={s.colEmployer}>{fmtKRW(employerCalc.ltcEmpr)}</td>
                     </tr>
@@ -544,7 +547,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                       <td className={s.colEmployer}>{fmtKRW(employerCalc.unempEmpr)}</td>
                     </tr>
                     <tr className={s.rowWorkers}>
-                      <td>산재보험 ({totalWorkersRate.toFixed(2)}%)</td>
+                      <td>산재보험<span className={s.cellSub}>{totalWorkersRate.toFixed(2)}%</span></td>
                       <td className={`${s.colEmployee} ${s.zero}`}>0</td>
                       <td className={s.colEmployer}>{fmtKRW(employerCalc.workersEmpr)}</td>
                     </tr>
@@ -590,7 +593,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.duruCard}>
               <span className={s.duruBadge}>두루누리 지원 대상</span>
               <p>
-                월급여 270만원 미만 ✅ · 사업장 10인 미만 ✅ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
+                월급여 270만원 미만 ✓ · 사업장 10인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
               </p>
               <p style={{ marginTop: 8 }}>
                 <strong>국민연금·고용보험을 최대 80%까지 36개월간 지원</strong>받을 수 있습니다.
@@ -620,7 +623,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <span>알바 근무 정보</span>
               <span className={s.cardLabelHint}>2026 최저시급 {fmt(MIN_WAGE_2026)}원</span>
             </div>
-            <div className={s.gridTwo}>
+            <div className={`${s.gridTwo} ${s.gridStack}`}>
               <div>
                 <label htmlFor="fi-hourly" className={s.subLabel}>시급 (원)</label>
                 <div className={s.inputRow}>
@@ -639,11 +642,28 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               월 근무시간 ≈ <strong style={{ color: 'var(--text)' }}>{partTimeCalc.monthlyHours.toFixed(1)}시간</strong>
-              {weekHours >= 15 && <> · 주휴수당 적용 ✅</>}
+              {weekHours >= 15 && <> · 주휴수당 적용 ✓</>}
             </p>
           </div>
 
-          {/* 의무 가입 상태 */}
+          {/* HERO */}
+          {parseComma(hourlyWage) > 0 && (
+            <ResultBand>
+              <div role="status" className={`${s.hero} ${s.heroPartTime} ui-receipt`}>
+                <p className={s.heroLead}>월 예상 임금</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(Math.round(partTimeCalc.monthlySalary))} /></span>
+                  <span className={s.heroUnit}>원</span>
+                </div>
+                <p className={s.heroSub}>
+                  기본 {fmt(Math.round(partTimeCalc.monthlySalary - partTimeCalc.weeklyExtra))}원
+                  {weekHours >= 15 && <> + 주휴수당 약 {fmt(Math.round(partTimeCalc.weeklyExtra))}원</>}
+                </p>
+              </div>
+            </ResultBand>
+          )}
+
+          {/* 의무 가입 상태 — 결과(월 예상 임금) 뒤로 */}
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>4대보험 의무 가입 여부</span>
@@ -652,36 +672,21 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ① 1개월 이상 + 월 60시간 이상 → 국민·건강·고용 의무
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver60h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
-                  {partTimeCalc.isOver60h ? '✅ 의무' : '❌ 면제'}
+                  {partTimeCalc.isOver60h ? '✓ 의무' : '✕ 면제'}
                 </span>
               </div>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ② 주 15시간 이상 → 주휴수당 발생
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver15h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
-                  {partTimeCalc.isOver15h ? '✅ 발생' : '❌ 없음'}
+                  {partTimeCalc.isOver15h ? '✓ 발생' : '✕ 없음'}
                 </span>
               </div>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ③ 산재보험 → 모든 근로자 (시간 무관)
-                <span className={`${s.statusBadge} ${s.statusOnly}`} style={{ marginLeft: 10 }}>✅ 항상 적용</span>
+                <span className={`${s.statusBadge} ${s.statusOnly}`} style={{ marginLeft: 10 }}>✓ 항상 적용</span>
               </div>
             </div>
           </div>
-
-          {/* HERO */}
-          {parseComma(hourlyWage) > 0 && (
-            <div role="status" className={`${s.hero} ${s.heroPartTime} ui-receipt`}>
-              <p className={s.heroLead}>월 예상 임금</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(partTimeCalc.monthlySalary))} /></span>
-                <span className={s.heroUnit}>원</span>
-              </div>
-              <p className={s.heroSub}>
-                기본 {fmt(Math.round(partTimeCalc.monthlySalary - partTimeCalc.weeklyExtra))}원
-                {weekHours >= 15 && <> + 주휴수당 약 {fmt(Math.round(partTimeCalc.weeklyExtra))}원</>}
-              </p>
-            </div>
-          )}
 
           {/* 시나리오 비교 */}
           {parseComma(hourlyWage) > 0 && (
@@ -777,17 +782,19 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
 
           {/* HERO */}
           {parseComma(flAmount) > 0 && (
-            <div role="status" className={`${s.hero} ${s.heroFreelance} ui-receipt`}>
-              <p className={s.heroLead}>공제 후 차이 <small style={{ fontWeight: 400, opacity: 0.85 }}>(근로자 소득세 차감 전)</small></p>
-              <div>
-                <span className={s.heroNum}>+<RollingNumber value={fmt(Math.round(Math.abs(freelanceCalc.diffNet)))} /></span>
-                <span className={s.heroUnit}>원/월</span>
+            <ResultBand>
+              <div role="status" className={`${s.hero} ${s.heroFreelance} ui-receipt`}>
+                <p className={s.heroLead}>공제 후 차이 <small style={{ fontSize: 13, fontWeight: 400, opacity: 0.85 }}>(근로자 소득세 차감 전)</small></p>
+                <div>
+                  <span className={s.heroNum}>+<RollingNumber value={fmt(Math.round(Math.abs(freelanceCalc.diffNet)))} /></span>
+                  <span className={s.heroUnit}>원/월</span>
+                </div>
+                <p className={s.heroSub}>
+                  {freelanceCalc.diffNet > 0 ? '프리랜서(3.3% 후)가 더 받음' : '근로자(4대보험 후)가 더 받음'}
+                  {' · '}<span className={s.heroSubAccent}>근로자 소득세 반영 시 격차 더 큼</span>
+                </p>
               </div>
-              <p className={s.heroSub}>
-                {freelanceCalc.diffNet > 0 ? '프리랜서(3.3% 후)가 더 받음' : '근로자(4대보험 후)가 더 받음'}
-                {' · '}<span className={s.heroSubAccent}>근로자 소득세 반영 시 격차 더 큼</span>
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 3 시나리오 */}
@@ -822,7 +829,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           {parseComma(flAmount) > 0 && (
             <div className={s.diffCard}>
               <div className={s.diffRow}>
-                <span>공제 후 차이 <small style={{ color: 'var(--muted)' }}>(근로자 소득세 전)</small></span>
+                <span>공제 후 차이 <small style={{ fontSize: 13, color: 'var(--muted)' }}>(근로자 소득세 전)</small></span>
                 <strong className={freelanceCalc.diffNet > 0 ? s.diffPositive : s.diffWarn}>
                   {freelanceCalc.diffNet > 0 ? '프리랜서 ' : '근로자 '}
                   +{fmtKRW(Math.abs(freelanceCalc.diffNet))}
@@ -842,7 +849,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           )}
 
           <div className={s.disguisedCard}>
-            <strong>ℹ️ 프리랜서 vs 근로계약 — 단순 비용 비교를 넘어 다음을 고려해야 합니다:</strong>
+            <strong>프리랜서 vs 근로계약 — 단순 비용 비교를 넘어 다음을 고려해야 합니다:</strong>
             <ul>
               <li><strong style={{ color: 'var(--text)' }}>사회보장</strong>: 4대보험 가입자는 실업급여·국민연금·건강보험 보장</li>
               <li><strong style={{ color: 'var(--text)' }}>세금</strong>: 프리랜서는 5월 종합소득세 신고 의무, 경비 처리 가능</li>

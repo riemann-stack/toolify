@@ -63,9 +63,9 @@ export const MODELS: ModelSpec[] = [
   { id: 'mistral-small3', name: 'Mistral Small 3 24B', paramsB: 23.6, layers: 40, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768 },
   { id: 'dsr1-qwen-14b', name: 'DeepSeek-R1 Distill 14B', paramsB: 14.8, layers: 48, kvHeads: 8, headDim: 128, nativeCtx: 131072, maxCtx: 131072 },
   { id: 'dsr1-qwen-32b', name: 'DeepSeek-R1 Distill 32B', paramsB: 32.8, layers: 64, kvHeads: 8, headDim: 128, nativeCtx: 131072, maxCtx: 131072 },
-  { id: 'exaone35-7b', name: 'EXAONE 3.5 7.8B', paramsB: 7.8, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: '🇰🇷 LG' },
-  { id: 'exaone35-32b', name: 'EXAONE 3.5 32B', paramsB: 32.0, layers: 64, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: '🇰🇷 LG' },
-  { id: 'kanana15-8b', name: 'Kanana 1.5 8B', paramsB: 8.03, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: '🇰🇷 카카오' },
+  { id: 'exaone35-7b', name: 'EXAONE 3.5 7.8B', paramsB: 7.8, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: 'LG' },
+  { id: 'exaone35-32b', name: 'EXAONE 3.5 32B', paramsB: 32.0, layers: 64, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: 'LG' },
+  { id: 'kanana15-8b', name: 'Kanana 1.5 8B', paramsB: 8.03, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: '카카오' },
 ]
 
 export const CTX_OPTIONS = [2048, 4096, 8192, 16384, 32768, 65536, 131072]

@@ -122,7 +122,7 @@ export default function MontyHallPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             * 이 규칙이 지켜지지 않으면(예: 진행자가 무작위로 연다면) 결과가 달라집니다. &ldquo;진행자가 의도적으로 염소를 연다&rdquo;는 조건이 2/3 확률의 핵심입니다.
           </p>
         </div>
@@ -148,9 +148,9 @@ export default function MontyHallPage() {
           {/* 증명 2: 표 */}
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 20px', marginBottom: '12px' }}>
             <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '10px' }}>증명 2 · 모든 경우 표로 확인</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '10px' }}>참가자가 항상 1번 문을 고른다고 가정(대칭이므로 일반성 유지).</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px' }}>참가자가 항상 1번 문을 고른다고 가정(대칭이므로 일반성 유지).</p>
             <div className="tableScroll">
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 480 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
                     {['자동차 위치', '진행자가 여는 문', '유지하면', '바꾸면'].map((h, i) => (
@@ -174,7 +174,7 @@ export default function MontyHallPage() {
                 </tbody>
               </table>
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', margin: 0 }}>
               → 유지: 1/3 승, 바꾸기: 2/3 승
             </p>
           </div>
@@ -190,7 +190,7 @@ export default function MontyHallPage() {
               <span style={{ color: 'var(--accent)' }}>[P(open=3|car=2) × P(car=2)] / P(open=3)</span><br />
               = (1 × 1/3) / (1/2) = <strong>2/3</strong>
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', margin: 0 }}>
               분자에서 자동차가 2번일 때 진행자는 3번을 열 수밖에 없으므로 확률 1. 반면 자동차가 1번이면 진행자는 2·3 중 아무거나 열 수 있어 1/2. 이 비대칭이 2/3를 만듭니다.
             </p>
           </div>
@@ -203,10 +203,10 @@ export default function MontyHallPage() {
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { t: '🧩 대칭성 오류', d: '문이 두 개 남았으니 50:50이라 생각하지만, 두 문의 &ldquo;역사&rdquo;가 다릅니다. 내가 고른 문은 무작위로 골라진 것이고, 남은 문은 진행자가 염소를 치워준 뒤의 &ldquo;선별된&rdquo; 문입니다.' },
-              { t: '🎲 정보 무시', d: '진행자의 선택은 무작위가 아닌 &ldquo;자동차를 아는 사람의 의도적 선택&rdquo;입니다. 이 정보가 남은 문으로 확률을 몰아넣습니다.' },
-              { t: '🔄 고착 편향', d: '사람은 자기가 이미 내린 선택을 바꾸기 싫어합니다(현상유지 편향). 바꿔서 지면 더 후회할 것 같다는 심리가 합리적 선택을 막습니다.' },
-              { t: '🔢 작은 표본', d: '3개 문은 직관적으로 확률 차이가 잘 보이지 않습니다. 100문으로 확장하면(아래 참조) &ldquo;99문 중 남은 하나&rdquo;로 자동차 확률이 몰리는 게 명백해집니다.' },
+              { t: '대칭성 오류', d: '문이 두 개 남았으니 50:50이라 생각하지만, 두 문의 &ldquo;역사&rdquo;가 다릅니다. 내가 고른 문은 무작위로 골라진 것이고, 남은 문은 진행자가 염소를 치워준 뒤의 &ldquo;선별된&rdquo; 문입니다.' },
+              { t: '정보 무시', d: '진행자의 선택은 무작위가 아닌 &ldquo;자동차를 아는 사람의 의도적 선택&rdquo;입니다. 이 정보가 남은 문으로 확률을 몰아넣습니다.' },
+              { t: '고착 편향', d: '사람은 자기가 이미 내린 선택을 바꾸기 싫어합니다(현상유지 편향). 바꿔서 지면 더 후회할 것 같다는 심리가 합리적 선택을 막습니다.' },
+              { t: '작은 표본', d: '3개 문은 직관적으로 확률 차이가 잘 보이지 않습니다. 100문으로 확장하면(아래 참조) &ldquo;99문 중 남은 하나&rdquo;로 자동차 확률이 몰리는 게 명백해집니다.' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px' }}>{m.t}</p>
@@ -223,15 +223,14 @@ export default function MontyHallPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
             {[
-              { icon: '🏥', title: '의학 진단', desc: '양성 결과가 나왔을 때 추가 정보(유병률·재검 결과)로 확률이 어떻게 갱신되는지 이해하는 데 활용됩니다.' },
-              { icon: '💼', title: '의사결정', desc: '새 정보가 등장했을 때 기존 선택을 유지할지 바꿀지 판단하는 기준을 제시합니다. 매몰비용 오류 교정에도 유용.' },
-              { icon: '🤖', title: 'AI·ML', desc: '베이지안 추론의 기초. 사전확률(Prior)에 증거(Evidence)를 곱해 사후확률(Posterior)을 갱신하는 직관을 제공합니다.' },
-              { icon: '🔍', title: '수사·감사', desc: '용의자를 좁히는 과정, 회계 표본 추출 후 재조사 시 남은 표본의 위험도 재평가에 같은 논리가 쓰입니다.' },
+              { title: '의학 진단', desc: '양성 결과가 나왔을 때 추가 정보(유병률·재검 결과)로 확률이 어떻게 갱신되는지 이해하는 데 활용됩니다.' },
+              { title: '의사결정', desc: '새 정보가 등장했을 때 기존 선택을 유지할지 바꿀지 판단하는 기준을 제시합니다. 매몰비용 오류 교정에도 유용.' },
+              { title: 'AI·ML', desc: '베이지안 추론의 기초. 사전확률(Prior)에 증거(Evidence)를 곱해 사후확률(Posterior)을 갱신하는 직관을 제공합니다.' },
+              { title: '수사·감사', desc: '용의자를 좁히는 과정, 회계 표본 추출 후 재조사 시 남은 표본의 위험도 재평가에 같은 논리가 쓰입니다.' },
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '18px', marginBottom: '4px' }}>{z.icon}</p>
                 <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px' }}>{z.title}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{z.desc}</p>
               </div>
             ))}
           </div>
@@ -291,21 +290,21 @@ export default function MontyHallPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { color: 'var(--success)', emoji: '🟢', name: '표준 몬티홀',
+              { color: 'var(--success)', name: '표준 몬티홀',
                 rule: '진행자가 자동차 위치를 알고 의도적으로 염소 문 공개',
                 result: '바꾸기 67% / 유지 33%', insight: '진행자 정보 → 남은 문에 확률 농축.' },
-              { color: 'var(--warning)', emoji: '🟡', name: '무작위 공개 (= 몬티 폴)',
+              { color: 'var(--warning)', name: '무작위 공개 (= 몬티 폴)',
                 rule: '진행자가 위치를 모르고 아무 문이나 엶 — 또는 우연히 염소가 열림(몬티 폴). 자동차 노출 시 무효',
                 result: '바꾸기 50% / 유지 50%', insight: '진행자 정보 X → 베이지안 갱신 없음. &ldquo;무작위 진행자&rdquo;와 &ldquo;몬티 폴&rdquo;은 다른 이야기지만 수학적으로 동일한 시나리오입니다.' },
-              { color: 'var(--danger)', emoji: '🔴', name: '악마 몬티',
+              { color: 'var(--danger)', name: '악마 몬티',
                 rule: '진행자가 참가자가 자동차 골랐을 때만 염소 공개 (함정)',
                 result: '바꾸기 0% / 유지 100%', insight: '진행자 의도 = 참가자 패배 유도.' },
             ].map((v, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid color-mix(in srgb, ${v.color} 27%, transparent)`, borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-                <p style={{ fontSize: '13px', color: v.color, fontWeight: 700, marginBottom: '6px' }}>{v.emoji} {v.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '4px' }}>규칙: {v.rule}</p>
+                <p style={{ fontSize: '13px', color: v.color, fontWeight: 700, marginBottom: '6px' }}>{v.name}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '4px' }}>규칙: {v.rule}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '4px' }}>→ {v.result}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{v.insight}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{v.insight}</p>
               </div>
             ))}
           </div>
@@ -369,20 +368,19 @@ export default function MontyHallPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/lotto',        icon: '🎰', name: '로또 번호 생성기',       desc: '1/8,145,060의 확률 세계' },
-              { href: '/tools/life/drake',        icon: '👽', name: '드레이크 방정식 계산기', desc: '확률 곱의 또 다른 예시' },
-              { href: '/tools/art/golden-ratio', icon: '🌀', name: '황금 비율 계산기',       desc: '수학 속 신기한 상수' },
-              { href: '/tools/life/ladder',       icon: '🪜', name: '사다리타기',             desc: '공정한 무작위 선택' },
+              { href: '/tools/life/lotto',        name: '로또 번호 생성기',       desc: '1/8,145,060의 확률 세계' },
+              { href: '/tools/life/drake',        name: '드레이크 방정식 계산기', desc: '확률 곱의 또 다른 예시' },
+              { href: '/tools/art/golden-ratio', name: '황금 비율 계산기',       desc: '수학 속 신기한 상수' },
+              { href: '/tools/life/ladder',       name: '사다리타기',             desc: '공정한 무작위 선택' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

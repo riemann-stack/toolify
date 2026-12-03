@@ -28,6 +28,7 @@ import {
   type PortfolioAsset,
 } from './dividendUtils'
 import { ratePct } from '@/lib/krFinancialIncomeTax'
+import ResultBand from '@/components/ResultBand'
 
 /* 종합과세 예시 세율 — 과표 5,000만~8,800만 구간(지방세 포함). lib/krIncomeTax 누진세율표에서 파생 (26.4) */
 const MID_BRACKET_PCT = ratePct(PROGRESSIVE_BRACKETS[2].rate)
@@ -42,12 +43,7 @@ const TAX_PRESETS = [
   { label: `종합과세 (${MID_BRACKET_PCT}%)`, v: MID_BRACKET_PCT },
   { label: `종합과세 (${TOP_BRACKET_PCT}%)`, v: TOP_BRACKET_PCT, warn: true },
 ]
-const SAFETY_PRESETS = [
-  { label: '100% 딱 맞게', v: 100 },
-  { label: '110% 여유', v: 110 },
-  { label: '120% 여유', v: 120 },
-  { label: '130% 여유', v: 130 },
-]
+const SAFETY_PRESETS = [100, 110, 120, 130] // 목표 안전계수(%) — 100은 딱 맞게, 110~130은 여유
 const COMPARE_RATES = [3.0, 4.0, 4.5, 5.0, 6.0, 7.0, 8.0]
 const REVERSE_YEARS_PRESETS = [5, 10, 15, 20, 30]
 
@@ -276,108 +272,98 @@ export default function DividendClient() {
         ))}
       </div>
 
-      {/* ─── 공통 입력 (모든 탭에서 표시) ─── */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel} htmlFor="dividend-goal">목표 월배당금</label>
-        <div className={styles.inputRow}>
-          <input id="dividend-goal"
-            className={`${styles.numInput} ${styles.numInputBig}`}
-            type="text" inputMode="numeric"
-            placeholder="1,000,000"
-            value={monthly}
-            onChange={e => setMonthly(fmtNumInput(e.target.value))}
-          />
-          <span className={styles.unit}>원</span>
-        </div>
-        {monthlyV > 0 && (
-          <div className={styles.liveHint}>{formatEok(monthlyV)} / 월</div>
-        )}
-        <div className={styles.presets}>
-          {MONTHLY_PRESETS.map(v => (
-            <button key={v} type="button" aria-pressed={monthlyV === v}
-              className={`${styles.presetBtn} ${monthlyV === v ? styles.presetActive : ''}`}
-              onClick={() => setMonthly(v.toLocaleString('ko-KR'))}
-            >{v >= 10_000_000 ? `${v/10_000_000}천만` : `${v/10_000}만`}</button>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.twoCol}>
+      {/* ─── 공통 입력 — 목표 월배당·수익률·세율·안전계수를 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12).
+           포트폴리오 탭은 이 값을 쓰지 않고(자산 목록만으로 계산) 숨긴다 ─── */}
+      {tab !== 'portfolio' && (
         <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="dividend-yield">예상 연 배당수익률</label>
-          <div className={styles.inputRow}>
-            <input id="dividend-yield" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="4.5" step={0.1} min={0.1} max={30}
-              value={rate} onChange={e => setRate(e.target.value)} />
-            <span className={styles.unit}>%</span>
+          <div className={styles.secHead}>
+            <label className={styles.cardLabel} htmlFor="dividend-goal">목표 월배당금</label>
+            {monthlyV > 0 && <span className={styles.headVal}><strong>{formatEok(monthlyV)}</strong> / 월</span>}
           </div>
-          <div className={styles.presets}>
-            {RATE_PRESETS.map(r => (
-              <button key={r} type="button" aria-pressed={rateV === r}
-                className={`${styles.presetBtn} ${rateV === r ? styles.presetActive : ''}`}
-                onClick={() => setRate(String(r))}
-              >{r}%</button>
+          <div className={styles.inputRow}>
+            <input id="dividend-goal"
+              className={`${styles.numInput} ${styles.numInputBig}`}
+              type="text" inputMode="numeric"
+              placeholder="1,000,000"
+              value={monthly}
+              onChange={e => setMonthly(fmtNumInput(e.target.value))}
+            />
+            <span className={styles.unit}>원</span>
+          </div>
+          <div className={`${styles.presets} ${styles.presetGrid5}`}>
+            {MONTHLY_PRESETS.map(v => (
+              <button key={v} type="button" aria-pressed={monthlyV === v}
+                className={`${styles.presetBtn} ${monthlyV === v ? styles.presetActive : ''}`}
+                onClick={() => setMonthly(v.toLocaleString('ko-KR'))}
+              >{v >= 10_000_000 ? `${v/10_000_000}천만` : `${v/10_000}만`}</button>
             ))}
           </div>
-        </div>
 
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="dividend-income">배당소득세율</label>
-          <div className={styles.inputRow}>
-            <input id="dividend-income" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder={String(GEN_PCT)} step={0.1} min={0} max={99}
-              value={tax} onChange={e => setTax(e.target.value)} />
-            <span className={styles.unit}>%</span>
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="dividend-yield">예상 연 배당수익률</label>
+            <div className={styles.inputRow}>
+              <input id="dividend-yield" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="4.5" step={0.1} min={0.1} max={30}
+                value={rate} onChange={e => setRate(e.target.value)} />
+              <span className={styles.unit}>%</span>
+            </div>
+            <div className={`${styles.presets} ${styles.presetGrid6}`}>
+              {RATE_PRESETS.map(r => (
+                <button key={r} type="button" aria-pressed={rateV === r}
+                  className={`${styles.presetBtn} ${rateV === r ? styles.presetActive : ''}`}
+                  onClick={() => setRate(String(r))}
+                >{r}%</button>
+              ))}
+            </div>
           </div>
-          <div className={styles.presets}>
-            {TAX_PRESETS.map(p => (
-              <button key={p.label} type="button" aria-pressed={taxV === p.v}
-                className={`${styles.presetBtn} ${p.warn ? styles.presetWarn : ''} ${taxV === p.v ? styles.presetActive : ''}`}
-                onClick={() => setTax(String(p.v))}
-              >{p.label}{p.warn ? ' ⚠️' : ''}</button>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* 안전계수 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>목표 안전계수 (배당 삭감·공백기 대비)</label>
-        <div className={styles.optionRow4} role="group" aria-label="목표 안전계수">
-          {SAFETY_PRESETS.map(p => (
-            <button key={p.v} type="button" aria-pressed={safety === p.v}
-              className={`${styles.optionBtn} ${safety === p.v ? styles.optionActive : ''}`}
-              onClick={() => setSafety(p.v)}
-            >{p.label}</button>
-          ))}
+          <div className={styles.sec}>
+            <label className={styles.cardLabel} htmlFor="dividend-income">배당소득세율</label>
+            <div className={styles.inputRow}>
+              <input id="dividend-income" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder={String(GEN_PCT)} step={0.1} min={0} max={99}
+                value={tax} onChange={e => setTax(e.target.value)} />
+              <span className={styles.unit}>%</span>
+            </div>
+            <div className={`${styles.presets} ${styles.presetGrid2}`}>
+              {TAX_PRESETS.map(p => (
+                <button key={p.label} type="button" aria-pressed={taxV === p.v}
+                  className={`${styles.presetBtn} ${p.warn ? styles.presetWarn : ''} ${taxV === p.v ? styles.presetActive : ''}`}
+                  onClick={() => setTax(String(p.v))}
+                >{p.label}</button>
+              ))}
+            </div>
+          </div>
+
+          {/* 안전계수 — 한 줄 네 칸 '100%·110%·120%·130%'(예전 '100% 딱 맞게'·'110% 여유' 2×2 두 줄) */}
+          <div className={styles.sec}>
+            <span className={styles.cardLabel} id="dividend-safety-label">목표 안전계수 (배당 삭감·공백기 대비)</span>
+            <div className={styles.optionRow4} role="group" aria-labelledby="dividend-safety-label">
+              {SAFETY_PRESETS.map(v => (
+                <button key={v} type="button" aria-pressed={safety === v}
+                  className={`${styles.optionBtn} ${safety === v ? styles.optionActive : ''}`}
+                  onClick={() => setSafety(v)}
+                >{v}%</button>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ──────────── TAB 1: 목표 원금 ──────────── */}
       {tab === 'goal' && (
         <>
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="dividend-invest">현재 투자금 (선택)</label>
-            <div className={styles.inputRow}>
-              <input id="dividend-invest" className={styles.numInput} type="text" inputMode="numeric"
-                placeholder="50,000,000"
-                value={current}
-                onChange={e => setCurrent(fmtNumInput(e.target.value))} />
-              <span className={styles.unit}>원</span>
-            </div>
-            {currentV > 0 && <div className={styles.liveHint}>{formatEok(currentV)}</div>}
-            <p className={styles.cardDesc}>배당 성장(DGI) 가정은 「월 적립 역산」 탭의 재투자·시세차익 옵션을 사용하세요.</p>
-          </div>
-
           {valid && isFinite(required) && (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
+                  <div className={styles.heroSub}>{formatEok(required)} 필요</div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
-                <div className={styles.heroSub}>{formatEok(required)} 필요</div>
-              </div>
+              </ResultBand>
 
               <div className={styles.metrics}>
                 <div className={styles.metric}>
@@ -398,36 +384,56 @@ export default function DividendClient() {
                 </div>
               </div>
 
-              {currentV > 0 && (
-                <div className={styles.card}>
-                  <label className={styles.cardLabel}>현재 {formatEok(currentV)} 투자 중이라면</label>
-                  {additionalNeeded > 0 ? (
-                    <>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>
-                        추가 필요 {formatKRW(additionalNeeded)}원
-                      </div>
-                      <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: 4 }}>
-                        {formatEok(additionalNeeded)} 더 모아야 합니다
-                      </div>
-                    </>
-                  ) : (
-                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 800, color: '#059669' }}>
-                      🎉 이미 목표 달성!
-                    </div>
-                  )}
-                  <div className={styles.progressRow}>
-                    <div className={styles.progressBar}>
-                      <div className={styles.progressFill} style={{ width: `${achievement}%` }} />
-                    </div>
-                    <div className={styles.progressPct} style={{ color: 'var(--accent)' }}>{achievement.toFixed(1)}%</div>
-                  </div>
-                </div>
-              )}
+            </>
+          )}
 
+          {/* 현재 투자금 — 주 결과(필요 원금)에는 쓰이지 않고 '추가 필요'·달성률에만 쓰여 결과 뒤로, 그 결과와 한 카드에 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={styles.card}>
+            <div className={styles.secHead}>
+              <label className={styles.cardLabel} htmlFor="dividend-invest">현재 투자금 (선택)</label>
+              {currentV > 0 && <span className={styles.headVal}><strong>{formatEok(currentV)}</strong></span>}
+            </div>
+            <div className={styles.inputRow}>
+              <input id="dividend-invest" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder="50,000,000"
+                value={current}
+                onChange={e => setCurrent(fmtNumInput(e.target.value))} />
+              <span className={styles.unit}>원</span>
+            </div>
+            <p className={styles.cardDesc}>배당 성장(DGI) 가정은 「월 적립 역산」 탭의 재투자·시세차익 옵션을 사용하세요.</p>
+            {valid && isFinite(required) && currentV > 0 && (
+              <div className={styles.sec}>
+                <span className={styles.cardLabel}>현재 {formatEok(currentV)} 투자 중이라면</span>
+                {additionalNeeded > 0 ? (
+                  <>
+                    <div style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: 'var(--accent)' }}>
+                      추가 필요 {formatKRW(additionalNeeded)}원
+                    </div>
+                    <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: 4 }}>
+                      {formatEok(additionalNeeded)} 더 모아야 합니다
+                    </div>
+                  </>
+                ) : (
+                  <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 800, color: 'var(--success)' }}>
+                    이미 목표 달성!
+                  </div>
+                )}
+                <div className={styles.progressRow}>
+                  <div className={styles.progressBar}>
+                    <div className={styles.progressFill} style={{ width: `${achievement}%` }} />
+                  </div>
+                  <div className={styles.progressPct} style={{ color: 'var(--accent)' }}>{achievement.toFixed(1)}%</div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {valid && isFinite(required) && (
+            <>
               {/* 비교 표 */}
               <div className={styles.card}>
                 <label className={styles.cardLabel}>배당수익률별 필요 원금 비교</label>
-                <div className={styles.table}>
+                <div className={`${styles.table} ${styles.tableGoal}`}>
                   <div className={styles.tableHead}>
                     <span>연 배당수익률</span><span>세후 수익률</span><span>필요 원금</span>
                   </div>
@@ -439,7 +445,7 @@ export default function DividendClient() {
                     return (
                       <div key={r}
                         className={`${styles.tableRow} ${isActive ? styles.tableRowActive : ''} ${isWarn ? styles.tableRowWarn : ''}`}>
-                        <span className={styles.tableCell}>{r.toFixed(1)}%{isWarn ? ' ⚠️' : ''}</span>
+                        <span className={styles.tableCell}>{r.toFixed(1)}%</span>
                         <span className={styles.tableCell}>{at.toFixed(2)}%</span>
                         <span className={styles.tableCellRight}>{formatEok(req)}</span>
                       </div>
@@ -460,25 +466,28 @@ export default function DividendClient() {
       {/* ──────────── TAB 2: 월 적립 역산 ──────────── */}
       {tab === 'reverse' && (
         <>
-          <div className={styles.twoCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-period">목표 달성 기간</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-period" className={styles.numInput} type="number" inputMode="numeric"
-                  value={revYears} onChange={e => setRevYears(e.target.value)} />
-                <span className={styles.unit}>년</span>
-              </div>
-              <div className={styles.chips}>
-                {REVERSE_YEARS_PRESETS.map(y => (
-                  <button key={y} type="button" aria-pressed={revYears === String(y)}
-                    className={`${styles.chip} ${revYears === String(y) ? styles.chipActive : ''}`}
-                    onClick={() => setRevYears(String(y))}
-                  >{y}년</button>
-                ))}
-              </div>
+          {/* 역산 입력 — 기간·시드·시세 차익·재투자 네 카드를 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={styles.card}>
+            <label className={styles.cardLabel} htmlFor="dividend-period">목표 달성 기간</label>
+            <div className={styles.inputRow}>
+              <input id="dividend-period" className={styles.numInput} type="number" inputMode="numeric"
+                value={revYears} onChange={e => setRevYears(e.target.value)} />
+              <span className={styles.unit}>년</span>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-invest-2">현재 투자금 (시드)</label>
+            <div className={`${styles.chips} ${styles.presetGrid5}`}>
+              {REVERSE_YEARS_PRESETS.map(y => (
+                <button key={y} type="button" aria-pressed={revYears === String(y)}
+                  className={`${styles.chip} ${revYears === String(y) ? styles.chipActive : ''}`}
+                  onClick={() => setRevYears(String(y))}
+                >{y}년</button>
+              ))}
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <label className={styles.cardLabel} htmlFor="dividend-invest-2">현재 투자금 (시드)</label>
+                {currentV > 0 && <span className={styles.headVal}><strong>{formatEok(currentV)}</strong></span>}
+              </div>
               <div className={styles.inputRow}>
                 <input id="dividend-invest-2" className={styles.numInput} type="text" inputMode="numeric"
                   placeholder="0"
@@ -486,12 +495,9 @@ export default function DividendClient() {
                   onChange={e => setCurrent(fmtNumInput(e.target.value))} />
                 <span className={styles.unit}>원</span>
               </div>
-              {currentV > 0 && <div className={styles.liveHint}>{formatEok(currentV)}</div>}
             </div>
-          </div>
 
-          <div className={styles.twoCol}>
-            <div className={styles.card}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="dividend-cagr">예상 시세 차익 (CAGR)</label>
               <div className={styles.inputRow}>
                 <input id="dividend-cagr" className={styles.numInput} type="number" inputMode="decimal" step={0.5}
@@ -500,8 +506,9 @@ export default function DividendClient() {
               </div>
               <p className={styles.cardDesc}>장기 평균 약 3~7% (보수적 기준 권장)</p>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel}>배당 재투자</label>
+
+            <div className={styles.sec}>
+              <span className={styles.cardLabel}>배당 재투자</span>
               <label className={styles.checkRow}>
                 <input type="checkbox" checked={reinvest} onChange={e => setReinvest(e.target.checked)} />
                 세후 배당을 매월 재투자한다 (복리 효과 ↑)
@@ -512,22 +519,24 @@ export default function DividendClient() {
 
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
+                    월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
+                  </div>
+                  <div className={styles.heroSub}>
+                    필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
+                  </div>
+                  <div className={styles.feasibilityBadge}
+                    style={{ background: `color-mix(in srgb, ${reverseResult.feasibilityColor} 10%, transparent)`, color: reverseResult.feasibilityColor, border: `1px solid color-mix(in srgb, ${reverseResult.feasibilityColor} 33%, transparent)` }}>
+                    {reverseResult.feasibilityLabel}
+                  </div>
+                  <div className={styles.feasibilityNote}>{reverseResult.feasibilityNote}</div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                  월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
-                </div>
-                <div className={styles.heroSub}>
-                  필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
-                </div>
-                <div className={styles.feasibilityBadge}
-                  style={{ background: `${reverseResult.feasibilityColor}1A`, color: reverseResult.feasibilityColor, border: `1px solid ${reverseResult.feasibilityColor}55` }}>
-                  {reverseResult.feasibilityLabel}
-                </div>
-                <div className={styles.feasibilityNote}>{reverseResult.feasibilityNote}</div>
-              </div>
+              </ResultBand>
 
               <div className={styles.metrics}>
                 <div className={styles.metric}>
@@ -552,7 +561,7 @@ export default function DividendClient() {
               {reverseScenarioTable && (
                 <div className={styles.card}>
                   <label className={styles.cardLabel}>기간·수익률별 월 적립 비교 (현재 시드 {formatEok(currentV)} 가정)</label>
-                  <div className={styles.compareTableWrap}>
+                  <div className={`${styles.compareTableWrap} tableScroll`}>
                     <table className={styles.compareTable} style={{ minWidth: 480 }}>
                       <thead>
                         <tr>
@@ -565,7 +574,7 @@ export default function DividendClient() {
                           <tr key={yr} className={String(yr) === revYears ? styles.bestRow : ''}>
                             <td>{yr}년{String(yr) === revYears && ' ⭐'}</td>
                             {row.map((c, i) => (
-                              <td key={i} style={{ color: c.m === null ? 'var(--muted)' : (c.m < 800_000 ? '#059669' : c.m < 2_000_000 ? '#A16207' : '#DC2626') }}>
+                              <td key={i} style={{ color: c.m === null ? 'var(--muted)' : (c.m < 800_000 ? 'var(--emerald-600)' : c.m < 2_000_000 ? 'var(--yellow-700)' : 'var(--red-600)') }}>
                                 {c.m === null ? '—' : `${Math.round(c.m / 10_000)}만`}
                               </td>
                             ))}
@@ -581,7 +590,7 @@ export default function DividendClient() {
               )}
 
               <div className={styles.warnBox}>
-                <strong>⚠️ 본 시뮬레이션은 가정 수익률 기준</strong>이며, 실제 시장은 변동성이 큽니다.
+                <strong>본 시뮬레이션은 가정 수익률 기준</strong>이며, 실제 시장은 변동성이 큽니다.
                 보수적 가정 (배당수익률 4~5%, 시세 차익 3~5%) 권장.
               </div>
             </>
@@ -592,58 +601,61 @@ export default function DividendClient() {
       {/* ──────────── TAB 3: 종합과세 경계 ──────────── */}
       {tab === 'comprehensive' && (
         <>
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-f8">예상 연 배당금</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-f8" className={styles.numInput} type="text" inputMode="numeric"
-                  placeholder={formatKRW(autoAnnualDividend)}
-                  value={annualDividend}
-                  onChange={e => setAnnualDividend(fmtNumInput(e.target.value))} />
-                <span className={styles.unit}>원</span>
-              </div>
-              <p className={styles.cardDesc}>비워두면 목표 월배당 × 12 자동 사용</p>
+          {/* 금융소득 입력 — 세 카드를 카드 하나에, 이자·기타는 휴대폰에서도 나란히 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={styles.card}>
+            <label className={styles.cardLabel} htmlFor="dividend-f8">예상 연 배당금</label>
+            <div className={styles.inputRow}>
+              <input id="dividend-f8" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder={formatKRW(autoAnnualDividend)}
+                value={annualDividend}
+                onChange={e => setAnnualDividend(fmtNumInput(e.target.value))} />
+              <span className={styles.unit}>원</span>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-interest">예상 연 이자소득</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-interest" className={styles.numInput} type="number" inputMode="numeric"
-                  value={annualInterest} onChange={e => setAnnualInterest(e.target.value)} />
-                <span className={styles.unit}>만원</span>
+            <p className={styles.cardDesc}>비워두면 목표 월배당 × 12 자동 사용</p>
+            <div className={`${styles.sec} ${styles.pair}`}>
+              <div>
+                <label className={styles.cardLabel} htmlFor="dividend-interest">예상 연 이자소득</label>
+                <div className={styles.inputRow}>
+                  <input id="dividend-interest" className={styles.numInput} type="number" inputMode="numeric"
+                    value={annualInterest} onChange={e => setAnnualInterest(e.target.value)} />
+                  <span className={styles.unit}>만원</span>
+                </div>
               </div>
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-income-2">기타 금융소득</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-income-2" className={styles.numInput} type="number" inputMode="numeric"
-                  value={otherFinancial} onChange={e => setOtherFinancial(e.target.value)} />
-                <span className={styles.unit}>만원</span>
+              <div>
+                <label className={styles.cardLabel} htmlFor="dividend-income-2">기타 금융소득</label>
+                <div className={styles.inputRow}>
+                  <input id="dividend-income-2" className={styles.numInput} type="number" inputMode="numeric"
+                    value={otherFinancial} onChange={e => setOtherFinancial(e.target.value)} />
+                  <span className={styles.unit}>만원</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div role="status" className={`${styles.hero} ${
+          <ResultBand>
+            <div role="status" className={`${styles.hero} ${
             compTaxResult.level === 'over' ? styles.heroRed :
             compTaxResult.level === 'near' ? styles.heroOrange :
             compTaxResult.level === 'caution' ? styles.heroGold : styles.heroAccent
           } ui-receipt`}>
-            <div className={styles.heroLabel}>
-              {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
-               compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
-               compTaxResult.level === 'caution' ? '🟡 한도까지 여유' : '🟢 안전 구간'}
-            </div>
-            <div className={`${styles.heroNum} ${
+              <div className={styles.heroLabel}>
+                {compTaxResult.level === 'over' ? '종합과세 진입' :
+                 compTaxResult.level === 'near' ? '종합과세 임박' :
+                 compTaxResult.level === 'caution' ? '한도까지 여유' : '안전 구간'}
+              </div>
+              <div className={`${styles.heroNum} ${
               compTaxResult.level === 'over' ? styles.heroNumRed :
               compTaxResult.level === 'near' ? styles.heroNumOrange :
               compTaxResult.level === 'caution' ? styles.heroNumGold : styles.heroNumAccent
             }`}>
-              {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
-              <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
+                {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
+                <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
+              </div>
+              <div className={styles.heroSub}>
+                금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.compTaxBar}>
             <div className={`${styles.compTaxFill} ${
@@ -656,15 +668,15 @@ export default function DividendClient() {
           <div className={styles.compTaxLabels}>
             <span>0원</span>
             <span>{formatEok(COMPREHENSIVE_TAX_THRESHOLD / 2)} (50%)</span>
-            <span style={{ color: '#DC2626' }}>한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)}</span>
+            <span style={{ color: 'var(--red-600)' }}>한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)}</span>
           </div>
 
           {/* 시뮬레이션 표 — 원금별 종합과세 진입 여부 */}
           <div className={styles.card}>
             <label className={styles.cardLabel}>배당수익률별 종합과세 진입 원금</label>
-            <div className={styles.table}>
+            <div className={`${styles.table} ${styles.tableComp}`}>
               <div className={styles.tableHead}>
-                <span>배당수익률</span><span>종합과세 진입 원금</span><span>안전 한도</span>
+                <span>배당수익률</span><span>진입 원금</span><span>안전 한도</span>
               </div>
               {compTaxSimRows.map(row => (
                 <div key={row.rate} className={`${styles.tableRow} ${Math.abs(row.rate - rateV) < 0.01 ? styles.tableRowActive : ''}`}>
@@ -683,7 +695,7 @@ export default function DividendClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel}>종합과세 누진세율 (지방세 포함)</label>
             <div className={styles.compareTableWrap}>
-              <table className={styles.compareTable} style={{ minWidth: 420 }}>
+              <table className={`${styles.compareTable} ${styles.compareTableFit}`}>
                 <thead>
                   <tr>
                     <th scope="col">종합소득 과세표준</th>
@@ -696,7 +708,7 @@ export default function DividendClient() {
                     return (
                       <tr key={i}>
                         <td>{b.label.split('(')[0].trim()}</td>
-                        <td style={{ color: b.rate > 0.3 ? '#DC2626' : b.rate > 0.2 ? '#EA580C' : 'var(--text)' }}>
+                        <td style={{ color: b.rate > 0.3 ? 'var(--red-600)' : b.rate > 0.2 ? 'var(--orange-600)' : 'var(--text)' }}>
                           {(b.rate * 100).toFixed(1)}%
                         </td>
                       </tr>
@@ -712,10 +724,10 @@ export default function DividendClient() {
 
           <div className={styles.infoBox}>
             <strong>종합과세 회피 전략:</strong><br />
-            <strong style={{ color: '#0891B2' }}>① ISA 계좌</strong> — 200~400만 비과세 + 9.9% 분리과세, <strong>종합과세 비포함</strong> · 연 2,000만 한도 / 총 1억<br />
-            <strong style={{ color: '#0891B2' }}>② 연금저축·IRP</strong> — 5.5% 분리과세 (55세 이후) + 16.5% 세액공제<br />
-            <strong style={{ color: '#0891B2' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
-            <strong style={{ color: '#0891B2' }}>④ 고배당기업 배당 분리과세</strong> — 2026~2028년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 14~30% 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>① ISA 계좌</strong> — 200~400만 비과세 + 9.9% 분리과세, <strong>종합과세 비포함</strong> · 연 2,000만 한도 / 총 1억<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>② 연금저축·IRP</strong> — 5.5% 분리과세 (55세 이후) + 16.5% 세액공제<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
+            <strong style={{ color: 'var(--cyan-600)' }}>④ 고배당기업 배당 분리과세</strong> — 2026~2028년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 14~30% 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
             본 도구의 「절세 계좌」 탭에서 정량 비교 가능합니다.
           </div>
         </>
@@ -730,8 +742,8 @@ export default function DividendClient() {
               <div key={a.id} className={styles.assetRow}>
                 <input className={styles.textInput} type="text" placeholder="자산명" aria-label={`${idx + 1}번 자산명`}
                   value={a.name} onChange={e => updateAsset(a.id, { name: e.target.value })} />
-                <input className={styles.numInput} type="number" inputMode="numeric" aria-label={`${idx + 1}번 투자금 (원)`}
-                  placeholder="투자금" value={a.amount || ''}
+                <input className={styles.numInput} type="text" inputMode="numeric" aria-label={`${idx + 1}번 투자금 (원)`}
+                  placeholder="투자금" value={a.amount ? a.amount.toLocaleString('ko-KR') : ''}
                   onChange={e => updateAsset(a.id, { amount: parseAmount(e.target.value) })} />
                 <input className={styles.numInput} type="number" inputMode="decimal" step={0.1} aria-label={`${idx + 1}번 배당수익률 (%)`}
                   placeholder="%" value={a.yieldPct || ''}
@@ -745,9 +757,10 @@ export default function DividendClient() {
                   <option value={GEN_PCT}>국내 {GEN_PCT}%</option>
                   <option value={15.0}>해외 15.0%</option>
                 </select>
-                <button className={styles.deleteBtn}
+                <button type="button" className={styles.deleteBtn}
                   onClick={() => removeAsset(a.id)}
                   disabled={assets.length === 1}
+                  aria-label={`${idx + 1}번 자산 삭제`}
                   title="삭제">×</button>
               </div>
             ))}
@@ -756,7 +769,7 @@ export default function DividendClient() {
             {/* 고배당 함정 경고 */}
             {assets.some(a => a.yieldPct >= 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12 }}>
-                <strong>⚠️ 배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
+                <strong>배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
                 <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14 }}>
                   <li>주가 하락에 따른 분모 효과 (분자가 아님)</li>
                   <li>배당성향 100% 이상 — 지속 불가</li>
@@ -767,23 +780,25 @@ export default function DividendClient() {
             )}
             {assets.some(a => a.yieldPct >= 7 && a.yieldPct < 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12, background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.30)' }}>
-                <strong style={{ color: '#EA580C' }}>⚠️ 7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
+                <strong style={{ color: 'var(--orange-600)' }}>7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
               </div>
             )}
           </div>
 
           {/* 종합 결과 */}
-          <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
-            <div className={styles.heroLead}>
-              총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
+          <ResultBand>
+            <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+              <div className={styles.heroLead}>
+                총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
+              </div>
+              <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
+              </div>
+              <div className={styles.heroSub}>
+                세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
+              </div>
             </div>
-            <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-              월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
-            </div>
-            <div className={styles.heroSub}>
-              세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.metrics}>
             <div className={styles.metric}>
@@ -818,7 +833,7 @@ export default function DividendClient() {
           {/* 자산별 상세 */}
           <div className={styles.card}>
             <label className={styles.cardLabel}>자산별 연 배당 (세후)</label>
-            <div className={styles.compareTableWrap}>
+            <div className={`${styles.compareTableWrap} tableScroll`}>
               <table className={styles.compareTable} style={{ minWidth: 480 }}>
                 <thead>
                   <tr>
@@ -834,8 +849,8 @@ export default function DividendClient() {
                     <tr key={a.id}>
                       <td>{a.name || '(이름 없음)'}</td>
                       <td>{formatEok(a.amount)}</td>
-                      <td style={{ color: a.yieldPct >= 10 ? '#DC2626' : a.yieldPct >= 7 ? '#EA580C' : 'var(--text)' }}>
-                        {a.yieldPct}%{a.yieldPct >= 7 && ' ⚠️'}
+                      <td style={{ color: a.yieldPct >= 10 ? 'var(--red-600)' : a.yieldPct >= 7 ? 'var(--orange-600)' : 'var(--text)' }}>
+                        {a.yieldPct}%{a.yieldPct >= 7 && ' (주의)'}
                       </td>
                       <td>{FREQUENCY_INFO.find(f => f.id === a.frequency)?.name}</td>
                       <td style={{ color: 'var(--accent)' }}>{formatEok(a.annualAfterTax)}</td>
@@ -849,7 +864,7 @@ export default function DividendClient() {
           {/* 종합과세 자동 경고 */}
           {portfolioResult.annualPretax >= COMPREHENSIVE_TAX_THRESHOLD * 0.9 && (
             <div className={styles.warnBox}>
-              <strong>⚠️ 연 배당 {formatEok(portfolioResult.annualPretax)} — 종합과세 한도({THRESHOLD_MAN}) 임박:</strong>
+              <strong>연 배당 {formatEok(portfolioResult.annualPretax)} — 종합과세 한도({THRESHOLD_MAN}) 임박:</strong>
               ISA·연금저축·IRP 절세 계좌 활용 권장. 「절세 계좌」 탭에서 비교.
             </div>
           )}
@@ -888,24 +903,27 @@ export default function DividendClient() {
       {/* ──────────── TAB 5: 절세 계좌 ──────────── */}
       {tab === 'savings' && (
         <>
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-period-2">비교 기간</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-period-2" className={styles.numInput} type="number" inputMode="numeric"
-                  value={savingsYears} onChange={e => setSavingsYears(e.target.value)} />
-                <span className={styles.unit}>년</span>
+          {/* 절세 비교 입력 — 세 카드를 카드 하나에, 기간·적립액은 휴대폰에서도 나란히 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={styles.card}>
+            <div className={styles.pair}>
+              <div>
+                <label className={styles.cardLabel} htmlFor="dividend-period-2">비교 기간</label>
+                <div className={styles.inputRow}>
+                  <input id="dividend-period-2" className={styles.numInput} type="number" inputMode="numeric"
+                    value={savingsYears} onChange={e => setSavingsYears(e.target.value)} />
+                  <span className={styles.unit}>년</span>
+                </div>
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="dividend-f12">연 적립액</label>
+                <div className={styles.inputRow}>
+                  <input id="dividend-f12" className={styles.numInput} type="number" inputMode="numeric"
+                    value={savingsAnnualContribution} onChange={e => setSavingsAnnualContribution(e.target.value)} />
+                  <span className={styles.unit}>만원</span>
+                </div>
               </div>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="dividend-f12">연 적립액</label>
-              <div className={styles.inputRow}>
-                <input id="dividend-f12" className={styles.numInput} type="number" inputMode="numeric"
-                  value={savingsAnnualContribution} onChange={e => setSavingsAnnualContribution(e.target.value)} />
-                <span className={styles.unit}>만원</span>
-              </div>
-            </div>
-            <div className={styles.card}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="dividend-f13">본인 총급여 (세액공제용)</label>
               <div className={styles.inputRow}>
                 <input id="dividend-f13" className={styles.numInput} type="number" inputMode="numeric"
@@ -918,19 +936,21 @@ export default function DividendClient() {
 
           {savingsCompare && bestSavings && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumPurple}`}>
+                    {bestSavings.account.name}
+                  </div>
+                  <div className={styles.heroSub}>
+                    일반 대비 약 {formatEok(bestSavings.netBenefit)} 더 많이 받음 (누적)
+                  </div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumPurple}`}>
-                  {bestSavings.account.name}
-                </div>
-                <div className={styles.heroSub}>
-                  일반 대비 약 {formatEok(bestSavings.netBenefit)} 더 많이 받음 (누적)
-                </div>
-              </div>
+              </ResultBand>
 
-              <div className={styles.compareTableWrap}>
+              <div className={`${styles.compareTableWrap} tableScroll`}>
                 <table className={styles.compareTable}>
                   <thead>
                     <tr>
@@ -948,11 +968,11 @@ export default function DividendClient() {
                         <tr key={r.account.id} className={isBest ? styles.bestRow : ''}>
                           <td>{r.account.name}{isBest && ' ★'}</td>
                           <td>{formatEok(r.annualTax)}</td>
-                          <td style={{ color: '#DC2626' }}>{formatEok(r.totalTax)}</td>
-                          <td style={{ color: r.taxCreditTotal > 0 ? '#059669' : 'var(--muted)' }}>
+                          <td style={{ color: 'var(--red-600)' }}>{formatEok(r.totalTax)}</td>
+                          <td style={{ color: r.taxCreditTotal > 0 ? 'var(--emerald-600)' : 'var(--muted)' }}>
                             {r.taxCreditTotal > 0 ? `+${formatEok(r.taxCreditTotal)}` : '—'}
                           </td>
-                          <td style={{ color: r.netBenefit > 0 ? '#059669' : r.netBenefit < 0 ? '#DC2626' : 'var(--muted)' }}>
+                          <td style={{ color: r.netBenefit > 0 ? 'var(--emerald-600)' : r.netBenefit < 0 ? 'var(--red-600)' : 'var(--muted)' }}>
                             {r.netBenefit > 0 ? `+${formatEok(r.netBenefit)}` : r.netBenefit < 0 ? formatEok(r.netBenefit) : '기준'}
                           </td>
                         </tr>
@@ -977,13 +997,13 @@ export default function DividendClient() {
                       {isBest && <div className={styles.winnerBadge}>★ 최적</div>}
                       <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 4, fontFamily: 'var(--font-sans)' }}>{acc.name}</p>
                       <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 10, lineHeight: 1.6 }}>{acc.desc}</p>
-                      <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? '#059669' : 'var(--muted)' }}>
+                      <div style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 22, color: row.netBenefit > 0 ? 'var(--emerald-600)' : 'var(--muted)' }}>
                         {row.netBenefit > 0 ? `+${formatEok(row.netBenefit)}` : '기준'}
                       </div>
                       <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
                       <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
-                        ✅ {acc.pros}<br />
-                        ⚠️ {acc.cons}
+                        ✓ {acc.pros}<br />
+                        {acc.cons}
                       </div>
                     </div>
                   )
@@ -991,7 +1011,7 @@ export default function DividendClient() {
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️</strong> 본 비교는 단순화된 가정입니다. ISA·연금저축은 의무 보유 기간 / 중도 해지 페널티가 있습니다.
+                 본 비교는 단순화된 가정입니다. ISA·연금저축은 의무 보유 기간 / 중도 해지 페널티가 있습니다.
                 본인 자금 흐름·세무 상황에 따라 실제 효과가 다를 수 있으며, 가입 전 금융사·세무사 상담 권장.
                 문의: 한국 금융감독원 e-금융민원 <strong>1332</strong>.
               </div>
@@ -1000,7 +1020,7 @@ export default function DividendClient() {
         </>
       )}
 
-      {!valid && (
+      {!valid && tab !== 'portfolio' && (
         <div className={styles.empty}>
           <p className={styles.emptyTitle}>입력값을 확인해주세요</p>
           <p>목표 월배당금과 배당수익률을 입력하면 계산됩니다.</p>

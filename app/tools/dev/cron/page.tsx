@@ -45,7 +45,7 @@ const FAQ_LD = [
 
 const CARD = { background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 } as const
 const CODE = { background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)', color: 'var(--text)' } as const
-const TH = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 } as const
+const TH = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 } as const
 
 /* KST(UTC+9, 서머타임 없음) 5필드 → UTC 5필드. 9시간을 빼 전날로 넘어가면 요일도 하루 당긴다.
    일(日) 필드가 제한된 상태에서 전날로 넘어가면 '매월 1일 → 전달 말일'처럼 표준 문법으로 표현할 수 없어 null. */
@@ -133,7 +133,7 @@ export default function CronPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['기호', '의미', '예시'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -148,7 +148,7 @@ export default function CronPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{r.o}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12, fontFamily: 'var(--font-mono)' }}>{r.e}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13, fontFamily: 'var(--font-mono)' }}>{r.e}</td>
                   </tr>
                 ))}
               </tbody>
@@ -177,8 +177,8 @@ export default function CronPage() {
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', fontWeight: 700 }}>{r.a}</p>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted)', margin: '2px 0 4px' }}>{r.e}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{r.d}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--muted)', margin: '2px 0 4px' }}>{r.e}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{r.d}</p>
               </div>
             ))}
           </div>
@@ -215,7 +215,7 @@ export default function CronPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['환경', '필드 수', '요일 범위', '특이점'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -230,8 +230,8 @@ export default function CronPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 600 }}>{r.e}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>{r.f}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 12 }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.n}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{r.d}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.n}</td>
                   </tr>
                 ))}
               </tbody>
@@ -263,10 +263,10 @@ export default function CronPage() {
               <tbody>
                 {KST_ROWS.map((r, i) => (
                   <tr key={r.kst} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, fontSize: 12 }}>{r.want}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 12, whiteSpace: 'nowrap' }}>{r.kst}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>{r.utc ?? '표현 불가'}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, fontSize: 13 }}>{r.want}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontFamily: 'var(--font-mono)', fontSize: 13, whiteSpace: 'nowrap' }}>{r.kst}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap' }}>{r.utc ?? '표현 불가'}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>
                       {r.utc === null
                         ? 'UTC로는 전달 말일 18시 — 표준 cron엔 말일(L)이 없어 28-31일 트리거 + 날짜 조건이 필요. EventBridge는 cron(0 18 L * ? *)로 가능'
                         : Number(r.kst.split(' ')[1]) >= 9 ? '같은 날 — 시만 9 빼기'
@@ -300,7 +300,7 @@ export default function CronPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['증상', '원인', '해결'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -312,9 +312,9 @@ export default function CronPage() {
                   { s: '실행됐는지 흔적이 없음', c: '출력이 파일이 아닌 메일로만 감', f: '명령 뒤에 >> /var/log/작업.log 2>&1 리다이렉트' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 600, fontSize: 12 }}>{r.s}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 12 }}>{r.c}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12, fontFamily: 'var(--font-mono)' }}>{r.f}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 600, fontSize: 13 }}>{r.s}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 13 }}>{r.c}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13, fontFamily: 'var(--font-mono)' }}>{r.f}</td>
                   </tr>
                 ))}
               </tbody>
@@ -340,7 +340,7 @@ export default function CronPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['원하는 주기', '표현식', '조건·비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -353,9 +353,9 @@ export default function CronPage() {
                   { p: '매월 첫째 월요일', e: '0 9 * * 1', n: '[ $(date +\\%d) -le 7 ] && 명령 — 0 9 1-7 * 1은 OR 규칙 탓에 1~7일 전부에도 실행되므로 금물' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 600, fontSize: 12 }}>{r.p}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 12, whiteSpace: 'nowrap' }}>{r.e}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.n}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--accent)', fontWeight: 600, fontSize: 13 }}>{r.p}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 13, whiteSpace: 'nowrap' }}>{r.e}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.n}</td>
                   </tr>
                 ))}
               </tbody>
@@ -381,9 +381,9 @@ export default function CronPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/dev/json', icon: '📋', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·트리·검증' },
-              { href: '/tools/dev/regex', icon: '🔍', name: '정규식 테스터', desc: '패턴 매칭·그룹·치환 미리보기' },
-              { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
+              { href: '/tools/dev/json', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·트리·검증' },
+              { href: '/tools/dev/regex', name: '정규식 테스터', desc: '패턴 매칭·그룹·치환 미리보기' },
+              { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -398,9 +398,8 @@ export default function CronPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

@@ -13,6 +13,8 @@ import {
   totalWeight, withLoss, tyingWire, calcPrice, perPiece,
   weightToCount, budgetToWeight, truckTrips, fmt, fmtKg,
 } from './rebarUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'calc' | 'reverse' | 'truck' | 'plan'
 
@@ -33,6 +35,8 @@ export default function RebarClient() {
   const [count, setCount] = useState('100')
   const [lossPct, setLossPct] = useState('5')
   const [withTying, setWithTying] = useState(true)
+  // 저장된 강도 등급·단가가 기본(SD400·100만원)과 다르면 '강도 등급·단가' 접기를 펼친 채로 시작
+  const [priceOptsOpen, setPriceOptsOpen] = useState(false)
 
   /* 탭 2 */
   const [revMode, setRevMode] = useState<'weight' | 'budget'>('weight')
@@ -58,6 +62,7 @@ export default function RebarClient() {
       const savedStrength = (Object.keys(STRENGTH_META) as Strength[]).find((st) => st === o.strength)
       if (savedStrength) setStrength(savedStrength)
       if (typeof o.pricePerTon === 'string') setPricePerTon(o.pricePerTon)
+      if ((savedStrength && savedStrength !== 'SD400') || (typeof o.pricePerTon === 'string' && o.pricePerTon !== '100')) setPriceOptsOpen(true)
       const savedLen = STANDARD_LENGTHS.find((l) => l === o.standardLen)
       if (savedLen !== undefined) setStandardLen(savedLen)
       if (typeof o.count === 'string') setCount(o.count)
@@ -134,57 +139,57 @@ export default function RebarClient() {
       {/* ════════ 탭 1: 본수 → 중량 ════════ */}
       {tab === 'calc' && (
         <>
+          {/* 입력 — 카드 하나, 구역은 1px 선으로 나눔 (2026-12 휴대폰 입력 줄이기) */}
           <div className={s.card}>
-            <span className={s.cardLabel}>철근 규격 (KS D 3504)</span>
-            <div className={s.pillRow}>
+            {/* 철근 규격 — 한 줄 버튼(넓은 화면 12칸 한 줄, 휴대폰 6칸 두 줄). kg/m은 aria-label과 아래 줄에 */}
+            <span className={s.secLabel} id="rebar-size-l">철근 규격 (KS D 3504)</span>
+            <div className={s.sizeGrid} role="group" aria-labelledby="rebar-size-l">
               {REBAR_SIZES.map((b) => (
                 <button
                   key={b}
                   aria-pressed={size === b}
+                  aria-label={`${b} (${fmt(REBAR_DATA[b].weightPerM, 2)} kg/m)`}
                   className={`${s.pill} ${size === b ? s.pillActive : ''}`}
                   onClick={() => setSize(b)}
                   type="button"
                 >
-                  {b} ({fmt(REBAR_DATA[b].weightPerM, 2)} kg/m)
+                  {b}
                 </button>
               ))}
             </div>
             <div className={s.helpText}>
-              공칭 직경 <strong>{data.diameter} mm</strong> · 단면적{' '}
+              <strong>{size}</strong> · 공칭 직경 <strong>{data.diameter} mm</strong> · 단면적{' '}
               <strong>{fmt(data.area, 1)} mm²</strong> · 1m 중량{' '}
               <strong className={s.cellAccent}>{fmt(data.weightPerM, 3)} kg</strong>
             </div>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>길이 · 본수 입력</span>
-
-            <div className={s.field} role="group" aria-labelledby="rebar-lenmode-label">
-              <span className={s.fieldLabel} id="rebar-lenmode-label">길이 모드</span>
-              <div className={s.pillRow}>
-                <button
-                  aria-pressed={lengthMode === 'standard'}
-                  className={`${s.pill} ${lengthMode === 'standard' ? s.pillActive : ''}`}
-                  onClick={() => setLengthMode('standard')}
-                  type="button"
-                >
-                  표준 길이
-                </button>
-                <button
-                  aria-pressed={lengthMode === 'custom'}
-                  className={`${s.pill} ${lengthMode === 'custom' ? s.pillActive : ''}`}
-                  onClick={() => setLengthMode('custom')}
-                  type="button"
-                >
-                  직접 입력
-                </button>
+            {/* 길이 — 표준/직접 고르기는 구역 머리 오른쪽 */}
+            <div className={s.sec}>
+              <div className={`${s.secHead} ${s.secHeadCtl}`}>
+                {lengthMode === 'standard'
+                  ? <span className={s.secLabel} id="rebar-stdlen-label">길이 (m)</span>
+                  : <label className={s.secLabel} htmlFor="rebar-length">길이 (m)</label>}
+                <div className={s.seg} role="group" aria-label="길이 입력 방식">
+                  <button
+                    aria-pressed={lengthMode === 'standard'}
+                    className={`${s.segBtn} ${lengthMode === 'standard' ? s.segBtnActive : ''}`}
+                    onClick={() => setLengthMode('standard')}
+                    type="button"
+                  >
+                    표준 길이
+                  </button>
+                  <button
+                    aria-pressed={lengthMode === 'custom'}
+                    className={`${s.segBtn} ${lengthMode === 'custom' ? s.segBtnActive : ''}`}
+                    onClick={() => setLengthMode('custom')}
+                    type="button"
+                  >
+                    직접 입력
+                  </button>
+                </div>
               </div>
-            </div>
-
-            {lengthMode === 'standard' ? (
-              <div className={s.field} role="group" aria-labelledby="rebar-stdlen-label">
-                <span className={s.fieldLabel} id="rebar-stdlen-label">표준 길이 (m)</span>
-                <div className={s.pillRow}>
+              {lengthMode === 'standard' ? (
+                <div className={s.lenGrid} role="group" aria-labelledby="rebar-stdlen-label">
                   {STANDARD_LENGTHS.map((l) => (
                     <button
                       key={l}
@@ -197,10 +202,7 @@ export default function RebarClient() {
                     </button>
                   ))}
                 </div>
-              </div>
-            ) : (
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="rebar-length">길이 (m)</label>
+              ) : (
                 <input id="rebar-length"
                   type="number" inputMode="decimal"
                   className={s.input}
@@ -210,24 +212,32 @@ export default function RebarClient() {
                   max={50}
                   step={0.1}
                 />
-              </div>
-            )}
+              )}
+            </div>
 
-            <div className={s.row2}>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="rebar-f2">본수 (개)</label>
-                <input id="rebar-f2"
-                  type="number" inputMode="decimal"
-                  className={s.input}
-                  value={count}
-                  onChange={(e) => setCount(e.target.value)}
-                  min={1}
-                  max={100000}
-                  step={1}
-                />
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="rebar-f3">절단 로스율 (%)</label>
+            {/* 본수 */}
+            <div className={s.sec}>
+              <label className={s.secLabel} htmlFor="rebar-f2">본수 (개)</label>
+              <input id="rebar-f2"
+                type="number" inputMode="decimal"
+                className={s.input}
+                value={count}
+                onChange={(e) => setCount(e.target.value)}
+                min={1}
+                max={100000}
+                step={1}
+              />
+            </div>
+
+            {/* 절단 로스율·결속선 — 기본값(5%·포함)이 있어 접어 둔다. 요약에 지금 값 */}
+            <details className={`ui-opts ${s.opts}`}>
+              <summary>
+                <span className="ui-optsL">로스율·결속선</span>
+                <span className="ui-optsV">절단 로스 <b>{lossPctN}%</b> · 결속선 <b>{withTying ? '포함' : '제외'}</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <label className={s.secLabel} htmlFor="rebar-f3" style={{ marginTop: 14 }}>절단 로스율 (%)</label>
                 <input id="rebar-f3"
                   type="number" inputMode="decimal"
                   className={s.input}
@@ -237,49 +247,51 @@ export default function RebarClient() {
                   max={20}
                   step={0.5}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
+                <div className={s.quickGrid5}>
                   {[0, 3, 5, 7, 10].map((p) => (
-                    <button key={p} className={s.pill} onClick={() => setLossPct(String(p))} type="button">
+                    <button key={p} aria-pressed={lossPct.trim() !== '' && lossPctN === p} className={`${s.pill} ${lossPct.trim() !== '' && lossPctN === p ? s.pillActive : ''}`} onClick={() => setLossPct(String(p))} type="button">
                       {p}%
                     </button>
                   ))}
                 </div>
+                <label htmlFor="rebar-tying" className={s.checkRow}>
+                  <input
+                    id="rebar-tying"
+                    type="checkbox"
+                    checked={withTying}
+                    onChange={(e) => setWithTying(e.target.checked)}
+                  />
+                  결속선 포함 (철근 1톤당 약 6.5kg)
+                </label>
               </div>
-            </div>
+            </details>
 
-            <label htmlFor="rebar-tying" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text)', cursor: 'pointer', marginTop: 6 }}>
-              <input
-                id="rebar-tying"
-                type="checkbox"
-                checked={withTying}
-                onChange={(e) => setWithTying(e.target.checked)}
-                style={{ width: 16, height: 16 }}
-              />
-              결속선 자동 포함 (철근 1톤당 약 6.5kg)
-            </label>
-          </div>
-
-          <div className={s.card}>
-            <span className={s.cardLabel}>강도 등급 · 단가</span>
-            <div className={s.row2}>
-              <div className={s.field} role="group" aria-labelledby="rebar-strength-label">
-                <span className={s.fieldLabel} id="rebar-strength-label">강도 등급 (가격 보정)</span>
-                <div className={s.pillRow}>
+            {/* 강도 등급·단가 — 가격(참고치)에만 쓰여 접어 둔다. 저장된 값이 기본과 다르면 펼친 채로 */}
+            <details className={`ui-opts ${s.opts}`} open={priceOptsOpen || undefined}>
+              <summary>
+                <span className="ui-optsL">강도 등급·단가</span>
+                <span className="ui-optsV"><b>{strength}</b> · SD400 톤당 <b>{priceTon}만원</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <span className={s.secLabel} id="rebar-strength-label" style={{ marginTop: 14 }}>강도 등급 (가격 보정)</span>
+                <div className={s.quickGrid4} role="group" aria-labelledby="rebar-strength-label">
                   {(Object.keys(STRENGTH_META) as Strength[]).map((st) => (
                     <button
                       key={st}
                       aria-pressed={strength === st}
+                      aria-label={`${st} (×${STRENGTH_META[st].priceFactor})`}
                       className={`${s.pill} ${strength === st ? s.pillActive : ''}`}
                       onClick={() => setStrength(st)}
                       type="button"
                     >
-                      {st} (×{STRENGTH_META[st].priceFactor})
+                      {st}
                     </button>
                   ))}
                 </div>
-              </div>
-              <div className={s.field}>
-                <label className={s.fieldLabel} htmlFor="rebar-sd400">SD400 톤당 단가 (만원)</label>
+                <p className={s.secNote}><b>{strength}</b> · 가격 보정 ×{STRENGTH_META[strength].priceFactor}</p>
+
+                <label className={s.secLabel} htmlFor="rebar-sd400" style={{ marginTop: 16 }}>SD400 톤당 단가 (만원)</label>
                 <input id="rebar-sd400"
                   type="number" inputMode="decimal"
                   className={s.input}
@@ -289,32 +301,34 @@ export default function RebarClient() {
                   max={300}
                   step={5}
                 />
-                <div className={s.pillRow} style={{ marginTop: 8 }}>
+                <div className={s.quickGrid4}>
                   {[80, 100, 120, 150].map((p) => (
-                    <button key={p} className={s.pill} onClick={() => setPricePerTon(String(p))} type="button">
+                    <button key={p} aria-pressed={pricePerTon.trim() !== '' && priceTon === p} className={`${s.pill} ${pricePerTon.trim() !== '' && priceTon === p ? s.pillActive : ''}`} onClick={() => setPricePerTon(String(p))} type="button">
                       {p}만원
                     </button>
                   ))}
                 </div>
               </div>
-            </div>
+            </details>
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{size} · {length}m × {countN}본</p>
-            <p className={s.heroValue}>
-              총 중량 <strong><RollingNumber value={fmtKg(finalKg)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              철근 예상 가격{' '}
-              <strong style={{ color: 'var(--accent)' }}>
-                {fmt(priceMan, 1)} 만원
-              </strong>
-              {' · '}1본 무게{' '}
-              <strong style={{ color: 'var(--text)' }}>{fmt(piece, 2)} kg</strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{size} · {length}m × {countN}본</p>
+              <p className={s.heroValue}>
+                총 중량 <strong><RollingNumber value={fmtKg(finalKg)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                철근 예상 가격{' '}
+                <strong style={{ color: 'var(--accent)' }}>
+                  {fmt(priceMan, 1)} 만원
+                </strong>
+                {' · '}1본 무게{' '}
+                <strong style={{ color: 'var(--text)' }}>{fmt(piece, 2)} kg</strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 상세표 */}
           <div className={s.card}>
@@ -438,20 +452,22 @@ export default function RebarClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>
-              {revMode === 'weight' ? `${revTons}톤` : `${revBudget}만원`} ·{' '}
-              {revLength}m 길이 기준
-            </p>
-            <p className={s.heroValue}>
-              ≈ <strong><RollingNumber value={fmtKg(targetKg)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              {revMode === 'budget' && (priceTon > 0
-                ? `${strength} ${priceTon}만원/톤 기준`
-                : '⚠️ 본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>
+                {revMode === 'weight' ? `${revTons}톤` : `${revBudget}만원`} ·{' '}
+                {revLength}m 길이 기준
+              </p>
+              <p className={s.heroValue}>
+                ≈ <strong><RollingNumber value={fmtKg(targetKg)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                {revMode === 'budget' && (priceTon > 0
+                  ? `${strength} ${priceTon}만원/톤 기준`
+                  : '본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
+              </p>
+            </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>규격별 본수 매트릭스</span>
@@ -550,7 +566,7 @@ export default function RebarClient() {
                     className={`${s.truckCard} ${!canCarry ? s.truckDisabled : ''}`}
                   >
                     <p className={s.truckTitle}>
-                      {t.emoji} {t.label}
+                      {t.label}
                     </p>
                     <p className={s.truckCap}>
                       적재 <strong>{t.capacityKg.toLocaleString()} kg</strong>
@@ -566,13 +582,13 @@ export default function RebarClient() {
                         </p>
                         {t.legalLenM !== undefined && shipMaxLen > t.legalLenM && (
                           <p className={s.truckNote} style={{ color: 'var(--warning)' }}>
-                            ⚠️ 법정 적재길이(약 {t.legalLenM}m) 초과 — 경찰서장 허가 또는 절단 필요
+                            법정 적재길이(약 {t.legalLenM}m) 초과 — 경찰서장 허가 또는 절단 필요
                           </p>
                         )}
                       </>
                     ) : (
                       <p className={s.truckTrips} style={{ color: 'var(--pink-600)' }}>
-                        ❌ 길이 초과
+                        ✕ 길이 초과
                       </p>
                     )}
                     <p className={s.truckCost}>운반비 {t.costRange}</p>
@@ -592,7 +608,7 @@ export default function RebarClient() {
               • 회차가 많아지면 5톤 1회보다 11톤 1회가 경제적인 경우 多<br />
               • 운반비는 거리·시기·결박 작업 포함 여부로 변동
               {availableTrucks.length === 0 && (
-                <><br />• ⚠️ 선택한 길이를 운반할 수 있는 트럭이 없습니다 — 절단 필요</>
+                <><br />• 선택한 길이를 운반할 수 있는 트럭이 없습니다 — 절단 필요</>
               )}
             </p>
           </div>
@@ -607,7 +623,7 @@ export default function RebarClient() {
             <div className={s.planGrid}>
               {REBAR_PLANS.map((p) => (
                 <div key={p.id} className={s.planCard}>
-                  <p className={s.planTitle}>{p.emoji} {p.label}</p>
+                  <p className={s.planTitle}>{p.label}</p>
                   <p className={s.planSpec}>{p.spec}</p>
                   <div className={s.planSpecs}>
                     <span>피복 <b>{p.cover} mm</b></span>
@@ -615,7 +631,7 @@ export default function RebarClient() {
                     <span>1m² 무게 <b>{fmt(p.perM2 * REBAR_DATA[p.size].weightPerM, 1)} kg</b></span>
                   </div>
                   <p className={s.planDesc}>{p.desc}</p>
-                  <p className={s.planCaution}>⚠️ {p.caution}</p>
+                  <p className={s.planCaution}>{p.caution}</p>
                 </div>
               ))}
             </div>
@@ -636,7 +652,7 @@ export default function RebarClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/wire" className={s.crossLink}>
-        ⚡ 전선 굵기 계산기 → 현장 분전반·임시전기는 여기로
+        전선 굵기 계산기 → 현장 분전반·임시전기는 여기로
       </Link>
     </div>
   )

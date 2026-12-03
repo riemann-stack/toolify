@@ -8,18 +8,17 @@ export type ScrewSystem = 'metric' | 'unc' | 'unf' | 'pt' | 'npt' | 'wood' | 'dr
 export interface SystemMeta {
   key: ScrewSystem
   label: string
-  emoji: string
   desc: string
 }
 
 export const SYSTEMS: SystemMeta[] = [
-  { key: 'metric',  label: '미터 나사 (M)',     emoji: '🔩', desc: '한국 표준 — M3, M6, M10 등' },
-  { key: 'unc',     label: 'UNC',               emoji: '🔧', desc: '미국 표준 보통 피치' },
-  { key: 'unf',     label: 'UNF',               emoji: '🔨', desc: '미국 표준 정밀 피치' },
-  { key: 'pt',      label: 'PT 파이프 나사',    emoji: '🚿', desc: '일본·한국 배관 표준' },
-  { key: 'npt',     label: 'NPT 파이프 나사',   emoji: '💧', desc: '미국 배관 표준' },
-  { key: 'wood',    label: '목재피스',           emoji: '🪵', desc: '목공·셀프 가구' },
-  { key: 'drywall', label: '석고피스',           emoji: '🧱', desc: '석고보드 시공' },
+  { key: 'metric',  label: '미터 나사 (M)',     desc: '한국 표준 — M3, M6, M10 등' },
+  { key: 'unc',     label: 'UNC',               desc: '미국 표준 보통 피치' },
+  { key: 'unf',     label: 'UNF',               desc: '미국 표준 정밀 피치' },
+  { key: 'pt',      label: 'PT 파이프 나사',    desc: '일본·한국 배관 표준' },
+  { key: 'npt',     label: 'NPT 파이프 나사',   desc: '미국 배관 표준' },
+  { key: 'wood',    label: '목재피스',           desc: '목공·셀프 가구' },
+  { key: 'drywall', label: '석고피스',           desc: '석고보드 시공' },
 ]
 
 // ── 소재별 보정 ──────────────────────
@@ -28,17 +27,16 @@ export type Material = 'steel' | 'aluminum' | 'stainless' | 'brass' | 'plastic'
 export interface MaterialMeta {
   key: Material
   label: string
-  emoji: string
   drillAdjust: number  // mm 더하기 (+ = 더 큰 드릴)
   note: string
 }
 
 export const MATERIALS: MaterialMeta[] = [
-  { key: 'steel',     label: '철 (Steel)',        emoji: '🔩', drillAdjust: 0,    note: '표준 — 절삭유 사용 권장' },
-  { key: 'aluminum',  label: '알루미늄',          emoji: '🟦', drillAdjust: 0.05, note: '연성 ↑ — 살짝 큰 드릴 + 절삭유' },
-  { key: 'stainless', label: '스테인리스',        emoji: '⚪', drillAdjust: 0.05, note: '마찰 ↑·가공 경화 — 저속·절삭유 필수' },
-  { key: 'brass',     label: '황동',              emoji: '🟫', drillAdjust: 0,    note: '절삭성 좋음 — 표준 드릴' },
-  { key: 'plastic',   label: '플라스틱',          emoji: '🟩', drillAdjust: 0,    note: '셀프태핑 가능 — 보통 파일럿홀만' },
+  { key: 'steel',     label: '철 (Steel)',        drillAdjust: 0,    note: '표준 — 절삭유 사용 권장' },
+  { key: 'aluminum',  label: '알루미늄',          drillAdjust: 0.05, note: '연성 ↑ — 살짝 큰 드릴 + 절삭유' },
+  { key: 'stainless', label: '스테인리스',        drillAdjust: 0.05, note: '마찰 ↑·가공 경화 — 저속·절삭유 필수' },
+  { key: 'brass',     label: '황동',              drillAdjust: 0,    note: '절삭성 좋음 — 표준 드릴' },
+  { key: 'plastic',   label: '플라스틱',          drillAdjust: 0,    note: '셀프태핑 가능 — 보통 파일럿홀만' },
 ]
 
 // ── 결합률 ──────────────────────────

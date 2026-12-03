@@ -128,9 +128,10 @@
 }
 
 /* ── 결과 그리드 ── */
+/* 칸 최소 320px — 867px(듀오 펼침, 레일 옆 좁은 본문)에서는 한 열로, 넓은 화면만 두 열 */
 .resultGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 6px;
 }
 @media (max-width: 540px) { .resultGrid { grid-template-columns: 1fr; } }
@@ -194,6 +195,8 @@
   color: var(--text);
 }
 .resultRowSource .resultValue { color: var(--accent); }
+/* 단위 글자: 0.7em(10.5px) → 보조 글자 하한 13px */
+.resultValueUnit { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
 .resultCopy {
   display: inline-flex;

@@ -241,11 +241,11 @@ const FAQ_LD = [
 
 /* 가이드 표·코드 공통 스타일 (토큰만) */
 const TABLE: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: 13 }
-const TH: CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TH_NUM: CSSProperties = { ...TH, textAlign: 'right' }
 const TD: CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top' }
 const TD_NUM: CSSProperties = { ...TD, textAlign: 'right', whiteSpace: 'nowrap' }
-const TD_MONO: CSSProperties = { ...TD, fontFamily: 'var(--font-mono)', fontSize: 12, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
+const TD_MONO: CSSProperties = { ...TD, fontFamily: 'var(--font-mono)', fontSize: 13, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }
 const TD_MUTED: CSSProperties = { ...TD, color: 'var(--muted)' }
 const ROW: CSSProperties = { borderBottom: '1px solid var(--border)' }
 const CODE_BOX: CSSProperties = {
@@ -254,7 +254,7 @@ const CODE_BOX: CSSProperties = {
   borderRadius: 'var(--radius-m)',
   padding: '14px 16px',
   fontFamily: 'var(--font-mono)',
-  fontSize: 12,
+  fontSize: 13,
   color: 'var(--text)',
   lineHeight: 1.7,
   overflowX: 'auto',
@@ -721,7 +721,7 @@ JSON.parse('9007199254740993')
                   { c: 'jq -S .',                            u: '키 재귀 정렬',              o: '본 도구 \'키 정렬\'과 거의 같은 정규화(정수 형태 키 순서만 다름)' },
                 ].map((r) => (
                   <tr key={r.c} style={ROW}>
-                    <td style={{ ...TD, fontWeight: 600, fontFamily: 'var(--font-mono)', fontSize: 12, whiteSpace: 'nowrap' }}>{r.c}</td>
+                    <td style={{ ...TD, fontWeight: 600, fontFamily: 'var(--font-mono)', fontSize: 13, whiteSpace: 'nowrap' }}>{r.c}</td>
                     <td style={TD}>{r.u}</td>
                     <td style={{ ...TD_MONO, color: 'var(--muted)' }}>{r.o}</td>
                   </tr>
@@ -928,14 +928,14 @@ diff <(jq -S . a.json) <(jq -S . b.json)`}</pre>
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/charcount',     icon: '🔡', name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
-              { href: '/tools/dev/base64',        icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
-              { href: '/tools/art/lorem',         icon: '📝', name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
-              { href: '/tools/art/color',         icon: '🎨', name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/unit/battery',      icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
-              { href: '/tools/dev/regex',         icon: '🔍', name: '정규식 테스트기',       desc: '매칭·캡처·치환·치트시트' },
-              { href: '/tools/dev/hash',          icon: '🔒', name: '해시 생성기',           desc: 'MD5·SHA·HMAC·파일 무결성' },
+              { href: '/tools/art/charcount',     name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
+              { href: '/tools/dev/base64',        name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
+              { href: '/tools/art/lorem',         name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
+              { href: '/tools/art/color',         name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/unit/battery',      name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/dev/regex',         name: '정규식 테스트기',       desc: '매칭·캡처·치환·치트시트' },
+              { href: '/tools/dev/hash',          name: '해시 생성기',           desc: 'MD5·SHA·HMAC·파일 무결성' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -950,9 +950,8 @@ diff <(jq -S . a.json) <(jq -S . b.json)`}</pre>
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

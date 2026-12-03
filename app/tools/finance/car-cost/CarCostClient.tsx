@@ -25,6 +25,8 @@ import {
   type Consumable,
 } from './carCostUtils'
 import { GASOLINE_PRICE } from '@/lib/krFuelPrices'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Mode = 'simple' | 'detail'
 type FuelTypeBasic = 'gas' | 'ev' | 'hybrid'
@@ -105,6 +107,7 @@ export default function CarCostClient() {
   const [insurance, setInsurance] = useState(800_000)
   const [carTax, setCarTax] = useState(200_000)
   const [parking, setParking] = useState(0)
+  const [extraOpen, setExtraOpen] = useState(false)   // 주차비·할부금 접힘 (2026-12)
 
   // ★ 할부 (NEW: 월 + 남은 개월)
   const [loanMonthly, setLoanMonthly] = useState(0)
@@ -266,51 +269,47 @@ export default function CarCostClient() {
       {/* ──────────── TAB 1: 유지비 계산 ──────────── */}
       {tab === 'main' && (
         <>
-          {/* 모드 토글 */}
-          <div className={s.modeToggle} role="group" aria-label="입력 모드">
-            <button aria-pressed={mode === 'simple'} className={`${s.modeBtn} ${mode === 'simple' ? s.modeActive : ''}`} onClick={() => setMode('simple')}>간단 모드</button>
-            <button aria-pressed={mode === 'detail'} className={`${s.modeBtn} ${mode === 'detail' ? s.modeActive : ''}`} onClick={() => setMode('detail')}>상세 모드</button>
-          </div>
-
-          {/* ── 차량 기본 ── */}
+          {/* ── 차량 기본 ── 휴대폰 입력 줄이기(2026-12): 월 연료비는 카드 머리 오른쪽, 주행거리 빠른 선택 한 줄, 연비·유가 나란히 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>① 차량 기본 정보</span>
-
-            <div className={`${s.subLabel} ${s.firstSub}`}>연료 타입</div>
-            <div className={s.fuelGrid} role="group" aria-label="연료 타입">
-              <button aria-pressed={fuelType === 'gas'} className={`${s.fuelBtn} ${s.fuelGas} ${fuelType === 'gas' ? s.fuelActive : ''}`} onClick={() => setFuelType('gas')}>가솔린/LPG</button>
-              <button aria-pressed={fuelType === 'ev'} className={`${s.fuelBtn} ${s.fuelEv} ${fuelType === 'ev' ? s.fuelActive : ''}`} onClick={() => setFuelType('ev')}>전기차</button>
-              <button aria-pressed={fuelType === 'hybrid'} className={`${s.fuelBtn} ${s.fuelHybrid} ${fuelType === 'hybrid' ? s.fuelActive : ''}`} onClick={() => setFuelType('hybrid')}>하이브리드</button>
+            <div className={s.cardHead}>
+              <span className={s.cardLabel}>① 차량 기본 정보</span>
+              <span className={s.headVal}>월 연료비 <b>{formatKRW(result.fuelMonthly)}</b></span>
             </div>
 
-            <div className={s.subLabel}>월 주행거리</div>
+            <div className={s.fuelGrid} role="group" aria-label="연료 타입">
+              <button type="button" aria-pressed={fuelType === 'gas'} className={`${s.fuelBtn} ${s.fuelGas} ${fuelType === 'gas' ? s.fuelActive : ''}`} onClick={() => setFuelType('gas')}>가솔린/LPG</button>
+              <button type="button" aria-pressed={fuelType === 'ev'} className={`${s.fuelBtn} ${s.fuelEv} ${fuelType === 'ev' ? s.fuelActive : ''}`} onClick={() => setFuelType('ev')}>전기차</button>
+              <button type="button" aria-pressed={fuelType === 'hybrid'} className={`${s.fuelBtn} ${s.fuelHybrid} ${fuelType === 'hybrid' ? s.fuelActive : ''}`} onClick={() => setFuelType('hybrid')}>하이브리드</button>
+            </div>
+
+            <label className={s.subLabel} htmlFor="cc-km">월 주행거리</label>
             <div className={s.inputRow}>
-              <input aria-label="월 주행거리 (km)" className={s.numInput} type="number" inputMode="decimal" min={0}
+              <input id="cc-km" aria-label="월 주행거리 (km)" className={s.numInput} type="number" inputMode="decimal" min={0}
                 value={monthlyKm || ''}
                 onChange={e => setMonthlyKm(Math.max(0, parseInt(e.target.value || '0', 10)))} />
               <span className={s.unit}>km</span>
             </div>
-            <div className={s.pills} role="group" aria-label="월 주행거리 빠른 선택">
+            <div className={s.kmGrid} role="group" aria-label="월 주행거리 빠른 선택 (km)">
               {[500, 1000, 1500, 2000, 3000].map(v => (
-                <button key={v} aria-pressed={monthlyKm === v} className={`${s.pill} ${monthlyKm === v ? s.pillActive : ''}`} onClick={() => setMonthlyKm(v)}>{v.toLocaleString()}km</button>
+                <button key={v} type="button" aria-pressed={monthlyKm === v} aria-label={`${v.toLocaleString()}km`} className={`${s.pill} ${monthlyKm === v ? s.pillActive : ''}`} onClick={() => setMonthlyKm(v)}>{v.toLocaleString()}</button>
               ))}
             </div>
 
             {fuelType !== 'ev' ? (
-              <div className={s.twoCol} style={{ marginTop: 14 }}>
+              <div className={`${s.pair} ${s.pairGap}`}>
                 <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>연비</div>
+                  <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-eff">연비</label>
                   <div className={s.inputRow}>
-                    <input aria-label="연비 (km/L)" className={s.numInput} type="number" inputMode="decimal" step="0.1"
+                    <input id="cc-eff" aria-label="연비 (km/L)" className={s.numInput} type="number" inputMode="decimal" step="0.1"
                       value={efficiency || ''}
                       onChange={e => setEfficiency(parseAmount(e.target.value))} />
                     <span className={s.unit}>km/L</span>
                   </div>
                 </div>
                 <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>유가</div>
+                  <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-fuel-price">유가</label>
                   <div className={s.inputRow}>
-                    <input aria-label="유가 (원/L)" className={s.numInput} type="number" inputMode="decimal"
+                    <input id="cc-fuel-price" aria-label="유가 (원/L)" className={s.numInput} type="number" inputMode="decimal"
                       value={fuelPrice || ''}
                       onChange={e => setFuelPrice(parseAmount(e.target.value))} />
                     <span className={s.unit}>원/L</span>
@@ -318,30 +317,30 @@ export default function CarCostClient() {
                 </div>
               </div>
             ) : (
-              <div className={s.twoCol} style={{ marginTop: 14 }}>
-                <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>전비</div>
-                  <div className={s.inputRow}>
-                    <input aria-label="전비 (km/kWh)" className={s.numInput} type="number" inputMode="decimal" step="0.1"
-                      value={evEff || ''}
-                      onChange={e => setEvEff(parseAmount(e.target.value))} />
-                    <span className={s.unit}>km/kWh</span>
+              <>
+                <div className={`${s.pair} ${s.pairGap}`}>
+                  <div>
+                    <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-ev-eff">전비</label>
+                    <div className={s.inputRow}>
+                      <input id="cc-ev-eff" aria-label="전비 (km/kWh)" className={s.numInput} type="number" inputMode="decimal" step="0.1"
+                        value={evEff || ''}
+                        onChange={e => setEvEff(parseAmount(e.target.value))} />
+                      <span className={s.unit}>km/kWh</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-charge">충전 단가</label>
+                    <div className={s.inputRow}>
+                      <input id="cc-charge" aria-label="충전 단가 (원/kWh)" className={s.numInput} type="number" inputMode="decimal"
+                        value={chargePrice || ''}
+                        onChange={e => setChargePrice(parseAmount(e.target.value))} />
+                      <span className={s.unit}>원/kWh</span>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>충전 단가</div>
-                  <div className={s.inputRow}>
-                    <input aria-label="충전 단가 (원/kWh)" className={s.numInput} type="number" inputMode="decimal"
-                      value={chargePrice || ''}
-                      onChange={e => setChargePrice(parseAmount(e.target.value))} />
-                    <span className={s.unit}>원/kWh</span>
-                  </div>
-                  <div className={s.helperText}>완속 약 200원, 급속 약 350원</div>
-                </div>
-              </div>
+                <div className={s.helperText}>충전 단가: 완속 약 200원, 급속 약 350원</div>
+              </>
             )}
-
-            <div className={s.helperText}>월 연료비 환산: <strong style={{ color: 'var(--accent)' }}>{formatKRW(result.fuelMonthly)}</strong></div>
           </div>
 
           {/* ── 감가상각 ── */}
@@ -359,8 +358,8 @@ export default function CarCostClient() {
             {deprOn && (
               <>
                 <div className={s.methodTabs} role="group" aria-label="감가 계산 방식">
-                  <button aria-pressed={deprMethod === 'direct'} className={`${s.methodBtn} ${deprMethod === 'direct' ? s.methodActive : ''}`} onClick={() => setDeprMethod('direct')}>A. 직접 입력</button>
-                  <button aria-pressed={deprMethod === 'rate'} className={`${s.methodBtn} ${deprMethod === 'rate' ? s.methodActive : ''}`} onClick={() => setDeprMethod('rate')}>B. 감가율 추정</button>
+                  <button type="button" aria-pressed={deprMethod === 'direct'} className={`${s.methodBtn} ${deprMethod === 'direct' ? s.methodActive : ''}`} onClick={() => setDeprMethod('direct')}>A. 직접 입력</button>
+                  <button type="button" aria-pressed={deprMethod === 'rate'} className={`${s.methodBtn} ${deprMethod === 'rate' ? s.methodActive : ''}`} onClick={() => setDeprMethod('rate')}>B. 감가율 추정</button>
                 </div>
 
                 {deprMethod === 'direct' ? (
@@ -400,7 +399,7 @@ export default function CarCostClient() {
                       <div className={`${s.subLabel} ${s.firstSub}`}>연 감가율</div>
                       <div className={s.pills} role="group" aria-label="연 감가율 빠른 선택">
                         {[5, 8, 10, 12, 15, 20].map(v => (
-                          <button key={v} aria-pressed={annualRate === v} className={`${s.pill} ${annualRate === v ? s.pillActive : ''}`} onClick={() => setAnnualRate(v)}>{v}%</button>
+                          <button key={v} type="button" aria-pressed={annualRate === v} className={`${s.pill} ${annualRate === v ? s.pillActive : ''}`} onClick={() => setAnnualRate(v)}>{v}%</button>
                         ))}
                       </div>
                       <div className={s.inputRow} style={{ marginTop: 8 }}>
@@ -416,14 +415,17 @@ export default function CarCostClient() {
             )}
           </div>
 
-          {/* ── 고정비 (★ 자동차세 자동 + 한국 평균 안내) ── */}
+          {/* ── 고정비 ── 휴대폰: 빠른 선택은 한 줄 4칸·3칸 두 줄, 월 환산은 이름 줄 오른쪽, 주차비·할부금은 접어 둠 */}
           <div className={s.card}>
             <span className={s.cardLabel}>③ 고정비</span>
             <div className={s.twoCol}>
               <div>
-                <div className={`${s.subLabel} ${s.firstSub}`}>
-                  자동차 보험료 (연)
-                  <HelpTip>2026년 한국 평균: 20대 신규 ~150만 / 30대 안정 ~90만 / 40~50대 무사고 ~70만 / 60대+ ~80만</HelpTip>
+                <div className={s.subHead}>
+                  <div className={`${s.subLabel} ${s.firstSub}`}>
+                    자동차 보험료 (연)
+                    <HelpTip>2026년 한국 평균: 20대 신규 ~150만 / 30대 안정 ~90만 / 40~50대 무사고 ~70만 / 60대+ ~80만</HelpTip>
+                  </div>
+                  <span className={s.subVal}>월 {formatKRW(insurance / 12)}</span>
                 </div>
                 <div className={s.inputRow}>
                   <input aria-label="자동차 보험료 (원/년)" className={s.numInput} type="text" inputMode="numeric" value={insurance ? insurance.toLocaleString('ko-KR') : ''} onChange={e => setInsurance(parseAmount(e.target.value))} />
@@ -431,22 +433,24 @@ export default function CarCostClient() {
                 </div>
                 <div className={s.optionRow4} style={{ marginTop: 6 }} role="group" aria-label="보험료 연령대 빠른 선택">
                   {KOREA_INSURANCE_AVG.map(a => (
-                    <button key={a.ageRange}
+                    <button key={a.ageRange} type="button"
                       aria-pressed={insurance === a.yearly}
                       className={`${s.optionBtn} ${insurance === a.yearly ? s.optionActive : ''}`}
                       onClick={() => setInsurance(a.yearly)}
                       title={a.note}>
                       {a.ageRange.split(' ')[0]}<br/>
-                      <span style={{ fontSize: 13 }}>{(a.yearly/10_000)}만</span>
+                      <span className={s.optionSub}>{(a.yearly/10_000)}만</span>
                     </button>
                   ))}
                 </div>
-                <div className={s.monthlyHint}>월 환산 {formatKRW(insurance / 12)}</div>
               </div>
               <div>
-                <div className={`${s.subLabel} ${s.firstSub}`}>
-                  자동차세 (연)
-                  <HelpTip>배기량 × cc당 세액(1,000cc 이하 80원 / 1,600cc 이하 140원 / 초과 200원) + 지방교육세 30%. 예: 1,000cc 10.4만 / 1,600cc 29.1만 / 2,000cc 52만 / 3,000cc 78만 / 전기차 13만. 차령 3년차부터 매년 5% 경감(최대 50%).</HelpTip>
+                <div className={s.subHead}>
+                  <div className={`${s.subLabel} ${s.firstSub}`}>
+                    자동차세 (연)
+                    <HelpTip>배기량 × cc당 세액(1,000cc 이하 80원 / 1,600cc 이하 140원 / 초과 200원) + 지방교육세 30%. 예: 1,000cc 10.4만 / 1,600cc 29.1만 / 2,000cc 52만 / 3,000cc 78만 / 전기차 13만. 차령 3년차부터 매년 5% 경감(최대 50%).</HelpTip>
+                  </div>
+                  <span className={s.subVal}>월 {formatKRW(carTax / 12)}</span>
                 </div>
                 <div className={s.inputRow}>
                   <input aria-label="자동차세 (원/년)" className={s.numInput} type="text" inputMode="numeric" value={carTax ? carTax.toLocaleString('ko-KR') : ''} onChange={e => setCarTax(parseAmount(e.target.value))} />
@@ -454,95 +458,107 @@ export default function CarCostClient() {
                 </div>
                 <div className={s.optionRow6} style={{ marginTop: 6 }} role="group" aria-label="자동차세 배기량 빠른 선택">
                   {fuelType === 'ev' ? (
-                    <button aria-pressed={carTax === EV_AUTO_TAX} className={`${s.optionBtn} ${carTax === EV_AUTO_TAX ? s.optionActive : ''}`}
-                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span style={{ fontSize: 13 }}>13만</span></button>
+                    <button type="button" aria-pressed={carTax === EV_AUTO_TAX} className={`${s.optionBtn} ${carTax === EV_AUTO_TAX ? s.optionActive : ''}`}
+                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span className={s.optionSub}>13만</span></button>
                   ) : (
                     AUTO_TAX_BRACKETS.slice(0, 6).map(b => (
-                      <button key={b.ccMax}
+                      <button key={b.ccMax} type="button"
                         aria-pressed={carTax === b.yearly}
                         className={`${s.optionBtn} ${carTax === b.yearly ? s.optionActive : ''}`}
                         onClick={() => setCarTax(b.yearly)}
                         title={b.desc}>
                         {b.ccMax.toLocaleString()}cc<br/>
-                        <span style={{ fontSize: 13 }}>{Math.round(b.yearly / 1_000) / 10}만</span>
+                        <span className={s.optionSub}>{Math.round(b.yearly / 1_000) / 10}만</span>
                       </button>
                     ))
                   )}
                 </div>
-                <div className={s.monthlyHint}>월 환산 {formatKRW(carTax / 12)}</div>
               </div>
-            </div>
-            <div className={s.twoCol} style={{ marginTop: 12 }}>
-              <div>
-                <div className={`${s.subLabel} ${s.firstSub}`}>월 주차비</div>
-                <div className={s.inputRow}>
-                  <input aria-label="월 주차비 (원)" className={s.numInput} type="text" inputMode="numeric" value={parking ? parking.toLocaleString('ko-KR') : ''} onChange={e => setParking(parseAmount(e.target.value))} />
-                  <span className={s.unit}>원/월</span>
-                </div>
-              </div>
-              <div></div>
             </div>
 
-            {/* ★ 할부 NEW: 월 + 남은 개월 */}
-            <div className={s.twoCol} style={{ marginTop: 12 }}>
-              <div>
-                <div className={`${s.subLabel} ${s.firstSub}`}>
-                  할부금 (월)
-                  <HelpTip>현재 월 납입 중인 할부금. 할부 종료 후 0이 됨.</HelpTip>
-                </div>
-                <div className={s.inputRow}>
-                  <input aria-label="할부금 (원/월)" className={s.numInput} type="text" inputMode="numeric" value={loanMonthly ? loanMonthly.toLocaleString('ko-KR') : ''} onChange={e => setLoanMonthly(parseAmount(e.target.value))} />
-                  <span className={s.unit}>원/월</span>
+            {/* 주차비·할부금 — 없는 사람이 많아 접어 두고, 요약에 지금 값 */}
+            <details className={`ui-opts ${s.optsInCard}`} open={extraOpen} onToggle={e => setExtraOpen(e.currentTarget.open)}>
+              <summary>
+                <span className="ui-optsL">주차비·할부금</span>
+                <span className="ui-optsV">주차 <b>{parking > 0 ? `월 ${formatKRW(parking)}` : '없음'}</b> · 할부 <b>{loanMonthly > 0 ? `월 ${formatKRW(loanMonthly)}${loanRemainingMonths > 0 ? ` × ${loanRemainingMonths}개월` : ''}` : '없음'}</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={s.optsFields}>
+                  <div>
+                    <div className={`${s.subLabel} ${s.firstSub}`}>월 주차비</div>
+                    <div className={s.inputRow}>
+                      <input aria-label="월 주차비 (원)" className={s.numInput} type="text" inputMode="numeric" value={parking ? parking.toLocaleString('ko-KR') : ''} onChange={e => setParking(parseAmount(e.target.value))} />
+                      <span className={s.unit}>원/월</span>
+                    </div>
+                  </div>
+                  <div className={s.twoCol}>
+                    <div>
+                      <div className={`${s.subLabel} ${s.firstSub}`}>
+                        할부금 (월)
+                        <HelpTip>현재 월 납입 중인 할부금. 할부 종료 후 0이 됨.</HelpTip>
+                      </div>
+                      <div className={s.inputRow}>
+                        <input aria-label="할부금 (원/월)" className={s.numInput} type="text" inputMode="numeric" value={loanMonthly ? loanMonthly.toLocaleString('ko-KR') : ''} onChange={e => setLoanMonthly(parseAmount(e.target.value))} />
+                        <span className={s.unit}>원/월</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className={`${s.subLabel} ${s.firstSub}`}>
+                        남은 할부 기간
+                        <HelpTip>현재부터 남은 할부 개월 수. 5년·10년 총비용 계산 시 이 기간만 가산됩니다.</HelpTip>
+                      </div>
+                      <div className={s.inputRow}>
+                        <input aria-label="남은 할부 기간 (개월)" className={s.numInput} type="number" inputMode="decimal" value={loanRemainingMonths || ''} onChange={e => setLoanRemainingMonths(parseAmount(e.target.value))} />
+                        <span className={s.unit}>개월</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div>
-                <div className={`${s.subLabel} ${s.firstSub}`}>
-                  남은 할부 기간
-                  <HelpTip>현재부터 남은 할부 개월 수. 5년·10년 총비용 계산 시 이 기간만 가산됩니다.</HelpTip>
-                </div>
-                <div className={s.inputRow}>
-                  <input aria-label="남은 할부 기간 (개월)" className={s.numInput} type="number" inputMode="decimal" value={loanRemainingMonths || ''} onChange={e => setLoanRemainingMonths(parseAmount(e.target.value))} />
-                  <span className={s.unit}>개월</span>
-                </div>
-              </div>
-            </div>
+            </details>
           </div>
 
-          {/* ── 변동비 (라벨·도움말·플레이스홀더 명확화) ── */}
+          {/* ── 변동비 ── 간단·상세 모드는 이 카드에만 쓰이므로 카드 머리에. 안내는 한 줄, 세차비·정비비 나란히 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>④ 변동비 · 소모품</span>
-            <p className={s.cardIntro}>
-              매달 평균적으로 들어가는 <strong>세차 + 정비·소모품</strong> 비용을 입력하세요.
-              잘 모르겠으면 아래 예시 평균값으로 채워두세요.
-            </p>
+            <div className={s.cardHead}>
+              <span className={s.cardLabel}>④ 변동비 · 소모품</span>
+              <div className={s.modeToggle} role="group" aria-label="변동비 입력 모드">
+                <button type="button" aria-pressed={mode === 'simple'} className={`${s.modeBtn} ${mode === 'simple' ? s.modeActive : ''}`} onClick={() => setMode('simple')}>간단 모드</button>
+                <button type="button" aria-pressed={mode === 'detail'} className={`${s.modeBtn} ${mode === 'detail' ? s.modeActive : ''}`} onClick={() => setMode('detail')}>상세 모드</button>
+              </div>
+            </div>
 
             {mode === 'simple' ? (
-              <div className={s.twoCol}>
-                <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>
-                    🚿 세차비 (월 평균)
-                    <HelpTip>셀프 세차 1만 / 자동 세차 2~3만 / 손세차 5~8만. 평균 1~3만 원/월.</HelpTip>
+              <>
+                <p className={s.introLine}>매달 드는 평균 비용 — 모르면 예시 평균값 그대로 두세요</p>
+                <div className={s.pair}>
+                  <div>
+                    <div className={`${s.subLabel} ${s.firstSub}`}>
+                      세차비
+                      <HelpTip>셀프 세차 1만 / 자동 세차 2~3만 / 손세차 5~8만. 평균 1~3만 원/월.</HelpTip>
+                    </div>
+                    <div className={s.inputRow}>
+                      <input aria-label="세차비 월 평균 (원)" className={s.numInput} type="text" inputMode="numeric" placeholder="예: 20000"
+                        value={washSimple ? washSimple.toLocaleString('ko-KR') : ''} onChange={e => setWashSimple(parseAmount(e.target.value))} />
+                      <span className={s.unit}>원/월</span>
+                    </div>
+                    <div className={s.exampleHint}>일반 평균 1~3만 원</div>
                   </div>
-                  <div className={s.inputRow}>
-                    <input aria-label="세차비 월 평균 (원)" className={s.numInput} type="text" inputMode="numeric" placeholder="예: 20000"
-                      value={washSimple ? washSimple.toLocaleString('ko-KR') : ''} onChange={e => setWashSimple(parseAmount(e.target.value))} />
-                    <span className={s.unit}>원/월</span>
+                  <div>
+                    <div className={`${s.subLabel} ${s.firstSub}`}>
+                      정비·소모품
+                      <HelpTip>엔진오일(1만km/12개월) 약 월 1.2만 + 타이어(4만km) 월 1.5~2.5만 + 와이퍼·에어컨 필터·정비점검 월 1~2만 = 합계 약 4~6만 원/월. 고연식·고주행 차량은 7~10만 원.</HelpTip>
+                    </div>
+                    <div className={s.inputRow}>
+                      <input aria-label="정비·소모품 월 평균 (원)" className={s.numInput} type="text" inputMode="numeric" placeholder="예: 50000"
+                        value={variableCost ? variableCost.toLocaleString('ko-KR') : ''} onChange={e => setVariableCost(parseAmount(e.target.value))} />
+                      <span className={s.unit}>원/월</span>
+                    </div>
+                    <div className={s.exampleHint}>일반 평균 4~6만 원</div>
                   </div>
-                  <div className={s.exampleHint}>일반 평균 1~3만 원</div>
                 </div>
-                <div>
-                  <div className={`${s.subLabel} ${s.firstSub}`}>
-                    🔧 정비·소모품 (월 평균)
-                    <HelpTip>엔진오일(1만km/12개월) 약 월 1.2만 + 타이어(4만km) 월 1.5~2.5만 + 와이퍼·에어컨 필터·정비점검 월 1~2만 = 합계 약 4~6만 원/월. 고연식·고주행 차량은 7~10만 원.</HelpTip>
-                  </div>
-                  <div className={s.inputRow}>
-                    <input aria-label="정비·소모품 월 평균 (원)" className={s.numInput} type="text" inputMode="numeric" placeholder="예: 50000"
-                      value={variableCost ? variableCost.toLocaleString('ko-KR') : ''} onChange={e => setVariableCost(parseAmount(e.target.value))} />
-                    <span className={s.unit}>원/월</span>
-                  </div>
-                  <div className={s.exampleHint}>엔진오일·타이어·정비비 합산 평균 4~6만 원</div>
-                </div>
-              </div>
+              </>
             ) : (
               <>
                 <p className={s.helperText} style={{ marginTop: 0, marginBottom: 10 }}>
@@ -559,7 +575,7 @@ export default function CarCostClient() {
                     }
                     return (
                       <div key={c.key} className={`${s.consumableRow} ${!c.enabled ? s.disabled : ''}`}>
-                        <div className={s.consumableName}>{c.icon} {c.name}</div>
+                        <div className={s.consumableName}>{c.name}</div>
                         <input aria-label={`${c.name} 1회 교체 비용 (원)`} className={s.smallNum} type="text" inputMode="numeric" placeholder="비용"
                           value={c.cost ? c.cost.toLocaleString('ko-KR') : ''} onChange={e => upd({ cost: parseAmount(e.target.value) })} disabled={!c.enabled}
                           data-label="1회 비용(원)" />
@@ -575,7 +591,7 @@ export default function CarCostClient() {
                     )
                   })}
                 </div>
-                <div className={s.helperText}>💡 km·개월 둘 다 입력 시 먼저 도달하는 기준이 적용됩니다.</div>
+                <div className={s.helperText}>km·개월 둘 다 입력 시 먼저 도달하는 기준이 적용됩니다.</div>
               </>
             )}
 
@@ -583,24 +599,26 @@ export default function CarCostClient() {
           </div>
 
           {/* ── 결과 히어로 ── */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLead}>내 차는 하루에 약</div>
-            <div className={s.heroNum}><RollingNumber value={formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)} /></div>
-            <div className={s.heroLead} style={{ marginTop: 6, marginBottom: 0 }}>씩 쓰고 있어요</div>
-
-            <div className={s.heroDual}>
-              <div className={s.heroDualBox}>
-                <div className={s.heroDualLabel}>감가 제외</div>
-                <div className={s.heroDualVal}>월 {formatKRW(result.monthlyExclDepr)}</div>
-                <div className={s.heroDualSub}>일 {formatKRW(result.monthlyExclDepr / 30.5)}</div>
-              </div>
-              <div className={s.heroDualBox}>
-                <div className={s.heroDualLabel}>감가 포함</div>
-                <div className={s.heroDualVal}>월 {formatKRW(result.monthlyInclDepr)}</div>
-                <div className={s.heroDualSub}>일 {formatKRW(result.monthlyInclDepr / 30.5)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLead}>내 차는 하루에 약</div>
+              <div className={s.heroNum}><RollingNumber value={formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)} /></div>
+              <div className={s.heroLead} style={{ marginTop: 6, marginBottom: 0 }}>씩 쓰고 있어요</div>
+  
+              <div className={s.heroDual}>
+                <div className={s.heroDualBox}>
+                  <div className={s.heroDualLabel}>감가 제외</div>
+                  <div className={s.heroDualVal}>월 {formatKRW(result.monthlyExclDepr)}</div>
+                  <div className={s.heroDualSub}>일 {formatKRW(result.monthlyExclDepr / 30.5)}</div>
+                </div>
+                <div className={s.heroDualBox}>
+                  <div className={s.heroDualLabel}>감가 포함</div>
+                  <div className={s.heroDualVal}>월 {formatKRW(result.monthlyInclDepr)}</div>
+                  <div className={s.heroDualSub}>일 {formatKRW(result.monthlyInclDepr / 30.5)}</div>
+                </div>
               </div>
             </div>
-          </div>
+          </ResultBand>
 
           {/* ★ 3·5·10년 비교 카드 (NEW) */}
           <div className={s.card}>
@@ -651,7 +669,7 @@ export default function CarCostClient() {
                     const pct = total > 0 ? (it.value / total) * 100 : 0
                     return (
                       <tr key={it.key}>
-                        <td>{it.icon} {it.label}</td>
+                        <td>{it.label}</td>
                         <td className={s.numCell}>{formatKRW(it.value)}</td>
                         <td className={s.pctCell}>{pct.toFixed(0)}%</td>
                       </tr>
@@ -726,21 +744,24 @@ export default function CarCostClient() {
       {tab === 'purchase' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>현금 vs 할부 vs 리스 vs 장기렌트</strong> 4가지 비교. 동일 차량·기간 가정.
+            <strong>현금 vs 할부 vs 리스 vs 장기렌트</strong> 4가지 비교. 동일 차량·기간 가정.
           </div>
 
-          <div className={s.threeCol}>
-            <div className={s.card}>
-              <span className={s.cardLabel}>차량 가격</span>
+          {/* 입력 — 카드 6장을 한 장으로 (휴대폰 입력 줄이기 2026-12: 금리·기간 나란히, 한국어 금액은 이름 줄 오른쪽) */}
+          <div className={`${s.card} ${s.formGrid}`}>
+            <div className={s.span2}>
+              <div className={s.subHead}>
+                <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-price">차량 가격</label>
+                <span className={s.subVal}>{formatKoreanCurrency(pCarPrice)}</span>
+              </div>
               <div className={s.inputRow}>
-                <input aria-label="차량 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={pCarPrice ? pCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setPCarPrice(parseAmount(e.target.value))} />
+                <input id="cc-p-price" aria-label="차량 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={pCarPrice ? pCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setPCarPrice(parseAmount(e.target.value))} />
                 <span className={s.unit}>원</span>
               </div>
-              <div className={s.helperText}>{formatKoreanCurrency(pCarPrice)}</div>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>차량 카테고리</span>
-              <select aria-label="차종 (감가율 기준)" className={s.selectInput} value={pCarCategory} onChange={e => setPCarCategory(e.target.value)} style={{
+            <div className={s.span2}>
+              <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-cat">차량 카테고리</label>
+              <select id="cc-p-cat" aria-label="차종 (감가율 기준)" className={s.selectInput} value={pCarCategory} onChange={e => setPCarCategory(e.target.value)} style={{
                 background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px',
                 fontSize: 15, fontFamily: 'var(--font-sans)', color: 'var(--text)', outline: 'none', width: '100%', cursor: 'pointer'
               }}>
@@ -749,43 +770,42 @@ export default function CarCostClient() {
                 ))}
               </select>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>보유 기간</span>
+            <div className={s.span2}>
+              <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-years">보유 기간</label>
               <div className={s.inputRow}>
-                <input aria-label="보유 기간 (년)" className={s.numInput} type="number" inputMode="decimal" value={pYears || ''} onChange={e => setPYears(Math.max(1, parseInt(e.target.value || '1', 10)))} />
+                <input id="cc-p-years" aria-label="보유 기간 (년)" className={s.numInput} type="number" inputMode="decimal" value={pYears || ''} onChange={e => setPYears(Math.max(1, parseInt(e.target.value || '1', 10)))} />
                 <span className={s.unit}>년</span>
               </div>
               <div className={s.pills} role="group" aria-label="보유 기간 빠른 선택">
                 {[3, 5, 7, 10].map(y => (
-                  <button key={y} aria-pressed={pYears === y} className={`${s.pill} ${pYears === y ? s.pillActive : ''}`} onClick={() => setPYears(y)}>{y}년</button>
+                  <button key={y} type="button" aria-pressed={pYears === y} className={`${s.pill} ${pYears === y ? s.pillActive : ''}`} onClick={() => setPYears(y)}>{y}년</button>
                 ))}
               </div>
             </div>
-          </div>
-
-          <div className={s.threeCol}>
-            <div className={s.card}>
-              <span className={s.cardLabel}>할부 금리 (연)</span>
+            <div>
+              <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-rate">할부 금리 (연)</label>
               <div className={s.inputRow}>
-                <input aria-label="할부 금리 (연 %)" className={s.numInput} type="number" inputMode="decimal" step="0.1" value={pLoanRate || ''} onChange={e => setPLoanRate(parseAmount(e.target.value))} />
+                <input id="cc-p-rate" aria-label="할부 금리 (연 %)" className={s.numInput} type="number" inputMode="decimal" step="0.1" value={pLoanRate || ''} onChange={e => setPLoanRate(parseAmount(e.target.value))} />
                 <span className={s.unit}>%</span>
               </div>
               <div className={s.helperText}>2026 한국 평균 5~7%</div>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>할부 기간</span>
+            <div>
+              <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-months">할부 기간</label>
               <div className={s.inputRow}>
-                <input aria-label="할부 기간 (개월)" className={s.numInput} type="number" inputMode="decimal" value={pLoanMonths || ''} onChange={e => setPLoanMonths(parseAmount(e.target.value))} />
+                <input id="cc-p-months" aria-label="할부 기간 (개월)" className={s.numInput} type="number" inputMode="decimal" value={pLoanMonths || ''} onChange={e => setPLoanMonths(parseAmount(e.target.value))} />
                 <span className={s.unit}>개월</span>
               </div>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>선수금</span>
+            <div className={s.span2}>
+              <div className={s.subHead}>
+                <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-p-down">선수금</label>
+                <span className={s.subVal}>{formatKoreanCurrency(pLoanDown)}</span>
+              </div>
               <div className={s.inputRow}>
-                <input aria-label="선수금 (원)" className={s.numInput} type="text" inputMode="numeric" value={pLoanDown ? pLoanDown.toLocaleString('ko-KR') : ''} onChange={e => setPLoanDown(parseAmount(e.target.value))} />
+                <input id="cc-p-down" aria-label="선수금 (원)" className={s.numInput} type="text" inputMode="numeric" value={pLoanDown ? pLoanDown.toLocaleString('ko-KR') : ''} onChange={e => setPLoanDown(parseAmount(e.target.value))} />
                 <span className={s.unit}>원</span>
               </div>
-              <div className={s.helperText}>{formatKoreanCurrency(pLoanDown)}</div>
             </div>
           </div>
 
@@ -801,9 +821,9 @@ export default function CarCostClient() {
                   <div className={s.purchaseMonthly}>월 평균 {formatKRW(r.monthly)}</div>
                   <div className={s.purchaseDetail}>{r.detail}</div>
                   <div className={s.purchaseProsCons}>
-                    <div>📌 <strong>소유:</strong> {r.ownership}</div>
-                    <div style={{ color: 'var(--emerald-600)' }}>✅ {r.pros}</div>
-                    <div style={{ color: 'var(--red-600)' }}>⚠️ {r.cons}</div>
+                    <div><strong>소유:</strong> {r.ownership}</div>
+                    <div style={{ color: 'var(--emerald-600)' }}>✓ {r.pros}</div>
+                    <div style={{ color: 'var(--red-600)' }}>{r.cons}</div>
                   </div>
                 </div>
               )
@@ -811,7 +831,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 리스·장기렌트는 회사·계약 조건에 따라 차이 큼.</strong> 광고 표시 가격 ≠ 실제 비용.
+            <strong>리스·장기렌트는 회사·계약 조건에 따라 차이 큼.</strong> 광고 표시 가격 ≠ 실제 비용.
             잔존가치·중도 해지·보험·정비 별도 옵션 등 숨은 비용 많으니 계약서 꼼꼼히. 실제 견적은 캐피탈 회사 직접 문의.
           </div>
 
@@ -831,7 +851,7 @@ export default function CarCostClient() {
       {tab === 'car' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>현재 차 vs 후보 A vs 후보 B</strong> — 5년 보유 가정 총비용 비교. 월 주행거리는 「유지비 계산」 탭 값 사용 ({formatNum(monthlyKm)}km/월).
+            <strong>현재 차 vs 후보 A vs 후보 B</strong> — 5년 보유 가정 총비용 비교. 월 주행거리는 「유지비 계산」 탭 값 사용 ({formatNum(monthlyKm)}km/월).
           </div>
 
           {carRows.map((row) => (
@@ -904,7 +924,7 @@ export default function CarCostClient() {
           {/* 비교 표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>차종별 5년 총비용 비교</span>
-            <div className={s.carCompareWrap}>
+            <div className={`${s.carCompareWrap} tableScroll`}>
               <table className={s.carCompareTable}>
                 <thead>
                   <tr>
@@ -938,7 +958,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 본 비교는 평균 가정값</strong>입니다. 실제 보험료는 운전 경력·할인 특약, 정비비는 차량 상태에 따라 큰 차이.
+            <strong>본 비교는 평균 가정값</strong>입니다. 실제 보험료는 운전 경력·할인 특약, 정비비는 차량 상태에 따라 큰 차이.
             중고차 시세는 KB차차차·엔카 등 전문 사이트 참고. 「이 차 사세요」 같은 추천 X — 본인 상황·취향에 맞게 결정.
           </div>
         </>
@@ -948,35 +968,40 @@ export default function CarCostClient() {
       {tab === 'fuel' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>가솔린 vs 디젤 vs LPG vs 하이브리드 vs 전기 (가정/급속)</strong> 6가지 비교. 연 주행 {formatNum(monthlyKm * 12)}km / {fYears}년 보유 가정.
+            <strong>가솔린 vs 디젤 vs LPG vs 하이브리드 vs 전기 (가정/급속)</strong> 6가지 비교. 연 주행 {formatNum(monthlyKm * 12)}km / {fYears}년 보유 가정.
           </div>
 
-          <div className={s.threeCol}>
-            <div className={s.card}>
-              <span className={s.cardLabel}>일반 차량 가격</span>
+          {/* 입력 — 카드 3장을 한 장으로 (2026-12) */}
+          <div className={`${s.card} ${s.formGrid}`}>
+            <div className={s.span2}>
+              <div className={s.subHead}>
+                <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-f-price">일반 차량 가격</label>
+                <span className={s.subVal}>{formatKoreanCurrency(fCarPrice)}</span>
+              </div>
               <div className={s.inputRow}>
-                <input aria-label="일반 차량 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={fCarPrice ? fCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setFCarPrice(parseAmount(e.target.value))} />
+                <input id="cc-f-price" aria-label="일반 차량 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={fCarPrice ? fCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setFCarPrice(parseAmount(e.target.value))} />
                 <span className={s.unit}>원</span>
               </div>
-              <div className={s.helperText}>{formatKoreanCurrency(fCarPrice)}</div>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>전기차 가격</span>
+            <div className={s.span2}>
+              <div className={s.subHead}>
+                <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-f-ev">전기차 가격 <span className={s.labelNote}>보조금 후</span></label>
+                <span className={s.subVal}>{formatKoreanCurrency(fEvCarPrice)}</span>
+              </div>
               <div className={s.inputRow}>
-                <input aria-label="전기차 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={fEvCarPrice ? fEvCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setFEvCarPrice(parseAmount(e.target.value))} />
+                <input id="cc-f-ev" aria-label="전기차 가격 (원)" className={s.numInput} type="text" inputMode="numeric" value={fEvCarPrice ? fEvCarPrice.toLocaleString('ko-KR') : ''} onChange={e => setFEvCarPrice(parseAmount(e.target.value))} />
                 <span className={s.unit}>원</span>
               </div>
-              <div className={s.helperText}>{formatKoreanCurrency(fEvCarPrice)} (보조금 후)</div>
             </div>
-            <div className={s.card}>
-              <span className={s.cardLabel}>보유 기간</span>
+            <div className={s.span2}>
+              <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-f-years">보유 기간</label>
               <div className={s.inputRow}>
-                <input aria-label="보유 기간 (년)" className={s.numInput} type="number" inputMode="decimal" value={fYears || ''} onChange={e => setFYears(Math.max(1, parseInt(e.target.value || '1', 10)))} />
+                <input id="cc-f-years" aria-label="보유 기간 (년)" className={s.numInput} type="number" inputMode="decimal" value={fYears || ''} onChange={e => setFYears(Math.max(1, parseInt(e.target.value || '1', 10)))} />
                 <span className={s.unit}>년</span>
               </div>
               <div className={s.pills} role="group" aria-label="보유 기간 빠른 선택">
                 {[3, 5, 7, 10].map(y => (
-                  <button key={y} aria-pressed={fYears === y} className={`${s.pill} ${fYears === y ? s.pillActive : ''}`} onClick={() => setFYears(y)}>{y}년</button>
+                  <button key={y} type="button" aria-pressed={fYears === y} className={`${s.pill} ${fYears === y ? s.pillActive : ''}`} onClick={() => setFYears(y)}>{y}년</button>
                 ))}
               </div>
             </div>
@@ -984,7 +1009,7 @@ export default function CarCostClient() {
 
           <div className={s.card}>
             <span className={s.cardLabel}>연료 타입별 {fYears}년 총비용 (연료 + 감가)</span>
-            <div className={s.carCompareWrap}>
+            <div className={`${s.carCompareWrap} tableScroll`}>
               <table className={s.carCompareTable}>
                 <thead>
                   <tr>
@@ -1028,7 +1053,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 전기차 추가 고려:</strong>
+            <strong>전기차 추가 고려:</strong>
             <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li>배터리 교체 (10년+ 후 약 1,000~1,500만)</li>
               <li>충전기 설치 (아파트 50~200만, 공용 인프라 필요)</li>
@@ -1044,7 +1069,7 @@ export default function CarCostClient() {
       {tab === 'share' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>월 주행거리별 손익분기</strong> — 「유지비 계산」 탭의 고정비·변동비(감가 제외)는 그대로 두고, <strong>보유 비용의 연료비만 각 행의 주행거리에 맞춰</strong> 재계산했습니다.
+            <strong>월 주행거리별 손익분기</strong> — 「유지비 계산」 탭의 고정비·변동비(감가 제외)는 그대로 두고, <strong>보유 비용의 연료비만 각 행의 주행거리에 맞춰</strong> 재계산했습니다.
           </div>
 
           <div className={s.card}>

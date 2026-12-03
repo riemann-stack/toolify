@@ -1,0 +1,23 @@
+/* JSON 포맷터 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치(정렬·트리·변환 탭. YAML ↔ JSON 탭은 yamlJson.module.css).
+   모두 .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   dev.module.css 클래스는 이 파일에서 이름으로 못 잡아 요소에 이 파일의 클래스를 함께 붙인다. */
+
+/* 카드 이름 대문자 변환 끔 — 'TypeScript 인터페이스'가 'TYPESCRIPT 인터페이스'로 보였다 */
+.root label { text-transform: none; }
+
+@media (max-width: 520px) {
+  /* 휴대폰 카드 안쪽 여백 */
+  .root .card { padding: 16px 14px; }
+  /* 입력칸 7줄(10줄 — 빈 칸이 첫 화면을 다 차지하던 것). 끌어서 늘릴 수 있다 */
+  .root .ta { height: calc(7 * 1.7em + 30px); }
+  /* 정렬·압축 두 칸 한 줄(위아래로 쌓이던 것) */
+  .root .actions { flex-direction: row; }
+  .root .actions > button { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+}
+
+/* 통계 4칸 — 한 줄(휴대폰 2×2이던 것). 360px에서 '객체 / 배열'이 한 줄에 들어가게 칸 안쪽 여백만 줄인다 */
+@media (max-width: 600px) {
+  .root .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .root .stats > * { padding: 10px 6px; text-align: center; }
+  .root .stats p { white-space: nowrap; }
+}

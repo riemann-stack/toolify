@@ -54,7 +54,7 @@ const KR_STATS: { cat: string; item: string; value: string; basis: string }[] = 
   { cat: '교통·환경', item: '1인당 하루 음식물 쓰레기', value: '약 0.3kg', basis: '어림값' },
 ]
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -309,7 +309,7 @@ export default function FermiEstimatePage() {
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 24, fontWeight: 800, color: g.c, marginBottom: 4 }}>{g.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6, fontStyle: 'italic' }}>{g.n}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6, fontStyle: 'italic' }}>{g.n}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.7 }}>{g.d}</p>
               </div>
             ))}
@@ -351,12 +351,12 @@ export default function FermiEstimatePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
-              { href: '/tools/edu/cosmic-calendar',   icon: '🌌', name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/edu/review-interval',   icon: '🧠', name: '복습 간격 계산기',       desc: '망각곡선·SM-2 학습 일정' },
-              { href: '/tools/edu/cognitive-test',    icon: '🧠', name: '인지 능력 테스트',       desc: '반응속도·스트룹·이중 과제' },
-              { href: '/tools/edu/circuit-simulator', icon: '⚡', name: '옴의 법칙 계산기',  desc: '직렬·병렬 회로 시각화' },
-              { href: '/tools/edu',                   icon: '🔬', name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
+              { href: '/tools/edu/cosmic-calendar',   name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/edu/review-interval',   name: '복습 간격 계산기',       desc: '망각곡선·SM-2 학습 일정' },
+              { href: '/tools/edu/cognitive-test',    name: '인지 능력 테스트',       desc: '반응속도·스트룹·이중 과제' },
+              { href: '/tools/edu/circuit-simulator', name: '옴의 법칙 계산기',  desc: '직렬·병렬 회로 시각화' },
+              { href: '/tools/edu',                   name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -371,9 +371,8 @@ export default function FermiEstimatePage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

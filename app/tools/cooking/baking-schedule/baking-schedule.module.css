@@ -66,6 +66,43 @@
 .cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
+/* 입력 카드 한 장(시작·완성 시간 탭) — 구역은 1px 구분선, 이름표는 작은 글자(커피 브루잉과 같은 모양) */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secHead .secLabel { margin-bottom: 0; white-space: nowrap; }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.selLine { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.selLine b { color: var(--text); font-weight: 600; }
+.selLine .diffBadge { margin: 0 0 0 6px; vertical-align: 1px; }
+
+/* 빵 종류 — 한 줄 칩 4칸 2줄(가장 긴 '사워도우'·'크루아상'도 360px 한 칸 약 70px에 들어간다), 고른 빵의 시간·난이도는 아래 한 줄 */
+.breadChipGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.breadChip {
+  position: relative;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 2px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.breadChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
+  .breadChip:hover { border-color: var(--border-hover); }
+}
+.breadChipActive { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
 /* 빵 카드 그리드 (8개) */
 .breadGrid {
   display: grid;
@@ -99,10 +136,10 @@
   margin-top: 4px;
   font-weight: 700;
 }
-.diffEasy   { background: rgba(16,185,129,0.18); color: var(--emerald-600); }
-.diffMid    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); }
-.diffHard   { background: rgba(234,88,12,0.18); color: var(--orange-600); }
-.diffExpert { background: rgba(220,38,38,0.18); color: var(--red-600); }
+.diffEasy   { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.diffMid    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.diffHard   { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.diffExpert { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* 입력 */
 .dateInput, .textInput, .numInput {
@@ -134,53 +171,39 @@
   font-family: var(--font-sans);
 }
 
-/* 발효 방식 */
+/* 발효 방식 — 2×2 한 줄 칩(이름만), 고른 방식의 설명은 아래 한 줄 */
 .fermRow {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 .fermBtn {
+  position: relative;
+  min-width: 0;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 14px;
-  text-align: left;
+  border-radius: var(--radius-s);
+  padding: 6px 2px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s;
-}@media (hover: hover) {
+  transition: background 0.15s, border-color 0.15s, color 0.15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.fermBtn::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
   .fermBtn:hover { border-color: var(--border-hover); }
 }
-.fermActive { background: var(--accent-dim); border-color: var(--accent); }
-.fermBtn strong {
-  display: block;
-  color: var(--text);
-  font-size: 15px;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-.fermActive strong { color: var(--accent-ink); }
-.fermBtn small {
-  font-size: 14px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-}
+.fermActive { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+/* '냉장 1차 + 다음날 성형'(15px 139px)이 360px 한 칸(약 147px)에서 빠듯해 휴대폰은 14px */
+@media (max-width: 400px) { .fermBtn { font-size: 14px; } }
 
-/* 온도 슬라이더 */
-.tempBox {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 16px;
-}
-.tempRow {
-  display: grid;
-  grid-template-columns: 60px 1fr 80px;
-  gap: 12px;
-  align-items: center;
-}
+/* 온도 슬라이더 — 지금 값은 구역 머리 오른쪽, 아래 양끝에 범위 */
+.tempScale { display: flex; justify-content: space-between; margin-top: 6px; }
 .tempSlider {
   width: 100%;
   height: 18px;
@@ -199,14 +222,6 @@
   background: #fff;
   border: 2px solid var(--accent);
   cursor: pointer;
-}
-.tempValue {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 22px;
-  color: var(--accent);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 .tempLabelMin, .tempLabelMax {
   font-size: 13px;
@@ -232,12 +247,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   font-size: 15px;
   color: var(--text);
   font-family: var(--font-sans);
   cursor: pointer;
 }
 .toggleLabel input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* 수면 시간 — 취침 ~ 기상 한 줄 */
+.sleepRow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
 
 /* ── 히어로 ── */
 .hero {
@@ -269,7 +288,7 @@
 }
 @media (max-width: 480px) { .heroTimes { grid-template-columns: 1fr; } }
 .heroTimeBox {
-  background: rgba(0,0,0,0.18);
+  background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
@@ -290,7 +309,7 @@
   font-variant-numeric: tabular-nums;
 }
 .heroBack .heroTimeValue { color: var(--purple-600); }
-.heroDayLabel { font-size: 13px; color: var(--yellow-700); margin-left: 6px; }
+.heroDayLabel { font-size: 13px; color: var(--warning); margin-left: 6px; }
 
 .heroTotal {
   margin-top: 12px;
@@ -312,7 +331,7 @@
 }
 .tlRow {
   display: grid;
-  grid-template-columns: 32px 70px 32px 1fr 70px;
+  grid-template-columns: 32px 70px 1fr 70px;
   gap: 10px;
   align-items: center;
   background: var(--bg3);
@@ -325,7 +344,7 @@
   transition: all 0.15s;
 }
 @media (max-width: 540px) {
-  .tlRow { grid-template-columns: 28px 60px 28px 1fr 56px; gap: 6px; font-size: 14px; padding: 9px 10px; }
+  .tlRow { grid-template-columns: 28px 60px 1fr 56px; gap: 6px; font-size: 14px; padding: 9px 10px; }
 }
 .tlChk { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 .tlTime {
@@ -382,7 +401,7 @@
 }
 .presetDetailHeader {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 1fr;
   gap: 14px;
   align-items: center;
 }
@@ -420,8 +439,8 @@
 }
 
 .presetNote {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.25);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 15px;
@@ -429,7 +448,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.presetNote strong { color: var(--yellow-700); }
+.presetNote strong { color: var(--warning); }
 
 /* 액션 버튼 */
 .actionBtn {
@@ -499,8 +518,8 @@
 
 /* 관찰 가이드 카드 */
 .observeBox {
-  background: rgba(161,98,7,0.14);
-  border: 1px solid rgba(161,98,7,0.30);
+  background: var(--warning-soft);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 12px 16px;
   font-size: 15px;
@@ -508,7 +527,7 @@
   color: var(--text);
   font-family: var(--font-sans);
 }
-.observeBox strong { color: var(--yellow-700); }
+.observeBox strong { color: var(--warning); }
 
 /* 내 레시피 카드 */
 .recipeGrid {

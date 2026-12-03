@@ -154,7 +154,7 @@ export default function WallpaperPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['천장고', '실크 1롤당 장 수', '합지 1롤당 장 수', '4×4m 방 면적 기준', '4×4m 방 장 수 기준', '최종(실크)'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -184,17 +184,16 @@ export default function WallpaperPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             {[
-              { i: '🧵', name: '실크벽지', spec: '폭 106cm × 길이 15.6m', area: '1롤 약 16.5㎡', price: '2~5만원', tip: '주거용 일반', color: 'var(--accent)' },
-              { i: '📄', name: '합지벽지', spec: '폭 93cm × 길이 17.75m', area: '1롤 약 16.5㎡', price: '1~2만원', tip: '저렴, 셀프 입문 추천', color: 'var(--emerald-600)' },
-              { i: '🛡️', name: 'PVC벽지', spec: '폭 106cm × 길이 15.6m', area: '방수·내구성',     price: '3~6만원', tip: '욕실·주방 추천',    color: 'var(--cyan-600)' },
+              { name: '실크벽지', spec: '폭 106cm × 길이 15.6m', area: '1롤 약 16.5㎡', price: '2~5만원', tip: '주거용 일반', color: 'var(--accent)' },
+              { name: '합지벽지', spec: '폭 93cm × 길이 17.75m', area: '1롤 약 16.5㎡', price: '1~2만원', tip: '저렴, 셀프 입문 추천', color: 'var(--emerald-600)' },
+              { name: 'PVC벽지', spec: '폭 106cm × 길이 15.6m', area: '방수·내구성',     price: '3~6만원', tip: '욕실·주방 추천',    color: 'var(--cyan-600)' },
             ].map((w, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${w.color}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 18, marginBottom: 4 }}>{w.i}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: w.color, marginBottom: 6 }}>{w.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.spec}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.area}</p>
-                <p style={{ fontSize: 12, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 6 }}>{w.price}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{w.tip}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.spec}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{w.area}</p>
+                <p style={{ fontSize: 13, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginTop: 6 }}>{w.price}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>{w.tip}</p>
               </div>
             ))}
           </div>
@@ -219,7 +218,7 @@ export default function WallpaperPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['평수', '면적', '시공 면적', '실크 롤', '천장 포함'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '12px' }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -285,7 +284,7 @@ export default function WallpaperPage() {
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <p style={{ fontFamily: 'var(--font-sans)', fontSize: 22, fontWeight: 800, color: s.c, marginBottom: 4 }}>{s.p}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{s.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -355,7 +354,7 @@ export default function WallpaperPage() {
               <li>프라이머·바인더 (벽 상태 안 좋을 때)</li>
               <li>마스킹 테이프 (보호용)</li>
             </ul>
-            <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.6 }}>
               * 1롤당 약 3kg는 일반 가루풀 기준 평균 추정값이며, 벽 상태·접착 농도·시공 방식에 따라 약 ±20% 차이가 날 수 있습니다.
             </p>
           </div>
@@ -368,15 +367,14 @@ export default function WallpaperPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
             {[
-              { i: '🌸', t: '이사철',         d: '2~3월, 8~9월 — 시공사 예약 어려움' },
-              { i: '💍', t: '결혼 시즌',      d: '봄·가을 — 전세·신혼집 도배 수요 ↑' },
-              { i: '⏱️', t: '시공 시간 (전문)', d: '24평 기준 1~2일' },
-              { i: '🛠️', t: '시공 시간 (셀프)', d: '24평 기준 3~5일' },
+              { t: '이사철',         d: '2~3월, 8~9월 — 시공사 예약 어려움' },
+              { t: '결혼 시즌',      d: '봄·가을 — 전세·신혼집 도배 수요 ↑' },
+              { t: '시공 시간 (전문)', d: '24평 기준 1~2일' },
+              { t: '시공 시간 (셀프)', d: '24평 기준 3~5일' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: 18, marginBottom: 4 }}>{s.i}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 2 }}>{s.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>{s.d}</p>
               </div>
             ))}
           </div>
@@ -397,10 +395,10 @@ export default function WallpaperPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/unit/area',       icon: '🏠', name: '평수 변환기',  desc: '아파트 면적 단위 변환' },
-              { href: '/tools/unit/converter',  icon: '📐', name: '단위 변환기',         desc: '길이·면적·무게 등 14종 통합 변환' },
-              { href: '/tools/life/unit-price', icon: '🏷️', name: '단가 비교 계산기',    desc: '벽지 가성비 단가 비교' },
-              { href: '/tools/interior/room-area', icon: '📐', name: '공간 면적 계산기', desc: '벽 면적 산출 — 도배 계산의 기본' },
+              { href: '/tools/unit/area',       name: '평수 변환기',  desc: '아파트 면적 단위 변환' },
+              { href: '/tools/unit/converter',  name: '단위 변환기',         desc: '길이·면적·무게 등 14종 통합 변환' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기',    desc: '벽지 가성비 단가 비교' },
+              { href: '/tools/interior/room-area', name: '공간 면적 계산기', desc: '벽 면적 산출 — 도배 계산의 기본' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -415,9 +413,8 @@ export default function WallpaperPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

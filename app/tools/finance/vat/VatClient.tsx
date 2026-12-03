@@ -2,6 +2,7 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { useState, useMemo, useEffect } from 'react'
 import { todayStr } from '@/lib/date'
 import styles from './vat.module.css'
@@ -21,10 +22,19 @@ import {
   type RoundUnit,
   type QuoteItem,
 } from './vatUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'quote' | 'net' | 'invoice' | 'gs'
 
 const NET_PRESETS = [50, 100, 200, 300, 500]   // 만원
+
+/* 절사 단위 — 빠른 계산·세금계산서 탭이 같이 쓴다 */
+const TRUNC_OPTIONS: { v: RoundUnit; label: string }[] = [
+  { v: 'none', label: '절사 없음' },
+  { v: '10',   label: '10원 단위' },
+  { v: '100',  label: '100원 단위' },
+  { v: '1000', label: '1,000원 단위' },
+]
 
 export default function VatClient() {
   const [tab, setTab] = useState<TabId>('main')
@@ -34,6 +44,10 @@ export default function VatClient() {
   const [amount, setAmount] = useState('')
   const [rate, setRate] = useState('10')
   const [trunc, setTrunc] = useState<RoundUnit>('none')
+  /* 휴대폰 입력 줄이기 — 세율·절사(빠른 계산), 플랫폼 수수료(실입금 역산), 세액 절사(세금계산서)는 접는 칸 */
+  const [mainOptsOpen, setMainOptsOpen] = useState(false)
+  const [netOptsOpen, setNetOptsOpen] = useState(false)
+  const [invoiceOptsOpen, setInvoiceOptsOpen] = useState(false)
 
   /* ── 탭2 견적서 ── */
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([
@@ -197,26 +211,26 @@ export default function VatClient() {
       {/* ──────────── TAB 1: 빠른 계산 (기존 유지) ──────────── */}
       {tab === 'main' && (
         <>
-          {/* 모드 */}
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>계산 방식</div>
-            <div className={styles.modeGrid}>
-              {[
-                { v: 'add' as VatMode,    label: '부가세 추가',   desc: '공급가액 → 합계' },
-                { v: 'remove' as VatMode, label: '부가세 역산',   desc: '합계 → 공급가액' },
-              ].map(m => (
-                <button key={m.v} type="button" aria-pressed={mode === m.v}
-                  className={`${styles.modeBtn} ${mode === m.v ? styles.modeBtnActive : ''}`}
-                  onClick={() => setMode(m.v)}>
-                  <span className={styles.modeBtnLabel}>{m.label}</span>
-                  <span className={styles.modeBtnDesc}>{m.desc}</span>
-                </button>
-              ))}
+          {/* 입력 카드 한 장 — 계산 방식 · 금액, 세율·절사는 접는 칸 */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
+              <div className={styles.cardLabel}>계산 방식</div>
+              <div className={styles.modeGrid}>
+                {[
+                  { v: 'add' as VatMode,    label: '부가세 추가',   desc: '공급가액 → 합계' },
+                  { v: 'remove' as VatMode, label: '부가세 역산',   desc: '합계 → 공급가액' },
+                ].map(m => (
+                  <button key={m.v} type="button" aria-pressed={mode === m.v}
+                    className={`${styles.modeBtn} ${mode === m.v ? styles.modeBtnActive : ''}`}
+                    onClick={() => setMode(m.v)}>
+                    <span className={styles.modeBtnLabel}>{m.label}</span>
+                    <span className={styles.modeBtnDesc}>{m.desc}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className={styles.inputDuo}>
-            <div className={styles.card}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="vat-amount">{mode === 'remove' ? '공급대가 (합계)' : '공급가액'}</label>
               <div className={styles.inputRow}>
                 <input id="vat-amount" className={styles.numInput} type="number" inputMode="numeric"
@@ -224,66 +238,69 @@ export default function VatClient() {
                   onChange={e => setAmount(e.target.value)} />
                 <span className={styles.unit}>원</span>
               </div>
-            </div>
 
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-rate">부가세율</label>
-              <div className={styles.inputRow}>
-                <input id="vat-rate" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
-                  placeholder="10" value={rate}
-                  onChange={e => setRate(e.target.value)} />
-                <span className={styles.unit}>%</span>
-              </div>
-              <div className={styles.chips}>
-                {['10', '0'].map(r => (
-                  <button key={r} type="button" aria-pressed={rate === r}
-                    className={`${styles.chip} ${rate === r ? styles.chipActive : ''}`}
-                    onClick={() => setRate(r)}>
-                    {r === '0' ? '면세' : `일반 ${r}%`}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+              <details className={`ui-opts ${styles.opts}`} open={mainOptsOpen} onToggle={e => setMainOptsOpen(e.currentTarget.open)}>
+                <summary>
+                  <span className="ui-optsL">세율 · 절사</span>
+                  <span className="ui-optsV"><b>{Number.isNaN(rateN) ? '세율 —' : rateN === 0 ? '면세 0%' : `${rateN}%`}</b> · <b>{TRUNC_OPTIONS.find(o => o.v === trunc)?.label}</b></span>
+                  <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+                </summary>
+                <div className="ui-optsBody">
+                  <label className={styles.cardLabel} htmlFor="vat-rate">부가세율</label>
+                  <div className={styles.rateLine}>
+                    <div className={styles.inputRow}>
+                      <input id="vat-rate" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
+                        placeholder="10" value={rate}
+                        onChange={e => setRate(e.target.value)} />
+                      <span className={styles.unit}>%</span>
+                    </div>
+                    <div className={styles.chips} role="group" aria-label="부가세율 빠른 선택">
+                      {['10', '0'].map(r => (
+                        <button key={r} type="button" aria-pressed={rate === r}
+                          className={`${styles.chip} ${rate === r ? styles.chipActive : ''}`}
+                          onClick={() => setRate(r)}>
+                          {r === '0' ? '면세' : `일반 ${r}%`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-          {/* 절사 */}
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>부가세 절사 옵션</div>
-            <div className={styles.optionRow4}>
-              {[
-                { v: 'none' as RoundUnit, label: '절사 없음' },
-                { v: '10' as RoundUnit,   label: '10원 단위' },
-                { v: '100' as RoundUnit,  label: '100원 단위' },
-                { v: '1000' as RoundUnit, label: '1,000원 단위' },
-              ].map(opt => (
-                <button key={opt.v} type="button" aria-pressed={trunc === opt.v}
-                  className={`${styles.optionBtn} ${trunc === opt.v ? styles.optionActive : ''}`}
-                  onClick={() => setTrunc(opt.v)}>
-                  {opt.label}
-                </button>
-              ))}
+                  <div className={`${styles.cardLabel} ${styles.optsNext}`}>부가세 절사 옵션</div>
+                  <div className={styles.optionRow4} role="group" aria-label="부가세 절사 옵션">
+                    {TRUNC_OPTIONS.map(opt => (
+                      <button key={opt.v} type="button" aria-pressed={trunc === opt.v}
+                        className={`${styles.optionBtn} ${trunc === opt.v ? styles.optionActive : ''}`}
+                        onClick={() => setTrunc(opt.v)}>
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className={`${styles.cardLabelHint} ${styles.hintBelow}`}>
+                    세금계산서 발행 시 부가세는 원 단위 이하를 절사(버림)하는 것이 일반적입니다.
+                  </p>
+                </div>
+              </details>
             </div>
-            <p className={styles.cardLabelHint} style={{ marginTop: 8 }}>
-              세금계산서 발행 시 부가세는 원 단위 이하를 절사(버림)하는 것이 일반적입니다.
-            </p>
           </div>
 
           {mainResult ? (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
-                <div className={styles.resultBreakdown}>
-                  <div className={styles.breakdownRow}>
-                    <span>공급가액</span>
-                    <span>{formatKRW(mainResult.supplyAmount)}원</span>
-                  </div>
-                  <div className={styles.breakdownRow}>
-                    <span>부가세 ({rateN}%)</span>
-                    <span className={styles.vatValue}>{formatKRW(mainResult.vat)}원</span>
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
+                  <div className={styles.resultBreakdown}>
+                    <div className={styles.breakdownRow}>
+                      <span>공급가액</span>
+                      <span>{formatKRW(mainResult.supplyAmount)}원</span>
+                    </div>
+                    <div className={styles.breakdownRow}>
+                      <span>부가세 ({rateN}%)</span>
+                      <span className={styles.vatValue}>{formatKRW(mainResult.vat)}원</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ResultBand>
 
               {mode === 'remove' && (
                 <div className={styles.formulaBox}>
@@ -349,7 +366,7 @@ export default function VatClient() {
                 <button className={styles.quoteItemRowDelete}
                   onClick={() => removeQuoteItem(idx)}
                   disabled={quoteItems.length === 1}
-                  title="삭제">×</button>
+                  title="삭제" aria-label={`${idx + 1}번 품목 삭제`}>×</button>
               </div>
             ))}
             <button className={styles.quoteAddBtn} onClick={addQuoteItem}>+ 품목 추가</button>
@@ -358,7 +375,7 @@ export default function VatClient() {
           {/* 견적서 표 */}
           <div className={styles.card}>
             <div className={styles.cardLabel}>견적서 합계</div>
-            <div className={styles.quoteTableWrap}>
+            <div className={`tableScroll ${styles.quoteTableWrap}`}>
               <table className={styles.quoteTable}>
                 <thead>
                   <tr>
@@ -391,7 +408,9 @@ export default function VatClient() {
               </table>
             </div>
             <p className={styles.cardLabelHint} style={{ marginTop: 10 }}>
-              과세 공급가액 {formatKRW(quoteResult.taxableSupply)}원 + 면세 공급가액 {formatKRW(quoteResult.taxFreeSupply)}원 = 총 {formatKRW(quoteResult.totalSupply)}원
+              <span className={styles.nw}>과세 공급가액 {formatKRW(quoteResult.taxableSupply)}원 +</span>{' '}
+              <span className={styles.nw}>면세 공급가액 {formatKRW(quoteResult.taxFreeSupply)}원 =</span>{' '}
+              <span className={styles.nw}>총 {formatKRW(quoteResult.totalSupply)}원</span>
             </p>
           </div>
 
@@ -407,7 +426,7 @@ export default function VatClient() {
           </button>
 
           {/* 부가세 별도 vs 포함 비교 */}
-          <div className={styles.card}>
+          <div className={`${styles.card} ${styles.inputCard}`}>
             <label className={styles.cardLabel} htmlFor="vat-excl-incl">부가세 별도 vs 포함 — 계약 시 차이</label>
             <div className={styles.inputRow}>
               <input id="vat-excl-incl" className={styles.numInput} type="number" inputMode="numeric"
@@ -415,7 +434,7 @@ export default function VatClient() {
                 onChange={e => setExclVsInclAmount(e.target.value)} />
               <span className={styles.unit}>원</span>
             </div>
-            <div className={styles.chips}>
+            <div className={`${styles.chips} ${styles.chips4}`} role="group" aria-label="비교할 금액 빠른 선택">
               {[500_000, 1_000_000, 3_000_000, 5_000_000].map(v => (
                 <button key={v} type="button" aria-pressed={parseAmount(exclVsInclAmount) === v}
                   className={`${styles.chip} ${parseAmount(exclVsInclAmount) === v ? styles.chipActive : ''}`}
@@ -467,69 +486,81 @@ export default function VatClient() {
       {/* ──────────── TAB 3: 실입금 역산 ──────────── */}
       {tab === 'net' && (
         <>
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="vat-target-net">받고 싶은 실입금</label>
-            <div className={styles.inputRow}>
-              <input id="vat-target-net" className={styles.numInput} type="number" inputMode="numeric"
-                value={targetNetMan} onChange={e => setTargetNetMan(e.target.value)} />
-              <span className={styles.unit}>만원</span>
-            </div>
-            <div className={styles.chips}>
-              {NET_PRESETS.map(v => (
-                <button key={v} type="button" aria-pressed={targetNetMan === String(v)}
-                  className={`${styles.chip} ${targetNetMan === String(v) ? styles.chipActive : ''}`}
-                  onClick={() => setTargetNetMan(String(v))}
-                >{v >= 1000 ? `${v/1000}천만` : `${v}만`}</button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>사업자 유형</div>
-            <div className={styles.optionRow3} role="group" aria-label="사업자 유형">
-              <button type="button" aria-pressed={bizType === 'biz-exc'} className={`${styles.optionBtn} ${bizType === 'biz-exc' ? styles.optionActive : ''}`}
-                onClick={() => setBizType('biz-exc')}>사업자 (부가세 별도)</button>
-              <button type="button" aria-pressed={bizType === 'biz-inc'} className={`${styles.optionBtn} ${bizType === 'biz-inc' ? styles.optionActive : ''}`}
-                onClick={() => setBizType('biz-inc')}>사업자 (부가세 포함)</button>
-              <button type="button" aria-pressed={bizType === 'freelancer'} className={`${styles.optionBtn} ${bizType === 'freelancer' ? styles.optionActive : ''}`}
-                onClick={() => setBizType('freelancer')}>프리랜서 (3.3% 원천세)</button>
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>플랫폼 수수료</div>
-            <div className={styles.optionRow5} role="group" aria-label="플랫폼 수수료">
-              {PAYMENT_FEES.slice(0, 9).map(f => (
-                <button key={f.id} type="button" aria-pressed={platformId === f.id}
-                  className={`${styles.optionBtn} ${platformId === f.id ? styles.optionActive : ''}`}
-                  onClick={() => setPlatformId(f.id)}
-                >{f.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{(f.rate * 100).toFixed(1)}%</span></button>
-              ))}
-              <button type="button" aria-pressed={platformId === 'custom'} className={`${styles.optionBtn} ${platformId === 'custom' ? styles.optionActive : ''}`}
-                onClick={() => setPlatformId('custom')}>직접 입력</button>
-            </div>
-            {platformId === 'custom' && (
-              <div className={styles.inputRow} style={{ marginTop: 10 }}>
-                <input className={styles.numInput} type="number" inputMode="decimal" step={0.1} aria-label="플랫폼 수수료율 직접 입력 (%)"
-                  value={customPlatformFee} onChange={e => setCustomPlatformFee(e.target.value)} />
-                <span className={styles.unit}>%</span>
+          {/* 입력 카드 한 장 — 실입금 · 사업자 유형, 플랫폼 수수료는 접는 칸 */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
+              <label className={styles.cardLabel} htmlFor="vat-target-net">받고 싶은 실입금</label>
+              <div className={styles.inputRow}>
+                <input id="vat-target-net" className={styles.numInput} type="number" inputMode="numeric"
+                  value={targetNetMan} onChange={e => setTargetNetMan(e.target.value)} />
+                <span className={styles.unit}>만원</span>
               </div>
-            )}
+              <div className={`${styles.chips} ${styles.chips5}`} role="group" aria-label="실입금 빠른 선택">
+                {NET_PRESETS.map(v => (
+                  <button key={v} type="button" aria-pressed={targetNetMan === String(v)}
+                    className={`${styles.chip} ${targetNetMan === String(v) ? styles.chipActive : ''}`}
+                    onClick={() => setTargetNetMan(String(v))}
+                  >{v >= 1000 ? `${v/1000}천만` : `${v}만`}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.sec}>
+              <div className={styles.cardLabel}>사업자 유형</div>
+              {/* 이름 + 아래 작은 설명 줄 — 괄호 설명이 칸 안에서 두 줄로 넘치던 것 */}
+              <div className={styles.optionRow3} role="group" aria-label="사업자 유형">
+                <button type="button" aria-pressed={bizType === 'biz-exc'} className={`${styles.optionBtn} ${bizType === 'biz-exc' ? styles.optionActive : ''}`}
+                  onClick={() => setBizType('biz-exc')}>사업자<small>부가세 별도</small></button>
+                <button type="button" aria-pressed={bizType === 'biz-inc'} className={`${styles.optionBtn} ${bizType === 'biz-inc' ? styles.optionActive : ''}`}
+                  onClick={() => setBizType('biz-inc')}>사업자<small>부가세 포함</small></button>
+                <button type="button" aria-pressed={bizType === 'freelancer'} className={`${styles.optionBtn} ${bizType === 'freelancer' ? styles.optionActive : ''}`}
+                  onClick={() => setBizType('freelancer')}>프리랜서<small>3.3% 원천세</small></button>
+              </div>
+
+              <details className={`ui-opts ${styles.opts}`} open={netOptsOpen} onToggle={e => setNetOptsOpen(e.currentTarget.open)}>
+                <summary>
+                  <span className="ui-optsL">플랫폼 수수료</span>
+                  <span className="ui-optsV"><b>{platformId === 'custom' ? `직접 입력 ${platformRate}%` : platformFee.rate > 0 ? `${platformFee.name} ${(platformFee.rate * 100).toFixed(1)}%` : platformFee.name}</b></span>
+                  <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+                </summary>
+                <div className="ui-optsBody">
+                  <div className={styles.optionRow5} role="group" aria-label="플랫폼 수수료">
+                    {PAYMENT_FEES.slice(0, 9).map(f => (
+                      <button key={f.id} type="button" aria-pressed={platformId === f.id}
+                        className={`${styles.optionBtn} ${platformId === f.id ? styles.optionActive : ''}`}
+                        onClick={() => setPlatformId(f.id)}
+                      >{f.name}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{(f.rate * 100).toFixed(1)}%</span></button>
+                    ))}
+                    <button type="button" aria-pressed={platformId === 'custom'} className={`${styles.optionBtn} ${platformId === 'custom' ? styles.optionActive : ''}`}
+                      onClick={() => setPlatformId('custom')}>직접 입력</button>
+                  </div>
+                  {platformId === 'custom' && (
+                    <div className={styles.inputRow} style={{ marginTop: 10 }}>
+                      <input className={styles.numInput} type="number" inputMode="decimal" step={0.1} aria-label="플랫폼 수수료율 직접 입력 (%)"
+                        value={customPlatformFee} onChange={e => setCustomPlatformFee(e.target.value)} />
+                      <span className={styles.unit}>%</span>
+                    </div>
+                  )}
+                </div>
+              </details>
+            </div>
           </div>
 
           {netResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`}>
-                <div className={styles.heroLabel}>청구해야 할 총 금액</div>
-                <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>청구해야 할 총 금액</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                    <RollingNumber value={formatKRW(netResult.totalCharge)} wrap />원
+                  </div>
+                  <div className={styles.heroSub}>
+                    <span className={styles.nw}>실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·</span>{' '}
+                    <span className={styles.nw}>{bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : '프리랜서 3.3%'} ·</span>{' '}
+                    <span className={styles.nw}>{platformFee.name}{platformId === 'custom' ? ` (${platformRate}%)` : ''}</span>
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·{' '}
-                  {bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : '프리랜서 3.3%'}{' '}
-                  · {platformFee.name}{platformId === 'custom' ? ` (${platformRate}%)` : ''}
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <div className={styles.cardLabel}>계산 단계</div>
@@ -592,39 +623,43 @@ export default function VatClient() {
       {/* ──────────── TAB 4: 세금계산서 ──────────── */}
       {tab === 'invoice' && (
         <>
-          <div className={styles.threeCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-invoice-date">작성일자</label>
-              <input id="vat-invoice-date" className={`${styles.textInput} ${styles.dateInput}`} type="date"
-                value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)} />
+          {/* 입력 카드 한 장 — 작성일자 · 공급자 · 공급받는자, 세액 절사는 접는 칸 */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.invoiceFields}>
+              <div className={styles.invoiceDateField}>
+                <label className={styles.cardLabel} htmlFor="vat-invoice-date">작성일자</label>
+                <input id="vat-invoice-date" className={`${styles.textInput} ${styles.dateInput}`} type="date"
+                  value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)} />
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="vat-invoice-provider">공급자 (본인)</label>
+                <input id="vat-invoice-provider" className={styles.textInput} type="text" placeholder="상호 / 대표자"
+                  value={invoiceProvider} onChange={e => setInvoiceProvider(e.target.value)} />
+              </div>
+              <div>
+                <label className={styles.cardLabel} htmlFor="vat-invoice-client">공급받는자 (거래처)</label>
+                <input id="vat-invoice-client" className={styles.textInput} type="text" placeholder="거래처명"
+                  value={invoiceClient} onChange={e => setInvoiceClient(e.target.value)} />
+              </div>
             </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-invoice-provider">공급자 (본인)</label>
-              <input id="vat-invoice-provider" className={styles.textInput} type="text" placeholder="상호 / 대표자"
-                value={invoiceProvider} onChange={e => setInvoiceProvider(e.target.value)} />
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-invoice-client">공급받는자 (거래처)</label>
-              <input id="vat-invoice-client" className={styles.textInput} type="text" placeholder="거래처명"
-                value={invoiceClient} onChange={e => setInvoiceClient(e.target.value)} />
-            </div>
-          </div>
 
-          <div className={styles.card}>
-            <div className={styles.cardLabel}>세액 절사 옵션</div>
-            <div className={styles.optionRow4}>
-              {[
-                { v: 'none' as RoundUnit, label: '절사 없음' },
-                { v: '10' as RoundUnit,   label: '10원 단위' },
-                { v: '100' as RoundUnit,  label: '100원 단위' },
-                { v: '1000' as RoundUnit, label: '1,000원 단위' },
-              ].map(opt => (
-                <button key={opt.v} type="button" aria-pressed={invoiceTrunc === opt.v}
-                  className={`${styles.optionBtn} ${invoiceTrunc === opt.v ? styles.optionActive : ''}`}
-                  onClick={() => setInvoiceTrunc(opt.v)}>{opt.label}</button>
-              ))}
-            </div>
-            <p className={styles.cardLabelHint} style={{ marginTop: 8 }}>
+            <details className={`ui-opts ${styles.opts}`} open={invoiceOptsOpen} onToggle={e => setInvoiceOptsOpen(e.currentTarget.open)}>
+              <summary>
+                <span className="ui-optsL">세액 절사</span>
+                <span className="ui-optsV"><b>{TRUNC_OPTIONS.find(o => o.v === invoiceTrunc)?.label}</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={styles.optionRow4} role="group" aria-label="세액 절사 옵션">
+                  {TRUNC_OPTIONS.map(opt => (
+                    <button key={opt.v} type="button" aria-pressed={invoiceTrunc === opt.v}
+                      className={`${styles.optionBtn} ${invoiceTrunc === opt.v ? styles.optionActive : ''}`}
+                      onClick={() => setInvoiceTrunc(opt.v)}>{opt.label}</button>
+                  ))}
+                </div>
+              </div>
+            </details>
+            <p className={`${styles.cardLabelHint} ${styles.hintBelow}`}>
               ※ 품목은 「견적서」 탭의 입력값을 사용합니다. 「견적서」 탭에서 수정해주세요.
             </p>
           </div>
@@ -640,28 +675,31 @@ export default function VatClient() {
               <div className={styles.invoiceField}>품목 수<strong>{quoteItems.length}건</strong></div>
             </div>
 
-            <table className={styles.invoiceItemTable}>
-              <thead>
-                <tr>
-                  <th scope="col">품목명</th>
-                  <th scope="col">수량</th>
-                  <th scope="col">단가</th>
-                  <th scope="col">공급가액</th>
-                  <th scope="col">세액</th>
-                </tr>
-              </thead>
-              <tbody>
-                {invoiceQuote.items.map((it, i) => (
-                  <tr key={i}>
-                    <td>{it.name || '(품목명 없음)'}{!it.isTaxable && ' (면세)'}</td>
-                    <td>{it.quantity}</td>
-                    <td>{formatKRW(it.unitPrice)}</td>
-                    <td>{formatKRW(it.lineSupply)}</td>
-                    <td>{formatKRW(it.lineVat)}</td>
+            {/* 휴대폰: 다섯 칸이 계산서 카드보다 넓어 세액 칸이 화면 밖에서 잘리던 것 — 가로 스크롤 */}
+            <div className="tableScroll">
+              <table className={styles.invoiceItemTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">품목명</th>
+                    <th scope="col">수량</th>
+                    <th scope="col">단가</th>
+                    <th scope="col">공급가액</th>
+                    <th scope="col">세액</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {invoiceQuote.items.map((it, i) => (
+                    <tr key={i}>
+                      <td>{it.name || '(품목명 없음)'}{!it.isTaxable && !it.name.includes('면세') && ' (면세)'}</td>
+                      <td>{it.quantity}</td>
+                      <td>{formatKRW(it.unitPrice)}</td>
+                      <td>{formatKRW(it.lineSupply)}</td>
+                      <td>{formatKRW(it.lineVat)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
             <div className={styles.invoiceTotalGrid}>
               <div className={styles.invoiceTotalCard}>
@@ -691,7 +729,7 @@ export default function VatClient() {
           </button>
 
           <div className={styles.warnBox}>
-            <strong>⚠️</strong> 본 출력은 입력 참고용이며 법적 효력이 없습니다. 실제 세금계산서는
+             본 출력은 입력 참고용이며 법적 효력이 없습니다. 실제 세금계산서는
             <strong> 홈택스(hometax.go.kr) 또는 e세로</strong> 등 공식 시스템에서 발행해야 합니다.
           </div>
         </>
@@ -700,15 +738,16 @@ export default function VatClient() {
       {/* ──────────── TAB 5: 일반 vs 간이 ──────────── */}
       {tab === 'gs' && (
         <>
-          <div className={styles.twoCol}>
-            <div className={styles.card}>
+          {/* 입력 카드 한 장 — 연 매출 · 업종 · 매입 두 칸 나란히 */}
+          <div className={`${styles.card} ${styles.inputCard}`}>
+            <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="vat-gs-revenue">연 매출 (부가세 포함 공급대가)</label>
               <div className={styles.inputRow}>
                 <input id="vat-gs-revenue" className={styles.numInput} type="number" inputMode="numeric"
                   value={annualRevenueMan} onChange={e => setAnnualRevenueMan(e.target.value)} />
                 <span className={styles.unit}>만원</span>
               </div>
-              <div className={styles.chips}>
+              <div className={`${styles.chips} ${styles.chips5}`} role="group" aria-label="연 매출 빠른 선택">
                 {[3000, 5000, 8000, 10000, 12000].map(v => (
                   <button key={v} type="button" aria-pressed={annualRevenueMan === String(v)}
                     className={`${styles.chip} ${annualRevenueMan === String(v) ? styles.chipActive : ''}`}
@@ -717,9 +756,10 @@ export default function VatClient() {
                 ))}
               </div>
             </div>
-            <div className={styles.card}>
+
+            <div className={styles.sec}>
               <div className={styles.cardLabel}>업종</div>
-              <div className={styles.optionRow} role="group" aria-label="업종 선택">
+              <div className={`${styles.optionRow} ${styles.industryGrid}`} role="group" aria-label="업종 선택">
                 {SIMPLIFIED_VAT_RATES.map(ind => (
                   <button key={ind.id} type="button" aria-pressed={industryId === ind.id}
                     className={`${styles.optionBtn} ${industryId === ind.id ? styles.optionActive : ''}`}
@@ -728,25 +768,27 @@ export default function VatClient() {
                 ))}
               </div>
             </div>
-          </div>
 
-          <div className={styles.twoCol}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-gs-purchase">연 매입 비용</label>
-              <div className={styles.inputRow}>
-                <input id="vat-gs-purchase" className={styles.numInput} type="number" inputMode="numeric"
-                  value={purchaseAmountMan} onChange={e => setPurchaseAmountMan(e.target.value)} />
-                <span className={styles.unit}>만원</span>
+            <div className={styles.sec}>
+              <div className={styles.pair}>
+                <div>
+                  <label className={styles.cardLabel} htmlFor="vat-gs-purchase">연 매입 비용</label>
+                  <div className={styles.inputRow}>
+                    <input id="vat-gs-purchase" className={styles.numInput} type="number" inputMode="numeric"
+                      value={purchaseAmountMan} onChange={e => setPurchaseAmountMan(e.target.value)} />
+                    <span className={styles.unit}>만원</span>
+                  </div>
+                </div>
+                <div>
+                  <label className={`${styles.cardLabel} ${styles.labelSub}`} htmlFor="vat-gs-vat-purchase">매입 부가세<small>세금계산서 받은 분</small></label>
+                  <div className={styles.inputRow}>
+                    <input id="vat-gs-vat-purchase" className={styles.numInput} type="number" inputMode="numeric"
+                      value={vatPurchaseMan} onChange={e => setVatPurchaseMan(e.target.value)} />
+                    <span className={styles.unit}>만원</span>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="vat-gs-vat-purchase">매입 부가세 (세금계산서 받은 분)</label>
-              <div className={styles.inputRow}>
-                <input id="vat-gs-vat-purchase" className={styles.numInput} type="number" inputMode="numeric"
-                  value={vatPurchaseMan} onChange={e => setVatPurchaseMan(e.target.value)} />
-                <span className={styles.unit}>만원</span>
-              </div>
-              <p className={styles.cardLabelHint} style={{ marginTop: 6 }}>
+              <p className={`${styles.cardLabelHint} ${styles.hintBelow}`}>
                 통상 매입의 10% (세금계산서 발급분만 공제). 매입 4,000만 → 매입세액 약 400만.
               </p>
             </div>
@@ -754,18 +796,20 @@ export default function VatClient() {
 
           {gsResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>결과</div>
-                <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
-                  {gsResult.recommendation}
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>결과</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
+                    {gsResult.recommendation}
+                  </div>
+                  {gsResult.tone === 'simplified' && (
+                    <div className={styles.heroSub}><span className={styles.nw}>간이과세 납부세액 {formatKRW(gsResult.simplified.vatPayable)}원</span> vs <span className={styles.nw}>일반 {formatKRW(gsResult.general.vatPayable)}원</span></div>
+                  )}
+                  {gsResult.tone === 'general' && (
+                    <div className={styles.heroSub}><span className={styles.nw}>일반과세 납부세액 {formatKRW(gsResult.general.vatPayable)}원</span> vs <span className={styles.nw}>간이 {formatKRW(gsResult.simplified.vatPayable)}원</span></div>
+                  )}
                 </div>
-                {gsResult.tone === 'simplified' && (
-                  <div className={styles.heroSub}>간이과세 납부세액 {formatKRW(gsResult.simplified.vatPayable)}원 vs 일반 {formatKRW(gsResult.general.vatPayable)}원</div>
-                )}
-                {gsResult.tone === 'general' && (
-                  <div className={styles.heroSub}>일반과세 납부세액 {formatKRW(gsResult.general.vatPayable)}원 vs 간이 {formatKRW(gsResult.simplified.vatPayable)}원</div>
-                )}
-              </div>
+              </ResultBand>
 
               <div className={styles.gsCompareGrid}>
                 <div className={`${styles.gsCard} ${gsResult.tone === 'general' || gsResult.tone === 'unavailable' ? styles.gsCardWinner : ''}`}>
@@ -822,7 +866,7 @@ export default function VatClient() {
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️</strong> 본 비교는 단순화된 가정입니다. 실제 결정은 정확한 업종 분류(한국표준산업분류)·의제매입세액·신용카드 매출전표 발급 세액공제·면세 사업 비중 등을 추가 고려해야 합니다.
+                 본 비교는 단순화된 가정입니다. 실제 결정은 정확한 업종 분류(한국표준산업분류)·의제매입세액·신용카드 매출전표 발급 세액공제·면세 사업 비중 등을 추가 고려해야 합니다.
                 정확한 결정은 <strong>세무사 상담</strong> 권장.
               </div>
             </>

@@ -15,7 +15,7 @@
 .ahSteps b { color: var(--text); }
 .ahIcon { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0 2px; vertical-align: -5px; border: 1px solid var(--border-hover); border-radius: var(--radius-xs); color: var(--accent-ink); }
 .ahBtn {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; margin-bottom: 4px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; margin-bottom: 4px; /* 누름 영역 44px */
   border: 1px solid var(--accent); background: var(--bg); color: var(--accent-ink); border-radius: var(--radius-s);
   font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
 }

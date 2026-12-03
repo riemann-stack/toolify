@@ -45,7 +45,7 @@ const B0_LIN = convertGpa(3.0, '4.5', 'linear').usGpa
 const B0_WES = convertGpa(3.0, '4.5', 'wes').usGpa
 const cutsOf = (sc: ScaleId) => UK_CUTS[sc].map(v => v.toFixed(1)).join('·')
 
-const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '9px 12px', color: 'var(--text)' }
 const TDM: React.CSSProperties = { padding: '9px 12px', color: 'var(--muted)' }
 
@@ -170,7 +170,7 @@ export default function GpaConverterPage() {
               <div key={i} style={{ background: 'var(--bg2)', borderLeft: `3px solid ${m.c}`, borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
                 <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px' }}>{m.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.75, margin: '0 0 6px' }}>{m.d}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
                   <strong style={{ color: 'var(--text)' }}>활용:</strong> {m.use}
                 </p>
               </div>
@@ -194,7 +194,7 @@ export default function GpaConverterPage() {
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 560 }}>
-              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 12, color: 'var(--muted)', paddingTop: 8 }}>
+              <caption style={{ captionSide: 'bottom', textAlign: 'left', fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
                 도구와 같은 계산 함수로 생성한 값입니다. 영국 등급은 대략적 동등값입니다.
               </caption>
               <thead>
@@ -244,7 +244,7 @@ export default function GpaConverterPage() {
                 <p style={{ fontSize: 20, color: g.c, fontWeight: 800, margin: '0 0 4px', fontFamily: 'var(--font-sans)', letterSpacing: '-0.5px' }}>{g.abbr}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, margin: '0 0 4px' }}>{g.name}</p>
                 <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, margin: '0 0 6px' }}>{g.cut}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.meaning}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.meaning}</p>
               </div>
             ))}
           </div>
@@ -275,18 +275,17 @@ export default function GpaConverterPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/edu/nesin-5grade',     icon: '🎓', name: '내신 5등급제 계산기',   desc: '석차·학점 가중 평균' },
-              { href: '/tools/edu/review-interval',  icon: '🧠', name: '복습 간격 계산기',     desc: '에빙하우스·SM-2 다음 복습일' },
-              { href: '/tools/edu/fermi-estimate',   icon: '🧮', name: '페르미 추정 계산기',   desc: '면접 추정 문제 사고력 훈련' },
-              { href: '/tools/life/travel-budget',   icon: '✈️', name: '여행 예산 계산기',     desc: '유학·교환 생활비 시뮬' },
-              { href: '/tools/finance/compound',     icon: '📈', name: '복리 계산기',           desc: '유학 자금 모으기 시뮬' },
-              { href: '/tools/finance/savings',      icon: '💰', name: '저축액 계산기',         desc: '월 저축으로 학자금 만들기' },
+              { href: '/tools/edu/nesin-5grade',     name: '내신 5등급제 계산기',   desc: '석차·학점 가중 평균' },
+              { href: '/tools/edu/review-interval',  name: '복습 간격 계산기',     desc: '에빙하우스·SM-2 다음 복습일' },
+              { href: '/tools/edu/fermi-estimate',   name: '페르미 추정 계산기',   desc: '면접 추정 문제 사고력 훈련' },
+              { href: '/tools/life/travel-budget',   name: '여행 예산 계산기',     desc: '유학·교환 생활비 시뮬' },
+              { href: '/tools/finance/compound',     name: '복리 계산기',           desc: '유학 자금 모으기 시뮬' },
+              { href: '/tools/finance/savings',      name: '저축액 계산기',         desc: '월 저축으로 학자금 만들기' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{tool.desc}</p>
                 </div>
               </Link>
             ))}

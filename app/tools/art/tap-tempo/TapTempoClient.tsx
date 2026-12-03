@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { useInitialTab } from '@/components/useInitialTab'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './tap-tempo.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // 딜레이 계산 탭(구 /tools/art/bpm) — 지연 로드로 기본 탭 번들 유지.
 // ssr:false — ?bpm= 쿼리를 초기 렌더에서 읽으므로 서버 렌더와 어긋나지 않게 클라이언트 전용
@@ -140,7 +141,7 @@ function TapTempoTab({ active, onUseBpm }: { active: boolean; onUseBpm: (bpm: nu
         </button>
 
         <p className={styles.kbdHint}>
-          💡 <kbd>Space</kbd> / <kbd>Enter</kbd> 키로도 탭할 수 있습니다
+          <kbd>Space</kbd> / <kbd>Enter</kbd> 키로도 탭할 수 있습니다
         </p>
       </div>
 
@@ -170,7 +171,7 @@ function TapTempoTab({ active, onUseBpm }: { active: boolean; onUseBpm: (bpm: nu
       {/* 탭 간격 바 차트 */}
       {intervals.length > 0 && (
         <div className={styles.card}>
-          <div className={styles.cardLabel}>최근 탭 간격</div>
+          <div className={styles.cardLabel}>최근 탭 간격 (ms)</div>
           <div className={styles.chart}>
             {intervals.map((iv, i) => {
               const heightPct = Math.max(10, (iv / maxInterval) * 100)
@@ -181,7 +182,8 @@ function TapTempoTab({ active, onUseBpm }: { active: boolean; onUseBpm: (bpm: nu
                     className={`${styles.chartBar} ${isLast ? styles.chartBarActive : ''}`}
                     style={{ height: `${heightPct}%` }}
                   />
-                  <div className={styles.chartLabel}>{iv}ms</div>
+                  {/* performance.now() 차이는 소수(크롬 0.1ms 단위 + 부동소수) — 정수 ms로 표시, 단위는 카드 이름에 */}
+                  <div className={styles.chartLabel}>{Math.round(iv)}</div>
                 </div>
               )
             })}
@@ -380,21 +382,21 @@ function MetronomeTab({ active }: { active: boolean }) {
           <button type="button" className={styles.adjBtn} onClick={() => setBpmAll(bpm + 1)}>+1</button>
           <button type="button" className={styles.adjBtn} onClick={() => setBpmAll(bpm + 10)}>+10</button>
         </div>
-      </div>
 
-      {/* 박자 선택 */}
-      <div className={styles.card}>
-        <div className={styles.cardLabel}>박자</div>
-        <div className={styles.sigRow}>
-          {(['2/4','3/4','4/4','6/8'] as TimeSig[]).map(ts => (
-            <button
-              key={ts}
-              type="button"
-              aria-pressed={timeSig === ts}
-              className={`${styles.sigBtn} ${timeSig === ts ? styles.sigBtnActive : ''}`}
-              onClick={() => setTimeSig(ts)}
-            >{ts}</button>
-          ))}
+        {/* 박자 선택 — BPM과 한 카드 */}
+        <div className={styles.sec}>
+          <div className={styles.cardLabel}>박자</div>
+          <div className={styles.sigRow}>
+            {(['2/4','3/4','4/4','6/8'] as TimeSig[]).map(ts => (
+              <button
+                key={ts}
+                type="button"
+                aria-pressed={timeSig === ts}
+                className={`${styles.sigBtn} ${timeSig === ts ? styles.sigBtnActive : ''}`}
+                onClick={() => setTimeSig(ts)}
+              >{ts}</button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -415,7 +417,7 @@ function MetronomeTab({ active }: { active: boolean }) {
           className={`${styles.playBtn} ${playing ? styles.playBtnStop : ''}`}
           onClick={playing ? stop : start}
         >
-          {playing ? '⏸ 정지' : '▶ 시작'}
+          {playing ? '정지' : '▶ 시작'}
         </button>
       </div>
 
@@ -573,8 +575,8 @@ function RhythmTestTab({ active }: { active: boolean }) {
     if (stars === 3)      { title = '완벽! 프로 수준입니다';          color = 'var(--success)' }
     else if (stars === 2) { title = '훌륭해요! 리듬감이 뛰어납니다'; color = 'var(--accent-ink)' }
     else if (stars === 1) { title = '좋아요! 조금 더 연습하면 완벽'; color = 'var(--accent-ink)' }
-    else if (errPct <= 10 && cvPct <= 20) { title = '연습이 필요해요 💪'; color = 'var(--warning)' }
-    else                  { title = '메트로놈으로 연습해보세요 🎵';  color = 'var(--danger)' }
+    else if (errPct <= 10 && cvPct <= 20) { title = '연습이 필요해요'; color = 'var(--warning)' }
+    else                  { title = '메트로놈으로 연습해보세요';  color = 'var(--danger)' }
     const hint = stars < 3 && cvStars < errStars ? '평균 템포는 정확한데 탭 간격이 흔들렸어요'
       : stars < 3 && errStars < cvStars ? '간격은 일정한데 목표 템포와 어긋났어요' : null
     return { actual, errPct, cvPct, stars, title, color, hint }
@@ -698,52 +700,54 @@ function RhythmTestTab({ active }: { active: boolean }) {
 
       {/* Result */}
       {phase === 'result' && result && (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.resultStars}>
-            {result.stars > 0 ? '⭐'.repeat(result.stars) : '💪'}
-          </div>
-          <div className={styles.resultTitle} style={{ color: result.color }}>
-            {result.title}
-          </div>
-          {result.hint && <div className={styles.resultHint}>{result.hint}</div>}
-          <div className={styles.resultRow}>
-            <div className={styles.resultBlock}>
-              <div className={styles.resultSub}>목표</div>
-              <div className={styles.resultNum}>{targetBpm}</div>
+        <ResultBand title="테스트 결과" live={false}>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.resultStars}>
+              {result.stars > 0 ? '⭐'.repeat(result.stars) : '☆☆☆'}
             </div>
-            <div className={styles.resultArrow}>vs</div>
-            <div className={styles.resultBlock}>
-              <div className={styles.resultSub}>실제 탭</div>
-              <div className={styles.resultNum}><RollingNumber value={result.actual.toFixed(1)} /></div>
+            <div className={styles.resultTitle} style={{ color: result.color }}>
+              {result.title}
+            </div>
+            {result.hint && <div className={styles.resultHint}>{result.hint}</div>}
+            <div className={styles.resultRow}>
+              <div className={styles.resultBlock}>
+                <div className={styles.resultSub}>목표</div>
+                <div className={styles.resultNum}>{targetBpm}</div>
+              </div>
+              <div className={styles.resultArrow}>vs</div>
+              <div className={styles.resultBlock}>
+                <div className={styles.resultSub}>실제 탭</div>
+                <div className={styles.resultNum}><RollingNumber value={result.actual.toFixed(1)} /></div>
+              </div>
+            </div>
+            <div className={styles.resultErrRow}>
+              <div className={styles.resultErrLabel}>오차율</div>
+              <div className={styles.resultErrBar}>
+                <div
+                  className={styles.resultErrBarFill}
+                  style={{ width: `${Math.min(100, result.errPct * 5)}%`, background: result.color }}
+                />
+              </div>
+              <div className={styles.resultErrValue}>{result.errPct.toFixed(1)}%</div>
+            </div>
+            <div className={styles.resultErrRow}>
+              <div className={styles.resultErrLabel}>간격 일관성</div>
+              <div className={styles.resultErrBar}>
+                <div
+                  className={styles.resultErrBarFill}
+                  style={{ width: `${Math.min(100, result.cvPct * 5)}%`, background: result.color }}
+                />
+              </div>
+              <div className={styles.resultErrValue}>CV {result.cvPct.toFixed(1)}%</div>
+            </div>
+            <div className={styles.resultActions}>
+              <button type="button" className={styles.ctrlBtn} onClick={reset}>↺ 다시 하기</button>
+              <button type="button" className={`${styles.ctrlBtn} ${shareCopied === 'ok' ? styles.ctrlBtnActive : ''}`} onClick={handleShare}>
+                {shareCopied === 'ok' ? '✓ 복사됨' : shareCopied === 'fail' ? '✗ 복사 실패' : '결과 복사'}
+              </button>
             </div>
           </div>
-          <div className={styles.resultErrRow}>
-            <div className={styles.resultErrLabel}>오차율</div>
-            <div className={styles.resultErrBar}>
-              <div
-                className={styles.resultErrBarFill}
-                style={{ width: `${Math.min(100, result.errPct * 5)}%`, background: result.color }}
-              />
-            </div>
-            <div className={styles.resultErrValue}>{result.errPct.toFixed(1)}%</div>
-          </div>
-          <div className={styles.resultErrRow}>
-            <div className={styles.resultErrLabel}>간격 일관성</div>
-            <div className={styles.resultErrBar}>
-              <div
-                className={styles.resultErrBarFill}
-                style={{ width: `${Math.min(100, result.cvPct * 5)}%`, background: result.color }}
-              />
-            </div>
-            <div className={styles.resultErrValue}>CV {result.cvPct.toFixed(1)}%</div>
-          </div>
-          <div className={styles.resultActions}>
-            <button type="button" className={styles.ctrlBtn} onClick={reset}>↺ 다시 하기</button>
-            <button type="button" className={`${styles.ctrlBtn} ${shareCopied === 'ok' ? styles.ctrlBtnActive : ''}`} onClick={handleShare}>
-              {shareCopied === 'ok' ? '✓ 복사됨' : shareCopied === 'fail' ? '✗ 복사 실패' : '결과 복사'}
-            </button>
-          </div>
-        </div>
+        </ResultBand>
       )}
     </div>
   )

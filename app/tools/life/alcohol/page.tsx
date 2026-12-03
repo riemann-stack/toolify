@@ -56,7 +56,7 @@ const GLASS_ROWS = KOREAN_GLASS_PRESETS.map(g => {
   const abv = g.abv ?? (g.id === 'highball-glass' ? HIGHBALL_ABV : null)
   const r = abv === null ? null : calcAlcohol(g.ml, abv)
   return {
-    id: g.id, name: `${g.icon} ${g.name}`, ml: g.ml,
+    id: g.id, name: `${g.name}`, ml: g.ml,
     abv: abv === null ? '—' : g.abv === null ? `~${abv}%` : `${abv}%`,
     g: r ? `${r.alcoholG.toFixed(1)}g` : '—',
     std: r ? `${r.standard.toFixed(1)}잔` : '—',
@@ -163,7 +163,7 @@ export default function AlcoholPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             * 알코올(g) = 용량(ml) × 도수(%) ÷ 100 × 0.7893 (에탄올 밀도). 하이볼잔 도수(~{HIGHBALL_ABV}%)는 가게마다 편차가 커 음주량을 적게 잡지 않도록 보수적으로 둔 가정값이고, 종이컵은 담는 술에 따라 달라 비워 두었습니다. 제품 라벨의 도수가 다르면 [기준 도수 변환]으로 정확히 계산하세요.
           </p>
         </section>
@@ -187,12 +187,12 @@ export default function AlcoholPage() {
               </thead>
               <tbody>
                 {[
-                  { n: '🥃 하이볼',         r: '위스키 30ml + 탄산수 270ml (1:9)',  abv: cocktailAbv('highball') },
-                  { n: '🍸 진토닉',          r: '진 45ml + 토닉워터 200ml',           abv: cocktailAbv('gin-tonic') },
-                  { n: '🥃 잭콕',           r: '잭다니엘 30ml + 콜라 200ml',         abv: cocktailAbv('jack-coke') },
-                  { n: '🍊 스크류드라이버', r: '보드카 30ml + 오렌지주스 200ml',     abv: cocktailAbv('screw-driver') },
-                  { n: '🍻 소맥 황금 (1:8)', r: '소주 50ml + 맥주 400ml',           abv: cocktailAbv('somaek-gold') },
-                  { n: '🍻 소맥 진하게(1:5)', r: '소주 60ml + 맥주 300ml',           abv: cocktailAbv('somaek-strong') },
+                  { n: '하이볼',         r: '위스키 30ml + 탄산수 270ml (1:9)',  abv: cocktailAbv('highball') },
+                  { n: '진토닉',          r: '진 45ml + 토닉워터 200ml',           abv: cocktailAbv('gin-tonic') },
+                  { n: '잭콕',           r: '잭다니엘 30ml + 콜라 200ml',         abv: cocktailAbv('jack-coke') },
+                  { n: '스크류드라이버', r: '보드카 30ml + 오렌지주스 200ml',     abv: cocktailAbv('screw-driver') },
+                  { n: '소맥 황금 (1:8)', r: '소주 50ml + 맥주 400ml',           abv: cocktailAbv('somaek-gold') },
+                  { n: '소맥 진하게(1:5)', r: '소주 60ml + 맥주 300ml',           abv: cocktailAbv('somaek-strong') },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.n}</td>
@@ -203,7 +203,7 @@ export default function AlcoholPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             * 하이볼은 가게마다 1:5(진하게)부터 1:12(약하게)까지 다양. 본인 취향은 [목표 도수 희석] 탭으로 정확 계산.
           </p>
         </section>
@@ -228,7 +228,7 @@ export default function AlcoholPage() {
               </thead>
               <tbody>
                 {EQUIV_TARGETS.filter(t => t.name !== '하이볼').map(t => [
-                  `${t.emoji} ${t.name}`,
+                  t.name,
                   `${t.abv}%`,
                   `${Math.round((STANDARD_DRINK_G / ALCOHOL_DENSITY) * (100 / t.abv))}ml`,
                   `${t.unitLabel.replace(/\(.*\)/, '')} ${t.unitMl}ml = ${calcAlcohol(t.unitMl, t.abv).standard} 표준잔`,
@@ -237,7 +237,7 @@ export default function AlcoholPage() {
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r[0]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)' }}>{r[1]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r[2]}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 12 }}>{r[3]}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontSize: 13 }}>{r[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -259,21 +259,21 @@ export default function AlcoholPage() {
                 title: '시나리오 A — 4명, 가벼운 술자리',
                 detail: `소주 1병 (${SOJU_BOTTLE.abv}%) + 맥주 4캔 (500ml, ${BEER_CAN.abv}%)`,
                 perPerson: `1인당 약 ${SCN_A.per}g (${SCN_A.std} 표준잔)`,
-                risk: `🟡 참고 기준 남성 ${SCN_A.male.pct}% / 여성 ${SCN_A.femalePct}% (여성 크게 초과)`,
+                risk: `참고 기준 남성 ${SCN_A.male.pct}% / 여성 ${SCN_A.femalePct}% (여성 크게 초과)`,
                 color: SCN_A.male.color,
               },
               {
                 title: '시나리오 B — 4명, 보통 술자리',
                 detail: '소주 3병 + 맥주 6캔',
                 perPerson: `1인당 약 ${SCN_B.per}g (${SCN_B.std} 표준잔)`,
-                risk: `🟠 참고 기준 남성 ${SCN_B.male.pct}% / 여성 ${SCN_B.femalePct}% (크게 초과)`,
+                risk: `참고 기준 남성 ${SCN_B.male.pct}% / 여성 ${SCN_B.femalePct}% (크게 초과)`,
                 color: SCN_B.male.color,
               },
               {
                 title: '시나리오 C — 4명, 회식 진한 술자리',
                 detail: '소주 5병 + 맥주 10캔 + 위스키 200ml',
                 perPerson: `1인당 약 ${SCN_C.per}g (${SCN_C.std} 표준잔)`,
-                risk: '🔴 위험 음주 — 절대 운전 X · 다음날 출근 운전도 단속 가능',
+                risk: '위험 음주 — 절대 운전 X · 다음날 출근 운전도 단속 가능',
                 color: SCN_C.male.color,
               },
             ].map((s, i) => (
@@ -281,7 +281,7 @@ export default function AlcoholPage() {
                 <p style={{ fontSize: '14px', fontWeight: 700, color: s.color, marginBottom: '6px' }}>{s.title}</p>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '6px' }}>{s.detail}</p>
                 <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>→ {s.perPerson}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{s.risk}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{s.risk}</p>
               </div>
             ))}
           </div>
@@ -315,7 +315,7 @@ export default function AlcoholPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.6 }}>
             * 같은 1병이라도 한라산 오리지날(21%) vs 15.7% 소주 = 알코올 약 34% 차이. 큰 차이입니다. (도수는 {SOJU_ABV_ASOF} 기준·라벨 확인 — 계산기 프리셋·잔 단위 표도 같은 값을 씁니다)
           </p>
         </section>
@@ -336,13 +336,13 @@ export default function AlcoholPage() {
                 { label: '여성', value: '1일 2잔 이하', sub: '주 7잔 이하 · 8g 환산 ≈ 1일 16g' },
               ].map((item, i) => (
                 <div key={i} style={{ textAlign: 'center' }}>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{item.label}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '4px' }}>{item.label}</p>
                   <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 700, color: 'var(--text)' }}>{item.value}</p>
-                  <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{item.sub}</p>
+                  <p style={{ fontSize: '13px', color: 'var(--muted)' }}>{item.sub}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '12px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '12px' }}>
               출처: 보건복지부 절주문화 확산 지침 · 서울대 국민건강지식센터(적정음주 남 4잔·여 2잔) · 국가건강정보포털 · WHO 알코올 팩트시트. <strong style={{ color: 'var(--text)' }}>&lsquo;기준 이내&rsquo;가 안전을 뜻하지는 않습니다.</strong>
             </p>
           </div>
@@ -380,20 +380,19 @@ export default function AlcoholPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/blood-alcohol', icon: '🍺', name: '혈중알코올 계산기', desc: 'BAC 참고 추정 (운전 판단 불가)' },
-              { href: '/tools/life/dutch',           icon: '🍻', name: '더치페이 계산기',         desc: '술자리 비용 N빵' },
-              { href: '/tools/health/bmr',           icon: '🔥', name: 'BMR 계산기',              desc: '알코올 칼로리 vs 일일 권장' },
-              { href: '/tools/health/supplement',    icon: '💊', name: '영양제 성분 체크',         desc: '약물 + 알코올 주의' },
+              { href: '/tools/health/blood-alcohol', name: '혈중알코올 계산기', desc: 'BAC 참고 추정 (운전 판단 불가)' },
+              { href: '/tools/life/dutch',           name: '더치페이 계산기',         desc: '술자리 비용 N빵' },
+              { href: '/tools/health/bmr',           name: 'BMR 계산기',              desc: '알코올 칼로리 vs 일일 권장' },
+              { href: '/tools/health/supplement',    name: '영양제 성분 체크',         desc: '약물 + 알코올 주의' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

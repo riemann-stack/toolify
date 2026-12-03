@@ -127,12 +127,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/health/hba1c', icon: '🩸', name: '당화혈색소 변환기', desc: 'HbA1c↔평균혈당' },
-  { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
-  { href: '/tools/health/weightloss', icon: '🎯', name: '체중 감량 계산기', desc: '목표까지 기간' },
-  { href: '/tools/cooking/nuts', icon: '🥜', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
-  { href: '/tools/health/bmi', icon: '⚖️', name: 'BMI 계산기', desc: '비만도·정상 체중' },
-  { href: '/tools/cooking/serving', icon: '🍚', name: '1인분 분량 계산기', desc: '식재료 1인분' },
+  { href: '/tools/health/hba1c', name: '당화혈색소 변환기', desc: 'HbA1c↔평균혈당' },
+  { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
+  { href: '/tools/health/weightloss', name: '체중 감량 계산기', desc: '목표까지 기간' },
+  { href: '/tools/cooking/nuts', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
+  { href: '/tools/health/bmi', name: 'BMI 계산기', desc: '비만도·정상 체중' },
+  { href: '/tools/cooking/serving', name: '1인분 분량 계산기', desc: '식재료 1인분' },
 ]
 
 export default function GlycemicLoadPage() {
@@ -171,10 +171,10 @@ export default function GlycemicLoadPage() {
             fontSize: 13, color: 'var(--text)', lineHeight: 2.1,
           }}>
             <div><span style={{ color: 'var(--muted)' }}>GL</span> = 1회 섭취 탄수화물(g) × GI ÷ 100</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>판정: 저 ≤10 · 중 11~19 · 고 ≥20 (1회 기준)</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>예: 흰쌀밥 1공기 = 66g × 70 ÷ 100 ≈ 46 (고)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>판정: 저 ≤10 · 중 11~19 · 고 ≥20 (1회 기준)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>예: 흰쌀밥 1공기 = 66g × 70 ÷ 100 ≈ 46 (고)</div>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ GI가 높아도 실제 먹는 양의 탄수화물이 적으면 GL은 낮습니다(예: 2008판 기준 GI 76인 수박). 그래서 <strong style={{ color: 'var(--text)' }}>양까지 반영한 GL</strong>이 혈당 영향을 더 현실적으로 보여줍니다.
           </p>
         </section>
@@ -187,7 +187,7 @@ export default function GlycemicLoadPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['식품 (1회분)', 'GI', '탄수', 'GL', '판정'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i >= 1 && i <= 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i >= 1 && i <= 3 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -209,7 +209,7 @@ export default function GlycemicLoadPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             수박은 국제표 2008판 기준 GI 76의 고GI 식품이지만(2021판은 약 50) 1쪽에 든 탄수화물이 적어 어느 값을 써도 GL은 낮습니다. 사과는 GI와 GL이 모두 낮은 쪽이고, 반대로 흰쌀밥·감자는 GI도 높고 양도 많아 GL이 큽니다.
             흰쌀밥·찐감자는 국내 인체시험, 수박·사과는 국제표 값이며(계산기의 수박은 2021판 50 적용), 조리법·숙성도에 따라 달라질 수 있습니다.
           </p>
@@ -228,14 +228,14 @@ export default function GlycemicLoadPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['식품 (조리 형태)', 'GI', '출처'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 1 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {GI_ROWS.map((r, i) => 'group' in r ? (
                   <tr key={i} style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)' }}>
-                    <th scope="rowgroup" colSpan={3} style={{ padding: '8px 12px', textAlign: 'left', fontSize: 12, fontWeight: 700, color: 'var(--muted)', letterSpacing: '0.04em' }}>
+                    <th scope="rowgroup" colSpan={3} style={{ padding: '8px 12px', textAlign: 'left', fontSize: 13, fontWeight: 700, color: 'var(--muted)', letterSpacing: '0.04em' }}>
                       {r.group}
                     </th>
                   </tr>
@@ -243,13 +243,13 @@ export default function GlycemicLoadPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.food}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, fontFamily: 'var(--font-sans)', color: r.tone ? TONE_COLOR[r.tone] : 'var(--text)' }}>{r.gi}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.src}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.src}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             포도당=100 기준. 색은 <strong style={{ color: 'var(--success)' }}>저 GI ≤55</strong> · <strong style={{ color: 'var(--warning)' }}>중 56~69</strong> · <strong style={{ color: 'var(--danger)' }}>고 ≥70</strong> 구분이며, ± 표기는 원 논문의 오차 표기(국제표 2008판은 평균±표준오차)를 그대로 옮긴 것입니다.
             <br />출처 — 국제표: Atkinson FS 등, <em>Diabetes Care</em> 2008;31(12):2281-2283 및 온라인 부록 Table A1 / Atkinson FS 등, <em>Am J Clin Nutr</em> 2021;114(5):1625-1632 및 ISO 26642:2010 준수 Supplemental Table 1.
             한국(학회지): 김도연 등, 「탄수화물 간식류 식품 및 조리방법에 따른 혈당지수 및 혈당부하지수」, 한국식품영양과학회지 44(1):14-23(2015) — 건강 남성 60명 인체시험.
@@ -257,13 +257,13 @@ export default function GlycemicLoadPage() {
             <br />주의 — GI는 <strong style={{ color: 'var(--text)' }}>시험 조건에 따라 변동</strong>하는 값입니다 — 품종·도정·불림·가열 시간·측정 실험실이 달라지면 같은 식품도 값이 크게 바뀌므로(국제표의 개별 백미 항목만 해도 GI 38~93 분포), 표의 값은 확정치가 아니라 대표 참고치로만 쓰세요.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: 12 }}>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
               <strong style={{ color: 'var(--text)' }}>※1 현미밥</strong> — 국제표는 65(2021판 현미 평균)~68±4(2008판)인데 국내 인체시험은 87.6±12.0으로 20 이상 벌어집니다. 품종·조리 조건에 따라 연구 간 차이가 커서 어느 값이 한국 현미밥을 대표하는지 확정할 수 없어 두 값을 함께 적었습니다.<br />
               <strong style={{ color: 'var(--text)' }}>※2 생바나나</strong> — 숙성도에 따라 덜 익은 것 39, 잘 익은 것 47±5, 과숙 57±8(2021판)로 달라집니다.<br />
               <strong style={{ color: 'var(--text)' }}>※3 수박</strong> — 2008판 대표값은 여러 연구 평균 76±4(개별 호주 시험 72±13·80±3), 2021판은 말레이시아 ISO 준수 시험 4건 평균 약 50입니다. 다만 1회 120 g의 이용가능 탄수화물이 6 g뿐이어서 <strong style={{ color: 'var(--text)' }}>GL은 4~5로 낮다</strong>는 결론은 양쪽이 같습니다. 이 페이지의 표와 계산기는 1쪽 150 g(탄수화물 11 g)을 1회분으로 잡기 때문에 GL이 6~8(계산기는 GI 50 기준 약 6)로 조금 높게 나오지만, 역시 낮음 구간입니다.
             </p>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             표에서 가장 눈에 띄는 것은 <strong style={{ color: 'var(--text)' }}>조리법이 GI 순서를 뒤집는다</strong>는 점입니다. 같은 감자가 찜 93.6 → 감자전 28.0(국내 인체시험), 국제표에서도 삶은 감자 73 → 삶아 하룻밤 냉장 49로 내려갑니다.
             국내 논문은 그 기전을 죽처럼 분쇄·가열하면 표면적이 늘어 소화효소가 쉽게 작용해 GI가 오르고, 튀기면 amylose-lipid 복합체가 α-amylase 소화를 늦춰 GI가 내려간다고 설명합니다.
             같은 논문이 <strong style={{ color: 'var(--text)' }}>“튀김류는 GI가 낮아도 장기 섭취 시 대사성질환 위험이 높아 자주 먹는 것을 피해야 한다”</strong>고 못박은 것도 함께 기억할 부분입니다 — 저GI는 건강식 인증이 아닙니다.
@@ -300,14 +300,14 @@ export default function GlycemicLoadPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['품종', '아밀로스(%)', '저항전분(%)', '예측 GI (시험관)'].map((h, i) => (
-                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 12 }}>{h}</th>
+                    <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {RICE_ROWS.map((r, i) => 'group' in r ? (
                   <tr key={i} style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)' }}>
-                    <th scope="rowgroup" colSpan={4} style={{ padding: '8px 12px', textAlign: 'left', fontSize: 12, fontWeight: 700, color: 'var(--muted)', letterSpacing: '0.04em' }}>
+                    <th scope="rowgroup" colSpan={4} style={{ padding: '8px 12px', textAlign: 'left', fontSize: 13, fontWeight: 700, color: 'var(--muted)', letterSpacing: '0.04em' }}>
                       {r.group}
                     </th>
                   </tr>
@@ -322,18 +322,18 @@ export default function GlycemicLoadPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             전부 Lee C-M 등, <em>Front Plant Sci</em> 2025;16:1724565(2025년 12월 11일 게재)의 Table 1·Table 2 값이며 ± 는 논문의 표준편차입니다.
             아밀로스는 비색법 측정치, 예측 GI는 시험관 가수분해 곡선의 면적을 논문의 회귀식(pGI = 0.0781 × 보정 AUC + 47.8876)에 넣어 산출한 값입니다.
             품종별 아밀로스·저항전분 수치는 <strong style={{ color: 'var(--text)' }}>이 연구의 측정치</strong>이지 농촌진흥청이 공표한 품종 스펙이 아닙니다.
             <br />※ 백진주는 여기에 예측 GI만 옮겼습니다. 논문이 다룬 16개 계통 가운데 예측 GI가 가장 높은 것은 신동진(76.85)이 아니라 <strong style={{ color: 'var(--text)' }}>백진주(87.76)</strong>이며, 신선찰(87.66 ± 10.36)도 신동진보다 높습니다.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             표를 세로로 훑으면 <strong style={{ color: 'var(--text)' }}>저항전분 순위와 예측 GI 순위가 일치하지 않는다</strong>는 점이 먼저 보입니다.
             이 논문 측정에서 저항전분이 가장 높은 것은 고아미4호(4.30%)·고아미2호(4.11%)이고 도담쌀(3.51%)은 그다음인데, 예측 GI가 가장 낮은 것은 도담쌀입니다.
             논문은 그 이유를 저항전분 단독이 아니라 <strong style={{ color: 'var(--text)' }}>가장 높은 아밀로스 함량(41.83%)과 결합된 결과</strong>로 설명합니다.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             논문 저자들도 선을 그었습니다 — 결론에서 이 계통들을 상업적으로 제안하기 전에 <strong style={{ color: 'var(--text)' }}>&ldquo;human clinical validation … are required&rdquo;</strong>(사람 대상 임상 검증이 필요하다)고 명시했고,
             장기적인 혈당 이점은 인체 임상시험으로 확인해야 한다고 덧붙였습니다. 실제로 이 연구의 생체 검증은 사람이 아니라 <strong style={{ color: 'var(--text)' }}>생쥐(군당 5마리)</strong> 실험이었습니다.
             덧붙여 ISO 26642는 저항전분처럼 소화가 잘 안 되는 탄수화물을 GI 시험용 탄수화물 50 g(또는 25 g)에 의도적으로 포함하지 않도록 하고,
@@ -342,7 +342,7 @@ export default function GlycemicLoadPage() {
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: 16 }}>
             <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>도담쌀은 어떤 쌀인가</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
               농촌진흥청이 <strong style={{ color: 'var(--text)' }}>2013년 개발</strong>한 품종으로, 고아미와 고아미2호를 교배해 얻은 자포니카 계통입니다.
               공식 설명부터가 <strong style={{ color: 'var(--text)' }}>&ldquo;일반 밥쌀과 전분구조가 달라서 주로 가공용으로 이용되는 기능성 쌀&rdquo;</strong> — 밥쌀 대체재로 소개된 품종이 아닙니다.
               2014년 발표 당시 수치는 아밀로스 <strong style={{ color: 'var(--text)' }}>42.8%</strong>(일반 쌀의 2배), 저항전분 <strong style={{ color: 'var(--text)' }}>13.6%</strong>(일반 쌀의 10배 정도), 식이섬유 5.3%였고,
@@ -357,7 +357,7 @@ export default function GlycemicLoadPage() {
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', marginTop: 10 }}>
             <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>사람 대상 시험은 있습니다 — 다만 GI 측정이 아닙니다</p>
-            <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, margin: 0 }}>
               농촌진흥청은 차병원과 공동으로, 농진청 기술이 적용된 <strong style={{ color: 'var(--text)' }}>도담쌀 선식</strong>을 비만 환자에게 적용한 인체적용시험을 수행해
               인슐린 저항성 지표인 <strong style={{ color: 'var(--text)' }}>HOMA-IR가 38.2% 감소</strong>하고 당독소(AGEs) 축적이 <strong style={{ color: 'var(--text)' }}>3% 감소</strong>했다고 발표했습니다(게재지 <em>Nutrients</em> 2023;15:2248, 농진청 보도자료 경유 확인).
               즉 사람 대상 자료가 아예 없는 것은 아닙니다. 다만 이 시험이 본 것은 인슐린 저항성·당독소 <strong style={{ color: 'var(--text)' }}>지표</strong>이지 ISO 26642 방식의 GI 값을 산출한 것이 아닙니다.
@@ -365,14 +365,14 @@ export default function GlycemicLoadPage() {
             </p>
           </div>
 
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             한 가지 더. <strong style={{ color: 'var(--text)' }}>슬로미1~3은 완성된 보급 품종이 아닙니다.</strong>
             논문도 이들을 기능성 품종 개발을 위한 <strong style={{ color: 'var(--text)' }}>&ldquo;promising prototypes&rdquo;</strong>(유망한 시제 계통)로 서술하고,
             농촌진흥청 국립식량과학원 보도자료 본문 검색(2026년 7월 31일 조회)에서 &lsquo;슬로미&rsquo;는 0건입니다 — 같은 검색에서 &lsquo;도담쌀&rsquo;은 7건, &lsquo;고아미&rsquo;는 10건이 나옵니다.
             계통도 도담쌀·고아미(자포니카)와 달리 인디카(장립종)입니다. 표에서 보듯 저항전분도 0.29~0.37%로 비교용으로 함께 옮긴 신동진(0.20%)과 큰 차이가 없어,
             저항전분이 3~4%대로 나온 <strong style={{ color: 'var(--text)' }}>도담쌀·고아미2호·고아미4호와 한 묶음으로 볼 수는 없습니다</strong>. 시장에서 찾을 수 있는 쌀로 생각하지 마세요.
           </p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, lineHeight: 1.8 }}>
             출처 — Lee C-M 등, 「Evaluation of glycemic response and starch digestibility in Korean rice toward the development of low GI rice」, <em>Front Plant Sci</em> 2025;16:1724565 (Table 1·2, Discussion·Conclusion) /
             ISO 26642:2010 <em>Food products — Determination of the glycaemic index (GI) and recommendation for food classification</em> (Introduction·2.7·4장·5.3.1) /
             Atkinson FS 등, <em>Am J Clin Nutr</em> 2021;114:1625-1632 /
@@ -392,7 +392,7 @@ export default function GlycemicLoadPage() {
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', margin: '0 0 6px' }}>{c.t}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>{c.d}</p>
               </div>
             ))}
           </div>
@@ -409,9 +409,8 @@ export default function GlycemicLoadPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
-                <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

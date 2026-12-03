@@ -26,15 +26,15 @@ export type ModeId =
   | 'random' | 'balanced' | 'no-birthday' | 'consecutive'
   | 'no-consecutive' | 'spread-tail' | 'even-spread' | 'sum-balanced'
 
-export const GENERATION_MODES: { id: ModeId; name: string; shortName: string; icon: string; desc: string }[] = [
-  { id: 'random',         name: '완전 랜덤',  shortName: '랜덤',     icon: '🎲', desc: '아무 제약 없이 1~45 무작위 6개' },
-  { id: 'balanced',       name: '균형형',     shortName: '균형',     icon: '⚖️', desc: '5구간에 골고루 분포되도록 생성' },
-  { id: 'no-birthday',    name: '생일 제외',  shortName: '생일제외', icon: '🚫', desc: '1~31 비중 줄이고 32~45 강조' },
-  { id: 'consecutive',    name: '연속 포함',  shortName: '연속포함', icon: '🔗', desc: '12·13 같은 연속 쌍 1개 포함' },
-  { id: 'no-consecutive', name: '연속 제외',  shortName: '연속제외', icon: '✂️', desc: '인접한 번호가 없도록 생성' },
-  { id: 'spread-tail',    name: '끝수 분산',  shortName: '끝수분산', icon: '🎯', desc: '같은 끝자리 숫자 겹침 최소화' },
-  { id: 'even-spread',    name: '균등 간격',  shortName: '균등간격', icon: '📊', desc: '번호 간 간격을 균등하게' },
-  { id: 'sum-balanced',   name: '합 균형형',  shortName: '합균형',   icon: '🧮', desc: '총합이 100~170 사이가 되도록 (역대 평균 138)' },
+export const GENERATION_MODES: { id: ModeId; name: string; shortName: string; desc: string }[] = [
+  { id: 'random',         name: '완전 랜덤',  shortName: '랜덤',     desc: '아무 제약 없이 1~45 무작위 6개' },
+  { id: 'balanced',       name: '균형형',     shortName: '균형',     desc: '5구간에 골고루 분포되도록 생성' },
+  { id: 'no-birthday',    name: '생일 제외',  shortName: '생일제외', desc: '1~31 비중 줄이고 32~45 강조' },
+  { id: 'consecutive',    name: '연속 포함',  shortName: '연속포함', desc: '12·13 같은 연속 쌍 1개 포함' },
+  { id: 'no-consecutive', name: '연속 제외',  shortName: '연속제외', desc: '인접한 번호가 없도록 생성' },
+  { id: 'spread-tail',    name: '끝수 분산',  shortName: '끝수분산', desc: '같은 끝자리 숫자 겹침 최소화' },
+  { id: 'even-spread',    name: '균등 간격',  shortName: '균등간격', desc: '번호 간 간격을 균등하게' },
+  { id: 'sum-balanced',   name: '합 균형형',  shortName: '합균형',   desc: '총합이 100~170 사이가 되도록 (역대 평균 138)' },
 ]
 
 /* ─── 생성 옵션 ─── */

@@ -11,6 +11,7 @@ import {
   noteName, getScale, buildScale, buildScaleSpelling, buildDiatonicChords,
   noteFreq, intervalColor, COLORS,
 } from './scaleUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'scale' | 'guitar' | 'diatonic' | 'modes'
 
@@ -194,9 +195,8 @@ export default function ScaleClient() {
         ))}
       </div>
 
-      {/* 공통 입력: 키·스케일·표기 */}
+      {/* 공통 입력: 키·스케일·표기 — 칸 이름표(키·스케일)가 있어 카드 이름표는 뺐다 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>키 · 스케일</span>
 
         <div className={s.field}>
           <span className={s.fieldLabel} id="scale-root-label">키 (Root)</span>
@@ -233,7 +233,6 @@ export default function ScaleClient() {
                 onClick={() => setScaleId(sc.id)}
                 type="button"
               >
-                <span className={s.scaleEmoji}>{sc.emoji}</span>
                 <span className={s.scaleLabel}>{sc.shortName}</span>
                 <span className={s.scaleDesc}>{sc.degrees.join('·')}</span>
               </button>
@@ -245,24 +244,27 @@ export default function ScaleClient() {
       {/* ════════ 탭 1: 스케일 ════════ */}
       {tab === 'scale' && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
-            <p className={s.heroValue}>
-              {scaleNotesNames.join(' - ')}
-            </p>
-            <p className={s.heroSub}>
-              인터벌 패턴 <strong>{scale.pattern}</strong>
-              {' · '}도수 <strong>{scale.degrees.join(' · ')}</strong>
-            </p>
-            {spelling.respelled && (
-              <p className={s.heroSub}>
-                {noteName(rootKey, acc)} 표기는 이중임시표(𝄪·𝄫)가 필요한 이론적 조성이라 실용 관행대로 이명동음 <strong>{spelling.rootName}</strong>로 표기합니다.
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{spelling.rootName} {scale.label}</p>
+              <p className={s.heroValue}>
+                {scaleNotesNames.join(' - ')}
               </p>
-            )}
-            <button className={s.playBtn} onClick={() => isPlaying ? stopAll() : playSequence(playFreqs)} type="button">
-              {isPlaying ? '■ 정지' : '▶ 순차 재생'}
-            </button>
-          </div>
+              <p className={s.heroSub}>
+                {/* 패턴·도수는 묶음째 줄바꿈(가운데에서 '1 · 2 · 3 ·' / '4 · 5'로 갈리지 않게) */}
+                <span className={s.nowrap}>인터벌 패턴 <strong>{scale.pattern}</strong> ·</span>
+                {' '}<span className={s.nowrap}>도수 <strong>{scale.degrees.join(' · ')}</strong></span>
+              </p>
+              {spelling.respelled && (
+                <p className={s.heroSub}>
+                  {noteName(rootKey, acc)} 표기는 이중임시표(𝄪·𝄫)가 필요한 이론적 조성이라 실용 관행대로 이명동음 <strong>{spelling.rootName}</strong>로 표기합니다.
+                </p>
+              )}
+              <button className={s.playBtn} onClick={() => isPlaying ? stopAll() : playSequence(playFreqs)} type="button">
+                {isPlaying ? '■ 정지' : '▶ 순차 재생'}
+              </button>
+            </div>
+          </ResultBand>
 
           {/* 피아노 SVG */}
           <div className={s.card}>
@@ -359,7 +361,7 @@ export default function ScaleClient() {
           </div>
 
           <div className={s.hero}>
-            <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
+            <p className={s.heroLabel}>{spelling.rootName} {scale.label}</p>
             <p className={s.heroValue}>{scaleNotesNames.join(' - ')}</p>
             <p className={s.heroSub}>{TUNINGS.find((t) => t.id === tuning)!.label}</p>
           </div>
@@ -400,7 +402,7 @@ export default function ScaleClient() {
         <>
           {diatonics.length === 0 ? (
             <div className={s.warnCard}>
-              <strong>ℹ️ 다이어토닉 코드 없음</strong>
+              <strong>다이어토닉 코드 없음</strong>
               <p>
                 Pentatonic·Blues 같은 5·6음 스케일은 자연 7화음을 만들기 어렵습니다.<br />
                 Major·Minor·모드 7음 스케일을 선택하세요.
@@ -474,7 +476,7 @@ export default function ScaleClient() {
                       : ['natminor', 'harmonic', 'melodic'].includes(scaleId)
                     return (
                       <div key={p.id} className={s.progCard}>
-                        <p className={s.progTitle}>{p.emoji} {p.label}</p>
+                        <p className={s.progTitle}>{p.label}</p>
                         <p className={s.progChords}>{chords.map((c) => c.name).join(' → ')}</p>
                         <p className={s.progDesc}>{p.desc}</p>
                         {atHome ? (
@@ -514,7 +516,6 @@ export default function ScaleClient() {
                 return (
                   <div key={mid} className={`${s.modeRow} ${isCurrent ? s.modeRowActive : ''}`}>
                     <div className={s.modeHead}>
-                      <span className={s.modeEmoji}>{m.emoji}</span>
                       <strong>{MODE_NAMES[mid]}</strong>
                       <button className={s.playBtnSm} onClick={() => playSequence(freqs, 0.35)} type="button">▶</button>
                     </div>

@@ -9,6 +9,7 @@ import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 import { STAR_SIGNS, BIRTH_MONTHS, getZodiacByYear } from './zodiacUtils'
+import { lunarToSolar } from '@/lib/krLunar'
 
 export const metadata = buildMetadata({
   path: '/tools/life/zodiac',
@@ -47,22 +48,11 @@ function ganjiTable(startYear: number) {
 const GANJI_A = ganjiTable(1924) // 1924-1983
 const GANJI_B = ganjiTable(1984) // 1984-2043
 
-/* 연도별 설날(음력 1월 1일)의 양력 날짜 1940~2029 — korean-lunar-calendar(한국천문연구원 데이터) 패키지로 생성,
-   lib/krHolidays.ts(2026~2029 설날)와 대조 일치. 인덱스 = 연도 − 1940 */
-const SEOLLAL = (
-  '2/8 1/27 2/15 2/5 1/26 2/13 2/2 1/22 2/10 1/29 ' +   // 1940s
-  '2/17 2/6 1/27 2/14 2/4 1/24 2/12 1/31 2/19 2/8 ' +   // 1950s
-  '1/28 2/15 2/5 1/25 2/13 2/2 1/22 2/9 1/30 2/17 ' +   // 1960s
-  '2/6 1/27 2/15 2/3 1/23 2/11 1/31 2/18 2/7 1/28 ' +   // 1970s
-  '2/16 2/5 1/25 2/13 2/2 2/20 2/9 1/29 2/18 2/6 ' +    // 1980s
-  '1/27 2/15 2/4 1/23 2/10 1/31 2/19 2/8 1/28 2/16 ' +  // 1990s
-  '2/5 1/24 2/12 2/1 1/22 2/9 1/29 2/18 2/7 1/26 ' +    // 2000s
-  '2/14 2/3 1/23 2/10 1/31 2/19 2/8 1/28 2/16 2/5 ' +   // 2010s
-  '1/25 2/12 2/1 1/22 2/10 1/29 2/17 2/7 1/27 2/13'     // 2020s
-).split(' ')
+/* 연도별 설날(음력 1월 1일)의 양력 날짜 1940~2029 — lib/krLunar(한국천문연구원 음력 자료 단일 소스)로 빌드 때 계산.
+   예전 손으로 적은 표(korean-lunar-calendar로 생성)와 90개 연도 모두 같음(2026-12-03 대조) */
 const SEOLLAL_DECADES = Array.from({ length: 9 }, (_, d) => 1940 + d * 10)
 /* 가이드 예시 — 설날 전 출생이면 음력 기준으로는 전년도 띠 */
-const seollalOf = (y: number) => SEOLLAL[y - 1940]
+const seollalOf = (y: number) => { const s = lunarToSolar(y, 1, 1); return s ? `${s.m}/${s.d}` : '—' }
 const EX_1990 = { seollal: seollalOf(1990), solar: getZodiacByYear(1990).name, lunar: getZodiacByYear(1989).name }
 const EX_2024 = { seollal: seollalOf(2024), solar: getZodiacByYear(2024).name, lunar: getZodiacByYear(2023).name }
 
@@ -193,7 +183,7 @@ export default function ZodiacPage() {
 
           <details>
             <summary style={{ cursor: 'pointer', fontSize: '13px', fontWeight: 700, color: 'var(--accent)', padding: '10px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', listStyle: 'none' }}>
-              📜 1924~2043년 간지 120년 전체표 펼쳐보기
+              1924~2043년 간지 120년 전체표 펼쳐보기
             </summary>
             <div style={{ marginTop: 16 }}>
           <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>甲子(갑자) 1924 ~ 癸亥(계해) 1983</h3>
@@ -204,13 +194,13 @@ export default function ZodiacPage() {
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-s)',
                 padding: '8px 10px',
-                fontSize: '12px',
+                fontSize: '13px',
                 lineHeight: 1.5,
               }}>
                 <div style={{ fontFamily: 'var(--font-sans)', color: 'var(--accent)', fontWeight: 700, fontSize: '15px' }}>
                   {g.hanja}
                 </div>
-                <div style={{ color: 'var(--muted)', fontSize: '11px' }}>
+                <div style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   {g.hangul} · {g.year}
                 </div>
               </div>
@@ -225,13 +215,13 @@ export default function ZodiacPage() {
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-s)',
                 padding: '8px 10px',
-                fontSize: '12px',
+                fontSize: '13px',
                 lineHeight: 1.5,
               }}>
                 <div style={{ fontFamily: 'var(--font-sans)', color: 'var(--accent)', fontWeight: 700, fontSize: '15px' }}>
                   {g.hanja}
                 </div>
-                <div style={{ color: 'var(--muted)', fontSize: '11px' }}>
+                <div style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   {g.hangul} · {g.year}
                 </div>
               </div>
@@ -247,7 +237,7 @@ export default function ZodiacPage() {
             띠별 성격 및 궁합 요약표
           </h2>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 560 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['띠', '핵심 성격', '최고 궁합', '주의 궁합'].map((h, i) => (
@@ -302,8 +292,8 @@ export default function ZodiacPage() {
                 padding: '14px 16px',
               }}>
                 <p style={{ fontSize: '14px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '6px' }}>{e.el}</p>
-                <p style={{ fontSize: '12px', color: 'var(--text)', marginBottom: '4px' }}>{e.signs}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{e.traits}</p>
+                <p style={{ fontSize: '13px', color: 'var(--text)', marginBottom: '4px' }}>{e.signs}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{e.traits}</p>
               </div>
             ))}
           </div>
@@ -523,20 +513,19 @@ export default function ZodiacPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/age',          icon: '🎂', name: '만 나이 계산기',            desc: '법 개정 기준 만 나이' },
-              { href: '/tools/date/lunar',        icon: '🌙', name: '양력 음력 변환기',             desc: '음력 ↔ 양력 변환·간지 확인' },
-              { href: '/tools/date/history-era',  icon: '📜', name: '연호·연대 변환기',     desc: '단기·조선 왕 연호·간지' },
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-Day 계산기',    desc: '생일까지·두 날짜 사이·페이스' },
+              { href: '/tools/date/age',          name: '만 나이 계산기',            desc: '법 개정 기준 만 나이' },
+              { href: '/tools/date/lunar',        name: '양력 음력 변환기',             desc: '음력 ↔ 양력 변환·간지 확인' },
+              { href: '/tools/date/history-era',  name: '연호·연대 변환기',     desc: '단기·조선 왕 연호·간지' },
+              { href: '/tools/date/dday',         name: 'D-Day 계산기',    desc: '생일까지·두 날짜 사이·페이스' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '20px' }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '2px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)' }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

@@ -79,6 +79,50 @@
   font-family: var(--font-sans);
 }
 
+/* ── 카드 안 구역 (2026-12) — 간편 계산 입력을 카드 하나에 모으고 1px 구분선으로 나눔 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secHeadCtl { align-items: center; margin-bottom: 8px; }
+.secLabel { display: block; font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+.secHint { font-size: 13px; color: var(--muted); text-align: right; }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.secNote b { color: var(--text-body); font-weight: 600; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+
+/* 방 크기 입력 방식 (평수 / 가로×세로) — 구역 머리 오른쪽 */
+.seg {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+}
+.segBtn {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 38px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}@media (hover: hover) {
+  .segBtn:hover { color: var(--text); }
+}
+.segBtn::after { content: ''; position: absolute; inset: -3px -1px; } /* 히트 영역 44 */
+.segBtnActive { background: var(--accent-strong); color: var(--gray-0); }
+
 /* ── 공간 입력 ── */
 .modeToggle {
   display: grid;
@@ -99,10 +143,8 @@
 }@media (hover: hover) {
   .modeBtn:hover { color: var(--text); }
 }
-.modePyung { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.modeMeter { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.modePyung.modeActive { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.modeMeter.modeActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600);       border-color: var(--cyan-600);     font-weight: 700; }
+/* 고른 상태 (비용 견적 탭 '면적 기준') */
+.modeActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 
 .pyungSelect {
   width: 100%;
@@ -191,65 +233,53 @@
 .inputRow { display: flex; align-items: center; gap: 10px; }
 .unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); }
 .areaShow {
-  font-size: 15px;
-  color: var(--accent);
+  font-size: 14px;
+  color: var(--accent-ink);
   margin-top: 6px;
   font-family: var(--font-sans);
   font-weight: 600;
 }
 
-/* ── 바닥재 종류 7개 카드 ── */
+/* ── 바닥재 종류 7개 — 한 줄 버튼 4칸 (두 줄) ── */
 .flooringGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-@media (max-width: 600px) {
-  .flooringGrid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 380px) {
-  .flooringGrid { grid-template-columns: 1fr; }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 .flooringCard {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 40px;
+  padding: 0 2px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 14px 14px;
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-body);
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
   font-family: var(--font-sans);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}@media (hover: hover) {
+}
+.flooringCard::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */@media (hover: hover) {
   .flooringCard:hover { border-color: var(--border-hover); }
 }
-.flooringCard span.icon { font-size: 24px; }
-.flooringName {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin-top: 4px;
-}
-.flooringSpec {
-  font-size: 13px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
+/* 설명 줄 끝의 특징 배지 (저렴·표준·고급…) */
 .flooringBadge {
   display: inline-block;
   font-size: 13px;
   font-family: var(--font-sans);
   font-weight: 600;
-  padding: 2px 8px;
+  line-height: 1.4;
+  padding: 0 8px;
   border-radius: var(--radius-pill);
-  margin-top: 4px;
+  margin-left: 6px;
 }
 .flVinyl       { border-color: rgba(16,185,129,0.40); }
-.flLaminate    { border-color: var(--accent); }
+.flLaminate    { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .flEngineered  { border-color: rgba(161,98,7,0.40); }
 .flHardwood    { border-color: rgba(155,89,182,0.40); }
 .flDecoTile    { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
@@ -263,7 +293,7 @@
 .flDecoTile.flActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); }
 .flPorcelain.flActive   { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); }
 .flCustom.flActive      { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); }
-.flooringCard.flActive .flooringName { color: inherit; }
+.flActive { font-weight: 700; }
 
 .bgVinyl       { background: rgba(16,185,129,0.15); color: var(--emerald-600); }
 .bgLaminate    { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
@@ -277,55 +307,45 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
-/* ── 브랜드 프리셋 ── */
-.brandRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-.brandBtn {
+/* ── 브랜드 박스 면적 — 고르기 칸 ── */
+.brandField { margin-top: 12px; }
+.brandSelect {
+  width: 100%;
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-size: 14px;
-  color: var(--muted);
+  border-radius: var(--radius-s);
+  padding: 9px 28px 9px 12px;
+  font-size: 15px;
   font-family: var(--font-sans);
+  color: var(--text);
+  outline: none;
   cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}@media (hover: hover) {
-  .brandBtn:hover { color: var(--text); border-color: var(--border-hover); }
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
 }
-.brandKcc        { border-color: rgba(220,38,38,0.40); }
-.brandLg         { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.brandHansol     { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.brandDonghwa    { border-color: rgba(161,98,7,0.40); }
-.brandPungsan    { border-color: rgba(155,89,182,0.40); }
-.brandKcc.brandActive       { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
-.brandLg.brandActive        { background: var(--accent-dim);      color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.brandHansol.brandActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
-.brandDonghwa.brandActive   { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
-.brandPungsan.brandActive   { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
+.brandSelect:focus { border-color: var(--accent); }
+.brandSelect option { background: var(--bg2); color: var(--text); }
 
 /* ── 시공 방식 4종 ── */
 .methodGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-}
-@media (max-width: 600px) {
-  .methodGrid { grid-template-columns: 1fr 1fr; }
 }
 .methodBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 6px;
+  border-radius: var(--radius-s);
+  padding: 6px 2px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -335,8 +355,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-}@media (hover: hover) {
+  gap: 0;
+}
+.methodBtn svg { width: 30px; height: 24px; }
+.methodName { white-space: nowrap; }@media (hover: hover) {
   .methodBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .methodSvg { display: block; }
@@ -346,10 +368,9 @@
   color: var(--muted);
   font-family: var(--font-sans);
   font-weight: 700;
-  margin-top: 2px;
 }
 .mParallel    { border-color: rgba(16,185,129,0.40); }
-.mDiagonal    { border-color: var(--accent); }
+.mDiagonal    { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .mHerringbone { border-color: rgba(234,88,12,0.40); }
 .mChevron     { border-color: rgba(220,38,38,0.40); }
 .mParallel.mActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
@@ -366,8 +387,8 @@
 .lossBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 8px;
+  border-radius: var(--radius-s);
+  padding: 6px 2px;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -375,11 +396,13 @@
   transition: all 0.15s;
   text-align: center;
 }
-.lossBtn small { display: block; font-family: var(--font-sans); font-weight: 800; font-size: 16px; margin-bottom: 2px; }@media (hover: hover) {
+.lossBtn small { display: block; font-family: var(--font-sans); font-weight: 800; font-size: 15px; }
+.lossName { display: block; font-size: 13px; white-space: nowrap; }
+@media (hover: hover) {
   .lossBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .lossSafe { border-color: rgba(16,185,129,0.40); }
-.lossStd  { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
 .lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
@@ -406,6 +429,7 @@
 .heroUnit { font-size: 18px; color: var(--muted); margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
 .heroSub { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7; }
 .heroSubAccent { font-family: var(--font-sans); color: var(--text); font-weight: 700; }
+.nowrap { white-space: nowrap; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -431,6 +455,8 @@
   white-space: nowrap;
 }
 .analysisTable .addRow td:last-child { color: var(--cyan-600); }
+/* 칸 안의 계산 근거 한 줄 (괄호째 두 줄로 꺾이던 것) */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
 .analysisTable .totalRow td {
   background: var(--accent-dim);
   font-weight: 800;
@@ -763,6 +789,21 @@
   margin-top: 12px;
 }
 .compareLine strong { color: var(--orange-600); font-family: var(--font-sans); font-weight: 800; }
+
+/* 표 — 머리·짧은 칸은 한 줄 (넘치면 tableScroll이 가로로 민다). 휴대폰은 칸 여백을 줄여 360px에 맞춤 */
+.refTable th, .refTable td,
+.summaryTable th, .summaryTable td,
+.priceGuideTable th, .priceGuideTable td,
+.quoteTable th, .quoteTable td { white-space: nowrap; }
+@media (max-width: 480px) {
+  .refTable th, .refTable td,
+  .summaryTable th, .summaryTable td,
+  .priceGuideTable th, .priceGuideTable td,
+  .quoteTable th, .quoteTable td { padding-left: 4px; padding-right: 4px; }
+  .refTable th, .summaryTable th, .priceGuideTable th, .quoteTable th { letter-spacing: 0; }
+  .priceGuideTable, .quoteTable,
+  .quoteTable .totalRowSelf td:last-child, .quoteTable .totalRowPro td:last-child { font-size: 14px; }
+}
 
 /* ── 결과 복사 ── */
 .copyBtn {

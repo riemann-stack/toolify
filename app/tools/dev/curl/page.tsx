@@ -24,7 +24,7 @@ export const metadata = buildMetadata({
   ],
 })
 
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 12, whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', fontSize: 13, verticalAlign: 'top' }
 const tdMuted: React.CSSProperties = { ...td, color: 'var(--muted)' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
@@ -161,14 +161,15 @@ export default function CurlPage() {
         ]}
       />
 
+      <CurlClient />
+
+      {/* 변환 범위 안내 — 입력칸·결과보다 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="변환 범위">
         cURL 파싱·코드 생성은 모두 <strong>브라우저에서 실행</strong>되며 입력한 명령·토큰은 외부로 전송되지 않습니다.
         TLS 인증서(<code>--cert</code>)·프록시(<code>--proxy</code>)·파일 본문(<code>-d @파일</code>) 등 일부 옵션은 코드에 옮기지 못하며, 파싱 결과에 따로 표시됩니다.
         생성된 코드는 일반적인 경우를 가정한 출발점이므로 운영 환경에 넣기 전 반드시 테스트하고, Authorization·API 키 같은 민감 헤더는 환경 변수로 옮기세요.
         분야별 안내는 <Link href="/disclaimer#dev">면책조항</Link>을 참고하세요.
       </Callout>
-
-      <CurlClient />
 
       <GuideDivider />
 
@@ -379,23 +380,20 @@ export default function CurlPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/dev/url-encode" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>🔗</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>URL 인코더/디코더</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             인코드·쿼리 편집·추적 정리
           </p>
         </Link>
         <Link href="/tools/dev/json" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>📋</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>JSON 포맷터</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             JSON 정렬·압축·유효성
           </p>
         </Link>
         <Link href="/tools/dev/jwt" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>🔑</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>JWT 디코더</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             Bearer 토큰 클레임·만료 확인
           </p>
         </Link>

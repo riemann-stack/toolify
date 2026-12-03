@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
 })
 
 const tableStyle: React.CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }
-const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '12px', whiteSpace: 'nowrap' }
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', verticalAlign: 'top', lineHeight: 1.6 }
 const tdMono: React.CSSProperties = { ...td, fontFamily: 'var(--font-mono)', fontWeight: 700, whiteSpace: 'nowrap' }
 const tdMuted: React.CSSProperties = { ...td, color: 'var(--muted)' }
@@ -133,13 +133,14 @@ export default function HttpStatusPage() {
         ]}
       />
 
+      <HttpStatusClient />
+
+      {/* 설명 범위 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="설명의 범위">
         상태 코드 설명·해결 힌트는 <strong>RFC 9110 등 표준 명세와 일반적인 운영 사례를 정리한 것</strong>이며 모든 상황을 다루지는 않습니다.
         실제 장애는 <strong>서버 로그·DevTools 네트워크 탭·CDN 대시보드</strong>로 추가 진단이 필요하고, Cloudflare(521·524)·nginx(499) 같은 비표준 코드는 해당 벤더 문서가 우선입니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev" style={{ color: 'var(--accent-ink)' }}>면책조항</Link> 참고.
       </Callout>
-
-      <HttpStatusClient />
 
       <GuideDivider />
 
@@ -345,7 +346,7 @@ export default function HttpStatusPage() {
             ].map((r, i) => (
               <tr key={i} style={rowLine}>
                 <td style={{ ...td, fontWeight: 600, whiteSpace: 'nowrap' }}>{r[0]}</td>
-                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{r[1]}</td>
+                <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '13px' }}>{r[1]}</td>
                 <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 700 }}>{r[2]}</td>
               </tr>
             ))}
@@ -370,19 +371,19 @@ export default function HttpStatusPage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/dev/curl" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>cURL 변환기</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             cURL → fetch·axios·Python·Go
           </p>
         </Link>
         <Link href="/tools/dev/url-encode" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>URL 인코더/디코더</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             인코드·쿼리 편집·추적 정리
           </p>
         </Link>
         <Link href="/tools/dev/json" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>JSON 포맷터</p>
-          <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             JSON 정렬·압축·유효성
           </p>
         </Link>

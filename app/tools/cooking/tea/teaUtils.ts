@@ -10,7 +10,6 @@ export type ColdMode = 'room' | 'fridge'
 
 export interface TeaMeta {
   id: TeaId
-  emoji: string
   label: string
   shortName: string
   tempMin: number
@@ -32,7 +31,6 @@ export interface TeaMeta {
 export const TEAS: TeaMeta[] = [
   {
     id: 'green',
-    emoji: '🍵',
     label: '녹차 (센차·세작)',
     shortName: '녹차',
     tempMin: 70, tempMax: 80,
@@ -49,7 +47,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'gyokuro',
-    emoji: '🍃',
     label: '녹차 옥로 (교쿠로)',
     shortName: '옥로',
     tempMin: 50, tempMax: 60,
@@ -67,7 +64,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'matcha',
-    emoji: '💚',
     label: '말차',
     shortName: '말차',
     tempMin: 70, tempMax: 80,
@@ -85,7 +81,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'white',
-    emoji: '🤍',
     label: '백차 (백호은침·백모단)',
     shortName: '백차',
     tempMin: 75, tempMax: 85,
@@ -102,7 +97,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'oolong',
-    emoji: '🌸',
     label: '우롱차 (철관음·동방미인·대홍포)',
     shortName: '우롱차',
     tempMin: 90, tempMax: 95,
@@ -119,7 +113,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'black',
-    emoji: '☕',
     label: '홍차 (다즐링·아쌈·실론·기문)',
     shortName: '홍차',
     tempMin: 95, tempMax: 100,
@@ -136,7 +129,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'puer',
-    emoji: '🪵',
     label: '보이차 (생·숙)',
     shortName: '보이차',
     tempMin: 95, tempMax: 100,
@@ -153,7 +145,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'herbal',
-    emoji: '🌼',
     label: '허브티 (카모마일·페퍼민트·라벤더)',
     shortName: '허브티',
     tempMin: 95, tempMax: 100,
@@ -170,7 +161,6 @@ export const TEAS: TeaMeta[] = [
   },
   {
     id: 'rooibos',
-    emoji: '🍂',
     label: '루이보스',
     shortName: '루이보스',
     tempMin: 95, tempMax: 100,
@@ -192,17 +182,16 @@ export const getTea = (id: TeaId): TeaMeta => TEAS.find((t) => t.id === id) ?? T
 /* 다구 메타 */
 export interface VesselMeta {
   id: Vessel
-  emoji: string
   label: string
   desc: string
   recommend: string
 }
 
 export const VESSELS: VesselMeta[] = [
-  { id: 'gaiwan',  emoji: '🍶', label: '게이완 (개완)',          desc: '광동·복건식 작은 사발. 우롱·보이·백차 표준.',   recommend: '우롱·보이·백차' },
-  { id: 'teapot',  emoji: '🫖', label: '다관 (차호)',            desc: '전통 중국식 작은 주전자. 작게 여러 번 우림.',     recommend: '옥로·우롱·보이' },
-  { id: 'mug',     emoji: '☕', label: '머그 + 티볼 (스트레이너)', desc: '서양식. 1회 우림 후 티볼 제거.',                 recommend: '녹차·홍차·허브' },
-  { id: 'teabag',  emoji: '🏷️', label: '티백',                   desc: '편의·휴대용. 시간을 30~50% 단축.',                recommend: '홍차·허브 (간편)' },
+  { id: 'gaiwan',  label: '게이완 (개완)',          desc: '광동·복건식 작은 사발. 우롱·보이·백차 표준.',   recommend: '우롱·보이·백차' },
+  { id: 'teapot',  label: '다관 (차호)',            desc: '전통 중국식 작은 주전자. 작게 여러 번 우림.',     recommend: '옥로·우롱·보이' },
+  { id: 'mug',     label: '머그 + 티볼 (스트레이너)', desc: '서양식. 1회 우림 후 티볼 제거.',                 recommend: '녹차·홍차·허브' },
+  { id: 'teabag',  label: '티백',                   desc: '편의·휴대용. 시간을 30~50% 단축.',                recommend: '홍차·허브 (간편)' },
 ]
 
 export const getVessel = (id: Vessel): VesselMeta => VESSELS.find((v) => v.id === id) ?? VESSELS[0]
@@ -211,7 +200,6 @@ export const getVessel = (id: Vessel): VesselMeta => VESSELS.find((v) => v.id ==
 export interface StrengthMeta {
   id: Strength
   label: string
-  emoji: string
   ratioMul: number   // 비율 보정 (water/leaf)
   tempDelta: number  // °C 보정
   timeMul: number    // 시간 보정 (1.0 권장)
@@ -219,9 +207,9 @@ export interface StrengthMeta {
 
 // 진하기는 찻잎:물 비율(ratioMul)·온도(tempDelta)로만 조절 — 시간은 건드리지 않음(과추출·떫음 방지 원칙)
 export const STRENGTHS: Record<Strength, StrengthMeta> = {
-  light:  { id: 'light',  label: '연하게',  emoji: '🪶', ratioMul: 1.2,  tempDelta: -3, timeMul: 1.0 },
-  normal: { id: 'normal', label: '기본',    emoji: '⚖️', ratioMul: 1.0,  tempDelta:  0, timeMul: 1.0 },
-  strong: { id: 'strong', label: '진하게',  emoji: '💪', ratioMul: 0.8,  tempDelta: +3, timeMul: 1.0 },
+  light:  { id: 'light',  label: '연하게',  ratioMul: 1.2,  tempDelta: -3, timeMul: 1.0 },
+  normal: { id: 'normal', label: '기본',    ratioMul: 1.0,  tempDelta:  0, timeMul: 1.0 },
+  strong: { id: 'strong', label: '진하게',  ratioMul: 0.8,  tempDelta: +3, timeMul: 1.0 },
 }
 
 /* ─────────────────────────────────────────────
@@ -276,9 +264,9 @@ export function tanninZoneColor(risk: number): string {
 }
 
 export function tanninLabel(risk: number): string {
-  if (risk < 40) return '✅ 안전 영역'
-  if (risk < 70) return '⚠️ 떫음 시작'
-  return '🚨 과추출 (떫음·쓴맛 폭증)'
+  if (risk < 40) return '✓ 안전 영역'
+  if (risk < 70) return '떫음 시작'
+  return '과추출 (떫음·쓴맛 폭증)'
 }
 
 /* ─────────────────────────────────────────────
@@ -288,7 +276,6 @@ export function tanninLabel(risk: number): string {
 export interface SteepStep {
   id: string
   label: string
-  emoji: string
   sec: number
   isRinse: boolean
   desc: string
@@ -303,7 +290,6 @@ export function buildSteepSchedule(tea: TeaMeta, timeMul = 1): SteepStep[] {
     steps.push({
       id: 'rinse',
       label: '세차 (헹굼)',
-      emoji: '💦',
       sec: tea.rinseSec,   // 세차는 진하기·다구 보정 영향 없음
       isRinse: true,
       desc: '뜨거운 물로 짧게 헹구고 첫 물은 버립니다. 먼지·잡내 제거 + 찻잎 깨우기.',
@@ -315,7 +301,6 @@ export function buildSteepSchedule(tea: TeaMeta, timeMul = 1): SteepStep[] {
     steps.push({
       id: `s${i + 1}`,
       label: `${i + 1}탕`,
-      emoji: ['🍃', '🌿', '🪴', '🌱'][i] || '🌿',
       sec: Math.round(sec * timeMul),
       isRinse: false,
       desc: flavors[i] || '깊고 부드러운 마무리 풍미.',

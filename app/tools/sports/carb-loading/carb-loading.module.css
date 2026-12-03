@@ -4,25 +4,36 @@
 @media (max-width: 600px) { .card { padding: 14px; border-radius: var(--radius-m); } }
 
 .fieldLabel { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+/* 체중 — 라벨 왼쪽, 입력 오른쪽 한 줄 */
+.weightRow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.weightRow .fieldLabel { margin-bottom: 0; }
+/* 한 카드 안의 구역 — 1px 구분선 */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .inputRow { display: flex; align-items: center; gap: 10px; }
 .input {
   flex: 1; min-width: 0; font-size: 22px; font-weight: 700; color: var(--text);
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
-  padding: 12px 14px; font-family: var(--font-sans);
+  padding: 10px 14px; font-family: var(--font-sans);
 }
 .input:focus { outline: none; border-color: var(--accent); }
 .unit { font-size: 15px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
 
 .groupLabel { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
-.btnCol { display: flex; flex-direction: column; gap: 8px; }
+.groupHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.groupHead .groupLabel { margin: 0; }
+.groupHint { font-size: 13px; color: var(--muted); }
+/* 경기 시간 — 세 칸 한 줄 40px 버튼 + 아래 한 줄 설명 */
+.optGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .optBtn {
-  display: flex; flex-direction: column; gap: 3px; text-align: left;
+  position: relative; min-width: 0; min-height: 0; height: 40px; padding: 0 4px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  font-size: 15px; font-weight: 700; color: var(--muted-strong); font-family: var(--font-sans);
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
-  padding: 11px 14px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  cursor: pointer; transition: border-color 0.15s, background 0.15s, scale var(--motion-press) var(--motion-ease-out);
 }
-.optBtnActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); }
-.optName { font-size: 15px; font-weight: 700; color: var(--text); }
-.optNote { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.optBtn::after { content: ''; position: absolute; inset: -2px 0; }
+.optBtnActive { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg2)); color: var(--accent-ink); }
+.optLine { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
 @media (hover: hover) { .optBtn:hover { border-color: var(--border-hover); } }
 
 .resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 20px; }

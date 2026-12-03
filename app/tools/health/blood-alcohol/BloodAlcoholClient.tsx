@@ -2,6 +2,7 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import { useState, useMemo, useEffect, useId } from 'react'
 import s from './blood-alcohol.module.css'
 import {
@@ -23,6 +24,7 @@ import {
   pad2 as utilPad2,
   type DrinkingSession,
 } from './bacUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Sex = 'male' | 'female'
 type Drink = { id: number; name: string; volume: string; abv: string }
@@ -65,11 +67,11 @@ const BAC_REVOKE = BAC_THRESHOLDS.REVOKE               // 0.08 면허취소
 const BAC_AGGRAVATED = BAC_THRESHOLDS.AGGRAVATED       // 0.2 가중처벌
 
 function getStatus(bac: number): { label: string; cls: string; heroCls: string; numCls: string } {
-  if (bac <= 0)       return { label: '✅ 정상',         cls: s.statusSafe,    heroCls: '',          numCls: s.heroNumSafe }
-  if (bac < BAC_SUSPEND) return { label: '⚠️ 소량 검출',    cls: s.statusCaution, heroCls: s.heroWarn,  numCls: '' }
-  if (bac < BAC_REVOKE)  return { label: '🚫 면허정지 수준', cls: s.statusWarn,    heroCls: s.heroWarn,  numCls: s.heroNumWarn }
-  if (bac < BAC_AGGRAVATED) return { label: '❌ 면허취소 수준', cls: s.statusDanger,  heroCls: s.heroDanger, numCls: s.heroNumDanger }
-  return { label: '🚨 가중처벌 수준 (0.2+)', cls: s.statusCrit, heroCls: s.heroDanger, numCls: s.heroNumDanger }
+  if (bac <= 0)       return { label: '✓ 정상',         cls: s.statusSafe,    heroCls: '',          numCls: s.heroNumSafe }
+  if (bac < BAC_SUSPEND) return { label: '소량 검출',    cls: s.statusCaution, heroCls: s.heroWarn,  numCls: '' }
+  if (bac < BAC_REVOKE)  return { label: '면허정지 수준', cls: s.statusWarn,    heroCls: s.heroWarn,  numCls: s.heroNumWarn }
+  if (bac < BAC_AGGRAVATED) return { label: '✕ 면허취소 수준', cls: s.statusDanger,  heroCls: s.heroDanger, numCls: s.heroNumDanger }
+  return { label: '가중처벌 수준 (0.2+)', cls: s.statusCrit, heroCls: s.heroDanger, numCls: s.heroNumDanger }
 }
 
 export default function BloodAlcoholClient() {
@@ -78,6 +80,8 @@ export default function BloodAlcoholClient() {
   const [weight, setWeight] = useState('70')
   const [decayRateId, setDecayRateId] = useState('normal')
   const [foodStateId, setFoodStateId] = useState<string>('normal')
+  // 정밀 보정 접힘 — 탭을 오가도 펼친 상태를 유지(바꾼 값이 있으면 펼친 채)
+  const [tuneOpen, setTuneOpen] = useState(false)
 
   const [startH, setStartH] = useState(19)
   const [startM, setStartM] = useState(0)
@@ -139,6 +143,8 @@ export default function BloodAlcoholClient() {
   const weightN = weightRaw >= 30 ? Math.min(weightRaw, 200) : 0
   const r = sex === 'male' ? 0.68 : 0.55
   // 분해 속도·식사 상태 (정밀 보정) — 모든 탭(메인 포함) 공통 적용
+  const decay = DECAY_RATES.find(d => d.id === decayRateId) ?? DECAY_RATES[2]
+  const food = FOOD_STATES.find(f => f.id === foodStateId) ?? FOOD_STATES[2]
   const decayRate = DECAY_RATES.find(d => d.id === decayRateId)?.rate ?? 0.015
   const foodMultiplier = FOOD_STATES.find(f => f.id === foodStateId)?.multiplier ?? 1.0
 
@@ -277,216 +283,223 @@ export default function BloodAlcoholClient() {
       {/* ──────── TAB 1: BAC 계산 (메인, 기존 유지) ──────── */}
       {tab === 'main' && <>
 
-      {/* ── 섹션 1: 신체 정보 ── */}
+      {/* 입력 — 신체·음주 시각·음주 항목을 카드 하나에, 정밀 보정은 접어 둠 (휴대폰에서 결과까지 스크롤을 줄임, 2026-12).
+          예전엔 카드 4장(약 1,900px)을 지나야 결과가 나왔다 */}
       <div className={s.card}>
+        {/* ── 1. 신체 정보 ── */}
         <span className={s.cardLabel}><span className={s.sectionNum}>1</span>신체 정보</span>
-
-        <div style={{ marginBottom: '14px' }}>
-          <label className={s.drinkLabel}>성별</label>
-          <div className={s.btnGroup} role="group" aria-label="성별">
-            <button type="button" aria-pressed={sex === 'male'}
-              className={`${s.toggleBtn} ${sex === 'male' ? s.toggleMale : ''}`}
-              onClick={() => setSex('male')}
-            >남성 (r=0.68)</button>
-            <button type="button" aria-pressed={sex === 'female'}
-              className={`${s.toggleBtn} ${sex === 'female' ? s.toggleFemale : ''}`}
-              onClick={() => setSex('female')}
-            >여성 (r=0.55)</button>
-          </div>
+        <div className={s.btnGroup} role="group" aria-label="성별">
+          <button type="button" aria-pressed={sex === 'male'}
+            className={`${s.toggleBtn} ${sex === 'male' ? s.toggleMale : ''}`}
+            onClick={() => setSex('male')}
+          >남성 (r=0.68)</button>
+          <button type="button" aria-pressed={sex === 'female'}
+            className={`${s.toggleBtn} ${sex === 'female' ? s.toggleFemale : ''}`}
+            onClick={() => setSex('female')}
+          >여성 (r=0.55)</button>
         </div>
 
-        <label className={s.drinkLabel}>체중</label>
         <div className={s.weightRow}>
+          <label className={s.rowLabel} htmlFor={`${uid}-weight`}>체중</label>
           <input
+            id={`${uid}-weight`}
             type="number" inputMode="decimal" min={40} max={150}
-            aria-label="체중(kg)"
             className={s.weightInput}
             value={weight} onChange={e => setWeight(e.target.value)}
           />
           <span className={s.weightUnit}>kg</span>
+          <input
+            type="range" min={40} max={150} step={1}
+            aria-label="체중 슬라이더(kg)"
+            className={s.slider}
+            value={weight} onChange={e => setWeight(e.target.value)}
+          />
         </div>
-        <input
-          type="range" min={40} max={150} step={1}
-          aria-label="체중 슬라이더(kg)"
-          className={s.slider}
-          value={weight} onChange={e => setWeight(e.target.value)}
-        />
-        <div className={s.sliderLabels}><span>40</span><span>95</span><span>150</span></div>
         {weightRaw > 0 && weightRaw < 30 && (
           <div className={s.infoBox} style={{ marginTop: 10 }}>
             체중은 30~200kg 범위에서 계산합니다. 30kg 이상으로 입력하면 결과가 표시됩니다.
           </div>
         )}
-      </div>
 
-      {/* ── 섹션 2: 음주 시각 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}><span className={s.sectionNum}>2</span>음주 시각</span>
-
-        <div className={s.row2} style={{ marginBottom: '14px' }}>
-          <div>
-            <label className={s.drinkLabel}>음주 시작</label>
-            <div className={s.timeRow}>
-              <select aria-label="음주 시작 시" className={s.timeSelect} value={startH} onChange={e => setStartH(+e.target.value)}>
-                {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
-              </select>
-              <span className={s.timeColon}>:</span>
-              <select aria-label="음주 시작 분" className={s.timeSelect} value={startM} onChange={e => setStartM(+e.target.value)}>
-                {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
-              </select>
+        {/* ── 2. 음주 시각 ── */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}><span className={s.sectionNum}>2</span>음주 시각</span>
+          <div className={s.timeGrid}>
+            <div className={s.timeField}>
+              <span className={s.rowLabel}>시작</span>
+              <div className={s.timeRow}>
+                <select aria-label="음주 시작 시" className={s.timeSelect} value={startH} onChange={e => setStartH(+e.target.value)}>
+                  {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
+                </select>
+                <span className={s.timeColon}>:</span>
+                <select aria-label="음주 시작 분" className={s.timeSelect} value={startM} onChange={e => setStartM(+e.target.value)}>
+                  {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
+                </select>
+              </div>
+            </div>
+            <div className={s.timeField}>
+              <span className={s.rowLabel}>종료</span>
+              <div className={s.timeRow}>
+                <select aria-label="음주 종료 시" className={s.timeSelect} value={endH} onChange={e => setEndH(+e.target.value)}>
+                  {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
+                </select>
+                <span className={s.timeColon}>:</span>
+                <select aria-label="음주 종료 분" className={s.timeSelect} value={endM} onChange={e => setEndM(+e.target.value)}>
+                  {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
+                </select>
+              </div>
             </div>
           </div>
-          <div>
-            <label className={s.drinkLabel}>음주 종료</label>
-            <div className={s.timeRow}>
-              <select aria-label="음주 종료 시" className={s.timeSelect} value={endH} onChange={e => setEndH(+e.target.value)}>
-                {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
-              </select>
-              <span className={s.timeColon}>:</span>
-              <select aria-label="음주 종료 분" className={s.timeSelect} value={endM} onChange={e => setEndM(+e.target.value)}>
-                {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
-              </select>
+          <p className={s.secNote}>
+            종료 시 모두 흡수 가정 · 시작은 자정 넘김 판단용
+          </p>
+
+          <div className={s.timeField} style={{ marginTop: 10 }}>
+            <span className={s.rowLabel} id={`${uid}-now-label`}>현재 시각</span>
+            <div className={s.btnGroup} role="group" aria-labelledby={`${uid}-now-label`}>
+              <button type="button" aria-pressed={nowMode === 'end'}
+                className={`${s.toggleBtn} ${nowMode === 'end' ? s.toggleActive : ''}`}
+                onClick={() => setNowMode('end')}
+              >음주 종료 시점</button>
+              <button type="button" aria-pressed={nowMode === 'custom'}
+                className={`${s.toggleBtn} ${nowMode === 'custom' ? s.toggleActive : ''}`}
+                onClick={() => setNowMode('custom')}
+              >직접 입력</button>
             </div>
           </div>
-        </div>
-
-        <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
-          보수적으로 마신 술이 음주 종료 시점에 모두 흡수됐다고 가정합니다. 시작 시각은 자정을 넘긴 술자리인지 판단하는 데 쓰입니다.
-        </p>
-
-        <label className={s.drinkLabel}>현재 시각 (BAC 확인용)</label>
-        <div className={s.btnGroup} style={{ marginBottom: '10px' }} role="group" aria-label="현재 시각 기준">
-          <button type="button" aria-pressed={nowMode === 'end'}
-            className={`${s.toggleBtn} ${nowMode === 'end' ? s.toggleActive : ''}`}
-            onClick={() => setNowMode('end')}
-          >음주 종료 시점</button>
-          <button type="button" aria-pressed={nowMode === 'custom'}
-            className={`${s.toggleBtn} ${nowMode === 'custom' ? s.toggleActive : ''}`}
-            onClick={() => setNowMode('custom')}
-          >직접 입력</button>
-        </div>
-        {nowMode === 'custom' && (
-          <div className={s.timeRow}>
-            <select aria-label="현재 시" className={s.timeSelect} value={nowH} onChange={e => setNowH(+e.target.value)}>
-              {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
-            </select>
-            <span className={s.timeColon}>:</span>
-            <select aria-label="현재 분" className={s.timeSelect} value={nowM} onChange={e => setNowM(+e.target.value)}>
-              {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
-            </select>
-          </div>
-        )}
-      </div>
-
-      {/* ── 섹션 3: 음주 항목 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}><span className={s.sectionNum}>3</span>음주 항목 ({drinks.length}/5)</span>
-
-        <div className={s.cardTitle}>빠른 입력 (프리셋)</div>
-        <div className={s.presetGrid}>
-          {PRESETS.map(p => (
-            <button key={p.label} type="button" className={s.presetBtn} onClick={() => applyPreset(p)}>
-              {p.name}
-              <span>{p.volume}ml · {p.abv}%</span>
-            </button>
-          ))}
-        </div>
-
-        <div className={s.drinkList}>
-          {drinks.map(d => (
-            <div key={d.id} className={s.drinkRow}>
-              <div>
-                <label className={s.drinkLabel} htmlFor={`${uid}-name-${d.id}`}>주류</label>
-                <input
-                  id={`${uid}-name-${d.id}`}
-                  type="text" className={s.drinkInputText}
-                  value={d.name} onChange={e => updateDrink(d.id, 'name', e.target.value)}
-                  placeholder="예: 소주"
-                />
+          {nowMode === 'custom' && (
+            <div className={s.timeField} style={{ marginTop: 8 }}>
+              <span className={s.rowLabel} aria-hidden="true" />
+              <div className={s.timeRow}>
+                <select aria-label="현재 시" className={s.timeSelect} value={nowH} onChange={e => setNowH(+e.target.value)}>
+                  {hourOptions.map(h => <option key={h} value={h}>{pad2(h)}시</option>)}
+                </select>
+                <span className={s.timeColon}>:</span>
+                <select aria-label="현재 분" className={s.timeSelect} value={nowM} onChange={e => setNowM(+e.target.value)}>
+                  {minOptions.map(m => <option key={m} value={m}>{pad2(m)}분</option>)}
+                </select>
               </div>
-              <div>
-                <label className={s.drinkLabel} htmlFor={`${uid}-vol-${d.id}`}>용량(ml)</label>
-                <input
-                  id={`${uid}-vol-${d.id}`}
-                  type="number" inputMode="decimal" className={s.drinkInput}
-                  value={d.volume} onChange={e => updateDrink(d.id, 'volume', e.target.value)}
-                  placeholder="360"
-                />
-              </div>
-              <div>
-                <label className={s.drinkLabel} htmlFor={`${uid}-abv-${d.id}`}>도수(%)</label>
-                <input
-                  id={`${uid}-abv-${d.id}`}
-                  type="number" inputMode="decimal" step="0.1" className={s.drinkInput}
-                  value={d.abv} onChange={e => updateDrink(d.id, 'abv', e.target.value)}
-                  placeholder="16"
-                />
-              </div>
-              <button type="button" className={s.drinkDelete} onClick={() => removeDrink(d.id)} aria-label={`${d.name || '주류'} 삭제`}>×</button>
             </div>
-          ))}
+          )}
         </div>
 
-        <button type="button" className={s.addBtn} onClick={addDrink} disabled={drinks.length >= 5}>
-          + 주류 추가
-        </button>
+        {/* ── 3. 음주 항목 ── */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.cardLabel} id={`${uid}-drinks-label`}><span className={s.sectionNum}>3</span>음주 항목 ({drinks.length}/5)</span>
+            <button type="button" className={s.addBtnSm} onClick={addDrink} disabled={drinks.length >= 5}>
+              + 주류 추가
+            </button>
+          </div>
+          <div className={s.presetGrid} role="group" aria-label="빠른 입력 (프리셋)">
+            {PRESETS.map(p => (
+              <button key={p.label} type="button" className={s.presetBtn} onClick={() => applyPreset(p)} title={p.label}>
+                {p.label.split(' (')[0]}
+              </button>
+            ))}
+          </div>
+
+          {drinks.length > 0 && (
+            <div className={s.drinkList} role="group" aria-labelledby={`${uid}-drinks-label`}>
+              <div className={s.drinkHead} aria-hidden="true">
+                <span>주류</span><span>용량(ml)</span><span>도수(%)</span><span />
+              </div>
+              {drinks.map(d => (
+                <div key={d.id} className={s.drinkRow}>
+                  <label className="srOnly" htmlFor={`${uid}-name-${d.id}`}>주류</label>
+                  <input
+                    id={`${uid}-name-${d.id}`}
+                    type="text" className={s.drinkInputText}
+                    value={d.name} onChange={e => updateDrink(d.id, 'name', e.target.value)}
+                    placeholder="예: 소주"
+                  />
+                  <label className="srOnly" htmlFor={`${uid}-vol-${d.id}`}>용량(ml)</label>
+                  <input
+                    id={`${uid}-vol-${d.id}`}
+                    type="number" inputMode="decimal" className={s.drinkInput}
+                    value={d.volume} onChange={e => updateDrink(d.id, 'volume', e.target.value)}
+                    placeholder="360"
+                  />
+                  <label className="srOnly" htmlFor={`${uid}-abv-${d.id}`}>도수(%)</label>
+                  <input
+                    id={`${uid}-abv-${d.id}`}
+                    type="number" inputMode="decimal" step="0.1" className={s.drinkInput}
+                    value={d.abv} onChange={e => updateDrink(d.id, 'abv', e.target.value)}
+                    placeholder="16"
+                  />
+                  <button type="button" className={s.drinkDelete} onClick={() => removeDrink(d.id)} aria-label={`${d.name || '주류'} 삭제`}>×</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* ── 분해 속도·식사 상태 (정밀 보정) — 모든 탭 공통 적용 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>분해 속도·식사 상태 (정밀 보정)</span>
-        <div className={s.drinkLabel} style={{ marginTop: 6 }}>알코올 분해 속도 (개인차)</div>
-        <div className={s.optionRow5} role="group" aria-label="알코올 분해 속도">
-          {DECAY_RATES.map(d => (
-            <button key={d.id} type="button" aria-pressed={decayRateId === d.id}
-              className={`${s.optionBtn} ${decayRateId === d.id ? s.optionActive : ''}`}
-              onClick={() => setDecayRateId(d.id)} title={d.desc}>
-              {d.label}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>{d.rate.toFixed(3)}/h</span>
-            </button>
-          ))}
+      {/* ── 분해 속도·식사 상태 (정밀 보정) — 모든 탭 공통 적용. 접어 두고 요약 줄에 지금 값 ── */}
+      <details className={`ui-opts ${s.opts}`} open={tuneOpen} onToggle={e => setTuneOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">정밀 보정</span>
+          <span className="ui-optsV">
+            분해 <b>{decay.label} {decay.rate.toFixed(3)}/h</b> · 식사 <b>{food.label} ×{food.multiplier.toFixed(2)}</b>
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={s.optLabel} id={`${uid}-decay-label`}>알코올 분해 속도 (개인차)</div>
+          <div className={s.optionRow5} role="group" aria-labelledby={`${uid}-decay-label`}>
+            {DECAY_RATES.map(d => (
+              <button key={d.id} type="button" aria-pressed={decayRateId === d.id}
+                className={`${s.optionBtn} ${decayRateId === d.id ? s.optionActive : ''}`}
+                onClick={() => setDecayRateId(d.id)} title={d.desc}>
+                {d.label} <span className={s.optionSub}>{d.rate.toFixed(3)}/h</span>
+              </button>
+            ))}
+          </div>
+          <div className={s.optLabel} id={`${uid}-food-label`}>음주 시 식사 상태 (공복 포함)</div>
+          <div className={s.optionRow5} role="group" aria-labelledby={`${uid}-food-label`}>
+            {FOOD_STATES.map(f => (
+              <button key={f.id} type="button" aria-pressed={foodStateId === f.id}
+                className={`${s.optionBtn} ${foodStateId === f.id ? s.optionActive : ''}`}
+                onClick={() => setFoodStateId(f.id)} title={f.desc}>
+                {f.label} <span className={s.optionSub}>×{f.multiplier.toFixed(2)}</span>
+              </button>
+            ))}
+          </div>
+          <div className={s.infoBox} style={{ marginTop: 12 }}>
+            <strong>ALDH2 결손 (한국인 30~40%)</strong>이면 아세트알데히드 분해가 느려 독성 축적·홍조가 크고, 에탄올 제거도 다소 느릴 수 있습니다.
+            술 마시면 얼굴 빨개짐·심박 ↑·구역질 빨리 → 「느림」 또는 「매우 느림」 선택 권장.
+            공복 음주는 흡수 25% 빠름 → BAC 더 높고 오래 유지.
+          </div>
         </div>
-        <div className={s.drinkLabel} style={{ marginTop: 12 }}>음주 시 식사 상태 (공복 포함)</div>
-        <div className={s.optionRow5} role="group" aria-label="음주 시 식사 상태">
-          {FOOD_STATES.map(f => (
-            <button key={f.id} type="button" aria-pressed={foodStateId === f.id}
-              className={`${s.optionBtn} ${foodStateId === f.id ? s.optionActive : ''}`}
-              onClick={() => setFoodStateId(f.id)} title={f.desc}>
-              {f.label}<br /><span style={{ fontSize: 13, color: 'var(--muted)' }}>×{f.multiplier.toFixed(2)}</span>
-            </button>
-          ))}
-        </div>
-        <div className={s.infoBox} style={{ marginTop: 10 }}>
-          💡 <strong>ALDH2 결손 (한국인 30~40%)</strong>이면 아세트알데히드 분해가 느려 독성 축적·홍조가 크고, 에탄올 제거도 다소 느릴 수 있습니다.
-          술 마시면 얼굴 빨개짐·심박 ↑·구역질 빨리 → 「느림」 또는 「매우 느림」 선택 권장.
-          공복 음주는 흡수 25% 빠름 → BAC 더 높고 오래 유지.
-        </div>
-      </div>
+      </details>
 
       {/* ── 결과: BAC 히어로 ── */}
       {peakBAC > 0 && (
         <>
-          <div className={`${s.hero} ${status.heroCls} ui-receipt`} role="status">
-            <div>
-              <div className={s.heroLabel}>현재 추정 BAC</div>
+          <ResultBand>
+            <div className={`${s.hero} ${status.heroCls} ui-receipt`} role="status">
               <div>
-                <span className={`${s.heroNum} ${status.numCls}`}><RollingNumber value={currentBAC.toFixed(3)} /></span>
-                <span className={s.heroUnit}>g/dL</span>
+                <div className={s.heroLabel}>현재 추정 BAC</div>
+                <div>
+                  <span className={`${s.heroNum} ${status.numCls}`}><RollingNumber value={currentBAC.toFixed(3)} /></span>
+                  <span className={s.heroUnit}>g/dL</span>
+                </div>
+                <div className={s.heroSub}>
+                  최고 BAC {peakBAC.toFixed(3)} · 음주 종료 후 {elapsedFromEndH.toFixed(1)}시간 경과
+                </div>
               </div>
-              <div className={s.heroSub}>
-                최고 BAC {peakBAC.toFixed(3)} · 음주 종료 후 {elapsedFromEndH.toFixed(1)}시간 경과
+              <div>
+                <span className={`${s.statusBadge} ${status.cls}`}>{status.label}</span>
               </div>
             </div>
-            <div>
-              <span className={`${s.statusBadge} ${status.cls}`}>{status.label}</span>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* ── 기준별 소멸 시각 ── */}
           <div className={s.thresholdList}>
             <div className={`${s.thresholdCard} ${s.thresholdSuspend}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>면허정지 기준 이하 (0.03)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameSuspend}`}>🚫 0.03 미만 추정 시점</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameSuspend}`}>0.03 미만 추정 시점</div>
               </div>
               <div className={s.thresholdRight}>
                 {peakBAC <= BAC_SUSPEND ? (
@@ -503,7 +516,7 @@ export default function BloodAlcoholClient() {
             <div className={`${s.thresholdCard} ${s.thresholdRevoke}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>면허취소 기준 이하 (0.08)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameRevoke}`}>❌ 0.08 미만 추정 시점</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameRevoke}`}>✕ 0.08 미만 추정 시점</div>
               </div>
               <div className={s.thresholdRight}>
                 {peakBAC <= BAC_REVOKE ? (
@@ -520,7 +533,7 @@ export default function BloodAlcoholClient() {
             <div className={`${s.thresholdCard} ${s.thresholdZero}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>완전 소멸 (0.000)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameZero}`}>✅ 알코올 완전 분해</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameZero}`}>✓ 알코올 완전 분해</div>
               </div>
               <div className={s.thresholdRight}>
                 <div className={s.thresholdTime}>{formatTime(zeroTimeMin)}</div>
@@ -546,7 +559,7 @@ export default function BloodAlcoholClient() {
               <div className={s.liveGrid}>
                 {peakBAC > BAC_SUSPEND && (
                   <div className={`${s.liveBox} ${remainSuspendMs === 0 ? s.liveBoxDone : s.liveBoxWarn}`}>
-                    <div className={s.liveLabel}>🚫 0.03 미만 추정까지</div>
+                    <div className={s.liveLabel}>0.03 미만 추정까지</div>
                     <div className={s.liveTime}>
                       {remainSuspendMs === 0 ? '추정 도달' : fmtRemain(remainSuspendMs)}
                     </div>
@@ -554,14 +567,14 @@ export default function BloodAlcoholClient() {
                 )}
                 {peakBAC > BAC_REVOKE && (
                   <div className={`${s.liveBox} ${remainRevokeMs === 0 ? s.liveBoxDone : s.liveBoxDanger}`}>
-                    <div className={s.liveLabel}>❌ 0.08 미만 추정까지</div>
+                    <div className={s.liveLabel}>✕ 0.08 미만 추정까지</div>
                     <div className={s.liveTime}>
                       {remainRevokeMs === 0 ? '추정 도달' : fmtRemain(remainRevokeMs)}
                     </div>
                   </div>
                 )}
                 <div className={`${s.liveBox} ${remainZeroMs === 0 ? s.liveBoxDone : s.liveBoxSafe}`}>
-                  <div className={s.liveLabel}>✅ 완전 분해까지 (0.000)</div>
+                  <div className={s.liveLabel}>✓ 완전 분해까지 (0.000)</div>
                   <div className={s.liveTime}>
                     {remainZeroMs === 0 ? '추정 도달' : fmtRemain(remainZeroMs)}
                   </div>
@@ -569,7 +582,7 @@ export default function BloodAlcoholClient() {
               </div>
             )}
             <p className={s.liveCaveat}>
-              ⚠️ 위 카운트다운은 음주 {pad2(startH)}:{pad2(startM)}~<strong>{pad2(endH)}:{pad2(endM)}</strong> 기준 추정이며,
+              위 카운트다운은 음주 {pad2(startH)}:{pad2(startM)}~<strong>{pad2(endH)}:{pad2(endM)}</strong> 기준 추정이며,
               ALDH2 결손·수면 부족·식사량 등으로 ±20~30% 오차 가능 — <strong>계산값과 관계없이 음주 후 운전은 금지</strong>입니다.
             </p>
           </div>
@@ -620,7 +633,7 @@ export default function BloodAlcoholClient() {
                 </div>
               </div>
               <div className={s.infoBox} style={{ marginTop: 10 }}>
-                💊 <strong>「숙취 해소제」 객관적 효능</strong>: 헛개·콘디션·여명 등은 임상 효과 미미 (위약 대비 차이 작음).
+                <strong>「숙취 해소제」 객관적 효능</strong>: 헛개·콘디션·여명 등은 임상 효과 미미 (위약 대비 차이 작음).
                 실증된 것은 <strong>수분 + 전해질 + 수면 + 시간</strong>뿐.
               </div>
             </div>
@@ -660,16 +673,16 @@ export default function BloodAlcoholClient() {
               })}
               {/* 기준선 */}
               <line x1={padL} x2={chartW - padR} y1={y003} y2={y003}
-                stroke="#EA580C" strokeWidth="1.5" strokeDasharray="4 4" />
+                stroke="var(--orange-600)" strokeWidth="1.5" strokeDasharray="4 4" />
               <text x={chartW - padR - 4} y={y003 - 4}
-                fill="#EA580C" fontSize="10" textAnchor="end"
+                fill="var(--orange-600)" fontSize="10" textAnchor="end"
               >
                 0.03 면허정지
               </text>
               <line x1={padL} x2={chartW - padR} y1={y008} y2={y008}
-                stroke="#DC2626" strokeWidth="1.5" strokeDasharray="4 4" />
+                stroke="var(--red-600)" strokeWidth="1.5" strokeDasharray="4 4" />
               <text x={chartW - padR - 4} y={y008 - 4}
-                fill="#DC2626" fontSize="10" textAnchor="end"
+                fill="var(--red-600)" fontSize="10" textAnchor="end"
               >
                 0.08 면허취소
               </text>
@@ -686,8 +699,8 @@ export default function BloodAlcoholClient() {
             </svg>
             <div className={s.graphLegend}>
               <span><span className={s.legendDot} style={{ background: 'var(--accent)' }}></span>BAC 곡선</span>
-              <span><span className={s.legendDot} style={{ background: '#EA580C' }}></span>면허정지 0.03</span>
-              <span><span className={s.legendDot} style={{ background: '#DC2626' }}></span>면허취소 0.08</span>
+              <span><span className={s.legendDot} style={{ background: 'var(--orange-600)' }}></span>면허정지 0.03</span>
+              <span><span className={s.legendDot} style={{ background: 'var(--red-600)' }}></span>면허취소 0.08</span>
               <span><span className={s.legendDot} style={{ background: 'rgba(255,255,255,0.5)' }}></span>현재 시각</span>
             </div>
           </div>
@@ -723,8 +736,8 @@ export default function BloodAlcoholClient() {
           <div>• <strong>카카오 T 대리 · 티맵 대리</strong> 앱으로 즉시 호출</div>
           <div>• <strong>전국 대리운전 대표번호</strong> 이용 또는 지역 대리운전</div>
           <div>• <strong>택시·지하철·버스</strong> 등 대중교통 이용</div>
-          <div style={{ color: '#0891B2', fontWeight: 600, marginTop: '6px' }}>
-            💡 가장 안전한 방법은 <strong style={{ color: '#0891B2' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
+          <div style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', fontWeight: 600, marginTop: '6px' }}>
+            가장 안전한 방법은 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
           </div>
         </div>
       </div>
@@ -791,11 +804,6 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
 
   return (
     <>
-      <div className={s.infoBox}>
-        💡 전날 과음한 뒤 <strong>다음날 아침 출근길</strong>에 단속되는 사례가 적지 않습니다.
-        「잠 자고 일어났으니 깼겠지」는 잘못된 통념입니다. 자는 동안에도 분해 속도는 그대로입니다.
-      </div>
-
       <div className={s.card}>
         <span className={s.cardLabel}>확인할 시각 (음주 종료 후 처음 오는 시각)</span>
         <div className={s.timeRow}>
@@ -807,10 +815,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
             {minOptions.map(m => <option key={m} value={m}>{m < 10 ? '0' + m : m}분</option>)}
           </select>
         </div>
-        <div className={s.drinkLabel} style={{ marginTop: 10, color: 'var(--muted)' }}>
-          빠른 선택:
-        </div>
-        <div className={s.btnGroup} style={{ flexWrap: 'wrap' }}>
+        <div className={s.quickRow5} role="group" aria-label="빠른 선택">
           {[7, 8, 9, 10, 12].map(h => (
             <button key={h} type="button" aria-pressed={morningH === h && morningM === 0}
               className={`${s.toggleBtn} ${morningH === h && morningM === 0 ? s.toggleActive : ''}`}
@@ -822,27 +827,35 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       </div>
 
       {/* 히어로 */}
-      <div className={`${s.tomorrowHero} ui-receipt`} role="status">
-        <div className={s.tomorrowHeroLabel}>
-          {fmtTimeMin(result.morningMin)} 추정 BAC
+      <ResultBand>
+        <div className={`${s.tomorrowHero} ui-receipt`} role="status">
+          <div className={s.tomorrowHeroLabel}>
+            {fmtTimeMin(result.morningMin)} 추정 BAC
+          </div>
+          <div className={s.tomorrowHeroNum}
+            style={{ color: result.statusColor }}>
+            <RollingNumber value={fmtBAC(result.morningBAC)} />
+          </div>
+          <div className={s.tomorrowHeroSub}>
+            음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
+          </div>
+          <div className={s.tomorrowStatusBadge}
+            style={{ background: `color-mix(in srgb, ${result.statusColor} 10%, transparent)`, color: result.statusColor, border: `1px solid color-mix(in srgb, ${result.statusColor} 33%, transparent)` }}>
+            {result.statusLabel}
+          </div>
         </div>
-        <div className={s.tomorrowHeroNum}
-          style={{ color: result.statusColor }}>
-          <RollingNumber value={fmtBAC(result.morningBAC)} />
-        </div>
-        <div className={s.tomorrowHeroSub}>
-          음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
-        </div>
-        <div className={s.tomorrowStatusBadge}
-          style={{ background: `${result.statusColor}1A`, color: result.statusColor, border: `1px solid ${result.statusColor}55` }}>
-          {result.statusLabel}
-        </div>
+      </ResultBand>
+
+      {/* 다음날 아침 단속 안내 — 입력과 결과 사이에서 결과 아래로 옮김 (2026-12) */}
+      <div className={s.infoBox}>
+        전날 과음한 뒤 <strong>다음날 아침 출근길</strong>에 단속되는 사례가 적지 않습니다.
+        「잠 자고 일어났으니 깼겠지」는 잘못된 통념입니다. 자는 동안에도 분해 속도는 그대로입니다.
       </div>
 
       {/* 법적 추정(BAC 0) ≠ 보수적 안전 권고 — 분리 안내 */}
       {result.status === 'safe' && result.morningMin < result.recommendedSafeMin && (
         <div className={s.warnBox}>
-          ⚠️ 이 시각의 <strong>추정 BAC는 0</strong>이지만 ±20~30% 오차를 감안하면 <strong>{fmtTimeMin(result.recommendedSafeMin)}</strong>(완전 분해 추정 +1시간) 전까지는 알코올이 남아 있을 수 있습니다. 추정치는 운전해도 된다는 판단 근거가 아닙니다.
+          이 시각의 <strong>추정 BAC는 0</strong>이지만 ±20~30% 오차를 감안하면 <strong>{fmtTimeMin(result.recommendedSafeMin)}</strong>(완전 분해 추정 +1시간) 전까지는 알코올이 남아 있을 수 있습니다. 추정치는 운전해도 된다는 판단 근거가 아닙니다.
         </div>
       )}
 
@@ -852,38 +865,38 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
         <div className={s.timelineList}>
           <div className={s.timelineRow}>
             <span className={s.timelineTime}>{fmtTimeMin(result.endMin)}</span>
-            <span className={s.timelineLabel}>🍺 음주 종료 (최고 BAC {fmtBAC(peakBAC)})</span>
+            <span className={s.timelineLabel}>음주 종료 · 최고 {fmtBAC(peakBAC)}</span>
           </div>
           {peakBAC > BAC_THRESHOLDS.REVOKE && (
             <div className={`${s.timelineRow} ${s.timelineRowDanger}`}>
               <span className={s.timelineTime}>{fmtTimeMin(result.revokeClearMin)}</span>
-              <span className={s.timelineLabel}>❌ 0.08 미만 추정 시점</span>
+              <span className={s.timelineLabel}>✕ 0.08 미만 추정 시점</span>
             </div>
           )}
           {peakBAC > BAC_THRESHOLDS.GENERAL_SUSPEND && (
             <div className={`${s.timelineRow} ${s.timelineRowDanger}`}>
               <span className={s.timelineTime}>{fmtTimeMin(result.suspendClearMin)}</span>
-              <span className={s.timelineLabel}>🚫 0.03 미만 추정 시점</span>
+              <span className={s.timelineLabel}>0.03 미만 추정 시점</span>
             </div>
           )}
           <div className={`${s.timelineRow} ${s.timelineRowSafe}`}>
             <span className={s.timelineTime}>{fmtTimeMin(result.zeroMin)}</span>
-            <span className={s.timelineLabel}>✅ 완전 분해 추정</span>
+            <span className={s.timelineLabel}>✓ 완전 분해 추정</span>
           </div>
           <div className={`${s.timelineRow} ${s.timelineRowSafe}`}>
             <span className={s.timelineTime}>{fmtTimeMin(result.recommendedSafeMin)}</span>
-            <span className={s.timelineLabel}>완전 분해 추정 + 1시간 (오차 여유)</span>
+            <span className={s.timelineLabel}>완전 분해 후 1시간 여유</span>
           </div>
           <div className={s.timelineRow}
             style={{ background: result.status === 'safe' ? 'rgba(16,185,129,0.06)' : 'rgba(220,38,38,0.06)',
               borderColor: result.status === 'safe' ? 'rgba(16,185,129,0.30)' : 'rgba(220,38,38,0.30)' }}>
             <span className={s.timelineTime}
-              style={{ color: result.status === 'safe' ? '#059669' : '#DC2626' }}>
+              style={{ color: result.status === 'safe' ? 'var(--emerald-600)' : 'var(--red-600)' }}>
               {fmtTimeMin(result.morningMin)}
             </span>
             <span className={s.timelineLabel} style={{ fontWeight: 700 }}>
-              확인 시각 — 추정 BAC {fmtBAC(result.morningBAC)}{' '}
-              <span style={{ color: result.status === 'safe' ? '#059669' : '#DC2626' }}>
+              확인 시각 · {fmtBAC(result.morningBAC)}
+              <span style={{ display: 'block', color: result.status === 'safe' ? 'var(--emerald-600)' : 'var(--red-600)' }}>
                 {result.status === 'safe' ? '(0 추정)' : '✕ 알코올 잔존 추정'}
               </span>
             </span>
@@ -903,7 +916,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       </div>
 
       <div className={s.warnBox}>
-        <strong>⚠️ 새벽까지 과음했다면</strong> 다음날 아침 8시에도 BAC가 0.03을 넘을 수 있습니다.
+        <strong>새벽까지 과음했다면</strong> 다음날 아침 8시에도 BAC가 0.03을 넘을 수 있습니다.
         「술이 깬 것 같다」는 주관적 판단 ≠ 실제 BAC. 본 도구 결과 ±20~30% 오차 가능 — 계산값과 관계없이 음주 후 운전은 금지.
       </div>
     </>
@@ -1004,22 +1017,25 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
 
   return (
     <>
-      <div className={s.infoBox}>
-        💡 <strong>1차·2차·3차 누적 음주</strong> 시뮬. 자리별 시작·종료 시각과 음주 항목을 입력하면 BAC 곡선·0.03 미만 추정 시각 자동 계산.
-      </div>
+      <p className={s.tabLead}>
+        <strong>1차·2차·3차 누적 음주</strong> — 자리별 시각·술을 넣으면 BAC 곡선과 0.03 미만 추정 시각을 계산합니다.
+      </p>
 
       {/* 자리 입력 */}
       {sessions.map((ses, idx) => (
         <div key={ses.id} className={s.sessionCard}>
           <div className={s.sessionHeader}>
             <span className={s.sessionTitle}>{idx + 1}차</span>
-            {sessions.length > 1 && (
-              <button type="button" className={s.sessionDelBtn} onClick={() => removeSession(ses.id)} aria-label={`${idx + 1}차 삭제`}>×</button>
-            )}
+            <span className={s.sessionTools}>
+              <button type="button" className={s.addBtnSm} onClick={() => addDrink(ses.id)}>+ 주류 추가</button>
+              {sessions.length > 1 && (
+                <button type="button" className={s.sessionDelBtn} onClick={() => removeSession(ses.id)} aria-label={`${idx + 1}차 삭제`}>×</button>
+              )}
+            </span>
           </div>
           <div className={s.sessionTimeRow}>
-            <div>
-              <div className={s.drinkLabel}>시작</div>
+            <div className={s.timeField}>
+              <span className={s.rowLabel}>시작</span>
               <div className={s.timeRow}>
                 <select aria-label={`${idx + 1}차 시작 시`} className={s.timeSelect} value={ses.startH} onChange={e => updateSession(ses.id, { startH: +e.target.value })}>
                   {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i < 10 ? '0' + i : i}시</option>)}
@@ -1030,8 +1046,8 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
                 </select>
               </div>
             </div>
-            <div>
-              <div className={s.drinkLabel}>종료</div>
+            <div className={s.timeField}>
+              <span className={s.rowLabel}>종료</span>
               <div className={s.timeRow}>
                 <select aria-label={`${idx + 1}차 종료 시`} className={s.timeSelect} value={ses.endH} onChange={e => updateSession(ses.id, { endH: +e.target.value })}>
                   {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i < 10 ? '0' + i : i}시</option>)}
@@ -1054,7 +1070,6 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
               <button type="button" className={s.drinkDelete} onClick={() => removeDrink(ses.id, d.id)} aria-label={`${idx + 1}차 ${d.name || '주류'} 삭제`}>×</button>
             </div>
           ))}
-          <button type="button" className={s.addBtn} onClick={() => addDrink(ses.id)}>+ 주류 추가</button>
         </div>
       ))}
 
@@ -1065,15 +1080,17 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
       {/* 결과 */}
       {result.peakBAC > 0 && (
         <>
-          <div className={`${s.tomorrowHero} ui-receipt`} role="status">
-            <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
-            <div className={s.tomorrowHeroNum} style={{ color: '#DC2626' }}>
-              <RollingNumber value={fmtBAC(result.peakBAC)} />
+          <ResultBand>
+            <div className={`${s.tomorrowHero} ui-receipt`} role="status">
+              <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
+              <div className={s.tomorrowHeroNum} style={{ color: 'var(--red-600)' }}>
+                <RollingNumber value={fmtBAC(result.peakBAC)} />
+              </div>
+              <div className={s.tomorrowHeroSub}>
+                피크 시각 {fmtTimeMin(result.peakMin)} · 음주 종료 {fmtTimeMin(result.finalEndMin)}
+              </div>
             </div>
-            <div className={s.tomorrowHeroSub}>
-              피크 시각 {fmtTimeMin(result.peakMin)} · 음주 종료 {fmtTimeMin(result.finalEndMin)}
-            </div>
-          </div>
+          </ResultBand>
 
           {/* SVG 곡선 */}
           <div className={s.card}>
@@ -1081,8 +1098,8 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
             <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 200, display: 'block', background: 'var(--bg3)', borderRadius: 'var(--radius-s)' }}>
               {[BAC_SUSPEND, BAC_REVOKE].map(t => (
                 <g key={t}>
-                  <line x1={P} x2={W - P} y1={ys(t)} y2={ys(t)} stroke={t === BAC_REVOKE ? '#DC2626' : '#EA580C'} strokeWidth="1.5" strokeDasharray="4 4" />
-                  <text x={W - P - 4} y={ys(t) - 4} fill={t === BAC_REVOKE ? '#DC2626' : '#EA580C'} fontSize="10" textAnchor="end">{t === BAC_REVOKE ? '0.08 취소' : '0.03 정지'}</text>
+                  <line x1={P} x2={W - P} y1={ys(t)} y2={ys(t)} stroke={t === BAC_REVOKE ? 'var(--red-600)' : 'var(--orange-600)'} strokeWidth="1.5" strokeDasharray="4 4" />
+                  <text x={W - P - 4} y={ys(t) - 4} fill={t === BAC_REVOKE ? 'var(--red-600)' : 'var(--orange-600)'} fontSize="10" textAnchor="end">{t === BAC_REVOKE ? '0.08 취소' : '0.03 정지'}</text>
                 </g>
               ))}
               {/* 자리별 영역 */}
@@ -1103,7 +1120,7 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
           {/* 자리별 표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>자리별 음주 합계</span>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={s.cumTable}>
                 <thead>
                   <tr><th scope="col">자리</th><th scope="col">시간</th><th scope="col">음주</th><th scope="col">알코올(g)</th></tr>
@@ -1143,7 +1160,7 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
 
           {result.totalAlcoholGrams > (sex === 'male' ? 60 : 40) && (
             <div className={s.warnBox}>
-              <strong>⚠️ 위험 음주 수준</strong> — 알코올 {result.totalAlcoholGrams.toFixed(0)}g (표준잔 {standardDrinks.toFixed(1)})은
+              <strong>위험 음주 수준</strong> — 알코올 {result.totalAlcoholGrams.toFixed(0)}g (표준잔 {standardDrinks.toFixed(1)})은
               WHO 위험 음주 기준({sex === 'male' ? '남성 60g' : '여성 40g'})을 넘습니다. 본인뿐 아니라 다른 사람에게도 위험합니다 (사고·폭력·건강).
               음주 문제 상담은 지역 중독관리통합지원센터나 정신건강위기상담 <strong>1577-0199</strong>에서 받을 수 있습니다.
             </div>
@@ -1170,7 +1187,7 @@ function GuideTab() {
       {/* BAC 단계별 영향 */}
       <div className={s.card}>
         <span className={s.cardLabel}>BAC 단계별 신체·정신 영향</span>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="tableScroll">
           <table className={s.cumTable}>
             <thead>
               <tr>
@@ -1180,15 +1197,15 @@ function GuideTab() {
               </tr>
             </thead>
             <tbody>
-              <tr><td>0.00~0.02</td><td style={{ color: '#059669' }}>정상</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>거의 영향 없음</td></tr>
-              <tr><td>0.02~0.03</td><td style={{ color: '#059669' }}>단속 기준 미만</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>약간 어지러움·기분 상승</td></tr>
-              <tr><td style={{ color: '#EA580C' }}>0.03~0.05</td><td style={{ color: '#EA580C' }}>일반 정지 ❌</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
-              <tr><td>0.05~0.08</td><td style={{ color: '#EA580C' }}>정지</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>운동 능력 ↓·반응 속도 ↓</td></tr>
-              <tr><td style={{ color: '#DC2626' }}>0.08~0.10</td><td style={{ color: '#DC2626' }}>취소 ❌</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
-              <tr><td>0.10~0.20</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>균형 잃음·언어 둔화</td></tr>
-              <tr><td>0.20~0.30</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>의식 혼탁·구토</td></tr>
-              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#DC2626', fontWeight: 700 }}>의식 상실 위험 ⚠️</td></tr>
-              <tr><td style={{ color: '#FF3E3E' }}>0.40+</td><td style={{ color: '#FF3E3E' }}>응급</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#FF3E3E', fontWeight: 700 }}>사망 가능성 🚨</td></tr>
+              <tr><td>0.00~0.02</td><td style={{ color: 'var(--emerald-600)' }}>정상</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>거의 영향 없음</td></tr>
+              <tr><td>0.02~0.03</td><td style={{ color: 'var(--emerald-600)' }}>단속 기준 미만</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>약간 어지러움·기분 상승</td></tr>
+              <tr><td style={{ color: 'var(--orange-600)' }}>0.03~0.05</td><td style={{ color: 'var(--orange-600)' }}>일반 정지 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
+              <tr><td>0.05~0.08</td><td style={{ color: 'var(--orange-600)' }}>정지</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>운동 능력 ↓·반응 속도 ↓</td></tr>
+              <tr><td style={{ color: 'var(--red-600)' }}>0.08~0.10</td><td style={{ color: 'var(--red-600)' }}>취소 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
+              <tr><td>0.10~0.20</td><td style={{ color: 'var(--red-600)' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>균형 잃음·언어 둔화</td></tr>
+              <tr><td>0.20~0.30</td><td style={{ color: 'var(--red-600)' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>의식 혼탁·구토</td></tr>
+              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: 'var(--red-600)', fontWeight: 700 }}>의식 상실 위험</td></tr>
+              <tr><td style={{ color: '#FF3E3E' }}>0.40+</td><td style={{ color: '#FF3E3E' }}>응급</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#FF3E3E', fontWeight: 700 }}>사망 가능성</td></tr>
             </tbody>
           </table>
         </div>
@@ -1197,7 +1214,7 @@ function GuideTab() {
       {/* 면허 종류별 기준 */}
       <div className={s.card}>
         <span className={s.cardLabel}>운전 면허 종류별 기준</span>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="tableScroll">
           <table className={s.cumTable}>
             <thead>
               <tr>
@@ -1216,7 +1233,7 @@ function GuideTab() {
           </table>
         </div>
         <div className={s.warnBox} style={{ marginTop: 10 }}>
-          <strong>⚠️ 자전거·전동킥보드도 음주운전 처벌 대상.</strong>{' '}
+          <strong>자전거·전동킥보드도 음주운전 처벌 대상.</strong>{' '}
           「자전거니까 괜찮아」는 잘못된 통념입니다. 자전거는 {fmtLawDate(BICYCLE_PM_FINES.bicycle.since, 'ym')}, 전동킥보드는 {fmtLawDate(BICYCLE_PM_FINES.pm.since, 'ym')}부터 범칙금이 부과되며, 도심에서는 보행자 사고 위험도 큽니다.
         </div>
       </div>
@@ -1243,8 +1260,8 @@ function GuideTab() {
                   background: d.risk === 'high' ? 'rgba(220,38,38,0.06)' : 'rgba(234,88,12,0.06)',
                   borderColor: d.risk === 'high' ? 'rgba(220,38,38,0.40)' : 'rgba(234,88,12,0.40)',
                 }}>
-                <strong style={{ color: d.risk === 'high' ? '#DC2626' : '#EA580C' }}>
-                  {d.risk === 'high' ? '🚨' : '⚠️'} {d.name} + 알코올
+                <strong style={{ color: d.risk === 'high' ? 'var(--red-600)' : 'var(--orange-600)' }}>
+                  {d.name} + 알코올
                 </strong>{' '}
                 — {d.desc}
               </div>
@@ -1253,14 +1270,14 @@ function GuideTab() {
         )}
 
         <div className={s.infoBox} style={{ marginTop: 12 }}>
-          ⚠️ 본 정보는 일반 안내입니다. 복용 중인 약과 알코올의 상호작용은 약사·의사에게 확인하세요.
+          본 정보는 일반 안내입니다. 복용 중인 약과 알코올의 상호작용은 약사·의사에게 확인하세요.
           식품의약품안전처 종합상담센터: <strong>1577-1255</strong>
         </div>
       </div>
 
       {/* 면책 강화 */}
       <div className={s.disclaimerStrong}>
-        <strong>🚨 음주운전은 범죄 — 절대 X</strong>
+        <strong>음주운전은 범죄 — 절대 X</strong>
         <ul>
           <li>BAC 0.03% 이상 운전은 면허정지·취소와 함께 형사처벌 (최대 징역 {DRUNK_DRIVING_MAX_PENALTY.prisonYears}년·벌금 {fmtManwonWon(DRUNK_DRIVING_MAX_PENALTY.fineWon)}, {DRUNK_DRIVING_REPEAT_WINDOW_YEARS}년 내 재범은 가중)</li>
           <li>사망사고 시 무기징역까지</li>

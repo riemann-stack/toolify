@@ -20,6 +20,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 36px 12px 14px;
+  min-height: 44px; /* 누름 영역 44px (42 → 44) */
   font-size: 16px;       /* iOS Safari 자동 확대 방지 (<16px 시 줌) */
   font-family: var(--font-sans);
   font-weight: 500;
@@ -613,6 +614,11 @@
   gap: 5px;
 }
 @media (max-width: 540px) { .relationKindRow { grid-template-columns: repeat(2, 1fr); } }
+/* 넓은 화면은 칸 폭을 글자에 맞춰 한 줄 — 같은 폭 5칸이면 레일이 붙는 867px에서 '비즈니스 파트너'가 두 줄로 넘쳤다 */
+@media (min-width: 541px) {
+  .relationKindRow { display: flex; }
+  .relationKindRow .relationKindBtn { flex: 1 1 auto; white-space: nowrap; }
+}
 .relationKindBtn {
   background: var(--bg3);
   border: 1px solid var(--border);

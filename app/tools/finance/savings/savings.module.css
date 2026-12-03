@@ -21,6 +21,31 @@
   .card { padding: 14px 14px; border-radius: var(--radius-m); }
   .cardLabel { margin-bottom: 10px; }
 }
+/* 카드 하나 안의 구분 섹션 + 머리 오른쪽 값 (휴대폰 입력 줄이기 2026-12) */
+.sec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+.secHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.secHead .cardLabel { margin-bottom: 0; }
+.headVal { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.headVal strong { color: var(--accent); font-weight: 700; }
+.headLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 0;   /* 누르는 곳 44px 가까이 — 줄 높이는 그대로 */
+  margin: -10px 0;
+}
 
 /* 탭 */
 .tabs {
@@ -32,7 +57,8 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .tabs4 { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰도 한 줄 4칸 — 360px에서 가장 긴 '저축 진단'·'목표 역산'(15px 약 57px)이 칸(약 66px) 안에 듦 */
+@media (max-width: 600px) { .tabs4 { gap: 4px; } .tabs4 .tab { padding: 10px 4px; white-space: nowrap; } }
 .tab {
   appearance: none;
   -webkit-appearance: none;
@@ -49,7 +75,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--accent-strong); color: #ffffff; }
+.tabActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
@@ -142,7 +168,12 @@
 }@media (hover: hover) {
   .pill:hover { border-color: var(--accent); color: var(--text); }
 }
-.pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
+.pillActive { background: var(--accent-strong); color: var(--gray-0); border-color: var(--accent); }
+/* 빠른 선택 칸 — 기간 5개는 반 칸에서 3칸 두 줄(예전 세 줄), 수익률 4개는 한 줄(예전 두 줄) */
+.pillGrid3, .pillGrid4 { display: grid; gap: 6px; }
+.pillGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pillGrid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pillGrid3 .pill, .pillGrid4 .pill { padding: 8px 4px; white-space: nowrap; }
 
 /* 지출 그리드 */
 .expenseGrid {
@@ -177,6 +208,11 @@
   min-height: unset;
 }
 @media (max-width: 640px) { .expenseItem .input { font-size: 16px; min-height: 38px; } }
+/* 휴대폰: 상자 없이 3칸(예전 상자 2칸) — 360px 칸 약 94px에 가장 긴 '쇼핑·생활용품'(14px 약 80px)이 듦 */
+@media (max-width: 600px) {
+  .expenseGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+  .expenseItem { background: none; border: 0; border-radius: 0; padding: 0; }
+}
 
 /* 히어로 */
 .hero {
@@ -235,6 +271,8 @@
 }
 .cellAccent { color: var(--accent); }
 .cellMono { font-family: var(--font-sans); }
+/* 표 이름 아래 풀이 한 줄 — 예전 '이름 (풀이)'가 두 줄로 꺾임 */
+.cellSub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 .cellSubtitle {
   background: var(--bg3);
   font-size: 13px;
@@ -249,9 +287,9 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
-.tableScroll table {
-  min-width: 360px;
-}
+/* 칸마다 한 줄 — 표가 내용 폭만큼 넓어지고 넘치면 가로 스크롤(예전 최소 폭 360px에서 칸 글자가 두 줄로 꺾임) */
+.tableScroll .compactTable th,
+.tableScroll .compactTable td { white-space: nowrap; }
 
 .compactTable {
   width: 100%;
@@ -499,13 +537,13 @@
 
 /* 안내·경고 */
 .warnCard {
-  background: rgba(217, 119, 6, 0.06);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard strong { display: block; color: var(--warning); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 /* 면책 */

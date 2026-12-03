@@ -390,6 +390,10 @@ export default function GradientGeneratorClient() {
                 )
               })}
             </div>
+            {/* 휴대폰: 네 칸 한 줄이라 고른 색공간 설명은 카드 밖 한 줄로 */}
+            {SPACES.filter((sp) => sp.key === cfg.space).map((sp) => (
+              <p key={sp.key} className={styles.spaceTipLine}><strong>{sp.label}</strong> — {sp.tip}</p>
+            ))}
           </section>
 
           {/* 그라디언트 유형 */}
@@ -409,7 +413,7 @@ export default function GradientGeneratorClient() {
               ))}
             </div>
             {cfg.type === 'conic' && (
-              <p className={styles.note}>💡 Figma·Sketch에서는 Angular 그라디언트가 conic에 해당합니다. 단 SVG 파일 자체는 conic을 지원하지 않아 본 도구의 SVG 내보내기는 radial로 폴백돼요 — 디자인 툴로 옮길 땐 PNG 내보내기가 정확합니다.</p>
+              <p className={styles.note}>Figma·Sketch에서는 Angular 그라디언트가 conic에 해당합니다. 단 SVG 파일 자체는 conic을 지원하지 않아 본 도구의 SVG 내보내기는 radial로 폴백돼요 — 디자인 툴로 옮길 땐 PNG 내보내기가 정확합니다.</p>
             )}
           </section>
 
@@ -614,13 +618,13 @@ export default function GradientGeneratorClient() {
               <pre className={styles.codePre}>{codes[activeCode]}</pre>
             </div>
             {activeCode === 'tailwind' && (
-              <p className={styles.note}>💡 Tailwind 4+ arbitrary value · 여러 곳에 재사용하면 v4는 <code>@theme</code>의 <code>--background-image-*</code> 변수(v3 이하는 <code>theme.extend.backgroundImage</code>)로 등록 권장.</p>
+              <p className={styles.note}>Tailwind 4+ arbitrary value · 여러 곳에 재사용하면 v4는 <code>@theme</code>의 <code>--background-image-*</code> 변수(v3 이하는 <code>theme.extend.backgroundImage</code>)로 등록 권장.</p>
             )}
             {activeCode === 'swift' && cfg.type === 'mesh' && (
-              <p className={styles.note}>⚠️ MeshGradient는 iOS 18+ / macOS 15+. 미만 버전은 LinearGradient로 폴백 필요.</p>
+              <p className={styles.note}>MeshGradient는 iOS 18+ / macOS 15+. 미만 버전은 LinearGradient로 폴백 필요.</p>
             )}
             {activeCode === 'flutter' && cfg.type === 'mesh' && (
-              <p className={styles.note}>⚠️ Flutter는 mesh gradient 표준 미지원 — 4 RadialGradient Stack으로 흉내.</p>
+              <p className={styles.note}>Flutter는 mesh gradient 표준 미지원 — 4 RadialGradient Stack으로 흉내.</p>
             )}
           </section>
 
@@ -688,7 +692,7 @@ export default function GradientGeneratorClient() {
               </div>
             </div>
             <p className={styles.contrastTip}>
-              💡 추천 텍스트 색상: <strong>{contrast.bestText === 'white' ? '흰색' : '검정'}</strong>
+              추천 텍스트 색상: <strong>{contrast.bestText === 'white' ? '흰색' : '검정'}</strong>
               {' · '}추천색 기준 최난 구간: <code style={{ background: contrast.worstSampleHex, color: contrast.bestText, padding: '2px 6px', borderRadius: 4 }}>{contrast.worstSampleHex}</code> ({contrast.worstSampleAt.toFixed(0)}%)
               {isMesh && ' · Mesh는 모서리 4색 기준 근사'}
             </p>

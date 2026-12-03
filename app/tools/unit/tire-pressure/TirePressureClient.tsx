@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import styles from './tire-pressure.module.css'
 import { TPMS_DROP_RATIO, TPMS_MIN_KPA, TPMS_MIN_PSI, TPMS_US_DROP_RATIO, TPMS_EXAMPLE_REC_PSI, tpmsWarnPsi } from '@/lib/krTpms'
+import ResultBand from '@/components/ResultBand'
 
 // ──────────────────────────────────────
 // 변환 상수 (1 psi 기준)
@@ -232,10 +233,10 @@ function ConvertTab() {
 type Vehicle = 'car' | 'road' | 'mtb' | 'moto'
 
 const VEHICLES: { id: Vehicle; label: string; defaultPsi: number }[] = [
-  { id: 'car',  label: '🚗 자동차',         defaultPsi: 33 },
-  { id: 'road', label: '🚴 자전거 (로드)',  defaultPsi: 100 },
-  { id: 'mtb',  label: '🚵 자전거 (MTB)',   defaultPsi: 35 },
-  { id: 'moto', label: '🏍️ 오토바이',       defaultPsi: 36 },
+  { id: 'car',  label: '자동차',         defaultPsi: 33 },
+  { id: 'road', label: '자전거 (로드)',  defaultPsi: 100 },
+  { id: 'mtb',  label: '자전거 (MTB)',   defaultPsi: 35 },
+  { id: 'moto', label: '오토바이',       defaultPsi: 36 },
 ]
 
 type Status = 'empty' | 'ok' | 'warnLow' | 'alertLow' | 'warnHigh' | 'alertHigh'
@@ -250,18 +251,18 @@ const JUDGE_BANDS: Record<Vehicle, { ok: number; alert: number }> = {
 
 function judge(diffPsi: number, band: { ok: number; alert: number }): { status: Status; title: string; desc: string } {
   if (diffPsi >= -band.ok && diffPsi <= band.ok) {
-    return { status: 'ok', title: '✅ 적정 공기압', desc: `권장값 ±${band.ok} psi 이내 — 공기압 기준으로는 정상 범위입니다. 타이어 손상·편마모·적재 하중 조건은 별도로 확인하세요.` }
+    return { status: 'ok', title: '✓ 적정 공기압', desc: `권장값 ±${band.ok} psi 이내 — 공기압 기준으로는 정상 범위입니다. 타이어 손상·편마모·적재 하중 조건은 별도로 확인하세요.` }
   }
   if (diffPsi < -band.alert) {
-    return { status: 'alertLow', title: '🚨 공기압 부족', desc: `${band.alert} psi 이상 부족. 즉시 보충 필요. 펑크·연비 저하·측면 마모 위험이 큽니다.` }
+    return { status: 'alertLow', title: '공기압 부족', desc: `${band.alert} psi 이상 부족. 즉시 보충 필요. 펑크·연비 저하·측면 마모 위험이 큽니다.` }
   }
   if (diffPsi < 0) {
-    return { status: 'warnLow', title: '🔶 약간 부족', desc: `권장보다 ${band.ok}~${band.alert} psi 낮음. 가까운 시일 내 보충하세요.` }
+    return { status: 'warnLow', title: '약간 부족', desc: `권장보다 ${band.ok}~${band.alert} psi 낮음. 가까운 시일 내 보충하세요.` }
   }
   if (diffPsi > band.alert) {
-    return { status: 'alertHigh', title: '🚨 공기압 과다', desc: `${band.alert} psi 이상 초과. 빼주세요. 중앙 마모·승차감 저하·제동 거리 증가.` }
+    return { status: 'alertHigh', title: '공기압 과다', desc: `${band.alert} psi 이상 초과. 빼주세요. 중앙 마모·승차감 저하·제동 거리 증가.` }
   }
-  return { status: 'warnHigh', title: '🔶 약간 과다', desc: `권장보다 ${band.ok}~${band.alert} psi 높음. 적정 수준으로 빼주는 것이 좋습니다.` }
+  return { status: 'warnHigh', title: '약간 과다', desc: `권장보다 ${band.ok}~${band.alert} psi 높음. 적정 수준으로 빼주는 것이 좋습니다.` }
 }
 
 function statusClass(s: Status): string {
@@ -318,7 +319,7 @@ function CheckTab() {
 
         <div className={styles.dualInput}>
           <div className={styles.dualCell}>
-            <div className={styles.dualLabel}>권장 공기압 (매뉴얼 기준)</div>
+            <div className={styles.dualLabel}>권장 공기압</div>
             <div className={styles.dualInputBox}>
               <input
                 type="number" inputMode="decimal"
@@ -348,36 +349,39 @@ function CheckTab() {
             </div>
           </div>
         </div>
+        <p className={styles.dualNote}>권장 공기압은 차량 매뉴얼 기준</p>
       </div>
 
       {/* 판정 */}
-      <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
-        <div className={styles.statusTitle}>{result.title}</div>
-        <div className={styles.statusDesc}>{result.desc}</div>
-        {hasInput && (
-          <div className={styles.statusDiff}>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (psi)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffPsi, 1)}</span>
+      <ResultBand>
+        <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
+          <div className={styles.statusTitle}>{result.title}</div>
+          <div className={styles.statusDesc}>{result.desc}</div>
+          {hasInput && (
+            <div className={styles.statusDiff}>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (psi)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffPsi, 1)}</span>
+              </div>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (kPa)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffKpaSigned, 1)}</span>
+              </div>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (bar)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffBarSigned, 2)}</span>
+              </div>
             </div>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (kPa)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffKpaSigned, 1)}</span>
-            </div>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (bar)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffBarSigned, 2)}</span>
-            </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 영향 안내 */}
       <div className={styles.card}>
         <span className={styles.cardLabel}>공기압 부족·과다의 영향</span>
         <div className={styles.impactGrid}>
           <div className={styles.impactCell}>
-            <p className={`${styles.impactTitle} ${styles.impactTitleLow}`}>🔻 부족 시</p>
+            <p className={`${styles.impactTitle} ${styles.impactTitleLow}`}>▼ 부족 시</p>
             <ul className={styles.impactList}>
               <li>• 연비 저하 (10% 부족 시 <strong>최대 약 3%</strong> — 자료별 0.7~3% 추정)</li>
               <li>• <strong>타이어 측면 마모</strong> 가속</li>
@@ -386,7 +390,7 @@ function CheckTab() {
             </ul>
           </div>
           <div className={styles.impactCell}>
-            <p className={`${styles.impactTitle} ${styles.impactTitleHigh}`}>🔺 과다 시</p>
+            <p className={`${styles.impactTitle} ${styles.impactTitleHigh}`}>▲ 과다 시</p>
             <ul className={styles.impactList}>
               <li>• 승차감 저하 (노면 충격 직접 전달)</li>
               <li>• <strong>타이어 중앙 마모</strong> 가속</li>
@@ -429,7 +433,7 @@ function CheckTab() {
           </table>
         </div>
         <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '10px', opacity: 0.8 }}>
-          ⚠️ 정확한 권장 공기압은 차량 운전석 도어 안쪽 스티커 또는 매뉴얼을 우선 참조하세요.
+          정확한 권장 공기압은 차량 운전석 도어 안쪽 스티커 또는 매뉴얼을 우선 참조하세요.
         </p>
       </div>
 
@@ -587,14 +591,14 @@ function SizeTab() {
             />
             {compare.trim() !== '' && !cmp && (
               <p style={{ fontSize: 14, color: 'var(--warning)', marginTop: 8, lineHeight: 1.6 }}>
-                ⚠️ 형식을 인식하지 못했습니다 — 예: <strong>225/45R17</strong> (P·LT 접두나 91V 같은 하중지수·속도기호는 자동 인식됩니다)
+                형식을 인식하지 못했습니다 — 예: <strong>225/45R17</strong> (P·LT 접두나 91V 같은 하중지수·속도기호는 자동 인식됩니다)
               </p>
             )}
             {cmp && (
               <>
                 <div className={`${styles.statusCard} ${Math.abs(diffPct) <= 3 ? styles.statusOk : styles.statusWarn}`} style={{ marginTop: 12 }} role="status" aria-live="polite">
                   <div className={styles.statusTitle}>
-                    외경 차이 {formatSigned(diffPct, 1)}% {Math.abs(diffPct) <= 3 ? '✅ 호환 권장 범위' : '⚠️ 3% 초과 — 비권장'}
+                    외경 차이 {formatSigned(diffPct, 1)}% {Math.abs(diffPct) <= 3 ? '✓ 호환 권장 범위' : '3% 초과 — 비권장'}
                   </div>
                   <div className={styles.statusDesc}>
                     계기판 <strong>100 km/h</strong>일 때 실제 약 <strong>{realAt100.toFixed(1)} km/h</strong>
@@ -670,7 +674,7 @@ function SizeTab() {
               </div>
             ) : <p style={{ fontSize: 14, color: 'var(--muted)' }}>유효한 인치업 조합을 찾지 못했습니다.</p>}
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 10, opacity: 0.85 }}>
-              ⚠️ 인치업은 휠 지름을 키우고 편평비를 낮춰 외경을 유지하는 조합입니다. 실제 장착은 휠 폭·옵셋(ET)·펜더 간섭·하중지수(LI)·속도기호를 함께 확인하고 전문점 상담을 권장합니다.
+              인치업은 휠 지름을 키우고 편평비를 낮춰 외경을 유지하는 조합입니다. 실제 장착은 휠 폭·옵셋(ET)·펜더 간섭·하중지수(LI)·속도기호를 함께 확인하고 전문점 상담을 권장합니다.
             </p>
           </div>
         </>
@@ -688,10 +692,10 @@ function SizeTab() {
 // ──────────────────────────────────────
 function treadJudge(mm: number): { status: Status; title: string; desc: string } {
   if (mm <= 0) return { status: 'empty', title: '트레드 깊이를 입력하세요', desc: '0보다 큰 깊이(mm)를 입력하면 마모 상태를 판정해 드립니다.' }
-  if (mm >= 7) return { status: 'ok', title: '✅ 신품 수준', desc: '트레드가 충분합니다. 정기 점검만 유지하세요.' }
-  if (mm >= 4) return { status: 'ok', title: '🟢 양호', desc: '아직 여유가 있습니다. 4mm 이하부터 빗길 제동력이 떨어지기 시작합니다.' }
-  if (mm > 1.6) return { status: 'warnLow', title: '🔶 교체 준비', desc: '3mm 부근부터 교체를 준비하세요. 빗길 수막현상 위험이 커집니다.' }
-  return { status: 'alertLow', title: '🚨 마모 한계 — 즉시 교체', desc: '법정 마모한계 1.6mm 이하입니다. 즉시 교체하세요(미달 시 정비불량).' }
+  if (mm >= 7) return { status: 'ok', title: '✓ 신품 수준', desc: '트레드가 충분합니다. 정기 점검만 유지하세요.' }
+  if (mm >= 4) return { status: 'ok', title: '양호', desc: '아직 여유가 있습니다. 4mm 이하부터 빗길 제동력이 떨어지기 시작합니다.' }
+  if (mm > 1.6) return { status: 'warnLow', title: '교체 준비', desc: '3mm 부근부터 교체를 준비하세요. 빗길 수막현상 위험이 커집니다.' }
+  return { status: 'alertLow', title: '마모 한계 — 즉시 교체', desc: '법정 마모한계 1.6mm 이하입니다. 즉시 교체하세요(미달 시 정비불량).' }
 }
 
 function WearTab() {
@@ -732,10 +736,12 @@ function WearTab() {
           <span className={styles.dualUnit}>mm</span>
         </div>
       </div>
-      <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
-        <div className={styles.statusTitle}>{tj.title}</div>
-        <div className={styles.statusDesc}>{tj.desc}</div>
-      </div>
+      <ResultBand>
+        <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
+          <div className={styles.statusTitle}>{tj.title}</div>
+          <div className={styles.statusDesc}>{tj.desc}</div>
+        </div>
+      </ResultBand>
       <div className={styles.seasonBox}>
         <p className={styles.seasonTitle}>트레드 깊이 간단 측정 (한국 100원 동전)</p>
         <ul className={styles.seasonList}>
@@ -779,9 +785,9 @@ function WearTab() {
           <div className={`${styles.statusCard} ${dotInfo.age >= 10 ? styles.statusAlert : dotInfo.age >= 6 ? styles.statusWarn : styles.statusOk}`} style={{ marginTop: 12 }}>
             <div className={styles.statusTitle}>{dotInfo.year}년 {dotInfo.week}주차 제조 · 약 {(Math.floor(dotInfo.age * 10) / 10).toFixed(1)}년 경과</div>
             <div className={styles.statusDesc}>
-              {dotInfo.age >= 10 ? '🚨 제조 10년 이상 — 마모와 무관하게 즉시 교체 권장.'
-                : dotInfo.age >= 6 ? '🔶 제조 6년 이상 — 고무 경화 진행, 교체 검토.'
-                : '✅ 비교적 최근 제조. 마모·상태 위주로 점검.'}
+              {dotInfo.age >= 10 ? '제조 10년 이상 — 마모와 무관하게 즉시 교체 권장.'
+                : dotInfo.age >= 6 ? '제조 6년 이상 — 고무 경화 진행, 교체 검토.'
+                : '✓ 비교적 최근 제조. 마모·상태 위주로 점검.'}
             </div>
           </div>
         ) : (

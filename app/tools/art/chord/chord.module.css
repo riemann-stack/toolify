@@ -24,6 +24,8 @@
 .cardLabelRow { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .cardLabelRow .cardLabel { margin-bottom: 0; }
 .note { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 10px; }
+/* 카드 안 구역 — 구분선으로 나눔 (근음 · 코드 타입) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* ── 노테이션 토글(샵/플랫) ── */
 .notationToggle { display: inline-flex; gap: 4px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 3px; }
@@ -60,12 +62,15 @@
 .keyBtnActive .keyBtnSub { opacity: 0.8; }
 
 @media (min-width: 480px) {
-  .keyGrid { grid-template-columns: repeat(4, 1fr); }
+  .keyGrid { grid-template-columns: repeat(6, 1fr); }
 }
 
 /* ── 코드 타입 카테고리 ── */
 .typeSection { margin-bottom: 14px; }
 .typeSection:last-child { margin-bottom: 0; }
+/* 텐션·변형 코드 접는 칸 — 카드 안이라 바탕은 카드와 같게, 위 간격은 앞 묶음의 아래 여백이 대신 */
+.extOpts.extOpts { margin-top: 0; }
+.extOpts :global(.ui-optsBody) { padding-top: 14px; }
 .typeSectionLabel {
   display: block; font-size: 13px; color: var(--muted);
   letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;
@@ -126,6 +131,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
 .pianoSvgBox { width: 100%; max-width: 540px; min-width: 460px; }
+.pianoOne { display: none; }
 .pianoLegend {
   display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
   font-size: 13px; color: var(--muted);
@@ -203,6 +209,7 @@
   text-align: right;
 }
 .matchPctFull { color: var(--accent); }
+.relShort { display: none; }
 .matchPctPart { color: var(--cyan-600); }
 
 .emptyHint {
@@ -295,13 +302,21 @@
 
 @media (max-width: 500px) {
   .tab { font-size: 14px; padding: 10px 4px; }
-  .card { padding: 16px 16px; }
+  .card { padding: 16px 14px; }
   .keyBtnMain { font-size: 15px; }
-  .keyBtn { min-height: 46px; }
+  .keyBtn { min-height: 46px; padding: 6px 2px; }
+  /* 12음 6칸 두 줄 — 3칸 네 줄보다 약 100px 낮다. 360px 칸 ≈ 46px에 'C#'·'(Db)'가 든다 */
+  .keyGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .pianoSvgBox { min-width: 0; max-width: 360px; }
+  .pianoTwo { display: none; }
+  .pianoOne { display: block; }
   .heroChord { font-size: 38px; }
   .chip { font-size: 16px; padding: 8px 14px; }
   .typeBtn { font-size: 14px; padding: 6px 12px; }
   .matchTable th, .matchTable td { padding: 8px 6px; font-size: 14px; }
+  .relLong, .relSep { display: none; }
+  .relShort, .relRatio { display: block; white-space: nowrap; }
+  .modeBtn { font-size: 14px; padding: 10px 6px; }   /* '마이너 (자연단음계)'가 360px 칸(≈ 146px)에 한 줄로 */
   .diatonicTable th, .diatonicTable td { padding: 8px 6px; font-size: 14px; }
   .tdChord { font-size: 16px; width: 70px; }
   .tdRoman { width: 38px; font-size: 15px; }

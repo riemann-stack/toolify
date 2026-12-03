@@ -13,6 +13,7 @@ import {
   calcIngredients,
   type CalculatedIngredient,
 } from './kimjangData'
+import ResultBand from '@/components/ResultBand'
 
 type Profile = typeof CONSUMPTION_PROFILES[number]['id']
 
@@ -117,7 +118,7 @@ export default function KimjangClient() {
   const [copied, setCopied] = useState(false)
   const buildShoppingList = useCallback(() => {
     const lines: string[] = [
-      `# 🥬 김장 장보기 (${adults}성인+${kids}어린이, ${months}개월)`,
+      `# 김장 장보기 (${adults}성인+${kids}어린이, ${months}개월)`,
       `_배추 ${adjustedCabbages}포기 기준 · 예상 비용 ${totalWon.toLocaleString()}원_`,
       '',
     ]
@@ -178,6 +179,7 @@ export default function KimjangClient() {
           ? `✓ KAMIS 실시간 시세 ${liveCount}/${LIVE_TARGETS.length}종 적용 · 나머지는 평균가`
           : '※ 평균가로 계산 (KAMIS 미연동, 참고용)'
   const noPeople = adults + kids === 0
+  const selProfile = CONSUMPTION_PROFILES.find(p => p.id === profileId) ?? CONSUMPTION_PROFILES[1]
 
   return (
     <div className={s.wrap}>
@@ -192,44 +194,8 @@ export default function KimjangClient() {
         배추·무·고춧가루·마늘·생강·쪽파는 KAMIS 시세, 젓갈·소금 등은 고정 평균가(2025년 11월 기준)입니다. 작황·지역·구매처로 ±30% 차이 가능 — 장보기 직전 시세 확인 권장.
       </Disclaimer>
 
-      {/* ── 메인 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`}>
-        {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
-        <div role="status">
-        <div className={s.heroLabel}>
-          {adults}성인 {kids > 0 ? `+ ${kids}어린이 · ` : '·'} {months}개월 분량
-        </div>
-        <div className={s.heroBigRow}>
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={String(adjustedCabbages)} /></div>
-            <div className={s.heroUnit}>포기</div>
-            <div className={s.heroSub}>{noPeople ? '인원을 입력하면 다시 계산돼요' : `배추 (≈${(adjustedCabbages * 3).toFixed(0)}kg)`}</div>
-          </div>
-          <div className={s.heroDivider} />
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)} /></div>
-            <div className={s.heroUnit}>{totalWon >= 10000 ? '만원' : '천원'}</div>
-            <div className={s.heroSub}>예상 비용 ({totalWon.toLocaleString()}원)</div>
-          </div>
-        </div>
-        </div>
-        <div className={s.heroFootRow}>
-          <span className={s.priceSource}>{priceSourceInfo}</span>
-          <button
-            type="button"
-            className={s.refreshBtn}
-            onClick={fetchLivePrices}
-            disabled={priceLoading}
-          >
-            {priceLoading ? '조회 중…' : '↻ 최신 시세'}
-          </button>
-        </div>
-      </div>
-
-      {/* ── 인원·소비 ── */}
+      {/* ── 입력 카드 한 장(결과 위로) — 인원 · 소비 패턴(한 줄 3칸 + 고른 패턴 한 줄) · 보관 기간 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>가족 구성 · 소비 패턴</div>
-
         <div className={s.numRow}>
           <div className={s.numField}>
             <label id="kimjang-adults-label">성인</label>
@@ -252,38 +218,79 @@ export default function KimjangClient() {
           <p className={s.priceSource} style={{ marginTop: 8 }}>성인·어린이가 모두 0명이라 최소 1포기로 표시했어요. 인원을 1명 이상 입력하세요.</p>
         )}
 
-        <div className={s.subLabel} style={{ marginTop: 14 }}>소비 패턴</div>
-        <div className={s.profileGrid}>
-          {CONSUMPTION_PROFILES.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={profileId === p.id}
-              className={`${s.profileBtn} ${profileId === p.id ? s.profileActive : ''}`}
-              onClick={() => setProfileId(p.id)}
-            >
-              <div className={s.profileTitle}>{p.label}</div>
-              <div className={s.profileDesc}>{p.desc}</div>
-              <div className={s.profileMeta}>성인 {p.adultDailyG}g/일</div>
-            </button>
-          ))}
+        <div className={s.sec}>
+          <div className={s.subLabel} id="kimjang-profile-label">소비 패턴</div>
+          <div className={s.profileRow} role="group" aria-labelledby="kimjang-profile-label">
+            {CONSUMPTION_PROFILES.map(p => (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={profileId === p.id}
+                className={`${s.profileChip} ${profileId === p.id ? s.profileActive : ''}`}
+                onClick={() => setProfileId(p.id)}
+              >
+                {p.label.split(' (')[0]}
+              </button>
+            ))}
+          </div>
+          <p className={s.selLine}>
+            <b>{selProfile.label}</b> · {selProfile.desc} · 성인 {selProfile.adultDailyG}g/일
+          </p>
         </div>
 
-        <div className={s.subLabel} style={{ marginTop: 14 }}>보관 기간</div>
-        <div className={s.monthRow}>
-          {[1, 2, 3, 4, 6, 12].map(m => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={months === m}
-              className={`${s.monthBtn} ${months === m ? s.profileActive : ''}`}
-              onClick={() => setMonths(m)}
-            >
-              {m === 12 ? '1년' : `${m}개월`}
-            </button>
-          ))}
+        <div className={s.sec}>
+          <div className={s.subLabel} id="kimjang-months-label">보관 기간</div>
+          <div className={s.monthRow} role="group" aria-labelledby="kimjang-months-label">
+            {[1, 2, 3, 4, 6, 12].map(m => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={months === m}
+                className={`${s.monthBtn} ${months === m ? s.profileActive : ''}`}
+                onClick={() => setMonths(m)}
+              >
+                {m === 12 ? '1년' : `${m}개월`}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* ── 메인 히어로 ── */}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`}>
+          {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
+          <div role="status">
+          <div className={s.heroLabel}>
+            {adults}성인 {kids > 0 ? `+ ${kids}어린이 · ` : '·'} {months}개월 분량
+          </div>
+          <div className={s.heroBigRow}>
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={String(adjustedCabbages)} /></div>
+              <div className={s.heroUnit}>포기</div>
+              <div className={s.heroSub}>{noPeople ? '인원을 입력하면 다시 계산돼요' : `배추 (≈${(adjustedCabbages * 3).toFixed(0)}kg)`}</div>
+            </div>
+            <div className={s.heroDivider} />
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)} /></div>
+              <div className={s.heroUnit}>{totalWon >= 10000 ? '만원' : '천원'}</div>
+              <div className={s.heroSub}>예상 비용 ({totalWon.toLocaleString()}원)</div>
+            </div>
+          </div>
+          </div>
+          <div className={s.heroFootRow}>
+            <span className={s.priceSource}>{priceSourceInfo}</span>
+            <button
+              type="button"
+              className={s.refreshBtn}
+              onClick={fetchLivePrices}
+              disabled={priceLoading}
+            >
+              {priceLoading ? '조회 중…' : '↻ 최신 시세'}
+            </button>
+          </div>
+        </div>
+      </ResultBand>
 
       {/* ── 부가 김치 ── */}
       <div className={s.card}>

@@ -7,6 +7,9 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import Disclaimer from '@/components/Disclaimer'
 import ToolPage from '@/components/ToolPage'
+import RelatedTools from '@/components/RelatedTools'
+import { todayStr } from '@/lib/date'
+import { ERAS, JOSEON_KINGS, adShort, type Era } from './historyEraData'
 
 export const metadata = buildMetadata({
   path: '/tools/date/history-era',
@@ -15,38 +18,19 @@ export const metadata = buildMetadata({
   keywords: ['역사연호변환기','단기변환','조선왕연호','간지변환기','60갑자','불기변환','연호계산기','한국사연표','임진왜란연도','훈민정음연도','메이지 다이쇼 쇼와','한국 통합 연표','동아시아 연호','오늘 단기'],
 })
 
-/* acc: 즉위 연도 · won: 원년(기년 1년, 실록 기준) · e: 마지막 기년.
-   유년칭원법이 원칙이라 대부분 won = acc + 1. 예외(즉위년칭원): 태조·세조·중종·인조.
-   순종은 융희 연호 기년(원년 1907) 채택 — HistoryEraClient의 JOSEON_KINGS와 동일 데이터. */
-const JOSEON_TABLE = [
-  {num:1, name:'태조',   acc:1392, won:1392, e:1398, event:'조선 건국'},
-  {num:2, name:'정종',   acc:1398, won:1399, e:1400, event:''},
-  {num:3, name:'태종',   acc:1400, won:1401, e:1418, event:'한양 재천도'},
-  {num:4, name:'세종',   acc:1418, won:1419, e:1450, event:'훈민정음 반포 (1446)'},
-  {num:5, name:'문종',   acc:1450, won:1451, e:1452, event:''},
-  {num:6, name:'단종',   acc:1452, won:1453, e:1455, event:'계유정난 (1453)'},
-  {num:7, name:'세조',   acc:1455, won:1455, e:1468, event:'경국대전 편찬 착수'},
-  {num:8, name:'예종',   acc:1468, won:1469, e:1469, event:''},
-  {num:9, name:'성종',   acc:1469, won:1470, e:1494, event:'경국대전 완성 (1485)'},
-  {num:10,name:'연산군', acc:1494, won:1495, e:1506, event:'갑자사화 (1504)'},
-  {num:11,name:'중종',   acc:1506, won:1506, e:1544, event:'조광조 개혁'},
-  {num:12,name:'인종',   acc:1544, won:1545, e:1545, event:''},
-  {num:13,name:'명종',   acc:1545, won:1546, e:1567, event:'을사사화 (1545 즉위년)'},
-  {num:14,name:'선조',   acc:1567, won:1568, e:1608, event:'임진왜란 (1592)'},
-  {num:15,name:'광해군', acc:1608, won:1609, e:1623, event:'중립 외교 정책'},
-  {num:16,name:'인조',   acc:1623, won:1623, e:1649, event:'병자호란 (1636)'},
-  {num:17,name:'효종',   acc:1649, won:1650, e:1659, event:'북벌 운동'},
-  {num:18,name:'현종',   acc:1659, won:1660, e:1674, event:'예송논쟁'},
-  {num:19,name:'숙종',   acc:1674, won:1675, e:1720, event:'대동법 확대'},
-  {num:20,name:'경종',   acc:1720, won:1721, e:1724, event:''},
-  {num:21,name:'영조',   acc:1724, won:1725, e:1776, event:'탕평책·균역법 (1750)'},
-  {num:22,name:'정조',   acc:1776, won:1777, e:1800, event:'규장각 설립·수원 화성'},
-  {num:23,name:'순조',   acc:1800, won:1801, e:1834, event:'신유박해 (1801)'},
-  {num:24,name:'헌종',   acc:1834, won:1835, e:1849, event:''},
-  {num:25,name:'철종',   acc:1849, won:1850, e:1863, event:''},
-  {num:26,name:'고종',   acc:1863, won:1864, e:1907, event:'대한제국 선포 (1897)'},
-  {num:27,name:'순종',   acc:1907, won:1907, e:1910, event:'경술국치 (1910) — 융희 기년'},
-]
+/* 연호 공식 표 — 값은 변환기와 같은 ERAS(historyEraData)에서. 비고만 여기서 */
+const FORMULA_IDS = ['dangi', 'bulgi', 'geonyang', 'gwangmu', 'yunghui', 'imjeong', 'hwanggi', 'meiji', 'taisho', 'showa', 'heisei', 'reiwa', 'minguo']
+const FORMULA_NOTE: Record<string, string> = {
+  dangi: '고조선 건국 기준', bulgi: '부처 열반 기준', hwanggi: '일본 초대 천황', minguo: '중화민국 — 대만 현행',
+}
+const FORMULA_PREFIX: Record<string, string> = { geonyang: '조선 ', gwangmu: '대한제국 ', yunghui: '대한제국 ', imjeong: '임시정부 ' }
+const formulaNote = (e: Era) =>
+  FORMULA_NOTE[e.id] ?? `${FORMULA_PREFIX[e.id] ?? ''}${e.startAD}~${e.endAD ?? '현재'}${e.id === 'geonyang' ? ' (양력 채택)' : ''}`
+const FORMULA_ROWS = FORMULA_IDS.map((id) => ERAS.find((e) => e.id === id)!).map((e) => [
+  e.name, e.hanja, adShort(e.baseYear + 1),
+  e.baseYear < 0 ? `서기 = ${e.name} − ${-e.baseYear}` : `서기 = ${e.name} + ${e.baseYear}`,
+  formulaNote(e),
+])
 
 const FAQ_LD = [
               {
@@ -59,11 +43,11 @@ const FAQ_LD = [
               },
               {
                 q: '일본 쇼와 64년은 서기 몇 년인가요?',
-                a: '쇼와의 서기 기준 연도는 1925년이므로, 쇼와 64년 = 1925 + 64 = 서기 1989년입니다. 쇼와 64년은 1989년 1월 7일 히로히토 천황이 붕어한 날까지만으로, 바로 다음날 헤이세이가 시작됩니다.',
+                a: '쇼와의 서기 기준 연도는 1925년이므로, 쇼와 64년 = 1925 + 64 = 서기 1989년입니다. 쇼와 64년은 1989년 1월 7일 쇼와 천황(히로히토)이 사망한 날까지이고, 다음 날인 1월 8일부터 헤이세이가 시작됩니다.',
               },
               {
                 q: '60갑자에서 유효하지 않은 조합이 있나요?',
-                a: '있습니다. 천간이 양(갑·병·무·경·임)이면 지지도 반드시 양(자·인·진·오·신·술)이어야 하고, 천간이 음이면 지지도 음이어야 합니다. 예를 들어 갑축(甲丑)이나 을자(乙子)는 실존하지 않는 간지입니다. 본 도구의 [간지 변환] 탭이 자동 검증합니다.',
+                a: '있습니다. 천간이 양(갑·병·무·경·임)이면 지지도 반드시 양(자·인·진·오·신·술)이어야 하고, 천간이 음이면 지지도 음이어야 합니다. 예를 들어 갑축(甲丑)이나 을자(乙子)는 실존하지 않는 간지입니다. 본 도구의 [간지 변환] 탭에서는 고른 천간과 음양이 맞는 지지만 고를 수 있습니다.',
               },
               {
                 q: '불기 2570년은 서기 몇 년인가요?',
@@ -75,15 +59,15 @@ const FAQ_LD = [
               },
               {
                 q: '"임진왜란" 같은 사건명만 알고 연도를 모를 때?',
-                a: '본 도구의 [역사 연표] 탭 검색창에 사건명 입력. 예: "임진왜란" → 1592년 / "광복" → 1945년 / "훈민정음" → 1446년 / "3·1" → 1919년. 70+ 한국사 사건이 매칭됩니다. 학교 과제·시험 준비에 활용.',
+                a: '본 도구의 [역사 연표] 탭 검색창에 사건명 입력. 예: "임진왜란" → 1592년 / "광복" → 1945년 / "훈민정음" → 1446년 / "3·1" → 1919년. "6.25"·"한국전쟁"·"삼일운동"처럼 적어도 찾습니다. 70+ 한국사 사건이 매칭됩니다. 학교 과제·시험 준비에 활용.',
               },
               {
                 q: '1910년 한국·중국·일본은 동시에 어떤 시대였나요?',
-                a: '동아시아 격동의 시기:<br/>• 🇰🇷 <strong>한국</strong>: 대한제국 융희 4년(순종), 경술국치 (8월 29일)<br/>• 🇯🇵 <strong>일본</strong>: 메이지 43년, 한국 병합 단행<br/>• 🇨🇳 <strong>중국</strong>: 청 선통 2년, 신해혁명 1년 전<br/>본 도구의 [서기→연호] 탭에 1910 입력 시 모든 매핑 한 화면 표시.',
+                a: '동아시아 격동의 시기:<br/>• <strong>한국</strong>: 대한제국 융희 4년(순종), 경술국치 (8월 29일)<br/>• <strong>일본</strong>: 메이지 43년, 한국 병합 단행<br/>• <strong>중국</strong>: 청 선통 2년, 신해혁명 1년 전<br/>본 도구의 [서기→연호] 탭에 1910 입력 시 모든 매핑 한 화면 표시.',
               },
               {
                 q: '60갑자가 60년마다 정말 같이 반복되나요?',
-                a: '네, 정확히 60년입니다. 10천간과 12지지의 최소공배수 LCM(10, 12) = 60이기 때문입니다. 예를 들어 2026년 = 병오년(말띠)이고, 60년 뒤인 2086년에 다시 병오년이 됩니다. 환갑(60세)은 본인 출생 간지가 다시 돌아오는 해입니다. 본 도구 상단 [📅 오늘은 무슨 해?] 카드로 매년 자동 표시되며, 천간·지지 구성과 연도별 간지·띠 일람은 양력 음력 변환기(/tools/date/lunar)를 참고하세요.',
+                a: '네, 정확히 60년입니다. 10천간과 12지지의 최소공배수 LCM(10, 12) = 60이기 때문입니다. 예를 들어 2026년 = 병오년(말띠)이고, 60년 뒤인 2086년에 다시 병오년이 됩니다. 환갑(60세)은 본인 출생 간지가 다시 돌아오는 해입니다. 변환기 아래 [오늘은 무슨 해?] 카드에 올해 간지·띠가 표시되며, 천간·지지 구성과 연도별 간지·띠 일람은 양력 음력 변환기(/tools/date/lunar)를 참고하세요.',
               },
               {
                 q: '한국에서 어떤 기년법을 어떻게 쓰나요?',
@@ -98,12 +82,12 @@ export default function HistoryEraPage() {
         <ToolIconBadge href="/tools/date/history-era" />연호·연대 변환기
       </h1>
       <p className="tp-lead">
-        단기·불기·조선왕·간지·일본·중국 연호 동시 변환 + <strong style={{ color: 'var(--text)' }}>단군~현재 통합 연표</strong>.
+        연호·왕의 재위 연도·단기·불기·간지를 서기로, 서기를 그해의 연호로 바꿉니다. 단군부터 현재까지의 <strong style={{ color: 'var(--text)' }}>사건 연표</strong>도 찾아볼 수 있습니다.
       </p>
 
       <UpdatedMeta
-        date="2026년 9월"
-        basis="조선왕조실록 기년(유년칭원법) 기준"
+        date="2026년 12월"
+        basis="조선왕조실록 기년(유년칭원법) 기준 · 건양·광무·융희·임시정부 기년 포함"
         sources={[
           { label: '조선왕조실록', href: 'https://sillok.history.go.kr' },
           { label: '한국사데이터베이스', href: 'https://db.history.go.kr' },
@@ -112,7 +96,8 @@ export default function HistoryEraPage() {
         ]}
       />
 
-      <HistoryEraClient />
+      {/* 올해·간지 탭 기준 해는 빌드 날짜로 그리고 기기 날짜로 맞춘다(4-insurance 패턴) */}
+      <HistoryEraClient buildDate={todayStr()} />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
@@ -134,25 +119,13 @@ export default function HistoryEraPage() {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ['단기',    '檀紀', '기원전 2333', '서기 = 단기 − 2333', '고조선 건국 기준'],
-                  ['불기',    '佛紀', '기원전 544',  '서기 = 불기 − 544',  '부처 열반 기준'],
-                  ['광무',    '光武', '1897',        '서기 = 광무 + 1896', '대한제국 1897~1907'],
-                  ['융희',    '隆熙', '1907',        '서기 = 융희 + 1906', '대한제국 1907~1910'],
-                  ['황기',    '皇紀', '기원전 660',  '서기 = 황기 − 660',  '일본 초대 천황'],
-                  ['메이지',  '明治', '1868',        '서기 = 메이지 + 1867','1868~1912'],
-                  ['다이쇼',  '大正', '1912',        '서기 = 다이쇼 + 1911','1912~1926'],
-                  ['쇼와',    '昭和', '1926',        '서기 = 쇼와 + 1925', '1926~1989'],
-                  ['헤이세이','平成', '1989',        '서기 = 헤이세이 + 1988','1989~2019'],
-                  ['레이와',  '令和', '2019',        '서기 = 레이와 + 2018','2019~현재'],
-                  ['민국',    '民國', '1912',        '서기 = 민국 + 1911', '중화민국 — 대만 현행'],
-                ].map((row, i) => (
+                {FORMULA_ROWS.map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 10px', fontWeight: 600, color: 'var(--text)' }}>{row[0]}</td>
                     <td style={{ padding: '9px 10px', color: 'var(--muted)', fontFamily: 'serif' }}>{row[1]}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{row[2]}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', fontSize: '12px' }}>{row[3]}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--muted)', fontSize: '12px' }}>{row[4]}</td>
+                    <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', fontSize: '13px' }}>{row[3]}</td>
+                    <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{row[4]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -175,7 +148,7 @@ export default function HistoryEraPage() {
             태조(개국)·세조·중종·인조(반정)는 예외로 즉위한 해가 곧 원년입니다.
           </p>
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['대수','왕명','재위 (서기)','원년 (1년)','주요 사건'].map((h, i) => (
@@ -184,12 +157,12 @@ export default function HistoryEraPage() {
                 </tr>
               </thead>
               <tbody>
-                {JOSEON_TABLE.map((k, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                {JOSEON_KINGS.map((k, i) => (
+                  <tr key={k.num} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '7px 10px', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{k.num}대</td>
                     <td style={{ padding: '7px 10px', fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.name}</td>
-                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.acc}~{k.e}</td>
-                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{k.won}</td>
+                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.accAD}~{k.endAD}</td>
+                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{k.wonAD}</td>
                     <td style={{ padding: '7px 10px', color: 'var(--muted)' }}>{k.event}</td>
                   </tr>
                 ))}
@@ -212,7 +185,7 @@ export default function HistoryEraPage() {
             <Link href="/tools/date/lunar" style={{ color: 'var(--accent)', fontWeight: 600 }}>양력 음력 변환기</Link>에서 자세히 다룹니다.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cat-date) 20%, transparent)', borderRadius: 'var(--radius-m)', padding: '16px 18px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--cat-date)', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '8px' }}>간지 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--cat-date-ink)', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '8px' }}>간지 공식</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', fontWeight: 700, color: 'var(--text)', lineHeight: 1.7 }}>
               천간 = ((서기년 − 4) mod 10 + 10) mod 10<br />
               지지 = ((서기년 − 4) mod 12 + 12) mod 12
@@ -237,14 +210,14 @@ export default function HistoryEraPage() {
               </thead>
               <tbody>
                 {[
-                  { e: '🌳 고조선', p: 'BC 2333 ~ BC 108', ev: '단군 건국 / 위만조선 / 한사군' },
-                  { e: '⚔️ 삼국시대', p: 'BC 57 ~ AD 668', ev: '신라·고구려·백제 건국 / 살수대첩(612)' },
-                  { e: '🏯 통일신라·발해', p: '676 ~ 935', ev: '삼국통일 / 발해 건국(698)' },
-                  { e: '🏰 고려', p: '918 ~ 1392', ev: '왕건 건국 / 귀주대첩(1019) / 무신정변(1170) / 몽골 침입' },
-                  { e: '👑 조선', p: '1392 ~ 1897', ev: '훈민정음(1446) / 임진왜란(1592) / 병자호란(1636)' },
-                  { e: '🏛️ 대한제국', p: '1897 ~ 1910', ev: '대한제국 선포 / 을사늑약(1905) / 경술국치(1910)' },
-                  { e: '🇯🇵 일제강점기', p: '1910 ~ 1945', ev: '3·1 운동(1919) / 윤봉길 의거(1932) / 광복(1945)' },
-                  { e: '🇰🇷 대한민국', p: '1948 ~ 현재', ev: '정부 수립 / 6·25(1950) / 6월 항쟁(1987) / 월드컵(2002)' },
+                  { e: '고조선', p: 'BC 2333 ~ BC 108', ev: '단군 건국 / 위만조선 / 한사군' },
+                  { e: '삼국시대', p: 'BC 57 ~ AD 668', ev: '신라·고구려·백제 건국 / 살수대첩(612)' },
+                  { e: '통일신라·발해', p: '676 ~ 935', ev: '삼국통일 / 발해 건국(698)' },
+                  { e: '고려', p: '918 ~ 1392', ev: '왕건 건국 / 귀주대첩(1019) / 무신정변(1170) / 몽골 침입' },
+                  { e: '조선', p: '1392 ~ 1897', ev: '훈민정음(1446) / 임진왜란(1592) / 병자호란(1636)' },
+                  { e: '대한제국', p: '1897 ~ 1910', ev: '대한제국 선포 / 을사늑약(1905) / 경술국치(1910)' },
+                  { e: '일제강점기', p: '1910 ~ 1945', ev: '3·1 운동(1919) / 윤봉길 의거(1932) / 광복(1945)' },
+                  { e: '대한민국', p: '1948 ~ 현재', ev: '정부 수립 / 6·25(1950) / 6월 항쟁(1987) / 월드컵(2002)' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{r.e}</td>
@@ -270,9 +243,9 @@ export default function HistoryEraPage() {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500 }}>서기</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--success)',     fontWeight: 600 }}>🇰🇷 한국</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--cat-health)',     fontWeight: 600 }}>🇯🇵 일본</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--cat-sports)',     fontWeight: 600 }}>🇨🇳 중국</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--success)',     fontWeight: 600 }}>한국</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--cat-health)',     fontWeight: 600 }}>일본</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--cat-sports)',     fontWeight: 600 }}>중국(명·청·중화민국)</th>
                 </tr>
               </thead>
               <tbody>
@@ -281,15 +254,15 @@ export default function HistoryEraPage() {
                   { ad: '1636', kr: '조선 인조 14년 (병자호란)', jp: '간에이 13년',      cn: '명 숭정 9년·청 숭덕 1년' },
                   { ad: '1894', kr: '조선 고종 31년 (갑오개혁)', jp: '메이지 27년 (청일전쟁)', cn: '청 광서 20년' },
                   { ad: '1910', kr: '대한제국 융희 4년 (경술국치)', jp: '메이지 43년',       cn: '청 선통 2년' },
-                  { ad: '1919', kr: '대한민국 임시정부 (3·1 운동)', jp: '다이쇼 8년',       cn: '민국 8년' },
+                  { ad: '1919', kr: '대한민국 1년 — 임시정부 기년 (3·1 운동)', jp: '다이쇼 8년',       cn: '민국 8년' },
                   { ad: '1945', kr: '광복 (8·15)',                jp: '쇼와 20년 (패전)',   cn: '민국 34년' },
                   { ad: '2026', kr: '서기 2026년 (단기 4359)',     jp: '레이와 8년',         cn: '민국 115년 (대만)' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.ad}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 12 }}>{r.kr}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.jp}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.cn}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontSize: 13 }}>{r.kr}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.jp}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.cn}</td>
                   </tr>
                 ))}
               </tbody>
@@ -328,7 +301,8 @@ export default function HistoryEraPage() {
                   { y: '1905',    ev: '을사늑약',                  era: '대한제국 광무 9년' },
                   { y: '1910',    ev: '경술국치',                  era: '대한제국 융희 4년' },
                   { y: '1919',    ev: '3·1 운동·임시정부 수립',    era: '대한민국 원년 (임시정부 연호)' },
-                  { y: '1945',    ev: '광복 (8·15)',               era: '단기 4278년' },
+                  // 단기는 1948-09-25 「연호에 관한 법률」부터 공용 연호(아래 본문) — 1945년은 일본 쇼와 20년, 임시정부 기년으로 대한민국 27년(1918 + 27)
+                  { y: '1945',    ev: '광복 (8·15)',               era: '쇼와 20년 · 임시정부 대한민국 27년' },
                   { y: '1948',    ev: '대한민국 정부 수립',         era: '대한민국 30년 (관보 1호)·단기 4281년' },
                   { y: '1950',    ev: '6·25 전쟁 발발',            era: '단기 4283년' },
                   { y: '1960',    ev: '4·19 혁명',                 era: '단기 4293년' },
@@ -338,7 +312,7 @@ export default function HistoryEraPage() {
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '8px 12px', textAlign: 'right', color: 'var(--cat-date)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.y}</td>
                     <td style={{ padding: '8px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.ev}</td>
-                    <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 12 }}>{r.era}</td>
+                    <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.era}</td>
                   </tr>
                 ))}
               </tbody>
@@ -353,21 +327,23 @@ export default function HistoryEraPage() {
             오늘날 공식 문서의 기준은 서기지만, 처음부터 그랬던 것은 아닙니다. 정부 수립 직후인 1948년 9월 「연호에 관한 법률」이 <strong>단기를 대한민국의 공용 연호</strong>로 정했고,
             1961년 말 법률을 바꿔 <strong>1962년 1월 1일부터 서력기원(서기)</strong>을 공용 연호로 삼았습니다.
             그래서 1948~1961년의 관보·신문·호적·토지 서류에는 「단기 4283년」처럼 적힌 경우가 많고, 여기서 2333을 빼면 서기 1950년이 됩니다.
+            {/* 출처: historyEraData.ts ERAS 주석 — 건양(한국민족문화대백과), 임시정부 기년·관보 제1호(1948-09-01) */}
+            그보다 앞서 1896~1897년에는 건양, 1897~1910년에는 대한제국의 광무·융희 연호를 썼고, 임시정부는 1919년을 대한민국 1년으로 세었습니다
+            (정부 수립 직후 관보 제1호의 날짜도 「대한민국 30년」).
             옛 서류의 연도를 읽을 때는 먼저 어떤 기년법인지부터 확인하세요 — 상황별 쓰임은 아래와 같습니다.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
             {[
-              { e: '🌐', t: '서기 (표준)', d: '학교·관공서·일반 모든 공식 문서. 한국 표준.' },
-              { e: '☸️', t: '불기', d: '사찰·법회·경전·불교 기념일 (석가모니 열반 BC 544 기준)' },
-              { e: '🌳', t: '단기', d: '1948~1961년 공용 연호. 지금은 대종교·개천절 행사 등에서 사용 (단군 BC 2333 기준)' },
-              { e: '💍', t: '서기 + 간지', d: '결혼식·택일·돌잔치·환갑 등 전통 행사 (예: 갑진년)' },
-              { e: '⚱️', t: '간지·연호', d: '제사·전통 행사·서예 작품 (예: 갑진년 봄)' },
-              { e: '🎂', t: '띠', d: '돌·생일·궁합·인연 (12지지 기반 — (서기 − 4)를 12로 나눈 나머지가 띠 순번)' },
+              { t: '서기 (표준)', d: '학교·관공서·일반 모든 공식 문서. 한국 표준.' },
+              { t: '불기', d: '사찰·법회·경전·불교 기념일 (석가모니 열반 BC 544 기준)' },
+              { t: '단기', d: '1948~1961년 공용 연호. 지금은 대종교·개천절 행사 등에서 사용 (단군 BC 2333 기준)' },
+              { t: '서기 + 간지', d: '결혼식·택일·돌잔치·환갑 등 전통 행사 (예: 갑진년)' },
+              { t: '간지·연호', d: '제사·전통 행사·서예 작품 (예: 갑진년 봄)' },
+              { t: '띠', d: '돌·생일·궁합·인연 (12지지 기반 — (서기 − 4)를 12로 나눈 나머지가 띠 순번)' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '20px', marginBottom: '4px' }}>{m.e}</p>
-                <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--cat-date)', marginBottom: '6px' }}>{m.t}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
+                <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--cat-date-ink)', marginBottom: '6px' }}>{m.t}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.d}</p>
               </div>
             ))}
           </div>
@@ -422,32 +398,15 @@ export default function HistoryEraPage() {
           음력·양력 경계(연말~연초)의 사건은 실제 날짜에 따라 서기 연도가 ±1년 다를 수 있습니다.
         </Disclaimer>
 
-        {/* ── 5. 함께 쓰면 좋은 도구 ── */}
-        <div>
-          <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-            {[
-              { href: '/tools/date/age',     icon: '🎂', name: '만 나이 계산기',     desc: '2023 만 나이 통일법 기준' },
-              { href: '/tools/date/dday',    icon: '📅', name: 'D-day 계산기',       desc: '역사적 D-day·기념일' },
-              { href: '/tools/life/zodiac',  icon: '🐯', name: '띠·별자리 계산기',   desc: '간지·띠·궁합 시너지' },
-              { href: '/tools/date/lunar',   icon: '🌙', name: '음양력 변환기',       desc: '정확한 음양력·세시풍속' },
-              { href: '/tools/date/military',icon: '🎖️', name: '군 전역일 계산기',   desc: '전역일·복무율 계산' },
-              { href: '/tools/life/drake',   icon: '👽', name: '드레이크 방정식',     desc: '단군~현재 시간 스케일 비교' },
-            ].map(t => (
-              <Link key={t.href} href={t.href} style={{
-                display: 'flex', alignItems: 'center', gap: '12px',
-                background: 'var(--bg2)', border: '1px solid var(--border)',
-                borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
-              }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        {/* ── 관련 도구 — 앞 3개가 결과 아래 '이어서 해 볼 계산' ── */}
+        <RelatedTools items={[
+          { href: '/tools/date/age', desc: '만 나이 통일법 기준 나이' },
+          { href: '/tools/date/dday', desc: '역사적 날짜·기념일까지 D-day' },
+          { href: '/tools/life/zodiac', desc: '간지·띠·두 사람 궁합' },
+          { href: '/tools/date/lunar', desc: '양력·음력 변환과 그날의 간지' },
+          { href: '/tools/date/military', desc: '입대일 기준 전역일·복무율' },
+          { href: '/tools/life/drake', desc: '문명이 이어지는 시간(L)으로 외계 문명 수 추정' },
+        ]} />
 
       </div>
     </ToolPage>

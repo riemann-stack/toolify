@@ -11,13 +11,14 @@ import {
   splitDietExercise, exerciseTimeFor, calcMacros,
   bmiCategoryName, todayISO, formatDateKo, addDays,
 } from './weightLossUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'plan' | 'split' | 'date'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'plan',    name: '식단 조절',   icon: '' },
-  { id: 'split',   name: '식단+운동',   icon: '' },
-  { id: 'date',    name: '목표일 기준', icon: '' },
+const TABS: { id: Tab; name: string; }[] = [
+  { id: 'plan',    name: '식단 조절' },
+  { id: 'split',   name: '식단+운동' },
+  { id: 'date',    name: '목표일 기준' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -34,10 +35,10 @@ const SEVERITY_CLASS: Record<Severity, string> = {
 }
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-  safe: '🟢 안전',
-  caution: '🟡 주의',
-  warning: '🟠 경고',
-  danger: '🔴 위험',
+  safe: '안전',
+  caution: '주의',
+  warning: '경고',
+  danger: '위험',
 }
 
 const fmt = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -72,6 +73,7 @@ export default function WeightLossClient() {
 
   /* 탭 1: 감량 계획 */
   const [speedId, setSpeedId] = useState('slow')
+  const selectedSpeed = SAFE_SPEEDS.find(sp => sp.id === speedId)
   const plateauMode: PlateauMode = 'realistic'
 
   const plan = useMemo(() => {
@@ -203,83 +205,164 @@ export default function WeightLossClient() {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }}>{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
 
-      {/* 공통 입력 — Row 1: 4열 (현재·목표·키·나이) */}
-      <div className={styles.fieldRow4}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-weight">현재 체중</label>
-          <div className={styles.inputRow}>
-            <input id="weightloss-weight" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="70" value={currentWeight} onChange={e => setCurrentWeight(e.target.value)} />
-            <span className={styles.unit}>kg</span>
+      {/* 입력 카드 한 장 — 1줄 4칸(현재·목표·키·나이) → 성별·TDEE·시작일 → 탭별 구역(감량 속도 / 식단·운동 비율 / 목표 날짜) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.statRow}>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="weightloss-weight">현재 체중</label>
+            <div className={styles.inputRow}>
+              <input id="weightloss-weight" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="70" value={currentWeight} onChange={e => setCurrentWeight(e.target.value)} />
+              <span className={styles.unit}>kg</span>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="weightloss-weight-2">목표 체중</label>
+            <div className={styles.inputRow}>
+              <input id="weightloss-weight-2" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="63" value={targetWeight} onChange={e => setTargetWeight(e.target.value)} />
+              <span className={styles.unit}>kg</span>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="weightloss-height">키</label>
+            <div className={styles.inputRow}>
+              <input id="weightloss-height" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder="170" value={height} onChange={e => setHeight(e.target.value)} />
+              <span className={styles.unit}>cm</span>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="weightloss-age">나이</label>
+            <div className={styles.inputRow}>
+              <input id="weightloss-age" className={styles.numInput} type="number" inputMode="numeric"
+                placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
+              <span className={styles.unit}>세</span>
+            </div>
           </div>
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-weight-2">목표 체중</label>
-          <div className={styles.inputRow}>
-            <input id="weightloss-weight-2" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="63" value={targetWeight} onChange={e => setTargetWeight(e.target.value)} />
-            <span className={styles.unit}>kg</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-height">키</label>
-          <div className={styles.inputRow}>
-            <input id="weightloss-height" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder="170" value={height} onChange={e => setHeight(e.target.value)} />
-            <span className={styles.unit}>cm</span>
-          </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-age">나이</label>
-          <div className={styles.inputRow}>
-            <input id="weightloss-age" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
-            <span className={styles.unit}>세</span>
-          </div>
-        </div>
-      </div>
 
-      {/* Row 2: 3열 (성별·TDEE·시작일) */}
-      <div className={styles.fieldRow3}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel}>성별</label>
-          <div className={styles.toggleRow} role="group" aria-label="성별">
-            <button type="button" aria-label="남성" aria-pressed={gender === 'male'}
-              className={`${styles.toggleBtn} ${gender === 'male' ? styles.toggleActive : ''}`}
-              onClick={() => setGender('male')}>♂</button>
-            <button type="button" aria-label="여성" aria-pressed={gender === 'female'}
-              className={`${styles.toggleBtn} ${gender === 'female' ? styles.toggleActive : ''}`}
-              onClick={() => setGender('female')}>♀</button>
+        <div className={`${styles.sec} ${styles.statRow2}`}>
+          <div className={styles.statCell}>
+            <span className={styles.statLabel} id="weightloss-gender-label">성별</span>
+            <div className={`${styles.toggleRow} ${styles.genderRow}`} role="group" aria-labelledby="weightloss-gender-label">
+              <button type="button" aria-label="남성" aria-pressed={gender === 'male'}
+                className={`${styles.toggleBtn} ${gender === 'male' ? styles.toggleActive : ''}`}
+                onClick={() => setGender('male')}>♂</button>
+              <button type="button" aria-label="여성" aria-pressed={gender === 'female'}
+                className={`${styles.toggleBtn} ${gender === 'female' ? styles.toggleActive : ''}`}
+                onClick={() => setGender('female')}>♀</button>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <div className={styles.statHead}>
+              <label className={styles.statLabel} htmlFor="weightloss-tdee-bmr">TDEE</label>
+              <a href="/tools/health/bmr" className={styles.bmrLink}>BMR 계산기로 계산하기 →</a>
+            </div>
+            <div className={styles.inputRow}>
+              <input id="weightloss-tdee-bmr" className={styles.numInput} type="number" inputMode="numeric"
+                placeholder="2200" value={tdee} onChange={e => setTdee(e.target.value)} />
+              <span className={styles.unit}>kcal</span>
+            </div>
+          </div>
+          <div className={`${styles.statCell} ${styles.dateCell}`}>
+            <label className={styles.statLabel} htmlFor="weightloss-start">시작일</label>
+            <input id="weightloss-start" className={styles.dateInput} type="date"
+              value={startDate} onChange={e => setStartDate(e.target.value)} />
           </div>
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-tdee-bmr">
-            <span>TDEE</span>
-            <a href="/tools/health/bmr" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'underline', textTransform: 'none', letterSpacing: 0, fontWeight: 400, display: 'block', marginTop: 2 }}>
-              BMR 계산기로 계산하기 →
-            </a>
-          </label>
-          <div className={styles.inputRow}>
-            <input id="weightloss-tdee-bmr" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="2200" value={tdee} onChange={e => setTdee(e.target.value)} />
-            <span className={styles.unit}>kcal</span>
+
+        {/* 탭 1: 감량 속도 — 한 줄 칩(왼쪽 띠 = 안전도 색) + 고른 속도 한 줄 */}
+        {tab === 'plan' && plan && !teenWarn && !impossible && (
+          <div className={styles.sec}>
+            <span className={styles.secLabel} id="weightloss-speed-label">감량 속도 선택</span>
+            <div className={styles.speedGrid} role="group" aria-labelledby="weightloss-speed-label">
+              {SAFE_SPEEDS.map(sp => (
+                <button key={sp.id} type="button" aria-pressed={speedId === sp.id}
+                  className={`${styles.speedChip} ${speedId === sp.id ? styles.speedChipActive : ''}`}
+                  style={{ borderLeftColor: sp.color }}
+                  onClick={() => setSpeedId(sp.id)}>
+                  {sp.name}
+                </button>
+              ))}
+            </div>
+            {selectedSpeed && (
+              <p className={styles.selLine}>
+                <b>{selectedSpeed.name}{selectedSpeed.stars > 0 && ` ${'★'.repeat(selectedSpeed.stars)}`}</b> · {selectedSpeed.desc}
+              </p>
+            )}
           </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="weightloss-start">시작일</label>
-          <input id="weightloss-start" className={styles.dateInput} type="date"
-            value={startDate} onChange={e => setStartDate(e.target.value)} />
-        </div>
+        )}
+
+        {/* 탭 2: 식단 비율·운동 횟수 — 지금 값은 구역 머리 오른쪽 */}
+        {tab === 'split' && plan && split && !teenWarn && !impossible && (
+          <>
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>식단 비율</span>
+                <span className={styles.secValue}>식단 {dietPortionPct}% / 운동 {100 - dietPortionPct}%</span>
+              </div>
+              <input className={styles.slider} type="range"
+                min="0" max="100" step="10"
+                aria-label="식단 비율" aria-valuetext={`식단 ${dietPortionPct}% / 운동 ${100 - dietPortionPct}%`}
+                value={dietPortionPct} onChange={e => setDietPortionPct(parseInt(e.target.value, 10))} />
+              <div className={styles.optionRow4} style={{ marginTop: 8 }}>
+                {[
+                  { v: 100, label: '식단 100%' },
+                  { v: 60,  label: '식단 60%' },
+                  { v: 50,  label: '균등 50%' },
+                  { v: 0,   label: '운동 100%' },
+                ].map(o => (
+                  <button key={o.v} type="button" aria-pressed={dietPortionPct === o.v}
+                    className={`${styles.optionBtn} ${dietPortionPct === o.v ? styles.optionActive : ''}`}
+                    onClick={() => setDietPortionPct(o.v)}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>주간 운동 횟수</span>
+                <span className={styles.secValue}>{exerciseFreq}회</span>
+              </div>
+              <input className={styles.slider} type="range"
+                min="0" max="7" step="1"
+                aria-label="주간 운동 횟수" aria-valuetext={`주 ${exerciseFreq}회`}
+                value={exerciseFreq} onChange={e => setExerciseFreq(parseInt(e.target.value, 10))} />
+            </div>
+          </>
+        )}
+
+        {/* 탭 3: 목표 날짜 — 라벨 옆 칸 + 빠른 선택 4칸 한 줄 */}
+        {tab === 'date' && inputValid && !teenWarn && (
+          <div className={styles.sec}>
+            <div className={styles.dateLine}>
+              <label className={styles.statLabel} htmlFor="weightloss-date">목표 날짜</label>
+              <input id="weightloss-date" className={styles.dateInput} type="date"
+                value={targetDate} onChange={e => setTargetDate(e.target.value)} />
+            </div>
+            <div className={styles.quickRow}>
+              {[28, 56, 84, 112].map(days => (
+                <button key={days} type="button"
+                  className={styles.optionBtn}
+                  onClick={() => setTargetDate(addDays(startDate, days))}>
+                  +{days / 7}주
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {teenWarn && (
         <div className={styles.criticalBox}>
-          🔴 <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기에는 체중 감량보다 균형 잡힌 영양 섭취가 우선입니다.
+          <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기에는 체중 감량보다 균형 잡힌 영양 섭취가 우선입니다.
           <strong> 감량 계획·목표 칼로리·그래프는 표시하지 않습니다.</strong> 식단·체중 목표는 소아청소년과 전문의와 상담하세요.
         </div>
       )}
@@ -301,7 +384,7 @@ export default function WeightLossClient() {
       {/* 계산 불가 안내 (목표 섭취 ≤ 0) — plan·split 탭 공통 */}
       {plan && !teenWarn && impossible && tab !== 'date' && (
         <div className={styles.criticalBox}>
-          🔴 <strong>계산 불가</strong> — 선택한 감량 속도의 하루 적자({fmt(plan.dailyDeficit)}kcal)가 TDEE({fmt(td)}kcal)를 초과해 <strong>목표 섭취 칼로리가 0 이하</strong>가 됩니다. 물리적으로 불가능한 계획이므로, 더 느린 감량 속도를 선택하거나 TDEE를 확인하세요.
+          <strong>계산 불가</strong> — 선택한 감량 속도의 하루 적자({fmt(plan.dailyDeficit)}kcal)가 TDEE({fmt(td)}kcal)를 초과해 <strong>목표 섭취 칼로리가 0 이하</strong>가 됩니다. 물리적으로 불가능한 계획이므로, 더 느린 감량 속도를 선택하거나 TDEE를 확인하세요.
           <button type="button" className={styles.copyBtn} style={{ marginTop: 10 }}
             onClick={() => setSpeedId('slow')}>
             안정 감량(0.5%/주)으로 변경
@@ -312,44 +395,26 @@ export default function WeightLossClient() {
       {/* ──────── 탭 1: 감량 계획 ──────── */}
       {tab === 'plan' && plan && !teenWarn && !impossible && (
         <>
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>감량 속도 선택</label>
-            <div className={styles.speedList}>
-              {SAFE_SPEEDS.map(s => (
-                <button key={s.id} type="button" aria-pressed={speedId === s.id}
-                  className={`${styles.speedCard} ${speedId === s.id ? styles.speedCardActive : ''}`}
-                  style={{ borderLeftColor: s.color }}
-                  onClick={() => setSpeedId(s.id)}>
-                  <div>
-                    <h3>{s.name} {'★'.repeat(s.stars)}</h3>
-                    <p>{s.desc}</p>
-                  </div>
-                  <div className={styles.speedPercent} style={{ color: s.color }}>
-                    {s.percentPerWeek}<small>%/주</small>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* 히어로 */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>감량 계획</div>
-            <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
-              <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
-              <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>감량 계획</div>
+              <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
+                <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
+                <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
+              </div>
+              <div className={styles.heroSub}>
+                <span className={styles.nw}>주당 {fmt1(plan.weeklyLossKg)}kg</span> · <span className={styles.nw}>하루 적자 {fmt(plan.dailyDeficit)}kcal</span> · <span className={styles.nw}>목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일</span>
+              </div>
+              <div className={styles.heroDate}>종료일: {formatDateKo(plan.endDate)}</div>
+              <div style={{ marginTop: 12 }}>
+                <span className={`${styles.severityBadge} ${SEVERITY_CLASS[plan.safety.severity]}`}>
+                  {SEVERITY_LABEL[plan.safety.severity]}
+                </span>
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              주당 {fmt1(plan.weeklyLossKg)}kg · 하루 적자 {fmt(plan.dailyDeficit)}kcal · 목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일
-            </div>
-            <div className={styles.heroDate}>종료일: {formatDateKo(plan.endDate)}</div>
-            <div style={{ marginTop: 12 }}>
-              <span className={`${styles.severityBadge} ${SEVERITY_CLASS[plan.safety.severity]}`}>
-                {SEVERITY_LABEL[plan.safety.severity]}
-              </span>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* BMI 체크 */}
           <div className={styles.card}>
@@ -369,7 +434,7 @@ export default function WeightLossClient() {
             </div>
             {targetBMICat.isUnder && (
               <div className={styles.warnBox} style={{ marginTop: 10 }}>
-                ⚠️ <strong>목표 BMI {plan.targetBMI.toFixed(1)}은 저체중 범위</strong>입니다. 건강상 권장하지 않습니다 — 정상 범위(18.5~22.9) 목표를 권장합니다.
+                <strong>목표 BMI {plan.targetBMI.toFixed(1)}은 저체중 범위</strong>입니다. 건강상 권장하지 않습니다 — 정상 범위(18.5~22.9) 목표를 권장합니다.
               </div>
             )}
           </div>
@@ -377,12 +442,12 @@ export default function WeightLossClient() {
           {/* 안전 경고 */}
           {plan.safety.warnings.length > 0 && (
             <div className={plan.safety.severity === 'danger' ? styles.criticalBox : styles.warnBox}>
-              <strong>{plan.safety.severity === 'danger' ? '🔴 위험' : '⚠️ 안전 경고'}</strong>
+              <strong>{plan.safety.severity === 'danger' ? '위험' : '안전 경고'}</strong>
               <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                 {plan.safety.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
               </ul>
               <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
+                체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
               </p>
               {(plan.safety.severity === 'danger' || plan.safety.severity === 'warning') && (
                 <button type="button" className={styles.copyBtn} style={{ marginTop: 8 }}
@@ -555,19 +620,19 @@ export default function WeightLossClient() {
                   <span>매크로</span><span>g</span><span>kcal</span><span>%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--accent)' }}>
-                  <span>🥩 단백질 ({proteinTarget.gPerKg}g/kg)</span>
+                  <span>단백질 ({proteinTarget.gPerKg}g/kg)</span>
                   <span>{macros.protein.g}g</span>
                   <span>{fmt(macros.protein.kcal)}</span>
                   <span>{macros.protein.percent}%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--yellow-700)' }}>
-                  <span>🥑 지방 ({macros.adjusted ? Math.min(fatRatio, 20) : fatRatio}%)</span>
+                  <span>지방 ({macros.adjusted ? Math.min(fatRatio, 20) : fatRatio}%)</span>
                   <span>{macros.fat.g}g</span>
                   <span>{fmt(macros.fat.kcal)}</span>
                   <span>{macros.fat.percent}%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--orange-600)' }}>
-                  <span>🍚 탄수화물</span>
+                  <span>탄수화물</span>
                   <span>{macros.carb.g}g</span>
                   <span>{fmt(macros.carb.kcal)}</span>
                   <span>{macros.carb.percent}%</span>
@@ -575,11 +640,11 @@ export default function WeightLossClient() {
               </div>
               {macros.adjusted && (
                 <div className={styles.warnBox} style={{ marginTop: 8 }}>
-                  ⚠️ 목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
+                  목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
                 </div>
               )}
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                💡 단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
+                단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
               </p>
             </div>
           )}
@@ -597,34 +662,16 @@ export default function WeightLossClient() {
       {/* ──────── 탭 3: 목표일 역산 ──────── */}
       {tab === 'date' && inputValid && !teenWarn && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>목표일 역산</strong> — &lsquo;8주 안에 4kg 빼려면 하루 얼마나 적자가 필요할까?&rsquo; — 목표 날짜를 입력하면 필요 적자와 안전도를 자동 검증합니다.
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="weightloss-date">목표 날짜</label>
-            <input id="weightloss-date" className={styles.dateInput} type="date"
-              value={targetDate} onChange={e => setTargetDate(e.target.value)} />
-            <div className={styles.optionRow4} style={{ marginTop: 8 }}>
-              {[28, 56, 84, 112].map(days => (
-                <button key={days} type="button"
-                  className={styles.optionBtn}
-                  onClick={() => setTargetDate(addDays(startDate, days))}>
-                  +{days / 7}주
-                </button>
-              ))}
-            </div>
-          </div>
-
           {targetDateResult && (
             <>
-              <div className={`${styles.hero} ui-receipt`}>
+              <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>{targetDateResult.totalWeeks.toFixed(1)}주 안에 {fmt1(cw - tw)}kg 감량</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
                   <RollingNumber value={fmt(targetDateResult.dailyDeficit)} /><span className={styles.heroNumUnit}>kcal/일</span>
                 </div>
                 <div className={styles.heroSub}>
-                  주당 {fmt1(targetDateResult.weeklyLossKg)}kg ({targetDateResult.weeklyLossPercent}%) · 목표 섭취 {fmt(targetDateResult.targetDailyCalories)}kcal/일
+                  <span className={styles.nw}>주당 {fmt1(targetDateResult.weeklyLossKg)}kg ({targetDateResult.weeklyLossPercent}%)</span> · <span className={styles.nw}>목표 섭취 {fmt(targetDateResult.targetDailyCalories)}kcal/일</span>
                 </div>
                 <div className={styles.heroDate}>{formatDateKo(targetDate)}</div>
                 <div style={{ marginTop: 12 }}>
@@ -633,22 +680,23 @@ export default function WeightLossClient() {
                     targetDateResult.feasibility === 'caution' ? styles.severityCaution :
                     targetDateResult.feasibility === 'aggressive' ? styles.severityWarning : styles.severityDanger
                   }`}>
-                    {targetDateResult.feasibility === 'safe' && '🟢 안전'}
-                    {targetDateResult.feasibility === 'caution' && '🟡 주의'}
-                    {targetDateResult.feasibility === 'aggressive' && '🟠 적극'}
-                    {targetDateResult.feasibility === 'dangerous' && '🔴 위험'}
+                    {targetDateResult.feasibility === 'safe' && '안전'}
+                    {targetDateResult.feasibility === 'caution' && '주의'}
+                    {targetDateResult.feasibility === 'aggressive' && '적극'}
+                    {targetDateResult.feasibility === 'dangerous' && '위험'}
                   </span>
                 </div>
               </div>
+              </ResultBand>
 
               {targetDateResult.warnings.length > 0 && (
                 <div className={targetDateResult.feasibility === 'dangerous' ? styles.criticalBox : styles.warnBox}>
-                  <strong>{targetDateResult.feasibility === 'dangerous' ? '🔴 위험 — 권장 한도 초과' : '⚠️ 안전 경고'}</strong>
+                  <strong>{targetDateResult.feasibility === 'dangerous' ? '위험 — 권장 한도 초과' : '안전 경고'}</strong>
                   <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                     {targetDateResult.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
                   </ul>
                   <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                    💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
+                    체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
                   </p>
                 </div>
               )}
@@ -674,10 +722,10 @@ export default function WeightLossClient() {
                           <small>약 {(alt.weeks / 4.33).toFixed(1)}개월</small>
                         </div>
                         <span className={styles.altPercent} style={{ color }}>
-                          {alt.feasibility === 'safe' && '🟢 안전'}
-                          {alt.feasibility === 'caution' && '🟡 주의'}
-                          {alt.feasibility === 'aggressive' && '🟠 적극'}
-                          {alt.feasibility === 'dangerous' && '🔴 위험'}
+                          {alt.feasibility === 'safe' && '안전'}
+                          {alt.feasibility === 'caution' && '주의'}
+                          {alt.feasibility === 'aggressive' && '적극'}
+                          {alt.feasibility === 'dangerous' && '위험'}
                           {alt.isRecommended && ' ★'}
                         </span>
                         <span className={styles.altPercent}>주 {alt.weeklyLossPercent}%</span>
@@ -687,68 +735,35 @@ export default function WeightLossClient() {
                   })}
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-                  💡 대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
+                  대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
                 </p>
               </div>
             </>
           )}
+
+          {/* 탭 설명 — 입력과 결과 사이에서 탭 끝으로(문구 그대로) */}
+          <div className={styles.disclaimer}>
+            <strong>목표일 역산</strong> — &lsquo;8주 안에 4kg 빼려면 하루 얼마나 적자가 필요할까?&rsquo; — 목표 날짜를 입력하면 필요 적자와 안전도를 자동 검증합니다.
+          </div>
         </>
       )}
 
       {/* ──────── 탭 2: 식단·운동 분리 ──────── */}
       {tab === 'split' && plan && split && !teenWarn && !impossible && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>식단 vs 운동</strong> — 칼로리 적자를 어디서 만들지 분배합니다. 추천 분배는 식단 60% + 운동 40% (근손실 방지·지속 가능).
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>식단 비율 — 식단 {dietPortionPct}% / 운동 {100 - dietPortionPct}%</label>
-            <div className={styles.sliderRow}>
-              <input className={styles.slider} type="range"
-                min="0" max="100" step="10"
-                aria-label="식단 비율" aria-valuetext={`식단 ${dietPortionPct}% / 운동 ${100 - dietPortionPct}%`}
-                value={dietPortionPct} onChange={e => setDietPortionPct(parseInt(e.target.value, 10))} />
-              <span className={styles.sliderVal}>{dietPortionPct}%</span>
-            </div>
-            <div className={styles.optionRow4} style={{ marginTop: 8 }}>
-              {[
-                { v: 100, label: '식단 100%' },
-                { v: 60,  label: '식단 60%' },
-                { v: 50,  label: '균등 50%' },
-                { v: 0,   label: '운동 100%' },
-              ].map(o => (
-                <button key={o.v} type="button" aria-pressed={dietPortionPct === o.v}
-                  className={`${styles.optionBtn} ${dietPortionPct === o.v ? styles.optionActive : ''}`}
-                  onClick={() => setDietPortionPct(o.v)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>주간 운동 횟수 — {exerciseFreq}회</label>
-            <div className={styles.sliderRow}>
-              <input className={styles.slider} type="range"
-                min="0" max="7" step="1"
-                aria-label="주간 운동 횟수" aria-valuetext={`주 ${exerciseFreq}회`}
-                value={exerciseFreq} onChange={e => setExerciseFreq(parseInt(e.target.value, 10))} />
-              <span className={styles.sliderVal}>{exerciseFreq}회</span>
-            </div>
-          </div>
-
-          <div className={`${styles.hero} ui-receipt`}>
+          <ResultBand>
+          <div className={`${styles.hero} ui-receipt`} role="status">
             <div className={styles.heroLabel}>분배 결과</div>
             <div className={styles.heroNum} style={{ color: 'var(--orange-600)' }}>
               <RollingNumber value={fmt(split.dietDailyDeficit)} /><span style={{ fontSize: '0.4em', color: 'var(--muted)' }}>+</span><RollingNumber value={fmt(split.exerciseDailyDeficit)} />
               <span className={styles.heroNumUnit}>kcal/일</span>
             </div>
             <div className={styles.heroSub}>
-              하루 식단 적자 <strong style={{ color: 'var(--orange-600)' }}>{fmt(split.dietDailyDeficit)}kcal</strong> + 운동 소모 <strong style={{ color: 'var(--orange-600)' }}>{fmt(split.exerciseDailyDeficit)}kcal</strong>
+              <span className={styles.nw}>하루 식단 적자 <strong style={{ color: 'var(--orange-600)' }}>{fmt(split.dietDailyDeficit)}kcal</strong></span> + <span className={styles.nw}>운동 소모 <strong style={{ color: 'var(--orange-600)' }}>{fmt(split.exerciseDailyDeficit)}kcal</strong></span>
               {exerciseFreq > 0 && <><br />주 {exerciseFreq}회 · 1회당 {fmt(split.perSessionKcal)}kcal 소모</>}
             </div>
           </div>
+          </ResultBand>
 
           {exerciseFreq > 0 && split.perSessionKcal > 0 && (
             <div className={styles.card}>
@@ -757,7 +772,7 @@ export default function WeightLossClient() {
               </label>
               <div className={styles.exerciseTable}>
                 <div className={`${styles.exerciseRow} ${styles.headerRow}`}>
-                  <span></span><span>운동 종류</span><span style={{ textAlign: 'right' }}>METs</span><span style={{ textAlign: 'right' }}>시간</span>
+                  <span>운동 종류</span><span style={{ textAlign: 'right' }}>METs</span><span style={{ textAlign: 'right' }}>시간</span>
                 </div>
                 {EXERCISES
                   .map(e => ({ ...e, time: exerciseTimeFor(split.perSessionKcal, e, cw) }))
@@ -771,7 +786,6 @@ export default function WeightLossClient() {
                       style={selectedExerciseId === e.id ? { borderColor: 'var(--accent)', background: 'var(--accent-dim)' } : {}}
                       onClick={() => setSelectedExerciseId(e.id)}
                       onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setSelectedExerciseId(e.id) } }}>
-                      <span className={styles.exerciseIcon}>{e.icon}</span>
                       <span className={styles.exerciseName}>{e.name}</span>
                       <span className={styles.exerciseMet}>{e.met}</span>
                       <span className={styles.exerciseTime}>약 {e.time.minutes}분</span>
@@ -779,21 +793,26 @@ export default function WeightLossClient() {
                   ))}
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                💡 METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
+                METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
                 실제 소모는 강도·심박·개인차에 따라 ±20% 차이 가능. 스마트워치 데이터 활용 권장.
               </p>
             </div>
           )}
 
+          {/* 탭 설명 — 입력과 결과 사이에서 탭 끝으로(문구 그대로) */}
+          <div className={styles.disclaimer}>
+            <strong>식단 vs 운동</strong> — 칼로리 적자를 어디서 만들지 분배합니다. 추천 분배는 식단 60% + 운동 40% (근손실 방지·지속 가능).
+          </div>
+
           <div className={styles.infoBox}>
-            💡 <strong>식단 + 운동 병행이 가장 안정적</strong> — 식단만(100%): 빠르지만 근손실↑·정체기 빠름 / 운동만(100%): 너무 많은 운동 시간 필요·부상 위험↑ / <strong style={{ color: 'var(--text)' }}>균형(60/40)</strong>: 근육 유지·심혈관 건강·지속 가능.
+            <strong>식단 + 운동 병행이 가장 안정적</strong> — 식단만(100%): 빠르지만 근손실↑·정체기 빠름 / 운동만(100%): 너무 많은 운동 시간 필요·부상 위험↑ / <strong style={{ color: 'var(--text)' }}>균형(60/40)</strong>: 근육 유지·심혈관 건강·지속 가능.
           </div>
         </>
       )}
 
       {/* 면책 강화 */}
       <div className={styles.warnBox}>
-        💛 <strong>건강한 다이어트의 핵심은 &lsquo;빠르게&rsquo;가 아닌 &lsquo;꾸준히&rsquo;.</strong>
+        <strong>건강한 다이어트의 핵심은 &lsquo;빠르게&rsquo;가 아닌 &lsquo;꾸준히&rsquo;.</strong>
         체중 강박·다이어트 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong>1577-0199</strong> · 자살예방 <strong>109</strong> (24시간) · 한국섭식장애협회.
         18세 미만·임산부·만성질환자는 본 도구를 사용하지 마세요.
       </div>

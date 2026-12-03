@@ -17,12 +17,20 @@ import {
   dependentScore,
   bankbookScore,
 } from './housingScoreData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_housing_score_v1'
 
 type HouseStatus = 'none' | 'one_sell' | 'one_keep' | 'multi'
 type MarriedStatus = 'single' | 'married'
 const HOUSE_STATUSES: readonly HouseStatus[] = ['none', 'one_sell', 'one_keep', 'multi']
+/* 주택 보유 상태 — 한 줄 버튼 2×2 + 고른 상태의 설명 한 줄 (예전엔 두 줄 버튼 4개가 한 열, 2026-12) */
+const HOUSE_OPTIONS: readonly { id: HouseStatus; label: string; desc: string }[] = [
+  { id: 'none',     label: '✓ 무주택',        desc: '세대원 전체 무주택' },
+  { id: 'one_sell', label: '1주택 (처분 조건)', desc: '무주택 기간 0점 — 주로 추첨제' },
+  { id: 'one_keep', label: '1주택 (미서약)',   desc: '가점제 X — 추첨제만' },
+  { id: 'multi',    label: '✕ 다주택',        desc: '가점제 X — 추첨제만' },
+]
 const ISO_RE = /^\d{4}-\d{2}-\d{2}$/
 const isIntIn = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
@@ -33,6 +41,13 @@ const RANK_RULES: Record<RankRegion, { years: number; count: number; label: stri
   regulated: { years: 2,   count: 24, label: '규제지역', period: '2년' },
   metro:     { years: 1,   count: 12, label: '수도권',   period: '1년' },
   nonmetro:  { years: 0.5, count: 6,  label: '비수도권', period: '6개월' },
+}
+
+/** 고른 청약 지역의 범위 한 줄 */
+const RANK_REGION_DESC: Record<RankRegion, string> = {
+  regulated: '투기과열지구·청약과열지역 (2025.10.15 이후 서울 전역·경기 12곳 등)',
+  metro: '규제지역이 아닌 수도권',
+  nonmetro: '규제지역이 아닌 비수도권',
 }
 
 /* 기준일(오늘) — SSG·hydration 첫 렌더는 page.tsx가 넘긴 빌드일을 쓰고, 직후 기기 날짜로 다시 렌더 (불일치 방지) */
@@ -189,99 +204,76 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
       <div className={s.card}>
         <div className={s.cardLabel}>1. 신청자 정보</div>
 
-        <div className={s.fieldRow}>
+        {/* 휴대폰: 혼인 상태 한 줄 + 날짜 두 칸 나란히 (예전엔 세 줄, 2026-12) */}
+        <div className={`${s.field} ${s.inlineField}`}>
+          <span className={s.inlineLabel} id="housing-score-married-label">혼인 상태</span>
+          <div className={s.toggleRow} role="group" aria-labelledby="housing-score-married-label">
+            <button
+              type="button"
+              aria-pressed={marriedStatus === 'single'}
+              className={`${s.toggleBtn} ${marriedStatus === 'single' ? s.toggleActive : ''}`}
+              onClick={() => setMarriedStatus('single')}
+            >미혼</button>
+            <button
+              type="button"
+              aria-pressed={marriedStatus === 'married'}
+              className={`${s.toggleBtn} ${marriedStatus === 'married' ? s.toggleActive : ''}`}
+              onClick={() => setMarriedStatus('married')}
+            >기혼</button>
+          </div>
+        </div>
+
+        <div className={`${s.dateRow} ${marriedStatus === 'married' ? s.dateRow2 : ''}`}>
           <div className={s.field}>
             <label htmlFor="housing-score-birth">생년월일</label>
             <input id="housing-score-birth" type="date" className={s.dateInput}
               value={birthDate} max={today}
               onChange={e => setBirthDate(e.target.value)} />
           </div>
-          <div className={s.field}>
-            <label>혼인 상태</label>
-            <div className={s.toggleRow} role="group" aria-label="혼인 상태">
-              <button
-                type="button"
-                aria-pressed={marriedStatus === 'single'}
-                className={`${s.toggleBtn} ${marriedStatus === 'single' ? s.toggleActive : ''}`}
-                onClick={() => setMarriedStatus('single')}
-              >미혼</button>
-              <button
-                type="button"
-                aria-pressed={marriedStatus === 'married'}
-                className={`${s.toggleBtn} ${marriedStatus === 'married' ? s.toggleActive : ''}`}
-                onClick={() => setMarriedStatus('married')}
-              >기혼</button>
+          {marriedStatus === 'married' && (
+            <div className={s.field}>
+              <label htmlFor="housing-score-f2">혼인 신고일</label>
+              <input id="housing-score-f2" type="date" className={s.dateInput}
+                value={marriedDate} max={today}
+                onChange={e => setMarriedDate(e.target.value)} />
             </div>
-          </div>
+          )}
         </div>
-
-        {marriedStatus === 'married' && (
-          <div className={s.field} style={{ marginTop: 10 }}>
-            <label htmlFor="housing-score-f2">혼인 신고일</label>
-            <input id="housing-score-f2" type="date" className={s.dateInput}
-              value={marriedDate} max={today}
-              onChange={e => setMarriedDate(e.target.value)} />
-          </div>
-        )}
       </div>
 
       {/* ─── 2. 무주택 기간 ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>2. 무주택 기간 ({unhomedScore(unhomedYears)}점 / 32점)</div>
 
-        <div className={s.subLabel}>주택 보유 상태</div>
-        <div className={s.statusRow} role="group" aria-label="주택 보유 상태">
-          <button
-            type="button"
-            aria-pressed={houseStatus === 'none'}
-            className={`${s.statusBtn} ${houseStatus === 'none' ? s.statusActive : ''}`}
-            onClick={() => setHouseStatus('none')}
-          >
-            <strong>✅ 무주택</strong>
-            <small>세대원 전체 무주택</small>
-          </button>
-          <button
-            type="button"
-            aria-pressed={houseStatus === 'one_sell'}
-            className={`${s.statusBtn} ${houseStatus === 'one_sell' ? s.statusActive : ''}`}
-            onClick={() => setHouseStatus('one_sell')}
-          >
-            <strong>1주택 (처분 조건)</strong>
-            <small>무주택 기간 0점 — 주로 추첨제</small>
-          </button>
-          <button
-            type="button"
-            aria-pressed={houseStatus === 'one_keep'}
-            className={`${s.statusBtn} ${houseStatus === 'one_keep' ? s.statusActive : ''}`}
-            onClick={() => setHouseStatus('one_keep')}
-          >
-            <strong>1주택 (미서약)</strong>
-            <small>가점제 X — 추첨제만</small>
-          </button>
-          <button
-            type="button"
-            aria-pressed={houseStatus === 'multi'}
-            className={`${s.statusBtn} ${houseStatus === 'multi' ? s.statusActive : ''}`}
-            onClick={() => setHouseStatus('multi')}
-          >
-            <strong>❌ 다주택</strong>
-            <small>가점제 X — 추첨제만</small>
-          </button>
+        <div className={s.subLabel} id="housing-score-house-label">주택 보유 상태</div>
+        <div className={s.statusRow} role="group" aria-labelledby="housing-score-house-label">
+          {HOUSE_OPTIONS.map(o => (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={houseStatus === o.id}
+              className={`${s.statusBtn} ${houseStatus === o.id ? s.statusActive : ''}`}
+              onClick={() => setHouseStatus(o.id)}
+            >
+              {o.label}
+            </button>
+          ))}
         </div>
+        <p className={s.optDesc}>{HOUSE_OPTIONS.find(o => o.id === houseStatus)?.desc}</p>
 
         {houseStatus === 'one_sell' && (
           <p className={s.warnBox}>
-            ⚠️ 입주자모집공고일 현재 주택을 가진 세대는 처분 조건이어도 <strong>무주택 기간 가점이 0점</strong>입니다. 처분 조건은 주로 추첨제 청약 자격과 관련된 제도입니다. 이미 집을 팔았다면 「무주택」을 고르고, 무주택 기간은 처분일부터 다시 셉니다(아래 「직접 보정」 활용).
+            입주자모집공고일 현재 주택을 가진 세대는 처분 조건이어도 <strong>무주택 기간 가점이 0점</strong>입니다. 처분 조건은 주로 추첨제 청약 자격과 관련된 제도입니다. 이미 집을 팔았다면 「무주택」을 고르고, 무주택 기간은 처분일부터 다시 셉니다(아래 「직접 보정」 활용).
           </p>
         )}
         {houseStatus === 'one_keep' && (
           <p className={s.warnBox}>
-            ⚠️ 처분서약을 하지 않은 1주택자는 <strong>가점제 청약 대상이 아닙니다</strong> — 민영 추첨제로만 신청 가능. 1주택자는 처분 조건을 걸어도 <strong>무주택 기간 가점이 0점</strong>이며, 처분 조건은 주로 추첨제 청약 자격과 관련됩니다.
+            처분서약을 하지 않은 1주택자는 <strong>가점제 청약 대상이 아닙니다</strong> — 민영 추첨제로만 신청 가능. 1주택자는 처분 조건을 걸어도 <strong>무주택 기간 가점이 0점</strong>이며, 처분 조건은 주로 추첨제 청약 자격과 관련됩니다.
           </p>
         )}
         {houseStatus === 'multi' && (
           <p className={s.warnBox}>
-            ⚠️ 다주택자는 가점제 적용 X — 추첨제 (민영 분양) 또는 매도 후 무주택자 전환 필요.
+            다주택자는 가점제 적용 X — 추첨제 (민영 분양) 또는 매도 후 무주택자 전환 필요.
           </p>
         )}
 
@@ -304,7 +296,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
                   disabled={unhomedYears === null}
                   onChange={e => setOverrideUnhomedYears(e.target.checked ? Math.round((unhomedYears ?? 0) * 10) / 10 : null)}
                 />
-                <span>직접 보정 (과거 주택을 처분한 경우 처분일 기준 등)</span>
+                <span>직접 보정 <small className={s.inlineSub}>과거 주택을 처분했다면 처분일 기준 등</small></span>
               </label>
               {overrideUnhomedYears !== null && unhomedYears !== null && (
                 <div className={s.sliderRow}>
@@ -326,9 +318,12 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
 
       {/* ─── 3. 부양가족 ─── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>3. 부양가족 ({dependentScore(dependentCount)}점 / 35점)</div>
+        <div className={s.cardHead}>
+          <span className={s.cardLabel}>3. 부양가족 ({dependentScore(dependentCount)}점 / 35점)</span>
+          <span className={s.cardHeadVal}>총 <strong>{dependentCount}명</strong></span>
+        </div>
 
-        <p className={s.cardHint}>본인 제외. 배우자·미혼 자녀(만 30세 이상은 최근 1년 이상 같은 등본)·최근 3년 이상 같은 등본의 직계존속만 인정.</p>
+        <p className={s.cardHint}>본인 제외. 배우자·미혼 자녀(만 30세 이상은 최근 1년 이상 같은 등본)·최근 3년 이상 같은 등본의 직계존속(부모·조부모)만 인정.</p>
 
         {marriedStatus === 'married' && (
           <label className={s.toggleLabel}>
@@ -337,13 +332,13 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
               checked={hasSpouse}
               onChange={e => setHasSpouse(e.target.checked)}
             />
-            <span>💑 배우자 (혼인 신고 후 동일 세대)</span>
+            <span>배우자 (혼인 신고 후 동일 세대)</span>
           </label>
         )}
 
         <div className={s.fieldRow} style={{ marginTop: 10, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
           <div className={s.field}>
-            <div className={s.subLabel} style={{ marginBottom: 4 }}>자녀 수 <small style={{ fontWeight: 400 }}>(미혼 · 만30세 이상은 1년 이상 동일 등본)</small></div>
+            <div className={s.subLabel} style={{ marginBottom: 4 }}>자녀 수</div>
             <div className={s.numRow}>
               <button type="button" aria-label="자녀 수 감소" onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))}>−</button>
               <span>{childrenCount}</span>
@@ -351,7 +346,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             </div>
           </div>
           <div className={s.field}>
-            <div className={s.subLabel} style={{ marginBottom: 4 }}>동거 직계존속 <small style={{ fontWeight: 400 }}>(부모·조부모)</small></div>
+            <div className={s.subLabel} style={{ marginBottom: 4 }}>동거 직계존속</div>
             <div className={s.numRow}>
               <button type="button" aria-label="동거 직계존속 감소" onClick={() => setParentsCount(Math.max(0, parentsCount - 1))}>−</button>
               <span>{parentsCount}</span>
@@ -372,21 +367,17 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
         )}
         {parentsCount > 0 && !parents3Years && (
           <p className={s.warnBox}>
-            ⚠️ 직계존속은 <strong>신청자가 세대주이고 최근 3년 이상 같은 주민등록표에 올라 있어야</strong> 부양가족으로 인정됩니다. 직계존속이나 그 배우자가 주택을 가지고 있으면 제외됩니다. 나이 요건은 없습니다.
+            직계존속은 <strong>신청자가 세대주이고 최근 3년 이상 같은 주민등록표에 올라 있어야</strong> 부양가족으로 인정됩니다. 직계존속이나 그 배우자가 주택을 가지고 있으면 제외됩니다. 나이 요건은 없습니다.
           </p>
         )}
 
-        <div className={s.depSummary}>
-          <span>총 부양가족 수: <strong>{dependentCount}명</strong></span>
-          <span>점수: <strong>{dependentScore(dependentCount)}점</strong></span>
-        </div>
       </div>
 
       {/* ─── 4. 청약통장 ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>4. 청약통장 ({bankbookScore(bankbookYears)}점 / 17점)</div>
 
-        <div className={s.fieldRow}>
+        <div className={`${s.dateRow} ${s.dateRow2}`}>
           <div className={s.field}>
             <label htmlFor="housing-score-f3">가입일</label>
             <input id="housing-score-f3" type="date" className={s.dateInput}
@@ -394,8 +385,8 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
               onChange={e => setBankbookJoinDate(e.target.value)} />
           </div>
           <div className={s.field}>
-            <label>납입 횟수 ({bankbookCount}회)</label>
-            <input type="range" min={0} max={60} step={1}
+            <label htmlFor="housing-score-count">납입 횟수 ({bankbookCount}회)</label>
+            <input id="housing-score-count" type="range" min={0} max={60} step={1}
               value={bankbookCount}
               onChange={e => setBankbookCount(parseInt(e.target.value))}
               className={s.slider}
@@ -405,8 +396,8 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
           </div>
         </div>
 
-        <div className={s.subLabel} style={{ marginTop: 12, marginBottom: 4 }}>청약 지역 <small style={{ fontWeight: 400 }}>(1순위 기준)</small></div>
-        <div className={s.toggleRow} role="group" aria-label="청약 지역 (1순위 기준)">
+        <div className={s.subLabel} style={{ marginTop: 12, marginBottom: 4 }} id="housing-score-region-label">청약 지역 <span className={s.subLabelNote}>(1순위 기준)</span></div>
+        <div className={s.toggleRow} role="group" aria-labelledby="housing-score-region-label">
           {(Object.keys(RANK_RULES) as RankRegion[]).map(r => (
             <button
               key={r}
@@ -417,6 +408,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             >{RANK_RULES[r].label}</button>
           ))}
         </div>
+        <p className={s.optDesc}>{RANK_REGION_DESC[rankRegion]}</p>
 
         <div className={s.autoBox}>
           <div className={s.autoBoxRow}>
@@ -424,34 +416,35 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             <span className={s.autoBoxVal}>{bankbookYears.toFixed(1)}년</span>
           </div>
           <p className={s.autoBoxHint}>
-            1순위 자격 <small style={{ fontWeight: 400 }}>({rankRule.label} · {rankRule.period}·{rankRule.count}회)</small>: {is1stRank
-              ? <strong style={{ color: '#059669' }}>✓ 충족</strong>
-              : <strong style={{ color: '#EA580C' }}>미충족 — {rankRule.period} 가입 + {rankRule.count}회 납입 필요</strong>}
-          </p>
-          <p className={s.autoBoxHint} style={{ marginTop: 4 }}>
-            ※ 규제지역 = 투기과열지구·청약과열지역(2025.10.15 이후 서울 전역·경기 12곳 등). 그 외 수도권 1년·12회, 비수도권 6개월·6회. 가점은 가입기간만 반영하며, 민영은 지역·평형별 예치금도 충족해야 1순위.
+            1순위 자격 <span className={s.inlineSub}>({rankRule.label} · {rankRule.period}·{rankRule.count}회)</span>: {is1stRank
+              ? <strong style={{ color: 'var(--success)' }}>✓ 충족</strong>
+              : <strong style={{ color: 'var(--warning)' }}>미충족 — {rankRule.period} 가입 + {rankRule.count}회 납입 필요</strong>}
           </p>
         </div>
+        {/* 지역별 요건(수도권 1년·12회, 비수도권 6개월·6회)·예치금은 아래 해설 '1순위' 절 */}
+        <p className={s.cardNote}>가점은 가입기간만 반영하며, 민영은 지역·평형별 예치금도 충족해야 1순위.</p>
       </div>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>총 청약 가점</div>
-        <div className={s.heroBigRow}>
-          <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
-          <span className={s.heroDenom}>/ 84점</span>
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>총 청약 가점</div>
+          <div className={s.heroBigRow}>
+            <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
+            <span className={s.heroDenom}>/ 84점</span>
+          </div>
+          <div className={s.heroGrade} style={{ borderColor: `color-mix(in srgb, ${score.grade.color} 33%, transparent)`, color: score.grade.color }}>
+            {score.grade.grade}급 — {score.grade.desc}
+          </div>
+  
+          {/* 영역별 막대 */}
+          <div className={s.barList}>
+            <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="var(--cyan-600)" />
+            <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="var(--emerald-600)" />
+            <ScoreBar label="청약통장" value={score.bankbookPoints} max={17} color="#FFD93E" />
+          </div>
         </div>
-        <div className={s.heroGrade} style={{ borderColor: `${score.grade.color}55`, color: score.grade.color }}>
-          {score.grade.grade}급 — {score.grade.desc}
-        </div>
-
-        {/* 영역별 막대 */}
-        <div className={s.barList}>
-          <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="#0891B2" />
-          <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="#059669" />
-          <ScoreBar label="청약통장" value={score.bankbookPoints} max={17} color="#FFD93E" />
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ─── 인기 단지 커트라인 비교 ─── */}
       <div className={s.card}>
@@ -471,7 +464,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
                     {c.min} ~ {c.avg}점
                   </span>
                   <span className={`${s.cutlineBadge} ${ok ? s.cutlineOk : close ? s.cutlineClose : s.cutlineNo}`}>
-                    {ok ? '✅ 당첨권' : close ? '⚠️ 도전권' : '❌ 부족'}
+                    {ok ? '✓ 당첨권' : close ? '도전권' : '✕ 부족'}
                   </span>
                 </div>
               </div>
@@ -487,7 +480,6 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
           {simulations.map(({ sim, result, delta }) => (
             <div key={sim.label} className={s.simCard}>
               <div className={s.simHead}>
-                <span className={s.simEmoji}>{sim.emoji}</span>
                 <span className={s.simLabel}>{sim.label}</span>
               </div>
               <p className={s.simDesc}>{sim.desc}</p>
@@ -519,7 +511,6 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
                   aria-expanded={on}
                   onClick={() => setSpecialChecks(prev => ({ ...prev, [sp.id]: !prev[sp.id] }))}
                 >
-                  <span className={s.specialEmoji}>{sp.emoji}</span>
                   <div className={s.specialBody}>
                     <span className={s.specialName}>{sp.name}</span>
                     <span className={s.specialRatio}>{sp.ratio}</span>
@@ -540,7 +531,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
 
       {/* ─── 함정·실수 가이드 ─── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>⚠️ 청약 함정·실수 가이드</div>
+        <div className={s.cardLabel}>청약 함정·실수 가이드</div>
         <div className={s.pitfallList}>
           {PITFALLS.map((p, i) => (
             <div
@@ -548,7 +539,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
               className={`${s.pitfallItem} ${p.level === 'high' ? s.pitfallHigh : s.pitfallMid}`}
             >
               <strong>
-                {p.level === 'high' ? '🚨' : '⚠️'} {p.title}
+                {p.title}
               </strong>
               <p>{p.desc}</p>
             </div>

@@ -420,7 +420,6 @@ export function simulateDeduction(base: CalcInputs, override: Partial<CalcInputs
 
 /* ─── 추천 절세 조합 ─── */
 export interface SavingTip {
-  emoji: string
   title: string
   desc: string
   estimatedSaving: number
@@ -436,7 +435,6 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
     const recommended = Math.min(2_400_000, limit)
     const saving = Math.floor(recommended * rate * 1.1)
     tips.push({
-      emoji: '☂️',
       title: '노란우산공제 가입',
       desc: `소기업·소상공인 노후 대비 + 연 ${(recommended/10000).toFixed(0)}만원 소득공제 (한도 ${(limit/10000).toFixed(0)}만)`,
       estimatedSaving: saving,
@@ -450,7 +448,6 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
     const totalSaving = Math.floor(credit * 1.1)
     if (totalSaving > 100_000) {
       tips.push({
-        emoji: '💰',
         title: '연금저축 추가 납입',
         desc: `한도 600만원까지 ${(result.businessIncome <= 45_000_000 ? '16.5%' : '13.2%')} 세액공제 (소득공제와 별개)`,
         estimatedSaving: totalSaving,
@@ -461,7 +458,6 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   // 장부 작성 권유 (단순경비율인데 매출 큰 경우)
   if (base.expenseMode === 'simple' && result.canUseSimple === false) {
     tips.push({
-      emoji: '📒',
       title: '장부 작성 검토',
       desc: '단순경비율 한도 초과 → 실제 경비가 더 큰 경우 장부 작성이 절세 유리. 복식부기 의무 대상 여부 확인.',
       estimatedSaving: 0,
@@ -471,7 +467,6 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   // 부양가족 누락
   if (base.dependents === 0 && !base.spouseExempt && result.taxableBase > 30_000_000) {
     tips.push({
-      emoji: '👨‍👩‍👦',
       title: '인적공제 누락 점검',
       desc: '배우자(연 100만 이하 소득)·부모(만 60세+)·자녀 등록 시 1명당 150만 공제',
       estimatedSaving: Math.floor(1_500_000 * rate * 1.1),
@@ -481,7 +476,6 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   // 한계세율 높은 경우
   if (rate >= 0.35) {
     tips.push({
-      emoji: '💼',
       title: '세무사 상담 권장',
       desc: `한계세율 ${(rate*100).toFixed(0)}% — 종합과세 + 사업자등록 + 가족 명의 분산 등 복합 절세 전략 필요`,
       estimatedSaving: 0,

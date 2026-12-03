@@ -116,14 +116,14 @@ export default function ServerTimePage() {
               </thead>
               <tbody>
                 {[
-                  { s: '🎓 학교 수강신청',   t: '학교별 상이 (08:30~10:00)',  p: '0.5~1초 전' },
-                  { s: '🎤 인터파크 티켓',   t: '콘서트 20:00·뮤지컬 14:00',  p: '0.5초 전' },
-                  { s: '🎟️ 예스24·티켓링크', t: '콘서트 20:00·뮤지컬 14:00',  p: '0.5초 전' },
-                  { s: '🎵 멜론티켓',        t: '콘서트 20:00 (뮤지컬 14:00)', p: '0.5초 전' },
-                  { s: '⚾ KBO·KBL 티켓',    t: '구단별 상이 (7일 전 11:00 多)', p: '0.5~1초 전' },
-                  { s: '🏃 마라톤 대회',     t: '대회별 다양 (10:00·12:00)', p: '1~2초 전' },
-                  { s: '🏛️ 정부·공공 신청',  t: '평일 09:00·10:00 多',       p: '1초 전' },
-                  { s: '🏥 진료 예약',       t: '병원별 (전화 08~09시·온라인 상시)', p: '0.5~1초 전' },
+                  { s: '학교 수강신청',   t: '학교별 상이 (08:30~10:00)',  p: '0.5~1초 전' },
+                  { s: '인터파크 티켓',   t: '콘서트 20:00·뮤지컬 14:00',  p: '0.5초 전' },
+                  { s: '예스24·티켓링크', t: '콘서트 20:00·뮤지컬 14:00',  p: '0.5초 전' },
+                  { s: '멜론티켓',        t: '콘서트 20:00 (뮤지컬 14:00)', p: '0.5초 전' },
+                  { s: 'KBO·KBL 티켓',    t: '구단별 상이 (7일 전 11:00 多)', p: '0.5~1초 전' },
+                  { s: '마라톤 대회',     t: '대회별 다양 (10:00·12:00)', p: '1~2초 전' },
+                  { s: '정부·공공 신청',  t: '평일 09:00·10:00 多',       p: '1초 전' },
+                  { s: '진료 예약',       t: '병원별 (전화 08~09시·온라인 상시)', p: '0.5~1초 전' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500, whiteSpace: 'nowrap' }}>{r.s}</td>
@@ -151,7 +151,7 @@ export default function ServerTimePage() {
 
           {/* 실사용 스토리 */}
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--cat-edu) 35%, transparent)', borderLeft: '3px solid var(--cat-edu)', borderRadius: 'var(--radius-card)', padding: '18px 20px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--cat-edu)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '10px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--cat-edu)', fontWeight: 700, letterSpacing: '0.04em', marginBottom: '10px' }}>
               실사용 사례 — 2026 경주 동아마라톤 접수 성공 (2026. 05. 26. 19시)
             </p>
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.9, marginBottom: '10px' }}>
@@ -161,7 +161,7 @@ export default function ServerTimePage() {
               올해 <strong style={{ color: 'var(--text)' }}>2026 경주 동아마라톤</strong>은 전략을 바꿨습니다. 접수 며칠 전부터 이 도구의 외부 사이트 트래킹에 <strong style={{ color: 'var(--text)' }}>동마클럽 서버</strong>를 등록해 두고, 내 시계와의 오차를 매일 확인했습니다. 당일엔 유선 인터넷에 연결하고, 알림음을 1초·정각으로 켠 뒤, 서버 시각 기준 <strong style={{ color: 'var(--text)' }}>약 0.7초 전</strong>에 새로고침을 눌렀습니다.
             </p>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.9, fontWeight: 600 }}>
-              결과 — 대기열 앞쪽에 진입해 결제까지 2분 만에 완료, 그렇게 어렵던 <strong style={{ color: 'var(--cat-edu)' }}>풀코스 배번을 확보</strong>했습니다. 1초의 차이가 완주의 출발선이 됐습니다. 🏃
+              결과 — 대기열 앞쪽에 진입해 결제까지 2분 만에 완료, 그렇게 어렵던 <strong style={{ color: 'var(--cat-edu)' }}>풀코스 배번을 확보</strong>했습니다. 1초의 차이가 완주의 출발선이 됐습니다.
             </p>
           </div>
           <p className="g-note">
@@ -250,23 +250,23 @@ export default function ServerTimePage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--cat-health)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: 14, color: 'var(--cat-health)', fontWeight: 700, marginBottom: 6 }}>🪟 Windows</p>
+              <p style={{ fontSize: 14, color: 'var(--cat-health)', fontWeight: 700, marginBottom: 6 }}>Windows</p>
               <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
                 설정 → 시간 및 언어 → 날짜 및 시간 → 「지금 동기화」<br/>
-                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 12 }}>w32tm /resync</code> (관리자 cmd)<br/>
+                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>w32tm /resync</code> (관리자 cmd)<br/>
                 NTP 서버: <strong style={{ color: 'var(--text)' }}>ntp.kriss.re.kr</strong> (KRISS 공식)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: 14, color: 'var(--accent-ink)', fontWeight: 700, marginBottom: 6 }}>🍎 macOS</p>
+              <p style={{ fontSize: 14, color: 'var(--accent-ink)', fontWeight: 700, marginBottom: 6 }}>macOS</p>
               <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
                 설정 → 일반 → 날짜 및 시간 → 자동 ON<br/>
-                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 12 }}>sudo sntp -sS time.apple.com</code><br/>
+                또는 <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>sudo sntp -sS time.apple.com</code><br/>
                 기본: timed 데몬이 수시로 자동 동기화
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--warning)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: 14, color: 'var(--warning)', fontWeight: 700, marginBottom: 6 }}>📱 Android·iPhone</p>
+              <p style={{ fontSize: 14, color: 'var(--warning)', fontWeight: 700, marginBottom: 6 }}>Android·iPhone</p>
               <p style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
                 설정 → 일반 → 날짜 및 시간 → 「자동 설정」 ON<br/>
                 통신사 시각(NITZ)·NTP 자동 동기화<br/>
@@ -286,22 +286,21 @@ export default function ServerTimePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',     icon: '📅', name: 'D-Day 계산기',         desc: '특정 날짜까지 D-day·진행률' },
-              { href: '/tools/date/age',      icon: '🎂', name: '나이 계산기',          desc: '만 나이·D-day·인생 통계' },
-              { href: '/tools/life/pomodoro', icon: '🍅', name: '뽀모도로 타이머',      desc: '집중·학습·티켓팅 대기 시간 관리' },
-              { href: '/tools/date/jet-lag',  icon: '✈️', name: '시차 적응 계산기',     desc: '해외 티켓 오픈 시각 변환' },
-              { href: '/tools/date/lunar',    icon: '🌙', name: '양력 음력 변환기',     desc: '음력 명절·티켓 오픈일 확인' },
-              { href: '/tools/date/military', icon: '🎖️', name: '군대 전역일 계산기',   desc: '전역일·복무율 D-day' },
+              { href: '/tools/date/dday',     name: 'D-Day 계산기',         desc: '특정 날짜까지 D-day·진행률' },
+              { href: '/tools/date/age',      name: '나이 계산기',          desc: '만 나이·D-day·인생 통계' },
+              { href: '/tools/life/pomodoro', name: '뽀모도로 타이머',      desc: '집중·학습·티켓팅 대기 시간 관리' },
+              { href: '/tools/date/jet-lag',  name: '시차 적응 계산기',     desc: '해외 티켓 오픈 시각 변환' },
+              { href: '/tools/date/lunar',    name: '양력 음력 변환기',     desc: '음력 명절·티켓 오픈일 확인' },
+              { href: '/tools/date/military', name: '군대 전역일 계산기',   desc: '전역일·복무율 D-day' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}

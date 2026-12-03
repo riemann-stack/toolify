@@ -9,6 +9,7 @@ import {
   parseHeight, heightError, round1,
   KR_ADULT_AVG, KR_AVG_LABEL, BAND, MALE_ADJ,
 } from './childHeightUtils'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:child-height:last-v1'
 
@@ -122,17 +123,18 @@ export default function ChildHeightClient() {
 
   return (
     <div className={styles.wrap}>
-      {/* 성별 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>자녀 성별</span>
-        <div className={styles.toggleRow} role="group" aria-label="자녀 성별 선택">
+      {/* 입력 카드 한 장 — 성별(라벨 옆 두 칸) → 아버지·어머니 키 나란히(전에는 카드 3장) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+      <div className={styles.sexLine}>
+        <span className={styles.lineLabel} id="ch-sex-label">자녀 성별</span>
+        <div className={styles.toggleRow} role="group" aria-labelledby="ch-sex-label">
           <button
             type="button"
             aria-pressed={sex === 'male'}
             className={`${styles.toggleBtn} ${sex === 'male' ? styles.toggleActive : ''}`}
             onClick={() => setSex('male')}
           >
-            👦 남아(아들)
+            남아(아들)
           </button>
           <button
             type="button"
@@ -140,15 +142,15 @@ export default function ChildHeightClient() {
             className={`${styles.toggleBtn} ${sex === 'female' ? styles.toggleActive : ''}`}
             onClick={() => setSex('female')}
           >
-            👧 여아(딸)
+            여아(딸)
           </button>
         </div>
       </div>
 
       {/* 부모 키 입력 */}
-      <div className={styles.fieldRow}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ch-father">
+      <div className={`${styles.sec} ${styles.fieldRow}`}>
+        <div>
+          <label className={styles.subLabel} htmlFor="ch-father">
             아버지 키
           </label>
           <div className={styles.inputRow}>
@@ -168,8 +170,8 @@ export default function ChildHeightClient() {
           </div>
           {fErr && <p id="ch-father-err" className={styles.inputError}>{fErr}</p>}
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ch-mother">
+        <div>
+          <label className={styles.subLabel} htmlFor="ch-mother">
             어머니 키
           </label>
           <div className={styles.inputRow}>
@@ -190,6 +192,7 @@ export default function ChildHeightClient() {
           {mErr && <p id="ch-mother-err" className={styles.inputError}>{mErr}</p>}
         </div>
       </div>
+      </div>
 
       {/* 비교 모드 토글 */}
       <button
@@ -205,22 +208,24 @@ export default function ChildHeightClient() {
       {result ? (
         <>
           {/* 주 히어로 — role="status" 1개 */}
-          <div
-            className={`${styles.hero} ui-receipt`}
-            role="status"
-          >
-            <div className={styles.heroLabel}>{sexLabel} 예상 성인 키</div>
-            <div className={styles.heroNum}>
-              <RollingNumber value={result.th.toFixed(1)} />
-              <span className={styles.heroNumUnit}>cm</span>
+          <ResultBand>
+            <div
+              className={`${styles.hero} ui-receipt`}
+              role="status"
+            >
+              <div className={styles.heroLabel}>{sexLabel} 예상 성인 키</div>
+              <div className={styles.heroNum}>
+                <RollingNumber value={result.th.toFixed(1)} />
+                <span className={styles.heroNumUnit}>cm</span>
+              </div>
+              <div className={styles.heroSub}>
+                중간부모키(MPH) 공식 기반 통계적 추정 중앙값
+              </div>
+              <div className={styles.heroDisclaimer}>
+                * 의학적 진단이 아니며, 실제 키는 다양한 변수에 좌우됩니다
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              중간부모키(MPH) 공식 기반 통계적 추정 중앙값
-            </div>
-            <div className={styles.heroDisclaimer}>
-              * 의학적 진단이 아니며, 실제 키는 다양한 변수에 좌우됩니다
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 예측 범위 밴드 + 게이지 */}
           <div className={styles.card}>
@@ -275,7 +280,7 @@ export default function ChildHeightClient() {
               <span className={styles.cardLabel}>아들 · 딸 예상키 비교</span>
               <div className={styles.compareGrid}>
                 <div className={styles.compareCard}>
-                  <div className={styles.compareCardSex}>👦 아들 예상키</div>
+                  <div className={styles.compareCardSex}>아들 예상키</div>
                   <div className={styles.compareCardNum}>
                     {result.maleTh.toFixed(1)}
                     <span className={styles.compareCardUnit}>cm</span>
@@ -285,7 +290,7 @@ export default function ChildHeightClient() {
                   </div>
                 </div>
                 <div className={styles.compareCard}>
-                  <div className={styles.compareCardSex}>👧 딸 예상키</div>
+                  <div className={styles.compareCardSex}>딸 예상키</div>
                   <div className={styles.compareCardNum}>
                     {result.femaleTh.toFixed(1)}
                     <span className={styles.compareCardUnit}>cm</span>

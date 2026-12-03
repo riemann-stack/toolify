@@ -241,7 +241,6 @@ export type CombinedKind = 'healthy' | 'skinny-fat' | 'muscular' | 'combined-obe
 
 export interface CombinedJudgment {
   kind: CombinedKind
-  emoji: string
   title: string
   desc: string
   color: string
@@ -255,10 +254,10 @@ export function combinedJudgment(
   // 저체중(BMI 18.5 미만)은 정상/비만 매트릭스 밖 — 별도 안내 (종합 비만으로 오분류 방지)
   if (bmi < 18.5) {
     if (isAbdominalObese)
-      return { kind: 'skinny-fat', emoji: '⚠️', title: '마른 비만 가능성',
+      return { kind: 'skinny-fat', title: '마른 비만 가능성',
                desc: 'BMI는 낮지만 허리둘레가 높습니다. 근육량 부족 + 복부 지방이 의심되니 근력 운동 + 균형 잡힌 식단을 권장합니다.',
                color: 'var(--yellow-700)' }
-    return { kind: 'underweight', emoji: '🔵', title: '저체중',
+    return { kind: 'underweight', title: '저체중',
              desc: 'BMI가 정상보다 낮습니다. 허리둘레는 정상 범위지만, 충분한 영양 섭취와 근력 운동으로 건강 체중 회복을 권장합니다.',
              color: 'var(--cyan-600)' }
   }
@@ -267,10 +266,10 @@ export function combinedJudgment(
   const normalMax = standard === 'KOREA' ? 23 : 25
   if (bmi < normalMax) {
     if (!isAbdominalObese)
-      return { kind: 'healthy', emoji: '✅', title: '건강한 체형',
+      return { kind: 'healthy', title: '건강한 체형',
                desc: 'BMI·허리둘레 모두 정상 범위. 현재 상태 유지를 권장합니다.',
                color: 'var(--emerald-600)' }
-    return { kind: 'skinny-fat', emoji: '⚠️', title: '마른 비만 가능성',
+    return { kind: 'skinny-fat', title: '마른 비만 가능성',
              desc: 'BMI는 정상이지만 허리둘레가 높습니다. 근육 부족 + 복부 지방 가능성이 있어 근력 운동 + 식단 점검을 권장합니다.',
              color: 'var(--yellow-700)' }
   }
@@ -278,20 +277,20 @@ export function combinedJudgment(
   // 과체중/비만 전단계 (정상 상한 ~ 비만 시작). 한국 23~24.9 / WHO 25~29.9
   if (bmi < obeseStart) {
     if (!isAbdominalObese)
-      return { kind: 'overweight', emoji: '⚠️', title: '과체중 (경계)',
+      return { kind: 'overweight', title: '과체중 (경계)',
                desc: 'BMI가 과체중(비만 전단계) 범위입니다. 허리둘레는 정상이지만, 식습관·활동량을 점검해 정상 체중 유지를 권장합니다.',
                color: 'var(--yellow-700)' }
-    return { kind: 'overweight', emoji: '🟠', title: '과체중 + 복부비만',
+    return { kind: 'overweight', title: '과체중 + 복부비만',
              desc: 'BMI가 과체중이고 허리둘레도 높습니다. 대사질환 위험이 커지기 전에 체중·복부 지방 관리를 권장합니다.',
              color: 'var(--orange-600)' }
   }
 
   // 비만 (비만 시작 이상)
   if (!isAbdominalObese)
-    return { kind: 'muscular', emoji: '⚠️', title: '근육 우세형 가능성',
+    return { kind: 'muscular', title: '근육 우세형 가능성',
              desc: 'BMI는 비만 범위지만 허리둘레가 정상입니다. 근육량이 많은 운동선수형일 수 있으니 체성분 검사로 정확한 판정을 권장합니다.',
              color: 'var(--cyan-600)' }
-  return     { kind: 'combined-obese', emoji: '🔴', title: '종합 비만',
+  return     { kind: 'combined-obese', title: '종합 비만',
              desc: '체중과 복부 지방 모두 관리가 필요합니다. 대사질환 위험이 높으니 의료 전문가 상담을 권장합니다.',
              color: 'var(--red-600)' }
 }

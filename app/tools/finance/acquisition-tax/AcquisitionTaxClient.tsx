@@ -30,13 +30,13 @@ type CopyKey = 'result' | 'link'
 interface SegOpt<T> { id: T; label: string; disabled?: boolean }
 
 /** 네이티브 라디오 세그먼트 — 화살표 키 이동·라벨 연결을 브라우저가 처리 */
-function Seg<T extends string | number>({ name, legend, hint, value, options, onChange, cols }: {
-  name: string; legend: string; hint?: ReactNode; value: T; options: SegOpt<T>[]; onChange: (v: T) => void; cols?: 'four'
+function Seg<T extends string | number>({ name, legend, hint, value, options, onChange }: {
+  name: string; legend: string; hint?: ReactNode; value: T; options: SegOpt<T>[]; onChange: (v: T) => void
 }) {
   return (
     <fieldset className={`ui-fieldset ${s.fs}`}>
       <legend className="ui-label">{legend}{hint && <span className="ui-hint">{hint}</span>}</legend>
-      <div className={`${s.seg} ${cols === 'four' ? s.seg4 : ''}`}>
+      <div className={s.seg}>
         {options.map(o => (
           <label key={String(o.id)} className={s.segOpt}>
             <input type="radio" name={name} value={String(o.id)} checked={value === o.id} disabled={o.disabled} onChange={() => onChange(o.id)} />
@@ -135,14 +135,33 @@ export default function AcquisitionTaxClient() {
     ...(r.ruralTax > 0 ? [{ label: '농특세', value: Math.round((r.ruralTax / r.total) * 1000) / 10, color: 'data-4' as const }] : []),
   ] : undefined
 
+  /* 휴대폰 입력 줄이기(2026-12) — 생애최초 감면·일시적 2주택·저가주택·법인은 접어 두고 요약만 보인다.
+     하나라도 켜져 있으면(저장값·공유 링크 복원 포함) 펼친다 */
+  const tempOn = st.temporary && !st.corporate && st.homeCount === 2 && st.adjusted
+  const specialParts = [
+    ...(firstHomeOn ? ['생애최초 감면'] : []),
+    ...(tempOn ? ['일시적 2주택'] : []),
+    ...(st.lowValue ? ['저가주택'] : []),
+    ...(st.corporate ? ['법인 취득'] : []),
+  ]
+  const specialOn = specialParts.length > 0
+  const [specialOpen, setSpecialOpen] = useState(specialOn)
+  const [prevSpecialOn, setPrevSpecialOn] = useState(specialOn)
+  if (prevSpecialOn !== specialOn) {
+    setPrevSpecialOn(specialOn)
+    if (specialOn) setSpecialOpen(true)
+  }
+  const causeFull = CAUSES.find(c => c.id === st.cause)
   const vl = VALUE_LABEL[st.cause]
   const lowLabel = `공시가격 ${LOW_VALUE_HOUSE_MAX_STD_VALUE.capital / EOK}억(비수도권 ${LOW_VALUE_HOUSE_MAX_STD_VALUE.nonCapital / EOK}억) 이하`
 
   return (
     <div className={s.wrap}>
-      <section className="ui-card" aria-label="취득 조건 입력">
-        <Seg name="acq-cause" legend="취득 원인" value={st.cause} cols="four"
-          options={CAUSES.map(c => ({ id: c.id, label: c.label }))} onChange={v => set('cause', v)} />
+      <section className={`ui-card ${s.card}`} aria-label="취득 조건 입력">
+        <Seg name="acq-cause" legend="취득 원인"
+          hint={causeFull && causeFull.label !== causeFull.short ? causeFull.label : undefined}
+          value={st.cause}
+          options={CAUSES.map(c => ({ id: c.id, label: c.short }))} onChange={v => set('cause', v)} />
         <Seg name="acq-prop" legend="물건 종류"
           hint={st.property === 'nonHouse' ? '오피스텔·상가·건물·토지' : st.property === 'farmland' ? '전·답·과수원' : '아파트·빌라·단독'}
           value={r.input.property}
@@ -166,72 +185,73 @@ export default function AcquisitionTaxClient() {
           </div>
         </div>
 
+        {purchaseHouse && (<>
+          <Seg name="acq-count" legend="취득 후 1세대 주택 수" hint="이번 주택 포함"
+            value={st.homeCount}
+            options={[1, 2, 3, 4].map(n => ({ id: n as AcqState['homeCount'], label: n === 4 ? '4주택+' : `${n}주택`, disabled: st.corporate }))}
+            onChange={v => set('homeCount', v)} />
+          <p className="ui-helper">분양권·입주권·주거용 오피스텔 포함 (2020.8.12 이후)</p>
+        </>)}
+
         {isHouse && (
           <div className="ui-field">
             <div className="ui-checks">
               <Check checked={st.over85} onChange={v => set('over85', v)} title={`전용면적 ${NATIONAL_HOUSING_AREA_M2}㎡ 초과`}
-                desc="국민주택규모를 넘으면 농어촌특별세가 붙습니다 (수도권 외 읍·면은 100㎡ 기준)" />
+                desc="넘으면 농어촌특별세 (읍·면은 100㎡ 기준)" />
+              {(purchaseHouse || st.cause === 'gift') && (
+                <Check checked={st.adjusted} onChange={v => set('adjusted', v)} title="조정대상지역 주택" disabled={purchaseHouse && st.corporate}
+                  desc="서울 전역·경기 12곳 (2025.10.15 지정)" />
+              )}
+              {st.cause === 'gift' && (<>
+                <Check checked={st.giftOver3eok} onChange={v => set('giftOver3eok', v)} title={`시가표준액 ${GIFT_HOUSE_HEAVY_MIN_STD_VALUE / EOK}억원 이상`} desc="공시가격 기준 (증여가액 아님)" />
+                <Check checked={st.giftFamily} onChange={v => set('giftFamily', v)} title="1세대 1주택자가 배우자·직계존비속에게 증여" desc="해당하면 중과 제외" />
+              </>)}
+              {st.cause === 'inherit' && (
+                <Check checked={st.inheritHomeless} onChange={v => set('inheritHomeless', v)} title="무주택 1가구의 1주택 상속"
+                  desc="상속인 가구가 상속주택 외 주택이 없음 → 세율 특례" />
+              )}
             </div>
           </div>
         )}
 
-        {purchaseHouse && (<>
-          <Seg name="acq-count" legend="취득 후 1세대 주택 수" hint="이번 주택 포함"
-            value={st.homeCount} cols="four"
-            options={[1, 2, 3, 4].map(n => ({ id: n as AcqState['homeCount'], label: n === 4 ? '4주택+' : `${n}주택`, disabled: st.corporate }))}
-            onChange={v => set('homeCount', v)} />
-          <p className="ui-helper">2020.8.12 이후 취득한 분양권·입주권·주거용 오피스텔도 주택 수에 들어갑니다.</p>
-          <div className="ui-field">
-            <div className="ui-checks">
-              <Check checked={st.adjusted} onChange={v => set('adjusted', v)} title="조정대상지역 주택" disabled={st.corporate}
-                desc="취득일(지정 전 계약·계약금 지급분은 계약일) 기준 — 2025.10.15 대책으로 서울 전역·경기 12곳 지정" />
-              <Check checked={st.temporary} onChange={v => set('temporary', v)} title="일시적 2주택"
-                disabled={st.corporate || !(st.homeCount === 2 && st.adjusted)}
-                desc={`조정지역 2주택 중 종전 주택을 ${TEMP_TWO_HOMES_DISPOSAL_YEARS}년(현행) 안에 처분할 예정 → 1주택 세율. ${TEMP_PROPOSAL_NOTE}`} />
-              <Check checked={st.lowValue} onChange={v => set('lowValue', v)} title="중과 제외 저가주택"
-                desc={`${lowLabel} 주택 (정비구역 등 제외) → 주택 수와 관계없이 기본세율`} />
-              <Check checked={st.corporate} onChange={v => set('corporate', v)} title="법인이 취득" desc="주택 수·지역과 관계없이 중과" />
-              <Check checked={st.firstHome} onChange={v => set('firstHome', v)} title="생애최초 주택 구입 감면"
-                disabled={st.corporate}
-                desc={`본인·배우자 모두 주택 소유 이력 없음 (부모 등 다른 세대원 주택은 무관, 세대 기준 중과도 배제) + 취득가액 ${FIRST_HOME_RELIEF.maxPrice / EOK}억 이하 + 거주 목적. ${FIRST_HOME_RELIEF.clawbackYears}년 안에 팔거나 증여·임대하면 추징`} />
+        {purchaseHouse && (
+          <details className={`ui-opts ${s.opts}`} open={specialOpen} onToggle={e => setSpecialOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">생애최초 감면 등</span>
+              <span className="ui-optsV">{specialOn ? <b>{specialParts.join(' · ')}</b> : <>일시적 2주택·저가주택·법인 취득 — <b>해당 없음</b></>}</span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className="ui-checks">
+                <Check checked={st.firstHome} onChange={v => set('firstHome', v)} title="생애최초 주택 구입 감면"
+                  disabled={st.corporate}
+                  desc={`본인·배우자 모두 주택 소유 이력 없음 (부모 등 다른 세대원 주택은 무관, 세대 기준 중과도 배제) + 취득가액 ${FIRST_HOME_RELIEF.maxPrice / EOK}억 이하 + 거주 목적. ${FIRST_HOME_RELIEF.clawbackYears}년 안에 팔거나 증여·임대하면 추징`} />
+                <Check checked={st.temporary} onChange={v => set('temporary', v)} title="일시적 2주택"
+                  disabled={st.corporate || !(st.homeCount === 2 && st.adjusted)}
+                  desc={`조정지역 2주택 중 종전 주택을 ${TEMP_TWO_HOMES_DISPOSAL_YEARS}년(현행) 안에 처분할 예정 → 1주택 세율. ${TEMP_PROPOSAL_NOTE}`} />
+                <Check checked={st.lowValue} onChange={v => set('lowValue', v)} title="중과 제외 저가주택"
+                  desc={`${lowLabel} 주택 (정비구역 등 제외) → 주택 수와 관계없이 기본세율`} />
+                <Check checked={st.corporate} onChange={v => set('corporate', v)} title="법인이 취득" desc="주택 수·지역과 관계없이 중과" />
+              </div>
+              {firstHomeOn && (
+                <div className="ui-field">
+                  <label className="ui-label" htmlFor="acq-cap">감면 한도</label>
+                  <select id="acq-cap" className={s.select} value={st.capKind} onChange={e => {
+                    const k = CAP_KINDS.find(c => c.id === e.target.value)
+                    if (k) set('capKind', k.id)
+                  }}>
+                    {CAP_KINDS.map(c => (
+                      <option key={c.id} value={c.id} disabled={st.over85 && (c.id === 'smallCapital' || c.id === 'smallNonCapital')}>{c.label}</option>
+                    ))}
+                  </select>
+                  <p className="ui-helper">
+                    소형주택 = 전용 {FIRST_HOME_RELIEF.smallMaxAreaM2}㎡ 이하 연립·다세대·다가구·도시형생활주택 (아파트 제외){st.over85 ? ` — ${NATIONAL_HOUSING_AREA_M2}㎡ 초과라 선택 불가` : ''}.
+                    {st.capKind === 'depopulation' && ' 인구감소지역 한도는 가액·면적 요건 없이 인구감소지역(행정안전부 지정)에 있는 주택에 적용됩니다 — 소재지가 지정 지역인지 확인하세요.'}
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
-          {firstHomeOn && (
-            <div className="ui-field">
-              <label className="ui-label" htmlFor="acq-cap">감면 한도</label>
-              <select id="acq-cap" className={s.select} value={st.capKind} onChange={e => {
-                const k = CAP_KINDS.find(c => c.id === e.target.value)
-                if (k) set('capKind', k.id)
-              }}>
-                {CAP_KINDS.map(c => (
-                  <option key={c.id} value={c.id} disabled={st.over85 && (c.id === 'smallCapital' || c.id === 'smallNonCapital')}>{c.label}</option>
-                ))}
-              </select>
-              <p className="ui-helper">
-                소형주택 = 전용 {FIRST_HOME_RELIEF.smallMaxAreaM2}㎡ 이하 연립·다세대·다가구·도시형생활주택 (아파트 제외){st.over85 ? ` — ${NATIONAL_HOUSING_AREA_M2}㎡ 초과라 선택 불가` : ''}.
-                {st.capKind === 'depopulation' && ' 인구감소지역 한도는 가액·면적 요건 없이 인구감소지역(행정안전부 지정)에 있는 주택에 적용됩니다 — 소재지가 지정 지역인지 확인하세요.'}
-              </p>
-            </div>
-          )}
-        </>)}
-
-        {st.cause === 'gift' && isHouse && (
-          <div className="ui-field">
-            <div className="ui-checks">
-              <Check checked={st.adjusted} onChange={v => set('adjusted', v)} title="조정대상지역 주택" />
-              <Check checked={st.giftOver3eok} onChange={v => set('giftOver3eok', v)} title={`시가표준액 ${GIFT_HOUSE_HEAVY_MIN_STD_VALUE / EOK}억원 이상`} desc="공시가격 기준 (증여가액 아님)" />
-              <Check checked={st.giftFamily} onChange={v => set('giftFamily', v)} title="1세대 1주택자가 배우자·직계존비속에게 증여" desc="해당하면 중과 제외" />
-            </div>
-          </div>
-        )}
-
-        {st.cause === 'inherit' && isHouse && (
-          <div className="ui-field">
-            <div className="ui-checks">
-              <Check checked={st.inheritHomeless} onChange={v => set('inheritHomeless', v)} title="무주택 1가구의 1주택 상속"
-                desc="상속인 가구가 상속주택 외 주택이 없음 → 세율 특례" />
-            </div>
-          </div>
+          </details>
         )}
       </section>
 

@@ -13,7 +13,6 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 14px;
   font-weight: 600;
 }
@@ -53,7 +52,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--sky-500); color: #ffffff; }
+.tabActive { background: var(--sky-500); color: var(--gray-0); }
 
 /* 토스트 */
 .toast {
@@ -105,7 +104,7 @@
 }
 .optBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 
@@ -228,12 +227,6 @@
 }
 .textarea:focus { border-color: var(--sky-500); }
 
-.detectInfo {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 8px 0 0;
-}
-.detectInfo strong { color: var(--text); font-weight: 700; }
 
 .statText {
   font-size: 14px;
@@ -587,11 +580,11 @@
 /* 추적 사전 */
 .dictionaryGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
-@media (max-width: 600px) { .dictionaryGrid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .dictionaryGrid { grid-template-columns: minmax(0, 1fr); } }
 .dictItem {
   background: var(--bg3);
   border-radius: var(--radius-s);
@@ -668,4 +661,33 @@
   border-radius: 3px;
   font-size: 13px;
   color: var(--muted);
+}
+
+/* ── 휴대폰 압축 (2026-12) ──
+   인코드 옵션은 접는 칸(ui-opts) — 전역 margin-top 20px 대신 목록 간격만. 모드 3개는 한 줄 3칸 */
+.wrap > .opts { margin-top: 0; }
+.opts :global(.ui-optsBody) { padding-top: 14px; }
+.opts .optBtn { min-height: 40px; }
+.opts .checkLabel { min-height: 40px; margin-top: 4px; }
+.modeRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 지우기·복사·저장·삭제 — 보이는 크기는 그대로, 누르는 영역만 44px */
+.smBtn { position: relative; }
+.smBtn::after { content: ''; position: absolute; inset: -8px -2px; }
+/* 바이트·코드포인트는 꺾지 않는다('0xEC 0x95' / '0x88'로 갈렸다) — 표는 가로로 밀어 본다 */
+.koreanTable td.mono, .koreanTable td.monoAccent { white-space: nowrap; }
+/* 추적 묶음 — 묶음끼리는 8px */
+.trackingGroups { display: flex; flex-direction: column; gap: 8px; }
+/* 탭 한 줄 — 글자 폭만큼 + 남는 폭을 나눠 갖는다(14px 합 255px, 360px에서 탭 줄 안쪽 318px). 2×2이던 것 */
+@media (max-width: 600px) {
+  .tabs { padding: 4px; gap: 4px; }
+  .tabs4 { display: flex; }
+  .tabs4 .tab { flex: 1 1 auto; padding: 10px 4px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+  /* 입력·결과 칸 4줄(200px이면 입력과 결과 사이가 한 화면) — 끌어서 늘릴 수 있다 */
+  .textarea { min-height: 128px; }
+  .partCard { padding: 8px 12px; }
+  .partHeader { margin-bottom: 2px; }
+  .trackingCard { padding: 12px 14px; }
 }

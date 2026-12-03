@@ -313,3 +313,20 @@
 
 /* 3열 전조 표는 고정 min-width 불필요 (마지막 선언이 미디어쿼리 480px보다 우선) */
 .chordTableNarrow { min-width: 0; }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+/* 카드 안 구역 — 구분선으로 나눔 (원래 키 · 카포 위치) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+@media (max-width: 500px) {
+  .card { padding: 16px 14px; }
+  /* 12키 6칸 두 줄 (예전 3칸 네 줄) — 360px 칸 ≈ 46px에 'C#'/'Db'가 든다 */
+  .keyGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .keyBtn { padding: 4px 2px; }
+  /* 프렛 버튼 한 줄('1 fret') — 4칸 두 줄 */
+  .fretBtn { flex-direction: row; align-items: baseline; gap: 4px; min-height: 44px; }
+  .fretBtnSub { margin-top: 0; }
+  /* 반음 수 6칸 한 줄 (예전 3칸 두 줄) — 360px 칸 ≈ 46px에 '6반음'(14px ≈ 37px)이 든다 */
+  .semiRow { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .semiBtn { padding: 10px 2px; white-space: nowrap; }
+}
+.semiBtn, .dirBtn { min-height: 44px; }

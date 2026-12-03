@@ -19,8 +19,8 @@ export default function NotationTab() {
   return (
     <>
       <div className={s.segRow} role="tablist" aria-label="과학적 표기 도구">
-        <button type="button" role="tab" aria-selected={view === 'notation'} className={`${s.seg} ${view === 'notation' ? s.segActive : ''}`} onClick={() => setView('notation')}>접두어·표기 변환</button>
-        <button type="button" role="tab" aria-selected={view === 'units'} className={`${s.seg} ${view === 'units' ? s.segActive : ''}`} onClick={() => setView('units')}>과학 스케일 단위</button>
+        <button type="button" role="tab" aria-selected={view === 'notation'} className={`${s.seg} ${view === 'notation' ? s.segActive : ''}`} onClick={() => setView('notation')}>접두어·표기</button>
+        <button type="button" role="tab" aria-selected={view === 'units'} className={`${s.seg} ${view === 'units' ? s.segActive : ''}`} onClick={() => setView('units')}>과학 단위</button>
         <button type="button" role="tab" aria-selected={view === 'constants'} className={`${s.seg} ${view === 'constants' ? s.segActive : ''}`} onClick={() => setView('constants')}>물리 상수표</button>
       </div>
 
@@ -183,8 +183,8 @@ function ConstantsView() {
             {CONSTANTS.map(c => (
               <tr key={c.symbol}>
                 <td className={s.constSym}>{c.symbol}</td>
-                <td>{c.name}</td>
-                <td className={s.constVal}>{c.value}</td>
+                <td><span className={s.constSymM}>{c.symbol}</span>{c.name}</td>
+                <td className={s.constVal}>{c.value}<span className={s.constUnitM}>{c.unit}</span></td>
                 <td className={s.constUnit}>{c.unit}</td>
               </tr>
             ))}

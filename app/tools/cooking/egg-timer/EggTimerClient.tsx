@@ -9,6 +9,8 @@ import {
   DONENESS, SIZES, START_TEMPS, METHODS, RECIPES, TROUBLESHOOTS,
   calculate, fmtMS, fmtSec,
 } from './eggUtils'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 const STORAGE_KEY = 'youtil:egg-timer:v1'
 
@@ -43,6 +45,7 @@ export default function EggTimerClient() {
   const [inputs, setInputs] = useState<CalcInputs>(DEFAULT_INPUTS)
   const [activeRecipe, setActiveRecipe] = useState<string | null>(null)
   const [mounted, setMounted] = useState(false)
+  const [optsOpen, setOptsOpen] = useState(false)  // 추가 옵션(개수·고도) 접기 — 저장값이 기본과 다르면 펼침
   const [now, setNow] = useState(0)  // 현재 시각 ms (hydration safe)
 
   // 타이머 상태
@@ -65,6 +68,8 @@ export default function EggTimerClient() {
       if (raw) {
         const parsed = sanitizeStored(JSON.parse(raw))
         setInputs((prev) => ({ ...prev, ...parsed }))
+        if ((parsed.count !== undefined && parsed.count !== DEFAULT_INPUTS.count) ||
+            (parsed.altitudeM !== undefined && parsed.altitudeM !== DEFAULT_INPUTS.altitudeM)) setOptsOpen(true)
       }
     } catch { /* ignore */ }
     setMounted(true)
@@ -159,7 +164,7 @@ export default function EggTimerClient() {
   const flashTitle = () => {
     if (typeof document === 'undefined') return
     if (origTitleRef.current === null) origTitleRef.current = document.title
-    document.title = '🥚 완료! — ' + origTitleRef.current
+    document.title = '완료! — ' + origTitleRef.current
   }
   const restoreTitle = () => {
     if (typeof document === 'undefined' || origTitleRef.current === null) return
@@ -217,7 +222,7 @@ export default function EggTimerClient() {
             flashTitle()
             if (isInstapotRunRef.current) {
               // 인스턴트팟 5-5-5: 압력 5분 → 자연 감압 5분 → 얼음물 5분
-              notify('🥚 압력 조리 완료!', '자연 감압 5분이 진행됩니다')
+              notify('압력 조리 완료!', '자연 감압 5분이 진행됩니다')
               phaseTimeoutRef.current = setTimeout(() => {
                 phaseTimeoutRef.current = null
                 setPhase('releasing')
@@ -225,7 +230,7 @@ export default function EggTimerClient() {
                 setRunning(true)
               }, 800)
             } else {
-              notify('🥚 계란 완성!', '얼음물에 식히기를 시작하세요')
+              notify('계란 완성!', '얼음물에 식히기를 시작하세요')
               // 5분 식히기 자동 시작
               phaseTimeoutRef.current = setTimeout(() => {
                 phaseTimeoutRef.current = null
@@ -238,7 +243,7 @@ export default function EggTimerClient() {
             beep(3, 770, 0.25)
             vibrate()
             flashTitle()
-            notify('♨️ 자연 감압 완료', '이제 얼음물에 5분 식히세요')
+            notify('자연 감압 완료', '이제 얼음물에 5분 식히세요')
             phaseTimeoutRef.current = setTimeout(() => {
               phaseTimeoutRef.current = null
               setPhase('cooling')
@@ -249,7 +254,7 @@ export default function EggTimerClient() {
             beep(3, 660, 0.25)
             vibrate()
             flashTitle()
-            notify('❄️ 식히기 완료', '이제 껍질을 벗기세요')
+            notify('식히기 완료', '이제 껍질을 벗기세요')
             releaseWakeLock()
             setPhase('idle')
           }
@@ -339,6 +344,8 @@ export default function EggTimerClient() {
   }
 
   const activeRecipeData = activeRecipe ? RECIPES.find((r) => r.id === activeRecipe) : null
+  const sizeSel = SIZES.find((x) => x.id === inputs.sizeId) ?? SIZES[1]
+  const methodSel = METHODS.find((x) => x.id === inputs.methodId) ?? METHODS[0]
 
   return (
     <div className={styles.wrap}>
@@ -354,146 +361,168 @@ export default function EggTimerClient() {
         화구 화력·냄비 두께·물 양에 따라 <strong>±30초 차이</strong> 가능 — 첫 시도는 30초 일찍 꺼내 확인하세요. 노른자가 흐르는 단계는 살모넬라 위험이 있으니 어린이·임산부·면역저하자는 완전 익힘을 권장합니다.
       </Disclaimer>
 
-      {/* ═══ 한국 요리 프리셋 ═══ */}
-      <section>
-        <label className={styles.label}>한국 요리 프리셋 빠른 적용</label>
-        <div className={styles.recipeGrid}>
-          {RECIPES.map((r) => (
-            <button key={r.id}
-              className={`${styles.recipeChip} ${activeRecipe === r.id ? styles.recipeChipActive : ''}`}
-              aria-pressed={activeRecipe === r.id}
-              onClick={() => applyRecipe(r.id)}>
-              <span className={styles.recipeEmoji}>{r.emoji}</span>
-              <span className={styles.recipeLabel}>{r.label.replace(/^[^\s]+\s/, '')}</span>
-            </button>
-          ))}
-        </div>
-        {activeRecipeData && (
-          <div className={styles.recipeTip}>
-            <strong>{activeRecipeData.label.replace(/^[^\s]+\s/, '')} 팁:</strong>
-            <p>{activeRecipeData.tip}</p>
+      {/* ═══ 입력 한 장 (2026-12 휴대폰 입력 줄이기) — 프리셋·익힘·크기·온도·방법을 구역으로, 개수·고도는 접기 ═══ */}
+      <section className={styles.inCard}>
+        <div className={styles.sec}>
+          <p className={styles.secLabel} id="egg-recipe-label">한국 요리 프리셋 빠른 적용</p>
+          {/* 휴대폰은 한 줄 가로 스크롤, 넓으면 줄바꿈 — 팁은 결과 아래 */}
+          <div className={styles.recipeScroll} role="group" aria-labelledby="egg-recipe-label">
+            {RECIPES.map((r) => (
+              <button key={r.id} type="button" className="ui-chip"
+                aria-pressed={activeRecipe === r.id}
+                onClick={() => applyRecipe(r.id)}>
+                {r.label}
+              </button>
+            ))}
           </div>
-        )}
-      </section>
-
-      {/* ═══ 입력 영역 ═══ */}
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>익힘 단계</p>
-        {/* 컴팩트 — 이미지 없이 라벨 + 시간만, 4×2 그리드 */}
-        <div className={styles.donenessCompactGrid}>
-          {DONENESS.map((d) => (
-            <button key={d.id}
-              className={`${styles.donenessCompact} ${inputs.donenessId === d.id ? styles.donenessCompactActive : ''}`}
-              aria-pressed={inputs.donenessId === d.id}
-              onClick={() => update('donenessId', d.id)}>
-              <span className={styles.donenessCompactLabel}>{d.label}</span>
-              <span className={styles.donenessCompactTime}>{fmtMS(d.seconds)}</span>
-            </button>
-          ))}
         </div>
-        <p className={styles.donenessDesc}>{(DONENESS.find((d) => d.id === inputs.donenessId) ?? result.doneness).description}</p>
-      </section>
 
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>한국 계란 크기</p>
-        <div className={styles.pillRow}>
-          {SIZES.map((s) => (
-            <button key={s.id}
-              className={`${styles.pill} ${inputs.sizeId === s.id ? styles.pillActive : ''}`}
-              aria-pressed={inputs.sizeId === s.id}
-              onClick={() => update('sizeId', s.id)}>
-              {s.label}
-              <span className={styles.pillSub}>{s.rangeG}</span>
-            </button>
-          ))}
+        <div className={styles.sec}>
+          <p className={styles.secLabel} id="egg-doneness-label">익힘 단계</p>
+          {/* 휴대폰 3칸(‘부드러운 완숙’이 한 줄로), 넓으면 4칸 */}
+          <div className={styles.donenessCompactGrid} role="group" aria-labelledby="egg-doneness-label">
+            {DONENESS.map((d) => (
+              <button key={d.id} type="button"
+                className={`${styles.donenessCompact} ${inputs.donenessId === d.id ? styles.donenessCompactActive : ''}`}
+                aria-pressed={inputs.donenessId === d.id}
+                onClick={() => update('donenessId', d.id)}>
+                <span className={styles.donenessCompactLabel}>{d.label}</span>
+                <span className={styles.donenessCompactTime}>{fmtMS(d.seconds)}</span>
+              </button>
+            ))}
+          </div>
+          <p className={styles.donenessDesc}>{(DONENESS.find((d) => d.id === inputs.donenessId) ?? result.doneness).description}</p>
         </div>
-        <p className={styles.note}>특란(XL, 마트 표준) 기준. 크기에 따라 ±15~45초 보정.</p>
-      </section>
 
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>시작 온도</p>
-        <div className={styles.pillRow}>
-          {START_TEMPS.map((t) => (
-            <button key={t.id}
-              className={`${styles.pill} ${inputs.tempId === t.id ? styles.pillActive : ''}`}
-              aria-pressed={inputs.tempId === t.id}
-              onClick={() => update('tempId', t.id)}>
-              {t.label}
-            </button>
-          ))}
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <p className={styles.secLabel} id="egg-size-label">한국 계란 크기</p>
+            <span className={styles.secValue}>{sizeSel.label} {sizeSel.rangeG}</span>
+          </div>
+          {/* 이름(왕란~소란)과 새 명칭(2XL~S)을 두 줄로 — 다섯 칸이 한 줄에, 중량 범위는 머리 오른쪽(고른 것) */}
+          <div className={styles.sizeGrid} role="group" aria-labelledby="egg-size-label">
+            {SIZES.map((sz) => {
+              const [name, code] = sz.label.replace(')', '').split('(')
+              return (
+                <button key={sz.id} type="button"
+                  className={`${styles.sizeBtn} ${inputs.sizeId === sz.id ? styles.sizeBtnActive : ''}`}
+                  aria-pressed={inputs.sizeId === sz.id}
+                  aria-label={`${sz.label} ${sz.rangeG}`}
+                  onClick={() => update('sizeId', sz.id)}>
+                  <span className={styles.sizeName}>{name}</span>
+                  {code && <span className={styles.sizeCode}>{code}</span>}
+                </button>
+              )
+            })}
+          </div>
+          <p className={styles.note}>특란(XL, 마트 표준) 기준. 크기에 따라 ±15~45초 보정.</p>
         </div>
-        <p className={styles.note}>{START_TEMPS.find((t) => t.id === inputs.tempId)?.desc}</p>
-      </section>
 
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>조리 방법</p>
-        <div className={styles.methodGrid}>
-          {METHODS.map((m) => (
-            <button key={m.id}
-              className={`${styles.methodCard} ${inputs.methodId === m.id ? styles.methodCardActive : ''}`}
-              aria-pressed={inputs.methodId === m.id}
-              onClick={() => update('methodId', m.id)}>
-              <span className={styles.methodEmoji}>{m.emoji}</span>
-              <div>
-                <p className={styles.methodLabel}>{m.label}</p>
-                <p className={styles.methodNote}>{m.note}</p>
+        <div className={styles.sec}>
+          <p className={styles.secLabel} id="egg-temp-label">시작 온도</p>
+          {/* 이름 + 온도 두 줄 — ‘미지근 (30°C)’이 360px 세 칸에 한 줄로 들지 않아서 */}
+          <div className={`${styles.sizeGrid} ${styles.grid3}`} role="group" aria-labelledby="egg-temp-label">
+            {START_TEMPS.map((t) => {
+              const [name, temp] = t.label.replace(')', '').split(' (')
+              return (
+                <button key={t.id} type="button"
+                  className={`${styles.sizeBtn} ${inputs.tempId === t.id ? styles.sizeBtnActive : ''}`}
+                  aria-pressed={inputs.tempId === t.id}
+                  aria-label={t.label}
+                  onClick={() => update('tempId', t.id)}>
+                  <span className={styles.sizeName}>{name}</span>
+                  {temp && <span className={styles.sizeCode}>{temp}</span>}
+                </button>
+              )
+            })}
+          </div>
+          <p className={styles.note}>{START_TEMPS.find((t) => t.id === inputs.tempId)?.desc}</p>
+        </div>
+
+        <div className={styles.sec}>
+          <p className={styles.secLabel} id="egg-method-label">조리 방법</p>
+          {/* 한 줄 버튼 2×2(넓으면 4칸) + 고른 방법의 설명 한 줄 */}
+          <div className={styles.methodGrid} role="group" aria-labelledby="egg-method-label">
+            {METHODS.map((m) => (
+              <button key={m.id} type="button"
+                className={`${styles.segBtn} ${inputs.methodId === m.id ? styles.segBtnActive : ''}`}
+                aria-pressed={inputs.methodId === m.id}
+                onClick={() => update('methodId', m.id)}>
+                {m.label}
+              </button>
+            ))}
+          </div>
+          <p className={styles.note}>{methodSel.note}</p>
+          {inputs.methodId === 'instapot' && (
+            <p className={styles.note}>
+              인스턴트팟 5-5-5는 익힘 단계·크기·시작 온도·개수·고도 설정과 무관하게 <strong>표준 완숙</strong>으로 익습니다.
+            </p>
+          )}
+        </div>
+
+        {/* 추가 옵션 — 개수·고도는 바꿀 일이 드물어 접어 둠(기본값과 다르면 펼친 채로) */}
+        <details className="ui-opts" open={optsOpen} onToggle={(e) => setOptsOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>
+            <span className="ui-optsL">추가 옵션</span>
+            <span className="ui-optsV">개수 <b>{inputs.count}개</b> · 고도 <b>{inputs.altitudeM}m</b></span>
+            <span className="ui-optsBtn" aria-hidden="true"><UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={styles.optionCompact}>
+              <div className={styles.optionRowInline}>
+                <span className={styles.optionLabel}>개수</span>
+                <input type="range" min={1} max={24} step={1} value={inputs.count} aria-label="계란 개수" aria-valuetext={`${inputs.count}개`}
+                  onChange={(e) => update('count', +e.target.value)} className={styles.sliderInline} />
+                <strong className={styles.optionValue}>{inputs.count}개</strong>
               </div>
-            </button>
-          ))}
-        </div>
-        {inputs.methodId === 'instapot' && (
-          <p className={styles.note}>
-            ℹ️ 인스턴트팟 5-5-5는 익힘 단계·크기·시작 온도·개수·고도 설정과 무관하게 <strong>표준 완숙</strong>으로 익습니다.
-          </p>
-        )}
-      </section>
-
-      <section className={styles.optionCard}>
-        <p className={styles.gapTitle}>추가 옵션</p>
-        {/* 컴팩트 — 라벨·값·슬라이더 한 줄 */}
-        <div className={styles.optionCompact}>
-          <div className={styles.optionRowInline}>
-            <span className={styles.optionLabel}>개수</span>
-            <input type="range" min={1} max={24} step={1} value={inputs.count} aria-label="계란 개수" aria-valuetext={`${inputs.count}개`}
-              onChange={(e) => update('count', +e.target.value)} className={styles.sliderInline} />
-            <strong className={styles.optionValue}>{inputs.count}개</strong>
+              <div className={styles.optionRowInline}>
+                <span className={styles.optionLabel}>고도</span>
+                <input type="range" min={0} max={3000} step={100} value={inputs.altitudeM} aria-label="고도(m)" aria-valuetext={`${inputs.altitudeM}m`}
+                  onChange={(e) => update('altitudeM', +e.target.value)} className={styles.sliderInline} />
+                <strong className={styles.optionValue}>{inputs.altitudeM}m</strong>
+              </div>
+              <p className={styles.note}>
+                ※ 12개 이상 +1~2분 자동 · 고도 100m당 +1% (대부분 도시 0~300m)
+              </p>
+            </div>
           </div>
-          <div className={styles.optionRowInline}>
-            <span className={styles.optionLabel}>고도</span>
-            <input type="range" min={0} max={3000} step={100} value={inputs.altitudeM} aria-label="고도(m)" aria-valuetext={`${inputs.altitudeM}m`}
-              onChange={(e) => update('altitudeM', +e.target.value)} className={styles.sliderInline} />
-            <strong className={styles.optionValue}>{inputs.altitudeM}m</strong>
-          </div>
-          <p className={styles.note}>
-            ※ 12개 이상 +1~2분 자동 · 고도 100m당 +1% (대부분 도시 0~300m)
-          </p>
-        </div>
+        </details>
       </section>
 
       {/* ═══ 결과 + 타이머 ═══ */}
       <section>
-        <div className={`${styles.resultMain} ui-receipt`}>
-          <div className={styles.resultLeft}>
-            <p className={styles.resultLabel}>추천 시간</p>
-            <p className={styles.resultBig} role="status"><RollingNumber value={fmtMS(result.totalSec)} /></p>
-            <p className={styles.resultSub}>
-              {inputs.methodId === 'instapot'
-                ? '인스턴트팟 5-5-5 룰 — 압력 5분 → 자연 감압 5분 → 얼음물 5분 (약 15분)'
-                : phase === 'cooking'
-                  ? <>조리 완료 예정 <strong>{liveFinishClock}</strong></>
-                  : phase === 'cooling'
-                    ? <>식히기 완료 예정 <strong>{liveFinishClock}</strong></>
-                    : cookDoneClock
-                      ? <>지금 시작 → <strong>{cookDoneClock}</strong> 조리 완료 · 얼음물 5분 후 {allDoneClock} 마무리</>
-                      : '준비 중…'}
-            </p>
+        <ResultBand>
+          <div className={`${styles.resultMain} ui-receipt`}>
+            <div className={styles.resultLeft}>
+              <p className={styles.resultLabel}>추천 시간</p>
+              <p className={styles.resultBig} role="status"><RollingNumber value={fmtMS(result.totalSec)} /></p>
+              <p className={styles.resultSub}>
+                {inputs.methodId === 'instapot'
+                  ? '인스턴트팟 5-5-5 룰 — 압력 5분 → 자연 감압 5분 → 얼음물 5분 (약 15분)'
+                  : phase === 'cooking'
+                    ? <>조리 완료 예정 <strong>{liveFinishClock}</strong></>
+                    : phase === 'cooling'
+                      ? <>식히기 완료 예정 <strong>{liveFinishClock}</strong></>
+                      : cookDoneClock
+                        ? <>지금 시작 → <strong>{cookDoneClock}</strong> 조리 완료 · 얼음물 5분 후 {allDoneClock} 마무리</>
+                        : '준비 중…'}
+              </p>
+            </div>
+  
+            <div className={styles.resultYolk}>
+              <YolkSvg stage={result.doneness} size={120} />
+              <p className={styles.resultYolkLabel}>{result.doneness.label}</p>
+            </div>
           </div>
+        </ResultBand>
 
-          <div className={styles.resultYolk}>
-            <YolkSvg stage={result.doneness} size={120} />
-            <p className={styles.resultYolkLabel}>{result.doneness.label}</p>
+        {/* 고른 요리 프리셋의 팁 — 입력과 결과 사이에서 결과 아래로 (2026-12) */}
+        {activeRecipeData && (
+          <div className={styles.recipeTip}>
+            <strong>{activeRecipeData.label} 팁:</strong>
+            <p>{activeRecipeData.tip}</p>
           </div>
-        </div>
+        )}
 
         {/* 보정 사유 */}
         {result.adjustments.length > 0 && (
@@ -528,7 +557,7 @@ export default function EggTimerClient() {
           {phase !== 'idle' && (
             <>
               <p className={styles.timerPhase}>
-                {phase === 'cooking' ? '🔥 조리 중' : phase === 'releasing' ? '♨️ 자연 감압 중' : '❄️ 얼음물 식히기'}
+                {phase === 'cooking' ? '조리 중' : phase === 'releasing' ? '자연 감압 중' : '얼음물 식히기'}
               </p>
               <p className={styles.timerCountdown}>{fmtMS(remaining)}</p>
               <div className={styles.timerControls}>
@@ -545,7 +574,7 @@ export default function EggTimerClient() {
 
         {/* 식히기 안내 */}
         <div className={styles.coolingHint}>
-          <p>❄️ <strong>완성 직후 즉시 얼음물에 5분</strong> — 노른자 회녹색 변색 방지 + 껍질 벗기기 쉬워짐</p>
+          <p><strong>완성 직후 즉시 얼음물에 5분</strong> — 노른자 회녹색 변색 방지 + 껍질 벗기기 쉬워짐</p>
           <p style={{ marginTop: 4, color: 'var(--muted)' }}>다른 앱으로 넘어가거나 화면을 끄면 브라우저가 타이머를 멈추거나 늦출 수 있어요. 조리 중에는 이 화면을 켜 두세요.</p>
         </div>
       </section>
@@ -587,7 +616,6 @@ export default function EggTimerClient() {
           {TROUBLESHOOTS.map((t) => (
             <div key={t.id} className={styles.troubleCard}>
               <div className={styles.troubleHead}>
-                <span className={styles.troubleEmoji}>{t.emoji}</span>
                 <span className={styles.troubleTitle}>{t.title}</span>
               </div>
               <p className={styles.troubleProblem}>{t.problem}</p>

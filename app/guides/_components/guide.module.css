@@ -127,7 +127,7 @@
 @media (max-width: 640px) {
   .page { padding: 16px 16px 48px; }
   .head { padding: 16px 0 20px; }
-  .sheet { margin: 0 -16px; padding: 28px 20px 32px; border-radius: 0; border-left: 0; border-right: 0; }
+  .sheet { margin: 0 -16px; padding: 28px 20px 32px; border-radius: 0; border-left: 0; border-right: 0; --bleed-x: 20px; }
   .glance { padding: 16px; }
   .toc { padding: 14px 16px; }
   .about { padding: 16px; }

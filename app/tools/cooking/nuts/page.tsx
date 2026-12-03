@@ -34,7 +34,7 @@ const headCell: React.CSSProperties = {
   padding: '10px 14px',
   textAlign: 'left',
   fontWeight: 700,
-  fontSize: '12px',
+  fontSize: '13px',
   color: 'var(--muted)',
   borderBottom: '1px solid var(--border)',
   background: 'var(--bg3)',
@@ -145,7 +145,7 @@ export default function NutsPage() {
         알 수는 알 크기가 고른 견과만 적었고, 해바라기씨·호박씨·잣처럼 알이 작은 것은 무게로 재는 편이 정확합니다.
       </p>
       <div className="tableScroll">
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', minWidth: 560 }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
           <thead>
             <tr>
               <th scope="col" style={headCell}>견과류</th>
@@ -223,7 +223,7 @@ export default function NutsPage() {
           <tbody>
             {MIX_ROWS.map(m => (
               <tr key={m.id}>
-                <td style={{ ...cell, whiteSpace: 'nowrap' }}><strong>{m.name}</strong><br /><span style={{ color: 'var(--muted)', fontSize: 12 }}>{m.desc}</span></td>
+                <td style={{ ...cell, whiteSpace: 'nowrap' }}><strong>{m.name}</strong><br /><span style={{ color: 'var(--muted)', fontSize: 13 }}>{m.desc}</span></td>
                 <td style={cell}>{m.recipe}</td>
                 <td style={{ ...cell, whiteSpace: 'nowrap' }}>{m.grams}g</td>
                 <td style={{ ...cell, whiteSpace: 'nowrap', color: 'var(--accent-ink)', fontWeight: 700 }}>{m.kcal}kcal</td>
@@ -252,7 +252,7 @@ export default function NutsPage() {
           <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
             <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, marginBottom: '6px' }}>{g.group}</p>
             <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, marginBottom: '6px', lineHeight: 1.6 }}>{g.list}</p>
-            <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.note}</p>
+            <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.note}</p>
           </div>
         ))}
       </div>
@@ -402,34 +402,28 @@ export default function NutsPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔥</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>하루 칼로리 목표</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>하루 칼로리 목표</div>
         </Link>
         <Link href="/tools/health/weightloss" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎯</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>체중 감량 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>다이어트 기간</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>다이어트 기간</div>
         </Link>
         <Link href="/tools/health/bmi" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>⚖️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>BMI 계산기</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>체중 적정성</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>체중 적정성</div>
         </Link>
         <Link href="/tools/health/supplement" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💊</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>영양제 성분 체크</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>셀레늄 중복</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>셀레늄 중복</div>
         </Link>
         <Link href="/tools/life/unit-price" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏷️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>단가 비교</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>견과류 가성비</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>견과류 가성비</div>
         </Link>
         <Link href="/tools/cooking/substitute" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔄</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 대체 비율</div>
-          <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>베이킹 견과</div>
+          <div style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '4px' }}>베이킹 견과</div>
         </Link>
       </div>
     </ToolPage>

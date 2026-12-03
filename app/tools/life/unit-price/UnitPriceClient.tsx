@@ -179,7 +179,7 @@ export default function UnitPriceClient() {
       {winner && validCalcs.length >= 2 ? (
         <div className={`${s.heroResult} ${s.heroSticky}`} role="status" aria-live="polite">
           <div className={s.heroLeft}>
-            <p className={s.heroLead}><span aria-hidden="true">🏆 </span>{anyPartial ? '실질 가성비 1위' : '가장 저렴'} ({baseLabelDisplay})</p>
+            <p className={s.heroLead}>{anyPartial ? '실질 가성비 1위' : '가장 저렴'} ({baseLabelDisplay})</p>
             <h2 className={s.heroName}>{winner.product.name || `${winner.product.id} 상품`}</h2>
           </div>
           <div className={s.heroRight}>
@@ -216,7 +216,7 @@ export default function UnitPriceClient() {
       {/* ── 다른 계열 경고 ── */}
       {hasMultipleKinds && (
         <div className={s.warnBox}>
-          ⚠️ 액체(ml·L)와 무게(g·kg)는 직접 비교가 어렵습니다(밀도 다름). 같은 단위 계열로 통일해주세요.
+          액체(ml·L)와 무게(g·kg)는 직접 비교가 어렵습니다(밀도 다름). 같은 단위 계열로 통일해주세요.
         </div>
       )}
       {mixedCountUnits && (
@@ -252,7 +252,7 @@ export default function UnitPriceClient() {
           <input id="sameMoney" type="checkbox" className={s.sameMoneyCheck}
             checked={sameMoney} onChange={e => setSameMoney(e.target.checked)} />
           <label htmlFor="sameMoney" className={s.sameMoneyLabel}>
-            💵 같은 금액으로 살 수 있는 양 보기
+            같은 금액으로 살 수 있는 양 보기
           </label>
           {sameMoney && (
             <>
@@ -292,7 +292,6 @@ export default function UnitPriceClient() {
                         <div className={s.productLabel}>
                           <span className={`${s.productTag} ${TAG_CLS[origIdx] || ''}`}>{c.product.id}</span>
                           <span>{c.product.name || '-'}</span>
-                          {rank === 1 && <span className={s.trophy}>🏆</span>}
                         </div>
                         {(num(c.product.count) > 1 || hasConsumption) && (
                           <div className={s.badgeRow}>
@@ -329,7 +328,7 @@ export default function UnitPriceClient() {
                 )
               })}
               <p className={s.effectiveHint}>
-                ⚠️ 대용량이라도 다 쓰지 못하면 실질 단가는 ↑. 유통기한·보관 공간도 함께 고려.
+                대용량이라도 다 쓰지 못하면 실질 단가는 ↑. 유통기한·보관 공간도 함께 고려.
               </p>
             </div>
           )}
@@ -368,7 +367,7 @@ export default function UnitPriceClient() {
 
           <div className={s.actionRow}>
             <button type="button" className={`${s.shareBtn} ${copied ? s.copied : ''}`} onClick={handleCopy}>
-              {copied ? '✅ 복사됨!' : '비교 결과 복사'}
+              {copied ? '✓ 복사됨!' : '비교 결과 복사'}
             </button>
             <button type="button" className={s.resetBtn} onClick={resetAll}>초기화</button>
           </div>
@@ -495,7 +494,7 @@ function ProductCard({
               </p>
             )}
             <p className={s.countHint}>
-              💡 매일 사용(생수·우유) 100% · 자주(샴푸·세제) 75% · 가끔(소스·조미료) 50%
+              매일 사용(생수·우유) 100% · 자주(샴푸·세제) 75% · 가끔(소스·조미료) 50%
             </p>
           </div>
         </details>

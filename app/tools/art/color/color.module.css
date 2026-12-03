@@ -24,13 +24,14 @@
   padding: 5px;
 }
 @media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
 
 .tabBtn {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
   padding: 9px 4px;
+  min-height: 40px;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--muted);
   font-family: var(--font-sans);
@@ -58,6 +59,9 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 480px) { .card { padding: 16px 14px; } }
+/* 카드 안 두 번째 묶음 — 구분선 아래 */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .cardLabel {
   display: flex;
   justify-content: space-between;
@@ -65,12 +69,11 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 12px;
   font-weight: 600;
 }
 .cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
-.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); letter-spacing: 0.04em; font-weight: 600; }
 
 /* ── 큰 색상 미리보기 ── */
 .bigPreviewWrap {
@@ -79,7 +82,6 @@
   gap: 14px;
   align-items: center;
 }
-@media (max-width: 600px) { .bigPreviewWrap { grid-template-columns: 1fr; } }
 
 .bigPreview {
   position: relative;
@@ -113,6 +115,11 @@
   font-size: 22px;
   letter-spacing: 1.5px;
   text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+@media (max-width: 600px) {
+  .bigPreviewWrap { grid-template-columns: 1fr; gap: 12px; }
+  /* 휴대폰: 240px 정사각 → 폭 그대로 낮은 띠 — 색 코드 입력칸이 첫 화면에 들어오게 */
+  .bigPreview { max-width: none; aspect-ratio: auto; height: 120px; }
 }
 
 .colorPicker {
@@ -212,7 +219,21 @@
   font-family: var(--font-mono);
   font-size: 15px;
   color: var(--text);
-  word-break: break-all;
+  /* 숫자 가운데서 끊지 않고 쉼표·띄어쓰기에서 줄바꿈 (break-all은 'rgb(8, 145, 17|8)'처럼 끊었다) */
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+/* 휴대폰: 형식 이름을 값 위 작은 줄로 — 값이 행 폭을 거의 다 써서 한 줄에 든다 */
+@media (max-width: 480px) {
+  .formatRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label copy' 'value copy';
+    row-gap: 2px; column-gap: 8px;
+    padding: 8px 8px 8px 12px;
+  }
+  .formatLabel { grid-area: label; font-size: 13px; }
+  .formatValue { grid-area: value; font-size: 14px; }
+  .formatRow .miniCopyBtn { grid-area: copy; min-height: 40px; min-width: 48px; }
 }
 
 /* ── 색상 정보 카드 ── */
@@ -448,7 +469,6 @@
   font-size: 14px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .gradeAAA { color: var(--emerald-600); }
 .gradeAA  { color: var(--accent); }
@@ -525,7 +545,6 @@
   color: var(--muted);
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   margin-bottom: 8px;
   display: flex;
   justify-content: space-between;
@@ -548,10 +567,12 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
-@media (max-width: 600px) { .paletteTypeGrid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 380px) { .paletteTypeGrid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .paletteTypeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* 유형 이름 + 각도·단계 한 줄(폭이 모자라면 둘째 줄로) — 360px에서 한 열 8줄로 쌓이던 것 */
 .paletteTypeBtn {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 6px;
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -566,6 +587,8 @@
   .paletteTypeBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .paletteTypeBtn small { display: block; font-size: 18px; margin-bottom: 2px; }
+.ptLabel { white-space: nowrap; }
+.ptHint { font-size: 13px; opacity: 0.7; white-space: nowrap; }
 .paletteTypeActive { background: rgba(155,89,182,0.10); color: #9333EA; border-color: #9B59B6; font-weight: 700; }
 
 .paletteResult {
@@ -775,6 +798,7 @@
   border: 1px solid var(--border);
   box-shadow: 0 2px 8px rgba(15,23,42,0.08);
 }
+@media (max-width: 480px) { .gradPreview { aspect-ratio: 3; } }
 
 .gradStopList {
   display: flex;
@@ -816,6 +840,7 @@
   text-align: right;
 }
 .gradStopRemove {
+  position: relative; min-width: 40px; min-height: 40px; /* 누를 칸 44px(::after) */
   background: rgba(220,38,38,0.18);
   border: 1px solid rgba(220,38,38,0.40);
   color: var(--red-600);
@@ -827,6 +852,7 @@
 }@media (hover: hover) {
   .gradStopRemove:hover { background: rgba(220,38,38,0.18); }
 }
+.gradStopRemove::after { content: ''; position: absolute; inset: -2px 0; }
 
 .gradAddBtn {
   background: rgba(8,145,178,0.18);
@@ -1009,7 +1035,11 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
 }
-@media (max-width: 480px) { .brandRow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) {
+  .brandRow { grid-template-columns: repeat(2, 1fr); }
+  /* 7개라 마지막 하나는 두 칸 폭 — 'LG 헤리티지 레드'가 한 칸에서 두 줄로 꺾이던 것 */
+  .brandBtn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .brandBtn {
   display: grid;
   grid-template-columns: 24px 1fr;

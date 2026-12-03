@@ -137,7 +137,7 @@ export default function CardInstallmentPage() {
             <div><span style={{ color: 'var(--muted)' }}>월 원금</span> = 원금 ÷ 개월수</div>
             <div><span style={{ color: 'var(--muted)' }}>k회차 수수료</span> = 할부 잔액 × 월이자율</div>
             <div><span style={{ color: 'var(--muted)' }}>총 수수료</span> = 원금 × 월이자율 × (개월수 + 1) ÷ 2</div>
-            <div style={{ paddingLeft: 20, fontSize: 12, color: 'var(--muted)' }}>※ 원금균등 분할 + 잔액 기준 수수료 (국내 카드사 할부 수수료 산식)</div>
+            <div style={{ paddingLeft: 20, fontSize: 13, color: 'var(--muted)' }}>※ 원금균등 분할 + 잔액 기준 수수료 (국내 카드사 할부 수수료 산식)</div>
           </div>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginTop: 12, fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
             <strong style={{ color: 'var(--text)' }}>예시:</strong> 100만원 / 12개월 / 연 19.9%<br />
@@ -315,12 +315,12 @@ export default function CardInstallmentPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/loan',       icon: '💳', name: '대출이자 계산기',        desc: '원리금균등·원금균등 비교' },
-              { href: '/tools/finance/compound',   icon: '📈', name: '복리 계산기',            desc: '거치식·적립식 복리 수익' },
-              { href: '/tools/finance/salary',     icon: '💰', name: '연봉 실수령액 계산기',   desc: '2026년 기준 세후 월 실수령액' },
-              { href: '/tools/finance/car-cost',   icon: '🚗', name: '자동차 유지비 계산기',   desc: '유류비·보험·소모품·감가상각' },
-              { href: '/tools/finance/cost-rate',  icon: '🍽️', name: '음식점 원가율 계산기',     desc: '재료비·배달 수수료·실질 원가율' },
-              { href: '/tools/finance/vat',        icon: '🧾', name: '부가세 계산기',          desc: '공급가액·부가세 역산 계산' },
+              { href: '/tools/finance/loan',       name: '대출이자 계산기',        desc: '원리금균등·원금균등 비교' },
+              { href: '/tools/finance/compound',   name: '복리 계산기',            desc: '거치식·적립식 복리 수익' },
+              { href: '/tools/finance/salary',     name: '연봉 실수령액 계산기',   desc: '2026년 기준 세후 월 실수령액' },
+              { href: '/tools/finance/car-cost',   name: '자동차 유지비 계산기',   desc: '유류비·보험·소모품·감가상각' },
+              { href: '/tools/finance/cost-rate',  name: '음식점 원가율 계산기',     desc: '재료비·배달 수수료·실질 원가율' },
+              { href: '/tools/finance/vat',        name: '부가세 계산기',          desc: '공급가액·부가세 역산 계산' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -335,9 +335,8 @@ export default function CardInstallmentPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
-                <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
+                <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>
             ))}
           </div>

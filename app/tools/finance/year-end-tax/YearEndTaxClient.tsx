@@ -35,6 +35,8 @@ import {
 } from '@/lib/krYearEndTax'
 import RollingNumber from '@/components/RollingNumber'
 import s from './yearEndTax.module.css'
+import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 const STORAGE_KEY = 'youtil:year-end-tax:inputs-v1'
 /* 저장 형식 버전 — 키는 그대로 두고(개명 금지) 값 안에 표시. 2 = 자녀 칸이 '자녀세액공제 대상(출생연도 기준)'으로 바뀐 뒤.
@@ -141,6 +143,8 @@ export default function YearEndTaxClient() {
   const [otherInsurance, setOtherInsurance] = useState('') // 비움 → 추정
 
   const [copied, setCopied] = useState(false)
+  /* 기납부세액 접는 칸 — 값을 넣었거나 '소득세만'(기본값 아님)이면 펼친 채로 */
+  const [prepaidOpen, setPrepaidOpen] = useState(false)
 
   /* localStorage 복원 — 무검증 as 금지: 타입 검증 후 사용 */
   useEffect(() => {
@@ -153,6 +157,7 @@ export default function YearEndTaxClient() {
       if (isStr(j.gross)) setGross(commafy(j.gross))
       if (isStr(j.prepaid)) setPrepaid(commafy(j.prepaid))
       if (isPrepaidMode(j.prepaidMode)) setPrepaidMode(j.prepaidMode)
+      if ((isStr(j.prepaid) && commafy(j.prepaid) !== '') || j.prepaidMode === 'income') setPrepaidOpen(true)
       if (isStr(j.dependents)) setDependents(String(parseCount(j.dependents)))
       if (isStr(j.children)) {
         setChildren(String(parseCount(j.children)))
@@ -330,11 +335,14 @@ export default function YearEndTaxClient() {
     </div>
   )
 
-  /* 인원 수 입력 헬퍼 */
-  const countInput = (id: string, label: string, value: string, setter: (v: string) => void) => (
-    <div className={s.field}>
-      <label className={s.fieldLabel} htmlFor={id}>{label}</label>
-      <div className={s.inputUnit}>
+  /* 인원 수 — 이름표와 한 줄(휴대폰에서도), 짧은 설명은 이름표 아래 작은 글씨 */
+  const countRow = (id: string, label: string, sub: React.ReactNode, value: string, setter: (v: string) => void) => (
+    <div className={s.inlineField}>
+      <label className={s.inlineLabel} htmlFor={id}>
+        {label}
+        {sub && <small>{sub}</small>}
+      </label>
+      <div className={`${s.inputUnit} ${s.countBox}`}>
         <input
           id={id}
           type="text"
@@ -349,99 +357,249 @@ export default function YearEndTaxClient() {
     </div>
   )
 
+  const chevron = (
+    <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
+      <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+
   return (
     <div className={s.wrap}>
-      {/* ── [기본] 항상 노출 ── */}
+      {/* ── [기본] 항상 노출 — 한 카드: 총급여 · 가족 · 기납부세액(접기) ── */}
       <div className={s.card}>
         <span className={s.cardLabel}>기본 정보</span>
 
-        <div className={s.row2}>
-          {amountInput(
-            'yet-gross', '총급여 (연, 비과세 제외)', gross, setGross, '50,000,000',
-            <>연간 세전 급여 — 식대 등 비과세 제외 금액</>,
-          )}
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="yet-prepaid">기납부세액 (원천징수 합계)</label>
-            <div className={s.inputUnit}>
-              <input
-                id="yet-prepaid"
-                type="text"
-                inputMode="numeric"
-                className={s.input}
-                value={prepaid}
-                onChange={(e) => setPrepaid(commafy(e.target.value))}
-                placeholder={`비우면 추정 (약 ${won(r.prepaidEstimated ? r.prepaidTotal : 0)}원)`}
-              />
-              <span className={s.unitSuffix}>원</span>
-            </div>
-            <p className={s.helpText}>
-              급여명세서에서 매월 떼인 소득세(지방세 포함 여부 선택)를 1년치 더한 값, 또는 근로소득 원천징수영수증의 기납부세액 란입니다. 결정세액이 아닙니다. 비우면 자동 추정합니다.
-            </p>
-            <div className={s.segment} role="group" aria-label="기납부세액 포함 범위" style={{ marginTop: 8 }}>
-              {([
-                { id: 'income', label: '소득세만' },
-                { id: 'withLocal', label: '지방세 포함' },
-              ] as { id: PrepaidMode; label: string }[]).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`${s.seg} ${prepaidMode === m.id ? s.segActive : ''}`}
-                  onClick={() => setPrepaidMode(m.id)}
-                  aria-pressed={prepaidMode === m.id}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
+        <div className={`${s.inlineField} ${s.grossRow}`}>
+          <label className={s.inlineLabel} htmlFor="yet-gross">
+            총급여 (연간 세전)
+            <small>식대 등 비과세 제외</small>
+          </label>
+          <div className={`${s.inputUnit} ${s.grossBox}`}>
+            <input
+              id="yet-gross"
+              type="text"
+              inputMode="numeric"
+              className={s.input}
+              value={gross}
+              onChange={(e) => setGross(commafy(e.target.value))}
+              placeholder="50,000,000"
+            />
+            <span className={s.unitSuffix}>원</span>
           </div>
         </div>
 
-        <div className={s.row2}>
-          {countInput('yet-dependents', '부양가족 수 (본인 외, 자녀 포함)', dependents, setDependents)}
-          {countInput('yet-children', `자녀세액공제 대상 자녀 (${CHILD_YEARS.from}~${CHILD_YEARS.to}년생)`, children, onChildren)}
-          {countInput('yet-young-children', `그 밖의 자녀 (${CHILD_YEARS.to + 1}년 이후 출생)`, youngChildren, onYoungChildren)}
+        <div className={s.sec}>
+          {countRow('yet-dependents', '부양가족 수', '본인 외, 자녀 포함', dependents, setDependents)}
+          {countRow('yet-children', '자녀세액공제 대상 자녀', `${CHILD_YEARS.from}~${CHILD_YEARS.to}년생`, children, onChildren)}
+          {countRow('yet-young-children', '그 밖의 자녀', `${CHILD_YEARS.to + 1}년 이후 출생`, youngChildren, onYoungChildren)}
+          {legacyChildren && (
+            <p className={s.helpText}>
+              <strong>저장된 자녀 수는 개정 전 기준({PRE_REFORM_MIN_AGE}세 이상)으로 입력한 값일 수 있습니다.</strong> {LEGACY_CHILD_YEARS.from === LEGACY_CHILD_YEARS.to ? LEGACY_CHILD_YEARS.from : `${LEGACY_CHILD_YEARS.from}~${LEGACY_CHILD_YEARS.to}`}년생 자녀를 포함했다면 &lsquo;그 밖의 자녀&rsquo;로 옮겨 주세요.
+            </p>
+          )}
+          {dependentsRaisedToKids && (
+            <p className={s.helpText}>입력한 부양가족 수가 자녀 수보다 적어 자녀 {kidsTotal}명을 부양가족으로 계산했습니다.</p>
+          )}
         </div>
-        {legacyChildren && (
-          <p className={s.helpText}>
-            <strong>저장된 자녀 수는 개정 전 기준({PRE_REFORM_MIN_AGE}세 이상)으로 입력한 값일 수 있습니다.</strong> {LEGACY_CHILD_YEARS.from === LEGACY_CHILD_YEARS.to ? LEGACY_CHILD_YEARS.from : `${LEGACY_CHILD_YEARS.from}~${LEGACY_CHILD_YEARS.to}`}년생 자녀를 포함했다면 &lsquo;그 밖의 자녀&rsquo;로 옮겨 주세요.
-          </p>
-        )}
-        <p className={s.helpText}>
-          부양가족은 1인당 {manwon(PERSONAL_DEDUCTION)}만원 기본공제를 받습니다. 자녀세액공제(1명 {manwon(childTaxCredit(1))}만·2명 {manwon(childTaxCredit(2))}만원)는 {YEAR_END_TAX_YEAR}년 귀속부터 나이 기준이 {CHILD_RULE.minAge}세 이상{CHILD_RULE.excludeBirthYears.length > 0 && <>(단 {CHILD_RULE.excludeBirthYears.join('·')}년생 제외)</>}으로 올라, {CHILD_YEARS.from}~{CHILD_YEARS.to}년생 자녀만 받습니다. {CHILD_YEARS.to + 1}년 이후 출생 자녀는 &lsquo;그 밖의 자녀&rsquo;에 넣으면 기본공제와 카드 한도 가산만 반영됩니다. 자녀가 있으면 신용카드 공제 한도도 1인당 {manwon(CARD_CHILD_ADD_LOW)}만원(총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_CHILD_ADD_HIGH)}만원), 최대 {CARD_CHILD_ADD_MAX_KIDS}명분까지 늘어납니다.
-          {dependentsRaisedToKids && <> 입력한 부양가족 수가 자녀 수보다 적어 자녀 {kidsTotal}명을 부양가족으로 계산했습니다.</>}
-        </p>
+
+        {/* 기납부세액 — 비우면 추정. 요약에 지금 값(추정치 또는 입력값) */}
+        <details className={`ui-opts ${s.optsInCard}`} open={prepaidOpen} onToggle={(e) => setPrepaidOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">기납부세액</span>
+            <span className="ui-optsV">
+              {prepaid
+                ? <><b>{prepaid}원</b> · {prepaidMode === 'income' ? '소득세만' : '지방세 포함'}</>
+                : <>비우면 추정 · 약 <b>{won(r.prepaidTotal)}원</b></>}
+            </span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={s.optsInner}>
+              <label className={s.fieldLabel} htmlFor="yet-prepaid">기납부세액 (원천징수 합계)</label>
+              <div className={s.inputUnit}>
+                <input
+                  id="yet-prepaid"
+                  type="text"
+                  inputMode="numeric"
+                  className={s.input}
+                  value={prepaid}
+                  onChange={(e) => setPrepaid(commafy(e.target.value))}
+                  placeholder={`비우면 추정 (약 ${won(r.prepaidEstimated ? r.prepaidTotal : 0)}원)`}
+                />
+                <span className={s.unitSuffix}>원</span>
+              </div>
+              <div className={s.segment} role="group" aria-label="기납부세액 포함 범위">
+                {([
+                  { id: 'income', label: '소득세만' },
+                  { id: 'withLocal', label: '지방세 포함' },
+                ] as { id: PrepaidMode; label: string }[]).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    className={`${s.seg} ${prepaidMode === m.id ? s.segActive : ''}`}
+                    onClick={() => setPrepaidMode(m.id)}
+                    aria-pressed={prepaidMode === m.id}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <p className={s.helpText}>
+                급여명세서에서 매월 떼인 소득세(지방세 포함 여부 선택)를 1년치 더한 값, 또는 근로소득 원천징수영수증의 기납부세액 란입니다. 결정세액이 아닙니다. 비우면 자동 추정합니다.
+              </p>
+            </div>
+          </div>
+        </details>
       </div>
 
       {/* ── 결과: 히어로 (role=status 1개) ── */}
-      <div
-        className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay} ui-receipt`}
-      >
-        <p className={s.heroLabel}>
-          {nearZero ? '예상 정산 결과' : isRefund ? '예상 환급액' : '예상 추가 납부액'}
-        </p>
-        <p
-          className={`${s.heroValue} ${nearZero ? s.heroValEven : isRefund ? s.heroValRefund : s.heroValPay}`}
-          role="status"
+      <ResultBand>
+        <div
+          className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay} ui-receipt`}
         >
-          {nearZero ? (
-            <>정산 거의 없음</>
-          ) : (
-            <>
-              <span className={s.heroSign}>{isRefund ? '환급 ' : '추가 납부 '}</span>
-              <span className={s.heroAmount}>
-                <RollingNumber value={won(settleAbs)} />
-                <span className={s.heroUnit}>원</span>
-              </span>
-            </>
-          )}
-        </p>
-        <div className={s.subline}>
-          <span>결정세액 <strong>{won(r.decidedTotal)}원</strong></span>
-          <span>기납부세액 <strong>{won(r.prepaidTotal)}원</strong>{r.prepaidEstimated && <span className={s.estBadge}>추정</span>}</span>
+          <p className={s.heroLabel}>
+            {nearZero ? '예상 정산 결과' : isRefund ? '예상 환급액' : '예상 추가 납부액'}
+          </p>
+          <p
+            className={`${s.heroValue} ${nearZero ? s.heroValEven : isRefund ? s.heroValRefund : s.heroValPay}`}
+            role="status"
+          >
+            {nearZero ? (
+              <>정산 거의 없음</>
+            ) : (
+              <>
+                <span className={s.heroSign}>{isRefund ? '환급 ' : '추가 납부 '}</span>
+                <span className={s.heroAmount}>
+                  <RollingNumber value={won(settleAbs)} />
+                  <span className={s.heroUnit}>원</span>
+                </span>
+              </>
+            )}
+          </p>
+          <div className={s.subline}>
+            <span>결정세액 <strong>{won(r.decidedTotal)}원</strong></span>
+            <span>기납부세액 <strong>{won(r.prepaidTotal)}원</strong>{r.prepaidEstimated && <span className={s.estBadge}>추정</span>}</span>
+          </div>
+          <button type="button" className={s.copyBtn} onClick={onCopy}>
+            {copied ? '복사됨' : '결과 요약 복사'}
+          </button>
         </div>
-        <button type="button" className={s.copyBtn} onClick={onCopy}>
-          {copied ? '복사됨' : '결과 요약 복사'}
-        </button>
+      </ResultBand>
+
+      {/* ── 공제 항목 (접기) — 결과 바로 아래: 넣으면 위 결과가 바로 바뀐다 ── */}
+      <div className={s.groups}>
+        <p className={s.groupsHead}>공제 항목 더 넣기</p>
+
+        <details className={s.group} open>
+          <summary>
+            <span className={s.groupTitle}>
+              신용카드·현금영수증
+              <span className={s.groupHint}>총급여 25% 초과분 공제</span>
+            </span>
+            {chevron}
+          </summary>
+          <div className={s.groupBody}>
+            {amountInput('yet-credit', '신용카드 사용액', creditCard, setCreditCard)}
+            {amountInput('yet-check', '체크카드·현금영수증', checkCash, setCheckCash)}
+            {amountInput('yet-market', '전통시장·대중교통', marketTransit, setMarketTransit)}
+
+            {/* 신용카드 문턱 */}
+            {cardEntered && (
+              <div className={`${s.tipBox} ${cardOverThreshold ? s.thresholdHit : s.thresholdMiss}`}>
+                {cardOverThreshold ? (
+                  <>
+                    <strong>✓ 신용카드 문턱 도달</strong> — 사용액 {manwon(cardUsed)}만원이 총급여 25%({manwon(cardThreshold)}만원)를 넘어 소득공제 <strong>{won(r.cardDeduction)}원</strong>이 적용됐습니다. 문턱 초과분은 결제수단별 공제율(신용 15%·체크/현금 30%·전통시장·대중교통 40%)이 적용됩니다.
+                  </>
+                ) : (
+                  <>
+                    <strong>아직 문턱 미도달</strong> — 신용카드 등 소득공제는 사용액이 총급여 25%(<strong>{manwon(cardThreshold)}만원</strong>)를 넘는 분부터 적용됩니다. 현재 {manwon(cardUsed)}만원으로 약 {manwon(Math.max(0, cardThreshold - cardUsed))}만원 더 써야 공제가 시작됩니다.
+                  </>
+                )}
+              </div>
+            )}
+
+            <p className={s.groupNote}>연간 사용액을 결제수단별로 입력하세요. 공제율은 <strong>신용카드 {pct(CARD_RATE_CREDIT)} · 체크/현금영수증 {pct(CARD_RATE_CHECK)} · 전통시장·대중교통 {pct(CARD_RATE_MARKET)}</strong>입니다. 공제액은 기본한도 {manwon(CARD_LIMIT_LOW)}만원(총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_LIMIT_HIGH)}만원, 자녀 가산 별도)까지 먼저 채우고, 넘친 금액은 전통시장·대중교통 공제분(사용액의 {pct(CARD_RATE_MARKET)}) 안에서 최대 {manwon(CARD_EXTRA_LIMIT_LOW)}만원({manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_EXTRA_LIMIT_HIGH)}만원)까지 더 공제됩니다. 총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 이하는 도서·공연·박물관·영화·체육시설 등 문화체육 사용분({pct(CARD_RATE_CULTURE)})도 이 추가한도에 함께 들어가지만, 이 계산기는 문화체육 사용액 입력이 없어 반영하지 않습니다.</p>
+          </div>
+        </details>
+
+        <details className={s.group}>
+          <summary>
+            <span className={s.groupTitle}>
+              연금계좌·보험
+              <span className={s.groupHint}>연금저축 600·합산 900만 한도</span>
+            </span>
+            {chevron}
+          </summary>
+          <div className={s.groupBody}>
+            {amountInput('yet-pension', '연금저축 납입액', pensionSavings, setPensionSavings)}
+            {amountInput('yet-irp', 'IRP·퇴직연금 추가납입', irp, setIrp)}
+            {amountInput('yet-insurance', '보장성보험료', insurance, setInsurance, '0', <>한도 100만원 · 공제율 12%</>)}
+            <p className={s.groupNote}>연금저축 한도 <strong>{manwon(PENSION_SAVINGS_LIMIT)}만원</strong> · IRP 합산 한도 <strong>{manwon(PENSION_TOTAL_LIMIT)}만원</strong> · 세액공제율 총급여 5,500만 이하 15% / 초과 12%.</p>
+          </div>
+        </details>
+
+        <details className={s.group}>
+          <summary>
+            <span className={s.groupTitle}>
+              의료비·교육비·기부금
+              <span className={s.groupHint}>의료비 총급여 3% 초과분</span>
+            </span>
+            {chevron}
+          </summary>
+          <div className={s.groupBody}>
+            {amountInput('yet-medical', '의료비 — 본인·65세 이상·6세 이하·장애인 등', medical, setMedical, '0', <>한도 없음 · 두 칸 합계가 총급여 3%(약 {manwon(grossN * MEDICAL_FLOOR_RATE)}만원)를 넘는 분부터 공제</>)}
+            {amountInput('yet-medical-others', '의료비 — 그 밖의 부양가족', medicalOthers, setMedicalOthers, '0', <>3% 문턱은 이 금액에서 먼저 빼고, 남는 공제 대상은 연 {manwon(MEDICAL_OTHERS_LIMIT)}만원까지</>)}
+            {amountInput('yet-education', '교육비', education, setEducation)}
+            {amountInput('yet-donation', '기부금', donation, setDonation)}
+            <p className={s.groupNote}>의료비는 총급여 <strong>3% 초과분</strong>만 공제(공제율 15%)합니다. 본인·65세 이상·6세 이하·장애인·중증질환자 등의 의료비는 한도가 없고, 그 밖의 부양가족(배우자·65세 미만 부모·7세 이상 자녀 등) 의료비는 <strong>연 {manwon(MEDICAL_OTHERS_LIMIT)}만원</strong>까지입니다. 교육비·기부금 공제율 15%(기부금 1천만 초과분 30%).</p>
+          </div>
+        </details>
+
+        <details className={s.group}>
+          <summary>
+            <span className={s.groupTitle}>
+              월세 (무주택 세대주)
+              <span className={s.groupHint}>총급여 8천만 이하</span>
+            </span>
+            {chevron}
+          </summary>
+          <div className={s.groupBody}>
+            <div className={s.checkRow}>
+              <input
+                id="yet-homeless"
+                type="checkbox"
+                checked={isHomeless}
+                onChange={(e) => setIsHomeless(e.target.checked)}
+              />
+              <label htmlFor="yet-homeless">무주택 세대주입니다 (월세공제 요건)</label>
+            </div>
+            {amountInput('yet-rent', '월세 연 납부액', monthlyRent, setMonthlyRent, '0',
+              !isHomeless ? <>무주택 세대주 체크 시 공제가 적용됩니다.</> : grossN > RENT_GROSS_CAP ? <>총급여 8천만원 초과 — 월세 세액공제 대상이 아닙니다.</> : undefined,
+            )}
+            <p className={s.groupNote}>무주택 세대주이고 총급여 <strong>{manwon(RENT_GROSS_CAP)}만원 이하</strong>일 때 연 월세 1,000만원 한도로 세액공제(총급여 5,500만 이하 17% / 초과 15%).</p>
+          </div>
+        </details>
+
+        <details className={s.group}>
+          <summary>
+            <span className={s.groupTitle}>
+              고급 (경로·장애·4대보험 직접입력)
+              <span className={s.groupHint}>비우면 자동 추정</span>
+            </span>
+            {chevron}
+          </summary>
+          <div className={s.groupBody}>
+            <div className={s.countRows}>
+              {countRow('yet-elderly', '경로우대 수', '70세 이상', elderly, setElderly)}
+              {countRow('yet-disabled', '장애인 수', null, disabled, setDisabled)}
+            </div>
+            <div className={s.row2}>
+              {amountInput('yet-np', '국민연금 본인부담 (연)', nationalPension, setNationalPension, `비우면 추정 (약 ${won(r.pensionDeduction)}원)`)}
+              {amountInput('yet-other-ins', '건강·고용보험 본인부담 (연)', otherInsurance, setOtherInsurance, `비우면 추정 (약 ${won(r.insurancePaid)}원)`)}
+            </div>
+            <p className={s.groupNote}>경로우대(70세↑) 1인당 100만 추가공제 · 장애인 1인당 200만 추가공제. 국민연금·건강보험 본인부담을 비우면 총급여 기준으로 자동 추정합니다.</p>
+          </div>
+        </details>
       </div>
 
       {/* ── 핵심 수치 3분할 ── */}
@@ -484,15 +642,18 @@ export default function YearEndTaxClient() {
                 <td className={s.cellMono}>−{won(earnedDeduction)}원</td>
               </tr>
               <tr>
-                <td>인적공제 (본인·부양·경로·장애)</td>
+                <td>인적공제<span className={s.cellSub}>본인·부양·경로·장애</span></td>
                 <td className={s.cellMono}>−{won(r.personalDeduction)}원</td>
               </tr>
               <tr>
-                <td>연금보험료공제 (국민연금)</td>
+                <td>연금보험료공제<span className={s.cellSub}>국민연금</span></td>
                 <td className={s.cellMono}>−{won(r.pensionDeduction)}원</td>
               </tr>
               <tr>
-                <td>보험료 특별소득공제 (건보·고용){r.usedStandard && <span className={s.estBadge}>표준 선택으로 미적용</span>}</td>
+                <td>
+                  보험료 특별소득공제
+                  <span className={s.cellSub}>건보·고용{r.usedStandard && <span className={s.estBadge}>표준 선택으로 미적용</span>}</span>
+                </td>
                 <td className={s.cellMono}>−{won(r.insuranceDeduction)}원</td>
               </tr>
               <tr>
@@ -504,7 +665,7 @@ export default function YearEndTaxClient() {
                 <td className={`${s.cellMono} ${s.cellAccent}`}><strong>{won(r.taxBase)}원</strong></td>
               </tr>
               <tr>
-                <td className={s.cellMuted}>× 누진세율 → 산출세액</td>
+                <td className={s.cellMuted}>× 누진세율<span className={s.cellSub}>→ 산출세액</span></td>
                 <td className={`${s.cellMono} ${s.cellMuted}`}>{won(r.computedTax)}원</td>
               </tr>
 
@@ -524,18 +685,18 @@ export default function YearEndTaxClient() {
               <tr>
                 <td>
                   {r.usedStandard ? '표준세액공제' : '특별·월세 세액공제'}
-                  {r.usedStandard && <span className={s.estBadge}>표준 13만 적용</span>}
+                  {r.usedStandard && <span className={s.cellSub}><span className={`${s.estBadge} ${s.badgeFlush}`}>표준 13만 적용</span></span>}
                 </td>
                 <td className={s.cellMono}>−{won(r.appliedSpecialBlock)}원</td>
               </tr>
               {!r.usedStandard && r.rentCredit > 0 && (
                 <tr>
-                  <td className={s.cellMuted}>┗ 월세 세액공제 (포함)</td>
+                  <td className={`${s.cellMuted} ${s.cellIndent}`}>┗ 월세 세액공제<span className={s.cellSub}>위 금액에 포함</span></td>
                   <td className={`${s.cellMono} ${s.cellMuted}`}>{won(r.rentCredit)}원</td>
                 </tr>
               )}
               <tr className={s.cellTotal}>
-                <td><strong>= 결정세액 (소득세)</strong></td>
+                <td><strong>= 결정세액</strong><span className={s.cellSub}>소득세</span></td>
                 <td className={`${s.cellMono} ${s.cellAccent}`}><strong>{won(r.decidedIncomeTax)}원</strong></td>
               </tr>
             </tbody>
@@ -544,22 +705,10 @@ export default function YearEndTaxClient() {
         <p className={s.helpText}>
           <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>은 건강·고용보험료 소득공제, 특별·월세 세액공제를 하나도 받지 않을 때만 적용됩니다. 두 경우를 모두 계산해 결정세액이 작은 쪽을 자동 적용합니다. 결정세액(소득세)에 지방소득세 10%를 더한 값이 총 결정세액입니다.
         </p>
+        <p className={s.helpText}>
+          부양가족은 1인당 {manwon(PERSONAL_DEDUCTION)}만원 기본공제를 받습니다. 자녀세액공제(1명 {manwon(childTaxCredit(1))}만·2명 {manwon(childTaxCredit(2))}만원)는 {YEAR_END_TAX_YEAR}년 귀속부터 나이 기준이 {CHILD_RULE.minAge}세 이상{CHILD_RULE.excludeBirthYears.length > 0 && <>(단 {CHILD_RULE.excludeBirthYears.join('·')}년생 제외)</>}으로 올라, {CHILD_YEARS.from}~{CHILD_YEARS.to}년생 자녀만 받습니다. {CHILD_YEARS.to + 1}년 이후 출생 자녀는 &lsquo;그 밖의 자녀&rsquo;에 넣으면 기본공제와 카드 한도 가산만 반영됩니다. 자녀가 있으면 신용카드 공제 한도도 1인당 {manwon(CARD_CHILD_ADD_LOW)}만원(총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_CHILD_ADD_HIGH)}만원), 최대 {CARD_CHILD_ADD_MAX_KIDS}명분까지 늘어납니다.
+        </p>
       </div>
-
-      {/* ── 신용카드 문턱 ── */}
-      {cardEntered && (
-        <div className={`${s.tipBox} ${cardOverThreshold ? s.thresholdHit : s.thresholdMiss}`}>
-          {cardOverThreshold ? (
-            <>
-              <strong>✓ 신용카드 문턱 도달</strong> — 사용액 {manwon(cardUsed)}만원이 총급여 25%({manwon(cardThreshold)}만원)를 넘어 소득공제 <strong>{won(r.cardDeduction)}원</strong>이 적용됐습니다. 문턱 초과분은 결제수단별 공제율(신용 15%·체크/현금 30%·전통시장·대중교통 40%)이 적용됩니다.
-            </>
-          ) : (
-            <>
-              <strong>아직 문턱 미도달</strong> — 신용카드 등 소득공제는 사용액이 총급여 25%(<strong>{manwon(cardThreshold)}만원</strong>)를 넘는 분부터 적용됩니다. 현재 {manwon(cardUsed)}만원으로 약 {manwon(Math.max(0, cardThreshold - cardUsed))}만원 더 써야 공제가 시작됩니다.
-            </>
-          )}
-        </div>
-      )}
 
       {/* ── 절세 팁 (한계세율 기반) ── */}
       {((pensionHeadroom > 0 && pensionExtraRefund > 0) || r.usedStandard) && (
@@ -567,113 +716,17 @@ export default function YearEndTaxClient() {
           <span className={s.cardLabel}>막판 절세 팁</span>
           {pensionHeadroom > 0 && pensionExtraRefund > 0 && (
             <div className={s.tipBox}>
-              💡 연금저축·IRP를 <strong>{manwon(pensionHeadroom)}만원</strong> 더 넣으면(합산 한도 {manwon(PENSION_TOTAL_LIMIT)}만원까지) 세액공제율 {Math.round(pensionRate * 100)}% 적용으로 결정세액(지방세 포함)이 약 <strong>{won(pensionExtraRefund)}원</strong> 줄어 환급이 그만큼 늘 수 있습니다.
+              연금저축·IRP를 <strong>{manwon(pensionHeadroom)}만원</strong> 더 넣으면(합산 한도 {manwon(PENSION_TOTAL_LIMIT)}만원까지) 세액공제율 {Math.round(pensionRate * 100)}% 적용으로 결정세액(지방세 포함)이 약 <strong>{won(pensionExtraRefund)}원</strong> 줄어 환급이 그만큼 늘 수 있습니다.
               {pensionTipCapped && <> 남은 결정세액이 적어 공제액 전부가 반영되지는 않으니, 이 금액만큼만 효과가 있다고 보세요.</>}
             </div>
           )}
           {r.usedStandard && (
             <div className={s.tipBox}>
-              💡 지금은 건강·고용보험료 소득공제와 특별·월세 세액공제를 받는 것보다 <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>이 유리해 표준을 적용했습니다. 의료비·교육비·기부금·월세가 더 있으면 항목별 공제가 유리해지는 시점부터 환급이 늘어납니다.
+              지금은 건강·고용보험료 소득공제와 특별·월세 세액공제를 받는 것보다 <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>이 유리해 표준을 적용했습니다. 의료비·교육비·기부금·월세가 더 있으면 항목별 공제가 유리해지는 시점부터 환급이 늘어납니다.
             </div>
           )}
         </div>
       )}
-
-      {/* ── 추가 입력 그룹 (접기) ── */}
-      <details className={s.group} open>
-        <summary>
-          신용카드·현금영수증
-          <span className={s.groupHint}>총급여 25% 초과분 공제</span>
-          <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
-            <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </summary>
-        <div className={s.groupBody}>
-          <p className={s.groupNote}>연간 사용액을 결제수단별로 입력하세요. 공제율은 <strong>신용카드 {pct(CARD_RATE_CREDIT)} · 체크/현금영수증 {pct(CARD_RATE_CHECK)} · 전통시장·대중교통 {pct(CARD_RATE_MARKET)}</strong>입니다. 공제액은 기본한도 {manwon(CARD_LIMIT_LOW)}만원(총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_LIMIT_HIGH)}만원, 자녀 가산 별도)까지 먼저 채우고, 넘친 금액은 전통시장·대중교통 공제분(사용액의 {pct(CARD_RATE_MARKET)}) 안에서 최대 {manwon(CARD_EXTRA_LIMIT_LOW)}만원({manwon(CARD_LOW_GROSS_CUT)}만원 초과 {manwon(CARD_EXTRA_LIMIT_HIGH)}만원)까지 더 공제됩니다. 총급여 {manwon(CARD_LOW_GROSS_CUT)}만원 이하는 도서·공연·박물관·영화·체육시설 등 문화체육 사용분({pct(CARD_RATE_CULTURE)})도 이 추가한도에 함께 들어가지만, 이 계산기는 문화체육 사용액 입력이 없어 반영하지 않습니다.</p>
-          {amountInput('yet-credit', '신용카드 사용액', creditCard, setCreditCard)}
-          {amountInput('yet-check', '체크카드·현금영수증', checkCash, setCheckCash)}
-          {amountInput('yet-market', '전통시장·대중교통', marketTransit, setMarketTransit)}
-        </div>
-      </details>
-
-      <details className={s.group}>
-        <summary>
-          연금계좌·보험
-          <span className={s.groupHint}>연금저축 600·합산 900만 한도</span>
-          <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
-            <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </summary>
-        <div className={s.groupBody}>
-          <p className={s.groupNote}>연금저축 한도 <strong>{manwon(PENSION_SAVINGS_LIMIT)}만원</strong> · IRP 합산 한도 <strong>{manwon(PENSION_TOTAL_LIMIT)}만원</strong> · 세액공제율 총급여 5,500만 이하 15% / 초과 12%.</p>
-          {amountInput('yet-pension', '연금저축 납입액', pensionSavings, setPensionSavings)}
-          {amountInput('yet-irp', 'IRP·퇴직연금 추가납입', irp, setIrp)}
-          {amountInput('yet-insurance', '보장성보험료', insurance, setInsurance, '0', <>한도 100만원 · 공제율 12%</>)}
-        </div>
-      </details>
-
-      <details className={s.group}>
-        <summary>
-          의료비·교육비·기부금
-          <span className={s.groupHint}>의료비 총급여 3% 초과분</span>
-          <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
-            <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </summary>
-        <div className={s.groupBody}>
-          <p className={s.groupNote}>의료비는 총급여 <strong>3% 초과분</strong>만 공제(공제율 15%)합니다. 본인·65세 이상·6세 이하·장애인·중증질환자 등의 의료비는 한도가 없고, 그 밖의 부양가족(배우자·65세 미만 부모·7세 이상 자녀 등) 의료비는 <strong>연 {manwon(MEDICAL_OTHERS_LIMIT)}만원</strong>까지입니다. 교육비·기부금 공제율 15%(기부금 1천만 초과분 30%).</p>
-          {amountInput('yet-medical', '의료비 — 본인·65세 이상·6세 이하·장애인 등', medical, setMedical, '0', <>한도 없음 · 두 칸 합계가 총급여 3%(약 {manwon(grossN * MEDICAL_FLOOR_RATE)}만원)를 넘는 분부터 공제</>)}
-          {amountInput('yet-medical-others', '의료비 — 그 밖의 부양가족', medicalOthers, setMedicalOthers, '0', <>3% 문턱은 이 금액에서 먼저 빼고, 남는 공제 대상은 연 {manwon(MEDICAL_OTHERS_LIMIT)}만원까지</>)}
-          {amountInput('yet-education', '교육비', education, setEducation)}
-          {amountInput('yet-donation', '기부금', donation, setDonation)}
-        </div>
-      </details>
-
-      <details className={s.group}>
-        <summary>
-          월세 (무주택 세대주)
-          <span className={s.groupHint}>총급여 8천만 이하</span>
-          <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
-            <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </summary>
-        <div className={s.groupBody}>
-          <p className={s.groupNote}>무주택 세대주이고 총급여 <strong>{manwon(RENT_GROSS_CAP)}만원 이하</strong>일 때 연 월세 1,000만원 한도로 세액공제(총급여 5,500만 이하 17% / 초과 15%).</p>
-          <div className={s.checkRow}>
-            <input
-              id="yet-homeless"
-              type="checkbox"
-              checked={isHomeless}
-              onChange={(e) => setIsHomeless(e.target.checked)}
-            />
-            <label htmlFor="yet-homeless">무주택 세대주입니다 (월세공제 요건)</label>
-          </div>
-          {amountInput('yet-rent', '월세 연 납부액', monthlyRent, setMonthlyRent, '0',
-            !isHomeless ? <>무주택 세대주 체크 시 공제가 적용됩니다.</> : grossN > RENT_GROSS_CAP ? <>총급여 8천만원 초과 — 월세 세액공제 대상이 아닙니다.</> : undefined,
-          )}
-        </div>
-      </details>
-
-      <details className={s.group}>
-        <summary>
-          고급 (경로·장애·4대보험 직접입력)
-          <span className={s.groupHint}>비우면 자동 추정</span>
-          <svg className={s.groupChevron} width="14" height="14" viewBox="0 0 12 12" aria-hidden>
-            <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </summary>
-        <div className={s.groupBody}>
-          <p className={s.groupNote}>경로우대(70세↑) 1인당 100만 추가공제 · 장애인 1인당 200만 추가공제. 국민연금·건강보험 본인부담을 비우면 총급여 기준으로 자동 추정합니다.</p>
-          <div className={s.row2}>
-            {countInput('yet-elderly', '경로우대 (70세↑) 수', elderly, setElderly)}
-            {countInput('yet-disabled', '장애인 수', disabled, setDisabled)}
-          </div>
-          <div className={s.row2}>
-            {amountInput('yet-np', '국민연금 본인부담 (연)', nationalPension, setNationalPension, `비우면 추정 (약 ${won(r.pensionDeduction)}원)`)}
-            {amountInput('yet-other-ins', '건강·고용보험 본인부담 (연)', otherInsurance, setOtherInsurance, `비우면 추정 (약 ${won(r.insurancePaid)}원)`)}
-          </div>
-        </div>
-      </details>
 
       <a href="/tools/finance/salary" className={s.crossLink}>
         연봉 실수령액 계산기 → 매달 떼이는 세금·4대보험부터 확인

@@ -3,6 +3,7 @@
 import Disclaimer from '@/components/Disclaimer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import s from './caffeine.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─── 데이터: 음료 프리셋 (한국 시장 기준) ─── */
 type DrinkCat = 'coffee' | 'tea' | 'soda' | 'energy' | 'sweet' | 'custom'
@@ -11,45 +12,44 @@ interface DrinkPreset {
   id: string
   cat: DrinkCat
   name: string
-  caffeine: number // mg
-  icon: string
+  caffeine: number
 }
 
 const DRINK_PRESETS: DrinkPreset[] = [
   // ☕ 커피
-  { id: 'americano-t', cat: 'coffee', name: '아메리카노 (Tall)', caffeine: 150, icon: '☕' },
-  { id: 'americano-g', cat: 'coffee', name: '아메리카노 (Grande)', caffeine: 225, icon: '☕' },
-  { id: 'americano-v', cat: 'coffee', name: '아메리카노 (Venti)', caffeine: 300, icon: '☕' },
-  { id: 'latte',       cat: 'coffee', name: '카페라떼 (Tall)',  caffeine: 75,  icon: '🥛' },
-  { id: 'cold-brew',   cat: 'coffee', name: '콜드브루 (Tall)',  caffeine: 195, icon: '🧊' },
-  { id: 'espresso',    cat: 'coffee', name: '에스프레소 1샷',    caffeine: 75,  icon: '☕' },
-  { id: 'capsule',     cat: 'coffee', name: '캡슐커피 1개',      caffeine: 70,  icon: '🟤' },
-  { id: 'mix',         cat: 'coffee', name: '믹스커피 1포',      caffeine: 50,  icon: '☕' },
-  { id: 'decaf',       cat: 'coffee', name: '디카페인 (Tall)',   caffeine: 10,  icon: '☕' },
+  { id: 'americano-t', cat: 'coffee', name: '아메리카노 (Tall)', caffeine: 150 },
+  { id: 'americano-g', cat: 'coffee', name: '아메리카노 (Grande)', caffeine: 225 },
+  { id: 'americano-v', cat: 'coffee', name: '아메리카노 (Venti)', caffeine: 300 },
+  { id: 'latte',       cat: 'coffee', name: '카페라떼 (Tall)',  caffeine: 75 },
+  { id: 'cold-brew',   cat: 'coffee', name: '콜드브루 (Tall)',  caffeine: 195 },
+  { id: 'espresso',    cat: 'coffee', name: '에스프레소 1샷',    caffeine: 75 },
+  { id: 'capsule',     cat: 'coffee', name: '캡슐커피 1개',      caffeine: 70 },
+  { id: 'mix',         cat: 'coffee', name: '믹스커피 1포',      caffeine: 50 },
+  { id: 'decaf',       cat: 'coffee', name: '디카페인 (Tall)',   caffeine: 10 },
   // 🍵 차
-  { id: 'green-tea',   cat: 'tea', name: '녹차 (티백 1개)',     caffeine: 30,  icon: '🍵' },
-  { id: 'black-tea',   cat: 'tea', name: '홍차 (티백 1개)',     caffeine: 47,  icon: '🍵' },
-  { id: 'matcha',      cat: 'tea', name: '말차 (1잔)',          caffeine: 70,  icon: '🍵' },
-  { id: 'milk-tea',    cat: 'tea', name: '밀크티 (1잔)',        caffeine: 50,  icon: '🥤' },
+  { id: 'green-tea',   cat: 'tea', name: '녹차 (티백 1개)',     caffeine: 30 },
+  { id: 'black-tea',   cat: 'tea', name: '홍차 (티백 1개)',     caffeine: 47 },
+  { id: 'matcha',      cat: 'tea', name: '말차 (1잔)',          caffeine: 70 },
+  { id: 'milk-tea',    cat: 'tea', name: '밀크티 (1잔)',        caffeine: 50 },
   // 🥤 탄산
-  { id: 'cola',        cat: 'soda', name: '콜라 355ml',         caffeine: 35,  icon: '🥤' },
-  { id: 'diet-cola',   cat: 'soda', name: '다이어트콜라 355ml', caffeine: 47,  icon: '🥤' },
-  { id: 'mountain-dew',cat: 'soda', name: '마운틴듀 355ml',     caffeine: 54,  icon: '🥤' },
+  { id: 'cola',        cat: 'soda', name: '콜라 355ml',         caffeine: 35 },
+  { id: 'diet-cola',   cat: 'soda', name: '다이어트콜라 355ml', caffeine: 47 },
+  { id: 'mountain-dew',cat: 'soda', name: '마운틴듀 355ml',     caffeine: 54 },
   // ⚡ 에너지 — 국내 유통 제품 표기 기준 (레드불코리아: 250ml 62.5mg = 0.25mg/ml, 355ml는 같은 농도 환산 88.75mg / 몬스터 국내 355ml 100mg)
-  { id: 'redbull',     cat: 'energy', name: '레드불 250ml',      caffeine: 62.5, icon: '⚡' },
-  { id: 'monster',     cat: 'energy', name: '몬스터 355ml',      caffeine: 100, icon: '⚡' },
-  { id: 'hot6',        cat: 'energy', name: '핫식스 250ml',      caffeine: 60,  icon: '⚡' },
-  { id: 'bacchus',     cat: 'energy', name: '박카스',            caffeine: 30,  icon: '⚡' },
-  { id: 'redbull-l',   cat: 'energy', name: '레드불 355ml',      caffeine: 89,  icon: '⚡' },
+  { id: 'redbull',     cat: 'energy', name: '레드불 250ml',      caffeine: 62.5 },
+  { id: 'monster',     cat: 'energy', name: '몬스터 355ml',      caffeine: 100 },
+  { id: 'hot6',        cat: 'energy', name: '핫식스 250ml',      caffeine: 60 },
+  { id: 'bacchus',     cat: 'energy', name: '박카스',            caffeine: 30 },
+  { id: 'redbull-l',   cat: 'energy', name: '레드불 355ml',      caffeine: 89 },
   // 🍫 디저트
-  { id: 'dark-choco',  cat: 'sweet', name: '다크초콜릿 28g',     caffeine: 24,  icon: '🍫' },
-  { id: 'milk-choco',  cat: 'sweet', name: '밀크초콜릿 28g',     caffeine: 9,   icon: '🍫' },
-  { id: 'choco-ice',   cat: 'sweet', name: '초코아이스크림',     caffeine: 8,   icon: '🍦' },
+  { id: 'dark-choco',  cat: 'sweet', name: '다크초콜릿 28g',     caffeine: 24 },
+  { id: 'milk-choco',  cat: 'sweet', name: '밀크초콜릿 28g',     caffeine: 9 },
+  { id: 'choco-ice',   cat: 'sweet', name: '초코아이스크림',     caffeine: 8 },
 ]
 
 const CAT_LABELS: Record<DrinkCat, string> = {
-  coffee: '☕ 커피', tea: '🍵 차', soda: '🥤 탄산',
-  energy: '⚡ 에너지', sweet: '🍫 디저트', custom: '✏️ 직접 입력',
+  coffee: '커피', tea: '차', soda: '탄산',
+  energy: '에너지', sweet: '디저트', custom: '직접 입력',
 }
 
 /* ─── 반감기 프리셋 ─── */
@@ -386,21 +386,21 @@ export default function CaffeineClient() {
   /* ─── 상태 ─── */
   const sleepImpact = (() => {
     if (bedtimeMs === null) return null
-    if (bedtimeBodyMg < 30) return { label: '😴 영향 거의 없음', color: '#059669' }
-    if (bedtimeBodyMg < 50) return { label: '😌 가벼운 영향 가능', color: '#0891B2' }
-    if (bedtimeBodyMg < 100) return { label: '😬 입면 지연 가능', color: '#D97706' }
-    if (bedtimeBodyMg < 200) return { label: '😵 수면 질 큰 영향', color: '#EA580C' }
-    return { label: '🚨 깊은 수면 차단 수준', color: '#DC2626' }
+    if (bedtimeBodyMg < 30) return { label: '영향 거의 없음', color: 'var(--emerald-600)' }
+    if (bedtimeBodyMg < 50) return { label: '가벼운 영향 가능', color: 'var(--cyan-600)' }
+    if (bedtimeBodyMg < 100) return { label: '입면 지연 가능', color: 'var(--amber-600)' }
+    if (bedtimeBodyMg < 200) return { label: '수면 질 큰 영향', color: 'var(--orange-600)' }
+    return { label: '깊은 수면 차단 수준', color: 'var(--red-600)' }
   })()
 
   const dailyPctRaw = (todayTotalMg / dailyLimit) * 100  // 미캡 — 초과 시 100% 넘게 표시
   const dailyPct = Math.min(100, dailyPctRaw)            // 막대 너비용 (최대 100%)
   const dailyStatus =
-    todayTotalMg > dailyLimit ? { label: '🚨 기준 초과', color: '#DC2626' }
-    : dailyPctRaw >= 100 ? { label: '🟠 기준 도달', color: '#EA580C' }
-    : dailyPctRaw >= 90 ? { label: '🟠 기준 거의 도달', color: '#EA580C' }
-    : dailyPctRaw >= 60 ? { label: '⚠️ 기준 근접', color: '#D97706' }
-    : { label: '✅ 여유', color: '#059669' }
+    todayTotalMg > dailyLimit ? { label: '기준 초과', color: 'var(--red-600)' }
+    : dailyPctRaw >= 100 ? { label: '기준 도달', color: 'var(--orange-600)' }
+    : dailyPctRaw >= 90 ? { label: '기준 거의 도달', color: 'var(--orange-600)' }
+    : dailyPctRaw >= 60 ? { label: '기준 근접', color: 'var(--amber-600)' }
+    : { label: '✓ 여유', color: 'var(--emerald-600)' }
 
   /* ─── 차트 SVG ─── */
   const W = chartW, H = 220, PL = 44, PR = 16, PT = 18, PB = 32
@@ -435,71 +435,11 @@ export default function CaffeineClient() {
         반감기 5시간 (성인 평균) 기반 지수 붕괴 모델. 개인차 ±30%, 일반 안내용입니다.
       </Disclaimer>
 
-      {/* ─── 메인 히어로: 현재 체내 카페인 ─── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>현재 체내 카페인</div>
-        {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
-        <div className={s.heroNumRow} aria-live="off">
-          <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
-          <span className={s.heroUnit}>mg</span>
-        </div>
-        <div className={s.heroSub}>
-          반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
-        </div>
-        <div className={s.dailyBar}>
-          <div className={s.dailyBarFill}
-               style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
-        </div>
-        <div className={s.dailyMeta}>
-          <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
-          <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
-        </div>
-      </div>
-
-      {/* ─── 설정: 반감기·일일 한도 ─── */}
-      <div className={s.card}>
-        <div className={s.cardLabel}>개인 설정</div>
-
-        <div className={s.subLabel}>반감기 (대사 속도)</div>
-        <div className={s.optionGrid} role="group" aria-label="반감기(대사 속도) 선택">
-          {HALF_LIFE_PRESETS.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={halfLifeId === p.id}
-              className={`${s.optionBtn} ${halfLifeId === p.id ? s.optionActive : ''}`}
-              onClick={() => setHalfLifeId(p.id)}
-              title={p.desc}
-            >
-              <span className={s.optionTitle}>{p.label}</span>
-              <span className={s.optionSub}>{p.hours}h</span>
-            </button>
-          ))}
-        </div>
-
-        <div className={s.subLabel} style={{ marginTop: 14 }}>일일 섭취 기준</div>
-        <div className={s.limitRow} role="group" aria-label="일일 섭취 기준 선택">
-          {DAILY_LIMITS.map(p => (
-            <button
-              key={p.id}
-              type="button"
-              aria-pressed={dailyLimitId === p.id}
-              className={`${s.limitBtn} ${dailyLimitId === p.id ? s.optionActive : ''}`}
-              onClick={() => setDailyLimitId(p.id)}
-            >
-              {p.label}<span className={s.limitMg}>{p.mg}mg</span>
-            </button>
-          ))}
-        </div>
-        <p className={s.addableNote}>
-          ※ 성인 400mg은 FDA가 &ldquo;대부분 건강한 성인에게 부정적 영향과 일반적으로 연관되지 않는 양&rdquo;으로 안내하는 수치입니다. 청소년 125mg·어린이 45mg은 체중 약 50·18kg(2.5mg/kg) 가정값으로, 실제 체중에 따라 달라집니다.
-        </p>
-      </div>
-
-      {/* ─── 음료 추가 ─── */}
+      {/* ─── 음료 추가 — 주 입력이라 맨 위(결과는 바로 아래) ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>음료 추가</div>
 
+        <div className={s.timeLine}>
         <div className={s.subLabel}>마신 시각</div>
         <div className={s.timeRow} role="group" aria-label="마신 시각 입력 방식">
           <button
@@ -530,6 +470,7 @@ export default function CaffeineClient() {
             </div>
           )}
         </div>
+        </div>
 
         <div className={s.subLabel} style={{ marginTop: 12 }}>음료 종류</div>
         <div className={s.catTabs} role="group" aria-label="음료 종류 선택">
@@ -553,7 +494,6 @@ export default function CaffeineClient() {
                 className={s.presetBtn}
                 onClick={() => addPreset(p)}
               >
-                <span className={s.presetIcon}>{p.icon}</span>
                 <div className={s.presetText}>
                   <div className={s.presetName}>{p.name}</div>
                   <div className={s.presetMg}>{p.caffeine}mg</div>
@@ -597,6 +537,29 @@ export default function CaffeineClient() {
         )}
       </div>
 
+      {/* ─── 메인 히어로: 현재 체내 카페인 — 음료 추가 바로 아래 ─── */}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>현재 체내 카페인</div>
+          {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
+          <div className={s.heroNumRow} aria-live="off">
+            <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
+            <span className={s.heroUnit}>mg</span>
+          </div>
+          <div className={s.heroSub}>
+            반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
+          </div>
+          <div className={s.dailyBar}>
+            <div className={s.dailyBarFill}
+                 style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
+          </div>
+          <div className={s.dailyMeta}>
+            <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
+            <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
+          </div>
+        </div>
+      </ResultBand>
+
       {/* ─── 오늘 기록 ─── */}
       <div className={s.card}>
         <div className={s.cardLabel}>
@@ -632,6 +595,46 @@ export default function CaffeineClient() {
         )}
       </div>
 
+      {/* ─── 설정: 반감기·일일 한도 — 바꾸는 일이 드물어 결과·기록 뒤(바꾸면 결과에 반영) ─── */}
+      <div className={s.card}>
+        <div className={s.cardLabel}>개인 설정</div>
+
+        <div className={s.subLabel}>반감기 (대사 속도)</div>
+        <div className={s.optionGrid} role="group" aria-label="반감기(대사 속도) 선택">
+          {HALF_LIFE_PRESETS.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={halfLifeId === p.id}
+              className={`${s.optionBtn} ${halfLifeId === p.id ? s.optionActive : ''}`}
+              onClick={() => setHalfLifeId(p.id)}
+              title={p.desc}
+            >
+              <span className={s.optionTitle}>{p.label}</span>
+              <span className={s.optionSub}>{p.hours}h</span>
+            </button>
+          ))}
+        </div>
+
+        <div className={s.subLabel} style={{ marginTop: 14 }}>일일 섭취 기준</div>
+        <div className={s.limitRow} role="group" aria-label="일일 섭취 기준 선택">
+          {DAILY_LIMITS.map(p => (
+            <button
+              key={p.id}
+              type="button"
+              aria-pressed={dailyLimitId === p.id}
+              className={`${s.limitBtn} ${dailyLimitId === p.id ? s.optionActive : ''}`}
+              onClick={() => setDailyLimitId(p.id)}
+            >
+              {p.label}<span className={s.limitMg}>{p.mg}mg</span>
+            </button>
+          ))}
+        </div>
+        <p className={s.addableNote}>
+          ※ 성인 400mg은 FDA가 &ldquo;대부분 건강한 성인에게 부정적 영향과 일반적으로 연관되지 않는 양&rdquo;으로 안내하는 수치입니다. 청소년 125mg·어린이 45mg은 체중 약 50·18kg(2.5mg/kg) 가정값으로, 실제 체중에 따라 달라집니다.
+        </p>
+      </div>
+
       {/* ─── 수면 영향 ─── */}
       <div className={s.sleepCard}>
         <div className={s.cardLabel}>수면 영향 예측</div>
@@ -656,7 +659,7 @@ export default function CaffeineClient() {
                 </div>
                 <div className={s.sleepLabel}>취침 시 잔존 카페인</div>
               </div>
-              <div className={s.sleepStatus} style={{ color: sleepImpact.color, borderColor: `${sleepImpact.color}55` }}>
+              <div className={s.sleepStatus} style={{ color: sleepImpact.color, borderColor: `color-mix(in srgb, ${sleepImpact.color} 33%, transparent)` }}>
                 {sleepImpact.label}
               </div>
             </div>
@@ -666,20 +669,20 @@ export default function CaffeineClient() {
                 <div className={s.addableTitle}>취침 시 잔존을 기준치 이하로 두려면 (참고 · 내부 추정)</div>
                 <div className={s.addableGrid}>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>💚 ~ 30mg</span>
+                    <span className={s.addableThresh}>~ 30mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.safe30))}mg</span>
                   </div>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>💙 ~ 50mg</span>
+                    <span className={s.addableThresh}>~ 50mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.ok50))}mg</span>
                   </div>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>🟡 ~ 100mg</span>
+                    <span className={s.addableThresh}>~ 100mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.caution100))}mg</span>
                   </div>
                 </div>
                 <p className={s.addableNote}>
-                  💡 100mg = 아메리카노 Tall 약 0.7잔 · 50mg = 콜라 1.4캔 · 30mg = 녹차 1잔
+                  100mg = 아메리카노 Tall 약 0.7잔 · 50mg = 콜라 1.4캔 · 30mg = 녹차 1잔
                 </p>
                 <p className={s.addableNote}>
                   ※ 30·50·100mg은 임상 확정 기준이 아닌 본 도구의 내부 참고치이며, 위 값은 일일 섭취 기준({dailyLimit}mg) 잔여 한도 안에서만 표시됩니다{maxAddableForSafe.dailyHeadroom <= 0 ? ' — 오늘은 이미 기준에 도달했습니다' : ''}.
@@ -722,10 +725,10 @@ export default function CaffeineClient() {
             {[30, 100, 200].filter(t => t < maxMg).map(t => (
               <g key={t}>
                 <line x1={PL} x2={W - PR} y1={yFromMg(t)} y2={yFromMg(t)}
-                  stroke={t === 30 ? '#059669' : t === 100 ? '#D97706' : '#DC2626'}
+                  stroke={t === 30 ? 'var(--emerald-600)' : t === 100 ? 'var(--amber-600)' : 'var(--red-600)'}
                   strokeWidth="1" strokeDasharray="3 4" opacity="0.6" />
                 <text x={W - PR - 4} y={yFromMg(t) - 3}
-                  fill={t === 30 ? '#059669' : t === 100 ? '#D97706' : '#DC2626'}
+                  fill={t === 30 ? 'var(--emerald-600)' : t === 100 ? 'var(--amber-600)' : 'var(--red-600)'}
                   fontSize="11" textAnchor="end">{t}mg</text>
               </g>
             ))}
@@ -748,9 +751,9 @@ export default function CaffeineClient() {
           </svg>
           <div className={s.chartLegend}>
             <span><span className={s.dot} style={{ background: 'var(--accent)' }} />체내 카페인</span>
-            <span><span className={s.dot} style={{ background: '#059669' }} />참고선 30mg</span>
-            <span><span className={s.dot} style={{ background: '#D97706' }} />참고선 100mg</span>
-            <span><span className={s.dot} style={{ background: '#DC2626' }} />참고선 200mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--emerald-600)' }} />참고선 30mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--amber-600)' }} />참고선 100mg</span>
+            <span><span className={s.dot} style={{ background: 'var(--red-600)' }} />참고선 200mg</span>
           </div>
         </div>
       )}

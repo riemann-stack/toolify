@@ -112,7 +112,7 @@ export default function FrequencyPage() {
           </p>
 
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-card)', padding: '20px 22px', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>핵심 공식</p>
+            <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>핵심 공식</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {[
                 { label: 'Hz → MIDI',       formula: 'MIDI = 69 + 12 × log₂(Hz / 440)' },
@@ -121,7 +121,7 @@ export default function FrequencyPage() {
                 { label: '파장(cm)',        formula: 'λ = 34,300 cm/s ÷ Hz' },
               ].map(({ label, formula }) => (
                 <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 'var(--radius-s)', padding: '10px 14px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--accent-ink)', fontWeight: 600, minWidth: 70, letterSpacing: '0.03em' }}>{label}</span>
+                  <span style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 600, minWidth: 70, letterSpacing: '0.03em' }}>{label}</span>
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text)', fontWeight: 700 }}>{formula}</span>
                 </div>
               ))}
@@ -464,20 +464,19 @@ export default function FrequencyPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/tap-tempo?tab=delay', icon: '🎛️', name: '딜레이 타임 계산', desc: '음표별 딜레이 ms — 탭 템포 계산기의 딜레이 탭' },
-              { href: '/tools/art/golden-ratio',icon: '🌀', name: '황금 비율 계산기',       desc: '음악 구성에 황금 비율 적용' },
-              { href: '/tools/art/tap-tempo',    icon: '🥁', name: '탭 템포',               desc: '박자에 맞춰 탭해 BPM 측정' },
-              { href: '/tools/art/vocal-range',  icon: '🎤', name: '음역대 측정기',         desc: '마이크로 최저·최고음 측정' },
+              { href: '/tools/art/tap-tempo?tab=delay', name: '딜레이 타임 계산', desc: '음표별 딜레이 ms — 탭 템포 계산기의 딜레이 탭' },
+              { href: '/tools/art/golden-ratio',name: '황금 비율 계산기',       desc: '음악 구성에 황금 비율 적용' },
+              { href: '/tools/art/tap-tempo',    name: '탭 템포',               desc: '박자에 맞춰 탭해 BPM 측정' },
+              { href: '/tools/art/vocal-range',  name: '음역대 측정기',         desc: '마이크로 최저·최고음 측정' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
+                  <div style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
                 </div>
               </Link>
             ))}
