@@ -3,7 +3,8 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
-import { useState, useMemo, useEffect } from 'react'
+import UiIcon from '@/components/UiIcon'
+import { Fragment, useState, useMemo, useEffect } from 'react'
 import styles from './nuts.module.css'
 import {
   NUTS_DATA, PROC_DATA, POPULAR_MIXES,
@@ -26,6 +27,8 @@ export default function NutsClient() {
   const [dailyKcal, setDailyKcal] = useState('')
   const [amounts, setAmounts] = useState<AmountMap>({ almond: 28 })
   const [mounted, setMounted] = useState(false)
+  // 알레르기·하루 목표 접힘 — 저장된 값이 기본값과 다르면 펼친 채로 시작
+  const [optsOpen, setOptsOpen] = useState(false)
 
   // localStorage 로드
   useEffect(() => {
@@ -34,6 +37,7 @@ export default function NutsClient() {
     if (s.goal) setGoal(s.goal)
     if (s.dailyKcal) setDailyKcal(s.dailyKcal)
     if (s.proc) setProc(s.proc)
+    if (s.allergies?.length || (s.weight && s.weight !== 65) || (s.goal && s.goal !== 'maintain') || s.dailyKcal) setOptsOpen(true)
     if (s.allergies) {
       const saved = s.allergies
       setAllergies(saved)
@@ -161,6 +165,13 @@ export default function NutsClient() {
 
   // 가시 견과 (알레르기 필터)
   const visibleNuts = NUTS_DATA.filter((n) => !isAllergenic(n.allergyGroup))
+  // 양 입력 줄 — 고른 견과(0g 포함, 입력칸이 사라지지 않게) · 표의 순서 그대로
+  const pickedNuts = visibleNuts.filter((n) => amounts[n.key] !== undefined)
+  // 지금 고른 조합이 인기 믹스와 같으면 그 믹스 버튼을 눌린 상태로
+  const activeMix = POPULAR_MIXES.find((p) => {
+    const keys = Object.keys(amounts)
+    return p.items.length === keys.length && p.items.every((it) => amounts[it.key] === it.grams)
+  }) ?? null
 
   // 카드는 선택됐지만(키 존재) 모두 0g이라 집계에서 빠지는 상태 구분
   const hasSelectedKeys = Object.keys(amounts).length > 0
@@ -179,175 +190,183 @@ export default function NutsClient() {
         본 도구는 일반 가이드입니다. 영양 정보는 평균값 (USDA·한국영양학회 기준 — 브랜드·지역별 차이). 알레르기 진단·치료, 영양 상담, 의약품·보충제 비교, 특정 브랜드 추천 X. 영유아·임산부·신장/갑상선 환자는 의사·영양사 상담 우선.
       </Disclaimer>
 
-      {/* ── 0. 인기 믹스 프리셋 (NEW) ── */}
+      {/* 입력 — 인기 믹스·견과류·가공을 카드 하나에 (휴대폰에서 결과까지 스크롤을 줄임, 2026-12).
+          예전엔 믹스 6장·견과 12장이 두 줄 카드로 한 열씩 쌓여 결과가 약 2,600px 아래였다 */}
       <div className={styles.card}>
-        <label className={styles.cardLabel}>인기 믹스 — 한 번 클릭으로 적용</label>
-        <div className={styles.presetGrid}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="nuts-mix-label">인기 믹스</span>
+          <span className={styles.secHint}>한 번 눌러 적용</span>
+        </div>
+        <div className={styles.mixGrid} role="group" aria-labelledby="nuts-mix-label">
           {POPULAR_MIXES.map((p) => {
             const blocked = p.items.some((it) => {
               const nut = NUTS_DATA.find((n) => n.key === it.key)
               return nut && isAllergenic(nut.allergyGroup)
             })
+            const on = activeMix?.id === p.id
             return (
               <button key={p.id} type="button"
-                className={`${styles.presetBtn} ${blocked ? styles.presetBtnBlocked : ''}`}
+                aria-pressed={on}
+                className={`${styles.mixBtn} ${on ? styles.mixBtnActive : ''} ${blocked ? styles.presetBtnBlocked : ''}`}
                 onClick={() => !blocked && applyPreset(p)}
                 disabled={blocked}
                 title={blocked ? '알레르기 그룹 포함' : ''}
               >
-                <span className={styles.presetName}>{p.name}</span>
-                <span className={styles.presetDesc}>{p.desc}</span>
-                <span className={styles.presetItems}>
-                  {p.items.map((it) => {
-                    const nut = NUTS_DATA.find((n) => n.key === it.key)
-                    return nut ? `${nut.name} ${it.grams}g` : ''
-                  }).join(' · ')}
-                </span>
+                {p.name.replace(/ 믹스$/, '')}
               </button>
             )
           })}
         </div>
-      </div>
-
-      {/* ── 1. 알레르기 필터 (NEW) ── */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>알레르기 필터 (선택)</label>
-        <div className={styles.allergyRow}>
-          {(Object.keys(ALLERGY_GROUP_LABEL) as AllergyGroup[]).map((g) => (
-            <button key={g} type="button" role="checkbox" aria-checked={isAllergenic(g)}
-              className={`${styles.allergyChip} ${isAllergenic(g) ? styles.allergyChipActive : ''}`}
-              onClick={() => toggleAllergy(g)}>
-              {ALLERGY_GROUP_LABEL[g]}
-            </button>
-          ))}
-        </div>
-        <p className={styles.allergyHint}>
-          체크 시 해당 그룹 견과류는 선택 그리드에서 숨겨집니다. 알레르기 진단은 의사·전문 검사를 받으세요. 응급(아나필락시스): 즉시 119.
+        <p className={styles.secNote}>
+          {activeMix
+            ? <><strong>{activeMix.name}</strong> — {activeMix.desc}</>
+            : '누르면 그 조합의 견과류와 양(g)이 아래에 채워집니다'}
         </p>
-      </div>
 
-      {/* ── 2. 견과류 선택 + 양 입력 (강화) ── */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>견과류 선택 + 양 입력 (g)</label>
-        <p className={styles.cardSub}>칩 클릭 → 권장량 기본값 자동 채움. 직접 g 단위로 조정 가능. 권장량 초과 시 자동 경고 표시.</p>
-        <div className={styles.nutGrid}>
-          {visibleNuts.map((n) => {
-            const isSelected = amounts[n.key] !== undefined
-            const defaultGrams = n.servingGrams
-            const recCount = n.servingCount !== null ? Math.round(n.servingCount * (n.maxDaily / n.servingGrams)) : null
-            return (
-              <div key={n.key}
-                className={`${styles.nutCard} ${isSelected ? styles.nutCardActive : ''} ${n.danger ? styles.nutCardDanger : ''}`}>
-                <button type="button" className={styles.nutToggle}
-                  onClick={() => toggleNut(n.key, defaultGrams)}
-                  aria-pressed={isSelected}
-                  aria-label={isSelected ? `${n.name} 제거` : `${n.name} 추가`}>
-                  <div className={styles.nutHeadRow}>
-                    <span className={styles.nutName}>{n.name}</span>
-                  </div>
-                  <span className={styles.nutKcal}>{n.caloriePerServing}kcal/{n.servingGrams}g</span>
-                  <span className={`${styles.nutDailyRec} ${n.danger ? styles.nutDailyRecDanger : ''}`}>
-                    {n.danger ? '최대' : '권장'} {n.maxDaily}g{recCount !== null && ` · ${recCount}알`}
-                  </span>
-                </button>
-                {isSelected && (
-                  <div className={styles.nutAmountRow}>
-                    <input type="number" inputMode="numeric" min={0} max={9999}
-                      aria-label={`${n.name} 양 (g)`}
-                      className={styles.nutAmountInput}
-                      value={amounts[n.key]}
-                      onChange={(e) => setAmount(n.key, +e.target.value || 0)}
-                    />
-                    <span className={styles.nutUnit}>g</span>
-                    {n.servingCount !== null && amounts[n.key] > 0 && (
-                      <span className={styles.nutCount}>
-                        ≈ {Math.round((amounts[n.key] / n.servingGrams) * n.servingCount)}알
-                      </span>
-                    )}
-                    {amounts[n.key] === 0 && (
-                      <span className={styles.nutCount} style={{ color: 'var(--muted)' }}>0g · 집계 제외</span>
-                    )}
-                  </div>
-                )}
-                {/* 즉시 경고 — 권장량 초과 시 */}
-                {isSelected && amounts[n.key] > n.maxDaily && (
-                  <div className={styles.nutOverWarn}>
-                    {amounts[n.key] >= dangerThresholdOf(n) ? '위험' : '권장량 초과'}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-        {visibleNuts.length === 0 && (
-          <p className={styles.empty}>알레르기 필터로 모든 견과류가 제외되었습니다.</p>
-        )}
-      </div>
-
-      {/* ── 3. 가공 상태 ── */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>가공 상태</label>
-        <div className={styles.condRow}>
-          {PROC_DATA.map((p) => (
-            <button key={p.key} type="button" aria-pressed={proc === p.key}
-              className={`${styles.condBtn} ${p.heavy ? styles.condWarn : ''} ${proc === p.key ? styles.condActive : ''}`}
-              onClick={() => setProc(p.key)}>
-              {p.label}
-            </button>
-          ))}
-        </div>
-        {procData.warning && (
-          <div className={styles.procWarn} style={{ marginTop: 12 }}>
-            <strong>{procData.label}:</strong> {procData.warning}
-            {procData.calFactor !== 1.0 && (<> · 칼로리 × {procData.calFactor.toFixed(2)} 보정</>)}
+        <div className={styles.sec}>
+          <div className={styles.secHead}>
+            <span className={styles.secLabel} id="nuts-pick-label">견과류 · 양 (g)</span>
+            <span className={styles.secHint}>누르면 권장량이 채워져요</span>
           </div>
-        )}
+          <div className={styles.nutChips} role="group" aria-labelledby="nuts-pick-label">
+            {visibleNuts.map((n) => {
+              const isSelected = amounts[n.key] !== undefined
+              return (
+                <button key={n.key} type="button"
+                  aria-pressed={isSelected}
+                  className={`${styles.nutChip} ${n.danger ? styles.nutChipDanger : ''} ${isSelected ? styles.nutChipActive : ''}`}
+                  onClick={() => toggleNut(n.key, n.servingGrams)}>
+                  {n.name}
+                </button>
+              )
+            })}
+          </div>
+          {visibleNuts.length === 0 && (
+            <p className={styles.empty}>알레르기 필터로 모든 견과류가 제외되었습니다.</p>
+          )}
+          {/* 고른 견과의 양 — 칩 아래 한 줄씩 (이름 · g 입력 · 알 수와 권장량, 넘으면 바로 경고) */}
+          {pickedNuts.length > 0 && (
+            <div className={styles.pickList}>
+              {pickedNuts.map((n) => {
+                const g = amounts[n.key]
+                const word = n.danger ? '최대' : '권장'
+                const level = g >= dangerThresholdOf(n) ? 'danger' : g > n.maxDaily ? 'over' : 'safe'
+                return (
+                  <Fragment key={n.key}>
+                    <label htmlFor={`nuts-g-${n.key}`} className={styles.pickName}>{n.name}</label>
+                    <span className={styles.pickAmt}>
+                      <input id={`nuts-g-${n.key}`} type="number" inputMode="numeric" min={0} max={9999}
+                        className={styles.nutAmountInput}
+                        value={g}
+                        onChange={(e) => setAmount(n.key, +e.target.value || 0)}
+                      />
+                      <span className={styles.nutUnit}>g</span>
+                    </span>
+                    <span className={`${styles.pickMeta} ${level === 'danger' ? styles.pickMetaDanger : level === 'over' ? styles.pickMetaOver : ''}`}>
+                      {g === 0 ? '집계 제외' : (
+                        <>
+                          {n.servingCount !== null && <>≈{Math.round((g / n.servingGrams) * n.servingCount)}알 · </>}
+                          {level === 'danger' ? <>위험 · {word} {n.maxDaily}g</>
+                            : level === 'over' ? <>{word} {n.maxDaily}g 초과</>
+                            : <>{word} {n.maxDaily}g</>}
+                        </>
+                      )}
+                    </span>
+                  </Fragment>
+                )
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.sec}>
+          <span className={styles.secLabel} id="nuts-proc-label">가공 상태</span>
+          <div className={styles.procRow} role="group" aria-labelledby="nuts-proc-label">
+            {PROC_DATA.map((p) => (
+              <button key={p.key} type="button" aria-pressed={proc === p.key}
+                className={`${styles.procBtn} ${p.heavy ? styles.condWarn : ''} ${proc === p.key ? styles.condActive : ''}`}
+                onClick={() => setProc(p.key)}>
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <p className={`${styles.secNote} ${procData.warning ? styles.secNoteWarn : ''}`}>
+            {[
+              procData.warning?.replace(/\.$/, ''),
+              procData.calFactor !== 1.0 ? `칼로리 ×\u00a0${procData.calFactor.toFixed(2)} 보정` : null,
+            ].filter(Boolean).join(' · ') || '칼로리 보정 없음'}
+          </p>
+        </div>
       </div>
 
-      {/* ── 4. 개인 정보 ── */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>개인 정보 (선택)</label>
+      {/* 알레르기·하루 목표 — 자주 바꾸지 않는 값은 접어 두고 요약 줄에 지금 값 (기본값과 다르면 펼친 채) */}
+      <details className={`ui-opts ${styles.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">알레르기·하루 목표</span>
+          <span className="ui-optsV">
+            알레르기 <b>{allergies.length ? `${allergies.map((g) => ALLERGY_GROUP_LABEL[g].split(' (')[0]).join('·')} 숨김` : '없음'}</b>
+            {' · '}목표 <b>{targetKcal.toLocaleString()}kcal</b>
+          </span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.optGroup}>
+            <span className={styles.optLabel} id="nuts-allergy-label">알레르기 그룹 숨기기</span>
+            <div className={styles.allergyRow} role="group" aria-labelledby="nuts-allergy-label">
+              {(Object.keys(ALLERGY_GROUP_LABEL) as AllergyGroup[]).map((g) => (
+                <button key={g} type="button" role="checkbox" aria-checked={isAllergenic(g)}
+                  className={`${styles.allergyChip} ${isAllergenic(g) ? styles.allergyChipActive : ''}`}
+                  onClick={() => toggleAllergy(g)}>
+                  {ALLERGY_GROUP_LABEL[g]}
+                </button>
+              ))}
+            </div>
+            <p className={styles.allergyHint}>
+              체크 시 해당 그룹 견과류는 선택 그리드에서 숨겨집니다. 알레르기 진단은 의사·전문 검사를 받으세요. 응급(아나필락시스): 즉시 119.
+            </p>
+          </div>
 
-        <div style={{ marginBottom: 14 }}>
-          <label htmlFor="nuts-weight" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>체중 (kg)</label>
-          <div className={styles.sliderRow}>
+          <div className={styles.optGroup}>
+            <div className={styles.optHead}>
+              <label htmlFor="nuts-weight" className={styles.optLabel}>체중</label>
+              <b className={styles.sliderValue}>{weight}kg</b>
+            </div>
             <input id="nuts-weight" type="range" min={40} max={120} step={1}
               className={styles.slider}
               value={weight}
               onChange={(e) => setWeight(parseInt(e.target.value, 10))} />
-            <span className={styles.sliderValue}>{weight}kg</span>
+          </div>
+
+          <div className={styles.optGroup}>
+            <span className={styles.optLabel} id="nuts-goal-label">목표</span>
+            <div className={styles.goalRow} role="group" aria-labelledby="nuts-goal-label">
+              {[
+                { k: 'diet',     label: '다이어트' },
+                { k: 'maintain', label: '체중 유지' },
+                { k: 'gain',     label: '근육 증가' },
+              ].map((g) => (
+                <button key={g.k} type="button" aria-pressed={goal === g.k}
+                  className={`${styles.condBtn} ${goal === g.k ? styles.condActive : ''}`}
+                  onClick={() => setGoal(g.k as GoalK)}>
+                  {g.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.optGroup}>
+            <label htmlFor="nuts-kcal" className={styles.optLabel}>
+              하루 칼로리 목표 <span className={styles.optHint}>비우면 자동 <strong>{autoKcal.toLocaleString()}kcal</strong></span>
+            </label>
+            <input id="nuts-kcal" type="number" inputMode="numeric"
+              className={styles.numInput}
+              placeholder={`${autoKcal}`}
+              value={dailyKcal}
+              onChange={(e) => setDailyKcal(e.target.value)}
+              min={1000} max={5000} />
           </div>
         </div>
-
-        <div style={{ marginBottom: 14 }}>
-          <div id="nuts-goal-label" style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>목표</div>
-          <div className={styles.condRow} role="group" aria-labelledby="nuts-goal-label">
-            {[
-              { k: 'diet',     label: '다이어트' },
-              { k: 'maintain', label: '체중 유지' },
-              { k: 'gain',     label: '근육 증가' },
-            ].map((g) => (
-              <button key={g.k} type="button" aria-pressed={goal === g.k}
-                className={`${styles.condBtn} ${goal === g.k ? styles.condActive : ''}`}
-                onClick={() => setGoal(g.k as GoalK)}>
-                {g.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="nuts-kcal" style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>
-            하루 칼로리 목표 (비우면 자동: <strong style={{ color: 'var(--accent)' }}>{autoKcal.toLocaleString()}kcal</strong>)
-          </label>
-          <input id="nuts-kcal" type="number" inputMode="numeric"
-            className={styles.numInput}
-            placeholder={`${autoKcal}`}
-            value={dailyKcal}
-            onChange={(e) => setDailyKcal(e.target.value)}
-            min={1000} max={5000} />
-        </div>
-      </div>
+      </details>
 
       {/* ── 결과 ── */}
       {selectedNuts.length === 0 ? (
