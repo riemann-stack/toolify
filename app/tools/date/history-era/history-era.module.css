@@ -59,6 +59,7 @@
   padding: 8px 14px; border-radius: var(--radius-lg); cursor: pointer;
   background: var(--bg2); border: 1px solid var(--border);
   font-size: 15px; color: var(--muted); transition: all 0.15s;
+  min-height: 44px; box-sizing: border-box; /* 누름 영역 44px (42 → 44) */
 }
 /* display:none은 키보드 포커스를 없애므로 시각적 숨김만 (sr-only 패턴) */
 .radioLabel input {
