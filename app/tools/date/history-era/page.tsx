@@ -7,6 +7,7 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import Disclaimer from '@/components/Disclaimer'
 import ToolPage from '@/components/ToolPage'
+import { todayStr } from '@/lib/date'
 
 export const metadata = buildMetadata({
   path: '/tools/date/history-era',
@@ -112,7 +113,8 @@ export default function HistoryEraPage() {
         ]}
       />
 
-      <HistoryEraClient />
+      {/* 올해·간지 탭 기준 해는 빌드 날짜로 그리고 기기 날짜로 맞춘다(4-insurance 패턴) */}
+      <HistoryEraClient buildDate={todayStr()} />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>

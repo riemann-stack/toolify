@@ -1,49 +1,36 @@
 /* @hover-wrapped */
 .wrap { display: flex; flex-direction: column; gap: 10px; }
 
-/* ── 오늘은 무슨 해? 자동 카드 ── */
+/* ── 오늘은 무슨 해? — 변환기 아래, 3칸 2줄 ── */
 .todayHero {
-  background: linear-gradient(135deg, rgba(219,39,119,0.18), color-mix(in srgb, var(--accent) 14%, transparent));
-  border: 1px solid rgba(219,39,119,0.3);
+  background: var(--cat-date-soft);
+  border: 1px solid color-mix(in srgb, var(--cat-date) 30%, transparent);
   border-radius: var(--radius-card);
-  padding: 18px 22px;
-  margin-bottom: 4px;
+  padding: 14px 16px;
+  margin-top: 6px;
 }
 .todayHead {
   display: flex; justify-content: space-between; align-items: baseline;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px;
 }
-.todayLabel {
-  font-size: 14px; color: var(--muted);
-  letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
-}
-.todayYear {
-  font-family: var(--font-sans); font-size: 22px; font-weight: 800;
-  color: var(--accent); letter-spacing: -0.5px;
-}
+.todayLabel { font-size: 14px; color: var(--muted-strong); font-weight: 600; }
+.todayYear { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--cat-date-ink); }
 .todayGrid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-}
-@media (max-width: 480px) {
-  .todayGrid { grid-template-columns: repeat(2, 1fr); }
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0;
 }
 .todayItem {
-  background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px 12px;
-  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-s); padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 2px;
 }
-.todayItemLabel { font-size: 13px; color: var(--muted); }
+.todayItemLabel { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .todayItemValue {
-  font-family: var(--font-sans); font-size: 15px; font-weight: 800;
-  color: var(--text); letter-spacing: -0.2px;
+  margin: 0;
+  font-family: var(--font-num); font-size: 15px; font-weight: 500;
+  color: var(--text); white-space: nowrap;
 }
-.todayGanjji {
-  margin: 12px 0 0; font-size: 15px; color: var(--text);
-  text-align: center; font-weight: 600;
-  padding: 8px; background: var(--bg3); border-radius: var(--radius-s);
-}
-
-
+.todayNote { margin-top: 10px; font-size: 13px; color: var(--muted-strong); line-height: 1.6; }
 
 /* ── 탭 ── */
 .tabs {
@@ -113,10 +100,12 @@
 
 /* ── 에러·빈 상태 ── */
 .errorMsg {
-  background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.25);
+  background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
   border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--danger); line-height: 1.6;
 }
 .mutedNote { font-size: 15px; color: var(--muted); padding: 8px 0; text-align: center; }
+/* 입력이 정수가 아닐 때 한 줄 안내 */
+.inputHint { margin-top: -4px; font-size: 13px; color: var(--warning); }
 
 /* ── 결과 박스 ── */
 .resultBox {
@@ -124,9 +113,11 @@
   padding: 20px 22px; animation: heraFadeUp 0.22s ease;
   display: flex; flex-direction: column; gap: 6px;
 }
+.resultMain { display: flex; flex-direction: column; gap: 6px; }
 .resultBig {
-  font-family: var(--font-sans); font-size: clamp(24px, 5vw, 36px);
-  font-weight: 800; color: var(--accent); letter-spacing: -1px; line-height: 1.1;
+  font-family: var(--font-num); font-size: clamp(24px, 6vw, 32px);
+  font-weight: 500; color: var(--accent); letter-spacing: -0.5px; line-height: 1.25;
+  word-spacing: -0.2em; /* 고정폭 글꼴의 넓은 빈칸을 줄인다 */
 }
 .resultSub { font-size: 15px; color: var(--muted); line-height: 1.6; }
 
@@ -185,6 +176,8 @@
 }@media (hover: hover) {
   .pickerBtn:hover { border-color: var(--border-hover); }
 }
+.pickerBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pickerHelp { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .pickerActive { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; }
 .pickerKr { font-size: 16px; font-family: var(--font-sans); font-weight: 500; color: var(--text); line-height: 1.2; }
 .pickerActive .pickerKr { color: var(--accent-ink); }
@@ -199,12 +192,12 @@
   background: var(--bg3); border: 1px solid var(--border);
 }
 .yearCurrent { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-.yearFuture { border-color: rgba(15,23,42,0.04); }
+.yearFuture { border-color: var(--border); }
 .yearNum { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--text); min-width: 50px; }
 .yearCurrent .yearNum { color: var(--accent); }
 .yearSub { font-size: 14px; color: var(--muted); flex: 1; min-width: 0; }
 .yearBadge {
-  font-size: 13px; color: #fff; background: var(--accent-strong);
+  font-size: 13px; color: var(--gray-0); background: var(--accent-strong);
   border-radius: 4px; padding: 2px 6px; font-weight: 700; flex-shrink: 0;
 }
 .yearBadgeNext {
@@ -265,13 +258,16 @@
 }
 
 @media (max-width: 540px) {
-  .tabs { grid-template-columns: repeat(2, 1fr); }
-  .tab { font-size: 14px; padding: 10px 4px; }
+  /* 탭·라디오 칩을 360px에서도 한 줄로 — 390×664 첫 화면에 연도 입력칸까지 들어오게(2줄 탭은 54px를 더 썼다) */
+  .tabs { gap: 4px; padding: 4px; }
+  .tab { font-size: 14px; padding: 10px 2px; }
+  .radioGroup { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .radioLabel { justify-content: center; padding: 8px 4px; white-space: nowrap; }
   .ganjjiPicker { grid-template-columns: 1fr; }
   .stemGrid { grid-template-columns: repeat(5, 1fr); }
   .branchGrid { grid-template-columns: repeat(6, 1fr); }
   .fieldRow { flex-direction: column; align-items: stretch; }
   .fieldLabel { min-width: auto; }
-  .timelineRow { grid-template-columns: 66px 18px 1fr; }
+  .timelineRow { grid-template-columns: 72px 18px 1fr; } /* '기원전 2333'이 360px에서 넘치지 않게(66 → 72) */
   .tlYear { font-size: 13px; }
 }
