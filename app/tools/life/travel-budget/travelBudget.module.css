@@ -107,6 +107,12 @@
 .quick4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .quick5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .quickGrid .pill { padding: 8px 2px; white-space: nowrap; }
+/* 칩 누름 영역 44px (40px + 위아래 2px) */
+.quickGrid .pill { position: relative; min-height: 40px; }
+.quickGrid .pill::after { content: ''; position: absolute; inset: -2px 0; }
+/* 일수·인원 — 슬라이더 상자(32px)가 이름표·칩 사이 여백을 대신 */
+.dur .secHead { margin-bottom: 2px; }
+.dur .quickGrid { margin-top: 4px; }
 .reserveGrid { max-width: 420px; }
 
 /* 한 줄 도움말 */
@@ -138,19 +144,32 @@
 .opts { margin-top: 0; }
 .optsHead { margin: 14px 0 10px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
 
-/* 슬라이더 */
+/* 슬라이더 — 입력 상자는 32px(손가락으로 잡기 쉽게), 트랙 6px은 pseudo로 */
 .slider {
   -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+}
+.slider::-webkit-slider-runnable-track {
   height: 6px;
   background: var(--bg3);
   border-radius: 3px;
-  outline: none;
+}
+.slider::-moz-range-track {
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 22px;
   height: 22px;
+  margin-top: -8px; /* (트랙 6px − 손잡이 22px) / 2 */
   background: var(--accent);
   border-radius: 50%;
   cursor: pointer;
