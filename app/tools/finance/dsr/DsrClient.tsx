@@ -9,6 +9,7 @@ import {
   STRESS_PHASES, RATE_TYPE_LABEL,
   type RepayMethod, type RateType,
 } from './dsrUtils'
+import ResultBand from '@/components/ResultBand'
 
 // 키 형식이 컨벤션(youtil:<slug>:<용도>-v<n>)과 다르지만 저장값 유실을 막기 위해 개명하지 않는다
 const STORAGE_KEY = 'youtil_dsr_v1'
@@ -214,20 +215,22 @@ export default function DsrClient() {
       </div>
 
       {/* 최종 한도 히어로 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLabel}>예상 최대 대출 한도</div>
-        <div className={s.heroNum}><RollingNumber value={fmtManwon(r.finalMaxLoan)} /></div>
-        <p className={s.heroSub}>
-          {num(homePrice) > 0
-            ? <>LTV {fmtManwon(r.ltvMaxLoan)} · 스트레스DSR {fmtManwon(r.stressMaxLoan)}{r.priceCapMaxLoan != null && <> · 가격별 한도 {fmtManwon(r.priceCapMaxLoan)}</>} 중 <strong>가장 작은 값</strong></>
-            : <>주택 가격을 입력하면 담보(LTV)와 소득(스트레스DSR) 기준 중 작은 값으로 한도를 계산합니다</>}
-        </p>
-        {r.binding !== '-' && (
-          <span className={s.bindBadge}>
-            {r.binding === 'LTV' ? 'LTV(담보)에 묶임' : r.binding === 'CAP' ? '주택가격별 한도에 묶임' : 'DSR(소득)에 묶임'}
-          </span>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLabel}>예상 최대 대출 한도</div>
+          <div className={s.heroNum}><RollingNumber value={fmtManwon(r.finalMaxLoan)} /></div>
+          <p className={s.heroSub}>
+            {num(homePrice) > 0
+              ? <>LTV {fmtManwon(r.ltvMaxLoan)} · 스트레스DSR {fmtManwon(r.stressMaxLoan)}{r.priceCapMaxLoan != null && <> · 가격별 한도 {fmtManwon(r.priceCapMaxLoan)}</>} 중 <strong>가장 작은 값</strong></>
+              : <>주택 가격을 입력하면 담보(LTV)와 소득(스트레스DSR) 기준 중 작은 값으로 한도를 계산합니다</>}
+          </p>
+          {r.binding !== '-' && (
+            <span className={s.bindBadge}>
+              {r.binding === 'LTV' ? 'LTV(담보)에 묶임' : r.binding === 'CAP' ? '주택가격별 한도에 묶임' : 'DSR(소득)에 묶임'}
+            </span>
+          )}
+        </div>
+      </ResultBand>
 
       {/* DSR 결과 */}
       <div className={s.card}>

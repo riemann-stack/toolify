@@ -22,6 +22,7 @@ import {
   commaInput,
   type Relation,
 } from './inheritanceUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'gift' | 'inherit' | 'heirs' | 'split' | 'compare'
 
@@ -275,19 +276,21 @@ function GiftTab(p: GiftTabProps) {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>예상 증여세 (신고 세액공제 3% 반영)</div>
-        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
-        <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
-        {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
-          <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
-            ⚠️ 세대생략 가산 30% (+{formatShortKRW(result.surchargeAmount)})
-          </div>
-        )}
-        {result.finalTax === 0 && (
-          <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 증여세 부담 없음</div>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>예상 증여세 (신고 세액공제 3% 반영)</div>
+          <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
+          <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
+          {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
+            <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
+              ⚠️ 세대생략 가산 30% (+{formatShortKRW(result.surchargeAmount)})
+            </div>
+          )}
+          {result.finalTax === 0 && (
+            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 증여세 부담 없음</div>
+          )}
+        </div>
+      </ResultBand>
 
       <button className={s.detailToggle} aria-expanded={p.showDetail} onClick={() => p.setShowDetail(!p.showDetail)}>
         {p.showDetail ? '▲' : '▼'} 계산 과정 보기
@@ -640,17 +643,19 @@ function InheritTab(p: InheritTabProps) {
         </div>
       </div>
 
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 3% 반영)</div>
-        <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
-        <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
-        {result.finalTax === 0 && (
-          <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 상속세 부담 없음</div>
-        )}
-        {result.spouseSole && (
-          <div className={s.heroSub}>배우자 단독상속 — 일괄공제 5억 대신 기초공제 2억 적용 (상증법 §21②)</div>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 3% 반영)</div>
+          <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
+          <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
+          {result.finalTax === 0 && (
+            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 상속세 부담 없음</div>
+          )}
+          {result.spouseSole && (
+            <div className={s.heroSub}>배우자 단독상속 — 일괄공제 5억 대신 기초공제 2억 적용 (상증법 §21②)</div>
+          )}
+        </div>
+      </ResultBand>
 
       {/* ★ 배우자 상속공제 정량 시뮬 (NEW) ★ */}
       {p.hasSpouse && spouseSim.length > 0 && (
@@ -857,17 +862,19 @@ function HeirsTab(p: HeirsTabProps) {
         </div>
       ) : distribution.heirs.length > 0 && totalAsset > 0 && (
         <>
-          <div className={`${s.hero} ${s.heroGold} ui-receipt`} role="status">
-            <div className={s.heroLead}>법정상속분 자동 분배 (협의 분할 가능)</div>
-            <div className={`${s.heroNum} ${s.heroNumGold}`} style={{ fontSize: 'clamp(20px, 4vw, 30px)' }}>
-              상속인 {distribution.heirs.length}명
+          <ResultBand>
+            <div className={`${s.hero} ${s.heroGold} ui-receipt`} role="status">
+              <div className={s.heroLead}>법정상속분 자동 분배 (협의 분할 가능)</div>
+              <div className={`${s.heroNum} ${s.heroNumGold}`} style={{ fontSize: 'clamp(20px, 4vw, 30px)' }}>
+                상속인 {distribution.heirs.length}명
+              </div>
+              <div className={s.heroSub}>
+                {p.hasSpouse && '배우자 + '}{p.childCount > 0 && `자녀 ${p.childCount}명 `}
+                {!p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `부모 ${p.parentsAlive}명 `}
+                {!p.hasSpouse && p.childCount === 0 && p.parentsAlive === 0 && p.siblingsCount > 0 && `형제자매 ${p.siblingsCount}명`}
+              </div>
             </div>
-            <div className={s.heroSub}>
-              {p.hasSpouse && '배우자 + '}{p.childCount > 0 && `자녀 ${p.childCount}명 `}
-              {!p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `부모 ${p.parentsAlive}명 `}
-              {!p.hasSpouse && p.childCount === 0 && p.parentsAlive === 0 && p.siblingsCount > 0 && `형제자매 ${p.siblingsCount}명`}
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>법정상속분 + 협의 분할 시뮬</span>
@@ -1192,16 +1199,18 @@ function CompareTab(p: CompareTabProps) {
         </div>
       </div>
 
-      <div className={`${s.hero} ${s.heroPurple} ui-receipt`} role="status">
-        <div className={s.heroLead}>현재 입력값 기준</div>
-        <div className={`${s.heroNum} ${s.heroNumPurple}`} style={{ fontSize: 'clamp(22px, 4vw, 38px)' }}>
-          {giftBetter ? '증여' : inheritResult.finalTax === giftResult.finalTax ? '동일' : '상속'}
-          {giftResult.finalTax !== inheritResult.finalTax && (giftBetter ? '가 유리' : '이 유리')}
+      <ResultBand>
+        <div className={`${s.hero} ${s.heroPurple} ui-receipt`} role="status">
+          <div className={s.heroLead}>현재 입력값 기준</div>
+          <div className={`${s.heroNum} ${s.heroNumPurple}`} style={{ fontSize: 'clamp(22px, 4vw, 38px)' }}>
+            {giftBetter ? '증여' : inheritResult.finalTax === giftResult.finalTax ? '동일' : '상속'}
+            {giftResult.finalTax !== inheritResult.finalTax && (giftBetter ? '가 유리' : '이 유리')}
+          </div>
+          <div className={s.heroSubAccent}>
+            {diff === 0 ? '세금 부담이 동일합니다.' : `세금 차이 약 ${formatShortKRW(diff)}`}
+          </div>
         </div>
-        <div className={s.heroSubAccent}>
-          {diff === 0 ? '세금 부담이 동일합니다.' : `세금 차이 약 ${formatShortKRW(diff)}`}
-        </div>
-      </div>
+      </ResultBand>
 
       <div className={s.compareGrid}>
         <div className={`${s.compareCard} ${s.compareGift}`}>

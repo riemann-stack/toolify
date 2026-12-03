@@ -23,6 +23,7 @@ import { pensionBaseAt, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './nationalPension.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:national-pension:inputs-v1'
 
@@ -370,20 +371,22 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
           </p>
         </div>
       ) : (
-        <div className={`${s.hero} ui-receipt`}>
-          <p className={s.heroLabel}>월 예상 노령연금액 (세전)</p>
-          <p className={s.heroValue} role="status">
-            <RollingNumber value={fmtWon(result.monthly)} />
-            <span className={s.heroUnit}>원/월</span>
-          </p>
-          <div className={s.subline}>
-            <span>연 환산 <strong>{fmtWon(result.annual)}원</strong></span>
-            {birthValid && <span>{birthYearN}년생은 만 <strong>{startAge}세</strong>부터</span>}
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`}>
+            <p className={s.heroLabel}>월 예상 노령연금액 (세전)</p>
+            <p className={s.heroValue} role="status">
+              <RollingNumber value={fmtWon(result.monthly)} />
+              <span className={s.heroUnit}>원/월</span>
+            </p>
+            <div className={s.subline}>
+              <span>연 환산 <strong>{fmtWon(result.annual)}원</strong></span>
+              {birthValid && <span>{birthYearN}년생은 만 <strong>{startAge}세</strong>부터</span>}
+            </div>
+            <button type="button" className={s.copyBtn} onClick={onCopy}>
+              {copied ? '복사됨' : '결과 요약 복사'}
+            </button>
           </div>
-          <button type="button" className={s.copyBtn} onClick={onCopy}>
-            {copied ? '복사됨' : '결과 요약 복사'}
-          </button>
-        </div>
+        </ResultBand>
       )}
 
       {/* ── 내역 분해 ── */}

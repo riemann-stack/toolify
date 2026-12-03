@@ -13,6 +13,7 @@ import {
   calcLegalFee, calcStampTax, calcHousingBond,
   calcLoan, recommendLtv, recommendStressRate, mortgageCapMan, fmt, fmtMan,
 } from './auctionUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'cost' | 'loan' | 'scenario' | 'analyze'
 
@@ -403,17 +404,19 @@ export default function AuctionClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>총 투자금</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmtMan(totalInvest)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              낙찰가 {fmtMan(price)} + 부대비용{' '}
-              <strong style={{ color: 'var(--accent)' }}>{fmtMan(totalExtra)}</strong>
-              {' · '}부대비용 비율 <strong style={{ color: 'var(--accent)' }}>{extraRatio.toFixed(1)}%</strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>총 투자금</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmtMan(totalInvest)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                낙찰가 {fmtMan(price)} + 부대비용{' '}
+                <strong style={{ color: 'var(--accent)' }}>{fmtMan(totalExtra)}</strong>
+                {' · '}부대비용 비율 <strong style={{ color: 'var(--accent)' }}>{extraRatio.toFixed(1)}%</strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 항목별 비용표 */}
           <div className={s.card}>
@@ -565,16 +568,18 @@ export default function AuctionClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>대출 가능액 / 자기자본</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmtMan(loanResult.loanAmount)} /></strong> 대출
-            </p>
-            <p className={s.heroSub}>
-              자기자본 필요 <strong style={{ color: 'var(--accent)' }}>{fmtMan(loanResult.ownEquity)}</strong>
-              {' · '}월 상환 <strong style={{ color: 'var(--accent)' }}>{fmt(loanResult.monthlyPayment, 1)} 만원</strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>대출 가능액 / 자기자본</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmtMan(loanResult.loanAmount)} /></strong> 대출
+              </p>
+              <p className={s.heroSub}>
+                자기자본 필요 <strong style={{ color: 'var(--accent)' }}>{fmtMan(loanResult.ownEquity)}</strong>
+                {' · '}월 상환 <strong style={{ color: 'var(--accent)' }}>{fmt(loanResult.monthlyPayment, 1)} 만원</strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {cashShortage > 0 && (
             <div className={s.warnCardStrong}>

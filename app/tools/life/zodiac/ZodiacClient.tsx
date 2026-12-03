@@ -22,6 +22,7 @@ import {
   type RelationKind,
   type FamilyMember,
 } from './zodiacUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'profile' | 'compat' | 'family'
 
@@ -210,52 +211,54 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
           {profile ? (
             <>
               {/* ★ 통합 프로필 카드 (NEW) */}
-              <div className={`${styles.profileCard} ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.profileTitle}>
-                  {profile.year}년 {profile.month}월 {profile.day}일 (양력)
-                </div>
-                <div className={styles.profileBigRow}>
-                  <div className={styles.profileBigItem}>
-                    <div className={styles.profileBigType}>띠</div>
-                    <div className={styles.profileBigEmoji}>{profile.chinese.emoji}</div>
-                    <div className={styles.profileBigName}>{profile.chinese.name}띠 ({profile.chinese.hanja})</div>
+              <ResultBand>
+                <div className={`${styles.profileCard} ui-receipt`} role="status" aria-live="polite">
+                  <div className={styles.profileTitle}>
+                    {profile.year}년 {profile.month}월 {profile.day}일 (양력)
                   </div>
-                  <div className={styles.profileBigItem}>
-                    <div className={styles.profileBigType}>별자리</div>
-                    <div className={styles.profileBigEmoji}>{profile.star.emoji}</div>
-                    <div className={styles.profileBigName} style={{ color: profile.star.color }}>
-                      {profile.star.name}
+                  <div className={styles.profileBigRow}>
+                    <div className={styles.profileBigItem}>
+                      <div className={styles.profileBigType}>띠</div>
+                      <div className={styles.profileBigEmoji}>{profile.chinese.emoji}</div>
+                      <div className={styles.profileBigName}>{profile.chinese.name}띠 ({profile.chinese.hanja})</div>
+                    </div>
+                    <div className={styles.profileBigItem}>
+                      <div className={styles.profileBigType}>별자리</div>
+                      <div className={styles.profileBigEmoji}>{profile.star.emoji}</div>
+                      <div className={styles.profileBigName} style={{ color: profile.star.color }}>
+                        {profile.star.name}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className={styles.profileMeta}>
-                  <div className={styles.profileMetaCard}>
-                    <div className={styles.profileMetaLabel}>60갑자</div>
-                    <div className={styles.profileMetaValue}>{profile.ganji.hanja} ({profile.ganji.hangul})</div>
-                    <div className={styles.profileMetaSub}>
-                      {profile.ganji.stem.element} · {profile.ganji.branch.element} 조합
+                  <div className={styles.profileMeta}>
+                    <div className={styles.profileMetaCard}>
+                      <div className={styles.profileMetaLabel}>60갑자</div>
+                      <div className={styles.profileMetaValue}>{profile.ganji.hanja} ({profile.ganji.hangul})</div>
+                      <div className={styles.profileMetaSub}>
+                        {profile.ganji.stem.element} · {profile.ganji.branch.element} 조합
+                      </div>
+                    </div>
+                    <div className={styles.profileMetaCard}>
+                      <div className={styles.profileMetaLabel}>별자리 원소</div>
+                      <div className={styles.profileMetaValue} style={{ color: profile.star.color }}>{profile.star.element}</div>
+                      <div className={styles.profileMetaSub}>{profile.star.traits.join(' · ')}</div>
+                    </div>
+                    <div className={styles.profileMetaCard}>
+                      <div className={styles.profileMetaLabel}>{profile.month}월 탄생석</div>
+                      <div className={styles.profileMetaValue}>{profile.birthMonth.stone}</div>
+                      <div className={styles.profileMetaSub}>🌸 {profile.birthMonth.flower} · 🎨 {profile.birthMonth.color}</div>
+                    </div>
+                    <div className={styles.profileMetaCard}>
+                      <div className={styles.profileMetaLabel}>만 나이 · 다음 생일</div>
+                      <div className={styles.profileMetaValue}>만 {profile.ageInfo.age}세 · {profile.ageInfo.daysToBirthday === 0 ? '오늘 생일 🎉' : `D-${profile.ageInfo.daysToBirthday}`}</div>
+                      <div className={styles.profileMetaSub}>환갑(만 60세): {profile.ageInfo.hwangapYear}년</div>
                     </div>
                   </div>
-                  <div className={styles.profileMetaCard}>
-                    <div className={styles.profileMetaLabel}>별자리 원소</div>
-                    <div className={styles.profileMetaValue} style={{ color: profile.star.color }}>{profile.star.element}</div>
-                    <div className={styles.profileMetaSub}>{profile.star.traits.join(' · ')}</div>
-                  </div>
-                  <div className={styles.profileMetaCard}>
-                    <div className={styles.profileMetaLabel}>{profile.month}월 탄생석</div>
-                    <div className={styles.profileMetaValue}>{profile.birthMonth.stone}</div>
-                    <div className={styles.profileMetaSub}>🌸 {profile.birthMonth.flower} · 🎨 {profile.birthMonth.color}</div>
-                  </div>
-                  <div className={styles.profileMetaCard}>
-                    <div className={styles.profileMetaLabel}>만 나이 · 다음 생일</div>
-                    <div className={styles.profileMetaValue}>만 {profile.ageInfo.age}세 · {profile.ageInfo.daysToBirthday === 0 ? '오늘 생일 🎉' : `D-${profile.ageInfo.daysToBirthday}`}</div>
-                    <div className={styles.profileMetaSub}>환갑(만 60세): {profile.ageInfo.hwangapYear}년</div>
+                  <div className={styles.profileFootNote}>
+                    ⓘ 띠·60갑자는 <strong>양력 연도 기준</strong> 간편 계산입니다.
                   </div>
                 </div>
-                <div className={styles.profileFootNote}>
-                  ⓘ 띠·60갑자는 <strong>양력 연도 기준</strong> 간편 계산입니다.
-                </div>
-              </div>
+              </ResultBand>
 
               {profile.lunarRisk && profile.prevChinese && profile.prevGanji && (
                 <div className={styles.lunarCaveat}>
@@ -419,35 +422,37 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
           {compatResult && (
             <>
               {/* 종합 점수 카드 */}
-              <div className={`${styles.compatScoreCard} ${
+              <ResultBand>
+                <div className={`${styles.compatScoreCard} ${
                 compatResult.overall >= 4 ? styles.compatScoreCardSamhap :
                 compatResult.overall >= 3 ? styles.compatScoreCardOk :
                 styles.compatScoreCardChung
               } ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.compatScoreLabel}>종합 궁합 (재미용)</div>
-                <div className={styles.compatScoreNum}
-                  style={{ color: compatResult.overall >= 4 ? 'var(--emerald-600)' : compatResult.overall >= 3 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
-                  <RollingNumber value={compatResult.overall.toFixed(1)} /> / 5.0
-                </div>
-                <div className={styles.starRow} role="img" aria-label={`5점 만점에 ${compatResult.overall.toFixed(1)}점`}>
-                  {[1, 2, 3, 4, 5].map(n => (
-                    <span key={n} aria-hidden="true" className={n <= Math.round(compatResult.overall) ? styles.starOn : styles.starOff}>★</span>
-                  ))}
-                </div>
-                <div className={styles.compatScoreType}>
-                  띠: {compatResult.zodiacEval.type} · 별자리 원소: {compatResult.elementEval.type === '삼합' ? '시너지' : compatResult.elementEval.type === '충' ? '거리감' : '평범'}
-                </div>
-                <div className={styles.compatScoreDesc}>
-                  띠 60% + 별자리 40% 가중 (재미용 임의 배분 · 과학적 근거 아님)
-                </div>
-                {(compatResult.a.prevChinese || compatResult.b.prevChinese) && (
-                  <div className={styles.compatScoreDesc}>
-                    ※ 1~2월(설 이전) 출생은 전통적으로 전년도 띠로 보기도 해요
-                    {compatResult.a.prevChinese && <> · 첫 번째 사람은 {compatResult.a.prevChinese.name}띠일 수 있음</>}
-                    {compatResult.b.prevChinese && <> · 두 번째 사람은 {compatResult.b.prevChinese.name}띠일 수 있음</>}
+                  <div className={styles.compatScoreLabel}>종합 궁합 (재미용)</div>
+                  <div className={styles.compatScoreNum}
+                    style={{ color: compatResult.overall >= 4 ? 'var(--emerald-600)' : compatResult.overall >= 3 ? 'var(--yellow-700)' : 'var(--red-600)' }}>
+                    <RollingNumber value={compatResult.overall.toFixed(1)} /> / 5.0
                   </div>
-                )}
-              </div>
+                  <div className={styles.starRow} role="img" aria-label={`5점 만점에 ${compatResult.overall.toFixed(1)}점`}>
+                    {[1, 2, 3, 4, 5].map(n => (
+                      <span key={n} aria-hidden="true" className={n <= Math.round(compatResult.overall) ? styles.starOn : styles.starOff}>★</span>
+                    ))}
+                  </div>
+                  <div className={styles.compatScoreType}>
+                    띠: {compatResult.zodiacEval.type} · 별자리 원소: {compatResult.elementEval.type === '삼합' ? '시너지' : compatResult.elementEval.type === '충' ? '거리감' : '평범'}
+                  </div>
+                  <div className={styles.compatScoreDesc}>
+                    띠 60% + 별자리 40% 가중 (재미용 임의 배분 · 과학적 근거 아님)
+                  </div>
+                  {(compatResult.a.prevChinese || compatResult.b.prevChinese) && (
+                    <div className={styles.compatScoreDesc}>
+                      ※ 1~2월(설 이전) 출생은 전통적으로 전년도 띠로 보기도 해요
+                      {compatResult.a.prevChinese && <> · 첫 번째 사람은 {compatResult.a.prevChinese.name}띠일 수 있음</>}
+                      {compatResult.b.prevChinese && <> · 두 번째 사람은 {compatResult.b.prevChinese.name}띠일 수 있음</>}
+                    </div>
+                  )}
+                </div>
+              </ResultBand>
 
               {/* 띠 궁합 */}
               <div className={styles.card}>

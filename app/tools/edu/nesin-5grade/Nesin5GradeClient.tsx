@@ -7,6 +7,7 @@ import {
   computeSubject, weightedAverages, type SubjectInput,
 } from './nesinData'
 import s from './nesin-5grade.module.css'
+import ResultBand from '@/components/ResultBand'
 
 let nextId = 100
 
@@ -40,21 +41,23 @@ export default function Nesin5GradeClient() {
   return (
     <div className={s.wrap}>
       {/* 결과 히어로 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>학점(구 이수단위) 가중 평균 내신</p>
-        {avg.avg5 !== null ? (
-          <>
-            <p className={s.hero} style={{ color: gradeColor(Math.round(avg.avg5)) }}>
-              <RollingNumber value={fmt2(avg.avg5)} /><span className={s.heroUnit}>등급</span>
-            </p>
-            <p className={s.resultSub}>
-              5등급제 · 총 {avg.totalUnits}학점 · 구 9등급 환산 <strong>{avg.avg9 !== null ? fmt2(avg.avg9) : '—'}등급</strong>
-            </p>
-          </>
-        ) : (
-          <p className={s.emptyNote}>과목별 석차·재적수·학점(구 이수단위)을 입력하면 5등급 가중 평균과 9등급 환산을 계산합니다.</p>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>학점(구 이수단위) 가중 평균 내신</p>
+          {avg.avg5 !== null ? (
+            <>
+              <p className={s.hero} style={{ color: gradeColor(Math.round(avg.avg5)) }}>
+                <RollingNumber value={fmt2(avg.avg5)} /><span className={s.heroUnit}>등급</span>
+              </p>
+              <p className={s.resultSub}>
+                5등급제 · 총 {avg.totalUnits}학점 · 구 9등급 환산 <strong>{avg.avg9 !== null ? fmt2(avg.avg9) : '—'}등급</strong>
+              </p>
+            </>
+          ) : (
+            <p className={s.emptyNote}>과목별 석차·재적수·학점(구 이수단위)을 입력하면 5등급 가중 평균과 9등급 환산을 계산합니다.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 과목 입력 */}
       <div className={s.card}>

@@ -28,6 +28,7 @@ import {
 } from '@/lib/krUnemployment'
 import { MONTHLY_WORK_HOURS, minHourlyWageFor } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:unemployment-benefit:inputs-v1'
 
@@ -448,20 +449,22 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
       {hasWage ? (
         <>
           {/* 히어로 — 1일 구직급여액 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-label="1일 구직급여액">
-            <p className={s.heroLabel}>1일 구직급여액</p>
-            <p className={s.heroValue}>
-              <RollingNumber value={won(result.dailyBenefit)} /><span className={s.heroUnit}>원/일</span>
-            </p>
-            <div className={s.badgeRow}>
-              {result.capped === 'upper' && <span className={`${s.badge} ${s.badgeUpper}`}>{result.capConfirmed ? '상한액 적용' : `상한액 적용 (${UI_CAP_CONFIRMED_THROUGH}년 값 가정)`}</span>}
-              {result.capped === 'lower' && <span className={`${s.badge} ${s.badgeLower}`}>하한액 적용</span>}
-              {result.wageCapped && <span className={`${s.badge} ${s.badgeWage}`}>기초일액 상한({won(result.wageCap)}원) 적용</span>}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-label="1일 구직급여액">
+              <p className={s.heroLabel}>1일 구직급여액</p>
+              <p className={s.heroValue}>
+                <RollingNumber value={won(result.dailyBenefit)} /><span className={s.heroUnit}>원/일</span>
+              </p>
+              <div className={s.badgeRow}>
+                {result.capped === 'upper' && <span className={`${s.badge} ${s.badgeUpper}`}>{result.capConfirmed ? '상한액 적용' : `상한액 적용 (${UI_CAP_CONFIRMED_THROUGH}년 값 가정)`}</span>}
+                {result.capped === 'lower' && <span className={`${s.badge} ${s.badgeLower}`}>하한액 적용</span>}
+                {result.wageCapped && <span className={`${s.badge} ${s.badgeWage}`}>기초일액 상한({won(result.wageCap)}원) 적용</span>}
+              </div>
+              <p className={s.heroSub}>
+                총 예상 수급액 <strong>{won(result.totalBenefit)}원</strong> = {won(result.dailyBenefit)}원 × {result.benefitDays}일 · {result.year}년 이직 기준
+              </p>
             </div>
-            <p className={s.heroSub}>
-              총 예상 수급액 <strong>{won(result.totalBenefit)}원</strong> = {won(result.dailyBenefit)}원 × {result.benefitDays}일 · {result.year}년 이직 기준
-            </p>
-          </div>
+          </ResultBand>
 
           {/* 요약 4분할 */}
           <div className={s.statGrid}>

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import s from './chord.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ────────────────────────────────────────────────
  * 음 정의
@@ -512,11 +513,13 @@ export default function ChordClient() {
           </div>
 
           {/* Hero */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLabel}>Chord</div>
-            <div className={s.heroChord}>{chordFullStr}</div>
-            <div className={s.heroSub}>{chordNotes.length}음 코드</div>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLabel}>Chord</div>
+              <div className={s.heroChord}>{chordFullStr}</div>
+              <div className={s.heroSub}>{chordNotes.length}음 코드</div>
+            </div>
+          </ResultBand>
 
           {/* Chips */}
           <div className={s.card}>

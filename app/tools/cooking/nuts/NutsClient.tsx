@@ -11,6 +11,7 @@ import {
   loadSettings, saveSettings, dangerThresholdOf,
   type ProcK, type AllergyGroup,
 } from './nutsData'
+import ResultBand from '@/components/ResultBand'
 
 type GoalK = 'diet' | 'maintain' | 'gain'
 
@@ -358,80 +359,82 @@ export default function NutsClient() {
       ) : (
         <>
           {/* 합산 카드 */}
-          <div className={`${styles.summary} ui-receipt`} role="status">
-            <div className={styles.summaryHead}>합산 — {selectedNuts.length}종 / 총 {Math.round(totals.grams)}g</div>
-            <div className={styles.summaryKcal}><RollingNumber value={Math.round(totals.kcal).toLocaleString()} /> kcal</div>
-            <div className={styles.summaryKcalSub}>나트륨 {Math.round(totals.sodium)}mg · 셀레늄 {Math.round(totals.selenium)}μg</div>
-
-            <div className={styles.progressRow}>
-              <span className={styles.progressLabel}>하루 칼로리 대비</span>
-              <div className={styles.progressBar}>
-                <div className={`${styles.progressFill} ${kcalColorClass}`}
-                  style={{ width: `${Math.min(100, pctOfDaily)}%` }} />
+          <ResultBand>
+            <div className={`${styles.summary} ui-receipt`} role="status">
+              <div className={styles.summaryHead}>합산 — {selectedNuts.length}종 / 총 {Math.round(totals.grams)}g</div>
+              <div className={styles.summaryKcal}><RollingNumber value={Math.round(totals.kcal).toLocaleString()} /> kcal</div>
+              <div className={styles.summaryKcalSub}>나트륨 {Math.round(totals.sodium)}mg · 셀레늄 {Math.round(totals.selenium)}μg</div>
+  
+              <div className={styles.progressRow}>
+                <span className={styles.progressLabel}>하루 칼로리 대비</span>
+                <div className={styles.progressBar}>
+                  <div className={`${styles.progressFill} ${kcalColorClass}`}
+                    style={{ width: `${Math.min(100, pctOfDaily)}%` }} />
+                </div>
+                <span className={styles.progressPct}>{pctOfDaily.toFixed(1)}%</span>
               </div>
-              <span className={styles.progressPct}>{pctOfDaily.toFixed(1)}%</span>
-            </div>
-
-            <div className={styles.summaryNutri}>
-              <div className={styles.nutriBox}>
-                <div className={styles.nutriLabel}>단백질</div>
-                <div className={styles.nutriVal}>{totals.protein.toFixed(1)}g</div>
+  
+              <div className={styles.summaryNutri}>
+                <div className={styles.nutriBox}>
+                  <div className={styles.nutriLabel}>단백질</div>
+                  <div className={styles.nutriVal}>{totals.protein.toFixed(1)}g</div>
+                </div>
+                <div className={styles.nutriBox}>
+                  <div className={styles.nutriLabel}>지방</div>
+                  <div className={styles.nutriVal}>{totals.fat.toFixed(1)}g</div>
+                </div>
+                <div className={styles.nutriBox}>
+                  <div className={styles.nutriLabel}>탄수화물</div>
+                  <div className={styles.nutriVal}>{totals.carbs.toFixed(1)}g</div>
+                </div>
+                <div className={styles.nutriBox}>
+                  <div className={styles.nutriLabel}>식이섬유</div>
+                  <div className={styles.nutriVal}>{totals.fiber.toFixed(1)}g</div>
+                </div>
               </div>
-              <div className={styles.nutriBox}>
-                <div className={styles.nutriLabel}>지방</div>
-                <div className={styles.nutriVal}>{totals.fat.toFixed(1)}g</div>
-              </div>
-              <div className={styles.nutriBox}>
-                <div className={styles.nutriLabel}>탄수화물</div>
-                <div className={styles.nutriVal}>{totals.carbs.toFixed(1)}g</div>
-              </div>
-              <div className={styles.nutriBox}>
-                <div className={styles.nutriLabel}>식이섬유</div>
-                <div className={styles.nutriVal}>{totals.fiber.toFixed(1)}g</div>
-              </div>
-            </div>
-
-            {/* 셀레늄 자동 경고 */}
-            {totals.selenium > 0 && (
-              <div className={`${styles.seleniumBar} ${
+  
+              {/* 셀레늄 자동 경고 */}
+              {totals.selenium > 0 && (
+                <div className={`${styles.seleniumBar} ${
                 totals.selenium >= SELENIUM_UL ? styles.seleniumDanger
                 : totals.selenium >= SELENIUM_RDA * 2 ? styles.seleniumWarn
                 : styles.seleniumOk
               }`}>
-                <div className={styles.seleniumHead}>
-                  <span>셀레늄 {totals.selenium.toFixed(0)}μg</span>
-                  <span className={styles.seleniumPct}>
-                    권장량 {SELENIUM_RDA}μg의 {seleniumPct.toFixed(0)}% · 상한 {SELENIUM_UL}μg
-                  </span>
+                  <div className={styles.seleniumHead}>
+                    <span>셀레늄 {totals.selenium.toFixed(0)}μg</span>
+                    <span className={styles.seleniumPct}>
+                      권장량 {SELENIUM_RDA}μg의 {seleniumPct.toFixed(0)}% · 상한 {SELENIUM_UL}μg
+                    </span>
+                  </div>
+                  <div className={styles.seleniumBarTrack}>
+                    <div className={styles.seleniumBarFill}
+                      style={{ width: `${Math.min(100, (totals.selenium / SELENIUM_UL) * 100)}%` }} />
+                  </div>
+                  {totals.selenium >= SELENIUM_UL && (
+                    <p className={styles.seleniumMsg}>
+                      🔴 <strong>상한(UL) 초과!</strong> 브라질너트 줄이기 권장. 매일 섭취 시 셀레늄 독성(탈모·손발톱 변형) 위험.
+                    </p>
+                  )}
+                  {totals.selenium >= SELENIUM_RDA * 2 && totals.selenium < SELENIUM_UL && (
+                    <p className={styles.seleniumMsg}>
+                      🟡 <strong>권장량 2배 초과.</strong> 상한 이내지만, 셀레늄 영양제·종합비타민을 함께 먹는다면 합산량을 확인하세요.
+                    </p>
+                  )}
+                  {totals.selenium < SELENIUM_RDA * 2 && (
+                    <p className={styles.seleniumMsg}>
+                      ✅ 안전 범위. 셀레늄은 갑상선·항산화에 필수.
+                    </p>
+                  )}
                 </div>
-                <div className={styles.seleniumBarTrack}>
-                  <div className={styles.seleniumBarFill}
-                    style={{ width: `${Math.min(100, (totals.selenium / SELENIUM_UL) * 100)}%` }} />
+              )}
+  
+              {totals.kcal > 300 && (
+                <div className={styles.warnBox} style={{ marginTop: 12 }}>
+                  ⚠️ 합산 칼로리가 300kcal를 넘습니다. 하루 권장 간식 칼로리(총 열량의 10~15%)의 상한선에 가깝습니다. 종류·양을 줄이거나 분할 섭취 고려.
                 </div>
-                {totals.selenium >= SELENIUM_UL && (
-                  <p className={styles.seleniumMsg}>
-                    🔴 <strong>상한(UL) 초과!</strong> 브라질너트 줄이기 권장. 매일 섭취 시 셀레늄 독성(탈모·손발톱 변형) 위험.
-                  </p>
-                )}
-                {totals.selenium >= SELENIUM_RDA * 2 && totals.selenium < SELENIUM_UL && (
-                  <p className={styles.seleniumMsg}>
-                    🟡 <strong>권장량 2배 초과.</strong> 상한 이내지만, 셀레늄 영양제·종합비타민을 함께 먹는다면 합산량을 확인하세요.
-                  </p>
-                )}
-                {totals.selenium < SELENIUM_RDA * 2 && (
-                  <p className={styles.seleniumMsg}>
-                    ✅ 안전 범위. 셀레늄은 갑상선·항산화에 필수.
-                  </p>
-                )}
-              </div>
-            )}
-
-            {totals.kcal > 300 && (
-              <div className={styles.warnBox} style={{ marginTop: 12 }}>
-                ⚠️ 합산 칼로리가 300kcal를 넘습니다. 하루 권장 간식 칼로리(총 열량의 10~15%)의 상한선에 가깝습니다. 종류·양을 줄이거나 분할 섭취 고려.
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 견과류별 카드 — 권장량/입력량 비교 + 위험 표시 */}
           <div className={styles.cardLabelStandalone}>견과류별 상세</div>

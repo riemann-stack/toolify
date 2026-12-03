@@ -35,6 +35,7 @@ import {
 } from '@/lib/krYearEndTax'
 import RollingNumber from '@/components/RollingNumber'
 import s from './yearEndTax.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:year-end-tax:inputs-v1'
 /* 저장 형식 버전 — 키는 그대로 두고(개명 금지) 값 안에 표시. 2 = 자녀 칸이 '자녀세액공제 대상(출생연도 기준)'으로 바뀐 뒤.
@@ -413,36 +414,38 @@ export default function YearEndTaxClient() {
       </div>
 
       {/* ── 결과: 히어로 (role=status 1개) ── */}
-      <div
-        className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay} ui-receipt`}
-      >
-        <p className={s.heroLabel}>
-          {nearZero ? '예상 정산 결과' : isRefund ? '예상 환급액' : '예상 추가 납부액'}
-        </p>
-        <p
-          className={`${s.heroValue} ${nearZero ? s.heroValEven : isRefund ? s.heroValRefund : s.heroValPay}`}
-          role="status"
+      <ResultBand>
+        <div
+          className={`${s.hero} ${nearZero ? s.heroEven : isRefund ? s.heroRefund : s.heroPay} ui-receipt`}
         >
-          {nearZero ? (
-            <>정산 거의 없음</>
-          ) : (
-            <>
-              <span className={s.heroSign}>{isRefund ? '환급 ' : '추가 납부 '}</span>
-              <span className={s.heroAmount}>
-                <RollingNumber value={won(settleAbs)} />
-                <span className={s.heroUnit}>원</span>
-              </span>
-            </>
-          )}
-        </p>
-        <div className={s.subline}>
-          <span>결정세액 <strong>{won(r.decidedTotal)}원</strong></span>
-          <span>기납부세액 <strong>{won(r.prepaidTotal)}원</strong>{r.prepaidEstimated && <span className={s.estBadge}>추정</span>}</span>
+          <p className={s.heroLabel}>
+            {nearZero ? '예상 정산 결과' : isRefund ? '예상 환급액' : '예상 추가 납부액'}
+          </p>
+          <p
+            className={`${s.heroValue} ${nearZero ? s.heroValEven : isRefund ? s.heroValRefund : s.heroValPay}`}
+            role="status"
+          >
+            {nearZero ? (
+              <>정산 거의 없음</>
+            ) : (
+              <>
+                <span className={s.heroSign}>{isRefund ? '환급 ' : '추가 납부 '}</span>
+                <span className={s.heroAmount}>
+                  <RollingNumber value={won(settleAbs)} />
+                  <span className={s.heroUnit}>원</span>
+                </span>
+              </>
+            )}
+          </p>
+          <div className={s.subline}>
+            <span>결정세액 <strong>{won(r.decidedTotal)}원</strong></span>
+            <span>기납부세액 <strong>{won(r.prepaidTotal)}원</strong>{r.prepaidEstimated && <span className={s.estBadge}>추정</span>}</span>
+          </div>
+          <button type="button" className={s.copyBtn} onClick={onCopy}>
+            {copied ? '복사됨' : '결과 요약 복사'}
+          </button>
         </div>
-        <button type="button" className={s.copyBtn} onClick={onCopy}>
-          {copied ? '복사됨' : '결과 요약 복사'}
-        </button>
-      </div>
+      </ResultBand>
 
       {/* ── 핵심 수치 3분할 ── */}
       <div className={s.card}>

@@ -12,6 +12,7 @@ import {
   getCountry, getService, calcTip, calcAllSatisfactions, calcScenarioTotal,
   fmt, fmtCurrency, fmtKrw,
 } from './travelTipUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'manner' | 'service' | 'scenario'
 
@@ -297,29 +298,31 @@ export default function TravelTipClient() {
           ) : (
           <>
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-            <p className={s.heroLabel}>
-              {country.flag} {country.shortName} · {service.emoji} {service.shortLabel}
-            </p>
-            {/* dir="ltr": 자릿수 칸은 방향 없는 글자로 취급돼 'د.إ'(AED) 뒤에서 '(15%)'와 함께 오른쪽→왼쪽으로 뒤집히지 않게 격리 */}
-            <p className={s.heroValue}>
-              팁 <strong dir="ltr"><RollingNumber value={fmtCurrency(result.tipAmount, country.currencyUnit, result.tipAmount > 100 ? 0 : 2)} /></strong>
-              {result.pct !== undefined && ` (${result.pct}%)`}
-            </p>
-            <p className={s.heroSub}>
-              총 결제 <strong>{fmtCurrency(result.total, country.currencyUnit, result.total > 100 ? 0 : 2)}</strong>
-              {' · '}1인당 <strong>{fmtCurrency(result.perPerson, country.currencyUnit, result.perPerson > 100 ? 0 : 2)}</strong>
-              <br />원화 환산 팁 <strong style={{ color: 'var(--accent)' }}>{fmtKrw(result.tipKrw)}</strong>
-              {' · '}총액 <strong style={{ color: 'var(--accent)' }}>{fmtKrw(result.totalKrw)}</strong>
-            </p>
-            {result.isFlat && result.flatAmount !== undefined && (
-              <p className={s.heroSub} style={{ marginTop: 8, fontSize: 14 }}>
-                {result.flatPerPerson
-                  ? `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)} × ${peopleN}명(1일 기준)으로 합산했습니다. 여행 일수만큼 추가로 곱하세요.`
-                  : `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)}는 짐·객실·라운드 1개 기준입니다. 짐 개수·숙박 일수만큼 곱해 주세요.`}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+              <p className={s.heroLabel}>
+                {country.flag} {country.shortName} · {service.emoji} {service.shortLabel}
               </p>
-            )}
-          </div>
+              {/* dir="ltr": 자릿수 칸은 방향 없는 글자로 취급돼 'د.إ'(AED) 뒤에서 '(15%)'와 함께 오른쪽→왼쪽으로 뒤집히지 않게 격리 */}
+              <p className={s.heroValue}>
+                팁 <strong dir="ltr"><RollingNumber value={fmtCurrency(result.tipAmount, country.currencyUnit, result.tipAmount > 100 ? 0 : 2)} /></strong>
+                {result.pct !== undefined && ` (${result.pct}%)`}
+              </p>
+              <p className={s.heroSub}>
+                총 결제 <strong>{fmtCurrency(result.total, country.currencyUnit, result.total > 100 ? 0 : 2)}</strong>
+                {' · '}1인당 <strong>{fmtCurrency(result.perPerson, country.currencyUnit, result.perPerson > 100 ? 0 : 2)}</strong>
+                <br />원화 환산 팁 <strong style={{ color: 'var(--accent)' }}>{fmtKrw(result.tipKrw)}</strong>
+                {' · '}총액 <strong style={{ color: 'var(--accent)' }}>{fmtKrw(result.totalKrw)}</strong>
+              </p>
+              {result.isFlat && result.flatAmount !== undefined && (
+                <p className={s.heroSub} style={{ marginTop: 8, fontSize: 14 }}>
+                  {result.flatPerPerson
+                    ? `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)} × ${peopleN}명(1일 기준)으로 합산했습니다. 여행 일수만큼 추가로 곱하세요.`
+                    : `※ 정액 ${fmtCurrency(result.flatAmount, country.currencyUnit, result.flatAmount > 100 ? 0 : 2)}는 짐·객실·라운드 1개 기준입니다. 짐 개수·숙박 일수만큼 곱해 주세요.`}
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 만족도별 비교 (% 모드만) */}
           {!result.isFlat && (

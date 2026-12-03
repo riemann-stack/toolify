@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './schengen.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 쉥겐 90/180 규칙
@@ -278,48 +279,50 @@ export default function SchengenClient() {
       {/* 결과 */}
       {calc && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLead}>최근 180일 잔여 체류 가능일</p>
-            <div className={s.heroValue} style={{ color: remainColor }}>
-              <RollingNumber value={String(over ? 0 : calc.remaining)} /><span className={s.heroUnit}>일</span>
-            </div>
-            <p className={s.heroSub}>
-              {dayToISO(calc.winStart)} ~ {dayToISO(calc.refDay)} 중 <strong>{calc.used} / 90일</strong> 사용
-            </p>
-            {!refIsToday && (
-              <p className={s.invalidNote}>
-                ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
-                <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLead}>최근 180일 잔여 체류 가능일</p>
+              <div className={s.heroValue} style={{ color: remainColor }}>
+                <RollingNumber value={String(over ? 0 : calc.remaining)} /><span className={s.heroUnit}>일</span>
+              </div>
+              <p className={s.heroSub}>
+                {dayToISO(calc.winStart)} ~ {dayToISO(calc.refDay)} 중 <strong>{calc.used} / 90일</strong> 사용
               </p>
-            )}
-            <div className={s.usageBar}>
-              <div className={s.usageFill} style={{ width: `${usedPct}%`, background: remainColor }} />
+              {!refIsToday && (
+                <p className={s.invalidNote}>
+                  ※ 기준일이 오늘이 아니라 <strong>{refDate}</strong>입니다. 지금 남은 일수를 보려면{' '}
+                  <button type="button" className={s.todayBtn} style={{ padding: '2px 10px', fontSize: 14 }} onClick={() => setRefDate(today)}>오늘로 바꾸기</button>
+                </p>
+              )}
+              <div className={s.usageBar}>
+                <div className={s.usageFill} style={{ width: `${usedPct}%`, background: remainColor }} />
+              </div>
+              {over && (
+                <p className={s.overWarn}>⚠️ 이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
+              )}
+              {calc.violFirst !== null && calc.violLast !== null && (
+                <p className={s.overWarn} role="alert">
+                  {calc.violFirst > calc.refDay ? (
+                    <>⚠️ 입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
+                  ) : (
+                    <>⚠️ 기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
+                  )}
+                </p>
+              )}
+              {calc.count === 0 && (
+                <p className={s.invalidNote}>※ 최근 180일 내 쉥겐 체류가 <strong>없다는 가정</strong>의 결과입니다. 체류가 있었다면 위에 기록을 추가하세요.</p>
+              )}
+              {calc.ongoing > 0 && (
+                <p className={s.invalidNote}>※ 출국일이 빈 기록 {calc.ongoing}건은 <strong>기준일까지 체류 중</strong>으로 계산했습니다.</p>
+              )}
+              {calc.overlap && (
+                <p className={s.invalidNote}>※ 기록끼리 <strong>겹치는 구간</strong>이 있습니다 — 중복 입력이 아닌지 확인하세요. 계산은 겹친 날을 한 번만 셉니다.</p>
+              )}
+              {calc.invalid > 0 && (
+                <p className={s.invalidNote}>※ 날짜가 비었거나 잘못된 기록 {calc.invalid}건은 계산에서 제외했습니다.</p>
+              )}
             </div>
-            {over && (
-              <p className={s.overWarn}>⚠️ 이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
-            )}
-            {calc.violFirst !== null && calc.violLast !== null && (
-              <p className={s.overWarn} role="alert">
-                {calc.violFirst > calc.refDay ? (
-                  <>⚠️ 입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
-                ) : (
-                  <>⚠️ 기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
-                )}
-              </p>
-            )}
-            {calc.count === 0 && (
-              <p className={s.invalidNote}>※ 최근 180일 내 쉥겐 체류가 <strong>없다는 가정</strong>의 결과입니다. 체류가 있었다면 위에 기록을 추가하세요.</p>
-            )}
-            {calc.ongoing > 0 && (
-              <p className={s.invalidNote}>※ 출국일이 빈 기록 {calc.ongoing}건은 <strong>기준일까지 체류 중</strong>으로 계산했습니다.</p>
-            )}
-            {calc.overlap && (
-              <p className={s.invalidNote}>※ 기록끼리 <strong>겹치는 구간</strong>이 있습니다 — 중복 입력이 아닌지 확인하세요. 계산은 겹친 날을 한 번만 셉니다.</p>
-            )}
-            {calc.invalid > 0 && (
-              <p className={s.invalidNote}>※ 날짜가 비었거나 잘못된 기록 {calc.invalid}건은 계산에서 제외했습니다.</p>
-            )}
-          </div>
+          </ResultBand>
 
           <div className={s.statGrid}>
             <div className={s.statCard}>

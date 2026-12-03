@@ -11,6 +11,7 @@ import {
   bondRateFor, carAgeFromYears, annualTaxAgeDiscount, dieselEnvFeeApplies, ACQUISITION_TAX_RATES,
   type CarType, type FuelType, type RegionId, type Exemption,
 } from './carTaxData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_car_tax_v1' // 규칙 외 키지만 개명 금지(저장값 유실)
 
@@ -292,21 +293,23 @@ export default function CarTaxClient() {
       </div>
 
       {/* ── 메인 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>
-          {yearsToHold}년 보유 시 총 세금
-          {exemption !== 'none' && result.exemptionSaved > 0 &&
-            ` · 감면 ${fmtMan(result.exemptionSaved)} 절감`}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>
+            {yearsToHold}년 보유 시 총 세금
+            {exemption !== 'none' && result.exemptionSaved > 0 &&
+              ` · 감면 ${fmtMan(result.exemptionSaved)} 절감`}
+          </div>
+          <div className={s.heroRow}>
+            <span className={s.heroNum}>
+              <RollingNumber value={fmtMan(result.totalForPeriod)} />
+            </span>
+          </div>
+          <div className={s.heroSub}>
+            취득 {fmtMan(result.initialTotal)} + 매년 약 {fmtMan(result.annualTotal)}
+          </div>
         </div>
-        <div className={s.heroRow}>
-          <span className={s.heroNum}>
-            <RollingNumber value={fmtMan(result.totalForPeriod)} />
-          </span>
-        </div>
-        <div className={s.heroSub}>
-          취득 {fmtMan(result.initialTotal)} + 매년 약 {fmtMan(result.annualTotal)}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ── 취득 시 세금 ── */}
       <div className={s.card}>

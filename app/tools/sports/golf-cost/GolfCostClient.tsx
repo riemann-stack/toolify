@@ -12,6 +12,7 @@ import {
   COURSE_PRESETS, DEFAULT_COURSE, TODAY_DEFAULTS, MEMBERSHIP_DEFAULTS,
   type SavedGolfCourse, type CourseType, type CartMode,
 } from './golfCostUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'membership' | 'courses'
 
@@ -655,11 +656,13 @@ export default function GolfCostClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>오늘 라운딩 1인당 비용</div>
-        <div className={s.heroNum}><RollingNumber value={fmtNum(perPerson)} />원</div>
-        <div className={s.heroSub}>팀 총액 {fmt(teamTotal)} · {players}명 기준</div>
-      </div>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>오늘 라운딩 1인당 비용</div>
+          <div className={s.heroNum}><RollingNumber value={fmtNum(perPerson)} />원</div>
+          <div className={s.heroSub}>팀 총액 {fmt(teamTotal)} · {players}명 기준</div>
+        </div>
+      </ResultBand>
 
       {/* breakdown */}
       <div className={s.card}>
@@ -923,17 +926,19 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
       </div>
 
       {/* 결과 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLead}>
-          <span style={{ color: result.recoColor, fontWeight: 700 }}>{result.recoLabel}</span>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLead}>
+            <span style={{ color: result.recoColor, fontWeight: 700 }}>{result.recoLabel}</span>
+          </div>
+          <div className={s.heroNum} style={{ fontSize: 'clamp(28px, 7vw, 44px)' }}>
+            {result.netSaving < 0 ? `회원 ${fmtKrw(Math.abs(result.netSaving))} 절약` : `비회원 ${fmtKrw(Math.abs(result.netSaving))} 절약`}
+          </div>
+          <div className={s.heroSub}>
+            {holdingYears}년 기준 · 연 {annualRounds}회 라운딩
+          </div>
         </div>
-        <div className={s.heroNum} style={{ fontSize: 'clamp(28px, 7vw, 44px)' }}>
-          {result.netSaving < 0 ? `회원 ${fmtKrw(Math.abs(result.netSaving))} 절약` : `비회원 ${fmtKrw(Math.abs(result.netSaving))} 절약`}
-        </div>
-        <div className={s.heroSub}>
-          {holdingYears}년 기준 · 연 {annualRounds}회 라운딩
-        </div>
-      </div>
+      </ResultBand>
 
       <div className={s.card}>
         <span className={s.cardLabel}>회원 vs 비회원 비교 ({holdingYears}년 총)</span>

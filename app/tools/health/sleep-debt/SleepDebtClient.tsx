@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { todayStr } from '@/lib/date'
 import s from './sleep-debt.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─── 타입 ─── */
 interface SleepEntry {
@@ -420,44 +421,46 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
       </Disclaimer>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
-        <div className={s.heroNumRow}>
-          <span className={s.heroNum} style={{ color: debtStatus.color }}>
-            <RollingNumber value={analysis.totalDebt.toFixed(1)} />
-          </span>
-          <span className={s.heroUnit}>시간</span>
-        </div>
-        <div className={s.heroStatus} style={{ borderColor: `${debtStatus.color}55`, color: debtStatus.color }}>
-          {debtStatus.label}
-        </div>
-        <div className={s.heroDesc}>{debtStatus.desc}</div>
-        <div className={s.heroMeta}>
-          <div className={s.heroMetaItem}>
-            <span className={s.heroMetaLabel}>평균 수면</span>
-            <span className={s.heroMetaVal}>
-              {analysis.avgHours > 0 ? `${analysis.avgHours.toFixed(1)}h` : '—'}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>누적 수면 부채 (지난 {period}일)</div>
+          <div className={s.heroNumRow}>
+            <span className={s.heroNum} style={{ color: debtStatus.color }}>
+              <RollingNumber value={analysis.totalDebt.toFixed(1)} />
             </span>
+            <span className={s.heroUnit}>시간</span>
           </div>
-          <div className={s.heroMetaItem}>
-            <span className={s.heroMetaLabel}>목표</span>
-            <span className={s.heroMetaVal}>{targetHours}h</span>
+          <div className={s.heroStatus} style={{ borderColor: `${debtStatus.color}55`, color: debtStatus.color }}>
+            {debtStatus.label}
           </div>
-          <div className={s.heroMetaItem}>
-            <span className={s.heroMetaLabel}>기록 일수</span>
-            <span className={s.heroMetaVal}>{analysis.daysWithData}/{analysis.daysInPeriod}</span>
+          <div className={s.heroDesc}>{debtStatus.desc}</div>
+          <div className={s.heroMeta}>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>평균 수면</span>
+              <span className={s.heroMetaVal}>
+                {analysis.avgHours > 0 ? `${analysis.avgHours.toFixed(1)}h` : '—'}
+              </span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>목표</span>
+              <span className={s.heroMetaVal}>{targetHours}h</span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>기록 일수</span>
+              <span className={s.heroMetaVal}>{analysis.daysWithData}/{analysis.daysInPeriod}</span>
+            </div>
+            <div className={s.heroMetaItem}>
+              <span className={s.heroMetaLabel}>최장 달성</span>
+              <span className={s.heroMetaVal}>{analysis.longestStreak}일 연속</span>
+            </div>
           </div>
-          <div className={s.heroMetaItem}>
-            <span className={s.heroMetaLabel}>최장 달성</span>
-            <span className={s.heroMetaVal}>{analysis.longestStreak}일 연속</span>
-          </div>
+          {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
+            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
+              ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
+            </div>
+          )}
         </div>
-        {analysis.daysWithData > 0 && analysis.daysWithData < analysis.daysInPeriod && (
-          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.5 }}>
-            ※ 미입력일은 계산에서 제외 — 기록한 {analysis.daysWithData}일 기준 (전체 {analysis.daysInPeriod}일)
-          </div>
-        )}
-      </div>
+      </ResultBand>
 
       {/* ─── 설정 ─── */}
       <div className={s.card}>

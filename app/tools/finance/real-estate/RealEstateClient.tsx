@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react'
 import { calcHouseAcquisitionTax, calcNonHouseAcquisitionTax } from '@/lib/krAcquisitionTax'
 import { calcBrokerageFee, ppmToPct, OFFICETEL_FEE, OTHER_PROPERTY_FEE, type BrokerageProperty } from '@/lib/krBrokerageFee'
 import styles from './real-estate.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 한국어 단위 포맷터: 12345670 → "1,234만 5,670원" / "1억 2,345만원" 형태
@@ -921,15 +922,17 @@ export default function RealEstateClient() {
       )}
 
       {/* 히어로 — 세전 수익 */}
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <p className={styles.heroLead}>예상 세전 수익</p>
-        <p className={`${styles.heroNum} ${isLoss ? styles.heroNumLoss : ''}`}>
-          {profitBeforeTax >= 0 ? '+' : ''}<RollingNumber value={fmtKRW(profitBeforeTax)} wrap />
-        </p>
-        <p className={styles.heroSub}>
-          매입 {fmtKRW(price)} → 매도 {fmtKRW(salePrice)} · {holdMonths}개월 보유
-        </p>
-      </div>
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <p className={styles.heroLead}>예상 세전 수익</p>
+          <p className={`${styles.heroNum} ${isLoss ? styles.heroNumLoss : ''}`}>
+            {profitBeforeTax >= 0 ? '+' : ''}<RollingNumber value={fmtKRW(profitBeforeTax)} wrap />
+          </p>
+          <p className={styles.heroSub}>
+            매입 {fmtKRW(price)} → 매도 {fmtKRW(salePrice)} · {holdMonths}개월 보유
+          </p>
+        </div>
+      </ResultBand>
 
       {/* 핵심 KPI 3개 */}
       <div className={styles.kpiGrid}>

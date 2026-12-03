@@ -23,6 +23,7 @@ import {
   pad2 as utilPad2,
   type DrinkingSession,
 } from './bacUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Sex = 'male' | 'female'
 type Drink = { id: number; name: string; volume: string; abv: string }
@@ -465,21 +466,23 @@ export default function BloodAlcoholClient() {
       {/* ── 결과: BAC 히어로 ── */}
       {peakBAC > 0 && (
         <>
-          <div className={`${s.hero} ${status.heroCls} ui-receipt`} role="status">
-            <div>
-              <div className={s.heroLabel}>현재 추정 BAC</div>
+          <ResultBand>
+            <div className={`${s.hero} ${status.heroCls} ui-receipt`} role="status">
               <div>
-                <span className={`${s.heroNum} ${status.numCls}`}><RollingNumber value={currentBAC.toFixed(3)} /></span>
-                <span className={s.heroUnit}>g/dL</span>
+                <div className={s.heroLabel}>현재 추정 BAC</div>
+                <div>
+                  <span className={`${s.heroNum} ${status.numCls}`}><RollingNumber value={currentBAC.toFixed(3)} /></span>
+                  <span className={s.heroUnit}>g/dL</span>
+                </div>
+                <div className={s.heroSub}>
+                  최고 BAC {peakBAC.toFixed(3)} · 음주 종료 후 {elapsedFromEndH.toFixed(1)}시간 경과
+                </div>
               </div>
-              <div className={s.heroSub}>
-                최고 BAC {peakBAC.toFixed(3)} · 음주 종료 후 {elapsedFromEndH.toFixed(1)}시간 경과
+              <div>
+                <span className={`${s.statusBadge} ${status.cls}`}>{status.label}</span>
               </div>
             </div>
-            <div>
-              <span className={`${s.statusBadge} ${status.cls}`}>{status.label}</span>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* ── 기준별 소멸 시각 ── */}
           <div className={s.thresholdList}>
@@ -822,22 +825,24 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       </div>
 
       {/* 히어로 */}
-      <div className={`${s.tomorrowHero} ui-receipt`} role="status">
-        <div className={s.tomorrowHeroLabel}>
-          {fmtTimeMin(result.morningMin)} 추정 BAC
+      <ResultBand>
+        <div className={`${s.tomorrowHero} ui-receipt`} role="status">
+          <div className={s.tomorrowHeroLabel}>
+            {fmtTimeMin(result.morningMin)} 추정 BAC
+          </div>
+          <div className={s.tomorrowHeroNum}
+            style={{ color: result.statusColor }}>
+            <RollingNumber value={fmtBAC(result.morningBAC)} />
+          </div>
+          <div className={s.tomorrowHeroSub}>
+            음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
+          </div>
+          <div className={s.tomorrowStatusBadge}
+            style={{ background: `${result.statusColor}1A`, color: result.statusColor, border: `1px solid ${result.statusColor}55` }}>
+            {result.statusLabel}
+          </div>
         </div>
-        <div className={s.tomorrowHeroNum}
-          style={{ color: result.statusColor }}>
-          <RollingNumber value={fmtBAC(result.morningBAC)} />
-        </div>
-        <div className={s.tomorrowHeroSub}>
-          음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
-        </div>
-        <div className={s.tomorrowStatusBadge}
-          style={{ background: `${result.statusColor}1A`, color: result.statusColor, border: `1px solid ${result.statusColor}55` }}>
-          {result.statusLabel}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 법적 추정(BAC 0) ≠ 보수적 안전 권고 — 분리 안내 */}
       {result.status === 'safe' && result.morningMin < result.recommendedSafeMin && (
@@ -1065,15 +1070,17 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
       {/* 결과 */}
       {result.peakBAC > 0 && (
         <>
-          <div className={`${s.tomorrowHero} ui-receipt`} role="status">
-            <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
-            <div className={s.tomorrowHeroNum} style={{ color: '#DC2626' }}>
-              <RollingNumber value={fmtBAC(result.peakBAC)} />
+          <ResultBand>
+            <div className={`${s.tomorrowHero} ui-receipt`} role="status">
+              <div className={s.tomorrowHeroLabel}>최고 BAC ({result.totalAlcoholGrams.toFixed(1)}g 알코올 = 표준잔 {standardDrinks.toFixed(1)})</div>
+              <div className={s.tomorrowHeroNum} style={{ color: '#DC2626' }}>
+                <RollingNumber value={fmtBAC(result.peakBAC)} />
+              </div>
+              <div className={s.tomorrowHeroSub}>
+                피크 시각 {fmtTimeMin(result.peakMin)} · 음주 종료 {fmtTimeMin(result.finalEndMin)}
+              </div>
             </div>
-            <div className={s.tomorrowHeroSub}>
-              피크 시각 {fmtTimeMin(result.peakMin)} · 음주 종료 {fmtTimeMin(result.finalEndMin)}
-            </div>
-          </div>
+          </ResultBand>
 
           {/* SVG 곡선 */}
           <div className={s.card}>

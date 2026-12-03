@@ -12,6 +12,7 @@ import {
   getClimate, getLaundry,
   calcPacking, fmt, fmtKg,
 } from './packingUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'check' | 'climate' | 'scenario'
 
@@ -286,19 +287,21 @@ export default function PackingClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-            <p className={s.heroLabel}>{cliMeta.emoji} {cliMeta.label} · {days}일 ({Math.max(0, parseInt(days) - 1)}박) · {people}명</p>
-            <p className={s.heroValue}>
-              1인 총 무게 <strong><RollingNumber value={fmtKg(comfortResult.totalWeight)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              의류 {fmtKg(comfortResult.clothingWeight)}(입고 타는 아우터·신발 {fmtKg(comfortResult.wornWeight)} 제외) + 비의류 추정 {fmtKg(comfortResult.extrasWeight)} + 캐리어 {fmtKg(comfortResult.carrierWeight)}
-              {inp.people > 1 && <> · 전체 {inp.people}명 ≈ <strong style={{ color: 'var(--accent)' }}>{fmtKg(comfortResult.groupTotal)}</strong></>}
-              <br />추천 캐리어 (1인당) <strong style={{ color: 'var(--accent)' }}>{comfortResult.carrier.label}</strong>
-              {' · '}{comfortResult.carrier.capacity}
-              <br />🗜️ 압축팩은 <strong>부피만 약 30% 절약</strong> — 무게·항공 수하물 한도는 그대로입니다
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+              <p className={s.heroLabel}>{cliMeta.emoji} {cliMeta.label} · {days}일 ({Math.max(0, parseInt(days) - 1)}박) · {people}명</p>
+              <p className={s.heroValue}>
+                1인 총 무게 <strong><RollingNumber value={fmtKg(comfortResult.totalWeight)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                의류 {fmtKg(comfortResult.clothingWeight)}(입고 타는 아우터·신발 {fmtKg(comfortResult.wornWeight)} 제외) + 비의류 추정 {fmtKg(comfortResult.extrasWeight)} + 캐리어 {fmtKg(comfortResult.carrierWeight)}
+                {inp.people > 1 && <> · 전체 {inp.people}명 ≈ <strong style={{ color: 'var(--accent)' }}>{fmtKg(comfortResult.groupTotal)}</strong></>}
+                <br />추천 캐리어 (1인당) <strong style={{ color: 'var(--accent)' }}>{comfortResult.carrier.label}</strong>
+                {' · '}{comfortResult.carrier.capacity}
+                <br />🗜️ 압축팩은 <strong>부피만 약 30% 절약</strong> — 무게·항공 수하물 한도는 그대로입니다
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 2 버전 비교 */}
           <div className={s.versionGrid}>

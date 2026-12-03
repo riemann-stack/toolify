@@ -17,6 +17,7 @@ import {
   dependentScore,
   bankbookScore,
 } from './housingScoreData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_housing_score_v1'
 
@@ -435,23 +436,25 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
       </div>
 
       {/* ─── 메인 히어로 ─── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>총 청약 가점</div>
-        <div className={s.heroBigRow}>
-          <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
-          <span className={s.heroDenom}>/ 84점</span>
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>총 청약 가점</div>
+          <div className={s.heroBigRow}>
+            <span className={s.heroNum} style={{ color: score.grade.color }}><RollingNumber value={String(score.total)} /></span>
+            <span className={s.heroDenom}>/ 84점</span>
+          </div>
+          <div className={s.heroGrade} style={{ borderColor: `${score.grade.color}55`, color: score.grade.color }}>
+            {score.grade.grade}급 — {score.grade.desc}
+          </div>
+  
+          {/* 영역별 막대 */}
+          <div className={s.barList}>
+            <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="#0891B2" />
+            <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="#059669" />
+            <ScoreBar label="청약통장" value={score.bankbookPoints} max={17} color="#FFD93E" />
+          </div>
         </div>
-        <div className={s.heroGrade} style={{ borderColor: `${score.grade.color}55`, color: score.grade.color }}>
-          {score.grade.grade}급 — {score.grade.desc}
-        </div>
-
-        {/* 영역별 막대 */}
-        <div className={s.barList}>
-          <ScoreBar label="무주택 기간" value={score.unhomedPoints} max={32} color="#0891B2" />
-          <ScoreBar label="부양가족" value={score.dependentPoints} max={35} color="#059669" />
-          <ScoreBar label="청약통장" value={score.bankbookPoints} max={17} color="#FFD93E" />
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ─── 인기 단지 커트라인 비교 ─── */}
       <div className={s.card}>

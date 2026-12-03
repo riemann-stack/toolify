@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import s from './jet-lag.module.css'
+import ResultBand from '@/components/ResultBand'
 
 type City = { name: string; tz: string; offset: number }
 
@@ -277,44 +278,46 @@ export default function JetLagClient() {
       </div>
 
       {/* ─── 시차 히어로 ─── */}
-      <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone} ui-receipt`} role="status">
-        <p className={s.heroLead}>
-          {from.name} → {to.name}
-        </p>
-        <div className={s.heroValue}>
-          <RollingNumber value={String(wallDiff)} /><span className={s.heroUnit}>시간</span>
-        </div>
-        <div className={`${s.heroDir} ${direction === 'east' ? s.dirEast : direction === 'west' ? s.dirWest : s.dirNone}`}>
-          {direction === 'east' ? `→ 생체시계 ${absDiff}시간 앞당김 (동쪽 · ${absDiff <= 3 ? '가벼움' : '어려움'})`
-            : direction === 'west' ? `← 생체시계 ${absDiff}시간 늦춤 (서쪽 · ${absDiff >= 8 ? '큰 지연·오래 걸림' : '상대적 쉬움'})`
-            : '시차 없음'}
-        </div>
-        {/* 실제 시계 차이 ≠ 생체시계 위상이동인 경우(12시간 초과 노선) 안내 */}
-        {direction !== 'none' && wallDiff !== absDiff && (
-          <p className={s.heroDesc} style={{ marginBottom: 4 }}>
-            현지 시각은 <strong>{wallDiff}시간</strong> 차이지만, 생체시계는 더 짧은 <strong>{absDiff}시간 {direction === 'east' ? '앞당김(동쪽)' : '늦춤(서쪽)'}</strong>으로 적응합니다.
+      <ResultBand>
+        <div className={`${s.hero} ${direction === 'east' ? s.heroEast : direction === 'west' ? s.heroWest : s.heroNone} ui-receipt`} role="status">
+          <p className={s.heroLead}>
+            {from.name} → {to.name}
           </p>
-        )}
-        <p className={s.heroDesc}>
-          {absDiff === 0
-            ? <>시차가 없어 <strong>별도 적응 기간이 필요하지 않습니다.</strong></>
-            : stayDays <= 3
-              ? <>체류 {stayDays}일 — 완전 적응보다 <strong>한국 시간 유지 전략</strong>을 추천합니다.</>
-              : <>완전 적응까지 <strong>약 {adaptDays}일</strong> 예상</>
-          }
-        </p>
-
-        {/* 방향 설명 (펼쳐보기) */}
-        {direction !== 'none' && (
-          <details className={s.dirDetails}>
-            <summary>동쪽/서쪽 · 시차가 12시간을 넘으면?</summary>
-            <div className={s.dirDetailsBody}>
-              시차 적응의 「동쪽(앞당김)/서쪽(늦춤)」은 비행 경로가 아니라 <strong>생체시계를 어느 쪽으로 옮기느냐</strong>입니다. 도착지 시각이 앞서면 앞당김(동쪽·어려움), 뒤지면 늦춤(서쪽·상대적 쉬움) — 인간 내재주기가 24.2h로 약간 길어 늦추기가 더 쉽습니다.<br/><br/>
-              생체시계 오정렬의 최대치는 12시간이라, <strong>시계 차이가 12시간을 넘으면 더 짧은 반대 방향으로 적응</strong>합니다. 예) 서울→호놀룰루는 시계상 19시간 뒤지지만 실제로는 <strong>5시간 앞당김(동쪽)</strong>이 더 짧습니다. 다만 서울→뉴욕(약 14시간)처럼 앞당김이 8시간을 넘는 대이동은 신체가 오히려 늦춤(지연)으로 재동조하는 경향이 있어 「서쪽」으로 처리합니다.
-            </div>
-          </details>
-        )}
-      </div>
+          <div className={s.heroValue}>
+            <RollingNumber value={String(wallDiff)} /><span className={s.heroUnit}>시간</span>
+          </div>
+          <div className={`${s.heroDir} ${direction === 'east' ? s.dirEast : direction === 'west' ? s.dirWest : s.dirNone}`}>
+            {direction === 'east' ? `→ 생체시계 ${absDiff}시간 앞당김 (동쪽 · ${absDiff <= 3 ? '가벼움' : '어려움'})`
+              : direction === 'west' ? `← 생체시계 ${absDiff}시간 늦춤 (서쪽 · ${absDiff >= 8 ? '큰 지연·오래 걸림' : '상대적 쉬움'})`
+              : '시차 없음'}
+          </div>
+          {/* 실제 시계 차이 ≠ 생체시계 위상이동인 경우(12시간 초과 노선) 안내 */}
+          {direction !== 'none' && wallDiff !== absDiff && (
+            <p className={s.heroDesc} style={{ marginBottom: 4 }}>
+              현지 시각은 <strong>{wallDiff}시간</strong> 차이지만, 생체시계는 더 짧은 <strong>{absDiff}시간 {direction === 'east' ? '앞당김(동쪽)' : '늦춤(서쪽)'}</strong>으로 적응합니다.
+            </p>
+          )}
+          <p className={s.heroDesc}>
+            {absDiff === 0
+              ? <>시차가 없어 <strong>별도 적응 기간이 필요하지 않습니다.</strong></>
+              : stayDays <= 3
+                ? <>체류 {stayDays}일 — 완전 적응보다 <strong>한국 시간 유지 전략</strong>을 추천합니다.</>
+                : <>완전 적응까지 <strong>약 {adaptDays}일</strong> 예상</>
+            }
+          </p>
+  
+          {/* 방향 설명 (펼쳐보기) */}
+          {direction !== 'none' && (
+            <details className={s.dirDetails}>
+              <summary>동쪽/서쪽 · 시차가 12시간을 넘으면?</summary>
+              <div className={s.dirDetailsBody}>
+                시차 적응의 「동쪽(앞당김)/서쪽(늦춤)」은 비행 경로가 아니라 <strong>생체시계를 어느 쪽으로 옮기느냐</strong>입니다. 도착지 시각이 앞서면 앞당김(동쪽·어려움), 뒤지면 늦춤(서쪽·상대적 쉬움) — 인간 내재주기가 24.2h로 약간 길어 늦추기가 더 쉽습니다.<br/><br/>
+                생체시계 오정렬의 최대치는 12시간이라, <strong>시계 차이가 12시간을 넘으면 더 짧은 반대 방향으로 적응</strong>합니다. 예) 서울→호놀룰루는 시계상 19시간 뒤지지만 실제로는 <strong>5시간 앞당김(동쪽)</strong>이 더 짧습니다. 다만 서울→뉴욕(약 14시간)처럼 앞당김이 8시간을 넘는 대이동은 신체가 오히려 늦춤(지연)으로 재동조하는 경향이 있어 「서쪽」으로 처리합니다.
+              </div>
+            </details>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 탭 */}
       <div className={s.tabs}>

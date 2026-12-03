@@ -8,6 +8,7 @@ import {
   resolvePath, allowedSteps, pick, isLegalRelative, pathText, stepLabelAt,
   type Gender, type StepId,
 } from './kinshipData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:kinship:state-v1'
 const VALID_STEPS = new Set(STEPS.map((st) => st.id))
@@ -150,20 +151,22 @@ export default function KinshipClient() {
 
       {/* 결과 HERO */}
       {node && node.id !== 'me' ? (
-        <div className={`${s.hero} ui-receipt`} role="status">
-          <p className={s.heroLead}>{pathText(steps, gender)}</p>
-          <p className={s.heroValue}>{pick(node.call, gender)}</p>
-          {node.ageVariant && (
-            <p className={s.heroAge}>연상이면 <strong>{node.ageVariant.older}</strong> · 연하면 <strong>{node.ageVariant.younger}</strong></p>
-          )}
-          <div className={s.heroMeta}>
-            {node.ref && <span>지칭 <strong>{node.ref}</strong></span>}
-            {node.hanja && <span>한자 <strong>{node.hanja}</strong></span>}
-            <span>{chonText(node)}</span>
-            <span className={s.groupBadge}>{node.group}</span>
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`} role="status">
+            <p className={s.heroLead}>{pathText(steps, gender)}</p>
+            <p className={s.heroValue}>{pick(node.call, gender)}</p>
+            {node.ageVariant && (
+              <p className={s.heroAge}>연상이면 <strong>{node.ageVariant.older}</strong> · 연하면 <strong>{node.ageVariant.younger}</strong></p>
+            )}
+            <div className={s.heroMeta}>
+              {node.ref && <span>지칭 <strong>{node.ref}</strong></span>}
+              {node.hanja && <span>한자 <strong>{node.hanja}</strong></span>}
+              <span>{chonText(node)}</span>
+              <span className={s.groupBadge}>{node.group}</span>
+            </div>
+            {node.note && <p className={s.heroNote}>※ {node.note}</p>}
           </div>
-          {node.note && <p className={s.heroNote}>※ {node.note}</p>}
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.heroEmpty} role="status">
           위 버튼으로 관계를 따라가면 호칭이 여기 표시됩니다.

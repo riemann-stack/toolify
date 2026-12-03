@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback, useRef } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './golden-ratio.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const PHI = 1.6180339887498948
 
@@ -174,37 +175,39 @@ function RatioTab({ decimals }: { decimals: Decimals }) {
           입력이 너무 큽니다 — 1조(1e12) 이하 값으로 입력해 주세요
         </div>
       ) : ok ? (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.heroRow}>
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>긴 변 (A)</div>
-              <div className={styles.heroNum}><RollingNumber value={fmt(ok.A, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
+        <ResultBand>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.heroRow}>
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>긴 변 (A)</div>
+                <div className={styles.heroNum}><RollingNumber value={fmt(ok.A, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
+              </div>
+              <div className={styles.heroDivider} />
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>짧은 변 (B)</div>
+                <div className={styles.heroNum}><RollingNumber value={fmt(ok.B, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
+              </div>
             </div>
-            <div className={styles.heroDivider} />
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>짧은 변 (B)</div>
-              <div className={styles.heroNum}><RollingNumber value={fmt(ok.B, decimals)} wrap /><span className={styles.heroUnit}>{unit}</span></div>
+            <div className={styles.infoGrid}>
+              <div className={styles.infoItem}>
+                <div className={styles.infoNum}>{fmt(ok.total, decimals)}{unit}</div>
+                <div className={styles.infoLabel}>전체 길이 (A+B)</div>
+              </div>
+              <div className={styles.infoItem}>
+                {/* φ는 고정 상수 — 소수점 0~1 선택 시 "1 : 2"로 뭉개지지 않게 3자리 고정 */}
+                <div className={styles.infoNum}>1 : 1.618</div>
+                <div className={styles.infoLabel}>비율 (B : A)</div>
+              </div>
             </div>
+  
+            {/* 미니 황금 직사각형 시각화 */}
+            <MiniGoldenRect A={ok.A} B={ok.B} unit={unit} />
+  
+            <button type="button" className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy} style={{ marginTop: 10 }}>
+              {copied ? '✓ 복사됨' : '결과 복사'}
+            </button>
           </div>
-          <div className={styles.infoGrid}>
-            <div className={styles.infoItem}>
-              <div className={styles.infoNum}>{fmt(ok.total, decimals)}{unit}</div>
-              <div className={styles.infoLabel}>전체 길이 (A+B)</div>
-            </div>
-            <div className={styles.infoItem}>
-              {/* φ는 고정 상수 — 소수점 0~1 선택 시 "1 : 2"로 뭉개지지 않게 3자리 고정 */}
-              <div className={styles.infoNum}>1 : 1.618</div>
-              <div className={styles.infoLabel}>비율 (B : A)</div>
-            </div>
-          </div>
-
-          {/* 미니 황금 직사각형 시각화 */}
-          <MiniGoldenRect A={ok.A} B={ok.B} unit={unit} />
-
-          <button type="button" className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy} style={{ marginTop: 10 }}>
-            {copied ? '✓ 복사됨' : '결과 복사'}
-          </button>
-        </div>
+        </ResultBand>
       ) : (
         <div className={styles.empty}>기준 변(A·B) 또는 전체 길이(T)를 입력하면 나머지가 계산됩니다</div>
       )}
@@ -327,40 +330,42 @@ function ConvertTab({ decimals }: { decimals: Decimals }) {
           입력 범위를 벗어났습니다 — 가로·세로는 0.001 이상 10억(1e9) 이하, 두 값의 비율은 1000:1 이내로 입력해 주세요
         </div>
       ) : result ? (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.heroRow}>
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>현재 비율 (W:H)</div>
-              <div className={styles.heroNum}>{result.simple.approx && <span className={styles.heroUnit}>≈ </span>}<RollingNumber value={String(result.simple.a)} /><span className={styles.heroUnit}>:</span><RollingNumber value={String(result.simple.b)} /></div>
+        <ResultBand>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.heroRow}>
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>현재 비율 (W:H)</div>
+                <div className={styles.heroNum}>{result.simple.approx && <span className={styles.heroUnit}>≈ </span>}<RollingNumber value={String(result.simple.a)} /><span className={styles.heroUnit}>:</span><RollingNumber value={String(result.simple.b)} /></div>
+              </div>
+              <div className={styles.heroDivider} />
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>소수 비율</div>
+                <div className={styles.heroNum}><RollingNumber value={fmt(result.ratio, decimals)} wrap /></div>
+              </div>
             </div>
-            <div className={styles.heroDivider} />
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>소수 비율</div>
-              <div className={styles.heroNum}><RollingNumber value={fmt(result.ratio, decimals)} wrap /></div>
+  
+            <div className={styles.diffRow}>
+              <span className={styles.diffLabel}>황금 비율({result.portrait ? '세로형 1:1.618' : '가로형 1.618:1'}) 대비 차이</span>
+              <span className={`${styles.diffValue} ${Math.abs(result.diffPct) < 1 ? styles.diffValueGood : ''}`}>
+                {result.diffPct >= 0 ? '+' : ''}{fmt(result.diffPct, 2)}%
+              </span>
             </div>
+  
+            <div className={styles.suggestList}>
+              <div className={styles.suggestItem}>
+                <span className={styles.suggestLabel}>세로(H) 유지 시 가로(W) 제안</span>
+                <span className={styles.suggestNum}>{fmt(result.suggestWKeepH, decimals)} {unit}</span>
+              </div>
+              <div className={styles.suggestItem}>
+                <span className={styles.suggestLabel}>가로(W) 유지 시 세로(H) 제안</span>
+                <span className={styles.suggestNum}>{fmt(result.suggestHKeepW, decimals)} {unit}</span>
+              </div>
+            </div>
+            <p className={styles.stdNote}>
+              * 가로형(W≥H)은 W/H ≈ 1.618, 세로형(H&gt;W)은 H/W ≈ 1.618(스토리·릴스 방향)을 기준으로 비교·제안합니다. 차이 0%에 가까울수록 황금 비율에 근접합니다.
+            </p>
           </div>
-
-          <div className={styles.diffRow}>
-            <span className={styles.diffLabel}>황금 비율({result.portrait ? '세로형 1:1.618' : '가로형 1.618:1'}) 대비 차이</span>
-            <span className={`${styles.diffValue} ${Math.abs(result.diffPct) < 1 ? styles.diffValueGood : ''}`}>
-              {result.diffPct >= 0 ? '+' : ''}{fmt(result.diffPct, 2)}%
-            </span>
-          </div>
-
-          <div className={styles.suggestList}>
-            <div className={styles.suggestItem}>
-              <span className={styles.suggestLabel}>세로(H) 유지 시 가로(W) 제안</span>
-              <span className={styles.suggestNum}>{fmt(result.suggestWKeepH, decimals)} {unit}</span>
-            </div>
-            <div className={styles.suggestItem}>
-              <span className={styles.suggestLabel}>가로(W) 유지 시 세로(H) 제안</span>
-              <span className={styles.suggestNum}>{fmt(result.suggestHKeepW, decimals)} {unit}</span>
-            </div>
-          </div>
-          <p className={styles.stdNote}>
-            * 가로형(W≥H)은 W/H ≈ 1.618, 세로형(H&gt;W)은 H/W ≈ 1.618(스토리·릴스 방향)을 기준으로 비교·제안합니다. 차이 0%에 가까울수록 황금 비율에 근접합니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={styles.empty}>가로·세로를 입력하면 현재 비율과 황금 비율과의 차이를 계산합니다</div>
       )}

@@ -9,6 +9,7 @@ import {
   DONENESS, SIZES, START_TEMPS, METHODS, RECIPES, TROUBLESHOOTS,
   calculate, fmtMS, fmtSec,
 } from './eggUtils'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:egg-timer:v1'
 
@@ -472,28 +473,30 @@ export default function EggTimerClient() {
 
       {/* ═══ 결과 + 타이머 ═══ */}
       <section>
-        <div className={`${styles.resultMain} ui-receipt`}>
-          <div className={styles.resultLeft}>
-            <p className={styles.resultLabel}>추천 시간</p>
-            <p className={styles.resultBig} role="status"><RollingNumber value={fmtMS(result.totalSec)} /></p>
-            <p className={styles.resultSub}>
-              {inputs.methodId === 'instapot'
-                ? '인스턴트팟 5-5-5 룰 — 압력 5분 → 자연 감압 5분 → 얼음물 5분 (약 15분)'
-                : phase === 'cooking'
-                  ? <>조리 완료 예정 <strong>{liveFinishClock}</strong></>
-                  : phase === 'cooling'
-                    ? <>식히기 완료 예정 <strong>{liveFinishClock}</strong></>
-                    : cookDoneClock
-                      ? <>지금 시작 → <strong>{cookDoneClock}</strong> 조리 완료 · 얼음물 5분 후 {allDoneClock} 마무리</>
-                      : '준비 중…'}
-            </p>
+        <ResultBand>
+          <div className={`${styles.resultMain} ui-receipt`}>
+            <div className={styles.resultLeft}>
+              <p className={styles.resultLabel}>추천 시간</p>
+              <p className={styles.resultBig} role="status"><RollingNumber value={fmtMS(result.totalSec)} /></p>
+              <p className={styles.resultSub}>
+                {inputs.methodId === 'instapot'
+                  ? '인스턴트팟 5-5-5 룰 — 압력 5분 → 자연 감압 5분 → 얼음물 5분 (약 15분)'
+                  : phase === 'cooking'
+                    ? <>조리 완료 예정 <strong>{liveFinishClock}</strong></>
+                    : phase === 'cooling'
+                      ? <>식히기 완료 예정 <strong>{liveFinishClock}</strong></>
+                      : cookDoneClock
+                        ? <>지금 시작 → <strong>{cookDoneClock}</strong> 조리 완료 · 얼음물 5분 후 {allDoneClock} 마무리</>
+                        : '준비 중…'}
+              </p>
+            </div>
+  
+            <div className={styles.resultYolk}>
+              <YolkSvg stage={result.doneness} size={120} />
+              <p className={styles.resultYolkLabel}>{result.doneness.label}</p>
+            </div>
           </div>
-
-          <div className={styles.resultYolk}>
-            <YolkSvg stage={result.doneness} size={120} />
-            <p className={styles.resultYolkLabel}>{result.doneness.label}</p>
-          </div>
-        </div>
+        </ResultBand>
 
         {/* 보정 사유 */}
         {result.adjustments.length > 0 && (

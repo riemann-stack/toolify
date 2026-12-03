@@ -28,6 +28,7 @@ import {
   type PortfolioAsset,
 } from './dividendUtils'
 import { ratePct } from '@/lib/krFinancialIncomeTax'
+import ResultBand from '@/components/ResultBand'
 
 /* 종합과세 예시 세율 — 과표 5,000만~8,800만 구간(지방세 포함). lib/krIncomeTax 누진세율표에서 파생 (26.4) */
 const MID_BRACKET_PCT = ratePct(PROGRESSIVE_BRACKETS[2].rate)
@@ -371,13 +372,15 @@ export default function DividendClient() {
 
           {valid && isFinite(required) && (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    월 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong>의 배당금을 받으려면
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
+                  <div className={styles.heroSub}>{formatEok(required)} 필요</div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(required)} wrap />원</div>
-                <div className={styles.heroSub}>{formatEok(required)} 필요</div>
-              </div>
+              </ResultBand>
 
               <div className={styles.metrics}>
                 <div className={styles.metric}>
@@ -512,22 +515,24 @@ export default function DividendClient() {
 
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    월배당 <strong style={{ color: 'var(--text)' }}>{formatKRW(monthlyV)}</strong> · {revYearsN}년 목표
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
+                    월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
+                  </div>
+                  <div className={styles.heroSub}>
+                    필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
+                  </div>
+                  <div className={styles.feasibilityBadge}
+                    style={{ background: `${reverseResult.feasibilityColor}1A`, color: reverseResult.feasibilityColor, border: `1px solid ${reverseResult.feasibilityColor}55` }}>
+                    {reverseResult.feasibilityLabel}
+                  </div>
+                  <div className={styles.feasibilityNote}>{reverseResult.feasibilityNote}</div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                  월 <RollingNumber value={formatEok(reverseResult.requiredMonthly)} /> 적립
-                </div>
-                <div className={styles.heroSub}>
-                  필요 자산 {formatEok(reverseResult.requiredCapital)} · 현재 시드 {formatEok(currentV)}
-                </div>
-                <div className={styles.feasibilityBadge}
-                  style={{ background: `${reverseResult.feasibilityColor}1A`, color: reverseResult.feasibilityColor, border: `1px solid ${reverseResult.feasibilityColor}55` }}>
-                  {reverseResult.feasibilityLabel}
-                </div>
-                <div className={styles.feasibilityNote}>{reverseResult.feasibilityNote}</div>
-              </div>
+              </ResultBand>
 
               <div className={styles.metrics}>
                 <div className={styles.metric}>
@@ -622,28 +627,30 @@ export default function DividendClient() {
             </div>
           </div>
 
-          <div role="status" className={`${styles.hero} ${
+          <ResultBand>
+            <div role="status" className={`${styles.hero} ${
             compTaxResult.level === 'over' ? styles.heroRed :
             compTaxResult.level === 'near' ? styles.heroOrange :
             compTaxResult.level === 'caution' ? styles.heroGold : styles.heroAccent
           } ui-receipt`}>
-            <div className={styles.heroLabel}>
-              {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
-               compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
-               compTaxResult.level === 'caution' ? '🟡 한도까지 여유' : '🟢 안전 구간'}
-            </div>
-            <div className={`${styles.heroNum} ${
+              <div className={styles.heroLabel}>
+                {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
+                 compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
+                 compTaxResult.level === 'caution' ? '🟡 한도까지 여유' : '🟢 안전 구간'}
+              </div>
+              <div className={`${styles.heroNum} ${
               compTaxResult.level === 'over' ? styles.heroNumRed :
               compTaxResult.level === 'near' ? styles.heroNumOrange :
               compTaxResult.level === 'caution' ? styles.heroNumGold : styles.heroNumAccent
             }`}>
-              {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
-              <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
+                {compTaxResult.level === 'over' ? '초과 ' : '여유 '}
+                <RollingNumber value={formatEok(compTaxResult.level === 'over' ? -compTaxResult.remainder : compTaxResult.remainder)} />
+              </div>
+              <div className={styles.heroSub}>
+                금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              금융소득 합계 {formatEok(compTaxResult.totalFinancialIncome)} / 한도 {formatEok(COMPREHENSIVE_TAX_THRESHOLD)} ({compTaxResult.pctOfThreshold}%)
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.compTaxBar}>
             <div className={`${styles.compTaxFill} ${
@@ -773,17 +780,19 @@ export default function DividendClient() {
           </div>
 
           {/* 종합 결과 */}
-          <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
-            <div className={styles.heroLead}>
-              총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
+          <ResultBand>
+            <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+              <div className={styles.heroLead}>
+                총 자산 {formatEok(portfolioResult.totalAmount)} · 가중평균 {portfolioResult.weightedYieldPretax.toFixed(2)}% (세전)
+              </div>
+              <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
+              </div>
+              <div className={styles.heroSub}>
+                세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
+              </div>
             </div>
-            <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-              월 평균 <RollingNumber value={formatEok(portfolioResult.monthlyAvg)} />
-            </div>
-            <div className={styles.heroSub}>
-              세후 가중평균 {portfolioResult.weightedYieldAftertax.toFixed(2)}% · 연 {formatEok(portfolioResult.annualAftertax)}
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.metrics}>
             <div className={styles.metric}>
@@ -918,17 +927,19 @@ export default function DividendClient() {
 
           {savingsCompare && bestSavings && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
-                <div className={styles.heroLead}>
-                  연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
+                  <div className={styles.heroLead}>
+                    연 배당 {formatEok(annualDividendVal)} · {savingsYearsN}년 절세 비교
+                  </div>
+                  <div className={`${styles.heroNum} ${styles.heroNumPurple}`}>
+                    {bestSavings.account.name}
+                  </div>
+                  <div className={styles.heroSub}>
+                    일반 대비 약 {formatEok(bestSavings.netBenefit)} 더 많이 받음 (누적)
+                  </div>
                 </div>
-                <div className={`${styles.heroNum} ${styles.heroNumPurple}`}>
-                  {bestSavings.account.name}
-                </div>
-                <div className={styles.heroSub}>
-                  일반 대비 약 {formatEok(bestSavings.netBenefit)} 더 많이 받음 (누적)
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.compareTableWrap}>
                 <table className={styles.compareTable}>

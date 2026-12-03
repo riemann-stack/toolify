@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState } from 'react'
 import styles from './fight-weight.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 체급 데이터
@@ -596,15 +597,17 @@ export default function FightWeightClient() {
           {/* 현재 체급 */}
           <div role="status">
             {currentClass && (
-              <div className={`${styles.hero} ui-receipt`}>
-                <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
-                <p className={styles.heroClassName}>{currentClass.name}</p>
-                <p className={styles.heroSub}>
-                  체중 {weight}kg · {currentClass.limit === Infinity ? '무제한급' : `한도 ${currentClass.limit}kg 이하`}
-                  {currentClass.limit !== Infinity && weight <= currentClass.limit && ` · 한도까지 ${(currentClass.limit - weight).toFixed(1)}kg`}
-                  {currentClass.limit !== Infinity && weight > currentClass.limit && ` · ${(weight - currentClass.limit).toFixed(1)}kg 초과`}
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`}>
+                  <p className={styles.heroLead}>현재 체급 · {sport.label}{gender === 'female' ? ' (여)' : ''}</p>
+                  <p className={styles.heroClassName}>{currentClass.name}</p>
+                  <p className={styles.heroSub}>
+                    체중 {weight}kg · {currentClass.limit === Infinity ? '무제한급' : `한도 ${currentClass.limit}kg 이하`}
+                    {currentClass.limit !== Infinity && weight <= currentClass.limit && ` · 한도까지 ${(currentClass.limit - weight).toFixed(1)}kg`}
+                    {currentClass.limit !== Infinity && weight > currentClass.limit && ` · ${(weight - currentClass.limit).toFixed(1)}kg 초과`}
+                  </p>
+                </div>
+              </ResultBand>
             )}
           </div>
 
@@ -681,21 +684,23 @@ export default function FightWeightClient() {
           {planReady && (<>
           {/* 히어로 — 감량 필요량 */}
           {targetClass && (
-            <div className={`${styles.hero} ui-receipt`} role="status">
-              <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
-              {needToLose > 0 ? (
-                <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
-                  <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
+                <p className={styles.heroLead}>{targetClass.name} 진입까지 감량</p>
+                {needToLose > 0 ? (
+                  <p className={`${styles.heroNum} ${styles.heroNumLoss}`}>
+                    <RollingNumber value={needToLose.toFixed(2)} /><span className={styles.heroUnit}>kg</span>
+                  </p>
+                ) : (
+                  <p className={styles.heroNum}>
+                    ✓<span className={styles.heroUnit}>이미 통과</span>
+                  </p>
+                )}
+                <p className={styles.heroSub}>
+                  현재 {weight}kg → 목표 {targetClass.limit === Infinity ? '무제한' : `${targetClass.limit}kg 이하`} · 계체까지 D-{daysToWeighIn}
                 </p>
-              ) : (
-                <p className={styles.heroNum}>
-                  ✓<span className={styles.heroUnit}>이미 통과</span>
-                </p>
-              )}
-              <p className={styles.heroSub}>
-                현재 {weight}kg → 목표 {targetClass.limit === Infinity ? '무제한' : `${targetClass.limit}kg 이하`} · 계체까지 D-{daysToWeighIn}
-              </p>
-            </div>
+              </div>
+            </ResultBand>
           )}
 
           {/* KPI — 일평균/주간/비율 */}

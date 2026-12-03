@@ -8,6 +8,7 @@ import {
   MODELS, SAMPLES, VENDOR_COLOR, PRICE_CHECKED, MAX_CONTEXT,
   countTokens, koreanRatio, estimateEnglishTokens, priceFor, fmtContext,
 } from './tokenCounterData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_token_counter_v1'
 const BULK_PRESETS = [1, 100, 1_000, 10_000, 100_000]
@@ -134,15 +135,17 @@ export default function TokenCounterClient() {
       </div>
 
       {/* 히어로 */}
-      <div className={`${s.hero} ui-receipt`} role="status">
-        <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
-        <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
-        <div className={s.heroSub}>
-          GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
-          {' · '}Claude <strong>{fmtTokens(counts.claude.tokens)}</strong>
-          {' · '}Gemini <strong>{fmtTokens(counts.gemini.tokens)}</strong>
+      <ResultBand>
+        <div className={`${s.hero} ui-receipt`} role="status">
+          <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
+          <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
+          <div className={s.heroSub}>
+            GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
+            {' · '}Claude <strong>{fmtTokens(counts.claude.tokens)}</strong>
+            {' · '}Gemini <strong>{fmtTokens(counts.gemini.tokens)}</strong>
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* 한국어 효율 인사이트 */}
       {krRatio > 0.25 && gptCount.chars > 20 && (

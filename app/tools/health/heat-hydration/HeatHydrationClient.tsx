@@ -10,6 +10,7 @@ import {
   calcHydration, calcSweatRate,
 } from './hydrationData'
 import s from './heat-hydration.module.css'
+import ResultBand from '@/components/ResultBand'
 
 export default function HeatHydrationClient() {
   const [weight, setWeight] = useState('65')
@@ -131,60 +132,62 @@ export default function HeatHydrationClient() {
           </p>
         </div>
       ) : result ? (
-        <div className={`${s.resultCard} ui-receipt`} role="status">
-          <p className={s.resultLabel}>오늘 마실 수분 목표</p>
-          <p className={s.hero}>
-            <RollingNumber value={fmt(result.totalLo, 1) === fmt(result.totalHi, 1) ? fmt(result.totalHi, 1) : `${fmt(result.totalLo, 1)}~${fmt(result.totalHi, 1)}`} /><span className={s.heroUnit}>L</span>
-          </p>
-          <p className={s.resultSub}>
-            기본 {ml(result.baseLo)}~{ml(result.baseHi)}mL
-            {result.addHi > 0 && <> + 활동 보충 {ml(result.addLo)}~{ml(result.addHi)}mL</>}
-            {result.dailyCapped && <> (하루 상한 {fmt(DAILY_MAX_L, 1)}L 적용)</>}
-          </p>
-
-          {result.addHi > 0 && (
-            <div className={s.infoBox}>
-              <p className={s.infoTitle}>💧 활동 중 음용 패턴</p>
-              <p className={s.infoBody}>
-                운동·작업 중에는 <strong>시간당 {ml(result.hourlyLo) === ml(result.hourlyHi) ? ml(result.hourlyHi) : `${ml(result.hourlyLo)}~${ml(result.hourlyHi)}`}mL</strong>를
-                <strong> 15~20분마다 한 컵(약 150~250mL)씩</strong> 나눠 마시세요.
-                {result.hourlyCapped && ` 이 활동은 땀이 시간당 ${fmt(HOURLY_ABSORB_CAP_L, 1)}L보다 많이 날 수 있지만, 그 이상 마셔도 흡수되지 않고 배탈·저나트륨혈증 위험만 커집니다. 모자라는 양은 활동이 끝난 뒤 줄어든 체중의 약 1.5배(1kg 줄었다면 물 약 1.5L)를 몇 시간에 걸쳐 나눠 채우세요.`}
-              </p>
+        <ResultBand>
+          <div className={`${s.resultCard} ui-receipt`} role="status">
+            <p className={s.resultLabel}>오늘 마실 수분 목표</p>
+            <p className={s.hero}>
+              <RollingNumber value={fmt(result.totalLo, 1) === fmt(result.totalHi, 1) ? fmt(result.totalHi, 1) : `${fmt(result.totalLo, 1)}~${fmt(result.totalHi, 1)}`} /><span className={s.heroUnit}>L</span>
+            </p>
+            <p className={s.resultSub}>
+              기본 {ml(result.baseLo)}~{ml(result.baseHi)}mL
+              {result.addHi > 0 && <> + 활동 보충 {ml(result.addLo)}~{ml(result.addHi)}mL</>}
+              {result.dailyCapped && <> (하루 상한 {fmt(DAILY_MAX_L, 1)}L 적용)</>}
+            </p>
+  
+            {result.addHi > 0 && (
+              <div className={s.infoBox}>
+                <p className={s.infoTitle}>💧 활동 중 음용 패턴</p>
+                <p className={s.infoBody}>
+                  운동·작업 중에는 <strong>시간당 {ml(result.hourlyLo) === ml(result.hourlyHi) ? ml(result.hourlyHi) : `${ml(result.hourlyLo)}~${ml(result.hourlyHi)}`}mL</strong>를
+                  <strong> 15~20분마다 한 컵(약 150~250mL)씩</strong> 나눠 마시세요.
+                  {result.hourlyCapped && ` 이 활동은 땀이 시간당 ${fmt(HOURLY_ABSORB_CAP_L, 1)}L보다 많이 날 수 있지만, 그 이상 마셔도 흡수되지 않고 배탈·저나트륨혈증 위험만 커집니다. 모자라는 양은 활동이 끝난 뒤 줄어든 체중의 약 1.5배(1kg 줄었다면 물 약 1.5L)를 몇 시간에 걸쳐 나눠 채우세요.`}
+                </p>
+              </div>
+            )}
+  
+            {result.totalHi >= 10 && (
+              <div className={s.infoBox}>
+                <p className={s.infoTitle}>⏱️ 장시간 작업이라면</p>
+                <p className={s.infoBody}>
+                  {result.dailyCapped ? (
+                    <>
+                      하루에 <strong>약 {fmt(DAILY_MAX_L, 1)}L 넘게 마시는 것은 권하지 않기 때문에</strong>(미 육군 열손상 예방 지침 TB MED 507) 목표를 이 상한에서 멈췄습니다.
+                      시간당 양을 하루 종일 이어 가면 상한을 넘게 되니, 모자라는 수분은 더 마셔서 채우기보다 <strong>작업 시간을 줄이고 그늘 휴식을 늘려</strong> 땀 손실 자체를 줄이세요.
+                      작업이 끝난 뒤 남은 부족분은 식사와 음료로 천천히 채우세요.
+                    </>
+                  ) : (
+                    <>목표량이 10L를 넘는 것은 긴 시간 땀을 많이 흘리는 상황을 가정했기 때문입니다. 이런 날은 마시는 양을 더 늘리기보다 <strong>작업 시간을 줄이고 그늘 휴식을 자주</strong> 갖는 것이 먼저이며, 물과 스포츠음료를 나눠 마시세요.</>
+                  )}
+                </p>
+              </div>
+            )}
+  
+            {result.needElectrolyte && (
+              <div className={s.infoBox}>
+                <p className={s.infoTitle}>🧂 전해질(나트륨)은 이럴 때만</p>
+                <p className={s.infoBody}>
+                  <strong>1시간 이상 땀을 많이 흘리는 활동</strong>이라면 물 대신 <strong>스포츠음료(전해질 음료)</strong>를 일부 섞어 마시는 것을 고려하세요.
+                  짧은 활동이나 일상에서는 <strong>물이면 충분</strong>하며, 소금을 따로 먹을 필요는 없습니다(한국인은 나트륨 섭취가 이미 많음).
+                  <br /><span className={s.srcInline}>근거: ACSM Exercise and Fluid Replacement</span>
+                </p>
+              </div>
+            )}
+  
+            <div className={s.cautionBox}>
+              ⚠️ <strong>물만 과다 섭취는 위험</strong>합니다. 흡수 한계(시간당 약 {fmt(HOURLY_ABSORB_CAP_L, 1)}L)를 넘겨 마시면 혈중 나트륨이 묽어지는 <strong>저나트륨혈증</strong>(두통·구역·경련)이 생길 수 있어요. 갈증에 맞춰 <strong>조금씩 자주</strong>가 원칙입니다.
             </div>
-          )}
-
-          {result.totalHi >= 10 && (
-            <div className={s.infoBox}>
-              <p className={s.infoTitle}>⏱️ 장시간 작업이라면</p>
-              <p className={s.infoBody}>
-                {result.dailyCapped ? (
-                  <>
-                    하루에 <strong>약 {fmt(DAILY_MAX_L, 1)}L 넘게 마시는 것은 권하지 않기 때문에</strong>(미 육군 열손상 예방 지침 TB MED 507) 목표를 이 상한에서 멈췄습니다.
-                    시간당 양을 하루 종일 이어 가면 상한을 넘게 되니, 모자라는 수분은 더 마셔서 채우기보다 <strong>작업 시간을 줄이고 그늘 휴식을 늘려</strong> 땀 손실 자체를 줄이세요.
-                    작업이 끝난 뒤 남은 부족분은 식사와 음료로 천천히 채우세요.
-                  </>
-                ) : (
-                  <>목표량이 10L를 넘는 것은 긴 시간 땀을 많이 흘리는 상황을 가정했기 때문입니다. 이런 날은 마시는 양을 더 늘리기보다 <strong>작업 시간을 줄이고 그늘 휴식을 자주</strong> 갖는 것이 먼저이며, 물과 스포츠음료를 나눠 마시세요.</>
-                )}
-              </p>
-            </div>
-          )}
-
-          {result.needElectrolyte && (
-            <div className={s.infoBox}>
-              <p className={s.infoTitle}>🧂 전해질(나트륨)은 이럴 때만</p>
-              <p className={s.infoBody}>
-                <strong>1시간 이상 땀을 많이 흘리는 활동</strong>이라면 물 대신 <strong>스포츠음료(전해질 음료)</strong>를 일부 섞어 마시는 것을 고려하세요.
-                짧은 활동이나 일상에서는 <strong>물이면 충분</strong>하며, 소금을 따로 먹을 필요는 없습니다(한국인은 나트륨 섭취가 이미 많음).
-                <br /><span className={s.srcInline}>근거: ACSM Exercise and Fluid Replacement</span>
-              </p>
-            </div>
-          )}
-
-          <div className={s.cautionBox}>
-            ⚠️ <strong>물만 과다 섭취는 위험</strong>합니다. 흡수 한계(시간당 약 {fmt(HOURLY_ABSORB_CAP_L, 1)}L)를 넘겨 마시면 혈중 나트륨이 묽어지는 <strong>저나트륨혈증</strong>(두통·구역·경련)이 생길 수 있어요. 갈증에 맞춰 <strong>조금씩 자주</strong>가 원칙입니다.
           </div>
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.card} role="status">
           <p className={s.emptyNote}>

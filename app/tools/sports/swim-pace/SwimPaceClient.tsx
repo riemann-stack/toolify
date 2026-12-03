@@ -8,6 +8,7 @@ import {
   STROKES, STROKE_COEF_TEXT, strokeCoef as coefOf, type StrokeKey,
   parseDist, formatDistInput, sanitizeDecimal, parseDecimal,
 } from './swimPaceUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ── 헬퍼 (페이스 단위 = 100m당 초) ──
 function toInt(v: string) {
@@ -315,34 +316,36 @@ export default function SwimPaceClient() {
       </div>
 
       {/* ── 히어로 ── */}
-      <div className={`${styles.heroCard} ui-receipt`}>
-        <div className={styles.heroSwitch} role="group" aria-label="히어로 표시 전환">
-          <button type="button"
-            className={`${styles.heroSwitchBtn} ${heroMode === 'pace' ? styles.heroSwitchActive : ''}`}
-            aria-pressed={heroMode === 'pace'}
-            onClick={() => setHeroMode('pace')}>100m 페이스</button>
-          <button type="button"
-            className={`${styles.heroSwitchBtn} ${heroMode === 'time' ? styles.heroSwitchActive : ''}`}
-            aria-pressed={heroMode === 'time'}
-            onClick={() => setHeroMode('time')}>총기록</button>
+      <ResultBand>
+        <div className={`${styles.heroCard} ui-receipt`}>
+          <div className={styles.heroSwitch} role="group" aria-label="히어로 표시 전환">
+            <button type="button"
+              className={`${styles.heroSwitchBtn} ${heroMode === 'pace' ? styles.heroSwitchActive : ''}`}
+              aria-pressed={heroMode === 'pace'}
+              onClick={() => setHeroMode('pace')}>100m 페이스</button>
+            <button type="button"
+              className={`${styles.heroSwitchBtn} ${heroMode === 'time' ? styles.heroSwitchActive : ''}`}
+              aria-pressed={heroMode === 'time'}
+              onClick={() => setHeroMode('time')}>총기록</button>
+          </div>
+          <div className={styles.hero} role="status" aria-live="polite">
+            {heroMode === 'pace' ? (
+              <span className={styles.heroNum}>
+                <RollingNumber value={heroPaceStr} /><span className={styles.heroUnit}>/100m</span>
+              </span>
+            ) : (
+              <span className={styles.heroNum}><RollingNumber value={heroTimeStr} /></span>
+            )}
+          </div>
+          <div className={styles.heroSub}>
+            {heroMode === 'pace'
+              ? distM > 0 && totalFromPace != null
+                ? `${fmtComma(distM)}m 기준 총기록 ${secToTimeKo(totalFromPace)}`
+                : '100m당 소요 시간'
+              : `100m 페이스 ${heroPaceStr} 유지 가정`}
+          </div>
         </div>
-        <div className={styles.hero} role="status" aria-live="polite">
-          {heroMode === 'pace' ? (
-            <span className={styles.heroNum}>
-              <RollingNumber value={heroPaceStr} /><span className={styles.heroUnit}>/100m</span>
-            </span>
-          ) : (
-            <span className={styles.heroNum}><RollingNumber value={heroTimeStr} /></span>
-          )}
-        </div>
-        <div className={styles.heroSub}>
-          {heroMode === 'pace'
-            ? distM > 0 && totalFromPace != null
-              ? `${fmtComma(distM)}m 기준 총기록 ${secToTimeKo(totalFromPace)}`
-              : '100m당 소요 시간'
-            : `100m 페이스 ${heroPaceStr} 유지 가정`}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ── 총기록 → 페이스 역산 ── */}
       <div className={styles.card}>

@@ -8,6 +8,7 @@
 import RollingNumber from '@/components/RollingNumber'
 import { memo, useEffect, useMemo, useState } from 'react'
 import styles from './lifeTime.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 활동·격언 데이터
@@ -389,11 +390,13 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'growth' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLabel}>지금까지</p>
-            <p className={styles.heroNum}><RollingNumber value={fmt(calc.passed.days)} /><span className={styles.heroUnit}>일을 살아오셨어요</span></p>
-            <p className={styles.heroSub}>약 {fmt(calc.passed.hours)}시간 · {fmt(calc.passed.minutes)}분의 시간이 함께했습니다</p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLabel}>지금까지</p>
+              <p className={styles.heroNum}><RollingNumber value={fmt(calc.passed.days)} /><span className={styles.heroUnit}>일을 살아오셨어요</span></p>
+              <p className={styles.heroSub}>약 {fmt(calc.passed.hours)}시간 · {fmt(calc.passed.minutes)}분의 시간이 함께했습니다</p>
+            </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>그 시간 동안 가능했던 일들</span></div>
@@ -427,19 +430,21 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'balance' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroDual}>
-              <div>
-                <p className={styles.heroDualLabel}>살아온 시간</p>
-                <p className={`${styles.heroDualNum} ${styles.lived}`}><RollingNumber value={fmt(calc.passed.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
-              </div>
-              <span className={styles.heroDualSep}>｜</span>
-              <div>
-                <p className={styles.heroDualLabel}>가능 시간</p>
-                <p className={`${styles.heroDualNum} ${styles.ahead}`}><RollingNumber value={fmt(calc.remaining.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroDual}>
+                <div>
+                  <p className={styles.heroDualLabel}>살아온 시간</p>
+                  <p className={`${styles.heroDualNum} ${styles.lived}`}><RollingNumber value={fmt(calc.passed.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
+                </div>
+                <span className={styles.heroDualSep}>｜</span>
+                <div>
+                  <p className={styles.heroDualLabel}>가능 시간</p>
+                  <p className={`${styles.heroDualNum} ${styles.ahead}`}><RollingNumber value={fmt(calc.remaining.days)} /><span style={{ fontSize: 15, color: 'var(--muted)', marginLeft: 4 }}>일</span></p>
+                </div>
               </div>
             </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>인생 진행률</span></div>
@@ -500,19 +505,21 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {mounted && stage === 'show' && !calc.futureBirth && mode === 'memento' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLabel}>{calc.usesEx ? `현재 나이 기대여명 반영 · 종점 약 ${calc.endAge.toFixed(1)}세` : `기대수명 ${expectancy % 1 ? expectancy.toFixed(1) : expectancy}세 기준`}</p>
-            {calc.beyond ? (
-              <p className={styles.heroSub} style={{ fontSize: 15, lineHeight: 1.8 }}>
-                통계적 평균을 이미 넘어서셨습니다. 기대수명은 <strong style={{ color: 'var(--text)' }}>집단의 평균</strong>일 뿐 개인의 시간을 정하지 않습니다 — 지금의 하루하루가 평균 너머의 시간입니다. 직접 입력으로 목표 나이를 설정해 계속 살펴보세요.
-              </p>
-            ) : (
-              <>
-                <p className={`${styles.heroNum} ${styles.heroNumSmall}`}>약 <RollingNumber value={fmt(calc.remaining.days)} /><span className={styles.heroUnit}>일이 남아 있습니다</span></p>
-                <p className={styles.heroSub}>약 {fmt(calc.remaining.weeks)}주 · 약 {Math.round(calc.yearsRemaining)}년의 시간</p>
-              </>
-            )}
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLabel}>{calc.usesEx ? `현재 나이 기대여명 반영 · 종점 약 ${calc.endAge.toFixed(1)}세` : `기대수명 ${expectancy % 1 ? expectancy.toFixed(1) : expectancy}세 기준`}</p>
+              {calc.beyond ? (
+                <p className={styles.heroSub} style={{ fontSize: 15, lineHeight: 1.8 }}>
+                  통계적 평균을 이미 넘어서셨습니다. 기대수명은 <strong style={{ color: 'var(--text)' }}>집단의 평균</strong>일 뿐 개인의 시간을 정하지 않습니다 — 지금의 하루하루가 평균 너머의 시간입니다. 직접 입력으로 목표 나이를 설정해 계속 살펴보세요.
+                </p>
+              ) : (
+                <>
+                  <p className={`${styles.heroNum} ${styles.heroNumSmall}`}>약 <RollingNumber value={fmt(calc.remaining.days)} /><span className={styles.heroUnit}>일이 남아 있습니다</span></p>
+                  <p className={styles.heroSub}>약 {fmt(calc.remaining.weeks)}주 · 약 {Math.round(calc.yearsRemaining)}년의 시간</p>
+                </>
+              )}
+            </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}>

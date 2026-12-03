@@ -11,6 +11,7 @@ import {
   type PanShape, type HeightId, type PanSpec,
 } from './cakePanData'
 import s from './cakePan.module.css'
+import ResultBand from '@/components/ResultBand'
 
 interface SideState {
   shape: PanShape
@@ -140,34 +141,36 @@ export default function CakePanTab({ onOpenMold }: { onOpenMold?: () => void }) 
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>레시피 배율</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              ×<RollingNumber value={result.ratio.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} />
-            </p>
-            <p className={s.resultSub}>
-              팬 부피 {fmt(result.fromVol)}ml → {fmt(result.toVol)}ml
-              {result.ratio > 1.28 && result.ratio < 1.6 && <> · 커뮤니티 통용 반올림 &lsquo;1.5배&rsquo; 구간</>}
-            </p>
-            <div className={s.ingRow}>
-              <label className={s.miniLabel} htmlFor="pan-ing-amount">재료 환산</label>
-              <input id="pan-ing-amount" className={s.numInput} type="text" inputMode="decimal"
-                value={ingAmount} onChange={(e) => setIngAmount(e.target.value.replace(/[^0-9.]/g, ''))} />
-              <span className={s.unit}>g →</span>
-              <strong className={s.ingOut}>
-                {isFinite(ing) && ing > 0 ? `${(ing * result.ratio).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}g` : '—'}
-              </strong>
-            </div>
-            <p className={s.yieldNote}>
-              계란은 개수 단위라 딱 떨어지지 않아요 — 환산값에 가까운 개수로 잡고 나머지 재료를 미세 조정하는 게 관행입니다.
-            </p>
-          </>
-        ) : (
-          <p className={s.emptyNote}>두 팬의 치수를 입력하면 부피 기준 배율을 계산해요.</p>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>레시피 배율</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                ×<RollingNumber value={result.ratio.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} />
+              </p>
+              <p className={s.resultSub}>
+                팬 부피 {fmt(result.fromVol)}ml → {fmt(result.toVol)}ml
+                {result.ratio > 1.28 && result.ratio < 1.6 && <> · 커뮤니티 통용 반올림 &lsquo;1.5배&rsquo; 구간</>}
+              </p>
+              <div className={s.ingRow}>
+                <label className={s.miniLabel} htmlFor="pan-ing-amount">재료 환산</label>
+                <input id="pan-ing-amount" className={s.numInput} type="text" inputMode="decimal"
+                  value={ingAmount} onChange={(e) => setIngAmount(e.target.value.replace(/[^0-9.]/g, ''))} />
+                <span className={s.unit}>g →</span>
+                <strong className={s.ingOut}>
+                  {isFinite(ing) && ing > 0 ? `${(ing * result.ratio).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}g` : '—'}
+                </strong>
+              </div>
+              <p className={s.yieldNote}>
+                계란은 개수 단위라 딱 떨어지지 않아요 — 환산값에 가까운 개수로 잡고 나머지 재료를 미세 조정하는 게 관행입니다.
+              </p>
+            </>
+          ) : (
+            <p className={s.emptyNote}>두 팬의 치수를 입력하면 부피 기준 배율을 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 굽기 보정 */}
       {result && Math.abs(result.ratio - 1) > 0.05 && (

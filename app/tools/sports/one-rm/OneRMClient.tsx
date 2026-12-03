@@ -11,6 +11,7 @@ import {
   AGE_BAND_LABEL, BIG3_BASE_LEVELS, REP_FACTOR, repFactor,
   type Gender, type AgeBand, type WarmupSet,
 } from './oneRMUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ════════════════════════════════════════════════════════════
    데이터
@@ -600,23 +601,25 @@ function CalcTab(props: CalcTabProps) {
 
       {oneRMs && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{isBodyweight ? '예상 1RM (추가 중량)' : '예상 1RM'}</p>
-            <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}<RollingNumber value={fmt(oneRMDisplay, 1)} />{unit}</p>
-            <p className={s.heroRange}>
-              범위: {fmt(rangeMinDisplay, 1)}~{fmt(rangeMaxDisplay, 1)}{unit} (공식별)
-              {' · '}
-              <span style={{ color: 'var(--text)' }}>
-                {formulaKey === 'auto' ? '자동 평균' : FORMULA_META.find((f) => f.key === formulaKey)?.name} 기준
-              </span>
-            </p>
-            {validBw && (
-              <p className={s.heroBodyweight}>
-                체중 {bodyWeight}kg 기준 <strong>{bwRatio.toFixed(2)}배</strong>
-                {level && <> · 수준 <strong>{level}</strong></>}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{isBodyweight ? '예상 1RM (추가 중량)' : '예상 1RM'}</p>
+              <p className={s.heroValue}>약 {isBodyweight ? '+' : ''}<RollingNumber value={fmt(oneRMDisplay, 1)} />{unit}</p>
+              <p className={s.heroRange}>
+                범위: {fmt(rangeMinDisplay, 1)}~{fmt(rangeMaxDisplay, 1)}{unit} (공식별)
+                {' · '}
+                <span style={{ color: 'var(--text)' }}>
+                  {formulaKey === 'auto' ? '자동 평균' : FORMULA_META.find((f) => f.key === formulaKey)?.name} 기준
+                </span>
               </p>
-            )}
-          </div>
+              {validBw && (
+                <p className={s.heroBodyweight}>
+                  체중 {bodyWeight}kg 기준 <strong>{bwRatio.toFixed(2)}배</strong>
+                  {level && <> · 수준 <strong>{level}</strong></>}
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>공식별 비교</span>

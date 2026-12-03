@@ -14,6 +14,7 @@ import {
   formatEok,
   parseAmount,
 } from './compoundUtils'
+import ResultBand from '@/components/ResultBand'
 
 const PRINCIPAL_PRESETS = [
   { label: '1,000만', value: 1000 },
@@ -330,16 +331,18 @@ export default function CompoundClient() {
       ) : (
         <>
           {/* 1. 메인 결과 — 최종 자산 */}
-          <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>{yearsNum}년 후 최종 금액</div>
-            <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatEok(result.finalValue)} wrap /></div>
-            <div className={styles.heroSub}>
-              원금 {formatEok(result.totalContribution)} + 수익 {formatEok(result.totalInterest)}
+          <ResultBand>
+            <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>{yearsNum}년 후 최종 금액</div>
+              <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatEok(result.finalValue)} wrap /></div>
+              <div className={styles.heroSub}>
+                원금 {formatEok(result.totalContribution)} + 수익 {formatEok(result.totalInterest)}
+              </div>
+              <div className={styles.rateBadge}>
+                실효 연 수익률 {result.effectiveAnnualReturn.toFixed(2)}%
+              </div>
             </div>
-            <div className={styles.rateBadge}>
-              실효 연 수익률 {result.effectiveAnnualReturn.toFixed(2)}%
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 2. 목표 역산 */}
           {reverse && (

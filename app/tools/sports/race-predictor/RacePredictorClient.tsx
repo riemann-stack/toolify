@@ -17,6 +17,7 @@ import {
   loadRecords, saveRecords, recordsToCSV,
   type DistKey, type TargetKey, type Gender, type AgeBand, type RaceRecord,
 } from './racePredictorUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'predict' | 'reverse' | 'strategy' | 'records'
 
@@ -655,13 +656,15 @@ export default function RacePredictorClient() {
 
           {validRev && requiredAbilities && (
             <>
-              <section className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
-                <p className={styles.heroLabel}>목표 달성에 필요한 능력</p>
-                <p className={styles.heroTime}>VDOT <RollingNumber value={requiredVdot.toFixed(1)} /></p>
-                <p className={styles.heroPace}>
-                  {DISTS.find((d) => d.key === revDist)?.label} {fmtHMS(revSec)} 달성 기준
-                </p>
-              </section>
+              <ResultBand>
+                <section className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
+                  <p className={styles.heroLabel}>목표 달성에 필요한 능력</p>
+                  <p className={styles.heroTime}>VDOT <RollingNumber value={requiredVdot.toFixed(1)} /></p>
+                  <p className={styles.heroPace}>
+                    {DISTS.find((d) => d.key === revDist)?.label} {fmtHMS(revSec)} 달성 기준
+                  </p>
+                </section>
+              </ResultBand>
 
               <section>
                 <label className={styles.label}>거리별 필요 기록</label>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './battery.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ──────────────────────────────────────
 // 핵심 계산
@@ -325,24 +326,26 @@ export default function BatteryClient() {
       </div>
 
       {/* 비행기 반입 판정 — 핵심 결과 */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={`${styles.flightCard} ${
+      <ResultBand>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`${styles.flightCard} ${
           flight.status === 'empty' ? styles.flightEmpty :
           flight.status === 'safe' ? styles.flightSafe :
           flight.status === 'warning' ? styles.flightWarn : styles.flightBanned
         } ui-receipt`}
-      >
-        {flight.status !== 'empty' && (
-          <div className={styles.flightStdTag}>{std.region} 기준</div>
-        )}
-        <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : <><RollingNumber value={formatNumber(result.wh)} /> Wh</>}</div>
-        <div className={styles.flightTitle}>{flight.label}</div>
-        <div className={styles.flightDesc}>
-          {flight.base}{std.qty(flight.status) ? ' ' + std.qty(flight.status) : ''}
+        >
+          {flight.status !== 'empty' && (
+            <div className={styles.flightStdTag}>{std.region} 기준</div>
+          )}
+          <div className={styles.flightWh}>{flight.status === 'empty' ? '—' : <><RollingNumber value={formatNumber(result.wh)} /> Wh</>}</div>
+          <div className={styles.flightTitle}>{flight.label}</div>
+          <div className={styles.flightDesc}>
+            {flight.base}{std.qty(flight.status) ? ' ' + std.qty(flight.status) : ''}
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* 변환값 — 컴팩트 그리드 (탭하면 복사) */}
       <div className={styles.card}>

@@ -10,6 +10,7 @@ import {
   cosmicPosition, yearsAgoOf, fmtRealYears, ageToCosmic, MONTHS,
   compress24h, compress1km, cosmicClockStart,
 } from './cosmicData'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 카테고리 (색·클래스는 CSS 모듈 참조라 여기 둔다)
@@ -720,16 +721,18 @@ export default function CosmicCalendarClient() {
           {/* 결과 */}
           {age > 0 && (
             <>
-              <div className={`${s.myLifeHero} ui-receipt`} role="status">
-                <p className={s.myLifeLead}>당신의 {age}년 인생은 우주 1년 기준</p>
-                <div>
-                  <span className={s.myLifeNum}><RollingNumber value={String(round(myLife.cosmicSeconds, 3))} /></span>
-                  <span className={s.myLifeUnit}>초</span>
+              <ResultBand>
+                <div className={`${s.myLifeHero} ui-receipt`} role="status">
+                  <p className={s.myLifeLead}>당신의 {age}년 인생은 우주 1년 기준</p>
+                  <div>
+                    <span className={s.myLifeNum}><RollingNumber value={String(round(myLife.cosmicSeconds, 3))} /></span>
+                    <span className={s.myLifeUnit}>초</span>
+                  </div>
+                  <p className={s.myLifeSub}>
+                    우주 시계로는 <strong>12월 31일 {cosmicClockStart(myLife.cosmicSeconds)}</strong> ~ <strong>24:00:00</strong> 사이
+                  </p>
                 </div>
-                <p className={s.myLifeSub}>
-                  우주 시계로는 <strong>12월 31일 {cosmicClockStart(myLife.cosmicSeconds)}</strong> ~ <strong>24:00:00</strong> 사이
-                </p>
-              </div>
+              </ResultBand>
 
               {/* 비교 시각화 */}
               <div className={s.card}>

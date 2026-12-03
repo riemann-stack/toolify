@@ -15,6 +15,7 @@ import {
 import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './capitalGains.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:capital-gains-tax:last-input-v1'
 
@@ -381,49 +382,55 @@ export default function CapitalGainsClient() {
           </p>
         </div>
       ) : noGain ? (
-        <div className={`${s.heroFree} ui-receipt`}>
-          <p className={s.heroFreeIcon} aria-hidden>➖</p>
-          <p className={s.heroFreeValue} role="status">양도차익 없음</p>
-          <p className={s.heroFreeSub}>
-            양도가액이 취득가액+필요경비 이하라 과세할 양도차익이 없습니다(양도차손).
-          </p>
-        </div>
+        <ResultBand>
+          <div className={`${s.heroFree} ui-receipt`}>
+            <p className={s.heroFreeIcon} aria-hidden>➖</p>
+            <p className={s.heroFreeValue} role="status">양도차익 없음</p>
+            <p className={s.heroFreeSub}>
+              양도가액이 취득가액+필요경비 이하라 과세할 양도차익이 없습니다(양도차손).
+            </p>
+          </div>
+        </ResultBand>
       ) : result.taxFree ? (
-        <div className={`${s.heroFree} ui-receipt`}>
-          <p className={s.heroFreeIcon} aria-hidden>✅</p>
-          <p className={s.heroFreeValue} role="status">비과세</p>
-          <div className={s.badges}>
-            <span className={`${s.badge} ${s.badgeFree}`}>요건 충족 가정 · 확정 아님</span>
+        <ResultBand>
+          <div className={`${s.heroFree} ui-receipt`}>
+            <p className={s.heroFreeIcon} aria-hidden>✅</p>
+            <p className={s.heroFreeValue} role="status">비과세</p>
+            <div className={s.badges}>
+              <span className={`${s.badge} ${s.badgeFree}`}>요건 충족 가정 · 확정 아님</span>
+            </div>
+            <p className={s.heroFreeSub}>
+              1세대 1주택·보유 2년 이상·거주요건 충족 가정 시 양도가액 <strong>{fmtWon(CG_HIGH_PRICE_THRESHOLD)}원(12억) 이하</strong>는 비과세입니다. 실제 비과세 판정은 세대·거주·조정대상지역 등 개별 요건 확인이 필요합니다.
+            </p>
           </div>
-          <p className={s.heroFreeSub}>
-            1세대 1주택·보유 2년 이상·거주요건 충족 가정 시 양도가액 <strong>{fmtWon(CG_HIGH_PRICE_THRESHOLD)}원(12억) 이하</strong>는 비과세입니다. 실제 비과세 판정은 세대·거주·조정대상지역 등 개별 요건 확인이 필요합니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
-        <div className={`${s.hero} ui-receipt`}>
-          <p className={s.heroLabel}>총 납부세액 (양도세 + 지방소득세)</p>
-          <p className={s.heroValue} role="status">
-            <RollingNumber value={fmtWon(result.totalTax)} wrap />
-            <span className={s.heroUnit}>원</span>
-          </p>
-          <div className={s.badges}>
-            {result.highPriceApportioned && (
-              <span className={`${s.badge} ${s.badgeApportion}`}>12억 초과분만 과세 (안분)</span>
-            )}
-            {result.shortTerm && (
-              <span className={`${s.badge} ${s.badgeShort}`}>
-                {result.shortTerm === 'under1' ? '1년 미만 단기 70%' : result.shortTerm === 'presale' ? '분양권 60%' : '2년 미만 단기 60%'}
-              </span>
-            )}
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`}>
+            <p className={s.heroLabel}>총 납부세액 (양도세 + 지방소득세)</p>
+            <p className={s.heroValue} role="status">
+              <RollingNumber value={fmtWon(result.totalTax)} wrap />
+              <span className={s.heroUnit}>원</span>
+            </p>
+            <div className={s.badges}>
+              {result.highPriceApportioned && (
+                <span className={`${s.badge} ${s.badgeApportion}`}>12억 초과분만 과세 (안분)</span>
+              )}
+              {result.shortTerm && (
+                <span className={`${s.badge} ${s.badgeShort}`}>
+                  {result.shortTerm === 'under1' ? '1년 미만 단기 70%' : result.shortTerm === 'presale' ? '분양권 60%' : '2년 미만 단기 60%'}
+                </span>
+              )}
+            </div>
+            <div className={s.subline}>
+              <span>세후 실수령 차익 <strong>{fmtWon(result.netGain)}원</strong></span>
+              <span>유효세율 <strong>{fmtPct(result.effectiveRate)}</strong></span>
+            </div>
+            <button type="button" className={s.copyBtn} onClick={onCopy}>
+              {copied ? '복사됨' : '결과 요약 복사'}
+            </button>
           </div>
-          <div className={s.subline}>
-            <span>세후 실수령 차익 <strong>{fmtWon(result.netGain)}원</strong></span>
-            <span>유효세율 <strong>{fmtPct(result.effectiveRate)}</strong></span>
-          </div>
-          <button type="button" className={s.copyBtn} onClick={onCopy}>
-            {copied ? '복사됨' : '결과 요약 복사'}
-          </button>
-        </div>
+        </ResultBand>
       )}
 
       {/* ── 상세 분해 ── */}

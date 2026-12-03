@@ -12,6 +12,7 @@ import {
   getMethod, coffeeToWater, waterToCoffee,
   buildPourSchedule, getIntensity, fmtTime, fmt,
 } from './brewUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'ratio' | 'pour' | 'intensity' | 'cost'
 
@@ -380,25 +381,27 @@ export default function BrewClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{m.emoji} {m.shortName} · 1:{ratio.toFixed(1)}</p>
-            <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
-              <div className={s.heroBlock}>
-                <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
-                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcCoffee, 1)} /> g</strong>
-              </div>
-              <div className={s.heroBlock}>
-                <span className={s.heroBlockLabel}>{isEspresso ? '샷 (아웃풋)' : '물'}</span>
-                <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcWater, 0)} /> {isEspresso ? 'g' : 'ml'}</strong>
-              </div>
-              {!isEspresso && (
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{m.emoji} {m.shortName} · 1:{ratio.toFixed(1)}</p>
+              <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
                 <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>잔수</span>
-                  <strong className={s.heroBlockValue}>{cupsCount}잔</strong>
+                  <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
+                  <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcCoffee, 1)} /> g</strong>
                 </div>
-              )}
+                <div className={s.heroBlock}>
+                  <span className={s.heroBlockLabel}>{isEspresso ? '샷 (아웃풋)' : '물'}</span>
+                  <strong className={s.heroBlockValue}><RollingNumber value={fmt(calcWater, 0)} /> {isEspresso ? 'g' : 'ml'}</strong>
+                </div>
+                {!isEspresso && (
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>잔수</span>
+                    <strong className={s.heroBlockValue}>{cupsCount}잔</strong>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          </ResultBand>
 
           {isEspresso && (
             <div className={s.tipBox}>

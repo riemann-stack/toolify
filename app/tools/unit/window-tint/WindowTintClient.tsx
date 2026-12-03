@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './window-tint.module.css'
 import { WINDOW_TINT_MIN_VLT } from '@/lib/krWindowTint'
+import ResultBand from '@/components/ResultBand'
 
 // ──────────────────────────────────────
 // 도로교통법 시행령 제28조 — 최소 투과율(VLT) 기준선 (값은 lib/krWindowTint 단일 소스)
@@ -272,19 +273,21 @@ export default function WindowTintClient() {
       </div>
 
       {/* ── 결과 히어로 ── */}
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <div className={styles.heroLabel}>합산 가시광선 투과율 (VLT)</div>
-        <div className={styles.heroNum}>
-          {hasInput ? <><RollingNumber value={fmt(combined)} /><span className={styles.heroUnit}>%</span></> : '—'}
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <div className={styles.heroLabel}>합산 가시광선 투과율 (VLT)</div>
+          <div className={styles.heroNum}>
+            {hasInput ? <><RollingNumber value={fmt(combined)} /><span className={styles.heroUnit}>%</span></> : '—'}
+          </div>
+          <p className={styles.heroSub}>
+            {!hasInput
+              ? <>사용 중인 투과율 값을 0보다 크게 입력하면 합산 VLT를 계산합니다.</>
+              : interpret === 'self'
+                ? <>원유리 {fmt(glassPct)}% × 필름 {fmt(filmPct)}%{overlay ? <> × 덧방 {fmt(film2Pct)}%</> : null} = <strong>{fmt(combined)}%</strong></>
+                : <>부착 후 표기값 {fmt(filmPct)}%{overlay ? <> × 덧방 {fmt(film2Pct)}%</> : null} = <strong>{fmt(combined)}%</strong> (원유리 곱 안 함)</>}
+          </p>
         </div>
-        <p className={styles.heroSub}>
-          {!hasInput
-            ? <>사용 중인 투과율 값을 0보다 크게 입력하면 합산 VLT를 계산합니다.</>
-            : interpret === 'self'
-              ? <>원유리 {fmt(glassPct)}% × 필름 {fmt(filmPct)}%{overlay ? <> × 덧방 {fmt(film2Pct)}%</> : null} = <strong>{fmt(combined)}%</strong></>
-              : <>부착 후 표기값 {fmt(filmPct)}%{overlay ? <> × 덧방 {fmt(film2Pct)}%</> : null} = <strong>{fmt(combined)}%</strong> (원유리 곱 안 함)</>}
-        </p>
-      </div>
+      </ResultBand>
 
       {/* ── 법규 적합 배지 ── */}
       <div className={`${styles.verdict} ${verdict.kind === 'pass' ? styles.vPass : verdict.kind === 'fail' ? styles.vFail : styles.vNone}`}>

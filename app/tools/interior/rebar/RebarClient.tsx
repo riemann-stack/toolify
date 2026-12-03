@@ -13,6 +13,7 @@ import {
   totalWeight, withLoss, tyingWire, calcPrice, perPiece,
   weightToCount, budgetToWeight, truckTrips, fmt, fmtKg,
 } from './rebarUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'reverse' | 'truck' | 'plan'
 
@@ -301,20 +302,22 @@ export default function RebarClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{size} · {length}m × {countN}본</p>
-            <p className={s.heroValue}>
-              총 중량 <strong><RollingNumber value={fmtKg(finalKg)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              철근 예상 가격{' '}
-              <strong style={{ color: 'var(--accent)' }}>
-                {fmt(priceMan, 1)} 만원
-              </strong>
-              {' · '}1본 무게{' '}
-              <strong style={{ color: 'var(--text)' }}>{fmt(piece, 2)} kg</strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{size} · {length}m × {countN}본</p>
+              <p className={s.heroValue}>
+                총 중량 <strong><RollingNumber value={fmtKg(finalKg)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                철근 예상 가격{' '}
+                <strong style={{ color: 'var(--accent)' }}>
+                  {fmt(priceMan, 1)} 만원
+                </strong>
+                {' · '}1본 무게{' '}
+                <strong style={{ color: 'var(--text)' }}>{fmt(piece, 2)} kg</strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 상세표 */}
           <div className={s.card}>
@@ -438,20 +441,22 @@ export default function RebarClient() {
             </div>
           </div>
 
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>
-              {revMode === 'weight' ? `${revTons}톤` : `${revBudget}만원`} ·{' '}
-              {revLength}m 길이 기준
-            </p>
-            <p className={s.heroValue}>
-              ≈ <strong><RollingNumber value={fmtKg(targetKg)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              {revMode === 'budget' && (priceTon > 0
-                ? `${strength} ${priceTon}만원/톤 기준`
-                : '⚠️ 본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>
+                {revMode === 'weight' ? `${revTons}톤` : `${revBudget}만원`} ·{' '}
+                {revLength}m 길이 기준
+              </p>
+              <p className={s.heroValue}>
+                ≈ <strong><RollingNumber value={fmtKg(targetKg)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                {revMode === 'budget' && (priceTon > 0
+                  ? `${strength} ${priceTon}만원/톤 기준`
+                  : '⚠️ 본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
+              </p>
+            </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>규격별 본수 매트릭스</span>

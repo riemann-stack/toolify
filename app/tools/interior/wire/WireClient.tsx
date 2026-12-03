@@ -14,6 +14,7 @@ import {
   correctedAmpacity, recommendWireSizeWithDrop,
   maxBreakerForAmpacity, breakerToSizes, getWireKind, fmt,
 } from './wireUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'pw' | 'reverse' | 'drop' | 'preset'
 
@@ -264,37 +265,39 @@ export default function WireClient() {
           </div>
 
           {/* 결과 카드 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{powerKw}kW · {voltage}V {phase === 'three' ? '삼상' : '단상'} · {LOAD_PF[load].label}</p>
-            <p className={s.heroValue}>
-              예상 전류 <strong><RollingNumber value={fmt(current, 1)} /> A</strong>
-            </p>
-            <p className={s.heroSub}>
-              {current <= 0 ? (
-                '소비전력(kW)을 입력하세요'
-              ) : (
-                <>
-                  권장 전선 굵기{' '}
-                  <strong style={{ color: 'var(--accent)' }}>
-                    {reco.finalSize ? `${reco.finalSize} sq` : '허용전류 범위 초과'}
-                  </strong>
-                  {' · '}
-                  권장 차단기{' '}
-                  <strong style={{ color: 'var(--accent)' }}>
-                    {breakerReco ? `${breakerReco}A` : '—'}
-                  </strong>
-                </>
-              )}
-            </p>
-            {current > 0 && !reco.finalSize && (
-              <p className={s.heroSub} style={{ color: 'var(--warning)', marginTop: 4 }}>
-                ⚠️ {reco.ampacitySize
-                  ? `차단기 ${breakerReco}A를 보호할 수 있는(허용전류 ≥ ${breakerReco}A) 단일 전선이 표(최대 240sq)에 없습니다.`
-                  : `이 부하(${fmt(current, 0)}A)를 견디는 단일 전선이 표(최대 240sq)에 없습니다.`}
-                {' '}회로 분할·상위 규격 검토가 필요합니다.
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{powerKw}kW · {voltage}V {phase === 'three' ? '삼상' : '단상'} · {LOAD_PF[load].label}</p>
+              <p className={s.heroValue}>
+                예상 전류 <strong><RollingNumber value={fmt(current, 1)} /> A</strong>
               </p>
-            )}
-          </div>
+              <p className={s.heroSub}>
+                {current <= 0 ? (
+                  '소비전력(kW)을 입력하세요'
+                ) : (
+                  <>
+                    권장 전선 굵기{' '}
+                    <strong style={{ color: 'var(--accent)' }}>
+                      {reco.finalSize ? `${reco.finalSize} sq` : '허용전류 범위 초과'}
+                    </strong>
+                    {' · '}
+                    권장 차단기{' '}
+                    <strong style={{ color: 'var(--accent)' }}>
+                      {breakerReco ? `${breakerReco}A` : '—'}
+                    </strong>
+                  </>
+                )}
+              </p>
+              {current > 0 && !reco.finalSize && (
+                <p className={s.heroSub} style={{ color: 'var(--warning)', marginTop: 4 }}>
+                  ⚠️ {reco.ampacitySize
+                    ? `차단기 ${breakerReco}A를 보호할 수 있는(허용전류 ≥ ${breakerReco}A) 단일 전선이 표(최대 240sq)에 없습니다.`
+                    : `이 부하(${fmt(current, 0)}A)를 견디는 단일 전선이 표(최대 240sq)에 없습니다.`}
+                  {' '}회로 분할·상위 규격 검토가 필요합니다.
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 상세표 */}
           <div className={s.card}>
@@ -490,29 +493,31 @@ export default function WireClient() {
           </div>
 
           {/* 강하 게이지 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>전압강하 (한도 {dropLimit}%)</p>
-            <p className={s.heroValue}>
-              <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
-            </p>
-            <p className={s.heroSub}>
-              {dropPct <= dropLimit ? '✅ 한도 이내' : '⚠️ 한도 초과 — 한 단계 굵게'}
-            </p>
-
-            {/* SVG 게이지 */}
-            <svg viewBox="0 0 400 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="전압 강하율 게이지">
-              <rect x="0" y="20" width="400" height="20" rx="10" fill="var(--bg3)" />
-              <rect x="0" y="20" width={Math.min((dropPct / 5) * 400, 400)} height="20" rx="10"
-                fill={dropPct <= dropLimit ? 'var(--teal-600)' : dropPct <= 5 ? 'var(--amber-600)' : 'var(--pink-600)'} />
-              {/* 한도 라인 */}
-              <line x1={(dropLimit / 5) * 400} y1="10" x2={(dropLimit / 5) * 400} y2="50" stroke="var(--amber-600)" strokeWidth="2" strokeDasharray="3,2" />
-              <text x={(dropLimit / 5) * 400} y="8" fill="var(--amber-600)" fontSize="10" textAnchor="middle">한도 {dropLimit}%</text>
-              {/* 0~5% 눈금 */}
-              {[0, 1, 2, 3, 4, 5].map((v) => (
-                <text key={v} x={(v / 5) * 400} y="55" fill="var(--muted)" fontSize="10" textAnchor="middle">{v}%</text>
-              ))}
-            </svg>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>전압강하 (한도 {dropLimit}%)</p>
+              <p className={s.heroValue}>
+                <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
+              </p>
+              <p className={s.heroSub}>
+                {dropPct <= dropLimit ? '✅ 한도 이내' : '⚠️ 한도 초과 — 한 단계 굵게'}
+              </p>
+  
+              {/* SVG 게이지 */}
+              <svg viewBox="0 0 400 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="전압 강하율 게이지">
+                <rect x="0" y="20" width="400" height="20" rx="10" fill="var(--bg3)" />
+                <rect x="0" y="20" width={Math.min((dropPct / 5) * 400, 400)} height="20" rx="10"
+                  fill={dropPct <= dropLimit ? 'var(--teal-600)' : dropPct <= 5 ? 'var(--amber-600)' : 'var(--pink-600)'} />
+                {/* 한도 라인 */}
+                <line x1={(dropLimit / 5) * 400} y1="10" x2={(dropLimit / 5) * 400} y2="50" stroke="var(--amber-600)" strokeWidth="2" strokeDasharray="3,2" />
+                <text x={(dropLimit / 5) * 400} y="8" fill="var(--amber-600)" fontSize="10" textAnchor="middle">한도 {dropLimit}%</text>
+                {/* 0~5% 눈금 */}
+                {[0, 1, 2, 3, 4, 5].map((v) => (
+                  <text key={v} x={(v / 5) * 400} y="55" fill="var(--muted)" fontSize="10" textAnchor="middle">{v}%</text>
+                ))}
+              </svg>
+            </div>
+          </ResultBand>
 
           {/* 한 단계 큰 굵기 비교 */}
           {oneStepBigger && (

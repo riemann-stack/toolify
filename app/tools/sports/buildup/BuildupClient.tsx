@@ -17,6 +17,7 @@ import {
   type Profile, type SplitMode, type Intensity,
   type BuildupRoutine, type Preset,
 } from './buildupUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'design' | 'race' | 'preset' | 'routines'
 
@@ -447,15 +448,17 @@ export default function BuildupClient() {
             return (
               <>
                 {/* 히어로 */}
-                <div className={`${s.hero} ui-receipt`} role="status">
-                  <p className={s.heroLabel}>{sessionKm.toFixed(1)}km {PROFILE_LABEL[profile]}</p>
-                  <p className={s.heroValue}>약 <RollingNumber value={fmtHMS(sessionSec)} /></p>
-                  <p className={s.heroSub}>
-                    평균 {fmtPace(sessionAvg)}/km · {result.segments.length}구간
-                    {(warmupNumKm > 0 || cooldownNumKm > 0) &&
-                      ` · 웜 ${warmupNumKm}km + 본 ${result.totalKm.toFixed(1)}km + 쿨 ${cooldownNumKm}km`}
-                  </p>
-                </div>
+                <ResultBand>
+                  <div className={`${s.hero} ui-receipt`} role="status">
+                    <p className={s.heroLabel}>{sessionKm.toFixed(1)}km {PROFILE_LABEL[profile]}</p>
+                    <p className={s.heroValue}>약 <RollingNumber value={fmtHMS(sessionSec)} /></p>
+                    <p className={s.heroSub}>
+                      평균 {fmtPace(sessionAvg)}/km · {result.segments.length}구간
+                      {(warmupNumKm > 0 || cooldownNumKm > 0) &&
+                        ` · 웜 ${warmupNumKm}km + 본 ${result.totalKm.toFixed(1)}km + 쿨 ${cooldownNumKm}km`}
+                    </p>
+                  </div>
+                </ResultBand>
 
                 {/* 시각화 (SVG 막대) */}
                 <BuildupChart result={result} />

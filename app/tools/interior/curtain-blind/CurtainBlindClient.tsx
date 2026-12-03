@@ -4,6 +4,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './curtain-blind.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 제품 종류
@@ -457,58 +458,60 @@ export default function CurtainBlindClient() {
           })()}
 
           {/* 결과 — HERO */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>{PRODUCTS.find(p => p.id === productId)?.label} 추천 사이즈</p>
-            {result.type === 'curtain' ? (
-              <div className={styles.heroDual}>
-                <div>
-                  <p className={styles.heroDualLabel}>전체 폭</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.totalCurtainWidth)} /><span className={styles.heroDualUnit}>cm</span></p>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>{PRODUCTS.find(p => p.id === productId)?.label} 추천 사이즈</p>
+              {result.type === 'curtain' ? (
+                <div className={styles.heroDual}>
+                  <div>
+                    <p className={styles.heroDualLabel}>전체 폭</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.totalCurtainWidth)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
+                  <span className={styles.heroDualSep}>×</span>
+                  <div>
+                    <p className={styles.heroDualLabel}>길이</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.curtainLength)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
                 </div>
-                <span className={styles.heroDualSep}>×</span>
-                <div>
-                  <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.curtainLength)} /><span className={styles.heroDualUnit}>cm</span></p>
+              ) : result.type === 'roman' ? (
+                <div className={styles.heroDual}>
+                  <div>
+                    <p className={styles.heroDualLabel}>폭</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
+                  <span className={styles.heroDualSep}>×</span>
+                  <div>
+                    <p className={styles.heroDualLabel}>길이</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
                 </div>
-              </div>
-            ) : result.type === 'roman' ? (
-              <div className={styles.heroDual}>
-                <div>
-                  <p className={styles.heroDualLabel}>폭</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
+              ) : (
+                <div className={styles.heroDual}>
+                  <div>
+                    <p className={styles.heroDualLabel}>폭</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
+                  <span className={styles.heroDualSep}>×</span>
+                  <div>
+                    <p className={styles.heroDualLabel}>길이</p>
+                    <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
+                  </div>
                 </div>
-                <span className={styles.heroDualSep}>×</span>
-                <div>
-                  <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
-                </div>
-              </div>
-            ) : (
-              <div className={styles.heroDual}>
-                <div>
-                  <p className={styles.heroDualLabel}>폭</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.width)} /><span className={styles.heroDualUnit}>cm</span></p>
-                </div>
-                <span className={styles.heroDualSep}>×</span>
-                <div>
-                  <p className={styles.heroDualLabel}>길이</p>
-                  <p className={styles.heroDualNum}><RollingNumber value={fmt(result.height, 1)} /><span className={styles.heroDualUnit}>cm</span></p>
-                </div>
-              </div>
-            )}
-            {result.type === 'curtain' && (
-              <p className={styles.heroSub}>
-                길이는 <strong style={{ color: 'var(--text)' }}>완성(걸었을 때)</strong> 기준 · 원단 재단 주문 시 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(result.orderLength)}cm</strong>(헴 10cm 포함)
-                <br />1패널당 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(result.widthPerPanel)}cm × {fmt(result.curtainLength)}cm × {result.panelCount}장</strong>
-                {doubleLayer && ' · 이중 (시어 + 암막)'}
-              </p>
-            )}
-            {result.type !== 'curtain' && (
-              <p className={styles.heroSub}>
-                {installId === 'inside-mount' ? '인사이드 마운트 (창문틀 안)' : installId === 'outside-mount' ? '아웃사이드 마운트 (창문틀 밖)' : '벽 부착'}
-              </p>
-            )}
-          </div>
+              )}
+              {result.type === 'curtain' && (
+                <p className={styles.heroSub}>
+                  길이는 <strong style={{ color: 'var(--text)' }}>완성(걸었을 때)</strong> 기준 · 원단 재단 주문 시 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(result.orderLength)}cm</strong>(헴 10cm 포함)
+                  <br />1패널당 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmt(result.widthPerPanel)}cm × {fmt(result.curtainLength)}cm × {result.panelCount}장</strong>
+                  {doubleLayer && ' · 이중 (시어 + 암막)'}
+                </p>
+              )}
+              {result.type !== 'curtain' && (
+                <p className={styles.heroSub}>
+                  {installId === 'inside-mount' ? '인사이드 마운트 (창문틀 안)' : installId === 'outside-mount' ? '아웃사이드 마운트 (창문틀 밖)' : '벽 부착'}
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 패널 담당 폭(봉 구간 ÷ 패널수) 과다 경고 — 200cm 초과 시 봉 처짐·작동 불량 */}
           {result.type === 'curtain' && (result.rodLength / result.panelCount) > 200 && (

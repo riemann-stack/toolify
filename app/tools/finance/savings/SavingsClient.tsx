@@ -15,6 +15,7 @@ import {
   monthlyForGoal, simulateGrowth,
   fmt, fmtMan,
 } from './savingsUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'diagnose' | 'jars' | 'goal' | 'tax'
 
@@ -302,42 +303,44 @@ export default function SavingsClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{isDeficit ? '월 수지 진단 (적자)' : '저축 가능액 진단'}</p>
-            <p className={s.heroValue} style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>
-              {isDeficit ? '⚠️' : grade.emoji} <strong>{isDeficit ? '적자 ' : ''}<RollingNumber value={fmtMan(Math.abs(savings))} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              저축률 <strong style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>{savingsRate.toFixed(1)}%</strong>
-              {' · '}등급 <strong style={{ color: grade.color }}>{grade.grade} ({grade.label})</strong>
-            </p>
-            {isDeficit && (
-              <p className={s.heroSub} style={{ color: 'var(--red-600)', fontWeight: 700, marginTop: 6 }}>
-                지출이 수입을 {fmtMan(Math.abs(savings))} 초과합니다 — 고정비·변동비를 우선 점검하세요.
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{isDeficit ? '월 수지 진단 (적자)' : '저축 가능액 진단'}</p>
+              <p className={s.heroValue} style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>
+                {isDeficit ? '⚠️' : grade.emoji} <strong>{isDeficit ? '적자 ' : ''}<RollingNumber value={fmtMan(Math.abs(savings))} /></strong>
               </p>
-            )}
-
-            {/* SVG 게이지 */}
-            <svg viewBox="0 0 420 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="저축률 게이지">
-              <defs>
-                <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="var(--pink-600)" />
-                  <stop offset="20%" stopColor="var(--amber-600)" />
-                  <stop offset="50%" stopColor="var(--cyan-600)" />
-                  <stop offset="80%" stopColor="var(--emerald-600)" />
-                  <stop offset="100%" stopColor="var(--teal-600)" />
-                </linearGradient>
-              </defs>
-              <rect x={0} y={20} width={420} height={20} rx={5} fill="var(--bg3)" />
-              <rect x={0} y={20} width={Math.max(0, Math.min((savingsRate / 50) * 420, 420))} height={20} rx={5} fill={`url(#${gradId})`} />
-              {/* 권장 라인 */}
-              <line x1={(recoMid / 50) * 420} y1={12} x2={(recoMid / 50) * 420} y2={48} stroke="var(--accent)" strokeWidth="2" strokeDasharray="3,2" />
-              <text x={(recoMid / 50) * 420} y={9} fill="var(--accent)" fontSize="9" textAnchor="middle">권장 {recoMid}%</text>
-              {[0, 10, 20, 30, 40, 50].map((v) => (
-                <text key={v} x={(v / 50) * 420} y={56} fill="var(--muted)" fontSize="9" textAnchor="middle">{v}%</text>
-              ))}
-            </svg>
-          </div>
+              <p className={s.heroSub}>
+                저축률 <strong style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>{savingsRate.toFixed(1)}%</strong>
+                {' · '}등급 <strong style={{ color: grade.color }}>{grade.grade} ({grade.label})</strong>
+              </p>
+              {isDeficit && (
+                <p className={s.heroSub} style={{ color: 'var(--red-600)', fontWeight: 700, marginTop: 6 }}>
+                  지출이 수입을 {fmtMan(Math.abs(savings))} 초과합니다 — 고정비·변동비를 우선 점검하세요.
+                </p>
+              )}
+  
+              {/* SVG 게이지 */}
+              <svg viewBox="0 0 420 60" width="100%" style={{ marginTop: 14, maxWidth: 480 }} role="img" aria-label="저축률 게이지">
+                <defs>
+                  <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="var(--pink-600)" />
+                    <stop offset="20%" stopColor="var(--amber-600)" />
+                    <stop offset="50%" stopColor="var(--cyan-600)" />
+                    <stop offset="80%" stopColor="var(--emerald-600)" />
+                    <stop offset="100%" stopColor="var(--teal-600)" />
+                  </linearGradient>
+                </defs>
+                <rect x={0} y={20} width={420} height={20} rx={5} fill="var(--bg3)" />
+                <rect x={0} y={20} width={Math.max(0, Math.min((savingsRate / 50) * 420, 420))} height={20} rx={5} fill={`url(#${gradId})`} />
+                {/* 권장 라인 */}
+                <line x1={(recoMid / 50) * 420} y1={12} x2={(recoMid / 50) * 420} y2={48} stroke="var(--accent)" strokeWidth="2" strokeDasharray="3,2" />
+                <text x={(recoMid / 50) * 420} y={9} fill="var(--accent)" fontSize="9" textAnchor="middle">권장 {recoMid}%</text>
+                {[0, 10, 20, 30, 40, 50].map((v) => (
+                  <text key={v} x={(v / 50) * 420} y={56} fill="var(--muted)" fontSize="9" textAnchor="middle">{v}%</text>
+                ))}
+              </svg>
+            </div>
+          </ResultBand>
 
           {/* 진단 카드 */}
           <div className={s.card}>

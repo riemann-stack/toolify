@@ -13,6 +13,7 @@ import {
   PA_FREQ_LABELS, PA_INTENSITY_LABELS, PA_DURATION_LABELS,
   type MethodId, type Sex,
 } from './vo2maxData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_vo2max_v1'
 
@@ -296,24 +297,26 @@ export default function VO2MaxClient() {
       </div>
 
       {/* ── 4. 결과 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status" aria-live="polite">
-        <div className={s.heroLabel}>예상 VO₂ Max</div>
-        <div className={s.heroRow}>
-          <span className={s.heroNum} style={{ color: levelMeta?.color ?? 'var(--accent)' }}>
-            {vo2 > 0 ? <RollingNumber value={vo2.toFixed(1)} /> : '—'}
-          </span>
-          <span className={s.heroUnit}>mL/kg/min</span>
-        </div>
-        {levelMeta && (
-          <div className={s.heroGrade}
-            style={{ background: `${levelMeta.color}1A`, color: levelMeta.color, borderColor: `${levelMeta.color}55` }}>
-            {levelMeta.label} — {levelMeta.desc}
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status" aria-live="polite">
+          <div className={s.heroLabel}>예상 VO₂ Max</div>
+          <div className={s.heroRow}>
+            <span className={s.heroNum} style={{ color: levelMeta?.color ?? 'var(--accent)' }}>
+              {vo2 > 0 ? <RollingNumber value={vo2.toFixed(1)} /> : '—'}
+            </span>
+            <span className={s.heroUnit}>mL/kg/min</span>
           </div>
-        )}
-        <div className={s.heroMethod}>
-          {currentMethod.emoji} {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
+          {levelMeta && (
+            <div className={s.heroGrade}
+              style={{ background: `${levelMeta.color}1A`, color: levelMeta.color, borderColor: `${levelMeta.color}55` }}>
+              {levelMeta.label} — {levelMeta.desc}
+            </div>
+          )}
+          <div className={s.heroMethod}>
+            {currentMethod.emoji} {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* ── 5. 비슷한 연령대 비교 — 가로 5분할 차트 ── */}
       {vo2 > 0 && (

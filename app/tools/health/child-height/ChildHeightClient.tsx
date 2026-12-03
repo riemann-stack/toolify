@@ -9,6 +9,7 @@ import {
   parseHeight, heightError, round1,
   KR_ADULT_AVG, KR_AVG_LABEL, BAND, MALE_ADJ,
 } from './childHeightUtils'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:child-height:last-v1'
 
@@ -205,22 +206,24 @@ export default function ChildHeightClient() {
       {result ? (
         <>
           {/* 주 히어로 — role="status" 1개 */}
-          <div
-            className={`${styles.hero} ui-receipt`}
-            role="status"
-          >
-            <div className={styles.heroLabel}>{sexLabel} 예상 성인 키</div>
-            <div className={styles.heroNum}>
-              <RollingNumber value={result.th.toFixed(1)} />
-              <span className={styles.heroNumUnit}>cm</span>
+          <ResultBand>
+            <div
+              className={`${styles.hero} ui-receipt`}
+              role="status"
+            >
+              <div className={styles.heroLabel}>{sexLabel} 예상 성인 키</div>
+              <div className={styles.heroNum}>
+                <RollingNumber value={result.th.toFixed(1)} />
+                <span className={styles.heroNumUnit}>cm</span>
+              </div>
+              <div className={styles.heroSub}>
+                중간부모키(MPH) 공식 기반 통계적 추정 중앙값
+              </div>
+              <div className={styles.heroDisclaimer}>
+                * 의학적 진단이 아니며, 실제 키는 다양한 변수에 좌우됩니다
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              중간부모키(MPH) 공식 기반 통계적 추정 중앙값
-            </div>
-            <div className={styles.heroDisclaimer}>
-              * 의학적 진단이 아니며, 실제 키는 다양한 변수에 좌우됩니다
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 예측 범위 밴드 + 게이지 */}
           <div className={styles.card}>

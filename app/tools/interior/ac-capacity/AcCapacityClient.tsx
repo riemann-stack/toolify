@@ -9,6 +9,7 @@ import {
   KEPCO_TIER1_KRW_PER_KWH, SIMPLE_KRW_PER_KWH,
   parseClamp, convertCapacity, neighborPyeong,
 } from './acCapacityUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* 공간 용도 */
 const SPACE_TYPES = [
@@ -410,13 +411,15 @@ export default function AcCapacityClient() {
           )}
 
           {/* HERO */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>추천 에어컨 평형</p>
-            <p className={styles.heroNum}><RollingNumber value={String(calc.matched)} /><span className={styles.heroUnit}>평형</span></p>
-            <p className={styles.heroSub}>
-              약 <strong className={styles.heroSubAccent}>{fmt(calc.totalLoadW)}W</strong> 냉방 부하 ({fmt(calc.loadBtuPerHour)} BTU/h, {calc.loadKw.toFixed(2)}kW)
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>추천 에어컨 평형</p>
+              <p className={styles.heroNum}><RollingNumber value={String(calc.matched)} /><span className={styles.heroUnit}>평형</span></p>
+              <p className={styles.heroSub}>
+                약 <strong className={styles.heroSubAccent}>{fmt(calc.totalLoadW)}W</strong> 냉방 부하 ({fmt(calc.loadBtuPerHour)} BTU/h, {calc.loadKw.toFixed(2)}kW)
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 3옵션 비교 */}
           <div className={styles.card}>

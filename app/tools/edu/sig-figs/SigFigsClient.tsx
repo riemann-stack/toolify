@@ -10,6 +10,7 @@ import {
   countSigFigs, roundSig, toSigString, pretty, prettyExp,
   formatMeasurement, propagate, type PropOp,
 } from './sigFigsUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'sigfig' | 'error' | 'propagate' | 'notation'
 // ?tab= 딥링크 허용 목록 — 'notation'은 구 /tools/edu/sci-units 301 목적지
@@ -79,18 +80,20 @@ function SigFigTab() {
 
       {valid ? (
         <>
-          <div className={`${s.card} ui-receipt`}>
-            <div className={s.cardLabel}><span>유효숫자 판별</span></div>
-            <div className={s.sigBig} role="status">
-              {info.count != null ? <><span className={s.sigNum}><RollingNumber value={String(info.count)} /></span><span className={s.sigUnit}>개</span></> : <span className={s.sigNa}>판별 불가</span>}
+          <ResultBand>
+            <div className={`${s.card} ui-receipt`}>
+              <div className={s.cardLabel}><span>유효숫자 판별</span></div>
+              <div className={s.sigBig} role="status">
+                {info.count != null ? <><span className={s.sigNum}><RollingNumber value={String(info.count)} /></span><span className={s.sigUnit}>개</span></> : <span className={s.sigNa}>판별 불가</span>}
+              </div>
+              {info.ambiguous && (
+                <p className={s.warn}>
+                  ⚠️ 후행 0이 모호합니다. <strong>{cleaned}</strong>의 끝자리 0이 유효한지 표기만으로 알 수 없어요.
+                  과학적 표기(예: {scientific})로 쓰면 명확해집니다.
+                </p>
+              )}
             </div>
-            {info.ambiguous && (
-              <p className={s.warn}>
-                ⚠️ 후행 0이 모호합니다. <strong>{cleaned}</strong>의 끝자리 0이 유효한지 표기만으로 알 수 없어요.
-                과학적 표기(예: {scientific})로 쓰면 명확해집니다.
-              </p>
-            )}
-          </div>
+          </ResultBand>
 
           <div className={s.card}>
             <div className={s.cardLabel}><span>반올림</span><span className={s.cardHint}>자리수 선택</span></div>
@@ -204,15 +207,17 @@ function ErrorTab() {
             </div>
           </div>
           {unc ? (
-            <div className={`${s.card} ui-receipt`}>
-              <div className={s.cardLabel}><span>정리된 표현</span></div>
-              <div className={s.measureBig} role="status">{unc.fmt.valueStr} ± {unc.fmt.errorStr}</div>
-              <div className={s.resGrid} style={{ marginTop: 10 }}>
-                <Row name="상대불확도" val={pretty(unc.relPct / 100, 4)} />
-                <Row name="백분율 불확도" val={`${Number(unc.relPct.toPrecision(3))} %`} accent />
+            <ResultBand>
+              <div className={`${s.card} ui-receipt`}>
+                <div className={s.cardLabel}><span>정리된 표현</span></div>
+                <div className={s.measureBig} role="status">{unc.fmt.valueStr} ± {unc.fmt.errorStr}</div>
+                <div className={s.resGrid} style={{ marginTop: 10 }}>
+                  <Row name="상대불확도" val={pretty(unc.relPct / 100, 4)} />
+                  <Row name="백분율 불확도" val={`${Number(unc.relPct.toPrecision(3))} %`} accent />
+                </div>
+                <p className={s.note}>불확도는 보통 1~2개 유효숫자로 반올림하고, 측정값을 같은 소수 자리에 맞춥니다.</p>
               </div>
-              <p className={s.note}>불확도는 보통 1~2개 유효숫자로 반올림하고, 측정값을 같은 소수 자리에 맞춥니다.</p>
-            </div>
+            </ResultBand>
           ) : <div className={s.card}><p className={s.note}>0이 아닌 측정값과 불확도를 입력하세요.</p></div>}
         </>
       )}
@@ -297,20 +302,22 @@ function PropagateTab() {
       )}
 
       {res && fmt && fmtMax ? (
-        <div className={`${s.card} ui-receipt`}>
-          <div className={s.cardLabel}><span>전파 결과</span><span className={s.cardHint}>독립 오차 가정</span></div>
-          <div className={s.measureBig} role="status">{fmt.valueStr} ± {fmt.errorStr}</div>
-          <div className={s.resGrid} style={{ marginTop: 10 }}>
-            <Row name="표준 불확도 δR (제곱합)" val={pretty(res.errQuad, 3)} accent />
-            <Row name="상대 불확도" val={Number.isFinite(res.relPctQuad) ? `${Number(res.relPctQuad.toPrecision(3))} %` : '정의 불가 (결과값 0)'} />
-            <Row name="최대 오차 (단순 합·상한)" val={`± ${pretty(res.errMax, 3)}`} />
+        <ResultBand>
+          <div className={`${s.card} ui-receipt`}>
+            <div className={s.cardLabel}><span>전파 결과</span><span className={s.cardHint}>독립 오차 가정</span></div>
+            <div className={s.measureBig} role="status">{fmt.valueStr} ± {fmt.errorStr}</div>
+            <div className={s.resGrid} style={{ marginTop: 10 }}>
+              <Row name="표준 불확도 δR (제곱합)" val={pretty(res.errQuad, 3)} accent />
+              <Row name="상대 불확도" val={Number.isFinite(res.relPctQuad) ? `${Number(res.relPctQuad.toPrecision(3))} %` : '정의 불가 (결과값 0)'} />
+              <Row name="최대 오차 (단순 합·상한)" val={`± ${pretty(res.errMax, 3)}`} />
+            </div>
+            <p className={s.formula}>{res.formula}</p>
+            <p className={s.note}>
+              <strong>제곱합(quadrature)</strong>은 오차가 서로 독립인 무작위 오차일 때 표준 방법입니다.
+              <strong> 최대 오차</strong>는 모든 오차가 같은 방향으로 겹친 최악의 경우(상한)입니다.
+            </p>
           </div>
-          <p className={s.formula}>{res.formula}</p>
-          <p className={s.note}>
-            <strong>제곱합(quadrature)</strong>은 오차가 서로 독립인 무작위 오차일 때 표준 방법입니다.
-            <strong> 최대 오차</strong>는 모든 오차가 같은 방향으로 겹친 최악의 경우(상한)입니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.card}><p className={s.note}>값과 불확도를 입력하면 오차가 전파됩니다. (곱·나눗셈은 0이 아닌 값 필요)</p></div>
       )}

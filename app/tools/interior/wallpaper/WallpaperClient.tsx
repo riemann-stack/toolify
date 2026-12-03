@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import styles from './wallpaper.module.css'
 import { calcWallpaper, stripsPerRollOf, parseClamp, TRIM_M } from './wallpaperUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ID 카운터 (모듈 레벨 — render purity 유지) */
 let _wpIdCounter = 0
@@ -609,11 +610,13 @@ export default function WallpaperClient() {
       {/* ────────────── 탭 1 결과 ────────────── */}
       {tab === 'simple' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>필요한 벽지</p>
-            <p className={styles.heroNum}><RollingNumber value={String(t1.finalRolls)} /><span className={styles.heroUnit}>롤</span></p>
-            <p className={styles.heroSub}>{wp.name} 기준 (로스율 {lossPct}% 포함)</p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>필요한 벽지</p>
+              <p className={styles.heroNum}><RollingNumber value={String(t1.finalRolls)} /><span className={styles.heroUnit}>롤</span></p>
+              <p className={styles.heroSub}>{wp.name} 기준 (로스율 {lossPct}% 포함)</p>
+            </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>면적 Breakdown</span></div>

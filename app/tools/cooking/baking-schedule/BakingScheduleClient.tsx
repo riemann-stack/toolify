@@ -16,6 +16,7 @@ import {
   calcWaterTemp, seasonalWaterGuide,
   type ScheduleResult, type ScheduleStep, type SavedRecipe,
 } from './bakingUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'forward' | 'backward' | 'preset' | 'recipe'
 
@@ -553,31 +554,33 @@ function ForwardTab(p: CommonInputsProps) {
 
       {result && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroEmoji}>{result.preset.icon}</div>
-            <div className={s.heroTitle}>{result.preset.name}</div>
-            <div className={s.heroMeta}>
-              {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃ · {result.preset.difficulty}
-            </div>
-            <div className={s.heroTimes}>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>시작</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroEmoji}>{result.preset.icon}</div>
+              <div className={s.heroTitle}>{result.preset.name}</div>
+              <div className={s.heroMeta}>
+                {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃ · {result.preset.difficulty}
               </div>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>완성 예상</div>
-                <div className={s.heroTimeValue}>
-                  {fmtDateTimeKo(result.endTime)}
-                  {dayDiffLabel(result.startTime, result.endTime) && (
-                    <span className={s.heroDayLabel}>· {dayDiffLabel(result.startTime, result.endTime)}</span>
-                  )}
+              <div className={s.heroTimes}>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>시작</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+                </div>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>완성 예상</div>
+                  <div className={s.heroTimeValue}>
+                    {fmtDateTimeKo(result.endTime)}
+                    {dayDiffLabel(result.startTime, result.endTime) && (
+                      <span className={s.heroDayLabel}>· {dayDiffLabel(result.startTime, result.endTime)}</span>
+                    )}
+                  </div>
                 </div>
               </div>
+              <div className={s.heroTotal}>
+                총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
+              </div>
             </div>
-            <div className={s.heroTotal}>
-              총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           <SleepConflictBanner result={result} sleepStart={p.sleepStart} sleepEnd={p.sleepEnd} />
 
@@ -654,26 +657,28 @@ function BackwardTab(p: CommonInputsProps) {
 
       {result && (
         <>
-          <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
-            <div className={s.heroEmoji}>{result.preset.icon}</div>
-            <div className={s.heroTitle}>{result.preset.name}</div>
-            <div className={s.heroMeta}>
-              {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃
-            </div>
-            <div className={s.heroTimes}>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>⚠️ 시작해야 할 시간</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
+              <div className={s.heroEmoji}>{result.preset.icon}</div>
+              <div className={s.heroTitle}>{result.preset.name}</div>
+              <div className={s.heroMeta}>
+                {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃
               </div>
-              <div className={s.heroTimeBox}>
-                <div className={s.heroTimeLabel}>완성 (목표)</div>
-                <div className={s.heroTimeValue}>{fmtDateTimeKo(result.endTime)}</div>
+              <div className={s.heroTimes}>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>⚠️ 시작해야 할 시간</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
+                </div>
+                <div className={s.heroTimeBox}>
+                  <div className={s.heroTimeLabel}>완성 (목표)</div>
+                  <div className={s.heroTimeValue}>{fmtDateTimeKo(result.endTime)}</div>
+                </div>
+              </div>
+              <div className={s.heroTotal}>
+                총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
               </div>
             </div>
-            <div className={s.heroTotal}>
-              총 소요 <strong>{fmtDuration(result.totalMinutes)}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           {(isEarlyMorning || isLateNight) && (
             <div className={`${s.tempInfo} ${s.tempDanger}`} style={{ marginTop: 0 }}>

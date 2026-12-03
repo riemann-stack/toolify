@@ -14,6 +14,7 @@ import {
   calcMacros, checkSafety,
   loadBmrHistory, saveBmrHistory, newBmrId, BmrRecord,
 } from './bmrUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'bmr' | 'budget'
 type ActivityMode = 'simple' | 'detailed'
@@ -420,22 +421,24 @@ export default function BmrClient() {
 
           {bmr !== null && tdeeSimple !== null ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>BMR · 기초대사량</div>
-                <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-                  <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>BMR · 기초대사량</div>
+                  <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                    <RollingNumber value={fmt(bmr)} /><span className={styles.heroNumUnit}>kcal</span>
+                  </div>
+                  <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
+                  <div className={styles.heroSub2}>
+                    <RollingNumber value={fmt(tdeeSimple)} /><span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
+                  </div>
+                  <div className={styles.heroDesc}>
+                    {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
+                  </div>
+                  <div className={styles.heroDisclaimer}>
+                    💡 BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
+                  </div>
                 </div>
-                <div className={styles.heroSubLabel}>TDEE · 하루 총 소비</div>
-                <div className={styles.heroSub2}>
-                  <RollingNumber value={fmt(tdeeSimple)} /><span style={{ fontSize: '0.4em', marginLeft: 6 }}>kcal</span>
-                </div>
-                <div className={styles.heroDesc}>
-                  {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
-                </div>
-                <div className={styles.heroDisclaimer}>
-                  💡 BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
-                </div>
-              </div>
+              </ResultBand>
 
               {/* BMR vs TDEE 가로 막대 */}
               {tdeeBarSplit && (

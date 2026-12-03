@@ -9,6 +9,7 @@ import {
   fmtMinutes, fmtKrw, tempFactorOf, humidFactorOf, KRW_PER_KWH,
   type Priority,
 } from './laundryUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'combo' | 'target'
 
@@ -577,38 +578,40 @@ export default function LaundryDryClient() {
       </div>
 
       {/* ── 결과 ── */}
-      <div className={`${styles.hero} ui-receipt`}>
-        <div className={styles.heroLabel}>예상 건조 시간</div>
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>겉마름</div>
-            <div className={styles.heroNum}>{formatHours(result.surfaceDry)}</div>
-            <div className={styles.heroRange}>
-              {formatHours(result.surfaceDry * 0.85)}~{formatHours(result.surfaceDry * 1.15)}
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`}>
+          <div className={styles.heroLabel}>예상 건조 시간</div>
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>겉마름</div>
+              <div className={styles.heroNum}>{formatHours(result.surfaceDry)}</div>
+              <div className={styles.heroRange}>
+                {formatHours(result.surfaceDry * 0.85)}~{formatHours(result.surfaceDry * 1.15)}
+              </div>
+              {surfaceAt && anchorMs != null && (
+                <div className={styles.heroTime}>{formatFinishTime(surfaceAt, new Date(anchorMs))}까지</div>
+              )}
             </div>
-            {surfaceAt && anchorMs != null && (
-              <div className={styles.heroTime}>{formatFinishTime(surfaceAt, new Date(anchorMs))}까지</div>
-            )}
-          </div>
-          <div className={styles.heroDivider} aria-hidden />
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSubAccent}>완전 건조</div>
-            <div className={styles.heroNumMain}>{formatHours(result.dryHours)}</div>
-            <div className={styles.heroRange}>
-              {formatHours(result.minHours)}~{formatHours(result.maxHours)}
+            <div className={styles.heroDivider} aria-hidden />
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSubAccent}>완전 건조</div>
+              <div className={styles.heroNumMain}>{formatHours(result.dryHours)}</div>
+              <div className={styles.heroRange}>
+                {formatHours(result.minHours)}~{formatHours(result.maxHours)}
+              </div>
+              {finishAt && anchorMs != null && (
+                <div className={styles.heroTimeMain}>{formatFinishTime(finishAt, new Date(anchorMs))}까지</div>
+              )}
             </div>
-            {finishAt && anchorMs != null && (
-              <div className={styles.heroTimeMain}>{formatFinishTime(finishAt, new Date(anchorMs))}까지</div>
-            )}
           </div>
+          <div className={styles.speedBadge} style={{ color: speed.color, borderColor: speed.color + '55' }}>
+            현재 조건은 <strong>{speed.label}</strong>입니다
+          </div>
+          <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
+            완전 건조 예상 {formatHours(result.dryHours)}{finishAt && anchorMs != null ? `, ${formatFinishTime(finishAt, new Date(anchorMs))}까지` : ''} · {speed.label}
+          </span>
         </div>
-        <div className={styles.speedBadge} style={{ color: speed.color, borderColor: speed.color + '55' }}>
-          현재 조건은 <strong>{speed.label}</strong>입니다
-        </div>
-        <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
-          완전 건조 예상 {formatHours(result.dryHours)}{finishAt && anchorMs != null ? `, ${formatFinishTime(finishAt, new Date(anchorMs))}까지` : ''} · {speed.label}
-        </span>
-      </div>
+      </ResultBand>
 
       {/* 타임라인 */}
       <div className={styles.card}>

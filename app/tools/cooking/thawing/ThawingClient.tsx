@@ -14,6 +14,7 @@ import {
   type FoodKey,
   type Method,
 } from './thawingUtils'
+import ResultBand from '@/components/ResultBand'
 
 type FrozenState = 'full' | 'partial'
 type InitialTemp = 'fridge' | 'room' | 'hot'
@@ -396,25 +397,27 @@ function ThawTab() {
 
       {/* 히어로 */}
       {fridgeHours > 0 && (
-        <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
-          <div className={s.heroTop}>
-            <div>
-              <div className={s.heroLabel}>선택한 방법</div>
-              <div className={s.heroMethod}>{selected.icon} {selected.name}</div>
+        <ResultBand>
+          <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
+            <div className={s.heroTop}>
+              <div>
+                <div className={s.heroLabel}>선택한 방법</div>
+                <div className={s.heroMethod}>{selected.icon} {selected.name}</div>
+              </div>
+              <span className={`${s.safetyBadge} ${selected.safety.cls}`}>{selected.safety.label}</span>
             </div>
-            <span className={`${s.safetyBadge} ${selected.safety.cls}`}>{selected.safety.label}</span>
+            {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
+            <div role="status">
+              <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
+              <span className={s.heroUnit}>{selected.time.sub}</span>
+            </div>
+            <div className={s.heroSub}>{selected.warning}</div>
+            <div className={s.etaBox}>
+              <span className={s.etaLabel}>지금 시작하면 완료</span>
+              <span className={s.etaTime}>{now ? addMinutesToNow(selected.totalMin, now) : '—'}</span>
+            </div>
           </div>
-          {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
-          <div role="status">
-            <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
-            <span className={s.heroUnit}>{selected.time.sub}</span>
-          </div>
-          <div className={s.heroSub}>{selected.warning}</div>
-          <div className={s.etaBox}>
-            <span className={s.etaLabel}>지금 시작하면 완료</span>
-            <span className={s.etaTime}>{now ? addMinutesToNow(selected.totalMin, now) : '—'}</span>
-          </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* ★ 빠른 위험 경고 (NEW) */}

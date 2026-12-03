@@ -4,6 +4,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './installment.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 유틸
@@ -556,28 +557,30 @@ export default function CardInstallmentClient() {
           {/* HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
           <div role="status">
           {parseComma(amount) > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>{installType === 'free' ? '월 납부액' : '월 납부액 (1회차)'}</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(Math.round(calc.monthlyPayment))} /></span>
-                <span className={s.heroUnit}>원</span>
-              </div>
-              <p className={s.heroSub}>
-                {fmtKRW(parseComma(amount))} / {effMonths}개월 /
-                {' '}<span className={s.heroSubAccent}>
-                  {installType === 'free' ? '무이자' : installType === 'partial' ? (() => { const pm = Math.min(effMonths, Math.max(0, Math.floor(parseComma(payMonths)))); return pm > 0 ? `부분 무이자 (1~${pm}회차 고객부담)` : '부분 무이자 (고객부담 회차 없음)' })() : `연 ${pctIn(rate, 50)}%`}
-                </span>
-              </p>
-              {installType !== 'free' && calc.totalInterest > 0 && (
-                <p className={s.heroSub}>잔액이 줄면서 수수료도 줄어 마지막 회차는 {fmtKRW(calc.lastPayment)}입니다.</p>
-              )}
-              {calc.totalInterest > 0 && (
-                <p className={s.heroInterest}>
-                  +{fmtKRW(calc.totalInterest)}
-                  <small>총 이자 (원금 대비 {((calc.totalInterest / parseComma(amount)) * 100).toFixed(1)}%)</small>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>{installType === 'free' ? '월 납부액' : '월 납부액 (1회차)'}</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(Math.round(calc.monthlyPayment))} /></span>
+                  <span className={s.heroUnit}>원</span>
+                </div>
+                <p className={s.heroSub}>
+                  {fmtKRW(parseComma(amount))} / {effMonths}개월 /
+                  {' '}<span className={s.heroSubAccent}>
+                    {installType === 'free' ? '무이자' : installType === 'partial' ? (() => { const pm = Math.min(effMonths, Math.max(0, Math.floor(parseComma(payMonths)))); return pm > 0 ? `부분 무이자 (1~${pm}회차 고객부담)` : '부분 무이자 (고객부담 회차 없음)' })() : `연 ${pctIn(rate, 50)}%`}
+                  </span>
                 </p>
-              )}
-            </div>
+                {installType !== 'free' && calc.totalInterest > 0 && (
+                  <p className={s.heroSub}>잔액이 줄면서 수수료도 줄어 마지막 회차는 {fmtKRW(calc.lastPayment)}입니다.</p>
+                )}
+                {calc.totalInterest > 0 && (
+                  <p className={s.heroInterest}>
+                    +{fmtKRW(calc.totalInterest)}
+                    <small>총 이자 (원금 대비 {((calc.totalInterest / parseComma(amount)) * 100).toFixed(1)}%)</small>
+                  </p>
+                )}
+              </div>
+            </ResultBand>
           )}
           </div>
 

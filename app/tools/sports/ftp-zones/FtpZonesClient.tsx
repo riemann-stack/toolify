@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { TEST_METHODS, calcFtp, fmtWkg } from './ftpZonesData'
 import s from './ftp-zones.module.css'
+import ResultBand from '@/components/ResultBand'
 
 export default function FtpZonesClient() {
   const [methodId, setMethodId] = useState('t20')
@@ -63,39 +64,41 @@ export default function FtpZonesClient() {
 
       {/* 결과 */}
       {result ? (
-        <div className={`${s.resultCard} ui-receipt`} role="status">
-          <p className={s.resultLabel}>추정 FTP (기능적 역치 파워)</p>
-          <p className={s.hero}><RollingNumber value={fmt(result.ftp)} /><span className={s.heroUnit}>W</span></p>
-          {result.wkg !== null && (
-            <p className={s.resultSub}>
-              <strong>{fmtWkg(result.wkg)} W/kg</strong> · {result.grade}
-            </p>
-          )}
-
-          {result.zwift && (
-            <div className={s.zwiftBox} style={{ borderColor: result.zwift.color }}>
-              <span className={s.zwiftLabel}>즈위프트 레이스 카테고리</span>
-              <span className={s.zwiftCat} style={{ color: result.zwift.color }}>{result.zwift.cat}</span>
-              <span className={s.zwiftNote}>W/kg·절대 와트 기준 참고값</span>
-            </div>
-          )}
-
-          {/* 파워존 표 */}
-          <div className={s.zoneList}>
-            {result.zones.map((zn) => (
-              <div key={zn.z} className={s.zoneRow}>
-                <span className={s.zoneTag}>{zn.z}</span>
-                <div className={s.zoneBody}>
-                  <span className={s.zoneName}>{zn.name}</span>
-                  <span className={s.zoneDesc}>{zn.desc}</span>
-                </div>
-                <span className={s.zoneWatt}>
-                  {fmt(zn.loW)}{zn.hiW !== null ? `~${fmt(zn.hiW)}` : '+'}<small>W</small>
-                </span>
+        <ResultBand>
+          <div className={`${s.resultCard} ui-receipt`} role="status">
+            <p className={s.resultLabel}>추정 FTP (기능적 역치 파워)</p>
+            <p className={s.hero}><RollingNumber value={fmt(result.ftp)} /><span className={s.heroUnit}>W</span></p>
+            {result.wkg !== null && (
+              <p className={s.resultSub}>
+                <strong>{fmtWkg(result.wkg)} W/kg</strong> · {result.grade}
+              </p>
+            )}
+  
+            {result.zwift && (
+              <div className={s.zwiftBox} style={{ borderColor: result.zwift.color }}>
+                <span className={s.zwiftLabel}>즈위프트 레이스 카테고리</span>
+                <span className={s.zwiftCat} style={{ color: result.zwift.color }}>{result.zwift.cat}</span>
+                <span className={s.zwiftNote}>W/kg·절대 와트 기준 참고값</span>
               </div>
-            ))}
+            )}
+  
+            {/* 파워존 표 */}
+            <div className={s.zoneList}>
+              {result.zones.map((zn) => (
+                <div key={zn.z} className={s.zoneRow}>
+                  <span className={s.zoneTag}>{zn.z}</span>
+                  <div className={s.zoneBody}>
+                    <span className={s.zoneName}>{zn.name}</span>
+                    <span className={s.zoneDesc}>{zn.desc}</span>
+                  </div>
+                  <span className={s.zoneWatt}>
+                    {fmt(zn.loW)}{zn.hiW !== null ? `~${fmt(zn.hiW)}` : '+'}<small>W</small>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.card} role="status">
           <p className={s.emptyNote}>측정값을 입력하면 FTP와 7단계 파워존, W/kg 등급을 계산합니다.</p>

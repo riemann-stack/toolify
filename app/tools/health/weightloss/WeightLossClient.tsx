@@ -11,6 +11,7 @@ import {
   splitDietExercise, exerciseTimeFor, calcMacros,
   bmiCategoryName, todayISO, formatDateKo, addDays,
 } from './weightLossUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'plan' | 'split' | 'date'
 
@@ -333,23 +334,25 @@ export default function WeightLossClient() {
           </div>
 
           {/* 히어로 */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>감량 계획</div>
-            <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
-              <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
-              <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
-              <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>감량 계획</div>
+              <div className={styles.heroNum} style={{ color: 'var(--accent)' }}>
+                <RollingNumber value={fmt1(plan.totalLossKg)} /><span className={styles.heroNumUnit}>kg</span>
+                <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>·</span>
+                <RollingNumber value={String(plan.weeksRequired)} /><span className={styles.heroNumUnit}>주</span>
+              </div>
+              <div className={styles.heroSub}>
+                주당 {fmt1(plan.weeklyLossKg)}kg · 하루 적자 {fmt(plan.dailyDeficit)}kcal · 목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일
+              </div>
+              <div className={styles.heroDate}>종료일: {formatDateKo(plan.endDate)}</div>
+              <div style={{ marginTop: 12 }}>
+                <span className={`${styles.severityBadge} ${SEVERITY_CLASS[plan.safety.severity]}`}>
+                  {SEVERITY_LABEL[plan.safety.severity]}
+                </span>
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              주당 {fmt1(plan.weeklyLossKg)}kg · 하루 적자 {fmt(plan.dailyDeficit)}kcal · 목표 섭취 {fmt(plan.targetDailyCalories)}kcal/일
-            </div>
-            <div className={styles.heroDate}>종료일: {formatDateKo(plan.endDate)}</div>
-            <div style={{ marginTop: 12 }}>
-              <span className={`${styles.severityBadge} ${SEVERITY_CLASS[plan.safety.severity]}`}>
-                {SEVERITY_LABEL[plan.safety.severity]}
-              </span>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* BMI 체크 */}
           <div className={styles.card}>

@@ -12,6 +12,7 @@ import {
   computeAmounts, UNIT_TO_ML, UNIT_LABELS,
   type MixModel, type PaletteId, type VolumeUnit,
 } from './paintMixUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'mix' | 'volume' | 'match' | 'recipe'
 
@@ -250,18 +251,20 @@ export default function PaintMixClient() {
           </div>
 
           {/* 영웅 결과 카드 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div className={s.previewBox} style={{ background: mixedHex }} />
-            <div className={s.heroContent}>
-              <p className={s.heroLabel}>혼합 결과</p>
-              <p className={s.heroHex}>{mixedHex}</p>
-              <p className={s.heroSub}>
-                가장 가까운 전문가 색: <strong style={{ color: inkFor(closestPro.color.hex) }}>
-                  {closestPro.color.name}
-                </strong> (ΔE {closestPro.deltaE.toFixed(1)})
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div className={s.previewBox} style={{ background: mixedHex }} />
+              <div className={s.heroContent}>
+                <p className={s.heroLabel}>혼합 결과</p>
+                <p className={s.heroHex}>{mixedHex}</p>
+                <p className={s.heroSub}>
+                  가장 가까운 전문가 색: <strong style={{ color: inkFor(closestPro.color.hex) }}>
+                    {closestPro.color.name}
+                  </strong> (ΔE {closestPro.deltaE.toFixed(1)})
+                </p>
+              </div>
             </div>
-          </div>
+          </ResultBand>
 
           {/* 색공간 표 */}
           <div className={s.card}>
@@ -334,18 +337,20 @@ export default function PaintMixClient() {
           </div>
 
           {/* 분량 표 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div className={s.previewBox} style={{ background: mixedHex }} />
-            <div className={s.heroContent}>
-              <p className={s.heroLabel}>보정 후 총 사용량</p>
-              <p className={s.heroHex}>
-                <span className={s.heroBig}><RollingNumber value={(totalAmount * pigmentScale).toLocaleString('ko-KR', { maximumFractionDigits: 1 })} /></span> {UNIT_LABELS[unit]}
-              </p>
-              <p className={s.heroSub}>
-                혼합 결과 <strong style={{ color: inkFor(mixedHex) }}>{mixedHex}</strong> · {slots.length}색 혼합
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div className={s.previewBox} style={{ background: mixedHex }} />
+              <div className={s.heroContent}>
+                <p className={s.heroLabel}>보정 후 총 사용량</p>
+                <p className={s.heroHex}>
+                  <span className={s.heroBig}><RollingNumber value={(totalAmount * pigmentScale).toLocaleString('ko-KR', { maximumFractionDigits: 1 })} /></span> {UNIT_LABELS[unit]}
+                </p>
+                <p className={s.heroSub}>
+                  혼합 결과 <strong style={{ color: inkFor(mixedHex) }}>{mixedHex}</strong> · {slots.length}색 혼합
+                </p>
+              </div>
             </div>
-          </div>
+          </ResultBand>
 
           <div className={s.card}>
             <span className={s.cardLabel}>색별 분량</span>

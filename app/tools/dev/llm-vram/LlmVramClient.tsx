@@ -9,6 +9,7 @@ import {
   type KvTypeId, type ModelSpec, type FitLevel,
 } from './llmVramData'
 import s from './llm-vram.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const fmtGB = (n: number, d = 1) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
 const fmtCtx = (c: number) => (c >= 1024 ? `${Math.round(c / 1024)}K` : String(c))
@@ -160,34 +161,36 @@ export default function LlmVramClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{model.name} · {quant.id} · {fmtCtx(effCtx)} 컨텍스트</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={fmtGB(result.totalGB)} /><span className={s.heroUnit}>GB</span>
-            </p>
-            <p className={s.resultSub}>
-              가중치 {fmtGB(result.weightsGB)} + KV 캐시 {fmtGB(result.kvGB)} + 오버헤드 약 {fmtGB(result.overheadGB)}GB
-            </p>
-            <div className={s.stack} aria-hidden>
-              <div className={s.stackSeg} style={{ width: `${pct(result.weightsGB)}%`, background: 'var(--accent)' }} />
-              <div className={s.stackSeg} style={{ width: `${pct(result.kvGB)}%`, background: 'var(--cat-health)' }} />
-              <div className={s.stackSeg} style={{ width: `${pct(result.overheadGB)}%`, background: 'var(--border-hover)' }} />
-            </div>
-            <div className={s.legend}>
-              <span><i className={s.dot} style={{ background: 'var(--accent)' }} />가중치</span>
-              <span><i className={s.dot} style={{ background: 'var(--cat-health)' }} />KV 캐시</span>
-              <span><i className={s.dot} style={{ background: 'var(--border-hover)' }} />오버헤드(관행)</span>
-            </div>
-            {model.swa && (
-              <p className={s.swaNote}>Gemma 3는 슬라이딩 윈도 어텐션이라 KV 캐시가 일반 공식보다 훨씬 작게 계산됐어요 (llama.cpp iSWA 기준).</p>
-            )}
-          </>
-        ) : (
-          <p className={s.emptyNote}>모델 스펙을 입력하면 필요 VRAM을 계산해요.</p>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{model.name} · {quant.id} · {fmtCtx(effCtx)} 컨텍스트</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={fmtGB(result.totalGB)} /><span className={s.heroUnit}>GB</span>
+              </p>
+              <p className={s.resultSub}>
+                가중치 {fmtGB(result.weightsGB)} + KV 캐시 {fmtGB(result.kvGB)} + 오버헤드 약 {fmtGB(result.overheadGB)}GB
+              </p>
+              <div className={s.stack} aria-hidden>
+                <div className={s.stackSeg} style={{ width: `${pct(result.weightsGB)}%`, background: 'var(--accent)' }} />
+                <div className={s.stackSeg} style={{ width: `${pct(result.kvGB)}%`, background: 'var(--cat-health)' }} />
+                <div className={s.stackSeg} style={{ width: `${pct(result.overheadGB)}%`, background: 'var(--border-hover)' }} />
+              </div>
+              <div className={s.legend}>
+                <span><i className={s.dot} style={{ background: 'var(--accent)' }} />가중치</span>
+                <span><i className={s.dot} style={{ background: 'var(--cat-health)' }} />KV 캐시</span>
+                <span><i className={s.dot} style={{ background: 'var(--border-hover)' }} />오버헤드(관행)</span>
+              </div>
+              {model.swa && (
+                <p className={s.swaNote}>Gemma 3는 슬라이딩 윈도 어텐션이라 KV 캐시가 일반 공식보다 훨씬 작게 계산됐어요 (llama.cpp iSWA 기준).</p>
+              )}
+            </>
+          ) : (
+            <p className={s.emptyNote}>모델 스펙을 입력하면 필요 VRAM을 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* GPU 판정 */}
       <div className={s.card}>

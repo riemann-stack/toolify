@@ -15,6 +15,7 @@ import {
 } from '@/lib/krPropertyTax'
 import RollingNumber from '@/components/RollingNumber'
 import s from './propertyHoldingTax.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:property-holding-tax:inputs-v1'
 
@@ -423,28 +424,30 @@ export default function PropertyHoldingTaxClient() {
         </div>
       ) : (
         <>
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>연간 총 보유세 (재산세 + 종합부동산세, 추정)</p>
-            <p className={s.heroValue} role="status">
-              <RollingNumber value={fmtWon(r.total)} wrap />
-              <span className={s.heroUnit}>원</span>
-            </p>
-            <div className={s.badges}>
-              <span className={s.badge}>공정시장가액비율 <strong>{pct(p.fmvRatio)}</strong></span>
-              <span className={s.badge}>종부세 FMV <strong>{pct(COMP_FMV_RATIO)}</strong></span>
-              <span className={`${s.badge} ${p.specialRate ? s.badgeSpecial : ''}`}>
-                {p.specialRate ? '재산세 특례세율' : '재산세 표준세율'}
-              </span>
-              {houses >= 3 && c.taxable && <span className={`${s.badge} ${s.badgeSpecial}`}>종부세 중과세율</span>}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`}>
+              <p className={s.heroLabel}>연간 총 보유세 (재산세 + 종합부동산세, 추정)</p>
+              <p className={s.heroValue} role="status">
+                <RollingNumber value={fmtWon(r.total)} wrap />
+                <span className={s.heroUnit}>원</span>
+              </p>
+              <div className={s.badges}>
+                <span className={s.badge}>공정시장가액비율 <strong>{pct(p.fmvRatio)}</strong></span>
+                <span className={s.badge}>종부세 FMV <strong>{pct(COMP_FMV_RATIO)}</strong></span>
+                <span className={`${s.badge} ${p.specialRate ? s.badgeSpecial : ''}`}>
+                  {p.specialRate ? '재산세 특례세율' : '재산세 표준세율'}
+                </span>
+                {houses >= 3 && c.taxable && <span className={`${s.badge} ${s.badgeSpecial}`}>종부세 중과세율</span>}
+              </div>
+              <div className={s.subline}>
+                <span>월 환산 <strong>{fmtWon(r.monthly)}원</strong></span>
+                <span>공시가 대비 실효세율 <strong>{pct(r.effectiveRate)}</strong></span>
+              </div>
+              <button type="button" className={s.copyBtn} onClick={onCopy}>
+                {copied ? '복사됨' : '결과 요약 복사'}
+              </button>
             </div>
-            <div className={s.subline}>
-              <span>월 환산 <strong>{fmtWon(r.monthly)}원</strong></span>
-              <span>공시가 대비 실효세율 <strong>{pct(r.effectiveRate)}</strong></span>
-            </div>
-            <button type="button" className={s.copyBtn} onClick={onCopy}>
-              {copied ? '복사됨' : '결과 요약 복사'}
-            </button>
-          </div>
+          </ResultBand>
 
           {/* ── 두 세금 합계 요약 ── */}
           <div className={s.card}>

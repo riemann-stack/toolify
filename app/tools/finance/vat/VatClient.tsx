@@ -21,6 +21,7 @@ import {
   type RoundUnit,
   type QuoteItem,
 } from './vatUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'quote' | 'net' | 'invoice' | 'gs'
 
@@ -270,20 +271,22 @@ export default function VatClient() {
 
           {mainResult ? (
             <>
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
-                <div className={styles.resultBreakdown}>
-                  <div className={styles.breakdownRow}>
-                    <span>공급가액</span>
-                    <span>{formatKRW(mainResult.supplyAmount)}원</span>
-                  </div>
-                  <div className={styles.breakdownRow}>
-                    <span>부가세 ({rateN}%)</span>
-                    <span className={styles.vatValue}>{formatKRW(mainResult.vat)}원</span>
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>합계 금액 (공급대가)</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}><RollingNumber value={formatKRW(mainResult.total)} wrap />원</div>
+                  <div className={styles.resultBreakdown}>
+                    <div className={styles.breakdownRow}>
+                      <span>공급가액</span>
+                      <span>{formatKRW(mainResult.supplyAmount)}원</span>
+                    </div>
+                    <div className={styles.breakdownRow}>
+                      <span>부가세 ({rateN}%)</span>
+                      <span className={styles.vatValue}>{formatKRW(mainResult.vat)}원</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ResultBand>
 
               {mode === 'remove' && (
                 <div className={styles.formulaBox}>
@@ -754,18 +757,20 @@ export default function VatClient() {
 
           {gsResult && (
             <>
-              <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>결과</div>
-                <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
-                  {gsResult.recommendation}
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroPurple} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>결과</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumPurple}`} style={{ fontSize: 'clamp(20px, 4vw, 28px)', lineHeight: 1.3 }}>
+                    {gsResult.recommendation}
+                  </div>
+                  {gsResult.tone === 'simplified' && (
+                    <div className={styles.heroSub}>간이과세 납부세액 {formatKRW(gsResult.simplified.vatPayable)}원 vs 일반 {formatKRW(gsResult.general.vatPayable)}원</div>
+                  )}
+                  {gsResult.tone === 'general' && (
+                    <div className={styles.heroSub}>일반과세 납부세액 {formatKRW(gsResult.general.vatPayable)}원 vs 간이 {formatKRW(gsResult.simplified.vatPayable)}원</div>
+                  )}
                 </div>
-                {gsResult.tone === 'simplified' && (
-                  <div className={styles.heroSub}>간이과세 납부세액 {formatKRW(gsResult.simplified.vatPayable)}원 vs 일반 {formatKRW(gsResult.general.vatPayable)}원</div>
-                )}
-                {gsResult.tone === 'general' && (
-                  <div className={styles.heroSub}>일반과세 납부세액 {formatKRW(gsResult.general.vatPayable)}원 vs 간이 {formatKRW(gsResult.simplified.vatPayable)}원</div>
-                )}
-              </div>
+              </ResultBand>
 
               <div className={styles.gsCompareGrid}>
                 <div className={`${styles.gsCard} ${gsResult.tone === 'general' || gsResult.tone === 'unavailable' ? styles.gsCardWinner : ''}`}>

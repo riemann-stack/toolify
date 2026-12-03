@@ -12,6 +12,7 @@ import {
   WALL_LABEL, FLOOR_LABEL, CEIL_LABEL,
   type WallMat, type FloorMat, type CeilMat,
 } from './soundData'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'thunder' | 'arrival' | 'vs' | 'echo'
 const TAB_DEFS: { id: TabId; label: string }[] = [
@@ -246,17 +247,19 @@ export default function SoundSpeedClient() {
           </div>
 
           {/* HERO — "안전 등급"은 표시하지 않는다: 천둥이 들리면 거리 무관 위험권(NWS) */}
-          <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
-            <p className={s.heroLead}>번개와의 거리 (참고용)</p>
-            <div>
-              <span className={s.heroNum}><RollingNumber value={thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)} /></span>
-              <span className={s.heroUnit}>{thunderResult.distKm < 1 ? 'm' : 'km'}</span>
+          <ResultBand>
+            <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
+              <p className={s.heroLead}>번개와의 거리 (참고용)</p>
+              <div>
+                <span className={s.heroNum}><RollingNumber value={thunderResult.distKm < 1 ? thunderResult.distM.toFixed(0) : thunderResult.distKm.toFixed(2)} /></span>
+                <span className={s.heroUnit}>{thunderResult.distKm < 1 ? 'm' : 'km'}</span>
+              </div>
+              <p className={s.heroSub}>
+                <strong>{thunderSec}초</strong> × <strong>{soundSpeed.toFixed(1)}m/s</strong> ({tempC}°C 음속) =
+                {' '}<strong>{thunderResult.distM.toFixed(0)}m</strong>
+              </p>
             </div>
-            <p className={s.heroSub}>
-              <strong>{thunderSec}초</strong> × <strong>{soundSpeed.toFixed(1)}m/s</strong> ({tempC}°C 음속) =
-              {' '}<strong>{thunderResult.distM.toFixed(0)}m</strong>
-            </p>
-          </div>
+          </ResultBand>
 
           {/* 낙뢰 안전 안내 — 거리와 무관하게 동일 */}
           <div className={s.safetyNote}>
@@ -616,17 +619,19 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
-                <p className={s.heroLead}>에코 지연 시간</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={echoSimple.delayMs.toFixed(0)} /></span>
-                  <span className={s.heroUnit}>ms</span>
+              <ResultBand>
+                <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
+                  <p className={s.heroLead}>에코 지연 시간</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={echoSimple.delayMs.toFixed(0)} /></span>
+                    <span className={s.heroUnit}>ms</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    왕복 <strong>{wallM * 2}m</strong> ÷ <strong>{soundSpeed.toFixed(1)}m/s</strong> =
+                    {' '}<strong>{echoSimple.delayS.toFixed(3)}초</strong>
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  왕복 <strong>{wallM * 2}m</strong> ÷ <strong>{soundSpeed.toFixed(1)}m/s</strong> =
-                  {' '}<strong>{echoSimple.delayS.toFixed(3)}초</strong>
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.echoLevels}>
                 {[
@@ -717,18 +722,20 @@ export default function SoundSpeedClient() {
                 </div>
               </div>
 
-              <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
-                <p className={s.heroLead}>잔향 시간 RT60 (간이 추정)</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={rt60Result.rt60.toFixed(2)} /></span>
-                  <span className={s.heroUnit}>초</span>
+              <ResultBand>
+                <div role="status" className={`${s.hero} ${s.heroNeutral} ui-receipt`}>
+                  <p className={s.heroLead}>잔향 시간 RT60 (간이 추정)</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={rt60Result.rt60.toFixed(2)} /></span>
+                    <span className={s.heroUnit}>초</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    부피 <strong>{rt60Result.V.toFixed(0)}m³</strong> · 등가 흡음면적 <strong>{rt60Result.A.toFixed(1)}m²(sabin)</strong>
+                    <br />
+                    Sabine 공식: <strong>RT60 = 0.161 × V / A</strong>
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  부피 <strong>{rt60Result.V.toFixed(0)}m³</strong> · 등가 흡음면적 <strong>{rt60Result.A.toFixed(1)}m²(sabin)</strong>
-                  <br />
-                  Sabine 공식: <strong>RT60 = 0.161 × V / A</strong>
-                </p>
-              </div>
+              </ResultBand>
 
               <div className={s.rt60Card}>
                 <p className={s.rt60Title}>일반 공간 RT60 전형값</p>

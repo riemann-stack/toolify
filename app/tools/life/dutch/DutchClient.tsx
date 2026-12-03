@@ -15,6 +15,7 @@ import {
   parseAmount, fmtAmount, newId,
   loadHistory, saveHistory, SavedSplit,
 } from './dutchUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* 인원 조절 — +/− 버튼 + 직접 입력 */
 function Stepper({ value, onChange, min = 1, max = 50, color, ariaLabel = '값' }: {
@@ -418,18 +419,20 @@ export default function DutchClient() {
 
           {simpleResult ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.heroLabel}>1인당</div>
-                <div className={styles.heroNum}>
-                  <RollingNumber value={sRemainder === 'split-1won'
-                    && Math.min(...simpleResult.individualAmounts) !== Math.max(...simpleResult.individualAmounts)
-                    ? `${fmt(Math.min(...simpleResult.individualAmounts))}~${fmt(Math.max(...simpleResult.individualAmounts))}`
-                    : fmt(simpleResult.perPerson)} /><span className={styles.heroNumUnit}>원</span>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
+                  <div className={styles.heroLabel}>1인당</div>
+                  <div className={styles.heroNum}>
+                    <RollingNumber value={sRemainder === 'split-1won'
+                      && Math.min(...simpleResult.individualAmounts) !== Math.max(...simpleResult.individualAmounts)
+                      ? `${fmt(Math.min(...simpleResult.individualAmounts))}~${fmt(Math.max(...simpleResult.individualAmounts))}`
+                      : fmt(simpleResult.perPerson)} /><span className={styles.heroNumUnit}>원</span>
+                  </div>
+                  <div className={styles.heroSub}>
+                    총 {fmt(simpleResult.totalCollected)}원 걷힘 · {simpleRemainderNote}
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  총 {fmt(simpleResult.totalCollected)}원 걷힘 · {simpleRemainderNote}
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <label className={styles.cardLabel}>상세</label>
@@ -514,26 +517,28 @@ export default function DutchClient() {
 
           {drinkResult ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.heroLabel}>1인당 (음주 여부별)</div>
-                <div className={styles.heroDual}>
-                  <div className={styles.heroDualBox}>
-                    <div className={styles.heroDualLabel}>🚫 비음주 ({drinkResult.nonDrinkers}명)</div>
-                    <div className={`${styles.heroDualValue} ${styles.heroDualValueNon}`}>
-                      <RollingNumber value={fmt(drinkResult.nonDrinkerAmount)} />원
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
+                  <div className={styles.heroLabel}>1인당 (음주 여부별)</div>
+                  <div className={styles.heroDual}>
+                    <div className={styles.heroDualBox}>
+                      <div className={styles.heroDualLabel}>🚫 비음주 ({drinkResult.nonDrinkers}명)</div>
+                      <div className={`${styles.heroDualValue} ${styles.heroDualValueNon}`}>
+                        <RollingNumber value={fmt(drinkResult.nonDrinkerAmount)} />원
+                      </div>
+                    </div>
+                    <div className={styles.heroDualBox}>
+                      <div className={styles.heroDualLabel}>🍺 음주 ({dDrinkers}명)</div>
+                      <div className={`${styles.heroDualValue} ${styles.heroDualValueDrink}`}>
+                        <RollingNumber value={fmt(drinkResult.drinkerAmount)} />원
+                      </div>
                     </div>
                   </div>
-                  <div className={styles.heroDualBox}>
-                    <div className={styles.heroDualLabel}>🍺 음주 ({dDrinkers}명)</div>
-                    <div className={`${styles.heroDualValue} ${styles.heroDualValueDrink}`}>
-                      <RollingNumber value={fmt(drinkResult.drinkerAmount)} />원
-                    </div>
+                  <div className={styles.heroSub}>
+                    음주자가 1인당 <strong style={{ color: 'var(--orange-600)' }}>{fmt(drinkResult.drinkerAmount - drinkResult.nonDrinkerAmount)}원</strong> 더 부담
                   </div>
                 </div>
-                <div className={styles.heroSub}>
-                  음주자가 1인당 <strong style={{ color: 'var(--orange-600)' }}>{fmt(drinkResult.drinkerAmount - drinkResult.nonDrinkerAmount)}원</strong> 더 부담
-                </div>
-              </div>
+              </ResultBand>
 
               {parseAmount(dDrink) > parseAmount(dTotal) && (
                 <div className={styles.warnBox}>
@@ -675,18 +680,20 @@ export default function DutchClient() {
 
           {personResult.rows.some(r => r.total > 0) ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.heroLabel}>전체 정산 금액</div>
-                <div className={styles.heroNum}>
-                  <RollingNumber value={fmt(personResult.grandTotal)} /><span className={styles.heroNumUnit}>원</span>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
+                  <div className={styles.heroLabel}>전체 정산 금액</div>
+                  <div className={styles.heroNum}>
+                    <RollingNumber value={fmt(personResult.grandTotal)} /><span className={styles.heroNumUnit}>원</span>
+                  </div>
+                  <div className={styles.heroSub}>
+                    {participants.length}명 · 개인별 차등
+                    {Math.round(personResult.grandTotal - personResult.grandTotalRaw) !== 0 && (
+                      <> · 반올림 {personResult.grandTotal - personResult.grandTotalRaw > 0 ? '+' : '−'}{fmt(Math.abs(personResult.grandTotal - personResult.grandTotalRaw))}원</>
+                    )}
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  {participants.length}명 · 개인별 차등
-                  {Math.round(personResult.grandTotal - personResult.grandTotalRaw) !== 0 && (
-                    <> · 반올림 {personResult.grandTotal - personResult.grandTotalRaw > 0 ? '+' : '−'}{fmt(Math.abs(personResult.grandTotal - personResult.grandTotalRaw))}원</>
-                  )}
-                </div>
-              </div>
+              </ResultBand>
 
               {parseAmount(sharedDrinks) > 0 && participants.every(p => !p.drinker) && (
                 <div className={styles.warnBox}>
@@ -800,16 +807,18 @@ export default function DutchClient() {
 
           {prepaidResult.totalPaid > 0 ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
-                <div className={styles.heroLabel}>{prepaidResult.minimal ? '최소 송금 횟수' : '필요 송금 횟수 (근사)'}</div>
-                <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
-                  <RollingNumber value={String(prepaidResult.transferCount)} /><span className={styles.heroNumUnit}>건</span>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status" aria-live="polite">
+                  <div className={styles.heroLabel}>{prepaidResult.minimal ? '최소 송금 횟수' : '필요 송금 횟수 (근사)'}</div>
+                  <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
+                    <RollingNumber value={String(prepaidResult.transferCount)} /><span className={styles.heroNumUnit}>건</span>
+                  </div>
+                  <div className={styles.heroSub}>
+                    총 결제 {fmt(prepaidResult.totalPaid)}원 · 총 부담 {fmt(prepaidResult.totalShare)}원
+                    {!prepaidResult.minimal && prepaidResult.isBalanced && <> · 참가자가 많아 최소에 가까운 근사값</>}
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  총 결제 {fmt(prepaidResult.totalPaid)}원 · 총 부담 {fmt(prepaidResult.totalShare)}원
-                  {!prepaidResult.minimal && prepaidResult.isBalanced && <> · 참가자가 많아 최소에 가까운 근사값</>}
-                </div>
-              </div>
+              </ResultBand>
 
               {!prepaidResult.isBalanced && (
                 <div className={styles.warnBox}>

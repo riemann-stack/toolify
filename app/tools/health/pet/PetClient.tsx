@@ -8,6 +8,7 @@ import {
   calculateAll, BodyEvaluation, LifeProgress,
   DOG_BREEDS, DOG_SIZE_GROUPS, sizeOfBreed,
 } from './petUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─── 타입 ───────────────────────────────────────────────────────────────────
 
@@ -285,18 +286,20 @@ function DogTab() {
       </div>
 
       {/* 결과 */}
-      <div className={`${styles.heroCard} ui-receipt`} role="status">
-        <div className={styles.heroLeft}>
-          <div className={styles.heroTop}>
-            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
-            <span className={styles.heroUnit}>세</span>
+      <ResultBand>
+        <div className={`${styles.heroCard} ui-receipt`} role="status">
+          <div className={styles.heroLeft}>
+            <div className={styles.heroTop}>
+              <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
+              <span className={styles.heroUnit}>세</span>
+            </div>
+            <div className={styles.heroSub}>사람 나이 환산</div>
           </div>
-          <div className={styles.heroSub}>사람 나이 환산</div>
+          <div className={styles.heroRight}>
+            <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
+          </div>
         </div>
-        <div className={styles.heroRight}>
-          <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 체중 평가 */}
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="dog" />}
@@ -481,18 +484,20 @@ function CatTab() {
       </div>
 
       {/* 결과 */}
-      <div className={`${styles.heroCard} ui-receipt`} role="status">
-        <div className={styles.heroLeft}>
-          <div className={styles.heroTop}>
-            <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
-            <span className={styles.heroUnit}>세</span>
+      <ResultBand>
+        <div className={`${styles.heroCard} ui-receipt`} role="status">
+          <div className={styles.heroLeft}>
+            <div className={styles.heroTop}>
+              <span className={styles.heroNum}><RollingNumber value={String(result.humanAge)} /></span>
+              <span className={styles.heroUnit}>세</span>
+            </div>
+            <div className={styles.heroSub}>사람 나이 환산</div>
           </div>
-          <div className={styles.heroSub}>사람 나이 환산</div>
+          <div className={styles.heroRight}>
+            <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
+          </div>
         </div>
-        <div className={styles.heroRight}>
-          <div className={styles.heroStage} style={{ color: STAGE_COLORS[stageIdx] }}>{result.stage}</div>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 체중 평가 */}
       {hasWeight && <BodyConditionCard body={result.body} weight={weight} species="cat" />}

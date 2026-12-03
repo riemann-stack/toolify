@@ -15,6 +15,7 @@ import {
   type Phase, type Regularity, type PMSLevel, type Lifestyle,
   type CycleRecord,
 } from './cycleUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'calendar' | 'guide' | 'fertility' | 'records'
 const TABS: { key: TabKey; label: string }[] = [
@@ -341,17 +342,19 @@ export default function CycleClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>다음 생리 예정일</p>
-                <p className={s.heroValue}>{fmtKor(result.nextPeriodDate)}</p>
-                <p className={s.heroDDay}>
-                  {result.daysToNextPeriod > 0 ? `D-${result.daysToNextPeriod}` : result.daysToNextPeriod === 0 ? 'D-DAY' : `D+${-result.daysToNextPeriod}`}
-                  {' · '}
-                  <span style={{ color: PHASE_META[result.phase].ink }}>
-                    {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label} ({result.dayInCycle}일차)
-                  </span>
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>다음 생리 예정일</p>
+                  <p className={s.heroValue}>{fmtKor(result.nextPeriodDate)}</p>
+                  <p className={s.heroDDay}>
+                    {result.daysToNextPeriod > 0 ? `D-${result.daysToNextPeriod}` : result.daysToNextPeriod === 0 ? 'D-DAY' : `D+${-result.daysToNextPeriod}`}
+                    {' · '}
+                    <span style={{ color: PHASE_META[result.phase].ink }}>
+                      {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label} ({result.dayInCycle}일차)
+                    </span>
+                  </p>
+                </div>
+              </ResultBand>
 
               {/* 오래된 입력 안내 — 마지막 생리일이 한 주기 이상 지나 자동 보정된 경우 */}
               {result.cyclesSinceLog >= 1 && (

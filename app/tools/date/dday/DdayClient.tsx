@@ -19,6 +19,7 @@ import {
   isHolidayDataCovered, HOLIDAY_YEAR_MIN, HOLIDAY_YEAR_MAX,
   type RecurrenceId,
 } from './koreanHolidays'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'list' | 'quick' | 'pace' | 'diff' | 'biz'
 
@@ -285,14 +286,16 @@ function FocusCard({ title, date, now }: { title: string; date: string; now: Dat
     setAdded(true)
   }
   return (
-    <div className={`${s.focusCard} ui-receipt`} role="status">
-      <p className={s.focusTitle}>{title}{c.isPast ? '부터' : '까지'}</p>
-      <p className={s.focusNum}><RollingNumber value={c.label === 'D-day' ? 'D-DAY' : c.label} /></p>
-      <p className={s.focusDate}>{fmtDateKo(parseYmd(date))}</p>
-      <button type="button" className={s.focusBtn} onClick={add} disabled={added}>
-        {added ? '✓ 내 D-day 목록에 넣고 홈에 고정했어요' : '내 D-day 목록에 넣고 홈에 고정'}
-      </button>
-    </div>
+    <ResultBand>
+      <div className={`${s.focusCard} ui-receipt`} role="status">
+        <p className={s.focusTitle}>{title}{c.isPast ? '부터' : '까지'}</p>
+        <p className={s.focusNum}><RollingNumber value={c.label === 'D-day' ? 'D-DAY' : c.label} /></p>
+        <p className={s.focusDate}>{fmtDateKo(parseYmd(date))}</p>
+        <button type="button" className={s.focusBtn} onClick={add} disabled={added}>
+          {added ? '✓ 내 D-day 목록에 넣고 홈에 고정했어요' : '내 D-day 목록에 넣고 홈에 고정'}
+        </button>
+      </div>
+    </ResultBand>
   )
 }
 
@@ -597,27 +600,29 @@ function QuickTab({ now }: { now: Date }) {
         </div>
       </div>
 
-      <div className={`${s.heroBig} ui-receipt`} role="status">
-        <div className={s.heroLabel}>{title || '카운트다운'}</div>
-        <div className={heroClass}><RollingNumber value={dday.label} /></div>
-        <div className={s.heroSub}>{fmtDateKo(targetDate)} · {status}</div>
-
-        {!dday.isPast && (
-          <>
-            <div className={s.countdown4}>
-              <div className={s.box}><div className={s.num}>{liveDays}</div><div className={s.lbl}>일</div></div>
-              <div className={s.box}><div className={s.num}>{String(liveHours).padStart(2,'0')}</div><div className={s.lbl}>시간</div></div>
-              <div className={s.box}><div className={s.num}>{String(liveMins).padStart(2,'0')}</div><div className={s.lbl}>분</div></div>
-              <div className={s.box}><div className={s.num}>{String(liveSecs).padStart(2,'0')}</div><div className={s.lbl}>초</div></div>
-            </div>
-            <p className={s.countdownNote}>
-              {dday.isToday
-                ? '오늘이 목표일입니다 — 오늘 자정까지 남은 시간'
-                : '목표일 00:00까지 남은 시간 (D-day는 자정 기준 날짜 수)'}
-            </p>
-          </>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.heroBig} ui-receipt`} role="status">
+          <div className={s.heroLabel}>{title || '카운트다운'}</div>
+          <div className={heroClass}><RollingNumber value={dday.label} /></div>
+          <div className={s.heroSub}>{fmtDateKo(targetDate)} · {status}</div>
+  
+          {!dday.isPast && (
+            <>
+              <div className={s.countdown4}>
+                <div className={s.box}><div className={s.num}>{liveDays}</div><div className={s.lbl}>일</div></div>
+                <div className={s.box}><div className={s.num}>{String(liveHours).padStart(2,'0')}</div><div className={s.lbl}>시간</div></div>
+                <div className={s.box}><div className={s.num}>{String(liveMins).padStart(2,'0')}</div><div className={s.lbl}>분</div></div>
+                <div className={s.box}><div className={s.num}>{String(liveSecs).padStart(2,'0')}</div><div className={s.lbl}>초</div></div>
+              </div>
+              <p className={s.countdownNote}>
+                {dday.isToday
+                  ? '오늘이 목표일입니다 — 오늘 자정까지 남은 시간'
+                  : '목표일 00:00까지 남은 시간 (D-day는 자정 기준 날짜 수)'}
+              </p>
+            </>
+          )}
+        </div>
+      </ResultBand>
 
       <div className={s.statsGrid}>
         <div className={s.statBox}>
@@ -745,13 +750,15 @@ function PaceTab({ now }: { now: Date }) {
 
       {pace && pace.remainingDays > 0 && (
         <>
-          <div className={`${s.paceHero} ui-receipt`} role="status">
-            <div className={s.heroLabel}>일일 목표</div>
-            <div className={s.paceHeroNum}><RollingNumber value={pace.dailyTarget.toLocaleString()} /> {unit}</div>
-            <div className={s.paceHeroSub}>
-              남은 {pace.remainingDays}일 동안 매일 / 주간 {pace.weeklyTarget} {unit}
+          <ResultBand>
+            <div className={`${s.paceHero} ui-receipt`} role="status">
+              <div className={s.heroLabel}>일일 목표</div>
+              <div className={s.paceHeroNum}><RollingNumber value={pace.dailyTarget.toLocaleString()} /> {unit}</div>
+              <div className={s.paceHeroSub}>
+                남은 {pace.remainingDays}일 동안 매일 / 주간 {pace.weeklyTarget} {unit}
+              </div>
             </div>
-          </div>
+          </ResultBand>
 
           <div className={s.card}>
             <label className={s.cardLabel}>상세 분석</label>
@@ -892,14 +899,16 @@ function DiffTab() {
         </div>
       </div>
 
-      <div className={`${s.diffHero} ui-receipt`} role="status">
-        <div className={s.heroLabel}>두 날짜 차이</div>
-        <div className={s.diffHeroNum}><RollingNumber value={totalDays.toLocaleString()} />일</div>
-        <div className={s.heroSub}>
-          {fmtDateKo(aD, false)} → {fmtDateKo(bD, false)}{swapped && ' (반대 입력 자동 보정)'}
-          {' · '}양 끝 포함 {(totalDays + 1).toLocaleString()}일
+      <ResultBand>
+        <div className={`${s.diffHero} ui-receipt`} role="status">
+          <div className={s.heroLabel}>두 날짜 차이</div>
+          <div className={s.diffHeroNum}><RollingNumber value={totalDays.toLocaleString()} />일</div>
+          <div className={s.heroSub}>
+            {fmtDateKo(aD, false)} → {fmtDateKo(bD, false)}{swapped && ' (반대 입력 자동 보정)'}
+            {' · '}양 끝 포함 {(totalDays + 1).toLocaleString()}일
+          </div>
         </div>
-      </div>
+      </ResultBand>
 
       <div className={s.card}>
         <label className={s.cardLabel}>상세 분석</label>
@@ -989,17 +998,19 @@ function BizTab({ now }: { now: Date }) {
 
       {result && (
         <>
-          <div className={`${s.heroBig} ui-receipt`} role="status">
-            <div className={s.heroLabel}>
-              {nNum > 0 ? `${nNum} ` : `${Math.abs(nNum)}일 전 `}
-              {mode === 'calendar' ? '달력일' : mode === 'weekday' ? '평일' : '영업일'}
-              {nNum > 0 ? ' 후' : ''}
+          <ResultBand>
+            <div className={`${s.heroBig} ui-receipt`} role="status">
+              <div className={s.heroLabel}>
+                {nNum > 0 ? `${nNum} ` : `${Math.abs(nNum)}일 전 `}
+                {mode === 'calendar' ? '달력일' : mode === 'weekday' ? '평일' : '영업일'}
+                {nNum > 0 ? ' 후' : ''}
+              </div>
+              <div className={s.heroNum} style={{ fontSize: 'clamp(36px, 8vw, 56px)' }}>
+                {fmtDate(result)}
+              </div>
+              <div className={s.heroSub}>{fmtDateKo(result)}</div>
             </div>
-            <div className={s.heroNum} style={{ fontSize: 'clamp(36px, 8vw, 56px)' }}>
-              {fmtDate(result)}
-            </div>
-            <div className={s.heroSub}>{fmtDateKo(result)}</div>
-          </div>
+          </ResultBand>
 
           <div className={s.statsGrid}>
             <div className={s.statBox}>

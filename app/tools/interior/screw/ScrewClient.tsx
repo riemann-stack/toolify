@@ -17,6 +17,7 @@ import {
   fmtMm, INCH_TO_MM,
   type ScrewSystem, type Material, type Engagement,
 } from './screwUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'calc' | 'convert' | 'tables' | 'bolt'
 // ?tab= 딥링크 허용 목록 — 'bolt'는 구 /tools/interior/bolt-wrench 301 목적지
@@ -353,11 +354,13 @@ export default function ScrewClient() {
           )}
           {system === 'metric' && metricSpec && metricTapDrill !== null && currentPitch !== null && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>M{metricDiameter} × P{currentPitch} ({MATERIALS.find((m) => m.key === material)?.label})</p>
-                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={metricTapDrill.toFixed(2)} />mm</strong></p>
-                <p className={s.heroSub}>{engagement}% 결합률 · 외경 {metricDiameter}mm · 피치 {currentPitch}mm</p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>M{metricDiameter} × P{currentPitch} ({MATERIALS.find((m) => m.key === material)?.label})</p>
+                  <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={metricTapDrill.toFixed(2)} />mm</strong></p>
+                  <p className={s.heroSub}>{engagement}% 결합률 · 외경 {metricDiameter}mm · 피치 {currentPitch}mm</p>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>탭드릴·관통홀</span>
@@ -425,11 +428,13 @@ export default function ScrewClient() {
           {/* ══════════ 결과 — 유니파이 ══════════ */}
           {(system === 'unc' || system === 'unf') && unifiedSpec && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{unifiedSpec.label} ({unifiedSpec.system.toUpperCase()})</p>
-                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(unifiedSpec.tapDrillMm)} />mm</strong></p>
-                <p className={s.heroSub}>외경 {unifiedSpec.diameterInch}&quot; ({unifiedSpec.diameterMm.toFixed(2)}mm) · {unifiedSpec.tpi} TPI</p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>{unifiedSpec.label} ({unifiedSpec.system.toUpperCase()})</p>
+                  <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(unifiedSpec.tapDrillMm)} />mm</strong></p>
+                  <p className={s.heroSub}>외경 {unifiedSpec.diameterInch}&quot; ({unifiedSpec.diameterMm.toFixed(2)}mm) · {unifiedSpec.tpi} TPI</p>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>탭드릴·관통홀</span>
@@ -460,11 +465,13 @@ export default function ScrewClient() {
           {/* ══════════ 결과 — 파이프 ══════════ */}
           {(system === 'pt' || system === 'npt') && pipeSpec && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{pipeSpec.label}</p>
-                <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(pipeSpec.tapDrillMm)} />mm</strong></p>
-                <p className={s.heroSub}>외경 {pipeSpec.outerDiameterMm}mm · 산둘레 {pipeSpec.threadsPerInch}/인치</p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>{pipeSpec.label}</p>
+                  <p className={s.heroValue}>탭드릴 약 <strong><RollingNumber value={String(pipeSpec.tapDrillMm)} />mm</strong></p>
+                  <p className={s.heroSub}>외경 {pipeSpec.outerDiameterMm}mm · 산둘레 {pipeSpec.threadsPerInch}/인치</p>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>파이프 나사 정보</span>
@@ -493,19 +500,21 @@ export default function ScrewClient() {
           )}
           {(system === 'wood' || system === 'drywall') && woodDiameter !== null && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{system === 'wood' ? '목재피스' : '석고피스'} {woodDiameter}×{woodLength ?? '—'}mm</p>
-                <p className={s.heroValue}>
-                  파일럿홀 약 <strong>
-                    {system === 'wood' ? <><RollingNumber value={woodPilot.toFixed(1)} />mm</> : '불필요'}
-                  </strong>
-                </p>
-                <p className={s.heroSub}>
-                  {system === 'wood'
-                    ? `${woodHardness === 'hard' ? '경질목' : '연질목'} 기준 (외경의 약 ${woodPilotRatio}%)${woodOutOfRange ? ` · ⚠️ ${woodSpec.diameter}mm 기준 근사` : ''}`
-                    : '석고보드는 직접 박기 가능 (드라이버 직결)'}
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>{system === 'wood' ? '목재피스' : '석고피스'} {woodDiameter}×{woodLength ?? '—'}mm</p>
+                  <p className={s.heroValue}>
+                    파일럿홀 약 <strong>
+                      {system === 'wood' ? <><RollingNumber value={woodPilot.toFixed(1)} />mm</> : '불필요'}
+                    </strong>
+                  </p>
+                  <p className={s.heroSub}>
+                    {system === 'wood'
+                      ? `${woodHardness === 'hard' ? '경질목' : '연질목'} 기준 (외경의 약 ${woodPilotRatio}%)${woodOutOfRange ? ` · ⚠️ ${woodSpec.diameter}mm 기준 근사` : ''}`
+                      : '석고보드는 직접 박기 가능 (드라이버 직결)'}
+                  </p>
+                </div>
+              </ResultBand>
 
               {system === 'wood' && (
                 <div className={s.card}>

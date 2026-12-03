@@ -7,6 +7,7 @@
 import { useMemo, useState, type InputHTMLAttributes } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './season.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 리그 프리셋
@@ -493,12 +494,14 @@ export default function SeasonTab() {
       {/* ─────────────────────────── 탭 1: 승점 계산 ─────────────────────────── */}
       {tab === 'main' && (
         <>
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>현재 승점</p>
-            <p className={styles.heroNum}>
-              <RollingNumber value={String(stats.points)} /><span className={styles.heroUnit}>점</span>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>현재 승점</p>
+              <p className={styles.heroNum}>
+                <RollingNumber value={String(stats.points)} /><span className={styles.heroUnit}>점</span>
+              </p>
+            </div>
+          </ResultBand>
 
           <div className={styles.kpiGrid}>
             <div className={styles.kpiCard}>

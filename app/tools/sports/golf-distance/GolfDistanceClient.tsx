@@ -14,6 +14,7 @@ import {
   type GenderAge, type DistanceUnit, type WindDirection, type LieType,
   type DistanceRecord, type RecordLocation,
 } from './golfDistanceUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ────────────────────────────────────────────────
  * 클럽 정의
@@ -477,20 +478,22 @@ function EstimateView({
     <>
       {/* 7I 등급 카드 */}
       {sevenIronGrade && (
-        <div className={`${s.evalCard} ui-receipt`} role="status">
-          <div className={s.evalTop}>
-            <div>
-              <div className={s.evalLabel}>7번 아이언 평가</div>
-              <div className={s.evalNum}>
-                <RollingNumber value={String(showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit))} /><span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
+        <ResultBand>
+          <div className={`${s.evalCard} ui-receipt`} role="status">
+            <div className={s.evalTop}>
+              <div>
+                <div className={s.evalLabel}>7번 아이언 평가</div>
+                <div className={s.evalNum}>
+                  <RollingNumber value={String(showDist(results.find(r => r.club === '7I')?.distance ?? 0, unit))} /><span style={{ fontSize: '0.5em', color: 'var(--muted)', marginLeft: 6 }}>{unit}</span>
+                </div>
+                <div className={s.evalSub}>{sevenIronGrade.note}</div>
               </div>
-              <div className={s.evalSub}>{sevenIronGrade.note}</div>
+              <span className={`${s.gradeBadge} ${sevenIronGrade.cls}`}>
+                {sevenIronGrade.grade}
+              </span>
             </div>
-            <span className={`${s.gradeBadge} ${sevenIronGrade.cls}`}>
-              {sevenIronGrade.grade}
-            </span>
           </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* 바 차트 */}
@@ -836,71 +839,73 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
       </div>
 
       {/* 결과 */}
-      <div className={`${s.envResultCard} ui-receipt`} role="status">
-        <div className={s.envResultHead}>
-          <span className={s.cardLabel}>환경 보정 비거리</span>
-          <span className={s.envResultBadge} style={{
-            color: result.changePercent >= 0 ? 'var(--success)' : 'var(--danger)',
-            borderColor: `color-mix(in srgb, ${result.changePercent >= 0 ? 'var(--success)' : 'var(--danger)'} 33%, transparent)`,
-          }}>
-            {result.changePercent >= 0 ? '+' : ''}{result.changePercent}%
-          </span>
-        </div>
-        <div className={s.envResultRow}>
-          <div className={s.envResultBlock}>
-            <div className={s.envResultLabel}>기본</div>
-            <div className={s.envResultValue}>{showDist(baseDistance, unit)}{unit}</div>
+      <ResultBand>
+        <div className={`${s.envResultCard} ui-receipt`} role="status">
+          <div className={s.envResultHead}>
+            <span className={s.cardLabel}>환경 보정 비거리</span>
+            <span className={s.envResultBadge} style={{
+              color: result.changePercent >= 0 ? 'var(--success)' : 'var(--danger)',
+              borderColor: `color-mix(in srgb, ${result.changePercent >= 0 ? 'var(--success)' : 'var(--danger)'} 33%, transparent)`,
+            }}>
+              {result.changePercent >= 0 ? '+' : ''}{result.changePercent}%
+            </span>
           </div>
-          <span className={s.envResultArrow}>→</span>
-          <div className={s.envResultBlock}>
-            <div className={s.envResultLabel}>보정 후</div>
-            <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}><RollingNumber value={String(showDist(result.correctedDistance, unit))} />{unit}</div>
+          <div className={s.envResultRow}>
+            <div className={s.envResultBlock}>
+              <div className={s.envResultLabel}>기본</div>
+              <div className={s.envResultValue}>{showDist(baseDistance, unit)}{unit}</div>
+            </div>
+            <span className={s.envResultArrow}>→</span>
+            <div className={s.envResultBlock}>
+              <div className={s.envResultLabel}>보정 후</div>
+              <div className={s.envResultValue} style={{ color: 'var(--accent-ink)' }}><RollingNumber value={String(showDist(result.correctedDistance, unit))} />{unit}</div>
+            </div>
           </div>
-        </div>
-
-        {result.changes.length > 0 && (
-          <div style={{ marginTop: 14 }}>
-            <table className={s.envChangeTable}>
-              <thead>
-                <tr>
-                  <th scope="col">요인</th>
-                  <th scope="col">설명</th>
-                  <th scope="col" style={{ textAlign: 'right' }}>변화</th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.changes.map((c, i) => (
-                  <tr key={i}>
-                    <td style={{ fontWeight: 600, color: 'var(--text)' }}>{c.factor}</td>
-                    <td style={{ color: 'var(--muted)', fontSize: 14 }}>{c.desc}</td>
+  
+          {result.changes.length > 0 && (
+            <div style={{ marginTop: 14 }}>
+              <table className={s.envChangeTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">요인</th>
+                    <th scope="col">설명</th>
+                    <th scope="col" style={{ textAlign: 'right' }}>변화</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.changes.map((c, i) => (
+                    <tr key={i}>
+                      <td style={{ fontWeight: 600, color: 'var(--text)' }}>{c.factor}</td>
+                      <td style={{ color: 'var(--muted)', fontSize: 14 }}>{c.desc}</td>
+                      <td style={{
+                        textAlign: 'right',
+                        color: c.tone === 'pos' ? 'var(--success)' : c.tone === 'neg' ? 'var(--danger)' : 'var(--muted)',
+                        fontFamily: 'var(--font-sans)', fontWeight: 700,
+                      }}>
+                        {c.impact > 0 ? '+' : ''}{showDist(c.impact, unit)}{unit}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr style={{ background: 'var(--bg3)' }}>
+                    <td colSpan={2} style={{ fontWeight: 700, color: 'var(--text)' }}>합계</td>
                     <td style={{
                       textAlign: 'right',
-                      color: c.tone === 'pos' ? 'var(--success)' : c.tone === 'neg' ? 'var(--danger)' : 'var(--muted)',
-                      fontFamily: 'var(--font-sans)', fontWeight: 700,
+                      color: result.totalImpact >= 0 ? 'var(--success)' : 'var(--danger)',
+                      fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 15,
                     }}>
-                      {c.impact > 0 ? '+' : ''}{showDist(c.impact, unit)}{unit}
+                      {result.totalImpact >= 0 ? '+' : ''}{showDist(result.totalImpact, unit)}{unit}
                     </td>
                   </tr>
-                ))}
-                <tr style={{ background: 'var(--bg3)' }}>
-                  <td colSpan={2} style={{ fontWeight: 700, color: 'var(--text)' }}>합계</td>
-                  <td style={{
-                    textAlign: 'right',
-                    color: result.totalImpact >= 0 ? 'var(--success)' : 'var(--danger)',
-                    fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 15,
-                  }}>
-                    {result.totalImpact >= 0 ? '+' : ''}{showDist(result.totalImpact, unit)}{unit}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        <p className={s.envHint}>
-          💡 비거리 변화가 ±10% 이상이면 한 클럽 위/아래 사용 권장. 본 추정은 ±10% 오차 가능 — 실전에서 본인 감각도 함께 활용.
-        </p>
-      </div>
+                </tbody>
+              </table>
+            </div>
+          )}
+  
+          <p className={s.envHint}>
+            💡 비거리 변화가 ±10% 이상이면 한 클럽 위/아래 사용 권장. 본 추정은 ±10% 오차 가능 — 실전에서 본인 감각도 함께 활용.
+          </p>
+        </div>
+      </ResultBand>
     </div>
   )
 }

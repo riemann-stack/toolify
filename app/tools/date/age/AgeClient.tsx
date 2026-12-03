@@ -15,6 +15,7 @@ import {
 import {
   DAY_MILESTONES, AGE_MILESTONES, KOREAN_AGE_NAMES,
 } from './zodiacData'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'age' | 'dday' | 'stats' | 'milestone' | 'culture'
 type RefPreset = 'today' | 'eoy' | 'eoyNext' | 'custom'
@@ -262,15 +263,17 @@ function AgeTab({ birth, refDate, now, refPreset, setRefPreset, customRef, setCu
       ) : (
         <>
           {/* 만 나이 히어로 */}
-          <div className={`${s.ageHero} ui-receipt`} role="status">
-            <div className={s.ageHeroLabel}>만 나이 (기준일: {refKor})</div>
-            <div className={s.ageHeroNum}>
-              <RollingNumber value={String(age)} /><span className={s.ageHeroUnit}>세</span>
+          <ResultBand>
+            <div className={`${s.ageHero} ui-receipt`} role="status">
+              <div className={s.ageHeroLabel}>만 나이 (기준일: {refKor})</div>
+              <div className={s.ageHeroNum}>
+                <RollingNumber value={String(age)} /><span className={s.ageHeroUnit}>세</span>
+              </div>
+              <div className={s.ageHeroSub}>
+                {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)', whiteSpace: 'nowrap' }}>D-{next.daysUntil}</strong>
+              </div>
             </div>
-            <div className={s.ageHeroSub}>
-              {fmtDateKo(birth)}생 · 다음 생일까지 <strong style={{ color: 'var(--accent)', whiteSpace: 'nowrap' }}>D-{next.daysUntil}</strong>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 3가지 나이 비교 */}
           <div className={s.card}>
@@ -383,43 +386,47 @@ function DdayTab({ birth, now }: { birth: Date; now: Date }) {
     <>
       {/* 메인 D-day 히어로 — 생일 당일이면 D-Day 축하로 전환 */}
       {next.isBirthdayToday ? (
-        <div className={`${s.ddayHero} ui-receipt`} role="status">
-          <div className={s.ddayHeroLabel}>🎂 오늘은 생일</div>
-          <div className={s.ddayHeroNum}>D-Day</div>
-          <div className={s.ddayHeroSub}>
-            <strong>만 {todayAge}세가 되셨어요 — 축하드립니다!</strong><br />
-            다음 생일까지 <span style={{ whiteSpace: 'nowrap' }}>D-{next.daysUntil}</span> · {fmtDateKo(next.date)}
-            {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+        <ResultBand>
+          <div className={`${s.ddayHero} ui-receipt`} role="status">
+            <div className={s.ddayHeroLabel}>🎂 오늘은 생일</div>
+            <div className={s.ddayHeroNum}>D-Day</div>
+            <div className={s.ddayHeroSub}>
+              <strong>만 {todayAge}세가 되셨어요 — 축하드립니다!</strong><br />
+              다음 생일까지 <span style={{ whiteSpace: 'nowrap' }}>D-{next.daysUntil}</span> · {fmtDateKo(next.date)}
+              {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+            </div>
           </div>
-        </div>
+        </ResultBand>
       ) : (
-        <div className={`${s.ddayHero} ui-receipt`} role="status">
-          <div className={s.ddayHeroLabel}>다음 생일까지</div>
-          <div className={s.ddayHeroNum}><RollingNumber value={`D-${next.daysUntil}`} /></div>
-          <div className={s.ddayHeroSub}>
-            <strong>만 {next.age}세 생일</strong> — {fmtDateKo(next.date)}
-            {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+        <ResultBand>
+          <div className={`${s.ddayHero} ui-receipt`} role="status">
+            <div className={s.ddayHeroLabel}>다음 생일까지</div>
+            <div className={s.ddayHeroNum}><RollingNumber value={`D-${next.daysUntil}`} /></div>
+            <div className={s.ddayHeroSub}>
+              <strong>만 {next.age}세 생일</strong> — {fmtDateKo(next.date)}
+              {next.isWeekend && <span style={{ color: 'var(--warning)' }}> · 주말</span>}
+            </div>
+  
+            <div className={s.countdownLive}>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{dDays}</div>
+                <div className={s.countdownLabel}>일</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dHours).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>시간</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dMins).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>분</div>
+              </div>
+              <div className={s.countdownBox}>
+                <div className={s.countdownNum}>{String(dSecs).padStart(2, '0')}</div>
+                <div className={s.countdownLabel}>초</div>
+              </div>
+            </div>
           </div>
-
-          <div className={s.countdownLive}>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{dDays}</div>
-              <div className={s.countdownLabel}>일</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dHours).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>시간</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dMins).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>분</div>
-            </div>
-            <div className={s.countdownBox}>
-              <div className={s.countdownNum}>{String(dSecs).padStart(2, '0')}</div>
-              <div className={s.countdownLabel}>초</div>
-            </div>
-          </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* 가까운 마일스톤 표 */}

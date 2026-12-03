@@ -11,6 +11,7 @@ import {
   DEFROST_UNIT_G,
   fmtSec, fmtTimer, splitMinSec,
 } from './microwaveUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'convert' | 'food' | 'timer' | 'guide'
 
@@ -340,31 +341,33 @@ export default function MicrowaveClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{refW}W {fmtSec(refSecTotal)} → {myW}W</p>
-            <p className={s.heroValue}>
-              <strong><RollingNumber value={fmtSec(convertedSec)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
-                {diff > 0 ? '+' : ''}{Math.round(diff)}초
-              </strong>
-              {' · '}{myW > refW ? '⬇️ 더 짧게' : myW < refW ? '⬆️ 더 길게' : '동일'}
-            </p>
-            <button
-              className={s.playBtn}
-              onClick={() => {
-                setTab('timer')
-                const t = splitMinSec(convertedSec)
-                setTimerMin(String(t.m))
-                setTimerSec(String(t.s))
-                startTimer(convertedSec)
-              }}
-              type="button"
-            >
-              이 시간으로 타이머 시작
-            </button>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{refW}W {fmtSec(refSecTotal)} → {myW}W</p>
+              <p className={s.heroValue}>
+                <strong><RollingNumber value={fmtSec(convertedSec)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
+                  {diff > 0 ? '+' : ''}{Math.round(diff)}초
+                </strong>
+                {' · '}{myW > refW ? '⬇️ 더 짧게' : myW < refW ? '⬆️ 더 길게' : '동일'}
+              </p>
+              <button
+                className={s.playBtn}
+                onClick={() => {
+                  setTab('timer')
+                  const t = splitMinSec(convertedSec)
+                  setTimerMin(String(t.m))
+                  setTimerSec(String(t.s))
+                  startTimer(convertedSec)
+                }}
+                type="button"
+              >
+                이 시간으로 타이머 시작
+              </button>
+            </div>
+          </ResultBand>
 
           {/* W별 비교 막대 */}
           <div className={s.card}>
@@ -504,36 +507,38 @@ export default function MicrowaveClient() {
                 </div>
               </div>
 
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{food.emoji} {food.label} · {qtyLabel}</p>
-                <p className={s.heroValue}>
-                  <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
-                </p>
-                <p className={s.heroSub}>
-                  {food.defrostMode
-                    ? <>해동 모드(약 200W) · {qtyLabel}</>
-                    : <>표준 {food.baseW}W {fmtSec(food.baseSec)} → 내 {foodMyW}W ({tempMeta.label})</>}
-                  {food.restSec > 0 && (
-                    <><br />⏸️ 휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
-                  )}
-                </p>
-                <button
-                  className={s.playBtn}
-                  onClick={() => {
-                    setTab('timer')
-                    const t = splitMinSec(foodConverted)
-                    setTimerMin(String(t.m))
-                    setTimerSec(String(t.s))
-                    const seq = [{ label: '가열', sec: foodConverted }]
-                    if (food.restSec > 0) seq.push({ label: '휴지', sec: food.restSec })
-                    if (foodRest > 0) seq.push({ label: '추가 가열', sec: foodRest })
-                    startSequence(seq)
-                  }}
-                  type="button"
-                >
-                  {food.restSec > 0 ? '전체 과정 타이머' : '타이머 시작'}
-                </button>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>{food.emoji} {food.label} · {qtyLabel}</p>
+                  <p className={s.heroValue}>
+                    <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
+                  </p>
+                  <p className={s.heroSub}>
+                    {food.defrostMode
+                      ? <>해동 모드(약 200W) · {qtyLabel}</>
+                      : <>표준 {food.baseW}W {fmtSec(food.baseSec)} → 내 {foodMyW}W ({tempMeta.label})</>}
+                    {food.restSec > 0 && (
+                      <><br />⏸️ 휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
+                    )}
+                  </p>
+                  <button
+                    className={s.playBtn}
+                    onClick={() => {
+                      setTab('timer')
+                      const t = splitMinSec(foodConverted)
+                      setTimerMin(String(t.m))
+                      setTimerSec(String(t.s))
+                      const seq = [{ label: '가열', sec: foodConverted }]
+                      if (food.restSec > 0) seq.push({ label: '휴지', sec: food.restSec })
+                      if (foodRest > 0) seq.push({ label: '추가 가열', sec: foodRest })
+                      startSequence(seq)
+                    }}
+                    type="button"
+                  >
+                    {food.restSec > 0 ? '전체 과정 타이머' : '타이머 시작'}
+                  </button>
+                </div>
+              </ResultBand>
 
               <div className={s.card}>
                 <span className={s.cardLabel}>{food.label} 가이드</span>

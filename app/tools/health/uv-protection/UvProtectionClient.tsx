@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import s from './uv-protection.module.css'
 import { SKIN_TYPES, baseBurnMinutes, effectiveSpf, fmtMinutes, type SkinTypeId } from './uvProtectionUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 유틸
@@ -392,31 +393,33 @@ export default function UvProtectionClient() {
           </details>
 
           {/* HERO */}
-          <div className={`${s.hero} ${result.uvLevel.heroCls} ui-receipt`} role="status">
-            <p className={s.heroLead}>{result.spfApplied ? '재도포 전 보호 가능 시간' : '화상 위험 추정 시간'}</p>
-            <p className={s.heroLevelLabel}>{result.uvLevel.icon} {result.uvLevel.level} (UV 지수 {round(result.adjustedUvi, 1)})</p>
-            <div>
-              <span className={s.heroNum}>
-                {result.fullyCapped ? `약 ${fmtMinutes(result.reapplyMinutes)}` : fmtRange(result.displayMin, result.displayMax)}
-              </span>
+          <ResultBand>
+            <div className={`${s.hero} ${result.uvLevel.heroCls} ui-receipt`} role="status">
+              <p className={s.heroLead}>{result.spfApplied ? '재도포 전 보호 가능 시간' : '화상 위험 추정 시간'}</p>
+              <p className={s.heroLevelLabel}>{result.uvLevel.icon} {result.uvLevel.level} (UV 지수 {round(result.adjustedUvi, 1)})</p>
+              <div>
+                <span className={s.heroNum}>
+                  {result.fullyCapped ? `약 ${fmtMinutes(result.reapplyMinutes)}` : fmtRange(result.displayMin, result.displayMax)}
+                </span>
+              </div>
+              <p className={s.heroSub}>
+                {spfId === 'none'
+                  ? '차단제 없음 · 무보호 기준'
+                  : `${SPF_OPTIONS.find(x => x.id === spfId)!.name} 사용 · 라벨 대비 약 50% 실효 가정(보수적)`} ·
+                {' '}<span className={s.heroSubAccent}>{result.uvLevel.advice}</span>
+              </p>
+              {result.cappedByReapply ? (
+                <p className={s.heroFinePrint}>
+                  ⚠️ <strong style={{ color: 'var(--text)' }}>SPF는 햇빛에 머물 수 있는 시간을 늘려주지 않습니다 (FDA).</strong> 차단제를 발라도 <strong>2시간(수영·땀 1시간)마다 재도포</strong>가 필요해, 위 시간은 재도포 권장 주기로 표시합니다. 무보호 화상 위험 시간은 아래 「SPF별 비교」의 ‘없음’ 행을 참고하세요.
+                </p>
+              ) : (
+                <p className={s.heroFinePrint}>
+                  ⚠️ 이 시간은 <strong style={{ color: 'var(--text)' }}>안전 시간이 아닌 화상 위험 추정 시간</strong>입니다.
+                  {spfId !== 'none' && ' 이미 라벨 SPF의 약 50% 실효를 반영한 보수적 추정이며,'} 땀·물·재도포 미실시 시 보호 시간이 더 짧아질 수 있습니다.
+                </p>
+              )}
             </div>
-            <p className={s.heroSub}>
-              {spfId === 'none'
-                ? '차단제 없음 · 무보호 기준'
-                : `${SPF_OPTIONS.find(x => x.id === spfId)!.name} 사용 · 라벨 대비 약 50% 실효 가정(보수적)`} ·
-              {' '}<span className={s.heroSubAccent}>{result.uvLevel.advice}</span>
-            </p>
-            {result.cappedByReapply ? (
-              <p className={s.heroFinePrint}>
-                ⚠️ <strong style={{ color: 'var(--text)' }}>SPF는 햇빛에 머물 수 있는 시간을 늘려주지 않습니다 (FDA).</strong> 차단제를 발라도 <strong>2시간(수영·땀 1시간)마다 재도포</strong>가 필요해, 위 시간은 재도포 권장 주기로 표시합니다. 무보호 화상 위험 시간은 아래 「SPF별 비교」의 ‘없음’ 행을 참고하세요.
-              </p>
-            ) : (
-              <p className={s.heroFinePrint}>
-                ⚠️ 이 시간은 <strong style={{ color: 'var(--text)' }}>안전 시간이 아닌 화상 위험 추정 시간</strong>입니다.
-                {spfId !== 'none' && ' 이미 라벨 SPF의 약 50% 실효를 반영한 보수적 추정이며,'} 땀·물·재도포 미실시 시 보호 시간이 더 짧아질 수 있습니다.
-              </p>
-            )}
-          </div>
+          </ResultBand>
 
           {/* 시나리오 비교 */}
           <div className={s.card}>

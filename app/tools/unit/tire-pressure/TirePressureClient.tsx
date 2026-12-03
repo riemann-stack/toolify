@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import styles from './tire-pressure.module.css'
 import { TPMS_DROP_RATIO, TPMS_MIN_KPA, TPMS_MIN_PSI, TPMS_US_DROP_RATIO, TPMS_EXAMPLE_REC_PSI, tpmsWarnPsi } from '@/lib/krTpms'
+import ResultBand from '@/components/ResultBand'
 
 // ──────────────────────────────────────
 // 변환 상수 (1 psi 기준)
@@ -351,26 +352,28 @@ function CheckTab() {
       </div>
 
       {/* 판정 */}
-      <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
-        <div className={styles.statusTitle}>{result.title}</div>
-        <div className={styles.statusDesc}>{result.desc}</div>
-        {hasInput && (
-          <div className={styles.statusDiff}>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (psi)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffPsi, 1)}</span>
+      <ResultBand>
+        <div className={`${styles.statusCard} ${statusClass(result.status)} ui-receipt`} role="status" aria-live="polite">
+          <div className={styles.statusTitle}>{result.title}</div>
+          <div className={styles.statusDesc}>{result.desc}</div>
+          {hasInput && (
+            <div className={styles.statusDiff}>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (psi)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffPsi, 1)}</span>
+              </div>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (kPa)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffKpaSigned, 1)}</span>
+              </div>
+              <div className={styles.statusDiffItem}>
+                <span className={styles.statusDiffLabel}>차이 (bar)</span>
+                <span className={styles.statusDiffValue}>{formatSigned(diffBarSigned, 2)}</span>
+              </div>
             </div>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (kPa)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffKpaSigned, 1)}</span>
-            </div>
-            <div className={styles.statusDiffItem}>
-              <span className={styles.statusDiffLabel}>차이 (bar)</span>
-              <span className={styles.statusDiffValue}>{formatSigned(diffBarSigned, 2)}</span>
-            </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 영향 안내 */}
       <div className={styles.card}>
@@ -732,10 +735,12 @@ function WearTab() {
           <span className={styles.dualUnit}>mm</span>
         </div>
       </div>
-      <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
-        <div className={styles.statusTitle}>{tj.title}</div>
-        <div className={styles.statusDesc}>{tj.desc}</div>
-      </div>
+      <ResultBand>
+        <div className={`${styles.statusCard} ${statusClass(tj.status)} ui-receipt`} role="status" aria-live="polite">
+          <div className={styles.statusTitle}>{tj.title}</div>
+          <div className={styles.statusDesc}>{tj.desc}</div>
+        </div>
+      </ResultBand>
       <div className={styles.seasonBox}>
         <p className={styles.seasonTitle}>트레드 깊이 간단 측정 (한국 100원 동전)</p>
         <ul className={styles.seasonList}>

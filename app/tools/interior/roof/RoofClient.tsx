@@ -13,6 +13,7 @@ import {
   fmtSqm, fmtPyeong, fmtKrw, fmtKrwShort,
   type RoofType, type RoofInput, type RoofMaterial,
 } from './roofUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabKey = 'area' | 'material'
 
@@ -289,19 +290,21 @@ export default function RoofClient() {
           {result && (
             <>
               {/* 히어로 */}
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>
-                  {ROOF_TYPES.find((r) => r.key === type)?.emoji} {ROOF_TYPES.find((r) => r.key === type)?.label}
-                  {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
-                </p>
-                <p className={s.heroValue}>
-                  표면 약 <strong><RollingNumber value={result.surfaceArea.toFixed(1)} />㎡</strong>
-                  <span className={s.heroSubVal}> ({result.surfacePyeong.toFixed(1)}평)</span>
-                </p>
-                <p className={s.heroSub}>
-                  로스 {lossPct}% 포함 자재 구매: <strong>{result.materialArea.toFixed(1)}㎡</strong> ({result.materialPyeong.toFixed(1)}평)
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLabel}>
+                    {ROOF_TYPES.find((r) => r.key === type)?.emoji} {ROOF_TYPES.find((r) => r.key === type)?.label}
+                    {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
+                  </p>
+                  <p className={s.heroValue}>
+                    표면 약 <strong><RollingNumber value={result.surfaceArea.toFixed(1)} />㎡</strong>
+                    <span className={s.heroSubVal}> ({result.surfacePyeong.toFixed(1)}평)</span>
+                  </p>
+                  <p className={s.heroSub}>
+                    로스 {lossPct}% 포함 자재 구매: <strong>{result.materialArea.toFixed(1)}㎡</strong> ({result.materialPyeong.toFixed(1)}평)
+                  </p>
+                </div>
+              </ResultBand>
 
               {/* 상세 */}
               <div className={s.card}>

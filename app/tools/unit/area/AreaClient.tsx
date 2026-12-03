@@ -4,6 +4,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useState, useMemo } from 'react'
 import styles from './area.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const PYEONG_TO_SQM = 3.305785  // 1평 = 400/121 ㎡
 const QUICK_SQM = [39, 49, 59, 74, 84, 102, 114, 135]
@@ -152,24 +153,26 @@ export default function AreaClient() {
 
           {result && (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>면적 변환 결과</div>
-                <div className={styles.heroNum}>
-                  <RollingNumber value={fmt(result.sqm)} /><span className={styles.heroUnit}>㎡</span>
-                  <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>=</span>
-                  <RollingNumber value={fmt(result.pyeong)} /><span className={styles.heroUnit}>평</span>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>면적 변환 결과</div>
+                  <div className={styles.heroNum}>
+                    <RollingNumber value={fmt(result.sqm)} /><span className={styles.heroUnit}>㎡</span>
+                    <span style={{ fontSize: '0.5em', color: 'var(--muted)', margin: '0 8px' }}>=</span>
+                    <RollingNumber value={fmt(result.pyeong)} /><span className={styles.heroUnit}>평</span>
+                  </div>
+                  {supplyMatch && (
+                    <div className={styles.heroSub}>
+                      분양 평형으로 입력한 거라면 <strong>{supplyMatch.name.replace(/\s*⭐/, '')}</strong>에 해당해 전용면적은 약 <strong>{supplyMatch.sqm}㎡</strong>입니다
+                    </div>
+                  )}
+                  {matchedApt && Math.abs(matchedApt.sqm - result.sqm) <= 5 && (
+                    <div className={styles.heroSub}>
+                      전용 {fmt(result.sqm)}㎡로 보면 가장 가까운 평형: <strong>{matchedApt.name}</strong> · {matchedApt.usage}
+                    </div>
+                  )}
                 </div>
-                {supplyMatch && (
-                  <div className={styles.heroSub}>
-                    분양 평형으로 입력한 거라면 <strong>{supplyMatch.name.replace(/\s*⭐/, '')}</strong>에 해당해 전용면적은 약 <strong>{supplyMatch.sqm}㎡</strong>입니다
-                  </div>
-                )}
-                {matchedApt && Math.abs(matchedApt.sqm - result.sqm) <= 5 && (
-                  <div className={styles.heroSub}>
-                    전용 {fmt(result.sqm)}㎡로 보면 가장 가까운 평형: <strong>{matchedApt.name}</strong> · {matchedApt.usage}
-                  </div>
-                )}
-              </div>
+              </ResultBand>
 
               <button type="button" className={`${styles.copyBtn} ${copied ? styles.copied : ''}`}
                 onClick={() => copy(`${fmt(result.sqm)}㎡ = ${fmt(result.pyeong)}평`)}>

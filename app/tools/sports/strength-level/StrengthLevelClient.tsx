@@ -8,6 +8,7 @@ import {
   type AgeBand, type LevelTable,
 } from '../one-rm/oneRMUtils'
 import { wilks, dots, ipfGL, type Sex } from './strengthUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ─────────────────────────────────────────────────────────
  * 타입 & 기준 데이터
@@ -324,14 +325,16 @@ export default function StrengthLevelClient() {
         <>
           {allThree ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <p className={styles.heroLabel}>3대 합 (스쿼트+벤치+데드)</p>
-                <p className={styles.heroValue}><strong><RollingNumber value={fmtKg(total)} /></strong> kg</p>
-                <p className={styles.heroSub}>체중의 {fmtRatio(totalRatio)}배</p>
-                <span className={styles.overallBadge} style={{ background: LEVEL_COLORS[overallIdx], color: '#fff' }}>
-                  종합 {LEVELS[overallIdx]}
-                </span>
-              </div>
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <p className={styles.heroLabel}>3대 합 (스쿼트+벤치+데드)</p>
+                  <p className={styles.heroValue}><strong><RollingNumber value={fmtKg(total)} /></strong> kg</p>
+                  <p className={styles.heroSub}>체중의 {fmtRatio(totalRatio)}배</p>
+                  <span className={styles.overallBadge} style={{ background: LEVEL_COLORS[overallIdx], color: '#fff' }}>
+                    종합 {LEVELS[overallIdx]}
+                  </span>
+                </div>
+              </ResultBand>
 
               <div className={styles.scoreGrid}>
                 <div className={styles.scoreCard}>

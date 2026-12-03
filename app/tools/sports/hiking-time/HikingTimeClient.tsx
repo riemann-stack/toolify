@@ -12,6 +12,7 @@ import {
   calculate, buildTimeline, monthlySeoulSunset,
   fmtHHMM, fmtDuration, parseHHMM,
 } from './hikingUtils'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil:hiking-time:v1'
 
@@ -361,35 +362,37 @@ export default function HikingTimeClient() {
 
       {/* ════════ 3. 결과 카드 ════════ */}
       <section>
-        <div role="status" aria-live="polite" className={`${styles.resultMain} ui-receipt ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
-          <div className={styles.resultLeft}>
-            <p className={styles.resultLabel}>총 소요 시간 (한국 표준 기준)</p>
-            <p className={styles.resultBig}><RollingNumber value={fmtDuration(result.totalMin)} /></p>
-            <p className={styles.resultSub}>
-              {mounted
-                ? <>출발 {inputs.startTime} → 도착 <strong>{fmtHHMM(result.arrivalMinutes)}</strong></>
-                : '계산 중…'}
-            </p>
-            <p className={`${styles.safetyMsg} ${result.isDanger ? styles.dangerMsg : result.isRisky ? styles.riskyMsg : styles.safeMsg}`}>
-              {safetyMessage}
-            </p>
+        <ResultBand>
+          <div role="status" aria-live="polite" className={`${styles.resultMain} ui-receipt ${result.isDanger ? styles.resultDanger : result.isRisky ? styles.resultRisky : styles.resultSafe}`}>
+            <div className={styles.resultLeft}>
+              <p className={styles.resultLabel}>총 소요 시간 (한국 표준 기준)</p>
+              <p className={styles.resultBig}><RollingNumber value={fmtDuration(result.totalMin)} /></p>
+              <p className={styles.resultSub}>
+                {mounted
+                  ? <>출발 {inputs.startTime} → 도착 <strong>{fmtHHMM(result.arrivalMinutes)}</strong></>
+                  : '계산 중…'}
+              </p>
+              <p className={`${styles.safetyMsg} ${result.isDanger ? styles.dangerMsg : result.isRisky ? styles.riskyMsg : styles.safeMsg}`}>
+                {safetyMessage}
+              </p>
+            </div>
+  
+            <div className={styles.resultBreakdown}>
+              <div>
+                <span>오르막</span>
+                <strong>{fmtDuration(result.selected.ascendMin)}</strong>
+              </div>
+              <div>
+                <span>내리막·평지</span>
+                <strong>{fmtDuration(result.selected.descendMin + result.selected.flatMin)}</strong>
+              </div>
+              <div>
+                <span>휴식</span>
+                <strong>{fmtDuration(result.restMin)}</strong>
+              </div>
+            </div>
           </div>
-
-          <div className={styles.resultBreakdown}>
-            <div>
-              <span>오르막</span>
-              <strong>{fmtDuration(result.selected.ascendMin)}</strong>
-            </div>
-            <div>
-              <span>내리막·평지</span>
-              <strong>{fmtDuration(result.selected.descendMin + result.selected.flatMin)}</strong>
-            </div>
-            <div>
-              <span>휴식</span>
-              <strong>{fmtDuration(result.restMin)}</strong>
-            </div>
-          </div>
-        </div>
+        </ResultBand>
 
         {/* 보정 내역 */}
         <div className={styles.adjustmentsBox}>

@@ -25,6 +25,7 @@ import {
   type Consumable,
 } from './carCostUtils'
 import { GASOLINE_PRICE } from '@/lib/krFuelPrices'
+import ResultBand from '@/components/ResultBand'
 
 type Mode = 'simple' | 'detail'
 type FuelTypeBasic = 'gas' | 'ev' | 'hybrid'
@@ -583,24 +584,26 @@ export default function CarCostClient() {
           </div>
 
           {/* ── 결과 히어로 ── */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLead}>내 차는 하루에 약</div>
-            <div className={s.heroNum}><RollingNumber value={formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)} /></div>
-            <div className={s.heroLead} style={{ marginTop: 6, marginBottom: 0 }}>씩 쓰고 있어요</div>
-
-            <div className={s.heroDual}>
-              <div className={s.heroDualBox}>
-                <div className={s.heroDualLabel}>감가 제외</div>
-                <div className={s.heroDualVal}>월 {formatKRW(result.monthlyExclDepr)}</div>
-                <div className={s.heroDualSub}>일 {formatKRW(result.monthlyExclDepr / 30.5)}</div>
-              </div>
-              <div className={s.heroDualBox}>
-                <div className={s.heroDualLabel}>감가 포함</div>
-                <div className={s.heroDualVal}>월 {formatKRW(result.monthlyInclDepr)}</div>
-                <div className={s.heroDualSub}>일 {formatKRW(result.monthlyInclDepr / 30.5)}</div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLead}>내 차는 하루에 약</div>
+              <div className={s.heroNum}><RollingNumber value={formatKRW((deprOn ? result.monthlyInclDepr : result.monthlyExclDepr) / 30.5)} /></div>
+              <div className={s.heroLead} style={{ marginTop: 6, marginBottom: 0 }}>씩 쓰고 있어요</div>
+  
+              <div className={s.heroDual}>
+                <div className={s.heroDualBox}>
+                  <div className={s.heroDualLabel}>감가 제외</div>
+                  <div className={s.heroDualVal}>월 {formatKRW(result.monthlyExclDepr)}</div>
+                  <div className={s.heroDualSub}>일 {formatKRW(result.monthlyExclDepr / 30.5)}</div>
+                </div>
+                <div className={s.heroDualBox}>
+                  <div className={s.heroDualLabel}>감가 포함</div>
+                  <div className={s.heroDualVal}>월 {formatKRW(result.monthlyInclDepr)}</div>
+                  <div className={s.heroDualSub}>일 {formatKRW(result.monthlyInclDepr / 30.5)}</div>
+                </div>
               </div>
             </div>
-          </div>
+          </ResultBand>
 
           {/* ★ 3·5·10년 비교 카드 (NEW) */}
           <div className={s.card}>

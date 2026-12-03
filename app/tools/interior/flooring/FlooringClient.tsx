@@ -5,6 +5,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useId, useMemo, useState } from 'react'
 import styles from './flooring.module.css'
 import { rollMetersToBuy } from './flooringUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* ID 카운터 (모듈 레벨) */
 let _flIdCounter = 0
@@ -560,13 +561,15 @@ export default function FlooringClient() {
           </div>
 
           {/* HERO */}
-          <div className={`${styles.hero} ui-receipt`} role="status">
-            <p className={styles.heroLead}>필요한 {fl.unitLabel}</p>
-            <p className={styles.heroNum}><RollingNumber value={String(calc.requiredUnits)} /><span className={styles.heroUnit}>{fl.unitLabel}</span></p>
-            <p className={styles.heroSub}>
-              {fl.name} <strong className={styles.heroSubAccent}>{calc.displayUnitDesc}</strong> · {method.name} + 로스 {calc.totalLossPct}%
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${styles.hero} ui-receipt`} role="status">
+              <p className={styles.heroLead}>필요한 {fl.unitLabel}</p>
+              <p className={styles.heroNum}><RollingNumber value={String(calc.requiredUnits)} /><span className={styles.heroUnit}>{fl.unitLabel}</span></p>
+              <p className={styles.heroSub}>
+                {fl.name} <strong className={styles.heroSubAccent}>{calc.displayUnitDesc}</strong> · {method.name} + 로스 {calc.totalLossPct}%
+              </p>
+            </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}><span>면적·{fl.unitLabel} 분석</span></div>

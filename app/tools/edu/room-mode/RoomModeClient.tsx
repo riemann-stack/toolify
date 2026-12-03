@@ -13,6 +13,7 @@ import {
   fundamentalFreq, speakerFeedback,
   fmt,
 } from './roomModeUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'modes' | 'plan' | 'ratio' | 'traps'
 
@@ -199,18 +200,20 @@ export default function RoomModeClient() {
       {/* ════════ 탭 1: 모드 분석 ════════ */}
       {tab === 'modes' && (
         <div role="tabpanel" id="rm-panel-modes" aria-labelledby="rm-tab-modes" className={s.tabPanel}>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>룸 모드 분석</p>
-            <p className={s.heroValue}>
-              총 <strong><RollingNumber value={String(modes.length)} />개</strong> 모드 (20~300Hz)
-            </p>
-            <p className={s.heroSub}>
-              기본 모드 <strong>{fmt(fFund, 1)}Hz</strong>{fFund < 20 ? ' (표시 범위 20Hz~ 밖)' : ''} ·
-              20Hz 이상 첫 모드 <strong>{fmt(firstShown, 1)}Hz</strong> ·
-              슈로더 <strong>{fmt(fSchroeder, 1)}Hz</strong>
-              {gap.gap > 0 && ` · 최대 갭 ${fmt(gap.gap, 1)}Hz (${fmt(gap.from, 1)}→${fmt(gap.to, 1)})`}
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>룸 모드 분석</p>
+              <p className={s.heroValue}>
+                총 <strong><RollingNumber value={String(modes.length)} />개</strong> 모드 (20~300Hz)
+              </p>
+              <p className={s.heroSub}>
+                기본 모드 <strong>{fmt(fFund, 1)}Hz</strong>{fFund < 20 ? ' (표시 범위 20Hz~ 밖)' : ''} ·
+                20Hz 이상 첫 모드 <strong>{fmt(firstShown, 1)}Hz</strong> ·
+                슈로더 <strong>{fmt(fSchroeder, 1)}Hz</strong>
+                {gap.gap > 0 && ` · 최대 갭 ${fmt(gap.gap, 1)}Hz (${fmt(gap.from, 1)}→${fmt(gap.to, 1)})`}
+              </p>
+            </div>
+          </ResultBand>
 
           {/* SVG 막대 차트 */}
           <div className={s.card}>

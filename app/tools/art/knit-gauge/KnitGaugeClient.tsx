@@ -14,6 +14,7 @@ import {
   getBodyPart, getSize, getYarn,
   fmt, fmtInt, fmtSign,
 } from './knitGaugeUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'gauge' | 'pattern' | 'size' | 'tools'
 
@@ -385,35 +386,37 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 영웅 카드 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>1cm 당</p>
-              <p className={s.heroBig}>
-                <span className={s.heroNum}><RollingNumber value={fmt(perCm.stsPerCm, 2)} /></span> 코{' '}
-                × <span className={s.heroNum}><RollingNumber value={fmt(perCm.rowsPerCm, 2)} /></span> 단
-              </p>
-              <p className={s.heroSub}>
-                10×10cm 기준 <strong>{fmt(stsPer10cm, 1)}코 × {fmt(rowsPer10cm, 1)}단</strong>
-                <br />
-                1코 = {fmt(perCm.mmPerSt, 2)}mm · 1단 = {fmt(perCm.mmPerRow, 2)}mm
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>1cm 당</p>
+                <p className={s.heroBig}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(perCm.stsPerCm, 2)} /></span> 코{' '}
+                  × <span className={s.heroNum}><RollingNumber value={fmt(perCm.rowsPerCm, 2)} /></span> 단
+                </p>
+                <p className={s.heroSub}>
+                  10×10cm 기준 <strong>{fmt(stsPer10cm, 1)}코 × {fmt(rowsPer10cm, 1)}단</strong>
+                  <br />
+                  1코 = {fmt(perCm.mmPerSt, 2)}mm · 1단 = {fmt(perCm.mmPerRow, 2)}mm
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>실 굵기 추정</p>
+                <p className={s.heroEst}>{gaugeReady ? yarnEst.shortLabel : '—'}</p>
+                <p className={s.heroSub}>
+                  {gaugeReady ? (
+                    <>
+                      CYC {yarnEst.cyc} · {yarnEst.cycName}<br />
+                      권장 바늘 {fmt(needleEst.recommended, 2)}mm{needleEst.label ? ' 이상' : ''}<br />
+                      <span className={s.muted}>
+                        ({needleEst.label ? `${needleEst.min}mm 이상` : `${needleEst.min}–${needleEst.max} mm`})
+                      </span>
+                    </>
+                  ) : '코·단 수를 입력하세요'}
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>실 굵기 추정</p>
-              <p className={s.heroEst}>{gaugeReady ? yarnEst.shortLabel : '—'}</p>
-              <p className={s.heroSub}>
-                {gaugeReady ? (
-                  <>
-                    CYC {yarnEst.cyc} · {yarnEst.cycName}<br />
-                    권장 바늘 {fmt(needleEst.recommended, 2)}mm{needleEst.label ? ' 이상' : ''}<br />
-                    <span className={s.muted}>
-                      ({needleEst.label ? `${needleEst.min}mm 이상` : `${needleEst.min}–${needleEst.max} mm`})
-                    </span>
-                  </>
-                ) : '코·단 수를 입력하세요'}
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* SVG 게이지 시각화 */}
           <div className={s.card}>
@@ -504,38 +507,40 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 */}
-          <div className={`${s.heroCard} ui-receipt`}>
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>내 게이지로 환산</p>
-              <p className={s.heroBig} role="status">
-                {conversion.invalid ? (
-                  <span className={s.heroNum}>—</span>
-                ) : (
-                  <>
-                    <span className={s.heroNum}><RollingNumber value={String(conversion.newSts)} /></span> 코{' '}
-                    × <span className={s.heroNum}><RollingNumber value={String(conversion.newRows)} /></span> 단
-                  </>
-                )}
-              </p>
-              <p className={s.heroSub}>
-                {conversion.invalid ? (
-                  '게이지를 0보다 큰 값으로 입력하세요.'
-                ) : (
-                  <>
-                    패턴 {patternSts}코 → <strong>{conversion.newSts}코</strong> ({fmtSign(conversion.newSts - patternSts, 0)})<br />
-                    패턴 {patternRows}단 → <strong>{conversion.newRows}단</strong> ({fmtSign(conversion.newRows - patternRows, 0)})
-                  </>
-                )}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`}>
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>내 게이지로 환산</p>
+                <p className={s.heroBig} role="status">
+                  {conversion.invalid ? (
+                    <span className={s.heroNum}>—</span>
+                  ) : (
+                    <>
+                      <span className={s.heroNum}><RollingNumber value={String(conversion.newSts)} /></span> 코{' '}
+                      × <span className={s.heroNum}><RollingNumber value={String(conversion.newRows)} /></span> 단
+                    </>
+                  )}
+                </p>
+                <p className={s.heroSub}>
+                  {conversion.invalid ? (
+                    '게이지를 0보다 큰 값으로 입력하세요.'
+                  ) : (
+                    <>
+                      패턴 {patternSts}코 → <strong>{conversion.newSts}코</strong> ({fmtSign(conversion.newSts - patternSts, 0)})<br />
+                      패턴 {patternRows}단 → <strong>{conversion.newRows}단</strong> ({fmtSign(conversion.newRows - patternRows, 0)})
+                    </>
+                  )}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>게이지 차이</p>
+                <p className={s.deltaPct}>
+                  코 {fmtSign(conversion.stsDeltaPct, 1)}%<br />
+                  단 {fmtSign(conversion.rowsDeltaPct, 1)}%
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>게이지 차이</p>
-              <p className={s.deltaPct}>
-                코 {fmtSign(conversion.stsDeltaPct, 1)}%<br />
-                단 {fmtSign(conversion.rowsDeltaPct, 1)}%
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 무늬 반복 보정 — 환산 코 수는 대개 무늬 배수에 맞지 않는다 */}
           <div className={s.card}>
@@ -819,37 +824,39 @@ export default function KnitGaugeClient() {
           </div>
 
           {/* 결과 */}
-          <div className={`${s.heroCard} ui-receipt`}>
-            <div className={s.heroPrimary}>
-              <p className={s.heroLabel}>
-                {widthIsCircumference ? '시작 코 수 (둘레 한 바퀴) × 총 단 수' : '시작 코 수 (한 장) × 총 단 수'}
-              </p>
-              <p className={s.heroBig} role="status">
-                <span className={s.heroNum}><RollingNumber value={String(sizeResult.sts)} /></span> 코{' '}
-                × <span className={s.heroNum}><RollingNumber value={String(sizeResult.rows)} /></span> 단
-              </p>
-              <p className={s.heroSub}>
-                {widthIsCircumference ? '둘레' : '폭'} {fmt(widthCm, 1)} × 길이 {fmt(heightCm, 1)} cm
-                {ease !== 0 ? ` (신축 ${(ease * 100).toFixed(0)}%)` : ''}
-                <br />
-                {effectiveMode === 'flat' && bodyPartId === 'sweater_body' && (
-                  <>앞·뒤판 두 장 합계 <strong>{sizeResult.sts * 2}코</strong> · 봉합 시접은 별도<br /></>
-                )}
-                실수치: {fmt(sizeResult.stsRaw, 1)}코 × {fmt(sizeResult.rowsRaw, 1)}단
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`}>
+              <div className={s.heroPrimary}>
+                <p className={s.heroLabel}>
+                  {widthIsCircumference ? '시작 코 수 (둘레 한 바퀴) × 총 단 수' : '시작 코 수 (한 장) × 총 단 수'}
+                </p>
+                <p className={s.heroBig} role="status">
+                  <span className={s.heroNum}><RollingNumber value={String(sizeResult.sts)} /></span> 코{' '}
+                  × <span className={s.heroNum}><RollingNumber value={String(sizeResult.rows)} /></span> 단
+                </p>
+                <p className={s.heroSub}>
+                  {widthIsCircumference ? '둘레' : '폭'} {fmt(widthCm, 1)} × 길이 {fmt(heightCm, 1)} cm
+                  {ease !== 0 ? ` (신축 ${(ease * 100).toFixed(0)}%)` : ''}
+                  <br />
+                  {effectiveMode === 'flat' && bodyPartId === 'sweater_body' && (
+                    <>앞·뒤판 두 장 합계 <strong>{sizeResult.sts * 2}코</strong> · 봉합 시접은 별도<br /></>
+                  )}
+                  실수치: {fmt(sizeResult.stsRaw, 1)}코 × {fmt(sizeResult.rowsRaw, 1)}단
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroLabel}>권장</p>
+                <p className={s.heroEst}>
+                  짝수 {sizeResult.evenSts}<br />
+                  홀수 {sizeResult.oddSts}
+                </p>
+                <p className={s.muted} style={{ fontSize: 13 }}>
+                  스웨터·소매는 보통 짝수,<br />
+                  가운데 무늬 있으면 홀수
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroLabel}>권장</p>
-              <p className={s.heroEst}>
-                짝수 {sizeResult.evenSts}<br />
-                홀수 {sizeResult.oddSts}
-              </p>
-              <p className={s.muted} style={{ fontSize: 13 }}>
-                스웨터·소매는 보통 짝수,<br />
-                가운데 무늬 있으면 홀수
-              </p>
-            </div>
-          </div>
+          </ResultBand>
         </>
       )}
 

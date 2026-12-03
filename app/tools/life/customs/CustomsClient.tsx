@@ -11,6 +11,7 @@ import {
   getCountry, getItem, calcCustoms, isCountryId,
   fmt, fmtKrw, fmtCurrency,
 } from './customsUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'items' | 'countries' | 'scenarios'
 
@@ -237,31 +238,33 @@ export default function CustomsClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-            <p className={s.heroLabel}>
-              {country.flag} {country.shortName} · {item.emoji} {item.label}
-            </p>
-            <p className={s.heroValue} style={{ color: result.isDutyFree ? 'var(--teal-600)' : 'var(--pink-600)' }}>
-              {result.isDutyFree ? '✅ 면세' : '❌ 과세'}
-            </p>
-            <p className={s.heroSub}>
-              물품가격 <strong>${result.productUsd.toFixed(2)}</strong> <span style={{ fontSize: 13 }}>(면세 기준·배송 제외)</span>
-              {' · '}과세가격 <strong>{fmtKrw(result.totalKrw)}</strong>
-              <br />
-              {result.isDutyFree
-                ? <>면세 한도 <strong>${result.dutyFreeLimit}</strong>까지 여유 <strong style={{ color: 'var(--accent)' }}>${Math.max(0, result.dutyFreeLimit - result.productUsd).toFixed(2)}</strong></>
-                : usage === 'business'
-                  ? <>🏢 사업자 직구 — 면세 한도 적용 <strong style={{ color: 'var(--pink-600)' }}>X</strong></>
-                  : result.liquorDutyExempt
-                    ? <>🍷 주류 1병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
-                  : item.dutyFreeExcluded
-                    ? item.liquor
-                      ? <>🍷 주류 물품가격 ${result.dutyFreeLimit} 초과 — <strong style={{ color: 'var(--pink-600)' }}>관세까지 모두 과세</strong></>
-                      : <>소액면세 배제 품목 — 한도와 <strong style={{ color: 'var(--pink-600)' }}>무관하게 과세</strong></>
-                    : <>면세 한도 <strong>${result.dutyFreeLimit}</strong> 초과 <strong style={{ color: 'var(--pink-600)' }}>${(result.productUsd - result.dutyFreeLimit).toFixed(2)}</strong></>
-              }
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+              <p className={s.heroLabel}>
+                {country.flag} {country.shortName} · {item.emoji} {item.label}
+              </p>
+              <p className={s.heroValue} style={{ color: result.isDutyFree ? 'var(--teal-600)' : 'var(--pink-600)' }}>
+                {result.isDutyFree ? '✅ 면세' : '❌ 과세'}
+              </p>
+              <p className={s.heroSub}>
+                물품가격 <strong>${result.productUsd.toFixed(2)}</strong> <span style={{ fontSize: 13 }}>(면세 기준·배송 제외)</span>
+                {' · '}과세가격 <strong>{fmtKrw(result.totalKrw)}</strong>
+                <br />
+                {result.isDutyFree
+                  ? <>면세 한도 <strong>${result.dutyFreeLimit}</strong>까지 여유 <strong style={{ color: 'var(--accent)' }}>${Math.max(0, result.dutyFreeLimit - result.productUsd).toFixed(2)}</strong></>
+                  : usage === 'business'
+                    ? <>🏢 사업자 직구 — 면세 한도 적용 <strong style={{ color: 'var(--pink-600)' }}>X</strong></>
+                    : result.liquorDutyExempt
+                      ? <>🍷 주류 1병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
+                    : item.dutyFreeExcluded
+                      ? item.liquor
+                        ? <>🍷 주류 물품가격 ${result.dutyFreeLimit} 초과 — <strong style={{ color: 'var(--pink-600)' }}>관세까지 모두 과세</strong></>
+                        : <>소액면세 배제 품목 — 한도와 <strong style={{ color: 'var(--pink-600)' }}>무관하게 과세</strong></>
+                      : <>면세 한도 <strong>${result.dutyFreeLimit}</strong> 초과 <strong style={{ color: 'var(--pink-600)' }}>${(result.productUsd - result.dutyFreeLimit).toFixed(2)}</strong></>
+                }
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 판단 이유 */}
           <div className={result.isDutyFree ? s.warnCardGood : s.warnCardStrong}>

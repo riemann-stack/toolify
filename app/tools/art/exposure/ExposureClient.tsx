@@ -11,6 +11,7 @@ import {
   rule500, calcNDStackedShutter, fmtShutter, fmt, fmtStop, getCrop,
   nearestApertureIdx, nearestShutterIdx, nearestIsoIdx, idxByValue, fmtStops, handheldCheck,
 } from './exposureUtils'
+import ResultBand from '@/components/ResultBand'
 
 type AxisId = 'aperture' | 'shutter' | 'iso'
 
@@ -371,28 +372,30 @@ export default function ExposureClient() {
           </div>
 
           {/* EV 결과 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>현재 EV (ISO 100 기준 환산)</p>
-              <p className={s.heroValue}>
-                EV <span className={s.heroNum}><RollingNumber value={fmt(ev, 1)} /></span>
-              </p>
-              <p className={s.heroSub}>
-                {Math.abs(stopFromBaseline) < 0.05 ? (
-                  <>기본값(f/4 · 1/250 · ISO 200)과 <strong>동일한 밝기</strong></>
-                ) : (
-                  <>
-                    기본값(f/4 · 1/250 · ISO 200) 대비{' '}
-                    <strong className={stopFromBaseline > 0 ? s.dark : s.bright}>{fmtStop(-stopFromBaseline)}</strong>
-                    {stopFromBaseline > 0 ? ' 더 어두움' : ' 더 밝음'}
-                  </>
-                )}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>현재 EV (ISO 100 기준 환산)</p>
+                <p className={s.heroValue}>
+                  EV <span className={s.heroNum}><RollingNumber value={fmt(ev, 1)} /></span>
+                </p>
+                <p className={s.heroSub}>
+                  {Math.abs(stopFromBaseline) < 0.05 ? (
+                    <>기본값(f/4 · 1/250 · ISO 200)과 <strong>동일한 밝기</strong></>
+                  ) : (
+                    <>
+                      기본값(f/4 · 1/250 · ISO 200) 대비{' '}
+                      <strong className={stopFromBaseline > 0 ? s.dark : s.bright}>{fmtStop(-stopFromBaseline)}</strong>
+                      {stopFromBaseline > 0 ? ' 더 어두움' : ' 더 밝음'}
+                    </>
+                  )}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>{describeEV(ev)}</p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>{describeEV(ev)}</p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 노출 시각 미리보기 */}
           <div className={s.card}>
@@ -521,20 +524,22 @@ export default function ExposureClient() {
             <p className={s.lockHint}>💡 두 ND 필터를 같이 끼우면 차단량이 곱해져 stop이 합산됩니다 (ND8 3 + ND64 6 = 9 stop).</p>
           </div>
 
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>ND 적용 셔터스피드</p>
-              <p className={s.heroValue}>
-                <span className={s.heroNum}><RollingNumber value={fmtShutter(ndShutter)} wrap /></span>
-              </p>
-              <p className={s.heroSub}>
-                원본 <strong>{sh.label}</strong> → ND <strong>{fmtStops(totalNDStops)} stop</strong> 추가 → {fmtShutter(ndShutter)}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>ND 적용 셔터스피드</p>
+                <p className={s.heroValue}>
+                  <span className={s.heroNum}><RollingNumber value={fmtShutter(ndShutter)} wrap /></span>
+                </p>
+                <p className={s.heroSub}>
+                  원본 <strong>{sh.label}</strong> → ND <strong>{fmtStops(totalNDStops)} stop</strong> 추가 → {fmtShutter(ndShutter)}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>{describeShutter(ndShutter)}</p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>{describeShutter(ndShutter)}</p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* ND 사용 시나리오 */}
           <div className={s.card}>

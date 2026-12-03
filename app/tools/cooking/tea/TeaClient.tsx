@@ -13,6 +13,7 @@ import {
   caffeineMg, tanninRisk, tanninZoneColor, tanninLabel,
   buildSteepSchedule, fmt, fmtTime,
 } from './teaUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'guide'
 
@@ -285,50 +286,54 @@ export default function TeaClient() {
 
           {/* 메인 결과 — 냉침 OFF/ON 분기 */}
           {coldOn ? (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {coldGuide.label}</p>
-              <div className={s.heroResult}>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>물 온도</span>
-                  <strong className={s.heroBlockValue}>
-                    {coldMode === 'room' ? '~20°C' : '~4°C'}
-                  </strong>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {coldGuide.label}</p>
+                <div className={s.heroResult}>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>물 온도</span>
+                    <strong className={s.heroBlockValue}>
+                      {coldMode === 'room' ? '~20°C' : '~4°C'}
+                    </strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>우림 시간</span>
+                    <strong className={s.heroBlockValue}>{coldGuide.hourMin}~{coldGuide.hourMax}시간</strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>예상 카페인</span>
+                    <strong className={s.heroBlockValue}>{fmt(caffeine * 0.6, 0)} mg</strong>
+                  </div>
                 </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>우림 시간</span>
-                  <strong className={s.heroBlockValue}>{coldGuide.hourMin}~{coldGuide.hourMax}시간</strong>
-                </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>예상 카페인</span>
-                  <strong className={s.heroBlockValue}>{fmt(caffeine * 0.6, 0)} mg</strong>
-                </div>
+                <p className={s.heroSub} style={{ marginTop: 12 }}>
+                  찻잎 {leaf}g + 물 {water}ml · 핫 추출 대비 카페인·탄닌 약 40~50% 적음
+                </p>
               </div>
-              <p className={s.heroSub} style={{ marginTop: 12 }}>
-                찻잎 {leaf}g + 물 {water}ml · 핫 추출 대비 카페인·탄닌 약 40~50% 적음
-              </p>
-            </div>
+            </ResultBand>
           ) : (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {STRENGTHS[strength].emoji} {STRENGTHS[strength].label}</p>
-              <div className={s.heroResult}>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>물 온도</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={`${tempReco.min}~${tempReco.max}`} />°C</strong>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {STRENGTHS[strength].emoji} {STRENGTHS[strength].label}</p>
+                <div className={s.heroResult}>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>물 온도</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={`${tempReco.min}~${tempReco.max}`} />°C</strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>1탕 시간</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={fmtTime(timeReco)} /></strong>
+                  </div>
+                  <div className={s.heroBlock}>
+                    <span className={s.heroBlockLabel}>권장 물</span>
+                    <strong className={s.heroBlockValue}><RollingNumber value={String(recoWater)} />ml</strong>
+                  </div>
                 </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>1탕 시간</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={fmtTime(timeReco)} /></strong>
-                </div>
-                <div className={s.heroBlock}>
-                  <span className={s.heroBlockLabel}>권장 물</span>
-                  <strong className={s.heroBlockValue}><RollingNumber value={String(recoWater)} />ml</strong>
-                </div>
+                <p className={s.heroSub} style={{ marginTop: 12 }}>
+                  찻잎:물 {leaf > 0 ? `1:${Math.round(water / leaf)}` : '—'} (입력) vs 권장 1:{Math.round(tea.ratioWaterPerLeaf * STRENGTHS[strength].ratioMul)}
+                  {water > 0 && <> · 물 {water}ml 기준 권장 찻잎 <strong>{recoLeaf}g</strong></>}
+                </p>
               </div>
-              <p className={s.heroSub} style={{ marginTop: 12 }}>
-                찻잎:물 {leaf > 0 ? `1:${Math.round(water / leaf)}` : '—'} (입력) vs 권장 1:{Math.round(tea.ratioWaterPerLeaf * STRENGTHS[strength].ratioMul)}
-                {water > 0 && <> · 물 {water}ml 기준 권장 찻잎 <strong>{recoLeaf}g</strong></>}
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 냉침 비교표 (냉침 ON일 때만) */}

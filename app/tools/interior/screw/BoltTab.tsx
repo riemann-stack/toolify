@@ -17,6 +17,7 @@ import {
   reverseLookupSpanner, reverseLookupAllen, findClosestMetric,
   fmt,
 } from './boltWrenchUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'find' | 'reverse' | 'nutwasher' | 'kit'
 
@@ -195,33 +196,35 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
           </div>
 
           {/* 메인 결과 카드 */}
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>
-              {BOLT_TYPES.find((t) => t.id === boltType)!.emoji} {size}{' '}
-              {BOLT_TYPES.find((t) => t.id === boltType)!.label}
-              {!usesAllen && ` · ${STD_LABEL[std]}`}
-            </p>
-            {usesAllen ? (
-              <p className={s.heroValue}>
-                알렌렌치 <strong><RollingNumber value={String(allen)} /> mm</strong>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>
+                {BOLT_TYPES.find((t) => t.id === boltType)!.emoji} {size}{' '}
+                {BOLT_TYPES.find((t) => t.id === boltType)!.label}
+                {!usesAllen && ` · ${STD_LABEL[std]}`}
               </p>
-            ) : (
-              <p className={s.heroValue}>
-                스패너 / 소켓 <strong><RollingNumber value={String(spanner)} /> mm</strong>
+              {usesAllen ? (
+                <p className={s.heroValue}>
+                  알렌렌치 <strong><RollingNumber value={String(allen)} /> mm</strong>
+                </p>
+              ) : (
+                <p className={s.heroValue}>
+                  스패너 / 소켓 <strong><RollingNumber value={String(spanner)} /> mm</strong>
+                </p>
+              )}
+              <p className={s.heroSub}>
+                {usesAllen
+                  ? `내부 6각 홈 대변 거리 (across-flat)${boltType === 'button' && !ISO7380_SIZES.has(size) ? ' · ISO 7380-1(M3~M16) 범위 밖 사이즈라 제품마다 다를 수 있음' : ''}`
+                  : `머리 대변 거리 (across-flat) · 같은 사이즈 소켓도 동일`}
               </p>
-            )}
-            <p className={s.heroSub}>
-              {usesAllen
-                ? `내부 6각 홈 대변 거리 (across-flat)${boltType === 'button' && !ISO7380_SIZES.has(size) ? ' · ISO 7380-1(M3~M16) 범위 밖 사이즈라 제품마다 다를 수 있음' : ''}`
-                : `머리 대변 거리 (across-flat) · 같은 사이즈 소켓도 동일`}
-            </p>
-            {!usesAllen && diffWarn && (
-              <div className={s.warnBadge}>
-                ⚠️ {size} 머리 크기는 규격마다 달라요 — ISO {data.spannerISO}mm · 구 DIN·KS 부속서 {data.spannerDIN}mm · JIS 소형 {data.spannerJIS}mm.
-                공구가 헐겁게 물리면 다른 규격 볼트일 수 있으니 위 치수를 차례로 대어 보세요.
-              </div>
-            )}
-          </div>
+              {!usesAllen && diffWarn && (
+                <div className={s.warnBadge}>
+                  ⚠️ {size} 머리 크기는 규격마다 달라요 — ISO {data.spannerISO}mm · 구 DIN·KS 부속서 {data.spannerDIN}mm · JIS 소형 {data.spannerJIS}mm.
+                  공구가 헐겁게 물리면 다른 규격 볼트일 수 있으니 위 치수를 차례로 대어 보세요.
+                </div>
+              )}
+            </div>
+          </ResultBand>
 
           {/* 상세 표 */}
           <div className={s.card}>

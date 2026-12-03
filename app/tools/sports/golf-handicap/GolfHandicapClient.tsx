@@ -15,6 +15,7 @@ import {
   TEE_LABEL, WEATHER_LABEL,
   type RoundRecord, type SavedCourse, type TeeColor, type Weather,
 } from './golfHandicapUtils'
+import ResultBand from '@/components/ResultBand'
 
 /** 9홀↔18홀 전환 시 CR을 같이 환산 (18홀 CR을 9홀에 그대로 두면 디퍼런셜이 −50대로 무너짐) */
 function convertCrForHoles(cr: string, to9: boolean): string {
@@ -135,19 +136,21 @@ function HandicapIndexTab({
       {/* 히어로 결과 */}
       <div role="status">
         {handicapIndex !== null && grade && (
-          <div className={`${s.hero} ui-receipt`}>
-            <div className={s.heroLeft}>
-              <div className={s.heroLabel}>Handicap Index</div>
-              <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
-              <div className={s.heroSub}>
-                {validRounds.length}라운드 중 최저 {usedCount}개 평균
-                {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`}>
+              <div className={s.heroLeft}>
+                <div className={s.heroLabel}>Handicap Index</div>
+                <div className={s.heroNum}><RollingNumber value={fmtIndex(handicapIndex)} /></div>
+                <div className={s.heroSub}>
+                  {validRounds.length}라운드 중 최저 {usedCount}개 평균
+                  {lowRoundAdjustment(validRounds.length) !== 0 ? ` ${lowRoundAdjustment(validRounds.length).toFixed(1)} 보정` : ''} (WHS)
+                </div>
+              </div>
+              <div className={s.heroRight}>
+                <span className={`${s.gradeBadge} ${grade.cls}`}>{grade.label}</span>
               </div>
             </div>
-            <div className={s.heroRight}>
-              <span className={`${s.gradeBadge} ${grade.cls}`}>{grade.label}</span>
-            </div>
-          </div>
+          </ResultBand>
         )}
       </div>
 

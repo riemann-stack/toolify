@@ -14,6 +14,7 @@ import {
   loadBmiHistory, saveBmiHistory, newBmiId, BmiRecord,
   cmToInch, inchToCm, kgToLb, lbToKg,
 } from './bmiUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'bmi' | 'body' | 'sim'
 
@@ -345,17 +346,19 @@ export default function BmiClient() {
         <>
           {rich ? (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>BMI 체질량지수</div>
-                <div className={styles.heroNum} style={{ color: rich.category.color }}>
-                  <RollingNumber value={rich.bmi.toFixed(1)} />
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>BMI 체질량지수</div>
+                  <div className={styles.heroNum} style={{ color: rich.category.color }}>
+                    <RollingNumber value={rich.bmi.toFixed(1)} />
+                  </div>
+                  <div className={styles.heroCategory} style={{ color: rich.category.color }}>
+                    {rich.category.name}
+                  </div>
+                  <div className={styles.heroSub}>{rich.category.desc}</div>
+                  <div className={styles.heroDisclaimer}>* 건강 지표 중 하나일 뿐, 의학적 진단이 아닙니다</div>
                 </div>
-                <div className={styles.heroCategory} style={{ color: rich.category.color }}>
-                  {rich.category.name}
-                </div>
-                <div className={styles.heroSub}>{rich.category.desc}</div>
-                <div className={styles.heroDisclaimer}>* 건강 지표 중 하나일 뿐, 의학적 진단이 아닙니다</div>
-              </div>
+              </ResultBand>
 
               {/* BMI 게이지 */}
               <div className={styles.card}>

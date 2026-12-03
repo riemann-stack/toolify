@@ -8,6 +8,7 @@ import {
   A1C_MIN, A1C_MAX, EAG_MIN, EAG_MAX,
 } from './hba1cData'
 import s from './hba1c.module.css'
+import ResultBand from '@/components/ResultBand'
 
 type Mode = 'a1c' | 'eag'
 
@@ -89,31 +90,33 @@ export default function Hba1cClient() {
 
       {/* 결과 */}
       {result ? (
-        <div className={`${s.resultCard} ui-receipt`} role="status">
-          <div className={s.resultGrid}>
-            <div className={s.resItem}>
-              <span className={s.resLabel}>당화혈색소</span>
-              <span className={s.resValue}><RollingNumber value={fmt1(result.a1c)} /><small>%</small></span>
+        <ResultBand>
+          <div className={`${s.resultCard} ui-receipt`} role="status">
+            <div className={s.resultGrid}>
+              <div className={s.resItem}>
+                <span className={s.resLabel}>당화혈색소</span>
+                <span className={s.resValue}><RollingNumber value={fmt1(result.a1c)} /><small>%</small></span>
+              </div>
+              <div className={s.resArrow} aria-hidden>↔</div>
+              <div className={s.resItem}>
+                <span className={s.resLabel}>추정 평균혈당</span>
+                <span className={s.resValue}><RollingNumber value={fmt0(result.eagMg)} /><small>mg/dL</small></span>
+                <span className={s.resSub}>{fmt1(result.eagMmol)} mmol/L</span>
+              </div>
             </div>
-            <div className={s.resArrow} aria-hidden>↔</div>
-            <div className={s.resItem}>
-              <span className={s.resLabel}>추정 평균혈당</span>
-              <span className={s.resValue}><RollingNumber value={fmt0(result.eagMg)} /><small>mg/dL</small></span>
-              <span className={s.resSub}>{fmt1(result.eagMmol)} mmol/L</span>
-            </div>
+  
+            {band && (
+              <div className={s.bandBox} style={{ borderColor: band.color }}>
+                <span className={s.bandLabel} style={{ color: band.color }}>{band.label}</span>
+                <span className={s.bandNote}>{band.note}</span>
+              </div>
+            )}
+  
+            <p className={s.caveat}>
+              ⓘ eAG는 <strong>2~3개월 평균 혈당의 추정치</strong>입니다. 그날그날 재는 자가혈당(공복·식후)과는 다르며, 빈혈·임신·특정 혈액질환이 있으면 실제와 차이가 날 수 있습니다.
+            </p>
           </div>
-
-          {band && (
-            <div className={s.bandBox} style={{ borderColor: band.color }}>
-              <span className={s.bandLabel} style={{ color: band.color }}>{band.label}</span>
-              <span className={s.bandNote}>{band.note}</span>
-            </div>
-          )}
-
-          <p className={s.caveat}>
-            ⓘ eAG는 <strong>2~3개월 평균 혈당의 추정치</strong>입니다. 그날그날 재는 자가혈당(공복·식후)과는 다르며, 빈혈·임신·특정 혈액질환이 있으면 실제와 차이가 날 수 있습니다.
-          </p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={s.card} role="status">
           <p className={s.emptyNote}>

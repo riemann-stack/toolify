@@ -11,6 +11,7 @@ import {
   DEFAULT_SETTINGS, SELECTABLE_YEARS, clampYear,
   type BridgeSettings, type PeriodMode, type Plan, type DayInfo,
 } from './holidayBridgeUtils'
+import ResultBand from '@/components/ResultBand'
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
 const DOW_HEAD = ['일', '월', '화', '수', '목', '금', '토']
@@ -237,51 +238,55 @@ export default function HolidayBridgeClient() {
 
       {/* 히어로 */}
       {isFocus ? (
-        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-          {heroPlan ? (
-            <>
-              <p className={s.heroTop}>연차 {focusUsedK}개로 최대</p>
-              <p className={s.heroNum}>
-                <RollingNumber value={String(heroPlan.totalDays)} /><span className={s.heroUnit}>일 연속</span>
-              </p>
-              <div className={s.heroSub}>
-                <span><strong>{longKo(heroPlan.startDate)}</strong> ~ <strong>{longKo(heroPlan.endDate)}</strong></span>
-                <span>효율 <strong>{focusEff.toFixed(1)}배</strong></span>
-                <span>연차 0 기준 +<strong>{heroPlan.gained}일</strong></span>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
-              <p className={s.heroNum}>
-                <RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span>
-              </p>
-              <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} /></p>
-            </>
-          )}
-        </div>
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+            {heroPlan ? (
+              <>
+                <p className={s.heroTop}>연차 {focusUsedK}개로 최대</p>
+                <p className={s.heroNum}>
+                  <RollingNumber value={String(heroPlan.totalDays)} /><span className={s.heroUnit}>일 연속</span>
+                </p>
+                <div className={s.heroSub}>
+                  <span><strong>{longKo(heroPlan.startDate)}</strong> ~ <strong>{longKo(heroPlan.endDate)}</strong></span>
+                  <span>효율 <strong>{focusEff.toFixed(1)}배</strong></span>
+                  <span>연차 0 기준 +<strong>{heroPlan.gained}일</strong></span>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
+                <p className={s.heroNum}>
+                  <RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span>
+                </p>
+                <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} /></p>
+              </>
+            )}
+          </div>
+        </ResultBand>
       ) : (
-        <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-          {result.spread.plans.length > 0 ? (
-            <>
-              <p className={s.heroTop}>연차 {spreadUsedK}개를 분산해</p>
-              <p className={s.heroNum}>
-                <RollingNumber value={`+${spreadGained}`} /><span className={s.heroUnit}>일 추가 확보</span>
-              </p>
-              <div className={s.heroSub}>
-                <span><strong>{result.spread.plans.length}개</strong> 구간에 분산</span>
-                <span>총 사용 연차 <strong>{spreadUsedK}개</strong></span>
-                <span>잔여 <strong>{Math.max(0, settings.k - spreadUsedK)}개</strong></span>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
-              <p className={s.heroNum}><RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span></p>
-              <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} spread /></p>
-            </>
-          )}
-        </div>
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+            {result.spread.plans.length > 0 ? (
+              <>
+                <p className={s.heroTop}>연차 {spreadUsedK}개를 분산해</p>
+                <p className={s.heroNum}>
+                  <RollingNumber value={`+${spreadGained}`} /><span className={s.heroUnit}>일 추가 확보</span>
+                </p>
+                <div className={s.heroSub}>
+                  <span><strong>{result.spread.plans.length}개</strong> 구간에 분산</span>
+                  <span>총 사용 연차 <strong>{spreadUsedK}개</strong></span>
+                  <span>잔여 <strong>{Math.max(0, settings.k - spreadUsedK)}개</strong></span>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className={s.heroTop}>연차 0개 기준 최장 연휴</p>
+                <p className={s.heroNum}><RollingNumber value={String(result.baselineMaxRun)} /><span className={s.heroUnit}>일</span></p>
+                <p className={s.heroEmpty}><EmptyReason k={settings.k} year={settings.year} result={result} pastYear={isPastYear} spread /></p>
+              </>
+            )}
+          </div>
+        </ResultBand>
       )}
 
       {result.tailUncoveredYear !== null && (

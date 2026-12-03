@@ -5,6 +5,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useEffect, useMemo, useState } from 'react'
 import s from './baker-percent.module.css'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 유틸
@@ -912,17 +913,19 @@ export default function BakerPercentClient() {
           {/* HERO */}
           <div role="status">
             {analysis1.flourTotal > 0 && (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>총 반죽량</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmt(analysis1.totalWeight)} /></span>
-                  <span className={s.heroUnit}>g</span>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>총 반죽량</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmt(analysis1.totalWeight)} /></span>
+                    <span className={s.heroUnit}>g</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    밀가루 <span className={s.heroSubAccent}>{fmt(analysis1.flourTotal)}g (100%)</span> ·
+                    {' '}수분율 <span className={s.heroSubAccent}>{round1(analysis1.hydration)}%</span>
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  밀가루 <span className={s.heroSubAccent}>{fmt(analysis1.flourTotal)}g (100%)</span> ·
-                  {' '}수분율 <span className={s.heroSubAccent}>{round1(analysis1.hydration)}%</span>
-                </p>
-              </div>
+              </ResultBand>
             )}
           </div>
 
@@ -1103,17 +1106,19 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {analysis2.flourTotal > 0 && (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLead}>총 반죽량</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(analysis2.totalWeight)} /></span>
-                <span className={s.heroUnit}>g</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLead}>총 반죽량</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(analysis2.totalWeight)} /></span>
+                  <span className={s.heroUnit}>g</span>
+                </div>
+                <p className={s.heroSub}>
+                  밀가루 {fmt(analysis2.flourTotal)}g · 총 배합률 <span className={s.heroSubAccent}>{pctStr(analysis2.totalPercent)}%</span>
+                  {' · '}수분율 <span className={s.heroSubAccent}>{round1(analysis2.hydration)}%</span>
+                </p>
               </div>
-              <p className={s.heroSub}>
-                밀가루 {fmt(analysis2.flourTotal)}g · 총 배합률 <span className={s.heroSubAccent}>{pctStr(analysis2.totalPercent)}%</span>
-                {' · '}수분율 <span className={s.heroSubAccent}>{round1(analysis2.hydration)}%</span>
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 합계 표 */}
@@ -1300,17 +1305,19 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {tab3Calc.totalPct > 0 && (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLead}>총 반죽량 {fmt(targetTotal)}g 기준</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmt(tab3Calc.flour)} /></span>
-                <span className={s.heroUnit}>g 밀가루</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLead}>총 반죽량 {fmt(targetTotal)}g 기준</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmt(tab3Calc.flour)} /></span>
+                  <span className={s.heroUnit}>g 밀가루</span>
+                </div>
+                <p className={s.heroSub}>
+                  총 배합률 <span className={s.heroSubAccent}>{pctStr(tab3Calc.totalPct)}%</span> ·
+                  {' '}수분율 <span className={s.heroSubAccent}>{round1(tab3Calc.hydration)}%</span>
+                </p>
               </div>
-              <p className={s.heroSub}>
-                총 배합률 <span className={s.heroSubAccent}>{pctStr(tab3Calc.totalPct)}%</span> ·
-                {' '}수분율 <span className={s.heroSubAccent}>{round1(tab3Calc.hydration)}%</span>
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 합계 표 */}
@@ -1437,18 +1444,20 @@ export default function BakerPercentClient() {
 
           {/* HERO */}
           {tab4Calc.totalFlour > 0 && (
-            <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLead}>전체 수분율</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={String(round1(tab4Calc.totalHydration))} /></span>
-                <span className={s.heroUnit}>%</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status">
+                <p className={s.heroLead}>전체 수분율</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={String(round1(tab4Calc.totalHydration))} /></span>
+                  <span className={s.heroUnit}>%</span>
+                </div>
+                <p className={s.heroSub}>
+                  본반죽 수분율 <span className={s.heroSubAccent}>{round1(tab4Calc.mainHydration)}%</span> +
+                  {' '}프리퍼먼트 <span className={s.heroSubAccent}>{pfTotal}g ({pfHydration}%)</span>
+                  {' = '}<span className={s.heroSubAccent}>{round1(tab4Calc.totalHydration)}%</span>
+                </p>
               </div>
-              <p className={s.heroSub}>
-                본반죽 수분율 <span className={s.heroSubAccent}>{round1(tab4Calc.mainHydration)}%</span> +
-                {' '}프리퍼먼트 <span className={s.heroSubAccent}>{pfTotal}g ({pfHydration}%)</span>
-                {' = '}<span className={s.heroSubAccent}>{round1(tab4Calc.totalHydration)}%</span>
-              </p>
-            </div>
+            </ResultBand>
           )}
 
           {/* 분리 표 */}

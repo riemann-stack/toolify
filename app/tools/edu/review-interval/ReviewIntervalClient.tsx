@@ -10,6 +10,7 @@ import {
   type Difficulty, type Intensity, scheduleOffsets, addDays, diffDays, buildSimpleSchedule, sm2,
   CURVE_BASE_STABILITY, CURVE_GROWTH, examLoad, examShortage, DAILY_REVIEW_SHARE, DAILY_REVIEW_MAX, REVIEW_COST_RATIO,
 } from './reviewIntervalUtils'
+import ResultBand from '@/components/ResultBand'
 
 // ─────────────────────────────────────────────
 // 데이터·상수
@@ -591,13 +592,15 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {simpleSchedule.length > 0 && (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>다음 복습일</p>
-                <p className={s.heroNum}>{fmtKorean(simpleSchedule[0].date)}</p>
-                <p className={s.heroSub}>
-                  <strong>{dDay(simpleSchedule[0].date)}</strong> · 1차 복습 ({simpleSchedule[0].interval}일 후)
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>다음 복습일</p>
+                  <p className={s.heroNum}>{fmtKorean(simpleSchedule[0].date)}</p>
+                  <p className={s.heroSub}>
+                    <strong>{dDay(simpleSchedule[0].date)}</strong> · 1차 복습 ({simpleSchedule[0].interval}일 후)
+                  </p>
+                </div>
+              </ResultBand>
             )}
             {mounted && simpleSchedule.length === 0 && (
               <div className={s.warnCard}>
@@ -714,14 +717,16 @@ export default function ReviewIntervalClient() {
           {/* HERO */}
           <div role="status">
             {!mounted ? null : sm2Result.dateValid ? (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>다음 복습일</p>
-                <p className={s.heroNum}>{fmtKorean(sm2Result.nextDate)}</p>
-                <p className={s.heroSub}>
-                  <strong>{dDay(sm2Result.nextDate)}</strong> ·
-                  {sm2Quality < 3 ? ' 처음부터 다시 (간격 1일)' : ` 간격 ${sm2Result.nextInterval}일`}
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>다음 복습일</p>
+                  <p className={s.heroNum}>{fmtKorean(sm2Result.nextDate)}</p>
+                  <p className={s.heroSub}>
+                    <strong>{dDay(sm2Result.nextDate)}</strong> ·
+                    {sm2Quality < 3 ? ' 처음부터 다시 (간격 1일)' : ` 간격 ${sm2Result.nextInterval}일`}
+                  </p>
+                </div>
+              </ResultBand>
             ) : (
               <div className={s.warnCard}>마지막 복습일을 선택하면 다음 복습일을 계산합니다. (다음 간격 {sm2Result.nextInterval}일)</div>
             )}
@@ -977,13 +982,15 @@ export default function ReviewIntervalClient() {
 
           {examPlan && !('error' in examPlan) && (
             <>
-              <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLead}>일별 권장 학습량</p>
-                <p className={s.heroNum}>매일 신규 <RollingNumber value={String(examPlan.newItemsPerDay)} />개</p>
-                <p className={s.heroSub}>
-                  <strong>D-{examPlan.daysLeft}</strong> · 일평균 약 {examPlan.itemsPerDay}개 처리 · 하루 {dailyHours}시간 권장
-                </p>
-              </div>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`} role="status">
+                  <p className={s.heroLead}>일별 권장 학습량</p>
+                  <p className={s.heroNum}>매일 신규 <RollingNumber value={String(examPlan.newItemsPerDay)} />개</p>
+                  <p className={s.heroSub}>
+                    <strong>D-{examPlan.daysLeft}</strong> · 일평균 약 {examPlan.itemsPerDay}개 처리 · 하루 {dailyHours}시간 권장
+                  </p>
+                </div>
+              </ResultBand>
 
               {examPlan.isShortage && (
                 <div className={s.warnCard}>

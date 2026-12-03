@@ -10,6 +10,7 @@ import {
   ageRank, peakAge, singleAgeBars, regionBandShares, findRegion, segLabel, type Sex,
 } from './marriageAgeData'
 import s from './marriage-age.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
 const pct1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -93,52 +94,54 @@ export default function MarriageAgeClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{LATEST}년에 처음 결혼한 {sexLabel} 100명을 나이 어린 순으로 세우면</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={String(result.rank)} /><span className={s.heroUnit}>번째</span>
-            </p>
-            <p className={s.resultSub}>
-              {result.grouped
-                ? <>통계가 {josa(segLabel(result.seg), '을', '를')} 한데 묶어 내서 그 안을 고르게 나눠 본 자리예요.</>
-                : <>만 {result.age}세에 결혼한 사람이 <strong>{pct1(result.same)}%</strong>라 {result.rankFrom === result.rankTo ? `${result.rankFrom}번째` : `${result.rankFrom}~${result.rankTo}번째`} 자리를 함께 써요.</>}
-            </p>
-            <div className={s.split} aria-hidden="true">
-              <span className={s.splitA} style={{ width: `${result.younger}%` }} />
-              <span className={s.splitB} style={{ width: `${Math.max(result.same, 0.6)}%` }} />
-              <span className={s.splitC} style={{ width: `${result.older}%` }} />
-            </div>
-            <div className={s.splitLegend}>
-              <span>나보다 일찍 <b>{pct1(result.younger)}%</b></span>
-              <span>같은 나이 <b>{pct1(result.same)}%</b></span>
-              <span>나보다 늦게 <b>{pct1(result.older)}%</b></span>
-            </div>
-            <p className={s.resultSub}>
-              {LATEST}년 평균 초혼 나이는 {sexLabel} <strong>{nationMean.toFixed(2)}세</strong>, 가장 많이 결혼한 나이는 만 {peak.age}세({pct1(peak.share)}%)예요.
-            </p>
-          </>
-        ) : (
-          <p className={s.emptyNote}>첫 결혼 나이(만)를 넣으면 {LATEST}년 초혼 부부 {COUPLES[LATEST].total.toLocaleString('ko-KR')}쌍 가운데 몇 번째인지 계산해요.</p>
-        )}
-
-        {/* 나이별 막대 — 1세 단위 구간 */}
-        <div className={s.bars} aria-hidden="true">
-          {bars.map((b) => (
-            <span key={b.age} className={`${s.bar} ${result && !result.grouped && result.age === b.age ? s.barOn : ''}`}
-              style={{ height: `${Math.max(2, (b.share / maxBar) * 100)}%` }} />
-          ))}
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{LATEST}년에 처음 결혼한 {sexLabel} 100명을 나이 어린 순으로 세우면</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={String(result.rank)} /><span className={s.heroUnit}>번째</span>
+              </p>
+              <p className={s.resultSub}>
+                {result.grouped
+                  ? <>통계가 {josa(segLabel(result.seg), '을', '를')} 한데 묶어 내서 그 안을 고르게 나눠 본 자리예요.</>
+                  : <>만 {result.age}세에 결혼한 사람이 <strong>{pct1(result.same)}%</strong>라 {result.rankFrom === result.rankTo ? `${result.rankFrom}번째` : `${result.rankFrom}~${result.rankTo}번째`} 자리를 함께 써요.</>}
+              </p>
+              <div className={s.split} aria-hidden="true">
+                <span className={s.splitA} style={{ width: `${result.younger}%` }} />
+                <span className={s.splitB} style={{ width: `${Math.max(result.same, 0.6)}%` }} />
+                <span className={s.splitC} style={{ width: `${result.older}%` }} />
+              </div>
+              <div className={s.splitLegend}>
+                <span>나보다 일찍 <b>{pct1(result.younger)}%</b></span>
+                <span>같은 나이 <b>{pct1(result.same)}%</b></span>
+                <span>나보다 늦게 <b>{pct1(result.older)}%</b></span>
+              </div>
+              <p className={s.resultSub}>
+                {LATEST}년 평균 초혼 나이는 {sexLabel} <strong>{nationMean.toFixed(2)}세</strong>, 가장 많이 결혼한 나이는 만 {peak.age}세({pct1(peak.share)}%)예요.
+              </p>
+            </>
+          ) : (
+            <p className={s.emptyNote}>첫 결혼 나이(만)를 넣으면 {LATEST}년 초혼 부부 {COUPLES[LATEST].total.toLocaleString('ko-KR')}쌍 가운데 몇 번째인지 계산해요.</p>
+          )}
+  
+          {/* 나이별 막대 — 1세 단위 구간 */}
+          <div className={s.bars} aria-hidden="true">
+            {bars.map((b) => (
+              <span key={b.age} className={`${s.bar} ${result && !result.grouped && result.age === b.age ? s.barOn : ''}`}
+                style={{ height: `${Math.max(2, (b.share / maxBar) * 100)}%` }} />
+            ))}
+          </div>
+          <div className={s.barAxis} aria-hidden="true">
+            <span>{bars[0].age}세</span>
+            <span>{bars[Math.floor(bars.length / 2)].age}세</span>
+            <span>{bars[bars.length - 1].age}세</span>
+          </div>
+          <p className={s.barNote}>
+            막대 하나가 만 나이 한 살이에요({LATEST}년 초혼 {sexLabel === '남성' ? '남편' : '아내'}, 1세 단위로 나온 {bars[0].age}~{bars[bars.length - 1].age}세).
+          </p>
         </div>
-        <div className={s.barAxis} aria-hidden="true">
-          <span>{bars[0].age}세</span>
-          <span>{bars[Math.floor(bars.length / 2)].age}세</span>
-          <span>{bars[bars.length - 1].age}세</span>
-        </div>
-        <p className={s.barNote}>
-          막대 하나가 만 나이 한 살이에요({LATEST}년 초혼 {sexLabel === '남성' ? '남편' : '아내'}, 1세 단위로 나온 {bars[0].age}~{bars[bars.length - 1].age}세).
-        </p>
-      </div>
+      </ResultBand>
 
       {/* 결과 공유 */}
       {result && (

@@ -12,6 +12,7 @@ import {
   simulateRateChanges, calcAffordableLoan, calcDSR,
   won, formatEok, parseAmount,
 } from './loanUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* 금액 입력 — 실시간 천 단위 콤마 (dsr 패턴) */
 const comma = (v: string): string => {
@@ -487,17 +488,19 @@ export default function LoanClient() {
 
           {prepayResult && (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>순절감액</div>
-                <div className={styles.heroNum}
-                  style={{ color: prepayResult.netSaving > 0 ? 'var(--yellow-700)' : 'var(--danger)' }}>
-                  {prepayResult.netSaving > 0 ? '−' : '+'}<RollingNumber value={formatEok(Math.abs(prepayResult.netSaving))} />
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>순절감액</div>
+                  <div className={styles.heroNum}
+                    style={{ color: prepayResult.netSaving > 0 ? 'var(--yellow-700)' : 'var(--danger)' }}>
+                    {prepayResult.netSaving > 0 ? '−' : '+'}<RollingNumber value={formatEok(Math.abs(prepayResult.netSaving))} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    중도상환 {formatEok(parseAmount(prepaymentAmount) * 10_000)} · {effPrepayMonth}개월차 시점 ·
+                    {' '}{prepaymentMode === 'reduce-period' ? `${prepayResult.monthsShortened}개월 단축` : `월 상환액 ${won(prepayResult.newMonthlyPayment)}`}
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  중도상환 {formatEok(parseAmount(prepaymentAmount) * 10_000)} · {effPrepayMonth}개월차 시점 ·
-                  {' '}{prepaymentMode === 'reduce-period' ? `${prepayResult.monthsShortened}개월 단축` : `월 상환액 ${won(prepayResult.newMonthlyPayment)}`}
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <label className={styles.cardLabel}>비교</label>
@@ -598,17 +601,19 @@ export default function LoanClient() {
 
           {refiResult && (
             <>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>{refiResult.isWorthwhile ? '✨ 갈아타기 절감' : '⚠️ 갈아타기 손해'}</div>
-                <div className={styles.heroNum}
-                  style={{ color: refiResult.isWorthwhile ? 'var(--success)' : 'var(--danger)' }}>
-                  {refiResult.totalSaving > 0 ? '−' : '+'}<RollingNumber value={formatEok(Math.abs(refiResult.totalSaving))} />
+              <ResultBand>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>{refiResult.isWorthwhile ? '✨ 갈아타기 절감' : '⚠️ 갈아타기 손해'}</div>
+                  <div className={styles.heroNum}
+                    style={{ color: refiResult.isWorthwhile ? 'var(--success)' : 'var(--danger)' }}>
+                    {refiResult.totalSaving > 0 ? '−' : '+'}<RollingNumber value={formatEok(Math.abs(refiResult.totalSaving))} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    월 상환액 차이 {refiResult.monthlyPaymentDiff > 0 ? '+' : ''}{won(refiResult.monthlyPaymentDiff)}
+                    {refiResult.breakEvenMonths !== null && ` · 손익분기 ${refiResult.breakEvenMonths}개월`}
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  월 상환액 차이 {refiResult.monthlyPaymentDiff > 0 ? '+' : ''}{won(refiResult.monthlyPaymentDiff)}
-                  {refiResult.breakEvenMonths !== null && ` · 손익분기 ${refiResult.breakEvenMonths}개월`}
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <label className={styles.cardLabel}>비교</label>
@@ -715,18 +720,20 @@ export default function LoanClient() {
           </div>
 
           {reverseResult && (
-            <div className={`${styles.hero} ui-receipt`} role="status">
-              <div className={styles.heroLabel}>감당 가능 대출 원금</div>
-              <div className={styles.heroNum} style={{ color: 'var(--purple-600)' }}>
-                <RollingNumber value={formatEok(reverseResult.principal)} />
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
+                <div className={styles.heroLabel}>감당 가능 대출 원금</div>
+                <div className={styles.heroNum} style={{ color: 'var(--purple-600)' }}>
+                  <RollingNumber value={formatEok(reverseResult.principal)} />
+                </div>
+                <div className={styles.heroSub}>
+                  월 {won(parseAmount(revMonthly) * 10_000)} · {revRateNum}% · {revMonthsNum}개월 ({(revMonthsNum / 12).toFixed(0)}년)
+                </div>
+                <div className={styles.heroDesc}>
+                  총 이자 {formatEok(reverseResult.totalInterest)} · 총 상환액 {formatEok(reverseResult.totalPayment)}
+                </div>
               </div>
-              <div className={styles.heroSub}>
-                월 {won(parseAmount(revMonthly) * 10_000)} · {revRateNum}% · {revMonthsNum}개월 ({(revMonthsNum / 12).toFixed(0)}년)
-              </div>
-              <div className={styles.heroDesc}>
-                총 이자 {formatEok(reverseResult.totalInterest)} · 총 상환액 {formatEok(reverseResult.totalPayment)}
-              </div>
-            </div>
+            </ResultBand>
           )}
 
           <div className={styles.card}>

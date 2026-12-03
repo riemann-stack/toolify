@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef, useId } from 'react'
 import styles from './drake.module.css'
 import { calcDistance, PRESETS, type DrakeParams, type PresetId } from './drakeUtils'
+import ResultBand from '@/components/ResultBand'
 
 /* prefers-reduced-motion 사용자는 트윈 생략 — 값 즉시 적용 */
 function prefersReducedMotion(): boolean {
@@ -386,15 +387,17 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
       </div>
 
       {/* 결과 히어로 */}
-      <div className={`${styles.hero} ${styles['heroTone_' + tone]} ui-receipt`}>
-        <div className={styles.heroLabel}>교신 가능한 문명 수 (N)</div>
-        <CountUp value={N} />
-        <div className={styles.heroUnit}>개의 문명</div>
-        <p className={styles.heroMsg}>{msg}</p>
-        <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
-          은하 내 교신 가능 문명 약 {formatN(N)}개 · {badge.label}
-        </span>
-      </div>
+      <ResultBand>
+        <div className={`${styles.hero} ${styles['heroTone_' + tone]} ui-receipt`}>
+          <div className={styles.heroLabel}>교신 가능한 문명 수 (N)</div>
+          <CountUp value={N} />
+          <div className={styles.heroUnit}>개의 문명</div>
+          <p className={styles.heroMsg}>{msg}</p>
+          <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
+            은하 내 교신 가능 문명 약 {formatN(N)}개 · {badge.label}
+          </span>
+        </div>
+      </ResultBand>
 
       {/* 스케일 + 배지 */}
       <div className={styles.scaleCard}>

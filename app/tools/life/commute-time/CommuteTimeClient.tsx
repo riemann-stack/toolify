@@ -9,6 +9,7 @@ import {
   commuteRank, bandShares, shareOver60, yearlyHours, findGroup, isMode,
 } from './commuteData'
 import s from './commute-time.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const pct1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const CHIPS = [15, 20, 30, 40, 60, 90]
@@ -92,33 +93,35 @@ export default function CommuteTimeClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{who} 100명을 출근 시간이 짧은 순으로 세우면</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={String(result.rank)} /><span className={s.heroUnit}>번째</span>
-            </p>
-            <p className={s.resultSub}>
-              {BAND_LABELS[result.band]} 구간에 <strong>{pct1(result.inBand)}%</strong>가 함께 있어서
-              {result.rankFrom === result.rankTo ? ` ${result.rankFrom}번째` : ` ${result.rankFrom}~${result.rankTo}번째`} 사이예요.
-              통계가 구간으로만 나와서 그 안의 자리는 고르게 나눠 본 추정입니다.
-            </p>
-            <div className={s.split} aria-hidden="true">
-              <span className={s.splitA} style={{ width: `${result.belowBand}%` }} />
-              <span className={s.splitB} style={{ width: `${Math.max(result.inBand, 0.6)}%` }} />
-              <span className={s.splitC} style={{ width: `${result.aboveBand}%` }} />
-            </div>
-            <div className={s.splitLegend}>
-              <span>더 짧은 구간 <b>{pct1(result.belowBand)}%</b></span>
-              <span>같은 구간 <b>{pct1(result.inBand)}%</b></span>
-              <span>더 긴 구간 <b>{pct1(result.aboveBand)}%</b></span>
-            </div>
-          </>
-        ) : (
-          <p className={s.emptyNote}>출근 시간(분)을 넣으면 2025 인구주택총조사 통근 인구 분포로 100명 중 몇 번째인지 계산해요.</p>
-        )}
-      </div>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{who} 100명을 출근 시간이 짧은 순으로 세우면</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={String(result.rank)} /><span className={s.heroUnit}>번째</span>
+              </p>
+              <p className={s.resultSub}>
+                {BAND_LABELS[result.band]} 구간에 <strong>{pct1(result.inBand)}%</strong>가 함께 있어서
+                {result.rankFrom === result.rankTo ? ` ${result.rankFrom}번째` : ` ${result.rankFrom}~${result.rankTo}번째`} 사이예요.
+                통계가 구간으로만 나와서 그 안의 자리는 고르게 나눠 본 추정입니다.
+              </p>
+              <div className={s.split} aria-hidden="true">
+                <span className={s.splitA} style={{ width: `${result.belowBand}%` }} />
+                <span className={s.splitB} style={{ width: `${Math.max(result.inBand, 0.6)}%` }} />
+                <span className={s.splitC} style={{ width: `${result.aboveBand}%` }} />
+              </div>
+              <div className={s.splitLegend}>
+                <span>더 짧은 구간 <b>{pct1(result.belowBand)}%</b></span>
+                <span>같은 구간 <b>{pct1(result.inBand)}%</b></span>
+                <span>더 긴 구간 <b>{pct1(result.aboveBand)}%</b></span>
+              </div>
+            </>
+          ) : (
+            <p className={s.emptyNote}>출근 시간(분)을 넣으면 2025 인구주택총조사 통근 인구 분포로 100명 중 몇 번째인지 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 결과 공유 */}
       {result && (

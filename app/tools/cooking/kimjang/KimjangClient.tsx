@@ -13,6 +13,7 @@ import {
   calcIngredients,
   type CalculatedIngredient,
 } from './kimjangData'
+import ResultBand from '@/components/ResultBand'
 
 type Profile = typeof CONSUMPTION_PROFILES[number]['id']
 
@@ -193,38 +194,40 @@ export default function KimjangClient() {
       </Disclaimer>
 
       {/* ── 메인 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`}>
-        {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
-        <div role="status">
-        <div className={s.heroLabel}>
-          {adults}성인 {kids > 0 ? `+ ${kids}어린이 · ` : '·'} {months}개월 분량
-        </div>
-        <div className={s.heroBigRow}>
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={String(adjustedCabbages)} /></div>
-            <div className={s.heroUnit}>포기</div>
-            <div className={s.heroSub}>{noPeople ? '인원을 입력하면 다시 계산돼요' : `배추 (≈${(adjustedCabbages * 3).toFixed(0)}kg)`}</div>
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`}>
+          {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
+          <div role="status">
+          <div className={s.heroLabel}>
+            {adults}성인 {kids > 0 ? `+ ${kids}어린이 · ` : '·'} {months}개월 분량
           </div>
-          <div className={s.heroDivider} />
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)} /></div>
-            <div className={s.heroUnit}>{totalWon >= 10000 ? '만원' : '천원'}</div>
-            <div className={s.heroSub}>예상 비용 ({totalWon.toLocaleString()}원)</div>
+          <div className={s.heroBigRow}>
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={String(adjustedCabbages)} /></div>
+              <div className={s.heroUnit}>포기</div>
+              <div className={s.heroSub}>{noPeople ? '인원을 입력하면 다시 계산돼요' : `배추 (≈${(adjustedCabbages * 3).toFixed(0)}kg)`}</div>
+            </div>
+            <div className={s.heroDivider} />
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={totalWon >= 10000 ? (totalWon / 10000).toFixed(1) : (totalWon / 1000).toFixed(0)} /></div>
+              <div className={s.heroUnit}>{totalWon >= 10000 ? '만원' : '천원'}</div>
+              <div className={s.heroSub}>예상 비용 ({totalWon.toLocaleString()}원)</div>
+            </div>
+          </div>
+          </div>
+          <div className={s.heroFootRow}>
+            <span className={s.priceSource}>{priceSourceInfo}</span>
+            <button
+              type="button"
+              className={s.refreshBtn}
+              onClick={fetchLivePrices}
+              disabled={priceLoading}
+            >
+              {priceLoading ? '조회 중…' : '↻ 최신 시세'}
+            </button>
           </div>
         </div>
-        </div>
-        <div className={s.heroFootRow}>
-          <span className={s.priceSource}>{priceSourceInfo}</span>
-          <button
-            type="button"
-            className={s.refreshBtn}
-            onClick={fetchLivePrices}
-            disabled={priceLoading}
-          >
-            {priceLoading ? '조회 중…' : '↻ 최신 시세'}
-          </button>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ── 인원·소비 ── */}
       <div className={s.card}>

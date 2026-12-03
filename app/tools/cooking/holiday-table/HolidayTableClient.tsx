@@ -8,6 +8,7 @@ import {
   HOLIDAYS, ITEMS, calcRows, CHARYE_LAYOUT, SAVING_TIPS,
   type Category, type HolidayId, type FormatId,
 } from './holidayData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_holiday_table_v1'
 const FORMAT_IDS: FormatId[] = ['formal', 'simple', 'meal']
@@ -273,48 +274,50 @@ export default function HolidayTableClient() {
       </div>
 
       {/* ── 메인 결과 히어로 ── */}
-      <div className={`${s.heroCard} ui-receipt`}>
-        {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
-        <div role="status">
-        <div className={s.heroLabel}>
-          {cfg.emoji} {cfg.name} {fmt.name} · {people}{unitWord}
-        </div>
-        <div className={s.heroBigRow}>
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}>
-              <RollingNumber value={grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)} />
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`}>
+          {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
+          <div role="status">
+          <div className={s.heroLabel}>
+            {cfg.emoji} {cfg.name} {fmt.name} · {people}{unitWord}
+          </div>
+          <div className={s.heroBigRow}>
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}>
+                <RollingNumber value={grandTotal >= 100000 ? (grandTotal / 10000).toFixed(1) : (grandTotal / 1000).toFixed(0)} />
+              </div>
+              <div className={s.heroUnit}>{grandTotal >= 100000 ? '만원' : '천원'}</div>
+              <div className={s.heroSub}>총 비용 ({grandTotal.toLocaleString()}원)</div>
             </div>
-            <div className={s.heroUnit}>{grandTotal >= 100000 ? '만원' : '천원'}</div>
-            <div className={s.heroSub}>총 비용 ({grandTotal.toLocaleString()}원)</div>
+            <div className={s.heroDivider} />
+            <div className={s.heroBigItem}>
+              <div className={s.heroNum}><RollingNumber value={perPersonCost.toLocaleString()} /></div>
+              <div className={s.heroUnit}>원</div>
+              <div className={s.heroSub}>1{unitWord}당 비용</div>
+            </div>
           </div>
-          <div className={s.heroDivider} />
-          <div className={s.heroBigItem}>
-            <div className={s.heroNum}><RollingNumber value={perPersonCost.toLocaleString()} /></div>
-            <div className={s.heroUnit}>원</div>
-            <div className={s.heroSub}>1{unitWord}당 비용</div>
+          </div>
+          <div className={s.heroFootRow}>
+            <span className={s.priceSource}>
+              {priceError
+                ? '※ 시세 조회 실패 — 평균가 적용 (참고용)'
+                : liveTargetsHere.length > 0 && liveCount === liveTargetsHere.length
+                  ? `✓ KAMIS 실시간 시세 적용 (농산물 ${liveTargetsHere.length}종)`
+                  : liveCount > 0
+                    ? `✓ KAMIS 실시간 시세 ${liveCount}/${liveTargetsHere.length}종 적용 · 나머지는 평균가`
+                    : '※ 최근 시장 평균가 (참고용)'}
+            </span>
+            <button
+              type="button"
+              className={s.refreshBtn}
+              onClick={fetchLivePrices}
+              disabled={priceLoading}
+            >
+              {priceLoading ? '조회 중…' : '↻ 최신 시세'}
+            </button>
           </div>
         </div>
-        </div>
-        <div className={s.heroFootRow}>
-          <span className={s.priceSource}>
-            {priceError
-              ? '※ 시세 조회 실패 — 평균가 적용 (참고용)'
-              : liveTargetsHere.length > 0 && liveCount === liveTargetsHere.length
-                ? `✓ KAMIS 실시간 시세 적용 (농산물 ${liveTargetsHere.length}종)`
-                : liveCount > 0
-                  ? `✓ KAMIS 실시간 시세 ${liveCount}/${liveTargetsHere.length}종 적용 · 나머지는 평균가`
-                  : '※ 최근 시장 평균가 (참고용)'}
-          </span>
-          <button
-            type="button"
-            className={s.refreshBtn}
-            onClick={fetchLivePrices}
-            disabled={priceLoading}
-          >
-            {priceLoading ? '조회 중…' : '↻ 최신 시세'}
-          </button>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ── 카테고리별 품목 ── */}
       <div className={s.card}>

@@ -4,6 +4,7 @@ import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
 import s from './molding.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const PYUNG_TO_M2 = 3.3058
 
@@ -538,17 +539,19 @@ export default function MoldingClient() {
           {/* ── HERO — 상시 래퍼: 첫 결과부터 스크린리더 낭독 ── */}
           <div role="status">
           {selectedTypes.size > 0 && dims.perimeter > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>필요한 몰딩</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={String(calc.grandCount)} /></span>
-                <span className={s.heroUnit}>개</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>필요한 몰딩</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={String(calc.grandCount)} /></span>
+                  <span className={s.heroUnit}>개</span>
+                </div>
+                <p className={s.heroSub}>
+                  총 길이 <span className={s.heroSubAccent}>{fmt(calc.grandTotal, 1)}m</span> ·
+                  {' '}{selectedMaterial.name} 몰딩 <span className={s.heroSubAccent}>{effectiveUnitLen}m × {calc.grandCount}개</span>
+                </p>
               </div>
-              <p className={s.heroSub}>
-                총 길이 <span className={s.heroSubAccent}>{fmt(calc.grandTotal, 1)}m</span> ·
-                {' '}{selectedMaterial.name} 몰딩 <span className={s.heroSubAccent}>{effectiveUnitLen}m × {calc.grandCount}개</span>
-              </p>
-            </div>
+            </ResultBand>
           )}
           </div>
 

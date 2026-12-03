@@ -12,6 +12,7 @@ import {
   getCity, calcBudget, diagnose, autoFill, DEFAULT_SELECTION,
   fmtMan, fmtCurrency,
 } from './travelBudgetUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'cities' | 'diagnose' | 'compare'
 
@@ -446,21 +447,23 @@ export default function TravelBudgetClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-            <p className={s.heroLabel}>{city.flag} {city.shortName} · {STYLES.find((s) => s.id === style)!.label} · {inp.days}일 · {inp.people}명</p>
-            <p className={s.heroValue}>
-              총 <strong><RollingNumber value={fmtMan(result.total)} /></strong>
-            </p>
-            <p className={s.heroSub}>
-              1인 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson)}</strong>
-              {' · '}1인 하루 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson / inp.days)}</strong>
-              {' · '}전체 하루 <strong>{fmtMan(result.perDay)}</strong>
-              <br />현지 통화 ≈ <strong>{fmtCurrency(totalNative, city.currencyUnit, totalNative > 1000 ? 0 : 2)}</strong>
-              {' · '}도시 평균 대비 <strong style={{ color: vsAvgPct > 30 ? 'var(--pink-600)' : vsAvgPct < -30 ? 'var(--teal-600)' : 'var(--text)' }}>
-                {vsAvgPct > 0 ? '+' : ''}{vsAvgPct.toFixed(0)}%
-              </strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+              <p className={s.heroLabel}>{city.flag} {city.shortName} · {STYLES.find((s) => s.id === style)!.label} · {inp.days}일 · {inp.people}명</p>
+              <p className={s.heroValue}>
+                총 <strong><RollingNumber value={fmtMan(result.total)} /></strong>
+              </p>
+              <p className={s.heroSub}>
+                1인 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson)}</strong>
+                {' · '}1인 하루 <strong style={{ color: 'var(--accent)' }}>{fmtMan(result.perPerson / inp.days)}</strong>
+                {' · '}전체 하루 <strong>{fmtMan(result.perDay)}</strong>
+                <br />현지 통화 ≈ <strong>{fmtCurrency(totalNative, city.currencyUnit, totalNative > 1000 ? 0 : 2)}</strong>
+                {' · '}도시 평균 대비 <strong style={{ color: vsAvgPct > 30 ? 'var(--pink-600)' : vsAvgPct < -30 ? 'var(--teal-600)' : 'var(--text)' }}>
+                  {vsAvgPct > 0 ? '+' : ''}{vsAvgPct.toFixed(0)}%
+                </strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 도넛 차트 */}
           <div className={s.card}>

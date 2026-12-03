@@ -10,6 +10,7 @@ import {
   weightInputError, WEIGHT_MIN, WEIGHT_MAX, type Sex, type WeightBand,
 } from './weightRankData'
 import s from './weight-rank.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
 const kg1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
@@ -127,43 +128,45 @@ export default function WeightRankClient() {
       </div>
 
       {/* 결과 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>같은 {sexLabel} {band.label} 100명을 가벼운 순으로 세우면</p>
-        {result ? (
-          <>
-            <p className={s.hero}>
-              <RollingNumber value={String(result.rankFromLight)} /><span className={s.heroUnit}>번째</span>
-            </p>
-            <p className={s.resultSub}>
-              평균 {kg1(band.mean)}kg보다{' '}
-              <strong>{result.diff === 0 ? '차이 없음' : `${kg1(Math.abs(result.diff))}kg ${result.diff > 0 ? '무거워요' : '가벼워요'}`}</strong>
-              {' '}· 무거운 쪽에서는 {result.rankFromHeavy}번째
-            </p>
-            <div className={s.curveBox}>
-              <DistCurve band={band} kg={result.kg} />
-              <div className={s.ticks} aria-hidden="true">
-                <span>가벼운 5% <b>{kg1(q[0])}</b></span>
-                <span>가운데 <b>{kg1(q[2])}</b></span>
-                <span>무거운 5% <b>{kg1(q[4])}</b></span>
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>같은 {sexLabel} {band.label} 100명을 가벼운 순으로 세우면</p>
+          {result ? (
+            <>
+              <p className={s.hero}>
+                <RollingNumber value={String(result.rankFromLight)} /><span className={s.heroUnit}>번째</span>
+              </p>
+              <p className={s.resultSub}>
+                평균 {kg1(band.mean)}kg보다{' '}
+                <strong>{result.diff === 0 ? '차이 없음' : `${kg1(Math.abs(result.diff))}kg ${result.diff > 0 ? '무거워요' : '가벼워요'}`}</strong>
+                {' '}· 무거운 쪽에서는 {result.rankFromHeavy}번째
+              </p>
+              <div className={s.curveBox}>
+                <DistCurve band={band} kg={result.kg} />
+                <div className={s.ticks} aria-hidden="true">
+                  <span>가벼운 5% <b>{kg1(q[0])}</b></span>
+                  <span>가운데 <b>{kg1(q[2])}</b></span>
+                  <span>무거운 5% <b>{kg1(q[4])}</b></span>
+                </div>
+                <p className={s.curveNote}>
+                  칠한 부분이 나보다 가벼운 사람(약 {result.lighterPct.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}%)이에요.
+                  {sexLabel} {band.label} 평균 {kg1(band.mean)}kg · 표준편차 {kg1(band.sd)}kg(2024 국민체력측정통계)로 그린 곡선입니다.
+                </p>
               </div>
-              <p className={s.curveNote}>
-                칠한 부분이 나보다 가벼운 사람(약 {result.lighterPct.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}%)이에요.
-                {sexLabel} {band.label} 평균 {kg1(band.mean)}kg · 표준편차 {kg1(band.sd)}kg(2024 국민체력측정통계)로 그린 곡선입니다.
+              {result.clamped && (
+                <p className={s.tailNote}>
+                  가장 {result.clamped === 'light' ? '가벼운' : '무거운'} 0.1% 바깥이에요. 분포의 끝에서는 모델 오차가 커서 정확한 순위보다 &lsquo;끝자리&rsquo;로 보는 편이 맞습니다.
+                </p>
+              )}
+              <p className={s.bmiHint}>
+                몸무게 순위는 체형 판정이 아니에요. 키를 함께 넣어 비만도를 보려면 <Link href="/tools/health/bmi">BMI 계산기</Link>로 이어 가세요.
               </p>
-            </div>
-            {result.clamped && (
-              <p className={s.tailNote}>
-                가장 {result.clamped === 'light' ? '가벼운' : '무거운'} 0.1% 바깥이에요. 분포의 끝에서는 모델 오차가 커서 정확한 순위보다 &lsquo;끝자리&rsquo;로 보는 편이 맞습니다.
-              </p>
-            )}
-            <p className={s.bmiHint}>
-              몸무게 순위는 체형 판정이 아니에요. 키를 함께 넣어 비만도를 보려면 <Link href="/tools/health/bmi">BMI 계산기</Link>로 이어 가세요.
-            </p>
-          </>
-        ) : (
-          <p className={s.emptyNote}>몸무게(kg)를 넣으면 2024 국민체력측정통계로 100명 중 몇 번째인지 계산해요.</p>
-        )}
-      </div>
+            </>
+          ) : (
+            <p className={s.emptyNote}>몸무게(kg)를 넣으면 2024 국민체력측정통계로 100명 중 몇 번째인지 계산해요.</p>
+          )}
+        </div>
+      </ResultBand>
 
       {/* 결과 공유 — 성별·연령대·순위만(몸무게는 담지 않는다) */}
       {result && (

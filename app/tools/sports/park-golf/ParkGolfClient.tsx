@@ -9,6 +9,7 @@ import {
   loadRounds, saveRounds, type SavedRound,
 } from './parkGolfData'
 import s from './park-golf.module.css'
+import ResultBand from '@/components/ResultBand'
 
 let nextId = 100
 
@@ -150,37 +151,39 @@ export default function ParkGolfClient() {
       </div>
 
       {/* 리더보드 */}
-      <div className={`${s.resultCard} ui-receipt`} role="status">
-        <p className={s.resultLabel}>{course.trim() || '오늘의 라운드'} · {holeCount}홀 파{parTotal}</p>
-        {anyScore ? (
-          <div className={s.board}>
-            {players.map((p, i) => {
-              const t = totals[i]
-              const r = ranks[i]
-              return (
-                <div key={p.id} className={`${s.boardRow} ${r === 1 ? s.boardLead : ''}`}>
-                  <span className={s.boardRank}>{r ? `${r}위` : '—'}</span>
-                  <span className={s.boardName}>{p.name || `P${i + 1}`}</span>
-                  <span className={s.boardScore}>{t.holesPlayed > 0 ? t.total : '—'}</span>
-                  <span className={s.boardPar}>
-                    {t.holesPlayed > 0 ? (t.toPar === 0 ? 'E' : t.toPar > 0 ? `+${t.toPar}` : t.toPar) : ''}
-                    {holeCount === 18 && t.holesPlayed > 0 && <em className={s.boardSplit}> ({t.front}·{t.back})</em>}
-                    {t.holesPlayed > 0 && t.holesPlayed < holeCount && <em className={s.boardSplit}> {t.holesPlayed}/{holeCount}홀</em>}
-                  </span>
-                </div>
-              )
-            })}
+      <ResultBand>
+        <div className={`${s.resultCard} ui-receipt`} role="status">
+          <p className={s.resultLabel}>{course.trim() || '오늘의 라운드'} · {holeCount}홀 파{parTotal}</p>
+          {anyScore ? (
+            <div className={s.board}>
+              {players.map((p, i) => {
+                const t = totals[i]
+                const r = ranks[i]
+                return (
+                  <div key={p.id} className={`${s.boardRow} ${r === 1 ? s.boardLead : ''}`}>
+                    <span className={s.boardRank}>{r ? `${r}위` : '—'}</span>
+                    <span className={s.boardName}>{p.name || `P${i + 1}`}</span>
+                    <span className={s.boardScore}>{t.holesPlayed > 0 ? t.total : '—'}</span>
+                    <span className={s.boardPar}>
+                      {t.holesPlayed > 0 ? (t.toPar === 0 ? 'E' : t.toPar > 0 ? `+${t.toPar}` : t.toPar) : ''}
+                      {holeCount === 18 && t.holesPlayed > 0 && <em className={s.boardSplit}> ({t.front}·{t.back})</em>}
+                      {t.holesPlayed > 0 && t.holesPlayed < holeCount && <em className={s.boardSplit}> {t.holesPlayed}/{holeCount}홀</em>}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          ) : (
+            <p className={s.emptyNote}>홀별 타수를 입력하면 합계·순위가 실시간으로 계산돼요. OB는 +2타를 더해 기록하세요.</p>
+          )}
+          <div className={s.actionRow}>
+            <button type="button" className={s.saveBtn} onClick={saveRound} disabled={!anyScore}>
+              {savedFlash ? '✓ 저장됨' : '💾 라운드 저장'}
+            </button>
+            <button type="button" className={s.resetBtn} onClick={resetScores} disabled={!anyScore}>스코어 초기화</button>
           </div>
-        ) : (
-          <p className={s.emptyNote}>홀별 타수를 입력하면 합계·순위가 실시간으로 계산돼요. OB는 +2타를 더해 기록하세요.</p>
-        )}
-        <div className={s.actionRow}>
-          <button type="button" className={s.saveBtn} onClick={saveRound} disabled={!anyScore}>
-            {savedFlash ? '✓ 저장됨' : '💾 라운드 저장'}
-          </button>
-          <button type="button" className={s.resetBtn} onClick={resetScores} disabled={!anyScore}>스코어 초기화</button>
         </div>
-      </div>
+      </ResultBand>
 
       {/* 스코어 그리드 */}
       <div className={s.card}>

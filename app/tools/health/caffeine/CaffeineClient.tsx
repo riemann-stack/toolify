@@ -3,6 +3,7 @@
 import Disclaimer from '@/components/Disclaimer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import s from './caffeine.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ─── 데이터: 음료 프리셋 (한국 시장 기준) ─── */
 type DrinkCat = 'coffee' | 'tea' | 'soda' | 'energy' | 'sweet' | 'custom'
@@ -436,25 +437,27 @@ export default function CaffeineClient() {
       </Disclaimer>
 
       {/* ─── 메인 히어로: 현재 체내 카페인 ─── */}
-      <div className={`${s.heroCard} ui-receipt`} role="status">
-        <div className={s.heroLabel}>현재 체내 카페인</div>
-        {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
-        <div className={s.heroNumRow} aria-live="off">
-          <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
-          <span className={s.heroUnit}>mg</span>
+      <ResultBand>
+        <div className={`${s.heroCard} ui-receipt`} role="status">
+          <div className={s.heroLabel}>현재 체내 카페인</div>
+          {/* 잔존량은 시간에 따라 계속 줄어 매번 읽히지 않도록 이 부분만 live 끔 (오늘 누적 변화는 안내됨) */}
+          <div className={s.heroNumRow} aria-live="off">
+            <span className={s.heroNum}>{Math.round(currentBodyMg)}</span>
+            <span className={s.heroUnit}>mg</span>
+          </div>
+          <div className={s.heroSub}>
+            반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
+          </div>
+          <div className={s.dailyBar}>
+            <div className={s.dailyBarFill}
+                 style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
+          </div>
+          <div className={s.dailyMeta}>
+            <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
+            <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
+          </div>
         </div>
-        <div className={s.heroSub}>
-          반감기 <strong>{halfHours}시간</strong> 기준 · 오늘 누적 <strong>{Math.round(todayTotalMg)}mg</strong> ({DAILY_LIMITS.find(l => l.id === dailyLimitId)?.label} 기준 {dailyLimit}mg)
-        </div>
-        <div className={s.dailyBar}>
-          <div className={s.dailyBarFill}
-               style={{ width: `${dailyPct}%`, background: dailyStatus.color }} />
-        </div>
-        <div className={s.dailyMeta}>
-          <span style={{ color: dailyStatus.color, fontWeight: 700 }}>{dailyStatus.label}</span>
-          <span>{dailyPctRaw.toFixed(0)}% / {dailyLimit}mg</span>
-        </div>
-      </div>
+      </ResultBand>
 
       {/* ─── 설정: 반감기·일일 한도 ─── */}
       <div className={s.card}>

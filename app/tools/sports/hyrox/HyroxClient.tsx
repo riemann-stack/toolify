@@ -9,6 +9,7 @@ import {
   RUN_COUNT, predict, requiredPace, fmtTime, fmtPace,
   type Level,
 } from './hyroxData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_hyrox_v1'
 type Tab = 'predict' | 'target' | 'weights'
@@ -198,13 +199,15 @@ export default function HyroxClient() {
       {/* ───────── 탭 1: 완주 시간 예측 ───────── */}
       {tab === 'predict' && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <div className={s.heroLabel}>예상 완주 시간</div>
-            <div className={s.heroNum}><RollingNumber value={fmtTime(result.totalSec)} /></div>
-            <p className={s.heroSub}>
-              런 8km <strong>{fmtTime(result.runTotalSec)}</strong> · 스테이션 <strong>{fmtTime(result.stationTotalSec)}</strong> · 록스존 <strong>{fmtTime(result.roxzoneSec)}</strong>
-            </p>
-          </div>
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <div className={s.heroLabel}>예상 완주 시간</div>
+              <div className={s.heroNum}><RollingNumber value={fmtTime(result.totalSec)} /></div>
+              <p className={s.heroSub}>
+                런 8km <strong>{fmtTime(result.runTotalSec)}</strong> · 스테이션 <strong>{fmtTime(result.stationTotalSec)}</strong> · 록스존 <strong>{fmtTime(result.roxzoneSec)}</strong>
+              </p>
+            </div>
+          </ResultBand>
 
           {/* 비중 */}
           <div className={s.card}>
@@ -263,22 +266,24 @@ export default function HyroxClient() {
             <span className={s.unit}>분</span>
           </div>
 
-          <div className={`${s.revResult} ui-receipt`} role="status">
-            {reqPace > 0 ? (
-              <>
-                <div className={s.revPace}><RollingNumber value={fmtPace(reqPace)} /><span className={s.revPaceUnit}> /km</span></div>
+          <ResultBand>
+            <div className={`${s.revResult} ui-receipt`} role="status">
+              {reqPace > 0 ? (
+                <>
+                  <div className={s.revPace}><RollingNumber value={fmtPace(reqPace)} /><span className={s.revPaceUnit}> /km</span></div>
+                  <p className={s.revBreak}>
+                    목표 <strong style={{ color: 'var(--text)' }}>{fmtTime(targetSec)}</strong> 달성 시 — 런 8km를 <strong style={{ color: 'var(--text)' }}>km당 {fmtPace(reqPace)}</strong> 페이스로.
+                    <br />스테이션 {fmtTime(result.stationTotalSec)} + 록스존 {fmtTime(roxzoneSec)} = 비런 {fmtTime(result.stationTotalSec + roxzoneSec)} 가정
+                  </p>
+                </>
+              ) : (
                 <p className={s.revBreak}>
-                  목표 <strong style={{ color: 'var(--text)' }}>{fmtTime(targetSec)}</strong> 달성 시 — 런 8km를 <strong style={{ color: 'var(--text)' }}>km당 {fmtPace(reqPace)}</strong> 페이스로.
-                  <br />스테이션 {fmtTime(result.stationTotalSec)} + 록스존 {fmtTime(roxzoneSec)} = 비런 {fmtTime(result.stationTotalSec + roxzoneSec)} 가정
+                  <span className={s.revWarn}>목표 시간이 스테이션+록스존 시간보다 짧습니다.</span><br />
+                  목표를 늘리거나 스테이션 예상 시간을 줄여보세요. (비런 합 {fmtTime(result.stationTotalSec + roxzoneSec)})
                 </p>
-              </>
-            ) : (
-              <p className={s.revBreak}>
-                <span className={s.revWarn}>목표 시간이 스테이션+록스존 시간보다 짧습니다.</span><br />
-                목표를 늘리거나 스테이션 예상 시간을 줄여보세요. (비런 합 {fmtTime(result.stationTotalSec + roxzoneSec)})
-              </p>
-            )}
-          </div>
+              )}
+            </div>
+          </ResultBand>
           <p className={s.note}>
             런 {RUN_COUNT}회 합계로 균등 분배한 평균 페이스입니다. 실제로는 후반 런이 느려지므로 초반은 이보다 약간 빠르게, 스테이션 직후 회복 구간을 감안해 페이싱하세요.
           </p>

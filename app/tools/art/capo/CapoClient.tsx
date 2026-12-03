@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import styles from './capo.module.css'
+import ResultBand from '@/components/ResultBand'
 
 const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'] as const
 type Note = typeof NOTES[number]
@@ -202,27 +203,29 @@ function CapoTab() {
       </div>
 
       {/* 결과 히어로 */}
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <div className={styles.heroLabel}>
-          카포 {fret === 0 ? '없음' : `${fret}프렛`}에서
-        </div>
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>연주 키(코드 모양)</div>
-            <div className={styles.heroChord}>{keyName(playPc)}</div>
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <div className={styles.heroLabel}>
+            카포 {fret === 0 ? '없음' : `${fret}프렛`}에서
           </div>
-          <div className={styles.heroArrow}>→</div>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>실제 울리는 키</div>
-            <div className={styles.heroChord}>{keyName(targetPc)}</div>
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>연주 키(코드 모양)</div>
+              <div className={styles.heroChord}>{keyName(playPc)}</div>
+            </div>
+            <div className={styles.heroArrow}>→</div>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>실제 울리는 키</div>
+              <div className={styles.heroChord}>{keyName(targetPc)}</div>
+            </div>
+          </div>
+          <div className={styles.heroNote}>
+            {fret === 0
+              ? <>카포 없이 {keyName(playPc)} 코드 모양 그대로 = <strong>{keyName(targetPc)}</strong> 소리</>
+              : <>{keyName(playPc)} 코드 모양 + 카포 {fret}프렛 = <strong>{keyName(targetPc)}</strong> 소리</>}
           </div>
         </div>
-        <div className={styles.heroNote}>
-          {fret === 0
-            ? <>카포 없이 {keyName(playPc)} 코드 모양 그대로 = <strong>{keyName(targetPc)}</strong> 소리</>
-            : <>{keyName(playPc)} 코드 모양 + 카포 {fret}프렛 = <strong>{keyName(targetPc)}</strong> 소리</>}
-        </div>
-      </div>
+      </ResultBand>
 
       {/* 카포별 코드 변환 표 */}
       <div className={styles.card}>
@@ -464,22 +467,24 @@ function TransposeTab() {
         </div>
       </div>
 
-      <div className={`${styles.hero} ui-receipt`} role="status">
-        <div className={styles.heroLabel}>
-          {keyName(origPc)} 키 {direction === 'up' ? '↑' : '↓'} {semitones}반음 전조
-        </div>
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>원래 키</div>
-            <div className={styles.heroChord}>{keyName(origPc)}</div>
+      <ResultBand>
+        <div className={`${styles.hero} ui-receipt`} role="status">
+          <div className={styles.heroLabel}>
+            {keyName(origPc)} 키 {direction === 'up' ? '↑' : '↓'} {semitones}반음 전조
           </div>
-          <div className={styles.heroArrow}>→</div>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroSub}>전조 후 키</div>
-            <div className={styles.heroChordBlue}>{keyName(newPc)}</div>
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>원래 키</div>
+              <div className={styles.heroChord}>{keyName(origPc)}</div>
+            </div>
+            <div className={styles.heroArrow}>→</div>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroSub}>전조 후 키</div>
+              <div className={styles.heroChordBlue}>{keyName(newPc)}</div>
+            </div>
           </div>
         </div>
-      </div>
+      </ResultBand>
 
       {/* Piano */}
       <div className={styles.card}>

@@ -13,6 +13,7 @@ import {
 import {
   COMPETITIONS, getCompetition, CRITERION_LABEL,
 } from './tiebreakers'
+import ResultBand from '@/components/ResultBand'
 
 /* ── 탭 ── 'scenarios'(기본) = 조별·잔여 경기 경우의 수 / 'season' = 시즌 승점 예측(구 /tools/sports/football-points 301 목적지) */
 type Tab = 'scenarios' | 'season'
@@ -607,50 +608,52 @@ export default function LeagueScenariosClient() {
             )}
 
             {/* 요약 히어로 */}
-            <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-              <p className={s.heroTop}>{result.focusName} 진출 확정 경우의 수</p>
-              <p className={s.heroNum}>
-                <RollingNumber value={String(result.advanceCount)} />
-                <span className={s.heroNumSep}>/</span>
-                <span className={s.heroDen}><RollingNumber value={String(result.total)} /></span>
-                <span className={s.heroUnit}>가지</span>
-              </p>
-              <div className={s.heroBadges}>
-                <span className={`${s.badge} ${result.selfAdvancePossible ? s.badgeOk : ''}`}>
-                  {result.selfAdvancePossible ? '자력 진출 가능' : '자력 진출 불가'}
-                </span>
-                {result.eliminatedCount > 0 && (
-                  <span className={s.badge}>탈락 {result.eliminatedCount}가지</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
+                <p className={s.heroTop}>{result.focusName} 진출 확정 경우의 수</p>
+                <p className={s.heroNum}>
+                  <RollingNumber value={String(result.advanceCount)} />
+                  <span className={s.heroNumSep}>/</span>
+                  <span className={s.heroDen}><RollingNumber value={String(result.total)} /></span>
+                  <span className={s.heroUnit}>가지</span>
+                </p>
+                <div className={s.heroBadges}>
+                  <span className={`${s.badge} ${result.selfAdvancePossible ? s.badgeOk : ''}`}>
+                    {result.selfAdvancePossible ? '자력 진출 가능' : '자력 진출 불가'}
+                  </span>
+                  {result.eliminatedCount > 0 && (
+                    <span className={s.badge}>탈락 {result.eliminatedCount}가지</span>
+                  )}
+                  {result.undeterminedCount > 0 && (
+                    <span className={`${s.badge} ${s.badgeWarn}`}>경계서 갈림 {result.undeterminedCount}가지</span>
+                  )}
+                  {result.thirdPlaceCount > 0 && (
+                    <span className={`${s.badge} ${s.badgeWarn}`}>조 {advance + 1}위 {result.thirdPlaceCount}가지</span>
+                  )}
+                </div>
+                {result.thirdPlaceCount > 0 && (
+                  <p className={s.heroAux}>
+                    {result.thirdPlaceCount}가지는 조 {advance + 1}위로 끝나며, 다른 조 {advance + 1}위들과 성적을 비교해 진출 여부가 정해집니다(이 도구는 타 조 비교를 계산하지 않음).
+                  </p>
                 )}
                 {result.undeterminedCount > 0 && (
-                  <span className={`${s.badge} ${s.badgeWarn}`}>경계서 갈림 {result.undeterminedCount}가지</span>
+                  <p className={s.heroAux}>
+                    {result.undeterminedCount}가지는 승점이 같아 골득실·승자승 등 세부 기준에 따라 진출이 갈립니다.
+                  </p>
                 )}
-                {result.thirdPlaceCount > 0 && (
-                  <span className={`${s.badge} ${s.badgeWarn}`}>조 {advance + 1}위 {result.thirdPlaceCount}가지</span>
-                )}
-              </div>
-              {result.thirdPlaceCount > 0 && (
-                <p className={s.heroAux}>
-                  {result.thirdPlaceCount}가지는 조 {advance + 1}위로 끝나며, 다른 조 {advance + 1}위들과 성적을 비교해 진출 여부가 정해집니다(이 도구는 타 조 비교를 계산하지 않음).
-                </p>
-              )}
-              {result.undeterminedCount > 0 && (
-                <p className={s.heroAux}>
-                  {result.undeterminedCount}가지는 승점이 같아 골득실·승자승 등 세부 기준에 따라 진출이 갈립니다.
-                </p>
-              )}
-
-              {/* 진출 확률(참고) */}
-              <div className={s.probBox}>
-                <div className={s.probRow}>
-                  <span className={s.probLabel}>진출 확률(참고)</span>
-                  <span className={s.probVal}>{probPct}%</span>
+  
+                {/* 진출 확률(참고) */}
+                <div className={s.probBox}>
+                  <div className={s.probRow}>
+                    <span className={s.probLabel}>진출 확률(참고)</span>
+                    <span className={s.probVal}>{probPct}%</span>
+                  </div>
+                  <p className={s.probWarn}>
+                    ⚠️ 모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
+                  </p>
                 </div>
-                <p className={s.probWarn}>
-                  ⚠️ 모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
-                </p>
               </div>
-            </div>
+            </ResultBand>
 
             {/* 전체 시나리오 표 */}
             {validRemaining.length > 0 && (

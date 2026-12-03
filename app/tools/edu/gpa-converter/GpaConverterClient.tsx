@@ -9,6 +9,7 @@ import {
   convertGpa, toPercent, reverseFromUs, crossConvert,
   type ScaleId, type MethodId,
 } from './gpaData'
+import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_gpa_v1'
 
@@ -163,24 +164,26 @@ export default function GpaConverterClient() {
       {/* 히어로 — 상시 래퍼: 첫 결과부터 스크린리더 낭독 */}
       <div role="status">
       {valid && (
-        <div className={`${s.hero} ui-receipt`}>
-          <div className={s.heroLabel}>{METHODS.find(m => m.id === activeMethod)?.name} 결과</div>
-          <div className={s.heroRow}>
-            <div className={s.heroBlock}>
-              <div className={s.heroSub}>미국 4.0 GPA</div>
-              <div className={s.heroNum}><RollingNumber value={active.usGpa.toFixed(2)} /></div>
-              <div className={s.heroNote}>평어 <strong>{active.letter}</strong></div>
-            </div>
-            <div className={s.heroDivider} />
-            <div className={s.heroBlock}>
-              <div className={s.heroSub}>영국 학위 등급</div>
-              <div className={s.heroUk} style={{ color: active.ukClass.color }}>
-                {active.ukClass.abbr}
+        <ResultBand>
+          <div className={`${s.hero} ui-receipt`}>
+            <div className={s.heroLabel}>{METHODS.find(m => m.id === activeMethod)?.name} 결과</div>
+            <div className={s.heroRow}>
+              <div className={s.heroBlock}>
+                <div className={s.heroSub}>미국 4.0 GPA</div>
+                <div className={s.heroNum}><RollingNumber value={active.usGpa.toFixed(2)} /></div>
+                <div className={s.heroNote}>평어 <strong>{active.letter}</strong></div>
               </div>
-              <div className={s.heroNote}>{active.ukClass.name}</div>
+              <div className={s.heroDivider} />
+              <div className={s.heroBlock}>
+                <div className={s.heroSub}>영국 학위 등급</div>
+                <div className={s.heroUk} style={{ color: active.ukClass.color }}>
+                  {active.ukClass.abbr}
+                </div>
+                <div className={s.heroNote}>{active.ukClass.name}</div>
+              </div>
             </div>
           </div>
-        </div>
+        </ResultBand>
       )}
       </div>
       {valid && (

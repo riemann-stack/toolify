@@ -12,6 +12,7 @@ import {
   calcVDOT, getPace, KOREA_RACES, raceTiming, SCHED_DIST_M, SCHED_DEFAULT_RECORD, convertRecord, recoveryRule,
 } from './intervalUtils'
 import { paceFromVdot } from '@/lib/running'
+import ResultBand from '@/components/ResultBand'
 
 // localStorage 키 (VDOT 자동 저장) — 기존 키 유지(개명 시 데이터 유실)
 const STORAGE_KEY = 'youtil-interval-record-v1'
@@ -658,26 +659,28 @@ export default function IntervalTrainingClient() {
               </div>
             )}
             {intervalPaceSec > 0 && (
-              <div className={`${s.hero} ui-receipt`}>
-                <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
-                <div>
-                  <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
-                  <span className={s.heroUnit}>/km</span>
+              <ResultBand>
+                <div className={`${s.hero} ui-receipt`}>
+                  <p className={s.heroLead}>{inputMode === 'record' ? '인터벌 페이스' : '목표 페이스'}</p>
+                  <div>
+                    <span className={s.heroNum}><RollingNumber value={fmtMS(intervalPaceSec)} /></span>
+                    <span className={s.heroUnit}>/km</span>
+                  </div>
+                  <p className={s.heroSub}>
+                    {inputMode === 'record' ? (
+                      <>
+                        {vdotInfo.vdot > 0 && (
+                          <>VDOT <span className={s.heroSubAccent}>{vdotInfo.vdot.toFixed(1)}</span> 러너 · </>
+                        )}
+                        {GOALS.find(g => g.key === goal)?.label} 목적 ·
+                        {' '}<span className={s.heroSubAccent}>{GOAL_INTENSITY[goal]} 페이스</span>
+                      </>
+                    ) : (
+                      <span className={s.heroSubAccent}>입력한 목표 페이스</span>
+                    )}
+                  </p>
                 </div>
-                <p className={s.heroSub}>
-                  {inputMode === 'record' ? (
-                    <>
-                      {vdotInfo.vdot > 0 && (
-                        <>VDOT <span className={s.heroSubAccent}>{vdotInfo.vdot.toFixed(1)}</span> 러너 · </>
-                      )}
-                      {GOALS.find(g => g.key === goal)?.label} 목적 ·
-                      {' '}<span className={s.heroSubAccent}>{GOAL_INTENSITY[goal]} 페이스</span>
-                    </>
-                  ) : (
-                    <span className={s.heroSubAccent}>입력한 목표 페이스</span>
-                  )}
-                </p>
-              </div>
+              </ResultBand>
             )}
           </div>
 
@@ -1009,34 +1012,38 @@ export default function IntervalTrainingClient() {
           {/* HERO */}
           <div role="status">
           {yassoCalc.mode === 'A' && yassoCalc.avg800 > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>야소 800 풀코스 예측</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>야소 800 풀코스 예측</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmtHMS(yassoCalc.predictSec)} /></span>
+                </div>
+                <p className={s.heroSub}>
+                  평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
+                </p>
+                <span className={`${s.relBadge} ${yassoCalc.reliability === 'high' ? s.relHigh : yassoCalc.reliability === 'mid' ? s.relMid : s.relLow}`}>
+                  {yassoCalc.reliability === 'high' ? '🌟 높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✅ 일반적 신뢰도' : '🔶 참고 수준 (안정성 부족)'}
+                </span>
+                {!yassoCalc.hasSplits && yReps >= 10 && (
+                  <p className={s.heroSub} style={{ marginTop: 8 }}>회별 기록을 입력하면 편차를 확인해 신뢰도를 더 정확히 판정합니다.</p>
+                )}
               </div>
-              <p className={s.heroSub}>
-                평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
-              </p>
-              <span className={`${s.relBadge} ${yassoCalc.reliability === 'high' ? s.relHigh : yassoCalc.reliability === 'mid' ? s.relMid : s.relLow}`}>
-                {yassoCalc.reliability === 'high' ? '🌟 높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✅ 일반적 신뢰도' : '🔶 참고 수준 (안정성 부족)'}
-              </span>
-              {!yassoCalc.hasSplits && yReps >= 10 && (
-                <p className={s.heroSub} style={{ marginTop: 8 }}>회별 기록을 입력하면 편차를 확인해 신뢰도를 더 정확히 판정합니다.</p>
-              )}
-            </div>
+            </ResultBand>
           )}
 
           {yassoCalc.mode === 'B' && yassoCalc.yassoSec > 0 && (
-            <div className={`${s.hero} ui-receipt`}>
-              <p className={s.heroLead}>필요 야소 800 페이스</p>
-              <div>
-                <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
-                <span className={s.heroUnit}>/800m</span>
+            <ResultBand>
+              <div className={`${s.hero} ui-receipt`}>
+                <p className={s.heroLead}>필요 야소 800 페이스</p>
+                <div>
+                  <span className={s.heroNum}><RollingNumber value={fmtMS(yassoCalc.yassoSec)} /></span>
+                  <span className={s.heroUnit}>/800m</span>
+                </div>
+                <p className={s.heroSub}>
+                  목표 풀코스 <span className={s.heroSubAccent}>{tgH}:{pad(n(tgM, 0))}:00</span> 기준
+                </p>
               </div>
-              <p className={s.heroSub}>
-                목표 풀코스 <span className={s.heroSubAccent}>{tgH}:{pad(n(tgM, 0))}:00</span> 기준
-              </p>
-            </div>
+            </ResultBand>
           )}
           </div>
 

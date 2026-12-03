@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import styles from './frequency.module.css'
+import ResultBand from '@/components/ResultBand'
 
 /* ── 상수 ── */
 const NOTE_NAMES  = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
@@ -204,34 +205,36 @@ function HzToNoteTab({ a4 }: { a4: number }) {
       </div>
 
       {result ? (
-        <div className={`${styles.resultCard} ui-receipt`} role="status">
-          <div className={styles.heroRow}>
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>음정</div>
-              <div className={styles.heroNum}>{result.name}{result.oct}</div>
-              <div className={styles.heroSub}>{result.kr} · 옥타브 {result.oct}</div>
-            </div>
-            <div className={styles.heroDivider} />
-            <div className={styles.heroBlock}>
-              <div className={styles.heroLabel}>MIDI 번호</div>
-              <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
-              <div className={styles.heroSub}>
-                {result.midi < 0 || result.midi > 127 ? 'MIDI 표준(0~127) 밖 · ' : ''}파장 {result.wave.toFixed(1)} cm
+        <ResultBand>
+          <div className={`${styles.resultCard} ui-receipt`} role="status">
+            <div className={styles.heroRow}>
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>음정</div>
+                <div className={styles.heroNum}>{result.name}{result.oct}</div>
+                <div className={styles.heroSub}>{result.kr} · 옥타브 {result.oct}</div>
+              </div>
+              <div className={styles.heroDivider} />
+              <div className={styles.heroBlock}>
+                <div className={styles.heroLabel}>MIDI 번호</div>
+                <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
+                <div className={styles.heroSub}>
+                  {result.midi < 0 || result.midi > 127 ? 'MIDI 표준(0~127) 밖 · ' : ''}파장 {result.wave.toFixed(1)} cm
+                </div>
               </div>
             </div>
+  
+            <CentGauge cents={result.cents} />
+  
+            <div className={styles.pianoWrap} style={{ marginBottom: 10 }}>
+              <PianoKeyboard midiA={noteToMidi(result.ni, result.oct)} />
+            </div>
+  
+            <button className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy}>
+              {copied ? '✓ 복사됨' : '결과 복사'}
+            </button>
+            <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz 기준</p>
           </div>
-
-          <CentGauge cents={result.cents} />
-
-          <div className={styles.pianoWrap} style={{ marginBottom: 10 }}>
-            <PianoKeyboard midiA={noteToMidi(result.ni, result.oct)} />
-          </div>
-
-          <button className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy}>
-            {copied ? '✓ 복사됨' : '결과 복사'}
-          </button>
-          <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz 기준</p>
-        </div>
+        </ResultBand>
       ) : (
         <div className={styles.empty}>주파수(0 초과 ~ 20,000 Hz)를 입력하면 가장 가까운 음정으로 변환합니다</div>
       )}
@@ -289,43 +292,45 @@ function NoteToHzTab({ a4 }: { a4: number }) {
         </div>
       </div>
 
-      <div className={`${styles.resultCard} ui-receipt`} role="status">
-        <div className={styles.heroRow}>
-          <div className={styles.heroBlock}>
-            <div className={styles.heroLabel}>주파수</div>
-            <div className={styles.heroNum}><RollingNumber value={result.hz.toFixed(2)} /></div>
-            <div className={styles.heroSub}>Hz</div>
+      <ResultBand>
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
+          <div className={styles.heroRow}>
+            <div className={styles.heroBlock}>
+              <div className={styles.heroLabel}>주파수</div>
+              <div className={styles.heroNum}><RollingNumber value={result.hz.toFixed(2)} /></div>
+              <div className={styles.heroSub}>Hz</div>
+            </div>
+            <div className={styles.heroDivider} />
+            <div className={styles.heroBlock}>
+              <div className={styles.heroLabel}>MIDI 번호</div>
+              <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
+              <div className={styles.heroSub}>파장 {result.wave.toFixed(1)} cm</div>
+            </div>
           </div>
-          <div className={styles.heroDivider} />
-          <div className={styles.heroBlock}>
-            <div className={styles.heroLabel}>MIDI 번호</div>
-            <div className={styles.heroNum}><RollingNumber value={String(result.midi)} /></div>
-            <div className={styles.heroSub}>파장 {result.wave.toFixed(1)} cm</div>
+  
+          <div className={styles.pianoWrap} style={{ marginBottom: 10 }}>
+            <PianoKeyboard midiA={result.midi} />
           </div>
+  
+          <div className={styles.neighborRow} style={{ marginBottom: 10 }}>
+            <div className={styles.neighborItem}>
+              <div className={styles.neighborLabel}>↓ 반음 아래</div>
+              <div className={styles.neighborNote}>{result.prev.label}</div>
+              <div className={styles.neighborHz}>{result.prev.hz.toFixed(3)} Hz</div>
+            </div>
+            <div className={styles.neighborItem}>
+              <div className={styles.neighborLabel}>↑ 반음 위</div>
+              <div className={styles.neighborNote}>{result.next.label}</div>
+              <div className={styles.neighborHz}>{result.next.hz.toFixed(3)} Hz</div>
+            </div>
+          </div>
+  
+          <button className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy}>
+            {copied ? '✓ 복사됨' : '결과 복사'}
+          </button>
+          <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz 기준 · 파장 = 34,300 cm/s ÷ Hz</p>
         </div>
-
-        <div className={styles.pianoWrap} style={{ marginBottom: 10 }}>
-          <PianoKeyboard midiA={result.midi} />
-        </div>
-
-        <div className={styles.neighborRow} style={{ marginBottom: 10 }}>
-          <div className={styles.neighborItem}>
-            <div className={styles.neighborLabel}>↓ 반음 아래</div>
-            <div className={styles.neighborNote}>{result.prev.label}</div>
-            <div className={styles.neighborHz}>{result.prev.hz.toFixed(3)} Hz</div>
-          </div>
-          <div className={styles.neighborItem}>
-            <div className={styles.neighborLabel}>↑ 반음 위</div>
-            <div className={styles.neighborNote}>{result.next.label}</div>
-            <div className={styles.neighborHz}>{result.next.hz.toFixed(3)} Hz</div>
-          </div>
-        </div>
-
-        <button className={`${styles.copyBtn} ${copied ? styles.copyBtnDone : ''}`} onClick={handleCopy}>
-          {copied ? '✓ 복사됨' : '결과 복사'}
-        </button>
-        <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz 기준 · 파장 = 34,300 cm/s ÷ Hz</p>
-      </div>
+      </ResultBand>
     </div>
   )
 }
@@ -373,32 +378,34 @@ function IntervalTab({ a4 }: { a4: number }) {
         </div>
       </div>
 
-      <div className={`${styles.resultCard} ui-receipt`} role="status">
-        <div className={styles.intervalBadge}><RollingNumber value={String(result.semi)} /> 반음</div>
-        <div className={styles.intervalName}>{result.name}</div>
-        <div className={styles.intervalRatio}>
-          순정 비율: {result.ji} · 평균율 실제: {result.ratio.toFixed(4)}:1
-        </div>
-
-        <div className={styles.pianoWrap} style={{ margin: '14px 0' }}>
-          <PianoKeyboard midiA={result.midiA} midiB={result.midiB} />
-        </div>
-
-        <div className={styles.neighborRow} style={{ marginBottom: 10 }}>
-          <div className={styles.neighborItem}>
-            <div className={styles.neighborLabel} style={{ color: 'var(--accent)' }}>● 음정 A</div>
-            <div className={styles.neighborNote}>{NOTE_NAMES[aNi]}{aOct}</div>
-            <div className={styles.neighborHz}>{result.hzA.toFixed(3)} Hz</div>
+      <ResultBand>
+        <div className={`${styles.resultCard} ui-receipt`} role="status">
+          <div className={styles.intervalBadge}><RollingNumber value={String(result.semi)} /> 반음</div>
+          <div className={styles.intervalName}>{result.name}</div>
+          <div className={styles.intervalRatio}>
+            순정 비율: {result.ji} · 평균율 실제: {result.ratio.toFixed(4)}:1
           </div>
-          <div className={styles.neighborItem}>
-            <div className={styles.neighborLabel} style={{ color: 'var(--cat-cooking-ink)' }}>● 음정 B</div>
-            <div className={styles.neighborNote}>{NOTE_NAMES[bNi]}{bOct}</div>
-            <div className={styles.neighborHz}>{result.hzB.toFixed(3)} Hz</div>
+  
+          <div className={styles.pianoWrap} style={{ margin: '14px 0' }}>
+            <PianoKeyboard midiA={result.midiA} midiB={result.midiB} />
           </div>
+  
+          <div className={styles.neighborRow} style={{ marginBottom: 10 }}>
+            <div className={styles.neighborItem}>
+              <div className={styles.neighborLabel} style={{ color: 'var(--accent)' }}>● 음정 A</div>
+              <div className={styles.neighborNote}>{NOTE_NAMES[aNi]}{aOct}</div>
+              <div className={styles.neighborHz}>{result.hzA.toFixed(3)} Hz</div>
+            </div>
+            <div className={styles.neighborItem}>
+              <div className={styles.neighborLabel} style={{ color: 'var(--cat-cooking-ink)' }}>● 음정 B</div>
+              <div className={styles.neighborNote}>{NOTE_NAMES[bNi]}{bOct}</div>
+              <div className={styles.neighborHz}>{result.hzB.toFixed(3)} Hz</div>
+            </div>
+          </div>
+  
+          <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz · 건반 파랑=A, 주황=B</p>
         </div>
-
-        <p className={styles.stdNote}>* 기준음 A4 = {a4} Hz · 건반 파랑=A, 주황=B</p>
-      </div>
+      </ResultBand>
     </div>
   )
 }

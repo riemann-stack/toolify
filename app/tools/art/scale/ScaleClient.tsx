@@ -11,6 +11,7 @@ import {
   noteName, getScale, buildScale, buildScaleSpelling, buildDiatonicChords,
   noteFreq, intervalColor, COLORS,
 } from './scaleUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'scale' | 'guitar' | 'diatonic' | 'modes'
 
@@ -245,24 +246,26 @@ export default function ScaleClient() {
       {/* ════════ 탭 1: 스케일 ════════ */}
       {tab === 'scale' && (
         <>
-          <div className={`${s.hero} ui-receipt`} role="status">
-            <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
-            <p className={s.heroValue}>
-              {scaleNotesNames.join(' - ')}
-            </p>
-            <p className={s.heroSub}>
-              인터벌 패턴 <strong>{scale.pattern}</strong>
-              {' · '}도수 <strong>{scale.degrees.join(' · ')}</strong>
-            </p>
-            {spelling.respelled && (
-              <p className={s.heroSub}>
-                {noteName(rootKey, acc)} 표기는 이중임시표(𝄪·𝄫)가 필요한 이론적 조성이라 실용 관행대로 이명동음 <strong>{spelling.rootName}</strong>로 표기합니다.
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
+              <p className={s.heroValue}>
+                {scaleNotesNames.join(' - ')}
               </p>
-            )}
-            <button className={s.playBtn} onClick={() => isPlaying ? stopAll() : playSequence(playFreqs)} type="button">
-              {isPlaying ? '■ 정지' : '▶ 순차 재생'}
-            </button>
-          </div>
+              <p className={s.heroSub}>
+                인터벌 패턴 <strong>{scale.pattern}</strong>
+                {' · '}도수 <strong>{scale.degrees.join(' · ')}</strong>
+              </p>
+              {spelling.respelled && (
+                <p className={s.heroSub}>
+                  {noteName(rootKey, acc)} 표기는 이중임시표(𝄪·𝄫)가 필요한 이론적 조성이라 실용 관행대로 이명동음 <strong>{spelling.rootName}</strong>로 표기합니다.
+                </p>
+              )}
+              <button className={s.playBtn} onClick={() => isPlaying ? stopAll() : playSequence(playFreqs)} type="button">
+                {isPlaying ? '■ 정지' : '▶ 순차 재생'}
+              </button>
+            </div>
+          </ResultBand>
 
           {/* 피아노 SVG */}
           <div className={s.card}>

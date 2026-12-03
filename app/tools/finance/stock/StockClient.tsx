@@ -21,6 +21,7 @@ import {
   formatPct,
   parseAmount,
 } from './stockUtils'
+import ResultBand from '@/components/ResultBand'
 
 type TabId = 'main' | 'reverse' | 'dca' | 'recovery' | 'compare'
 
@@ -570,19 +571,21 @@ export default function StockClient() {
           {mainResult && finalAddShares > 0 ? (
             <>
               {/* 히어로 */}
-              <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>물타기 후 새 평단가</div>
-                <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>
-                  <RollingNumber value={fmtPrice(mainResult.newAvg)} />
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroAccent} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>물타기 후 새 평단가</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumAccent}`}>
+                    <RollingNumber value={fmtPrice(mainResult.newAvg)} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    보유 {mainResult.newShares.toLocaleString()}주 · 총 투자 {fmtMoney(mainResult.totalInvestment)}
+                    {isUsStock && mainResult.krwTotalInvestment !== undefined && <> (원화 약 {formatEok(mainResult.krwTotalInvestment)})</>}
+                  </div>
+                  <div className={styles.rateBadge}>
+                    본전까지 {formatPct(mainResult.breakEvenRise)} 상승 필요
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  보유 {mainResult.newShares.toLocaleString()}주 · 총 투자 {fmtMoney(mainResult.totalInvestment)}
-                  {isUsStock && mainResult.krwTotalInvestment !== undefined && <> (원화 약 {formatEok(mainResult.krwTotalInvestment)})</>}
-                </div>
-                <div className={styles.rateBadge}>
-                  본전까지 {formatPct(mainResult.breakEvenRise)} 상승 필요
-                </div>
-              </div>
+              </ResultBand>
 
               {/* 4-카드 실시간 통계 */}
               <div className={styles.statGrid}>
@@ -765,19 +768,21 @@ export default function StockClient() {
           </div>
 
           {reverseResult && reverseResult.reasonable && reverseResult.requiredShares !== null && (
-            <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
-              <div className={styles.heroLabel}>평단 {fmtPrice(parseAmount(targetAvg))} 만들려면</div>
-              <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                <RollingNumber value={reverseResult.requiredShares.toLocaleString()} />주 추가
+            <ResultBand>
+              <div className={`${styles.hero} ${styles.heroGold} ui-receipt`} role="status">
+                <div className={styles.heroLabel}>평단 {fmtPrice(parseAmount(targetAvg))} 만들려면</div>
+                <div className={`${styles.heroNum} ${styles.heroNumGold}`}>
+                  <RollingNumber value={reverseResult.requiredShares.toLocaleString()} />주 추가
+                </div>
+                <div className={styles.heroSub}>
+                  필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
+                  {isUsStock && <> (원화 약 {formatEok((reverseResult.requiredAmount ?? 0) * fx)})</>}
+                </div>
+                <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: '#A16207', borderColor: 'rgba(161,98,7,0.40)' }}>
+                  추가 후 본전까지 {formatPct(reverseResult.breakEvenRiseAfter ?? 0)} 상승 필요
+                </div>
               </div>
-              <div className={styles.heroSub}>
-                필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
-                {isUsStock && <> (원화 약 {formatEok((reverseResult.requiredAmount ?? 0) * fx)})</>}
-              </div>
-              <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: '#A16207', borderColor: 'rgba(161,98,7,0.40)' }}>
-                추가 후 본전까지 {formatPct(reverseResult.breakEvenRiseAfter ?? 0)} 상승 필요
-              </div>
-            </div>
+            </ResultBand>
           )}
 
           {reverseResult && !reverseResult.reasonable && (
@@ -889,18 +894,20 @@ export default function StockClient() {
 
           {dcaResult.length > 1 && dcaFinal && (
             <>
-              <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>{dcaResult.length - 1}차 분할 매수 후</div>
-                <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
-                  <RollingNumber value={fmtPrice(dcaFinal.cumulativeAvg)} />
+              <ResultBand>
+                <div className={`${styles.hero} ${styles.heroCyan} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>{dcaResult.length - 1}차 분할 매수 후</div>
+                  <div className={`${styles.heroNum} ${styles.heroNumCyan}`}>
+                    <RollingNumber value={fmtPrice(dcaFinal.cumulativeAvg)} />
+                  </div>
+                  <div className={styles.heroSub}>
+                    총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
+                  </div>
+                  <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: '#0891B2', borderColor: 'rgba(8,145,178,0.40)' }}>
+                    평단 {px(cAvg)} → {px(dcaFinal.cumulativeAvg)} ({formatPct((dcaFinal.cumulativeAvg / cAvg - 1) * 100)})
+                  </div>
                 </div>
-                <div className={styles.heroSub}>
-                  총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
-                </div>
-                <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: '#0891B2', borderColor: 'rgba(8,145,178,0.40)' }}>
-                  평단 {px(cAvg)} → {px(dcaFinal.cumulativeAvg)} ({formatPct((dcaFinal.cumulativeAvg / cAvg - 1) * 100)})
-                </div>
-              </div>
+              </ResultBand>
 
               <div className={styles.card}>
                 <div className={styles.cardLabel}>차수별 평단가 변화</div>
@@ -966,18 +973,20 @@ export default function StockClient() {
       {/* ──────────── TAB 4: 회복 시나리오 ──────────── */}
       {tab === 'recovery' && mainResult && (
         <>
-          <div className={`${styles.hero} ${styles.heroOrange} ui-receipt`} role="status">
-            <div className={styles.heroLabel}>본전까지 필요 상승</div>
-            <div className={`${styles.heroNum} ${styles.heroNumOrange}`}>
-              <RollingNumber value={formatPct(mainResult.breakEvenRise)} />
+          <ResultBand>
+            <div className={`${styles.hero} ${styles.heroOrange} ui-receipt`} role="status">
+              <div className={styles.heroLabel}>본전까지 필요 상승</div>
+              <div className={`${styles.heroNum} ${styles.heroNumOrange}`}>
+                <RollingNumber value={formatPct(mainResult.breakEvenRise)} />
+              </div>
+              <div className={styles.heroSub}>
+                새 평단 {fmtPrice(mainResult.newAvg)} · 본전 가격 {fmtPrice(mainResult.breakEvenPrice)}
+              </div>
+              <div className={styles.heroDesc}>
+                {sellAllFee} 모두 회수해야 진짜 본전
+              </div>
             </div>
-            <div className={styles.heroSub}>
-              새 평단 {fmtPrice(mainResult.newAvg)} · 본전 가격 {fmtPrice(mainResult.breakEvenPrice)}
-            </div>
-            <div className={styles.heroDesc}>
-              {sellAllFee} 모두 회수해야 진짜 본전
-            </div>
-          </div>
+          </ResultBand>
 
           <div className={styles.card}>
             <div className={styles.cardLabel}>주가별 수익률 곡선</div>

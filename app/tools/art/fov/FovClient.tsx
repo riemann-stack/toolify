@@ -9,6 +9,7 @@ import {
   equiv35, aov, frameSize, equivAperture, rule500, rule300, safeNum, geoCrop,
   fmt, fmtInt, fmtDistance, aovDescription,
 } from './fovUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'equiv' | 'frame' | 'compare' | 'guide'
 
@@ -148,24 +149,26 @@ export default function FovClient() {
           )}
 
           {/* 결과 — 35mm 환산 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>35mm 환산 초점거리</p>
-              <p className={s.heroValue}>
-                <span className={s.heroNum}><RollingNumber value={fmt(fl35, 0)} /></span> mm 환산
-              </p>
-              <p className={s.heroSub}>
-                실제 <strong>{focalLength}mm</strong> × 크롭 ×{sensor.cropFactor} = <strong>{fmt(fl35, 1)} mm</strong> (풀프레임 환산)
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>35mm 환산 초점거리</p>
+                <p className={s.heroValue}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(fl35, 0)} /></span> mm 환산
+                </p>
+                <p className={s.heroSub}>
+                  실제 <strong>{focalLength}mm</strong> × 크롭 ×{sensor.cropFactor} = <strong>{fmt(fl35, 1)} mm</strong> (풀프레임 환산)
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>
+                  {lensCat.emoji} <strong>{lensCat.name}</strong>
+                  <br />
+                  <span className={s.muted}>{lensCat.use}</span>
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>
-                {lensCat.emoji} <strong>{lensCat.name}</strong>
-                <br />
-                <span className={s.muted}>{lensCat.use}</span>
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 화각 결과 */}
           <div className={s.card}>
@@ -277,23 +280,25 @@ export default function FovClient() {
           </div>
 
           {/* 결과 — 시야 너비/높이 */}
-          <div className={`${s.heroCard} ui-receipt`} role="status">
-            <div>
-              <p className={s.heroLabel}>{fmtDistance(distance)} 거리에서 프레임 크기</p>
-              <p className={s.heroValue}>
-                <span className={s.heroNum}><RollingNumber value={fmt(frameW, 2)} /></span> × <span className={s.heroNum}><RollingNumber value={fmt(frameH, 2)} /></span> m
-              </p>
-              <p className={s.heroSub}>
-                가로 {fmtDistance(frameW)} · 세로 {fmtDistance(frameH)}
-                {' · '}대각 {fmtDistance(Math.sqrt(frameW * frameW + frameH * frameH))}
-              </p>
+          <ResultBand>
+            <div className={`${s.heroCard} ui-receipt`} role="status">
+              <div>
+                <p className={s.heroLabel}>{fmtDistance(distance)} 거리에서 프레임 크기</p>
+                <p className={s.heroValue}>
+                  <span className={s.heroNum}><RollingNumber value={fmt(frameW, 2)} /></span> × <span className={s.heroNum}><RollingNumber value={fmt(frameH, 2)} /></span> m
+                </p>
+                <p className={s.heroSub}>
+                  가로 {fmtDistance(frameW)} · 세로 {fmtDistance(frameH)}
+                  {' · '}대각 {fmtDistance(Math.sqrt(frameW * frameW + frameH * frameH))}
+                </p>
+              </div>
+              <div className={s.heroRight}>
+                <p className={s.heroEvDesc}>
+                  공식: 너비 = 거리 × 센서변 / 초점거리
+                </p>
+              </div>
             </div>
-            <div className={s.heroRight}>
-              <p className={s.heroEvDesc}>
-                공식: 너비 = 거리 × 센서변 / 초점거리
-              </p>
-            </div>
-          </div>
+          </ResultBand>
 
           {/* 거리별 비교 표 */}
           <div className={s.card}>

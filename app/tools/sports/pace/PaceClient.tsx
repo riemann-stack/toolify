@@ -13,6 +13,7 @@ import {
   secToPace, secToPaceTenth, secToTime, secToHms, paceSecToKph, kphToPaceSec,
   subGoalPaceSec, negativeSplit as calcNegativeSplit, MARATHON_GOALS, FULL_KM, MILE_KM, TRACK_LAP_KM,
 } from './paceUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Mode = 'pace-to-time' | 'time-to-pace' | 'treadmill' | 'plan'
 // ?tab= 딥링크 허용 목록 — 'plan'은 구 /tools/sports/race-plan 301 목적지
@@ -391,11 +392,13 @@ export default function PaceClient() {
           {result1 && (
             <>
               {/* 히어로 */}
-              <div className={`${styles.heroCard} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>{result1.paceStr}/km × {distLabel(dist)}</div>
-                <div className={styles.heroNum}><RollingNumber value={result1.time} /></div>
-                <div className={styles.heroSub}>예상 완주 시간</div>
-              </div>
+              <ResultBand>
+                <div className={`${styles.heroCard} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>{result1.paceStr}/km × {distLabel(dist)}</div>
+                  <div className={styles.heroNum}><RollingNumber value={result1.time} /></div>
+                  <div className={styles.heroSub}>예상 완주 시간</div>
+                </div>
+              </ResultBand>
 
               {/* 직관 정보 4종 */}
               <div className={styles.grid4}>
@@ -541,10 +544,12 @@ export default function PaceClient() {
 
           {result2 ? (
             <>
-              <div className={`${styles.heroCard} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>{distLabel(dist2)} 완주 필요 페이스</div>
-                <div className={styles.heroNum}><RollingNumber value={result2.pace} /><span className={styles.heroNumUnit}>/km</span></div>
-              </div>
+              <ResultBand>
+                <div className={`${styles.heroCard} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>{distLabel(dist2)} 완주 필요 페이스</div>
+                  <div className={styles.heroNum}><RollingNumber value={result2.pace} /><span className={styles.heroNumUnit}>/km</span></div>
+                </div>
+              </ResultBand>
               <div className={styles.grid3}>
                 <div className={styles.infoCard}>
                   <div className={styles.infoLabel}>트레드밀 시속</div>

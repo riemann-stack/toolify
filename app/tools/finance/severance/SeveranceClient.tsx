@@ -16,6 +16,7 @@ import {
   calcSeverance, calcSeveranceTax, checkEligibility,
   fmt, fmtMan, fmtDate,
 } from './severanceUtils'
+import ResultBand from '@/components/ResultBand'
 
 type Tab = 'calc' | 'compare' | 'sim' | 'total'
 
@@ -373,24 +374,26 @@ export default function SeveranceClient() {
           </div>
 
           {/* 메인 결과 */}
-          <div className={`${s.hero} ui-receipt`} role="status" aria-label="예상 퇴직금">
-            <p className={s.heroLabel}>예상 퇴직금</p>
-            <p className={s.heroValue}>
-              세전 <strong><RollingNumber value={fmtMan(displaySev)} /></strong>
-            </p>
-            {eligibility.eligible ? (
-              <p className={s.heroSub}>
-                실수령 <strong style={{ color: 'var(--accent)' }}>{fmtMan(tax.netSeverance)}</strong>
-                {' · '}세금 <strong>{fmtMan(tax.totalTax)}</strong> ({tax.taxRatePct.toFixed(1)}%)
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status" aria-label="예상 퇴직금">
+              <p className={s.heroLabel}>예상 퇴직금</p>
+              <p className={s.heroValue}>
+                세전 <strong><RollingNumber value={fmtMan(displaySev)} /></strong>
               </p>
-            ) : (
-              <p className={s.heroSub}>
-                법정 퇴직금 발생 요건 미충족 (1년 이상 + 주 15시간 이상)
-                <br />
-                <span style={{ color: 'var(--muted)' }}>참고 — 요건 충족 시라면 약 {fmtMan(severanceMan)}</span>
-              </p>
-            )}
-          </div>
+              {eligibility.eligible ? (
+                <p className={s.heroSub}>
+                  실수령 <strong style={{ color: 'var(--accent)' }}>{fmtMan(tax.netSeverance)}</strong>
+                  {' · '}세금 <strong>{fmtMan(tax.totalTax)}</strong> ({tax.taxRatePct.toFixed(1)}%)
+                </p>
+              ) : (
+                <p className={s.heroSub}>
+                  법정 퇴직금 발생 요건 미충족 (1년 이상 + 주 15시간 이상)
+                  <br />
+                  <span style={{ color: 'var(--muted)' }}>참고 — 요건 충족 시라면 약 {fmtMan(severanceMan)}</span>
+                </p>
+              )}
+            </div>
+          </ResultBand>
 
           {/* SVG 막대 비교 */}
           <div className={s.card}>
