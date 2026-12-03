@@ -696,7 +696,7 @@ export default function DutchClient() {
 
               {parseAmount(sharedDrinks) > 0 && participants.every(p => !p.drinker) && (
                 <div className={styles.warnBox}>
-                  <strong>음주자가 없습니다</strong> — 공동 술값 {fmt(parseAmount(sharedDrinks))}원은 음주자()에게만 분배되는데
+                  <strong>음주자가 없습니다</strong> — 공동 술값 {fmt(parseAmount(sharedDrinks))}원은 음주자에게만 분배되는데
                   마신 사람으로 표시된 참가자가 없어 정산에서 빠졌습니다. 마신 사람을 로 체크하세요.
                 </div>
               )}

@@ -410,7 +410,7 @@ export default function HousingScorePage() {
                 <tbody>
                   {CUTLINES.map(c => (
                     <tr key={c.region}>
-                      <td style={cell}>{c.region.replace(/^\S+\s/, '')}</td>
+                      <td style={cell}>{c.region}</td>
                       <td style={cell}><strong style={{ color: 'var(--accent-ink)' }}>{c.avg}점</strong></td>
                       <td style={cell}>{c.min}점</td>
                       <td style={cell}>{c.desc}</td>

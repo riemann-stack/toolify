@@ -39,7 +39,7 @@ const GOAL_ROWS = ([[1e8, 10, 7], [1e8, 20, 7], [3e8, 20, 7], [5e8, 30, 7], [1e9
   const r = reverseCalcContribution({ goal, principal: 0, years, annualRate: rate, contributionFreqId: 'monthly', compoundFreqId: 'monthly' })
   const monthly = r?.requiredMonthly ?? 0
   const paid = monthly * 12 * years
-  return { goal, years, rate, monthly, paid, label: r?.feasibilityLabel.replace(/^\S+\s/, '') ?? '' }
+  return { goal, years, rate, monthly, paid, label: r?.feasibilityLabel ?? '' }
 })
 
 /** 인플레이션 — 30년 뒤 명목 1억·10억의 오늘 구매력 */
