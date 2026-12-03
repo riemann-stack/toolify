@@ -66,8 +66,7 @@
   transition: all 0.15s;
   white-space: nowrap;
 }
-@media (max-width: 540px) { .tabBtn { font-size: 14px; padding: 9px 2px; } }
-@media (max-width: 380px) { .tabBtn { font-size: 13px; } }@media (hover: hover) {
+@media (max-width: 540px) { .tabBtn { font-size: 14px; padding: 9px 2px; } }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
