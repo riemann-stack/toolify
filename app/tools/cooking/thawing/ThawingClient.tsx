@@ -254,7 +254,7 @@ function ThawTab({ safetyNote }: { safetyNote?: ReactNode }) {
   const copyResult = async () => {
     const text = [
       `냉동·해동 시간 계산 결과`,
-      `식품: ${f.label} ()`,
+      `식품: ${f.label}`,
       `두께 ${t}cm · 무게 ${w}g · ${frozen === 'full' ? '완전냉동' : '부분냉동'}`,
       ``,
       `■ 해동 방법 비교`,
