@@ -51,11 +51,17 @@
   white-space: nowrap;
 }
 
-.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) {
-  .fieldRow .card { padding: 12px 12px; }
   .numInput { font-size: 16px; padding: 8px 10px; }
 }
+
+/* 입력 카드 한 장 — 성별 줄 → 구분선 → 부모 키 두 칸. 휴대폰 안쪽 여백 16/14 */
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.sexLine { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.lineLabel { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.subLabel { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
 
 /* ── 성별 토글 ── */
 .toggleRow {
@@ -260,7 +266,7 @@
   line-height: 1;
   letter-spacing: -1px;
 }
-.compareCardUnit { font-size: 0.4em; color: var(--text); margin-left: 4px; letter-spacing: 0; }
+.compareCardUnit { font-size: max(13px, 0.4em); color: var(--text); margin-left: 4px; letter-spacing: 0; } /* 0.4em이 360px에서 11.5px까지 작아지던 것 — 13px 하한 */
 .compareCardBand {
   font-size: 13px;
   color: var(--muted);

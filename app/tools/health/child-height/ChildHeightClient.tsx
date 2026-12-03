@@ -123,10 +123,11 @@ export default function ChildHeightClient() {
 
   return (
     <div className={styles.wrap}>
-      {/* 성별 */}
-      <div className={styles.card}>
-        <span className={styles.cardLabel}>자녀 성별</span>
-        <div className={styles.toggleRow} role="group" aria-label="자녀 성별 선택">
+      {/* 입력 카드 한 장 — 성별(라벨 옆 두 칸) → 아버지·어머니 키 나란히(전에는 카드 3장) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+      <div className={styles.sexLine}>
+        <span className={styles.lineLabel} id="ch-sex-label">자녀 성별</span>
+        <div className={styles.toggleRow} role="group" aria-labelledby="ch-sex-label">
           <button
             type="button"
             aria-pressed={sex === 'male'}
@@ -147,9 +148,9 @@ export default function ChildHeightClient() {
       </div>
 
       {/* 부모 키 입력 */}
-      <div className={styles.fieldRow}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ch-father">
+      <div className={`${styles.sec} ${styles.fieldRow}`}>
+        <div>
+          <label className={styles.subLabel} htmlFor="ch-father">
             아버지 키
           </label>
           <div className={styles.inputRow}>
@@ -169,8 +170,8 @@ export default function ChildHeightClient() {
           </div>
           {fErr && <p id="ch-father-err" className={styles.inputError}>{fErr}</p>}
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="ch-mother">
+        <div>
+          <label className={styles.subLabel} htmlFor="ch-mother">
             어머니 키
           </label>
           <div className={styles.inputRow}>
@@ -190,6 +191,7 @@ export default function ChildHeightClient() {
           </div>
           {mErr && <p id="ch-mother-err" className={styles.inputError}>{mErr}</p>}
         </div>
+      </div>
       </div>
 
       {/* 비교 모드 토글 */}
