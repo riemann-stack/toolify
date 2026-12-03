@@ -104,7 +104,7 @@
 .warnList li { margin-bottom: 2px; }
 
 @media (max-width: 480px) {
-  .tabBtn { font-size: 13px; padding: 9px 2px; }
+  .tabBtn { padding: 9px 2px; }
   .courseSaveRow { flex-direction: column; align-items: stretch; }
   .courseSaveBtn { width: 100%; }
   .courseActions { flex-direction: column; }
@@ -124,6 +124,7 @@
 .cardAccent {
   border-left: 3px solid var(--accent);
 }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: block;
   font-size: 13px;
@@ -133,10 +134,38 @@
   margin-bottom: 12px;
 }
 .subLabel {
+  display: block;
   font-size: 14px;
   color: var(--muted);
   margin-bottom: 6px;
 }
+
+/* ── 카드 안 구역 (휴대폰 입력 줄이기 2026-12) — 1px 구분선, 머리 오른쪽에 부과 방식 토글 ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+/* 짧은 금액 두 칸 — 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pair .inputRow { gap: 6px; }
+/* 작은 2칸 토글 (팀당/1인당 · 있음/노캐디 · 각자 결제/팀 일괄) — 36px + 위아래 4px 히트 영역 */
+.miniSeg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; flex-shrink: 0; padding: 2px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s); }
+.miniSegBtn { position: relative; min-height: 0; height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-xs); background: transparent; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; cursor: pointer; }
+.miniSegBtn::after { content: ''; position: absolute; inset: -5px 0; }
+@media (hover: hover) { .miniSegBtn:hover { color: var(--text); } }
+.miniSegOn { background: var(--bg2); color: var(--accent-ink); box-shadow: 0 0 0 1px var(--accent); }
+/* 봉사료 빠른 선택 4칸 · 교통 수단 4칸 — 한 줄 */
+.tipGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.tipGrid .pill { padding: 6px 2px; white-space: nowrap; }
+/* 회원권 가격 빠른 선택 5칸 한 줄(360px 칸 약 55px — '5천만원' 14px ≈ 49px), 연 라운딩 2×2 */
+.priceGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.priceGrid .pill { padding: 6px 2px; white-space: nowrap; }
+.roundsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 641px) { .roundsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.roundsGrid .pill { padding: 6px 4px; white-space: nowrap; }
+.transGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.transGrid .courseBtn { min-height: 44px; padding: 0 2px; white-space: nowrap; }
 .subLabelTop { margin-top: 12px; }
 
 /* ── 입력 ── */
@@ -200,7 +229,7 @@
   .courseGrid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 480px) {
-  .courseGrid { grid-template-columns: repeat(2, 1fr); }
+  .courseBtn { padding: 0 4px; min-height: 44px; white-space: nowrap; }
 }
 .courseBtn {
   background: var(--bg3);
@@ -369,6 +398,13 @@
 }
 .breakdownTable tr.maxRow td:first-child {
   border-left: 3px solid var(--accent);
+}
+/* 줄바꿈 없이 — 칸이 모자라면 tableScroll이 가로로 밀린다. 휴대폰은 14px·좁은 여백으로 기본값이 360px에 그대로 듦 */
+.breakdownTable th, .breakdownTable td { white-space: nowrap; }
+@media (max-width: 640px) {
+  .breakdownTable { font-size: 14px; }
+  .breakdownTable th { padding: 8px 6px; }
+  .breakdownTable td { padding: 10px 6px; }
 }
 .breakdownTable tr.totalRow td {
   background: var(--accent-dim);
