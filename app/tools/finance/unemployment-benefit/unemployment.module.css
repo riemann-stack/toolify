@@ -72,7 +72,7 @@
 @media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--accent-strong); color: #ffffff; }
+.tabActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 체크 토글 (장애인·사유) */
 .checkRow {
@@ -316,4 +316,22 @@
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
   .input, .select { font-size: 16px; min-height: 48px; }
+}
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ── */
+/* 만 나이(3자리)·가입기간 — 휴대폰에서도 나란히 */
+.ageRow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+/* 상한에 걸린 기초일액은 둘째 줄에 (예전엔 '114,833원 → 상한 113,500원'이 360px에서 세 줄로 꺾임) */
+.cellSub { display: block; font-size: 14px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .checkRow { padding: 10px 12px; }
+  .tabs { padding: 4px; }
+  .tab { padding: 8px 4px; }
+}
+/* 상세 모드 월별 급여 — 휴대폰은 이름 왼쪽 + 입력 한 줄씩 (예전엔 칸마다 이름 두 줄 + 입력) */
+@media (max-width: 600px) {
+  .monthGrid { grid-template-columns: 1fr; gap: 6px; }
+  .monthCard { flex-direction: row; align-items: center; gap: 10px; padding: 6px 10px; }
+  .monthLabel { flex: 0 0 76px; margin: 0; }
 }

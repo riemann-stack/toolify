@@ -26,7 +26,7 @@ import {
   type CoverageBracket,
   type AgeGroup,
 } from '@/lib/krUnemployment'
-import { MONTHLY_WORK_HOURS, minHourlyWageFor } from '@/lib/krInsuranceRates'
+import { minHourlyWageFor } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
 import ResultBand from '@/components/ResultBand'
 
@@ -225,20 +225,12 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
         본 계산기는 <strong>{UI_FIRST_YEAR}~{UI_LAST_YEAR}년 이직자 상·하한 기준 추정·참고용</strong>입니다. 자발적 퇴사 여부 등 수급자격 판정과 실제 지급액은 고용센터의 최종 심사로 결정되며, 본 도구는 <strong>수급 가능 여부를 판정하지 않습니다</strong>. 정확한 금액은 고용보험(ei.go.kr) 모의계산 또는 관할 고용센터(국번없이 1350)에 확인하세요.
       </Disclaimer>
 
-      {/* 저장 안내 + 초기화 */}
-      <div className={s.card}>
-        <p className={s.helpText} style={{ margin: 0 }}>
-          입력한 나이·가입기간·급여 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 공용 PC라면 사용 후 초기화하세요.
-        </p>
-        <button type="button" className={s.resetBtn} onClick={resetAll}>입력값 초기화</button>
-      </div>
-
       {/* 나이·가입기간·장애인 */}
       <div className={s.card}>
         <span className={s.cardLabel}>이직(퇴사) 당시 조건</span>
-        <div className={s.row2}>
+        <div className={s.ageRow}>
           <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="ub-age">이직 당시 만 나이 (세)</label>
+            <label className={s.fieldLabel} htmlFor="ub-age">만 나이 (세)</label>
             <input
               id="ub-age"
               type="text"
@@ -272,7 +264,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           />
           <span className={s.checkLabel}>
             장애인입니다
-            <span className={s.checkDesc}>장애인은 만 50세 미만이어도 50세 이상 소정급여일수 표가 적용됩니다.</span>
+            <span className={s.checkDesc}>만 50세 미만이어도 50세 이상 소정급여일수 표 적용</span>
           </span>
         </label>
         <div className={s.field} style={{ marginTop: 12 }}>
@@ -290,7 +282,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
             ))}
           </select>
           <p className={s.helpText}>
-            하한액은 이직일 당시 최저시급({wageYear}년 {won(minHourlyWageFor(wageYear))}원) × 1일 소정근로시간 × 80%라서, 하루 4시간 근무했다면 하한도 8시간 기준의 절반입니다.
+            하한 = 이직일 당시 최저시급({wageYear}년 {won(minHourlyWageFor(wageYear))}원) × 소정근로시간 × 80%
           </p>
         </div>
         <div className={s.field} style={{ marginTop: 12 }}>
@@ -303,7 +295,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
             onChange={(e) => setLeaveDate(e.target.value)}
           />
           <p className={s.helpText}>
-            상·하한은 이직일이 속한 해 기준입니다 — {leaveDate ? '입력한 날짜' : `비워 두면 오늘(${asOf})`} → <strong>{sepYear}년 이직자</strong>. 입력하면 직전 3개월 달력 총일수(<strong>{totalDays}일</strong>)도 자동 산정하고, 미입력 시 90일로 가정합니다.
+            상·하한은 이직 연도 기준 — {leaveDate ? '입력한 날짜' : `비우면 오늘(${asOf})`} → <strong>{sepYear}년 이직자</strong> · 직전 3개월 <strong>{totalDays}일</strong>{leaveDate ? '(달력 총일수)' : '(가정)'}
           </p>
           {sepYear < UI_FIRST_YEAR && (
             <p className={s.helpText} style={{ color: 'var(--warning)' }}>
@@ -347,7 +339,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
 
         {wageMode === 'simple' ? (
           <div className={s.field} style={{ marginTop: 14 }}>
-            <label className={s.fieldLabel} htmlFor="ub-monthly">월급 (세전, 원)</label>
+            <label className={s.fieldLabel} htmlFor="ub-monthly">퇴직 전 평균 월급 (세전, 원)</label>
             <input
               id="ub-monthly"
               type="text"
@@ -357,10 +349,11 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               onChange={(e) => setMonthly(withCommas(e.target.value))}
               placeholder="3,000,000"
             />
-            <p className={s.helpText}>퇴직 전 평균 월급(세전)을 입력하세요. 평균임금일액 = 월급 × 3 ÷ {totalDays}일.</p>
+            <p className={s.helpText}>평균임금일액 = 월급 × 3 ÷ {totalDays}일</p>
           </div>
         ) : (
           <div style={{ marginTop: 14 }}>
+            <p className={s.fieldLabel} style={{ margin: '0 0 6px' }}>월별 급여 (세전, 원)</p>
             <div className={s.monthGrid}>
               {([
                 ['3개월 전', m1, setM1, 'ub-m1'],
@@ -368,23 +361,21 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
                 ['직전 1개월', m3, setM3, 'ub-m3'],
               ] as [string, string, (v: string) => void, string][]).map(([label, val, setter, id]) => (
                 <div key={id} className={s.monthCard}>
-                  <p className={s.monthLabel}>{label}</p>
-                  <div className={s.field} style={{ margin: 0 }}>
-                    <label className={s.fieldLabel} htmlFor={id}>급여 (세전, 원)</label>
-                    <input
-                      id={id}
-                      type="text"
-                      inputMode="numeric"
-                      className={s.input}
-                      value={val}
-                      onChange={(e) => setter(withCommas(e.target.value))}
-                      placeholder="3,000,000"
-                    />
-                  </div>
+                  <label className={s.monthLabel} htmlFor={id}>{label}</label>
+                  <input
+                    id={id}
+                    type="text"
+                    inputMode="numeric"
+                    aria-label={`${label} 급여 (세전, 원)`}
+                    className={s.input}
+                    value={val}
+                    onChange={(e) => setter(withCommas(e.target.value))}
+                    placeholder="3,000,000"
+                  />
                 </div>
               ))}
             </div>
-            <p className={s.helpText}>퇴직 전 3개월 각 급여(세전)를 입력하세요. 평균임금일액 = 3개월 합 ÷ {totalDays}일.</p>
+            <p className={s.helpText}>평균임금일액 = 3개월 합 ÷ {totalDays}일</p>
           </div>
         )}
 
@@ -397,9 +388,9 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
             onChange={(e) => setFixedPay(e.target.checked)}
           />
           <span className={s.checkLabel}>
-            {wageMode === 'simple' ? '월급이' : '직전 1개월 급여가'} 전부 고정급입니다 (연장·야간수당·성과급 같은 변동급 없음)
+            {wageMode === 'simple' ? '월급이' : '직전 1개월 급여가'} 전부 고정급입니다
             <span className={s.checkDesc}>
-              평균임금일액이 1일 통상임금(월 통상임금 × {UI_DAILY_WORK_HOURS} ÷ {MONTHLY_WORK_HOURS}시간, 주 5일 기준)보다 적으면 통상임금을 기초일액으로 씁니다(고용보험법 제45조 제2항). 체크하면 {wageMode === 'simple' ? '월급을' : '직전 1개월 급여를'} 월 통상임금으로 봅니다. 변동급이 섞여 있으면 해제하고 고정급만 따로 입력하세요. 고용센터는 회사가 이직확인서에 적은 1일 통상임금으로 비교하니, 퇴사 전에 기재 여부를 회사에 확인하세요.
+              변동급(연장·야간수당·성과급)이 없으면 체크 — {wageMode === 'simple' ? '월급을' : '직전 1개월 급여를'} 통상임금으로 보고 비교(§45②)
             </span>
           </span>
         </label>
@@ -423,26 +414,6 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           </div>
         )}
 
-        <label className={s.checkRow} htmlFor="ub-involuntary" style={{ marginTop: 4 }}>
-          <input
-            id="ub-involuntary"
-            type="checkbox"
-            checked={involuntary}
-            onChange={(e) => setInvoluntary(e.target.checked)}
-          />
-          <span className={s.checkLabel}>
-            비자발적 퇴사 또는 정당한 사유의 자발적 퇴사다
-            <span className={s.checkDesc}>안내용 체크일 뿐 계산에 반영되지 않습니다. 수급자격은 고용센터가 판정합니다.</span>
-          </span>
-        </label>
-        {involuntary && (
-          <div className={s.noteCard} style={{ marginTop: 10 }}>
-            <strong>수급자격 판정은 별도</strong>
-            <p>
-              본 계산기는 금액만 추정합니다. 실제 수급 가능 여부는 이직 사유·피보험 단위기간(이직 전 18개월 중 180일) 등을 고용센터가 심사해 결정합니다.
-            </p>
-          </div>
-        )}
       </div>
 
       {/* ════════ 결과 ════════ */}
@@ -515,7 +486,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
                     <td>기초일액{result.ordinaryDaily > 0 && ' (둘 중 큰 쪽)'}</td>
                     <td className={s.cellMono}>
                       {won(result.avgDailyWageRaw)}원
-                      {result.wageCapped && <> → 상한 {won(result.avgDailyWage)}원</>}
+                      {result.wageCapped && <span className={s.cellSub}>→ 상한 {won(result.avgDailyWage)}원</span>}
                     </td>
                   </tr>
                   <tr>
@@ -620,6 +591,39 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           월급(또는 3개월 급여)을 입력하면 1일 구직급여액과 총 예상 수급액이 계산됩니다.
         </div>
       )}
+
+      {/* 계산에 쓰지 않는 안내용 체크 — 입력과 결과 사이에서 결과 뒤로 (휴대폰 입력 줄이기 2026-12) */}
+      <div className={s.card}>
+        <span className={s.cardLabel}>수급자격 (안내용)</span>
+        <label className={s.checkRow} htmlFor="ub-involuntary">
+          <input
+            id="ub-involuntary"
+            type="checkbox"
+            checked={involuntary}
+            onChange={(e) => setInvoluntary(e.target.checked)}
+          />
+          <span className={s.checkLabel}>
+            비자발적 퇴사 또는 정당한 사유의 자발적 퇴사다
+            <span className={s.checkDesc}>안내용 체크일 뿐 계산에 반영되지 않습니다. 수급자격은 고용센터가 판정합니다.</span>
+          </span>
+        </label>
+        {involuntary && (
+          <div className={s.noteCard} style={{ marginTop: 10 }}>
+            <strong>수급자격 판정은 별도</strong>
+            <p>
+              본 계산기는 금액만 추정합니다. 실제 수급 가능 여부는 이직 사유·피보험 단위기간(이직 전 18개월 중 180일) 등을 고용센터가 심사해 결정합니다.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* 저장 안내 + 초기화 */}
+      <div className={s.card}>
+        <p className={s.helpText} style={{ margin: 0 }}>
+          입력한 나이·가입기간·급여 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 공용 PC라면 사용 후 초기화하세요.
+        </p>
+        <button type="button" className={s.resetBtn} onClick={resetAll}>입력값 초기화</button>
+      </div>
 
       {/* 크로스링크 */}
       <Link href="/tools/finance/severance" className={s.crossLink}>
