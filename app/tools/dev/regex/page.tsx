@@ -143,13 +143,14 @@ export default function RegexPage() {
         ]}
       />
 
-      <Callout tone="warn" title="개인정보 검증은 정규식만으로 끝내지 마세요">
+      <RegexClient />
+
+      {/* 개인정보·실행 제한 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
+      <Callout tone="warn" title="개인정보는 정규식만으로 검증하지 마세요">
         정규식 매칭은 모두 브라우저에서 실행되며 입력 데이터는 외부로 전송되지 않습니다. 주민등록번호·카드번호 패턴은 형식만 확인하므로 실제 서비스의 검증·저장은 관련 법령과
         KISA·OWASP 가이드를 따르세요. 잘못된 정규식이 브라우저를 멈추지 않도록 별도 스레드에서 실행하고 <strong>입력 100KB · 매치 1만 개 · 실행 1초</strong>로 제한합니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev">면책조항</Link> 참고.
       </Callout>
-
-      <RegexClient />
 
       <GuideDivider />
 

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import s from './regex.module.css'
 import {
   ALL_FLAGS, PATTERNS, CATEGORIES, CHEATSHEET,
@@ -18,6 +18,16 @@ type Tab = 'match' | 'replace' | 'library' | 'cheatsheet'
 
 const STORAGE_KEY = 'youtil_regex_v1' // 기존 키 유지 (개명 시 저장값 유실)
 const EMPTY_MATCH: RunMatchesResult = { matches: [], executionMs: 0, truncated: false }
+
+/** 치트시트 예시 — '패턴 → 결과'를 화살표에서만 줄바꿈(휴대폰에서 '\d+ →' · '"123"'처럼 코드 중간이 꺾이지 않게) */
+function exampleParts(ex: string) {
+  return ex.split(' → ').map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && ' → '}
+      <span className={s.nb}>{part}</span>
+    </Fragment>
+  ))
+}
 
 export default function RegexClient() {
   const [tab, setTab] = useState<Tab>('match')
@@ -188,41 +198,41 @@ export default function RegexClient() {
                 <strong>실행 시간 초과</strong>: {REGEX_TIMEOUT_MS / 1000}초 안에 끝나지 않아 중단했습니다. 중첩 양화 한정자(예: <code>(a+)+</code>) 같은 catastrophic backtracking 패턴인지 확인하세요.
               </div>
             )}
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>flags ({flagsStr || '없음'})</span>
-            <div className={s.flagsRow}>
-              {ALL_FLAGS.map((f) => (
-                <label key={f.id} className={`${s.flagChip} ${flags[f.id] ? s.flagChipActive : ''}`} title={f.longDesc}>
-                  <input
-                    type="checkbox"
-                    checked={flags[f.id]}
-                    onChange={(e) => setFlags((prev) => ({ ...prev, [f.id]: e.target.checked }))}
-                  />
-                  <span className={s.flagLetter}>{f.label}</span>
-                  <span className={s.flagDesc}>{f.desc}</span>
-                </label>
-              ))}
+            <div className={s.sec}>
+              <span className={s.cardLabel}>flags ({flagsStr || '없음'})</span>
+              <div className={s.flagsRow}>
+                {ALL_FLAGS.map((f) => (
+                  <label key={f.id} className={`${s.flagChip} ${flags[f.id] ? s.flagChipActive : ''}`} title={f.longDesc}>
+                    <input
+                      type="checkbox"
+                      checked={flags[f.id]}
+                      onChange={(e) => setFlags((prev) => ({ ...prev, [f.id]: e.target.checked }))}
+                    />
+                    <span className={s.flagLetter}>{f.label}</span>
+                    <span className={s.flagDesc}>{f.desc}</span>
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="regex-text">
-              테스트 문자열 ({fmtInt(textBytes)} / {fmtInt(MAX_INPUT_BYTES)} bytes)
-            </label>
-            <textarea
-              id="regex-text"
-              value={text}
-              onChange={(e) => onTextChange(e.target.value)}
-              placeholder="여기에 테스트 문자열 입력..."
-              rows={6}
-              className={s.textarea}
-              spellCheck={false}
-            />
-            {tooLong && (
-              <p className={s.warnText}>100KB 한도 초과 — 추가 입력이 차단되었습니다.</p>
-            )}
+            <div className={s.sec}>
+              <label className={s.cardLabel} htmlFor="regex-text">
+                테스트 문자열 ({fmtInt(textBytes)} / {fmtInt(MAX_INPUT_BYTES)} bytes)
+              </label>
+              <textarea
+                id="regex-text"
+                value={text}
+                onChange={(e) => onTextChange(e.target.value)}
+                placeholder="여기에 테스트 문자열 입력..."
+                rows={6}
+                className={s.textarea}
+                spellCheck={false}
+              />
+              {tooLong && (
+                <p className={s.warnText}>100KB 한도 초과 — 추가 입력이 차단되었습니다.</p>
+              )}
+            </div>
           </div>
         </>
       )}
@@ -230,6 +240,7 @@ export default function RegexClient() {
       {/* ═════════════ 탭 1: 매칭 결과 ═════════════ */}
       {tab === 'match' && (
         <>
+          {/* 통계 + 하이라이트 — 한 카드(통계 한 줄이 따로 카드 하나를 차지했다) */}
           <div className={s.card}>
             <span className={s.cardLabel}>통계</span>
             <p className={s.statText} role="status">
@@ -240,33 +251,33 @@ export default function RegexClient() {
                 <span className={s.warnInline}> · {fmtInt(matchResult.matches.length)}개로 잘림 (1만 매치 한도)</span>
               )}
             </p>
-          </div>
 
-          <div className={s.card}>
-            <span className={s.cardLabel}>하이라이트 미리보기</span>
-            <div className={s.previewBox}>
-              {tokens.length === 1 && tokens[0].matchIndex === -1 && !built.regex ? (
-                <span className={s.muted}>정규식을 입력하면 매치가 강조됩니다.</span>
-              ) : tokens.length === 1 && tokens[0].matchIndex === -1 ? (
-                <span>{text}</span>
-              ) : (
-                tokens.map((tok, i) => {
-                  if (tok.matchIndex === -1) return <span key={i}>{tok.text}</span>
-                  return (
-                    <mark
-                      key={i}
-                      className={s.matchMark}
-                      style={{ background: colorForMatch(tok.matchIndex) + '40', borderBottom: `2px solid ${colorForMatch(tok.matchIndex)}` }}
-                    >
-                      {tok.text || '​'}
-                    </mark>
-                  )
-                })
-              )}
+            <div className={s.sec}>
+              <span className={s.cardLabel}>하이라이트 미리보기</span>
+              <div className={s.previewBox}>
+                {tokens.length === 1 && tokens[0].matchIndex === -1 && !built.regex ? (
+                  <span className={s.muted}>정규식을 입력하면 매치가 강조됩니다.</span>
+                ) : tokens.length === 1 && tokens[0].matchIndex === -1 ? (
+                  <span>{text}</span>
+                ) : (
+                  tokens.map((tok, i) => {
+                    if (tok.matchIndex === -1) return <span key={i}>{tok.text}</span>
+                    return (
+                      <mark
+                        key={i}
+                        className={s.matchMark}
+                        style={{ background: colorForMatch(tok.matchIndex) + '40', borderBottom: `2px solid ${colorForMatch(tok.matchIndex)}` }}
+                      >
+                        {tok.text || '​'}
+                      </mark>
+                    )
+                  })
+                )}
+              </div>
+              <p className={s.hint}>
+                색상 5종 로테이션 · 매치 위치 강조. zero-width 매치(예: <code>\b</code>)는 보이지 않을 수 있어요.
+              </p>
             </div>
-            <p className={s.hint}>
-              색상 5종 로테이션 · 매치 위치 강조. zero-width 매치(예: <code>\b</code>)는 보이지 않을 수 있어요.
-            </p>
           </div>
 
           {/* 매치 카드 리스트 */}
@@ -433,16 +444,18 @@ export default function RegexClient() {
           {/* flags 표 */}
           <div className={s.card}>
             <span className={s.cardLabel}>flags 6종</span>
-            <table className={s.cheatTable}>
+            <table className={`${s.cheatTable} ${s.flagTable}`}>
               <thead>
-                <tr><th scope="col">flag</th><th scope="col">의미</th><th scope="col">설명</th></tr>
+                <tr><th scope="col">flag</th><th scope="col">의미</th></tr>
               </thead>
               <tbody>
                 {ALL_FLAGS.map((f) => (
                   <tr key={f.id}>
                     <td><code className={s.codeMono}>{f.label}</code></td>
-                    <td><strong>{f.desc}</strong></td>
-                    <td className={s.descCell}>{f.longDesc}</td>
+                    <td className={s.descCell}>
+                      <strong className={s.cheatHead}>{f.desc}</strong>
+                      {f.longDesc}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -455,14 +468,20 @@ export default function RegexClient() {
               <span className={s.cardLabel}>{sec.title}</span>
               <table className={s.cheatTable}>
                 <thead>
-                  <tr><th scope="col">구문</th><th scope="col">설명</th><th scope="col">예시</th></tr>
+                  <tr><th scope="col">구문</th><th scope="col">설명 · 예시</th></tr>
                 </thead>
                 <tbody>
                   {sec.rows.map((r, ri) => (
                     <tr key={ri}>
                       <td><code className={s.codeMono}>{r.syntax}</code></td>
-                      <td className={s.descCell}>{r.desc}</td>
-                      <td>{r.example && <code className={s.codeMonoSm}>{r.example}</code>}</td>
+                      <td className={s.descCell}>
+                        {r.desc}
+                        {r.example && (
+                          <span className={s.cheatEx}>
+                            <code className={s.codeMonoSm}>{exampleParts(r.example)}</code>
+                          </span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -13,9 +13,13 @@
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   margin-bottom: 14px;
   font-weight: 600;
+}
+/* 한 카드 안의 구간(정규식·flags·테스트 문자열 / 통계·하이라이트) — 대문자 변환은 뺐다('flags (g)'가 'FLAGS (G)'로 읽혔다) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+@media (max-width: 520px) {
+  .card { padding: 16px 14px; }
 }
 
 /* 탭 */
@@ -45,7 +49,7 @@
 }@media (hover: hover) {
   .tab:hover { background: var(--bg3); color: var(--text); }
 }
-.tabActive { background: var(--sky-500); color: #ffffff; }
+.tabActive { background: var(--sky-500); color: var(--gray-0); }
 
 /* 정규식 입력 */
 .patternRow {
@@ -321,7 +325,7 @@
 }
 .unitBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 
@@ -407,7 +411,7 @@
 }
 .langBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 .codeBlock {
@@ -447,7 +451,7 @@
 }
 .categoryBtnActive {
   background: var(--sky-500);
-  color: #ffffff;
+  color: var(--gray-0);
   border-color: var(--sky-500);
 }
 
@@ -534,7 +538,7 @@
   font-weight: 700;
   margin-top: 4px;
 }@media (hover: hover) {
-  .applyBtn:hover { background: var(--sky-500); color: #ffffff; }
+  .applyBtn:hover { background: var(--sky-500); color: var(--gray-0); }
 }
 
 /* 치트시트 표 */
@@ -583,6 +587,12 @@
 .descCell {
   font-size: 15px;
 }
+/* 치트시트 — 의미·예시를 설명 칸 안에 줄로(3열이면 휴대폰에서 '대소문자 무시'·'\d+ → "123"'이 두 줄로 꺾이고 설명이 4줄) */
+.cheatHead { display: block; font-weight: 700; }
+.cheatEx { display: block; margin-top: 4px; }
+.nb { white-space: nowrap; }
+/* flag는 한 글자 — 첫 칸을 좁혀 설명 칸을 넓힌다 */
+.cheatTable.flagTable td:first-child { width: 60px; }
 
 /* 한계·실수 박스 */
 .warnBox {
