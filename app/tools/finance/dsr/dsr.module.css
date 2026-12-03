@@ -36,7 +36,8 @@
   gap: 10px 12px;
 }
 @media (max-width: 540px) { .inputGrid { gap: 8px 8px; } }
-@media (max-width: 400px) { .inputGrid { grid-template-columns: 1fr; } }
+/* 기본 정보 6칸은 휴대폰에서도 두 칸씩(이름표·단위가 360px 반 폭에 들어감), 규제 기준값은 힌트가 길어 좁으면 한 칸 */
+@media (max-width: 400px) { .regGrid { grid-template-columns: 1fr; } }
 
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .fieldLabel {
@@ -178,21 +179,6 @@
 }
 .note strong { color: var(--text); }
 
-.advanced {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 8px 14px;
-}
-.advanced summary {
-  cursor: pointer;
-  font-size: 15px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  padding: 6px 0;
-  list-style: none;
-}
-.advanced summary::before { content: '▶ '; font-size: 13px; display: inline-block; margin-right: 4px; transition: transform 0.15s; }
-.advanced[open] summary::before { transform: rotate(90deg); }
-.advanced[open] summary { color: var(--text); margin-bottom: 8px; }
+/* 규제 기준값 접는 칸(ui-opts) — 결과 바로 아래 */
+.regOpts { margin-top: 0; }
+.regGrid { padding-top: 14px; }
