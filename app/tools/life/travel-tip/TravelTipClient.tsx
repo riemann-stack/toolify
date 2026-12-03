@@ -14,6 +14,7 @@ import {
   fmt, fmtCurrency, fmtKrw,
 } from './travelTipUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'manner' | 'service' | 'scenario'
 
@@ -237,7 +238,7 @@ export default function TravelTipClient() {
               <div className={s.pair}>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="tt-amount">결제 금액 ({country.currencyUnit} {country.currency})</label>
-                  <input id="tt-amount" type="number" inputMode="decimal" className={s.input} aria-label={`결제 금액 (${country.currency})`} value={amount} onChange={(e) => setAmount(e.target.value)} min={0} step={1} />
+                  <input id="tt-amount" type="text" inputMode="decimal" className={s.input} aria-label={`결제 금액 (${country.currency})`} value={commaDisplay(amount)} onChange={(e) => setAmount(stripComma(e.target.value, true))} />
                 </div>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="tt-people">인원 수</label>
@@ -268,13 +269,13 @@ export default function TravelTipClient() {
                 <label className={s.fieldLabel} htmlFor="tt-rate">환율 (1 {country.currency} = ? 원, 기본 {country.defaultRate})</label>
                 <input
                   id="tt-rate"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="decimal"
                   className={s.input}
                   aria-label={`환율 1 ${country.currency} 당 원화`}
-                  value={krwRate}
-                  onChange={(e) => setKrwRate(e.target.value)}
+                  value={commaDisplay(krwRate)}
+                  onChange={(e) => setKrwRate(stripComma(e.target.value, true))}
                   placeholder={String(country.defaultRate)}
-                  step={1}
+                 
                 />
                 {country.defaultRateBase && country.defaultRateBase > 1 && (
                   <p className={s.helpText}>※ {country.defaultRateBase}{country.currencyUnit} = {country.defaultRate}원 기준</p>

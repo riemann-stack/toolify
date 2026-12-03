@@ -7,6 +7,7 @@ import styles from './paint.module.css'
 import { recommendCans, parseClamp, EXTRA_AREA_MAX } from './paintUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* ID 카운터 (모듈 레벨) */
 let _paintIdCounter = 0
@@ -1045,28 +1046,28 @@ export default function PaintClient() {
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="pt-roller">롤러·트레이</label>
                   <div className={styles.inputRow}>
-                    <input id="pt-roller" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={rollerCost} onChange={e => setRollerCost(n(e.target.value))} />
+                    <input id="pt-roller" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(rollerCost)} onChange={e => setRollerCost(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="pt-brush">붓·테이프·커버</label>
                   <div className={styles.inputRow}>
-                    <input id="pt-brush" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={brushTapeCost} onChange={e => setBrushTapeCost(n(e.target.value))} />
+                    <input id="pt-brush" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(brushTapeCost)} onChange={e => setBrushTapeCost(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="pt-ladder">사다리 <span className={styles.fieldHint}>(천장 시)</span></label>
                   <div className={styles.inputRow}>
-                    <input id="pt-ladder" className={styles.smallInput} type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
+                    <input id="pt-ladder" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(ladderCost)} onChange={e => setLadderCost(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="pt-labor">전문 인건비</label>
                   <div className={styles.inputRow}>
-                    <input id="pt-labor" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerL} onChange={e => setProLaborPerL(n(e.target.value))} />
+                    <input id="pt-labor" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(proLaborPerL)} onChange={e => setProLaborPerL(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원/L</span>
                   </div>
                 </div>

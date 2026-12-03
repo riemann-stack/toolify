@@ -15,6 +15,7 @@ import {
 } from './ipoUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type TabKey = 'deposit' | 'shares' | 'scenario' | 'memo'
 
@@ -547,9 +548,9 @@ export default function IpoDepositClient() {
             <div className={s.row2}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="ipo-deposit-f4">공모가 (원)</label>
-                <input id="ipo-deposit-f4" type="number" inputMode="numeric" className={s.input}
-                  value={memoForm.publicPrice ?? ''}
-                  onChange={(e) => setMemoForm((p) => ({ ...p, publicPrice: +e.target.value || 0 }))} />
+                <input id="ipo-deposit-f4" type="text" inputMode="numeric" className={s.input}
+                  value={commaDisplay(memoForm.publicPrice ?? '')}
+                  onChange={(e) => setMemoForm((p) => ({ ...p, publicPrice: +stripComma(e.target.value) || 0 }))} />
               </div>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="ipo-deposit-f5">경쟁률 (마감 후)</label>
@@ -561,9 +562,9 @@ export default function IpoDepositClient() {
             <div className={s.row2}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="ipo-deposit-f6">내 증거금 (원)</label>
-                <input id="ipo-deposit-f6" type="number" inputMode="numeric" className={s.input}
-                  value={memoForm.myDeposit ?? ''}
-                  onChange={(e) => setMemoForm((p) => ({ ...p, myDeposit: +e.target.value || 0 }))} />
+                <input id="ipo-deposit-f6" type="text" inputMode="numeric" className={s.input}
+                  value={commaDisplay(memoForm.myDeposit ?? '')}
+                  onChange={(e) => setMemoForm((p) => ({ ...p, myDeposit: +stripComma(e.target.value) || 0 }))} />
               </div>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="ipo-deposit-f7">예상 배정 (주)</label>

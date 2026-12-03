@@ -15,6 +15,7 @@ import {
 } from './rebarUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'reverse' | 'truck' | 'plan'
 
@@ -293,13 +294,13 @@ export default function RebarClient() {
 
                 <label className={s.secLabel} htmlFor="rebar-sd400" style={{ marginTop: 16 }}>SD400 톤당 단가 (만원)</label>
                 <input id="rebar-sd400"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="decimal"
                   className={s.input}
-                  value={pricePerTon}
-                  onChange={(e) => setPricePerTon(e.target.value)}
-                  min={50}
-                  max={300}
-                  step={5}
+                  value={commaDisplay(pricePerTon)}
+                  onChange={(e) => setPricePerTon(stripComma(e.target.value, true))}
+                 
+                 
+                 
                 />
                 <div className={s.quickGrid4}>
                   {[80, 100, 120, 150].map((p) => (
@@ -416,13 +417,13 @@ export default function RebarClient() {
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="rebar-budget">예산 (만원)</label>
                   <input id="rebar-budget"
-                    type="number" inputMode="decimal"
+                    type="text" inputMode="decimal"
                     className={s.input}
-                    value={revBudget}
-                    onChange={(e) => setRevBudget(e.target.value)}
-                    min={1}
-                    max={100000}
-                    step={10}
+                    value={commaDisplay(revBudget)}
+                    onChange={(e) => setRevBudget(stripComma(e.target.value, true))}
+                   
+                   
+                   
                   />
                   <div className={s.pillRow} style={{ marginTop: 8 }}>
                     {[50, 100, 300, 500, 1000].map((b) => (

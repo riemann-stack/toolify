@@ -15,6 +15,7 @@ import {
 } from './auctionUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'cost' | 'loan' | 'scenario' | 'analyze'
 
@@ -243,11 +244,11 @@ export default function AuctionClient() {
             <b className={s.fieldValue}>= {fmtMan(price)}</b>
           </div>
           <input id="auction-f1"
-            type="number" inputMode="decimal"
+            type="text" inputMode="decimal"
             className={s.input}
-            value={priceMan}
-            onChange={(e) => setPriceMan(e.target.value)}
-            min={1000} max={1000000} step={100}
+            value={commaDisplay(priceMan)}
+            onChange={(e) => setPriceMan(stripComma(e.target.value, true))}
+           
           />
           <div className={s.quick5}>
             {[10000, 20000, 30000, 50000, 100000].map((p) => (
@@ -405,11 +406,11 @@ export default function AuctionClient() {
                         <div className={s.costField}>
                           <input
                             id={`auction-cost-${c.id}`}
-                            type="number" inputMode="decimal"
+                            type="text" inputMode="decimal"
                             className={s.input}
-                            value={costs[c.id]}
-                            onChange={(e) => updateCost(c.id, e.target.value)}
-                            min={0} max={100000} step={1}
+                            value={commaDisplay(costs[c.id])}
+                            onChange={(e) => updateCost(c.id, stripComma(e.target.value, true))}
+                           
                           />
                           <span className={s.costUnit} aria-hidden="true">만원</span>
                         </div>
@@ -554,32 +555,32 @@ export default function AuctionClient() {
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="auction-income">본인 연소득 (만원)</label>
                 <input id="auction-income"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="decimal"
                   className={s.input}
-                  value={income}
-                  onChange={(e) => setIncome(e.target.value)}
-                  min={1000} max={100000} step={100}
+                  value={commaDisplay(income)}
+                  onChange={(e) => setIncome(stripComma(e.target.value, true))}
+                 
                 />
               </div>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="auction-f5">기존 월 상환액 (만원)</label>
                 <input id="auction-f5"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="decimal"
                   className={s.input}
-                  value={existingMonth}
-                  onChange={(e) => setExistingMonth(e.target.value)}
-                  min={0} max={500} step={1}
+                  value={commaDisplay(existingMonth)}
+                  onChange={(e) => setExistingMonth(stripComma(e.target.value, true))}
+                 
                 />
               </div>
             </div>
             <div className={s.field}>
               <label className={s.fieldLabel} htmlFor="auction-f6">보유 현금 (만원)</label>
               <input id="auction-f6"
-                type="number" inputMode="decimal"
+                type="text" inputMode="decimal"
                 className={s.input}
-                value={cashOwn}
-                onChange={(e) => setCashOwn(e.target.value)}
-                min={0} max={500000} step={100}
+                value={commaDisplay(cashOwn)}
+                onChange={(e) => setCashOwn(stripComma(e.target.value, true))}
+               
               />
             </div>
           </div>

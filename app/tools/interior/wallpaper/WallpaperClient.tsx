@@ -7,6 +7,7 @@ import styles from './wallpaper.module.css'
 import { calcWallpaper, stripsPerRollOf, parseClamp, TRIM_M } from './wallpaperUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* ID 카운터 (모듈 레벨 — render purity 유지) */
 let _wpIdCounter = 0
@@ -940,28 +941,28 @@ export default function WallpaperClient() {
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="wp-paste">도배풀 (1kg)</label>
                   <div className={styles.inputRow}>
-                    <input id="wp-paste" className={styles.smallInput} type="number" inputMode="decimal" step={500} min={0} value={pasteUnit} onChange={e => setPasteUnit(n(e.target.value))} />
+                    <input id="wp-paste" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(pasteUnit)} onChange={e => setPasteUnit(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="wp-tool">도구비 (셀프)</label>
                   <div className={styles.inputRow}>
-                    <input id="wp-tool" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={toolCost} onChange={e => setToolCost(n(e.target.value))} />
+                    <input id="wp-tool" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(toolCost)} onChange={e => setToolCost(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="wp-ladder">사다리 (선택)</label>
                   <div className={styles.inputRow}>
-                    <input id="wp-ladder" className={styles.smallInput} type="number" inputMode="decimal" step={5000} min={0} value={ladderCost} onChange={e => setLadderCost(n(e.target.value))} />
+                    <input id="wp-ladder" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(ladderCost)} onChange={e => setLadderCost(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원</span>
                   </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor="wp-labor">전문 인건비</label>
                   <div className={styles.inputRow}>
-                    <input id="wp-labor" className={styles.smallInput} type="number" inputMode="decimal" step={1000} min={0} value={proLaborPerRoll} onChange={e => setProLaborPerRoll(n(e.target.value))} />
+                    <input id="wp-labor" className={styles.smallInput} type="text" inputMode="numeric" value={commaDisplay(proLaborPerRoll)} onChange={e => setProLaborPerRoll(n(stripComma(e.target.value)))} />
                     <span className={styles.unit}>원/롤</span>
                   </div>
                 </div>

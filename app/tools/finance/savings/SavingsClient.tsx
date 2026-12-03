@@ -16,6 +16,7 @@ import {
   fmt, fmtMan,
 } from './savingsUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'diagnose' | 'jars' | 'goal' | 'tax'
 
@@ -241,11 +242,11 @@ export default function SavingsClient() {
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="savings-income">부수입 (임대·배당·부업)</label>
                   <input id="savings-income"
-                    type="number" inputMode="decimal"
+                    type="text" inputMode="decimal"
                     className={s.input}
-                    value={extraIncome}
-                    onChange={(e) => setExtraIncome(e.target.value)}
-                    min={0} max={5000} step={5}
+                    value={commaDisplay(extraIncome)}
+                    onChange={(e) => setExtraIncome(stripComma(e.target.value, true))}
+                   
                   />
                 </div>
               </div>
@@ -513,11 +514,11 @@ export default function SavingsClient() {
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="savings-amount">목표 금액 (만원)</label>
                   <input id="savings-amount"
-                    type="number" inputMode="decimal"
+                    type="text" inputMode="decimal"
                     className={s.input}
-                    value={goalAmount}
-                    onChange={(e) => setGoalAmount(e.target.value)}
-                    min={100} max={1000000} step={100}
+                    value={commaDisplay(goalAmount)}
+                    onChange={(e) => setGoalAmount(stripComma(e.target.value, true))}
+                   
                   />
                   <p className={s.helpText}>= {fmtMan(goalMan)}</p>
                 </div>

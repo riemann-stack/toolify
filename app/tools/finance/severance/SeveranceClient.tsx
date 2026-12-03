@@ -18,6 +18,7 @@ import {
   fmt, fmtMan, fmtDate,
 } from './severanceUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'compare' | 'sim' | 'total'
 
@@ -295,11 +296,11 @@ export default function SeveranceClient() {
                       <span className={s.mtRow} aria-hidden="true">{mLabel}</span>
                       <div>
                         <label className="srOnly" htmlFor={`severance-m${i + 1}-base`}>{mLabel} 급여 — 기본급 (만원)</label>
-                        <input id={`severance-m${i + 1}-base`} type="number" inputMode="decimal" className={s.input} value={baseGetter} onChange={(e) => baseSetter(e.target.value)} min={0} max={5000} step={1} />
+                        <input id={`severance-m${i + 1}-base`} type="text" inputMode="decimal" className={s.input} value={commaDisplay(baseGetter)} onChange={(e) => baseSetter(stripComma(e.target.value, true))} />
                       </div>
                       <div>
                         <label className="srOnly" htmlFor={`severance-m${i + 1}-allow`}>{mLabel} 급여 — 고정수당 (식대·교통 등, 만원)</label>
-                        <input id={`severance-m${i + 1}-allow`} type="number" inputMode="decimal" className={s.input} value={allowGetter} onChange={(e) => allowSetter(e.target.value)} min={0} max={500} step={1} />
+                        <input id={`severance-m${i + 1}-allow`} type="text" inputMode="decimal" className={s.input} value={commaDisplay(allowGetter)} onChange={(e) => allowSetter(stripComma(e.target.value, true))} />
                       </div>
                     </Fragment>
                   )
@@ -316,11 +317,11 @@ export default function SeveranceClient() {
               <div className={`${s.row2} ${s.pair}`}>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="severance-f5">최근 1년 상여금 총액<span className="srOnly"> (만원)</span></label>
-                  <input id="severance-f5" type="number" inputMode="decimal" className={s.input} value={yearlyBonus} onChange={(e) => setYearlyBonus(e.target.value)} min={0} max={20000} step={10} />
+                  <input id="severance-f5" type="text" inputMode="decimal" className={s.input} value={commaDisplay(yearlyBonus)} onChange={(e) => setYearlyBonus(stripComma(e.target.value, true))} />
                 </div>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="severance-f6">미사용 연차수당<span className="srOnly"> (만원)</span></label>
-                  <input id="severance-f6" type="number" inputMode="decimal" className={s.input} value={unusedLeave} onChange={(e) => setUnusedLeave(e.target.value)} min={0} max={5000} step={10} />
+                  <input id="severance-f6" type="text" inputMode="decimal" className={s.input} value={commaDisplay(unusedLeave)} onChange={(e) => setUnusedLeave(stripComma(e.target.value, true))} />
                 </div>
               </div>
               <p className={s.helpLine}>상여금·연차수당은 × 3/12 만큼 평균임금에 반영</p>
@@ -333,7 +334,7 @@ export default function SeveranceClient() {
           <div className={s.sec}>
             <div className={s.field}>
               <label className={`${s.fieldLabel} ${s.labelSub}`} htmlFor="severance-f7">월 통상임금 (만원)<small>기본급 + 고정수당 + 정기상여금÷12</small></label>
-              <input id="severance-f7" type="number" inputMode="decimal" className={s.input} value={monthlyOrdinary} onChange={(e) => setMonthlyOrdinary(e.target.value)} min={0} max={5000} step={1} />
+              <input id="severance-f7" type="text" inputMode="decimal" className={s.input} value={commaDisplay(monthlyOrdinary)} onChange={(e) => setMonthlyOrdinary(stripComma(e.target.value, true))} />
             </div>
           </div>
         )}
@@ -393,11 +394,11 @@ export default function SeveranceClient() {
               <div className={`${s.row2} ${s.pair}`}>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="severance-salary">마지막 월급 (실수령)<span className="srOnly"> (만원)</span></label>
-                  <input id="severance-salary" type="number" inputMode="decimal" className={s.input} value={lastSalary} onChange={(e) => setLastSalary(e.target.value)} min={0} max={5000} step={10} />
+                  <input id="severance-salary" type="text" inputMode="decimal" className={s.input} value={commaDisplay(lastSalary)} onChange={(e) => setLastSalary(stripComma(e.target.value, true))} />
                 </div>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="severance-f9">미사용 연차수당<span className="srOnly"> (만원)</span></label>
-                  <input id="severance-f9" type="number" inputMode="decimal" className={s.input} value={extraLeave} onChange={(e) => setExtraLeave(e.target.value)} min={0} max={5000} step={10} />
+                  <input id="severance-f9" type="text" inputMode="decimal" className={s.input} value={commaDisplay(extraLeave)} onChange={(e) => setExtraLeave(stripComma(e.target.value, true))} />
                 </div>
               </div>
               <div className={`${s.row2} ${s.pair} ${s.pairNext}`}>
@@ -407,7 +408,7 @@ export default function SeveranceClient() {
                 </div>
                 <div className={s.field}>
                   <label className={s.fieldLabel} htmlFor="severance-f11">기타 공제<span className="srOnly"> (만원)</span></label>
-                  <input id="severance-f11" type="number" inputMode="decimal" className={s.input} value={otherDeduct} onChange={(e) => setOtherDeduct(e.target.value)} min={0} max={500} step={1} />
+                  <input id="severance-f11" type="text" inputMode="decimal" className={s.input} value={commaDisplay(otherDeduct)} onChange={(e) => setOtherDeduct(stripComma(e.target.value, true))} />
                 </div>
               </div>
             </div>

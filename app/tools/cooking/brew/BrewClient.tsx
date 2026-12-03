@@ -13,6 +13,7 @@ import {
   buildPourSchedule, getIntensity, fmtTime, fmt,
 } from './brewUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'ratio' | 'pour' | 'intensity' | 'cost'
 
@@ -672,11 +673,11 @@ export default function BrewClient() {
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="brew-price">원두 100g 가격 (원)</label>
                 <input id="brew-price"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="numeric"
                   className={s.input}
-                  value={pricePer100g}
-                  onChange={(e) => setPricePer100g(e.target.value)}
-                  min={500} max={200000} step={500}
+                  value={commaDisplay(pricePer100g)}
+                  onChange={(e) => setPricePer100g(stripComma(e.target.value))}
+                 
                 />
                 <div className={s.pillRow} style={{ marginTop: 8 }}>
                   {[3000, 5000, 8000, 12000, 20000].map((p) => (
