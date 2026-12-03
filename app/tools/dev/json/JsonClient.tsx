@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import dynamic from 'next/dynamic'
 import s from '../dev.module.css'
+import j from './json.module.css'
 import { analyzeJson, jsonToCsv, jsonToInterfaces, unescapeJson } from './jsonUtils'
 import { useInitialTab } from '@/components/useInitialTab'
 
@@ -261,7 +262,7 @@ export default function JsonClient() {
   )
 
   return (
-    <div className={s.wrap}>
+    <div className={`${s.wrap} ${j.root}`}>
       {/* 탭 */}
       <div className={`${s.tabs} ${s.tabsFour}`} role="tablist" aria-label="JSON 도구 모드">
         <button type="button" role="tab" aria-selected={tab === 'format'} className={`${s.tabBtn} ${tab === 'format'     ? s.tabActive : ''}`} onClick={() => setTab('format')}>정렬·압축·검증</button>
@@ -273,7 +274,7 @@ export default function JsonClient() {
       {/* 공통 입력 — YAML ↔ JSON 탭은 자체 입력·검증을 쓰므로 숨김 (role=status 중복 방지) */}
       {tab !== 'yaml' && (
         <>
-          <div className={s.card}>
+          <div className={`${s.card} ${j.card}`}>
             <div className={s.cardTop}>
               <label className={s.cardLabel} htmlFor="json-input">JSON 입력</label>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -283,7 +284,7 @@ export default function JsonClient() {
             </div>
             <textarea
               id="json-input"
-              className={s.textarea}
+              className={`${s.textarea} ${tab === 'tree' ? '' : j.ta}`}
               placeholder={'{\n  "key": "value"\n}'}
               value={input}
               onChange={e => setInput(e.target.value)}
@@ -324,7 +325,7 @@ export default function JsonClient() {
 
           {/* 통계 (JSON 탭 3개 공통) */}
           {parsed.ok && stats && sizes && (
-            <div className={s.jsonStatGrid}>
+            <div className={`${s.jsonStatGrid} ${j.stats}`}>
               <div className={s.miniStat}><p className={s.miniStatLabel}>키 개수</p>     <p className={s.miniStatValue}>{stats.keys.toLocaleString()}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>객체 / 배열</p> <p className={s.miniStatValue}>{stats.objects} / {stats.arrays}</p></div>
               <div className={s.miniStat}><p className={s.miniStatLabel}>최대 깊이</p>   <p className={s.miniStatValue}>{stats.depth}</p></div>
@@ -354,7 +355,7 @@ export default function JsonClient() {
             </div>
           </div>
 
-          <div className={s.actionRow}>
+          <div className={`${s.actionRow} ${j.actions}`}>
             <button className={s.actionBtn} onClick={handleFormat} disabled={!parsed.ok}>
               ✦ 정렬 (Beautify)
             </button>
@@ -367,7 +368,7 @@ export default function JsonClient() {
 
           {/* 사이즈 비교 */}
           {sizes && (
-            <div className={s.card}>
+            <div className={`${s.card} ${j.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>사이즈 비교</label>
               </div>
@@ -425,7 +426,7 @@ export default function JsonClient() {
           {!parsed.ok && emptyState}
 
           {parsed.ok && transformOutput && (
-            <div className={s.card}>
+            <div className={`${s.card} ${j.card}`}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel}>
                   {transformMode === 'ts' ? 'TypeScript 인터페이스' :
