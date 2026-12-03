@@ -14,6 +14,7 @@ import {
   type HouseCount,
 } from '@/lib/krPropertyTax'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import s from './propertyHoldingTax.module.css'
 import ResultBand from '@/components/ResultBand'
 
@@ -81,6 +82,7 @@ export default function PropertyHoldingTaxClient() {
   // 다주택: 주택별 공시가격 (재산세는 물건별 과세라 합산 입력하면 누진이 과대 적용됨)
   const [prices, setPrices] = useState<string[]>(['', ''])
   const [copied, setCopied] = useState(false)
+  const [creditOpen, setCreditOpen] = useState(false) // 종부세 세액공제(보유기간·나이) 접힘 — 저장값이 0이 아니면 펼침 (2026-12)
 
   /* localStorage 복원 — 무검증 as 금지: 타입·범위·enum 검증 */
   useEffect(() => {
@@ -96,6 +98,7 @@ export default function PropertyHoldingTaxClient() {
       if (typeof j.urbanArea === 'boolean') setUrbanArea(j.urbanArea)
       if (typeof j.holdYears === 'string' && /^\d{1,2}$/.test(j.holdYears)) setHoldYears(j.holdYears)
       if (typeof j.age === 'string' && /^\d{1,3}$/.test(j.age)) setAge(j.age)
+      if ((typeof j.holdYears === 'string' && parseInt(j.holdYears, 10) > 0) || (typeof j.age === 'string' && parseInt(j.age, 10) > 0)) setCreditOpen(true)
       if (typeof j.prevPropTax === 'string') setPrevPropTax(commafy(j.prevPropTax))
       if (Array.isArray(j.prices) && j.prices.length <= MAX_HOUSE_INPUTS && j.prices.every((v) => typeof v === 'string')) {
         setPrices((j.prices as string[]).map(commafy))
@@ -202,11 +205,14 @@ export default function PropertyHoldingTaxClient() {
 
   return (
     <div className={s.wrap}>
-      {/* ── 공시가격 ── */}
+      {/* ── 입력 — 공시가격·주택 수·적용 조건을 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) ── */}
       <div className={s.card}>
-        <span className={s.cardLabel}>주택 공시가격</span>
+        <div className={s.secHead}>
+          <span className={s.cardLabel}>주택 공시가격</span>
+          {hasPrice && <span className={s.headVal}>{multi ? '합계 ' : ''}<strong>{eokLabel(totalPriceN)}</strong></span>}
+        </div>
         {!multi ? (
-          <div className={s.field}>
+          <div className={s.field} style={{ marginBottom: 0 }}>
             <label className={s.fieldLabel} htmlFor="pht-price">공시가격 (원)</label>
             <input
               id="pht-price"
@@ -218,13 +224,7 @@ export default function PropertyHoldingTaxClient() {
               placeholder="800,000,000"
             />
             <p className={s.helpText}>
-              {hasPrice ? (
-                <>
-                  <strong className={s.cellAccent}>{eokLabel(priceN)}</strong> 입력됨 · 부동산 공시가격 알리미(공동주택공시가격) 기준
-                </>
-              ) : (
-                '국토부 부동산 공시가격 알리미의 공시가격을 입력하세요'
-              )}
+              {hasPrice ? '부동산 공시가격 알리미(공동주택공시가격) 기준' : '국토부 부동산 공시가격 알리미의 공시가격을 입력하세요'}
             </p>
           </div>
         ) : (
@@ -266,150 +266,129 @@ export default function PropertyHoldingTaxClient() {
               </button>
             )}
             <p className={s.helpText}>
-              {hasPrice && <><strong className={s.cellAccent}>합계 {eokLabel(totalPriceN)}</strong> · </>}
               재산세는 주택마다 따로 계산해 더하고, 종합부동산세는 공시가격 합계로 계산합니다.
             </p>
           </>
         )}
-      </div>
 
-      {/* ── 보유 주택 수 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>보유 주택 수</span>
-        <div className={s.segment} role="group" aria-label="보유 주택 수 선택">
-          {HOUSE_SEGS.map((h) => (
-            <button
-              key={h.id}
-              type="button"
-              className={`${s.seg} ${houses === h.id ? s.segActive : ''}`}
-              onClick={() => changeHouses(h.id)}
-              aria-pressed={houses === h.id}
-            >
-              {h.label}
-            </button>
-          ))}
+        {/* 보유 주택 수 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>보유 주택 수</span>
+          <div className={s.segment} role="group" aria-label="보유 주택 수 선택">
+            {HOUSE_SEGS.map((h) => (
+              <button
+                key={h.id}
+                type="button"
+                className={`${s.seg} ${houses === h.id ? s.segActive : ''}`}
+                onClick={() => changeHouses(h.id)}
+                aria-pressed={houses === h.id}
+              >
+                {h.label}
+              </button>
+            ))}
+          </div>
+          <p className={s.helpText}>
+            {houses >= 3
+              ? '3주택 이상: 종부세 과세표준 12억 초과분에 중과세율(최대 5.0%)'
+              : '2주택 이하: 종부세 일반세율(0.5~2.7%)'}
+          </p>
         </div>
-        <p className={s.helpText}>
-          {houses >= 3
-            ? '3주택 이상은 종부세 과세표준 12억 초과분에 중과세율(최대 5.0%)이 적용됩니다.'
-            : '2주택 이하는 종부세 일반세율(0.5~2.7%)이 적용됩니다.'}
-        </p>
-      </div>
 
-      {/* ── 옵션 토글 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>적용 조건</span>
+        {/* 적용 조건 — 이름·버튼 한 줄 + 설명은 아래 전체 폭 한 줄(예전 좁은 칸에서 서너 줄) */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>적용 조건</span>
 
-        <div className={s.toggleRow}>
-          <div className={s.toggleInfo}>
+          <div className={s.toggleRow}>
             <span className={s.toggleName}>1세대 1주택자</span>
-            <span className={s.toggleDesc}>
-              재산세 특례세율·공정시장가액비율 43~45%, 종부세 12억 공제·세액공제 대상
-            </span>
+            <div className={s.miniSeg} role="group" aria-label="1세대 1주택 여부">
+              <button
+                type="button"
+                className={`${s.miniBtn} ${oneHouse && houses === 1 ? s.miniBtnActive : ''}`}
+                onClick={() => { setHouses(1); setOneHouse(true) }}
+                aria-pressed={oneHouse && houses === 1}
+              >
+                예
+              </button>
+              <button
+                type="button"
+                className={`${s.miniBtn} ${!(oneHouse && houses === 1) ? s.miniBtnActive : ''}`}
+                onClick={() => setOneHouse(false)}
+                aria-pressed={!(oneHouse && houses === 1)}
+              >
+                아니오
+              </button>
+            </div>
+            <span className={s.toggleDesc}>재산세 특례세율, 종부세 12억 공제·세액공제 대상</span>
           </div>
-          <div className={s.miniSeg} role="group" aria-label="1세대 1주택 여부">
-            <button
-              type="button"
-              className={`${s.miniBtn} ${oneHouse && houses === 1 ? s.miniBtnActive : ''}`}
-              onClick={() => { setHouses(1); setOneHouse(true) }}
-              aria-pressed={oneHouse && houses === 1}
-            >
-              예
-            </button>
-            <button
-              type="button"
-              className={`${s.miniBtn} ${!(oneHouse && houses === 1) ? s.miniBtnActive : ''}`}
-              onClick={() => setOneHouse(false)}
-              aria-pressed={!(oneHouse && houses === 1)}
-            >
-              아니오
-            </button>
-          </div>
-        </div>
 
-        <div className={s.toggleRow}>
-          <div className={s.toggleInfo}>
+          <div className={s.toggleRow}>
             <span className={s.toggleName}>도시지역분 포함</span>
-            <span className={s.toggleDesc}>
-              도시지역 소재 시 과세표준 × 0.14% 추가 과세 (대부분 도시 지역 해당)
-            </span>
-          </div>
-          <div className={s.miniSeg} role="group" aria-label="도시지역분 포함 여부">
-            <button
-              type="button"
-              className={`${s.miniBtn} ${urbanArea ? s.miniBtnActive : ''}`}
-              onClick={() => setUrbanArea(true)}
-              aria-pressed={urbanArea}
-            >
-              ON
-            </button>
-            <button
-              type="button"
-              className={`${s.miniBtn} ${!urbanArea ? s.miniBtnActive : ''}`}
-              onClick={() => setUrbanArea(false)}
-              aria-pressed={!urbanArea}
-            >
-              OFF
-            </button>
-          </div>
-        </div>
-
-        {houses === 1 && oneHouse && (
-          <div className={s.row2} style={{ marginTop: 14 }}>
-            <div className={s.field} style={{ marginBottom: 0 }}>
-              <label className={s.fieldLabel} htmlFor="pht-hold">보유기간 (장기보유 세액공제)</label>
-              <div className={s.inputUnit}>
-                <input
-                  id="pht-hold"
-                  type="text"
-                  inputMode="numeric"
-                  className={s.input}
-                  value={holdYears}
-                  onChange={(e) => setHoldYears(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))}
-                />
-                <span className={s.unitSuffix}>년</span>
-              </div>
+            <div className={s.miniSeg} role="group" aria-label="도시지역분 포함 여부">
+              <button
+                type="button"
+                className={`${s.miniBtn} ${urbanArea ? s.miniBtnActive : ''}`}
+                onClick={() => setUrbanArea(true)}
+                aria-pressed={urbanArea}
+              >
+                ON
+              </button>
+              <button
+                type="button"
+                className={`${s.miniBtn} ${!urbanArea ? s.miniBtnActive : ''}`}
+                onClick={() => setUrbanArea(false)}
+                aria-pressed={!urbanArea}
+              >
+                OFF
+              </button>
             </div>
-            <div className={s.field} style={{ marginBottom: 0 }}>
-              <label className={s.fieldLabel} htmlFor="pht-age">만 나이 (고령자 세액공제)</label>
-              <div className={s.inputUnit}>
-                <input
-                  id="pht-age"
-                  type="text"
-                  inputMode="numeric"
-                  className={s.input}
-                  value={age}
-                  onChange={(e) => setAge(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
-                />
-                <span className={s.unitSuffix}>세</span>
-              </div>
-            </div>
+            <span className={s.toggleDesc}>과세표준 × 0.14% 추가 — 대부분 도시 지역 해당</span>
           </div>
-        )}
-        {houses === 1 && oneHouse && (
-          <p className={s.helpText}>
-            장기보유: 5년 20% · 10년 40% · 15년 50% / 고령자: 60세 20% · 65세 30% · 70세 40% (합산 한도 80%) — 종부세 과세 시에만 적용
-          </p>
-        )}
-      </div>
 
-      {/* ── 보조: 전년 재산세 본세 ── */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>전년 재산세 본세 (선택 — 세부담 상한 안내용)</span>
-        <div className={s.field} style={{ marginBottom: 0 }}>
-          <label className={s.fieldLabel} htmlFor="pht-prev">작년 재산세 본세 (원)</label>
-          <input
-            id="pht-prev"
-            type="text"
-            inputMode="numeric"
-            className={s.input}
-            value={prevPropTax}
-            onChange={(e) => setPrevPropTax(commafy(e.target.value))}
-            placeholder="미입력 시 미적용"
-          />
-          <p className={s.helpText}>
-            입력하면 세부담 상한(전년 대비 인상 한도) 안내를 약식으로 보여줍니다. 계산에는 반영하지 않습니다.
-          </p>
+          {/* 종부세 세액공제(보유기간·나이) — 종부세가 나올 때만 쓰이는 값이라 접어 두고 요약에 지금 값. 0이 아니면 펼친 채로 */}
+          {houses === 1 && oneHouse && (
+            <details className={`ui-opts ${s.optsInCard}`} open={creditOpen} onToggle={(e) => setCreditOpen(e.currentTarget.open)}>
+              <summary>
+                <span className="ui-optsL">종부세 세액공제</span>
+                <span className="ui-optsV">보유 <b>{holdYearsN}년</b> · 만 <b>{ageN}세</b></span>
+                <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+              </summary>
+              <div className="ui-optsBody">
+                <div className={s.pair}>
+                  <div className={s.field} style={{ marginBottom: 0 }}>
+                    <label className={s.fieldLabel} htmlFor="pht-hold">보유기간 (장기보유)</label>
+                    <div className={s.inputUnit}>
+                      <input
+                        id="pht-hold"
+                        type="text"
+                        inputMode="numeric"
+                        className={s.input}
+                        value={holdYears}
+                        onChange={(e) => setHoldYears(e.target.value.replace(/[^0-9]/g, '').slice(0, 2))}
+                      />
+                      <span className={s.unitSuffix}>년</span>
+                    </div>
+                  </div>
+                  <div className={s.field} style={{ marginBottom: 0 }}>
+                    <label className={s.fieldLabel} htmlFor="pht-age">만 나이 (고령자)</label>
+                    <div className={s.inputUnit}>
+                      <input
+                        id="pht-age"
+                        type="text"
+                        inputMode="numeric"
+                        className={s.input}
+                        value={age}
+                        onChange={(e) => setAge(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
+                      />
+                      <span className={s.unitSuffix}>세</span>
+                    </div>
+                  </div>
+                </div>
+                <p className={s.helpText}>
+                  장기보유: 5년 20% · 10년 40% · 15년 50% / 고령자: 60세 20% · 65세 30% · 70세 40% (합산 한도 80%) — 종부세 과세 시에만 적용
+                </p>
+              </div>
+            </details>
+          )}
         </div>
       </div>
 
@@ -479,22 +458,22 @@ export default function PropertyHoldingTaxClient() {
                 <caption>재산세 (주택분)</caption>
                 <tbody>
                   <tr>
-                    <td>{multi ? `과세표준 (주택별 공시 × ${pct(p.fmvRatio)} 합계)` : `과세표준 (공시 ${fmtWon(priceN)} × ${pct(p.fmvRatio)})`}</td>
+                    <td>과세표준<span className={s.cellSub}>{multi ? `주택별 공시 × ${pct(p.fmvRatio)} 합계` : `공시 ${fmtWon(priceN)} × ${pct(p.fmvRatio)}`}</span></td>
                     <td className={s.cellMono}>{fmtWon(p.taxBase)}원</td>
                   </tr>
                   <tr>
                     <td>
                       재산세 본세
-                      {p.specialRate && <span className={s.badge} style={{ marginLeft: 8, padding: '2px 8px', fontSize: 13 }}>1주택 특례세율</span>}
+                      {p.specialRate && <span className={s.cellSub}>1주택 특례세율</span>}
                     </td>
                     <td className={s.cellMono}>{fmtWon(p.baseTax)}원</td>
                   </tr>
                   <tr>
-                    <td>도시지역분 ({urbanArea ? `과표 × ${pct(URBAN_AREA_RATE)}` : '미적용'})</td>
+                    <td>도시지역분<span className={s.cellSub}>{urbanArea ? `과표 × ${pct(URBAN_AREA_RATE)}` : '미적용'}</span></td>
                     <td className={s.cellMono}>{p.urbanTax > 0 ? `${fmtWon(p.urbanTax)}원` : '—'}</td>
                   </tr>
                   <tr>
-                    <td>지방교육세 (본세 × {pct(LOCAL_EDU_RATE)})</td>
+                    <td>지방교육세<span className={s.cellSub}>본세 × {pct(LOCAL_EDU_RATE)}</span></td>
                     <td className={s.cellMono}>{fmtWon(p.eduTax)}원</td>
                   </tr>
                   <tr className={s.cellTotal}>
@@ -526,15 +505,15 @@ export default function PropertyHoldingTaxClient() {
                   <caption>종합부동산세 (주택분)</caption>
                   <tbody>
                     <tr>
-                      <td>기본공제 ({isOneHouseEffective ? '1세대1주택' : '일반'})</td>
+                      <td>기본공제<span className={s.cellSub}>{isOneHouseEffective ? '1세대1주택' : '일반'}</span></td>
                       <td className={s.cellMono}>−{fmtWon(c.deduction)}원</td>
                     </tr>
                     <tr>
-                      <td>과세표준 ((공시 − 공제) × {pct(COMP_FMV_RATIO)})</td>
+                      <td>과세표준<span className={s.cellSub}>(공시 − 공제) × {pct(COMP_FMV_RATIO)}</span></td>
                       <td className={s.cellMono}>{fmtWon(c.taxBase)}원</td>
                     </tr>
                     <tr>
-                      <td>산출세액 ({houses >= 3 ? '중과세율' : '일반세율'})</td>
+                      <td>산출세액<span className={s.cellSub}>{houses >= 3 ? '중과세율' : '일반세율'}</span></td>
                       <td className={s.cellMono}>{fmtWon(c.computedTax)}원</td>
                     </tr>
                     <tr className={s.subRow}>
@@ -544,7 +523,7 @@ export default function PropertyHoldingTaxClient() {
                     {isOneHouseEffective && (
                       <tr className={s.subRow}>
                         <td>
-                          ┗ 세액공제 (고령 {pct(elderRate)} + 장기 {pct(longHoldRate)})
+                          ┗ 세액공제<span className={s.cellSub}>고령 {pct(elderRate)} + 장기 {pct(longHoldRate)}</span>
                         </td>
                         <td className={s.cellMono}>{c.creditRate > 0 ? `−${pct(c.creditRate)}` : '—'}</td>
                       </tr>
@@ -554,7 +533,7 @@ export default function PropertyHoldingTaxClient() {
                       <td className={s.cellMono}>{fmtWon(c.decidedTax)}원</td>
                     </tr>
                     <tr>
-                      <td>농어촌특별세 (결정세액 × {pct(COMP_RURAL_RATE)})</td>
+                      <td>농어촌특별세<span className={s.cellSub}>결정세액 × {pct(COMP_RURAL_RATE)}</span></td>
                       <td className={s.cellMono}>{fmtWon(c.ruralTax)}원</td>
                     </tr>
                     <tr className={s.cellTotal}>
@@ -571,20 +550,40 @@ export default function PropertyHoldingTaxClient() {
               </p>
             )}
           </div>
-
-          {/* ── 세부담 상한 안내 (전년 입력 시) ── */}
-          {prevPropTaxN > 0 && (
-            <div className={s.warnCard}>
-              <strong>세부담 상한 안내 (약식 · 미반영)</strong>
-              <p>
-                재산세는 전년 대비 일정 비율(공시 3억 이하 105% · 3~6억 110% · 6억 초과 130%)을 넘지 못하는 세부담 상한이 있습니다.
-                입력한 전년 재산세 본세 <strong style={{ color: 'var(--text)' }}>{fmtWon(prevPropTaxN)}원</strong> 기준,
-                올해 본세 {fmtWon(p.baseTax)}원이 상한을 넘으면 실제 고지액은 더 낮아질 수 있습니다.
-                본 계산기는 상한을 <strong style={{ color: 'var(--text)' }}>반영하지 않으므로</strong> 정확한 고지액은 위택스에서 확인하세요.
-              </p>
-            </div>
-          )}
         </>
+      )}
+
+      {/* ── 보조: 전년 재산세 본세 — 계산에 쓰지 않는 안내용이라 입력과 결과 사이에서 결과 뒤로 (휴대폰 입력 줄이기 2026-12) ── */}
+      <div className={s.card}>
+        <span className={s.cardLabel}>전년 재산세 본세 (선택 — 세부담 상한 안내용)</span>
+        <div className={s.field} style={{ marginBottom: 0 }}>
+          <label className={s.fieldLabel} htmlFor="pht-prev">작년 재산세 본세 (원)</label>
+          <input
+            id="pht-prev"
+            type="text"
+            inputMode="numeric"
+            className={s.input}
+            value={prevPropTax}
+            onChange={(e) => setPrevPropTax(commafy(e.target.value))}
+            placeholder="미입력 시 미적용"
+          />
+          <p className={s.helpText}>
+            입력하면 세부담 상한(전년 대비 인상 한도) 안내를 약식으로 보여줍니다. 계산에는 반영하지 않습니다.
+          </p>
+        </div>
+      </div>
+
+      {/* ── 세부담 상한 안내 (전년 입력 시) ── */}
+      {hasPrice && prevPropTaxN > 0 && (
+        <div className={s.warnCard}>
+          <strong>세부담 상한 안내 (약식 · 미반영)</strong>
+          <p>
+            재산세는 전년 대비 일정 비율(공시 3억 이하 105% · 3~6억 110% · 6억 초과 130%)을 넘지 못하는 세부담 상한이 있습니다.
+            입력한 전년 재산세 본세 <strong style={{ color: 'var(--text)' }}>{fmtWon(prevPropTaxN)}원</strong> 기준,
+            올해 본세 {fmtWon(p.baseTax)}원이 상한을 넘으면 실제 고지액은 더 낮아질 수 있습니다.
+            본 계산기는 상한을 <strong style={{ color: 'var(--text)' }}>반영하지 않으므로</strong> 정확한 고지액은 위택스에서 확인하세요.
+          </p>
+        </div>
       )}
 
       <a href="/tools/finance/real-estate" className={s.crossLink}>

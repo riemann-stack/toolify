@@ -17,6 +17,29 @@
   text-transform: uppercase;
   margin-bottom: 14px;
 }
+/* 카드 하나 안의 구분 섹션 + 머리 오른쪽 값 (휴대폰 입력 줄이기 2026-12) */
+.sec {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+}
+.secHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.secHead .cardLabel { margin-bottom: 0; }
+.headVal { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.headVal strong { color: var(--accent); font-weight: 700; }
+.card .optsInCard { margin-top: 12px; }
+/* 짧은 숫자 두 칸 — 휴대폰에서도 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding-top: 14px; }
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .cardLabel { margin-bottom: 10px; }
+}
 
 /* 입력 */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
@@ -39,8 +62,6 @@
 .input::-webkit-outer-spin-button,
 .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
 
 /* 단위 붙은 입력 */
 .inputUnit { position: relative; }
@@ -82,21 +103,21 @@
 }@media (hover: hover) {
   .seg:hover { color: var(--text); }
 }
-.segActive { background: var(--accent-strong); color: #ffffff; }
+.segActive { background: var(--accent-strong); color: var(--gray-0); }
 
-/* 토글 줄 (1세대1주택·도시지역분) */
+/* 토글 줄 (1세대1주택·도시지역분) — 이름·버튼 한 줄 + 설명은 아래 전체 폭 */
 .toggleRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border);
 }
-.toggleRow:last-child { border-bottom: none; }
-.toggleInfo { display: flex; flex-direction: column; gap: 3px; }
+.toggleRow:last-of-type { border-bottom: none; }
 .toggleName { font-size: 15px; font-weight: 600; color: var(--text); }
-.toggleDesc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.toggleDesc { grid-column: 1 / -1; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .checkRow input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
 
 /* 미니 세그(예/아니오, ON/OFF) */
@@ -125,7 +146,7 @@
   min-height: 36px;
   min-width: 52px;
 }
-.miniBtnActive { background: var(--accent-strong); color: #ffffff; }
+.miniBtnActive { background: var(--accent-strong); color: var(--gray-0); }
 
 /* 다주택 주택별 입력 — 추가/삭제 버튼 */
 .houseBtn {
@@ -292,6 +313,15 @@
   text-align: right;
   font-family: var(--font-sans);
   font-weight: 600;
+  white-space: nowrap;
+}
+/* 항목 이름 아래 산식·조건 한 줄 — '이름 (산식)'이 좁은 칸에서 두 줄로 넘치던 것 (2026-12) */
+.cellSub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
 }
 .detailTable tr:last-child td { border-bottom: none; }
 .subRow td:first-child { color: var(--muted); padding-left: 18px; }
@@ -303,7 +333,6 @@
 .cellTotal td:first-child { color: var(--text); }
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.tableScroll table { min-width: 360px; }
 .tableScroll + .tableScroll { margin-top: 18px; }
 
 /* 안내·경고 */
@@ -336,4 +365,8 @@
 /* iOS zoom 방지 */
 @media (max-width: 640px) {
   .input { font-size: 16px; min-height: 48px; }
+}
+@media (max-width: 400px) {
+  .detailTable td { padding: 8px 6px; }
+  .subRow td:first-child { padding-left: 14px; }
 }
