@@ -9,7 +9,7 @@ import styles from './vocal-range.module.css'
 import { todayStr } from '@/lib/date'
 import {
   VocalAnalyzer, PitchSample, StableNote,
-  detectStableNotes, calcRangeStats,
+  detectStableNotes, calcRangeStats, type MicErrorCode,
 } from './pitchAnalyzer'
 import { midiToNote, midiCents, NOTE_NAMES } from './noteUtils'
 import {
@@ -42,6 +42,26 @@ interface MeasureRecord {
 }
 
 const STORAGE_KEY = 'youtil_vocal_range_v1'
+
+/* 마이크 오류 — DOMException.name(+ pitchAnalyzer가 붙이는 코드)별 안내. 영어 원문 메시지는 보여 주지 않는다.
+   이름 근거: MDN getUserMedia 'Exceptions'(NotAllowedError·NotFoundError·NotReadableError·OverconstrainedError·SecurityError·AbortError·TypeError).
+   실제 아이폰·앱 안 브라우저에서 시험하지 않은 문구다(2026-12) */
+const MIC_ERROR_TEXT: Record<string, string> = {
+  NotAllowedError: '마이크 사용이 허용되지 않았어요. 주소창의 사이트 설정(자물쇠 또는 aA 아이콘)에서 마이크를 허용으로 바꾼 뒤 페이지를 새로고침해 주세요.',
+  SecurityError: '이 화면에서는 보안 정책 때문에 마이크를 쓸 수 없어요. Safari나 Chrome에서 이 주소를 직접 열어 주세요.',
+  NotFoundError: '연결된 마이크를 찾지 못했어요. 마이크(이어폰 마이크 포함)가 연결돼 있는지 확인해 주세요.',
+  OverconstrainedError: '연결된 마이크를 찾지 못했어요. 마이크(이어폰 마이크 포함)가 연결돼 있는지 확인해 주세요.',
+  NotReadableError: '마이크를 열 수 없어요. 통화·녹음 중인 다른 앱이나 다른 탭이 마이크를 쓰고 있다면 끄고 다시 시작해 주세요.',
+  AbortError: '마이크를 열 수 없어요. 통화·녹음 중인 다른 앱이나 다른 탭이 마이크를 쓰고 있다면 끄고 다시 시작해 주세요.',
+  NotSupportedError: '이 브라우저에서는 마이크 입력을 쓸 수 없어요. 카카오톡·인스타그램 같은 앱 안 브라우저라면 Safari나 Chrome으로 열어 주세요.',
+  NoMediaDevices: '이 브라우저에서는 마이크 입력을 쓸 수 없어요. 카카오톡·인스타그램 같은 앱 안 브라우저라면 Safari나 Chrome으로 열어 주세요.',
+  NoAudioContext: '이 브라우저에서는 마이크 입력을 쓸 수 없어요. 카카오톡·인스타그램 같은 앱 안 브라우저라면 Safari나 Chrome으로 열어 주세요.',
+  TypeError: '이 브라우저에서는 마이크 입력을 쓸 수 없어요. 카카오톡·인스타그램 같은 앱 안 브라우저라면 Safari나 Chrome으로 열어 주세요.',
+  Interrupted: '전화·알림·다른 앱 때문에 마이크 입력이 멈췄어요. 다시 시작해 주세요.',
+  TrackEnded: '마이크 연결이 끊겼어요(다른 앱이 마이크를 가져갔거나 기기가 빠졌어요). 다시 시작해 주세요.',
+}
+const micErrorText = (code: MicErrorCode | undefined) =>
+  (code && MIC_ERROR_TEXT[code]) || '마이크를 시작하지 못했어요. 페이지를 새로고침한 뒤 다시 시작해 주세요.'
 
 function loadHistory(): MeasureRecord[] {
   if (typeof window === 'undefined') return []
@@ -107,42 +127,39 @@ export default function VocalRangeClient() {
     if (analyzerRef.current) analyzerRef.current.stop()
     const a = new VocalAnalyzer()
     analyzerRef.current = a
-    try {
-      await a.start({
-        onSample: s => {
-          setCurrentSample(s)
-          let buf = [...samplesRef.current, s]
-          if (buf.length > 600) {
-            // 무음 공백(detectStableNotes의 MAX_GAP_MS 250ms 초과) 지점에서 잘라 안정 음 그룹이 쪼개지지 않게 하고,
-            // 잘려 나가는 구간의 안정 음은 archivedStable에 보관 (최근 10초만 반영되던 문제)
-            let cut = -1
-            for (let i = buf.length - 300; i > 0; i--) {
-              if (buf[i].timestamp - buf[i - 1].timestamp > 250) { cut = i; break }
-            }
-            if (cut < 0 && buf.length > 1200) cut = buf.length - 600
-            if (cut > 0) {
-              const archived = detectStableNotes(buf.slice(0, cut))
-              if (archived.length) setArchivedStable(prev => [...prev, ...archived])
-              buf = buf.slice(cut)
-            }
+    // 실패는 던지지 않고 onStatusChange('error', 코드)로 온다. 정지된 이전 분석기의 늦은 알림은 무시
+    await a.start({
+      onSample: s => {
+        if (analyzerRef.current !== a) return
+        setCurrentSample(s)
+        let buf = [...samplesRef.current, s]
+        if (buf.length > 600) {
+          // 무음 공백(detectStableNotes의 MAX_GAP_MS 250ms 초과) 지점에서 잘라 안정 음 그룹이 쪼개지지 않게 하고,
+          // 잘려 나가는 구간의 안정 음은 archivedStable에 보관 (최근 10초만 반영되던 문제)
+          let cut = -1
+          for (let i = buf.length - 300; i > 0; i--) {
+            if (buf[i].timestamp - buf[i - 1].timestamp > 250) { cut = i; break }
           }
-          samplesRef.current = buf
-          setSamples(buf)
-        },
-        onVolume: setVolume,
-        onStatusChange: (status, err) => {
-          if (status === 'running') setRunning(true)
-          if (status === 'stopped') setRunning(false)
-          if (status === 'error') { setRunning(false); setError(err ?? '알 수 없는 오류') }
-        },
-      })
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : '마이크 접근 실패'
-      setError(`${msg} — 브라우저 설정에서 마이크 권한을 허용하고 다시 시도하세요.`)
-    } finally {
-      startingRef.current = false
-      setRequesting(false)
-    }
+          if (cut < 0 && buf.length > 1200) cut = buf.length - 600
+          if (cut > 0) {
+            const archived = detectStableNotes(buf.slice(0, cut))
+            if (archived.length) setArchivedStable(prev => [...prev, ...archived])
+            buf = buf.slice(cut)
+          }
+        }
+        samplesRef.current = buf
+        setSamples(buf)
+      },
+      onFrame: (_kind, rms) => { if (analyzerRef.current === a) setVolume(rms) },
+      onStatusChange: (status, code) => {
+        if (analyzerRef.current !== a) return
+        if (status === 'running') setRunning(true)
+        if (status === 'stopped') setRunning(false)
+        if (status === 'error') { setRunning(false); setCurrentSample(null); setVolume(0); setError(micErrorText(code)) }
+      },
+    })
+    startingRef.current = false
+    setRequesting(false)
   }
 
   const stopAnalyzer = () => {
@@ -327,9 +344,8 @@ export default function VocalRangeClient() {
       )}
 
       {error && (
-        <div className={styles.warnBox}>
-          ⚠️ <strong>마이크 오류</strong> — {error}
-          <br />브라우저 주소창의 자물쇠 아이콘에서 마이크 권한을 확인하거나, HTTPS 환경에서 접속해주세요.
+        <div className={styles.warnBox} role="alert">
+          <strong>마이크 오류</strong> — {error}
         </div>
       )}
 
