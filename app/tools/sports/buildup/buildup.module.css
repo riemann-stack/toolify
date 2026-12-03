@@ -33,8 +33,10 @@
   padding: 6px;
 }
 .tabs4 { grid-template-columns: repeat(4, 1fr); }
+/* 휴대폰도 한 줄 4칸 — 2×2(약 110px)보다 50px 낮다. 360px에서 가장 긴 '빌드업 설계'(14px ≈ 71px)가 칸(≈ 77px)에 든다 */
 @media (max-width: 600px) {
-  .tabs4 { grid-template-columns: repeat(2, 1fr); }
+  .tabs4 { gap: 4px; padding: 4px; }
+  .tabs4 .tab { padding: 10px 2px; white-space: nowrap; }
 }
 .tab {
   appearance: none;
@@ -80,9 +82,11 @@
   flex-wrap: wrap;
   margin-top: 8px;
 }
+/* 휴대폰: 숨은 가로 스크롤(10개 중 5개가 화면 밖) 대신 5칸 2줄 — 모두 보이게 */
 @media (max-width: 600px) {
-  .quickRow { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; -ms-overflow-style: none; scrollbar-width: none; }
-  .quickRow::-webkit-scrollbar { display: none; }
+  .quickRow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .quickRow .quickChip { position: relative; min-height: 0; height: 38px; padding: 0 2px; }
+  .quickRow .quickChip::after { content: ''; position: absolute; inset: -3px 0; }
 }
 .quickChip {
   appearance: none;
@@ -124,13 +128,41 @@
 }
 .pillActive { background: var(--accent-strong); color: #ffffff; border-color: var(--accent); }
 
+/* ── 카드 안 구역 (휴대폰 입력 줄이기 2026-12) ── */
+.sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.secValue { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
+.secNote { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+/* 한 줄 버튼 — 구간 분할 5칸, 프로파일 2×2 */
+.splitGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.optBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}@media (hover: hover) {
+  .optBtn:hover { border-color: var(--accent); color: var(--text); }
+}
+.optBtnActive { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--gray-0); }
+.splitGrid .optBtn { font-size: 14px; padding: 0 2px; }
+
 /* ── 프로파일 ── */
 .profileGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
-@media (max-width: 480px) { .profileGrid { grid-template-columns: 1fr; } }
 .profileBtn {
   appearance: none;
   -webkit-appearance: none;
@@ -198,6 +230,9 @@
   font-family: var(--font-sans);
 }
 .checkRow input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); }
+/* 자가체크 — 안전성 체크 카드 맨 위 */
+.selfCheck { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+.selfCheckTitle { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: var(--text); }
 
 /* ── 히어로 ── */
 .hero {
@@ -587,9 +622,10 @@
   .link:hover { text-decoration: underline; }
 }
 
-/* iOS zoom 방지 */
+/* iOS zoom 방지 · 휴대폰 카드 여백 줄임 */
 @media (max-width: 640px) {
   .input { font-size: 16px; min-height: 48px; }
+  .card { padding: 16px 14px; }
 }
 
 /* ─── 입력 그리드 (거리 + 시작 페이스 + 끝 페이스) ─── */
@@ -605,8 +641,11 @@
   }
   .coreInputGrid .distanceField {
     grid-column: 1 / -1;
+    order: -2;
   }
+  .coreInputGrid .quickInGrid { order: -1; margin-top: -2px; }
 }
+.quickInGrid { grid-column: 1 / -1; margin-top: 0; }
 
 /* 웜업·쿨다운 그리드 */
 .warmCoolGrid {
