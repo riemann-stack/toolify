@@ -142,8 +142,8 @@
   border-radius: var(--radius-m);
   padding: 5px;
 }
+/* 5탭 — 휴대폰도 3칸 2줄(360px에서 '예정일 역산' 66px < 칸 100px). 전에는 480px 아래 2칸 3줄 */
 @media (max-width: 720px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
 .tabBtn {
   background: transparent;
   border: none;
@@ -179,8 +179,20 @@
 .emergencyBox ul { padding-left: 18px; margin: 6px 0 0; }
 .emergencyBox li { margin-bottom: 3px; font-size: 15px; }
 
+/* 입력 카드 한 장 — 구역은 구분선, 휴대폰 안쪽 여백 16/14 */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+/* 날짜·태명 — 라벨 왼쪽, 칸 오른쪽(라벨 열은 긴 쪽에 맞춰 칸이 나란히) */
+.fieldGrid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 12px; }
+.fieldLabel { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
 /* 옵션 버튼 */
-.optionRow  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+/* 입력 방식 3칸 — 글자 길이만큼 나눠 360px에서도 14px 한 줄(전에는 400px 아래 13px) */
+.optionRow  { display: flex; gap: 4px; }
+.optionRow > .optionBtn { flex: 1 1 auto; min-width: 0; }
 .optionRow6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 @media (max-width: 540px) { .optionRow6 { grid-template-columns: repeat(3, 1fr); } }
 .optionBtn {
@@ -194,11 +206,6 @@
   cursor: pointer;
   text-align: center;
   white-space: nowrap;
-}
-/* 360px에서 입력 방식 3칸('마지막 생리일'·'수정일 (배란일)')이 한 줄에 들어가게 */
-@media (max-width: 400px) {
-  .optionRow { gap: 4px; }
-  .optionRow > .optionBtn { font-size: 13px; padding-left: 2px; padding-right: 2px; }
 }
 @media (hover: hover) {
   .optionBtn:hover { color: var(--text); border-color: var(--border-hover); }

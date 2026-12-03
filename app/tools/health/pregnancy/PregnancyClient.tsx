@@ -234,13 +234,13 @@ export default function PregnancyClient() {
         </div>
       )}
 
-      {/* 공통 입력 */}
-      <div className={styles.card}>
-        <label className={styles.label}>
-          입력 방식
+      {/* 공통 입력 — 카드 한 장: 입력 방식(한 줄 3칸) → 날짜·태명(라벨 옆 칸) */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.secHead}>
+          <span className={styles.secLabel} id="pregnancy-mode-label">입력 방식</span>
           <span className={styles.labelHint}>기본: 마지막 생리일</span>
-        </label>
-        <div className={styles.optionRow} role="group" aria-label="입력 방식">
+        </div>
+        <div className={styles.optionRow} role="group" aria-labelledby="pregnancy-mode-label">
           {([
             { v: 'lmp',        label: '마지막 생리일' },
             { v: 'conception', label: '수정일 (배란일)' },
@@ -253,26 +253,24 @@ export default function PregnancyClient() {
             </button>
           ))}
         </div>
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.label} htmlFor="pregnancy-date">
-          {inputMode === 'lmp' ? '마지막 생리 시작일' : inputMode === 'conception' ? '수정일' : '출산 예정일'}
-        </label>
-        <input id="pregnancy-date" className={styles.dateInput} type="date"
-          min={inputMode === 'duedate' ? undefined : (minDate || undefined)}
-          max={inputMode === 'duedate' ? undefined : (maxDate || undefined)}
-          value={date} onChange={e => setDate(e.target.value)} />
-      </div>
+        <div className={`${styles.sec} ${styles.fieldGrid}`}>
+          <label className={styles.fieldLabel} htmlFor="pregnancy-date">
+            {inputMode === 'lmp' ? '마지막 생리 시작일' : inputMode === 'conception' ? '수정일' : '출산 예정일'}
+          </label>
+          <input id="pregnancy-date" className={styles.dateInput} type="date"
+            min={inputMode === 'duedate' ? undefined : (minDate || undefined)}
+            max={inputMode === 'duedate' ? undefined : (maxDate || undefined)}
+            value={date} onChange={e => setDate(e.target.value)} />
 
-      <div className={styles.card}>
-        <label className={styles.label} htmlFor="pregnancy-f1">
-          태명 <span className={styles.labelHint}>선택</span>
-        </label>
-        <input id="pregnancy-f1" className={styles.dateInput} type="text"
-          placeholder="예: 콩이, 복덩이, 하늘이..."
-          value={babyName} maxLength={10}
-          onChange={e => setBabyName(e.target.value)} />
+          <label className={styles.fieldLabel} htmlFor="pregnancy-f1">
+            태명 <span className={styles.labelHint}>선택</span>
+          </label>
+          <input id="pregnancy-f1" className={styles.dateInput} type="text"
+            placeholder="예: 콩이, 복덩이, 하늘이..."
+            value={babyName} maxLength={10}
+            onChange={e => setBabyName(e.target.value)} />
+        </div>
       </div>
 
       <details className={styles.advanced}>
