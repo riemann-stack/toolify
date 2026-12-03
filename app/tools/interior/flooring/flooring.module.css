@@ -99,6 +99,8 @@
 }@media (hover: hover) {
   .modeBtn:hover { color: var(--text); }
 }
+/* 고른 상태 — 색 클래스가 없는 버튼(비용 견적 탭 '면적 기준')도 골라진 쪽이 보이게 */
+.modeActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 .modePyung { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .modeMeter { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .modePyung.modeActive { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
