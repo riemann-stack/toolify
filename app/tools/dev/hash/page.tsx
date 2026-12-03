@@ -117,13 +117,14 @@ export default async function HashPage() {
         ]}
       />
 
+      <HashClient />
+
+      {/* MD5·SHA-1 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래. 결과 카드에도 '무결성 전용' 표시) */}
       <Callout tone="warn" title="MD5·SHA-1은 보안 용도에 쓰지 마세요">
         두 알고리즘은 충돌 공격이 실증돼 비밀번호 저장·디지털 서명·인증서에 쓸 수 없습니다. 파일 손상 확인(체크섬)처럼 비보안 용도로만 쓰고,
         비밀번호는 서버에서 Argon2id·bcrypt·scrypt로 처리하세요. 모든 계산은 브라우저에서 이뤄지며 입력은 외부로 전송되지 않습니다.
         분야별 안전 안내는 <Link href="/disclaimer#dev">면책조항</Link> 참고.
       </Callout>
-
-      <HashClient />
 
       <GuideDivider />
 
