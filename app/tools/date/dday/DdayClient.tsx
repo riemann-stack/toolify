@@ -534,7 +534,7 @@ function QuickTab({ now }: { now: Date }) {
       <>
         <div className={s.card}>
           <label className={s.cardLabel}>바로 계산</label>
-          <div className={s.fieldRow}>
+          <div className={`${s.fieldRow} ${s.fieldInline}`}>
             <div>
               <span className={s.inlineLabel}>제목 (선택)</span>
               <input className={s.textInput} type="text" aria-label="제목" placeholder="예: 프로젝트 마감"
@@ -587,7 +587,7 @@ function QuickTab({ now }: { now: Date }) {
     <>
       <div className={s.card}>
         <label className={s.cardLabel}>바로 계산 입력</label>
-        <div className={s.fieldRow}>
+        <div className={`${s.fieldRow} ${s.fieldInline}`}>
           <div>
             <span className={s.inlineLabel}>제목 (선택)</span>
             <input className={s.textInput} type="text" aria-label="제목" placeholder="예: 프로젝트 마감"
@@ -702,7 +702,7 @@ function PaceTab({ now }: { now: Date }) {
           목표 입력
           <span className={s.cardLabelHint}>목표 날짜까지 하루에 얼마씩</span>
         </label>
-        <div className={s.fieldRow}>
+        <div className={`${s.fieldRow} ${s.fieldInline}`}>
           <div>
             <span className={s.inlineLabel}>시작일 (선택)</span>
             <input className={s.dateInput} type="date" aria-label="시작일" value={start} onChange={e => setStart(e.target.value)} />
@@ -712,7 +712,7 @@ function PaceTab({ now }: { now: Date }) {
             <input className={s.dateInput} type="date" aria-label="목표 날짜" value={target} onChange={e => setTarget(e.target.value)} />
           </div>
         </div>
-        <div className={s.fieldRow3} style={{ marginTop: 10 }}>
+        <div className={`${s.fieldRow3} ${s.fieldInline}`} style={{ marginTop: 10 }}>
           <div>
             <span className={s.inlineLabel}>전체 목표량</span>
             <input className={s.numInput} type="number" inputMode="numeric" min={0} aria-label="전체 목표량" placeholder="예: 600"
@@ -852,7 +852,7 @@ function DiffTab() {
       <>
         <div className={s.card}>
           <label className={s.cardLabel}>두 날짜 입력</label>
-          <div className={s.fieldRow}>
+          <div className={`${s.fieldRow} ${s.fieldInline}`}>
             <div>
               <span className={s.inlineLabel}>시작 날짜</span>
               <input className={s.dateInput} type="date" aria-label="시작일" value={start} onChange={e => setStart(e.target.value)} />
@@ -887,7 +887,7 @@ function DiffTab() {
     <>
       <div className={s.card}>
         <label className={s.cardLabel}>두 날짜 입력</label>
-        <div className={s.fieldRow}>
+        <div className={`${s.fieldRow} ${s.fieldInline}`}>
           <div>
             <span className={s.inlineLabel}>시작 날짜</span>
             <input className={s.dateInput} type="date" aria-label="시작일" value={start} onChange={e => setStart(e.target.value)} />
@@ -960,7 +960,7 @@ function BizTab({ now }: { now: Date }) {
     <>
       <div className={s.card}>
         <label className={s.cardLabel}>N일 후 계산</label>
-        <div className={s.fieldRow}>
+        <div className={`${s.fieldRow} ${s.fieldInline}`}>
           <div>
             <span className={s.inlineLabel}>시작 날짜</span>
             <input className={s.dateInput} type="date" aria-label="시작 날짜" value={startDate} onChange={e => setStartDate(e.target.value)} />
