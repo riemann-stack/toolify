@@ -141,23 +141,27 @@ export default function ConverterClient() {
           <span className={styles.cardLabelHint}>{value} {fromUnit.shortName} 입력 기준</span>
         </div>
         <div className={styles.resultGrid} role="status">
-          {visibleResults.map(r => (
+          {visibleResults.map(r => {
+            // 괄호 설명('PSI (타이어·미국)')은 이름 아래 작은 줄로 — 좁은 칸에서 이름이 두 줄로 꺾이지 않게 (설명 줄이 이미 있는 단위는 그대로)
+            const split = r.unit.note ? null : /^(.+?) \((.+)\)$/.exec(r.unit.name)
+            return (
             <button key={r.unit.id} type="button"
               className={`${styles.resultRow} ${r.isSource ? styles.resultRowSource : r.unit.isKorean ? styles.resultRowKorean : ''}`}
               aria-label={copiedId === r.unit.id ? `${r.unit.name} 복사됨` : `${r.unit.name} ${formatNumber(r.value)} ${r.unit.shortName} 복사`}
               onClick={() => copyResult(r.unit.id, r.value, r.unit.shortName)}>
               <span className={styles.resultUnit}>
-                {r.unit.name}
-                {r.unit.note && <small>{r.unit.note}</small>}
+                {split ? split[1] : r.unit.name}
+                {r.unit.note ? <small>{r.unit.note}</small> : split && <small>{split[2]}</small>}
               </span>
               <span className={styles.resultValue}>
-                {formatNumber(r.value)} <span style={{ fontSize: '0.7em', color: 'var(--muted)' }}>{r.unit.shortName}</span>
+                {formatNumber(r.value)} <span className={styles.resultValueUnit}>{r.unit.shortName}</span>
               </span>
               <span className={styles.resultCopy} aria-hidden>
                 {copiedId === r.unit.id ? '복사됨' : '복사'}
               </span>
             </button>
-          ))}
+            )
+          })}
         </div>
 
         {category.units.some(u => u.isKorean) && showKorean && (
