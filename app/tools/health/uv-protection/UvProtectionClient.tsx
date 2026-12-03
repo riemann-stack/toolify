@@ -157,6 +157,8 @@ export default function UvProtectionClient() {
   }, [reapplyStartedAt, reapplyMs])
 
   const env = ENVIRONMENTS.find(e => e.id === envId)!
+  const skinSel = SKIN_TYPES.find(x => x.id === skinTypeId) ?? SKIN_TYPES[2]
+  const spfSel = SPF_OPTIONS.find(x => x.id === spfId) ?? SPF_OPTIONS[3]
 
   // 시나리오 비교 (UV 동일, 환경/고도/구름 동일, SPF만 변동)
   const scenarios = useMemo(() => {
@@ -256,113 +258,115 @@ export default function UvProtectionClient() {
       {/* ──────────── TAB 1 ──────────── */}
       {tab === 'calc' && (
         <>
-          {/* UV 지수 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>UV 지수</span>
-              <span className={s.cardLabelHint}>0~15</span>
-            </div>
-            <div className={s.uvSliderWrap}>
-              <div className={s.uvSliderTrack}>
-                <input
-                  type="range" min={0} max={15} step={1}
-                  value={uvIndex}
-                  onChange={e => setUvIndex(Number(e.target.value))}
-                  className={s.uvSliderInput}
-                  aria-label="UV 지수"
-                />
-              </div>
-              <div className={s.uvSliderLabels}>
-                <span>0</span><span>3</span><span>6</span><span>8</span><span>11</span><span>15</span>
-              </div>
-              <div className={s.uvIndexNum} style={{ color: result.uvLevel.color }}>
-                {uvIndex}
-                <div>
+          {/* 입력 한 장 (2026-12 휴대폰 입력 줄이기) — UV 지수·피부 타입·차단제·활동 환경을 구역으로 */}
+          <div className={s.inCard}>
+            {/* UV 지수 — 지금 값·등급은 머리 오른쪽 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel}>UV 지수 <span className={s.secHint}>0~15</span></span>
+                <span className={s.uvNow}>
+                  <b style={{ color: result.uvLevel.color }}>{uvIndex}</b>
                   <span className={s.uvIndexBadge} style={{ background: `${result.uvLevel.color}22`, color: result.uvLevel.color }}>
                     {result.uvLevel.level}
                   </span>
+                </span>
+              </div>
+              <div className={s.uvSliderWrap}>
+                <div className={s.uvSliderTrack}>
+                  <input
+                    type="range" min={0} max={15} step={1}
+                    value={uvIndex}
+                    onChange={e => setUvIndex(Number(e.target.value))}
+                    className={s.uvSliderInput}
+                    aria-label="UV 지수"
+                  />
+                </div>
+                <div className={s.uvSliderLabels}>
+                  <span>0</span><span>3</span><span>6</span><span>8</span><span>11</span><span>15</span>
                 </div>
               </div>
+              <div className={s.uvQuickRow} role="group" aria-label="UV 지수 빠른 설정">
+                <button aria-pressed={uvIndex >= 0 && uvIndex <= 2}   className={`${s.uvQuickBtn} ${s.uvQuickLow}     ${uvIndex >= 0  && uvIndex <= 2  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(2)}  type="button">0~2<small>낮음</small></button>
+                <button aria-pressed={uvIndex >= 3 && uvIndex <= 5}   className={`${s.uvQuickBtn} ${s.uvQuickMid}     ${uvIndex >= 3  && uvIndex <= 5  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(4)}  type="button">3~5<small>보통</small></button>
+                <button aria-pressed={uvIndex >= 6 && uvIndex <= 7}   className={`${s.uvQuickBtn} ${s.uvQuickHigh}    ${uvIndex >= 6  && uvIndex <= 7  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(7)}  type="button">6~7<small>높음</small></button>
+                <button aria-pressed={uvIndex >= 8 && uvIndex <= 10}  className={`${s.uvQuickBtn} ${s.uvQuickVHigh}   ${uvIndex >= 8  && uvIndex <= 10 ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(9)}  type="button">8~10<small>매우 높음</small></button>
+                <button aria-pressed={uvIndex >= 11}                  className={`${s.uvQuickBtn} ${s.uvQuickExtreme} ${uvIndex >= 11                 ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(11)} type="button">11+<small>위험</small></button>
+              </div>
+              <p className={s.uvSourceLink}>
+                현재 UV 지수를 모르세요? <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer">한국 기상청 생활기상지수(자외선지수)</a>에서 확인하세요.
+              </p>
             </div>
-            <div className={s.uvQuickRow} role="group" aria-label="UV 지수 빠른 설정">
-              <button aria-pressed={uvIndex >= 0 && uvIndex <= 2}   className={`${s.uvQuickBtn} ${s.uvQuickLow}     ${uvIndex >= 0  && uvIndex <= 2  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(2)}  type="button">0~2<br /><small>낮음</small></button>
-              <button aria-pressed={uvIndex >= 3 && uvIndex <= 5}   className={`${s.uvQuickBtn} ${s.uvQuickMid}     ${uvIndex >= 3  && uvIndex <= 5  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(4)}  type="button">3~5<br /><small>보통</small></button>
-              <button aria-pressed={uvIndex >= 6 && uvIndex <= 7}   className={`${s.uvQuickBtn} ${s.uvQuickHigh}    ${uvIndex >= 6  && uvIndex <= 7  ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(7)}  type="button">6~7<br /><small>높음</small></button>
-              <button aria-pressed={uvIndex >= 8 && uvIndex <= 10}  className={`${s.uvQuickBtn} ${s.uvQuickVHigh}   ${uvIndex >= 8  && uvIndex <= 10 ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(9)}  type="button">8~10<br /><small>매우 높음</small></button>
-              <button aria-pressed={uvIndex >= 11}                  className={`${s.uvQuickBtn} ${s.uvQuickExtreme} ${uvIndex >= 11                 ? s.uvQuickActive : ''}`} onClick={() => setUvIndex(11)} type="button">11+<br /><small>위험</small></button>
-            </div>
-            <div className={s.uvSourceLink}>
-              현재 UV 지수를 모르세요? <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer">한국 기상청 생활기상지수(자외선지수)</a>에서 확인하세요.
-            </div>
-          </div>
 
-          {/* 피부 타입 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>피부 타입 (Fitzpatrick)</span>
-              <span className={s.cardLabelHint}>한국인은 보통 III·IV</span>
+            {/* 피부 타입 — 색 견본 + 이름 한 줄 칩 3칸, 고른 타입의 설명은 아래 한 줄 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel}>피부 타입 (Fitzpatrick)</span>
+                <span className={s.secHint}>한국인은 보통 III·IV</span>
+              </div>
+              <div className={s.skinGrid} role="group" aria-label="피부 타입 선택">
+                {SKIN_TYPES.map(t => (
+                  <button
+                    key={t.id}
+                    aria-pressed={skinTypeId === t.id}
+                    aria-label={`${t.name} — ${t.desc}`}
+                    className={`${s.skinCard} ${t.isKoreanCommon ? s.skinKoreanCommon : ''} ${skinTypeId === t.id ? s.skinActive : ''}`}
+                    onClick={() => setSkinTypeId(t.id)}
+                    type="button"
+                  >
+                    <span className={s.skinSwatch} style={{ background: t.swatch }} aria-hidden="true" />
+                    <span className={s.skinName}>{t.name}</span>
+                  </button>
+                ))}
+              </div>
+              <p className={s.secNote}>
+                <b>{skinSel.name}</b> {skinSel.desc}
+                {skinSel.isKoreanCommon && <span className={s.skinKoreanRatio}>한국인에 흔함</span>}
+              </p>
             </div>
-            <div className={s.skinGrid} role="group" aria-label="피부 타입 선택">
-              {SKIN_TYPES.map(t => (
-                <button
-                  key={t.id}
-                  aria-pressed={skinTypeId === t.id}
-                  aria-label={`${t.name} — ${t.desc}`}
-                  className={`${s.skinCard} ${t.isKoreanCommon ? s.skinKoreanCommon : ''} ${skinTypeId === t.id ? s.skinActive : ''}`}
-                  onClick={() => setSkinTypeId(t.id)}
-                  type="button"
-                >
-                  <div className={s.skinSwatch} style={{ background: t.swatch }} />
-                  <p className={s.skinName}>{t.name}</p>
-                  <p className={s.skinDesc}>{t.desc}</p>
-                  {t.isKoreanCommon && <span className={s.skinKoreanRatio}>한국인에 흔함</span>}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* SPF */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>자외선 차단제 (SPF)</span>
-              <span className={s.cardLabelHint}>국내 표시 상한 SPF50+</span>
+            {/* 차단제 — 숫자만 한 줄 다섯 칸, 고른 것의 차단율은 아래 한 줄 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel}>자외선 차단제 (SPF)</span>
+                <span className={s.secHint}>국내 표시 상한 SPF50+</span>
+              </div>
+              <div className={s.spfGrid} role="group" aria-label="자외선 차단제 SPF 선택">
+                {SPF_OPTIONS.map(o => (
+                  <button
+                    key={o.id}
+                    aria-pressed={spfId === o.id}
+                    aria-label={o.name}
+                    className={`${s.spfCard} ${o.cls} ${spfId === o.id ? s.spfActive : ''}`}
+                    onClick={() => setSpfId(o.id)}
+                    type="button"
+                  >
+                    <span className={s.spfName}>{o.name.replace('SPF ', '')}</span>
+                  </button>
+                ))}
+              </div>
+              <p className={s.secNote}><b>{spfSel.name}</b> 차단 {spfSel.blocks}%</p>
             </div>
-            <div className={s.spfGrid} role="group" aria-label="자외선 차단제 SPF 선택">
-              {SPF_OPTIONS.map(o => (
-                <button
-                  key={o.id}
-                  aria-pressed={spfId === o.id}
-                  aria-label={o.name}
-                  className={`${s.spfCard} ${o.cls} ${spfId === o.id ? s.spfActive : ''}`}
-                  onClick={() => setSpfId(o.id)}
-                  type="button"
-                >
-                  <p className={s.spfName}>{o.name}</p>
-                  <p className={s.spfBlocks}>{o.blocks > 0 ? `차단 ${o.blocks}%` : '차단 0%'}</p>
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* 환경 */}
-          <div className={s.card}>
-            <div className={s.cardLabel}>
-              <span>활동 환경</span>
-              <span className={s.cardLabelHint}>반사면 보정</span>
-            </div>
-            <div className={s.envGrid} role="group" aria-label="활동 환경 선택">
-              {ENVIRONMENTS.map(e => (
-                <button
-                  key={e.id}
-                  aria-pressed={envId === e.id}
-                  aria-label={e.name}
-                  className={`${s.envCard} ${e.cls} ${envId === e.id ? s.envActive : ''}`}
-                  onClick={() => setEnvId(e.id)}
-                  type="button"
-                >
-                  <p className={s.envName}>{e.name}</p>
-                </button>
-              ))}
+            {/* 활동 환경 */}
+            <div className={s.sec}>
+              <div className={s.secHead}>
+                <span className={s.secLabel}>활동 환경</span>
+                <span className={s.secHint}>반사면 보정</span>
+              </div>
+              <div className={s.envGrid} role="group" aria-label="활동 환경 선택">
+                {ENVIRONMENTS.map(e => (
+                  <button
+                    key={e.id}
+                    aria-pressed={envId === e.id}
+                    aria-label={e.name}
+                    className={`${s.envCard} ${e.cls} ${envId === e.id ? s.envActive : ''}`}
+                    onClick={() => setEnvId(e.id)}
+                    type="button"
+                  >
+                    <span className={s.envName}>{e.name}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -587,7 +591,7 @@ export default function UvProtectionClient() {
               <span>SPF 차단율 비교</span>
               <span className={s.cardLabelHint}>UVB 기준</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={s.refTable} style={{ minWidth: 460 }}>
                 <thead>
                   <tr>
@@ -618,7 +622,7 @@ export default function UvProtectionClient() {
               <span>UV 지수 행동 가이드</span>
               <span className={s.cardLabelHint}>한국 기상청 5단계</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={s.refTable} style={{ minWidth: 480 }}>
                 <thead>
                   <tr>
@@ -649,7 +653,7 @@ export default function UvProtectionClient() {
               <span>피부 타입별 화상 위험 시간</span>
               <span className={s.cardLabelHint}>UV 지수 6 기준</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
+            <div className="tableScroll">
               <table className={s.refTable} style={{ minWidth: 520 }}>
                 <thead>
                   <tr>
