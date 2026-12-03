@@ -244,7 +244,7 @@ export default function DsrClient() {
           <span className="ui-optsV">
             DSR <b>{fmtPct(dsrLimitN)}%</b> · LTV <b>{fmtPct(ltvLimitN)}%</b> · 스트레스 <b>{fmtPct(baseStressN)}%p</b> · <b>{phase}단계</b>
           </span>
-          <span className="ui-optsBtn">수정<UiIcon name="chev-d" size={16} /></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
         </summary>
         <div className="ui-optsBody">
           <div className={`${s.inputGrid} ${s.regGrid}`}>
