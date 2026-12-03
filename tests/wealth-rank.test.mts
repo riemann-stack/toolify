@@ -7,6 +7,7 @@
    - 표기: '상위 N%'는 올림 — 진입선에 못 미치면 'N%'가 진입선보다 커야 '상위 10%까지 ○원 더'와 어긋나지 않는다. */
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   NATIONAL, GLOBAL, AGE_GROUPS, REGIONS, SIDO_COUNT, NATIONAL_MEAN, NATIONAL_MEDIAN, SURVEY, NH_TOP_CUTS, QUINTILE_TOTAL, TOP_FLOOR,
   parseManwon, groupCurve, computeRank, topLabel, valueFromPercentile, percentileFromValue,
@@ -149,4 +150,17 @@ describe('순위 계산', () => {
     assert.equal(computeRank('region', 30_000, 'seoul').isEstimate, true)
     assert.equal(computeRank('age', 30_000, '40s').basisLabel, '40대 가구')
   })
+})
+
+describe('문구에 조사 연도·숫자를 손으로 치지 않는다(다음 조사 때 wealthData 한 파일만 고치게)', () => {
+  const dir = new URL('../app/tools/finance/wealth-rank/', import.meta.url)
+  for (const f of ['page.tsx', 'WealthRankClient.tsx']) {
+    test(f, () => {
+      const src = readFileSync(new URL(f, dir), 'utf8')
+      const y = String(SURVEY.year)
+      for (const bad of [`${y}년 가계금융복지조사`, `${y} 가계금융복지조사`, `${y}년 조사`, `${y}년 3월`, '4억 7,144', '2억 3,860', '순자산 음수 가구 3.0%']) {
+        assert.ok(!src.includes(bad), `${f}에 '${bad}'`)
+      }
+    })
+  }
 })
