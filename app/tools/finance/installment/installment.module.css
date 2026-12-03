@@ -15,8 +15,7 @@
 
 /* ── 탭 ── */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 6px;
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -24,6 +23,8 @@
   padding: 5px;
 }
 .tabBtn {
+  flex: 1 1 auto;
+  white-space: nowrap;
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
@@ -54,6 +55,9 @@
 }
 .cardLabel {
   display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
   justify-content: space-between;
   align-items: baseline;
   font-size: 13px;
@@ -64,6 +68,7 @@
   font-weight: 600;
 }
 .cardLabelHint {
+  white-space: nowrap;
   text-transform: none;
   letter-spacing: 0;
   font-size: 13px;
@@ -123,16 +128,18 @@
 /* ── 개월수 그리드 ── */
 .monthsGrid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
 }
-@media (max-width: 600px) {
-  .monthsGrid { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 380px) {
-  .monthsGrid { grid-template-columns: repeat(3, 1fr); }
+/* 좁은 화면: 단추에는 숫자만(제목 '할부 개월'이 단위), '개월'은 화면 읽기용으로 남김 */
+@media (max-width: 500px) {
+  .monthBtn { padding-left: 2px; padding-right: 2px; }
+  .monthUnit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 .monthBtn {
+  position: relative;
+  min-height: 44px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
@@ -156,35 +163,23 @@
   gap: 6px;
 }
 @media (max-width: 600px) {
-  .typeGrid { grid-template-columns: repeat(3, 1fr); }
-  .typeBtn { padding: 10px 4px; font-size: 14px; gap: 3px; }
-  .typeBadge { font-size: 13px; padding: 2px 5px; }
+  .typeBtn { padding: 10px 4px; font-size: 15px; }
 }
 .typeBtn {
+  min-height: 44px;
+  white-space: nowrap;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-m);
-  padding: 12px 10px;
+  padding: 10px 10px;
   font-size: 15px;
   color: var(--muted);
   font-family: var(--font-sans);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
 }@media (hover: hover) {
   .typeBtn:hover { color: var(--text); border-color: var(--border-hover); }
-}
-.typeBadge {
-  display: inline-block;
-  font-size: 13px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  font-weight: 700;
-  margin-top: 4px;
 }
 .typeFree    { border-color: rgba(16,185,129,0.40); }
 .typePartial { border-color: rgba(161,98,7,0.40); }
@@ -192,18 +187,20 @@
 .typeFree.typeActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
 .typePartial.typeActive { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
 .typePaid.typeActive    { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
-.typeFree    .typeBadge { background: rgba(16,185,129,0.18);  color: var(--emerald-600); }
-.typePartial .typeBadge { background: rgba(161,98,7,0.18);   color: var(--yellow-700); }
-.typePaid    .typeBadge { background: rgba(220,38,38,0.18); color: var(--red-600); }
+/* 고른 할부 종류의 한 줄 설명(제목 오른쪽) — 단추 아래 배지 대신 */
+.typeNote { font-weight: 700; opacity: 1; }
+.typeNoteFree    { color: var(--emerald-600); }
+.typeNotePartial { color: var(--yellow-700); }
+.typeNotePaid    { color: var(--red-600); }
 
 .rateRow {
   margin-top: 12px;
 }
 .rateHint {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
-  line-height: 1.65;
-  margin: 8px 0 0;
+  line-height: 1.6;
+  margin: 6px 0 0;
   font-family: var(--font-sans);
 }
 
@@ -521,9 +518,8 @@
 .compareTable th {
   font-size: 13px;
   color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   font-weight: 600;
+  white-space: nowrap;
 }
 .compareTable td:first-child {
   color: var(--text);
@@ -601,3 +597,28 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 .copied { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* ── 입력 한 카드: 구역 나눔·이름표와 한 줄 ── */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.headVal { color: var(--accent-ink); font-weight: 700; }
+.inlineRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.inlineLabel { min-width: 0; font-size: 14px; font-weight: 600; color: var(--text); font-family: var(--font-sans); }
+.inputRow .shortInput { flex: 0 0 96px; width: 96px; }
+
+/* 분석 표 — 이름 뒤 괄호 설명은 아래 작은 줄 */
+.cellSub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+
+/* 일시불 할인·포인트 접는 칸(결과 아래) */
+.cashOpts { margin-top: 0; }
+.cashGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding-top: 14px; }
+
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
+@media (max-width: 480px) {
+  .tabBtn { font-size: 14px; padding-left: 4px; padding-right: 4px; }
+}
+@media (max-width: 374px) {
+  .compareTable { font-size: 13px; }
+  .compareTable th, .compareTable td { padding-left: 3px; padding-right: 3px; }
+}
