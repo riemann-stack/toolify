@@ -25,7 +25,7 @@
 }
 .cardLabel {
   display: block; font-size: 13px; color: var(--muted);
-  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+  letter-spacing: 0.06em; margin-bottom: 12px; /* 대문자 변환 없음 — '(ms)'가 '(MS)'로 바뀌지 않게 */
 }
 
 /* ── 탭 템포 메인 버튼 ── */
@@ -117,7 +117,7 @@
   height: 120px; padding: 8px 4px 0;
 }
 .chartCol {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
   height: 100%; justify-content: flex-end;
 }
 .chartBar {
@@ -138,7 +138,7 @@
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
 }
 .ctrlBtn {
-  padding: 12px 14px; border-radius: 10px;
+  padding: 12px 14px; border-radius: 10px; white-space: nowrap;
   background: var(--bg3); border: 1px solid var(--border);
   color: var(--muted); font-size: 15px;
   font-family: var(--font-sans); font-weight: 500;
@@ -150,7 +150,7 @@
 }
 .ctrlBtn:disabled { opacity: 0.4; cursor: not-allowed; }
 .ctrlBtnActive {
-  background: var(--accent-strong) !important; color: #ffffff !important;
+  background: var(--accent-strong) !important; color: var(--gray-0) !important;
   border-color: var(--accent) !important;
 }
 .ctrlBtnLink {
@@ -196,7 +196,8 @@
   .adjBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 
-/* ── 박자 선택 ── */
+/* ── 박자 선택 (BPM 카드 안, 구분선 아래) ── */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .sigRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sigBtn {
   padding: 12px 6px; border-radius: 10px;
@@ -207,7 +208,7 @@
   .sigBtn:hover { color: var(--text); }
 }
 .sigBtnActive {
-  background: var(--accent-strong) !important; color: #ffffff !important;
+  background: var(--accent-strong) !important; color: var(--gray-0) !important;
   border-color: var(--accent) !important;
 }
 
@@ -232,7 +233,7 @@
 .playBtn {
   padding: 13px 40px; border-radius: 10px;
   background: var(--accent-strong); border: 1px solid var(--accent);
-  color: #ffffff; font-family: var(--font-sans); font-weight: 700; font-size: 15px;
+  color: var(--gray-0); font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
   .playBtn:hover { filter: brightness(1.1); }
@@ -276,7 +277,7 @@
 .startBtn {
   padding: 14px; border-radius: var(--radius-m);
   background: var(--accent-strong); border: 1px solid var(--accent);
-  color: #ffffff; font-family: var(--font-sans); font-weight: 700; font-size: 15px;
+  color: var(--gray-0); font-family: var(--font-sans); font-weight: 700; font-size: 15px;
   cursor: pointer; transition: all 0.15s;
 }@media (hover: hover) {
   .startBtn:hover { filter: brightness(1.1); }
@@ -408,16 +409,24 @@
   .adjBtn { min-height: 44px; }
   .card, .tapCard, .pulseCard, .testStageCard, .resultCard { padding: 18px 16px; }
   .bpmInput { font-size: 26px; width: 120px; }
-  .pulse { width: 120px; height: 120px; }
-  .pulseBeat { font-size: 22px; }
-  .controlRow { grid-template-columns: 1fr; }
-  .ctrlBtnLink { grid-column: auto; }
+  /* 메트로놈: 펄스 원과 시작 버튼을 한 줄로 */
+  .pulseCard { flex-direction: row; justify-content: center; gap: 24px; padding: 16px; }
+  .pulse { width: 96px; height: 96px; flex-shrink: 0; }
+  .pulseBeat { font-size: 20px; }
+  .playBtn { padding: 13px 28px; min-height: 48px; }
+  /* 장르별 프리셋 4칸(두 줄) */
+  .presetRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .presetBtn { padding: 10px 2px; min-height: 52px; justify-content: center; }
+  .presetName { white-space: nowrap; }
+  /* 탭 취소·리셋·BPM 고정 한 줄 3칸 + 딜레이 계산 한 줄 */
+  .ctrlBtn { padding: 12px 4px; min-height: 48px; }
   .chart { height: 100px; }
   .chartLabel { font-size: 13px; }
   .resultRow { gap: 10px; }
 }
-@media (max-width: 360px) {
-  .tab { font-size: 13px; }
+/* 키보드 안내는 마우스·키보드가 있는 화면에서만 */
+@media (hover: none) and (pointer: coarse) {
+  .kbdHint { display: none; }
 }
 
 /* ── 모션 감소 설정 존중 ── */
