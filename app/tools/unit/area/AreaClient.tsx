@@ -122,32 +122,39 @@ export default function AreaClient() {
       {/* ──────── 탭 1: 면적 변환 ──────── */}
       {tab === 'convert' && (
         <>
-          <div className={styles.fieldRow}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="area-f1">제곱미터 (㎡)</label>
-              <input id="area-f1" className={styles.numInput} type="number" inputMode="decimal"
-                placeholder="84" value={sqm} onChange={e => handleSqmChange(e.target.value)} />
-              <span className={styles.unit}>㎡</span>
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="area-f2">평</label>
-              <input id="area-f2" className={styles.numInput} type="number" inputMode="decimal"
-                placeholder="25.41" value={pyeong} onChange={e => handlePyeongChange(e.target.value)} />
-              <span className={styles.unit}>평</span>
-            </div>
-          </div>
-
+          {/* 입력 — 카드 하나: ㎡·평 나란히 → 빠른 변환 */}
           <div className={styles.card}>
-            <span className={styles.cardLabel}>빠른 변환 (전용면적 기준)</span>
-            <div className={styles.quickRow}>
-              {QUICK_SQM.map(v => (
-                <button key={v} type="button"
-                  className={`${styles.quickChip} ${parseFloat(sqm) === v ? styles.quickChipActive : ''}`}
-                  aria-pressed={parseFloat(sqm) === v}
-                  onClick={() => handleSqmChange(String(v))}>
-                  {v}㎡
-                </button>
-              ))}
+            <div className={styles.fieldRow}>
+              <div className={styles.field}>
+                <label className={styles.cardLabel} htmlFor="area-f1">제곱미터 (㎡)</label>
+                <div className={styles.inputRow}>
+                  <input id="area-f1" className={styles.numInput} type="number" inputMode="decimal"
+                    placeholder="84" value={sqm} onChange={e => handleSqmChange(e.target.value)} />
+                  <span className={styles.unit}>㎡</span>
+                </div>
+              </div>
+              <div className={styles.field}>
+                <label className={styles.cardLabel} htmlFor="area-f2">평</label>
+                <div className={styles.inputRow}>
+                  <input id="area-f2" className={styles.numInput} type="number" inputMode="decimal"
+                    placeholder="25.41" value={pyeong} onChange={e => handlePyeongChange(e.target.value)} />
+                  <span className={styles.unit}>평</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.sec}>
+              <span className={styles.cardLabel} id="area-quick-label">빠른 변환 (전용면적 기준)</span>
+              <div className={styles.quickRow} role="group" aria-labelledby="area-quick-label">
+                {QUICK_SQM.map(v => (
+                  <button key={v} type="button"
+                    className={`${styles.quickChip} ${parseFloat(sqm) === v ? styles.quickChipActive : ''}`}
+                    aria-pressed={parseFloat(sqm) === v}
+                    onClick={() => handleSqmChange(String(v))}>
+                    {v}㎡
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
