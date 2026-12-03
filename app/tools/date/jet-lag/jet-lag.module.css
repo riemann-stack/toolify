@@ -8,14 +8,6 @@
   padding: 20px 22px;
   box-sizing: border-box;
 }
-.cardLabel {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
 .cardTitle {
   font-family: var(--font-sans);
   font-size: 15px;
@@ -42,11 +34,14 @@
   /* 짝 입력(출발/도착 · 비행/체류 · 취침/기상)은 모바일에서도 2열 한 줄로 유지 */
   .row2 { grid-template-columns: 1fr 1fr; }
 }
-/* 출발일+이륙시각 행 — 좁은 화면에선 네이티브 date/time 표시가 잘려 세로로 쌓음 */
+/* 출발일+이륙시각 행 — 좁은 화면에선 네이티브 date/time 표시가 잘려 세로로 쌓음.
+   쌓을 때는 이름표를 칸 왼쪽에 두어 줄마다 이름표 높이를 아낀다(칸 폭은 360px에서도 170px 이상) */
 .rowDateTime { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .rowDateTime > div { min-width: 0; }
 @media (max-width: 420px) {
   .rowDateTime { grid-template-columns: 1fr; }
+  .rowDateTime > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .rowDateTime .fieldLabel { margin-bottom: 0; white-space: nowrap; }
 }
 .fieldLabel {
   display: block;
@@ -330,9 +325,10 @@
   font-family: var(--font-sans);
 }
 
-/* ── 공통 입력 카드 하단 힌트 ── */
+/* ── 공통 입력 카드 하단 힌트 (13px — 휴대폰에서 세 줄 → 두 줄) ── */
 .hintText {
-  font-size: 15px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--muted);
   margin: 12px 0 0;
   padding: 8px 12px;
@@ -353,10 +349,13 @@
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 0 14px;
   text-align: left;
 }
+.dirDetails[open] { padding-bottom: 10px; }
+/* 요약 줄이 상자 위아래 여백까지 차지 — 누름 영역 44px 이상 */
 .dirDetails summary {
+  padding: 12px 0;
   cursor: pointer;
   font-size: 15px;
   color: var(--muted);
@@ -364,7 +363,7 @@
   user-select: none;
 }
 .dirDetails[open] summary {
-  margin-bottom: 8px;
+  padding-bottom: 8px;
   color: var(--text);
 }
 .dirDetailsBody {
@@ -560,4 +559,9 @@
   text-align: center;
   padding: 12px;
   line-height: 1.7;
+}
+
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
 }

@@ -188,9 +188,8 @@ export default function JetLagClient() {
         시차 적응 일정·광노출·수면 권장은 일반 가이드라인이며 <strong>개인의 컨디션·나이·여행 패턴에 따라 차이</strong>가 큽니다. 수면제·멜라토닌 등 약물 복용은 의사·약사와 상담하세요.
       </Disclaimer>
 
-      {/* ─── 공통 입력 (컴팩트) ─── */}
+      {/* ─── 공통 입력 (컴팩트) — 휴대폰에서 스크롤을 줄여 결과까지 (2026-12: 카드 이름표 빼고 출발일·이륙 시각은 이름표 옆 칸) ─── */}
       <div className={s.card}>
-        <span className={s.cardLabel}>여행 기본 정보</span>
 
         {/* 출발지·도착지 */}
         <div className={s.row2}>
