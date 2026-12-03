@@ -371,7 +371,7 @@ export default function HashClient() {
                     {ALGORITHMS.map((alg) => (
                       <tr key={alg.id}>
                         <td>
-                          <span className={s.algBadge} style={{ borderColor: alg.badgeColor + '60' }}>
+                          <span className={s.algBadge} style={{ borderColor: `color-mix(in srgb, ${alg.badgeColor} 38%, transparent)` }}>
                             <strong style={{ color: alg.badgeColor }}>{alg.name}</strong>
                             <span className={s.algBits}>{alg.bits}</span>
                           </span>

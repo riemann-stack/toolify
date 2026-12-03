@@ -159,7 +159,7 @@ export default function HttpStatusClient() {
                   <button
                     key={code}
                     className={s.quickChip}
-                    style={{ borderColor: catColor(c.category) + '40', color: catColor(c.category) }}
+                    style={{ borderColor: `color-mix(in srgb, ${catColor(c.category)} 25%, transparent)`, color: `color-mix(in srgb, ${catColor(c.category)} 75%, var(--text))` }}
                     onClick={() => onQuickClick(code)}
                   >
                     {code}
@@ -233,7 +233,7 @@ export default function HttpStatusClient() {
             <div className={s.jumpRow}>
               {(['1xx', '2xx', '3xx', '4xx', '5xx', 'nonstandard'] as CategoryKey[]).map((cat) => (
                 <a key={cat} href={`#cat-${cat}`} className={s.jumpChip}
-                   style={{ borderColor: CATEGORY_META[cat].color + '40', color: CATEGORY_META[cat].color }}>
+                   style={{ borderColor: `color-mix(in srgb, ${CATEGORY_META[cat].color} 25%, transparent)`, color: CATEGORY_META[cat].color }}>
                   {cat}
                 </a>
               ))}
@@ -315,7 +315,7 @@ export default function HttpStatusClient() {
                     <button
                       key={rc}
                       className={s.relatedChip}
-                      style={{ borderColor: catColor(c.category) + '40', color: catColor(c.category) }}
+                      style={{ borderColor: `color-mix(in srgb, ${catColor(c.category)} 25%, transparent)`, color: `color-mix(in srgb, ${catColor(c.category)} 75%, var(--text))` }}
                       onClick={() => goToDetail(rc)}
                     >
                       {rc} {c.name}
@@ -442,7 +442,7 @@ function CodeCard({ code, color, isFav, onClick, onToggleFav }: {
   code: StatusCode; color: string; isFav: boolean; onClick: () => void; onToggleFav: () => void
 }) {
   return (
-    <div className={s.codeCard} style={{ borderColor: color + '40' }}>
+    <div className={s.codeCard} style={{ borderColor: `color-mix(in srgb, ${color} 25%, transparent)` }}>
       <button type="button" className={s.codeCardMain} onClick={onClick}>
         <span className={s.codeBig} style={{ color }}>{code.code}</span>
         <span className={s.codeName}>{code.name}</span>
@@ -460,7 +460,7 @@ function DetailCard({ code, isFav, onToggleFav, onClose, color, categoryLabel }:
   code: StatusCode; isFav: boolean; onToggleFav: () => void; onClose: () => void; color: string; categoryLabel: string
 }) {
   return (
-    <div className={s.detailCard} style={{ borderColor: color + '60' }}>
+    <div className={s.detailCard} style={{ borderColor: `color-mix(in srgb, ${color} 38%, transparent)` }}>
       <div className={s.detailHeader}>
         <button className={s.smBtn} onClick={onClose}>← 목록으로</button>
         <button className={s.favBtnLarge} onClick={onToggleFav}>
@@ -474,7 +474,7 @@ function DetailCard({ code, isFav, onToggleFav, onClose, color, categoryLabel }:
           <p className={s.detailName}>{code.name}</p>
           <p className={s.detailNameKr}>{code.nameKr}</p>
           <div className={s.badgeRow}>
-            <span className={s.badge} style={{ background: color + '20', color, borderColor: color }}>
+            <span className={s.badge} style={{ background: `color-mix(in srgb, ${color} 13%, transparent)`, color, borderColor: color }}>
               {categoryLabel}
             </span>
             {code.isStandard ? (

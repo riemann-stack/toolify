@@ -228,7 +228,7 @@ export default function TokenCounterClient() {
               <div key={m.id} className={s.modelCard} style={{ borderTopColor: VENDOR_COLOR[m.vendor] }}>
                 <div className={s.modelHead}>
                   <div>
-                    <span className={s.vendorTag} style={{ color: VENDOR_COLOR[m.vendor] }}>{m.vendorLabel}</span>
+                    <span className={s.vendorTag} style={{ color: `color-mix(in srgb, ${VENDOR_COLOR[m.vendor]} 60%, var(--text))` }}>{m.vendorLabel}</span>
                     <div className={s.modelName}>{m.name}</div>
                   </div>
                   {m.badge && <span className={s.badge}>{m.badge}</span>}

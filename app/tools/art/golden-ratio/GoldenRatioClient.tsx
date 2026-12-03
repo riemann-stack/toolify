@@ -673,8 +673,8 @@ function RatioCompareCard() {
                 className={styles.compareBar}
                 style={{
                   width: `${(p.ratio / maxRatio) * 100}%`,
-                  background: p.tint ? `${p.tint}25` : 'var(--border)',
-                  borderColor: p.tint ? `${p.tint}55` : 'var(--border-hover)',
+                  background: p.tint ? `color-mix(in srgb, ${p.tint} 15%, transparent)` : 'var(--border)',
+                  borderColor: p.tint ? `color-mix(in srgb, ${p.tint} 33%, transparent)` : 'var(--border-hover)',
                 }}
               />
               <span className={styles.compareValue} style={{ color: p.ink }}>{p.ratio.toFixed(3)}</span>

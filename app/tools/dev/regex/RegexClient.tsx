@@ -266,7 +266,7 @@ export default function RegexClient() {
                       <mark
                         key={i}
                         className={s.matchMark}
-                        style={{ background: colorForMatch(tok.matchIndex) + '40', borderBottom: `2px solid ${colorForMatch(tok.matchIndex)}` }}
+                        style={{ background: `color-mix(in srgb, ${colorForMatch(tok.matchIndex)} 25%, transparent)`, borderBottom: `2px solid ${colorForMatch(tok.matchIndex)}` }}
                       >
                         {tok.text || '​'}
                       </mark>
@@ -288,7 +288,7 @@ export default function RegexClient() {
                 {matchResult.matches.slice(0, 100).map((m, i) => (
                   <div key={i} className={s.matchItem} style={{ borderLeftColor: colorForMatch(i) }}>
                     <div className={s.matchHead}>
-                      <span className={s.matchNum} style={{ color: colorForMatch(i) }}>#{i + 1}</span>
+                      <span className={s.matchNum} style={{ color: `color-mix(in srgb, ${colorForMatch(i)} 75%, var(--text))` }}>#{i + 1}</span>
                       <span className={s.matchPos}>인덱스 {m.index} · 길이 {m.length}</span>
                     </div>
                     <code className={s.matchFull}>{m.fullMatch || '(zero-width)'}</code>

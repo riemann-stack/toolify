@@ -196,7 +196,7 @@ export default function CurlClient() {
             )}
             {parsed && (
               <div className={s.summaryRow}>
-                <span className={s.methodBadge} style={{ background: METHOD_COLORS[parsed.method] + '20', color: METHOD_COLORS[parsed.method], borderColor: METHOD_COLORS[parsed.method] }}>
+                <span className={s.methodBadge} style={{ background: `color-mix(in srgb, ${METHOD_COLORS[parsed.method]} 13%, transparent)`, color: METHOD_COLORS[parsed.method], borderColor: METHOD_COLORS[parsed.method] }}>
                   {parsed.method}
                 </span>
                 <code className={s.summaryUrl}>{parsed.url.length > 60 ? parsed.url.slice(0, 60) + '...' : parsed.url}</code>
@@ -267,7 +267,7 @@ export default function CurlClient() {
           {/* METHOD 큰 배지 */}
           <div className={s.card}>
             <span className={s.cardLabel}>HTTP 요청 구조</span>
-            <div className={s.methodBig} style={{ background: METHOD_COLORS[parsed.method] + '20', color: METHOD_COLORS[parsed.method], borderColor: METHOD_COLORS[parsed.method] }}>
+            <div className={s.methodBig} style={{ background: `color-mix(in srgb, ${METHOD_COLORS[parsed.method]} 13%, transparent)`, color: METHOD_COLORS[parsed.method], borderColor: METHOD_COLORS[parsed.method] }}>
               {parsed.method}
             </div>
           </div>
