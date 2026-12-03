@@ -277,7 +277,7 @@ export const categories: Category[] = [
       { href: '/tools/dev/url-encode', icon: '🔗', lineIcon: 'link', name: 'URL 인코더/디코더', desc: 'URL 인코드/디코드 + URL 분해와 쿼리 파라미터 표 편집. UTM·추적 파라미터 일괄 정리.', badge: 'new' },
       { href: '/tools/dev/curl', icon: '🌀', lineIcon: 'terminal-2', name: 'cURL 변환기', desc: 'cURL 명령어를 fetch·axios·Python·Node·Go 5 언어로 즉시 변환. 한국 API 12개 예시.', badge: 'new' },
       { href: '/tools/dev/http-status', icon: '🌐', lineIcon: 'world-www', name: 'HTTP 상태 코드 검색기', desc: 'HTTP 65+ 상태 코드 한국어 설명·발생 시기·해결 힌트. CORS·JWT·Lambda 시나리오.', badge: 'new' },
-      { href: '/tools/dev/network-test', icon: '🌐', lineIcon: 'wifi', name: '인터넷 회선 진단', desc: '핑·지터·실패율·다운로드 + 인터파크·예스24·멜론·KBO 응답으로 티켓팅 적합도 판정.', badge: 'new' },
+      { href: '/tools/dev/network-test', icon: '🌐', lineIcon: 'wifi', name: '인터넷 회선 진단', desc: '핑·지터·요청 실패율로 티켓팅·수강신청에 쓸 회선인지 판정. 다운로드·예매처 연결은 참고로 표시.', badge: 'new' },
       { href: '/tools/dev/token-counter', icon: '🪙', lineIcon: 'sparkles', name: 'AI 토큰 카운터', desc: 'GPT·Claude·Gemini 토큰 수와 컨텍스트 사용량 동시 추정 + 입력·출력 단가 반영 API 비용. 한국어 비효율 인사이트.', badge: 'new' },
       { href: '/tools/dev/llm-vram', icon: '🧠', lineIcon: 'cpu', name: '로컬 LLM VRAM 계산기', desc: 'GGUF 양자화별 가중치 + KV 캐시 + 오버헤드로 필요 VRAM 계산 — Llama·Qwen·Gemma·EXAONE 프리셋 + RTX·Mac 적합 판정.', badge: 'new' },
       { href: '/tools/dev/og-preview', icon: '🖼️', lineIcon: 'photo', name: 'OG 미리보기 시뮬레이터', desc: '카카오톡·페이스북·X·LinkedIn·Slack에서 공유될 때의 카드를 한 화면에. 메타태그 검증 + 코드 생성 + 카카오톡 캐시 가이드.', badge: 'new' },

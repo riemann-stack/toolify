@@ -8,10 +8,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
-const PENDING = new Set([
-  'app/tools/art/vocal-range/VocalRangeClient.tsx',
-  'app/tools/dev/network-test/NetworkTestClient.tsx',
-])
+const PENDING = new Set<string>([])
 
 function walk(d: string, out: string[] = []): string[] {
   for (const e of readdirSync(d, { withFileTypes: true })) {

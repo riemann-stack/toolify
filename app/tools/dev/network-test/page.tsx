@@ -384,32 +384,26 @@ export default function NetworkTestPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/date/server-time" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>⏱️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>실시간 서버 시간</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅·수강신청 정시</div>
             </Link>
             <Link href="/tools/dev/http-status" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🌐</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>HTTP 상태 코드 검색기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>429·503 의미 확인</div>
             </Link>
             <Link href="/tools/dev/curl" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🌀</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>cURL 변환기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>API 요청 디버깅</div>
             </Link>
             <Link href="/tools/dev/url-encode" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔗</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>URL 인코더/디코더</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>UTM·추적 파라미터</div>
             </Link>
             <Link href="/tools/life/pomodoro" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍅</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>뽀모도로 타이머</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>집중 모드</div>
             </Link>
             <Link href="/tools/health/caffeine" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>☕</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>카페인 잔존량 트래커</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>티켓팅 직전 컨디션</div>
             </Link>

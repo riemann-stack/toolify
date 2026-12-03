@@ -357,18 +357,17 @@ export default function VocalRangePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/frequency', icon: '🎵', name: '주파수↔음정 변환기',  desc: 'Hz ↔ 음정·MIDI 번호' },
-              { href: '/tools/art/capo',      icon: '🎸', name: '기타 카포 계산기',     desc: '카포 위치·키 변경' },
-              { href: '/tools/art/chord',     icon: '🎼', name: '코드 구성음',         desc: '코드별 음정 표시' },
-              { href: '/tools/art/scale',     icon: '🎹', name: '스케일 음계 계산기',  desc: '키별 음계·모드 확인' },
-              { href: '/tools/art/tap-tempo', icon: '🥁', name: '탭 템포',             desc: 'BPM 즉시 측정' },
+              { href: '/tools/art/frequency', name: '주파수↔음정 변환기',  desc: 'Hz ↔ 음정·MIDI 번호' },
+              { href: '/tools/art/capo',      name: '기타 카포 계산기',     desc: '카포 위치·키 변경' },
+              { href: '/tools/art/chord',     name: '코드 구성음',         desc: '코드별 음정 표시' },
+              { href: '/tools/art/scale',     name: '스케일 음계 계산기',  desc: '키별 음계·모드 확인' },
+              { href: '/tools/art/tap-tempo', name: '탭 템포',             desc: 'BPM 즉시 측정' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

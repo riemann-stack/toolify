@@ -2,6 +2,7 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import ResultBand from '@/components/ResultBand'
 import { useEffect, useRef, useState } from 'react'
 import s from './network-test.module.css'
 import {
@@ -141,8 +142,9 @@ export default function NetworkTestClient() {
     if (phase !== 'done' || !scrollPendingRef.current) return
     scrollPendingRef.current = false
     if (userScrolledRef.current || Math.abs(window.scrollY - startYRef.current) > 40) return
-    const el = resultRef.current
-    if (!el) return
+    const card = resultRef.current
+    if (!card) return
+    const el = card.closest<HTMLElement>('[data-result-band]') ?? card  // 결과 띠 머리까지 보이게
     const root = getComputedStyle(document.documentElement)
     const topPad = parseFloat(root.scrollPaddingTop) || 0
     const bottomPad = parseFloat(root.getPropertyValue('--bottom-nav-h')) || 0
@@ -264,29 +266,31 @@ export default function NetworkTestClient() {
 
       {/* ─── 응답 점수·판정 ─── */}
       {ok && score && verdict && latGrade && jitGrade && (
-        <div ref={resultRef} className={`${s.overallCard} ui-receipt`}>
-          <div className={s.overallScore}>
-            <div className={s.scoreLabel}>응답 점수</div>
-            <div className={s.scoreNum} data-result-label="응답 점수">
-              <RollingNumber value={String(score.total)} /><span className={s.scoreNumUnit}>점</span>
+        <ResultBand title="측정 결과" live={false}>
+          <div ref={resultRef} className={`${s.overallCard} ui-receipt`}>
+            <div className={s.overallScore}>
+              <div className={s.scoreLabel}>응답 점수</div>
+              <div className={s.scoreNum} data-result-label="응답 점수">
+                <RollingNumber value={String(score.total)} /><span className={s.scoreNumUnit}>점</span>
+              </div>
+              <div className={s.scoreUnit}>100점 만점</div>
             </div>
-            <div className={s.scoreUnit}>100점 만점</div>
-          </div>
-          <div className={s.overallRight}>
-            <p className={`${s.verdict} ${TONE[VERDICT_TONE[verdict.level]]}`}>{verdict.title}</p>
-            <div className={s.badgeRow}>
-              <span className={`${s.badge} ${TONE[latGrade.tone]}`}>응답 {latGrade.label}</span>
-              <span className={`${s.badge} ${TONE[jitGrade.tone]}`}>안정성 {jitGrade.label}</span>
-              {ok.failed > 0 && <span className={`${s.badge} ${s.toneDanger}`}>실패 {ok.failed}/{ok.attempts}</span>}
+            <div className={s.overallRight}>
+              <p className={`${s.verdict} ${TONE[VERDICT_TONE[verdict.level]]}`}>{verdict.title}</p>
+              <div className={s.badgeRow}>
+                <span className={`${s.badge} ${TONE[latGrade.tone]}`}>응답 {latGrade.label}</span>
+                <span className={`${s.badge} ${TONE[jitGrade.tone]}`}>안정성 {jitGrade.label}</span>
+                {ok.failed > 0 && <span className={`${s.badge} ${s.toneDanger}`}>실패 {ok.failed}/{ok.attempts}</span>}
+              </div>
+              {verdict.recs.length > 0 && (
+                <ul className={s.recList}>
+                  {verdict.recs.map((r, i) => <li key={i}>{r}</li>)}
+                </ul>
+              )}
+              <p className={s.scoreNote}>최소 핑·지터·요청 실패 중 가장 약한 항목으로 매깁니다(70점 이상 좋음 · 40~69 보통 · 39 이하 점검). 다운로드 속도는 넣지 않습니다.</p>
             </div>
-            {verdict.recs.length > 0 && (
-              <ul className={s.recList}>
-                {verdict.recs.map((r, i) => <li key={i}>{r}</li>)}
-              </ul>
-            )}
-            <p className={s.scoreNote}>최소 핑·지터·요청 실패 중 가장 약한 항목으로 매깁니다(70점 이상 좋음 · 40~69 보통 · 39 이하 점검). 다운로드 속도는 넣지 않습니다.</p>
           </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* ─── 응답 시간 ─── */}

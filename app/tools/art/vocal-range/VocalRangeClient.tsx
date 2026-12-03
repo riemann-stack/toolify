@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import ResultBand from '@/components/ResultBand'
 import styles from './vocal-range.module.css'
 import { todayStr } from '@/lib/date'
 import {
@@ -664,37 +665,39 @@ export default function VocalRangeClient() {
                   </button>
                 ))}
               </div>
-              <div className={`${styles.hero} ui-receipt`} role="status">
-                <div className={styles.heroLabel}>당신의 음역대</div>
-                <div className={styles.heroRange}>
-                  {lowNote.name}<span className={styles.heroTilde}> ~ </span>{highNote.name}
-                </div>
-                <div className={styles.heroOctaves}>
-                  <RollingNumber value={String(stats.octaves)} /> 옥타브 · <RollingNumber value={String(stats.rangeSemitones)} /> 반음
-                </div>
-                <div className={styles.heroKorean}>
-                  {lowNote.korean} ~ {highNote.korean}
-                </div>
-                {falsettoNote && (
-                  <div className={styles.heroKorean}>가성 최고: {falsettoNote.name} ({falsettoNote.korean})</div>
-                )}
-                {classCandidates.length > 0 ? (
-                  <div className={styles.heroClassWrap}>
-                    <span className={styles.heroClassHead}>가장 가까운 성부</span>
-                    {classCandidates.map(c => (
-                      <span key={c.gender} className={styles.heroClass} style={classColor(c.range.color)}>
-                        {gender ? '' : `${c.gender === 'male' ? '남성' : '여성'}이면 `}{c.range.name}
-                        {c.withFalsetto && <small>가성 포함</small>}
-                      </span>
-                    ))}
-                    {!gender && <div className={styles.heroNote}>성별을 고르면 그 성별 기준 하나로 좁혀 보여 줘요.</div>}
+              <ResultBand title="측정 결과" live={false}>
+                <div className={`${styles.hero} ui-receipt`} role="status">
+                  <div className={styles.heroLabel}>당신의 음역대</div>
+                  <div className={styles.heroRange}>
+                    {lowNote.name}<span className={styles.heroTilde}> ~ </span>{highNote.name}
                   </div>
-                ) : (
-                  <div className={styles.heroNote}>
-                    측정 폭이 5반음 미만이라 성부 분류를 보류해요 — [음역 측정] 탭에서 최저음과 최고음을 모두 재 보세요.
+                  <div className={styles.heroOctaves}>
+                    <RollingNumber value={String(stats.octaves)} /> 옥타브 · <RollingNumber value={String(stats.rangeSemitones)} /> 반음
                   </div>
-                )}
-              </div>
+                  <div className={styles.heroKorean}>
+                    {lowNote.korean} ~ {highNote.korean}
+                  </div>
+                  {falsettoNote && (
+                    <div className={styles.heroKorean}>가성 최고: {falsettoNote.name} ({falsettoNote.korean})</div>
+                  )}
+                  {classCandidates.length > 0 ? (
+                    <div className={styles.heroClassWrap}>
+                      <span className={styles.heroClassHead}>가장 가까운 성부</span>
+                      {classCandidates.map(c => (
+                        <span key={c.gender} className={styles.heroClass} style={classColor(c.range.color)}>
+                          {gender ? '' : `${c.gender === 'male' ? '남성' : '여성'}이면 `}{c.range.name}
+                          {c.withFalsetto && <small>가성 포함</small>}
+                        </span>
+                      ))}
+                      {!gender && <div className={styles.heroNote}>성별을 고르면 그 성별 기준 하나로 좁혀 보여 줘요.</div>}
+                    </div>
+                  ) : (
+                    <div className={styles.heroNote}>
+                      측정 폭이 5반음 미만이라 성부 분류를 보류해요 — [음역 측정] 탭에서 최저음과 최고음을 모두 재 보세요.
+                    </div>
+                  )}
+                </div>
+              </ResultBand>
 
               {/* 피아노 건반 */}
               <div className={styles.card}>
