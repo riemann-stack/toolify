@@ -6,7 +6,8 @@
      (astronomy-engine 2.1.19로 합삭·중기를 계산해 만든 달력과 대조 — 1912~2049 UTC+9, 1900~1911 UTC+8에서 불일치 0, 2026-12-03).
    ─ 중국 음력과 섞지 않는다: 흔히 쓰는 중국력 표(solarlunar 2.0.7 lunarInfo)와 62개 연도에서 값이 다르다.
      양력 날짜가 갈리는 명절은 KR_CN_HOLIDAY_DIFF, 윤달이 갈리는 해는 KR_CN_LEAP_DIFF.
-   ─ 상한 2049: KASI 음양력 자료가 2050년 중반까지라 온전한 마지막 음력 해까지만 둔다(음력 2049년 12월 = 양력 2050년 1월).
+   ─ 상한 2049: 바탕 자료(korean-lunar-calendar 0.4.0 KOREAN_SOLAR_MAX_VALUE 20501231 · KOREAN_LUNAR_MAX_VALUE 20501118)가
+     음력 2050년 11월에서 끝나 온전한 마지막 음력 해인 2049년까지만 둔다(음력 2049년 12월 = 양력 2050년 1월).
    ─ 날짜 계산은 모두 UTC 자정 기준 일수라 기기 시간대·서머타임과 무관하다.
    ─ 쓰는 곳: app/tools/date/lunar(변환기·가이드 표·FAQ 문구), app/tools/life/zodiac(설날 표). */
 
