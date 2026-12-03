@@ -242,114 +242,120 @@ export default function ServingClient() {
       {/* ══════════ TAB 1: 재료별 분량 ══════════ */}
       {tab === 'serving' && (
         <>
-          {/* 식이 제한 (필터) */}
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>식이 제한 (선택 · 자동 필터)</label>
-            <div className={styles.dietaryRow}>
-              {(Object.keys(DIETARY_LABEL) as DietaryFlag[]).map((f) => (
-                <button key={f} type="button" role="checkbox" aria-checked={dietary.includes(f)}
-                  className={`${styles.dietaryChip} ${dietary.includes(f) ? styles.dietaryChipActive : ''}`}
-                  onClick={() => toggleDietary(f)}>
-                  {DIETARY_LABEL[f]}
-                </button>
-              ))}
+          {/* 입력 카드 한 장 — 식이 제한(한 줄) → 재료 선택(검색 + 분류 접기, 한 줄 칩) → 인원 → 식사 조건(이름표 왼쪽 줄) */}
+          <div className={`${styles.card} ${styles.inCard}`}>
+            <div className={styles.lineGrid}>
+              <span className={styles.lineLabel} id="serving-lbl-diet">식이 제한</span>
+              <div className={styles.dietaryRow} role="group" aria-labelledby="serving-lbl-diet">
+                {(Object.keys(DIETARY_LABEL) as DietaryFlag[]).map((f) => (
+                  <button key={f} type="button" role="checkbox" aria-checked={dietary.includes(f)}
+                    aria-label={DIETARY_LABEL[f]} title={DIETARY_LABEL[f]}
+                    className={`${styles.dietaryChip} ${dietary.includes(f) ? styles.dietaryChipActive : ''}`}
+                    onClick={() => toggleDietary(f)}>
+                    {DIETARY_LABEL[f].split(' (')[0]}
+                  </button>
+                ))}
+              </div>
             </div>
             {dietary.length > 0 && (
               <p className={styles.dietaryHint}>
-                해당 식이 제한에 맞지 않는 재료는 자동으로 숨겨집니다. 알레르기 진단·정확한 영양 상담은 의사·영양사 영역.
+                {dietary.map((d) => DIETARY_LABEL[d]).join(' · ')} — 해당 식이 제한에 맞지 않는 재료는 자동으로 숨겨집니다. 알레르기 진단·정확한 영양 상담은 의사·영양사 영역.
               </p>
             )}
-          </div>
 
-          {/* 재료 선택 — accordion + 검색 */}
-          <div className={styles.card}>
-            <label className={styles.cardLabel} htmlFor="serving-f1">재료 선택 (복수 선택)</label>
-            <input id="serving-f1" type="text" className={styles.searchInput}
-              placeholder="재료 검색 (예: 삼겹살, 파스타)…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            {visibleByCategory.map(({ cat, items }) => {
-              const isOpen = !!search || openCats.has(cat)  // 검색 시 모두 펼침
-              return (
-                <div key={cat} className={styles.catGroup}>
-                  <button type="button" className={styles.catHeader}
-                    onClick={() => toggleCat(cat)} aria-expanded={isOpen}>
-                    <span className={styles.catLabel}>{CAT_LABEL[cat]} ({items.length})</span>
-                    <span className={styles.catChevron}>{isOpen ? '▲' : '▼'}</span>
-                  </button>
-                  {isOpen && (
-                    <div className={styles.ingGrid}>
-                      {items.map((it) => {
-                        const active = selected.includes(it.key)
-                        const num = active ? selected.indexOf(it.key) + 1 : 0
-                        return (
-                          <button key={it.key} type="button" aria-pressed={active}
-                            className={`${styles.ingBtn} ${active ? styles.ingActive : ''}`}
-                            onClick={() => toggle(it.key)}>
-                            <span className={styles.ingName}>{it.name}</span>
-                            {active && selected.length > 1 && (
-                              <span className={styles.ingBadge}>{num}</span>
-                            )}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-            {selected.length > 1 && (
-              <p className={styles.cardSub}>
-                ✓ {selectedItems.length}종 선택 — 합산 장보기 목록은 <strong>장보기 목록</strong> 탭에서.
-              </p>
-            )}
-          </div>
+            {/* 재료 선택 — accordion + 검색 */}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <label className={styles.secLabel} htmlFor="serving-f1">재료 선택</label>
+                <span className={styles.secHint}>복수 선택</span>
+              </div>
+              <input id="serving-f1" type="text" className={styles.searchInput}
+                placeholder="재료 검색 (예: 삼겹살, 파스타)…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {visibleByCategory.map(({ cat, items }) => {
+                const isOpen = !!search || openCats.has(cat)  // 검색 시 모두 펼침
+                return (
+                  <div key={cat} className={styles.catGroup}>
+                    <button type="button" className={styles.catHeader}
+                      onClick={() => toggleCat(cat)} aria-expanded={isOpen}>
+                      <span className={styles.catLabel}>{CAT_LABEL[cat]} ({items.length})</span>
+                      <span className={styles.catChevron}>{isOpen ? '▲' : '▼'}</span>
+                    </button>
+                    {isOpen && (
+                      <div className={styles.ingGrid}>
+                        {items.map((it) => {
+                          const active = selected.includes(it.key)
+                          const num = active ? selected.indexOf(it.key) + 1 : 0
+                          return (
+                            <button key={it.key} type="button" aria-pressed={active}
+                              className={`${styles.ingBtn} ${active ? styles.ingActive : ''}`}
+                              onClick={() => toggle(it.key)}>
+                              <span className={styles.ingName}>{it.name}</span>
+                              {active && selected.length > 1 && (
+                                <span className={styles.ingBadge}>{num}</span>
+                              )}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+              {selected.length > 1 && (
+                <p className={styles.cardSub}>
+                  ✓ {selectedItems.length}종 선택 — 합산 장보기 목록은 <strong>장보기 목록</strong> 탭에서.
+                </p>
+              )}
+            </div>
 
-          {/* 인원 + 가족 자동 적용 */}
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>인원</label>
-            {family.length > 0 && (
-              <label className={styles.useFamilyRow}>
-                <input type="checkbox" checked={useFamily} onChange={(e) => setUseFamily(e.target.checked)} />
-                <span>저장된 가족 구성 적용 ({family.length}명 → 실질 {familyToEffectivePeople(family).toFixed(1)}인분)</span>
-              </label>
-            )}
-            {!useFamily && (
-              <>
-                <div className={styles.peopleRow}>
-                  <button type="button" className={styles.stepBtn}
-                    onClick={() => setPeople((p) => Math.max(1, p - 1))} disabled={people <= 1}>−</button>
-                  <input type="number" inputMode="numeric"
-                    className={styles.peopleInput}
-                    aria-label="인원 (명)"
-                    min={1} max={20} value={peopleDraft ?? people}
-                    onChange={(e) => {
-                      setPeopleDraft(e.target.value)
-                      const v = parseInt(e.target.value, 10)
-                      if (!isNaN(v)) setPeople(Math.max(1, Math.min(20, v)))
-                    }}
-                    onBlur={() => setPeopleDraft(null)} />
-                  <span className={styles.peopleUnit}>명</span>
-                  <button type="button" className={styles.stepBtn}
-                    onClick={() => setPeople((p) => Math.min(20, p + 1))} disabled={people >= 20}>+</button>
-                </div>
-                <div className={styles.quickRow}>
-                  {[1, 2, 3, 4, 6].map((n) => (
-                    <button key={n} type="button" aria-pressed={people === n}
-                      className={`${styles.quickBtn} ${people === n ? styles.quickActive : ''}`}
-                      onClick={() => setPeople(n)}>{n}인</button>
-                  ))}
-                </div>
-
-                <div style={{ marginTop: 14 }}>
-                  <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>연령 구성</div>
-                  <div className={styles.condRow}>
-                    {(['adultOnly', 'adultChild', 'childOnly'] as AgeGroup[]).map((g) => (
-                      <button key={g} type="button" aria-pressed={ageGroup === g}
-                        className={`${styles.condBtn} ${ageGroup === g ? styles.condActive : ''}`}
-                        onClick={() => setAgeGroup(g)}>{AGE_LABEL[g]}</button>
+            {/* 인원 + 가족 자동 적용 */}
+            <div className={styles.sec}>
+              <span className={styles.secLabel}>인원</span>
+              {family.length > 0 && (
+                <label className={styles.useFamilyRow}>
+                  <input type="checkbox" checked={useFamily} onChange={(e) => setUseFamily(e.target.checked)} />
+                  <span>저장된 가족 구성 적용 ({family.length}명 → 실질 {familyToEffectivePeople(family).toFixed(1)}인분)</span>
+                </label>
+              )}
+              {!useFamily && (
+                <>
+                  <div className={styles.peopleRow}>
+                    <button type="button" className={styles.stepBtn}
+                      onClick={() => setPeople((p) => Math.max(1, p - 1))} disabled={people <= 1}>−</button>
+                    <input type="number" inputMode="numeric"
+                      className={styles.peopleInput}
+                      aria-label="인원 (명)"
+                      min={1} max={20} value={peopleDraft ?? people}
+                      onChange={(e) => {
+                        setPeopleDraft(e.target.value)
+                        const v = parseInt(e.target.value, 10)
+                        if (!isNaN(v)) setPeople(Math.max(1, Math.min(20, v)))
+                      }}
+                      onBlur={() => setPeopleDraft(null)} />
+                    <span className={styles.peopleUnit}>명</span>
+                    <button type="button" className={styles.stepBtn}
+                      onClick={() => setPeople((p) => Math.min(20, p + 1))} disabled={people >= 20}>+</button>
+                  </div>
+                  <div className={styles.quickRow}>
+                    {[1, 2, 3, 4, 6].map((n) => (
+                      <button key={n} type="button" aria-pressed={people === n}
+                        className={`${styles.quickBtn} ${people === n ? styles.quickActive : ''}`}
+                        onClick={() => setPeople(n)}>{n}인</button>
                     ))}
+                  </div>
+
+                  <div className={`${styles.lineGrid} ${styles.ageLine}`}>
+                    <span className={styles.lineLabel} id="serving-lbl-age">연령 구성</span>
+                    <div className={`${styles.chipRow} ${styles.tightRow}`} role="group" aria-labelledby="serving-lbl-age">
+                      {(['adultOnly', 'adultChild', 'childOnly'] as AgeGroup[]).map((g) => (
+                        <button key={g} type="button" aria-pressed={ageGroup === g}
+                          className={`${styles.condBtn} ${ageGroup === g ? styles.condActive : ''}`}
+                          onClick={() => setAgeGroup(g)}>{AGE_LABEL[g]}</button>
+                      ))}
+                    </div>
                   </div>
                   {ageGroup === 'adultChild' && (
                     <div className={styles.subRow}>
@@ -371,60 +377,56 @@ export default function ServingClient() {
                       기본 모드의 아이는 평균 계수(약 0.6)로 계산합니다. 영아·유아·초등·중·고생 등 <strong>연령별 정확 계산</strong>은 위 <strong>내 가족</strong> 탭을 이용하세요.
                     </p>
                   )}
-                </div>
-              </>
-            )}
-          </div>
+                </>
+              )}
+            </div>
 
-          {/* 식사 조건 */}
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>식사 조건</label>
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>식사 유형</div>
-              <div className={styles.condRow}>
+            {/* 식사 조건 — 이름표 왼쪽 + 고르기 한 줄(식사 유형은 2×2) */}
+            <div className={`${styles.sec} ${styles.lineGrid}`}>
+              <span className={styles.lineLabel} id="serving-lbl-meal">식사 유형</span>
+              <div className={`${styles.chipRow} ${styles.mealGrid}`} role="group" aria-labelledby="serving-lbl-meal">
                 {(['main', 'side', 'snack', 'light'] as MealType[]).map((m) => (
                   <button key={m} type="button" aria-pressed={mealType === m}
                     className={`${styles.condBtn} ${mealType === m ? styles.condActive : ''}`}
                     onClick={() => setMealType(m)}>{MEAL_LABEL[m]}</button>
                 ))}
               </div>
-            </div>
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>식사량</div>
-              <div className={styles.condRow}>
+
+              <span className={styles.lineLabel} id="serving-lbl-appetite">식사량</span>
+              <div className={`${styles.chipRow} ${styles.tightRow}`} role="group" aria-labelledby="serving-lbl-appetite">
                 {(['small', 'normal', 'large'] as Appetite[]).map((a) => (
                   <button key={a} type="button" aria-pressed={appetite === a}
                     className={`${styles.condBtn} ${appetite === a ? styles.condActive : ''}`}
-                    onClick={() => setAppetite(a)}>{APPETITE_LABEL[a]}</button>
+                    onClick={() => setAppetite(a)}>{APPETITE_LABEL[a].replace(/[()]/g, '')}</button>
                 ))}
               </div>
-            </div>
-            <div style={{ marginBottom: availableVariants.length > 0 ? 14 : 0 }}>
-              <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>탄수화물(밥/면) 포함</div>
-              <div className={styles.condRow}>
+
+              <span className={styles.lineLabel} id="serving-lbl-carb">탄수화물</span>
+              <div className={styles.chipRow} role="group" aria-labelledby="serving-lbl-carb">
                 <button type="button" aria-pressed={carb === 'yes'}
                   className={`${styles.condBtn} ${carb === 'yes' ? styles.condActive : ''}`}
-                  onClick={() => setCarb('yes')}>포함</button>
+                  onClick={() => setCarb('yes')}>포함 (밥/면)</button>
                 <button type="button" aria-pressed={carb === 'no'}
                   className={`${styles.condBtn} ${carb === 'no' ? styles.condActive : ''}`}
                   onClick={() => setCarb('no')}>없음</button>
               </div>
+
+              {availableVariants.length > 0 && (
+                <>
+                  <span className={styles.lineLabel} id="serving-lbl-variant">조리 방식</span>
+                  <div className={`${styles.chipRow} ${styles.variantRow}`} role="group" aria-labelledby="serving-lbl-variant">
+                    <button type="button" aria-pressed={variant === null}
+                      className={`${styles.condBtn} ${variant === null ? styles.condActive : ''}`}
+                      onClick={() => setVariant(null)}>자동</button>
+                    {availableVariants.map((v) => (
+                      <button key={v} type="button" aria-pressed={variant === v}
+                        className={`${styles.condBtn} ${variant === v ? styles.condActive : ''}`}
+                        onClick={() => setVariant(v)}>{v}</button>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
-            {availableVariants.length > 0 && (
-              <div>
-                <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 8 }}>조리 방식 (선택)</div>
-                <div className={styles.condRow}>
-                  <button type="button" aria-pressed={variant === null}
-                    className={`${styles.condBtn} ${variant === null ? styles.condActive : ''}`}
-                    onClick={() => setVariant(null)}>자동</button>
-                  {availableVariants.map((v) => (
-                    <button key={v} type="button" aria-pressed={variant === v}
-                      className={`${styles.condBtn} ${variant === v ? styles.condActive : ''}`}
-                      onClick={() => setVariant(v)}>{v}</button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* 결과 */}
@@ -515,6 +517,7 @@ export default function ServingClient() {
             <>
               <div className={styles.card}>
                 <label className={styles.cardLabel}>냉장고 보유 (선택 — 사야 할 양에서 자동 차감)</label>
+                <div className="tableScroll">
                 <table className={styles.fridgeTable}>
                   <thead>
                     <tr>
@@ -532,7 +535,7 @@ export default function ServingClient() {
                         <tr key={item.key}>
                           <td className={styles.fridgeName}>{item.name}</td>
                           <td className={styles.fridgeNeed}>{calc.min}~{calc.max}{u}</td>
-                          <td>
+                          <td className={styles.fridgeHave}>
                             <input type="number" inputMode="numeric" min={0} max={9999}
                               className={styles.fridgeInput}
                               aria-label={`${item.name} 보유량 (${u})`}
@@ -550,6 +553,7 @@ export default function ServingClient() {
                     })}
                   </tbody>
                 </table>
+                </div>
               </div>
 
               <div className={styles.shopCard}>

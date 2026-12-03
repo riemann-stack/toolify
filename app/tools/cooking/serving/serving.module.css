@@ -9,6 +9,7 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 540px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: block;
   font-size: 13px;
@@ -24,72 +25,87 @@
   margin-top: 10px;
 }
 
-/* ── CATEGORY SECTION ── */
-.catGroup { margin-bottom: 14px; }
-.catGroup:last-child { margin-bottom: 0; }
+/* 입력 카드 한 장 — 구역은 1px 구분선, 이름표는 작은 글자(커피 브루잉과 같은 모양) */
+.inCard { padding: 18px 20px; }
+@media (max-width: 540px) { .inCard { padding: 16px 14px; } }
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.secHead .secLabel { margin-bottom: 0; }
+.secHint { font-size: 13px; color: var(--muted); white-space: nowrap; }
+/* 이름표 왼쪽 + 고르기 오른쪽 한 줄 */
+.lineGrid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+.lineLabel { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.chipRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+/* 식사 유형 4개는 휴대폰에서 2×2('곁들임 / 사이드'가 한 줄에 들어가게), 600px부터 한 줄(와이드 880 페이지, 1320 아래는 레일 없음) */
+.mealGrid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 600px) { .mealGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 조리 방식 — 고른 재료에 따라 2~7개, 좁으면 다음 줄로 */
+.variantRow { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+.ageLine { margin-top: 12px; }
+/* 세 칸 줄(연령 구성·식사량) — 360px 한 칸 약 76px, 고른 칸 굵게 700에서도 한 줄 */
+@media (max-width: 400px) { .tightRow .condBtn { font-size: 14px; } }
+
+/* ── CATEGORY SECTION ── 분류 머리 한 줄(누르면 접기·펴기) + 한 줄 칩 */
+.catGroup { border-top: 1px solid var(--divider); }
 .catLabel {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
 }
 
-/* ── INGREDIENT GRID ── */
+/* ── INGREDIENT CHIPS ── 이름 길이대로 한 줄 칩(이름이 두 줄로 꺾이지 않게), 40px + 위아래 2px 누름 영역 */
 .ingGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-}
-@media (max-width: 560px) {
-  .ingGrid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 400px) {
-  .ingGrid { grid-template-columns: repeat(2, 1fr); }
+  padding: 2px 0 12px;
 }
 .ingBtn {
   position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 6px;
-  min-height: 72px;
+  border-radius: var(--radius-s);
+  padding: 6px 12px;
+  min-height: 40px;
+  min-width: 56px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
   cursor: pointer;
   transition: all 0.15s;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+}
+.ingBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .ingBtn:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 }
 .ingEmoji { font-size: 22px; line-height: 1; }
 .ingName {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
   font-weight: 500;
   text-align: center;
   line-height: 1.25;
+  white-space: nowrap;
 }
 .ingActive {
   background: var(--accent);
   border-color: var(--accent);
 }
-.ingActive .ingName { color: #ffffff; font-weight: 700; }
+.ingActive .ingName { color: var(--gray-0); font-weight: 700; }
+/* 고른 순서 — 칩 글자와 겹치지 않게 오른쪽 위 모서리에 */
 .ingBadge {
   position: absolute;
-  top: 4px; right: 4px;
-  width: 16px; height: 16px;
+  top: -6px; right: -6px;
+  z-index: 1;
+  width: 18px; height: 18px;
   background: var(--bg2);
-  color: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
   border-radius: 50%;
   font-size: 13px;
+  line-height: 1;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700;
 }
@@ -99,7 +115,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 .stepBtn {
   width: 40px; height: 40px;
@@ -144,12 +160,14 @@
   flex-wrap: wrap;
 }
 .quickBtn {
+  position: relative;
   flex: 1;
   min-width: 48px;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 8px 12px;
+  padding: 6px 12px;
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
@@ -166,26 +184,24 @@
   font-weight: 700;
 }
 
-/* ── CONDITION BUTTONS ── */
-.condRow {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+/* ── CONDITION CHIPS ── 한 줄(.chipRow 칸 나눔), 40px + 위아래 2px 누름 영역 */
 .condBtn {
-  flex: 1;
-  min-width: 90px;
+  position: relative;
+  min-width: 0;
+  min-height: 40px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 8px;
+  border-radius: var(--radius-s);
+  padding: 6px 2px;
   font-size: 15px;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
   transition: all 0.15s;
   text-align: center;
-}@media (hover: hover) {
+  white-space: nowrap;
+}
+.condBtn::after, .quickBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .condBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .condActive {
@@ -235,6 +251,7 @@
   padding: 22px 24px;
   animation: fadeUp 0.3s ease;
 }
+@media (max-width: 540px) { .result { padding: 18px 14px; } }
 .resultHead {
   display: flex;
   align-items: center;
@@ -482,15 +499,14 @@
   border-radius: var(--radius-m);
   padding: 6px;
 }
-.tabs3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 480px) {
-  .tabs3 { grid-template-columns: 1fr; }
-}
+/* 세 탭 한 줄 — 가장 긴 '재료별 분량'·'장보기 목록'도 360px 한 칸(약 100px)에 들어간다 */
+.tabs3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tab {
   background: transparent;
   border: none;
   border-radius: var(--radius-s);
-  padding: 12px 8px;
+  padding: 10px 4px;
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 600;
   color: var(--muted);
@@ -505,20 +521,23 @@
 /* 식이 제한 칩 */
 .dietaryRow { display: flex; gap: 6px; flex-wrap: wrap; }
 .dietaryChip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 8px 14px;
+  padding: 6px 14px;
   font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
-}@media (hover: hover) {
+  min-height: 40px;
+  white-space: nowrap;
+}
+.dietaryChip::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .dietaryChip:hover { border-color: var(--accent); color: var(--text); }
 }
 .dietaryChipActive {
@@ -555,9 +574,10 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  min-height: 44px;
   background: transparent;
   border: none;
-  padding: 8px 4px;
+  padding: 4px 2px;
   cursor: pointer;
   font-family: var(--font-sans);
   color: var(--text);
@@ -623,6 +643,13 @@
   color: var(--accent);
 }
 .fridgeEnough { color: var(--emerald-600); }
+/* 휴대폰 360px에서 네 칸이 카드 밖으로 나가지 않게 — 숫자 칸은 한 줄, 보유 칸은 입력 + 단위 한 줄(넘치면 표만 가로 스크롤) */
+.fridgeTable th, .fridgeNeed, .fridgeFinal, .fridgeHave { white-space: nowrap; }
+@media (max-width: 540px) {
+  .fridgeTable { font-size: 14px; }
+  .fridgeTable th, .fridgeTable td { padding: 8px 6px; }
+  .fridgeInput { width: 52px; }
+}
 .fridgeInput {
   width: 60px;
   height: 32px;
