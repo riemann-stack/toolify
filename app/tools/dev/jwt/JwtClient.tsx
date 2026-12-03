@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import s from '../dev.module.css'
+import j from './jwt.module.css'
 
 // ─────────────────────────────────────────────
 // Base64URL 디코드
@@ -290,21 +291,15 @@ export default function JwtClient() {
   }
 
   return (
-    <div className={s.wrap}>
-      {/* 보안 고지 */}
-      <div style={{
-        background: 'color-mix(in srgb, var(--cyan-600) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent)', borderRadius: 'var(--radius-m)',
-        padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.75,
-      }}>
-        <strong style={{ color: 'var(--cyan-600)' }}>서명을 검증하지 않습니다.</strong> 토큰의 진위는 서버에서 비밀키로 검증해야 합니다.
-        입력값은 브라우저에서만 처리되어 서버로 전송되지 않습니다.
-      </div>
-
+    <div className={`${s.wrap} ${j.root}`}>
       {/* 입력 */}
-      <div className={s.card}>
+      <div className={`${s.card} ${j.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel} htmlFor="jwt-input">JWT 붙여넣기</label>
-          {token && <button className={s.clearBtn} onClick={() => updateToken('')} type="button">지우기</button>}
+          <div className={j.topBtns}>
+            <button className={s.subActionBtn} onClick={() => updateToken(SAMPLE_JWT)} type="button">샘플 JWT 넣기</button>
+            {token && <button className={s.clearBtn} onClick={() => updateToken('')} type="button">지우기</button>}
+          </div>
         </div>
         <textarea
           id="jwt-input"
@@ -315,9 +310,6 @@ export default function JwtClient() {
           spellCheck={false}
           style={{ minHeight: 120, fontSize: 16 }}
         />
-        <div className={s.subActionRow} style={{ marginTop: 10 }}>
-          <button className={s.subActionBtn} onClick={() => updateToken(SAMPLE_JWT)} type="button">샘플 JWT 넣기</button>
-        </div>
       </div>
 
       {/* 결과 */}
@@ -338,7 +330,7 @@ export default function JwtClient() {
             )}
 
             {/* HEADER */}
-            <div className={`${s.card}`} style={{ borderLeft: '3px solid var(--red-600)' }}>
+            <div className={`${s.card} ${j.card}`} style={{ borderLeft: '3px solid var(--red-600)' }}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel} style={{ color: 'var(--red-600)' }}>① Header — 알고리즘·타입</label>
                 {result.header.ok && (
@@ -355,7 +347,7 @@ export default function JwtClient() {
             </div>
 
             {/* PAYLOAD */}
-            <div className={`${s.card}`} style={{ borderLeft: '3px solid var(--accent)' }}>
+            <div className={`${s.card} ${j.card}`} style={{ borderLeft: '3px solid var(--accent)' }}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel} style={{ color: 'var(--accent)' }}>② Payload — 클레임</label>
                 {result.payload.ok && (
@@ -372,7 +364,7 @@ export default function JwtClient() {
             </div>
 
             {/* SIGNATURE */}
-            <div className={`${s.card}`} style={{ borderLeft: '3px solid var(--cyan-600)' }}>
+            <div className={`${s.card} ${j.card}`} style={{ borderLeft: '3px solid var(--cyan-600)' }}>
               <div className={s.cardTop}>
                 <label className={s.cardLabel} style={{ color: 'var(--cyan-600)' }}>③ Signature — 서명 (검증 안 함)</label>
               </div>
@@ -392,8 +384,22 @@ export default function JwtClient() {
           </div>
         )}
       </div>
+
+      {/* 보안 고지 — 결과 아래(비었을 때는 입력 카드 바로 아래) */}
+      <div className={j.notice}>
+        <strong>서명을 검증하지 않습니다.</strong> 토큰의 진위는 서버에서 비밀키로 검증해야 합니다.
+        입력값은 브라우저에서만 처리되어 서버로 전송되지 않습니다.
+      </div>
     </div>
   )
+}
+
+/* 'YYYY. MM. DD. HH:MM:SS (KST)' — 날짜와 시각 사이에서만 줄을 바꾼다(좁은 칸에서 '12:13:' · '20 (KST)'처럼 시각 중간이 꺾이던 것).
+   글자는 그대로(덩어리 사이 공백 하나) */
+function NoBreak({ text }: { text: string }) {
+  const m = text.match(/^(.*\d\.)\s(\d{1,2}:\d{2}:\d{2}.*)$/)
+  if (!m) return <span className={j.nb}>{text}</span>
+  return <><span className={j.nb}>{m[1]}</span>{' '}<span className={j.nb}>{m[2]}</span></>
 }
 
 // ─────────────────────────────────────────────
@@ -408,11 +414,12 @@ function ExpBadge({ status }: { status: ExpStatus }) {
     notyet:  { bg: 'color-mix(in srgb, var(--warning) 10%, transparent)', bd: 'color-mix(in srgb, var(--warning) 40%, transparent)', fg: 'var(--warning)', title: '아직 사용 전 (nbf 이전)' },
   } as const
   const c = styleMap[status.kind]
-  let detail = ''
-  if (status.kind === 'valid') detail = `만료까지 ${status.remain} 남음 · ${status.kst}`
-  else if (status.kind === 'soon') detail = `만료까지 ${status.remain} 남음 · ${status.kst}`
-  else if (status.kind === 'expired') detail = `${status.ago} 전에 만료됨 · ${status.kst}`
-  else if (status.kind === 'notyet') detail = `${status.wait} 뒤부터 사용 가능 · ${status.kst}${status.expKst ? ` · 만료 ${status.expKst}` : ''}`
+  // ' · '로 잇는 덩어리 — 덩어리 사이에서만 줄을 바꾼다(글자는 예전 한 문자열과 같다)
+  let parts: string[] = []
+  if (status.kind === 'valid') parts = [`만료까지 ${status.remain} 남음`, status.kst]
+  else if (status.kind === 'soon') parts = [`만료까지 ${status.remain} 남음`, status.kst]
+  else if (status.kind === 'expired') parts = [`${status.ago} 전에 만료됨`, status.kst]
+  else if (status.kind === 'notyet') parts = [`${status.wait} 뒤부터 사용 가능`, status.kst, ...(status.expKst ? [`만료 ${status.expKst}`] : [])]
   return (
     <div style={{
       background: c.bg, border: `1px solid ${c.bd}`, borderRadius: 'var(--radius-m)',
@@ -420,7 +427,9 @@ function ExpBadge({ status }: { status: ExpStatus }) {
     }}>
       <div>
         <p style={{ fontSize: 15, fontWeight: 700, color: c.fg, marginBottom: 2 }}>{c.title}</p>
-        <p style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{detail}</p>
+        <p style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
+          {parts.map((t, i) => <Fragment key={i}>{i > 0 && ' · '}<NoBreak text={t} /></Fragment>)}
+        </p>
       </div>
     </div>
   )
@@ -434,30 +443,31 @@ function ClaimTable({ rows, accent }: { rows: ClaimRow[]; accent: string }) {
     return <p style={{ fontSize: 15, color: 'var(--muted)' }}>클레임이 없습니다.</p>
   }
   return (
-    <div style={{ overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, minWidth: 440 }}>
-        <thead>
-          <tr style={{ borderBottom: '1px solid var(--border)' }}>
+    <div className={j.tableWrap}>
+      {/* role은 좁은 화면에서 줄(tr)을 그리드로 바꿔도 표로 읽히게 하려는 것 */}
+      <table className={j.claimTable} role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             {['키', '값', '의미'].map((h, i) => (
-              <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{h}</th>
+              <th scope="col" role="columnheader" key={i}>{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((r, i) => (
-            <tr key={i} style={{ borderBottom: '1px solid var(--border)', verticalAlign: 'top' }}>
-              <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: accent, fontWeight: 700, whiteSpace: 'nowrap' }}>{r.key}</td>
-              <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--text)', wordBreak: 'break-all' }}>
+            <tr key={i} role="row">
+              <td role="cell" className={j.keyCell} style={{ color: accent }}>{r.key}</td>
+              <td role="cell" className={j.valCell}>
                 {r.display}
                 {r.isTime && r.kst && (
-                  <span style={{ display: 'block', marginTop: 4, color: 'var(--cyan-600)', fontSize: 14 }}>
-                    {r.kst}
-                    {r.msHint && <span style={{ color: 'var(--amber-600)', marginLeft: 6 }}>· 13자리(밀리초 추정)</span>}
+                  <span className={j.kst}>
+                    <NoBreak text={r.kst} />
+                    {r.msHint && <>{' '}<span className={j.msHint}>· 13자리(밀리초 추정)</span></>}
                   </span>
                 )}
               </td>
-              <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.6 }}>
-                {r.label ? <><strong style={{ color: 'var(--text)', fontWeight: 600 }}>{r.label}</strong><br />{r.desc}</> : <span style={{ color: 'var(--muted)' }}>—</span>}
+              <td role="cell" className={r.label ? j.meanCell : `${j.meanCell} ${j.meanNone}`}>
+                {r.label ? <><strong>{r.label}</strong><br />{r.desc}</> : <span>—</span>}
               </td>
             </tr>
           ))}

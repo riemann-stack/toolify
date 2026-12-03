@@ -1,0 +1,68 @@
+/* JWT 디코더 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치.
+   .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   .root는 컨테이너 — 좁은 레일이 붙는 867px에서도 도구 폭으로 표 모양을 고른다. */
+.root { container-type: inline-size; }
+
+/* 휴대폰 카드 안쪽 여백 */
+@media (max-width: 520px) {
+  .root .card { padding: 16px 14px; }
+}
+
+/* 입력 카드 머리 — 이름 | 샘플·지우기(입력칸 아래 따로 한 줄이던 샘플 버튼) */
+.topBtns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.topBtns > button { white-space: nowrap; }
+
+/* 서명 검증·전송 안내 — 결과 아래(입력칸 위 세 줄 상자가 입력을 밀던 것). 모양은 그대로 */
+.notice {
+  background: color-mix(in srgb, var(--cyan-600) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
+  border-radius: var(--radius-m);
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.75;
+}
+.notice strong { color: var(--cyan-600); }
+
+/* 날짜·시각 덩어리 — 덩어리 사이에서만 줄을 바꾼다('12:13:' · '20 (KST)'처럼 시각 중간이 꺾이던 것) */
+.nb { white-space: nowrap; }
+
+/* 클레임 표 — 넓으면 키 · 값 · 의미 세 칸 */
+.tableWrap { overflow-x: auto; }
+.claimTable { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 440px; }
+.claimTable thead tr { border-bottom: 1px solid var(--border); }
+.claimTable th { padding: 8px 10px; text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; }
+.claimTable tbody tr { border-bottom: 1px solid var(--border); vertical-align: top; }
+.claimTable td { padding: 8px 10px; }
+.keyCell { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.valCell { font-family: var(--font-mono); color: var(--text); word-break: break-all; }
+.kst { display: block; margin-top: 4px; color: var(--cyan-600); font-size: 14px; word-break: normal; }
+/* 밀리초 추정 표시 — 통째로 다음 줄로('13자리(밀리초' · '추정)'으로 꺾이던 것) */
+.msHint { color: var(--amber-600); white-space: nowrap; }
+.meanCell { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.meanCell strong { color: var(--text); font-weight: 600; }
+
+/* 좁으면 클레임 하나를 한 덩어리로 — 키 | 값, 그 아래 의미(표가 카드보다 넓어 '의미' 칸이 잘려 옆으로 넘겨야 보이던 것).
+   표 의미는 요소의 role로 지킨다(표 요소의 display를 바꾸면 일부 브라우저가 표로 읽지 않는다) */
+@container (max-width: 480px) {
+  .claimTable { min-width: 0; }
+  .claimTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .claimTable tbody tr {
+    display: grid;
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 10px 0;
+  }
+  .claimTable td { padding: 0; }
+  .keyCell { min-width: 40px; white-space: normal; overflow-wrap: anywhere; }
+  .meanCell { grid-column: 2; }
+  .meanNone { display: none; }
+}
