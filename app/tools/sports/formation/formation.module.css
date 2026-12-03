@@ -65,46 +65,46 @@
 }
 .countActive .countSub { color: var(--accent); opacity: 0.85; }
 
-/* ── 포메이션 ── */
+/* 한 카드 안 구역(인원 수 → 포메이션) */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+
+/* ── 포메이션 — 이름만 한 줄(4칸, '1-2-1 (다이아)'처럼 긴 이름이 있으면 2칸) + 설명 한 줄 ── */
 .formationGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
+.formationGridWide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 641px) {
+  .formationGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .formationGridWide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .formBtn {
+  position: relative;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 12px;
-  text-align: left;
+  height: 44px;
+  padding: 0 2px;
+  text-align: center;
   cursor: pointer;
   font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
   transition: all 0.15s;
   min-width: 0;
 }
+.formActive { color: var(--accent); }
+.formLine { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 @media (hover: hover) {
   .formBtn:hover { border-color: var(--accent); }
 }
 .formActive {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border-color: var(--accent);
-}
-.formName {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.5px;
-}
-.formActive .formName { color: var(--accent); }
-.formDesc {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 2px;
-  font-family: var(--font-sans);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .customRow {
@@ -422,3 +422,11 @@
 
 /* overflow:hidden 컨테이너 안 버튼 — 전역 포커스 링(바깥 2px)이 잘리지 않게 안쪽으로 */
 .dirRow :focus-visible { outline-offset: -3px; }
+
+/* ── 휴대폰 입력 줄이기 — 카드 여백, 인원 버튼 높이 ── */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+  .countBtn { padding: 8px 4px; }
+  .formBtn { min-height: 0; height: 40px; }
+  .formBtn::after { content: ''; position: absolute; inset: -2px 0; }
+}
