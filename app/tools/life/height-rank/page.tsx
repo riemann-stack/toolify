@@ -151,7 +151,7 @@ export default function HeightRankPage() {
             </table>
           </div>
           <p className="g-note">
-            ※ 사이즈코리아 8차 인체치수조사 인체데이터 통계(mm 원값을 cm로 환산) — 계산기가 쓰는 값과 같습니다. p5~p95는 정규모델이 아닌 실측 백분위로, 가운데 90%가 들어오는 범위입니다.
+            ※ 사이즈코리아 8차 인체치수조사 인체데이터 통계(mm 원값을 cm로 환산) — 계산기가 쓰는 값과 같습니다. p5~p95는 정규모델이 아닌 실측 백분위로, 가운데 90%가 들어오는 범위입니다.{' '}
             {TALLEST_SAME ? `남녀 모두 ${TALL.M.label} 구간이 최고 평균` : `최고 평균은 남성 ${TALL.M.label}, 여성 ${TALL.F.label} 구간`} — 다만 20대 초반과의 차이는 남 {cm1(TALL_GAP.M)}cm·여 {cm1(TALL_GAP.F)}cm로 작아서, 표본조사만으로 &lsquo;30대가 더 크다&rsquo;고 단정하기는 어렵습니다.
           </p>
         </section>
