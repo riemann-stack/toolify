@@ -570,3 +570,11 @@
   .presetName { font-size: 14px; }
 }
 
+/* 선택 표시 — .optionActive가 .timeModeBtn·.limitBtn보다 앞에 있어 배경·테두리가 덮여 '지금'·'성인 400mg'이 골라져 있어도 안 보이던 것 */
+.timeModeBtn.optionActive, .limitBtn.optionActive {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
