@@ -269,42 +269,43 @@ export default function BmiClient() {
         ))}
       </div>
 
-      {/* 공통 입력 — 키·체중·성별·나이·기준 */}
-      <div className={styles.fieldRow}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmi-height">
-            키
-            <button type="button" aria-label="키 단위 전환"
-              className={`${styles.unitToggle} ${styles.unitToggleActive}`}
-              onClick={toggleHeightUnit}>{unitH}</button>
-          </label>
-          <div className={styles.inputRow}>
-            <input id="bmi-height" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder={unitH === 'cm' ? '170' : '67'}
-              value={height} onChange={e => setHeight(e.target.value)} />
-            <span className={styles.unit}>{unitH}</span>
+      {/* 입력 카드 한 장 — 키·체중·나이 한 줄 3칸(단위는 입력 옆 버튼), 성별·기준은 이름표 왼쪽 한 줄.
+          허리·체지방 탭은 둘레, 체중 시뮬 탭은 시뮬 체중을 같은 카드의 섹션으로 */}
+      <div className={`${styles.card} ${styles.inCard}`}>
+        <div className={styles.statRow}>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmi-height">키</label>
+            <div className={styles.inputRow}>
+              <input id="bmi-height" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder={unitH === 'cm' ? '170' : '67'}
+                value={height} onChange={e => setHeight(e.target.value)} />
+              <button type="button" aria-label={`키 단위 전환, 지금 ${unitH}`}
+                className={styles.unitBtn} onClick={toggleHeightUnit}>{unitH}</button>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmi-weight">체중</label>
+            <div className={styles.inputRow}>
+              <input id="bmi-weight" className={styles.numInput} type="number" inputMode="decimal"
+                placeholder={unitW === 'kg' ? '65' : '143'}
+                value={weight} onChange={e => setWeight(e.target.value)} />
+              <button type="button" aria-label={`체중 단위 전환, 지금 ${unitW}`}
+                className={styles.unitBtn} onClick={toggleWeightUnit}>{unitW}</button>
+            </div>
+          </div>
+          <div className={styles.statCell}>
+            <label className={styles.statLabel} htmlFor="bmi-age">나이 <span className={styles.statHint}>선택</span></label>
+            <div className={styles.inputRow}>
+              <input id="bmi-age" className={styles.numInput} type="number" inputMode="numeric"
+                placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
+              <span className={styles.unit}>세</span>
+            </div>
           </div>
         </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmi-weight">
-            체중
-            <button type="button" aria-label="체중 단위 전환"
-              className={`${styles.unitToggle} ${styles.unitToggleActive}`}
-              onClick={toggleWeightUnit}>{unitW}</button>
-          </label>
-          <div className={styles.inputRow}>
-            <input id="bmi-weight" className={styles.numInput} type="number" inputMode="decimal"
-              placeholder={unitW === 'kg' ? '65' : '143'}
-              value={weight} onChange={e => setWeight(e.target.value)} />
-            <span className={styles.unit}>{unitW}</span>
-          </div>
-        </div>
-      </div>
 
-      <div className={styles.fieldRow}>
-        <div className={styles.card}>
-          <label className={styles.cardLabel}>성별</label>
-          <div className={styles.toggleRow} role="group" aria-label="성별 선택">
+        <div className={styles.lineGrid}>
+          <span className={styles.lineLabel} id="bmi-gender-label">성별</span>
+          <div className={styles.toggleRow} role="group" aria-labelledby="bmi-gender-label">
             <button type="button" aria-pressed={gender === 'male'}
               className={`${styles.toggleBtn} ${gender === 'male' ? styles.toggleActive : ''}`}
               onClick={() => setGender('male')}>♂ 남성</button>
@@ -312,27 +313,78 @@ export default function BmiClient() {
               className={`${styles.toggleBtn} ${gender === 'female' ? styles.toggleActive : ''}`}
               onClick={() => setGender('female')}>♀ 여성</button>
           </div>
-        </div>
-        <div className={styles.card}>
-          <label className={styles.cardLabel} htmlFor="bmi-age">나이 <span className={styles.cardLabelHint}>선택</span></label>
-          <div className={styles.inputRow}>
-            <input id="bmi-age" className={styles.numInput} type="number" inputMode="numeric"
-              placeholder="30" value={age} onChange={e => setAge(e.target.value)} />
-            <span className={styles.unit}>세</span>
+          <span className={styles.lineLabel} id="bmi-std-label">기준</span>
+          <div className={`${styles.toggleRow} ${styles.stdRow}`} role="group" aria-label="BMI 분류 기준 선택">
+            <button type="button" aria-pressed={standard === 'KOREA'}
+              className={`${styles.toggleBtn} ${standard === 'KOREA' ? styles.toggleActive : ''}`}
+              onClick={() => setStandard('KOREA')}>대한비만학회 (권장)</button>
+            <button type="button" aria-pressed={standard === 'WHO'}
+              className={`${styles.toggleBtn} ${standard === 'WHO' ? styles.toggleActive : ''}`}
+              onClick={() => setStandard('WHO')}>WHO (국제)</button>
           </div>
         </div>
-      </div>
 
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>BMI 분류 기준</label>
-        <div className={styles.toggleRow} role="group" aria-label="BMI 분류 기준 선택">
-          <button type="button" aria-pressed={standard === 'KOREA'}
-            className={`${styles.toggleBtn} ${standard === 'KOREA' ? styles.toggleActive : ''}`}
-            onClick={() => setStandard('KOREA')}>대한비만학회 (권장)</button>
-          <button type="button" aria-pressed={standard === 'WHO'}
-            className={`${styles.toggleBtn} ${standard === 'WHO' ? styles.toggleActive : ''}`}
-            onClick={() => setStandard('WHO')}>WHO (국제)</button>
-        </div>
+        {/* 허리·체지방 탭: 둘레 — 단위 버튼은 셋이 함께 바뀐다 */}
+        {tab === 'body' && (
+          <div className={styles.sec}>
+            <div className={styles.statRow}>
+              <div className={styles.statCell}>
+                <label className={styles.statLabel} htmlFor="bmi-f4">허리둘레</label>
+                <div className={styles.inputRow}>
+                  <input id="bmi-f4" className={styles.numInput} type="number" inputMode="decimal"
+                    placeholder={unitWaist === 'cm' ? '82' : '32'}
+                    value={waist} onChange={e => setWaist(e.target.value)} />
+                  <button type="button" aria-label={`둘레 단위 전환, 지금 ${unitWaist}`}
+                    className={styles.unitBtn} onClick={toggleWaistUnit}>{unitWaist}</button>
+                </div>
+              </div>
+              <div className={styles.statCell}>
+                <label className={styles.statLabel} htmlFor="bmi-bodyfat">목둘레</label>
+                <div className={styles.inputRow}>
+                  <input id="bmi-bodyfat" className={styles.numInput} type="number" inputMode="decimal"
+                    placeholder={unitWaist === 'cm' ? '38' : '15'}
+                    value={neck} onChange={e => setNeck(e.target.value)} />
+                  <button type="button" aria-label={`둘레 단위 전환, 지금 ${unitWaist}`}
+                    className={styles.unitBtn} onClick={toggleWaistUnit}>{unitWaist}</button>
+                </div>
+              </div>
+              {gender === 'female' && (
+                <div className={styles.statCell}>
+                  <label className={styles.statLabel} htmlFor="bmi-bodyfat-2">엉덩이둘레</label>
+                  <div className={styles.inputRow}>
+                    <input id="bmi-bodyfat-2" className={styles.numInput} type="number" inputMode="decimal"
+                      placeholder={unitWaist === 'cm' ? '95' : '37'}
+                      value={hip} onChange={e => setHip(e.target.value)} />
+                    <button type="button" aria-label={`둘레 단위 전환, 지금 ${unitWaist}`}
+                      className={styles.unitBtn} onClick={toggleWaistUnit}>{unitWaist}</button>
+                  </div>
+                </div>
+              )}
+            </div>
+            <p className={styles.secNote}>
+              목둘레{gender === 'female' ? '·엉덩이둘레' : ''}는 체지방률 추정용 · 재는 법은 결과 아래
+            </p>
+          </div>
+        )}
+
+        {/* 체중 시뮬 탭: 체중 슬라이더 — 지금 값은 섹션 머리 오른쪽 */}
+        {tab === 'sim' && (
+          <div className={styles.sec}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel}>체중 슬라이더</span>
+              <span className={styles.secValue}>{simWeight.toFixed(1)}kg</span>
+            </div>
+            <input className={styles.slider} type="range"
+              aria-label="시뮬 체중"
+              aria-valuetext={`${simWeight.toFixed(1)}kg`}
+              min={Math.max(20, weightKg - 20).toFixed(0)}
+              max={(weightKg + 20).toFixed(0)}
+              step="0.5"
+              value={simWeight}
+              onChange={e => setSimWeight(parseFloat(e.target.value))} />
+            <p className={styles.secNote}>현재 ±20kg 범위</p>
+          </div>
+        )}
       </div>
 
       {ageGuide && (
@@ -505,64 +557,19 @@ export default function BmiClient() {
       {/* ─────────────── 탭 2: 허리·체지방 ─────────────── */}
       {tab === 'body' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>허리둘레</strong>는 BMI의 한계(마른 비만·근육 우세형)를 보완하고, <strong>Navy 공식</strong>으로 체지방률을 추정합니다. 체지방률은 참고용(±3~5%)이며 정확한 측정은 InBody·DEXA를 권장합니다.
-          </div>
-
-          {/* 허리 + 목 (1줄) */}
-          <div className={styles.fieldRow}>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="bmi-f4">
-                허리둘레
-                <button type="button" aria-label="둘레 단위 전환"
-                  className={`${styles.unitToggle} ${styles.unitToggleActive}`}
-                  onClick={toggleWaistUnit}>{unitWaist}</button>
-              </label>
-              <div className={styles.inputRow}>
-                <input id="bmi-f4" className={styles.numInput} type="number" inputMode="decimal"
-                  placeholder={unitWaist === 'cm' ? '82' : '32'}
-                  value={waist} onChange={e => setWaist(e.target.value)} />
-                <span className={styles.unit}>{unitWaist}</span>
-              </div>
-            </div>
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="bmi-bodyfat">목둘레 <span className={styles.cardLabelHint}>체지방용</span></label>
-              <div className={styles.inputRow}>
-                <input id="bmi-bodyfat" className={styles.numInput} type="number" inputMode="decimal"
-                  placeholder={unitWaist === 'cm' ? '38' : '15'}
-                  value={neck} onChange={e => setNeck(e.target.value)} />
-                <span className={styles.unit}>{unitWaist}</span>
-              </div>
-            </div>
-          </div>
-
-          {gender === 'female' && (
-            <div className={styles.card}>
-              <label className={styles.cardLabel} htmlFor="bmi-bodyfat-2">엉덩이둘레 <span className={styles.cardLabelHint}>여성 체지방용</span></label>
-              <div className={styles.inputRow}>
-                <input id="bmi-bodyfat-2" className={styles.numInput} type="number" inputMode="decimal"
-                  placeholder={unitWaist === 'cm' ? '95' : '37'}
-                  value={hip} onChange={e => setHip(e.target.value)} />
-                <span className={styles.unit}>{unitWaist}</span>
-              </div>
-            </div>
-          )}
-
-          <div className={styles.infoBox}>
-            <strong>측정법</strong> — 허리: 갈비뼈 맨 아래와 골반뼈(장골능) 맨 위의 중간을, 숨을 편히 내쉰 상태에서 수평으로. 목: 후두 결절 아래. 엉덩이: 가장 두꺼운 부분. 두꺼운 옷 위 측정 X.
-          </div>
-
-          {/* 허리둘레 판정 */}
+          {/* 허리둘레 판정 — 이 탭의 주 결과 */}
           {abdom && (
-            <div className={`${styles.hero} ui-receipt`}>
-              <div className={styles.heroLabel}>허리둘레 판정</div>
-              <div className={styles.heroNum} style={{ color: abdom.color, fontSize: 'clamp(40px, 10vw, 64px)' }}>
-                <RollingNumber value={String(Math.round(waistCm * 10) / 10)} /><span className={styles.heroNumUnit}>cm</span>
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
+                <div className={styles.heroLabel}>허리둘레 판정</div>
+                <div className={styles.heroNum} style={{ color: abdom.color, fontSize: 'clamp(40px, 10vw, 64px)' }}>
+                  <RollingNumber value={String(Math.round(waistCm * 10) / 10)} /><span className={styles.heroNumUnit}>cm</span>
+                </div>
+                <div className={styles.heroCategory} style={{ color: abdom.color }}>{abdom.name}</div>
+                <div className={styles.heroSub}>{abdom.desc}</div>
+                <div className={styles.heroDisclaimer}>대한비만학회 기준 — 남성 90cm·여성 85cm 이상 = 복부비만</div>
               </div>
-              <div className={styles.heroCategory} style={{ color: abdom.color }}>{abdom.name}</div>
-              <div className={styles.heroSub}>{abdom.desc}</div>
-              <div className={styles.heroDisclaimer}>대한비만학회 기준 — 남성 90cm·여성 85cm 이상 = 복부비만</div>
-            </div>
+            </ResultBand>
           )}
 
           {/* 추정 체지방률 */}
@@ -670,65 +677,50 @@ export default function BmiClient() {
               허리둘레로 복부비만·허리-신장비를, 목둘레{gender === 'female' ? '·엉덩이둘레' : ''}까지 입력하면 체지방률을 추정합니다.
             </div>
           )}
+
+          {/* 허리둘레·체지방 안내와 측정법 — 입력과 결과 사이에서 결과 아래로 옮김 */}
+          <div className={styles.disclaimer}>
+            <strong>허리둘레</strong>는 BMI의 한계(마른 비만·근육 우세형)를 보완하고, <strong>Navy 공식</strong>으로 체지방률을 추정합니다. 체지방률은 참고용(±3~5%)이며 정확한 측정은 InBody·DEXA를 권장합니다.
+          </div>
+          <div className={styles.infoBox}>
+            <strong>측정법</strong> — 허리: 갈비뼈 맨 아래와 골반뼈(장골능) 맨 위의 중간을, 숨을 편히 내쉰 상태에서 수평으로. 목: 후두 결절 아래. 엉덩이: 가장 두꺼운 부분. 두꺼운 옷 위 측정 X.
+          </div>
         </>
       )}
 
       {/* ─────────────── 탭 3: 체중 시뮬레이터 ─────────────── */}
       {tab === 'sim' && (
         <>
-          <div className={styles.disclaimer}>
-            <strong>체중 시뮬레이터</strong> — 체중 변화에 따른 BMI 변화와 미래 시점(4·8·12주) 예상 체중을 확인할 수 있습니다.
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>
-              체중 슬라이더 — {simWeight.toFixed(1)}kg
-            </label>
-            <div className={styles.sliderRow}>
-              <input className={styles.slider} type="range"
-                aria-label="시뮬 체중"
-                aria-valuetext={`${simWeight.toFixed(1)}kg`}
-                min={Math.max(20, weightKg - 20).toFixed(0)}
-                max={(weightKg + 20).toFixed(0)}
-                step="0.5"
-                value={simWeight}
-                onChange={e => setSimWeight(parseFloat(e.target.value))} />
-              <span className={styles.sliderVal}>{simWeight.toFixed(1)}kg</span>
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6 }}>
-              현재 ±20kg 범위
-            </p>
-          </div>
-
           {simCat && rich && (
-            <div className={`${styles.hero} ui-receipt`}>
-              <div className={styles.heroLabel}>예상 BMI</div>
-              <div className={styles.heroNum} style={{ color: simCat.color }}>
-                <RollingNumber value={simBmi.toFixed(1)} />
+            <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
+                <div className={styles.heroLabel}>예상 BMI</div>
+                <div className={styles.heroNum} style={{ color: simCat.color }}>
+                  <RollingNumber value={simBmi.toFixed(1)} />
+                </div>
+                <div className={styles.heroCategory} style={{ color: simCat.color }}>
+                  {simCat.name}
+                </div>
+                <div className={styles.heroSub}>
+                  현재 {weightKg.toFixed(1)}kg (BMI {rich.bmi}) → {simWeight.toFixed(1)}kg ({simWeight > weightKg ? '+' : ''}{(simWeight - weightKg).toFixed(1)}kg)
+                </div>
               </div>
-              <div className={styles.heroCategory} style={{ color: simCat.color }}>
-                {simCat.name}
-              </div>
-              <div className={styles.heroSub}>
-                현재 {weightKg.toFixed(1)}kg (BMI {rich.bmi}) → {simWeight.toFixed(1)}kg ({simWeight > weightKg ? '+' : ''}{(simWeight - weightKg).toFixed(1)}kg)
-              </div>
-            </div>
+            </ResultBand>
           )}
 
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>
-              주당 변화 페이스 — {perWeek > 0 ? '+' : ''}{perWeek.toFixed(1)}kg/주
-            </label>
-            <div className={styles.sliderRow}>
-              <input className={styles.slider} type="range"
-                aria-label="주당 변화 페이스"
-                aria-valuetext={`주당 ${perWeek > 0 ? '+' : ''}${perWeek.toFixed(1)}kg`}
-                min="-1" max="1" step="0.1"
-                value={perWeek}
-                onChange={e => setPerWeek(parseFloat(e.target.value))} />
-              <span className={styles.sliderVal}>{perWeek > 0 ? '+' : ''}{perWeek.toFixed(1)}</span>
+          {/* 페이스·기간 — 아래 변화 시뮬레이션 표에만 쓰여 결과 뒤 카드 한 장(섹션) */}
+          <div className={`${styles.card} ${styles.inCard}`}>
+            <div className={styles.secHead}>
+              <span className={styles.secLabel}>주당 변화 페이스</span>
+              <span className={styles.secValue}>{perWeek > 0 ? '+' : ''}{perWeek.toFixed(1)}kg/주</span>
             </div>
-            <div className={styles.optionRow4} style={{ marginTop: 8 }}>
+            <input className={styles.slider} type="range"
+              aria-label="주당 변화 페이스"
+              aria-valuetext={`주당 ${perWeek > 0 ? '+' : ''}${perWeek.toFixed(1)}kg`}
+              min="-1" max="1" step="0.1"
+              value={perWeek}
+              onChange={e => setPerWeek(parseFloat(e.target.value))} />
+            <div className={`${styles.optionRow4} ${styles.paceRow}`}>
               {[
                 { v: -0.5, label: '−0.5kg\n건강 감량' },
                 { v: -0.3, label: '−0.3kg\n완만 감량' },
@@ -737,25 +729,27 @@ export default function BmiClient() {
               ].map(o => (
                 <button key={o.v}
                   type="button" aria-pressed={Math.abs(perWeek - o.v) < 0.05}
-                  className={`${styles.optionBtn} ${Math.abs(perWeek - o.v) < 0.05 ? styles.optionActive : ''}`}
-                  onClick={() => setPerWeek(o.v)} style={{ whiteSpace: 'pre-line' }}>
+                  className={`${styles.optionBtn} ${styles.paceBtn} ${Math.abs(perWeek - o.v) < 0.05 ? styles.optionActive : ''}`}
+                  onClick={() => setPerWeek(o.v)}>
                   {o.label}
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className={styles.card}>
-            <label className={styles.cardLabel}>총 기간 — {totalWeeks}주</label>
-            <div className={styles.optionRow4}>
-              {[4, 8, 12, 24].map(w => (
-                <button key={w}
-                  type="button" aria-pressed={totalWeeks === w}
-                  className={`${styles.optionBtn} ${totalWeeks === w ? styles.optionActive : ''}`}
-                  onClick={() => setTotalWeeks(w)}>
-                  {w}주
-                </button>
-              ))}
+            <div className={styles.sec}>
+              <div className={styles.secHead}>
+                <span className={styles.secLabel}>총 기간</span>
+                <span className={styles.secValue}>{totalWeeks}주</span>
+              </div>
+              <div className={styles.optionRow4}>
+                {[4, 8, 12, 24].map(w => (
+                  <button key={w}
+                    type="button" aria-pressed={totalWeeks === w}
+                    className={`${styles.optionBtn} ${totalWeeks === w ? styles.optionActive : ''}`}
+                    onClick={() => setTotalWeeks(w)}>
+                    {w}주
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -779,6 +773,11 @@ export default function BmiClient() {
               )}
             </div>
           )}
+
+          {/* 체중 시뮬레이터 안내 — 입력 위에서 결과 아래로 옮김 */}
+          <div className={styles.disclaimer}>
+            <strong>체중 시뮬레이터</strong> — 체중 변화에 따른 BMI 변화와 미래 시점(4·8·12주) 예상 체중을 확인할 수 있습니다.
+          </div>
         </>
       )}
 
