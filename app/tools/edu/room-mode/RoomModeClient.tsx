@@ -14,13 +14,14 @@ import {
   fmt,
 } from './roomModeUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type Tab = 'modes' | 'plan' | 'ratio' | 'traps'
 
 const TAB_DEFS: { id: Tab; label: string }[] = [
   { id: 'modes', label: '모드 분석' },
   { id: 'plan',  label: '방 평면도' },
-  { id: 'ratio', label: '방 비율 진단' },
+  { id: 'ratio', label: '비율 진단' },  // 360px에서 탭 네 개 한 줄 (본문도 '비율 진단 탭')
   { id: 'traps', label: '트랩·튜닝' },
 ]
 
@@ -35,6 +36,8 @@ export default function RoomModeClient() {
   const [H, setH] = useState('2.4')   // 높이
   const [tempC, setTempC] = useState('20')
   const [rt60, setRt60] = useState(0.4)
+  // 온도·잔향(RT60) 접는 칸 — 기본값(20°C·0.40초)과 다른 값이 저장돼 있으면 열린 채로
+  const [condOpen, setCondOpen] = useState(false)
 
   /* 탭 2: 평면도 */
   // 정규화 좌표 (0~1) — yRel = 길이 방향 (L), xRel = 가로 방향 (W)
@@ -63,8 +66,8 @@ export default function RoomModeClient() {
       if (numStr(j.W, 0.5, 20)) setW(j.W)
       if (numStr(j.L, 0.5, 20)) setL(j.L)
       if (numStr(j.H, 1.5, 6)) setH(j.H)
-      if (numStr(j.tempC, -10, 40)) setTempC(j.tempC)
-      if (typeof j.rt60 === 'number' && j.rt60 >= 0.2 && j.rt60 <= 1.0) setRt60(j.rt60)
+      if (numStr(j.tempC, -10, 40)) { setTempC(j.tempC); if (parseFloat(j.tempC) !== 20) setCondOpen(true) }
+      if (typeof j.rt60 === 'number' && j.rt60 >= 0.2 && j.rt60 <= 1.0) { setRt60(j.rt60); if (j.rt60 !== 0.4) setCondOpen(true) }
       if (point(j.speakerL)) setSpeakerL(j.speakerL)
       if (point(j.speakerR)) setSpeakerR(j.speakerR)
       if (point(j.listener)) setListener(j.listener)
@@ -182,18 +185,28 @@ export default function RoomModeClient() {
             <input id="room-mode-height" type="number" inputMode="decimal" className={s.input} value={H} onChange={(e) => setH(e.target.value)} onBlur={() => setH(String(Hn))} min={1.5} max={6} step={0.05} />
           </div>
         </div>
-        <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="room-mode-temp">온도 ({tempC}°C → 음속 {fmt(c, 1)} m/s)</label>
-          <input id="room-mode-temp" type="range" min={-10} max={40} step={1} value={tempC} onChange={(e) => setTempC(e.target.value)} className={s.slider} />
-        </div>
-        <div className={s.field}>
-          <label className={s.fieldLabel} htmlFor="room-mode-rt60">RT60 잔향시간 가정 ({rt60.toFixed(2)}초 — 슈로더 주파수에만 영향)</label>
-          <input id="room-mode-rt60" type="range" min={0.2} max={1.0} step={0.05} value={rt60} onChange={(e) => setRt60(parseFloat(e.target.value))} className={s.slider} />
-        </div>
+        {/* 온도·RT60 — 바꿀 일이 적은 가정값이라 접는다 (요약 줄에 지금 값) */}
+        <details className={`ui-opts ${s.opts}`} open={condOpen} onToggle={(e) => setCondOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">온도·잔향 가정</span>
+            <span className="ui-optsV"><b>{tempC}°C</b> · 음속 <b>{fmt(c, 1)} m/s</b> · RT60 <b>{rt60.toFixed(2)}초</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
+            <div className={s.field} style={{ marginTop: 14 }}>
+              <label className={s.fieldLabel} htmlFor="room-mode-temp">온도 ({tempC}°C → 음속 {fmt(c, 1)} m/s)</label>
+              <input id="room-mode-temp" type="range" min={-10} max={40} step={1} value={tempC} onChange={(e) => setTempC(e.target.value)} className={s.slider} />
+            </div>
+            <div className={s.field} style={{ marginBottom: 0 }}>
+              <label className={s.fieldLabel} htmlFor="room-mode-rt60">RT60 잔향시간 가정 ({rt60.toFixed(2)}초 — 슈로더 주파수에만 영향)</label>
+              <input id="room-mode-rt60" type="range" min={0.2} max={1.0} step={0.05} value={rt60} onChange={(e) => setRt60(parseFloat(e.target.value))} className={s.slider} />
+            </div>
+          </div>
+        </details>
         <p className={s.helpText}>
           체적 <strong>{fmt(Wn * Ln * Hn, 1)} m³</strong> ·
           슈로더 주파수 <strong className={s.cellAccent}>{fmt(fSchroeder, 1)} Hz</strong>
-          {' '}(RT60 {rt60.toFixed(2)}초 가정 — 이 미만에서 룸 모드 지배)
+          {' '}— 이 미만에서 룸 모드 지배
         </p>
       </div>
 
@@ -323,10 +336,11 @@ export default function RoomModeClient() {
 
           <div className={s.card}>
             <span className={s.cardLabel}>위치 정보 (벽에서 거리, m — 직접 입력 가능)</span>
+            {/* 단위 m는 머리로, 청취자 % 는 칸 아래 작은 줄 — 360px에서 '좌 스피커'·'m (38%)'가 두 줄로 꺾이던 것 */}
             <div className={s.tableScroll}>
-              <table className={s.detailTable}>
+              <table className={`${s.detailTable} ${s.posTable}`}>
                 <thead>
-                  <tr><th scope="col">위치</th><th scope="col">가로 (W)</th><th scope="col">세로 (L)</th><th scope="col">점수</th></tr>
+                  <tr><th scope="col">위치</th><th scope="col">가로 W (m)</th><th scope="col">세로 L (m)</th><th scope="col">점수</th></tr>
                 </thead>
                 <tbody>
                   {([
@@ -348,7 +362,7 @@ export default function RoomModeClient() {
                             if (Number.isFinite(n) && n >= 0 && n <= Wn) row.set({ ...row.p, x: n / Wn })
                           }}
                           onBlur={() => setPosDrafts((prev) => { const next = { ...prev }; delete next[`${row.key}x`]; return next })}
-                        />m
+                        />
                       </td>
                       <td className={s.cellMono}>
                         <input
@@ -362,7 +376,8 @@ export default function RoomModeClient() {
                             if (Number.isFinite(n) && n >= 0 && n <= Ln) row.set({ ...row.p, y: n / Ln })
                           }}
                           onBlur={() => setPosDrafts((prev) => { const next = { ...prev }; delete next[`${row.key}y`]; return next })}
-                        />m{row.key === 'ls' ? ` (${fmt(listener.y * 100, 0)}%)` : ''}
+                        />
+                        {row.key === 'ls' && <span className={s.posSub}>길이 {fmt(listener.y * 100, 0)}%</span>}
                       </td>
                       <td className={`${s.cellMono} ${row.score !== null ? s.cellAccent : ''}`}>{row.score !== null ? `${row.score}/100` : '—'}</td>
                     </tr>
