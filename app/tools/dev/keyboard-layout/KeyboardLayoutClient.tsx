@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import s from '../dev.module.css'
+import kb from './keyboard-layout.module.css'
+import UiIcon from '@/components/UiIcon'
 
 // ─────────────────────────────────────────────
 // 두벌식 ↔ QWERTY 매핑
@@ -220,6 +222,7 @@ export default function KeyboardLayoutClient() {
   const [auto, setAuto] = useState<boolean>(true)
   const [input, setInput] = useState<string>('dkssudgktpdy')
   const [copied, setCopied] = useState<boolean>(false)
+  const [dirOpen, setDirOpen] = useState<boolean>(false)
 
   // 자동 방향 추정 (auto일 때만): 한글만 있으면 한→영, 영문이 있으면 영→한, 섞여 있으면 영문 구간만 영→한
   const mixed = auto && looksKorean(input) && hasLatin(input)
@@ -252,48 +255,9 @@ export default function KeyboardLayoutClient() {
   const dirLabel = mixed ? '영문 부분만 → 한글' : effectiveDir === 'enToKo' ? '영문 자판 → 한글' : '한글 → 영문 자판'
 
   return (
-    <div className={s.wrap}>
-      {/* 방향 / 모드 */}
-      <div className={s.card}>
-        <div className={s.cardTop}>
-          <label className={s.cardLabel}>변환 방향</label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>
-            <input
-              type="checkbox"
-              checked={auto}
-              onChange={e => setAuto(e.target.checked)}
-              style={{ width: 14, height: 14, accentColor: 'var(--cat-dev)', cursor: 'pointer' }}
-            />
-            한글 감지 시 자동 전환
-          </label>
-        </div>
-        <div className={s.modeRow}>
-          <button
-            type="button"
-            aria-pressed={effectiveDir === 'enToKo'}
-            className={`${s.modeBtn} ${effectiveDir === 'enToKo' ? s.modeBtnActive : ''}`}
-            onClick={() => { setAuto(false); setDir('enToKo') }}
-          >
-            영문 → 한글 (dkssud → 안녕)
-          </button>
-          <button
-            type="button"
-            aria-pressed={effectiveDir === 'koToEn'}
-            className={`${s.modeBtn} ${effectiveDir === 'koToEn' ? s.modeBtnActive : ''}`}
-            onClick={() => { setAuto(false); setDir('koToEn') }}
-          >
-            한글 → 영문 (안녕 → dkssud)
-          </button>
-        </div>
-        {auto && (
-          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-            현재 입력 기준 <strong style={{ color: 'var(--cat-dev)' }}>{dirLabel}</strong>으로 변환 중입니다.{mixed && ' 한글과 영문이 섞여 있어 이미 한글인 부분은 그대로 둡니다.'} 버튼을 누르면 수동 고정됩니다.
-          </p>
-        )}
-      </div>
-
+    <div className={`${s.wrap} ${kb.root}`}>
       {/* 입력 */}
-      <div className={s.card}>
+      <div className={`${s.card} ${kb.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel} htmlFor="kbl-input">
             입력 ({effectiveDir === 'enToKo' ? '영문 그대로 친 글자' : '한글'})
@@ -302,7 +266,7 @@ export default function KeyboardLayoutClient() {
         </div>
         <textarea
           id="kbl-input"
-          className={s.textarea}
+          className={`${s.textarea} ${kb.ta}`}
           value={input}
           onChange={e => setInput(e.target.value)}
           placeholder={effectiveDir === 'enToKo' ? 'dkssudgktpdy' : '안녕하세요'}
@@ -324,19 +288,52 @@ export default function KeyboardLayoutClient() {
         </div>
       </div>
 
-      {/* 스왑 */}
-      <button
-        type="button"
-        className={s.swapCenterBtn}
-        onClick={swap}
-        disabled={!output}
-        title="변환 결과를 입력으로 옮기고 방향을 뒤집습니다"
-      >
-        ⇅ 결과를 입력으로
-      </button>
+      {/* 변환 방향 — 자동 감지가 기본이라 접는 칸에, 요약에 지금 방향(입력 위에 카드 한 장으로 펼쳐 있던 것) */}
+      <details className={`ui-opts ${kb.opts}`} open={dirOpen} onToggle={(e) => setDirOpen(e.currentTarget.open)}>
+        <summary>
+          <span className="ui-optsL">변환 방향</span>
+          <span className="ui-optsV">{auto ? '자동 감지 · ' : '수동 고정 · '}<b>{dirLabel}</b></span>
+          <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={`${s.modeRow} ${kb.modeRow}`}>
+            <button
+              type="button"
+              aria-pressed={effectiveDir === 'enToKo'}
+              className={`${s.modeBtn} ${kb.modeBtn} ${effectiveDir === 'enToKo' ? s.modeBtnActive : ''}`}
+              onClick={() => { setAuto(false); setDir('enToKo') }}
+            >
+              <span className={kb.modeName}>영문 → 한글</span>{' '}
+              <span className={kb.modeEx}>(dkssud → 안녕)</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={effectiveDir === 'koToEn'}
+              className={`${s.modeBtn} ${kb.modeBtn} ${effectiveDir === 'koToEn' ? s.modeBtnActive : ''}`}
+              onClick={() => { setAuto(false); setDir('koToEn') }}
+            >
+              <span className={kb.modeName}>한글 → 영문</span>{' '}
+              <span className={kb.modeEx}>(안녕 → dkssud)</span>
+            </button>
+          </div>
+          <label className={kb.autoLabel}>
+            <input
+              type="checkbox"
+              checked={auto}
+              onChange={e => setAuto(e.target.checked)}
+            />
+            한글 감지 시 자동 전환
+          </label>
+          {auto && (
+            <p className={kb.autoNote}>
+              현재 입력 기준 <strong>{dirLabel}</strong>으로 변환 중입니다.{mixed && ' 한글과 영문이 섞여 있어 이미 한글인 부분은 그대로 둡니다.'} 버튼을 누르면 수동 고정됩니다.
+            </p>
+          )}
+        </div>
+      </details>
 
       {/* 출력 */}
-      <div className={s.card}>
+      <div className={`${s.card} ${kb.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel} htmlFor="kbl-output">변환 결과 ({dirLabel})</label>
           <button type="button" className={s.copyBtn} onClick={copy} disabled={!output}>
@@ -352,42 +349,34 @@ export default function KeyboardLayoutClient() {
         >
           {output || '결과가 여기 표시됩니다.'}
         </div>
+        {/* 스왑 — 결과 아래(입력과 결과 사이에 따로 한 줄이던 것) */}
+        <div className={kb.swapRow}>
+          <button
+            type="button"
+            className={s.swapCenterBtn}
+            onClick={swap}
+            disabled={!output}
+            title="변환 결과를 입력으로 옮기고 방향을 뒤집습니다"
+          >
+            ⇅ 결과를 입력으로
+          </button>
+        </div>
       </div>
 
       {/* 자판 매핑 표 */}
-      <div className={s.card}>
+      <div className={`${s.card} ${kb.card}`}>
         <div className={s.cardTop}>
           <label className={s.cardLabel}>두벌식 자판 배열 (QWERTY 기준)</label>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div className={kb.kbRows}>
           {KB_ROWS.map((row, ri) => (
-            <div
-              key={ri}
-              style={{
-                display: 'flex',
-                gap: 4,
-                flexWrap: 'wrap',
-                paddingLeft: ri * 12,
-              }}
-            >
+            <div key={ri} className={kb.kbRow} style={{ paddingLeft: ri * 12 }}>
               {row.map(key => (
-                <div
-                  key={key.en}
-                  style={{
-                    flex: '1 1 0',
-                    minWidth: 40,
-                    background: 'var(--bg3)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-s)',
-                    padding: '6px 4px',
-                    textAlign: 'center',
-                    fontFamily: 'var(--font-mono)',
-                  }}
-                >
-                  <div style={{ fontSize: 13, color: 'var(--muted)' }}>{key.en}</div>
-                  <div style={{ fontSize: 17, color: 'var(--cat-dev)', fontWeight: 700, lineHeight: 1.3 }}>{key.ko}</div>
+                <div key={key.en} className={kb.key}>
+                  <div className={kb.keyEn}>{key.en}</div>
+                  <div className={kb.keyKo}>{key.ko}</div>
                   {key.shift && (
-                    <div style={{ fontSize: 13, color: 'var(--muted)' }}>⇧ {key.shift}</div>
+                    <div className={kb.keyShift}><span className={kb.shiftMark}>⇧</span>{key.shift}</div>
                   )}
                 </div>
               ))}
