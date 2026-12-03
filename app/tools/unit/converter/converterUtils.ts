@@ -19,7 +19,6 @@ export interface UnitDef {
 export interface Category {
   id: CategoryId
   name: string
-  icon: string
   baseUnit: string
   units: UnitDef[]
 }
@@ -224,25 +223,25 @@ const UNITS_ANGLE: UnitDef[] = [
 
 /* ─── 카테고리 모음 ─── */
 export const CATEGORIES: Category[] = [
-  { id: 'length',      name: '길이',   icon: '📏', baseUnit: 'm',  units: UNITS_LENGTH },
-  { id: 'area',        name: '면적',   icon: '🏠', baseUnit: '㎡', units: UNITS_AREA },
-  { id: 'weight',      name: '무게',   icon: '⚖️', baseUnit: 'g',  units: UNITS_WEIGHT },
-  { id: 'volume',      name: '부피',   icon: '🧴', baseUnit: 'ml', units: UNITS_VOLUME },
-  { id: 'temperature', name: '온도',   icon: '🌡️', baseUnit: '℃', units: [
+  { id: 'length',      name: '길이',   baseUnit: 'm',  units: UNITS_LENGTH },
+  { id: 'area',        name: '면적',   baseUnit: '㎡', units: UNITS_AREA },
+  { id: 'weight',      name: '무게',   baseUnit: 'g',  units: UNITS_WEIGHT },
+  { id: 'volume',      name: '부피',   baseUnit: 'ml', units: UNITS_VOLUME },
+  { id: 'temperature', name: '온도',   baseUnit: '℃', units: [
     { id: 'C', name: '섭씨',  shortName: '℃', toBase: 1 },
     { id: 'F', name: '화씨',  shortName: '℉', toBase: 1 },
     { id: 'K', name: '켈빈',  shortName: 'K', toBase: 1 },
     { id: 'R', name: '랭킨',  shortName: '°R', toBase: 1 },
   ] },
-  { id: 'time',        name: '시간',   icon: '⏱️', baseUnit: 's',   units: UNITS_TIME },
-  { id: 'speed',       name: '속도',   icon: '🚗', baseUnit: 'm/s', units: UNITS_SPEED },
-  { id: 'pressure',    name: '압력',   icon: '💨', baseUnit: 'Pa',  units: UNITS_PRESSURE },
-  { id: 'torque',      name: '토크',   icon: '🔧', baseUnit: 'N·m', units: UNITS_TORQUE },
-  { id: 'energy',      name: '에너지', icon: '⚡', baseUnit: 'J',   units: UNITS_ENERGY },
-  { id: 'data',        name: '데이터', icon: '💾', baseUnit: 'B',   units: UNITS_DATA },
-  { id: 'brix',        name: '당도·염도', icon: '🍯', baseUnit: '%',  units: UNITS_BRIX },
-  { id: 'concentration', name: '농도',   icon: '🧪', baseUnit: '%',  units: UNITS_CONC },
-  { id: 'angle',       name: '각도·기울기', icon: '📐', baseUnit: '°', units: UNITS_ANGLE },
+  { id: 'time',        name: '시간',   baseUnit: 's',   units: UNITS_TIME },
+  { id: 'speed',       name: '속도',   baseUnit: 'm/s', units: UNITS_SPEED },
+  { id: 'pressure',    name: '압력',   baseUnit: 'Pa',  units: UNITS_PRESSURE },
+  { id: 'torque',      name: '토크',   baseUnit: 'N·m', units: UNITS_TORQUE },
+  { id: 'energy',      name: '에너지', baseUnit: 'J',   units: UNITS_ENERGY },
+  { id: 'data',        name: '데이터', baseUnit: 'B',   units: UNITS_DATA },
+  { id: 'brix',        name: '당도·염도', baseUnit: '%',  units: UNITS_BRIX },
+  { id: 'concentration', name: '농도',   baseUnit: '%',  units: UNITS_CONC },
+  { id: 'angle',       name: '각도·기울기', baseUnit: '°', units: UNITS_ANGLE },
 ]
 
 /* ─── 변환 ─── */

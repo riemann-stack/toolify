@@ -376,32 +376,26 @@ export default function IpoDepositPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/finance/compound" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>📈</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>복리 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>배정 후 장기 수익 시뮬</div>
         </Link>
         <Link href="/tools/finance/stock" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>📉</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>주식 물타기 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>상장 후 평단 관리</div>
         </Link>
         <Link href="/tools/finance/dividend" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💰</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>월배당 목표 자산</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>배당주 IPO 활용</div>
         </Link>
         <Link href="/tools/date/dday" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>📅</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>D-day 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>청약일·상장일 추적</div>
         </Link>
         <Link href="/tools/finance/4-insurance" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏥</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>4대보험 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>금융 소득 영향 참고</div>
         </Link>
         <Link href="/tools/finance/loan" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💳</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>대출이자 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>자금 계획 참고</div>
         </Link>

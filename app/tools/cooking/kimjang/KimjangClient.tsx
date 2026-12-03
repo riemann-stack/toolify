@@ -118,7 +118,7 @@ export default function KimjangClient() {
   const [copied, setCopied] = useState(false)
   const buildShoppingList = useCallback(() => {
     const lines: string[] = [
-      `# 🥬 김장 장보기 (${adults}성인+${kids}어린이, ${months}개월)`,
+      `# 김장 장보기 (${adults}성인+${kids}어린이, ${months}개월)`,
       `_배추 ${adjustedCabbages}포기 기준 · 예상 비용 ${totalWon.toLocaleString()}원_`,
       '',
     ]

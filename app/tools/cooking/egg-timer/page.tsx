@@ -210,16 +210,16 @@ export default function EggTimerPage() {
               </thead>
               <tbody>
                 {[
-                  ['🍜 라면 계란',       '잼 노른자',    '7:00'],
-                  ['🍙 김밥 계란',       '단단한 완숙',  '14:00'],
-                  ['🥩 장조림 계란',     '표준 완숙',    '11:30'],
-                  ['🍱 마야크(양념장)',  '잼 노른자',    '7:00'],
-                  ['🍜 라멘 아지타마',   '잼 노른자',    '7:00'],
-                  ['🥚 마요계란',       '표준 완숙',    '11:30'],
-                  ['🍳 데빌드 에그',     '단단한 완숙',  '14:00'],
-                  ['🥗 반숙 샐러드',     '흐름반숙',     '6:30'],
-                  ['🐔 백숙용',         '단단한 완숙',  '14:00'],
-                  ['🥚 데일리 한 알',   '반숙',         '6:00'],
+                  ['라면 계란',       '잼 노른자',    '7:00'],
+                  ['김밥 계란',       '단단한 완숙',  '14:00'],
+                  ['장조림 계란',     '표준 완숙',    '11:30'],
+                  ['마야크(양념장)',  '잼 노른자',    '7:00'],
+                  ['라멘 아지타마',   '잼 노른자',    '7:00'],
+                  ['마요계란',       '표준 완숙',    '11:30'],
+                  ['데빌드 에그',     '단단한 완숙',  '14:00'],
+                  ['반숙 샐러드',     '흐름반숙',     '6:30'],
+                  ['백숙용',         '단단한 완숙',  '14:00'],
+                  ['데일리 한 알',   '반숙',         '6:00'],
                 ].map(([dish, stage, time], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{dish}</td>
@@ -317,19 +317,18 @@ export default function EggTimerPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: '/tools/cooking/microwave',     icon: '🔥', name: '전자레인지 출력 환산기', desc: '600~1200W 양방향 변환·식품 프리셋' },
-              { href: '/tools/cooking/ramen',         icon: '🍜', name: '라면 물양 계산기',       desc: '라면별 권장 물양·조리 시간' },
-              { href: '/tools/cooking/frying',        icon: '🍳', name: '튀김 시간 계산기',       desc: '재료별 기름 온도·튀김 시간' },
-              { href: '/tools/cooking/thawing',       icon: '🧊', name: '해동 시간 계산기',       desc: '식품·두께·전자레인지별 해동' },
-              { href: '/tools/cooking/baker-percent', icon: '🥖', name: '베이커 퍼센트 계산기',   desc: '제빵 배합비·수분율·르방' },
-              { href: '/tools/cooking/serving',       icon: '🍽️', name: '1인분 분량 계산기',     desc: '재료별 인분 분량·장보기 리스트' },
+              { href: '/tools/cooking/microwave',     name: '전자레인지 출력 환산기', desc: '600~1200W 양방향 변환·식품 프리셋' },
+              { href: '/tools/cooking/ramen',         name: '라면 물양 계산기',       desc: '라면별 권장 물양·조리 시간' },
+              { href: '/tools/cooking/frying',        name: '튀김 시간 계산기',       desc: '재료별 기름 온도·튀김 시간' },
+              { href: '/tools/cooking/thawing',       name: '해동 시간 계산기',       desc: '식품·두께·전자레인지별 해동' },
+              { href: '/tools/cooking/baker-percent', name: '베이커 퍼센트 계산기',   desc: '제빵 배합비·수분율·르방' },
+              { href: '/tools/cooking/serving',       name: '1인분 분량 계산기',     desc: '재료별 인분 분량·장보기 리스트' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

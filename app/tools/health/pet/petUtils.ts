@@ -390,7 +390,7 @@ export function runPetUtilsSelfTest(): { passed: number; failed: number; errors:
   const errors: string[] = []
   let passed = 0
   const expect = (label: string, actual: unknown, expected: unknown) => {
-    if (actual === expected) { passed++ } else { errors.push(`❌ ${label}: ${actual} ≠ ${expected}`) }
+    if (actual === expected) { passed++ } else { errors.push(`✕ ${label}: ${actual} ≠ ${expected}`) }
   }
 
   // 강아지 성견 6조합

@@ -242,7 +242,7 @@ export default function RealEstatePage() {
         {/* ── 5. 대출 레버리지 효과 가이드 ── */}
         <div>
           <h2 className="g-h2">
-            🔑 대출 레버리지 효과 완전 가이드
+            대출 레버리지 효과 완전 가이드
           </h2>
           <div style={{
             background: 'color-mix(in srgb, var(--accent) 5%, transparent)',
@@ -283,7 +283,7 @@ export default function RealEstatePage() {
             borderRadius: 'var(--radius-m)',
             padding: '14px 18px',
           }}>
-            <p style={{ fontSize: '13px', color: 'var(--red-600)', fontWeight: 700, marginBottom: '8px' }}>⚠️ 위험 측면</p>
+            <p style={{ fontSize: '13px', color: 'var(--red-600)', fontWeight: 700, marginBottom: '8px' }}>위험 측면</p>
             <ul style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85, paddingLeft: '20px', margin: 0 }}>
               <li>가격 하락 시 손실도 동일한 비율로 확대됩니다.</li>
               <li>매입가 10% 하락 시 자기자본 50% 손실이 가능합니다 (LTV 80% 기준).</li>
@@ -417,11 +417,11 @@ export default function RealEstatePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/loan',        icon: '💳', name: '대출이자 계산기',          desc: '원리금균등·원금균등 상환 계획' },
-              { href: '/tools/finance/compound',    icon: '📈', name: '복리 계산기',              desc: '대안 투자 수익 비교 (예금·적금)' },
-              { href: '/tools/finance/inheritance', icon: '🏛️', name: '상속·증여세 비교',         desc: '부동산 증여·상속 세액 시뮬레이션' },
-              { href: '/tools/finance/dividend',    icon: '💰', name: '월배당 자산 계산기',       desc: '대안 투자 — 배당 ETF 목표 원금' },
-              { href: '/tools/finance/car-cost',    icon: '🚗', name: '자동차 유지비 계산기',     desc: '월·연 환산 유지비 분석' },
+              { href: '/tools/finance/loan',        name: '대출이자 계산기',          desc: '원리금균등·원금균등 상환 계획' },
+              { href: '/tools/finance/compound',    name: '복리 계산기',              desc: '대안 투자 수익 비교 (예금·적금)' },
+              { href: '/tools/finance/inheritance', name: '상속·증여세 비교',         desc: '부동산 증여·상속 세액 시뮬레이션' },
+              { href: '/tools/finance/dividend',    name: '월배당 자산 계산기',       desc: '대안 투자 — 배당 ETF 목표 원금' },
+              { href: '/tools/finance/car-cost',    name: '자동차 유지비 계산기',     desc: '월·연 환산 유지비 분석' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -436,7 +436,6 @@ export default function RealEstatePage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

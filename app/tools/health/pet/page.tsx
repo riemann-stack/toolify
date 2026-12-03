@@ -483,17 +483,16 @@ export default function PetPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi',        icon: '⚖️', name: 'BMI 계산기',          desc: '보호자 건강도 챙기세요' },
-              { href: '/tools/health/weightloss',  icon: '🎯', name: '체중 감량 기간 계산기', desc: '칼로리 적자로 달성일 예측' },
-              { href: '/tools/health/bmr',         icon: '🔥', name: '기초대사량 계산기',     desc: '보호자 일일 칼로리 계산' },
-              { href: '/tools/date/dday',          icon: '📅', name: 'D-day 계산기',         desc: '예방접종·검진 일정 관리' },
+              { href: '/tools/health/bmi',        name: 'BMI 계산기',          desc: '보호자 건강도 챙기세요' },
+              { href: '/tools/health/weightloss',  name: '체중 감량 기간 계산기', desc: '칼로리 적자로 달성일 예측' },
+              { href: '/tools/health/bmr',         name: '기초대사량 계산기',     desc: '보호자 일일 칼로리 계산' },
+              { href: '/tools/date/dday',          name: 'D-day 계산기',         desc: '예방접종·검진 일정 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

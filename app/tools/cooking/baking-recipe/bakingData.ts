@@ -51,7 +51,6 @@ export interface RatioSpec {
 export interface BakingItem {
   id: string
   name: string
-  icon: string
   defaultBase: IngredientKey
   baseOptions: IngredientKey[]
   typicalRatios: Partial<Record<IngredientKey, RatioSpec>>
@@ -62,8 +61,7 @@ export interface BakingItem {
 
 export const BAKING_ITEMS: BakingItem[] = [
   {
-    id: 'madeleine', name: '마들렌', icon: '🐚',
-    defaultBase: 'egg',
+    id: 'madeleine', name: '마들렌', defaultBase: 'egg',
     baseOptions: ['egg', 'flour', 'butter'],
     typicalRatios: {
       egg:           { default: 100 },
@@ -78,8 +76,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '계란 100% 기준이 가장 직관적. 동량 (1:1:1:1) 클래식 구조.',
   },
   {
-    id: 'poundcake', name: '파운드케이크', icon: '🍰',
-    defaultBase: 'butter',
+    id: 'poundcake', name: '파운드케이크', defaultBase: 'butter',
     baseOptions: ['butter', 'egg', 'flour', 'sugar'],
     typicalRatios: {
       butter:        { default: 100 },
@@ -95,8 +92,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '버터·설탕·계란·밀가루 = 1:1:1:1 황금비율.',
   },
   {
-    id: 'cookie', name: '쿠키', icon: '🍪',
-    defaultBase: 'flour',
+    id: 'cookie', name: '쿠키', defaultBase: 'flour',
     baseOptions: ['flour', 'butter'],
     typicalRatios: {
       flour:         { default: 100 },
@@ -113,8 +109,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '버터/밀가루 비율이 식감 핵심. 고비율 → 퍼짐 ↑ → 냉장 휴지 권장.',
   },
   {
-    id: 'muffin', name: '머핀', icon: '🧁',
-    defaultBase: 'flour',
+    id: 'muffin', name: '머핀', defaultBase: 'flour',
     baseOptions: ['flour'],
     typicalRatios: {
       flour:         { default: 100 },
@@ -129,8 +124,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '액체·유지 비율이 촉촉함 결정.',
   },
   {
-    id: 'macaron', name: '마카롱', icon: '🥮',
-    defaultBase: 'eggWhite',
+    id: 'macaron', name: '마카롱', defaultBase: 'eggWhite',
     baseOptions: ['eggWhite', 'almondPowder'],
     typicalRatios: {
       eggWhite:      { default: 100 },
@@ -143,8 +137,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '흰자·아몬드가루 비율이 핵심. 머랭 안정성·건조·굽기 모두 민감.',
   },
   {
-    id: 'scone', name: '스콘', icon: '🥐',
-    defaultBase: 'flour',
+    id: 'scone', name: '스콘', defaultBase: 'flour',
     baseOptions: ['flour'],
     typicalRatios: {
       flour:         { default: 100 },
@@ -159,8 +152,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '차가운 버터·과한 반죽 X = 결대로 부서지는 식감.',
   },
   {
-    id: 'financier', name: '휘낭시에', icon: '🟫',
-    defaultBase: 'eggWhite',
+    id: 'financier', name: '휘낭시에', defaultBase: 'eggWhite',
     baseOptions: ['eggWhite', 'almondPowder'],
     typicalRatios: {
       eggWhite:      { default: 100 },
@@ -174,8 +166,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '브라운 버터(뵈르 누아제트)가 풍미 핵심.',
   },
   {
-    id: 'castella', name: '카스테라', icon: '🟨',
-    defaultBase: 'egg',
+    id: 'castella', name: '카스테라', defaultBase: 'egg',
     baseOptions: ['egg', 'flour'],
     typicalRatios: {
       egg:           { default: 100 },
@@ -189,8 +180,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '계란 거품 안정성 핵심. 강력분 사용 (글루텐).',
   },
   {
-    id: 'brownie', name: '브라우니', icon: '🍫',
-    defaultBase: 'chocolate',
+    id: 'brownie', name: '브라우니', defaultBase: 'chocolate',
     baseOptions: ['chocolate', 'butter', 'flour'],
     typicalRatios: {
       chocolate:     { default: 100 },
@@ -205,8 +195,7 @@ export const BAKING_ITEMS: BakingItem[] = [
     notes: '초콜릿 100% 기준. 밀가루 적게 = 진한 fudgy.',
   },
   {
-    id: 'custard', name: '커스터드 크림', icon: '🍮',
-    defaultBase: 'milk',
+    id: 'custard', name: '커스터드 크림', defaultBase: 'milk',
     baseOptions: ['milk', 'eggYolk'],
     typicalRatios: {
       milk:          { default: 100 },

@@ -14,15 +14,15 @@ type Tab = 'search' | 'categories' | 'debug' | 'guide'
 const STORAGE_KEY = 'youtil_http_status_v1'
 const FAV_KEY = 'youtil_http_status_favs'
 
-const DEBUG_FILTERS: { id: DebugCategory; label: string; emoji: string }[] = [
-  { id: 'all',        label: '전체',          emoji: '✨' },
-  { id: 'auth',       label: '인증',          emoji: '🔐' },
-  { id: 'cors',       label: 'CORS',         emoji: '🌐' },
-  { id: 'timeout',    label: '타임아웃',       emoji: '⏱️' },
-  { id: 'rate',       label: 'Rate Limit',   emoji: '🚦' },
-  { id: 'server',     label: '서버 오류',      emoji: '🚨' },
-  { id: 'redirect',   label: '리다이렉트',     emoji: '↪️' },
-  { id: 'validation', label: 'Validation',   emoji: '📋' },
+const DEBUG_FILTERS: { id: DebugCategory; label: string; }[] = [
+  { id: 'all',        label: '전체' },
+  { id: 'auth',       label: '인증' },
+  { id: 'cors',       label: 'CORS' },
+  { id: 'timeout',    label: '타임아웃' },
+  { id: 'rate',       label: 'Rate Limit' },
+  { id: 'server',     label: '서버 오류' },
+  { id: 'redirect',   label: '리다이렉트' },
+  { id: 'validation', label: 'Validation' },
 ]
 
 export default function HttpStatusClient() {
@@ -175,7 +175,7 @@ export default function HttpStatusClient() {
                   className={`${s.filterChip} ${filter === cat.id ? s.filterChipActive : ''}`}
                   onClick={() => { setFilter(cat.id); setSelectedCode(null) }}
                 >
-                  {cat.emoji} {cat.label}
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -233,7 +233,7 @@ export default function HttpStatusClient() {
               {(['1xx', '2xx', '3xx', '4xx', '5xx', 'nonstandard'] as CategoryKey[]).map((cat) => (
                 <a key={cat} href={`#cat-${cat}`} className={s.jumpChip}
                    style={{ borderColor: CATEGORY_META[cat].color + '40', color: CATEGORY_META[cat].color }}>
-                  {CATEGORY_META[cat].emoji} {cat}
+                  {cat}
                 </a>
               ))}
             </div>
@@ -246,7 +246,7 @@ export default function HttpStatusClient() {
               <div key={cat} id={`cat-${cat}`} className={s.catSection} style={{ borderLeftColor: meta.color }}>
                 <div className={s.catHeader}>
                   <h3 className={s.catTitle} style={{ color: meta.color }}>
-                    {meta.emoji} {cat} {meta.label}
+                    {cat} {meta.label}
                   </h3>
                   <span className={s.catRange}>{meta.range} · {codes.length}개</span>
                 </div>
@@ -284,7 +284,7 @@ export default function HttpStatusClient() {
                   className={`${s.filterChip} ${debugFilter === f.id ? s.filterChipActive : ''}`}
                   onClick={() => setDebugFilter(f.id)}
                 >
-                  {f.emoji} {f.label}
+                  {f.label}
                 </button>
               ))}
             </div>
@@ -292,7 +292,7 @@ export default function HttpStatusClient() {
 
           {filteredScenarios.map((sc) => (
             <div key={sc.id} className={s.scenarioCard}>
-              <p className={s.scenarioTitle}>{sc.emoji} {sc.title}</p>
+              <p className={s.scenarioTitle}>{sc.title}</p>
               <div className={s.scenarioSection}>
                 <p className={s.scenarioSubtitle}>가능한 원인</p>
                 <ul className={s.scenarioList}>
@@ -343,7 +343,7 @@ export default function HttpStatusClient() {
                   const samples = getCodesByCategory(cat).slice(0, 4).map((c) => c.code).join(', ')
                   return (
                     <tr key={cat}>
-                      <td><span style={{ color: meta.color, fontWeight: 700 }}>{meta.emoji} {cat}</span></td>
+                      <td><span style={{ color: meta.color, fontWeight: 700 }}>{cat}</span></td>
                       <td>{meta.range}</td>
                       <td>{meta.label} ({meta.desc})</td>
                       <td className={s.mono}>{samples}</td>
@@ -375,7 +375,7 @@ export default function HttpStatusClient() {
                     <div className={s.confusionBody}>
                       <p><strong>{pair.a}</strong>: {pair.aDesc}</p>
                       <p><strong>{pair.b}</strong>: {pair.bDesc}</p>
-                      <p className={s.confusionUsage}>💡 {pair.usage}</p>
+                      <p className={s.confusionUsage}>{pair.usage}</p>
                     </div>
                   </div>
                 )
@@ -402,15 +402,15 @@ export default function HttpStatusClient() {
                 <tr><th scope="col">프레임워크</th><th scope="col">패턴</th><th scope="col">기본 응답</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>🍃 Spring Boot</strong></td><td><code className={s.codeMono}>@PostMapping</code></td><td>200 OK (또는 ResponseEntity로 201)</td></tr>
-                <tr><td><strong>🍃 Spring Boot</strong></td><td><code className={s.codeMono}>@DeleteMapping</code></td><td>200 OK (수동 204 권장)</td></tr>
-                <tr><td><strong>🍃 Spring Boot</strong></td><td>@Valid 실패</td><td>400 Bad Request (자동)</td></tr>
-                <tr><td><strong>🟢 Express</strong></td><td><code className={s.codeMono}>res.json()</code></td><td>200 OK</td></tr>
-                <tr><td><strong>🟢 Express</strong></td><td>error middleware</td><td>500 (next(err) 시 기본)</td></tr>
-                <tr><td><strong>🐍 FastAPI</strong></td><td>Pydantic validation 실패</td><td>422 Unprocessable Entity</td></tr>
-                <tr><td><strong>🐍 FastAPI</strong></td><td><code className={s.codeMono}>HTTPException</code></td><td>지정 status_code</td></tr>
-                <tr><td><strong>🐍 Django REST</strong></td><td>serializer.is_valid() 실패</td><td>400 Bad Request</td></tr>
-                <tr><td><strong>🐍 Django REST</strong></td><td>permission 실패</td><td>403 Forbidden</td></tr>
+                <tr><td><strong>Spring Boot</strong></td><td><code className={s.codeMono}>@PostMapping</code></td><td>200 OK (또는 ResponseEntity로 201)</td></tr>
+                <tr><td><strong>Spring Boot</strong></td><td><code className={s.codeMono}>@DeleteMapping</code></td><td>200 OK (수동 204 권장)</td></tr>
+                <tr><td><strong>Spring Boot</strong></td><td>@Valid 실패</td><td>400 Bad Request (자동)</td></tr>
+                <tr><td><strong>Express</strong></td><td><code className={s.codeMono}>res.json()</code></td><td>200 OK</td></tr>
+                <tr><td><strong>Express</strong></td><td>error middleware</td><td>500 (next(err) 시 기본)</td></tr>
+                <tr><td><strong>FastAPI</strong></td><td>Pydantic validation 실패</td><td>422 Unprocessable Entity</td></tr>
+                <tr><td><strong>FastAPI</strong></td><td><code className={s.codeMono}>HTTPException</code></td><td>지정 status_code</td></tr>
+                <tr><td><strong>Django REST</strong></td><td>serializer.is_valid() 실패</td><td>400 Bad Request</td></tr>
+                <tr><td><strong>Django REST</strong></td><td>permission 실패</td><td>403 Forbidden</td></tr>
               </tbody>
             </table>
           </div>
@@ -444,7 +444,7 @@ function CodeCard({ code, color, isFav, onClick, onToggleFav }: {
     <div className={s.codeCard} style={{ borderColor: color + '40' }}>
       <button type="button" className={s.codeCardMain} onClick={onClick}>
         <span className={s.codeBig} style={{ color }}>{code.code}</span>
-        <span className={s.codeName}>{code.emoji} {code.name}</span>
+        <span className={s.codeName}>{code.name}</span>
         <span className={s.codeNameKr}>{code.nameKr}</span>
         <span className={s.codeShort}>{code.shortDesc}</span>
       </button>
@@ -470,7 +470,6 @@ function DetailCard({ code, isFav, onToggleFav, onClose, color, categoryLabel }:
       <div className={s.detailHero}>
         <p className={s.detailCode} style={{ color }}>{code.code}</p>
         <div className={s.detailMeta}>
-          <p className={s.detailEmoji}>{code.emoji}</p>
           <p className={s.detailName}>{code.name}</p>
           <p className={s.detailNameKr}>{code.nameKr}</p>
           <div className={s.badgeRow}>

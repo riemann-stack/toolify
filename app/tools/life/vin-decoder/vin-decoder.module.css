@@ -102,7 +102,7 @@
 /* ── 결과 카드 ── */
 .resultList { display: flex; flex-direction: column; gap: 10px; }
 .resRow {
-  display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start;
+  display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px 16px;
 }
 .resIcon { font-size: 20px; line-height: 1.2; }

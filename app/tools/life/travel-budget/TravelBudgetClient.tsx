@@ -257,7 +257,6 @@ export default function TravelBudgetClient() {
                   onClick={() => changeSelection({ cityId: c.id })}
                   type="button"
                 >
-                  <span className={s.cityFlag} aria-hidden="true">{c.flag}</span>
                   <span className={s.cityName}>{c.shortName}</span>
                 </button>
               ))}
@@ -287,7 +286,7 @@ export default function TravelBudgetClient() {
                     type="button"
                     style={{ borderColor: style === st.id ? st.color : undefined }}
                   >
-                    {st.emoji} {st.label}
+                    {st.label}
                   </button>
                 ))}
               </div>
@@ -304,7 +303,7 @@ export default function TravelBudgetClient() {
                       onClick={() => changeSelection({ season: sn.id })}
                       type="button"
                     >
-                      {sn.emoji} {sn.label.split(' ')[0]}
+                      {sn.label.split(' ')[0]}
                     </button>
                   ))}
                 </div>
@@ -380,19 +379,19 @@ export default function TravelBudgetClient() {
             <span className={s.cardLabel}>9 항목 입력 (만원)</span>
             <div className={s.itemGrid}>
               {[
-                { id: 'flight',    emoji: '✈️', label: '항공권 (왕복 1인)',  v: flight,    set: setFlight,    perPerson: true },
-                { id: 'hotel',     emoji: '🏨', label: '숙박 (1박 1인)',      v: hotel,     set: setHotel,     perPerson: true },
-                { id: 'food',      emoji: '🍽️', label: '식비 (1일 1인)',      v: food,      set: setFood,      perPerson: true },
-                { id: 'transport', emoji: '🚕', label: '교통·투어 (1일 1인)', v: transport, set: setTransport, perPerson: true },
-                { id: 'shopping',  emoji: '🛍️', label: '쇼핑 (총액)',         v: shopping,  set: setShopping,  perPerson: false },
-                { id: 'ticket',    emoji: '🎟️', label: '입장권·액티비티 (총액)', v: ticket,   set: setTicket,    perPerson: false },
-                { id: 'comm',      emoji: '📱', label: '통신·로밍 (총액)',    v: comm,      set: setComm,      perPerson: false },
-                { id: 'insurance', emoji: '🛡️', label: '여행자보험 (1인)',    v: insurance, set: setInsurance, perPerson: true },
-                { id: 'etc',       emoji: '💵', label: '기타 (총액)',         v: etc,       set: setEtc,       perPerson: false },
+                { id: 'flight',    label: '항공권 (왕복 1인)',  v: flight,    set: setFlight,    perPerson: true },
+                { id: 'hotel',     label: '숙박 (1박 1인)',      v: hotel,     set: setHotel,     perPerson: true },
+                { id: 'food',      label: '식비 (1일 1인)',      v: food,      set: setFood,      perPerson: true },
+                { id: 'transport', label: '교통·투어 (1일 1인)', v: transport, set: setTransport, perPerson: true },
+                { id: 'shopping',  label: '쇼핑 (총액)',         v: shopping,  set: setShopping,  perPerson: false },
+                { id: 'ticket',    label: '입장권·액티비티 (총액)', v: ticket,   set: setTicket,    perPerson: false },
+                { id: 'comm',      label: '통신·로밍 (총액)',    v: comm,      set: setComm,      perPerson: false },
+                { id: 'insurance', label: '여행자보험 (1인)',    v: insurance, set: setInsurance, perPerson: true },
+                { id: 'etc',       label: '기타 (총액)',         v: etc,       set: setEtc,       perPerson: false },
               ].map((it) => (
                 <div key={it.id} className={s.itemCard}>
                   <label className={s.itemLabel} htmlFor={`tb-item-${it.id}`}>
-                    {it.emoji} {it.label}
+                    {it.label}
                   </label>
                   <input
                     id={`tb-item-${it.id}`}
@@ -407,7 +406,7 @@ export default function TravelBudgetClient() {
                 </div>
               ))}
             </div>
-            <p className={s.helpText}>💡 도시·스타일·시즌·항공사를 바꾸면 직접 고치지 않은 항목은 새 조건의 평균값으로 다시 채워져요. 숙박은 <strong style={{ color: 'var(--text)' }}>(여행일수 − 1)박</strong>으로 계산됩니다 (예: 5일 → 4박, 1일 → 0박). 식비·교통은 매일 발생. 모든 항목은 <strong style={{ color: 'var(--text)' }}>1인 단위</strong> — 2인 1실·택시 분담 시 실제는 더 저렴할 수 있어요.</p>
+            <p className={s.helpText}>도시·스타일·시즌·항공사를 바꾸면 직접 고치지 않은 항목은 새 조건의 평균값으로 다시 채워져요. 숙박은 <strong style={{ color: 'var(--text)' }}>(여행일수 − 1)박</strong>으로 계산됩니다 (예: 5일 → 4박, 1일 → 0박). 식비·교통은 매일 발생. 모든 항목은 <strong style={{ color: 'var(--text)' }}>1인 단위</strong> — 2인 1실·택시 분담 시 실제는 더 저렴할 수 있어요.</p>
           </div>
 
           <div className={s.card}>
@@ -449,7 +448,7 @@ export default function TravelBudgetClient() {
           {/* 메인 결과 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
-              <p className={s.heroLabel}>{city.flag} {city.shortName} · {STYLES.find((s) => s.id === style)!.label} · {inp.days}일 · {inp.people}명</p>
+              <p className={s.heroLabel}>{city.shortName} · {STYLES.find((s) => s.id === style)!.label} · {inp.days}일 · {inp.people}명</p>
               <p className={s.heroValue}>
                 총 <strong><RollingNumber value={fmtMan(result.total)} /></strong>
               </p>
@@ -487,14 +486,14 @@ export default function TravelBudgetClient() {
                 <tbody>
                   {result.items.map((it) => (
                     <tr key={it.id}>
-                      <td>{it.emoji} {it.label}</td>
+                      <td>{it.label}</td>
                       <td className={s.cellMono}>{fmtMan(it.perPerson)}</td>
                       <td className={s.cellMono}>{fmtMan(it.total)}</td>
                       <td className={s.cellMono} style={{ color: it.color }}>{result.subTotal > 0 ? `${((it.total / result.subTotal) * 100).toFixed(1)}%` : '—'}</td>
                     </tr>
                   ))}
                   <tr className={s.cellSubtitle}><td colSpan={4}>소계의 100% (예비비 별도)</td></tr>
-                  <tr><td>💰 예비비 ({reservePct}%)</td><td className={s.cellMono}>{fmtMan(result.reserve / inp.people)}</td><td className={s.cellMono}>{fmtMan(result.reserve)}</td><td className={s.cellMono}>+{reservePct}%</td></tr>
+                  <tr><td>예비비 ({reservePct}%)</td><td className={s.cellMono}>{fmtMan(result.reserve / inp.people)}</td><td className={s.cellMono}>{fmtMan(result.reserve)}</td><td className={s.cellMono}>+{reservePct}%</td></tr>
                   <tr className={s.cellTotal}>
                     <td><strong>총 합계 (소계+예비비)</strong></td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}><strong>{fmtMan(result.perPerson)}</strong></td>
@@ -535,7 +534,6 @@ export default function TravelBudgetClient() {
                 type="button"
               >
                 <p className={s.cityCardHead}>
-                  <span className={s.cityCardFlag}>{c.flag}</span>
                   <strong>{c.name}</strong>
                   <span className={s.cityCardRegion}>{REGION_LABELS[c.region]}</span>
                 </p>
@@ -545,10 +543,10 @@ export default function TravelBudgetClient() {
                     const total = sty.hotel + sty.food + sty.transport
                     return (
                       <div key={st.id} className={s.cityCardStyle}>
-                        <span className={s.cityCardStyleLabel} style={{ color: st.color }}>{st.emoji} {st.label}</span>
+                        <span className={s.cityCardStyleLabel} style={{ color: st.color }}>{st.label}</span>
                         <span className={s.cityCardStyleVal}>{total}만원/일</span>
                         <span className={s.cityCardStyleBreak}>
-                          🏨{sty.hotel} 🍽️{sty.food} 🚕{sty.transport}
+{sty.hotel}{sty.food}{sty.transport}
                         </span>
                       </div>
                     )
@@ -598,7 +596,7 @@ export default function TravelBudgetClient() {
                 return (
                   <div key={d.id} className={s.diagCard}>
                     <p className={s.diagHead}>
-                      {d.emoji} <strong>{d.label}</strong>
+                      <strong>{d.label}</strong>
                       <span className={s.diagDiff} style={{ color: colorMap[d.status] }}>
                         {d.diffPct > 0 ? '+' : ''}{d.diffPct.toFixed(0)}%
                       </span>
@@ -632,15 +630,15 @@ export default function TravelBudgetClient() {
             <span className={s.cardLabel}>절감 가능 항목 추천</span>
             <div className={s.tipGrid}>
               {[
-                { emoji: '🏨', t: '숙박 절감', d: '호스텔(2~5만원)·에어비앤비·게스트하우스·유스호스텔 활용' },
-                { emoji: '🍽️', t: '식비 절감', d: '로컬 식당(현지가)·편의점·시장·구글맵 평점 4.0+ 검색' },
-                { emoji: '🚕', t: '교통 절감', d: '대중교통 패스(JR·도쿄 메트로·옥토퍼스)·도보·자전거 대여' },
-                { emoji: '🛍️', t: '쇼핑 절감', d: '면세 환급(Tax Refund)·아울렛·세일 시즌·중고시장' },
-                { emoji: '✈️', t: '항공권 절감', d: '비수기 + 화요일 새벽·LCC·경유편·3개월 전 예매' },
-                { emoji: '📱', t: '통신 절감', d: 'eSim(코코·에어랄로 1주 1~3만원)·Wi-Fi 도시락' },
+                { t: '숙박 절감', d: '호스텔(2~5만원)·에어비앤비·게스트하우스·유스호스텔 활용' },
+                { t: '식비 절감', d: '로컬 식당(현지가)·편의점·시장·구글맵 평점 4.0+ 검색' },
+                { t: '교통 절감', d: '대중교통 패스(JR·도쿄 메트로·옥토퍼스)·도보·자전거 대여' },
+                { t: '쇼핑 절감', d: '면세 환급(Tax Refund)·아울렛·세일 시즌·중고시장' },
+                { t: '항공권 절감', d: '비수기 + 화요일 새벽·LCC·경유편·3개월 전 예매' },
+                { t: '통신 절감', d: 'eSim(코코·에어랄로 1주 1~3만원)·Wi-Fi 도시락' },
               ].map((t, i) => (
                 <div key={i} className={s.tipCard}>
-                  <p className={s.tipHead}>{t.emoji} <strong>{t.t}</strong></p>
+                  <p className={s.tipHead}><strong>{t.t}</strong></p>
                   <p className={s.tipDesc}>{t.d}</p>
                 </div>
               ))}
@@ -653,7 +651,7 @@ export default function TravelBudgetClient() {
       {tab === 'compare' && (
         <>
           <div className={s.hero}>
-            <p className={s.heroLabel}>{city.flag} {city.shortName} · {inp.days}일 · {inp.people}명</p>
+            <p className={s.heroLabel}>{city.shortName} · {inp.days}일 · {inp.people}명</p>
             <p className={s.heroValue}>3 스타일 동시 비교</p>
             <p className={s.heroSub}>같은 일정에 배낭·중간·럭셔리 견적</p>
           </div>
@@ -666,7 +664,6 @@ export default function TravelBudgetClient() {
                 style={{ borderTopColor: sc.style.color }}
               >
                 <p className={s.styleCompareHead}>
-                  <span style={{ fontSize: 28 }}>{sc.style.emoji}</span>
                   <strong>{sc.style.label}</strong>
                 </p>
                 <p className={s.styleCompareDesc}>{sc.style.desc}</p>
@@ -710,7 +707,7 @@ export default function TravelBudgetClient() {
                     const diff = sc.result.total - styleComparison[0].result.total
                     return (
                       <tr key={sc.style.id}>
-                        <td>{sc.style.emoji} {sc.style.label}</td>
+                        <td>{sc.style.label}</td>
                         <td className={`${s.cellMono} ${s.cellAccent}`}>{fmtMan(sc.result.total)}</td>
                         <td className={s.cellMono}>{fmtMan(sc.result.perPerson)}</td>
                         <td className={s.cellMono} style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--muted)' }}>
@@ -727,9 +724,9 @@ export default function TravelBudgetClient() {
           <div className={s.warnCard}>
             <strong>스타일 선택 팁</strong>
             <p>
-              • <strong>🎒 배낭</strong>: 호스텔·로컬식·대중교통. 1인 하루 약 5~20만원, 자유로움<br />
-              • <strong>🧳 중간</strong>: 3~4성 호텔·일반 식당·기본 투어. 1인 하루 약 12~40만원, 가성비 최고<br />
-              • <strong>🥂 럭셔리</strong>: 5성·고급식·프라이빗. 1인 하루 약 30~100만원, 휴식·기념일<br />
+              • <strong>배낭</strong>: 호스텔·로컬식·대중교통. 1인 하루 약 5~20만원, 자유로움<br />
+              • <strong>중간</strong>: 3~4성 호텔·일반 식당·기본 투어. 1인 하루 약 12~40만원, 가성비 최고<br />
+              • <strong>럭셔리</strong>: 5성·고급식·프라이빗. 1인 하루 약 30~100만원, 휴식·기념일<br />
               <span style={{ fontSize: 13, color: 'var(--muted)' }}>(현지비 1인 하루, 항공 제외 · 동남아 낮고 일본·유럽·미국 높음)</span><br />
               <br />
               일반 한국 여행객은 <strong>중간 스타일</strong>이 가장 만족도 ↑. 신혼·기념일은 럭셔리, 학생·장기여행은 배낭.
@@ -749,7 +746,7 @@ export default function TravelBudgetClient() {
 /* ─────────────────────────────────────────────
    도넛 차트
    ───────────────────────────────────────────── */
-interface DonutItem { id: string; label: string; total: number; color: string; emoji: string }
+interface DonutItem { id: string; label: string; total: number; color: string; }
 
 function DonutChart({ items, total }: { items: DonutItem[]; total: number }) {
   const filtered = items.filter((it) => it.total > 0)
@@ -797,7 +794,7 @@ function DonutChart({ items, total }: { items: DonutItem[]; total: number }) {
         {filtered.map((d) => (
           <div key={d.id} style={{ display: 'grid', gridTemplateColumns: '14px 1fr auto', alignItems: 'center', gap: 8, fontSize: 14 }}>
             <span style={{ width: 12, height: 12, borderRadius: 3, background: d.color }} />
-            <span style={{ color: 'var(--text)', fontWeight: 600 }}>{d.emoji} {d.label}</span>
+            <span style={{ color: 'var(--text)', fontWeight: 600 }}>{d.label}</span>
             <span style={{ fontFamily: 'var(--font-sans)', color: 'var(--muted)', fontWeight: 700 }}>
               {fmtMan(d.total)} ({((d.total / total) * 100).toFixed(0)}%)
             </span>

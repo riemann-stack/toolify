@@ -370,17 +370,16 @@ export default function GoldenRatioPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/color',     icon: '🎨', name: '색상 코드 변환기',  desc: 'HEX·RGB·HSL 즉시 변환' },
-              { href: '/tools/unit/converter', icon: '📏', name: '단위 변환기',       desc: '길이·면적 등 14종 변환' },
-              { href: '/tools/cooking/recipe', icon: '📐', name: '레시피 비율 계산기', desc: '인분 수 비율 자동 계산' },
-              { href: '/tools/art/lorem',     icon: '📝', name: '더미 텍스트 생성기', desc: '레이아웃 검증용 더미' },
+              { href: '/tools/art/color',     name: '색상 코드 변환기',  desc: 'HEX·RGB·HSL 즉시 변환' },
+              { href: '/tools/unit/converter', name: '단위 변환기',       desc: '길이·면적 등 14종 변환' },
+              { href: '/tools/cooking/recipe', name: '레시피 비율 계산기', desc: '인분 수 비율 자동 계산' },
+              { href: '/tools/art/lorem',     name: '더미 텍스트 생성기', desc: '레이아웃 검증용 더미' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

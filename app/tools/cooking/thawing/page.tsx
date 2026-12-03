@@ -85,10 +85,10 @@ export default function ThawingPage() {
               </thead>
               <tbody>
                 {[
-                  ['🧊 냉장 해동',   '느림 (5~48h)',  '★★★★★', '모든 식품',    '1~2일 내 조리',   'var(--success)'],
-                  ['💧 흐르는 물',   '빠름 (1~7h)',   '★★★★',  '생선·해산물',  '2시간 이내 · 밀봉', 'var(--accent-ink)'],
-                  ['🌡️ 실온 해동',   '보통 (2~16h)',  '★★',    '비권장',       '2시간 초과 금지', 'var(--danger)'],
-                  ['⚡ 전자레인지',  '매우빠름 (5~40분)', '★★★', '얇은 육류',   '즉시 조리 필수',  'var(--warning)'],
+                  ['냉장 해동',   '느림 (5~48h)',  '★★★★★', '모든 식품',    '1~2일 내 조리',   'var(--success)'],
+                  ['흐르는 물',   '빠름 (1~7h)',   '★★★★',  '생선·해산물',  '2시간 이내 · 밀봉', 'var(--accent-ink)'],
+                  ['실온 해동',   '보통 (2~16h)',  '★★',    '비권장',       '2시간 초과 금지', 'var(--danger)'],
+                  ['전자레인지',  '매우빠름 (5~40분)', '★★★', '얇은 육류',   '즉시 조리 필수',  'var(--warning)'],
                 ].map(([m, sp, saf, food, note, color], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: color as string, fontWeight: 700 }}>{m}</td>
@@ -136,14 +136,14 @@ export default function ThawingPage() {
               </thead>
               <tbody>
                 {[
-                  ['🥩 소고기',       '3~4개월', '6~12개월', '공기 최대한 제거·진공포장 시 더 오래'],
-                  ['🐷 돼지고기',     '2~3개월', '6개월',    '1회분씩 소분 냉동'],
-                  ['🍗 닭고기',       '2~3개월', '4개월',    '뼈 제거 후 냉동 시 공간 절약'],
-                  ['🐟 생선 (흰살)',  '2~3개월', '4개월',    '물기 제거 필수·호일 포장'],
-                  ['🦐 새우·오징어',  '2~3개월', '6개월',    '손질 후 냉동·얼음막 코팅'],
-                  ['🥦 채소',         '8~12개월', '12개월',   '블랜칭(데치기) 후 냉동'],
-                  ['🍞 빵',           '1~2개월', '3개월',    '슬라이스 후 냉동·토스터 해동'],
-                  ['🍱 조리된 음식',  '1~2개월', '3개월',    '완전히 식힌 후 소분'],
+                  ['소고기',       '3~4개월', '6~12개월', '공기 최대한 제거·진공포장 시 더 오래'],
+                  ['돼지고기',     '2~3개월', '6개월',    '1회분씩 소분 냉동'],
+                  ['닭고기',       '2~3개월', '4개월',    '뼈 제거 후 냉동 시 공간 절약'],
+                  ['생선 (흰살)',  '2~3개월', '4개월',    '물기 제거 필수·호일 포장'],
+                  ['새우·오징어',  '2~3개월', '6개월',    '손질 후 냉동·얼음막 코팅'],
+                  ['채소',         '8~12개월', '12개월',   '블랜칭(데치기) 후 냉동'],
+                  ['빵',           '1~2개월', '3개월',    '슬라이스 후 냉동·토스터 해동'],
+                  ['조리된 음식',  '1~2개월', '3개월',    '완전히 식힌 후 소분'],
                 ].map(([food, best, max, tip], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{food}</td>
@@ -266,19 +266,19 @@ export default function ThawingPage() {
             식품별 해동 후 조리 팁
           </h2>
           <p className="g-p">
-            6종 식품별 정확한 조리·교차오염 방지 팁. 본 도구의 「📖 식품별 가이드」 탭에서 자세히.
+            6종 식품별 정확한 조리·교차오염 방지 팁. 본 도구의 「식품별 가이드」 탭에서 자세히.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10 }}>
             {[
-              { emoji: '🥩', name: '소·돼지고기', tip: '키친타올 수분 제거 · 굽기 전 10~20분 실온 적응 · 24시간 내 조리' },
-              { emoji: '🍗', name: '닭·가금류 (고위험)', tip: '살모넬라 위험 · 도마/칼 별도 즉시 세척 · 75°C+ 가열 · 12시간 내 조리' },
-              { emoji: '🐟', name: '생선·해산물 (고위험)', tip: '냉장 해동 권장 · 전자레인지 X (식감 손상) · 비린내 줄이기 우유·청주 5분' },
-              { emoji: '🥦', name: '채소·과일', tip: '대부분 냉동 상태로 바로 조리 · 실온 해동 X · 끓는 물·기름 직접' },
-              { emoji: '🍞', name: '빵·반죽', tip: '식빵: 실온 30분~1시간 또는 토스터 직접 · 크루아상: 200°C 오븐 5분' },
-              { emoji: '🍱', name: '조리된 음식', tip: '재가열 시 중심부 75°C에서 1분 이상 · 2시간 이상 실온 방치 시 폐기 · 재냉동 X' },
+              { name: '소·돼지고기', tip: '키친타올 수분 제거 · 굽기 전 10~20분 실온 적응 · 24시간 내 조리' },
+              { name: '닭·가금류 (고위험)', tip: '살모넬라 위험 · 도마/칼 별도 즉시 세척 · 75°C+ 가열 · 12시간 내 조리' },
+              { name: '생선·해산물 (고위험)', tip: '냉장 해동 권장 · 전자레인지 X (식감 손상) · 비린내 줄이기 우유·청주 5분' },
+              { name: '채소·과일', tip: '대부분 냉동 상태로 바로 조리 · 실온 해동 X · 끓는 물·기름 직접' },
+              { name: '빵·반죽', tip: '식빵: 실온 30분~1시간 또는 토스터 직접 · 크루아상: 200°C 오븐 5분' },
+              { name: '조리된 음식', tip: '재가열 시 중심부 75°C에서 1분 이상 · 2시간 이상 실온 방치 시 폐기 · 재냉동 X' },
             ].map((f, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 6 }}>{f.emoji} {f.name}</p>
+                <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 6 }}>{f.name}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{f.tip}</p>
               </div>
             ))}
@@ -291,7 +291,7 @@ export default function ThawingPage() {
             식품 안전 위험도 — 5요인 평가
           </h2>
           <p className="g-p">
-            본 도구의 「해동 시간」 탭에서 자동 평가. 4단계 위험도(🟢 안전 / 🟡 주의 / 🟠 위험 / 🔴 매우 위험)로 표시.
+            본 도구의 「해동 시간」 탭에서 자동 평가. 4단계 위험도(안전 / 주의 / 위험 / 매우 위험)로 표시.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 480 }}>
@@ -302,11 +302,11 @@ export default function ThawingPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>해동 방법</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>🟢 냉장 / 🟡 찬물·전자레인지 / 🔴 실온</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>식품 종류</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>🟢 일반 / 🟡 닭·생선·해산물·조리음식 (고위험)</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>두께</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>🟢 ~5cm / 🟡 5~7cm / 🟠 7cm+ (덩어리)</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>위험 온도대 노출</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>🔴 실온 + 2시간 초과 / 🟡 찬물 + 2시간 초과 / 🟢 안전</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>치명적 조합</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>🔴 닭/생선 + 실온 / 🔴 5cm+ + 실온 / 🔴 조리음식 + 4시간+</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>해동 방법</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 / 찬물·전자레인지 / 실온</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>식품 종류</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>일반 / 닭·생선·해산물·조리음식 (고위험)</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>두께</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>~5cm / 5~7cm / 7cm+ (덩어리)</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>위험 온도대 노출</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>실온 + 2시간 초과 / 찬물 + 2시간 초과 / 안전</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>치명적 조합</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>닭/생선 + 실온 / 5cm+ + 실온 / 조리음식 + 4시간+</td></tr>
               </tbody>
             </table>
           </div>
@@ -327,13 +327,13 @@ export default function ThawingPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🥓 삼겹살 600g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>600g · 2cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 6시간 · 급하면 찬물 약 50분</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🍗 닭볶음탕 1마리</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>1kg · 4cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 11시간 · 급하면 찬물 1.5~2시간</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🍖 갈비 2kg</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>2kg · 5cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 23시간 (하루 전 이동)</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🐟 갈치 500g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>500g · 3cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 5시간</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🦐 새우 500g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>500g · 1cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>찬물 20~30분 (밀봉)</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🦑 오징어 400g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>400g · 1cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>찬물 20~30분 (밀봉)</td></tr>
-                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>🎁 명절 갈비 5kg</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>5kg · 5cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 2일(44~50시간) · 2~3일 전 미리</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>삼겹살 600g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>600g · 2cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 6시간 · 급하면 찬물 약 50분</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>닭볶음탕 1마리</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>1kg · 4cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 11시간 · 급하면 찬물 1.5~2시간</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>갈비 2kg</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>2kg · 5cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 23시간 (하루 전 이동)</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>갈치 500g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>500g · 3cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 5시간</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>새우 500g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>500g · 1cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>찬물 20~30분 (밀봉)</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>오징어 400g</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>400g · 1cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>찬물 20~30분 (밀봉)</td></tr>
+                <tr><td style={{ padding: '10px 12px', color: 'var(--text)' }}>명절 갈비 5kg</td><td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>5kg · 5cm</td><td style={{ padding: '10px 12px', color: 'var(--muted)' }}>냉장 약 2일(44~50시간) · 2~3일 전 미리</td></tr>
               </tbody>
             </table>
           </div>
@@ -358,18 +358,17 @@ export default function ThawingPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/recipe', icon: '📐', name: '레시피 비율 계산기', desc: '인분 수에 맞게 재료 자동 계산' },
-              { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기', desc: '쌀·고기·파스타 분량' },
-              { href: '/tools/cooking/ramen', icon: '🍜', name: '라면 물양 계산기', desc: '제품별 권장 물양·조리시간' },
-              { href: '/tools/cooking/nuts', icon: '🌰', name: '견과류 섭취량 계산기', desc: '견과류별 하루 권장량' },
-              { href: '/tools/date/dday', icon: '📅', name: 'D-day 계산기', desc: '해동 알림·유통기한 관리' },
+              { href: '/tools/cooking/recipe', name: '레시피 비율 계산기', desc: '인분 수에 맞게 재료 자동 계산' },
+              { href: '/tools/cooking/serving', name: '1인분 분량 계산기', desc: '쌀·고기·파스타 분량' },
+              { href: '/tools/cooking/ramen', name: '라면 물양 계산기', desc: '제품별 권장 물양·조리시간' },
+              { href: '/tools/cooking/nuts', name: '견과류 섭취량 계산기', desc: '견과류별 하루 권장량' },
+              { href: '/tools/date/dday', name: 'D-day 계산기', desc: '해동 알림·유통기한 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

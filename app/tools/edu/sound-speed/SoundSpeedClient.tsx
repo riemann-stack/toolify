@@ -112,7 +112,7 @@ export default function SoundSpeedClient() {
         `[천둥 번개 거리]`,
         `시간 차: ${thunderSec}초 · 기온: ${tempC}°C (음속 ${soundSpeed.toFixed(1)}m/s)`,
         `거리: ${fmtDist(thunderResult.distM)} (${thunderResult.distKm.toFixed(2)}km)`,
-        `⚠️ ${THUNDER_WARNING}`,
+        `${THUNDER_WARNING}`,
         ``,
         `https://youtil.kr/tools/edu/sound-speed`,
       ].join('\n')
@@ -263,7 +263,7 @@ export default function SoundSpeedClient() {
 
           {/* 낙뢰 안전 안내 — 거리와 무관하게 동일 */}
           <div className={s.safetyNote}>
-            ⚠️ <strong>{THUNDER_WARNING}.</strong>
+            <strong>{THUNDER_WARNING}.</strong>
             <br />NWS(미국 기상청) 권고: &quot;천둥이 들리면 실내로(When Thunder Roars, Go Indoors)&quot; —
             마지막 천둥 후 <strong>30분간 실내 대기</strong>.
           </div>
@@ -402,7 +402,6 @@ export default function SoundSpeedClient() {
                   type="button"
                   aria-pressed={distM === d.m}
                 >
-                  <span className={s.distPresetEmoji}>{d.emoji}</span>
                   {d.name}
                   <span className={s.distPresetMeta}>{d.meta}</span>
                 </button>
@@ -447,7 +446,7 @@ export default function SoundSpeedClient() {
                     const isCurrent = distM === d.m
                     return (
                       <tr key={d.m} className={isCurrent ? s.currentRow : ''}>
-                        <td>{d.emoji} {d.name}</td>
+                        <td>{d.name}</td>
                         <td>{d.meta}</td>
                         <td style={{ color: '#C2410C' }}>{fmtTime(sT)}</td>
                         <td style={{ color: 'var(--teal-700)' }}>{lT < 0.001 ? '거의 즉시' : fmtTime(lT)}</td>
@@ -485,8 +484,8 @@ export default function SoundSpeedClient() {
               padding: '16px 18px', fontFamily: 'var(--font-mono)',
               fontSize: 15, color: 'var(--text)', lineHeight: 2,
             }}>
-              <div>💡 <strong style={{ color: 'var(--teal-700)' }}>빛의 속도</strong>: 299,792,458 m/s ≈ 30만 km/s</div>
-              <div>🔊 <strong style={{ color: '#C2410C' }}>음속 (공기, {tempC}°C)</strong>: {soundSpeed.toFixed(1)} m/s</div>
+              <div><strong style={{ color: 'var(--teal-700)' }}>빛의 속도</strong>: 299,792,458 m/s ≈ 30만 km/s</div>
+              <div><strong style={{ color: '#C2410C' }}>음속 (공기, {tempC}°C)</strong>: {soundSpeed.toFixed(1)} m/s</div>
               <div style={{ paddingLeft: 20, color: 'var(--muted)', fontSize: 14 }}>
                 → 빛은 소리의 약 <strong style={{ color: 'var(--teal-700)' }}>{Math.round(arrivalResult.ratio).toLocaleString()}배</strong> 빠름
               </div>
@@ -499,14 +498,14 @@ export default function SoundSpeedClient() {
               같은 1km 거리 도달 시간
             </p>
             <div className={s.vsBarRow}>
-              <span className={s.vsBarLabel}>💡 빛</span>
+              <span className={s.vsBarLabel}>빛</span>
               <div className={s.vsBarTrack}>
                 <div className={`${s.vsBarFill} ${s.vsBarLight}`} style={{ width: '0.1%' }} />
               </div>
               <span className={s.vsBarValue}>{fmtTime(1000 / LIGHT_SPEED)}</span>
             </div>
             <div className={s.vsBarRow}>
-              <span className={s.vsBarLabel}>🔊 소리</span>
+              <span className={s.vsBarLabel}>소리</span>
               <div className={s.vsBarTrack}>
                 <div className={`${s.vsBarFill} ${s.vsBarSound}`} style={{ width: '100%' }} />
               </div>
@@ -550,7 +549,7 @@ export default function SoundSpeedClient() {
                     const rows: { name: string; kmh: number; isSuperSonic: boolean; isMach?: boolean; officialMach: number | null }[] =
                       [...VEHICLE_SPEEDS]
                     rows.splice(MACH_ROW_INDEX, 0, {
-                      name: `🌬️ 음속 (지상 ${tempC}°C)`, kmh: soundSpeed * 3.6, isSuperSonic: false, isMach: true, officialMach: null,
+                      name: `음속 (지상 ${tempC}°C)`, kmh: soundSpeed * 3.6, isSuperSonic: false, isMach: true, officialMach: null,
                     })
                     return rows.map((v, i) => {
                       const mach = (v.kmh * 1000 / 3600) / soundSpeed

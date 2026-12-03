@@ -274,17 +274,16 @@ export default function FoodStoragePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/thawing', icon: '🧊', name: '해동 시간 계산기',  desc: '고기 해동 시간·안전 가이드' },
-              { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기',     desc: '인분별 장보기 분량 가이드' },
-              { href: '/tools/cooking/recipe',  icon: '📐', name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 조정' },
-              { href: '/tools/date/dday',       icon: '📅', name: 'D-day 계산기',          desc: '소비 기한·기념일 D-day' },
+              { href: '/tools/cooking/thawing', name: '해동 시간 계산기',  desc: '고기 해동 시간·안전 가이드' },
+              { href: '/tools/cooking/serving', name: '1인분 분량 계산기',     desc: '인분별 장보기 분량 가이드' },
+              { href: '/tools/cooking/recipe',  name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 조정' },
+              { href: '/tools/date/dday',       name: 'D-day 계산기',          desc: '소비 기한·기념일 D-day' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }} aria-hidden="true">{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

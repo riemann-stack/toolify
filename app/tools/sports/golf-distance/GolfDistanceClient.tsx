@@ -661,7 +661,7 @@ function AnalysisView({
                       <span className={`${s.gapBadge} ${
                         g.level === 'ok' ? s.gapOk : g.level === 'tight' ? s.gapTight : s.gapWide
                       }`}>
-                        {g.level === 'ok' ? '✅ 적정' : g.level === 'tight' ? '⚠️ 좁음' : '🚨 넓음'}
+                        {g.level === 'ok' ? '✓ 적정' : g.level === 'tight' ? '좁음' : '넓음'}
                       </span>
                     </td>
                     <td style={{ color: 'var(--muted)', fontSize: 14 }}>{g.suggestion ?? '-'}</td>
@@ -678,7 +678,6 @@ function AnalysisView({
         <div className={s.section}>
           {recommendations.map((rec, i) => (
             <div key={i} className={s.recommendCard}>
-              <div className={s.recommendIcon}>💡</div>
               <div className={s.recommendBody}>
                 <span className={s.recommendBadge}>추천</span>
                 <p className={s.recommendText}>
@@ -692,7 +691,7 @@ function AnalysisView({
 
       {recommendations.length === 0 && gapList.length > 0 && (
         <div className={s.infoBox}>
-          ✨ 클럽 간 거리 간격이 전반적으로 양호합니다. 현재 구성을 유지해도 좋아요.
+          클럽 간 거리 간격이 전반적으로 양호합니다. 현재 구성을 유지해도 좋아요.
         </div>
       )}
     </>
@@ -902,7 +901,7 @@ function EnvTab({ baseI7, baseDR, unit }: { baseI7: number; baseDR: number; unit
           )}
   
           <p className={s.envHint}>
-            💡 비거리 변화가 ±10% 이상이면 한 클럽 위/아래 사용 권장. 본 추정은 ±10% 오차 가능 — 실전에서 본인 감각도 함께 활용.
+            비거리 변화가 ±10% 이상이면 한 클럽 위/아래 사용 권장. 본 추정은 ±10% 오차 가능 — 실전에서 본인 감각도 함께 활용.
           </p>
         </div>
       </ResultBand>
@@ -985,7 +984,7 @@ function RecordsTab({ unit, currentDR, currentI7 }: { unit: DistanceUnit; curren
           </div>
           {(stats.driverChange !== null || stats.iron7Change !== null) && (
             <p className={s.envHint} style={{ marginTop: 10 }}>
-              📈 최근 30일 변화 — DR <strong style={{ color: (stats.driverChange ?? 0) >= 0 ? 'var(--success)' : 'var(--danger)' }}>
+              최근 30일 변화 — DR <strong style={{ color: (stats.driverChange ?? 0) >= 0 ? 'var(--success)' : 'var(--danger)' }}>
                 {stats.driverChange !== null ? `${stats.driverChange >= 0 ? '+' : ''}${showDist(stats.driverChange, unit)}${unit}` : '—'}
               </strong>, 7I <strong style={{ color: (stats.iron7Change ?? 0) >= 0 ? 'var(--success)' : 'var(--danger)' }}>
                 {stats.iron7Change !== null ? `${stats.iron7Change >= 0 ? '+' : ''}${showDist(stats.iron7Change, unit)}${unit}` : '—'}

@@ -426,11 +426,11 @@ export default function RoomAreaPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/interior/wallpaper', icon: '🧱', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
-              { href: '/tools/interior/paint',     icon: '🎨', name: '페인트 계산기', desc: '벽·천장 페인트 양·구매 조합' },
-              { href: '/tools/interior/ac-capacity', icon: '❄️', name: '에어컨 평형 계산기', desc: '면적 기준 냉방능력 (KS C 9306)' },
-              { href: '/tools/unit/area',          icon: '🏠', name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',     desc: '길이·면적·무게 등 14개 분야' },
+              { href: '/tools/interior/wallpaper', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
+              { href: '/tools/interior/paint',     name: '페인트 계산기', desc: '벽·천장 페인트 양·구매 조합' },
+              { href: '/tools/interior/ac-capacity', name: '에어컨 평형 계산기', desc: '면적 기준 냉방능력 (KS C 9306)' },
+              { href: '/tools/unit/area',          name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',     desc: '길이·면적·무게 등 14개 분야' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -445,7 +445,6 @@ export default function RoomAreaPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

@@ -287,17 +287,17 @@ export default function BakingSchedulePage() {
           </p>
           <div className={s.guideGrid2} style={{ gap: '8px' }}>
             {[
-              { icon: '🌾', name: '사워도우',  desc: '오토리즈 30분 → 폴딩 4회 → 1차 발효 3시간 → 성형 → 냉장 12시간(8~24시간) → 굽기' },
-              { icon: '🥖', name: '바게트',     desc: '오토리즈 → 폴딩 2회 → 1차 발효 1.5시간 → 성형 → 2차 발효 1시간 → 굽기' },
-              { icon: '🥪', name: '치아바타',  desc: '비가 전날 → 본반죽 → 폴딩 3회 → 1차 발효 2시간 → 분할 → 2차 발효 → 굽기' },
-              { icon: '🍞', name: '식빵 — 입문', desc: '반죽·치대기 → 1차 발효 1시간 → 분할·성형 → 2차 발효 50분 → 굽기' },
-              { icon: '🫓', name: '포카치아',   desc: '반죽 → 폴딩 2회 → 1차 발효 2시간 → 팬 → 2차 발효 45분 → 토핑 → 굽기' },
-              { icon: '🥯', name: '베이글',     desc: '반죽·치대기 → 1차 발효 1시간 → 성형 → 2차 발효 30분 → 끓이기 → 굽기' },
-              { icon: '🍕', name: '피자 도우', desc: '반죽·치대기 → 1차 실온 1시간 → 냉장 24시간(12~48시간) → 실온 1시간 → 분할·펴기 → 토핑·굽기' },
-              { icon: '🥐', name: '크루아상',  desc: '반죽 → 냉장 휴지 → 버터 봉입·3절 접기 3회 → 냉장 12시간(8~16시간) → 재단 → 2차 발효 2시간 → 굽기' },
+              { name: '사워도우',  desc: '오토리즈 30분 → 폴딩 4회 → 1차 발효 3시간 → 성형 → 냉장 12시간(8~24시간) → 굽기' },
+              { name: '바게트',     desc: '오토리즈 → 폴딩 2회 → 1차 발효 1.5시간 → 성형 → 2차 발효 1시간 → 굽기' },
+              { name: '치아바타',  desc: '비가 전날 → 본반죽 → 폴딩 3회 → 1차 발효 2시간 → 분할 → 2차 발효 → 굽기' },
+              { name: '식빵 — 입문', desc: '반죽·치대기 → 1차 발효 1시간 → 분할·성형 → 2차 발효 50분 → 굽기' },
+              { name: '포카치아',   desc: '반죽 → 폴딩 2회 → 1차 발효 2시간 → 팬 → 2차 발효 45분 → 토핑 → 굽기' },
+              { name: '베이글',     desc: '반죽·치대기 → 1차 발효 1시간 → 성형 → 2차 발효 30분 → 끓이기 → 굽기' },
+              { name: '피자 도우', desc: '반죽·치대기 → 1차 실온 1시간 → 냉장 24시간(12~48시간) → 실온 1시간 → 분할·펴기 → 토핑·굽기' },
+              { name: '크루아상',  desc: '반죽 → 냉장 휴지 → 버터 봉입·3절 접기 3회 → 냉장 12시간(8~16시간) → 재단 → 2차 발효 2시간 → 굽기' },
             ].map((b, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{b.icon} {b.name}</p>
+                <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{b.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{b.desc}</p>
               </div>
             ))}
@@ -352,7 +352,7 @@ export default function BakingSchedulePage() {
               { title: '1차 발효 완료 신호', items: ['부피 50~70% 증가', '큰 기포 형성 (표면·내부)', '부드럽고 가벼운 느낌', '손가락 자국 천천히 회복'] },
               { title: '2차 발효 완료 신호', items: ['부피 1.5배 증가', '손가락 자국 살짝 남기', '표면 매끄럽고 윤기'] },
               { title: '글루텐 충분 (윈도우 페인)', items: ['반죽 작은 조각 양손으로 늘리기', '찢어지지 않고 얇은 막 → OK', '찢어짐 → 더 치대기'] },
-              { title: '⚠️ 과발효 신호', items: ['부피 2배 이상', '큰 기포 터짐', '시큼한 냄새', '반죽 무너짐 → 즉시 굽거나 폐기'] },
+              { title: '과발효 신호', items: ['부피 2배 이상', '큰 기포 터짐', '시큼한 냄새', '반죽 무너짐 → 즉시 굽거나 폐기'] },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' }}>
                 <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '6px' }}>{g.title}</p>
@@ -394,14 +394,13 @@ export default function BakingSchedulePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div className={s.guideGrid2} style={{ gap: '8px' }}>
             {[
-              { href: '/tools/cooking/baker-percent',    icon: '🥖', name: '베이커 퍼센트 계산기',    desc: '제빵 배합비·수분율·르방 자동' },
-              { href: '/tools/cooking/sourdough',        icon: '🍞', name: '사워도우 스타터 계산기',  desc: '르방 안정화·피크 시간 예측' },
-              { href: '/tools/cooking/recipe',           icon: '📐', name: '레시피 비율 계산기',       desc: '인분 수에 맞춰 재료 환산' },
-              { href: '/tools/cooking/thawing',          icon: '🧊', name: '해동 시간 계산기',    desc: '식품 두께·무게 기반 해동' },
-              { href: '/tools/cooking/serving',          icon: '🍽️', name: '1인분 분량 계산기',         desc: '재료별 인분 분량' },
+              { href: '/tools/cooking/baker-percent',    name: '베이커 퍼센트 계산기',    desc: '제빵 배합비·수분율·르방 자동' },
+              { href: '/tools/cooking/sourdough',        name: '사워도우 스타터 계산기',  desc: '르방 안정화·피크 시간 예측' },
+              { href: '/tools/cooking/recipe',           name: '레시피 비율 계산기',       desc: '인분 수에 맞춰 재료 환산' },
+              { href: '/tools/cooking/thawing',          name: '해동 시간 계산기',    desc: '식품 두께·무게 기반 해동' },
+              { href: '/tools/cooking/serving',          name: '1인분 분량 계산기',         desc: '재료별 인분 분량' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

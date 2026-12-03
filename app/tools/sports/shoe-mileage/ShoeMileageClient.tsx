@@ -160,7 +160,7 @@ export default function ShoeMileageClient() {
             )}
   
             <p className={s.signNote}>
-              ⚠️ km는 참고일 뿐 — <strong>쿠션이 꺼진 느낌·아웃솔 마모·달린 뒤 관절 통증</strong>이 나타나면 수치와 상관없이 교체하세요.
+              km는 참고일 뿐 — <strong>쿠션이 꺼진 느낌·아웃솔 마모·달린 뒤 관절 통증</strong>이 나타나면 수치와 상관없이 교체하세요.
             </p>
           </div>
         </ResultBand>

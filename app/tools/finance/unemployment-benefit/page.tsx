@@ -398,8 +398,8 @@ export default function UnemploymentBenefitPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '입사·퇴사일과 3개월 급여로 퇴직금·퇴직소득세·실수령 자동' },
-              { href: '/tools/finance/salary', icon: '💰', name: '연봉 실수령액 계산기', desc: '연봉에서 4대보험·소득세 빼고 월 실수령액' },
+              { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '입사·퇴사일과 3개월 급여로 퇴직금·퇴직소득세·실수령 자동' },
+              { href: '/tools/finance/salary', name: '연봉 실수령액 계산기', desc: '연봉에서 4대보험·소득세 빼고 월 실수령액' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -414,7 +414,6 @@ export default function UnemploymentBenefitPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

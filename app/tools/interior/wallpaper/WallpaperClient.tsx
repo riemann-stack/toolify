@@ -368,21 +368,21 @@ export default function WallpaperClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '🧱 도배 소요량 계산 결과',
+        '도배 소요량 계산 결과',
         `방: ${fmt(tab1Dims.area, 1)}㎡ (약 ${fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평, 가로 ${tab1Dims.width.toFixed(2)}m × 세로 ${tab1Dims.length.toFixed(2)}m × 높이 ${heightM}m)`,
         `벽지: ${wp.name} (폭 ${wpWidth}m × ${rollLength}m)`,
         `시공 면적: ${fmt(t1.netWallArea + t1.ceilingArea)}㎡ (로스율 ${lossPct}% 포함 ${fmt(t1.requiredArea)}㎡)`,
         `필요 롤: ${t1.finalRolls}롤`,
       )
     } else if (tab === 'detail') {
-      lines.push('🧱 도배 소요량 (상세)')
+      lines.push('도배 소요량 (상세)')
       t2Rooms.forEach(r => {
         lines.push(`  ${r.name}: ${fmt(r.totalArea)}㎡ → ${r.rollsNeeded}롤`)
       })
       lines.push(`합계: ${fmt(t2Total.area)}㎡ → ${t2Total.rolls}롤`)
     } else {
       lines.push(
-        '🧱 도배 견적',
+        '도배 견적',
         `벽지(${wp.name}) ${usedRolls}롤 × ${fmtKRW(pricePerRoll)} = ${fmtKRW(wpTotalCost)}`,
         `셀프 시공 합계: ${fmtKRW(selfTotal)}`,
         `전문 시공 합계: ${fmtKRW(proTotal)}`,
@@ -872,7 +872,7 @@ export default function WallpaperClient() {
               </table>
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-              💡 합계는 <strong style={{ color: 'var(--text)' }}>같은 벽지를 한 번에 구매(자투리 공유)</strong>하는 기준입니다 — 방별로 따로 구매하면 {t2Total.roomRollSum}롤이 필요합니다. 전체 공사 시 안전 여유로 1~2롤 추가 구매를 권장합니다.
+              합계는 <strong style={{ color: 'var(--text)' }}>같은 벽지를 한 번에 구매(자투리 공유)</strong>하는 기준입니다 — 방별로 따로 구매하면 {t2Total.roomRollSum}롤이 필요합니다. 전체 공사 시 안전 여유로 1~2롤 추가 구매를 권장합니다.
             </p>
           </div>
         </>

@@ -287,9 +287,9 @@ export default function WindowTintPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/unit/tire-pressure', icon: '🛞', name: '타이어 계산기', desc: '공기압 변환·규격 해석·교체시기' },
-              { href: '/tools/finance/car-cost',   icon: '🚗', name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각' },
-              { href: '/tools/life/vin-decoder',    icon: '🔎', name: '차대번호(VIN) 해석', desc: '제조국·연식·차종 17자리 분석' },
+              { href: '/tools/unit/tire-pressure', name: '타이어 계산기', desc: '공기압 변환·규격 해석·교체시기' },
+              { href: '/tools/finance/car-cost',   name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각' },
+              { href: '/tools/life/vin-decoder',    name: '차대번호(VIN) 해석', desc: '제조국·연식·차종 17자리 분석' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -304,7 +304,6 @@ export default function WindowTintPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

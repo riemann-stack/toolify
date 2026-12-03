@@ -417,7 +417,7 @@
 .exerciseTable { display: flex; flex-direction: column; gap: 4px; }
 .exerciseRow {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) 40px 64px;
+  grid-template-columns: minmax(0, 1fr) 40px 64px;
   gap: 6px;
   align-items: center;
   background: var(--bg3);

@@ -156,7 +156,7 @@ export function cmToInchFraction(cm: number): string {
 export const INJURIES = [
   {
     cause: '그립이 너무 작음',
-    sports: '🎾 테니스·🏸 배드민턴',
+    sports: '테니스·배드민턴',
     risks: [
       '테니스 엘보(외측 상과염) — 가장 흔한 라켓 부상',
       '회내근 과부하로 인한 전완 통증',
@@ -166,7 +166,7 @@ export const INJURIES = [
   },
   {
     cause: '그립이 너무 큼',
-    sports: '🎾 테니스·🏸 배드민턴',
+    sports: '테니스·배드민턴',
     risks: [
       '손목 굴곡근 만성 통증',
       '컨트롤·스핀 감소 (스윙 일관성 ↓)',
@@ -176,7 +176,7 @@ export const INJURIES = [
   },
   {
     cause: '골프 그립이 너무 가늘음',
-    sports: '⛳ 골프',
+    sports: '골프',
     risks: [
       '그립 압력 과다 → 손목·어깨 긴장',
       '훅(좌측 빠짐) 경향 ↑',
@@ -186,7 +186,7 @@ export const INJURIES = [
   },
   {
     cause: '골프 그립이 너무 굵음',
-    sports: '⛳ 골프',
+    sports: '골프',
     risks: [
       '손목 회전 부족 → 슬라이스(우측 빠짐) 경향 ↑',
       '클럽 페이스 컨트롤 저하',

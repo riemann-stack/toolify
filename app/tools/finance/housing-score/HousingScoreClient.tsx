@@ -238,7 +238,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             className={`${s.statusBtn} ${houseStatus === 'none' ? s.statusActive : ''}`}
             onClick={() => setHouseStatus('none')}
           >
-            <strong>✅ 무주택</strong>
+            <strong>✓ 무주택</strong>
             <small>세대원 전체 무주택</small>
           </button>
           <button
@@ -265,24 +265,24 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
             className={`${s.statusBtn} ${houseStatus === 'multi' ? s.statusActive : ''}`}
             onClick={() => setHouseStatus('multi')}
           >
-            <strong>❌ 다주택</strong>
+            <strong>✕ 다주택</strong>
             <small>가점제 X — 추첨제만</small>
           </button>
         </div>
 
         {houseStatus === 'one_sell' && (
           <p className={s.warnBox}>
-            ⚠️ 입주자모집공고일 현재 주택을 가진 세대는 처분 조건이어도 <strong>무주택 기간 가점이 0점</strong>입니다. 처분 조건은 주로 추첨제 청약 자격과 관련된 제도입니다. 이미 집을 팔았다면 「무주택」을 고르고, 무주택 기간은 처분일부터 다시 셉니다(아래 「직접 보정」 활용).
+            입주자모집공고일 현재 주택을 가진 세대는 처분 조건이어도 <strong>무주택 기간 가점이 0점</strong>입니다. 처분 조건은 주로 추첨제 청약 자격과 관련된 제도입니다. 이미 집을 팔았다면 「무주택」을 고르고, 무주택 기간은 처분일부터 다시 셉니다(아래 「직접 보정」 활용).
           </p>
         )}
         {houseStatus === 'one_keep' && (
           <p className={s.warnBox}>
-            ⚠️ 처분서약을 하지 않은 1주택자는 <strong>가점제 청약 대상이 아닙니다</strong> — 민영 추첨제로만 신청 가능. 1주택자는 처분 조건을 걸어도 <strong>무주택 기간 가점이 0점</strong>이며, 처분 조건은 주로 추첨제 청약 자격과 관련됩니다.
+            처분서약을 하지 않은 1주택자는 <strong>가점제 청약 대상이 아닙니다</strong> — 민영 추첨제로만 신청 가능. 1주택자는 처분 조건을 걸어도 <strong>무주택 기간 가점이 0점</strong>이며, 처분 조건은 주로 추첨제 청약 자격과 관련됩니다.
           </p>
         )}
         {houseStatus === 'multi' && (
           <p className={s.warnBox}>
-            ⚠️ 다주택자는 가점제 적용 X — 추첨제 (민영 분양) 또는 매도 후 무주택자 전환 필요.
+            다주택자는 가점제 적용 X — 추첨제 (민영 분양) 또는 매도 후 무주택자 전환 필요.
           </p>
         )}
 
@@ -338,7 +338,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
               checked={hasSpouse}
               onChange={e => setHasSpouse(e.target.checked)}
             />
-            <span>💑 배우자 (혼인 신고 후 동일 세대)</span>
+            <span>배우자 (혼인 신고 후 동일 세대)</span>
           </label>
         )}
 
@@ -373,7 +373,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
         )}
         {parentsCount > 0 && !parents3Years && (
           <p className={s.warnBox}>
-            ⚠️ 직계존속은 <strong>신청자가 세대주이고 최근 3년 이상 같은 주민등록표에 올라 있어야</strong> 부양가족으로 인정됩니다. 직계존속이나 그 배우자가 주택을 가지고 있으면 제외됩니다. 나이 요건은 없습니다.
+            직계존속은 <strong>신청자가 세대주이고 최근 3년 이상 같은 주민등록표에 올라 있어야</strong> 부양가족으로 인정됩니다. 직계존속이나 그 배우자가 주택을 가지고 있으면 제외됩니다. 나이 요건은 없습니다.
           </p>
         )}
 
@@ -474,7 +474,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
                     {c.min} ~ {c.avg}점
                   </span>
                   <span className={`${s.cutlineBadge} ${ok ? s.cutlineOk : close ? s.cutlineClose : s.cutlineNo}`}>
-                    {ok ? '✅ 당첨권' : close ? '⚠️ 도전권' : '❌ 부족'}
+                    {ok ? '✓ 당첨권' : close ? '도전권' : '✕ 부족'}
                   </span>
                 </div>
               </div>
@@ -490,7 +490,6 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
           {simulations.map(({ sim, result, delta }) => (
             <div key={sim.label} className={s.simCard}>
               <div className={s.simHead}>
-                <span className={s.simEmoji}>{sim.emoji}</span>
                 <span className={s.simLabel}>{sim.label}</span>
               </div>
               <p className={s.simDesc}>{sim.desc}</p>
@@ -522,7 +521,6 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
                   aria-expanded={on}
                   onClick={() => setSpecialChecks(prev => ({ ...prev, [sp.id]: !prev[sp.id] }))}
                 >
-                  <span className={s.specialEmoji}>{sp.emoji}</span>
                   <div className={s.specialBody}>
                     <span className={s.specialName}>{sp.name}</span>
                     <span className={s.specialRatio}>{sp.ratio}</span>
@@ -543,7 +541,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
 
       {/* ─── 함정·실수 가이드 ─── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>⚠️ 청약 함정·실수 가이드</div>
+        <div className={s.cardLabel}>청약 함정·실수 가이드</div>
         <div className={s.pitfallList}>
           {PITFALLS.map((p, i) => (
             <div
@@ -551,7 +549,7 @@ export default function HousingScoreClient({ buildDate }: { buildDate?: string }
               className={`${s.pitfallItem} ${p.level === 'high' ? s.pitfallHigh : s.pitfallMid}`}
             >
               <strong>
-                {p.level === 'high' ? '🚨' : '⚠️'} {p.title}
+                {p.title}
               </strong>
               <p>{p.desc}</p>
             </div>

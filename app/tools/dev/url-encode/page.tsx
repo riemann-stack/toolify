@@ -44,7 +44,7 @@ const CHAR_ROWS = [' ', '!', '#', '%', '&', "'", '*', '+', '/', ':', '=', '?', '
 }))
 
 /* UTF-8 바이트 분해 — 도구의 analyzeKorean()과 같은 함수 */
-const UTF8_ROWS = analyzeKorean('한국안녕韓é😀')
+const UTF8_ROWS = analyzeKorean('한국안녕韓é')
 const EX_TEXT = '서울 맛집'
 const EX_ENC = encodeURIComponent(EX_TEXT)
 

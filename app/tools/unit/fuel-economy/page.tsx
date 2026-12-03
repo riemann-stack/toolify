@@ -102,12 +102,12 @@ export default function FuelEconomyPage() {
           {/* 컴팩트 행형 카드 — 모바일에서 세로 길이 축소 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {[
-              { flag: '🇰🇷', country: '한국',   unit: 'km/L',     dir: '높을수록 ↑', ex: '15 km/L (소형 가솔린)' },
-              { flag: '🇯🇵', country: '일본',   unit: 'km/L',     dir: '높을수록 ↑', ex: '20 km/L (하이브리드)' },
-              { flag: '🇪🇺', country: '유럽',   unit: 'L/100km',  dir: '낮을수록 ↑', ex: '6.7 L/100km' },
-              { flag: '🇺🇸', country: '미국',   unit: 'mpg (US)', dir: '높을수록 ↑', ex: '35 mpg' },
-              { flag: '🇬🇧', country: '영국',   unit: 'mpg (UK)', dir: '높을수록 ↑', ex: '42 mpg (US와 다름)' },
-              { flag: '🇨🇦', country: '캐나다', unit: 'L/100km',  dir: '낮을수록 ↑', ex: '미국 mpg 병기' },
+              { country: '한국',   unit: 'km/L',     dir: '높을수록 ↑', ex: '15 km/L (소형 가솔린)' },
+              { country: '일본',   unit: 'km/L',     dir: '높을수록 ↑', ex: '20 km/L (하이브리드)' },
+              { country: '유럽',   unit: 'L/100km',  dir: '낮을수록 ↑', ex: '6.7 L/100km' },
+              { country: '미국',   unit: 'mpg (US)', dir: '높을수록 ↑', ex: '35 mpg' },
+              { country: '영국',   unit: 'mpg (UK)', dir: '높을수록 ↑', ex: '42 mpg (US와 다름)' },
+              { country: '캐나다', unit: 'L/100km',  dir: '낮을수록 ↑', ex: '미국 mpg 병기' },
             ].map((c, i) => (
               <div key={i} style={{
                 display: 'grid',
@@ -120,7 +120,7 @@ export default function FuelEconomyPage() {
                 padding: '10px 14px',
                 fontSize: '13px',
               }}>
-                <span style={{ color: 'var(--text)', fontWeight: 700 }}>{c.flag} {c.country}</span>
+                <span style={{ color: 'var(--text)', fontWeight: 700 }}>{c.country}</span>
                 <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: '13px' }}>{c.unit}</span>
                 <span style={{ color: 'var(--muted)', fontSize: '12px', textAlign: 'right' }}>
                   <span style={{ color: 'var(--text)', marginRight: 6 }}>{c.dir}</span>
@@ -144,12 +144,12 @@ export default function FuelEconomyPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>🇺🇸 1 US 갤런</p>
+              <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>1 US 갤런</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '24px', color: 'var(--accent)', fontWeight: 800, letterSpacing: '-0.5px' }}>3.78541 L</p>
               <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>23.5 mpg (US)</strong></p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>🇬🇧 1 UK(Imperial) 갤런</p>
+              <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>1 UK(Imperial) 갤런</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '24px', color: 'var(--accent)', fontWeight: 800, letterSpacing: '-0.5px' }}>4.54609 L</p>
               <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6, marginTop: '4px' }}>10 km/L = <strong style={{ color: 'var(--text)' }}>28.2 mpg (UK)</strong></p>
             </div>
@@ -305,13 +305,13 @@ export default function FuelEconomyPage() {
               </thead>
               <tbody>
                 {[
-                  { f: '⛽ 휘발유',         e: '12 km/L',     p: `${won(GASOLINE_PRICE)}원/L`, c: `약 ${won(round100(per100km(12, GASOLINE_PRICE)))}원` },
-                  { f: '⛽ 경유(디젤)',     e: '14 km/L',     p: `${won(DIESEL_PRICE)}원/L`, c: `약 ${won(round100(per100km(14, DIESEL_PRICE)))}원` },
-                  { f: '🔥 LPG',           e: '9 km/L',      p: '약 1,100원/L', c: '약 12,200원' },
-                  { f: '🍃 하이브리드',     e: '20 km/L',     p: `${won(GASOLINE_PRICE)}원/L`, c: `약 ${won(round100(per100km(20, GASOLINE_PRICE)))}원` },
-                  { f: '🔌 전기 (완속)',    e: '5 km/kWh',    p: `${EV_SLOW_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_SLOW_RATE)))}원` },
-                  { f: '🔌 전기 (급속)',    e: '5 km/kWh',    p: `${EV_FAST_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_FAST_RATE)))}원` },
-                  { f: '🔌 전기 (초급속)',  e: '5 km/kWh',    p: `${EV_ULTRA_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_ULTRA_RATE)))}원` },
+                  { f: '휘발유',         e: '12 km/L',     p: `${won(GASOLINE_PRICE)}원/L`, c: `약 ${won(round100(per100km(12, GASOLINE_PRICE)))}원` },
+                  { f: '경유(디젤)',     e: '14 km/L',     p: `${won(DIESEL_PRICE)}원/L`, c: `약 ${won(round100(per100km(14, DIESEL_PRICE)))}원` },
+                  { f: 'LPG',           e: '9 km/L',      p: '약 1,100원/L', c: '약 12,200원' },
+                  { f: '하이브리드',     e: '20 km/L',     p: `${won(GASOLINE_PRICE)}원/L`, c: `약 ${won(round100(per100km(20, GASOLINE_PRICE)))}원` },
+                  { f: '전기 (완속)',    e: '5 km/kWh',    p: `${EV_SLOW_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_SLOW_RATE)))}원` },
+                  { f: '전기 (급속)',    e: '5 km/kWh',    p: `${EV_FAST_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_FAST_RATE)))}원` },
+                  { f: '전기 (초급속)',  e: '5 km/kWh',    p: `${EV_ULTRA_RATE.toFixed(1)}원/kWh`,  c: `약 ${won(round100(per100km(5, EV_ULTRA_RATE)))}원` },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.f}</td>
@@ -338,12 +338,12 @@ export default function FuelEconomyPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
             {[
-              { t: '🛞 타이어 공기압', d: '운전석 도어 라벨의 권장 공기압을 유지하고 월 1회 점검. 공기압 부족 시 연비가 최대 3%까지 손실됩니다(미국 DOE). 과충전은 접지력·제동에 불리하니 금물.', impact: '+3%' },
-              { t: '🚀 부드러운 가속', d: '급가속·급제동·과속 같은 공격적 운전은 고속도로에서 15~30%, 가다 서다 하는 시내에서 10~40%까지 연비를 떨어뜨립니다(미국 DOE). 정속 우선.', impact: '+10%' },
-              { t: '❄️ 에어컨 사용',   d: '무더운 날 짧은 거리에서는 에어컨이 연비를 25% 넘게 떨어뜨릴 수 있습니다(미국 DOE). 저속에선 창문 환기, 고속에선 창문을 열면 공기저항이 커지니 에어컨이 유리.', impact: '+5%' },
-              { t: '📦 짐 무게',       d: '짐 45kg(100파운드)마다 연비 약 1% ↓, 차가 작을수록 영향이 큽니다(미국 DOE). 트렁크 정리.', impact: '+1%' },
-              { t: '⛽ 만탱크 vs 반탱크', d: '휘발유 50L는 약 37kg(밀도 약 0.74). 반만 채우면 약 18kg 가벼워지지만 위 기준으로 0.4% 안팎이라, 주유소를 더 자주 들르면 오히려 손해일 수 있습니다.', impact: '+0.4%' },
-              { t: '🛠️ 정기 점검',    d: '정비 불량으로 배출가스 검사에 걸릴 정도인 차를 손보면 평균 4%, 권장 점도 엔진오일은 1~2% 개선(미국 DOE). 최신 전자제어 엔진은 에어필터 교체로 연비가 아니라 가속 성능이 좋아집니다.', impact: '+4%' },
+              { t: '타이어 공기압', d: '운전석 도어 라벨의 권장 공기압을 유지하고 월 1회 점검. 공기압 부족 시 연비가 최대 3%까지 손실됩니다(미국 DOE). 과충전은 접지력·제동에 불리하니 금물.', impact: '+3%' },
+              { t: '부드러운 가속', d: '급가속·급제동·과속 같은 공격적 운전은 고속도로에서 15~30%, 가다 서다 하는 시내에서 10~40%까지 연비를 떨어뜨립니다(미국 DOE). 정속 우선.', impact: '+10%' },
+              { t: '에어컨 사용',   d: '무더운 날 짧은 거리에서는 에어컨이 연비를 25% 넘게 떨어뜨릴 수 있습니다(미국 DOE). 저속에선 창문 환기, 고속에선 창문을 열면 공기저항이 커지니 에어컨이 유리.', impact: '+5%' },
+              { t: '짐 무게',       d: '짐 45kg(100파운드)마다 연비 약 1% ↓, 차가 작을수록 영향이 큽니다(미국 DOE). 트렁크 정리.', impact: '+1%' },
+              { t: '만탱크 vs 반탱크', d: '휘발유 50L는 약 37kg(밀도 약 0.74). 반만 채우면 약 18kg 가벼워지지만 위 기준으로 0.4% 안팎이라, 주유소를 더 자주 들르면 오히려 손해일 수 있습니다.', impact: '+0.4%' },
+              { t: '정기 점검',    d: '정비 불량으로 배출가스 검사에 걸릴 정도인 차를 손보면 평균 4%, 권장 점도 엔진오일은 1~2% 개선(미국 DOE). 최신 전자제어 엔진은 에어필터 교체로 연비가 아니라 가속 성능이 좋아집니다.', impact: '+4%' },
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
@@ -397,10 +397,10 @@ export default function FuelEconomyPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/car-cost',     icon: '🚗', name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각 환산' },
-              { href: '/tools/unit/converter',       icon: '📐', name: '단위 변환기',           desc: '길이·무게·부피 등 통합 변환' },
-              { href: '/tools/unit/battery',         icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
-              { href: '/tools/unit/tire-pressure',   icon: '🛞', name: '타이어 공기압 변환기',   desc: 'psi·kPa·bar 즉시 변환' },
+              { href: '/tools/finance/car-cost',     name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각 환산' },
+              { href: '/tools/unit/converter',       name: '단위 변환기',           desc: '길이·무게·부피 등 통합 변환' },
+              { href: '/tools/unit/battery',         name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/unit/tire-pressure',   name: '타이어 공기압 변환기',   desc: 'psi·kPa·bar 즉시 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -415,7 +415,6 @@ export default function FuelEconomyPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

@@ -113,7 +113,7 @@ export default function HardnessClient() {
         </div>
         {valid && !inRange(scale, value) && (
           <p className={s.warn}>
-            ⚠️ 입력값이 {SCALES.find(x => x.id === scale)?.name}의 실용 측정 범위
+            입력값이 {SCALES.find(x => x.id === scale)?.name}의 실용 측정 범위
             ({SCALES.find(x => x.id === scale)?.range.join('~')})를 벗어났습니다.
           </p>
         )}
@@ -133,7 +133,7 @@ export default function HardnessClient() {
         <div role="status">
           {result.outOfRange && (
             <p className={s.warn} style={{ margin: '0 0 8px' }}>
-              ⚠️ 입력값이 환산표 수록 범위({tableRange(scale)?.join('~')} {SCALES.find(x => x.id === scale)?.name})를
+              입력값이 환산표 수록 범위({tableRange(scale)?.join('~')} {SCALES.find(x => x.id === scale)?.name})를
               벗어나 환산할 수 없습니다. 범위 안의 값을 입력하세요.
             </p>
           )}

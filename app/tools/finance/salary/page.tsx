@@ -468,19 +468,18 @@ export default function SalaryPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',    desc: '월 실수령으로 감당 가능한 대출' },
-              { href: '/tools/finance/compound', icon: '📈', name: '복리 계산기',        desc: '월급 일부 투자 시 미래 자산' },
-              { href: '/tools/finance/stock',    icon: '📉', name: '주식 물타기 계산기', desc: '급여 투자 후 평단가 관리' },
-              { href: '/tools/finance/vat',      icon: '🧾', name: '부가세 계산기',      desc: '사업소득 세금 계산' },
-              { href: '/tools/life/dutch',       icon: '🍻', name: '더치페이 계산기',    desc: '회식·모임 정산' },
-              { href: '/tools/finance/car-cost', icon: '🚗', name: '자동차 유지비 계산기', desc: '월 차량 운영비' },
+              { href: '/tools/finance/loan',     name: '대출이자 계산기',    desc: '월 실수령으로 감당 가능한 대출' },
+              { href: '/tools/finance/compound', name: '복리 계산기',        desc: '월급 일부 투자 시 미래 자산' },
+              { href: '/tools/finance/stock',    name: '주식 물타기 계산기', desc: '급여 투자 후 평단가 관리' },
+              { href: '/tools/finance/vat',      name: '부가세 계산기',      desc: '사업소득 세금 계산' },
+              { href: '/tools/life/dutch',       name: '더치페이 계산기',    desc: '회식·모임 정산' },
+              { href: '/tools/finance/car-cost', name: '자동차 유지비 계산기', desc: '월 차량 운영비' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

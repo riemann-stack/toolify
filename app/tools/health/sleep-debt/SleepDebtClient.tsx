@@ -206,11 +206,11 @@ function consistency(entries: SleepEntry[], period: Period, todayDate: string): 
   const worst = Math.max(bedStd, wakeStd)
 
   let rating: { label: string; color: string }
-  if (worst < 20) rating = { label: '🟢 매우 일관적', color: '#059669' }
-  else if (worst < 40) rating = { label: '🟢 일관적', color: '#0891B2' }
-  else if (worst < 75) rating = { label: '🟡 보통', color: '#D97706' }
-  else if (worst < 120) rating = { label: '🟠 불규칙', color: '#EA580C' }
-  else rating = { label: '🔴 매우 불규칙', color: '#DC2626' }
+  if (worst < 20) rating = { label: '매우 일관적', color: '#059669' }
+  else if (worst < 40) rating = { label: '일관적', color: '#0891B2' }
+  else if (worst < 75) rating = { label: '보통', color: '#D97706' }
+  else if (worst < 120) rating = { label: '불규칙', color: '#EA580C' }
+  else rating = { label: '매우 불규칙', color: '#DC2626' }
 
   return { bedtimeStdMin: bedStd, wakeStdMin: wakeStd, rating }
 }
@@ -305,11 +305,11 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
   const debtStatus = (() => {
     const d = analysis.totalDebt
     if (analysis.daysWithData === 0) return { label: '기록 없음', color: 'var(--muted)', desc: '아래에서 수면 기록을 추가하세요' }
-    if (d < 1) return { label: '✅ 정상', color: '#059669', desc: '현재 부채 거의 없음 — 잘 유지 중' }
-    if (d < 5) return { label: '🟢 양호', color: '#0891B2', desc: '경미한 부채 — 아래 회복 계획대로면 곧 0으로' }
-    if (d < 10) return { label: '🟡 경미한 부채', color: '#D97706', desc: '집중력·기분 영향 시작 — 회복 권장' }
-    if (d < 20) return { label: '🟠 누적 부채', color: '#EA580C', desc: '명확한 인지·면역 영향 — 회복 우선' }
-    return { label: '🔴 만성 부채', color: '#DC2626', desc: '심각 — 집중 회복 + 생활 점검 필요' }
+    if (d < 1) return { label: '✓ 정상', color: '#059669', desc: '현재 부채 거의 없음 — 잘 유지 중' }
+    if (d < 5) return { label: '양호', color: '#0891B2', desc: '경미한 부채 — 아래 회복 계획대로면 곧 0으로' }
+    if (d < 10) return { label: '경미한 부채', color: '#D97706', desc: '집중력·기분 영향 시작 — 회복 권장' }
+    if (d < 20) return { label: '누적 부채', color: '#EA580C', desc: '명확한 인지·면역 영향 — 회복 우선' }
+    return { label: '만성 부채', color: '#DC2626', desc: '심각 — 집중 회복 + 생활 점검 필요' }
   })()
 
   /* ─── 회복 계획 ─── */
@@ -699,7 +699,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
             </div>
           </div>
           <p className={s.consNote}>
-            💡 <strong>수면 규칙성은 총 수면 시간만큼 중요</strong>합니다 — 같은 8시간이라도 매일 같은 시각에 자고 일어나면 생체리듬·인지 기능이 훨씬 안정적.
+            <strong>수면 규칙성은 총 수면 시간만큼 중요</strong>합니다 — 같은 8시간이라도 매일 같은 시각에 자고 일어나면 생체리듬·인지 기능이 훨씬 안정적.
           </p>
         </div>
       )}
@@ -755,7 +755,7 @@ export default function SleepDebtClient({ buildDate }: { buildDate: string }) {
           </div>
 
           <div className={s.recoveryWarnBox}>
-            ⚠️ <strong>주말 몰아 자기 (Sleep Bingeing)는 효과 제한적</strong>입니다.
+            <strong>주말 몰아 자기 (Sleep Bingeing)는 효과 제한적</strong>입니다.
             연구상 누적 부채의 30~50%만 회복되고, 일주일의 생체리듬을 더 망가뜨립니다.
             <strong>매일 조금씩 더 자는 편</strong>이 낫습니다 — 이 도구 모델(효율 0.5)로는 목표보다 1시간씩 더 자면 부채가 하루 약 0.5시간 줄어, 7시간 부채에 약 2주가 걸립니다.
           </div>

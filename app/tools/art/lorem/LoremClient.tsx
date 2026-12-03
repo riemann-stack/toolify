@@ -264,8 +264,8 @@ export default function LoremClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel}>언어</label>
             <div className={styles.toggleRow}>
-              <button type="button" aria-pressed={lang === 'ko'} className={`${styles.toggleBtn} ${lang === 'ko' ? styles.toggleActive : ''}`} onClick={() => setLang('ko')}>🇰🇷 한글</button>
-              <button type="button" aria-pressed={lang === 'en'} className={`${styles.toggleBtn} ${lang === 'en' ? styles.toggleActive : ''}`} onClick={() => setLang('en')}>🇺🇸 영문 (Lorem)</button>
+              <button type="button" aria-pressed={lang === 'ko'} className={`${styles.toggleBtn} ${lang === 'ko' ? styles.toggleActive : ''}`} onClick={() => setLang('ko')}>한글</button>
+              <button type="button" aria-pressed={lang === 'en'} className={`${styles.toggleBtn} ${lang === 'en' ? styles.toggleActive : ''}`} onClick={() => setLang('en')}>영문 (Lorem)</button>
             </div>
             {lang === 'en' && (
               <p className={styles.scopeNote}>
@@ -333,7 +333,6 @@ export default function LoremClient() {
                   aria-pressed={uiEl === opt.key}
                   className={`${styles.elementCard} ${uiEl === opt.key ? styles.elementActive : ''}`}
                   onClick={() => setUiEl(opt.key)}>
-                  <small>{opt.icon}</small>
                   {opt.label}
                 </button>
               ))}
@@ -402,7 +401,6 @@ export default function LoremClient() {
                   aria-pressed={dType === opt.key}
                   className={`${styles.dataTypeBtn} ${dType === opt.key ? styles.dataTypeActive : ''}`}
                   onClick={() => setDType(opt.key)}>
-                  <small>{opt.icon}</small>
                   {opt.label}
                 </button>
               ))}
@@ -547,7 +545,6 @@ export default function LoremClient() {
                   aria-pressed={scenario === s.key}
                   className={`${styles.scenarioBtn} ${scenario === s.key ? styles.scenarioActive : ''}`}
                   onClick={() => setScenario(s.key)}>
-                  <small>{s.icon}</small>
                   {s.label}
                 </button>
               ))}

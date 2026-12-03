@@ -125,7 +125,7 @@ export default function WireClient() {
           { href: '/tools/interior/room-area', label: '방 면적 계산' }
         ]}
       >
-        사용·시공 안내 (반드시 읽어주세요) 🚨 <strong>일반인의 옥내·옥외 배선 자가시공은 전기공사업법상 불가능</strong>합니다. 시공은 반드시 <strong>전기기능사·전기공사기능사·전기공사업 등록 사업자</strong>에게 의뢰하세요. 자가시공 시 <strong>감전사·화재·법적 처벌·보험 거부</strong> 위험.
+        사용·시공 안내 (반드시 읽어주세요) <strong>일반인의 옥내·옥외 배선 자가시공은 전기공사업법상 불가능</strong>합니다. 시공은 반드시 <strong>전기기능사·전기공사기능사·전기공사업 등록 사업자</strong>에게 의뢰하세요. 자가시공 시 <strong>감전사·화재·법적 처벌·보험 거부</strong> 위험.
       </Disclaimer>
 
       {/* 탭 */}
@@ -290,7 +290,7 @@ export default function WireClient() {
               </p>
               {current > 0 && !reco.finalSize && (
                 <p className={s.heroSub} style={{ color: 'var(--warning)', marginTop: 4 }}>
-                  ⚠️ {reco.ampacitySize
+                  {reco.ampacitySize
                     ? `차단기 ${breakerReco}A를 보호할 수 있는(허용전류 ≥ ${breakerReco}A) 단일 전선이 표(최대 240sq)에 없습니다.`
                     : `이 부하(${fmt(current, 0)}A)를 견디는 단일 전선이 표(최대 240sq)에 없습니다.`}
                   {' '}회로 분할·상위 규격 검토가 필요합니다.
@@ -500,7 +500,7 @@ export default function WireClient() {
                 <RollingNumber value={fmt(dropV, 2)} /> V <strong>(<RollingNumber value={fmt(dropPct, 2)} />%)</strong>
               </p>
               <p className={s.heroSub}>
-                {dropPct <= dropLimit ? '✅ 한도 이내' : '⚠️ 한도 초과 — 한 단계 굵게'}
+                {dropPct <= dropLimit ? '✓ 한도 이내' : '한도 초과 — 한 단계 굵게'}
               </p>
   
               {/* SVG 게이지 */}
@@ -582,7 +582,7 @@ export default function WireClient() {
             <div className={s.presetGrid}>
               {APPLIANCES.map((a) => (
                 <div key={a.id} className={s.presetCard}>
-                  <p className={s.presetTitle}>{a.emoji} {a.label}</p>
+                  <p className={s.presetTitle}>{a.label}</p>
                   <div className={s.presetSpecs}>
                     <span><b>{a.voltage}V</b> {a.phase === 'three' ? '삼상' : '단상'}</span>
                     <span>차단기 <b>{a.breaker}A</b></span>
@@ -642,7 +642,7 @@ export default function WireClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/lighting" className={s.crossLink}>
-        💡 조명 밝기 계산기 → 공간별 권장 루멘·조명 개수는 여기로
+        조명 밝기 계산기 → 공간별 권장 루멘·조명 개수는 여기로
       </Link>
     </div>
   )

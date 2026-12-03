@@ -904,7 +904,6 @@ export default function RealEstateClient() {
       {/* 손실 경고 (손익분기 미달 시) */}
       {belowBreakEven && (
         <div className={styles.lossWarn}>
-          <span className={styles.lossIcon}>🚨</span>
           <span>
             <strong>현재 입력 매도가는 손익분기({fmtKRW(breakEvenPrice)})를 밑돕니다.</strong> 모든 거래 비용을 회수하지 못해 손실이 발생합니다. 매도가·보유 기간·대출 조건을 다시 살펴보세요.
           </span>
@@ -914,7 +913,6 @@ export default function RealEstateClient() {
       {/* 자기자본 0 이하 경고 (ROE 산정 불가) */}
       {!equityPositive && (
         <div className={styles.lossWarn}>
-          <span className={styles.lossIcon}>⚠️</span>
           <span>
             <strong>자기자본이 0 이하입니다.</strong> 보증금·대출이 매입가와 비용을 모두 충당하는 구조(무피·역전세성 갭투자)라 자기자본 수익률(ROE)을 산정할 수 없습니다. 절대 수익과 위험(보증금 반환·역전세)을 기준으로 판단하세요.
           </span>
@@ -1034,7 +1032,7 @@ export default function RealEstateClient() {
 
       {/* 손익분기 안내 */}
       <div className={styles.breakEvenCard}>
-        <p className={styles.breakEvenLead}>⚠️ 손익분기 매도가</p>
+        <p className={styles.breakEvenLead}>손익분기 매도가</p>
         <p className={styles.breakEvenValue}>{fmtKRW(breakEvenPrice)}</p>
         <p className={styles.breakEvenSub}>
           매입가 대비 최소 <strong>{price > 0 ? ((breakEvenPrice / price - 1) * 100).toFixed(1) : '—'}%</strong> 이상 상승해야 모든 거래 비용을 회수할 수 있습니다.
@@ -1078,7 +1076,7 @@ export default function RealEstateClient() {
 
         {loan > 0 && equityPositive && allCashCompare.roe > 0 && (
           <div className={styles.leverageNote}>
-            💡 <strong>레버리지 효과</strong>: 대출을 활용하면 자기자본 대비 수익률이 약 <strong>{leverageMultiplier.toFixed(1)}배</strong> {roe > allCashCompare.roe ? '증가' : '감소'}합니다. 단, 부동산 가격 하락 시 손실도 동일한 비율로 확대되며, 금리 인상은 이자 부담을 키웁니다.
+            <strong>레버리지 효과</strong>: 대출을 활용하면 자기자본 대비 수익률이 약 <strong>{leverageMultiplier.toFixed(1)}배</strong> {roe > allCashCompare.roe ? '증가' : '감소'}합니다. 단, 부동산 가격 하락 시 손실도 동일한 비율로 확대되며, 금리 인상은 이자 부담을 키웁니다.
           </div>
         )}
       </div>

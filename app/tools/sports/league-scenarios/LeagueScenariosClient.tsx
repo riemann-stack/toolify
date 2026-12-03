@@ -302,11 +302,11 @@ export default function LeagueScenariosClient() {
   const shareText = useMemo(() => {
     if (result.tooMany) return ''
     const lines: string[] = []
-    lines.push(`⚽ ${result.focusName} ${advanceLabel} 경우의 수 (${competition.name})`)
+    lines.push(`${result.focusName} ${advanceLabel} 경우의 수 (${competition.name})`)
     lines.push(`진출 확정 ${result.advanceCount} / 전체 ${result.total}가지` +
       (result.undeterminedCount > 0 ? ` · 갈림 ${result.undeterminedCount}가지` : '') +
       (result.thirdPlaceCount > 0 ? ` · 조 ${advance + 1}위(타 조 비교) ${result.thirdPlaceCount}가지` : ''))
-    lines.push(result.selfAdvancePossible ? '자력 진출 가능 ✅' : '자력 진출 불가(타 경기 결과 필요)')
+    lines.push(result.selfAdvancePossible ? '자력 진출 가능 ✓' : '자력 진출 불가(타 경기 결과 필요)')
     const adv = result.selfPaths.filter((p) => p.verdict === 'always_advance')
     if (adv.length > 0 && adv[0].ownMatches.length > 0) {
       const words = adv.map((p) =>
@@ -649,7 +649,7 @@ export default function LeagueScenariosClient() {
                     <span className={s.probVal}>{probPct}%</span>
                   </div>
                   <p className={s.probWarn}>
-                    ⚠️ 모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
+                    모든 경기 결과(승/무/패)가 동일하게 나온다는 단순 가정입니다. 팀 전력·경기력 미반영. 베팅·도박 목적이 아닌 경우의 수 참고용입니다.
                   </p>
                 </div>
               </div>
@@ -686,12 +686,12 @@ export default function LeagueScenariosClient() {
                             <td className={s.cellOther}>{other.length > 0 ? other.join(' · ') : '—'}</td>
                             <td className={s.cellRank}>{rank}</td>
                             <td>
-                              {c.focusStatus === 'advance' && <span className={s.statusAdv}>✅ 진출</span>}
-                              {c.focusStatus === 'eliminated' && <span className={s.statusElim}>❌ 탈락</span>}
-                              {c.focusStatus === 'thirdPlace' && <span className={s.statusUnd}>🔶 {advance + 1}위 — 타 조 성적에 따라 진출 가능</span>}
+                              {c.focusStatus === 'advance' && <span className={s.statusAdv}>✓ 진출</span>}
+                              {c.focusStatus === 'eliminated' && <span className={s.statusElim}>✕ 탈락</span>}
+                              {c.focusStatus === 'thirdPlace' && <span className={s.statusUnd}>{advance + 1}위 — 타 조 성적에 따라 진출 가능</span>}
                               {c.focusStatus === 'undetermined' && (
                                 <span className={s.statusUnd}>
-                                  🔶 {c.undeterminedBy ? `${CRITERION_LABEL[c.undeterminedBy]}에 따라 갈림` : '세부 기준에 따라 갈림'}
+                                  {c.undeterminedBy ? `${CRITERION_LABEL[c.undeterminedBy]}에 따라 갈림` : '세부 기준에 따라 갈림'}
                                 </span>
                               )}
                             </td>
@@ -745,21 +745,21 @@ function SelfPathRow({ path, focusId, nameOf, advance }: { path: SelfPath; focus
 
   const advRatio = `${path.advanceCount}/${path.total}`
   let rowClass = s.pathRow
-  let icon = '🔶'
+  let icon = '△'
   let verdict: React.ReactNode
   if (path.verdict === 'always_advance') {
     rowClass += ` ${s.pathAdvance}`
-    icon = '✅'
+    icon = '✓'
     verdict = <>다른 경기 결과와 무관하게 <strong>진출 확정</strong><span className={s.selfTag}>자력</span></>
   } else if (path.verdict === 'always_eliminated') {
     rowClass += ` ${s.pathElim}`
-    icon = '❌'
+    icon = '✕'
     verdict = <>다른 경기 결과와 무관하게 <strong>탈락</strong></>
   } else if (path.verdict === 'always_third') {
-    icon = '🔶'
+    icon = '△'
     verdict = <>다른 경기 결과와 무관하게 <strong>조 {advance + 1}위 확정</strong> — 다른 조 {advance + 1}위들과 성적을 비교해 진출이 정해집니다</>
   } else {
-    icon = '🔶'
+    icon = '△'
     verdict = <>다른 경기 결과에 따라 갈림 — {advRatio} 조합에서 진출{path.undeterminedCount > 0 ? `, ${path.undeterminedCount}가지는 골득실·승자승서 갈림` : ''}{path.thirdPlaceCount > 0 ? `, ${path.thirdPlaceCount}가지는 조 ${advance + 1}위(타 조 비교)` : ''}<span className={s.depTag}>타력</span></>
   }
 

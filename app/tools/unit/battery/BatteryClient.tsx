@@ -31,20 +31,20 @@ function flightStatus(wh: number): { status: FlightStatus; label: string; base: 
   if (wh <= 100) {
     return {
       status: 'safe',
-      label: '✅ 휴대 반입 가능',
+      label: '✓ 휴대 반입 가능',
       base: '기내 휴대 반입 OK — 위탁 수하물(체크인)은 절대 금지.',
     }
   }
   if (wh <= 160) {
     return {
       status: 'warning',
-      label: '🔶 사전 승인 필요',
+      label: '사전 승인 필요',
       base: '항공사 사전 승인을 받아야 반입할 수 있습니다.',
     }
   }
   return {
     status: 'banned',
-    label: '❌ 반입 불가',
+    label: '✕ 반입 불가',
     base: '일반 항공기 반입 불가 — 위탁·휴대 모두 금지. 산업·의료용은 별도 신청이 필요합니다.',
   }
 }
@@ -66,7 +66,7 @@ interface FlightStandard {
 const STANDARDS: FlightStandard[] = [
   {
     id: 'kr',
-    label: '🇰🇷 한국·ICAO',
+    label: '한국·ICAO',
     region: '한국 출발·도착 · ICAO 2026 신기준',
     qty: (s) =>
       s === 'safe' || s === 'warning'
@@ -84,7 +84,7 @@ const STANDARDS: FlightStandard[] = [
   },
   {
     id: 'us',
-    label: '🇺🇸 미국 (FAA·항공사)',
+    label: '미국 (FAA·항공사)',
     region: '미국 출발·도착 · FAA + 주요 항공사',
     qty: (s) =>
       s === 'safe'
@@ -104,7 +104,7 @@ const STANDARDS: FlightStandard[] = [
   },
   {
     id: 'intl',
-    label: '🌐 국제 기본',
+    label: '국제 기본',
     region: '대부분 국가 · IATA/ICAO 기본',
     qty: (s) =>
       s === 'safe'
@@ -205,10 +205,10 @@ export default function BatteryClient() {
   const refRows = [5000, 10000, 20000, 27000, 30000, 40000, 50000].map(m => {
     const w = calcWh(m, 3.7)
     const f = flightStatus(w)
-    let mark = '✅'
-    if (f.status === 'warning') mark = '🔶'
-    else if (f.status === 'banned') mark = '❌'
-    if (m === 27000) mark = '✅ (한계)'
+    let mark = '✓'
+    if (f.status === 'warning') mark = '△'
+    else if (f.status === 'banned') mark = '✕'
+    if (m === 27000) mark = '✓ (한계)'
     return { mAh: m, whAt37: w, status: f.status, mark }
   })
 
@@ -300,7 +300,7 @@ export default function BatteryClient() {
           <span className={styles.voltCustomLabel}>볼트(V)</span>
         </div>
         {customV.trim() !== '' && !isCustom && (
-          <p className={styles.voltWarn}>⚠️ 0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
+          <p className={styles.voltWarn}>0보다 큰 전압을 입력하세요 — 지금은 {formatNumber(voltage)}V(선택된 프리셋)로 계산 중입니다.</p>
         )}
       </div>
 

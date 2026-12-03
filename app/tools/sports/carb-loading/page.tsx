@@ -54,11 +54,11 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/health/heat-hydration', icon: '💧', name: '폭염 수분·전해질', desc: '대회 수분 전략' },
-  { href: '/tools/sports/race-predictor', icon: '⏱️', name: '마라톤 기록 계산기', desc: '완주 예상 시간' },
-  { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스↔기록 환산·레이스 플랜' },
-  { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
-  { href: '/tools/sports/vo2max', icon: '🫁', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
+  { href: '/tools/health/heat-hydration', name: '폭염 수분·전해질', desc: '대회 수분 전략' },
+  { href: '/tools/sports/race-predictor', name: '마라톤 기록 계산기', desc: '완주 예상 시간' },
+  { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스↔기록 환산·레이스 플랜' },
+  { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
+  { href: '/tools/sports/vo2max', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
 ]
 
 export default function CarbLoadingPage() {
@@ -272,7 +272,6 @@ export default function CarbLoadingPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

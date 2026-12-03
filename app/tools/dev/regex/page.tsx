@@ -64,7 +64,7 @@ const FAQ_LD = [
   },
   {
     q: 'u flag가 왜 필요한가요?',
-    a: 'u flag가 없으면 JS 정규식은 문자열을 UTF-16 코드 단위로 봅니다. 그래서 이모지처럼 기본 다국어 평면(BMP) 밖 문자는 <code>.</code> 하나에 매치되지 않고(😀는 코드 단위 2개), <code>\\p{L}</code>은 유니코드 속성이 아니라 글자 <code>p{L}</code>로 해석돼 <strong>오류 없이 엉뚱한 결과</strong>가 나옵니다. u를 켜면 <code>\\p{L}</code>(모든 문자), <code>\\p{N}</code>(숫자), <code>\\p{Script=Hangul}</code>(한글 문자 체계), <code>\\p{Extended_Pictographic}</code>(그림 이모지)를 쓸 수 있습니다. 대신 u 모드는 문법이 엄격해 <code>\\-</code> 같은 불필요한 이스케이프를 오류로 처리합니다.',
+    a: 'u flag가 없으면 JS 정규식은 문자열을 UTF-16 코드 단위로 봅니다. 그래서 이모지처럼 기본 다국어 평면(BMP) 밖 문자는 <code>.</code> 하나에 매치되지 않고(는 코드 단위 2개), <code>\\p{L}</code>은 유니코드 속성이 아니라 글자 <code>p{L}</code>로 해석돼 <strong>오류 없이 엉뚱한 결과</strong>가 나옵니다. u를 켜면 <code>\\p{L}</code>(모든 문자), <code>\\p{N}</code>(숫자), <code>\\p{Script=Hangul}</code>(한글 문자 체계), <code>\\p{Extended_Pictographic}</code>(그림 이모지)를 쓸 수 있습니다. 대신 u 모드는 문법이 엄격해 <code>\\-</code> 같은 불필요한 이스케이프를 오류로 처리합니다.',
   },
   {
     q: '한글·이모지 매칭은 어떻게 하나요?',
@@ -384,12 +384,11 @@ export default function RegexPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         {[
-          { href: '/tools/dev/hash', icon: '🔒', name: '해시 생성기', desc: 'MD5·SHA·HMAC·파일 무결성' },
-          { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
-          { href: '/tools/dev/json', icon: '📋', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·유효성 검사' },
+          { href: '/tools/dev/hash', name: '해시 생성기', desc: 'MD5·SHA·HMAC·파일 무결성' },
+          { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
+          { href: '/tools/dev/json', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·유효성 검사' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-            <p style={{ fontSize: 22, margin: '0 0 4px' }}>{t.icon}</p>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
             <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>

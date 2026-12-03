@@ -141,7 +141,7 @@ export default function LlmVramClient() {
               ))}
             </div>
             {effCtx > model.nativeCtx && (
-              <p className={s.groupNote}>⚠️ 네이티브 {fmtCtx(model.nativeCtx)} 초과 — YaRN 등 컨텍스트 확장 설정이 필요해요.</p>
+              <p className={s.groupNote}>네이티브 {fmtCtx(model.nativeCtx)} 초과 — YaRN 등 컨텍스트 확장 설정이 필요해요.</p>
             )}
           </div>
           <div>
@@ -212,7 +212,7 @@ export default function LlmVramClient() {
           <p className={s.fitLine}>
             필요 {fmtGB(result.totalGB)}GB / 가용 {fmtGB(gpuDecGb)}GB ({gpu.id === 'mac' ? fmtGB(gpuGb) : gpuGb}GiB) →{' '}
             <strong className={s[FIT_LABEL[fit].cls]}>
-              {fit === 'ok' ? '✅ 여유 있게 구동 가능' : fit === 'tight' ? '⚠️ 빠듯함 — 컨텍스트·KV 축소 권장' : '❌ 초과 — 더 작은 양자화·모델 필요'}
+              {fit === 'ok' ? '✓ 여유 있게 구동 가능' : fit === 'tight' ? '빠듯함 — 컨텍스트·KV 축소 권장' : '✕ 초과 — 더 작은 양자화·모델 필요'}
             </strong>
           </p>
         )}

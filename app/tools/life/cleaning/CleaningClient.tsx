@@ -62,7 +62,7 @@ export default function CleaningClient() {
 
       {/* 안전 — 혼합 금지 (항상 노출) */}
       <div className={s.safetyCard}>
-        <div className={s.safetyHead}>🚫 절대 섞으면 안 되는 조합</div>
+        <div className={s.safetyHead}>절대 섞으면 안 되는 조합</div>
         <ul className={s.safetyList}>
           {MIX_RISKS.map((m, i) => (
             <li key={i} className={m.level === 'danger' ? s.riskDanger : s.riskCaution}>
@@ -77,7 +77,7 @@ export default function CleaningClient() {
 
       {/* 응급 — 혼합 사고 시 */}
       <div className={s.safetyCard} style={{ background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.35)' }}>
-        <div className={s.safetyHead} style={{ color: 'var(--orange-600)' }}>🆘 가스 흡입·혼합 사고 시</div>
+        <div className={s.safetyHead} style={{ color: 'var(--orange-600)' }}>가스 흡입·혼합 사고 시</div>
         <ul className={s.safetyList}>
           <li>즉시 그 자리를 벗어나 창문·문을 열고 신선한 공기를 마신다</li>
           <li>피부·눈에 닿았으면 흐르는 물로 <strong>15분 이상</strong> 씻는다</li>
@@ -99,7 +99,6 @@ export default function CleaningClient() {
               className={`${s.sitBtn} ${sitId === x.id ? s.sitActive : ''}`}
               onClick={() => setSitId(x.id)}
             >
-              <span className={s.sitEmoji} aria-hidden="true">{x.emoji}</span>
               <span className={s.sitPlace}>{x.place}</span>
               <span className={s.sitStain}>{x.stain}</span>
             </button>
@@ -141,7 +140,6 @@ export default function CleaningClient() {
       {/* 결과 — 레시피 */}
       <div className={s.result}>
         <div className={s.resultHead}>
-          <span className={s.resultEmoji}>{sit.emoji}</span>
           {sit.place} · {sit.stain}
         </div>
 
@@ -178,7 +176,7 @@ export default function CleaningClient() {
         </div>
 
         <div className={s.neverBox}>
-          🚫 <strong>이 상황에서 함께 쓰지 마세요:</strong> {sit.never}
+          <strong>이 상황에서 함께 쓰지 마세요:</strong> {sit.never}
         </div>
       </div>
 

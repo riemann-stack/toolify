@@ -191,7 +191,7 @@ export default function LadderClient() {
 
   const handleCopy = () => {
     const lines = names.map((n, i) => `${CHARACTER_EMOJIS[i % CHARACTER_EMOJIS.length]} ${n} → ${results[dests[i]] || '—'}`)
-    const text = `🪜 사다리타기 결과 (${count}명)\n──────────────\n${lines.join('\n')}\n\n— youtil.kr 사다리타기`
+    const text = `사다리타기 결과 (${count}명)\n──────────────\n${lines.join('\n')}\n\n— youtil.kr 사다리타기`
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true); setTimeout(() => setCopied(false), 1500)
     }).catch(() => { /* 클립보드 권한 거부 등 */ })
@@ -284,7 +284,6 @@ export default function LadderClient() {
         <div className={s.tplGrid}>
           {LADDER_TEMPLATES.map(t => (
             <button key={t.id} className={s.tplCard} onClick={() => applyTemplate(t.id)}>
-              <div className={s.tplEmoji}>{t.icon}</div>
               <div className={s.tplName}>{t.name}</div>
               <div className={s.tplDesc}>{t.desc}</div>
             </button>
@@ -419,13 +418,13 @@ export default function LadderClient() {
 
       {/* ── 안내 + 시작 버튼 ── */}
       <div className={s.clickHint}>
-        🙈 <strong>가로선은 공개 전까지 숨겨져 있어요</strong> (암산 스포일러 방지).
+        <strong>가로선은 공개 전까지 숨겨져 있어요</strong> (암산 스포일러 방지).
         한 번에 공개하거나, 이름·결과를 클릭해 한 명씩 공개하세요.
       </div>
 
       {avoidSelf && hasSelfMatch && (
         <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
-          🎁 <strong>시크릿 산타 주의</strong> — 지금 명단으로는 가로선이 아직 갱신되지 않아 본인에게 배정된 사람이 있어요. 아래 버튼을 누르면 본인에게 배정되지 않게 다시 만듭니다. (같은 이름이 여러 번 있으면 피하지 못할 수도 있어요.)
+          <strong>시크릿 산타 주의</strong> — 지금 명단으로는 가로선이 아직 갱신되지 않아 본인에게 배정된 사람이 있어요. 아래 버튼을 누르면 본인에게 배정되지 않게 다시 만듭니다. (같은 이름이 여러 번 있으면 피하지 못할 수도 있어요.)
           <div style={{ marginTop: 8 }}>
             <button type="button" className={s.startBtnSecondary} onClick={handleNewRungs}>가로선 새로 만들기</button>
           </div>

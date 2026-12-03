@@ -177,10 +177,10 @@ export default function CleaningPage() {
               </thead>
               <tbody>
                 {[
-                  { s: '☕ 전기포트·가습기 물때', a: '구연산 30g/L (약 2.5큰술)', how: '포트는 물+구연산을 끓이고, 가습기는 끓이지 말고 1~2시간만 담근다 → 깨끗한 물로 2~3회 헹굼 → 포트는 맹물을 한 번 더 끓여 마무리', no: '락스' },
-                  { s: '🕳️ 배수구 냄새·기름막', a: '베이킹소다 가루 1컵 (희석 없이)', how: '거름망 찌꺼기를 먼저 제거 → 가루를 붓고 뜨거운 물을 천천히 흘림 → 5~10분 뒤 더운물로 마무리. “베이킹소다+식초 거품”은 서로 중화돼 세정력이 거의 없는 통념', no: '식초(중화·거품 압력)' },
-                  { s: '🪞 유리·거울 얼룩', a: '식초 — 물:식초 1:1 분무', how: '분무 후 극세사 천·신문지로 한 방향으로 닦고 마른 천으로 광내기. 직사광선 아래선 얼룩지니 그늘에서', no: '락스' },
-                  { s: '🍳 레인지·후드 기름때', a: '과탄산소다 20g/L (약 1.5큰술) + 따뜻한 물 40~60℃', how: '녹인 즉시 오염면에 바르고 10~20분 불린 뒤 닦기 → 물걸레 마무리. 만든 용액을 분무기에 밀폐 보관하지 말 것(산소 방출)', no: '락스' },
+                  { s: '전기포트·가습기 물때', a: '구연산 30g/L (약 2.5큰술)', how: '포트는 물+구연산을 끓이고, 가습기는 끓이지 말고 1~2시간만 담근다 → 깨끗한 물로 2~3회 헹굼 → 포트는 맹물을 한 번 더 끓여 마무리', no: '락스' },
+                  { s: '배수구 냄새·기름막', a: '베이킹소다 가루 1컵 (희석 없이)', how: '거름망 찌꺼기를 먼저 제거 → 가루를 붓고 뜨거운 물을 천천히 흘림 → 5~10분 뒤 더운물로 마무리. “베이킹소다+식초 거품”은 서로 중화돼 세정력이 거의 없는 통념', no: '식초(중화·거품 압력)' },
+                  { s: '유리·거울 얼룩', a: '식초 — 물:식초 1:1 분무', how: '분무 후 극세사 천·신문지로 한 방향으로 닦고 마른 천으로 광내기. 직사광선 아래선 얼룩지니 그늘에서', no: '락스' },
+                  { s: '레인지·후드 기름때', a: '과탄산소다 20g/L (약 1.5큰술) + 따뜻한 물 40~60℃', how: '녹인 즉시 오염면에 바르고 10~20분 불린 뒤 닦기 → 물걸레 마무리. 만든 용액을 분무기에 밀폐 보관하지 말 것(산소 방출)', no: '락스' },
                 ].map((r, i) => (
                   <tr key={i}>
                     <td style={{ ...cell, fontWeight: 700 }}>{r.s}</td>
@@ -368,13 +368,12 @@ export default function CleaningPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/laundry-dry', icon: '🧺', name: '빨래 건조 시간 계산기', desc: '날씨·소재별 건조 시간' },
-              { href: '/tools/cooking/food-storage', icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간' },
-              { href: '/tools/life/unit-price', icon: '🏷️', name: '단위가격 계산기', desc: '세제 용량당 가격 비교' },
-              { href: '/tools/health/uv-protection', icon: '☀️', name: '자외선 지수 계산기', desc: '빨래·이불 일광소독' },
+              { href: '/tools/life/laundry-dry', name: '빨래 건조 시간 계산기', desc: '날씨·소재별 건조 시간' },
+              { href: '/tools/cooking/food-storage', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간' },
+              { href: '/tools/life/unit-price', name: '단위가격 계산기', desc: '세제 용량당 가격 비교' },
+              { href: '/tools/health/uv-protection', name: '자외선 지수 계산기', desc: '빨래·이불 일광소독' },
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
-                <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>

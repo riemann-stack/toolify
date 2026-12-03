@@ -44,7 +44,7 @@ function HolidayCoverageNote({ from, to }: { from: number; to: number }) {
     : `${uncovered[0]}~${uncovered[uncovered.length - 1]}`
   return (
     <p className={s.coverageNote}>
-      ⚠️ 공휴일 데이터는 {HOLIDAY_YEAR_MIN}~{HOLIDAY_YEAR_MAX}년만 보유합니다.
+      공휴일 데이터는 {HOLIDAY_YEAR_MIN}~{HOLIDAY_YEAR_MAX}년만 보유합니다.
       {' '}{listed}년은 공휴일이 반영되지 않아 <strong>영업일이 평일과 같게</strong> 계산됩니다.
     </p>
   )
@@ -236,10 +236,10 @@ function ListTab({ now }: { now: Date }) {
         </div>
       )}
 
-      {/* 홈 고정·홈 화면에 추가(2026-12) — 고정(📌)한 D-day는 youtil 홈 맨 위와 보관함에도 보인다 */}
+      {/* 홈 고정·홈 화면에 추가(2026-12) — 고정한 D-day는 youtil 홈 맨 위와 보관함에도 보인다 */}
       {sorted.length > 0 && (
         <>
-          <p className={s.homeHint}>📌 고정한 D-day는 youtil 홈 맨 위와 <a href="/my">보관함</a>에도 남은 날이 보여요.</p>
+          <p className={s.homeHint}>고정한 D-day는 youtil 홈 맨 위와 <a href="/my">보관함</a>에도 남은 날이 보여요.</p>
           <AddToHomeGuide
             title="D-day를 홈 화면에 추가하기"
             lead={`맨 위 D-day(${sorted[0].title})를 주소에 담은 뒤 홈 화면에 추가하면, 아이콘을 눌렀을 때 그 D-day가 바로 열려요.`}
@@ -257,11 +257,11 @@ function ListTab({ now }: { now: Date }) {
         <div className={s.backupRow}>
           {items.length > 0 && (
             <button type="button" className={s.backupBtn} onClick={handleExport}>
-              📥 백업 다운로드
+              백업 다운로드
             </button>
           )}
           <label className={s.backupBtn}>
-            📤 백업 복원
+            백업 복원
             <input type="file" accept="application/json,.json" onChange={handleImport}
               style={{ display: 'none' }} aria-label="백업 JSON 파일 선택" />
           </label>
@@ -341,14 +341,15 @@ function DdayCard({ item, now, onPin, onEdit, onDelete, onComplete }: {
     <div className={cardClass} style={{ borderLeftColor: cat.color }}>
       <div className={s.ddayHeader}>
         <span className={s.ddayCategory}>
-          <span style={{ fontSize: 15 }}>{item.emoji || cat.emoji}</span>
+          {/* 사용자가 직접 고른 이모지만 보인다(예전 기본값 📌은 숨김) — 사이트가 붙이던 분야 이모지는 걷어냈다(2026-12) */}
+          {item.emoji && item.emoji !== '📌' && <span style={{ fontSize: 15 }} aria-hidden="true">{item.emoji}</span>}
           {cat.name}
-          {item.recurrence !== 'none' && <span style={{ fontSize: 13, marginLeft: 4 }}>🔁</span>}
+          {item.recurrence !== 'none' && <span style={{ fontSize: 13, marginLeft: 4, color: 'var(--muted-strong)' }}>· 반복</span>}
         </span>
         <div className={s.ddayActions}>
-          <button type="button" className={s.ddayPinBtn} onClick={onPin} title="핀" aria-label={item.isPinned ? '핀 해제' : '핀 고정'} aria-pressed={item.isPinned}>📌</button>
-          <button type="button" className={s.ddayMenuBtn} onClick={onEdit} title="편집" aria-label="편집">✏️</button>
-          <button type="button" className={s.ddayMenuBtn} onClick={onComplete} title="완료" aria-label={item.isCompleted ? '완료 취소' : '완료 표시'}>{item.isCompleted ? '↩️' : '✅'}</button>
+          <button type="button" className={s.ddayPinBtn} onClick={onPin} title="홈 고정" aria-label={item.isPinned ? '홈 고정 해제' : '홈에 고정'} aria-pressed={item.isPinned}>{item.isPinned ? '고정됨' : '고정'}</button>
+          <button type="button" className={s.ddayMenuBtn} onClick={onEdit} title="편집" aria-label="편집">편집</button>
+          <button type="button" className={s.ddayMenuBtn} onClick={onComplete} title="완료" aria-label={item.isCompleted ? '완료 취소' : '완료 표시'}>{item.isCompleted ? '↩' : '✓'}</button>
           <button type="button" className={s.ddayMenuBtn} onClick={onDelete} title="삭제" aria-label="삭제">✕</button>
         </div>
       </div>
@@ -375,7 +376,7 @@ function DdayCard({ item, now, onPin, onEdit, onDelete, onComplete }: {
       {pace && pace.remainingDays > 0 && (
         <div className={s.ddayPace}>
           <span>일일 목표</span>
-          <strong>{pace.dailyTarget} {item.goal?.unit ?? ''}{pace.isOnTrack === null ? '' : pace.isOnTrack ? ' ✓' : ' ⚠️'}</strong>
+          <strong>{pace.dailyTarget} {item.goal?.unit ?? ''}{pace.isOnTrack === null ? '' : pace.isOnTrack ? ' ✓' : ' · 뒤처짐'}</strong>
         </div>
       )}
 
@@ -421,7 +422,7 @@ function DdayEditForm({ editing, onSave, onCancel }: {
     onSave({
       id: editing?.id ?? newId(),
       title: title.trim(),
-      emoji: emoji.trim() || '📌',
+      emoji: emoji.trim(),
       category,
       targetDate,
       startDate: startDate || undefined,
@@ -463,7 +464,6 @@ function DdayEditForm({ editing, onSave, onCancel }: {
             <button key={c.id} type="button" aria-pressed={category === c.id}
               className={`${s.catBtn} ${category === c.id ? s.catActive : ''}`}
               onClick={() => setCategory(c.id)}>
-              <small aria-hidden="true">{c.emoji}</small>
               {c.name}
             </button>
           ))}
@@ -578,10 +578,10 @@ function QuickTab({ now }: { now: Date }) {
   ].filter(Boolean).join(' ')
 
   const status =
-    dday.urgency === 'urgent' || dday.urgency === 'today' ? '🔴 임박! 마무리 점검' :
-    dday.urgency === 'soon' ? '🟡 준비 단계' :
-    dday.isPast ? '⚫ 지난 일정' :
-    dday.diff <= 100 ? '🟢 충분한 시간' : '🔵 장기 계획'
+    dday.urgency === 'urgent' || dday.urgency === 'today' ? '임박! 마무리 점검' :
+    dday.urgency === 'soon' ? '준비 단계' :
+    dday.isPast ? '지난 일정' :
+    dday.diff <= 100 ? '충분한 시간' : '장기 계획'
 
   return (
     <>

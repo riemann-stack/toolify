@@ -120,7 +120,6 @@ export default function GripSizeClient() {
             className={`${s.methodBtn} ${method === 'ruler' ? s.methodActive : ''}`}
             onClick={() => setMethod('ruler')}
           >
-            <span className={s.methodIcon}>📏</span>
             <span className={s.methodName}>자로 측정</span>
             <span className={s.methodDesc}>정확도 ↑ · 손에 자만 있으면 OK</span>
           </button>
@@ -130,7 +129,6 @@ export default function GripSizeClient() {
             className={`${s.methodBtn} ${method === 'pencil' ? s.methodActive : ''}`}
             onClick={() => setMethod('pencil')}
           >
-            <span className={s.methodIcon}>✏️</span>
             <span className={s.methodName}>펜슬 테스트</span>
             <span className={s.methodDesc}>라켓 보유자용 · 즉시 확인</span>
           </button>
@@ -181,19 +179,19 @@ export default function GripSizeClient() {
           <div className={s.subLabel} style={{ marginTop: 14 }}>빠른 프리셋</div>
           <div className={s.presetRow}>
             <button type="button" className={s.presetBtn} onClick={() => applyPreset(9.8)}>
-              <span>👧 청소년</span>
+              <span>청소년</span>
               <small>~ 9.8cm</small>
             </button>
             <button type="button" className={s.presetBtn} onClick={() => applyPreset(10.4)}>
-              <span>👩 여성 평균</span>
+              <span>여성 평균</span>
               <small>~ 10.4cm</small>
             </button>
             <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.0)}>
-              <span>👨 남성 평균</span>
+              <span>남성 평균</span>
               <small>~ 11.0cm</small>
             </button>
             <button type="button" className={s.presetBtn} onClick={() => applyPreset(11.6)}>
-              <span>👨‍🦱 큰 손 남성</span>
+              <span>큰 손 남성</span>
               <small>~ 11.6cm</small>
             </button>
           </div>
@@ -231,7 +229,6 @@ export default function GripSizeClient() {
               className={`${s.pencilBtn} ${pencilResult === 'snug' ? s.pencilActiveS : ''}`}
               onClick={() => setPencilResult('snug')}
             >
-              <span className={s.pencilEmoji}>🔴</span>
               <strong>검지가 안 들어감</strong>
               <small>그립이 너무 작음 → 한 사이즈 ↑ 권장</small>
             </button>
@@ -239,7 +236,6 @@ export default function GripSizeClient() {
               className={`${s.pencilBtn} ${pencilResult === 'fit' ? s.pencilActiveF : ''}`}
               onClick={() => setPencilResult('fit')}
             >
-              <span className={s.pencilEmoji}>🟢</span>
               <strong>검지가 딱 맞게 들어감</strong>
               <small>현재 그립이 적당함</small>
             </button>
@@ -247,7 +243,6 @@ export default function GripSizeClient() {
               className={`${s.pencilBtn} ${pencilResult === 'gap' ? s.pencilActiveG : ''}`}
               onClick={() => setPencilResult('gap')}
             >
-              <span className={s.pencilEmoji}>🟠</span>
               <strong>검지보다 여유 있음</strong>
               <small>그립이 너무 큼 → 한 사이즈 ↓ 권장</small>
             </button>
@@ -255,12 +250,12 @@ export default function GripSizeClient() {
 
           {pencilResult && currentL === null && (
             <p className={s.pencilNote}>
-              💡 지금 쓰는 라켓 그립(L 번호)을 고르면 테니스 권장 사이즈를 그 기준으로 알려 드려요.
+              지금 쓰는 라켓 그립(L 번호)을 고르면 테니스 권장 사이즈를 그 기준으로 알려 드려요.
             </p>
           )}
           {pencilGrip && (
             <p className={s.pencilNote}>
-              💡 테니스는 지금 라켓 {TENNIS_GRIPS[currentL ?? 0].eu} 기준으로 {pencilResult === 'fit' ? '그대로 쓰면 됩니다' : pencilResult === 'snug' ? '한 사이즈 크게' : '한 사이즈 작게'} 권장합니다. 배드민턴·골프·스쿼시는 「자로 측정」 손 치수(현재 {palmCm.toFixed(1)}cm) 기준이에요.
+              테니스는 지금 라켓 {TENNIS_GRIPS[currentL ?? 0].eu} 기준으로 {pencilResult === 'fit' ? '그대로 쓰면 됩니다' : pencilResult === 'snug' ? '한 사이즈 크게' : '한 사이즈 작게'} 권장합니다. 배드민턴·골프·스쿼시는 「자로 측정」 손 치수(현재 {palmCm.toFixed(1)}cm) 기준이에요.
             </p>
           )}
         </div>
@@ -436,7 +431,7 @@ export default function GripSizeClient() {
 
       {/* ── 6. 부상 가이드 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>⚠️ 잘못된 그립 사이즈 → 부상 위험</div>
+        <div className={s.cardLabel}>잘못된 그립 사이즈 → 부상 위험</div>
         <div className={s.injuryGrid}>
           {INJURIES.map((it, i) => (
             <div key={i} className={s.injuryCard} style={{ borderLeftColor: it.color }}>

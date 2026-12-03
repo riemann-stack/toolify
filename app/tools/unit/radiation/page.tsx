@@ -141,10 +141,10 @@ export default function RadiationPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
             {[
-              { t: '🌍 자연 노출 (한국 평균)', d: '3 mSv/년', desc: '라돈 등 흡입이 최대 기여 + 토양·우주선·식품 (구성비는 지역·지질별 편차)', c: 'var(--success)' },
-              { t: '🏥 의료 영상 평균',       d: '2~3 mSv/년', desc: 'CT 1회면 자연 노출의 1~3년치, 일반 X-ray는 부위에 따라 며칠~몇 달치', c: 'var(--cat-health)' },
-              { t: '🛫 항공 (장거리)',        d: '≈0.08 mSv/편도', desc: '인천→뉴욕 편도 0.08 · 왕복 0.15~0.17 mSv (한국천문연구원), 승무원은 연 1.5~3 mSv', c: 'var(--cat-dev)' },
-              { t: '☢️ 일반인 인공 한도',      d: '1 mSv/년 (자연 제외)', desc: 'ICRP·원안위 권고 — CT 등 의료 피폭에는 이 한도가 적용되지 않음', c: 'var(--warning)' },
+              { t: '자연 노출 (한국 평균)', d: '3 mSv/년', desc: '라돈 등 흡입이 최대 기여 + 토양·우주선·식품 (구성비는 지역·지질별 편차)', c: 'var(--success)' },
+              { t: '의료 영상 평균',       d: '2~3 mSv/년', desc: 'CT 1회면 자연 노출의 1~3년치, 일반 X-ray는 부위에 따라 며칠~몇 달치', c: 'var(--cat-health)' },
+              { t: '항공 (장거리)',        d: '≈0.08 mSv/편도', desc: '인천→뉴욕 편도 0.08 · 왕복 0.15~0.17 mSv (한국천문연구원), 승무원은 연 1.5~3 mSv', c: 'var(--cat-dev)' },
+              { t: '일반인 인공 한도',      d: '1 mSv/년 (자연 제외)', desc: 'ICRP·원안위 권고 — CT 등 의료 피폭에는 이 한도가 적용되지 않음', c: 'var(--warning)' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', borderLeft: `3px solid ${g.c}`, borderRadius: 10, padding: '12px 14px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
@@ -252,12 +252,12 @@ export default function RadiationPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
             {[
               {
-                t: '⚛️ 이온화 방사선 (Ionizing)',
+                t: '이온화 방사선 (Ionizing)',
                 desc: '알파·베타·감마·X-ray·중성자. DNA 손상 가능. 단위: Sv·Gy·Bq. 원전·의료영상·방사선치료·자연 방사능(라돈·우라늄).',
                 c: 'var(--danger)',
               },
               {
-                t: '📡 비이온화 전자파 (Non-ionizing)',
+                t: '비이온화 전자파 (Non-ionizing)',
                 desc: '전파·마이크로파·적외선·가시광·일부 자외선. 열·자극 정도 가능. 단위: V/m·W/kg(SAR)·μT. 휴대폰·WiFi·송전선·전자레인지.',
                 c: 'var(--cat-art)',
               },
@@ -283,15 +283,14 @@ export default function RadiationPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/unit/hardness',       icon: '🛠️', name: '경도 변환기',     desc: 'HRC·HV·HB 강철 경도' },
-              { href: '/tools/unit/viscosity',      icon: '🛢️', name: '점도 변환기',     desc: 'cP·cSt·SAE 윤활유' },
-              { href: '/tools/unit/brewing',        icon: '🍺', name: '양조 도수·당도',   desc: 'Brix·SG·ABV·Proof' },
-              { href: '/tools/unit/converter',      icon: '📐', name: '단위 변환기',      desc: '길이·무게·부피 일반' },
-              { href: '/tools/health/uv-protection', icon: '☀️', name: '자외선 지수',    desc: 'UV·SPF 일광화상 시간' },
-              { href: '/tools/edu/cosmic-calendar', icon: '🌌', name: '우주 달력',       desc: '138억년 압축 타임라인' },
+              { href: '/tools/unit/hardness',       name: '경도 변환기',     desc: 'HRC·HV·HB 강철 경도' },
+              { href: '/tools/unit/viscosity',      name: '점도 변환기',     desc: 'cP·cSt·SAE 윤활유' },
+              { href: '/tools/unit/brewing',        name: '양조 도수·당도',   desc: 'Brix·SG·ABV·Proof' },
+              { href: '/tools/unit/converter',      name: '단위 변환기',      desc: '길이·무게·부피 일반' },
+              { href: '/tools/health/uv-protection', name: '자외선 지수',    desc: 'UV·SPF 일광화상 시간' },
+              { href: '/tools/edu/cosmic-calendar', name: '우주 달력',       desc: '138억년 압축 타임라인' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

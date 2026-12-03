@@ -154,7 +154,7 @@ export default function FruitSyrupClient() {
 
   function handleCopy() {
     const lines = [
-      `🍯 ${fruit.name}청 담그기`,
+      `${fruit.name}청 담그기`,
       `과일 ${fmtG(weight)}g : 설탕 ${fmtG(calc.sugar)}g (1:${ratio})`,
       `담금 총 중량 ${fmtG(calc.totalWeight)}g · 권장 용기 ${calc.overCapacity ? `약 ${calc.neededL}L (10L 병 ${calc.jarCount}개로 나눠 담기)` : (calc.jarMl >= 1000 ? (calc.jarMl / 1000) + 'L' : calc.jarMl + 'ml')}`,
       `완성 원액 약 ${fmtG(calc.syrupMl)}ml (근사)`,
@@ -258,8 +258,8 @@ export default function FruitSyrupClient() {
         {ratio < 1.0 && (
           <p style={{ fontSize: '15px', lineHeight: 1.6, margin: '10px 0 0', fontWeight: 600, color: ratio < 0.8 ? 'var(--danger)' : 'var(--warning)' }}>
             {ratio < 0.8
-              ? '⚠️ 보존에 필요한 설탕이 부족합니다 (권장 최소 1:0.8). 발효·부패 위험이 큽니다.'
-              : '⚠️ 저당 비율 — 반드시 냉장 보관하고 1~2개월 내 소비하세요. 아래 소비기한이 자동 단축됩니다.'}
+              ? '보존에 필요한 설탕이 부족합니다 (권장 최소 1:0.8). 발효·부패 위험이 큽니다.'
+              : '저당 비율 — 반드시 냉장 보관하고 1~2개월 내 소비하세요. 아래 소비기한이 자동 단축됩니다.'}
           </p>
         )}
       </div>

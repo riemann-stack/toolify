@@ -50,9 +50,9 @@ function PanPicker({ side, st, onChange }: {
     <div>
       <div className={s.shapeRow} role="group" aria-label={`${side} 팬 형태`}>
         <button type="button" className={`${s.shapeBtn} ${st.shape === 'round' ? s.on : ''}`}
-          aria-pressed={st.shape === 'round'} onClick={() => onChange({ ...st, shape: 'round' })}>⚪ 원형</button>
+          aria-pressed={st.shape === 'round'} onClick={() => onChange({ ...st, shape: 'round' })}>원형</button>
         <button type="button" className={`${s.shapeBtn} ${st.shape === 'square' ? s.on : ''}`}
-          aria-pressed={st.shape === 'square'} onClick={() => onChange({ ...st, shape: 'square' })}>⬜ 사각·직사각</button>
+          aria-pressed={st.shape === 'square'} onClick={() => onChange({ ...st, shape: 'square' })}>사각·직사각</button>
       </div>
 
       {st.shape === 'round' ? (
@@ -175,7 +175,7 @@ export default function CakePanTab({ onOpenMold }: { onOpenMold?: () => void }) 
       {/* 굽기 보정 */}
       {result && Math.abs(result.ratio - 1) > 0.05 && (
         <div className={s.card}>
-          <p className={s.groupLabel}>🔥 굽기 보정 — 정량 규칙은 없어요</p>
+          <p className={s.groupLabel}>굽기 보정 — 정량 규칙은 없어요</p>
           <ul className={s.tipList}>
             <li>굽는 시간을 배율({result.ratio.toFixed(2)}배)만큼 <strong>비례 계산하면 안 됩니다</strong> — 두께가 관건이에요.</li>
             <li>팬이 커지거나 깊어지면(반죽이 두꺼워지면) <strong>온도를 조금 낮추고 시간을 5분 단위로 늘려가며</strong> 확인하세요.</li>

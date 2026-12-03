@@ -510,17 +510,16 @@ export default function ChordPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/capo',      icon: '🎸', name: '기타 카포 계산기', desc: '코드를 다른 키로 즉시 이동' },
-              { href: '/tools/art/frequency', icon: '🎵', name: '주파수↔음정 변환기',    desc: 'Hz ↔ 음이름 변환' },
-              { href: '/tools/art/tap-tempo', icon: '👆', name: '탭 템포 계산기',         desc: '탭으로 BPM 측정' },
-              { href: '/tools/art/scale',     icon: '🎼', name: '스케일 음계 계산기', desc: '12키 × 12스케일 + 모드 비교' },
+              { href: '/tools/art/capo',      name: '기타 카포 계산기', desc: '코드를 다른 키로 즉시 이동' },
+              { href: '/tools/art/frequency', name: '주파수↔음정 변환기',    desc: 'Hz ↔ 음이름 변환' },
+              { href: '/tools/art/tap-tempo', name: '탭 템포 계산기',         desc: '탭으로 BPM 측정' },
+              { href: '/tools/art/scale',     name: '스케일 음계 계산기', desc: '12키 × 12스케일 + 모드 비교' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

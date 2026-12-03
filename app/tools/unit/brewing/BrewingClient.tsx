@@ -146,7 +146,7 @@ export default function BrewingClient() {
         </div>
         {rangeWarn && (
           <p className={s.warn}>
-            ⚠️ 입력값이 {scaleInfo?.name}의 실용 범위({scaleInfo?.range[0]}~{scaleInfo?.range[1]}{scaleInfo?.unit ? ' ' + scaleInfo.unit : ''})를 벗어났습니다. 환산값이 물리적으로 유효하지 않을 수 있어요.
+            입력값이 {scaleInfo?.name}의 실용 범위({scaleInfo?.range[0]}~{scaleInfo?.range[1]}{scaleInfo?.unit ? ' ' + scaleInfo.unit : ''})를 벗어났습니다. 환산값이 물리적으로 유효하지 않을 수 있어요.
           </p>
         )}
         <div className={s.presetRow}>
@@ -284,7 +284,7 @@ export default function BrewingClient() {
           </div>
         </div>
         {abvOverRange && (
-          <p className={s.warn}>⚠️ ABV는 0~100% 범위입니다. 범위를 벗어난 값의 Proof는 실제로 존재하지 않습니다.</p>
+          <p className={s.warn}>ABV는 0~100% 범위입니다. 범위를 벗어난 값의 Proof는 실제로 존재하지 않습니다.</p>
         )}
         <div className={s.proofResult} role="status">
           <strong>{abvNum.toFixed(1)}% ABV</strong>
@@ -308,7 +308,6 @@ export default function BrewingClient() {
             return (
               <div key={g.name} className={`${s.guideCard} ${inRange ? s.guideCardMatch : ''}`}>
                 <div className={s.guideHead}>
-                  <span className={s.guideEmoji}>{g.emoji}</span>
                   <strong className={s.guideName}>{g.name}</strong>
                   {inRange && <span className={s.matchBadge}>현재 범위</span>}
                 </div>
@@ -339,7 +338,7 @@ export default function BrewingClient() {
           ))}
         </div>
         <p className={s.note}>
-          ⚠️ pH(로그 스케일)와 <strong>TA(Titratable Acidity, 산도 적정)</strong>는 별개의 측정량입니다. 와인·치즈는 두 값을 모두 측정해야 발효 진행도를 정확히 알 수 있어요. 직접 변환은 불가.
+          pH(로그 스케일)와 <strong>TA(Titratable Acidity, 산도 적정)</strong>는 별개의 측정량입니다. 와인·치즈는 두 값을 모두 측정해야 발효 진행도를 정확히 알 수 있어요. 직접 변환은 불가.
         </p>
       </div>
     </div>

@@ -500,19 +500,19 @@ export function calcDSR(input: DsrInput): DsrResult {
   }
   const dsr = ((input.yearlyPayment + input.otherYearlyDebt) / input.annualIncome) * 100
   let riskLevel: DsrResult['riskLevel'] = 'safe'
-  let riskLabel = '🟢 안전'
+  let riskLabel = '안전'
   let riskColor = 'var(--emerald-600)'
   let description = '은행권 DSR 한도(40%) 내 안정 범위입니다.'
   if (dsr > 40) {
-    riskLevel = 'over'; riskLabel = '🔴 한도 초과'
+    riskLevel = 'over'; riskLabel = '한도 초과'
     riskColor = 'var(--red-600)'
     description = '은행권 DSR 한도 40%를 초과합니다. 대출 한도 제한 가능성이 매우 높습니다.'
   } else if (dsr > 35) {
-    riskLevel = 'limit'; riskLabel = '🟠 한도 근접'
+    riskLevel = 'limit'; riskLabel = '한도 근접'
     riskColor = 'var(--orange-600)'
     description = 'DSR 한도(40%)에 근접합니다. 다른 대출 추가 시 한도 초과 가능.'
   } else if (dsr > 25) {
-    riskLevel = 'caution'; riskLabel = '🟡 주의'
+    riskLevel = 'caution'; riskLabel = '주의'
     riskColor = 'var(--yellow-700)'
     description = '월 상환 부담이 있는 편입니다. 비상금·생활비 여유를 점검하세요.'
   }
@@ -551,12 +551,12 @@ export interface LoanPreset {
 }
 
 export const LOAN_PRESETS: LoanPreset[] = [
-  { id: 'mortgage', name: '🏠 주택담보대출', defaultAmount: 30000, defaultRate: 4.3, defaultMonths: 360, defaultGrace: 36, desc: '30년 표준, 거치 3년', rateRefId: 'mortgage' },
-  { id: 'jeonse',   name: '🔑 전세자금',     defaultAmount: 15000, defaultRate: 4.0, defaultMonths: 24,  defaultGrace: 0,  desc: '계약 기간 동안 이자만',     rateRefId: 'jeonse' },
-  { id: 'credit',   name: '💳 신용대출',     defaultAmount: 5000,  defaultRate: 5.5, defaultMonths: 60,  defaultGrace: 0,  desc: '5년 분할',                  rateRefId: 'credit' },
-  { id: 'car',      name: '🚗 자동차 할부',  defaultAmount: 3000,  defaultRate: 5.0, defaultMonths: 60,  defaultGrace: 0,  desc: '5년 표준',                  rateRefId: 'car' },
-  { id: 'youth',    name: '🎓 청년 정책',    defaultAmount: 10000, defaultRate: 3.5, defaultMonths: 240, defaultGrace: 0,  desc: '주택도시기금 등',            rateRefId: 'youth-policy' },
-  { id: 'custom',   name: '✏️ 직접 입력',    defaultAmount: 0,     defaultRate: 0,   defaultMonths: 0,   defaultGrace: 0,  desc: '자유롭게 입력' },
+  { id: 'mortgage', name: '주택담보대출', defaultAmount: 30000, defaultRate: 4.3, defaultMonths: 360, defaultGrace: 36, desc: '30년 표준, 거치 3년', rateRefId: 'mortgage' },
+  { id: 'jeonse',   name: '전세자금',     defaultAmount: 15000, defaultRate: 4.0, defaultMonths: 24,  defaultGrace: 0,  desc: '계약 기간 동안 이자만',     rateRefId: 'jeonse' },
+  { id: 'credit',   name: '신용대출',     defaultAmount: 5000,  defaultRate: 5.5, defaultMonths: 60,  defaultGrace: 0,  desc: '5년 분할',                  rateRefId: 'credit' },
+  { id: 'car',      name: '자동차 할부',  defaultAmount: 3000,  defaultRate: 5.0, defaultMonths: 60,  defaultGrace: 0,  desc: '5년 표준',                  rateRefId: 'car' },
+  { id: 'youth',    name: '청년 정책',    defaultAmount: 10000, defaultRate: 3.5, defaultMonths: 240, defaultGrace: 0,  desc: '주택도시기금 등',            rateRefId: 'youth-policy' },
+  { id: 'custom',   name: '직접 입력',    defaultAmount: 0,     defaultRate: 0,   defaultMonths: 0,   defaultGrace: 0,  desc: '자유롭게 입력' },
 ]
 
 /* ─── 포맷 ─── */

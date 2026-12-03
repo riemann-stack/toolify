@@ -60,7 +60,7 @@ function stepOverlapsSleep(start: Date, end: Date, ss: number, se: number): bool
   }
   return isInSleepWindow(new Date(lastMs), ss, se)
 }
-function findSleepConflicts(steps: { id: string; name: string; emoji: string; startTime: Date; endTime: Date }[], sleepStart: string, sleepEnd: string) {
+function findSleepConflicts(steps: { id: string; name: string; startTime: Date; endTime: Date }[], sleepStart: string, sleepEnd: string) {
   const ss = parseHHMM(sleepStart)
   const se = parseHHMM(sleepEnd)
   return steps.filter(st => isActiveStep(st.id) && stepOverlapsSleep(st.startTime, st.endTime, ss, se))
@@ -222,7 +222,6 @@ function CommonInputs(p: CommonInputsProps) {
           {BREAD_PRESETS.map(bp => (
             <button key={bp.id} className={`${s.breadCard} ${p.presetId === bp.id ? s.breadCardActive : ''}`}
               onClick={() => p.setPresetId(bp.id)} aria-pressed={p.presetId === bp.id}>
-              <div className={s.breadCardEmoji}>{bp.icon}</div>
               <div className={s.breadCardName}>{bp.name.split(' ')[0]}</div>
               <div className={s.breadCardMeta}>약 {bp.totalTimeHours}시간</div>
               <span className={`${s.diffBadge} ${diffBadgeClass(bp.difficulty)}`}>{bp.difficulty}</span>
@@ -248,12 +247,12 @@ function CommonInputs(p: CommonInputsProps) {
         </div>
         {presetObj?.modeNote && (
           <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            💡 {presetObj.modeNote}
+            {presetObj.modeNote}
           </p>
         )}
         {builtInCold && p.fermentationMode === 'cold-final' && supModes.includes('sameday') && (
           <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            💡 <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
+            <strong style={{ color: 'var(--text)' }}>{presetShortName}</strong>의 표준 일정에는 이미 냉장·장시간 발효가 포함돼 있어 <strong>냉장 2차 발효</strong>를 골라도 표준 일정과 동일합니다. 실온 당일 일정은 <strong style={{ color: 'var(--text)' }}>당일 발효</strong>를 선택하세요.
           </p>
         )}
       </div>
@@ -302,7 +301,7 @@ function CommonInputs(p: CommonInputsProps) {
           <input type="time" className={s.dateInput} style={{ flex: '0 0 auto', width: 120 }}
             value={p.sleepEnd} onChange={e => p.setSleepEnd(e.target.value)} aria-label="기상 시각" />
           <span style={{ fontSize: 14, color: 'var(--muted)' }}>
-            💡 야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
+            야간 작업이 잡히면 시작 시간 조정 또는 <strong>냉장 발효 모드</strong> 권장
           </span>
         </div>
       </div>
@@ -367,7 +366,7 @@ function DDTPanel(p: CommonInputsProps) {
             onChange={e => p.setTargetDoughC(Number(e.target.value) || 25)} />
           {preset?.ddtTargetC !== undefined && (
             <span style={{ fontSize: 13, color: 'var(--muted)' }}>
-              {preset.icon} {preset.name.split(' ')[0]} 권장: {preset.ddtTargetC}℃
+              {preset.name.split(' ')[0]} 권장: {preset.ddtTargetC}℃
             </span>
           )}
         </div>
@@ -432,7 +431,7 @@ function DDTPanel(p: CommonInputsProps) {
       </div>
 
       <div className={s.ddtDisclaimer}>
-        ⚠️ <strong style={{ color: 'var(--text)' }}>마찰열은 믹서 종류·반죽 시간·반죽량에 따라 다릅니다.</strong> 표시값은 일반적 평균이며 첫 반죽 후 실측해 다음 회 보정하세요. <strong style={{ color: 'var(--text)' }}>반죽 온도계 사용을 권장합니다.</strong>
+        <strong style={{ color: 'var(--text)' }}>마찰열은 믹서 종류·반죽 시간·반죽량에 따라 다릅니다.</strong> 표시값은 일반적 평균이며 첫 반죽 후 실측해 다음 회 보정하세요. <strong style={{ color: 'var(--text)' }}>반죽 온도계 사용을 권장합니다.</strong>
       </div>
     </div>
   )
@@ -490,11 +489,10 @@ function TimelineList({ result }: { result: ScheduleResult }) {
             <input type="checkbox" className={s.tlChk} checked={isChecked} onChange={() => toggle(r.idx)}
               aria-label={`${fmtTime(step.startTime)} ${step.name} 완료`} />
             <span className={s.tlTime}>{fmtTime(step.startTime)}</span>
-            <span className={s.tlEmoji}>{step.emoji}</span>
             <span className={s.tlBody}>
               {step.name}
               {step.guide && <small>{step.guide}</small>}
-              {step.warning && <small style={{ color: 'var(--yellow-700)' }}>⚠️ {step.warning}</small>}
+              {step.warning && <small style={{ color: 'var(--yellow-700)' }}>{step.warning}</small>}
             </span>
             <span className={s.tlDuration}>{fmtDuration(step.duration)}</span>
           </div>
@@ -506,13 +504,13 @@ function TimelineList({ result }: { result: ScheduleResult }) {
 
 /* ─── 결과 텍스트로 변환 (복사용) ─── */
 function scheduleToText(result: ScheduleResult, mode: 'forward' | 'backward'): string {
-  const head = `${result.preset.icon} ${result.preset.name} · ${FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 ${result.roomTempC}℃`
+  const head = `${result.preset.name} · ${FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 ${result.roomTempC}℃`
   const meta = mode === 'forward'
     ? `시작: ${fmtDateTimeKo(result.startTime)}\n완성: ${fmtDateTimeKo(result.endTime)}\n총 소요: ${fmtDuration(result.totalMinutes)}`
     : `완성: ${fmtDateTimeKo(result.endTime)}\n시작: ${fmtDateTimeKo(result.startTime)}\n총 소요: ${fmtDuration(result.totalMinutes)}`
   const body = result.steps.map(st => {
     const t = `${st.startTime.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric' })} ${fmtTime(st.startTime)}`
-    return `${t}  ${st.emoji} ${st.name} (${fmtDuration(st.duration)})`
+    return `${t}  ${st.name} (${fmtDuration(st.duration)})`
   }).join('\n')
   return `${head}\n${meta}\n\n${body}\n\n— youtil.kr 제빵 타임라인 계산기`
 }
@@ -556,7 +554,6 @@ function ForwardTab(p: CommonInputsProps) {
         <>
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
-              <div className={s.heroEmoji}>{result.preset.icon}</div>
               <div className={s.heroTitle}>{result.preset.name}</div>
               <div className={s.heroMeta}>
                 {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃ · {result.preset.difficulty}
@@ -659,14 +656,13 @@ function BackwardTab(p: CommonInputsProps) {
         <>
           <ResultBand>
             <div className={`${s.hero} ${s.heroBack} ui-receipt`} role="status">
-              <div className={s.heroEmoji}>{result.preset.icon}</div>
               <div className={s.heroTitle}>{result.preset.name}</div>
               <div className={s.heroMeta}>
                 {FERMENTATION_MODES.find(m => m.id === result.fermentationMode)?.name} · 실내 {result.roomTempC}℃
               </div>
               <div className={s.heroTimes}>
                 <div className={s.heroTimeBox}>
-                  <div className={s.heroTimeLabel}>⚠️ 시작해야 할 시간</div>
+                  <div className={s.heroTimeLabel}>시작해야 할 시간</div>
                   <div className={s.heroTimeValue}>{fmtDateTimeKo(result.startTime)}</div>
                 </div>
                 <div className={s.heroTimeBox}>
@@ -682,7 +678,7 @@ function BackwardTab(p: CommonInputsProps) {
 
           {(isEarlyMorning || isLateNight) && (
             <div className={`${s.tempInfo} ${s.tempDanger}`} style={{ marginTop: 0 }}>
-              {isEarlyMorning ? '⚠️ 새벽 시간 시작이 필요합니다' : '⚠️ 밤늦은 시간 시작이 필요합니다'}.
+              {isEarlyMorning ? '새벽 시간 시작이 필요합니다' : '밤늦은 시간 시작이 필요합니다'}.
               {' '}다른 옵션을 고려하세요:
               <strong> 냉장 발효 활용</strong>(전날 반죽 → 다음날 굽기) 또는
               <strong> 더 단순한 빵</strong>(식빵·포카치아) 또는
@@ -731,7 +727,6 @@ function PresetTab({ onApply }: { onApply: (id: string) => void }) {
           {BREAD_PRESETS.map(bp => (
             <button key={bp.id} className={`${s.breadCard} ${selectedId === bp.id ? s.breadCardActive : ''}`}
               onClick={() => setSelectedId(bp.id)} aria-pressed={selectedId === bp.id}>
-              <div className={s.breadCardEmoji}>{bp.icon}</div>
               <div className={s.breadCardName}>{bp.name.split(' ')[0]}</div>
               <div className={s.breadCardMeta}>약 {bp.totalTimeHours}시간</div>
               <span className={`${s.diffBadge} ${diffBadgeClass(bp.difficulty)}`}>{bp.difficulty}</span>
@@ -742,7 +737,6 @@ function PresetTab({ onApply }: { onApply: (id: string) => void }) {
 
       <div className={s.presetDetail}>
         <div className={s.presetDetailHeader}>
-          <span className={s.presetDetailEmoji}>{preset.icon}</span>
           <div>
             <div className={s.presetDetailName}>{preset.name}</div>
             <div className={s.presetDetailDesc}>{preset.description}</div>
@@ -919,7 +913,7 @@ function RecipeTab({
                 const fm = FERMENTATION_MODES.find(m => m.id === currentSettings.fermentationMode)
                 return (
                   <>
-                    {bp?.icon} <strong>{bp?.name}</strong> · {fm?.name} · 실내 {currentSettings.roomTempC}℃
+                    <strong>{bp?.name}</strong> · {fm?.name} · 실내 {currentSettings.roomTempC}℃
                     {currentSettings.includeOptional ? ' · 선택 단계 포함' : ' · 선택 단계 제외'}
                   </>
                 )
@@ -964,7 +958,7 @@ function RecipeTab({
             return (
               <div key={r.id} className={s.recipeCard}>
                 <div className={s.recipeCardHeader}>
-                  <div className={s.recipeCardTitle}>{bp?.icon} {r.name}</div>
+                  <div className={s.recipeCardTitle}>{r.name}</div>
                 </div>
                 <div className={s.recipeCardMeta}>
                   마지막 수정: {new Date(r.updatedAt).toLocaleDateString('ko-KR')}
@@ -1016,12 +1010,12 @@ function SleepConflictBanner({ result, sleepStart, sleepEnd }: { result: Schedul
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
         {conflicts.map((c, i) => (
           <div key={i} style={{ fontSize: 14, color: 'var(--muted)' }}>
-            · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.emoji} {c.name}
+            · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.name}
           </div>
         ))}
       </div>
       <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
-        💡 권장: <strong style={{ color: 'var(--text)' }}>시작 시간 변경</strong> 또는 <strong style={{ color: 'var(--text)' }}>냉장 발효 모드</strong>로 변환 (전날 반죽 → 다음날 굽기). 수면 중에 능동 단계(폴딩·성형·굽기 등)가 잡히면 휴식이 깨집니다.
+        권장: <strong style={{ color: 'var(--text)' }}>시작 시간 변경</strong> 또는 <strong style={{ color: 'var(--text)' }}>냉장 발효 모드</strong>로 변환 (전날 반죽 → 다음날 굽기). 수면 중에 능동 단계(폴딩·성형·굽기 등)가 잡히면 휴식이 깨집니다.
       </p>
     </div>
   )

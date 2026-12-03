@@ -721,7 +721,7 @@ export default function StockClient() {
           {/* 위험 경고 */}
           {validBase && baseLossPct <= -50 && (
             <div className={styles.riskCard}>
-              <strong>⚠️ -50% 이상 큰 손실 + 물타기 = 위험</strong>
+              <strong>-50% 이상 큰 손실 + 물타기 = 위험</strong>
               <ul>
                 <li>회사 펀더멘털 재점검 (실적·재무·산업)</li>
                 <li>한 종목 비중 확인 (자산의 X%)</li>
@@ -733,7 +733,7 @@ export default function StockClient() {
           )}
           {concentration && concentration.pct >= 30 && (
             <div className={styles.riskCard}>
-              <strong>⚠️ 한 종목에 자산 30% 이상 집중</strong>
+              <strong>한 종목에 자산 30% 이상 집중</strong>
               <ul>
                 <li>물타기로 비중이 더 커지면 분산 효과 ↓ · 리스크 ↑</li>
                 <li>분산 투자 권장 (한 종목 10~20% 이내)</li>
@@ -786,7 +786,7 @@ export default function StockClient() {
           )}
 
           {reverseResult && !reverseResult.reasonable && (
-            <div className={styles.warnBox}><strong>⚠️</strong> {reverseResult.warning}</div>
+            <div className={styles.warnBox}> {reverseResult.warning}</div>
           )}
 
           {reverseResult && reverseResult.reasonable && reverseResult.requiredShares !== null && (
@@ -840,7 +840,7 @@ export default function StockClient() {
           )}
 
           <div className={styles.warnBox}>
-            <strong>⚠️</strong> 평단을 현재가에 가깝게 낮추려면 매수량이 기하급수적으로 증가합니다.
+             평단을 현재가에 가깝게 낮추려면 매수량이 기하급수적으로 증가합니다.
             무리한 평단 낮추기는 한 종목 비중을 위험하게 키울 수 있으며, 주가가 더 떨어지면 손실이 커집니다.
           </div>
         </>
@@ -961,7 +961,7 @@ export default function StockClient() {
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️ 분할 매수가 만능이 아닙니다.</strong> 주가가 계속 떨어지면 손실 누적이 더 커집니다.
+                <strong>분할 매수가 만능이 아닙니다.</strong> 주가가 계속 떨어지면 손실 누적이 더 커집니다.
                 펀더멘털 확인 + 손절선 설정 후 진행하세요. 분할 매수의 본질은 「추가 하락에 대비」이지
                 「수익 보장」이 아닙니다.
               </div>
@@ -1059,7 +1059,7 @@ export default function StockClient() {
           </div>
 
           <div className={styles.warnBox}>
-            <strong>⚠️ 시나리오는 가정이며 실제 주가 회복 보장 X.</strong>
+            <strong>시나리오는 가정이며 실제 주가 회복 보장 X.</strong>
             한국 주식 특성상 3년 이상 본전 회복 못 한 종목 다수.
             손실이 -30% 이상이면 손절 검토 권장 (탭 5).
           </div>
@@ -1172,7 +1172,7 @@ export default function StockClient() {
             <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-sans)' }}>손절 vs 물타기 결정 가이드</h3>
             <div className={styles.decisionList}>
               <div>
-                <h4 style={{ color: '#DC2626' }}>❌ 손절 검토 신호</h4>
+                <h4 style={{ color: '#DC2626' }}>✕ 손절 검토 신호</h4>
                 <ul>
                   <li>손실률 -30% 이상</li>
                   <li>3개월 이상 회복 없음</li>
@@ -1184,7 +1184,7 @@ export default function StockClient() {
                 </ul>
               </div>
               <div>
-                <h4 style={{ color: '#059669' }}>✅ 물타기 검토 신호</h4>
+                <h4 style={{ color: '#059669' }}>✓ 물타기 검토 신호</h4>
                 <ul>
                   <li>일시적 시장 조정 (전체 하락)</li>
                   <li>회사 펀더멘털 안정·성장</li>
@@ -1198,7 +1198,7 @@ export default function StockClient() {
           </div>
 
           <div className={styles.warnBox}>
-            <strong>⚠️ 본 비교는 가정 시나리오입니다.</strong>
+            <strong>본 비교는 가정 시나리오입니다.</strong>
             주가 회복·대안 수익률은 보장되지 않으며, 실제 결정은 본인 분석·책임입니다.
             투자 도움 필요 시: 한국 금융감독원 e-금융민원 <strong>1332</strong> · 거래 증권사 상담 권장.
           </div>

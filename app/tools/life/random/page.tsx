@@ -65,7 +65,7 @@ const FAQ_LD = [
               },
               {
                 q: '룰렛에서 가중치는 어떻게 작동하나요?',
-                a: '룰렛 탭의 <strong>「⚖️ 가중치 조정」</strong> 토글을 켜면 각 항목 옆에 1~10 슬라이더가 나타납니다. 가중치가 큰 항목은 부채꼴 크기가 커지고, 회전 시 멈출 확률도 비례해 높아집니다. 토글을 끄면 모두 동일 확률(균등).',
+                a: '룰렛 탭의 <strong>「가중치 조정」</strong> 토글을 켜면 각 항목 옆에 1~10 슬라이더가 나타납니다. 가중치가 큰 항목은 부채꼴 크기가 커지고, 회전 시 멈출 확률도 비례해 높아집니다. 토글을 끄면 모두 동일 확률(균등).',
               },
               {
                 q: '명단 입력은 어떻게 하면 가장 빠른가요?',
@@ -119,14 +119,14 @@ export default function RandomPage() {
           <h2 className="g-h2">5가지 추첨 모드</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {[
-              { icon: '🎰', name: '룰렛 (메인)',   desc: '4초 회전 → 결과 발표. 항목별 가중치 토글로 단순/불균등 둘 다' },
-              { icon: '⚖️', name: '가중치 추첨',   desc: '1~20 가중치 + 확률 미리보기 + 여러 개 뽑기' },
-              { icon: '👥', name: '팀 나누기',     desc: '명단 → 좌우 2분할 결과. 리더·묶기·떨어뜨리기 옵션' },
-              { icon: '📋', name: '순서·자리',     desc: '발표 순서 / 행×열 자리. 고정·인접 회피' },
-              { icon: '📊', name: '공정성 검증',   desc: '100~100,000회 시뮬레이션으로 분포 직접 확인' },
+              { name: '룰렛 (메인)',   desc: '4초 회전 → 결과 발표. 항목별 가중치 토글로 단순/불균등 둘 다' },
+              { name: '가중치 추첨',   desc: '1~20 가중치 + 확률 미리보기 + 여러 개 뽑기' },
+              { name: '팀 나누기',     desc: '명단 → 좌우 2분할 결과. 리더·묶기·떨어뜨리기 옵션' },
+              { name: '순서·자리',     desc: '발표 순서 / 행×열 자리. 고정·인접 회피' },
+              { name: '공정성 검증',   desc: '100~100,000회 시뮬레이션으로 분포 직접 확인' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' }}>
-                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.icon} {m.name}</p>
+                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
               </div>
             ))}
@@ -165,7 +165,7 @@ export default function RandomPage() {
               { title: '발언 순서',     desc: '회의·스터디 발언자 룰렛' },
             ].map((c, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>🎰 {c.title}</p>
+                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{c.title}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{c.desc}</p>
               </div>
             ))}
@@ -331,15 +331,14 @@ export default function RandomPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/life/ladder',     icon: '🪜', name: '사다리타기',           desc: '결과 + 역할 매칭 게임' },
-              { href: '/tools/life/lotto',      icon: '🎰', name: '로또 번호 생성기',     desc: '8가지 모드·확률 시뮬' },
-              { href: '/tools/life/dutch',      icon: '🍻', name: '더치페이 계산기',      desc: '회식·모임 비용 분배' },
-              { href: '/tools/life/unit-price', icon: '💵', name: '단가 비교 계산기',     desc: '쇼핑 가성비 비교' },
-              { href: '/tools/life/zodiac',     icon: '🐲', name: '띠·별자리 계산기',     desc: '재미용 운세 정보' },
-              { href: '/tools/life/pomodoro',   icon: '🍅', name: '뽀모도로 타이머',      desc: '집중·휴식 사이클' },
+              { href: '/tools/life/ladder',     name: '사다리타기',           desc: '결과 + 역할 매칭 게임' },
+              { href: '/tools/life/lotto',      name: '로또 번호 생성기',     desc: '8가지 모드·확률 시뮬' },
+              { href: '/tools/life/dutch',      name: '더치페이 계산기',      desc: '회식·모임 비용 분배' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기',     desc: '쇼핑 가성비 비교' },
+              { href: '/tools/life/zodiac',     name: '띠·별자리 계산기',     desc: '재미용 운세 정보' },
+              { href: '/tools/life/pomodoro',   name: '뽀모도로 타이머',      desc: '집중·휴식 사이클' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

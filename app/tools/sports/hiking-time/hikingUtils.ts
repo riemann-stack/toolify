@@ -362,7 +362,7 @@ export function buildTimeline(inputs: CalcInputs, result: CalcResult): TimelineS
   const summitFromStart = upMin + restAt(upMin)
   steps.push({
     km: halfDist,
-    label: `🏔️ 정상 (약 ${Number.isInteger(halfDist) ? halfDist : halfDist.toFixed(1)}km)`,
+    label: `정상 (약 ${Number.isInteger(halfDist) ? halfDist : halfDist.toFixed(1)}km)`,
     minutesFromStart: summitFromStart,
     arrivalAtMinutes: startMinutes + summitFromStart,
     isSummit: true, isRest: false,
@@ -409,16 +409,16 @@ export function monthlySeoulSunset(date: Date = new Date()): string {
 
 /* ─── 등산 체크리스트 ─── */
 export const CHECKLIST = [
-  '👕 등산복 (땀 흡수·속건성, 면 X)',
-  '👟 등산화 (방수·발목 고정·바닥 그립)',
-  '🎒 배낭 (적정 용량·허리 벨트)',
-  '💧 식수 (1인 1L 이상, 여름 2L)',
-  '🍫 행동식 (초콜릿·견과류·에너지바)',
-  '🧥 방한·방수 자켓 (고도 100m당 -0.6°C)',
-  '🔦 헤드랜턴 + 예비 배터리 (당일도 필수)',
-  '🩹 응급키트 (반창고·진통제·알코올솜)',
-  '📱 충전된 휴대폰 + 보조 배터리',
-  '🗺️ 지도·GPS 앱 (산림청 산림안전, 트랭글, 램블러)',
+  '등산복 (땀 흡수·속건성, 면 X)',
+  '등산화 (방수·발목 고정·바닥 그립)',
+  '배낭 (적정 용량·허리 벨트)',
+  '식수 (1인 1L 이상, 여름 2L)',
+  '행동식 (초콜릿·견과류·에너지바)',
+  '방한·방수 자켓 (고도 100m당 -0.6°C)',
+  '헤드랜턴 + 예비 배터리 (당일도 필수)',
+  '응급키트 (반창고·진통제·알코올솜)',
+  '충전된 휴대폰 + 보조 배터리',
+  '지도·GPS 앱 (산림청 산림안전, 트랭글, 램블러)',
 ]
 
 /* ─── 비상 대응 ─── */

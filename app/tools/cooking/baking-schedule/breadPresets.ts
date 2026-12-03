@@ -26,7 +26,6 @@ export type BreadDifficulty = '초급' | '초중급' | '중급' | '중상급' | 
 export type BreadPreset = {
   id: string
   name: string
-  icon: string
   description: string
   difficulty: BreadDifficulty
   totalTimeHours: number
@@ -51,7 +50,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'sourdough',
     name: '사워도우 (천연 발효)',
-    icon: '🌾',
     description: '르방 사용 천연 발효빵, 냉장 발효 권장',
     difficulty: '중상급',
     totalTimeHours: 24,
@@ -94,7 +92,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'baguette',
     name: '바게트',
-    icon: '🥖',
     description: '프랑스 전통 빵, 짧은 발효 + 강한 굽기',
     difficulty: '중급',
     totalTimeHours: 5,
@@ -123,7 +120,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'ciabatta',
     name: '치아바타',
-    icon: '🥪',
     description: '높은 수분율 이탈리아 빵, 큰 기포가 특징',
     difficulty: '중상급',
     totalTimeHours: 18,
@@ -153,7 +149,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'whitebread',
     name: '식빵 (이스트)',
-    icon: '🍞',
     description: '기본 식빵, 입문자 추천',
     difficulty: '초급',
     totalTimeHours: 4,
@@ -179,7 +174,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'focaccia',
     name: '포카치아',
-    icon: '🫓',
     description: '높은 수분 + 올리브유 듬뿍, 입문자도 가능',
     difficulty: '중급',
     totalTimeHours: 5,
@@ -204,7 +198,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'bagel',
     name: '베이글',
-    icon: '🥯',
     description: '쫄깃한 식감, 끓이기 후 굽기',
     difficulty: '중급',
     totalTimeHours: 4,
@@ -230,7 +223,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'pizza',
     name: '피자 도우',
-    icon: '🍕',
     description: '얇고 쫀쫀한 도우, 24~48시간 냉장 발효 권장',
     difficulty: '초중급',
     totalTimeHours: 26,
@@ -256,7 +248,6 @@ export const BREAD_PRESETS: BreadPreset[] = [
   {
     id: 'croissant',
     name: '크루아상',
-    icon: '🥐',
     description: '버터 접기 + 긴 발효, 고급 빵',
     difficulty: '고급',
     totalTimeHours: 16,
@@ -309,25 +300,11 @@ export const TEMP_MULTIPLIERS: TempInfo[] = [
   { temp: 22, multiplier: 1.0,  warning: '표준 발효 환경',                band: 'normal' },
   { temp: 24, multiplier: 0.9,  warning: '발효 약간 빠름',                band: 'normal' },
   { temp: 26, multiplier: 0.75, warning: '발효 빠름. 자주 확인',          band: 'fast' },
-  { temp: 28, multiplier: 0.6,  warning: '⚠️ 발효 매우 빠름. 과발효 주의', band: 'fast' },
-  { temp: 30, multiplier: 0.5,  warning: '⚠️ 과발효 위험 큼. 냉장 발효 권장', band: 'danger' },
+  { temp: 28, multiplier: 0.6,  warning: '발효 매우 빠름. 과발효 주의', band: 'fast' },
+  { temp: 30, multiplier: 0.5,  warning: '과발효 위험 큼. 냉장 발효 권장', band: 'danger' },
 ]
 
-/* 단계 ID → 이모지 매핑 */
-export const STEP_EMOJI: Record<string, string> = {
-  autolyse: '🌾', mix: '🧂', knead: '👐',
-  fold1: '🔄', fold2: '🔄', fold3: '🔄', fold4: '🔄',
-  bulk: '⏳', divide: '✂️', preshape: '🔵', bench: '🛋️',
-  shape: '🥖', 'final-proof': '⏳', 'cold-proof': '❄️',
-  preheat: '🔥', bake: '🍞', boil: '💧', cool: '❄️',
-  biga: '🌾', 'butter-block': '🧈', 'lock-in': '📦',
-  rest: '😴', overnight: '🌙', topping: '🌿', eggwash: '🥚',
-  remove: '🌡️', pan: '🍳', rest1: '😴', rest2: '😴',
-}
 
-export function emojiForStep(stepId: string): string {
-  return STEP_EMOJI[stepId] ?? '⏰'
-}
 
 /* ─── DDT (반죽 최종 온도) — 반죽 방식별 마찰열 ─── */
 export type MixingMethod = 'hand' | 'mixer' | 'highspeed'

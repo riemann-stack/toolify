@@ -337,10 +337,10 @@ export default function YearEndTaxPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/salary', icon: '💰', name: '연봉 실수령액 계산기', desc: '매달 떼이는 세금·4대보험·세후 월급' },
-              { href: '/tools/finance/freelance-tax', icon: '🧑‍💻', name: '프리랜서 3.3% 계산기', desc: '원천징수·종합소득세 신고 정산' },
-              { href: '/tools/finance/4-insurance', icon: '🧾', name: '4대보험 계산기', desc: '국민연금·건강·고용 보험료 본인부담' },
-              { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '평균임금·퇴직소득세 자동 계산' },
+              { href: '/tools/finance/salary', name: '연봉 실수령액 계산기', desc: '매달 떼이는 세금·4대보험·세후 월급' },
+              { href: '/tools/finance/freelance-tax', name: '프리랜서 3.3% 계산기', desc: '원천징수·종합소득세 신고 정산' },
+              { href: '/tools/finance/4-insurance', name: '4대보험 계산기', desc: '국민연금·건강·고용 보험료 본인부담' },
+              { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '평균임금·퇴직소득세 자동 계산' },
             ].map((t) => (
               <Link
                 key={t.href}
@@ -351,7 +351,6 @@ export default function YearEndTaxPage() {
                   borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
                 }}
               >
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

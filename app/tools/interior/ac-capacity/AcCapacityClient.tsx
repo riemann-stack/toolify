@@ -13,40 +13,40 @@ import ResultBand from '@/components/ResultBand'
 
 /* 공간 용도 */
 const SPACE_TYPES = [
-  { id: 'living',    icon: '🛋️', name: '거실',         hint: '×1.05', factor: 1.05, cls: 'spLiving' },
-  { id: 'bedroom',   icon: '🛏️', name: '안방·침실',    hint: '×1.0',  factor: 1.0,  cls: 'spBedroom' },
-  { id: 'smallRoom', icon: '🚪',  name: '작은방·서재',  hint: '×1.0',  factor: 1.0,  cls: 'spSmallRoom' },
-  { id: 'kitchen',   icon: '🍳',  name: '주방·다이닝',  hint: '×1.2',  factor: 1.2,  cls: 'spKitchen' },
-  { id: 'office',    icon: '💻',  name: '홈오피스',     hint: '×1.15', factor: 1.15, cls: 'spOffice' },
-  { id: 'workplace', icon: '🏢',  name: '사무실',       hint: '×1.1',  factor: 1.1,  cls: 'spWorkplace' },
-  { id: 'shop',      icon: '🛍️', name: '매장·상가',    hint: '×1.15', factor: 1.15, cls: 'spShop' },
-  { id: 'studio',    icon: '🏠',  name: '원룸',         hint: '×1.05', factor: 1.05, cls: 'spStudio' },
+  { id: 'living',    name: '거실',         hint: '×1.05', factor: 1.05, cls: 'spLiving' },
+  { id: 'bedroom',   name: '안방·침실',    hint: '×1.0',  factor: 1.0,  cls: 'spBedroom' },
+  { id: 'smallRoom', name: '작은방·서재',  hint: '×1.0',  factor: 1.0,  cls: 'spSmallRoom' },
+  { id: 'kitchen',   name: '주방·다이닝',  hint: '×1.2',  factor: 1.2,  cls: 'spKitchen' },
+  { id: 'office',    name: '홈오피스',     hint: '×1.15', factor: 1.15, cls: 'spOffice' },
+  { id: 'workplace', name: '사무실',       hint: '×1.1',  factor: 1.1,  cls: 'spWorkplace' },
+  { id: 'shop',      name: '매장·상가',    hint: '×1.15', factor: 1.15, cls: 'spShop' },
+  { id: 'studio',    name: '원룸',         hint: '×1.05', factor: 1.05, cls: 'spStudio' },
 ] as const
 
 /* 향 */
 const DIRECTIONS = [
-  { id: 'south',    icon: '☀️', name: '남향',     hint: '×1.15', factor: 1.15, cls: 'dirSouth' },
-  { id: 'eastWest', icon: '🌅', name: '동·서향',  hint: '×1.10', factor: 1.10, cls: 'dirEastWest' },
-  { id: 'north',    icon: '❄️', name: '북향',     hint: '×0.95', factor: 0.95, cls: 'dirNorth' },
-  { id: 'unknown',  icon: '🌥️', name: '모름',     hint: '×1.0',  factor: 1.0,  cls: 'dirUnknown' },
+  { id: 'south',    name: '남향',     hint: '×1.15', factor: 1.15, cls: 'dirSouth' },
+  { id: 'eastWest', name: '동·서향',  hint: '×1.10', factor: 1.10, cls: 'dirEastWest' },
+  { id: 'north',    name: '북향',     hint: '×0.95', factor: 0.95, cls: 'dirNorth' },
+  { id: 'unknown',  name: '모름',     hint: '×1.0',  factor: 1.0,  cls: 'dirUnknown' },
 ] as const
 
 /* 층수 */
 const FLOORS = [
-  { id: 'low',      icon: '🏠',  name: '저층',     hint: '×1.0',  factor: 1.0,  cls: 'flLow',      desc: '1~3층' },
-  { id: 'mid',      icon: '🏢',  name: '중층',     hint: '×1.05', factor: 1.05, cls: 'flMid',      desc: '4~10층' },
-  { id: 'high',     icon: '🏗️', name: '고층',     hint: '×1.10', factor: 1.10, cls: 'flHigh',     desc: '11층+' },
-  { id: 'top',      icon: '🌇',  name: '최상층',   hint: '×1.20', factor: 1.20, cls: 'flTop',      desc: '옥상 직접' },
-  { id: 'basement', icon: '🏚️', name: '반지하',   hint: '×0.90', factor: 0.90, cls: 'flBasement', desc: '지면 시원' },
+  { id: 'low',      name: '저층',     hint: '×1.0',  factor: 1.0,  cls: 'flLow',      desc: '1~3층' },
+  { id: 'mid',      name: '중층',     hint: '×1.05', factor: 1.05, cls: 'flMid',      desc: '4~10층' },
+  { id: 'high',     name: '고층',     hint: '×1.10', factor: 1.10, cls: 'flHigh',     desc: '11층+' },
+  { id: 'top',      name: '최상층',   hint: '×1.20', factor: 1.20, cls: 'flTop',      desc: '옥상 직접' },
+  { id: 'basement', name: '반지하',   hint: '×0.90', factor: 0.90, cls: 'flBasement', desc: '지면 시원' },
 ] as const
 
 /* 단열 */
 const INSULATIONS = [
-  { id: 'new',      icon: '🧱', name: '신축',         hint: '×0.95', factor: 0.95, cls: 'insNew',      desc: '5년 이내' },
-  { id: 'normal',   icon: '🏠', name: '일반',         hint: '×1.0',  factor: 1.0,  cls: 'insNormal',   desc: '10년+' },
-  { id: 'old',      icon: '🏚️', name: '노후',         hint: '×1.15', factor: 1.15, cls: 'insOld',      desc: '20년+' },
-  { id: 'expanded', icon: '🪟', name: '베란다 확장',  hint: '×1.10', factor: 1.10, cls: 'insExpanded', desc: '확장 거실' },
-  { id: 'glass',    icon: '🪟', name: '통유리',       hint: '×1.20', factor: 1.20, cls: 'insGlass',    desc: '전면 유리' },
+  { id: 'new',      name: '신축',         hint: '×0.95', factor: 0.95, cls: 'insNew',      desc: '5년 이내' },
+  { id: 'normal',   name: '일반',         hint: '×1.0',  factor: 1.0,  cls: 'insNormal',   desc: '10년+' },
+  { id: 'old',      name: '노후',         hint: '×1.15', factor: 1.15, cls: 'insOld',      desc: '20년+' },
+  { id: 'expanded', name: '베란다 확장',  hint: '×1.10', factor: 1.10, cls: 'insExpanded', desc: '확장 거실' },
+  { id: 'glass',    name: '통유리',       hint: '×1.20', factor: 1.20, cls: 'insGlass',    desc: '전면 유리' },
 ] as const
 
 const APPLIANCES = [
@@ -217,7 +217,7 @@ export default function AcCapacityClient() {
     const lines: string[] = []
     if (tab === 'calc') {
       lines.push(
-        '❄️ 에어컨 평형 계산 결과',
+        '에어컨 평형 계산 결과',
         `공간: ${space.name} ${fmt(dims.area)}㎡ (${fmt(dims.area / PYUNG_TO_M2, 1)}평) × ${heightM}m`,
         `조건: ${direction.name} · ${floor.name} · ${insulation.name} · ${occupants}명 · ${appliance.name}`,
         `총 냉방 부하: ${fmt(calc.totalLoadW)}W (${fmt(calc.exactPyeong, 1)}평형 필요)`,
@@ -225,7 +225,7 @@ export default function AcCapacityClient() {
       )
     } else {
       lines.push(
-        '❄️ 에어컨 환산',
+        '에어컨 환산',
         `${fmt(convertResult.pyeong, 1)}평형 = ${fmt(convertResult.btu)} BTU/h = ${fmt(convertResult.w)}W = ${convertResult.kw.toFixed(2)}kW`,
       )
     }
@@ -296,7 +296,7 @@ export default function AcCapacityClient() {
                   <input className={styles.bigInput} aria-label="세로 (m)" type="number" inputMode="decimal" min={0.1} step={0.1} value={lengthM} onChange={e => setLengthM(e.target.value)} />
                 </div>
                 {dims.area <= 0
-                  ? <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>⚠️ 가로·세로(m)를 입력하세요</p>
+                  ? <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>가로·세로(m)를 입력하세요</p>
                   : <p className={styles.areaShow}>약 {fmt(dims.area)}㎡ (≈ {fmt(dims.area / PYUNG_TO_M2, 1)}평)</p>}
               </>
             )}
@@ -322,7 +322,6 @@ export default function AcCapacityClient() {
             <div className={styles.spaceGrid}>
               {SPACE_TYPES.map(s => (
                 <button key={s.id} type="button" aria-pressed={spaceId === s.id} className={`${styles.spaceBtn} ${styles[s.cls]} ${spaceId === s.id ? styles.spActive : ''}`} onClick={() => setSpaceId(s.id)}>
-                  <span className="icon">{s.icon}</span>
                   {s.name}
                 </button>
               ))}
@@ -337,7 +336,6 @@ export default function AcCapacityClient() {
             <div className={styles.directionGrid}>
               {DIRECTIONS.map(d => (
                 <button key={d.id} type="button" aria-pressed={directionId === d.id} className={`${styles.dirBtn} ${styles[d.cls]} ${directionId === d.id ? styles.dirActive : ''}`} onClick={() => setDirectionId(d.id)}>
-                  <span style={{ fontSize: 18 }}>{d.icon}</span>
                   {d.name}
                 </button>
               ))}
@@ -352,7 +350,6 @@ export default function AcCapacityClient() {
             <div className={styles.floorGrid}>
               {FLOORS.map(f => (
                 <button key={f.id} type="button" aria-pressed={floorId === f.id} className={`${styles.floorBtn} ${styles[f.cls]} ${floorId === f.id ? styles.flActive : ''}`} onClick={() => setFloorId(f.id)}>
-                  <span style={{ fontSize: 16 }}>{f.icon}</span>
                   {f.name}
                   <small>{f.desc}</small>
                 </button>
@@ -368,7 +365,6 @@ export default function AcCapacityClient() {
             <div className={styles.insulationGrid}>
               {INSULATIONS.map(i => (
                 <button key={i.id} type="button" aria-pressed={insulationId === i.id} className={`${styles.insBtn} ${styles[i.cls]} ${insulationId === i.id ? styles.insActive : ''}`} onClick={() => setInsulationId(i.id)}>
-                  <span style={{ fontSize: 16 }}>{i.icon}</span>
                   {i.name}
                   <small>{i.desc}</small>
                 </button>
@@ -401,12 +397,12 @@ export default function AcCapacityClient() {
           {/* 입력 경고 */}
           {!calc.valid && (
             <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
-              ⚠️ 공간 면적을 입력하세요 (가로·세로 &gt; 0). 면적이 없으면 추천 평형을 계산할 수 없습니다.
+              공간 면적을 입력하세요 (가로·세로 &gt; 0). 면적이 없으면 추천 평형을 계산할 수 없습니다.
             </div>
           )}
           {calc.overCapacity && (
             <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
-              ⚠️ 냉방 부하가 한국 시판 최대(36평형)를 초과합니다 — 약 <strong>{calc.exactPyeong.toFixed(1)}평형</strong> 필요. 에어컨을 <strong>2대로 분산 설치</strong>하거나 상업용·시스템 냉방을 검토하세요.
+              냉방 부하가 한국 시판 최대(36평형)를 초과합니다 — 약 <strong>{calc.exactPyeong.toFixed(1)}평형</strong> 필요. 에어컨을 <strong>2대로 분산 설치</strong>하거나 상업용·시스템 냉방을 검토하세요.
             </div>
           )}
 
@@ -454,7 +450,7 @@ export default function AcCapacityClient() {
                 {calc.bigger > 0 ? (
                   <>
                     <p className={styles.optionPyeong}>{calc.bigger}<span className={styles.optionPyeongUnit}>평형</span></p>
-                    <p className={styles.optionDesc}>한 단계 크게. 가격 +10~15%. 너무 크면 자주 꺼져 습도 조절 ❌</p>
+                    <p className={styles.optionDesc}>한 단계 크게. 가격 +10~15%. 너무 크면 자주 꺼져 습도 조절 ✕</p>
                     <span className={`${styles.optionBadge} ${styles.badgeAlt}`}>여유 시</span>
                   </>
                 ) : (
@@ -481,36 +477,36 @@ export default function AcCapacityClient() {
                   </tr>
                 )}
                 <tr className={space.factor > 1 ? styles.factorUp : space.factor < 1 ? styles.factorDown : ''}>
-                  <td>{space.icon} {space.name} (×{space.factor})</td>
+                  <td>{space.name} (×{space.factor})</td>
                   <td>{fmt(breakdown.afterSpace)}W</td>
                 </tr>
                 <tr className={direction.factor > 1 ? styles.factorUp : direction.factor < 1 ? styles.factorDown : ''}>
-                  <td>{direction.icon} {direction.name} (×{direction.factor})</td>
+                  <td>{direction.name} (×{direction.factor})</td>
                   <td>{fmt(breakdown.afterDirection)}W</td>
                 </tr>
                 <tr className={floor.factor > 1 ? styles.factorUp : floor.factor < 1 ? styles.factorDown : ''}>
-                  <td>{floor.icon} {floor.name} (×{floor.factor})</td>
+                  <td>{floor.name} (×{floor.factor})</td>
                   <td>{fmt(breakdown.afterFloor)}W</td>
                 </tr>
                 <tr className={insulation.factor > 1 ? styles.factorUp : insulation.factor < 1 ? styles.factorDown : ''}>
-                  <td>{insulation.icon} {insulation.name} (×{insulation.factor})</td>
+                  <td>{insulation.name} (×{insulation.factor})</td>
                   <td>{fmt(breakdown.afterInsulation)}W</td>
                 </tr>
                 {calc.occupantLoad > 0 && (
                   <tr className={styles.addRow}>
-                    <td>👥 인원 {occupants}명 (1명 +100W)</td>
+                    <td>인원 {occupants}명 (1명 +100W)</td>
                     <td>+{fmt(calc.occupantLoad)}W</td>
                   </tr>
                 )}
                 {calc.applianceLoad > 0 && (
                   <tr className={styles.addRow}>
-                    <td>🔌 발열 가전 ({appliance.name})</td>
+                    <td>발열 가전 ({appliance.name})</td>
                     <td>+{fmt(calc.applianceLoad)}W</td>
                   </tr>
                 )}
                 <tr className={styles.totalRow}><td>총 냉방 부하</td><td>{fmt(calc.totalLoadW)}W</td></tr>
                 <tr className={styles.totalRow}><td>평형 환산 ({fmt(calc.totalLoadW)} ÷ 407)</td><td>약 {calc.exactPyeong.toFixed(1)}평형</td></tr>
-                <tr className={styles.totalRow}><td>한국 시판 매칭</td><td>{calc.matched}평형 ✅</td></tr>
+                <tr className={styles.totalRow}><td>한국 시판 매칭</td><td>{calc.matched}평형 ✓</td></tr>
               </tbody>
             </table>
             </div>
@@ -539,7 +535,7 @@ export default function AcCapacityClient() {
 
           {/* 한국 시판 안내 */}
           <div className={styles.infoCard}>
-            ℹ️ <strong>{calc.matched}평형</strong> 에어컨은 한국 주요 브랜드(삼성·LG·캐리어·위니아)에서 일반적으로 판매됩니다. <strong style={{ color: 'var(--accent)' }}>인버터 모델 권장</strong> (장시간 사용 시 전기료 약 30~40% 절감 — 사용량이 많으면 1~2시즌 내 가격 차이 회수).
+            <strong>{calc.matched}평형</strong> 에어컨은 한국 주요 브랜드(삼성·LG·캐리어·위니아)에서 일반적으로 판매됩니다. <strong style={{ color: 'var(--accent)' }}>인버터 모델 권장</strong> (장시간 사용 시 전기료 약 30~40% 절감 — 사용량이 많으면 1~2시즌 내 가격 차이 회수).
           </div>
 
           {/* 전기료 비교 */}
@@ -681,7 +677,7 @@ export default function AcCapacityClient() {
           </div>
 
           <div className={styles.infoCard}>
-            🌐 <strong>해외 직구 시 BTU 변환</strong> — 미국·동남아 에어컨은 BTU/h로 표기됩니다.<br />
+            <strong>해외 직구 시 BTU 변환</strong> — 미국·동남아 에어컨은 BTU/h로 표기됩니다.<br />
             • 12,000 BTU/h ≈ 9평형<br />
             • 18,000 BTU/h ≈ 13평형<br />
             • 24,000 BTU/h ≈ 17평형<br />
@@ -745,7 +741,7 @@ export default function AcCapacityClient() {
           </div>
 
           <div className={styles.infoCard}>
-            ☀️ <strong>남향·통유리·고층</strong> 시 일반 추천보다 <strong style={{ color: 'var(--orange-600)' }}>+1단계 큰 평형</strong> 권장.
+            <strong>남향·통유리·고층</strong> 시 일반 추천보다 <strong style={{ color: 'var(--orange-600)' }}>+1단계 큰 평형</strong> 권장.
             예: 일반 15평형 → 남향·고층 18평형
           </div>
 
@@ -753,7 +749,7 @@ export default function AcCapacityClient() {
             <div className={styles.cardLabel}><span>인버터 vs 정속형</span></div>
             <div className={styles.invComparGrid}>
               <div className={`${styles.invCard} ${styles.invInverter}`}>
-                <p className={styles.invTitle}>✅ 인버터 에어컨</p>
+                <p className={styles.invTitle}>✓ 인버터 에어컨</p>
                 <div className={styles.invBody}>
                   <ul>
                     <li>설정 온도 도달 후 <strong>약하게 운전</strong></li>

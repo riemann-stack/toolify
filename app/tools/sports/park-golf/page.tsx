@@ -76,12 +76,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/sports/golf-handicap', icon: '⛳', name: '골프 핸디캡 계산기', desc: '라운드 기록 핸디 산출' },
-  { href: '/tools/sports/golf-distance', icon: '🏌️', name: '골프 거리 계산기', desc: '클럽별 비거리 관리' },
-  { href: '/tools/sports/golf-cost', icon: '💰', name: '골프 비용 계산기', desc: '라운드 비용 정산' },
-  { href: '/tools/sports/hiking-time', icon: '⛰️', name: '등산 시간 계산기', desc: '코스별 소요 시간' },
-  { href: '/tools/life/dutch', icon: '🍻', name: '더치페이 계산기', desc: '라운드 후 정산' },
-  { href: '/tools/health/heat-hydration', icon: '💧', name: '폭염 수분 계산기', desc: '야외 운동 수분 보충' },
+  { href: '/tools/sports/golf-handicap', name: '골프 핸디캡 계산기', desc: '라운드 기록 핸디 산출' },
+  { href: '/tools/sports/golf-distance', name: '골프 거리 계산기', desc: '클럽별 비거리 관리' },
+  { href: '/tools/sports/golf-cost', name: '골프 비용 계산기', desc: '라운드 비용 정산' },
+  { href: '/tools/sports/hiking-time', name: '등산 시간 계산기', desc: '코스별 소요 시간' },
+  { href: '/tools/life/dutch', name: '더치페이 계산기', desc: '라운드 후 정산' },
+  { href: '/tools/health/heat-hydration', name: '폭염 수분 계산기', desc: '야외 운동 수분 보충' },
 ]
 
 export default function ParkGolfPage() {
@@ -273,7 +273,6 @@ export default function ParkGolfPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

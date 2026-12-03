@@ -177,7 +177,6 @@ function InteractiveTimeline({
                 <div className={multi ? s.tlPopScroll : undefined}>
                   {p.events.map(e => (
                     <div key={e.id} className={s.tlPopRow}>
-                      <span className={s.tlPopIcon}>{e.icon}</span>
                       <div className={s.tlPopText}>
                         <p className={s.tlPopName}>{e.name}</p>
                         <p className={s.tlPopMeta}>{e.cosmicDate} · {fmtRealYears(e.realYearsAgo)}</p>
@@ -419,11 +418,11 @@ export default function CosmicCalendarClient() {
         `우주 1년 = 138억 년`,
         ``,
         `당신의 ${age}년은 우주 1년에서 단 ${round(myLife.cosmicSeconds, 3)}초입니다.`,
-        `youtil.kr 🌌`,
+        `youtil.kr`,
       ].join('\n')
     } else {
       text = [
-        `🌌 코스믹 캘린더 (138억 년 = 1년)`,
+        `코스믹 캘린더 (138억 년 = 1년)`,
         ``,
         `1초 ≈ ${Math.round(COSMIC_SECOND_REAL_YEARS)}년 · 1분 ≈ ${(Math.round(COSMIC_MINUTE_REAL_YEARS / 100) * 100).toLocaleString('ko-KR')}년 · 1일 ≈ ${Math.round(COSMIC_DAY_REAL_YEARS / 1e4).toLocaleString('ko-KR')}만 년`,
         ``,
@@ -436,7 +435,7 @@ export default function CosmicCalendarClient() {
           return e ? `· ${label}: ${e.cosmicDate}` : ''
         }).filter(Boolean),
         ``,
-        `youtil.kr 🌌`,
+        `youtil.kr`,
       ].join('\n')
     }
     try {
@@ -769,12 +768,12 @@ export default function CosmicCalendarClient() {
                   <span className={s.shareBigUnit}>초</span>
                 </div>
                 <div className={s.shareList}>
-                  <div className={s.shareListItem}><span>🦕 공룡 시대</span><strong>{spans.dinoDays}</strong></div>
-                  <div className={s.shareListItem}><span>👤 인류 등장</span><strong>{spans.sapiensMin}</strong></div>
-                  <div className={s.shareListItem}><span>🏛️ 인류 문명</span><strong>{spans.civSec}</strong></div>
-                  <div className={s.shareListItem}><span>⏰ 우주 1년</span><strong>= 138억 년</strong></div>
+                  <div className={s.shareListItem}><span>공룡 시대</span><strong>{spans.dinoDays}</strong></div>
+                  <div className={s.shareListItem}><span>인류 등장</span><strong>{spans.sapiensMin}</strong></div>
+                  <div className={s.shareListItem}><span>인류 문명</span><strong>{spans.civSec}</strong></div>
+                  <div className={s.shareListItem}><span>우주 1년</span><strong>= 138억 년</strong></div>
                 </div>
-                <div className={s.shareWatermark}>youtil.kr 🌌</div>
+                <div className={s.shareWatermark}>youtil.kr</div>
               </div>
 
               <button className={`${s.copyBtn} ${copied ? s.copied : ''}`} onClick={copyResult} type="button">
@@ -861,7 +860,7 @@ export default function CosmicCalendarClient() {
             </div>
             {compressionMode === '1km' && (
               <p style={{ marginTop: 12, fontSize: 15, color: 'var(--text)', fontStyle: 'italic', lineHeight: 1.85 }}>
-                💡 우주 1km 산책 중 <strong style={{ color: '#DC2626' }}>마지막 1mm</strong> 안에 인류 모든 문명이 들어갑니다.
+                우주 1km 산책 중 <strong style={{ color: '#DC2626' }}>마지막 1mm</strong> 안에 인류 모든 문명이 들어갑니다.
               </p>
             )}
           </div>

@@ -297,7 +297,7 @@ export default function LoanClient() {
             const ref = preset?.rateRefId ? KOREA_LOAN_RATES.find(k => k.id === preset.rateRefId) : null
             return ref ? (
               <p style={{ fontSize: 14, color: 'var(--accent-ink)', marginTop: 6 }}>
-                💡 {ref.name} 참고값 <strong>{ref.avg}%</strong> ({ref.min}~{ref.max}%)
+                {ref.name} 참고값 <strong>{ref.avg}%</strong> ({ref.min}~{ref.max}%)
               </p>
             ) : null
           })()}
@@ -431,7 +431,7 @@ export default function LoanClient() {
       {tab === 'prepay' && ep && (
         <>
           <div className={styles.disclaimer}>
-            💰 <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 3년 동안 남은 기간에 비례해 줄어드는 방식(3년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
+            <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 3년 동안 남은 기간에 비례해 줄어드는 방식(3년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
           </div>
 
           <div className={styles.threeCol}>
@@ -520,7 +520,7 @@ export default function LoanClient() {
               </div>
 
               <div className={styles.warnBox}>
-                ⚠️ <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 3년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
+                <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 3년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
               </div>
             </>
           )}
@@ -531,7 +531,7 @@ export default function LoanClient() {
       {tab === 'refi' && (
         <>
           <div className={styles.disclaimer}>
-            🔄 <strong>대출 갈아타기 (Refinancing)</strong> — 새 대출로 기존 대출 상환. 손익분기 = 부대비용 ÷ 월 절감액. 이 기간 이상 유지해야 갈아타기가 이득입니다. <strong>※ 기존·새 대출 모두 원리금균등 상환 기준</strong>입니다.
+            <strong>대출 갈아타기 (Refinancing)</strong> — 새 대출로 기존 대출 상환. 손익분기 = 부대비용 ÷ 월 절감액. 이 기간 이상 유지해야 갈아타기가 이득입니다. <strong>※ 기존·새 대출 모두 원리금균등 상환 기준</strong>입니다.
           </div>
 
           <div className={styles.card}>
@@ -603,7 +603,7 @@ export default function LoanClient() {
             <>
               <ResultBand>
                 <div className={`${styles.hero} ui-receipt`} role="status">
-                  <div className={styles.heroLabel}>{refiResult.isWorthwhile ? '✨ 갈아타기 절감' : '⚠️ 갈아타기 손해'}</div>
+                  <div className={styles.heroLabel}>{refiResult.isWorthwhile ? '갈아타기 절감' : '갈아타기 손해'}</div>
                   <div className={styles.heroNum}
                     style={{ color: refiResult.isWorthwhile ? 'var(--success)' : 'var(--danger)' }}>
                     {refiResult.totalSaving > 0 ? '−' : '+'}<RollingNumber value={formatEok(Math.abs(refiResult.totalSaving))} />
@@ -634,12 +634,12 @@ export default function LoanClient() {
 
               {refiResult.breakEvenMonths !== null && (
                 <div className={styles.infoBox}>
-                  💡 <strong>손익분기 {refiResult.breakEvenMonths}개월</strong> — 부대비용 {formatEok(refiResult.totalCostFees)}을 회수하려면 {refiResult.breakEvenMonths}개월 이상 유지해야 합니다. 그 이전에 다시 갈아타거나 상환 완료 시 손해입니다.
+                  <strong>손익분기 {refiResult.breakEvenMonths}개월</strong> — 부대비용 {formatEok(refiResult.totalCostFees)}을 회수하려면 {refiResult.breakEvenMonths}개월 이상 유지해야 합니다. 그 이전에 다시 갈아타거나 상환 완료 시 손해입니다.
                 </div>
               )}
 
               <div className={styles.warnBox}>
-                ⚠️ 갈아타기 가능 여부는 본인 신용·소득·기존 대출 조건에 따라 다릅니다. 실제 갈아타기 전 새 은행 상담 필수.
+                갈아타기 가능 여부는 본인 신용·소득·기존 대출 조건에 따라 다릅니다. 실제 갈아타기 전 새 은행 상담 필수.
               </div>
             </>
           )}
@@ -650,7 +650,7 @@ export default function LoanClient() {
       {tab === 'rate' && ep && (
         <>
           <div className={styles.disclaimer}>
-            📊 <strong>금리 변동 시뮬</strong> — 변동금리 대출자가 금리 인상·인하 시 월 상환액과 총 이자가 어떻게 달라지는지 확인합니다 (현재 금리 {rateNum}% 기준).
+            <strong>금리 변동 시뮬</strong> — 변동금리 대출자가 금리 인상·인하 시 월 상환액과 총 이자가 어떻게 달라지는지 확인합니다 (현재 금리 {rateNum}% 기준).
           </div>
 
           <div className={styles.card}>
@@ -683,7 +683,7 @@ export default function LoanClient() {
           </div>
 
           <div className={styles.warnBox}>
-            ⚠️ 한국 변동금리는 보통 6개월·1년 주기로 갱신됩니다. 실제 금리 인상은 한국은행 기준금리 + 가산금리 변화에 따라 다르며, 변동금리 대출자는 비상금 6~12개월치 확보를 권장합니다.
+            한국 변동금리는 보통 6개월·1년 주기로 갱신됩니다. 실제 금리 인상은 한국은행 기준금리 + 가산금리 변화에 따라 다르며, 변동금리 대출자는 비상금 6~12개월치 확보를 권장합니다.
           </div>
         </>
       )}
@@ -692,7 +692,7 @@ export default function LoanClient() {
       {tab === 'reverse' && (
         <>
           <div className={styles.disclaimer}>
-            🎯 <strong>감당 가능 대출금 역산</strong> — 월 상환 가능액·금리·기간으로 빌릴 수 있는 원금을 자동 계산. DSR도 함께 점검할 수 있습니다.
+            <strong>감당 가능 대출금 역산</strong> — 월 상환 가능액·금리·기간으로 빌릴 수 있는 원금을 자동 계산. DSR도 함께 점검할 수 있습니다.
           </div>
 
           <div className={styles.threeCol}>
@@ -771,7 +771,7 @@ export default function LoanClient() {
 
           {dsrWarning && (
             <div className={styles.warnBox}>
-              🔴 <strong>DSR 40% 초과</strong> — 은행권 DSR 한도를 초과합니다. 실제 대출 한도가 크게 제한될 수 있으며, 다중 채무 위험도 있습니다.
+              <strong>DSR 40% 초과</strong> — 은행권 DSR 한도를 초과합니다. 실제 대출 한도가 크게 제한될 수 있으며, 다중 채무 위험도 있습니다.
               <br />채무 부담이 큰 경우 — <strong>한국 신용회복위원회 1397</strong> · <strong>한국 금융감독원 1332</strong> 상담 권장.
             </div>
           )}
@@ -799,7 +799,7 @@ export default function LoanClient() {
           )}
 
           <div className={styles.warnBox}>
-            ⚠️ <strong>실제 대출 한도는 신용·소득·LTV·DSR에 따라 결정</strong>됩니다. 본 도구는 단순 계산이며 다음 요소가 추가로 영향 — 신용점수 / LTV(담보 인정 비율) / DSR(은행권 40% 한도) / 소득 인정 방식 / 기존 대출 보유 여부.
+            <strong>실제 대출 한도는 신용·소득·LTV·DSR에 따라 결정</strong>됩니다. 본 도구는 단순 계산이며 다음 요소가 추가로 영향 — 신용점수 / LTV(담보 인정 비율) / DSR(은행권 40% 한도) / 소득 인정 방식 / 기존 대출 보유 여부.
           </div>
         </>
       )}
@@ -808,7 +808,7 @@ export default function LoanClient() {
       {tab === 'compare' && inputValid && (
         <>
           <div className={styles.disclaimer}>
-            📋 <strong>대출 조건별 비교</strong> — 입력한 원금({formatEok(principalWon)})·금리({rateNum}%)·기간({monthsNum}개월) 기준 다양한 시나리오를 표로 확인합니다.
+            <strong>대출 조건별 비교</strong> — 입력한 원금({formatEok(principalWon)})·금리({rateNum}%)·기간({monthsNum}개월) 기준 다양한 시나리오를 표로 확인합니다.
           </div>
 
           <div className={styles.card}>

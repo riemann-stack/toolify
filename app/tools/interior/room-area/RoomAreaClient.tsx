@@ -265,7 +265,7 @@ export default function RoomAreaClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '📐 공간 면적 계산 결과',
+        '공간 면적 계산 결과',
         `방: ${tab1Dims.width.toFixed(2)}m × ${tab1Dims.length.toFixed(2)}m × ${heightM}m`,
         `바닥: ${fmt(t1.floorArea)}㎡ (${fmt(t1.floorPyeong, 1)}평)`,
         `벽 (전체): ${fmt(t1.totalWallArea)}㎡ / 실제 시공: ${fmt(t1.netWallArea)}㎡`,
@@ -273,7 +273,7 @@ export default function RoomAreaClient() {
         `총 표면적: ${fmt(t1.totalSurface)}㎡`,
       )
     } else {
-      lines.push('📐 공간 면적 (방별)')
+      lines.push('공간 면적 (방별)')
       t2RoomCalcs.forEach(r => {
         lines.push(`  ${r.name}: 바닥 ${fmt(r.floor)}㎡ · 벽(실) ${fmt(r.wallNet)}㎡ · 부피 ${fmt(r.volume, 1)}㎥`)
       })
@@ -342,7 +342,7 @@ export default function RoomAreaClient() {
                 )}
                 <p className={styles.areaShow}>약 {fmt(tab1Dims.area)}㎡ (정사각형 가정)</p>
                 <p style={{ fontSize: 14, color: 'var(--warning)', lineHeight: 1.6, marginTop: 6, fontFamily: 'var(--font-sans)' }}>
-                  ⚠️ 바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
+                  바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
                 </p>
               </>
             ) : (
@@ -590,7 +590,6 @@ export default function RoomAreaClient() {
             </div>
             <div className={styles.usageGrid}>
               <Link href="/tools/interior/wallpaper" className={`${styles.usageCard} ${styles.usageWallpaper}`}>
-                <span className={styles.usageIcon}>🧱</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>도배 시공</span>
                   <span className={styles.usageDesc}>실제 벽 {fmt(t1.netWallArea)}㎡ → 실크벽지 약 <strong>{wallpaperRolls}롤</strong> 필요 (10% 로스율)</span>
@@ -599,7 +598,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/paint" className={`${styles.usageCard} ${styles.usagePaint}`}>
-                <span className={styles.usageIcon}>🎨</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>페인트 시공</span>
                   <span className={styles.usageDesc}>실제 벽 {fmt(t1.netWallArea)}㎡ × 2회 도장 → 수성 페인트 약 <strong>{paintL}L</strong></span>
@@ -608,7 +606,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/ac-capacity" className={`${styles.usageCard} ${styles.usageAirCon}`}>
-                <span className={styles.usageIcon}>❄️</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>에어컨 평형</span>
                   <span className={styles.usageDesc}>바닥 {fmt(t1.floorArea)}㎡ · 천장 {heightM}m → 약 <strong>{airConP}평형</strong> (기본 부하만 본 약식 — 향·층·인원 보정은 에어컨 평형 계산기에서)</span>
@@ -617,7 +614,6 @@ export default function RoomAreaClient() {
               </Link>
 
               <Link href="/tools/interior/lighting" className={`${styles.usageCard} ${styles.usageLighting}`}>
-                <span className={styles.usageIcon}>💡</span>
                 <div className={styles.usageBody}>
                   <span className={styles.usageTitle}>조명 밝기</span>
                   <span className={styles.usageDesc}>거실 기준 약 <strong>{lumen.low.toLocaleString()}~{lumen.high.toLocaleString()} 루멘</strong> 권장</span>

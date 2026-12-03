@@ -188,12 +188,12 @@ export default function ViscosityClient() {
 
         {susBelowRange && (
           <p className={s.warnNote}>
-            ⚠️ SUS는 <strong>32.0초부터 정의</strong>됩니다(ASTM D2161 측정 하한 = 1.81 cSt). 32 미만 값은 환산할 수 없습니다.
+            SUS는 <strong>32.0초부터 정의</strong>됩니다(ASTM D2161 측정 하한 = 1.81 cSt). 32 미만 값은 환산할 수 없습니다.
           </p>
         )}
         {rhoOutOfRange && (
           <p className={s.warnNote}>
-            ⚠️ 밀도가 일반 액체 범위(0.5~2.0 g/cm³)를 벗어났습니다 — 입력값 그대로 계산하지만 cP↔cSt 결과를 확인하세요.
+            밀도가 일반 액체 범위(0.5~2.0 g/cm³)를 벗어났습니다 — 입력값 그대로 계산하지만 cP↔cSt 결과를 확인하세요.
           </p>
         )}
 
@@ -341,7 +341,7 @@ export default function ViscosityClient() {
           ))}
         </div>
         <p className={s.note}>
-          💡 기어유 75W-90·80W-90·85W-140은 <strong>SAE J306(기어유 점도 분류)</strong> 등급으로, 엔진오일 SAE J300 숫자와 직접 비교할 수 없습니다(기어유 90등급 ≈ 엔진오일 40~50 상당). 위 J300 매칭에 기어유 점도를 넣으면 엔진 등급으로 잘못 매칭됩니다.
+          기어유 75W-90·80W-90·85W-140은 <strong>SAE J306(기어유 점도 분류)</strong> 등급으로, 엔진오일 SAE J300 숫자와 직접 비교할 수 없습니다(기어유 90등급 ≈ 엔진오일 40~50 상당). 위 J300 매칭에 기어유 점도를 넣으면 엔진 등급으로 잘못 매칭됩니다.
         </p>
       </div>
 
@@ -351,7 +351,6 @@ export default function ViscosityClient() {
         <div className={s.fluidList}>
           {FLUID_ANCHORS.map((f) => (
             <div key={f.name} className={s.fluidRow}>
-              <span className={s.fluidEmoji}>{f.emoji}</span>
               <span className={s.fluidName}>{f.name}</span>
               <span className={s.fluidCp}>{f.cp}</span>
               <span className={s.fluidTemp}>{f.temp ?? ''}</span>
@@ -360,7 +359,7 @@ export default function ViscosityClient() {
           ))}
         </div>
         <p className={s.note}>
-          💡 공기(0.018 cP)에서 꿀(~10,000 cP)까지 약 <strong>55만 배</strong> 차이입니다. 케첩·땅콩버터처럼 전단속도에 따라 점도가 변하는 <strong>비뉴턴 유체</strong>를 포함한 전체 목록은 아래 <strong>일상 유체 점도 한눈에</strong> 표에 있습니다.
+          공기(0.018 cP)에서 꿀(~10,000 cP)까지 약 <strong>55만 배</strong> 차이입니다. 케첩·땅콩버터처럼 전단속도에 따라 점도가 변하는 <strong>비뉴턴 유체</strong>를 포함한 전체 목록은 아래 <strong>일상 유체 점도 한눈에</strong> 표에 있습니다.
         </p>
       </div>
     </div>

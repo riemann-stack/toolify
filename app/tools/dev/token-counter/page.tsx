@@ -279,15 +279,14 @@ export default function TokenCounterPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
         {[
-          { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',           desc: '응답 정리·TypeScript 타입 추출' },
-          { href: '/tools/dev/regex',         icon: '🔍', name: '정규식 테스트기',        desc: '프롬프트 응답 파싱·검증' },
-          { href: '/tools/dev/curl',          icon: '🌀', name: 'cURL 변환기',           desc: 'fetch·axios·Python으로 즉시' },
-          { href: '/tools/dev/http-status',   icon: '🌐', name: 'HTTP 상태 코드 검색기',   desc: '400·429 같은 API 오류 해석' },
-          { href: '/tools/art/charcount',     icon: '✏️', name: '글자 수 세기',          desc: '바이트·공백 제외 카운트' },
-          { href: '/tools/dev/llm-vram',      icon: '🧠', name: '로컬 LLM VRAM 계산기',   desc: '내 GPU에 모델이 돌아갈까' },
+          { href: '/tools/dev/json',          name: 'JSON 포맷터',           desc: '응답 정리·TypeScript 타입 추출' },
+          { href: '/tools/dev/regex',         name: '정규식 테스트기',        desc: '프롬프트 응답 파싱·검증' },
+          { href: '/tools/dev/curl',          name: 'cURL 변환기',           desc: 'fetch·axios·Python으로 즉시' },
+          { href: '/tools/dev/http-status',   name: 'HTTP 상태 코드 검색기',   desc: '400·429 같은 API 오류 해석' },
+          { href: '/tools/art/charcount',     name: '글자 수 세기',          desc: '바이트·공백 제외 카운트' },
+          { href: '/tools/dev/llm-vram',      name: '로컬 LLM VRAM 계산기',   desc: '내 GPU에 모델이 돌아갈까' },
         ].map((tool, i) => (
-          <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-            <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+          <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
             <div>
               <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
               <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

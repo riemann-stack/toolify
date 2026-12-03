@@ -133,7 +133,7 @@ export default function ChildHeightClient() {
             className={`${styles.toggleBtn} ${sex === 'male' ? styles.toggleActive : ''}`}
             onClick={() => setSex('male')}
           >
-            👦 남아(아들)
+            남아(아들)
           </button>
           <button
             type="button"
@@ -141,7 +141,7 @@ export default function ChildHeightClient() {
             className={`${styles.toggleBtn} ${sex === 'female' ? styles.toggleActive : ''}`}
             onClick={() => setSex('female')}
           >
-            👧 여아(딸)
+            여아(딸)
           </button>
         </div>
       </div>
@@ -278,7 +278,7 @@ export default function ChildHeightClient() {
               <span className={styles.cardLabel}>아들 · 딸 예상키 비교</span>
               <div className={styles.compareGrid}>
                 <div className={styles.compareCard}>
-                  <div className={styles.compareCardSex}>👦 아들 예상키</div>
+                  <div className={styles.compareCardSex}>아들 예상키</div>
                   <div className={styles.compareCardNum}>
                     {result.maleTh.toFixed(1)}
                     <span className={styles.compareCardUnit}>cm</span>
@@ -288,7 +288,7 @@ export default function ChildHeightClient() {
                   </div>
                 </div>
                 <div className={styles.compareCard}>
-                  <div className={styles.compareCardSex}>👧 딸 예상키</div>
+                  <div className={styles.compareCardSex}>딸 예상키</div>
                   <div className={styles.compareCardNum}>
                     {result.femaleTh.toFixed(1)}
                     <span className={styles.compareCardUnit}>cm</span>

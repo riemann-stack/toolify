@@ -527,7 +527,7 @@ export default function CronClient() {
               <strong style={{ fontSize: 16 }}>{result.desc}</strong>
             </div>
             {result.warns.map((w, i) => (
-              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 15, lineHeight: 1.7 }}>⚠️ {w}</div>
+              <div key={i} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 'var(--radius-m)', border: '1px solid var(--warning)', background: 'var(--bg2)', color: 'var(--text)', fontSize: 15, lineHeight: 1.7 }}>{w}</div>
             ))}
 
             {/* 필드 분해 */}

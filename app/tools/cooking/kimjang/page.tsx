@@ -394,32 +394,26 @@ export default function KimjangPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/cooking/recipe" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>📐</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>레시피 비율 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>김치찌개·김치전 등 응용</div>
             </Link>
             <Link href="/tools/cooking/food-storage" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🧊</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 보관 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>김치·발효식품 보관</div>
             </Link>
             <Link href="/tools/cooking/serving" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍽️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>1인분 분량 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>장보기 합산</div>
             </Link>
             <Link href="/tools/cooking/baker-percent" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🥖</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>베이커 퍼센트</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>비율 기반 레시피</div>
             </Link>
             <Link href="/tools/cooking/substitute" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔄</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 대체 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>없는 재료 대체</div>
             </Link>
             <Link href="/tools/finance/cost-rate" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍽️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>음식점 원가율</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>식당 운영 시</div>
             </Link>

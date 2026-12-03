@@ -127,14 +127,13 @@ export default function RoofClient() {
                 <button key={rt.key} type="button" aria-pressed={type === rt.key}
                   className={`${s.typeBtn} ${type === rt.key ? s.typeBtnActive : ''}`}
                   onClick={() => setType(rt.key)}>
-                  <span className={s.typeEmoji} aria-hidden="true">{rt.emoji}</span>
                   <span className={s.typeName}>{rt.label}</span>
                   <span className={s.typeDesc}>{rt.desc}</span>
                 </button>
               ))}
             </div>
             <p className={s.fieldHint} style={{ marginTop: 10 }}>
-              💡 경사형 4종(박공·모임·외쪽·팔작)은 같은 치수·물매면 <strong>표면적이 동일</strong>합니다(수평투영 면적 정리). 형태는 능선 디테일·통상 물매·자투리(로스) 차이일 뿐이며, 로스율은 ⑤에서 직접 조정하세요.
+              경사형 4종(박공·모임·외쪽·팔작)은 같은 치수·물매면 <strong>표면적이 동일</strong>합니다(수평투영 면적 정리). 형태는 능선 디테일·통상 물매·자투리(로스) 차이일 뿐이며, 로스율은 ⑤에서 직접 조정하세요.
             </p>
           </div>
 
@@ -293,7 +292,7 @@ export default function RoofClient() {
               <ResultBand>
                 <div className={`${s.hero} ui-receipt`} role="status">
                   <p className={s.heroLabel}>
-                    {ROOF_TYPES.find((r) => r.key === type)?.emoji} {ROOF_TYPES.find((r) => r.key === type)?.label}
+                    {ROOF_TYPES.find((r) => r.key === type)?.label}
                     {' '}({numL}m × {numW}m{type !== 'flat' && `, ${fmtMoemae(currentMoemae)}`})
                   </p>
                   <p className={s.heroValue}>
@@ -346,7 +345,7 @@ export default function RoofClient() {
               {/* 자재 견적 안내 */}
               <div className={s.crossLinkCard}>
                 <p>
-                  💰 자재별 단가·예상 비용은 <button type="button" className={s.linkBtn} onClick={() => setTab('material')}>자재 견적 탭 →</button>
+                  자재별 단가·예상 비용은 <button type="button" className={s.linkBtn} onClick={() => setTab('material')}>자재 견적 탭 →</button>
                 </p>
               </div>
             </>
@@ -369,7 +368,7 @@ export default function RoofClient() {
                   {ROOF_TYPES.find((r) => r.key === type)?.label} · 표면 {result.surfaceArea.toFixed(1)}㎡ · <strong style={{ color: 'var(--accent)' }}>로스 {lossPct}% 포함 {result.materialArea.toFixed(1)}㎡ ({result.materialPyeong.toFixed(1)}평)</strong>
                 </p>
                 <p className={s.fieldHint} style={{ marginTop: 8 }}>
-                  💡 {type === 'flat'
+                  {type === 'flat'
                     ? '평지붕은 우레탄·시트 등 방수재 위주로 검토하세요. 지붕재(슁글·기와)는 경사 지붕용입니다.'
                     : '경사 지붕은 슁글·기와·금속 등 지붕재 위주로 검토하세요. 방수재는 평지붕(옥상)용입니다.'}
                 </p>
@@ -400,7 +399,6 @@ export default function RoofClient() {
                           <div key={m.key}
                             className={`${s.materialItem} ${selected ? s.materialItemActive : ''}`}>
                             <button type="button" aria-expanded={selected} className={s.materialHead} onClick={() => toggleMaterial(m)}>
-                              <span className={s.materialEmoji} aria-hidden="true">{m.emoji}</span>
                               <div className={s.materialInfo}>
                                 <span className={s.materialName}>{m.name}</span>
                                 <span className={s.materialNote}>{m.note}</span>
@@ -448,7 +446,7 @@ export default function RoofClient() {
               })}
 
               <div className={s.warnCard}>
-                <strong>⚠️ 가격은 참고용</strong>
+                <strong>가격은 참고용</strong>
                 <p>
                   위 단가는 2026 한국 일반 가격 범위. 실제 가격은 자재·지역·시즌·구매처별 ±30% 변동 가능.
                   정확한 가격은 <Link href="/tools/life/unit-price" className={s.link}>단가 비교 계산기</Link>·실제 견적 확인.
@@ -456,8 +454,8 @@ export default function RoofClient() {
               </div>
 
               <div className={s.crossLinkCard}>
-                <p>🎨 지붕 도장 시 페인트 양 → <Link href="/tools/interior/paint" className={s.link}>페인트 계산기</Link></p>
-                <p>📐 실내 면적 (벽·바닥·천장) → <Link href="/tools/interior/room-area" className={s.link}>공간 면적 계산기</Link></p>
+                <p>지붕 도장 시 페인트 양 → <Link href="/tools/interior/paint" className={s.link}>페인트 계산기</Link></p>
+                <p>실내 면적 (벽·바닥·천장) → <Link href="/tools/interior/room-area" className={s.link}>공간 면적 계산기</Link></p>
               </div>
             </>
           )}

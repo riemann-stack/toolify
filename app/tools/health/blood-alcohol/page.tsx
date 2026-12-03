@@ -395,17 +395,16 @@ export default function BloodAlcoholPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/alcohol',  icon: '🍺', name: '알코올 도수 계산기', desc: '혼합 음료 도수·표준 음주량' },
-              { href: '/tools/life/dutch',    icon: '🍻', name: '더치페이 계산기',   desc: '술자리 N빵 정산' },
-              { href: '/tools/date/dday',     icon: '📅', name: 'D-day 계산기',     desc: '금주 시작일 관리' },
-              { href: '/tools/health/bmi',    icon: '⚖️', name: 'BMI 계산기',       desc: '체질량지수·비만도 확인' },
+              { href: '/tools/life/alcohol',  name: '알코올 도수 계산기', desc: '혼합 음료 도수·표준 음주량' },
+              { href: '/tools/life/dutch',    name: '더치페이 계산기',   desc: '술자리 N빵 정산' },
+              { href: '/tools/date/dday',     name: 'D-day 계산기',     desc: '금주 시작일 관리' },
+              { href: '/tools/health/bmi',    name: 'BMI 계산기',       desc: '체질량지수·비만도 확인' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

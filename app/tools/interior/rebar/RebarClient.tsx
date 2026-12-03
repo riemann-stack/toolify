@@ -453,7 +453,7 @@ export default function RebarClient() {
               <p className={s.heroSub}>
                 {revMode === 'budget' && (priceTon > 0
                   ? `${strength} ${priceTon}만원/톤 기준`
-                  : '⚠️ 본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
+                  : '본수→중량 탭에서 톤당 단가를 먼저 입력하세요')}
               </p>
             </div>
           </ResultBand>
@@ -555,7 +555,7 @@ export default function RebarClient() {
                     className={`${s.truckCard} ${!canCarry ? s.truckDisabled : ''}`}
                   >
                     <p className={s.truckTitle}>
-                      {t.emoji} {t.label}
+                      {t.label}
                     </p>
                     <p className={s.truckCap}>
                       적재 <strong>{t.capacityKg.toLocaleString()} kg</strong>
@@ -571,13 +571,13 @@ export default function RebarClient() {
                         </p>
                         {t.legalLenM !== undefined && shipMaxLen > t.legalLenM && (
                           <p className={s.truckNote} style={{ color: 'var(--warning)' }}>
-                            ⚠️ 법정 적재길이(약 {t.legalLenM}m) 초과 — 경찰서장 허가 또는 절단 필요
+                            법정 적재길이(약 {t.legalLenM}m) 초과 — 경찰서장 허가 또는 절단 필요
                           </p>
                         )}
                       </>
                     ) : (
                       <p className={s.truckTrips} style={{ color: 'var(--pink-600)' }}>
-                        ❌ 길이 초과
+                        ✕ 길이 초과
                       </p>
                     )}
                     <p className={s.truckCost}>운반비 {t.costRange}</p>
@@ -597,7 +597,7 @@ export default function RebarClient() {
               • 회차가 많아지면 5톤 1회보다 11톤 1회가 경제적인 경우 多<br />
               • 운반비는 거리·시기·결박 작업 포함 여부로 변동
               {availableTrucks.length === 0 && (
-                <><br />• ⚠️ 선택한 길이를 운반할 수 있는 트럭이 없습니다 — 절단 필요</>
+                <><br />• 선택한 길이를 운반할 수 있는 트럭이 없습니다 — 절단 필요</>
               )}
             </p>
           </div>
@@ -612,7 +612,7 @@ export default function RebarClient() {
             <div className={s.planGrid}>
               {REBAR_PLANS.map((p) => (
                 <div key={p.id} className={s.planCard}>
-                  <p className={s.planTitle}>{p.emoji} {p.label}</p>
+                  <p className={s.planTitle}>{p.label}</p>
                   <p className={s.planSpec}>{p.spec}</p>
                   <div className={s.planSpecs}>
                     <span>피복 <b>{p.cover} mm</b></span>
@@ -620,7 +620,7 @@ export default function RebarClient() {
                     <span>1m² 무게 <b>{fmt(p.perM2 * REBAR_DATA[p.size].weightPerM, 1)} kg</b></span>
                   </div>
                   <p className={s.planDesc}>{p.desc}</p>
-                  <p className={s.planCaution}>⚠️ {p.caution}</p>
+                  <p className={s.planCaution}>{p.caution}</p>
                 </div>
               ))}
             </div>
@@ -641,7 +641,7 @@ export default function RebarClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/wire" className={s.crossLink}>
-        ⚡ 전선 굵기 계산기 → 현장 분전반·임시전기는 여기로
+        전선 굵기 계산기 → 현장 분전반·임시전기는 여기로
       </Link>
     </div>
   )

@@ -343,12 +343,12 @@ export default function BakerPercentPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/sourdough',     icon: '🍞', name: '사워도우 스타터 계산기', desc: '르방 안정화·피크 시간·급이 스케줄' },
-              { href: '/tools/cooking/recipe',        icon: '📐', name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 자동' },
-              { href: '/tools/cooking/serving',       icon: '🍽️', name: '1인분 분량 계산기',       desc: '파스타·고기·쌀 분량 가이드' },
-              { href: '/tools/cooking/food-storage',  icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간 추적' },
-              { href: '/tools/cooking/substitute',    icon: '🔄', name: '식재료 대체 계산기', desc: '버터·설탕·계란 대체 비율' },
-              { href: '/tools/unit/converter',        icon: '⚖️', name: '단위 변환기',             desc: '무게·부피·온도 등 14종 통합 변환' },
+              { href: '/tools/cooking/sourdough',     name: '사워도우 스타터 계산기', desc: '르방 안정화·피크 시간·급이 스케줄' },
+              { href: '/tools/cooking/recipe',        name: '레시피 비율 계산기',     desc: '인분 수에 맞게 재료 비율 자동' },
+              { href: '/tools/cooking/serving',       name: '1인분 분량 계산기',       desc: '파스타·고기·쌀 분량 가이드' },
+              { href: '/tools/cooking/food-storage',  name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간 추적' },
+              { href: '/tools/cooking/substitute',    name: '식재료 대체 계산기', desc: '버터·설탕·계란 대체 비율' },
+              { href: '/tools/unit/converter',        name: '단위 변환기',             desc: '무게·부피·온도 등 14종 통합 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -363,7 +363,6 @@ export default function BakerPercentPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

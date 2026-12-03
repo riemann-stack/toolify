@@ -474,17 +474,16 @@ export default function VatPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
         {[
-          { href: '/tools/finance/freelance-tax', icon: '🧾', name: '프리랜서 종합소득세', desc: '3.3% 원천징수 5월 정산' },
-          { href: '/tools/finance/salary',   icon: '💰', name: '연봉 실수령액 계산기', desc: '사업소득과 근로소득 세후 비교' },
-          { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',      desc: '사업 운영자금 대출 이자 계산' },
-          { href: '/tools/finance/compound', icon: '📈', name: '복리 계산기',          desc: '절세한 금액으로 장기 투자 시뮬레이션' },
+          { href: '/tools/finance/freelance-tax', name: '프리랜서 종합소득세', desc: '3.3% 원천징수 5월 정산' },
+          { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '사업소득과 근로소득 세후 비교' },
+          { href: '/tools/finance/loan',     name: '대출이자 계산기',      desc: '사업 운영자금 대출 이자 계산' },
+          { href: '/tools/finance/compound', name: '복리 계산기',          desc: '절세한 금액으로 장기 투자 시뮬레이션' },
         ].map(t => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: '12px',
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

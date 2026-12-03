@@ -257,7 +257,7 @@ export default function AuctionClient() {
                 onClick={() => setProperty(p.id)}
                 type="button"
               >
-                {p.emoji} {p.shortLabel}
+                {p.shortLabel}
               </button>
             ))}
           </div>
@@ -316,7 +316,7 @@ export default function AuctionClient() {
           </label>
         )}
         <p className={s.helpText}>
-          💡 적용 취득세율: <strong className={s.cellAccent}>{acqRate.toFixed(2)}%</strong>{' '}
+          적용 취득세율: <strong className={s.cellAccent}>{acqRate.toFixed(2)}%</strong>{' '}
           ({fmtMan(acqBreakdown.total / 10_000)}) · {acqBreakdown.label}
           {isHouseProp ? ' · 지방교육세 포함, 전용 85㎡ 이하 기준(초과 시 농어촌특별세 0.2~1.0% 추가)' : ' · 지방교육세·농어촌특별세 포함'}
         </p>
@@ -335,7 +335,6 @@ export default function AuctionClient() {
                 return (
                   <div key={c.id} className={s.costItem}>
                     <label className={s.costLabel} htmlFor={isAutoMode ? `auction-auto-${c.id}` : `auction-cost-${c.id}`}>
-                      <span className={s.costEmoji}>{c.emoji}</span>
                       <strong>{c.label}</strong>
                       <span className={s.costDesc}>{c.desc}</span>
                     </label>
@@ -380,7 +379,6 @@ export default function AuctionClient() {
               {MANUAL_ITEMS.map((c) => (
                 <div key={c.id} className={s.costItem}>
                   <label className={s.costLabel} htmlFor={`auction-cost-${c.id}`}>
-                    <span className={s.costEmoji}>{c.emoji}</span>
                     <strong>{c.label}</strong>
                     <span className={s.costDesc}>{c.desc}</span>
                   </label>
@@ -393,7 +391,7 @@ export default function AuctionClient() {
                     min={0} max={100000} step={10}
                   />
                   {c.saveTip && (
-                    <p className={s.saveTip}>💡 {c.saveTip}</p>
+                    <p className={s.saveTip}>{c.saveTip}</p>
                   )}
                 </div>
               ))}
@@ -432,14 +430,14 @@ export default function AuctionClient() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td>🏠 낙찰가</td>
+                    <td>낙찰가</td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}>{fmtMan(price)}</td>
                     <td className={s.cellMono}>{pctOf(price)}%</td>
                   </tr>
                   <tr className={s.cellSubtitle}><td colSpan={3}>자동 추정 (세금·법무)</td></tr>
                   {itemCosts.filter((c) => c.isAuto).map((c) => (
                     <tr key={c.id}>
-                      <td>{c.emoji} {c.label.split(' ')[0]}</td>
+                      <td>{c.label.split(' ')[0]}</td>
                       <td className={s.cellMono}>{fmt(c.value, 0)} 만원</td>
                       <td className={s.cellMono}>{pctOf(c.value)}%</td>
                     </tr>
@@ -447,7 +445,7 @@ export default function AuctionClient() {
                   <tr className={s.cellSubtitle}><td colSpan={3}>수동 입력 (경매 특화)</td></tr>
                   {itemCosts.filter((c) => !c.isAuto && c.value > 0).map((c) => (
                     <tr key={c.id}>
-                      <td>{c.emoji} {c.label.split(' ')[0]}</td>
+                      <td>{c.label.split(' ')[0]}</td>
                       <td className={s.cellMono}>{fmt(c.value, 0)} 만원</td>
                       <td className={s.cellMono}>{pctOf(c.value)}%</td>
                     </tr>
@@ -583,7 +581,7 @@ export default function AuctionClient() {
 
           {cashShortage > 0 && (
             <div className={s.warnCardStrong}>
-              <strong>🚨 현금 부족 경고</strong>
+              <strong>현금 부족 경고</strong>
               <p>
                 자기자본 <strong>{fmtMan(loanResult.ownEquity)}</strong>이 필요한데 보유 현금은{' '}
                 <strong>{fmtMan(cashOwnN)}</strong> — <strong style={{ color: 'var(--pink-600)' }}>{fmtMan(cashShortage)} 부족</strong>합니다.
@@ -612,7 +610,7 @@ export default function AuctionClient() {
                   <tr className={s.cellSubtitle}><td colSpan={2}>자기자본</td></tr>
                   <tr><td>자기자본 필요</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmtMan(loanResult.ownEquity)}</td></tr>
                   <tr><td>보유 현금</td><td className={s.cellMono}>{fmtMan(cashOwnN)}</td></tr>
-                  <tr><td>{cashShortage > 0 ? '❌ 부족' : '✅ 잉여'}</td><td className={s.cellMono} style={{ color: cashShortage > 0 ? 'var(--pink-600)' : 'var(--accent)' }}>{cashShortage > 0 ? `-${fmtMan(cashShortage)}` : `+${fmtMan(cashOwnN - loanResult.ownEquity)}`}</td></tr>
+                  <tr><td>{cashShortage > 0 ? '✕ 부족' : '✓ 잉여'}</td><td className={s.cellMono} style={{ color: cashShortage > 0 ? 'var(--pink-600)' : 'var(--accent)' }}>{cashShortage > 0 ? `-${fmtMan(cashShortage)}` : `+${fmtMan(cashOwnN - loanResult.ownEquity)}`}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -728,9 +726,9 @@ export default function AuctionClient() {
             </p>
             <p className={s.heroSub}>
               일반 경매 평균 <strong style={{ color: 'var(--text)' }}>10~15%</strong> 수준
-              {extraRatio < 10 && ' · ✅ 평균 이하 (경제적)'}
+              {extraRatio < 10 && ' · ✓ 평균 이하 (경제적)'}
               {extraRatio >= 10 && extraRatio < 15 && ' · 평균 수준'}
-              {extraRatio >= 15 && ' · ⚠️ 평균 초과 (재점검 권장)'}
+              {extraRatio >= 15 && ' · 평균 초과 (재점검 권장)'}
             </p>
           </div>
 
@@ -761,7 +759,7 @@ export default function AuctionClient() {
                 const w = totalExtra > 0 ? (c.value / totalExtra) * 100 : 0
                 return (
                   <div key={c.id} className={s.barRow}>
-                    <span className={s.barLabel}>{c.emoji} {c.label.split(' ')[0]}</span>
+                    <span className={s.barLabel}>{c.label.split(' ')[0]}</span>
                     <div className={s.barTrack}>
                       <div className={s.barFill} style={{ width: `${Math.max(w, 3)}%` }}>
                         <span className={s.barValue}>{w.toFixed(1)}%</span>
@@ -780,10 +778,9 @@ export default function AuctionClient() {
               {COST_ITEMS.filter((c) => c.saveTip).map((c) => (
                 <div key={c.id} className={s.saveTipCard}>
                   <p className={s.saveTipHead}>
-                    <span className={s.costEmoji}>{c.emoji}</span>
                     <strong>{c.label.split(' ')[0]}</strong>
                   </p>
-                  <p className={s.saveTipDesc}>💡 {c.saveTip}</p>
+                  <p className={s.saveTipDesc}>{c.saveTip}</p>
                 </div>
               ))}
             </div>

@@ -643,7 +643,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
             {omega3.statusLabel}
           </div>
           <div className={s.omega3Interpretation}>
-            <strong>📌 일반적 섭취 목표 250~500mg/일 (EPA·DHA 공식 권장량 미설정 — WHO·심장협회 참고치) · FDA 권고 한도 보충제 2,000mg/일 (식품 포함 총 3,000mg)</strong><br />
+            <strong>일반적 섭취 목표 250~500mg/일 (EPA·DHA 공식 권장량 미설정 — WHO·심장협회 참고치) · FDA 권고 한도 보충제 2,000mg/일 (식품 포함 총 3,000mg)</strong><br />
             {omega3.interpretation}
           </div>
         </div>
@@ -710,11 +710,11 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
                     <td className={s.ingValMuted}>{rda !== undefined ? `${fmtNum(rda)}${ing.canonUnit}` : '—'}</td>
                     <td className={s.ingValMuted}>{ul !== undefined ? `${fmtNum(ul)}${ing.canonUnit}` : '—'}</td>
                     <td>
-                      {status === 'exceed' &&  <span className={`${s.badge} ${s.badgeExceed}`}>🚨 상한 초과</span>}
-                      {status === 'caution' && <span className={`${s.badge} ${s.badgeOver}`}>🟠 상한 근접</span>}
-                      {status === 'over' &&    <span className={`${s.badge} ${s.badgeInfo}`}>🔷 권장 이상</span>}
-                      {status === 'ok' &&      <span className={`${s.badge} ${s.badgeOk}`}>✅ 적정</span>}
-                      {status === 'low' &&     <span className={`${s.badge} ${s.badgeLow}`}>⬇️ 부족</span>}
+                      {status === 'exceed' &&  <span className={`${s.badge} ${s.badgeExceed}`}>상한 초과</span>}
+                      {status === 'caution' && <span className={`${s.badge} ${s.badgeOver}`}>상한 근접</span>}
+                      {status === 'over' &&    <span className={`${s.badge} ${s.badgeInfo}`}>권장 이상</span>}
+                      {status === 'ok' &&      <span className={`${s.badge} ${s.badgeOk}`}>✓ 적정</span>}
+                      {status === 'low' &&     <span className={`${s.badge} ${s.badgeLow}`}>↓ 부족</span>}
                       {status === 'none' &&    <span className={`${s.badge} ${s.badgeNone}`}>기준 없음</span>}
                     </td>
                   </tr>
@@ -765,7 +765,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
                 }}
               >
                 <div className={s.hintHead}>
-                  {a.status === 'exceed' ? '🚨' : '🟠'} {a.ing.name} — {fmtNum(a.total)}{a.ing.canonUnit}
+                  {a.ing.name} — {fmtNum(a.total)}{a.ing.canonUnit}
                   {a.effUl !== undefined && (
                     <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 14, marginLeft: 6 }}>
                       ({a.status === 'exceed' ? '상한' : '상한 근접'} {fmtNum(a.effUl)}{a.ing.canonUnit})
@@ -781,13 +781,13 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
 
       {lifeStage !== 'general' && (
         <div className={s.disclaimer} style={{ background: 'rgba(8,145,178,0.06)', borderColor: 'rgba(8,145,178,0.25)' }}>
-          🔎 <strong>{lifeStageInfo?.name} 기준 적용</strong> — {hasAdjusted
+          <strong>{lifeStageInfo?.name} 기준 적용</strong> — {hasAdjusted
             ? '「※ … 기준」으로 표시된 성분은 해당 상황의 권장·상한으로 보정했습니다.'
             : '등록된 성분 중 이 상황의 보정 데이터가 없어'} 나머지 성분은 성인 일반 기준입니다. 정확한 개인별 기준은 의사·약사와 상담하세요.
         </div>
       )}
       <div className={s.disclaimer}>
-        ⚕️ 상태는 <strong>상한(UL) 기준</strong>입니다 — 🔷 권장 이상은 상한 이내 <strong>안전 범위</strong>이고, 🟠 상한 근접·🚨 상한 초과만 실제 주의 대상입니다. 권장량(RDA)은 「부족하지 않을 목표치」이지 위험 기준이 아닙니다. 수치는 <strong>미국 NIH 영양소 섭취기준(DRI)</strong> 중심의 성인 대표값이고, 비타민C·B6·칼슘 등 일부 성분의 권장량은 한국인 영양소 섭취기준 값을 썼습니다. 성분마다 기준이 섞여 있고 성별·연령에 따라서도 달라지니 최신 기준과 전문가 상담으로 확인하세요.
+        상태는 <strong>상한(UL) 기준</strong>입니다 — 권장 이상은 상한 이내 <strong>안전 범위</strong>이고, 상한 근접·상한 초과만 실제 주의 대상입니다. 권장량(RDA)은 「부족하지 않을 목표치」이지 위험 기준이 아닙니다. 수치는 <strong>미국 NIH 영양소 섭취기준(DRI)</strong> 중심의 성인 대표값이고, 비타민C·B6·칼슘 등 일부 성분의 권장량은 한국인 영양소 섭취기준 값을 썼습니다. 성분마다 기준이 섞여 있고 성별·연령에 따라서도 달라지니 최신 기준과 전문가 상담으로 확인하세요.
       </div>
     </>
   )
@@ -849,13 +849,13 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
                   <div className={s.timeEmpty}>— 등록된 영양제 없음</div>
                 )}
               </div>
-              <div className={s.timeReason}>💡 {t.reason}</div>
+              <div className={s.timeReason}>{t.reason}</div>
             </div>
           ))}
         </div>
         {unassigned.length > 0 && (
           <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)' }}>
-            ⚠️ 시간 미지정 제품: {unassigned.map((s) => s.name).join(', ')}
+            시간 미지정 제품: {unassigned.map((s) => s.name).join(', ')}
           </div>
         )}
       </div>
@@ -867,7 +867,7 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {activeSynergy.map((syn, i) => (
               <div key={i} className={`${s.hintCard} ${s.synergyCard}`}>
-                <div className={s.hintHead}>❤️ {syn.a} + {syn.b}</div>
+                <div className={s.hintHead}>{syn.a} + {syn.b}</div>
                 <div className={s.hintBody}>{syn.effect}</div>
               </div>
             ))}
@@ -886,10 +886,10 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {activeCaution.map((c, i) => (
               <div key={i} className={`${s.hintCard} ${s.cautionCard}`}>
-                <div className={s.hintHead}>⚡ {c.a} + {c.b}</div>
+                <div className={s.hintHead}>{c.a} + {c.b}</div>
                 <div className={s.hintBody}>
                   <strong style={{ color: 'var(--warning)' }}>{c.issue}</strong><br />
-                  💡 {c.tip}
+                  {c.tip}
                 </div>
               </div>
             ))}
@@ -902,7 +902,7 @@ function GuideTab({ sups }: { sups: Supplement[] }) {
       </div>
 
       <div className={s.disclaimer}>
-        ⚕️ 위 조합 정보는 일반적인 참고 자료입니다. <strong>처방약 복용 중</strong>이거나 <strong>임산부·수유부·기저 질환자</strong>는 반드시 의사·약사와 상담 후 복용하세요.
+        위 조합 정보는 일반적인 참고 자료입니다. <strong>처방약 복용 중</strong>이거나 <strong>임산부·수유부·기저 질환자</strong>는 반드시 의사·약사와 상담 후 복용하세요.
       </div>
     </>
   )
@@ -976,13 +976,12 @@ function DrugSpecialTab({
               aria-pressed={lifeStage === ls.id}
               className={`${s.lifeStageBtn} ${lifeStage === ls.id ? s.lifeStageBtnActive : ''}`}
               onClick={() => setLifeStage(ls.id)}>
-              <span className={s.lifeStageBtnEmoji}>{ls.emoji}</span>
               <div className={s.lifeStageBtnLabel}>{ls.name}</div>
             </button>
           ))}
         </div>
         <div style={{ marginTop: 10, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
-          💡 {LIFE_STAGES.find(l => l.id === lifeStage)?.desc}
+          {LIFE_STAGES.find(l => l.id === lifeStage)?.desc}
         </div>
       </div>
 
@@ -990,18 +989,17 @@ function DrugSpecialTab({
       {specialAlerts.length > 0 && (
         <div className={s.card}>
           <span className={s.cardLabel}>
-            {LIFE_STAGES.find(l => l.id === lifeStage)?.emoji} {LIFE_STAGES.find(l => l.id === lifeStage)?.name} — 권장·주의 영양제
+            {LIFE_STAGES.find(l => l.id === lifeStage)?.name} — 권장·주의 영양제
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {specialAlerts.map((a, i) => {
               const cls = a.type === 'recommend' ? s.specialAlertRecommend
                 : a.type === 'caution' ? s.specialAlertCaution
                 : s.specialAlertAvoid
-              const icon = a.type === 'recommend' ? '✅' : a.type === 'caution' ? '⚠️' : '🚫'
               const label = a.type === 'recommend' ? '권장' : a.type === 'caution' ? '주의' : '회피'
               return (
                 <div key={i} className={`${s.specialAlertCard} ${cls}`}>
-                  <strong className={s[a.type]}>{icon} {a.ingredientName}</strong>{' '}
+                  <strong className={s[a.type]}>{a.ingredientName}</strong>{' '}
                   <span style={{ fontSize: 13, color: 'var(--muted)', marginLeft: 4 }}>
                     [{label}{a.registered ? ' · 현재 복용 중' : ''}]
                   </span>
@@ -1026,7 +1024,6 @@ function DrugSpecialTab({
                 aria-label={d.name}
                 className={`${s.drugCategoryBtn} ${checked ? s.drugCategoryBtnActive : ''}`}
                 onClick={() => toggleDrug(d.id)}>
-                <span className={s.drugCategoryBtnEmoji}>{d.emoji}</span>
                 <span className={s.drugCategoryBtnName}>{d.name.split(' (')[0]}</span>
                 {checked && <span className={s.drugCategoryBtnCheck}>✓</span>}
               </button>
@@ -1041,15 +1038,14 @@ function DrugSpecialTab({
       {/* 약물 알림 결과 */}
       {drugAlerts.length > 0 ? (
         <div className={s.card}>
-          <span className={s.cardLabel}>⚠️ 주의 사항 ({drugAlerts.length}건)</span>
+          <span className={s.cardLabel}>주의 사항 ({drugAlerts.length}건)</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {drugAlerts.map((a, i) => {
               const cls = a.risk === 'high' ? s.drugAlertHigh : a.risk === 'medium' ? s.drugAlertMedium : s.drugAlertLow
               const riskLabel = a.risk === 'high' ? '높음' : a.risk === 'medium' ? '중간' : '낮음'
-              const riskIcon = a.risk === 'high' ? '🚨' : a.risk === 'medium' ? '⚠️' : 'ℹ️'
               return (
                 <div key={i} className={`${s.drugAlertCard} ${cls}`}>
-                  <strong>{riskIcon} {a.drugName.split(' (')[0]} + {a.ingredientName} (위험도 {riskLabel})</strong>
+                  <strong>{a.drugName.split(' (')[0]} + {a.ingredientName} (위험도 {riskLabel})</strong>
                   <div style={{ marginTop: 6, fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{a.desc}</div>
                 </div>
               )
@@ -1059,14 +1055,14 @@ function DrugSpecialTab({
       ) : selectedDrugs.length > 0 ? (
         <div className={s.card}>
           <div style={{ fontSize: 15, color: 'var(--muted)', textAlign: 'center', padding: 20 }}>
-            ✅ 선택한 약물과 등록한 영양제 사이에 알려진 주요 상호작용 없음.<br />
+            ✓ 선택한 약물과 등록한 영양제 사이에 알려진 주요 상호작용 없음.<br />
             <span style={{ fontSize: 13 }}>※ 본 도구의 데이터베이스 기준. 정확한 평가는 약사 상담 필수.</span>
           </div>
         </div>
       ) : null}
 
       <div className={s.disclaimerStrong}>
-        <strong>⚠️ 매우 중요 — 본 정보는 일반 가이드입니다.</strong>
+        <strong>매우 중요 — 본 정보는 일반 가이드입니다.</strong>
         <ul>
           <li>정확한 약물 상호작용 평가는 약사·의사 영역</li>
           <li>복용 약물 전체·시간·용량을 모두 평가해야 정확</li>
@@ -1119,7 +1115,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
 
       {/* 시너지 조합 (전체) */}
       <div className={s.card}>
-        <span className={s.cardLabel}>🟢 시너지 조합 (상호 보완)</span>
+        <span className={s.cardLabel}>시너지 조합 (상호 보완)</span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {[...SYNERGY.map(syn => ({
             title: `${syn.a} + ${syn.b}`,
@@ -1132,7 +1128,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
           }))].map((c, i) => (
             <div key={i} className={`${s.hintCard} ${s.synergyCard}`}
               style={c.active ? { background: 'rgba(16,185,129,0.06)', borderColor: 'rgba(16,185,129,0.40)' } : { opacity: 0.6 }}>
-              <div className={s.hintHead}>{c.active ? '✅' : '○'} {c.title}</div>
+              <div className={s.hintHead}>{c.active ? '✓' : '○'} {c.title}</div>
               <div className={s.hintBody}>{c.desc}</div>
             </div>
           ))}
@@ -1163,17 +1159,17 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
 
       {/* 주의 조합 (전체) */}
       <div className={s.card}>
-        <span className={s.cardLabel}>⚠️ 주의 조합 (상충·방해)</span>
+        <span className={s.cardLabel}>주의 조합 (상충·방해)</span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {CAUTION.map((c, i) => {
             const active = ingredientSet.has(c.a) && ingredientSet.has(c.b)
             return (
               <div key={i} className={`${s.hintCard} ${s.cautionCard}`}
                 style={active ? { background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.50)' } : { opacity: 0.6 }}>
-                <div className={s.hintHead}>{active ? '⚡' : '○'} {c.a} + {c.b}</div>
+                <div className={s.hintHead}>{active ? '●' : '○'} {c.a} + {c.b}</div>
                 <div className={s.hintBody}>
                   <strong style={{ color: 'var(--warning)' }}>{c.issue}</strong><br />
-                  💡 {c.tip}
+                  {c.tip}
                 </div>
               </div>
             )

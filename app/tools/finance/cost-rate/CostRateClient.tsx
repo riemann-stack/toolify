@@ -72,11 +72,11 @@ function fmtKRW(amount: number): string {
 
 /* 원가율 등급 */
 function gradeOf(rate: number) {
-  if (rate <= 28) return { label: '🌟 매우 우수', cls: styles.gradeExcellent }
-  if (rate <= 35) return { label: '✅ 양호',       cls: styles.gradeGood }
+  if (rate <= 28) return { label: '매우 우수', cls: styles.gradeExcellent }
+  if (rate <= 35) return { label: '✓ 양호',       cls: styles.gradeGood }
   if (rate <= 40) return { label: '보통',          cls: styles.gradeAverage }
-  if (rate <= 50) return { label: '🔶 주의',       cls: styles.gradeWarning }
-  return { label: '🚨 위험', cls: styles.gradeDanger }
+  if (rate <= 50) return { label: '주의',       cls: styles.gradeWarning }
+  return { label: '위험', cls: styles.gradeDanger }
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -213,11 +213,11 @@ export default function CostRateClient() {
       return { label, net, real: price > 0 ? (ded / price) * 100 : 0, margin: price > 0 ? (net / price) * 100 : 0, cls }
     }
     const rows = [
-      buildRow('🏪 매장',                  0,   false, 'compareStore'),
-      buildRow('🟢 배민 (6.8%)',           6.8, true,  'compareBaemin'),
-      buildRow('🔴 쿠팡이츠 (6.8%)',       6.8, true,  'compareCoupang'),
-      buildRow('🟡 요기요 (9.7%)',         9.7, true,  'compareYogiyo'),
-      buildRow('🌐 자체 (수수료 0%)',      0.0, true,  'compareOwn'),
+      buildRow('매장',                  0,   false, 'compareStore'),
+      buildRow('배민 (6.8%)',           6.8, true,  'compareBaemin'),
+      buildRow('쿠팡이츠 (6.8%)',       6.8, true,  'compareCoupang'),
+      buildRow('요기요 (9.7%)',         9.7, true,  'compareYogiyo'),
+      buildRow('자체 (수수료 0%)',      0.0, true,  'compareOwn'),
     ]
     const bestIdx = rows.reduce((maxI, r, i, arr) => r.net > arr[maxI].net ? i : maxI, 0)
     return rows.map((r, i) => ({ ...r, isBest: i === bestIdx }))
@@ -712,7 +712,7 @@ export default function CostRateClient() {
             </>
           ) : (
             <div className={styles.warnBox}>
-              <strong>⚠️ 목표 원가율로는 도달 불가</strong> — 입력한 목표 원가율 {targetCostRate}% 가 배달앱·결제 수수료 합계 ({((appRate + payRate)).toFixed(1)}%) 보다 낮거나 같아 어떤 가격을 책정해도 도달할 수 없습니다. 목표 원가율을 더 높게 설정하거나 배달 수수료가 더 낮은 채널을 검토해보세요.
+              <strong>목표 원가율로는 도달 불가</strong> — 입력한 목표 원가율 {targetCostRate}% 가 배달앱·결제 수수료 합계 ({((appRate + payRate)).toFixed(1)}%) 보다 낮거나 같아 어떤 가격을 책정해도 도달할 수 없습니다. 목표 원가율을 더 높게 설정하거나 배달 수수료가 더 낮은 채널을 검토해보세요.
             </div>
           )}
 
@@ -806,8 +806,8 @@ export default function CostRateClient() {
                   영업일 <strong>{businessDays}일</strong> 기준 → 일 평균 <strong>{monthlyMenuStats.breakEvenDaily}개</strong> 이상 판매 필요.<br />
                   현재 일 평균 주문 <strong>{monthlyMenuStats.dailyOrders}개</strong> →{' '}
                   {monthlyMenuStats.dailyOrders >= monthlyMenuStats.breakEvenDaily
-                    ? <span style={{ color: 'var(--emerald-600)' }}>✅ 손익분기 통과</span>
-                    : <span style={{ color: 'var(--red-600)' }}>❌ 손익분기까지 일 {monthlyMenuStats.breakEvenDaily - monthlyMenuStats.dailyOrders}개 부족</span>}
+                    ? <span style={{ color: 'var(--emerald-600)' }}>✓ 손익분기 통과</span>
+                    : <span style={{ color: 'var(--red-600)' }}>✕ 손익분기까지 일 {monthlyMenuStats.breakEvenDaily - monthlyMenuStats.dailyOrders}개 부족</span>}
                 </p>
               </>
             ) : (
@@ -828,7 +828,7 @@ export default function CostRateClient() {
             {monthlyMenuStats.avgMarginPerItem > 0 ? (
               <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85 }}>
                 {monthlyMenuStats.targetExtraItems === 0
-                  ? <>✅ 이미 목표 영업이익 <strong style={{ color: 'var(--accent)' }}>{fmtKRW(parseComma(targetProfitStr))}</strong>를 달성하고 있습니다.</>
+                  ? <>✓ 이미 목표 영업이익 <strong style={{ color: 'var(--accent)' }}>{fmtKRW(parseComma(targetProfitStr))}</strong>를 달성하고 있습니다.</>
                   : <>월 목표 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmtKRW(parseComma(targetProfitStr))}</strong> 달성을 위해 추가로 월 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{monthlyMenuStats.targetExtraItems}개</strong> (일 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{monthlyMenuStats.targetExtraDaily}개</strong>) 더 판매가 필요합니다.</>}
               </p>
             ) : (

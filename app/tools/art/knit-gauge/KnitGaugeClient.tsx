@@ -423,7 +423,7 @@ export default function KnitGaugeClient() {
             <span className={s.cardLabel}>10×10cm 게이지 시각화</span>
             <GaugeSvg stsPer10cm={stsPer10cm} rowsPer10cm={rowsPer10cm} ready={gaugeReady} />
             <p className={s.hint}>
-              💡 격자가 빽빽할수록 가는 실(높은 게이지). 빨간 점선 = 5코·5단 단위 안내선.
+              격자가 빽빽할수록 가는 실(높은 게이지). 빨간 점선 = 5코·5단 단위 안내선.
             </p>
           </div>
 
@@ -444,7 +444,7 @@ export default function KnitGaugeClient() {
               </li>
             </ol>
             <p className={s.hint}>
-              ⚠️ 흔한 실수: 스와치를 작게 떠서 측정(부정확) / 블로킹 생략 / 너무 빠듯하게 측정.
+              흔한 실수: 스와치를 작게 떠서 측정(부정확) / 블로킹 생략 / 너무 빠듯하게 측정.
             </p>
           </div>
         </>
@@ -502,7 +502,7 @@ export default function KnitGaugeClient() {
             <p className={s.bigGaugeText}>
               <strong>{fmt(stsPer10cm, 1)}</strong>코 × <strong>{fmt(rowsPer10cm, 1)}</strong>단 / 10cm
               <br />
-              <span className={s.muted}>📐 변경하려면 [게이지] 탭에서 수정하세요.</span>
+              <span className={s.muted}>변경하려면 [게이지] 탭에서 수정하세요.</span>
             </p>
           </div>
 
@@ -602,7 +602,7 @@ export default function KnitGaugeClient() {
             <p className={s.adviceText}>{conversion.needleAdvice}</p>
             {conversion.ratioWarning && (
               <p className={s.warnText}>
-                ⚠️ 코·단 비율 차이가 큽니다 ({Math.abs(conversion.stsDeltaPct - conversion.rowsDeltaPct).toFixed(1)}%p).
+                코·단 비율 차이가 큽니다 ({Math.abs(conversion.stsDeltaPct - conversion.rowsDeltaPct).toFixed(1)}%p).
                 길이는 단 수 대신 <strong>cm로 측정</strong>해 작업하세요.
               </p>
             )}
@@ -623,7 +623,7 @@ export default function KnitGaugeClient() {
                   className={`${s.bodyPartBtn} ${bodyPartId === b.id ? s.bodyPartBtnActive : ''}`}
                   onClick={() => applyBodyPart(b.id)}
                 >
-                  {b.emoji} {b.name}
+                  {b.name}
                 </button>
               ))}
             </div>
@@ -647,7 +647,7 @@ export default function KnitGaugeClient() {
                 >{bodyPartId === 'sweater_body' ? '원형 — 한 번에' : '원형 — 통으로'}</button>
               </div>
               <p className={s.hint}>
-                💡 평면은 완성 둘레의 <strong>절반</strong>이 한 장의 폭이고, 원형은 <strong>완성 둘레 전체</strong>를
+                평면은 완성 둘레의 <strong>절반</strong>이 한 장의 폭이고, 원형은 <strong>완성 둘레 전체</strong>를
                 한 번에 잡습니다. 같은 부위라도 원형 시작 코 수가 평면 한 장의 약 2배입니다.
                 {' '}평면은 봉합에 각 조각 1코씩(이음매당 2코)이 접혀 들어가므로 도안에 따라 셀비지 코가 더해집니다.
               </p>
@@ -697,7 +697,7 @@ export default function KnitGaugeClient() {
               </div>
               {baseSize && finishedCircumference !== null && (
                 <p className={s.resultText}>
-                  📐 {baseSize.label} 실제 가슴 {baseSize.bust}cm {fitEaseCm >= 0 ? '+' : '−'} {fmt(Math.abs(fitEaseCm), 1)}cm
+                  {baseSize.label} 실제 가슴 {baseSize.bust}cm {fitEaseCm >= 0 ? '+' : '−'} {fmt(Math.abs(fitEaseCm), 1)}cm
                   {' '}= <strong>완성 둘레 {fmt(finishedCircumference, 1)}cm</strong>
                   {' → '}
                   {effectiveMode === 'round'
@@ -765,7 +765,7 @@ export default function KnitGaugeClient() {
                   className={s.slider}
                 />
                 <p className={s.hint}>
-                  💡 음수 = 둘레보다 작게 떠 늘어났을 때 잘 맞음. 모자·양말은 보통 −10%.
+                  음수 = 둘레보다 작게 떠 늘어났을 때 잘 맞음. 모자·양말은 보통 −10%.
                   {' '}이 보정은 <strong>둘레(가로)에만</strong> 적용되고 높이·발 길이는 그대로 둡니다
                   {lengthEaseCm !== 0 && `(양말 발 길이만 ${Math.abs(lengthEaseCm)}cm 짧게)`}.
                 </p>
@@ -976,7 +976,7 @@ export default function KnitGaugeClient() {
                 </p>
                 <p className={s.resultText}>{shapingResult.label}</p>
                 {shapingResult.note && (
-                  <p className={s.warnText} style={{ marginTop: 8 }}>⚠️ {shapingResult.note}</p>
+                  <p className={s.warnText} style={{ marginTop: 8 }}>{shapingResult.note}</p>
                 )}
                 {!shapingResult.overRange && shapingResult.events > 0 && (
                   <p className={s.muted} style={{ fontSize: 14, marginTop: 8 }}>
@@ -1022,7 +1022,7 @@ export default function KnitGaugeClient() {
               <label className={s.fieldLabel} htmlFor="knit-gauge-f9">작품 종류</label>
               <select id="knit-gauge-f9" value={projectId} onChange={(e) => setProjectId(e.target.value as ProjectId)} className={s.select}>
                 {PROJECTS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.emoji} {p.label}</option>
+                  <option key={p.id} value={p.id}>{p.label}</option>
                 ))}
               </select>
             </div>
@@ -1105,13 +1105,13 @@ export default function KnitGaugeClient() {
                   </div>
                 </div>
                 <p className={s.hint}>
-                  💡 {yarnEstimate.note}
+                  {yarnEstimate.note}
                   {extraPct > 0 && ` · 표 근사 ${fmtInt(yarnEstimate.grams)}g + 여유 ${extraPct}%`}
                   {' '}· 평직 기준입니다.
                 </p>
               </>
             ) : (
-              <p className={s.hint} role="status">💡 {yarnEstimate.note}</p>
+              <p className={s.hint} role="status">{yarnEstimate.note}</p>
             )}
             <p className={s.hint}>
               ※ 출발점이 되는 g 값은 통용 관행 근사이며 공식 표준이 아닙니다. 같은 굵기라도 실마다 g당 길이가 크게 달라
@@ -1152,7 +1152,7 @@ export default function KnitGaugeClient() {
               </table>
             </div>
             <p className={s.hint}>
-              💡 강조 행은 현재 게이지({fmt(stsPer10cm, 1)}코/10cm)의 권장 바늘({fmt(needleEst.recommended, 2)}mm
+              강조 행은 현재 게이지({fmt(stsPer10cm, 1)}코/10cm)의 권장 바늘({fmt(needleEst.recommended, 2)}mm
               {needleEst.label ? ' 이상' : ''})에 가장 가까운 호수입니다. CYC 7(Jumbo)은 12.75mm 이상으로 상한이 없어
               표에 없는 더 굵은 바늘(팔뚝뜨기 포함)을 쓰기도 합니다.
             </p>

@@ -35,8 +35,8 @@ export function analyzeJson(value: unknown, depth = 0, acc: JsonStats = { keys: 
  *  쉼표·큰따옴표·줄바꿈(CR/LF)이 든 칸은 큰따옴표로 감싸고 안의 " 는 "" 로. 헤더 칸에도 같은 규칙.
  *  null·원시값 요소는 빈 행(요소 수 = 데이터 행 수). 첫 요소가 객체가 아니면 안내 문구를 돌려준다. */
 export function jsonToCsv(data: unknown): string {
-  if (!Array.isArray(data) || data.length === 0) return '⚠️ CSV 변환은 객체 배열이 필요합니다 (예: [{"a":1,"b":2}])'
-  if (data[0] === null || typeof data[0] !== 'object') return '⚠️ 배열의 요소가 객체가 아닙니다'
+  if (!Array.isArray(data) || data.length === 0) return 'CSV 변환은 객체 배열이 필요합니다 (예: [{"a":1,"b":2}])'
+  if (data[0] === null || typeof data[0] !== 'object') return '배열의 요소가 객체가 아닙니다'
   const rows = data.map((o) => (o !== null && typeof o === 'object' ? (o as Record<string, unknown>) : {}))
   const headers = Array.from(new Set(rows.flatMap((o) => Object.keys(o))))
   const cell = (v: unknown) => {

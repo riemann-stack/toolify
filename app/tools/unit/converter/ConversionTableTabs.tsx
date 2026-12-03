@@ -5,14 +5,13 @@ import s from './conversionTable.module.css'
 
 interface Group {
   id: string
-  icon: string
   name: string
   rows: [string, string][]
 }
 
 const GROUPS: Group[] = [
   {
-    id: 'length', icon: '📏', name: '길이',
+    id: 'length', name: '길이',
     rows: [
       ['1 인치', '2.54 cm'],
       ['1 피트', '30.48 cm'],
@@ -25,7 +24,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'area', icon: '🏠', name: '면적',
+    id: 'area', name: '면적',
     rows: [
       ['1 평 (坪)', '3.306 ㎡'],
       ['84 ㎡', '약 25.4 평'],
@@ -36,7 +35,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'weight', icon: '⚖️', name: '무게',
+    id: 'weight', name: '무게',
     rows: [
       ['1 온스', '28.35 g'],
       ['1 파운드', '453.59 g'],
@@ -48,7 +47,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'volume', icon: '🧴', name: '부피',
+    id: 'volume', name: '부피',
     rows: [
       ['1 큰술', '15 ml'],
       ['1 컵 (한국)', '200 ml'],
@@ -60,7 +59,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'temperature', icon: '🌡️', name: '온도',
+    id: 'temperature', name: '온도',
     rows: [
       ['0 ℃', '32 ℉ (어는점)'],
       ['37 ℃', '98.6 ℉ (체온)'],
@@ -68,7 +67,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    id: 'etc', icon: '🔁', name: '속도·압력 외',
+    id: 'etc', name: '속도·압력 외',
     rows: [
       ['60 mph (속도)', '96.56 km/h'],
       ['1 bar (압력)', '14.5 psi'],
@@ -96,7 +95,7 @@ export default function ConversionTableTabs() {
             aria-pressed={active === g.id}
             onClick={() => setActive(g.id)}
           >
-            <span aria-hidden style={{ marginRight: 4 }}>{g.icon}</span>{g.name}
+            {g.name}
           </button>
         ))}
       </div>

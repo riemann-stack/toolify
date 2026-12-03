@@ -433,7 +433,7 @@
   line-height: 1.6;
   margin: 0;
 }
-.warningIcon { font-size: 18px; flex-shrink: 0; }
+.warningIcon { font-size: 13px; font-weight: 700; flex-shrink: 0; white-space: nowrap; line-height: 1.7; }
 
 .predList {
   display: flex;

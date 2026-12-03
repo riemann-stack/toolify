@@ -72,7 +72,6 @@ export const START_TEMPS: StartTempDef[] = [
 export interface MethodDef {
   id: string
   label: string
-  emoji: string
   desc: string
   factor: number          // 시간 배수 (1.0 = 표준)
   flatAdjustSec: number   // 절대 보정
@@ -80,15 +79,15 @@ export interface MethodDef {
 }
 
 export const METHODS: MethodDef[] = [
-  { id: 'boil',     label: '끓는 물 투입',    emoji: '🍳', factor: 1.0,  flatAdjustSec:   0, desc: '물 끓이기 → 계란 투입 → 타이머 시작',
+  { id: 'boil',     label: '끓는 물 투입',    factor: 1.0,  flatAdjustSec:   0, desc: '물 끓이기 → 계란 투입 → 타이머 시작',
     note: '가장 정확. 본 도구 기본 기준.' },
   // 냉수 시작은 찬물에서 같이 데우는 동안 이미 익기 시작하므로, 물이 끓는 순간부터 재면 끓는 물 투입보다 짧다.
   // 데우는 속도(화력·물양)에 따라 편차가 커서 보정값은 -1분으로 보수적으로 둔다.
-  { id: 'cold',     label: '냉수 시작',       emoji: '❄️', factor: 1.0,  flatAdjustSec: -60, desc: '계란 + 찬물 → 같이 끓이기 → 물이 끓는 순간 타이머 시작',
+  { id: 'cold',     label: '냉수 시작',       factor: 1.0,  flatAdjustSec: -60, desc: '계란 + 찬물 → 같이 끓이기 → 물이 끓는 순간 타이머 시작',
     note: '물이 끓기 시작하는 순간 타이머를 켜세요. 끓는 물 투입보다 1분 짧게 잡지만 화력에 따라 편차가 큽니다' },
-  { id: 'steam',    label: '찜기',           emoji: '♨️', factor: 1.1,  flatAdjustSec:   0, desc: '찜기에 계란 + 뚜껑',
+  { id: 'steam',    label: '찜기',           factor: 1.1,  flatAdjustSec:   0, desc: '찜기에 계란 + 뚜껑',
     note: '균일한 익힘. 끓이기 대비 +10% 가산' },
-  { id: 'instapot', label: '인스턴트팟',      emoji: '🍶', factor: 0,    flatAdjustSec: 600, desc: '5-5-5 룰 (압력 5분·자연감압 5분·얼음물 5분)',
+  { id: 'instapot', label: '인스턴트팟',      factor: 0,    flatAdjustSec: 600, desc: '5-5-5 룰 (압력 5분·자연감압 5분·얼음물 5분)',
     note: '특수 — 익힘 단계와 무관. 통상 표준 완숙' },
 ]
 
@@ -96,7 +95,6 @@ export const METHODS: MethodDef[] = [
 export interface RecipePreset {
   id: string
   label: string
-  emoji: string
   donenessId: string
   sizeId: string
   tempId: string
@@ -105,35 +103,25 @@ export interface RecipePreset {
 }
 
 export const RECIPES: RecipePreset[] = [
-  { id: 'ramen',     label: '🍜 라면 계란',          emoji: '🍜',
-    donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'ramen',     label: '라면 계란',          donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '잼 노른자 7분이 라면 토핑 황금 비율. 라면과 별도로 삶아 완성 직전 올리기 (라면 조리 3~5분이라 동시 조리는 어려움)' },
-  { id: 'gimbap',    label: '🍙 김밥 계란',          emoji: '🍙',
-    donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'gimbap',    label: '김밥 계란',          donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '단단한 완숙으로 자르기 좋게. 식초 1Ts 첨가하면 갈라짐 방지. 껍질을 깔끔하게 까려면 끓는 물에 넣어 삶고 끝나자마자 얼음물에 5분 이상 식히기' },
-  { id: 'jangjorim', label: '🥩 장조림 계란',        emoji: '🥩',
-    donenessId: 'hard', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'jangjorim', label: '장조림 계란',        donenessId: 'hard', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '메추리알도 같은 시간. 양념장에 1~2일 절이면 풍미 ↑' },
-  { id: 'mayak',     label: '🍱 마야크(양념장) 에그', emoji: '🍱',
-    donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'mayak',     label: '마야크(양념장) 에그', donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '잼 노른자가 핵심. 7분 정확히. 양념장(간장+물엿+참기름+파+마늘+홍고추)에 6시간+ 절임' },
-  { id: 'ajitama',   label: '🍜 라멘 아지타마',      emoji: '🍜',
-    donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'ajitama',   label: '라멘 아지타마',      donenessId: 'jammy', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '라멘 표준 7분 (잼 노른자, 실온 기준). 미림+간장+물 1:1:1 절임 12시간+. 끓는 물에 넣어 삶고 바로 얼음물에 식혀야 껍질이 깔끔하게 벗겨짐' },
-  { id: 'mayo',      label: '🥚 마요계란 (에그샐러드)', emoji: '🥚',
-    donenessId: 'hard', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'mayo',      label: '마요계란 (에그샐러드)', donenessId: 'hard', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '완숙 후 으깨고 마요네즈+소금+후추. 머스타드 1Ts 추가 시 풍미 ↑' },
-  { id: 'deviled',   label: '🍳 데빌드 에그',        emoji: '🍳',
-    donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'deviled',   label: '데빌드 에그',        donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '단단한 완숙 후 반으로 잘라 노른자만 빼서 마요+머스타드+파프리카. 껍질은 끓는 물 투입 후 바로 얼음물에 식히면 잘 벗겨짐' },
-  { id: 'salad',     label: '🥗 반숙 샐러드 토핑',   emoji: '🥗',
-    donenessId: 'flowing', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'salad',     label: '반숙 샐러드 토핑',   donenessId: 'flowing', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '6분 30초가 가장 예쁨. 자르면 반쯤 흐르는 노른자' },
-  { id: 'baeksuk',   label: '🐔 백숙용 한 알',       emoji: '🐔',
-    donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'baeksuk',   label: '백숙용 한 알',       donenessId: 'extra', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '백숙 위에 올리는 단단한 완숙. 14분 권장 — 오래 삶는 만큼 끝나자마자 얼음물에 식혀야 노른자 테두리가 회녹색으로 변하지 않음' },
-  { id: 'daily',     label: '🥚 데일리 한 알',       emoji: '🥚',
-    donenessId: 'soft', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
+  { id: 'daily',     label: '데일리 한 알',       donenessId: 'soft', sizeId: 'teuk', tempId: 'room', methodId: 'boil',
     tip: '아침 한 알 — 흰자 다 익고 노른자 약간 흐름. 6분이 가장 무난' },
 ]
 
@@ -244,7 +232,6 @@ export const fmtSec = (sec: number): string => {
 /* ─── 트러블슈팅 ─── */
 export interface Troubleshoot {
   id: string
-  emoji: string
   title: string
   problem: string
   solution: string[]
@@ -253,7 +240,6 @@ export interface Troubleshoot {
 export const TROUBLESHOOTS: Troubleshoot[] = [
   {
     id: 'peel',
-    emoji: '🥚',
     title: '껍질이 안 벗겨질 때',
     problem: '계란을 까는데 흰자 째로 뜯어집니다.',
     solution: [
@@ -265,7 +251,6 @@ export const TROUBLESHOOTS: Troubleshoot[] = [
   },
   {
     id: 'green',
-    emoji: '💚',
     title: '노른자 회녹색 변색',
     problem: '노른자 표면이 회색-녹색으로 변했어요.',
     solution: [
@@ -277,7 +262,6 @@ export const TROUBLESHOOTS: Troubleshoot[] = [
   },
   {
     id: 'crack',
-    emoji: '⚠️',
     title: '갈라짐 방지',
     problem: '삶다가 계란이 갈라져 흰자가 새어 나옵니다.',
     solution: [
@@ -289,7 +273,6 @@ export const TROUBLESHOOTS: Troubleshoot[] = [
   },
   {
     id: 'center',
-    emoji: '🎯',
     title: '노른자 한쪽으로 치우침',
     problem: '잘랐을 때 노른자가 가장자리에 붙어있어요.',
     solution: [

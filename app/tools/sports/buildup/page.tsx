@@ -353,32 +353,26 @@ export default function BuildupPage() {
       <h2 style={sectionTitle}>함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/sports/race-predictor" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏅</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>마라톤 기록 예측</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>VDOT·환경 보정·역산</div>
         </Link>
         <Link href="/tools/sports/interval-training" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏃‍♂️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>인터벌 훈련 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>16주 스케줄·인터벌 페이스</div>
         </Link>
         <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏃</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>페이스↔시간 변환</div>
         </Link>
         <Link href="/tools/sports/one-rm" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏋️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>1RM 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>러너 근력 보강</div>
         </Link>
         <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔥</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>훈련일 칼로리</div>
         </Link>
         <Link href="/tools/date/dday" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>📅</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>D-day 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>대회 일정 추적</div>
         </Link>

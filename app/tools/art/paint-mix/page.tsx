@@ -294,17 +294,16 @@ export default function PaintMixPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/art/color', icon: '🎨', name: '색상 코드 변환기', desc: 'HEX·RGB·HSL·OKLCH·WCAG 대비비' },
-          { href: '/tools/art/golden-ratio', icon: '🌀', name: '황금 비율 계산기', desc: 'φ = 1.618 디자인 비율' },
-          { href: '/tools/unit/converter', icon: '📐', name: '단위 변환기', desc: 'ml·g·큰술·당도·농도 환산' },
-          { href: '/tools/art/gradient-generator', icon: '🌈', name: '그라디언트 생성기', desc: 'CSS·OKLCH 보간 그라디언트' },
+          { href: '/tools/art/color', name: '색상 코드 변환기', desc: 'HEX·RGB·HSL·OKLCH·WCAG 대비비' },
+          { href: '/tools/art/golden-ratio', name: '황금 비율 계산기', desc: 'φ = 1.618 디자인 비율' },
+          { href: '/tools/unit/converter', name: '단위 변환기', desc: 'ml·g·큰술·당도·농도 환산' },
+          { href: '/tools/art/gradient-generator', name: '그라디언트 생성기', desc: 'CSS·OKLCH 보간 그라디언트' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
               <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

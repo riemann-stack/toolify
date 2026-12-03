@@ -46,7 +46,6 @@ type VariantId = 'standard' | 'random-host' | 'evil-monty'
 
 type VariantInfo = {
   id: VariantId
-  emoji: string
   name: string
   desc: string
   switchTheory: number  // 0~1
@@ -54,13 +53,13 @@ type VariantInfo = {
 }
 
 const VARIANTS: VariantInfo[] = [
-  { id: 'standard', emoji: '🟢', name: '표준 몬티홀',
+  { id: 'standard', name: '표준 몬티홀',
     desc: '진행자가 자동차 위치를 알고 의도적으로 염소 문을 공개. 본 문제.',
     switchTheory: 2/3, stayTheory: 1/3 },
-  { id: 'random-host', emoji: '🟡', name: '무작위 공개 (= 몬티 폴)',
+  { id: 'random-host', name: '무작위 공개 (= 몬티 폴)',
     desc: '진행자가 위치를 모르고 아무 문이나 엶 — 또는 우연히 염소가 열림(‘몬티 폴’). 자동차가 나오면 무효. 두 이야기 모두 수학적으로 같은 50:50.',
     switchTheory: 1/2, stayTheory: 1/2 },
-  { id: 'evil-monty', emoji: '🔴', name: '악마 몬티',
+  { id: 'evil-monty', name: '악마 몬티',
     desc: '진행자가 참가자가 자동차를 골랐을 때만 염소 공개. 함정 → 바꾸면 100% 패배.',
     switchTheory: 0, stayTheory: 1 },
 ]
@@ -196,7 +195,7 @@ function PlayTab() {
         <p className={styles.guideStep}>
           {phase === 'choose'  && '① 자동차는 문 중 하나 뒤에 있습니다. 문을 고르세요.'}
           {phase === 'decide'  && `② 사회자가 문 ${openedDoor! + 1}을 열었습니다. 염소가 있네요! 선택을 바꾸시겠습니까?`}
-          {phase === 'reveal'  && (won ? '🎉 자동차 당첨!' : '😅 염소네요...')}
+          {phase === 'reveal'  && (won ? '자동차 당첨!' : '염소네요...')}
         </p>
       </div>
 
@@ -248,10 +247,10 @@ function PlayTab() {
       {phase === 'decide' && (
         <div className={styles.decideRow}>
           <button type="button" className={styles.decideSwitch} onClick={() => decide('switch')}>
-            🔄 바꾸기
+            바꾸기
           </button>
           <button type="button" className={styles.decideStay} onClick={() => decide('stay')}>
-            🎯 유지하기
+            유지하기
           </button>
         </div>
       )}
@@ -260,7 +259,7 @@ function PlayTab() {
       {phase === 'reveal' && (
         <div className={`${styles.resultCard} ${won ? styles.resultWin : styles.resultLose}`}>
           <p className={styles.resultTitle}>
-            {won ? '🎉 자동차 당첨!' : '😅 염소네요...'}
+            {won ? '자동차 당첨!' : '염소네요...'}
           </p>
           <p className={styles.resultSub}>
             선택 전략: <strong>{usedStrategy === 'switch' ? '바꾸기' : '유지'} 전략</strong>
@@ -281,7 +280,7 @@ function PlayTab() {
           </div>
           <div className={styles.statsGrid}>
             <StatsRow
-              label="🔄 바꾸기 전략"
+              label="바꾸기 전략"
               win={stats.switchWin}
               lose={stats.switchLose}
               rate={switchRate}
@@ -289,7 +288,7 @@ function PlayTab() {
               theory={66.7}
             />
             <StatsRow
-              label="🎯 유지 전략"
+              label="유지 전략"
               win={stats.stayWin}
               lose={stats.stayLose}
               rate={stayRate}
@@ -460,7 +459,7 @@ function SimTab() {
               className={`${styles.variantCard} ${variant === v.id ? styles.variantCardActive : ''}`}
               onClick={() => changeVariant(v.id)} disabled={running}>
               <div className={styles.variantHead}>
-                <span>{v.emoji} {v.name}</span>
+                <span>{v.name}</span>
                 <span className={styles.variantTheory}>
                   바꾸기 {(v.switchTheory * 100).toFixed(0)}%
                 </span>
@@ -510,11 +509,11 @@ function SimTab() {
         <p className={styles.fieldLabel}>실행 속도</p>
         <div className={styles.segRow}>
           <button type="button" aria-pressed={speed === 'slow'} className={`${styles.segBtn} ${speed === 'slow' ? styles.segBtnActive : ''}`}
-            onClick={() => setSpeed('slow')} disabled={running}>🐢 천천히</button>
+            onClick={() => setSpeed('slow')} disabled={running}>천천히</button>
           <button type="button" aria-pressed={speed === 'normal'} className={`${styles.segBtn} ${speed === 'normal' ? styles.segBtnActive : ''}`}
-            onClick={() => setSpeed('normal')} disabled={running}>🚶 보통</button>
+            onClick={() => setSpeed('normal')} disabled={running}>보통</button>
           <button type="button" aria-pressed={speed === 'fast'} className={`${styles.segBtn} ${speed === 'fast' ? styles.segBtnActive : ''}`}
-            onClick={() => setSpeed('fast')} disabled={running}>⚡ 빠르게</button>
+            onClick={() => setSpeed('fast')} disabled={running}>빠르게</button>
         </div>
       </div>
 
@@ -522,7 +521,7 @@ function SimTab() {
       <button type="button" className={styles.runBtn}
         onClick={running ? stop : runSim}
         disabled={false}>
-        {running ? `⏹ 중단 (${progress.toLocaleString()}/${n.toLocaleString()})` : `▶ 시뮬레이션 시작`}
+        {running ? `■ 중단 (${progress.toLocaleString()}/${n.toLocaleString()})` : `▶ 시뮬레이션 시작`}
       </button>
 
       {/* 진행 바 */}
@@ -537,7 +536,7 @@ function SimTab() {
         <>
           <div className={styles.simResultRow} role="status" aria-live="polite">
             <ResultCard
-              label="🔄 바꾸기 전략"
+              label="바꾸기 전략"
               wins={result.switchWin}
               losses={validN - result.switchWin}
               rate={switchRate}
@@ -545,7 +544,7 @@ function SimTab() {
               color="var(--accent)"
             />
             <ResultCard
-              label="🎯 유지 전략"
+              label="유지 전략"
               wins={result.stayWin}
               losses={validN - result.stayWin}
               rate={stayRate}
@@ -556,13 +555,13 @@ function SimTab() {
 
           {result.stopped && (
             <p className={styles.interpret} style={{ background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.3)' }}>
-              ⏹ {result.n.toLocaleString()}회 목표 중 <strong>{result.attempted.toLocaleString()}회 진행 후 중단</strong>했습니다. 아래 결과는 실제 진행한 시행 기준입니다.
+              ■ {result.n.toLocaleString()}회 목표 중 <strong>{result.attempted.toLocaleString()}회 진행 후 중단</strong>했습니다. 아래 결과는 실제 진행한 시행 기준입니다.
             </p>
           )}
 
           {result.attempted > result.validTrials && (
             <p className={styles.interpret} style={{ background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.3)' }}>
-              ⚠️ 변형 규칙으로 인해 진행한 {result.attempted.toLocaleString()}회 중 <strong>{(result.attempted - result.validTrials).toLocaleString()}회는 무효</strong> 처리됨 (예: 진행자가 자동차를 우연히 공개). 유효 시행 {validN.toLocaleString()}회 기준 결과.
+              변형 규칙으로 인해 진행한 {result.attempted.toLocaleString()}회 중 <strong>{(result.attempted - result.validTrials).toLocaleString()}회는 무효</strong> 처리됨 (예: 진행자가 자동차를 우연히 공개). 유효 시행 {validN.toLocaleString()}회 기준 결과.
             </p>
           )}
 
@@ -612,10 +611,10 @@ function SimTab() {
           {/* 해석 — 실제 유효 시행 수(validN) 기준 */}
           <div className={styles.interpret}>
             {validN >= 1000
-              ? `✅ 대수의 법칙이 확인됐습니다! 유효 시행 ${validN.toLocaleString()}회 기준으로 이론값(${result.switchTheory.toFixed(1)}% / ${result.stayTheory.toFixed(1)}%)에 가깝게 수렴했습니다.`
+              ? `✓ 대수의 법칙이 확인됐습니다! 유효 시행 ${validN.toLocaleString()}회 기준으로 이론값(${result.switchTheory.toFixed(1)}% / ${result.stayTheory.toFixed(1)}%)에 가깝게 수렴했습니다.`
               : validN >= 100
-                ? `📊 유효 시행 ${validN.toLocaleString()}회입니다. 1,000회 이상으로 늘리면 이론값에 훨씬 가깝게 수렴합니다.`
-                : `⚠️ 유효 시행 ${validN.toLocaleString()}회로 적어 편차가 클 수 있습니다. 1,000회 이상 실행해 보세요.`}
+                ? `유효 시행 ${validN.toLocaleString()}회입니다. 1,000회 이상으로 늘리면 이론값에 훨씬 가깝게 수렴합니다.`
+                : `유효 시행 ${validN.toLocaleString()}회로 적어 편차가 클 수 있습니다. 1,000회 이상 실행해 보세요.`}
           </div>
 
           {/* 공유 */}
@@ -883,7 +882,7 @@ function HundredDoors() {
             className={`${styles.hundredCell} ${isPicked ? styles.hundredPick : ''} ${isSwitch ? styles.hundredSwitch : ''} ${isGoat ? styles.hundredGoat : ''}`}
             title={isPicked ? '당신의 선택' : isSwitch ? '남은 문 (바꾸시겠습니까?)' : '사회자가 연 문'}
           >
-            {isPicked ? '❓' : isSwitch ? '❓' : '🐐'}
+            {isPicked || isSwitch ? '?' : '🐐'}
           </span>
         )
       })}

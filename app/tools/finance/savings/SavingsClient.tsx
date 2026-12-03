@@ -217,7 +217,7 @@ export default function SavingsClient() {
               </div>
             </div>
             <p className={s.helpText}>
-              💡 권장 저축률: <strong className={s.cellAccent}>{ageMeta.rateMin}~{ageMeta.rateMax}%</strong> — {ageMeta.desc}
+              권장 저축률: <strong className={s.cellAccent}>{ageMeta.rateMin}~{ageMeta.rateMax}%</strong> — {ageMeta.desc}
             </p>
           </div>
 
@@ -257,7 +257,7 @@ export default function SavingsClient() {
               {FIXED_ITEMS.map((e) => (
                 <div key={e.id} className={s.expenseItem}>
                   <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
-                    {e.emoji} <strong>{e.label}</strong>
+                    <strong>{e.label}</strong>
                     <span className={s.expenseDesc}>{e.desc}</span>
                   </label>
                   <input
@@ -283,7 +283,7 @@ export default function SavingsClient() {
               {VAR_ITEMS.map((e) => (
                 <div key={e.id} className={s.expenseItem}>
                   <label className={s.expenseLabel} htmlFor={`savings-exp-${e.id}`}>
-                    {e.emoji} <strong>{e.label}</strong>
+                    <strong>{e.label}</strong>
                     <span className={s.expenseDesc}>{e.desc}</span>
                   </label>
                   <input
@@ -307,7 +307,7 @@ export default function SavingsClient() {
             <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLabel}>{isDeficit ? '월 수지 진단 (적자)' : '저축 가능액 진단'}</p>
               <p className={s.heroValue} style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>
-                {isDeficit ? '⚠️' : grade.emoji} <strong>{isDeficit ? '적자 ' : ''}<RollingNumber value={fmtMan(Math.abs(savings))} /></strong>
+                <strong>{isDeficit ? '적자 ' : ''}<RollingNumber value={fmtMan(Math.abs(savings))} /></strong>
               </p>
               <p className={s.heroSub}>
                 저축률 <strong style={{ color: isDeficit ? 'var(--red-600)' : grade.color }}>{savingsRate.toFixed(1)}%</strong>
@@ -367,7 +367,7 @@ export default function SavingsClient() {
               </tbody>
             </table>
             <div className={s.tipBox}>
-              💬 <strong>{grade.grade}등급 · {grade.label}</strong> — {grade.desc}
+              <strong>{grade.grade}등급 · {grade.label}</strong> — {grade.desc}
             </div>
           </div>
 
@@ -426,7 +426,7 @@ export default function SavingsClient() {
             </div>
             {jarTotal !== 100 && (
               <p className={s.helpText} style={{ color: 'var(--amber-600)' }}>
-                ⚠️ 본인 입력 합계가 {jarTotal.toFixed(0)}% — 100%가 되도록 조정해 주세요.
+                본인 입력 합계가 {jarTotal.toFixed(0)}% — 100%가 되도록 조정해 주세요.
               </p>
             )}
           </div>
@@ -443,7 +443,6 @@ export default function SavingsClient() {
                 return (
                   <div key={j.id} className={s.jarCard} style={{ borderLeftColor: j.color }}>
                     <p className={s.jarHead}>
-                      <span className={s.jarEmoji}>{j.emoji}</span>
                       <strong>{j.label}</strong>
                     </p>
                     <p className={s.jarDesc}>{j.desc}</p>
@@ -500,7 +499,7 @@ export default function SavingsClient() {
                   }}
                   type="button"
                 >
-                  {g.emoji} {g.label}
+                  {g.label}
                 </button>
               ))}
             </div>
@@ -571,7 +570,7 @@ export default function SavingsClient() {
             <p className={s.heroSub}>
               총 적립 {fmtMan(monthlyNeeded * goalMonths)} + 이자 {fmtMan(goalMan - monthlyNeeded * goalMonths)}
               {' · '}현재 저축액 대비 <strong style={{ color: monthlyNeeded <= savings ? 'var(--accent)' : 'var(--pink-600)' }}>
-                {monthlyNeeded <= savings ? '✅ 달성 가능' : `❌ ${fmt(monthlyNeeded - savings, 1)} 만원 부족`}
+                {monthlyNeeded <= savings ? '✓ 달성 가능' : `✕ ${fmt(monthlyNeeded - savings, 1)} 만원 부족`}
               </strong>
             </p>
           </div>
@@ -631,7 +630,6 @@ export default function SavingsClient() {
                 return (
                   <div key={p.id} className={s.taxCard} style={{ borderTopColor: p.color }}>
                     <p className={s.taxHead}>
-                      <span className={s.taxEmoji}>{p.emoji}</span>
                       <strong>{p.label}</strong>
                     </p>
                     <p className={s.taxQualify}><strong>자격</strong>: {p.qualify}</p>
@@ -640,16 +638,16 @@ export default function SavingsClient() {
                       <span>연 {p.yearlyMaxMan}만원</span>
                       <span>{p.durationYears}년</span>
                     </div>
-                    <p className={s.taxBenefit}>💰 {p.taxBenefitDesc}</p>
+                    <p className={s.taxBenefit}>{p.taxBenefitDesc}</p>
                     <div className={s.taxProsCons}>
                       <div>
-                        <p className={s.taxProsLabel}>✅ 장점</p>
+                        <p className={s.taxProsLabel}>✓ 장점</p>
                         <ul>
                           {p.pros.map((pr, i) => <li key={i}>{pr}</li>)}
                         </ul>
                       </div>
                       <div>
-                        <p className={s.taxConsLabel}>⚠️ 단점</p>
+                        <p className={s.taxConsLabel}>단점</p>
                         <ul>
                           {p.cons.map((c, i) => <li key={i}>{c}</li>)}
                         </ul>
@@ -659,13 +657,13 @@ export default function SavingsClient() {
                       <strong>추천 대상</strong>: {p.recommendFor}
                     </p>
                     {youthConditional && (
-                      <p className={s.taxWarn}>⚠️ 청년미래적금은 만 19~34세 — 30대는 만 34세 이하만 가입 가능 (35세부터 제외)</p>
+                      <p className={s.taxWarn}>청년미래적금은 만 19~34세 — 30대는 만 34세 이하만 가입 가능 (35세부터 제외)</p>
                     )}
                     {youthIneligible && (
-                      <p className={s.taxWarn}>⚠️ 청년미래적금은 만 19~34세만 가입 가능 — 본인 연령대 부적합</p>
+                      <p className={s.taxWarn}>청년미래적금은 만 19~34세만 가입 가능 — 본인 연령대 부적합</p>
                     )}
                     {isLegacy && (
-                      <p className={s.taxWarn}>⚠️ 신규 가입은 2025년 12월에 끝났습니다. 새로 시작한다면 청년미래적금을 확인하세요.</p>
+                      <p className={s.taxWarn}>신규 가입은 2025년 12월에 끝났습니다. 새로 시작한다면 청년미래적금을 확인하세요.</p>
                     )}
                   </div>
                 )
@@ -686,12 +684,12 @@ export default function SavingsClient() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>🌱 청년미래적금</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>3년</td><td className={`${s.cellMono} ${s.cellAccent}`}>정부기여금 6~12% 매칭</td></tr>
-                  <tr><td>💼 ISA</td><td className={s.cellMono}>2,000만원</td><td className={s.cellMono}>3년+</td><td className={`${s.cellMono} ${s.cellAccent}`}>200만원 비과세</td></tr>
-                  <tr><td>🏦 연금저축</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 99만원 환급</td></tr>
-                  <tr><td>📊 IRP</td><td className={s.cellMono}>900만원 (저축 합산)</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
-                  <tr><td>🏠 주택청약</td><td className={s.cellMono}>300만원</td><td className={s.cellMono}>장기</td><td className={`${s.cellMono} ${s.cellAccent}`}>120만원 소득공제</td></tr>
-                  <tr><td>🌿 청년도약 (기존 가입자)</td><td className={s.cellMono}>840만원</td><td className={s.cellMono}>5년</td><td className={s.cellMono}>기여금 + 비과세 (신규 가입 종료)</td></tr>
+                  <tr><td>청년미래적금</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>3년</td><td className={`${s.cellMono} ${s.cellAccent}`}>정부기여금 6~12% 매칭</td></tr>
+                  <tr><td>ISA</td><td className={s.cellMono}>2,000만원</td><td className={s.cellMono}>3년+</td><td className={`${s.cellMono} ${s.cellAccent}`}>200만원 비과세</td></tr>
+                  <tr><td>연금저축</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 99만원 환급</td></tr>
+                  <tr><td>IRP</td><td className={s.cellMono}>900만원 (저축 합산)</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
+                  <tr><td>주택청약</td><td className={s.cellMono}>300만원</td><td className={s.cellMono}>장기</td><td className={`${s.cellMono} ${s.cellAccent}`}>120만원 소득공제</td></tr>
+                  <tr><td>청년도약 (기존 가입자)</td><td className={s.cellMono}>840만원</td><td className={s.cellMono}>5년</td><td className={s.cellMono}>기여금 + 비과세 (신규 가입 종료)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -712,7 +710,7 @@ export default function SavingsClient() {
       {/* 저장 안내 + 전체 초기화 */}
       <div className={s.card}>
         <p className={s.helpText} style={{ margin: 0 }}>
-          🔒 입력값(수입·지출·가구·연령·목표·6항아리)은 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 다른 기기·브라우저와 동기화되지 않고, 브라우저 데이터 삭제 시 사라집니다.
+          입력값(수입·지출·가구·연령·목표·6항아리)은 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 다른 기기·브라우저와 동기화되지 않고, 브라우저 데이터 삭제 시 사라집니다.
         </p>
         <button
           type="button"

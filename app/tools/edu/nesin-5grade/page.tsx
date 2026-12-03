@@ -71,12 +71,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/edu/gpa-converter', icon: '🎓', name: '학점(GPA) 환산기', desc: '4.5↔4.0↔영국 등급' },
-  { href: '/tools/edu/review-interval', icon: '🔁', name: '복습 간격 계산기', desc: '망각곡선 복습 주기' },
-  { href: '/tools/edu/cognitive-test', icon: '🧠', name: '인지 능력 테스트', desc: '반응속도·기억력' },
-  { href: '/tools/finance/housing-score', icon: '🏠', name: '청약 가점 계산기', desc: '84점 만점 자동' },
-  { href: '/tools/date/dday', icon: '📅', name: 'D-Day 계산기', desc: '수능·시험 D-Day' },
-  { href: '/tools/life/random', icon: '🎲', name: '랜덤 추첨기', desc: '발표·자리 뽑기' },
+  { href: '/tools/edu/gpa-converter', name: '학점(GPA) 환산기', desc: '4.5↔4.0↔영국 등급' },
+  { href: '/tools/edu/review-interval', name: '복습 간격 계산기', desc: '망각곡선 복습 주기' },
+  { href: '/tools/edu/cognitive-test', name: '인지 능력 테스트', desc: '반응속도·기억력' },
+  { href: '/tools/finance/housing-score', name: '청약 가점 계산기', desc: '84점 만점 자동' },
+  { href: '/tools/date/dday', name: 'D-Day 계산기', desc: '수능·시험 D-Day' },
+  { href: '/tools/life/random', name: '랜덤 추첨기', desc: '발표·자리 뽑기' },
 ]
 
 export default function Nesin5GradePage() {
@@ -265,7 +265,6 @@ export default function Nesin5GradePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

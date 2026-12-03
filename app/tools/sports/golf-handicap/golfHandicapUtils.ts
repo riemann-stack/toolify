@@ -8,20 +8,20 @@ export type TeeColor = 'black' | 'white' | 'yellow' | 'red' | 'custom'
 export type Weather  = 'sunny' | 'cloudy' | 'rainy' | 'windy' | 'cold' | ''
 
 export const TEE_LABEL: Record<TeeColor, string> = {
-  black:  '⚫ 블랙',
-  white:  '⚪ 화이트',
-  yellow: '🟡 옐로',
-  red:    '🔴 레드',
-  custom: '🎨 커스텀',
+  black:  '블랙',
+  white:  '화이트',
+  yellow: '옐로',
+  red:    '레드',
+  custom: '커스텀',
 }
 
 export const WEATHER_LABEL: Record<Weather, string> = {
   '':       '—',
-  sunny:    '☀️ 맑음',
-  cloudy:   '☁️ 흐림',
-  rainy:    '🌧️ 비',
-  windy:    '💨 바람',
-  cold:     '❄️ 추움',
+  sunny:    '맑음',
+  cloudy:   '흐림',
+  rainy:    '비',
+  windy:    '바람',
+  cold:     '추움',
 }
 
 export type RoundRecord = {

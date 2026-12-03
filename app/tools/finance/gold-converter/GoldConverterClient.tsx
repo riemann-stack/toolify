@@ -184,7 +184,6 @@ function ConvertTab({ weight, unit, karat, setWeight, setUnit, setKarat, grams }
           {SCENARIOS.map((s) => (
             <button key={s.id} className={styles.scenarioCard}
               onClick={() => applyScenario(s.id)}>
-              <span className={styles.scenarioEmoji}>{s.emoji}</span>
               <div>
                 <p className={styles.scenarioLabel}>{s.label}</p>
                 <p className={styles.scenarioDesc}>{s.desc}</p>
@@ -200,7 +199,7 @@ function ConvertTab({ weight, unit, karat, setWeight, setUnit, setKarat, grams }
         >
           <option value="">— 시나리오 선택 —</option>
           {SCENARIOS.map((s) => (
-            <option key={s.id} value={s.id}>{s.emoji} {s.label} · {s.desc}</option>
+            <option key={s.id} value={s.id}>{s.label} · {s.desc}</option>
           ))}
         </select>
       </section>
@@ -377,7 +376,6 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
               aria-pressed={price.productType === pt}
               className={`${styles.productBtn} ${price.productType === pt ? styles.productBtnActive : ''}`}
               onClick={() => setProduct(pt)}>
-              <span>{PRODUCT_DEFAULTS[pt].emoji}</span>
               {PRODUCT_DEFAULTS[pt].label}
             </button>
           ))}
@@ -489,7 +487,7 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
         </div>
 
         <div className={styles.spreadInfo}>
-          <p>💡 <strong>매수→매도 손실:</strong> {fmtKRW(result.spreadLoss)} ({(result.spreadLoss / Math.max(1, result.buyCost) * 100).toFixed(1)}%)</p>
+          <p><strong>매수→매도 손실:</strong> {fmtKRW(result.spreadLoss)} ({(result.spreadLoss / Math.max(1, result.buyCost) * 100).toFixed(1)}%)</p>
           <p className={styles.note}>
             {isBar
               ? `골드바를 사서 바로 팔면 부가세 10% + 스프레드 + 수수료로 약 ${Math.round(((result.spreadLoss) / Math.max(1, result.buyCost)) * 100)}% 손실. 단기 거래는 KRX 금현물 권장.`
@@ -550,7 +548,7 @@ function PriceTab({ weight, unit, karat, grams, price, setPrice, assets, setAsse
           </div>
         </div>
         <p className={styles.note}>
-          {premium.premiumPercent > 5 && '⚠️ 코리아 프리미엄 5% 초과 — 국내 매수 시 비싸게 사는 셈. 환율·국제 시세 모니터링 필요.'}
+          {premium.premiumPercent > 5 && '코리아 프리미엄 5% 초과 — 국내 매수 시 비싸게 사는 셈. 환율·국제 시세 모니터링 필요.'}
           {premium.premiumPercent <= 5 && premium.premiumPercent >= -5 && '국제 시세와 큰 차이 없음 (정상 범위).'}
           {premium.premiumPercent < -5 && '국내가 국제 대비 저렴 — 매수 유리 시점 가능성.'}
         </p>
@@ -626,7 +624,6 @@ function GuideTab() {
           {[
             {
               title: 'KRX 금현물',
-              emoji: '📊',
               color: 'var(--emerald-600)',
               recommend: '단기·중기 투자',
               vat: '면제 ✓',
@@ -638,7 +635,6 @@ function GuideTab() {
             },
             {
               title: '골드바',
-              emoji: '🪙',
               color: 'var(--yellow-700)',
               recommend: '선물·증여·실물 보유',
               vat: '10% 부담 ✗',
@@ -650,7 +646,6 @@ function GuideTab() {
             },
             {
               title: '금통장 (KB·신한 등)',
-              emoji: '💳',
               color: 'var(--cyan-600)',
               recommend: '소액 적립·환금성',
               vat: '면제 ✓',
@@ -663,7 +658,6 @@ function GuideTab() {
           ].map((item) => (
             <div key={item.title} className={styles.compareCard} style={{ ['--c-color' as string]: item.color }}>
               <div className={styles.compareHead}>
-                <span className={styles.compareEmoji}>{item.emoji}</span>
                 <span className={styles.compareTitle}>{item.title}</span>
               </div>
               <div className={styles.compareRows}>
@@ -719,7 +713,7 @@ function GuideTab() {
           </div>
         </div>
         <p className={styles.note}>
-          ⚠️ 골드바 단기 매매 (몇 개월 내) 시 부가세 + 스프레드로 약 15~20% 손실 가능. 장기 보유 또는 KRX 금현물 권장.
+          골드바 단기 매매 (몇 개월 내) 시 부가세 + 스프레드로 약 15~20% 손실 가능. 장기 보유 또는 KRX 금현물 권장.
         </p>
       </section>
 

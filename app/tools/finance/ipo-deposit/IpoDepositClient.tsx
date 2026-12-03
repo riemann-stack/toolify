@@ -148,19 +148,19 @@ export default function IpoDepositClient() {
     if (!depositResult) return ''
     const r = depositResult
     return [
-      `# 💰 공모주 청약 시뮬레이션`,
+      `# 공모주 청약 시뮬레이션`,
       `공모가: ${fmtKrw(numPrice)}원`,
       `비례경쟁률: ${numComp}:1`,
       `증거금률: ${(numRatio * 100).toFixed(0)}%`,
-      `🎯 목표 비례 배정: ${numTarget}주`,
+      `목표 비례 배정: ${numTarget}주`,
       ``,
-      `## 📊 필요 사항`,
+      `## 필요 사항`,
       `- 청약 주수: ${r.actualSubscribe.toLocaleString()}주 (단위 ${autoUnitForDeposit})`,
       `- 청약금액: ${fmtKrw(r.subscribeAmount)}원`,
       `- 필요 증거금: ${fmtKrw(r.depositRequired)}원 (${fmtKrwShort(r.depositRequired)})`,
-      r.hitLimit ? `- ⚠️ 청약 한도(${numLimit?.toLocaleString()}주) 초과 → ${r.actualSubscribe.toLocaleString()}주로 잘림` : '',
+      r.hitLimit ? `- 청약 한도(${numLimit?.toLocaleString()}주) 초과 → ${r.actualSubscribe.toLocaleString()}주로 잘림` : '',
       ``,
-      `## 💸 예상 결과`,
+      `## 예상 결과`,
       `- 비례 배정 (5사6입): ${r.proportionalAlloc}주`,
       `- 균등 기대: +${numEven}주 (추첨 보장 X)`,
       `- 총 배정 (예상): ${r.totalAlloc}주`,
@@ -169,7 +169,7 @@ export default function IpoDepositClient() {
         ? `- 추가 납입 (잔금): +${fmtKrw(r.additionalPayment)}원`
         : `- 환불 예상: 약 ${fmtKrw(r.refundEstimate)}원`,
       ``,
-      `⚠️ 본 도구는 일반 가이드. 종목 추천 X · 실제 결과 다를 수 있음.`,
+      `본 도구는 일반 가이드. 종목 추천 X · 실제 결과 다를 수 있음.`,
       `youtil.kr/tools/finance/ipo-deposit`,
     ].filter(Boolean).join('\n')
   }
@@ -292,7 +292,7 @@ export default function IpoDepositClient() {
                 onChange={(e) => setEvenExpected(e.target.value)} />
             </div>
             <div className={s.fieldHint}>
-              ⚠️ 균등배정은 청약 인원이 많으면 추첨 → 0주 가능. 보수 0주 / 낙관 1주 권장.
+              균등배정은 청약 인원이 많으면 추첨 → 0주 가능. 보수 0주 / 낙관 1주 권장.
             </div>
           </div>
 
@@ -335,7 +335,7 @@ export default function IpoDepositClient() {
                   <p className={s.heroSub}>
                     증거금 필요 (정확: {fmtKrw(depositResult.depositRequired)}원)
                     {depositResult.hitLimit && (
-                      <span className={s.heroLimit}> · ⚠️ 청약 한도 도달 — {numLimit?.toLocaleString()}주에서 잘림</span>
+                      <span className={s.heroLimit}> · 청약 한도 도달 — {numLimit?.toLocaleString()}주에서 잘림</span>
                     )}
                   </p>
                 </div>
@@ -364,19 +364,19 @@ export default function IpoDepositClient() {
                 </table>
 
                 <div className={s.feeNote}>
-                  ⚠️ 청약 수수료(보통 1,500~2,000원, 일부 증권사 무료) · 환불 시점·이자 제외. 정확한 수수료는 본인 거래 증권사 안내 확인.
+                  청약 수수료(보통 1,500~2,000원, 일부 증권사 무료) · 환불 시점·이자 제외. 정확한 수수료는 본인 거래 증권사 안내 확인.
                 </div>
               </div>
 
               {depositResult.hitLimit && (
                 <div className={s.dangerCard}>
-                  <strong>🔴 청약 한도 초과</strong>
+                  <strong>청약 한도 초과</strong>
                   <p>이론 청약 주수 {Math.round(depositResult.theoreticalSubscribe).toLocaleString()}주가 한도 {numLimit?.toLocaleString()}주를 초과 → {depositResult.actualSubscribe.toLocaleString()}주로 잘림. 증권사·종목별 한도 확인 필수.</p>
                 </div>
               )}
               {depositResult.belowMinUnit && (
                 <div className={s.cautionCard}>
-                  <strong>⚠️ 1단위 미달</strong>
+                  <strong>1단위 미달</strong>
                   <p>최소 청약단위 {autoUnitForDeposit}주에 미달. 단위 적용 결과로 표시.</p>
                 </div>
               )}
@@ -445,13 +445,13 @@ export default function IpoDepositClient() {
 
               {sharesResult.hitLimit && (
                 <div className={s.dangerCard}>
-                  <strong>🔴 청약 한도 도달</strong>
+                  <strong>청약 한도 도달</strong>
                   <p>증거금이 한도 {numLimit?.toLocaleString()}주 청약을 초과. 실제 청약 가능 주수는 {sharesResult.actualSubscribe.toLocaleString()}주로 제한.</p>
                 </div>
               )}
               {sharesResult.belowMinUnit && (
                 <div className={s.cautionCard}>
-                  <strong>⚠️ 1단위 미달</strong>
+                  <strong>1단위 미달</strong>
                   <p>증거금이 최소 청약단위({autoUnitForShares}주)에 미달. 실제 청약은 0주 또는 단위 적용.</p>
                 </div>
               )}
@@ -494,7 +494,7 @@ export default function IpoDepositClient() {
                   {scenarios.map((row) => (
                     <tr key={row.competition} className={row.hitLimit ? s.rowDanger : ''}>
                       <td className={s.cellAccent}>{row.competition}:1</td>
-                      <td>{row.actualSubscribe.toLocaleString()}주{row.hitLimit && ' ⚠️'}</td>
+                      <td>{row.actualSubscribe.toLocaleString()}주{row.hitLimit && ' (한도)'}</td>
                       <td>{fmtKrwShort(row.depositRequired)}</td>
                       <td>{row.proportionalAlloc}주</td>
                     </tr>
@@ -502,7 +502,7 @@ export default function IpoDepositClient() {
                 </tbody>
               </table>
               <p className={s.scenarioNote}>
-                ⚠️ 비례경쟁률은 청약 마감 1~2시간 전에 급변. 청약 한도 내에서 보수적으로 +30% 여유분 권장. ⚠️ 표시는 한도 초과로 잘린 행.
+                비례경쟁률은 청약 마감 1~2시간 전에 급변. 청약 한도 내에서 보수적으로 +30% 여유분 권장. 표시는 한도 초과로 잘린 행.
               </p>
             </div>
           )}

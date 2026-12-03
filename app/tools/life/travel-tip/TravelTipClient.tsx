@@ -160,10 +160,9 @@ export default function TravelTipClient() {
                   type="button"
                   style={{ borderTopColor: CATEGORY_META[c.category].color }}
                 >
-                  <span className={s.countryFlag}>{c.flag}</span>
                   <span className={s.countryName}>{c.shortName}</span>
                   <span className={s.countryCat} style={{ color: CATEGORY_META[c.category].color }}>
-                    {CATEGORY_META[c.category].emoji} {CATEGORY_META[c.category].label}
+                    {CATEGORY_META[c.category].label}
                   </span>
                 </button>
               ))}
@@ -199,7 +198,7 @@ export default function TravelTipClient() {
                       onClick={() => setServiceId(sv.id)}
                       type="button"
                     >
-                      {sv.emoji} {sv.shortLabel}
+                      {sv.shortLabel}
                     </button>
                   )
                 })}
@@ -216,7 +215,7 @@ export default function TravelTipClient() {
                     onClick={() => setSatisfaction(sat.id)}
                     type="button"
                   >
-                    {sat.emoji} {sat.label}
+                    {sat.label}
                   </button>
                 ))}
               </div>
@@ -289,9 +288,9 @@ export default function TravelTipClient() {
           {/* 결과 — 해당 국가·서비스 데이터가 없으면 0원 대신 안내 */}
           {!country.rates[serviceId] ? (
             <div className={s.warnCard}>
-              <strong>ℹ️ 데이터 없음</strong>
+              <strong>데이터 없음</strong>
               <p>
-                {country.flag} {country.shortName}에는 {service.emoji} {service.label} 팁 기준이 없습니다
+                {country.shortName}에는 {service.label} 팁 기준이 없습니다
                 (이 조합은 팁 관행이 드물거나 정립되지 않음). 위에서 다른 서비스를 선택하세요.
               </p>
             </div>
@@ -301,7 +300,7 @@ export default function TravelTipClient() {
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
               <p className={s.heroLabel}>
-                {country.flag} {country.shortName} · {service.emoji} {service.shortLabel}
+                {country.shortName} · {service.shortLabel}
               </p>
               {/* dir="ltr": 자릿수 칸은 방향 없는 글자로 취급돼 'د.إ'(AED) 뒤에서 '(15%)'와 함께 오른쪽→왼쪽으로 뒤집히지 않게 격리 */}
               <p className={s.heroValue}>
@@ -341,7 +340,7 @@ export default function TravelTipClient() {
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSatisfaction(a.sat.id) } }}
                     style={{ cursor: 'pointer' }}
                   >
-                    <p className={s.satLabel}>{a.sat.emoji} {a.sat.label}</p>
+                    <p className={s.satLabel}>{a.sat.label}</p>
                     <p className={s.satPct}>{a.result.pct ?? 0}%</p>
                     <p className={s.satTip}>{fmtCurrency(a.result.tipAmount, country.currencyUnit, a.result.tipAmount > 100 ? 0 : 2)}</p>
                     <p className={s.satTotal}>총 {fmtCurrency(a.result.total, country.currencyUnit, a.result.total > 100 ? 0 : 0)}</p>
@@ -369,7 +368,7 @@ export default function TravelTipClient() {
               </table>
             </div>
             <div className={s.tipBox}>
-              💡 <strong>{country.shortName} 매너</strong> — {country.manner}
+              <strong>{country.shortName} 매너</strong> — {country.manner}
             </div>
           </div>
           </>
@@ -395,7 +394,7 @@ export default function TravelTipClient() {
               {(Object.keys(CATEGORY_META) as (keyof typeof CATEGORY_META)[]).map((k) => (
                 <span key={k}>
                   <span className={s.legendDot} style={{ background: CATEGORY_META[k].color }}/>
-                  {CATEGORY_META[k].emoji} {CATEGORY_META[k].label}
+                  {CATEGORY_META[k].label}
                 </span>
               ))}
             </div>
@@ -408,19 +407,18 @@ export default function TravelTipClient() {
               return (
                 <div key={c.id} className={s.mannerCard} style={{ borderLeftColor: meta.color }}>
                   <p className={s.mannerHead}>
-                    <span className={s.mannerFlag}>{c.flag}</span>
                     <strong>{c.shortName}</strong>
                     <span className={s.mannerBadge} style={{ background: meta.color, color: '#0D0D0D' }}>
-                      {meta.emoji} {meta.label}
+                      {meta.label}
                     </span>
                   </p>
                   <p className={s.mannerRate}>
-                    🍽️ 식당 <strong>{restRate?.pct ? `${restRate.pct.min}~${restRate.pct.max}%` : '—'}</strong>
+                    식당 <strong>{restRate?.pct ? `${restRate.pct.min}~${restRate.pct.max}%` : '—'}</strong>
                     {c.serviceCharge && ' · Service Charge 자동'}
                   </p>
                   <p className={s.mannerNote}>{c.manner}</p>
                   {c.groupAuto && (
-                    <p className={s.mannerGroup}>👥 단체 {c.groupAuto.size}명+ 자동 {c.groupAuto.pct}%</p>
+                    <p className={s.mannerGroup}>단체 {c.groupAuto.size}명+ 자동 {c.groupAuto.pct}%</p>
                   )}
                 </div>
               )
@@ -443,12 +441,12 @@ export default function TravelTipClient() {
                   onClick={() => setActiveService(sv.id)}
                   type="button"
                 >
-                  {sv.emoji} {sv.shortLabel}
+                  {sv.shortLabel}
                 </button>
               ))}
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
-              {SERVICES.find((s) => s.id === activeService)!.emoji}{' '}
+              {' '}
               <strong>{SERVICES.find((s) => s.id === activeService)!.label}</strong> —{' '}
               {SERVICES.find((s) => s.id === activeService)!.desc}
             </p>
@@ -475,8 +473,8 @@ export default function TravelTipClient() {
                     if (r?.flat) value = `${c.currencyUnit}${r.flat.min}~${r.flat.max} ${r.flat.unit.split('/').slice(1).join('/')}`
                     return (
                       <tr key={c.id}>
-                        <td>{c.flag} {c.shortName}</td>
-                        <td><span style={{ color: meta.color, fontSize: 13, fontWeight: 700 }}>{meta.emoji} {meta.label}</span></td>
+                        <td>{c.shortName}</td>
+                        <td><span style={{ color: meta.color, fontSize: 13, fontWeight: 700 }}>{meta.label}</span></td>
                         <td className={`${s.cellMono} ${s.cellAccent}`}>{value}</td>
                         <td style={{ fontSize: 13, color: 'var(--muted)', maxWidth: 200 }}>{r?.note ?? ''}</td>
                       </tr>
@@ -514,7 +512,6 @@ export default function TravelTipClient() {
                   onClick={() => setScenarioId(sc.id)}
                   type="button"
                 >
-                  <span className={s.scenarioEmoji}>{sc.emoji}</span>
                   <span className={s.scenarioTitle}>{sc.title}</span>
                   <span className={s.scenarioDesc}>{sc.desc}</span>
                 </button>
@@ -523,7 +520,7 @@ export default function TravelTipClient() {
           </div>
 
           <div className={`${s.hero} ui-receipt`} aria-live="polite">
-            <p className={s.heroLabel}>{scenario.emoji} {scenario.title}</p>
+            <p className={s.heroLabel}>{scenario.title}</p>
             <p className={s.heroValue}>
               팁 합계 <strong><RollingNumber value={fmtKrw(scenarioTotal.tipKrw)} /></strong>
             </p>
@@ -547,7 +544,7 @@ export default function TravelTipClient() {
                   onClick={() => setSatisfaction(sat.id)}
                   type="button"
                 >
-                  {sat.emoji} {sat.label}
+                  {sat.label}
                 </button>
               ))}
             </div>
@@ -568,8 +565,8 @@ export default function TravelTipClient() {
                 <tbody>
                   {scenario.items.length === 0 && scenario.autoTipUsdPpPerDay ? (
                     <tr>
-                      <td>🚢 자동 gratuity</td>
-                      <td>🇺🇸 (USD)</td>
+                      <td>자동 gratuity</td>
+                      <td>(USD)</td>
                       <td className={s.cellMono}>{scenario.days}박 · {scenario.defaultPeople}인</td>
                       <td className={s.cellMono}>${scenario.autoTipUsdPpPerDay}/일/인</td>
                     </tr>
@@ -578,8 +575,8 @@ export default function TravelTipClient() {
                     const sv = getService(it.service)
                     return (
                       <tr key={i}>
-                        <td>{sv.emoji} {sv.shortLabel}</td>
-                        <td>{c.flag} {c.shortName}</td>
+                        <td>{sv.shortLabel}</td>
+                        <td>{c.shortName}</td>
                         <td className={s.cellMono}>{(it.perDay ?? 1).toFixed(1)}회/일</td>
                         <td className={s.cellMono}>
                           {it.amount > 0 ? fmtCurrency(it.amount, c.currencyUnit, it.amount > 100 ? 0 : 2) : '정액 팁'}
@@ -597,7 +594,7 @@ export default function TravelTipClient() {
 
           {scenario.id === 'jp_family' && (
             <div className={s.warnCardStrong}>
-              <strong>🇯🇵 일본 — 팁 X 대신 답례 문화</strong>
+              <strong>일본 — 팁 X 대신 답례 문화</strong>
               <p>
                 일본은 팁 문화가 없습니다. 료칸이나 좋은 서비스에 감사를 표하고 싶다면:<br />
                 • 작은 봉투(ぽち袋)에 ¥1,000~3,000<br />
@@ -610,7 +607,7 @@ export default function TravelTipClient() {
 
           {scenario.id === 'cruise' && (
             <div className={s.warnCard}>
-              <strong>🚢 크루즈 자동 팁</strong>
+              <strong>크루즈 자동 팁</strong>
               <p>
                 대부분의 크루즈는 1인당 <strong>$15~20/일</strong>의 팁이 자동 청구됩니다 (Gratuity).<br />
                 7박 = 1인 약 $100~140, 2인 $200~280.<br />

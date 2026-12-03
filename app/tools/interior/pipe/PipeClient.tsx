@@ -262,7 +262,7 @@ export default function PipeClient() {
           </div>
 
           <div className={s.warnCard}>
-            <strong>⚠️ 주의 — 호칭 ≠ 외경</strong>
+            <strong>주의 — 호칭 ≠ 외경</strong>
             <p>
               {size}는 <strong style={{ color: 'var(--amber-600)' }}>모든 재질에서 같은 호칭</strong>이지만,
               실제 외경은 재질별로 <strong>{size} 기준 최대 {fmt(odSpread, 1)}mm까지 차이</strong>가 납니다
@@ -355,7 +355,7 @@ export default function PipeClient() {
           </div>
 
           <div className={s.warnCard}>
-            <strong>🚨 같은 {size}지만 외경이 모두 다릅니다</strong>
+            <strong>같은 {size}지만 외경이 모두 다릅니다</strong>
             <p>
               호칭은 &quot;그 정도 사이즈&quot;를 묶은 분류 이름일 뿐이며, 실제 외경은 재질·표준별로 모두 다릅니다.
               <br />→ 부속(엘보·티·소켓) 교차 사용 불가
@@ -505,7 +505,7 @@ export default function PipeClient() {
             </div>
             {velExceeded && (
               <p className={s.helpText} style={{ marginTop: 4, color: 'var(--warning)' }}>
-                ⚠️ 유속은 최대 {VEL_MAX} m/s까지만 계산합니다 (배관 실무 상한). 입력값 {fmt(rawV, 0)} → {VEL_MAX} m/s로 제한해 표시합니다.
+                유속은 최대 {VEL_MAX} m/s까지만 계산합니다 (배관 실무 상한). 입력값 {fmt(rawV, 0)} → {VEL_MAX} m/s로 제한해 표시합니다.
               </p>
             )}
           </div>
@@ -536,7 +536,7 @@ export default function PipeClient() {
                 <tbody>
                   {FLOW_GUIDES.map((g) => (
                     <tr key={g.use}>
-                      <td>{g.emoji} {g.use}</td>
+                      <td>{g.use}</td>
                       <td className={s.cellMono}>
                         {g.min === 0 ? `최대 ${g.max}` : `${g.min} ~ ${g.max}`}
                       </td>
@@ -593,7 +593,7 @@ export default function PipeClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/interior/screw" className={s.crossLink}>
-        🔩 나사 규격 계산기 → 배관 부속 나사(PT) 사이즈는 여기로
+        나사 규격 계산기 → 배관 부속 나사(PT) 사이즈는 여기로
       </Link>
     </div>
   )

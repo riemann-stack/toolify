@@ -190,7 +190,7 @@ export default function HyroxClient() {
               </div>
             </div>
             {STATIONS.some(st => (stationSec[st.id] || 0) <= 0) && (
-              <p className={s.zeroWarn} role="status">⚠️ 시간이 0초인 스테이션이 있어 예상 완주 시간이 실제보다 짧게 계산됩니다.</p>
+              <p className={s.zeroWarn} role="status">시간이 0초인 스테이션이 있어 예상 완주 시간이 실제보다 짧게 계산됩니다.</p>
             )}
           </div>
         </>

@@ -157,7 +157,6 @@ export function matchIsoVg(cst40: number): IsoVg | null {
 
 // ─── 일상 유체 점도 (참고) ──────────────────────────────────
 export interface FluidRef {
-  emoji: string
   name: string
   cp: string           // 절대점도 표기
   temp?: string
@@ -165,17 +164,17 @@ export interface FluidRef {
 }
 
 export const FLUID_REFS: FluidRef[] = [
-  { emoji: '💨', name: '공기',              cp: '0.018 cP',   temp: '@20°C' },
-  { emoji: '💧', name: '물',                cp: '1.0 cP',     temp: '@20°C', note: '점도 기준' },
-  { emoji: '🥛', name: '우유',              cp: '2~3 cP',     temp: '@20°C' },
-  { emoji: '🩸', name: '혈액',              cp: '3~4 cP',     temp: '@37°C' },
-  { emoji: '🫒', name: '식용유 (올리브유)',  cp: '~80 cP',    temp: '@20°C' },
-  { emoji: '🛢️', name: 'SAE 30 모터오일',  cp: '~250 cP',   temp: '@20°C', note: '~9.5 cSt @100°C' },
-  { emoji: '🧴', name: '글리세린',          cp: '~1,400 cP', temp: '@20°C' },
-  { emoji: '🍯', name: '꿀',                cp: '~10,000 cP', temp: '@20°C' },
-  { emoji: '🥫', name: '케첩',              cp: '~50,000 cP', note: '비뉴턴 유체' },
-  { emoji: '🥜', name: '땅콩버터',           cp: '~250,000 cP', note: '비뉴턴 유체' },
-  { emoji: '🍡', name: 'Bitumen (역청)',     cp: '~10⁸ cP', temp: '실온', note: '도로 아스팔트 기준 — 피치 드롭 실험의 피치는 ~2.3×10¹¹ cP' },
+  { name: '공기',              cp: '0.018 cP',   temp: '@20°C' },
+  { name: '물',                cp: '1.0 cP',     temp: '@20°C', note: '점도 기준' },
+  { name: '우유',              cp: '2~3 cP',     temp: '@20°C' },
+  { name: '혈액',              cp: '3~4 cP',     temp: '@37°C' },
+  { name: '식용유 (올리브유)',  cp: '~80 cP',    temp: '@20°C' },
+  { name: 'SAE 30 모터오일',  cp: '~250 cP',   temp: '@20°C', note: '~9.5 cSt @100°C' },
+  { name: '글리세린',          cp: '~1,400 cP', temp: '@20°C' },
+  { name: '꿀',                cp: '~10,000 cP', temp: '@20°C' },
+  { name: '케첩',              cp: '~50,000 cP', note: '비뉴턴 유체' },
+  { name: '땅콩버터',           cp: '~250,000 cP', note: '비뉴턴 유체' },
+  { name: 'Bitumen (역청)',     cp: '~10⁸ cP', temp: '실온', note: '도로 아스팔트 기준 — 피치 드롭 실험의 피치는 ~2.3×10¹¹ cP' },
 ]
 
 // ─── 자동차 오일 가이드 ────────────────────────────────────

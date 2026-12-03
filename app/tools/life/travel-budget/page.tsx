@@ -178,7 +178,7 @@ export default function TravelBudgetPage() {
             <tbody>
               {CITIES.map((c) => (
                 <tr key={c.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 700 }}>{c.flag} {c.name}</th>
+                  <th scope="row" style={{ ...td, textAlign: 'left', fontWeight: 700 }}>{c.name}</th>
                   {STYLE_IDS.map((s) => (
                     <td key={s} style={{ ...td, color: 'var(--accent-ink)' }}>{dayCost(c, s)}만원</td>
                   ))}
@@ -286,21 +286,18 @@ export default function TravelBudgetPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         <Link href="/tools/life/travel-tip" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>💵</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>해외여행 팁 계산기</p>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             19국 × 9 서비스 + 만족도
           </p>
         </Link>
         <Link href="/tools/date/jet-lag" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>✈️</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>시차 적응 계산기</p>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             여행 전·중·후 수면 타이밍
           </p>
         </Link>
         <Link href="/tools/life/dutch" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-          <p style={{ fontSize: 22, margin: '0 0 4px' }}>🍻</p>
           <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>더치페이 N빵</p>
           <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
             여행 일행 정산

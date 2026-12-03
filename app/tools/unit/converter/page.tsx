@@ -255,23 +255,23 @@ export default function ConverterPage() {
           <h2 className="g-h2">14개 카테고리 가이드</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {[
-              { icon: '📏', name: '길이', desc: 'mm·cm·m·km / inch·ft·yard·mile / 푼·치·자(척)·보·간·정·리(한국)' },
-              { icon: '🏠', name: '면적', desc: '㎡·a·ha·km² / ft²·yd²·acre / 평·단보·정보·마지기(한국)' },
-              { icon: '⚖️', name: '무게', desc: 'mg·g·kg·ton / oz·lb / 돈·냥·근·관(한국)' },
-              { icon: '🧴', name: '부피', desc: 'ml·L / fl oz·gallon(US) / 큰술·작은술·컵 / 홉·되·말·섬(전통) / 소주잔·종이컵·밥숟가락(생활)' },
-              { icon: '🌡️', name: '온도', desc: '섭씨(℃)·화씨(℉)·켈빈(K)·랭킨(°R) — 0점이 달라 곱셈 대신 1차식(× 9/5 + 32 등)으로 별도 처리' },
-              { icon: '⏱️', name: '시간', desc: 'ms·s·min·h·day·week·month·year + 근무주(40h)·근무월(209h)·근무년(2,508h)' },
-              { icon: '🚗', name: '속도', desc: 'm/s·km/h·mph·knot·ft/s' },
-              { icon: '💨', name: '압력', desc: 'Pa·kPa·MPa·bar·psi·atm·mmHg·kgf/cm²(한국 산업)·hPa(기상)·inHg·Torr — 타이어·혈압·기상·산업' },
-              { icon: '🔧', name: '토크', desc: 'N·m·kN·m·N·cm / kgf·m(한국)·kgf·cm / lbf·ft(미국)·lbf·in·ozf·in / dyn·cm — 자동차·정비 매뉴얼 환산' },
-              { icon: '⚡', name: '에너지', desc: 'J·kJ·MJ / cal·kcal(식품) / Wh·kWh·MWh(전기) / BTU(에어컨·보일러) / ft·lb·erg·eV / TNT 등가' },
-              { icon: '💾', name: '데이터', desc: 'bit·byte·KB·MB·GB·TB (1000) + KiB·MiB·GiB(1024)' },
-              { icon: '🍯', name: '당도·염도', desc: 'Brix(°Bx)·% 질량분율·g/100g·g/L·ppm·염도 %·소금물 g/L — 잼·청·김치 절임·장아찌·음료·시럽 레시피' },
-              { icon: '🧪', name: '농도', desc: '%·‰·ppm·ppb·mg/L·µg/L·g/L — 소독액 희석·수질·비료·화학 실험·환경 분석. mol/L은 분자량 별도 필요' },
-              { icon: '📐', name: '각도·기울기', desc: '도(°)·라디안·그라디안 / % 경사·‰ 구배·1/n 구배·N:1 비율 / 한국 물매(치/자) — tan 기반 비선형 변환. 도로·철도·하수관·지붕·비탈면' },
+              { name: '길이', desc: 'mm·cm·m·km / inch·ft·yard·mile / 푼·치·자(척)·보·간·정·리(한국)' },
+              { name: '면적', desc: '㎡·a·ha·km² / ft²·yd²·acre / 평·단보·정보·마지기(한국)' },
+              { name: '무게', desc: 'mg·g·kg·ton / oz·lb / 돈·냥·근·관(한국)' },
+              { name: '부피', desc: 'ml·L / fl oz·gallon(US) / 큰술·작은술·컵 / 홉·되·말·섬(전통) / 소주잔·종이컵·밥숟가락(생활)' },
+              { name: '온도', desc: '섭씨(℃)·화씨(℉)·켈빈(K)·랭킨(°R) — 0점이 달라 곱셈 대신 1차식(× 9/5 + 32 등)으로 별도 처리' },
+              { name: '시간', desc: 'ms·s·min·h·day·week·month·year + 근무주(40h)·근무월(209h)·근무년(2,508h)' },
+              { name: '속도', desc: 'm/s·km/h·mph·knot·ft/s' },
+              { name: '압력', desc: 'Pa·kPa·MPa·bar·psi·atm·mmHg·kgf/cm²(한국 산업)·hPa(기상)·inHg·Torr — 타이어·혈압·기상·산업' },
+              { name: '토크', desc: 'N·m·kN·m·N·cm / kgf·m(한국)·kgf·cm / lbf·ft(미국)·lbf·in·ozf·in / dyn·cm — 자동차·정비 매뉴얼 환산' },
+              { name: '에너지', desc: 'J·kJ·MJ / cal·kcal(식품) / Wh·kWh·MWh(전기) / BTU(에어컨·보일러) / ft·lb·erg·eV / TNT 등가' },
+              { name: '데이터', desc: 'bit·byte·KB·MB·GB·TB (1000) + KiB·MiB·GiB(1024)' },
+              { name: '당도·염도', desc: 'Brix(°Bx)·% 질량분율·g/100g·g/L·ppm·염도 %·소금물 g/L — 잼·청·김치 절임·장아찌·음료·시럽 레시피' },
+              { name: '농도', desc: '%·‰·ppm·ppb·mg/L·µg/L·g/L — 소독액 희석·수질·비료·화학 실험·환경 분석. mol/L은 분자량 별도 필요' },
+              { name: '각도·기울기', desc: '도(°)·라디안·그라디안 / % 경사·‰ 구배·1/n 구배·N:1 비율 / 한국 물매(치/자) — tan 기반 비선형 변환. 도로·철도·하수관·지붕·비탈면' },
             ].map((c) => (
               <div key={c.name} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
-                <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{c.icon} {c.name}</p>
+                <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{c.name}</p>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{c.desc}</p>
               </div>
             ))}
@@ -403,19 +403,18 @@ export default function ConverterPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
             {[
-              { href: '/tools/unit/area',          icon: '🏠', name: '평수 변환기',     desc: '아파트 평형·전용·공급면적' },
-              { href: '/tools/unit/size',          icon: '🛍️', name: '사이즈 변환기', desc: '의류·신발 US·EU → 한국' },
-              { href: '/tools/unit/battery',       icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh + 비행기 반입' },
-              { href: '/tools/unit/fuel-economy',  icon: '⛽', name: '연비 변환기',       desc: 'km/L·L/100km·mpg' },
-              { href: '/tools/unit/tire-pressure', icon: '🛞', name: '타이어 공기압 변환기',   desc: 'psi·kPa·bar + 차량별' },
-              { href: '/tools/finance/salary',     icon: '💰', name: '연봉 실수령액 계산기',   desc: '시급·근무시간 환산' },
+              { href: '/tools/unit/area',          name: '평수 변환기',     desc: '아파트 평형·전용·공급면적' },
+              { href: '/tools/unit/size',          name: '사이즈 변환기', desc: '의류·신발 US·EU → 한국' },
+              { href: '/tools/unit/battery',       name: '배터리 용량 변환기',     desc: 'mAh·Wh + 비행기 반입' },
+              { href: '/tools/unit/fuel-economy',  name: '연비 변환기',       desc: 'km/L·L/100km·mpg' },
+              { href: '/tools/unit/tire-pressure', name: '타이어 공기압 변환기',   desc: 'psi·kPa·bar + 차량별' },
+              { href: '/tools/finance/salary',     name: '연봉 실수령액 계산기',   desc: '시급·근무시간 환산' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

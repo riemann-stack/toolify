@@ -441,17 +441,16 @@ export default function CompoundPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/salary',   icon: '💰', name: '연봉 실수령액 계산기', desc: '매월 얼마를 투자할 수 있는지 확인' },
-              { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',      desc: '대출 상환 vs 투자, 어느 쪽이 유리?' },
-              { href: '/tools/finance/stock',    icon: '📉', name: '주식 물타기 계산기',   desc: '추가 매수 시 평단가 시뮬레이션' },
-              { href: '/tools/life/dutch',       icon: '🍻', name: '더치페이 계산기',     desc: '여러 명이 모은 자금 정산' },
+              { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '매월 얼마를 투자할 수 있는지 확인' },
+              { href: '/tools/finance/loan',     name: '대출이자 계산기',      desc: '대출 상환 vs 투자, 어느 쪽이 유리?' },
+              { href: '/tools/finance/stock',    name: '주식 물타기 계산기',   desc: '추가 매수 시 평단가 시뮬레이션' },
+              { href: '/tools/life/dutch',       name: '더치페이 계산기',     desc: '여러 명이 모은 자금 정산' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

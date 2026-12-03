@@ -37,7 +37,6 @@ export const KEYS: KeyMeta[] = NOTES_SHARP.map((s, i) => ({
 
 export interface ScaleMeta {
   id: ScaleId
-  emoji: string
   label: string
   shortName: string
   intervals: number[]      // 반음 간격 (루트=0 기준)
@@ -52,7 +51,6 @@ export interface ScaleMeta {
 export const SCALES: ScaleMeta[] = [
   {
     id: 'major',
-    emoji: '😊',
     label: 'Major (Ionian)',
     shortName: 'Major',
     intervals: [0, 2, 4, 5, 7, 9, 11],
@@ -60,12 +58,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '3', '4', '5', '6', '7'],
     mood: '밝음·행복·안정',
     genre: '팝·동요·축가·클래식',
-    examples: '🎵 Happy Birthday · Let It Be',
+    examples: 'Happy Birthday · Let It Be',
     desc: '가장 기본적인 장음계. 도-레-미-파-솔-라-시.',
   },
   {
     id: 'natminor',
-    emoji: '😢',
     label: 'Natural Minor (Aeolian)',
     shortName: 'Minor',
     intervals: [0, 2, 3, 5, 7, 8, 10],
@@ -73,12 +70,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7'],
     mood: '슬픔·차분·우수',
     genre: '록·발라드·블루스',
-    examples: '🎵 Losing My Religion · All Along the Watchtower',
+    examples: 'Losing My Religion · All Along the Watchtower',
     desc: '기본 단음계. ♭3·♭6·♭7로 우울한 느낌.',
   },
   {
     id: 'harmonic',
-    emoji: '🌌',
     label: 'Harmonic Minor',
     shortName: 'Harmonic',
     intervals: [0, 2, 3, 5, 7, 8, 11],
@@ -86,12 +82,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'],
     mood: '이국적·드라마틱·신비',
     genre: '클래식·중동·메탈·플라멩코',
-    examples: '🎵 Hava Nagila · 네오클래시컬 메탈 (Yngwie Malmsteen)',
+    examples: 'Hava Nagila · 네오클래시컬 메탈 (Yngwie Malmsteen)',
     desc: '자연단음계의 7도를 반음 올림. 6→7도가 1.5음 점프.',
   },
   {
     id: 'melodic',
-    emoji: '✨',
     label: 'Melodic Minor (상행)',
     shortName: 'Melodic',
     intervals: [0, 2, 3, 5, 7, 9, 11],
@@ -99,12 +94,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '♭3', '4', '5', '6', '7'],
     mood: '재즈·세련·복합',
     genre: '재즈·보사노바·현대 클래식',
-    examples: '🎵 Yesterday (Beatles) · 재즈 마이너 솔로',
+    examples: 'Yesterday (Beatles) · 재즈 마이너 솔로',
     desc: '단음계의 6·7도를 반음 올림. 상행 시 사용.',
   },
   {
     id: 'majpenta',
-    emoji: '🌸',
     label: 'Major Pentatonic',
     shortName: 'Major Pent',
     intervals: [0, 2, 4, 7, 9],
@@ -112,12 +106,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '3', '5', '6'],
     mood: '밝음·동요·민요',
     genre: '컨트리·팝·한국 민요',
-    examples: '🎵 Amazing Grace · 아리랑',
+    examples: 'Amazing Grace · 아리랑',
     desc: '5음 음계. 4도와 7도 제거로 불협화음 없음.',
   },
   {
     id: 'minpenta',
-    emoji: '🎸',
     label: 'Minor Pentatonic',
     shortName: 'Minor Pent',
     intervals: [0, 3, 5, 7, 10],
@@ -125,12 +118,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '♭3', '4', '5', '♭7'],
     mood: '록·블루스·솔로',
     genre: '록·블루스·팝·솔로 즉흥',
-    examples: '🎵 Smoke on the Water · 록 솔로 표준',
+    examples: 'Smoke on the Water · 록 솔로 표준',
     desc: '록·블루스 솔로의 표준. 5음으로 어디든 어울림.',
   },
   {
     id: 'blues',
-    emoji: '🎺',
     label: 'Blues',
     shortName: 'Blues',
     intervals: [0, 3, 5, 6, 7, 10],
@@ -138,12 +130,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '♭3', '4', '♭5', '5', '♭7'],
     mood: '블루지·끈적함·소울풀',
     genre: '블루스·재즈·록',
-    examples: '🎵 Sweet Home Chicago · BB King',
+    examples: 'Sweet Home Chicago · BB King',
     desc: 'Minor Pentatonic + ♭5(블루노트). 12-bar blues 표준.',
   },
   {
     id: 'dorian',
-    emoji: '🍃',
     label: 'Dorian',
     shortName: 'Dorian',
     intervals: [0, 2, 3, 5, 7, 9, 10],
@@ -151,12 +142,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '♭3', '4', '5', '6', '♭7'],
     mood: '재즈적·세련·중성',
     genre: '재즈·소울·록 (모달)',
-    examples: '🎵 Scarborough Fair · So What (Miles Davis)',
+    examples: 'Scarborough Fair · So What (Miles Davis)',
     desc: 'Minor + M6. 자연단음계보다 밝고 재즈에 표준.',
   },
   {
     id: 'phrygian',
-    emoji: '🌶️',
     label: 'Phrygian',
     shortName: 'Phrygian',
     intervals: [0, 1, 3, 5, 7, 8, 10],
@@ -164,12 +154,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '♭2', '♭3', '4', '5', '♭6', '♭7'],
     mood: '스페인·메탈·이국적',
     genre: '플라멩코·메탈·중동',
-    examples: '🎵 Wherever I May Roam · 스페인 기타',
+    examples: 'Wherever I May Roam · 스페인 기타',
     desc: 'Minor + ♭2. 강렬하고 이국적. 메탈 솔로에도 자주.',
   },
   {
     id: 'lydian',
-    emoji: '🌙',
     label: 'Lydian',
     shortName: 'Lydian',
     intervals: [0, 2, 4, 6, 7, 9, 11],
@@ -177,12 +166,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '3', '♯4', '5', '6', '7'],
     mood: '꿈결·부유감·신비',
     genre: '영화 OST·재즈·환상적',
-    examples: '🎵 The Simpsons · E.T. Flying Theme',
+    examples: 'The Simpsons · E.T. Flying Theme',
     desc: 'Major + ♯4. 환상적·부유하는 느낌, 영화 OST에 자주.',
   },
   {
     id: 'mixolydian',
-    emoji: '🤘',
     label: 'Mixolydian',
     shortName: 'Mixolydian',
     intervals: [0, 2, 4, 5, 7, 9, 10],
@@ -190,12 +178,11 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '2', '3', '4', '5', '6', '♭7'],
     mood: '블루지·록·축제',
     genre: '블루스·록·아일랜드 민요',
-    examples: '🎵 Sweet Child O\' Mine (인트로) · Norwegian Wood (벌스)',
+    examples: 'Sweet Child O\' Mine (인트로) · Norwegian Wood (벌스)',
     desc: 'Major + ♭7. 도미넌트 7th의 본격 모드, 록·블루스 표준.',
   },
   {
     id: 'locrian',
-    emoji: '😈',
     label: 'Locrian',
     shortName: 'Locrian',
     intervals: [0, 1, 3, 5, 6, 8, 10],
@@ -203,7 +190,7 @@ export const SCALES: ScaleMeta[] = [
     degrees: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'],
     mood: '가장 어두움·불안정',
     genre: '메탈·실험·재즈',
-    examples: '🎵 Army of Me (Björk) · 메탈 일부',
+    examples: 'Army of Me (Björk) · 메탈 일부',
     desc: '♭2 + ♭5. 가장 어두운 모드, 안정감이 거의 없음.',
   },
 ]
@@ -443,7 +430,6 @@ export function noteFreq(noteIdx: number, octave = 4): number {
 
 export interface Progression {
   id: string
-  emoji: string
   label: string
   pattern: number[]   // 도수 인덱스 (0=I, 1=ii, 2=iii, ...)
   home: 'major' | 'minor'   // 진행 이름·예시 곡이 통용되는 조성 (그 외 스케일에선 도수 적용 예시로만 표시)
@@ -452,10 +438,10 @@ export interface Progression {
 }
 
 export const PROGRESSIONS: Progression[] = [
-  { id: 'pop',     emoji: '🎤', label: 'I-V-vi-IV (Pop)',           pattern: [0, 4, 5, 3], home: 'major', desc: '가장 인기 있는 진행. 수많은 팝송에 사용.', examples: 'Let It Be · Don\'t Stop Believin\'' },
-  { id: 'jazz',   emoji: '🎷', label: 'ii-V-I (Jazz)',              pattern: [1, 4, 0],    home: 'major', desc: '재즈의 가장 기본 진행.',                     examples: 'Autumn Leaves · 모든 재즈 스탠다드' },
-  { id: 'doowop', emoji: '🎶', label: 'I-vi-IV-V (50\'s Doo-wop)',  pattern: [0, 5, 3, 4], home: 'major', desc: '50년대 두왑·발라드 표준.',                  examples: 'Stand By Me · Earth Angel' },
-  { id: 'and',    emoji: '🌶️', label: 'i-VII-VI-V (Andalusian)',    pattern: [0, 6, 5, 4], home: 'minor', desc: '스페인·플라멩코 분위기. 실전에서는 마지막 v를 장화음 V(예: A단조의 E·E7)로 바꿔 치는 관행.',              examples: 'Hit the Road Jack · Stray Cat Strut' },
+  { id: 'pop',     label: 'I-V-vi-IV (Pop)',           pattern: [0, 4, 5, 3], home: 'major', desc: '가장 인기 있는 진행. 수많은 팝송에 사용.', examples: 'Let It Be · Don\'t Stop Believin\'' },
+  { id: 'jazz',   label: 'ii-V-I (Jazz)',              pattern: [1, 4, 0],    home: 'major', desc: '재즈의 가장 기본 진행.',                     examples: 'Autumn Leaves · 모든 재즈 스탠다드' },
+  { id: 'doowop', label: 'I-vi-IV-V (50\'s Doo-wop)',  pattern: [0, 5, 3, 4], home: 'major', desc: '50년대 두왑·발라드 표준.',                  examples: 'Stand By Me · Earth Angel' },
+  { id: 'and',    label: 'i-VII-VI-V (Andalusian)',    pattern: [0, 6, 5, 4], home: 'minor', desc: '스페인·플라멩코 분위기. 실전에서는 마지막 v를 장화음 V(예: A단조의 E·E7)로 바꿔 치는 관행.',              examples: 'Hit the Road Jack · Stray Cat Strut' },
 ]
 
 /* ─────────────────────────────────────────────

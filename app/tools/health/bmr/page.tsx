@@ -515,19 +515,18 @@ export default function BmrPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi',         icon: '⚖️', name: 'BMI 계산기',                 desc: '체질량지수·키별 정상 체중·허리둘레' },
-              { href: '/tools/health/weightloss',  icon: '🎯', name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
-              { href: '/tools/sports/pace',        icon: '🏃', name: '러닝 페이스 계산기',         desc: '마라톤 훈련 시 목표 페이스' },
-              { href: '/tools/health/supplement',  icon: '💊', name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
-              { href: '/tools/date/age',           icon: '🎂', name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
-              { href: '/tools/life/pomodoro',      icon: '🍅', name: '뽀모도로 타이머',            desc: '식사·운동 루틴 집중 관리' },
+              { href: '/tools/health/bmi',         name: 'BMI 계산기',                 desc: '체질량지수·키별 정상 체중·허리둘레' },
+              { href: '/tools/health/weightloss',  name: '체중 감량 기간 계산기',       desc: '칼로리 적자로 목표 달성일 예측' },
+              { href: '/tools/sports/pace',        name: '러닝 페이스 계산기',         desc: '마라톤 훈련 시 목표 페이스' },
+              { href: '/tools/health/supplement',  name: '영양제 성분 체크',          desc: '영양제 중복·상한량 체크' },
+              { href: '/tools/date/age',           name: '만 나이 계산기',             desc: '나이별 건강 관리 계획' },
+              { href: '/tools/life/pomodoro',      name: '뽀모도로 타이머',            desc: '식사·운동 루틴 집중 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

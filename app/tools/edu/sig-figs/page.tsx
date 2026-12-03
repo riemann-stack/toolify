@@ -80,7 +80,7 @@ export default function SigFigsPage() {
               { t: '사이에 낀 0은 유효', d: '1024 → 4개, 80.05 → 4개', e: '✓' },
               { t: '소수점 앞쪽 선행 0은 무효', d: '0.0045 → 2개 (4, 5만)', e: '✗' },
               { t: '소수점 뒤 후행 0은 유효', d: '0.04560 → 4개, 2.300 → 4개', e: '✓' },
-              { t: '소수점 없는 정수의 후행 0은 모호', d: '1500 → 2~4개 (표기로 구분 불가)', e: '⚠️' },
+              { t: '소수점 없는 정수의 후행 0은 모호', d: '1500 → 2~4개 (표기로 구분 불가)', e: '△' },
             ].map((x, i) => (
               <div key={i} style={{ ...card, display: 'flex', alignItems: 'center', gap: 14 }}>
                 <span style={{ fontSize: 20, flexShrink: 0 }}>{x.e}</span>
@@ -443,13 +443,12 @@ export default function SigFigsPage() {
           <h2 style={h2}>함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { href: '/tools/edu/fermi-estimate', icon: '🧮', name: '페르미 추정 계산기', desc: '자릿수 어림 사고력' },
-              { href: '/tools/unit/converter', icon: '📐', name: '단위 변환기', desc: '길이·무게·온도 등 14종' },
-              { href: '/tools/edu/circuit-simulator', icon: '⚡', name: '옴의 법칙 계산기', desc: '전압·전류·저항 풀이' },
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기', desc: '천문 스케일 체감' },
+              { href: '/tools/edu/fermi-estimate', name: '페르미 추정 계산기', desc: '자릿수 어림 사고력' },
+              { href: '/tools/unit/converter', name: '단위 변환기', desc: '길이·무게·온도 등 14종' },
+              { href: '/tools/edu/circuit-simulator', name: '옴의 법칙 계산기', desc: '전압·전류·저항 풀이' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기', desc: '천문 스케일 체감' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
                   <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

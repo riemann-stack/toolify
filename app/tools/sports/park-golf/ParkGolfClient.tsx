@@ -178,7 +178,7 @@ export default function ParkGolfClient() {
           )}
           <div className={s.actionRow}>
             <button type="button" className={s.saveBtn} onClick={saveRound} disabled={!anyScore}>
-              {savedFlash ? '✓ 저장됨' : '💾 라운드 저장'}
+              {savedFlash ? '✓ 저장됨' : '라운드 저장'}
             </button>
             <button type="button" className={s.resetBtn} onClick={resetScores} disabled={!anyScore}>스코어 초기화</button>
           </div>
@@ -241,7 +241,7 @@ export default function ParkGolfClient() {
       {/* 저장된 라운드 */}
       {mounted && rounds.length > 0 && (
         <div className={s.card}>
-          <p className={s.groupLabel}>📒 저장된 라운드 ({rounds.length})</p>
+          <p className={s.groupLabel}>저장된 라운드 ({rounds.length})</p>
           <ul className={s.roundList}>
             {rounds.map((r) => {
               const best = r.players

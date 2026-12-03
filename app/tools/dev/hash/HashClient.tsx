@@ -233,7 +233,7 @@ export default function HashClient() {
                 <button type="button" aria-pressed={textEncoding === 'ascii'} className={`${s.optBtn} ${textEncoding === 'ascii' ? s.optBtnActive : ''}`} onClick={() => setTextEncoding('ascii')}>ASCII</button>
               </div>
               {textEncoding === 'ascii' && hasNonAscii(textInput) && (
-                <p className={s.warnText} role="status">⚠️ ASCII 모드에서는 한글·이모지 등 ASCII 밖 문자가 모두 ?(0x3F)로 바뀐 뒤 해시됩니다. 원문 그대로의 해시가 필요하면 UTF-8을 쓰세요.</p>
+                <p className={s.warnText} role="status">ASCII 모드에서는 한글·이모지 등 ASCII 밖 문자가 모두 ?(0x3F)로 바뀐 뒤 해시됩니다. 원문 그대로의 해시가 필요하면 UTF-8을 쓰세요.</p>
               )}
               <div className={s.optGroup}>
                 <span className={s.optLabel}>출력</span>
@@ -270,7 +270,6 @@ export default function HashClient() {
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click() } }}
             role="button" aria-label="해시를 계산할 파일 선택" tabIndex={0}
           >
-            <p className={s.dropZoneIcon}>📁</p>
             <p className={s.dropZoneText}>
               <strong>파일을 드래그</strong>하거나 클릭해 선택
             </p>
@@ -308,7 +307,7 @@ export default function HashClient() {
               />
             </div>
             <p className={s.hint}>
-              💡 다운로드 사이트가 제공한 해시를 붙여넣으세요. SHA256SUMS의 한 줄(해시 + 파일명)이나 certutil 출력을 통째로 넣어도 해시 부분만 골라 비교합니다.
+              다운로드 사이트가 제공한 해시를 붙여넣으세요. SHA256SUMS의 한 줄(해시 + 파일명)이나 certutil 출력을 통째로 넣어도 해시 부분만 골라 비교합니다.
             </p>
           </div>
 
@@ -332,7 +331,7 @@ export default function HashClient() {
                   <button className={s.smBtn} onClick={() => removeFile(entry.id)}>제거</button>
                 </div>
                 {isLarge && entry.computing && (
-                  <p className={s.warnText}>⚠️ 100MB 초과 — 메모리 사용↑, 시간 소요. 잠시 기다려 주세요.</p>
+                  <p className={s.warnText}>100MB 초과 — 메모리 사용↑, 시간 소요. 잠시 기다려 주세요.</p>
                 )}
                 {entry.computing && (
                   <div className={s.progressWrap}>
@@ -343,12 +342,12 @@ export default function HashClient() {
                 {!entry.computing && verified && (
                   <div className={`${s.verifyBox} ${verified.status === 'match' ? s.verifyOk : s.verifyFail}`} role="status">
                     {verified.status === 'match'
-                      ? `✅ ${algName} 무결성 확인됨 — 파일 변조 없음`
+                      ? `✓ ${algName} 무결성 확인됨 — 파일 변조 없음`
                       : verified.status === 'mismatch'
-                        ? `❌ ${algName} 해시 불일치 — 파일 손상 또는 변조 의심`
+                        ? `✕ ${algName} 해시 불일치 — 파일 손상 또는 변조 의심`
                         : verified.status === 'wrong-length'
-                          ? `⚠️ 입력한 해시는 ${verified.length}자라 ${algName}(${getAlgorithm(verifyAlgorithm).hexLen}자)와 길이가 다릅니다${verified.guess ? ` — 알고리즘을 ${getAlgorithm(verified.guess).name}(으)로 바꿔 비교하세요` : ''}`
-                          : '⚠️ 입력값에서 해시(16진수 32~128자)를 찾지 못했습니다'}
+                          ? `입력한 해시는 ${verified.length}자라 ${algName}(${getAlgorithm(verifyAlgorithm).hexLen}자)와 길이가 다릅니다${verified.guess ? ` — 알고리즘을 ${getAlgorithm(verified.guess).name}(으)로 바꿔 비교하세요` : ''}`
+                          : '입력값에서 해시(16진수 32~128자)를 찾지 못했습니다'}
                   </div>
                 )}
                 {/* 4 알고리즘 작은 표 */}
@@ -372,7 +371,7 @@ export default function HashClient() {
                             disabled={!entry.hashes[alg.id as AlgorithmId]}
                             aria-label={`${alg.name} 복사`}
                           >
-                            {copiedKey === `file-${entry.id}-${alg.id}` ? '✓' : '📋'}
+                            {copiedKey === `file-${entry.id}-${alg.id}` ? '복사됨' : '복사'}
                           </button>
                         </td>
                       </tr>
@@ -394,7 +393,7 @@ export default function HashClient() {
                           disabled={!entry.sri}
                           aria-label="SRI integrity 값 복사"
                         >
-                          {copiedKey === `file-${entry.id}-sri` ? '✓' : '📋'}
+                          {copiedKey === `file-${entry.id}-sri` ? '복사됨' : '복사'}
                         </button>
                       </td>
                     </tr>
@@ -466,7 +465,7 @@ export default function HashClient() {
               <button type="button" aria-pressed={hmacFormat === 'base64url'} className={`${s.optBtn} ${hmacFormat === 'base64url' ? s.optBtnActive : ''}`} onClick={() => setHmacFormat('base64url')}>Base64URL (JWT)</button>
             </div>
             <button className={s.primaryBtn} onClick={runHmac}>서명 생성</button>
-            {hmacError && <p className={s.warnText}>⚠️ {hmacError}</p>}
+            {hmacError && <p className={s.warnText}>{hmacError}</p>}
           </div>
 
           {hmacResult && (
@@ -493,7 +492,7 @@ export default function HashClient() {
             <div className={s.presetGrid}>
               {WEBHOOK_PRESETS.map((p) => (
                 <button key={p.id} className={s.presetCard} onClick={() => applyWebhookPreset(p)}>
-                  <p className={s.presetTitle}>{p.emoji} {p.name}</p>
+                  <p className={s.presetTitle}>{p.name}</p>
                   <p className={s.presetSpec}>
                     <span>{getHmacAlgorithm(p.algorithm).name}</span>
                     <span> · </span>
@@ -541,7 +540,7 @@ export default function HashClient() {
 
           {/* 보안 경고 */}
           <div className={s.dangerBox}>
-            <p className={s.dangerTitle}>🚨 보안 경고 — MD5/SHA-1 사용 금지 사례</p>
+            <p className={s.dangerTitle}>보안 경고 — MD5/SHA-1 사용 금지 사례</p>
             <ul className={s.dangerList}>
               <li><strong>비밀번호 해싱</strong> 절대 금지 — bcrypt·scrypt·Argon2 (서버 측 KDF) 사용</li>
               <li><strong>디지털 서명</strong> 부적합 — SHA-256 이상 + RSA·ECDSA 조합</li>
@@ -549,7 +548,7 @@ export default function HashClient() {
               <li><strong>토큰·세션</strong>은 SHA-256 이상 또는 HMAC-SHA256 권장</li>
             </ul>
             <p className={s.dangerSub}>
-              📅 알려진 충돌 공격: <strong>MD5 (2004)</strong>, <strong>SHA-1 SHAttered (2017, Google)</strong>
+              알려진 충돌 공격: <strong>MD5 (2004)</strong>, <strong>SHA-1 SHAttered (2017, Google)</strong>
             </p>
           </div>
 
@@ -565,13 +564,13 @@ export default function HashClient() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>📥 파일 무결성 (체크섬)</td><td>SHA-256, MD5(legacy)</td><td>본 도구의 [📁 파일] 탭 사용</td></tr>
-                <tr><td>🔐 비밀번호 해싱</td><td><strong>bcrypt·scrypt·Argon2</strong></td><td>본 도구는 미지원, 서버 KDF 라이브러리</td></tr>
-                <tr><td>✍️ 디지털 서명</td><td>SHA-256 + RSA/ECDSA</td><td>비대칭 암호 별도 필요</td></tr>
-                <tr><td>🔗 API 인증 (HMAC)</td><td>HMAC-SHA256</td><td>본 도구의 [🔑 HMAC] 탭</td></tr>
-                <tr><td>🌐 SRI (CDN 검증)</td><td>SHA-384 + Base64</td><td>HTML <code>integrity=&quot;sha384-...&quot;</code></td></tr>
-                <tr><td>📦 캐시 키·중복 검출</td><td>MD5, SHA-256</td><td>충돌 무관 단순 식별자</td></tr>
-                <tr><td>🪙 블록체인 (Bitcoin)</td><td>SHA-256 (이중 해싱)</td><td>Ethereum은 Keccak-256</td></tr>
+                <tr><td>파일 무결성 (체크섬)</td><td>SHA-256, MD5(legacy)</td><td>본 도구의 [파일] 탭 사용</td></tr>
+                <tr><td>비밀번호 해싱</td><td><strong>bcrypt·scrypt·Argon2</strong></td><td>본 도구는 미지원, 서버 KDF 라이브러리</td></tr>
+                <tr><td>디지털 서명</td><td>SHA-256 + RSA/ECDSA</td><td>비대칭 암호 별도 필요</td></tr>
+                <tr><td>API 인증 (HMAC)</td><td>HMAC-SHA256</td><td>본 도구의 [HMAC] 탭</td></tr>
+                <tr><td>SRI (CDN 검증)</td><td>SHA-384 + Base64</td><td>HTML <code>integrity=&quot;sha384-...&quot;</code></td></tr>
+                <tr><td>캐시 키·중복 검출</td><td>MD5, SHA-256</td><td>충돌 무관 단순 식별자</td></tr>
+                <tr><td>블록체인 (Bitcoin)</td><td>SHA-256 (이중 해싱)</td><td>Ethereum은 Keccak-256</td></tr>
               </tbody>
             </table>
           </div>
@@ -581,7 +580,7 @@ export default function HashClient() {
             <span className={s.cardLabel}>SRI (Subresource Integrity) 사용법</span>
             <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.85, margin: '0 0 10px' }}>
               CDN에서 로드하는 외부 스크립트가 변조되지 않았는지 검증하는 W3C 표준입니다.
-              스크립트 파일을 본 도구의 [📁 파일] 탭에 넣으면 <strong>SRI</strong> 행에서 <code>sha384-…</code> 값을 그대로 복사할 수 있습니다.
+              스크립트 파일을 본 도구의 [파일] 탭에 넣으면 <strong>SRI</strong> 행에서 <code>sha384-…</code> 값을 그대로 복사할 수 있습니다.
               텍스트 탭에 코드를 붙여넣으면 줄바꿈(CRLF)이 LF로 바뀌어 실제 파일과 해시가 달라질 수 있으니 파일 탭을 권장합니다.
             </p>
             <pre className={s.codeBlock}>
@@ -615,7 +614,7 @@ export default function HashClient() {
               </tbody>
             </table>
             <p className={s.hint}>
-              💡 본 도구의 결과는 위 CLI 명령과 정확히 동일합니다. 같은 파일·같은 알고리즘이면 출력 hex 100% 일치.
+              본 도구의 결과는 위 CLI 명령과 정확히 동일합니다. 같은 파일·같은 알고리즘이면 출력 hex 100% 일치.
             </p>
           </div>
         </>

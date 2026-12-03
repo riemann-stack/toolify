@@ -38,12 +38,12 @@ export type WindDirection = 'head' | 'tail' | 'cross' | 'none'
 export type LieType = 'fairway' | 'rough' | 'thick-rough' | 'divot' | 'bunker' | 'tee'
 
 export const LIE_LABEL: Record<LieType, string> = {
-  fairway:       '🌱 페어웨이 (기본)',
-  tee:           '⛳ 티잉 그라운드',
-  rough:         '🌾 러프',
-  'thick-rough': '🌿 깊은 러프',
-  divot:         '🕳️ 디봇',
-  bunker:        '🏖️ 벙커',
+  fairway:       '페어웨이 (기본)',
+  tee:           '티잉 그라운드',
+  rough:         '러프',
+  'thick-rough': '깊은 러프',
+  divot:         '디봇',
+  bunker:        '벙커',
 }
 
 export const LIE_FACTOR: Record<LieType, number> = {
@@ -90,7 +90,7 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
   const tempImpact = baseDist * (tempDiff * 0.0027)
   if (tempDiff !== 0) {
     changes.push({
-      factor: '🌡️ 기온',
+      factor: '기온',
       impact: tempImpact,
       desc: `${input.temperature}°C (기준 20°C 대비 ${tempDiff > 0 ? '+' : ''}${tempDiff}°C)`,
       tone: tempImpact > 0 ? 'pos' : 'neg',
@@ -102,7 +102,7 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
   const elevImpact = baseDist * (input.elevation * 0.000045)
   if (input.elevation > 0) {
     changes.push({
-      factor: '🏔️ 고도',
+      factor: '고도',
       impact: elevImpact,
       desc: `해발 ${input.elevation}m`,
       tone: elevImpact > 0 ? 'pos' : 'neu',
@@ -127,7 +127,7 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
   }
   if (input.windDirection !== 'none' && input.windSpeed > 0) {
     changes.push({
-      factor: '💨 바람',
+      factor: '바람',
       impact: windImpact,
       desc: windDescPart,
       tone: windImpact > 0 ? 'pos' : windImpact < 0 ? 'neg' : 'neu',
@@ -141,7 +141,7 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
   const slopeImpact = -rise
   if (input.slopeAngle !== 0) {
     changes.push({
-      factor: '⛰️ 경사',
+      factor: '경사',
       impact: slopeImpact,
       desc: `${input.slopeAngle > 0 ? '오르막' : '내리막'} ${Math.abs(input.slopeAngle)}° (타깃이 약 ${Math.abs(rise).toFixed(1)}m ${input.slopeAngle > 0 ? '높음' : '낮음'})`,
       tone: slopeImpact > 0 ? 'pos' : 'neg',
@@ -154,7 +154,7 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
   const lieImpact = baseDist * (lieFactor - 1)
   if (lieFactor !== 1.0) {
     changes.push({
-      factor: '🌿 라이',
+      factor: '라이',
       impact: lieImpact,
       desc: LIE_LABEL[input.lieType],
       tone: lieImpact > 0 ? 'pos' : 'neg',
@@ -179,10 +179,10 @@ export function calcEnvCorrected(input: EnvInput): EnvResult {
 export type RecordLocation = 'driving-range' | 'practice-course' | 'real-course' | 'screen'
 
 export const LOCATION_LABEL: Record<RecordLocation, string> = {
-  'driving-range':   '🎯 연습장',
-  'practice-course': '🏌️ 연습 라운딩',
-  'real-course':     '⛳ 실전 라운딩',
-  'screen':          '🖥️ 스크린',
+  'driving-range':   '연습장',
+  'practice-course': '연습 라운딩',
+  'real-course':     '실전 라운딩',
+  'screen':          '스크린',
 }
 
 export type DistanceRecord = {

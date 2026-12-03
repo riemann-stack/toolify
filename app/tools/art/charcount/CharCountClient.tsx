@@ -253,7 +253,7 @@ export default function CharCountClient() {
             border: '1px solid color-mix(in srgb, var(--warning) 35%, transparent)',
             borderRadius: 'var(--radius-s)', padding: '10px 12px',
           }}>
-            ⚠️ EUC-KR로 표현할 수 없는 문자가 <strong>{stats.eucUnsupported.length}개</strong> 있습니다
+            EUC-KR로 표현할 수 없는 문자가 <strong>{stats.eucUnsupported.length}개</strong> 있습니다
             ({[...new Set(stats.eucUnsupported)].slice(0, 8).join(' ')}
             {new Set(stats.eucUnsupported).size > 8 ? ' …' : ''}).
             {' '}SMS/LMS는 EUC-KR 기반이라 이모지는 바이트 수에 포함하지 않았습니다 — 실제 발송 시 제거되거나

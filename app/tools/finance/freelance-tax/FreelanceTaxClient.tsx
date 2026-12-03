@@ -255,7 +255,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           <span>개업 첫해(신규사업자) — 단순경비율 한도가 복식부기 의무 기준까지 확대</span>
         </label>
         <p className={styles.note} style={{ marginTop: 6 }}>
-          ⚠️ 경비율은 국세청 2024년 귀속 경비율 고시 기준 <strong>참고값</strong>입니다(매년 3월 새로 고시). 본인 정확한 코드는 <a href="https://hometax.go.kr" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>홈택스</a> 신고 화면이나 지급명세서에서 확인하세요. 940909는 별도 세분 코드가 없을 때의 ‘기타 자영업’ 분류로, 직군별 전용 코드가 있으면 그쪽이 우선입니다.
+          경비율은 국세청 2024년 귀속 경비율 고시 기준 <strong>참고값</strong>입니다(매년 3월 새로 고시). 본인 정확한 코드는 <a href="https://hometax.go.kr" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>홈택스</a> 신고 화면이나 지급명세서에서 확인하세요. 940909는 별도 세분 코드가 없을 때의 ‘기타 자영업’ 분류로, 직군별 전용 코드가 있으면 그쪽이 우선입니다.
         </p>
         <label className={styles.checkLabel} style={{ marginTop: 6 }}>
           <input type="checkbox" checked={inputs.customRates} onChange={(e) => update('customRates', e.target.checked)} />
@@ -345,12 +345,12 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
         )}
         {!result.canUseSimple && inputs.expenseMode === 'simple' && (
           <p className={styles.warn}>
-            ⚠️ 단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? '(복식부기의무자는 기준경비율의 1/2)' : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
+            단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? '(복식부기의무자는 기준경비율의 1/2)' : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
           </p>
         )}
         {result.isComplexBookRequired && (
           <p className={styles.warn}>
-            📒 매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 20%.
+            매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 20%.
           </p>
         )}
       </section>
@@ -574,7 +574,7 @@ function CompareTab({ base, scenarios }: { base: CalcResult; scenarios: Scenario
 
       <div className={styles.compareSummary}>
         <p>
-          💡 <strong>해석 가이드:</strong> 노란우산은 <em>소득공제</em> (한계세율만큼 절세), 연금저축은 <em>세액공제</em> (16.5% 또는 13.2% 정액).
+          <strong>해석 가이드:</strong> 노란우산은 <em>소득공제</em> (한계세율만큼 절세), 연금저축은 <em>세액공제</em> (16.5% 또는 13.2% 정액).
           {base.appliedBracket.rate >= 0.24
             ? ' 한계세율이 24% 이상이면 노란우산이 연금저축보다 효율적인 경우가 많습니다.'
             : ' 한계세율이 15% 이하면 연금저축의 정률 세액공제가 유리할 수 있습니다.'}
@@ -698,7 +698,6 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
           <div className={styles.tipList}>
             {tips.map((t, i) => (
               <div key={i} className={styles.tipCard}>
-                <span className={styles.tipEmoji}>{t.emoji}</span>
                 <div className={styles.tipBody}>
                   <p className={styles.tipTitle}>{t.title}</p>
                   <p className={styles.tipDesc}>{t.desc}</p>
@@ -739,15 +738,15 @@ function GuideTab() {
   const DOW = ['일', '월', '화', '수', '목', '금', '토']
 
   const checklist = [
-    '📄 지급명세서 (사업소득) — 거래처에서 1월 말까지 발급',
-    '🧾 매출 증빙 (세금계산서·현금영수증·계약서)',
-    '💳 경비 영수증 (사업용 신용카드 사용내역)',
-    '📒 장부 (간편/복식) — 매출 기준에 따라',
-    '☂️ 노란우산공제 납입증명서',
-    '💰 연금저축·IRP 납입증명서',
-    '🏥 국민연금 납부확인서 (지역 건강보험료는 장부 신고 시 경비 증빙)',
-    '👨‍👩‍👦 부양가족 가족관계증명서·소득증빙 (필요 시)',
-    '🎁 기부금 영수증 (종교·법정 단체)',
+    '지급명세서 (사업소득) — 거래처에서 1월 말까지 발급',
+    '매출 증빙 (세금계산서·현금영수증·계약서)',
+    '경비 영수증 (사업용 신용카드 사용내역)',
+    '장부 (간편/복식) — 매출 기준에 따라',
+    '노란우산공제 납입증명서',
+    '연금저축·IRP 납입증명서',
+    '국민연금 납부확인서 (지역 건강보험료는 장부 신고 시 경비 증빙)',
+    '부양가족 가족관계증명서·소득증빙 (필요 시)',
+    '기부금 영수증 (종교·법정 단체)',
   ]
 
   const steps = [
@@ -806,7 +805,7 @@ function GuideTab() {
           ))}
         </div>
         <p className={styles.note}>
-          ⚠️ 본 가이드는 정보 안내용 — 자동 신고·홈택스 연동 X. 실제 신고는 본인이 홈택스에서 직접 진행하거나 세무사에게 위임하세요.
+          본 가이드는 정보 안내용 — 자동 신고·홈택스 연동 X. 실제 신고는 본인이 홈택스에서 직접 진행하거나 세무사에게 위임하세요.
         </p>
       </section>
 

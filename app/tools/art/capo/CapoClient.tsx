@@ -189,7 +189,6 @@ function CapoTab() {
             >
               <span className={styles.fretBtnNum}>{f === 0 ? '없음' : f}</span>
               {f !== 0 && <span className={styles.fretBtnSub}>fret</span>}
-              {recommendedFrets.has(f) && <span className={styles.fretBtnBadge}>✨</span>}
             </button>
           ))}
         </div>

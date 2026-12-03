@@ -350,7 +350,7 @@ export default function CycleClient() {
                     {result.daysToNextPeriod > 0 ? `D-${result.daysToNextPeriod}` : result.daysToNextPeriod === 0 ? 'D-DAY' : `D+${-result.daysToNextPeriod}`}
                     {' · '}
                     <span style={{ color: PHASE_META[result.phase].ink }}>
-                      {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label} ({result.dayInCycle}일차)
+                      {PHASE_META[result.phase].label} ({result.dayInCycle}일차)
                     </span>
                   </p>
                 </div>
@@ -380,7 +380,7 @@ export default function CycleClient() {
                       <td>현재 phase</td>
                       <td>
                         <span style={{ color: PHASE_META[result.phase].ink }}>
-                          {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label}
+                          {PHASE_META[result.phase].label}
                         </span> ({result.dayInCycle}일차)
                       </td>
                     </tr>
@@ -463,16 +463,16 @@ export default function CycleClient() {
                   })}
                 </div>
                 <p className={s.calNote}>
-                  💡 다음 6개월까지 미리 확인 가능 — 여행·일정 계획에 참고
+                  다음 6개월까지 미리 확인 가능 — 여행·일정 계획에 참고
                 </p>
               </div>
 
               {/* 불규칙 경고 */}
               {regularity === 'irregular' && (
                 <div className={s.warningCard}>
-                  <strong>⚠️ 많이 불규칙한 주기</strong>
+                  <strong>많이 불규칙한 주기</strong>
                   <p>본 도구의 예측 정확도가 떨어질 수 있어요. 배란일·생리일은 특정 날짜가 아닌 <strong>범위</strong>로 보세요. 6개월+ 지속되는 불규칙은 <strong>산부인과 상담 권장</strong> (PCOS·갑상선 등 가능성 점검).</p>
-                  <p>📞 산부인과 전문의 상담 권장 · 보건복지상담센터 <strong>129</strong> (보건복지부)</p>
+                  <p>산부인과 전문의 상담 권장 · 보건복지상담센터 <strong>129</strong> (보건복지부)</p>
                 </div>
               )}
             </>
@@ -499,7 +499,7 @@ export default function CycleClient() {
               ))}
             </div>
             <p className={s.noteSmall}>
-              ⚠️ 모든 안내는 <strong>일반 가이드</strong>입니다. 정확한 처방은 영양사·트레이너·의사 영역.
+              모든 안내는 <strong>일반 가이드</strong>입니다. 정확한 처방은 영양사·트레이너·의사 영역.
             </p>
           </div>
 
@@ -507,7 +507,7 @@ export default function CycleClient() {
             <div className={s.guideCurrentBox} style={{ borderColor: PHASE_META[result.phase].color }}>
               <p className={s.guideCurrentLabel}>현재 단계</p>
               <p className={s.guideCurrentName} style={{ color: PHASE_META[result.phase].ink }}>
-                {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label} · {result.dayInCycle}일차
+                {PHASE_META[result.phase].label} · {result.dayInCycle}일차
               </p>
             </div>
           )}
@@ -521,28 +521,27 @@ export default function CycleClient() {
               <div key={p} className={`${s.guideCard} ${isCurrent ? s.guideCardActive : ''}`}
                 style={{ borderColor: isCurrent ? meta.color : undefined }}>
                 <div className={s.guideHead}>
-                  <span className={s.guideEmoji}>{meta.emoji}</span>
                   <span className={s.guideName} style={{ color: meta.ink }}>{meta.label}</span>
                   {isCurrent && <span className={s.guideCurrent}>지금</span>}
                 </div>
                 <p className={s.guideDesc}>{guide.desc}</p>
 
                 <div className={s.guideRow}>
-                  <span className={s.guideRowLabel}>🏃 운동</span>
+                  <span className={s.guideRowLabel}>운동</span>
                   <span className={s.guideRowText}
                     style={lifestyle.includes('exercise') ? { color: 'var(--text)', fontWeight: 600 } : undefined}>
                     {guide.exercise}
                   </span>
                 </div>
                 <div className={s.guideRow}>
-                  <span className={s.guideRowLabel}>🥗 영양</span>
+                  <span className={s.guideRowLabel}>영양</span>
                   <span className={s.guideRowText}
                     style={lifestyle.includes('diet') ? { color: 'var(--text)', fontWeight: 600 } : undefined}>
                     {guide.nutrition}
                   </span>
                 </div>
                 <div className={s.guideRow}>
-                  <span className={s.guideRowLabel}>😴 수면</span>
+                  <span className={s.guideRowLabel}>수면</span>
                   <span className={s.guideRowText}
                     style={lifestyle.includes('sleep') ? { color: 'var(--text)', fontWeight: 600 } : undefined}>
                     {guide.sleep}
@@ -566,14 +565,14 @@ export default function CycleClient() {
                 <tr><th scope="col">Phase</th><th scope="col">운동 강도</th></tr>
               </thead>
               <tbody>
-                <tr><td>🩸 생리기</td><td>가볍게 (회복 중심)</td></tr>
-                <tr><td>🌱 난포기</td><td>중·고강도 가능</td></tr>
-                <tr><td>🥚 배란기</td><td>고강도 OK (컨디션 좋으면)</td></tr>
-                <tr><td>🌙 황체기 초반</td><td>중강도</td></tr>
-                <tr><td>🌙 황체기 후반</td><td>가볍게 (PMS 대비)</td></tr>
+                <tr><td>생리기</td><td>가볍게 (회복 중심)</td></tr>
+                <tr><td>난포기</td><td>중·고강도 가능</td></tr>
+                <tr><td>배란기</td><td>고강도 OK (컨디션 좋으면)</td></tr>
+                <tr><td>황체기 초반</td><td>중강도</td></tr>
+                <tr><td>황체기 후반</td><td>가볍게 (PMS 대비)</td></tr>
               </tbody>
             </table>
-            <p className={s.noteSmall}>⚠️ 개인차 큼 — 본인 컨디션 우선. 통증·이상 시 즉시 중단.</p>
+            <p className={s.noteSmall}>개인차 큼 — 본인 컨디션 우선. 통증·이상 시 즉시 중단.</p>
           </div>
         </div>
       )}
@@ -582,10 +581,10 @@ export default function CycleClient() {
       {tab === 'fertility' && (
         <div className={s.tabPanel} role="tabpanel" id="cycle-panel-fertility" aria-labelledby="cycle-tab-fertility">
           <div className={s.dangerCard}>
-            <strong>⚠️ 본 도구는 피임 방법이 아닙니다</strong>
+            <strong>본 도구는 피임 방법이 아닙니다</strong>
             <p>
               달력·기초체온 등 주기 기반 피임(가임인지법)은 방법과 실천에 따라 일반적인 사용에서 실패율 편차가 크고 높은 편입니다(미국 CDC 기준 대략 2~23%대). 피임·임신 계획은 반드시 산부인과 상담을 받으세요.
-              <br />📞 산부인과 전문의 상담 · 보건복지상담센터 <strong>129</strong> (보건복지부)
+              <br />산부인과 전문의 상담 · 보건복지상담센터 <strong>129</strong> (보건복지부)
             </p>
           </div>
 
@@ -645,7 +644,7 @@ export default function CycleClient() {
                   </tbody>
                 </table>
                 <p className={s.noteSmall}>
-                  ⚠️ 이 기간이 임신 가능성이 가장 높은 구간이지만, 정확한 배란일은 ±2일 변동 가능. 본 도구는 <strong>임신 가능성 % 표시 X · 임신 확정 X</strong>.
+                  이 기간이 임신 가능성이 가장 높은 구간이지만, 정확한 배란일은 ±2일 변동 가능. 본 도구는 <strong>임신 가능성 % 표시 X · 임신 확정 X</strong>.
                 </p>
               </div>
 
@@ -662,10 +661,10 @@ export default function CycleClient() {
                       <strong>{intimacyAnalysis.ovDiff === 0 ? '당일' : intimacyAnalysis.ovDiff > 0 ? `+${intimacyAnalysis.ovDiff}일` : `${intimacyAnalysis.ovDiff}일`}</strong>
                     </p>
                     <p>
-                      가임기 안에 있는지: <strong>{intimacyAnalysis.inFertility ? '✅ 가임기 안' : '❌ 가임기 밖'}</strong>
+                      가임기 안에 있는지: <strong>{intimacyAnalysis.inFertility ? '✓ 가임기 안' : '✕ 가임기 밖'}</strong>
                     </p>
                     <p className={s.noteSmall}>
-                      ⚠️ <strong>임신 가능성 % 표시 X</strong> — 의료 영역. 정확한 진단은 산부인과·HCG 검사.
+                      <strong>임신 가능성 % 표시 X</strong> — 의료 영역. 정확한 진단은 산부인과·HCG 검사.
                     </p>
                   </div>
                 )}
@@ -679,7 +678,7 @@ export default function CycleClient() {
                 </p>
                 {result && result.cyclesSinceLog >= 1 && (
                   <p className={s.intimacyHighlight}>
-                    💡 마지막으로 기록한 생리일 기준 예정일이 이미 지났어요 — 아직 새 생리가 없다면 임신 테스트를 고려해볼 시점입니다.
+                    마지막으로 기록한 생리일 기준 예정일이 이미 지났어요 — 아직 새 생리가 없다면 임신 테스트를 고려해볼 시점입니다.
                   </p>
                 )}
               </div>
@@ -712,7 +711,7 @@ export default function CycleClient() {
                     aria-pressed={todayMood === m}
                     className={`${s.pill} ${todayMood === m ? s.pillActive : ''}`}
                     onClick={() => setTodayMood(m)}>
-                    {m === 'good' ? '😊 좋음' : m === 'normal' ? '😐 보통' : '😩 안좋음'}
+                    {m === 'good' ? '좋음' : m === 'normal' ? '보통' : '안좋음'}
                   </button>
                 ))}
                 <button type="button" aria-pressed={todayMood === ''} className={`${s.pill} ${todayMood === '' ? s.pillActive : ''}`}
@@ -724,7 +723,7 @@ export default function CycleClient() {
               <label className={s.checkRow}>
                 <input type="checkbox" checked={todayIsPeriodStart}
                   onChange={(e) => setTodayIsPeriodStart(e.target.checked)} />
-                <span>🩸 오늘 생리 시작</span>
+                <span>오늘 생리 시작</span>
               </label>
             </div>
 
@@ -764,7 +763,7 @@ export default function CycleClient() {
                   ? '✓ 규칙적 — 최근 기록 기준 참고 신뢰도 양호 (예측은 어디까지나 추정)'
                   : analysis.level === 'mild'
                     ? '약간 불규칙 — 스트레스·수면·체중 변화를 점검해 보세요. 이 정도 변동은 흔합니다.'
-                    : '⚠️ 불규칙 (변동 ±8일 이상) — 계속되면 산부인과 상담 권장 (PCOS·갑상선 등 점검)'}
+                    : '불규칙 (변동 ±8일 이상) — 계속되면 산부인과 상담 권장 (PCOS·갑상선 등 점검)'}
               </p>
               {(analysis.mergedDuplicates > 0 || analysis.excludedGaps > 0) && (
                 <p className={s.noteSmall}>
@@ -783,10 +782,10 @@ export default function CycleClient() {
                 {records.slice(0, 30).map((r) => (
                   <div key={r.id} className={s.recordItem}>
                     <span className={s.recordDate}>{r.date}</span>
-                    {r.isPeriodStart && <span className={s.recordTag} style={{ background: PHASE_META.menstrual.bgColor, color: PHASE_META.menstrual.color }}>🩸 시작</span>}
-                    {r.mood === 'good' && <span className={s.recordTag} style={{ color: PHASE_META.ovulation.ink }}>😊 좋음</span>}
-                    {r.mood === 'normal' && <span className={s.recordTag}>😐 보통</span>}
-                    {r.mood === 'bad' && <span className={s.recordTag} style={{ color: PHASE_META.menstrual.ink }}>😩 안좋음</span>}
+                    {r.isPeriodStart && <span className={s.recordTag} style={{ background: PHASE_META.menstrual.bgColor, color: PHASE_META.menstrual.color }}>시작</span>}
+                    {r.mood === 'good' && <span className={s.recordTag} style={{ color: PHASE_META.ovulation.ink }}>좋음</span>}
+                    {r.mood === 'normal' && <span className={s.recordTag}>보통</span>}
+                    {r.mood === 'bad' && <span className={s.recordTag} style={{ color: PHASE_META.menstrual.ink }}>안좋음</span>}
                     {r.notes && <span className={s.recordNotes}>{r.notes}</span>}
                     <button className={s.recordRemove}
                       onClick={() => setRecords((p) => p.filter((x) => x.id !== r.id))}
@@ -915,7 +914,7 @@ function CircleChart({
         </text>
         <text x={cx} y={cy + 24} fontSize="15" fill={PHASE_META[result.phase].ink}
           textAnchor="middle" dominantBaseline="middle" fontWeight={600}>
-          {PHASE_META[result.phase].emoji} {PHASE_META[result.phase].label}
+          {PHASE_META[result.phase].label}
         </text>
       </svg>
 

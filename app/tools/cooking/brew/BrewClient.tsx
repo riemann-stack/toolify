@@ -215,7 +215,6 @@ export default function BrewClient() {
                   onClick={() => selectMethod(bm.id)}
                   type="button"
                 >
-                  <span className={s.methodEmoji}>{bm.emoji}</span>
                   <span className={s.methodLabel}>{bm.shortName}</span>
                   <span className={s.methodDesc}>1:{bm.ratioMin}~{bm.ratioMax} · {bm.tempMin}~{bm.tempMax}°C</span>
                 </button>
@@ -254,7 +253,7 @@ export default function BrewClient() {
                 className={s.slider}
               />
               <div className={s.helpText}>
-                {intensity.emoji} <strong style={{ color: intensity.color }}>{intensity.label}</strong> — {intensity.desc}
+                <strong style={{ color: intensity.color }}>{intensity.label}</strong> — {intensity.desc}
                 <br /><strong style={{ color: 'var(--accent)' }}>{methodFit}</strong>
               </div>
             </div>
@@ -271,7 +270,7 @@ export default function BrewClient() {
                   onClick={() => setInputMode('coffee')}
                   type="button"
                 >
-                  ☕ 원두 → 물
+                  원두 → 물
                 </button>
                 <button
                   aria-pressed={inputMode === 'water'}
@@ -279,7 +278,7 @@ export default function BrewClient() {
                   onClick={() => setInputMode('water')}
                   type="button"
                 >
-                  💧 물 → 원두
+                  물 → 원두
                 </button>
                 <button
                   aria-pressed={inputMode === 'cups'}
@@ -287,7 +286,7 @@ export default function BrewClient() {
                   onClick={() => setInputMode('cups')}
                   type="button"
                 >
-                  🥤 잔수 기준
+                  잔수 기준
                 </button>
               </div>
             )}
@@ -370,7 +369,7 @@ export default function BrewClient() {
                           onClick={() => setMlPerCup(String(c.ml))}
                           type="button"
                         >
-                          {c.emoji} {c.ml}ml
+                          {c.ml}ml
                         </button>
                       ))}
                     </div>
@@ -383,7 +382,7 @@ export default function BrewClient() {
           {/* 메인 결과 */}
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{m.emoji} {m.shortName} · 1:{ratio.toFixed(1)}</p>
+              <p className={s.heroLabel}>{m.shortName} · 1:{ratio.toFixed(1)}</p>
               <div className={s.heroResult} style={isEspresso ? { gridTemplateColumns: 'repeat(2, 1fr)' } : undefined}>
                 <div className={s.heroBlock}>
                   <span className={s.heroBlockLabel}>{isEspresso ? '원두 (인풋)' : '원두'}</span>
@@ -405,7 +404,7 @@ export default function BrewClient() {
 
           {isEspresso && (
             <div className={s.tipBox}>
-              💡 <strong>에스프레소</strong>는 비율이 <strong>원두(인풋) : 샷(아웃풋)</strong>을 무게(g)로 잰 값입니다.
+              <strong>에스프레소</strong>는 비율이 <strong>원두(인풋) : 샷(아웃풋)</strong>을 무게(g)로 잰 값입니다.
               위 <strong>샷</strong>은 추출되는 액체 무게이며 <strong>부어넣는 물 양이 아닙니다</strong>. (예: 원두 18g · 1:2 → 샷 36g)
             </div>
           )}
@@ -419,10 +418,10 @@ export default function BrewClient() {
                   <tr><td>권장 비율</td><td className={s.cellMono}>1:{m.ratioMin}~1:{m.ratioMax} (default 1:{m.ratioDefault})</td></tr>
                   <tr><td>물 온도</td><td className={s.cellMono}>{m.tempMin}~{m.tempMax}°C</td></tr>
                   <tr><td>추출 시간</td><td className={s.cellMono}>{fmtTime(m.timeMin)} ~ {fmtTime(m.timeMax)}</td></tr>
-                  <tr><td>분쇄도</td><td className={s.cellMono}>{m.grindEmoji} {m.grind}</td></tr>
+                  <tr><td>분쇄도</td><td className={s.cellMono}>{m.grind}</td></tr>
                   <tr><td>TDS 권장</td><td className={s.cellMono}>{m.tdsMin}~{m.tdsMax}%</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>강도 진단</td></tr>
-                  <tr><td>현재 비율 분석</td><td className={s.cellMono} style={{ color: intensity.color }}>{intensity.emoji} {intensity.label}</td></tr>
+                  <tr><td>현재 비율 분석</td><td className={s.cellMono} style={{ color: intensity.color }}>{intensity.label}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -484,7 +483,7 @@ export default function BrewClient() {
                   <g key={i}>
                     <rect x={x1} y={20} width={w - 1} height={28} fill={step.color} rx={3} />
                     <text x={x1 + w / 2} y={38} fill="#0D0D0D" fontSize="11" textAnchor="middle" fontWeight="700">
-                      {step.emoji}
+                      {step.label.split(' (')[0]}
                     </text>
                     <text x={x1 + w / 2} y={62} fill="var(--muted)" fontSize="9" textAnchor="middle">
                       {step.startSec}~{step.endSec}s
@@ -509,7 +508,6 @@ export default function BrewClient() {
               {schedule.map((step, i) => (
                 <div key={i} className={s.stepCard} style={{ borderLeftColor: step.color }}>
                   <p className={s.stepHead}>
-                    <span className={s.stepEmoji}>{step.emoji}</span>
                     <strong>{step.label}</strong>
                     <span className={s.stepTime}>{step.startSec}~{step.endSec}s</span>
                   </p>
@@ -604,7 +602,7 @@ export default function BrewClient() {
             <div className={s.hero} style={{ marginTop: 12 }}>
               <p className={s.heroLabel}>현재 추출 강도</p>
               <p className={s.heroValue} style={{ color: intensity.color }}>
-                {intensity.emoji} <strong>{intensity.label}</strong>
+                <strong>{intensity.label}</strong>
               </p>
               <p className={s.heroSub}>{intensity.desc} · <strong style={{ color: 'var(--accent)' }}>{m.shortName} 1:{ratio.toFixed(1)} — {methodFit.replace(m.shortName + ' ', '')}</strong></p>
             </div>
@@ -623,7 +621,6 @@ export default function BrewClient() {
                     background: ratio >= z.ratioMin && ratio < z.ratioMax ? 'var(--bg2)' : 'transparent',
                   }}
                 >
-                  <span className={s.zoneEmoji}>{z.emoji}</span>
                   <div style={{ flex: 1 }}>
                     <p className={s.zoneLabel} style={{ color: z.color }}>
                       {z.label}{' '}
@@ -785,7 +782,7 @@ export default function BrewClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/cooking/recipe" className={s.crossLink}>
-        📐 레시피 비율 계산기 → 다른 음료·음식 비율 환산은 여기로
+        레시피 비율 계산기 → 다른 음료·음식 비율 환산은 여기로
       </Link>
     </div>
   )

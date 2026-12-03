@@ -185,7 +185,7 @@ export default function PrintResolutionClient() {
                     약 {mp.toFixed(1)} 메가픽셀 · {cm1(sizeMM.w)}×{cm1(sizeMM.h)}cm
                     {bleed > 0 && ' (도련 포함)'}
                   </p>
-                  <div className={s.hintBox}>📷 {cameraHint(mp)}</div>
+                  <div className={s.hintBox}>{cameraHint(mp)}</div>
                 </>
               )}
             </div>

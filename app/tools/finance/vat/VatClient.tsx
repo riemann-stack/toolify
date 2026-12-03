@@ -694,7 +694,7 @@ export default function VatClient() {
           </button>
 
           <div className={styles.warnBox}>
-            <strong>⚠️</strong> 본 출력은 입력 참고용이며 법적 효력이 없습니다. 실제 세금계산서는
+             본 출력은 입력 참고용이며 법적 효력이 없습니다. 실제 세금계산서는
             <strong> 홈택스(hometax.go.kr) 또는 e세로</strong> 등 공식 시스템에서 발행해야 합니다.
           </div>
         </>
@@ -827,7 +827,7 @@ export default function VatClient() {
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️</strong> 본 비교는 단순화된 가정입니다. 실제 결정은 정확한 업종 분류(한국표준산업분류)·의제매입세액·신용카드 매출전표 발급 세액공제·면세 사업 비중 등을 추가 고려해야 합니다.
+                 본 비교는 단순화된 가정입니다. 실제 결정은 정확한 업종 분류(한국표준산업분류)·의제매입세액·신용카드 매출전표 발급 세액공제·면세 사업 비중 등을 추가 고려해야 합니다.
                 정확한 결정은 <strong>세무사 상담</strong> 권장.
               </div>
             </>

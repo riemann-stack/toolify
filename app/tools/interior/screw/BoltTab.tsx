@@ -146,7 +146,6 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
                   onClick={() => setBoltType(t.id)}
                   type="button"
                 >
-                  <span className={s.systemEmoji} aria-hidden="true">{t.emoji}</span>
                   <span className={s.systemLabel}>{t.label}</span>
                   <span className={s.systemDesc}>{t.desc}</span>
                 </button>
@@ -199,7 +198,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
               <p className={s.heroLabel}>
-                {BOLT_TYPES.find((t) => t.id === boltType)!.emoji} {size}{' '}
+                {size}{' '}
                 {BOLT_TYPES.find((t) => t.id === boltType)!.label}
                 {!usesAllen && ` · ${STD_LABEL[std]}`}
               </p>
@@ -219,7 +218,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
               </p>
               {!usesAllen && diffWarn && (
                 <div className={s.warnBadge}>
-                  ⚠️ {size} 머리 크기는 규격마다 달라요 — ISO {data.spannerISO}mm · 구 DIN·KS 부속서 {data.spannerDIN}mm · JIS 소형 {data.spannerJIS}mm.
+                  {size} 머리 크기는 규격마다 달라요 — ISO {data.spannerISO}mm · 구 DIN·KS 부속서 {data.spannerDIN}mm · JIS 소형 {data.spannerJIS}mm.
                   공구가 헐겁게 물리면 다른 규격 볼트일 수 있으니 위 치수를 차례로 대어 보세요.
                 </div>
               )}
@@ -303,7 +302,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
           </div>
 
           <div className={s.warnCard}>
-            <strong>⚠️ 안전 주의</strong>
+            <strong>안전 주의</strong>
             <p>
               표시 토크는 마찰계수 0.14를 가정한 일반 참고치이며 실제 적용은 제조사 매뉴얼이 우선입니다.
               <br />안전부품(에어백·브레이크·휠너트·시트벨트 등)은 정비공장 권장.
@@ -500,7 +499,6 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
                   onClick={() => setNutTypeId(n.id)}
                   type="button"
                 >
-                  <span className={s.systemEmoji} aria-hidden="true">{n.emoji}</span>
                   <span className={s.systemLabel}>{n.label}</span>
                   <span className={s.systemDesc}>{n.desc}</span>
                 </button>
@@ -525,7 +523,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
 
             {/* 너트 사이즈 표 (표준 6각 너트 기준) */}
             <p className={s.helpText} style={{ marginTop: 14 }}>
-              📋 아래 표는 <strong>표준 6각 너트(DIN 934 계열)</strong> 기준 공통 치수입니다 — 위에서 고른 너트 종류와 무관합니다.
+              아래 표는 <strong>표준 6각 너트(DIN 934 계열)</strong> 기준 공통 치수입니다 — 위에서 고른 너트 종류와 무관합니다.
               너트 스패너 치수는 구 DIN 볼트 머리와 같고, 현행 ISO 너트는 M10·M12·M14·M22가 다릅니다(사이즈 찾기에서 비교).
             </p>
             <div className={s.tableScroll} style={{ marginTop: 8 }}>
@@ -564,7 +562,6 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
                   onClick={() => setWasherTypeId(w.id)}
                   type="button"
                 >
-                  <span className={s.systemEmoji} aria-hidden="true">{w.emoji}</span>
                   <span className={s.systemLabel}>{w.label}</span>
                   <span className={s.systemDesc}>{w.desc}</span>
                 </button>
@@ -580,7 +577,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
 
             {/* 와셔 사이즈 표 */}
             <p className={s.helpText} style={{ marginTop: 14 }}>
-              📋 아래 표는 <strong>평와셔·스프링와셔</strong> 기준 치수입니다 — 위에서 고른 와셔 종류와 무관합니다.
+              아래 표는 <strong>평와셔·스프링와셔</strong> 기준 치수입니다 — 위에서 고른 와셔 종류와 무관합니다.
             </p>
             <div className={s.tableScroll} style={{ marginTop: 8 }}>
               <table className={s.compactTable}>
@@ -656,7 +653,6 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
                   onClick={() => setKitId(k.id)}
                   type="button"
                 >
-                  <span className={s.systemEmoji} aria-hidden="true">{k.emoji}</span>
                   <span className={s.systemLabel}>{k.label}</span>
                   <span className={s.systemDesc}>{k.desc}</span>
                 </button>
@@ -665,7 +661,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
           </div>
 
           <div className={s.hero} role="status">
-            <p className={s.heroLabel}>{kit.emoji} {kit.label} 추천 구성</p>
+            <p className={s.heroLabel}>{kit.label} 추천 구성</p>
             <p className={s.heroValue}><strong>예산 {kit.budget}</strong></p>
             <p className={s.heroSub}>{kit.desc}</p>
           </div>

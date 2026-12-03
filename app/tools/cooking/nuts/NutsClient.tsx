@@ -247,7 +247,7 @@ export default function NutsClient() {
                   </div>
                   <span className={styles.nutKcal}>{n.caloriePerServing}kcal/{n.servingGrams}g</span>
                   <span className={`${styles.nutDailyRec} ${n.danger ? styles.nutDailyRecDanger : ''}`}>
-                    {n.danger ? '⚠️ 최대' : '권장'} {n.maxDaily}g{recCount !== null && ` · ${recCount}알`}
+                    {n.danger ? '최대' : '권장'} {n.maxDaily}g{recCount !== null && ` · ${recCount}알`}
                   </span>
                 </button>
                 {isSelected && (
@@ -272,7 +272,7 @@ export default function NutsClient() {
                 {/* 즉시 경고 — 권장량 초과 시 */}
                 {isSelected && amounts[n.key] > n.maxDaily && (
                   <div className={styles.nutOverWarn}>
-                    {amounts[n.key] >= dangerThresholdOf(n) ? '🚨 위험' : '⚠️ 권장량 초과'}
+                    {amounts[n.key] >= dangerThresholdOf(n) ? '위험' : '권장량 초과'}
                   </div>
                 )}
               </div>
@@ -298,7 +298,7 @@ export default function NutsClient() {
         </div>
         {procData.warning && (
           <div className={styles.procWarn} style={{ marginTop: 12 }}>
-            <strong>⚠️ {procData.label}:</strong> {procData.warning}
+            <strong>{procData.label}:</strong> {procData.warning}
             {procData.calFactor !== 1.0 && (<> · 칼로리 × {procData.calFactor.toFixed(2)} 보정</>)}
           </div>
         )}
@@ -412,17 +412,17 @@ export default function NutsClient() {
                   </div>
                   {totals.selenium >= SELENIUM_UL && (
                     <p className={styles.seleniumMsg}>
-                      🔴 <strong>상한(UL) 초과!</strong> 브라질너트 줄이기 권장. 매일 섭취 시 셀레늄 독성(탈모·손발톱 변형) 위험.
+                      <strong>상한(UL) 초과!</strong> 브라질너트 줄이기 권장. 매일 섭취 시 셀레늄 독성(탈모·손발톱 변형) 위험.
                     </p>
                   )}
                   {totals.selenium >= SELENIUM_RDA * 2 && totals.selenium < SELENIUM_UL && (
                     <p className={styles.seleniumMsg}>
-                      🟡 <strong>권장량 2배 초과.</strong> 상한 이내지만, 셀레늄 영양제·종합비타민을 함께 먹는다면 합산량을 확인하세요.
+                      <strong>권장량 2배 초과.</strong> 상한 이내지만, 셀레늄 영양제·종합비타민을 함께 먹는다면 합산량을 확인하세요.
                     </p>
                   )}
                   {totals.selenium < SELENIUM_RDA * 2 && (
                     <p className={styles.seleniumMsg}>
-                      ✅ 안전 범위. 셀레늄은 갑상선·항산화에 필수.
+                      ✓ 안전 범위. 셀레늄은 갑상선·항산화에 필수.
                     </p>
                   )}
                 </div>
@@ -430,7 +430,7 @@ export default function NutsClient() {
   
               {totals.kcal > 300 && (
                 <div className={styles.warnBox} style={{ marginTop: 12 }}>
-                  ⚠️ 합산 칼로리가 300kcal를 넘습니다. 하루 권장 간식 칼로리(총 열량의 10~15%)의 상한선에 가깝습니다. 종류·양을 줄이거나 분할 섭취 고려.
+                  합산 칼로리가 300kcal를 넘습니다. 하루 권장 간식 칼로리(총 열량의 10~15%)의 상한선에 가깝습니다. 종류·양을 줄이거나 분할 섭취 고려.
                 </div>
               )}
             </div>
@@ -455,7 +455,7 @@ export default function NutsClient() {
                 {/* 권장 vs 입력량 비교 — 핵심 정보 */}
                 <div className={`${styles.amountHero} ${levelClass}`}>
                   <div className={styles.amountLead}>
-                    {n.level === 'danger' ? '🚨 위험 초과' : n.level === 'over' ? '⚠️ 권장량 초과' : '✅ 안전 범위'}
+                    {n.level === 'danger' ? '위험 초과' : n.level === 'over' ? '권장량 초과' : '✓ 안전 범위'}
                   </div>
                   <div className={styles.amountValue}>
                     {n.count !== null ? `약 ${n.count}알 (${n.grams}g)` : `${n.grams}g`}
@@ -468,14 +468,14 @@ export default function NutsClient() {
                 {/* 권장/주의/위험 가이드 — 항상 표시 */}
                 <div className={styles.safetyGuide}>
                   <div className={styles.safetyRow}>
-                    <span className={styles.safetyBadgeSafe}>✅ 권장</span>
+                    <span className={styles.safetyBadgeSafe}>✓ 권장</span>
                     <span className={styles.safetyText}>
                       하루 <strong>{n.maxDaily}g</strong>
                       {n.servingCount !== null && <> 이내 (약 <strong>{Math.round(n.servingCount * (n.maxDaily / n.servingGrams))}알</strong>)</>}
                     </span>
                   </div>
                   <div className={styles.safetyRow}>
-                    <span className={styles.safetyBadgeDanger}>🚨 위험</span>
+                    <span className={styles.safetyBadgeDanger}>위험</span>
                     <span className={styles.safetyText}>
                       <strong>{Math.round(n.dangerThreshold)}g</strong> 이상
                       {n.servingCount !== null && <> (약 <strong>{Math.round(n.servingCount * (n.dangerThreshold / n.servingGrams))}알</strong>)</>}
@@ -500,10 +500,10 @@ export default function NutsClient() {
                 </div>
 
                 {n.danger && (
-                  <div className={styles.dangerBox}>🚨 <strong>{n.warning}</strong></div>
+                  <div className={styles.dangerBox}><strong>{n.warning}</strong></div>
                 )}
                 {!n.danger && n.warning && (
-                  <div className={styles.warnBox}>⚠️ {n.warning}</div>
+                  <div className={styles.warnBox}>{n.warning}</div>
                 )}
               </div>
             )

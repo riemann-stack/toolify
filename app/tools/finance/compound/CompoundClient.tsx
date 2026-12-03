@@ -411,7 +411,7 @@ export default function CompoundClient() {
                   <div key={scenario.id}
                     className={`${styles.scenarioRow} ${isBaseline ? styles.scenarioRowBaseline : ''}`}>
                     <span className={styles.scenarioName} style={{ color: scenario.color }}>
-                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: '#EA580C', marginLeft: 6 }}>⚠ {scenario.warning}</span>}
+                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: '#EA580C', marginLeft: 6 }}>{scenario.warning}</span>}
                     </span>
                     <span className={styles.scenarioRate} style={{ color: scenario.color }}>{scenario.rate}%</span>
                     <span className={styles.scenarioValue}>{formatEok(r.finalValue)}</span>

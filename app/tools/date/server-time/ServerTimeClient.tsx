@@ -98,12 +98,12 @@ function parseTimeInput(timeStr: string, currentServerMs: number): number | null
 
 /* ─── 한국 시나리오 프리셋 ─── */
 const SCENARIOS = [
-  { id: 'next-hour',  name: '다음 정각',         icon: '⏰', desc: '정시 이벤트' },
-  { id: '09:00',      name: '오전 9시',          icon: '🌅', desc: '수강신청·은행 오픈' },
-  { id: '10:00',      name: '오전 10시',         icon: '🎫', desc: '대학·정부 신청' },
-  { id: '11:00',      name: '오전 11시',         icon: '⚾', desc: 'KBO 야구 티켓' },
-  { id: '14:00',      name: '오후 2시',          icon: '🎟️', desc: '주말 콘서트·뮤지컬' },
-  { id: '20:00',      name: '오후 8시',          icon: '🎤', desc: '평일 콘서트·아이돌' },
+  { id: 'next-hour',  name: '다음 정각',         desc: '정시 이벤트' },
+  { id: '09:00',      name: '오전 9시',          desc: '수강신청·은행 오픈' },
+  { id: '10:00',      name: '오전 10시',         desc: '대학·정부 신청' },
+  { id: '11:00',      name: '오전 11시',         desc: 'KBO 야구 티켓' },
+  { id: '14:00',      name: '오후 2시',          desc: '주말 콘서트·뮤지컬' },
+  { id: '20:00',      name: '오후 8시',          desc: '평일 콘서트·아이돌' },
 ] as const
 
 /* ─── 외부 사이트 프록시 측정 ─── */
@@ -132,19 +132,19 @@ async function measureExternal(url: string): Promise<ProxyResult> {
    — 가능한 곳은 실제 예매·수강신청 서버를 직접 측정 (본사 홈페이지와 시계가 다를 수 있음)
    — 수강신청 서버가 외부 측정을 막는 학교(연세대·서강대)만 대표 도메인 유지 */
 const SITE_PRESETS = [
-  { url: 'https://ticket.interpark.com', label: '🎤 인터파크 티켓' },
-  { url: 'https://ticket.yes24.com',     label: '📚 예스24 티켓' },
-  { url: 'https://ticket.melon.com',     label: '🎵 멜론티켓' },
-  { url: 'https://www.ticketlink.co.kr', label: '🎟️ 티켓링크' },
-  { url: 'https://www.korail.com',       label: '🚄 KTX 코레일' },
-  { url: 'https://etk.srail.kr',         label: '🚅 SRT' },
-  { url: 'https://dongma.club',          label: '🏃 동마클럽' },
-  { url: 'https://sugang.snu.ac.kr',     label: '🎓 서울대 수강신청' },
-  { url: 'https://www.yonsei.ac.kr',     label: '🎓 연세대' },
-  { url: 'https://sugang.korea.ac.kr',   label: '🎓 고려대 수강신청' },
-  { url: 'https://sugang.skku.edu',      label: '🎓 성균관대 수강신청' },
-  { url: 'https://www.sogang.ac.kr',     label: '🎓 서강대' },
-  { url: 'https://sugang.hanyang.ac.kr', label: '🎓 한양대 수강신청' },
+  { url: 'https://ticket.interpark.com', label: '인터파크 티켓' },
+  { url: 'https://ticket.yes24.com',     label: '예스24 티켓' },
+  { url: 'https://ticket.melon.com',     label: '멜론티켓' },
+  { url: 'https://www.ticketlink.co.kr', label: '티켓링크' },
+  { url: 'https://www.korail.com',       label: 'KTX 코레일' },
+  { url: 'https://etk.srail.kr',         label: 'SRT' },
+  { url: 'https://dongma.club',          label: '동마클럽' },
+  { url: 'https://sugang.snu.ac.kr',     label: '서울대 수강신청' },
+  { url: 'https://www.yonsei.ac.kr',     label: '연세대' },
+  { url: 'https://sugang.korea.ac.kr',   label: '고려대 수강신청' },
+  { url: 'https://sugang.skku.edu',      label: '성균관대 수강신청' },
+  { url: 'https://www.sogang.ac.kr',     label: '서강대' },
+  { url: 'https://sugang.hanyang.ac.kr', label: '한양대 수강신청' },
 ] as const
 
 export default function ServerTimeClient() {
@@ -408,7 +408,7 @@ export default function ServerTimeClient() {
       {/* ─── 큰 시계 ─── */}
       <div className={s.clockCard}>
         <div className={s.clockHeader}>
-          <span className={s.clockBadge}>🇰🇷 한국 표준시 (KST)</span>
+          <span className={s.clockBadge}>한국 표준시 (KST)</span>
           <button
             type="button"
             className={s.syncBtn}
@@ -428,7 +428,7 @@ export default function ServerTimeClient() {
 
         {status === 'error' && (
           <p className={s.syncErrorBanner} role="alert">
-            ⚠ 서버 동기화 실패 — 위 시각은 {lastSyncAt ? '마지막 동기화 기준으로 흘러가는' : '기기 시계 기준'} 값입니다.
+            서버 동기화 실패 — 위 시각은 {lastSyncAt ? '마지막 동기화 기준으로 흘러가는' : '기기 시계 기준'} 값입니다.
             네트워크 확인 후 「다시 동기화」를 눌러주세요.
           </p>
         )}
@@ -545,12 +545,12 @@ export default function ServerTimeClient() {
             <p className={s.extFinalUrl}>{extResult.finalUrl}</p>
             {(extResult.ageSec ?? 0) > 0 && (
               <p className={s.extWarn}>
-                🗄️ CDN 캐시 응답(Age {extResult.ageSec}초)이 감지되어 그만큼 보정했습니다.
+                CDN 캐시 응답(Age {extResult.ageSec}초)이 감지되어 그만큼 보정했습니다.
                 캐시를 거친 측정은 오차가 커질 수 있습니다.
               </p>
             )}
             <p className={s.extWarn}>
-              ⚠️ 표시 시각은 마지막 측정값에 경과 시간을 더한 추정치입니다.
+              표시 시각은 마지막 측정값에 경과 시간을 더한 추정치입니다.
               Date 헤더가 초 단위 절사라 실제보다 최대 1초 느리게 보일 수 있음 — 새로고침은 0.5~1초 여유를 두세요.
             </p>
           </div>
@@ -558,7 +558,7 @@ export default function ServerTimeClient() {
 
         {extResult && !extResult.ok && (
           <div className={s.extErrorBox} role="alert">
-            <strong>❌ 측정 실패</strong>
+            <strong>✕ 측정 실패</strong>
             <p>{extResult.error}</p>
             {extResult.reason === 'no_date_header' && (
               <p className={s.extErrorHint}>이 사이트는 Date 헤더를 응답하지 않아 추적할 수 없습니다.</p>
@@ -629,9 +629,9 @@ export default function ServerTimeClient() {
             </div>
             <p className={s.cdStatus}>
               {cd.negative
-                ? `🎯 ${cd.hours === '00' && cd.mins === '00' ? cd.secs + '초' : `${cd.hours}:${cd.mins}:${cd.secs}`} 경과`
-                : remainMs < 60000 ? '🔥 1분 이내 — 새로고침 준비!'
-                : remainMs < 3600000 ? '⏰ 1시간 이내'
+                ? `${cd.hours === '00' && cd.mins === '00' ? cd.secs + '초' : `${cd.hours}:${cd.mins}:${cd.secs}`} 경과`
+                : remainMs < 60000 ? '1분 이내 — 새로고침 준비!'
+                : remainMs < 3600000 ? '1시간 이내'
                 : '시간 여유 있음'}
             </p>
           </>
@@ -646,7 +646,6 @@ export default function ServerTimeClient() {
               className={s.presetBtn}
               onClick={() => applyScenario(sc.id)}
             >
-              <span className={s.presetIcon} aria-hidden="true">{sc.icon}</span>
               <div className={s.presetText}>
                 <p className={s.presetName}>{sc.name}</p>
                 <p className={s.presetDesc}>{sc.desc}</p>

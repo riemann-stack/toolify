@@ -281,7 +281,7 @@ export default function Base64Client() {
             </div>
             <div className={`${s.outputBox} ${textOutput.error ? s.outputError : ''}`} role="status">
               {textOutput.error
-                ? <span style={{ color: 'var(--red-600)' }}>⚠️ {textOutput.error}</span>
+                ? <span style={{ color: 'var(--red-600)' }}>{textOutput.error}</span>
                 : binaryInfo
                   ? <span style={{ color: 'var(--warning)' }}>유효한 Base64지만 UTF-8 텍스트가 아닙니다 ({binaryInfo.size.toLocaleString()}바이트 바이너리). 아래 HEX로 확인하거나 파일로 저장하세요.</span>
                   : (textOutput.value || <span className={s.outputPlaceholder}>결과가 여기에 표시됩니다</span>)
@@ -342,7 +342,6 @@ export default function Base64Client() {
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click() } }}
               role="button" aria-label="인코딩할 파일 선택" tabIndex={0}
             >
-              <p style={{ fontSize: 22, marginBottom: 6 }}>📁</p>
               <p style={{ marginBottom: 4 }}>파일을 여기에 드래그하거나 클릭해서 선택</p>
               <p style={{ fontSize: 13, color: 'var(--muted)' }}>이미지·PDF·텍스트 등 모든 파일 지원 (최대 10MB 권장)</p>
               <input
@@ -395,7 +394,7 @@ export default function Base64Client() {
                 </div>
                 <textarea id="b64-datauri-out" className={s.textarea} value={dataUri} readOnly rows={6} />
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-                  💡 사용 예시: <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)' }}>{`<img src="${dataUri.slice(0, 40)}...">`}</code>
+                  사용 예시: <code style={{ background: 'var(--bg3)', padding: '2px 6px', borderRadius: 4, fontFamily: 'var(--font-mono)' }}>{`<img src="${dataUri.slice(0, 40)}...">`}</code>
                 </p>
               </div>
             </>
@@ -424,7 +423,7 @@ export default function Base64Client() {
 
           {jwtToken.trim() && !jwtData && (
             <div className={s.errorBox}>
-              <strong>⚠️ JWT 디코딩 실패</strong>
+              <strong>JWT 디코딩 실패</strong>
               <p>유효한 JWT 형식이 아닙니다 (header.payload.signature 3개 부분 필요)</p>
             </div>
           )}
@@ -444,7 +443,7 @@ export default function Base64Client() {
                   <p className={s.jwtPartLabel}>SIGNATURE</p>
                   <pre className={s.jwtPartCode} style={{ wordBreak: 'break-all' }}>{jwtData.signature}</pre>
                   <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                    ⚠️ 서명은 비밀키 없이 검증할 수 없습니다. 본 도구는 디코딩만 수행합니다.
+                    서명은 비밀키 없이 검증할 수 없습니다. 본 도구는 디코딩만 수행합니다.
                   </p>
                 </div>
               </div>
@@ -471,7 +470,7 @@ export default function Base64Client() {
                         <span>상태 (토큰을 넣은 시각 기준)</span>
                         <strong style={{ color: jwtExpInfo.isExpired ? 'var(--red-600)' : 'var(--emerald-600)' }}>
                           {jwtExpInfo.isExpired
-                            ? `❌ 만료됨 (${fmtDuration(jwtExpInfo.remainingSec ?? 0)} 전)`
+                            ? `✕ 만료됨 (${fmtDuration(jwtExpInfo.remainingSec ?? 0)} 전)`
                             : `✓ 유효 (남은 시간 ${fmtDuration(jwtExpInfo.remainingSec ?? 0)})`}
                         </strong>
                       </div>

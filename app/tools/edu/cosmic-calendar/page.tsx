@@ -376,12 +376,12 @@ export default function CosmicCalendarPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
-              { href: '/tools/unit/converter',        icon: '📐', name: '단위 변환기',           desc: '시간·길이·무게 등 14종 통합 변환' },
-              { href: '/tools/date/history-era',      icon: '📜', name: '연호·연대 변환기', desc: '단기·왕 연호·간지 ↔ 서기 변환' },
-              { href: '/tools/date/age?tab=life',     icon: '⏳', name: '나이 계산기 › 인생 통계', desc: '기대수명 기준 살아온 시간·앞으로의 시간' },
-              { href: '/tools/edu/fermi-estimate',    icon: '🧮', name: '페르미 추정 계산기',    desc: '큰 수를 변수로 쪼개 대략의 규모 가늠' },
-              { href: '/tools/edu',                   icon: '🔬', name: '교육·학습 카테고리',    desc: '추가 교육 도구 더보기' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
+              { href: '/tools/unit/converter',        name: '단위 변환기',           desc: '시간·길이·무게 등 14종 통합 변환' },
+              { href: '/tools/date/history-era',      name: '연호·연대 변환기', desc: '단기·왕 연호·간지 ↔ 서기 변환' },
+              { href: '/tools/date/age?tab=life',     name: '나이 계산기 › 인생 통계', desc: '기대수명 기준 살아온 시간·앞으로의 시간' },
+              { href: '/tools/edu/fermi-estimate',    name: '페르미 추정 계산기',    desc: '큰 수를 변수로 쪼개 대략의 규모 가늠' },
+              { href: '/tools/edu',                   name: '교육·학습 카테고리',    desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -396,7 +396,6 @@ export default function CosmicCalendarPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

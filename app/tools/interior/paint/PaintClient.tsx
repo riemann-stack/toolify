@@ -395,7 +395,7 @@ export default function PaintClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '🎨 페인트 소요량 계산 결과',
+        '페인트 소요량 계산 결과',
         `공간: ${fmt(tab1Dims.area / PYUNG_TO_M2, 1)}평 (${tab1Dims.width.toFixed(2)}m × ${tab1Dims.length.toFixed(2)}m × ${heightM}m)`,
         `페인트: ${paintName} (1L당 ${coverage}㎡)`,
         `시공 면적: ${fmt(t1.totalArea)}㎡ × ${coats}회 도장 + 로스율 ${lossPct}% = ${fmt(t1.requiredPaint, 2)}L 필요`,
@@ -411,7 +411,7 @@ export default function PaintClient() {
         lines.push(`추천 구매: ${partsStr} = ${c.total}L (여유 ${c.surplus.toFixed(1)}L)`)
       }
     } else if (tab === 'detail') {
-      lines.push('🎨 페인트 소요량 (상세)')
+      lines.push('페인트 소요량 (상세)')
       t2Rows.forEach(r => {
         lines.push(`  ${r.roomName} ${r.part}: ${fmt(r.area)}㎡ × ${r.coats}회 = ${fmt(r.paintL, 2)}L`)
       })
@@ -422,7 +422,7 @@ export default function PaintClient() {
       }
     } else {
       lines.push(
-        '🎨 페인트 견적',
+        '페인트 견적',
         `${paintName} ${totalCans}L × ${fmtKRW(pricePerL)} = ${fmtKRW(paintTotalCost)}`,
         `셀프 시공 합계: ${fmtKRW(selfTotal)}`,
         `전문 시공 합계: ${fmtKRW(proTotal)}`,
@@ -518,28 +518,28 @@ export default function PaintClient() {
               <label className={`${styles.partCard} ${styles.partWalls} ${paintWalls ? styles.partActive : ''}`}>
                 <input type="checkbox" checked={paintWalls} onChange={e => setPaintWalls(e.target.checked)} />
                 <div>
-                  <div className={styles.partLabel}>🟩 벽</div>
+                  <div className={styles.partLabel}>벽</div>
                   <span className={styles.partSub}>4면 둘레 × 천장 높이</span>
                 </div>
               </label>
               <label className={`${styles.partCard} ${styles.partCeiling} ${paintCeiling ? styles.partActive : ''}`}>
                 <input type="checkbox" checked={paintCeiling} onChange={e => setPaintCeiling(e.target.checked)} />
                 <div>
-                  <div className={styles.partLabel}>⬜ 천장</div>
+                  <div className={styles.partLabel}>천장</div>
                   <span className={styles.partSub}>방 면적</span>
                 </div>
               </label>
               <label className={`${styles.partCard} ${styles.partDoors} ${paintDoors ? styles.partActive : ''}`}>
                 <input type="checkbox" checked={paintDoors} onChange={e => setPaintDoors(e.target.checked)} />
                 <div>
-                  <div className={styles.partLabel}>🚪 문 (양면)</div>
+                  <div className={styles.partLabel}>문 (양면)</div>
                   <span className={styles.partSub}>1개당 약 3.78㎡ (0.9×2.1 양면 합산)</span>
                 </div>
               </label>
               <label className={`${styles.partCard} ${styles.partFrame} ${paintFrame ? styles.partActive : ''}`}>
                 <input type="checkbox" checked={paintFrame} onChange={e => setPaintFrame(e.target.checked)} />
                 <div>
-                  <div className={styles.partLabel}>🪟 창틀·몰딩</div>
+                  <div className={styles.partLabel}>창틀·몰딩</div>
                   <span className={styles.partSub}>창문 1개당 약 0.5㎡</span>
                 </div>
               </label>
@@ -622,7 +622,7 @@ export default function PaintClient() {
                 </button>
               ))}
               <button type="button" aria-pressed={paintId === 'custom'} className={`${styles.paintCard} ${styles.pntCustom} ${paintId === 'custom' ? styles.pntActive : ''}`} onClick={() => selectPaint('custom')}>
-                <p className={styles.paintName}>⚙️ 직접 입력</p>
+                <p className={styles.paintName}>직접 입력</p>
                 <p className={styles.paintCoverage}>제품별 다름</p>
               </button>
             </div>
@@ -778,7 +778,7 @@ export default function PaintClient() {
               </tbody>
             </table>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.7 }}>
-              💡 1L당 도장 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{coverage}㎡</strong> 기준 → 정확 필요량 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(t1.requiredPaint, 2)}L</strong>
+              1L당 도장 면적 <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{coverage}㎡</strong> 기준 → 정확 필요량 <strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{fmt(t1.requiredPaint, 2)}L</strong>
             </p>
           </div>
 

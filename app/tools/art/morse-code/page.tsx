@@ -298,13 +298,12 @@ export default function MorseCodePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/charcount', icon: '🔡', name: '글자수 세기', desc: '공백 포함·제외 카운트' },
-              { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더', desc: '텍스트 ↔ Base64' },
-              { href: '/tools/dev/number-base', icon: '🔢', name: '진법 변환기', desc: '2·8·16진 + ASCII' },
-              { href: '/tools/art/frequency', icon: '🎵', name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI' },
+              { href: '/tools/art/charcount', name: '글자수 세기', desc: '공백 포함·제외 카운트' },
+              { href: '/tools/dev/base64', name: 'Base64 인코더', desc: '텍스트 ↔ Base64' },
+              { href: '/tools/dev/number-base', name: '진법 변환기', desc: '2·8·16진 + ASCII' },
+              { href: '/tools/art/frequency', name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI' },
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
-                <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>

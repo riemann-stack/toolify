@@ -300,7 +300,6 @@ export function speakerFeedback(
 
 export interface RoomPreset {
   id: string
-  emoji: string
   label: string
   L: number
   W: number
@@ -308,11 +307,11 @@ export interface RoomPreset {
 }
 
 export const ROOM_PRESETS: RoomPreset[] = [
-  { id: 'apt17', emoji: '🏠', label: '17평 거실',     L: 4.0, W: 3.5, H: 2.4 },
-  { id: 'apt24', emoji: '🏠', label: '24평 거실',     L: 5.0, W: 3.8, H: 2.4 },
-  { id: 'apt32', emoji: '🏘️', label: '32평 거실',     L: 5.5, W: 4.2, H: 2.4 },
-  { id: 'studio', emoji: '🛏️', label: '원룸',          L: 4.0, W: 3.0, H: 2.3 },
-  { id: 'small',  emoji: '🎙️', label: '작은 스튜디오', L: 3.5, W: 2.5, H: 2.4 },
+  { id: 'apt17', label: '17평 거실',     L: 4.0, W: 3.5, H: 2.4 },
+  { id: 'apt24', label: '24평 거실',     L: 5.0, W: 3.8, H: 2.4 },
+  { id: 'apt32', label: '32평 거실',     L: 5.5, W: 4.2, H: 2.4 },
+  { id: 'studio', label: '원룸',          L: 4.0, W: 3.0, H: 2.3 },
+  { id: 'small',  label: '작은 스튜디오', L: 3.5, W: 2.5, H: 2.4 },
 ]
 
 /* ─────────────────────────────────────────────
@@ -321,7 +320,6 @@ export const ROOM_PRESETS: RoomPreset[] = [
 
 export interface TrapInfo {
   id: string
-  emoji: string
   label: string
   effectiveFrom: number  // Hz
   thicknessMm: string
@@ -335,7 +333,6 @@ export interface TrapInfo {
 export const TRAPS: TrapInfo[] = [
   {
     id: 'corner',
-    emoji: '🔺',
     label: '코너 트랩 (Super Chunk)',
     effectiveFrom: 80,
     thicknessMm: '300~600mm',
@@ -347,7 +344,6 @@ export const TRAPS: TrapInfo[] = [
   },
   {
     id: 'wall',
-    emoji: '🟧',
     label: '벽 트랩 (Acoustic Panel)',
     effectiveFrom: 125,
     thicknessMm: '100~200mm',
@@ -359,7 +355,6 @@ export const TRAPS: TrapInfo[] = [
   },
   {
     id: 'membrane',
-    emoji: '🟨',
     label: '멤브레인 트랩 (Panel Absorber)',
     effectiveFrom: 40,
     thicknessMm: '100~250mm',
@@ -371,7 +366,6 @@ export const TRAPS: TrapInfo[] = [
   },
   {
     id: 'helmholtz',
-    emoji: '🔊',
     label: '헬름홀츠 흡음기',
     effectiveFrom: 30,
     thicknessMm: '내부 공동 깊이 가변',

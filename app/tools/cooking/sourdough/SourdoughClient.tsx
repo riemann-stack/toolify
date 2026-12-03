@@ -89,19 +89,19 @@ function getDiagnosticScore(checks: Set<string>, day: number, temp: number) {
 }
 
 const STAGE_META = {
-  initial:     { emoji: '🔴', label: '초기 활성화 단계',  desc: '1~4일, 반응 시작',           className: 'stageInitial' },
-  unstable:    { emoji: '🟡', label: '불안정 발효 단계',  desc: '4~8일, 들쑥날쑥',             className: 'stageUnstable' },
-  stabilizing: { emoji: '🟢', label: '안정화 진행 중',    desc: '8~14일, 패턴 형성',           className: 'stageStabilizing' },
-  stable:      { emoji: '✅', label: '안정화 완료',       desc: '예측 가능한 피크 2~3회 이상', className: 'stageStable' },
+  initial:     { label: '초기 활성화 단계',  desc: '1~4일, 반응 시작',           className: 'stageInitial' },
+  unstable:    { label: '불안정 발효 단계',  desc: '4~8일, 들쑥날쑥',             className: 'stageUnstable' },
+  stabilizing: { label: '안정화 진행 중',    desc: '8~14일, 패턴 형성',           className: 'stageStabilizing' },
+  stable:      { label: '안정화 완료',       desc: '예측 가능한 피크 2~3회 이상', className: 'stageStable' },
 } as const
 
 function interpretChecks(checks: Set<string>, day: number): string[] {
   const msgs: string[] = []
   if (checks.has('acetone') && (checks.has('noBubbles') || !checks.has('doubling'))) {
-    msgs.push('⚠️ 과산성화 신호입니다. 급이 비율을 1:5:5로 늘리거나 냉장 보관 후 리셋을 권장합니다.')
+    msgs.push('과산성화 신호입니다. 급이 비율을 1:5:5로 늘리거나 냉장 보관 후 리셋을 권장합니다.')
   }
   if (checks.has('repeatable')) {
-    msgs.push('🎉 베이킹에 사용 준비가 됐습니다! 플로트 테스트로 최종 확인하세요.')
+    msgs.push('베이킹에 사용 준비가 됐습니다! 플로트 테스트로 최종 확인하세요.')
   } else if (checks.has('doubling') && checks.has('peakDrop')) {
     msgs.push('좋은 신호입니다! 피크 타이밍을 기록해 두면 다음 베이킹 일정 잡기가 쉬워집니다.')
   }
@@ -408,7 +408,6 @@ export default function SourdoughClient() {
             <ResultBand title="진단 결과">
               <div className={`${styles.statusCard} ${styles[STAGE_META[diag.stage].className]} ui-receipt`} role="status">
                 <div className={styles.statusHead}>
-                  <span className={styles.statusEmoji}>{STAGE_META[diag.stage].emoji}</span>
                   <div>
                     <p className={styles.statusLabel}>{STAGE_META[diag.stage].label}</p>
                     <p className={styles.statusDesc}>{STAGE_META[diag.stage].desc}</p>
@@ -420,7 +419,7 @@ export default function SourdoughClient() {
                 </div>
                 <p className={styles.statusDays}>
                   {diag.stage === 'stable'
-                    ? '✨ 이미 안정화 완료 가능성 높습니다'
+                    ? '이미 안정화 완료 가능성 높습니다'
                     : `약 ${diag.daysLeft - 2 > 0 ? diag.daysLeft - 2 : 1}~${diag.daysLeft}일 더 필요합니다`}
                 </p>
               </div>
@@ -437,7 +436,6 @@ export default function SourdoughClient() {
 
             {/* 급이 간격 */}
             <div className={styles.infoCard}>
-              <span className={styles.infoIcon}>🕑</span>
               <div>
                 <p className={styles.infoLabel}>추천 급이 간격</p>
                 <p className={styles.infoVal}>매 {recInterval}시간마다 급이 권장</p>
@@ -448,9 +446,9 @@ export default function SourdoughClient() {
             <div className={`${styles.bakeCard} ${styles[`bake_${bakeable}`]}`}>
               <p className={styles.bakeLabel}>베이킹 사용 가능성</p>
               <p className={styles.bakeStatus}>
-                {bakeable === 'ok'    ? '✅ 사용 권장'
-                 : bakeable === 'maybe' ? '🟡 조건부 테스트 가능'
-                 : '🔴 아직 사용 불가'}
+                {bakeable === 'ok'    ? '✓ 사용 권장'
+                 : bakeable === 'maybe' ? '조건부 테스트 가능'
+                 : '아직 사용 불가'}
               </p>
               <p className={styles.bakeHint}>
                 {bakeable === 'ok'    ? '피크 직전~직후 1시간 이내에 사용하고, 플로트 테스트로 최종 확인하세요.'
@@ -558,15 +556,14 @@ export default function SourdoughClient() {
               <span className={styles.label} id="sourdough-grp-7">스타터 상태</span>
               <div className={styles.condGrid} role="group" aria-labelledby="sourdough-grp-7">
                 {([
-                  { k: 'peak' as Cond,      e: '🔝', l: '피크에서 급이',      d: '가장 활발' },
-                  { k: 'afterPeak' as Cond, e: '📉', l: '피크 직후 급이',      d: '보통' },
-                  { k: 'deflated' as Cond,  e: '💤', l: '꺼진 후 급이',        d: '느림' },
-                  { k: 'fridge' as Cond,    e: '🧊', l: '냉장 보관 후 급이',   d: '가장 느림' },
+                  { k: 'peak' as Cond,      l: '피크에서 급이',      d: '가장 활발' },
+                  { k: 'afterPeak' as Cond, l: '피크 직후 급이',      d: '보통' },
+                  { k: 'deflated' as Cond,  l: '꺼진 후 급이',        d: '느림' },
+                  { k: 'fridge' as Cond,    l: '냉장 보관 후 급이',   d: '가장 느림' },
                 ] as const).map(c => (
                   <button key={c.k} type="button" aria-pressed={pCond === c.k}
                     className={`${styles.condBtn} ${pCond === c.k ? styles.condBtnActive : ''}`}
                     onClick={() => setPCond(c.k)}>
-                    <span className={styles.condEmoji}>{c.e}</span>
                     <span className={styles.condLabel}>{c.l}</span>
                     <span className={styles.condDesc}>{c.d}</span>
                   </button>
@@ -660,10 +657,10 @@ function tempZone(t: number): string {
   return 'hot'
 }
 function tempHint(t: number): string {
-  if (t <= 18) return '❄️ 느린 발효 — 복잡한 산미 발달에 유리하지만 시간이 오래 걸립니다'
-  if (t <= 24) return '✅ 최적 구간 — 안정적인 발효 속도'
-  if (t <= 28) return '⚡ 빠른 발효 — 급이 비율을 늘리면 과발효를 막을 수 있습니다'
-  return '🔥 주의 — 아세톤 생성 위험, 냉장 보관을 고려하세요'
+  if (t <= 18) return '느린 발효 — 복잡한 산미 발달에 유리하지만 시간이 오래 걸립니다'
+  if (t <= 24) return '✓ 최적 구간 — 안정적인 발효 속도'
+  if (t <= 28) return '빠른 발효 — 급이 비율을 늘리면 과발효를 막을 수 있습니다'
+  return '주의 — 아세톤 생성 위험, 냉장 보관을 고려하세요'
 }
 
 // ── 체크박스 그룹 ─────────────────────────
@@ -725,10 +722,10 @@ function FermentationGraph({
 
   // 주요 지점
   const markers = [
-    { t: graph.peakH * 0.25, emoji: '🌱', label: '첫 기포' },
-    { t: graph.peakH * 0.6,  emoji: '📈', label: '빠른 성장' },
-    { t: graph.peakH,         emoji: '🔝', label: '피크',     highlight: true },
-    { t: graph.peakH * 1.5,   emoji: '⏬', label: '하강' },
+    { t: graph.peakH * 0.25, label: '첫 기포' },
+    { t: graph.peakH * 0.6,  label: '빠른 성장' },
+    { t: graph.peakH,         label: '피크',     highlight: true },
+    { t: graph.peakH * 1.5,   label: '하강' },
   ]
 
   // 사용 적정 구간 (피크 ±: min~max)
@@ -783,7 +780,6 @@ function FermentationGraph({
       <div className={styles.legend}>
         {markers.map((m, i) => (
           <div key={i} className={styles.legendItem}>
-            <span className={styles.legendEmoji}>{m.emoji}</span>
             <span className={styles.legendLabel}>{m.label}</span>
             <span className={styles.legendTime}>{m.t.toFixed(1)}h</span>
           </div>

@@ -376,13 +376,12 @@ export default function SupplementPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmr',  emoji: '🔥', name: '기초대사량 계산기', desc: '하루 칼로리 관리' },
-              { href: '/tools/health/bmi',  emoji: '⚖️', name: 'BMI 계산기',        desc: '체질량지수 확인' },
-              { href: '/tools/cooking/nuts', emoji: '🌰', name: '견과류 섭취량 계산기', desc: '영양소 일일 기준' },
-              { href: '/tools/health/caffeine', emoji: '☕', name: '카페인 잔존량 트래커', desc: '임신 중 카페인 한도 확인' },
+              { href: '/tools/health/bmr',  name: '기초대사량 계산기', desc: '하루 칼로리 관리' },
+              { href: '/tools/health/bmi',  name: 'BMI 계산기',        desc: '체질량지수 확인' },
+              { href: '/tools/cooking/nuts', name: '견과류 섭취량 계산기', desc: '영양소 일일 기준' },
+              { href: '/tools/health/caffeine', name: '카페인 잔존량 트래커', desc: '임신 중 카페인 한도 확인' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '22px' }}>{t.emoji}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>

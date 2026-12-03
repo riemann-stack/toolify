@@ -442,7 +442,7 @@ function PreTab({ timeDiff, direction, bedtime, waketime, absDiff, fromName, toN
           <li>낮에 잘못 복용하면 오히려 졸음·적응 지연 — 도착지 밤 시각에 맞추세요</li>
         </ul>
         <div className={s.warnCard} style={{ marginTop: 10 }}>
-          ⚠️ 한국에서 멜라토닌은 전문의약품(서카딘 등)으로 처방이 필요합니다. 기관별 입장도 갈립니다 — 영국 NHS는 근거 부족을 이유로 시차 목적 사용을 권장하지 않습니다. 복용 전 반드시 의사·약사와 상담하고, 임산부·청소년은 특히 주의하세요.
+          한국에서 멜라토닌은 전문의약품(서카딘 등)으로 처방이 필요합니다. 기관별 입장도 갈립니다 — 영국 NHS는 근거 부족을 이유로 시차 목적 사용을 권장하지 않습니다. 복용 전 반드시 의사·약사와 상담하고, 임산부·청소년은 특히 주의하세요.
         </div>
       </div>
 
@@ -585,7 +585,7 @@ function FlightTab({ flightHours, timeDiff, departTime, bedtime, fromName, toNam
           </div>
         </div>
         <p className={s.sub} style={{ marginTop: 10 }}>
-          💡 민감하다면 −1시간(보수적), 둔감하다면 +1시간으로 조정. 임신·고혈압 등 상황별 의사 안내를 우선하세요.
+          민감하다면 −1시간(보수적), 둔감하다면 +1시간으로 조정. 임신·고혈압 등 상황별 의사 안내를 우선하세요.
         </p>
       </div>
     </>
@@ -783,7 +783,7 @@ function PostTab({ arrivalLocalH, flightHours, direction, adaptDays, stayDays, a
           현지 {formatHours(arrivalLocalH)} 도착 직후 낮잠 권장 여부.
         </p>
         <div className={s.napStatus}>
-          {napDecision.status === 'sleep' ? '🌙 바로 취침' : napDecision.status === 'ok' ? '✅ 낮잠 OK' : napDecision.status === 'warn' ? '⚠️ 주의 — 15분 이내' : '❌ 낮잠 금지'}
+          {napDecision.status === 'sleep' ? '바로 취침' : napDecision.status === 'ok' ? '✓ 낮잠 OK' : napDecision.status === 'warn' ? '주의 — 15분 이내' : '✕ 낮잠 금지'}
         </div>
         <div className={s.napBig}>{napDecision.status === 'sleep' ? '정상 취침' : napDecision.max > 0 ? `${napDecision.max}분 이내` : '0분'}</div>
         <div className={s.napNote}>{napDecision.note}</div>

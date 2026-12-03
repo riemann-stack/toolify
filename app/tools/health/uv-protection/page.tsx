@@ -396,12 +396,12 @@ export default function UvProtectionPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi',         icon: '⚖️', name: 'BMI 계산기',             desc: '체질량지수로 비만도 확인' },
-              { href: '/tools/health/bmr',         icon: '🔥', name: '기초대사량(BMR) 계산기', desc: '하루 권장 칼로리' },
-              { href: '/tools/health/blood-alcohol', icon: '🍺', name: '혈중알코올 계산기', desc: 'BAC·운전 가능 시각' },
-              { href: '/tools/sports/pace',        icon: '🏃', name: '러닝 페이스 계산기',     desc: '마라톤 목표 기록별 페이스' },
-              { href: '/tools/date/dday',          icon: '📅', name: 'D-day 계산기',           desc: '휴가·여행 카운트다운' },
-              { href: '/tools/life/laundry-dry',   icon: '🧺', name: '빨래 건조 시간 계산기',   desc: '온도·습도·소재별 건조 시간' },
+              { href: '/tools/health/bmi',         name: 'BMI 계산기',             desc: '체질량지수로 비만도 확인' },
+              { href: '/tools/health/bmr',         name: '기초대사량(BMR) 계산기', desc: '하루 권장 칼로리' },
+              { href: '/tools/health/blood-alcohol', name: '혈중알코올 계산기', desc: 'BAC·운전 가능 시각' },
+              { href: '/tools/sports/pace',        name: '러닝 페이스 계산기',     desc: '마라톤 목표 기록별 페이스' },
+              { href: '/tools/date/dday',          name: 'D-day 계산기',           desc: '휴가·여행 카운트다운' },
+              { href: '/tools/life/laundry-dry',   name: '빨래 건조 시간 계산기',   desc: '온도·습도·소재별 건조 시간' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -416,7 +416,6 @@ export default function UvProtectionPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

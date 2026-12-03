@@ -22,24 +22,23 @@ type FormulaKey = 'auto' | 'epley' | 'brzycki' | 'lombardi' | 'oconner'
 
 interface Exercise {
   key: string
-  emoji: string
   name: string
   levels?: { 초보: number; 중급: number; 상급: number; 엘리트: number }
 }
 
 const EXERCISES: Exercise[] = [
-  { key: 'bench',         emoji: '🏋️', name: '벤치프레스',     levels: BIG3_BASE_LEVELS.bench },
-  { key: 'squat',         emoji: '🦵', name: '스쿼트',         levels: BIG3_BASE_LEVELS.squat },
-  { key: 'deadlift',      emoji: '💀', name: '데드리프트',     levels: BIG3_BASE_LEVELS.deadlift },
-  { key: 'ohp',           emoji: '🏋️', name: '오버헤드프레스', levels: { 초보: 0.35, 중급: 0.65, 상급: 0.85, 엘리트: 1.1 } },
-  { key: 'row',           emoji: '🔙', name: '바벨로우',       levels: { 초보: 0.5,  중급: 0.9,  상급: 1.15, 엘리트: 1.4 } },
-  { key: 'incline-bench', emoji: '📐', name: '인클라인 벤치',  levels: { 초보: 0.4,  중급: 0.85, 상급: 1.05, 엘리트: 1.3 } },
-  { key: 'front-squat',   emoji: '🤸', name: '프론트 스쿼트',  levels: { 초보: 0.6,  중급: 1.0,  상급: 1.25, 엘리트: 1.6 } },
-  { key: 'rdl',           emoji: '🪢', name: '루마니안 데드',  levels: { 초보: 0.85, 중급: 1.3,  상급: 1.7,  엘리트: 2.1 } },
-  { key: 'pullup',        emoji: '🔝', name: '풀업 (체중+α)',  levels: { 초보: 0.05, 중급: 0.25, 상급: 0.5,  엘리트: 0.75 } },
-  { key: 'dips',          emoji: '💪', name: '딥스 (체중+α)',  levels: { 초보: 0.05, 중급: 0.3,  상급: 0.55, 엘리트: 0.85 } },
-  { key: 'chinup',        emoji: '🔝', name: '친업 (체중+α)',  levels: { 초보: 0.05, 중급: 0.3,  상급: 0.55, 엘리트: 0.8 } },
-  { key: 'other',         emoji: '➕', name: '기타' },
+  { key: 'bench',         name: '벤치프레스',     levels: BIG3_BASE_LEVELS.bench },
+  { key: 'squat',         name: '스쿼트',         levels: BIG3_BASE_LEVELS.squat },
+  { key: 'deadlift',      name: '데드리프트',     levels: BIG3_BASE_LEVELS.deadlift },
+  { key: 'ohp',           name: '오버헤드프레스', levels: { 초보: 0.35, 중급: 0.65, 상급: 0.85, 엘리트: 1.1 } },
+  { key: 'row',           name: '바벨로우',       levels: { 초보: 0.5,  중급: 0.9,  상급: 1.15, 엘리트: 1.4 } },
+  { key: 'incline-bench', name: '인클라인 벤치',  levels: { 초보: 0.4,  중급: 0.85, 상급: 1.05, 엘리트: 1.3 } },
+  { key: 'front-squat',   name: '프론트 스쿼트',  levels: { 초보: 0.6,  중급: 1.0,  상급: 1.25, 엘리트: 1.6 } },
+  { key: 'rdl',           name: '루마니안 데드',  levels: { 초보: 0.85, 중급: 1.3,  상급: 1.7,  엘리트: 2.1 } },
+  { key: 'pullup',        name: '풀업 (체중+α)',  levels: { 초보: 0.05, 중급: 0.25, 상급: 0.5,  엘리트: 0.75 } },
+  { key: 'dips',          name: '딥스 (체중+α)',  levels: { 초보: 0.05, 중급: 0.3,  상급: 0.55, 엘리트: 0.85 } },
+  { key: 'chinup',        name: '친업 (체중+α)',  levels: { 초보: 0.05, 중급: 0.3,  상급: 0.55, 엘리트: 0.8 } },
+  { key: 'other',         name: '기타' },
 ]
 
 
@@ -358,7 +357,7 @@ export default function OneRMClient() {
       )}
 
       <div className={s.safetyCard}>
-        <strong>⚠️ 안전 안내</strong> — 1RM은 추정값입니다. 실제 최대 중량 도전 시 반드시 안전 보조자(스포터) 또는 세이프티 랙이 있는 환경에서 진행하세요. 통증·부상 시 즉시 중단하고 의료진과 상담하세요.
+        <strong>안전 안내</strong> — 1RM은 추정값입니다. 실제 최대 중량 도전 시 반드시 안전 보조자(스포터) 또는 세이프티 랙이 있는 환경에서 진행하세요. 통증·부상 시 즉시 중단하고 의료진과 상담하세요.
       </div>
 
       <div className={s.injuryCard}>
@@ -445,7 +444,6 @@ function CalcTab(props: CalcTabProps) {
               className={`${s.exerciseBtn} ${exerciseKey === e.key ? s.exerciseBtnActive : ''}`}
               onClick={() => setExerciseKey(e.key)}
             >
-              <span className={s.exerciseEmoji}>{e.emoji}</span>
               <span>{e.name}</span>
             </button>
           ))}
@@ -501,7 +499,7 @@ function CalcTab(props: CalcTabProps) {
             />
           </div>
           {reps > 10 && (
-            <div className={s.warnMsg}>⚠️ 10회 이상은 오차가 커질 수 있습니다.</div>
+            <div className={s.warnMsg}>10회 이상은 오차가 커질 수 있습니다.</div>
           )}
         </div>
 
@@ -836,7 +834,7 @@ function TrainingTab({ oneRMKg, bodyLoadKg, noBar, formulaKey, unit, setUnit, ro
                       className={`${s.intensityCopy} ${copiedKey === k ? s.intensityCopyDone : ''}`}
                       onClick={() => copy(decl, k)}
                       aria-label="복사"
-                    >{copiedKey === k ? '✅' : '📋'}</button>
+                    >{copiedKey === k ? '복사됨' : '복사'}</button>
                   </div>
                 )
               })}
@@ -1195,7 +1193,7 @@ function PlateTab({
                 <br />
                 <span style={{ color: 'var(--muted)', fontSize: 14 }}>
                   → 전체 {displayWeight(actualBarKg)} + ({displayWeight(result.totalPerSide)} × 2) = <strong>{displayWeight(result.achieved)}{unit}</strong>
-                  {result.exact ? ' ✅' : ' (근사)'}
+                  {result.exact ? ' ✓' : ' (근사)'}
                 </span>
               </div>
 
@@ -1378,7 +1376,7 @@ function RecordsTab({ history, setHistory, mounted }: RecordsTabProps) {
                 aria-pressed={filterKey === k}
                 className={`${s.pill} ${filterKey === k ? s.pillActive : ''}`}
                 onClick={() => setFilterKey(k)}
-              >{ex?.emoji ?? '•'} {ex?.name ?? k}</button>
+              >{ex?.name ?? k}</button>
             )
           })}
         </div>

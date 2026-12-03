@@ -16,10 +16,10 @@ import ResultBand from '@/components/ResultBand'
 type LiftKey = 'squat' | 'bench' | 'deadlift'
 type TabKey = 'level' | 'attempt' | 'plate' | 'record'
 
-const LIFTS: { key: LiftKey; label: string; emoji: string }[] = [
-  { key: 'squat',    label: '스쿼트',     emoji: '🦵' },
-  { key: 'bench',    label: '벤치프레스', emoji: '🏋️' },
-  { key: 'deadlift', label: '데드리프트', emoji: '💀' },
+const LIFTS: { key: LiftKey; label: string }[] = [
+  { key: 'squat',    label: '스쿼트' },
+  { key: 'bench',    label: '벤치프레스' },
+  { key: 'deadlift', label: '데드리프트' },
 ]
 
 const TABS: { key: TabKey; label: string }[] = [
@@ -160,7 +160,7 @@ export default function StrengthLevelClient() {
   const factor = (sex === 'female' ? FEMALE_FACTOR : 1) * AGE_FACTOR[age]
 
   const liftVals: Record<LiftKey, number> = { squat, bench, deadlift: dead }
-  const perLift = LIFTS.map(({ key, label, emoji }) => {
+  const perLift = LIFTS.map(({ key, label }) => {
     const w = liftVals[key]
     // 1RM 계산기와 같은 보정 임계(소수 2자리 반올림) — 경계값에서 두 도구 판정이 갈리지 않게
     const thresholds = toThresholds(adjustLevels(BIG3_BASE_LEVELS[key], sex, age))
@@ -168,7 +168,7 @@ export default function StrengthLevelClient() {
     const idx = w > 0 && bw > 0 ? levelOf(ratio, thresholds) : 0
     const nextThreshold = idx < 4 ? thresholds[idx] : null
     const needKg = nextThreshold !== null && bw > 0 ? Math.max(0, nextThreshold * bw - w) : 0
-    return { key, label, emoji, w, ratio, idx, needKg, hasNext: idx < 4, valid: w > 0 && bw > 0 }
+    return { key, label, w, ratio, idx, needKg, hasNext: idx < 4, valid: w > 0 && bw > 0 }
   })
 
   const totalThresholds = [0, 1, 2, 3].map(
@@ -184,7 +184,7 @@ export default function StrengthLevelClient() {
   const allThree = bw > 0 && squat > 0 && bench > 0 && dead > 0
 
   // 시도 — 종목별 1·2·3차 + 3차 합계 투영
-  const attempts = LIFTS.map(({ key, label, emoji }) => ({ key, label, emoji, set: attemptSet(liftVals[key]) }))
+  const attempts = LIFTS.map(({ key, label }) => ({ key, label, set: attemptSet(liftVals[key]) }))
   const projTotal = attempts.reduce((a, x) => a + (x.set?.third ?? 0), 0)
   const projDots = dots(projTotal, bw, sex)
   const projIpf = ipfGL(projTotal, bw, sex)
@@ -292,12 +292,12 @@ export default function StrengthLevelClient() {
       <div className={styles.card}>
         <span className={styles.cardLabel}>3대 운동 최대 중량 (1RM, kg)</span>
         <div className={styles.liftInputs}>
-          {LIFTS.map(({ key, label, emoji }) => {
+          {LIFTS.map(({ key, label }) => {
             const v = key === 'squat' ? squatStr : key === 'bench' ? benchStr : deadStr
             const set = key === 'squat' ? setSquatStr : key === 'bench' ? setBenchStr : setDeadStr
             return (
               <div key={key} className={styles.field}>
-                <label className={styles.fieldLabel} htmlFor={`sl-${key}`}>{emoji} {label}</label>
+                <label className={styles.fieldLabel} htmlFor={`sl-${key}`}>{label}</label>
                 <input id={`sl-${key}`} className={styles.input} type="text" inputMode="decimal"
                   value={v} onChange={(e) => set(sanitize(e.target.value))} placeholder="0" />
               </div>
@@ -367,7 +367,7 @@ export default function StrengthLevelClient() {
               {perLift.map((p) => (
                 <div key={p.key} className={styles.liftRow}>
                   <div className={styles.liftHead}>
-                    <span className={styles.liftName}>{p.emoji} {p.label}</span>
+                    <span className={styles.liftName}>{p.label}</span>
                     <span className={styles.liftMeta}>
                       {p.valid ? (
                         <>
@@ -387,7 +387,7 @@ export default function StrengthLevelClient() {
                   {p.valid && p.hasNext && (
                     <p className={styles.nextLine}>다음 레벨(<strong>{LEVELS[p.idx + 1]}</strong>)까지 <strong>+{fmtKg(p.needKg)}kg</strong></p>
                   )}
-                  {p.valid && !p.hasNext && <p className={styles.nextLine}>최고 등급에 도달했습니다 🎉</p>}
+                  {p.valid && !p.hasNext && <p className={styles.nextLine}>최고 등급에 도달했습니다</p>}
                 </div>
               ))}
             </div>
@@ -415,7 +415,7 @@ export default function StrengthLevelClient() {
               <div className={styles.attemptList}>
                 {attempts.map((a) => (
                   <div key={a.key} className={styles.attemptRow}>
-                    <span className={styles.attemptName}>{a.emoji} {a.label}</span>
+                    <span className={styles.attemptName}>{a.label}</span>
                     {a.set ? (
                       <div className={styles.attemptVals}>
                         <span className={styles.attBox}><b className={styles.attN}>1차</b>{fmtKg(a.set.first)}</span>
@@ -478,7 +478,7 @@ export default function StrengthLevelClient() {
               </p>
               {!plate.loadable && (
                 <p className={styles.plateWarn}>
-                  ⚠️ {fmtKg(target)}kg는 2.5kg 단위로 정확히 맞지 않습니다 — 실제 장착 가능 ≈ <strong>{fmtKg(plate.actual)}kg</strong> (양쪽 0.25/0.5kg 원판이 있으면 조정 가능).
+                  {fmtKg(target)}kg는 2.5kg 단위로 정확히 맞지 않습니다 — 실제 장착 가능 ≈ <strong>{fmtKg(plate.actual)}kg</strong> (양쪽 0.25/0.5kg 원판이 있으면 조정 가능).
                 </p>
               )}
             </>

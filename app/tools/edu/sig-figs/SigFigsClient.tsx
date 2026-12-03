@@ -88,7 +88,7 @@ function SigFigTab() {
               </div>
               {info.ambiguous && (
                 <p className={s.warn}>
-                  ⚠️ 후행 0이 모호합니다. <strong>{cleaned}</strong>의 끝자리 0이 유효한지 표기만으로 알 수 없어요.
+                  후행 0이 모호합니다. <strong>{cleaned}</strong>의 끝자리 0이 유효한지 표기만으로 알 수 없어요.
                   과학적 표기(예: {scientific})로 쓰면 명확해집니다.
                 </p>
               )}

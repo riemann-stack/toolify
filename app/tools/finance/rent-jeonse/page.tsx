@@ -350,15 +350,14 @@ export default function RentJeonsePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
         {[
-          { href: '/tools/finance/loan',          icon: '💳', name: '대출이자 계산기',         desc: '전세자금대출 원리금균등·금리 시뮬' },
-          { href: '/tools/finance/real-estate',   icon: '🏘️', name: '부동산 수익률 계산기',    desc: '매매 vs 임대 ROI 비교' },
-          { href: '/tools/finance/savings',       icon: '💰', name: '저축액 계산기',           desc: '월세 절약분으로 자산 만들기' },
-          { href: '/tools/finance/compound',      icon: '📈', name: '복리 계산기',             desc: '보증금 운용 시 장기 수익' },
-          { href: '/tools/finance/freelance-tax', icon: '🧾', name: '프리랜서 종합소득세',     desc: '사업소득자 세금 정산' },
-          { href: '/tools/finance/salary',        icon: '💰', name: '연봉 실수령액 계산기',    desc: '월급·세후로 임대료 부담 판단' },
+          { href: '/tools/finance/loan',          name: '대출이자 계산기',         desc: '전세자금대출 원리금균등·금리 시뮬' },
+          { href: '/tools/finance/real-estate',   name: '부동산 수익률 계산기',    desc: '매매 vs 임대 ROI 비교' },
+          { href: '/tools/finance/savings',       name: '저축액 계산기',           desc: '월세 절약분으로 자산 만들기' },
+          { href: '/tools/finance/compound',      name: '복리 계산기',             desc: '보증금 운용 시 장기 수익' },
+          { href: '/tools/finance/freelance-tax', name: '프리랜서 종합소득세',     desc: '사업소득자 세금 정산' },
+          { href: '/tools/finance/salary',        name: '연봉 실수령액 계산기',    desc: '월급·세후로 임대료 부담 판단' },
         ].map((tool, i) => (
-          <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-            <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+          <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
             <div>
               <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
               <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

@@ -277,7 +277,7 @@ export default function AgePage() {
 
         {/* 3-3. 1만 시간 법칙 */}
         <section>
-          <h2 className="g-h2">🎯 1만 시간 법칙과 시간 환산</h2>
+          <h2 className="g-h2">1만 시간 법칙과 시간 환산</h2>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '12px', lineHeight: 1.7 }}>
             말콤 글래드웰의 1만 시간 법칙 — “어떤 분야에서 세계적 수준에 도달하려면 약 1만 시간의 의도적 연습이 필요” 라는 가설.
             매일 시간을 어떻게 쓰느냐에 따라 1만 시간 도달 시점이 크게 달라집니다.
@@ -302,16 +302,15 @@ export default function AgePage() {
 
         {/* 3-4. 작은 습관 누적 효과 */}
         <section>
-          <h2 className="g-h2">🌱 하루 작은 습관의 누적 효과 (실제 연구)</h2>
+          <h2 className="g-h2">하루 작은 습관의 누적 효과 (실제 연구)</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
             {[
-              { i: '🏃', t: '주 150분 걷기 수준 운동', e: '기대수명 +3.4년',                    src: 'Moore 외, PLOS Medicine, 2012' },
-              { i: '📖', t: '꾸준한 책 읽기',          e: '12년 추적 사망위험 20% 감소',         src: 'Bavishi 외(예일대), Social Science & Medicine, 2016' },
-              { i: '✍️', t: '표현적 글쓰기 15~20분',   e: '정신·신체 건강 지표 개선',            src: 'Pennebaker(텍사스대 오스틴) 연구 계열' },
-              { i: '🧘', t: '8주 명상 프로그램',       e: '불안·우울·통증 완만한 개선',          src: 'Goyal 외, JAMA Internal Medicine, 2014 (메타분석)' },
+              { t: '주 150분 걷기 수준 운동', e: '기대수명 +3.4년',                    src: 'Moore 외, PLOS Medicine, 2012' },
+              { t: '꾸준한 책 읽기',          e: '12년 추적 사망위험 20% 감소',         src: 'Bavishi 외(예일대), Social Science & Medicine, 2016' },
+              { t: '표현적 글쓰기 15~20분',   e: '정신·신체 건강 지표 개선',            src: 'Pennebaker(텍사스대 오스틴) 연구 계열' },
+              { t: '8주 명상 프로그램',       e: '불안·우울·통증 완만한 개선',          src: 'Goyal 외, JAMA Internal Medicine, 2014 (메타분석)' },
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 22, marginBottom: 6 }}>{r.i}</p>
                 <p style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700, marginBottom: 4 }}>{r.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 700, marginBottom: 4 }}>{r.e}</p>
                 <p style={{ fontSize: 11, color: 'var(--muted)', fontStyle: 'italic' }}>출처: {r.src}</p>
@@ -325,7 +324,7 @@ export default function AgePage() {
 
         {/* 3-5. 메멘토 모리 철학 가이드 */}
         <section>
-          <h2 className="g-h2">📿 메멘토 모리 — 철학적 배경</h2>
+          <h2 className="g-h2">메멘토 모리 — 철학적 배경</h2>
           <div style={{
             background: 'rgba(155,89,182,0.05)',
             border: '1px solid rgba(155,89,182,0.25)',
@@ -384,7 +383,7 @@ export default function AgePage() {
             ))}
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
-            ⚠️ 띠가 언제 바뀌는지는 <strong style={{ color: 'var(--text)' }}>두 관행이 병존</strong>합니다. 민간 통념은 <strong style={{ color: 'var(--text)' }}>음력 설날(음력 1월 1일)</strong>을, 전통 사주명리학은 <strong style={{ color: 'var(--text)' }}>입춘(대개 양력 2월 3~4일)</strong>을 해의 경계로 삼습니다. 어느 기준이든 양력 1월~2월 초 출생자는 양력 연도 기준 띠와 다를 수 있으므로, 본 도구의 결과(양력 연도 기준)를 그대로 신뢰하기보다 음양력 변환기로 별도 확인을 권장합니다.
+            띠가 언제 바뀌는지는 <strong style={{ color: 'var(--text)' }}>두 관행이 병존</strong>합니다. 민간 통념은 <strong style={{ color: 'var(--text)' }}>음력 설날(음력 1월 1일)</strong>을, 전통 사주명리학은 <strong style={{ color: 'var(--text)' }}>입춘(대개 양력 2월 3~4일)</strong>을 해의 경계로 삼습니다. 어느 기준이든 양력 1월~2월 초 출생자는 양력 연도 기준 띠와 다를 수 있으므로, 본 도구의 결과(양력 연도 기준)를 그대로 신뢰하기보다 음양력 변환기로 별도 확인을 권장합니다.
           </p>
         </section>
 
@@ -443,8 +442,8 @@ export default function AgePage() {
             ].map(([m, stone, flower, mean], i) => (
               <div key={i} style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: '10px', padding: '10px 12px', fontSize: '12px' }}>
                 <p style={{ fontSize: '11px', color: 'var(--accent)', fontWeight: 700, marginBottom: '3px' }}>{m}</p>
-                <p style={{ color: 'var(--text)', fontWeight: 600 }}>💎 {stone}</p>
-                <p style={{ color: 'var(--muted)', marginTop: '2px' }}>🌹 {flower} · {mean}</p>
+                <p style={{ color: 'var(--text)', fontWeight: 600 }}>{stone}</p>
+                <p style={{ color: 'var(--muted)', marginTop: '2px' }}>{flower} · {mean}</p>
               </div>
             ))}
           </div>
@@ -487,15 +486,14 @@ export default function AgePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/edu/cosmic-calendar',    icon: '🌌', name: '코스믹 캘린더',     desc: '우주 138억 년을 1년으로 압축' },
-              { href: '/tools/edu/planet-comparison',  icon: '🪐', name: '행성 비교 계산기',  desc: '8행성 크기·중력·하루 비교' },
-              { href: '/tools/date/dday',              icon: '📅', name: 'D-Day 계산기', desc: '여러 D-day·페이스·두 날짜 사이' },
-              { href: '/tools/date/lunar',             icon: '🌙', name: '음양력 변환기',     desc: '띠·세시풍속 정확히 확인' },
-              { href: '/tools/date/military',          icon: '🎖️', name: '군 전역일 계산기',  desc: '입대일·전역일·복무율' },
-              { href: '/tools/date/jet-lag',           icon: '✈️', name: '시차 계산기',        desc: '도시 간 시차·도착 시간' },
+              { href: '/tools/edu/cosmic-calendar',    name: '코스믹 캘린더',     desc: '우주 138억 년을 1년으로 압축' },
+              { href: '/tools/edu/planet-comparison',  name: '행성 비교 계산기',  desc: '8행성 크기·중력·하루 비교' },
+              { href: '/tools/date/dday',              name: 'D-Day 계산기', desc: '여러 D-day·페이스·두 날짜 사이' },
+              { href: '/tools/date/lunar',             name: '음양력 변환기',     desc: '띠·세시풍속 정확히 확인' },
+              { href: '/tools/date/military',          name: '군 전역일 계산기',  desc: '입대일·전역일·복무율' },
+              { href: '/tools/date/jet-lag',           name: '시차 계산기',        desc: '도시 간 시차·도착 시간' },
             ].map((tool, i) => (
               <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

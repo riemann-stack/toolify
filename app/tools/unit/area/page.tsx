@@ -289,17 +289,16 @@ export default function AreaPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
             {[
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',     desc: '14개 분야 + 한국 전통 단위' },
-              { href: '/tools/finance/loan',       icon: '💳', name: '대출이자 계산기',       desc: '주택담보·전세자금 대출' },
-              { href: '/tools/finance/salary',     icon: '💰', name: '연봉 실수령액 계산기', desc: '월 실수령으로 평수 결정' },
-              { href: '/tools/finance/compound',   icon: '📈', name: '복리 계산기',           desc: '청약·전세금 적립 계산' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',     desc: '14개 분야 + 한국 전통 단위' },
+              { href: '/tools/finance/loan',       name: '대출이자 계산기',       desc: '주택담보·전세자금 대출' },
+              { href: '/tools/finance/salary',     name: '연봉 실수령액 계산기', desc: '월 실수령으로 평수 결정' },
+              { href: '/tools/finance/compound',   name: '복리 계산기',           desc: '청약·전세금 적립 계산' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

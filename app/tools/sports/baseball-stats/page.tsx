@@ -405,11 +405,11 @@ export default function BaseballStatsPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/league-scenarios', icon: '⚽', name: '축구 승점·경우의 수 계산기', desc: '시즌 승점 예측·조별리그 경우의 수' },
-              { href: '/tools/sports/golf-handicap',     icon: '⛳', name: '골프 핸디캡 계산기',       desc: 'WHS 방식 핸디캡·코스 핸디캡' },
-              { href: '/tools/sports/golf-distance',     icon: '🎯', name: '골프 비거리 계산기', desc: '클럽별 비거리·Gap 분석' },
-              { href: '/tools/sports/golf-cost',         icon: '🏌️', name: '골프 비용 계산기', desc: '그린피·카트·캐디 1인 정산' },
-              { href: '/tools/life/random',            icon: '🎲', name: '랜덤 추첨기',             desc: '대진표·순서 무작위 추첨' },
+              { href: '/tools/sports/league-scenarios', name: '축구 승점·경우의 수 계산기', desc: '시즌 승점 예측·조별리그 경우의 수' },
+              { href: '/tools/sports/golf-handicap',     name: '골프 핸디캡 계산기',       desc: 'WHS 방식 핸디캡·코스 핸디캡' },
+              { href: '/tools/sports/golf-distance',     name: '골프 비거리 계산기', desc: '클럽별 비거리·Gap 분석' },
+              { href: '/tools/sports/golf-cost',         name: '골프 비용 계산기', desc: '그린피·카트·캐디 1인 정산' },
+              { href: '/tools/life/random',            name: '랜덤 추첨기',             desc: '대진표·순서 무작위 추첨' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -424,7 +424,6 @@ export default function BaseballStatsPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

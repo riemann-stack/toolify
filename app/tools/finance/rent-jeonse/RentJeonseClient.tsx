@@ -326,13 +326,13 @@ function SimTab({ inputs, results, breakeven }: {
         {/* 손익분기점 */}
         <div className={styles.breakevenBox}>
           {breakeven.jeonse_vs_monthly !== null && (
-            <p>🔄 전세 ↔ 월세 손익분기점: <strong>{breakeven.jeonse_vs_monthly}개월 ({Math.floor(breakeven.jeonse_vs_monthly!/12)}년 {breakeven.jeonse_vs_monthly! % 12}개월)</strong></p>
+            <p>전세 ↔ 월세 손익분기점: <strong>{breakeven.jeonse_vs_monthly}개월 ({Math.floor(breakeven.jeonse_vs_monthly!/12)}년 {breakeven.jeonse_vs_monthly! % 12}개월)</strong></p>
           )}
           {breakeven.jeonse_vs_semi !== null && (
-            <p>🔄 전세 ↔ 반전세 손익분기점: <strong>{breakeven.jeonse_vs_semi}개월</strong></p>
+            <p>전세 ↔ 반전세 손익분기점: <strong>{breakeven.jeonse_vs_semi}개월</strong></p>
           )}
           {breakeven.monthly_vs_semi !== null && (
-            <p>🔄 월세 ↔ 반전세 손익분기점: <strong>{breakeven.monthly_vs_semi}개월</strong></p>
+            <p>월세 ↔ 반전세 손익분기점: <strong>{breakeven.monthly_vs_semi}개월</strong></p>
           )}
           {Object.values(breakeven).every((v) => v === null) && (
             <p className={styles.note}>이 기간 내 손익분기점이 발생하지 않음 — 한 옵션이 일관되게 우위.</p>
@@ -363,7 +363,7 @@ function SimTab({ inputs, results, breakeven }: {
           ))}
         </div>
         <p className={styles.note}>
-          💡 자기자본 {fmtKRW(inputs.ownCapital)}을 전세 보증금에 묶으면 위 수익을 포기하는 것 — 본 도구는 기대수익률 {inputs.expectedReturn}%로 기회비용을 자동 반영합니다.
+          자기자본 {fmtKRW(inputs.ownCapital)}을 전세 보증금에 묶으면 위 수익을 포기하는 것 — 본 도구는 기대수익률 {inputs.expectedReturn}%로 기회비용을 자동 반영합니다.
         </p>
       </section>
     </div>

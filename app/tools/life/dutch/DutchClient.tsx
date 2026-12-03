@@ -70,12 +70,12 @@ function RemainderSelect({ value, onChange }: { value: RemainderId; onChange: (v
 
 type Tab = 'simple' | 'drink' | 'person' | 'prepaid' | 'share'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'simple',  name: '간단 N빵',     icon: '' },
-  { id: 'drink',   name: '술값 분리',    icon: '' },
-  { id: 'person',  name: '개인별 정산',  icon: '' },
-  { id: 'prepaid', name: '선결제자 정산', icon: '' },
-  { id: 'share',   name: '카톡 공유',    icon: '' },
+const TABS: { id: Tab; name: string; }[] = [
+  { id: 'simple',  name: '간단 N빵' },
+  { id: 'drink',   name: '술값 분리' },
+  { id: 'person',  name: '개인별 정산' },
+  { id: 'prepaid', name: '선결제자 정산' },
+  { id: 'share',   name: '카톡 공유' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -381,7 +381,7 @@ export default function DutchClient() {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }} aria-hidden="true">{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
@@ -522,13 +522,13 @@ export default function DutchClient() {
                   <div className={styles.heroLabel}>1인당 (음주 여부별)</div>
                   <div className={styles.heroDual}>
                     <div className={styles.heroDualBox}>
-                      <div className={styles.heroDualLabel}>🚫 비음주 ({drinkResult.nonDrinkers}명)</div>
+                      <div className={styles.heroDualLabel}>비음주 ({drinkResult.nonDrinkers}명)</div>
                       <div className={`${styles.heroDualValue} ${styles.heroDualValueNon}`}>
                         <RollingNumber value={fmt(drinkResult.nonDrinkerAmount)} />원
                       </div>
                     </div>
                     <div className={styles.heroDualBox}>
-                      <div className={styles.heroDualLabel}>🍺 음주 ({dDrinkers}명)</div>
+                      <div className={styles.heroDualLabel}>음주 ({dDrinkers}명)</div>
                       <div className={`${styles.heroDualValue} ${styles.heroDualValueDrink}`}>
                         <RollingNumber value={fmt(drinkResult.drinkerAmount)} />원
                       </div>
@@ -542,13 +542,13 @@ export default function DutchClient() {
 
               {parseAmount(dDrink) > parseAmount(dTotal) && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>술값이 총액보다 큽니다</strong> — 총액 {fmt(parseAmount(dTotal))}원보다 술값 {fmt(parseAmount(dDrink))}원이 많습니다.
+                  <strong>술값이 총액보다 큽니다</strong> — 총액 {fmt(parseAmount(dTotal))}원보다 술값 {fmt(parseAmount(dDrink))}원이 많습니다.
                   음식값이 0원으로 계산되니 입력을 확인하세요.
                 </div>
               )}
               {dDrinkers === 0 && parseAmount(dDrink) > 0 && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>음주자가 0명</strong>이라 술값 {fmt(parseAmount(dDrink))}원이 정산에 포함되지 않았습니다.
+                  <strong>음주자가 0명</strong>이라 술값 {fmt(parseAmount(dDrink))}원이 정산에 포함되지 않았습니다.
                   음주자 수를 입력하거나, 술값까지 전원이 나누려면 술값을 0원으로 두고 [간단 N빵]을 사용하세요.
                 </div>
               )}
@@ -644,7 +644,6 @@ export default function DutchClient() {
                   <label className={styles.toggleLabel}>
                     <input type="checkbox" checked={p.drinker} aria-label={`${p.name || '참가자'} 음주자 여부`}
                       onChange={e => updateParticipant(p.id, { drinker: e.target.checked })} />
-                    <span aria-hidden="true">🍺</span>
                   </label>
                   <button type="button" className={`${styles.miniBtn} ${styles.miniDanger}`} aria-label="참가자 삭제"
                     onClick={() => removeParticipant(p.id)} disabled={participants.length <= 1}>×</button>
@@ -697,8 +696,8 @@ export default function DutchClient() {
 
               {parseAmount(sharedDrinks) > 0 && participants.every(p => !p.drinker) && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>음주자가 없습니다</strong> — 공동 술값 {fmt(parseAmount(sharedDrinks))}원은 음주자(🍺)에게만 분배되는데
-                  마신 사람으로 표시된 참가자가 없어 정산에서 빠졌습니다. 마신 사람을 🍺로 체크하세요.
+                  <strong>음주자가 없습니다</strong> — 공동 술값 {fmt(parseAmount(sharedDrinks))}원은 음주자()에게만 분배되는데
+                  마신 사람으로 표시된 참가자가 없어 정산에서 빠졌습니다. 마신 사람을 로 체크하세요.
                 </div>
               )}
 
@@ -716,7 +715,7 @@ export default function DutchClient() {
                   {personResult.rows.map((r, i) => (
                     <div key={i} className={styles.resultTableRow}>
                       <span className={styles.rtName}>
-                        {r.name}{r.drinker && <small aria-hidden="true">🍺</small>}
+                        {r.name}
                       </span>
                       <span className={styles.rtVal}>{fmt(r.ownAmount)}</span>
                       <span className={styles.rtVal}>{fmt(r.sharedShare)}</span>
@@ -796,7 +795,7 @@ export default function DutchClient() {
                 <label className={styles.toggleLabel} style={{ fontSize: 14, marginTop: 3, marginLeft: 4 }}>
                   <input type="checkbox" checked={!!p.isContributor}
                     onChange={e => updatePrepaid(p.id, { isContributor: e.target.checked })} />
-                  💝 찬조자 (부담 0원)
+                  찬조자 (부담 0원)
                 </label>
               </div>
             ))}
@@ -822,7 +821,7 @@ export default function DutchClient() {
 
               {!prepaidResult.isBalanced && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>결제 합계 ≠ 부담 합계</strong> — 차액 {fmt(Math.abs(prepaidResult.diff))}원.
+                  <strong>결제 합계 ≠ 부담 합계</strong> — 차액 {fmt(Math.abs(prepaidResult.diff))}원.
                   부담액을 다시 확인하거나 자동 균등 분배를 켜보세요.
                 </div>
               )}
@@ -900,7 +899,7 @@ export default function DutchClient() {
                   <button key={s} type="button" aria-pressed={shareSrc === s}
                     className={`${styles.optionBtn} ${shareSrc === s ? styles.optionActive : ''}`}
                     onClick={() => setShareSrc(s)}>
-                    <span aria-hidden="true">{t.icon}</span> {t.name}
+                     {t.name}
                   </button>
                 )
               })}

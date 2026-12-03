@@ -177,7 +177,7 @@
 }
 .expRow {
   display: grid;
-  grid-template-columns: 28px 1fr 110px 50px;
+  grid-template-columns: 1fr 110px 50px;
   align-items: center;
   gap: 8px;
   padding: 8px 4px;
@@ -236,7 +236,7 @@
   margin-top: -2px;
 }
 @media (max-width: 540px) {
-  .expRow { grid-template-columns: 24px 1fr 75px; gap: 6px; font-size: 15px; }
+  .expRow { grid-template-columns: 1fr 75px; gap: 6px; font-size: 15px; }
   .expCat { display: none; }
 }
 
@@ -319,7 +319,7 @@
 }
 .emfRow {
   display: grid;
-  grid-template-columns: 26px 1fr 150px 110px;
+  grid-template-columns: 1fr 150px 110px;
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
@@ -349,9 +349,9 @@
   font-family: var(--font-sans);
 }
 @media (max-width: 600px) {
-  .emfRow { grid-template-columns: 22px 1fr 120px; gap: 2px 6px; font-size: 14px; }
+  .emfRow { grid-template-columns: 1fr 120px; gap: 2px 6px; font-size: 14px; }
   /* 출처는 숨기지 않고 라벨 아래 줄로 내려 표기 (신뢰도 정보 유지) */
-  .emfSource { grid-column: 2 / -1; text-align: left; font-size: 13px; }
+  .emfSource { grid-column: 1 / -1; text-align: left; font-size: 13px; }
 }
 
 .inputWarn {

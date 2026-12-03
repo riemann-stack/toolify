@@ -248,12 +248,11 @@ export default function ChildHeightPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { icon: '😴', t: '수면', d: '성장호르몬은 잠든 뒤 처음 찾아오는 깊은 잠(서파수면) 구간에 가장 많이 분비됩니다. 흔히 말하는 「밤 10시~새벽 2시」처럼 시계 시각이 정해진 것이 아니라 잠드는 시점을 따라 움직이므로, 규칙적인 취침과 충분한 수면 시간이 핵심입니다. 초등학생 9~11시간, 청소년 8~10시간 수면이 권장됩니다.' },
-              { icon: '🥗', t: '영양', d: '근육·뼈를 만드는 단백질, 뼈 성장의 칼슘과 흡수를 돕는 비타민D가 중요합니다. 다만 과도한 열량으로 비만이 되면 사춘기가 빨라져 오히려 최종 키에 불리할 수 있습니다.' },
-              { icon: '🏃', t: '운동', d: '점프·달리기·스트레칭처럼 뼈에 적당한 자극을 주는 활동이 성장판을 돕습니다. 반대로 지나친 고강도 훈련·과도한 체중 부하는 역효과일 수 있습니다.' },
+              { t: '수면', d: '성장호르몬은 잠든 뒤 처음 찾아오는 깊은 잠(서파수면) 구간에 가장 많이 분비됩니다. 흔히 말하는 「밤 10시~새벽 2시」처럼 시계 시각이 정해진 것이 아니라 잠드는 시점을 따라 움직이므로, 규칙적인 취침과 충분한 수면 시간이 핵심입니다. 초등학생 9~11시간, 청소년 8~10시간 수면이 권장됩니다.' },
+              { t: '영양', d: '근육·뼈를 만드는 단백질, 뼈 성장의 칼슘과 흡수를 돕는 비타민D가 중요합니다. 다만 과도한 열량으로 비만이 되면 사춘기가 빨라져 오히려 최종 키에 불리할 수 있습니다.' },
+              { t: '운동', d: '점프·달리기·스트레칭처럼 뼈에 적당한 자극을 주는 활동이 성장판을 돕습니다. 반대로 지나친 고강도 훈련·과도한 체중 부하는 역효과일 수 있습니다.' },
             ].map((r, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', display: 'flex', gap: '14px' }}>
-                <span style={{ fontSize: '22px', flexShrink: 0, marginTop: '2px' }}>{r.icon}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{r.t}</p>
                   <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.8 }}>{r.d}</p>
@@ -293,8 +292,8 @@ export default function ChildHeightPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/bmi', icon: '⚖️', name: 'BMI 계산기', desc: '키·체중으로 비만도와 정상 체중 범위' },
-              { href: '/tools/date/age', icon: '🎂', name: '만 나이 계산기', desc: '아이 나이·생일 기준 정확한 만 나이' },
+              { href: '/tools/health/bmi', name: 'BMI 계산기', desc: '키·체중으로 비만도와 정상 체중 범위' },
+              { href: '/tools/date/age', name: '만 나이 계산기', desc: '아이 나이·생일 기준 정확한 만 나이' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -305,7 +304,6 @@ export default function ChildHeightPage() {
                   borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
                 }}
               >
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

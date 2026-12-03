@@ -160,7 +160,7 @@ export default function EggTimerClient() {
   const flashTitle = () => {
     if (typeof document === 'undefined') return
     if (origTitleRef.current === null) origTitleRef.current = document.title
-    document.title = '🥚 완료! — ' + origTitleRef.current
+    document.title = '완료! — ' + origTitleRef.current
   }
   const restoreTitle = () => {
     if (typeof document === 'undefined' || origTitleRef.current === null) return
@@ -218,7 +218,7 @@ export default function EggTimerClient() {
             flashTitle()
             if (isInstapotRunRef.current) {
               // 인스턴트팟 5-5-5: 압력 5분 → 자연 감압 5분 → 얼음물 5분
-              notify('🥚 압력 조리 완료!', '자연 감압 5분이 진행됩니다')
+              notify('압력 조리 완료!', '자연 감압 5분이 진행됩니다')
               phaseTimeoutRef.current = setTimeout(() => {
                 phaseTimeoutRef.current = null
                 setPhase('releasing')
@@ -226,7 +226,7 @@ export default function EggTimerClient() {
                 setRunning(true)
               }, 800)
             } else {
-              notify('🥚 계란 완성!', '얼음물에 식히기를 시작하세요')
+              notify('계란 완성!', '얼음물에 식히기를 시작하세요')
               // 5분 식히기 자동 시작
               phaseTimeoutRef.current = setTimeout(() => {
                 phaseTimeoutRef.current = null
@@ -239,7 +239,7 @@ export default function EggTimerClient() {
             beep(3, 770, 0.25)
             vibrate()
             flashTitle()
-            notify('♨️ 자연 감압 완료', '이제 얼음물에 5분 식히세요')
+            notify('자연 감압 완료', '이제 얼음물에 5분 식히세요')
             phaseTimeoutRef.current = setTimeout(() => {
               phaseTimeoutRef.current = null
               setPhase('cooling')
@@ -250,7 +250,7 @@ export default function EggTimerClient() {
             beep(3, 660, 0.25)
             vibrate()
             flashTitle()
-            notify('❄️ 식히기 완료', '이제 껍질을 벗기세요')
+            notify('식히기 완료', '이제 껍질을 벗기세요')
             releaseWakeLock()
             setPhase('idle')
           }
@@ -364,7 +364,6 @@ export default function EggTimerClient() {
               className={`${styles.recipeChip} ${activeRecipe === r.id ? styles.recipeChipActive : ''}`}
               aria-pressed={activeRecipe === r.id}
               onClick={() => applyRecipe(r.id)}>
-              <span className={styles.recipeEmoji}>{r.emoji}</span>
               <span className={styles.recipeLabel}>{r.label.replace(/^[^\s]+\s/, '')}</span>
             </button>
           ))}
@@ -434,7 +433,6 @@ export default function EggTimerClient() {
               className={`${styles.methodCard} ${inputs.methodId === m.id ? styles.methodCardActive : ''}`}
               aria-pressed={inputs.methodId === m.id}
               onClick={() => update('methodId', m.id)}>
-              <span className={styles.methodEmoji}>{m.emoji}</span>
               <div>
                 <p className={styles.methodLabel}>{m.label}</p>
                 <p className={styles.methodNote}>{m.note}</p>
@@ -444,7 +442,7 @@ export default function EggTimerClient() {
         </div>
         {inputs.methodId === 'instapot' && (
           <p className={styles.note}>
-            ℹ️ 인스턴트팟 5-5-5는 익힘 단계·크기·시작 온도·개수·고도 설정과 무관하게 <strong>표준 완숙</strong>으로 익습니다.
+            인스턴트팟 5-5-5는 익힘 단계·크기·시작 온도·개수·고도 설정과 무관하게 <strong>표준 완숙</strong>으로 익습니다.
           </p>
         )}
       </section>
@@ -531,7 +529,7 @@ export default function EggTimerClient() {
           {phase !== 'idle' && (
             <>
               <p className={styles.timerPhase}>
-                {phase === 'cooking' ? '🔥 조리 중' : phase === 'releasing' ? '♨️ 자연 감압 중' : '❄️ 얼음물 식히기'}
+                {phase === 'cooking' ? '조리 중' : phase === 'releasing' ? '자연 감압 중' : '얼음물 식히기'}
               </p>
               <p className={styles.timerCountdown}>{fmtMS(remaining)}</p>
               <div className={styles.timerControls}>
@@ -548,7 +546,7 @@ export default function EggTimerClient() {
 
         {/* 식히기 안내 */}
         <div className={styles.coolingHint}>
-          <p>❄️ <strong>완성 직후 즉시 얼음물에 5분</strong> — 노른자 회녹색 변색 방지 + 껍질 벗기기 쉬워짐</p>
+          <p><strong>완성 직후 즉시 얼음물에 5분</strong> — 노른자 회녹색 변색 방지 + 껍질 벗기기 쉬워짐</p>
           <p style={{ marginTop: 4, color: 'var(--muted)' }}>다른 앱으로 넘어가거나 화면을 끄면 브라우저가 타이머를 멈추거나 늦출 수 있어요. 조리 중에는 이 화면을 켜 두세요.</p>
         </div>
       </section>
@@ -590,7 +588,6 @@ export default function EggTimerClient() {
           {TROUBLESHOOTS.map((t) => (
             <div key={t.id} className={styles.troubleCard}>
               <div className={styles.troubleHead}>
-                <span className={styles.troubleEmoji}>{t.emoji}</span>
                 <span className={styles.troubleTitle}>{t.title}</span>
               </div>
               <p className={styles.troubleProblem}>{t.problem}</p>

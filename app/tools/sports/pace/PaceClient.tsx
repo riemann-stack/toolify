@@ -57,22 +57,22 @@ function getSplits(distanceKm: number): SplitRow[] {
   if (eq(distanceKm, 5)) {
     return [1, 2, 3, 4, 5].map(d => ({
       distanceKm: d, label: `${d}km`,
-      landmark: d === 5 ? '🏁 5km 완주' : undefined,
+      landmark: d === 5 ? '5km 완주' : undefined,
     }))
   }
   if (eq(distanceKm, 10)) {
     return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(d => ({
       distanceKm: d, label: `${d}km`,
-      landmark: d === 5 ? '⏱️ 절반' : d === 10 ? '🏁 10km 완주' : undefined,
+      landmark: d === 5 ? '절반' : d === 10 ? '10km 완주' : undefined,
     }))
   }
   if (eq(distanceKm, 21.0975)) {
     return [
       { distanceKm: 5,        label: '5km' },
-      { distanceKm: 10,       label: '10km',       landmark: '⏱️ 절반 부근' },
+      { distanceKm: 10,       label: '10km',       landmark: '절반 부근' },
       { distanceKm: 15,       label: '15km' },
       { distanceKm: 20,       label: '20km' },
-      { distanceKm: 21.0975,  label: '21.0975km',  landmark: '🏁 하프 완주' },
+      { distanceKm: 21.0975,  label: '21.0975km',  landmark: '하프 완주' },
     ]
   }
   if (eq(distanceKm, 42.195)) {
@@ -81,12 +81,12 @@ function getSplits(distanceKm: number): SplitRow[] {
       { distanceKm: 10,      label: '10km' },
       { distanceKm: 15,      label: '15km' },
       { distanceKm: 20,      label: '20km' },
-      { distanceKm: 21.0975, label: '21.0975km',  landmark: '🏁 하프 통과' },
+      { distanceKm: 21.0975, label: '21.0975km',  landmark: '하프 통과' },
       { distanceKm: 25,      label: '25km' },
-      { distanceKm: 30,      label: '30km',       landmark: '🔴 마의 30km' },
+      { distanceKm: 30,      label: '30km',       landmark: '마의 30km' },
       { distanceKm: 35,      label: '35km' },
       { distanceKm: 40,      label: '40km' },
-      { distanceKm: 42.195,  label: '42.195km',   landmark: '🏆 풀 완주' },
+      { distanceKm: 42.195,  label: '42.195km',   landmark: '풀 완주' },
     ]
   }
 
@@ -94,13 +94,13 @@ function getSplits(distanceKm: number): SplitRow[] {
   const rows: SplitRow[] = []
   const step = distanceKm <= 10.5 ? 1 : 5
   for (let d = step; d < distanceKm - EPS; d += step) {
-    rows.push({ distanceKm: d, label: `${d}km`, landmark: d === 30 ? '🔴 마의 30km' : undefined })
+    rows.push({ distanceKm: d, label: `${d}km`, landmark: d === 30 ? '마의 30km' : undefined })
   }
   if (distanceKm > 21.0975 + EPS) {
-    rows.push({ distanceKm: 21.0975, label: '21.0975km', landmark: '🏁 하프 통과' })
+    rows.push({ distanceKm: 21.0975, label: '21.0975km', landmark: '하프 통과' })
     rows.sort((a, b) => a.distanceKm - b.distanceKm)
   }
-  rows.push({ distanceKm, label: `${distanceKm}km`, landmark: '🏁 완주' })
+  rows.push({ distanceKm, label: `${distanceKm}km`, landmark: '완주' })
   return rows
 }
 
@@ -267,7 +267,7 @@ export default function PaceClient() {
   const handleCopy = async () => {
     if (!result1) return
     const lines = [
-      `🏃 러닝 페이스 결과`,
+      `러닝 페이스 결과`,
       `페이스 ${result1.paceStr}/km × ${distLabel(dist)}`,
       `예상 완주: ${result1.time}`,
       `트레드밀 시속: ${result1.kph} km/h`,
@@ -321,7 +321,7 @@ export default function PaceClient() {
             <label className={styles.cardLabel}>
               페이스 × 거리 입력
               {lastSaved && (
-                <span className={styles.savedHint}>💾 마지막 저장: {lastSaved}</span>
+                <span className={styles.savedHint}>마지막 저장: {lastSaved}</span>
               )}
             </label>
             <div className={styles.inputRow1}>
@@ -467,7 +467,7 @@ export default function PaceClient() {
                     </div>
                   </div>
                   <p className={styles.negNote}>
-                    ⚠️ 충분히 훈련된 러너에게 권장. 초보는 일정 페이스 익히기 우선.
+                    충분히 훈련된 러너에게 권장. 초보는 일정 페이스 익히기 우선.
                   </p>
                 </div>
               )}
@@ -616,7 +616,7 @@ export default function PaceClient() {
               </div>
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 12, lineHeight: 1.75 }}>
-              💡 트레드밀은 시속(km/h)으로 표시됩니다. 야외 페이스와 동일하게 설정하려면 위에서 변환 후 트레드밀에 입력하세요.
+              트레드밀은 시속(km/h)으로 표시됩니다. 야외 페이스와 동일하게 설정하려면 위에서 변환 후 트레드밀에 입력하세요.
             </p>
           </div>
         </>
@@ -634,14 +634,12 @@ export default function PaceClient() {
         <p className={styles.crossToolTitle}>다음 단계로</p>
         <div className={styles.crossToolGrid}>
           <Link href="/tools/sports/interval-training" className={styles.crossToolBtn}>
-            <span className={styles.crossToolIcon}>🏃‍♂️</span>
             <span>
               <strong>인터벌 훈련 계산기</strong>
               <span className={styles.crossToolSub}>VDOT·인터벌 페이스·훈련 스케줄</span>
             </span>
           </Link>
           <Link href="/tools/sports/race-predictor" className={styles.crossToolBtn}>
-            <span className={styles.crossToolIcon}>🎯</span>
             <span>
               <strong>마라톤 기록 계산기</strong>
               <span className={styles.crossToolSub}>VDOT·Riegel 공식 기록 예측</span>

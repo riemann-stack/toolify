@@ -327,32 +327,26 @@ export default function HolidayTablePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/cooking/kimjang" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🥬</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>김장 양 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>배추·양념 + KAMIS 연동</div>
             </Link>
             <Link href="/tools/cooking/serving" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍽️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>1인분 분량 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>일상 식단·장보기</div>
             </Link>
             <Link href="/tools/cooking/recipe" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>📐</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>레시피 비율 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>인분 자동 보정</div>
             </Link>
             <Link href="/tools/cooking/food-storage" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🧊</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 보관 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>명절 후 남은 음식</div>
             </Link>
             <Link href="/tools/date/lunar" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🌙</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>음력 변환기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>명절·제사 음력 날짜</div>
             </Link>
             <Link href="/tools/life/dutch" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍻</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>더치페이 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>형제·자매 분담</div>
             </Link>

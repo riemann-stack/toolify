@@ -70,12 +70,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/interior/ac-capacity', icon: '❄️', name: '에어컨 평형 계산기', desc: '면적·향·층수로 추천 평형' },
-  { href: '/tools/interior/ventilation', icon: '💨', name: '환기량 계산기', desc: '부피·인원으로 필요 환기량' },
-  { href: '/tools/life/laundry-dry', icon: '🧺', name: '빨래 건조 시간 계산기', desc: '습도·온도별 건조 시간' },
-  { href: '/tools/interior/room-area', icon: '📐', name: '공간 면적 계산기', desc: '벽·바닥·평수·부피' },
-  { href: '/tools/cooking/food-storage', icon: '🥬', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간' },
-  { href: '/tools/unit/area', icon: '🏠', name: '평수 변환기', desc: '평↔㎡ 면적 변환' },
+  { href: '/tools/interior/ac-capacity', name: '에어컨 평형 계산기', desc: '면적·향·층수로 추천 평형' },
+  { href: '/tools/interior/ventilation', name: '환기량 계산기', desc: '부피·인원으로 필요 환기량' },
+  { href: '/tools/life/laundry-dry', name: '빨래 건조 시간 계산기', desc: '습도·온도별 건조 시간' },
+  { href: '/tools/interior/room-area', name: '공간 면적 계산기', desc: '벽·바닥·평수·부피' },
+  { href: '/tools/cooking/food-storage', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기간' },
+  { href: '/tools/unit/area', name: '평수 변환기', desc: '평↔㎡ 면적 변환' },
 ]
 
 export default function DehumidifierPage() {
@@ -261,7 +261,6 @@ export default function DehumidifierPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

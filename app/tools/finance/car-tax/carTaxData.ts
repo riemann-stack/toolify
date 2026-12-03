@@ -212,19 +212,19 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
 
 /* ─── 라벨 ─── */
 export const CAR_TYPE_LABEL: Record<CarType, string> = {
-  normal:   '🚗 일반 승용',
-  light:    '🚙 경차 (1000cc↓)',
-  business: '🚕 영업용',
-  ev:       '⚡ 전기·수소',
-  hybrid:   '🔋 하이브리드',
+  normal:   '일반 승용',
+  light:    '경차 (1000cc↓)',
+  business: '영업용',
+  ev:       '전기·수소',
+  hybrid:   '하이브리드',
 }
 
 export const FUEL_LABEL: Record<FuelType, string> = {
-  gasoline: '⛽ 휘발유',
-  diesel:   '🛢️ 경유',
-  lpg:      '🟢 LPG',
-  electric: '🔌 전기',
-  hybrid:   '🔋 하이브리드',
+  gasoline: '휘발유',
+  diesel:   '경유',
+  lpg:      'LPG',
+  electric: '전기',
+  hybrid:   '하이브리드',
 }
 
 export const EXEMPTION_LABEL = {
@@ -249,7 +249,7 @@ export const TAX_TABLE_NON_BUSINESS = [
 
 /* ─── 양도 안내 ─── */
 export const TRANSFER_NOTE = {
-  title: '💰 양도 시점',
+  title: '양도 시점',
   points: [
     '자동차는 양도소득세 과세대상(소득세법 §94: 부동산·주식 등)에 들어가지 않아 개인이 파는 중고차 차익은 양도세가 없음',
     '양도 시 보유 일수 비례로 자동차세 자동 환급/환수',
@@ -261,12 +261,12 @@ export const TRANSFER_NOTE = {
 
 /* ─── 절세 팁 ─── */
 export const SAVING_TIPS = [
-  { title: '🗓️ 자동차세 연납 (1월)', detail: '1월 일괄 납부 시 약 4.6% 할인 (2026년 공제율 5%). 3/6/9월 납부 대비 큰 절감' },
-  { title: '⚡ 친환경차 선택',         detail: '전기차 취득세 140만원 면제 + 자동차세 13만원 정액. 5년 보유 시 약 200~400만원 절감' },
-  { title: '👨‍👩‍👧‍👦 다자녀 가구',      detail: '18세 미만 자녀 3명 이상은 1대 취득세 면제(6인승↓ 140만 한도), 2명은 50% 경감(70만 한도) — 2027년까지' },
-  { title: '🚙 경차 선택',             detail: '취득세 75만원까지 면제(2027년까지)·공채 매입 면제, 경차 유류세 환급 연 30만원 한도' },
-  { title: '🏥 장애인·상이 국가유공자', detail: '요건을 갖춘 본인 명의 1대 한정 — 취득세·자동차세 모두 면제' },
-  { title: '🛢️ 노후 경유차',           detail: '유로4 이하(대략 2011년 이전 제작) 경유차는 환경개선부담금 부과. 조기폐차 지원금 활용' },
-  { title: '⏳ 12년 이상 보유',        detail: '자동차세 최대 50% 감면. 장기 보유 가성비 ↑' },
-  { title: '🏎️ 배기량 선택',           detail: '1600cc 이하는 cc당 140원, 초과는 200원. 단가 차이로 연 10만원+ 차이' },
+  { title: '자동차세 연납 (1월)', detail: '1월 일괄 납부 시 약 4.6% 할인 (2026년 공제율 5%). 3/6/9월 납부 대비 큰 절감' },
+  { title: '친환경차 선택',         detail: '전기차 취득세 140만원 면제 + 자동차세 13만원 정액. 5년 보유 시 약 200~400만원 절감' },
+  { title: '다자녀 가구',      detail: '18세 미만 자녀 3명 이상은 1대 취득세 면제(6인승↓ 140만 한도), 2명은 50% 경감(70만 한도) — 2027년까지' },
+  { title: '경차 선택',             detail: '취득세 75만원까지 면제(2027년까지)·공채 매입 면제, 경차 유류세 환급 연 30만원 한도' },
+  { title: '장애인·상이 국가유공자', detail: '요건을 갖춘 본인 명의 1대 한정 — 취득세·자동차세 모두 면제' },
+  { title: '노후 경유차',           detail: '유로4 이하(대략 2011년 이전 제작) 경유차는 환경개선부담금 부과. 조기폐차 지원금 활용' },
+  { title: '12년 이상 보유',        detail: '자동차세 최대 50% 감면. 장기 보유 가성비 ↑' },
+  { title: '배기량 선택',           detail: '1600cc 이하는 cc당 140원, 초과는 200원. 단가 차이로 연 10만원+ 차이' },
 ]

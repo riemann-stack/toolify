@@ -203,13 +203,12 @@ export default function PomodoroPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { e: '🌅', t: '가장 집중 잘 되는 시간대', d: '사람마다 다르지만 흔히 기상 후 2~4시간 무렵에 인지 능력이 높다고 알려져 있습니다. 정답은 사람마다 다르니 본인의 골든 타임을 통계로 직접 확인하고 가장 어려운 작업을 그 시간에 배치하세요.' },
-              { e: '📅', t: '가장 생산적인 요일', d: '흔히 주 중반(화·수)이 집중도가 높다고 이야기되지만 개인차가 큽니다. 본인 패턴을 확인해 어려운 작업을 적절히 배치하세요.' },
-              { e: '🔥', t: '연속 일수 (Streak)', d: '매일 1회 이상 집중한 일수를 카운트합니다. 흔히 \'21일이면 습관\'이라고 하지만, Lally 등(2010)의 연구에서 행동이 자동화되기까지 걸린 기간은 중앙값 약 66일, 사람과 행동에 따라 18~254일로 편차가 컸습니다 — 꾸준함이 핵심입니다.' },
-              { e: '📊', t: '주간 막대 그래프', d: '최근 7일 집중 횟수를 한눈에 비교. 컨디션 변화·외부 일정 영향을 시각적으로 확인할 수 있습니다.' },
+              { t: '가장 집중 잘 되는 시간대', d: '사람마다 다르지만 흔히 기상 후 2~4시간 무렵에 인지 능력이 높다고 알려져 있습니다. 정답은 사람마다 다르니 본인의 골든 타임을 통계로 직접 확인하고 가장 어려운 작업을 그 시간에 배치하세요.' },
+              { t: '가장 생산적인 요일', d: '흔히 주 중반(화·수)이 집중도가 높다고 이야기되지만 개인차가 큽니다. 본인 패턴을 확인해 어려운 작업을 적절히 배치하세요.' },
+              { t: '연속 일수 (Streak)', d: '매일 1회 이상 집중한 일수를 카운트합니다. 흔히 \'21일이면 습관\'이라고 하지만, Lally 등(2010)의 연구에서 행동이 자동화되기까지 걸린 기간은 중앙값 약 66일, 사람과 행동에 따라 18~254일로 편차가 컸습니다 — 꾸준함이 핵심입니다.' },
+              { t: '주간 막대 그래프', d: '최근 7일 집중 횟수를 한눈에 비교. 컨디션 변화·외부 일정 영향을 시각적으로 확인할 수 있습니다.' },
             ].map((s, i) => (
               <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{s.e}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>{s.t}</p>
                   <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{s.d}</p>
@@ -265,14 +264,14 @@ export default function PomodoroPage() {
               </thead>
               <tbody>
                 {[
-                  { n: '🌧️ 빗소리',    p: '핑크 노이즈 계열, 일정한 리듬',     s: '독서·집필·수면' },
-                  { n: '☕ 카페 소음', p: '낮은 대화 + 식기 소리, ~70dB',     s: '창의적 작업·아이디어' },
-                  { n: '🌲 숲·새소리', p: '자연음, 스트레스 후 회복을 돕는다는 보고', s: '명상·낮은 강도 작업' },
-                  { n: '🌊 파도소리', p: '저주파 리듬, 진정 효과',           s: '스트레스 ↑ 시 휴식' },
-                  { n: '🔥 장작 소리', p: 'ASMR 효과, 따뜻한 분위기',          s: '겨울철 야간 작업' },
-                  { n: '💨 선풍기',    p: '고른 광대역 소음, 주변 소리 가림',  s: '시끄러운 환경 차단' },
-                  { n: '🎧 Lo-Fi',     p: '가사 없는 부드러운 비트',          s: '코딩·반복 작업' },
-                  { n: '🤫 정적',      p: '완전한 무음',                     s: '고난도 인지·암기' },
+                  { n: '빗소리',    p: '핑크 노이즈 계열, 일정한 리듬',     s: '독서·집필·수면' },
+                  { n: '카페 소음', p: '낮은 대화 + 식기 소리, ~70dB',     s: '창의적 작업·아이디어' },
+                  { n: '숲·새소리', p: '자연음, 스트레스 후 회복을 돕는다는 보고', s: '명상·낮은 강도 작업' },
+                  { n: '파도소리', p: '저주파 리듬, 진정 효과',           s: '스트레스 ↑ 시 휴식' },
+                  { n: '장작 소리', p: 'ASMR 효과, 따뜻한 분위기',          s: '겨울철 야간 작업' },
+                  { n: '선풍기',    p: '고른 광대역 소음, 주변 소리 가림',  s: '시끄러운 환경 차단' },
+                  { n: 'Lo-Fi',     p: '가사 없는 부드러운 비트',          s: '코딩·반복 작업' },
+                  { n: '정적',      p: '완전한 무음',                     s: '고난도 인지·암기' },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.n}</td>
@@ -302,17 +301,16 @@ export default function PomodoroPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-day 계산기',     desc: '시험·마감까지 남은 날' },
-              { href: '/tools/health/weightloss', icon: '🎯', name: '목표 체중 감량',    desc: '건강 목표 관리' },
-              { href: '/tools/life/ladder',       icon: '🪜', name: '사다리타기',        desc: '쉬는 시간 미니 게임' },
-              { href: '/tools/life/zodiac',       icon: '✨', name: '띠·별자리 계산기',  desc: '가족·친구와 함께' },
+              { href: '/tools/date/dday',         name: 'D-day 계산기',     desc: '시험·마감까지 남은 날' },
+              { href: '/tools/health/weightloss', name: '목표 체중 감량',    desc: '건강 목표 관리' },
+              { href: '/tools/life/ladder',       name: '사다리타기',        desc: '쉬는 시간 미니 게임' },
+              { href: '/tools/life/zodiac',       name: '띠·별자리 계산기',  desc: '가족·친구와 함께' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '20px' }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '2px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</div>

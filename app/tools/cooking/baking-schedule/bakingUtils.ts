@@ -4,7 +4,7 @@
    ────────────────────────────────────────────────────── */
 
 import {
-  BREAD_PRESETS, TEMP_MULTIPLIERS, MIXING_METHODS, FERMENTATION_MODES, emojiForStep,
+  BREAD_PRESETS, TEMP_MULTIPLIERS, MIXING_METHODS, FERMENTATION_MODES,
   type BreadPreset, type StepDef, type TempInfo, type FermentationMode,
   type MixingMethod,
 } from './breadPresets'
@@ -12,7 +12,6 @@ import {
 export type ScheduleStep = {
   id: string
   name: string
-  emoji: string
   startTime: Date
   endTime: Date
   duration: number   // 분
@@ -181,7 +180,6 @@ export function generateForwardSchedule(
     steps.push({
       id: sd.id,
       name: sd.name,
-      emoji: emojiForStep(sd.id),
       startTime: start,
       endTime: new Date(cur),
       duration: minutes,
@@ -243,7 +241,6 @@ export function generateBackwardSchedule(
     steps.push({
       id: sd.id,
       name: sd.name,
-      emoji: emojiForStep(sd.id),
       startTime: start,
       endTime: new Date(cur),
       duration: minutes,
@@ -442,10 +439,10 @@ export function calcWaterTemp(input: DDTInput): DDTResult {
   }
 
   if (waterTempC >= 50) {
-    warning = '⚠️ 50℃ 이상 — 효모 사멸 가능성 큼. 입력값(목표 반죽 온도·실내 온도·마찰열)을 다시 확인하세요'
+    warning = '50℃ 이상 — 효모 사멸 가능성 큼. 입력값(목표 반죽 온도·실내 온도·마찰열)을 다시 확인하세요'
   }
   if (waterTempC < -5) {
-    warning = '⚠️ 영하 — 현실적으로 불가능. 목표 반죽 온도를 더 높게 설정하거나 실내·밀가루 온도를 낮춘 뒤 다시 계산하세요'
+    warning = '영하 — 현실적으로 불가능. 목표 반죽 온도를 더 높게 설정하거나 실내·밀가루 온도를 낮춘 뒤 다시 계산하세요'
   }
 
   return {
@@ -463,7 +460,7 @@ export function seasonalWaterGuide(roomTempC: number): { season: string; advice:
   if (roomTempC <= 18)      return { season: '겨울 (실내 18℃ 이하)', advice: '물 35~40℃로 목표 반죽 온도(24~26℃)를 맞추고, 따뜻한 곳에서 발효' }
   if (roomTempC <= 24)      return { season: '봄·가을 (19~24℃)',     advice: '물 20~25℃ — 수돗물로 충분. 표준 발효 환경' }
   if (roomTempC <= 28)      return { season: '여름 (25~28℃)',         advice: '물 10~18℃ + 얼음 1~2개. 발효 빠름, 부피 자주 확인' }
-  return                          { season: '폭염 (29℃ 이상)',         advice: '⚠️ 물 5~10℃ + 얼음 + 차가운 밀가루(냉장 보관). 냉장 발효 적극 활용' }
+  return                          { season: '폭염 (29℃ 이상)',         advice: '물 5~10℃ + 얼음 + 차가운 밀가루(냉장 보관). 냉장 발효 적극 활용' }
 }
 
 /** 권장 반죽 온도 → 1차 발효 시간 보정 배율 (실내 온도 기반과 별개로 반죽 온도 기준) */

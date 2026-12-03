@@ -256,9 +256,9 @@ export default function RacePredictorClient() {
       s.cum = cum
       // 랜드마크는 '구간 끝 ≈ 지점'이 아니라 '구간이 지점을 통과'로 판정해야 한다.
       // (5km 단위라 하프 21.0975는 20~25 구간 안에 들어와 경계 판정으로는 절대 안 잡힘)
-      if (Math.abs(s.to - stratKm) < 1e-6) s.mark = '🏆 결승'
-      else if (stratKm > 21.6 && s.from < 21.0975 && 21.0975 <= s.to) s.mark = '🏁 하프'
-      else if (stratKm > 30.5 && s.from < 30 && 30 <= s.to) s.mark = '🔴 마의 30km'
+      if (Math.abs(s.to - stratKm) < 1e-6) s.mark = '결승'
+      else if (stratKm > 21.6 && s.from < 21.0975 && 21.0975 <= s.to) s.mark = '하프'
+      else if (stratKm > 30.5 && s.from < 30 && 30 <= s.to) s.mark = '마의 30km'
     }
     return segs
   }, [goalSec, stratKm, strategy])
@@ -318,10 +318,10 @@ export default function RacePredictorClient() {
       {/* ── 탭 헤더 ── */}
       <div className={`${styles.tabs} ${styles.tabs4}`}>
         {([
-          { k: 'predict',  l: '🏁 기록 예측' },
-          { k: 'reverse',  l: '🎯 목표 역산' },
-          { k: 'strategy', l: '📊 페이스 전략' },
-          { k: 'records',  l: '📈 내 기록' },
+          { k: 'predict',  l: '기록 예측' },
+          { k: 'reverse',  l: '목표 역산' },
+          { k: 'strategy', l: '페이스 전략' },
+          { k: 'records',  l: '내 기록' },
         ] as const).map((t) => (
           <button key={t.k} type="button" aria-pressed={tab === t.k} className={`${styles.tab} ${tab === t.k ? styles.tabActive : ''}`} onClick={() => setTab(t.k)}>
             {t.l}
@@ -497,13 +497,13 @@ export default function RacePredictorClient() {
 
                     {env.warning === 'danger' && (
                       <div className={styles.dangerCard}>
-                        <strong>🔴 위험 — 30°C 이상</strong>
+                        <strong>위험 — 30°C 이상</strong>
                         <p>열사병 위험이 매우 높습니다. 평시 페이스 -15%로 시작, 5km마다 수분·전해질, 어지러움·구토 시 즉시 중단·119. 가능하면 다른 시즌 대회 고려.</p>
                       </div>
                     )}
                     {env.warning === 'caution' && (
                       <div className={styles.cautionCard}>
-                        <strong>⚠️ 주의 — 25~29°C</strong>
+                        <strong>주의 — 25~29°C</strong>
                         <p>평시 페이스 -10%로 시작, 충분한 수분(15~20분마다 물·전해질), 어지러움 시 즉시 중단·119.</p>
                       </div>
                     )}
@@ -544,7 +544,7 @@ export default function RacePredictorClient() {
                       <span className={styles.demoFactor}>(보정 계수 {demoBaseline.factor.toFixed(2)})</span>
                     </p>
                     <p className={styles.demoNote}>
-                      💡 WMA 연령 계수 경향을 10년 단위로 단순화한 근사값 — 개인차 큼. 꾸준한 훈련 = 연령 극복 가능.
+                      WMA 연령 계수 경향을 10년 단위로 단순화한 근사값 — 개인차 큼. 꾸준한 훈련 = 연령 극복 가능.
                     </p>
                   </div>
                 )}
@@ -607,7 +607,7 @@ export default function RacePredictorClient() {
           {validBase && (
             <section className={styles.optionCard}>
               <button type="button" className={styles.saveBtn} onClick={addRecordFromCurrent}>
-                📈 이 기록 저장 (📈 내 기록 탭에서 추이 확인)
+                이 기록 저장 (내 기록 탭에서 추이 확인)
               </button>
             </section>
           )}
@@ -719,14 +719,14 @@ export default function RacePredictorClient() {
                     </p>
                     {vdotGap > 0 && (
                       <p className={styles.gapEstimate}>
-                        💡 일반적으로 VDOT 1↑ ≈ 6~12주 꾸준한 훈련. 약 <strong>{weeksEstimate}주</strong> ({Math.max(1, Math.round(weeksEstimate / 4.345))}개월) 예상.
+                        일반적으로 VDOT 1↑ ≈ 6~12주 꾸준한 훈련. 약 <strong>{weeksEstimate}주</strong> ({Math.max(1, Math.round(weeksEstimate / 4.345))}개월) 예상.
                       </p>
                     )}
                   </div>
                 )}
 
                 <p className={styles.gapHint}>
-                  📚 더 빨라지려면: 인터벌·역치 훈련 + 충분한 회복 + 30km+ 장거리 주.
+                  더 빨라지려면: 인터벌·역치 훈련 + 충분한 회복 + 30km+ 장거리 주.
                   심화 훈련 스케줄은 <Link href="/tools/sports/interval-training" className={styles.crossLink}>인터벌 훈련 계산기</Link>에서.
                 </p>
               </section>
@@ -821,7 +821,7 @@ export default function RacePredictorClient() {
                 })}
               </div>
               <p className={styles.zoneXLink}>
-                📚 심화 (인터벌 페이스 정확·400m 랩·4~16주 훈련 스케줄): <Link href="/tools/sports/interval-training" className={styles.crossLink}>인터벌 훈련 계산기</Link>
+                심화 (인터벌 페이스 정확·400m 랩·4~16주 훈련 스케줄): <Link href="/tools/sports/interval-training" className={styles.crossLink}>인터벌 훈련 계산기</Link>
                 {' · '}
                 단순 페이스↔시간 변환: <Link href="/tools/sports/pace" className={styles.crossLink}>러닝 페이스 계산기</Link>
               </p>
@@ -844,7 +844,7 @@ export default function RacePredictorClient() {
               </tbody>
             </table>
             <p className={styles.gapHint}>
-              ⚠️ 특정 대회 추천 X · 일반 정보만. 참가 신청은 공식 홈페이지에서.
+              특정 대회 추천 X · 일반 정보만. 참가 신청은 공식 홈페이지에서.
             </p>
           </section>
         </div>
@@ -859,7 +859,7 @@ export default function RacePredictorClient() {
             <div className={styles.optionCard}>
               <p className={styles.emptyMsg}>
                 저장된 기록이 없습니다.<br />
-                <strong>🏁 기록 예측</strong> 탭에서 기록 입력 후 <strong>📈 이 기록 저장</strong> 버튼을 눌러주세요.<br />
+                <strong>기록 예측</strong> 탭에서 기록 입력 후 <strong>이 기록 저장</strong> 버튼을 눌러주세요.<br />
                 <span style={{ fontSize: 14, color: 'var(--muted)' }}>※ 모든 기록은 본 브라우저(localStorage)에만 저장됩니다.</span>
               </p>
             </div>
@@ -898,7 +898,7 @@ export default function RacePredictorClient() {
           )}
 
           <p className={styles.disclaimerTone}>
-            💡 통계는 본인 발전 참고용. 0인 달도 OK·쉬어가는 달도 OK. 부상 시 즉시 휴식·의료 상담.
+            통계는 본인 발전 참고용. 0인 달도 OK·쉬어가는 달도 OK. 부상 시 즉시 휴식·의료 상담.
           </p>
         </div>
       )}

@@ -113,9 +113,9 @@ export default function HikingTimeClient() {
 
   /* 안전도 텍스트 */
   const safetyMessage = result.isDanger
-    ? `🚨 일몰(${inputs.sunsetTime}) 이후 도착 — 야간 산행 위험!`
+    ? `일몰(${inputs.sunsetTime}) 이후 도착 — 야간 산행 위험!`
     : result.isRisky
-      ? `⚠️ 일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이후 도착 — 헤드랜턴 필수`
+      ? `일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이후 도착 — 헤드랜턴 필수`
       : `✓ 일몰 1시간 전(${fmtHHMM(result.turnaroundMinutes)}) 이전 도착 — 안전`
 
   const activePresetData = activePreset ? MOUNTAINS.find((m) => m.id === activePreset) : null
@@ -162,9 +162,9 @@ export default function HikingTimeClient() {
                 <span className={`${styles.diffBadge} ${styles[`diff_${m.difficulty}`]}`}>{m.difficulty}</span>
               </div>
               <p className={styles.mountainStats}>
-                <span>📏 {m.distanceKm}km</span>
-                <span>📈 +{m.elevGainM}m</span>
-                <span>⏱️ {m.baseHours}h</span>
+                <span>{m.distanceKm}km</span>
+                <span>+{m.elevGainM}m</span>
+                <span>{m.baseHours}h</span>
               </p>
               <p className={styles.mountainDesc}>{m.description}</p>
             </button>
@@ -478,7 +478,7 @@ export default function HikingTimeClient() {
 
         {/* 비상 연락 */}
         <div className={styles.emergencyCard}>
-          <p className={styles.gapTitle}>🚨 비상 연락처</p>
+          <p className={styles.gapTitle}>비상 연락처</p>
           <div className={styles.emergencyGrid}>
             <a href="tel:119" className={styles.emergencyItem}>
               <span className={styles.emergencyNum}>119</span>
@@ -489,7 +489,6 @@ export default function HikingTimeClient() {
               <span>국립공원공단 고객센터<br/>(예약·일반 문의, 사고는 119)</span>
             </a>
             <div className={styles.emergencyItem}>
-              <span className={styles.emergencyApp}>📱</span>
               <span>산림청 &quot;산림안전&quot; 앱<br/>(GPS 좌표 신고)</span>
             </div>
           </div>
@@ -507,7 +506,7 @@ export default function HikingTimeClient() {
 
         {/* 비상 대응 */}
         <div className={styles.optionCard}>
-          <p className={styles.gapTitle}>🆘 비상 상황 대응</p>
+          <p className={styles.gapTitle}>비상 상황 대응</p>
           <div className={styles.emergencySteps}>
             {EMERGENCY.map((e, i) => (
               <div key={i} className={styles.emergencyStep}>
@@ -581,7 +580,7 @@ function TimelineSvg({ timeline, sunsetMinutes, startMinutes }: { timeline: Time
           <>
             <line x1={sunsetX} y1={padT-10} x2={sunsetX} y2={H-padB+10} stroke="var(--red-600)" strokeWidth="2" strokeDasharray="4 3" />
             <text x={sunsetX} y={padT-12} fill="var(--red-600)" fontSize="10" textAnchor="middle" fontWeight="700">
-              🌅 일몰 {fmtHHMM(sunsetMinutes)}
+              일몰 {fmtHHMM(sunsetMinutes)}
             </text>
           </>
         )}

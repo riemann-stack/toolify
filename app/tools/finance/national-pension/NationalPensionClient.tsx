@@ -354,7 +354,6 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
       {/* ── 결과: 히어로 ── */}
       {!result.eligible ? (
         <div className={s.notEligible}>
-          <p className={s.notEligibleIcon} aria-hidden>⏳</p>
           <p className={s.notEligibleTitle}>아직 수급 자격 전입니다</p>
           <p className={s.notEligibleSub}>
             가입 <strong>10년(120개월) 이상</strong>부터 노령연금을 받습니다.
@@ -364,7 +363,6 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
         </div>
       ) : !hasIncome ? (
         <div className={s.notEligible}>
-          <p className={s.notEligibleIcon} aria-hidden>💰</p>
           <p className={s.notEligibleTitle}>평균 소득월액을 입력하세요</p>
           <p className={s.notEligibleSub}>
             평균 기준소득월액(B)을 입력하면 예상 노령연금액이 계산됩니다.
@@ -482,15 +480,15 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
 
           {breakEven && breakEven.ageAtCrossover !== null ? (
             <div className={s.tipBox}>
-              💡 단순 손익분기 연령: 약 <strong>만 {breakEven.ageAtCrossover.toFixed(1)}세</strong>
+              단순 손익분기 연령: 약 <strong>만 {breakEven.ageAtCrossover.toFixed(1)}세</strong>
               {mode === 'early'
                 ? ' — 이 나이를 넘겨 오래 받을수록 정상수령이 누적상 유리해집니다.'
                 : ' — 이 나이를 넘겨 오래 받을수록 연기연금이 누적상 유리해집니다.'}
             </div>
           ) : !birthValid ? (
-            <div className={s.tipBox}>💡 출생연도(4자리)를 입력하면 단순 손익분기 연령을 계산합니다.</div>
+            <div className={s.tipBox}>출생연도(4자리)를 입력하면 단순 손익분기 연령을 계산합니다.</div>
           ) : (
-            <div className={s.tipBox}>💡 입력 조건에서는 단순 누적 손익분기 교차가 발생하지 않습니다.</div>
+            <div className={s.tipBox}>입력 조건에서는 단순 누적 손익분기 교차가 발생하지 않습니다.</div>
           )}
           <p className={s.helpText}>
             ※ 손익분기는 <strong>보정·물가·기대수명을 반영하지 않은</strong> 단순 누적 수령액 교차점입니다. 실제 유불리는 건강·물가상승·소득공백 등에 따라 달라지므로 참고용입니다.

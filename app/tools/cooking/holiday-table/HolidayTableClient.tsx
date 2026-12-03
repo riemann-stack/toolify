@@ -154,7 +154,7 @@ export default function HolidayTableClient() {
     const cfg = HOLIDAYS[holidayId]
     const fmt = cfg.formats[formatId]
     const lines: string[] = [
-      `# ${cfg.emoji} ${cfg.name} ${fmt.name} (${people}${unitWord})`,
+      `# ${cfg.name} ${fmt.name} (${people}${unitWord})`,
       ``,
       `_예상 총 비용 **${grandTotal.toLocaleString()}원** · 1${unitWord}당 **${perPersonCost.toLocaleString()}원**_`,
       ``,
@@ -211,7 +211,6 @@ export default function HolidayTableClient() {
                 className={`${s.holidayBtn} ${on ? s.holidayActive : ''}`}
                 onClick={() => setHolidayId(id)}
               >
-                <span className={s.holidayEmoji}>{h.emoji}</span>
                 <span className={s.holidayName}>{h.name}</span>
                 <span className={s.holidayDesc}>{h.description}</span>
               </button>
@@ -268,7 +267,7 @@ export default function HolidayTableClient() {
         </div>
         {isJesaRitual && (
           <p className={s.layoutNote} style={{ marginTop: 10 }}>
-            ℹ️ 제사 정석·간소 차림은 <strong>조상 1위(位)당</strong> 분량입니다. 참석 인원이 아니라 <strong>모시는 위(位) 수(보통 1~2위)</strong>를 입력하세요. (제사 후 음복 식사는 「음복 식사」 형식 + 참석 인원 기준)
+            제사 정석·간소 차림은 <strong>조상 1위(位)당</strong> 분량입니다. 참석 인원이 아니라 <strong>모시는 위(位) 수(보통 1~2위)</strong>를 입력하세요. (제사 후 음복 식사는 「음복 식사」 형식 + 참석 인원 기준)
           </p>
         )}
       </div>
@@ -279,7 +278,7 @@ export default function HolidayTableClient() {
           {/* 라이브 영역은 라벨+숫자만 — 새로고침 버튼·출처 문구(heroFootRow)는 제외 */}
           <div role="status">
           <div className={s.heroLabel}>
-            {cfg.emoji} {cfg.name} {fmt.name} · {people}{unitWord}
+            {cfg.name} {fmt.name} · {people}{unitWord}
           </div>
           <div className={s.heroBigRow}>
             <div className={s.heroBigItem}>
@@ -407,7 +406,7 @@ export default function HolidayTableClient() {
             ))}
           </div>
           <p className={s.layoutNote}>
-            💡 방향은 제주가 신위를 바라보는 기준으로, <strong>제주의 오른쪽이 동쪽</strong>입니다. <strong>어동육서</strong>는 생선을 오른쪽(동), 고기를 왼쪽(서)에 놓는다는 뜻이고, <strong>홍동백서</strong>는 붉은 과일을 오른쪽, 흰 과일을 왼쪽에 둡니다. <strong>조율이시</strong>는 왼쪽부터 대추·밤·배·감(곶감) 순서인데, 홍동백서와 겹치는 부분은 집안마다 따르는 방식이 다릅니다.
+            방향은 제주가 신위를 바라보는 기준으로, <strong>제주의 오른쪽이 동쪽</strong>입니다. <strong>어동육서</strong>는 생선을 오른쪽(동), 고기를 왼쪽(서)에 놓는다는 뜻이고, <strong>홍동백서</strong>는 붉은 과일을 오른쪽, 흰 과일을 왼쪽에 둡니다. <strong>조율이시</strong>는 왼쪽부터 대추·밤·배·감(곶감) 순서인데, 홍동백서와 겹치는 부분은 집안마다 따르는 방식이 다릅니다.
           </p>
         </div>
       )}

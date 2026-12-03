@@ -437,7 +437,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
             <label className={`${styles.checkItem} ${showHourly ? styles.checkItemActive : ''}`} style={{ margin: 0 }}>
               <input type="checkbox" checked={showHourly} onChange={e => setShowHourly(e.target.checked)} />
               <div>
-                <strong>⏰ 체감 시급 보기</strong>
+                <strong>체감 시급 보기</strong>
                 <small>야근·출퇴근 시간을 포함한 실질 시급까지 계산</small>
               </div>
             </label>
@@ -520,13 +520,13 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
 
               {hourly.perceivedHourlyNet < MIN_HOURLY_WAGE_2026 && (
                 <div className={styles.warnBox}>
-                  ⚠️ <strong>체감 시급이 2026년 최저시급({won(MIN_HOURLY_WAGE_2026)})보다 낮습니다.</strong>
+                  <strong>체감 시급이 2026년 최저시급({won(MIN_HOURLY_WAGE_2026)})보다 낮습니다.</strong>
                   {' '}출퇴근·야근 부담이 큰 직장 환경입니다. 직장 환경 점검을 권장합니다.
                 </div>
               )}
 
               <div className={styles.infoBox}>
-                💡 <strong>참고</strong> — 2026년 최저시급 {won(MIN_HOURLY_WAGE_2026)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
+                <strong>참고</strong> — 2026년 최저시급 {won(MIN_HOURLY_WAGE_2026)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
               </div>
             </>
           )}
@@ -581,7 +581,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
               </div>
 
               <div className={styles.infoBox}>
-                💡 <strong>협상 안정 범위</strong> — {formatEok(reverseResult.rangeLow)} ~ {formatEok(reverseResult.rangeHigh)}.
+                <strong>협상 안정 범위</strong> — {formatEok(reverseResult.rangeLow)} ~ {formatEok(reverseResult.rangeHigh)}.
                 이직·연봉 협상 시 본 범위로 시작하면 안정적으로 목표 월 실수령에 도달할 수 있습니다.
               </div>
 

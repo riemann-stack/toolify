@@ -11,11 +11,11 @@ export type Phase = 'menstrual' | 'follicular' | 'ovulation' | 'luteal'
  * color·bgColor = 도넛 채움·범례 점·배경 전용 (난포기 노랑·황체기 연보라는 흰 배경 글자 대비 미달).
  * ink = 글자(텍스트·SVG text)용 토큰 — 흰 배경 AA(4.5:1) 이상.
  */
-export const PHASE_META: Record<Phase, { label: string; emoji: string; color: string; bgColor: string; ink: string }> = {
-  menstrual:  { label: '생리기', emoji: '🩸', color: 'var(--red-600)', bgColor: 'rgba(220, 38, 38, 0.18)', ink: 'var(--danger)' },
-  follicular: { label: '난포기', emoji: '🌱', color: '#FFD93E', bgColor: 'rgba(255, 217, 62, 0.18)', ink: 'var(--warning)' },
-  ovulation:  { label: '배란기', emoji: '🥚', color: 'var(--emerald-600)', bgColor: 'rgba(16, 185, 129, 0.20)', ink: 'var(--cat-finance-ink)' },
-  luteal:     { label: '황체기', emoji: '🌙', color: '#B885DA', bgColor: 'rgba(184, 133, 218, 0.18)', ink: 'var(--cat-unit-ink)' },
+export const PHASE_META: Record<Phase, { label: string; color: string; bgColor: string; ink: string }> = {
+  menstrual:  { label: '생리기', color: 'var(--red-600)', bgColor: 'rgba(220, 38, 38, 0.18)', ink: 'var(--danger)' },
+  follicular: { label: '난포기', color: '#FFD93E', bgColor: 'rgba(255, 217, 62, 0.18)', ink: 'var(--warning)' },
+  ovulation:  { label: '배란기', color: 'var(--emerald-600)', bgColor: 'rgba(16, 185, 129, 0.20)', ink: 'var(--cat-finance-ink)' },
+  luteal:     { label: '황체기', color: '#B885DA', bgColor: 'rgba(184, 133, 218, 0.18)', ink: 'var(--cat-unit-ink)' },
 }
 
 export type Regularity = 'regular' | 'mild-irregular' | 'irregular'
@@ -34,9 +34,9 @@ export const PMS_LEVEL_LABEL: Record<PMSLevel, string> = {
 
 export type Lifestyle = 'exercise' | 'diet' | 'sleep'
 export const LIFESTYLE_LABEL: Record<Lifestyle, string> = {
-  'exercise': '🏃 러닝/규칙 운동 중',
-  'diet':     '🥗 다이어트 중',
-  'sleep':    '😴 수면 패턴 추적',
+  'exercise': '러닝/규칙 운동 중',
+  'diet':     '다이어트 중',
+  'sleep':    '수면 패턴 추적',
 }
 
 // ── 날짜 유틸 (라이브러리 없음) ──────────
@@ -506,7 +506,7 @@ export const PHASE_GUIDES: Record<Phase, PhaseGuide> = {
     nutrition: '철분·단백질 신경쓰기 (붉은 살코기·시금치·콩 일반 안내). 따뜻한 음료',
     sleep: '평소보다 30분~1시간 더 — 회복 우선',
     notes: ['복부 보온', '카페인·찬 음료 줄이기', '본인 컨디션 우선'],
-    warning: '⚠️ 심한 통증·과다 출혈 지속 시 산부인과 전문의 상담을 받으세요',
+    warning: '심한 통증·과다 출혈 지속 시 산부인과 전문의 상담을 받으세요',
   },
   follicular: {
     phase: 'follicular',
@@ -539,6 +539,6 @@ export const PHASE_GUIDES: Record<Phase, PhaseGuide> = {
       '식욕 ↑ 가능 — 자책 X',
       '격렬한 다이어트보다 유지 모드',
     ],
-    warning: '⚠️ 심한 PMS (일상 영향) 시 산부인과 상담',
+    warning: '심한 PMS (일상 영향) 시 산부인과 상담',
   },
 }

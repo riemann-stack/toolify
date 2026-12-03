@@ -484,7 +484,7 @@
 .fluidList { display: flex; flex-direction: column; gap: 2px; }
 .fluidRow {
   display: grid;
-  grid-template-columns: 28px 130px 100px 70px 1fr;
+  grid-template-columns: 130px 100px 70px 1fr;
   align-items: center;
   gap: 10px;
   padding: 7px 4px;
@@ -494,7 +494,7 @@
 }
 .fluidRow:last-child { border-bottom: none; }
 @media (max-width: 600px) {
-  .fluidRow { grid-template-columns: 24px minmax(0, 1fr) 90px 60px; gap: 8px; font-size: 14px; }
+  .fluidRow { grid-template-columns: minmax(0, 1fr) 90px 60px; gap: 8px; font-size: 14px; }
   .fluidNote { display: none; }
 }
 .fluidEmoji { font-size: 18px; line-height: 1; text-align: center; }

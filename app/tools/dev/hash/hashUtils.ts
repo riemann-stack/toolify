@@ -33,7 +33,7 @@ export const ALGORITHMS: AlgorithmMeta[] = [
     bits: 128,
     hexLen: 32,
     safety: 'integrity',
-    badgeLabel: '🟡 무결성 전용',
+    badgeLabel: '무결성 전용',
     badgeColor: 'var(--amber-600)',
     description: '1992년 발표, 2004년 충돌 공격 발견. 빠르지만 보안 부적합.',
     useCases: '체크섬, 캐시 버스팅, 중복 검출',
@@ -45,7 +45,7 @@ export const ALGORITHMS: AlgorithmMeta[] = [
     bits: 160,
     hexLen: 40,
     safety: 'integrity',
-    badgeLabel: '🟡 무결성 전용',
+    badgeLabel: '무결성 전용',
     badgeColor: 'var(--amber-600)',
     description: '1995년 발표, 2017년 SHAttered 충돌 시연. 디지털 서명 부적합.',
     useCases: 'Git 커밋 ID, 레거시 호환, HMAC-SHA1',
@@ -57,7 +57,7 @@ export const ALGORITHMS: AlgorithmMeta[] = [
     bits: 256,
     hexLen: 64,
     safety: 'safe',
-    badgeLabel: '🟢 안전 (권장)',
+    badgeLabel: '안전 (권장)',
     badgeColor: 'var(--teal-600)',
     description: 'SHA-2 계열. 현재 가장 널리 쓰이는 안전한 해시. NIST 표준.',
     useCases: 'HTTPS, 블록체인, JWT, SRI, 디지털 서명',
@@ -69,7 +69,7 @@ export const ALGORITHMS: AlgorithmMeta[] = [
     bits: 384,
     hexLen: 96,
     safety: 'safe',
-    badgeLabel: '🟢 안전',
+    badgeLabel: '안전',
     badgeColor: 'var(--teal-600)',
     description: 'SHA-2 계열 384bit(SHA-512를 잘라 쓴 변형). SRI integrity 값에 가장 흔히 쓰임.',
     useCases: 'SRI(integrity), TLS, 고보안',
@@ -81,7 +81,7 @@ export const ALGORITHMS: AlgorithmMeta[] = [
     bits: 512,
     hexLen: 128,
     safety: 'safe',
-    badgeLabel: '🟢 안전',
+    badgeLabel: '안전',
     badgeColor: 'var(--teal-600)',
     description: 'SHA-2 계열 512bit. 64bit 시스템에서 SHA-256보다 빠름.',
     useCases: '고보안 디지털 서명, 금융, 정부 표준',
@@ -90,10 +90,10 @@ export const ALGORITHMS: AlgorithmMeta[] = [
 ]
 
 export const HMAC_ALGORITHMS: AlgorithmMeta[] = [
-  { id: 'sha1', name: 'HMAC-SHA1', bits: 160, hexLen: 40, safety: 'integrity', badgeLabel: '🟡 레거시', badgeColor: 'var(--amber-600)', description: 'AWS Signature V2 등 레거시.', useCases: '레거시 API', speed: '빠름' },
-  { id: 'sha256', name: 'HMAC-SHA256', bits: 256, hexLen: 64, safety: 'safe', badgeLabel: '🟢 표준', badgeColor: 'var(--teal-600)', description: '가장 널리 쓰이는 HMAC. JWT HS256, AWS V4, 웹훅 표준.', useCases: 'GitHub/Slack 웹훅, JWT, AWS', speed: '빠름' },
-  { id: 'sha384', name: 'HMAC-SHA384', bits: 384, hexLen: 96, safety: 'safe', badgeLabel: '🟢 안전', badgeColor: 'var(--teal-600)', description: 'JWT HS384, 고보안 토큰.', useCases: 'JWT HS384, 고보안 인증', speed: '빠름' },
-  { id: 'sha512', name: 'HMAC-SHA512', bits: 512, hexLen: 128, safety: 'safe', badgeLabel: '🟢 고보안', badgeColor: 'var(--teal-600)', description: '최강 보안 HMAC. JWT HS512.', useCases: 'JWT HS512, 금융·정부', speed: '64bit 시스템 빠름' },
+  { id: 'sha1', name: 'HMAC-SHA1', bits: 160, hexLen: 40, safety: 'integrity', badgeLabel: '레거시', badgeColor: 'var(--amber-600)', description: 'AWS Signature V2 등 레거시.', useCases: '레거시 API', speed: '빠름' },
+  { id: 'sha256', name: 'HMAC-SHA256', bits: 256, hexLen: 64, safety: 'safe', badgeLabel: '표준', badgeColor: 'var(--teal-600)', description: '가장 널리 쓰이는 HMAC. JWT HS256, AWS V4, 웹훅 표준.', useCases: 'GitHub/Slack 웹훅, JWT, AWS', speed: '빠름' },
+  { id: 'sha384', name: 'HMAC-SHA384', bits: 384, hexLen: 96, safety: 'safe', badgeLabel: '안전', badgeColor: 'var(--teal-600)', description: 'JWT HS384, 고보안 토큰.', useCases: 'JWT HS384, 고보안 인증', speed: '빠름' },
+  { id: 'sha512', name: 'HMAC-SHA512', bits: 512, hexLen: 128, safety: 'safe', badgeLabel: '고보안', badgeColor: 'var(--teal-600)', description: '최강 보안 HMAC. JWT HS512.', useCases: 'JWT HS512, 금융·정부', speed: '64bit 시스템 빠름' },
 ]
 
 export const getAlgorithm = (id: AlgorithmId): AlgorithmMeta =>
@@ -107,7 +107,6 @@ export const getHmacAlgorithm = (id: HmacAlgorithmId): AlgorithmMeta =>
    ───────────────────────────────────────────── */
 export interface WebhookPreset {
   id: string
-  emoji: string
   name: string
   algorithm: HmacAlgorithmId
   format: OutputFormat
@@ -118,27 +117,27 @@ export interface WebhookPreset {
 
 export const WEBHOOK_PRESETS: WebhookPreset[] = [
   {
-    id: 'github', emoji: '🐙', name: 'GitHub Webhook',
+    id: 'github', name: 'GitHub Webhook',
     algorithm: 'sha256', format: 'hex_lower',
     header: 'X-Hub-Signature-256: sha256=<hex>',
     desc: 'GitHub 웹훅 페이로드 서명 검증',
     example: 'GitHub 저장소 Settings → Webhooks → Secret 입력 후 푸시 이벤트 시 헤더로 전송됨',
   },
   {
-    id: 'slack', emoji: '💬', name: 'Slack Signing',
+    id: 'slack', name: 'Slack Signing',
     algorithm: 'sha256', format: 'hex_lower',
     header: 'X-Slack-Signature: v0=<hex>',
     desc: 'Slack 슬래시 명령·이벤트 검증',
     example: 'Signing Secret + 타임스탬프 + 본문 = HMAC. 5분 이내 요청만 유효',
   },
   {
-    id: 'aws', emoji: '☁️', name: 'AWS Signature V4',
+    id: 'aws', name: 'AWS Signature V4',
     algorithm: 'sha256', format: 'hex_lower',
     desc: 'AWS API 요청 인증 (S3·DynamoDB 등)',
     example: '4단계 KDF: kDate → kRegion → kService → kSigning → 최종 서명',
   },
   {
-    id: 'jwt_hs256', emoji: '🎫', name: 'JWT HS256',
+    id: 'jwt_hs256', name: 'JWT HS256',
     algorithm: 'sha256', format: 'base64url',
     desc: 'JSON Web Token HS256 서명',
     example: 'header.payload (Base64URL) → HMAC-SHA256 → Base64URL 서명. JWT 토큰 마지막 부분',

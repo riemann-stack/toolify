@@ -7,24 +7,24 @@ export type DebugCategory = 'all' | 'auth' | 'cors' | 'timeout' | 'rate' | 'serv
 /* ─────────────────────────────────────────────
    카테고리 메타
    ───────────────────────────────────────────── */
-export const CATEGORY_META: Record<CategoryKey, { color: string; label: string; range: string; desc: string; emoji: string }> = {
-  '1xx':           { color: '#888888', label: 'Informational', range: '100–199', desc: '정보성 응답 (드물게 사용)', emoji: 'ℹ️' },
-  '2xx':           { color: 'var(--teal-600)', label: 'Success',       range: '200–299', desc: '요청 성공',                emoji: '✅' },
-  '3xx':           { color: 'var(--cyan-600)', label: 'Redirect',      range: '300–399', desc: '리다이렉트',              emoji: '↪️' },
-  '4xx':           { color: 'var(--amber-600)', label: 'Client Error',  range: '400–499', desc: '클라이언트 오류',          emoji: '⚠️' },
-  '5xx':           { color: 'var(--pink-600)', label: 'Server Error',  range: '500–599', desc: '서버 오류',               emoji: '🚨' },
-  nonstandard:     { color: 'var(--amethyst)', label: 'Non-standard',  range: '벤더',     desc: 'Cloudflare·nginx 비표준',  emoji: '🔌' },
+export const CATEGORY_META: Record<CategoryKey, { color: string; label: string; range: string; desc: string; }> = {
+  '1xx':           { color: '#888888', label: 'Informational', range: '100–199', desc: '정보성 응답 (드물게 사용)' },
+  '2xx':           { color: 'var(--teal-600)', label: 'Success',       range: '200–299', desc: '요청 성공' },
+  '3xx':           { color: 'var(--cyan-600)', label: 'Redirect',      range: '300–399', desc: '리다이렉트' },
+  '4xx':           { color: 'var(--amber-600)', label: 'Client Error',  range: '400–499', desc: '클라이언트 오류' },
+  '5xx':           { color: 'var(--pink-600)', label: 'Server Error',  range: '500–599', desc: '서버 오류' },
+  nonstandard:     { color: 'var(--amethyst)', label: 'Non-standard',  range: '벤더',     desc: 'Cloudflare·nginx 비표준' },
 }
 
-export const CATEGORIES: { id: CategoryFilter; label: string; emoji: string }[] = [
-  { id: 'all',         label: '전체',     emoji: '✨' },
-  { id: '1xx',         label: '1xx',      emoji: 'ℹ️' },
-  { id: '2xx',         label: '2xx',      emoji: '✅' },
-  { id: '3xx',         label: '3xx',      emoji: '↪️' },
-  { id: '4xx',         label: '4xx',      emoji: '⚠️' },
-  { id: '5xx',         label: '5xx',      emoji: '🚨' },
-  { id: 'nonstandard', label: '비표준',   emoji: '🔌' },
-  { id: 'favorites',   label: '⭐ 즐겨찾기', emoji: '⭐' },
+export const CATEGORIES: { id: CategoryFilter; label: string; }[] = [
+  { id: 'all',         label: '전체' },
+  { id: '1xx',         label: '1xx' },
+  { id: '2xx',         label: '2xx' },
+  { id: '3xx',         label: '3xx' },
+  { id: '4xx',         label: '4xx' },
+  { id: '5xx',         label: '5xx' },
+  { id: 'nonstandard', label: '비표준' },
+  { id: 'favorites',   label: '⭐ 즐겨찾기' },
 ]
 
 export const POPULAR_CODES = [200, 301, 302, 400, 401, 403, 404, 429, 500, 502, 503, 504]
@@ -37,7 +37,6 @@ export interface StatusCode {
   category: CategoryKey
   name: string                              /* English */
   nameKr: string                            /* Korean */
-  emoji: string
   shortDesc: string                         /* 한 줄 한국어 */
   longDesc: string                          /* 자세한 한국어 */
   whenItHappens: string[]                   /* 발생 시기 (3-5) */
@@ -57,7 +56,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ 1xx Informational (3) ═══ */
   {
     code: 100, category: '1xx', name: 'Continue', nameKr: '계속',
-    emoji: 'ℹ️',
     shortDesc: '클라이언트가 요청을 계속 보내도 됨',
     longDesc: 'Expect: 100-continue 헤더로 큰 본문 전송 전에 서버 OK 확인. 거의 사용 안됨.',
     whenItHappens: ['POST/PUT 큰 본문 전송 전 서버 사전 확인', 'curl --expect100-timeout 사용 시'],
@@ -66,7 +64,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 101, category: '1xx', name: 'Switching Protocols', nameKr: '프로토콜 전환',
-    emoji: '🔀',
     shortDesc: '프로토콜 전환 요청 수락 (예: HTTP → WebSocket)',
     longDesc: 'Upgrade 헤더로 요청한 프로토콜로 전환. WebSocket 핸드셰이크에서 자주 사용.',
     whenItHappens: ['WebSocket 연결 수립', 'HTTP/1.1 → HTTP/2 업그레이드'],
@@ -76,7 +73,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 103, category: '1xx', name: 'Early Hints', nameKr: '조기 힌트',
-    emoji: '💨',
     shortDesc: '최종 응답 전 미리 힌트 전송 (preload·preconnect)',
     longDesc: '서버가 본 응답 처리 중에 미리 Link 헤더로 리소스 preload 힌트 전송. 페이지 로딩 속도 향상.',
     whenItHappens: ['Cloudflare·Fastly 등 CDN이 preload 힌트 전송', '대형 사이트 LCP 최적화'],
@@ -87,7 +83,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ 2xx Success (7) ═══ */
   {
     code: 200, category: '2xx', name: 'OK', nameKr: '성공',
-    emoji: '✅',
     shortDesc: '요청이 성공적으로 처리되었습니다',
     longDesc: '가장 일반적인 성공 응답. GET/POST/PUT/DELETE 등 모든 메서드의 정상 처리. 본문에 결과 포함.',
     whenItHappens: ['GET 요청이 정상 데이터 반환', 'POST 처리 후 결과 본문 반환', 'API가 정상 응답', 'PUT으로 리소스 정상 업데이트'],
@@ -98,7 +93,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 201, category: '2xx', name: 'Created', nameKr: '생성됨',
-    emoji: '🎉',
     shortDesc: 'POST 요청으로 새 리소스가 생성되었습니다',
     longDesc: 'POST·PUT 요청으로 새 리소스가 생성됨. Location 헤더에 새 리소스 URL 포함 권장.',
     whenItHappens: ['POST /users 로 새 사용자 생성', 'PUT /articles/123 으로 새 게시글 등록', 'PaymentIntent 생성 등 결제 객체 생성'],
@@ -109,7 +103,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 202, category: '2xx', name: 'Accepted', nameKr: '수락됨',
-    emoji: '⏳',
     shortDesc: '요청은 수락되었지만 처리는 비동기로 진행 중',
     longDesc: '비동기 작업·큐 처리 시작 — 결과는 별도 polling 또는 webhook으로 확인.',
     whenItHappens: ['배치 작업 큐에 추가', '대용량 파일 처리·이메일 발송 비동기', 'AWS SQS·SNS·Lambda 비동기 호출'],
@@ -119,7 +112,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 204, category: '2xx', name: 'No Content', nameKr: '본문 없음',
-    emoji: '📭',
     shortDesc: '성공했지만 응답 본문이 없습니다',
     longDesc: '주로 DELETE 성공 또는 PUT 후 변경 사항만 알릴 때. 본문 0 bytes.',
     whenItHappens: ['DELETE /users/123 정상 삭제', 'PUT 후 변경 결과 반환 불필요', 'CORS preflight OPTIONS 성공 응답'],
@@ -129,7 +121,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 206, category: '2xx', name: 'Partial Content', nameKr: '부분 콘텐츠',
-    emoji: '📦',
     shortDesc: '범위(Range) 요청이 성공해 일부 콘텐츠 반환',
     longDesc: 'Range 헤더로 파일 일부만 받을 때 응답. 동영상 스트리밍·이어받기.',
     whenItHappens: ['동영상 streaming (YouTube·Netflix)', '파일 이어받기 (resume download)', 'Content-Range 응답'],
@@ -138,7 +129,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 207, category: '2xx', name: 'Multi-Status', nameKr: '다중 상태',
-    emoji: '📊',
     shortDesc: 'WebDAV — 여러 리소스 상태를 한 번에 응답',
     longDesc: 'WebDAV (Web Distributed Authoring) 전용. XML 본문에 여러 리소스의 상태 포함.',
     whenItHappens: ['WebDAV PROPFIND·PROPPATCH 요청', 'Microsoft Exchange·OwnCloud·Nextcloud'],
@@ -147,7 +137,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 226, category: '2xx', name: 'IM Used', nameKr: 'IM 사용됨',
-    emoji: '🔧',
     shortDesc: 'Delta encoding (RFC 3229) — 거의 사용 안됨',
     longDesc: 'HTTP Delta Encoding 응답. 매우 드물게 사용.',
     whenItHappens: ['Delta encoding 지원 서버 (실무에서 보기 매우 드묾)'],
@@ -158,7 +147,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ 3xx Redirect (7) ═══ */
   {
     code: 300, category: '3xx', name: 'Multiple Choices', nameKr: '여러 선택',
-    emoji: '🔀',
     shortDesc: '여러 응답 후보 중 클라이언트가 선택',
     longDesc: '거의 사용 안됨. 자원에 여러 표현(언어·형식)이 있을 때.',
     whenItHappens: ['콘텐츠 협상 (드묾)'],
@@ -167,7 +155,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 301, category: '3xx', name: 'Moved Permanently', nameKr: '영구 이동',
-    emoji: '🔀',
     shortDesc: '리소스가 영구적으로 새 URL로 이동했습니다',
     longDesc: 'SEO·검색엔진은 새 URL로 인덱싱 갱신. 캐시 가능. POST → GET 변환 가능 (구식 동작).',
     whenItHappens: ['도메인 변경 (daum.net → kakao.com 일부 페이지)', 'http → https 마이그레이션', 'URL 구조 개편 (영구)'],
@@ -177,7 +164,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 302, category: '3xx', name: 'Found', nameKr: '임시 이동',
-    emoji: '↪️',
     shortDesc: '리소스가 임시로 다른 URL에 있습니다',
     longDesc: '임시 리다이렉트. 검색엔진은 원본 URL 유지. 다음 요청 시 다시 원본으로.',
     whenItHappens: ['로그인 후 리다이렉트', 'A/B 테스트로 임시 분기', '점검 페이지로 임시 이동'],
@@ -186,7 +172,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 303, category: '3xx', name: 'See Other', nameKr: '다른 위치 참조',
-    emoji: '👀',
     shortDesc: 'POST 후 GET으로 결과 페이지 이동 (PRG 패턴)',
     longDesc: 'Post-Redirect-Get 패턴. POST 처리 후 결과 페이지로 GET 이동 명시.',
     whenItHappens: ['주문 완료 후 주문 상세 페이지로', 'Form POST 후 새로고침 시 재제출 방지'],
@@ -195,7 +180,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 304, category: '3xx', name: 'Not Modified', nameKr: '수정되지 않음',
-    emoji: '🔄',
     shortDesc: '캐시된 버전이 최신 — 본문 전송 안 함',
     longDesc: 'If-Modified-Since·If-None-Match 조건부 요청에서 변경 없음. 브라우저 캐시 효율.',
     whenItHappens: ['이미지·CSS·JS 캐시 적중', 'ETag 일치', 'Last-Modified 변경 없음'],
@@ -204,7 +188,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 307, category: '3xx', name: 'Temporary Redirect', nameKr: '임시 리다이렉트',
-    emoji: '↪️',
     shortDesc: '302와 비슷하지만 메서드·본문 그대로 유지',
     longDesc: '302와 달리 POST → POST, PUT → PUT으로 메서드 보존. 본문도 그대로.',
     whenItHappens: ['POST 요청을 다른 서버로 임시 분기', '메서드 보존 필요한 임시 이동'],
@@ -213,7 +196,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 308, category: '3xx', name: 'Permanent Redirect', nameKr: '영구 리다이렉트',
-    emoji: '🔀',
     shortDesc: '301과 비슷하지만 메서드·본문 그대로 유지',
     longDesc: '301의 현대적 대체. POST → POST 보존. 캐시 가능.',
     whenItHappens: ['REST API URL 영구 변경 (메서드 보존)', 'http → https 영구 이동 (POST 포함)'],
@@ -224,7 +206,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ 4xx Client Error (27) ═══ */
   {
     code: 400, category: '4xx', name: 'Bad Request', nameKr: '잘못된 요청',
-    emoji: '❌',
     shortDesc: '요청 형식이 잘못되었습니다 (문법 오류·잘못된 JSON 등)',
     longDesc: '서버가 요청을 이해할 수 없음. 클라이언트가 요청을 수정해야 함.',
     whenItHappens: ['JSON 파싱 오류 (구문 잘못, 콤마 누락 등)', '필수 파라미터 누락', '잘못된 형식 (날짜·이메일 등)', '쿼리 스트링 오류', 'JWT 형식 불량'],
@@ -235,7 +216,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 401, category: '4xx', name: 'Unauthorized', nameKr: '인증 필요',
-    emoji: '🔐',
     shortDesc: '인증 정보가 없거나 잘못되었습니다 (실제 의미: 인증 안됨)',
     longDesc: "이름과 달리 '권한 부족'이 아닌 '인증 정보 누락/만료'를 의미. 'Unauthenticated'에 더 가까움. WWW-Authenticate 헤더로 인증 방식 안내.",
     whenItHappens: [
@@ -243,7 +223,7 @@ export const ALL_CODES: StatusCode[] = [
       'JWT 토큰 만료 (exp 시간 지남)',
       '잘못된 API 키 또는 형식',
       'OAuth access_token 만료 → refresh_token으로 갱신 필요',
-      'Bearer 접두사 누락 (Authorization: TOKEN ❌ → Authorization: Bearer TOKEN ✅)',
+      'Bearer 접두사 누락 (Authorization: TOKEN ✕ → Authorization: Bearer TOKEN ✓)',
     ],
     howToFix: [
       'Authorization 헤더 확인 (Bearer 접두사 포함)',
@@ -258,7 +238,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 402, category: '4xx', name: 'Payment Required', nameKr: '결제 필요',
-    emoji: '💳',
     shortDesc: '결제가 필요합니다 (대부분 미사용)',
     longDesc: '원래 디지털 결제용으로 예약됐지만 표준화 안됨. Stripe·일부 SaaS API에서 사용.',
     whenItHappens: ['Stripe·SaaS API에서 결제 실패·구독 만료', 'Cloudflare에서 일부 사용'],
@@ -267,7 +246,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 403, category: '4xx', name: 'Forbidden', nameKr: '금지됨',
-    emoji: '🚫',
     shortDesc: '인증은 됐지만 접근 권한이 없습니다',
     longDesc: '401과 달리 인증은 됐지만 해당 리소스에 권한이 없음. 401과 명확히 구분 필요.',
     whenItHappens: [
@@ -290,7 +268,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 404, category: '4xx', name: 'Not Found', nameKr: '찾을 수 없음',
-    emoji: '🔍',
     shortDesc: '요청한 리소스를 찾을 수 없습니다',
     longDesc: '가장 유명한 오류 코드. URL이 잘못됐거나 리소스가 삭제됨.',
     whenItHappens: ['URL 오타·잘못된 경로', '삭제된 리소스 요청', 'API 엔드포인트 변경', '권한이 없을 때 404로 위장 (보안 정보 은폐)'],
@@ -301,7 +278,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 405, category: '4xx', name: 'Method Not Allowed', nameKr: '허용되지 않은 메서드',
-    emoji: '🚷',
     shortDesc: 'HTTP 메서드가 허용되지 않습니다 (예: GET 전용에 POST)',
     longDesc: 'Allow 응답 헤더에 허용된 메서드 목록. CORS preflight OPTIONS 누락 시 자주 발생.',
     whenItHappens: ['GET 전용 라우트에 POST 호출', 'CORS preflight OPTIONS 미처리', 'REST API에 허용되지 않은 메서드'],
@@ -310,7 +286,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 406, category: '4xx', name: 'Not Acceptable', nameKr: '허용 불가',
-    emoji: '🙅',
     shortDesc: 'Accept 헤더와 호환되는 응답 형식이 없습니다',
     longDesc: '클라이언트의 Accept 헤더(예: application/xml)와 서버 가능 형식(JSON만)이 불일치.',
     whenItHappens: ['Accept: application/xml 요청에 JSON만 가능한 서버', '언어·인코딩 협상 실패'],
@@ -319,7 +294,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 407, category: '4xx', name: 'Proxy Authentication Required', nameKr: '프록시 인증 필요',
-    emoji: '🔒',
     shortDesc: '프록시 서버 인증이 필요합니다',
     longDesc: '401과 비슷하지만 프록시 서버용. Proxy-Authenticate 헤더로 인증 방식 안내.',
     whenItHappens: ['회사 사내망 프록시 사용 시', '인증 프록시 통과 필요'],
@@ -328,7 +302,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 408, category: '4xx', name: 'Request Timeout', nameKr: '요청 시간 초과',
-    emoji: '⏱️',
     shortDesc: '서버가 요청을 기다리다 시간 초과 (클라이언트가 늦음)',
     longDesc: '클라이언트가 요청을 보내는 데 너무 오래 걸림. 504와 다름 (504는 서버가 늦음).',
     whenItHappens: ['클라이언트 인터넷 느림', '큰 본문 업로드 도중 끊김', 'Keep-Alive 연결 idle 시간 초과'],
@@ -337,7 +310,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 409, category: '4xx', name: 'Conflict', nameKr: '충돌',
-    emoji: '⚔️',
     shortDesc: '리소스 상태 충돌 (예: 중복 등록)',
     longDesc: '동일 이메일 가입·낙관적 락 위반·동시 수정 충돌.',
     whenItHappens: ['이미 존재하는 이메일·아이디로 가입 시도', 'Git push 충돌', '낙관적 락 (ETag·version) 위반', '동시 수정'],
@@ -347,7 +319,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 410, category: '4xx', name: 'Gone', nameKr: '영구 삭제됨',
-    emoji: '👻',
     shortDesc: '리소스가 영구적으로 삭제되었습니다 (404와 달리 의도적)',
     longDesc: '404는 "찾을 수 없음", 410은 "영구 삭제됨"으로 의도 명확. 검색엔진이 인덱스 제거.',
     whenItHappens: ['단종된 API 엔드포인트', '의도적으로 삭제된 콘텐츠', '서비스 종료'],
@@ -356,7 +327,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 411, category: '4xx', name: 'Length Required', nameKr: 'Content-Length 필요',
-    emoji: '📏',
     shortDesc: 'Content-Length 헤더가 필요합니다',
     longDesc: '서버가 본문 크기를 미리 알아야 처리 가능한 경우.',
     whenItHappens: ['POST/PUT 시 Content-Length 누락', '청크 인코딩 미지원 서버'],
@@ -365,7 +335,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 412, category: '4xx', name: 'Precondition Failed', nameKr: '사전 조건 실패',
-    emoji: '🚧',
     shortDesc: '조건부 요청의 조건 (If-Match·If-None-Match) 실패',
     longDesc: 'ETag·Last-Modified 기반 조건부 요청에서 조건 불충족.',
     whenItHappens: ['If-Match ETag 불일치 (낙관적 락 위반)', '리소스가 이미 변경됨'],
@@ -374,7 +343,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 413, category: '4xx', name: 'Content Too Large', nameKr: '본문 너무 큼',
-    emoji: '📦',
     shortDesc: '요청 본문이 서버 허용 한도를 초과했습니다 (옛 명칭 Payload Too Large)',
     longDesc: '파일 업로드 크기 제한 초과. nginx client_max_body_size·Express limit 설정.',
     whenItHappens: ['이미지·동영상 업로드 시 nginx 1MB 기본 제한', 'Express bodyParser limit 초과', 'AWS API Gateway 6MB·Lambda 6MB 제한'],
@@ -384,7 +352,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 414, category: '4xx', name: 'URI Too Long', nameKr: 'URL 너무 김',
-    emoji: '📏',
     shortDesc: 'URL이 서버 허용 한도를 초과했습니다 (보통 8KB+)',
     longDesc: '쿼리 스트링이 너무 길거나 base64 데이터를 URL에 넣은 경우.',
     whenItHappens: ['GET 요청에 거대한 쿼리 스트링', 'JWT를 URL 파라미터로 (POST body로 옮기기 권장)'],
@@ -393,7 +360,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 415, category: '4xx', name: 'Unsupported Media Type', nameKr: '지원 안 되는 형식',
-    emoji: '📋',
     shortDesc: 'Content-Type 형식을 서버가 지원하지 않습니다',
     longDesc: 'Content-Type이 잘못됐거나 누락. 서버는 application/json을 기대하지만 text/plain 전송 등.',
     whenItHappens: ['Content-Type 헤더 누락', 'JSON 보내면서 application/x-www-form-urlencoded 명시', 'multipart 부적절 사용'],
@@ -402,7 +368,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 416, category: '4xx', name: 'Range Not Satisfiable', nameKr: '범위 충족 불가',
-    emoji: '📐',
     shortDesc: 'Range 헤더 범위가 파일 크기를 초과',
     longDesc: '동영상 streaming·이어받기에서 범위 잘못 요청.',
     whenItHappens: ['Range: bytes=1000- 인데 파일이 500 bytes', '잘못된 범위 형식'],
@@ -411,7 +376,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 417, category: '4xx', name: 'Expectation Failed', nameKr: '기대 실패',
-    emoji: '😞',
     shortDesc: 'Expect 헤더 기대를 서버가 충족 못함',
     longDesc: 'Expect: 100-continue 등 기대 충족 실패.',
     whenItHappens: ['Expect 헤더 사용 시 (드묾)'],
@@ -420,7 +384,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 418, category: '4xx', name: "I'm a teapot", nameKr: '나는 찻주전자',
-    emoji: '🫖',
     shortDesc: '농담 코드 — RFC 2324 (Hyper Text Coffee Pot Control Protocol)',
     longDesc: '1998년 만우절 농담. 일부 사이트에서 재미로 사용.',
     whenItHappens: ['Google teapot easter egg', '일부 개발자가 장난으로 반환'],
@@ -429,7 +392,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 421, category: '4xx', name: 'Misdirected Request', nameKr: '잘못 전달된 요청',
-    emoji: '🎯',
     shortDesc: '이 서버가 응답할 수 없는 호스트의 요청이 들어옴',
     longDesc: 'HTTP/2·HTTP/3에서 한 연결을 여러 도메인이 함께 쓰다가(connection coalescing) 이 서버가 처리하지 않는 호스트의 요청을 받았을 때 반환. 클라이언트는 새 연결로 다시 요청할 수 있음.',
     whenItHappens: ['멀티도메인·와일드카드 인증서로 맺은 HTTP/2 연결이 다른 도메인 요청에 재사용됨', '리버스 프록시·CDN에서 TLS SNI와 Host 헤더가 서로 다름', '같은 IP를 쓰는 가상 호스트의 TLS 설정이 어긋남'],
@@ -438,7 +400,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 422, category: '4xx', name: 'Unprocessable Content', nameKr: '처리할 수 없는 콘텐츠',
-    emoji: '📋',
     shortDesc: '요청 형식은 맞지만 의미적 오류 (Validation 실패, 옛 명칭 Unprocessable Entity)',
     longDesc: '400과 달리 JSON 파싱은 됐지만 비즈니스 검증(Validation) 실패. Spring·FastAPI·Django REST가 자주 사용.',
     whenItHappens: ['이메일 형식 잘못 (@ 없음)', '비밀번호 길이 부족', '필수 필드 빈 값', 'Spring @Valid·FastAPI Pydantic·Joi 검증 실패', 'NaN·음수 등 비즈니스 규칙 위반'],
@@ -449,7 +410,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 425, category: '4xx', name: 'Too Early', nameKr: '너무 이름',
-    emoji: '⏰',
     shortDesc: '서버가 재전송될 수 있는 요청을 처리할 의향이 없음 (TLS 0-RTT)',
     longDesc: 'TLS 1.3 0-RTT 보안 관련. 거의 사용 안됨.',
     whenItHappens: ['TLS 0-RTT 재전송 보호'],
@@ -458,7 +418,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 426, category: '4xx', name: 'Upgrade Required', nameKr: '업그레이드 필요',
-    emoji: '⬆️',
     shortDesc: '다른 프로토콜(HTTPS·HTTP/2)로 전환 필요',
     longDesc: '서버가 더 안전한 프로토콜 요구. Upgrade 응답 헤더로 안내.',
     whenItHappens: ['HTTPS 강제 사이트가 HTTP 요청에 응답', 'WebSocket 필수 엔드포인트에 일반 HTTP'],
@@ -467,7 +426,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 428, category: '4xx', name: 'Precondition Required', nameKr: '사전 조건 필요',
-    emoji: '🔐',
     shortDesc: 'If-Match·If-Unmodified-Since 같은 조건부 헤더 필수',
     longDesc: '동시 수정 방지를 위해 조건부 요청 강제.',
     whenItHappens: ['DELETE·PUT에 If-Match 필수인 API'],
@@ -476,7 +434,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 429, category: '4xx', name: 'Too Many Requests', nameKr: '너무 많은 요청',
-    emoji: '🚦',
     shortDesc: 'Rate limit 초과 — 너무 많은 요청',
     longDesc: 'API 호출 한도 초과. Retry-After 헤더로 재시도 가능 시간 안내.',
     whenItHappens: [
@@ -499,7 +456,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 431, category: '4xx', name: 'Request Header Fields Too Large', nameKr: '헤더 너무 큼',
-    emoji: '📋',
     shortDesc: '요청 헤더가 서버 허용 크기 초과',
     longDesc: '쿠키가 너무 많거나 헤더가 너무 김. nginx large_client_header_buffers.',
     whenItHappens: ['거대한 JWT를 헤더에 (정상)', '쿠키 너무 많음 (4KB+)', '디버그 헤더 폭증'],
@@ -508,7 +464,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 451, category: '4xx', name: 'Unavailable For Legal Reasons', nameKr: '법적 사유로 사용 불가',
-    emoji: '⚖️',
     shortDesc: '법적 검열·차단 (지역 제한·DMCA 등)',
     longDesc: '소설 1984에서 따온 코드. 정부 검열·DMCA·GDPR 차단 등.',
     whenItHappens: ['지역 차단 (한국 → 일부 외국 사이트)', 'DMCA 저작권 삭제', 'GDPR 동의 없음'],
@@ -519,7 +474,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ 5xx Server Error (10) ═══ */
   {
     code: 500, category: '5xx', name: 'Internal Server Error', nameKr: '내부 서버 오류',
-    emoji: '💥',
     shortDesc: '서버 내부에서 알 수 없는 오류 발생',
     longDesc: '가장 일반적인 5xx. 서버 로그를 봐야 정확한 원인 파악 가능.',
     whenItHappens: [
@@ -542,7 +496,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 501, category: '5xx', name: 'Not Implemented', nameKr: '구현되지 않음',
-    emoji: '🚧',
     shortDesc: '서버가 요청 메서드를 지원하지 않습니다',
     longDesc: '405와 다름. 서버 자체가 메서드 미구현 (예: PATCH·CONNECT 미지원).',
     whenItHappens: ['이전 HTTP 서버가 PATCH 미지원', 'CONNECT·TRACE 미구현'],
@@ -551,7 +504,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 502, category: '5xx', name: 'Bad Gateway', nameKr: '게이트웨이 오류',
-    emoji: '🔌',
     shortDesc: '게이트웨이(nginx·CDN)가 백엔드 서버에서 잘못된 응답 받음',
     longDesc: '리버스 프록시·CDN이 origin 서버와 통신 실패. 백엔드가 다운되었거나 응답 형식이 깨졌을 때.',
     whenItHappens: ['백엔드 서버 다운 (Spring·Express·Lambda)', 'nginx upstream 헬스체크 실패', 'CloudFront → S3 origin 응답 깨짐', 'AWS ALB → EC2 connection refused'],
@@ -561,7 +513,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 503, category: '5xx', name: 'Service Unavailable', nameKr: '서비스 이용 불가',
-    emoji: '🚧',
     shortDesc: '서버가 일시적으로 이용 불가 (점검·과부하)',
     longDesc: '의도적 점검 또는 과부하. Retry-After 헤더로 복구 시간 안내 권장.',
     whenItHappens: ['서버 점검 중', '트래픽 폭증으로 과부하', 'AutoScaling 적응 중', 'Maintenance 페이지'],
@@ -571,7 +522,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 504, category: '5xx', name: 'Gateway Timeout', nameKr: '게이트웨이 시간 초과',
-    emoji: '⏰',
     shortDesc: '게이트웨이가 백엔드 응답을 기다리다 시간 초과',
     longDesc: '502와 비슷하지만 백엔드가 다운된 게 아니라 응답이 너무 느림.',
     whenItHappens: [
@@ -591,7 +541,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 505, category: '5xx', name: 'HTTP Version Not Supported', nameKr: 'HTTP 버전 미지원',
-    emoji: '📜',
     shortDesc: '서버가 요청한 HTTP 버전을 지원 안 함',
     longDesc: 'HTTP/1.0 클라이언트가 HTTP/2-only 서버 접근 등.',
     whenItHappens: ['HTTP/1.0만 지원하는 클라이언트', 'HTTP/2 강제 서버'],
@@ -600,7 +549,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 506, category: '5xx', name: 'Variant Also Negotiates', nameKr: '협상 변형 오류',
-    emoji: '🔄',
     shortDesc: '콘텐츠 협상 순환 참조 (드묾)',
     longDesc: '서버 설정 오류. 거의 안 보임.',
     whenItHappens: ['서버 콘텐츠 협상 설정 오류'],
@@ -609,7 +557,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 507, category: '5xx', name: 'Insufficient Storage', nameKr: '저장 공간 부족',
-    emoji: '💾',
     shortDesc: 'WebDAV — 서버 저장 공간 부족',
     longDesc: 'WebDAV 전용. 디스크 풀.',
     whenItHappens: ['Nextcloud·OwnCloud 저장소 풀', 'WebDAV PUT 시 공간 부족'],
@@ -618,7 +565,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 508, category: '5xx', name: 'Loop Detected', nameKr: '루프 감지됨',
-    emoji: '🔁',
     shortDesc: 'WebDAV — 무한 루프 감지',
     longDesc: 'WebDAV 작업에서 무한 루프 감지.',
     whenItHappens: ['WebDAV PROPFIND 무한 참조'],
@@ -627,7 +573,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 510, category: '5xx', name: 'Not Extended', nameKr: '확장 필요',
-    emoji: '🔧',
     shortDesc: '추가 확장이 필요한 요청 (드묾)',
     longDesc: '거의 사용 안됨.',
     whenItHappens: ['HTTP Extension Framework (RFC 2774)'],
@@ -636,7 +581,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 511, category: '5xx', name: 'Network Authentication Required', nameKr: '네트워크 인증 필요',
-    emoji: '📶',
     shortDesc: '네트워크 인증 (Wi-Fi 캡티브 포털) 필요',
     longDesc: '공항·카페 Wi-Fi 로그인 페이지 리다이렉트용.',
     whenItHappens: ['공항·호텔·카페 Wi-Fi 첫 접속'],
@@ -647,7 +591,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ Cloudflare 5xx (8) ═══ */
   {
     code: 520, category: 'nonstandard', name: 'Web Server Returned an Unknown Error', nameKr: '알 수 없는 오류',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin 서버가 빈 응답·잘못된 응답',
     longDesc: 'Cloudflare가 origin 서버에서 비정상 응답 받음. 502와 비슷.',
     whenItHappens: ['Origin 서버 응답 헤더 누락', 'TCP RST·잘못된 응답', 'Cloudflare ↔ Origin 통신 문제'],
@@ -656,7 +599,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 521, category: 'nonstandard', name: 'Web Server Is Down', nameKr: 'Origin 서버 다운',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin 서버 다운 (TCP 연결 거부)',
     longDesc: 'Cloudflare가 origin에 TCP 연결 못함. 서버 다운·방화벽 차단·Cloudflare IP 화이트리스트 누락.',
     whenItHappens: ['Origin 서버 다운', '방화벽이 Cloudflare IP 차단', 'Origin 포트 닫힘'],
@@ -666,7 +608,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 522, category: 'nonstandard', name: 'Connection Timed Out', nameKr: '연결 시간 초과',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin 서버 TCP 연결 시간 초과',
     longDesc: 'TCP 핸드셰이크 단계에서 타임아웃. 521과 다른 점은 521은 거부, 522는 응답 없음.',
     whenItHappens: ['Origin 서버 과부하', 'Cloudflare ↔ Origin 네트워크 지연', 'Origin 방화벽 패킷 드롭'],
@@ -675,7 +616,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 523, category: 'nonstandard', name: 'Origin Is Unreachable', nameKr: 'Origin 도달 불가',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin 서버에 도달할 수 없음 (DNS·라우팅)',
     longDesc: 'DNS 해석 실패·BGP 라우팅 문제로 origin에 도달 불가.',
     whenItHappens: ['DNS 변경 직후 전파 안됨', 'Origin 도메인이 잘못된 IP', 'BGP 라우팅 장애'],
@@ -684,7 +624,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 524, category: 'nonstandard', name: 'A Timeout Occurred', nameKr: '응답 시간 초과',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin이 100초 내 응답 못함 (504와 비슷)',
     longDesc: 'TCP 연결은 됐지만 HTTP 응답이 100초 내에 안 옴. Cloudflare 기본 타임아웃.',
     whenItHappens: ['Origin 처리 시간 100초 초과', 'DB 슬로우 쿼리·외부 API 무응답', 'SSE·롱폴링처럼 첫 응답을 100초 넘게 미루는 요청'],
@@ -694,7 +633,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 525, category: 'nonstandard', name: 'SSL Handshake Failed', nameKr: 'SSL 핸드셰이크 실패',
-    emoji: '☁️',
     shortDesc: 'Cloudflare ↔ Origin SSL/TLS 핸드셰이크 실패',
     longDesc: 'SSL 인증서·암호화 스위트 불일치.',
     whenItHappens: ['Origin SSL 인증서 만료', 'TLS 버전 불일치', '잘못된 SNI'],
@@ -703,7 +641,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 526, category: 'nonstandard', name: 'Invalid SSL Certificate', nameKr: '잘못된 SSL 인증서',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — Origin SSL 인증서 검증 실패',
     longDesc: 'Cloudflare Full (Strict) 모드에서 origin 인증서 검증 실패.',
     whenItHappens: ['Origin self-signed 인증서', '인증서 만료', '잘못된 CA'],
@@ -712,7 +649,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 530, category: 'nonstandard', name: 'Origin DNS Error (1xxx 동반)', nameKr: '원본 DNS·터널 오류',
-    emoji: '☁️',
     shortDesc: 'Cloudflare — 원본 호스트를 찾거나 연결하지 못함 (본문에 1xxx 오류 번호 동반)',
     longDesc: 'Cloudflare가 530과 함께 1xxx 오류 페이지를 돌려줌. 대표적으로 1016(Origin DNS 오류)·1033(Cloudflare Tunnel 오류). 오류 페이지의 1xxx 번호로 원인을 찾습니다. (Pantheon 등 다른 플랫폼은 530을 "Site Frozen" 뜻으로 따로 쓰기도 함)',
     whenItHappens: ['원본을 가리키는 DNS A·CNAME 레코드가 없거나 해석되지 않음 (1016)', 'cloudflared 터널이 꺼져 있거나 연결 끊김 (1033)', '원본 호스트명 오타·만료된 외부 도메인'],
@@ -723,7 +659,6 @@ export const ALL_CODES: StatusCode[] = [
   /* ═══ nginx (3) ═══ */
   {
     code: 444, category: 'nonstandard', name: 'No Response', nameKr: '응답 없음',
-    emoji: '🔌',
     shortDesc: 'nginx — 응답 없이 연결 종료 (DDoS 차단용)',
     longDesc: 'nginx가 의도적으로 연결만 끊음. 클라이언트는 빈 응답 받음.',
     whenItHappens: ['nginx return 444; (의심스러운 요청 차단)', 'DDoS 방어'],
@@ -732,7 +667,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 494, category: 'nonstandard', name: 'Request Header Too Large', nameKr: '요청 헤더 너무 큼',
-    emoji: '📋',
     shortDesc: 'nginx — 헤더 크기 초과 (431과 유사)',
     longDesc: 'nginx 내부 코드. 클라이언트 응답과 access.log에는 400으로 기록되며, error_page 494로만 따로 처리할 수 있음. 표준에서 같은 뜻은 431.',
     whenItHappens: ['거대한 쿠키·헤더', 'nginx large_client_header_buffers 초과'],
@@ -741,7 +675,6 @@ export const ALL_CODES: StatusCode[] = [
   },
   {
     code: 499, category: 'nonstandard', name: 'Client Closed Request', nameKr: '클라이언트가 연결 종료',
-    emoji: '🚪',
     shortDesc: 'nginx — 응답 전에 클라이언트가 연결 끊음',
     longDesc: '서버 처리 중에 클라이언트가 취소·새로고침. 모바일 브라우저에서 자주 발생.',
     whenItHappens: ['모바일 사용자가 페이지 떠남 (back·새로고침)', '클라이언트 timeout', 'AJAX 취소'],
@@ -756,7 +689,6 @@ export const ALL_CODES: StatusCode[] = [
    ───────────────────────────────────────────── */
 export interface DebugScenario {
   id: string
-  emoji: string
   category: DebugCategory
   title: string
   causes: string[]
@@ -766,7 +698,7 @@ export interface DebugScenario {
 
 export const DEBUG_SCENARIOS: DebugScenario[] = [
   {
-    id: 'jwt-401', emoji: '🔐', category: 'auth',
+    id: 'jwt-401', category: 'auth',
     title: 'API 호출에 401 Unauthorized 발생',
     causes: [
       'Authorization 헤더 누락',
@@ -785,7 +717,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [401, 403],
   },
   {
-    id: 'cdn-403', emoji: '🚫', category: 'auth',
+    id: 'cdn-403', category: 'auth',
     title: '이미지·정적 파일 403 Forbidden',
     causes: [
       'CDN/CloudFront 서명 URL 만료',
@@ -804,7 +736,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [403, 404],
   },
   {
-    id: 'method-405', emoji: '📮', category: 'cors',
+    id: 'method-405', category: 'cors',
     title: 'POST 요청에 405 Method Not Allowed',
     causes: [
       'GET 전용 라우트에 POST 호출',
@@ -822,7 +754,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [405, 200, 403],
   },
   {
-    id: 'content-415', emoji: '📦', category: 'validation',
+    id: 'content-415', category: 'validation',
     title: '415 Unsupported Media Type',
     causes: [
       'Content-Type 헤더 누락',
@@ -840,7 +772,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [415, 400, 422],
   },
   {
-    id: 'cors-preflight', emoji: '🌐', category: 'cors',
+    id: 'cors-preflight', category: 'cors',
     title: 'CORS preflight 실패 (405/403)',
     causes: [
       'OPTIONS 요청 응답 미설정',
@@ -860,7 +792,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [405, 403, 200, 204],
   },
   {
-    id: 'lambda-504', emoji: '⏱️', category: 'timeout',
+    id: 'lambda-504', category: 'timeout',
     title: 'AWS Lambda·Spring 504 Gateway Timeout',
     causes: [
       'API Gateway 통합 타임아웃 (REST API 기본 29초) 초과',
@@ -880,7 +812,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [504, 502, 524, 408],
   },
   {
-    id: 'nginx-502', emoji: '🔌', category: 'server',
+    id: 'nginx-502', category: 'server',
     title: 'nginx 502 Bad Gateway',
     causes: [
       '백엔드 (Spring·Express·PHP-FPM) 다운',
@@ -900,7 +832,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [502, 503, 504, 521],
   },
   {
-    id: 'cf-5xx', emoji: '☁️', category: 'server',
+    id: 'cf-5xx', category: 'server',
     title: 'Cloudflare 521·522·524 발생',
     causes: [
       '521: Origin 서버 다운 (TCP 거부)',
@@ -919,7 +851,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [521, 522, 524, 502, 504],
   },
   {
-    id: 'rate-429', emoji: '🚦', category: 'rate',
+    id: 'rate-429', category: 'rate',
     title: '429 Too Many Requests (Rate Limit)',
     causes: [
       'OpenAI API: 분당 토큰·요청 한도',
@@ -939,7 +871,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [429, 503],
   },
   {
-    id: 'validation-422', emoji: '📋', category: 'validation',
+    id: 'validation-422', category: 'validation',
     title: '422 Unprocessable Content (Validation 실패)',
     causes: [
       'Spring @Valid 검증 실패',
@@ -958,7 +890,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [422, 400],
   },
   {
-    id: 'redirect-loop', emoji: '🔄', category: 'redirect',
+    id: 'redirect-loop', category: 'redirect',
     title: '301/302 무한 리다이렉트 루프',
     causes: [
       'http → https 강제 + https → http 캐시 충돌',
@@ -976,7 +908,7 @@ export const DEBUG_SCENARIOS: DebugScenario[] = [
     relatedCodes: [301, 302, 308, 307],
   },
   {
-    id: 'cookie-401', emoji: '🍪', category: 'auth',
+    id: 'cookie-401', category: 'auth',
     title: '쿠키 인증인데 401 발생',
     causes: [
       'SameSite=Strict로 cross-site 쿠키 차단',

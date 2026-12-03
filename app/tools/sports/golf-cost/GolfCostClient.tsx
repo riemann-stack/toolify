@@ -196,7 +196,7 @@ export default function GolfCostClient() {
 
   // 복사
   const copyText = useMemo(() => {
-    const lines = ['⛳ 오늘 골프 비용', `1인당 총비용: ${fmt(perPerson)}`, '──────────────']
+    const lines = ['오늘 골프 비용', `1인당 총비용: ${fmt(perPerson)}`, '──────────────']
     breakdown.forEach(b => lines.push(`${b.label}: ${fmt(b.perp)}`))
     lines.push('──────────────')
     lines.push(`팀 총액: ${fmt(teamTotal)} (${players}명 기준)`)
@@ -223,7 +223,7 @@ export default function GolfCostClient() {
           { href: '/tools/sports/one-rm', label: '1RM 계산기' }
         ]}
       >
-        ⛳ 입력값 기반 예상 비용입니다. 실제 비용은 골프장·시즌·요일·코스 컨디션·식음료 메뉴에 따라 크게 달라질 수 있습니다.
+        입력값 기반 예상 비용입니다. 실제 비용은 골프장·시즌·요일·코스 컨디션·식음료 메뉴에 따라 크게 달라질 수 있습니다.
       </Disclaimer>
 
       {/* 탭 네비 */}
@@ -366,7 +366,7 @@ export default function GolfCostClient() {
               ({fmt(caddieFee)} + {fmt(tipAmount)}) ÷ {players}명 = <strong>{fmt(caddieTotal / players)}</strong> / 1인
             </div>
             <div className={s.helperText}>
-              💡 캐디피는 팀당 금액으로, 인원 수로 나눠 정산합니다.
+              캐디피는 팀당 금액으로, 인원 수로 나눠 정산합니다.
             </div>
           </>
         ) : (
@@ -576,7 +576,7 @@ export default function GolfCostClient() {
             ))}
             <div className={`${s.bettingSum} ${bettingSum === 0 ? s.bettingSumOk : s.bettingSumWarn}`}>
               합계: {bettingSum > 0 ? '+' : ''}{fmtNum(bettingSum)}원
-              {bettingSum === 0 ? ' ✓ 정산 일치' : ' ⚠ 합이 0이 아닙니다'}
+              {bettingSum === 0 ? ' ✓ 정산 일치' : ' 합이 0이 아닙니다'}
             </div>
           </>
         )}
@@ -649,7 +649,7 @@ export default function GolfCostClient() {
               참여자 합계 {fmtNum(settlementSum)}원 · 팀 총액 {fmtNum(teamTotal)}원
               {settlementDiff === 0
                 ? ' ✓ 일치'
-                : ` ⚠ ${settlementDiff > 0 ? '+' : ''}${fmtNum(settlementDiff)}원 — 조정·내기 합이 상쇄되지 않아 정산이 맞지 않습니다`}
+                : ` ${settlementDiff > 0 ? '+' : ''}${fmtNum(settlementDiff)}원 — 조정·내기 합이 상쇄되지 않아 정산이 맞지 않습니다`}
             </div>
           </>
         )}
@@ -750,7 +750,6 @@ export default function GolfCostClient() {
           <a
             href={`/tools/life/dutch?total=${Math.round(teamTotal)}&people=${players}&context=골프`}
             className={s.crossLinkBtn}>
-            <span className={s.crossLinkIcon}>🍻</span>
             <span>
               <strong>더치페이 도구 열기 →</strong>
               <span className={s.crossLinkSub}>총 {fmt(teamTotal)} · {players}명을 넣어 카톡방 정산 문구 만들기</span>
@@ -979,7 +978,7 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
           </tbody>
         </table>
         <div className={s.infoCard} style={{ marginTop: 12 }}>
-          💡 연 절약: <strong>{fmtKrw(result.annualSaving)}/년</strong>
+          연 절약: <strong>{fmtKrw(result.annualSaving)}/년</strong>
           {isFinite(result.breakevenYears) && result.breakevenYears > 0 && (
             <> · 손익분기: 약 <strong>{result.breakevenYears.toFixed(1)}년</strong> ({Math.round(result.breakevenRounds)}회 라운딩)</>
           )}
@@ -987,7 +986,7 @@ function MembershipTab({ defaultNonMemberCost }: { defaultNonMemberCost: number 
       </div>
 
       <div className={s.warnCard}>
-        <p className={s.warnTitle}>⚠️ 회원권 구매 전 체크리스트</p>
+        <p className={s.warnTitle}>회원권 구매 전 체크리스트</p>
         <ul className={s.warnList}>
           <li>골프장 재무 안정성 확인 (공시·뉴스)</li>
           <li>회원권 시세 (에이스·동아 등 회원권 거래소 시세)</li>

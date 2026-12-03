@@ -318,12 +318,11 @@ export default async function HashPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
         {[
-          { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
-          { href: '/tools/dev/jwt', icon: '🔑', name: 'JWT 디코더', desc: '헤더·페이로드 클레임·만료 시각 확인' },
-          { href: '/tools/dev/number-base', icon: '🔢', name: '진법 변환기', desc: '2·8·10·16진 + 비트 연산' },
+          { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일 ↔ Base64' },
+          { href: '/tools/dev/jwt', name: 'JWT 디코더', desc: '헤더·페이로드 클레임·만료 시각 확인' },
+          { href: '/tools/dev/number-base', name: '진법 변환기', desc: '2·8·10·16진 + 비트 연산' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '16px 18px', textDecoration: 'none', color: 'inherit' }}>
-            <p style={{ fontSize: 22, margin: '0 0 4px' }}>{t.icon}</p>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 2px' }}>{t.name}</p>
             <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{t.desc}</p>
           </Link>

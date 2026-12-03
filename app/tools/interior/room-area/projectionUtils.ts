@@ -178,7 +178,7 @@ export function runProjectionSelfTest(): { passed: number; failed: number; error
   let passed = 0
   const expect = (label: string, ok: boolean, extra?: string) => {
     if (ok) passed++
-    else errors.push(`❌ ${label}${extra ? ': ' + extra : ''}`)
+    else errors.push(`✕ ${label}${extra ? ': ' + extra : ''}`)
   }
 
   // 1. 정사각형 7×7×2.4 — 8정점 모두 다른 좌표

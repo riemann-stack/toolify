@@ -328,10 +328,10 @@ export default function BmiClient() {
         <div className={styles.toggleRow} role="group" aria-label="BMI 분류 기준 선택">
           <button type="button" aria-pressed={standard === 'KOREA'}
             className={`${styles.toggleBtn} ${standard === 'KOREA' ? styles.toggleActive : ''}`}
-            onClick={() => setStandard('KOREA')}>🇰🇷 대한비만학회 (권장)</button>
+            onClick={() => setStandard('KOREA')}>대한비만학회 (권장)</button>
           <button type="button" aria-pressed={standard === 'WHO'}
             className={`${styles.toggleBtn} ${standard === 'WHO' ? styles.toggleActive : ''}`}
-            onClick={() => setStandard('WHO')}>🌐 WHO (국제)</button>
+            onClick={() => setStandard('WHO')}>WHO (국제)</button>
         </div>
       </div>
 
@@ -455,7 +455,7 @@ export default function BmiClient() {
                       : rich.toNormal.kg === 0 ? '경계'
                       : `${rich.toNormal.direction === 'lose' ? '−' : '+'}${rich.toNormal.kg}`}
                   </div>
-                  <p>{rich.toNormal.direction === 'in' ? '✓' : rich.toNormal.kg === 0 ? '⚠' : 'kg'}</p>
+                  <p>{rich.toNormal.direction === 'in' ? '✓' : rich.toNormal.kg === 0 ? '△' : 'kg'}</p>
                 </div>
                 <div className={styles.detailItem}>
                   <small>BMI 1당</small>
@@ -466,21 +466,21 @@ export default function BmiClient() {
 
               {rich.nextStage && (
                 <div className={styles.infoBox}>
-                  💡 다음 단계 <strong>{rich.nextStage.name}</strong> 시작 — 체중 <strong>{rich.nextStage.weight}kg</strong> (BMI {rich.nextStage.bmi})
+                  다음 단계 <strong>{rich.nextStage.name}</strong> 시작 — 체중 <strong>{rich.nextStage.weight}kg</strong> (BMI {rich.nextStage.bmi})
                   &nbsp;· 현재까지 +{Math.round((rich.nextStage.weight - weightKg) * 10) / 10}kg
                 </div>
               )}
 
               {rich.toBmi22.direction !== 'eq' && (
                 <div className={styles.infoBox}>
-                  🎯 <strong>BMI 22 (한국 권장)</strong>까지
+                  <strong>BMI 22 (한국 권장)</strong>까지
                   {rich.toBmi22.direction === 'lose' ? ` −${rich.toBmi22.kg}kg 감량` : ` +${rich.toBmi22.kg}kg 증량`}
                 </div>
               )}
 
               {showMentalHealth && (
                 <div className={styles.warnBox}>
-                  💛 BMI가 매우 낮습니다. <strong>건강 우려가 있다면 의료 전문가와 상담</strong>하시고,
+                  BMI가 매우 낮습니다. <strong>건강 우려가 있다면 의료 전문가와 상담</strong>하시고,
                   체중 강박·거식증 신호가 있다면 도움을 받으세요 — 정신건강 위기상담 <strong>1577-0199</strong> · 자살예방상담 <strong>109</strong> (24시간).
                 </div>
               )}
@@ -624,7 +624,7 @@ export default function BmiClient() {
                 </div>
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                💡 <strong style={{ color: 'var(--text)' }}>&ldquo;허리둘레가 키의 절반을 넘지 않도록&rdquo;</strong> — 0.5 미만 유지 권장.
+                <strong style={{ color: 'var(--text)' }}>&ldquo;허리둘레가 키의 절반을 넘지 않도록&rdquo;</strong> — 0.5 미만 유지 권장.
               </p>
             </div>
           )}
@@ -635,23 +635,23 @@ export default function BmiClient() {
               <label className={styles.cardLabel}>BMI × 허리둘레 종합 해석</label>
               <div className={styles.matrix}>
                 {[
-                  { kind: 'healthy',        emoji: '✅', title: '건강한 체형', desc: 'BMI·허리 정상' },
-                  { kind: 'skinny-fat',     emoji: '⚠️', title: '마른 비만',   desc: 'BMI 정상·허리 비만' },
-                  { kind: 'muscular',       emoji: '⚠️', title: '근육 우세형', desc: 'BMI 비만·허리 정상' },
-                  { kind: 'combined-obese', emoji: '🔴', title: '종합 비만',   desc: 'BMI·허리 모두 비만' },
+                  { kind: 'healthy',        title: '건강한 체형', desc: 'BMI·허리 정상' },
+                  { kind: 'skinny-fat',     title: '마른 비만',   desc: 'BMI 정상·허리 비만' },
+                  { kind: 'muscular',       title: '근육 우세형', desc: 'BMI 비만·허리 정상' },
+                  { kind: 'combined-obese', title: '종합 비만',   desc: 'BMI·허리 모두 비만' },
                 ].map(m => (
                   <div key={m.kind}
                     className={`${styles.matrixCell} ${judgment.kind === m.kind ? styles.matrixCellActive : ''}`}
                     style={judgment.kind === m.kind ? { borderColor: judgment.color } : {}}>
                     <strong style={judgment.kind === m.kind ? { color: judgment.color } : {}}>
-                      {m.emoji} {m.title}
+                      {m.title}
                     </strong>
                     {m.desc}
                   </div>
                 ))}
               </div>
               <div className={styles.infoBox} style={{ marginTop: 10, background: `${judgment.color}10`, borderColor: `${judgment.color}50` }}>
-                <strong style={{ color: judgment.color }}>{judgment.emoji} {judgment.title}</strong> — {judgment.desc}
+                <strong style={{ color: judgment.color }}>{judgment.title}</strong> — {judgment.desc}
               </div>
             </div>
           )}
@@ -659,7 +659,7 @@ export default function BmiClient() {
           {/* 체지방 정확도 안내 */}
           {bodyFat !== null && (
             <div className={styles.warnBox}>
-              ⚠️ <strong>체지방률 정확도 한계</strong> — Navy 공식은 빠른 추정용이며 실제와 ±3~5% 차이가 날 수 있습니다. 정확한 분석은 <strong>InBody (±2~3%)</strong>·<strong>DEXA (±1~2%)</strong>를 권장합니다.
+              <strong>체지방률 정확도 한계</strong> — Navy 공식은 빠른 추정용이며 실제와 ±3~5% 차이가 날 수 있습니다. 정확한 분석은 <strong>InBody (±2~3%)</strong>·<strong>DEXA (±1~2%)</strong>를 권장합니다.
             </div>
           )}
 
@@ -774,7 +774,7 @@ export default function BmiClient() {
               </div>
               {Math.abs(perWeek) > 0.5 && (
                 <div className={styles.warnBox} style={{ marginTop: 10 }}>
-                  ⚠️ <strong>주당 0.5kg 초과 변화는 권장되지 않습니다.</strong> 급격한 감량은 근손실·요요·건강 위험이 있고, 급격한 증량도 지방 비율 증가 등 부작용이 있을 수 있습니다.
+                  <strong>주당 0.5kg 초과 변화는 권장되지 않습니다.</strong> 급격한 감량은 근손실·요요·건강 위험이 있고, 급격한 증량도 지방 비율 증가 등 부작용이 있을 수 있습니다.
                 </div>
               )}
             </div>
@@ -806,7 +806,7 @@ export default function BmiClient() {
 
       {/* 면책 — 강화 */}
       <div className={styles.warnBox}>
-        💛 <strong>BMI는 자존감의 절대값이 아닙니다.</strong> 체중·외모 강박이 있다면 객관적 정보보다
+        <strong>BMI는 자존감의 절대값이 아닙니다.</strong> 체중·외모 강박이 있다면 객관적 정보보다
         신체 건강·정신 건강 모두 고려가 중요합니다. 도움이 필요하면 —
         <br />· 정신건강 위기상담: <strong>1577-0199</strong> (24시간)
         <br />· 보건복지부 자살예방상담: <strong>109</strong> (24시간)

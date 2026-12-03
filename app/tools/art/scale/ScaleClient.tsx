@@ -234,7 +234,6 @@ export default function ScaleClient() {
                 onClick={() => setScaleId(sc.id)}
                 type="button"
               >
-                <span className={s.scaleEmoji}>{sc.emoji}</span>
                 <span className={s.scaleLabel}>{sc.shortName}</span>
                 <span className={s.scaleDesc}>{sc.degrees.join('·')}</span>
               </button>
@@ -248,7 +247,7 @@ export default function ScaleClient() {
         <>
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status">
-              <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
+              <p className={s.heroLabel}>{spelling.rootName} {scale.label}</p>
               <p className={s.heroValue}>
                 {scaleNotesNames.join(' - ')}
               </p>
@@ -362,7 +361,7 @@ export default function ScaleClient() {
           </div>
 
           <div className={s.hero}>
-            <p className={s.heroLabel}>{scale.emoji} {spelling.rootName} {scale.label}</p>
+            <p className={s.heroLabel}>{spelling.rootName} {scale.label}</p>
             <p className={s.heroValue}>{scaleNotesNames.join(' - ')}</p>
             <p className={s.heroSub}>{TUNINGS.find((t) => t.id === tuning)!.label}</p>
           </div>
@@ -403,7 +402,7 @@ export default function ScaleClient() {
         <>
           {diatonics.length === 0 ? (
             <div className={s.warnCard}>
-              <strong>ℹ️ 다이어토닉 코드 없음</strong>
+              <strong>다이어토닉 코드 없음</strong>
               <p>
                 Pentatonic·Blues 같은 5·6음 스케일은 자연 7화음을 만들기 어렵습니다.<br />
                 Major·Minor·모드 7음 스케일을 선택하세요.
@@ -477,7 +476,7 @@ export default function ScaleClient() {
                       : ['natminor', 'harmonic', 'melodic'].includes(scaleId)
                     return (
                       <div key={p.id} className={s.progCard}>
-                        <p className={s.progTitle}>{p.emoji} {p.label}</p>
+                        <p className={s.progTitle}>{p.label}</p>
                         <p className={s.progChords}>{chords.map((c) => c.name).join(' → ')}</p>
                         <p className={s.progDesc}>{p.desc}</p>
                         {atHome ? (
@@ -517,7 +516,6 @@ export default function ScaleClient() {
                 return (
                   <div key={mid} className={`${s.modeRow} ${isCurrent ? s.modeRowActive : ''}`}>
                     <div className={s.modeHead}>
-                      <span className={s.modeEmoji}>{m.emoji}</span>
                       <strong>{MODE_NAMES[mid]}</strong>
                       <button className={s.playBtnSm} onClick={() => playSequence(freqs, 0.35)} type="button">▶</button>
                     </div>

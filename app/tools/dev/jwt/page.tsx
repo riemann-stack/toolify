@@ -309,9 +309,9 @@ export default function JwtPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·URL 안전 Base64 변환' },
-              { href: '/tools/dev/hash',   icon: '🔒', name: '해시 생성기',          desc: 'SHA-256·HMAC — JWT 서명에 쓰는 해시' },
-              { href: '/tools/dev/json',   icon: '📋', name: 'JSON 포맷터',          desc: '디코드한 payload 정렬·트리 뷰' },
+              { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·URL 안전 Base64 변환' },
+              { href: '/tools/dev/hash',   name: '해시 생성기',          desc: 'SHA-256·HMAC — JWT 서명에 쓰는 해시' },
+              { href: '/tools/dev/json',   name: 'JSON 포맷터',          desc: '디코드한 payload 정렬·트리 뷰' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -325,7 +325,6 @@ export default function JwtPage() {
                   textDecoration: 'none',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

@@ -43,14 +43,14 @@ type Ingredient = {
   liquidRatio?: number // 우유 0.9, 계란 0.75 등
 }
 
-const CATEGORIES: { key: Category; label: string; emoji: string; cls: string; dotCls: string }[] = [
-  { key: 'flour',  label: '🌾 밀가루', emoji: '🌾', cls: s.ingFlour,  dotCls: s.dotFlour },
-  { key: 'liquid', label: '💧 액체',   emoji: '💧', cls: s.ingLiquid, dotCls: s.dotLiquid },
-  { key: 'salt',   label: '🧂 소금',   emoji: '🧂', cls: s.ingSalt,   dotCls: s.dotSalt },
-  { key: 'yeast',  label: '🧫 이스트', emoji: '🧫', cls: s.ingYeast,  dotCls: s.dotYeast },
-  { key: 'sugar',  label: '🍯 당류',   emoji: '🍯', cls: s.ingSugar,  dotCls: s.dotSugar },
-  { key: 'fat',    label: '🧈 지방',   emoji: '🧈', cls: s.ingFat,    dotCls: s.dotFat },
-  { key: 'other',  label: '🥚 기타',   emoji: '🥚', cls: s.ingOther,  dotCls: s.dotOther },
+const CATEGORIES: { key: Category; label: string; cls: string; dotCls: string }[] = [
+  { key: 'flour',  label: '밀가루', cls: s.ingFlour,  dotCls: s.dotFlour },
+  { key: 'liquid', label: '액체',   cls: s.ingLiquid, dotCls: s.dotLiquid },
+  { key: 'salt',   label: '소금',   cls: s.ingSalt,   dotCls: s.dotSalt },
+  { key: 'yeast',  label: '이스트', cls: s.ingYeast,  dotCls: s.dotYeast },
+  { key: 'sugar',  label: '당류',   cls: s.ingSugar,  dotCls: s.dotSugar },
+  { key: 'fat',    label: '지방',   cls: s.ingFat,    dotCls: s.dotFat },
+  { key: 'other',  label: '기타',   cls: s.ingOther,  dotCls: s.dotOther },
 ]
 const catMeta = (k: Category) => CATEGORIES.find(c => c.key === k) ?? CATEGORIES[6]
 
@@ -257,14 +257,13 @@ const prefermentHydrationOf = (i: { name: string; category: Category }): number 
 type Preset = {
   key: string
   name: string
-  icon: string
   note: string
   hasPreferment?: boolean
   ingredients: { name: string; percent: number; category: Category }[]
 }
 
 const PRESETS: Preset[] = [
-  { key: 'whitePan', name: '식빵',     icon: '🍞', note: '한국 가정용 표준', ingredients: [
+  { key: 'whitePan', name: '식빵',     note: '한국 가정용 표준', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 65,  category: 'liquid' },
     { name: '소금',   percent: 2,   category: 'salt' },
@@ -273,20 +272,20 @@ const PRESETS: Preset[] = [
     { name: '버터',   percent: 5,   category: 'fat' },
     { name: '분유',   percent: 4,   category: 'other' },
   ]},
-  { key: 'baguette', name: '바게트',   icon: '🥖', note: '클래식 4재료', ingredients: [
+  { key: 'baguette', name: '바게트',   note: '클래식 4재료', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 70,  category: 'liquid' },
     { name: '소금',   percent: 2,   category: 'salt' },
     { name: '인스턴트 이스트', percent: 0.5, category: 'yeast' },
   ]},
-  { key: 'ciabatta', name: '치아바타', icon: '🥖', note: '고수분 이탈리안', ingredients: [
+  { key: 'ciabatta', name: '치아바타', note: '고수분 이탈리안', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 80,  category: 'liquid' },
     { name: '소금',   percent: 2,   category: 'salt' },
     { name: '인스턴트 이스트', percent: 0.5, category: 'yeast' },
     { name: '올리브오일', percent: 3, category: 'fat' },
   ]},
-  { key: 'sourdough', name: '사워도우', icon: '🥖', note: '천연발효빵', hasPreferment: true, ingredients: [
+  { key: 'sourdough', name: '사워도우', note: '천연발효빵', hasPreferment: true, ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 75,  category: 'liquid' },
     { name: '소금',   percent: 2,   category: 'salt' },
@@ -294,21 +293,21 @@ const PRESETS: Preset[] = [
   ]},
   // 가정용 오븐(250℃ 안팎)용 배합 — 올리브오일로 낮은 온도에서도 갈변·부드러움을 보탠다.
   // 나폴리 피자(AVPN 규정)는 밀가루·물·소금·이스트만 쓰므로 '나폴리탄'으로 표기하지 않는다.
-  { key: 'pizzaDough', name: '피자 도우', icon: '🍕', note: '가정용 오븐 스타일', ingredients: [
+  { key: 'pizzaDough', name: '피자 도우', note: '가정용 오븐 스타일', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 60,  category: 'liquid' },
     { name: '소금',   percent: 2.5, category: 'salt' },
     { name: '인스턴트 이스트', percent: 0.3, category: 'yeast' },
     { name: '올리브오일', percent: 3, category: 'fat' },
   ]},
-  { key: 'bagel', name: '베이글',     icon: '🥯', note: '저수분 쫄깃', ingredients: [
+  { key: 'bagel', name: '베이글',     note: '저수분 쫄깃', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '물',     percent: 55,  category: 'liquid' },
     { name: '소금',   percent: 2,   category: 'salt' },
     { name: '인스턴트 이스트', percent: 1, category: 'yeast' },
     { name: '설탕',   percent: 4,   category: 'sugar' },
   ]},
-  { key: 'croissant', name: '크루아상', icon: '🥐', note: '버터 라미네이션', ingredients: [
+  { key: 'croissant', name: '크루아상', note: '버터 라미네이션', ingredients: [
     { name: '강력분', percent: 70, category: 'flour' },
     { name: '박력분', percent: 30, category: 'flour' },
     { name: '물',     percent: 35, category: 'liquid' },
@@ -319,7 +318,7 @@ const PRESETS: Preset[] = [
     { name: '버터(반죽용)', percent: 5, category: 'fat' },
     { name: '버터(충전용)', percent: 50, category: 'fat' },
   ]},
-  { key: 'brioche', name: '브리오슈', icon: '🍞', note: '버터·계란 풍부', ingredients: [
+  { key: 'brioche', name: '브리오슈', note: '버터·계란 풍부', ingredients: [
     { name: '강력분', percent: 100, category: 'flour' },
     { name: '계란',   percent: 40,  category: 'liquid' },
     { name: '우유',   percent: 20,  category: 'liquid' },
@@ -885,7 +884,6 @@ export default function BakerPercentClient() {
                     setIng1(buildFromPreset(p, 500))
                   }}
                 >
-                  <span className={s.presetIcon}>{p.icon}</span>
                   <span className={s.presetName}>{p.name}</span>
                   <span className={s.presetNote}>{p.note}</span>
                 </button>
@@ -1037,7 +1035,6 @@ export default function BakerPercentClient() {
                   onClick={() => setPresetKey(p.key)}
                   type="button"
                 >
-                  <span className={s.presetIcon}>{p.icon}</span>
                   <span className={s.presetName}>{p.name}</span>
                   <span className={s.presetNote}>{p.note}</span>
                 </button>
@@ -1140,7 +1137,7 @@ export default function BakerPercentClient() {
                   {ing2.filter(i => i.percent > 0 || i.weight > 0).map(i => (
                     <tr key={i.id} className={i.category === 'flour' ? s.flourRow : i.category === 'liquid' ? s.liquidRow : ''}>
                       <td>{i.name || '—'}</td>
-                      <td>{catMeta(i.category).emoji} {catMeta(i.category).label.replace(/^[^\s]+\s/, '')}</td>
+                      <td>{catMeta(i.category).label.replace(/^[^\s]+\s/, '')}</td>
                       <td>{fmtG(i.weight)}g</td>
                       <td>{pctStr(i.percent)}%</td>
                     </tr>
@@ -1239,7 +1236,6 @@ export default function BakerPercentClient() {
                   onClick={() => setPresetKey3(p.key)}
                   type="button"
                 >
-                  <span className={s.presetIcon}>{p.icon}</span>
                   <span className={s.presetName}>{p.name}</span>
                   <span className={s.presetNote}>{p.note}</span>
                 </button>
@@ -1339,7 +1335,7 @@ export default function BakerPercentClient() {
                   {tab3Calc.ings.filter(i => i.percent > 0).map(i => (
                     <tr key={i.id} className={i.category === 'flour' ? s.flourRow : i.category === 'liquid' ? s.liquidRow : ''}>
                       <td>{i.name || '—'}</td>
-                      <td>{catMeta(i.category).emoji}</td>
+                      <td>{catMeta(i.category).label}</td>
                       <td>{fmtG(i.weight)}g</td>
                       <td>{pctStr(i.percent)}%</td>
                     </tr>
@@ -1388,10 +1384,10 @@ export default function BakerPercentClient() {
               <span className={s.cardLabelHint}>수분율 자동 적용</span>
             </div>
             <div className={s.prefermentTypeRow}>
-              <button aria-pressed={pfType === 'levain'} className={`${s.prefermentTypeBtn} ${pfType === 'levain'  ? s.prefermentActive : ''}`} onClick={() => { setPfType('levain'); setPfHydration(100) }}>🥖 르방</button>
-              <button aria-pressed={pfType === 'poolish'} className={`${s.prefermentTypeBtn} ${pfType === 'poolish' ? s.prefermentActive : ''}`} onClick={() => { setPfType('poolish'); setPfHydration(100) }}>🇫🇷 폴리쉬</button>
-              <button aria-pressed={pfType === 'biga'} className={`${s.prefermentTypeBtn} ${pfType === 'biga'    ? s.prefermentActive : ''}`} onClick={() => { setPfType('biga'); setPfHydration(55) }}>🇮🇹 비가</button>
-              <button aria-pressed={pfType === 'sponge'} className={`${s.prefermentTypeBtn} ${pfType === 'sponge'  ? s.prefermentActive : ''}`} onClick={() => { setPfType('sponge'); setPfHydration(55) }}>🍞 스폰지</button>
+              <button aria-pressed={pfType === 'levain'} className={`${s.prefermentTypeBtn} ${pfType === 'levain'  ? s.prefermentActive : ''}`} onClick={() => { setPfType('levain'); setPfHydration(100) }}>르방</button>
+              <button aria-pressed={pfType === 'poolish'} className={`${s.prefermentTypeBtn} ${pfType === 'poolish' ? s.prefermentActive : ''}`} onClick={() => { setPfType('poolish'); setPfHydration(100) }}>폴리쉬</button>
+              <button aria-pressed={pfType === 'biga'} className={`${s.prefermentTypeBtn} ${pfType === 'biga'    ? s.prefermentActive : ''}`} onClick={() => { setPfType('biga'); setPfHydration(55) }}>비가</button>
+              <button aria-pressed={pfType === 'sponge'} className={`${s.prefermentTypeBtn} ${pfType === 'sponge'  ? s.prefermentActive : ''}`} onClick={() => { setPfType('sponge'); setPfHydration(55) }}>스폰지</button>
             </div>
           </div>
 

@@ -117,7 +117,6 @@ function MixTab() {
         <div className={styles.glassGrid}>
           {filteredGlasses.map(g => (
             <button key={g.id} type="button" aria-label={`${g.name} ${g.ml}ml${g.abv !== null ? ` ${g.abv}%` : ''} 적용`} className={styles.glassCard} onClick={() => applyGlass(g)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
               <span className={styles.glassName}>{g.name}</span>
               <span className={styles.glassMeta}>
                 {g.ml}ml{g.abv !== null ? ` · ${g.abv}%` : ''}
@@ -133,7 +132,7 @@ function MixTab() {
         <div className={styles.cocktailGrid}>
           {KOREAN_COCKTAIL_PRESETS.map(c => (
             <button key={c.id} type="button" aria-label={`${c.name} 자동 채우기`} className={styles.cocktailCard} onClick={() => applyCocktail(c.id)}>
-              <div className={styles.cocktailTitle}>{c.emoji} {c.name}</div>
+              <div className={styles.cocktailTitle}>{c.name}</div>
               <div className={styles.cocktailDesc}>{c.desc}</div>
             </button>
           ))}
@@ -304,7 +303,6 @@ function DilutionTab() {
         <div className={styles.glassGrid} style={{ marginTop: 10 }}>
           {KOREAN_GLASS_PRESETS.filter(g => g.abv !== null).map(g => (
             <button key={g.id} type="button" aria-label={`원액 ${g.name} ${g.ml}ml ${g.abv}% 선택`} className={styles.glassCard} onClick={() => applyGlass(g)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
               <span className={styles.glassName}>{g.name}</span>
               <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
             </button>
@@ -434,7 +432,7 @@ function DilutionTab() {
             </table>
           </div>
           <p className={styles.stdNote} style={{ marginTop: 8 }}>
-            ⚠️ 맥주(4.5%) 등 도수 있는 재료로 희석할 때는 목표 도수가 그 재료 도수보다 높아야 가능합니다.
+            맥주(4.5%) 등 도수 있는 재료로 희석할 때는 목표 도수가 그 재료 도수보다 높아야 가능합니다.
           </p>
         </div>
       )}
@@ -468,7 +466,6 @@ function EquivTab() {
               aria-label={`기준 술 ${g.name} ${g.ml}ml ${g.abv}% 선택`}
               className={`${styles.glassCard} ${glassId === g.id ? styles.glassCardActive : ''}`}
               onClick={() => setGlassId(g.id)}>
-              <span className={styles.glassIcon} aria-hidden="true">{g.icon}</span>
               <span className={styles.glassName}>{g.name}</span>
               <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
             </button>
@@ -488,7 +485,7 @@ function EquivTab() {
       <ResultBand>
         <div className={`${styles.resultCard} ui-receipt`} role="status">
           <div className={styles.heroBlock} style={{ marginBottom: 14 }}>
-            <div className={styles.heroLabel}>{glass.icon} {glass.name} {qty}잔</div>
+            <div className={styles.heroLabel}>{glass.name} {qty}잔</div>
             <div className={styles.heroNum}><RollingNumber value={String(calc.alcoholG)} /><span className={styles.heroUnit}>g</span></div>
             <div className={styles.stdNote} style={{ marginTop: 4 }}>
               ({totalMl}ml × {abv}% = 알코올 {calc.alcoholMl}ml · {calc.standard} 표준잔)
@@ -511,7 +508,7 @@ function EquivTab() {
                   const conv = equivConvert(calc.alcoholG, t)
                   return (
                     <tr key={t.name}>
-                      <td>{t.emoji} {t.name}</td>
+                      <td>{t.name}</td>
                       <td style={{ color: 'var(--muted)' }}>{t.abv}%</td>
                       <td className={styles.num}>{conv.ml}ml</td>
                       <td className={styles.num} style={{ color: 'var(--text)' }}>{conv.units} {t.unitLabel}</td>
@@ -547,7 +544,7 @@ function EquivTab() {
         </div>
         {risk.level === 'high' || risk.level === 'very-high' ? (
           <p className={styles.stdNote} style={{ marginTop: 10, textAlign: 'left', color: 'var(--orange-600)', lineHeight: 1.7 }}>
-            ⚠️ 이 정도 마셨다면: 절대 운전 금지 · 충분한 수분 · 다음날 운전도 자제(혈중알코올 도구 확인) · 대리운전 앱(카카오 T·티맵)·대중교통 이용
+            이 정도 마셨다면: 절대 운전 금지 · 충분한 수분 · 다음날 운전도 자제(혈중알코올 도구 확인) · 대리운전 앱(카카오 T·티맵)·대중교통 이용
           </p>
         ) : null}
       </div>
@@ -595,7 +592,7 @@ function PartyTab() {
       const c = calcAlcohol(ml, preset.abv)
       totalAlcG += c.alcoholG
       totalMl += ml
-      rows.push({ name: `${preset.icon} ${preset.name}`, ml: preset.ml, abv: preset.abv, alcG: c.alcoholG, qty: d.qty })
+      rows.push({ name: `${preset.name}`, ml: preset.ml, abv: preset.abv, alcG: c.alcoholG, qty: d.qty })
     }
     return { totalAlcG: +totalAlcG.toFixed(1), totalMl, rows }
   }, [drinks])
@@ -623,7 +620,7 @@ function PartyTab() {
                   padding: '8px 10px', fontSize: 16, fontFamily: 'var(--font-sans)',
                 }}>
                 {KOREAN_GLASS_PRESETS.filter(p => p.abv !== null).map(p => (
-                  <option key={p.id} value={p.id}>{p.icon} {p.name} ({p.ml}ml, {p.abv}%)</option>
+                  <option key={p.id} value={p.id}>{p.name} ({p.ml}ml, {p.abv}%)</option>
                 ))}
               </select>
               <div className={styles.qtyControls} role="group" aria-label="개수">
@@ -725,7 +722,7 @@ function PartyTab() {
             </div>
             {(risk.level === 'high' || risk.level === 'very-high') && (
               <p className={styles.stdNote} style={{ marginTop: 10, textAlign: 'left', color: 'var(--red-600)', lineHeight: 1.7 }}>
-                🔴 위험 수준 음주: 절대 운전 X · 다음날 출근 운전도 단속 가능(BAC 잔류) · 일주일 이상 간격 권장 · 대리운전 앱·대중교통 이용 · 상담 보건복지상담센터 129
+                위험 수준 음주: 절대 운전 X · 다음날 출근 운전도 단속 가능(BAC 잔류) · 일주일 이상 간격 권장 · 대리운전 앱·대중교통 이용 · 상담 보건복지상담센터 129
               </p>
             )}
           </div>
@@ -821,11 +818,11 @@ export default function AlcoholClient() {
               </thead>
               <tbody>
                 {[
-                  { name: '🍶 소주', abv: convSojuAbv, bottle: 360 },
-                  { name: '🍺 맥주 (4.5%)', abv: 4.5, bottle: 500 },
-                  { name: '🥣 막걸리 (6%)', abv: 6, bottle: 750 },
-                  { name: '🍷 와인 (13%)', abv: 13, bottle: 750 },
-                  { name: '🥃 위스키 (40%)', abv: 40, bottle: 700 },
+                  { name: '소주', abv: convSojuAbv, bottle: 360 },
+                  { name: '맥주 (4.5%)', abv: 4.5, bottle: 500 },
+                  { name: '막걸리 (6%)', abv: 6, bottle: 750 },
+                  { name: '와인 (13%)', abv: 13, bottle: 750 },
+                  { name: '위스키 (40%)', abv: 40, bottle: 700 },
                 ].map((r, i) => {
                   const ml = (parseFloat(convAlcG) / ALCOHOL_DENSITY) * (100 / r.abv)
                   const bottles = ml / r.bottle

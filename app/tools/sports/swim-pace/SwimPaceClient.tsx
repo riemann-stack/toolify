@@ -183,7 +183,7 @@ export default function SwimPaceClient() {
   const handleCopy = async () => {
     if (pace100 <= 0) return
     const lines = [
-      '🏊 수영 페이스·SWOLF 결과',
+      '수영 페이스·SWOLF 결과',
       `100m 페이스: ${secToMmss(pace100)} /100m`,
       distM > 0 && totalFromPace != null
         ? `${fmtComma(distM)}m (${poolLen}m풀 ${laps}바퀴) 총기록: ${secToTimeKo(totalFromPace)}`
@@ -261,7 +261,7 @@ export default function SwimPaceClient() {
         </div>
         {distNotDivisible && (
           <p className={styles.divHint}>
-            ⚠️ {fmtComma(distM)}m는 {poolLen}m로 정확히 나누어떨어지지 않아 약 {laps}바퀴({fmtComma(laps * poolLen)}m)로 표시됩니다.
+            {fmtComma(distM)}m는 {poolLen}m로 정확히 나누어떨어지지 않아 약 {laps}바퀴({fmtComma(laps * poolLen)}m)로 표시됩니다.
           </p>
         )}
         <div className={styles.quickDist}>

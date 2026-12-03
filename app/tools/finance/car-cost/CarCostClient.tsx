@@ -521,7 +521,7 @@ export default function CarCostClient() {
               <div className={s.twoCol}>
                 <div>
                   <div className={`${s.subLabel} ${s.firstSub}`}>
-                    🚿 세차비 (월 평균)
+                    세차비 (월 평균)
                     <HelpTip>셀프 세차 1만 / 자동 세차 2~3만 / 손세차 5~8만. 평균 1~3만 원/월.</HelpTip>
                   </div>
                   <div className={s.inputRow}>
@@ -533,7 +533,7 @@ export default function CarCostClient() {
                 </div>
                 <div>
                   <div className={`${s.subLabel} ${s.firstSub}`}>
-                    🔧 정비·소모품 (월 평균)
+                    정비·소모품 (월 평균)
                     <HelpTip>엔진오일(1만km/12개월) 약 월 1.2만 + 타이어(4만km) 월 1.5~2.5만 + 와이퍼·에어컨 필터·정비점검 월 1~2만 = 합계 약 4~6만 원/월. 고연식·고주행 차량은 7~10만 원.</HelpTip>
                   </div>
                   <div className={s.inputRow}>
@@ -560,7 +560,7 @@ export default function CarCostClient() {
                     }
                     return (
                       <div key={c.key} className={`${s.consumableRow} ${!c.enabled ? s.disabled : ''}`}>
-                        <div className={s.consumableName}>{c.icon} {c.name}</div>
+                        <div className={s.consumableName}>{c.name}</div>
                         <input aria-label={`${c.name} 1회 교체 비용 (원)`} className={s.smallNum} type="text" inputMode="numeric" placeholder="비용"
                           value={c.cost ? c.cost.toLocaleString('ko-KR') : ''} onChange={e => upd({ cost: parseAmount(e.target.value) })} disabled={!c.enabled}
                           data-label="1회 비용(원)" />
@@ -576,7 +576,7 @@ export default function CarCostClient() {
                     )
                   })}
                 </div>
-                <div className={s.helperText}>💡 km·개월 둘 다 입력 시 먼저 도달하는 기준이 적용됩니다.</div>
+                <div className={s.helperText}>km·개월 둘 다 입력 시 먼저 도달하는 기준이 적용됩니다.</div>
               </>
             )}
 
@@ -654,7 +654,7 @@ export default function CarCostClient() {
                     const pct = total > 0 ? (it.value / total) * 100 : 0
                     return (
                       <tr key={it.key}>
-                        <td>{it.icon} {it.label}</td>
+                        <td>{it.label}</td>
                         <td className={s.numCell}>{formatKRW(it.value)}</td>
                         <td className={s.pctCell}>{pct.toFixed(0)}%</td>
                       </tr>
@@ -729,7 +729,7 @@ export default function CarCostClient() {
       {tab === 'purchase' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>현금 vs 할부 vs 리스 vs 장기렌트</strong> 4가지 비교. 동일 차량·기간 가정.
+            <strong>현금 vs 할부 vs 리스 vs 장기렌트</strong> 4가지 비교. 동일 차량·기간 가정.
           </div>
 
           <div className={s.threeCol}>
@@ -804,9 +804,9 @@ export default function CarCostClient() {
                   <div className={s.purchaseMonthly}>월 평균 {formatKRW(r.monthly)}</div>
                   <div className={s.purchaseDetail}>{r.detail}</div>
                   <div className={s.purchaseProsCons}>
-                    <div>📌 <strong>소유:</strong> {r.ownership}</div>
-                    <div style={{ color: 'var(--emerald-600)' }}>✅ {r.pros}</div>
-                    <div style={{ color: 'var(--red-600)' }}>⚠️ {r.cons}</div>
+                    <div><strong>소유:</strong> {r.ownership}</div>
+                    <div style={{ color: 'var(--emerald-600)' }}>✓ {r.pros}</div>
+                    <div style={{ color: 'var(--red-600)' }}>{r.cons}</div>
                   </div>
                 </div>
               )
@@ -814,7 +814,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 리스·장기렌트는 회사·계약 조건에 따라 차이 큼.</strong> 광고 표시 가격 ≠ 실제 비용.
+            <strong>리스·장기렌트는 회사·계약 조건에 따라 차이 큼.</strong> 광고 표시 가격 ≠ 실제 비용.
             잔존가치·중도 해지·보험·정비 별도 옵션 등 숨은 비용 많으니 계약서 꼼꼼히. 실제 견적은 캐피탈 회사 직접 문의.
           </div>
 
@@ -834,7 +834,7 @@ export default function CarCostClient() {
       {tab === 'car' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>현재 차 vs 후보 A vs 후보 B</strong> — 5년 보유 가정 총비용 비교. 월 주행거리는 「유지비 계산」 탭 값 사용 ({formatNum(monthlyKm)}km/월).
+            <strong>현재 차 vs 후보 A vs 후보 B</strong> — 5년 보유 가정 총비용 비교. 월 주행거리는 「유지비 계산」 탭 값 사용 ({formatNum(monthlyKm)}km/월).
           </div>
 
           {carRows.map((row) => (
@@ -941,7 +941,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 본 비교는 평균 가정값</strong>입니다. 실제 보험료는 운전 경력·할인 특약, 정비비는 차량 상태에 따라 큰 차이.
+            <strong>본 비교는 평균 가정값</strong>입니다. 실제 보험료는 운전 경력·할인 특약, 정비비는 차량 상태에 따라 큰 차이.
             중고차 시세는 KB차차차·엔카 등 전문 사이트 참고. 「이 차 사세요」 같은 추천 X — 본인 상황·취향에 맞게 결정.
           </div>
         </>
@@ -951,7 +951,7 @@ export default function CarCostClient() {
       {tab === 'fuel' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>가솔린 vs 디젤 vs LPG vs 하이브리드 vs 전기 (가정/급속)</strong> 6가지 비교. 연 주행 {formatNum(monthlyKm * 12)}km / {fYears}년 보유 가정.
+            <strong>가솔린 vs 디젤 vs LPG vs 하이브리드 vs 전기 (가정/급속)</strong> 6가지 비교. 연 주행 {formatNum(monthlyKm * 12)}km / {fYears}년 보유 가정.
           </div>
 
           <div className={s.threeCol}>
@@ -1031,7 +1031,7 @@ export default function CarCostClient() {
           </div>
 
           <div className={s.warnBox}>
-            <strong>⚠️ 전기차 추가 고려:</strong>
+            <strong>전기차 추가 고려:</strong>
             <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
               <li>배터리 교체 (10년+ 후 약 1,000~1,500만)</li>
               <li>충전기 설치 (아파트 50~200만, 공용 인프라 필요)</li>
@@ -1047,7 +1047,7 @@ export default function CarCostClient() {
       {tab === 'share' && (
         <>
           <div className={s.infoBox}>
-            💡 <strong>월 주행거리별 손익분기</strong> — 「유지비 계산」 탭의 고정비·변동비(감가 제외)는 그대로 두고, <strong>보유 비용의 연료비만 각 행의 주행거리에 맞춰</strong> 재계산했습니다.
+            <strong>월 주행거리별 손익분기</strong> — 「유지비 계산」 탭의 고정비·변동비(감가 제외)는 그대로 두고, <strong>보유 비용의 연료비만 각 행의 주행거리에 맞춰</strong> 재계산했습니다.
           </div>
 
           <div className={s.card}>

@@ -75,7 +75,7 @@ export default function CarbLoadingClient() {
   
             {/* 음식 환산 */}
             <div className={s.foodBox}>
-              <p className={s.foodTitle}>🍚 하루 목표 {fmt(dailyMid)}g, 음식으로 환산하면</p>
+              <p className={s.foodTitle}>하루 목표 {fmt(dailyMid)}g, 음식으로 환산하면</p>
               <p className={s.foodIntro}>한 가지 음식만으로 다 채운다면 이만큼 — 실제로는 섞어서 채웁니다.</p>
               <div className={s.foodList}>
                 {FOODS.map((f) => (
@@ -90,7 +90,7 @@ export default function CarbLoadingClient() {
             </div>
   
             <div className={s.cautionBox}>
-              ⚠️ 로딩 중 <strong>체중이 다소 늘어나는 것은 흔한 반응</strong>입니다(글리코겐이 저장될 때 수분을 함께 끌어들이기 때문). 당뇨 등 혈당 관리가 필요한 질환이 있으면 로딩 전 반드시 주치의와 상의하세요.
+              로딩 중 <strong>체중이 다소 늘어나는 것은 흔한 반응</strong>입니다(글리코겐이 저장될 때 수분을 함께 끌어들이기 때문). 당뇨 등 혈당 관리가 필요한 질환이 있으면 로딩 전 반드시 주치의와 상의하세요.
             </div>
           </div>
         </ResultBand>
@@ -102,7 +102,7 @@ export default function CarbLoadingClient() {
 
       {/* 날짜별 플랜 */}
       <div className={s.card}>
-        <p className={s.groupLabel}>📅 대회까지 날짜별 플랜 {race.days === 2 ? '(90분 초과 경기 기준)' : ''}</p>
+        <p className={s.groupLabel}>대회까지 날짜별 플랜 {race.days === 2 ? '(90분 초과 경기 기준)' : ''}</p>
         <div className={s.timeline}>
           {race.days === 2 && (
             <div className={s.dayRow}>

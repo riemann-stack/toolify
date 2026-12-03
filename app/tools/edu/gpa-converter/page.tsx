@@ -275,15 +275,14 @@ export default function GpaConverterPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/edu/nesin-5grade',     icon: '🎓', name: '내신 5등급제 계산기',   desc: '석차·학점 가중 평균' },
-              { href: '/tools/edu/review-interval',  icon: '🧠', name: '복습 간격 계산기',     desc: '에빙하우스·SM-2 다음 복습일' },
-              { href: '/tools/edu/fermi-estimate',   icon: '🧮', name: '페르미 추정 계산기',   desc: '면접 추정 문제 사고력 훈련' },
-              { href: '/tools/life/travel-budget',   icon: '✈️', name: '여행 예산 계산기',     desc: '유학·교환 생활비 시뮬' },
-              { href: '/tools/finance/compound',     icon: '📈', name: '복리 계산기',           desc: '유학 자금 모으기 시뮬' },
-              { href: '/tools/finance/savings',      icon: '💰', name: '저축액 계산기',         desc: '월 저축으로 학자금 만들기' },
+              { href: '/tools/edu/nesin-5grade',     name: '내신 5등급제 계산기',   desc: '석차·학점 가중 평균' },
+              { href: '/tools/edu/review-interval',  name: '복습 간격 계산기',     desc: '에빙하우스·SM-2 다음 복습일' },
+              { href: '/tools/edu/fermi-estimate',   name: '페르미 추정 계산기',   desc: '면접 추정 문제 사고력 훈련' },
+              { href: '/tools/life/travel-budget',   name: '여행 예산 계산기',     desc: '유학·교환 생활비 시뮬' },
+              { href: '/tools/finance/compound',     name: '복리 계산기',           desc: '유학 자금 모으기 시뮬' },
+              { href: '/tools/finance/savings',      name: '저축액 계산기',         desc: '월 저축으로 학자금 만들기' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

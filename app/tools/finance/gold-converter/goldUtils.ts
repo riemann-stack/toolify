@@ -51,23 +51,22 @@ export interface ScenarioPreset {
   label: string
   weightG: number
   karat: string
-  emoji: string
   desc: string
 }
 
 export const SCENARIOS: ScenarioPreset[] = [
-  { id: 'baby-half',  label: '돌반지 반돈',     weightG: 1.875, karat: '24k', emoji: '👶', desc: '0.5돈 24K 돌반지' },
-  { id: 'baby-one',   label: '돌반지 한돈',     weightG: 3.75,  karat: '24k', emoji: '🍼', desc: '1돈 24K 돌반지 (가장 일반)' },
-  { id: 'wedding',    label: '결혼반지 18K',    weightG: 5.0,   karat: '18k', emoji: '💍', desc: '18K 5g 결혼반지 (1개)' },
-  { id: 'wedding-pair', label: '결혼 커플반지', weightG: 10.0,  karat: '18k', emoji: '💞', desc: '18K 5g x 2 한쌍' },
-  { id: 'sebae',      label: '세배돈',          weightG: 0.375, karat: '24k', emoji: '🎁', desc: '0.1돈 (1푼) 세배돈' },
-  { id: 'birthday-70',label: '칠순 한냥',       weightG: 37.5,  karat: '24k', emoji: '🎉', desc: '10돈 한냥 골드바' },
-  { id: 'bar-1don',   label: '골드바 1돈',      weightG: 3.75,  karat: '24k', emoji: '🪙', desc: '1돈 골드바 (한국조폐공사 등)' },
-  { id: 'bar-1nyang', label: '골드바 1냥',      weightG: 37.5,  karat: '24k', emoji: '🥇', desc: '10돈 한냥 골드바' },
-  { id: 'bar-100g',   label: '골드바 100g',     weightG: 100,   karat: '24k', emoji: '💎', desc: '100g 골드바' },
-  { id: 'bar-1kg',    label: '골드바 1kg',      weightG: 1000,  karat: '24k', emoji: '🏆', desc: '1kg 골드바 (대량 투자)' },
-  { id: 'necklace',   label: '18K 목걸이 평균', weightG: 8.0,   karat: '18k', emoji: '📿', desc: '18K 일반 목걸이 평균' },
-  { id: 'bracelet',   label: '14K 팔찌 평균',   weightG: 6.0,   karat: '14k', emoji: '⛓️', desc: '14K 일반 팔찌 평균' },
+  { id: 'baby-half',  label: '돌반지 반돈',     weightG: 1.875, karat: '24k', desc: '0.5돈 24K 돌반지' },
+  { id: 'baby-one',   label: '돌반지 한돈',     weightG: 3.75,  karat: '24k', desc: '1돈 24K 돌반지 (가장 일반)' },
+  { id: 'wedding',    label: '결혼반지 18K',    weightG: 5.0,   karat: '18k', desc: '18K 5g 결혼반지 (1개)' },
+  { id: 'wedding-pair', label: '결혼 커플반지', weightG: 10.0,  karat: '18k', desc: '18K 5g x 2 한쌍' },
+  { id: 'sebae',      label: '세배돈',          weightG: 0.375, karat: '24k', desc: '0.1돈 (1푼) 세배돈' },
+  { id: 'birthday-70',label: '칠순 한냥',       weightG: 37.5,  karat: '24k', desc: '10돈 한냥 골드바' },
+  { id: 'bar-1don',   label: '골드바 1돈',      weightG: 3.75,  karat: '24k', desc: '1돈 골드바 (한국조폐공사 등)' },
+  { id: 'bar-1nyang', label: '골드바 1냥',      weightG: 37.5,  karat: '24k', desc: '10돈 한냥 골드바' },
+  { id: 'bar-100g',   label: '골드바 100g',     weightG: 100,   karat: '24k', desc: '100g 골드바' },
+  { id: 'bar-1kg',    label: '골드바 1kg',      weightG: 1000,  karat: '24k', desc: '1kg 골드바 (대량 투자)' },
+  { id: 'necklace',   label: '18K 목걸이 평균', weightG: 8.0,   karat: '18k', desc: '18K 일반 목걸이 평균' },
+  { id: 'bracelet',   label: '14K 팔찌 평균',   weightG: 6.0,   karat: '14k', desc: '14K 일반 팔찌 평균' },
 ]
 
 /* ─── 변환 함수 ─── */
@@ -109,10 +108,10 @@ export interface PriceInputs {
 }
 
 /* ─── 상품별 기본 거래비용 (전환 시 적용) ─── */
-export const PRODUCT_DEFAULTS: Record<GoldProduct, { label: string; spread: number; fee: number; vat: boolean; emoji: string; note: string }> = {
-  bar:      { label: '골드바',     spread: 7,   fee: 1,   vat: true,  emoji: '🪙', note: '실물 골드바·돌반지. 매수 시 부가세 10% + 매장 마진. 매도 시 부가세 환급 X.' },
-  krx:      { label: 'KRX 금현물', spread: 0.5, fee: 0.3, vat: false, emoji: '📊', note: '한국거래소 금시장. 부가세 면제·매매차익 비과세. 증권사 계좌 필요.' },
-  bankbook: { label: '금통장',     spread: 1.5, fee: 0.5, vat: false, emoji: '💳', note: '은행 골드뱅킹. 부가세 면제(실물 인출 시 10%). 매매차익 배당소득세 15.4%.' },
+export const PRODUCT_DEFAULTS: Record<GoldProduct, { label: string; spread: number; fee: number; vat: boolean; note: string }> = {
+  bar:      { label: '골드바',     spread: 7,   fee: 1,   vat: true,  note: '실물 골드바·돌반지. 매수 시 부가세 10% + 매장 마진. 매도 시 부가세 환급 X.' },
+  krx:      { label: 'KRX 금현물', spread: 0.5, fee: 0.3, vat: false, note: '한국거래소 금시장. 부가세 면제·매매차익 비과세. 증권사 계좌 필요.' },
+  bankbook: { label: '금통장',     spread: 1.5, fee: 0.5, vat: false, note: '은행 골드뱅킹. 부가세 면제(실물 인출 시 10%). 매매차익 배당소득세 15.4%.' },
 }
 
 export interface PriceResult {

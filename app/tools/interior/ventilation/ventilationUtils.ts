@@ -8,7 +8,6 @@
 export interface SpaceStandard {
   id: string
   name: string
-  icon: string
   achMin: number
   achMax: number
   achRecommended: number
@@ -17,27 +16,27 @@ export interface SpaceStandard {
 }
 
 export const SPACE_STANDARDS: SpaceStandard[] = [
-  { id: 'bedroom',   name: '침실',         icon: '🛏️', achMin: 0.5, achMax: 1,  achRecommended: 0.7,
+  { id: 'bedroom',   name: '침실',         achMin: 0.5, achMax: 1,  achRecommended: 0.7,
     desc: '취침 중심 · 낮은 환기율로 충분', standard: '국토교통부 (신축 공동주택 0.5 ACH 의무)' },
-  { id: 'living',    name: '거실',         icon: '🛋️', achMin: 0.5, achMax: 1,  achRecommended: 0.8,
+  { id: 'living',    name: '거실',         achMin: 0.5, achMax: 1,  achRecommended: 0.8,
     desc: '주거 일반', standard: '국토교통부 (신축 공동주택 0.5 ACH)' },
-  { id: 'study',     name: '공부방·서재',  icon: '📚', achMin: 2,   achMax: 4,  achRecommended: 3,
+  { id: 'study',     name: '공부방·서재',  achMin: 2,   achMax: 4,  achRecommended: 3,
     desc: '집중·CO₂ 누적 방지', standard: 'ASHRAE 권장 환기율 (ACH 환산)' },
-  { id: 'office',    name: '사무실',       icon: '💼', achMin: 2,   achMax: 6,  achRecommended: 4,
+  { id: 'office',    name: '사무실',       achMin: 2,   achMax: 6,  achRecommended: 4,
     desc: '업무 공간', standard: 'ASHRAE 권장 환기율 (ACH 환산)' },
-  { id: 'meeting',   name: '회의실',       icon: '👥', achMin: 6,   achMax: 10, achRecommended: 8,
+  { id: 'meeting',   name: '회의실',       achMin: 6,   achMax: 10, achRecommended: 8,
     desc: '인원 밀집·짧은 체류', standard: 'ASHRAE 권장 환기율 (ACH 환산)' },
-  { id: 'classroom', name: '교실',         icon: '🎒', achMin: 4,   achMax: 6,  achRecommended: 5,
+  { id: 'classroom', name: '교실',         achMin: 4,   achMax: 6,  achRecommended: 5,
     desc: '학생 1인당 21.6㎥/h (ACH 환산)', standard: '교육부 학교보건법 시행규칙' },
-  { id: 'cafe',      name: '카페·식당',    icon: '☕', achMin: 8,   achMax: 12, achRecommended: 10,
+  { id: 'cafe',      name: '카페·식당',    achMin: 8,   achMax: 12, achRecommended: 10,
     desc: '냄새·습기·인원 밀집', standard: 'KOSHA' },
-  { id: 'gym',       name: '헬스장',       icon: '🏋️', achMin: 6,   achMax: 10, achRecommended: 8,
+  { id: 'gym',       name: '헬스장',       achMin: 6,   achMax: 10, achRecommended: 8,
     desc: '운동·CO₂ 빠른 누적', standard: 'KOSHA' },
-  { id: 'kitchen',   name: '주방',         icon: '🍳', achMin: 10,  achMax: 15, achRecommended: 12,
+  { id: 'kitchen',   name: '주방',         achMin: 10,  achMax: 15, achRecommended: 12,
     desc: '조리 시 · 후드 사용', standard: '국토교통부' },
-  { id: 'bathroom',  name: '화장실',       icon: '🚽', achMin: 5,   achMax: 8,  achRecommended: 6,
+  { id: 'bathroom',  name: '화장실',       achMin: 5,   achMax: 8,  achRecommended: 6,
     desc: '습기·냄새 배출', standard: '국토교통부 (강제배기) · 5~8 ACH 권장' },
-  { id: 'medical',   name: '의료시설',     icon: '🏥', achMin: 6,   achMax: 12, achRecommended: 8,
+  { id: 'medical',   name: '의료시설',     achMin: 6,   achMax: 12, achRecommended: 8,
     desc: '감염 예방 · 병실 기준 (수술실·격리실 별도)', standard: '의료법 시행규칙' },
 ]
 
@@ -211,19 +210,19 @@ export function evaluateCurrentPerformance(
   // 목표 대비 비율로 등급 결정 — '적정(녹색)'은 목표를 100% 충족할 때만(부족 경고와 일치)
   const ratio = targetAch > 0 ? currentAch / targetAch : 0
   let efficiency: PerformanceResult['efficiency'] = 'adequate'
-  let efficiencyLabel = '🟢 적정'
+  let efficiencyLabel = '적정'
   let efficiencyColor = 'var(--emerald-600)'
   if (ratio < 0.7) {
     efficiency = 'low'
-    efficiencyLabel = '🟠 부족'
+    efficiencyLabel = '부족'
     efficiencyColor = 'var(--orange-600)'
   } else if (ratio < 1.0) {
     efficiency = 'low'
-    efficiencyLabel = '🟡 다소 부족'
+    efficiencyLabel = '다소 부족'
     efficiencyColor = 'var(--yellow-700)'
   } else if (ratio > 1.5) {
     efficiency = 'high'
-    efficiencyLabel = '🔵 충분'
+    efficiencyLabel = '충분'
     efficiencyColor = 'var(--cyan-600)'
   }
 

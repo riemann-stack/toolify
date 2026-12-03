@@ -14,31 +14,31 @@ import ResultBand from '@/components/ResultBand'
 //  MLB ≈ 3.1(FanGraphs guts 최근 시즌 약 3.1~3.3). KBO는 MLB 3.1을 평균 ERA 차이만큼 올린 근사(3.55).
 //  NPB는 홈런이 적어 같은 방식으로 내리면 과소(2.4)가 되므로 추정 범위(2.8~3.1) 상단 3.1 사용.
 //  사회인은 공식 통계가 없어 평균 ERA 5.00 기준 근사(3.9).
-const LEAGUES: Array<{ id: string; flag: string; name: string; games: number; cls: string; avgAVG: number; avgOPS: number; avgERA: number; avgWHIP: number; fipConst: number }> = [
-  { id: 'kbo',     flag: '🇰🇷', name: 'KBO',     games: 144, cls: 'leagueKBO',     avgAVG: 0.275, avgOPS: 0.760, avgERA: 4.65, avgWHIP: 1.40, fipConst: 3.55 },
-  { id: 'mlb',     flag: '🇺🇸', name: 'MLB',     games: 162, cls: 'leagueMLB',     avgAVG: 0.247, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
-  { id: 'npb',     flag: '🇯🇵', name: 'NPB',     games: 143, cls: 'leagueNPB',     avgAVG: 0.250, avgOPS: 0.700, avgERA: 3.50, avgWHIP: 1.27, fipConst: 3.10 },
-  { id: 'amateur', flag: '🥎',   name: '사회인',  games: 30,  cls: 'leagueAmateur', avgAVG: 0.250, avgOPS: 0.700, avgERA: 5.00, avgWHIP: 1.50, fipConst: 3.90 },
-  { id: 'custom',  flag: '⚙️',   name: '직접 입력', games: 100, cls: 'leagueCustom', avgAVG: 0.260, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
+const LEAGUES: Array<{ id: string; name: string; games: number; cls: string; avgAVG: number; avgOPS: number; avgERA: number; avgWHIP: number; fipConst: number }> = [
+  { id: 'kbo',     name: 'KBO',     games: 144, cls: 'leagueKBO',     avgAVG: 0.275, avgOPS: 0.760, avgERA: 4.65, avgWHIP: 1.40, fipConst: 3.55 },
+  { id: 'mlb',     name: 'MLB',     games: 162, cls: 'leagueMLB',     avgAVG: 0.247, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
+  { id: 'npb',     name: 'NPB',     games: 143, cls: 'leagueNPB',     avgAVG: 0.250, avgOPS: 0.700, avgERA: 3.50, avgWHIP: 1.27, fipConst: 3.10 },
+  { id: 'amateur', name: '사회인',  games: 30,  cls: 'leagueAmateur', avgAVG: 0.250, avgOPS: 0.700, avgERA: 5.00, avgWHIP: 1.50, fipConst: 3.90 },
+  { id: 'custom',  name: '직접 입력', games: 100, cls: 'leagueCustom', avgAVG: 0.260, avgOPS: 0.730, avgERA: 4.20, avgWHIP: 1.30, fipConst: 3.10 },
 ]
 
 /* OPS 수준 평가 */
 function opsLevel(ops: number): { label: string; cls: string } {
-  if (ops >= 1.000) return { label: '🌟 MVP급',     cls: styles.lvMVP }
-  if (ops >= 0.900) return { label: '✅ 올스타급',  cls: styles.lvAllStar }
+  if (ops >= 1.000) return { label: 'MVP급',     cls: styles.lvMVP }
+  if (ops >= 0.900) return { label: '✓ 올스타급',  cls: styles.lvAllStar }
   if (ops >= 0.800) return { label: '주전급',        cls: styles.lvRegular }
   if (ops >= 0.700) return { label: '평균',          cls: styles.lvAvg }
-  if (ops >= 0.600) return { label: '🔶 평균 이하',  cls: styles.lvBelow }
-  return { label: '❌ 백업·교체', cls: styles.lvBackup }
+  if (ops >= 0.600) return { label: '평균 이하',  cls: styles.lvBelow }
+  return { label: '✕ 백업·교체', cls: styles.lvBackup }
 }
 
 /* ERA 수준 평가 (KBO 기준) */
 function eraLevel(era: number): { label: string; cls: string } {
-  if (era < 2.50) return { label: '🌟 에이스급',     cls: styles.lvMVP }
-  if (era < 3.50) return { label: '✅ 선발급',        cls: styles.lvAllStar }
+  if (era < 2.50) return { label: '에이스급',     cls: styles.lvMVP }
+  if (era < 3.50) return { label: '✓ 선발급',        cls: styles.lvAllStar }
   if (era < 4.50) return { label: '평균',             cls: styles.lvAvg }
-  if (era < 5.50) return { label: '🔶 평균 이하',     cls: styles.lvBelow }
-  return { label: '❌ 마이너급', cls: styles.lvBackup }
+  if (era < 5.50) return { label: '평균 이하',     cls: styles.lvBelow }
+  return { label: '✕ 마이너급', cls: styles.lvBackup }
 }
 
 /* WAR 가치 해석 기준표 (참고용) */
@@ -329,10 +329,10 @@ export default function BaseballStatsClient() {
 
   /* ───── 마일스톤 ───── */
   function milestoneStatus(current: number, target: number): { cls: string; label: string } {
-    if (current >= target) return { cls: styles.msReach, label: '✅ 달성' }
-    if (current >= target * 0.9) return { cls: styles.msReach, label: '✅ 가능' }
-    if (current >= target * 0.7) return { cls: styles.msHard,  label: '🔶 어려움' }
-    return { cls: styles.msImpossible, label: '❌ 매우 어려움' }
+    if (current >= target) return { cls: styles.msReach, label: '✓ 달성' }
+    if (current >= target * 0.9) return { cls: styles.msReach, label: '✓ 가능' }
+    if (current >= target * 0.7) return { cls: styles.msHard,  label: '어려움' }
+    return { cls: styles.msImpossible, label: '✕ 매우 어려움' }
   }
 
   /* 결과 복사 */
@@ -410,7 +410,7 @@ export default function BaseballStatsClient() {
               className={`${styles.leagueBtn} ${styles[l.cls]} ${leagueId === l.id ? styles.leagueActive : ''}`}
               onClick={() => setLeagueId(l.id)}
             >
-              {l.flag} {l.name}
+              {l.name}
               {l.id !== 'custom' && <small>{l.games}경기</small>}
             </button>
           ))}
@@ -470,7 +470,7 @@ export default function BaseballStatsClient() {
 
             {calc.validMsgs.length > 0 && (
               <div className={styles.validMsg}>
-                ⚠️ {calc.validMsgs.join(' / ')}
+                {calc.validMsgs.join(' / ')}
               </div>
             )}
           </div>
@@ -509,7 +509,7 @@ export default function BaseballStatsClient() {
           <div className={styles.compareCard}>
             <div className={styles.cardLabel}>
               <span>{league.name} 평균 비교</span>
-              <span className={styles.cardLabelHint}>{league.flag} {league.games}경기 평균</span>
+              <span className={styles.cardLabelHint}>{league.games}경기 평균</span>
             </div>
             {[
               { title: '타율', mine: calc.avg, league: league.avgAVG, max: compareMax.avg, fmt: 3 },
@@ -682,7 +682,7 @@ export default function BaseballStatsClient() {
             </div>
             {pcalc.ipNotationWarn && (
               <div className={styles.validMsg}>
-                ⚠️ 이닝은 <strong>.1(⅓)·.2(⅔)</strong>까지만 유효합니다. <strong>{pIp}</strong>의 소수점 이하 .3~.9는 야구 표기가 아닙니다 — 5⅓이닝은 <strong>5.1</strong>로 입력하세요. (현재는 입력값을 그대로 소수 이닝으로 계산 중)
+                이닝은 <strong>.1(⅓)·.2(⅔)</strong>까지만 유효합니다. <strong>{pIp}</strong>의 소수점 이하 .3~.9는 야구 표기가 아닙니다 — 5⅓이닝은 <strong>5.1</strong>로 입력하세요. (현재는 입력값을 그대로 소수 이닝으로 계산 중)
               </div>
             )}
           </div>
@@ -743,7 +743,7 @@ export default function BaseballStatsClient() {
           <div className={styles.compareCard}>
             <div className={styles.cardLabel}>
               <span>{league.name} 투수 평균 비교</span>
-              <span className={styles.cardLabelHint}>{league.flag} 평균 ERA {league.avgERA.toFixed(2)} / WHIP {league.avgWHIP.toFixed(2)}</span>
+              <span className={styles.cardLabelHint}>평균 ERA {league.avgERA.toFixed(2)} / WHIP {league.avgWHIP.toFixed(2)}</span>
             </div>
             <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.85 }}>
               {hasIp ? (<>
@@ -807,7 +807,7 @@ export default function BaseballStatsClient() {
             <>
               {pace.over && (
                 <div className={styles.validMsg}>
-                  ⚠️ 입력한 경기 수가 {league.name} 정규시즌({pace.total}경기)보다 많습니다. 더 줄어드는 환산은 의미가 없어 <strong>현재 기록을 그대로</strong> 시즌 예상으로 표시합니다.
+                  입력한 경기 수가 {league.name} 정규시즌({pace.total}경기)보다 많습니다. 더 줄어드는 환산은 의미가 없어 <strong>현재 기록을 그대로</strong> 시즌 예상으로 표시합니다.
                 </div>
               )}
               <ResultBand>
@@ -875,7 +875,7 @@ export default function BaseballStatsClient() {
                 {(() => {
                   const ok = pace.projHr >= 30 && pace.projSb >= 30
                   const cls = ok ? styles.msReach : pace.projHr >= 25 && pace.projSb >= 25 ? styles.msHard : styles.msImpossible
-                  const label = ok ? '✅ 가능' : pace.projHr >= 25 && pace.projSb >= 25 ? '🔶 도전권' : '❌ 매우 어려움'
+                  const label = ok ? '✓ 가능' : pace.projHr >= 25 && pace.projSb >= 25 ? '도전권' : '✕ 매우 어려움'
                   return (
                     <div className={styles.milestoneCard}>
                       <div className={styles.milestoneInfo}>

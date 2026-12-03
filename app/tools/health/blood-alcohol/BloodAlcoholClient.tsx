@@ -66,11 +66,11 @@ const BAC_REVOKE = BAC_THRESHOLDS.REVOKE               // 0.08 면허취소
 const BAC_AGGRAVATED = BAC_THRESHOLDS.AGGRAVATED       // 0.2 가중처벌
 
 function getStatus(bac: number): { label: string; cls: string; heroCls: string; numCls: string } {
-  if (bac <= 0)       return { label: '✅ 정상',         cls: s.statusSafe,    heroCls: '',          numCls: s.heroNumSafe }
-  if (bac < BAC_SUSPEND) return { label: '⚠️ 소량 검출',    cls: s.statusCaution, heroCls: s.heroWarn,  numCls: '' }
-  if (bac < BAC_REVOKE)  return { label: '🚫 면허정지 수준', cls: s.statusWarn,    heroCls: s.heroWarn,  numCls: s.heroNumWarn }
-  if (bac < BAC_AGGRAVATED) return { label: '❌ 면허취소 수준', cls: s.statusDanger,  heroCls: s.heroDanger, numCls: s.heroNumDanger }
-  return { label: '🚨 가중처벌 수준 (0.2+)', cls: s.statusCrit, heroCls: s.heroDanger, numCls: s.heroNumDanger }
+  if (bac <= 0)       return { label: '✓ 정상',         cls: s.statusSafe,    heroCls: '',          numCls: s.heroNumSafe }
+  if (bac < BAC_SUSPEND) return { label: '소량 검출',    cls: s.statusCaution, heroCls: s.heroWarn,  numCls: '' }
+  if (bac < BAC_REVOKE)  return { label: '면허정지 수준', cls: s.statusWarn,    heroCls: s.heroWarn,  numCls: s.heroNumWarn }
+  if (bac < BAC_AGGRAVATED) return { label: '✕ 면허취소 수준', cls: s.statusDanger,  heroCls: s.heroDanger, numCls: s.heroNumDanger }
+  return { label: '가중처벌 수준 (0.2+)', cls: s.statusCrit, heroCls: s.heroDanger, numCls: s.heroNumDanger }
 }
 
 export default function BloodAlcoholClient() {
@@ -457,7 +457,7 @@ export default function BloodAlcoholClient() {
           ))}
         </div>
         <div className={s.infoBox} style={{ marginTop: 10 }}>
-          💡 <strong>ALDH2 결손 (한국인 30~40%)</strong>이면 아세트알데히드 분해가 느려 독성 축적·홍조가 크고, 에탄올 제거도 다소 느릴 수 있습니다.
+          <strong>ALDH2 결손 (한국인 30~40%)</strong>이면 아세트알데히드 분해가 느려 독성 축적·홍조가 크고, 에탄올 제거도 다소 느릴 수 있습니다.
           술 마시면 얼굴 빨개짐·심박 ↑·구역질 빨리 → 「느림」 또는 「매우 느림」 선택 권장.
           공복 음주는 흡수 25% 빠름 → BAC 더 높고 오래 유지.
         </div>
@@ -489,7 +489,7 @@ export default function BloodAlcoholClient() {
             <div className={`${s.thresholdCard} ${s.thresholdSuspend}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>면허정지 기준 이하 (0.03)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameSuspend}`}>🚫 0.03 미만 추정 시점</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameSuspend}`}>0.03 미만 추정 시점</div>
               </div>
               <div className={s.thresholdRight}>
                 {peakBAC <= BAC_SUSPEND ? (
@@ -506,7 +506,7 @@ export default function BloodAlcoholClient() {
             <div className={`${s.thresholdCard} ${s.thresholdRevoke}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>면허취소 기준 이하 (0.08)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameRevoke}`}>❌ 0.08 미만 추정 시점</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameRevoke}`}>✕ 0.08 미만 추정 시점</div>
               </div>
               <div className={s.thresholdRight}>
                 {peakBAC <= BAC_REVOKE ? (
@@ -523,7 +523,7 @@ export default function BloodAlcoholClient() {
             <div className={`${s.thresholdCard} ${s.thresholdZero}`}>
               <div className={s.thresholdLeft}>
                 <div className={s.thresholdLabel}>완전 소멸 (0.000)</div>
-                <div className={`${s.thresholdName} ${s.thresholdNameZero}`}>✅ 알코올 완전 분해</div>
+                <div className={`${s.thresholdName} ${s.thresholdNameZero}`}>✓ 알코올 완전 분해</div>
               </div>
               <div className={s.thresholdRight}>
                 <div className={s.thresholdTime}>{formatTime(zeroTimeMin)}</div>
@@ -549,7 +549,7 @@ export default function BloodAlcoholClient() {
               <div className={s.liveGrid}>
                 {peakBAC > BAC_SUSPEND && (
                   <div className={`${s.liveBox} ${remainSuspendMs === 0 ? s.liveBoxDone : s.liveBoxWarn}`}>
-                    <div className={s.liveLabel}>🚫 0.03 미만 추정까지</div>
+                    <div className={s.liveLabel}>0.03 미만 추정까지</div>
                     <div className={s.liveTime}>
                       {remainSuspendMs === 0 ? '추정 도달' : fmtRemain(remainSuspendMs)}
                     </div>
@@ -557,14 +557,14 @@ export default function BloodAlcoholClient() {
                 )}
                 {peakBAC > BAC_REVOKE && (
                   <div className={`${s.liveBox} ${remainRevokeMs === 0 ? s.liveBoxDone : s.liveBoxDanger}`}>
-                    <div className={s.liveLabel}>❌ 0.08 미만 추정까지</div>
+                    <div className={s.liveLabel}>✕ 0.08 미만 추정까지</div>
                     <div className={s.liveTime}>
                       {remainRevokeMs === 0 ? '추정 도달' : fmtRemain(remainRevokeMs)}
                     </div>
                   </div>
                 )}
                 <div className={`${s.liveBox} ${remainZeroMs === 0 ? s.liveBoxDone : s.liveBoxSafe}`}>
-                  <div className={s.liveLabel}>✅ 완전 분해까지 (0.000)</div>
+                  <div className={s.liveLabel}>✓ 완전 분해까지 (0.000)</div>
                   <div className={s.liveTime}>
                     {remainZeroMs === 0 ? '추정 도달' : fmtRemain(remainZeroMs)}
                   </div>
@@ -572,7 +572,7 @@ export default function BloodAlcoholClient() {
               </div>
             )}
             <p className={s.liveCaveat}>
-              ⚠️ 위 카운트다운은 음주 {pad2(startH)}:{pad2(startM)}~<strong>{pad2(endH)}:{pad2(endM)}</strong> 기준 추정이며,
+              위 카운트다운은 음주 {pad2(startH)}:{pad2(startM)}~<strong>{pad2(endH)}:{pad2(endM)}</strong> 기준 추정이며,
               ALDH2 결손·수면 부족·식사량 등으로 ±20~30% 오차 가능 — <strong>계산값과 관계없이 음주 후 운전은 금지</strong>입니다.
             </p>
           </div>
@@ -623,7 +623,7 @@ export default function BloodAlcoholClient() {
                 </div>
               </div>
               <div className={s.infoBox} style={{ marginTop: 10 }}>
-                💊 <strong>「숙취 해소제」 객관적 효능</strong>: 헛개·콘디션·여명 등은 임상 효과 미미 (위약 대비 차이 작음).
+                <strong>「숙취 해소제」 객관적 효능</strong>: 헛개·콘디션·여명 등은 임상 효과 미미 (위약 대비 차이 작음).
                 실증된 것은 <strong>수분 + 전해질 + 수면 + 시간</strong>뿐.
               </div>
             </div>
@@ -727,7 +727,7 @@ export default function BloodAlcoholClient() {
           <div>• <strong>전국 대리운전 대표번호</strong> 이용 또는 지역 대리운전</div>
           <div>• <strong>택시·지하철·버스</strong> 등 대중교통 이용</div>
           <div style={{ color: '#0891B2', fontWeight: 600, marginTop: '6px' }}>
-            💡 가장 안전한 방법은 <strong style={{ color: '#0891B2' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
+            가장 안전한 방법은 <strong style={{ color: '#0891B2' }}>술자리 시작 전에 미리 대리운전을 예약</strong>하는 것입니다.
           </div>
         </div>
       </div>
@@ -795,7 +795,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
   return (
     <>
       <div className={s.infoBox}>
-        💡 전날 과음한 뒤 <strong>다음날 아침 출근길</strong>에 단속되는 사례가 적지 않습니다.
+        전날 과음한 뒤 <strong>다음날 아침 출근길</strong>에 단속되는 사례가 적지 않습니다.
         「잠 자고 일어났으니 깼겠지」는 잘못된 통념입니다. 자는 동안에도 분해 속도는 그대로입니다.
       </div>
 
@@ -847,7 +847,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       {/* 법적 추정(BAC 0) ≠ 보수적 안전 권고 — 분리 안내 */}
       {result.status === 'safe' && result.morningMin < result.recommendedSafeMin && (
         <div className={s.warnBox}>
-          ⚠️ 이 시각의 <strong>추정 BAC는 0</strong>이지만 ±20~30% 오차를 감안하면 <strong>{fmtTimeMin(result.recommendedSafeMin)}</strong>(완전 분해 추정 +1시간) 전까지는 알코올이 남아 있을 수 있습니다. 추정치는 운전해도 된다는 판단 근거가 아닙니다.
+          이 시각의 <strong>추정 BAC는 0</strong>이지만 ±20~30% 오차를 감안하면 <strong>{fmtTimeMin(result.recommendedSafeMin)}</strong>(완전 분해 추정 +1시간) 전까지는 알코올이 남아 있을 수 있습니다. 추정치는 운전해도 된다는 판단 근거가 아닙니다.
         </div>
       )}
 
@@ -857,23 +857,23 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
         <div className={s.timelineList}>
           <div className={s.timelineRow}>
             <span className={s.timelineTime}>{fmtTimeMin(result.endMin)}</span>
-            <span className={s.timelineLabel}>🍺 음주 종료 (최고 BAC {fmtBAC(peakBAC)})</span>
+            <span className={s.timelineLabel}>음주 종료 (최고 BAC {fmtBAC(peakBAC)})</span>
           </div>
           {peakBAC > BAC_THRESHOLDS.REVOKE && (
             <div className={`${s.timelineRow} ${s.timelineRowDanger}`}>
               <span className={s.timelineTime}>{fmtTimeMin(result.revokeClearMin)}</span>
-              <span className={s.timelineLabel}>❌ 0.08 미만 추정 시점</span>
+              <span className={s.timelineLabel}>✕ 0.08 미만 추정 시점</span>
             </div>
           )}
           {peakBAC > BAC_THRESHOLDS.GENERAL_SUSPEND && (
             <div className={`${s.timelineRow} ${s.timelineRowDanger}`}>
               <span className={s.timelineTime}>{fmtTimeMin(result.suspendClearMin)}</span>
-              <span className={s.timelineLabel}>🚫 0.03 미만 추정 시점</span>
+              <span className={s.timelineLabel}>0.03 미만 추정 시점</span>
             </div>
           )}
           <div className={`${s.timelineRow} ${s.timelineRowSafe}`}>
             <span className={s.timelineTime}>{fmtTimeMin(result.zeroMin)}</span>
-            <span className={s.timelineLabel}>✅ 완전 분해 추정</span>
+            <span className={s.timelineLabel}>✓ 완전 분해 추정</span>
           </div>
           <div className={`${s.timelineRow} ${s.timelineRowSafe}`}>
             <span className={s.timelineTime}>{fmtTimeMin(result.recommendedSafeMin)}</span>
@@ -908,7 +908,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
       </div>
 
       <div className={s.warnBox}>
-        <strong>⚠️ 새벽까지 과음했다면</strong> 다음날 아침 8시에도 BAC가 0.03을 넘을 수 있습니다.
+        <strong>새벽까지 과음했다면</strong> 다음날 아침 8시에도 BAC가 0.03을 넘을 수 있습니다.
         「술이 깬 것 같다」는 주관적 판단 ≠ 실제 BAC. 본 도구 결과 ±20~30% 오차 가능 — 계산값과 관계없이 음주 후 운전은 금지.
       </div>
     </>
@@ -1010,7 +1010,7 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
   return (
     <>
       <div className={s.infoBox}>
-        💡 <strong>1차·2차·3차 누적 음주</strong> 시뮬. 자리별 시작·종료 시각과 음주 항목을 입력하면 BAC 곡선·0.03 미만 추정 시각 자동 계산.
+        <strong>1차·2차·3차 누적 음주</strong> 시뮬. 자리별 시작·종료 시각과 음주 항목을 입력하면 BAC 곡선·0.03 미만 추정 시각 자동 계산.
       </div>
 
       {/* 자리 입력 */}
@@ -1150,7 +1150,7 @@ function CumulativeTab({ weightKg, sex, foodMultiplier, decayRate }: {
 
           {result.totalAlcoholGrams > (sex === 'male' ? 60 : 40) && (
             <div className={s.warnBox}>
-              <strong>⚠️ 위험 음주 수준</strong> — 알코올 {result.totalAlcoholGrams.toFixed(0)}g (표준잔 {standardDrinks.toFixed(1)})은
+              <strong>위험 음주 수준</strong> — 알코올 {result.totalAlcoholGrams.toFixed(0)}g (표준잔 {standardDrinks.toFixed(1)})은
               WHO 위험 음주 기준({sex === 'male' ? '남성 60g' : '여성 40g'})을 넘습니다. 본인뿐 아니라 다른 사람에게도 위험합니다 (사고·폭력·건강).
               음주 문제 상담은 지역 중독관리통합지원센터나 정신건강위기상담 <strong>1577-0199</strong>에서 받을 수 있습니다.
             </div>
@@ -1189,13 +1189,13 @@ function GuideTab() {
             <tbody>
               <tr><td>0.00~0.02</td><td style={{ color: '#059669' }}>정상</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>거의 영향 없음</td></tr>
               <tr><td>0.02~0.03</td><td style={{ color: '#059669' }}>단속 기준 미만</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>약간 어지러움·기분 상승</td></tr>
-              <tr><td style={{ color: '#EA580C' }}>0.03~0.05</td><td style={{ color: '#EA580C' }}>일반 정지 ❌</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
+              <tr><td style={{ color: '#EA580C' }}>0.03~0.05</td><td style={{ color: '#EA580C' }}>일반 정지 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>판단력 약간 ↓</td></tr>
               <tr><td>0.05~0.08</td><td style={{ color: '#EA580C' }}>정지</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>운동 능력 ↓·반응 속도 ↓</td></tr>
-              <tr><td style={{ color: '#DC2626' }}>0.08~0.10</td><td style={{ color: '#DC2626' }}>취소 ❌</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
+              <tr><td style={{ color: '#DC2626' }}>0.08~0.10</td><td style={{ color: '#DC2626' }}>취소 ✕</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>명확한 인지 장애</td></tr>
               <tr><td>0.10~0.20</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>균형 잃음·언어 둔화</td></tr>
               <tr><td>0.20~0.30</td><td style={{ color: '#DC2626' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)' }}>의식 혼탁·구토</td></tr>
-              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#DC2626', fontWeight: 700 }}>의식 상실 위험 ⚠️</td></tr>
-              <tr><td style={{ color: '#FF3E3E' }}>0.40+</td><td style={{ color: '#FF3E3E' }}>응급</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#FF3E3E', fontWeight: 700 }}>사망 가능성 🚨</td></tr>
+              <tr><td>0.30~0.40</td><td style={{ color: '#FF3E3E' }}>취소</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#DC2626', fontWeight: 700 }}>의식 상실 위험</td></tr>
+              <tr><td style={{ color: '#FF3E3E' }}>0.40+</td><td style={{ color: '#FF3E3E' }}>응급</td><td style={{ textAlign: 'left', fontFamily: 'var(--font-sans)', color: '#FF3E3E', fontWeight: 700 }}>사망 가능성</td></tr>
             </tbody>
           </table>
         </div>
@@ -1223,7 +1223,7 @@ function GuideTab() {
           </table>
         </div>
         <div className={s.warnBox} style={{ marginTop: 10 }}>
-          <strong>⚠️ 자전거·전동킥보드도 음주운전 처벌 대상.</strong>{' '}
+          <strong>자전거·전동킥보드도 음주운전 처벌 대상.</strong>{' '}
           「자전거니까 괜찮아」는 잘못된 통념입니다. 자전거는 {fmtLawDate(BICYCLE_PM_FINES.bicycle.since, 'ym')}, 전동킥보드는 {fmtLawDate(BICYCLE_PM_FINES.pm.since, 'ym')}부터 범칙금이 부과되며, 도심에서는 보행자 사고 위험도 큽니다.
         </div>
       </div>
@@ -1251,7 +1251,7 @@ function GuideTab() {
                   borderColor: d.risk === 'high' ? 'rgba(220,38,38,0.40)' : 'rgba(234,88,12,0.40)',
                 }}>
                 <strong style={{ color: d.risk === 'high' ? '#DC2626' : '#EA580C' }}>
-                  {d.risk === 'high' ? '🚨' : '⚠️'} {d.name} + 알코올
+                  {d.name} + 알코올
                 </strong>{' '}
                 — {d.desc}
               </div>
@@ -1260,14 +1260,14 @@ function GuideTab() {
         )}
 
         <div className={s.infoBox} style={{ marginTop: 12 }}>
-          ⚠️ 본 정보는 일반 안내입니다. 복용 중인 약과 알코올의 상호작용은 약사·의사에게 확인하세요.
+          본 정보는 일반 안내입니다. 복용 중인 약과 알코올의 상호작용은 약사·의사에게 확인하세요.
           식품의약품안전처 종합상담센터: <strong>1577-1255</strong>
         </div>
       </div>
 
       {/* 면책 강화 */}
       <div className={s.disclaimerStrong}>
-        <strong>🚨 음주운전은 범죄 — 절대 X</strong>
+        <strong>음주운전은 범죄 — 절대 X</strong>
         <ul>
           <li>BAC 0.03% 이상 운전은 면허정지·취소와 함께 형사처벌 (최대 징역 {DRUNK_DRIVING_MAX_PENALTY.prisonYears}년·벌금 {fmtManwonWon(DRUNK_DRIVING_MAX_PENALTY.fineWon)}, {DRUNK_DRIVING_REPEAT_WINDOW_YEARS}년 내 재범은 가중)</li>
           <li>사망사고 시 무기징역까지</li>

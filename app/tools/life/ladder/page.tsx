@@ -204,12 +204,12 @@ export default function LadderPage() {
           <h2 className="g-h2">결과 공개 — 3가지 방법</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { icon: '🖱️', name: '클릭 개별 공개', desc: '이름을 클릭하면 그 사람의 경로만 그려지며 공개·숨김 (느림·빠름 그리기 속도 선택)' },
-              { icon: '🔁', name: '역추적 공개', desc: '결과를 클릭하면 그 결과로 도착한 사람을 거꾸로 찾아 경로를 표시' },
-              { icon: '👥', name: '한 번에 공개', desc: '[한 번에 공개] 버튼으로 모든 참가자 경로를 동시에 표시' },
+              { name: '클릭 개별 공개', desc: '이름을 클릭하면 그 사람의 경로만 그려지며 공개·숨김 (느림·빠름 그리기 속도 선택)' },
+              { name: '역추적 공개', desc: '결과를 클릭하면 그 결과로 도착한 사람을 거꾸로 찾아 경로를 표시' },
+              { name: '한 번에 공개', desc: '[한 번에 공개] 버튼으로 모든 참가자 경로를 동시에 표시' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.icon} {m.name}</p>
+                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{m.desc}</p>
               </div>
             ))}
@@ -271,15 +271,15 @@ export default function LadderPage() {
           <h2 className="g-h2">6가지 빠른 시작 템플릿</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {[
-              { icon: '🍱', name: '점심 메뉴',           desc: '못 정할 때 무작위 선택 — 김치찌개·비빔밥·돈가스·국밥' },
-              { icon: '🧹', name: '청소 당번',           desc: '공정한 역할 분담 — 거실·주방·화장실·쓰레기' },
-              { icon: '😅', name: '벌칙 뽑기',           desc: '게임·내기 벌칙 — 커피·꽝·재밌는 표정' },
-              { icon: '🎁', name: '선물 교환 (시크릿 산타)', desc: '자기 배정 방지 자동 — 본인 카드만 클릭해 확인' },
-              { icon: '🎤', name: '발표 순서',           desc: '학교·회사 발표 순서 정하기' },
-              { icon: '🍻', name: '회식 분담',           desc: '비용·역할 무작위 — 많이/보통/조금/꽝(공짜)' },
+              { name: '점심 메뉴',           desc: '못 정할 때 무작위 선택 — 김치찌개·비빔밥·돈가스·국밥' },
+              { name: '청소 당번',           desc: '공정한 역할 분담 — 거실·주방·화장실·쓰레기' },
+              { name: '벌칙 뽑기',           desc: '게임·내기 벌칙 — 커피·꽝·재밌는 표정' },
+              { name: '선물 교환 (시크릿 산타)', desc: '자기 배정 방지 자동 — 본인 카드만 클릭해 확인' },
+              { name: '발표 순서',           desc: '학교·회사 발표 순서 정하기' },
+              { name: '회식 분담',           desc: '비용·역할 무작위 — 많이/보통/조금/꽝(공짜)' },
             ].map((t, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{t.icon} {t.name}</p>
+                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.6 }}>{t.desc}</p>
               </div>
             ))}
@@ -309,7 +309,7 @@ export default function LadderPage() {
             </div>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
-            참가자마다 16가지 동물 캐릭터(🐶 🐱 🐰 🦊 …)와 경로 색이 자동으로 붙습니다. 색은 색상환을 인원수로 똑같이 나눈 HSL 값이라 누가 어디로 갔는지 한눈에 구별되고,
+            참가자마다 16가지 동물 캐릭터(…)와 경로 색이 자동으로 붙습니다. 색은 색상환을 인원수로 똑같이 나눈 HSL 값이라 누가 어디로 갔는지 한눈에 구별되고,
             최대 인원이 {MAX_PARTICIPANTS}명이라 캐릭터가 겹치지 않습니다. 인원이 많아 세로줄 간격이 좁아지면 휴대폰에서는 사다리를 옆으로 스크롤해 확인하세요.
           </p>
         </section>
@@ -358,15 +358,14 @@ export default function LadderPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/life/random',     icon: '🎲', name: '랜덤 추첨기', desc: '가중치 추첨·룰렛·팀 나누기' },
-              { href: '/tools/life/lotto',      icon: '🎰', name: '로또 번호 생성기',         desc: '8가지 모드·확률 시뮬' },
-              { href: '/tools/life/dutch',      icon: '🍻', name: '더치페이 계산기',          desc: '회식·모임 비용 분배' },
-              { href: '/tools/life/unit-price', icon: '💵', name: '단가 비교 계산기',         desc: '쇼핑 가성비 비교' },
-              { href: '/tools/life/zodiac',     icon: '🐲', name: '띠·별자리 계산기',         desc: '재미용 운세' },
-              { href: '/tools/life/pomodoro',   icon: '🍅', name: '뽀모도로 타이머',          desc: '집중·휴식 사이클' },
+              { href: '/tools/life/random',     name: '랜덤 추첨기', desc: '가중치 추첨·룰렛·팀 나누기' },
+              { href: '/tools/life/lotto',      name: '로또 번호 생성기',         desc: '8가지 모드·확률 시뮬' },
+              { href: '/tools/life/dutch',      name: '더치페이 계산기',          desc: '회식·모임 비용 분배' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기',         desc: '쇼핑 가성비 비교' },
+              { href: '/tools/life/zodiac',     name: '띠·별자리 계산기',         desc: '재미용 운세' },
+              { href: '/tools/life/pomodoro',   name: '뽀모도로 타이머',          desc: '집중·휴식 사이클' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

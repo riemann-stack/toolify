@@ -82,7 +82,7 @@ export default function UrlEncodeClient() {
   /* ═══ 입력 길이 제한 ═══ */
   const guardInput = (val: string, setter: (v: string) => void) => {
     if (byteLength(val) > MAX_INPUT_BYTES) {
-      setToast('⚠️ 100KB 초과 — 추가 입력 차단')
+      setToast('100KB 초과 — 추가 입력 차단')
       setTimeout(() => setToast(''), 3000)
       let cut = val
       while (byteLength(cut) > MAX_INPUT_BYTES) cut = cut.slice(0, Math.floor(cut.length * 0.95))
@@ -275,7 +275,7 @@ export default function UrlEncodeClient() {
                 <label className={s.paneLabel} htmlFor="url-encode-input">입력</label>
                 <div className={s.paneActions}>
                   <span className={s.paneStat}>{formatBytes(byteLength(encInput))}</span>
-                  <button className={s.smBtn} onClick={() => setEncInput('')} disabled={!encInput} aria-label="입력 지우기">🗑️</button>
+                  <button className={s.smBtn} onClick={() => setEncInput('')} disabled={!encInput} aria-label="입력 지우기">지우기</button>
                 </div>
               </div>
               <textarea
@@ -297,9 +297,9 @@ export default function UrlEncodeClient() {
                 <div className={s.paneActions}>
                   {encResult && mounted && <span className={s.paneStat}>{fmtMs(encResult.ms)}</span>}
                   <button className={s.smBtn} onClick={() => copy('enc-result', encResult?.result || '')} disabled={!encResult?.result} aria-label="결과 복사">
-                    {copiedKey === 'enc-result' ? '✓' : '📋'}
+                    {copiedKey === 'enc-result' ? '복사됨' : '복사'}
                   </button>
-                  <button className={s.smBtn} onClick={() => download(encResult?.result || '', 'txt')} disabled={!encResult?.result} aria-label="결과를 파일로 저장">💾</button>
+                  <button className={s.smBtn} onClick={() => download(encResult?.result || '', 'txt')} disabled={!encResult?.result} aria-label="결과를 파일로 저장">저장</button>
                 </div>
               </div>
               <textarea
@@ -323,7 +323,7 @@ export default function UrlEncodeClient() {
           {/* 오류 */}
           {encResult?.error && (
             <div className={s.errorBox}>
-              ❌ <strong>오류</strong>: {encResult.error}
+              ✕ <strong>오류</strong>: {encResult.error}
             </div>
           )}
 
@@ -374,9 +374,9 @@ export default function UrlEncodeClient() {
 
           {parsed && 'error' in parsed && (
             <div className={s.errorBox}>
-              ❌ <strong>잘못된 URL</strong>: {parsed.error}
+              ✕ <strong>잘못된 URL</strong>: {parsed.error}
               <p className={s.hint} style={{ marginTop: 6 }}>
-                💡 https:// 같은 scheme이 포함된 완전한 URL을 입력하세요.
+                https:// 같은 scheme이 포함된 완전한 URL을 입력하세요.
               </p>
             </div>
           )}
@@ -404,7 +404,7 @@ export default function UrlEncodeClient() {
                   <span className={s.cardLabel} style={{ marginBottom: 0 }}>쿼리 파라미터 편집 ({editParams.length}개)</span>
                   <div className={s.actionRow}>
                     <button className={s.smBtn} onClick={reparseUrl}>↻ URL 다시 분석</button>
-                    <button className={s.smBtn} onClick={addParam}>➕ 추가</button>
+                    <button className={s.smBtn} onClick={addParam}>+ 추가</button>
                   </div>
                 </div>
 
@@ -421,7 +421,7 @@ export default function UrlEncodeClient() {
                 </label>
 
                 {sortedEditParams.length === 0 ? (
-                  <p className={s.emptyText}>파라미터가 없습니다. ➕ 추가 버튼을 눌러 추가하세요.</p>
+                  <p className={s.emptyText}>파라미터가 없습니다. + 추가 버튼을 눌러 추가하세요.</p>
                 ) : (
                   <div className={s.paramList}>
                     {sortedEditParams.map((p) => {
@@ -447,7 +447,7 @@ export default function UrlEncodeClient() {
                             className={s.paramInput}
                           />
                           {isTracking && <span className={s.trackingBadge}>추적</span>}
-                          <button className={s.smBtn} onClick={() => removeParam(idx)} title="삭제" aria-label={`파라미터 ${idx + 1} 삭제`}>🗑️</button>
+                          <button className={s.smBtn} onClick={() => removeParam(idx)} title="삭제" aria-label={`파라미터 ${idx + 1} 삭제`}>삭제</button>
                         </div>
                       )
                     })}
@@ -511,7 +511,7 @@ export default function UrlEncodeClient() {
 
           {cleanResult.error && (
             <div className={s.errorBox}>
-              ❌ <strong>잘못된 URL</strong>: {cleanResult.error}
+              ✕ <strong>잘못된 URL</strong>: {cleanResult.error}
             </div>
           )}
 
@@ -526,7 +526,7 @@ export default function UrlEncodeClient() {
               {/* 빠른 액션 */}
               <div className={s.actionRow} style={{ justifyContent: 'flex-end', marginBottom: 0 }}>
                 <button className={s.actionBtn} onClick={removeAll}>모든 추적 제거</button>
-                <button className={s.actionBtn} onClick={restoreAll}>↩️ 원본 복원</button>
+                <button className={s.actionBtn} onClick={restoreAll}>↩ 원본 복원</button>
               </div>
 
               {/* 그룹별 카드 */}
@@ -543,7 +543,7 @@ export default function UrlEncodeClient() {
                           ref={(el) => { if (el) el.indeterminate = someChecked }}
                           onChange={() => toggleGroup(g.group.id)}
                         />
-                        <span className={s.trackingTitle}>{g.group.emoji} <strong>{g.group.label}</strong> ({g.items.length})</span>
+                        <span className={s.trackingTitle}><strong>{g.group.label}</strong> ({g.items.length})</span>
                       </label>
                     </div>
                     <p className={s.trackingDesc}>{g.group.desc}</p>
@@ -578,7 +578,7 @@ export default function UrlEncodeClient() {
                     <button className={s.smBtn} onClick={() => copy('clean-result', cleanResult.cleanUrl)} disabled={!cleanResult.cleanUrl}>
                       {copiedKey === 'clean-result' ? '✓ ' : ''}복사
                     </button>
-                    <button className={s.smBtn} onClick={() => download(cleanResult.cleanUrl, 'txt')} disabled={!cleanResult.cleanUrl} aria-label="정리된 URL을 파일로 저장">💾</button>
+                    <button className={s.smBtn} onClick={() => download(cleanResult.cleanUrl, 'txt')} disabled={!cleanResult.cleanUrl} aria-label="정리된 URL을 파일로 저장">저장</button>
                   </div>
                 </div>
                 <textarea
@@ -613,7 +613,7 @@ export default function UrlEncodeClient() {
               <div className={s.dictionaryGrid}>
                 {TRACKING_GROUPS.map((g) => (
                   <div key={g.id} className={s.dictItem}>
-                    <p className={s.dictTitle}>{g.emoji} <strong>{g.label}</strong></p>
+                    <p className={s.dictTitle}><strong>{g.label}</strong></p>
                     <p className={s.dictDesc}>{g.desc}</p>
                     <p className={s.dictKeys}>
                       {g.keys.map((k) => <code key={k} className={s.dictKey}>{k}</code>)}
@@ -656,7 +656,7 @@ export default function UrlEncodeClient() {
                     <td><code className={s.codeMono}>escape</code></td>
                     <td>영숫자 + <code className={s.codeMonoSm}>@*+-./_</code></td>
                     <td>그 외</td>
-                    <td>❌ <strong>사용 금지</strong> (Unicode 부정확)</td>
+                    <td>✕ <strong>사용 금지</strong> (Unicode 부정확)</td>
                   </tr>
                 </tbody>
               </table>
@@ -696,13 +696,13 @@ export default function UrlEncodeClient() {
               </table>
             </div>
             <p className={s.hint}>
-              💡 한국어 1글자 = 보통 3 bytes (BMP), 이모지 1글자 = 보통 4 bytes (Supplementary Plane). 따라서 <strong>&quot;한국&quot;이라는 2글자도 URL에서는 18자(%XX 6개 × 3자) 차지</strong>합니다.
+              한국어 1글자 = 보통 3 bytes (BMP), 이모지 1글자 = 보통 4 bytes (Supplementary Plane). 따라서 <strong>&quot;한국&quot;이라는 2글자도 URL에서는 18자(%XX 6개 × 3자) 차지</strong>합니다.
             </p>
           </div>
 
           {/* 흔한 실수 */}
           <div className={s.warnBoxSolid}>
-            <p className={s.warnTitle}>🚨 흔한 실수 5가지</p>
+            <p className={s.warnTitle}>흔한 실수 5가지</p>
             <ol className={s.numList}>
               <li><strong>이중 인코딩</strong> — 이미 인코딩된 값을 또 인코딩 → <code className={s.codeMono}>%2520</code> (원래는 공백 = <code className={s.codeMono}>%20</code>)</li>
               <li><strong>encodeURIComponent vs encodeURI 잘못 사용</strong> — 쿼리 값엔 무조건 <code className={s.codeMono}>encodeURIComponent</code>, 전체 URL엔 <code className={s.codeMono}>encodeURI</code></li>
@@ -718,7 +718,7 @@ export default function UrlEncodeClient() {
             <div className={s.dictionaryGrid}>
               {TRACKING_GROUPS.map((g) => (
                 <div key={g.id} className={s.dictItem}>
-                  <p className={s.dictTitle}>{g.emoji} <strong>{g.label}</strong></p>
+                  <p className={s.dictTitle}><strong>{g.label}</strong></p>
                   <p className={s.dictDesc}>{g.desc}</p>
                   <p className={s.dictKeys}>
                     {g.keys.map((k) => <code key={k} className={s.dictKey}>{k}</code>)}
@@ -743,7 +743,7 @@ function PartCard({ label, value, onCopy, copied }: { label: string; value: stri
     <div className={s.partCard}>
       <div className={s.partHeader}>
         <span className={s.partLabel}>{label}</span>
-        <button className={s.smBtn} onClick={onCopy} aria-label={`${label} 복사`}>{copied ? '✓' : '📋'}</button>
+        <button className={s.smBtn} onClick={onCopy} aria-label={`${label} 복사`}>{copied ? '복사됨' : '복사'}</button>
       </div>
       <code className={s.partValue}>{value || '(empty)'}</code>
     </div>

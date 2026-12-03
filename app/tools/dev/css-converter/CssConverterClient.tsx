@@ -262,7 +262,7 @@ function LengthTab() {
                         onClick={() => copy(decl, k)}
                         disabled={!r.ok}
                       >
-                        {copiedKey === k ? '✅' : '복사'}
+                        {copiedKey === k ? '✓' : '복사'}
                       </button>
                     </td>
                   </tr>
@@ -390,7 +390,7 @@ function LineHeightTab() {
                           className={`${s.copyBtn} ${copiedKey === k ? s.copyBtnDone : ''}`}
                           onClick={() => copy(decl, k)}
                         >
-                          {copiedKey === k ? '✅' : '복사'}
+                          {copiedKey === k ? '✓' : '복사'}
                         </button>
                       </td>
                     </tr>
@@ -407,15 +407,15 @@ function LineHeightTab() {
                 className={`${s.copyBtn} ${copiedKey === 'lh-rec' ? s.copyBtnDone : ''}`}
                 onClick={() => copy(recommendDecl, 'lh-rec')}
               >
-                {copiedKey === 'lh-rec' ? '✅' : '복사'}
+                {copiedKey === 'lh-rec' ? '✓' : '복사'}
               </button>
             </div>
 
             <div className={`${s.hintCard} ${s.hintRecommend}`}>
-              ✅ <strong>unitless({recommended})</strong>는 자식 요소에 font-size 기준으로 재계산되어 상속이 안정적입니다.
+              ✓ <strong>unitless({recommended})</strong>는 자식 요소에 font-size 기준으로 재계산되어 상속이 안정적입니다.
             </div>
             <div className={`${s.hintCard} ${s.hintWarn}`}>
-              ⚠️ <strong>%와 em</strong>은 계산된 px값이 그대로 상속되어 예상과 다를 수 있습니다.
+              <strong>%와 em</strong>은 계산된 px값이 그대로 상속되어 예상과 다를 수 있습니다.
             </div>
           </>
         ) : (
@@ -504,14 +504,14 @@ function LetterSpacingTab() {
                       <td className={s.valCell}>{r.val}</td>
                       <td>
                         <span className={s.codeCell}>{decl}</span>
-                        {r.recommend && <span style={{ marginLeft: 6, color: '#059669', fontSize: 13 }}>✅</span>}
+                        {r.recommend && <span style={{ marginLeft: 6, color: '#059669', fontSize: 13 }}>✓</span>}
                       </td>
                       <td style={{ textAlign: 'right' }}>
                         <button
                           className={`${s.copyBtn} ${copiedKey === k ? s.copyBtnDone : ''}`}
                           onClick={() => copy(decl, k)}
                         >
-                          {copiedKey === k ? '✅' : '복사'}
+                          {copiedKey === k ? '✓' : '복사'}
                         </button>
                       </td>
                     </tr>
@@ -521,13 +521,13 @@ function LetterSpacingTab() {
             </table></div>
 
             <div className={`${s.hintCard} ${s.hintRecommend}`}>
-              ✅ <strong>em 단위 권장</strong> — font-size 변경 시 자간이 자동으로 비례 조정됩니다.
+              ✓ <strong>em 단위 권장</strong> — font-size 변경 시 자간이 자동으로 비례 조정됩니다.
             </div>
             <div className={`${s.hintCard} ${s.hintWarn}`}>
-              ⚠️ <strong>letter-spacing의 %</strong>는 CSS Text Level 4에 추가된 값으로, Firefox·Safari에 이어 Chrome도 145 버전부터 지원합니다. 구형 브라우저까지 고려하면 em이 가장 안전하니, 위 % 값은 Figma 표기와 맞춰 보는 참고용으로 쓰세요.
+              <strong>letter-spacing의 %</strong>는 CSS Text Level 4에 추가된 값으로, Firefox·Safari에 이어 Chrome도 145 버전부터 지원합니다. 구형 브라우저까지 고려하면 em이 가장 안전하니, 위 % 값은 Figma 표기와 맞춰 보는 참고용으로 쓰세요.
             </div>
             <div className={`${s.hintCard} ${s.hintTip}`}>
-              📐 <strong>Figma → CSS</strong>: Figma의 letter-spacing은 font-size의 %로 표시됩니다.<br />
+              <strong>Figma → CSS</strong>: Figma의 letter-spacing은 font-size의 %로 표시됩니다.<br />
               Figma에서 <strong>5%</strong> → CSS에서 <strong>0.05em</strong>
             </div>
           </>
@@ -638,7 +638,7 @@ function AspectTab() {
                   <td><span className={s.codeCell}>{ratioDecl}</span></td>
                   <td style={{ textAlign: 'right' }}>
                     <button className={`${s.copyBtn} ${copiedKey === 'ar-mod' ? s.copyBtnDone : ''}`} onClick={() => copy(ratioDecl, 'ar-mod')}>
-                      {copiedKey === 'ar-mod' ? '✅' : '복사'}
+                      {copiedKey === 'ar-mod' ? '✓' : '복사'}
                     </button>
                   </td>
                 </tr>
@@ -647,7 +647,7 @@ function AspectTab() {
                   <td><span className={s.codeCell}>{padDecl}</span></td>
                   <td style={{ textAlign: 'right' }}>
                     <button className={`${s.copyBtn} ${copiedKey === 'ar-pad' ? s.copyBtnDone : ''}`} onClick={() => copy(padDecl, 'ar-pad')}>
-                      {copiedKey === 'ar-pad' ? '✅' : '복사'}
+                      {copiedKey === 'ar-pad' ? '✓' : '복사'}
                     </button>
                   </td>
                 </tr>
@@ -670,14 +670,14 @@ function AspectTab() {
             <div className={s.codeBlock}>
               {modernCode}
               <button className={`${s.copyBtn} ${copiedKey === 'ar-m' ? s.copyBtnDone : ''}`} onClick={() => copy(modernCode, 'ar-m')}>
-                {copiedKey === 'ar-m' ? '✅' : '복사'}
+                {copiedKey === 'ar-m' ? '✓' : '복사'}
               </button>
             </div>
             <div className={s.browserBadges}>
               <span className={s.badge + ' ' + s.badgeOk}>Chrome 88+</span>
               <span className={s.badge + ' ' + s.badgeOk}>Firefox 89+</span>
               <span className={s.badge + ' ' + s.badgeOk}>Safari 15+</span>
-              <span className={s.badge + ' ' + s.badgeNo}>IE ❌</span>
+              <span className={s.badge + ' ' + s.badgeNo}>IE ✕</span>
             </div>
 
             <div className={s.sectionDivider} />
@@ -685,7 +685,7 @@ function AspectTab() {
             <div className={s.codeBlock}>
               {legacyCode}
               <button className={`${s.copyBtn} ${copiedKey === 'ar-l' ? s.copyBtnDone : ''}`} onClick={() => copy(legacyCode, 'ar-l')}>
-                {copiedKey === 'ar-l' ? '✅' : '복사'}
+                {copiedKey === 'ar-l' ? '✓' : '복사'}
               </button>
             </div>
             <div className={s.browserBadges}>
@@ -862,7 +862,7 @@ function ClampTab() {
             <div className={s.codeBlock}>
               {declOnly}
               <button className={`${s.copyBtn} ${copiedKey === 'cl-decl' ? s.copyBtnDone : ''}`} onClick={() => copy(declOnly, 'cl-decl')}>
-                {copiedKey === 'cl-decl' ? '✅' : '복사'}
+                {copiedKey === 'cl-decl' ? '✓' : '복사'}
               </button>
             </div>
 
@@ -913,9 +913,9 @@ function ClampTab() {
             )}
 
             <div className={s.clampSteps}>
-              <div className={s.clampStep}>📱 <strong>{nMinVw}px 이하</strong>: 최솟값 {outUnit === 'rem' ? `${+(nMinPx / rootPx).toFixed(4)}rem` : `${nMinPx}px`} ({nMinPx}px) 고정</div>
-              <div className={s.clampStep}>💻 <strong>{nMinVw}px ~ {nMaxVw}px</strong>: 선형 증가 (뷰포트에 따라 유동)</div>
-              <div className={s.clampStep}>🖥️ <strong>{nMaxVw}px 이상</strong>: 최댓값 {outUnit === 'rem' ? `${+(nMaxPx / rootPx).toFixed(4)}rem` : `${nMaxPx}px`} ({nMaxPx}px) 고정</div>
+              <div className={s.clampStep}><strong>{nMinVw}px 이하</strong>: 최솟값 {outUnit === 'rem' ? `${+(nMinPx / rootPx).toFixed(4)}rem` : `${nMinPx}px`} ({nMinPx}px) 고정</div>
+              <div className={s.clampStep}><strong>{nMinVw}px ~ {nMaxVw}px</strong>: 선형 증가 (뷰포트에 따라 유동)</div>
+              <div className={s.clampStep}><strong>{nMaxVw}px 이상</strong>: 최댓값 {outUnit === 'rem' ? `${+(nMaxPx / rootPx).toFixed(4)}rem` : `${nMaxPx}px`} ({nMaxPx}px) 고정</div>
             </div>
           </>
         ) : (
@@ -1015,14 +1015,14 @@ function TimeAngleTab() {
                 <tr><td className={s.unitCell}>ms</td><td className={s.valCell}>{fmt(ms, 4)}ms</td>
                   <td style={{ textAlign: 'right' }}>
                     <button className={`${s.copyBtn} ${copiedKey === 't-ms' ? s.copyBtnDone : ''}`} onClick={() => copy(`${fmt(ms, 4)}ms`, 't-ms')}>
-                      {copiedKey === 't-ms' ? '✅' : '복사'}
+                      {copiedKey === 't-ms' ? '✓' : '복사'}
                     </button>
                   </td>
                 </tr>
                 <tr><td className={s.unitCell}>s</td><td className={s.valCell}>{fmt(seconds, 4)}s</td>
                   <td style={{ textAlign: 'right' }}>
                     <button className={`${s.copyBtn} ${copiedKey === 't-s' ? s.copyBtnDone : ''}`} onClick={() => copy(`${fmt(seconds, 4)}s`, 't-s')}>
-                      {copiedKey === 't-s' ? '✅' : '복사'}
+                      {copiedKey === 't-s' ? '✓' : '복사'}
                     </button>
                   </td>
                 </tr>
@@ -1038,7 +1038,7 @@ function TimeAngleTab() {
             <div className={s.codeBlock}>
               {tDeclSimple}
               <button className={`${s.copyBtn} ${copiedKey === 't-decl' ? s.copyBtnDone : ''}`} onClick={() => copy(tDeclSimple, 't-decl')}>
-                {copiedKey === 't-decl' ? '✅' : '복사'}
+                {copiedKey === 't-decl' ? '✓' : '복사'}
               </button>
             </div>
           </>
@@ -1083,7 +1083,7 @@ function TimeAngleTab() {
                     <td className={s.valCell}>{r.val}</td>
                     <td style={{ textAlign: 'right' }}>
                       <button className={`${s.copyBtn} ${copiedKey === `a-${r.unit}` ? s.copyBtnDone : ''}`} onClick={() => copy(r.val, `a-${r.unit}`)}>
-                        {copiedKey === `a-${r.unit}` ? '✅' : '복사'}
+                        {copiedKey === `a-${r.unit}` ? '✓' : '복사'}
                       </button>
                     </td>
                   </tr>
@@ -1100,7 +1100,7 @@ function TimeAngleTab() {
             <div className={s.codeBlock}>
               {aDecl}
               <button className={`${s.copyBtn} ${copiedKey === 'a-decl' ? s.copyBtnDone : ''}`} onClick={() => copy(aDecl, 'a-decl')}>
-                {copiedKey === 'a-decl' ? '✅' : '복사'}
+                {copiedKey === 'a-decl' ? '✓' : '복사'}
               </button>
             </div>
           </>

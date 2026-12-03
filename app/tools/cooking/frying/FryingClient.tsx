@@ -16,7 +16,6 @@ type SecondFry = 'recommended' | 'optional' | 'unnecessary'
 interface FryingData {
   key: string
   name: string
-  emoji: string
   oilTemp: { min: number; max: number }
   time1: { min: number; max: number }
   time2: { min: number; max: number } | null
@@ -29,62 +28,52 @@ interface FryingData {
 }
 
 const FRYING_DATA: FryingData[] = [
-  { key: 'frenchFry',   name: '감자튀김',   emoji: '🍟',
-    oilTemp: { min: 160, max: 170 }, time1: { min: 180, max: 240 }, time2: { min: 60, max: 90 },
+  { key: 'frenchFry',   name: '감자튀김',   oilTemp: { min: 160, max: 170 }, time1: { min: 180, max: 240 }, time2: { min: 60, max: 90 },
     secondFry: 'recommended', targetColor: 'golden', interiorCheck: false,
     tip: '1차 160°C에서 속까지 익히고, 2차 180°C에서 1분~1분 30초 겉면 바삭하게. 2차 튀김 후 소금은 즉시 뿌리기.',
     colorGuide: '2차 후 밝은 황금색이 목표. 진갈색은 과튀김.',
     airfryer: { temp: 200, timeMinMin: 15, timeMinMax: 20 } },
-  { key: 'shrimp',      name: '새우튀김',   emoji: '🍤',
-    oilTemp: { min: 170, max: 180 }, time1: { min: 90, max: 150 }, time2: null,
+  { key: 'shrimp',      name: '새우튀김',   oilTemp: { min: 170, max: 180 }, time1: { min: 90, max: 150 }, time2: null,
     secondFry: 'unnecessary', targetColor: 'golden', interiorCheck: false,
     tip: '새우는 익으면 빠르게 수분이 날아가 질겨짐. 황금색 되면 즉시 꺼내기. 오래 튀기지 않는 것이 핵심.',
     colorGuide: '옅은 황금색 도달 즉시 완성. 진갈색은 과튀김.',
     airfryer: { temp: 190, timeMinMin: 8, timeMinMax: 10 } },
-  { key: 'porkCutlet',  name: '돈까스',     emoji: '🥩',
-    oilTemp: { min: 160, max: 180 }, time1: { min: 240, max: 360 }, time2: { min: 60, max: 120 },
+  { key: 'porkCutlet',  name: '돈까스',     oilTemp: { min: 160, max: 180 }, time1: { min: 240, max: 360 }, time2: { min: 60, max: 120 },
     secondFry: 'optional', targetColor: 'near-dark', interiorCheck: true,
     tip: '중온(160~165°C)으로 먼저 속까지 익힌 후, 마지막 1분 고온(180°C)으로 겉 바삭하게. 두꺼운 고기는 반드시 충분한 시간 확보.',
     colorGuide: '노릇노릇~진갈색 직전이 목표. 내부를 잘라 분홍기 없음 확인 필수.',
     airfryer: { temp: 180, timeMinMin: 12, timeMinMax: 15 } },
-  { key: 'chicken',     name: '치킨',       emoji: '🍗',
-    oilTemp: { min: 160, max: 175 }, time1: { min: 720, max: 900 }, time2: { min: 120, max: 180 },
+  { key: 'chicken',     name: '치킨',       oilTemp: { min: 160, max: 175 }, time1: { min: 720, max: 900 }, time2: { min: 120, max: 180 },
     secondFry: 'recommended', targetColor: 'golden', interiorCheck: true,
     tip: '가장 두꺼운 부위 기준으로 시간 설정. 뼈 있는 부위는 시간 추가. 내부 온도 75°C 이상 반드시 확인. 조각마다 크기가 다르면 따로 튀기기.',
     colorGuide: '황금색~진갈색 직전. 내부 육즙이 투명하게 나오면 완성.',
     airfryer: { temp: 180, timeMinMin: 20, timeMinMax: 25 } },
-  { key: 'squid',       name: '오징어튀김', emoji: '🦑',
-    oilTemp: { min: 175, max: 185 }, time1: { min: 60, max: 120 }, time2: null,
+  { key: 'squid',       name: '오징어튀김', oilTemp: { min: 175, max: 185 }, time1: { min: 60, max: 120 }, time2: null,
     secondFry: 'unnecessary', targetColor: 'light-yellow', interiorCheck: false,
     tip: '오래 튀기면 질겨지고 수분 손실. 1~2분이면 충분. 반투명에서 불투명으로 바뀌면 완성. 고온에서 빠르게 튀기는 것이 핵심.',
     colorGuide: '옅은 노란색~밝은 황금색. 튀김옷이 하얗게 되면 완성.',
     airfryer: { temp: 190, timeMinMin: 6, timeMinMax: 9 } },
-  { key: 'sweetPotato', name: '고구마튀김', emoji: '🍠',
-    oilTemp: { min: 160, max: 175 }, time1: { min: 180, max: 300 }, time2: null,
+  { key: 'sweetPotato', name: '고구마튀김', oilTemp: { min: 160, max: 175 }, time1: { min: 180, max: 300 }, time2: null,
     secondFry: 'optional', targetColor: 'golden', interiorCheck: false,
     tip: '고구마는 당분이 많아 빠르게 탐. 중저온에서 천천히 익히는 것이 핵심. 젓가락이 쑥 들어가면 완성.',
     colorGuide: '황금색이 목표. 당분 때문에 탈 수 있으니 온도 주의.',
     airfryer: { temp: 180, timeMinMin: 15, timeMinMax: 20 } },
-  { key: 'dumpling',    name: '만두',       emoji: '🥟',
-    oilTemp: { min: 165, max: 180 }, time1: { min: 240, max: 360 }, time2: null,
+  { key: 'dumpling',    name: '만두',       oilTemp: { min: 165, max: 180 }, time1: { min: 240, max: 360 }, time2: null,
     secondFry: 'unnecessary', targetColor: 'golden', interiorCheck: true,
     tip: '냉동 만두는 과밀하게 넣으면 기름 온도 급락. 한 번에 5~6개 이내 권장. 터짐 방지를 위해 약간 해동 후 넣는 것도 좋음.',
     colorGuide: '황금갈색이 목표. 피가 기포 형성하면 속이 익는 신호.',
     airfryer: { temp: 180, timeMinMin: 10, timeMinMax: 12 } },
-  { key: 'kimMali',     name: '김말이',     emoji: '🌯',
-    oilTemp: { min: 170, max: 180 }, time1: { min: 120, max: 180 }, time2: null,
+  { key: 'kimMali',     name: '김말이',     oilTemp: { min: 170, max: 180 }, time1: { min: 120, max: 180 }, time2: null,
     secondFry: 'unnecessary', targetColor: 'golden', interiorCheck: false,
     tip: '김이 타기 쉬우니 온도 조절 주의. 굴려가며 고르게 튀기기. 고온에서 빠르게 완성.',
     colorGuide: '황금갈색. 김이 검게 타지 않도록 주의.',
     airfryer: { temp: 180, timeMinMin: 7, timeMinMax: 10 } },
-  { key: 'eggplant',    name: '가지튀김',   emoji: '🍆',
-    oilTemp: { min: 170, max: 180 }, time1: { min: 90, max: 150 }, time2: null,
+  { key: 'eggplant',    name: '가지튀김',   oilTemp: { min: 170, max: 180 }, time1: { min: 90, max: 150 }, time2: null,
     secondFry: 'unnecessary', targetColor: 'light-yellow', interiorCheck: false,
     tip: '가지는 기름 흡수가 많음. 과도한 기름 흡수 방지를 위해 고온에서 빠르게. 소금에 절여 수분 제거 후 튀기면 덜 기름짐.',
     colorGuide: '옅은 황금색이면 완성. 부드럽게 익은 상태가 목표.',
     airfryer: { temp: 190, timeMinMin: 6, timeMinMax: 9 } },
-  { key: 'fish',        name: '생선튀김',   emoji: '🐟',
-    oilTemp: { min: 170, max: 185 }, time1: { min: 180, max: 300 }, time2: null,
+  { key: 'fish',        name: '생선튀김',   oilTemp: { min: 170, max: 185 }, time1: { min: 180, max: 300 }, time2: null,
     secondFry: 'optional', targetColor: 'golden', interiorCheck: true,
     tip: '생선살이 쉽게 부서지므로 터너로 조심히 다루기. 뒤집을 때 한 번만. 살이 불투명해지면 속이 익은 신호.',
     colorGuide: '황금갈색. 튀김옷 전체가 황금색이면 속도 익은 상태.',
@@ -251,7 +240,6 @@ export default function FryingClient() {
               <button key={d.key} type="button" aria-pressed={active}
                 className={`${styles.ingBtn} ${active ? styles.ingActive : ''}`}
                 onClick={() => toggleIng(d.key)}>
-                <span className={styles.ingEmoji}>{d.emoji}</span>
                 <span className={styles.ingName}>{d.name}</span>
                 {active && selected.length > 1 && (
                   <span className={styles.ingBadge}>{badgeNum}</span>
@@ -262,7 +250,7 @@ export default function FryingClient() {
         </div>
         {selected.length > 1 && (
           <p className={styles.cardSub}>
-            ✅ {selected.length}개 재료 선택됨 — 각 재료별로 결과 카드가 표시됩니다.
+            ✓ {selected.length}개 재료 선택됨 — 각 재료별로 결과 카드가 표시됩니다.
           </p>
         )}
       </div>
@@ -272,9 +260,9 @@ export default function FryingClient() {
         <span className={styles.cardLabel} id="fry-lbl-state">2. 재료 상태</span>
         <div className={styles.condRow} role="group" aria-labelledby="fry-lbl-state">
           {[
-            { k: 'fresh',  label: '🌱 생재료', cls: styles.stateFresh },
-            { k: 'fridge', label: '❄️ 냉장',   cls: styles.stateFridge },
-            { k: 'frozen', label: '🧊 냉동',   cls: styles.stateFrozen },
+            { k: 'fresh',  label: '생재료', cls: styles.stateFresh },
+            { k: 'fridge', label: '냉장',   cls: styles.stateFridge },
+            { k: 'frozen', label: '냉동',   cls: styles.stateFrozen },
           ].map(s => (
             <button key={s.k} type="button" aria-pressed={state === s.k}
               className={`${styles.condBtn} ${s.cls} ${state === s.k ? styles.condActive : ''}`}
@@ -285,7 +273,7 @@ export default function FryingClient() {
         </div>
         {state === 'frozen' && (
           <div className={styles.warnNote}>
-            ⚠️ 냉동 상태에서 바로 튀기면 기름 온도가 급격히 낮아질 수 있습니다. 시간 +30~40% 보정 또는 해동 후 튀김 권장.
+            냉동 상태에서 바로 튀기면 기름 온도가 급격히 낮아질 수 있습니다. 시간 +30~40% 보정 또는 해동 후 튀김 권장.
           </div>
         )}
       </div>
@@ -344,14 +332,14 @@ export default function FryingClient() {
               <button key={t} type="button" aria-pressed={oilTemp === t}
                 className={`${styles.condBtn} ${styles.tempBtn} ${styles['temp' + t]} ${oilTemp === t ? styles.condActive : ''} ${isRec ? styles.tempRecBorder : ''}`}
                 onClick={() => { setOilTemp(t); setCustomTemp('') }}>
-                {t}°C{isRec ? ' 👍' : ''}
+                {t}°C
               </button>
             )
           })}
         </div>
         {recTemp?.conflict && (
           <div className={styles.warnNote}>
-            ⚠️ 선택한 재료들의 권장 기름 온도가 서로 겹치지 않습니다. 함께 튀기기 어려우니 재료별로 나눠 튀기는 것을 권장합니다.
+            선택한 재료들의 권장 기름 온도가 서로 겹치지 않습니다. 함께 튀기기 어려우니 재료별로 나눠 튀기는 것을 권장합니다.
           </div>
         )}
         <div className={styles.customTempRow}>
@@ -371,7 +359,7 @@ export default function FryingClient() {
         </div>
         {tempOutOfRange && (
           <div className={styles.warnNote}>
-            ⚠️ 선택한 재료 권장 온도 범위를 벗어납니다. {oilTemp < (recTemp?.min ?? 0) ? '속이 덜 익거나 기름 흡수 증가' : '겉이 타고 속이 덜 익을 위험'} 주의.
+            선택한 재료 권장 온도 범위를 벗어납니다. {oilTemp < (recTemp?.min ?? 0) ? '속이 덜 익거나 기름 흡수 증가' : '겉이 타고 속이 덜 익을 위험'} 주의.
           </div>
         )}
       </div>
@@ -393,7 +381,7 @@ export default function FryingClient() {
         </div>
         {qty === 'large' && (
           <div className={styles.warnNote}>
-            ⚠️ 많이 넣으면 기름 온도 15~20°C 급락. 시간 +25% 보정됐습니다. 가능하면 나눠서 튀기세요.
+            많이 넣으면 기름 온도 15~20°C 급락. 시간 +25% 보정됐습니다. 가능하면 나눠서 튀기세요.
           </div>
         )}
       </div>
@@ -436,7 +424,6 @@ export default function FryingClient() {
           return (
             <div key={d.key} className={styles.result}>
               <div className={styles.resultHead}>
-                <span className={styles.resultEmoji}>{d.emoji}</span>
                 <div>
                   <div className={styles.resultName}>{d.name}</div>
                   <span className={styles.tempBadge}>
@@ -524,7 +511,7 @@ export default function FryingClient() {
 
               {d.interiorCheck && (
                 <div className={styles.warnBox}>
-                  <strong>⚠️ 속 익힘 확인 필수</strong><br />
+                  <strong>속 익힘 확인 필수</strong><br />
                   {/* 중심온도는 식약처 기준(육류·가금류 75°C, 어패류 85°C, 1분 이상)으로 통일 — USDA 수치는 page.tsx 참고 표에만 */}
                   {d.name === '치킨'
                     ? '닭고기 중심 온도 75°C에서 1분 이상(식약처 기준). 가장 두꺼운 부분을 잘랐을 때 분홍기·투명 육즙이 없어야 합니다.'
@@ -573,8 +560,8 @@ export default function FryingClient() {
         <div id="frying-timer" className={`${styles.timerCard} ${timerDone ? styles.timerCardDone : ''}`}>
           <div className={`${styles.timerTitle} ${timerDone ? styles.timerTitleDone : ''}`} role="status">
             {timerDone
-              ? (timerSecond === 'unnecessary' ? '✅ 튀김 완료!' : '✅ 1차 튀김 완료!')
-              : timerRunning ? '🔥 튀김 진행 중' : '⏸ 일시정지'}
+              ? (timerSecond === 'unnecessary' ? '✓ 튀김 완료!' : '✓ 1차 튀김 완료!')
+              : timerRunning ? '튀김 진행 중' : '일시정지'}
           </div>
           <TimerRing
             secondsLeft={timerSec}
@@ -584,7 +571,7 @@ export default function FryingClient() {
           <div className={styles.timerBtns}>
             {!timerDone && (
               <button type="button" className={`${styles.timerBtn} ${styles.timerBtnPrimary}`} onClick={toggleTimer}>
-                {timerRunning ? '⏸ 일시정지' : '▶ 시작'}
+                {timerRunning ? '일시정지' : '▶ 시작'}
               </button>
             )}
             <button type="button" className={styles.timerBtn} onClick={resetTimer}>

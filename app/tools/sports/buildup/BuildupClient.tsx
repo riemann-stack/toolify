@@ -188,7 +188,7 @@ export default function BuildupClient() {
     const coolSec = cooldownNumKm * startSec
     const sessionSec = warmSec + result.totalSec + coolSec
     const lines: string[] = []
-    lines.push(`# 📈 ${sessionKm.toFixed(1)}km 빌드업 (${today})`)
+    lines.push(`# ${sessionKm.toFixed(1)}km 빌드업 (${today})`)
     lines.push(`프로파일: ${PROFILE_LABEL[profile]}`)
     lines.push('')
     lines.push('| 구간 | 거리 | 페이스 | 누적 | 강도 |')
@@ -305,10 +305,10 @@ export default function BuildupClient() {
 
       {/* ── 탭 ── */}
       <div className={`${s.tabs} ${s.tabs4}`} role="tablist" aria-label="빌드업 기능">
-        <button type="button" role="tab" aria-selected={tab === 'design'} className={`${s.tab} ${tab === 'design' ? s.tabActive : ''}`} onClick={() => setTab('design')}>📈 빌드업 설계</button>
-        <button type="button" role="tab" aria-selected={tab === 'race'} className={`${s.tab} ${tab === 'race' ? s.tabActive : ''}`} onClick={() => setTab('race')}>🏅 레이스 기반</button>
-        <button type="button" role="tab" aria-selected={tab === 'preset'} className={`${s.tab} ${tab === 'preset' ? s.tabActive : ''}`} onClick={() => setTab('preset')}>📋 프리셋</button>
-        <button type="button" role="tab" aria-selected={tab === 'routines'} className={`${s.tab} ${tab === 'routines' ? s.tabActive : ''}`} onClick={() => setTab('routines')}>💾 내 루틴</button>
+        <button type="button" role="tab" aria-selected={tab === 'design'} className={`${s.tab} ${tab === 'design' ? s.tabActive : ''}`} onClick={() => setTab('design')}>빌드업 설계</button>
+        <button type="button" role="tab" aria-selected={tab === 'race'} className={`${s.tab} ${tab === 'race' ? s.tabActive : ''}`} onClick={() => setTab('race')}>레이스 기반</button>
+        <button type="button" role="tab" aria-selected={tab === 'preset'} className={`${s.tab} ${tab === 'preset' ? s.tabActive : ''}`} onClick={() => setTab('preset')}>프리셋</button>
+        <button type="button" role="tab" aria-selected={tab === 'routines'} className={`${s.tab} ${tab === 'routines' ? s.tabActive : ''}`} onClick={() => setTab('routines')}>내 루틴</button>
       </div>
 
       {/* ══════════ TAB 1: 설계 ══════════ */}
@@ -349,7 +349,7 @@ export default function BuildupClient() {
               </div>
             </div>
             <p className={s.helperText}>
-              💡 시작 페이스(가장 느린 페이스)로 웜업·쿨다운 자동 계산. 0으로 두면 본 빌드업만 표시.
+              시작 페이스(가장 느린 페이스)로 웜업·쿨다운 자동 계산. 0으로 두면 본 빌드업만 표시.
             </p>
           </div>
 
@@ -405,7 +405,7 @@ export default function BuildupClient() {
             )}
             {!vdot && (
               <p className={s.optionHint}>
-                ⚠️ VDOT 미입력 시 강도 라벨·끝 페이스 안전성 체크 일부 비활성화
+                VDOT 미입력 시 강도 라벨·끝 페이스 안전성 체크 일부 비활성화
               </p>
             )}
           </div>
@@ -423,13 +423,13 @@ export default function BuildupClient() {
             </label>
             {hardYesterday && (
               <div className={s.cautionCard}>
-                <strong>⚠️ 회복 빌드업 권장</strong>
-                <p>전날 강도가 높았다면 회복 프리셋(🌱)으로 전환 권장. 누적 부하 ↑.</p>
+                <strong>회복 빌드업 권장</strong>
+                <p>전날 강도가 높았다면 회복 프리셋()으로 전환 권장. 누적 부하 ↑.</p>
               </div>
             )}
             {painFatigue && (
               <div className={s.dangerCard}>
-                <strong>🔴 즉시 휴식</strong>
+                <strong>즉시 휴식</strong>
                 <p>통증·심한 피로 시 본 도구 사용 X. 휴식 우선, 의심 시 정형외과·재활의학과.</p>
               </div>
             )}
@@ -553,7 +553,7 @@ export default function BuildupClient() {
                     value={routineNameDraft}
                     onChange={(e) => setRoutineNameDraft(e.target.value)} />
                   <button className={s.saveBtn} onClick={saveCurrentAsRoutine} disabled={!routineNameDraft.trim()}>
-                    💾 내 루틴 저장
+                    내 루틴 저장
                   </button>
                 </div>
               </div>
@@ -637,10 +637,10 @@ export default function BuildupClient() {
                 <span className={s.cardLabel}>능력 기준 추천 빌드업</span>
                 <div className={s.recoList}>
                   {[
-                    { name: '🌱 회복 빌드업', km: 6, profile: 'sprint-finish' as Profile, sM: 'equal-3' as SplitMode, end: 'M' as Intensity, eOff: 30 },
-                    { name: '🎯 10K 대비', km: 8, profile: 'linear' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
-                    { name: '🏃 하프 대비', km: 14, profile: 'race-pace-ladder' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
-                    { name: '💪 풀 대비', km: 20, profile: 'back-loaded' as Profile, sM: 'equal-4' as SplitMode, end: 'M' as Intensity, eOff: 30 },
+                    { name: '회복 빌드업', km: 6, profile: 'sprint-finish' as Profile, sM: 'equal-3' as SplitMode, end: 'M' as Intensity, eOff: 30 },
+                    { name: '10K 대비', km: 8, profile: 'linear' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
+                    { name: '하프 대비', km: 14, profile: 'race-pace-ladder' as Profile, sM: 'equal-4' as SplitMode, end: 'T' as Intensity, eOff: 0 },
+                    { name: '풀 대비', km: 20, profile: 'back-loaded' as Profile, sM: 'equal-4' as SplitMode, end: 'M' as Intensity, eOff: 30 },
                   ].map((r, i) => {
                     const pp = presetPaces(vdot, r.eOff, r.end)
                     const startS = round5(pp.startSec)
@@ -667,8 +667,8 @@ export default function BuildupClient() {
               </div>
 
               <div className={s.warnCard}>
-                <p>📊 더 정확한 분석 → <Link href="/tools/sports/race-predictor" className={s.link}>마라톤 기록 계산기</Link></p>
-                <p>🏃 인터벌·역치 풀 가이드 → <Link href="/tools/sports/interval-training" className={s.link}>인터벌 훈련 계산기</Link></p>
+                <p>더 정확한 분석 → <Link href="/tools/sports/race-predictor" className={s.link}>마라톤 기록 계산기</Link></p>
+                <p>인터벌·역치 풀 가이드 → <Link href="/tools/sports/interval-training" className={s.link}>인터벌 훈련 계산기</Link></p>
               </div>
             </>
           )}
@@ -697,7 +697,7 @@ export default function BuildupClient() {
                         {p.totalKm}km · {PROFILE_LABEL[p.profile]} · {SPLIT_LABEL[p.splitMode]}
                       </span>
                       <span className={s.presetNote}>{p.note}</span>
-                      <span className={s.presetScenario}>📅 {p.scenario}</span>
+                      <span className={s.presetScenario}>{p.scenario}</span>
                     </button>
                   ))}
                 </div>
@@ -723,7 +723,7 @@ export default function BuildupClient() {
           ) : routines.length === 0 ? (
             <div className={s.empty}>
               저장된 루틴이 없습니다.<br />
-              <strong>📈 빌드업 설계</strong> 탭에서 결과 하단의 &ldquo;💾 내 루틴 저장&rdquo; 버튼으로 추가하세요.
+              <strong>빌드업 설계</strong> 탭에서 결과 하단의 &ldquo; 내 루틴 저장&rdquo; 버튼으로 추가하세요.
             </div>
           ) : (
             <>

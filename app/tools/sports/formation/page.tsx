@@ -373,32 +373,26 @@ export default function FormationPage() {
           <h2 style={sectionTitle}>함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/life/random" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎲</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>랜덤 추첨기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>팀 나누기·발표 순서</div>
             </Link>
             <Link href="/tools/sports/league-scenarios" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏆</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>축구 순위·승점 경우의 수</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>리그·토너먼트 운영</div>
             </Link>
             <Link href="/tools/sports/pace" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏃</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>러닝 페이스 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>체력 훈련 페이스</div>
             </Link>
             <Link href="/tools/sports/interval-training" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>⏱️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>인터벌 트레이닝</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>축구 체력 훈련</div>
             </Link>
             <Link href="/tools/sports/baseball-stats" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>⚾</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>야구 기록 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>스포츠 종합</div>
             </Link>
             <Link href="/tools/life/dutch" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍻</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>더치페이 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>모임 회식비 정산</div>
             </Link>

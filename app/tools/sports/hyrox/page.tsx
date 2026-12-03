@@ -301,13 +301,12 @@ export default function HyroxPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스 ↔ 완주 시간 환산' },
-              { href: '/tools/sports/vo2max', icon: '🫁', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
-              { href: '/tools/sports/interval-training', icon: '🏃‍♂️', name: '인터벌 훈련 계산기', desc: '런 스피드 강화' },
-              { href: '/tools/sports/one-rm', icon: '🏋️', name: '1RM 계산기', desc: '근력 훈련 최대 중량' },
+              { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스 ↔ 완주 시간 환산' },
+              { href: '/tools/sports/vo2max', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
+              { href: '/tools/sports/interval-training', name: '인터벌 훈련 계산기', desc: '런 스피드 강화' },
+              { href: '/tools/sports/one-rm', name: '1RM 계산기', desc: '근력 훈련 최대 중량' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
                   <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

@@ -484,10 +484,10 @@ export default function TirePressurePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/car-cost',  icon: '🚗', name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각' },
-              { href: '/tools/unit/converter',    icon: '📐', name: '단위 변환기',           desc: '길이·무게·온도 등 14종 통합 변환' },
-              { href: '/tools/unit/fuel-economy', icon: '⛽', name: '연비 변환기',     desc: 'km/L·mpg·L/100km 변환' },
-              { href: '/tools/unit/viscosity',    icon: '🛢️', name: '점도 변환기',           desc: 'cP·cSt·SAE 엔진오일 점도' },
+              { href: '/tools/finance/car-cost',  name: '자동차 유지비 계산기', desc: '유류비·보험·소모품·감가상각' },
+              { href: '/tools/unit/converter',    name: '단위 변환기',           desc: '길이·무게·온도 등 14종 통합 변환' },
+              { href: '/tools/unit/fuel-economy', name: '연비 변환기',     desc: 'km/L·mpg·L/100km 변환' },
+              { href: '/tools/unit/viscosity',    name: '점도 변환기',           desc: 'cP·cSt·SAE 엔진오일 점도' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -502,7 +502,6 @@ export default function TirePressurePage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

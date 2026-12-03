@@ -164,7 +164,6 @@ export default function TeaClient() {
                   type="button"
                 >
                   <span className={s.teaHead}>
-                    <span className={s.teaEmoji}>{t.emoji}</span>
                     <span className={s.teaLabel}>{t.shortName}</span>
                   </span>
                   <span className={s.teaDesc}>{t.tempMin}~{t.tempMax}°C · 1:{t.ratioWaterPerLeaf}</span>
@@ -188,12 +187,12 @@ export default function TeaClient() {
                     type="button"
                     title={v.desc}
                   >
-                    {v.emoji} {v.label}
+                    {v.label}
                   </button>
                 ))}
               </div>
               <p className={s.helpText}>
-                💡 {tea.shortName} 추천: {getVessel(tea.vessel).emoji} <strong>{getVessel(tea.vessel).label}</strong>
+                {tea.shortName} 추천: <strong>{getVessel(tea.vessel).label}</strong>
               </p>
             </div>
 
@@ -208,7 +207,7 @@ export default function TeaClient() {
                     onClick={() => setStrength(st)}
                     type="button"
                   >
-                    {STRENGTHS[st].emoji} {STRENGTHS[st].label}
+                    {STRENGTHS[st].label}
                   </button>
                 ))}
               </div>
@@ -265,7 +264,7 @@ export default function TeaClient() {
                 checked={coldOn}
                 onChange={(e) => setColdOn(e.target.checked)}
               />
-              🧊 냉침 모드 (상온·냉장 장시간 추출)
+              냉침 모드 (상온·냉장 장시간 추출)
             </label>
             {coldOn && (
               <div className={s.pillRow} style={{ marginTop: 8 }}>
@@ -277,7 +276,7 @@ export default function TeaClient() {
                     onClick={() => setColdMode(g.mode)}
                     type="button"
                   >
-                    {g.mode === 'fridge' ? '❄️' : '🌡️'} {g.label}
+                    {g.label}
                   </button>
                 ))}
               </div>
@@ -288,7 +287,7 @@ export default function TeaClient() {
           {coldOn ? (
             <ResultBand>
               <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {coldGuide.label}</p>
+                <p className={s.heroLabel}>{tea.shortName} · {coldGuide.label}</p>
                 <div className={s.heroResult}>
                   <div className={s.heroBlock}>
                     <span className={s.heroBlockLabel}>물 온도</span>
@@ -313,7 +312,7 @@ export default function TeaClient() {
           ) : (
             <ResultBand>
               <div className={`${s.hero} ui-receipt`} role="status">
-                <p className={s.heroLabel}>{tea.emoji} {tea.shortName} · {STRENGTHS[strength].emoji} {STRENGTHS[strength].label}</p>
+                <p className={s.heroLabel}>{tea.shortName} · {STRENGTHS[strength].label}</p>
                 <div className={s.heroResult}>
                   <div className={s.heroBlock}>
                     <span className={s.heroBlockLabel}>물 온도</span>
@@ -354,7 +353,7 @@ export default function TeaClient() {
                 </table>
               </div>
               <p className={s.helpText} style={{ marginTop: 10 }}>
-                💡 위생: 끓인 후 식힌 물·정수기물 권장, 추출 후 24~48시간 내 음용. 너무 진하면 물·우유로 희석.
+                위생: 끓인 후 식힌 물·정수기물 권장, 추출 후 24~48시간 내 음용. 너무 진하면 물·우유로 희석.
               </p>
             </div>
           )}
@@ -417,10 +416,10 @@ export default function TeaClient() {
             <div className={s.tipCard}>
               <strong>진하게 마시고 싶다면</strong>
               <ul>
-                <li>✅ <strong>찻잎 양 1.5배</strong> (3g → 4.5g)</li>
-                <li>✅ <strong>물 줄이기</strong> (1:50 → 1:40)</li>
-                <li>✅ <strong>온도 ±5°C</strong> 미세 조정</li>
-                <li>❌ <strong>시간 늘리기 금지</strong> — 떫음·쓴맛이 폭증해 마실 수 없게 됨</li>
+                <li>✓ <strong>찻잎 양 1.5배</strong> (3g → 4.5g)</li>
+                <li>✓ <strong>물 줄이기</strong> (1:50 → 1:40)</li>
+                <li>✓ <strong>온도 ±5°C</strong> 미세 조정</li>
+                <li>✕ <strong>시간 늘리기 금지</strong> — 떫음·쓴맛이 폭증해 마실 수 없게 됨</li>
               </ul>
             </div>
           )}
@@ -435,7 +434,6 @@ export default function TeaClient() {
                 {steepSchedule.map((step) => (
                   <div key={step.id} className={s.stepCard} style={{ borderLeftColor: step.color }}>
                     <p className={s.stepHead}>
-                      <span className={s.stepEmoji}>{step.emoji}</span>
                       <strong>{step.label}</strong>
                       <span className={s.stepTime}>{fmtTime(step.sec)}</span>
                     </p>
@@ -444,7 +442,7 @@ export default function TeaClient() {
                 ))}
               </div>
               <p className={s.helpText} style={{ marginTop: 8 }}>
-                💡 기본 <strong>{tea.maxSteeps}탕</strong> 스케줄{tea.rinse ? ' · 세차(헹굼) 후 본 추출' : ''}. 탕마다 향·바디가 달라집니다.{tea.id === 'oolong' ? ' 이후에도 시간을 늘리면 7~8탕까지 가능해요.' : tea.id === 'puer' ? ' 이후에도 시간을 늘리면 8~10탕까지 가능해요.' : ''}
+                기본 <strong>{tea.maxSteeps}탕</strong> 스케줄{tea.rinse ? ' · 세차(헹굼) 후 본 추출' : ''}. 탕마다 향·바디가 달라집니다.{tea.id === 'oolong' ? ' 이후에도 시간을 늘리면 7~8탕까지 가능해요.' : tea.id === 'puer' ? ' 이후에도 시간을 늘리면 8~10탕까지 가능해요.' : ''}
               </p>
             </div>
           )}
@@ -473,7 +471,7 @@ export default function TeaClient() {
                   <tr><td>표준 비율</td><td className={s.cellMono}>1:{tea.ratioWaterPerLeaf}</td></tr>
                   <tr><td>카페인</td><td className={s.cellMono}>{tea.caffeineMgPerG} mg/g · 추정 {fmt(caffeine, 0)} mg</td></tr>
                   <tr><td>다탕 스케줄</td><td className={s.cellMono}>{isWhisked ? '격불 1회' : `기본 ${tea.maxSteeps}탕 (${tea.rinse ? '세차 후' : '바로'})`}</td></tr>
-                  <tr><td>추천 다구</td><td>{getVessel(tea.vessel).emoji} {getVessel(tea.vessel).label}</td></tr>
+                  <tr><td>추천 다구</td><td>{getVessel(tea.vessel).label}</td></tr>
                   <tr><td>주요 산지</td><td style={{ textAlign: 'right', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{tea.origin}</td></tr>
                 </tbody>
               </table>
@@ -504,7 +502,7 @@ export default function TeaClient() {
                 <tbody>
                   {TEAS.map((t) => (
                     <tr key={t.id}>
-                      <td>{t.emoji} {t.shortName}</td>
+                      <td>{t.shortName}</td>
                       <td className={s.cellMono}>{t.tempMin}~{t.tempMax}°C</td>
                       <td className={s.cellMono}>{fmtTime(t.steeps[0])}</td>
                       <td className={s.cellMono}>1:{t.ratioWaterPerLeaf}</td>
@@ -523,7 +521,7 @@ export default function TeaClient() {
                 const w = maxCaff > 0 ? (t.caffeineMgPerG / maxCaff) * 100 : 0
                 return (
                   <div key={t.id} className={s.barRow}>
-                    <span className={s.barLabel}>{t.emoji} {t.shortName}</span>
+                    <span className={s.barLabel}>{t.shortName}</span>
                     <div className={s.barTrack}>
                       <div
                         className={s.barFill}
@@ -541,7 +539,7 @@ export default function TeaClient() {
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
               ※ 같은 1g당 카페인(말차는 일본식품표준성분표 8정 기준 32mg/g). 우려 마시는 차는 잎 속 카페인이 다 우러나지 않아 실제 1잔 카페인은 이보다 적고, 가루째 마시는 말차는 거의 전부를 섭취합니다.
-              <br />⚠️ 임산부·아이·수면 민감자: 카페인 없는 루이보스를 권장해요. 허브티는 종류별로 임신 중 안전성이 달라 확인이 필요하고, 백차는 녹차와 카페인이 비슷해 저카페인 차가 아닙니다.
+              <br />임산부·아이·수면 민감자: 카페인 없는 루이보스를 권장해요. 허브티는 종류별로 임신 중 안전성이 달라 확인이 필요하고, 백차는 녹차와 카페인이 비슷해 저카페인 차가 아닙니다.
             </p>
           </div>
 
@@ -559,7 +557,7 @@ export default function TeaClient() {
                 <tbody>
                   {VESSELS.map((v) => (
                     <tr key={v.id}>
-                      <td>{v.emoji} {v.label}</td>
+                      <td>{v.label}</td>
                       <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.desc}</td>
                       <td style={{ textAlign: 'left', fontFamily: 'inherit', fontWeight: 'normal', fontSize: 14 }}>{v.recommend}</td>
                     </tr>
@@ -573,7 +571,7 @@ export default function TeaClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/cooking/brew" className={s.crossLink}>
-        ☕ 커피 브루잉 계산기 → 6 추출법·푸어 스케줄·강도 진단
+        커피 브루잉 계산기 → 6 추출법·푸어 스케줄·강도 진단
       </Link>
     </div>
   )

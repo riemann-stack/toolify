@@ -324,13 +324,12 @@ export function combineShoppingList(entries: ShoppingListEntry[]): ShoppingItem[
 }
 
 /** 장보기 리스트를 그룹별로 묶어 반환 */
-export function groupShopping(items: ShoppingItem[]): { group: IngredientShoppingGroup; label: string; emoji: string; items: ShoppingItem[] }[] {
+export function groupShopping(items: ShoppingItem[]): { group: IngredientShoppingGroup; label: string; items: ShoppingItem[] }[] {
   const order: IngredientShoppingGroup[] = ['vegetable', 'meat', 'dairy', 'grain-noodle', 'sauce-spice', 'canned', 'fruit-snack', 'other']
   return order
     .map(g => ({
       group: g,
       label: SHOP_GROUP_LABELS[g].label,
-      emoji: SHOP_GROUP_LABELS[g].emoji,
       items: items.filter(it => it.group === g).sort((a, b) => a.name.localeCompare(b.name)),
     }))
     .filter(group => group.items.length > 0)
@@ -338,8 +337,8 @@ export function groupShopping(items: ShoppingItem[]): { group: IngredientShoppin
 
 /** 장보기 리스트 텍스트 변환 (카카오톡 공유용) */
 export function fmtShoppingText(items: ShoppingItem[], entries: ShoppingListEntry[]): string {
-  const head = `🛒 장보기 (${entries.length}개 레시피, ${entries.reduce((s, e) => s + e.people, 0)}인분)`
-  const sub = entries.map(e => `· ${e.recipe.emoji ?? '🍴'} ${e.recipe.title} ${e.people}인분`).join('\n')
+  const head = `장보기 (${entries.length}개 레시피, ${entries.reduce((s, e) => s + e.people, 0)}인분)`
+  const sub = entries.map(e => `· ${e.recipe.title} ${e.people}인분`).join('\n')
   const groups = groupShopping(items)
   const body = groups.map(g => {
     const lines = g.items.map(it => {
@@ -347,7 +346,7 @@ export function fmtShoppingText(items: ShoppingItem[], entries: ShoppingListEntr
       const sources = it.sources.length > 1 ? `  (${it.sources.map(s => s.recipeName).join(' + ')})` : ''
       return `  · ${it.name} ${it.amount}${u?.name ?? it.unit}${sources}`
     }).join('\n')
-    return `${g.emoji} ${g.label}\n${lines}`
+    return `${g.label}\n${lines}`
   }).join('\n\n')
   return `${head}\n${sub}\n\n${body}\n\n— youtil.kr 레시피 비율 계산기`
 }

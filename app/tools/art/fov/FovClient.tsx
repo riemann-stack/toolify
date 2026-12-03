@@ -142,7 +142,7 @@ export default function FovClient() {
 
           {fl35 < 24 && (
             <p className={s.warnHint}>
-              ⚠️ <strong>어안(fisheye) 렌즈에는 이 화각이 맞지 않습니다.</strong> 여기 쓰는 공식은 직선사영(rectilinear) 전용이라,
+              <strong>어안(fisheye) 렌즈에는 이 화각이 맞지 않습니다.</strong> 여기 쓰는 공식은 직선사영(rectilinear) 전용이라,
               같은 초점거리라도 어안은 훨씬 넓습니다 — 15mm 어안은 실제 180°인데 이 공식은 약 110°를 냅니다.
               어안은 초점거리가 아니라 <strong>사영 방식</strong>으로 구분되므로 렌즈 사양의 화각 표기를 그대로 쓰세요.
             </p>
@@ -162,7 +162,7 @@ export default function FovClient() {
               </div>
               <div className={s.heroRight}>
                 <p className={s.heroEvDesc}>
-                  {lensCat.emoji} <strong>{lensCat.name}</strong>
+                  <strong>{lensCat.name}</strong>
                   <br />
                   <span className={s.muted}>{lensCat.use}</span>
                 </p>
@@ -219,13 +219,13 @@ export default function FovClient() {
               </div>
             </div>
             <p className={s.hint}>
-              💡 <strong>등가 조리개</strong> — 지금 설정(f/{fmt(aperture, 1)})으로 찍은 사진의 <strong>배경 흐림 정도</strong>가
+              <strong>등가 조리개</strong> — 지금 설정(f/{fmt(aperture, 1)})으로 찍은 사진의 <strong>배경 흐림 정도</strong>가
               풀프레임 f/{fmt(equivAp, 1)}로 찍은 것과 비슷하다는 뜻입니다(같은 환산 화각·같은 거리·같은 출력 크기 기준).
             </p>
             {/* 풀프레임(×1.0)은 등가 조리개가 그대로라 '0.0 stop 어두워짐' 같은 무의미한 경고가 떴다 */}
             {sensor.cropFactor !== 1 && (
               <p className={s.warnHint}>
-                ⚠️ <strong>카메라를 f/{fmt(equivAp, 1)}로 바꾸라는 뜻이 아닙니다.</strong> 노출은 센서 크기와 무관하므로
+                <strong>카메라를 f/{fmt(equivAp, 1)}로 바꾸라는 뜻이 아닙니다.</strong> 노출은 센서 크기와 무관하므로
                 그렇게 조이면 {fmt(2 * Math.log2(sensor.cropFactor), 1)} stop 어두워지기만 합니다.
                 밝기까지 같게 맞추려면 ISO도 크롭²배(×{fmt(sensor.cropFactor * sensor.cropFactor, 1)}) 해야 합니다.
               </p>
@@ -334,7 +334,7 @@ export default function FovClient() {
               </tbody>
             </table></div>
             <p className={s.hint}>
-              💡 시야 너비는 <strong>거리에 비례</strong>합니다. 거리 2배 → 시야 너비 2배.
+              시야 너비는 <strong>거리에 비례</strong>합니다. 거리 2배 → 시야 너비 2배.
             </p>
           </div>
         </>
@@ -388,7 +388,7 @@ export default function FovClient() {
                       <td className={s.mono}>{fmt(actualFL, 1)} mm</td>
                       <td className={s.mono}>{fmt(aovHorz, 1)}°</td>
                       <td className={s.mono}>{fmt(aovDiag, 1)}°</td>
-                      <td>{cat.emoji} {cat.name}</td>
+                      <td>{cat.name}</td>
                     </tr>
                   )
                 })}
@@ -402,7 +402,7 @@ export default function FovClient() {
             <div className={s.lensCatList}>
               {LENS_CATEGORIES.map((cat, i) => (
                 <div key={i} className={s.lensCatCard}>
-                  <p className={s.lensCatName}>{cat.emoji} <strong>{cat.name}</strong> · {cat.range[0]}–{cat.range[1] === 1200 ? '∞' : cat.range[1]}mm</p>
+                  <p className={s.lensCatName}><strong>{cat.name}</strong> · {cat.range[0]}–{cat.range[1] === 1200 ? '∞' : cat.range[1]}mm</p>
                   <p className={s.lensCatUse}>{cat.use}</p>
                   <p className={s.lensCatExamples}>예: {cat.examples}</p>
                 </div>
@@ -426,7 +426,6 @@ export default function FovClient() {
                   setTab('equiv')
                 }}>
                   <div className={s.useHead}>
-                    <span className={s.useEmoji}>{u.emoji}</span>
                     <div>
                       <p className={s.useName}>{u.name}</p>
                       <p className={s.usePrimary}>주력 {u.primary}mm 환산</p>
@@ -442,7 +441,7 @@ export default function FovClient() {
               ))}
             </div>
             <p className={s.hint}>
-              💡 카드 클릭 시 35mm 환산 추천값을 현재 센서(<strong>{sensor.label}</strong>)의 <strong>실제 mm</strong>로 환산해 환산·화각 탭에 적용됩니다.
+              카드 클릭 시 35mm 환산 추천값을 현재 센서(<strong>{sensor.label}</strong>)의 <strong>실제 mm</strong>로 환산해 환산·화각 탭에 적용됩니다.
             </p>
           </div>
 

@@ -380,7 +380,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               {/* 국민연금 상하한 안내 */}
               {(empCalc.isPensionMinApplied || empCalc.isPensionMaxApplied) && (
                 <div className={s.pensionCapNote}>
-                  📌 국민연금 기준소득월액 <strong>{empCalc.isPensionMinApplied ? '하한' : '상한'}</strong> 적용 — 실제 보수
+                  국민연금 기준소득월액 <strong>{empCalc.isPensionMinApplied ? '하한' : '상한'}</strong> 적용 — 실제 보수
                   {empCalc.isPensionMinApplied
                     ? ` ${fmtKRW(parseComma(salary) - parseComma(taxFree))} → 하한 ${fmtKRW(empCalc.pensionPeriod.min)} 기준 부과`
                     : ` ${fmtKRW(parseComma(salary) - parseComma(taxFree))} → 상한 ${fmtKRW(empCalc.pensionPeriod.max)} 기준 부과`}
@@ -595,7 +595,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.duruCard}>
               <span className={s.duruBadge}>두루누리 지원 대상</span>
               <p>
-                월급여 270만원 미만 ✅ · 사업장 10인 미만 ✅ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
+                월급여 270만원 미만 ✓ · 사업장 10인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
               </p>
               <p style={{ marginTop: 8 }}>
                 <strong>국민연금·고용보험을 최대 80%까지 36개월간 지원</strong>받을 수 있습니다.
@@ -644,7 +644,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               월 근무시간 ≈ <strong style={{ color: 'var(--text)' }}>{partTimeCalc.monthlyHours.toFixed(1)}시간</strong>
-              {weekHours >= 15 && <> · 주휴수당 적용 ✅</>}
+              {weekHours >= 15 && <> · 주휴수당 적용 ✓</>}
             </p>
           </div>
 
@@ -657,18 +657,18 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ① 1개월 이상 + 월 60시간 이상 → 국민·건강·고용 의무
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver60h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
-                  {partTimeCalc.isOver60h ? '✅ 의무' : '❌ 면제'}
+                  {partTimeCalc.isOver60h ? '✓ 의무' : '✕ 면제'}
                 </span>
               </div>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ② 주 15시간 이상 → 주휴수당 발생
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver15h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
-                  {partTimeCalc.isOver15h ? '✅ 발생' : '❌ 없음'}
+                  {partTimeCalc.isOver15h ? '✓ 발생' : '✕ 없음'}
                 </span>
               </div>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ③ 산재보험 → 모든 근로자 (시간 무관)
-                <span className={`${s.statusBadge} ${s.statusOnly}`} style={{ marginLeft: 10 }}>✅ 항상 적용</span>
+                <span className={`${s.statusBadge} ${s.statusOnly}`} style={{ marginLeft: 10 }}>✓ 항상 적용</span>
               </div>
             </div>
           </div>
@@ -851,7 +851,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           )}
 
           <div className={s.disguisedCard}>
-            <strong>ℹ️ 프리랜서 vs 근로계약 — 단순 비용 비교를 넘어 다음을 고려해야 합니다:</strong>
+            <strong>프리랜서 vs 근로계약 — 단순 비용 비교를 넘어 다음을 고려해야 합니다:</strong>
             <ul>
               <li><strong style={{ color: 'var(--text)' }}>사회보장</strong>: 4대보험 가입자는 실업급여·국민연금·건강보험 보장</li>
               <li><strong style={{ color: 'var(--text)' }}>세금</strong>: 프리랜서는 5월 종합소득세 신고 의무, 경비 처리 가능</li>

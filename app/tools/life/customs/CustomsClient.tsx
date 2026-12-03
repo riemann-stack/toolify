@@ -145,7 +145,6 @@ export default function CustomsClient() {
                   onClick={() => changeCountry(c.id)}
                   type="button"
                 >
-                  <span className={s.countryFlag} aria-hidden="true">{c.flag}</span>
                   <span className={s.countryName}>{c.shortName}</span>
                   <span className={s.countryLimit}>${c.dutyFreeUsd} 면세</span>
                 </button>
@@ -166,7 +165,6 @@ export default function CustomsClient() {
                   onClick={() => setItemId(it.id)}
                   type="button"
                 >
-                  <span className={s.itemEmoji} aria-hidden="true">{it.emoji}</span>
                   <span className={s.itemLabel}>{it.shortLabel}</span>
                   <span className={s.itemRate} style={{ color: it.dutyRate === 0 ? 'var(--teal-600)' : 'var(--accent)' }}>
                     {it.dutyRate}%{it.dutyRate === 0 && ' ⭐'}
@@ -226,13 +224,13 @@ export default function CustomsClient() {
                 <label className={s.fieldLabel}>사용 목적</label>
                 <div className={s.pillRow} role="group" aria-label="사용 목적">
                   <button aria-pressed={usage === 'personal'} className={`${s.pill} ${usage === 'personal' ? s.pillActive : ''}`} onClick={() => setUsage('personal')} type="button">
-                    👤 자가사용
+                    자가사용
                   </button>
                   <button aria-pressed={usage === 'business'} className={`${s.pill} ${usage === 'business' ? s.pillActive : ''}`} onClick={() => setUsage('business')} type="button">
-                    🏢 사업자
+                    사업자
                   </button>
                 </div>
-                <p className={s.helpText}>{usage === 'personal' ? '면세 한도 적용 가능' : '⚠️ 사업자 면세 X'}</p>
+                <p className={s.helpText}>{usage === 'personal' ? '면세 한도 적용 가능' : '사업자 면세 X'}</p>
               </div>
             </div>
           </div>
@@ -241,10 +239,10 @@ export default function CustomsClient() {
           <ResultBand>
             <div className={`${s.hero} ui-receipt`} role="status" aria-live="polite">
               <p className={s.heroLabel}>
-                {country.flag} {country.shortName} · {item.emoji} {item.label}
+                {country.shortName} · {item.label}
               </p>
               <p className={s.heroValue} style={{ color: result.isDutyFree ? 'var(--teal-600)' : 'var(--pink-600)' }}>
-                {result.isDutyFree ? '✅ 면세' : '❌ 과세'}
+                {result.isDutyFree ? '✓ 면세' : '✕ 과세'}
               </p>
               <p className={s.heroSub}>
                 물품가격 <strong>${result.productUsd.toFixed(2)}</strong> <span style={{ fontSize: 13 }}>(면세 기준·배송 제외)</span>
@@ -253,12 +251,12 @@ export default function CustomsClient() {
                 {result.isDutyFree
                   ? <>면세 한도 <strong>${result.dutyFreeLimit}</strong>까지 여유 <strong style={{ color: 'var(--accent)' }}>${Math.max(0, result.dutyFreeLimit - result.productUsd).toFixed(2)}</strong></>
                   : usage === 'business'
-                    ? <>🏢 사업자 직구 — 면세 한도 적용 <strong style={{ color: 'var(--pink-600)' }}>X</strong></>
+                    ? <>사업자 직구 — 면세 한도 적용 <strong style={{ color: 'var(--pink-600)' }}>X</strong></>
                     : result.liquorDutyExempt
-                      ? <>🍷 주류 1병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
+                      ? <>주류 1병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
                     : item.dutyFreeExcluded
                       ? item.liquor
-                        ? <>🍷 주류 물품가격 ${result.dutyFreeLimit} 초과 — <strong style={{ color: 'var(--pink-600)' }}>관세까지 모두 과세</strong></>
+                        ? <>주류 물품가격 ${result.dutyFreeLimit} 초과 — <strong style={{ color: 'var(--pink-600)' }}>관세까지 모두 과세</strong></>
                         : <>소액면세 배제 품목 — 한도와 <strong style={{ color: 'var(--pink-600)' }}>무관하게 과세</strong></>
                       : <>면세 한도 <strong>${result.dutyFreeLimit}</strong> 초과 <strong style={{ color: 'var(--pink-600)' }}>${(result.productUsd - result.dutyFreeLimit).toFixed(2)}</strong></>
                 }
@@ -268,7 +266,7 @@ export default function CustomsClient() {
 
           {/* 판단 이유 */}
           <div className={result.isDutyFree ? s.warnCardGood : s.warnCardStrong}>
-            <strong>{result.isDutyFree ? '✅ 면세 판단' : '❌ 과세 판단'}</strong>
+            <strong>{result.isDutyFree ? '✓ 면세 판단' : '✕ 과세 판단'}</strong>
             <p>{result.reason}</p>
             {result.nearLimit && !isUsd && usage === 'personal' && (!item.dutyFreeExcluded || item.liquor) && (
               <p>물품가격이 면세 한도 ±5% 안에 있어요. 실제 판정은 관세청이 매주 고시하는 과세환율로 하므로 결과가 바뀔 수 있습니다.</p>
@@ -320,7 +318,7 @@ export default function CustomsClient() {
               </table>
             </div>
             {item.note && (
-              <div className={s.tipBox}>💡 <strong>{item.label}</strong> — {item.note}</div>
+              <div className={s.tipBox}><strong>{item.label}</strong> — {item.note}</div>
             )}
           </div>
 
@@ -338,7 +336,7 @@ export default function CustomsClient() {
 
           {/* 합산 과세 안내 */}
           <div className={s.warnCard}>
-            <strong>⚠️ 합산 과세 기준 (현행)</strong>
+            <strong>합산 과세 기준 (현행)</strong>
             <p>
               <strong>같은 날, 같은 해외 판매자(쇼핑몰)</strong>에서 구매한 여러 건은 합산되어 면세 한도가 한 번만 적용됩니다.<br />
               <strong>서로 다른 날·다른 판매처</strong>에서 구매하면 같은 날 통관(입항)되어도 원칙적으로 합산하지 않습니다.<br />
@@ -380,11 +378,11 @@ export default function CustomsClient() {
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setItemId(it.id); setTab('calc') } }}
                       style={{ cursor: 'pointer' }}
                     >
-                      <td>{it.emoji} {it.label}</td>
+                      <td>{it.label}</td>
                       <td className={s.cellMono} style={{ color: it.dutyRate === 0 ? 'var(--teal-600)' : it.dutyRate >= 15 ? 'var(--pink-600)' : 'var(--accent)' }}>
                         {it.dutyRate}%{it.dutyRate === 0 && ' ⭐'}
                       </td>
-                      <td className={s.cellMono}>{it.isListed ? '✅' : '❌'}</td>
+                      <td className={s.cellMono}>{it.isListed ? '✓' : '✕'}</td>
                       <td className={s.cellMono} style={{ fontSize: 13, color: 'var(--muted)' }}>{it.hsCode}</td>
                     </tr>
                   ))}
@@ -392,7 +390,7 @@ export default function CustomsClient() {
               </table>
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
-              👆 품목 클릭 시 계산 탭으로 자동 이동.<br />
+              품목 클릭 시 계산 탭으로 자동 이동.<br />
               ⭐ 무관세 품목 (노트북·핸드폰·키보드·모니터·디지털카메라·게임기·도서) — 부가세만 10% 부담(도서는 부가세도 면제).
             </p>
           </div>
@@ -403,14 +401,14 @@ export default function CustomsClient() {
             <p className={s.helpText} style={{ marginTop: 0, marginBottom: 10 }}>
               목록통관은 <strong>허용 품목을 지정</strong>하는 방식이 아니라, <strong>배제대상</strong>만 따로 정해 그 외 대부분의 자가사용 소비재를 간이절차로 통관하는 방식입니다.
             </p>
-            <p className={s.helpText} style={{ marginTop: 0, marginBottom: 6 }}><strong>✅ 목록통관 가능 (주요 예시)</strong></p>
+            <p className={s.helpText} style={{ marginTop: 0, marginBottom: 6 }}><strong>✓ 목록통관 가능 (주요 예시)</strong></p>
             <div className={s.listedGrid}>
               {LISTED_CATEGORIES.map((c, i) => (
                 <span key={i} className={s.listedChip}>{c}</span>
               ))}
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
-              <strong>🚫 목록통관 배제대상 (일반·간이 수입신고)</strong>: 의약품·건강기능식품·의료기기·검역대상 식품/동식물·주류·담배·통신판매 부적합 품목 등.<br />
+              <strong>목록통관 배제대상 (일반·간이 수입신고)</strong>: 의약품·건강기능식품·의료기기·검역대상 식품/동식물·주류·담배·통신판매 부적합 품목 등.<br />
               배제대상도 <strong>자가사용 + 물품가격 $150 이하</strong>면 관세·부가세는 면제될 수 있으나(주류는 1병·$150 이하여도 관세만 면제), 정식 수입신고 절차를 거칩니다. 미국 $200 한도는 목록통관 물품에만 적용돼, 영양제·식품처럼 수입신고하는 물품은 미국발도 $150이 한도예요.
             </p>
           </div>
@@ -435,13 +433,12 @@ export default function CustomsClient() {
                 type="button"
               >
                 <p className={s.countryGuideHead}>
-                  <span className={s.countryGuideFlag}>{c.flag}</span>
                   <strong>{c.name}</strong>
                 </p>
                 <p className={s.countryGuideLimit}>면세 한도 <strong style={{ color: 'var(--accent)' }}>${c.dutyFreeUsd}</strong></p>
                 <p className={s.countryGuideRow}><strong>인기 사이트:</strong> {c.popular}</p>
                 <p className={s.countryGuideRow}><strong>배송:</strong> {c.shipDays}</p>
-                <p className={s.countryGuideRec}>💡 {c.recommend}</p>
+                <p className={s.countryGuideRec}>{c.recommend}</p>
               </button>
             ))}
           </div>
@@ -480,17 +477,16 @@ export default function CustomsClient() {
               return (
                 <div key={sc.id} className={s.scenarioCard}>
                   <p className={s.scenarioHead}>
-                    <span className={s.scenarioEmoji}>{sc.emoji}</span>
                     <strong>{sc.title}</strong>
                   </p>
                   <p className={s.scenarioDesc}>{sc.desc}</p>
                   <div className={s.scenarioMeta}>
-                    <span>{country.flag} {country.shortName}</span>
-                    <span>{item.emoji} {item.shortLabel}</span>
+                    <span>{country.shortName}</span>
+                    <span>{item.shortLabel}</span>
                     <span>{fmtCurrency(sc.productPrice + sc.shippingFee, country.currencyUnit, 0)}</span>
                   </div>
                   <p className={s.scenarioResult} style={{ color: r.isDutyFree ? 'var(--teal-600)' : 'var(--pink-600)' }}>
-                    {r.isDutyFree ? '✅ 면세' : `❌ 과세 +${fmtKrw(r.totalTax)}`} → {fmtKrw(r.finalKrw)}
+                    {r.isDutyFree ? '✓ 면세' : `✕ 과세 +${fmtKrw(r.totalTax)}`} → {fmtKrw(r.finalKrw)}
                   </p>
                   <div className={s.scenarioNotes}>
                     {sc.notes.map((n, i) => (

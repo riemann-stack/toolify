@@ -117,7 +117,7 @@ export function envCorrection(input: EnvInput): EnvResult {
   else if (input.temp <= 30) tempPct = 6
   else tempPct = 8 + (input.temp - 30) * 0.7
   factors.push({
-    name: '🌡️ 기온',
+    name: '기온',
     detail: `${input.temp}°C`,
     percent: tempPct,
     addedSec: input.baseTime * tempPct / 100,
@@ -129,7 +129,7 @@ export function envCorrection(input: EnvInput): EnvResult {
   else if (input.humidity <= 80) humPct = 1
   else humPct = 2.5
   factors.push({
-    name: '💧 습도',
+    name: '습도',
     detail: `${input.humidity}%`,
     percent: humPct,
     addedSec: input.baseTime * humPct / 100,
@@ -143,7 +143,7 @@ export function envCorrection(input: EnvInput): EnvResult {
   else if (input.elevation <= 2000) altPct = 5
   else altPct = 7
   factors.push({
-    name: '🏔️ 고도',
+    name: '고도',
     detail: `${input.elevation}m`,
     percent: altPct,
     addedSec: input.baseTime * altPct / 100,
@@ -205,8 +205,8 @@ export function normalizeToYoungMale(timeSec: number, gender: Gender, ageBand: A
 export const KOREA_SEASONS = [
   { name: '봄 (3~4월)',     temp: '6~12°C',   rating: '⭐ 적정', races: '서울마라톤(동아마라톤)' },
   { name: '가을 (10~11월)', temp: '8~14°C',   rating: '⭐⭐ 최적', races: '춘천·JTBC 서울' },
-  { name: '여름 (6~8월)',   temp: '21~25°C',  rating: '⚠️ 위험', races: '드물게 야간 대회' },
-  { name: '겨울 (12~2월)',  temp: '-1~1°C',   rating: '⚠️ 바람·근경직', races: '드문 대회' },
+  { name: '여름 (6~8월)',   temp: '21~25°C',  rating: '위험', races: '드물게 야간 대회' },
+  { name: '겨울 (12~2월)',  temp: '-1~1°C',   rating: '바람·근경직', races: '드문 대회' },
 ]
 
 // ── 빠른 입력 칩 ─────────────────────────

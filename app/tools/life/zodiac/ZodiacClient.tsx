@@ -118,7 +118,7 @@ export default function ZodiacClient() {
 
   const handleCopy = async () => {
     if (!profile) return
-    const text = `🎂 ${profile.year}년 ${profile.month}월 ${profile.day}일 출생
+    const text = `${profile.year}년 ${profile.month}월 ${profile.day}일 출생
 ${profile.chinese.emoji} ${profile.chinese.name}띠 (${profile.chinese.hanja}) · ${profile.star.emoji} ${profile.star.name}
 60갑자: ${profile.ganji.hanja} (${profile.ganji.hangul})
 ${profile.month}월 탄생석: ${profile.birthMonth.stone}
@@ -202,7 +202,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
               </div>
             </div>
             <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
-              💡 <strong style={{ color: 'var(--text)' }}>음력 생년월일</strong>이라면{' '}
+              <strong style={{ color: 'var(--text)' }}>음력 생년월일</strong>이라면{' '}
               <Link href="/tools/date/lunar" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>양력 음력 변환기</Link>로
               먼저 양력 변환 후 입력하세요. 음력 설날 전후 출생자는 띠가 1년 차이날 수 있습니다.
             </div>
@@ -246,11 +246,11 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                     <div className={styles.profileMetaCard}>
                       <div className={styles.profileMetaLabel}>{profile.month}월 탄생석</div>
                       <div className={styles.profileMetaValue}>{profile.birthMonth.stone}</div>
-                      <div className={styles.profileMetaSub}>🌸 {profile.birthMonth.flower} · 🎨 {profile.birthMonth.color}</div>
+                      <div className={styles.profileMetaSub}>{profile.birthMonth.flower} · {profile.birthMonth.color}</div>
                     </div>
                     <div className={styles.profileMetaCard}>
                       <div className={styles.profileMetaLabel}>만 나이 · 다음 생일</div>
-                      <div className={styles.profileMetaValue}>만 {profile.ageInfo.age}세 · {profile.ageInfo.daysToBirthday === 0 ? '오늘 생일 🎉' : `D-${profile.ageInfo.daysToBirthday}`}</div>
+                      <div className={styles.profileMetaValue}>만 {profile.ageInfo.age}세 · {profile.ageInfo.daysToBirthday === 0 ? '오늘 생일' : `D-${profile.ageInfo.daysToBirthday}`}</div>
                       <div className={styles.profileMetaSub}>환갑(만 60세): {profile.ageInfo.hwangapYear}년</div>
                     </div>
                   </div>
@@ -262,7 +262,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
 
               {profile.lunarRisk && profile.prevChinese && profile.prevGanji && (
                 <div className={styles.lunarCaveat}>
-                  📅 <strong>1~2월 출생</strong> — 음력 설(보통 1/21~2/20)이나 입춘(2/4경) <strong>이전</strong> 출생이라면
+                  <strong>1~2월 출생</strong> — 음력 설(보통 1/21~2/20)이나 입춘(2/4경) <strong>이전</strong> 출생이라면
                   전통적으로 <strong>{profile.prevChinese.emoji} {profile.prevChinese.name}띠 · {profile.prevGanji.hanja}({profile.prevGanji.hangul})</strong>(전년 기준)일 수 있습니다.
                   정확히는 <Link href="/tools/date/lunar" style={{ color: 'var(--yellow-700)', textDecoration: 'underline' }}>음력 변환기</Link>로 확인하세요.
                 </div>
@@ -286,11 +286,11 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <label className={styles.cardLabel}>{profile.star.emoji} {profile.star.name} — 강점·주의점</label>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 6 }}>
                   <div style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 10, padding: '10px 12px' }}>
-                    <p style={{ fontSize: 14, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 4 }}>💪 강점</p>
+                    <p style={{ fontSize: 14, color: 'var(--emerald-600)', fontWeight: 700, marginBottom: 4 }}>강점</p>
                     <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.strengths.join(' · ')}</p>
                   </div>
                   <div style={{ background: 'rgba(234,88,12,0.04)', border: '1px solid rgba(234,88,12,0.30)', borderRadius: 10, padding: '10px 12px' }}>
-                    <p style={{ fontSize: 14, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 4 }}>⚠️ 주의점</p>
+                    <p style={{ fontSize: 14, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 4 }}>주의점</p>
                     <p style={{ fontSize: 15, color: 'var(--muted)', lineHeight: 1.7 }}>{profile.star.cautions.join(' · ')}</p>
                   </div>
                 </div>
@@ -307,7 +307,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                   60갑자 중 <strong>{profile.ganji.order}번째</strong> · 천간 {profile.ganji.stem.k}({profile.ganji.stem.element}) · 지지 {profile.ganji.branch.k}({profile.ganji.branch.element})
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.7, marginTop: 10 }}>
-                  ⚠️ 60갑자 해석은 사주명리학의 일부분이며, 정확한 분석은 출생 시간·월·일까지 모두 고려해야 합니다.
+                  60갑자 해석은 사주명리학의 일부분이며, 정확한 분석은 출생 시간·월·일까지 모두 고려해야 합니다.
                   본 해석은 일반적·재미용 가이드입니다.
                 </p>
               </div>
@@ -332,13 +332,13 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <button type="button"
                   className={`${styles.shareBtn} ${copied ? styles.copied : ''}`}
                   onClick={handleCopy}>
-                  {copied ? '✅ 복사됨' : '결과 복사'}
+                  {copied ? '✓ 복사됨' : '결과 복사'}
                 </button>
               </div>
             </>
           ) : profileFuture ? (
             <div className={styles.empty}>
-              <strong style={{ color: 'var(--orange-600)' }}>⚠️ 미래 날짜는 입력할 수 없습니다.</strong>
+              <strong style={{ color: 'var(--orange-600)' }}>미래 날짜는 입력할 수 없습니다.</strong>
               <div style={{ marginTop: 4 }}>오늘 이전의 생년월일을 선택하세요.</div>
             </div>
           ) : (
@@ -412,7 +412,6 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                 <button key={k.id} type="button" aria-pressed={relKind === k.id}
                   className={`${styles.relationKindBtn} ${relKind === k.id ? styles.relationKindBtnActive : ''}`}
                   onClick={() => setRelKind(k.id)}>
-                  <span className={styles.relationKindEmoji} aria-hidden="true">{k.emoji}</span>
                   {k.label}
                 </button>
               ))}
@@ -472,7 +471,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
 
               {/* 관계별 팁 */}
               <div className={styles.relationTipBox}>
-                <strong>{RELATION_KINDS.find(r => r.id === relKind)?.emoji} {RELATION_KINDS.find(r => r.id === relKind)?.label} 관계 팁:</strong><br />
+                <strong>{RELATION_KINDS.find(r => r.id === relKind)?.label} 관계 팁:</strong><br />
                 {relationTip(relKind, compatResult.zodiacEval.score)}
               </div>
 
@@ -582,10 +581,9 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                               const bZ = getZodiacByYear(b.year)
                               const ev = evalZodiacPair(aZ.name, bZ.name)
                               const color = ev.score >= 4 ? 'var(--emerald-600)' : ev.score === 3 ? 'var(--yellow-700)' : 'var(--red-600)'
-                              const icon = ev.score >= 4 ? '🟢' : ev.score === 3 ? '🟡' : '🔴'
                               return (
                                 <td key={b.id} style={{ color, fontSize: 13 }}>
-                                  {icon} {ev.type}
+                                  {ev.type}
                                 </td>
                               )
                             })}
@@ -595,7 +593,7 @@ youtil.kr/tools/life/zodiac (재미용 도구)`
                     </table>
                   </div>
                   <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-                    ⚠️ 가족 궁합은 재미용. 실제 가족 관계는 함께 보낸 시간·이해·사랑으로 결정됩니다.
+                    가족 궁합은 재미용. 실제 가족 관계는 함께 보낸 시간·이해·사랑으로 결정됩니다.
                   </p>
                 </div>
               )}

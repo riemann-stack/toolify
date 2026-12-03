@@ -25,32 +25,31 @@ export const SAFE_SPEEDS: SpeedOption[] = [
   { id: 'very-slow',  name: '매우 천천히', percentPerWeek: 0.3, desc: '체중의 0.3%/주 · 가장 안전 · 근육 유지 ★★★', stars: 3, severity: 'safe',    color: 'var(--emerald-600)' },
   { id: 'slow',       name: '안정 감량',   percentPerWeek: 0.5, desc: '체중의 0.5%/주 · 권장 표준 ★★★',           stars: 3, severity: 'safe',    color: 'var(--emerald-600)' },
   { id: 'normal',     name: '보통 감량',   percentPerWeek: 0.7, desc: '체중의 0.7%/주 · 활동량 충분 시',          stars: 2, severity: 'caution', color: 'var(--yellow-700)' },
-  { id: 'fast',       name: '적극 감량',   percentPerWeek: 1.0, desc: '체중의 1.0%/주 · 단기만 권장 ⚠️',         stars: 1, severity: 'warning', color: 'var(--orange-600)' },
-  { id: 'aggressive', name: '매우 빠른',   percentPerWeek: 1.5, desc: '체중의 1.5%/주 · 의료 감독 시만 ⚠️⚠️',    stars: 0, severity: 'danger',  color: 'var(--red-600)' },
+  { id: 'fast',       name: '적극 감량',   percentPerWeek: 1.0, desc: '체중의 1.0%/주 · 단기만 권장',         stars: 1, severity: 'warning', color: 'var(--orange-600)' },
+  { id: 'aggressive', name: '매우 빠른',   percentPerWeek: 1.5, desc: '체중의 1.5%/주 · 의료 감독 시만',    stars: 0, severity: 'danger',  color: 'var(--red-600)' },
 ]
 
 /* ─── 운동 — METs 기반 ─── */
 export interface ExerciseInfo {
   id: string
   name: string
-  icon: string
   met: number
 }
 
 // METs 표준값 (Compendium of Physical Activities 참고)
 export const EXERCISES: ExerciseInfo[] = [
-  { id: 'walking',        name: '걷기 (4km/h)',        icon: '🚶', met: 3.5 },
-  { id: 'fast-walk',      name: '빠른 걷기 (6km/h)',    icon: '🚶‍♂️', met: 5.0 },
-  { id: 'jogging',        name: '조깅 (8km/h)',        icon: '🏃', met: 8.0 },
-  { id: 'running-10',     name: '러닝 (10km/h)',       icon: '🏃‍♂️', met: 10.0 },
-  { id: 'running-12',     name: '빠른 러닝 (12km/h)',  icon: '💨', met: 11.5 },
-  { id: 'cycling-easy',   name: '자전거 (느린)',       icon: '🚲', met: 6.0 },
-  { id: 'cycling-fast',   name: '자전거 (빠른)',       icon: '🚴', met: 8.5 },
-  { id: 'swimming',       name: '수영 (자유형)',       icon: '🏊', met: 8.0 },
-  { id: 'weight-lifting', name: '근력운동',           icon: '🏋️', met: 4.0 },
-  { id: 'hiking',         name: '등산',               icon: '⛰️', met: 7.0 },
-  { id: 'yoga',           name: '요가',               icon: '🧘', met: 3.0 },
-  { id: 'hiit',           name: 'HIIT',               icon: '⚡', met: 10.5 },
+  { id: 'walking',        name: '걷기 (4km/h)',        met: 3.5 },
+  { id: 'fast-walk',      name: '빠른 걷기 (6km/h)',    met: 5.0 },
+  { id: 'jogging',        name: '조깅 (8km/h)',        met: 8.0 },
+  { id: 'running-10',     name: '러닝 (10km/h)',       met: 10.0 },
+  { id: 'running-12',     name: '빠른 러닝 (12km/h)',  met: 11.5 },
+  { id: 'cycling-easy',   name: '자전거 (느린)',       met: 6.0 },
+  { id: 'cycling-fast',   name: '자전거 (빠른)',       met: 8.5 },
+  { id: 'swimming',       name: '수영 (자유형)',       met: 8.0 },
+  { id: 'weight-lifting', name: '근력운동',           met: 4.0 },
+  { id: 'hiking',         name: '등산',               met: 7.0 },
+  { id: 'yoga',           name: '요가',               met: 3.0 },
+  { id: 'hiit',           name: 'HIIT',               met: 10.5 },
 ]
 
 /* METs 공식: kcal/h = METs × 체중(kg) × 1.05 */

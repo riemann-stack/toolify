@@ -246,7 +246,7 @@ export default function CarTaxClient() {
           </div>
         </div>
         <p className={s.fieldHint}>
-          💡 한국 평균 휘발유 12km/L · 디젤 14km/L · 하이브리드 18km/L. 전기차는 유류세 면제.
+          한국 평균 휘발유 12km/L · 디젤 14km/L · 하이브리드 18km/L. 전기차는 유류세 면제.
         </p>
       </div>
 
@@ -273,7 +273,7 @@ export default function CarTaxClient() {
         <div className={s.toggleRow}>
           <label className={s.toggleLabel}>
             <input type="checkbox" checked={prepay} onChange={e => setPrepay(e.target.checked)} />
-            <span>🗓️ 자동차세 1월 연납 할인 적용 (약 4.6% ↓)</span>
+            <span>자동차세 1월 연납 할인 적용 (약 4.6% ↓)</span>
           </label>
         </div>
 

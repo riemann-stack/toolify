@@ -417,13 +417,12 @@ export default function UnitPricePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/dutch',         emoji: '🍻', name: '더치페이 계산기',   desc: '공동구매 정산' },
-              { href: '/tools/cooking/substitute', emoji: '🔁', name: '식재료 대체 비율',   desc: '대체 음식·양 변환' },
-              { href: '/tools/unit/converter',     emoji: '⚖️', name: '단위 변환기',         desc: '길이·무게·부피 등 변환' },
-              { href: '/tools/finance/vat',        emoji: '🧾', name: '부가세 계산기',       desc: '공급가액 분리 계산' },
+              { href: '/tools/life/dutch',         name: '더치페이 계산기',   desc: '공동구매 정산' },
+              { href: '/tools/cooking/substitute', name: '식재료 대체 비율',   desc: '대체 음식·양 변환' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',         desc: '길이·무게·부피 등 변환' },
+              { href: '/tools/finance/vat',        name: '부가세 계산기',       desc: '공급가액 분리 계산' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '22px' }}>{t.emoji}</span>
                 <div>
                   <p style={{ fontSize: '14px', fontWeight: 500, marginBottom: '2px' }}>{t.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</p>

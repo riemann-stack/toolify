@@ -144,7 +144,7 @@ export default function ScrewClient() {
           { href: '/tools/interior/room-area', label: '방 면적 계산' }
         ]}
       >
-        본 도구는 KS·DIN·ISO·JIS 표준 사이즈 기준의 일반 가이드이며, 실제 호환성은 ±0.1~0.5mm 차이가 날 수 있습니다. <strong>특정 브랜드·공구 추천, 정확한 토크값, 인장·전단강도는 보장하지 않으며 항공·자동차 등 정밀 산업에는 적용하지 마세요.</strong> ⚠️ 드릴 작업 시 보안경을 쓰고, 회전하는 드릴에는 면장갑처럼 말려 들어갈 수 있는 장갑을 끼지 마세요. 스테인리스·알루미늄은 절삭유를 사용하세요. 응급 시 119.
+        본 도구는 KS·DIN·ISO·JIS 표준 사이즈 기준의 일반 가이드이며, 실제 호환성은 ±0.1~0.5mm 차이가 날 수 있습니다. <strong>특정 브랜드·공구 추천, 정확한 토크값, 인장·전단강도는 보장하지 않으며 항공·자동차 등 정밀 산업에는 적용하지 마세요.</strong> 드릴 작업 시 보안경을 쓰고, 회전하는 드릴에는 면장갑처럼 말려 들어갈 수 있는 장갑을 끼지 마세요. 스테인리스·알루미늄은 절삭유를 사용하세요. 응급 시 119.
       </Disclaimer>
 
       {/* 탭 */}
@@ -166,7 +166,6 @@ export default function ScrewClient() {
                 <button key={sys.key} type="button" aria-pressed={system === sys.key}
                   className={`${s.systemBtn} ${system === sys.key ? s.systemBtnActive : ''}`}
                   onClick={() => setSystem(sys.key)}>
-                  <span className={s.systemEmoji} aria-hidden="true">{sys.emoji}</span>
                   <span className={s.systemLabel}>{sys.label}</span>
                   <span className={s.systemDesc}>{sys.desc}</span>
                 </button>
@@ -316,7 +315,6 @@ export default function ScrewClient() {
                   <button key={m.key} type="button" aria-pressed={material === m.key}
                     className={`${s.materialBtn} ${material === m.key ? s.materialBtnActive : ''}`}
                     onClick={() => setMaterial(m.key)}>
-                    <span className={s.materialEmoji} aria-hidden="true">{m.emoji}</span>
                     <span className={s.materialLabel}>{m.label}</span>
                     <span className={s.materialNote}>{m.note}</span>
                   </button>
@@ -414,11 +412,11 @@ export default function ScrewClient() {
                 </table>
                 {metricTorque && (
                   <p className={s.noteSmall}>
-                    ⚠️ 토크값은 <strong>8.8 등급</strong> 일반 참고. 정확한 토크는 제조사 사양·기계 매뉴얼 확인.
+                    토크값은 <strong>8.8 등급</strong> 일반 참고. 정확한 토크는 제조사 사양·기계 매뉴얼 확인.
                   </p>
                 )}
                 <p className={s.noteSmall}>
-                  🔧 스패너 치수는 구 DIN·KS 부속서 기준이며, 현행 ISO 볼트는 M10·M12·M14가 한 치수 작습니다. 규격별 머리 크기 차이, 머리 모양별 알렌 사이즈, 강도등급별 토크는{' '}
+                  스패너 치수는 구 DIN·KS 부속서 기준이며, 현행 ISO 볼트는 M10·M12·M14가 한 치수 작습니다. 규격별 머리 크기 차이, 머리 모양별 알렌 사이즈, 강도등급별 토크는{' '}
                   <button type="button" className={s.inlineLink} onClick={() => openBolt(metricDiameter)}>볼트·스패너 탭</button>에서 자세히 확인하세요.
                 </p>
               </div>
@@ -486,7 +484,7 @@ export default function ScrewClient() {
                   </tbody>
                 </table>
                 <p className={s.noteSmall}>
-                  ⚠️ 파이프 나사는 <strong>테이퍼(taper)</strong> 형태 — 끼워질수록 조여짐. 누수 방지에 시일제(테플론 테이프) 권장.
+                  파이프 나사는 <strong>테이퍼(taper)</strong> 형태 — 끼워질수록 조여짐. 누수 방지에 시일제(테플론 테이프) 권장.
                 </p>
               </div>
             </>
@@ -510,7 +508,7 @@ export default function ScrewClient() {
                   </p>
                   <p className={s.heroSub}>
                     {system === 'wood'
-                      ? `${woodHardness === 'hard' ? '경질목' : '연질목'} 기준 (외경의 약 ${woodPilotRatio}%)${woodOutOfRange ? ` · ⚠️ ${woodSpec.diameter}mm 기준 근사` : ''}`
+                      ? `${woodHardness === 'hard' ? '경질목' : '연질목'} 기준 (외경의 약 ${woodPilotRatio}%)${woodOutOfRange ? ` · ${woodSpec.diameter}mm 기준 근사` : ''}`
                       : '석고보드는 직접 박기 가능 (드라이버 직결)'}
                   </p>
                 </div>
@@ -538,7 +536,7 @@ export default function ScrewClient() {
                     </tbody>
                   </table>
                   <p className={s.noteSmall}>
-                    💡 두께가 얇은 합판·MDF는 파일럿홀 필수 (균열 방지). 두꺼운 무늬목은 파일럿 + 카운터싱크 권장.
+                    두께가 얇은 합판·MDF는 파일럿홀 필수 (균열 방지). 두꺼운 무늬목은 파일럿 + 카운터싱크 권장.
                   </p>
                 </div>
               )}
@@ -555,8 +553,8 @@ export default function ScrewClient() {
                     </tbody>
                   </table>
                   <p className={s.noteSmall}>
-                    💡 석고보드를 목상(각재)·경량철골에 고정하는 용도입니다. 보드만으로는 나사가 거의 버티지 못하니 뒤의 목상·스터드까지 박히는 길이를 고르세요. 콘크리트는 칼블록 + 콘크리트 앵커 사용.
-                    <br />⚠️ 선반·거울·TV 등 <strong>하중물은 석고피스만으로 부족</strong> — 토글 앵커 또는 스터드(목상) 위에 고정하세요.
+                    석고보드를 목상(각재)·경량철골에 고정하는 용도입니다. 보드만으로는 나사가 거의 버티지 못하니 뒤의 목상·스터드까지 박히는 길이를 고르세요. 콘크리트는 칼블록 + 콘크리트 앵커 사용.
+                    <br />선반·거울·TV 등 <strong>하중물은 석고피스만으로 부족</strong> — 토글 앵커 또는 스터드(목상) 위에 고정하세요.
                   </p>
                 </div>
               )}
@@ -565,7 +563,7 @@ export default function ScrewClient() {
 
           {/* 면책 — 안전 */}
           <div className={s.warnCard}>
-            <strong>⚠️ 안전 주의</strong>
+            <strong>안전 주의</strong>
             <p>
               드릴 작업 시 보안경 필수 — 회전하는 드릴에 면장갑·헐거운 장갑은 말려 들어가므로 금지. 절삭유 사용 (특히 스테인리스·알루미늄). 본 도구는 일반 가이드 — 정확한 호환성은 실측 권장. 항공·자동차 등 정밀 산업은 표준 인증서 확인.
             </p>
@@ -797,7 +795,7 @@ export default function ScrewClient() {
               </table>
             </div>
             <p className={s.noteSmall}>
-              💡 두께가 얇은 합판·MDF는 파일럿홀 필수 (균열 방지). 카운터싱크는 직경의 1.8배 권장.
+              두께가 얇은 합판·MDF는 파일럿홀 필수 (균열 방지). 카운터싱크는 직경의 1.8배 권장.
             </p>
           </div>
         </>

@@ -71,7 +71,7 @@ const FAQ_LD = [
               },
               {
                 q: 'ISA·연금저축 같은 절세 계좌가 진짜 효과 있나요?',
-                a: `네, 장기일수록 효과 큼. 같은 30년 / 4.5% / 월 적립 30만 가정 — 일반(${GEN_PCT}%): 누적 세금 약 2,772만, ISA(9.9%): 약 1,584만, 연금저축·IRP(5.5%): 약 990만 + 세액공제 30년 누적 약 1,780만(연 360만 × 16.5%). 연금저축·IRP는 매년 납입액의 16.5%를 세액공제(총급여 5,500만 이하)받아, 연금저축 한도 600만원을 채우면 연 99만원, 30년이면 약 2,970만원을 돌려받습니다. ⚠️ ISA·연금저축은 의무 기간이 있으므로 본인 자금 흐름 고려 후 선택.`,
+                a: `네, 장기일수록 효과 큼. 같은 30년 / 4.5% / 월 적립 30만 가정 — 일반(${GEN_PCT}%): 누적 세금 약 2,772만, ISA(9.9%): 약 1,584만, 연금저축·IRP(5.5%): 약 990만 + 세액공제 30년 누적 약 1,780만(연 360만 × 16.5%). 연금저축·IRP는 매년 납입액의 16.5%를 세액공제(총급여 5,500만 이하)받아, 연금저축 한도 600만원을 채우면 연 99만원, 30년이면 약 2,970만원을 돌려받습니다. ISA·연금저축은 의무 기간이 있으므로 본인 자금 흐름 고려 후 선택.`,
               },
               {
                 q: '미국 배당 ETF는 환율 변동을 어떻게 고려해야 하나요?',
@@ -164,9 +164,9 @@ export default function DividendPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '16px' }}>
             {[
-              { t: '🇰🇷 국내 주식', c: '#0EA5E9', r: `${GEN_PCT}%`, d: `배당소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%. 증권사가 원천징수 후 입금.` },
-              { t: '🇺🇸 해외 ETF', c: '#0891B2', r: '15.0%', d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
-              { t: '📊 종합과세', c: '#EA580C', r: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, d: `연간 금융소득 ${THRESHOLD_MAN}원 초과 시 다른 소득과 합산. 과표 구간별 누진세율.` },
+              { t: '국내 주식', c: '#0EA5E9', r: `${GEN_PCT}%`, d: `배당소득세 ${WH_PCT}% + 지방소득세 ${LOCAL_PCT}%. 증권사가 원천징수 후 입금.` },
+              { t: '해외 ETF', c: '#0891B2', r: '15.0%', d: `미국 배당의 경우 조세조약으로 현지 원천징수. 추가 국내 과세 없음(${THRESHOLD_MAN}원 이하).` },
+              { t: '종합과세', c: '#EA580C', r: `${BOTTOM_BRACKET_PCT}~${TOP_BRACKET_PCT}%`, d: `연간 금융소득 ${THRESHOLD_MAN}원 초과 시 다른 소득과 합산. 과표 구간별 누진세율.` },
             ].map((z, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${z.c}44`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: '13px', color: z.c, fontWeight: 700, marginBottom: '4px' }}>{z.t}</p>
@@ -219,7 +219,7 @@ export default function DividendPage() {
         {/* ── 4. 고배당 함정 (기존 SEO 보존) ── */}
         <div>
           <h2 className="g-h2">
-            ⚠️ 고배당 함정 주의 안내
+            고배당 함정 주의 안내
           </h2>
           <div style={{ background: 'rgba(220,38,38,0.05)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: 'var(--radius-m)', padding: '14px 18px', marginBottom: '14px' }}>
             <p style={{ fontSize: '13px', color: '#EA580C', fontWeight: 700, marginBottom: '6px' }}>수익률 경고 구간</p>
@@ -241,7 +241,7 @@ export default function DividendPage() {
             ))}
           </div>
           <div style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '10px', padding: '14px 18px' }}>
-            <p style={{ fontSize: '13px', color: '#059669', fontWeight: 700, marginBottom: '6px' }}>✅ 안전한 고배당 기준</p>
+            <p style={{ fontSize: '13px', color: '#059669', fontWeight: 700, marginBottom: '6px' }}>✓ 안전한 고배당 기준</p>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
               배당수익률 <strong>4~6%</strong> · 배당성향 <strong>50~70%</strong> · <strong>10년 이상</strong> 배당 유지 기록
             </p>
@@ -296,7 +296,7 @@ export default function DividendPage() {
         {/* ── 6. 월 적립 역산 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            🎯 월 적립 역산 — &ldquo;월배당 100만 만들려면 월 얼마?&rdquo;
+            월 적립 역산 — &ldquo;월배당 100만 만들려면 월 얼마?&rdquo;
           </h2>
           <p className="g-p">
             「월 적립 역산」 탭은 목표 월배당 + 기간 + 시드 + 배당 재투자 가정을 받아 <strong style={{ color: '#A16207' }}>이진 탐색</strong>으로 필요 월 적립액을 계산하고,
@@ -314,13 +314,13 @@ export default function DividendPage() {
               </thead>
               <tbody>
                 {[
-                  ['5년 / 4.5%',  '월 약 423만',   '🔴 비현실적'],
-                  ['10년 / 4.5%', '월 약 173만',   '🟡 도전적'],
-                  ['15년 / 4.5%', '월 약 93만',    '🟡 도전적'],
-                  ['20년 / 4.5%', '월 약 55만',    '🔵 합리적'],
-                  ['30년 / 4.5%', '월 약 21만',    '🟢 매우 합리적'],
-                  ['30년 / 6%',   '월 약 9만',     '🟢 매우 합리적'],
-                  ['30년 / 7%',   '월 약 4만',     '🟢 매우 합리적'],
+                  ['5년 / 4.5%',  '월 약 423만',   '비현실적'],
+                  ['10년 / 4.5%', '월 약 173만',   '도전적'],
+                  ['15년 / 4.5%', '월 약 93만',    '도전적'],
+                  ['20년 / 4.5%', '월 약 55만',    '합리적'],
+                  ['30년 / 4.5%', '월 약 21만',    '매우 합리적'],
+                  ['30년 / 6%',   '월 약 9만',     '매우 합리적'],
+                  ['30년 / 7%',   '월 약 4만',     '매우 합리적'],
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{row[0]}</td>
@@ -339,7 +339,7 @@ export default function DividendPage() {
         {/* ── 7. 배당 포트폴리오 구성 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            📊 배당 포트폴리오 구성 가이드
+            배당 포트폴리오 구성 가이드
           </h2>
           <p className="g-p">
             본 도구의 「포트폴리오」 탭은 자산별 투자금·수익률·배당 주기를 입력하면 종합 가중평균 + 월별 현금흐름 + 환율 영향을 자동 계산합니다.
@@ -359,7 +359,7 @@ export default function DividendPage() {
                 {[
                   ['국내 배당주 (KT&G·SK텔레콤 등)', '5,000만', '4.0%', '분기'],
                   ['미국 ETF (SCHD·VIG)',          '5,000만', '3.5%', '분기'],
-                  ['월배당 ETF (JEPI 등)',          '3,000만', '7.0%', '월',   '⚠ 변동성'],
+                  ['월배당 ETF (JEPI 등)',          '3,000만', '7.0%', '월',   '변동성'],
                   ['한국 리츠 (제이알·맵스)',       '2,000만', '6.0%', '분기'],
                 ].map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
@@ -381,7 +381,7 @@ export default function DividendPage() {
         {/* ── 8. 월별 현금흐름 — 분기 배당의 함정 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            📅 월별 현금흐름 — 분기 배당의 함정
+            월별 현금흐름 — 분기 배당의 함정
           </h2>
           <p className="g-p">
             한국·미국 분기 배당주 대부분이 <strong style={{ color: 'var(--text)' }}>3·6·9·12월</strong>에 집중 지급되어,
@@ -390,7 +390,7 @@ export default function DividendPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(234,88,12,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#EA580C', fontWeight: 700, marginBottom: 6 }}>⚠️ 분기 배당 위주 단점</p>
+              <p style={{ fontSize: 13, color: '#EA580C', fontWeight: 700, marginBottom: 6 }}>분기 배당 위주 단점</p>
               <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>3·6·9·12월에 배당 집중</li>
                 <li>나머지 8개월은 거의 0</li>
@@ -398,7 +398,7 @@ export default function DividendPage() {
               </ul>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(16,185,129,0.30)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 6 }}>✅ 월별 격차 줄이기</p>
+              <p style={{ fontSize: 13, color: '#059669', fontWeight: 700, marginBottom: 6 }}>✓ 월별 격차 줄이기</p>
               <ul style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
                 <li>월배당 ETF 비중 ↑ (변동성 주의)</li>
                 <li>시기 다른 분기 ETF 분산 (1·4·7·10 vs 3·6·9·12)</li>
@@ -411,7 +411,7 @@ export default function DividendPage() {
         {/* ── 9. 종합과세 회피 전략 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            🛡️ 금융소득 종합과세 회피 전략
+            금융소득 종합과세 회피 전략
           </h2>
           <p className="g-p">
             금융소득(이자+배당) 합계가 연 <strong style={{ color: 'var(--text)' }}>{THRESHOLD_MAN}원 초과</strong> 시 종합과세 누진세 (최대 {TOP_BRACKET_PCT}%)로 전환됩니다.
@@ -440,7 +440,7 @@ export default function DividendPage() {
         {/* ── 10. 환율 변동 영향 (NEW) ── */}
         <div>
           <h2 className="g-h2">
-            💱 환율 변동 영향 — 미국 ETF (서학개미)
+            환율 변동 영향 — 미국 ETF (서학개미)
           </h2>
           <p className="g-p">
             USD/KRW 변동 ±10% → 원화 배당 ±10%. 장기 평균은 1,200~1,400 변동.
@@ -519,19 +519,18 @@ export default function DividendPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/compound', icon: '📈', name: '복리 계산기',          desc: '배당 재투자 시뮬레이션 — ISA·연금 절세 비교' },
-              { href: '/tools/finance/salary',   icon: '💰', name: '연봉 실수령액 계산기', desc: '월 투자 여력 파악' },
-              { href: '/tools/finance/loan',     icon: '💳', name: '대출이자 계산기',       desc: '대출 vs 투자 비교' },
-              { href: '/tools/finance/stock',    icon: '📉', name: '주식 물타기 계산기',   desc: '배당주 추가 매수 시 평단 관리' },
-              { href: '/tools/finance/vat',      icon: '🧾', name: '부가세 계산기',        desc: '사업소득 + 배당소득 종합' },
-              { href: '/tools/finance/real-estate', icon: '🏘️', name: '부동산 투자 수익률', desc: '월세 vs 배당 비교' },
+              { href: '/tools/finance/compound', name: '복리 계산기',          desc: '배당 재투자 시뮬레이션 — ISA·연금 절세 비교' },
+              { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '월 투자 여력 파악' },
+              { href: '/tools/finance/loan',     name: '대출이자 계산기',       desc: '대출 vs 투자 비교' },
+              { href: '/tools/finance/stock',    name: '주식 물타기 계산기',   desc: '배당주 추가 매수 시 평단 관리' },
+              { href: '/tools/finance/vat',      name: '부가세 계산기',        desc: '사업소득 + 배당소득 종합' },
+              { href: '/tools/finance/real-estate', name: '부동산 투자 수익률', desc: '월세 vs 배당 비교' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

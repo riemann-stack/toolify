@@ -391,13 +391,12 @@ export default function DsrPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
-              { href: '/tools/finance/loan', icon: '💳', name: '대출이자 계산기', desc: '원리금균등·원금균등 월 상환액' },
-              { href: '/tools/finance/rent-jeonse', icon: '🏠', name: '월세·전세 비교', desc: '전세대출 vs 월세 손익분기' },
-              { href: '/tools/finance/housing-score', icon: '🏠', name: '청약 가점 계산기', desc: '84점 만점 가점 자동 계산' },
-              { href: '/tools/finance/real-estate', icon: '🏘️', name: '부동산 수익률 계산기', desc: '레버리지 반영 자기자본 수익률' },
+              { href: '/tools/finance/loan', name: '대출이자 계산기', desc: '원리금균등·원금균등 월 상환액' },
+              { href: '/tools/finance/rent-jeonse', name: '월세·전세 비교', desc: '전세대출 vs 월세 손익분기' },
+              { href: '/tools/finance/housing-score', name: '청약 가점 계산기', desc: '84점 만점 가점 자동 계산' },
+              { href: '/tools/finance/real-estate', name: '부동산 수익률 계산기', desc: '레버리지 반영 자기자본 수익률' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{ ...card, display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-                <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
                   <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

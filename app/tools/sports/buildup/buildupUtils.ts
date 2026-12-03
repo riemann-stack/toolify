@@ -323,7 +323,7 @@ export interface Preset {
 export const PRESETS: Preset[] = [
   {
     id: 'recovery-5km',
-    name: '🌱 회복 후 5km 가벼운 자극',
+    name: '회복 후 5km 가벼운 자극',
     category: '회복',
     totalKm: 5, profile: 'sprint-finish', splitMode: 'equal-5',
     startFromE: 30, endFromIntensity: 'M',
@@ -333,7 +333,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'tempo-8km',
-    name: '⚡ 평일 8km 자극주',
+    name: '평일 8km 자극주',
     category: '평일',
     totalKm: 8, profile: 'back-loaded', splitMode: 'equal-4',
     startFromE: 0, endFromIntensity: 'T',
@@ -343,7 +343,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'standard-10km',
-    name: '🎯 10km 대비 표준 빌드업',
+    name: '10km 대비 표준 빌드업',
     category: '10K',
     totalKm: 10, profile: 'linear', splitMode: 'equal-5',
     startFromE: 30, endFromIntensity: 'T',
@@ -353,7 +353,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'half-prep-14km',
-    name: '🏃 하프 대비 14km 빌드업',
+    name: '하프 대비 14km 빌드업',
     category: '하프',
     totalKm: 14, profile: 'race-pace-ladder', splitMode: 'equal-4',
     startFromE: 0, endFromIntensity: 'T',
@@ -363,7 +363,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'half-prep-16km',
-    name: '🏃 하프 대비 16km (M+HM)',
+    name: '하프 대비 16km (M+HM)',
     category: '하프',
     totalKm: 16, profile: 'back-loaded', splitMode: 'equal-4',
     startFromE: 30, endFromIntensity: 'T',
@@ -373,7 +373,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'marathon-prep-20km',
-    name: '💪 풀 대비 20km 빌드업',
+    name: '풀 대비 20km 빌드업',
     category: '풀',
     totalKm: 20, profile: 'back-loaded', splitMode: 'equal-4',
     startFromE: 30, endFromIntensity: 'M',
@@ -383,7 +383,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'marathon-prep-25km',
-    name: '💪 풀 대비 25km 빌드업',
+    name: '풀 대비 25km 빌드업',
     category: '풀',
     totalKm: 25, profile: 'back-loaded', splitMode: 'equal-5',
     startFromE: 30, endFromIntensity: 'M',
@@ -393,7 +393,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'speed-endurance-6km',
-    name: '🚀 스피드 지구력 6km',
+    name: '스피드 지구력 6km',
     category: '스피드',
     totalKm: 6, profile: 'linear', splitMode: 'equal-6',
     startFromE: 0, endFromIntensity: 'I',
@@ -403,7 +403,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'easy-3km',
-    name: '🌿 입문자 3km 빌드업',
+    name: '입문자 3km 빌드업',
     category: '회복',
     totalKm: 3, profile: 'linear', splitMode: 'equal-3',
     startFromE: 60, endFromIntensity: 'E',
@@ -413,7 +413,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'half-warmup-10km',
-    name: '🔥 하프 직전 10km 점화',
+    name: '하프 직전 10km 점화',
     category: '하프',
     totalKm: 10, profile: 'sprint-finish', splitMode: 'equal-5',
     startFromE: 0, endFromIntensity: 'T',
@@ -423,7 +423,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'mar-warmup-12km',
-    name: '🔥 풀 직전 12km 점검',
+    name: '풀 직전 12km 점검',
     category: '풀',
     totalKm: 12, profile: 'race-pace-ladder', splitMode: 'equal-4',
     startFromE: 30, endFromIntensity: 'T',
@@ -433,7 +433,7 @@ export const PRESETS: Preset[] = [
   },
   {
     id: 'recovery-after-race',
-    name: '🌳 대회 후 회복 6km',
+    name: '대회 후 회복 6km',
     category: '회복',
     totalKm: 6, profile: 'sprint-finish', splitMode: 'equal-3',
     startFromE: 60, endFromIntensity: 'E',

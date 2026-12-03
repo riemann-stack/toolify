@@ -82,7 +82,6 @@ export interface HolidayFormatConfig {
 export interface HolidayConfig {
   id: HolidayId
   name: string
-  emoji: string
   description: string
   formats: HolidayFormatConfig
 }
@@ -91,7 +90,6 @@ export interface HolidayConfig {
 const SEOL: HolidayConfig = {
   id: 'seol',
   name: '설날',
-  emoji: '🐲',
   description: '음력 1월 1일. 차례상 + 떡국. 어른께 세배 + 세뱃돈 + 가족 모임',
   formats: {
     formal: {
@@ -181,7 +179,6 @@ const SEOL: HolidayConfig = {
 const CHUSEOK: HolidayConfig = {
   id: 'chuseok',
   name: '추석',
-  emoji: '🌕',
   description: '음력 8월 15일. 차례상 + 송편. 햇과일·햇곡식 차림',
   formats: {
     formal: {
@@ -268,7 +265,6 @@ const CHUSEOK: HolidayConfig = {
 const JESA: HolidayConfig = {
   id: 'jesa',
   name: '제사',
-  emoji: '🕯️',
   description: '기제사·차례. 5열 차림이 정석이며 어동육서·홍동백서·조율이시 원칙',
   formats: {
     formal: {

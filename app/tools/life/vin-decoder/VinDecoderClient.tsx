@@ -165,7 +165,7 @@ export default function VinDecoderClient() {
 
             {r.hasIOQ && (
               <p className={styles.warnBox}>
-                <strong>⚠️ I·O·Q 포함</strong> — 차대번호에는 숫자 1·0과 헷갈리는 <strong>I·O·Q를 쓰지 않습니다</strong>.
+                <strong>I·O·Q 포함</strong> — 차대번호에는 숫자 1·0과 헷갈리는 <strong>I·O·Q를 쓰지 않습니다</strong>.
                 입력을 다시 확인하세요 (입력하신 문자: {r.invalidChars.join(', ')}).
               </p>
             )}
@@ -210,7 +210,6 @@ export default function VinDecoderClient() {
                 <div className={styles.resultList}>
                   {/* WMI */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>📍</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>제조국 · 제조사 (WMI {r.sections.wmi})</span>
                       <span className={styles.resValue}>
@@ -229,7 +228,6 @@ export default function VinDecoderClient() {
                   </div>
                   {/* VDS */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>🔧</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>차종 · 사양 (VDS 4–8)</span>
                       <span className={`${styles.resValue} ${styles.resCode}`}>{r.sections.vds}</span>
@@ -238,7 +236,6 @@ export default function VinDecoderClient() {
                   </div>
                   {/* Check */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>{!r.check.computable ? '➖' : r.check.valid ? '✅' : checkRequired ? '⚠️' : '➖'}</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>체크 디지트 (9번째)</span>
                       <span className={styles.resValue}>
@@ -261,7 +258,6 @@ export default function VinDecoderClient() {
                   </div>
                   {/* Year */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>📅</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>모델 연식 (10번째 · {r.sections.year || '—'})</span>
                       <span className={styles.resValue}>
@@ -278,7 +274,6 @@ export default function VinDecoderClient() {
                   </div>
                   {/* Plant */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>🏭</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>조립 공장 (11번째)</span>
                       <span className={`${styles.resValue} ${styles.resCode}`}>{r.sections.plant || '—'}</span>
@@ -287,7 +282,6 @@ export default function VinDecoderClient() {
                   </div>
                   {/* Serial */}
                   <div className={styles.resRow}>
-                    <span className={styles.resIcon}>🔢</span>
                     <div className={styles.resMain}>
                       <span className={styles.resLabel}>일련번호 (12–17)</span>
                       <span className={`${styles.resValue} ${styles.resCode}`}>{r.sections.serial}</span>

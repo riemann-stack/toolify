@@ -218,16 +218,15 @@ export default function SwimPacePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스↔완주 시간·구간 스플릿' },
-              { href: '/tools/sports/interval-training', icon: '🏃‍♂️', name: '인터벌 훈련 계산기', desc: 'VDOT·인터벌 페이스·훈련 스케줄' },
-              { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량(BMR) 계산기', desc: '운동 하루 칼로리 소비 추정' },
+              { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스↔완주 시간·구간 스플릿' },
+              { href: '/tools/sports/interval-training', name: '인터벌 훈련 계산기', desc: 'VDOT·인터벌 페이스·훈련 스케줄' },
+              { href: '/tools/health/bmr', name: '기초대사량(BMR) 계산기', desc: '운동 하루 칼로리 소비 추정' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

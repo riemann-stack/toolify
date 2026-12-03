@@ -12,16 +12,16 @@ import ResultBand from '@/components/ResultBand'
 /* ─────────────────────────────────────────────────────────
  * 리그 프리셋
  * ───────────────────────────────────────────────────────── */
-const LEAGUES: Array<{ id: string; flag: string; name: string; games: number; isK?: boolean }> = [
-  { id: 'k1',     flag: '🇰🇷', name: 'K리그1',    games: 38, isK: true },
-  { id: 'k2',     flag: '🇰🇷', name: 'K리그2',    games: 32, isK: true },   // 2026: 17팀·34R, 팀당 32경기
-  { id: 'epl',    flag: '🏴',   name: 'EPL',        games: 38 },
-  { id: 'laliga', flag: '🇪🇸', name: '라리가',    games: 38 },
-  { id: 'seria',  flag: '🇮🇹', name: '세리에A',  games: 38 },
-  { id: 'bundes', flag: '🇩🇪', name: '분데스',    games: 34 },
-  { id: 'ligue1', flag: '🇫🇷', name: '리그앙',    games: 34 },
-  { id: 'jleague',flag: '🇯🇵', name: 'J리그',     games: 38 },
-  { id: 'custom', flag: '⚙️',   name: '직접 입력', games: 38 },
+const LEAGUES: Array<{ id: string; name: string; games: number; isK?: boolean }> = [
+  { id: 'k1',     name: 'K리그1',    games: 38, isK: true },
+  { id: 'k2',     name: 'K리그2',    games: 32, isK: true },   // 2026: 17팀·34R, 팀당 32경기
+  { id: 'epl',    name: 'EPL',        games: 38 },
+  { id: 'laliga', name: '라리가',    games: 38 },
+  { id: 'seria',  name: '세리에A',  games: 38 },
+  { id: 'bundes', name: '분데스',    games: 34 },
+  { id: 'ligue1', name: '리그앙',    games: 34 },
+  { id: 'jleague',name: 'J리그',     games: 38 },
+  { id: 'custom', name: '직접 입력', games: 38 },
 ]
 
 /* 리그별 우승 평균 승점 추천 */
@@ -39,11 +39,11 @@ const TARGET_PRESETS_BY_LEAGUE: Record<string, { champ: number; ucl: number; uel
 }
 
 /* 목표 버튼 라벨 — K리그·J리그에는 챔스·유로파가 없으므로 리그별로 분리 */
-const DEFAULT_TARGET_LABELS: [string, string, string, string] = ['🏆 우승 목표', '⭐ 챔스 진출', '✨ 유로파', '🛟 잔류 목표']
+const DEFAULT_TARGET_LABELS: [string, string, string, string] = ['우승 목표', '⭐ 챔스 진출', '유로파', '잔류 목표']
 const TARGET_LABELS_BY_LEAGUE: Record<string, [string, string, string, string]> = {
-  k1:      ['🏆 우승 목표', '⭐ ACL2권(2~3위)', '✨ 파이널A(상위 6)', '🛟 잔류 목표'],
-  k2:      ['🏆 우승(승격)', '⭐ 승격 경쟁권', '✨ 중위권', '🛟 하위권 탈출'],
-  jleague: ['🏆 우승 목표', '⭐ ACL권', '✨ 상위권', '🛟 잔류 목표'],
+  k1:      ['우승 목표', '⭐ ACL2권(2~3위)', '파이널A(상위 6)', '잔류 목표'],
+  k2:      ['우승(승격)', '⭐ 승격 경쟁권', '중위권', '하위권 탈출'],
+  jleague: ['우승 목표', '⭐ ACL권', '상위권', '잔류 목표'],
 }
 
 /* 승점 동률 시 순위 기준 — K리그는 다득점 우선(2016~), 라리가·세리에A는 상대전적 우선, 그 외는 득실차 우선 */
@@ -198,12 +198,12 @@ export default function SeasonTab() {
 
   /* 가능성 라벨 + 색상 */
   const feasibility = useMemo(() => {
-    if (targetAnalysis.status === 'achieved') return { label: '✅ 이미 달성', cls: styles.fbEasy }
-    if (targetAnalysis.status === 'impossible') return { label: '❌ 수학적 불가능', cls: styles.fbImpossible }
+    if (targetAnalysis.status === 'achieved') return { label: '✓ 이미 달성', cls: styles.fbEasy }
+    if (targetAnalysis.status === 'impossible') return { label: '✕ 수학적 불가능', cls: styles.fbImpossible }
     const r = targetAnalysis.ratio
-    if (r <= 50) return { label: '✅ 매우 가능', cls: styles.fbEasy }
-    if (r <= 80) return { label: '🔶 도전적',     cls: styles.fbMid }
-    return { label: '🚨 매우 어려움', cls: styles.fbHard }
+    if (r <= 50) return { label: '✓ 매우 가능', cls: styles.fbEasy }
+    if (r <= 80) return { label: '도전적',     cls: styles.fbMid }
+    return { label: '매우 어려움', cls: styles.fbHard }
   }, [targetAnalysis])
 
   /* 시나리오 조합 (적은 승수 우선 5개) */
@@ -359,7 +359,7 @@ export default function SeasonTab() {
               className={`${styles.leagueBtn} ${l.isK ? styles.leagueK : ''} ${leagueId === l.id ? styles.leagueActive : ''}`}
               onClick={() => selectLeague(l.id)}
             >
-              <span className={styles.flag}>{l.flag}</span>{l.name}
+              {l.name}
               {l.id !== 'custom' && <small>{l.games}경기</small>}
             </button>
           ))}
@@ -486,7 +486,7 @@ export default function SeasonTab() {
 
         {stats.played > totalGames && (
           <div role="alert" style={{ marginTop: 12, padding: '10px 12px', background: 'color-mix(in srgb, var(--warning) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 'var(--radius-s)', fontSize: 14, color: 'var(--text)', lineHeight: 1.6 }}>
-            ⚠️ 치른 경기 <strong>{stats.played}</strong>경기가 시즌 총 <strong>{totalGames}</strong>경기를 초과합니다. 승·무·패 또는 리그(총 경기 수)를 확인하세요.
+            치른 경기 <strong>{stats.played}</strong>경기가 시즌 총 <strong>{totalGames}</strong>경기를 초과합니다. 승·무·패 또는 리그(총 경기 수)를 확인하세요.
           </div>
         )}
       </div>
@@ -542,15 +542,15 @@ export default function SeasonTab() {
             </p>
             <div className={styles.scenarioGrid}>
               <div className={`${styles.scenarioCard} ${styles.scenarioCons}`}>
-                <p className={styles.scenarioLabel}>🔻 보수적 (-10%)</p>
+                <p className={styles.scenarioLabel}>▼ 보수적 (-10%)</p>
                 <p className={styles.scenarioPts}>{scenarioPoints.cons}</p>
               </div>
               <div className={`${styles.scenarioCard} ${styles.scenarioBase}`}>
-                <p className={styles.scenarioLabel}>✅ 현재 페이스</p>
+                <p className={styles.scenarioLabel}>✓ 현재 페이스</p>
                 <p className={styles.scenarioPts}>{scenarioPoints.base}</p>
               </div>
               <div className={`${styles.scenarioCard} ${styles.scenarioOpt}`}>
-                <p className={styles.scenarioLabel}>🔺 낙관적 (+10%)</p>
+                <p className={styles.scenarioLabel}>▲ 낙관적 (+10%)</p>
                 <p className={styles.scenarioPts}>{scenarioPoints.opt}</p>
               </div>
             </div>
@@ -708,7 +708,7 @@ export default function SeasonTab() {
                 <div style={{ textAlign: 'right' }}>
                   <span className={styles.simHint}>목표 {target}점</span>
                   <p style={{ fontSize: 15, color: simReachedTarget ? 'var(--success)' : 'var(--danger)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>
-                    {simReachedTarget ? `✅ 도달 (+${simPoints - target})` : `❌ 미달 (${simPoints - target})`}
+                    {simReachedTarget ? `✓ 도달 (+${simPoints - target})` : `✕ 미달 (${simPoints - target})`}
                   </p>
                 </div>
               </div>
@@ -826,7 +826,7 @@ export default function SeasonTab() {
             </div>
             <div className={styles.rankList}>
               {projectedRanking.map((r, i) => {
-                const badge = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`
+                const badge = `${i + 1}`
                 const cls   = i === 0 ? styles.rankGold : i === 1 ? styles.rankSilver : i === 2 ? styles.rankBronze : styles.rankOther
                 return (
                   <div key={i} className={`${styles.rankRow} ${r.isOurs ? styles.ourRank : ''}`}>

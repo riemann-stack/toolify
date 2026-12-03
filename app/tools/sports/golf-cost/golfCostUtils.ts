@@ -96,15 +96,15 @@ export function calcMembership(input: MembershipInput): MembershipResult {
   // 색은 시맨틱 토큰(600레벨, 흰 배경 텍스트 AA) — 노란 hex(#FFD93E)는 흰 카드에서 1.4:1로 읽히지 않았음
   if (!isFinite(breakevenYears) || breakevenYears > input.holdingYears * 1.2) {
     recommendation = 'nonmember'
-    recoLabel = '🔴 비회원 권장'
+    recoLabel = '비회원 권장'
     recoColor = 'var(--danger)'
   } else if (breakevenYears < input.holdingYears * 0.5) {
     recommendation = 'member'
-    recoLabel = '🟢 회원 권장'
+    recoLabel = '회원 권장'
     recoColor = 'var(--success)'
   } else {
     recommendation = 'neutral'
-    recoLabel = '🟡 중립 (조건 따라)'
+    recoLabel = '중립 (조건 따라)'
     recoColor = 'var(--warning)'
   }
 

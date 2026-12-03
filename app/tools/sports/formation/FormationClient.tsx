@@ -196,7 +196,7 @@ export default function FormationClient() {
   const copyMarkdown = async () => {
     if (!currentFormation) return
     const lines: string[] = [
-      `## ⚽ ${teamName} — ${currentFormation.name} (${total}인)`,
+      `## ${teamName} — ${currentFormation.name} (${total}인)`,
       '',
     ]
     positions.forEach(pos => {

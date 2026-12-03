@@ -215,7 +215,7 @@ export default function JsonClient() {
         case 'csvFlat':  return jsonToCsv(parsed.data)
       }
     } catch (e) {
-      return '⚠️ 변환 오류: ' + (e as Error).message
+      return '변환 오류: ' + (e as Error).message
     }
     return ''
   }, [parsed, transformMode, indent, yamlDump])
@@ -297,7 +297,7 @@ export default function JsonClient() {
             {input.trim() && !parsed.ok && (
               <>
                 <div className={s.errorBox} style={{ marginTop: 8 }} role="status">
-                  <strong>⚠️ JSON 파싱 오류</strong>
+                  <strong>JSON 파싱 오류</strong>
                   <p>{parsed.error}</p>
                 </div>
                 {/* YAML을 JSON 칸에 붙여 넣은 경우 — YAML ↔ JSON 탭으로 안내 ({·[로 시작하지 않고 'key:'·'- '·'---' 줄이 있으면) */}

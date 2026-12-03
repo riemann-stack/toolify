@@ -21,13 +21,13 @@ type InitialTemp = 'fridge' | 'room' | 'hot'
 type FreezerTemp = 'normal' | 'fast'
 
 // thawFactor: 냉동 탭(얼리기) 계수 / fridgeFactor: 냉장 해동 식품 계수 / microFactor: 전자레인지 900W 기준 분/100g
-const FOODS: { key: FoodKey; icon: string; label: string; thawFactor: number; microFactor: number; fridgeFactor: number; storageMin: number; storageMax: number; tip: string }[] = [
-  { key: 'beef_pork', icon: '🥩', label: '소·돼지고기',   thawFactor: 2.5, microFactor: 1.8, fridgeFactor: 1.0,  storageMin: 3, storageMax: 6,  tip: '공기 최대한 제거·소분 냉동. 해동 후 24시간 내 조리 권장.' },
-  { key: 'chicken',   icon: '🍗', label: '닭·가금류',     thawFactor: 2.0, microFactor: 1.7, fridgeFactor: 0.9,  storageMin: 2, storageMax: 3,  tip: '살모넬라 주의. 해동수 접촉 도구·도마 즉시 세척.' },
-  { key: 'fish',      icon: '🐟', label: '생선·해산물',   thawFactor: 1.5, microFactor: 1.4, fridgeFactor: 0.8,  storageMin: 2, storageMax: 3,  tip: '해동 후 물기 제거. 비브리오 주의로 당일 조리 권장.' },
-  { key: 'vegetable', icon: '🥦', label: '채소·과일',     thawFactor: 1.0, microFactor: 1.0, fridgeFactor: 0.5,  storageMin: 8, storageMax: 12, tip: '블랜칭 후 냉동 시 영양소·색 유지. 해동 없이 바로 조리 가능.' },
-  { key: 'bread',     icon: '🍞', label: '빵·반죽',       thawFactor: 1.8, microFactor: 1.2, fridgeFactor: 0.45, storageMin: 2, storageMax: 3,  tip: '슬라이스 후 냉동하면 필요한 양만 해동 가능.' },
-  { key: 'cooked',    icon: '🍱', label: '조리된 음식',   thawFactor: 1.2, microFactor: 1.5, fridgeFactor: 0.7,  storageMin: 1, storageMax: 3,  tip: '식힌 후 냉동. 해동 후 재가열 시 중심부 75°C에서 1분 이상 확인.' },
+const FOODS: { key: FoodKey; label: string; thawFactor: number; microFactor: number; fridgeFactor: number; storageMin: number; storageMax: number; tip: string }[] = [
+  { key: 'beef_pork', label: '소·돼지고기',   thawFactor: 2.5, microFactor: 1.8, fridgeFactor: 1.0,  storageMin: 3, storageMax: 6,  tip: '공기 최대한 제거·소분 냉동. 해동 후 24시간 내 조리 권장.' },
+  { key: 'chicken',   label: '닭·가금류',     thawFactor: 2.0, microFactor: 1.7, fridgeFactor: 0.9,  storageMin: 2, storageMax: 3,  tip: '살모넬라 주의. 해동수 접촉 도구·도마 즉시 세척.' },
+  { key: 'fish',      label: '생선·해산물',   thawFactor: 1.5, microFactor: 1.4, fridgeFactor: 0.8,  storageMin: 2, storageMax: 3,  tip: '해동 후 물기 제거. 비브리오 주의로 당일 조리 권장.' },
+  { key: 'vegetable', label: '채소·과일',     thawFactor: 1.0, microFactor: 1.0, fridgeFactor: 0.5,  storageMin: 8, storageMax: 12, tip: '블랜칭 후 냉동 시 영양소·색 유지. 해동 없이 바로 조리 가능.' },
+  { key: 'bread',     label: '빵·반죽',       thawFactor: 1.8, microFactor: 1.2, fridgeFactor: 0.45, storageMin: 2, storageMax: 3,  tip: '슬라이스 후 냉동하면 필요한 양만 해동 가능.' },
+  { key: 'cooked',    label: '조리된 음식',   thawFactor: 1.2, microFactor: 1.5, fridgeFactor: 0.7,  storageMin: 1, storageMax: 3,  tip: '식힌 후 냉동. 해동 후 재가열 시 중심부 75°C에서 1분 이상 확인.' },
 ]
 
 // 분 단위로 먼저 반올림한 뒤 시·분으로 나눔 ('1시간 60분' 방지)
@@ -125,10 +125,9 @@ function ThawTab() {
   const microPowerObj = MICROWAVE_POWERS.find(p => p.id === microPower) ?? MICROWAVE_POWERS[0]
   const adjustedMicroMinutes = microMinutes * microPowerObj.factor
 
-  const methods: { key: Method; icon: string; name: string; sub: string; time: { value: string; sub: string }; totalMin: number; safety: { label: string; cls: string }; warning: string; cardCls: string; heroCls: string }[] = [
+  const methods: { key: Method; name: string; sub: string; time: { value: string; sub: string }; totalMin: number; safety: { label: string; cls: string }; warning: string; cardCls: string; heroCls: string }[] = [
     {
       key: 'fridge',
-      icon: '🧊',
       name: '냉장 해동 (4°C)',
       sub: '가장 안전한 방법',
       time: formatHours(fridgeHours),
@@ -140,7 +139,6 @@ function ThawTab() {
     },
     {
       key: 'water',
-      icon: '💧',
       name: '흐르는 물 해동',
       sub: '15~20°C 물 · 밀봉 필수',
       time: formatHours(waterHours),
@@ -152,7 +150,6 @@ function ThawTab() {
     },
     {
       key: 'room',
-      icon: '🌡️',
       name: '실온 해동',
       sub: '비권장 · 위험 온도대',
       time: formatHours(roomHours),
@@ -164,7 +161,6 @@ function ThawTab() {
     },
     {
       key: 'micro',
-      icon: '⚡',
       name: '전자레인지 해동',
       sub: '가장 빠르지만 즉시 조리',
       time: formatMinutes(adjustedMicroMinutes),
@@ -181,7 +177,7 @@ function ThawTab() {
   const copyResult = async () => {
     const text = [
       `냉동·해동 시간 계산 결과`,
-      `식품: ${f.label} (${f.icon})`,
+      `식품: ${f.label} ()`,
       `두께 ${t}cm · 무게 ${w}g · ${frozen === 'full' ? '완전냉동' : '부분냉동'}`,
       ``,
       `■ 해동 방법 비교`,
@@ -257,7 +253,6 @@ function ThawTab() {
               setWeight(String(p.weightG))
               setThickness(String(p.thicknessCm))
             }}>
-              <span className={s.presetBtnEmoji}>{p.emoji}</span>
               <div className={s.presetBtnName}>{p.name}</div>
               <div className={s.presetBtnSpec}>{p.weightG}g · {p.thicknessCm}cm</div>
             </button>
@@ -275,7 +270,6 @@ function ThawTab() {
               className={`${s.foodBtn} ${food === item.key ? s.foodActive : ''}`}
               onClick={() => setFood(item.key)}
             >
-              <span className={s.foodBtnIcon}>{item.icon}</span>
               <span className={s.foodBtnText}>{item.label}</span>
             </button>
           ))}
@@ -379,7 +373,7 @@ function ThawTab() {
               >
                 <div className={s.methodHead}>
                   <div>
-                    <div className={s.methodName}><span style={{ marginRight: '6px' }}>{m.icon}</span>{m.name}</div>
+                    <div className={s.methodName}>{m.name}</div>
                     <div className={s.methodSub}>{m.sub}</div>
                   </div>
                   <span className={`${s.safetyBadge} ${m.safety.cls}`}>{m.safety.label}</span>
@@ -402,7 +396,7 @@ function ThawTab() {
             <div className={s.heroTop}>
               <div>
                 <div className={s.heroLabel}>선택한 방법</div>
-                <div className={s.heroMethod}>{selected.icon} {selected.name}</div>
+                <div className={s.heroMethod}>{selected.name}</div>
               </div>
               <span className={`${s.safetyBadge} ${selected.safety.cls}`}>{selected.safety.label}</span>
             </div>
@@ -446,7 +440,7 @@ function ThawTab() {
           <div className={s.riskFactorList}>
             {risk.factors.map((f2, i) => (
               <div key={i} className={s.riskFactorRow}>
-                <span className={s.riskFactorIcon}>{f2.icon}</span>
+                <span className={`${s.riskDot} ${s[`riskDot_${f2.level}`]}`} aria-hidden="true" />
                 <span className={s.riskFactorLabel}><strong>{f2.label}</strong>{f2.status}</span>
               </div>
             ))}
@@ -457,7 +451,7 @@ function ThawTab() {
 
       {/* 식품별 안전 ── */}
       <div className={s.infoBox}>
-        <strong>{f.icon} {f.label} 맞춤 팁</strong><br/>
+        <strong>{f.label} 맞춤 팁</strong><br/>
         {f.tip}
       </div>
 
@@ -489,7 +483,7 @@ function ThawTab() {
               <div>
                 <span className={s.fieldLabel}>선택한 해동 방법</span>
                 <div style={{ background: 'var(--bg3)', border: '1px solid var(--border)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>
-                  {selected.icon} {selected.name}
+                  {selected.name}
                 </div>
               </div>
             </div>
@@ -516,7 +510,7 @@ function ThawTab() {
       {/* 위험 온도대 경고 */}
       {method === 'room' && (
         <div className={s.warnBox}>
-          <strong>⚠️ 실온 해동은 비권장</strong><br/>
+          <strong>실온 해동은 비권장</strong><br/>
           실온(20~25°C)은 세균이 가장 빠르게 증식하는 위험 온도대입니다.
           식약처는 실온 해동을 권하지 않고 냉장, 21°C 이하 흐르는 물, 전자레인지 해동을 안내합니다.
           부득이한 경우에도 위험 온도대(4~60°C) 노출이 <strong>2시간</strong>을 넘지 않게 하세요(미국 USDA의 2시간 규칙).
@@ -572,7 +566,6 @@ function FreezeTab() {
               setWeight(String(p.weightG))
               setThickness(String(p.thicknessCm))
             }}>
-              <span className={s.presetBtnEmoji}>{p.emoji}</span>
               <div className={s.presetBtnName}>{p.name}</div>
               <div className={s.presetBtnSpec}>{p.weightG}g · {p.thicknessCm}cm</div>
             </button>
@@ -590,7 +583,6 @@ function FreezeTab() {
               className={`${s.foodBtn} ${food === item.key ? s.foodActive : ''}`}
               onClick={() => setFood(item.key)}
             >
-              <span className={s.foodBtnIcon}>{item.icon}</span>
               <span className={s.foodBtnText}>{item.label}</span>
             </button>
           ))}
@@ -669,7 +661,7 @@ function FreezeTab() {
           <div className={s.heroTop}>
             <div>
               <div className={s.heroLabel}>완전 냉동까지</div>
-              <div className={s.heroMethod}>🧊 {freezerTemp === 'fast' ? '급속 냉동' : '일반 냉동'}</div>
+              <div className={s.heroMethod}>{freezerTemp === 'fast' ? '급속 냉동' : '일반 냉동'}</div>
             </div>
           </div>
           <div>
@@ -677,7 +669,7 @@ function FreezeTab() {
             <span className={s.heroUnit}>{ft.sub}</span>
           </div>
           <div className={s.heroSub}>
-            {initialTemp === 'hot' && '⚠️ 조리 직후 식품은 실온에서 1시간 이내로 식힌 후 냉동하세요. '}
+            {initialTemp === 'hot' && '조리 직후 식품은 실온에서 1시간 이내로 식힌 후 냉동하세요. '}
             {freezerTemp === 'fast' && '급속 냉동은 얼음 결정이 작게 형성돼 식품 조직 손상이 적습니다.'}
             {freezerTemp === 'normal' && initialTemp !== 'hot' && '소분 후 평평하게 펼쳐 냉동하면 더 빠르게 얼립니다.'}
           </div>
@@ -694,7 +686,7 @@ function FreezeTab() {
         <div className={s.storageList}>
           {FOODS.map(item => (
             <div key={item.key} className={s.storageRow} style={item.key === food ? { filter: 'none' } : { opacity: 0.55 }}>
-              <div className={s.storageName}>{item.icon} {item.label}</div>
+              <div className={s.storageName}>{item.label}</div>
               <div className={s.storageBarTrack}>
                 <div className={s.storageBarFill} style={{ width: `${Math.min(100, item.storageMax / maxStorage * 100)}%` }} />
               </div>
@@ -706,12 +698,12 @@ function FreezeTab() {
 
       {/* 팁 */}
       <div className={s.infoBox}>
-        <strong>{f.icon} {f.label} 냉동 팁</strong><br/>
+        <strong>{f.label} 냉동 팁</strong><br/>
         {f.tip}
       </div>
 
       <div className={s.warnBox}>
-        <strong>⚠️ 냉동 전 반드시 확인</strong><br/>
+        <strong>냉동 전 반드시 확인</strong><br/>
         · 조리 직후 식품은 <strong style={{ color: '#DC2626' }}>반드시 식힌 후</strong> 냉동 (1시간 이내)<br/>
         · 공기 최대한 제거 · 1회분씩 소분하면 재냉동 방지<br/>
         · 해동한 생 식품의 재냉동은 식중독 위험으로 권장하지 않습니다
@@ -726,7 +718,7 @@ function ThermometerBox() {
     <div className={s.thermBox}>
       <div className={s.thermHeader}>
         <div className={s.cardTitle} style={{ marginBottom: 0 }}>식품 안전 온도 구간</div>
-        <span className={s.thermRule}>⚠ 2시간 규칙 · 위험 온도대 2시간 초과 노출 시 폐기 권장</span>
+        <span className={s.thermRule}>2시간 규칙 · 위험 온도대 2시간 초과 노출 시 폐기 권장</span>
       </div>
       <svg className={s.thermSvg} viewBox="0 0 560 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="식품 안전 온도 구간 도해">
         {/* 4구간 바 */}
@@ -761,29 +753,28 @@ function GuideTab() {
   return (
     <div className={s.wrap}>
       <div className={s.infoBox2}>
-        💡 <strong>식품별 정확한 해동 후 조리 팁</strong> — 6종 (소·돼지고기·닭·생선·채소·빵·조리음식). 살모넬라 등 고위험 식품은 별도 표시.
+        <strong>식품별 정확한 해동 후 조리 팁</strong> — 6종 (소·돼지고기·닭·생선·채소·빵·조리음식). 살모넬라 등 고위험 식품은 별도 표시.
       </div>
 
       <div className={s.foodGuideGrid}>
         {FOOD_TIPS.map(food => (
           <div key={food.key} className={`${s.foodGuideCard} ${food.isHighRisk ? s.foodGuideCardHigh : ''}`}>
             <div className={s.foodGuideHeader}>
-              <span className={s.foodGuideEmoji}>{food.emoji}</span>
               <span className={s.foodGuideName}>{food.name}</span>
-              {food.isHighRisk && <span className={s.foodGuideHighRisk}>⚠️ 고위험</span>}
+              {food.isHighRisk && <span className={s.foodGuideHighRisk}>고위험</span>}
             </div>
             <ul className={s.foodGuideTipList}>
               {food.tips.map((tip, i) => <li key={i}>{tip}</li>)}
             </ul>
             <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid var(--border)', fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>
-              ⏰ 해동 후 조리 권장: <strong style={{ color: 'var(--text)' }}>{food.cookingHours}시간 내</strong>
+              해동 후 조리 권장: <strong style={{ color: 'var(--text)' }}>{food.cookingHours}시간 내</strong>
             </div>
           </div>
         ))}
       </div>
 
       <div className={s.disclaimerStrong2}>
-        <strong>⚠️ 식품 안전 일반 가이드</strong>
+        <strong>식품 안전 일반 가이드</strong>
         <ul>
           <li>실제 해동 시간은 냉동고 온도·식품 포장·냉장고 성능에 따라 다름</li>
           <li>위험 온도대 (4~60°C) 2시간 초과 시 폐기 권장</li>

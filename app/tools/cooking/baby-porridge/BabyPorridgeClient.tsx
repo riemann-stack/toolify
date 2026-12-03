@@ -140,7 +140,7 @@ export default function BabyPorridgeClient() {
 
       {/* 역방향: 큐브 소분 */}
       <div className={s.card}>
-        <p className={s.groupLabel}>🧊 며칠치 만들까? — 큐브 소분 역산</p>
+        <p className={s.groupLabel}>며칠치 만들까? — 큐브 소분 역산</p>
         <div className={s.daysRow} role="group" aria-label="만들 일수 선택">
           {[2, 3, 4, 5].map((d) => (
             <button

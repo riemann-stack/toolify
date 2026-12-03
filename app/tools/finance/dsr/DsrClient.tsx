@@ -270,8 +270,8 @@ export default function DsrClient() {
         </div>
         <p className={s.note}>
           {r.stressDsr <= dsrLimitN
-            ? <>✅ 스트레스 DSR <strong>{fmtPct(r.stressDsr)}%</strong>로 한도({fmtPct(dsrLimitN)}%) 이내입니다.</>
-            : <>⚠️ 스트레스 DSR <strong className={s.statusOver}>{fmtPct(r.stressDsr)}%</strong>가 한도({fmtPct(dsrLimitN)}%)를 초과합니다. 대출 금액을 줄이거나 만기를 늘려야 합니다.</>}
+            ? <>✓ 스트레스 DSR <strong>{fmtPct(r.stressDsr)}%</strong>로 한도({fmtPct(dsrLimitN)}%) 이내입니다.</>
+            : <>스트레스 DSR <strong className={s.statusOver}>{fmtPct(r.stressDsr)}%</strong>가 한도({fmtPct(dsrLimitN)}%)를 초과합니다. 대출 금액을 줄이거나 만기를 늘려야 합니다.</>}
         </p>
         {method === 'principal' && (
           <p className={s.note}>
@@ -299,8 +299,8 @@ export default function DsrClient() {
         </div>
         <p className={s.note}>
           {r.ltv <= ltvLimitN
-            ? <>✅ LTV <strong>{fmtPct(r.ltv)}%</strong>로 한도({fmtPct(ltvLimitN)}%) 이내입니다.</>
-            : <>⚠️ LTV <strong className={s.statusOver}>{fmtPct(r.ltv)}%</strong>가 한도를 초과합니다. 담보 대비 대출이 과합니다.</>}
+            ? <>✓ LTV <strong>{fmtPct(r.ltv)}%</strong>로 한도({fmtPct(ltvLimitN)}%) 이내입니다.</>
+            : <>LTV <strong className={s.statusOver}>{fmtPct(r.ltv)}%</strong>가 한도를 초과합니다. 담보 대비 대출이 과합니다.</>}
         </p>
       </div>
 

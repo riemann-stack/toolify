@@ -364,17 +364,16 @@ export default function CapoPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/vocal-range', icon: '🎤', name: '음역대 측정기',      desc: '내 음역대 측정 → 부르기 편한 키 결정' },
-              { href: '/tools/art/frequency',   icon: '🎵', name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI·파장' },
-              { href: '/tools/art/tap-tempo',   icon: '🥁', name: '탭 템포',            desc: '박자에 맞춰 탭해 BPM 측정' },
-              { href: '/tools/art/chord',       icon: '🎹', name: '코드 구성음 계산기', desc: '코드 이름 → 구성음·역방향 검색' },
+              { href: '/tools/art/vocal-range', name: '음역대 측정기',      desc: '내 음역대 측정 → 부르기 편한 키 결정' },
+              { href: '/tools/art/frequency',   name: '주파수↔음정 변환기', desc: 'Hz ↔ 음정·MIDI·파장' },
+              { href: '/tools/art/tap-tempo',   name: '탭 템포',            desc: '박자에 맞춰 탭해 BPM 측정' },
+              { href: '/tools/art/chord',       name: '코드 구성음 계산기', desc: '코드 이름 → 구성음·역방향 검색' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

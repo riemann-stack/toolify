@@ -337,19 +337,18 @@ export default function ServingPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/recipe',         icon: '📐', name: '레시피 비율 계산기',   desc: '인분 환산·비율 조정' },
-              { href: '/tools/cooking/substitute',     icon: '🔄', name: '식재료 대체 비율',     desc: '부족 시 대체재' },
-              { href: '/tools/cooking/food-storage',   icon: '🧊', name: '식재료 보관 계산기',   desc: '냉장·냉동 소비 기한' },
-              { href: '/tools/cooking/thawing',        icon: '❄️', name: '해동 시간 계산기',     desc: '고기·냉동 안전 해동' },
-              { href: '/tools/life/unit-price',        icon: '🏷️', name: '단가 비교 계산기',     desc: '마트 가격 분석' },
-              { href: '/tools/life/dutch',             icon: '🍻', name: '더치페이 계산기',      desc: '외식 정산' },
+              { href: '/tools/cooking/recipe',         name: '레시피 비율 계산기',   desc: '인분 환산·비율 조정' },
+              { href: '/tools/cooking/substitute',     name: '식재료 대체 비율',     desc: '부족 시 대체재' },
+              { href: '/tools/cooking/food-storage',   name: '식재료 보관 계산기',   desc: '냉장·냉동 소비 기한' },
+              { href: '/tools/cooking/thawing',        name: '해동 시간 계산기',     desc: '고기·냉동 안전 해동' },
+              { href: '/tools/life/unit-price',        name: '단가 비교 계산기',     desc: '마트 가격 분석' },
+              { href: '/tools/life/dutch',             name: '더치페이 계산기',      desc: '외식 정산' },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }} aria-hidden="true">{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

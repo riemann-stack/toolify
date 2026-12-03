@@ -570,13 +570,13 @@ export default function YearEndTaxClient() {
           <span className={s.cardLabel}>막판 절세 팁</span>
           {pensionHeadroom > 0 && pensionExtraRefund > 0 && (
             <div className={s.tipBox}>
-              💡 연금저축·IRP를 <strong>{manwon(pensionHeadroom)}만원</strong> 더 넣으면(합산 한도 {manwon(PENSION_TOTAL_LIMIT)}만원까지) 세액공제율 {Math.round(pensionRate * 100)}% 적용으로 결정세액(지방세 포함)이 약 <strong>{won(pensionExtraRefund)}원</strong> 줄어 환급이 그만큼 늘 수 있습니다.
+              연금저축·IRP를 <strong>{manwon(pensionHeadroom)}만원</strong> 더 넣으면(합산 한도 {manwon(PENSION_TOTAL_LIMIT)}만원까지) 세액공제율 {Math.round(pensionRate * 100)}% 적용으로 결정세액(지방세 포함)이 약 <strong>{won(pensionExtraRefund)}원</strong> 줄어 환급이 그만큼 늘 수 있습니다.
               {pensionTipCapped && <> 남은 결정세액이 적어 공제액 전부가 반영되지는 않으니, 이 금액만큼만 효과가 있다고 보세요.</>}
             </div>
           )}
           {r.usedStandard && (
             <div className={s.tipBox}>
-              💡 지금은 건강·고용보험료 소득공제와 특별·월세 세액공제를 받는 것보다 <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>이 유리해 표준을 적용했습니다. 의료비·교육비·기부금·월세가 더 있으면 항목별 공제가 유리해지는 시점부터 환급이 늘어납니다.
+              지금은 건강·고용보험료 소득공제와 특별·월세 세액공제를 받는 것보다 <strong>표준세액공제 {won(STANDARD_TAX_CREDIT)}원</strong>이 유리해 표준을 적용했습니다. 의료비·교육비·기부금·월세가 더 있으면 항목별 공제가 유리해지는 시점부터 환급이 늘어납니다.
             </div>
           )}
         </div>

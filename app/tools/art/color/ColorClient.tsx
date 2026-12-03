@@ -726,20 +726,19 @@ function PaletteTab({ hex, setHex, copiedKey, copy }: PaletteTabProps) {
         <label className={styles.cardLabel}>팔레트 유형</label>
         <div className={styles.paletteTypeGrid}>
           {([
-            ['tailwind',        '🎨', 'Tailwind 스케일', '11단계'],
-            ['complementary',   '⚖️', '보색',           '180°'],
-            ['analogous',       '🌊', '유사색',         '±30°'],
-            ['triadic',         '🔺', '삼각',           '120°'],
-            ['tetradic',        '🟦', '사각',           '90°'],
-            ['splitComplement', '✂️', '분할 보색',      '+150°'],
-            ['monochromatic',   '🌗', '단색 (명도)',    '5단계'],
-            ['shades',          '💧', '톤 (채도)',      '5단계'],
-          ] as [PaletteType, string, string, string][]).map(([key, icon, label, hint]) => (
+            ['tailwind',        'Tailwind 스케일', '11단계'],
+            ['complementary',   '보색',           '180°'],
+            ['analogous',       '유사색',         '±30°'],
+            ['triadic',         '삼각',           '120°'],
+            ['tetradic',        '사각',           '90°'],
+            ['splitComplement', '분할 보색',      '+150°'],
+            ['monochromatic',   '단색 (명도)',    '5단계'],
+            ['shades',          '톤 (채도)',      '5단계'],
+          ] as [PaletteType, string, string][]).map(([key, label, hint]) => (
             <button key={key} type="button"
               aria-pressed={type === key}
               className={`${styles.paletteTypeBtn} ${type === key ? styles.paletteTypeActive : ''}`}
               onClick={() => setType(key)}>
-              <small>{icon}</small>
               <div>{label}</div>
               <div style={{ fontSize: 13, opacity: 0.7, marginTop: 2 }}>{hint}</div>
             </button>
@@ -1334,7 +1333,6 @@ function ExtractTab({ copiedKey, copy }: { copiedKey: string | null; copy: (k: s
           onDragOver={e => { e.preventDefault(); setDragActive(true) }}
           onDragLeave={() => setDragActive(false)}
           onDrop={onDrop}>
-          <div className={styles.dropAreaIcon}>🖼️</div>
           <div className={styles.dropAreaText}>이미지를 드래그하거나 클릭해 업로드</div>
           <div className={styles.dropAreaHint}>JPG · PNG · WebP — 최대 5MB</div>
           <input ref={fileRef} type="file" accept="image/*" hidden

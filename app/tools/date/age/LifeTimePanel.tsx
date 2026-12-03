@@ -14,14 +14,14 @@ import ResultBand from '@/components/ResultBand'
  * 활동·격언 데이터
  * ───────────────────────────────────────────────────────── */
 const ACTIVITIES = [
-  { id: 'read',   icon: '📖', label: '독서',          proverb: '매일 30분의 독서는 1년이면 약 180시간 — 책 20권이 넘는 독서량입니다.' },
-  { id: 'sport',  icon: '🏃', label: '운동',          proverb: '주 150분 걷기 수준의 활동만으로 기대수명이 3~4년 늘어난다는 대규모 연구가 있습니다 (PLOS Medicine, 2012).' },
-  { id: 'create', icon: '🎨', label: '창작',          proverb: '매일 30분의 창작은 5년이면 한 권의 책, 한 장의 앨범이 됩니다.' },
-  { id: 'family', icon: '👨‍👩‍👧', label: '가족 시간',  proverb: '함께한 시간의 양이 곧 관계의 깊이입니다.' },
-  { id: 'side',   icon: '💼', label: '사이드 프로젝트', proverb: '하루 30분의 사이드 프로젝트는 5년 후 부업·이직·창업의 기반이 됩니다.' },
-  { id: 'medi',   icon: '🧘', label: '명상',          proverb: '8주 명상 프로그램으로 불안·우울·스트레스 지표가 개선된다는 메타분석이 있습니다 (JAMA Internal Medicine, 2014).' },
-  { id: 'music',  icon: '🎵', label: '악기 연습',     proverb: '하루 1시간씩 5년이면 약 1,800시간 — 아마추어 합주에 참여할 실력을 기대할 수 있는 시간입니다.' },
-  { id: 'lang',   icon: '🌐', label: '외국어 학습',   proverb: '하루 30분, 2년이면 약 365시간 — 기초 회화를 탄탄히 쌓기에 충분한 시간입니다.' },
+  { id: 'read',   label: '독서',          proverb: '매일 30분의 독서는 1년이면 약 180시간 — 책 20권이 넘는 독서량입니다.' },
+  { id: 'sport',  label: '운동',          proverb: '주 150분 걷기 수준의 활동만으로 기대수명이 3~4년 늘어난다는 대규모 연구가 있습니다 (PLOS Medicine, 2012).' },
+  { id: 'create', label: '창작',          proverb: '매일 30분의 창작은 5년이면 한 권의 책, 한 장의 앨범이 됩니다.' },
+  { id: 'family', label: '가족 시간',  proverb: '함께한 시간의 양이 곧 관계의 깊이입니다.' },
+  { id: 'side',   label: '사이드 프로젝트', proverb: '하루 30분의 사이드 프로젝트는 5년 후 부업·이직·창업의 기반이 됩니다.' },
+  { id: 'medi',   label: '명상',          proverb: '8주 명상 프로그램으로 불안·우울·스트레스 지표가 개선된다는 메타분석이 있습니다 (JAMA Internal Medicine, 2014).' },
+  { id: 'music',  label: '악기 연습',     proverb: '하루 1시간씩 5년이면 약 1,800시간 — 아마추어 합주에 참여할 실력을 기대할 수 있는 시간입니다.' },
+  { id: 'lang',   label: '외국어 학습',   proverb: '하루 30분, 2년이면 약 365시간 — 기초 회화를 탄탄히 쌓기에 충분한 시간입니다.' },
 ] as const
 type ActivityId = typeof ACTIVITIES[number]['id']
 
@@ -38,10 +38,10 @@ const MEDITATIONS = [
 /* 기대수명 프리셋 */
 /* 남·여 = 국가데이터처(구 통계청) 2024년 생명표(2025-12 발표), 세계 = UN WPP 2024 (WHO 최신 공식치는 2021년 71.4세라 미사용) */
 const EXPECTANCY_PRESETS = [
-  { id: 'kor_m', label: '🇰🇷 한국 남성 평균', value: 80.8 },
-  { id: 'kor_f', label: '🇰🇷 한국 여성 평균', value: 86.6 },
-  { id: 'who',   label: '🌐 세계 평균 (UN)',   value: 73.3 },
-  { id: 'cent',  label: '✨ 100세 시대',       value: 100  },
+  { id: 'kor_m', label: '한국 남성 평균', value: 80.8 },
+  { id: 'kor_f', label: '한국 여성 평균', value: 86.6 },
+  { id: 'who',   label: '세계 평균 (UN)',   value: 73.3 },
+  { id: 'cent',  label: '100세 시대',       value: 100  },
 ]
 
 /* 2024년 생명표 성·연령별 기대여명(년) — 국가데이터처 간이생명표 공표 원값 (0세 기대수명과 달리
@@ -274,7 +274,6 @@ function LifeTimePanel({ birth }: { birth: Date }) {
     <div className={styles.wrap}>
       {/* 진입 안내 (페이지 공통 면책은 AgeClient 상단 Disclaimer가 담당) */}
       <div className={styles.intro}>
-        <span className={styles.introIcon}>ℹ️</span>
         <span>
           이 보기는 기대수명을 기준으로 시간을 환산해 보여주는 <strong style={{ color: 'var(--text)' }}>참고용 추정</strong>입니다.
           실제 수명이나 건강을 예측하지 않으며, 오늘을 더 의식적으로 살기 위한 가이드입니다.
@@ -290,17 +289,14 @@ function LifeTimePanel({ birth }: { birth: Date }) {
         </div>
         <div className={styles.modeGrid}>
           <button type="button" aria-pressed={mode === 'growth'} className={`${styles.modeCard} ${styles.modeGrowth} ${mode === 'growth' ? styles.modeActive : ''}`} onClick={() => selectMode('growth')}>
-            <div className={styles.modeIcon}>🌱</div>
             <div className={styles.modeName}>성장 모드</div>
             <div className={styles.modeDesc}>지금까지의 시간 + 가능한 시간. 성취·가능성 중심.</div>
           </button>
           <button type="button" aria-pressed={mode === 'balance'} className={`${styles.modeCard} ${styles.modeBalance} ${mode === 'balance' ? styles.modeActive : ''}`} onClick={() => selectMode('balance')}>
-            <div className={styles.modeIcon}>⏳</div>
             <div className={styles.modeName}>균형 모드</div>
             <div className={styles.modeDesc}>살아온 시간과 앞으로의 시간 균형. 진행률·만남 중심.</div>
           </button>
           <button type="button" aria-pressed={mode === 'memento'} className={`${styles.modeCard} ${styles.modeMemento} ${mode === 'memento' ? styles.modeActive : ''}`} onClick={() => selectMode('memento')}>
-            <div className={styles.modeIcon}>📿</div>
             <div className={styles.modeName}>메멘토 모리</div>
             <div className={styles.modeDesc}>전통적 의미의 시간 인식. 진지한 톤.</div>
           </button>
@@ -472,12 +468,12 @@ function LifeTimePanel({ birth }: { birth: Date }) {
               </p>
             )}
             <div className={styles.eventGrid}>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>🎂</div><div className={styles.eventName}>생일</div><div className={styles.eventCount}>{calc.events.birthdays}<span className={styles.eventUnit}>번</span></div></div>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>🌸</div><div className={styles.eventName}>봄</div><div className={styles.eventCount}>{calc.events.springs}<span className={styles.eventUnit}>번</span></div></div>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>🎄</div><div className={styles.eventName}>크리스마스</div><div className={styles.eventCount}>{calc.events.christmas}<span className={styles.eventUnit}>번</span></div></div>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>🎆</div><div className={styles.eventName}>새해</div><div className={styles.eventCount}>{calc.events.newYears}<span className={styles.eventUnit}>번</span></div></div>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>🌕</div><div className={styles.eventName}>보름달</div><div className={styles.eventCount}>{calc.events.fullMoons}<span className={styles.eventUnit}>번</span></div></div>
-              <div className={styles.eventItem}><div className={styles.eventEmoji}>📅</div><div className={styles.eventName}>주말</div><div className={styles.eventCount}>{fmt(calc.events.weekends)}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>생일</div><div className={styles.eventCount}>{calc.events.birthdays}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>봄</div><div className={styles.eventCount}>{calc.events.springs}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>크리스마스</div><div className={styles.eventCount}>{calc.events.christmas}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>새해</div><div className={styles.eventCount}>{calc.events.newYears}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>보름달</div><div className={styles.eventCount}>{calc.events.fullMoons}<span className={styles.eventUnit}>번</span></div></div>
+              <div className={styles.eventItem}><div className={styles.eventName}>주말</div><div className={styles.eventCount}>{fmt(calc.events.weekends)}<span className={styles.eventUnit}>번</span></div></div>
             </div>
           </div>
 
@@ -604,7 +600,7 @@ function LifeTimePanel({ birth }: { birth: Date }) {
             <div className={styles.actionInputCell}>
               <p className={styles.actionLabel}>활동</p>
               <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>
-                {activity.icon} {activity.label}
+                {activity.label}
               </p>
             </div>
           </div>
@@ -617,7 +613,7 @@ function LifeTimePanel({ birth }: { birth: Date }) {
                 aria-pressed={activityId === a.id} className={`${styles.activityBtn} ${activityId === a.id ? styles.activityActive : ''}`}
                 onClick={() => setActivityId(a.id)}
               >
-                <span>{a.icon}</span>{a.label}
+                {a.label}
               </button>
             ))}
           </div>
@@ -665,7 +661,6 @@ function LifeTimePanel({ birth }: { birth: Date }) {
 
       {/* 정신건강 안내 (항상 하단) */}
       <div className={styles.support}>
-        <span className={styles.supportIcon}>🤝</span>
         <div className={styles.supportBody}>
           <strong>이 도구를 보고 무거운 감정이 드신다면, 혼자 견디지 마세요.</strong>
           <ul>

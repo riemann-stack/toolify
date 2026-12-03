@@ -36,28 +36,28 @@ export function analyzeOmega3(epa: number, dha: number): Omega3Analysis | null {
 
   if (total < OMEGA3_GUIDELINES.minDaily) {
     status = 'under'
-    statusLabel = '🟡 목표 미달'
+    statusLabel = '목표 미달'
     statusColor = 'var(--yellow-700)'
     interpretation = `${total}mg은 일반적 섭취 목표(250~500mg)에 못 미칩니다. EPA·DHA는 공식 권장량(RDA)이 없으며, 식사(등푸른 생선) 보충이나 용량 증가를 고려할 수 있습니다.`
   } else if (total <= OMEGA3_GUIDELINES.idealMax) {
     status = 'meet'
-    statusLabel = '🟢 목표 범위'
+    statusLabel = '목표 범위'
     statusColor = 'var(--emerald-600)'
     interpretation = `${total}mg은 일반적 섭취 목표 범위(250~500mg) 안입니다.`
   } else if (total <= OMEGA3_GUIDELINES.supplementMax) {
     status = 'over'
-    statusLabel = '🟡 목표보다 높음 (한도 이내)'
+    statusLabel = '목표보다 높음 (한도 이내)'
     statusColor = 'var(--orange-600)'
     interpretation = `${total}mg은 일반 목표보다 높지만 FDA의 보충제 권고 한도(2,000mg) 안입니다. 심혈관 목적의 고용량은 의사와 상담하세요.`
   } else if (total <= OMEGA3_GUIDELINES.upperLimit) {
     // 본 도구의 합계는 영양제(보충제)에서 온 양이므로 보충제 기준 2,000mg 초과부터 경고
     status = 'exceed'
-    statusLabel = '🟠 보충제 권고 한도(2,000mg) 초과'
+    statusLabel = '보충제 권고 한도(2,000mg) 초과'
     statusColor = 'var(--orange-600)'
     interpretation = `${total}mg은 FDA가 권고하는 보충제 한도(2,000mg/일, 식품 포함 총 3,000mg)를 넘습니다. 식약처 건강기능식품 기준도 EPA+DHA 하루 0.5~2g입니다. 출혈 위험이 커질 수 있어 용량 조정이나 의사 상담을 권합니다.`
   } else {
     status = 'exceed'
-    statusLabel = '🔴 권고 한도 초과'
+    statusLabel = '권고 한도 초과'
     statusColor = 'var(--red-600)'
     interpretation = `${total}mg은 FDA 권고 한도(총 3,000mg)를 초과합니다 — 출혈 위험 ↑. 용량 조정·의사 상담을 권합니다.`
   }
@@ -76,15 +76,13 @@ export interface DrugInteraction {
 export interface DrugCategory {
   id: string
   name: string
-  emoji: string
   desc: string
   risky: DrugInteraction[]
 }
 
 export const DRUG_INTERACTIONS: DrugCategory[] = [
   {
-    id: 'anticoagulant', emoji: '🩸',
-    name: '항응고제·항혈소판제 (와파린·아스피린·플라빅스)',
+    id: 'anticoagulant', name: '항응고제·항혈소판제 (와파린·아스피린·플라빅스)',
     desc: '혈액 응고 억제 약물 — 비타민E·K·오메가3 등과 상호작용 큼',
     risky: [
       { ingredientName: '비타민E',         risk: 'high',   desc: '비타민E 고용량 (약 268mg=400IU 이상) → 출혈 위험 증가', minCanon: 268 },
@@ -95,8 +93,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'thyroid', emoji: '🦋',
-    name: '갑상선약 (신지로이드·씬지로이드)',
+    id: 'thyroid', name: '갑상선약 (신지로이드·씬지로이드)',
     desc: '갑상선 호르몬 보충 약물 — 미네랄이 흡수를 크게 방해',
     risky: [
       { ingredientName: '철분',     risk: 'high',   desc: '갑상선약 흡수 큰 폭 방해 → 4시간 이상 간격' },
@@ -106,8 +103,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'antibiotic', emoji: '💊',
-    name: '항생제 (테트라사이클린·플로로퀴놀론)',
+    id: 'antibiotic', name: '항생제 (테트라사이클린·플로로퀴놀론)',
     desc: '광범위 항균제 — 미네랄과 결합해 흡수 큰 폭 방해',
     risky: [
       { ingredientName: '칼슘',     risk: 'high',   desc: '항생제 흡수 큰 폭 방해 → 2시간 이상 간격' },
@@ -117,8 +113,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'bisphosphonate', emoji: '🦴',
-    name: '골다공증약 (포사맥스·악토넬·비스포스포네이트)',
+    id: 'bisphosphonate', name: '골다공증약 (포사맥스·악토넬·비스포스포네이트)',
     desc: '골다공증 치료제 — 미네랄과 동시 복용 시 흡수 방해',
     risky: [
       { ingredientName: '칼슘',     risk: 'high', desc: '흡수 방해 → 골다공증약 복용 후 2시간 이상 간격' },
@@ -127,8 +122,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'bp', emoji: '💗',
-    name: '혈압약 (ACE억제제·ARB·이뇨제)',
+    id: 'bp', name: '혈압약 (ACE억제제·ARB·이뇨제)',
     desc: '혈압 조절 약물 — 칼륨·마그네슘과 상호작용',
     risky: [
       { ingredientName: '칼륨',     risk: 'high',   desc: 'ACE억제제·ARB 시 고칼륨혈증 위험 → 주치의 상담' },
@@ -136,8 +130,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'diabetes', emoji: '🍬',
-    name: '당뇨약 (메트포민·인슐린)',
+    id: 'diabetes', name: '당뇨약 (메트포민·인슐린)',
     desc: '혈당 조절 약물 — 일부 영양제가 혈당에 영향',
     risky: [
       { ingredientName: '크롬',         risk: 'medium', desc: '혈당 변화 가능' },
@@ -145,8 +138,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'ppi', emoji: '🫃',
-    name: '위산억제제 (PPI·H2 차단제)',
+    id: 'ppi', name: '위산억제제 (PPI·H2 차단제)',
     desc: '위산 억제 약물 — 장기 복용 시 흡수 저하',
     risky: [
       { ingredientName: '비타민B12(코발라민)', risk: 'high',   desc: '장기 PPI → B12 흡수 ↓. 주기적 검사 권장' },
@@ -156,8 +148,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'contraceptive', emoji: '💕',
-    name: '피임약',
+    id: 'contraceptive', name: '피임약',
     desc: '경구 피임약 — 일부 영양제 결핍 + 효과 무력화 약물 주의',
     risky: [
       { ingredientName: '비타민B6(피리독신)', risk: 'medium', desc: '피임약 → B6 ↓ 가능. 보충 고려' },
@@ -165,8 +156,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'statin', emoji: '🫀',
-    name: '콜레스테롤약 (스타틴)',
+    id: 'statin', name: '콜레스테롤약 (스타틴)',
     desc: '콜레스테롤 저하 약물 — CoQ10 ↓ + 나이아신 주의',
     risky: [
       { ingredientName: '코엔자임Q10',      risk: 'low',    desc: '스타틴 → CoQ10 ↓. 보충은 대체로 안전하나 근육통 개선 근거는 엇갈림' },
@@ -174,8 +164,7 @@ export const DRUG_INTERACTIONS: DrugCategory[] = [
     ],
   },
   {
-    id: 'ssri', emoji: '🧠',
-    name: '우울증약 (SSRI·SNRI)',
+    id: 'ssri', name: '우울증약 (SSRI·SNRI)',
     desc: '항우울제 — 세로토닌 약물 + 영양제 상호작용 주의',
     risky: [
       { ingredientName: '오메가3(EPA)', risk: 'low', desc: 'EPA + SSRI → 시너지 가능 (긍정적)' },
@@ -189,17 +178,16 @@ export type LifeStage = 'general' | 'pregnant' | 'lactating' | 'teen' | 'elderly
 export interface LifeStageInfo {
   id: LifeStage
   name: string
-  emoji: string
   desc: string
 }
 
 export const LIFE_STAGES: LifeStageInfo[] = [
-  { id: 'general',   name: '일반 성인',           emoji: '🟢', desc: '19~64세 건강한 성인' },
-  { id: 'pregnant',  name: '임신 중',             emoji: '🤰', desc: '엽산·철분·요오드·DHA·콜린 권장 / 비타민A 레티놀 주의' },
-  { id: 'lactating', name: '수유 중',             emoji: '🤱', desc: 'DHA·칼슘·비타민D 충분 / 카페인·알코올 절제' },
-  { id: 'teen',      name: '청소년 (12~18세)',    emoji: '👶', desc: '성장기 칼슘·비타민D ↑ / 성인용 종합비타민 X' },
-  { id: 'elderly',   name: '65세 이상 고령자',    emoji: '👴', desc: '비타민D·B12·칼슘·오메가3 권장 / 비타민E 주의' },
-  { id: 'chronic',   name: '만성질환자 (간·신장·심혈관)', emoji: '🩺', desc: '약물 상호작용·신장 부담 평가 — 의사 상담 필수' },
+  { id: 'general',   name: '일반 성인',           desc: '19~64세 건강한 성인' },
+  { id: 'pregnant',  name: '임신 중',             desc: '엽산·철분·요오드·DHA·콜린 권장 / 비타민A 레티놀 주의' },
+  { id: 'lactating', name: '수유 중',             desc: 'DHA·칼슘·비타민D 충분 / 카페인·알코올 절제' },
+  { id: 'teen',      name: '청소년 (12~18세)',    desc: '성장기 칼슘·비타민D ↑ / 성인용 종합비타민 X' },
+  { id: 'elderly',   name: '65세 이상 고령자',    desc: '비타민D·B12·칼슘·오메가3 권장 / 비타민E 주의' },
+  { id: 'chronic',   name: '만성질환자 (간·신장·심혈관)', desc: '약물 상호작용·신장 부담 평가 — 의사 상담 필수' },
 ]
 
 export interface SpecialAlert {

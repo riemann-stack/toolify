@@ -224,13 +224,12 @@ export default function SchengenPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/timezone', icon: '🕐', name: '시간대 변환기', desc: '현지 시각·시차 확인' },
-              { href: '/tools/date/jet-lag', icon: '✈️', name: '시차 적응 계산기', desc: '도착 후 수면 조정' },
-              { href: '/tools/life/customs', icon: '🛃', name: '면세 한도 계산기', desc: '귀국 시 세관 신고' },
-              { href: '/tools/date/dday', icon: '📅', name: 'D-Day 계산기', desc: '출국·귀국일 카운트' },
+              { href: '/tools/date/timezone', name: '시간대 변환기', desc: '현지 시각·시차 확인' },
+              { href: '/tools/date/jet-lag', name: '시차 적응 계산기', desc: '도착 후 수면 조정' },
+              { href: '/tools/life/customs', name: '면세 한도 계산기', desc: '귀국 시 세관 신고' },
+              { href: '/tools/date/dday', name: 'D-Day 계산기', desc: '출국·귀국일 카운트' },
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
-                <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>

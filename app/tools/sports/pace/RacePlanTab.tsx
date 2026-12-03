@@ -148,7 +148,7 @@ export default function RacePlanTab() {
 
   const handleCopy = async () => {
     if (!hasValid) return
-    const lines = [`🏁 레이스 페이스 플랜 — ${distKm.toLocaleString()}km`]
+    const lines = [`레이스 페이스 플랜 — ${distKm.toLocaleString()}km`]
     lines.push(`예상 완주 ${fmtHMS(result.finishSec)} · 평균 ${fmtPace(result.avgPaceSec)}/km`)
     if (result.hasElev) lines.push(`상승 ${result.ascent.toFixed(0)}m · 하강 ${result.descent.toFixed(0)}m`)
     splits.forEach(sp => { if (sp.t != null) lines.push(`${sp.label} 통과 ${fmtHMS(sp.t)}${sp.clock != null ? ` (${fmtClock(sp.clock)})` : ''}`) })
@@ -382,7 +382,7 @@ export default function RacePlanTab() {
 
           {warnings.length > 0 && (
             <div className={s.warnBox}>
-              {warnings.map((w, i) => <p key={i} className={s.warnItem}><span aria-hidden="true">⚠️ </span>{w}</p>)}
+              {warnings.map((w, i) => <p key={i} className={s.warnItem}>{w}</p>)}
             </div>
           )}
 

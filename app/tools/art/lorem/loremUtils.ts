@@ -457,27 +457,27 @@ export function generateParagraphs(tone: Tone, lengthKey: LengthKey, count: numb
 }
 
 /* ───────── UI 요소 생성 ───────── */
-export const UI_ELEMENT_OPTIONS: { key: UIElement; icon: string; label: string }[] = [
-  { key: 'titles',              icon: '📰', label: '타이틀' },
-  { key: 'subtitles',           icon: '✏️', label: '서브타이틀' },
-  { key: 'paragraphs',          icon: '📝', label: '문단' },
-  { key: 'buttons',             icon: '🔘', label: '버튼' },
-  { key: 'cardTitles',          icon: '🃏', label: '카드 제목' },
-  { key: 'cardDescriptions',    icon: '🗂️', label: '카드 설명' },
-  { key: 'productNames',        icon: '🛍️', label: '상품명' },
-  { key: 'productDescriptions', icon: '📦', label: '상품 설명' },
-  { key: 'reviews',             icon: '⭐', label: '리뷰' },
-  { key: 'comments',            icon: '💬', label: '댓글' },
-  { key: 'names',               icon: '👤', label: '이름' },
-  { key: 'nicknames',           icon: '🆔', label: '닉네임' },
-  { key: 'notifications',       icon: '🔔', label: '알림' },
-  { key: 'errors',              icon: '⚠️', label: '에러' },
-  { key: 'emptyStates',         icon: '🫥', label: '빈 상태' },
-  { key: 'onboarding',          icon: '🚀', label: '온보딩' },
-  { key: 'pricing',             icon: '💰', label: '가격 플랜' },
-  { key: 'faqQuestions',        icon: '❓', label: 'FAQ 질문' },
+export const UI_ELEMENT_OPTIONS: { key: UIElement; label: string }[] = [
+  { key: 'titles',              label: '타이틀' },
+  { key: 'subtitles',           label: '서브타이틀' },
+  { key: 'paragraphs',          label: '문단' },
+  { key: 'buttons',             label: '버튼' },
+  { key: 'cardTitles',          label: '카드 제목' },
+  { key: 'cardDescriptions',    label: '카드 설명' },
+  { key: 'productNames',        label: '상품명' },
+  { key: 'productDescriptions', label: '상품 설명' },
+  { key: 'reviews',             label: '리뷰' },
+  { key: 'comments',            label: '댓글' },
+  { key: 'names',               label: '이름' },
+  { key: 'nicknames',           label: '닉네임' },
+  { key: 'notifications',       label: '알림' },
+  { key: 'errors',              label: '에러' },
+  { key: 'emptyStates',         label: '빈 상태' },
+  { key: 'onboarding',          label: '온보딩' },
+  { key: 'pricing',             label: '가격 플랜' },
+  { key: 'faqQuestions',        label: 'FAQ 질문' },
   /* ⚠️ faqAnswers는 생성 로직이 있는데도 선택지가 없어 도달 불가였다(설명은 19종). */
-  { key: 'faqAnswers',          icon: '💡', label: 'FAQ 답변' },
+  { key: 'faqAnswers',          label: 'FAQ 답변' },
 ]
 
 /** 해당 UI 요소가 톤에 따라 달라지는가. 이름·닉네임·상품명 등은 톤과 무관한 데이터다. */
@@ -547,17 +547,17 @@ export function generateUIElement(el: UIElement, tone: Tone): string {
 }
 
 /* ───────── JSON 더미 데이터 ───────── */
-export const DATA_TYPE_OPTIONS: { key: DataType; icon: string; label: string }[] = [
-  { key: 'userProfile', icon: '👤', label: '회원 정보' },
-  { key: 'product',     icon: '🛍️', label: '상품' },
-  { key: 'order',       icon: '📦', label: '주문' },
-  { key: 'review',      icon: '⭐', label: '리뷰' },
-  { key: 'article',     icon: '📰', label: '게시글' },
-  { key: 'transaction', icon: '💳', label: '거래' },
-  { key: 'comment',     icon: '💬', label: '댓글' },
-  { key: 'event',       icon: '📅', label: '이벤트' },
-  { key: 'address',     icon: '🏠', label: '주소' },
-  { key: 'task',        icon: '✅', label: '할 일' },
+export const DATA_TYPE_OPTIONS: { key: DataType; label: string }[] = [
+  { key: 'userProfile', label: '회원 정보' },
+  { key: 'product',     label: '상품' },
+  { key: 'order',       label: '주문' },
+  { key: 'review',      label: '리뷰' },
+  { key: 'article',     label: '게시글' },
+  { key: 'transaction', label: '거래' },
+  { key: 'comment',     label: '댓글' },
+  { key: 'event',       label: '이벤트' },
+  { key: 'address',     label: '주소' },
+  { key: 'task',        label: '할 일' },
 ]
 
 export const FORMAT_OPTIONS: { key: FormatType; label: string }[] = [
@@ -802,12 +802,12 @@ export function formatData(data: DataItem[], format: FormatType, type: DataType)
 }
 
 /* ───────── UX 시나리오 ───────── */
-export const SCENARIOS: { key: Scenario; icon: string; label: string }[] = [
-  { key: 'login',    icon: '🔐', label: '로그인 실패' },
-  { key: 'signup',   icon: '✍️', label: '회원가입 안내' },
-  { key: 'payment',  icon: '💳', label: '결제 실패' },
-  { key: 'delete',   icon: '🗑️', label: '삭제 확인' },
-  { key: 'empty',    icon: '🫥', label: '빈 상태' },
+export const SCENARIOS: { key: Scenario; label: string }[] = [
+  { key: 'login',    label: '로그인 실패' },
+  { key: 'signup',   label: '회원가입 안내' },
+  { key: 'payment',  label: '결제 실패' },
+  { key: 'delete',   label: '삭제 확인' },
+  { key: 'empty',    label: '빈 상태' },
 ]
 
 /* ⚠️ 예전 구현은 friendly / professional+finance / game / 그 외 **4갈래**로만 분기했다.

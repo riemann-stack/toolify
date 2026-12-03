@@ -141,7 +141,7 @@ function TapTempoTab({ active, onUseBpm }: { active: boolean; onUseBpm: (bpm: nu
         </button>
 
         <p className={styles.kbdHint}>
-          💡 <kbd>Space</kbd> / <kbd>Enter</kbd> 키로도 탭할 수 있습니다
+          <kbd>Space</kbd> / <kbd>Enter</kbd> 키로도 탭할 수 있습니다
         </p>
       </div>
 
@@ -416,7 +416,7 @@ function MetronomeTab({ active }: { active: boolean }) {
           className={`${styles.playBtn} ${playing ? styles.playBtnStop : ''}`}
           onClick={playing ? stop : start}
         >
-          {playing ? '⏸ 정지' : '▶ 시작'}
+          {playing ? '정지' : '▶ 시작'}
         </button>
       </div>
 
@@ -574,8 +574,8 @@ function RhythmTestTab({ active }: { active: boolean }) {
     if (stars === 3)      { title = '완벽! 프로 수준입니다';          color = 'var(--success)' }
     else if (stars === 2) { title = '훌륭해요! 리듬감이 뛰어납니다'; color = 'var(--accent-ink)' }
     else if (stars === 1) { title = '좋아요! 조금 더 연습하면 완벽'; color = 'var(--accent-ink)' }
-    else if (errPct <= 10 && cvPct <= 20) { title = '연습이 필요해요 💪'; color = 'var(--warning)' }
-    else                  { title = '메트로놈으로 연습해보세요 🎵';  color = 'var(--danger)' }
+    else if (errPct <= 10 && cvPct <= 20) { title = '연습이 필요해요'; color = 'var(--warning)' }
+    else                  { title = '메트로놈으로 연습해보세요';  color = 'var(--danger)' }
     const hint = stars < 3 && cvStars < errStars ? '평균 템포는 정확한데 탭 간격이 흔들렸어요'
       : stars < 3 && errStars < cvStars ? '간격은 일정한데 목표 템포와 어긋났어요' : null
     return { actual, errPct, cvPct, stars, title, color, hint }
@@ -702,7 +702,7 @@ function RhythmTestTab({ active }: { active: boolean }) {
         <ResultBand title="테스트 결과" live={false}>
           <div className={`${styles.resultCard} ui-receipt`} role="status">
             <div className={styles.resultStars}>
-              {result.stars > 0 ? '⭐'.repeat(result.stars) : '💪'}
+              {result.stars > 0 ? '⭐'.repeat(result.stars) : '☆☆☆'}
             </div>
             <div className={styles.resultTitle} style={{ color: result.color }}>
               {result.title}

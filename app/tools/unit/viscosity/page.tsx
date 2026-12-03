@@ -335,7 +335,7 @@ export default function ViscosityPage() {
               <tbody>
                 {FLUID_REFS.map((f, i) => (
                   <tr key={f.name} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600 }}>{f.emoji} {f.name}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600 }}>{f.name}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--accent)', fontWeight: 700, fontFamily: 'var(--font-sans)' }}>{f.cp}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{f.temp ?? '—'}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted)' }}>{f.note ?? ''}</td>
@@ -359,15 +359,14 @@ export default function ViscosityPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px' }}>
             {[
-              { href: '/tools/unit/hardness',      icon: '🛠️', name: '경도(Hardness) 변환기', desc: 'HRC·HV·HB 등 강재 경도 환산' },
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',          desc: '길이·면적·무게·부피 통합' },
-              { href: '/tools/finance/car-cost',   icon: '🚗', name: '자동차 유지비',         desc: '유류·오일·소모품 연간 비용' },
-              { href: '/tools/finance/car-tax',    icon: '🧾', name: '자동차 세금',           desc: '취득세·자동차세·유류세' },
-              { href: '/tools/unit/fuel-economy',  icon: '⛽', name: '연비 변환기',           desc: 'km/L·MPG·L/100km' },
-              { href: '/tools/unit/tire-pressure', icon: '🛞', name: '타이어 공기압',         desc: 'psi·kPa·bar 변환' },
+              { href: '/tools/unit/hardness',      name: '경도(Hardness) 변환기', desc: 'HRC·HV·HB 등 강재 경도 환산' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',          desc: '길이·면적·무게·부피 통합' },
+              { href: '/tools/finance/car-cost',   name: '자동차 유지비',         desc: '유류·오일·소모품 연간 비용' },
+              { href: '/tools/finance/car-tax',    name: '자동차 세금',           desc: '취득세·자동차세·유류세' },
+              { href: '/tools/unit/fuel-economy',  name: '연비 변환기',           desc: 'km/L·MPG·L/100km' },
+              { href: '/tools/unit/tire-pressure', name: '타이어 공기압',         desc: 'psi·kPa·bar 변환' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

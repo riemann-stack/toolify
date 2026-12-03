@@ -283,11 +283,11 @@ function GiftTab(p: GiftTabProps) {
           <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
           {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
             <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
-              ⚠️ 세대생략 가산 30% (+{formatShortKRW(result.surchargeAmount)})
+              세대생략 가산 30% (+{formatShortKRW(result.surchargeAmount)})
             </div>
           )}
           {result.finalTax === 0 && (
-            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 증여세 부담 없음</div>
+            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✓ 공제 한도 내 — 증여세 부담 없음</div>
           )}
         </div>
       </ResultBand>
@@ -387,7 +387,7 @@ function GiftTab(p: GiftTabProps) {
                 </div>
 
                 <div className={s.cautionBox} style={{ marginTop: 12 }}>
-                  <strong>⚠️ 본 도구는 증여세·취득세만 단순 추정:</strong>
+                  <strong>본 도구는 증여세·취득세만 단순 추정:</strong>
                   <ul>
                     {propertyEst.warnings.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
@@ -442,7 +442,7 @@ function GiftTab(p: GiftTabProps) {
                 </div>
 
                 <div className={s.warnBox} style={{ marginTop: 12 }}>
-                  <strong>⚠️ 부담부증여는 가장 복잡한 세무 영역 중 하나입니다:</strong>
+                  <strong>부담부증여는 가장 복잡한 세무 영역 중 하나입니다:</strong>
                   <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--muted)' }}>
                     {burdenedEst.warnings.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
@@ -455,9 +455,9 @@ function GiftTab(p: GiftTabProps) {
 
       {/* 주의 항목 */}
       <WarnList items={[
-        prev > 0 && '🔔 10년 내 기존 증여액이 있어 합산되어 계산되었습니다.',
-        p.relation === '성인자녀' && '🔔 혼인·출산 시 별도 증여공제 1억원 추가 적용 가능 (혼인신고 전후 2년 / 출산 2년 내). 본 도구 미반영.',
-        p.relation === '손자녀' && '🔔 세대생략 증여는 30% 가산세 — 부모 살아 계신 경우 세무사 상담 권장.',
+        prev > 0 && '10년 내 기존 증여액이 있어 합산되어 계산되었습니다.',
+        p.relation === '성인자녀' && '혼인·출산 시 별도 증여공제 1억원 추가 적용 가능 (혼인신고 전후 2년 / 출산 2년 내). 본 도구 미반영.',
+        p.relation === '손자녀' && '세대생략 증여는 30% 가산세 — 부모 살아 계신 경우 세무사 상담 권장.',
       ].filter(Boolean) as string[]} />
     </>
   )
@@ -649,7 +649,7 @@ function InheritTab(p: InheritTabProps) {
           <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
           <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
           {result.finalTax === 0 && (
-            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✅ 공제 한도 내 — 상속세 부담 없음</div>
+            <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✓ 공제 한도 내 — 상속세 부담 없음</div>
           )}
           {result.spouseSole && (
             <div className={s.heroSub}>배우자 단독상속 — 일괄공제 5억 대신 기초공제 2억 적용 (상증법 §21②)</div>
@@ -687,7 +687,7 @@ function InheritTab(p: InheritTabProps) {
             법정한도까지 공제 효과 최대, 그 이상 받아도 추가 공제 X.
           </div>
           <div className={s.cautionBox} style={{ marginTop: 10 }}>
-            <strong>⚠️ 주의:</strong>{' '}
+            <strong>주의:</strong>{' '}
             <ul>
               <li>배우자 사망 시 2차 상속세 발생 (이중과세)</li>
               <li>자녀에게 분배가 장기적으로 유리할 수 있음</li>
@@ -729,11 +729,11 @@ function InheritTab(p: InheritTabProps) {
       )}
 
       <WarnList items={[
-        priorGift > 0 && '🔔 사전 증여액 10년 합산 적용.',
-        totalAsset >= 10_000_000_000 && '🔔 30억 초과분은 50% 최고세율 구간.',
-        totalAsset <= 500_000_000 && !p.hasSpouse && '🔔 일괄공제(5억) 범위 내로 상속세 0 가능성.',
-        p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `🔔 자녀가 없어 부모 ${p.parentsAlive}명이 배우자와 공동상속인 — 배우자 법정상속분이 ${p.parentsAlive === 2 ? '3/7' : '3/5'}로 줄어 배우자공제 한도도 줄어듭니다.`,
-        '🔔 본 도구는 단순 참고용 — 실제는 부동산 평가·기타 공제·신고 시점에 따라 차이.',
+        priorGift > 0 && '사전 증여액 10년 합산 적용.',
+        totalAsset >= 10_000_000_000 && '30억 초과분은 50% 최고세율 구간.',
+        totalAsset <= 500_000_000 && !p.hasSpouse && '일괄공제(5억) 범위 내로 상속세 0 가능성.',
+        p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `자녀가 없어 부모 ${p.parentsAlive}명이 배우자와 공동상속인 — 배우자 법정상속분이 ${p.parentsAlive === 2 ? '3/7' : '3/5'}로 줄어 배우자공제 한도도 줄어듭니다.`,
+        '본 도구는 단순 참고용 — 실제는 부동산 평가·기타 공제·신고 시점에 따라 차이.',
       ].filter(Boolean) as string[]} />
     </>
   )
@@ -791,7 +791,7 @@ function HeirsTab(p: HeirsTabProps) {
   return (
     <>
       <div className={s.infoBox}>
-        💡 <strong>법정상속분 자동 계산</strong> + 협의 분할(실제 비율) 입력 가능. 각 상속인이 받는 금액·세금 부담·세후 취득을 한 번에 확인.
+        <strong>법정상속분 자동 계산</strong> + 협의 분할(실제 비율) 입력 가능. 각 상속인이 받는 금액·세금 부담·세후 취득을 한 번에 확인.
       </div>
 
       {/* 입력 */}
@@ -858,7 +858,7 @@ function HeirsTab(p: HeirsTabProps) {
       {/* 결과 표 */}
       {distribution.noHeir ? (
         <div className={s.warnBox}>
-          ⚠️ 상속인이 없습니다. 배우자/자녀/부모/형제자매 중 하나는 입력해주세요.
+          상속인이 없습니다. 배우자/자녀/부모/형제자매 중 하나는 입력해주세요.
         </div>
       ) : distribution.heirs.length > 0 && totalAsset > 0 && (
         <>
@@ -933,7 +933,7 @@ function HeirsTab(p: HeirsTabProps) {
 
             {Math.abs(totalActualRatio - 1.0) > 0.01 && (
               <div className={s.warnBox} style={{ marginTop: 12 }}>
-                <strong>⚠️ 실제 비율 합계가 100%가 아닙니다 ({(totalActualRatio * 100).toFixed(1)}%).</strong>{' '}
+                <strong>실제 비율 합계가 100%가 아닙니다 ({(totalActualRatio * 100).toFixed(1)}%).</strong>{' '}
                 협의 분할은 합계 100%여야 합니다.
               </div>
             )}
@@ -961,7 +961,7 @@ function HeirsTab(p: HeirsTabProps) {
                         <td>{(h.legalReserveRatio * 100).toFixed(1)}%</td>
                         <td>{formatShortKRW(h.legalReserveAmount)}</td>
                         <td style={{ color: violated ? 'var(--red-600)' : 'var(--emerald-600)' }}>
-                          {violated ? '⚠️ 침해 가능' : '✅ 안전'}
+                          {violated ? '침해 가능' : '✓ 안전'}
                         </td>
                       </tr>
                     )
@@ -1036,7 +1036,7 @@ function SplitTab(p: SplitTabProps) {
   return (
     <>
       <div className={s.infoBox}>
-        💡 <strong>분산 증여로 절세 효과를 시뮬레이션</strong>합니다. 같은 금액이라도 「누구에게」 「몇 명에게」 「몇 년에 걸쳐」에 따라 세금이 크게 달라집니다.
+        <strong>분산 증여로 절세 효과를 시뮬레이션</strong>합니다. 같은 금액이라도 「누구에게」 「몇 명에게」 「몇 년에 걸쳐」에 따라 세금이 크게 달라집니다.
       </div>
 
       <div className={s.card}>
@@ -1113,7 +1113,7 @@ function SplitTab(p: SplitTabProps) {
           </table>
         </div>
         <div className={s.helperText} style={{ marginTop: 10 }}>
-          💡 10년마다 성인 자녀 1인당 5천만원까지 비과세 증여 가능. 부와 모가 각자 증여해도 합산해 과세하므로 공제는 두 사람을 합쳐 5천만원입니다.
+          10년마다 성인 자녀 1인당 5천만원까지 비과세 증여 가능. 부와 모가 각자 증여해도 합산해 과세하므로 공제는 두 사람을 합쳐 5천만원입니다.
         </div>
       </div>
 
@@ -1146,7 +1146,7 @@ function SplitTab(p: SplitTabProps) {
       </div>
 
       <div className={s.cautionBox}>
-        <strong>⚠️ 주의 — 분산 증여 핵심 규칙:</strong>
+        <strong>주의 — 분산 증여 핵심 규칙:</strong>
         <ul>
           <li>같은 직계존속(부·모·조부모)은 합산 5,000만 한도 (10년 단위)</li>
           <li>부와 모가 각자 증여해도 합산 과세 — 공제 합계 5,000만 (상증법 §47②)</li>
@@ -1190,7 +1190,7 @@ function CompareTab(p: CompareTabProps) {
   return (
     <>
       <div className={s.explainCard}>
-        💡 <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
+        <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
         증여 금액 <strong style={{ color: 'var(--accent)' }}>{formatShortKRW(p.giftAmount)}</strong>를{' '}
         지금 <strong style={{ color: 'var(--cyan-600)' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'var(--orange-600)' }}>상속</strong>할 때.
         <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
@@ -1217,13 +1217,13 @@ function CompareTab(p: CompareTabProps) {
           <div className={s.compareLabel}>지금 증여</div>
           <div className={s.compareValue}>{formatShortKRW(giftResult.finalTax)}</div>
           <div className={s.compareSub}>세후 이전 금액 {formatShortKRW(giftAfter)}</div>
-          {giftBetter && <span className={s.winnerBadge}>✅ 유리</span>}
+          {giftBetter && <span className={s.winnerBadge}>✓ 유리</span>}
         </div>
         <div className={`${s.compareCard} ${s.compareInherit}`}>
           <div className={s.compareLabel}>나중 상속</div>
           <div className={s.compareValue}>{formatShortKRW(inheritResult.finalTax)}</div>
           <div className={s.compareSub}>세후 이전 금액 {formatShortKRW(inheritAfter)}</div>
-          {!giftBetter && inheritResult.finalTax !== giftResult.finalTax && <span className={s.winnerBadge}>✅ 유리</span>}
+          {!giftBetter && inheritResult.finalTax !== giftResult.finalTax && <span className={s.winnerBadge}>✓ 유리</span>}
         </div>
       </div>
 
@@ -1262,9 +1262,9 @@ function CompareTab(p: CompareTabProps) {
       </div>
 
       <WarnList items={[
-        p.prevGift > 0 && '🔔 10년 내 증여 이력이 있어 합산.',
-        p.hasSpouse && '🔔 배우자 상속공제 적용 시 결과 크게 달라짐 (최대 30억).',
-        '🔔 본 비교는 단순 참고 — 실제 세무 의사결정은 세무사 상담 필수.',
+        p.prevGift > 0 && '10년 내 증여 이력이 있어 합산.',
+        p.hasSpouse && '배우자 상속공제 적용 시 결과 크게 달라짐 (최대 30억).',
+        '본 비교는 단순 참고 — 실제 세무 의사결정은 세무사 상담 필수.',
       ].filter(Boolean) as string[]} />
     </>
   )

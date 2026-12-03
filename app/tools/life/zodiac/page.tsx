@@ -193,7 +193,7 @@ export default function ZodiacPage() {
 
           <details>
             <summary style={{ cursor: 'pointer', fontSize: '13px', fontWeight: 700, color: 'var(--accent)', padding: '10px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', listStyle: 'none' }}>
-              📜 1924~2043년 간지 120년 전체표 펼쳐보기
+              1924~2043년 간지 120년 전체표 펼쳐보기
             </summary>
             <div style={{ marginTop: 16 }}>
           <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>甲子(갑자) 1924 ~ 癸亥(계해) 1983</h3>
@@ -523,17 +523,16 @@ export default function ZodiacPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/age',          icon: '🎂', name: '만 나이 계산기',            desc: '법 개정 기준 만 나이' },
-              { href: '/tools/date/lunar',        icon: '🌙', name: '양력 음력 변환기',             desc: '음력 ↔ 양력 변환·간지 확인' },
-              { href: '/tools/date/history-era',  icon: '📜', name: '연호·연대 변환기',     desc: '단기·조선 왕 연호·간지' },
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-Day 계산기',    desc: '생일까지·두 날짜 사이·페이스' },
+              { href: '/tools/date/age',          name: '만 나이 계산기',            desc: '법 개정 기준 만 나이' },
+              { href: '/tools/date/lunar',        name: '양력 음력 변환기',             desc: '음력 ↔ 양력 변환·간지 확인' },
+              { href: '/tools/date/history-era',  name: '연호·연대 변환기',     desc: '단기·조선 왕 연호·간지' },
+              { href: '/tools/date/dday',         name: 'D-Day 계산기',    desc: '생일까지·두 날짜 사이·페이스' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '20px' }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '2px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)' }}>{t.desc}</div>

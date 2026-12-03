@@ -10,11 +10,11 @@ import ResultBand from '@/components/ResultBand'
  * 제품 종류
  * ───────────────────────────────────────────────────────── */
 const PRODUCTS = [
-  { id: 'curtain', icon: '🪟', label: '커튼',       sub: '주름·천',       cls: 'prodCurtain' },
-  { id: 'blind',   icon: '🎚️', label: '블라인드',  sub: '슬랫',          cls: 'prodBlind' },
-  { id: 'roll',    icon: '📜', label: '롤스크린',  sub: '단순',          cls: 'prodRoll' },
-  { id: 'roman',   icon: '🧵', label: '로만쉐이드', sub: '가로 주름',    cls: 'prodRoman' },
-  { id: 'vert',    icon: '|',  label: '버티칼',    sub: '세로형',        cls: 'prodVert' },
+  { id: 'curtain', label: '커튼',       sub: '주름·천',       cls: 'prodCurtain' },
+  { id: 'blind',   label: '블라인드',  sub: '슬랫',          cls: 'prodBlind' },
+  { id: 'roll',    label: '롤스크린',  sub: '단순',          cls: 'prodRoll' },
+  { id: 'roman',   label: '로만쉐이드', sub: '가로 주름',    cls: 'prodRoman' },
+  { id: 'vert',    label: '버티칼',    sub: '세로형',        cls: 'prodVert' },
 ] as const
 type ProductId = typeof PRODUCTS[number]['id']
 
@@ -30,11 +30,11 @@ const LOCATIONS = [
 ]
 
 const INSTALL_TYPES = [
-  { id: 'ceiling-recessed', icon: '🟪', label: '천장 매립',    sub: '커튼박스',     cls: 'installCeilingRecessed', noteCls: 'noteCeilingRecessed', forCurtain: true,  forBlind: false },
-  { id: 'ceiling-mount',    icon: '🟨', label: '천장 부착',    sub: '천장 직접',    cls: 'installCeilingMount',    noteCls: 'noteCeilingMount',    forCurtain: true,  forBlind: false },
-  { id: 'wall-mount',       icon: '⬜', label: '벽면 부착',    sub: '가장 일반적',  cls: 'installWallMount',       noteCls: 'noteWallMount',       forCurtain: true,  forBlind: false },
-  { id: 'inside-mount',     icon: '🔷', label: '창문틀 안',    sub: '인사이드',     cls: 'installInside',          noteCls: 'noteInside',          forCurtain: false, forBlind: true  },
-  { id: 'outside-mount',    icon: '🔶', label: '창문틀 밖',    sub: '아웃사이드',   cls: 'installOutside',         noteCls: 'noteOutside',         forCurtain: false, forBlind: true  },
+  { id: 'ceiling-recessed', label: '천장 매립',    sub: '커튼박스',     cls: 'installCeilingRecessed', noteCls: 'noteCeilingRecessed', forCurtain: true,  forBlind: false },
+  { id: 'ceiling-mount',    label: '천장 부착',    sub: '천장 직접',    cls: 'installCeilingMount',    noteCls: 'noteCeilingMount',    forCurtain: true,  forBlind: false },
+  { id: 'wall-mount',       label: '벽면 부착',    sub: '가장 일반적',  cls: 'installWallMount',       noteCls: 'noteWallMount',       forCurtain: true,  forBlind: false },
+  { id: 'inside-mount',     label: '창문틀 안',    sub: '인사이드',     cls: 'installInside',          noteCls: 'noteInside',          forCurtain: false, forBlind: true  },
+  { id: 'outside-mount',    label: '창문틀 밖',    sub: '아웃사이드',   cls: 'installOutside',         noteCls: 'noteOutside',         forCurtain: false, forBlind: true  },
 ] as const
 type InstallId = typeof INSTALL_TYPES[number]['id']
 
@@ -202,7 +202,7 @@ export default function CurtainBlindClient() {
   function handleCopy() {
     const lines: string[] = []
     const productName = PRODUCTS.find(p => p.id === productId)?.label ?? ''
-    lines.push(`🪟 ${productName} 추천 사이즈`)
+    lines.push(`${productName} 추천 사이즈`)
     lines.push(`창문: ${winW} × ${winH}cm`)
     if (result.type === 'curtain') {
       lines.push(`커튼봉 길이: ${fmt(result.rodLength)}cm`)
@@ -270,7 +270,6 @@ export default function CurtainBlindClient() {
             <div className={styles.productGrid}>
               {PRODUCTS.map(p => (
                 <button key={p.id} type="button" aria-pressed={productId === p.id} className={`${styles.productBtn} ${styles[p.cls]} ${productId === p.id ? styles.prodActive : ''}`} onClick={() => selectProduct(p.id)}>
-                  <span className={styles.icon}>{p.icon}</span>
                   {p.label}
                   <small>{p.sub}</small>
                 </button>
@@ -330,7 +329,7 @@ export default function CurtainBlindClient() {
                 </div>
                 {frameDepth > 0 && frameDepth < 6 && (
                   <div role="alert" style={{ marginTop: 8, background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '10px 12px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
-                    ⚠️ 창문틀 깊이 {fmt(frameDepth)}cm — 인사이드 마운트는 <strong>6cm 이상</strong> 권장. 깊이가 부족하면 본체가 튀어나오니 <strong>아웃사이드(창문틀 밖)</strong>를 권장합니다.
+                    창문틀 깊이 {fmt(frameDepth)}cm — 인사이드 마운트는 <strong>6cm 이상</strong> 권장. 깊이가 부족하면 본체가 튀어나오니 <strong>아웃사이드(창문틀 밖)</strong>를 권장합니다.
                   </div>
                 )}
               </>
@@ -348,7 +347,6 @@ export default function CurtainBlindClient() {
                 .filter(i => isCurtainFamily ? i.forCurtain : i.forBlind)
                 .map(i => (
                   <button key={i.id} type="button" aria-pressed={installId === i.id} className={`${styles.installBtn} ${styles[i.cls]} ${installId === i.id ? styles.installActive : ''}`} onClick={() => setInstallId(i.id)}>
-                    <span style={{ fontSize: 16 }}>{i.icon}</span>
                     <span>{i.label}</span>
                     <small style={{ fontSize: 13, color: 'var(--muted)' }}>{i.sub}</small>
                   </button>
@@ -451,8 +449,8 @@ export default function CurtainBlindClient() {
             return (
               <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--danger)', borderLeft: '3px solid var(--danger)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                 {isCeil
-                  ? `⚠️ 천장 높이(${fmt(ceilingH)}cm)가 창문 상단(${fmt(windowTop)}cm = 하단 ${fmt(winFromFloor)} + 높이 ${fmt(winH)})보다 낮습니다. 천장 높이 또는 창문 하단~바닥 값을 확인하세요.`
-                  : `⚠️ 벽 부착 봉 위치(창문 상단 +10cm = ${fmt(wallRodTop)}cm)가 천장(${fmt(ceilingH)}cm)보다 높습니다. 창문이 천장에 닿을 듯 높아 벽면 봉 설치가 어렵습니다 — 천장 부착을 고려하거나 입력값을 확인하세요. 아래 길이는 봉을 천장 높이에 단다고 보고 계산했습니다.`}
+                  ? `천장 높이(${fmt(ceilingH)}cm)가 창문 상단(${fmt(windowTop)}cm = 하단 ${fmt(winFromFloor)} + 높이 ${fmt(winH)})보다 낮습니다. 천장 높이 또는 창문 하단~바닥 값을 확인하세요.`
+                  : `벽 부착 봉 위치(창문 상단 +10cm = ${fmt(wallRodTop)}cm)가 천장(${fmt(ceilingH)}cm)보다 높습니다. 창문이 천장에 닿을 듯 높아 벽면 봉 설치가 어렵습니다 — 천장 부착을 고려하거나 입력값을 확인하세요. 아래 길이는 봉을 천장 높이에 단다고 보고 계산했습니다.`}
               </div>
             )
           })()}
@@ -516,7 +514,7 @@ export default function CurtainBlindClient() {
           {/* 패널 담당 폭(봉 구간 ÷ 패널수) 과다 경고 — 200cm 초과 시 봉 처짐·작동 불량 */}
           {result.type === 'curtain' && (result.rodLength / result.panelCount) > 200 && (
             <div role="alert" style={{ background: 'var(--bg2)', border: '1px solid var(--warning)', borderLeft: '3px solid var(--warning)', borderRadius: 10, padding: '12px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
-              ⚠️ <strong>1패널이 약 {fmt(result.rodLength / result.panelCount)}cm 구간을 담당</strong>합니다 — 권장 200cm 초과. 무게로 봉이 처지거나 여닫기가 불편할 수 있으니 <strong>분할 수를 늘리세요</strong>
+              <strong>1패널이 약 {fmt(result.rodLength / result.panelCount)}cm 구간을 담당</strong>합니다 — 권장 200cm 초과. 무게로 봉이 처지거나 여닫기가 불편할 수 있으니 <strong>분할 수를 늘리세요</strong>
               {(() => {
                 const next = result.panelCount < 3 ? 3 : result.panelCount + 1
                 const cover = result.rodLength / next

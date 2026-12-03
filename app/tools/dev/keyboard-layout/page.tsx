@@ -59,9 +59,9 @@ const FAQ_LD = [
 ]
 
 const relatedTools = [
-  { href: '/tools/dev/url-encode', icon: '🔗', name: 'URL 인코더/디코더', desc: '퍼센트 인코딩·한글 URL 변환' },
-  { href: '/tools/art/charcount', icon: '🔡', name: '글자수 세기', desc: '바이트·플랫폼 글자수 한도' },
-  { href: '/tools/dev/number-base', icon: '🔢', name: '진법 변환기', desc: 'ASCII·유니코드 코드 변환' },
+  { href: '/tools/dev/url-encode', name: 'URL 인코더/디코더', desc: '퍼센트 인코딩·한글 URL 변환' },
+  { href: '/tools/art/charcount', name: '글자수 세기', desc: '바이트·플랫폼 글자수 한도' },
+  { href: '/tools/dev/number-base', name: '진법 변환기', desc: 'ASCII·유니코드 코드 변환' },
 ]
 
 export default function KeyboardLayoutPage() {
@@ -304,7 +304,6 @@ export default function KeyboardLayoutPage() {
                 href={t.href}
                 style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}
               >
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

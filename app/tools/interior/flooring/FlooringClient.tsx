@@ -21,7 +21,6 @@ const nextFlId = () => `fl-${++_flIdCounter}`
 interface FlooringType {
   id: string
   name: string
-  icon: string
   unitType: 'box' | 'tile' | 'roll'
   unitArea: number          // ㎡/단위
   unitLabel: string         // '박스' | '장' | '미터'
@@ -34,19 +33,19 @@ interface FlooringType {
   note: string
 }
 const FLOORING_TYPES: FlooringType[] = [
-  { id: 'vinyl',      name: '장판 (PVC)',     icon: '📜', unitType: 'roll', unitArea: 1.8, unitLabel: '미터',
+  { id: 'vinyl',      name: '장판 (PVC)',     unitType: 'roll', unitArea: 1.8, unitLabel: '미터',
     rollWidth: 1.8, avgPrice: 12000, badge: '저렴',     badgeCls: 'bgVinyl',     cls: 'flVinyl',      note: '공동주택 가장 일반적' },
-  { id: 'laminate',   name: '강화마루',        icon: '🪵', unitType: 'box',  unitArea: 2.4, unitLabel: '박스',
+  { id: 'laminate',   name: '강화마루',        unitType: 'box',  unitArea: 2.4, unitLabel: '박스',
     avgPrice: 28000, badge: '표준', badgeCls: 'bgLaminate', cls: 'flLaminate', note: 'HDF + 데코필름, 콜리지·층간소음↓' },
-  { id: 'engineered', name: '강마루',          icon: '🪵', unitType: 'box',  unitArea: 2.6, unitLabel: '박스',
+  { id: 'engineered', name: '강마루',          unitType: 'box',  unitArea: 2.6, unitLabel: '박스',
     avgPrice: 45000, badge: '고급', badgeCls: 'bgEngineered', cls: 'flEngineered', note: '합판 + 고압 멜라민(HPM) 표면, 난방 적합·찍힘에 강함' },
-  { id: 'hardwood',   name: '원목마루',        icon: '🌳', unitType: 'box',  unitArea: 2.0, unitLabel: '박스',
+  { id: 'hardwood',   name: '원목마루',        unitType: 'box',  unitArea: 2.0, unitLabel: '박스',
     avgPrice: 80000, badge: '프리미엄', badgeCls: 'bgHardwood', cls: 'flHardwood', note: '천연원목, 보수 가능' },
-  { id: 'decoTile',   name: '데코타일 (LVT)',  icon: '⬜',  unitType: 'box',  unitArea: 3.3, unitLabel: '박스',
+  { id: 'decoTile',   name: '데코타일 (LVT)',  unitType: 'box',  unitArea: 3.3, unitLabel: '박스',
     avgPrice: 25000, badge: '방수', badgeCls: 'bgDecoTile',   cls: 'flDecoTile',   note: '비닐 타일, 디자인 다양' },
-  { id: 'porcelain',  name: '도기·자기 타일', icon: '🟫', unitType: 'tile', unitArea: 0.36, unitLabel: '장',
+  { id: 'porcelain',  name: '도기·자기 타일', unitType: 'tile', unitArea: 0.36, unitLabel: '장',
     tileSize: '60 × 60cm', avgPrice: 35000, badge: '내구', badgeCls: 'bgPorcelain', cls: 'flPorcelain', note: '욕실·주방, 내수성·내구성' },
-  { id: 'custom',     name: '직접 입력',       icon: '⚙️', unitType: 'box',  unitArea: 2.0, unitLabel: '단위',
+  { id: 'custom',     name: '직접 입력',       unitType: 'box',  unitArea: 2.0, unitLabel: '단위',
     avgPrice: 30000, badge: '',     badgeCls: 'bgVinyl',      cls: 'flCustom',     note: '' },
 ]
 
@@ -357,7 +356,7 @@ export default function FlooringClient() {
     const lines: string[] = []
     if (tab === 'simple') {
       lines.push(
-        '🪵 바닥재 소요량 계산 결과',
+        '바닥재 소요량 계산 결과',
         `방: ${dims.width.toFixed(2)} × ${dims.length.toFixed(2)}m (${fmt(dims.area)}㎡, ${fmt(dims.area / PYUNG_TO_M2, 1)}평)`,
         `바닥재: ${fl.name} (${calc.displayUnitDesc})`,
         `시공 방식: ${method.name} (로스 +${method.loss}%) + 추가 로스율 ${lossPct}% = 총 ${calc.totalLossPct}%`,
@@ -365,13 +364,13 @@ export default function FlooringClient() {
         `자재비: ${fmtKRW(calc.totalCost)}`,
       )
     } else if (tab === 'detail') {
-      lines.push('🪵 바닥재 소요량 (방별)')
+      lines.push('바닥재 소요량 (방별)')
       t2Rooms.forEach(r => {
         lines.push(`  ${r.name}: ${fmt(r.area)}㎡ ${r.flooringName} → ${r.units}${r.unitLabel} (${fmtKRW(r.cost)})`)
       })
       lines.push(`합계: ${fmt(t2Total.area)}㎡ → ${t2UnitsByLabel} (${fmtKRW(t2Total.cost)})`)
     } else {
-      lines.push('🪵 바닥재 견적')
+      lines.push('바닥재 견적')
       if (quoteSrc === 'detail') {
         detailMaterialRows.forEach(g => {
           lines.push(`${g.name} ${fmt(g.buyArea)}㎡ × ${fmt(g.price)}원 = ${fmtKRW(g.cost)}`)
@@ -440,7 +439,7 @@ export default function FlooringClient() {
                 )}
                 {dims.area > 0
                   ? <p className={styles.areaShow}>약 {fmt(dims.area)}㎡ (정사각형 가정)</p>
-                  : <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>⚠️ 평수를 입력하세요</p>}
+                  : <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>평수를 입력하세요</p>}
               </>
             ) : (
               <>
@@ -451,7 +450,7 @@ export default function FlooringClient() {
                 </div>
                 {dims.area > 0
                   ? <p className={styles.areaShow}>약 {fmt(dims.area)}㎡ (≈ {fmt(dims.area / PYUNG_TO_M2, 1)}평)</p>
-                  : <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>⚠️ 가로·세로(m)를 입력하세요</p>}
+                  : <p className={styles.areaShow} style={{ color: 'var(--danger)' }}>가로·세로(m)를 입력하세요</p>}
               </>
             )}
           </div>
@@ -464,7 +463,6 @@ export default function FlooringClient() {
             <div className={styles.flooringGrid}>
               {FLOORING_TYPES.map(f => (
                 <button key={f.id} type="button" aria-pressed={flId === f.id} className={`${styles.flooringCard} ${styles[f.cls]} ${flId === f.id ? styles.flActive : ''}`} onClick={() => selectFlooring(f.id)}>
-                  <span className="icon">{f.icon}</span>
                   <p className={styles.flooringName}>{f.name}</p>
                   {f.unitType === 'box' && f.id !== 'custom' && <p className={styles.flooringSpec}>1박스 {f.unitArea}㎡</p>}
                   {f.unitType === 'tile' && <p className={styles.flooringSpec}>{f.tileSize}</p>}
@@ -747,7 +745,7 @@ export default function FlooringClient() {
                     <span className={styles.subLabel}>바닥재</span>
                     <select className={styles.roomMiniSelect} aria-label={`${roomLabel} 바닥재`} value={r.flooringId} onChange={e => updateRoom(r.id, { flooringId: e.target.value })}>
                       {FLOORING_TYPES.filter(f => f.id !== 'custom').map(f => (
-                        <option key={f.id} value={f.id}>{f.icon} {f.name} (1{f.unitLabel} {f.unitArea}㎡)</option>
+                        <option key={f.id} value={f.id}>{f.name} (1{f.unitLabel} {f.unitArea}㎡)</option>
                       ))}
                     </select>
                   </div>

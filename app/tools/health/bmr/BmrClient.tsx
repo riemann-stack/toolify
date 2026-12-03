@@ -19,9 +19,9 @@ import ResultBand from '@/components/ResultBand'
 type Tab = 'bmr' | 'budget'
 type ActivityMode = 'simple' | 'detailed'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'bmr',      name: 'BMR·TDEE',   icon: '' },
-  { id: 'budget',   name: '칼로리 예산', icon: '' },
+const TABS: { id: Tab; name: string }[] = [
+  { id: 'bmr',      name: 'BMR·TDEE' },
+  { id: 'budget',   name: '칼로리 예산' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -189,7 +189,7 @@ export default function BmrClient() {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }}>{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
@@ -233,7 +233,7 @@ export default function BmrClient() {
 
       {teenWarn && (
         <div className={styles.criticalBox}>
-          🔴 <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기 영양 필요량이 성인 공식과 다릅니다.
+          <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기 영양 필요량이 성인 공식과 다릅니다.
           소아청소년과 전문의 상담을 권장합니다.
         </div>
       )}
@@ -308,8 +308,8 @@ export default function BmrClient() {
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
               {actMode === 'simple'
-                ? '💡 빠른 추정 — 5단계 활동 계수로 BMR × 계수.'
-                : '💡 직업 활동·일일 걸음·주간 운동을 분리하고 운동 칼로리에 체중(MET)까지 반영해 더 현실적으로 추정합니다.'}
+                ? '빠른 추정 — 5단계 활동 계수로 BMR × 계수.'
+                : '직업 활동·일일 걸음·주간 운동을 분리하고 운동 칼로리에 체중(MET)까지 반영해 더 현실적으로 추정합니다.'}
             </p>
           </div>
 
@@ -435,7 +435,7 @@ export default function BmrClient() {
                     {effectiveFormulaName} · {actMode === 'detailed' ? '정밀 (직업·걸음·운동)' : `${ACTIVITY_FACTORS[actIdx].name} (×${ACTIVITY_FACTORS[actIdx].factor})`}
                   </div>
                   <div className={styles.heroDisclaimer}>
-                    💡 BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
+                    BMR은 자동차 공회전, TDEE는 실제 주행 — 식단 설계는 TDEE 기준
                   </div>
                 </div>
               </ResultBand>
@@ -484,14 +484,14 @@ export default function BmrClient() {
                   })}
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                  💡 일반인은 <strong style={{ color: 'var(--text)' }}>Mifflin-St Jeor</strong>이 권장(현재 널리 사용), 체지방률 정확하면 <strong style={{ color: 'var(--text)' }}>Katch-McArdle</strong>이 더 정확. 모두 추정치로 ±10% 오차 가능합니다.
+                  일반인은 <strong style={{ color: 'var(--text)' }}>Mifflin-St Jeor</strong>이 권장(현재 널리 사용), 체지방률 정확하면 <strong style={{ color: 'var(--text)' }}>Katch-McArdle</strong>이 더 정확. 모두 추정치로 ±10% 오차 가능합니다.
                 </p>
               </div>
 
               {/* 목표별 칼로리 — 18세 미만은 성인 감량/증량 목표 차단 */}
               {teenWarn ? (
                 <div className={styles.criticalBox}>
-                  🔴 <strong>18세 미만</strong>은 성장기 영양 필요량이 성인 공식과 달라 <strong>감량·증량 목표 칼로리를 제공하지 않습니다.</strong> 위 BMR·TDEE는 참고용이며, 식단·체중 목표는 소아청소년과 전문의와 상담하세요.
+                  <strong>18세 미만</strong>은 성장기 영양 필요량이 성인 공식과 달라 <strong>감량·증량 목표 칼로리를 제공하지 않습니다.</strong> 위 BMR·TDEE는 참고용이며, 식단·체중 목표는 소아청소년과 전문의와 상담하세요.
                 </div>
               ) : (
               <div className={styles.card}>
@@ -503,7 +503,7 @@ export default function BmrClient() {
                       <div key={g.id}
                         className={`${styles.goalRow} ${isMaintain ? styles.goalRowMaintain : ''} ${g.warning ? styles.goalWarning : ''}`}>
                         <span className={styles.goalName}>
-                          {g.warning && '⚠️ '}{g.name}
+                          {g.name}{g.warning && ' (주의)'}
                           <small>{GOAL_PRESETS.find(p => p.id === g.id)?.desc.split('/')[0].trim()}</small>
                         </span>
                         <span className={styles.goalKcal}>{fmt(g.daily)}</span>
@@ -522,14 +522,14 @@ export default function BmrClient() {
               {/* 안전 경고 */}
               {safety && safety.warnings.length > 0 && (
                 <div className={styles.criticalBox}>
-                  <strong>⚠️ 「빠른 감량(TDEE −20%)」 목표{dietGoal ? ` ${fmt(dietGoal.daily)}kcal` : ''}를 적용하면</strong>
+                  <strong>「빠른 감량(TDEE −20%)」 목표{dietGoal ? ` ${fmt(dietGoal.daily)}kcal` : ''}를 적용하면</strong>
                   <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                     {safety.warnings.map((w, i) => (
                       <li key={i} style={{ marginBottom: 4 }}>{w}</li>
                     ))}
                   </ul>
                   <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                    💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
+                    체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
                   </p>
                 </div>
               )}
@@ -561,7 +561,7 @@ export default function BmrClient() {
 
           {teenWarn ? (
             <div className={styles.criticalBox}>
-              🔴 <strong>18세 미만</strong>은 성장기 영양 기준이 성인 공식과 달라 <strong>칼로리 예산·목표를 제공하지 않습니다.</strong> 소아청소년과 전문의와 상담하세요.
+              <strong>18세 미만</strong>은 성장기 영양 기준이 성인 공식과 달라 <strong>칼로리 예산·목표를 제공하지 않습니다.</strong> 소아청소년과 전문의와 상담하세요.
             </div>
           ) : !bmr || !tdeeSimple || !budgetGoal ? (
             <div className={styles.empty}>
@@ -667,13 +667,13 @@ export default function BmrClient() {
                       <span>매크로</span><span>비율</span><span>그램</span><span>칼로리</span>
                     </div>
                     <div className={styles.macroRow}>
-                      <span>🍚 탄수화물</span><span>{macros.carb.percent}%</span><span>{macros.carb.grams}g</span><span>{fmt(macros.carb.kcal)}</span>
+                      <span>탄수화물</span><span>{macros.carb.percent}%</span><span>{macros.carb.grams}g</span><span>{fmt(macros.carb.kcal)}</span>
                     </div>
                     <div className={styles.macroRow}>
-                      <span>🥩 단백질</span><span>{macros.protein.percent}%</span><span>{macros.protein.grams}g</span><span>{fmt(macros.protein.kcal)}</span>
+                      <span>단백질</span><span>{macros.protein.percent}%</span><span>{macros.protein.grams}g</span><span>{fmt(macros.protein.kcal)}</span>
                     </div>
                     <div className={styles.macroRow}>
-                      <span>🥑 지방</span><span>{macros.fat.percent}%</span><span>{macros.fat.grams}g</span><span>{fmt(macros.fat.kcal)}</span>
+                      <span>지방</span><span>{macros.fat.percent}%</span><span>{macros.fat.grams}g</span><span>{fmt(macros.fat.kcal)}</span>
                     </div>
                   </div>
                 </div>
@@ -691,7 +691,7 @@ export default function BmrClient() {
                   ))}
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                  💡 오늘 예산 <strong style={{ color: 'var(--cyan-600)' }}>{fmt(budgetGoal.daily)}kcal</strong> ≈ 밥 {Math.floor(budgetGoal.daily / 300)}공기 + 단백질·지방·야채 균형
+                  오늘 예산 <strong style={{ color: 'var(--cyan-600)' }}>{fmt(budgetGoal.daily)}kcal</strong> ≈ 밥 {Math.floor(budgetGoal.daily / 300)}공기 + 단백질·지방·야채 균형
                 </p>
               </div>
             </>
@@ -722,7 +722,7 @@ export default function BmrClient() {
 
       {/* 면책 강화 */}
       <div className={styles.warnBox}>
-        💛 <strong>BMR/TDEE는 추정치입니다.</strong> 의학적 진단·치료 도구가 아니며, 실제 소비량은 호르몬·근육·수면·약물·만성질환에 따라 다릅니다.
+        <strong>BMR/TDEE는 추정치입니다.</strong> 의학적 진단·치료 도구가 아니며, 실제 소비량은 호르몬·근육·수면·약물·만성질환에 따라 다릅니다.
         체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong>1577-0199</strong> · 자살예방 <strong>109</strong> (24시간).
       </div>
     </div>

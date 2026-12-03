@@ -183,7 +183,7 @@ export default function KinshipClient() {
           <div className={s.card}>
             <span className={s.cardLabel}>민법상 친족인가요?</span>
             <p className={s.legalText}>
-              {legal?.relative ? '✅ 친족' : '❌ 친족 아님'}
+              {legal?.relative ? '✓ 친족' : '✕ 친족 아님'}
               <span className={s.legalBasis}>{legal?.basis}</span>
             </p>
           </div>

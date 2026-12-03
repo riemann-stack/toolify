@@ -381,9 +381,9 @@ export default function CronPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/dev/json', icon: '📋', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·트리·검증' },
-              { href: '/tools/dev/regex', icon: '🔍', name: '정규식 테스터', desc: '패턴 매칭·그룹·치환 미리보기' },
-              { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
+              { href: '/tools/dev/json', name: 'JSON 포맷터', desc: 'JSON 정렬·압축·트리·검증' },
+              { href: '/tools/dev/regex', name: '정규식 테스터', desc: '패턴 매칭·그룹·치환 미리보기' },
+              { href: '/tools/dev/base64', name: 'Base64 인코더/디코더', desc: '텍스트·파일·JWT Base64 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -398,7 +398,6 @@ export default function CronPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

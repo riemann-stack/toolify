@@ -209,7 +209,7 @@ export default function SeveranceClient() {
       {/* 저장 안내 + 초기화 */}
       <div className={s.card}>
         <p className={s.helpText} style={{ margin: 0 }}>
-          🔒 입력한 입사·퇴사일·급여·상여·연차 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제 시 사라지며, 공용 PC라면 사용 후 초기화하세요.
+          입력한 입사·퇴사일·급여·상여·연차 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제 시 사라지며, 공용 PC라면 사용 후 초기화하세요.
         </p>
         <button
           type="button"
@@ -283,7 +283,7 @@ export default function SeveranceClient() {
       {/* 적격성 경고 — 날짜가 유효할 때만 판정 (NaN 비교는 자격 충족으로 오판됨) */}
       {datesValid && !eligibility.eligible && (
         <div className={s.warnCardStrong}>
-          <strong>🚨 법정 퇴직금 발생 X</strong>
+          <strong>법정 퇴직금 발생 X</strong>
           <p>
             {eligibility.reasons.map((r, i) => <span key={i}>{r}<br /></span>)}
             계속근로기간 1년 이상 + 주 15시간 이상이어야 법정 퇴직금 발생 (근로자퇴직급여 보장법 §4).
@@ -292,7 +292,7 @@ export default function SeveranceClient() {
       )}
       {datesValid && eligibility.warnings.length > 0 && (
         <div className={s.warnCard}>
-          <strong>⚠️ 주의</strong>
+          <strong>주의</strong>
           <p>{eligibility.warnings.join(' · ')}</p>
         </div>
       )}
@@ -419,7 +419,7 @@ export default function SeveranceClient() {
               </table>
             </div>
             <div className={s.tipBox}>
-              💡 평균임금({fmt(dailyAvgWage * 10000, 0)}원) {dailyAvgWage >= dailyOrdWage ? '≥' : '<'} 통상임금({fmt(dailyOrdWage * 10000, 0)}원)
+              평균임금({fmt(dailyAvgWage * 10000, 0)}원) {dailyAvgWage >= dailyOrdWage ? '≥' : '<'} 통상임금({fmt(dailyOrdWage * 10000, 0)}원)
               → <strong>{appliedReason}</strong> (근로기준법 §2)
             </div>
           </div>
@@ -559,7 +559,7 @@ export default function SeveranceClient() {
                     <p className={s.milestoneYear}>{m.years}년</p>
                     <p className={s.milestoneDate}>{fmtDate(m.target)}</p>
                     <p className={s.milestoneOffset} style={{ color: m.offset > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
-                      {m.offset > 0 ? `${m.offset}일 더 근무 필요` : m.offset === 0 ? '✅ 도달' : `이미 ${-m.offset}일 초과`}
+                      {m.offset > 0 ? `${m.offset}일 더 근무 필요` : m.offset === 0 ? '✓ 도달' : `이미 ${-m.offset}일 초과`}
                     </p>
                   </div>
                 ))}
@@ -629,18 +629,18 @@ export default function SeveranceClient() {
                   title={p.desc}
                   aria-pressed={pensionMode === p.id}
                 >
-                  {p.emoji} {p.label}
+                  {p.label}
                 </button>
               ))}
             </div>
             <div className={s.tipBox}>
-              💡 {PENSIONS.find((p) => p.id === pensionMode)!.desc}
+              {PENSIONS.find((p) => p.id === pensionMode)!.desc}
             </div>
           </div>
 
           {pensionMode === 'dc' && (
             <div className={s.warnCardStrong}>
-              <strong>⚠️ DC형은 별도 계산 필요</strong>
+              <strong>DC형은 별도 계산 필요</strong>
               <p>
                 DC형 퇴직연금은 <strong>회사가 매년 임금총액의 1/12 이상을 적립</strong>하고
                 근로자 운용에 따라 결과가 달라집니다.<br />
@@ -717,12 +717,12 @@ export default function SeveranceClient() {
           <div className={s.warnCard}>
             <strong>퇴사 전 체크리스트</strong>
             <p>
-              ✅ <strong>미사용 연차</strong>를 모두 사용·정산 받기<br />
-              ✅ 마지막 월급 정확 계산 (일할 계산 X / O 회사 규정 확인)<br />
-              ✅ 퇴직금 14일 내 지급 의무 (지연 시 지연이자 발생)<br />
-              ✅ 4대보험 상실 신고 → 다음 직장 또는 지역가입 전환<br />
-              ✅ 퇴직소득세 원천징수 영수증 보관 (연말정산 시)<br />
-              ✅ 300만원 초과 퇴직급여는 IRP 계좌 의무 이전(55세 미만) — 사전 개설
+              ✓ <strong>미사용 연차</strong>를 모두 사용·정산 받기<br />
+              ✓ 마지막 월급 정확 계산 (일할 계산 X / O 회사 규정 확인)<br />
+              ✓ 퇴직금 14일 내 지급 의무 (지연 시 지연이자 발생)<br />
+              ✓ 4대보험 상실 신고 → 다음 직장 또는 지역가입 전환<br />
+              ✓ 퇴직소득세 원천징수 영수증 보관 (연말정산 시)<br />
+              ✓ 300만원 초과 퇴직급여는 IRP 계좌 의무 이전(55세 미만) — 사전 개설
             </p>
           </div>
         </>

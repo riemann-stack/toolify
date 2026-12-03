@@ -350,17 +350,16 @@ export default function DrakePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/lotto',        icon: '🎰', name: '로또 번호 생성기',   desc: '확률의 재미 · 당첨 확률 1/814만' },
-              { href: '/tools/art/golden-ratio', icon: '🌀', name: '황금 비율 계산기',   desc: '우주와 자연을 관통하는 수학' },
-              { href: '/tools/art/frequency',   icon: '🎵', name: '주파수↔음정 변환기', desc: '우주 전파·SETI 주파수 대역 이해' },
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-day 계산기',      desc: '제1회 외계인 접촉까지 D-day?' },
+              { href: '/tools/life/lotto',        name: '로또 번호 생성기',   desc: '확률의 재미 · 당첨 확률 1/814만' },
+              { href: '/tools/art/golden-ratio', name: '황금 비율 계산기',   desc: '우주와 자연을 관통하는 수학' },
+              { href: '/tools/art/frequency',   name: '주파수↔음정 변환기', desc: '우주 전파·SETI 주파수 대역 이해' },
+              { href: '/tools/date/dday',         name: 'D-day 계산기',      desc: '제1회 외계인 접촉까지 D-day?' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

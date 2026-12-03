@@ -429,32 +429,26 @@ export default function SleepDebtPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
             <Link href="/tools/health/caffeine" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>☕</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>카페인 잔존량 트래커</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>취침 시 잔존량 영향</div>
             </Link>
             <Link href="/tools/health/blood-alcohol" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍺</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>혈중알코올 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>알코올과 수면 질</div>
             </Link>
             <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔥</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>대사·식욕과 수면</div>
             </Link>
             <Link href="/tools/life/pomodoro" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🍅</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>뽀모도로 타이머</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>집중·휴식 관리</div>
             </Link>
             <Link href="/tools/health/weightloss" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎯</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>체중 감량 계산기</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>수면·체중 상관</div>
             </Link>
             <Link href="/tools/date/server-time" style={{ ...card, display: 'block', textDecoration: 'none' }}>
-              <div style={{ fontSize: '22px', marginBottom: '6px' }}>⏱️</div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>실시간 서버 시간</div>
               <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>정확한 KST</div>
             </Link>

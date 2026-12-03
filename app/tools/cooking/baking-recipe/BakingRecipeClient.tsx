@@ -185,10 +185,10 @@ export default function BakingRecipeClient() {
       <div className={s.diffNotice}>
         <strong>어떤 도구가 맞나요?</strong>
         <div className={s.diffRow}>
-          <span>🍞 빵 (식빵·바게트·치아바타·발효 반죽) → <Link href="/tools/cooking/baker-percent" className={s.diffLink}>베이커 퍼센트 계산기</Link></span>
+          <span>빵 (식빵·바게트·치아바타·발효 반죽) → <Link href="/tools/cooking/baker-percent" className={s.diffLink}>베이커 퍼센트 계산기</Link></span>
         </div>
         <div className={s.diffRow}>
-          <span>🧁 제과 (마들렌·파운드·쿠키·머핀·디저트) → 본 도구</span>
+          <span>제과 (마들렌·파운드·쿠키·머핀·디저트) → 본 도구</span>
         </div>
       </div>
 
@@ -323,7 +323,6 @@ function RecipeTab(props: RecipeTabProps) {
               className={`${s.itemBtn} ${itemId === it.id ? s.itemBtnActive : ''}`}
               onClick={() => handleItemChange(it.id)}
             >
-              <span className={s.itemEmoji}>{it.icon}</span>
               <span className={s.itemName}>{it.name}</span>
             </button>
           ))}
@@ -331,7 +330,7 @@ function RecipeTab(props: RecipeTabProps) {
       </div>
 
       <div className={s.card}>
-        <span className={s.cardLabel}>{item.icon} {item.name} — 기준 재료</span>
+        <span className={s.cardLabel}>{item.name} — 기준 재료</span>
         <p className={s.itemNote}>{item.notes}</p>
         <div className={s.field}>
           <label className={s.fieldLabel}>기준 재료 (이 재료 무게로 전체 환산)</label>
@@ -427,7 +426,7 @@ function RecipeTab(props: RecipeTabProps) {
             )}
           </div>
           <div className={s.bakeWarn}>
-            ⚠️ 가정용 오븐은 설정 온도와 실제 온도가 다른 경우가 많아요. 첫 시도는 권장 시간 1분 전에 확인. 표면 갈색 + 가운데 살짝 통통하면 완성.
+            가정용 오븐은 설정 온도와 실제 온도가 다른 경우가 많아요. 첫 시도는 권장 시간 1분 전에 확인. 표면 갈색 + 가운데 살짝 통통하면 완성.
           </div>
         </div>
       )}
@@ -471,7 +470,6 @@ function RecipeTab(props: RecipeTabProps) {
               const it = BAKING_ITEMS.find((b) => b.id === r.itemId)
               return (
                 <div key={r.id} className={s.savedItem}>
-                  <span className={s.savedIcon}>{it?.icon ?? '📋'}</span>
                   <div className={s.savedInfo}>
                     <span className={s.savedName}>{r.name}</span>
                     <span className={s.savedMeta}>{it?.name ?? r.itemId} · {r.createdAt}</span>
@@ -513,15 +511,15 @@ function DiagnoseTab({ item, ratios, setRatios }: DiagnoseTabProps) {
     warning: 'var(--danger)',
   }
   const sevIcon: Record<string, string> = {
-    info: 'ℹ️',
-    caution: '⚠️',
-    warning: '🚨',
+    info: '참고',
+    caution: '주의',
+    warning: '경고',
   }
 
   return (
     <>
       <div className={s.card}>
-        <span className={s.cardLabel}>{item.icon} {item.name} 비율 진단</span>
+        <span className={s.cardLabel}>{item.name} 비율 진단</span>
         <p className={s.diagIntro}>
           현재 입력된 비율을 분석해 식감·풍미를 예측하고, 권장 범위를 벗어난 재료에 대한 조정안을 제시합니다.
         </p>
@@ -530,7 +528,7 @@ function DiagnoseTab({ item, ratios, setRatios }: DiagnoseTabProps) {
       <div className={s.card}>
         <span className={s.cardLabel}>경고 / 참고</span>
         {result.warnings.length === 0 ? (
-          <p className={s.diagOk}>✅ 모든 재료가 권장 범위 안입니다.</p>
+          <p className={s.diagOk}>✓ 모든 재료가 권장 범위 안입니다.</p>
         ) : (
           <ul className={s.warningList}>
             {result.warnings.map((w, i) => (
@@ -785,7 +783,7 @@ function PresetTab({ itemId, handleItemChange, setRatios, setTab }: PresetTabPro
               aria-pressed={filter === it.id}
               className={`${s.pill} ${filter === it.id ? s.pillActive : ''}`}
               onClick={() => setFilter(it.id)}
-            >{it.icon} {it.name}</button>
+            >{it.name}</button>
           ))}
         </div>
       </div>
@@ -801,7 +799,6 @@ function PresetTab({ itemId, handleItemChange, setRatios, setTab }: PresetTabPro
             return (
               <button key={i} className={s.presetCard} onClick={() => apply(r)}>
                 <div className={s.presetHead}>
-                  <span className={s.presetIcon}>{it?.icon ?? '📋'}</span>
                   <span className={s.presetName}>{r.name}</span>
                 </div>
                 <p className={s.presetRatios}>{top}…</p>

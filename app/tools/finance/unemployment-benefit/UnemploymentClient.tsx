@@ -228,7 +228,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
       {/* 저장 안내 + 초기화 */}
       <div className={s.card}>
         <p className={s.helpText} style={{ margin: 0 }}>
-          🔒 입력한 나이·가입기간·급여 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 공용 PC라면 사용 후 초기화하세요.
+          입력한 나이·가입기간·급여 정보는 <strong>이 브라우저(localStorage)에만 저장</strong>되며 서버로 전송되지 않습니다. 공용 PC라면 사용 후 초기화하세요.
         </p>
         <button type="button" className={s.resetBtn} onClick={resetAll}>입력값 초기화</button>
       </div>
@@ -437,7 +437,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
         </label>
         {involuntary && (
           <div className={s.noteCard} style={{ marginTop: 10 }}>
-            <strong>ℹ️ 수급자격 판정은 별도</strong>
+            <strong>수급자격 판정은 별도</strong>
             <p>
               본 계산기는 금액만 추정합니다. 실제 수급 가능 여부는 이직 사유·피보험 단위기간(이직 전 18개월 중 180일) 등을 고용센터가 심사해 결정합니다.
             </p>
@@ -538,17 +538,17 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               )}
               {result.capped === 'lower' && (
                 <>
-                  📉 기초일액의 60%({won(result.rawDaily)}원)가 <strong>하한액 {won(dailyFloor)}원</strong>(1일 {result.workHours}시간 기준){result.rawDaily === dailyFloor ? '과 같아' : '보다 낮아'} 하한액으로 지급됩니다.
+                  기초일액의 60%({won(result.rawDaily)}원)가 <strong>하한액 {won(dailyFloor)}원</strong>(1일 {result.workHours}시간 기준){result.rawDaily === dailyFloor ? '과 같아' : '보다 낮아'} 하한액으로 지급됩니다.
                 </>
               )}
               {result.capped === 'upper' && (
                 <>
-                  📈 기초일액의 60%({won(result.rawDaily)}원)가 <strong>상한액 {won(result.dailyCap)}원</strong> 이상이라 상한액으로 지급됩니다.
+                  기초일액의 60%({won(result.rawDaily)}원)가 <strong>상한액 {won(result.dailyCap)}원</strong> 이상이라 상한액으로 지급됩니다.
                 </>
               )}
               {result.capped === 'none' && (
                 <>
-                  ✅ 기초일액의 60%({won(result.rawDaily)}원)가 상한 {won(result.dailyCap)}원·하한 {won(dailyFloor)}원 사이라 그대로 지급됩니다.
+                  ✓ 기초일액의 60%({won(result.rawDaily)}원)가 상한 {won(result.dailyCap)}원·하한 {won(dailyFloor)}원 사이라 그대로 지급됩니다.
                 </>
               )}
               {result.floorOverCap ? (
@@ -574,7 +574,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
 
           {/* 수급기간 안내 */}
           <div className={s.warnCard}>
-            <strong>⏳ 수급기간 12개월 제한</strong>
+            <strong>수급기간 12개월 제한</strong>
             <p>
               구직급여는 <strong>이직일 다음 날부터 12개월 이내</strong>에만 받을 수 있습니다. 이 기간을 넘기면 소정급여일수({result.benefitDays}일)가 남아 있어도 지급이 종료됩니다. 퇴사 후 지체 없이 고용24(work24.go.kr) 구직등록과 수급자격 신청을 하세요.
             </p>

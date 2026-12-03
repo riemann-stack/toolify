@@ -433,12 +433,12 @@ export default function AcCapacityPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/interior/room-area',     icon: '📐', name: '공간 면적 계산기',           desc: '벽·바닥·천장·평수·부피' },
-              { href: '/tools/interior/lighting',      icon: '💡', name: '조명 밝기 계산기',           desc: '공간별 권장 루멘·조명 개수' },
-              { href: '/tools/interior/wallpaper',     icon: '🧱', name: '도배 계산기',         desc: '벽지 롤 수·시공 비용' },
-              { href: '/tools/interior/paint',         icon: '🎨', name: '페인트 계산기',       desc: '벽·천장 페인트 양' },
-              { href: '/tools/interior/curtain-blind', icon: '🪟', name: '커튼·블라인드 사이즈',       desc: '창문 사이즈로 추천 사이즈' },
-              { href: '/tools/unit/area',              icon: '🏠', name: '평수 변환기',          desc: '아파트 면적 단위 변환' },
+              { href: '/tools/interior/room-area',     name: '공간 면적 계산기',           desc: '벽·바닥·천장·평수·부피' },
+              { href: '/tools/interior/lighting',      name: '조명 밝기 계산기',           desc: '공간별 권장 루멘·조명 개수' },
+              { href: '/tools/interior/wallpaper',     name: '도배 계산기',         desc: '벽지 롤 수·시공 비용' },
+              { href: '/tools/interior/paint',         name: '페인트 계산기',       desc: '벽·천장 페인트 양' },
+              { href: '/tools/interior/curtain-blind', name: '커튼·블라인드 사이즈',       desc: '창문 사이즈로 추천 사이즈' },
+              { href: '/tools/unit/area',              name: '평수 변환기',          desc: '아파트 면적 단위 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -453,7 +453,6 @@ export default function AcCapacityPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

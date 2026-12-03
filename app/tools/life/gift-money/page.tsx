@@ -255,13 +255,12 @@ export default function GiftMoneyPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/dutch', icon: '🍻', name: '더치페이 계산기', desc: '모임 비용 정산' },
-              { href: '/tools/life/unit-price', icon: '🏷️', name: '단가 비교 계산기', desc: '가격 실속 비교' },
-              { href: '/tools/life/zodiac', icon: '🐯', name: '띠·별자리 계산기', desc: '나이·관계 확인' },
-              { href: '/tools/life/travel-tip', icon: '💵', name: '해외여행 팁 계산기', desc: '국가별 팁 매너' },
+              { href: '/tools/life/dutch', name: '더치페이 계산기', desc: '모임 비용 정산' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기', desc: '가격 실속 비교' },
+              { href: '/tools/life/zodiac', name: '띠·별자리 계산기', desc: '나이·관계 확인' },
+              { href: '/tools/life/travel-tip', name: '해외여행 팁 계산기', desc: '국가별 팁 매너' },
             ].map((t, i) => (
               <Link key={i} href={t.href} style={{ ...card, display: 'block', textDecoration: 'none', padding: '14px 16px' }}>
-                <div style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</div>
                 <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                 <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</div>
               </Link>

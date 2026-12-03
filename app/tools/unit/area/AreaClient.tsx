@@ -182,7 +182,7 @@ export default function AreaClient() {
           )}
 
           <div className={styles.infoBox}>
-            💡 <strong>변환 공식</strong> — 평 → ㎡: 평수 × 3.3058 / ㎡ → 평: 면적 ÷ 3.3058. 정확히는 1평 = 400/121 ㎡로 계산됩니다.
+            <strong>변환 공식</strong> — 평 → ㎡: 평수 × 3.3058 / ㎡ → 평: 면적 ÷ 3.3058. 정확히는 1평 = 400/121 ㎡로 계산됩니다.
           </div>
         </>
       )}
@@ -191,7 +191,7 @@ export default function AreaClient() {
       {tab === 'apt-table' && (
         <>
           <div className={styles.disclaimer}>
-            🏢 <strong>분양 공고의 주택형(84A 등)은 전용면적, 흔히 부르는 &lsquo;OO평형&rsquo;은 공급면적 기준</strong>입니다. &lsquo;34평형&rsquo;은 보통 전용 84㎡ + 주거공용 약 26㎡ 합계로 공급면적이 약 110㎡(33~34평) 수준입니다.
+            <strong>분양 공고의 주택형(84A 등)은 전용면적, 흔히 부르는 &lsquo;OO평형&rsquo;은 공급면적 기준</strong>입니다. &lsquo;34평형&rsquo;은 보통 전용 84㎡ + 주거공용 약 26㎡ 합계로 공급면적이 약 110㎡(33~34평) 수준입니다.
           </div>
 
           <div className={styles.tableWrap}>
@@ -231,7 +231,7 @@ export default function AreaClient() {
       {tab === 'area-types' && (
         <>
           <div className={styles.disclaimer}>
-            📐 <strong>면적 표기 3가지</strong> — 전용 / 공급 / 계약. 같은 아파트도 어떤 기준이냐에 따라 평수가 크게 달라집니다.
+            <strong>면적 표기 3가지</strong> — 전용 / 공급 / 계약. 같은 아파트도 어떤 기준이냐에 따라 평수가 크게 달라집니다.
           </div>
 
           <div className={styles.tableWrap}>
@@ -287,7 +287,7 @@ export default function AreaClient() {
           </div>
 
           <div className={styles.infoBox}>
-            💡 <strong>주의</strong> — 같은 &lsquo;34평형 아파트&rsquo;도 전용면적 기준이면 약 25평, 공급면적 기준이면 33~34평, 계약면적 기준이면 48평 안팎입니다. <strong>광고에서 보는 평수는 보통 공급면적</strong>이며, 등기부등본은 전용면적입니다.
+            <strong>주의</strong> — 같은 &lsquo;34평형 아파트&rsquo;도 전용면적 기준이면 약 25평, 공급면적 기준이면 33~34평, 계약면적 기준이면 48평 안팎입니다. <strong>광고에서 보는 평수는 보통 공급면적</strong>이며, 등기부등본은 전용면적입니다.
           </div>
         </>
       )}
@@ -296,7 +296,7 @@ export default function AreaClient() {
       {tab === 'room-guide' && (
         <>
           <div className={styles.disclaimer}>
-            🛋️ <strong>평형별 방 크기·가구 가이드</strong> — 어떤 평수에 어떤 가구가 들어가는지 한눈에 비교. <strong>실제 거주 공간인 전용면적(전용 평수) 기준</strong>이라, 분양 평형(예: 84㎡ = 분양 34평형)과는 표기가 다릅니다.
+            <strong>평형별 방 크기·가구 가이드</strong> — 어떤 평수에 어떤 가구가 들어가는지 한눈에 비교. <strong>실제 거주 공간인 전용면적(전용 평수) 기준</strong>이라, 분양 평형(예: 84㎡ = 분양 34평형)과는 표기가 다릅니다.
           </div>
 
           <div className={styles.tableWrap}>
@@ -329,7 +329,7 @@ export default function AreaClient() {
           </div>
 
           <div className={styles.infoBox}>
-            💡 <strong>인테리어·가구 배치 팁</strong> — 25평(전용 84㎡) 미만은 다용도 가구(소파베드·확장식 식탁) 활용 권장. 30평 이상은 가구 비례를 신중히 고려하지 않으면 공간이 빈 듯 보일 수 있습니다.
+            <strong>인테리어·가구 배치 팁</strong> — 25평(전용 84㎡) 미만은 다용도 가구(소파베드·확장식 식탁) 활용 권장. 30평 이상은 가구 비례를 신중히 고려하지 않으면 공간이 빈 듯 보일 수 있습니다.
           </div>
         </>
       )}

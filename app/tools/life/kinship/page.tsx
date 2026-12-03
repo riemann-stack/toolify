@@ -320,12 +320,12 @@ export default function KinshipPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/age',    icon: '🎂', name: '나이 계산기',       desc: '만 나이·세는 나이·띠·전통 나이 호칭' },
-              { href: '/tools/life/zodiac', icon: '🐯', name: '띠·별자리 계산기',   desc: '가족 띠 비교·궁합까지' },
-              { href: '/tools/date/lunar',  icon: '🌙', name: '양력↔음력 변환기',  desc: '제사·명절 날짜 계산' },
-              { href: '/tools/date/dday',   icon: '📅', name: 'D-day 계산기',      desc: '명절·가족 행사 카운트다운' },
-              { href: '/tools/life/gift-money', icon: '💌', name: '경조사비 가이드', desc: '관계별 축의금·부의금 적정선' },
-              { href: '/tools/life',        icon: '🍀', name: '생활·일상 카테고리', desc: '더 많은 생활 도구' },
+              { href: '/tools/date/age',    name: '나이 계산기',       desc: '만 나이·세는 나이·띠·전통 나이 호칭' },
+              { href: '/tools/life/zodiac', name: '띠·별자리 계산기',   desc: '가족 띠 비교·궁합까지' },
+              { href: '/tools/date/lunar',  name: '양력↔음력 변환기',  desc: '제사·명절 날짜 계산' },
+              { href: '/tools/date/dday',   name: 'D-day 계산기',      desc: '명절·가족 행사 카운트다운' },
+              { href: '/tools/life/gift-money', name: '경조사비 가이드', desc: '관계별 축의금·부의금 적정선' },
+              { href: '/tools/life',        name: '생활·일상 카테고리', desc: '더 많은 생활 도구' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -336,7 +336,6 @@ export default function KinshipPage() {
                   textDecoration: 'none', transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

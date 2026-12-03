@@ -73,12 +73,12 @@ const GOAL_INTENSITY: Record<'speed' | '5k' | '10k' | 'half' | 'marathon', Inten
   marathon: 'I',
 }
 
-const GOALS: { key: 'speed' | '5k' | '10k' | 'half' | 'marathon'; icon: string; label: string; intensity: string; cls: string }[] = [
-  { key: 'speed',    icon: '🚀', label: '스피드',  intensity: 'R', cls: s.goalSpeed },
-  { key: '5k',       icon: '🎯', label: '5km',     intensity: 'I', cls: s.goal5k },
-  { key: '10k',      icon: '🎯', label: '10km',    intensity: 'I', cls: s.goal10k },
-  { key: 'half',     icon: '🏃',  label: '하프',    intensity: 'T', cls: s.goalHalf },
-  { key: 'marathon', icon: '🏁', label: '풀코스',  intensity: 'I', cls: s.goalMar },
+const GOALS: { key: 'speed' | '5k' | '10k' | 'half' | 'marathon'; label: string; intensity: string; cls: string }[] = [
+  { key: 'speed',    label: '스피드',  intensity: 'R', cls: s.goalSpeed },
+  { key: '5k',       label: '5km',     intensity: 'I', cls: s.goal5k },
+  { key: '10k',      label: '10km',    intensity: 'I', cls: s.goal10k },
+  { key: 'half',     label: '하프',    intensity: 'T', cls: s.goalHalf },
+  { key: 'marathon', label: '풀코스',  intensity: 'I', cls: s.goalMar },
 ]
 
 const INTERVAL_DISTANCES = [200, 400, 600, 800, 1000, 1200, 1600]
@@ -571,7 +571,7 @@ export default function IntervalTrainingClient() {
                     VDOT ≈ {vdotInfo.vdot.toFixed(1)}
                     {lastSavedAt && (
                       <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13, marginLeft: 8 }}>
-                        💾 마지막 저장: {lastSavedAt}
+                        마지막 저장: {lastSavedAt}
                       </span>
                     )}
                   </p>
@@ -609,7 +609,6 @@ export default function IntervalTrainingClient() {
                     aria-pressed={goal === g.key}
                   >
                     {goal === g.key && <span className={s.goalCheck}>✓</span>}
-                    <span className={s.goalIcon}>{g.icon}</span>
                     <span className={s.goalLabel}>{g.label}</span>
                     <span className={s.goalIntensity}>{g.intensity} 페이스</span>
                   </button>
@@ -617,7 +616,7 @@ export default function IntervalTrainingClient() {
               </div>
               {(goal === 'marathon' || goal === 'half') && (
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                  💡 {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
+                  {goal === 'marathon' ? '풀코스' : '하프'} 목적의 인터벌 페이스는 <strong style={{ color: 'var(--text)' }}>V̇O₂max·역치를 자극하는 보조 훈련</strong> 기준입니다. 실제 대회에서 유지할 목표 페이스(M)는 이보다 느립니다. 아래 결과의 강도별 페이스 표에서 M 페이스를 확인하세요.
                 </p>
               )}
             </div>
@@ -649,7 +648,7 @@ export default function IntervalTrainingClient() {
           <div role="status">
             {vdotOutOfRange && (
               <div className={s.warnCard}>
-                <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
+                <p className={s.warnTitle}>기록을 확인해 주세요</p>
                 <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                   입력한 기록의 VDOT는 {vdotInfo.vdot.toFixed(1)}로, 페이스를 계산하는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다.
                   {vdotInfo.vdot < VDOT_MIN
@@ -768,7 +767,7 @@ export default function IntervalTrainingClient() {
                 </tbody>
               </table>
               <p className={s.lapHint}>
-                💡 <strong>1바퀴(400m) 페이스 일정성</strong>이 인터벌 효과 ★. 첫 바퀴 너무 빠르면 후반 무너짐. GPS 시계로 200m·400m별 페이스 확인 권장.
+                <strong>1바퀴(400m) 페이스 일정성</strong>이 인터벌 효과 ★. 첫 바퀴 너무 빠르면 후반 무너짐. GPS 시계로 200m·400m별 페이스 확인 권장.
               </p>
             </div>
           )}
@@ -812,9 +811,9 @@ export default function IntervalTrainingClient() {
                 const sessionIntensity: Intensity = inputMode === 'record'
                   ? GOAL_INTENSITY[goal]
                   : customDist <= 400 ? 'R' : customDist <= 1200 ? 'I' : 'T'
-                const intensityLabel = sessionIntensity === 'R' ? '🔴 R · 스피드 (반복주)'
-                  : sessionIntensity === 'I' ? '🟡 I · V̇O₂max (인터벌)'
-                  : '🔵 T · 역치 (템포)'
+                const intensityLabel = sessionIntensity === 'R' ? 'R · 스피드 (반복주)'
+                  : sessionIntensity === 'I' ? 'I · V̇O₂max (인터벌)'
+                  : 'T · 역치 (템포)'
                 // 회복은 강도 규칙을 따른다(예전엔 거리만 보고 200/400/600m로 잡아 R·T 회복이 아래 표와 어긋남)
                 const rec = recoveryPlan(sessionIntensity, customDist, lapSec) ?? { what: '가벼운 조깅', time: '', sec: 0 }
                 // Daniels: R은 한 번 2분 이내, I는 3~5분 반복이 기준 — 넘으면 거리를 줄이라는 안내
@@ -879,7 +878,7 @@ export default function IntervalTrainingClient() {
                 )
               })()}
               <p className={s.recoHint}>
-                💡 초보는 위 횟수의 50~70%부터, 컨디션이 좋으면 1~2회 추가. 회복 조깅을 너무 빠르게 하면 다음 구간이 무너집니다.
+                초보는 위 횟수의 50~70%부터, 컨디션이 좋으면 1~2회 추가. 회복 조깅을 너무 빠르게 하면 다음 구간이 무너집니다.
               </p>
             </div>
           )}
@@ -911,7 +910,7 @@ export default function IntervalTrainingClient() {
 
           {/* 과훈련 경고 */}
           <div className={s.warnCard}>
-            <p className={s.warnTitle}>⚠️ 안전한 인터벌 훈련을 위해</p>
+            <p className={s.warnTitle}>안전한 인터벌 훈련을 위해</p>
             <ul className={s.warnList}>
               <li>1회 세션의 빠른 구간은 주간 거리의 T 10%·I 8%·R 5% 이내</li>
               <li>인터벌은 보통 주 1~2회까지 (초보 주 1회)</li>
@@ -1022,7 +1021,7 @@ export default function IntervalTrainingClient() {
                   평균 800m <span className={s.heroSubAccent}>{fmtMS(yassoCalc.avg800)}</span> × {yReps}회
                 </p>
                 <span className={`${s.relBadge} ${yassoCalc.reliability === 'high' ? s.relHigh : yassoCalc.reliability === 'mid' ? s.relMid : s.relLow}`}>
-                  {yassoCalc.reliability === 'high' ? '🌟 높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✅ 일반적 신뢰도' : '🔶 참고 수준 (안정성 부족)'}
+                  {yassoCalc.reliability === 'high' ? '높은 신뢰도' : yassoCalc.reliability === 'mid' ? '✓ 일반적 신뢰도' : '참고 수준 (안정성 부족)'}
                 </span>
                 {!yassoCalc.hasSplits && yReps >= 10 && (
                   <p className={s.heroSub} style={{ marginTop: 8 }}>회별 기록을 입력하면 편차를 확인해 신뢰도를 더 정확히 판정합니다.</p>
@@ -1085,7 +1084,7 @@ export default function IntervalTrainingClient() {
 
           {/* 야소 800 안내 카드 */}
           <div className={s.yassoNote}>
-            <p className={s.yassoNoteTitle}>⚠️ 야소 800은 풀코스 기록을 보장하는 공식이 아닙니다</p>
+            <p className={s.yassoNoteTitle}>야소 800은 풀코스 기록을 보장하는 공식이 아닙니다</p>
             <div className={s.yassoNoteText}>
               실제 풀코스 기록은 다음에 크게 좌우됩니다:
               <ul>
@@ -1245,7 +1244,7 @@ export default function IntervalTrainingClient() {
 
           {schedule.vdot > 0 && !isVdotInRange(schedule.vdot) && (
             <div className={s.warnCard} role="status">
-              <p className={s.warnTitle}>⚠️ 기록을 확인해 주세요</p>
+              <p className={s.warnTitle}>기록을 확인해 주세요</p>
               <p style={{ fontSize: 15, color: 'var(--text)', lineHeight: 1.7 }}>
                 입력한 기록의 VDOT는 {schedule.vdot.toFixed(1)}로, 스케줄을 만드는 범위(VDOT {VDOT_MIN}~{VDOT_MAX})를 벗어납니다. 기록이 선택한 종목(5km·10km·하프·풀)의 기록인지, 분·초가 맞는지 확인하세요.
               </p>
@@ -1284,12 +1283,6 @@ export default function IntervalTrainingClient() {
                         w.phase === 'recover' ? '#0891B2' :
                         w.phase === 'peak'    ? '#DC2626' :
                         '#EA580C'
-                      const phaseEmoji =
-                        w.phase === 'adapt'   ? '🟢' :
-                        w.phase === 'develop' ? '🟡' :
-                        w.phase === 'recover' ? '🔵' :
-                        w.phase === 'peak'    ? '🔴' :
-                        '🟠'
                       return (
                         <tr key={w.week}>
                           <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--text)' }}>{w.week}주차</td>
@@ -1306,7 +1299,7 @@ export default function IntervalTrainingClient() {
                           </td>
                           <td style={{ textAlign: 'center' }}>
                             <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
-                              {phaseEmoji} {w.label}
+                              {w.label}
                             </span>
                           </td>
                         </tr>
@@ -1333,18 +1326,12 @@ export default function IntervalTrainingClient() {
                   w.phase === 'recover' ? '#0891B2' :
                   w.phase === 'peak'    ? '#DC2626' :
                   '#EA580C'
-                const phaseEmoji =
-                  w.phase === 'adapt'   ? '🟢' :
-                  w.phase === 'develop' ? '🟡' :
-                  w.phase === 'recover' ? '🔵' :
-                  w.phase === 'peak'    ? '🔴' :
-                  '🟠'
                 return (
                   <div key={w.week} className={s.weekCard} style={{ borderLeftColor: phaseColor }}>
                     <div className={s.weekCardHead}>
                       <span className={s.weekCardNum}>{w.week}주차</span>
                       <span className={s.phaseBadge} style={{ background: phaseColor + '22', color: phaseColor, borderColor: phaseColor + '55' }}>
-                        {phaseEmoji} {w.label}
+                        {w.label}
                       </span>
                     </div>
                     <div className={s.weekCardBody}>
@@ -1371,7 +1358,7 @@ export default function IntervalTrainingClient() {
                 <li>인터벌 전날: 휴식 또는 30분 이내 가벼운 조깅</li>
                 <li>주 {intervalsPerWeek}회 인터벌 (선택값 기준)</li>
                 <li>컨디션 ↓ 또는 통증 시 즉시 중단·휴식</li>
-                {!trackOk && <li style={{ color: '#EA580C' }}>⚠️ 트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
+                {!trackOk && <li style={{ color: '#EA580C' }}>트랙 없음: GPS 시계 거리 기반 또는 시간 기반 인터벌로 대체</li>}
               </ul>
             </div>
           )}
@@ -1379,7 +1366,7 @@ export default function IntervalTrainingClient() {
           {/* 마라톤 추가 안내 */}
           {schedRaceType === 'marathon' && (
             <div className={s.marathonExtra}>
-              <strong>⚠️ 인터벌만으로는 풀코스 준비가 부족합니다</strong>
+              <strong>인터벌만으로는 풀코스 준비가 부족합니다</strong>
               <p style={{ marginTop: 6, color: 'var(--muted)' }}>다음 훈련도 함께 필요합니다:</p>
               <ul>
                 <li>주말 장거리주 (점진적 증가, 30km까지)</li>

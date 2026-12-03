@@ -127,12 +127,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/health/hba1c', icon: '🩸', name: '당화혈색소 변환기', desc: 'HbA1c↔평균혈당' },
-  { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
-  { href: '/tools/health/weightloss', icon: '🎯', name: '체중 감량 계산기', desc: '목표까지 기간' },
-  { href: '/tools/cooking/nuts', icon: '🥜', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
-  { href: '/tools/health/bmi', icon: '⚖️', name: 'BMI 계산기', desc: '비만도·정상 체중' },
-  { href: '/tools/cooking/serving', icon: '🍚', name: '1인분 분량 계산기', desc: '식재료 1인분' },
+  { href: '/tools/health/hba1c', name: '당화혈색소 변환기', desc: 'HbA1c↔평균혈당' },
+  { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
+  { href: '/tools/health/weightloss', name: '체중 감량 계산기', desc: '목표까지 기간' },
+  { href: '/tools/cooking/nuts', name: '견과류 섭취량 계산기', desc: '하루 적정량' },
+  { href: '/tools/health/bmi', name: 'BMI 계산기', desc: '비만도·정상 체중' },
+  { href: '/tools/cooking/serving', name: '1인분 분량 계산기', desc: '식재료 1인분' },
 ]
 
 export default function GlycemicLoadPage() {
@@ -409,7 +409,6 @@ export default function GlycemicLoadPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

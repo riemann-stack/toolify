@@ -416,7 +416,6 @@ export default function PropertyHoldingTaxClient() {
       {/* ── 결과: 히어로 ── */}
       {!hasPrice ? (
         <div className={s.card} style={{ textAlign: 'center', padding: '26px 22px' }}>
-          <p style={{ fontSize: 30, margin: '0 0 8px' }} aria-hidden>🏠</p>
           <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', margin: '0 0 8px' }}>공시가격을 입력하세요</p>
           <p style={{ fontSize: 15, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>
             공시가격을 넣으면 재산세·종합부동산세·도시지역분·농특세를 추정합니다.
@@ -518,7 +517,7 @@ export default function PropertyHoldingTaxClient() {
             <span className={s.cardLabel}>종합부동산세 분해</span>
             {!c.taxable ? (
               <div className={s.tipBox}>
-                💡 과세표준이 기본공제(<strong>{isOneHouseEffective ? '1세대1주택 12억원' : '일반 9억원'}</strong>) 이하 — 종합부동산세 비과세입니다.
+                과세표준이 기본공제(<strong>{isOneHouseEffective ? '1세대1주택 12억원' : '일반 9억원'}</strong>) 이하 — 종합부동산세 비과세입니다.
                 공시가격이 {eokLabel(c.deduction)}을 넘는 시점부터 종부세가 발생합니다.
               </div>
             ) : (

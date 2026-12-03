@@ -63,12 +63,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/cooking/recipe', icon: '📐', name: '레시피 비율 계산기', desc: '인분 바꾸면 재료 자동' },
-  { href: '/tools/cooking/thawing', icon: '🧊', name: '해동 시간 계산기', desc: '큐브 해동법·시간 비교' },
-  { href: '/tools/cooking/food-storage', icon: '🧊', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한' },
-  { href: '/tools/health/child-height', icon: '📏', name: '자녀 키 예측 계산기', desc: '부모 키로 예상 키' },
-  { href: '/tools/cooking/microwave', icon: '🔥', name: '전자레인지 출력 환산기', desc: '와트별 데우기 시간' },
-  { href: '/tools/cooking/serving', icon: '🍽️', name: '1인분 분량 계산기', desc: 'n인분 재료 분량' },
+  { href: '/tools/cooking/recipe', name: '레시피 비율 계산기', desc: '인분 바꾸면 재료 자동' },
+  { href: '/tools/cooking/thawing', name: '해동 시간 계산기', desc: '큐브 해동법·시간 비교' },
+  { href: '/tools/cooking/food-storage', name: '식재료 보관 계산기', desc: '냉장·냉동 보관 기한' },
+  { href: '/tools/health/child-height', name: '자녀 키 예측 계산기', desc: '부모 키로 예상 키' },
+  { href: '/tools/cooking/microwave', name: '전자레인지 출력 환산기', desc: '와트별 데우기 시간' },
+  { href: '/tools/cooking/serving', name: '1인분 분량 계산기', desc: 'n인분 재료 분량' },
 ]
 
 export default function BabyPorridgePage() {
@@ -267,7 +267,6 @@ export default function BabyPorridgePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

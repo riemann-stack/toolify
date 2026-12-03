@@ -289,19 +289,18 @@ export default function GoldConverterPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/finance/vat',       icon: '🧾', name: '부가세 계산기',          desc: '부가세 역산·견적서' },
-              { href: '/tools/finance/compound',  icon: '📈', name: '복리 계산기',            desc: '금 vs 예금·주식 장기 수익' },
-              { href: '/tools/finance/stock',     icon: '📉', name: '주식 물타기 계산기',     desc: '평단가·추가 매수 시뮬' },
-              { href: '/tools/finance/savings',   icon: '💰', name: '월 저축 가능 금액 계산기', desc: '금 적립 시뮬·예산 분배' },
-              { href: '/tools/unit/converter',    icon: '📐', name: '단위 변환기',            desc: '길이·부피·온도 등 일반 단위' },
-              { href: '/tools/finance/loan',      icon: '🏦', name: '대출 이자 계산기',       desc: '원리금·총 이자 시뮬' },
+              { href: '/tools/finance/vat',       name: '부가세 계산기',          desc: '부가세 역산·견적서' },
+              { href: '/tools/finance/compound',  name: '복리 계산기',            desc: '금 vs 예금·주식 장기 수익' },
+              { href: '/tools/finance/stock',     name: '주식 물타기 계산기',     desc: '평단가·추가 매수 시뮬' },
+              { href: '/tools/finance/savings',   name: '월 저축 가능 금액 계산기', desc: '금 적립 시뮬·예산 분배' },
+              { href: '/tools/unit/converter',    name: '단위 변환기',            desc: '길이·부피·온도 등 일반 단위' },
+              { href: '/tools/finance/loan',      name: '대출 이자 계산기',       desc: '원리금·총 이자 시뮬' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

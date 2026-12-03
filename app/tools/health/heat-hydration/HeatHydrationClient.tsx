@@ -125,7 +125,7 @@ export default function HeatHydrationClient() {
       {/* 결과 */}
       {restricted ? (
         <div className={s.warnCard} role="status">
-          <p className={s.warnTitle}>⚠️ 계산 대신 주치의 상담이 필요합니다</p>
+          <p className={s.warnTitle}>계산 대신 주치의 상담이 필요합니다</p>
           <p className={s.warnBody}>
             만성콩팥병·심부전·투석·이뇨제 복용 중이면 오히려 <strong>수분을 제한</strong>해야 할 수 있어, 일반적인 수분 섭취 권장이 위험할 수 있습니다.
             폭염 시 수분량은 반드시 <strong>주치의·의료진과 상의</strong>해 정하세요. 어지럼·부종·호흡곤란이 있으면 즉시 진료받으세요.
@@ -146,7 +146,7 @@ export default function HeatHydrationClient() {
   
             {result.addHi > 0 && (
               <div className={s.infoBox}>
-                <p className={s.infoTitle}>💧 활동 중 음용 패턴</p>
+                <p className={s.infoTitle}>활동 중 음용 패턴</p>
                 <p className={s.infoBody}>
                   운동·작업 중에는 <strong>시간당 {ml(result.hourlyLo) === ml(result.hourlyHi) ? ml(result.hourlyHi) : `${ml(result.hourlyLo)}~${ml(result.hourlyHi)}`}mL</strong>를
                   <strong> 15~20분마다 한 컵(약 150~250mL)씩</strong> 나눠 마시세요.
@@ -157,7 +157,7 @@ export default function HeatHydrationClient() {
   
             {result.totalHi >= 10 && (
               <div className={s.infoBox}>
-                <p className={s.infoTitle}>⏱️ 장시간 작업이라면</p>
+                <p className={s.infoTitle}>장시간 작업이라면</p>
                 <p className={s.infoBody}>
                   {result.dailyCapped ? (
                     <>
@@ -174,7 +174,7 @@ export default function HeatHydrationClient() {
   
             {result.needElectrolyte && (
               <div className={s.infoBox}>
-                <p className={s.infoTitle}>🧂 전해질(나트륨)은 이럴 때만</p>
+                <p className={s.infoTitle}>전해질(나트륨)은 이럴 때만</p>
                 <p className={s.infoBody}>
                   <strong>1시간 이상 땀을 많이 흘리는 활동</strong>이라면 물 대신 <strong>스포츠음료(전해질 음료)</strong>를 일부 섞어 마시는 것을 고려하세요.
                   짧은 활동이나 일상에서는 <strong>물이면 충분</strong>하며, 소금을 따로 먹을 필요는 없습니다(한국인은 나트륨 섭취가 이미 많음).
@@ -184,7 +184,7 @@ export default function HeatHydrationClient() {
             )}
   
             <div className={s.cautionBox}>
-              ⚠️ <strong>물만 과다 섭취는 위험</strong>합니다. 흡수 한계(시간당 약 {fmt(HOURLY_ABSORB_CAP_L, 1)}L)를 넘겨 마시면 혈중 나트륨이 묽어지는 <strong>저나트륨혈증</strong>(두통·구역·경련)이 생길 수 있어요. 갈증에 맞춰 <strong>조금씩 자주</strong>가 원칙입니다.
+              <strong>물만 과다 섭취는 위험</strong>합니다. 흡수 한계(시간당 약 {fmt(HOURLY_ABSORB_CAP_L, 1)}L)를 넘겨 마시면 혈중 나트륨이 묽어지는 <strong>저나트륨혈증</strong>(두통·구역·경련)이 생길 수 있어요. 갈증에 맞춰 <strong>조금씩 자주</strong>가 원칙입니다.
             </div>
           </div>
         </ResultBand>
@@ -205,13 +205,13 @@ export default function HeatHydrationClient() {
           <ul className={s.actionList}>
             {stage.action.map((a, i) => <li key={i}>{a}</li>)}
           </ul>
-          {stage.rest && <p className={s.actionRest}>🏭 {stage.rest}</p>}
+          {stage.rest && <p className={s.actionRest}>{stage.rest}</p>}
         </div>
       )}
 
       {/* 실측 발한율 (선택) */}
       <details className={s.measureCard}>
-        <summary className={s.measureSummary}>💦 내 발한율 직접 재보기 (운동 전후 체중)</summary>
+        <summary className={s.measureSummary}>내 발한율 직접 재보기 (운동 전후 체중)</summary>
         <div className={s.measureBody}>
           <p className={s.measureIntro}>
             운동 전후 체중과 마신 물을 넣으면 시간당 땀 손실을 계산합니다. 러너·등산객이 대회 준비 시 수분 전략을 세울 때 유용해요.

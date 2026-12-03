@@ -162,8 +162,8 @@ export default function ServingClient() {
     if (finalShoppingItems.length === 0) return ''
     const today = todayStr()
     const lines: string[] = []
-    lines.push(`# 🛒 ${peopleLabel} 장보기 — ${MEAL_LABEL[mealType]}`)
-    lines.push(`📅 ${today}`)
+    lines.push(`# ${peopleLabel} 장보기 — ${MEAL_LABEL[mealType]}`)
+    lines.push(`${today}`)
     lines.push('')
 
     // 카테고리별 그룹
@@ -175,20 +175,20 @@ export default function ServingClient() {
       for (const x of items) {
         const u = x.item.unit.split(' ')[0]
         if (x.needMin === 0 && x.needMax === 0) {
-          lines.push(`- ✓ ${x.item.emoji} ${x.item.name}: 보유분 충분 (${x.inStock}${u} 보유)`)
+          lines.push(`- ✓ ${x.item.name}: 보유분 충분 (${x.inStock}${u} 보유)`)
         } else {
           const stockNote = x.inStock > 0 ? ` (보유 ${x.inStock}${u} 빼고)` : ''
           const pkgNote = x.item.marketPackage ? ` · 패키지: ${x.item.marketPackage}` : ''
           const ph = pieceHint(x.item, x.needMin, x.needMax)
           const pieceNote = ph ? ` (${ph})` : ''
-          lines.push(`- ${x.item.emoji} ${x.item.name}: ${x.needMin}~${x.needMax}${u}${pieceNote}${stockNote}${pkgNote}`)
+          lines.push(`- ${x.item.name}: ${x.needMin}~${x.needMax}${u}${pieceNote}${stockNote}${pkgNote}`)
         }
       }
       lines.push('')
     }
 
     lines.push(`---`)
-    lines.push(`💡 ${dietary.length > 0 ? '식이 제한: ' + dietary.map((d) => DIETARY_LABEL[d]).join(', ') + ' · ' : ''}알레르기 라벨 확인 권장`)
+    lines.push(`${dietary.length > 0 ? '식이 제한: ' + dietary.map((d) => DIETARY_LABEL[d]).join(', ') + ' · ' : ''}알레르기 라벨 확인 권장`)
     lines.push(`— youtil.kr/tools/cooking/serving`)
     return lines.join('\n')
   }, [finalShoppingItems, peopleLabel, mealType, dietary])
@@ -265,7 +265,7 @@ export default function ServingClient() {
           <div className={styles.card}>
             <label className={styles.cardLabel} htmlFor="serving-f1">재료 선택 (복수 선택)</label>
             <input id="serving-f1" type="text" className={styles.searchInput}
-              placeholder="🔍 재료 검색 (예: 삼겹살, 파스타)…"
+              placeholder="재료 검색 (예: 삼겹살, 파스타)…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -287,7 +287,6 @@ export default function ServingClient() {
                           <button key={it.key} type="button" aria-pressed={active}
                             className={`${styles.ingBtn} ${active ? styles.ingActive : ''}`}
                             onClick={() => toggle(it.key)}>
-                            <span className={styles.ingEmoji}>{it.emoji}</span>
                             <span className={styles.ingName}>{it.name}</span>
                             {active && selected.length > 1 && (
                               <span className={styles.ingBadge}>{num}</span>
@@ -302,7 +301,7 @@ export default function ServingClient() {
             })}
             {selected.length > 1 && (
               <p className={styles.cardSub}>
-                ✅ {selectedItems.length}종 선택 — 합산 장보기 목록은 <strong>장보기 목록</strong> 탭에서.
+                ✓ {selectedItems.length}종 선택 — 합산 장보기 목록은 <strong>장보기 목록</strong> 탭에서.
               </p>
             )}
           </div>
@@ -438,7 +437,6 @@ export default function ServingClient() {
               return (
                 <div key={item.key} className={styles.result}>
                   <div className={styles.resultHead}>
-                    <span className={styles.resultEmoji}>{item.emoji}</span>
                     <div>
                       <div className={styles.resultName}>{item.name}</div>
                       <div className={styles.resultPeople}>
@@ -461,7 +459,7 @@ export default function ServingClient() {
                       </div>
                     )}
                     {item.marketPackage && (
-                      <div className={styles.amountPkg}>📦 {item.marketPackage}</div>
+                      <div className={styles.amountPkg}>{item.marketPackage}</div>
                     )}
                   </div>
 
@@ -491,7 +489,7 @@ export default function ServingClient() {
                     )}
                   </div>
 
-                  <div className={styles.cookTip}>💡 <strong>{item.cookingNote}</strong></div>
+                  <div className={styles.cookTip}><strong>{item.cookingNote}</strong></div>
                 </div>
               )
             })
@@ -508,7 +506,7 @@ export default function ServingClient() {
               <p className={styles.empty}>먼저 <strong>재료별 분량</strong> 탭에서 재료를 선택해주세요.</p>
             ) : (
               <p className={styles.cardSub}>
-                선택한 {selectedItems.length}종 재료의 사야 할 양을 합산. 각 재료별 <strong>📦 이미 있는 양</strong> 입력 시 자동으로 빼고 표시.
+                선택한 {selectedItems.length}종 재료의 사야 할 양을 합산. 각 재료별 <strong>이미 있는 양</strong> 입력 시 자동으로 빼고 표시.
               </p>
             )}
           </div>
@@ -532,7 +530,7 @@ export default function ServingClient() {
                       const enough = needMin === 0 && needMax === 0
                       return (
                         <tr key={item.key}>
-                          <td className={styles.fridgeName}>{item.emoji} {item.name}</td>
+                          <td className={styles.fridgeName}>{item.name}</td>
                           <td className={styles.fridgeNeed}>{calc.min}~{calc.max}{u}</td>
                           <td>
                             <input type="number" inputMode="numeric" min={0} max={9999}
@@ -569,10 +567,10 @@ export default function ServingClient() {
               <div className={styles.crossLinks}>
                 <p className={styles.crossLinksTitle}>다음 단계</p>
                 <div className={styles.crossLinksGrid}>
-                  <Link href="/tools/life/unit-price" className={styles.crossLink}>💰 단가 비교 (가격 분석)</Link>
-                  <Link href="/tools/cooking/substitute" className={styles.crossLink}>🔄 식재료 대체 (부족 시)</Link>
-                  <Link href="/tools/cooking/thawing" className={styles.crossLink}>🧊 해동 시간 (안전 해동)</Link>
-                  <Link href="/tools/cooking/recipe" className={styles.crossLink}>📐 레시피 비율 (인분 환산)</Link>
+                  <Link href="/tools/life/unit-price" className={styles.crossLink}>단가 비교 (가격 분석)</Link>
+                  <Link href="/tools/cooking/substitute" className={styles.crossLink}>식재료 대체 (부족 시)</Link>
+                  <Link href="/tools/cooking/thawing" className={styles.crossLink}>해동 시간 (안전 해동)</Link>
+                  <Link href="/tools/cooking/recipe" className={styles.crossLink}>레시피 비율 (인분 환산)</Link>
                 </div>
               </div>
             </>

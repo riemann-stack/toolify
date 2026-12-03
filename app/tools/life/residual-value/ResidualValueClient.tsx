@@ -65,12 +65,12 @@ export default function ResidualValueClient() {
         <button type="button" role="tab" aria-selected={tab === 'product'}
           className={`${s.tabBtn} ${tab === 'product' ? s.on : ''}`}
           onClick={() => setTab('product')}>
-          🔌 가전·공산품
+          가전·공산품
         </button>
         <button type="button" role="tab" aria-selected={tab === 'laundry'}
           className={`${s.tabBtn} ${tab === 'laundry' ? s.on : ''}`}
           onClick={() => setTab('laundry')}>
-          👔 세탁물·의류
+          세탁물·의류
         </button>
       </div>
 

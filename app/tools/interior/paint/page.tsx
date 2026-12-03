@@ -367,10 +367,10 @@ export default function PaintPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/interior/wallpaper', icon: '🧱', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
-              { href: '/tools/unit/area',          icon: '🏠', name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',          desc: '길이·면적·무게 등 14종 통합 변환' },
-              { href: '/tools/life/unit-price',    icon: '🏷️', name: '단가 비교 계산기',     desc: '페인트 가성비 단가 비교' },
+              { href: '/tools/interior/wallpaper', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
+              { href: '/tools/unit/area',          name: '평수 변환기',    desc: '아파트 면적 단위 변환' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',          desc: '길이·면적·무게 등 14종 통합 변환' },
+              { href: '/tools/life/unit-price',    name: '단가 비교 계산기',     desc: '페인트 가성비 단가 비교' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -385,7 +385,6 @@ export default function PaintPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

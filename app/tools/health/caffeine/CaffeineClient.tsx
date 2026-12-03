@@ -12,45 +12,44 @@ interface DrinkPreset {
   id: string
   cat: DrinkCat
   name: string
-  caffeine: number // mg
-  icon: string
+  caffeine: number
 }
 
 const DRINK_PRESETS: DrinkPreset[] = [
   // ☕ 커피
-  { id: 'americano-t', cat: 'coffee', name: '아메리카노 (Tall)', caffeine: 150, icon: '☕' },
-  { id: 'americano-g', cat: 'coffee', name: '아메리카노 (Grande)', caffeine: 225, icon: '☕' },
-  { id: 'americano-v', cat: 'coffee', name: '아메리카노 (Venti)', caffeine: 300, icon: '☕' },
-  { id: 'latte',       cat: 'coffee', name: '카페라떼 (Tall)',  caffeine: 75,  icon: '🥛' },
-  { id: 'cold-brew',   cat: 'coffee', name: '콜드브루 (Tall)',  caffeine: 195, icon: '🧊' },
-  { id: 'espresso',    cat: 'coffee', name: '에스프레소 1샷',    caffeine: 75,  icon: '☕' },
-  { id: 'capsule',     cat: 'coffee', name: '캡슐커피 1개',      caffeine: 70,  icon: '🟤' },
-  { id: 'mix',         cat: 'coffee', name: '믹스커피 1포',      caffeine: 50,  icon: '☕' },
-  { id: 'decaf',       cat: 'coffee', name: '디카페인 (Tall)',   caffeine: 10,  icon: '☕' },
+  { id: 'americano-t', cat: 'coffee', name: '아메리카노 (Tall)', caffeine: 150 },
+  { id: 'americano-g', cat: 'coffee', name: '아메리카노 (Grande)', caffeine: 225 },
+  { id: 'americano-v', cat: 'coffee', name: '아메리카노 (Venti)', caffeine: 300 },
+  { id: 'latte',       cat: 'coffee', name: '카페라떼 (Tall)',  caffeine: 75 },
+  { id: 'cold-brew',   cat: 'coffee', name: '콜드브루 (Tall)',  caffeine: 195 },
+  { id: 'espresso',    cat: 'coffee', name: '에스프레소 1샷',    caffeine: 75 },
+  { id: 'capsule',     cat: 'coffee', name: '캡슐커피 1개',      caffeine: 70 },
+  { id: 'mix',         cat: 'coffee', name: '믹스커피 1포',      caffeine: 50 },
+  { id: 'decaf',       cat: 'coffee', name: '디카페인 (Tall)',   caffeine: 10 },
   // 🍵 차
-  { id: 'green-tea',   cat: 'tea', name: '녹차 (티백 1개)',     caffeine: 30,  icon: '🍵' },
-  { id: 'black-tea',   cat: 'tea', name: '홍차 (티백 1개)',     caffeine: 47,  icon: '🍵' },
-  { id: 'matcha',      cat: 'tea', name: '말차 (1잔)',          caffeine: 70,  icon: '🍵' },
-  { id: 'milk-tea',    cat: 'tea', name: '밀크티 (1잔)',        caffeine: 50,  icon: '🥤' },
+  { id: 'green-tea',   cat: 'tea', name: '녹차 (티백 1개)',     caffeine: 30 },
+  { id: 'black-tea',   cat: 'tea', name: '홍차 (티백 1개)',     caffeine: 47 },
+  { id: 'matcha',      cat: 'tea', name: '말차 (1잔)',          caffeine: 70 },
+  { id: 'milk-tea',    cat: 'tea', name: '밀크티 (1잔)',        caffeine: 50 },
   // 🥤 탄산
-  { id: 'cola',        cat: 'soda', name: '콜라 355ml',         caffeine: 35,  icon: '🥤' },
-  { id: 'diet-cola',   cat: 'soda', name: '다이어트콜라 355ml', caffeine: 47,  icon: '🥤' },
-  { id: 'mountain-dew',cat: 'soda', name: '마운틴듀 355ml',     caffeine: 54,  icon: '🥤' },
+  { id: 'cola',        cat: 'soda', name: '콜라 355ml',         caffeine: 35 },
+  { id: 'diet-cola',   cat: 'soda', name: '다이어트콜라 355ml', caffeine: 47 },
+  { id: 'mountain-dew',cat: 'soda', name: '마운틴듀 355ml',     caffeine: 54 },
   // ⚡ 에너지 — 국내 유통 제품 표기 기준 (레드불코리아: 250ml 62.5mg = 0.25mg/ml, 355ml는 같은 농도 환산 88.75mg / 몬스터 국내 355ml 100mg)
-  { id: 'redbull',     cat: 'energy', name: '레드불 250ml',      caffeine: 62.5, icon: '⚡' },
-  { id: 'monster',     cat: 'energy', name: '몬스터 355ml',      caffeine: 100, icon: '⚡' },
-  { id: 'hot6',        cat: 'energy', name: '핫식스 250ml',      caffeine: 60,  icon: '⚡' },
-  { id: 'bacchus',     cat: 'energy', name: '박카스',            caffeine: 30,  icon: '⚡' },
-  { id: 'redbull-l',   cat: 'energy', name: '레드불 355ml',      caffeine: 89,  icon: '⚡' },
+  { id: 'redbull',     cat: 'energy', name: '레드불 250ml',      caffeine: 62.5 },
+  { id: 'monster',     cat: 'energy', name: '몬스터 355ml',      caffeine: 100 },
+  { id: 'hot6',        cat: 'energy', name: '핫식스 250ml',      caffeine: 60 },
+  { id: 'bacchus',     cat: 'energy', name: '박카스',            caffeine: 30 },
+  { id: 'redbull-l',   cat: 'energy', name: '레드불 355ml',      caffeine: 89 },
   // 🍫 디저트
-  { id: 'dark-choco',  cat: 'sweet', name: '다크초콜릿 28g',     caffeine: 24,  icon: '🍫' },
-  { id: 'milk-choco',  cat: 'sweet', name: '밀크초콜릿 28g',     caffeine: 9,   icon: '🍫' },
-  { id: 'choco-ice',   cat: 'sweet', name: '초코아이스크림',     caffeine: 8,   icon: '🍦' },
+  { id: 'dark-choco',  cat: 'sweet', name: '다크초콜릿 28g',     caffeine: 24 },
+  { id: 'milk-choco',  cat: 'sweet', name: '밀크초콜릿 28g',     caffeine: 9 },
+  { id: 'choco-ice',   cat: 'sweet', name: '초코아이스크림',     caffeine: 8 },
 ]
 
 const CAT_LABELS: Record<DrinkCat, string> = {
-  coffee: '☕ 커피', tea: '🍵 차', soda: '🥤 탄산',
-  energy: '⚡ 에너지', sweet: '🍫 디저트', custom: '✏️ 직접 입력',
+  coffee: '커피', tea: '차', soda: '탄산',
+  energy: '에너지', sweet: '디저트', custom: '직접 입력',
 }
 
 /* ─── 반감기 프리셋 ─── */
@@ -387,21 +386,21 @@ export default function CaffeineClient() {
   /* ─── 상태 ─── */
   const sleepImpact = (() => {
     if (bedtimeMs === null) return null
-    if (bedtimeBodyMg < 30) return { label: '😴 영향 거의 없음', color: '#059669' }
-    if (bedtimeBodyMg < 50) return { label: '😌 가벼운 영향 가능', color: '#0891B2' }
-    if (bedtimeBodyMg < 100) return { label: '😬 입면 지연 가능', color: '#D97706' }
-    if (bedtimeBodyMg < 200) return { label: '😵 수면 질 큰 영향', color: '#EA580C' }
-    return { label: '🚨 깊은 수면 차단 수준', color: '#DC2626' }
+    if (bedtimeBodyMg < 30) return { label: '영향 거의 없음', color: '#059669' }
+    if (bedtimeBodyMg < 50) return { label: '가벼운 영향 가능', color: '#0891B2' }
+    if (bedtimeBodyMg < 100) return { label: '입면 지연 가능', color: '#D97706' }
+    if (bedtimeBodyMg < 200) return { label: '수면 질 큰 영향', color: '#EA580C' }
+    return { label: '깊은 수면 차단 수준', color: '#DC2626' }
   })()
 
   const dailyPctRaw = (todayTotalMg / dailyLimit) * 100  // 미캡 — 초과 시 100% 넘게 표시
   const dailyPct = Math.min(100, dailyPctRaw)            // 막대 너비용 (최대 100%)
   const dailyStatus =
-    todayTotalMg > dailyLimit ? { label: '🚨 기준 초과', color: '#DC2626' }
-    : dailyPctRaw >= 100 ? { label: '🟠 기준 도달', color: '#EA580C' }
-    : dailyPctRaw >= 90 ? { label: '🟠 기준 거의 도달', color: '#EA580C' }
-    : dailyPctRaw >= 60 ? { label: '⚠️ 기준 근접', color: '#D97706' }
-    : { label: '✅ 여유', color: '#059669' }
+    todayTotalMg > dailyLimit ? { label: '기준 초과', color: '#DC2626' }
+    : dailyPctRaw >= 100 ? { label: '기준 도달', color: '#EA580C' }
+    : dailyPctRaw >= 90 ? { label: '기준 거의 도달', color: '#EA580C' }
+    : dailyPctRaw >= 60 ? { label: '기준 근접', color: '#D97706' }
+    : { label: '✓ 여유', color: '#059669' }
 
   /* ─── 차트 SVG ─── */
   const W = chartW, H = 220, PL = 44, PR = 16, PT = 18, PB = 32
@@ -556,7 +555,6 @@ export default function CaffeineClient() {
                 className={s.presetBtn}
                 onClick={() => addPreset(p)}
               >
-                <span className={s.presetIcon}>{p.icon}</span>
                 <div className={s.presetText}>
                   <div className={s.presetName}>{p.name}</div>
                   <div className={s.presetMg}>{p.caffeine}mg</div>
@@ -669,20 +667,20 @@ export default function CaffeineClient() {
                 <div className={s.addableTitle}>취침 시 잔존을 기준치 이하로 두려면 (참고 · 내부 추정)</div>
                 <div className={s.addableGrid}>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>💚 ~ 30mg</span>
+                    <span className={s.addableThresh}>~ 30mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.safe30))}mg</span>
                   </div>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>💙 ~ 50mg</span>
+                    <span className={s.addableThresh}>~ 50mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.ok50))}mg</span>
                   </div>
                   <div className={s.addableItem}>
-                    <span className={s.addableThresh}>🟡 ~ 100mg</span>
+                    <span className={s.addableThresh}>~ 100mg</span>
                     <span className={s.addableVal}>{Math.max(0, Math.round(maxAddableForSafe.caution100))}mg</span>
                   </div>
                 </div>
                 <p className={s.addableNote}>
-                  💡 100mg = 아메리카노 Tall 약 0.7잔 · 50mg = 콜라 1.4캔 · 30mg = 녹차 1잔
+                  100mg = 아메리카노 Tall 약 0.7잔 · 50mg = 콜라 1.4캔 · 30mg = 녹차 1잔
                 </p>
                 <p className={s.addableNote}>
                   ※ 30·50·100mg은 임상 확정 기준이 아닌 본 도구의 내부 참고치이며, 위 값은 일일 섭취 기준({dailyLimit}mg) 잔여 한도 안에서만 표시됩니다{maxAddableForSafe.dailyHeadroom <= 0 ? ' — 오늘은 이미 기준에 도달했습니다' : ''}.

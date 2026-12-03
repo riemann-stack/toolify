@@ -69,46 +69,46 @@ export const BIRTH_GIFTS: Record<number, BirthGift> = {
   12: { stone: '터키석',     stoneEn: 'Turquoise',  flower: '포인세티아',  meaning: '축복' },
 }
 
-export type DayMilestone = { days: number; name: string; emoji: string }
+export type DayMilestone = { days: number; name: string }
 
 /** 일수 기준 마일스톤 — 한국 관행대로 태어난 날을 1일째로 센다 (백일 = 출생일 + 99일).
    첫돌은 365일째가 아니라 첫 생일이므로 AGE_MILESTONES(만 1세)가 담당 */
 export const DAY_MILESTONES: DayMilestone[] = [
-  { days: 100,    name: '백일',       emoji: '🍼' },
-  { days: 1_000,  name: '1,000일',    emoji: '✨' },
-  { days: 3_000,  name: '3,000일',    emoji: '🌱' },
-  { days: 5_000,  name: '5,000일',    emoji: '⭐' },
-  { days: 7_300,  name: '7,300일',    emoji: '🌟' },
-  { days: 10_000, name: '10,000일',   emoji: '🎉' },
-  { days: 12_345, name: '12,345일',   emoji: '🎯' },
-  { days: 15_000, name: '15,000일',   emoji: '💎' },
-  { days: 20_000, name: '20,000일',   emoji: '🏆' },
-  { days: 25_000, name: '25,000일',   emoji: '👑' },
-  { days: 30_000, name: '30,000일',   emoji: '🌠' },
+  { days: 100,    name: '백일' },
+  { days: 1_000,  name: '1,000일' },
+  { days: 3_000,  name: '3,000일' },
+  { days: 5_000,  name: '5,000일' },
+  { days: 7_300,  name: '7,300일' },
+  { days: 10_000, name: '10,000일' },
+  { days: 12_345, name: '12,345일' },
+  { days: 15_000, name: '15,000일' },
+  { days: 20_000, name: '20,000일' },
+  { days: 25_000, name: '25,000일' },
+  { days: 30_000, name: '30,000일' },
 ]
 
-export type AgeMilestone = { age: number; name: string; emoji: string }
+export type AgeMilestone = { age: number; name: string }
 
 /** 만 나이 마일스톤 — 법적·사회적·전통 */
 export const AGE_MILESTONES: AgeMilestone[] = [
-  { age: 1,   name: '만 1세 (첫 돌)',          emoji: '🎂' },
-  { age: 7,   name: '만 7세',                  emoji: '🎈' },
-  { age: 13,  name: '만 13세 (청소년)',        emoji: '🎒' },
-  { age: 18,  name: '만 18세 (선거권·공무원 임용)',  emoji: '🗳️' },
-  { age: 19,  name: '만 19세 (성년)',          emoji: '🍷' },
-  { age: 20,  name: '만 20세',                 emoji: '🎓' },
-  { age: 30,  name: '만 30세',                 emoji: '✨' },
-  { age: 40,  name: '만 40세',                 emoji: '🌟' },
-  { age: 50,  name: '만 50세',                 emoji: '🏔️' },
-  { age: 60,  name: '만 60세 (환갑·還甲)',     emoji: '🎉' },
-  { age: 65,  name: '만 65세 (노인복지)',      emoji: '🌸' },
-  { age: 70,  name: '만 70세 (고희·칠순)',     emoji: '🌅' },
-  { age: 77,  name: '만 77세 (희수·喜壽)',     emoji: '🌺' },
-  { age: 80,  name: '만 80세 (산수·팔순)',     emoji: '🎋' },
-  { age: 88,  name: '만 88세 (미수·米壽)',     emoji: '🎄' },
-  { age: 90,  name: '만 90세 (졸수·구순)',     emoji: '🌟' },
-  { age: 99,  name: '만 99세 (백수·白壽)',     emoji: '👑' },
-  { age: 100, name: '만 100세 (상수·上壽)',    emoji: '🌠' },
+  { age: 1,   name: '만 1세 (첫 돌)' },
+  { age: 7,   name: '만 7세' },
+  { age: 13,  name: '만 13세 (청소년)' },
+  { age: 18,  name: '만 18세 (선거권·공무원 임용)' },
+  { age: 19,  name: '만 19세 (성년)' },
+  { age: 20,  name: '만 20세' },
+  { age: 30,  name: '만 30세' },
+  { age: 40,  name: '만 40세' },
+  { age: 50,  name: '만 50세' },
+  { age: 60,  name: '만 60세 (환갑·還甲)' },
+  { age: 65,  name: '만 65세 (노인복지)' },
+  { age: 70,  name: '만 70세 (고희·칠순)' },
+  { age: 77,  name: '만 77세 (희수·喜壽)' },
+  { age: 80,  name: '만 80세 (산수·팔순)' },
+  { age: 88,  name: '만 88세 (미수·米壽)' },
+  { age: 90,  name: '만 90세 (졸수·구순)' },
+  { age: 99,  name: '만 99세 (백수·白壽)' },
+  { age: 100, name: '만 100세 (상수·上壽)' },
 ]
 
 export type KoreanAgeName = { age: number; korean: string; meaning: string }

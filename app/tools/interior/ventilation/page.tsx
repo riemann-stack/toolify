@@ -371,19 +371,18 @@ export default function VentilationPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/interior/room-area', icon: '📐', name: '공간 면적 계산기',     desc: '벽·바닥·천장·평수·부피' },
-              { href: '/tools/interior/wallpaper', icon: '🧱', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
-              { href: '/tools/interior/paint',     icon: '🎨', name: '페인트 계산기', desc: '벽·천장 페인트 양' },
-              { href: '/tools/health/uv-protection', icon: '☀️', name: '자외선 노출 가이드',   desc: '실내·실외 자외선' },
-              { href: '/tools/unit/converter',     icon: '📐', name: '단위 변환기',     desc: '면적·부피 단위 환산' },
-              { href: '/tools/unit/area',          icon: '🏠', name: '평수 변환기',     desc: '아파트 평형' },
+              { href: '/tools/interior/room-area', name: '공간 면적 계산기',     desc: '벽·바닥·천장·평수·부피' },
+              { href: '/tools/interior/wallpaper', name: '도배 계산기',   desc: '벽지 롤 수·면적·셀프 시공 비용' },
+              { href: '/tools/interior/paint',     name: '페인트 계산기', desc: '벽·천장 페인트 양' },
+              { href: '/tools/health/uv-protection', name: '자외선 노출 가이드',   desc: '실내·실외 자외선' },
+              { href: '/tools/unit/converter',     name: '단위 변환기',     desc: '면적·부피 단위 환산' },
+              { href: '/tools/unit/area',          name: '평수 변환기',     desc: '아파트 평형' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

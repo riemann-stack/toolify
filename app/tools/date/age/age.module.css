@@ -439,7 +439,7 @@
 }
 .funStatRow {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 12px;
   align-items: center;
   background: var(--bg3);

@@ -53,17 +53,17 @@ export const REMAINDER_OPTIONS: { id: RemainderId; name: string; desc: string }[
 export type ScenarioId = 'lunch' | 'dinner' | 'cafe' | 'pub' | 'team' | 'travel' | 'family' | 'birthday'
 
 export const SCENARIO_PRESETS: {
-  id: ScenarioId; name: string; icon: string; avgPerPerson: number
+  id: ScenarioId; name: string; avgPerPerson: number
   rounding: RoundingId; remainder: RemainderId
 }[] = [
-  { id: 'lunch',    name: '점심 회식', icon: '🍱', avgPerPerson: 12000, rounding: 'round-100',  remainder: 'common-fund' },
-  { id: 'dinner',   name: '저녁 회식', icon: '🍻', avgPerPerson: 30000, rounding: 'ceil-1000',  remainder: 'common-fund' },
-  { id: 'cafe',     name: '카페 모임', icon: '☕', avgPerPerson: 6000,  rounding: 'ceil-100',   remainder: 'common-fund' },
-  { id: 'pub',      name: '술자리',   icon: '🍺', avgPerPerson: 35000, rounding: 'ceil-1000',  remainder: 'common-fund' },
-  { id: 'team',     name: '팀 회식',  icon: '🥂', avgPerPerson: 50000, rounding: 'ceil-1000',  remainder: 'to-payer' },
-  { id: 'travel',   name: '여행 정산', icon: '✈️', avgPerPerson: 0,    rounding: 'exact',      remainder: 'split-1won' },
-  { id: 'family',   name: '가족 외식', icon: '👨‍👩‍👧', avgPerPerson: 25000, rounding: 'round-1000', remainder: 'common-fund' },
-  { id: 'birthday', name: '생일 모임', icon: '🎂', avgPerPerson: 30000, rounding: 'ceil-1000',  remainder: 'common-fund' },
+  { id: 'lunch',    name: '점심 회식', avgPerPerson: 12000, rounding: 'round-100',  remainder: 'common-fund' },
+  { id: 'dinner',   name: '저녁 회식', avgPerPerson: 30000, rounding: 'ceil-1000',  remainder: 'common-fund' },
+  { id: 'cafe',     name: '카페 모임', avgPerPerson: 6000,  rounding: 'ceil-100',   remainder: 'common-fund' },
+  { id: 'pub',      name: '술자리',   avgPerPerson: 35000, rounding: 'ceil-1000',  remainder: 'common-fund' },
+  { id: 'team',     name: '팀 회식',  avgPerPerson: 50000, rounding: 'ceil-1000',  remainder: 'to-payer' },
+  { id: 'travel',   name: '여행 정산', avgPerPerson: 0,    rounding: 'exact',      remainder: 'split-1won' },
+  { id: 'family',   name: '가족 외식', avgPerPerson: 25000, rounding: 'round-1000', remainder: 'common-fund' },
+  { id: 'birthday', name: '생일 모임', avgPerPerson: 30000, rounding: 'ceil-1000',  remainder: 'common-fund' },
 ]
 
 /* ───────── 1. 간단 N빵 ───────── */
@@ -458,7 +458,7 @@ export function generateShareMessage(input: ShareInput): string {
 
   if (input.kind === 'simple') {
     const lines = [
-      `🍻 ${input.title}`,
+      `${input.title}`,
       sep,
       `총 금액: ${fmt(input.total)}`,
       `인원: ${input.people}명`,
@@ -467,16 +467,16 @@ export function generateShareMessage(input: ShareInput): string {
     const rid = input.remainderId
     if (rid === 'split-1won' && amts.length > 0) {
       const mn = Math.min(...amts), mx = Math.max(...amts)
-      if (mn === mx) lines.push(`💰 1인당: ${fmt(mx)}`)
+      if (mn === mx) lines.push(`1인당: ${fmt(mx)}`)
       else {
         const plus = amts.filter(a => a === mx).length
-        lines.push(`💰 1인당: ${fmt(mx)} ${plus}명 · ${fmt(mn)} ${amts.length - plus}명`)
+        lines.push(`1인당: ${fmt(mx)} ${plus}명 · ${fmt(mn)} ${amts.length - plus}명`)
       }
     } else if ((rid === 'first-person' || rid === 'random') && input.designatedIndex !== undefined && amts[input.designatedIndex] !== undefined) {
       const who = rid === 'first-person' ? '첫 번째 사람' : `무작위로 뽑힌 ${input.designatedIndex + 1}번째 사람`
-      lines.push(`💰 1인당: ${fmt(input.perPerson)}`, `* ${who}만 ${fmt(amts[input.designatedIndex])}`)
+      lines.push(`1인당: ${fmt(input.perPerson)}`, `* ${who}만 ${fmt(amts[input.designatedIndex])}`)
     } else {
-      lines.push(`💰 1인당: ${fmt(input.perPerson)}`)
+      lines.push(`1인당: ${fmt(input.perPerson)}`)
       if (rid === 'to-payer') {
         if (input.remainder > 0) lines.push(`* 잔돈 ${fmt(input.remainder)}은 결제자가 받음`)
         else if (input.remainder < 0) lines.push(`* 부족 ${fmt(Math.abs(input.remainder))} (결제자 추가 부담)`)
@@ -486,7 +486,7 @@ export function generateShareMessage(input: ShareInput): string {
       }
     }
     if (input.payerName) {
-      lines.push('', '💸 입금 안내', `받을 사람: ${input.payerName}`)
+      lines.push('', '입금 안내', `받을 사람: ${input.payerName}`)
       if (input.payerAccount) lines.push(input.payerAccount)
     }
     return lines.join('\n') + tail
@@ -494,16 +494,16 @@ export function generateShareMessage(input: ShareInput): string {
 
   if (input.kind === 'drink') {
     const lines = [
-      `🍻 ${input.title}`,
+      `${input.title}`,
       sep,
       `총 금액: ${fmt(input.total)}`,
       `인원: 비음주 ${input.nonDrinkers}명 / 음주 ${input.drinkers}명`,
-      '💰 1인당',
+      '1인당',
       `· 비음주: ${fmt(input.nonDrinkerAmount)}`,
       `· 음주:   ${fmt(input.drinkerAmount)}`,
     ]
     if (input.payerName) {
-      lines.push('', '💸 입금 안내', `받을 사람: ${input.payerName}`)
+      lines.push('', '입금 안내', `받을 사람: ${input.payerName}`)
       if (input.payerAccount) lines.push(input.payerAccount)
     }
     return lines.join('\n') + tail
@@ -511,12 +511,12 @@ export function generateShareMessage(input: ShareInput): string {
 
   if (input.kind === 'per-person') {
     const lines = [
-      `🍱 ${input.title}`,
+      `${input.title}`,
       sep,
       ...input.rows.map(r => `· ${r.name}: ${fmt(r.total)}`),
     ]
     if (input.payerName) {
-      lines.push('', '💸 입금 안내', `받을 사람: ${input.payerName}`)
+      lines.push('', '입금 안내', `받을 사람: ${input.payerName}`)
       if (input.payerAccount) lines.push(input.payerAccount)
     }
     return lines.join('\n') + tail
@@ -524,7 +524,7 @@ export function generateShareMessage(input: ShareInput): string {
 
   // prepaid
   const lines = [
-    `💸 ${input.title} — 송금 안내`,
+    `${input.title} — 송금 안내`,
     sep,
     `총 ${input.transfers.length}건의 송금`,
     ...input.transfers.map(t => `· ${t.from} → ${t.to}: ${fmt(t.amount)}`),

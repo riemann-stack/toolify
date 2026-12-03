@@ -292,8 +292,8 @@ export default function FryingPage() {
           <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', marginBottom: '8px' }}>① 식약처 기준 — 일괄 권고 (중심온도 1분 이상 유지)</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '6px' }}>
             {[
-              { n: '🍗 육류·가금류(치킨·돈까스)', t: '75°C', c: 'var(--danger)' },
-              { n: '🐟 어패류(생선·오징어·새우)', t: '85°C', c: 'var(--cat-health)' },
+              { n: '육류·가금류(치킨·돈까스)', t: '75°C', c: 'var(--danger)' },
+              { n: '어패류(생선·오징어·새우)', t: '85°C', c: 'var(--cat-health)' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: `1px solid ${s.c}44`, borderRadius: '10px', padding: '12px 14px', textAlign: 'center' }}>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', marginBottom: '4px' }}>{s.n}</p>
@@ -342,16 +342,15 @@ export default function FryingPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/cooking/recipe',  icon: '📐', name: '레시피 비율 계산기', desc: '튀김 반죽 비율 자동 계산' },
-              { href: '/tools/life/pomodoro',   icon: '🍅', name: '뽀모도로 타이머',   desc: '튀김 시간 관리' },
-              { href: '/tools/life/dutch',      icon: '🍻', name: '더치페이 계산기',   desc: '홈파티 비용 정산' },
+              { href: '/tools/cooking/recipe',  name: '레시피 비율 계산기', desc: '튀김 반죽 비율 자동 계산' },
+              { href: '/tools/life/pomodoro',   name: '뽀모도로 타이머',   desc: '튀김 시간 관리' },
+              { href: '/tools/life/dutch',      name: '더치페이 계산기',   desc: '홈파티 비용 정산' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

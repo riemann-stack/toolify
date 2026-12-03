@@ -37,7 +37,7 @@ const FAQ_LD = [
               },
               {
                 q: '찬조자(부담 0원)는 어떻게 처리되나요?',
-                a: '선결제자 정산 탭에서 각 참가자별 <strong>💝 찬조자</strong> 체크박스를 켜면 그 사람은 결제만 하고 부담은 0원으로 처리됩니다. 상사가 회식비 일부를 협찬하거나 생일 주인공의 부모님이 미리 결제한 경우 등에 사용합니다. 찬조자가 결제한 금액은 다른 참가자들의 부담에서 자동 차감되어 균등 분배됩니다.',
+                a: '선결제자 정산 탭에서 각 참가자별 <strong> 찬조자</strong> 체크박스를 켜면 그 사람은 결제만 하고 부담은 0원으로 처리됩니다. 상사가 회식비 일부를 협찬하거나 생일 주인공의 부모님이 미리 결제한 경우 등에 사용합니다. 찬조자가 결제한 금액은 다른 참가자들의 부담에서 자동 차감되어 균등 분배됩니다.',
               },
               {
                 q: '여행 경비 정산도 가능한가요?',
@@ -103,14 +103,14 @@ export default function DutchPage() {
           <h2 className="g-h2">5가지 정산 모드</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { icon: '🍻', name: '간단 N빵', desc: '총액 ÷ 인원 = 1인당. 7가지 1원 단위 처리(1원/100원/1,000원 × 반올림/올림/내림) + 5가지 잔여 금액 처리.' },
-              { icon: '🍺', name: '술값 분리', desc: '비음주자는 음식값만, 음주자는 음식값+술값. 회식에서 가장 많이 쓰이는 공정한 방식.' },
-              { icon: '🍱', name: '개인별 정산', desc: '각자 본인 메뉴는 직접 부담, 공동 메뉴는 전원 균등 분담, 공동 술값은 음주자만 분배. 최대 20명.' },
-              { icon: '💸', name: '선결제자 정산', desc: '여러 명이 나눠 결제했을 때 누가 누구에게 얼마를 보낼지 — 최소 송금 횟수(15명 이하 최소 보장).' },
-              { icon: '💬', name: '카톡 공유', desc: '4가지 정산 결과를 카카오톡 형식 메시지로 자동 생성. 받을 사람·계좌번호도 한 번에 안내.' },
+              { name: '간단 N빵', desc: '총액 ÷ 인원 = 1인당. 7가지 1원 단위 처리(1원/100원/1,000원 × 반올림/올림/내림) + 5가지 잔여 금액 처리.' },
+              { name: '술값 분리', desc: '비음주자는 음식값만, 음주자는 음식값+술값. 회식에서 가장 많이 쓰이는 공정한 방식.' },
+              { name: '개인별 정산', desc: '각자 본인 메뉴는 직접 부담, 공동 메뉴는 전원 균등 분담, 공동 술값은 음주자만 분배. 최대 20명.' },
+              { name: '선결제자 정산', desc: '여러 명이 나눠 결제했을 때 누가 누구에게 얼마를 보낼지 — 최소 송금 횟수(15명 이하 최소 보장).' },
+              { name: '카톡 공유', desc: '4가지 정산 결과를 카카오톡 형식 메시지로 자동 생성. 받을 사람·계좌번호도 한 번에 안내.' },
             ].map((m, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.icon} {m.name}</p>
+                <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 700, marginBottom: '4px' }}>{m.name}</p>
                 <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>{m.desc}</p>
               </div>
             ))}
@@ -293,17 +293,17 @@ export default function DutchPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             {[
-              { icon: '🍱', name: '점심 회식', amount: '12,000~18,000원', desc: '구내식당·일반 식당 정찬' },
-              { icon: '☕', name: '카페 모임',  amount: '6,000~10,000원',  desc: '음료 + 디저트 1' },
-              { icon: '🍻', name: '저녁 회식', amount: '30,000~50,000원', desc: '고기·삼겹·치킨 + 술 1차' },
-              { icon: '🍺', name: '2차 술자리', amount: '15,000~30,000원', desc: '맥주집·호프·이자카야' },
-              { icon: '🥂', name: '팀 회식',   amount: '50,000~80,000원', desc: '소고기·횟집·코스 요리' },
-              { icon: '🎂', name: '생일 모임', amount: '30,000~60,000원', desc: '레스토랑 + 케이크·선물' },
-              { icon: '👨‍👩‍👧', name: '가족 외식', amount: '20,000~40,000원', desc: '한식·중식·패밀리 레스토랑' },
-              { icon: '✈️', name: '여행 1일',  amount: '50,000~100,000원', desc: '식비·교통·입장료 (숙박 제외)' },
+              { name: '점심 회식', amount: '12,000~18,000원', desc: '구내식당·일반 식당 정찬' },
+              { name: '카페 모임',  amount: '6,000~10,000원',  desc: '음료 + 디저트 1' },
+              { name: '저녁 회식', amount: '30,000~50,000원', desc: '고기·삼겹·치킨 + 술 1차' },
+              { name: '2차 술자리', amount: '15,000~30,000원', desc: '맥주집·호프·이자카야' },
+              { name: '팀 회식',   amount: '50,000~80,000원', desc: '소고기·횟집·코스 요리' },
+              { name: '생일 모임', amount: '30,000~60,000원', desc: '레스토랑 + 케이크·선물' },
+              { name: '가족 외식', amount: '20,000~40,000원', desc: '한식·중식·패밀리 레스토랑' },
+              { name: '여행 1일',  amount: '50,000~100,000원', desc: '식비·교통·입장료 (숙박 제외)' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: '10px', padding: '11px 14px' }}>
-                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '3px' }}>{s.icon} {s.name}</p>
+                <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '3px' }}>{s.name}</p>
                 <p style={{ fontSize: '13px', color: 'var(--accent-ink)', fontWeight: 700, fontFamily: 'var(--font-sans)', margin: '0 0 3px' }}>{s.amount}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5, margin: 0 }}>{s.desc}</p>
               </div>
@@ -318,12 +318,12 @@ export default function DutchPage() {
             4가지 정산 결과를 카톡 형식 메시지로 자동 생성합니다. 모임 제목·받을 사람·계좌번호를 입력하면 그대로 복사해 채팅방에 붙여넣을 수 있습니다.
           </p>
           <div style={{ background: '#FFE400', border: '2px solid #FFD600', borderRadius: 'var(--radius-m)', padding: '14px 18px', fontSize: 13, color: '#3C1E1E', lineHeight: 1.7, whiteSpace: 'pre-wrap', fontFamily: 'var(--font-sans)' }}>
-            🍻 1월 팀 회식{'\n'}
+            1월 팀 회식{'\n'}
             ━━━━━━━━━━━━━━{'\n'}
             총 금액: 240,000원{'\n'}
             인원: 6명{'\n'}
-            💰 1인당: 40,000원{'\n'}{'\n'}
-            💸 입금 안내{'\n'}
+            1인당: 40,000원{'\n'}{'\n'}
+            입금 안내{'\n'}
             받을 사람: 김OO{'\n'}
             카뱅 3333-XX-XXXXXX
           </div>
@@ -345,15 +345,14 @@ export default function DutchPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/life/random',     icon: '🎲', name: '랜덤 추첨기', desc: '가중치 추첨·룰렛·팀 나누기' },
-              { href: '/tools/life/ladder',     icon: '🪜', name: '사다리타기',              desc: '회식 분담·점심 메뉴 정하기' },
-              { href: '/tools/life/lotto',      icon: '🎰', name: '로또 번호 생성기',         desc: '8가지 모드·확률 시뮬' },
-              { href: '/tools/life/unit-price', icon: '💵', name: '단가 비교 계산기',         desc: '쇼핑 가성비 비교' },
-              { href: '/tools/life/zodiac',     icon: '🐲', name: '띠·별자리 계산기',         desc: '재미용 운세' },
-              { href: '/tools/life/pomodoro',   icon: '🍅', name: '뽀모도로 타이머',          desc: '집중·휴식 사이클' },
+              { href: '/tools/life/random',     name: '랜덤 추첨기', desc: '가중치 추첨·룰렛·팀 나누기' },
+              { href: '/tools/life/ladder',     name: '사다리타기',              desc: '회식 분담·점심 메뉴 정하기' },
+              { href: '/tools/life/lotto',      name: '로또 번호 생성기',         desc: '8가지 모드·확률 시뮬' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기',         desc: '쇼핑 가성비 비교' },
+              { href: '/tools/life/zodiac',     name: '띠·별자리 계산기',         desc: '재미용 운세' },
+              { href: '/tools/life/pomodoro',   name: '뽀모도로 타이머',          desc: '집중·휴식 사이클' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

@@ -28,21 +28,21 @@ const BASE_DRY_HOURS: Record<ItemId, number> = {
   jeans:  6,  hoodie: 5, bedcover: 7, socks: 1.5,
 }
 
-const ITEM_META: { id: ItemId; icon: string; name: string }[] = [
-  { id: 'tshirt',   icon: '👕', name: '티셔츠' },
-  { id: 'shirt',    icon: '👔', name: '셔츠' },
-  { id: 'pants',    icon: '👖', name: '바지' },
-  { id: 'towel',    icon: '🧺', name: '수건' },
-  { id: 'jeans',    icon: '🪢', name: '청바지' },
-  { id: 'hoodie',   icon: '🧥', name: '후드티' },
-  { id: 'bedcover', icon: '🛏️', name: '이불커버' },
-  { id: 'socks',    icon: '🧦', name: '양말·속옷' },
+const ITEM_META: { id: ItemId; name: string }[] = [
+  { id: 'tshirt',   name: '티셔츠' },
+  { id: 'shirt',    name: '셔츠' },
+  { id: 'pants',    name: '바지' },
+  { id: 'towel',    name: '수건' },
+  { id: 'jeans',    name: '청바지' },
+  { id: 'hoodie',   name: '후드티' },
+  { id: 'bedcover', name: '이불커버' },
+  { id: 'socks',    name: '양말·속옷' },
 ]
 
-const ENV_META: { id: EnvId; icon: string; name: string; sub: string }[] = [
-  { id: 'indoor',  icon: '🏠', name: '실내',   sub: '환기 가능한 실내' },
-  { id: 'balcony', icon: '🌤️', name: '베란다', sub: '반외부 공간' },
-  { id: 'outdoor', icon: '☀️', name: '실외',   sub: '직접 야외 건조' },
+const ENV_META: { id: EnvId; name: string; sub: string }[] = [
+  { id: 'indoor',  name: '실내',   sub: '환기 가능한 실내' },
+  { id: 'balcony', name: '베란다', sub: '반외부 공간' },
+  { id: 'outdoor', name: '실외',   sub: '직접 야외 건조' },
 ]
 
 const WIND_META: { id: WindId; label: string }[] = [
@@ -52,18 +52,18 @@ const WIND_META: { id: WindId; label: string }[] = [
   { id: 'strong',   label: '강함' },
 ]
 
-const SUN_META: { id: SunId; icon: string; label: string }[] = [
-  { id: 'none',     icon: '☁️', label: '없음' },
-  { id: 'indirect', icon: '🌤️', label: '간접광' },
-  { id: 'direct',   icon: '☀️', label: '직사광' },
+const SUN_META: { id: SunId; label: string }[] = [
+  { id: 'none',     label: '없음' },
+  { id: 'indirect', label: '간접광' },
+  { id: 'direct',   label: '직사광' },
 ]
 
-const MATERIAL_META: { id: MaterialId; icon: string; name: string; factor: number }[] = [
-  { id: 'cotton',    icon: '🌾', name: '면',        factor: 1.0  },
-  { id: 'synthetic', icon: '🔧', name: '합성섬유',   factor: 0.7  },
-  { id: 'wool',      icon: '🐑', name: '울',         factor: 1.4  },
-  { id: 'denim',     icon: '👖', name: '데님',       factor: 1.3  },
-  { id: 'blend',     icon: '🔀', name: '혼방',       factor: 0.85 },
+const MATERIAL_META: { id: MaterialId; name: string; factor: number }[] = [
+  { id: 'cotton',    name: '면',        factor: 1.0  },
+  { id: 'synthetic', name: '합성섬유',   factor: 0.7  },
+  { id: 'wool',      name: '울',         factor: 1.4  },
+  { id: 'denim',     name: '데님',       factor: 1.3  },
+  { id: 'blend',     name: '혼방',       factor: 0.85 },
 ]
 
 const THICK_META: { id: ThickId; label: string; factor: number }[] = [
@@ -254,15 +254,15 @@ export default function LaundryDryClient() {
 
   /* 동적 팁 */
   const tips = useMemo(() => {
-    const out: { icon: string; text: string }[] = []
-    if (!fan) out.push({ icon: '💨', text: '선풍기/서큘레이터 사용 시 약 30% 시간 단축' })
-    if (result.adjHumidity >= 70 && !dehumid) out.push({ icon: '💧', text: '제습기 사용 시 약 1~3시간 단축' })
-    if (space === 'narrow') out.push({ icon: '↔️', text: '빨래 간격을 넓히면 건조 속도 25% 향상' })
-    if (env === 'indoor' && wind === 'none' && !windowOpen) out.push({ icon: '🪟', text: '창문 열면 통풍으로 약 1시간 단축' })
-    if (items.has('jeans') || items.has('hoodie')) out.push({ icon: '🔄', text: '청바지·후드는 뒤집어서 건조하면 균일하게 마름' })
-    if (env === 'indoor' && result.adjTemp < 15 && !heating) out.push({ icon: '🌡️', text: '겨울 실내는 난방 + 제습 조합을 권장합니다' })
-    if (spin !== 'strong') out.push({ icon: '🌀', text: '탈수를 한 번 더 강하게 돌리면 15~20% 단축' })
-    if (result.adjHumidity >= 85) out.push({ icon: '🛁', text: '장마철엔 욕실에 넣고 환풍기를 24시간 틀면 효과적' })
+    const out: { text: string }[] = []
+    if (!fan) out.push({ text: '선풍기/서큘레이터 사용 시 약 30% 시간 단축' })
+    if (result.adjHumidity >= 70 && !dehumid) out.push({ text: '제습기 사용 시 약 1~3시간 단축' })
+    if (space === 'narrow') out.push({ text: '빨래 간격을 넓히면 건조 속도 25% 향상' })
+    if (env === 'indoor' && wind === 'none' && !windowOpen) out.push({ text: '창문 열면 통풍으로 약 1시간 단축' })
+    if (items.has('jeans') || items.has('hoodie')) out.push({ text: '청바지·후드는 뒤집어서 건조하면 균일하게 마름' })
+    if (env === 'indoor' && result.adjTemp < 15 && !heating) out.push({ text: '겨울 실내는 난방 + 제습 조합을 권장합니다' })
+    if (spin !== 'strong') out.push({ text: '탈수를 한 번 더 강하게 돌리면 15~20% 단축' })
+    if (result.adjHumidity >= 85) out.push({ text: '장마철엔 욕실에 넣고 환풍기를 24시간 틀면 효과적' })
     return out.slice(0, 5)
   }, [fan, result, dehumid, space, env, wind, windowOpen, items, heating, spin])
 
@@ -329,7 +329,7 @@ export default function LaundryDryClient() {
       {tab !== 'main' && (
           /* 면책 */
           <p style={{ fontSize: 13, color: 'var(--muted)', padding: '12px 14px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 10, lineHeight: 1.7, marginTop: 4 }}>
-            ⚠️ 본 추천은 일반 가이드입니다. 실제 건조 시간은 의류 두께·소재·빨래량·통풍·날씨에 따라 ±20% 차이 가능. 전기료는 기본요금·부가세 등을 포함한 가구 평균 약 {KRW_PER_KWH}원/kWh 기준이며, 누진 단계와 사용량에 따라 실제와 차이가 날 수 있습니다. 정확한 요금은 한국전력 고객센터 <strong style={{ color: '#EA580C' }}>123</strong>에서 확인하세요.
+            본 추천은 일반 가이드입니다. 실제 건조 시간은 의류 두께·소재·빨래량·통풍·날씨에 따라 ±20% 차이 가능. 전기료는 기본요금·부가세 등을 포함한 가구 평균 약 {KRW_PER_KWH}원/kWh 기준이며, 누진 단계와 사용량에 따라 실제와 차이가 날 수 있습니다. 정확한 요금은 한국전력 고객센터 <strong style={{ color: '#EA580C' }}>123</strong>에서 확인하세요.
           </p>
       )}
 
@@ -346,7 +346,6 @@ export default function LaundryDryClient() {
               className={`${styles.envBtn} ${styles['envBtn_' + e.id]} ${env === e.id ? styles.envBtnActive : ''}`}
               onClick={() => setEnv(e.id)}
             >
-              <span className={styles.envIcon} aria-hidden="true">{e.icon}</span>
               <span className={styles.envName}>{e.name}</span>
               <span className={styles.envSub}>{e.sub}</span>
             </button>
@@ -454,7 +453,6 @@ export default function LaundryDryClient() {
               onClick={() => setSun(s.id)}
               disabled={env === 'indoor' && s.id !== 'none'}
             >
-              <span aria-hidden="true">{s.icon}</span>
               <span>{s.label}</span>
             </button>
           ))}
@@ -479,7 +477,6 @@ export default function LaundryDryClient() {
                 onClick={() => toggleItem(it.id)}
               >
                 {active && <span className={styles.itemCheck} aria-hidden="true">✓</span>}
-                <span className={styles.itemIcon} aria-hidden="true">{it.icon}</span>
                 <span className={styles.itemName}>{it.name}</span>
               </button>
             )
@@ -506,7 +503,6 @@ export default function LaundryDryClient() {
               className={`${styles.segBtn} ${material === m.id ? styles.segBtnActive : ''}`}
               onClick={() => setMaterial(m.id)}
             >
-              <span aria-hidden="true">{m.icon}</span>
               <span>{m.name}</span>
             </button>
           ))}
@@ -560,7 +556,7 @@ export default function LaundryDryClient() {
           ))}
         </div>
         {space === 'narrow' && (
-          <p className={styles.noteWarn}>⚠️ 빨래 간격이 좁으면 통풍이 안 돼 건조 시간이 30% 이상 늘어납니다</p>
+          <p className={styles.noteWarn}>빨래 간격이 좁으면 통풍이 안 돼 건조 시간이 30% 이상 늘어납니다</p>
         )}
       </div>
 
@@ -568,11 +564,11 @@ export default function LaundryDryClient() {
       <div className={styles.card}>
         <div className={styles.cardLabel}>③ 추가 옵션</div>
         <div className={styles.optList}>
-          <ToggleRow icon="💨" label="선풍기·서큘레이터 사용" sub="건조 시간 약 30% 단축" on={fan} onChange={setFan} />
-          <ToggleRow icon="💧" label="제습기 사용"            sub="습도 -15% 보정"        on={dehumid} onChange={setDehumid} />
-          <ToggleRow icon="🌡️" label="실내 난방"              sub="온도 +5°C 보정"        on={heating} onChange={setHeating} />
+          <ToggleRow label="선풍기·서큘레이터 사용" sub="건조 시간 약 30% 단축" on={fan} onChange={setFan} />
+          <ToggleRow label="제습기 사용"            sub="습도 -15% 보정"        on={dehumid} onChange={setDehumid} />
+          <ToggleRow label="실내 난방"              sub="온도 +5°C 보정"        on={heating} onChange={setHeating} />
           {env === 'indoor' && (
-            <ToggleRow icon="🪟" label="창문 개방" sub="바람 한 단계 상향" on={windowOpen} onChange={setWindowOpen} />
+            <ToggleRow label="창문 개방" sub="바람 한 단계 상향" on={windowOpen} onChange={setWindowOpen} />
           )}
         </div>
       </div>
@@ -646,7 +642,7 @@ export default function LaundryDryClient() {
             <div key={i} className={`${styles.impactRow} ${imp.kind === 'good' ? styles.impactGood : imp.kind === 'bad' ? styles.impactBad : styles.impactNeutral}`}>
               <span className={styles.impactLabel}>{imp.label}</span>
               <span className={styles.impactVal}>
-                {imp.kind === 'good' ? '✅' : '⚠️'} {imp.pct > 0 ? '+' : ''}{imp.pct}%
+                {imp.pct > 0 ? '+' : ''}{imp.pct}%
               </span>
             </div>
           ))}
@@ -660,7 +656,6 @@ export default function LaundryDryClient() {
           <div className={styles.tipList}>
             {tips.map((tip, i) => (
               <div key={i} className={styles.tipItem}>
-                <span className={styles.tipIcon}>{tip.icon}</span>
                 <span className={styles.tipText}>{tip.text}</span>
               </div>
             ))}
@@ -727,7 +722,6 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
               aria-pressed={owned.has(eq.id)}
               className={`${styles.eqCard} ${owned.has(eq.id) ? styles.eqCardActive : ''}`}
               onClick={() => toggleEq(eq.id)}>
-              <span className={styles.eqIcon} aria-hidden="true">{eq.icon}</span>
               <span className={styles.eqName}>{eq.name}</span>
               <span className={styles.eqMeta}>{eq.powerW > 0 ? `${eq.powerW}W` : '전력 0'}</span>
               <span className={styles.eqDesc}>{eq.desc}</span>
@@ -740,9 +734,9 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
         <div className={styles.cardLabel}>② 우선순위</div>
         <div className={styles.segRow3}>
           {([
-            { id: 'speed',    label: '⚡ 시간 최우선' },
-            { id: 'balanced', label: '⚖️ 균형 (추천)' },
-            { id: 'cost',     label: '💰 전기료 최저' },
+            { id: 'speed',    label: '시간 최우선' },
+            { id: 'balanced', label: '균형 (추천)' },
+            { id: 'cost',     label: '전기료 최저' },
           ] as { id: Priority; label: string }[]).map(p => (
             <button key={p.id}
               type="button"
@@ -762,7 +756,6 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
             className={`${styles.toggleRow} ${bathroomMode ? styles.toggleRowOn : ''}`}
             style={{ marginTop: 10 }}
             onClick={() => setBathroomMode(!bathroomMode)}>
-            <span className={styles.toggleIcon}>🚿</span>
             <span className={styles.toggleBody}>
               <span className={styles.toggleLabel}>욕실 건조 모드 (한국 가정 인기)</span>
               <span className={styles.toggleSub}>욕실 환풍기 자동 추가 (-25%) · 1~2명분만 권장</span>
@@ -783,7 +776,7 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
               {best.combo.map(id => {
                 const eq = LAUNDRY_EQUIPMENT.find(e => e.id === id)
                 return eq ? (
-                  <span key={id} className={styles.eqChip}>{eq.icon} {eq.name}</span>
+                  <span key={id} className={styles.eqChip}>{eq.name}</span>
                 ) : null
               })}
             </div>
@@ -821,8 +814,6 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
                       <tr key={i}>
                         <td style={{ color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{i === 0 ? '⭐' : i + 1}</td>
                         <td style={{ fontSize: 13 }}>
-                          {r.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
-                          {' '}
                           <span style={{ color: 'var(--muted)' }}>
                             {r.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.name).join(' + ')}
                           </span>
@@ -835,14 +826,14 @@ function ComboTab({ baselineHours, env, envCtx }: { baselineHours: number; env: 
                 </table>
               </div>
               <p className={styles.note} style={{ marginTop: 10 }}>
-                💡 가장 저렴한 옵션을 원하면 우선순위를 [💰 전기료 최저]로 변경. 같은 카테고리(예: 선풍기 + 서큘레이터)는 효과가 큰 쪽만 적용됩니다.
+                가장 저렴한 옵션을 원하면 우선순위를 [전기료 최저]로 변경. 같은 카테고리(예: 선풍기 + 서큘레이터)는 효과가 큰 쪽만 적용됩니다.
               </p>
             </div>
           )}
 
           {bathroomMode && (
             <div className={styles.card} style={{ background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.3)' }}>
-              <p style={{ fontSize: 14, color: '#EA580C', fontWeight: 600, marginBottom: 6 }}>🚿 욕실 건조 시 주의</p>
+              <p style={{ fontSize: 14, color: '#EA580C', fontWeight: 600, marginBottom: 6 }}>욕실 건조 시 주의</p>
               <ul style={{ margin: 0, padding: '0 0 0 18px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.8 }}>
                 <li>욕실 사전 환기 필수 (사용 후 24시간+ 환풍기 가동)</li>
                 <li>1~2명분 빨래만 권장 (이불·다수 X)</li>
@@ -935,7 +926,6 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
               aria-pressed={owned.has(eq.id)}
               className={`${styles.eqCard} ${owned.has(eq.id) ? styles.eqCardActive : ''}`}
               onClick={() => toggleEq(eq.id)}>
-              <span className={styles.eqIcon} aria-hidden="true">{eq.icon}</span>
               <span className={styles.eqName}>{eq.name}</span>
               <span className={styles.eqMeta}>{eq.powerW > 0 ? `${eq.powerW}W` : '전력 0'}</span>
             </button>
@@ -949,8 +939,8 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
             <div className={styles.heroLabel}>목표 시간까지</div>
             <div className={styles.heroNumMain}>
               {scenarios.fastest.minutes <= minutesAvailable
-                ? '✅ 가능'
-                : '⚠️ 시간 부족'}
+                ? '✓ 가능'
+                : '시간 부족'}
             </div>
             <p className={styles.heroRange} style={{ marginTop: 4 }}>
               가장 빠른 조합: <strong style={{ color: 'var(--accent)' }}>{fmtMinutes(scenarios.fastest.minutes)}</strong>
@@ -974,31 +964,31 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
                 </thead>
                 <tbody>
                   <tr>
-                    <td style={{ color: '#059669', fontWeight: 700 }}>⚡ 가장 빠른</td>
+                    <td style={{ color: '#059669', fontWeight: 700 }}>가장 빠른</td>
                     <td style={{ fontSize: 13, color: 'var(--muted)' }}>
-                      {scenarios.fastest.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
+                      {scenarios.fastest.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.name).join(' + ')}
                     </td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.fastest.minutes)}</td>
                     <td className={styles.tableNum}>{fmtKrw(scenarios.fastest.cost)}</td>
                   </tr>
                   <tr>
-                    <td style={{ color: 'var(--accent)', fontWeight: 700 }}>⚖️ 균형</td>
+                    <td style={{ color: 'var(--accent)', fontWeight: 700 }}>균형</td>
                     <td style={{ fontSize: 13, color: 'var(--muted)' }}>
-                      {scenarios.balanced.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ')}
+                      {scenarios.balanced.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.name).join(' + ')}
                     </td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.balanced.minutes)}</td>
                     <td className={styles.tableNum}>{fmtKrw(scenarios.balanced.cost)}</td>
                   </tr>
                   <tr>
-                    <td style={{ color: '#0891B2', fontWeight: 700 }}>💰 최저 비용</td>
+                    <td style={{ color: '#0891B2', fontWeight: 700 }}>최저 비용</td>
                     <td style={{ fontSize: 13, color: 'var(--muted)' }}>
-                      {scenarios.cheapest?.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.icon).join(' ') ?? '—'}
+                      {scenarios.cheapest?.combo.map(id => LAUNDRY_EQUIPMENT.find(e => e.id === id)?.name).join(' + ') ?? '—'}
                     </td>
                     <td className={styles.tableNum}>{scenarios.cheapest ? fmtMinutes(scenarios.cheapest.minutes) : '—'}</td>
                     <td className={styles.tableNum}>{scenarios.cheapest ? fmtKrw(scenarios.cheapest.cost) : '—'}</td>
                   </tr>
                   <tr>
-                    <td style={{ color: 'var(--muted)' }}>🌬️ 자연 건조</td>
+                    <td style={{ color: 'var(--muted)' }}>자연 건조</td>
                     <td style={{ fontSize: 13, color: 'var(--muted)' }}>—</td>
                     <td className={styles.tableNum}>{fmtMinutes(scenarios.natural.minutes)}</td>
                     <td className={styles.tableNum} style={{ color: '#059669' }}>0원</td>
@@ -1008,7 +998,7 @@ function TargetTab({ baselineHours, now, envCtx }: { baselineHours: number; now:
             </div>
             {scenarios.fastest.minutes > minutesAvailable && (
               <p className={styles.note} style={{ marginTop: 10, color: '#EA580C' }}>
-                ⚠️ 가장 빠른 조합도 목표 시간 안에 어렵습니다. 권장: ① 보유 장비 추가 ② 목표 시간 {fmtMinutes(scenarios.fastest.minutes - minutesAvailable)} 늦추기 ③ 욕실 건조 모드 (-25%)
+                가장 빠른 조합도 목표 시간 안에 어렵습니다. 권장: ① 보유 장비 추가 ② 목표 시간 {fmtMinutes(scenarios.fastest.minutes - minutesAvailable)} 늦추기 ③ 욕실 건조 모드 (-25%)
               </p>
             )}
             <p className={styles.note} style={{ marginTop: 8 }}>
@@ -1039,8 +1029,8 @@ function humidColorClass(h: number, styles: { [k: string]: string }): string {
   return styles.valBad
 }
 
-function ToggleRow({ icon, label, sub, on, onChange }: {
-  icon: string; label: string; sub: string; on: boolean; onChange: (v: boolean) => void
+function ToggleRow({ label, sub, on, onChange }: {
+  label: string; sub: string; on: boolean; onChange: (v: boolean) => void
 }) {
   return (
     <button
@@ -1050,7 +1040,6 @@ function ToggleRow({ icon, label, sub, on, onChange }: {
       className={`${styles.toggleRow} ${on ? styles.toggleRowOn : ''}`}
       onClick={() => onChange(!on)}
     >
-      <span className={styles.toggleIcon} aria-hidden="true">{icon}</span>
       <span className={styles.toggleBody}>
         <span className={styles.toggleLabel}>{label}</span>
         <span className={styles.toggleSub}>{sub}</span>

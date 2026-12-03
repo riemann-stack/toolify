@@ -68,7 +68,6 @@ export const POPULAR_FOCALS: FocalPreset[] = [
 export interface LensCategory {
   range: [number, number]   // 35mm 환산 범위
   name: string
-  emoji: string
   use: string
   examples: string
 }
@@ -80,13 +79,13 @@ export interface LensCategory {
       어안은 180°, 직선사영 초광각은 약 110°로 70도 가까이 벌어진다. 그래서 이 표에서
       어안을 빼고 별도 경고로 다룬다 — 이 도구의 화각 공식은 직선사영 전용이다. */
 export const LENS_CATEGORIES: LensCategory[] = [
-  { range: [0, 24],     name: '초광각',       emoji: '🌌', use: '실내·인테리어·드라마틱 풍경·별',         examples: '시그마 14mm f/1.8 · 캐논 RF 11-24mm (어안 제외)' },
-  { range: [24, 35],    name: '광각',         emoji: '🏞️', use: '풍경·여행·건축·환경 인물',                examples: '24-70mm f/2.8 · 시그마 24mm f/1.4' },
-  { range: [35, 60],    name: '준광각·표준',  emoji: '🚶', use: '스트리트·다큐·일상·환경 인물',           examples: '35mm f/1.4 · 50mm f/1.8 (인생 렌즈)' },
-  { range: [60, 135],   name: '단망원·인물',  emoji: '👤', use: '인물·웨딩·제품',                        examples: '85mm f/1.4 · 시그마 85mm Art' },
-  { range: [135, 200],  name: '중망원',       emoji: '🎤', use: '인물 압축·실내 스포츠·이벤트',           examples: '70-200mm f/2.8 · 135mm f/1.8' },
-  { range: [200, 400],  name: '망원',         emoji: '⚽', use: '야외 스포츠·항공·새 사진',               examples: '300mm f/4 · 100-400mm 줌' },
-  { range: [400, 1200], name: '초망원',       emoji: '🦒', use: '야생·달·천체 사진·스포츠 사이드라인',    examples: '600mm f/4 · 시그마 150-600mm' },
+  { range: [0, 24],     name: '초광각',       use: '실내·인테리어·드라마틱 풍경·별',         examples: '시그마 14mm f/1.8 · 캐논 RF 11-24mm (어안 제외)' },
+  { range: [24, 35],    name: '광각',         use: '풍경·여행·건축·환경 인물',                examples: '24-70mm f/2.8 · 시그마 24mm f/1.4' },
+  { range: [35, 60],    name: '준광각·표준',  use: '스트리트·다큐·일상·환경 인물',           examples: '35mm f/1.4 · 50mm f/1.8 (인생 렌즈)' },
+  { range: [60, 135],   name: '단망원·인물',  use: '인물·웨딩·제품',                        examples: '85mm f/1.4 · 시그마 85mm Art' },
+  { range: [135, 200],  name: '중망원',       use: '인물 압축·실내 스포츠·이벤트',           examples: '70-200mm f/2.8 · 135mm f/1.8' },
+  { range: [200, 400],  name: '망원',         use: '야외 스포츠·항공·새 사진',               examples: '300mm f/4 · 100-400mm 줌' },
+  { range: [400, 1200], name: '초망원',       use: '야생·달·천체 사진·스포츠 사이드라인',    examples: '600mm f/4 · 시그마 150-600mm' },
 ]
 
 export function getLensCategory(fl35: number): LensCategory {
@@ -98,7 +97,6 @@ export function getLensCategory(fl35: number): LensCategory {
    ───────────────────────────────────────────── */
 export interface UseCase {
   id: string
-  emoji: string
   name: string
   recommended: number[]    // 35mm 환산 mm
   primary: number          // 가장 일반적 추천
@@ -106,16 +104,16 @@ export interface UseCase {
 }
 
 export const USE_CASES: UseCase[] = [
-  { id: 'landscape', emoji: '🏞️', name: '풍경',      recommended: [14, 16, 24, 35],  primary: 24,  tip: '광활함은 14-24mm, 정돈된 풍경은 35mm. 조리개 f/8~11이 화질·심도 균형 최적.' },
-  { id: 'portrait',  emoji: '👤', name: '인물',      recommended: [35, 50, 85, 135], primary: 85,  tip: '85mm가 인물 표준(자연스러운 압축감). 35mm는 환경 인물, 135mm는 더 강한 압축.' },
-  { id: 'street',    emoji: '🚶', name: '스트리트',  recommended: [28, 35, 50],      primary: 35,  tip: '35mm와 50mm가 양대 선택지 — 35mm는 배경을 더 담고, 50mm는 피사체에 집중합니다(카르티에브레송은 50mm를 주로 썼습니다). 작고 가벼운 단렌즈 권장.' },
-  { id: 'sports',    emoji: '⚽', name: '스포츠',    recommended: [70, 200, 300, 400], primary: 200, tip: '실내·근거리 70-200mm. 야외 축구·야구는 300mm 이상, 골프는 400mm 권장.' },
-  { id: 'wildlife',  emoji: '🦁', name: '야생·새',   recommended: [400, 500, 600, 800], primary: 600, tip: '거리 확보가 어려워 600mm 이상 권장. 400mm + 1.4× 텔레컨버터는 560mm가 되고 조리개가 정확히 1스톱 어두워집니다(f/5.6 → f/8).' },
-  { id: 'macro',     emoji: '🐝', name: '매크로',    recommended: [60, 100, 150, 180], primary: 100, tip: '100mm가 표준 매크로. 곤충은 150-180mm로 작업거리 확보. 1:1 배율 가능 렌즈 필수.' },
-  { id: 'event',     emoji: '🎤', name: '이벤트·웨딩', recommended: [24, 35, 50, 70, 85], primary: 50,  tip: '24-70mm + 70-200mm 콤보가 표준. 좁은 공간엔 35mm, 신랑신부 클로즈업 85mm.' },
-  { id: 'astro',     emoji: '⭐', name: '별·은하수',  recommended: [14, 20, 24],       primary: 20,  tip: '14-24mm + 조리개 f/2.8 이상. 500룰은 셔터 = 500 ÷ **35mm 환산** 초점거리입니다(크롭 바디는 환산값을 쓰지 않으면 별이 늘어납니다).' },
-  { id: 'product',   emoji: '🛍️', name: '제품·음식', recommended: [50, 85, 100],      primary: 85,  tip: '85mm가 자연스러운 원근감. 매크로 90-105mm로 1:1 디테일 가능.' },
-  { id: 'vlog',      emoji: '🎥', name: '브이로그·셀프', recommended: [16, 20, 24, 35], primary: 24, tip: '팔 길이(약 50cm)에서 24mm 환산이면 가로 75cm가 담겨 얼굴+어깨가 적당합니다. 거리가 1m로 멀어지면 같은 프레이밍에 35~50mm가 맞습니다. 풀프레임 24mm = APS-C 16mm.' },
+  { id: 'landscape', name: '풍경',      recommended: [14, 16, 24, 35],  primary: 24,  tip: '광활함은 14-24mm, 정돈된 풍경은 35mm. 조리개 f/8~11이 화질·심도 균형 최적.' },
+  { id: 'portrait',  name: '인물',      recommended: [35, 50, 85, 135], primary: 85,  tip: '85mm가 인물 표준(자연스러운 압축감). 35mm는 환경 인물, 135mm는 더 강한 압축.' },
+  { id: 'street',    name: '스트리트',  recommended: [28, 35, 50],      primary: 35,  tip: '35mm와 50mm가 양대 선택지 — 35mm는 배경을 더 담고, 50mm는 피사체에 집중합니다(카르티에브레송은 50mm를 주로 썼습니다). 작고 가벼운 단렌즈 권장.' },
+  { id: 'sports',    name: '스포츠',    recommended: [70, 200, 300, 400], primary: 200, tip: '실내·근거리 70-200mm. 야외 축구·야구는 300mm 이상, 골프는 400mm 권장.' },
+  { id: 'wildlife',  name: '야생·새',   recommended: [400, 500, 600, 800], primary: 600, tip: '거리 확보가 어려워 600mm 이상 권장. 400mm + 1.4× 텔레컨버터는 560mm가 되고 조리개가 정확히 1스톱 어두워집니다(f/5.6 → f/8).' },
+  { id: 'macro',     name: '매크로',    recommended: [60, 100, 150, 180], primary: 100, tip: '100mm가 표준 매크로. 곤충은 150-180mm로 작업거리 확보. 1:1 배율 가능 렌즈 필수.' },
+  { id: 'event',     name: '이벤트·웨딩', recommended: [24, 35, 50, 70, 85], primary: 50,  tip: '24-70mm + 70-200mm 콤보가 표준. 좁은 공간엔 35mm, 신랑신부 클로즈업 85mm.' },
+  { id: 'astro',     name: '별·은하수',  recommended: [14, 20, 24],       primary: 20,  tip: '14-24mm + 조리개 f/2.8 이상. 500룰은 셔터 = 500 ÷ **35mm 환산** 초점거리입니다(크롭 바디는 환산값을 쓰지 않으면 별이 늘어납니다).' },
+  { id: 'product',   name: '제품·음식', recommended: [50, 85, 100],      primary: 85,  tip: '85mm가 자연스러운 원근감. 매크로 90-105mm로 1:1 디테일 가능.' },
+  { id: 'vlog',      name: '브이로그·셀프', recommended: [16, 20, 24, 35], primary: 24, tip: '팔 길이(약 50cm)에서 24mm 환산이면 가로 75cm가 담겨 얼굴+어깨가 적당합니다. 거리가 1m로 멀어지면 같은 프레이밍에 35~50mm가 맞습니다. 풀프레임 24mm = APS-C 16mm.' },
 ]
 
 /* ─────────────────────────────────────────────

@@ -335,7 +335,7 @@ export default function DividendClient() {
               <button key={p.label} type="button" aria-pressed={taxV === p.v}
                 className={`${styles.presetBtn} ${p.warn ? styles.presetWarn : ''} ${taxV === p.v ? styles.presetActive : ''}`}
                 onClick={() => setTax(String(p.v))}
-              >{p.label}{p.warn ? ' ⚠️' : ''}</button>
+              >{p.label}</button>
             ))}
           </div>
         </div>
@@ -415,7 +415,7 @@ export default function DividendClient() {
                     </>
                   ) : (
                     <div style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 800, color: '#059669' }}>
-                      🎉 이미 목표 달성!
+                      이미 목표 달성!
                     </div>
                   )}
                   <div className={styles.progressRow}>
@@ -442,7 +442,7 @@ export default function DividendClient() {
                     return (
                       <div key={r}
                         className={`${styles.tableRow} ${isActive ? styles.tableRowActive : ''} ${isWarn ? styles.tableRowWarn : ''}`}>
-                        <span className={styles.tableCell}>{r.toFixed(1)}%{isWarn ? ' ⚠️' : ''}</span>
+                        <span className={styles.tableCell}>{r.toFixed(1)}%</span>
                         <span className={styles.tableCell}>{at.toFixed(2)}%</span>
                         <span className={styles.tableCellRight}>{formatEok(req)}</span>
                       </div>
@@ -586,7 +586,7 @@ export default function DividendClient() {
               )}
 
               <div className={styles.warnBox}>
-                <strong>⚠️ 본 시뮬레이션은 가정 수익률 기준</strong>이며, 실제 시장은 변동성이 큽니다.
+                <strong>본 시뮬레이션은 가정 수익률 기준</strong>이며, 실제 시장은 변동성이 큽니다.
                 보수적 가정 (배당수익률 4~5%, 시세 차익 3~5%) 권장.
               </div>
             </>
@@ -634,9 +634,9 @@ export default function DividendClient() {
             compTaxResult.level === 'caution' ? styles.heroGold : styles.heroAccent
           } ui-receipt`}>
               <div className={styles.heroLabel}>
-                {compTaxResult.level === 'over' ? '⚠️ 종합과세 진입' :
-                 compTaxResult.level === 'near' ? '⚠️ 종합과세 임박' :
-                 compTaxResult.level === 'caution' ? '🟡 한도까지 여유' : '🟢 안전 구간'}
+                {compTaxResult.level === 'over' ? '종합과세 진입' :
+                 compTaxResult.level === 'near' ? '종합과세 임박' :
+                 compTaxResult.level === 'caution' ? '한도까지 여유' : '안전 구간'}
               </div>
               <div className={`${styles.heroNum} ${
               compTaxResult.level === 'over' ? styles.heroNumRed :
@@ -763,7 +763,7 @@ export default function DividendClient() {
             {/* 고배당 함정 경고 */}
             {assets.some(a => a.yieldPct >= 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12 }}>
-                <strong>⚠️ 배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
+                <strong>배당수익률 10%+ 자산이 있습니다 — 함정 배당 점검:</strong>
                 <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 14 }}>
                   <li>주가 하락에 따른 분모 효과 (분자가 아님)</li>
                   <li>배당성향 100% 이상 — 지속 불가</li>
@@ -774,7 +774,7 @@ export default function DividendClient() {
             )}
             {assets.some(a => a.yieldPct >= 7 && a.yieldPct < 10) && (
               <div className={styles.warnBox} style={{ marginTop: 12, background: 'rgba(234,88,12,0.06)', borderColor: 'rgba(234,88,12,0.30)' }}>
-                <strong style={{ color: '#EA580C' }}>⚠️ 7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
+                <strong style={{ color: '#EA580C' }}>7%+ 자산 (JEPI/QYLD 등 커버드콜 가능성)</strong> — 변동성 손실 위험 있음. 단순 배당주 대비 자본 손실 위험 있음.
               </div>
             )}
           </div>
@@ -844,7 +844,7 @@ export default function DividendClient() {
                       <td>{a.name || '(이름 없음)'}</td>
                       <td>{formatEok(a.amount)}</td>
                       <td style={{ color: a.yieldPct >= 10 ? '#DC2626' : a.yieldPct >= 7 ? '#EA580C' : 'var(--text)' }}>
-                        {a.yieldPct}%{a.yieldPct >= 7 && ' ⚠️'}
+                        {a.yieldPct}%{a.yieldPct >= 7 && ' (주의)'}
                       </td>
                       <td>{FREQUENCY_INFO.find(f => f.id === a.frequency)?.name}</td>
                       <td style={{ color: 'var(--accent)' }}>{formatEok(a.annualAfterTax)}</td>
@@ -858,7 +858,7 @@ export default function DividendClient() {
           {/* 종합과세 자동 경고 */}
           {portfolioResult.annualPretax >= COMPREHENSIVE_TAX_THRESHOLD * 0.9 && (
             <div className={styles.warnBox}>
-              <strong>⚠️ 연 배당 {formatEok(portfolioResult.annualPretax)} — 종합과세 한도({THRESHOLD_MAN}) 임박:</strong>
+              <strong>연 배당 {formatEok(portfolioResult.annualPretax)} — 종합과세 한도({THRESHOLD_MAN}) 임박:</strong>
               ISA·연금저축·IRP 절세 계좌 활용 권장. 「절세 계좌」 탭에서 비교.
             </div>
           )}
@@ -993,8 +993,8 @@ export default function DividendClient() {
                       </div>
                       <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>{savingsYearsN}년 누적 이득</p>
                       <div style={{ marginTop: 12, fontSize: 14, color: 'var(--muted)', lineHeight: 1.7 }}>
-                        ✅ {acc.pros}<br />
-                        ⚠️ {acc.cons}
+                        ✓ {acc.pros}<br />
+                        {acc.cons}
                       </div>
                     </div>
                   )
@@ -1002,7 +1002,7 @@ export default function DividendClient() {
               </div>
 
               <div className={styles.warnBox}>
-                <strong>⚠️</strong> 본 비교는 단순화된 가정입니다. ISA·연금저축은 의무 보유 기간 / 중도 해지 페널티가 있습니다.
+                 본 비교는 단순화된 가정입니다. ISA·연금저축은 의무 보유 기간 / 중도 해지 페널티가 있습니다.
                 본인 자금 흐름·세무 상황에 따라 실제 효과가 다를 수 있으며, 가입 전 금융사·세무사 상담 권장.
                 문의: 한국 금융감독원 e-금융민원 <strong>1332</strong>.
               </div>

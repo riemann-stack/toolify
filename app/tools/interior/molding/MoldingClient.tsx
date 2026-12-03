@@ -445,7 +445,7 @@ export default function MoldingClient() {
                   </p>
                 )}
                 {selectedTypes.has('door') && n(doorCount, 0) <= 0 && (
-                  <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>⚠️ 출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
+                  <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>출입문 프레임을 선택했지만 문 개수가 0입니다. 문 개수를 1개 이상 입력하세요.</p>
                 )}
               </div>
             )}
@@ -480,7 +480,7 @@ export default function MoldingClient() {
               </div>
             )}
             {material === 'custom' && n(customPrice, 0) <= 0 && (
-              <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>⚠️ m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
+              <p style={{ fontSize: 13, color: 'var(--danger)', marginTop: 6 }}>m당 가격을 입력하세요 (0원이면 비용이 계산되지 않습니다).</p>
             )}
             <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>※ 단가는 <strong style={{ color: 'var(--text)' }}>1m당</strong> 가격입니다 — 몰딩 1본(2.4m) 가격은 ×2.4. 매장·폭·등급에 따라 편차가 큽니다.</p>
           </div>
@@ -500,7 +500,7 @@ export default function MoldingClient() {
                   onClick={() => setUnitLen(u.v)}
                   type="button"
                 >
-                  <small>{u.v === 0 ? '✏️' : `${u.v}m`}</small>
+                  <small>{u.v === 0 ? '직접' : `${u.v}m`}</small>
                   {u.label}
                 </button>
               ))}
@@ -648,7 +648,7 @@ export default function MoldingClient() {
           {/* 모서리 안내 */}
           {selectedTypes.size > 0 && dims.perimeter > 0 && (
             <div className={s.cornerNote}>
-              📐 방 둘레 몰딩(천장·걸레받이·띠몰딩)마다 모서리 <strong>{cornerCount}개 × {cornerExtraCm}cm = {cornerCount * cornerExtraCm}cm</strong> 자동 추가 (출입문 프레임은 제외)
+              방 둘레 몰딩(천장·걸레받이·띠몰딩)마다 모서리 <strong>{cornerCount}개 × {cornerExtraCm}cm = {cornerCount * cornerExtraCm}cm</strong> 자동 추가 (출입문 프레임은 제외)
               · 45도 마이터 절단 마감 시 모서리 1개당 약 5~10cm 여유분 권장 · 마이터 박스 또는 마이터 톱 필수
               · <strong>직사각형(모서리 4개) 기준</strong>이므로 ㄱ자·복도형 등 모서리가 더 많은 공간은 여유분을 더 잡으세요
             </div>

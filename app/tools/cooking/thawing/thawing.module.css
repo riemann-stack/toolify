@@ -332,7 +332,11 @@
   border-bottom: 1px solid var(--border);
 }
 .riskFactorRow:last-child { border-bottom: none; }
-.riskFactorIcon { font-size: 15px; }
+.riskDot { width: 10px; height: 10px; border-radius: 50%; justify-self: center; margin-top: 7px; box-sizing: border-box; }
+.riskDot_ok { background: var(--success); }
+.riskDot_mid { border: 2px solid var(--warning); }
+.riskDot_high { background: var(--warning); }
+.riskDot_bad { background: var(--danger); }
 .riskFactorLabel { color: var(--muted); }
 .riskFactorLabel strong { color: var(--text); margin-right: 6px; font-weight: 700; }
 .riskRecommendation {

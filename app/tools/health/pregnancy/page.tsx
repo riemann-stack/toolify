@@ -345,19 +345,18 @@ export default function PregnancyPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',         icon: '📅', name: 'D-day 계산기',           desc: '출산 예정일 카운트다운' },
-              { href: '/tools/health/bmi',        icon: '⚖️', name: 'BMI 계산기',             desc: '임신 전·후 적정 체중' },
-              { href: '/tools/health/weightloss', icon: '🎯', name: '체중 감량 기간 계산기',   desc: '산후 체중 관리 (출산 후)' },
-              { href: '/tools/date/age',          icon: '🎂', name: '만 나이 계산기',         desc: '아이 나이·예방접종 일정' },
-              { href: '/tools/health/bmr',        icon: '🔥', name: '기초대사량 계산기',       desc: '하루 소비 칼로리 (임신 중엔 별도 기준)' },
-              { href: '/tools/date/lunar',        icon: '🌙', name: '음양력 변환기',           desc: '명리·전통 활용 시' },
+              { href: '/tools/date/dday',         name: 'D-day 계산기',           desc: '출산 예정일 카운트다운' },
+              { href: '/tools/health/bmi',        name: 'BMI 계산기',             desc: '임신 전·후 적정 체중' },
+              { href: '/tools/health/weightloss', name: '체중 감량 기간 계산기',   desc: '산후 체중 관리 (출산 후)' },
+              { href: '/tools/date/age',          name: '만 나이 계산기',         desc: '아이 나이·예방접종 일정' },
+              { href: '/tools/health/bmr',        name: '기초대사량 계산기',       desc: '하루 소비 칼로리 (임신 중엔 별도 기준)' },
+              { href: '/tools/date/lunar',        name: '음양력 변환기',           desc: '명리·전통 활용 시' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

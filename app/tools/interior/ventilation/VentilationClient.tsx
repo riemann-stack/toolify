@@ -15,12 +15,12 @@ import ResultBand from '@/components/ResultBand'
 
 type Tab = 'main' | 'cadr' | 'perf' | 'window' | 'co2'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'main',   name: '환기량 계산',   icon: '' },
-  { id: 'cadr',   name: '공기청정기',     icon: '' },
-  { id: 'perf',   name: '성능 평가',      icon: '' },
-  { id: 'window', name: '창문 환기',      icon: '' },
-  { id: 'co2',    name: 'CO₂·인원',       icon: '' },
+const TABS: { id: Tab; name: string; }[] = [
+  { id: 'main',   name: '환기량 계산' },
+  { id: 'cadr',   name: '공기청정기' },
+  { id: 'perf',   name: '성능 평가' },
+  { id: 'window', name: '창문 환기' },
+  { id: 'co2',    name: 'CO₂·인원' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -140,7 +140,7 @@ export default function VentilationClient() {
             type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }} aria-hidden="true">{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
@@ -184,7 +184,6 @@ export default function VentilationClient() {
               type="button" aria-pressed={spaceTypeId === s.id}
               className={`${styles.spaceCard} ${spaceTypeId === s.id ? styles.spaceCardActive : ''}`}
               onClick={() => handleSpaceChange(s.id)}>
-              <span className={styles.spaceCardIcon} aria-hidden="true">{s.icon}</span>
               <span className={styles.spaceCardName}>{s.name}</span>
               <span className={styles.spaceCardAch}>{s.achMin}~{s.achMax} ACH</span>
             </button>
@@ -246,20 +245,20 @@ export default function VentilationClient() {
 
           {main.achInfo && (
             <div className={styles.infoBox}>
-              💡 <strong>{SPACE_STANDARDS.find(s => s.id === spaceTypeId)?.name} 권장 — {main.achInfo.min}~{main.achInfo.max} ACH</strong>
+              <strong>{SPACE_STANDARDS.find(s => s.id === spaceTypeId)?.name} 권장 — {main.achInfo.min}~{main.achInfo.max} ACH</strong>
               <br />{main.achInfo.recommended} · 출처: {main.achInfo.standard}
               {targetAch > main.achInfo.max && (
-                <><br /><br />⚠️ 사용자 입력 {targetAch.toFixed(1)} ACH는 표준보다 높은 편입니다 (인원 밀집·운동 등 특수 상황).</>
+                <><br /><br />사용자 입력 {targetAch.toFixed(1)} ACH는 표준보다 높은 편입니다 (인원 밀집·운동 등 특수 상황).</>
               )}
               {targetAch < main.achInfo.min && (
-                <><br /><br />⚠️ 사용자 입력 {targetAch.toFixed(1)} ACH는 표준보다 낮은 편입니다 (CO₂·습기 누적 가능).</>
+                <><br /><br />사용자 입력 {targetAch.toFixed(1)} ACH는 표준보다 낮은 편입니다 (CO₂·습기 누적 가능).</>
               )}
             </div>
           )}
 
           {occupants > 0 && main.perPersonAirflow < 21.6 && (
             <div className={main.perPersonAirflow < 8 ? styles.warnBox : styles.infoBox}>
-              {main.perPersonAirflow < 8 ? '⚠️' : '💡'} <strong>인원 대비 1인당 환기량 {fmt(main.perPersonAirflow)}㎥/h</strong> — 권장 최소 외기 약 21.6㎥/h·인(학교보건법)보다 낮습니다.
+              <strong>인원 대비 1인당 환기량 {fmt(main.perPersonAirflow)}㎥/h</strong> — 권장 최소 외기 약 21.6㎥/h·인(학교보건법)보다 낮습니다.
               {main.perPersonAirflow < 8
                 ? <><br />인원 밀집으로 환기량이 크게 부족합니다 — 이 인원에는 약 <strong style={{ color: '#DC2626' }}>{fmt(main.occupantBasedAirflow)}㎥/h</strong>(ACH 약 {main.occupantBasedAch}) 이상 또는 인원·체류 시간 축소를 권장합니다.</>
                 : <><br />장시간·다인 체류 시 목표 ACH를 높이거나 [CO₂·인원] 탭에서 농도를 확인하세요.</>}
@@ -281,7 +280,7 @@ export default function VentilationClient() {
       {tab === 'cadr' && main && cadr && (
         <>
           <div className={styles.disclaimer}>
-            🌀 <strong>공기청정기 CADR</strong>는 미국 AHAM 표준 (㎥/h). 한국 공기청정기는 <strong>표시면적(㎡)</strong>으로 표기하며 본 계산기가 환산합니다.
+            <strong>공기청정기 CADR</strong>는 미국 AHAM 표준 (㎥/h). 한국 공기청정기는 <strong>표시면적(㎡)</strong>으로 표기하며 본 계산기가 환산합니다.
           </div>
 
           <ResultBand>
@@ -308,13 +307,13 @@ export default function VentilationClient() {
           </div>
 
           <div className={styles.warnBox}>
-            ⚠️ <strong>공기청정기 ≠ 환기 (중요)</strong>
+            <strong>공기청정기 ≠ 환기 (중요)</strong>
             <br />공기청정기는 미세먼지·일부 입자만 줄입니다. 다음은 줄이지 못합니다 — <strong>CO₂ · 산소 부족 · 냄새(장기) · 습기·곰팡이</strong>.
             이런 경우 외부 공기와의 환기가 필요하며, 미세먼지 나쁜 날에도 짧은 환기(5분) + 공기청정기 병행을 권장합니다.
           </div>
 
           <div className={styles.infoBox}>
-            💡 <strong>한국 표시면적 환산법</strong> — CADR (㎥/h) ≈ 표시면적 (㎡) × 7.5. 한국 제조사는 보수적으로 환산하므로 실제 CADR이 약 1.4배 높을 수 있습니다.
+            <strong>한국 표시면적 환산법</strong> — CADR (㎥/h) ≈ 표시면적 (㎡) × 7.5. 한국 제조사는 보수적으로 환산하므로 실제 CADR이 약 1.4배 높을 수 있습니다.
           </div>
         </>
       )}
@@ -323,7 +322,7 @@ export default function VentilationClient() {
       {tab === 'perf' && main && perf && (
         <>
           <div className={styles.disclaimer}>
-            ⚙️ <strong>현재 환풍기·전열교환기 성능</strong>이 목표 환기율을 달성하는지 평가합니다. 제품 사양의 풍량(㎥/h)을 입력하세요.
+            <strong>현재 환풍기·전열교환기 성능</strong>이 목표 환기율을 달성하는지 평가합니다. 제품 사양의 풍량(㎥/h)을 입력하세요.
           </div>
 
           <div className={styles.card}>
@@ -358,7 +357,7 @@ export default function VentilationClient() {
 
           {!perf.isAdequate && perf.shortageAirflow > 0 && (
             <div className={styles.warnBox}>
-              ⚠️ <strong>목표 ACH 대비 약 {Math.round((1 - perf.currentAch / targetAch) * 100)}% 부족</strong>
+              <strong>목표 ACH 대비 약 {Math.round((1 - perf.currentAch / targetAch) * 100)}% 부족</strong>
               <br />추가 풍량 필요: <strong style={{ color: '#DC2626' }}>약 {fmt(perf.shortageAirflow)} ㎥/h</strong>
               <br /><br />옵션 — ① 더 강한 환풍기·전열교환기 설치 / ② 창문 맞통풍 보조 (탭 4) / ③ 인원·체류 시간 줄이기.
               <br /><span style={{ fontSize: 14 }}>※ 공기청정기는 미세먼지만 줄일 뿐 외기 도입(환기)을 대체하지 못해 환기 부족 해소에는 쓸 수 없습니다.</span>
@@ -367,7 +366,7 @@ export default function VentilationClient() {
 
           {perf.isAdequate && (
             <div className={styles.infoBox}>
-              ✅ <strong>목표 환기율 달성</strong> — 현재 풍량({fmt(parseFloat(currentAirflow))}㎥/h)이 목표({fmt(main.requiredAirflow)}㎥/h)를 충족합니다.
+              ✓ <strong>목표 환기율 달성</strong> — 현재 풍량({fmt(parseFloat(currentAirflow))}㎥/h)이 목표({fmt(main.requiredAirflow)}㎥/h)를 충족합니다.
             </div>
           )}
         </>
@@ -377,7 +376,7 @@ export default function VentilationClient() {
       {tab === 'window' && main && (
         <>
           <div className={styles.disclaimer}>
-            🪟 <strong>창문 자연환기 시간</strong> 추정 — 창문 개방 방식 + 바람 세기로 1회 이상 공기 교체 시간 계산.
+            <strong>창문 자연환기 시간</strong> 추정 — 창문 개방 방식 + 바람 세기로 1회 이상 공기 교체 시간 계산.
           </div>
 
           <div className={styles.card}>
@@ -441,11 +440,11 @@ export default function VentilationClient() {
               </ResultBand>
 
               <div className={styles.infoBox}>
-                💡 {window.recommendation}
+                {window.recommendation}
               </div>
 
               <div className={styles.warnBox}>
-                ⚠️ <strong>자연환기량은 ±300% 변동 가능</strong> — 본 결과는 일반 가정의 표준 창문(1.5×1.5m) 기준 추정값입니다. 실제 환기량은 창문 크기·바람·실내외 온도차·구조에 따라 크게 달라질 수 있습니다.
+                <strong>자연환기량은 ±300% 변동 가능</strong> — 본 결과는 일반 가정의 표준 창문(1.5×1.5m) 기준 추정값입니다. 실제 환기량은 창문 크기·바람·실내외 온도차·구조에 따라 크게 달라질 수 있습니다.
               </div>
             </>
           )}
@@ -464,7 +463,7 @@ export default function VentilationClient() {
               ))}
             </div>
             <div className={styles.infoBox} style={{ marginTop: 10, background: `${dust.color}10`, borderColor: `${dust.color}50` }}>
-              💨 <strong style={{ color: dust.color }}>{dust.name}</strong> — {dust.recommendation}
+              <strong style={{ color: dust.color }}>{dust.name}</strong> — {dust.recommendation}
             </div>
           </div>
         </>
@@ -474,7 +473,7 @@ export default function VentilationClient() {
       {tab === 'co2' && main && (
         <>
           <div className={styles.disclaimer}>
-            🫁 <strong>CO₂ 위험도 추정</strong> — 인원·체류 시간·활동 수준·환기량으로 실내 CO₂ 농도를 추정합니다.
+            <strong>CO₂ 위험도 추정</strong> — 인원·체류 시간·활동 수준·환기량으로 실내 CO₂ 농도를 추정합니다.
             정확한 측정은 CO₂ 센서 사용을 권장하며 본 결과는 ±50% 오차가 가능합니다.
           </div>
 
@@ -563,13 +562,13 @@ export default function VentilationClient() {
                     : '1~2시간마다 짧은 환기로 충분합니다.'
                 return (
                   <div className={styles.infoBox}>
-                    💡 <strong>환기 권장 주기</strong> — 무환기 상태에서 1,000 ppm 도달까지 약 <strong style={{ color: '#0891B2' }}>{m}분</strong>. {advice}
+                    <strong>환기 권장 주기</strong> — 무환기 상태에서 1,000 ppm 도달까지 약 <strong style={{ color: '#0891B2' }}>{m}분</strong>. {advice}
                   </div>
                 )
               })()}
 
               <div className={styles.warnBox}>
-                ⚠️ <strong>{co2.warning}</strong> CO₂ 자체보다 &quot;환기 부족&quot;의 지표로 보는 것이 정확합니다. 의학적 진단·산업안전 도구가 아닙니다.
+                <strong>{co2.warning}</strong> CO₂ 자체보다 &quot;환기 부족&quot;의 지표로 보는 것이 정확합니다. 의학적 진단·산업안전 도구가 아닙니다.
               </div>
             </>
           )}
@@ -585,7 +584,7 @@ export default function VentilationClient() {
 
       {/* 냉난방 손실 안내 (모든 탭 공통) */}
       <div className={styles.infoBox}>
-        💡 <strong>환기 시 냉난방 손실 줄이기</strong>
+        <strong>환기 시 냉난방 손실 줄이기</strong>
         <br />· <strong>짧고 강한 맞통풍 (5~10분)</strong> 권장 — 에너지 손실 최소
         <br />· 오래 조금 열어두기 X — 에너지 손실 큼
         <br />· 미세먼지 나쁜 날 — 짧은 환기 + 공기청정기 병행

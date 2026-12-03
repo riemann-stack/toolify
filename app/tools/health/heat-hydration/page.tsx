@@ -62,12 +62,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/sports/carb-loading', icon: '🍚', name: '카보로딩 계산기', desc: '마라톤 탄수화물 로딩' },
-  { href: '/tools/health/bmr', icon: '🔥', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
-  { href: '/tools/health/caffeine', icon: '☕', name: '카페인 잔존량 트래커', desc: '체내 카페인·이뇨 주의' },
-  { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '목표 기록 페이스' },
-  { href: '/tools/health/blood-alcohol', icon: '🍺', name: '혈중알코올 계산기', desc: '음주 후 BAC 추적' },
-  { href: '/tools/interior/dehumidifier', icon: '💧', name: '제습기 용량 계산기', desc: '실내 습도 관리' },
+  { href: '/tools/sports/carb-loading', name: '카보로딩 계산기', desc: '마라톤 탄수화물 로딩' },
+  { href: '/tools/health/bmr', name: '기초대사량 계산기', desc: '하루 소비 칼로리' },
+  { href: '/tools/health/caffeine', name: '카페인 잔존량 트래커', desc: '체내 카페인·이뇨 주의' },
+  { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '목표 기록 페이스' },
+  { href: '/tools/health/blood-alcohol', name: '혈중알코올 계산기', desc: '음주 후 BAC 추적' },
+  { href: '/tools/interior/dehumidifier', name: '제습기 용량 계산기', desc: '실내 습도 관리' },
 ]
 
 export default function HeatHydrationPage() {
@@ -343,7 +343,6 @@ export default function HeatHydrationPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

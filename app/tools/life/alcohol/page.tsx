@@ -56,7 +56,7 @@ const GLASS_ROWS = KOREAN_GLASS_PRESETS.map(g => {
   const abv = g.abv ?? (g.id === 'highball-glass' ? HIGHBALL_ABV : null)
   const r = abv === null ? null : calcAlcohol(g.ml, abv)
   return {
-    id: g.id, name: `${g.icon} ${g.name}`, ml: g.ml,
+    id: g.id, name: `${g.name}`, ml: g.ml,
     abv: abv === null ? '—' : g.abv === null ? `~${abv}%` : `${abv}%`,
     g: r ? `${r.alcoholG.toFixed(1)}g` : '—',
     std: r ? `${r.standard.toFixed(1)}잔` : '—',
@@ -187,12 +187,12 @@ export default function AlcoholPage() {
               </thead>
               <tbody>
                 {[
-                  { n: '🥃 하이볼',         r: '위스키 30ml + 탄산수 270ml (1:9)',  abv: cocktailAbv('highball') },
-                  { n: '🍸 진토닉',          r: '진 45ml + 토닉워터 200ml',           abv: cocktailAbv('gin-tonic') },
-                  { n: '🥃 잭콕',           r: '잭다니엘 30ml + 콜라 200ml',         abv: cocktailAbv('jack-coke') },
-                  { n: '🍊 스크류드라이버', r: '보드카 30ml + 오렌지주스 200ml',     abv: cocktailAbv('screw-driver') },
-                  { n: '🍻 소맥 황금 (1:8)', r: '소주 50ml + 맥주 400ml',           abv: cocktailAbv('somaek-gold') },
-                  { n: '🍻 소맥 진하게(1:5)', r: '소주 60ml + 맥주 300ml',           abv: cocktailAbv('somaek-strong') },
+                  { n: '하이볼',         r: '위스키 30ml + 탄산수 270ml (1:9)',  abv: cocktailAbv('highball') },
+                  { n: '진토닉',          r: '진 45ml + 토닉워터 200ml',           abv: cocktailAbv('gin-tonic') },
+                  { n: '잭콕',           r: '잭다니엘 30ml + 콜라 200ml',         abv: cocktailAbv('jack-coke') },
+                  { n: '스크류드라이버', r: '보드카 30ml + 오렌지주스 200ml',     abv: cocktailAbv('screw-driver') },
+                  { n: '소맥 황금 (1:8)', r: '소주 50ml + 맥주 400ml',           abv: cocktailAbv('somaek-gold') },
+                  { n: '소맥 진하게(1:5)', r: '소주 60ml + 맥주 300ml',           abv: cocktailAbv('somaek-strong') },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.n}</td>
@@ -228,7 +228,7 @@ export default function AlcoholPage() {
               </thead>
               <tbody>
                 {EQUIV_TARGETS.filter(t => t.name !== '하이볼').map(t => [
-                  `${t.emoji} ${t.name}`,
+                  t.name,
                   `${t.abv}%`,
                   `${Math.round((STANDARD_DRINK_G / ALCOHOL_DENSITY) * (100 / t.abv))}ml`,
                   `${t.unitLabel.replace(/\(.*\)/, '')} ${t.unitMl}ml = ${calcAlcohol(t.unitMl, t.abv).standard} 표준잔`,
@@ -259,21 +259,21 @@ export default function AlcoholPage() {
                 title: '시나리오 A — 4명, 가벼운 술자리',
                 detail: `소주 1병 (${SOJU_BOTTLE.abv}%) + 맥주 4캔 (500ml, ${BEER_CAN.abv}%)`,
                 perPerson: `1인당 약 ${SCN_A.per}g (${SCN_A.std} 표준잔)`,
-                risk: `🟡 참고 기준 남성 ${SCN_A.male.pct}% / 여성 ${SCN_A.femalePct}% (여성 크게 초과)`,
+                risk: `참고 기준 남성 ${SCN_A.male.pct}% / 여성 ${SCN_A.femalePct}% (여성 크게 초과)`,
                 color: SCN_A.male.color,
               },
               {
                 title: '시나리오 B — 4명, 보통 술자리',
                 detail: '소주 3병 + 맥주 6캔',
                 perPerson: `1인당 약 ${SCN_B.per}g (${SCN_B.std} 표준잔)`,
-                risk: `🟠 참고 기준 남성 ${SCN_B.male.pct}% / 여성 ${SCN_B.femalePct}% (크게 초과)`,
+                risk: `참고 기준 남성 ${SCN_B.male.pct}% / 여성 ${SCN_B.femalePct}% (크게 초과)`,
                 color: SCN_B.male.color,
               },
               {
                 title: '시나리오 C — 4명, 회식 진한 술자리',
                 detail: '소주 5병 + 맥주 10캔 + 위스키 200ml',
                 perPerson: `1인당 약 ${SCN_C.per}g (${SCN_C.std} 표준잔)`,
-                risk: '🔴 위험 음주 — 절대 운전 X · 다음날 출근 운전도 단속 가능',
+                risk: '위험 음주 — 절대 운전 X · 다음날 출근 운전도 단속 가능',
                 color: SCN_C.male.color,
               },
             ].map((s, i) => (
@@ -380,17 +380,16 @@ export default function AlcoholPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/health/blood-alcohol', icon: '🍺', name: '혈중알코올 계산기', desc: 'BAC 참고 추정 (운전 판단 불가)' },
-              { href: '/tools/life/dutch',           icon: '🍻', name: '더치페이 계산기',         desc: '술자리 비용 N빵' },
-              { href: '/tools/health/bmr',           icon: '🔥', name: 'BMR 계산기',              desc: '알코올 칼로리 vs 일일 권장' },
-              { href: '/tools/health/supplement',    icon: '💊', name: '영양제 성분 체크',         desc: '약물 + 알코올 주의' },
+              { href: '/tools/health/blood-alcohol', name: '혈중알코올 계산기', desc: 'BAC 참고 추정 (운전 판단 불가)' },
+              { href: '/tools/life/dutch',           name: '더치페이 계산기',         desc: '술자리 비용 N빵' },
+              { href: '/tools/health/bmr',           name: 'BMR 계산기',              desc: '알코올 칼로리 vs 일일 권장' },
+              { href: '/tools/health/supplement',    name: '영양제 성분 체크',         desc: '약물 + 알코올 주의' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

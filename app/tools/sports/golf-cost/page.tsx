@@ -412,19 +412,18 @@ export default function GolfCostPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/life/dutch',          icon: '🍻', name: '더치페이 계산기',       desc: '식사·카트비 N빵 정산' },
-              { href: '/tools/sports/golf-distance',  icon: '🎯', name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
-              { href: '/tools/sports/golf-handicap',  icon: '⛳', name: '골프 핸디캡 계산기',    desc: 'WHS 핸디캡 지수·코스 핸디캡' },
-              { href: '/tools/finance/car-cost',    icon: '🚗', name: '자동차 유지비 계산기',  desc: '골프장 왕복 유류비 시뮬' },
-              { href: '/tools/life/unit-price',     icon: '🏷️', name: '단가 비교 계산기',      desc: '연습장 비용 비교' },
-              { href: '/tools/date/dday',           icon: '📅', name: 'D-day 계산기',           desc: '다음 라운딩까지' },
+              { href: '/tools/life/dutch',          name: '더치페이 계산기',       desc: '식사·카트비 N빵 정산' },
+              { href: '/tools/sports/golf-distance',  name: '골프 비거리 계산기', desc: '클럽별 비거리·환경 보정' },
+              { href: '/tools/sports/golf-handicap',  name: '골프 핸디캡 계산기',    desc: 'WHS 핸디캡 지수·코스 핸디캡' },
+              { href: '/tools/finance/car-cost',    name: '자동차 유지비 계산기',  desc: '골프장 왕복 유류비 시뮬' },
+              { href: '/tools/life/unit-price',     name: '단가 비교 계산기',      desc: '연습장 비용 비교' },
+              { href: '/tools/date/dday',           name: 'D-day 계산기',           desc: '다음 라운딩까지' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

@@ -47,13 +47,13 @@ export const PATTERNS: PatternDef[] = [
   /* ─── 한국 데이터 (10) ─── */
   { id: 'ko-mobile', category: 'korean', name: '한국 휴대폰', pattern: '^010-?\\d{3,4}-?\\d{4}$', flags: '', desc: '010-1234-5678 또는 01012345678', example: '010-1234-5678' },
   { id: 'ko-tel',    category: 'korean', name: '한국 일반전화', pattern: '^0\\d{1,2}-?\\d{3,4}-?\\d{4}$', flags: '', desc: '02·031·051 등 지역번호 + 본번호', example: '02-1234-5678' },
-  { id: 'ko-rrn',    category: 'korean', name: '주민등록번호 (앞-뒤)', pattern: '^\\d{6}-[1-4]\\d{6}$', flags: '', desc: '내국인 주민번호 형식 검증 (체크섬 X)', example: '901231-1234567', warning: '⚠️ 개인정보 — 2020년 10월 이후 부여 번호는 끝자리가 검증번호가 아니므로 체크섬으로 거르지 말 것' },
-  { id: 'ko-frn',    category: 'korean', name: '외국인등록번호', pattern: '^\\d{6}-[5-8]\\d{6}$', flags: '', desc: '외국인 등록번호 형식 검증', example: '901231-5234567', warning: '⚠️ 개인정보 — 보안 절차 필수' },
+  { id: 'ko-rrn',    category: 'korean', name: '주민등록번호 (앞-뒤)', pattern: '^\\d{6}-[1-4]\\d{6}$', flags: '', desc: '내국인 주민번호 형식 검증 (체크섬 X)', example: '901231-1234567', warning: '개인정보 — 2020년 10월 이후 부여 번호는 끝자리가 검증번호가 아니므로 체크섬으로 거르지 말 것' },
+  { id: 'ko-frn',    category: 'korean', name: '외국인등록번호', pattern: '^\\d{6}-[5-8]\\d{6}$', flags: '', desc: '외국인 등록번호 형식 검증', example: '901231-5234567', warning: '개인정보 — 보안 절차 필수' },
   { id: 'ko-biz',    category: 'korean', name: '사업자등록번호', pattern: '^\\d{3}-?\\d{2}-?\\d{5}$', flags: '', desc: '123-45-67890 또는 1234567890', example: '123-45-67890' },
   { id: 'ko-corp',   category: 'korean', name: '법인등록번호', pattern: '^\\d{6}-?\\d{7}$', flags: '', desc: '110111-1234567 형식', example: '110111-1234567' },
   { id: 'ko-zip',    category: 'korean', name: '한국 우편번호 (5자리)', pattern: '^\\d{5}$', flags: '', desc: '신주소 우편번호 (2015~)', example: '03187' },
   { id: 'ko-car',    category: 'korean', name: '차량번호 (12가1234)', pattern: '^\\d{2,3}[가-힣]\\d{4}$', flags: '', desc: '신형 차량번호 형식', example: '12가1234' },
-  { id: 'ko-card',   category: 'korean', name: '카드번호 (16자리)', pattern: '^\\d{4}[- ]?\\d{4}[- ]?\\d{4}[- ]?\\d{4}$', flags: '', desc: '4자리 4묶음 형식 검증 (Luhn 별도)', example: '4123-4567-8901-2345', warning: '⚠️ 결제 정보 — Luhn 알고리즘 + 토큰화 필수' },
+  { id: 'ko-card',   category: 'korean', name: '카드번호 (16자리)', pattern: '^\\d{4}[- ]?\\d{4}[- ]?\\d{4}[- ]?\\d{4}$', flags: '', desc: '4자리 4묶음 형식 검증 (Luhn 별도)', example: '4123-4567-8901-2345', warning: '결제 정보 — Luhn 알고리즘 + 토큰화 필수' },
   { id: 'ko-account', category: 'korean', name: '계좌번호 (일반)', pattern: '^\\d{3,6}-?\\d{2,6}-?\\d{2,8}$', flags: '', desc: '국내 은행 일반 형식 (은행별 변형 多)', example: '110-123-456789' },
 
   /* ─── 일반 (8) ─── */
@@ -85,12 +85,12 @@ export const PATTERNS: PatternDef[] = [
   { id: 'txt-price',   category: 'text', name: '가격 (천단위 콤마)', pattern: '^\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?$', flags: '', desc: '1,234,567.89 형식', example: '1,234,567' },
 ]
 
-export const CATEGORIES: { id: PatternCategory | 'all'; emoji: string; label: string }[] = [
-  { id: 'all',     emoji: '✨', label: '전체' },
-  { id: 'korean',  emoji: '🇰🇷', label: '한국 데이터' },
-  { id: 'general', emoji: '🌐', label: '일반' },
-  { id: 'web',     emoji: '💻', label: '웹/HTML' },
-  { id: 'text',    emoji: '🔤', label: '문자' },
+export const CATEGORIES: { id: PatternCategory | 'all'; label: string }[] = [
+  { id: 'all',     label: '전체' },
+  { id: 'korean',  label: '한국 데이터' },
+  { id: 'general', label: '일반' },
+  { id: 'web',     label: '웹/HTML' },
+  { id: 'text',    label: '문자' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -102,9 +102,9 @@ export interface CheatRow {
   example?: string
 }
 
-export const CHEATSHEET: { title: string; emoji: string; rows: CheatRow[] }[] = [
+export const CHEATSHEET: { title: string; rows: CheatRow[] }[] = [
   {
-    title: '메타문자', emoji: '🔣', rows: [
+    title: '메타문자', rows: [
       { syntax: '.',   desc: '줄바꿈 외 모든 문자 한 글자' },
       { syntax: '\\d', desc: '숫자 [0-9]', example: '\\d+ → "123"' },
       { syntax: '\\D', desc: '숫자 아닌 모든 글자' },
@@ -119,7 +119,7 @@ export const CHEATSHEET: { title: string; emoji: string; rows: CheatRow[] }[] = 
     ],
   },
   {
-    title: '양화 한정자 (Quantifier)', emoji: '🔢', rows: [
+    title: '양화 한정자 (Quantifier)', rows: [
       { syntax: '*',     desc: '0회 이상 (greedy)', example: 'a* → "", "a", "aaa"' },
       { syntax: '+',     desc: '1회 이상' },
       { syntax: '?',     desc: '0 또는 1회' },
@@ -132,7 +132,7 @@ export const CHEATSHEET: { title: string; emoji: string; rows: CheatRow[] }[] = 
     ],
   },
   {
-    title: '문자 클래스', emoji: '🔠', rows: [
+    title: '문자 클래스', rows: [
       { syntax: '[abc]',    desc: 'a, b, c 중 하나' },
       { syntax: '[^abc]',   desc: 'a, b, c 제외 모든 글자' },
       { syntax: '[a-z]',    desc: '소문자 a~z 범위' },
@@ -141,7 +141,7 @@ export const CHEATSHEET: { title: string; emoji: string; rows: CheatRow[] }[] = 
     ],
   },
   {
-    title: '그룹', emoji: '🪪', rows: [
+    title: '그룹', rows: [
       { syntax: '(...)',         desc: '캡처 그룹 — $1, $2 등으로 참조' },
       { syntax: '(?:...)',       desc: '비캡처 그룹 — 그룹화만, 참조 X' },
       { syntax: '(?<name>...)',  desc: '이름 캡처 그룹 — $<name>·\\k<name>' },
@@ -150,7 +150,7 @@ export const CHEATSHEET: { title: string; emoji: string; rows: CheatRow[] }[] = 
     ],
   },
   {
-    title: '룩어라운드 (Lookaround)', emoji: '👁️', rows: [
+    title: '룩어라운드 (Lookaround)', rows: [
       { syntax: '(?=...)',  desc: 'Lookahead (양수) — 뒤가 ...일 때 매치', example: '\\d+(?=원) → "1000원"의 1000' },
       { syntax: '(?!...)',  desc: 'Lookahead (음수) — 뒤가 ...아닐 때' },
       { syntax: '(?<=...)', desc: 'Lookbehind (양수) — 앞이 ...일 때 매치' },

@@ -125,12 +125,12 @@ const QUANT_FILES: Record<string, [string, string, string]> = {
 }
 
 const RELATED = [
-  { href: '/tools/dev/token-counter', icon: '🪙', name: 'AI 토큰 카운터', desc: 'GPT·Claude 토큰·비용' },
-  { href: '/tools/dev/curl', icon: '🌀', name: 'cURL 변환기', desc: '로컬 LLM API 요청을 코드로 변환' },
-  { href: '/tools/dev/json', icon: '📋', name: 'JSON 포맷터', desc: '정렬·검증·타입 생성' },
-  { href: '/tools/dev/base64', icon: '🔐', name: 'Base64 인코더', desc: '텍스트↔Base64 변환' },
-  { href: '/tools/dev/number-base', icon: '🔢', name: '진법 변환기', desc: '2·8·10·16진수 변환' },
-  { href: '/tools/unit/converter', icon: '📏', name: '단위 변환기', desc: 'GB·GiB 등 14종 환산' },
+  { href: '/tools/dev/token-counter', name: 'AI 토큰 카운터', desc: 'GPT·Claude 토큰·비용' },
+  { href: '/tools/dev/curl', name: 'cURL 변환기', desc: '로컬 LLM API 요청을 코드로 변환' },
+  { href: '/tools/dev/json', name: 'JSON 포맷터', desc: '정렬·검증·타입 생성' },
+  { href: '/tools/dev/base64', name: 'Base64 인코더', desc: '텍스트↔Base64 변환' },
+  { href: '/tools/dev/number-base', name: '진법 변환기', desc: '2·8·10·16진수 변환' },
+  { href: '/tools/unit/converter', name: '단위 변환기', desc: 'GB·GiB 등 14종 환산' },
 ]
 
 export default function LlmVramPage() {
@@ -360,7 +360,6 @@ export default function LlmVramPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

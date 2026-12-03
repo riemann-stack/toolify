@@ -396,12 +396,12 @@ export default function ReviewIntervalPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/date/dday',              icon: '📅', name: 'D-day 계산기',           desc: '시험·자격증까지 카운트다운' },
-              { href: '/tools/edu/cosmic-calendar',    icon: '🌌', name: '코스믹 캘린더',          desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/edu/planet-comparison',  icon: '🪐', name: '행성 비교 계산기',       desc: '8개 행성 몸무게·나이·하루' },
-              { href: '/tools/edu/sound-speed',        icon: '🔊', name: '음속 계산기',        desc: '천둥·번개 거리·에코·잔향' },
-              { href: '/tools/edu/circuit-simulator',  icon: '⚡', name: '옴의 법칙 계산기',   desc: '직렬·병렬 회로 시각화' },
-              { href: '/tools/date/age',               icon: '🎂', name: '만 나이 계산기',         desc: '법 개정 기준 만 나이' },
+              { href: '/tools/date/dday',              name: 'D-day 계산기',           desc: '시험·자격증까지 카운트다운' },
+              { href: '/tools/edu/cosmic-calendar',    name: '코스믹 캘린더',          desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/edu/planet-comparison',  name: '행성 비교 계산기',       desc: '8개 행성 몸무게·나이·하루' },
+              { href: '/tools/edu/sound-speed',        name: '음속 계산기',        desc: '천둥·번개 거리·에코·잔향' },
+              { href: '/tools/edu/circuit-simulator',  name: '옴의 법칙 계산기',   desc: '직렬·병렬 회로 시각화' },
+              { href: '/tools/date/age',               name: '만 나이 계산기',         desc: '법 개정 기준 만 나이' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -416,7 +416,6 @@ export default function ReviewIntervalPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

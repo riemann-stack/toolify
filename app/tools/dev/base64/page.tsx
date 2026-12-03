@@ -361,8 +361,8 @@ export default function Base64Page() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginTop: 12 }}>
             {[
-              { t: '✅ 적합한 경우',  c: 'var(--emerald-600)', items: ['작은 아이콘 (< 5KB)', 'CSS 배경 이미지 단일 파일', '오프라인 HTML 이메일 템플릿', '캐시 분리가 불필요한 경우'] },
-              { t: '❌ 부적합한 경우', c: 'var(--red-600)', items: ['큰 이미지 (> 50KB)', '여러 페이지에서 재사용', '브라우저 캐싱이 중요할 때', '이미지 최적화·CDN 활용 필요'] },
+              { t: '✓ 적합한 경우',  c: 'var(--emerald-600)', items: ['작은 아이콘 (< 5KB)', 'CSS 배경 이미지 단일 파일', '오프라인 HTML 이메일 템플릿', '캐시 분리가 불필요한 경우'] },
+              { t: '✕ 부적합한 경우', c: 'var(--red-600)', items: ['큰 이미지 (> 50KB)', '여러 페이지에서 재사용', '브라우저 캐싱이 중요할 때', '이미지 최적화·CDN 활용 필요'] },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <p style={{ fontSize: 13, color: g.c, fontWeight: 700, marginBottom: 8 }}>{g.t}</p>
@@ -439,12 +439,12 @@ export default function Base64Page() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/art/charcount',     icon: '🔡', name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
-              { href: '/tools/dev/json',          icon: '📋', name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·트리·검증' },
-              { href: '/tools/art/lorem',         icon: '📝', name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
-              { href: '/tools/art/color',         icon: '🎨', name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
-              { href: '/tools/dev/css-converter', icon: '🎨', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/unit/battery',      icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/art/charcount',     name: '글자수 세기',           desc: '바이트·트위터 가중치·플랫폼 한도' },
+              { href: '/tools/dev/json',          name: 'JSON 포맷터',           desc: 'JSON 정렬·압축·트리·검증' },
+              { href: '/tools/art/lorem',         name: '더미 텍스트 생성기',    desc: 'Lorem Ipsum·한글 더미' },
+              { href: '/tools/art/color',         name: '색상 코드 변환기',      desc: 'HEX·RGB·HSL 변환' },
+              { href: '/tools/dev/css-converter', name: 'CSS 단위 변환기',          desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/unit/battery',      name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -459,7 +459,6 @@ export default function Base64Page() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

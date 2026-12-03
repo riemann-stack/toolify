@@ -180,7 +180,7 @@ export default function SchengenClient() {
         : '기준일에는 입국 불가 (90일 소진)',
       calc.nextEntry !== null ? `다음 입국 가능일: ${dayToISO(calc.nextEntry)}` : '향후 1년 내 입국 가능일 없음',
       calc.violFirst !== null && calc.violLast !== null
-        ? `⚠️ ${calc.violFirst > calc.refDay ? '계획대로면 초과 체류 예정' : '초과 체류 감지'}: ${dayToISO(calc.violFirst)}~${dayToISO(calc.violLast)} (최대 ${calc.violMax}일 초과)` : null,
+        ? `${calc.violFirst > calc.refDay ? '계획대로면 초과 체류 예정' : '초과 체류 감지'}: ${dayToISO(calc.violFirst)}~${dayToISO(calc.violLast)} (최대 ${calc.violMax}일 초과)` : null,
       calc.ongoing > 0 ? `※ 출국일 미입력 ${calc.ongoing}건은 기준일까지 체류 중으로 계산` : null,
       calc.invalid > 0 ? `※ 잘못된 기록 ${calc.invalid}건은 계산에서 제외` : null,
       'youtil.kr/tools/date/schengen',
@@ -298,14 +298,14 @@ export default function SchengenClient() {
                 <div className={s.usageFill} style={{ width: `${usedPct}%`, background: remainColor }} />
               </div>
               {over && (
-                <p className={s.overWarn}>⚠️ 이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
+                <p className={s.overWarn}>이미 90일을 <strong>{-calc.remaining}일 초과</strong>했습니다. 초과 체류는 입국금지·벌금 대상이 될 수 있습니다.</p>
               )}
               {calc.violFirst !== null && calc.violLast !== null && (
                 <p className={s.overWarn} role="alert">
                   {calc.violFirst > calc.refDay ? (
-                    <>⚠️ 입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
+                    <>입력한 일정대로 머물면 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>하게 됩니다. 출국 예정일을 앞당겨 주세요.</>
                   ) : (
-                    <>⚠️ 기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
+                    <>기록상 <strong>{dayToISO(calc.violFirst)} ~ {dayToISO(calc.violLast)}</strong> 구간에서 90/180일 한도를 최대 <strong>{calc.violMax}일 초과</strong>했습니다. 초과 체류는 EES에 기록되어 향후 입국 심사·재입국에 영향을 줄 수 있습니다.</>
                   )}
                 </p>
               )}
@@ -371,7 +371,7 @@ export default function SchengenClient() {
           </button>
 
           <p className={s.note}>
-            🔒 입력한 출입국 날짜는 <strong>이 브라우저에만 저장</strong>되며 서버로 전송되지 않습니다. 입국일·출국일은 각각 체류 1일로 계산합니다.
+            입력한 출입국 날짜는 <strong>이 브라우저에만 저장</strong>되며 서버로 전송되지 않습니다. 입국일·출국일은 각각 체류 1일로 계산합니다.
           </p>
         </>
       )}

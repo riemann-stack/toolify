@@ -427,17 +427,16 @@ export default function GolfDistancePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/sports/golf-handicap', icon: '⛳', name: '골프 핸디캡 계산기',   desc: 'WHS 핸디캡 지수·코스 핸디캡' },
-              { href: '/tools/sports/golf-cost',     icon: '⛳', name: '골프 비용 계산기', desc: '그린피·캐디피·1인당 비용 정산' },
-              { href: '/tools/date/dday',          icon: '📅', name: 'D-day 계산기',           desc: '다음 라운딩까지 D-day' },
-              { href: '/tools/life/pomodoro',      icon: '🍅', name: '뽀모도로 타이머',         desc: '연습장 루틴 관리' },
+              { href: '/tools/sports/golf-handicap', name: '골프 핸디캡 계산기',   desc: 'WHS 핸디캡 지수·코스 핸디캡' },
+              { href: '/tools/sports/golf-cost',     name: '골프 비용 계산기', desc: '그린피·캐디피·1인당 비용 정산' },
+              { href: '/tools/date/dday',          name: 'D-day 계산기',           desc: '다음 라운딩까지 D-day' },
+              { href: '/tools/life/pomodoro',      name: '뽀모도로 타이머',         desc: '연습장 루틴 관리' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

@@ -12,7 +12,6 @@ export type ServiceId =
 
 export interface ServiceMeta {
   id: ServiceId
-  emoji: string
   label: string
   shortLabel: string
   desc: string
@@ -21,15 +20,15 @@ export interface ServiceMeta {
 }
 
 export const SERVICES: ServiceMeta[] = [
-  { id: 'restaurant', emoji: '🍽️', label: '식당',           shortLabel: '식당',     desc: '레스토랑·카페' },
-  { id: 'taxi',       emoji: '🚕', label: '택시·우버',       shortLabel: '택시',     desc: '택시·우버·리프트' },
-  { id: 'hotel',      emoji: '🛏️', label: '호텔 (벨보이·룸)', shortLabel: '호텔',     desc: '벨보이·룸메이드·도어맨', flat: true },
-  { id: 'tour',       emoji: '🗺️', label: '투어·가이드',      shortLabel: '투어',     desc: '현지 가이드·드라이버', flat: true },
-  { id: 'delivery',   emoji: '🍔', label: '배달',            shortLabel: '배달',     desc: 'DoorDash·UberEats' },
-  { id: 'spa',        emoji: '💆', label: '마사지·스파',     shortLabel: '마사지',   desc: '마사지·뷰티 트리트먼트' },
-  { id: 'airport',    emoji: '✈️', label: '공항 (포터·셔틀)', shortLabel: '공항',     desc: '포터·셔틀·짐꾼', flat: true },
-  { id: 'golf',       emoji: '⛳', label: '골프 캐디',        shortLabel: '골프',     desc: '캐디·캐디 마스터', flat: true },
-  { id: 'salon',      emoji: '💇', label: '미용·이발',        shortLabel: '미용',     desc: '미용실·이발소·네일' },
+  { id: 'restaurant', label: '식당',           shortLabel: '식당',     desc: '레스토랑·카페' },
+  { id: 'taxi',       label: '택시·우버',       shortLabel: '택시',     desc: '택시·우버·리프트' },
+  { id: 'hotel',      label: '호텔 (벨보이·룸)', shortLabel: '호텔',     desc: '벨보이·룸메이드·도어맨', flat: true },
+  { id: 'tour',       label: '투어·가이드',      shortLabel: '투어',     desc: '현지 가이드·드라이버', flat: true },
+  { id: 'delivery',   label: '배달',            shortLabel: '배달',     desc: 'DoorDash·UberEats' },
+  { id: 'spa',        label: '마사지·스파',     shortLabel: '마사지',   desc: '마사지·뷰티 트리트먼트' },
+  { id: 'airport',    label: '공항 (포터·셔틀)', shortLabel: '공항',     desc: '포터·셔틀·짐꾼', flat: true },
+  { id: 'golf',       label: '골프 캐디',        shortLabel: '골프',     desc: '캐디·캐디 마스터', flat: true },
+  { id: 'salon',      label: '미용·이발',        shortLabel: '미용',     desc: '미용실·이발소·네일' },
 ]
 
 export const getService = (id: ServiceId) => SERVICES.find((s) => s.id === id) ?? SERVICES[0]
@@ -49,7 +48,6 @@ export interface CountryRates {
 
 export interface CountryMeta {
   id: string
-  flag: string
   name: string
   shortName: string
   category: TipCategory       // 필수/선택/거의 없음/X
@@ -66,7 +64,7 @@ export interface CountryMeta {
 
 export const COUNTRIES: CountryMeta[] = [
   {
-    id: 'us', flag: '🇺🇸', name: '미국 (United States)', shortName: '미국',
+    id: 'us', name: '미국 (United States)', shortName: '미국',
     category: 'mandatory', serviceCharge: false,
     currency: 'USD', currencyUnit: '$', defaultRate: 1400,
     manner: '식당 팁은 사실상 의무, 우버는 관례상 거의 기대(앱에서 선택). 봉사료 별도, 세전 기준이 일반적.',
@@ -83,7 +81,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'ca', flag: '🇨🇦', name: '캐나다 (Canada)', shortName: '캐나다',
+    id: 'ca', name: '캐나다 (Canada)', shortName: '캐나다',
     category: 'mandatory', serviceCharge: false,
     currency: 'CAD', currencyUnit: 'C$', defaultRate: 1020,
     manner: '미국과 거의 동일. 식당·우버 15-20% 일반.',
@@ -100,7 +98,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'uk', flag: '🇬🇧', name: '영국 (United Kingdom)', shortName: '영국',
+    id: 'uk', name: '영국 (United Kingdom)', shortName: '영국',
     category: 'optional', serviceCharge: true,
     currency: 'GBP', currencyUnit: '£', defaultRate: 1750,
     manner: 'Service Charge가 자동 포함된 경우 추가 X. 영수증 확인.',
@@ -114,7 +112,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'fr', flag: '🇫🇷', name: '프랑스 (France)', shortName: '프랑스',
+    id: 'fr', name: '프랑스 (France)', shortName: '프랑스',
     category: 'optional', serviceCharge: true,
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     manner: '"Service Compris" 표기는 봉사료 포함. 추가 5-10% 잔돈 정도가 매너.',
@@ -128,7 +126,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'de', flag: '🇩🇪', name: '독일 (Germany)', shortName: '독일',
+    id: 'de', name: '독일 (Germany)', shortName: '독일',
     category: 'optional', serviceCharge: false,
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     manner: '잔돈 반올림이 일반적. 카드 결제 시 팁을 미리 말해야 함.',
@@ -140,7 +138,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'it', flag: '🇮🇹', name: '이탈리아 (Italy)', shortName: '이탈리아',
+    id: 'it', name: '이탈리아 (Italy)', shortName: '이탈리아',
     category: 'optional', serviceCharge: true,
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     manner: 'Coperto(자릿값 €1~3) 별도. 추가 5-10%가 매너.',
@@ -152,7 +150,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'es', flag: '🇪🇸', name: '스페인 (Spain)', shortName: '스페인',
+    id: 'es', name: '스페인 (Spain)', shortName: '스페인',
     category: 'optional', serviceCharge: false,
     currency: 'EUR', currencyUnit: '€', defaultRate: 1500,
     manner: '식당 5-10%가 매너. 바·타파스는 잔돈 정도.',
@@ -163,10 +161,10 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'jp', flag: '🇯🇵', name: '일본 (Japan)', shortName: '일본',
+    id: 'jp', name: '일본 (Japan)', shortName: '일본',
     category: 'no', serviceCharge: true,
     currency: 'JPY', currencyUnit: '¥', defaultRate: 9.5, defaultRateBase: 1,
-    manner: '🚫 팁 문화 X. 료칸·고급 호텔의 奉仕料(10%)로 충분. 팁을 주면 무례하게 받아들일 수 있음.',
+    manner: '팁 문화 X. 료칸·고급 호텔의 奉仕料(10%)로 충분. 팁을 주면 무례하게 받아들일 수 있음.',
     rates: {
       restaurant: { pct: { min: 0, mid: 0, max: 0 }, note: '팁 X — 料金에 모두 포함' },
       taxi:       { pct: { min: 0, mid: 0, max: 0 } },
@@ -174,17 +172,17 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'cn', flag: '🇨🇳', name: '중국 (China)', shortName: '중국',
+    id: 'cn', name: '중국 (China)', shortName: '중국',
     category: 'no', serviceCharge: false,
     currency: 'CNY', currencyUnit: '¥', defaultRate: 192,
-    manner: '🚫 팁 문화 거의 없음. 호텔 일부 가이드만 예외.',
+    manner: '팁 문화 거의 없음. 호텔 일부 가이드만 예외.',
     rates: {
       restaurant: { pct: { min: 0, mid: 0, max: 0 } },
       taxi:       { pct: { min: 0, mid: 0, max: 0 } },
     },
   },
   {
-    id: 'tw', flag: '🇹🇼', name: '대만 (Taiwan)', shortName: '대만',
+    id: 'tw', name: '대만 (Taiwan)', shortName: '대만',
     category: 'rare', serviceCharge: true,
     currency: 'TWD', currencyUnit: 'NT$', defaultRate: 44,
     manner: '거의 X. 일부 고급 식당만 10% 봉사료 자동 부과.',
@@ -194,7 +192,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'hk', flag: '🇭🇰', name: '홍콩 (Hong Kong)', shortName: '홍콩',
+    id: 'hk', name: '홍콩 (Hong Kong)', shortName: '홍콩',
     category: 'optional', serviceCharge: true,
     currency: 'HKD', currencyUnit: 'HK$', defaultRate: 178,
     manner: '식당 10% Service Charge 자동. 추가 잔돈 정도가 매너.',
@@ -205,7 +203,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'sg', flag: '🇸🇬', name: '싱가포르 (Singapore)', shortName: '싱가포르',
+    id: 'sg', name: '싱가포르 (Singapore)', shortName: '싱가포르',
     category: 'optional', serviceCharge: true,
     currency: 'SGD', currencyUnit: 'S$', defaultRate: 1030,
     manner: '대부분 식당 10% Service Charge 자동. 추가 팁 X 일반적.',
@@ -216,7 +214,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'th', flag: '🇹🇭', name: '태국 (Thailand)', shortName: '태국',
+    id: 'th', name: '태국 (Thailand)', shortName: '태국',
     category: 'optional', serviceCharge: false,
     currency: 'THB', currencyUnit: '฿', defaultRate: 41,
     manner: '식당 잔돈~10%. ⭐ 마사지 팁 50~100바트가 한국 관광객 표준.',
@@ -230,7 +228,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'vn', flag: '🇻🇳', name: '베트남 (Vietnam)', shortName: '베트남',
+    id: 'vn', name: '베트남 (Vietnam)', shortName: '베트남',
     category: 'optional', serviceCharge: false,
     currency: 'VND', currencyUnit: '₫', defaultRate: 0.06,
     manner: '식당 5-10%. 가이드·기사 $5~10/일이 일반적.',
@@ -243,7 +241,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'ph', flag: '🇵🇭', name: '필리핀 (Philippines)', shortName: '필리핀',
+    id: 'ph', name: '필리핀 (Philippines)', shortName: '필리핀',
     category: 'optional', serviceCharge: true,
     currency: 'PHP', currencyUnit: '₱', defaultRate: 25,
     manner: '식당 10% (Service Charge 포함되면 X). ⭐ 골프 캐디 팁 200~500페소.',
@@ -257,7 +255,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'id', flag: '🇮🇩', name: '인도네시아·발리 (Indonesia)', shortName: '발리',
+    id: 'id', name: '인도네시아·발리 (Indonesia)', shortName: '발리',
     category: 'optional', serviceCharge: true,
     currency: 'IDR', currencyUnit: 'Rp', defaultRate: 0.087,
     manner: '식당 5-10%. 마사지 Rp 10K~50K가 한국 관광객 표준.',
@@ -270,7 +268,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'mx', flag: '🇲🇽', name: '멕시코 (Mexico)', shortName: '멕시코',
+    id: 'mx', name: '멕시코 (Mexico)', shortName: '멕시코',
     category: 'optional', serviceCharge: false,
     currency: 'MXN', currencyUnit: '$', defaultRate: 70,
     manner: '식당 10-15%가 매너. 관광지는 더 기대.',
@@ -281,7 +279,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'ae', flag: '🇦🇪', name: 'UAE·두바이 (UAE)', shortName: '두바이',
+    id: 'ae', name: 'UAE·두바이 (UAE)', shortName: '두바이',
     category: 'optional', serviceCharge: true,
     currency: 'AED', currencyUnit: 'د.إ', defaultRate: 380,
     manner: '식당 10-15% (10% Service Charge 별도 多). 호텔 AED 5~10 매너.',
@@ -292,7 +290,7 @@ export const COUNTRIES: CountryMeta[] = [
     },
   },
   {
-    id: 'au', flag: '🇦🇺', name: '호주 (Australia)', shortName: '호주',
+    id: 'au', name: '호주 (Australia)', shortName: '호주',
     category: 'optional', serviceCharge: false,
     currency: 'AUD', currencyUnit: 'A$', defaultRate: 920,
     manner: '식당 10% (선택). 좋은 서비스 시만 매너.',
@@ -310,21 +308,21 @@ export const getCountry = (id: string) => COUNTRIES.find((c) => c.id === id) ?? 
    카테고리 메타
    ───────────────────────────────────────────── */
 
-export const CATEGORY_META: Record<TipCategory, { label: string; emoji: string; color: string; desc: string }> = {
-  mandatory: { label: '필수',     emoji: '🔴', color: 'var(--pink-600)', desc: '팁 사실상 의무 — 안 주면 큰 결례' },
-  optional:  { label: '선택',     emoji: '🟡', color: 'var(--amber-600)', desc: '주는 것이 매너지만 강제 X' },
-  rare:      { label: '거의 없음', emoji: '🟢', color: 'var(--teal-600)', desc: '일부만 — 굳이 안 줘도 OK' },
-  no:        { label: '주면 X',   emoji: '⚫', color: '#9B9B9B', desc: '🚫 팁 문화 없음, 무례할 수 있음' },
+export const CATEGORY_META: Record<TipCategory, { label: string; color: string; desc: string }> = {
+  mandatory: { label: '필수',     color: 'var(--pink-600)', desc: '팁 사실상 의무 — 안 주면 큰 결례' },
+  optional:  { label: '선택',     color: 'var(--amber-600)', desc: '주는 것이 매너지만 강제 X' },
+  rare:      { label: '거의 없음', color: 'var(--teal-600)', desc: '일부만 — 굳이 안 줘도 OK' },
+  no:        { label: '주면 X',   color: '#9B9B9B', desc: '팁 문화 없음, 무례할 수 있음' },
 }
 
 /* ─────────────────────────────────────────────
    만족도
    ───────────────────────────────────────────── */
 
-export const SATISFACTIONS: { id: Satisfaction; label: string; emoji: string }[] = [
-  { id: 'normal', label: '보통',     emoji: '😐' },
-  { id: 'good',   label: '좋음',     emoji: '😊' },
-  { id: 'great',  label: '매우 좋음', emoji: '🤩' },
+export const SATISFACTIONS: { id: Satisfaction; label: string; }[] = [
+  { id: 'normal', label: '보통' },
+  { id: 'good',   label: '좋음' },
+  { id: 'great',  label: '매우 좋음' },
 ]
 
 /* ─────────────────────────────────────────────
@@ -423,7 +421,6 @@ export interface ScenarioItem {
 
 export interface Scenario {
   id: string
-  emoji: string
   title: string
   desc: string
   days: number
@@ -436,7 +433,6 @@ export interface Scenario {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'us_honey',
-    emoji: '🥂',
     title: '미국 신혼여행 (7일)',
     desc: '뉴욕·라스베가스 일정. 식당·우버·호텔 중심.',
     days: 7,
@@ -450,7 +446,6 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'sea_golf',
-    emoji: '⛳',
     title: '동남아 골프투어 (필리핀, 4일)',
     desc: '클락·세부 골프 + 마사지·식당.',
     days: 4,
@@ -464,7 +459,6 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'cruise',
-    emoji: '🚢',
     title: '크루즈 (7박)',
     desc: '카리브해·지중해 크루즈. 1인 $15~20/일 자동 gratuity가 핵심 (객실·다이닝·바 직원 포함).',
     days: 7,
@@ -474,7 +468,6 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'us_biz',
-    emoji: '💼',
     title: '미국 출장 (7일)',
     desc: '실리콘밸리·뉴욕 출장. 호텔·식당·우버.',
     days: 7,
@@ -487,7 +480,6 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'bali',
-    emoji: '🏝️',
     title: '발리 풀빌라 (5일)',
     desc: '우붓·꾸따 풀빌라 + 마사지·로컬 식당.',
     days: 5,
@@ -501,9 +493,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'jp_family',
-    emoji: '👨‍👩‍👧‍👦',
     title: '일본 가족여행 (5일)',
-    desc: '🚫 팁 X — 답례·심부름값(心付け)으로 대체.',
+    desc: '팁 X — 답례·심부름값(心付け)으로 대체.',
     days: 5,
     defaultPeople: 4,
     items: [

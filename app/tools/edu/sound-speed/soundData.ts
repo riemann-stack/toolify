@@ -59,18 +59,18 @@ export const THUNDER_WARNING = '천둥이 들리면 거리와 무관하게 낙�
 // 데이터
 // ─────────────────────────────────────────────
 export const COMMON_DISTANCES = [
-  { name: '교실 길이',    m: 10,         emoji: '🏫', meta: '10m' },
-  { name: '100m 달리기',  m: 100,        emoji: '🏃', meta: '100m' },
-  { name: '축구장 가로',  m: 105,        emoji: '⚽', meta: '105m' },
-  { name: '63빌딩 높이',  m: 250,        emoji: '🏢', meta: '250m' },
-  { name: '에펠탑 높이',  m: 330,        emoji: '🗼', meta: '330m' },
-  { name: '롯데월드타워', m: 555,        emoji: '🏗️', meta: '555m' },
-  { name: '한강대교 길이', m: 1_005,     emoji: '🌉', meta: '1km' },
-  { name: '한라산 높이',  m: 1_947,      emoji: '⛰️', meta: '1.95km' },
-  { name: '5km 마라톤',   m: 5_000,      emoji: '🏃‍♂️', meta: '5km' },
-  { name: '서울→부산',    m: 325_000,    emoji: '🚄', meta: '325km' },
-  { name: '한반도 남북',  m: 1_100_000,  emoji: '🗺️', meta: '1,100km' },
-  { name: '지구 둘레',    m: 40_075_000, emoji: '🌍', meta: '40,075km' },
+  { name: '교실 길이',    m: 10,         meta: '10m' },
+  { name: '100m 달리기',  m: 100,        meta: '100m' },
+  { name: '축구장 가로',  m: 105,        meta: '105m' },
+  { name: '63빌딩 높이',  m: 250,        meta: '250m' },
+  { name: '에펠탑 높이',  m: 330,        meta: '330m' },
+  { name: '롯데월드타워', m: 555,        meta: '555m' },
+  { name: '한강대교 길이', m: 1_005,     meta: '1km' },
+  { name: '한라산 높이',  m: 1_947,      meta: '1.95km' },
+  { name: '5km 마라톤',   m: 5_000,      meta: '5km' },
+  { name: '서울→부산',    m: 325_000,    meta: '325km' },
+  { name: '한반도 남북',  m: 1_100_000,  meta: '1,100km' },
+  { name: '지구 둘레',    m: 40_075_000, meta: '40,075km' },
 ]
 
 /** 거리 슬라이더(로그 스케일) 상한 — 지구 둘레(4.0075×10⁷m)까지.
@@ -84,15 +84,15 @@ export const DIST_MAX_M = 40_075_000
        그 행의 마하가 1.00이 아니게 돼(−20°C에서 1.08) 이름과 값이 모순된다. 클라이언트가
        현재 온도의 음속으로 동적 삽입한다. */
 export const VEHICLE_SPEEDS = [
-  { name: '🚶 걸음',          kmh: 5,    isSuperSonic: false, officialMach: null as number | null },
-  { name: '🚗 자동차 (시내)', kmh: 60,   isSuperSonic: false, officialMach: null },
-  { name: '🛣️ 자동차 (고속)', kmh: 100,  isSuperSonic: false, officialMach: null },
-  { name: '🚄 KTX',           kmh: 305,  isSuperSonic: false, officialMach: null },
-  { name: '✈️ 여객기 (순항)',  kmh: 900,  isSuperSonic: false, officialMach: 0.85 },
-  { name: '🛩️ F-16 (최고)',    kmh: 2120, isSuperSonic: true, officialMach: 2.0 },
+  { name: '걸음',          kmh: 5,    isSuperSonic: false, officialMach: null as number | null },
+  { name: '자동차 (시내)', kmh: 60,   isSuperSonic: false, officialMach: null },
+  { name: '자동차 (고속)', kmh: 100,  isSuperSonic: false, officialMach: null },
+  { name: 'KTX',           kmh: 305,  isSuperSonic: false, officialMach: null },
+  { name: '여객기 (순항)',  kmh: 900,  isSuperSonic: false, officialMach: 0.85 },
+  { name: 'F-16 (최고)',    kmh: 2120, isSuperSonic: true, officialMach: 2.0 },
   /* ⚠️ 예전 3,000km/h는 옆 열 '공인 마하 2.5'(고고도 295m/s 기준 ≈2,655km/h)와 맞지 않았다 */
-  { name: '🛩️ F-15 (최고)',    kmh: 2655, isSuperSonic: true, officialMach: 2.5 },
-  { name: '🛸 SR-71 (최고)',   kmh: 3530, isSuperSonic: true, officialMach: 3.3 },
+  { name: 'F-15 (최고)',    kmh: 2655, isSuperSonic: true, officialMach: 2.5 },
+  { name: 'SR-71 (최고)',   kmh: 3530, isSuperSonic: true, officialMach: 3.3 },
 ]
 /** 마하 표에서 음속 행을 끼울 위치(여객기 다음) */
 export const MACH_ROW_INDEX = 5

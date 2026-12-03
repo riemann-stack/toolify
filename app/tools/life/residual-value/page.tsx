@@ -72,12 +72,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/life/customs', icon: '📦', name: '관부가세 계산기', desc: '직구 세금·면세 한도' },
-  { href: '/tools/life/unit-price', icon: '🏷️', name: '단가 비교 계산기', desc: '실질 단가 비교' },
-  { href: '/tools/life/laundry-dry', icon: '🧺', name: '빨래 건조 시간', desc: '소재별 건조 조합' },
-  { href: '/tools/interior/dehumidifier', icon: '💧', name: '제습기 용량 계산기', desc: '평수별 제습 용량' },
-  { href: '/tools/finance/severance', icon: '💼', name: '퇴직금 계산기', desc: '근속·평균임금 산정' },
-  { href: '/tools/life/gift-money', icon: '🧧', name: '축의금 계산기', desc: '관계별 적정 금액' },
+  { href: '/tools/life/customs', name: '관부가세 계산기', desc: '직구 세금·면세 한도' },
+  { href: '/tools/life/unit-price', name: '단가 비교 계산기', desc: '실질 단가 비교' },
+  { href: '/tools/life/laundry-dry', name: '빨래 건조 시간', desc: '소재별 건조 조합' },
+  { href: '/tools/interior/dehumidifier', name: '제습기 용량 계산기', desc: '평수별 제습 용량' },
+  { href: '/tools/finance/severance', name: '퇴직금 계산기', desc: '근속·평균임금 산정' },
+  { href: '/tools/life/gift-money', name: '축의금 계산기', desc: '관계별 적정 금액' },
 ]
 
 export default function ResidualValuePage() {
@@ -253,7 +253,6 @@ export default function ResidualValuePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

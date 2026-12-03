@@ -319,7 +319,7 @@ export default function NumberBaseClient() {
               style={{ resize: 'none', minHeight: 'unset', height: 'auto', padding: '12px 16px', fontSize: 18 }}
             />
             {!isInputValid && (
-              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 6 }}>⚠️ {fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
+              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 6 }}>{fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
             )}
 
             <div className={s.subActionRow} style={{ marginTop: 10 }}>
@@ -530,7 +530,7 @@ export default function NumberBaseClient() {
               placeholder="-1"
             />
             {tcParse && 'error' in tcParse && (
-              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 8 }}>⚠️ {tcParse.error}</p>
+              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 8 }}>{tcParse.error}</p>
             )}
             {tcParse && !('error' in tcParse) && (
               <div className="tableScroll" style={{ marginTop: 12 }}>
@@ -557,7 +557,7 @@ export default function NumberBaseClient() {
               ))}
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-              💡 {op}: {OP_DESCRIPTION[op]}
+              {op}: {OP_DESCRIPTION[op]}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
@@ -706,7 +706,7 @@ export default function NumberBaseClient() {
               ))}
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-              💡 자주 쓰는 코드: 32(공백) · 48~57(0~9) · 65~90(A~Z) · 97~122(a~z) · 10(LF) · 13(CR) · 9(TAB)
+              자주 쓰는 코드: 32(공백) · 48~57(0~9) · 65~90(A~Z) · 97~122(a~z) · 10(LF) · 13(CR) · 9(TAB)
             </p>
           </div>
         </>

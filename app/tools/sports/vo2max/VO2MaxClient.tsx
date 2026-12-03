@@ -168,12 +168,11 @@ export default function VO2MaxClient() {
               className={`${s.methodBtn} ${methodId === m.id ? s.methodActive : ''}`}
               onClick={() => setMethodId(m.id)}
             >
-              <span className={s.methodEmoji}>{m.emoji}</span>
               <div className={s.methodBody}>
                 <div className={s.methodName}>{m.name}</div>
                 <div className={s.methodDesc}>{m.desc}</div>
                 <div className={s.methodMeta}>
-                  <span>⏱️ {m.duration}</span>
+                  <span>{m.duration}</span>
                   <span className={`${s.methodDiff} ${s[`diff_${m.difficulty}`]}`}>
                     {m.difficulty === 'easy' ? '쉬움' : m.difficulty === 'medium' ? '보통' : '어려움'}
                   </span>
@@ -187,14 +186,14 @@ export default function VO2MaxClient() {
 
       {/* ── 3. 방법별 입력 ── */}
       <div className={s.card}>
-        <div className={s.cardLabel}>{currentMethod.emoji} {currentMethod.name} — 측정값 입력</div>
+        <div className={s.cardLabel}>{currentMethod.name} — 측정값 입력</div>
 
         {methodId === 'cooper' && (
           <div className={s.singleField}>
             <label>12분 동안 달린 거리</label>
             <NumInput value={cooperDistM} onChange={setCooperDistM} min={500} max={5000} step={50} unit="m" ariaLabel="12분 동안 달린 거리" />
             <p className={s.fieldHint}>
-              💡 트랙 400m 기준 6바퀴 = 2,400m. 일반 성인 평균 2,100~2,400m.
+              트랙 400m 기준 6바퀴 = 2,400m. 일반 성인 평균 2,100~2,400m.
             </p>
           </div>
         )}
@@ -207,7 +206,7 @@ export default function VO2MaxClient() {
               <NumInput value={mile15Sec} onChange={setMile15Sec} min={0} max={59} step={1} unit="초" ariaLabel="1.5마일 완주 초" />
             </div>
             <p className={s.fieldHint}>
-              💡 미군 표준: 남성 14분·여성 17분. 일반 성인 13~18분.
+              미군 표준: 남성 14분·여성 17분. 일반 성인 13~18분.
             </p>
           </div>
         )}
@@ -226,7 +225,7 @@ export default function VO2MaxClient() {
               <NumInput value={rockportHR} onChange={setRockportHR} min={80} max={200} step={1} unit="bpm" ariaLabel="도착 직후 심박수" />
             </div>
             <p className={s.fieldHint}>
-              💡 측정 직후 손목·목 동맥에서 15초 카운트 × 4. 일반 도착 직후 HR: 120~170 bpm.
+              측정 직후 손목·목 동맥에서 15초 카운트 × 4. 일반 도착 직후 HR: 120~170 bpm.
             </p>
           </>
         )}
@@ -236,7 +235,7 @@ export default function VO2MaxClient() {
             <label>스텝 종료 5초 후 ~ 20초 측정 심박수</label>
             <NumInput value={queensHR} onChange={setQueensHR} min={100} max={200} step={1} unit="bpm" ariaLabel="스텝 종료 후 심박수" />
             <p className={s.fieldHint}>
-              💡 41cm 높이 스텝 박스(또는 의자). 남성 24회/분, 여성 22회/분, 3분간 일정 박자.
+              41cm 높이 스텝 박스(또는 의자). 남성 24회/분, 여성 22회/분, 3분간 일정 박자.
               종료 직후 5초 쉬고 15초 동안 심박 카운트 × 4.
             </p>
           </div>
@@ -277,7 +276,7 @@ export default function VO2MaxClient() {
             />
 
             <p className={s.fieldHint}>
-              💡 NTNU(노르웨이과학기술대) 연구 — 운동 없이도 일상 데이터로 추정.
+              NTNU(노르웨이과학기술대) 연구 — 운동 없이도 일상 데이터로 추정.
               허리둘레는 평형호흡 끝 배꼽 위 측정.
             </p>
           </>
@@ -288,9 +287,9 @@ export default function VO2MaxClient() {
             <label>안정시 심박수 (아침 기상 직후)</label>
             <NumInput value={hrRest} onChange={setHrRest} min={40} max={120} step={1} unit="bpm" ariaLabel="안정시 심박수" />
             <p className={s.fieldHint}>
-              💡 아침에 눈 뜬 뒤 일어나기 전 1분간 측정. 일반인 60~80, 운동인 50~60, 엘리트 35~50.
+              아침에 눈 뜬 뒤 일어나기 전 1분간 측정. 일반인 60~80, 운동인 50~60, 엘리트 35~50.
               <br />
-              ⚠️ 가장 간단하지만 <strong>정확도는 낮음</strong> — 참고용으로만 활용.
+              가장 간단하지만 <strong>정확도는 낮음</strong> — 참고용으로만 활용.
             </p>
           </div>
         )}
@@ -313,7 +312,7 @@ export default function VO2MaxClient() {
             </div>
           )}
           <div className={s.heroMethod}>
-            {currentMethod.emoji} {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
+            {currentMethod.name} · {age}세 {sex === 'male' ? '남성' : '여성'}
           </div>
         </div>
       </ResultBand>
@@ -386,7 +385,7 @@ export default function VO2MaxClient() {
             </div>
           </div>
           <p className={s.fieldHint}>
-            ⚠️ Daniels VDOT 공식 기반 추정 — 실제 페이스는 훈련량·환경·전략에 따라 달라집니다.
+            Daniels VDOT 공식 기반 추정 — 실제 페이스는 훈련량·환경·전략에 따라 달라집니다.
             실제 레이스 기록 기반 정밀 예측(3공식 평균·환경/연령 보정·목표 역산)은{' '}
             <Link href="/tools/sports/race-predictor" style={{ color: 'var(--accent)' }}>마라톤 기록 계산기</Link>에서 확인하세요.
           </p>
@@ -427,7 +426,7 @@ export default function VO2MaxClient() {
             <div key={i} className={s.improveCard}>
               <div className={s.improveTitle}>{t.title}</div>
               <p className={s.improveDesc}>{t.desc}</p>
-              <div className={s.improveWeeks}>📈 {t.weeks}</div>
+              <div className={s.improveWeeks}>{t.weeks}</div>
             </div>
           ))}
         </div>

@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
 const FAQ_LD = [
               {
                 q: 'D-day 데이터는 어디에 저장되나요?',
-                a: '사용자 브라우저의 <strong>localStorage</strong>에 저장됩니다. 회원가입·로그인 불필요, 빠른 접근, 사생활 보호(서버 저장 X). 다만 같은 브라우저·기기에서만 접근 가능하며 캐시 삭제·시크릿 모드 시 사라집니다. 다른 기기 사용 시 [📥 백업 다운로드] 기능으로 JSON 파일을 저장하시기 바랍니다.',
+                a: '사용자 브라우저의 <strong>localStorage</strong>에 저장됩니다. 회원가입·로그인 불필요, 빠른 접근, 사생활 보호(서버 저장 X). 다만 같은 브라우저·기기에서만 접근 가능하며 캐시 삭제·시크릿 모드 시 사라집니다. 다른 기기 사용 시 [백업 다운로드] 기능으로 JSON 파일을 저장하시기 바랍니다.',
               },
               {
                 q: '영업일 계산은 어떤 공휴일이 반영되나요?',
@@ -365,15 +365,14 @@ export default function DdayPage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
             {[
-              { href: '/tools/date/age',             icon: '🎂', name: '나이 계산기',           desc: '생일까지 D-day, 인생 통계' },
-              { href: '/tools/edu/review-interval',  icon: '📚', name: '복습 간격 계산기',      desc: '시험 D-day와 복습 시너지' },
-              { href: '/tools/date/military',        icon: '🎖️', name: '군대 전역일 계산기',   desc: '입대일·전역일·복무율' },
-              { href: '/tools/date/lunar',           icon: '🌙', name: '음양력 변환기',         desc: '띠·세시풍속' },
-              { href: '/tools/date/jet-lag',         icon: '✈️', name: '시차 계산기',           desc: '도시 간 시차·도착 시간' },
-              { href: '/tools/date/holiday-bridge',  icon: '🏖️', name: '징검다리 연휴 플래너',  desc: '공휴일 사이 연차 배치 추천' },
+              { href: '/tools/date/age',             name: '나이 계산기',           desc: '생일까지 D-day, 인생 통계' },
+              { href: '/tools/edu/review-interval',  name: '복습 간격 계산기',      desc: '시험 D-day와 복습 시너지' },
+              { href: '/tools/date/military',        name: '군대 전역일 계산기',   desc: '입대일·전역일·복무율' },
+              { href: '/tools/date/lunar',           name: '음양력 변환기',         desc: '띠·세시풍속' },
+              { href: '/tools/date/jet-lag',         name: '시차 계산기',           desc: '도시 간 시차·도착 시간' },
+              { href: '/tools/date/holiday-bridge',  name: '징검다리 연휴 플래너',  desc: '공휴일 사이 연차 배치 추천' },
             ].map((tool, i) => (
-              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-                <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+              <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                   <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

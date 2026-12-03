@@ -331,7 +331,7 @@ export default function PaintMixClient() {
               <span>0.5×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
             </div>
             <p className={s.hint}>
-              💡 푸드컬러 젤·진한 잉크는 <strong>0.5×</strong>(절반만 사용), 흐린 수채화는 <strong>1.5×~2×</strong>로 보정.
+              푸드컬러 젤·진한 잉크는 <strong>0.5×</strong>(절반만 사용), 흐린 수채화는 <strong>1.5×~2×</strong>로 보정.
               배수는 모든 색에 동일하게 적용되므로 <strong>혼합 비율과 결과 색은 바뀌지 않고 전체 사용량만</strong> 늘거나 줍니다.
             </p>
           </div>
@@ -422,12 +422,12 @@ export default function PaintMixClient() {
                   className={`${s.paletteBtn} ${matchPalette === p.id ? s.paletteBtnActive : ''}`}
                   onClick={() => { setMatchPalette(p.id); setMatchResult(null) }}
                 >
-                  {p.emoji} {p.name}
+                  {p.name}
                 </button>
               ))}
             </div>
             <p className={s.hint}>
-              💡 팔레트가 클수록 매칭이 정확해지지만 계산이 잠시 걸릴 수 있습니다. 매칭은 물감(Subtractive) 모델 기준입니다.
+              팔레트가 클수록 매칭이 정확해지지만 계산이 잠시 걸릴 수 있습니다. 매칭은 물감(Subtractive) 모델 기준입니다.
             </p>
             <button
               type="button"
@@ -496,12 +496,12 @@ export default function PaintMixClient() {
 
                 {matchPalette === 'ink' && (
                   <p className={s.hint}>
-                    ⚠️ 잉크 매칭은 <strong>색 시뮬레이션 전용</strong>입니다. 추천 조합에 서로 다른 브랜드·베이스가 섞일 수 있는데,
+                    잉크 매칭은 <strong>색 시뮬레이션 전용</strong>입니다. 추천 조합에 서로 다른 브랜드·베이스가 섞일 수 있는데,
                     실제 만년필 잉크는 브랜드·베이스가 다르면 침전·막힘 위험이 있어 실혼합은 권장하지 않습니다 (아래 FAQ 참고).
                   </p>
                 )}
                 {matchResult.colors.length >= 3 && whiteAdd > 0 && blackAdd > 0 && (
-                  <p className={s.hint}>⚠️ 탭 1은 최대 4색이라 흰색·검정 중 양이 큰 쪽만 적용됩니다.</p>
+                  <p className={s.hint}>탭 1은 최대 4색이라 흰색·검정 중 양이 큰 쪽만 적용됩니다.</p>
                 )}
                 <button type="button" className={s.primaryBtn} onClick={applyMatchToTab1}>
                   탭 1에 적용 (물감 모델 기준)
@@ -554,7 +554,7 @@ export default function PaintMixClient() {
               </div>
             </div>
             <p className={s.hint}>
-              💡 <strong>보색 혼합 → 무채색</strong>: 빨강+초록 = 갈색~회색, 파랑+주황 = 회색~갈색.
+              <strong>보색 혼합 → 무채색</strong>: 빨강+초록 = 갈색~회색, 파랑+주황 = 회색~갈색.
               피해야 할 조합처럼 보이지만, <strong>그림자·중성색</strong>을 만드는 가장 자연스러운 방법입니다.
             </p>
           </div>
@@ -573,7 +573,7 @@ export default function PaintMixClient() {
                 return (
                   <button key={i} type="button" className={s.recipeCard} onClick={() => applyRecipe(r)}>
                     <div className={s.recipePreview} style={{ background: preview }} />
-                    <p className={s.recipeCardName}>{r.emoji} {r.name}</p>
+                    <p className={s.recipeCardName}>{r.name}</p>
                     <p className={s.recipeCardMix}>
                       {r.mix.map((m) => `${m[0]} ${m[1]}`).join(' + ')}
                     </p>
@@ -590,7 +590,7 @@ export default function PaintMixClient() {
             <div className={s.fieldList}>
               {FIELD_GUIDES.map((f) => (
                 <div key={f.id} className={s.fieldCard}>
-                  <p className={s.fieldName}>{f.emoji} <strong>{f.name}</strong></p>
+                  <p className={s.fieldName}><strong>{f.name}</strong></p>
                   <p className={s.fieldRec}><strong>추천 색 세트:</strong> {f.recommended}</p>
                   <p className={s.fieldTip}>{f.tip}</p>
                 </div>
@@ -656,7 +656,7 @@ function SlotEditor({
 
       {canRemove && (
         <button type="button" className={s.iconBtn} onClick={onRemove} aria-label={`색 ${index + 1} 삭제`}>
-          🗑️
+          삭제
         </button>
       )}
     </div>
@@ -749,17 +749,17 @@ function PresetSelect({ onPick }: { onPick: (hex: string) => void }) {
       }}
       className={s.presetSelect}
     >
-      <option value="">📋 프리셋</option>
-      <optgroup label="🎒 학교 12색">
+      <option value="">프리셋</option>
+      <optgroup label="학교 12색">
         {SCHOOL_12.map((c) => <option key={c.hex} value={c.hex}>{c.name}</option>)}
       </optgroup>
-      <optgroup label="🎨 전문가 24색">
+      <optgroup label="전문가 24색">
         {PRO_24.map((c) => <option key={c.hex} value={c.hex}>{c.name}</option>)}
       </optgroup>
-      <optgroup label="✒️ 만년필 잉크">
+      <optgroup label="만년필 잉크">
         {INK_BRANDS.map((c) => <option key={c.hex} value={c.hex}>{c.name}</option>)}
       </optgroup>
-      <optgroup label="🧁 푸드컬러">
+      <optgroup label="푸드컬러">
         {FOOD_COLORS.map((c) => <option key={c.hex} value={c.hex}>{c.name}</option>)}
       </optgroup>
     </select>

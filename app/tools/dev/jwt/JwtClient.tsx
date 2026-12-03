@@ -296,7 +296,7 @@ export default function JwtClient() {
         background: 'color-mix(in srgb, var(--cyan-600) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent)', borderRadius: 'var(--radius-m)',
         padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.75,
       }}>
-        <strong style={{ color: 'var(--cyan-600)' }}>🔒 서명을 검증하지 않습니다.</strong> 토큰의 진위는 서버에서 비밀키로 검증해야 합니다.
+        <strong style={{ color: 'var(--cyan-600)' }}>서명을 검증하지 않습니다.</strong> 토큰의 진위는 서버에서 비밀키로 검증해야 합니다.
         입력값은 브라우저에서만 처리되어 서버로 전송되지 않습니다.
       </div>
 
@@ -402,10 +402,10 @@ export default function JwtClient() {
 function ExpBadge({ status }: { status: ExpStatus }) {
   if (status.kind === 'none') return null
   const styleMap = {
-    valid:   { bg: 'rgba(5,150,105,0.10)',  bd: 'rgba(5,150,105,0.35)',  fg: 'var(--emerald-600)', icon: '✓', title: '유효 (만료 전)' },
-    soon:    { bg: 'rgba(217,119,6,0.10)',  bd: 'rgba(217,119,6,0.40)',  fg: 'var(--amber-600)', icon: '⏳', title: '만료 임박 (5분 이내)' },
-    expired: { bg: 'rgba(220,38,38,0.10)',  bd: 'rgba(220,38,38,0.40)',  fg: 'var(--red-600)', icon: '⚠️', title: '만료됨' },
-    notyet:  { bg: 'color-mix(in srgb, var(--warning) 10%, transparent)', bd: 'color-mix(in srgb, var(--warning) 40%, transparent)', fg: 'var(--warning)', icon: '…', title: '아직 사용 전 (nbf 이전)' },
+    valid:   { bg: 'rgba(5,150,105,0.10)',  bd: 'rgba(5,150,105,0.35)',  fg: 'var(--emerald-600)', title: '유효 (만료 전)' },
+    soon:    { bg: 'rgba(217,119,6,0.10)',  bd: 'rgba(217,119,6,0.40)',  fg: 'var(--amber-600)', title: '만료 임박 (5분 이내)' },
+    expired: { bg: 'rgba(220,38,38,0.10)',  bd: 'rgba(220,38,38,0.40)',  fg: 'var(--red-600)', title: '만료됨' },
+    notyet:  { bg: 'color-mix(in srgb, var(--warning) 10%, transparent)', bd: 'color-mix(in srgb, var(--warning) 40%, transparent)', fg: 'var(--warning)', title: '아직 사용 전 (nbf 이전)' },
   } as const
   const c = styleMap[status.kind]
   let detail = ''
@@ -418,7 +418,6 @@ function ExpBadge({ status }: { status: ExpStatus }) {
       background: c.bg, border: `1px solid ${c.bd}`, borderRadius: 'var(--radius-m)',
       padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12,
     }}>
-      <span style={{ fontSize: 20 }}>{c.icon}</span>
       <div>
         <p style={{ fontSize: 15, fontWeight: 700, color: c.fg, marginBottom: 2 }}>{c.title}</p>
         <p style={{ fontSize: 14, color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>{detail}</p>
@@ -452,7 +451,7 @@ function ClaimTable({ rows, accent }: { rows: ClaimRow[]; accent: string }) {
                 {r.display}
                 {r.isTime && r.kst && (
                   <span style={{ display: 'block', marginTop: 4, color: 'var(--cyan-600)', fontSize: 14 }}>
-                    🕒 {r.kst}
+                    {r.kst}
                     {r.msHint && <span style={{ color: 'var(--amber-600)', marginLeft: 6 }}>· 13자리(밀리초 추정)</span>}
                   </span>
                 )}

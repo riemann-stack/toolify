@@ -245,9 +245,9 @@ export default function ExposureClient() {
             {/* 조리개 */}
             <div className={s.sliderBlock}>
               <div className={s.sliderHead}>
-                <span className={s.sliderLabel}>🌀 조리개 (Aperture)</span>
+                <span className={s.sliderLabel}>조리개 (Aperture)</span>
                 <span className={`${s.sliderValue} ${aptLocked ? s.locked : ''}`}>
-                  {apt.label} {aptLocked && '🔒'}
+                  {apt.label}{aptLocked && ' (고정)'}
                 </span>
               </div>
               <input
@@ -271,9 +271,9 @@ export default function ExposureClient() {
             {/* 셔터 */}
             <div className={s.sliderBlock}>
               <div className={s.sliderHead}>
-                <span className={s.sliderLabel}>⏱️ 셔터스피드 (Shutter)</span>
+                <span className={s.sliderLabel}>셔터스피드 (Shutter)</span>
                 <span className={`${s.sliderValue} ${shLocked ? s.locked : ''}`}>
-                  {sh.label} {shLocked && '🔒'}
+                  {sh.label}{shLocked && ' (고정)'}
                 </span>
               </div>
               <input
@@ -299,9 +299,9 @@ export default function ExposureClient() {
             {/* ISO */}
             <div className={s.sliderBlock}>
               <div className={s.sliderHead}>
-                <span className={s.sliderLabel}>📊 ISO 감도</span>
+                <span className={s.sliderLabel}>ISO 감도</span>
                 <span className={`${s.sliderValue} ${isoLocked ? s.locked : ''}`}>
-                  {iso.label} {isoLocked && '🔒'}
+                  {iso.label}{isoLocked && ' (고정)'}
                 </span>
               </div>
               <input
@@ -333,9 +333,9 @@ export default function ExposureClient() {
             </span>
             <div className={s.lockRow}>
               {([
-                { id: 'aperture' as const, icon: '🌀', short: '조리개', locked: aptLocked },
-                { id: 'shutter'  as const, icon: '⏱️', short: '셔터',   locked: shLocked },
-                { id: 'iso'      as const, icon: '📊', short: 'ISO',    locked: isoLocked },
+                { id: 'aperture' as const, short: '조리개', locked: aptLocked },
+                { id: 'shutter'  as const, short: '셔터',   locked: shLocked },
+                { id: 'iso'      as const, short: 'ISO',    locked: isoLocked },
               ]).map((ax) => {
                 const disabled = !ax.locked && lockCount >= 2
                 return (
@@ -346,7 +346,6 @@ export default function ExposureClient() {
                     disabled={disabled}
                     aria-pressed={ax.locked}
                   >
-                    <span className={s.lockEmoji}>{ax.locked ? '🔒' : ax.icon}</span>
                     <span className={s.lockText}>{ax.short}</span>
                   </button>
                 )
@@ -354,10 +353,10 @@ export default function ExposureClient() {
             </div>
             <p className={s.lockHint}>
               {lockCount === 0 && (
-                <>💡 <strong>자유 모드</strong> — 각 슬라이더가 EV를 그대로 바꿉니다. 한 축을 잠그면 다른 축이 자동 보정되어 같은 노출을 유지합니다.</>
+                <><strong>자유 모드</strong> — 각 슬라이더가 EV를 그대로 바꿉니다. 한 축을 잠그면 다른 축이 자동 보정되어 같은 노출을 유지합니다.</>
               )}
               {lockCount === 1 && (
-                <>🔁 <strong>등가 노출 모드</strong> — 잠긴 축은 고정. 나머지 두 축 중 하나를 움직이면 다른 하나가 자동 보정되어 같은 EV가 유지됩니다.</>
+                <><strong>등가 노출 모드</strong> — 잠긴 축은 고정. 나머지 두 축 중 하나를 움직이면 다른 하나가 자동 보정되어 같은 EV가 유지됩니다.</>
               )}
               {lockCount === 1 && compLimit && (
                 <span role="status" className={s.warnHint} style={{ display: 'block', marginTop: 6 }}>
@@ -366,7 +365,7 @@ export default function ExposureClient() {
                 </span>
               )}
               {lockCount === 2 && (
-                <>🎯 <strong>1축 자유 모드</strong> — 두 축이 고정됐으므로 남은 한 축을 움직이면 EV가 바뀝니다(노출이 달라짐).</>
+                <><strong>1축 자유 모드</strong> — 두 축이 고정됐으므로 남은 한 축을 움직이면 EV가 바뀝니다(노출이 달라짐).</>
               )}
             </p>
           </div>
@@ -408,15 +407,14 @@ export default function ExposureClient() {
                   <span className={s.previewLight} style={{ left: '80%', top: '60%', background: '#93c5fd' }} />
                   <span className={s.previewLight} style={{ left: '38%', top: '66%', background: '#86efac' }} />
                 </div>
-                <div className={s.previewSubject} style={{ filter: motionBlur > 0 ? `blur(${motionBlur}px)` : 'none' }}>🚶</div>
               </div>
               <div className={s.previewGrain} style={{ opacity: grainOpacity.toFixed(2) }} />
             </div>
             <div className={s.previewLegend}>
-              <span>☀️ 밝기 <b>{stopFromBaseline <= -0.1 ? '밝음' : stopFromBaseline >= 0.1 ? '어두움' : '적정'}</b></span>
-              <span>{dof.emoji} 심도 <b>{dof.label}</b></span>
-              <span>{blur.emoji} 흔들림 <b>{blur.label}</b></span>
-              <span>{noise.emoji} 노이즈 <b>{noise.label}</b></span>
+              <span>밝기 <b>{stopFromBaseline <= -0.1 ? '밝음' : stopFromBaseline >= 0.1 ? '어두움' : '적정'}</b></span>
+              <span>심도 <b>{dof.label}</b></span>
+              <span>흔들림 <b>{blur.label}</b></span>
+              <span>노이즈 <b>{noise.label}</b></span>
             </div>
             <p className={s.lockHint}>※ 입력값 기반 근사 시뮬레이션 — 밝기·배경 흐림(심도)·움직임 블러·노이즈를 시각화. 실제 촬영 결과와 다를 수 있습니다.</p>
           </div>
@@ -426,7 +424,7 @@ export default function ExposureClient() {
             <span className={s.cardLabel}>등가 노출 5종 (같은 밝기 다른 효과)</span>
             {lockCount > 0 && (
               <p className={s.lockHint} style={{ marginTop: 0 }}>
-                🔒 잠긴 축({[aptLocked && '조리개', shLocked && '셔터', isoLocked && 'ISO'].filter(Boolean).join('·')})을
+                잠긴 축({[aptLocked && '조리개', shLocked && '셔터', isoLocked && 'ISO'].filter(Boolean).join('·')})을
                 그대로 두는 조합만 보여 줍니다.
               </p>
             )}
@@ -444,15 +442,12 @@ export default function ExposureClient() {
                   onClick={() => { setAptIdx(eq.apertureIdx); setShIdx(eq.shutterIdx); setIsoIdx(eq.isoIdx); setCompLimit(null) }}
                 >
                   <span className={s.equivAxis}>
-                    <span className={s.equivLabel}>🌀</span>
                     <span className={s.equivVal}>{eq.apertureLabel}</span>
                   </span>
                   <span className={s.equivAxis}>
-                    <span className={s.equivLabel}>⏱️</span>
                     <span className={s.equivVal}>{eq.shutterLabel}</span>
                   </span>
                   <span className={s.equivAxis}>
-                    <span className={s.equivLabel}>📊</span>
                     <span className={s.equivVal}>{eq.isoLabel}</span>
                   </span>
                   <span className={s.equivApply}>적용 →</span>
@@ -460,7 +455,7 @@ export default function ExposureClient() {
               ))}
             </div>
             <p className={s.lockHint}>
-              💡 같은 EV이지만 효과가 다릅니다. 조리개 ↓ = 보케 ↑ / 셔터 ↑ = 동작 정지 / ISO ↑ = 노이즈
+              같은 EV이지만 효과가 다릅니다. 조리개 ↓ = 보케 ↑ / 셔터 ↑ = 동작 정지 / ISO ↑ = 노이즈
             </p>
           </div>
         </>
@@ -480,7 +475,7 @@ export default function ExposureClient() {
               <span className={s.evBadge}>EV {fmt(ev, 1)}</span>
             </div>
             <p className={s.lockHint}>
-              ⚠️ 노출 환산 탭에서 설정한 값을 사용합니다. ND 적용 시 셔터스피드만 변경됩니다.
+              노출 환산 탭에서 설정한 값을 사용합니다. ND 적용 시 셔터스피드만 변경됩니다.
             </p>
           </div>
 
@@ -521,7 +516,7 @@ export default function ExposureClient() {
                 </button>
               ))}
             </div>
-            <p className={s.lockHint}>💡 두 ND 필터를 같이 끼우면 차단량이 곱해져 stop이 합산됩니다 (ND8 3 + ND64 6 = 9 stop).</p>
+            <p className={s.lockHint}>두 ND 필터를 같이 끼우면 차단량이 곱해져 stop이 합산됩니다 (ND8 3 + ND64 6 = 9 stop).</p>
           </div>
 
           <ResultBand>
@@ -573,7 +568,6 @@ export default function ExposureClient() {
               {SCENES.map((sc) => (
                 <button type="button" key={sc.id} className={s.sceneCard} onClick={() => { applyScene(sc); setTab('expo') }}>
                   <div className={s.sceneHead}>
-                    <span className={s.sceneEmoji}>{sc.emoji}</span>
                     <div>
                       <p className={s.sceneLabel}>{sc.label}</p>
                       <p className={s.sceneDesc}>{sc.desc}</p>
@@ -592,7 +586,7 @@ export default function ExposureClient() {
                 </button>
               ))}
             </div>
-            <p className={s.lockHint}>💡 카드를 클릭하면 노출 환산 탭에 자동 적용됩니다.</p>
+            <p className={s.lockHint}>카드를 클릭하면 노출 환산 탭에 자동 적용됩니다.</p>
           </div>
 
           {/* 별 사진 500 룰 */}
@@ -623,10 +617,10 @@ export default function ExposureClient() {
                 이 시간을 넘으면 별이 점이 아니라 짧은 선으로 늘어납니다.
               </p>
               <p className={s.lockHint}>
-                ⚠️ 500 룰은 필름 시대 착란원 기준이라 최근 고화소 센서에서는 <strong>대체로 길게 나옵니다</strong> —
+                500 룰은 필름 시대 착란원 기준이라 최근 고화소 센서에서는 <strong>대체로 길게 나옵니다</strong> —
                 구현사인 PhotoPills도 &ldquo;노출 시간을 너무 크게 준다&rdquo;고 밝힙니다. 확대해서 별이 늘어나 보이면 300 룰(300÷환산 초점거리)이나 NPF 룰을 쓰세요.
                 {crop === 'inch1' && (
-                  <><br />⚠️ 이 계열 간이 룰은 <strong>풀프레임·APS-C·M4/3 기준</strong>으로 만들어졌습니다. 1형(1인치) 이하 소형 센서에는 적용 근거가 없습니다.</>
+                  <><br />이 계열 간이 룰은 <strong>풀프레임·APS-C·M4/3 기준</strong>으로 만들어졌습니다. 1형(1인치) 이하 소형 센서에는 적용 근거가 없습니다.</>
                 )}
               </p>
             </div>
@@ -654,7 +648,7 @@ export default function ExposureClient() {
               </tbody>
             </table></div>
             <p className={s.lockHint}>
-              ⚠️ 셔터를 더 빠르게 하면 동작이 끊어보이고, 더 느리게 하면 흐름이 과해집니다. 자연스러운 영상은 180° 룰이 표준.
+              셔터를 더 빠르게 하면 동작이 끊어보이고, 더 느리게 하면 흐름이 과해집니다. 자연스러운 영상은 180° 룰이 표준.
             </p>
           </div>
         </>
@@ -678,9 +672,8 @@ export default function ExposureClient() {
           {/* 심도 (조리개) */}
           <div className={s.tradeCard}>
             <div className={s.tradeHead}>
-              <span className={s.tradeIcon}>{dof.emoji}</span>
               <div>
-                <p className={s.tradeAxis}>🌀 조리개 → 심도 (Depth of Field)</p>
+                <p className={s.tradeAxis}>조리개 → 심도 (Depth of Field)</p>
                 <p className={s.tradeLabel}>{dof.label}</p>
               </div>
             </div>
@@ -695,9 +688,8 @@ export default function ExposureClient() {
           {/* 흔들림 (셔터) */}
           <div className={s.tradeCard}>
             <div className={s.tradeHead}>
-              <span className={s.tradeIcon}>{blur.emoji}</span>
               <div>
-                <p className={s.tradeAxis}>⏱️ 셔터 → 흔들림 위험 (Motion Blur)</p>
+                <p className={s.tradeAxis}>셔터 → 흔들림 위험 (Motion Blur)</p>
                 <p className={s.tradeLabel}>{blur.label}{blur.tripod && ' · 삼각대 권장'}</p>
               </div>
             </div>
@@ -706,7 +698,7 @@ export default function ExposureClient() {
             <p className={s.tradeDesc}>{blur.desc}</p>
             <div className={s.handheldBox} role="status">
               <p className={s.tradeNote} style={{ margin: 0 }}>
-                📐 안전 셔터 룰 <strong>1 / (초점거리 × 크롭 팩터)</strong> 기준 —
+                안전 셔터 룰 <strong>1 / (초점거리 × 크롭 팩터)</strong> 기준 —
                 {' '}{focalLength}mm × {getCrop(crop).factor} = 환산 <strong>{handheld.equivalentFocal.toFixed(0)}mm</strong>,
                 {' '}필요 셔터 <strong>{fmtShutter(handheld.requiredShutter)}</strong> 이상
               </p>
@@ -741,16 +733,15 @@ export default function ExposureClient() {
           {/* 노이즈 (ISO) */}
           <div className={s.tradeCard}>
             <div className={s.tradeHead}>
-              <span className={s.tradeIcon}>{noise.emoji}</span>
               <div>
-                <p className={s.tradeAxis}>📊 ISO → 노이즈 (Noise / Grain)</p>
+                <p className={s.tradeAxis}>ISO → 노이즈 (Noise / Grain)</p>
                 <p className={s.tradeLabel}>{noise.label}</p>
               </div>
             </div>
             <RatingBar level={noise.level} max={5} color="var(--cat-date)" />
             <p className={s.tradeDesc}>{noise.desc}</p>
             <p className={s.tradeNote}>
-              💡 최신 풀프레임 카메라(2020~)는 ISO 6400~12800까지 실용 가능.
+              최신 풀프레임 카메라(2020~)는 ISO 6400~12800까지 실용 가능.
               크롭/스마트폰은 ISO 1600 이상 노이즈 큼. 노이즈 제거 소프트웨어(Topaz, DxO)로 보정 가능.
             </p>
           </div>
@@ -769,19 +760,19 @@ export default function ExposureClient() {
               </thead>
               <tbody>
                 <tr>
-                  <td>🌀 <strong>조리개</strong></td>
+                  <td><strong>조리개</strong></td>
                   <td>f 수 ↓ — f/1.4 (열림)</td>
                   <td>f 수 ↑ — f/22 (닫힘)</td>
                   <td>열기 → 심도 ↓ · 닫기 → 회절 흐림</td>
                 </tr>
                 <tr>
-                  <td>⏱️ <strong>셔터</strong></td>
+                  <td><strong>셔터</strong></td>
                   <td>시간 ↑ — 30s (느림)</td>
                   <td>시간 ↓ — 1/8000 (빠름)</td>
                   <td>느림 → 흔들림 · 빠름 → 광량 부족</td>
                 </tr>
                 <tr>
-                  <td>📊 <strong>ISO</strong></td>
+                  <td><strong>ISO</strong></td>
                   <td>감도 ↑ — ISO 51200</td>
                   <td>감도 ↓ — ISO 50</td>
                   <td>높음 → 노이즈 · 낮음 → 광량 부족</td>

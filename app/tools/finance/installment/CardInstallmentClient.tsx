@@ -269,9 +269,9 @@ export default function CardInstallmentClient() {
         `[일시불 vs 할부 비교]`,
         `구매금액: ${fmtKRW(cmpCalc.amt)}`,
         ``,
-        `🟢 일시불 (${pctIn(cmpDiscount, 30)}% 할인): ${fmtKRW(cmpCalc.cash)}`,
-        `🟡 무이자 ${cmpFreeMonths}개월: ${fmtKRW(cmpCalc.free.total)} (월 ${fmtKRW(cmpCalc.free.monthlyPayment)})`,
-        `🔴 유이자 ${cmpPaidMonths}개월 (${pctIn(cmpRate, 30)}%): ${fmtKRW(cmpCalc.paid.total)} (1회차 ${fmtKRW(cmpCalc.paid.monthlyPayment)})`,
+        `일시불 (${pctIn(cmpDiscount, 30)}% 할인): ${fmtKRW(cmpCalc.cash)}`,
+        `무이자 ${cmpFreeMonths}개월: ${fmtKRW(cmpCalc.free.total)} (월 ${fmtKRW(cmpCalc.free.monthlyPayment)})`,
+        `유이자 ${cmpPaidMonths}개월 (${pctIn(cmpRate, 30)}%): ${fmtKRW(cmpCalc.paid.total)} (1회차 ${fmtKRW(cmpCalc.paid.monthlyPayment)})`,
         ``,
         `해석: ${cmpInterpretation.text}`,
         ``,
@@ -461,7 +461,7 @@ export default function CardInstallmentClient() {
                 onClick={() => setInstallType('free')}
                 type="button"
               >
-                <span>🟢 무이자</span>
+                <span>무이자</span>
                 <span className={s.typeBadge}>0% 이자</span>
               </button>
               <button
@@ -470,7 +470,7 @@ export default function CardInstallmentClient() {
                 onClick={() => setInstallType('partial')}
                 type="button"
               >
-                <span>🟡 부분무이자</span>
+                <span>부분무이자</span>
                 <span className={s.typeBadge}>일부 무이자</span>
               </button>
               <button
@@ -479,7 +479,7 @@ export default function CardInstallmentClient() {
                 onClick={() => setInstallType('paid')}
                 type="button"
               >
-                <span>🔴 유이자</span>
+                <span>유이자</span>
                 <span className={s.typeBadge}>이자 발생</span>
               </button>
             </div>
@@ -747,7 +747,7 @@ export default function CardInstallmentClient() {
           {parseComma(cmpAmount) > 0 && (
             <div className={s.compare3Grid}>
               <div className={`${s.compareCard} ${s.cmpCash}`}>
-                <p className={s.compareTitle}>🟢 시나리오 1</p>
+                <p className={s.compareTitle}>시나리오 1</p>
                 <p className={s.compareScenarioName}>일시불 + 할인</p>
                 <p className={s.compareTotalLabel}>실결제액 ({pctIn(cmpDiscount, 30)}% 할인)</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.cash)}</p>
@@ -758,7 +758,7 @@ export default function CardInstallmentClient() {
                 </div>
               </div>
               <div className={`${s.compareCard} ${s.cmpFree}`}>
-                <p className={s.compareTitle}>🟡 시나리오 2</p>
+                <p className={s.compareTitle}>시나리오 2</p>
                 <p className={s.compareScenarioName}>무이자 {cmpFreeMonths}개월</p>
                 <p className={s.compareTotalLabel}>실결제액</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.amt)}</p>
@@ -769,7 +769,7 @@ export default function CardInstallmentClient() {
                 </div>
               </div>
               <div className={`${s.compareCard} ${s.cmpPaid}`}>
-                <p className={s.compareTitle}>🔴 시나리오 3</p>
+                <p className={s.compareTitle}>시나리오 3</p>
                 <p className={s.compareScenarioName}>유이자 {cmpPaidMonths}개월</p>
                 <p className={s.compareTotalLabel}>실결제액 (이자 포함)</p>
                 <p className={s.compareTotalValue}>{fmtKRW(cmpCalc.paid.total)}</p>
@@ -958,7 +958,7 @@ export default function CardInstallmentClient() {
           {/* 경고 */}
           {!tblIsFree && parseComma(tblAmount) > 0 && (
             <div className={s.warnCard}>
-              <strong>⚠️ 주의:</strong> 24개월 이상 유이자 할부는 총 이자가 원금의 20%에 달합니다.
+              <strong>주의:</strong> 24개월 이상 유이자 할부는 총 이자가 원금의 20%에 달합니다.
               가능하면 단축하거나 일시불을 고려하세요.
             </div>
           )}

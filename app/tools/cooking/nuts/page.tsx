@@ -402,32 +402,26 @@ export default function NutsPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
         <Link href="/tools/health/bmr" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔥</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>기초대사량(BMR)</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>하루 칼로리 목표</div>
         </Link>
         <Link href="/tools/health/weightloss" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎯</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>체중 감량 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>다이어트 기간</div>
         </Link>
         <Link href="/tools/health/bmi" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>⚖️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>BMI 계산기</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>체중 적정성</div>
         </Link>
         <Link href="/tools/health/supplement" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>💊</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>영양제 성분 체크</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>셀레늄 중복</div>
         </Link>
         <Link href="/tools/life/unit-price" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🏷️</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>단가 비교</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>견과류 가성비</div>
         </Link>
         <Link href="/tools/cooking/substitute" style={{ ...card, display: 'block', textDecoration: 'none', marginBottom: 0 }}>
-          <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔄</div>
           <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>식재료 대체 비율</div>
           <div style={{ fontSize: '12px', color: 'var(--muted)', marginTop: '4px' }}>베이킹 견과</div>
         </Link>

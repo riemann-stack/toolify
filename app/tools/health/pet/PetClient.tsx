@@ -156,7 +156,7 @@ const PetDisclaimer = () => (
       { label: 'WSAVA', href: 'https://wsava.org' },
     ]}
   >
-    ⚠️ 본 계산기는 수의영양학 기반 참고용 도구입니다. 의료 진단·약물 용량·영양제 추천 X. 개별 반려동물의 건강 상태·질병 유무에 따라 실제 필요량은 다를 수 있으니 정확한 영양 관리는 수의사와 상담하세요.
+    본 계산기는 수의영양학 기반 참고용 도구입니다. 의료 진단·약물 용량·영양제 추천 X. 개별 반려동물의 건강 상태·질병 유무에 따라 실제 필요량은 다를 수 있으니 정확한 영양 관리는 수의사와 상담하세요.
   </Disclaimer>
 )
 
@@ -211,7 +211,7 @@ function DogTab() {
 
   function handleCopy() {
     copy(
-      `🐶 강아지 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
+      `강아지 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
       `일일 권장 칼로리: ${result.der}kcal (RER ${result.rerVal} × ${result.derFactor})\n` +
       `사료 권장량: ${foodG ?? '—'}g/일 (${calDen ?? '—'}kcal/100g 기준)\n` +
       `간식 허용: ${result.treatKcal}kcal/일\n권장 수분: ${result.waterMl}ml/일\n` +
@@ -340,7 +340,6 @@ function DogTab() {
           <p style={{ fontSize: '14px', color: 'var(--muted)', lineHeight: 1.6 }}>ⓘ 사료 권장량은 간식 미급여 기준입니다. 간식을 주면 그만큼(최대 10%) 사료를 줄여 하루 총 칼로리를 유지하세요.</p>
 
           <div className={styles.waterCard}>
-            <span className={styles.waterIcon}>💧</span>
             <div>
               <span className={styles.waterNum}>{result.waterMl}ml</span>
               <span className={styles.waterLabel}> 권장 수분 섭취량 / 일</span>
@@ -406,7 +405,7 @@ function CatTab() {
       foodMode === 'wet' ? `습식 ${wetG ?? '—'}g` :
       `건식 ${mixDryG ?? '—'}g + 습식 ${mixWetG ?? '—'}g`
     copy(
-      `🐱 고양이 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
+      `고양이 계산 결과\n사람 나이: ${result.humanAge}세 (${result.stage})\n` +
       `일일 권장 칼로리: ${result.der}kcal (RER ${result.rerVal} × ${result.derFactor})\n` +
       `사료 권장량: ${foodTxt}/일\n간식 허용: ${result.treatKcal}kcal/일\n` +
       `체중 평가: ${result.body.label} · 수명 진행률: ${Math.round(result.life.progressPercent)}%`,
@@ -455,7 +454,7 @@ function CatTab() {
         <div className={styles.card}>
           <span className={styles.cardLabel}>생활 환경</span>
           <div className={styles.btnGroup} role="group" aria-label="생활 환경">
-            {([['indoor', '🏠실내'], ['both', '🏡겸용'], ['outdoor', '🌳실외']] as [CatEnv, string][]).map(([v, l]) => (
+            {([['indoor', '실내'], ['both', '겸용'], ['outdoor', '실외']] as [CatEnv, string][]).map(([v, l]) => (
               <button key={v} type="button" aria-pressed={env === v}
                 className={`${styles.toggleBtn}${env === v ? ' ' + styles.petBtnActive : ''}`}
                 onClick={() => setEnv(v)}>{l}</button>
@@ -588,7 +587,7 @@ function CatTab() {
       )}
 
       <div className={styles.waterTip}>
-        💧 <strong style={{ color: 'var(--text)' }}>고양이 수분 섭취 팁:</strong> 고양이는 본능적으로 물을 잘 마시지 않아 만성 탈수와 신장병 위험이 높습니다. 습식 사료(수분 약 70~80%)를 활용하거나, 흐르는 물 분수를 사용하면 수분 섭취를 늘릴 수 있습니다.
+        <strong style={{ color: 'var(--text)' }}>고양이 수분 섭취 팁:</strong> 고양이는 본능적으로 물을 잘 마시지 않아 만성 탈수와 신장병 위험이 높습니다. 습식 사료(수분 약 70~80%)를 활용하거나, 흐르는 물 분수를 사용하면 수분 섭취를 늘릴 수 있습니다.
       </div>
 
       {hasWeight && (

@@ -538,7 +538,7 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
       {mode === 'stable' && (
         <>
           <div className={s.infoBox}>
-            ⚠️ 홀별 파는 <strong>표준 예시(파 72)</strong>이고, 핸디캡 스트로크는 1번 홀부터 순서대로 배분합니다. 실제 스태블포드는 코스의 홀별 파·<strong>스트로크 인덱스(난이도 순서)</strong>를 따르므로 결과가 다를 수 있어요.
+            홀별 파는 <strong>표준 예시(파 72)</strong>이고, 핸디캡 스트로크는 1번 홀부터 순서대로 배분합니다. 실제 스태블포드는 코스의 홀별 파·<strong>스트로크 인덱스(난이도 순서)</strong>를 따르므로 결과가 다를 수 있어요.
           </div>
           <div className={s.card}>
             <span className={s.cardLabel}>홀별 스코어 (Out · 1~9홀)</span>
@@ -837,11 +837,11 @@ function RecordsTab() {
           )}
           {stats.bestDifferential !== null && (
             <p className={s.bestRound}>
-              🏆 최고 라운드: {stats.bestRoundDate} (디퍼런셜 {stats.bestDifferential.toFixed(1)})
+              최고 라운드: {stats.bestRoundDate} (디퍼런셜 {stats.bestDifferential.toFixed(1)})
             </p>
           )}
           <p className={s.encourageHint}>
-            💪 꾸준한 발전이 가장 중요. 핸디캡은 결과, 즐거움이 본질. 부상 시 즉시 휴식·코치 상담.
+            꾸준한 발전이 가장 중요. 핸디캡은 결과, 즐거움이 본질. 부상 시 즉시 휴식·코치 상담.
           </p>
         </div>
       )}

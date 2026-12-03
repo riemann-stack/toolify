@@ -58,12 +58,12 @@ const FAQ_LD = [
 ]
 
 const RELATED = [
-  { href: '/tools/sports/pace', icon: '🏃', name: '러닝 페이스 계산기', desc: '페이스↔기록 환산' },
-  { href: '/tools/sports/carb-loading', icon: '🍚', name: '카보로딩 계산기', desc: '대회 전 탄수화물' },
-  { href: '/tools/sports/race-predictor', icon: '⏱️', name: '마라톤 기록 계산기', desc: '완주 예상 시간' },
-  { href: '/tools/sports/vo2max', icon: '🫁', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
-  { href: '/tools/health/heat-hydration', icon: '💧', name: '폭염 수분·전해질', desc: '여름 러닝 수분' },
-  { href: '/tools/sports/ftp-zones', icon: '🚴', name: 'FTP·파워존 계산기', desc: '사이클 훈련존' },
+  { href: '/tools/sports/pace', name: '러닝 페이스 계산기', desc: '페이스↔기록 환산' },
+  { href: '/tools/sports/carb-loading', name: '카보로딩 계산기', desc: '대회 전 탄수화물' },
+  { href: '/tools/sports/race-predictor', name: '마라톤 기록 계산기', desc: '완주 예상 시간' },
+  { href: '/tools/sports/vo2max', name: 'VO₂ Max 계산기', desc: '심폐 체력 추정' },
+  { href: '/tools/health/heat-hydration', name: '폭염 수분·전해질', desc: '여름 러닝 수분' },
+  { href: '/tools/sports/ftp-zones', name: 'FTP·파워존 계산기', desc: '사이클 훈련존' },
 ]
 
 export default function ShoeMileagePage() {
@@ -283,7 +283,6 @@ export default function ShoeMileagePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             {RELATED.map((t, i) => (
               <Link key={i} href={t.href} style={{ display: 'block', padding: '14px 16px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', textDecoration: 'none' }}>
-                <p style={{ fontSize: 20, marginBottom: 6 }}>{t.icon}</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>{t.name}</p>
                 <p style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

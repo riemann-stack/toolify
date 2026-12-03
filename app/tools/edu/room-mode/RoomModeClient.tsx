@@ -233,7 +233,7 @@ export default function RoomModeClient() {
           {/* 부밍 위험 구간 */}
           {booming.length > 0 && (
             <div className={s.warnCardStrong}>
-              <strong>🚨 부밍 위험 구간 ({booming.length}곳)</strong>
+              <strong>부밍 위험 구간 ({booming.length}곳)</strong>
               <p>
                 다음 주파수 부근 5Hz 이내에 모드 3개 이상 몰림 — 부밍·먹먹함 위험:<br />
                 {booming.map((b) => `${fmt(b.freq, 1)}Hz (×${b.count})`).join(' · ')}<br />
@@ -297,8 +297,8 @@ export default function RoomModeClient() {
             <div className={s.legend}>
               <span><span className={s.legendBox} style={{ background: 'rgba(219, 39, 119, 0.5)' }}/>1차 모드 피크 (저음 부스트)</span>
               <span><span className={s.legendBox} style={{ background: 'rgba(13, 148, 136, 0.4)' }}/>1차 모드 딥 (저음 급감)</span>
-              <span>🔊 스피커</span>
-              <span>🪑 청취자</span>
+              <span>스피커</span>
+              <span>청취자</span>
               <span style={{ borderTop: '1px dashed var(--accent)', paddingTop: 2 }}>38% 라인</span>
             </div>
             <p className={s.helpText}>
@@ -313,9 +313,9 @@ export default function RoomModeClient() {
               <div className={s.card}>
                 <span className={s.cardLabel}>스피커 배치 가이드 (마커 드래그 반영)</span>
                 <p className={s.tipBox}>
-                  좌우 대칭 {fb.symmetric ? '✅' : '❌ (좌우 스피커의 측벽 거리·앞벽 거리를 맞추세요)'}
+                  좌우 대칭 {fb.symmetric ? '✓' : '✕ (좌우 스피커의 측벽 거리·앞벽 거리를 맞추세요)'}
                   {' · '}청취각 <strong>{fmt(fb.angleDeg, 0)}°</strong> (정삼각형 기준 60°)
-                  {' · '}정삼각형 {fb.equilateral ? '✅ (±15% 이내)' : '❌'}
+                  {' · '}정삼각형 {fb.equilateral ? '✓ (±15% 이내)' : '✕'}
                 </p>
               </div>
             )
@@ -330,9 +330,9 @@ export default function RoomModeClient() {
                 </thead>
                 <tbody>
                   {([
-                    { key: 'sL', label: '🔊 좌 스피커', p: speakerL, set: setSpeakerL, score: null },
-                    { key: 'sR', label: '🔊 우 스피커', p: speakerR, set: setSpeakerR, score: null },
-                    { key: 'ls', label: '🪑 청취자', p: listener, set: setListener, score: listenerScore(listener.x, listener.y) },
+                    { key: 'sL', label: '좌 스피커', p: speakerL, set: setSpeakerL, score: null },
+                    { key: 'sR', label: '우 스피커', p: speakerR, set: setSpeakerR, score: null },
+                    { key: 'ls', label: '청취자', p: listener, set: setListener, score: listenerScore(listener.x, listener.y) },
                   ] as const).map((row) => (
                     <tr key={row.key}>
                       <td>{row.label}</td>
@@ -410,7 +410,7 @@ export default function RoomModeClient() {
                   <tr><td>본인 방 (H:W:L)</td><td className={s.cellMono}>1 : {fmt(Wn / Hn, 2)} : {fmt(Ln / Hn, 2)}</td></tr>
                   <tr><td>Sepmeyer 권장비 (A)</td><td className={s.cellMono}>1 : 1.14 : 1.39</td></tr>
                   <tr><td>Walker 조건식 (EBU·ITU)*</td><td className={s.cellMono} style={{ color: inBoltArea(Wn / Hn, Ln / Hn) ? 'var(--accent-ink)' : '#BE185D' }}>
-                    {inBoltArea(Wn / Hn, Ln / Hn) ? '✅ 충족' : '❌ 미충족'}
+                    {inBoltArea(Wn / Hn, Ln / Hn) ? '✓ 충족' : '✕ 미충족'}
                   </td></tr>
                 </tbody>
               </table>
@@ -455,7 +455,7 @@ export default function RoomModeClient() {
                           background: bad ? '#BE185D' : (b.count === 0 ? '#444' : 'var(--teal-700)'),
                         }}
                       >
-                        <span className={s.bonelloVal}>{b.count}{b.coincidentViolation ? ' ⚠' : ''}</span>
+                        <span className={s.bonelloVal}>{b.count}</span>
                       </div>
                     </div>
                   </div>
@@ -463,8 +463,8 @@ export default function RoomModeClient() {
               })}
             </div>
             <p className={s.helpText}>
-              Bonello(1981) 두 조건 — ✅ <strong style={{ color: 'var(--teal-700)' }}>비감소</strong>: 위 대역으로 갈수록 모드 수가 줄지 않아야
-              (급증은 정상) · ⚠ <strong style={{ color: '#BE185D' }}>중복 모드</strong>: 같은 주파수에 겹친 모드는
+              Bonello(1981) 두 조건 — ✓ <strong style={{ color: 'var(--teal-700)' }}>비감소</strong>: 위 대역으로 갈수록 모드 수가 줄지 않아야
+              (급증은 정상) · <strong style={{ color: '#BE185D' }}>중복 모드</strong>: 같은 주파수에 겹친 모드는
               그 대역 모드 수가 5개 이상일 때만 허용<br />
               ※ 원 기준 대역 10~200Hz 중 20Hz 이상 표시. 참고 지표 — 충족이 좋은 저역 응답을
               보장하지는 않습니다(Welti 2009, AES 7849).
@@ -493,7 +493,6 @@ export default function RoomModeClient() {
               {TRAPS.map((t) => (
                 <div key={t.id} className={s.trapCard} style={{ borderTopColor: t.color }}>
                   <p className={s.trapHead}>
-                    <span className={s.trapEmoji}>{t.emoji}</span>
                     <strong>{t.label}</strong>
                   </p>
                   <p className={s.trapEffective}>유효 주파수 <strong>{t.effectiveFrom}Hz~</strong></p>
@@ -518,7 +517,7 @@ export default function RoomModeClient() {
               4. 부밍 주파수 특정되면 <strong>멤브레인·헬름홀츠</strong> 추가<br />
               5. 측정 마이크 + REW로 사후 검증<br />
               <br />
-              💰 일반 거실 기본 패키지 <strong>50~100만원 (DIY)</strong> / <strong>100~300만원 (완제품)</strong>
+              일반 거실 기본 패키지 <strong>50~100만원 (DIY)</strong> / <strong>100~300만원 (완제품)</strong>
             </p>
           </div>
 
@@ -537,7 +536,7 @@ export default function RoomModeClient() {
 
       {/* 크로스링크 */}
       <Link href="/tools/edu/sound-speed" className={s.crossLink}>
-        🔊 음속 계산기 → 천둥 거리·반향·RT60·에코까지
+        음속 계산기 → 천둥 거리·반향·RT60·에코까지
       </Link>
     </div>
   )
@@ -839,7 +838,7 @@ function BoltAreaSVG({ W, L, H }: { W: number; L: number; H: number }) {
         <text x={xScale(1.14) + 8} y={yScale(1.39) + 4} fill="#B45309" fontSize="9">Sepmeyer ⭐</text>
         {/* 정육면체 (위험) */}
         <circle cx={xScale(1.0)} cy={yScale(1.0)} r={5} fill="var(--pink-600)" stroke="#000" strokeWidth="0.5" />
-        <text x={xScale(1.0) + 7} y={yScale(1.0) + 4} fill="#BE185D" fontSize="9">정육면체 ⚠️</text>
+        <text x={xScale(1.0) + 7} y={yScale(1.0) + 4} fill="#BE185D" fontSize="9">정육면체</text>
         {/* 본인 방 (범위 밖이면 가장자리 클램프 + 표시) */}
         <g>
           <circle cx={xScale(dotWl)} cy={yScale(dotLl)} r={9} fill="var(--accent)" stroke="#000" strokeWidth="1.5" />

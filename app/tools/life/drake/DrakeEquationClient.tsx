@@ -49,7 +49,6 @@ function fmtYears(y: number): string {
 /* 페르미 역설 가설 추천 */
 type FermiHypothesis = {
   id: string
-  emoji: string
   title: string
   desc: string
   weight: (n: number) => number  // 0~1, 높을수록 가능성
@@ -57,27 +56,27 @@ type FermiHypothesis = {
 
 const FERMI_HYPOTHESES: FermiHypothesis[] = [
   {
-    id: 'rare-earth', emoji: '🌍', title: '레어 어스 (희귀 지구)',
+    id: 'rare-earth', title: '레어 어스 (희귀 지구)',
     desc: '지구 같은 안정된 항성·달·자기장·판 구조 조합이 극히 드물다는 가설. N이 작을수록 유력.',
     weight: n => n < 1 ? 1 : n < 10 ? 0.9 : n < 100 ? 0.4 : 0.05,
   },
   {
-    id: 'great-filter', emoji: '🚧', title: '대필터',
+    id: 'great-filter', title: '대필터',
     desc: '문명이 특정 단계에서 거의 모두 멸종한다는 가설. 인류 앞에 필터가 있다면 미래는 어둡다.',
     weight: n => n < 10 ? 0.5 : n < 10_000 ? 0.95 : 0.7,
   },
   {
-    id: 'too-loud', emoji: '📡', title: '우리가 너무 시끄러움',
+    id: 'too-loud', title: '우리가 너무 시끄러움',
     desc: '인류 전파는 약 {R}광년만 도달. 다른 문명은 더 멀리 있어 신호가 아직 미도달.',
     weight: n => n < 100 ? 0.3 : n < 100_000 ? 0.85 : 0.6,
   },
   {
-    id: 'zoo', emoji: '🦒', title: '동물원 가설',
+    id: 'zoo', title: '동물원 가설',
     desc: '외계 문명이 인류를 의도적으로 관찰만 하고 접촉하지 않는다는 가설.',
     weight: n => n < 1000 ? 0.2 : n < 1_000_000 ? 0.7 : 0.85,
   },
   {
-    id: 'post-bio', emoji: '🤖', title: '이미 지나쳐 감 (디지털 문명)',
+    id: 'post-bio', title: '이미 지나쳐 감 (디지털 문명)',
     desc: '초문명은 생물학을 벗어나 디지털·기계 존재로 진화해 전파 통신을 하지 않음.',
     weight: n => n < 10_000 ? 0.1 : n < 1_000_000 ? 0.4 : 0.85,
   },
@@ -94,12 +93,12 @@ function suggestFermi(N: number): FermiHypothesis[] {
 }
 
 /* 배지 (N에 따라) */
-function getBadge(N: number): { emoji: string; label: string } {
-  if (N < 1) return { emoji: '🌑', label: '비관론자' }
-  if (N < 100) return { emoji: '🔭', label: '현실론자' }
-  if (N < 10_000) return { emoji: '🌟', label: '균형론자' }
-  if (N < 1_000_000) return { emoji: '☀️', label: '낙관론자' }
-  return { emoji: '🌌', label: '초낙관론자' }
+function getBadge(N: number): { label: string } {
+  if (N < 1) return { label: '비관론자' }
+  if (N < 100) return { label: '현실론자' }
+  if (N < 10_000) return { label: '균형론자' }
+  if (N < 1_000_000) return { label: '낙관론자' }
+  return { label: '초낙관론자' }
 }
 
 /* ──────────────────────── 공식 ──────────────────────── */
@@ -140,11 +139,11 @@ function formatL(L: number): string {
 
 /* 결과 메시지 */
 function getMessage(N: number): { msg: string; tone: 'low' | 'mid' | 'high' | 'ultra' } {
-  if (N < 1)       return { msg: '우리가 은하에서 유일한 문명일 수 있습니다... 🌌', tone: 'low'  }
-  if (N <= 10)     return { msg: '손에 꼽을 정도의 문명이 존재할 수 있습니다 🔭',    tone: 'mid'  }
-  if (N <= 100)    return { msg: '수십 개의 문명이 은하 어딘가에 있을지도 모릅니다 👽', tone: 'mid'  }
-  if (N <= 10_000) return { msg: '수백~수천 개의 문명이 교신을 기다리고 있을지도요! 📡', tone: 'high' }
-  return                  { msg: '은하는 문명으로 가득 차 있습니다! 왜 아직 못 만났을까요? 🤯', tone: 'ultra' }
+  if (N < 1)       return { msg: '우리가 은하에서 유일한 문명일 수 있습니다...', tone: 'low'  }
+  if (N <= 10)     return { msg: '손에 꼽을 정도의 문명이 존재할 수 있습니다',    tone: 'mid'  }
+  if (N <= 100)    return { msg: '수십 개의 문명이 은하 어딘가에 있을지도 모릅니다', tone: 'mid'  }
+  if (N <= 10_000) return { msg: '수백~수천 개의 문명이 교신을 기다리고 있을지도요!', tone: 'high' }
+  return                  { msg: '은하는 문명으로 가득 차 있습니다! 왜 아직 못 만났을까요?', tone: 'ultra' }
 }
 
 /* 변수 정의 */
@@ -279,10 +278,10 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
 
   const handleShare = async () => {
     const distText = distance
-      ? `\n📏 가장 가까운 문명: ${fmtLy(distance.nearestDistance)} · 왕복 통신 ${fmtYears(distance.roundTripCommYears)}`
+      ? `\n가장 가까운 문명: ${fmtLy(distance.nearestDistance)} · 왕복 통신 ${fmtYears(distance.roundTripCommYears)}`
       : ''
     const text =
-      `나의 드레이크 방정식 결과: 은하에 약 ${formatN(N)}개의 지적 문명 (${badge.emoji} ${badge.label})!${distText}\n` +
+      `나의 드레이크 방정식 결과: 은하에 약 ${formatN(N)}개의 지적 문명 (${badge.label})!${distText}\n` +
       `R*=${params.rStar.toFixed(1)} / fp=${params.fp.toFixed(2)} / ne=${params.ne.toFixed(1)} / ` +
       `fl=${params.fl.toExponential(1)} / fi=${params.fi.toExponential(1)} / fc=${params.fc.toExponential(1)} / ` +
       `L=${formatL(params.L)}\n` +
@@ -306,7 +305,6 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
           className={`${styles.presetBtn} ${styles.presetOpt} ${activePreset === 'optimistic' ? styles.presetActive : ''}`}
           onClick={() => applyPreset('optimistic')}
         >
-          <span className={styles.presetEmoji}>🌌</span>
           <span className={styles.presetName}>낙관론</span>
           <span className={styles.presetSub}>낙관 가정 (예시)</span>
         </button>
@@ -316,7 +314,6 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
           className={`${styles.presetBtn} ${styles.presetReal} ${activePreset === 'realistic' ? styles.presetActive : ''}`}
           onClick={() => applyPreset('realistic')}
         >
-          <span className={styles.presetEmoji}>🔭</span>
           <span className={styles.presetName}>현실론</span>
           <span className={styles.presetSub}>중간 가정 (예시)</span>
         </button>
@@ -326,7 +323,6 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
           className={`${styles.presetBtn} ${styles.presetPes} ${activePreset === 'pessimistic' ? styles.presetActive : ''}`}
           onClick={() => applyPreset('pessimistic')}
         >
-          <span className={styles.presetEmoji}>🤔</span>
           <span className={styles.presetName}>비관론</span>
           <span className={styles.presetSub}>레어 어스 가정</span>
         </button>
@@ -380,7 +376,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
                     : ['0.001', '0.01', '0.1', '1'].map(m => <span key={m}>{m}</span>)}
                 </div>
               )}
-              <p className={styles.varNote}>💡 {v.note}</p>
+              <p className={styles.varNote}>{v.note}</p>
             </div>
           )
         })}
@@ -410,7 +406,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
           (전체 대비 <strong>{ratioPct < 0.00001 ? ratioPct.toExponential(2) : ratioPct.toFixed(8)}%</strong>)
         </p>
         <p className={styles.badge}>
-          당신은 <strong>{badge.emoji} {badge.label}</strong>입니다
+          당신은 <strong>{badge.label}</strong>입니다
         </p>
       </div>
 
@@ -420,7 +416,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
           <div className={styles.distLabel}>거리·통신 추정 (N = {formatN(N)})</div>
           {N < 1 ? (
             <p className={styles.distHint} style={{ margin: 0 }}>
-              🌑 기대 문명 수가 <strong>1개 미만</strong>입니다. 은하 안에 우리뿐일 가능성이 높아,
+              기대 문명 수가 <strong>1개 미만</strong>입니다. 은하 안에 우리뿐일 가능성이 높아,
               균등 분포(은하 반경 5만 광년) 모델로는 &lsquo;가장 가까운 문명까지의 거리&rsquo;를 의미 있게 추정할 수 없습니다.
               (N ≥ 1에서만 거리·통신 추정을 표시합니다.)
             </p>
@@ -453,10 +449,10 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
               </div>
               <p className={styles.distHint}>
                 {distance.rangeLabel === 'high'
-                  ? '🟢 인류 전파(1900~) 도달권 안에 외계 문명이 존재할 가능성 — 신호를 기다리거나 보내볼 만한 시기.'
+                  ? '인류 전파(1900~) 도달권 안에 외계 문명이 존재할 가능성 — 신호를 기다리거나 보내볼 만한 시기.'
                   : distance.rangeLabel === 'medium'
-                  ? '🟡 가장 가까운 문명이 인류 전파권 바로 바깥 — 권 안에 있을 확률은 낮지만 가능.'
-                  : `🔴 인류 전파(현재 약 ${radioRangeLy}광년)는 가장 가까운 문명에 아직 도달하지 못함. 균등 분포 가정의 한계 — 실제는 나선팔 집중 가능성.`}
+                  ? '가장 가까운 문명이 인류 전파권 바로 바깥 — 권 안에 있을 확률은 낮지만 가능.'
+                  : `인류 전파(현재 약 ${radioRangeLy}광년)는 가장 가까운 문명에 아직 도달하지 못함. 균등 분포 가정의 한계 — 실제는 나선팔 집중 가능성.`}
               </p>
             </>
           )}
@@ -472,7 +468,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
               <div key={h.id} className={styles.fermiItem}>
                 <span className={styles.fermiRank}>{i === 0 ? '1순위' : '2순위'}</span>
                 <div style={{ flex: 1 }}>
-                  <div className={styles.fermiTitle}>{h.emoji} {h.title}</div>
+                  <div className={styles.fermiTitle}>{h.title}</div>
                   <div className={styles.fermiDesc}>{h.desc.replace('{R}', String(radioRangeLy))}</div>
                 </div>
               </div>
@@ -489,7 +485,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
         <div className={styles.galaxyLabel}>우리 은하 시뮬레이션 (상징적 시각화)</div>
         <Galaxy highlightCount={highlightCount} />
         <p className={styles.galaxyHint}>
-          🌟 초록 별 = 교신 가능 문명 · ☀ 태양 · 🔵 인류 전파권 · 🔴 최근접 문명 — <strong>상징적 표현</strong>으로, 별 개수·거리·전파권 크기는 실제 N·거리 결과와 다릅니다.
+          초록 별 = 교신 가능 문명 · 태양 · 인류 전파권 · 최근접 문명 — <strong>상징적 표현</strong>으로, 별 개수·거리·전파권 크기는 실제 N·거리 결과와 다릅니다.
         </p>
       </div>
 

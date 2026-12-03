@@ -53,7 +53,7 @@ const FAQ_LD = [
               },
               {
                 q: '저항의 정격(W)을 초과하면 어떻게 되나요?',
-                a: '저항이 소비하는 전력이 정격(예: 1/4W = 0.25W)을 초과하면 <strong>저항이 발열로 손상</strong>됩니다. 저항값이 변형되거나 외부 코팅이 그을릴 수 있고, 심한 경우 화재 위험이 있습니다. 본 시뮬레이터는 각 저항의 전력 소비를 계산하고 정격을 넘으면 ⚠️ 경고, 정격의 절반을 넘으면 △ 주의를 표시합니다. 일반적으로 안전 마진을 위해 <strong>계산된 전력의 2배 이상 정격</strong> 저항 사용을 권장합니다.',
+                a: '저항이 소비하는 전력이 정격(예: 1/4W = 0.25W)을 초과하면 <strong>저항이 발열로 손상</strong>됩니다. 저항값이 변형되거나 외부 코팅이 그을릴 수 있고, 심한 경우 화재 위험이 있습니다. 본 시뮬레이터는 각 저항의 전력 소비를 계산하고 정격을 넘으면 경고, 정격의 절반을 넘으면 △ 주의를 표시합니다. 일반적으로 안전 마진을 위해 <strong>계산된 전력의 2배 이상 정격</strong> 저항 사용을 권장합니다.',
               },
               {
                 q: '중·고등학교 과학 시험에 자주 나오는 회로 패턴은?',
@@ -338,12 +338,12 @@ export default function CircuitSimulatorPage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/edu/planet-comparison', icon: '🪐', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
-              { href: '/tools/edu/cosmic-calendar',   icon: '🌌', name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
-              { href: '/tools/dev/css-converter',     icon: '🎨', name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
-              { href: '/tools/art/frequency',       icon: '🎵', name: '주파수↔음정 변환기',     desc: 'Hz ↔ 음정·MIDI·파장' },
-              { href: '/tools/unit/battery',          icon: '🔋', name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
-              { href: '/tools/edu',                   icon: '🔬', name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
+              { href: '/tools/edu/planet-comparison', name: '행성 비교 계산기',     desc: '8개 행성에서 내 몸무게·나이·하루' },
+              { href: '/tools/edu/cosmic-calendar',   name: '코스믹 캘린더',         desc: '138억 년 우주 역사를 1년으로' },
+              { href: '/tools/dev/css-converter',     name: 'CSS 단위 변환기',         desc: 'px·rem·em·clamp() 변환' },
+              { href: '/tools/art/frequency',       name: '주파수↔음정 변환기',     desc: 'Hz ↔ 음정·MIDI·파장' },
+              { href: '/tools/unit/battery',          name: '배터리 용량 변환기',     desc: 'mAh·Wh·Ah 변환' },
+              { href: '/tools/edu',                   name: '교육·학습 카테고리',     desc: '추가 교육 도구 더보기' },
             ].map((t, i) => (
               <Link
                 key={i}
@@ -358,7 +358,6 @@ export default function CircuitSimulatorPage() {
                   transition: 'border-color 0.15s',
                 }}
               >
-                <p style={{ fontSize: '20px', marginBottom: '6px' }}>{t.icon}</p>
                 <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>{t.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.5 }}>{t.desc}</p>
               </Link>

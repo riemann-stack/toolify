@@ -274,15 +274,14 @@ export default function SavingsPage() {
         <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
           {[
-            { href: '/tools/finance/salary',      icon: '💰', name: '연봉 실수령액 계산기',  desc: '4대보험·세금 + 월 실수령' },
-            { href: '/tools/finance/compound',    icon: '📈', name: '복리 계산기',           desc: '거치·적립·목표역산·시나리오' },
-            { href: '/tools/finance/dividend',    icon: '💰', name: '월배당 목표 자산',      desc: '은퇴 자산 + 배당 ETF 시뮬' },
-            { href: '/tools/finance/inheritance', icon: '🏛️', name: '상속·증여세 계산기',     desc: '관계별 공제·10년 합산' },
-            { href: '/tools/finance/loan',        icon: '💳', name: '대출이자 계산기',       desc: '원리금균등·갈아타기·중도상환' },
-            { href: '/tools/finance/housing-score', icon: '🏠', name: '청약 가점 계산기',    desc: '84점 만점 자동 + 특공 자격 가이드' },
+            { href: '/tools/finance/salary',      name: '연봉 실수령액 계산기',  desc: '4대보험·세금 + 월 실수령' },
+            { href: '/tools/finance/compound',    name: '복리 계산기',           desc: '거치·적립·목표역산·시나리오' },
+            { href: '/tools/finance/dividend',    name: '월배당 목표 자산',      desc: '은퇴 자산 + 배당 ETF 시뮬' },
+            { href: '/tools/finance/inheritance', name: '상속·증여세 계산기',     desc: '관계별 공제·10년 합산' },
+            { href: '/tools/finance/loan',        name: '대출이자 계산기',       desc: '원리금균등·갈아타기·중도상환' },
+            { href: '/tools/finance/housing-score', name: '청약 가점 계산기',    desc: '84점 만점 자동 + 특공 자격 가이드' },
           ].map((tool, i) => (
-            <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '32px 1fr', gap: '10px', alignItems: 'center' }}>
-              <span style={{ fontSize: '22px' }}>{tool.icon}</span>
+            <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center' }}>
               <div>
                 <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{tool.name}</p>
                 <p style={{ fontSize: '12px', color: 'var(--muted)' }}>{tool.desc}</p>

@@ -169,7 +169,7 @@ function NamesChips({ names, onChange, placeholder = '이름 입력 후 Enter', 
           <strong>{names.length}</strong>명{max && ` / ${max}`}
           {dupes.length > 0 && (
             <span className={s.dupWarn}>
-              {' '}· ⚠️ 중복 {dupes.length}건
+              {' '}· 중복 {dupes.length}건
               <button type="button" className={s.miniInline} onClick={dedupe}>중복 제거</button>
             </span>
           )}
@@ -190,14 +190,13 @@ function NamesChips({ names, onChange, placeholder = '이름 입력 후 Enter', 
                 aria-pressed={activeCat === c.id}
                 className={`${s.catChip} ${activeCat === c.id ? s.catActive : ''}`}
                 onClick={() => setActiveCat(c.id)}>
-                {c.emoji} {c.name}
+                {c.name}
               </button>
             ))}
           </div>
           <div className={s.tplGrid}>
             {filteredTpls.map(t => (
               <button key={t.id} type="button" className={s.tplCard} onClick={() => applyTemplate(t.id)}>
-                <div className={s.tplEmoji}>{t.icon}</div>
                 <div className={s.tplName}>{t.name}</div>
                 <div className={s.tplCount}>{t.items.length}개</div>
               </button>
@@ -315,7 +314,7 @@ function RouletteTab() {
 
         <label className={s.toggleLabel} style={{ marginTop: 10 }}>
           <input type="checkbox" checked={showWeights} onChange={e => setShowWeights(e.target.checked)} />
-          ⚖️ 항목별 가중치 조정 (확률 다르게)
+          항목별 가중치 조정 (확률 다르게)
         </label>
 
         {showWeights && (
@@ -659,7 +658,7 @@ function TeamTab() {
 
       {teamWarnings.length > 0 && (
         <div style={{ background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
-          {teamWarnings.map((w, i) => <div key={i}>⚠️ {w}</div>)}
+          {teamWarnings.map((w, i) => <div key={i}>{w}</div>)}
         </div>
       )}
 
@@ -778,9 +777,9 @@ function OrderTab() {
   const handleCopy = () => {
     let text = ''
     if (order) {
-      text = `📋 발표 순서\n` + order.map((n, i) => `${i + 1}. ${n}`).join('\n')
+      text = `발표 순서\n` + order.map((n, i) => `${i + 1}. ${n}`).join('\n')
     } else if (seats) {
-      text = `💺 자리 배치 (${rows}×${cols})\n` +
+      text = `자리 배치 (${rows}×${cols})\n` +
         seats.map(row => row.map(c => c ?? '·').join('\t')).join('\n')
     }
     if (!text) return
@@ -801,9 +800,9 @@ function OrderTab() {
         <label className={s.cardLabel}>모드</label>
         <div className={s.orderModeRow} role="group" aria-label="순서/자리 모드 선택">
           <button type="button" aria-pressed={mode === 'order'} className={`${s.orderModeBtn} ${mode === 'order' ? s.orderModeActive : ''}`}
-            onClick={() => { setMode('order'); setOrder(null); setSeats(null) }}>📋 발표 순서</button>
+            onClick={() => { setMode('order'); setOrder(null); setSeats(null) }}>발표 순서</button>
           <button type="button" aria-pressed={mode === 'seat'} className={`${s.orderModeBtn} ${mode === 'seat' ? s.orderModeActive : ''}`}
-            onClick={() => { setMode('seat'); setOrder(null); setSeats(null) }}>💺 자리 배치</button>
+            onClick={() => { setMode('seat'); setOrder(null); setSeats(null) }}>자리 배치</button>
         </div>
       </div>
 
@@ -865,7 +864,7 @@ function OrderTab() {
           </div>
           {names.length > rows * cols && (
             <div style={{ marginTop: 10, background: 'rgba(220,38,38,0.10)', border: '1px solid rgba(220,38,38,0.35)', borderRadius: 10, padding: '10px 14px', fontSize: 15, color: 'var(--text)', lineHeight: 1.6 }}>
-              ⚠️ 참가자 {names.length}명 &gt; 자리 {rows * cols}개 — <strong>{names.length - rows * cols}명이 배치되지 않습니다.</strong> 행·열을 늘리세요.
+              참가자 {names.length}명 &gt; 자리 {rows * cols}개 — <strong>{names.length - rows * cols}명이 배치되지 않습니다.</strong> 행·열을 늘리세요.
             </div>
           )}
           <button type="button" className={s.advToggle} style={{ marginTop: 10 }}
@@ -1085,7 +1084,7 @@ function FairnessTab() {
           </div>
 
           <div className={s.fairExplain}>
-            💡 <strong>큰 수의 법칙 (Law of Large Numbers)</strong> — 시행 횟수가 많을수록 실제 비율이 기대 확률에 수렴합니다.
+            <strong>큰 수의 법칙 (Law of Large Numbers)</strong> — 시행 횟수가 많을수록 실제 비율이 기대 확률에 수렴합니다.
             <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
               <li><strong>100회</strong>: 편차 큼 (작은 표본은 변동 ↑)</li>
               <li><strong>1,000회</strong>: 편차 줄어듦 (상당히 균등)</li>

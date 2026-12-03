@@ -107,18 +107,17 @@ export default function SizePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
             {[
-              { icon: '👟', name: '신발',  tip: '종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정. 양쪽 발 중 더 긴 쪽 기준.' },
-              { icon: '👕', name: '상의',  tip: '양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정.' },
-              { icon: '👖', name: '하의',  tip: '배꼽 위 1~2cm, 허리의 가장 가는 부분을 수평으로 측정. 청바지 인치 = 허리 둘레의 인치.' },
-              { icon: '👙', name: '브라',  tip: '밴드: 가슴 바로 아래 갈비뼈 둘레 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레.' },
-              { icon: '💍', name: '반지',  tip: '종이로 손가락을 감아 표시 후 펜으로 표시한 길이를 자로 측정. 관절을 통과해야 함.' },
-              { icon: '🧢', name: '모자',  tip: '이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정.' },
-              { icon: '🧤', name: '장갑',  tip: '엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정.' },
-              { icon: '🪢', name: '벨트',  tip: '잘 맞는 바지의 허리 사이즈 + 5cm. 벨트 총 길이 = 허리 + 12~15cm.' },
+              { name: '신발',  tip: '종이 위에 발을 올리고 가장 긴 발가락 끝과 뒤꿈치 사이를 측정. 양쪽 발 중 더 긴 쪽 기준.' },
+              { name: '상의',  tip: '양팔을 자연스럽게 내리고 가슴의 가장 두꺼운 부분을 수평으로 측정.' },
+              { name: '하의',  tip: '배꼽 위 1~2cm, 허리의 가장 가는 부분을 수평으로 측정. 청바지 인치 = 허리 둘레의 인치.' },
+              { name: '브라',  tip: '밴드: 가슴 바로 아래 갈비뼈 둘레 / 컵: 가슴 가장 두꺼운 부분 둘레 - 밑가슴 둘레.' },
+              { name: '반지',  tip: '종이로 손가락을 감아 표시 후 펜으로 표시한 길이를 자로 측정. 관절을 통과해야 함.' },
+              { name: '모자',  tip: '이마(눈썹 위 약 2cm)와 뒤통수의 가장 두꺼운 부분을 수평으로 측정.' },
+              { name: '장갑',  tip: '엄지를 제외한 손등의 가장 두꺼운 부분(중지 시작점 부근)을 측정.' },
+              { name: '벨트',  tip: '잘 맞는 바지의 허리 사이즈 + 5cm. 벨트 총 길이 = 허리 + 12~15cm.' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                  <span style={{ fontSize: 18 }}>{g.icon}</span>
                   <span style={{ fontSize: 13, color: 'var(--text)', fontWeight: 700 }}>{g.name}</span>
                 </div>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7, margin: 0 }}>{g.tip}</p>
@@ -499,17 +498,16 @@ export default function SizePage() {
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
             {[
-              { href: '/tools/unit/converter',  icon: '📐', name: '단위 변환기',     desc: '길이·무게·온도 통합 변환' },
-              { href: '/tools/life/packing',    icon: '🧳', name: '여행 짐 체크리스트', desc: '해외여행 준비물·옷 관리' },
-              { href: '/tools/health/bmi',      icon: '💪', name: 'BMI 계산기',     desc: '체형 파악으로 사이즈 가늠' },
-              { href: '/tools/life/unit-price', icon: '💰', name: '단가 비교 계산기', desc: '직구 가격·국내 가격 비교' },
+              { href: '/tools/unit/converter',  name: '단위 변환기',     desc: '길이·무게·온도 통합 변환' },
+              { href: '/tools/life/packing',    name: '여행 짐 체크리스트', desc: '해외여행 준비물·옷 관리' },
+              { href: '/tools/health/bmi',      name: 'BMI 계산기',     desc: '체형 파악으로 사이즈 가늠' },
+              { href: '/tools/life/unit-price', name: '단가 비교 계산기', desc: '직구 가격·국내 가격 비교' },
             ].map(t => (
               <Link key={t.href} href={t.href} style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 background: 'var(--bg2)', border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
               }}>
-                <span style={{ fontSize: '22px', flexShrink: 0 }}>{t.icon}</span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)', marginBottom: '3px' }}>{t.name}</div>
                   <div style={{ fontSize: '12px', color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>

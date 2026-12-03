@@ -180,12 +180,12 @@ export default function RegexClient() {
             </div>
             {built.error && (
               <div className={s.errorBox}>
-                ⚠️ <strong>정규식 오류</strong>: {built.error}
+                <strong>정규식 오류</strong>: {built.error}
               </div>
             )}
             {timedOut && (
               <div className={s.errorBox} role="alert">
-                ⏱️ <strong>실행 시간 초과</strong>: {REGEX_TIMEOUT_MS / 1000}초 안에 끝나지 않아 중단했습니다. 중첩 양화 한정자(예: <code>(a+)+</code>) 같은 catastrophic backtracking 패턴인지 확인하세요.
+                <strong>실행 시간 초과</strong>: {REGEX_TIMEOUT_MS / 1000}초 안에 끝나지 않아 중단했습니다. 중첩 양화 한정자(예: <code>(a+)+</code>) 같은 catastrophic backtracking 패턴인지 확인하세요.
               </div>
             )}
           </div>
@@ -221,7 +221,7 @@ export default function RegexClient() {
               spellCheck={false}
             />
             {tooLong && (
-              <p className={s.warnText}>⚠️ 100KB 한도 초과 — 추가 입력이 차단되었습니다.</p>
+              <p className={s.warnText}>100KB 한도 초과 — 추가 입력이 차단되었습니다.</p>
             )}
           </div>
         </>
@@ -235,9 +235,9 @@ export default function RegexClient() {
             <p className={s.statText} role="status">
               <strong className={s.statBig}>{fmtInt(matchResult.matches.length)}</strong>개 매치
               {' · '}실행 <strong className={matchResult.executionMs >= SLOW_THRESHOLD_MS ? s.slowText : ''}>{fmtMs(matchResult.executionMs)}</strong>
-              {matchResult.executionMs >= SLOW_THRESHOLD_MS && ' ⚠️ 복잡한 패턴 — catastrophic backtracking 의심'}
+              {matchResult.executionMs >= SLOW_THRESHOLD_MS && ' 복잡한 패턴 — catastrophic backtracking 의심'}
               {matchResult.truncated && (
-                <span className={s.warnInline}> · ⚠️ {fmtInt(matchResult.matches.length)}개로 잘림 (1만 매치 한도)</span>
+                <span className={s.warnInline}> · {fmtInt(matchResult.matches.length)}개로 잘림 (1만 매치 한도)</span>
               )}
             </p>
           </div>
@@ -265,7 +265,7 @@ export default function RegexClient() {
               )}
             </div>
             <p className={s.hint}>
-              💡 색상 5종 로테이션 · 매치 위치 강조. zero-width 매치(예: <code>\b</code>)는 보이지 않을 수 있어요.
+              색상 5종 로테이션 · 매치 위치 강조. zero-width 매치(예: <code>\b</code>)는 보이지 않을 수 있어요.
             </p>
           </div>
 
@@ -404,7 +404,7 @@ export default function RegexClient() {
                   className={`${s.categoryBtn} ${filter === c.id ? s.categoryBtnActive : ''}`}
                   onClick={() => setFilter(c.id as PatternCategory | 'all')}
                 >
-                  {c.emoji} {c.label}
+                  {c.label}
                 </button>
               ))}
             </div>
@@ -413,7 +413,6 @@ export default function RegexClient() {
           <div className={s.patternGrid}>
             {filteredPatterns.map((p) => (
               <div key={p.id} className={s.patternCard}>
-                {p.warning && <span className={s.warnBadge}>⚠️</span>}
                 <p className={s.patternName}>{p.name}</p>
                 <code className={s.patternRegex}>/{p.pattern}/{p.flags}</code>
                 <p className={s.patternDesc}>{p.desc}</p>
@@ -453,7 +452,7 @@ export default function RegexClient() {
           {/* 치트시트 5개 표 */}
           {CHEATSHEET.map((sec, si) => (
             <div key={si} className={s.card}>
-              <span className={s.cardLabel}>{sec.emoji} {sec.title}</span>
+              <span className={s.cardLabel}>{sec.title}</span>
               <table className={s.cheatTable}>
                 <thead>
                   <tr><th scope="col">구문</th><th scope="col">설명</th><th scope="col">예시</th></tr>
@@ -473,7 +472,7 @@ export default function RegexClient() {
 
           {/* JS 한계 박스 */}
           <div className={s.warnBox}>
-            <p className={s.warnTitle}>⚠️ JavaScript regex 한계 (PCRE/Python과 차이)</p>
+            <p className={s.warnTitle}>JavaScript regex 한계 (PCRE/Python과 차이)</p>
             <ul className={s.warnList}>
               <li><strong>lookbehind 호환성</strong> — JS는 <code>(?&lt;=\w+)</code> 같은 가변폭 lookbehind까지 지원해 PCRE보다 자유롭지만, Safari 16.4 미만 같은 구형 브라우저에서는 lookbehind 자체가 문법 오류</li>
               <li><strong>Atomic group</strong> — <code>(?&gt;...)</code> PCRE 전용, JS 미지원</li>

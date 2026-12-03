@@ -15,10 +15,10 @@ import ResultBand from '@/components/ResultBand'
 
 type Tab = 'plan' | 'split' | 'date'
 
-const TABS: { id: Tab; name: string; icon: string }[] = [
-  { id: 'plan',    name: '식단 조절',   icon: '' },
-  { id: 'split',   name: '식단+운동',   icon: '' },
-  { id: 'date',    name: '목표일 기준', icon: '' },
+const TABS: { id: Tab; name: string; }[] = [
+  { id: 'plan',    name: '식단 조절' },
+  { id: 'split',   name: '식단+운동' },
+  { id: 'date',    name: '목표일 기준' },
 ]
 
 const TAB_ACTIVE: Record<Tab, string> = {
@@ -35,10 +35,10 @@ const SEVERITY_CLASS: Record<Severity, string> = {
 }
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-  safe: '🟢 안전',
-  caution: '🟡 주의',
-  warning: '🟠 경고',
-  danger: '🔴 위험',
+  safe: '안전',
+  caution: '주의',
+  warning: '경고',
+  danger: '위험',
 }
 
 const fmt = (n: number) => Math.round(n).toLocaleString('ko-KR')
@@ -204,7 +204,7 @@ export default function WeightLossClient() {
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
             className={`${styles.tabBtn} ${tab === t.id ? TAB_ACTIVE[t.id] : ''}`}
             onClick={() => setTab(t.id)}>
-            <span style={{ marginRight: 4 }}>{t.icon}</span>{t.name}
+            {t.name}
           </button>
         ))}
       </div>
@@ -280,7 +280,7 @@ export default function WeightLossClient() {
 
       {teenWarn && (
         <div className={styles.criticalBox}>
-          🔴 <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기에는 체중 감량보다 균형 잡힌 영양 섭취가 우선입니다.
+          <strong>18세 미만</strong> 청소년에게 본 도구는 부적합합니다 — 성장기에는 체중 감량보다 균형 잡힌 영양 섭취가 우선입니다.
           <strong> 감량 계획·목표 칼로리·그래프는 표시하지 않습니다.</strong> 식단·체중 목표는 소아청소년과 전문의와 상담하세요.
         </div>
       )}
@@ -302,7 +302,7 @@ export default function WeightLossClient() {
       {/* 계산 불가 안내 (목표 섭취 ≤ 0) — plan·split 탭 공통 */}
       {plan && !teenWarn && impossible && tab !== 'date' && (
         <div className={styles.criticalBox}>
-          🔴 <strong>계산 불가</strong> — 선택한 감량 속도의 하루 적자({fmt(plan.dailyDeficit)}kcal)가 TDEE({fmt(td)}kcal)를 초과해 <strong>목표 섭취 칼로리가 0 이하</strong>가 됩니다. 물리적으로 불가능한 계획이므로, 더 느린 감량 속도를 선택하거나 TDEE를 확인하세요.
+          <strong>계산 불가</strong> — 선택한 감량 속도의 하루 적자({fmt(plan.dailyDeficit)}kcal)가 TDEE({fmt(td)}kcal)를 초과해 <strong>목표 섭취 칼로리가 0 이하</strong>가 됩니다. 물리적으로 불가능한 계획이므로, 더 느린 감량 속도를 선택하거나 TDEE를 확인하세요.
           <button type="button" className={styles.copyBtn} style={{ marginTop: 10 }}
             onClick={() => setSpeedId('slow')}>
             안정 감량(0.5%/주)으로 변경
@@ -372,7 +372,7 @@ export default function WeightLossClient() {
             </div>
             {targetBMICat.isUnder && (
               <div className={styles.warnBox} style={{ marginTop: 10 }}>
-                ⚠️ <strong>목표 BMI {plan.targetBMI.toFixed(1)}은 저체중 범위</strong>입니다. 건강상 권장하지 않습니다 — 정상 범위(18.5~22.9) 목표를 권장합니다.
+                <strong>목표 BMI {plan.targetBMI.toFixed(1)}은 저체중 범위</strong>입니다. 건강상 권장하지 않습니다 — 정상 범위(18.5~22.9) 목표를 권장합니다.
               </div>
             )}
           </div>
@@ -380,12 +380,12 @@ export default function WeightLossClient() {
           {/* 안전 경고 */}
           {plan.safety.warnings.length > 0 && (
             <div className={plan.safety.severity === 'danger' ? styles.criticalBox : styles.warnBox}>
-              <strong>{plan.safety.severity === 'danger' ? '🔴 위험' : '⚠️ 안전 경고'}</strong>
+              <strong>{plan.safety.severity === 'danger' ? '위험' : '안전 경고'}</strong>
               <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                 {plan.safety.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
               </ul>
               <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
+                체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
               </p>
               {(plan.safety.severity === 'danger' || plan.safety.severity === 'warning') && (
                 <button type="button" className={styles.copyBtn} style={{ marginTop: 8 }}
@@ -558,19 +558,19 @@ export default function WeightLossClient() {
                   <span>매크로</span><span>g</span><span>kcal</span><span>%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--accent)' }}>
-                  <span>🥩 단백질 ({proteinTarget.gPerKg}g/kg)</span>
+                  <span>단백질 ({proteinTarget.gPerKg}g/kg)</span>
                   <span>{macros.protein.g}g</span>
                   <span>{fmt(macros.protein.kcal)}</span>
                   <span>{macros.protein.percent}%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--yellow-700)' }}>
-                  <span>🥑 지방 ({macros.adjusted ? Math.min(fatRatio, 20) : fatRatio}%)</span>
+                  <span>지방 ({macros.adjusted ? Math.min(fatRatio, 20) : fatRatio}%)</span>
                   <span>{macros.fat.g}g</span>
                   <span>{fmt(macros.fat.kcal)}</span>
                   <span>{macros.fat.percent}%</span>
                 </div>
                 <div className={styles.macroRow} style={{ borderLeftColor: 'var(--orange-600)' }}>
-                  <span>🍚 탄수화물</span>
+                  <span>탄수화물</span>
                   <span>{macros.carb.g}g</span>
                   <span>{fmt(macros.carb.kcal)}</span>
                   <span>{macros.carb.percent}%</span>
@@ -578,11 +578,11 @@ export default function WeightLossClient() {
               </div>
               {macros.adjusted && (
                 <div className={styles.warnBox} style={{ marginTop: 8 }}>
-                  ⚠️ 목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
+                  목표 섭취량이 너무 낮아 선택한 단백질·지방 목표를 모두 채울 수 없습니다. 합계가 {fmt(plan.targetDailyCalories)}kcal를 넘지 않도록 지방을 20% 이하로{macros.protein.g < Math.round(cw * proteinTarget.gPerKg) ? ', 단백질을 섭취량의 40%로' : ''} 조정했습니다. 감량 속도를 낮추는 것을 권장합니다.
                 </div>
               )}
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.6 }}>
-                💡 단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
+                단백질 {macros.protein.g}g ≈ 닭가슴살 {Math.round(macros.protein.g / 23)}× 100g · 계란 {Math.round(macros.protein.g / 6)}개 / 탄수 {macros.carb.g}g ≈ 밥 {(macros.carb.g / 75).toFixed(1)}공기. 감량 시 단백질 1.6g/kg 권장 (근손실 방지·포만감).
               </p>
             </div>
           )}
@@ -636,22 +636,22 @@ export default function WeightLossClient() {
                     targetDateResult.feasibility === 'caution' ? styles.severityCaution :
                     targetDateResult.feasibility === 'aggressive' ? styles.severityWarning : styles.severityDanger
                   }`}>
-                    {targetDateResult.feasibility === 'safe' && '🟢 안전'}
-                    {targetDateResult.feasibility === 'caution' && '🟡 주의'}
-                    {targetDateResult.feasibility === 'aggressive' && '🟠 적극'}
-                    {targetDateResult.feasibility === 'dangerous' && '🔴 위험'}
+                    {targetDateResult.feasibility === 'safe' && '안전'}
+                    {targetDateResult.feasibility === 'caution' && '주의'}
+                    {targetDateResult.feasibility === 'aggressive' && '적극'}
+                    {targetDateResult.feasibility === 'dangerous' && '위험'}
                   </span>
                 </div>
               </div>
 
               {targetDateResult.warnings.length > 0 && (
                 <div className={targetDateResult.feasibility === 'dangerous' ? styles.criticalBox : styles.warnBox}>
-                  <strong>{targetDateResult.feasibility === 'dangerous' ? '🔴 위험 — 권장 한도 초과' : '⚠️ 안전 경고'}</strong>
+                  <strong>{targetDateResult.feasibility === 'dangerous' ? '위험 — 권장 한도 초과' : '안전 경고'}</strong>
                   <ul style={{ paddingLeft: 18, marginTop: 6, marginBottom: 0 }}>
                     {targetDateResult.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
                   </ul>
                   <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                    💛 체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
+                    체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
                   </p>
                 </div>
               )}
@@ -677,10 +677,10 @@ export default function WeightLossClient() {
                           <small>약 {(alt.weeks / 4.33).toFixed(1)}개월</small>
                         </div>
                         <span className={styles.altPercent} style={{ color }}>
-                          {alt.feasibility === 'safe' && '🟢 안전'}
-                          {alt.feasibility === 'caution' && '🟡 주의'}
-                          {alt.feasibility === 'aggressive' && '🟠 적극'}
-                          {alt.feasibility === 'dangerous' && '🔴 위험'}
+                          {alt.feasibility === 'safe' && '안전'}
+                          {alt.feasibility === 'caution' && '주의'}
+                          {alt.feasibility === 'aggressive' && '적극'}
+                          {alt.feasibility === 'dangerous' && '위험'}
                           {alt.isRecommended && ' ★'}
                         </span>
                         <span className={styles.altPercent}>주 {alt.weeklyLossPercent}%</span>
@@ -690,7 +690,7 @@ export default function WeightLossClient() {
                   })}
                 </div>
                 <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8, lineHeight: 1.7 }}>
-                  💡 대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
+                  대안을 클릭하면 해당 기간으로 자동 변경됩니다. ★는 가장 안전한 옵션.
                 </p>
               </div>
             </>
@@ -760,7 +760,7 @@ export default function WeightLossClient() {
               </label>
               <div className={styles.exerciseTable}>
                 <div className={`${styles.exerciseRow} ${styles.headerRow}`}>
-                  <span></span><span>운동 종류</span><span style={{ textAlign: 'right' }}>METs</span><span style={{ textAlign: 'right' }}>시간</span>
+                  <span>운동 종류</span><span style={{ textAlign: 'right' }}>METs</span><span style={{ textAlign: 'right' }}>시간</span>
                 </div>
                 {EXERCISES
                   .map(e => ({ ...e, time: exerciseTimeFor(split.perSessionKcal, e, cw) }))
@@ -774,7 +774,6 @@ export default function WeightLossClient() {
                       style={selectedExerciseId === e.id ? { borderColor: 'var(--accent)', background: 'var(--accent-dim)' } : {}}
                       onClick={() => setSelectedExerciseId(e.id)}
                       onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setSelectedExerciseId(e.id) } }}>
-                      <span className={styles.exerciseIcon}>{e.icon}</span>
                       <span className={styles.exerciseName}>{e.name}</span>
                       <span className={styles.exerciseMet}>{e.met}</span>
                       <span className={styles.exerciseTime}>약 {e.time.minutes}분</span>
@@ -782,21 +781,21 @@ export default function WeightLossClient() {
                   ))}
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
-                💡 METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
+                METs(Metabolic Equivalent of Task) 표준값 기반 — kcal/h = METs × 체중(kg) × 1.05.
                 실제 소모는 강도·심박·개인차에 따라 ±20% 차이 가능. 스마트워치 데이터 활용 권장.
               </p>
             </div>
           )}
 
           <div className={styles.infoBox}>
-            💡 <strong>식단 + 운동 병행이 가장 안정적</strong> — 식단만(100%): 빠르지만 근손실↑·정체기 빠름 / 운동만(100%): 너무 많은 운동 시간 필요·부상 위험↑ / <strong style={{ color: 'var(--text)' }}>균형(60/40)</strong>: 근육 유지·심혈관 건강·지속 가능.
+            <strong>식단 + 운동 병행이 가장 안정적</strong> — 식단만(100%): 빠르지만 근손실↑·정체기 빠름 / 운동만(100%): 너무 많은 운동 시간 필요·부상 위험↑ / <strong style={{ color: 'var(--text)' }}>균형(60/40)</strong>: 근육 유지·심혈관 건강·지속 가능.
           </div>
         </>
       )}
 
       {/* 면책 강화 */}
       <div className={styles.warnBox}>
-        💛 <strong>건강한 다이어트의 핵심은 &lsquo;빠르게&rsquo;가 아닌 &lsquo;꾸준히&rsquo;.</strong>
+        <strong>건강한 다이어트의 핵심은 &lsquo;빠르게&rsquo;가 아닌 &lsquo;꾸준히&rsquo;.</strong>
         체중 강박·다이어트 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong>1577-0199</strong> · 자살예방 <strong>109</strong> (24시간) · 한국섭식장애협회.
         18세 미만·임산부·만성질환자는 본 도구를 사용하지 마세요.
       </div>

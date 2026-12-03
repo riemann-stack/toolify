@@ -144,12 +144,12 @@ export default function EasyTab() {
   function handleCopy() {
     if (!pace) return
     const lines = [
-      '🏃 LSD·이지런 페이스',
+      'LSD·이지런 페이스',
       `기준 기록: ${DIST_PRESETS.find(d => d.km === distKm)?.label ?? distKm + 'km'} ${fmtDur(raceSec)}`,
       `이지/LSD 페이스: ${fmtPace(pace.easyFast)} ~ ${fmtPace(pace.easySlow)} /km`,
       `마라톤 페이스: ${fmtPace(pace.paceM)} · 임계(템포): ${fmtPace(pace.threshold)} /km`,
       hr ? `존2 심박: ${hr.z2Lo}~${hr.z2Hi} bpm (최대 ${hr.maxHr})` : '',
-      `🚦 ${fmtPace(pace.easyFast)}보다 빠른 이지런은 회색지대(정크 마일)`,
+      `${fmtPace(pace.easyFast)}보다 빠른 이지런은 회색지대(정크 마일)`,
       'youtil.kr/tools/sports/interval-training?tab=easy',
     ].filter(Boolean)
     navigator.clipboard?.writeText(lines.join('\n')).then(() => {
@@ -205,7 +205,7 @@ export default function EasyTab() {
 
           {/* 회색지대 경고 */}
           <div className={s.grayCard}>
-            🚦 <strong>{fmtPace(pace.easyFast)}보다 빠른 이지런은 &lsquo;회색지대(정크 마일)&rsquo;</strong>입니다.
+            <strong>{fmtPace(pace.easyFast)}보다 빠른 이지런은 &lsquo;회색지대(정크 마일)&rsquo;</strong>입니다.
             마라톤 페이스({fmtPace(pace.paceM)})와 이지 페이스 사이는 &ldquo;힘들진 않은데 회복도 안 되는&rdquo; 애매한 구간 —
             여기서 매일 뛰면 피로만 쌓이고 유산소 토대는 안 늘어납니다. <strong>의식적으로 더 느리게.</strong>
           </div>
@@ -259,7 +259,7 @@ export default function EasyTab() {
               </div>
             )}
             <div className={s.infoBox}>
-              💬 <strong>대화 테스트</strong> — 옆 사람과 문장을 끊김 없이 말할 수 있고, 코로만 호흡해도 버틸 정도면 이지 강도입니다. 말이 끊기면 너무 빠른 것.
+              <strong>대화 테스트</strong> — 옆 사람과 문장을 끊김 없이 말할 수 있고, 코로만 호흡해도 버틸 정도면 이지 강도입니다. 말이 끊기면 너무 빠른 것.
             </div>
           </div>
 
@@ -300,7 +300,7 @@ export default function EasyTab() {
                   </div>
                 </div>
                 <div className={s.infoBox}>
-                  🦵 마라톤 준비는 거리보다 <strong>&lsquo;발 위에서 보낸 시간(time on feet)&rsquo;</strong>이 핵심입니다. 처음 5~10분은 더 천천히 워밍업하고, 컨디션이 좋으면 마지막 구간만 살짝 올리세요(네거티브 스플릿).
+                  마라톤 준비는 거리보다 <strong>&lsquo;발 위에서 보낸 시간(time on feet)&rsquo;</strong>이 핵심입니다. 처음 5~10분은 더 천천히 워밍업하고, 컨디션이 좋으면 마지막 구간만 살짝 올리세요(네거티브 스플릿).
                 </div>
               </>
             )}

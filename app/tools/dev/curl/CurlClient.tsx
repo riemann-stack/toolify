@@ -81,7 +81,7 @@ export default function CurlClient() {
   /* 입력 길이 제한 */
   const onInputChange = (val: string) => {
     if (byteLength(val) > MAX_INPUT_BYTES) {
-      setToast('⚠️ 50KB 초과 — 추가 입력 차단')
+      setToast('50KB 초과 — 추가 입력 차단')
       setTimeout(() => setToast(''), 3000)
       let cut = val
       while (byteLength(cut) > MAX_INPUT_BYTES) cut = cut.slice(0, Math.floor(cut.length * 0.95))
@@ -169,23 +169,23 @@ export default function CurlClient() {
             />
             {parseErr && (
               <div className={s.errorBox}>
-                ❌ <strong>파싱 오류</strong>: {parseErr.error}
+                ✕ <strong>파싱 오류</strong>: {parseErr.error}
                 {parseErr.suggestions && (
                   <ul className={s.errorSuggestions}>
-                    {parseErr.suggestions.map((sg, i) => <li key={i}>💡 {sg}</li>)}
+                    {parseErr.suggestions.map((sg, i) => <li key={i}>{sg}</li>)}
                   </ul>
                 )}
               </div>
             )}
             {parsed && parsed.unsupportedFlags.length > 0 && (
               <div className={s.warnBox}>
-                <strong>⚠️ 미지원 옵션</strong>: {parsed.unsupportedFlags.join(', ')} —
+                <strong>미지원 옵션</strong>: {parsed.unsupportedFlags.join(', ')} —
                 생성 코드에 반영되지 않습니다. 가이드 탭 참고.
               </div>
             )}
             {parsed && parsed.warnings.length > 0 && (
               <div className={s.warnBox}>
-                {parsed.warnings.map((w, i) => <div key={i}>⚠️ {w}</div>)}
+                {parsed.warnings.map((w, i) => <div key={i}>{w}</div>)}
               </div>
             )}
             {parsed && (
@@ -232,7 +232,7 @@ export default function CurlClient() {
               {LANG_META.map((lang) => (
                 <div key={lang.id} className={s.codeCard}>
                   <div className={s.codeHeader}>
-                    <span className={s.codeLang}>{lang.emoji} <strong>{lang.name}</strong></span>
+                    <span className={s.codeLang}><strong>{lang.name}</strong></span>
                     <button className={s.smBtn} onClick={() => copy(lang.id, codes[lang.id])}>
                       {copiedKey === lang.id ? '✓ 복사됨' : '복사'}
                     </button>
@@ -260,7 +260,7 @@ export default function CurlClient() {
           <div className={s.card}>
             <div className={s.cardHeaderFlex}>
               <span className={s.cardLabel} style={{ marginBottom: 0 }}>URL</span>
-              <button className={s.smBtn} onClick={() => copy('url', parsed.url)}>{copiedKey === 'url' ? '✓' : '📋'}</button>
+              <button className={s.smBtn} onClick={() => copy('url', parsed.url)}>{copiedKey === 'url' ? '복사됨' : '복사'}</button>
             </div>
             <code className={s.urlBlock}>{parsed.url}</code>
             <div className={s.urlParts}>
@@ -301,7 +301,7 @@ export default function CurlClient() {
                     <tr key={i} className={h.sensitive ? s.rowSensitive : ''}>
                       <td className={s.kvKey}>
                         {h.key}
-                        {h.sensitive && <span className={s.sensitiveBadge}>⚠️ 민감</span>}
+                        {h.sensitive && <span className={s.sensitiveBadge}>민감</span>}
                       </td>
                       <td className={s.kvValue}>
                         <code>{opts.maskSensitive && h.sensitive ? maskValue(h.value) : h.value}</code>
@@ -353,7 +353,7 @@ export default function CurlClient() {
                 <span className={s.cardLabel} style={{ marginBottom: 0 }}>
                   Body — {parsed.bodyType.toUpperCase()}
                 </span>
-                <button className={s.smBtn} onClick={() => copy('body', parsed.rawBody)}>{copiedKey === 'body' ? '✓' : '📋'}</button>
+                <button className={s.smBtn} onClick={() => copy('body', parsed.rawBody)}>{copiedKey === 'body' ? '복사됨' : '복사'}</button>
               </div>
               {parsed.bodyType === 'json' && parsed.bodyParsed !== undefined && (
                 <pre className={s.codeBlock}>{prettyJson(JSON.stringify(parsed.bodyParsed))}</pre>
@@ -375,7 +375,7 @@ export default function CurlClient() {
                     {parsed.bodyMultipart.map((m, i) => (
                       <tr key={i}>
                         <td className={s.kvKey}>{m.name}</td>
-                        <td>{m.isFile ? '📎 file' : 'text'}</td>
+                        <td>{m.isFile ? 'file' : 'text'}</td>
                         <td className={s.kvValue}><code>{m.isFile ? m.filePath : m.value}</code></td>
                       </tr>
                     ))}
@@ -431,7 +431,7 @@ export default function CurlClient() {
                   className={`${s.categoryBtn} ${filter === c.id ? s.categoryBtnActive : ''}`}
                   onClick={() => setFilter(c.id as CategoryId | 'all')}
                 >
-                  {c.emoji} {c.label}
+                  {c.label}
                 </button>
               ))}
             </div>
@@ -440,7 +440,7 @@ export default function CurlClient() {
           <div className={s.exampleGrid}>
             {filteredExamples.map((ex) => (
               <div key={ex.id} className={s.exampleCard}>
-                <p className={s.exampleName}>{ex.emoji} {ex.name}</p>
+                <p className={s.exampleName}>{ex.name}</p>
                 <p className={s.exampleDesc}>{ex.desc}</p>
                 <pre className={s.examplePreview}>{ex.command.length > 200 ? ex.command.slice(0, 200) + '...' : ex.command}</pre>
                 <button className={s.applyBtn} onClick={() => applyExample(ex.command)}>
@@ -522,7 +522,7 @@ export default function CurlClient() {
 
           {/* 미지원 옵션 */}
           <div className={s.warnBoxSolid}>
-            <p className={s.warnTitle}>⚠️ 미지원 옵션 (생성 코드에 반영 X)</p>
+            <p className={s.warnTitle}>미지원 옵션 (생성 코드에 반영 X)</p>
             <ul className={s.warnList}>
               <li><code className={s.codeMono}>@filename</code> 파일 업로드 — multipart <code className={s.codeMono}>-F file=@photo.jpg</code>는 지원하지만 <code className={s.codeMono}>-d @body.txt</code>는 X</li>
               <li><code className={s.codeMono}>--cert</code> / <code className={s.codeMono}>--key</code> — TLS 클라이언트 인증서</li>
@@ -539,7 +539,7 @@ export default function CurlClient() {
 
           {/* 보안 주의 */}
           <div className={s.dangerBoxSolid}>
-            <p className={s.dangerTitle}>🚨 보안 주의</p>
+            <p className={s.dangerTitle}>보안 주의</p>
             <ul className={s.warnList}>
               <li><strong>Authorization · Cookie · X-API-Key 등 민감 헤더는 외부 전송·공유 금지</strong></li>
               <li>본 도구는 모두 브라우저에서 처리 — <strong>외부 전송 0</strong>, Network 탭으로 확인 가능</li>

@@ -351,7 +351,7 @@ export default function MicrowaveClient() {
                 차이 <strong style={{ color: diff > 0 ? 'var(--orange-600)' : 'var(--accent)' }}>
                   {diff > 0 ? '+' : ''}{Math.round(diff)}초
                 </strong>
-                {' · '}{myW > refW ? '⬇️ 더 짧게' : myW < refW ? '⬆️ 더 길게' : '동일'}
+                {' · '}{myW > refW ? '↓ 더 짧게' : myW < refW ? '↑ 더 길게' : '동일'}
               </p>
               <button
                 className={s.playBtn}
@@ -381,7 +381,7 @@ export default function MicrowaveClient() {
                 return (
                   <div key={c.w} className={s.barRow}>
                     <span className={s.barLabel}>
-                      {c.w}W{isMine && ' 👤'}{isRef && !isMine && ' 📋'}
+                      {c.w}W{isMine && ' 변환'}{isRef && !isMine && ' 기준'}
                     </span>
                     <div className={s.barTrack}>
                       <div
@@ -426,7 +426,6 @@ export default function MicrowaveClient() {
                   aria-pressed={foodId === f.id}
                   type="button"
                 >
-                  <span className={s.foodEmoji}>{f.emoji}</span>
                   <span className={s.foodLabel}>{f.shortLabel}</span>
                 </button>
               ))}
@@ -435,7 +434,7 @@ export default function MicrowaveClient() {
 
           {food.forbidden ? (
             <div className={s.warnCardStrong}>
-              <strong>🚨 {food.label}</strong>
+              <strong>{food.label}</strong>
               <p>{food.warning}</p>
               <p style={{ marginTop: 8 }}>{food.tip}</p>
             </div>
@@ -445,7 +444,7 @@ export default function MicrowaveClient() {
                 <span className={s.cardLabel}>전자레인지·양·온도</span>
                 {food.defrostMode ? (
                   <div className={s.warnNote} style={{ marginBottom: 12 }}>
-                    🧊 해동은 <strong>해동 모드(약 200W)</strong> 기준입니다. 일반 출력(W) 환산과 무관하니 전자레인지의 해동 버튼을 사용하세요.
+                    해동은 <strong>해동 모드(약 200W)</strong> 기준입니다. 일반 출력(W) 환산과 무관하니 전자레인지의 해동 버튼을 사용하세요.
                   </div>
                 ) : (
                   <div className={s.field}>
@@ -497,7 +496,7 @@ export default function MicrowaveClient() {
                           aria-pressed={startTemp === t.id}
                           type="button"
                         >
-                          {t.emoji} {t.label.split(' ')[0]}
+                          {t.label.split(' ')[0]}
                         </button>
                       ))}
                     </div>
@@ -509,7 +508,7 @@ export default function MicrowaveClient() {
 
               <ResultBand>
                 <div className={`${s.hero} ui-receipt`} role="status">
-                  <p className={s.heroLabel}>{food.emoji} {food.label} · {qtyLabel}</p>
+                  <p className={s.heroLabel}>{food.label} · {qtyLabel}</p>
                   <p className={s.heroValue}>
                     <strong><RollingNumber value={fmtSec(foodConverted)} /></strong>
                   </p>
@@ -518,7 +517,7 @@ export default function MicrowaveClient() {
                       ? <>해동 모드(약 200W) · {qtyLabel}</>
                       : <>표준 {food.baseW}W {fmtSec(food.baseSec)} → 내 {foodMyW}W ({tempMeta.label})</>}
                     {food.restSec > 0 && (
-                      <><br />⏸️ 휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
+                      <><br />휴지 {fmtSec(food.restSec)} → 추가 가열 <strong>{fmtSec(foodRest)}</strong></>
                     )}
                   </p>
                   <button
@@ -547,7 +546,7 @@ export default function MicrowaveClient() {
                 </div>
                 {food.warning && (
                   <div className={s.warnNote}>
-                    ⚠️ {food.warning}
+                    {food.warning}
                   </div>
                 )}
                 <div className={s.tableScroll} style={{ marginTop: 12 }}>
@@ -565,7 +564,7 @@ export default function MicrowaveClient() {
                       <tr><td>용기 메모</td><td>{food.container}</td></tr>
                       <tr><td>{food.defrostMode ? `${DEFROST_UNIT_G}g → ${qtyLabel} 보정` : `1인분 → ${portionN}인분 보정`}</td><td className={s.cellMono}>×{qtyMul.toFixed(2)}</td></tr>
                       {!food.defrostMode && (
-                        <tr><td>{tempMeta.emoji} 온도 보정 (라벨 {labelTempMeta.label.split(' ')[0]} 기준)</td><td className={s.cellMono}>×{tempMul.toFixed(2)}</td></tr>
+                        <tr><td>온도 보정 (라벨 {labelTempMeta.label.split(' ')[0]} 기준)</td><td className={s.cellMono}>×{tempMul.toFixed(2)}</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -685,17 +684,17 @@ export default function MicrowaveClient() {
                     ▶ 계속
                   </button>
                   <button className={s.resetBtn} onClick={resetTimer} type="button">
-                    ⏹ 리셋
+                    ■ 리셋
                   </button>
                 </>
               )}
               {running && (
                 <>
                   <button className={s.pauseBtn} onClick={() => setRunning(false)} type="button">
-                    ⏸ 일시정지
+                    일시정지
                   </button>
                   <button className={s.resetBtn} onClick={resetTimer} type="button">
-                    ⏹ 리셋
+                    ■ 리셋
                   </button>
                 </>
               )}
@@ -717,17 +716,17 @@ export default function MicrowaveClient() {
         <>
           {VESSELS.map((v) => {
             const titles = {
-              safe: { emoji: '✅', label: '사용 가능 용기', color: 'var(--teal-600)' },
-              caution: { emoji: '⚠️', label: '주의 용기', color: 'var(--amber-600)' },
-              forbidden: { emoji: '❌', label: '절대 금지', color: 'var(--pink-600)' },
+              safe: { label: '사용 가능 용기', color: 'var(--teal-600)' },
+              caution: { label: '주의 용기', color: 'var(--amber-600)' },
+              forbidden: { label: '절대 금지', color: 'var(--pink-600)' },
             }[v.category]
             return (
               <div key={v.category} className={s.card}>
-                <span className={s.cardLabel} style={{ color: titles.color }}>{titles.emoji} {titles.label}</span>
+                <span className={s.cardLabel} style={{ color: titles.color }}>{titles.label}</span>
                 <div className={s.vesselGrid}>
                   {v.items.map((it, i) => (
                     <div key={i} className={s.vesselCard} style={{ borderLeftColor: titles.color }}>
-                      <p className={s.vesselHead}><span className={s.vesselEmoji}>{it.emoji}</span> <strong>{it.label}</strong></p>
+                      <p className={s.vesselHead}> <strong>{it.label}</strong></p>
                       <p className={s.vesselDesc}>{it.desc}</p>
                     </div>
                   ))}
@@ -741,7 +740,7 @@ export default function MicrowaveClient() {
             <div className={s.tipsGrid}>
               {GOLDEN_TIPS.map((t, i) => (
                 <div key={i} className={s.tipCard}>
-                  <p className={s.tipHead}>{t.emoji} <strong>{t.title}</strong></p>
+                  <p className={s.tipHead}><strong>{t.title}</strong></p>
                   <p className={s.tipDesc}>{t.desc}</p>
                 </div>
               ))}
@@ -749,7 +748,7 @@ export default function MicrowaveClient() {
           </div>
 
           <div className={s.warnCardStrong}>
-            <strong>🚨 절대 금지 5가지</strong>
+            <strong>절대 금지 5가지</strong>
             <p>
               1. <strong>계란 통째 가열</strong> — 폭발 (노른자 칼집 + 흰자 풀기)<br />
               2. <strong>알루미늄 호일·캔</strong> — 스파크 → 화재<br />

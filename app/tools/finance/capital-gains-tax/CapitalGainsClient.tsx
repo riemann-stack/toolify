@@ -384,7 +384,7 @@ export default function CapitalGainsClient() {
       ) : noGain ? (
         <ResultBand>
           <div className={`${s.heroFree} ui-receipt`}>
-            <p className={s.heroFreeIcon} aria-hidden>➖</p>
+            <p className={s.heroFreeIcon} aria-hidden>−</p>
             <p className={s.heroFreeValue} role="status">양도차익 없음</p>
             <p className={s.heroFreeSub}>
               양도가액이 취득가액+필요경비 이하라 과세할 양도차익이 없습니다(양도차손).
@@ -394,7 +394,7 @@ export default function CapitalGainsClient() {
       ) : result.taxFree ? (
         <ResultBand>
           <div className={`${s.heroFree} ui-receipt`}>
-            <p className={s.heroFreeIcon} aria-hidden>✅</p>
+            <p className={s.heroFreeIcon} aria-hidden>✓</p>
             <p className={s.heroFreeValue} role="status">비과세</p>
             <div className={s.badges}>
               <span className={`${s.badge} ${s.badgeFree}`}>요건 충족 가정 · 확정 아님</span>

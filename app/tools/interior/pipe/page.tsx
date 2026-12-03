@@ -312,17 +312,16 @@ export default function PipePage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
-          { href: '/tools/interior/screw', icon: '🔩', name: '나사 규격 계산기', desc: 'PT 나사·관통홀·인치↔mm' },
-          { href: '/tools/interior/screw?tab=bolt', icon: '🔧', name: '볼트·너트 스패너 사이즈', desc: 'ISO/JIS · 알렌·와셔·토크' },
-          { href: '/tools/interior/molding', icon: '📏', name: '몰딩 계산기', desc: '천장·걸레받이·문틀 둘레' },
-          { href: '/tools/interior/wire', icon: '⚡', name: '전선 굵기 계산기', desc: '허용전류·차단기·전압강하' },
+          { href: '/tools/interior/screw', name: '나사 규격 계산기', desc: 'PT 나사·관통홀·인치↔mm' },
+          { href: '/tools/interior/screw?tab=bolt', name: '볼트·너트 스패너 사이즈', desc: 'ISO/JIS · 알렌·와셔·토크' },
+          { href: '/tools/interior/molding', name: '몰딩 계산기', desc: '천장·걸레받이·문틀 둘레' },
+          { href: '/tools/interior/wire', name: '전선 굵기 계산기', desc: '허용전류·차단기·전압강하' },
         ].map((t) => (
           <Link key={t.href} href={t.href} style={{
             display: 'flex', alignItems: 'center', gap: 12,
             background: 'var(--bg2)', border: '1px solid var(--border)',
             borderRadius: 'var(--radius-m)', padding: '14px 16px', textDecoration: 'none',
           }}>
-            <span style={{ fontSize: 22, flexShrink: 0 }}>{t.icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 3 }}>{t.name}</div>
               <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{t.desc}</div>
