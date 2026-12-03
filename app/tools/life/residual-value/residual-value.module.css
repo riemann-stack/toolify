@@ -20,6 +20,11 @@
 /* 필드 */
 .fieldGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+/* 휴대폰: 이름표 왼쪽 + 칸 오른쪽 한 줄 (구입가격·사용 기간) */
+@media (max-width: 600px) {
+  .inlineField { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 8px; }
+  .inlineField .miniLabel { white-space: nowrap; }
+}
 .select {
   width: 100%; min-width: 0; font-size: 16px; color: var(--text); background: var(--bg);
   border: 1px solid var(--border); border-radius: var(--radius-s); padding: 10px; font-family: inherit;
@@ -44,15 +49,17 @@
   border: 1px solid var(--border); border-radius: var(--radius-s); padding: 9px 10px; font-family: inherit;
 }
 
-/* 유형 */
+/* 유형 — 한 줄 버튼, 고른 유형 설명은 아래 */
 .caseGroup { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 .caseBtn {
-  display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left;
+  display: flex; align-items: center; text-align: left;
+  min-height: 44px;
   border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius-m);
-  padding: 10px 14px; cursor: pointer; font-family: inherit;
+  padding: 0 14px; cursor: pointer; font-family: inherit;
 }
 .caseName { font-size: 15px; font-weight: 700; color: var(--text); }
-.caseDesc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.on .caseName { color: var(--accent-ink); }
+.caseDesc { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
 
 /* 결과 */
 .resultCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 20px; text-align: center; }

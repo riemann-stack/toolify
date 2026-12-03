@@ -86,7 +86,8 @@ export default function ResidualValueClient() {
                   ))}
                 </select>
               </label>
-              <label className={s.field}>
+              {/* 휴대폰에서는 이름표 옆 칸 (구입가격·사용 기간) */}
+              <label className={`${s.field} ${s.inlineField}`}>
                 <span className={s.miniLabel}>구입가격</span>
                 <span className={s.wonBox}>
                   <input className={s.wonInput} type="text" inputMode="numeric" value={price}
@@ -96,7 +97,7 @@ export default function ResidualValueClient() {
               </label>
             </div>
             <div className={s.fieldGrid}>
-              <div className={s.field}>
+              <div className={`${s.field} ${s.inlineField}`}>
                 <span className={s.miniLabel}>사용 기간</span>
                 <span className={s.periodRow}>
                   <input className={s.numInput} type="text" inputMode="numeric" value={years}
@@ -108,6 +109,7 @@ export default function ResidualValueClient() {
                 </span>
               </div>
             </div>
+            {/* 배상 유형 — 한 줄 버튼 3개, 고른 유형의 설명은 아래 한 줄 (예전엔 버튼마다 두세 줄) */}
             <div className={s.caseGroup} role="group" aria-label="배상 유형 선택">
               {CASES.map((c) => (
                 <button key={c.id} type="button"
@@ -115,10 +117,10 @@ export default function ResidualValueClient() {
                   aria-pressed={caseType === c.id}
                   onClick={() => setCaseType(c.id)}>
                   <span className={s.caseName}>{c.label}</span>
-                  <span className={s.caseDesc}>{c.desc}</span>
                 </button>
               ))}
             </div>
+            <p className={s.caseDesc}>{CASES.find((c) => c.id === caseType)!.desc}</p>
           </div>
 
           <ResultBand>
