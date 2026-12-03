@@ -30,7 +30,14 @@ export const LOCAL_INCOME_TAX_RATIO = 0.1
  *  간이세액표 해당란 세액(1)을 기준으로, 근로자가 신청하면 100분의 80 또는 100분의 120. 기준일 2026-09 */
 export const WITHHOLDING_RATIO_OPTIONS = [0.8, 1, 1.2] as const
 
-function bracketOf(taxBase: number): IncomeTaxBracket {
+/** 근로소득 간이세액표의 자녀 세액 차감 대상 — 소득세법 시행령 §194① [별표 2] 근로소득 간이세액표(개정 2026.2.27)의
+ *  '공제대상가족 중 8세 이상 20세 이하 자녀'. 매달 원천징수에만 쓰는 기준으로, 연말정산 자녀세액공제(소득세법 §59의2,
+ *  2026.4.21 개정 — lib/krYearEndTax CHILD_CREDIT_AGE_RULES, 2026 귀속 9세 이상)와 다르다. 기준일 2026-12
+ *  (별표 2가 바뀌면 여기만 고친다) */
+export const WITHHOLDING_CHILD_AGE = { min: 8, max: 20 } as const
+
+/** 과세표준(원)이 속한 누진세율 구간 */
+export function bracketOf(taxBase: number): IncomeTaxBracket {
   return BRACKETS_2026.find(b => taxBase <= b.upTo) ?? BRACKETS_2026[BRACKETS_2026.length - 1]
 }
 
@@ -47,6 +54,28 @@ export function marginalRate(taxBase: number, opts?: { localTax?: boolean }): nu
   const b = bracketOf(Math.max(0, taxBase))
   return opts?.localTax ? Math.round(b.rate * (1 + LOCAL_INCOME_TAX_RATIO) * 10_000) / 10_000 : b.rate
 }
+
+/* ── 근로소득 비과세 한도 (salary 계산기 비과세 항목·가이드 표) ──
+   소득세법 §12 3호와 같은 법 시행령 §12(실비변상적 급여)·§17(생산직 야간근로수당 등). 기준일 2026-12
+   (시행령 2026.2.27 개정 반영). 회사가 해당 명목으로 지급하고 요건을 갖춰야 비과세된다. */
+/** 식사대 — 법 §12 3호 러목: 식사 등을 제공받지 않는 근로자가 받는 월 20만원 이하 */
+export const NONTAX_MEAL_MONTHLY = 200_000
+/** 자가운전보조금 — 시행령 §12 3호: 본인 차량을 업무에 쓰고 실제 여비 대신 받는 월 20만원 이내 */
+export const NONTAX_CAR_MONTHLY = 200_000
+/** 출산·보육수당 — 법 §12 3호 머목 2): 과세기간 개시일 기준 6세 이하 자녀 1명당 월 20만원 이내 */
+export const NONTAX_CHILDCARE_MONTHLY = 200_000
+export const NONTAX_CHILDCARE_MAX_AGE = 6
+/** 연구보조비·연구활동비 — 시행령 §12 12호: 연구기관·기업부설연구소 연구원 등 월 20만원 이내 */
+export const NONTAX_RESEARCH_MONTHLY = 200_000
+/** 취재수당 — 시행령 §12 14호: 기자 등이 취재활동과 관련해 받는 월 20만원 이내 */
+export const NONTAX_PRESS_MONTHLY = 200_000
+/** 생산직 등 연장·야간·휴일근로수당 — 법 §12 3호 더목, 시행령 §17②1호 연 240만원 이하.
+ *  대상: 시행령 §17① 월정액급여 260만원 이하 · 직전 과세기간 총급여 3,700만원 이하 (2026.2.27 개정) */
+export const NONTAX_PRODUCTION_OVERTIME = {
+  annualMax: 2_400_000,
+  monthlyWageMax: 2_600_000,
+  prevYearGrossMax: 37_000_000,
+} as const
 
 /* ── 근로소득 (salary·year-end-tax 공유 단일소스, 2024~2026 동일) ── */
 

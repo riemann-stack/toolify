@@ -9,7 +9,12 @@ import { INSURANCE_RATES, clampPensionBase, pensionBaseAt } from './krInsuranceR
 export const YEAR_END_TAX_YEAR = 2026
 
 export const PERSONAL_DEDUCTION = 1_500_000 // 기본공제 1인당 150만
+/** 기본공제대상 배우자·부양가족의 소득요건 — 해당 과세기간 소득금액 합계액 100만원 이하
+ *  (총급여 500만원 이하 근로소득만 있으면 포함). 소득세법 §50①2·3호, 기준일 2026-12 */
+export const DEPENDENT_INCOME_LIMIT = 1_000_000
 export const ELDERLY_ADD = 1_000_000 // 경로우대(70세↑) 1인 100만
+/** 경로우대 추가공제 나이 — 70세 이상(소득세법 §51①1호), 기준일 2026-12 */
+export const ELDERLY_AGE = 70
 export const DISABLED_ADD = 2_000_000 // 장애인 1인 200만
 export const CARD_THRESHOLD_RATE = 0.25 // 신용카드 등 소득공제 문턱 = 총급여 25%
 export const CARD_RATE_CREDIT = 0.15 // 신용카드
@@ -40,6 +45,10 @@ export const MEDICAL_RATE = 0.15
 /* 소득세법 §59의4②1호: 본인·65세 이상·6세 이하·장애인·중증질환자 등(2호) 외 기본공제대상자의 의료비는
    총급여 3% 초과분 중 연 700만원까지. 1호 의료비가 3%에 못 미치면 모자란 만큼 2호 의료비에서 뺀다(2호 단서). */
 export const MEDICAL_OTHERS_LIMIT = 7_000_000
+/** 한도 없는 의료비(§59의4②2호)의 나이 기준 — 나목 과세기간 개시일 현재 6세 이하, 다목 과세기간 종료일 현재 65세 이상.
+ *  기준일 2026-12 */
+export const MEDICAL_INFANT_MAX_AGE = 6
+export const MEDICAL_SENIOR_AGE = 65
 /* 소득세법 §59의4② 본문 괄호: 3호 미숙아·선천성이상아 의료비 20%, 4호 난임시술비 30% (그 밖은 15%).
    이 계산기는 두 항목을 따로 입력받지 않아 15%로만 계산한다 — 페이지 '미반영' 안내 문구용. 기준일 2026-09. */
 export const MEDICAL_RATE_PREMATURE = 0.2
@@ -56,6 +65,18 @@ export const PENSION_CREDIT_GROSS_CUT = 55_000_000 // 연금/월세 고율 적�
 export const PENSION_CREDIT_RATE_HIGH = 0.15 // 총급여 5,500만↓ 연금계좌 세액공제율
 export const PENSION_CREDIT_RATE_LOW = 0.12 // 총급여 5,500만↑
 export const LOCAL_TAX_RATE = LOCAL_INCOME_TAX_RATIO // 지방소득세 10% — lib/krIncomeTax 단일 소스(지방세법 §103의13)
+
+/** 연금계좌 세액공제율 — 총급여 5,500만원 이하 15%, 초과 12% (소득세법 §59의3①). calcYearEnd·계산기 절세 팁 공용 */
+export function pensionAccountCreditRate(gross: number): number {
+  return gross <= PENSION_CREDIT_GROSS_CUT ? PENSION_CREDIT_RATE_HIGH : PENSION_CREDIT_RATE_LOW
+}
+
+/** 월세 세액공제율 — 총급여 5,500만원 이하 17%, 8,000만원 이하 15%, 그 위는 대상 아님(0) (조세특례제한법 §95의2①).
+ *  무주택 세대주 요건은 calcYearEnd가 따로 본다 */
+export function rentCreditRate(gross: number): number {
+  if (!(gross <= RENT_GROSS_CAP)) return 0
+  return gross <= PENSION_CREDIT_GROSS_CUT ? RENT_RATE_LOW : RENT_RATE_HIGH
+}
 
 /* 자녀세액공제 대상 나이 — 소득세법 §59의2① (개정 2026.4.21 법률 제21548호: '8세 이상' → '13세 이상').
    같은 법 부칙 §2②: 2026~2029년 과세기간분은 9·10·11·12세 이상으로 1세씩 단계 적용, 2030년부터 13세 이상.
@@ -263,7 +284,7 @@ export function calcYearEnd(input: YearEndInput): YearEndResult {
   // 연금계좌
   const ps = Math.min(Math.max(0, input.pensionSavings), PENSION_SAVINGS_LIMIT)
   const pensionEligible = Math.min(ps + Math.max(0, input.irp), PENSION_TOTAL_LIMIT)
-  const pensionRate = gross <= PENSION_CREDIT_GROSS_CUT ? PENSION_CREDIT_RATE_HIGH : PENSION_CREDIT_RATE_LOW
+  const pensionRate = pensionAccountCreditRate(gross)
   const pensionAccountCredit = Math.round(pensionEligible * pensionRate)
 
   // 특별세액공제
@@ -279,7 +300,7 @@ export function calcYearEnd(input: YearEndInput): YearEndResult {
   // 월세
   let rentCredit = 0
   if (input.isHomeless && gross <= RENT_GROSS_CAP && input.monthlyRent > 0) {
-    const rentRate = gross <= PENSION_CREDIT_GROSS_CUT ? RENT_RATE_LOW : RENT_RATE_HIGH
+    const rentRate = rentCreditRate(gross)
     rentCredit = Math.round(Math.min(Math.max(0, input.monthlyRent), RENT_LIMIT) * rentRate)
   }
 

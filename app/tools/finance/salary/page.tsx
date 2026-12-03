@@ -4,11 +4,18 @@ import { buildMetadata } from '@/lib/seo'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from "@/components/ToolSection"
 import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE } from './salaryUtils'
-import { INSURANCE_RATES, MIN_HOURLY_WAGE, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
+import {
+  INSURANCE_RATES, MIN_HOURLY_WAGE, pensionBasePeriodLabel, PENSION_RATE_LAW, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
+} from '@/lib/krInsuranceRates'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
-import { BRACKETS_2026, LOCAL_INCOME_TAX_RATIO } from '@/lib/krIncomeTax'
-import { childCreditBirthYears, YEAR_END_TAX_YEAR } from '@/lib/krYearEndTax'
+import {
+  BRACKETS_2026, LOCAL_INCOME_TAX_RATIO, bracketOf, progressiveTax, WITHHOLDING_CHILD_AGE,
+  NONTAX_MEAL_MONTHLY, NONTAX_CAR_MONTHLY, NONTAX_CHILDCARE_MONTHLY, NONTAX_CHILDCARE_MAX_AGE,
+  NONTAX_RESEARCH_MONTHLY, NONTAX_PRESS_MONTHLY, NONTAX_PRODUCTION_OVERTIME,
+} from '@/lib/krIncomeTax'
+import { childCreditBirthYears, YEAR_END_TAX_YEAR, PERSONAL_DEDUCTION } from '@/lib/krYearEndTax'
+import { BUSINESS_WITHHOLDING_RATE } from '@/lib/krHourlyPay'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import { todayStr } from '@/lib/date'
@@ -39,6 +46,17 @@ const ltcRatioPct = (r: typeof R26) => (Math.round(r.ltc.rateOfSalary / r.health
 const PB = SALARY_PENSION_BASE
 const PB_LABEL = pensionBasePeriodLabel(PB)
 const man = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
+/* 법정 금액·비율 문구용 — 만 단위로 나눠떨어지는 값이라 반올림하지 않는다 */
+const manSp = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만 원`
+const manN = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만`
+const pctText = (r: number) => `${+(r * 100).toFixed(2)}%`
+/* 비과세 예시 — 식대 + 자가운전보조금 + 육아수당 한도를 모두 받는 경우 (월 60만, lib/krIncomeTax) */
+const NT_ALL3 = NONTAX_MEAL_MONTHLY + NONTAX_CAR_MONTHLY + NONTAX_CHILDCARE_MONTHLY
+/* FAQ '고연봉일수록' — 24% 구간 상한(8,800만)과 다음 구간 세율 */
+const B_HI = BRACKETS_2026[2], B_NEXT = BRACKETS_2026[3]
+/* 산출세액 풀이 예시 — 과세표준 3,000만 */
+const TAX_EX = 30_000_000
+const TAX_EX_B = bracketOf(TAX_EX)
 
 /* 부양가족 1인·비과세 0원 기준 2026년 연봉 실수령액표 (1,800만~2억, 빌드 시 생성) */
 const SALARY_TABLE = buildSalaryTable(1, 0, 0)
@@ -60,7 +78,7 @@ const man1 = (n: number) => `${(Math.round(n / 1_000) / 10).toLocaleString('ko-K
 const DEP1 = sal(50_000_000, 1), DEP3 = sal(50_000_000, 3)
 /* 비과세 효과 — 연봉별 식대 20만 / 식대+자가운전+육아 60만 */
 const NT_ROWS = [30_000_000, 40_000_000, 60_000_000].map(y => {
-  const base = sal(y), m20 = sal(y, 1, 0, 200_000), m60 = sal(y, 1, 0, 600_000)
+  const base = sal(y), m20 = sal(y, 1, 0, NONTAX_MEAL_MONTHLY), m60 = sal(y, 1, 0, NT_ALL3)
   return { y, d20: m20.netMonthly - base.netMonthly, d60: m60.netMonthly - base.netMonthly }
 })
 const NT40 = NT_ROWS[1]
@@ -93,11 +111,11 @@ const bracketLabel = (i: number) => {
 const FAQ_LD = [
               {
                 q: '부양가족 수가 늘어나면 실수령액이 얼마나 달라지나요?',
-                a: `근로소득세는 부양가족 수에 따라 기본공제(1인당 연 150만 원)가 적용됩니다. 연봉 5,000만 원 기준 부양가족 1인(본인)보다 3인이면 월 소득세+지방소득세가 ${wonR(DEP1.totalTax)} → ${wonR(DEP3.totalTax)}으로 <strong>약 ${man1(DEP1.totalTax - DEP3.totalTax)}</strong> 줄어듭니다. 8세~20세 자녀가 있으면 매달 떼는 소득세(간이세액표)가 자녀 수만큼 줄어드니 계산기의 자녀 수 칸에 함께 넣으세요. 다만 연말정산의 자녀세액공제는 ${YEAR_END_TAX_YEAR}년 귀속부터 ${CHILD_BY.from}~${CHILD_BY.to}년생 자녀만 받으므로, 그보다 어린 자녀 몫으로 덜 뗀 세금은 연말정산에서 다시 낼 수 있습니다.`,
+                a: `근로소득세는 부양가족 수에 따라 기본공제(1인당 연 ${manSp(PERSONAL_DEDUCTION)})가 적용됩니다. 연봉 5,000만 원 기준 부양가족 1인(본인)보다 3인이면 월 소득세+지방소득세가 ${wonR(DEP1.totalTax)} → ${wonR(DEP3.totalTax)}으로 <strong>약 ${man1(DEP1.totalTax - DEP3.totalTax)}</strong> 줄어듭니다. ${WITHHOLDING_CHILD_AGE.min}세~${WITHHOLDING_CHILD_AGE.max}세 자녀가 있으면 매달 떼는 소득세(간이세액표)가 자녀 수만큼 줄어드니 계산기의 자녀 수 칸에 함께 넣으세요. 다만 연말정산의 자녀세액공제는 ${YEAR_END_TAX_YEAR}년 귀속부터 ${CHILD_BY.from}~${CHILD_BY.to}년생 자녀만 받으므로, 그보다 어린 자녀 몫으로 덜 뗀 세금은 연말정산에서 다시 낼 수 있습니다.`,
               },
               {
-                q: '식대 20만 원 비과세를 적용하면 실수령액이 얼마나 늘어나나요?',
-                a: `같은 연봉에서 일부가 비과세 식대로 지급되면 그만큼 4대보험료와 소득세가 줄어 실수령이 늘어납니다. 연봉 4,000만 원 기준 식대 월 20만 원 비과세면 월 약 ${wonR(NT40.d20)}, 연 약 ${manR(NT40.d20 * 12)}이 늘고(연봉 3,000만 원이면 월 ${wonR(NT_ROWS[0].d20)}으로 더 적음 — 한계세율이 낮기 때문), 식대·자가운전보조금·육아수당을 합쳐 월 60만 원이 비과세면 <strong>연 약 ${manR(NT40.d60 * 12)}</strong>이 늘어납니다. 비과세는 회사가 해당 명목으로 지급하고 요건을 충족해야 적용됩니다.`,
+                q: `식대 ${manSp(NONTAX_MEAL_MONTHLY)} 비과세를 적용하면 실수령액이 얼마나 늘어나나요?`,
+                a: `같은 연봉에서 일부가 비과세 식대로 지급되면 그만큼 4대보험료와 소득세가 줄어 실수령이 늘어납니다. 연봉 4,000만 원 기준 식대 월 ${manSp(NONTAX_MEAL_MONTHLY)} 비과세면 월 약 ${wonR(NT40.d20)}, 연 약 ${manR(NT40.d20 * 12)}이 늘고(연봉 3,000만 원이면 월 ${wonR(NT_ROWS[0].d20)}으로 더 적음 — 한계세율이 낮기 때문), 식대·자가운전보조금·육아수당을 합쳐 월 ${manSp(NT_ALL3)}이 비과세면 <strong>연 약 ${manR(NT40.d60 * 12)}</strong>이 늘어납니다. 비과세는 회사가 해당 명목으로 지급하고 요건을 충족해야 적용됩니다.`,
               },
               {
                 q: '연봉 협상 시 세전과 세후 중 어느 기준으로 이야기해야 하나요?',
@@ -105,7 +123,7 @@ const FAQ_LD = [
               },
               {
                 q: '프리랜서·개인사업자는 이 계산기를 사용할 수 없나요?',
-                a: '이 계산기는 4대보험에 가입된 근로소득자(직장인) 기준입니다. 프리랜서는 3.3% 원천징수가 적용되며 종합소득세 신고를 통해 정산합니다. 개인사업자는 종합소득세·부가세 별도 계산이 필요합니다.',
+                a: `이 계산기는 4대보험에 가입된 근로소득자(직장인) 기준입니다. 프리랜서는 ${pctText(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))} 원천징수가 적용되며 종합소득세 신고를 통해 정산합니다. 개인사업자는 종합소득세·부가세 별도 계산이 필요합니다.`,
               },
               {
                 q: '본 계산기와 실제 월급명세서가 다른 이유는?',
@@ -117,7 +135,7 @@ const FAQ_LD = [
               },
               {
                 q: '연봉 인상 시 실수령은 얼마나 늘어나나요?',
-                a: `인상률 그대로 실수령이 늘지 않습니다(누진 세율 때문). 연봉 5,000만 원에서 ${RAISES.map(r => `${r.p}% 인상 시 월 약 +${man1(r.up)}(실수령 +${r.netPct.toFixed(1)}%)`).join(' / ')}. 늘어난 금액의 일부가 더 높은 세율 구간에서 과세되기 때문이며, 과세표준 8,800만 원(24% → 35% 구간)을 넘는 고연봉일수록 차이가 커집니다. 인상 후 연봉을 <strong>[실수령액] 탭</strong>에 직접 입력하면 늘어나는 월 실수령을 바로 확인할 수 있습니다.`,
+                a: `인상률 그대로 실수령이 늘지 않습니다(누진 세율 때문). 연봉 5,000만 원에서 ${RAISES.map(r => `${r.p}% 인상 시 월 약 +${man1(r.up)}(실수령 +${r.netPct.toFixed(1)}%)`).join(' / ')}. 늘어난 금액의 일부가 더 높은 세율 구간에서 과세되기 때문이며, 과세표준 ${manSp(B_HI.upTo)}(${pctText(B_HI.rate)} → ${pctText(B_NEXT.rate)} 구간)을 넘는 고연봉일수록 차이가 커집니다. 인상 후 연봉을 <strong>[실수령액] 탭</strong>에 직접 입력하면 늘어나는 월 실수령을 바로 확인할 수 있습니다.`,
               },
               {
                 q: '13월 월급(연말정산)은 어떻게 계산되나요?',
@@ -195,7 +213,7 @@ export default function SalaryPage() {
             근로자 4대보험 요율 및 변경사항 총정리
           </h2>
           <p className="g-p">
-            2026년에는 국민연금 보험료율이 1998년 이후 28년 만에 인상되고 건강보험·장기요양보험 요율도 조정되었습니다.
+            2026년에는 국민연금 보험료율이 {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만에 인상되고 건강보험·장기요양보험 요율도 조정되었습니다.
           </p>
           <div className="tableScroll" style={{ marginBottom: '8px' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -230,8 +248,8 @@ export default function SalaryPage() {
           </p>
           <Callout tone="note" title="2026년 국민연금 인상 배경">
             2025년 국민연금법 개정으로 2026년부터 보험료율이 기존 {R25.pension.total}%(근로자 {R25.pension.employee}%)에서{' '}
-            {R26.pension.total}%(근로자 {R26.pension.employee}%)로 올랐습니다. 1998년 이후 28년 만의 인상이며,
-            기금 소진 시점을 늦추기 위해 2033년까지 매년 0.5%p씩 올려 13%에 도달합니다.
+            {R26.pension.total}%(근로자 {R26.pension.employee}%)로 올랐습니다. {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만의 인상이며,
+            기금 소진 시점을 늦추기 위해 {PENSION_RATE_LAW.finalYear}년까지 매년 {PENSION_RATE_LAW.stepTotal}%p씩 올려 {PENSION_RATE_LAW.finalTotal}%에 도달합니다.
           </Callout>
         </section>
 
@@ -252,12 +270,12 @@ export default function SalaryPage() {
               </thead>
               <tbody>
                 {[
-                  { title: '식대',           limit: '월 20만원 이내',  desc: '회사가 식사를 따로 제공하지 않고 식대로 지급할 때' },
-                  { title: '자가운전보조금', limit: '월 20만원 이내',  desc: '본인 차량을 업무에 쓰고 실제 여비 대신 받는 경우' },
-                  { title: '출산·보육수당', limit: '자녀 1명당 월 20만원 이내', desc: '과세기간 개시일 기준 6세 이하 자녀의 보육 관련 수당 — 한도는 자녀별로 적용' },
-                  { title: '연구보조비',     limit: '월 20만원 이내',  desc: '연구기관·기업부설연구소 연구원 등 한정' },
-                  { title: '생산직 야간수당', limit: '연 240만원 이내', desc: '월정액급여 260만원 이하 · 직전 연도 총급여 3,700만원 이하 (2026년 개정)' },
-                  { title: '취재수당',       limit: '월 20만원 이내',  desc: '기자 등 취재 업무 직원' },
+                  { title: '식대',           limit: `월 ${man(NONTAX_MEAL_MONTHLY)} 이내`,  desc: '회사가 식사를 따로 제공하지 않고 식대로 지급할 때' },
+                  { title: '자가운전보조금', limit: `월 ${man(NONTAX_CAR_MONTHLY)} 이내`,  desc: '본인 차량을 업무에 쓰고 실제 여비 대신 받는 경우' },
+                  { title: '출산·보육수당', limit: `자녀 1명당 월 ${man(NONTAX_CHILDCARE_MONTHLY)} 이내`, desc: `과세기간 개시일 기준 ${NONTAX_CHILDCARE_MAX_AGE}세 이하 자녀의 보육 관련 수당 — 한도는 자녀별로 적용` },
+                  { title: '연구보조비',     limit: `월 ${man(NONTAX_RESEARCH_MONTHLY)} 이내`,  desc: '연구기관·기업부설연구소 연구원 등 한정' },
+                  { title: '생산직 야간수당', limit: `연 ${man(NONTAX_PRODUCTION_OVERTIME.annualMax)} 이내`, desc: `월정액급여 ${man(NONTAX_PRODUCTION_OVERTIME.monthlyWageMax)} 이하 · 직전 연도 총급여 ${man(NONTAX_PRODUCTION_OVERTIME.prevYearGrossMax)} 이하 (2026년 개정)` },
+                  { title: '취재수당',       limit: `월 ${man(NONTAX_PRESS_MONTHLY)} 이내`,  desc: '기자 등 취재 업무 직원' },
                 ].map((item, i) => (
                   <tr key={item.title} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{item.title}</td>
@@ -275,7 +293,7 @@ export default function SalaryPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 420 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  {['세전 연봉', '식대 20만 비과세 (월)', '월 60만 비과세 (월)', '월 60만 비과세 (연)'].map((h, i) => (
+                  {['세전 연봉', `식대 ${manN(NONTAX_MEAL_MONTHLY)} 비과세 (월)`, `월 ${manN(NT_ALL3)} 비과세 (월)`, `월 ${manN(NT_ALL3)} 비과세 (연)`].map((h, i) => (
                     <th scope="col" key={h} style={{ padding: '10px 12px', textAlign: i === 0 ? 'left' : 'right', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
                   ))}
                 </tr>
@@ -301,7 +319,7 @@ export default function SalaryPage() {
           </h2>
           <p className="g-p">
             회사는 매월 근로소득 간이세액표로 원천징수하고 연말정산으로 정산합니다. 이 계산기는 표를 칸 단위로 찾지 않고 연 결정세액을 12로 나눠 근사합니다.
-            순서는 ① 총급여에서 근로소득공제를 빼 근로소득금액을 구하고 ② 본인·부양가족 기본공제(1인당 150만원)와 국민연금·건강·고용보험료 공제를 빼 과세표준을 만든 뒤 ③ 아래 세율표로 산출세액을 계산하고 ④ 근로소득세액공제·자녀세액공제를 빼는 방식입니다. 지방소득세는 소득세의 {Math.round(LOCAL_INCOME_TAX_RATIO * 100)}%가 별도로 붙습니다.
+            순서는 ① 총급여에서 근로소득공제를 빼 근로소득금액을 구하고 ② 본인·부양가족 기본공제(1인당 {man(PERSONAL_DEDUCTION)})와 국민연금·건강·고용보험료 공제를 빼 과세표준을 만든 뒤 ③ 아래 세율표로 산출세액을 계산하고 ④ 근로소득세액공제·자녀세액공제를 빼는 방식입니다. 지방소득세는 소득세의 {Math.round(LOCAL_INCOME_TAX_RATIO * 100)}%가 별도로 붙습니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 440 }}>
@@ -326,7 +344,7 @@ export default function SalaryPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
-            ⓘ 산출세액 = 과세표준 × 세율 − 누진공제 (소득세법 §55). 예: 과세표준 3,000만원 → 3,000만 × 15% − 126만 = 324만원. 본 도구의 소득세는 간이세액표 근사(연 결정세액÷12) 추정 — 실제 연말정산은 의료비·기부금·신용카드 등 추가 공제로 달라집니다.
+            ⓘ 산출세액 = 과세표준 × 세율 − 누진공제 (소득세법 §55). 예: 과세표준 {man(TAX_EX)} → {manN(TAX_EX)} × {pctText(TAX_EX_B.rate)} − {manN(TAX_EX_B.deduction)} = {man(progressiveTax(TAX_EX))}. 본 도구의 소득세는 간이세액표 근사(연 결정세액÷12) 추정 — 실제 연말정산은 의료비·기부금·신용카드 등 추가 공제로 달라집니다.
           </p>
         </section>
 
@@ -369,12 +387,12 @@ export default function SalaryPage() {
             시급·체감 시급
           </h2>
           <p className="g-p">
-            <strong style={{ color: 'var(--text)' }}>세전 시급</strong> = 연봉 ÷ (12개월 × 209시간) — 한국 표준은 주 40시간 + 주휴 포함 209시간/월. 연봉 4,000만원 기준 {wonR(HW.baseHourlyGross)}.
+            <strong style={{ color: 'var(--text)' }}>세전 시급</strong> = 연봉 ÷ (12개월 × {MONTHLY_WORK_HOURS}시간) — 한국 표준은 주 {WORK_HOURS_WEEK}시간 + 주휴 포함 {MONTHLY_WORK_HOURS}시간/월. 연봉 4,000만원 기준 {wonR(HW.baseHourlyGross)}.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {[
-              { name: '세전 시급', desc: '공식 시급 — 연봉 ÷ (12 × 209h)', color: 'var(--muted)' },
-              { name: '세후 시급', desc: `실수령 ÷ 209h — 연봉 4,000만원이면 세전의 ${H40.takeHomeRate.toFixed(0)}% (${wonR(HW.baseHourlyNet)})`, color: 'var(--accent-ink)' },
+              { name: '세전 시급', desc: `공식 시급 — 연봉 ÷ (12 × ${MONTHLY_WORK_HOURS}h)`, color: 'var(--muted)' },
+              { name: '세후 시급', desc: `실수령 ÷ ${MONTHLY_WORK_HOURS}h — 연봉 4,000만원이면 세전의 ${H40.takeHomeRate.toFixed(0)}% (${wonR(HW.baseHourlyNet)})`, color: 'var(--accent-ink)' },
               { name: '야근 포함', desc: `실수령 ÷ (근무 + 야근) — 주 5시간 야근이면 ${wonR(HW.realHourlyNet)}`, color: 'var(--yellow-700)' },
               { name: '체감 (출퇴근 포함)', desc: `실수령 ÷ 총 노동 시간 — 야근 없이 왕복 90분만 더해도 약 ${COMMUTE90_DROP.toFixed(0)}% ↓`, color: 'var(--warning)' },
             ].map((m, i) => (
