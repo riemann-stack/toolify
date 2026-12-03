@@ -14,6 +14,7 @@ import {
   type FiveSixRule, type IpoMemo,
 } from './ipoUtils'
 import ResultBand from '@/components/ResultBand'
+import UiIcon from '@/components/UiIcon'
 
 type TabKey = 'deposit' | 'shares' | 'scenario' | 'memo'
 
@@ -207,10 +208,9 @@ export default function IpoDepositClient() {
         <button type="button" role="tab" aria-selected={tab === 'memo'} className={`${s.tab} ${tab === 'memo' ? s.tabActive : ''}`} onClick={() => setTab('memo')}>내 청약 메모</button>
       </div>
 
-      {/* ── 공통 입력 (모든 계산 탭에서 사용) ── */}
+      {/* ── 입력 카드 한 장: 공통 입력 + 탭별 주 입력, 세부 조건은 접기 (휴대폰 입력 줄이기 2026-12) ── */}
       {tab !== 'memo' && (
         <div className={s.card}>
-          <span className={s.cardLabel}>공통 입력</span>
           <div className={s.field}>
             <label className={s.fieldLabel} htmlFor="ipo-deposit-f1">공모가 (원)</label>
             <input id="ipo-deposit-f1" type="number" inputMode="numeric" min={0} className={s.input}
@@ -237,91 +237,129 @@ export default function IpoDepositClient() {
             </div>
           </div>
 
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="ipo-deposit-ratio">증거금률 (%)</label>
-            <div className={s.pillRow} role="group" aria-label="증거금률">
-              <button type="button" aria-pressed={depositRatioPct === '50'} className={`${s.pill} ${depositRatioPct === '50' ? s.pillActive : ''}`} onClick={() => setDepositRatioPct('50')}>50%</button>
-              <button type="button" aria-pressed={depositRatioPct === '100'} className={`${s.pill} ${depositRatioPct === '100' ? s.pillActive : ''}`} onClick={() => setDepositRatioPct('100')}>100%</button>
-              <input id="ipo-deposit-ratio" type="number" inputMode="numeric" min={0} max={100}
-                className={s.miniInput}
-                value={depositRatioPct}
-                onChange={(e) => setDepositRatioPct(e.target.value)} /> <span className={s.unitText}>%</span>
-            </div>
-          </div>
-
-          <div className={s.field}>
-            <label className={s.fieldLabel}>청약단위 (주)</label>
-            <label className={s.checkRow}>
-              <input type="checkbox" checked={unitAuto} onChange={(e) => setUnitAuto(e.target.checked)} />
-              자동 추천 ({tab === 'shares' ? autoUnitForShares : autoUnitForDeposit}주 단위)
-            </label>
-            {!unitAuto && (
-              <div className={s.pillRow} style={{ marginTop: 6 }} role="group" aria-label="청약단위">
-                {[10, 20, 50, 100, 500, 1000].map((v) => (
-                  <button key={v} type="button" aria-pressed={unit === String(v)} className={`${s.pill} ${unit === String(v) ? s.pillActive : ''}`}
-                    onClick={() => setUnit(String(v))}>{v}주</button>
+          {/* 탭별 주 입력 — 같은 카드 안에 */}
+          {tab === 'shares' ? (
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="ipo-deposit-my-deposit">내 증거금 (원)</label>
+              <input id="ipo-deposit-my-deposit" type="number" inputMode="numeric" min={0} className={s.input}
+                value={myDeposit} onChange={(e) => setMyDeposit(e.target.value)} />
+              <div className={s.quickRow}>
+                {DEPOSIT_QUICK_KRW.map((v) => (
+                  <button key={v} className={s.quickChip} onClick={() => setMyDeposit(String(v))}>
+                    {fmtKrwShort(v)}
+                  </button>
                 ))}
-                <input type="number" inputMode="numeric" min={1} aria-label="청약단위 직접 입력 (주)"
-                  className={s.miniInput} value={unit}
-                  onChange={(e) => setUnit(e.target.value)} />
               </div>
-            )}
-          </div>
-
-          <div className={s.field}>
-            <label className={s.checkRow}>
-              <input type="checkbox" checked={useLimit} onChange={(e) => setUseLimit(e.target.checked)} />
-              청약 한도 (증권사·종목별 보통 5,000~50,000주)
-            </label>
-            {useLimit && (
-              <input type="number" inputMode="numeric" min={0} aria-label="청약 한도 (주)"
-                className={s.input} style={{ marginTop: 6 }}
-                value={limit} onChange={(e) => setLimit(e.target.value)} />
-            )}
-          </div>
-
-          <div className={s.field}>
-            <label className={s.fieldLabel} htmlFor="ipo-deposit-even">균등 기대 (주) — 추첨 보장 X</label>
-            <div className={s.pillRow} role="group" aria-label="균등 기대 주수">
-              {['0', '0.5', '1', '2'].map((v) => (
-                <button key={v} type="button" aria-pressed={evenExpected === v} className={`${s.pill} ${evenExpected === v ? s.pillActive : ''}`}
-                  onClick={() => setEvenExpected(v)}>{v}주</button>
-              ))}
-              <input id="ipo-deposit-even" type="number" inputMode="numeric" min={0} step={0.5}
-                className={s.miniInput} value={evenExpected}
-                onChange={(e) => setEvenExpected(e.target.value)} />
             </div>
-            <div className={s.fieldHint}>
-              균등배정은 청약 인원이 많으면 추첨 → 0주 가능. 보수 0주 / 낙관 1주 권장.
+          ) : (
+            <div className={s.field}>
+              <label className={s.fieldLabel} htmlFor="ipo-deposit-target">{tab === 'scenario' ? '목표 비례 배정 주수 (시나리오 기준)' : '목표 비례 배정 주수'}</label>
+              <input id="ipo-deposit-target" type="number" inputMode="numeric" min={0} className={s.input}
+                value={targetShares} onChange={(e) => setTargetShares(e.target.value)} />
+              <div className={s.quickRow}>
+                {TARGET_QUICK.map((v) => (
+                  <button key={v} className={s.quickChip} onClick={() => setTargetShares(String(v))}>{v}주</button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className={s.field} style={{ marginBottom: 0 }}>
-            <label className={s.fieldLabel}>5사6입 처리 (소수점 비례 배정)</label>
-            <div className={s.pillRow} role="group" aria-label="5사6입 처리">
-              <button type="button" aria-pressed={rule === 'standard'} className={`${s.pill} ${rule === 'standard' ? s.pillActive : ''}`}
-                onClick={() => setRule('standard')}>표준 (0.6↑ 올림)</button>
-              <button type="button" aria-pressed={rule === 'guaranteed1'} className={`${s.pill} ${rule === 'guaranteed1' ? s.pillActive : ''}`}
-                onClick={() => setRule('guaranteed1')}>1주 보장 추첨 가정</button>
+          {/* 증거금률·청약단위·한도·균등·5사6입은 접기(요약에 지금 값) */}
+          <details className={`ui-opts ${s.opts}`}>
+            <summary>
+              <span className="ui-optsL">청약 조건</span>
+              {/* 자동 단위는 안에서 보여 주고, 직접 고른 단위·1주 보장일 때만 요약에 덧붙인다 */}
+              <span className={`ui-optsV ${s.optsV}`}>
+                <span>증거금 <b>{+(numRatio * 100).toFixed(1)}%</b></span> · <span>한도 <b>{numLimit !== undefined ? `${numLimit.toLocaleString()}주` : '없음'}</b></span>
+                {' '}· <span>균등 <b>{numEven}주</b></span>
+                {!unitAuto && <> · <span>단위 <b>{autoUnitForDeposit}주</b></span></>}
+                {rule === 'guaranteed1' && <> · <b>1주 보장</b></>}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
+              <div className={s.field}>
+                <label className={s.fieldLabel} htmlFor="ipo-deposit-ratio">증거금률 (%)</label>
+                <div className={s.pillRow} role="group" aria-label="증거금률">
+                  <button type="button" aria-pressed={depositRatioPct === '50'} className={`${s.pill} ${depositRatioPct === '50' ? s.pillActive : ''}`} onClick={() => setDepositRatioPct('50')}>50%</button>
+                  <button type="button" aria-pressed={depositRatioPct === '100'} className={`${s.pill} ${depositRatioPct === '100' ? s.pillActive : ''}`} onClick={() => setDepositRatioPct('100')}>100%</button>
+                  <input id="ipo-deposit-ratio" type="number" inputMode="numeric" min={0} max={100}
+                    className={s.miniInput}
+                    value={depositRatioPct}
+                    onChange={(e) => setDepositRatioPct(e.target.value)} /> <span className={s.unitText}>%</span>
+                </div>
+              </div>
+
+              <div className={s.field}>
+                <span className={s.fieldLabel}>청약단위 (주)</span>
+                <label className={s.checkRow}>
+                  <input type="checkbox" checked={unitAuto} onChange={(e) => setUnitAuto(e.target.checked)} />
+                  자동 추천 ({tab === 'shares' ? autoUnitForShares : autoUnitForDeposit}주 단위)
+                </label>
+                {!unitAuto && (
+                  <div className={s.pillRow} style={{ marginTop: 6 }} role="group" aria-label="청약단위">
+                    {[10, 20, 50, 100, 500, 1000].map((v) => (
+                      <button key={v} type="button" aria-pressed={unit === String(v)} className={`${s.pill} ${unit === String(v) ? s.pillActive : ''}`}
+                        onClick={() => setUnit(String(v))}>{v}주</button>
+                    ))}
+                    <input type="number" inputMode="numeric" min={1} aria-label="청약단위 직접 입력 (주)"
+                      className={s.miniInput} value={unit}
+                      onChange={(e) => setUnit(e.target.value)} />
+                  </div>
+                )}
+              </div>
+
+              <div className={s.field}>
+                <div className={s.limitRow}>
+                  <label className={s.checkRow}>
+                    <input type="checkbox" checked={useLimit} onChange={(e) => setUseLimit(e.target.checked)} />
+                    청약 한도
+                  </label>
+                  {useLimit && (
+                    <span className={s.limitInput}>
+                      <input type="number" inputMode="numeric" min={0} aria-label="청약 한도 (주)"
+                        className={s.miniInput}
+                        value={limit} onChange={(e) => setLimit(e.target.value)} />
+                      <span className={s.unitText}>주</span>
+                    </span>
+                  )}
+                </div>
+                <div className={s.fieldHint}>증권사·종목별 보통 5,000~50,000주</div>
+              </div>
+
+              <div className={s.field}>
+                <label className={s.fieldLabel} htmlFor="ipo-deposit-even">균등 기대 (주) — 추첨 보장 X</label>
+                <div className={s.pillRow} role="group" aria-label="균등 기대 주수">
+                  {['0', '0.5', '1', '2'].map((v) => (
+                    <button key={v} type="button" aria-pressed={evenExpected === v} className={`${s.pill} ${evenExpected === v ? s.pillActive : ''}`}
+                      onClick={() => setEvenExpected(v)}>{v}주</button>
+                  ))}
+                  <input id="ipo-deposit-even" type="number" inputMode="numeric" min={0} step={0.5}
+                    className={s.miniInput} value={evenExpected}
+                    onChange={(e) => setEvenExpected(e.target.value)} />
+                </div>
+                <div className={s.fieldHint}>
+                  균등배정은 청약 인원이 많으면 추첨 → 0주 가능. 보수 0주 / 낙관 1주 권장.
+                </div>
+              </div>
+
+              <div className={s.field} style={{ marginBottom: 0 }}>
+                <span className={s.fieldLabel}>5사6입 처리 (소수점 비례 배정)</span>
+                <div className={s.pillRow} role="group" aria-label="5사6입 처리">
+                  <button type="button" aria-pressed={rule === 'standard'} className={`${s.pill} ${rule === 'standard' ? s.pillActive : ''}`}
+                    onClick={() => setRule('standard')}>표준 (0.6↑ 올림)</button>
+                  <button type="button" aria-pressed={rule === 'guaranteed1'} className={`${s.pill} ${rule === 'guaranteed1' ? s.pillActive : ''}`}
+                    onClick={() => setRule('guaranteed1')}>1주 보장 추첨 가정</button>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
       )}
 
       {/* ══════════ TAB 1: 비례 → 증거금 ══════════ */}
       {tab === 'deposit' && (
         <>
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="ipo-deposit-target">목표 비례 배정 주수</label>
-            <input id="ipo-deposit-target" type="number" inputMode="numeric" min={0} className={s.input}
-              value={targetShares} onChange={(e) => setTargetShares(e.target.value)} />
-            <div className={s.quickRow}>
-              {TARGET_QUICK.map((v) => (
-                <button key={v} className={s.quickChip} onClick={() => setTargetShares(String(v))}>{v}주</button>
-              ))}
-            </div>
-          </div>
-
           {!valid && (
             <div className={s.empty}>공모가·경쟁률·증거금률을 입력하세요.</div>
           )}
@@ -348,7 +386,7 @@ export default function IpoDepositClient() {
                     <tr><td>목표 비례 배정</td><td className={s.cellAccent}>{numTarget}주</td></tr>
                     <tr><td>비례경쟁률</td><td>{numComp}:1</td></tr>
                     <tr><td>이론 청약 주수</td><td>{Math.round(depositResult.theoreticalSubscribe).toLocaleString()}주</td></tr>
-                    <tr><td>실제 청약 주수 (단위 {autoUnitForDeposit} 적용)</td><td className={s.cellAccent}>{depositResult.actualSubscribe.toLocaleString()}주</td></tr>
+                    <tr><td>실제 청약 주수<small className={s.cellSub}>단위 {autoUnitForDeposit}주 적용</small></td><td className={s.cellAccent}>{depositResult.actualSubscribe.toLocaleString()}주</td></tr>
                     <tr><td>필요 청약금액</td><td>{fmtKrw(depositResult.subscribeAmount)}원</td></tr>
                     <tr className={s.rowBig}><td>필요 증거금 ({(numRatio * 100).toFixed(0)}%)</td><td className={s.cellAccent}>{fmtKrw(depositResult.depositRequired)}원</td></tr>
                     <tr><td>예상 비례 배정 (5사6입)</td><td>{depositResult.proportionalAlloc}주</td></tr>
@@ -394,19 +432,6 @@ export default function IpoDepositClient() {
       {/* ══════════ TAB 2: 증거금 → 주수 ══════════ */}
       {tab === 'shares' && (
         <>
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="ipo-deposit-my-deposit">내 증거금 (원)</label>
-            <input id="ipo-deposit-my-deposit" type="number" inputMode="numeric" min={0} className={s.input}
-              value={myDeposit} onChange={(e) => setMyDeposit(e.target.value)} />
-            <div className={s.quickRow}>
-              {DEPOSIT_QUICK_KRW.map((v) => (
-                <button key={v} className={s.quickChip} onClick={() => setMyDeposit(String(v))}>
-                  {fmtKrwShort(v)}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {!valid && (
             <div className={s.empty}>공모가·경쟁률·증거금률을 입력하세요.</div>
           )}
@@ -427,9 +452,9 @@ export default function IpoDepositClient() {
                   <tbody>
                     <tr><td>내 증거금</td><td className={s.cellAccent}>{fmtKrw(numDeposit)}원</td></tr>
                     <tr><td>이론 청약 가능 주수</td><td>{Math.round(sharesResult.possibleSubscribe).toLocaleString()}주</td></tr>
-                    <tr><td>실제 청약 주수 (단위 {autoUnitForShares} 내림)</td><td className={s.cellAccent}>{sharesResult.actualSubscribe.toLocaleString()}주</td></tr>
+                    <tr><td>실제 청약 주수<small className={s.cellSub}>단위 {autoUnitForShares}주로 내림</small></td><td className={s.cellAccent}>{sharesResult.actualSubscribe.toLocaleString()}주</td></tr>
                     <tr><td>사용 증거금</td><td>{fmtKrw(sharesResult.usedDeposit)}원</td></tr>
-                    <tr><td>미사용 증거금 (단위 내림 잔액)</td><td>{fmtKrw(sharesResult.unusedDeposit)}원</td></tr>
+                    <tr><td>미사용 증거금<small className={s.cellSub}>단위 내림 잔액</small></td><td>{fmtKrw(sharesResult.unusedDeposit)}원</td></tr>
                     <tr className={s.rowBig}><td>예상 비례 배정 (5사6입)</td><td className={s.cellAccent}>{sharesResult.proportionalAlloc}주</td></tr>
                     <tr><td>+ 균등 기대 (추첨)</td><td>+{numEven}주</td></tr>
                     <tr><td>총 배정 (예상)</td><td className={s.cellAccent}>{sharesResult.totalAlloc}주</td></tr>
@@ -463,17 +488,6 @@ export default function IpoDepositClient() {
       {/* ══════════ TAB 3: 시나리오 ══════════ */}
       {tab === 'scenario' && (
         <>
-          <div className={s.card}>
-            <label className={s.cardLabel} htmlFor="ipo-deposit-target-2">목표 비례 배정 주수 (시나리오 기준)</label>
-            <input id="ipo-deposit-target-2" type="number" inputMode="numeric" min={0} className={s.input}
-              value={targetShares} onChange={(e) => setTargetShares(e.target.value)} />
-            <div className={s.quickRow}>
-              {TARGET_QUICK.map((v) => (
-                <button key={v} className={s.quickChip} onClick={() => setTargetShares(String(v))}>{v}주</button>
-              ))}
-            </div>
-          </div>
-
           {!scenarioValid && (
             <div className={s.empty}>공모가·증거금률을 입력하세요.</div>
           )}
@@ -481,6 +495,7 @@ export default function IpoDepositClient() {
           {scenarios.length > 0 && (
             <div className={s.card}>
               <span className={s.cardLabel}>경쟁률 변동 시나리오 (목표 {numTarget}주, 공모가 {fmtKrw(numPrice)}원, {(numRatio * 100).toFixed(0)}%)</span>
+              <div className="tableScroll">
               <table className={s.scenarioTable}>
                 <thead>
                   <tr>
@@ -494,13 +509,14 @@ export default function IpoDepositClient() {
                   {scenarios.map((row) => (
                     <tr key={row.competition} className={row.hitLimit ? s.rowDanger : ''}>
                       <td className={s.cellAccent}>{row.competition}:1</td>
-                      <td>{row.actualSubscribe.toLocaleString()}주{row.hitLimit && ' (한도)'}</td>
+                      <td>{row.actualSubscribe.toLocaleString()}주{row.hitLimit && <small className={s.cellSub}>한도 도달</small>}</td>
                       <td>{fmtKrwShort(row.depositRequired)}</td>
                       <td>{row.proportionalAlloc}주</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
               <p className={s.scenarioNote}>
                 비례경쟁률은 청약 마감 1~2시간 전에 급변. 청약 한도 내에서 보수적으로 +30% 여유분 권장. 표시는 한도 초과로 잘린 행.
               </p>
