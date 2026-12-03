@@ -582,17 +582,6 @@ export default function FightWeightClient() {
             </div>
           </div>
 
-          {/* 적정 체급 추천 */}
-          {recommended.length > 0 && (
-            <div className={styles.recommendCard}>
-              <p className={styles.recommendLead}>적정 체급 추천</p>
-              <p className={styles.recommendBody}>
-                {height > 0 && <>키 <strong>{height}cm</strong> · </>}체중 <strong>{weight}kg</strong> {gender === 'male' ? '남성' : '여성'} → {sport.label}{' '}
-                <strong>{recommended.map(c => `${c.name} (${c.limit}kg 이하)`).join(', ')}</strong> 후보 적정.
-              </p>
-            </div>
-          )}
-
           {/* 현재 체급 */}
           <div role="status">
             {currentClass && (
@@ -609,6 +598,17 @@ export default function FightWeightClient() {
               </ResultBand>
             )}
           </div>
+
+          {/* 적정 체급 추천 — 보조 결과라 현재 체급(주 결과) 아래 */}
+          {recommended.length > 0 && (
+            <div className={styles.recommendCard}>
+              <p className={styles.recommendLead}>적정 체급 추천</p>
+              <p className={styles.recommendBody}>
+                {height > 0 && <>키 <strong>{height}cm</strong> · </>}체중 <strong>{weight}kg</strong> {gender === 'male' ? '남성' : '여성'} → {sport.label}{' '}
+                <strong>{recommended.map(c => `${c.name} (${c.limit}kg 이하)`).join(', ')}</strong> 후보 적정.
+              </p>
+            </div>
+          )}
 
           {/* 체급 사다리 */}
           {ladder.length > 0 && (
@@ -763,7 +763,8 @@ export default function FightWeightClient() {
               <div className="tableScroll">
                 <table className={styles.scheduleTable}>
                   <thead>
-                    <tr><th scope="col">D-day</th><th scope="col">목표 체중</th><th scope="col">단계</th><th scope="col">권장 활동</th></tr>
+                    {/* 단계 칩과 권장 활동을 한 칸에 — 휴대폰에서 활동 문장이 112px 칸에 두세 줄로 꺾이던 것 */}
+                    <tr><th scope="col">D-day</th><th scope="col">목표 체중</th><th scope="col">단계 · 권장 활동</th></tr>
                   </thead>
                   <tbody>
                     {schedule.map((r, i) => (
@@ -784,8 +785,8 @@ export default function FightWeightClient() {
                           }`}>
                             {r.phase === 'fat' ? '체지방' : r.phase === 'water' ? '수분' : r.phase === 'dday' ? '계체' : '재수화'}
                           </span>
+                          <span className={styles.adviceLine}>{r.advice}</span>
                         </td>
-                        <td style={{ fontSize: 14, color: 'var(--muted)' }}>{r.advice}</td>
                       </tr>
                     ))}
                   </tbody>

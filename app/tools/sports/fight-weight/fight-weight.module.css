@@ -92,16 +92,21 @@
   width: 100%;
   box-sizing: border-box;
 }
+@media (max-width: 640px) { .card { padding: 16px 14px; } }
 .cardLabel {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
   font-size: 13px;
   color: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
+/* 제목 옆 보조 문구는 통째로 다음 줄로 (중간에서 꺾이지 않게) */
 .cardLabelHint {
   text-transform: none;
   letter-spacing: 0;
@@ -109,6 +114,7 @@
   color: var(--muted);
   font-weight: 400;
   opacity: 0.85;
+  white-space: nowrap;
 }
 
 /* ── 입력 그리드 ── */
@@ -407,6 +413,11 @@
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
+.scheduleTable th,
+.scheduleTable td:nth-child(-n+2) { white-space: nowrap; }  /* D-30·78.0 kg는 한 줄, 권장 활동만 줄바꿈 */
+.scheduleTable td:nth-child(3) { width: 100%; }
+.adviceLine { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) { .scheduleTable th, .scheduleTable td { padding: 8px 6px; } }
 .scheduleTable th {
   font-size: 13px;
   color: var(--muted);
@@ -435,6 +446,7 @@
 /* ── 단계 칩 (체지방/수분/재수화) ── */
 .phaseChip {
   display: inline-block;
+  white-space: nowrap;
   padding: 2px 9px;
   border-radius: var(--radius-pill);
   font-size: 13px;
