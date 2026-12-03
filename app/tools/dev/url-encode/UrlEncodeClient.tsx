@@ -1,8 +1,9 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import s from './url-encode.module.css'
+import UiIcon from '@/components/UiIcon'
 import {
   TRACKING_GROUPS,
   type EncodingMode, type EncodeFunc, type SortMode, type QueryParam,
@@ -23,6 +24,18 @@ const DEFAULT_INPUT_ENCODE = '안녕하세요 한국 & world!'
 const DEFAULT_INPUT_PARSE = 'https://search.naver.com/search.naver?query=%ED%95%9C%EA%B5%AD&n_media=27758&utm_source=banner'
 const DEFAULT_INPUT_CLEAN = 'https://www.coupang.com/vp/products/12345?_xts_=foo&src=search&utm_source=naver&fbclid=ABC123&n_media=27758&n_keyword=shopping'
 
+/** '·'로 이은 이름 목록 — 가운뎃점 뒤에서 줄을 바꿀 수 있게.
+ *  라틴 이름 사이의 '·'는 줄바꿈 자리가 아니라 'X·LinkedIn·…·Branch'가 360px에서 한 줄로 화면 밖까지 나갔다 */
+function breakAfterDots(text: string) {
+  const parts = text.split('·')
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      {i < parts.length - 1 && <>·<wbr /></>}
+    </Fragment>
+  ))
+}
+
 export default function UrlEncodeClient() {
   const [tab, setTab] = useState<Tab>('encode')
 
@@ -32,6 +45,7 @@ export default function UrlEncodeClient() {
   const [encFunc, setEncFunc] = useState<EncodeFunc>('component')
   const [decRepeat, setDecRepeat] = useState<boolean>(true)
   const [plusAsSpace, setPlusAsSpace] = useState<boolean>(false)
+  const [optsOpen, setOptsOpen] = useState(false) // 옵션 접는 칸 — 저장된 값이 기본과 다르면 펼친 채로
 
   /* ═══ 탭 2: URL 분해 + 쿼리 편집 ═══ */
   const [parseInput, setParseInput] = useState<string>(DEFAULT_INPUT_PARSE)
@@ -63,6 +77,7 @@ export default function UrlEncodeClient() {
       if (ENC_MODES.includes(j.encMode)) setEncMode(j.encMode)
       if (ENC_FUNCS.includes(j.encFunc)) setEncFunc(j.encFunc)
       if (typeof j.decRepeat === 'boolean') setDecRepeat(j.decRepeat)
+      if ((ENC_MODES.includes(j.encMode) && j.encMode !== 'auto') || (ENC_FUNCS.includes(j.encFunc) && j.encFunc !== 'component') || j.decRepeat === false) setOptsOpen(true)
       if (typeof j.parseInput === 'string') setParseInput(j.parseInput)
       if (typeof j.showRawValues === 'boolean') setShowRawValues(j.showRawValues)
       if (SORT_MODES.includes(j.sortMode)) setSortMode(j.sortMode)
@@ -228,45 +243,59 @@ export default function UrlEncodeClient() {
       {/* ═════════════ 탭 1: 인코드/디코드 ═════════════ */}
       {tab === 'encode' && (
         <>
-          {/* 옵션 */}
-          <div className={s.card}>
-            <span className={s.cardLabel}>옵션</span>
-            <div className={s.optBlock}>
-              <span className={s.optTitle}>모드</span>
-              <div className={s.optBtnRow}>
-                <button type="button" aria-pressed={encMode === 'auto'} className={`${s.optBtn} ${encMode === 'auto' ? s.optBtnActive : ''}`} onClick={() => setEncMode('auto')}>자동 감지</button>
-                <button type="button" aria-pressed={encMode === 'encode'} className={`${s.optBtn} ${encMode === 'encode' ? s.optBtnActive : ''}`} onClick={() => setEncMode('encode')}>인코드</button>
-                <button type="button" aria-pressed={encMode === 'decode'} className={`${s.optBtn} ${encMode === 'decode' ? s.optBtnActive : ''}`} onClick={() => setEncMode('decode')}>디코드</button>
-              </div>
-            </div>
-
-            {actualMode === 'encode' && (
+          {/* 옵션 — 접어 두고 요약에 지금 값(자동 감지가 입력을 보고 고른다). 기본값과 다르면 펼친 채로(옵션 카드 260px → 한 줄) */}
+          <details className={`ui-opts ${s.opts}`} open={optsOpen} onToggle={(e) => setOptsOpen(e.currentTarget.open)}>
+            <summary>
+              <span className="ui-optsL">옵션</span>
+              <span className="ui-optsV">
+                {encMode === 'auto'
+                  ? <>자동 감지(<b>{actualMode === 'encode' ? '인코드' : '디코드'}</b>)</>
+                  : <b>{encMode === 'encode' ? '인코드' : '디코드'}</b>}
+                {' · '}
+                {actualMode === 'encode'
+                  ? (encFunc === 'component' ? 'encodeURIComponent' : 'encodeURI')
+                  : <>{decRepeat ? '반복 디코드' : '1회 디코드'}{plusAsSpace && ' · +를 공백으로'}</>}
+              </span>
+              <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+            </summary>
+            <div className="ui-optsBody">
               <div className={s.optBlock}>
-                <span className={s.optTitle}>인코드 함수</span>
-                <div className={s.optBtnRow}>
-                  <button type="button" aria-pressed={encFunc === 'component'} className={`${s.optBtn} ${encFunc === 'component' ? s.optBtnActive : ''}`} onClick={() => setEncFunc('component')}>
-                    encodeURIComponent (권장)
-                  </button>
-                  <button type="button" aria-pressed={encFunc === 'uri'} className={`${s.optBtn} ${encFunc === 'uri' ? s.optBtnActive : ''}`} onClick={() => setEncFunc('uri')}>
-                    encodeURI (예약 문자 보존)
-                  </button>
+                <span className={s.optTitle}>모드</span>
+                <div className={`${s.optBtnRow} ${s.modeRow}`}>
+                  <button type="button" aria-pressed={encMode === 'auto'} className={`${s.optBtn} ${encMode === 'auto' ? s.optBtnActive : ''}`} onClick={() => setEncMode('auto')}>자동 감지</button>
+                  <button type="button" aria-pressed={encMode === 'encode'} className={`${s.optBtn} ${encMode === 'encode' ? s.optBtnActive : ''}`} onClick={() => setEncMode('encode')}>인코드</button>
+                  <button type="button" aria-pressed={encMode === 'decode'} className={`${s.optBtn} ${encMode === 'decode' ? s.optBtnActive : ''}`} onClick={() => setEncMode('decode')}>디코드</button>
                 </div>
               </div>
-            )}
 
-            {actualMode === 'decode' && (
-              <>
-                <label className={s.checkLabel}>
-                  <input type="checkbox" checked={decRepeat} onChange={(e) => setDecRepeat(e.target.checked)} />
-                  <span>반복 디코드 (중첩 인코딩 풀기, 최대 5회)</span>
-                </label>
-                <label className={s.checkLabel}>
-                  <input type="checkbox" checked={plusAsSpace} onChange={(e) => setPlusAsSpace(e.target.checked)} />
-                  <span>+를 공백으로 (폼 전송·네이버·구글 검색 URL의 쿼리 값)</span>
-                </label>
-              </>
-            )}
-          </div>
+              {actualMode === 'encode' && (
+                <div className={s.optBlock}>
+                  <span className={s.optTitle}>인코드 함수</span>
+                  <div className={s.optBtnRow}>
+                    <button type="button" aria-pressed={encFunc === 'component'} className={`${s.optBtn} ${encFunc === 'component' ? s.optBtnActive : ''}`} onClick={() => setEncFunc('component')}>
+                      encodeURIComponent (권장)
+                    </button>
+                    <button type="button" aria-pressed={encFunc === 'uri'} className={`${s.optBtn} ${encFunc === 'uri' ? s.optBtnActive : ''}`} onClick={() => setEncFunc('uri')}>
+                      encodeURI (예약 문자 보존)
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {actualMode === 'decode' && (
+                <>
+                  <label className={s.checkLabel}>
+                    <input type="checkbox" checked={decRepeat} onChange={(e) => setDecRepeat(e.target.checked)} />
+                    <span>반복 디코드 (중첩 인코딩 풀기, 최대 5회)</span>
+                  </label>
+                  <label className={s.checkLabel}>
+                    <input type="checkbox" checked={plusAsSpace} onChange={(e) => setPlusAsSpace(e.target.checked)} />
+                    <span>+를 공백으로 (폼 전송·네이버·구글 검색 URL의 쿼리 값)</span>
+                  </label>
+                </>
+              )}
+            </div>
+          </details>
 
           {/* 입력·출력 */}
           <div className={s.splitGrid}>
@@ -286,14 +315,12 @@ export default function UrlEncodeClient() {
                 className={s.textarea}
                 spellCheck={false}
               />
-              <p className={s.detectInfo}>
-                자동 감지: <strong>{actualMode === 'encode' ? '인코드' : '디코드'}</strong>
-              </p>
             </div>
 
             <div className={s.paneCard}>
               <div className={s.paneHeader}>
-                <label className={s.paneLabel} htmlFor="url-encode-output">결과</label>
+                {/* 자동 감지가 고른 방향은 결과 이름에(입력 아래 한 줄이던 것 — 옵션 요약에도 보인다) */}
+                <label className={s.paneLabel} htmlFor="url-encode-output">{actualMode === 'encode' ? '인코드 결과' : '디코드 결과'}</label>
                 <div className={s.paneActions}>
                   {encResult && mounted && <span className={s.paneStat}>{fmtMs(encResult.ms)}</span>}
                   <button className={s.smBtn} onClick={() => copy('enc-result', encResult?.result || '')} disabled={!encResult?.result} aria-label="결과 복사">
@@ -530,40 +557,42 @@ export default function UrlEncodeClient() {
               </div>
 
               {/* 그룹별 카드 */}
-              {cleanGroups.map((g) => {
-                const allChecked = g.items.every((i) => removedKeys.has(i.key))
-                const someChecked = g.items.some((i) => removedKeys.has(i.key)) && !allChecked
-                return (
-                  <div key={g.group.id} className={s.trackingCard}>
-                    <div className={s.trackingHeader}>
-                      <label className={s.checkLabelInline}>
-                        <input
-                          type="checkbox"
-                          checked={allChecked}
-                          ref={(el) => { if (el) el.indeterminate = someChecked }}
-                          onChange={() => toggleGroup(g.group.id)}
-                        />
-                        <span className={s.trackingTitle}><strong>{g.group.label}</strong> ({g.items.length})</span>
-                      </label>
-                    </div>
-                    <p className={s.trackingDesc}>{g.group.desc}</p>
-                    <div className={s.trackingItems}>
-                      {g.items.map((item, i) => (
-                        <label key={i} className={`${s.trackingItem} ${removedKeys.has(item.key) ? s.trackingItemChecked : ''}`}>
+              <div className={s.trackingGroups}>
+                {cleanGroups.map((g) => {
+                  const allChecked = g.items.every((i) => removedKeys.has(i.key))
+                  const someChecked = g.items.some((i) => removedKeys.has(i.key)) && !allChecked
+                  return (
+                    <div key={g.group.id} className={s.trackingCard}>
+                      <div className={s.trackingHeader}>
+                        <label className={s.checkLabelInline}>
                           <input
                             type="checkbox"
-                            checked={removedKeys.has(item.key)}
-                            onChange={() => toggleKey(item.key)}
+                            checked={allChecked}
+                            ref={(el) => { if (el) el.indeterminate = someChecked }}
+                            onChange={() => toggleGroup(g.group.id)}
                           />
-                          <code className={s.trackingKey}>{item.key}</code>
-                          <span className={s.trackingEq}>=</span>
-                          <code className={s.trackingValue}>{item.value || '(empty)'}</code>
+                          <span className={s.trackingTitle}><strong>{g.group.label}</strong> ({g.items.length})</span>
                         </label>
-                      ))}
+                      </div>
+                      <p className={s.trackingDesc}>{breakAfterDots(g.group.desc)}</p>
+                      <div className={s.trackingItems}>
+                        {g.items.map((item, i) => (
+                          <label key={i} className={`${s.trackingItem} ${removedKeys.has(item.key) ? s.trackingItemChecked : ''}`}>
+                            <input
+                              type="checkbox"
+                              checked={removedKeys.has(item.key)}
+                              onChange={() => toggleKey(item.key)}
+                            />
+                            <code className={s.trackingKey}>{item.key}</code>
+                            <span className={s.trackingEq}>=</span>
+                            <code className={s.trackingValue}>{item.value || '(empty)'}</code>
+                          </label>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
 
               {/* 결과 */}
               <div className={s.card}>
@@ -614,7 +643,7 @@ export default function UrlEncodeClient() {
                 {TRACKING_GROUPS.map((g) => (
                   <div key={g.id} className={s.dictItem}>
                     <p className={s.dictTitle}><strong>{g.label}</strong></p>
-                    <p className={s.dictDesc}>{g.desc}</p>
+                    <p className={s.dictDesc}>{breakAfterDots(g.desc)}</p>
                     <p className={s.dictKeys}>
                       {g.keys.map((k) => <code key={k} className={s.dictKey}>{k}</code>)}
                       {g.domainKeys?.keys.map((k) => <code key={k} className={s.dictKey} title={`${g.domainKeys!.domains.join('·')} 주소에서만 추적으로 분류`}>{k}*</code>)}
@@ -719,7 +748,7 @@ export default function UrlEncodeClient() {
               {TRACKING_GROUPS.map((g) => (
                 <div key={g.id} className={s.dictItem}>
                   <p className={s.dictTitle}><strong>{g.label}</strong></p>
-                  <p className={s.dictDesc}>{g.desc}</p>
+                  <p className={s.dictDesc}>{breakAfterDots(g.desc)}</p>
                   <p className={s.dictKeys}>
                     {g.keys.map((k) => <code key={k} className={s.dictKey}>{k}</code>)}
                     {g.domainKeys?.keys.map((k) => <code key={k} className={s.dictKey} title={`${g.domainKeys!.domains.join('·')} 주소에서만 추적으로 분류`}>{k}*</code>)}

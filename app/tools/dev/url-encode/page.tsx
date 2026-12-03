@@ -118,13 +118,14 @@ export default function UrlEncodePage() {
         ]}
       />
 
+      <UrlEncodeClient />
+
+      {/* 입력·정리 결과 안내 — 입력칸 앞에 두면 휴대폰 첫 화면이 이 상자로 찼다(도구 영역 안, 결과 아래) */}
       <Callout tone="warn" title="입력과 정리 결과">
         인코드·디코드·파싱은 모두 <strong>브라우저에서 실행</strong>되며 입력 URL은 외부로 전송되지 않습니다(입력 최대 100KB).
         추적 파라미터 정리는 일반적인 광고 추적 키를 지우는 것이라 <strong>일부 사이트의 캠페인 분기 같은 기능</strong>도 함께 사라질 수 있으니 결과를 확인한 뒤 쓰세요.
         OAuth state·CSRF 토큰 같은 보안 값은 수정하거나 공유하지 마세요. 분야별 안전 안내는 <Link href="/disclaimer#dev" style={{ color: 'var(--accent-ink)' }}>면책조항</Link> 참고.
       </Callout>
-
-      <UrlEncodeClient />
 
       <GuideDivider />
 
