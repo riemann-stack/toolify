@@ -22,13 +22,18 @@
 .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px 22px; }
 .cardLabel { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
 
-/* ── 기준음 ── */
-.refRow { display: flex; gap: 6px; flex-wrap: wrap; }
+/* ── 기준음 — 한 줄 4칸(값 + 쓰임) ── */
+.refCard { padding: 14px 20px; }
+.refRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .refBtn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 48px; padding: 6px 2px;
   background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
-  padding: 6px 12px; font-size: 14px; color: var(--muted);
+  font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
-}@media (hover: hover) {
+}
+.refMain { font-weight: 600; white-space: nowrap; }
+.refSub { font-size: 13px; white-space: nowrap; }@media (hover: hover) {
   .refBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
 .refBtnActive { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; color: var(--accent-ink) !important; }
@@ -47,13 +52,17 @@
 .numInput::placeholder { color: var(--muted); font-weight: 400; font-size: 16px; }
 .unit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-weight: 600; }
 
-/* ── 프리셋 ── */
-.presetRow { display: flex; gap: 5px; flex-wrap: wrap; }
+/* ── 프리셋 — 한 줄 4칸(음이름 + 값) ── */
+.presetRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .presetBtn {
-  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 6px 14px; font-size: 14px; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 48px; padding: 6px 2px;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-s);
+  font-size: 14px; color: var(--muted);
   cursor: pointer; font-family: var(--font-sans); transition: all 0.15s;
-}@media (hover: hover) {
+}
+.presetNote { font-weight: 700; color: var(--text); white-space: nowrap; }
+.presetSub { font-size: 13px; white-space: nowrap; }@media (hover: hover) {
   .presetBtn:hover { border-color: var(--accent); color: var(--accent); }
 }
 
@@ -113,19 +122,22 @@
 .noteGrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
 .noteGridSmall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
 .noteBtn {
+  position: relative; min-height: 40px;
   padding: 8px 2px; border-radius: var(--radius-s); border: 1px solid var(--border);
-  font-size: 13px; font-family: var(--font-sans); font-weight: 700;
+  font-size: 14px; font-family: var(--font-sans); font-weight: 700;
   color: var(--muted); background: var(--bg3); cursor: pointer; transition: all 0.15s;
   text-align: center; white-space: nowrap;
 }@media (hover: hover) {
   .noteBtn:hover { border-color: var(--border-hover); color: var(--text); }
 }
-.noteBtnBlack { background: var(--bg2); font-size: 13px; }
+.noteBtnBlack { background: var(--bg2); }
+.noteBtn::after, .octBtn::after { content: ''; position: absolute; inset: -2px 0; } /* 누를 칸 44px */
 .noteBtnActive { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; color: var(--accent-ink) !important; }
 
 /* ── 옥타브 ── */
 .octaveRow { display: flex; gap: 4px; }
 .octBtn {
+  position: relative; min-height: 40px;
   flex: 1; padding: 8px 4px; border-radius: var(--radius-s); border: 1px solid var(--border);
   font-size: 15px; font-family: var(--font-sans); font-weight: 700;
   color: var(--muted); background: var(--bg3); cursor: pointer; transition: all 0.15s;
@@ -143,10 +155,22 @@
 .neighborHz { font-family: var(--font-sans); font-size: 14px; color: var(--muted); }
 
 /* ── 음정 간격 탭 ── */
+.intervalCard { container-type: inline-size; }
 .intervalCols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .intervalCol { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 14px; }
-.intervalColLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
-.intervalColNote { font-family: var(--font-sans); font-size: 22px; font-weight: 800; color: var(--accent); text-align: center; margin-bottom: 10px; }
+/* 카드 안쪽이 좁으면(휴대폰·펼친 폴드 레일 옆) 음정 A·B를 위아래로 — 옥타브 9칸이 손가락 폭을 유지하게.
+   안쪽 상자 없이 구분선으로 나누고, 폭이 되면 음이름 12칸을 한 줄로 */
+@container (max-width: 639px) {
+  .intervalCols { grid-template-columns: 1fr; gap: 14px; }
+  .intervalCol { background: none; border: 0; border-radius: 0; padding: 0; }
+  .intervalCol + .intervalCol { border-top: 1px solid var(--divider); padding-top: 14px; }
+}
+@container (min-width: 440px) and (max-width: 639px) {
+  .noteGridSmall { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+.intervalHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.intervalColLabel { font-size: 14px; color: var(--muted); font-weight: 600; }
+.intervalColNote { font-family: var(--font-sans); font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.2; }
 
 .intervalBadge {
   text-align: center; padding: 16px 0;
@@ -179,11 +203,11 @@
 }
 
 @media (max-width: 520px) {
+  .card { padding: 16px 14px; }
+  .refCard { padding: 14px; }
   .tab { font-size: 14px; padding: 10px 4px; }
   .heroRow { gap: 10px; }
   .heroNum { font-size: 26px; }
   .heroDivider { height: 44px; }
   .noteGrid { grid-template-columns: repeat(6, 1fr); }
-  .intervalCols { grid-template-columns: 1fr; }
-  .refBtn { font-size: 13px; padding: 5px 9px; }
 }

@@ -12,10 +12,10 @@ const IS_BLACK    = [false, true, false, true, false, false, true, false, true, 
 const SPEED_CM    = 34300 // cm/s
 
 const REF_PITCHES = [
-  { label: 'A4 = 440 Hz (표준)', value: 440 },
-  { label: 'A4 = 432 Hz',        value: 432 },
-  { label: 'A4 = 443 Hz (오케스트라)', value: 443 },
-  { label: 'A4 = 415 Hz (바로크)', value: 415 },
+  { note: '표준',       value: 440 },
+  { note: '',           value: 432 },
+  { note: '오케스트라', value: 443 },
+  { note: '바로크',     value: 415 },
 ]
 
 const INTERVAL_NAMES = [
@@ -132,8 +132,10 @@ interface NoteSelectorProps {
 function NoteSelector({ label, ni, oct, onNi, onOct }: NoteSelectorProps) {
   return (
     <div className={styles.intervalCol}>
-      <div className={styles.intervalColLabel}>{label}</div>
-      <div className={styles.intervalColNote}>{NOTE_NAMES[ni]}{oct}</div>
+      <div className={styles.intervalHead}>
+        <div className={styles.intervalColLabel}>{label}</div>
+        <div className={styles.intervalColNote}>{NOTE_NAMES[ni]}{oct}</div>
+      </div>
       <div className={styles.noteGridSmall} style={{ marginBottom: 8 }}>
         {NOTE_NAMES.map((n, i) => (
           <button key={i} type="button" aria-pressed={ni === i}
@@ -154,10 +156,10 @@ function NoteSelector({ label, ni, oct, onNi, onOct }: NoteSelectorProps) {
 
 /* ── 탭 1: Hz → 음정 ── */
 const HZ_PRESETS = [
-  { label: 'A4 440 Hz',        hz: 440 },
-  { label: 'C4 261.63 Hz',     hz: 261.63 },
-  { label: 'E2 기타 6번줄',    hz: 82.41 },
-  { label: 'G3 기타 3번줄',    hz: 196.00 },
+  { note: 'A4', label: '440 Hz',     hz: 440 },
+  { note: 'C4', label: '261.63 Hz',  hz: 261.63 },
+  { note: 'E2', label: '기타 6번줄', hz: 82.41 },
+  { note: 'G3', label: '기타 3번줄', hz: 196.00 },
 ]
 
 function HzToNoteTab({ a4 }: { a4: number }) {
@@ -197,8 +199,9 @@ function HzToNoteTab({ a4 }: { a4: number }) {
         </div>
         <div className={styles.presetRow} style={{ marginTop: 10 }}>
           {HZ_PRESETS.map(p => (
-            <button key={p.label} type="button" className={styles.presetBtn} onClick={() => setHz(String(p.hz))}>
-              {p.label}
+            <button key={p.note} type="button" className={styles.presetBtn} onClick={() => setHz(String(p.hz))}>
+              <span className={styles.presetNote}>{p.note}</span>{' '}
+              <span className={styles.presetSub}>{p.label}</span>
             </button>
           ))}
         </div>
@@ -371,7 +374,7 @@ function IntervalTab({ a4 }: { a4: number }) {
 
   return (
     <div className={styles.tabContent}>
-      <div className={styles.card}>
+      <div className={`${styles.card} ${styles.intervalCard}`}>
         <div className={styles.intervalCols}>
           <NoteSelector label="음정 A" ni={aNi} oct={aOct} onNi={setANi} onOct={setAOct} />
           <NoteSelector label="음정 B" ni={bNi} oct={bOct} onNi={setBNi} onOct={setBOct} />
@@ -418,14 +421,15 @@ export default function FrequencyClient() {
   return (
     <div className={styles.wrap}>
       {/* 기준음 선택 */}
-      <div className={styles.card} style={{ padding: '14px 20px' }}>
+      <div className={`${styles.card} ${styles.refCard}`}>
         <div className={styles.cardLabel}>기준음 (A4)</div>
         <div className={styles.refRow}>
           {REF_PITCHES.map(r => (
             <button key={r.value} type="button" aria-pressed={a4 === r.value}
               className={`${styles.refBtn} ${a4 === r.value ? styles.refBtnActive : ''}`}
               onClick={() => setA4(r.value)}>
-              {r.label}
+              <span className={styles.refMain}>{r.value} Hz</span>
+              {r.note && <>{' '}<span className={styles.refSub}>{r.note}</span></>}
             </button>
           ))}
         </div>
