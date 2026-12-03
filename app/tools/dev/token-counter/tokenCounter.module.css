@@ -416,3 +416,19 @@
   margin: 10px 0 0;
 }
 .note strong { color: var(--text); }
+
+/* ── 휴대폰 입력 줄이기 (2026-12) ─────────────────────────── */
+/* 예시 버튼 40px + 위아래 2px 누름 영역 = 44px */
+.sampleBtn { min-height: 40px; position: relative; white-space: nowrap; }
+.sampleBtn::after { content: ''; position: absolute; inset: -2px 0; }
+/* 넓은 화면: 이름표 | (빈칸) 예시 4개 · 비우기 한 줄 */
+.cardHead > .sampleRow { margin-left: auto; }
+@media (max-width: 640px) {
+  .cardHead { row-gap: 8px; }
+  .cardHead > .sampleRow { order: 2; flex-basis: 100%; margin-left: 0; }
+  .cardHead > .clearBtn { order: 1; }
+  /* 입력칸 약 6줄(예전 10줄 ≈ 290px) — 결과가 첫 화면 가까이. 손잡이로 늘릴 수 있다 */
+  .textarea { height: 184px; }
+}
+/* 모델 이름이 든 이름표('GPT-4o')가 대문자 'GPT-4O'로 바뀌지 않게 */
+.heroLabel { text-transform: none; }

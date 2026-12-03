@@ -101,16 +101,17 @@ export default function TokenCounterClient() {
       <div className={s.card}>
         <div className={s.cardHead}>
           <label htmlFor="tc-text" className={s.cardLabel}>프롬프트 / 텍스트 입력</label>
+          {/* 휴대폰: 1줄 = 이름표 + 비우기, 2줄 = 예시 4개 (예전엔 예시 줄이 두 줄로 갈려 '비우기'만 따로 남았다) */}
           <div className={s.sampleRow}>
             {SAMPLES.map((sm) => (
               <button key={sm.id} type="button" className={s.sampleBtn} onClick={() => setText(sm.text)}>
                 {sm.label}
               </button>
             ))}
-            <button type="button" className={`${s.sampleBtn} ${s.clearBtn}`} onClick={() => setText('')}>
-              비우기
-            </button>
           </div>
+          <button type="button" className={`${s.sampleBtn} ${s.clearBtn}`} onClick={() => setText('')}>
+            비우기
+          </button>
         </div>
         <textarea
           id="tc-text"
