@@ -573,7 +573,8 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
         <>
           {reverseResult && (
             <>
-              <div className={`${styles.hero} ui-receipt`}>
+              <ResultBand>
+              <div className={`${styles.hero} ui-receipt`} role="status">
                 <div className={styles.heroLabel}>필요 세전 연봉</div>
                 <div className={styles.heroNum} style={{ color: 'var(--yellow-700)' }}>
                   <RollingNumber value={formatEok(reverseResult.grossYearly)} />
@@ -585,6 +586,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                   실수령률 {reverseResult.takeHomeRate.toFixed(1)}% · 월 공제 약 {won(reverseResult.totalDeduction)}
                 </div>
               </div>
+              </ResultBand>
 
               <div className={styles.infoBox}>
                 <strong>협상 안정 범위</strong> — {formatEok(reverseResult.rangeLow)} ~ {formatEok(reverseResult.rangeHigh)}.
