@@ -102,6 +102,10 @@
   flex: 1; min-width: 0; padding: 8px 10px !important;
   min-height: 44px !important; font-size: 15px !important;
 }
+/* 휴대폰은 16px — 15px !important가 전역 16px 규칙을 덮어 아이폰에서 상품명 칸을 누르면 화면이 확대됐다 */
+@media (max-width: 640px) {
+  .nameInput { font-size: 16px !important; }
+}
 
 .removeBtn {
   position: absolute; top: 4px; right: 6px;
