@@ -11,7 +11,7 @@
 .tabs4 .tabActive { background: var(--bg3) !important; color: var(--accent) !important; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 700 !important; }
 @media (max-width: 480px) {
   .tabs4 { grid-template-columns: repeat(2, 1fr); }
-  .tabs4 .tab { font-size: 13px; }
+  .tabs4 .tab { font-size: 14px; }
 }
 
 /* ── 발전 추이 차트 ── */
@@ -237,7 +237,10 @@
 .bigInput:focus { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .inputUnit { font-size: 15px; color: var(--muted); flex-shrink: 0; font-family: var(--font-sans); font-weight: 700; }
 
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* minmax(0,…) + 칸 폭 100%: 입력칸 고유 폭(약 20자)이 칸을 밀어 화면 밖으로 넘치던 것(867px에서도 6px) */
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.grid2 .bigInput { width: 100%; box-sizing: border-box; }
+.sec { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--divider); }
 .fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 
 /* ── 프리셋 ── */
@@ -326,7 +329,10 @@
   .roundInput { padding: 8px 6px; }
   .roundInputLabel { font-size: 13px; }
   .roundMeta { grid-template-columns: 1fr auto; }
-  .grid2 { grid-template-columns: 1fr; }
+  /* 숫자 칸 2개씩 한 줄(라벨 '그로스 스코어 (선택)'·'9홀 코스 레이팅 (CR)'도 360px 한 칸에 들어감) */
+  .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .bigInput { padding: 10px 12px; }
+  .sec { margin-top: 14px; padding-top: 14px; }
   .resultGrid { grid-template-columns: 1fr 1fr; }
   .holeGrid { grid-template-columns: repeat(6, 1fr); }
 }

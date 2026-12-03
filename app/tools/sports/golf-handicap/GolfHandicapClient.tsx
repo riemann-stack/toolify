@@ -325,9 +325,9 @@ function CourseHandicapTab({
           />
           <span className={s.inputUnit}>HI</span>
         </div>
-      </div>
 
-      <div className={s.card}>
+        {/* 핸디캡 지수·코스 정보를 한 카드로(구분선) */}
+        <div className={s.sec}>
         <span className={s.cardLabel}>코스 정보</span>
         <div className={s.presetRow}>
           {COURSE_PRESETS.map((p, i) => (
@@ -373,6 +373,7 @@ function CourseHandicapTab({
               placeholder="-"
             />
           </div>
+        </div>
         </div>
       </div>
 
@@ -492,11 +493,10 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
             />
           </div>
         </div>
-      </div>
 
-      {mode === 'stroke' && (
-        <>
-          <div className={s.card}>
+        {/* 스트로크 플레이: 그로스 스코어도 같은 카드의 구역으로 */}
+        {mode === 'stroke' && (
+          <div className={s.sec}>
             <label className={s.cardLabel} htmlFor="golf-handicap-score-gross">그로스 스코어 (18홀 총 타수)</label>
             <div className={s.inputRow}>
               <input id="golf-handicap-score-gross"
@@ -508,7 +508,11 @@ function ScoreTab({ courseHandicap, setCourseHandicap }: { courseHandicap: strin
               <span className={s.inputUnit}>strokes</span>
             </div>
           </div>
+        )}
+      </div>
 
+      {mode === 'stroke' && (
+        <>
           {netScore !== null && (
             <div className={s.resultGrid}>
               <div className={s.resultCard}>
