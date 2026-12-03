@@ -344,7 +344,7 @@
   word-break: keep-all;
 }
 .heroNumLoss {
-  color: #FF4646;
+  color: var(--danger);
 }
 .heroSub {
   font-size: 15px;
@@ -390,7 +390,7 @@
 }
 .kpiValueAccent { color: var(--accent); }
 .kpiValuePos    { color: var(--emerald-600); }
-.kpiValueNeg    { color: #FF4646; }
+.kpiValueNeg    { color: var(--danger); }
 
 /* ── 비용/수익 표 ── */
 .breakdownTable {
@@ -427,7 +427,7 @@
 .rowTotal td:last-child  { color: var(--accent-ink); font-size: 18px; }
 .posValue { color: var(--emerald-600) !important; }
 .negValue { color: var(--red-600) !important; }
-.totalNeg td:last-child { color: #FF4646 !important; }
+.totalNeg td:last-child { color: var(--danger) !important; }
 
 /* ── 매도 시나리오 3 카드 ── */
 .scenarioGrid {
@@ -485,7 +485,7 @@
   margin-bottom: 4px;
 }
 .scenarioProfit.posValue { color: var(--emerald-600); }
-.scenarioProfit.negValue { color: #FF4646; }
+.scenarioProfit.negValue { color: var(--danger); }
 .scenarioROE {
   font-size: 14px;
   color: var(--muted);
@@ -603,16 +603,17 @@
   font-weight: 800;
   color: var(--accent);
 }
-.monthlyLine strong.lossText { color: #FF4646; }
+.monthlyLine strong.lossText { color: var(--danger); }
 
 /* ── 손실 경고 ── */
+/* 글자색이 옛 어두운 테마의 #FFD0D0(종이 바탕에서 거의 안 보임)이던 것 → 본문 잉크, 바탕·테두리는 --danger 토큰 */
 .lossWarn {
-  background: rgba(255,70,70,0.08);
-  border: 2px solid rgba(255,70,70,0.4);
+  background: var(--danger-soft);
+  border: 2px solid color-mix(in srgb, var(--danger) 40%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 20px;
   font-size: 15px;
-  color: #FFD0D0;
+  color: var(--text);
   line-height: 1.7;
   display: flex;
   gap: 12px;
