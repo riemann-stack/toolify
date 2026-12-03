@@ -1,0 +1,114 @@
+/* 글자수 세기 — 공용 dev.module.css 위에 덧쓰는 이 도구만의 배치.
+   모두 .root 아래로 써서 dev.module.css의 같은 이름 규칙(클래스 하나)보다 항상 이긴다(CSS 모듈 로드 순서와 무관).
+   .root는 컨테이너 — 레일이 붙는 넓은 화면(867px 등)에서도 도구 폭으로 열 수를 고른다. */
+.root { container-type: inline-size; }
+
+/* 휴대폰 카드 안쪽 여백 */
+@media (max-width: 520px) {
+  .root .card { padding: 16px 14px; }
+}
+
+/* 입력칸 — 블록으로 두어 아래 글줄 틈(9px)을 없앤다.
+   휴대폰 높이: 실시간 통계 탭 5줄(6줄이면 390×664에서 총 글자수가 첫 화면 밖), 다른 탭 6줄(8줄 → 목록이 한 화면 아래).
+   끌어서 늘릴 수 있다 */
+.root .ta { display: block; }
+@media (max-width: 520px) {
+  .root .taCount { height: calc(5 * 1.7em + 30px); }
+  .root .taOther { height: calc(6 * 1.7em + 30px); }
+}
+
+/* 지우기 — 보이는 크기는 그대로, 누르는 영역만 44px */
+.clear { position: relative; }
+.clear::after { content: ''; position: absolute; inset: -9px -4px; }
+
+/* 핵심 4개 요약 — 휴대폰은 총 글자수 한 줄 + 나머지 셋을 한 줄(2열이면 UTF-8 바이트 혼자 한 줄) */
+.root .summary > * { min-width: 0; }
+.root .summary p { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .root .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; padding: 14px 12px; }
+  .root .summary p { line-height: 1.25; }
+  .root .summary > :first-child { grid-column: 1 / -1; }
+}
+
+/* 목표 글자수 */
+.targetRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.targetLabel { font-size: 14px; color: var(--muted); }
+.targetInput {
+  width: 110px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text);
+  text-align: right;
+}
+.targetUnit { font-size: 14px; color: var(--muted); }
+/* 막대 + 남은 글자 한 줄 (막대 위에 따로 한 줄을 쓰던 것) */
+.targetProg { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.targetProg .bar { flex: 1; min-width: 48px; }
+.left {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--accent-ink);
+}
+.leftOver { color: var(--danger); }
+.leftSub { margin-left: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+/* 자동 저장 */
+.save { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--divider); }
+.saveLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.saveLabel::after { content: ''; position: absolute; inset: -6px 0; }
+.saveLabel input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--accent); }
+.saveNote { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.saveNote strong { color: var(--text-body); font-weight: 600; }
+
+/* 글 안내(EUC-KR 밖 문자·X 가중치) — 실시간 통계 탭은 그 값 바로 아래, 다른 탭은 입력 아래 */
+.warn {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  border-radius: var(--radius-s);
+  padding: 10px 12px;
+}
+.info { font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+/* 부가 통계 7칸 — 좁으면 3열(그래핌은 한 줄 전체), 넓으면 4열(그래핌 2칸).
+   6열(넓은 화면)·3열(휴대폰)이면 'EUC-KR (SMS)'·'그래핌(눈에 보이는 글자)'이 두세 줄로 꺾였다 */
+.root .stats7 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.root .stats7 > :last-child { grid-column: 1 / -1; }
+@container (min-width: 480px) {
+  .root .stats7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .root .stats7 > :last-child { grid-column: span 2; }
+}
+
+/* 원고지·시간·추출 6칸 — 좁으면 3열 2줄, 넓으면 6열 한 줄 (휴대폰 2열 3줄이던 것) */
+.root .stats6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container (min-width: 600px) {
+  .root .stats6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* 360px 폭 — 3열 칸 안쪽 여백을 줄여 'EUC-KR (SMS)'·'원고지(200자)'가 한 줄에 */
+@container (max-width: 340px) {
+  .root .stats7 > *, .root .stats6 > * { padding-left: 8px; padding-right: 8px; }
+}
+
+/* 플랫폼별 제한 — 한도 숫자는 꺾지 않는다('0 /' · '280' 두 줄이던 것) */
+.root .meta { gap: 10px; }
+.root .count { flex-shrink: 0; white-space: nowrap; }
+.nb { white-space: nowrap; }
