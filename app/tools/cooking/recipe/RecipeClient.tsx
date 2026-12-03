@@ -2,6 +2,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import { todayStr } from '@/lib/date'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import s from './recipe.module.css'
@@ -303,7 +304,7 @@ function ScaleTab() {
 
       {/* 결과 */}
       {scaled.length > 0 ? (
-        <>
+        <ResultBand>
           <div className={s.resultCard}>
             <div className={s.resultHeader}>
               <div role="status">
@@ -357,7 +358,7 @@ function ScaleTab() {
               <strong>양념 자동 보정 적용</strong> — {seasoningCount}개 양념(소금·간장·고추장 등)을 단순 배율 대신 줄여 계산했습니다. 간을 보면서 입맛에 맞게 조절하세요.
             </div>
           )}
-        </>
+        </ResultBand>
       ) : (
         <div className={s.empty}>
           <div className={s.emptyTitle}>재료를 입력해 주세요</div>

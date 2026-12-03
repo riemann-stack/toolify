@@ -19,7 +19,7 @@
   display: flex; align-items: center; gap: 6px;
 }
 
-/* ── 히어로 결과 (sticky) ── */
+/* ── 히어로 결과 — 상품 입력 아래 결과 띠 안의 영수증(2026-12, 예전 상단 sticky 바는 걷어냄) ── */
 .heroResult {
   background: var(--bg2);
   border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
@@ -28,15 +28,10 @@
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   animation: fadeUp 0.25s ease;
 }
-.heroSticky {
-  position: sticky;
-  top: calc(var(--sticky-top) + 8px); /* 헤더 바로 아래(헤더가 숨으면 화면 위로) — 예전 8px은 헤더 뒤에 가려졌다 */
-  z-index: 10;
-  backdrop-filter: blur(6px);
-  background: rgba(240, 247, 255, 0.92);
-}
+/* 띠 안에서 영수증 아래 비교 표 카드 */
+.bandCard { margin-top: 12px; }
 .heroLeft { flex: 1; min-width: 0; }
-.heroLead { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 4px; }
+.heroLead { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; margin: 0 0 4px; } /* 대문자 변환 없음 — '100ml당'이 '100ML당'으로 보였다 */
 .heroName {
   font-family: var(--font-sans); font-size: 18px; font-weight: 800;
   color: var(--text); letter-spacing: -0.3px; line-height: 1.2; margin: 0;

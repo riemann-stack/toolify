@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import RollingNumber from '@/components/RollingNumber'
+import ResultBand from '@/components/ResultBand'
 import s from './unit-price.module.css'
 import {
   UNITS, UNIT_KIND, UNIT_FACTOR, BASE_UNIT_BY_KIND, BASES,
@@ -175,24 +176,6 @@ export default function UnitPriceClient() {
 
   return (
     <div className={s.wrap}>
-      {/* ── 결과 (상단 sticky) ── */}
-      {winner && validCalcs.length >= 2 ? (
-        <div className={`${s.heroResult} ${s.heroSticky}`} role="status" aria-live="polite">
-          <div className={s.heroLeft}>
-            <p className={s.heroLead}>{anyPartial ? '실질 가성비 1위' : '가장 저렴'} ({baseLabelDisplay})</p>
-            <h2 className={s.heroName}>{winner.product.name || `${winner.product.id} 상품`}</h2>
-          </div>
-          <div className={s.heroRight}>
-            <div className={s.heroPrice}><RollingNumber value={fmt1(winner.effectiveUnitPrice)} /><span className={s.heroPriceUnit}>원</span></div>
-            {diff && diff.diffPercent > 0 && (
-              <div className={s.heroDiff}>2위 대비 -{fmt1(diff.diffPercent)}%</div>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className={s.empty}>↓ 상품 2개 이상의 가격·용량을 입력하면 즉시 비교됩니다.</div>
-      )}
-
       {/* ── 상품 입력 (모바일도 2열) ── */}
       <div className={s.productsGrid}>
         {products.map((p, idx) => (
@@ -223,6 +206,133 @@ export default function UnitPriceClient() {
         <div className={s.warnBox}>
           개·매·장 단위가 섞여 있어요. 모두 낱개(1매·1장) 기준 수량으로 입력했는지 확인해 주세요.
         </div>
+      )}
+
+      {/* ── 결과 — 상품 입력 바로 아래 결과 띠(2026-12): 1위 영수증 + 비교 표. 예전엔 맨 위 sticky 바였다
+           (입력보다 위 결과·도구 자체 sticky 바는 쓰지 않는다 — 휴대폰은 '결과 보기' 띠가 대신) ── */}
+      {winner && validCalcs.length >= 2 ? (
+        <ResultBand>
+          <div className={`${s.heroResult} ui-receipt`} role="status" aria-live="polite">
+            <div className={s.heroLeft}>
+              <p className={s.heroLead}>{anyPartial ? '실질 가성비 1위' : '가장 저렴'} ({baseLabelDisplay})</p>
+              <h2 className={s.heroName}>{winner.product.name || `${winner.product.id} 상품`}</h2>
+            </div>
+            <div className={s.heroRight}>
+              <div className={s.heroPrice}><RollingNumber value={fmt1(winner.effectiveUnitPrice)} /><span className={s.heroPriceUnit}>원</span></div>
+              {diff && diff.diffPercent > 0 && (
+                <div className={s.heroDiff}>2위 대비 -{fmt1(diff.diffPercent)}%</div>
+              )}
+            </div>
+          </div>
+
+          {/* ── 비교 표 ── */}
+          <div className={`${s.card} ${s.bandCard}`}>
+            <div className={s.cardTitle}>단가 비교 ({baseLabelDisplay}{anyPartial ? ' · 실질' : ''})</div>
+            <div className={s.tableWrap}>
+              <table className={s.compareTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">상품</th>
+                    <th scope="col" className={s.numCol}>실결제</th>
+                    <th scope="col" className={s.numCol}>총 용량</th>
+                    <th scope="col" className={s.numCol}>단가</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {validCalcs.map((c, i) => {
+                    const rank = rankMap.get(c.product.id)!
+                    const baseUnit = dispUnit(c.product)
+                    const origIdx = products.findIndex(p => p.id === c.product.id)
+                    const hasConsumption = c.pct < 100
+                    return (
+                      <tr key={i} className={rank === 1 ? s.winnerRow : ''}>
+                        <td>
+                          <div className={s.productLabel}>
+                            <span className={`${s.productTag} ${TAG_CLS[origIdx] || ''}`}>{c.product.id}</span>
+                            <span>{c.product.name || '-'}</span>
+                          </div>
+                          {(num(c.product.count) > 1 || hasConsumption) && (
+                            <div className={s.badgeRow}>
+                              {num(c.product.count) > 1 && <span className={`${s.badge} ${s.badgeCount}`}>×{c.product.count}</span>}
+                              {hasConsumption && <span className={`${s.badge} ${s.badgeConsumption}`}>{c.pct}% 사용</span>}
+                            </div>
+                          )}
+                        </td>
+                        <td className={s.num}>{fmt(Math.round(c.finalPrice))}원</td>
+                        <td className={s.num}>{fmt1(c.totalAmount)}{baseUnit}</td>
+                        <td className={`${s.num} ${s.unitPriceCell}`}>
+                          {fmt1(c.effectiveUnitPrice)}원
+                          {hasConsumption && <span className={s.stickerHint}>표시 {fmt1(c.unitPrice)}</span>}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 실질 단가 (소비 가능량 < 100% 시) */}
+            {anyPartial && (
+              <div className={s.effectiveBox}>
+                <p className={s.effectiveTitle}>실질 단가 (사용 가능량 반영)</p>
+                {validCalcs.map(c => {
+                  if (c.pct >= 100) return null
+                  return (
+                    <p key={c.product.id} className={s.effectiveItem}>
+                      <strong>{c.product.id} {c.product.name || '상품'}</strong> ({c.pct}% 사용 시) →
+                      실질 <strong style={{ color: 'var(--orange-600)' }}>{fmt1(c.effectiveUnitPrice)}원/{baseUnitLabel}</strong>
+                      <span style={{ color: 'var(--muted)' }}> (표시 단가의 {fmt1(100 / c.pct)}배)</span>
+                    </p>
+                  )
+                })}
+                <p className={s.effectiveHint}>
+                  대용량이라도 다 쓰지 못하면 실질 단가는 ↑. 유통기한·보관 공간도 함께 고려.
+                </p>
+              </div>
+            )}
+
+            {diff && (
+              <div className={s.diffCard}>
+                <div className={s.diffHead}>차이</div>
+                <div className={s.diffGrid}>
+                  <div className={s.diffBox}>
+                    <div className={s.diffLabel}>{anyPartial ? '실질 단가 차이' : '단가 차이'} ({baseLabelDisplay})</div>
+                    <div className={`${s.diffValue} ${
+                      diff.diffPercent >= 10 ? s.diffStrong : diff.diffPercent >= 5 ? s.diffMedium : s.diffWeak
+                    }`}>
+                      {fmt1(diff.diffPrice)}원 ({fmt1(diff.diffPercent)}%)
+                    </div>
+                  </div>
+                  {sameMoney && winner && (
+                    <>
+                      <div className={s.diffBox}>
+                        <div className={s.diffLabel}>{winner.product.id} {fmt(num(sameMoneyAmount))}원으로</div>
+                        <div className={s.diffValue}>
+                          {fmt(Math.round(diff.canBuyWinner))}{dispUnit(winner.product)}
+                        </div>
+                      </div>
+                      <div className={s.diffBox}>
+                        <div className={s.diffLabel}>{diff.second.product.id} {fmt(num(sameMoneyAmount))}원으로</div>
+                        <div className={s.diffValue}>
+                          {fmt(Math.round(diff.canBuySecond))}{dispUnit(diff.second.product)}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className={s.actionRow}>
+              <button type="button" className={`${s.shareBtn} ${copied ? s.copied : ''}`} onClick={handleCopy}>
+                {copied ? '✓ 복사됨!' : '비교 결과 복사'}
+              </button>
+              <button type="button" className={s.resetBtn} onClick={resetAll}>초기화</button>
+            </div>
+          </div>
+        </ResultBand>
+      ) : (
+        <div className={s.empty}>상품 2개 이상의 가격·용량을 입력하면 즉시 비교됩니다.</div>
       )}
 
       {/* ── 비교 기준 단위 ── */}
@@ -265,114 +375,6 @@ export default function UnitPriceClient() {
           )}
         </div>
       </div>
-
-      {/* ── 비교 표 ── */}
-      {validCalcs.length >= 2 && (
-        <div className={s.card}>
-          <div className={s.cardTitle}>단가 비교 ({baseLabelDisplay}{anyPartial ? ' · 실질' : ''})</div>
-          <div className={s.tableWrap}>
-            <table className={s.compareTable}>
-              <thead>
-                <tr>
-                  <th scope="col">상품</th>
-                  <th scope="col" className={s.numCol}>실결제</th>
-                  <th scope="col" className={s.numCol}>총 용량</th>
-                  <th scope="col" className={s.numCol}>단가</th>
-                </tr>
-              </thead>
-              <tbody>
-                {validCalcs.map((c, i) => {
-                  const rank = rankMap.get(c.product.id)!
-                  const baseUnit = dispUnit(c.product)
-                  const origIdx = products.findIndex(p => p.id === c.product.id)
-                  const hasConsumption = c.pct < 100
-                  return (
-                    <tr key={i} className={rank === 1 ? s.winnerRow : ''}>
-                      <td>
-                        <div className={s.productLabel}>
-                          <span className={`${s.productTag} ${TAG_CLS[origIdx] || ''}`}>{c.product.id}</span>
-                          <span>{c.product.name || '-'}</span>
-                        </div>
-                        {(num(c.product.count) > 1 || hasConsumption) && (
-                          <div className={s.badgeRow}>
-                            {num(c.product.count) > 1 && <span className={`${s.badge} ${s.badgeCount}`}>×{c.product.count}</span>}
-                            {hasConsumption && <span className={`${s.badge} ${s.badgeConsumption}`}>{c.pct}% 사용</span>}
-                          </div>
-                        )}
-                      </td>
-                      <td className={s.num}>{fmt(Math.round(c.finalPrice))}원</td>
-                      <td className={s.num}>{fmt1(c.totalAmount)}{baseUnit}</td>
-                      <td className={`${s.num} ${s.unitPriceCell}`}>
-                        {fmt1(c.effectiveUnitPrice)}원
-                        {hasConsumption && <span className={s.stickerHint}>표시 {fmt1(c.unitPrice)}</span>}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* 실질 단가 (소비 가능량 < 100% 시) */}
-          {anyPartial && (
-            <div className={s.effectiveBox}>
-              <p className={s.effectiveTitle}>실질 단가 (사용 가능량 반영)</p>
-              {validCalcs.map(c => {
-                if (c.pct >= 100) return null
-                return (
-                  <p key={c.product.id} className={s.effectiveItem}>
-                    <strong>{c.product.id} {c.product.name || '상품'}</strong> ({c.pct}% 사용 시) →
-                    실질 <strong style={{ color: 'var(--orange-600)' }}>{fmt1(c.effectiveUnitPrice)}원/{baseUnitLabel}</strong>
-                    <span style={{ color: 'var(--muted)' }}> (표시 단가의 {fmt1(100 / c.pct)}배)</span>
-                  </p>
-                )
-              })}
-              <p className={s.effectiveHint}>
-                대용량이라도 다 쓰지 못하면 실질 단가는 ↑. 유통기한·보관 공간도 함께 고려.
-              </p>
-            </div>
-          )}
-
-          {diff && (
-            <div className={s.diffCard}>
-              <div className={s.diffHead}>차이</div>
-              <div className={s.diffGrid}>
-                <div className={s.diffBox}>
-                  <div className={s.diffLabel}>{anyPartial ? '실질 단가 차이' : '단가 차이'} ({baseLabelDisplay})</div>
-                  <div className={`${s.diffValue} ${
-                    diff.diffPercent >= 10 ? s.diffStrong : diff.diffPercent >= 5 ? s.diffMedium : s.diffWeak
-                  }`}>
-                    {fmt1(diff.diffPrice)}원 ({fmt1(diff.diffPercent)}%)
-                  </div>
-                </div>
-                {sameMoney && winner && (
-                  <>
-                    <div className={s.diffBox}>
-                      <div className={s.diffLabel}>{winner.product.id} {fmt(num(sameMoneyAmount))}원으로</div>
-                      <div className={s.diffValue}>
-                        {fmt(Math.round(diff.canBuyWinner))}{dispUnit(winner.product)}
-                      </div>
-                    </div>
-                    <div className={s.diffBox}>
-                      <div className={s.diffLabel}>{diff.second.product.id} {fmt(num(sameMoneyAmount))}원으로</div>
-                      <div className={s.diffValue}>
-                        {fmt(Math.round(diff.canBuySecond))}{dispUnit(diff.second.product)}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-
-          <div className={s.actionRow}>
-            <button type="button" className={`${s.shareBtn} ${copied ? s.copied : ''}`} onClick={handleCopy}>
-              {copied ? '✓ 복사됨!' : '비교 결과 복사'}
-            </button>
-            <button type="button" className={s.resetBtn} onClick={resetAll}>초기화</button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

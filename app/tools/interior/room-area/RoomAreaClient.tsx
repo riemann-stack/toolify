@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import styles from './room-area.module.css'
 import {
   projectCabinet, autoScale, getVisibleFaces, pathPolygon,
@@ -415,7 +416,8 @@ export default function RoomAreaClient() {
             </div>
           </div>
 
-          {/* 6개 면적 카드 */}
+          {/* 6개 면적 카드 — 결과 띠 */}
+          <ResultBand>
           <div className={styles.areaGrid} role="status" aria-live="polite" aria-label="공간 면적 계산 결과">
             <div className={`${styles.areaCard} ${styles.areaWallTotal}`}>
               <p className={styles.areaTitle}>벽 면적 (전체)</p>
@@ -454,6 +456,7 @@ export default function RoomAreaClient() {
               평수로 입력하면 정사각형으로 가정합니다. 바닥 면적은 정확하지만, 정사각형은 둘레가 가장 짧아 <strong>벽 면적이 실제보다 작게</strong> 나올 수 있어요. 도배·페인트용 벽 면적은 <strong>가로×세로(m)</strong> 모드로 실측 입력을 권장합니다.
             </p>
           )}
+          </ResultBand>
 
           {/* 차감 breakdown */}
           {(t1.windowArea > 0 || t1.doorArea > 0) && (
@@ -733,6 +736,7 @@ export default function RoomAreaClient() {
             <button type="button" className={styles.addBtn} onClick={addRoom}>+ 방 추가 ({rooms.length}/10)</button>
           )}
 
+          <ResultBand>
           <div className={styles.card}>
             <div className={styles.cardLabel}>
               <span>전체 합산</span>
@@ -766,6 +770,7 @@ export default function RoomAreaClient() {
               집 전체 실평수 (바닥 합) — <strong>{fmt(t2Total.floor / PYUNG_TO_M2, 1)}평</strong>
             </div>
           </div>
+          </ResultBand>
         </>
       )}
 

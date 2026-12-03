@@ -384,7 +384,8 @@
 
 /* ── 결과 카드 ── */
 .resultCard {
-  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--cyan-600) 14%, transparent));
+  /* 결과 띠(옅은 코발트) 안 — 옅은 색은 종이 위에 깐다(투명 바탕이면 띠 색에 묻혔다, 2026-12) */
+  background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--cyan-600) 14%, transparent)), var(--bg2);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: var(--radius-card);
   padding: 16px 18px;

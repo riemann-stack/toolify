@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import styles from './serving.module.css'
 import { todayStr } from '@/lib/date'
 import {
@@ -433,7 +434,8 @@ export default function ServingClient() {
           {results.length === 0 ? (
             <div className={styles.empty}>재료를 하나 이상 선택하세요</div>
           ) : (
-            results.map(({ item, calc }) => {
+            <ResultBand>
+            {results.map(({ item, calc }, i) => {
               const variantApplied = variant && item.variantAdjust[variant] !== undefined
               const isCarbFood = item.category === 'noodle' || item.category === 'grain'
               return (
@@ -447,9 +449,10 @@ export default function ServingClient() {
                     </div>
                   </div>
 
-                  <div className={styles.amountHero}>
+                  {/* 첫 재료의 권장 준비량이 주 결과(role=status 1개) — data-result-value: '450~600g' 범위 전체를 레일·결과 보기·보관함이 읽는다 */}
+                  <div className={styles.amountHero} role={i === 0 ? 'status' : undefined}>
                     <div className={styles.amountLead}>권장 준비량</div>
-                    <div className={styles.amountRange}>
+                    <div className={styles.amountRange} data-result-value={i === 0 ? '' : undefined}>
                       <span className={styles.amountMin}>{fmt(calc.min)}</span>
                       <span className={styles.amountTilde}>~</span>
                       <span className={styles.amountMax}>{fmt(calc.max)}</span>
@@ -494,7 +497,8 @@ export default function ServingClient() {
                   <div className={styles.cookTip}><strong>{item.cookingNote}</strong></div>
                 </div>
               )
-            })
+            })}
+            </ResultBand>
           )}
         </>
       )}

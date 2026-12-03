@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import UiIcon from '@/components/UiIcon'
+import ResultBand from '@/components/ResultBand'
 import styles from './rent-jeonse.module.css'
 import {
   type CalcInputs, type OptionResult, type Option,
@@ -142,7 +143,10 @@ function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen }: {
   semiOpen: boolean
   setSemiOpen: (open: boolean) => void
 }) {
+  const years = Math.floor(inputs.months / 12), restMonths = inputs.months % 12
+  const period = years && restMonths ? `${years}년 ${restMonths}개월` : years ? `${years}년` : `${restMonths}개월`
   return (
+    <>
     <div className={`${styles.panel} ${styles.comparePanel}`}>
       {/* 입력 — 한 장 안에서 구역을 줄로 나눈다(카드 안 카드 대신). 반전세 조건은 접어 둔다 */}
       <div className={styles.inputs}>
@@ -271,24 +275,24 @@ function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen }: {
           </div>
         </details>
       </div>
-
-      {/* 결과 — 권장 한 줄(주 결과)을 먼저, 그 아래 옵션별 카드 3장 */}
-      <section>
-        <label className={styles.label}>비교 결과 <span className={styles.labelSub}>({Math.floor(inputs.months/12)}년 {inputs.months%12}개월 기준)</span></label>
-        <div className={styles.bestSummary} role="status">
-          <strong>권장:</strong> 입력 조건 기준 <strong className={styles.bestText}>{results.find((r) => r.option === best)?.label}</strong>가 누적 비용이 가장 낮습니다.
-          가장 비싼 옵션 대비 <strong className={styles.bestText}>{fmtKRW(Math.max(...results.map((r) => r.cumulativeCost)) - Math.min(...results.map((r) => r.cumulativeCost)))}</strong> 절약.
-        </div>
-        <div className={styles.resultGrid}>
-          {results.map((r) => (
-            <ResultCard key={r.option} result={r} months={inputs.months} isBest={r.option === best} />
-          ))}
-        </div>
-        <p className={styles.note}>
-          ※ HUG 보증료율은 보증금액·주택유형·부채비율에 따라 약 0.097~0.211%로 달라집니다 (HUG 공식 산정 기준 확인 필요).
-        </p>
-      </section>
     </div>
+
+    {/* 결과 — 입력 카드 바로 아래 결과 띠: 권장 한 줄(주 결과)을 먼저, 그 아래 옵션별 카드 3장 */}
+    <ResultBand title="비교 결과" note={`${period} 누적 기준`}>
+      <div className={styles.bestSummary} role="status">
+        <strong>권장:</strong> 입력 조건 기준 <strong className={styles.bestText}>{results.find((r) => r.option === best)?.label}</strong>가 누적 비용이 가장 낮습니다.
+        가장 비싼 옵션 대비 <strong className={styles.bestText}>{fmtKRW(Math.max(...results.map((r) => r.cumulativeCost)) - Math.min(...results.map((r) => r.cumulativeCost)))}</strong> 절약.
+      </div>
+      <div className={styles.resultGrid}>
+        {results.map((r) => (
+          <ResultCard key={r.option} result={r} months={inputs.months} isBest={r.option === best} />
+        ))}
+      </div>
+      <p className={styles.note}>
+        ※ HUG 보증료율은 보증금액·주택유형·부채비율에 따라 약 0.097~0.211%로 달라집니다 (HUG 공식 산정 기준 확인 필요).
+      </p>
+    </ResultBand>
+    </>
   )
 }
 

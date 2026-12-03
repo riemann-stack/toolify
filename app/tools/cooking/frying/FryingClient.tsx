@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import { useState, useMemo, useEffect, useRef } from 'react'
 import styles from './frying.module.css'
 
@@ -388,7 +389,8 @@ export default function FryingClient() {
       {selectedData.length === 0 ? (
         <div className={styles.empty}>재료를 하나 이상 선택하세요</div>
       ) : (
-        selectedData.map(d => {
+        <ResultBand>
+        {selectedData.map((d, i) => {
           const baseMid = (d.oilTemp.min + d.oilTemp.max) / 2
           const tf = tempFactor(oilTemp, baseMid)
           const t1min = d.time1.min * adjustedFactor * tf
@@ -439,9 +441,10 @@ export default function FryingClient() {
                 </div>
               </div>
 
-              <div className={styles.totalBox}>
+              {/* 첫 재료의 총 예상 시간이 주 결과(role=status 1개) — data-result-value: 범위 '3분 ~ 4분 30초' 전체를 레일·결과 보기·보관함이 읽는다 */}
+              <div className={styles.totalBox} role={i === 0 ? 'status' : undefined}>
                 <div className={styles.totalLabel}>총 예상 시간{d.secondFry === 'optional' ? ' (1차 기준)' : ''}</div>
-                <div className={styles.totalValue}>
+                <div className={styles.totalValue} data-result-value={i === 0 ? '' : undefined}>
                   <span className={styles.nw}>{fmtSec(totMin)}</span> ~ <span className={styles.nw}>{fmtSec(totMax)}</span>
                 </div>
                 {countsSecond && (
@@ -536,7 +539,8 @@ export default function FryingClient() {
               )}
             </div>
           )
-        })
+        })}
+        </ResultBand>
       )}
 
       {/* ── TIMER ── */}
