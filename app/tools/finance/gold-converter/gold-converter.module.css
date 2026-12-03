@@ -58,6 +58,16 @@
   margin: 8px 0 0;
 }
 .note strong { color: var(--text); font-family: var(--font-sans); }
+.inputHint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: -2px 0 10px;
+}
+.inputHint a { color: var(--accent-ink); text-decoration: none; }
+@media (hover: hover) {
+  .inputHint a:hover { text-decoration: underline; }
+}
 .note a { color: var(--accent); text-decoration: none; }@media (hover: hover) {
   .note a:hover { text-decoration: underline; }
 }
@@ -82,9 +92,20 @@
   cursor: pointer;
 }
 .scenarioSelect:focus { border-color: var(--accent); }
+/* 무게 칸 머리 — 왼쪽 라벨, 오른쪽(휴대폰만) 빠른 선택 드롭다운 */
+.weightHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.weightHead .label { margin-bottom: 0; }
 @media (max-width: 640px) {
-  .scenarioGrid { display: none; }
-  .scenarioSelect { display: block; }
+  .scenarioSec { display: none; }
+  .weightHead { margin-bottom: 8px; }
+  /* 폭을 정해 둔다 — 정하지 않으면 가장 긴 선택지 글자 폭만큼 넓어진다. 고른 뒤에는 다시 '빠른 선택'으로 돌아간다 */
+  .scenarioSelect { display: block; width: 136px; min-height: 44px; padding: 8px 12px; }
 }
 .scenarioCard {
   display: flex;
@@ -192,7 +213,8 @@
 }
 @media (max-width: 480px) {
   .karatRow { gap: 4px; }
-  .karatPill { font-size: 14px; padding: 6px 2px; min-height: 32px; border-radius: var(--radius-s); }
+  .karatPill { position: relative; font-size: 14px; padding: 6px 2px; min-height: 40px; border-radius: var(--radius-s); }
+  .karatPill::after { content: ''; position: absolute; inset: -2px 0; }
 }
 
 /* 한국/국제 섹션 타이틀 */
@@ -312,6 +334,22 @@
   font-family: var(--font-sans);
 }
 
+/* 휴대폰 — 카드 안의 카드를 구분선 섹션으로, 여백을 줄여 입력이 첫 화면에 들어오게 */
+@media (max-width: 640px) {
+  .wrap { gap: 16px; }
+  .panel { padding: 16px 14px; gap: 20px; }
+  .label { margin-bottom: 8px; }
+  .panel > .optionCard {
+    padding: 16px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--divider);
+    border-radius: 0;
+  }
+  .panel > .optionCard:first-child { padding-top: 0; border-top: 0; }
+  .gapTitle { margin-bottom: 10px; }
+}
+
 /* 시각화 블록 */
 .visualBlock {
   display: grid;
@@ -400,7 +438,25 @@
   }
   .numberRow .compactInputWrap { justify-content: flex-start; }
   .numberRow .compactInput { width: 100%; }
+  /* 짧은 라벨은 입력칸 왼쪽 한 줄에 */
+  .numberRow.rowInline { grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+  .rowInline > :last-child { justify-self: end; }
+  .rowInline .compactInputWrap { width: 100%; }
+  .rowInline .compactInput { flex: 1; min-width: 0; }
+  /* 스프레드 — 프리셋 4개 + 직접 입력을 한 줄 격자로(가로 스크롤 줄에서 입력칸이 26px로 눌리던 문제) */
+  .numberRow .spreadRow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 60px auto;
+    gap: 6px;
+    overflow: visible;
+  }
+  .spreadRow .preset { padding: 6px 2px; min-height: 44px; }
+  .spreadRow .smallNumber { width: 100%; min-height: 44px; padding: 8px 4px; box-sizing: border-box; }
 }
+/* 거래 비용 접는 칸 */
+.panel > .costOpts { margin-top: 0; }
+.costBody { padding-top: 14px; }
+.costBody > .numberRow:last-child { margin-bottom: 0; }
 .compactInputWrap {
   display: flex;
   align-items: center;
@@ -501,6 +557,9 @@
   background: var(--accent-strong);
   color: #ffffff;
   border-color: var(--accent);
+}
+@media (max-width: 640px) {
+  .productBtn { justify-content: center; min-height: 44px; padding: 8px 4px; white-space: nowrap; }
 }
 
 /* checkbox */
