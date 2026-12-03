@@ -532,7 +532,7 @@ export default function SavingsClient() {
                   />
                   <div className={s.pillGrid3} style={{ marginTop: 8 }} role="group" aria-label="목표 기간 빠른 선택">
                     {[3, 5, 7, 10, 20].map((y) => (
-                      <button key={y} className={s.pill} aria-pressed={goalYears === String(y)} onClick={() => setGoalYears(String(y))} type="button">
+                      <button key={y} className={`${s.pill} ${goalYears === String(y) ? s.pillActive : ''}`} aria-pressed={goalYears === String(y)} onClick={() => setGoalYears(String(y))} type="button">
                         {y}년
                       </button>
                     ))}
@@ -555,7 +555,7 @@ export default function SavingsClient() {
                     { v: 6, l: '적립식 6%' },
                     { v: 8, l: '주식 8%' },
                   ].map((r) => (
-                    <button key={r.v} className={s.pill} aria-pressed={goalRate === String(r.v)} onClick={() => setGoalRate(String(r.v))} type="button">
+                    <button key={r.v} className={`${s.pill} ${goalRate === String(r.v) ? s.pillActive : ''}`} aria-pressed={goalRate === String(r.v)} onClick={() => setGoalRate(String(r.v))} type="button">
                       {r.l}
                     </button>
                   ))}
@@ -564,19 +564,21 @@ export default function SavingsClient() {
             </div>
           </div>
 
-          {/* 결과 */}
-          <div className={`${s.hero} ui-receipt`}>
-            <p className={s.heroLabel}>{fmtMan(goalMan)} · {yearsN}년 · 연 {rateN}%</p>
-            <p className={s.heroValue}>
-              월 <strong><RollingNumber value={fmt(monthlyNeeded, 1)} /> 만원</strong>
-            </p>
-            <p className={s.heroSub}>
-              총 적립 {fmtMan(monthlyNeeded * goalMonths)} + 이자 {fmtMan(goalMan - monthlyNeeded * goalMonths)}
-              {' · '}현재 저축액 대비 <strong style={{ color: monthlyNeeded <= savings ? 'var(--accent)' : 'var(--pink-600)' }}>
-                {monthlyNeeded <= savings ? '✓ 달성 가능' : `✕ ${fmt(monthlyNeeded - savings, 1)} 만원 부족`}
-              </strong>
-            </p>
-          </div>
+          {/* 결과 — 이 탭의 주 결과(결과 띠 + role=status, 탭마다 하나) */}
+          <ResultBand>
+            <div className={`${s.hero} ui-receipt`} role="status">
+              <p className={s.heroLabel}>{fmtMan(goalMan)} · {yearsN}년 · 연 {rateN}%</p>
+              <p className={s.heroValue}>
+                월 <strong><RollingNumber value={fmt(monthlyNeeded, 1)} /> 만원</strong>
+              </p>
+              <p className={s.heroSub}>
+                총 적립 {fmtMan(monthlyNeeded * goalMonths)} + 이자 {fmtMan(goalMan - monthlyNeeded * goalMonths)}
+                {' · '}현재 저축액 대비 <strong style={{ color: monthlyNeeded <= savings ? 'var(--accent)' : 'var(--pink-600)' }}>
+                  {monthlyNeeded <= savings ? '✓ 달성 가능' : `✕ ${fmt(monthlyNeeded - savings, 1)} 만원 부족`}
+                </strong>
+              </p>
+            </div>
+          </ResultBand>
 
           <p className={s.helpText} style={{ marginTop: 2 }}>
             ※ 세전·복리 가정 — 이자소득세(15.4%)·물가상승률은 미반영. 실제 수령액은 이보다 낮을 수 있습니다.
