@@ -364,8 +364,8 @@ export default function RacePredictorClient() {
             <TimeInput label="기준 기록" hours={bh} min={bm} sec={bs} onChange={(h, m, s) => { setBh(h); setBm(m); setBs(s) }} />
             {baseDist !== 'custom' && QUICK_TIMES[baseDist].length > 0 && (
               <div className={styles.quickRow}>
-                <span className={styles.quickLabel}>빠른 입력</span>
-                <div className={styles.quickChips}>
+                <span className={styles.quickLabel} aria-hidden="true">빠른 입력</span>
+                <div className={styles.quickChips} role="group" aria-label="빠른 입력">
                   {QUICK_TIMES[baseDist].map((q) => (
                     <button key={q.label} type="button" className={styles.quickChip}
                       onClick={() => applyQuick(q.h, q.m, q.s)}>{q.label}</button>
@@ -557,7 +557,7 @@ export default function RacePredictorClient() {
             <section>
               <label className={styles.label}>공식별 예상 기록</label>
               <div className={styles.tableWrap}>
-                <table className={styles.predTable}>
+                <table className={`${styles.predTable} ${styles.tableWide}`}>
                   <thead>
                     <tr>
                       <th scope="col">거리</th>
@@ -607,7 +607,7 @@ export default function RacePredictorClient() {
           {validBase && (
             <section className={styles.optionCard}>
               <button type="button" className={styles.saveBtn} onClick={addRecordFromCurrent}>
-                이 기록 저장 (내 기록 탭에서 추이 확인)
+                이 기록 저장 (추이는 내 기록 탭)
               </button>
             </section>
           )}
@@ -635,8 +635,8 @@ export default function RacePredictorClient() {
             <TimeInput label="목표 시간" hours={rh} min={rm} sec={rs} onChange={(h, m, s) => { setRh(h); setRm(m); setRs(s) }} />
             {QUICK_TIMES[revDist].length > 0 && (
               <div className={styles.quickRow}>
-                <span className={styles.quickLabel}>빠른 입력</span>
-                <div className={styles.quickChips}>
+                <span className={styles.quickLabel} aria-hidden="true">빠른 입력</span>
+                <div className={styles.quickChips} role="group" aria-label="빠른 입력">
                   {QUICK_TIMES[revDist].map((q) => (
                     <button key={q.label} type="button" className={styles.quickChip}
                       onClick={() => { setRh(q.h); setRm(q.m); setRs(q.s) }}>{q.label}</button>
@@ -780,7 +780,7 @@ export default function RacePredictorClient() {
               <div className={styles.tableWrap}>
                 <table className={styles.splitsTable}>
                   <thead>
-                    <tr><th scope="col">구간</th><th scope="col">페이스/km</th><th scope="col">구간 시간</th><th scope="col">누적</th></tr>
+                    <tr><th scope="col">구간</th><th scope="col">페이스<span className={styles.thUnit}>/km</span></th><th scope="col">구간 시간</th><th scope="col">누적</th></tr>
                   </thead>
                   <tbody>
                     {splits.map((s, i) => (
@@ -830,14 +830,15 @@ export default function RacePredictorClient() {
 
           <section className={styles.koreaCard}>
             <p className={styles.gapTitle}>한국 마라톤 시즌 가이드</p>
-            <table className={styles.envTable}>
-              <thead><tr><th scope="col">시즌</th><th scope="col">월평균 기온(평년)</th><th scope="col">평가</th><th scope="col">주요 대회</th></tr></thead>
+            {/* 휴대폰(≤480): 기온·평가 칸을 시즌 칸 아래 줄로 — 4칸이 268px에 들어가지 않아 짧은 칸이 두 줄로 쪼개짐 */}
+            <table className={`${styles.envTable} ${styles.seasonTable}`}>
+              <thead><tr><th scope="col">시즌<span className={styles.seasonM}> · 기온(평년) · 평가</span></th><th scope="col" className={styles.seasonD}>월평균 기온(평년)</th><th scope="col" className={styles.seasonD}>평가</th><th scope="col">주요 대회</th></tr></thead>
               <tbody>
                 {KOREA_SEASONS.map((s) => (
                   <tr key={s.name}>
-                    <td>{s.name}</td>
-                    <td className={styles.envDetail}>{s.temp}</td>
-                    <td>{s.rating}</td>
+                    <td><span className={styles.seasonName}>{s.name}</span><span className={styles.seasonMetaM}>{s.temp} · {s.rating}</span></td>
+                    <td className={`${styles.envDetail} ${styles.seasonD}`}>{s.temp}</td>
+                    <td className={styles.seasonD}>{s.rating}</td>
                     <td className={styles.envDetail}>{s.races}</td>
                   </tr>
                 ))}
