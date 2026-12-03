@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
-  priceCapLoan, appliedStressRate, pctNum, pctText, eokText, fmtManwon,
+  priceCapLoan, appliedStressRate, pctNum, pctText, eokText, fmtManwon, dotDay, untilText,
 } from '../app/tools/finance/dsr/dsrUtils'
 import {
   DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, LTV_NON_REGULATED, LTV_FIRST_TIME_MAX, LTV_REGULATED_NO_HOME,
@@ -15,6 +15,7 @@ import {
   MORTGAGE_CAP_TIERS_MAN, MORTGAGE_MAX_YEARS_REGULATED, CREDIT_LOAN_STRESS_OVER_MAN, DSR_BORROWER_TOTAL_LOAN_OVER_MAN,
   DSR_EXEMPT_SMALL_LOAN_MAN, DSR_DEBT_TERM_YEARS as T, DSR_CREDIT_AMORTIZING_MIN_SHARE, DSR_OFFICETEL_GRACE_MAX_YEARS,
   LEGAL_MAX_INTEREST_RATE, CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN, INSTALLMENT_MIN_PAYMENTS, mortgagePriceCapMan,
+  STRESS_LOCAL_MORTGAGE_DEFERRAL,
 } from '../lib/krLoanRules'
 import { GENERAL_FIN_TAX_PCT } from '../lib/krFinancialIncomeTax'
 
@@ -68,6 +69,7 @@ describe('문구에 규제·법정 수치를 손으로 치지 않는다(lib 한 
     ...[T.mortgageBulletMax, T.interimRelocation, T.jeonseDepositCollateral, T.nonHousingCollateral, T.otherCollateral, T.credit].map(y => `÷ ${y}년`),
     `${T.creditAmortizingMin}~${T.creditAmortizingMax}년`, `(${T.cardLoanAmortizingMax}년 이내)`, `(${T.cardLoanOtherMax}년 이내)`, `향후 ${T.otherLoanYears}년간`,
     `총 대출액의 ${pctText(DSR_CREDIT_AMORTIZING_MIN_SHARE)}`, `거치기간이 ${DSR_OFFICETEL_GRACE_MAX_YEARS}년을`,
+    `${untilText(STRESS_LOCAL_MORTGAGE_DEFERRAL.until)}까지`, dotDay(STRESS_LOCAL_MORTGAGE_DEFERRAL.announced),
   ]
   for (const f of ['../app/tools/finance/dsr/page.tsx', '../app/tools/finance/dsr/DsrClient.tsx']) {
     test(f.split('/').slice(-2).join('/'), () => {
@@ -81,5 +83,19 @@ describe('문구에 규제·법정 수치를 손으로 치지 않는다(lib 한 
     for (const bad of [`연 ${legalMax}`, `최고금리(연 ${legalMax})`, `${GENERAL_FIN_TAX_PCT}%`, `${CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN}만원 이상`, `${INSTALLMENT_MIN_PAYMENTS}개월 이상`]) {
       assert.ok(!src.includes(bad), `installment/page.tsx에 '${bad}'`)
     }
+  })
+})
+
+describe('지방 주담대 스트레스 DSR 유예 기한 문구', () => {
+  test('기한·발표일 글자', () => {
+    assert.equal(untilText('2026-12-31'), '2026년 말')
+    assert.equal(untilText('2026-06-30'), '2026년 상반기')
+    assert.equal(untilText('2027-03-31'), '2027.3.31')
+    assert.equal(dotDay('2026-06-18'), '2026.6.18')
+  })
+  test('기한은 발표일 뒤, 날짜 형식', () => {
+    const { until, announced } = STRESS_LOCAL_MORTGAGE_DEFERRAL
+    for (const d of [until, announced]) assert.match(d, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(announced < until)
   })
 })

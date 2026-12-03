@@ -7,7 +7,7 @@ import { GuideDivider } from '@/components/ToolSection'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import {
-  calcDsr, principalFromAnnual, appliedStressRate, fmtManwon, pctText, type RateType,
+  calcDsr, principalFromAnnual, appliedStressRate, fmtManwon, pctText, dotDay, untilText, type RateType,
   STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
 } from './dsrUtils'
 import {
@@ -15,6 +15,7 @@ import {
   STRESS_RATE_DEFAULT, STRESS_RATE_REGULATED, STRESS_RATE_FLOOR, STRESS_RATE_CEILING,
   CREDIT_LOAN_STRESS_OVER_MAN, DSR_BORROWER_TOTAL_LOAN_OVER_MAN, DSR_EXEMPT_SMALL_LOAN_MAN, MORTGAGE_MAX_YEARS_REGULATED,
   DSR_DEBT_TERM_YEARS as TERM, DSR_CREDIT_AMORTIZING_MIN_SHARE, DSR_OFFICETEL_GRACE_MAX_YEARS,
+  STRESS_LOCAL_MORTGAGE_DEFERRAL as LOCAL_DEFERRAL,
 } from '@/lib/krLoanRules'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
@@ -39,7 +40,7 @@ const approx = (man: number) => `약 ${fmtManwon(Math.round(man / 100) * 100)}`
 const num = (man: number) => Math.round(man).toLocaleString('ko-KR')
 /** 계산기 기본값(3단계·변동형)의 스트레스 가산(%p) = 기준 스트레스 금리 × 단계율 × 유형율(변동형 전액) */
 const DEFAULT_VARIABLE_ADD = appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, 'variable')
-/** 지방(규제지역 외) 주담대 유예 — 2단계 적용률 */
+/** 지방(수도권 외) 주담대 유예 — 2단계 적용률, 기한은 lib STRESS_LOCAL_MORTGAGE_DEFERRAL */
 const PHASE2 = STRESS_PHASES.find(p => p.id === 2)!
 /** 본문 예시: 연소득 6,000만 · 기존 대출 연 300만 · 집값 5억 · 4.5% · 30년 · 변동형 · 계산기 기본 규제값(DSR_DEFAULTS · 3단계) */
 const EX_RATE = 4.5
@@ -266,7 +267,7 @@ export default function DsrPage() {
             {[
               {
                 t: '기준 스트레스 금리 — 3원화',
-                d: `① 일반(신용·기타대출 및 그 외 주담대) ${STRESS_RATE_DEFAULT.toFixed(2)}%p ② 수도권·규제지역 주담대 ${STRESS_RATE_REGULATED.toFixed(2)}%p(하한 상향, 2025.10.16~) ③ 지방(규제지역 외) 주담대 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p 유예 — 금융위 공식 연장 확인분은 2026년 상반기까지이며, 이후 적용은 은행·금융위 공시로 확인하세요.`,
+                d: `① 일반(신용·기타대출 및 그 외 주담대) ${STRESS_RATE_DEFAULT.toFixed(2)}%p ② 수도권·규제지역 주담대 ${STRESS_RATE_REGULATED.toFixed(2)}%p(하한 상향, 2025.10.16~) ③ 지방(수도권 외) 주담대 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p 유예 — 금융위가 ${dotDay(LOCAL_DEFERRAL.announced)} 발표로 ${untilText(LOCAL_DEFERRAL.until)}까지 연장했고, 이후 적용은 은행·금융위 공시로 확인하세요.`,
               },
               {
                 t: `DSR 한도 비율 — 총대출액 ${fmtManwon(DSR_BORROWER_TOTAL_LOAN_OVER_MAN)} 초과 차주`,

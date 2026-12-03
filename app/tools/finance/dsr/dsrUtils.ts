@@ -184,6 +184,17 @@ export function pctNum(ratio: number): number {
 export function pctText(ratio: number): string {
   return `${pctNum(ratio)}%`
 }
+/** 'YYYY-MM-DD' → '2026.6.18' (발표일 문구) */
+export function dotDay(iso: string): string {
+  return iso.split('-').map(Number).join('.')
+}
+/** 'YYYY-MM-DD' → 기한 문구 — 12월 31일은 '2026년 말', 6월 30일은 '2026년 상반기', 그 밖은 '2026.3.31' */
+export function untilText(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  if (m === 12 && d === 31) return `${y}년 말`
+  if (m === 6 && d === 30) return `${y}년 상반기`
+  return `${y}.${m}.${d}`
+}
 /** 만원 → 억 단위 글자 ('6억', '15억') — 억으로 나눠떨어지는 규제 금액용 */
 export function eokText(man: number): string {
   return `${man / 10_000}억`
