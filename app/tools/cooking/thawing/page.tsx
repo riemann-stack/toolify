@@ -51,20 +51,21 @@ export default function ThawingPage() {
           { label: 'USDA FSIS Freezing and Food Safety', href: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety' },
         ]}
       />
-      <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '32px' }}>
+      {/* 식품 안전 안내 — 2026-12: 계산기 위에서 해동 탭 결과·위험도 평가 뒤로 옮김(휴대폰 첫 화면에 입력칸이 오게). 내용 그대로 */}
+      <ThawingClient
+        safetyNote={
+          <Callout tone="warn" title="식품 안전 안내">
+            본 계산기는 <strong>일반적인 참고용 수치</strong>를 제공합니다.
+            실제 해동 시간은 냉동고 온도, 식품 포장 상태, 냉장고 성능에 따라 다를 수 있습니다.
+            식품 안전을 위해 항상 중심부가 녹았는지 확인하고 <strong>의심스러운 식품은 폐기</strong>하세요.
+          </Callout>
+        }
+      />
+
+      {/* 범위 안내 — 2026-12: 계산기 위에서 아래로 옮김 */}
+      <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '16px' }}>
         이 도구는 냉동 식재료를 <strong style={{ color: 'var(--text)' }}>얼마 만에 녹일 수 있는지(해동 시간)</strong>를 다룹니다. 언제까지 보관할 수 있는지는 <Link href="/tools/cooking/food-storage" style={{ color: 'var(--accent-ink)' }}>식재료 보관 계산기</Link>에서 확인하세요.
       </p>
-
-      {/* 상단 면책 */}
-      <div style={{ marginBottom: '32px' }}>
-        <Callout tone="warn" title="식품 안전 안내">
-          본 계산기는 <strong>일반적인 참고용 수치</strong>를 제공합니다.
-          실제 해동 시간은 냉동고 온도, 식품 포장 상태, 냉장고 성능에 따라 다를 수 있습니다.
-          식품 안전을 위해 항상 중심부가 녹았는지 확인하고 <strong>의심스러운 식품은 폐기</strong>하세요.
-        </Callout>
-      </div>
-
-      <ThawingClient />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>

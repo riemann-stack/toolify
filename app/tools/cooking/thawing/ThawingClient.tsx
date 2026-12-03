@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useSyncExternalStore } from 'react'
+import { useState, useMemo, useSyncExternalStore, type ReactNode } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import s from './thawing.module.css'
@@ -12,6 +12,7 @@ import {
   evaluateRisk,
   reverseStartTime,
   type FoodKey,
+  type FrozenPreset,
   type Method,
 } from './thawingUtils'
 import ResultBand from '@/components/ResultBand'
@@ -83,8 +84,84 @@ function addMinutesToNow(minutes: number, now: Date = new Date()): string {
   return `${eta.getMonth() + 1}월 ${eta.getDate()}일 ${hh}:${mm}`
 }
 
+// ── 입력 한 장의 구역들(해동·냉동 탭 공용) — 2026-12 휴대폰 입력 줄이기: 카드 4장 → 한 장, 빠른 입력은 한 줄 칩 ──
+// 빠른 입력이 지금 값과 같으면 그 칩을 눌린 상태로, 채운 값(무게·두께)은 머리 오른쪽에 보인다
+function PresetSection({ food, weight, thickness, onPick }: {
+  food: FoodKey; weight: string; thickness: string; onPick: (p: FrozenPreset) => void
+}) {
+  const active = KOREA_FROZEN_PRESETS.find(p => p.foodKey === food && String(p.weightG) === weight && String(p.thicknessCm) === thickness)
+  return (
+    <div className={s.sec}>
+      <div className={s.secHead}>
+        <span className={s.secLabel}>빠른 입력</span>
+        <span className={s.secHint}>{active ? `${active.name} ${active.weightG}g · ${active.thicknessCm}cm` : '한국 인기 냉동 식품'}</span>
+      </div>
+      <div className={s.presetChips}>
+        {KOREA_FROZEN_PRESETS.map(p => (
+          <button key={p.id} type="button" aria-pressed={active?.id === p.id}
+            aria-label={`${p.name} ${p.weightG}g ${p.thicknessCm}cm`} title={`${p.weightG}g · ${p.thicknessCm}cm`}
+            className={`${s.presetChip} ${active?.id === p.id ? s.presetChipOn : ''}`}
+            onClick={() => onPick(p)}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function FoodSection({ food, onPick, idBase }: { food: FoodKey; onPick: (k: FoodKey) => void; idBase: string }) {
+  return (
+    <div className={s.sec}>
+      <span className={s.secLabel} id={`${idBase}-food`}>식품 종류</span>
+      <div className={s.foodGrid} role="group" aria-labelledby={`${idBase}-food`}>
+        {FOODS.map(item => (
+          <button
+            key={item.key} type="button" aria-pressed={food === item.key}
+            className={`${s.foodBtn} ${food === item.key ? s.foodActive : ''}`}
+            onClick={() => onPick(item.key)}
+          >
+            <span className={s.foodBtnText}>{item.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SizeSection({ thickness, weight, setThickness, setWeight, cmId, gId }: {
+  thickness: string; weight: string; setThickness: (v: string) => void; setWeight: (v: string) => void; cmId: string; gId: string
+}) {
+  return (
+    <div className={`${s.sec} ${s.row2}`}>
+      <div>
+        <label className={s.fieldLabel} htmlFor={cmId}>두께 (cm)</label>
+        <div className={s.valueRow}>
+          <input id={cmId}
+            type="number" inputMode="decimal" step="0.5" min={0.5} max={20}
+            className={s.valueInput}
+            value={thickness} onChange={e => setThickness(e.target.value)}
+          />
+          <span className={s.valueUnit}>cm</span>
+        </div>
+      </div>
+      <div>
+        <label className={s.fieldLabel} htmlFor={gId}>무게 (g)</label>
+        <div className={s.valueRow}>
+          <input id={gId}
+            type="number" inputMode="decimal" step="50" min={50} max={5000}
+            className={s.valueInput}
+            value={weight} onChange={e => setWeight(e.target.value)}
+          />
+          <span className={s.valueUnit}>g</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ── 해동 시간 탭 ──
-function ThawTab() {
+function ThawTab({ safetyNote }: { safetyNote?: ReactNode }) {
   const [food, setFood] = useState<FoodKey>('beef_pork')
   const [thickness, setThickness] = useState('3')
   const [weight, setWeight] = useState('500')
@@ -243,87 +320,94 @@ function ThawTab() {
         해동 시간은 식재료 두께·형태·냉장고 성능에 따라 달라지는 <strong>참고용 추정</strong>입니다. 식중독 예방을 위해 <strong>상온 해동은 피하고 냉장(0~4℃)·찬물·전자레인지 해동</strong>을 이용하세요. 한 번 해동한 식품은 재냉동하지 말고, 해동 후에는 가급적 빨리 조리하세요.
       </Disclaimer>
 
-      {/* ★ 한국 인기 프리셋 (NEW) */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>한국 인기 냉동 식품 (빠른 입력)</span>
-        <div className={s.presetGrid2}>
-          {KOREA_FROZEN_PRESETS.map(p => (
-            <button key={p.id} className={s.presetBtn2} onClick={() => {
-              setFood(p.foodKey)
-              setWeight(String(p.weightG))
-              setThickness(String(p.thicknessCm))
-            }}>
-              <div className={s.presetBtnName}>{p.name}</div>
-              <div className={s.presetBtnSpec}>{p.weightG}g · {p.thicknessCm}cm</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 식품 선택 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>1. 식품 종류</span>
-        <div className={s.foodGrid}>
-          {FOODS.map(item => (
-            <button
-              key={item.key} type="button" aria-pressed={food === item.key}
-              className={`${s.foodBtn} ${food === item.key ? s.foodActive : ''}`}
-              onClick={() => setFood(item.key)}
-            >
-              <span className={s.foodBtnText}>{item.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 두께 / 무게 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 두께 / 무게</span>
-        <div className={s.row2}>
-          <div>
-            <label className={s.fieldLabel} htmlFor="thawing-cm">두께 (cm)</label>
-            <div className={s.valueRow}>
-              <input id="thawing-cm"
-                type="number" inputMode="decimal" step="0.5" min={0.5} max={20}
-                className={s.valueInput}
-                value={thickness} onChange={e => setThickness(e.target.value)}
-              />
-              <span className={s.valueUnit}>cm</span>
-            </div>
-          </div>
-          <div>
-            <label className={s.fieldLabel} htmlFor="thawing-weight">무게 (g)</label>
-            <div className={s.valueRow}>
-              <input id="thawing-weight"
-                type="number" inputMode="decimal" step="50" min={50} max={5000}
-                className={s.valueInput}
-                value={weight} onChange={e => setWeight(e.target.value)}
-              />
-              <span className={s.valueUnit}>g</span>
-            </div>
+      {/* 입력 한 장 — 빠른 입력·식품·두께/무게·냉동 상태 (2026-12 휴대폰 입력 줄이기) */}
+      <div className={s.inCard}>
+        <PresetSection food={food} weight={weight} thickness={thickness} onPick={p => {
+          setFood(p.foodKey)
+          setWeight(String(p.weightG))
+          setThickness(String(p.thicknessCm))
+        }} />
+        <FoodSection food={food} onPick={setFood} idBase="thawing" />
+        <SizeSection thickness={thickness} weight={weight} setThickness={setThickness} setWeight={setWeight} cmId="thawing-cm" gId="thawing-weight" />
+        <div className={s.sec}>
+          <span className={s.secLabel} id="thawing-frozen">냉동 상태</span>
+          <div className={s.btnGroup} role="group" aria-labelledby="thawing-frozen">
+            <button type="button" aria-pressed={frozen === 'full'}
+              className={`${s.toggleBtn} ${frozen === 'full' ? s.toggleActive : ''}`}
+              onClick={() => setFrozen('full')}
+            >완전냉동 (−18°C)</button>
+            <button type="button" aria-pressed={frozen === 'partial'}
+              className={`${s.toggleBtn} ${frozen === 'partial' ? s.toggleActive : ''}`}
+              onClick={() => setFrozen('partial')}
+            >부분냉동 (−5°C)</button>
           </div>
         </div>
       </div>
 
-      {/* 냉동 상태 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>3. 냉동 상태</span>
-        <div className={s.btnGroup}>
-          <button type="button" aria-pressed={frozen === 'full'}
-            className={`${s.toggleBtn} ${frozen === 'full' ? s.toggleActive : ''}`}
-            onClick={() => setFrozen('full')}
-          >완전냉동 (−18°C)</button>
-          <button type="button" aria-pressed={frozen === 'partial'}
-            className={`${s.toggleBtn} ${frozen === 'partial' ? s.toggleActive : ''}`}
-            onClick={() => setFrozen('partial')}
-          >부분냉동 (−5°C)</button>
+      {/* 히어로 */}
+      {fridgeHours > 0 && (
+        <ResultBand>
+          <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
+            <div className={s.heroTop}>
+              <div>
+                <div className={s.heroLabel}>선택한 방법</div>
+                <div className={s.heroMethod}>{selected.name}</div>
+              </div>
+              <span className={`${s.safetyBadge} ${selected.safety.cls}`}>{selected.safety.label}</span>
+            </div>
+            {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
+            <div role="status">
+              <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
+              <span className={s.heroUnit}>{selected.time.sub}</span>
+            </div>
+            <div className={s.heroSub}>{selected.warning}</div>
+            <div className={s.etaBox}>
+              <span className={s.etaLabel}>지금 시작하면 완료</span>
+              <span className={s.etaTime}>{now ? addMinutesToNow(selected.totalMin, now) : '—'}</span>
+            </div>
+          </div>
+        </ResultBand>
+      )}
+
+      {/* 해동 방법 4카드 — 결과(선택한 방법) 아래에서 비교·바꾸기 (2026-12: 결과를 입력 바로 뒤로) */}
+      <div>
+        <div className={s.listHead}>
+          <span className={s.cardTitle}>해동 방법별 예상 시간</span>
+          <span className={s.secHint}>눌러서 방법 바꾸기</span>
+        </div>
+        <div className={s.methodGrid}>
+          {methods.map(m => {
+            const isSelected = method === m.key
+            return (
+              <div
+                key={m.key}
+                className={`${s.methodCard} ${m.cardCls} ${isSelected ? s.methodSelected : ''}`}
+                onClick={() => setMethod(m.key)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMethod(m.key) } }}
+                role="button" aria-pressed={isSelected} tabIndex={0}
+              >
+                <div className={s.methodHead}>
+                  <div>
+                    <div className={s.methodName}>{m.name}</div>
+                    <div className={s.methodSub}>{m.sub}</div>
+                  </div>
+                  <span className={`${s.safetyBadge} ${m.safety.cls}`}>{m.safety.label}</span>
+                </div>
+                <div>
+                  <span className={s.methodTime}>{m.time.value}</span>
+                  <span className={s.methodTimeSub}> {m.time.sub}</span>
+                </div>
+                <div className={s.methodTimeSub}>{m.warning}</div>
+              </div>
+            )
+          })}
         </div>
       </div>
 
-      {/* ★ 전자레인지 출력 (NEW) */}
+      {/* 전자레인지 출력 — 전자레인지 해동을 고르면 방법 카드 바로 아래에 (위쪽이 밀리지 않게) */}
       {method === 'micro' && (
         <div className={s.card}>
-          <span className={s.cardLabel}>4. 전자레인지 출력 (W)</span>
+          <span className={s.secLabel}>전자레인지 출력 (W)</span>
           <div className={s.microPowerRow}>
             {MICROWAVE_POWERS.map(p => (
               <button key={p.id} type="button" aria-pressed={microPower === p.id}
@@ -355,63 +439,6 @@ function ThawTab() {
             </div>
           )}
         </div>
-      )}
-
-      {/* 해동 방법 4카드 */}
-      <div>
-        <div className={s.cardTitle} style={{ padding: '0 4px', marginBottom: '10px' }}>해동 방법별 예상 시간</div>
-        <div className={s.methodGrid}>
-          {methods.map(m => {
-            const isSelected = method === m.key
-            return (
-              <div
-                key={m.key}
-                className={`${s.methodCard} ${m.cardCls} ${isSelected ? s.methodSelected : ''}`}
-                onClick={() => setMethod(m.key)}
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMethod(m.key) } }}
-                role="button" aria-pressed={isSelected} tabIndex={0}
-              >
-                <div className={s.methodHead}>
-                  <div>
-                    <div className={s.methodName}>{m.name}</div>
-                    <div className={s.methodSub}>{m.sub}</div>
-                  </div>
-                  <span className={`${s.safetyBadge} ${m.safety.cls}`}>{m.safety.label}</span>
-                </div>
-                <div>
-                  <span className={s.methodTime}>{m.time.value}</span>
-                  <span className={s.methodTimeSub}> {m.time.sub}</span>
-                </div>
-                <div className={s.methodTimeSub}>{m.warning}</div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* 히어로 */}
-      {fridgeHours > 0 && (
-        <ResultBand>
-          <div className={`${s.hero} ${selected.heroCls} ui-receipt`}>
-            <div className={s.heroTop}>
-              <div>
-                <div className={s.heroLabel}>선택한 방법</div>
-                <div className={s.heroMethod}>{selected.name}</div>
-              </div>
-              <span className={`${s.safetyBadge} ${selected.safety.cls}`}>{selected.safety.label}</span>
-            </div>
-            {/* 라이브 리전은 결과 숫자에만 — 30초마다 갱신되는 완료 시각(etaBox)이 반복 낭독되지 않게 */}
-            <div role="status">
-              <span className={s.heroNum}><RollingNumber value={selected.time.value} /></span>
-              <span className={s.heroUnit}>{selected.time.sub}</span>
-            </div>
-            <div className={s.heroSub}>{selected.warning}</div>
-            <div className={s.etaBox}>
-              <span className={s.etaLabel}>지금 시작하면 완료</span>
-              <span className={s.etaTime}>{now ? addMinutesToNow(selected.totalMin, now) : '—'}</span>
-            </div>
-          </div>
-        </ResultBand>
       )}
 
       {/* ★ 빠른 위험 경고 (NEW) */}
@@ -448,6 +475,9 @@ function ThawTab() {
           <div className={s.riskRecommendation}>{risk.recommendation}</div>
         </div>
       )}
+
+      {/* 식품 안전 안내(페이지가 넘김) — 원래 계산기 위에 있던 것을 결과·위험도 평가 뒤로 (2026-12) */}
+      {safetyNote}
 
       {/* 식품별 안전 ── */}
       <div className={s.infoBox}>
@@ -556,74 +586,19 @@ function FreezeTab() {
 
   return (
     <div className={s.wrap}>
-      {/* 한국 인기 프리셋 — 해동과 동일 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>한국 인기 냉동 식품 (빠른 입력)</span>
-        <div className={s.presetGrid2}>
-          {KOREA_FROZEN_PRESETS.map(p => (
-            <button key={p.id} className={s.presetBtn2} onClick={() => {
-              setFood(p.foodKey)
-              setWeight(String(p.weightG))
-              setThickness(String(p.thicknessCm))
-            }}>
-              <div className={s.presetBtnName}>{p.name}</div>
-              <div className={s.presetBtnSpec}>{p.weightG}g · {p.thicknessCm}cm</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 식품 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>1. 식품 종류</span>
-        <div className={s.foodGrid}>
-          {FOODS.map(item => (
-            <button
-              key={item.key} type="button" aria-pressed={food === item.key}
-              className={`${s.foodBtn} ${food === item.key ? s.foodActive : ''}`}
-              onClick={() => setFood(item.key)}
-            >
-              <span className={s.foodBtnText}>{item.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 두께/무게 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>2. 두께 / 무게</span>
-        <div className={s.row2}>
+      {/* 입력 한 장 — 빠른 입력·식품·두께/무게·온도 (2026-12 휴대폰 입력 줄이기) */}
+      <div className={s.inCard}>
+        <PresetSection food={food} weight={weight} thickness={thickness} onPick={p => {
+          setFood(p.foodKey)
+          setWeight(String(p.weightG))
+          setThickness(String(p.thicknessCm))
+        }} />
+        <FoodSection food={food} onPick={setFood} idBase="thawing-fz" />
+        <SizeSection thickness={thickness} weight={weight} setThickness={setThickness} setWeight={setWeight} cmId="thawing-cm-2" gId="thawing-weight-2" />
+        {/* 초기 온도 · 냉동고 온도 — 휴대폰은 위아래(버튼 글자가 한 줄로 들게), 넓으면 좌우 */}
+        <div className={`${s.sec} ${s.tempRow}`}>
           <div>
-            <label className={s.fieldLabel} htmlFor="thawing-cm-2">두께 (cm)</label>
-            <div className={s.valueRow}>
-              <input id="thawing-cm-2"
-                type="number" inputMode="decimal" step="0.5" min={0.5} max={20}
-                className={s.valueInput}
-                value={thickness} onChange={e => setThickness(e.target.value)}
-              />
-              <span className={s.valueUnit}>cm</span>
-            </div>
-          </div>
-          <div>
-            <label className={s.fieldLabel} htmlFor="thawing-weight-2">무게 (g)</label>
-            <div className={s.valueRow}>
-              <input id="thawing-weight-2"
-                type="number" inputMode="decimal" step="50" min={50} max={5000}
-                className={s.valueInput}
-                value={weight} onChange={e => setWeight(e.target.value)}
-              />
-              <span className={s.valueUnit}>g</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 온도 설정 — 좌우 1줄, 라벨 미니멀 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>3. 초기 온도 · 냉동고 온도</span>
-        <div className={s.row2}>
-          <div>
-            <span className={s.fieldLabel} id="thawing-init-temp">초기 온도</span>
+            <span className={s.secLabel} id="thawing-init-temp">초기 온도</span>
             <div className={s.btnGroup} role="group" aria-labelledby="thawing-init-temp">
               <button type="button" aria-pressed={initialTemp === 'fridge'}
                 className={`${s.toggleBtnMini} ${initialTemp === 'fridge' ? s.toggleActive : ''}`}
@@ -640,7 +615,7 @@ function FreezeTab() {
             </div>
           </div>
           <div>
-            <span className={s.fieldLabel} id="thawing-freezer-temp">냉동고 온도</span>
+            <span className={s.secLabel} id="thawing-freezer-temp">냉동고 온도</span>
             <div className={s.btnGroup} role="group" aria-labelledby="thawing-freezer-temp">
               <button type="button" aria-pressed={freezerTemp === 'normal'}
                 className={`${s.toggleBtnMini} ${freezerTemp === 'normal' ? s.toggleActive : ''}`}
@@ -655,29 +630,31 @@ function FreezeTab() {
         </div>
       </div>
 
-      {/* 히어로 */}
+      {/* 히어로 — 탭마다 결과 띠 1개(해동 탭과 같은 모양) */}
       {freezeHours > 0 && (
-        <div className={`${s.hero} ${s.heroFreeze} ui-receipt`}>
-          <div className={s.heroTop}>
-            <div>
-              <div className={s.heroLabel}>완전 냉동까지</div>
-              <div className={s.heroMethod}>{freezerTemp === 'fast' ? '급속 냉동' : '일반 냉동'}</div>
+        <ResultBand>
+          <div className={`${s.hero} ${s.heroFreeze} ui-receipt`}>
+            <div className={s.heroTop}>
+              <div>
+                <div className={s.heroLabel}>완전 냉동까지</div>
+                <div className={s.heroMethod}>{freezerTemp === 'fast' ? '급속 냉동' : '일반 냉동'}</div>
+              </div>
+            </div>
+            <div role="status">
+              <span className={s.heroNum} style={{ color: '#0284C7' }}><RollingNumber value={ft.value} /></span>
+              <span className={s.heroUnit}>{ft.sub}</span>
+            </div>
+            <div className={s.heroSub}>
+              {initialTemp === 'hot' && '조리 직후 식품은 실온에서 1시간 이내로 식힌 후 냉동하세요. '}
+              {freezerTemp === 'fast' && '급속 냉동은 얼음 결정이 작게 형성돼 식품 조직 손상이 적습니다.'}
+              {freezerTemp === 'normal' && initialTemp !== 'hot' && '소분 후 평평하게 펼쳐 냉동하면 더 빠르게 얼립니다.'}
+            </div>
+            <div className={s.etaBox}>
+              <span className={s.etaLabel}>지금 넣으면 완료</span>
+              <span className={s.etaTime}>{now ? addMinutesToNow(freezeHours * 60, now) : '—'}</span>
             </div>
           </div>
-          <div>
-            <span className={s.heroNum} style={{ color: '#0284C7' }}><RollingNumber value={ft.value} /></span>
-            <span className={s.heroUnit}>{ft.sub}</span>
-          </div>
-          <div className={s.heroSub}>
-            {initialTemp === 'hot' && '조리 직후 식품은 실온에서 1시간 이내로 식힌 후 냉동하세요. '}
-            {freezerTemp === 'fast' && '급속 냉동은 얼음 결정이 작게 형성돼 식품 조직 손상이 적습니다.'}
-            {freezerTemp === 'normal' && initialTemp !== 'hot' && '소분 후 평평하게 펼쳐 냉동하면 더 빠르게 얼립니다.'}
-          </div>
-          <div className={s.etaBox}>
-            <span className={s.etaLabel}>지금 넣으면 완료</span>
-            <span className={s.etaTime}>{now ? addMinutesToNow(freezeHours * 60, now) : '—'}</span>
-          </div>
-        </div>
+        </ResultBand>
       )}
 
       {/* 보관 기간 */}
@@ -794,7 +771,7 @@ function GuideTab() {
 }
 
 // ── 메인 ──
-export default function ThawingClient() {
+export default function ThawingClient({ safetyNote }: { safetyNote?: ReactNode }) {
   const [tab, setTab] = useState<'thaw' | 'freeze' | 'guide'>('thaw')
 
   return (
@@ -815,7 +792,7 @@ export default function ThawingClient() {
       </div>
 
       {/* 모든 탭을 마운트 유지 — 탭 전환 시 입력값 보존 (display 토글) */}
-      <div style={{ display: tab === 'thaw' ? 'block' : 'none' }}><ThawTab /></div>
+      <div style={{ display: tab === 'thaw' ? 'block' : 'none' }}><ThawTab safetyNote={safetyNote} /></div>
       <div style={{ display: tab === 'freeze' ? 'block' : 'none' }}><FreezeTab /></div>
       <div style={{ display: tab === 'guide' ? 'block' : 'none' }}><GuideTab /></div>
 
