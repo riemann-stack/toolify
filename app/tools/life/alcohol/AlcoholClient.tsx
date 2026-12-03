@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import UiIcon from '@/components/UiIcon'
 import styles from './alcohol.module.css'
 import {
   KOREAN_GLASS_PRESETS, DILUTION_OPTIONS, KOREAN_COCKTAIL_PRESETS,
@@ -126,18 +127,24 @@ function MixTab() {
         </div>
       </div>
 
-      {/* 인기 칵테일 프리셋 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>한국 인기 칵테일 (자동 채우기)</label>
-        <div className={styles.cocktailGrid}>
-          {KOREAN_COCKTAIL_PRESETS.map(c => (
-            <button key={c.id} type="button" aria-label={`${c.name} 자동 채우기`} className={styles.cocktailCard} onClick={() => applyCocktail(c.id)}>
-              <div className={styles.cocktailTitle}>{c.name}</div>
-              <div className={styles.cocktailDesc}>{c.desc}</div>
-            </button>
-          ))}
+      {/* 인기 칵테일 프리셋 — 접어 둠(누르면 술 A·B를 한 번에 채움. 휴대폰에서 6장이 약 400px이라, 2026-12) */}
+      <details className={`ui-opts ${styles.opts}`}>
+        <summary>
+          <span className="ui-optsL">한국 인기 칵테일 (자동 채우기)</span>
+          <span className="ui-optsV">{KOREAN_COCKTAIL_PRESETS.slice(0, 2).map(c => c.name.replace(/\s*\(.*\)$/, '')).join(' · ')} 등 {KOREAN_COCKTAIL_PRESETS.length}가지</span>
+          <span className="ui-optsBtn">고르기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.cocktailGrid} style={{ marginTop: 14 }}>
+            {KOREAN_COCKTAIL_PRESETS.map(c => (
+              <button key={c.id} type="button" aria-label={`${c.name} 자동 채우기`} className={styles.cocktailCard} onClick={() => applyCocktail(c.id)}>
+                <div className={styles.cocktailTitle}>{c.name}</div>
+                <div className={styles.cocktailDesc}>{c.desc}</div>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </details>
 
       {/* 재료 행 */}
       <div className={styles.itemList}>
@@ -153,7 +160,7 @@ function MixTab() {
                   onClick={() => setItems(prev => prev.filter(x => x.id !== it.id))}>×</button>
               )}
             </div>
-            <div className={styles.itemInputs} style={{ gridTemplateColumns: '1fr', gap: 8 }}>
+            <div className={`${styles.itemInputs} ${styles.itemInputsMix}`}>
               <div className={styles.fieldGroup}>
                 <label className={styles.fieldLabel} htmlFor={`alc-vol-${it.id}`}>용량</label>
                 <div className={styles.inputRow}>
@@ -255,6 +262,7 @@ function DilutionTab() {
   const [dilutionId, setDilutionId] = useState('water')
 
   const dilution = DILUTION_OPTIONS.find(d => d.id === dilutionId) ?? DILUTION_OPTIONS[0]
+  const dilPresets = KOREAN_GLASS_PRESETS.filter(g => g.abv !== null)
 
   const applyGlass = useCallback((g: GlassPreset) => {
     setOriginalMl(String(g.ml))
@@ -297,20 +305,26 @@ function DilutionTab() {
 
   return (
     <div className={styles.tabContent}>
-      {/* 잔 프리셋 (원액) */}
-      <div className={styles.presetCard}>
-        <span className={styles.presetLabel}>원액 (잔/병 빠른 선택)</span>
-        <div className={styles.glassGrid} style={{ marginTop: 10 }}>
-          {KOREAN_GLASS_PRESETS.filter(g => g.abv !== null).map(g => (
-            <button key={g.id} type="button" aria-label={`원액 ${g.name} ${g.ml}ml ${g.abv}% 선택`} className={styles.glassCard} onClick={() => applyGlass(g)}>
-              <span className={styles.glassName}>{g.name}</span>
-              <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
-            </button>
-          ))}
+      {/* 잔 프리셋 (원액) — 접어 둠(아래 원액 칸에 바로 넣어도 된다. 휴대폰에서 14장이 약 500px이라, 2026-12) */}
+      <details className={`ui-opts ${styles.opts}`}>
+        <summary>
+          <span className="ui-optsL">원액 (잔/병 빠른 선택)</span>
+          <span className="ui-optsV">{dilPresets.slice(0, 2).map(g => g.name).join(' · ')} 등 {dilPresets.length}가지</span>
+          <span className="ui-optsBtn">고르기<UiIcon name="chev-d" size={16} /></span>
+        </summary>
+        <div className="ui-optsBody">
+          <div className={styles.glassGrid} style={{ marginTop: 14 }}>
+            {dilPresets.map(g => (
+              <button key={g.id} type="button" aria-label={`원액 ${g.name} ${g.ml}ml ${g.abv}% 선택`} className={styles.glassCard} onClick={() => applyGlass(g)}>
+                <span className={styles.glassName}>{g.name}</span>
+                <span className={styles.glassMeta}>{g.ml}ml · {g.abv}%</span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </details>
 
-      {/* 원액 입력 */}
+      {/* 입력 — 원액·희석 재료·목표 도수를 카드 한 장에 (구분선) */}
       <div className={styles.card}>
         <label className={styles.cardLabel}>원액 정보</label>
         <div className={styles.itemInputs}>
@@ -331,35 +345,37 @@ function DilutionTab() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 희석 재료 선택 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel}>희석 재료</label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 6 }}>
-          {DILUTION_OPTIONS.map(d => (
-            <button key={d.id}
-              type="button"
-              aria-pressed={dilutionId === d.id}
-              aria-label={`희석 재료 ${d.name.replace(/[^가-힣a-zA-Z0-9.% ()]/g, '').trim()} 선택`}
-              className={`${styles.glassCard} ${dilutionId === d.id ? styles.glassCardActive : ''}`}
-              onClick={() => setDilutionId(d.id)}>
-              <span className={styles.glassName} style={{ fontSize: 15 }}>{d.name}</span>
-              <span className={styles.glassDesc}>{d.desc}</span>
-            </button>
-          ))}
+        {/* 희석 재료 — 한 줄 버튼 + 고른 재료 설명 한 줄 */}
+        <div className={styles.sec}>
+          <span className={styles.cardLabel} id="alc-dil-mixer-label">희석 재료</span>
+          <div className={styles.dilGrid} role="group" aria-labelledby="alc-dil-mixer-label">
+            {DILUTION_OPTIONS.map(d => (
+              <button key={d.id}
+                type="button"
+                aria-pressed={dilutionId === d.id}
+                aria-label={`희석 재료 ${d.name.replace(/[^가-힣a-zA-Z0-9.% ()]/g, '').trim()} 선택`}
+                title={d.desc}
+                className={`${styles.dilBtn} ${dilutionId === d.id ? styles.dilBtnActive : ''}`}
+                onClick={() => setDilutionId(d.id)}>
+                {d.name}
+              </button>
+            ))}
+          </div>
+          <p className={styles.dilDesc}><b>{dilution.name}</b> — {dilution.desc}</p>
         </div>
-      </div>
 
-      {/* 목표 도수 */}
-      <div className={styles.card}>
-        <label className={styles.cardLabel} htmlFor="alc-dil-target">목표 도수</label>
-        <div className={styles.inputRow}>
-          <input id="alc-dil-target" className={`${styles.numInput} ${invalidTarget ? styles.numInputError : ''}`}
-            type="number" inputMode="decimal"
-            placeholder="7" value={targetAbv} aria-label="목표 도수 (%)" onChange={e => setTargetAbv(e.target.value)} />
-          <span className={styles.unit}>%</span>
-        </div>
+        {/* 목표 도수 — 이름표 옆 칸 */}
+        <div className={styles.sec}>
+          <div className={styles.targetRow}>
+            <label className={styles.cardLabel} htmlFor="alc-dil-target">목표 도수</label>
+            <div className={styles.inputRow}>
+              <input id="alc-dil-target" className={`${styles.numInput} ${invalidTarget ? styles.numInputError : ''}`}
+                type="number" inputMode="decimal"
+                placeholder="7" value={targetAbv} aria-label="목표 도수 (%)" onChange={e => setTargetAbv(e.target.value)} />
+              <span className={styles.unit}>%</span>
+            </div>
+          </div>
         {(parseFloat(originalAbv) > 100 || parseFloat(targetAbv) > 100) && (
           <p className={styles.errorMsg}>도수는 0~100% 범위로 입력하세요</p>
         )}
@@ -369,6 +385,7 @@ function DilutionTab() {
         {!invalidTarget && parseFloat(originalAbv) <= 100 && parseFloat(targetAbv) > 0 && parseFloat(targetAbv) <= dilution.abv && (
           <p className={styles.errorMsg}>희석재료 도수({dilution.abv}%) 이하로는 만들 수 없습니다 (다른 재료 선택)</p>
         )}
+        </div>
       </div>
 
       {/* 결과 */}
@@ -842,8 +859,8 @@ export default function AlcoholClient() {
             </p>
           </div>
         )}
-        <details style={{ marginTop: 10 }}>
-          <summary style={{ fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>주요 한국 소주 브랜드 도수 보기</summary>
+        <details style={{ marginTop: 2 }}>
+          <summary style={{ fontSize: 14, color: 'var(--muted)', cursor: 'pointer', padding: '11px 0' }}>주요 한국 소주 브랜드 도수 보기</summary>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }} role="group" aria-label="브랜드 도수로 슬라이더 맞추기">
             {SOJU_BRANDS.map(b => (
               <button key={b.brand} type="button"
