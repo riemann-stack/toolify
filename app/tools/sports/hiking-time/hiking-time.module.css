@@ -32,156 +32,144 @@
   font-family: var(--font-sans);
 }
 
-/* ── 지역 탭 ── */
+/* ── 입력 카드 (휴대폰 입력 줄이기 2026-12) — 코스 카드 + 조건 카드 + 세부 조건(접힘). 카드 사이는 12px ── */
+.inputs { display: flex; flex-direction: column; gap: 12px; }
+.inputs > :global(.ui-opts) { margin-top: 0; }
+.inCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+}
+@media (max-width: 640px) { .inCard { padding: 16px 14px; } }
+/* 카드 안 구역 — 1px 구분선으로 나눔 */
+.sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--divider); }
+.optSec { padding-top: 14px; }
+.optSec + .optSec { margin-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.secHead .secLabel { margin-bottom: 0; }
+.secLabel { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.secMeta { font-size: 13px; color: var(--muted); }
+.secValue { font-family: var(--font-num); font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+
+/* ── 지역 — 한 줄 7칸 (360px: 카드 안 300px에 '수도권' 포함 약 280px) ── */
 .regionTabs {
   display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 4px;
+  margin-bottom: 8px;
 }
-.regionTabs::-webkit-scrollbar { display: none; }
 .regionTab {
-  flex-shrink: 0;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.regionTab::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 */
+@media (hover: hover) {
+  .regionTab:hover { color: var(--text); border-color: var(--accent); }
+}
+.regionTabActive {
+  background: var(--bg2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ── 명산 — 이름만 한 줄 칩 (예전엔 이름·난이도·거리·설명 4줄 카드가 한 열로 지역당 약 1,070px) ── */
+.mountainChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mountainChip {
+  position: relative;
+  height: 40px;
+  padding: 0 12px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 8px 16px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--muted-strong);
+  white-space: nowrap;
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 36px;
-}@media (hover: hover) {
-  .regionTab:hover { color: var(--text); }
 }
-.regionTabActive {
+.mountainChip::after { content: ''; position: absolute; inset: -2px 0; }
+@media (hover: hover) {
+  .mountainChip:hover { border-color: var(--accent); color: var(--text); }
+}
+.mountainChipActive {
   background: var(--accent-strong);
-  color: #ffffff;
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--gray-0);
 }
-
-/* ── 명산 카드 ── */
-.mountainGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 8px;
-}
-.mountainCard {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m);
-  padding: 12px 14px;
-  cursor: pointer;
-  text-align: left;
-  transition: all .15s;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}@media (hover: hover) {
-  .mountainCard:hover { border-color: var(--accent); }
-}
-.mountainCardActive {
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  border-color: var(--accent);
-}
-.mountainHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.mountainName {
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
+/* 고른 산 — 난이도 · 거리·표고차·표준 시간 · 코스 설명 */
+.presetLine { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.presetStats { color: var(--text-body); font-weight: 600; font-variant-numeric: tabular-nums; }
+.presetDesc { font-size: 13px; color: var(--muted); }
 .diffBadge {
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 800;
-  padding: 2px 8px;
+  font-weight: 700;
+  padding: 1px 8px;
   border-radius: var(--radius-pill);
-  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 .diff_초급   { background: rgba(16, 185, 129, 0.15); color: var(--emerald-600); }
 .diff_중급   { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
 .diff_상급   { background: rgba(217, 119, 6, 0.15); color: var(--amber-600); }
 .diff_최상급 { background: rgba(220, 38, 38, 0.15); color: var(--red-600); }
 
-.mountainStats {
-  display: flex;
-  gap: 10px;
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  flex-wrap: wrap;
-}
-.mountainDesc {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.presetTip {
-  margin-top: 12px;
-  padding: 12px 16px;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-  border-radius: 10px;
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.7;
-}
-.presetTip strong { color: var(--accent); }
-.presetTipNote { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.presetTipNote strong { color: var(--text); }
-
-/* ── pill 공통 ── */
-.pillRow { display: flex; flex-wrap: wrap; gap: 6px; }
-.pill {
+/* ── 보정 선택 — 한 줄 버튼 격자 (계수는 구역 머리 오른쪽) ── */
+.optGrid { display: grid; gap: 6px; }
+.optGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.optGrid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.optGrid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.optBtn {
+  min-height: 44px;
+  padding: 0 4px;
   background: var(--bg3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 8px 14px;
+  border-radius: var(--radius-s);
   font-size: 15px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--muted-strong);
+  white-space: nowrap;
   cursor: pointer;
   font-family: var(--font-sans);
-  white-space: nowrap;
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all .15s;
-}@media (hover: hover) {
-  .pill:hover { color: var(--text); border-color: var(--accent); }
 }
-.pillActive {
+@media (hover: hover) {
+  .optBtn:hover { border-color: var(--accent); color: var(--text); }
+}
+.optBtnActive {
   background: var(--accent-strong);
-  color: #ffffff;
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--gray-0);
 }
-.pillSub {
-  font-size: 13px;
-  opacity: 0.7;
-  font-family: var(--font-sans);
-  font-weight: 600;
-}
+/* 5칸(날씨)은 360px에서 칸이 약 55px — '봄·가을'(14px ≈ 46px)이 들게 14px */
+.optGrid5 .optBtn { font-size: 14px; padding: 0 2px; }
+.optNote { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.restRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.restRow .optBtn { padding: 0 14px; }
+.adjNote { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.adjNote strong { color: var(--text-body); }
 
 /* ── 슬라이더 ── */
-.sliderRow { margin-bottom: 14px; }
+.sliderRow { margin-bottom: 10px; }
 .sliderRow:last-child { margin-bottom: 0; }
 .sliderHead {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 15px;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   font-family: var(--font-sans);
 }
 .sliderHead span { color: var(--text); font-weight: 600; }
