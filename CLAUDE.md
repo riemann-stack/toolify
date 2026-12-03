@@ -43,6 +43,7 @@
 
 ## 디자인 토큰 (app/globals.css · app/styles/ui.css)
 - 색은 토큰만(2026-12 종이·잉크): 바탕 `--bg`(#F5F1E9 종이) · 카드 `--bg2`(#FFFDF8) · 글자 `--text`(#19202E 잉크) · `var(--accent)`(#2347C6 코발트 잉크, 텍스트엔 `--accent-ink`), 카테고리 `var(--cat-*)`, 시맨틱 `--success/--warning/--danger`(+`-soft`, 종이·카드·bg3 위 텍스트 AA). 신규 hex 추가 금지 — 공유 이미지(`lib/shareCard.ts`)도 토큰을 그 자리에서 읽는다. `--red-600`·`--cyan-600` 등 원시 색은 레거시 호환용 — 새 코드는 시맨틱·`--data-*` 토큰. 옅은 색은 `color-mix(in srgb, ${color} 10%, transparent)` — 색 문자열 뒤에 16진 알파를 붙이지 않는다(`${color}1A`는 토큰 색이면 'var(--x)1A'라 선언이 통째로 버려져 바탕·테두리가 안 그려진다 — 2026-12 전 도구에서 고침, `tests/color-alpha.test.mts`가 막는다).
+  - 같은 색의 옅은 바탕 위 같은 색 글자는 4.5:1이 안 나온다(예: `--cyan-600` 글자 + 14% 청록 바탕 = 종이 위 3.96:1). 경고·팁·판정 배지·상자는 `-soft` 바탕 + `--success/--warning/--danger` 글자, 색으로 구분하는 선택 상태·안내 상자 제목은 바탕을 두고 글자만 `color-mix(in srgb, X 75%, var(--text))`(18% 바탕·bg3 위에서도 4.5:1 이상, 2026-12 정리). 브랜드 색처럼 밝은 색은 60%.
 - **토큰 정의 파일(`app/globals.css`, `app/styles/`)은 색 치환 코드모드 대상에서 제외**(`--x: var(--x)` 순환 = 사이트 전체 색 무효 사고, 78ecd9a).
 - 서체(2026-12~): `var(--font-sans)`(IBM Plex Sans KR 400·500·600·700) · `var(--font-num)`(DM Mono 400·500 — 결과 큰 숫자·D-day·영수증 숫자, 굵기는 500까지만) · `var(--font-mono)`(JetBrains Mono는 /tools/dev에서만 로드). 인라인 fontFamily 실명 금지. 둘 다 Google Fonts(layout `<head>`의 비차단 `<link>`).
 - radius: `--radius-xs(6)/s(8)/m(12)/card(16)/lg(20)/pill(999px)`. 간격은 짝수 px. 글자 크기는 정수 px(하프픽셀 금지) — 캡션·보조 하한 13(2026-12: 가이드 인라인 11·12px를 모두 13으로, SVG 차트 눈금만 예외), 본문 16(가이드), 도구 H1 `clamp(28px, 6vw, 36px)`.
