@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import styles from './fuel-economy.module.css'
 import { FUEL_PRICE_AS_OF, GASOLINE_PRICE, DIESEL_PRICE, EV_SLOW_RATE, EV_FAST_RATE } from './fuelEconomyUtils'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 // ──────────────────────────────────────
 // 핵심 변환 로직 (가솔린/디젤)
@@ -264,12 +265,12 @@ function FuelTab({ value, setValue, unit, setUnit, fuelPrice, setFuelPrice }: {
             <label className={styles.costInputLabel} htmlFor="fe-fuel-price">연료 단가 (원/L)</label>
             <input
               id="fe-fuel-price"
-              type="number" inputMode="decimal"
+              type="text" inputMode="decimal"
               className={styles.costInput}
-              value={fuelPrice}
-              onChange={e => setFuelPrice(e.target.value)}
+              value={commaDisplay(fuelPrice)}
+              onChange={e => setFuelPrice(stripComma(e.target.value, true))}
               placeholder={String(GASOLINE_PRICE)}
-              step="10"
+             
             />
           </div>
           <div className={styles.costCell}>
@@ -445,24 +446,24 @@ function EvTab({ value, setValue, unit, setUnit, slowRate, setSlowRate, fastRate
             <label className={styles.costInputLabel} htmlFor="fe-slow-rate">완속 충전 단가 (원/kWh)</label>
             <input
               id="fe-slow-rate"
-              type="number" inputMode="decimal"
+              type="text" inputMode="decimal"
               className={styles.costInput}
-              value={slowRate}
-              onChange={e => setSlowRate(e.target.value)}
+              value={commaDisplay(slowRate)}
+              onChange={e => setSlowRate(stripComma(e.target.value, true))}
               placeholder={EV_SLOW_RATE.toFixed(1)}
-              step="10"
+             
             />
           </div>
           <div className={styles.costInputCell}>
             <label className={styles.costInputLabel} htmlFor="fe-fast-rate">급속 충전 단가 (원/kWh)</label>
             <input
               id="fe-fast-rate"
-              type="number" inputMode="decimal"
+              type="text" inputMode="decimal"
               className={styles.costInput}
-              value={fastRate}
-              onChange={e => setFastRate(e.target.value)}
+              value={commaDisplay(fastRate)}
+              onChange={e => setFastRate(stripComma(e.target.value, true))}
               placeholder={EV_FAST_RATE.toFixed(1)}
-              step="10"
+             
             />
           </div>
         </div>

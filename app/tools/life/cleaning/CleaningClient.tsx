@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import { AGENT_MAP, SITUATIONS, MIX_RISKS } from './cleaningData'
 import s from './cleaning.module.css'
 
@@ -112,7 +113,8 @@ export default function CleaningClient() {
         )}
       </div>
 
-      {/* 결과 — 레시피 */}
+      {/* 결과 — 레시피(결과 띠) */}
+      <ResultBand>
       <div className={s.result}>
         <div className={s.resultHead}>
           {sit.place} · {sit.stain}
@@ -154,6 +156,7 @@ export default function CleaningClient() {
           <strong>이 상황에서 함께 쓰지 마세요:</strong> {sit.never}
         </div>
       </div>
+      </ResultBand>
 
       {/* 안전 — 혼합 금지 (항상 노출). 결과 바로 아래 — 입력 위에 두면 휴대폰에서 첫 입력칸이 1,000px 아래로 밀렸다(2026-12).
           고른 상황에서 피할 세제는 결과 카드의 '이 상황에서 함께 쓰지 마세요'가 먼저 보여 준다 */}

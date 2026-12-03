@@ -14,6 +14,7 @@ import {
   fmt, fmtKrw, fmtCurrency,
 } from './customsUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'items' | 'countries' | 'scenarios'
 
@@ -186,7 +187,7 @@ export default function CustomsClient() {
             <div className={`${s.sec} ${s.pair}`}>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="customs-price">상품 가격 ({country.currencyUnit} {country.currency})</label>
-                <input id="customs-price" type="number" className={s.input} value={productPrice} onChange={(e) => setProductPrice(e.target.value)} min={0} step={1} aria-label={`상품 가격 (${country.currency}, 면세 한도 판정 기준)`} inputMode="decimal" />
+                <input id="customs-price" type="text" className={s.input} value={commaDisplay(productPrice)} onChange={(e) => setProductPrice(stripComma(e.target.value, true))} aria-label={`상품 가격 (${country.currency}, 면세 한도 판정 기준)`} inputMode="decimal" />
               </div>
               <div className={s.field}>
                 <label className={s.fieldLabel} htmlFor="customs-ship">국제 배송비 ({country.currencyUnit} {country.currency})</label>
@@ -227,12 +228,12 @@ export default function CustomsClient() {
                   <label className={s.fieldLabel} htmlFor="customs-usd-rate">USD 환율 (1$ = ? 원, 면세 판정용)</label>
                   <input
                     id="customs-usd-rate"
-                    type="number"
+                    type="text"
                     className={s.input}
-                    value={usdRate}
-                    onChange={(e) => setUsdRate(e.target.value)}
+                    value={commaDisplay(usdRate)}
+                    onChange={(e) => setUsdRate(stripComma(e.target.value, true))}
                     placeholder={String(DEFAULT_USD_KRW)}
-                    min={0}
+                   
                     inputMode="decimal"
                   />
                   <p className={s.helpText}>면세 한도는 달러 기준이라, 위 환율로 원화 환산한 금액을 이 USD 환율로 나눠 판정해요. 기본값 {DEFAULT_USD_KRW}원</p>

@@ -29,6 +29,7 @@ import {
 } from './dividendUtils'
 import { ratePct } from '@/lib/krFinancialIncomeTax'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* 종합과세 예시 세율 — 과표 5,000만~8,800만 구간(지방세 포함). lib/krIncomeTax 누진세율표에서 파생 (26.4) */
 const MID_BRACKET_PCT = ratePct(PROGRESSIVE_BRACKETS[2].rate)
@@ -616,16 +617,16 @@ export default function DividendClient() {
               <div>
                 <label className={styles.cardLabel} htmlFor="dividend-interest">예상 연 이자소득</label>
                 <div className={styles.inputRow}>
-                  <input id="dividend-interest" className={styles.numInput} type="number" inputMode="numeric"
-                    value={annualInterest} onChange={e => setAnnualInterest(e.target.value)} />
+                  <input id="dividend-interest" className={styles.numInput} type="text" inputMode="numeric"
+                    value={commaDisplay(annualInterest)} onChange={e => setAnnualInterest(stripComma(e.target.value))} />
                   <span className={styles.unit}>만원</span>
                 </div>
               </div>
               <div>
                 <label className={styles.cardLabel} htmlFor="dividend-income-2">기타 금융소득</label>
                 <div className={styles.inputRow}>
-                  <input id="dividend-income-2" className={styles.numInput} type="number" inputMode="numeric"
-                    value={otherFinancial} onChange={e => setOtherFinancial(e.target.value)} />
+                  <input id="dividend-income-2" className={styles.numInput} type="text" inputMode="numeric"
+                    value={commaDisplay(otherFinancial)} onChange={e => setOtherFinancial(stripComma(e.target.value))} />
                   <span className={styles.unit}>만원</span>
                 </div>
               </div>
@@ -917,8 +918,8 @@ export default function DividendClient() {
               <div>
                 <label className={styles.cardLabel} htmlFor="dividend-f12">연 적립액</label>
                 <div className={styles.inputRow}>
-                  <input id="dividend-f12" className={styles.numInput} type="number" inputMode="numeric"
-                    value={savingsAnnualContribution} onChange={e => setSavingsAnnualContribution(e.target.value)} />
+                  <input id="dividend-f12" className={styles.numInput} type="text" inputMode="numeric"
+                    value={commaDisplay(savingsAnnualContribution)} onChange={e => setSavingsAnnualContribution(stripComma(e.target.value))} />
                   <span className={styles.unit}>만원</span>
                 </div>
               </div>
@@ -926,8 +927,8 @@ export default function DividendClient() {
             <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="dividend-f13">본인 총급여 (세액공제용)</label>
               <div className={styles.inputRow}>
-                <input id="dividend-f13" className={styles.numInput} type="number" inputMode="numeric"
-                  value={totalIncomeMan} onChange={e => setTotalIncomeMan(e.target.value)} />
+                <input id="dividend-f13" className={styles.numInput} type="text" inputMode="numeric"
+                  value={commaDisplay(totalIncomeMan)} onChange={e => setTotalIncomeMan(stripComma(e.target.value))} />
                 <span className={styles.unit}>만원</span>
               </div>
               <p className={styles.cardDesc}>5,500만 이하 16.5%, 초과 13.2% 공제율</p>

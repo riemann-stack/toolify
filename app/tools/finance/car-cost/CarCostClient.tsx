@@ -27,6 +27,7 @@ import {
 import { GASOLINE_PRICE } from '@/lib/krFuelPrices'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Mode = 'simple' | 'detail'
 type FuelTypeBasic = 'gas' | 'ev' | 'hybrid'
@@ -309,9 +310,9 @@ export default function CarCostClient() {
                 <div>
                   <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-fuel-price">유가</label>
                   <div className={s.inputRow}>
-                    <input id="cc-fuel-price" aria-label="유가 (원/L)" className={s.numInput} type="number" inputMode="decimal"
-                      value={fuelPrice || ''}
-                      onChange={e => setFuelPrice(parseAmount(e.target.value))} />
+                    <input id="cc-fuel-price" aria-label="유가 (원/L)" className={s.numInput} type="text" inputMode="decimal"
+                      value={commaDisplay(fuelPrice || '')}
+                      onChange={e => setFuelPrice(parseAmount(stripComma(e.target.value, true)))} />
                     <span className={s.unit}>원/L</span>
                   </div>
                 </div>
@@ -331,9 +332,9 @@ export default function CarCostClient() {
                   <div>
                     <label className={`${s.subLabel} ${s.firstSub}`} htmlFor="cc-charge">충전 단가</label>
                     <div className={s.inputRow}>
-                      <input id="cc-charge" aria-label="충전 단가 (원/kWh)" className={s.numInput} type="number" inputMode="decimal"
-                        value={chargePrice || ''}
-                        onChange={e => setChargePrice(parseAmount(e.target.value))} />
+                      <input id="cc-charge" aria-label="충전 단가 (원/kWh)" className={s.numInput} type="text" inputMode="decimal"
+                        value={commaDisplay(chargePrice || '')}
+                        onChange={e => setChargePrice(parseAmount(stripComma(e.target.value, true)))} />
                       <span className={s.unit}>원/kWh</span>
                     </div>
                   </div>

@@ -14,6 +14,7 @@ import {
   fmtMan, fmtCurrency,
 } from './travelBudgetUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'cities' | 'diagnose' | 'compare'
 
@@ -453,13 +454,13 @@ export default function TravelBudgetClient() {
                       </label>
                       <input
                         id={`tb-item-${f.id}`}
-                        type="number" inputMode="decimal"
+                        type="text" inputMode="decimal"
                         className={s.input}
                         aria-label={`${f.name} (${f.hint}, 만원)`}
-                        value={it.v}
-                        onChange={(e) => { it.set(e.target.value); setDirty((d) => (d[f.id] ? d : { ...d, [f.id]: true })) }}
-                        min={0}
-                        step={1}
+                        value={commaDisplay(it.v)}
+                        onChange={(e) => { it.set(stripComma(e.target.value, true)); setDirty((d) => (d[f.id] ? d : { ...d, [f.id]: true })) }}
+                       
+                       
                       />
                     </div>
                   )
@@ -474,11 +475,11 @@ export default function TravelBudgetClient() {
                 <label className={s.itemLabel} htmlFor="tb-rate">환율 (1{city.currencyUnit}{city.defaultRateBase && city.defaultRateBase > 1 ? `(${city.defaultRateBase})` : ''} = ? 원)</label>
                 <input
                   id="tb-rate"
-                  type="number" inputMode="decimal"
+                  type="text" inputMode="decimal"
                   className={s.input}
                   aria-label={`환율 1 ${city.currency} 당 원화`}
-                  value={krwRate}
-                  onChange={(e) => setKrwRate(e.target.value)}
+                  value={commaDisplay(krwRate)}
+                  onChange={(e) => setKrwRate(stripComma(e.target.value, true))}
                   placeholder={String(city.defaultRate)}
                 />
                 <p className={s.note}>비워 두면 기본값 {city.defaultRate}원</p>

@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react'
 import s from './molding.module.css'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 const PYUNG_TO_M2 = 3.3058
 
@@ -490,8 +491,8 @@ export default function MoldingClient() {
               {material === 'custom' ? (
                 <div className={s.customPriceRow}>
                   <label className={s.subLabel} htmlFor="molding-custom-price">m당 가격 (원)</label>
-                  <input id="molding-custom-price" className={s.smallInput} type="number" inputMode="numeric" min="0" step="100" value={customPrice}
-                    onChange={e => setCustomPrice(e.target.value)} />
+                  <input id="molding-custom-price" className={s.smallInput} type="text" inputMode="numeric" value={commaDisplay(customPrice)}
+                    onChange={e => setCustomPrice(stripComma(e.target.value))} />
                 </div>
               ) : (
                 <p className={s.secNote}><b>{selectedMaterial.name}</b> · {fmt(effectivePrice)}원/m · {selectedMaterial.label}</p>

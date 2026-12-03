@@ -44,12 +44,16 @@ export function findTarget(region: Element): HTMLElement | null {
   return null
 }
 /** 히어로 숫자 요소 고르기(비용 큼 — getComputedStyle) — 숫자를 직접 가진 요소 중 글자 크기가 가장 큰 것(레거시 결과 카드 대응).
+ *  [data-result-value]가 있으면 그 요소를 그대로 쓴다 — 범위 값처럼 숫자가 여러 칸(span)으로 나뉜 결과('450~600g', '3분 ~ 4분 30초')를
+ *  가장 큰 칸 하나('600')만 읽지 않게(2026-12, 인분·튀김 계산기).
  *  라벨: 히어로 앞(문서 순서)에 있는 짧은 글자(2~16자, 숫자 없음) 요소 — 예: 'BMI 체질량지수'·'레시피 배율' */
 export function pick(target: HTMLElement): Pick {
   let best: Element = target
   let bestSize = -1
   const all = [target, ...Array.from(target.querySelectorAll('*')).slice(0, MAX_SCAN)]
-  for (const el of all) {
+  const marked = all.find(el => el.hasAttribute('data-result-value') && visible(el))
+  if (marked) best = marked
+  else for (const el of all) {
     if (el.parentElement?.closest(`[${RN}]`) || !DIGIT.test(ownText(el)) || !visible(el)) continue
     const size = parseFloat(getComputedStyle(el).fontSize) || 0
     if (size > bestSize) { best = el; bestSize = size }
@@ -81,7 +85,7 @@ export function snapshotResult(region: Element): { label?: string; value: string
   const p = pick(target)
   const m = read(p)
   if (!m) return null
-  const value = `${m.num}${m.unit ? (/^[%원번째세분회개명배점]/.test(m.unit) ? '' : ' ') + m.unit : ''}`.trim()
+  const value = `${m.num}${m.unit ? (/^[%원번째세분초회개명배점]/.test(m.unit) ? '' : ' ') + m.unit : ''}`.trim()
   const attr = target.getAttribute('data-result-label') || target.getAttribute('aria-label') || undefined
   const label = attr && attr.length <= 40 ? attr : m.label
   return { ...(label ? { label } : {}), value }

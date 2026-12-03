@@ -23,6 +23,7 @@ import {
 } from './stockUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type TabId = 'main' | 'reverse' | 'dca' | 'recovery' | 'compare'
 
@@ -412,16 +413,16 @@ export default function StockClient() {
             <div>
               <label className={styles.cardLabel} htmlFor="stock-buy-fx">매수 시 환율</label>
               <div className={styles.inputRow}>
-                <input id="stock-buy-fx" className={styles.numInput} type="number" inputMode="numeric"
-                  value={buyExchangeRate} onChange={e => setBuyExchangeRate(e.target.value)} />
+                <input id="stock-buy-fx" className={styles.numInput} type="text" inputMode="numeric"
+                  value={commaDisplay(buyExchangeRate)} onChange={e => setBuyExchangeRate(stripComma(e.target.value, true))} />
                 <span className={styles.unit}>원/$</span>
               </div>
             </div>
             <div>
               <label className={styles.cardLabel} htmlFor="stock-cur-fx">현재 환율</label>
               <div className={styles.inputRow}>
-                <input id="stock-cur-fx" className={styles.numInput} type="number" inputMode="numeric"
-                  value={curExchangeRate} onChange={e => setCurExchangeRate(e.target.value)} />
+                <input id="stock-cur-fx" className={styles.numInput} type="text" inputMode="numeric"
+                  value={commaDisplay(curExchangeRate)} onChange={e => setCurExchangeRate(stripComma(e.target.value, true))} />
                 <span className={styles.unit}>원/$</span>
               </div>
             </div>
@@ -565,8 +566,8 @@ export default function StockClient() {
                 <div>
                   <label className={styles.cardLabel} htmlFor="stock-add-amount">매수 금액 (만원)</label>
                   <div className={styles.inputRow}>
-                    <input id="stock-add-amount" className={styles.numInput} type="number" inputMode="numeric"
-                      value={addAmount} onChange={e => setAddAmount(e.target.value)} />
+                    <input id="stock-add-amount" className={styles.numInput} type="text" inputMode="numeric"
+                      value={commaDisplay(addAmount)} onChange={e => setAddAmount(stripComma(e.target.value))} />
                     <span className={styles.unit}>만원</span>
                   </div>
                 </div>
@@ -695,9 +696,9 @@ export default function StockClient() {
               <div className={styles.card}>
                 <label className={styles.cardLabel} htmlFor="stock-total-assets">종목 비중 점검 (선택)</label>
                 <div className={styles.inputRow}>
-                  <input id="stock-total-assets" className={styles.numInput} type="number" inputMode="numeric"
-                    placeholder="총 자산 (만원)" value={totalAssets}
-                    onChange={e => setTotalAssets(e.target.value)} />
+                  <input id="stock-total-assets" className={styles.numInput} type="text" inputMode="numeric"
+                    placeholder="총 자산 (만원)" value={commaDisplay(totalAssets)}
+                    onChange={e => setTotalAssets(stripComma(e.target.value))} />
                   <span className={styles.unit}>만원</span>
                 </div>
                 {concentration && (
@@ -876,11 +877,11 @@ export default function StockClient() {
                   <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
                 </div>
                 <div className={styles.inputRow}>
-                  <input className={styles.numInput} type="number" inputMode="numeric"
+                  <input className={styles.numInput} type="text" inputMode="numeric"
                     aria-label={`${i + 1}차 매수 금액 (만원)`}
-                    placeholder="금액 (만원)" value={t.amount}
+                    placeholder="금액 (만원)" value={commaDisplay(t.amount)}
                     onChange={e => {
-                      const next = [...tranches]; next[i] = { ...next[i], amount: e.target.value }; setTranches(next)
+                      const next = [...tranches]; next[i] = { ...next[i], amount: stripComma(e.target.value) }; setTranches(next)
                     }} />
                   <span className={styles.unit}>만원</span>
                 </div>
@@ -1098,8 +1099,8 @@ export default function StockClient() {
               <div>
                 <label className={styles.cardLabel} htmlFor="stock-cash">추가 가능 현금</label>
                 <div className={styles.inputRow}>
-                  <input id="stock-cash" className={styles.numInput} type="number" inputMode="numeric"
-                    value={additionalCash} onChange={e => setAdditionalCash(e.target.value)} />
+                  <input id="stock-cash" className={styles.numInput} type="text" inputMode="numeric"
+                    value={commaDisplay(additionalCash)} onChange={e => setAdditionalCash(stripComma(e.target.value))} />
                   <span className={styles.unit}>만원</span>
                 </div>
               </div>
@@ -1123,8 +1124,8 @@ export default function StockClient() {
             <div className={styles.gapTop}>
               <label className={styles.cardLabel} htmlFor="stock-recovery-price">본 종목 회복 가정 가격</label>
               <div className={styles.inputRow}>
-                <input id="stock-recovery-price" className={styles.numInput} type="number" step="any" inputMode={isUsStock ? 'decimal' : 'numeric'}
-                  value={recoveryAssumption} onChange={e => setRecoveryAssumption(e.target.value)} />
+                <input id="stock-recovery-price" className={styles.numInput} type="text" inputMode={isUsStock ? 'decimal' : 'numeric'}
+                  value={commaDisplay(recoveryAssumption)} onChange={e => setRecoveryAssumption(stripComma(e.target.value, true))} />
                 <span className={styles.unit}>{isUsStock ? '$' : '원'}</span>
               </div>
               <div className={styles.chips}>

@@ -103,7 +103,8 @@
 
 /* ── 결과 ── */
 .result {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--cyan-600) 8%, transparent) 0%, rgba(5,150,105,0.05) 100%);
+  /* 결과 띠(옅은 코발트) 안 — 옅은 색은 종이 위에 깐다(투명 바탕이면 띠 색에 묻혔다, 2026-12) */
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cyan-600) 8%, transparent) 0%, rgba(5,150,105,0.05) 100%), var(--bg2);
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-radius: var(--radius-card);
   padding: 20px 22px;

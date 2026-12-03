@@ -23,6 +23,7 @@ import {
   type QuoteItem,
 } from './vatUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type TabId = 'main' | 'quote' | 'net' | 'invoice' | 'gs'
 
@@ -233,9 +234,9 @@ export default function VatClient() {
             <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="vat-amount">{mode === 'remove' ? '공급대가 (합계)' : '공급가액'}</label>
               <div className={styles.inputRow}>
-                <input id="vat-amount" className={styles.numInput} type="number" inputMode="numeric"
-                  placeholder="100000" value={amount}
-                  onChange={e => setAmount(e.target.value)} />
+                <input id="vat-amount" className={styles.numInput} type="text" inputMode="numeric"
+                  placeholder="100000" value={commaDisplay(amount)}
+                  onChange={e => setAmount(stripComma(e.target.value))} />
                 <span className={styles.unit}>원</span>
               </div>
 
@@ -353,16 +354,16 @@ export default function VatClient() {
                 <input className={styles.numInput} type="number" inputMode="numeric" aria-label={`${idx + 1}번 수량`}
                   placeholder="수량" value={item.quantity || ''}
                   onChange={e => updateQuoteItem(idx, { quantity: parseAmount(e.target.value) })} />
-                <input className={styles.numInput} type="number" inputMode="numeric" aria-label={`${idx + 1}번 단가 (원)`}
-                  placeholder="단가 (원)" value={item.unitPrice || ''}
-                  onChange={e => updateQuoteItem(idx, { unitPrice: parseAmount(e.target.value) })} />
+                <input className={styles.numInput} type="text" inputMode="numeric" aria-label={`${idx + 1}번 단가 (원)`}
+                  placeholder="단가 (원)" value={commaDisplay(item.unitPrice || '')}
+                  onChange={e => updateQuoteItem(idx, { unitPrice: parseAmount(stripComma(e.target.value)) })} />
                 <button
                   className={`${styles.quoteItemTaxBtn} ${item.isTaxable ? styles.quoteItemTaxBtnTaxable : styles.quoteItemTaxBtnExempt}`}
                   onClick={() => updateQuoteItem(idx, { isTaxable: !item.isTaxable })}
                 >{item.isTaxable ? '과세' : '면세'}</button>
-                <input className={styles.numInput} type="number" inputMode="numeric" aria-label={`${idx + 1}번 할인 (원)`}
-                  placeholder="할인" value={item.discount || ''}
-                  onChange={e => updateQuoteItem(idx, { discount: parseAmount(e.target.value) })} />
+                <input className={styles.numInput} type="text" inputMode="numeric" aria-label={`${idx + 1}번 할인 (원)`}
+                  placeholder="할인" value={commaDisplay(item.discount || '')}
+                  onChange={e => updateQuoteItem(idx, { discount: parseAmount(stripComma(e.target.value)) })} />
                 <button className={styles.quoteItemRowDelete}
                   onClick={() => removeQuoteItem(idx)}
                   disabled={quoteItems.length === 1}
@@ -429,9 +430,9 @@ export default function VatClient() {
           <div className={`${styles.card} ${styles.inputCard}`}>
             <label className={styles.cardLabel} htmlFor="vat-excl-incl">부가세 별도 vs 포함 — 계약 시 차이</label>
             <div className={styles.inputRow}>
-              <input id="vat-excl-incl" className={styles.numInput} type="number" inputMode="numeric"
-                placeholder="비교할 금액 (원)" value={exclVsInclAmount}
-                onChange={e => setExclVsInclAmount(e.target.value)} />
+              <input id="vat-excl-incl" className={styles.numInput} type="text" inputMode="numeric"
+                placeholder="비교할 금액 (원)" value={commaDisplay(exclVsInclAmount)}
+                onChange={e => setExclVsInclAmount(stripComma(e.target.value))} />
               <span className={styles.unit}>원</span>
             </div>
             <div className={`${styles.chips} ${styles.chips4}`} role="group" aria-label="비교할 금액 빠른 선택">
@@ -491,8 +492,8 @@ export default function VatClient() {
             <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="vat-target-net">받고 싶은 실입금</label>
               <div className={styles.inputRow}>
-                <input id="vat-target-net" className={styles.numInput} type="number" inputMode="numeric"
-                  value={targetNetMan} onChange={e => setTargetNetMan(e.target.value)} />
+                <input id="vat-target-net" className={styles.numInput} type="text" inputMode="numeric"
+                  value={commaDisplay(targetNetMan)} onChange={e => setTargetNetMan(stripComma(e.target.value))} />
                 <span className={styles.unit}>만원</span>
               </div>
               <div className={`${styles.chips} ${styles.chips5}`} role="group" aria-label="실입금 빠른 선택">
@@ -743,8 +744,8 @@ export default function VatClient() {
             <div className={styles.sec}>
               <label className={styles.cardLabel} htmlFor="vat-gs-revenue">연 매출 (부가세 포함 공급대가)</label>
               <div className={styles.inputRow}>
-                <input id="vat-gs-revenue" className={styles.numInput} type="number" inputMode="numeric"
-                  value={annualRevenueMan} onChange={e => setAnnualRevenueMan(e.target.value)} />
+                <input id="vat-gs-revenue" className={styles.numInput} type="text" inputMode="numeric"
+                  value={commaDisplay(annualRevenueMan)} onChange={e => setAnnualRevenueMan(stripComma(e.target.value))} />
                 <span className={styles.unit}>만원</span>
               </div>
               <div className={`${styles.chips} ${styles.chips5}`} role="group" aria-label="연 매출 빠른 선택">
@@ -774,16 +775,16 @@ export default function VatClient() {
                 <div>
                   <label className={styles.cardLabel} htmlFor="vat-gs-purchase">연 매입 비용</label>
                   <div className={styles.inputRow}>
-                    <input id="vat-gs-purchase" className={styles.numInput} type="number" inputMode="numeric"
-                      value={purchaseAmountMan} onChange={e => setPurchaseAmountMan(e.target.value)} />
+                    <input id="vat-gs-purchase" className={styles.numInput} type="text" inputMode="numeric"
+                      value={commaDisplay(purchaseAmountMan)} onChange={e => setPurchaseAmountMan(stripComma(e.target.value))} />
                     <span className={styles.unit}>만원</span>
                   </div>
                 </div>
                 <div>
                   <label className={`${styles.cardLabel} ${styles.labelSub}`} htmlFor="vat-gs-vat-purchase">매입 부가세<small>세금계산서 받은 분</small></label>
                   <div className={styles.inputRow}>
-                    <input id="vat-gs-vat-purchase" className={styles.numInput} type="number" inputMode="numeric"
-                      value={vatPurchaseMan} onChange={e => setVatPurchaseMan(e.target.value)} />
+                    <input id="vat-gs-vat-purchase" className={styles.numInput} type="text" inputMode="numeric"
+                      value={commaDisplay(vatPurchaseMan)} onChange={e => setVatPurchaseMan(stripComma(e.target.value))} />
                     <span className={styles.unit}>만원</span>
                   </div>
                 </div>

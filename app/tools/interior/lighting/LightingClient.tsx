@@ -16,6 +16,7 @@ import {
   INCANDESCENT_EQUIV, quickRefRows, recommendLeds, gridLayout,
 } from './lightingUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* ─────────────────────────────────────────────────────────
  * 표시 유틸
@@ -636,7 +637,7 @@ export default function LightingClient() {
                   <p className={styles.savingLead}>같은 밝기를 내는 백열전구 vs LED 1년 전기료</p>
                   <div className={styles.inputRow} style={{ marginBottom: 8 }}>
                     <label htmlFor="lt-kwh" className={styles.fieldLabelInline}>전기 단가</label>
-                    <input id="lt-kwh" className={styles.smallInput} type="number" inputMode="decimal" min={10} max={1000} step={10} value={kwhPriceStr} onChange={e => setKwhPriceStr(e.target.value)} />
+                    <input id="lt-kwh" className={styles.smallInput} type="text" inputMode="decimal" value={commaDisplay(kwhPriceStr)} onChange={e => setKwhPriceStr(stripComma(e.target.value, true))} />
                     <span className={styles.unit}>원/kWh</span>
                   </div>
                   <div className={styles.savingBars}>

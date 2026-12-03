@@ -1,6 +1,7 @@
 'use client'
 
 import Disclaimer from '@/components/Disclaimer'
+import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
@@ -352,7 +353,8 @@ export default function GripSizeClient() {
         </div>
       </details>
 
-      {/* ── 4. 결과 — 4종목 카드 ── */}
+      {/* ── 4. 결과 — 4종목 카드(결과 띠) ── */}
+      <ResultBand>
       <div className={s.resultGrid} role="status" aria-label="그립 사이즈 추천 결과">
         {/* 테니스 */}
         <div className={s.resultCard} style={{ '--card-accent': 'var(--cat-sports)' } as React.CSSProperties}>
@@ -415,6 +417,7 @@ export default function GripSizeClient() {
           <p className={s.resultDesc}>{squash.desc}</p>
         </div>
       </div>
+      </ResultBand>
 
       {/* ── 5. 사이즈 차트 (참고) ── */}
       <div className={s.card}>

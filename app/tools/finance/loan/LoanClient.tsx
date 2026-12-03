@@ -819,9 +819,9 @@ export default function LoanClient() {
                 {reverseRateTable.map(r => (
                   <div key={r.rate} className={styles.scenarioRow}>
                     <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.rate}%</span>
-                    <span>{formatEok(r.result.principal)}</span>
-                    <span>{formatEok(r.result.totalInterest)}</span>
-                    <span>{formatEok(r.result.totalPayment)}</span>
+                    <span data-label="가능 원금">{formatEok(r.result.principal)}</span>
+                    <span data-label="총 이자">{formatEok(r.result.totalInterest)}</span>
+                    <span data-label="총 상환">{formatEok(r.result.totalPayment)}</span>
                   </div>
                 ))}
               </div>
@@ -850,9 +850,9 @@ export default function LoanClient() {
                 <div key={r.months}
                   className={`${styles.scenarioRow} ${r.months === monthsNum ? styles.scenarioRowBaseline : ''}`}>
                   <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.months / 12}년</span>
-                  <span>{won(r.monthlyPayment)}</span>
-                  <span>{formatEok(r.totalInterest)}</span>
-                  <span>{formatEok(r.totalPayment)}</span>
+                  <span data-label="월 상환">{won(r.monthlyPayment)}</span>
+                  <span data-label="총 이자">{formatEok(r.totalInterest)}</span>
+                  <span data-label="총 상환">{formatEok(r.totalPayment)}</span>
                 </div>
               ))}
             </div>
@@ -865,15 +865,13 @@ export default function LoanClient() {
                 <span>금리</span>
                 <span style={{ textAlign: 'right' }}>월 상환액</span>
                 <span style={{ textAlign: 'right' }}>총 이자</span>
-                <span></span>
               </div>
               {compareRateTable.map(r => (
                 <div key={r.rate}
                   className={`${styles.scenarioRow} ${Math.abs(r.rate - rateNum) < 0.01 ? styles.scenarioRowBaseline : ''}`}>
                   <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.rate}%</span>
-                  <span>{won(r.monthlyPayment)}</span>
-                  <span>{formatEok(r.totalInterest)}</span>
-                  <span></span>
+                  <span data-label="월 상환">{won(r.monthlyPayment)}</span>
+                  <span data-label="총 이자">{formatEok(r.totalInterest)}</span>
                 </div>
               ))}
             </div>
@@ -891,15 +889,15 @@ export default function LoanClient() {
                 </div>
                 <div className={styles.scenarioRow}>
                   <span style={{ fontWeight: 700, fontFamily: 'var(--font-sans)' }}>원리금균등</span>
-                  <span>{won(ep.monthlyPayment)}</span>
-                  <span>{formatEok(ep.totalInterest)}</span>
-                  <span>{formatEok(ep.totalPayment)}</span>
+                  <span data-label="월 상환">{won(ep.monthlyPayment)}</span>
+                  <span data-label="총 이자">{formatEok(ep.totalInterest)}</span>
+                  <span data-label="총 상환">{formatEok(ep.totalPayment)}</span>
                 </div>
                 <div className={styles.scenarioRow}>
                   <span style={{ fontWeight: 700, fontFamily: 'var(--font-sans)' }}>원금균등</span>
-                  <span>{won(epr.firstPayment)}~{won(epr.lastPayment)}</span>
-                  <span>{formatEok(epr.totalInterest)}</span>
-                  <span>{formatEok(epr.totalPayment)}</span>
+                  <span data-label="월 상환">{won(epr.firstPayment)}<small className={styles.rangeEnd}>~{won(epr.lastPayment)}</small></span>
+                  <span data-label="총 이자">{formatEok(epr.totalInterest)}</span>
+                  <span data-label="총 상환">{formatEok(epr.totalPayment)}</span>
                 </div>
               </div>
             </div>
@@ -926,9 +924,9 @@ export default function LoanClient() {
             {reverseTermTable.map(r => (
               <div key={r.months} className={styles.scenarioRow}>
                 <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)', fontWeight: 800 }}>{r.months / 12}년</span>
-                <span>{formatEok(r.result.principal)}</span>
-                <span>{formatEok(r.result.totalInterest)}</span>
-                <span>{formatEok(r.result.totalPayment)}</span>
+                <span data-label="가능 원금">{formatEok(r.result.principal)}</span>
+                <span data-label="총 이자">{formatEok(r.result.totalInterest)}</span>
+                <span data-label="총 상환">{formatEok(r.result.totalPayment)}</span>
               </div>
             ))}
           </div>

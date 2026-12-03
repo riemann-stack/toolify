@@ -6,6 +6,7 @@ import { useId, useMemo, useState } from 'react'
 import styles from './flooring.module.css'
 import { rollMetersToBuy } from './flooringUtils'
 import ResultBand from '@/components/ResultBand'
+import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* ID 카운터 (모듈 레벨) */
 let _flIdCounter = 0
@@ -889,7 +890,7 @@ export default function FlooringClient() {
             <div style={{ height: 12 }} />
             <span className={styles.subLabel}>본드·접착제 (1㎡당)</span>
             <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="본드·접착제 1㎡당 가격" type="number" inputMode="decimal" step={500} min={0} value={adhesiveCostPerSqm} onChange={e => setAdhesiveCostPerSqm(n(e.target.value))} />
+              <input className={styles.smallInput} aria-label="본드·접착제 1㎡당 가격" type="text" inputMode="numeric" value={commaDisplay(adhesiveCostPerSqm)} onChange={e => setAdhesiveCostPerSqm(n(stripComma(e.target.value)))} />
               <span className={styles.unit}>원/㎡</span>
             </div>
 
@@ -902,21 +903,21 @@ export default function FlooringClient() {
               </div>
               <div>
                 <span className={styles.subLabel}>m당 가격</span>
-                <input className={styles.smallInput} aria-label="몰딩 m당 가격" type="number" inputMode="decimal" min={0} step={500} value={moldingPricePerM} onChange={e => setMoldingPricePerM(n(e.target.value))} />
+                <input className={styles.smallInput} aria-label="몰딩 m당 가격" type="text" inputMode="numeric" value={commaDisplay(moldingPricePerM)} onChange={e => setMoldingPricePerM(n(stripComma(e.target.value)))} />
               </div>
             </div>
 
             <div style={{ height: 8 }} />
             <span className={styles.subLabel}>보양 시트·커버 (1회)</span>
             <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="보양 시트·커버 비용" type="number" inputMode="decimal" step={5000} min={0} value={protectCost} onChange={e => setProtectCost(n(e.target.value))} />
+              <input className={styles.smallInput} aria-label="보양 시트·커버 비용" type="text" inputMode="numeric" value={commaDisplay(protectCost)} onChange={e => setProtectCost(n(stripComma(e.target.value)))} />
               <span className={styles.unit}>원</span>
             </div>
 
             <div style={{ height: 8 }} />
             <span className={styles.subLabel}>전문 시공비 (평당)</span>
             <div className={styles.inputRow}>
-              <input className={styles.smallInput} aria-label="전문 시공비 (평당)" type="number" inputMode="decimal" step={5000} min={0} value={proLaborPerPyeong} onChange={e => setProLaborPerPyeong(n(e.target.value))} />
+              <input className={styles.smallInput} aria-label="전문 시공비 (평당)" type="text" inputMode="numeric" value={commaDisplay(proLaborPerPyeong)} onChange={e => setProLaborPerPyeong(n(stripComma(e.target.value)))} />
               <span className={styles.unit}>원/평</span>
             </div>
             <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, fontSize: 15, color: 'var(--text)', cursor: 'pointer' }}>
