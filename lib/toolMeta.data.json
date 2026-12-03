@@ -856,8 +856,8 @@
  "/tools/cooking/ramen": {
   "slug": "/tools/cooking/ramen",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "물양·시간·영양은 제조사 봉지/용기 표기(1개) 기준, 개수·농도·토핑 보정은 도구 자체 경험값 · 나트륨 비교는 WHO 성인 권고(하루 2,000mg 미만)",
+  "updated": "2026-12-03",
+  "basis": "물양·시간·영양은 제조사 봉지/용기 표기(1개) 기준, 개수·농도·토핑 보정은 도구 자체 추정값 · 나트륨 비교는 WHO 성인 권고(하루 mg 미만) · 영양 %는 식약처 1일 영양성분 기준치",
   "sources": [
    {
     "label": "WHO Sodium reduction 팩트시트",
@@ -868,6 +868,11 @@
     "label": "식약처 식품영양성분 데이터베이스",
     "org": "",
     "href": "https://various.foodsafetykorea.go.kr/nutrient/"
+   },
+   {
+    "label": "국가법령정보센터 — 식품등의 표시기준(1일 영양성분 기준치)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/식품등의표시기준"
    }
   ],
   "ymyl": false,
@@ -1060,9 +1065,9 @@
  },
  "/tools/date/history-era": {
   "slug": "/tools/date/history-era",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "조선왕조실록 기년(유년칭원법) 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "조선왕조실록 기년(유년칭원법) 기준 · 건양·광무·융희·임시정부 기년 포함",
   "sources": [
    {
     "label": "조선왕조실록",
@@ -1085,6 +1090,15 @@
     "href": "https://www.law.go.kr/법령/연호에관한법률"
    }
   ],
+  "verified": {
+   "cases": 98,
+   "scope": "연호·조선 왕 기년·간지",
+   "full": true,
+   "tests": [
+    "tests/golden/historyEra.test.mts"
+   ],
+   "date": "2026-12-03"
+  },
   "ymyl": false,
   "hasResult": true
  },
@@ -1155,9 +1169,9 @@
  },
  "/tools/date/lunar": {
   "slug": "/tools/date/lunar",
-  "reviewed": "2026-07",
-  "updated": "2026-09-26",
-  "basis": "한국천문연구원(KASI) 음력 데이터 1900~2049 전수 일치 · 2025~2030 공휴일 발표 교차 확인",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "한국천문연구원(KASI) 음력 자료 1900~2049 모든 날짜 일치 · 2018~2027 설날·추석·부처님오신날 공휴일 일치",
   "sources": [
    {
     "label": "한국천문연구원 음양력변환",
@@ -1165,24 +1179,33 @@
     "href": "https://astro.kasi.re.kr"
    },
    {
-    "label": "한국민속대백과사전",
-    "org": "",
-    "href": "https://folkency.nfm.go.kr"
-   },
-   {
     "label": "2027년 월력요항 (우주항공청)",
     "org": "",
     "href": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431"
+   },
+   {
+    "label": "한국민속대백과사전",
+    "org": "",
+    "href": "https://folkency.nfm.go.kr"
    }
   ],
+  "verified": {
+   "cases": 34,
+   "scope": "양력↔음력·윤달·간지",
+   "full": true,
+   "tests": [
+    "tests/golden/lunar.test.mts"
+   ],
+   "date": "2026-12-03"
+  },
   "ymyl": false,
   "hasResult": true
  },
  "/tools/date/military": {
   "slug": "/tools/date/military",
-  "reviewed": "2026-07",
-  "updated": "2026-09-26",
-  "basis": "복무기간 = 병무청 병역이행안내 / 전역일 산정 = 「병역법」 제18조·시행령 제27조 + 「민법」 제160조 / 진급 = 「군인사법 시행규칙」 제32조 (국방부령 제1207호, 시행 2026-03-01)",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "복무기간 = 병무청 병역이행안내(2026년 7월 확인) / 전역일 산정 = 「병역법」 제18조·시행령 제27조 + 「행정기본법」 제6조제1항에 따라 준용하는 「민법」 제160조 / 진급 = 「군인사법 시행규칙」 제32조(현행 국방부령 제1217호, 2026-08-04 시행 — 제32조는 2025-10-24 개정 그대로, 2026년 12월 확인)",
   "sources": [
    {
     "label": "병역법 제18조(현역의 복무) — 국가법령정보센터",
@@ -1195,6 +1218,16 @@
     "href": "https://www.law.go.kr/법령/군인사법시행규칙/제32조"
    },
    {
+    "label": "군인사법 시행규칙 제·개정문 목록 — 국가법령정보센터",
+    "org": "",
+    "href": "https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=006831&chrClsCd=010102"
+   },
+   {
+    "label": "행정기본법 제6조(행정에 관한 기간의 계산) — 국가법령정보센터",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/행정기본법/제6조"
+   },
+   {
     "label": "민법 제160조(역에 의한 계산) — 국가법령정보센터",
     "org": "",
     "href": "https://www.law.go.kr/법령/민법/제160조"
@@ -1205,6 +1238,15 @@
     "href": "https://www.mma.go.kr/contents.do?mc=usr0000041"
    }
   ],
+  "verified": {
+   "cases": 7,
+   "scope": "전역일·진급일",
+   "full": true,
+   "tests": [
+    "tests/golden/military.test.mts"
+   ],
+   "date": "2026-12-03"
+  },
   "ymyl": false,
   "hasResult": true
  },
@@ -2780,9 +2822,9 @@
  },
  "/tools/finance/historical-money": {
   "slug": "/tools/finance/historical-money",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "통계청 소비자물가지수(CPI, 2020=100) 기반 · 1965~2025년 연도별 공식 통계, 이전은 추정치 · 2026년 물가 추정(전년 대비 +2%)",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "통계청 소비자물가지수(CPI, 2020=100) 기반 · 1965~2025년 연도별 공식 통계 · 1965년 이전은 자릿수 참고용 추정 · 가격 카드는 값마다 자료 표기",
   "sources": [
    {
     "label": "통계청 KOSIS",
@@ -3433,29 +3475,39 @@
  },
  "/tools/finance/wealth-rank": {
   "slug": "/tools/finance/wealth-rank",
-  "reviewed": "2026-06",
-  "updated": "2026-09-26",
-  "basis": "2025 가계금융복지조사 분포·상위 구간 보도치 + UBS GWR 2025",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "가계금융복지조사 분포 · 상위 1%·0.5%·0.1% 컷은 NH투자증권 100세시대연구소 분석 · 세계는 UBS 세계 부 보고서",
   "sources": [
    {
-    "label": "국가데이터처 가계금융복지조사",
+    "label": "국가데이터처 가계금융복지조사 결과(보도자료)",
     "org": "",
-    "href": "https://kostat.go.kr"
+    "href": "https://mods.go.kr/board.es?mid=b80501010000&bid=215&list_no=439535&act=view&mainXml=Y"
    },
    {
-    "label": "한국은행 보도자료",
+    "label": "NH투자증권 100세시대연구소 상위 1% 분석(보도)",
     "org": "",
-    "href": "https://www.bok.or.kr"
+    "href": "https://news.nate.com/view/20260415n31095"
    },
    {
-    "label": "UBS Global Wealth Report",
+    "label": "NH투자증권 100세시대연구소 연령대별 상위 1%(보도)",
     "org": "",
-    "href": "https://www.ubs.com"
+    "href": "https://www.newsway.co.kr/news/view?ud=2026060916411956960"
+   },
+   {
+    "label": "UBS Global Wealth Report 2025 보도자료",
+    "org": "",
+    "href": "https://www.ubs.com/global/en/media/display-page-ndp/en-20250618-gwr-2025.html"
    },
    {
     "label": "국가통계포털 KOSIS(가계금융복지조사 통계표)",
     "org": "",
     "href": "https://kosis.kr"
+   },
+   {
+    "label": "한국은행 보도자료",
+    "org": "",
+    "href": "https://www.bok.or.kr"
    }
   ],
   "ymyl": true,
@@ -3647,7 +3699,7 @@
  "/tools/health/child-height": {
   "slug": "/tools/health/child-height",
   "reviewed": "2026-06",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "Tanner 중간부모키(MPH) 공식 · 한국 평균 비교는 8차 사이즈코리아 20~24세 평균(남 175.0·여 161.8cm)",
   "sources": [
    {
@@ -4096,19 +4148,19 @@
  },
  "/tools/interior/lighting": {
   "slug": "/tools/interior/lighting",
-  "reviewed": "2026-07",
-  "updated": "2026-09-26",
-  "basis": "KS A 3011 조도 기준 참고 · LED 평균 효율 100lm/W · 형광등 평균 65lm/W 기준(FPL 램프 광속은 제조사 데이터시트 주백색 840 값)",
+  "reviewed": "2026-12",
+  "updated": "2026-12-03",
+  "basis": "공간별 lux·보정 계수 = 계산기 가정값(표준 원문 값 아님) · LED 평균 100 lm/W · 형광등 평균 65 lm/W · 백열전구 W↔lm = 미국 에너지부 등가표(40W 450 · 60W 800 · 75W 1,100 · 100W 1,600 lm) · FPL 램프 광속 = 제조사 데이터시트 주백색 840 값",
   "sources": [
-   {
-    "label": "e나라표준인증 — KS A 3011 조도기준",
-    "org": "",
-    "href": "https://standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?menuId=919&topMenuId=502&upperMenuId=503&ksNo=KSA3011&tmprKsNo=KSA3011&reformNo=09"
-   },
    {
     "label": "미국 에너지부 — 루멘과 밝기 표시(백열 W 환산)",
     "org": "",
     "href": "https://www.energy.gov/energysaver/lumens-and-lighting-facts-label"
+   },
+   {
+    "label": "한국전력 — 주택용 전기요금표",
+    "org": "",
+    "href": "https://home.kepco.co.kr/kepco/front/html/CY/E/E/CYEEHP00101.html"
    }
   ],
   "ymyl": false,
@@ -4596,7 +4648,7 @@
  "/tools/life/height-rank": {
   "slug": "/tools/life/height-rank",
   "reviewed": "2026-07",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "사이즈코리아 8차 한국인 인체치수조사(2020~2023) 인체데이터 — 20~69세 성별·연령대별 실측 통계(평균·표준편차·백분위)",
   "sources": [
    {
@@ -4615,6 +4667,11 @@
     "href": "https://www.ncdrisc.org"
    },
    {
+    "label": "NCD-RisC (Lancet 2020) — 200개국 학령기·19세 키",
+    "org": "",
+    "href": "https://doi.org/10.1016/S0140-6736(20)31859-6"
+   },
+   {
     "label": "NCD-RisC (eLife 2016) — 100년간 성인 키 추세",
     "org": "",
     "href": "https://doi.org/10.7554/eLife.13410"
@@ -4623,6 +4680,11 @@
     "label": "병무청",
     "org": "",
     "href": "https://www.mma.go.kr"
+   },
+   {
+    "label": "병무청 — 병역판정검사 신장 분포(공공데이터포털)",
+    "org": "",
+    "href": "https://www.data.go.kr/data/15117367/fileData.do"
    }
   ],
   "ymyl": false,
@@ -5061,7 +5123,7 @@
  "/tools/life/zodiac": {
   "slug": "/tools/life/zodiac",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "띠·60갑자는 양력 연도 기준 계산(음력 설날 기준표는 한국천문연구원 음양력 데이터) · 별자리는 서양 점성술 12궁 대표 날짜 · 탄생석은 현대 목록(GIA 안내)",
   "sources": [
    {
