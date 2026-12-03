@@ -326,7 +326,7 @@ export default function KeyboardLayoutClient() {
           </label>
           {auto && (
             <p className={kb.autoNote}>
-              현재 입력 기준 <strong>{dirLabel}</strong>으로 변환 중입니다.{mixed && ' 한글과 영문이 섞여 있어 이미 한글인 부분은 그대로 둡니다.'} 버튼을 누르면 수동 고정됩니다.
+              현재 입력 기준 <strong>{dirLabel}</strong>{dirLabel.endsWith('한글') ? '로' : '으로'} 변환 중입니다.{mixed && ' 한글과 영문이 섞여 있어 이미 한글인 부분은 그대로 둡니다.'} 버튼을 누르면 수동 고정됩니다.
             </p>
           )}
         </div>
