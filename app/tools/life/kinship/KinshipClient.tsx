@@ -99,56 +99,58 @@ export default function KinshipClient() {
         호칭어(부를 때)와 지칭어(남에게 말할 때)는 다를 수 있습니다. 표준 언어 예절 기준이며, 집안·지역 관행과 다를 수 있습니다.
       </Disclaimer>
 
-      {/* 나의 성별 */}
+      {/* 입력 — 성별·관계 따라가기를 카드 한 장에 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
       <div className={s.card}>
-        <span className={s.cardLabel}>나는</span>
-        <div className={s.genderRow}>
-          <button type="button" aria-pressed={gender === 'male'} className={`${s.genderBtn} ${gender === 'male' ? s.genderActive : ''}`} onClick={() => switchGender('male')}>남성</button>
-          <button type="button" aria-pressed={gender === 'female'} className={`${s.genderBtn} ${gender === 'female' ? s.genderActive : ''}`} onClick={() => switchGender('female')}>여성</button>
+        {/* 나의 성별 — 이름표 옆 두 칸 */}
+        <div className={s.genderLine}>
+          <span className={s.secLabel} id="ks-gender-label">나는</span>
+          <div className={s.genderRow} role="group" aria-labelledby="ks-gender-label">
+            <button type="button" aria-pressed={gender === 'male'} className={`${s.genderBtn} ${gender === 'male' ? s.genderActive : ''}`} onClick={() => switchGender('male')}>남성</button>
+            <button type="button" aria-pressed={gender === 'female'} className={`${s.genderBtn} ${gender === 'female' ? s.genderActive : ''}`} onClick={() => switchGender('female')}>여성</button>
+          </div>
         </div>
-        <p className={s.helpText}>형/오빠·매형/형부처럼 화자 성별에 따라 갈리는 호칭에 반영됩니다. 배우자 경로(남편/아내)도 성별에 맞게 열립니다.</p>
-      </div>
+        <p className={s.note}>형/오빠·매형/형부처럼 화자 성별에 따라 갈리는 호칭에 반영됩니다. 배우자 경로(남편/아내)도 성별에 맞게 열립니다.</p>
 
-      {/* 경로 빌더 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>관계 따라가기 <span className={s.cardLabelHint}>({steps.length}/{MAX_DEPTH}단계)</span></span>
-        <div className={s.chipRow} aria-label="현재 관계 경로">
-          <span className={s.chipMe}>나</span>
-          {steps.map((id, i) => (
-            <span key={i} className={s.chip}>
-              <span className={s.chipArrow}>→</span>
-              {stepLabelAt(result.trail[i] ?? 'me', id, gender)}
-            </span>
-          ))}
-          {steps.length > 0 && (
-            <button type="button" className={s.chipUndo} onClick={() => setSteps(steps.slice(0, -1))} aria-label="마지막 단계 되돌리기">⌫ 되돌리기</button>
-          )}
-        </div>
-        <div className={s.stepGrid}>
-          {STEPS.map((st) => {
-            const ok = allowed.has(st.id)
-            return (
-              <button
-                key={st.id}
-                type="button"
-                className={s.stepBtn}
-                disabled={!ok}
-                title={ok ? `${st.label} 단계 추가` : steps.length === 0 && (st.id === 'H' || st.id === 'W') ? '화자 성별에 따라 열리는 경로입니다 (남편 = 여성 화자 · 아내 = 남성 화자)' : steps.length >= MAX_DEPTH ? '최대 5단계까지 지원합니다' : '이 관계에서는 표준 호칭이 특정되지 않아 지원하지 않습니다'}
-                onClick={() => pushStep(st.id)}
-              >
-                {st.label}
-              </button>
-            )
-          })}
-        </div>
-        <div className={s.builderFoot}>
-          <button type="button" className={s.resetBtn} onClick={() => setSteps([])}>처음부터</button>
-          <p className={s.helpText} style={{ margin: 0 }}>
+        {/* 경로 빌더 — '처음부터'는 구역 머리 오른쪽 */}
+        <div className={s.sec}>
+          <div className={s.secHead}>
+            <span className={s.secLabel}>관계 따라가기 <span className={s.cardLabelHint}>({steps.length}/{MAX_DEPTH}단계)</span></span>
+            <button type="button" className={s.resetBtn} onClick={() => setSteps([])}>처음부터</button>
+          </div>
+          <div className={s.chipRow} aria-label="현재 관계 경로">
+            <span className={s.chipMe}>나</span>
+            {steps.map((id, i) => (
+              <span key={i} className={s.chip}>
+                <span className={s.chipArrow}>→</span>
+                {stepLabelAt(result.trail[i] ?? 'me', id, gender)}
+              </span>
+            ))}
+            {steps.length > 0 && (
+              <button type="button" className={s.chipUndo} onClick={() => setSteps(steps.slice(0, -1))} aria-label="마지막 단계 되돌리기">⌫ 되돌리기</button>
+            )}
+          </div>
+          <div className={s.stepGrid}>
+            {STEPS.map((st) => {
+              const ok = allowed.has(st.id)
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  className={s.stepBtn}
+                  disabled={!ok}
+                  title={ok ? `${st.label} 단계 추가` : steps.length === 0 && (st.id === 'H' || st.id === 'W') ? '화자 성별에 따라 열리는 경로입니다 (남편 = 여성 화자 · 아내 = 남성 화자)' : steps.length >= MAX_DEPTH ? '최대 5단계까지 지원합니다' : '이 관계에서는 표준 호칭이 특정되지 않아 지원하지 않습니다'}
+                  onClick={() => pushStep(st.id)}
+                >
+                  {st.label}
+                </button>
+              )
+            })}
+          </div>
+          <p className={s.note}>
             버튼이 꺼져 있으면 그 방향은 표준 호칭이 특정되지 않는 경로입니다 (예: 아버지의 아들 = 나 또는 형제 — 형제는 첫 단계에서 선택). 남편/아내 버튼은 화자 성별에 따라 한쪽만 열립니다.{resetNotice && <strong> 배우자에서 시작한 경로는 성별 전환 시 초기화됩니다.</strong>}
           </p>
         </div>
       </div>
-
       {/* 결과 HERO */}
       {node && node.id !== 'me' ? (
         <ResultBand>

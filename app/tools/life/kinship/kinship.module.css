@@ -28,9 +28,19 @@
   line-height: 1.7;
 }
 
-/* 성별 토글 */
+/* 입력 카드 안 구역 — 구분선으로 나눔 (성별 / 관계 따라가기) */
+.sec { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.secHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.secLabel { font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+/* 한 줄 도움말 */
+.note { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.stepGrid + .note { margin-top: 10px; }
+
+/* 성별 토글 — 이름표 옆 두 칸 */
+.genderLine { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
 .genderRow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .genderBtn {
+  min-height: 44px;
   background: var(--bg3);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -87,7 +97,11 @@
   color: var(--muted-strong);
   cursor: pointer;
   font-family: var(--font-sans);
-}@media (hover: hover) {
+  position: relative;
+}
+/* 누름 영역 위아래 6px 넓힘 (33 → 45px) */
+.chipUndo::after { content: ''; position: absolute; inset: -6px 0; }
+@media (hover: hover) {
   .chipUndo:hover { color: var(--text); border-color: var(--accent); }
 }
 
@@ -97,8 +111,12 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
 }
-@media (max-width: 600px) { .stepGrid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 380px) { .stepGrid { grid-template-columns: repeat(2, 1fr); } }
+/* 휴대폰 4칸(14px) — 3칸(360px 이하 2칸)이던 것을 3줄로. 360px에서 '누나·언니'가 칸 안에 든다 */
+@media (max-width: 600px) {
+  .stepGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stepGrid .stepBtn { padding: 8px 2px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 340px) { .stepGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .stepBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -116,13 +134,9 @@
 }
 .stepBtn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-.builderFoot {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 12px;
-}
+/* '처음부터' — 구역 머리 오른쪽 (36px + 위아래 4px 누름 영역) */
 .resetBtn {
+  position: relative;
   flex-shrink: 0;
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -136,6 +150,7 @@
 }@media (hover: hover) {
   .resetBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
+.resetBtn::after { content: ''; position: absolute; inset: -4px 0; }
 
 /* HERO */
 .hero {
@@ -213,13 +228,13 @@
 /* 가계도 */
 .treeScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-/* 프리셋 */
+/* 프리셋 — 칸 폭을 글자에 맞춰 줄마다 채움(고정 칸에서는 '어머니의 남동생의 아내'가 두 줄로 넘침) */
 .presetGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
-@media (max-width: 720px) { .presetGrid { grid-template-columns: repeat(2, 1fr); } }
+.presetGrid .presetBtn { flex: 1 1 auto; white-space: nowrap; }
 .presetBtn {
   background: var(--bg3);
   border: 1px solid var(--border);
@@ -255,3 +270,8 @@
   .copyBtn:hover { border-color: var(--accent); color: var(--accent-ink); }
 }
 .copied { background: rgba(3, 105, 161, 0.08); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* 휴대폰 카드 여백 줄임 */
+@media (max-width: 640px) {
+  .card { padding: 16px 14px; }
+}
