@@ -89,6 +89,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
   const [longTerm, setLongTerm] = useState(DEFAULT_INPUT.longTerm)
   const [extraOpen, setExtraOpen] = useState(false)
   const [siteOpen, setSiteOpen] = useState(false)
+  const [dedOpen, setDedOpen] = useState(false)
   const [hydrated, setHydrated] = useState(false)
   const [copied, setCopied] = useState<'result' | 'link' | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -118,6 +119,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
       const pos = (x: unknown) => isStr(x) && parseFloat(x) > 0
       if (pos(v.ot) || pos(v.night) || pos(v.holDays)) setExtraOpen(true)
       if (v.fivePlus === false || v.attend === false) setSiteOpen(true)
+      if (isDeduction(v.deduction) && v.deduction !== 'none') setDedOpen(true)
     }
     try {
       const q = new URLSearchParams(window.location.search)
@@ -302,12 +304,13 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
 
   return (
     <>
-      <div className="ui-card">
+      <div className={`ui-card ${s.card}`}>
         <fieldset className="ui-fieldset">
           <legend className="ui-label">적용 연도 <span className="ui-hint">최저시급 기준</span></legend>
-          <div className="ui-chips" role="group" aria-label="적용 연도">
+          {/* 한 줄 두 칸 — 칩 두 줄이던 것을 줄임 */}
+          <div className={`ui-seg ${s.yearSeg}`} role="group" aria-label="적용 연도">
             {PAY_YEARS.map(y => (
-              <button key={y} type="button" className="ui-chip" aria-pressed={year === y} onClick={() => switchYear(y)}>
+              <button key={y} type="button" aria-pressed={year === y} onClick={() => switchYear(y)}>
                 {y}년 · {won(minHourlyWageFor(y))}원
               </button>
             ))}
@@ -347,7 +350,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
           </div>
           <div role="tabpanel" id="hp-panel" aria-labelledby={`hp-tab-${mode}`}>
             {mode === 'simple' ? (
-              <div className="ui-row2">
+              <div className={`ui-row2 ${s.row2}`}>
                 <div className="ui-field">
                   <label className="ui-label" htmlFor="hp-days">주 근무일수 <span className="ui-hint">0~7일</span></label>
                   <div className="ui-input ui-sm">
@@ -356,7 +359,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
                   </div>
                 </div>
                 <div className="ui-field">
-                  <label className="ui-label" htmlFor="hp-hpd">하루 근무시간 <span className="ui-hint">30분 = 0.5</span></label>
+                  <label className="ui-label" htmlFor="hp-hpd">하루 근무시간 <span className="ui-hint">30분=0.5</span></label>
                   <div className="ui-input ui-sm">
                     <input id="hp-hpd" type="text" inputMode="decimal" autoComplete="off" value={hpd} onChange={e => setHpd(capDec(e.target.value, MAX_DAY_HOURS))} />
                     <span className="ui-unit">시간</span>
@@ -382,16 +385,19 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
         </div>
 
         <div className="ui-field">
-          <label className="ui-label" htmlFor="hp-break">하루 휴게시간 <span className="ui-hint">무급 · 근로시간 도중</span></label>
-          <div className="ui-input ui-sm">
-            <input id="hp-break" type="text" inputMode="numeric" autoComplete="off" value={brk}
-              onChange={e => setBrk(capInt(e.target.value, MAX_BREAK_MINUTES))} aria-describedby="hp-break-help" />
-            <span className="ui-unit">분</span>
+          {/* 이름표와 입력칸을 한 줄에 (휴대폰 입력 줄이기 2026-12) */}
+          <div className={s.inlineField}>
+            <label className={s.inlineLabel} htmlFor="hp-break">하루 휴게시간<small>무급 · 근로시간 도중</small></label>
+            <div className={`ui-input ui-sm ${s.inlineInput}`}>
+              <input id="hp-break" type="text" inputMode="numeric" autoComplete="off" value={brk}
+                onChange={e => setBrk(capInt(e.target.value, MAX_BREAK_MINUTES))} aria-describedby="hp-break-help" />
+              <span className="ui-unit">분</span>
+            </div>
           </div>
           <div className="ui-checks" style={{ marginTop: 12 }}>
             <label className="ui-check">
               <input type="checkbox" checked={includesBreak} onChange={e => setIncludesBreak(e.target.checked)} />
-              <span>위 근무시간이 출근~퇴근 시간(휴게 포함)이에요<small>체크하면 휴게시간을 빼고 유급 근로시간으로 계산합니다 (예: 9시~18시 = 9시간 − 1시간)</small></span>
+              <span>출근~퇴근 시간(휴게 포함)이에요<small>위 근무시간에서 휴게를 빼고 계산 (예: 9시~18시 = 9시간 − 1시간)</small></span>
             </label>
           </div>
           <p className={`ui-helper${breakHardDays > 0 ? ' ui-err' : ''}`} id="hp-break-help">
@@ -412,7 +418,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
             <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
           </summary>
           <div className="ui-optsBody">
-            <div className="ui-row2">
+            <div className={`ui-row2 ${s.row2}`}>
               <div className="ui-field">
                 <label className="ui-label" htmlFor="hp-ot">연장·초과근무 <span className="ui-hint">주, 소정 외</span></label>
                 <div className="ui-input ui-sm">
@@ -429,7 +435,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
               </div>
             </div>
             <p className="ui-helper">연장은 정해진 근무(소정근로) 밖에 더 일한 시간, 야간은 위 모든 근무 중 {NIGHT_WINDOW.start}시~다음 날 {NIGHT_WINDOW.end}시에 걸친 시간의 주 합계입니다. 야간은 기본급이 이미 들어 있어 가산분만 더합니다.</p>
-            <div className="ui-row2">
+            <div className={`ui-row2 ${s.row2}`}>
               <div className="ui-field">
                 <label className="ui-label" htmlFor="hp-hd">휴일근로 <span className="ui-hint">주휴일 등, 주</span></label>
                 <div className="ui-input ui-sm">
@@ -477,8 +483,13 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
           </div>
         </details>
 
-        <fieldset className="ui-field ui-fieldset">
-          <legend className="ui-label">공제</legend>
+        <details className="ui-opts" open={dedOpen} onToggle={e => setDedOpen(e.currentTarget.open)}>
+          <summary>
+            <span className="ui-optsL">공제</span>
+            <span className="ui-optsV"><b>{DEDUCTION_OPTS.find(o => o.id === deduction)?.name}</b></span>
+            <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
+          </summary>
+          <div className="ui-optsBody">
           <div className="ui-chips" role="group" aria-label="공제 방식">
             {DEDUCTION_OPTS.map(o => (
               <button key={o.id} type="button" className="ui-chip" aria-pressed={deduction === o.id} onClick={() => setDeduction(o.id)}>{o.name}</button>
@@ -499,7 +510,8 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
               </label>
             </div>
           )}
-        </fieldset>
+          </div>
+        </details>
       </div>
 
       <ResultHero
