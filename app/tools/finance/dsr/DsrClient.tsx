@@ -6,10 +6,14 @@ import RollingNumber from '@/components/RollingNumber'
 import UiIcon from '@/components/UiIcon'
 import s from './dsr.module.css'
 import {
-  calcDsr, fmtManwon, fmtPct,
-  STRESS_PHASES, RATE_TYPE_LABEL,
+  calcDsr, fmtManwon, fmtPct, pctNum, pctText, appliedStressRate,
+  STRESS_PHASES, CURRENT_PHASE, RATE_TYPE_LABEL, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT,
   type RepayMethod, type RateType,
 } from './dsrUtils'
+import {
+  DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, LTV_NON_REGULATED, LTV_FIRST_TIME_MAX,
+  STRESS_RATE_FLOOR, STRESS_RATE_CEILING,
+} from '@/lib/krLoanRules'
 import ResultBand from '@/components/ResultBand'
 
 // 키 형식이 컨벤션(youtil:<slug>:<용도>-v<n>)과 다르지만 저장값 유실을 막기 위해 개명하지 않는다
@@ -46,13 +50,13 @@ export default function DsrClient() {
   const [method, setMethod] = useState<RepayMethod>('equal')
   const [rateType, setRateType] = useState<RateType>('variable')
 
-  // 규제 파라미터 (수정 가능)
-  const [dsrLimit, setDsrLimit] = useState('40')
-  const [ltvLimit, setLtvLimit] = useState('70')
-  const [baseStress, setBaseStress] = useState('1.5')
+  // 규제 파라미터 (수정 가능) — 기본값은 DSR_DEFAULTS(lib/krLoanRules의 은행권 DSR 한도·비규제 LTV·기준 스트레스 금리) + 3단계
+  const [dsrLimit, setDsrLimit] = useState(String(DSR_DEFAULTS.dsrLimitPct))
+  const [ltvLimit, setLtvLimit] = useState(String(DSR_DEFAULTS.ltvLimitPct))
+  const [baseStress, setBaseStress] = useState(String(DSR_DEFAULTS.baseStressPct))
   const [phase, setPhase] = useState<1 | 2 | 3>(3)
   const [priceCap, setPriceCap] = useState(false) // 수도권·규제지역 주택구입 → 주택가격별 한도
-  /* 규제 기준값 접는 칸 — 저장값이 기본값(DSR 40·LTV 70·스트레스 1.5·3단계)과 다르면 펼친 채로 */
+  /* 규제 기준값 접는 칸 — 저장값이 기본값(DSR_DEFAULTS·3단계)과 다르면 펼친 채로 */
   const [regOpen, setRegOpen] = useState(false)
 
   // 복원/저장
@@ -79,7 +83,7 @@ export default function DsrClient() {
         if (j.phase === 1 || j.phase === 2 || j.phase === 3) setPhase(j.phase)
         if (typeof j.priceCap === 'boolean') setPriceCap(j.priceCap)
         const differs = (v: unknown, d: number) => isStr(v) && v !== '' && num(v) !== d
-        if (differs(j.dsrLimit, 40) || differs(j.ltvLimit, 70) || differs(j.baseStress, 1.5) || j.phase === 1 || j.phase === 2) setRegOpen(true)
+        if (differs(j.dsrLimit, DSR_DEFAULTS.dsrLimitPct) || differs(j.ltvLimit, DSR_DEFAULTS.ltvLimitPct) || differs(j.baseStress, DSR_DEFAULTS.baseStressPct) || j.phase === 1 || j.phase === 2) setRegOpen(true)
       }
     } catch {}
     setHydrated(true)
@@ -115,7 +119,7 @@ export default function DsrClient() {
     priceCapEnabled: priceCap,
   }), [income, existing, homePrice, loan, rateN, yearsN, method, rateType, dsrLimitN, ltvLimitN, baseStressN, phase, priceCap])
 
-  const stressAddPct = baseStressN * (STRESS_PHASES.find(p => p.id === phase)?.ratio ?? 1) * ({ variable: 1, mixed: 0.6, periodic: 0.3, fixed: 0 }[rateType])
+  const stressAddPct = appliedStressRate(baseStressN, STRESS_PHASES.find(p => p.id === phase)?.ratio ?? 1, rateType)
 
   const dsrStatus = (v: number) => v <= dsrLimitN ? s.statusOk : v <= dsrLimitN + 5 ? s.statusWarn : s.statusOver
   const ltvStatus = r.ltv <= ltvLimitN ? s.statusOk : s.statusOver
@@ -136,7 +140,7 @@ export default function DsrClient() {
           { label: '여신금융협회 공시', href: 'https://www.crefia.or.kr' },
         ]}
       >
-        DSR 한도(40%)·LTV 한도·스트레스 가산금리는 정부 정책·규제지역·주택수·은행에 따라 수시로 바뀝니다. 본 계산은 입력값 기준 <strong>추정치</strong>이며, 실제 한도·금리는 반드시 해당 은행·금융위 발표를 확인하세요.
+        DSR 한도({DSR_LIMIT_PCT}%)·LTV 한도·스트레스 가산금리는 정부 정책·규제지역·주택수·은행에 따라 수시로 바뀝니다. 본 계산은 입력값 기준 <strong>추정치</strong>이며, 실제 한도·금리는 반드시 해당 은행·금융위 발표를 확인하세요.
       </Disclaimer>
 
       {/* 공통 입력 */}
@@ -214,7 +218,7 @@ export default function DsrClient() {
           <input type="checkbox" checked={priceCap} onChange={e => setPriceCap(e.target.checked)} style={{ marginTop: 3 }} />
           <span>
             수도권·규제지역 주택 구입 목적 주담대
-            <span className={s.fieldHint}> 주택가격별 한도 적용 (15억 이하 6억 · 25억 이하 4억 · 초과 2억)</span>
+            <span className={s.fieldHint}> 주택가격별 한도 적용 ({PRICE_CAP_TEXT})</span>
           </span>
         </label>
       </div>
@@ -249,21 +253,21 @@ export default function DsrClient() {
         <div className="ui-optsBody">
           <div className={`${s.inputGrid} ${s.regGrid}`}>
             <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="dsr-dsr">DSR 한도 <span className={s.fieldHint}>은행 40 / 2금융 50</span></label>
+              <label className={s.fieldLabel} htmlFor="dsr-dsr">DSR 한도 <span className={s.fieldHint}>은행 {pctNum(DSR_LIMIT_RATIO)} / 2금융 {pctNum(DSR_LIMIT_RATIO_NONBANK)}</span></label>
               <div className={s.inputRow}>
                 <input id="dsr-dsr" className={s.numInput} inputMode="decimal" value={dsrLimit} onChange={e => setDsrLimit(e.target.value)} />
                 <span className={s.unit}>%</span>
               </div>
             </div>
             <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="dsr-ltv">LTV 한도 <span className={s.fieldHint}>비규제 70 / 생애최초 80</span></label>
+              <label className={s.fieldLabel} htmlFor="dsr-ltv">LTV 한도 <span className={s.fieldHint}>비규제 {LTV_NON_REGULATED} / 생애최초 {LTV_FIRST_TIME_MAX}</span></label>
               <div className={s.inputRow}>
                 <input id="dsr-ltv" className={s.numInput} inputMode="decimal" value={ltvLimit} onChange={e => setLtvLimit(e.target.value)} />
                 <span className={s.unit}>%</span>
               </div>
             </div>
             <div className={s.field}>
-              <label className={s.fieldLabel} htmlFor="dsr-rate-2">기준 스트레스 금리 <span className={s.fieldHint}>하한 1.5 ~ 상한 3.0</span></label>
+              <label className={s.fieldLabel} htmlFor="dsr-rate-2">기준 스트레스 금리 <span className={s.fieldHint}>하한 {STRESS_RATE_FLOOR.toFixed(1)} ~ 상한 {STRESS_RATE_CEILING.toFixed(1)}</span></label>
               <div className={s.inputRow}>
                 <input id="dsr-rate-2" className={s.numInput} inputMode="decimal" value={baseStress} onChange={e => setBaseStress(e.target.value)} />
                 <span className={s.unit}>%p</span>
@@ -282,7 +286,7 @@ export default function DsrClient() {
           </div>
           <p className={s.note}>
             ⓘ 적용 스트레스 금리 = 기준({fmtPct(baseStressN)}%p) × 단계율({STRESS_PHASES.find(p => p.id === phase)?.ratio}) × 유형율({RATE_TYPE_LABEL[rateType]}) = <strong>+{fmtPct(stressAddPct)}%p</strong>.
-            기본값(DSR 40%·스트레스 1.50%p·3단계 100%)은 금융위 보도자료 기준 2026년 7월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
+            기본값(DSR {DSR_DEFAULTS.dsrLimitPct}%·스트레스 {DSR_DEFAULTS.baseStressPct.toFixed(2)}%p·3단계 {pctText(CURRENT_PHASE.ratio)})은 금융위 보도자료 기준 2026년 7월 확인값이며, 정책 변경 시 달라질 수 있어 직접 수정할 수 있습니다.
           </p>
         </div>
       </details>
