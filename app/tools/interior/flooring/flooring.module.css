@@ -249,7 +249,7 @@
   margin-top: 4px;
 }
 .flVinyl       { border-color: rgba(16,185,129,0.40); }
-.flLaminate    { border-color: var(--accent); }
+.flLaminate    { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .flEngineered  { border-color: rgba(161,98,7,0.40); }
 .flHardwood    { border-color: rgba(155,89,182,0.40); }
 .flDecoTile    { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
@@ -349,7 +349,7 @@
   margin-top: 2px;
 }
 .mParallel    { border-color: rgba(16,185,129,0.40); }
-.mDiagonal    { border-color: var(--accent); }
+.mDiagonal    { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .mHerringbone { border-color: rgba(234,88,12,0.40); }
 .mChevron     { border-color: rgba(220,38,38,0.40); }
 .mParallel.mActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
@@ -379,7 +379,7 @@
   .lossBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .lossSafe { border-color: rgba(16,185,129,0.40); }
-.lossStd  { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
 .lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
