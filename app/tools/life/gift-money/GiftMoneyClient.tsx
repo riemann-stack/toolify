@@ -42,7 +42,7 @@ export default function GiftMoneyClient() {
           onClick={() => setMode('funeral')}>부의금</button>
       </div>
 
-      {/* 관계 */}
+      {/* 관계·참석 — 카드 한 장, 구분선으로 나눔 (휴대폰에서 스크롤을 줄여 결과까지, 2026-12) */}
       <div className={s.card}>
         <span className={s.cardLabel}>{isWedding ? '결혼식 — 누구의 경사인가요?' : '장례 — 고인·상주와의 관계는?'}</span>
         <div className={s.selectWrap}>
@@ -54,36 +54,36 @@ export default function GiftMoneyClient() {
           </select>
           <span className={s.selectArrow} aria-hidden="true">▼</span>
         </div>
-      </div>
 
-      {/* 참석 여부 */}
-      <div className={s.card}>
-        <span className={s.cardLabel}>{isWedding ? '예식 참석 여부' : '조문(빈소 방문) 여부'}</span>
-        <div className={s.segment} role="group" aria-label="참석 여부">
-          <button type="button" aria-pressed={attend}
-            className={`${s.segBtn} ${attend ? s.segActive : ''}`}
-            style={attend ? { background: accent, color: '#fff', borderColor: accent } : undefined}
-            onClick={() => setAttend(true)}>{isWedding ? '참석 (식사)' : '직접 조문'}</button>
-          <button type="button" aria-pressed={!attend}
-            className={`${s.segBtn} ${!attend ? s.segActive : ''}`}
-            style={!attend ? { background: accent, color: '#fff', borderColor: accent } : undefined}
-            onClick={() => setAttend(false)}>{isWedding ? '불참 (마음만)' : '못 감 (마음만)'}</button>
-        </div>
-
-        {/* 동반 — 식대 가산이 추천액을 바꾸는 관계에서만 */}
-        {companionMatters && (
-          <div style={{ marginTop: 14 }}>
-            <span className={s.subLabel}>동반 인원 — 1인당 식대 약 {MEAL_COST}만원 가산</span>
-            <div className={s.segment} role="group" aria-label="동반 인원">
-              {COMPANIONS.map((c) => (
-                <button key={c.id} type="button" aria-pressed={compId === c.id}
-                  className={`${s.segBtn} ${compId === c.id ? s.segActive : ''}`}
-                  style={compId === c.id ? { background: accent, color: '#fff', borderColor: accent } : undefined}
-                  onClick={() => setCompId(c.id)}>{c.label}</button>
-              ))}
-            </div>
+        {/* 참석 여부 */}
+        <div className={s.sec}>
+          <span className={s.cardLabel}>{isWedding ? '예식 참석 여부' : '조문(빈소 방문) 여부'}</span>
+          <div className={s.segment} role="group" aria-label="참석 여부">
+            <button type="button" aria-pressed={attend}
+              className={`${s.segBtn} ${attend ? s.segActive : ''}`}
+              style={attend ? { background: accent, color: '#fff', borderColor: accent } : undefined}
+              onClick={() => setAttend(true)}>{isWedding ? '참석 (식사)' : '직접 조문'}</button>
+            <button type="button" aria-pressed={!attend}
+              className={`${s.segBtn} ${!attend ? s.segActive : ''}`}
+              style={!attend ? { background: accent, color: '#fff', borderColor: accent } : undefined}
+              onClick={() => setAttend(false)}>{isWedding ? '불참 (마음만)' : '못 감 (마음만)'}</button>
           </div>
-        )}
+
+          {/* 동반 — 식대 가산이 추천액을 바꾸는 관계에서만 */}
+          {companionMatters && (
+            <div style={{ marginTop: 14 }}>
+              <span className={s.subLabel}>동반 인원 — 1인당 식대 약 {MEAL_COST}만원 가산</span>
+              <div className={`${s.segment} ${s.segAuto}`} role="group" aria-label="동반 인원">
+                {COMPANIONS.map((c) => (
+                  <button key={c.id} type="button" aria-pressed={compId === c.id}
+                    className={`${s.segBtn} ${compId === c.id ? s.segActive : ''}`}
+                    style={compId === c.id ? { background: accent, color: '#fff', borderColor: accent } : undefined}
+                    onClick={() => setCompId(c.id)}>{c.label}</button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* 결과 */}

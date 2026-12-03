@@ -44,6 +44,8 @@
   margin-bottom: 14px;
 }
 .subLabel { display: block; font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+/* 카드 안 구역 — 구분선으로 나눔 (관계 / 참석) */
+.sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 
 /* ── 드롭다운 ── */
 .selectWrap { position: relative; }
@@ -96,11 +98,13 @@
   color: var(--muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  min-height: 42px;
+  min-height: 44px;
 }
 .segActive { color: #fff; }
 /* ≤400: '배우자와 (2인)'·'가족과 (3인)'이 15px에선 360~390px에서 두 줄로 꺾인다 → 14px·좌우 여백 2px(13px 때와 같은 줄바꿈) */
 @media (max-width: 400px) { .segBtn { font-size: 14px; padding: 10px 2px; } }
+/* 동반 인원 — 칸 폭을 글자에 맞춰 나눔(같은 폭이면 '배우자와 (2인)'이 360·402px에서 두 줄) */
+.segAuto .segBtn { flex: 1 1 auto; white-space: nowrap; }
 
 /* ── 히어로(결과) ── */
 .hero {
@@ -154,7 +158,8 @@
 }
 .mannerList strong { color: var(--text); }
 
-/* iOS zoom 방지 */
+/* iOS zoom 방지 · 휴대폰 카드 여백 줄임 */
 @media (max-width: 640px) {
   .select { font-size: 16px; min-height: 48px; }
+  .card { padding: 16px 14px; }
 }
