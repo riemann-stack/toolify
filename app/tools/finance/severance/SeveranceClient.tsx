@@ -773,13 +773,17 @@ function SeveranceBarChart({ pre, tax, net }: { pre: number; tax: number; net: n
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {items.map((it) => {
         const w = (it.value / maxVal) * 100
+        const barW = Math.max(w, 4)
+        /* 짧은 막대(세금 등)는 금액을 막대 오른쪽 바깥에 — 막대 안에 두면 앞부분이 잘려 '원'만 보였다 */
+        const inside = barW >= 35
+        const valueStyle = { fontSize: 14, fontWeight: 800, color: 'var(--text)', fontFamily: 'var(--font-sans)' } as const
         return (
           <div key={it.label} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: 10, alignItems: 'center' }}>
             <span style={{ fontSize: 14, color: 'var(--text)', fontWeight: 600 }}>{it.label}</span>
             <div style={{ height: 28, background: 'var(--bg3)', borderRadius: 5, overflow: 'hidden', position: 'relative' }}>
               <div style={{
                 height: '100%',
-                width: `${Math.max(w, 4)}%`,
+                width: `${barW}%`,
                 background: it.color,
                 borderRadius: 5,
                 display: 'flex',
@@ -787,8 +791,11 @@ function SeveranceBarChart({ pre, tax, net }: { pre: number; tax: number; net: n
                 justifyContent: 'flex-end',
                 padding: '0 8px',
               }}>
-                <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--text)', fontFamily: 'var(--font-sans)' }}>{fmtMan(it.value)}</span>
+                {inside && <span style={valueStyle}>{fmtMan(it.value)}</span>}
               </div>
+              {!inside && (
+                <span style={{ ...valueStyle, position: 'absolute', top: 0, bottom: 0, left: `calc(${barW}% + 6px)`, display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' }}>{fmtMan(it.value)}</span>
+              )}
             </div>
           </div>
         )

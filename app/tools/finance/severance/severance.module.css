@@ -251,7 +251,10 @@
 .rowActive { background: color-mix(in srgb, var(--cyan-600) 6%, transparent); }
 
 .tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.tableScroll table { min-width: 360px; }
+/* 최소 폭은 네 칸 표(퇴사일별 비교)만 — 두 칸 표(이름 · 금액)까지 360px로 두면 휴대폰 카드보다 넓어 금액 칸이 잘렸다 */
+.tableScroll .wideTable { min-width: 360px; }
+/* 이름 칸은 한 줄(긴 값은 값 칸 안에서 줄바꿈) — '┗ 상여금 (×3/12)'이 두 줄로 꺾이던 것 */
+.detailTable td:first-child { white-space: nowrap; }
 
 /* 마일스톤 */
 .milestoneGrid {
@@ -312,7 +315,9 @@
   padding: 14px 16px;
   font-size: 14px;
 }
-.warnCard strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+/* 제목(첫 굵은 글씨)만 한 줄 블록 — 문장 안 굵은 글씨까지 블록이 되어 '✓ / 미사용 연차 / 를 모두…'처럼 끊기던 것 */
+.warnCard > strong { display: block; color: var(--amber-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCard p strong { color: var(--text); }
 .warnCard p { margin: 0; color: var(--muted); line-height: 1.7; }
 
 .warnCardStrong {
@@ -323,7 +328,7 @@
   padding: 14px 16px;
   font-size: 15px;
 }
-.warnCardStrong strong { display: block; color: var(--pink-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCardStrong > strong { display: block; color: var(--pink-600); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCardStrong p { margin: 0; color: var(--text); line-height: 1.75; }
 
 /* 면책 */
