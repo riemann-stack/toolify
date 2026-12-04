@@ -169,10 +169,10 @@
   font-size: 13px; font-weight: 700;
   flex-shrink: 0;
 }
-.gradePerfect { background: rgba(16,185,129,0.18); color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.3); }
+.gradePerfect { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border: 1px solid rgba(16,185,129,0.3); }
 .gradeGood    { background: color-mix(in srgb, var(--accent) 10%, transparent);  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
-.gradeOkay    { background: rgba(234,88,12,0.1);  color: var(--orange-600); border: 1px solid rgba(234,88,12,0.3); }
-.gradeCaution { background: rgba(220,38,38,0.1); color: var(--red-600); border: 1px solid rgba(220,38,38,0.3); }
+.gradeOkay    { background: rgba(234,88,12,0.1);  color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border: 1px solid rgba(234,88,12,0.3); }
+.gradeCaution { background: rgba(220,38,38,0.1); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border: 1px solid rgba(220,38,38,0.3); }
 
 /* 양 환산 */
 .conversion {
@@ -220,7 +220,7 @@
   font-size: 14px; color: var(--muted); line-height: 1.6;
   margin-top: 8px;
 }
-.warningBox strong { color: var(--red-600); }
+.warningBox strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* 추가 재료 박스 */
 .combinedBox {

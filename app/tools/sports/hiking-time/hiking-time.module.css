@@ -122,10 +122,10 @@
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }
-.diff_초급   { background: rgba(16, 185, 129, 0.15); color: var(--emerald-600); }
+.diff_초급   { background: rgba(16, 185, 129, 0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .diff_중급   { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
-.diff_상급   { background: rgba(217, 119, 6, 0.15); color: var(--amber-600); }
-.diff_최상급 { background: rgba(220, 38, 38, 0.15); color: var(--red-600); }
+.diff_상급   { background: rgba(217, 119, 6, 0.15); color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
+.diff_최상급 { background: rgba(220, 38, 38, 0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 보정 선택 — 한 줄 버튼 격자 (계수는 구역 머리 오른쪽) ── */
 .optGrid { display: grid; gap: 6px; }
@@ -313,9 +313,9 @@
   font-weight: 700;
   margin: 0;
 }
-.safeMsg { background: rgba(16, 185, 129, 0.15); color: var(--emerald-600); }
-.riskyMsg { background: rgba(217, 119, 6, 0.15); color: var(--amber-600); }
-.dangerMsg { background: rgba(220, 38, 38, 0.18); color: var(--red-600); }
+.safeMsg { background: rgba(16, 185, 129, 0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.riskyMsg { background: rgba(217, 119, 6, 0.15); color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
+.dangerMsg { background: rgba(220, 38, 38, 0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 .resultBreakdown {
   display: flex;
@@ -615,7 +615,7 @@
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin: 0 0 8px;
 }
 .emergencyStep ol {
@@ -638,7 +638,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

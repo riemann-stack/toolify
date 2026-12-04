@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -45,10 +45,10 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveQuick  { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  color: var(--cyan-600); font-weight: 700; }
-.tabActivePace   { background: rgba(161,98,7,0.18);   color: var(--yellow-700); font-weight: 700; }
-.tabActiveDiff   { background: rgba(155,89,182,0.10);  color: var(--purple-600); font-weight: 700; }
-.tabActiveBiz    { background: rgba(16,185,129,0.18);  color: var(--emerald-600); font-weight: 700; }
+.tabActiveQuick  { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActivePace   { background: rgba(161,98,7,0.18);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveDiff   { background: rgba(155,89,182,0.10);  color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveBiz    { background: rgba(16,185,129,0.18);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -72,7 +72,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); }
 
 /* ── 입력 ── */
@@ -208,7 +208,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.3); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); border-color: var(--red-600); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); }
 }
 
 /* ─────── 시즌 프리셋 ─────── */
@@ -368,9 +368,9 @@
   font-family: var(--font-sans);
   margin-bottom: 6px;
 }
-.badgeUrgent  { background: rgba(220,38,38,0.15); color: var(--red-600); }
-.badgeSoon    { background: rgba(161,98,7,0.15);   color: var(--yellow-700); }
-.badgeOk      { background: rgba(16,185,129,0.15);  color: var(--emerald-600); }
+.badgeUrgent  { background: rgba(220,38,38,0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.badgeSoon    { background: rgba(161,98,7,0.15);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.badgeOk      { background: rgba(16,185,129,0.15);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .badgePast    { background: rgba(176,176,176,0.10); color: var(--muted); }
 
 .ddayMeta {
@@ -419,7 +419,7 @@
   justify-content: space-between;
   align-items: center;
 }
-.ddayPace strong { color: var(--yellow-700); font-family: var(--font-sans); }
+.ddayPace strong { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-family: var(--font-sans); }
 
 .empty {
   text-align: center;
@@ -575,7 +575,7 @@
 }@media (hover: hover) {
   .modeBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.modeActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.modeActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 
 /* ─────── 페이스 ─────── */
 .paceHero {
@@ -634,12 +634,12 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.paceVerdict strong { color: var(--emerald-600); }
+.paceVerdict strong { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .paceVerdictWarn {
   background: rgba(220,38,38,0.14);
   border-color: rgba(220,38,38,0.30);
 }
-.paceVerdictWarn strong { color: var(--red-600); }
+.paceVerdictWarn strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 .paceBars {
   display: flex;
@@ -694,7 +694,7 @@
 .paceGoalBtn small { display: block; font-size: 16px; margin-bottom: 2px; }@media (hover: hover) {
   .paceGoalBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.paceGoalActive { background: rgba(161,98,7,0.18); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
+.paceGoalActive { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
 
 /* ─────── 두 날짜 사이 ─────── */
 .diffHero {
@@ -861,7 +861,7 @@
   .backupBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .backupDanger { color: var(--red-600); border-color: rgba(220,38,38,0.3); }@media (hover: hover) {
-  .backupDanger:hover { background: rgba(220,38,38,0.18); border-color: var(--red-600); }
+  .backupDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); }
 }
 
 /* 주소로 연 D-day(?t=&d=) — 큰 카운트다운 카드 (2026-12) */

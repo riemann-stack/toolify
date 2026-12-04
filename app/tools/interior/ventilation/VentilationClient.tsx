@@ -264,7 +264,7 @@ export default function VentilationClient() {
             <div className={main.perPersonAirflow < 8 ? styles.warnBox : styles.infoBox}>
               <strong>인원 대비 1인당 환기량 {fmt(main.perPersonAirflow)}㎥/h</strong> — 권장 최소 외기 약 21.6㎥/h·인(학교보건법)보다 낮습니다.
               {main.perPersonAirflow < 8
-                ? <><br />인원 밀집으로 환기량이 크게 부족합니다 — 이 인원에는 약 <strong style={{ color: 'var(--red-600)' }}>{fmt(main.occupantBasedAirflow)}㎥/h</strong>(ACH 약 {main.occupantBasedAch}) 이상 또는 인원·체류 시간 축소를 권장합니다.</>
+                ? <><br />인원 밀집으로 환기량이 크게 부족합니다 — 이 인원에는 약 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{fmt(main.occupantBasedAirflow)}㎥/h</strong>(ACH 약 {main.occupantBasedAch}) 이상 또는 인원·체류 시간 축소를 권장합니다.</>
                 : <><br />장시간·다인 체류 시 목표 ACH를 높이거나 [CO₂·인원] 탭에서 농도를 확인하세요.</>}
             </div>
           )}
@@ -290,7 +290,7 @@ export default function VentilationClient() {
                 <RollingNumber value={fmt(cadr.minCadr)} />~<RollingNumber value={fmt(cadr.idealCadr)} /><span className={styles.heroNumUnit}>㎥/h</span>
               </div>
               <div className={styles.heroSub}>
-                한국 공기청정기 표시면적 ≈ <strong style={{ color: 'var(--cyan-600)' }}>{cadr.displayAreaApprox}㎡</strong> 제품 권장
+                한국 공기청정기 표시면적 ≈ <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{cadr.displayAreaApprox}㎡</strong> 제품 권장
                 <br /><span style={{ fontSize: 14 }}>(빠른 청정 4~5 ACH 기준 · 실사용 면적의 약 1.5배)</span>
               </div>
             </div>
@@ -349,7 +349,7 @@ export default function VentilationClient() {
                   : <>풍량이 0이라 공기가 교체되지 않습니다</>} · 목표 {targetAch.toFixed(1)} ACH 대비
               </div>
               <div className={styles.heroCategory}
-                style={{ background: `color-mix(in srgb, ${perf.efficiencyColor} 13%, transparent)`, color: perf.efficiencyColor, border: `1px solid color-mix(in srgb, ${perf.efficiencyColor} 40%, transparent)` }}>
+                style={{ background: `color-mix(in srgb, ${perf.efficiencyColor} 13%, transparent)`, color: `color-mix(in srgb, ${perf.efficiencyColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${perf.efficiencyColor} 40%, transparent)` }}>
                 {perf.efficiencyLabel}
               </div>
             </div>
@@ -362,7 +362,7 @@ export default function VentilationClient() {
           {!perf.isAdequate && perf.shortageAirflow > 0 && (
             <div className={styles.warnBox}>
               <strong>목표 ACH 대비 약 {Math.round((1 - perf.currentAch / targetAch) * 100)}% 부족</strong>
-              <br />추가 풍량 필요: <strong style={{ color: 'var(--red-600)' }}>약 {fmt(perf.shortageAirflow)} ㎥/h</strong>
+              <br />추가 풍량 필요: <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>약 {fmt(perf.shortageAirflow)} ㎥/h</strong>
               <br /><br />옵션 — ① 더 강한 환풍기·전열교환기 설치 / ② 창문 맞통풍 보조 (탭 4) / ③ 인원·체류 시간 줄이기.
               <br /><span style={{ fontSize: 14 }}>※ 공기청정기는 미세먼지만 줄일 뿐 외기 도입(환기)을 대체하지 못해 환기 부족 해소에는 쓸 수 없습니다.</span>
             </div>
@@ -473,7 +473,7 @@ export default function VentilationClient() {
               ))}
             </div>
             <div className={styles.infoBox} style={{ marginTop: 10, background: `color-mix(in srgb, ${dust.color} 6%, transparent)`, borderColor: `color-mix(in srgb, ${dust.color} 31%, transparent)` }}>
-              <strong style={{ color: dust.color }}>{dust.name}</strong> — {dust.recommendation}
+              <strong style={{ color: `color-mix(in srgb, ${dust.color} 75%, var(--text))` }}>{dust.name}</strong> — {dust.recommendation}
             </div>
           </div>
         </>
@@ -537,7 +537,7 @@ export default function VentilationClient() {
                     )}
                   </div>
                   <div className={styles.heroCategory}
-                    style={{ background: `color-mix(in srgb, ${co2.riskLevel.color} 13%, transparent)`, color: co2.riskLevel.color, border: `1px solid color-mix(in srgb, ${co2.riskLevel.color} 40%, transparent)` }}>
+                    style={{ background: `color-mix(in srgb, ${co2.riskLevel.color} 13%, transparent)`, color: `color-mix(in srgb, ${co2.riskLevel.color} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${co2.riskLevel.color} 40%, transparent)` }}>
                     {co2.riskLevel.label} · {co2.riskLevel.desc}
                   </div>
                 </div>
@@ -558,12 +558,12 @@ export default function VentilationClient() {
                       <div key={t.level}
                         className={`${styles.co2Row} ${isCurrent ? styles.co2RowActive : ''}`}
                         style={{ borderLeftColor: t.color, ...(isCurrent ? { borderTopColor: t.color, borderRightColor: t.color, borderBottomColor: t.color, background: `color-mix(in srgb, ${t.color} 8%, transparent)` } : {}) }}>
-                        <span className={styles.co2Range} style={{ color: t.color }}>
+                        <span className={styles.co2Range} style={{ color: `color-mix(in srgb, ${t.color} 75%, var(--text))` }}>
                           {prevMax === 400 ? '~' + t.max : `${prevMax}~${t.max}`}
                           <small style={{ display: 'block', color: 'var(--muted)', fontSize: 13 }}>ppm</small>
                         </span>
                         <span className={styles.co2Label}>
-                          <strong style={{ color: t.color }}>{t.label}</strong>
+                          <strong style={{ color: `color-mix(in srgb, ${t.color} 75%, var(--text))` }}>{t.label}</strong>
                           <small>{t.desc.replace(/\(.*?\)/, '').trim()}</small>
                         </span>
                       </div>
@@ -581,7 +581,7 @@ export default function VentilationClient() {
                     : '1~2시간마다 짧은 환기로 충분합니다.'
                 return (
                   <div className={styles.infoBox}>
-                    <strong>환기 권장 주기</strong> — 무환기 상태에서 1,000 ppm 도달까지 약 <strong style={{ color: 'var(--cyan-600)' }}>{m}분</strong>. {advice}
+                    <strong>환기 권장 주기</strong> — 무환기 상태에서 1,000 ppm 도달까지 약 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{m}분</strong>. {advice}
                   </div>
                 )
               })()}

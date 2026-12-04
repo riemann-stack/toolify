@@ -709,7 +709,7 @@ export default function PomodoroClient() {
                   onClick={() => setDailyGoal(n)}
                   style={{
                     background: dailyGoal === n ? 'var(--accent)' : 'var(--bg3)',
-                    color: dailyGoal === n ? '#0D0D0D' : 'var(--muted)',
+                    color: dailyGoal === n ? 'var(--gray-0)' : 'var(--muted)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius-s)', padding: '8px 14px', fontSize: 15, fontWeight: 600,
                     cursor: 'pointer', fontFamily: 'var(--font-sans)',

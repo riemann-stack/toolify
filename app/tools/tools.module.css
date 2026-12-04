@@ -55,7 +55,7 @@
 
 .group { margin-top: 20px; }
 .groupH { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--muted-strong); }
-.groupH small { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.groupH small { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .toolGrid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .toolCard { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--border); transition: border-color .15s, box-shadow .15s; }
@@ -64,7 +64,7 @@
 .toolInfo { flex: 1; min-width: 0; }
 .toolName { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--text); }
 .toolDesc { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toolCat { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--c-ink); }
+.toolCat { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .toolCat::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .toolCard > svg { flex-shrink: 0; color: var(--gray-400); }
 

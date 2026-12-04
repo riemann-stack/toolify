@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -44,11 +44,11 @@
 .tabActive { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
 
 /* 탭별 색조 */
-.tabActiveA11y     { background: rgba(220,38,38,0.18);  color: var(--red-600); font-weight: 700; }
-.tabActivePalette  { background: rgba(155,89,182,0.12);   color: #9333EA; font-weight: 700; }
-.tabActiveCss      { background: rgba(161,98,7,0.18);    color: #A16207; font-weight: 700; }
-.tabActiveGradient { background: rgba(8,145,178,0.18);   color: var(--cyan-600); font-weight: 700; }
-.tabActiveExtract  { background: rgba(16,185,129,0.18);   color: var(--emerald-600); font-weight: 700; }
+.tabActiveA11y     { background: rgba(220,38,38,0.18);  color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
+.tabActivePalette  { background: rgba(155,89,182,0.12);   color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveCss      { background: color-mix(in srgb, var(--yellow-700) 18%, transparent); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveGradient { background: rgba(8,145,178,0.18);   color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveExtract  { background: rgba(16,185,129,0.18);   color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -72,7 +72,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: var(--font-sans); letter-spacing: 0.04em; font-weight: 600; }
 
 /* ── 큰 색상 미리보기 ── */
@@ -492,8 +492,8 @@
 }
 .gradeName  { color: var(--text); font-family: var(--font-sans); }
 .gradeReq   { color: var(--muted); font-family: var(--font-sans); font-weight: 700; text-align: right; }
-.gradePass  { background: rgba(16,185,129,0.18); color: var(--emerald-600); padding: 3px 9px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
-.gradeFailChip { background: rgba(220,38,38,0.18); color: var(--red-600); padding: 3px 9px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
+.gradePass  { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); padding: 3px 9px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
+.gradeFailChip { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); padding: 3px 9px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; text-align: center; letter-spacing: 0.04em; }
 
 .suggestRow {
   display: grid;
@@ -588,7 +588,7 @@
 }
 .paletteTypeBtn small { display: block; font-size: 18px; margin-bottom: 2px; }
 .ptLabel { white-space: nowrap; }
-.ptHint { font-size: 13px; opacity: 0.7; white-space: nowrap; }
+.ptHint { font-size: 13px; white-space: nowrap; }
 .paletteTypeActive { background: rgba(155,89,182,0.10); color: #9333EA; border-color: #9B59B6; font-weight: 700; }
 
 .paletteResult {
@@ -843,7 +843,7 @@
   position: relative; min-width: 40px; min-height: 40px; /* 누를 칸 44px(::after) */
   background: rgba(220,38,38,0.18);
   border: 1px solid rgba(220,38,38,0.40);
-  color: var(--red-600);
+  color: color-mix(in srgb, var(--red-600) 75%, var(--text));
   border-radius: 6px;
   padding: 4px 8px;
   font-size: 13px;
@@ -860,7 +860,7 @@
   border-radius: 10px;
   padding: 9px;
   font-size: 14px;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   font-family: var(--font-sans);
   cursor: pointer;
   width: 100%;
@@ -885,7 +885,7 @@
 }@media (hover: hover) {
   .gradTypeBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.gradTypeActive { background: rgba(8,145,178,0.18); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
+.gradTypeActive { background: rgba(8,145,178,0.18); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
 
 .gradAngleRow {
   display: grid;

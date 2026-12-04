@@ -439,7 +439,7 @@ export default function DrakeEquationClient({ radioRangeLy }: { radioRangeLy: nu
                   <div className={styles.distItemLabel}>인류 전파권 ({radioRangeLy}광년) 내</div>
                   <div className={styles.distItemValue} style={{
                     color: distance.rangeLabel === 'high' ? 'var(--success)'
-                      : distance.rangeLabel === 'medium' ? 'var(--warning)' : 'var(--orange-600)',
+                      : distance.rangeLabel === 'medium' ? 'var(--warning)' : 'color-mix(in srgb, var(--orange-600) 75%, var(--text))',
                   }}>
                     {distance.potentialContactsInRange < 0.001
                       ? distance.potentialContactsInRange.toExponential(2)

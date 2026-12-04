@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -71,7 +71,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -269,12 +268,12 @@
 .spStudio    { border-color: rgba(16,185,129,0.40); }
 .spLiving.spActive    { background: var(--accent-dim);      color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 .spBedroom.spActive,
-.spSmallRoom.spActive { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
-.spKitchen.spActive   { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
-.spOffice.spActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
+.spSmallRoom.spActive { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); font-weight: 700; }
+.spKitchen.spActive   { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); font-weight: 700; }
+.spOffice.spActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
 .spWorkplace.spActive,
-.spShop.spActive      { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
-.spStudio.spActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.spShop.spActive      { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
+.spStudio.spActive    { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 
 /* ── 향 4개 ── */
 .directionGrid {
@@ -296,7 +295,7 @@
   transition: all 0.15s;
   text-align: center;
 }
-.dirBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
+.dirBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; }@media (hover: hover) {
   .dirBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .dirSouth     { border-color: rgba(161,98,7,0.40); }
@@ -328,7 +327,7 @@
   transition: all 0.15s;
   text-align: center;
 }
-.floorBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
+.floorBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; }@media (hover: hover) {
   .floorBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .flLow      { border-color: rgba(16,185,129,0.40); }
@@ -336,11 +335,11 @@
 .flHigh     { border-color: rgba(234,88,12,0.40); }
 .flTop      { border-color: rgba(220,38,38,0.40); }
 .flBasement { border-color: rgba(155,89,182,0.40); }
-.flLow.flActive      { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.flLow.flActive      { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .flMid.flActive      { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.flHigh.flActive     { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
-.flTop.flActive      { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
-.flBasement.flActive { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
+.flHigh.flActive     { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
+.flTop.flActive      { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); font-weight: 700; }
+.flBasement.flActive { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); font-weight: 700; }
 
 /* ── 단열 ── */
 .insulationGrid {
@@ -365,7 +364,7 @@
   transition: all 0.15s;
   text-align: center;
 }
-.insBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
+.insBtn small { font-family: var(--font-sans); font-weight: 800; font-size: 13px; margin-top: 2px; }@media (hover: hover) {
   .insBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .insNew      { border-color: rgba(16,185,129,0.40); }
@@ -373,10 +372,10 @@
 .insOld      { border-color: rgba(234,88,12,0.40); }
 .insExpanded { border-color: rgba(220,38,38,0.40); }
 .insGlass    { border-color: rgba(255,70,70,0.40); }
-.insNew.insActive      { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.insNew.insActive      { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .insNormal.insActive   { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.insOld.insActive      { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
-.insExpanded.insActive { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
+.insOld.insActive      { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
+.insExpanded.insActive { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); font-weight: 700; }
 .insGlass.insActive    { background: rgba(255,70,70,0.15);  color: #FF4646; border-color: #FF4646; font-weight: 700; }
 
 /* ── 인원 슬라이더·발열 가전 ── */
@@ -439,7 +438,7 @@
   transition: all 0.15s;
   text-align: center;
 }
-.applianceBtn small { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 13px; margin-top: 2px; opacity: 0.85; }@media (hover: hover) {
+.applianceBtn small { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 13px; margin-top: 2px; }@media (hover: hover) {
   .applianceBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
 .applianceActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
@@ -494,7 +493,6 @@
 }
 .optConservative {
   border-color: rgba(15,23,42,0.08);
-  opacity: 0.85;
 }
 .optRecommended {
   border-color: var(--accent);

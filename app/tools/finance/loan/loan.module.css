@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -35,7 +35,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 탭 */
 .tabs {
@@ -63,11 +63,11 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive         { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActivePrepay   { background: rgba(161,98,7,0.18); color: var(--yellow-700); font-weight: 700; }
-.tabActiveRefi     { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); font-weight: 700; }
-.tabActiveRate     { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActiveReverse  { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
-.tabActiveCompare  { background: rgba(225,29,72,0.18); color: #E11D48; font-weight: 700; }
+.tabActivePrepay   { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveRefi     { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveRate     { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveReverse  { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveCompare  { background: color-mix(in srgb, var(--pink-600) 18%, transparent); color: color-mix(in srgb, var(--pink-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {
@@ -89,7 +89,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 
 .threeCol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -357,8 +357,8 @@
   color: var(--muted);
   font-weight: 700;
 }
-.scheduleRow span:nth-child(3) { color: var(--orange-600); }      /* 이자 */
-.scheduleRow span:nth-child(5) { color: var(--cyan-600); }      /* 잔액 */
+.scheduleRow span:nth-child(3) { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }      /* 이자 */
+.scheduleRow span:nth-child(5) { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }      /* 잔액 */
 
 /* 마일스톤 (12·24·36·60개월) 강조 */
 .scheduleRowMilestone {

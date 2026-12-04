@@ -10,7 +10,7 @@ import {
   rgbToLab, rgbToOklch, parseColorInput,
   formatHex, formatHexa, formatRgb, formatRgba, formatHsl, formatHsla,
   formatHsv, formatCmyk, formatHwb, formatLab, formatOklch,
-  contrastRatio, wcagGrade, suggestPassingColor, fmtRatio,
+  contrastRatio, wcagGrade, suggestPassingColor, fmtRatio, readableTextOn,
   simulateColorblind, type ColorblindType,
   complementary, analogous, triadic, tetradic, splitComplement,
   monochromatic, shades, tailwindScale, lerpRgb, gradientSteps,
@@ -296,7 +296,7 @@ function ConvertTab(p: ConvertTabProps) {
 
   // 미리보기 텍스트 색상 (배경 명도에 따라)
   const previewTextColor = useMemo(() => {
-    return (0.299 * p.rgb.r + 0.587 * p.rgb.g + 0.114 * p.rgb.b) / 255 > 0.5 ? '#000' : '#FFF'
+    return readableTextOn(p.rgb)
   }, [p.rgb])
 
   return (
@@ -599,7 +599,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
               <div key={mode.type} className={styles.cbCard}>
                 <div className={styles.cbCardLabel}>
                   <span>{mode.label}</span>
-                  <span style={{ opacity: 0.7, fontWeight: 400 }}>{mode.hint}</span>
+                  <span style={{ fontWeight: 400 }}>{mode.hint}</span>
                 </div>
                 <div className={styles.cbPreview}
                   style={{ background: rgbToHex(cbBg), color: rgbToHex(cbText) }}>
@@ -756,7 +756,7 @@ function PaletteTab({ hex, setHex, copiedKey, copy }: PaletteTabProps) {
           </label>
           <div className={styles.tailwindRow}>
             {tailwindResult.map(s => {
-              const txtColor = (0.299 * s.rgb.r + 0.587 * s.rgb.g + 0.114 * s.rgb.b) / 255 > 0.5 ? '#000' : '#FFF'
+              const txtColor = readableTextOn(s.rgb)
               return (
                 <button key={s.shade} className={styles.tailwindSwatch}
                   style={{ background: s.hex, color: txtColor }}
@@ -776,7 +776,7 @@ function PaletteTab({ hex, setHex, copiedKey, copy }: PaletteTabProps) {
             {palette.map((h, i) => {
               const rgb = hslToRgb(h)
               const hex = rgbToHex(rgb)
-              const txtColor = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255 > 0.5 ? '#000' : '#FFF'
+              const txtColor = readableTextOn(rgb)
               return (
                 <button key={i}
                   className={styles.paletteSwatch}
@@ -1173,7 +1173,7 @@ background: conic-gradient(from 0deg, ${stopStr});`
         <div className={styles.gradStepsRow}>
           {steps10.map((rgb, i) => {
             const hex = rgbToHex(rgb)
-            const txtColor = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255 > 0.5 ? '#000' : '#FFF'
+            const txtColor = readableTextOn(rgb)
             return (
               <button key={i} className={styles.gradStep}
                 style={{ background: hex, color: txtColor }}
@@ -1376,7 +1376,7 @@ function ExtractTab({ copiedKey, copy }: { copiedKey: string | null; copy: (k: s
                 </label>
                 <div className={styles.extractedRow}>
                   {extracted.map((c, i) => {
-                    const txtColor = (0.299 * c.rgb.r + 0.587 * c.rgb.g + 0.114 * c.rgb.b) / 255 > 0.5 ? '#000' : '#FFF'
+                    const txtColor = readableTextOn(c.rgb)
                     return (
                       <button key={i} className={styles.extractedCard}
                         style={{ background: c.hex, color: txtColor }}

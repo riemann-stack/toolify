@@ -1089,7 +1089,7 @@ export default function IntervalTrainingClient() {
                 <li>후반 페이스 유지력</li>
               </ul>
               <p style={{ marginTop: 10, color: 'var(--text)', fontWeight: 600 }}>
-                야소 800은 <strong style={{ color: 'var(--orange-600)' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
+                야소 800은 <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
               </p>
             </div>
           </div>
@@ -1298,7 +1298,7 @@ export default function IntervalTrainingClient() {
                             {totalKm.toFixed(1)}km
                           </td>
                           <td style={{ textAlign: 'center' }}>
-                            <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
+                            <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: `color-mix(in srgb, ${phaseColor} 75%, var(--text))`, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
                               {w.label}
                             </span>
                           </td>
@@ -1330,7 +1330,7 @@ export default function IntervalTrainingClient() {
                   <div key={w.week} className={s.weekCard} style={{ borderLeftColor: phaseColor }}>
                     <div className={s.weekCardHead}>
                       <span className={s.weekCardNum}>{w.week}주차</span>
-                      <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: phaseColor, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
+                      <span className={s.phaseBadge} style={{ background: `color-mix(in srgb, ${phaseColor} 13%, transparent)`, color: `color-mix(in srgb, ${phaseColor} 75%, var(--text))`, borderColor: `color-mix(in srgb, ${phaseColor} 33%, transparent)` }}>
                         {w.label}
                       </span>
                     </div>

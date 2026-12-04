@@ -517,7 +517,7 @@
 }
 .patternWarn {
   font-size: 13px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin: 0;
   line-height: 1.5;
   background: rgba(255, 138, 62, 0.06);
@@ -603,7 +603,7 @@
 }
 .warnTitle {
   font-size: 15px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   font-weight: 700;
   margin: 0 0 10px;
 }

@@ -377,7 +377,7 @@
   border-left: 2px solid var(--amber-600);
   border-radius: 4px;
   font-size: 13px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   line-height: 1.6;
   font-family: var(--font-sans);
 }
@@ -424,7 +424,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

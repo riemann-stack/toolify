@@ -549,8 +549,8 @@ function EquivTab() {
         </div>
         <div className={styles.riskCard}>
           <div className={styles.riskHead}>
-            <span className={styles.riskLabel} style={{ color: risk.color }}>{risk.label}</span>
-            <span className={styles.riskPct} style={{ color: risk.color }}>{risk.pct}%</span>
+            <span className={styles.riskLabel} style={{ color: `color-mix(in srgb, ${risk.color} 75%, var(--text))` }}>{risk.label}</span>
+            <span className={styles.riskPct} style={{ color: `color-mix(in srgb, ${risk.color} 75%, var(--text))` }}>{risk.pct}%</span>
           </div>
           <div className={styles.riskBar}>
             <div className={styles.riskFill} style={{ width: `${Math.min(100, risk.pct)}%`, background: risk.color }} />
@@ -727,8 +727,8 @@ function PartyTab() {
             </div>
             <div className={styles.riskCard}>
               <div className={styles.riskHead}>
-                <span className={styles.riskLabel} style={{ color: risk.color }}>{risk.label}</span>
-                <span className={styles.riskPct} style={{ color: risk.color }}>{risk.pct}%</span>
+                <span className={styles.riskLabel} style={{ color: `color-mix(in srgb, ${risk.color} 75%, var(--text))` }}>{risk.label}</span>
+                <span className={styles.riskPct} style={{ color: `color-mix(in srgb, ${risk.color} 75%, var(--text))` }}>{risk.pct}%</span>
               </div>
               <div className={styles.riskBar}>
                 <div className={styles.riskFill} style={{ width: `${Math.min(100, risk.pct)}%`, background: risk.color }} />

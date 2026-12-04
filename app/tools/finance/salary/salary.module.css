@@ -26,7 +26,7 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive         { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveReverse  { background: rgba(161,98,7,0.18); color: var(--yellow-700); font-weight: 700; }
+.tabActiveReverse  { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -48,7 +48,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
@@ -259,12 +259,12 @@
   border-color: color-mix(in srgb, var(--cyan-600) 30%, transparent);
   font-weight: 600;
 }
-.deductionRowSection span:not(:first-child) { color: var(--cyan-600); }
+.deductionRowSection span:not(:first-child) { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .deductionRowTax {
   background: rgba(234,88,12,0.14);
   border-color: rgba(234,88,12,0.30);
 }
-.deductionRowTax span:not(:first-child) { color: var(--orange-600); }
+.deductionRowTax span:not(:first-child) { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 .deductionRowTotal {
   background: var(--accent-dim);
   border-color: var(--accent);
@@ -465,7 +465,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);

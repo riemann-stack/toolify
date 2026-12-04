@@ -206,7 +206,7 @@ export default function GolfCostPage() {
             </div>
 
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--yellow-700) 25%, transparent)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
-              <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--yellow-700)', marginBottom: '8px' }}>예시 3 — 회원제 비회원 동반 (4인)</p>
+              <p style={{ fontSize: '13px', fontWeight: 700, color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))', marginBottom: '8px' }}>예시 3 — 회원제 비회원 동반 (4인)</p>
               <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '10px', lineHeight: 1.7 }}>
                 그린피 25만(인당) · 카트비 10만(팀) · 캐디피 14만(팀) + 팁 6만 · 식사 2만 · 자차
               </p>
@@ -216,7 +216,7 @@ export default function GolfCostPage() {
                 캐디피 14만 + 팁 6만 = 20만<br/>
                 식사 2만 × 4 = 8만<br/>
                 교통비 8만 (자차 카풀)<br/>
-                <span style={{ color: 'var(--yellow-700)' }}>팀 합계 = 146만</span> → <strong style={{ color: 'var(--accent-ink)' }}>1인당 약 36.5만원</strong>
+                <span style={{ color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))' }}>팀 합계 = 146만</span> → <strong style={{ color: 'var(--accent-ink)' }}>1인당 약 36.5만원</strong>
               </div>
               <p style={{ fontSize: '13px', color: 'var(--muted)' }}>→ 회원이 동반해 회원·동반자 그린피 할인을 받으면 그린피 차액만큼 1인 비용이 줄어듭니다.</p>
             </div>

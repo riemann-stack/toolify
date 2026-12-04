@@ -18,7 +18,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--purple-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -49,7 +49,7 @@
 }
 .tabActive {
   background: rgba(13,148,136,0.10);
-  color: var(--teal-700);
+  color: color-mix(in srgb, var(--teal-700) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -85,7 +85,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -198,7 +197,7 @@
 }@media (hover: hover) {
   .quickBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.quickActive { background: rgba(13,148,136,0.10); color: var(--teal-700); border-color: var(--teal-600); font-weight: 700; }
+.quickActive { background: rgba(13,148,136,0.10); color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); border-color: var(--teal-600); font-weight: 700; }
 
 /* ── 거리 프리셋 ── */
 /* 프리셋 — 이름·값 한 줄 버튼. 칸 폭(140px+)에 맞춰 휴대폰 2열 · 레일 옆 3열 · 넓은 화면 4열 */
@@ -233,7 +232,7 @@
 .distPresetBtn::after { content: ''; position: absolute; inset: -2px 0; }@media (hover: hover) {
   .distPresetBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.distPresetActive { background: rgba(13,148,136,0.10); color: var(--teal-700); border-color: var(--teal-600); font-weight: 700; }
+.distPresetActive { background: rgba(13,148,136,0.10); color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); border-color: var(--teal-600); font-weight: 700; }
 .distPresetEmoji { font-size: 18px; display: block; margin-bottom: 2px; }
 .distPresetMeta { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 700; }
 
@@ -346,11 +345,11 @@
 .compareTable .currentRow td {
   background: rgba(13,148,136,0.10);
 }
-.compareTable .currentRow td:first-child { color: var(--teal-700); }
+.compareTable .currentRow td:first-child { color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); }
 .compareTable .machSpeed td {
   background: rgba(13,148,136,0.10);
 }
-.compareTable .machSpeed td:first-child { color: var(--teal-700); font-family: var(--font-sans); font-weight: 800; }
+.compareTable .machSpeed td:first-child { color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 .compareTable .superSonic td { background: rgba(220,38,38,0.10); }
 .compareTable .superSonic td:first-child { color: #B91C1C; }
 
@@ -412,11 +411,11 @@
   color: var(--text);
   line-height: 1.85;
 }
-.funFactCard strong { color: var(--purple-600); font-family: var(--font-sans); font-weight: 800; }
+.funFactCard strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 .funFactCard .funFactTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-size: 15px;
   margin-bottom: 8px;
   letter-spacing: -0.3px;
@@ -471,7 +470,7 @@
 }@media (hover: hover) {
   .modeBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.modeActive { background: rgba(13,148,136,0.10); color: var(--teal-700); border-color: var(--teal-600); font-weight: 700; }
+.modeActive { background: rgba(13,148,136,0.10); color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); border-color: var(--teal-600); font-weight: 700; }
 
 /* ── 에코 인식 등급 ── */
 .echoLevels {
@@ -592,4 +591,4 @@
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--teal-600); color: var(--teal-700); }
 }
-.copied { background: rgba(13,148,136,0.10); color: var(--teal-700); border-color: var(--teal-600); font-weight: 700; }
+.copied { background: rgba(13,148,136,0.10); color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); border-color: var(--teal-600); font-weight: 700; }

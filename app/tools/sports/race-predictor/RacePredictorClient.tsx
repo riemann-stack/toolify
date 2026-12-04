@@ -406,7 +406,7 @@ export default function RacePredictorClient() {
                 <div className={styles.predHead}>
                   <p className={styles.predHeadLabel}>예상 기록 <span className={styles.labelSub}>(3공식 평균 · 평시)</span></p>
                   <span className={styles.vdotStrip}>
-                    VDOT <strong style={{ color: level.color }}>{vdot.toFixed(1)}</strong>
+                    VDOT <strong style={{ color: `color-mix(in srgb, ${level.color} 75%, var(--text))` }}>{vdot.toFixed(1)}</strong>
                     <span className={styles.vdotStripTag} style={{ background: `color-mix(in srgb, ${level.color} 13%, transparent)`, color: `color-mix(in srgb, ${level.color} 75%, var(--text))` }}>{level.tag}</span>
                   </span>
                 </div>
@@ -812,9 +812,9 @@ export default function RacePredictorClient() {
                   const pace = paceFromVdot(vdot, z.intensity)
                   return (
                     <div key={z.key} className={styles.zoneSimpleItem} style={{ borderColor: `color-mix(in srgb, ${z.color} 33%, transparent)` }}>
-                      <span className={styles.zoneKey} style={{ background: z.color, color: '#0B0B0B' }}>{z.key}</span>
+                      <span className={styles.zoneKey} style={{ background: z.color, color: 'var(--gray-0)' }}>{z.key}</span>
                       <span className={styles.zoneName}>{z.name}</span>
-                      <span className={styles.zoneSimplePace} style={{ color: z.color }}>{fmtPace(pace)}/km</span>
+                      <span className={styles.zoneSimplePace} style={{ color: `color-mix(in srgb, ${z.color} 75%, var(--text))` }}>{fmtPace(pace)}/km</span>
                       <span className={styles.zoneSimpleDesc}>{z.desc}</span>
                     </div>
                   )

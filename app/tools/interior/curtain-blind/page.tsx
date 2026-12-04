@@ -226,7 +226,7 @@ export default function CurtainBlindPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '12px 16px' }}>
                 <div>
-                  <p style={{ fontSize: 13, color: s.c, fontWeight: 700, marginBottom: 4 }}>{s.t}</p>
+                  <p style={{ fontSize: 13, color: `color-mix(in srgb, ${s.c} 75%, var(--text))`, fontWeight: 700, marginBottom: 4 }}>{s.t}</p>
                   <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>{s.d}</p>
                 </div>
               </div>
@@ -248,7 +248,7 @@ export default function CurtainBlindPage() {
               { t: '창문틀 밖 (아웃사이드)', c: 'var(--orange-600)', d: '빛 차단 효과 우수. 작은 창을 크게 보이게 함. 시각적 임팩트 큼.' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 13, color: s.c, fontWeight: 700, marginBottom: 6 }}>{s.t}</p>
+                <p style={{ fontSize: 13, color: `color-mix(in srgb, ${s.c} 75%, var(--text))`, fontWeight: 700, marginBottom: 6 }}>{s.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.75 }}>{s.d}</p>
               </div>
             ))}
@@ -283,7 +283,7 @@ export default function CurtainBlindPage() {
               { t: '로만쉐이드', c: 'var(--amethyst)',       d: '커튼 분위기 + 블라인드 기능, 침실·소형 창문' },
             ].map((s, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: `3px solid ${s.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-                <p style={{ fontSize: 14, color: s.c, fontWeight: 700, marginBottom: 4 }}>{s.t}</p>
+                <p style={{ fontSize: 14, color: `color-mix(in srgb, ${s.c} 75%, var(--text))`, fontWeight: 700, marginBottom: 4 }}>{s.t}</p>
                 <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>{s.d}</p>
               </div>
             ))}

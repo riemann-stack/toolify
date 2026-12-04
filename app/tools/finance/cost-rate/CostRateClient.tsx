@@ -840,8 +840,8 @@ export default function CostRateClient() {
                   영업일 <strong>{businessDays}일</strong> 기준 → 일 평균 <strong>{monthlyMenuStats.breakEvenDaily}개</strong> 이상 판매 필요.<br />
                   현재 일 평균 주문 <strong>{monthlyMenuStats.dailyOrders}개</strong> →{' '}
                   {monthlyMenuStats.dailyOrders >= monthlyMenuStats.breakEvenDaily
-                    ? <span style={{ color: 'var(--emerald-600)' }}>✓ 손익분기 통과</span>
-                    : <span style={{ color: 'var(--red-600)' }}>✕ 손익분기까지 일 {monthlyMenuStats.breakEvenDaily - monthlyMenuStats.dailyOrders}개 부족</span>}
+                    ? <span style={{ color: 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' }}>✓ 손익분기 통과</span>
+                    : <span style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>✕ 손익분기까지 일 {monthlyMenuStats.breakEvenDaily - monthlyMenuStats.dailyOrders}개 부족</span>}
                 </p>
               </>
             ) : (

@@ -22,7 +22,7 @@
   color: var(--text);
   line-height: 1.75;
 }
-.notice strong { color: var(--cyan-600); }
+.notice strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 날짜·시각 덩어리 — 덩어리 사이에서만 줄을 바꾼다('12:13:' · '20 (KST)'처럼 시각 중간이 꺾이던 것) */
 .nb { white-space: nowrap; }

@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 모드 토글 (간단/상세) ── */
 .modeToggle {
@@ -68,7 +68,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 
 .subLabel {
@@ -581,7 +580,7 @@
   line-height: 1.8;
   margin-top: 12px;
 }
-.leverageNote strong { color: var(--cyan-600); }
+.leverageNote strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 월 환산 라인 ── */
 .monthlyLine {

@@ -586,7 +586,7 @@ export default function TravelBudgetClient() {
                     const total = sty.hotel + sty.food + sty.transport
                     return (
                       <div key={st.id} className={s.cityCardStyle}>
-                        <span className={s.cityCardStyleLabel} style={{ color: st.color }}>{st.label}</span>
+                        <span className={s.cityCardStyleLabel} style={{ color: `color-mix(in srgb, ${st.color} 75%, var(--text))` }}>{st.label}</span>
                         <span className={s.cityCardStyleVal}>{total}만원/일</span>
                         <span className={s.cityCardStyleBreak}>
 {sty.hotel}{sty.food}{sty.transport}
@@ -656,7 +656,7 @@ export default function TravelBudgetClient() {
                       <div className={s.diagBarRow}>
                         <span className={s.diagBarLabel}>평균</span>
                         <div className={s.diagBarTrack}>
-                          <div className={s.diagBarFill} style={{ width: `${avgW}%`, background: 'rgba(232, 151, 87, 0.5)' }}>
+                          <div className={`${s.diagBarFill} ${s.diagBarFillAvg}`} style={{ width: `${avgW}%`, background: 'rgba(232, 151, 87, 0.5)' }}>
                             <span>{fmtMan(d.avg)}</span>
                           </div>
                         </div>

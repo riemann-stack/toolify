@@ -6,11 +6,11 @@
 .cbCol:hover h3 { color: var(--accent-ink); }
 .cbTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cbTop > span:last-child { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; text-align: right; }
-.cbPick { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--accent-soft); font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+.cbPick { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--accent-soft); font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent-ink); }
 .cbCol h3 { margin-top: 14px; font-size: 17px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--text); }
 .cbCol ol { list-style: none; counter-reset: st; display: grid; gap: 8px; flex: 1; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .cbCol li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--text-body); }
-.cbCol li::before { counter-increment: st; content: counter(st); width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--bg3); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted-strong); font-variant-numeric: tabular-nums; }
+.cbCol li::before { counter-increment: st; content: counter(st); width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--bg3); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted-strong); font-variant-numeric: tabular-nums; }
 .cbGo { margin-top: 16px; display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
 @media (max-width: 900px) { .cbCols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .cbCol { padding: 20px; } }

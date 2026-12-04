@@ -10,7 +10,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--purple-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* ── 카테고리 탭 (전부 표시 · 줄바꿈) ── */
 .tabs {
@@ -41,7 +41,7 @@
 @media (max-width: 480px) { .tabBtn { padding: 10px 10px; font-size: 14px; } }
 .tabActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -65,8 +65,8 @@
 }
 .cardLabelHint {
   text-transform: none; letter-spacing: 0;
-  font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85;
-}
+  font-size: 13px; color: var(--muted); font-weight: 400;
+ }
 
 /* ── 입력 ── */
 .inputRow {
@@ -184,7 +184,7 @@
   font-weight: 400;
   line-height: 1.4;
 }
-.resultRowKorean .resultUnit small { color: var(--purple-600); }
+.resultRowKorean .resultUnit small { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 .resultValue {
   font-family: var(--font-sans);
@@ -239,7 +239,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .koreanNote {
   font-size: 14px;
@@ -252,4 +252,4 @@
   border-radius: var(--radius-s);
   border-left: 3px solid rgba(124,58,237,0.40);
 }
-.koreanNote strong { color: var(--purple-600); }
+.koreanNote strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }

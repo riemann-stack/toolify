@@ -34,7 +34,7 @@
 }
 .tabActive {
   background: color-mix(in srgb, var(--cyan-600) 18%, transparent);
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -64,7 +64,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 /* ── 입력 한 장 (2026-12 휴대폰 입력 줄이기) — 카드 4장 → 한 장, 구역은 1px 선 ── */
 .inCard {
@@ -200,11 +199,11 @@
 .uvQuickHigh     { border-color: rgba(234,88,12,0.40); }
 .uvQuickVHigh    { border-color: rgba(220,38,38,0.40); }
 .uvQuickExtreme  { border-color: rgba(155,89,182,0.40); }
-.uvQuickLow.uvQuickActive      { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); }
-.uvQuickMid.uvQuickActive      { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); }
-.uvQuickHigh.uvQuickActive     { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); }
-.uvQuickVHigh.uvQuickActive    { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); }
-.uvQuickExtreme.uvQuickActive  { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); }
+.uvQuickLow.uvQuickActive      { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); }
+.uvQuickMid.uvQuickActive      { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); }
+.uvQuickHigh.uvQuickActive     { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); }
+.uvQuickVHigh.uvQuickActive    { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); }
+.uvQuickExtreme.uvQuickActive  { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); }
 
 .uvSourceLink {
   font-size: 13px;
@@ -263,7 +262,7 @@
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--cyan-600) 18%, transparent);
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -273,7 +272,7 @@
   border-color: var(--cyan-600);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--cyan-600) 20%, transparent);
 }
-.skinActive .skinName { color: var(--cyan-600); font-weight: 800; }
+.skinActive .skinName { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 800; }
 /* 고른 칩은 견본에 고리(색 외 단서) */
 .skinActive .skinSwatch { box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--cyan-600); }
 
@@ -316,11 +315,11 @@
 .spf50       { border-color: rgba(16,185,129,0.50); }
 .spf70       { border-color: rgba(155,89,182,0.40); }
 
-.spfNone.spfActive   { background: rgba(220,38,38,0.18); border-color: var(--red-600); color: var(--red-600); }
-.spf15.spfActive     { background: rgba(161,98,7,0.18);  border-color: var(--yellow-700); color: var(--yellow-700); }
+.spfNone.spfActive   { background: rgba(220,38,38,0.18); border-color: var(--red-600); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.spf15.spfActive     { background: rgba(161,98,7,0.18);  border-color: var(--yellow-700); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 .spf30.spfActive     { background: var(--accent-dim);     border-color: var(--accent); color: var(--accent-ink); }
-.spf50.spfActive     { background: rgba(16,185,129,0.18); border-color: var(--emerald-600); color: var(--emerald-600); }
-.spf70.spfActive     { background: rgba(155,89,182,0.12); border-color: var(--amethyst); color: var(--purple-600); }
+.spf50.spfActive     { background: rgba(16,185,129,0.18); border-color: var(--emerald-600); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.spf70.spfActive     { background: rgba(155,89,182,0.12); border-color: var(--amethyst); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* ── 환경 카드 7개 ── */
 .envGrid {
@@ -358,7 +357,7 @@
   border-color: var(--cyan-600);
   font-weight: 700;
 }
-.envActive .envName { color: var(--cyan-600); }
+.envActive .envName { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 고급 옵션 ── */
 .advancedDetails {
@@ -456,11 +455,11 @@
   margin-bottom: 12px;
   font-family: var(--font-sans);
 }
-.heroLow      .heroLevelLabel { background: rgba(16,185,129,0.18);  color: var(--emerald-600); }
-.heroMid      .heroLevelLabel { background: rgba(161,98,7,0.18);   color: var(--yellow-700); }
-.heroHigh     .heroLevelLabel { background: rgba(234,88,12,0.18);  color: var(--orange-600); }
-.heroVHigh    .heroLevelLabel { background: rgba(220,38,38,0.18); color: var(--red-600); }
-.heroExtreme  .heroLevelLabel { background: rgba(155,89,182,0.18);  color: var(--purple-600); }
+.heroLow      .heroLevelLabel { background: rgba(16,185,129,0.18);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.heroMid      .heroLevelLabel { background: rgba(161,98,7,0.18);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.heroHigh     .heroLevelLabel { background: rgba(234,88,12,0.18);  color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.heroVHigh    .heroLevelLabel { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.heroExtreme  .heroLevelLabel { background: rgba(155,89,182,0.18);  color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 .heroNum {
   font-family: var(--font-num);
@@ -516,8 +515,8 @@
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
   font-weight: 800;
 }
-.scenarioTable .currentRow td:first-child { color: var(--cyan-600); }
-.scenarioTable .currentRow td:last-child  { color: var(--cyan-600); font-size: 15px; }
+.scenarioTable .currentRow td:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.scenarioTable .currentRow td:last-child  { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-size: 15px; }
 
 /* ── 행동 가이드 ── */
 .guideCard {
@@ -672,7 +671,7 @@
   white-space: nowrap;
 }
 .refTable .highlightRow td { background: rgba(16,185,129,0.14); }
-.refTable .highlightRow td:first-child { color: var(--emerald-600); }
+.refTable .highlightRow td:first-child { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 
 .uvLevelDot {
   display: inline-block;
@@ -699,7 +698,7 @@
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--cyan-600); color: var(--cyan-600); }
 }
-.copied { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
+.copied { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
 
 /* 손가락 화면 슬라이더 손잡이 44px(2026-12-03): 아이폰 사파리는 손잡이 상자 안에서 누르기 시작해야 끌린다(트랙을 눌러도 안 움직임) — 16~26px 손잡이는 엄지로 잡기 어려웠다.
    보이는 원·고리는 그대로: 투명 테두리로 상자만 키우고, 테두리·고리는 inset 그림자로(바탕은 고리 안쪽만 — 가장자리에 바탕색이 비치지 않게), 흐린 그림자는 drop-shadow(흐림 절반).

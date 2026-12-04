@@ -245,7 +245,7 @@ export const INTENSITY_ZONES: IntensityZone[] = [
   // SCA 골든컵 비율은 물 1L당 원두 55g ±10% (≈1:16.5~1:20, 중심 1:18). 1:15~17은 국내 핸드드립 통용 범위.
   { id: 'golden',   ratioMin: 15, ratioMax: 17, label: '핸드드립 표준 ⭐',     desc: '국내 핸드드립에서 흔히 쓰는 균형 영역 (SCA 골든컵보다 조금 진함)', color: 'var(--teal-600)' },
   { id: 'sig',      ratioMin: 17, ratioMax: 20, label: '깔끔·SCA 기준',        desc: '가볍고 깔끔한 추출 · SCA 골든컵 중심(물 1L당 원두 55g ≈ 1:18) 포함', color: 'var(--cyan-600)' },
-  { id: 'weak',     ratioMin: 20, ratioMax: 99, label: '너무 묽음',            desc: '추출 부족 · 묽고 향 약함',            color: '#9B9B9B' },
+  { id: 'weak',     ratioMin: 20, ratioMax: 99, label: '너무 묽음',            desc: '추출 부족 · 묽고 향 약함',            color: 'var(--muted)' },
 ]
 
 export function getIntensity(ratio: number): IntensityZone {

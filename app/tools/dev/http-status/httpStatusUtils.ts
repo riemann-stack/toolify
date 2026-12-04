@@ -8,7 +8,7 @@ export type DebugCategory = 'all' | 'auth' | 'cors' | 'timeout' | 'rate' | 'serv
    카테고리 메타
    ───────────────────────────────────────────── */
 export const CATEGORY_META: Record<CategoryKey, { color: string; label: string; range: string; desc: string; }> = {
-  '1xx':           { color: '#888888', label: 'Informational', range: '100–199', desc: '정보성 응답 (드물게 사용)' },
+  '1xx':           { color: 'var(--muted)', label: 'Informational', range: '100–199', desc: '정보성 응답 (드물게 사용)' },
   '2xx':           { color: 'var(--teal-600)', label: 'Success',       range: '200–299', desc: '요청 성공' },
   '3xx':           { color: 'var(--cyan-600)', label: 'Redirect',      range: '300–399', desc: '리다이렉트' },
   '4xx':           { color: 'var(--amber-600)', label: 'Client Error',  range: '400–499', desc: '클라이언트 오류' },

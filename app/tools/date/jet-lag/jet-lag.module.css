@@ -165,17 +165,17 @@
 }
 .dirEast {
   background: rgba(234,88,12,0.15);
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   border: 1px solid rgba(234,88,12,0.3);
 }
 .dirWest {
   background: color-mix(in srgb, var(--cyan-600) 15%, transparent);
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
 }
 .dirNone {
   background: rgba(16,185,129,0.15);
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   border: 1px solid rgba(16,185,129,0.3);
 }
 .heroDesc {
@@ -214,8 +214,8 @@
   color: var(--accent);
   font-weight: 700;
 }
-.adjEarlier { color: var(--cyan-600); font-family: var(--font-sans); font-weight: 700; }
-.adjLater { color: var(--orange-600); font-family: var(--font-sans); font-weight: 700; }
+.adjEarlier { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
+.adjLater { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
 .adjZero { color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 24시간 타임라인 ── */
@@ -242,7 +242,7 @@
   white-space: nowrap;
   overflow: hidden;
 }
-.segSleep  { background: color-mix(in srgb, var(--cyan-600) 60%, transparent); }
+.segSleep  { background: var(--cyan-600); }
 .segWarn   { background: var(--orange-600); }
 .segLight  { background: var(--warning-soft); color: var(--warning); }
 .nowCursor {
@@ -421,7 +421,7 @@
 }
 .infoCard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .infoCard li { font-size: 15px; color: var(--text); line-height: 1.7; padding-left: 16px; position: relative; }
-.infoCard li::before { content: '•'; position: absolute; left: 4px; color: var(--cat-health); }
+.infoCard li::before { content: '•'; position: absolute; left: 4px; color: color-mix(in srgb, var(--cat-health) 75%, var(--text)); }
 
 .warnCard {
   background: rgba(234,88,12,0.14);
@@ -429,7 +429,7 @@
   border-radius: var(--radius-card);
   padding: 14px 18px;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--muted-strong);
   line-height: 1.7;
 }
 

@@ -370,7 +370,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                       <div key={i} className={styles.donutLegendItem}>
                         <i style={{ background: a.color }} />
                         <span>{a.name}</span>
-                        <b style={{ color: a.color }}>{won(a.value)} <em style={{ fontSize: '13px', opacity: 0.85, fontStyle: 'normal' }}>({pct}%)</em></b>
+                        <b style={{ color: `color-mix(in srgb, ${a.color} 75%, var(--text))` }}>{won(a.value)} <em style={{ fontSize: '13px', fontStyle: 'normal' }}>({pct}%)</em></b>
                       </div>
                     )
                   })}

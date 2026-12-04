@@ -80,7 +80,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -315,7 +314,6 @@
 .planetStatHint {
   font-size: 13px;
   color: var(--muted);
-  opacity: 0.75;
   margin-top: 1px;
   display: block;
 }
@@ -376,7 +374,7 @@
 .compareTable .earthRow td {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
 }
-.compareTable .earthRow td:first-child { color: var(--cyan-600); }
+.compareTable .earthRow td:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .planetDot {
   display: inline-block;
@@ -608,8 +606,8 @@
 
 /* ── 안내 카드 ── */
 .warningCard {
-  background: rgba(220,38,38,0.14);
-  border: 1px solid rgba(220,38,38,0.25);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
   border-radius: var(--radius-m);
   padding: 14px 18px;
   font-size: 15px;

@@ -273,6 +273,12 @@ export function contrastRatio(a: RGB, b: RGB): number {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
+/** 견본 색 위에 쓸 글자 — 검정·흰색 중 WCAG 대비가 큰 쪽(밝기 근사 YIQ는 청록·주황 중간 톤에서 흰 글자 3:1대를 골랐다) */
+export function readableTextOn(rgb: RGB): '#000' | '#FFF' {
+  const l = relativeLuminance(rgb)
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000' : '#FFF'
+}
+
 /** 대비비 표시용 — 소수 둘째 자리에서 내림.
  *  판정(wcagGrade)은 원값 기준이라 반올림 표시하면 4.4994가 "4.50 : 1"인데 AA 미달로 보이는 모순이 생김.
  *  (판정을 표시값에 맞추면 4.495가 통과돼 WCAG 임계값을 어기므로 표시 쪽을 내림으로 맞춤) */

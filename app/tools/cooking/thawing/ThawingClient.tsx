@@ -662,7 +662,7 @@ function FreezeTab() {
         <span className={s.cardLabel}>식품별 냉동 보관 기간</span>
         <div className={s.storageList}>
           {FOODS.map(item => (
-            <div key={item.key} className={s.storageRow} style={item.key === food ? { filter: 'none' } : { opacity: 0.55 }}>
+            <div key={item.key} className={s.storageRow} style={item.key === food ? { filter: 'none' } : { opacity: 0.9 }}>
               <div className={s.storageName}>{item.label}</div>
               <div className={s.storageBarTrack}>
                 <div className={s.storageBarFill} style={{ width: `${Math.min(100, item.storageMax / maxStorage * 100)}%` }} />

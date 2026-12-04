@@ -225,7 +225,7 @@
   background: var(--accent-strong);
   color: var(--gray-0);
 }
-.tempBtnActive small { color: var(--gray-0); opacity: 0.7; }
+.tempBtnActive small { color: var(--gray-0); opacity: 0.8; }
 .tempHint {
   font-size: 13px;
   color: var(--muted);
@@ -359,7 +359,7 @@
   border-radius: 6px;
   font-family: var(--font-sans);
   font-size: 15px;
-  opacity: 0.55;
+  opacity: 0.9;
 }
 .saeRowActive {
   opacity: 1;
@@ -419,7 +419,7 @@
   border-radius: 6px;
   font-family: var(--font-sans);
   font-size: 15px;
-  opacity: 0.65;
+  opacity: 0.9;
 }
 .isoRowActive {
   opacity: 1;
@@ -430,7 +430,7 @@
   font-weight: 800;
   color: var(--text);
 }
-.isoRowActive .isoVg { color: var(--cat-health); }
+.isoRowActive .isoVg { color: color-mix(in srgb, var(--cat-health) 75%, var(--text)); }
 .isoRange {
   font-family: var(--font-sans);
   color: var(--muted);

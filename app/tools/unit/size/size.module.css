@@ -40,7 +40,7 @@
 .tabActiveBlue {
   background: color-mix(in srgb, var(--cyan-600) 10%, transparent) !important;
   border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent) !important;
-  color: var(--cyan-600) !important;
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)) !important;
   font-weight: 600 !important;
 }
 .tabActivePink {
@@ -216,7 +216,7 @@
   border-radius: 10px; padding: 10px 14px;
   font-size: 14px; color: var(--muted); line-height: 1.7;
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 모바일 ── */
 @media (max-width: 600px) {

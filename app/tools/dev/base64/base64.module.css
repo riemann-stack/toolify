@@ -30,7 +30,7 @@
   line-height: 1.3;
 }
 .modeName { font-size: 15px; font-weight: 600; white-space: nowrap; }
-.modeEx { font-size: 13px; white-space: nowrap; opacity: 0.85; }
+.modeEx { font-size: 13px; white-space: nowrap; }
 
 /* URL-safe 체크 — 누르는 영역은 44px */
 .toggle { position: relative; }

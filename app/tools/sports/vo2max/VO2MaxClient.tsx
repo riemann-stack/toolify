@@ -305,7 +305,7 @@ export default function VO2MaxClient() {
           </div>
           {levelMeta && (
             <div className={s.heroGrade}
-              style={{ background: `color-mix(in srgb, ${levelMeta.color} 10%, transparent)`, color: levelMeta.color, borderColor: `color-mix(in srgb, ${levelMeta.color} 33%, transparent)` }}>
+              style={{ background: `color-mix(in srgb, ${levelMeta.color} 10%, transparent)`, color: `color-mix(in srgb, ${levelMeta.color} 75%, var(--text))`, borderColor: `color-mix(in srgb, ${levelMeta.color} 33%, transparent)` }}>
               {levelMeta.label} — {levelMeta.desc}
             </div>
           )}
@@ -335,7 +335,7 @@ export default function VO2MaxClient() {
                   style={isMe ? { borderColor: meta.color } : undefined}>
                   {isMe && <span className={s.segMe}>나 {vo2.toFixed(1)}</span>}
                   <span className={s.segBar} style={{ background: meta.color }} />
-                  <span className={s.segLabel} style={{ color: meta.color }}>{b.label}</span>
+                  <span className={s.segLabel} style={{ color: `color-mix(in srgb, ${meta.color} 75%, var(--text))` }}>{b.label}</span>
                   <span className={s.segRange}>{b.range}</span>
                 </div>
               )
@@ -405,7 +405,7 @@ export default function VO2MaxClient() {
               <div key={p.id} className={s.paceRow}
                 style={{ borderLeftColor: p.color }}>
                 <div className={s.paceLeft}>
-                  <span className={s.paceCode} style={{ color: p.color }}>{p.id}</span>
+                  <span className={s.paceCode} style={{ color: `color-mix(in srgb, ${p.color} 75%, var(--text))` }}>{p.id}</span>
                   <span className={s.paceName}>{p.name}</span>
                 </div>
                 <span className={s.paceVal}>{fmtPace(p.sec)}/km</span>

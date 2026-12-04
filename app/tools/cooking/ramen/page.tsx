@@ -237,7 +237,7 @@ export default function RamenPage() {
                 {MULTI_ROWS.map((row, i) => (
                   <tr key={row.count} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{row.count}개</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--danger)', fontFamily: 'var(--font-sans)', textDecoration: row.count > 1 ? 'line-through' : 'none', opacity: 0.7 }}>{fmtMl(row.naive)}</td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--danger)', fontFamily: 'var(--font-sans)', textDecoration: row.count > 1 ? 'line-through' : 'none' }}>{fmtMl(row.naive)}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{fmtMl(row.rec)}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{row.mult.toFixed(2)}배</td>
                   </tr>

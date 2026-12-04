@@ -312,7 +312,7 @@ export const CATEGORY_META: Record<TipCategory, { label: string; color: string; 
   mandatory: { label: '필수',     color: 'var(--pink-600)', desc: '팁 사실상 의무 — 안 주면 큰 결례' },
   optional:  { label: '선택',     color: 'var(--amber-600)', desc: '주는 것이 매너지만 강제 X' },
   rare:      { label: '거의 없음', color: 'var(--teal-600)', desc: '일부만 — 굳이 안 줘도 OK' },
-  no:        { label: '주면 X',   color: '#9B9B9B', desc: '팁 문화 없음, 무례할 수 있음' },
+  no:        { label: '주면 X',   color: 'var(--muted)', desc: '팁 문화 없음, 무례할 수 있음' },
 }
 
 /* ─────────────────────────────────────────────

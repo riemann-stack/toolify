@@ -244,7 +244,7 @@
   border-radius: 4px;
   padding: 8px 12px;
   font-size: 15px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   line-height: 1.7;
 }
 

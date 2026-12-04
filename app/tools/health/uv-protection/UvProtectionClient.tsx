@@ -265,8 +265,8 @@ export default function UvProtectionClient() {
               <div className={s.secHead}>
                 <span className={s.secLabel}>UV 지수 <span className={s.secHint}>0~15</span></span>
                 <span className={s.uvNow}>
-                  <b style={{ color: result.uvLevel.color }}>{uvIndex}</b>
-                  <span className={s.uvIndexBadge} style={{ background: `color-mix(in srgb, ${result.uvLevel.color} 13%, transparent)`, color: result.uvLevel.color }}>
+                  <b style={{ color: `color-mix(in srgb, ${result.uvLevel.color} 75%, var(--text))` }}>{uvIndex}</b>
+                  <span className={s.uvIndexBadge} style={{ background: `color-mix(in srgb, ${result.uvLevel.color} 13%, transparent)`, color: `color-mix(in srgb, ${result.uvLevel.color} 75%, var(--text))` }}>
                     {result.uvLevel.level}
                   </span>
                 </span>
@@ -492,7 +492,7 @@ export default function UvProtectionClient() {
                 </>
               ) : reapplyCountdown.isDue ? (
                 <>
-                  <p className={s.reapplyValue} style={{ color: 'var(--orange-600)' }}>재도포 필요!<small>지금</small></p>
+                  <p className={s.reapplyValue} style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>재도포 필요!<small>지금</small></p>
                   <button className={s.reapplyBtn} onClick={() => { setReapplyStartedAt(Date.now()); setNow(Date.now()) }} type="button">
                     다시 도포
                   </button>
@@ -611,7 +611,7 @@ export default function UvProtectionClient() {
               </table>
             </div>
             <div style={{ background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 10, padding: '12px 16px', fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
-              <strong style={{ color: 'var(--orange-600)' }}>SPF는 &quot;햇빛에 X배 더 오래 머물 수 있다&quot;는 의미가 아닙니다.</strong>
+              <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>SPF는 &quot;햇빛에 X배 더 오래 머물 수 있다&quot;는 의미가 아닙니다.</strong>
               도포량·땀·수영·시간 경과에 따라 실제 효과는 표시 SPF의 50% 수준일 수 있습니다.
             </div>
           </div>
@@ -637,7 +637,7 @@ export default function UvProtectionClient() {
                       <td>{lv.range[0]}~{lv.range[1] >= 11 ? '11+' : lv.range[1]}</td>
                       <td>
                         <span className={s.uvLevelDot} style={{ background: lv.color }} />
-                        <span style={{ color: lv.color, fontWeight: 700 }}>{lv.level}</span>
+                        <span style={{ color: `color-mix(in srgb, ${lv.color} 75%, var(--text))`, fontWeight: 700 }}>{lv.level}</span>
                       </td>
                       <td style={{ color: 'var(--muted)', fontWeight: 500, fontFamily: 'var(--font-sans)' }}>{lv.advice}</td>
                     </tr>
@@ -685,7 +685,7 @@ export default function UvProtectionClient() {
           <div className={s.guideCard}>
             <p className={s.guideTitle}>실제 SPF vs 라벨 SPF</p>
             <p style={{ fontSize: 15, color: 'var(--text)', marginBottom: 8, lineHeight: 1.85 }}>
-              실제 일상 사용 시 라벨 SPF의 <strong style={{ color: 'var(--cyan-600)' }}>약 50% 정도 효과</strong>입니다:
+              실제 일상 사용 시 라벨 SPF의 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>약 50% 정도 효과</strong>입니다:
             </p>
             <ul>
               <li>도포량 부족 (실제 0.5~1mg/cm² vs 권장 2mg/cm²)</li>
@@ -694,7 +694,7 @@ export default function UvProtectionClient() {
               <li>수영·물 접촉</li>
             </ul>
             <p style={{ fontSize: 15, color: 'var(--text)', marginTop: 12, lineHeight: 1.85 }}>
-              따라서 <strong style={{ color: 'var(--cyan-600)' }}>라벨 SPF 50 → 실제 SPF 25 정도 효과</strong>이며,
+              따라서 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>라벨 SPF 50 → 실제 SPF 25 정도 효과</strong>이며,
               충분한 도포량과 2시간마다의 재도포가 매우 중요합니다.
               <br />※ <strong>「위험 시간 계산」 탭의 결과는 이미 이 약 50% 실효를 반영</strong>한 보수적 추정치입니다.
             </p>
@@ -726,12 +726,12 @@ export default function UvProtectionClient() {
 
       {/* 공식 자료 출처 (모든 탭 공통 푸터) */}
       <div style={{ background: 'rgba(8,145,178,0.05)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 'var(--radius-m)', padding: '12px 16px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.85 }}>
-        <p style={{ fontWeight: 700, color: 'var(--cyan-600)', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
-        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>기상청 자외선지수</a>
-        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>EPA UV Index</a>
-        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>WHO UV</a>
-        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>FDA Sunscreen</a>
-        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>대한피부과학회</a>.
+        <p style={{ fontWeight: 700, color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
+        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>기상청 자외선지수</a>
+        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>EPA UV Index</a>
+        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>WHO UV</a>
+        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>FDA Sunscreen</a>
+        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>대한피부과학회</a>.
         {' '}피부 이상 증상 또는 일광화상 시 즉시 피부과 전문의 상담을 받으세요.
       </div>
     </div>

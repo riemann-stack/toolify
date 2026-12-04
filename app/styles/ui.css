@@ -176,7 +176,7 @@
 .ui-calcFoot svg { color: var(--success); }
 
 /* ── 배지·필·분야 아이콘 칩 ─────────────────────────── */
-.ui-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: var(--radius-xs); font-size: 11px; font-weight: 700; vertical-align: middle; white-space: nowrap; }
+.ui-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: var(--radius-xs); font-size: 13px; font-weight: 700; vertical-align: middle; white-space: nowrap; }
 .ui-badge-hot { background: var(--danger-soft); color: var(--danger); }
 .ui-badge-new { background: var(--accent-soft); color: var(--accent-ink); }
 .ui-badge-rev { background: var(--success-soft); color: var(--success); } /* '2026 개정' */

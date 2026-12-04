@@ -438,7 +438,7 @@ export default function TravelTipClient() {
                 <div key={c.id} className={s.mannerCard} style={{ borderLeftColor: meta.color }}>
                   <p className={s.mannerHead}>
                     <strong>{c.shortName}</strong>
-                    <span className={s.mannerBadge} style={{ background: meta.color, color: '#0D0D0D' }}>
+                    <span className={s.mannerBadge} style={{ background: meta.color, color: 'var(--gray-0)' }}>
                       {meta.label}
                     </span>
                   </p>

@@ -14,7 +14,7 @@
   font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; white-space: nowrap; min-width: 0;
 }
-.tabActive { background: rgba(13,148,136,0.12); color: var(--teal-600); font-weight: 700; }
+.tabActive { background: rgba(13,148,136,0.12); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 700; }
 
 /* 세그먼트 토글 */
 .segRow {
@@ -28,7 +28,7 @@
   font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; min-width: 0;
 }
-.segActive { background: rgba(13,148,136,0.12); color: var(--teal-600); font-weight: 700; }
+.segActive { background: rgba(13,148,136,0.12); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {
@@ -114,7 +114,7 @@
 .opActive { background: rgba(13,148,136,0.12); border-color: var(--teal-600); }
 @media (hover: hover) { .opBtn:hover { border-color: var(--teal-600); } }
 .opSym { font-family: var(--font-sans); font-size: 18px; font-weight: 800; color: var(--text); }
-.opActive .opSym { color: var(--teal-600); }
+.opActive .opSym { color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); }
 .opLbl { font-size: 13px; color: var(--muted); font-family: var(--font-sans); font-weight: 600; }
 /* 휴대폰 — 기호만(이름은 화면 읽기용으로 남김), 칸 높이 44px */
 @media (max-width: 460px) {
@@ -126,7 +126,7 @@
 .formula {
   margin: 12px 0 0; padding: 10px 12px;
   background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.2);
-  border-radius: 9px; font-size: 15px; color: var(--teal-600); font-weight: 600;
+  border-radius: 9px; font-size: 15px; color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 600;
   font-family: var(--font-sans); line-height: 1.6;
 }
 .warn {
@@ -135,6 +135,6 @@
   border-radius: 9px; font-size: 15px; color: var(--text);
   font-family: var(--font-sans); line-height: 1.7;
 }
-.warn strong { color: var(--amber-600); }
+.warn strong { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 .note { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; font-family: var(--font-sans); }
 .note strong { color: var(--text); }

@@ -79,7 +79,7 @@
 .fetalCard { background: var(--bg2); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); border-radius: var(--radius-card); padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
 .fetalEmoji { font-size: 42px; flex-shrink: 0; }
 .fetalTitle { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 4px; }
-.fetalSub { font-size: 13px; color: var(--muted); opacity: 0.7; }
+.fetalSub { font-size: 13px; color: var(--muted); }
 
 /* 진행률 */
 .progressHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -159,10 +159,10 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive         { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveTests    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); font-weight: 700; }
-.tabActiveFetal    { background: rgba(219,39,119,0.12); color: var(--pink-600); font-weight: 700; }
-.tabActiveChecklist{ background: rgba(161,98,7,0.18); color: var(--yellow-700); font-weight: 700; }
-.tabActiveReverse  { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
+.tabActiveTests    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveFetal    { background: rgba(219,39,119,0.12); color: color-mix(in srgb, var(--pink-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveChecklist{ background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveReverse  { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
 
 /* 위급 경고 박스 */
 .emergencyBox {
@@ -175,7 +175,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.emergencyBox strong { color: var(--red-600); font-weight: 800; }
+.emergencyBox strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 800; }
 .emergencyBox ul { padding-left: 18px; margin: 6px 0 0; }
 .emergencyBox li { margin-bottom: 3px; font-size: 15px; }
 
@@ -493,7 +493,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.labelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.labelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 
 .numInput {
   background: var(--bg3);
@@ -596,7 +596,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.30); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 
 /* 정보 박스 (다른 도구와 동일) */
@@ -610,7 +610,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);

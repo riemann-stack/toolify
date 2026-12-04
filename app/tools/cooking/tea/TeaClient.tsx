@@ -527,7 +527,7 @@ export default function TeaClient() {
                           background: t.caffeineMgPerG === 0 ? 'var(--bg3)' : undefined,
                         }}
                       >
-                        <span className={s.barValue}>{t.caffeineMgPerG}</span>
+                        <span className={s.barValue} style={t.caffeineMgPerG === 0 ? { color: 'var(--muted)' } : undefined}>{t.caffeineMgPerG}</span>
                       </div>
                     </div>
                   </div>

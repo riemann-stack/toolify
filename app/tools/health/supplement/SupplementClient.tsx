@@ -643,7 +643,7 @@ function AnalysisTab({ sups, lifeStage }: { sups: Supplement[]; lifeStage: LifeS
           <div className={s.omega3Row}><span>DHA</span><span>{omega3.dha.toFixed(0)} mg</span></div>
           <div className={s.omega3Total}><span>EPA + DHA 합계</span><span>{omega3.total.toFixed(0)} mg</span></div>
           <div className={s.omega3Status}
-            style={{ background: `color-mix(in srgb, ${omega3.statusColor} 10%, transparent)`, color: omega3.statusColor, border: `1px solid color-mix(in srgb, ${omega3.statusColor} 33%, transparent)` }}>
+            style={{ background: `color-mix(in srgb, ${omega3.statusColor} 10%, transparent)`, color: `color-mix(in srgb, ${omega3.statusColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${omega3.statusColor} 33%, transparent)` }}>
             {omega3.statusLabel}
           </div>
           <div className={s.omega3Interpretation}>
@@ -1131,7 +1131,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
             active: hasPair(c),
           }))].map((c, i) => (
             <div key={i} className={`${s.hintCard} ${s.synergyCard}`}
-              style={c.active ? { background: 'rgba(16,185,129,0.06)', borderColor: 'rgba(16,185,129,0.40)' } : { opacity: 0.6 }}>
+              style={c.active ? { background: 'rgba(16,185,129,0.06)', borderColor: 'rgba(16,185,129,0.40)' } : { opacity: 0.9 }}>
               <div className={s.hintHead}>{c.active ? '✓' : '○'} {c.title}</div>
               <div className={s.hintBody}>{c.desc}</div>
             </div>
@@ -1147,7 +1147,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
             const active = hasPair(c)
             return (
               <div key={i} className={`${s.hintCard} ${s.neutralCard}`}
-                style={active ? { borderColor: 'var(--field-line)' } : { opacity: 0.6 }}>
+                style={active ? { borderColor: 'var(--field-line)' } : { opacity: 0.9 }}>
                 <div className={s.hintHead}>
                   {active ? '• ' : '○ '}{c.title}{' '}
                   <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>
@@ -1169,7 +1169,7 @@ function SynergyDetailTab({ sups }: { sups: Supplement[] }) {
             const active = ingredientSet.has(c.a) && ingredientSet.has(c.b)
             return (
               <div key={i} className={`${s.hintCard} ${s.cautionCard}`}
-                style={active ? { background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.50)' } : { opacity: 0.6 }}>
+                style={active ? { background: 'rgba(234,88,12,0.08)', borderColor: 'rgba(234,88,12,0.50)' } : { opacity: 0.9 }}>
                 <div className={s.hintHead}>{active ? '●' : '○'} {c.a} + {c.b}</div>
                 <div className={s.hintBody}>
                   <strong style={{ color: 'var(--warning)' }}>{c.issue}</strong><br />

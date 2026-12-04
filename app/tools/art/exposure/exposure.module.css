@@ -439,7 +439,7 @@
 }
 .tripodBadge {
   font-size: 13px;
-  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  background: var(--warning-soft);
   color: var(--warning);
   padding: 3px 6px;
   border-radius: 4px;

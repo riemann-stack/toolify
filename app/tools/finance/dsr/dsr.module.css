@@ -120,7 +120,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: rgba(220,38,38,0.10);
-  color: var(--red-600);
+  color: color-mix(in srgb, var(--red-600) 75%, var(--text));
 }
 
 /* ── 결과 행 ── */

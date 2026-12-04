@@ -334,7 +334,7 @@ export interface GradeInfo {
 }
 
 export const GRADE_INFO: GradeInfo[] = [
-  { grade: '4.8',  tensile: '400 MPa', yield: '320 MPa', use: '일반 강·가구·전기',           color: '#9B9B9B' },
+  { grade: '4.8',  tensile: '400 MPa', yield: '320 MPa', use: '일반 강·가구·전기',           color: 'var(--muted)' },
   { grade: '8.8',  tensile: '800 MPa', yield: '640 MPa', use: '범용 기계·자동차 일반부',     color: 'var(--teal-600)' },
   { grade: '10.9', tensile: '1000 MPa',yield: '900 MPa', use: '엔진·서스펜션·구조물',         color: 'var(--amber-600)' },
   { grade: '12.9', tensile: '1200 MPa',yield: '1080 MPa',use: '금형·공작기계·고강도 소켓볼트', color: 'var(--pink-600)' },

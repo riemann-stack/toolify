@@ -222,9 +222,9 @@
   font-family: var(--font-sans);
   letter-spacing: 0.05em;
 }
-.badgeJson  { background: color-mix(in srgb, var(--teal-600) 15%, transparent); color: var(--teal-600); border: 1px solid color-mix(in srgb, var(--teal-600) 40%, transparent); }
-.badgeYaml  { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); border: 1px solid color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.badgeInvalid { background: color-mix(in srgb, var(--pink-600) 15%, transparent); color: var(--pink-600); border: 1px solid color-mix(in srgb, var(--pink-600) 40%, transparent); }
+.badgeJson  { background: color-mix(in srgb, var(--teal-600) 15%, transparent); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); border: 1px solid color-mix(in srgb, var(--teal-600) 40%, transparent); }
+.badgeYaml  { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border: 1px solid color-mix(in srgb, var(--cyan-600) 40%, transparent); }
+.badgeInvalid { background: color-mix(in srgb, var(--pink-600) 15%, transparent); color: color-mix(in srgb, var(--pink-600) 75%, var(--text)); border: 1px solid color-mix(in srgb, var(--pink-600) 40%, transparent); }
 .badgeEmpty { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
 
 /* 오류·경고 박스 */

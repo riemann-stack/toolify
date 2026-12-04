@@ -43,7 +43,7 @@
   border-radius: var(--radius-m); padding: 14px 18px;
 }
 .warmupTitle {
-  font-size: 15px; font-weight: 700; color: var(--cyan-600);
+  font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin: 0 0 10px;
 }
 .warmupList {
@@ -210,7 +210,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -295,7 +295,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -333,8 +332,8 @@
 }
 .modeRecord { border-color: rgba(161,98,7,0.40); }
 .modeTarget { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.modeRecord.modeActive { background: rgba(161,98,7,0.12); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
-.modeTarget.modeActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
+.modeRecord.modeActive { background: rgba(161,98,7,0.12); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
+.modeTarget.modeActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
 
 /* ── 시간 입력 (분:초 / 시:분:초) ── */
 .timeInputRow {
@@ -415,7 +414,7 @@
 }@media (hover: hover) {
   .recordTabBtn:hover { color: var(--text); }
 }
-.recordTabActive { background: rgba(161,98,7,0.12); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
+.recordTabActive { background: rgba(161,98,7,0.12); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
 
 .vdotShow {
   font-size: 14px;
@@ -463,11 +462,11 @@
 .goal10k   { border-color: rgba(234,88,12,0.40); }
 .goalHalf  { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .goalMar   { border-color: rgba(155,89,182,0.40); }
-.goalSpeed.goalActive { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
+.goalSpeed.goalActive { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); font-weight: 700; }
 .goal5k.goalActive    { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.goal10k.goalActive   { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
-.goalHalf.goalActive  { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
-.goalMar.goalActive   { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
+.goal10k.goalActive   { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
+.goalHalf.goalActive  { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
+.goalMar.goalActive   { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); font-weight: 700; }
 
 /* ── 인터벌 거리 체크박스 ── */
 .distGrid {
@@ -500,7 +499,7 @@
   top: -8px;
   right: -2px;
   background: var(--yellow-700);
-  color: #000;
+  color: var(--gray-0);
   font-size: 13px;
   padding: 1px 6px;
   border-radius: var(--radius-pill);
@@ -575,7 +574,7 @@
 }@media (hover: hover) {
   .lapCopyBtn:hover { color: var(--yellow-700); border-color: var(--yellow-700); }
 }
-.lapCopyBtn.copied { background: rgba(161,98,7,0.12); color: var(--yellow-700); border-color: var(--yellow-700); }
+.lapCopyBtn.copied { background: rgba(161,98,7,0.12); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); }
 
 /* ── 추천 훈련 카드 ── */
 .recoCard {
@@ -588,7 +587,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--yellow-700);
+  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text));
   margin-bottom: 12px;
 }
 .recoRow {
@@ -672,9 +671,9 @@
   font-family: var(--font-sans);
   margin-top: 8px;
 }
-.relLow    { background: rgba(234,88,12,0.15); color: var(--orange-600); }
-.relMid    { background: rgba(161,98,7,0.15); color: var(--yellow-700); }
-.relHigh   { background: rgba(16,185,129,0.15); color: var(--emerald-600); }
+.relLow    { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.relMid    { background: rgba(161,98,7,0.15); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.relHigh   { background: rgba(16,185,129,0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 
 /* ── 야소 800 안내 카드 ── */
 .yassoNote {
@@ -687,7 +686,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   margin-bottom: 10px;
 }
 .yassoNoteText {
@@ -758,7 +757,7 @@
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 16px;
-  color: var(--yellow-700);
+  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text));
   text-align: right;
 }
 
@@ -819,7 +818,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.marathonExtra strong { color: var(--purple-600); font-family: var(--font-sans); font-weight: 700; }
+.marathonExtra strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
 .marathonExtra ul { padding-left: 18px; margin: 8px 0 0; color: var(--muted); }
 
 /* ── 결과 복사 ── */
@@ -838,4 +837,4 @@
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--yellow-700); color: var(--yellow-700); }
 }
-.copied { background: rgba(161,98,7,0.12); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
+.copied { background: rgba(161,98,7,0.12); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }

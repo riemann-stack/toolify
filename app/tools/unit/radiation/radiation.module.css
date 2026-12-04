@@ -267,7 +267,7 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.limitRowDanger .limitValue { color: var(--red-600); }
+.limitRowDanger .limitValue { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .limitSource { font-size: 13px; color: var(--muted); text-align: right; }
 .limitBadge {
   position: absolute;

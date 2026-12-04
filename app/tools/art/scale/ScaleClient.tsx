@@ -432,7 +432,7 @@ export default function ScaleClient() {
                       }}
                       type="button"
                     >
-                      <p className={s.chordDegree} style={{ color: c.color }}>{c.degree}</p>
+                      <p className={s.chordDegree} style={{ color: `color-mix(in srgb, ${c.color} 75%, var(--text))` }}>{c.degree}</p>
                       <p className={s.chordName}>{c.name}</p>
                       <p className={s.chordNotes}>{c.notesNames.join(' · ')}</p>
                       <p className={s.chordFn}>{c.function ?? '모달'}</p>

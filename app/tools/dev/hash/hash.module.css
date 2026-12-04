@@ -520,12 +520,12 @@
 .verifyOk {
   background: rgba(13, 148, 136, 0.10);
   border: 1px solid var(--teal-600);
-  color: var(--teal-600);
+  color: color-mix(in srgb, var(--teal-600) 75%, var(--text));
 }
 .verifyFail {
   background: rgba(219, 39, 119, 0.10);
   border: 1px solid var(--pink-600);
-  color: var(--pink-600);
+  color: color-mix(in srgb, var(--pink-600) 75%, var(--text));
 }
 
 /* 작은 해시 표 */

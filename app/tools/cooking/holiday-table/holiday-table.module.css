@@ -89,7 +89,7 @@
   color: var(--text);
   white-space: nowrap;
 }
-.holidayActive .holidayName { color: var(--amber-600); }
+.holidayActive .holidayName { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 
 /* ── 상 형식 — 한 줄 3칸. 첫 칸('5열 차례상 (정석)')이 길어 넓게 ── */
 .formatRow {
@@ -300,7 +300,7 @@
 }
 .itemNote {
   font-size: 13px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-weight: 500;
 }
 .itemAmt {
@@ -337,7 +337,7 @@
 }
 .itemLive {
   font-size: 13px;
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   background: rgba(16,185,129,0.18);
   padding: 2px 6px;
   border-radius: 4px;

@@ -188,7 +188,7 @@ export default function GpaConverterClient() {
                     <span className={s.letterBadge}>{r.letter}</span>
                   </div>
                   <div className={s.compareUs}>{r.usGpa.toFixed(2)} <small>/ 4.0</small></div>
-                  <div className={s.compareUk} style={{ color: r.ukClass.color }}>
+                  <div className={s.compareUk} style={{ color: `color-mix(in srgb, ${r.ukClass.color} 75%, var(--text))` }}>
                     {r.ukClass.abbr} · {r.ukClass.name.replace(/ \(.+\)/, '')}
                   </div>
                 </div>

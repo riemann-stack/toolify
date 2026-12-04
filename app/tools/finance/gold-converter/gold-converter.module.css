@@ -652,7 +652,7 @@
   border-radius: 10px;
 }
 .spreadInfo p { margin: 0 0 4px; font-size: 15px; color: var(--text); line-height: 1.6; }
-.spreadInfo strong { color: var(--amber-600); }
+.spreadInfo strong { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 
 /* 가격표 */
 .priceTable {
@@ -896,7 +896,7 @@
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 800;
-  color: var(--c-color);
+  color: color-mix(in srgb, var(--c-color) 75%, var(--text));
 }
 .compareRows {
   display: flex;
@@ -1015,7 +1015,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

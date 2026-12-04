@@ -70,7 +70,7 @@ function WarGuide() {
           <div key={t.range} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 15 }}>
             <span style={{
               flexShrink: 0, minWidth: 64, textAlign: 'center', fontWeight: 800,
-              fontFamily: 'var(--font-sans)', color: t.color,
+              fontFamily: 'var(--font-sans)', color: `color-mix(in srgb, ${t.color} 75%, var(--text))`,
               background: `color-mix(in srgb, ${t.color} 10%, transparent)`, borderRadius: 'var(--radius-s)', padding: '4px 8px',
             }}>{t.range}</span>
             <span style={{ color: 'var(--text)' }}>{t.label}</span>

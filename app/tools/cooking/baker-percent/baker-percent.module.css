@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 4개 ── */
 .tabs {
@@ -72,7 +72,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -629,7 +628,7 @@
 .textureTag {
   background: rgba(161,98,7,0.18);
   border: 1px solid rgba(161,98,7,0.30);
-  color: var(--yellow-700);
+  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text));
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-size: 14px;
@@ -693,7 +692,7 @@
 }
 .prefermentActive {
   background: rgba(155,89,182,0.12);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   border-color: var(--amethyst);
   font-weight: 700;
 }
@@ -718,9 +717,9 @@
 }
 .dualTable td:first-child { color: var(--text); font-weight: 600; }
 .dualTable .colMain      { background: var(--bg2);                     color: var(--text); font-family: var(--font-sans); font-weight: 700; }
-.dualTable .colPreferment{ background: rgba(155,89,182,0.06);          color: var(--purple-600);     font-family: var(--font-sans); font-weight: 700; }
+.dualTable .colPreferment{ background: rgba(155,89,182,0.06);          color: color-mix(in srgb, var(--purple-600) 75%, var(--text));     font-family: var(--font-sans); font-weight: 700; }
 .dualTable .colTotal     { background: var(--accent-dim);              color: var(--accent-ink); font-family: var(--font-sans); font-weight: 800; }
-.dualTable .zero { color: var(--muted); opacity: 0.6; font-weight: 500; }
+.dualTable .zero { color: var(--muted); font-weight: 500; }
 .dualTable tr.totalRow td {
   border-top: 2px solid var(--border);
   border-bottom: none;
@@ -736,7 +735,7 @@
 }
 .yeastTitle {
   font-size: 15px;
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-family: var(--font-sans);
   font-weight: 700;
   margin-bottom: 10px;

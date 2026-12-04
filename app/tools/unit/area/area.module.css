@@ -10,7 +10,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--purple-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* 탭 */
 .tabs {
@@ -39,7 +39,7 @@
 }
 .tabActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -127,7 +127,7 @@
 @media (max-width: 380px) { .quickChip { padding: 0 11px; } }
 .quickChipActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   border-color: rgba(124,58,237,0.40);
 }
 
@@ -199,7 +199,7 @@
 .tableHighlight { color: var(--purple-600); font-weight: 700; }
 .tableMuted { color: var(--muted); font-size: 14px; }
 .tableRowActive { background: rgba(124,58,237,0.08); }
-.tableRowActive td { color: var(--purple-600); }
+.tableRowActive td { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* 가이드 카드 */
 .cardGrid {

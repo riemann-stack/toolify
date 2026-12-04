@@ -68,7 +68,7 @@
 .pSub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: normal; }
 .pHi .pName .pSub { color: var(--muted); }
 .pHi { background: color-mix(in srgb, var(--success) 12%, transparent); }
-.pHi .pName, .pHi .pVal { color: var(--success); }
+.pHi .pName, .pHi .pVal { color: color-mix(in srgb, var(--success) 75%, var(--text)); }
 
 /* 심박 */
 .hrInputRow { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }

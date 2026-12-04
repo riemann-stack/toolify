@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -67,7 +67,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -254,9 +253,9 @@
 .tBelt.tActive .typeCheckbox       { background: var(--amethyst);     color: var(--gray-0); border-color: var(--amethyst); }
 .tDoor.tActive .typeCheckbox       { background: var(--cyan-600);     color: var(--gray-0); border-color: var(--cyan-600); }
 .tCeiling.tActive .typeName    { color: var(--accent-ink); }
-.tBaseboard.tActive .typeName  { color: var(--orange-600); }
-.tBelt.tActive .typeName       { color: var(--purple-600); }
-.tDoor.tActive .typeName       { color: var(--cyan-600); }
+.tBaseboard.tActive .typeName  { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.tBelt.tActive .typeName       { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
+.tDoor.tActive .typeName       { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 문 제외 옵션 ── */
 .doorOption {
@@ -332,11 +331,11 @@
 .matStyrene.matActive   { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: var(--cyan-600); }
 .matCustom.matActive    { background: var(--accent-dim);     border-color: var(--accent); }
 .matActive { font-weight: 700; }
-.matPvc.matActive       { color: var(--emerald-600); }
+.matPvc.matActive       { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .matMdf.matActive       { color: var(--accent-ink); }
-.matWood.matActive      { color: var(--purple-600); }
-.matGypsum.matActive    { color: var(--yellow-700); }
-.matStyrene.matActive   { color: var(--cyan-600); }
+.matWood.matActive      { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
+.matGypsum.matActive    { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.matStyrene.matActive   { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .matCustom.matActive    { color: var(--accent-ink); }
 
 .customPriceRow {
@@ -364,9 +363,9 @@
 .lossSafe { border-color: rgba(16,185,129,0.40); }
 .lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
-.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* ── HERO ── */
 .hero {
@@ -489,8 +488,8 @@
 .costSplitSelf { background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .costSplitPro  { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent); }
 .costSplit p:first-child { font-size: 13px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; }
-.costSplitSelf p:first-child { color: var(--accent); }
-.costSplitPro  p:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.costSplitSelf p:first-child { color: var(--accent-ink); }
+.costSplitPro  p:first-child { color: color-mix(in srgb, var(--cyan-600) 60%, var(--text)); }
 .costSplit p:last-child {
   font-family: var(--font-sans);
   font-weight: 800;

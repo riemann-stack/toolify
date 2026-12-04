@@ -728,7 +728,7 @@ export default function CurtainBlindClient() {
             <div className={styles.cardLabel}><span>롤스크린 vs 로만쉐이드</span></div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
               <div style={{ background: 'var(--bg3)', borderLeft: '3px solid var(--yellow-700)', borderRadius: 10, padding: '12px 14px' }}>
-                <p style={{ fontSize: 15, color: 'var(--yellow-700)', fontWeight: 700, marginBottom: 6 }}>롤스크린</p>
+                <p style={{ fontSize: 15, color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))', fontWeight: 700, marginBottom: 6 }}>롤스크린</p>
                 <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, color: 'var(--text)', lineHeight: 1.8 }}>
                   <li>단순한 천 형태, 위로 말려 올라감</li>
                   <li>작은 창·욕실·주방에 인기</li>
@@ -736,7 +736,7 @@ export default function CurtainBlindClient() {
                 </ul>
               </div>
               <div style={{ background: 'var(--bg3)', borderLeft: '3px solid var(--amethyst)', borderRadius: 10, padding: '12px 14px' }}>
-                <p style={{ fontSize: 15, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>로만쉐이드</p>
+                <p style={{ fontSize: 15, color: 'color-mix(in srgb, var(--purple-600) 75%, var(--text))', fontWeight: 700, marginBottom: 6 }}>로만쉐이드</p>
                 <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, color: 'var(--text)', lineHeight: 1.8 }}>
                   <li>가로 주름이 잡히며 올라감</li>
                   <li>커튼처럼 부드러운 느낌</li>

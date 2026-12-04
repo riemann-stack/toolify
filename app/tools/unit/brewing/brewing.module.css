@@ -202,7 +202,7 @@
 .tipCard > strong:first-child {
   display: block;
   font-size: 15px;
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   margin-bottom: 6px;
 }
 .tipCard p {
@@ -245,7 +245,7 @@
   margin: 12px 0 0;
   padding: 8px 12px;
   font-size: 14px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   background: rgba(217,119,6,0.06);
   border: 1px solid rgba(217,119,6,0.25);
   border-radius: var(--radius-s);
@@ -326,13 +326,12 @@
   font-weight: 500;
   margin-left: 4px;
   color: var(--muted);
-  opacity: 0.85;
 }
 .proofBtnActive {
   background: var(--accent-strong);
   color: var(--gray-0);
 }
-.proofBtnActive small { color: var(--gray-0); opacity: 0.7; }
+.proofBtnActive small { color: var(--gray-0); opacity: 0.8; }
 .proofResult {
   display: flex;
   align-items: baseline;

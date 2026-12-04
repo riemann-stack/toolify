@@ -410,10 +410,10 @@ export default function CompoundClient() {
                 return (
                   <div key={scenario.id}
                     className={`${styles.scenarioRow} ${isBaseline ? styles.scenarioRowBaseline : ''}`}>
-                    <span className={styles.scenarioName} style={{ color: scenario.color }}>
-                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: 'var(--orange-600)', marginLeft: 6 }}>{scenario.warning}</span>}
+                    <span className={styles.scenarioName} style={{ color: `color-mix(in srgb, ${scenario.color} 75%, var(--text))` }}>
+                      {scenario.name}{scenario.warning && <span style={{ fontSize: 13, color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))', marginLeft: 6 }}>{scenario.warning}</span>}
                     </span>
-                    <span className={styles.scenarioRate} style={{ color: scenario.color }}>{scenario.rate}%</span>
+                    <span className={styles.scenarioRate} style={{ color: `color-mix(in srgb, ${scenario.color} 75%, var(--text))` }}>{scenario.rate}%</span>
                     <span className={styles.scenarioValue}>{formatEok(r.finalValue)}</span>
                     <span className={`${styles.scenarioDelta} ${deltaCls}`}>
                       {delta === 0 ? '— 기준' : (delta > 0 ? `+${formatEok(delta)}` : `${formatEok(delta)}`)}

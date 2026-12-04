@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -35,7 +35,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.criticalBox strong { color: var(--red-600); font-weight: 800; }
+.criticalBox strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 800; }
 
 /* ── 안전 배지 ── */
 .severityBadge {
@@ -48,10 +48,10 @@
   font-weight: 700;
   font-family: var(--font-sans);
 }
-.severitySafe    { background: rgba(16,185,129,0.15);  color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.40); }
-.severityCaution { background: rgba(161,98,7,0.15);   color: var(--yellow-700); border: 1px solid rgba(161,98,7,0.40); }
-.severityWarning { background: rgba(234,88,12,0.15);  color: var(--orange-600); border: 1px solid rgba(234,88,12,0.40); }
-.severityDanger  { background: rgba(220,38,38,0.20); color: var(--red-600); border: 2px solid var(--red-600); }
+.severitySafe    { background: rgba(16,185,129,0.15);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border: 1px solid rgba(16,185,129,0.40); }
+.severityCaution { background: rgba(161,98,7,0.15);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border: 1px solid rgba(161,98,7,0.40); }
+.severityWarning { background: rgba(234,88,12,0.15);  color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border: 1px solid rgba(234,88,12,0.40); }
+.severityDanger  { background: rgba(220,38,38,0.20); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border: 2px solid var(--red-600); }
 
 /* ── 탭 — 3개 1줄 (모바일도 1줄 유지) ── */
 .tabs {
@@ -82,10 +82,10 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveDate   { background: rgba(161,98,7,0.18); color: var(--yellow-700); font-weight: 700; }
-.tabActiveSplit  { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActivePlateau{ background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); font-weight: 700; }
-.tabActiveMacro  { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
+.tabActiveDate   { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveSplit  { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActivePlateau{ background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveMacro  { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -109,7 +109,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 입력 ── */
@@ -626,7 +626,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 손가락 화면 슬라이더 손잡이 44px(2026-12-03): 아이폰 사파리는 손잡이 상자 안에서 누르기 시작해야 끌린다(트랙을 눌러도 안 움직임) — 16~26px 손잡이는 엄지로 잡기 어려웠다.
    보이는 원·고리는 그대로: 투명 테두리로 상자만 키우고, 테두리·고리는 inset 그림자로(바탕은 고리 안쪽만 — 가장자리에 바탕색이 비치지 않게), 흐린 그림자는 drop-shadow(흐림 절반).

@@ -501,7 +501,7 @@ export default function PlanetComparisonClient() {
           })}
         </div>
         <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 18, lineHeight: 1.7, textAlign: 'center' }}>
-          중력이 클수록 빨리 떨어집니다. 목성에서는 약 <strong style={{ color: 'var(--orange-600)' }}>1.5배 빠르게</strong>, 화성에서는 <strong style={{ color: 'var(--red-600)' }}>1.6배 천천히</strong> 떨어집니다.
+          중력이 클수록 빨리 떨어집니다. 목성에서는 약 <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>1.5배 빠르게</strong>, 화성에서는 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>1.6배 천천히</strong> 떨어집니다.
         </p>
       </div>
 

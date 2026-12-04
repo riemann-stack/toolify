@@ -188,7 +188,7 @@ export default function TravelTipPage() {
             { t: '안 줌', d: '일본·중국 — 팁 관례가 없고, 건네면 거절하거나 당황할 수 있음.', c: 'var(--gray-600)' },
           ].map((g, i) => (
             <div key={i} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
-              <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
+              <p style={{ fontSize: 13, color: `color-mix(in srgb, ${g.c} 75%, var(--text))`, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{g.d}</p>
             </div>
           ))}
@@ -310,7 +310,7 @@ export default function TravelTipPage() {
             { t: '유럽 자유여행', d: '식당 5-10% (Service compris 확인). 호텔 €1~2.', c: 'var(--amethyst)' },
           ].map((g, i) => (
             <div key={i} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
-              <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
+              <p style={{ fontSize: 13, color: `color-mix(in srgb, ${g.c} 75%, var(--text))`, fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>{g.d}</p>
             </div>
           ))}

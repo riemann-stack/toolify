@@ -522,7 +522,7 @@ export default function LoanClient() {
                   <div className={styles.detailRow}><span>중도상환 후 총 이자</span><span>{formatEok(prepayResult.newTotalInterest)}</span></div>
                   <div className={`${styles.detailRow} ${styles.detailRowAccent}`}><span>줄어드는 이자</span><span>−{formatEok(prepayResult.interestSaved)}</span></div>
                   <div className={styles.detailRow}><span>중도상환수수료</span><span>+{won(prepayResult.prepaymentFee)}</span></div>
-                  <div className={`${styles.detailRow} ${styles.detailRowAccent}`}><span>순절감액</span><span style={{ color: prepayResult.netSaving > 0 ? 'var(--yellow-700)' : 'var(--danger)' }}>{prepayResult.netSaving > 0 ? '−' : '+'}{formatEok(Math.abs(prepayResult.netSaving))}</span></div>
+                  <div className={`${styles.detailRow} ${styles.detailRowAccent}`}><span>순절감액</span><span style={{ color: prepayResult.netSaving > 0 ? 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))' : 'var(--danger)' }}>{prepayResult.netSaving > 0 ? '−' : '+'}{formatEok(Math.abs(prepayResult.netSaving))}</span></div>
                   {prepaymentMode === 'reduce-period' && prepayResult.monthsShortened > 0 && (
                     <div className={styles.detailRow}><span>단축되는 기간</span><span>{prepayResult.monthsShortened}개월 ({(prepayResult.monthsShortened / 12).toFixed(1)}년)</span></div>
                   )}
@@ -792,7 +792,7 @@ export default function LoanClient() {
                 DSR {dsrResult.dsr}%
               </div>
               <div className={styles.dsrBadge}
-                style={{ background: `color-mix(in srgb, ${dsrResult.riskColor} 13%, transparent)`, color: dsrResult.riskColor, border: `1px solid color-mix(in srgb, ${dsrResult.riskColor} 40%, transparent)` }}>
+                style={{ background: `color-mix(in srgb, ${dsrResult.riskColor} 13%, transparent)`, color: `color-mix(in srgb, ${dsrResult.riskColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${dsrResult.riskColor} 40%, transparent)` }}>
                 {dsrResult.riskLabel}
               </div>
               <div className={styles.dsrDesc}>{dsrResult.description}</div>

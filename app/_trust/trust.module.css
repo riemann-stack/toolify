@@ -35,7 +35,7 @@
 .toc ol { list-style: none; counter-reset: t; display: grid; gap: 2px; margin: 0; padding: 0; max-width: none; }
 .toc li { margin: 0; font-size: 15px; line-height: 1.5; }
 .toc a { display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--text-body); text-decoration: none; }
-.toc a::before { counter-increment: t; content: counter(t, decimal-leading-zero); flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.toc a::before { counter-increment: t; content: counter(t, decimal-leading-zero); flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 .tocPlain a::before { content: none; }
 @media (hover: hover) { .toc a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; } }
 @media (min-width: 720px) { .tocCols ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; } }
@@ -116,7 +116,7 @@
 .logTools a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 13px; font-weight: 600; color: var(--muted-strong); text-decoration: underline; text-decoration-color: var(--border-hover); text-underline-offset: 3px; }
 .logTools a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--c, var(--gray-400)); }
 @media (hover: hover) { .logTools a:hover { color: var(--accent-ink); text-decoration-color: currentColor; } }
-.kind { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-xs); font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.kind { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-xs); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .kindFix { background: var(--warning-soft); color: var(--warning); }        /* 정정 — soft 위 5.15 */
 .kindLaw { background: var(--success-soft); color: var(--success); }        /* 기준 반영 — soft 위 4.87 */
 .kindNew { background: var(--accent-soft); color: var(--accent-ink); }      /* 추가 — 6.13 */

@@ -108,7 +108,7 @@
   border-color: var(--accent) !important;
   color: var(--accent-ink) !important; font-weight: 700 !important;
 }
-.posBtn small { display: block; font-size: 13px; opacity: 0.85; margin-top: 2px; font-weight: 400; }
+.posBtn small { display: block; font-size: 13px; margin-top: 2px; font-weight: 400; }
 
 /* ── 덧방 토글 ── */
 .toggleBox {
@@ -167,7 +167,7 @@
 .vNone { background: var(--bg3); border-color: var(--border); }
 .vTitle { font-size: 16px; font-weight: 800; }
 .vPass .vTitle { color: var(--success); }
-.vFail .vTitle { color: var(--danger); }
+.vFail .vTitle { color: color-mix(in srgb, var(--danger) 75%, var(--text)); }
 .vNone .vTitle { color: var(--text); }
 .vDesc { font-size: 14px; color: var(--muted); line-height: 1.7; }
 .vDesc strong { color: var(--text); }
@@ -214,12 +214,12 @@
 }
 .tagPass {
   display: inline-block; font-size: 13px; font-weight: 700;
-  color: var(--success); background: rgba(5,150,105,0.12);
+  color: var(--success); background: var(--success-soft);
   border-radius: var(--radius-pill); padding: 2px 9px;
 }
 .tagFail {
   display: inline-block; font-size: 13px; font-weight: 700;
-  color: var(--danger); background: rgba(220,38,38,0.10);
+  color: var(--danger); background: var(--danger-soft);
   border-radius: var(--radius-pill); padding: 2px 9px;
 }
 .tagNone {

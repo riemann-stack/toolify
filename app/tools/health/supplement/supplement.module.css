@@ -41,7 +41,7 @@
   line-height: 1.7;
   color: var(--text);
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -315,11 +315,11 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.badgeOk    { background: rgba(16, 185, 129, 0.15); color: var(--emerald-600); border: 1px solid rgba(16, 185, 129, 0.3); }
-.badgeOver  { background: rgba(234, 88, 12, 0.15); color: var(--orange-600); border: 1px solid rgba(234, 88, 12, 0.3); }
+.badgeOk    { background: rgba(16, 185, 129, 0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badgeOver  { background: rgba(234, 88, 12, 0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border: 1px solid rgba(234, 88, 12, 0.3); }
 .badgeExceed{ background: rgba(255, 70, 70, 0.15);  color: #FF4646; border: 1px solid rgba(255, 70, 70, 0.3); }
 .badgeInfo  { background: rgba(99, 102, 241, 0.12); color: #6366F1; border: 1px solid rgba(99, 102, 241, 0.3); }
-.badgeLow   { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent); }
+.badgeLow   { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent); }
 .badgeNone  { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); }
 
 /* 특수 상황(임신·고령 등) 기준 보정 표시 */
@@ -482,11 +482,11 @@
 }
 
 /* ─── 5탭 추가 색상 ─── */
-.tabActiveDrug    { background: rgba(220,38,38,0.20); color: var(--red-600); font-weight: 700; }@media (hover: hover) {
-  .tabActiveDrug:hover { background: rgba(220,38,38,0.20); color: var(--red-600); }
+.tabActiveDrug    { background: rgba(220,38,38,0.20); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }@media (hover: hover) {
+  .tabActiveDrug:hover { background: rgba(220,38,38,0.20); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
-.tabActiveSyn     { background: rgba(155,89,182,0.20); color: var(--purple-600); font-weight: 700; }@media (hover: hover) {
-  .tabActiveSyn:hover { background: rgba(155,89,182,0.20); color: var(--purple-600); }
+.tabActiveSyn     { background: rgba(155,89,182,0.20); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }@media (hover: hover) {
+  .tabActiveSyn:hover { background: rgba(155,89,182,0.20); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 }
 
 /* ─── 특수 상황 토글 ─── */
@@ -544,7 +544,7 @@
 .drugCategoryBtnActive { background: rgba(220,38,38,0.18); border-color: var(--red-600); }
 .drugCategoryBtnEmoji { font-size: 20px; flex-shrink: 0; }
 .drugCategoryBtnName { font-weight: 600; }
-.drugCategoryBtnActive .drugCategoryBtnName { color: var(--red-600); }
+.drugCategoryBtnActive .drugCategoryBtnName { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .drugCategoryBtnCheck { margin-left: auto; color: var(--red-600); font-size: 15px; }
 
 /* ─── 약물 상호작용 결과 카드 ─── */
@@ -558,13 +558,13 @@
   color: var(--text);
   line-height: 1.7;
 }
-.drugAlertCard strong { color: var(--red-600); }
+.drugAlertCard strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .drugAlertHigh   { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.40); }
 .drugAlertMedium { background: rgba(234,88,12,0.14); border-color: rgba(234,88,12,0.40); }
 .drugAlertLow    { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 30%, transparent); }
-.drugAlertHigh strong   { color: var(--red-600); }
-.drugAlertMedium strong { color: var(--orange-600); }
-.drugAlertLow strong    { color: var(--cyan-600); }
+.drugAlertHigh strong   { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.drugAlertMedium strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.drugAlertLow strong    { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ─── 특수 상황 결과 ─── */
 .specialAlertCard {
@@ -693,7 +693,7 @@
   line-height: 1.85;
   font-family: var(--font-sans);
 }
-.disclaimerStrong strong { color: var(--red-600); }
+.disclaimerStrong strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .disclaimerStrong ul { margin: 6px 0 0; padding-left: 18px; }
 .disclaimerStrong li { margin-bottom: 3px; color: var(--muted); }
 

@@ -177,7 +177,7 @@ export default function RebarPage() {
             { t: 'SD600', d: '항복 600 MPa · 초고층·내진·플랜트', c: 'var(--pink-600)', p: '×1.20' },
           ].map((g, i) => (
             <div key={i} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
-              <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 4px', fontFamily: 'var(--font-sans)' }}>{g.t}</p>
+              <p style={{ fontSize: 13, color: `color-mix(in srgb, ${g.c} 75%, var(--text))`, fontWeight: 700, margin: '0 0 4px', fontFamily: 'var(--font-sans)' }}>{g.t}</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 6px', lineHeight: 1.6 }}>{g.d}</p>
               <p style={{ fontSize: 13, color: 'var(--accent-ink)', margin: 0, fontFamily: 'var(--font-sans)', fontWeight: 600 }}>가격 보정 {g.p}</p>
             </div>
