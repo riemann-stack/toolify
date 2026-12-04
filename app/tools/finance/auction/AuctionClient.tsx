@@ -142,7 +142,7 @@ export default function AuctionClient() {
     switch (id) {
       case 'tax_acq': return calcAcquisitionTax(price, property, owner, region, isHouseProp && lowValue)
       case 'legal':   return calcLegalFee(price)
-      case 'stamp':   return calcStampTax(price)
+      case 'stamp':   return calcStampTax(price, property)
       case 'bond':    return calcHousingBond(price, property)
       default: return 0
     }

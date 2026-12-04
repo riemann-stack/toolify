@@ -9,7 +9,7 @@ import {
 } from './auctionUtils'
 import {
   calcHouseAcquisitionTax, HOUSE_STANDARD_BRACKETS as B, HOUSE_SURCHARGE_PCT as SP, NATIONAL_HOUSING_AREA_M2 as A85,
-  LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, LOW_VALUE_HOUSE_NON_CAPITAL_FROM, ACQ_FILING_DEADLINE,
+  LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, LOW_VALUE_HOUSE_NON_CAPITAL_FROM, ACQ_FILING_DEADLINE, HOUSE_TRANSFER_STAMP_EXEMPT_MAX,
 } from '@/lib/krAcquisitionTax'
 import { COMP_GENERAL_BANDS, COMP_HEAVY_BANDS, COMP_CORP_RATES } from '@/lib/krPropertyTax'
 import { CORP_HOUSE_TRANSFER_SURCHARGE_RATE } from '@/lib/krCapitalGainsTax'
@@ -73,7 +73,7 @@ const MANUAL_DEFAULT_OF = (id: string) => MANUAL_ITEMS.find((c) => c.id === id)?
 /** 낙찰가·명의·지역 → 부대비용 내역 (계산기 '총비용 계산' 탭의 자동 항목 + 수동 항목 기본값) */
 function extraCost(priceMan: number, owner: OwnerType, region: Region) {
   const tax = calcAcquisitionTax(priceMan, 'apt', owner, region)
-  const other = calcLegalFee(priceMan) + calcStampTax(priceMan) + calcHousingBond(priceMan, 'apt')
+  const other = calcLegalFee(priceMan) + calcStampTax(priceMan, 'apt') + calcHousingBond(priceMan, 'apt')
   const total = tax + other + MANUAL_DEFAULT
   return { tax, other, manual: MANUAL_DEFAULT, total, ratio: (total / priceMan) * 100 }
 }
@@ -108,7 +108,7 @@ const C5_CORP = CMP_ROWS[3]
 const P3 = 30_000
 const EX3 = extraCost(P3, 'live1', 'normal')
 const EX3_LEGAL = calcLegalFee(P3)
-const EX3_STAMP = calcStampTax(P3)
+const EX3_STAMP = calcStampTax(P3, 'apt')
 const EX3_BOND = calcHousingBond(P3, 'apt')
 const EX3_TOTAL = P3 + EX3.total
 /** 3억 예시가 속한 인지세 구간 — '1억~10억 15만원' */
@@ -218,7 +218,7 @@ export default function AuctionPage() {
         계산기 첫 화면과 같은 조건(3억 아파트, 무주택자가 1주택 취득, 비규제지역)으로 풀어 보면 취득세 {man(calcAcquisitionTax(P3, 'apt', 'live1', 'normal'))}, 법무비 {man(EX3_LEGAL)}, 인지세 {man(EX3_STAMP)}, 채권 손실 {man(EX3_BOND)}에 직접 입력 항목 기본값 {man(MANUAL_DEFAULT)}을 더해 부대비용 {man(EX3.total)}, 총투자금 {man(EX3_TOTAL)}이 나옵니다. 낙찰가 대비 {pct(EX3.ratio)}입니다. 같은 3억이라도 조정대상지역에서 2주택째가 되면 취득세만 {man(calcAcquisitionTax(P3, 'apt', 'own1', 'adjusted'))}으로 뛰어, 부대비용이 {man(extraCost(P3, 'own1', 'adjusted').total)}이 됩니다.
       </p>
       <Callout tone="note" title="인지세는 확인이 필요한 항목">
-        인지세법은 부동산 소유권 이전에 관한 <strong>증서(계약서 등)</strong>에 세금을 매깁니다. 매매계약서를 쓰지 않는 법원 경매에서 과세 대상 증서가 있는지는 등기를 맡길 법무사에게 확인하고, 해당하지 않으면 계산기에서 인지세 자동 계산을 끄세요. 계산기는 빠뜨리는 것보다 낫도록 보수적으로 포함해 둡니다.
+        인지세법은 부동산 소유권 이전에 관한 <strong>증서(계약서 등)</strong>에 세금을 매깁니다. 매매계약서를 쓰지 않는 법원 경매에서 과세 대상 증서가 있는지는 등기를 맡길 법무사에게 확인하고, 해당하지 않으면 계산기에서 인지세 자동 계산을 끄세요. 계산기는 빠뜨리는 것보다 낫도록 보수적으로 포함해 둡니다. 다만 주택은 기재금액이 {eokW(HOUSE_TRANSFER_STAMP_EXEMPT_MAX)}원 이하면 비과세(인지세법 제6조 5호)라 0원으로 계산합니다.
       </Callout>
 
       {/* 3. 부대비용 10대 항목 */}

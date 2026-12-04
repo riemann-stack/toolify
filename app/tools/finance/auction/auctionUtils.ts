@@ -2,7 +2,7 @@
 
 import {
   calcHouseAcquisitionTax, calcNonHouseAcquisitionTax, type AcqTaxBreakdown,
-  HOUSE_STANDARD_BRACKETS, PROPERTY_TRANSFER_STAMP_TAX,
+  HOUSE_STANDARD_BRACKETS, PROPERTY_TRANSFER_STAMP_TAX, HOUSE_TRANSFER_STAMP_EXEMPT_MAX,
 } from '@/lib/krAcquisitionTax'
 import { CURRENT_HOUSE_FEE_SCHEDULE, OTHER_PROPERTY_FEE, ppmToPct } from '@/lib/krBrokerageFee'
 import * as loanRules from '@/lib/krLoanRules'
@@ -148,9 +148,10 @@ export function calcLegalFee(priceMan: number): number {
 /** 인지세 구간(만원) — 부동산 소유권 이전 증서 기재금액 over 초과 ~ upTo 이하 → tax. lib PROPERTY_TRANSFER_STAMP_TAX(인지세법 §3①1호) */
 export const STAMP_TAX_BRACKETS_MAN = PROPERTY_TRANSFER_STAMP_TAX.map((b) => ({ over: b.over / 10_000, upTo: b.upTo / 10_000, tax: b.tax / 10_000 }))
 
-/** 인지세: 부동산 거래금액 구간별 정액 (인지세법) */
-export function calcStampTax(priceMan: number): number {
+/** 인지세: 부동산 거래금액 구간별 정액 (인지세법 §3①1호). 주택은 1억원 이하면 비과세(§6 5호) */
+export function calcStampTax(priceMan: number, property: PropertyType): number {
   const T = STAMP_TAX_BRACKETS_MAN
+  if (isHouseType(property) && priceMan <= HOUSE_TRANSFER_STAMP_EXEMPT_MAX / 10_000) return 0   // 주택 1억원 이하 — 비과세
   if (priceMan <= T[0].over) return 0             // 1천만원 이하 — 과세문서 아님
   for (const b of T) if (priceMan <= b.upTo) return b.tax
   return T[T.length - 1].tax
