@@ -13,7 +13,7 @@ import {
 } from './acquisitionTaxUtils'
 import {
   FIRST_HOME_RELIEF, LOW_VALUE_HOUSE_MAX_STD_VALUE, GIFT_HOUSE_HEAVY_MIN_STD_VALUE, NATIONAL_HOUSING_AREA_M2,
-  TEMP_TWO_HOMES_DISPOSAL_YEARS, ACQ_REFORM_PROPOSAL_2026,
+  TEMP_TWO_HOMES_DISPOSAL_YEARS, ACQ_REFORM_PROPOSAL_2026, NATIONAL_HOUSING_AREA_M2_TOWN, HOUSE_COUNT_RIGHTS_FROM, GIFT_MARKET_VALUE_BASE_FROM,
 } from '@/lib/krAcquisitionTax'
 
 const STORAGE_KEY = 'youtil:acquisition-tax:inputs-v1'
@@ -175,7 +175,7 @@ export default function AcquisitionTaxClient() {
               value={st.value} onChange={e => set('value', commaInput(e.target.value))} placeholder="0" />
             <span className="ui-unit">원</span>
           </div>
-          <p className="ui-helper" id="acq-value-help"><strong>{koreanWon(value)}</strong>{st.cause === 'inherit' ? ' · 상속은 시가가 아니라 시가표준액이 과세표준입니다' : st.cause === 'gift' ? ' · 2023년부터 증여는 시가인정액 기준' : ''}</p>
+          <p className="ui-helper" id="acq-value-help"><strong>{koreanWon(value)}</strong>{st.cause === 'inherit' ? ' · 상속은 시가가 아니라 시가표준액이 과세표준입니다' : st.cause === 'gift' ? ` · ${GIFT_MARKET_VALUE_BASE_FROM.slice(0, 4)}년부터 증여는 시가인정액 기준` : ''}</p>
           <div className="ui-chips" role="group" aria-label="금액 빠른 입력">
             {PRESETS.map(p => (
               <button key={p} type="button" className="ui-chip" aria-pressed={value === p} onClick={() => set('value', commaInput(String(p)))}>
@@ -190,14 +190,14 @@ export default function AcquisitionTaxClient() {
             value={st.homeCount}
             options={[1, 2, 3, 4].map(n => ({ id: n as AcqState['homeCount'], label: n === 4 ? '4주택+' : `${n}주택`, disabled: st.corporate }))}
             onChange={v => set('homeCount', v)} />
-          <p className="ui-helper">분양권·입주권·주거용 오피스텔 포함 (2020.8.12 이후)</p>
+          <p className="ui-helper">분양권·입주권·주거용 오피스텔 포함 ({dotDate(HOUSE_COUNT_RIGHTS_FROM)} 이후)</p>
         </>)}
 
         {isHouse && (
           <div className="ui-field">
             <div className="ui-checks">
               <Check checked={st.over85} onChange={v => set('over85', v)} title={`전용면적 ${NATIONAL_HOUSING_AREA_M2}㎡ 초과`}
-                desc="넘으면 농어촌특별세 (읍·면은 100㎡ 기준)" />
+                desc={`넘으면 농어촌특별세 (읍·면은 ${NATIONAL_HOUSING_AREA_M2_TOWN}㎡ 기준)`} />
               {(purchaseHouse || st.cause === 'gift') && (
                 <Check checked={st.adjusted} onChange={v => set('adjusted', v)} title="조정대상지역 주택" disabled={purchaseHouse && st.corporate}
                   desc="서울 전역·경기 12곳 (2025.10.15 지정)" />
