@@ -7,8 +7,13 @@ import {
   INSURANCE_RATES, pensionBaseAt, pensionBaseUntil, toYearMonth,
   type PensionBasePeriod, type RateSet,
 } from '@/lib/krInsuranceRates'
+import { WEEKS_PER_MONTH } from '@/lib/krHourlyPay'
 
 export type InsuranceYear = 2025 | 2026
+
+/** 알바 탭의 주 → 월 환산 주 수 4.345 — lib/krHourlyPay WEEKS_PER_MONTH(365일 ÷ 7일 ÷ 12개월 = 4.3452…)를
+ *  소수 셋째 자리로 (계산기·가이드 문구가 같이 쓴다) */
+export const PART_TIME_WEEKS_PER_MONTH = Math.round(WEEKS_PER_MONTH * 1000) / 1000
 export type CompanySize = 'under150' | 'under1000' | 'over1000'
 
 /** 선택 연도에 적용할 국민연금 기준소득월액 상·하한 구간.

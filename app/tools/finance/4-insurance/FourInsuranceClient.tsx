@@ -6,11 +6,15 @@ import RollingNumber from '@/components/RollingNumber'
 import {
   MIN_HOURLY_WAGE, previousPensionBase, pensionBasePeriodLabel,
   WORKERS_COMP_INDUSTRIES, WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE,
+  INSURANCE_RATES, PENSION_RATE_LAW, PENSION_BASE_START_MONTH, UNEMP_EXTRA_HEADCOUNT, DURUNURI_WORKERS_BELOW,
 } from '@/lib/krInsuranceRates'
-import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, NONTAX_MEAL_MONTHLY, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
+import {
+  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_LONG_TERM_MONTHS, WEEKLY_HOLIDAY_MIN_HOURS, DAILY_WORKER_COVERAGE, weeklyHolidayHours,
+} from '@/lib/krHourlyPay'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState, useSyncExternalStore } from 'react'
-import { calc4Insurance, pensionBaseForYear, yearViewLabel } from './fourInsuranceUtils'
+import { calc4Insurance, pensionBaseForYear, yearViewLabel, PART_TIME_WEEKS_PER_MONTH } from './fourInsuranceUtils'
 import s from './four-insurance.module.css'
 import ResultBand from '@/components/ResultBand'
 
@@ -42,6 +46,13 @@ const fmtComma = (v: string): string => {
 }
 
 const man = (v: number): string => `${(v / 10_000).toLocaleString('ko-KR')}만`
+const r4 = (n: number) => Math.round(n * 1e4) / 1e4
+
+/* 2026년 변경 안내(직장인 탭) — 2025 → 2026 요율 (lib/krInsuranceRates) */
+const R25 = INSURANCE_RATES[2025]
+const R26 = INSURANCE_RATES[2026]
+/* 고용안정·직업능력개발 요율 구간의 상시근로자 수 (150인 · 1,000인) — lib 시행령 §12①1호 */
+const HC = UNEMP_EXTRA_HEADCOUNT
 
 // ─────────────────────────────────────────────
 // 기준일 — 국민연금 기준소득월액 상·하한(매년 7월 개정) 구간 선택용
@@ -147,7 +158,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
   // 두루누리 자격
   const isDuruEligible = useMemo(() => {
     const monthly = parseComma(empSalary)
-    return monthly < 2_700_000 && headN < 10
+    return monthly < 2_700_000 && headN < DURUNURI_WORKERS_BELOW
   }, [empSalary, headN])
 
   // ─────────────────────────────────────────────
@@ -155,15 +166,15 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
   // ─────────────────────────────────────────────
   const partTimeCalc = useMemo(() => {
     const hourly = parseComma(hourlyWage)
-    const monthlyHours = weekHours * 4.345
-    const weeklyExtra = weekHours >= 15 ? hourly * (weekHours / 5) : 0 // 주휴수당 단순화
-    const monthlyExtra = weeklyExtra * 4.345
+    const monthlyHours = weekHours * PART_TIME_WEEKS_PER_MONTH
+    const weeklyExtra = hourly * weeklyHolidayHours(weekHours) // 주휴수당 단순화 (개근 가정 — 주 15시간 미만이면 0)
+    const monthlyExtra = weeklyExtra * PART_TIME_WEEKS_PER_MONTH
     const monthlyBase = hourly * monthlyHours
     const monthlySalary = monthlyBase + monthlyExtra
 
     // 의무 가입 여부 — 국민·건강·고용보험은 월 60시간 이상이면 적용(주 15시간은 주휴수당 기준)
-    const isOver60h = monthlyHours >= 60
-    const isOver15h = weekHours >= 15
+    const isOver60h = monthlyHours >= INSURANCE_MIN_MONTHLY_HOURS
+    const isOver15h = weekHours >= WEEKLY_HOLIDAY_MIN_HOURS
 
     const calc = calc4Insurance({
       monthlySalary,
@@ -246,7 +257,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
       text = [
         `[4대보험 — 사업주 부담 (${year}년)]`,
         `직원 월급: ${fmtKRW(parseComma(empSalary))} × ${headN}명`,
-        `사업장 규모: ${companySize === 'under150' ? '150인 미만' : companySize === 'under1000' ? '150~999인' : '1000인+'}`,
+        `사업장 규모: ${companySize === 'under150' ? `${HC.mid}인 미만` : companySize === 'under1000' ? `${HC.mid}~${HC.large - 1}인` : `${HC.large}인+`}`,
         ``,
         `근로자 부담: ${fmtKRW(employerCalc.employeeTotal)}`,
         `사업주 부담: ${fmtKRW(employerCalc.employerTotal)}`,
@@ -321,7 +332,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>월 보수액·비과세</span>
-              <span className={s.cardLabelHint}>식대 월 20만원까지 비과세</span>
+              <span className={s.cardLabelHint}>식대 월 {man(NONTAX_MEAL_MONTHLY)}원까지 비과세</span>
             </div>
             <div className={s.gridTwo}>
               <div>
@@ -409,10 +420,10 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <span className={s.noticeBadge}>2026년 적용 요율</span>
               <div>2025년 대비 주요 변경사항:</div>
               <ul>
-                <li>국민연금 <strong>9% → 9.5%</strong> (0.5%p ↑, 1998년 이후 28년 만의 인상)</li>
-                <li>건강보험 <strong>7.09% → 7.19%</strong> (0.1%p ↑)</li>
-                <li>장기요양 <strong>0.9182% → 0.9448%</strong> (2.9% ↑)</li>
-                <li>국민연금 기준소득월액 상한 <strong>{pensionPrev ? `${man(pensionPrev.max)} → ` : ''}{man(pensionPeriod.max)}원</strong> ({pensionLabel} · 매년 7월 조정)</li>
+                <li>국민연금 <strong>{R25.pension.total}% → {R26.pension.total}%</strong> ({r4(R26.pension.total - R25.pension.total)}%p ↑, {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만의 인상)</li>
+                <li>건강보험 <strong>{R25.health.total}% → {R26.health.total}%</strong> ({r4(R26.health.total - R25.health.total)}%p ↑)</li>
+                <li>장기요양 <strong>{R25.ltc.rateOfSalary}% → {R26.ltc.rateOfSalary}%</strong> ({((R26.ltc.rateOfSalary / R25.ltc.rateOfSalary - 1) * 100).toFixed(1)}% ↑)</li>
+                <li>국민연금 기준소득월액 상한 <strong>{pensionPrev ? `${man(pensionPrev.max)} → ` : ''}{man(pensionPeriod.max)}원</strong> ({pensionLabel} · 매년 {PENSION_BASE_START_MONTH}월 조정)</li>
                 <li>국민연금 기준소득월액 하한 <strong>{pensionPrev ? `${man(pensionPrev.min)} → ` : ''}{man(pensionPeriod.min)}원</strong></li>
               </ul>
             </div>
@@ -474,9 +485,9 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div style={{ marginTop: 12 }}>
               <span className={s.subLabel}>사업장 규모 (고용보험 사업주 추가 부담률)</span>
               <div className={s.choiceRow} role="group" aria-label="사업장 규모">
-                <button type="button" aria-pressed={companySize === 'under150'} className={`${s.choiceBtn} ${companySize === 'under150'  ? s.choiceActive : ''}`} onClick={() => setCompanySize('under150')}>150인 미만<br /><small style={{ fontSize: 13 }}>+0.25%</small></button>
-                <button type="button" aria-pressed={companySize === 'under1000'} className={`${s.choiceBtn} ${companySize === 'under1000' ? s.choiceActive : ''}`} onClick={() => setCompanySize('under1000')}>150~999인<br /><small style={{ fontSize: 13 }}>+0.65%</small></button>
-                <button type="button" aria-pressed={companySize === 'over1000'} className={`${s.choiceBtn} ${companySize === 'over1000'  ? s.choiceActive : ''}`} onClick={() => setCompanySize('over1000')}>1,000인+<br /><small style={{ fontSize: 13 }}>+0.85%</small></button>
+                <button type="button" aria-pressed={companySize === 'under150'} className={`${s.choiceBtn} ${companySize === 'under150'  ? s.choiceActive : ''}`} onClick={() => setCompanySize('under150')}>{HC.mid}인 미만<br /><small style={{ fontSize: 13 }}>+{INSURANCE_RATES[year].unemp.extra.under150}%</small></button>
+                <button type="button" aria-pressed={companySize === 'under1000'} className={`${s.choiceBtn} ${companySize === 'under1000' ? s.choiceActive : ''}`} onClick={() => setCompanySize('under1000')}>{HC.mid}~{HC.large - 1}인<br /><small style={{ fontSize: 13 }}>+{INSURANCE_RATES[year].unemp.extra.under1000}%</small></button>
+                <button type="button" aria-pressed={companySize === 'over1000'} className={`${s.choiceBtn} ${companySize === 'over1000'  ? s.choiceActive : ''}`} onClick={() => setCompanySize('over1000')}>{HC.large.toLocaleString('ko-KR')}인+<br /><small style={{ fontSize: 13 }}>+{INSURANCE_RATES[year].unemp.extra.over1000}%</small></button>
               </div>
             </div>
 
@@ -606,7 +617,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.duruCard}>
               <span className={s.duruBadge}>두루누리 지원 대상</span>
               <p>
-                월급여 270만원 미만 ✓ · 사업장 10인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
+                월급여 270만원 미만 ✓ · 사업장 {DURUNURI_WORKERS_BELOW}인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
               </p>
               <p style={{ marginTop: 8 }}>
                 <strong>국민연금·고용보험을 최대 80%까지 36개월간 지원</strong>받을 수 있습니다.
@@ -655,7 +666,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
             <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
               월 근무시간 ≈ <strong style={{ color: 'var(--text)' }}>{partTimeCalc.monthlyHours.toFixed(1)}시간</strong>
-              {weekHours >= 15 && <> · 주휴수당 적용 ✓</>}
+              {weekHours >= WEEKLY_HOLIDAY_MIN_HOURS && <> · 주휴수당 적용 ✓</>}
             </p>
           </div>
 
@@ -670,7 +681,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                 </div>
                 <p className={s.heroSub}>
                   기본 {fmt(Math.round(partTimeCalc.monthlySalary - partTimeCalc.weeklyExtra))}원
-                  {weekHours >= 15 && <> + 주휴수당 약 {fmt(Math.round(partTimeCalc.weeklyExtra))}원</>}
+                  {weekHours >= WEEKLY_HOLIDAY_MIN_HOURS && <> + 주휴수당 약 {fmt(Math.round(partTimeCalc.weeklyExtra))}원</>}
                 </p>
               </div>
             </ResultBand>
@@ -683,13 +694,13 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
-                ① 1개월 이상 + 월 60시간 이상 → 국민·건강·고용 의무
+                ① {DAILY_WORKER_COVERAGE.minMonths}개월 이상 + 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상 → 국민·건강·고용 의무
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver60h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
                   {partTimeCalc.isOver60h ? '✓ 의무' : '✕ 면제'}
                 </span>
               </div>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
-                ② 주 15시간 이상 → 주휴수당 발생
+                ② 주 {WEEKLY_HOLIDAY_MIN_HOURS}시간 이상 → 주휴수당 발생
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver15h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
                   {partTimeCalc.isOver15h ? '✓ 발생' : '✕ 없음'}
                 </span>
@@ -713,7 +724,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               </div>
               <div className={`${s.scenarioCard} ${s.scenarioCardB}`}>
                 <p className={s.scenarioTitle}>시나리오 B</p>
-                <p className={s.scenarioName}>{partTimeCalc.isOver60h ? '4대보험 가입 (월 60시간↑ 의무)' : '국민·건강·고용 미적용 (월 60시간 미만)'}</p>
+                <p className={s.scenarioName}>{partTimeCalc.isOver60h ? `4대보험 가입 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간↑ 의무)` : `국민·건강·고용 미적용 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만)`}</p>
                 <div className={s.scenarioRow}><span>세전 월급</span><strong>{fmtKRW(partTimeCalc.withCoverage.gross)}</strong></div>
                 <div className={s.scenarioRow}><span>4대보험 공제</span><strong>{partTimeCalc.withCoverage.deduction > 0 ? `−${fmtKRW(partTimeCalc.withCoverage.deduction)}` : '0원'}</strong></div>
                 <div className={s.scenarioBig}><span>실수령</span><strong>{fmtKRW(partTimeCalc.withCoverage.net)}</strong></div>
@@ -736,7 +747,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           )}
           {parseComma(hourlyWage) > 0 && !partTimeCalc.isOver60h && (
             <div className={s.interpretCard}>
-              월 근무시간이 60시간 미만이라 <strong>국민·건강·고용보험 가입 의무가 없습니다</strong>(근로자 공제 0원). 산재보험만 사업주가 부담합니다. 단, 월 60시간 이상이거나 3개월 이상 계속 근로 시 가입 대상이 될 수 있습니다.
+              월 근무시간이 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이라 <strong>국민·건강·고용보험 가입 의무가 없습니다</strong>(근로자 공제 0원). 산재보험만 사업주가 부담합니다. 단, 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상이거나 {UNEMP_LONG_TERM_MONTHS}개월 이상 계속 근로 시 가입 대상이 될 수 있습니다.
             </div>
           )}
 
@@ -752,7 +763,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
 
           <div className={s.interpretCard}>
             단순 실수령액만 보면 미가입이 유리하지만, <strong>장기적 사회보장</strong> 측면에서는 가입이 권장됩니다.
-            특히 1개월 이상 + 월 60시간 이상 근무는 사용자 동의 없이도 의무 가입 대상입니다.
+            특히 {DAILY_WORKER_COVERAGE.minMonths}개월 이상 + 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상 근무는 사용자 동의 없이도 의무 가입 대상입니다.
           </div>
 
           {parseComma(hourlyWage) > 0 && (
