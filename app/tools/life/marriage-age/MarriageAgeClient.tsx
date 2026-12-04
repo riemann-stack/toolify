@@ -7,7 +7,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   COUPLES, LATEST, REGIONS, BAND_LABELS, AGE_MIN, AGE_MAX,
-  ageRank, peakAge, singleAgeBars, regionBandShares, findRegion, segLabel, type Sex,
+  ageRank, peakAge, singleAgeBars, regionBandShares, findRegion, segLabel, marriageAgeShare, type Sex,
 } from './marriageAgeData'
 import s from './marriage-age.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -47,6 +47,7 @@ export default function MarriageAgeClient() {
 
   const ageNum = parseInt(age, 10)
   const result = useMemo(() => ageRank(sex, ageNum), [sex, ageNum])
+  const share = useMemo(() => (result ? marriageAgeShare({ sex, age: result.age }) : null), [result, sex])
   const bars = useMemo(() => singleAgeBars(sex), [sex])
   const peak = peakAge(sex)
   const nationMean = sex === 'M' ? NATION.m25 : NATION.f25
@@ -143,26 +144,8 @@ export default function MarriageAgeClient() {
         </div>
       </ResultBand>
 
-      {/* 결과 공유 */}
-      {result && (
-        <ShareResult
-          card={{
-            tool: '결혼 나이 백분위 계산기',
-            context: `${sexLabel} · 만 ${result.age}세 첫 결혼`,
-            label: `${LATEST}년 첫 결혼한 ${sexLabel} 100명 중`,
-            value: `${result.rank}번째`,
-            lines: [
-              { label: '나보다 일찍 결혼', value: `${pct1(result.younger)}%` },
-              { label: '나보다 늦게 결혼', value: `${pct1(result.older)}%` },
-            ],
-            basis: `${LATEST} 인구동향조사 혼인통계(초혼 부부 ${COUPLES[LATEST].total.toLocaleString('ko-KR')}쌍)`,
-          }}
-          path="/tools/life/marriage-age"
-          params={{ g: sex, a: result.age }}
-          text={`만 ${result.age}세 첫 결혼은 ${LATEST}년 첫 결혼한 ${sexLabel} 100명 중 ${result.rank}번째`}
-          fileName="youtil-marriage-age"
-        />
-      )}
+      {/* 결과 공유 — marriageAgeShare(카카오톡 미리보기와 같은 값) */}
+      {result && share && <ShareResult {...share} path="/tools/life/marriage-age" fileName="youtil-marriage-age" />}
 
       {/* 지역별 */}
       <div className={s.card}>

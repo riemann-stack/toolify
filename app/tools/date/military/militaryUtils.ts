@@ -4,6 +4,8 @@
    날짜는 모두 기기 로컬 0시 Date로 다룬다(new Date('YYYY-MM-DD')는 UTC로 읽혀 쓰지 않는다).
    ────────────────────────────────────────────────────── */
 
+import { intParam, type ShareSpec } from '@/lib/shareSpec'
+
 /* ─── 복무 형태 (병무청 병역이행안내 기준 — 2026년 7월 확인) ─── */
 export interface ServiceType {
   id: string
@@ -121,4 +123,69 @@ export const FULL_18_MONTHS_FROM = new Date(2020, 5, 15) // 2020-06-15 입대자
 /** 현재 기간(18개월)으로 셈하면 실제보다 이른 전역일이 나오는 입대일인가 (육군·해병대, 2020-06-14 이전 입대) */
 export function servedLongerThanNow(serviceId: string, enlist: Date): boolean {
   return PHASED_REDUCTION_SERVICE_IDS.includes(serviceId) && startOfDay(enlist).getTime() < FULL_18_MONTHS_FROM.getTime()
+}
+
+/* ─── 표기·결과 공유(2026-12, lib/shareSpec) ───
+   미리보기(/s/date/military, 카카오톡)는 주소마다 한 번 그려 캐시되므로 여는 날에 따라 바뀌는 D-day·복무율을 넣지 않고
+   전역일(날짜)만 그린다. 화면의 [결과 이미지 공유] 카드는 MilitaryClient가 이 값에 기준일의 D-day·복무율을 덧붙인다. */
+const pad2 = (n: number) => String(n).padStart(2, '0')
+/** 2026-12-04 */
+export function fmtISO(d: Date): string {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+}
+/** 2026년 12월 4일 (금) */
+export function fmtKR(d: Date): string {
+  const wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()]
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${wd})`
+}
+
+/** 직접 입력 복무 개월 범위 */
+export const CUSTOM_MONTHS = { min: 1, max: 60 } as const
+/** 링크로 받는 입대 연도 범위 */
+export const SHARE_YEARS = { min: 1990, max: 2100 } as const
+
+export interface MilitaryShareInput { y: number; m: number; d: number; serviceId: string; months: number }
+
+/** 공유 링크 ?e=2025-06-02&s=army (&c=개월, 직접 입력일 때만) — 모두 맞아야 한다 */
+export function militaryShareInput(p: URLSearchParams): MilitaryShareInput | null {
+  const e = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.get('e') ?? '')
+  if (!e) return null
+  const y = Number(e[1]), m = Number(e[2]), d = Number(e[3])
+  if (y < SHARE_YEARS.min || y > SHARE_YEARS.max || m < 1 || m > 12 || d < 1 || d > daysInMonth(y, m)) return null
+  const s = p.get('s')
+  if (s === 'custom') {
+    const c = intParam(p, 'c', CUSTOM_MONTHS.min, CUSTOM_MONTHS.max)
+    return c === null ? null : { y, m, d, serviceId: 'custom', months: c }
+  }
+  const t = SERVICE_TYPES.find((x) => x.id === s)
+  return t ? { y, m, d, serviceId: t.id, months: t.months } : null
+}
+
+/** 날짜와 무관한 공유 값(미리보기 카드 = 전역일) — 없는 복무 형태·날짜면 null */
+export function militaryShare(i: MilitaryShareInput): ShareSpec | null {
+  const type = SERVICE_TYPES.find((t) => t.id === i.serviceId)
+  if (!type && i.serviceId !== 'custom') return null
+  if (!Number.isInteger(i.months) || i.months < CUSTOM_MONTHS.min || i.months > CUSTOM_MONTHS.max) return null
+  const enlist = new Date(i.y, i.m - 1, i.d)
+  if (enlist.getFullYear() !== i.y || enlist.getMonth() !== i.m - 1 || enlist.getDate() !== i.d) return null
+  const discharge = dischargeDate(enlist, i.months)
+  const totalDays = diffDays(discharge, enlist) + 1
+  const endTerm = type?.endTerm ?? '전역'
+  const endDayLabel = endTerm === '전역' ? '전역일' : `${endTerm}일`
+  const serviceText = `${type ? type.name : '직접 입력'} ${i.months}개월`
+  return {
+    card: {
+      tool: '군대 전역일 계산기',
+      context: `${serviceText} · ${fmtISO(enlist)} 입대`,
+      label: endDayLabel,
+      value: fmtKR(discharge),
+      lines: [
+        { label: '입대일', value: fmtKR(enlist) },
+        { label: '복무 일수', value: `${totalDays.toLocaleString('ko-KR')}일` },
+      ],
+      basis: '입대일을 1일차로 센 복무 일수 기준 · 연장 사유는 반영하지 않음',
+    },
+    params: { e: fmtISO(enlist), s: i.serviceId, c: i.serviceId === 'custom' ? i.months : undefined },
+    text: `${serviceText} · ${fmtISO(enlist)} 입대 → ${endDayLabel} ${fmtISO(discharge)}`,
+  }
 }

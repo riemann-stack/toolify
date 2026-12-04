@@ -14,8 +14,11 @@ import {
   SPACE_TYPES, spaceById, colorTempTone, LED_PRESETS, DEFAULT_LUMEN_PER_LIGHT,
   BULB_EFFICIENCY, bulbById, lumensFromWatts, equivalentRows, annualCost, DAILY_HOURS,
   INCANDESCENT_EQUIV, quickRefRows, recommendLeds, gridLayout,
+  lightingShare, lightingShareInput,
 } from './lightingUtils'
 import ResultBand from '@/components/ResultBand'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams } from '@/components/useUrlParams'
 import { commaDisplay, stripComma } from '@/lib/numInput'
 
 /* ─────────────────────────────────────────────────────────
@@ -84,6 +87,30 @@ export default function LightingClient() {
   const kwhPrice = parseClamp(kwhPriceStr, KWH_PRICE_LIMIT.min, KWH_PRICE_LIMIT.max, DEFAULT_KRW_PER_KWH)
 
   const [copied, setCopied] = useState(false)
+  /** 세부 조정 펼침 — 링크 값이 기본값과 다르면 열린 채로 */
+  const [adjustOpen, setAdjustOpen] = useState(false)
+
+  // 공유 링크(?s=livingRoom&py=15 · ?s=bedroom&w=3.2&l=4, 세부 조정 h·i·k·lm)로 열면 같은 입력으로 — 마운트 뒤 1회, 범위 안 값만
+  useUrlParams((p) => {
+    const i = lightingShareInput(p)
+    if (!i) return
+    setTab('calc')
+    setSpaceId(i.spaceId)
+    if (i.pyung !== null) {
+      setSizeMode('pyung')
+      if (PYUNG_OPTIONS.includes(i.pyung)) { setPyung(i.pyung); setPyungCustom(null) } else setPyungCustom(String(i.pyung))
+    } else {
+      setSizeMode('meter')
+      setWidthM(String(i.widthM))
+      setLengthM(String(i.lengthM))
+    }
+    setHeightStr(String(i.heightM))
+    setIntensity(i.intensity)
+    setLightingType(i.type)
+    setLumenPerLight(String(i.lumenPerLight))
+    setLedPresetW(LED_PRESETS.find(x => x.lm === i.lumenPerLight)?.w ?? null)
+    if (i.heightM !== CEILING_BASE_M || i.intensity !== 'standard' || i.type !== 'direct' || i.lumenPerLight !== DEFAULT_LUMEN_PER_LIGHT) setAdjustOpen(true)
+  })
 
   /* ─── 입력 검사 ─── */
   const pyungField = pyungCustom !== null ? parseField(pyungCustom, PYUNG_LIMIT.min, PYUNG_LIMIT.max) : { value: pyung, error: null as FieldError }
@@ -136,6 +163,21 @@ export default function LightingClient() {
   const lplLabel = lumenField.value !== null ? `1개 ${fmt(lumenField.value)} lm` : '1개 — lm'
 
   const recommendations = useMemo(() => (calc ? recommendLeds(calc.totalLumens) : []), [calc])
+
+  /* 결과 공유 — 지금 입력(평수 또는 가로×세로, 세부 조정)을 링크에 담는다 */
+  const share = useMemo(() => {
+    if (!calc || !dims) return null
+    return lightingShare({
+      spaceId,
+      pyung: sizeMode === 'pyung' ? pyungField.value : null,
+      widthM: dims.width,
+      lengthM: dims.length,
+      heightM: calc.heightM,
+      intensity,
+      type: lightingType,
+      lumenPerLight: calc.lpl,
+    })
+  }, [calc, dims, spaceId, sizeMode, pyungField.value, intensity, lightingType])
 
   function selectLed(w: number) {
     const led = LED_PRESETS.find(p => p.w === w)
@@ -365,8 +407,11 @@ export default function LightingClient() {
             </div>
           </ResultBand>
 
+          {/* 결과 공유 — 이미지·링크(공간·면적·세부 조정을 담는다) */}
+          {share && <ShareResult {...share} path="/tools/interior/lighting" fileName="youtil-lighting" />}
+
           {/* 세부 조정 — 기본값(천장 2.4m·표준·직접·1,500 lm)으로 접어 두고 요약에 지금 값을 보인다 */}
-          <details className={`${styles.card} ${styles.adjust}`}>
+          <details className={`${styles.card} ${styles.adjust}`} open={adjustOpen} onToggle={e => setAdjustOpen(e.currentTarget.open)}>
             <summary className={styles.adjustSummary}>
               <span className={styles.adjustTitle}>세부 조정</span>
               <span className={styles.adjustValues}>

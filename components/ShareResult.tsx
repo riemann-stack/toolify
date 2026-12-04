@@ -5,12 +5,16 @@
      공유 시트가 파일을 못 받으면(데스크톱 등) PNG로 내려받는다.
    ─ 링크: 도구 경로 + 입력값 쿼리(params). 받은 사람이 같은 결과를 보고 '나도 계산해 보기'로 이어진다.
      쿼리는 각 도구가 마운트 뒤 useUrlParams로 검증해 읽는다(서버 searchParams 금지 — SSG 유지).
+     결과 미리보기가 있는 도구(lib/sharePreview)는 보내는 주소가 youtil.kr/s/<분야>/<도구>?입력값 — 카카오톡 미리보기에
+     결과 그림·문장이 뜨고, 누르면 같은 도구 주소로 옮긴다. 보관함이 읽는 data-share-url은 도구 주소 그대로.
    ─ 개인 금액처럼 링크·이미지에 넣으면 안 되는 값은 도구가 card·params에서 빼고 note로 알린다(자산 순위).
    ─ 복사 토스트 1500ms. GA·외부 전송 없음. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import UiIcon from './UiIcon'
 import styles from './ShareResult.module.css'
 import { renderShareCard, type ShareCardData } from '@/lib/shareCard'
+import { shareQuery } from '@/lib/shareSpec'
+import { sharePreviewPath } from '@/lib/sharePreview'
 
 type ShareNavigator = Navigator & { canShare?: (data: ShareData) => boolean }
 
@@ -36,13 +40,11 @@ export default function ShareResult({ card, path, params, text, fileName, note }
   const fileRef = useRef<File | null>(null)
   const timer = useRef<number | undefined>(undefined)
 
-  const query = useMemo(() => {
-    const q = new URLSearchParams()
-    for (const [k, v] of Object.entries(params ?? {})) if (v !== undefined && v !== '') q.set(k, String(v))
-    const s = q.toString()
-    return s ? `?${s}` : ''
-  }, [params])
+  const query = useMemo(() => shareQuery(params ?? {}), [params])
+  /** 도구 주소(보관함·화면에서 다시 열기) */
   const url = `${ORIGIN}${path}${query}`
+  /** 보내는 주소 — 결과 미리보기가 있는 도구는 /s/ 주소(받는 쪽 미리보기에 결과가 보인다) */
+  const sendUrl = `${ORIGIN}${sharePreviewPath(path) ?? path}${query}`
   const cardKey = JSON.stringify(card)
 
   // 결과가 바뀌면 이미지를 미리 그린다(누르는 순간에는 그리지 않는다 — 사파리 공유 시트 제한)
@@ -69,7 +71,7 @@ export default function ShareResult({ card, path, params, text, fileName, note }
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(sendUrl)
       flash('링크를 복사했어요')
     } catch {
       flash('복사하지 못했어요. 주소창의 링크를 길게 눌러 복사하세요')
@@ -79,7 +81,7 @@ export default function ShareResult({ card, path, params, text, fileName, note }
   const shareLink = async () => {
     const nav = navigator as ShareNavigator
     if (typeof nav.share === 'function') {
-      try { await nav.share({ title: card.tool, text, url }); return } catch (e) {
+      try { await nav.share({ title: card.tool, text, url: sendUrl }); return } catch (e) {
         if (e instanceof DOMException && e.name === 'AbortError') return
       }
     }
@@ -91,7 +93,7 @@ export default function ShareResult({ card, path, params, text, fileName, note }
     if (!file) { await shareLink(); return }
     const nav = navigator as ShareNavigator
     if (typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] })) {
-      try { await nav.share({ files: [file], text: `${text} ${url}` }); return } catch (e) {
+      try { await nav.share({ files: [file], text: `${text} ${sendUrl}` }); return } catch (e) {
         if (e instanceof DOMException && e.name === 'AbortError') return
       }
     }

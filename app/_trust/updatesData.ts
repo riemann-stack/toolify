@@ -32,6 +32,16 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-04',
     kind: 'imp',
+    title: '결과 공유 — 카카오톡 미리보기에 결과가 보이고, 공유되는 계산기가 12곳으로',
+    text: '라면 물양·음역대·양력 음력·조명 밝기·연호·인터넷 회선 진단 계산기 결과 아래에도 [결과 이미지 공유]·[링크 공유]·[링크 복사]를 붙였습니다. 링크에는 입력값이 담겨 받은 사람의 계산기가 같은 결과로 열리고, 음역대·회선 진단은 받은 결과를 \'받은 결과\'로 따로 보여 주어 내 측정과 섞이지 않습니다. 이 6곳과 키·체력·결혼 나이·출퇴근 시간·화폐가치·전역일 계산기의 공유 링크는 이제 카카오톡·페이스북·X 미리보기에 계산기 소개 대신 그 결과(문장과 결과 그림)가 보입니다. 전역일 미리보기에는 날마다 바뀌는 D-day 대신 전역일을 적습니다. 자산·몸무게 순위는 링크에 금액·몸무게를 담지 않아 지금처럼 계산기 소개가 보입니다.',
+    tools: [
+      '/tools/cooking/ramen', '/tools/art/vocal-range', '/tools/date/lunar', '/tools/interior/lighting', '/tools/date/history-era', '/tools/dev/network-test',
+      '/tools/life/height-rank', '/tools/sports/fitness-rank', '/tools/life/marriage-age', '/tools/life/commute-time', '/tools/finance/historical-money', '/tools/date/military',
+    ],
+  },
+  {
+    date: '2026-12-04',
+    kind: 'imp',
     title: '화면 전환 — 누른 계산기 아이콘이 제목 자리로 이어집니다',
     text: '목록(홈·분야·전체 도구·상황별 가이드·이어서 해 볼 계산)에서 계산기를 누르면 그 카드의 아이콘이 새 화면의 제목 아이콘 자리로 옮겨 가며 이어지고, 새 화면은 0.2초 동안 옅게 떠오릅니다. 하단 탭·메뉴로 옮길 때도 새 화면이 살짝 떠오릅니다. 뒤로·앞으로 가기는 지금처럼 바로 바뀌고, 기기에서 \'동작 줄이기\'를 켜 두면 움직이지 않고 옅어지기만 합니다. 홈의 \'요즘 많이 찾는 계산기\' 줄에도 계산기 아이콘을 붙였습니다.',
   },

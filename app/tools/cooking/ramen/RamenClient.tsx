@@ -17,9 +17,13 @@ import {
   calcRamen,
   buildTimeline,
   formatTime,
+  ramenShare,
+  ramenShareInput,
   type RamenType,
 } from './ramenUtils'
 import ResultBand from '@/components/ResultBand'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams } from '@/components/useUrlParams'
 
 type TabId = 'main' | 'topping' | 'preset' | 'nutrition'
 
@@ -66,11 +70,26 @@ export default function RamenClient() {
   const [brothId, setBrothId] = useState('normal')
   const [textureId, setTextureId] = useState(DEFAULT_TEXTURE_ID)
   const [toppings, setToppings] = useState<string[]>([])
+  /** 세부 조정 펼침 — 링크 값이 기본값과 다르면 열린 채로 */
+  const [optsOpen, setOptsOpen] = useState(false)
+
+  // 공유 링크(?r=shin&n=2&b=mild&t=firm&p=egg)로 열면 같은 입력으로 — 마운트 뒤 1회, 허용 값만(ramenShareInput)
+  useUrlParams((p) => {
+    const i = ramenShareInput(p)
+    if (!i) return
+    setRamenId(i.ramenId)
+    setCount(i.count)
+    setBrothId(i.brothId)
+    setTextureId(i.textureId)
+    setToppings(i.toppings)
+    if (i.brothId !== 'normal' || i.textureId !== DEFAULT_TEXTURE_ID || i.toppings.length > 0) setOptsOpen(true)
+  })
 
   const result = useMemo(() => calcRamen({
     ramenId, count, brothStrengthId: brothId, textureId, toppings,
   }), [ramenId, count, brothId, textureId, toppings])
   const timeline = useMemo(() => (result ? buildTimeline(result) : []), [result])
+  const share = useMemo(() => ramenShare({ ramenId, count, brothId, textureId, toppings }), [ramenId, count, brothId, textureId, toppings])
 
   const ramen = RAMEN_TYPES.find(r => r.id === ramenId)
   // 빠른 선택 칩 — 목록 탭에서 고른 다른 라면은 맨 앞에 붙여 선택이 보이게
@@ -226,8 +245,11 @@ export default function RamenClient() {
             </div>
           )}
 
+          {/* 결과 공유 — 이미지·링크(라면·개수·국물·익힘·토핑을 담는다) */}
+          {share && <ShareResult {...share} path="/tools/cooking/ramen" fileName="youtil-ramen" />}
+
           {/* 세부 조정 — 농도·익힘·토핑을 접어 두고 요약 줄에 지금 값 */}
-          <details className={`ui-opts ${styles.opts}`}>
+          <details className={`ui-opts ${styles.opts}`} open={optsOpen} onToggle={e => setOptsOpen(e.currentTarget.open)}>
             <summary>
               <span className="ui-optsL">세부 조정</span>
               <span className="ui-optsV">
@@ -361,7 +383,7 @@ export default function RamenClient() {
 
               {/* 액션 */}
               <button type="button" className={`${styles.copyBtn} ${copyState === 'ok' ? styles.copied : ''} ${copyState === 'fail' ? styles.copyFail : ''}`} onClick={copyResult}>
-                {copyState === 'ok' ? '복사했어요' : copyState === 'fail' ? '복사하지 못했어요' : '결과 복사 (카톡 공유)'}
+                {copyState === 'ok' ? '복사했어요' : copyState === 'fail' ? '복사하지 못했어요' : '결과 글로 복사'}
               </button>
               <div className={styles.actionGrid}>
                 <button type="button" className={styles.actionBtn} onClick={() => setTab('topping')}>토핑·시간 자세히</button>

@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import ResultBand from '@/components/ResultBand'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams } from '@/components/useUrlParams'
 import styles from './vocal-range.module.css'
 import { todayStr } from '@/lib/date'
 import {
@@ -13,7 +15,7 @@ import {
 } from './pitchAnalyzer'
 import { midiToNote, midiCents, NOTE_NAMES } from './noteUtils'
 import {
-  VOCAL_RANGES, LEGACY_CLASS_NAMES, classifyVocalRange, matchSongs, type VocalGender,
+  VOCAL_RANGES, LEGACY_CLASS_NAMES, matchSongs, vocalClassCandidates, vocalShare, vocalShareInput, type VocalGender,
 } from './vocalData'
 
 type Tab = 'live' | 'measure' | 'result' | 'log'
@@ -168,6 +170,27 @@ export default function VocalRangeClient() {
   const [history, setHistory] = useState<MeasureRecord[]>([])
   useEffect(() => { setHistory(loadHistory()) }, [])
 
+  /* 공유 링크(?lo=48&hi=67&f=72&g=f)로 연 '받은 음역대' — 마운트 뒤 1회, 허용 값만(vocalShareInput).
+     결과 탭에 받은 값으로 보여 주고(제목 '받은 음역대', 공유·기록 저장 없음), 내가 측정을 시작하면 지운다(dropLinkResult) */
+  const [fromLink, setFromLink] = useState(false)
+  useUrlParams((p) => {
+    const i = vocalShareInput(p)
+    if (!i) return
+    setMeasuredLowMidi(i.lo)
+    setMeasuredHighMidi(i.hi)
+    setFalsettoHighMidi(i.f)
+    setGender(i.g)
+    setFromLink(true)
+    setTab('result')
+  })
+  const dropLinkResult = () => {
+    if (!fromLink) return
+    setFromLink(false)
+    setMeasuredLowMidi(null)
+    setMeasuredHighMidi(null)
+    setFalsettoHighMidi(null)
+  }
+
   const resetLive = () => {
     lastSampleRef.current = null
     rmsRef.current = 0
@@ -207,6 +230,7 @@ export default function VocalRangeClient() {
 
   const startAnalyzer = async () => {
     if (startingRef.current) return
+    dropLinkResult()
     startingRef.current = true
     setRequesting(true)
     setError(null)
@@ -273,6 +297,7 @@ export default function VocalRangeClient() {
   }
 
   const beginStep = (step: Step) => {
+    dropLinkResult()
     if (!running) startAnalyzer()
     stepStartTimeRef.current = wallClock()
     if (step === 'low') setMeasuredLowMidi(null)
@@ -346,21 +371,11 @@ export default function VocalRangeClient() {
     return calcRangeStats(stableNotes)
   }, [measuredLowMidi, measuredHighMidi, stableNotes])
 
-  /* 5반음 미만(한두 음만 측정)이면 중간점 분류가 무의미 — 분류 보류.
-     성별 미선택이면 남성·여성 기준 분류를 함께 보여줌 (남녀 분류를 섞어 비교하면 여성 음역이 카운터테너로 잡힘).
-     여성 기준표(소프라노 C4~C6 등)는 두성까지 포함한 범위라, 가성 최고음을 쟀으면 여성 기준에는 그 값을 쓴다
-     — 진성 최고음만으로 비교하면 흔한 여성 음역이 한 단계 낮은 성부로 밀렸다(2026-12) */
-  const classCandidates = useMemo(() => {
-    if (!stats || stats.rangeSemitones < 5) return []
-    const genders: VocalGender[] = gender ? [gender] : ['male', 'female']
-    return genders
-      .map(g => {
-        const withFalsetto = g === 'female' && falsettoHighMidi !== null && falsettoHighMidi > stats.highestMidi
-        const top = withFalsetto ? falsettoHighMidi : stats.highestMidi
-        return { gender: g, withFalsetto, range: classifyVocalRange(stats.lowestMidi, top, g) }
-      })
-      .filter((c): c is { gender: VocalGender; withFalsetto: boolean; range: NonNullable<typeof c.range> } => c.range !== null)
-  }, [stats, gender, falsettoHighMidi])
+  /* 가장 가까운 성부 — 5반음 미만이면 보류, 성별 미선택이면 남녀 기준을 함께, 여성 기준은 가성 최고음까지(vocalData — 공유 카드와 같은 함수) */
+  const classCandidates = useMemo(
+    () => (stats ? vocalClassCandidates(stats.lowestMidi, stats.highestMidi, falsettoHighMidi, gender) : []),
+    [stats, gender, falsettoHighMidi],
+  )
   const classLabel = classCandidates
     .map(c => `${gender ? '' : `${c.gender === 'male' ? '남성' : '여성'}이면 `}${c.range.name}${c.withFalsetto ? '(가성 포함 기준)' : ''}`)
     .join(' · ')
@@ -369,6 +384,13 @@ export default function VocalRangeClient() {
     () => stats ? matchSongs(stats.lowestMidi, stats.highestMidi) : [],
     [stats],
   )
+
+  /* 결과 공유 — 내가 잰 결과만(받은 음역대는 다시 공유하지 않는다) */
+  const share = useMemo(() => {
+    if (!stats || fromLink) return null
+    const f = falsettoHighMidi !== null && falsettoHighMidi > stats.highestMidi ? falsettoHighMidi : null
+    return vocalShare({ lo: stats.lowestMidi, hi: stats.highestMidi, f, g: gender })
+  }, [stats, fromLink, falsettoHighMidi, gender])
 
   /* 저장 */
   const [saved, setSaved] = useState(false)
@@ -667,7 +689,7 @@ export default function VocalRangeClient() {
               </div>
               <ResultBand title="측정 결과" live={false}>
                 <div className={`${styles.hero} ui-receipt`} role="status">
-                  <div className={styles.heroLabel}>당신의 음역대</div>
+                  <div className={styles.heroLabel}>{fromLink ? '받은 음역대' : '당신의 음역대'}</div>
                   <div className={styles.heroRange}>
                     {lowNote.name}<span className={styles.heroTilde}> ~ </span>{highNote.name}
                   </div>
@@ -698,6 +720,16 @@ export default function VocalRangeClient() {
                   )}
                 </div>
               </ResultBand>
+
+              {/* 결과 공유 — 내가 잰 음역만. 링크로 받은 음역이면 내 음역 재 보기로 */}
+              {fromLink ? (
+                <div className={styles.linkNote}>
+                  <p>링크로 받은 음역대예요. 이 음역에 들어오는 노래는 아래에서 볼 수 있어요.</p>
+                  <button type="button" className="ui-btn ui-btn-primary ui-btn-block" onClick={() => selectTab('measure')}>내 음역 재 보기</button>
+                </div>
+              ) : share && (
+                <ShareResult {...share} path="/tools/art/vocal-range" fileName="youtil-vocal-range" />
+              )}
 
               {/* 피아노 건반 */}
               <div className={styles.card}>
@@ -798,7 +830,7 @@ export default function VocalRangeClient() {
                 </div>
               )}
 
-              <div className={styles.resultActions}>
+              {!fromLink && <div className={styles.resultActions}>
                 <button type="button" className={`ui-btn ui-btn-outline ui-btn-block ${copied ? styles.done : ''}`}
                   onClick={() => copy(`내 음역대: ${lowNote.name}~${highNote.name} · ${stats.octaves}옥타브${classLabel ? ` · 가장 가까운 성부 ${classLabel}` : ''}${falsettoNote ? ` · 가성 ${falsettoNote.name}` : ''}`)}>
                   {copied ? '복사됨' : '결과 복사'}
@@ -806,7 +838,7 @@ export default function VocalRangeClient() {
                 <button type="button" className={`ui-btn ui-btn-outline ui-btn-block ${saved ? styles.done : ''}`}
                   onClick={handleSave}>{saved ? '저장됨' : '기록 저장'}</button>
                 <button type="button" className="ui-btn ui-btn-outline ui-btn-block" onClick={() => setTab('measure')}>다시 측정</button>
-              </div>
+              </div>}
             </>
           )}
         </div>

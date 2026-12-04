@@ -4,7 +4,8 @@
    ※ 본 데이터는 일반 참고용 (개체차·곡 버전·라이브 키 등 변동)
    ────────────────────────────────────────────────────── */
 
-import { noteNameToMidi } from './noteUtils'
+import { midiToNote, noteNameToMidi } from './noteUtils'
+import { intParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
 
 export interface VocalRange {
   id: string
@@ -170,4 +171,72 @@ export function classifyVocalRange(lowMidi: number, highMidi: number, gender?: V
     }
   }
   return best
+}
+
+/* ─── 가장 가까운 성부 후보 — 화면(결과 탭)·공유 카드가 같이 쓴다 ───
+   5반음 미만(한두 음만 측정)이면 중간점 분류가 무의미해 보류([]).
+   성별을 고르지 않았으면 남성·여성 기준을 함께(남녀 분류를 섞어 비교하면 여성 음역이 카운터테너로 잡힘).
+   여성 기준표(소프라노 C4~C6 등)는 두성까지 포함한 범위라, 가성 최고음을 쟀으면 여성 기준에는 그 값을 쓴다
+   — 진성 최고음만으로 비교하면 흔한 여성 음역이 한 단계 낮은 성부로 밀렸다(2026-12) */
+export interface VocalClassCandidate { gender: VocalGender; withFalsetto: boolean; range: VocalRange }
+
+export function vocalClassCandidates(lowMidi: number, highMidi: number, falsettoHighMidi: number | null, gender: VocalGender | null): VocalClassCandidate[] {
+  if (highMidi - lowMidi < 5) return []
+  const genders: VocalGender[] = gender ? [gender] : ['male', 'female']
+  return genders
+    .map(g => {
+      const withFalsetto = g === 'female' && falsettoHighMidi !== null && falsettoHighMidi > highMidi
+      const top = withFalsetto && falsettoHighMidi !== null ? falsettoHighMidi : highMidi
+      return { gender: g, withFalsetto, range: classifyVocalRange(lowMidi, top, g) }
+    })
+    .filter((c): c is VocalClassCandidate => c.range !== null)
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) ───
+   링크 ?lo=48&hi=67&f=72&g=f — 진성 최저·최고음(MIDI), 가성 최고음(있으면), 분류 기준 성별(골랐으면).
+   받은 사람의 측정기는 이 값을 '받은 음역대'로 결과 탭에 보여 준다(내 음역은 직접 재야 한다). */
+export interface VocalShareInput { lo: number; hi: number; f: number | null; g: VocalGender | null }
+
+/** 측정할 수 있는 음 — 분석기 63Hz(B1)~2,200Hz(C#7) 언저리를 넉넉히 */
+export const VOCAL_SHARE_MIDI = { min: 30, max: 100 } as const
+
+export function vocalShareInput(p: URLSearchParams): VocalShareInput | null {
+  const lo = intParam(p, 'lo', VOCAL_SHARE_MIDI.min, VOCAL_SHARE_MIDI.max)
+  const hi = intParam(p, 'hi', VOCAL_SHARE_MIDI.min, VOCAL_SHARE_MIDI.max)
+  if (lo === null || hi === null || hi < lo) return null
+  const f = intParam(p, 'f', VOCAL_SHARE_MIDI.min, VOCAL_SHARE_MIDI.max)
+  const g = pickParam(p, 'g', ['m', 'f'] as const)
+  return { lo, hi, f: f !== null && f > hi ? f : null, g: g === 'm' ? 'male' : g === 'f' ? 'female' : null }
+}
+
+/** 음역 폭 — 옥타브(소수 1자리)·반음 */
+export function vocalSpan(lo: number, hi: number): { octaves: number; semitones: number } {
+  return { octaves: Math.round(((hi - lo) / 12) * 10) / 10, semitones: hi - lo }
+}
+
+export function vocalShare(i: VocalShareInput): ShareSpec {
+  const low = midiToNote(i.lo)
+  const high = midiToNote(i.hi)
+  const { octaves, semitones } = vocalSpan(i.lo, i.hi)
+  const cands = vocalClassCandidates(i.lo, i.hi, i.f, i.g)
+  const classValue = cands.length === 0
+    ? '보류 (5반음 미만)'
+    : cands.map(c => `${i.g ? '' : c.gender === 'male' ? '남 ' : '여 '}${c.range.name}`).join(' · ')
+  const lines = [
+    { label: '음역 폭', value: `${octaves}옥타브 · ${semitones}반음` },
+    { label: '가장 가까운 성부', value: classValue },
+  ]
+  if (i.f !== null) lines.push({ label: '가성 최고음', value: midiToNote(i.f).name })
+  return {
+    card: {
+      tool: '음역대 측정기',
+      context: `${low.korean} ~ ${high.korean}`,
+      label: '내 음역대',
+      value: `${low.name} ~ ${high.name}`,
+      lines,
+      basis: '마이크로 잰 진성 음역 · 성부는 중간점으로 고른 간이 분류',
+    },
+    params: { lo: i.lo, hi: i.hi, f: i.f ?? undefined, g: i.g === 'male' ? 'm' : i.g === 'female' ? 'f' : undefined },
+    text: `내 음역대는 ${low.name}~${high.name} (${octaves}옥타브)`,
+  }
 }

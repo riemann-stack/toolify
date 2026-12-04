@@ -6,7 +6,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useUrlParams, numParam } from '@/components/useUrlParams'
 import {
   REGIONS, MODES, BAND_LABELS, MINUTES_MAX, WORKDAYS_PER_YEAR,
-  commuteRank, bandShares, shareOver60, yearlyHours, findGroup, isMode,
+  commuteRank, bandShares, shareOver60, yearlyHours, findGroup, commuteWho, minLabel, commuteShare,
 } from './commuteData'
 import s from './commute-time.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -14,28 +14,6 @@ import ResultBand from '@/components/ResultBand'
 const pct1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const CHIPS = [15, 20, 30, 40, 60, 90]
 const SIDO = REGIONS.slice(4) // 17개 시도(전국·동·읍·면 다음)
-
-/** 출근 수단별 주어 — 조사(로/으로)까지 손으로 맞춘 문구 */
-const MODE_WHO: Record<string, string> = {
-  '걸어서만 이동': '걸어서 출근하는 사람',
-  '자전거': '자전거로 출근하는 사람',
-  '승용차,승합차(벤)': '승용차·승합차로 출근하는 사람',
-  '화물차(트럭)': '화물차로 출근하는 사람',
-  '광역,시내,마을버스': '버스로 출근하는 사람',
-  '통근·통학차량': '통근버스로 출근하는 사람',
-  '고속,시외버스': '고속·시외버스로 출근하는 사람',
-  '전철,지하철': '전철·지하철로 출근하는 사람',
-  '철도': '기차(철도)로 출근하는 사람',
-  '택시': '택시로 출근하는 사람',
-  '개인형 이동장치': '전동킥보드 등 개인형 이동장치로 출근하는 사람',
-  '복합수단': '여러 수단을 갈아타며 출근하는 사람',
-}
-
-function minLabel(t: number): string {
-  if (t < 60) return `${t}분`
-  const h = Math.floor(t / 60), m = t % 60
-  return m === 0 ? `${h}시간` : `${h}시간 ${m}분`
-}
 
 export default function CommuteTimeClient() {
   const [minutes, setMinutes] = useState('')
@@ -56,7 +34,8 @@ export default function CommuteTimeClient() {
   const over60 = shareOver60(group)
   const inputError = minutes !== '' && (!Number.isFinite(t) || t > MINUTES_MAX) ? `0~${MINUTES_MAX}분 사이로 넣어 주세요.` : null
   const across = useMemo(() => (result ? SIDO.map((g) => ({ g, r: commuteRank(g, result.minutes)! })) : []), [result])
-  const who = isMode(group) ? (MODE_WHO[group.id] ?? `${group.short} 이용자`) : group.id === '전국' ? '전국 통근자' : `${group.short} 통근자`
+  const who = commuteWho(group)
+  const share = useMemo(() => (result ? commuteShare({ minutes: result.minutes, groupId: group.id }) : null), [result, group])
   const hours = result ? yearlyHours(result.minutes) : 0
 
   return (
@@ -123,26 +102,8 @@ export default function CommuteTimeClient() {
         </div>
       </ResultBand>
 
-      {/* 결과 공유 */}
-      {result && (
-        <ShareResult
-          card={{
-            tool: '출퇴근 시간 백분위 계산기',
-            context: `${group.short} · 편도 ${minLabel(result.minutes)}`,
-            label: `${who} 100명 중`,
-            value: `짧은 쪽에서 ${result.rank}번째`,
-            lines: [
-              { label: '1시간 이상 걸리는 사람', value: `${pct1(over60)}%` },
-              { label: `1년 출퇴근(${WORKDAYS_PER_YEAR}일)`, value: `${Math.round(hours).toLocaleString('ko-KR')}시간` },
-            ],
-            basis: '2025 인구주택총조사 표본 통근 인구로 추정',
-          }}
-          path="/tools/life/commute-time"
-          params={{ t: result.minutes, g: group.id === '전국' ? undefined : group.id }}
-          text={`편도 ${minLabel(result.minutes)} 출근은 ${who} 100명 중 짧은 쪽에서 ${result.rank}번째`}
-          fileName="youtil-commute-time"
-        />
-      )}
+      {/* 결과 공유 — commuteShare(카카오톡 미리보기와 같은 값) */}
+      {share && <ShareResult {...share} path="/tools/life/commute-time" fileName="youtil-commute-time" />}
 
       {/* 1년이면 */}
       {result && (

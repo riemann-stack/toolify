@@ -13,7 +13,7 @@ import { todayStr } from '@/lib/date'
 import {
   SERVICE_TYPES, RANK_MONTHS,
   daysInMonth, startOfDay, addDays, diffDays, parseYmd, monthsBefore,
-  dischargeDate, promotionDate, ddayLabel, servedLongerThanNow,
+  dischargeDate, promotionDate, ddayLabel, servedLongerThanNow, fmtISO, fmtKR, militaryShare,
 } from './militaryUtils'
 import ResultBand from '@/components/ResultBand'
 
@@ -26,16 +26,6 @@ const MORE_TYPES = SERVICE_TYPES.filter(t => !QUICK_IDS.includes(t.id))
  * ───────────────────────────────────────────────────────── */
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v))
-}
-function pad(n: number): string {
-  return String(n).padStart(2, '0')
-}
-function fmtISO(d: Date): string {
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
-}
-function fmtKR(d: Date): string {
-  const wd = ['일','월','화','수','목','금','토'][d.getDay()]
-  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${wd})`
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -244,6 +234,27 @@ export default function MilitaryClient({ buildDate }: { buildDate: string }) {
   /* 히어로 머리말 = 공유 카드 라벨 — 남은 날 '전역까지', 당일 '오늘 전역', 지난 뒤 '전역 후' */
   const heroLead = toD > 0 ? `${result.endTerm}까지` : toD === 0 ? `오늘 ${result.endTerm}` : `${result.endTerm} 후`
   const endDayLabel = result.endTerm === '전역' ? '전역일' : `${result.endTerm}일`
+
+  /* ─── 결과 공유 — 링크·미리보기 값은 militaryShare(날짜와 무관), 화면 이미지 카드에만 기준일의 D-day·복무율 ─── */
+  const baseShare = useMemo(
+    () => militaryShare({ y: result.enlist.getFullYear(), m: result.enlist.getMonth() + 1, d: result.enlist.getDate(), serviceId, months: serviceMonths }),
+    [result.enlist, serviceId, serviceMonths],
+  )
+  const share = baseShare && {
+    ...baseShare,
+    card: {
+      ...baseShare.card,
+      label: heroLead,
+      value: ddayLabel(toD),
+      lines: [
+        { label: endDayLabel, value: fmtKR(result.discharge) },
+        { label: '복무율', value: `${result.progress.toFixed(1)}% · ${result.passedDays}/${result.totalDays}일` },
+      ],
+    },
+    text: toD > 0
+      ? `${result.endTerm}까지 ${ddayLabel(toD)} · 복무율 ${result.progress.toFixed(1)}%`
+      : `${endDayLabel} ${fmtISO(result.discharge)}`,
+  }
 
   /* ─── 복사 ─── */
   function handleCopy() {
@@ -597,26 +608,8 @@ export default function MilitaryClient({ buildDate }: { buildDate: string }) {
         정확한 {endDayLabel}은 복무기관·소속 부대 또는 병무청에 확인하세요.
       </div>
 
-      {/* 결과 공유 — 입대일·복무 형태를 링크에 담는다(기준일은 받은 사람의 오늘) */}
-      <ShareResult
-        card={{
-          tool: '군대 전역일 계산기',
-          context: `${serviceText} · ${fmtISO(result.enlist)} 입대`,
-          label: heroLead,
-          value: ddayLabel(toD),
-          lines: [
-            { label: endDayLabel, value: fmtKR(result.discharge) },
-            { label: '복무율', value: `${result.progress.toFixed(1)}% · ${result.passedDays}/${result.totalDays}일` },
-          ],
-          basis: '입대일을 1일차로 센 복무 일수 기준 · 연장 사유는 반영하지 않음',
-        }}
-        path="/tools/date/military"
-        params={{ e: fmtISO(result.enlist), s: serviceId, c: serviceId === 'custom' ? serviceMonths : undefined }}
-        text={toD > 0
-          ? `${result.endTerm}까지 ${ddayLabel(toD)} · 복무율 ${result.progress.toFixed(1)}%`
-          : `${endDayLabel} ${fmtISO(result.discharge)}`}
-        fileName="youtil-military"
-      />
+      {/* 결과 공유 — 입대일·복무 형태를 링크에 담는다(기준일은 받은 사람의 오늘). 미리보기 그림은 전역일, 이 카드는 D-day */}
+      {share && <ShareResult {...share} path="/tools/date/military" fileName="youtil-military" />}
 
       <button type="button" className={`${styles.copyBtn} ${copied ? styles.copied : ''}`} onClick={handleCopy}>
         {copied ? '✓ 복사 완료' : '결과 텍스트 복사'}

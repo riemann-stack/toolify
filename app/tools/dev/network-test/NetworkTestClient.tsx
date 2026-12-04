@@ -3,11 +3,14 @@
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import ResultBand from '@/components/ResultBand'
-import { useEffect, useRef, useState } from 'react'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams } from '@/components/useUrlParams'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import s from './network-test.module.css'
 import {
   calcStats, rateLatency, rateJitter, rateSpeed, responseScore, verdictFor, downloadMbps, parsePop, edgeLabel,
-  PING_COUNT, SITE_TARGETS, type LatencyStats, type Tone, type VerdictLevel,
+  networkShare, networkShareInput, networkShareScore,
+  PING_COUNT, SITE_TARGETS, VERDICT_SHORT, type LatencyStats, type NetworkShareInput, type Tone, type VerdictLevel,
 } from './networkTestUtils'
 
 /* ─── 타입 ─── */
@@ -118,6 +121,10 @@ export default function NetworkTestClient() {
   const [ranSize, setRanSize] = useState<1 | 5>(1)  // 결과를 잰 크기 — 측정 뒤 칩을 바꿔도 결과 문구는 그대로
   const [pop, setPop] = useState<ReturnType<typeof parsePop>>(null)
 
+  // 공유 링크(?p=12.345&j=1.27&x=1&d=85.3)로 받은 측정 결과 — 마운트 뒤 1회, 범위 안 값만. 내 결과로 쓰지 않고 비교용으로만 보인다
+  const [received, setReceived] = useState<NetworkShareInput | null>(null)
+  useUrlParams((p) => { setReceived(networkShareInput(p)) })
+
   const isRunning = phase !== 'idle' && phase !== 'done'
 
   /* 끝나면 결과로 — 단, 측정 중에 사용자가 직접 스크롤했으면 그 자리를 지킨다 */
@@ -210,6 +217,13 @@ export default function NetworkTestClient() {
   const dlGrade = dl ? rateSpeed(dl.mbps) : null
   const done = phase === 'done'
 
+  /* 결과 공유 — 측정이 다 끝난 뒤에만(다운로드까지 담는다) */
+  const share = useMemo(
+    () => (done && ok ? networkShare({ min: ok.min, jitter: ok.jitter, failed: ok.failed, mbps: dl?.mbps ?? null }) : null),
+    [done, ok, dl],
+  )
+  const got = useMemo(() => (received ? networkShareScore(received) : null), [received])
+
   return (
     <div className={s.wrap}>
       <Disclaimer
@@ -248,6 +262,25 @@ export default function NetworkTestClient() {
           <p className={s.startHint}>보통 5~10초 · 데이터 약 {downloadSize}MB</p>
         )}
       </div>
+
+      {/* 링크로 받은 측정 결과 — 비교용(내 회선은 [측정 시작]으로) */}
+      {received && got && (
+        <section className={`${s.card} ${s.received}`} aria-labelledby="nt-got-title">
+          <h3 id="nt-got-title" className={s.cardTitle}>받은 측정 결과<small>링크를 보낸 사람의 회선 — 내 회선과는 관계없어요</small></h3>
+          <p className={s.receivedMain}>
+            <span className={s.receivedNum}>{got.score.total}</span><span className={s.receivedUnit}>점</span>
+            <span className={`${s.receivedVerdict} ${TONE[VERDICT_TONE[got.score.level]]}`}>{VERDICT_SHORT[got.score.level]}</span>
+          </p>
+          <p className={s.receivedMeta}>
+            최소 핑 {got.min.toFixed(1)}ms · 지터 {got.jitter.toFixed(1)}ms
+            {received.failed > 0 && ` · 실패 ${received.failed}/${PING_COUNT}`}
+            {received.mbps !== null && ` · 다운로드 ${received.mbps.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}Mbps`}
+          </p>
+          <p className={s.receivedHint}>
+            {done && score ? `내 회선은 ${score.total}점(${VERDICT_SHORT[score.level]})이에요.` : '[측정 시작]을 누르면 내 회선을 재서 견줘 볼 수 있어요.'}
+          </p>
+        </section>
+      )}
 
       {/* 스크린리더용 결과 알림 — 주 결과 숫자는 아래 data-result-label */}
       <p className="srOnly" role="status">
@@ -292,6 +325,9 @@ export default function NetworkTestClient() {
           </div>
         </ResultBand>
       )}
+
+      {/* 결과 공유 — 이미지·링크(최소 핑·지터·실패 수·다운로드를 담는다) */}
+      {share && <ShareResult {...share} path="/tools/dev/network-test" fileName="youtil-network-test" />}
 
       {/* ─── 응답 시간 ─── */}
       {ok && latGrade && jitGrade && (

@@ -15,6 +15,8 @@
    1965년 공식 값에 이어지도록 둔 추정 앵커 — 자릿수 참고용.
    ────────────────────────────────────────────────────── */
 
+import { decParam, intParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
+
 export type CurrencyEra = 'won_old' | 'hwan' | 'won'  // 圓 / 환 / 원
 
 export interface EraInfo {
@@ -315,3 +317,47 @@ export const REFORMS: ReformEvent[] = [
     from: '10 환', to: '1 원',
     desc: '5·16 이후 군사정부(국가재건최고회의)가 단행. 숨은 자금을 끌어내 산업 자금으로 쓰려 했으나 동원 효과는 제한적. 단위 절하만 정착됨.' },
 ]
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) — 화면의 [결과 이미지 공유]와 카카오톡 미리보기(/s/finance/historical-money)가 같이 쓴다 ─── */
+/** 누적 배수 표기 — 10배 미만은 소수 둘째 자리(×1.23), 이상은 정수 */
+export const fmtFactor = (f: number): string => (f < 10 ? f.toFixed(2) : Math.round(f).toLocaleString('ko-KR'))
+
+/** p: 그해 돈 → 지금 돈, n: 지금 돈 → 그해 가치 */
+export type MoneyShareDir = 'p' | 'n'
+export interface MoneyShareInput { dir: MoneyShareDir; year: number; amount: number }
+
+/** 공유 링크 ?d=p&y=1970&v=10000 — 셋 다 맞아야 한다(연도는 최신 연도 전해까지, 금액 1원~1,000조) */
+export function historicalMoneyShareInput(p: URLSearchParams): MoneyShareInput | null {
+  const dir = pickParam(p, 'd', ['p', 'n'] as const)
+  const year = intParam(p, 'y', YEAR_MIN, YEAR_MAX - 1)
+  const amount = decParam(p, 'v', 1, 1e15)
+  return dir && year !== null && amount !== null ? { dir, year, amount } : null
+}
+
+export function historicalMoneyShare(i: MoneyShareInput): ShareSpec | null {
+  if (!(i.amount > 0) || i.year < YEAR_MIN || i.year > YEAR_MAX - 1) return null
+  const past = i.dir === 'p'
+  const r = past ? convert(i.amount, i.year, YEAR_MAX) : convert(i.amount, YEAR_MAX, i.year)
+  const inEra = eraFromYear(past ? i.year : YEAR_MAX)
+  const out = `${fmtMoney(r.outputAmount)}${r.outputEra.symbol}`
+  const input = `${fmtRaw(i.amount)}${inEra.symbol}`
+  const basis = `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`
+  return {
+    card: past ? {
+      tool: '한국 화폐가치 환산기',
+      context: `${i.year}년 ${input}`,
+      label: `${YEAR_MAX}년 돈으로 바꾸면`,
+      value: out,
+      lines: r.inflationFactor > 1 ? [{ label: '누적 물가 배수', value: `×${fmtFactor(r.inflationFactor)}` }] : [],
+      basis,
+    } : {
+      tool: '한국 화폐가치 환산기',
+      context: `${YEAR_MAX}년 ${input}`,
+      label: `${i.year}년 당시 가치로는`,
+      value: out,
+      basis,
+    },
+    params: { d: i.dir, y: i.year, v: i.amount },
+    text: past ? `${i.year}년 ${input}은 지금 돈으로 약 ${out}` : `지금 ${input}은 ${i.year}년에 약 ${out}`,
+  }
+}
