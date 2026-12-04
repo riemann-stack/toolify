@@ -1,6 +1,15 @@
 /* 퇴직금 실수령액 계산기 — 데이터·계산 유틸 (2023 개정 세법 반영) */
 
-import { progressiveTax } from '@/lib/krIncomeTax'
+import {
+  BRACKETS_2026,
+  LOCAL_INCOME_TAX_RATIO,
+  progressiveTax,
+  RETIREMENT_ANNUALIZE_MONTHS,
+  retirementConvertedDeduction,
+  retirementServiceDeduction,
+} from '@/lib/krIncomeTax'
+import { MONTHLY_WORK_HOURS } from '@/lib/krInsuranceRates'
+import { AVG_WAGE_MONTHS, RETIREMENT_PAY } from '@/lib/krLabor'
 
 export type PensionMode = 'normal' | 'db' | 'dc' | 'irp'
 
@@ -84,8 +93,8 @@ export function calcThreeMonthPeriod(exitDate: Date): { start: Date; end: Date; 
   const end = new Date(exitDate)              // 퇴사일 포함
   const next = addDays(end, 1)                // 퇴직일(산정 사유 발생일)
   const start = next.getDate() === 1
-    ? new Date(next.getFullYear(), next.getMonth() - 3, 1) // 월말 퇴사: 직전 3개 역월 (89~92일)
-    : addDays(addMonths(end, -3), 1)          // 그 외: 3개월 전 같은 날(월말 클램프) + 1일
+    ? new Date(next.getFullYear(), next.getMonth() - AVG_WAGE_MONTHS, 1) // 월말 퇴사: 직전 3개 역월 (89~92일)
+    : addDays(addMonths(end, -AVG_WAGE_MONTHS), 1)          // 그 외: 3개월 전 같은 날(월말 클램프) + 1일
   return {
     start,
     end,
@@ -136,8 +145,8 @@ export function calcThreeMonthTotal(inp: WageInputs): {
 } {
   const baseTotal = inp.monthlyBase.reduce((a, b) => a + b, 0)
   const allowanceTotal = inp.monthlyAllowance.reduce((a, b) => a + b, 0)
-  const bonusPortion = inp.yearlyBonusMan * 3 / 12
-  const leavePortion = inp.unusedLeaveMan * 3 / 12
+  const bonusPortion = inp.yearlyBonusMan * AVG_WAGE_MONTHS / 12
+  const leavePortion = inp.unusedLeaveMan * AVG_WAGE_MONTHS / 12
   const total = baseTotal + allowanceTotal + bonusPortion + leavePortion
   return { baseTotal, allowanceTotal, bonusPortion, leavePortion, total }
 }
@@ -155,7 +164,7 @@ export function calcAverageWageDaily(threeMonthTotalMan: number, periodDays: num
 export function calcOrdinaryWageDaily(
   monthlyOrdinaryMan: number,
   workHoursPerDay: number,
-  monthlyHours = 209,
+  monthlyHours = MONTHLY_WORK_HOURS,
 ): number {
   const hourlyMan = monthlyOrdinaryMan / monthlyHours
   return hourlyMan * workHoursPerDay
@@ -167,29 +176,21 @@ export function calcOrdinaryWageDaily(
    ───────────────────────────────────────────── */
 
 export function calcSeverance(dailyWageMan: number, daysWorked: number): number {
-  return dailyWageMan * 30 * (daysWorked / 365)
+  return dailyWageMan * RETIREMENT_PAY.daysPerYear * (daysWorked / 365)
 }
 
 /* ─────────────────────────────────────────────
    퇴직소득세 (2023 개정)
    ───────────────────────────────────────────── */
 
-/** 근속연수공제 (만원, N = 근속연수) */
+/** 근속연수공제 (만원, N = 근속연수) — 소득세법 §48①1호, 표는 lib/krIncomeTax RETIREMENT_SERVICE_DEDUCTION */
 export function deductionByYears(years: number): number {
-  if (years <= 0) return 0
-  if (years <= 5) return 100 * years
-  if (years <= 10) return 500 + 200 * (years - 5)
-  if (years <= 20) return 1500 + 250 * (years - 10)
-  return 4000 + 300 * (years - 20)
+  return retirementServiceDeduction(years, 10_000)
 }
 
-/** 환산급여공제 (만원) */
+/** 환산급여공제 (만원) — 소득세법 §48①2호, 표는 lib/krIncomeTax RETIREMENT_CONVERTED_DEDUCTION */
 export function envDeduction(envWageMan: number): number {
-  if (envWageMan <= 800) return envWageMan
-  if (envWageMan <= 7000) return 800 + (envWageMan - 800) * 0.6
-  if (envWageMan <= 10000) return 4520 + (envWageMan - 7000) * 0.55
-  if (envWageMan <= 30000) return 6170 + (envWageMan - 10000) * 0.45
-  return 15170 + (envWageMan - 30000) * 0.35
+  return retirementConvertedDeduction(envWageMan, 10_000)
 }
 
 /** 과세표준 → 산출세액 (만원)
@@ -228,13 +229,13 @@ export function calcSeveranceTax(severanceMan: number, serviceYears: number): Se
 
   const yearsDed = deductionByYears(yearsTax)
   const remained = Math.max(0, severanceMan - yearsDed)
-  const envWage = remained * 12 / yearsTax
+  const envWage = remained * RETIREMENT_ANNUALIZE_MONTHS / yearsTax
   const envDed = envDeduction(envWage)
   const taxBase = Math.max(0, envWage - envDed)
   const rawTax = calcIncomeTax(taxBase)
   /* 퇴직소득세 = 산출세액 × 근속연수 / 12 */
-  const incomeTax = rawTax * yearsTax / 12
-  const localTax = incomeTax * 0.1
+  const incomeTax = rawTax * yearsTax / RETIREMENT_ANNUALIZE_MONTHS
+  const localTax = incomeTax * LOCAL_INCOME_TAX_RATIO
   const totalTax = incomeTax + localTax
   const netSeverance = severanceMan - totalTax
   const taxRatePct = severanceMan > 0 ? (totalTax / severanceMan) * 100 : 0
@@ -264,14 +265,14 @@ export function checkEligibility(start: Date, end: Date, weekHours: number): Eli
   const warnings: string[] = []
 
   /* 1년 요건은 달력 기준(응당일 전날) — 윤일이 낀 구간은 366일째에 1년이 됨 */
-  const oneYearEnd = periodEndDate(start, 12)
-  const servedOneYear = hasServedYears(start, end, 1)
+  const oneYearEnd = periodEndDate(start, 12 * RETIREMENT_PAY.minServiceYears)
+  const servedOneYear = hasServedYears(start, end, RETIREMENT_PAY.minServiceYears)
   if (!servedOneYear) {
     const short = daysBetween(end, oneYearEnd) - 1
-    reasons.push(`계속근로기간 ${daysWorked}일 (1년까지 ${short}일 부족 — ${oneYearEnd.getFullYear()}.${oneYearEnd.getMonth() + 1}.${oneYearEnd.getDate()}까지 근무해야 충족) — 법정 퇴직금 발생 X`)
+    reasons.push(`계속근로기간 ${daysWorked}일 (${RETIREMENT_PAY.minServiceYears}년까지 ${short}일 부족 — ${oneYearEnd.getFullYear()}.${oneYearEnd.getMonth() + 1}.${oneYearEnd.getDate()}까지 근무해야 충족) — 법정 퇴직금 발생 X`)
   }
-  if (weekHours < 15) {
-    reasons.push(`주 ${weekHours}시간 (15시간 미만) — 법정 퇴직금 발생 X`)
+  if (weekHours < RETIREMENT_PAY.minWeeklyHours) {
+    reasons.push(`주 ${weekHours}시간 (${RETIREMENT_PAY.minWeeklyHours}시간 미만) — 법정 퇴직금 발생 X`)
   }
   if (servedOneYear && !hasServedYears(start, end, 2)) {
     const yr = (daysWorked / 365).toFixed(2)
@@ -297,10 +298,23 @@ export interface PensionMeta {
 
 export const PENSIONS: PensionMeta[] = [
   { id: 'normal', label: '일반 퇴직금',  desc: '근로기준법 기준 법정 퇴직금. 회사가 직접 지급.', calculatedSame: true },
-  { id: 'db',     label: 'DB형 퇴직연금', desc: '확정급여형 — 평균임금 × 30 × 근속/365 (일반과 동일).',  calculatedSame: true },
+  { id: 'db',     label: 'DB형 퇴직연금', desc: `확정급여형 — 평균임금 × ${RETIREMENT_PAY.daysPerYear} × 근속/365 (일반과 동일).`,  calculatedSame: true },
   { id: 'dc',     label: 'DC형 퇴직연금', desc: '확정기여형 — 회사 적립 + 근로자 운용. 결과 변동.',     calculatedSame: false },
-  { id: 'irp',    label: 'IRP 수령',     desc: '300만원 초과 퇴직급여는 IRP 의무 이전(55세 미만). 연금 수령 시 절세.', calculatedSame: true },
+  { id: 'irp',    label: 'IRP 수령',     desc: `300만원 초과 퇴직급여는 IRP 의무 이전(${RETIREMENT_PAY.irpExemptAge}세 미만). 연금 수령 시 절세.`, calculatedSame: true },
 ]
+
+/* ─────────────────────────────────────────────
+   페이지·계산기가 같이 쓰는 법정 숫자 문구 조각 — lib 값으로 만든다
+   ───────────────────────────────────────────── */
+
+/** 상여금·연차수당 가산 비율 '3/12' — 평균임금 3개월분(근로기준법 §2①6) ÷ 12개월 */
+export const BONUS_SHARE_TEXT = `${AVG_WAGE_MONTHS}/12`
+/** 지방소득세 비율(%) — 퇴직소득세의 10%(지방세법 §103의13①) */
+export const LOCAL_TAX_PCT = Math.round(LOCAL_INCOME_TAX_RATIO * 100)
+/** DC형 연간 부담금 하한 '1/12' — 퇴직급여법 §20①(연간 임금총액의 12분의 1 이상) */
+export const DC_SHARE_TEXT = `1/${RETIREMENT_PAY.dcAnnualWageDivisor}`
+/** 종합소득세 기본세율 범위 '6~45%' — 소득세법 §55①(퇴직소득도 같은 세율, §55②) */
+export const BASIC_RATE_RANGE = `${Math.round(BRACKETS_2026[0].rate * 100)}~${Math.round(BRACKETS_2026[BRACKETS_2026.length - 1].rate * 100)}%`
 
 /* ─────────────────────────────────────────────
    포맷
