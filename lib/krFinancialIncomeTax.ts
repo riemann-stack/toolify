@@ -2,7 +2,7 @@
    lib/krFinancialIncomeTax.ts
    이자·배당소득(금융소득) 원천징수·비과세 특례 — 단일 소스
    기준 점검: 2026년 9월 (2025년 12월 개정 조세특례제한법 반영)
-   사용처: finance/deposit-interest · finance/dividend
+   사용처: finance/deposit-interest · finance/dividend · finance/savings·compound(절세 계좌 문구, 2026-12-04)
 
    ─ 일반과세: 소득세 14%(소득세법 §129①1호·2호) + 개인지방소득세 = 소득세의 10%(지방세법 §103의13) → 15.4%
    ─ 끝수: 국고금 관리법 §47① — 10원 미만 끝수는 계산하지 않음(절사). 지방세도 같은 조 ③에 따라 준용
@@ -198,6 +198,13 @@ export function coopExemptLastJoinYear(groupId: CoopDepositGroup['id']): number 
 
 /* ── 비과세종합저축 — 조세특례제한법 §88의2 ── */
 
+/** 저축 지원 과세특례(비과세종합저축·ISA·청년 적금 등)를 받을 수 없는 사람 — 가입일(연장일)이 속한 과세기간 직전 이 개수의
+ *  과세기간 중 1회 이상 금융소득종합과세 대상자(조세특례제한법 §129의2①, 조문 대조 2026-12-04) */
+export const FIN_COMPREHENSIVE_LOOKBACK_YEARS = 3
+/** 비과세종합저축 고령자 요건 나이 — 2026.1.1 이후 가입분은 이 나이 이상 '기초연금 수급자'(§88의2①1호, 2025.12.23 개정),
+ *  그 전 가입분은 이 나이 이상(같은 개정 부칙 §41 경과조치) */
+const TFS_SENIOR_AGE = 65
+
 export const TAX_FREE_SAVINGS = {
   article: '조세특례제한법 §88의2',
   /** 1인당 저축원금 한도 (원) */
@@ -206,9 +213,11 @@ export const TAX_FREE_SAVINGS = {
   joinUntil: { y: 2028, m: 12, d: 31 },
   /** 65세 이상 요건이 '기초연금 수급자'로 좁혀진 가입분의 시작일 */
   seniorRuleChangedFrom: { y: 2026, m: 1, d: 1 },
+  /** 고령자 요건 나이 (만 65세) */
+  seniorAge: TFS_SENIOR_AGE,
   /** 가입 대상 (2026.1.1 이후 가입분 기준) */
   eligible: [
-    '만 65세 이상 기초연금 수급자 (2025년까지 가입분은 만 65세 이상이면 가입 가능했음)',
+    `만 ${TFS_SENIOR_AGE}세 이상 기초연금 수급자 (2025년까지 가입분은 만 ${TFS_SENIOR_AGE}세 이상이면 가입 가능했음)`,
     '장애인복지법상 등록 장애인',
     '독립유공자와 그 유족·가족',
     '국가유공자 중 상이자',
@@ -216,8 +225,8 @@ export const TAX_FREE_SAVINGS = {
     '고엽제후유의증환자',
     '5·18민주화운동부상자',
   ],
-  /** 제외 요건 */
-  excluded: '가입일 직전 3개 과세기간 중 1회 이상 금융소득종합과세 대상이었던 사람',
+  /** 제외 요건 (§129의2①) */
+  excluded: `가입일 직전 ${FIN_COMPREHENSIVE_LOOKBACK_YEARS}개 과세기간 중 1회 이상 금융소득종합과세 대상이었던 사람`,
 } as const
 
 /* ── 원천징수 계산 ── */
@@ -304,3 +313,58 @@ export function finTaxTypePct(type: FinTaxType, customPct = 0): number {
   if (type === 'custom') return customPct
   return 0
 }
+
+/* ── 절세 계좌·청년 적금 안내 수치 — finance/savings·compound 문구가 읽는다 (2026-12-04, 조문 대조 2026-12-04) ──
+   조문: 소득세법(2026.9.8 공포본)·같은 법 시행령(2026.12.1 공포본)·조세특례제한법(2026.9.15 공포본)·같은 법 시행령(2026.12.2 공포본) */
+
+/** 지방소득세분(소득세의 10%)을 더한 합계세율(소수) — 원천징수 세율·세액공제율 공용. 0.15 → 0.165, 0.05 → 0.055 */
+export const withLocalTax = (rate: number): number => r5(rate * (1 + LOCAL_INCOME_TAX_RATIO))
+
+/** ISA 가입 나이(가입일·연장일 기준) — 19세 이상, 또는 15세 이상이면서 직전 과세기간에 근로소득이 있는 사람(조세특례제한법 §91의18①1·2호) */
+export const ISA_MIN_AGE = 19
+export const ISA_MIN_AGE_WITH_EARNED_INCOME = 15
+
+/** 연금계좌 연금수령 원천징수세율 — 연금수령일 현재 나이 기준(소득세법 §129①5호의2가목: 70세 미만 5% · 70세 이상 80세 미만 4% ·
+ *  80세 이상 3%). 종신계약 연금은 3%(같은 호 다목). 첫 칸은 PENSION_ANNUITY_WITHHOLDING_RATE와 같다 */
+export const PENSION_ANNUITY_RATES_BY_AGE: readonly { readonly underAge: number; readonly rate: number }[] = [
+  { underAge: 70, rate: 0.05 },
+  { underAge: 80, rate: 0.04 },
+  { underAge: Infinity, rate: 0.03 },
+]
+/** 연금수령일 나이 → 원천징수세율(소수, 지방소득세 별도) */
+export function pensionAnnuityRateAt(age: number): number {
+  const t = PENSION_ANNUITY_RATES_BY_AGE.find(x => age < x.underAge) ?? PENSION_ANNUITY_RATES_BY_AGE[PENSION_ANNUITY_RATES_BY_AGE.length - 1]
+  return t.rate
+}
+
+/** 사적연금 분리과세 한도 — 공적연금 외 연금소득(연금계좌 연금수령 등) 합계가 연 1,500만원 이하면 원천징수로 끝(소득세법 §14③9호다목) */
+export const PRIVATE_PENSION_SEPARATE_LIMIT = 15_000_000
+/** 한도를 넘으면 종합과세 또는 15% 분리과세 중 선택(소득세법 §64의4) */
+export const PRIVATE_PENSION_ELECTIVE_RATE = 0.15
+/** 연금계좌에서 연금외수령(중도해지·일시 인출)한 세액공제 납입분·운용수익 — 기타소득 15% 원천징수(소득세법 §21①18호·§129①6호나목) */
+export const PENSION_OTHER_INCOME_RATE = 0.15
+/** 연금계좌(연금저축+IRP 합산) 연 납입 한도 — 1,800만원(소득세법 시행령 §40의2②1호가목. ISA 만기 전환금 등은 따로) */
+export const PENSION_ACCOUNT_ANNUAL_LIMIT = 18_000_000
+
+/** 청년미래적금 — 이자 비과세(조세특례제한법 §91의25). 가입일 현재 19~34세(병역 기간은 최대 6년 빼고 셈, 시행령 §93의11①)·
+ *  소득 요건(§91의25①), 납입 연 600만원 이하(②2호), 계약기간 3년(②3호), 2028.12.31까지 가입.
+ *  정부기여금 비율은 법이 아니라 정부 사업 공고 수치라 여기 두지 않는다 */
+export const YOUTH_FUTURE_SAVINGS = {
+  article: '조세특례제한법 §91의25',
+  minAge: 19,
+  maxAge: 34,
+  annualLimit: 6_000_000,
+  termYears: 3,
+  joinUntil: { y: 2028, m: 12, d: 31 },
+} as const
+
+/** 청년도약계좌 — 이자·배당 비과세(조세특례제한법 §91의22). 19~34세(시행령 §93의8①), 납입 연 840만원 이하(②3호),
+ *  계약기간 5년(시행령 §93의8②2호), 2025.12.31까지 가입(신규 가입 끝) */
+export const YOUTH_LEAP_ACCOUNT = {
+  article: '조세특례제한법 §91의22',
+  minAge: 19,
+  maxAge: 34,
+  annualLimit: 8_400_000,
+  termYears: 5,
+  joinUntil: { y: 2025, m: 12, d: 31 },
+} as const
