@@ -167,7 +167,7 @@ const FAQ_LD = [
   },
   {
     q: '1주택과 다주택은 취득세 차이가 얼마나 나나요?',
-    a: `5억 아파트(전용 85㎡ 이하) 기준으로 무주택자가 1주택이 되면 취득세·지방교육세 합계 <strong>${man(calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'live1', 'normal').totalRate)})</strong>, 조정대상지역 3주택째·비조정 4주택째 이상·법인이면 <strong>${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'corp', 'adjusted').totalRate)})</strong>입니다. 차액은 약 ${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') - calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}으로 ${Math.floor(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') / calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}배가 넘습니다. 다주택자라면 이 차이만으로 입찰가를 크게 낮춰야 하니, 계산기의 시나리오 비교 탭에서 본인 낙찰가로 확인하세요.`,
+    a: `${eokW(P5 * 10_000)} 아파트(전용 ${A85}㎡ 이하) 기준으로 무주택자가 1주택이 되면 취득세·지방교육세 합계 <strong>${man(calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'live1', 'normal').totalRate)})</strong>, 조정대상지역 3주택째·비조정 4주택째 이상·법인이면 <strong>${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'corp', 'adjusted').totalRate)})</strong>입니다. 차액은 약 ${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') - calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}으로 ${Math.floor(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') / calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}배가 넘습니다. 다주택자라면 이 차이만으로 입찰가를 크게 낮춰야 하니, 계산기의 시나리오 비교 탭에서 본인 낙찰가로 확인하세요.`,
   },
   {
     q: '법인 명의로 사면 유리한가요?',
