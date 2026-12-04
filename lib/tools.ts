@@ -50,7 +50,7 @@ export const categories: Category[] = [
       { href: '/tools/finance/real-estate', icon: '🏘️', lineIcon: 'home-stats', name: '부동산 수익률 계산기', desc: '매매가·임대·대출 레버리지 반영한 자기자본 수익률. 진짜 남는 돈을 확인.' },
       { href: '/tools/finance/acquisition-tax', icon: '🏠', lineIcon: 'home-dollar', name: '부동산 취득세 계산기', desc: '매매·증여·상속·신축 취득세·교육세·농특세. 다주택 중과·생애최초 감면까지 반영.' },
       { href: '/tools/finance/brokerage-fee', icon: '🤝', lineIcon: 'home-hand', name: '중개보수(복비) 계산기', desc: '매매·전세·월세 법정 상한 복비. 월세 환산·한도액·부가세·오피스텔까지.' },
-      { href: '/tools/finance/capital-gains-tax', icon: '🏠', lineIcon: 'home-up', name: '1주택 양도소득세 계산기', desc: '1세대 1주택 양도세를 12억 비과세·고가주택 안분·장기보유특별공제(최대 80%)·단기 중과세율까지 단계별로. 2026 국세청 기준.', badge: 'new' },
+      { href: '/tools/finance/capital-gains-tax', icon: '🏠', lineIcon: 'home-up', name: '1주택 양도소득세 계산기', desc: '1세대 1주택 양도세를 12억 비과세·고가주택 안분·장기보유특별공제·단기 중과세율, 2027년 양도분 10년 거주 기본공제까지 단계별로.', badge: 'new' },
       { href: '/tools/finance/property-holding-tax', icon: '🏡', lineIcon: 'building-estate', name: '주택 보유세 계산기', desc: '공시가격으로 재산세·종합부동산세·도시지역분·농특세까지. 1세대 1주택 특례와 고령·장기보유 세액공제 반영한 2026 보유세 추정.', badge: 'new' },
       { href: '/tools/finance/housing-score', icon: '🏠', lineIcon: 'home-star', name: '청약 가점 계산기', desc: '84점 만점(무주택 32 + 부양가족 35 + 통장 17) 자동 + 최근 평균 당첨 가점 비교 + 가점 향상 시뮬 + 6가지 특공 자격 가이드.', badge: 'new' },
       { href: '/tools/finance/cost-rate', icon: '🍽️', lineIcon: 'cash-register', name: '음식점 원가율 계산기', desc: '재료비·배달 수수료·포장재 반영한 실질 원가율과 마진. 메뉴 가격 결정에 바로.' },

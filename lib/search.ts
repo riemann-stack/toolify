@@ -243,7 +243,7 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   // ── 커버리지 보강 (2026-07) — 별칭 없던 도구 일괄 추가 ──────
   // 금융
   '/tools/finance/year-end-tax': ['연말정산', '환급', '13월의월급', '결정세액', '신용카드공제', '월세공제', '세금'],
-  '/tools/finance/capital-gains-tax': ['양도세', '양도소득세', '주택 양도세', '부동산 양도세', '1주택', '12억비과세', '장특공', '장기보유특별공제'],
+  '/tools/finance/capital-gains-tax': ['양도세', '양도소득세', '주택 양도세', '부동산 양도세', '1주택', '12억비과세', '장특공', '장기보유특별공제', '양도세 기본공제', '장기거주 소득공제'],
   '/tools/finance/property-holding-tax': ['보유세', '재산세', '종부세', '종합부동산세', '공시가격', '공시지가'],
   '/tools/finance/unemployment-benefit': ['실업급여', '구직급여', '퇴사', '실업수당', '수급기간'],
   '/tools/finance/national-pension': ['국민연금', '연금', '노령연금', '연금수령', '조기수령', '연기연금', '예상수령액'],

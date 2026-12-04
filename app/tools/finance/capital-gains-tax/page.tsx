@@ -15,12 +15,43 @@ import {
   calcCapitalGains, ltsdTable1Rate, ltsdTable2HoldRate, ltsdTable2LiveRate,
   CG_HIGH_PRICE_THRESHOLD, CG_BASIC_DEDUCTION, type CapitalGainsInput,
 } from './capitalGainsUtils'
+import {
+  CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS, LTSD_OTHER_HOUSE_PERIODS, LTSD_LIMITS,
+  ELDERLY_ONE_HOUSE_RELIEF as ELD, MULTI_HOUSE_SURCHARGE, MULTI_HOUSE_SURCHARGE_RELIEF as MHR,
+  type LtsdPeriod, type LtsdStep,
+} from '@/lib/krCapitalGainsTax'
+import { todayStr } from '@/lib/date'
+
+/* ── 표시 유틸 — 가이드 표·예시는 모두 계산기와 같은 엔진(capitalGainsUtils · lib/krCapitalGainsTax · lib/krIncomeTax)에서 빌드 시점 생성 ── */
+const EOK = 100_000_000
+const MAN = 10_000
+const pct = (r: number) => `${Math.round(r * 1000) / 10}%`
+const pp = (r: number) => `${Math.round(r * 1000) / 10}%p`
+const eok = (n: number) => `${(n / EOK).toLocaleString('ko-KR', { maximumFractionDigits: 2 })}억`
+/** 1억 이상은 'X억 Y만원', 미만은 'Y만원' */
+const manwon = (n: number) => {
+  const totalMan = Math.round(n / MAN)
+  const e = Math.floor(totalMan / 10_000)
+  const m = totalMan % 10_000
+  if (e === 0) return `${m.toLocaleString('ko-KR')}만원`
+  return m === 0 ? `${e}억원` : `${e}억 ${m.toLocaleString('ko-KR')}만원`
+}
+/** 'YYYY-MM-DD' → '2027년 1월 1일' */
+const krDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${y}년 ${m}월 ${d}일`
+}
+const TH = CG_HIGH_PRICE_THRESHOLD
+/** 2026년 세법 개정 — 기본공제 확대가 시작되는 해(2027), 장기거주 소득공제로 바뀌는 해(2028) */
+const LRD_YEAR = Number(LRD.from.slice(0, 4))
+const REFORM = LTSD_ONE_HOUSE_PERIODS[1]
+const REFORM_YEAR = Number(REFORM.from.slice(0, 4))
 
 export const metadata = buildMetadata({
   path: '/tools/finance/capital-gains-tax',
-  title: '1주택 양도소득세 계산기 — 12억 비과세·장기보유공제 2026',
+  title: `1주택 양도소득세 계산기 — ${eok(TH)} 비과세·장기보유공제·${LRD_YEAR} 기본공제 ${manwon(LRD.amount)}`,
   description:
-    '1세대 1주택 양도세를 2026년 국세청 기준으로. 12억 비과세·고가주택 안분, 장기보유특별공제(최대 80%), 단기 중과세율까지 단계별 계산.',
+    `1세대 1주택 양도세를 양도일의 세법으로. ${eok(TH)} 비과세·고가주택 안분, 장기보유특별공제(최대 80%), 단기 중과세율, ${LRD_YEAR}년 양도분부터 ${LRD.minLiveYears}년 거주 1주택 기본공제 ${manwon(LRD.amount)}까지 단계별 계산.`,
   keywords: [
     '1주택 양도소득세',
     '양도세 계산기',
@@ -30,6 +61,9 @@ export const metadata = buildMetadata({
     '1세대1주택 비과세',
     '양도소득세 계산',
     '부동산 양도세',
+    `양도세 기본공제 ${manwon(LRD.amount)}`,
+    `${LRD_YEAR} 양도세 개정`,
+    '장기거주 소득공제',
   ],
 })
 
@@ -46,21 +80,6 @@ const formulaBox: React.CSSProperties = {
   margin: '0 0 16px',
 }
 
-/* ── 가이드 표·예시: 모두 계산기와 같은 엔진(capitalGainsUtils · lib/krIncomeTax)에서 빌드 시점 생성 ── */
-const EOK = 100_000_000
-const MAN = 10_000
-const pct = (r: number) => `${Math.round(r * 1000) / 10}%`
-const eok = (n: number) => `${(n / EOK).toLocaleString('ko-KR', { maximumFractionDigits: 2 })}억`
-/** 1억 이상은 'X억 Y만원', 미만은 'Y만원' */
-const manwon = (n: number) => {
-  const totalMan = Math.round(n / MAN)
-  const e = Math.floor(totalMan / 10_000)
-  const m = totalMan % 10_000
-  if (e === 0) return `${m.toLocaleString('ko-KR')}만원`
-  return m === 0 ? `${e}억원` : `${e}억 ${m.toLocaleString('ko-KR')}만원`
-}
-const TH = CG_HIGH_PRICE_THRESHOLD
-
 /** 표 1 — 양도가액별 과세대상 비율 (A − 12억) ÷ A */
 const APPORTION_ROWS = [12, 13, 15, 20, 30, 50].map(e => {
   const A = e * EOK
@@ -71,10 +90,11 @@ const APPORTION_ROWS = [12, 13, 15, 20, 30, 50].map(e => {
 const LTSD_YEARS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 15]
 const LTSD_ROWS = LTSD_YEARS.map(y => ({ y, t1: ltsdTable1Rate(y), h: ltsdTable2HoldRate(y), l: ltsdTable2LiveRate(y) }))
 
-/** 표 4 — 같은 매매(15억 양도·10억 취득)의 조건별 세액 */
+/** 표 4 — 같은 매매(15억 양도·10억 취득)의 조건별 세액. 양도일 = 빌드한 날(그날의 세법) */
+const EX_SALE_DATE = todayStr()
 const EX_BASE: CapitalGainsInput = {
   salePrice: 15 * EOK, acquirePrice: 10 * EOK, expenses: 0,
-  holdYears: 10, liveYears: 10, oneHouse: true, liveReqMet: true, propertyType: 'house',
+  holdYears: 10, liveYears: 10, oneHouse: true, liveReqMet: true, propertyType: 'house', saleDate: EX_SALE_DATE,
 }
 const SCENARIOS: { label: string; sub: string; input: CapitalGainsInput }[] = [
   { label: '1주택 · 보유 10년 · 거주 10년', sub: '고가주택 안분 + 표2 80%', input: EX_BASE },
@@ -83,15 +103,58 @@ const SCENARIOS: { label: string; sub: string; input: CapitalGainsInput }[] = [
   { label: '1주택 · 보유 10년 · 거주요건 미충족', sub: '조정 취득 — 비과세 불가, 전체 차익 과세', input: { ...EX_BASE, liveYears: 0, liveReqMet: false } },
   { label: '1주택 · 보유 1년 6개월', sub: '2년 미만 — 단기 60%', input: { ...EX_BASE, holdYears: 1.5, liveYears: 1.5 } },
 ]
-const SCEN_ROWS = SCENARIOS.map(sc => ({ ...sc, r: calcCapitalGains(sc.input) }))
+const SCEN_ROWS = SCENARIOS.map(sc => {
+  const r = calcCapitalGains(sc.input)
+  return { ...sc, sub: r.longResidenceDeduction ? `${sc.sub} + 기본공제 ${manwon(r.basicDeduction)}` : sc.sub, r }
+})
 const EX_A = SCEN_ROWS[0].r
 const EX_B = SCEN_ROWS[2].r
 const EX_D = SCEN_ROWS[3].r
 
+/** 표 5 — 기본공제 확대 전후(2026.12.31 양도 ↔ 2027.1.1 양도): 10억 취득, 보유·거주 10년 1주택, 양도가액별 */
+const CMP_BASE: CapitalGainsInput = { ...EX_BASE, holdYears: 10, liveYears: 10, saleDate: LRD.from }
+const CMP_BEFORE_DATE = `${LRD_YEAR - 1}-12-31`
+const CMP_ROWS = [15, 20, 25, 30, 31].map(e => {
+  const input = { ...CMP_BASE, salePrice: e * EOK }
+  const before = calcCapitalGains({ ...input, saleDate: CMP_BEFORE_DATE }).totalTax
+  const afterR = calcCapitalGains(input)
+  return { A: e * EOK, before, after: afterR.totalTax, applied: afterR.longResidenceDeduction }
+})
+const CMP_ZERO = CMP_ROWS.filter(r => r.applied && r.after === 0).map(r => r.A)
+const CMP_MAX_SAVING = Math.max(...CMP_ROWS.map(r => r.before - r.after))
+
+/** 표 6 — 양도 시기별 주택 장기보유특별공제(2028년부터 장기거주 소득공제) */
+const periodLabel = (p: { from: string; until: string | null }) =>
+  p.until === null ? `${p.from.slice(0, 4)}년 양도분부터`
+    : p.from.slice(0, 4) === p.until.slice(0, 4) ? `${p.from.slice(0, 4)}년 양도분`
+      : `${p.until.slice(0, 4)}년 양도분까지`
+const stepText = (st: LtsdStep | null) => (st ? `연 ${pct(st.perYear)}·최대 ${pct(st.max)}` : '—')
+const otherText = (p: LtsdPeriod) =>
+  p.live && p.hold ? `거주 ${stepText(p.live)}와 보유 ${stepText(p.hold)} 중 큰 쪽`
+    : p.live ? `거주 ${stepText(p.live)}` : p.hold ? `보유 ${stepText(p.hold)}` : '—'
+const LTSD_SCHEDULE = LTSD_ONE_HOUSE_PERIODS.map((p, i) => {
+  const limit = LTSD_LIMITS.find(l => l.from === p.from)
+  return { label: periodLabel(p), live: stepText(p.live), hold: stepText(p.hold), other: otherText(LTSD_OTHER_HOUSE_PERIODS[i]), limit: limit ? manwon(limit.amount) : '—' }
+})
+/** 보유·거주 기간(만 연수)에 대한 공제율 — 시기별 표의 한 칸. 1주택 = 거주분 + 보유분, 그 밖의 주택 = 둘 중 큰 쪽 */
+const stepRate = (st: LtsdStep | null, years: number) => (st ? Math.min(st.max, st.perYear * Math.floor(years)) : 0)
+const ONE_10 = LTSD_ONE_HOUSE_PERIODS.map(p => stepRate(p.live, 10) + stepRate(p.hold, 10))
+const OTHER_HOLD_10 = LTSD_OTHER_HOUSE_PERIODS.map(p => stepRate(p.hold, 10))   // 거주 2년 미만 — 거주분 없음
+const LAST_LIMIT = LTSD_LIMITS[LTSD_LIMITS.length - 1]
+/** 한시 특례 2개(조특법 §71의3 고령 1주택자 감면, 소득세법 §104⑦ 단서 다주택 중과 완화) */
+const ELD_FIRST = ELD.byYear[0]
+const ELD_LAST = ELD.byYear[ELD.byYear.length - 1]
+const MHR_FIRST = MHR.byYear[0]
+const MHR_LAST = MHR.byYear[MHR.byYear.length - 1]
+
 const FAQ_LD = [
   {
     q: '1주택인데 12억 넘으면 양도세 얼마나 나오나요?',
-    a: '양도가액이 12억을 넘는 고가주택은 비과세가 아니라 <strong>12억 초과분에 대해서만</strong> 과세합니다. 과세대상 양도차익 = 전체 차익 × (양도가액 − 12억) ÷ 양도가액으로 안분합니다. 예로 <strong>15억에 팔아 차익 5억</strong>이면 과세대상은 5억 × (3억 ÷ 15억) = <strong>1억</strong>입니다. 여기에 장기보유특별공제(최대 80%)와 기본공제 250만원을 빼고 기본세율을 적용하므로, 장기 보유·거주한 1주택이면 실제 세액은 크게 줄어듭니다.',
+    a: `양도가액이 12억을 넘는 고가주택은 비과세가 아니라 <strong>12억 초과분에 대해서만</strong> 과세합니다. 과세대상 양도차익 = 전체 차익 × (양도가액 − 12억) ÷ 양도가액으로 안분합니다. 예로 <strong>15억에 팔아 차익 5억</strong>이면 과세대상은 5억 × (3억 ÷ 15억) = <strong>1억</strong>입니다. 여기에 장기보유특별공제(최대 80%)와 기본공제 ${manwon(CG_BASIC_DEDUCTION)}(${LRD_YEAR}년 양도분부터 ${LRD.minLiveYears}년 이상 거주한 ${eok(LRD.maxSalePrice)}원 이하 1주택은 ${manwon(LRD.amount)})를 빼고 기본세율을 적용하므로, 장기 보유·거주한 1주택이면 실제 세액은 크게 줄어듭니다.`,
+  },
+  {
+    q: `${LRD_YEAR}년에 팔면 양도세가 줄어드나요?`,
+    a: `${LRD.minLiveYears}년 이상 거주한 양도가액 ${eok(LRD.maxSalePrice)}원 이하 1세대 1주택이라면 줄어듭니다. 2026년 세법 개정으로 <strong>${krDate(LRD.from)} 이후 양도분</strong>부터 기본공제가 연 ${manwon(CG_BASIC_DEDUCTION)}에서 <strong>${manwon(LRD.amount)}</strong>으로 늘기 때문입니다. 예로 ${eok(CMP_BASE.acquirePrice)}에 사서 ${CMP_BASE.holdYears}년 보유·거주한 집을 ${eok(CMP_ROWS[1].A)}에 팔면 총 납부세액이 ${LRD_YEAR - 1}년 양도 ${CMP_ROWS[1].before.toLocaleString('ko-KR')}원에서 ${LRD_YEAR}년 양도 ${CMP_ROWS[1].after.toLocaleString('ko-KR')}원으로 줄어듭니다. 양도일은 보통 잔금일이므로 잔금일이 해를 넘기는지가 기준입니다. 양도가액이 ${eok(LRD.maxSalePrice)}원을 넘거나 거주가 ${LRD.minLiveYears}년에 못 미치면 기본공제는 ${manwon(CG_BASIC_DEDUCTION)} 그대로입니다. ${REFORM_YEAR}년 양도분부터는 장기보유특별공제가 거주 중심으로 바뀌어, 거주 기간이 짧은 주택은 공제율이 낮아집니다.`,
   },
   {
     q: '1세대 1주택 비과세 요건은 무엇인가요?',
@@ -110,8 +173,8 @@ const FAQ_LD = [
     a: '주택·조합원입주권을 <strong>보유 1년 미만</strong>에 팔면 단기 중과로 세율 <strong>70%</strong>, <strong>1년 이상 2년 미만</strong>이면 <strong>60%</strong>가 적용됩니다. 분양권은 보유 1년 미만 70%, 1년 이상이면 보유기간과 관계없이 <strong>60%</strong> 단일세율입니다. 주택·입주권은 만 2년 이상 보유해야 6~45% 기본 누진세율과 비과세 자격이 적용되고, 장기보유특별공제는 보유 3년(거주분 특례는 거주 2년)부터 따질 수 있습니다. 단기 매도는 세 부담이 매우 크므로 보유기간 관리가 중요합니다.',
   },
   {
-    q: '양도소득 기본공제 250만원은 매년 받나요?',
-    a: '네. 양도소득 기본공제 <strong>연 250만원</strong>은 사람별로 1년에 한 번 적용됩니다. 같은 해에 부동산을 여러 건 양도해도 합쳐서 250만원만 공제되며(주식·파생상품 등은 그룹별로 따로 250만원), 해가 바뀌면 다시 250만원이 적용됩니다. 따라서 양도 시기를 연도별로 나누면 기본공제를 두 번 활용할 수 있습니다. 공제는 양도소득금액(장기보유공제 후)에서 차감해 과세표준을 만듭니다.',
+    q: `양도소득 기본공제 ${manwon(CG_BASIC_DEDUCTION)}은 매년 받나요?`,
+    a: `네. 양도소득 기본공제 <strong>연 ${manwon(CG_BASIC_DEDUCTION)}</strong>은 사람별로 1년에 한 번 적용됩니다. 같은 해에 부동산을 여러 건 양도해도 합쳐서 ${manwon(CG_BASIC_DEDUCTION)}만 공제되며(주식·파생상품 등은 그룹별로 따로 ${manwon(CG_BASIC_DEDUCTION)}), 해가 바뀌면 다시 ${manwon(CG_BASIC_DEDUCTION)}이 적용됩니다. 따라서 양도 시기를 연도별로 나누면 기본공제를 두 번 활용할 수 있습니다. 공제는 양도소득금액(장기보유공제 후)에서 차감해 과세표준을 만듭니다. <strong>${krDate(LRD.from)} 이후 양도분</strong>부터는 ${LRD.minLiveYears}년 이상 거주한 양도가액 ${eok(LRD.maxSalePrice)}원 이하 1세대 1주택을 팔 때 연 <strong>${manwon(LRD.amount)}</strong>으로 늘어납니다(2026년 세법 개정). 늘어난 ${manwon(LRD.amount - CG_BASIC_DEDUCTION)}은 그 주택 양도분에서만 공제됩니다.`,
   },
   {
     q: '양도소득세에 지방소득세도 따로 붙나요?',
@@ -130,16 +193,18 @@ export default function CapitalGainsTaxPage() {
         <ToolIconBadge href="/tools/finance/capital-gains-tax" />1주택 양도소득세 계산기
       </h1>
       <p className="tp-lead">
-        1세대 1주택 양도세를 <strong style={strong}>2026년 국세청 기준</strong>으로 단계별로 추정합니다. 12억 비과세·고가주택 안분, 장기보유특별공제(최대 80%), 단기 중과세율까지 한 번에 계산합니다.
+        1세대 1주택 양도세를 <strong style={strong}>양도일의 세법</strong>으로 단계별로 추정합니다. {eok(TH)} 비과세·고가주택 안분, 장기보유특별공제(최대 80%), 단기 중과세율에 <strong style={strong}>{LRD_YEAR}년 양도분부터 {LRD.minLiveYears}년 거주 1주택 기본공제 {manwon(LRD.amount)}</strong>까지 계산합니다.
       </p>
 
       <UpdatedMeta
-        date="2026년"
-        basis="2026년 국세청 양도소득세 기준 · 12억 비과세·장기보유특별공제·단기 중과세율 반영"
+        date="2026년 12월"
+        basis={`소득세법(2026.12.2 국회 통과 개정 반영) · ${eok(TH)} 비과세·장기보유특별공제·단기 중과세율 · ${krDate(LRD.from)} 이후 양도분 ${LRD.minLiveYears}년 거주 1주택 기본공제 ${manwon(LRD.amount)}`}
         sources={[
           { label: '국세청 양도소득세(nts.go.kr)', href: 'https://www.nts.go.kr/' },
-          { label: '소득세법 §89·§95·§104 (국가법령정보센터)', href: 'https://www.law.go.kr/법령/소득세법' },
+          { label: '소득세법 §89·§95·§103·§104 (국가법령정보센터)', href: 'https://www.law.go.kr/법령/소득세법' },
           { label: '소득세법 시행령 §154·§162', href: 'https://www.law.go.kr/법령/소득세법시행령' },
+          { label: '재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219' },
+          { label: '재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569' },
         ]}
       />
 
@@ -151,7 +216,7 @@ export default function CapitalGainsTaxPage() {
           { label: '법제처 소득세법', href: 'https://www.law.go.kr/' },
         ]}
       >
-        본 계산기는 1세대 1주택 양도소득세를 2026년 국세청 기준으로 추정한 참고용 결과입니다. 비과세 요건 충족·고가주택 안분·장기보유특별공제 적용은 취득 시점 조정대상지역 지정, 세대·거주 요건, 부수토지·겸용주택·일시적 2주택 등 개별 사정에 따라 달라지며, 본 도구는 그 적용 가능 여부를 판정·확정하지 않습니다(특히 비과세는 안내일 뿐 확정 아님). 다주택 중과·분양권·조합원입주권의 특수 케이스는 단순화되어 있습니다. 정확한 세액과 비과세 판정은 관할 세무서·세무사 또는 홈택스 모의계산으로 확인하세요.
+        본 계산기는 1세대 1주택 양도소득세를 양도일의 세법(2026년 12월 국회를 통과한 개정 포함)으로 추정한 참고용 결과입니다. 비과세 요건 충족·고가주택 안분·장기보유특별공제 적용은 취득 시점 조정대상지역 지정, 세대·거주 요건, 부수토지·겸용주택·일시적 2주택 등 개별 사정에 따라 달라지며, 본 도구는 그 적용 가능 여부를 판정·확정하지 않습니다(특히 비과세는 안내일 뿐 확정 아님). 다주택 중과·분양권·조합원입주권의 특수 케이스는 단순화되어 있고, {REFORM_YEAR}년 이후 양도분의 장기거주 소득공제 개편·고령 1주택자 감면·다주택 중과 한시 완화는 계산에 넣지 않았습니다. 정확한 세액과 비과세 판정은 관할 세무서·세무사 또는 홈택스 모의계산으로 확인하세요.
       </Disclaimer>
 
       <CapitalGainsClient />
@@ -222,6 +287,7 @@ export default function CapitalGainsTaxPage() {
       <p className="g-p">
         표2는 보유분(최대 40%)과 거주분(최대 40%)을 더해 합계 80%가 한도이고, 10년 이상이면 두 칸 모두 한도에 닿습니다. 거주 2~3년 구간의 8%는 보유가 3년 이상일 때만 인정되는 특례입니다. 거주기간이 2년 미만이면 표2를 쓸 수 없어 표1로 떨어집니다. 보유·거주 모두 10년이면 {pct(ltsdTable2HoldRate(10) + ltsdTable2LiveRate(10))}이지만, 같은 10년 보유라도 거주가 2년 미만이면 {pct(ltsdTable1Rate(10))}로 줄어듭니다.
         공제율은 &lsquo;X년 이상 X+1년 미만&rsquo; 구간으로 매겨지므로, 보유 9년 11개월은 9년 구간입니다. 계산기도 입력한 연수의 소수점을 버리고 구간을 찾습니다.
+        이 표는 {REFORM_YEAR - 1}년 양도분까지의 공제율이고, <strong>{krDate(REFORM.from)} 이후 양도분</strong>부터는 거주 중심으로 바뀝니다(아래 표 6).
       </p>
 
       <h2 className="g-h2">단기 보유 중과세율과 기본세율</h2>
@@ -257,14 +323,14 @@ export default function CapitalGainsTaxPage() {
         <br />
         ② 양도소득금액 = 양도차익 − <strong style={{ color: 'var(--accent-ink)' }}>장기보유특별공제</strong>
         <br />
-        ③ 과세표준 = 양도소득금액 − <strong style={{ color: 'var(--accent-ink)' }}>기본공제 {manwon(CG_BASIC_DEDUCTION)}</strong>
+        ③ 과세표준 = 양도소득금액 − <strong style={{ color: 'var(--accent-ink)' }}>기본공제 {manwon(CG_BASIC_DEDUCTION)}</strong> ({LRD_YEAR}년 양도분부터 {LRD.minLiveYears}년 거주 1주택은 {manwon(LRD.amount)})
         <br />
         ④ 산출세액 = 과세표준 × 세율 − 누진공제 → <strong style={{ color: 'var(--accent-ink)' }}>+ 지방소득세 10%</strong>
       </div>
       <p className="g-p">
         고가주택이면 ①에서 {eok(TH)} 안분을 먼저 거치고, 단기 보유면 ④에서 70/60% 단일세율이 들어갑니다. 아래 표는 <strong>15억에 팔고 10억에 샀던(차익 5억)</strong> 같은 집을 조건만 바꿔 계산기에 넣은 결과입니다.
       </p>
-      <DataFigure n={4} title="같은 매매(15억 양도·10억 취득)의 조건별 세액" unit="단위: 원" source={<>자료: 계산기 엔진(capitalGainsUtils)으로 생성 — 필요경비 0원, 지방소득세 포함</>}>
+      <DataFigure n={4} title={`같은 매매(15억 양도·10억 취득)의 조건별 세액 — ${EX_SALE_DATE.slice(0, 4)}년 양도`} unit="단위: 원" source={<>자료: 계산기 엔진(capitalGainsUtils)으로 생성 — 필요경비 0원, 지방소득세 포함</>}>
         <table>
           <thead>
             <tr><th scope="col">조건</th><th scope="col" className="r">과세대상 차익</th><th scope="col" className="r">장기보유공제</th><th scope="col" className="r">과세표준</th><th scope="col" className="r">총 납부세액</th></tr>
@@ -283,8 +349,73 @@ export default function CapitalGainsTaxPage() {
         </table>
       </DataFigure>
       <p className="g-p">
-        첫 줄을 따라가 보면, 차익 5억 중 과세대상은 {manwon(EX_A.taxableGain)}이고 표2 {pct(EX_A.ltsdRate)} 공제 뒤 {manwon(EX_A.gainIncome)}, 기본공제를 빼면 과세표준 {manwon(EX_A.taxBase)}입니다. {pct(marginalRate(EX_A.taxBase))} 구간이라 산출세액 {EX_A.computedTax.toLocaleString('ko-KR')}원에 지방소득세를 더해 <strong>{EX_A.totalTax.toLocaleString('ko-KR')}원</strong>입니다.
-        같은 집에 살지 않았다면(셋째 줄) 표1 {pct(EX_B.ltsdRate)}만 적용돼 약 {manwon(EX_B.totalTax)}으로 늘고, 조정대상지역에서 사서 거주요건을 못 채웠다면(넷째 줄) 비과세가 사라져 차익 전체가 과세되며 약 {manwon(EX_D.totalTax)}이 됩니다. 같은 집, 같은 차익인데 거주 여부 하나로 세액이 약 {Math.round(EX_D.totalTax / EX_A.totalTax)}배 벌어지는 셈입니다.
+        첫 줄을 따라가 보면, 차익 5억 중 과세대상은 {manwon(EX_A.taxableGain)}이고 표2 {pct(EX_A.ltsdRate)} 공제 뒤 {manwon(EX_A.gainIncome)}입니다.{' '}
+        {EX_A.taxBase > 0 ? (
+          <>기본공제를 빼면 과세표준 {manwon(EX_A.taxBase)}이고, {pct(marginalRate(EX_A.taxBase))} 구간이라 산출세액 {EX_A.computedTax.toLocaleString('ko-KR')}원에 지방소득세를 더해 <strong>{EX_A.totalTax.toLocaleString('ko-KR')}원</strong>입니다.</>
+        ) : (
+          <>{EX_A.longResidenceDeduction ? `${LRD.minLiveYears}년 이상 거주한 1주택의 기본공제 ${manwon(EX_A.basicDeduction)}이` : '기본공제가'} 이를 모두 덮어 과세표준과 세액이 <strong>0원</strong>입니다.</>
+        )}
+        {' '}같은 집에 살지 않았다면(셋째 줄) 표1 {pct(EX_B.ltsdRate)}만 적용돼 약 {manwon(EX_B.totalTax)}으로 늘고, 조정대상지역에서 사서 거주요건을 못 채웠다면(넷째 줄) 비과세가 사라져 차익 전체가 과세되며 약 {manwon(EX_D.totalTax)}이 됩니다.{' '}
+        {EX_A.totalTax > 0
+          ? <>같은 집, 같은 차익인데 거주 여부 하나로 세액이 약 {Math.round(EX_D.totalTax / EX_A.totalTax)}배 벌어지는 셈입니다.</>
+          : <>같은 집, 같은 차익인데 거주 여부 하나로 세액이 0원과 약 {manwon(EX_D.totalTax)}으로 갈리는 셈입니다.</>}
+      </p>
+
+      <h2 className="g-h2">{LRD_YEAR}년부터 바뀌는 양도세 — 기본공제 {manwon(LRD.amount)}·장기거주 소득공제</h2>
+      <p className="g-p">
+        2026년 12월 2일 국회 본회의를 통과한 세법 개정으로 1주택 양도세가 양도 시기에 따라 단계적으로 바뀝니다. 먼저 <strong>{krDate(LRD.from)} 이후 양도분</strong>부터 {LRD.minLiveYears}년 이상 거주한 양도가액 {eok(LRD.maxSalePrice)}원 이하 1세대 1주택을 팔면 양도소득 기본공제가 연 {manwon(CG_BASIC_DEDUCTION)}에서 <strong>{manwon(LRD.amount)}</strong>으로 늘어납니다(소득세법 §103 단서 신설). 늘어난 {manwon(LRD.amount - CG_BASIC_DEDUCTION)}은 그 주택을 판 소득에서만 빼고, 기본공제는 사람별로 따지므로 부부 공동명의면 각자 받습니다. 특수관계인에게 판 경우와 비거주자는 제외됩니다. 계산기는 양도일을 보고 이 공제를 자동으로 넣습니다.
+      </p>
+      <DataFigure n={5} title={`양도일에 따른 총 납부세액 — ${eok(CMP_BASE.acquirePrice)} 취득·보유 ${CMP_BASE.holdYears}년·거주 ${CMP_BASE.liveYears}년 1주택`} unit="단위: 원" source={<>자료: 소득세법 §103(2026년 개정) — 계산기 엔진(capitalGainsUtils)으로 생성. 필요경비 0원, 지방소득세 포함</>}>
+        <table>
+          <thead>
+            <tr><th scope="col">양도가액</th><th scope="col" className="r">{krDate(CMP_BEFORE_DATE)} 양도</th><th scope="col" className="r">{krDate(LRD.from)} 양도</th><th scope="col" className="r">줄어드는 세액</th></tr>
+          </thead>
+          <tbody>
+            {CMP_ROWS.map(r => (
+              <tr key={r.A}>
+                <th scope="row">{eok(r.A)}원</th>
+                <td className="r">{r.before.toLocaleString('ko-KR')}</td>
+                <td className="r">{r.after.toLocaleString('ko-KR')}</td>
+                <td className="r em">{r.applied ? (r.before - r.after).toLocaleString('ko-KR') : `— (${eok(LRD.maxSalePrice)} 초과)`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </DataFigure>
+      <p className="g-p">
+        {CMP_ZERO.length > 0 && <>{CMP_ZERO.map(a => eok(a)).join('·')}에 판 집처럼 {eok(TH)} 초과분이 작으면 장기보유특별공제 뒤 남은 소득이 {manwon(LRD.amount)} 안쪽이라 세금이 0원이 됩니다. </>}
+        그보다 비싼 집은 늘어난 공제 {manwon(LRD.amount - CG_BASIC_DEDUCTION)}에 그 사람의 세율(지방소득세 포함)을 곱한 만큼 줄어, 이 표에서는 최대 {CMP_MAX_SAVING.toLocaleString('ko-KR')}원입니다. 양도가액이 {eok(LRD.maxSalePrice)}원을 1원이라도 넘으면 늘어난 공제를 받지 못합니다. 양도일은 보통 잔금일(그 전에 등기했으면 등기접수일)이므로, 연말에 파는 집은 잔금일이 해를 넘기는지에 따라 세액이 달라집니다. 계산기에서 양도일만 바꿔 비교해 보세요.
+      </p>
+      <p className="g-p">
+        다음으로 <strong>{krDate(REFORM.from)} 이후 양도분</strong>부터는 주택의 장기보유특별공제가 &lsquo;장기거주 소득공제&rsquo;로 이름과 방식이 바뀝니다(소득세법 §95② 개정). 1세대 1주택은 보유분을 줄이고 거주분을 늘려 {REFORM_YEAR + 1}년부터는 거주한 기간만 공제하고, 그 밖의 주택도 {REFORM_YEAR + 1}년부터는 2년 이상 거주했을 때만 공제합니다. 공제액에는 한도가 새로 생겨 사람별 연간 한도와 양도 물건별 한도를 각각 적용합니다.
+      </p>
+      <DataFigure n={6} title="양도 시기별 주택 장기보유특별공제(장기거주 소득공제) 공제율" source={<>자료: 재정경제부 「2026년 세제개편안」 상세본 57~59쪽(소득세법 §95②·⑥ 개정, {krDate(REFORM.from)} 이후 양도분) — lib/krCapitalGainsTax. 1세대 1주택은 거주분과 보유분을 더하고 기본요건(보유 3년·거주 2년)은 그대로, 그 밖의 주택 거주분은 2년 이상 거주했을 때만</>}>
+        <table>
+          <thead>
+            <tr><th scope="col">양도 시기</th><th scope="col" className="r">1주택 거주분</th><th scope="col" className="r">1주택 보유분</th><th scope="col" className="r">그 밖의 주택</th><th scope="col" className="r">공제한도</th></tr>
+          </thead>
+          <tbody>
+            {LTSD_SCHEDULE.map(r => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td className="r em">{r.live}</td>
+                <td className="r">{r.hold}</td>
+                <td className="r">{r.other}</td>
+                <td className="r">{r.limit}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </DataFigure>
+      <p className="g-p">
+        보유·거주 모두 10년인 1주택은 공제율이 {ONE_10.map(pct).join(' → ')}로 그대로지만, 다주택자가 살지 않고 10년 보유한 주택은 {OTHER_HOLD_10.map(pct).join(' → ')}로 줄어듭니다. 공제한도({REFORM_YEAR}년 {LTSD_SCHEDULE[1].limit}, {LAST_LIMIT.from.slice(0, 4)}년부터 {manwon(LAST_LIMIT.amount)})는 공제율을 곱해 나온 공제액에 거는 한도라 차익이 아주 큰 주택에만 걸립니다.
+      </p>
+      <h3 className="g-h3">한시 특례 — 고령 1주택자 감면·다주택 중과 완화</h3>
+      <p className="g-p">
+        {ELD_FIRST.year}년 1월 1일부터 {krDate(ELD.until)}까지 양도분에는 고령 1주택자 감면이 생깁니다(조세특례제한법 §71의3 신설). 1세대 1주택자가 양도일 현재 {ELD.residence.currentYears}년 이상 계속 살고 있고 모두 {ELD.residence.totalYears}년 이상 거주한 수도권 주택을 특수관계인이 아닌 사람에게 팔고 {ELD.moveWithinMonths}개월 안에 비수도권으로 이사하면, 만 {ELD.minAge}세 이상은 양도세를 {ELD_FIRST.year}년 {pct(ELD_FIRST.aged.rate)}(한도 {manwon(ELD_FIRST.aged.cap)})·{ELD_LAST.year}년 {pct(ELD_LAST.aged.rate)}(한도 {manwon(ELD_LAST.aged.cap)}) 줄여 줍니다. {ELD.minAge}세 미만은 비수도권 주택을 사서 그 집으로 이사해야 하고 {ELD_FIRST.year}년 {pct(ELD_FIRST.younger.rate)}(한도 {manwon(ELD_FIRST.younger.cap)})·{ELD_LAST.year}년 {pct(ELD_LAST.younger.rate)}(한도 {manwon(ELD_LAST.younger.cap)})입니다. 국회 심의에서 나이 기준이 만 65세에서 {ELD.minAge}세로 낮아지고 {ELD.minAge}세 미만 감면이 더해졌습니다. 판 뒤 {ELD.clawbackYears}년 안에 수도권 주택을 사거나 수도권으로 다시 이사하면 감면받은 세금과 이자상당액을 냅니다.
+      </p>
+      <p className="g-p">
+        조정대상지역 다주택자의 중과도 한시로 낮아집니다(소득세법 §104⑦ 단서). 보유 {MHR.minHoldYears}년 이상 주택을 팔면 기본세율에 더하는 세율이 2주택 +{pp(MULTI_HOUSE_SURCHARGE.two)}·3주택 이상 +{pp(MULTI_HOUSE_SURCHARGE.threePlus)}에서 {MHR_FIRST.year}년 양도분 +{pp(MHR_FIRST.two)}·+{pp(MHR_FIRST.threePlus)}, {MHR_LAST.year}년 양도분 +{pp(MHR_LAST.two)}·+{pp(MHR_LAST.threePlus)}로 줄어듭니다. 중과가 적용된 {MHR_FIRST.year - 1}년 양도분도 {MHR_FIRST.year}년 1월 1일 이후 예정·확정신고하면 {MHR_FIRST.year}년 세율을 적용합니다(보유 {MHR.minHoldYears}년 이상). 이 계산기는 1주택 기준이라 고령 감면과 다주택 중과는 계산에 넣지 않습니다.
       </p>
 
       <h2 className="g-h2">보유·거주기간과 필요경비 — 입력 전에 확인할 것</h2>

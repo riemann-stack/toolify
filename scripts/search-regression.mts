@@ -100,6 +100,8 @@ export const CASES: SearchCase[] = [
   { q: '양도세', top1: [F + 'capital-gains-tax'], absent: [F + 'car-tax'] },
   { q: '양도세 계산기', top1: [F + 'capital-gains-tax'], absent: [F + 'car-tax'] },
   { q: '양도소득세', top1: [F + 'capital-gains-tax'] },
+  { q: '양도세 기본공제', top1: [F + 'capital-gains-tax'], note: '2027.1.1 이후 양도분 10년 거주 1주택 기본공제 확대' },
+  { q: '장기거주 소득공제', top1: [F + 'capital-gains-tax'], note: '2028.1.1 이후 양도분 장기보유특별공제 개편' },
   { q: '취득세', top1: [F + 'acquisition-tax', F + 'auction', F + 'real-estate'], future: [F + 'acquisition-tax'] },
   { q: '부동산 취득세', top1: [F + 'acquisition-tax', F + 'auction', F + 'real-estate'], future: [F + 'acquisition-tax'] },
   { q: '자동차 취득세', top1: [F + 'car-tax'] },

@@ -10,6 +10,7 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import { calcHouseAcquisitionTax, calcNonHouseAcquisitionTax } from '@/lib/krAcquisitionTax'
 import { CURRENT_HOUSE_FEE_SCHEDULE, OFFICETEL_FEE, OTHER_PROPERTY_FEE, bracketLabel, ppmToPct } from '@/lib/krBrokerageFee'
 import ToolPage from '@/components/ToolPage'
+import { MULTI_HOUSE_SURCHARGE as MHS, MULTI_HOUSE_SURCHARGE_RELIEF as MHR } from '@/lib/krCapitalGainsTax'
 
 /* 취득세 예시표 — lib/krAcquisitionTax 단일 소스로 빌드 시 생성 (취득세+지방교육세+농특세 합계) */
 const ACQ_PRICES = [500_000_000, 750_000_000, 1_200_000_000]
@@ -30,6 +31,13 @@ const ACQ_ROWS = ACQ_CASES.map(c => ({
 }))
 const NON_HOUSE = calcNonHouseAcquisitionTax(ACQ_PRICES[0])
 const SEVEN_EOK = calcHouseAcquisitionTax({ price: 700_000_000, homeCount: 1, adjusted: false, over85: false })
+
+/* 다주택 양도세 중과 — lib/krCapitalGainsTax(소득세법 §104⑦, 2026년 세법 개정으로 2027·2028 양도분 한시 완화) */
+const pp = (r: number) => `${Math.round(r * 1000) / 10}%p`
+const MHR_FIRST = MHR.byYear[0]
+const MHR_LAST = MHR.byYear[MHR.byYear.length - 1]
+const MHR_TEXT = `보유 ${MHR.minHoldYears}년 이상 주택을 팔면 ${MHR_FIRST.year}년 양도분은 2주택 +${pp(MHR_FIRST.two)}·3주택 이상 +${pp(MHR_FIRST.threePlus)}, ${MHR_LAST.year}년 양도분은 +${pp(MHR_LAST.two)}·+${pp(MHR_LAST.threePlus)}로 한시 완화됩니다`
+const MHR_CARRY = `중과가 적용된 ${MHR_FIRST.year - 1}년 양도분도 ${MHR_FIRST.year}년 1월 1일 이후 예정·확정신고하면 ${MHR_FIRST.year}년 세율을 적용합니다`
 
 export const metadata = buildMetadata({
   path: '/tools/finance/real-estate',
@@ -62,11 +70,11 @@ const FAQ_LD = [
               },
               {
                 q: '양도소득세와 보유세(재산세·종합부동산세)는 계산 결과에 포함되나요?',
-                a: '아니요. 본 계산기는 취득세·중개수수료·대출이자 등 거래 비용까지만 반영한 <strong>세전 수익</strong>입니다. 매도 시 양도소득세(2026년 6월 기준, 국세청: 주택 1년 미만 70%, 1년 이상 2년 미만 60%, 2년 이상 기본세율 6~45%)가 별도로 발생하고, 보유 기간 중에는 재산세·(기준 초과 시) 종합부동산세, 임대 시 임대소득세가 추가됩니다. 위 ‘양도소득세 참고 가이드’를 확인하고 실제 세액은 세무사와 상담하세요.',
+                a: '아니요. 본 계산기는 취득세·중개수수료·대출이자 등 거래 비용까지만 반영한 <strong>세전 수익</strong>입니다. 매도 시 양도소득세(2026년 12월 기준, 국세청: 주택 1년 미만 70%, 1년 이상 2년 미만 60%, 2년 이상 기본세율 6~45%)가 별도로 발생하고, 보유 기간 중에는 재산세·(기준 초과 시) 종합부동산세, 임대 시 임대소득세가 추가됩니다. 위 ‘양도소득세 참고 가이드’를 확인하고 실제 세액은 세무사와 상담하세요.',
               },
               {
                 q: '다주택자인데 지금 매도하면 양도세 중과가 적용되나요?',
-                a: '2026년 6월 기준, 조정대상지역 내 주택을 양도하는 다주택자에게는 <strong>2주택 기본세율+20%p, 3주택 이상 +30%p</strong>의 중과세율이 적용됩니다. 2022.5.10부터 시행된 한시 중과 배제(유예)가 2026.5.9 종료되었고 정부는 추가 연장이 없다고 발표했습니다(대한민국 정책브리핑, 2026.2). 다만 2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있으므로, 조정대상지역 지정 여부와 주택 수에 따라 반드시 세무사 확인이 필요합니다.',
+                a: `2026년 12월 기준, 조정대상지역 내 주택을 양도하는 다주택자에게는 <strong>2주택 기본세율+${pp(MHS.two)}, 3주택 이상 +${pp(MHS.threePlus)}</strong>의 중과세율이 적용됩니다. 2022.5.10부터 시행된 한시 중과 배제(유예)가 2026.5.9 종료되었고 정부는 추가 연장이 없다고 발표했습니다(대한민국 정책브리핑, 2026.2). 다만 2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있습니다. 또 2026년 12월 국회를 통과한 세법 개정으로 <strong>${MHR_TEXT}</strong>(소득세법 §104⑦ 단서). ${MHR_CARRY}. 조정대상지역 지정 여부와 주택 수에 따라 반드시 세무사 확인이 필요합니다.`,
               },
               {
                 q: '공실률은 어떻게 가정해서 입력하나요?',
@@ -92,7 +100,7 @@ export default function RealEstatePage() {
         매매가·임대·대출 레버리지를 반영한 <strong style={{ color: 'var(--text)' }}>자기자본 수익률</strong>. 진짜 남는 돈을 확인.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis="취득세: 지방세법 §11·§13의2·§151·농어촌특별세법(2026년 시행) · 양도세·중개보수: 2026년 6월 기준 참고" sources={[{"label":"위택스(취득세)","href":"https://www.wetax.go.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"국토교통부","href":"https://www.molit.go.kr"},{"label":"국세청","href":"https://www.nts.go.kr"}]} />
+      <UpdatedMeta date="2026년 12월" basis="취득세: 지방세법 §11·§13의2·§151·농어촌특별세법(2026년 시행) · 양도세: 2026년 12월 세법 개정(다주택 중과 한시 완화) 반영 · 중개보수: 2026년 6월 기준 참고" sources={[{"label":"위택스(취득세)","href":"https://www.wetax.go.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"국토교통부","href":"https://www.molit.go.kr"},{"label":"국세청","href":"https://www.nts.go.kr"},{"label":"재정경제부 2026년 세제개편안 상세본 — 대한민국 정책브리핑","href":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219"}]} />
 
       <RealEstateClient />
 
@@ -328,7 +336,7 @@ export default function RealEstatePage() {
         {/* ── 6-1. 양도소득세 참고 가이드 (2026.6 추가) ── */}
         <div>
           <h2 className="g-h2">
-            양도소득세 참고 가이드 (2026년 6월 기준)
+            양도소득세 참고 가이드 (2026년 12월 기준)
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '14px', lineHeight: 1.7 }}>
             본 계산기의 결과는 <strong style={{ color: 'var(--text)' }}>양도소득세를 반영하지 않은 세전 수익</strong>입니다.
@@ -363,11 +371,12 @@ export default function RealEstatePage() {
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--red-600)', fontWeight: 700, marginBottom: '8px' }}>다주택 중과 (조정대상지역)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
-                2주택 → <strong style={{ color: 'var(--orange-600)' }}>기본세율 +20%p</strong><br/>
-                3주택 이상 → <strong style={{ color: 'var(--red-600)' }}>기본세율 +30%p</strong><br/>
+                2주택 → <strong style={{ color: 'var(--orange-600)' }}>기본세율 +{pp(MHS.two)}</strong><br/>
+                3주택 이상 → <strong style={{ color: 'var(--red-600)' }}>기본세율 +{pp(MHS.threePlus)}</strong><br/>
                 <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
                   2022.5.10~2026.5.9 한시 중과 배제(유예) 후 연장 없이 종료되어 2026.5.10부터 다시 적용됩니다.
                   2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있습니다.
+                  2026년 세법 개정으로 {MHR_TEXT}. {MHR_CARRY}.
                 </span>
               </p>
             </div>
@@ -383,9 +392,10 @@ export default function RealEstatePage() {
             </div>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
-            ※ 2026년 6월 기준. 장기보유특별공제·감면 등에 따라 실제 세액은 달라지며, 본 계산기는 양도소득세를 반영하지 않습니다. 출처:{' '}
+            ※ 2026년 12월 기준. 장기보유특별공제·감면 등에 따라 실제 세액은 달라지며, 본 계산기는 양도소득세를 반영하지 않습니다(1주택 양도세는 <Link href="/tools/finance/capital-gains-tax" style={{ color: 'var(--accent-ink)' }}>양도소득세 계산기</Link>). 출처:{' '}
             <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2312&cntntsId=7711" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>국세청 — 양도소득세 세율</a>,{' '}
-            <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148959488" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>대한민국 정책브리핑 — 다주택자 양도세 중과 유예 종료(2026.2)</a>.
+            <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148959488" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>대한민국 정책브리핑 — 다주택자 양도세 중과 유예 종료(2026.2)</a>,{' '}
+            <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>재정경제부 — 2026년 세제개편안 상세본(중과 한시 완화 72쪽)</a>.
           </p>
         </div>
 

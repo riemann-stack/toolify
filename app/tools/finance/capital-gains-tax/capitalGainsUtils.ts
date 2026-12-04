@@ -1,15 +1,19 @@
-/* 1세대1주택 양도소득세 계산 (2026 국세청 기준). 양도세 전용 — 누진세율은 lib/krIncomeTax 재사용.
-   범위: 1주택 비과세(12억)·고가주택 안분·장기보유특별공제(표1/표2)·단기 중과(70/60%)·분양권 단일세율(70/60%)·지방소득세 10%.
-   범위 외(면책): 다주택 중과·일시적2주택·겸용주택·부수토지·비교과세 정밀·상생임대인 특례. */
+/* 1세대1주택 양도소득세 계산 — 양도일 기준 세법. 양도세 전용 — 누진세율은 lib/krIncomeTax, 양도세 기준값은 lib/krCapitalGainsTax.
+   범위: 1주택 비과세(12억)·고가주택 안분·장기보유특별공제(표1/표2)·단기 중과(70/60%)·분양권 단일세율(70/60%)·지방소득세 10%·
+         기본공제(연 250만, 2027.1.1 이후 양도분은 10년 이상 거주한 30억 이하 1세대1주택 연 2,500만).
+   범위 외(면책): 다주택 중과·일시적2주택·겸용주택·부수토지·비교과세 정밀·상생임대인 특례·고령 1주택자 감면(조특법 §71의3)·
+                2028년 양도분부터 바뀌는 장기거주 소득공제(lib/krCapitalGainsTax LTSD_ONE_HOUSE_PERIODS — 해설에서 안내). */
 
 import { progressiveTax } from '@/lib/krIncomeTax'
+import {
+  CG_BASIC_DEDUCTION, CG_LOCAL_TAX_RATE, CG_SHORT_UNDER1_RATE, CG_SHORT_UNDER2_RATE, CG_PRESALE_RATE, CG_HIGH_PRICE_THRESHOLD,
+  cgBasicDeductionAt, ltsdTable1Rate, ltsdTable2HoldRate, ltsdTable2LiveRate,
+} from '@/lib/krCapitalGainsTax'
 
-export const CG_HIGH_PRICE_THRESHOLD = 1_200_000_000 // 1세대1주택 비과세 한도(고가주택 경계) 12억
-export const CG_BASIC_DEDUCTION = 2_500_000 // 양도소득기본공제 연 250만
-export const CG_LOCAL_TAX_RATE = 0.1 // 지방소득세 = 산출세액 × 10%
-export const CG_SHORT_UNDER1_RATE = 0.7 // 보유 1년 미만 단기 중과(주택·입주권·분양권)
-export const CG_SHORT_UNDER2_RATE = 0.6 // 보유 1년~2년 미만 단기 중과(주택·입주권)
-export const CG_PRESALE_RATE = 0.6 // 분양권 보유 1년 이상 — 기간 무관 단일세율 (소득세법 §104①, 2021.6.1 이후 양도)
+export {
+  CG_BASIC_DEDUCTION, CG_LOCAL_TAX_RATE, CG_SHORT_UNDER1_RATE, CG_SHORT_UNDER2_RATE, CG_PRESALE_RATE, CG_HIGH_PRICE_THRESHOLD,
+  ltsdTable1Rate, ltsdTable2HoldRate, ltsdTable2LiveRate,
+}
 
 export type PropertyType = 'house' | 'presale' // 주택·조합원입주권 / 분양권
 
@@ -22,25 +26,7 @@ export interface CapitalGainsInput {
   oneHouse: boolean       // 1세대1주택 여부
   liveReqMet: boolean     // 거주요건 충족(취득당시 조정대상지역이면 2년 거주 필요) — 자가입력
   propertyType: PropertyType
-}
-
-/** 장기보유특별공제 표1(일반): 보유 3년 6%, 매년 +2%, 15년 이상 30% */
-export function ltsdTable1Rate(holdYears: number): number {
-  if (holdYears < 3) return 0
-  return Math.min(0.30, 0.02 * Math.floor(holdYears))
-}
-
-/** 표2(1세대1주택) 보유분: 3년 12%, 매년 +4%, 10년 이상 40% */
-export function ltsdTable2HoldRate(holdYears: number): number {
-  if (holdYears < 3) return 0
-  return Math.min(0.40, 0.04 * Math.floor(holdYears))
-}
-
-/** 표2(1세대1주택) 거주분: 2~3년 8%(특례), 3년 12%, 매년 +4%, 10년 이상 40% */
-export function ltsdTable2LiveRate(liveYears: number): number {
-  if (liveYears < 2) return 0
-  if (liveYears < 3) return 0.08
-  return Math.min(0.40, 0.04 * Math.floor(liveYears))
+  saleDate: string        // 양도일(잔금일) 'YYYY-MM-DD' — 기본공제(2027.1.1 이후 양도분 개정)를 정한다
 }
 
 export interface CapitalGainsResult {
@@ -52,6 +38,8 @@ export interface CapitalGainsResult {
   ltsdRate: number         // 적용 공제율
   ltsd: number             // 장기보유특별공제액
   gainIncome: number       // 양도소득금액 Y
+  basicDeduction: number   // 기본공제 한도 (연 250만 또는 10년 거주 1주택 2027년 양도분부터 2,500만)
+  longResidenceDeduction: boolean // 10년 거주 1주택 기본공제(2,500만)를 적용했는가
   taxBase: number          // 과세표준 TB
   shortTerm: 'under1' | 'under2' | 'presale' | null // 단일세율 구분 (presale = 분양권 1년 이상 60%)
   appliedRate: number      // 적용세율(단기율 또는 한계세율 표기용)
@@ -98,8 +86,12 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
   const ltsd = Math.round(taxableGain * ltsdRate)
   const gainIncome = Math.max(0, taxableGain - ltsd)
 
-  // 3) 기본공제 → 과세표준
-  const taxBase = Math.max(0, gainIncome - CG_BASIC_DEDUCTION)
+  // 3) 기본공제 → 과세표준 (2027.1.1 이후 양도분: 10년 이상 거주한 30억 이하 1세대1주택은 연 2,500만 — 주택만, 분양권 제외)
+  const basicDeduction = cgBasicDeductionAt({
+    saleDate: input.saleDate, oneHouse: !isPresale && input.oneHouse, liveYears: input.liveYears, salePrice: A,
+  })
+  const longResidenceDeduction = basicDeduction > CG_BASIC_DEDUCTION
+  const taxBase = Math.max(0, gainIncome - basicDeduction)
 
   // 4) 세율 (보유기간 구간 직접 적용 — 비교과세 단순화)
   //    분양권은 보유기간과 무관하게 1년 미만 70%, 1년 이상 60% 단일세율 (기본 누진세율 구간 없음)
@@ -131,7 +123,7 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
 
   return {
     totalGain, taxFree, taxableGain, highPriceApportioned,
-    ltsdTable, ltsdRate, ltsd, gainIncome, taxBase,
+    ltsdTable, ltsdRate, ltsd, gainIncome, basicDeduction, longResidenceDeduction, taxBase,
     shortTerm, appliedRate, computedTax, localTax, totalTax, netGain, effectiveRate,
   }
 }

@@ -328,7 +328,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.tipBox strong { color: var(--accent); }
+.tipBox strong { color: var(--accent-ink); }
 
 /* 크로스링크 */
 .crossLink {
