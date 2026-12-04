@@ -14,7 +14,7 @@
   font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; white-space: nowrap; min-width: 0;
 }
-.tabActive { background: rgba(13,148,136,0.12); color: var(--teal-600); font-weight: 700; }
+.tabActive { background: rgba(13,148,136,0.12); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 700; }
 
 /* 세그먼트 토글 */
 .segRow {
@@ -28,7 +28,7 @@
   font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; min-width: 0;
 }
-.segActive { background: rgba(13,148,136,0.12); color: var(--teal-600); font-weight: 700; }
+.segActive { background: rgba(13,148,136,0.12); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {
@@ -126,7 +126,7 @@
 .formula {
   margin: 12px 0 0; padding: 10px 12px;
   background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.2);
-  border-radius: 9px; font-size: 15px; color: var(--teal-600); font-weight: 600;
+  border-radius: 9px; font-size: 15px; color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 600;
   font-family: var(--font-sans); line-height: 1.6;
 }
 .warn {

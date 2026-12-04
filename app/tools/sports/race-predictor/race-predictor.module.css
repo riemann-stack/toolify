@@ -277,7 +277,7 @@
   flex-wrap: wrap;
 }
 .predCardFormulas span { white-space: nowrap; }
-.predCardFormulaKey { color: var(--muted); opacity: 0.7; margin-right: 2px; }
+.predCardFormulaKey { color: var(--muted); margin-right: 2px; }
 
 /* ── (Legacy) Hero — 사용 안 함, 호환성용 ──────────── */
 .hero {

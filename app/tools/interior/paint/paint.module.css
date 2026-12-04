@@ -69,7 +69,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -122,7 +121,7 @@
 .modePyung { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .modeMeter { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .modePyung.modeActive { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.modeMeter.modeActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600);       border-color: var(--cyan-600);     font-weight: 700; }
+.modeMeter.modeActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));       border-color: var(--cyan-600);     font-weight: 700; }
 
 /* ── 평수 드롭다운 ── */
 .pyungSelect {
@@ -358,11 +357,11 @@
 .pntCustom  { border-color: var(--border); }
 
 .pntWater.pntActive    { background: var(--accent-dim);       border-color: var(--accent); color: var(--accent-ink); }
-.pntOil.pntActive      { background: rgba(234,88,12,0.18);  border-color: var(--orange-600);       color: var(--orange-600); }
-.pntEnamel.pntActive   { background: rgba(161,98,7,0.18);   border-color: var(--yellow-700);       color: var(--yellow-700); }
-.pntExterior.pntActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  border-color: var(--cyan-600);       color: var(--cyan-600); }
-.pntPrimer.pntActive   { background: rgba(234,88,12,0.18);  border-color: var(--orange-600);       color: var(--orange-600); }
-.pntEco.pntActive      { background: rgba(16,185,129,0.18);  border-color: var(--emerald-600);       color: var(--emerald-600); }
+.pntOil.pntActive      { background: rgba(234,88,12,0.18);  border-color: var(--orange-600);       color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.pntEnamel.pntActive   { background: rgba(161,98,7,0.18);   border-color: var(--yellow-700);       color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.pntExterior.pntActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  border-color: var(--cyan-600);       color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.pntPrimer.pntActive   { background: rgba(234,88,12,0.18);  border-color: var(--orange-600);       color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.pntEco.pntActive      { background: rgba(16,185,129,0.18);  border-color: var(--emerald-600);       color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .pntCustom.pntActive   { background: var(--accent-dim);       border-color: var(--accent); color: var(--accent-ink); }
 
 .coverageInputRow {
@@ -405,7 +404,7 @@
 }
 .coatOnce.coatActive  { background: rgba(15,23,42,0.04);   color: var(--text);   border-color: var(--text);  font-weight: 700; }
 .coatTwice.coatActive { background: var(--accent-dim);        color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.coatThree.coatActive { background: rgba(234,88,12,0.18);   color: var(--orange-600);       border-color: var(--orange-600);       font-weight: 700; }
+.coatThree.coatActive { background: rgba(234,88,12,0.18);   color: color-mix(in srgb, var(--orange-600) 75%, var(--text));       border-color: var(--orange-600);       font-weight: 700; }
 
 /* ── 로스율 ── */
 .lossGrid {
@@ -438,9 +437,9 @@
 .lossWarn { border-color: rgba(234,88,12,0.40); }@media (hover: hover) {
   .lossBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.lossSafe.lossActive { background: rgba(16,185,129,0.18);  color: var(--emerald-600);       border-color: var(--emerald-600); font-weight: 700; }
+.lossSafe.lossActive { background: rgba(16,185,129,0.18);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));       border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);       color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.lossWarn.lossActive { background: rgba(234,88,12,0.18);  color: var(--orange-600);       border-color: var(--orange-600); font-weight: 700; }
+.lossWarn.lossActive { background: rgba(234,88,12,0.18);  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));       border-color: var(--orange-600); font-weight: 700; }
 
 /* ── HERO ── */
 .hero {

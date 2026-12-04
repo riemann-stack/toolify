@@ -29,7 +29,7 @@
 /* TOP 3 — 모바일에서는 리드 아래 폴드 안에 바로 도구 링크 */
 .cvTop { padding: 18px 20px 8px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); box-shadow: var(--shadow-lift); }
 .cvTopH { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 700; color: var(--text); }
-.cvTopH span { flex-shrink: 0; font-size: 12px; font-weight: 500; color: var(--muted); }
+.cvTopH span { flex-shrink: 0; font-size: 13px; font-weight: 500; color: var(--muted); }
 .cvTop ol { list-style: none; margin-top: 6px; }
 .cvTop li + li { border-top: 1px solid var(--divider); }
 .cvTop a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; }
@@ -47,7 +47,7 @@
 .cvFchip { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; height: 40px; min-height: 0; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-hover); background: var(--bg2); font-size: 14px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; transition: border-color .15s, color .15s; }
 .cvFchip::after { content: ''; position: absolute; inset: -2px 0; } /* 히트 영역 44 (행 패딩 12 안) */
 .cvFchip:hover { border-color: var(--muted); color: var(--text); }
-.cvFchip small { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cvFchip small { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* 섹션 */
 .cvSec { padding-top: 48px; scroll-margin-top: calc(var(--header-h) + 72px); }
@@ -64,7 +64,7 @@
 .cvFcard h3 { margin-top: 14px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .cvFcard p { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .cvEx { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-m); background: var(--bg3); }
-.cvEx span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cvEx span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 .cvEx b { display: block; margin-top: 2px; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
 .cvEx b small { margin-left: 2px; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
 .cvEx em { display: block; margin-top: 2px; font-style: normal; font-size: 13px; color: var(--muted-strong); }
@@ -99,7 +99,7 @@
 .cvOther { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .cvOtherT { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text); transition: border-color .15s; }
 .cvOtherT > span:last-child { min-width: 0; }
-.cvOtherT small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvOtherT small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cvOtherT:hover { border-color: var(--border-hover); }
 
 @media (max-width: 1023px) {

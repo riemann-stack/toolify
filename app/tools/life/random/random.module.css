@@ -73,7 +73,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 모드 토글 ── */
@@ -607,7 +607,7 @@
   line-height: 1.2;
 }
 .seatCellEmpty { color: var(--muted); opacity: 0.5; }
-.seatCellFixed { background: rgba(155,89,182,0.10); border-color: rgba(155,89,182,0.40); color: var(--purple-600); }
+.seatCellFixed { background: rgba(155,89,182,0.10); border-color: rgba(155,89,182,0.40); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* 발표 순서 */
 .orderList {
@@ -652,7 +652,7 @@
 }@media (hover: hover) {
   .orderModeBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.orderModeActive { background: rgba(155,89,182,0.10); color: var(--purple-600); border-color: var(--purple-600); font-weight: 700; }
+.orderModeActive { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--purple-600); font-weight: 700; }
 
 /* ─── 공정성 탭 ─── */
 .fairTable {
@@ -779,7 +779,7 @@
 }@media (hover: hover) {
   .simBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.simActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.simActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 
 /* ─── 칩 입력 ─── */
 .chipBox {
@@ -832,7 +832,7 @@
   justify-content: center;
 }
 @media (hover: hover) {
-  .chipDel:hover { background: rgba(220,38,38,0.18); color: var(--red-600); }
+  .chipDel:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 .chipInput {
   flex: 1;

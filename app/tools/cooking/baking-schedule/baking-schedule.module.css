@@ -39,9 +39,9 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveBack    { background: rgba(155,89,182,0.12); color: var(--purple-600); font-weight: 700; }
-.tabActivePreset  { background: rgba(161,98,7,0.18);  color: var(--yellow-700); font-weight: 700; }
-.tabActiveRecipe  { background: rgba(16,185,129,0.18); color: var(--emerald-600); font-weight: 700; }
+.tabActiveBack    { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
+.tabActivePreset  { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveRecipe  { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -63,7 +63,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* 입력 카드 한 장(시작·완성 시간 탭) — 구역은 1px 구분선, 이름표는 작은 글자(커피 브루잉과 같은 모양) */
@@ -237,10 +237,10 @@
   font-family: var(--font-sans);
   line-height: 1.6;
 }
-.tempCold   { background: color-mix(in srgb, var(--cyan-600) 14%, transparent);  border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);  color: var(--cyan-600); }
-.tempNormal { background: rgba(16,185,129,0.14);  border: 1px solid rgba(16,185,129,0.30);  color: var(--emerald-600); }
-.tempFast   { background: rgba(161,98,7,0.14);   border: 1px solid rgba(161,98,7,0.30);   color: var(--yellow-700); }
-.tempDanger { background: rgba(220,38,38,0.14); border: 1px solid rgba(220,38,38,0.30); color: var(--red-600); }
+.tempCold   { background: color-mix(in srgb, var(--cyan-600) 14%, transparent);  border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.tempNormal { background: rgba(16,185,129,0.14);  border: 1px solid rgba(16,185,129,0.30);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.tempFast   { background: rgba(161,98,7,0.14);   border: 1px solid rgba(161,98,7,0.30);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.tempDanger { background: rgba(220,38,38,0.14); border: 1px solid rgba(220,38,38,0.30); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* 옵션 토글 */
 .toggleLabel {
@@ -364,7 +364,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.tlOptional { opacity: 0.7; }
+.tlOptional { opacity: 0.9; }
 .tlChecked  { opacity: 0.45; }
 .tlChecked .tlBody { text-decoration: line-through; }
 
@@ -750,7 +750,7 @@
 .ddtWarn {
   background: rgba(220,38,38,0.14);
   border: 1px solid rgba(220,38,38,0.35);
-  color: var(--red-600);
+  color: color-mix(in srgb, var(--red-600) 75%, var(--text));
   border-radius: var(--radius-s);
   padding: 9px 12px;
   font-size: 15px;

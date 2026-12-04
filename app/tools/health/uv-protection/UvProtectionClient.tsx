@@ -266,7 +266,7 @@ export default function UvProtectionClient() {
                 <span className={s.secLabel}>UV 지수 <span className={s.secHint}>0~15</span></span>
                 <span className={s.uvNow}>
                   <b style={{ color: result.uvLevel.color }}>{uvIndex}</b>
-                  <span className={s.uvIndexBadge} style={{ background: `color-mix(in srgb, ${result.uvLevel.color} 13%, transparent)`, color: result.uvLevel.color }}>
+                  <span className={s.uvIndexBadge} style={{ background: `color-mix(in srgb, ${result.uvLevel.color} 13%, transparent)`, color: `color-mix(in srgb, ${result.uvLevel.color} 75%, var(--text))` }}>
                     {result.uvLevel.level}
                   </span>
                 </span>
@@ -726,12 +726,12 @@ export default function UvProtectionClient() {
 
       {/* 공식 자료 출처 (모든 탭 공통 푸터) */}
       <div style={{ background: 'rgba(8,145,178,0.05)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 'var(--radius-m)', padding: '12px 16px', fontSize: 14, color: 'var(--muted)', lineHeight: 1.85 }}>
-        <p style={{ fontWeight: 700, color: 'var(--cyan-600)', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
-        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>기상청 자외선지수</a>
-        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>EPA UV Index</a>
-        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>WHO UV</a>
-        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>FDA Sunscreen</a>
-        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan-600)', textDecoration: 'underline' }}>대한피부과학회</a>.
+        <p style={{ fontWeight: 700, color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', marginBottom: 6, fontFamily: 'var(--font-sans)' }}>공식 자료 출처</p>
+        <a href="https://www.weather.go.kr/w/forecast/life/life-weather-index.do" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>기상청 자외선지수</a>
+        {' · '}<a href="https://www.epa.gov/sunsafety/uv-index-scale-0" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>EPA UV Index</a>
+        {' · '}<a href="https://www.who.int/health-topics/ultraviolet-radiation" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>WHO UV</a>
+        {' · '}<a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>FDA Sunscreen</a>
+        {' · '}<a href="https://www.derma.or.kr" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', textDecoration: 'underline' }}>대한피부과학회</a>.
         {' '}피부 이상 증상 또는 일광화상 시 즉시 피부과 전문의 상담을 받으세요.
       </div>
     </div>

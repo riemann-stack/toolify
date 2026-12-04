@@ -77,7 +77,7 @@ section > .opts { margin-top: 10px; }
 .note strong { color: var(--text); font-family: var(--font-sans); }
 .warn {
   font-size: 14px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   background: rgba(217, 119, 6, 0.08);
   border: 1px solid rgba(217, 119, 6, 0.3);
   border-radius: var(--radius-s);
@@ -399,7 +399,7 @@ section > .opts { margin-top: 10px; }
   letter-spacing: 0.08em;
 }
 .bestBadge { background: var(--accent-strong); color: #ffffff; }
-.currentBadge { background: color-mix(in srgb, var(--cyan-600) 20%, transparent); color: var(--cyan-600); }
+.currentBadge { background: color-mix(in srgb, var(--cyan-600) 20%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .scenarioLabel {
   font-size: 15px;
   font-weight: 700;

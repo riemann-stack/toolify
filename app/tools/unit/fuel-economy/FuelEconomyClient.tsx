@@ -251,7 +251,7 @@ function FuelTab({ value, setValue, unit, setUnit, fuelPrice, setFuelPrice }: {
       <div className={`${styles.gradeCard} ${styles[grade.className]}`}>
         <div className={styles.gradeTitle}>{grade.title}{baseKml > 0 ? ` (${formatNumber(baseKml)} km/L)` : ''}</div>
         <div className={styles.gradeDesc}>{grade.desc}</div>
-        <div className={styles.gradeDesc} style={{ opacity: 0.75, marginTop: 4 }}>
+        <div className={styles.gradeDesc} style={{ marginTop: 4 }}>
           산업통상자원부·한국에너지공단 자동차 에너지소비효율등급(복합연비 기준) 참고치 — 실제 표시등급은 공인 복합연비로 결정됩니다
         </div>
       </div>

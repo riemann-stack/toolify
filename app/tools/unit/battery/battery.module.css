@@ -28,8 +28,8 @@
   font-weight: 600;
 }
 .cardLabelHint {
-  text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.85;
-}
+  text-transform: none; letter-spacing: 0; font-weight: 400;
+ }
 @media (max-width: 640px) {
   .card { padding: 16px 14px; }
 }

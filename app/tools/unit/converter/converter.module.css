@@ -41,7 +41,7 @@
 @media (max-width: 480px) { .tabBtn { padding: 10px 10px; font-size: 14px; } }
 .tabActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -65,8 +65,8 @@
 }
 .cardLabelHint {
   text-transform: none; letter-spacing: 0;
-  font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85;
-}
+  font-size: 13px; color: var(--muted); font-weight: 400;
+ }
 
 /* ── 입력 ── */
 .inputRow {

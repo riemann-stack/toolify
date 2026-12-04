@@ -510,7 +510,7 @@
 .presetName { font-size: 15px; font-weight: 700; color: var(--text); }
 .presetMeta { font-size: 14px; color: var(--accent); font-family: var(--font-sans); }
 .presetNote { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.presetScenario { font-size: 13px; color: var(--muted); margin-top: 2px; opacity: 0.85; }
+.presetScenario { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 /* ── 루틴 ── */
 .routineList { display: flex; flex-direction: column; gap: 8px; }
@@ -556,7 +556,6 @@
   font-size: 13px;
   color: var(--muted);
   font-family: var(--font-sans);
-  opacity: 0.7;
 }
 .routineApply {
   appearance: none;

@@ -422,14 +422,14 @@ export default function WeightLossClient() {
             <div className={styles.bmiCheck}>
               <div className={styles.bmiBox}>
                 <small>현재</small>
-                <div style={{ color: currentBMICat.color }}>{plan.currentBMI.toFixed(1)}</div>
-                <p style={{ color: currentBMICat.color }}>{currentBMICat.name}</p>
+                <div style={{ color: `color-mix(in srgb, ${currentBMICat.color} 75%, var(--text))` }}>{plan.currentBMI.toFixed(1)}</div>
+                <p style={{ color: `color-mix(in srgb, ${currentBMICat.color} 75%, var(--text))` }}>{currentBMICat.name}</p>
               </div>
               <span className={styles.bmiArrow}>▶</span>
               <div className={styles.bmiBox}>
                 <small>목표</small>
-                <div style={{ color: targetBMICat.color }}>{plan.targetBMI.toFixed(1)}</div>
-                <p style={{ color: targetBMICat.color }}>{targetBMICat.name}</p>
+                <div style={{ color: `color-mix(in srgb, ${targetBMICat.color} 75%, var(--text))` }}>{plan.targetBMI.toFixed(1)}</div>
+                <p style={{ color: `color-mix(in srgb, ${targetBMICat.color} 75%, var(--text))` }}>{targetBMICat.name}</p>
               </div>
             </div>
             {targetBMICat.isUnder && (
@@ -591,7 +591,7 @@ export default function WeightLossClient() {
                     onClick={() => setProteinId(p.id)} title={p.desc}>
                     {p.name}
                     <br />
-                    <small style={{ fontSize: 13, opacity: 0.7 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
+                    <small style={{ fontSize: 13 }}>{p.gPerKg}g/kg{p.recommended ? ' ★' : ''}</small>
                   </button>
                 ))}
               </div>

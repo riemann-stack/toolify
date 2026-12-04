@@ -704,7 +704,7 @@ export default function StockClient() {
                 {concentration && (
                   <>
                     <div className={styles.concBadge}
-                      style={{ background: `color-mix(in srgb, ${concentration.level.color} 10%, transparent)`, color: concentration.level.color, border: `1px solid color-mix(in srgb, ${concentration.level.color} 33%, transparent)` }}>
+                      style={{ background: `color-mix(in srgb, ${concentration.level.color} 10%, transparent)`, color: `color-mix(in srgb, ${concentration.level.color} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${concentration.level.color} 33%, transparent)` }}>
                       {concentration.level.label} · 이 종목 {concentration.pct.toFixed(1)}%
                     </div>
                     <div className={styles.concNote}>{concentration.level.note}</div>

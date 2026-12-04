@@ -14,7 +14,7 @@
   font-size: 15px; font-weight: 600; color: var(--muted);
   cursor: pointer; min-width: 0; white-space: nowrap;
 }
-.segActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); color: var(--teal-600); font-weight: 700; }
+.segActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); font-weight: 700; }
 
 .card {
   background: var(--bg2);
@@ -96,7 +96,7 @@
   padding: 6px 12px; font-family: var(--font-sans); font-size: 15px;
   font-weight: 600; color: var(--muted); cursor: pointer;
 }
-.groupTabActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); border-color: var(--teal-600); color: var(--teal-600); }
+.groupTabActive { background: color-mix(in srgb, var(--teal-600) 12%, transparent); border-color: var(--teal-600); color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); }
 
 /* 상수표 */
 .constTable { width: 100%; border-collapse: collapse; font-size: 15px; font-family: var(--font-sans); }

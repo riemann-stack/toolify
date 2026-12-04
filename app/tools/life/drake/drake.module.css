@@ -60,7 +60,7 @@
   color: var(--muted); margin-left: 3px; letter-spacing: 0.05em;
 }
 .varDesc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
-.varNote { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; opacity: 0.8; }
+.varNote { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
 
 /* 입력 상자는 28px(손가락으로 잡기 쉽게, 예전 4px + 위아래 여백 4px), 채움 띠는 가운데 4px만.
    채움 비율은 인라인 background-image로 */

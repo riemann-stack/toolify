@@ -69,7 +69,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -126,10 +125,10 @@
 .prodVert    { border-color: rgba(220,38,38,0.40); }
 
 .prodCurtain.prodActive { background: var(--accent-dim);       color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.prodBlind.prodActive   { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  color: var(--cyan-600);       border-color: var(--cyan-600);     font-weight: 700; }
-.prodRoll.prodActive    { background: rgba(161,98,7,0.18);   color: var(--yellow-700);       border-color: var(--yellow-700);     font-weight: 700; }
-.prodRoman.prodActive   { background: rgba(155,89,182,0.12);  color: var(--purple-600);       border-color: var(--amethyst);     font-weight: 700; }
-.prodVert.prodActive    { background: rgba(220,38,38,0.18); color: var(--red-600);       border-color: var(--red-600);     font-weight: 700; }
+.prodBlind.prodActive   { background: color-mix(in srgb, var(--cyan-600) 18%, transparent);  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));       border-color: var(--cyan-600);     font-weight: 700; }
+.prodRoll.prodActive    { background: rgba(161,98,7,0.18);   color: color-mix(in srgb, var(--yellow-700) 75%, var(--text));       border-color: var(--yellow-700);     font-weight: 700; }
+.prodRoman.prodActive   { background: rgba(155,89,182,0.12);  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));       border-color: var(--amethyst);     font-weight: 700; }
+.prodVert.prodActive    { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text));       border-color: var(--red-600);     font-weight: 700; }
 
 /* ── 입력 ── */
 .dimRow {
@@ -246,11 +245,11 @@
 .installWallMount       { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .installInside          { border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
 .installOutside         { border-color: rgba(234,88,12,0.40); }
-.installCeilingRecessed.installActive { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); font-weight: 700; }
-.installCeilingMount.installActive    { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
+.installCeilingRecessed.installActive { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); font-weight: 700; }
+.installCeilingMount.installActive    { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
 .installWallMount.installActive       { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.installInside.installActive          { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
-.installOutside.installActive         { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.installInside.installActive          { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
+.installOutside.installActive         { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* ── 길이 옵션 (커튼만) ── */
 .lengthGrid {

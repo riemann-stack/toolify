@@ -840,7 +840,7 @@ function TomorrowMorningTab({ peakBAC, decayRate, endH, endM, drinkEndDayOffset 
             음주 종료 후 {result.hoursElapsed.toFixed(1)}시간 경과
           </div>
           <div className={s.tomorrowStatusBadge}
-            style={{ background: `color-mix(in srgb, ${result.statusColor} 10%, transparent)`, color: result.statusColor, border: `1px solid color-mix(in srgb, ${result.statusColor} 33%, transparent)` }}>
+            style={{ background: `color-mix(in srgb, ${result.statusColor} 10%, transparent)`, color: `color-mix(in srgb, ${result.statusColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${result.statusColor} 33%, transparent)` }}>
             {result.statusLabel}
           </div>
         </div>

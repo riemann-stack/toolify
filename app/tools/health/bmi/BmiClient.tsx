@@ -482,7 +482,7 @@ export default function BmiClient() {
                       <div key={r.id}
                         className={`${styles.rangeRow} ${isCurrent ? styles.rangeRowActive : ''}`}
                         style={{ borderLeftColor: r.color }}>
-                        <span className={styles.rangeName} style={{ color: isCurrent ? r.color : 'var(--text)' }}>
+                        <span className={styles.rangeName} style={{ color: isCurrent ? `color-mix(in srgb, ${r.color} 75%, var(--text))` : 'var(--text)' }}>
                           {r.name}
                         </span>
                         <span className={styles.rangeWeight}>{text}</span>

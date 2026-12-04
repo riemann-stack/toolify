@@ -69,7 +69,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -286,21 +285,21 @@
 .flPorcelain   { border-color: rgba(220,38,38,0.40); }
 .flCustom      { border-color: var(--border); }
 
-.flVinyl.flActive       { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); }
+.flVinyl.flActive       { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); }
 .flLaminate.flActive    { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); }
-.flEngineered.flActive  { background: rgba(161,98,7,0.18);  color: var(--yellow-700); border-color: var(--yellow-700); }
-.flHardwood.flActive    { background: rgba(155,89,182,0.12); color: var(--purple-600); border-color: var(--amethyst); }
-.flDecoTile.flActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); }
-.flPorcelain.flActive   { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); }
+.flEngineered.flActive  { background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); }
+.flHardwood.flActive    { background: rgba(155,89,182,0.12); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); border-color: var(--amethyst); }
+.flDecoTile.flActive    { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); }
+.flPorcelain.flActive   { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); }
 .flCustom.flActive      { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); }
 .flActive { font-weight: 700; }
 
-.bgVinyl       { background: rgba(16,185,129,0.15); color: var(--emerald-600); }
+.bgVinyl       { background: rgba(16,185,129,0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .bgLaminate    { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
-.bgEngineered  { background: rgba(161,98,7,0.15);  color: var(--yellow-700); }
-.bgHardwood    { background: rgba(155,89,182,0.15); color: var(--purple-600); }
-.bgDecoTile    { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); }
-.bgPorcelain   { background: rgba(220,38,38,0.15); color: var(--red-600); }
+.bgEngineered  { background: rgba(161,98,7,0.15);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
+.bgHardwood    { background: rgba(155,89,182,0.15); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
+.bgDecoTile    { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.bgPorcelain   { background: rgba(220,38,38,0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* 직접 입력 시 추가 입력 */
 .customSpecRow {
@@ -373,10 +372,10 @@
 .mDiagonal    { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .mHerringbone { border-color: rgba(234,88,12,0.40); }
 .mChevron     { border-color: rgba(220,38,38,0.40); }
-.mParallel.mActive    { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.mParallel.mActive    { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .mDiagonal.mActive    { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.mHerringbone.mActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
-.mChevron.mActive     { background: rgba(220,38,38,0.18); color: var(--red-600); border-color: var(--red-600); font-weight: 700; }
+.mHerringbone.mActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
+.mChevron.mActive     { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); font-weight: 700; }
 
 /* ── 로스율 ── */
 .lossGrid {
@@ -404,9 +403,9 @@
 .lossSafe { border-color: rgba(16,185,129,0.40); }
 .lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
-.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* ── HERO ── */
 .hero {

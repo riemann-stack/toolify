@@ -377,9 +377,9 @@
   letter-spacing: -0.2px;
 }
 .impactGood { border-color: rgba(16,185,129,0.3); }
-.impactGood .impactVal { color: var(--emerald-600); }
+.impactGood .impactVal { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .impactBad  { border-color: rgba(234,88,12,0.3); }
-.impactBad .impactVal { color: var(--orange-600); }
+.impactBad .impactVal { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 .impactNeutral .impactVal { color: var(--muted); }
 
 /* ── 팁 ── */

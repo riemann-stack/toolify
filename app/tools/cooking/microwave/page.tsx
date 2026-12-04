@@ -237,7 +237,7 @@ export default function MicrowavePage() {
             { t: '사용 금지', c: 'var(--pink-600)', items: ['알루미늄 호일·캔', '금속 그릇·포크', '금색·은색 테두리', '멜라민·페놀·요소수지 식기', '표시 없는 플라스틱·PET 용기', '계란 통째', '밀봉된 용기·포장'] },
           ].map((g, i) => (
             <div key={i} style={{ background: 'var(--bg3)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-s)', padding: '12px 14px' }}>
-              <p style={{ fontSize: 13, color: g.c, fontWeight: 700, margin: '0 0 6px' }}>{g.t}</p>
+              <p style={{ fontSize: 13, color: `color-mix(in srgb, ${g.c} 75%, var(--text))`, fontWeight: 700, margin: '0 0 6px' }}>{g.t}</p>
               <ul style={{ margin: 0, paddingLeft: 16, fontSize: 13, color: 'var(--muted)', lineHeight: 1.8 }}>
                 {g.items.map((it, j) => <li key={j}>{it}</li>)}
               </ul>

@@ -305,7 +305,7 @@
   background: rgba(217,119,6,0.14);
   border-color: rgba(217,119,6,0.30);
 }
-.taxTotal .taxVal { color: var(--amber-600); font-size: 17px; }
+.taxTotal .taxVal { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); font-size: 17px; }
 
 /* 연도별 표 */
 .tableWrap { overflow-x: auto; }

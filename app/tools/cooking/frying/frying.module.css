@@ -115,15 +115,15 @@
 }
 
 /* state color variants */
-.stateFresh.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: var(--emerald-600); }
-.stateFridge.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: var(--cyan-600); }
+.stateFresh.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.stateFridge.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .stateFrozen.condActive { background: rgba(155,89,182,0.12); border-color: rgba(155,89,182,0.5); color: #B885DA; }
 
 /* temperature buttons */
-.tempBtn.temp160.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: var(--cyan-600); }
-.tempBtn.temp170.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: var(--emerald-600); }
+.tempBtn.temp160.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.tempBtn.temp170.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .tempBtn.temp180.condActive { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent-ink); }
-.tempBtn.temp190.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: var(--orange-600); }
+.tempBtn.temp190.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 .recBadge {
   display: inline-block;
@@ -141,8 +141,8 @@
 
 /* quantity — '적음 (20%)'·'많음 (80%+)'이 360px 세 칸에서 한 줄(선택 시 굵게 700 포함) */
 @media (max-width: 400px) { .qtyBtn { font-size: 14px; } }
-.qtySmall.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: var(--emerald-600); }
-.qtyLarge.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: var(--orange-600); }
+.qtySmall.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.qtyLarge.condActive { background: rgba(234,88,12,0.18); border-color: rgba(234,88,12,0.5); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 .warnNote {
   margin-top: 10px;
@@ -151,7 +151,7 @@
   border: 1px solid rgba(234,88,12,0.25);
   border-radius: 10px;
   font-size: 14px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   line-height: 1.6;
 }
 .infoNote {
@@ -401,7 +401,7 @@
 }
 .airHead {
   font-size: 14px;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   font-weight: 700;
   margin-bottom: 10px;
   letter-spacing: 0.05em;

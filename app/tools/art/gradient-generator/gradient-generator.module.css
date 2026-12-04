@@ -751,10 +751,10 @@
   margin: 0 0 6px;
   font-family: var(--font-sans);
 }
-.contrastGrade[data-grade="aaa"] { background: rgba(16, 185, 129, 0.15); color: var(--emerald-600); }
+.contrastGrade[data-grade="aaa"] { background: rgba(16, 185, 129, 0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .contrastGrade[data-grade="aa"]  { background: rgba(14, 165, 233, 0.15); color: var(--accent); }
-.contrastGrade[data-grade="aa-large"] { background: rgba(217, 119, 6, 0.15); color: var(--amber-600); }
-.contrastGrade[data-grade="fail"] { background: rgba(220, 38, 38, 0.15); color: var(--red-600); }
+.contrastGrade[data-grade="aa-large"] { background: rgba(217, 119, 6, 0.15); color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
+.contrastGrade[data-grade="fail"] { background: rgba(220, 38, 38, 0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .contrastNote { font-size: 13px; color: var(--muted); margin: 0; }
 .contrastTip {
   margin-top: 12px;

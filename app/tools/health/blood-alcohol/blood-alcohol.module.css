@@ -48,12 +48,12 @@
 .toggleMale {
   background: color-mix(in srgb, var(--cyan-600) 15%, transparent) !important;
   border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent) !important;
-  color: var(--cyan-600) !important;
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)) !important;
 }
 .toggleFemale {
   background: rgba(219,39,119,0.15) !important;
   border-color: rgba(219,39,119,0.4) !important;
-  color: var(--pink-600) !important;
+  color: color-mix(in srgb, var(--pink-600) 75%, var(--text)) !important;
 }
 
 /* ── 체중 입력 ── */
@@ -127,7 +127,7 @@
   width: 36px; height: 44px; font-size: 20px; line-height: 1; padding: 0; border-radius: 6px;
   transition: all 0.15s;
 }@media (hover: hover) {
-  .drinkDelete:hover { color: var(--red-600); background: rgba(220,38,38,0.1); }
+  .drinkDelete:hover { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); background: rgba(220,38,38,0.1); }
 }
 
 /* 구역 머리 — 이름표 + 오른쪽 작은 버튼 (+ 주류 추가) */
@@ -170,10 +170,10 @@
   font-size: 14px; font-weight: 700; font-family: var(--font-sans);
   letter-spacing: 0.04em;
 }
-.statusSafe { background: rgba(16,185,129,0.15); color: var(--emerald-600); border: 1px solid rgba(16,185,129,0.4); }
-.statusCaution { background: rgba(161,98,7,0.15); color: var(--yellow-700); border: 1px solid rgba(161,98,7,0.4); }
-.statusWarn { background: rgba(234,88,12,0.15); color: var(--orange-600); border: 1px solid rgba(234,88,12,0.4); }
-.statusDanger { background: rgba(220,38,38,0.15); color: var(--red-600); border: 1px solid rgba(220,38,38,0.4); }
+.statusSafe { background: rgba(16,185,129,0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border: 1px solid rgba(16,185,129,0.4); }
+.statusCaution { background: rgba(161,98,7,0.15); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border: 1px solid rgba(161,98,7,0.4); }
+.statusWarn { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border: 1px solid rgba(234,88,12,0.4); }
+.statusDanger { background: rgba(220,38,38,0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border: 1px solid rgba(220,38,38,0.4); }
 .statusCrit { background: rgba(220,38,38,0.2); color: #FF3E3E; border: 1px solid rgba(220,38,38,0.5); }
 
 /* ── 기준별 소멸 카드 ── */
@@ -266,9 +266,9 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive          { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveTomorrow  { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActiveCumul     { background: rgba(220,38,38,0.18); color: var(--red-600); font-weight: 700; }
-.tabActiveGuide     { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
+.tabActiveTomorrow  { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveCumul     { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveGuide     { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
 
 /* 다음날 아침 — 빠른 시각 5칸 한 줄 (예전엔 4칸 + 12:00 한 칸이 한 줄을 차지) */
 .quickRow5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
@@ -285,7 +285,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -525,7 +525,7 @@
 }@media (hover: hover) {
   .drugBtn:hover { color: var(--text); }
 }
-.drugBtnActive { background: rgba(220,38,38,0.18); border-color: var(--red-600); color: var(--red-600); font-weight: 700; }
+.drugBtnActive { background: rgba(220,38,38,0.18); border-color: var(--red-600); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
 
 /* 강화 면책 */
 .disclaimerStrong {

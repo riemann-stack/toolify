@@ -6,7 +6,7 @@
 .rlBasis dl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; line-height: 1.55; }
 .rlBasis dt { color: var(--muted); }
 .rlBasis dd { min-width: 0; color: var(--text); font-weight: 600; word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
-.rlBasis dd small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.rlBasis dd small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
 .rlBasis .rlOk { color: var(--success); }
 .rlBasis .rlClamp { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .rlBasis dd a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -25,7 +25,7 @@
 /* 좁은 레일(840~1199): 기준 카드가 없고 화면이 낮다(펼친 화면 537) — 미니 결과 아래 남는 높이만큼. svh = 사파리 막대가 보일 때 높이 */
 @media (max-width: 1199px) { .rlToc ol { max-height: max(120px, calc(100svh - var(--sticky-top) - 240px)); } }
 .rlToc a { display: flex; gap: 10px; padding: 6px 12px; border-left: 2px solid var(--border); font-size: 14px; line-height: 1.5; color: var(--muted); }
-.rlToc a::before { counter-increment: toc; content: counter(toc, decimal-leading-zero); flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 2px; }
+.rlToc a::before { counter-increment: toc; content: counter(toc, decimal-leading-zero); flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--muted); padding-top: 2px; }
 @media (hover: hover) { .rlToc a:hover { color: var(--text); } }
 .rlToc a[aria-current='true'] { border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .rlToc a[aria-current='true']::before { color: var(--accent-ink); }

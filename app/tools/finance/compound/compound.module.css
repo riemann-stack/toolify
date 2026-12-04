@@ -64,10 +64,10 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive          { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveReverse   { background: rgba(161,98,7,0.18); color: var(--yellow-700); font-weight: 700; }
-.tabActiveTax       { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActiveInflation { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); font-weight: 700; }
-.tabActiveScenario  { background: rgba(155,89,182,0.10); color: var(--purple-600); font-weight: 700; }
+.tabActiveReverse   { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveTax       { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveInflation { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveScenario  { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {
@@ -89,7 +89,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 
 .threeCol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -337,7 +337,7 @@
 .scheduleRow:last-child { border-bottom: none; }
 .scheduleRow span { text-align: right; color: var(--text); }
 .scheduleRow span:first-child { text-align: left; color: var(--muted); font-weight: 700; }
-.scheduleRow span:nth-child(3) { color: var(--emerald-600); }      /* 수익 */
+.scheduleRow span:nth-child(3) { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }      /* 수익 */
 .scheduleRow span:nth-child(4) { font-weight: 800; }    /* 총액 */
 
 .scheduleRowMilestone {
@@ -483,7 +483,7 @@
   border-radius: var(--radius-pill);
   padding: 4px 10px;
   font-size: 14px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-weight: 700;
   font-family: var(--font-sans);
 }

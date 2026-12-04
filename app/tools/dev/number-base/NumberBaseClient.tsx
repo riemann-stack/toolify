@@ -426,7 +426,7 @@ export default function NumberBaseClient() {
               {/* 색상 연결 */}
               {isRgbCandidate && decimalValue !== null && (
                 <div className={s.meaningCard} style={{ background: 'rgba(234,88,12,0.05)', borderLeftColor: 'var(--orange-600)' }}>
-                  <strong style={{ color: 'var(--orange-600)' }}>색상 코드:</strong>
+                  <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>색상 코드:</strong>
                   &nbsp;<code style={{ background: 'var(--bg3)', padding: '2px 8px', borderRadius: 4, fontFamily: 'var(--font-mono)' }}>
                     #{decimalValue.toString(16).toUpperCase().padStart(6, '0')}
                   </code>
@@ -436,7 +436,7 @@ export default function NumberBaseClient() {
                     background: '#' + decimalValue.toString(16).padStart(6, '0'),
                     border: '1px solid var(--border)', verticalAlign: 'middle', marginLeft: 4,
                   }} />
-                  &nbsp;&nbsp;<a href="/tools/art/color" style={{ color: 'var(--orange-600)', textDecoration: 'underline', fontSize: 14 }}>색상 코드 변환기에서 보기 →</a>
+                  &nbsp;&nbsp;<a href="/tools/art/color" style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))', textDecoration: 'underline', fontSize: 14 }}>색상 코드 변환기에서 보기 →</a>
                 </div>
               )}
             </>
@@ -855,7 +855,7 @@ export default function NumberBaseClient() {
         background: 'rgba(234,88,12,0.05)', border: '1px solid rgba(234,88,12,0.25)', borderRadius: 'var(--radius-m)',
         padding: '12px 16px', fontSize: 15, color: 'var(--text)', lineHeight: 1.7,
       }}>
-        <strong style={{ color: 'var(--orange-600)' }}>참고:</strong> 정수 변환을 지원합니다. 부동소수점(IEEE 754) 변환은 별도 도구를 권장하며,
+        <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>참고:</strong> 정수 변환을 지원합니다. 부동소수점(IEEE 754) 변환은 별도 도구를 권장하며,
         실제 시스템 구현 시 비트 폭·엔디안·부호 처리에 따라 결과가 다를 수 있습니다. 진법 변환은 자릿수 제한 없이 정확하게(BigInt) 계산하고,
         비트 표현·연산은 선택한 비트 폭(8~64-bit)에 맞춰 넘치는 상위 비트를 버리고 계산합니다.
       </div>

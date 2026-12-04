@@ -39,9 +39,9 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveConvert{ background: rgba(161,98,7,0.18);  color: var(--yellow-700); font-weight: 700; }
-.tabActiveSaved  { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActiveShop   { background: rgba(16,185,129,0.18); color: var(--emerald-600); font-weight: 700; }
+.tabActiveConvert{ background: rgba(161,98,7,0.18);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
+.tabActiveSaved  { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveShop   { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -63,7 +63,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 .subLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-family: var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
 
 /* ── 인분 입력 (모바일에서도 좌우 1줄 유지) ── */
@@ -380,7 +380,7 @@
   border-color: var(--accent);
 }
 .seasonLevelActive .seasonLevelLabel { color: var(--accent-ink); }
-.seasonLevelActive .seasonLevelHint  { color: var(--accent-ink); opacity: 0.85; }
+.seasonLevelActive .seasonLevelHint  { color: var(--accent-ink); }
 
 /* ── 결과 카드 ── */
 .resultCard {
@@ -454,7 +454,7 @@
 .seasonBadge {
   display: inline-block;
   background: rgba(234,88,12,0.18);
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   border-radius: var(--radius-pill);
   padding: 2px 7px;
   font-size: 13px;

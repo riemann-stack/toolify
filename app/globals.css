@@ -271,7 +271,7 @@ img, video { max-width: 100%; height: auto; }
 /* 직접 정한 광고 자리(components/AdSlot) — '광고' 표시 + 위아래 구분선(/ads-policy 약속 — 계산기·추천 도구로 오해하지 않게) */
 .adSlot { margin: 28px 0; padding: 8px 0 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .adSlot[data-ad-pos='sidebar'] { margin: 0; }
-.adSlot > .adLabel { margin: 0 0 6px; max-width: none; font-size: 12px; line-height: 1.5; color: var(--muted); font-family: var(--font-sans); }
+.adSlot > .adLabel { margin: 0 0 6px; max-width: none; font-size: 13px; line-height: 1.5; color: var(--muted); font-family: var(--font-sans); }
 /* 휴대폰: 결과 아래·인아티클 광고 자리는 감싼 칸의 좌우 안쪽 여백(--bleed-x: 도구 페이지 16px, 해설 종이 20px) 밖으로 나가
    화면 폭 그대로 선다 — 광고가 스스로 넓어지는 계산(full-width responsive)은 AdSlot이 끈다(어긋나면 오른쪽 밖으로 넘쳐 잘림) */
 @media (max-width: 640px) {

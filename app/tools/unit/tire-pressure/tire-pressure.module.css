@@ -135,7 +135,7 @@
 }
 .resultLabelSub {
   font-size: 13px; color: var(--muted);
-  opacity: 0.75; margin-top: 2px;
+ margin-top: 2px;
 }
 .resultValue {
   font-family: var(--font-sans); font-weight: 700; font-size: 16px;

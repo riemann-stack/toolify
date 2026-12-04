@@ -21,7 +21,7 @@
   margin-bottom: 12px;
   font-weight: 600;
 }
-.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; opacity: 0.85; }
+.cardLabelHint { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--muted); font-weight: 400; }
 
 /* ── 입력 ── */
 .numInput {
@@ -141,7 +141,6 @@
   font-size: 13px;
   color: var(--muted);
   margin-top: 10px;
-  opacity: 0.7;
   font-style: italic;
 }
 

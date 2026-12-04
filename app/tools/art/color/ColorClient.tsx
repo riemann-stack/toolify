@@ -599,7 +599,7 @@ function A11yTab({ initialHex, copiedKey, copy }: A11yTabProps) {
               <div key={mode.type} className={styles.cbCard}>
                 <div className={styles.cbCardLabel}>
                   <span>{mode.label}</span>
-                  <span style={{ opacity: 0.7, fontWeight: 400 }}>{mode.hint}</span>
+                  <span style={{ fontWeight: 400 }}>{mode.hint}</span>
                 </div>
                 <div className={styles.cbPreview}
                   style={{ background: rgbToHex(cbBg), color: rgbToHex(cbText) }}>

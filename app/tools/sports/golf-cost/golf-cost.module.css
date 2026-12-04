@@ -252,10 +252,10 @@
 .coursePriv { border-color: rgba(161,98,7,0.4); }
 .courseCustom { border-color: var(--border); border-style: dashed; }
 
-.coursePubWeek.courseActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.coursePubWeek.courseActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .coursePubEnd.courseActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.courseSemi.courseActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); border-color: var(--cyan-600); font-weight: 700; }
-.coursePriv.courseActive { background: rgba(161,98,7,0.18); color: var(--yellow-700); border-color: var(--yellow-700); font-weight: 700; }
+.courseSemi.courseActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); border-color: var(--cyan-600); font-weight: 700; }
+.coursePriv.courseActive { background: rgba(161,98,7,0.18); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); border-color: var(--yellow-700); font-weight: 700; }
 .courseCustom.courseActive { background: var(--accent-dim); color: var(--accent-ink); border-color: var(--accent); border-style: solid; font-weight: 700; }
 
 /* ── 인원 pill ── */

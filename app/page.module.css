@@ -34,14 +34,14 @@
 .hmDropBody { flex: 1; min-width: 0; }
 .hmDropBody b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .hmDropBody span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hmDropCat { flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--c-ink, var(--muted)); }
+.hmDropCat { flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--c-ink, var(--muted)); }
 
 /* 인기 / 최근 / 즐겨찾기 — SSR 기본 '인기' → 칩 행 높이 40 고정(CLS 0) */
 .hmTabs { display: flex; gap: 4px; margin-top: 16px; }
 .hmTab { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; min-height: 0; padding: 0 12px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
 .hmTab::after { content: ''; position: absolute; inset: -6px 0; } /* 히트 영역 44 */
 .hmTab:hover { color: var(--text); }
-.hmTab small { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hmTab small { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hmTab[aria-selected='true'] { background: var(--text); color: #FFFFFF; }
 .hmTab[aria-selected='true'] small { color: var(--gray-300); }
 .hmQuick { display: flex; flex-wrap: nowrap; gap: 8px; height: 48px; margin: 6px -4px 0; padding: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } /* 칩 40 + 포커스 링 여백 4 — 넘치는 칩은 가로 스크롤(잘린 채 포커스되는 링크 없음) */
@@ -103,7 +103,7 @@
 .hmPick { display: flex; flex-direction: column; padding: 22px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); transition: border-color .15s, box-shadow .15s; }
 .hmPick:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lift); }
 .hmPick:hover h3 { color: var(--accent-ink); }
-.hmPickK { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--c-ink); }
+.hmPickK { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--c-ink); }
 .hmPickK::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .hmPick h3 { margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; color: var(--text); }
 .hmPick p { flex: 1; margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--muted-strong); font-variant-numeric: normal; }
@@ -121,7 +121,7 @@
 .hmRankB span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 예시 결과 한 줄(한 줄 답 short) — 설명보다 진하게, 좁은 화면에서는 두 줄까지 */
 .hmRankB .hmRankX { color: var(--muted-strong); white-space: normal; word-break: keep-all; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.hmRankC { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--c-ink); }
+.hmRankC { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .hmRankC::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 
 /* 2026 기준 숫자 */
@@ -134,7 +134,7 @@
 .hmStdA { position: relative; align-self: flex-start; margin-top: 14px; display: inline-flex; align-items: center; gap: 2px; min-height: 24px; font-size: 13px; font-weight: 600; color: var(--accent-ink); }
 .hmStdA::after { content: ''; position: absolute; inset: -10px 0; } /* 히트 영역 44 */
 .hmStdA:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hmSrc { margin-top: 12px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.hmSrc { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--muted); }
 /* '오늘' 한 줄 (LiveWidget) — 한 줄 고정 높이라 클라이언트 재계산에도 CLS 0 */
 .hmToday { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 48px; margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--border); font-size: 14px; line-height: 1.5; color: var(--muted-strong); font-variant-numeric: tabular-nums; }
 .hmToday b { font-weight: 700; color: var(--text); }
@@ -145,14 +145,14 @@
 .hmArts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .hmArt { display: flex; flex-direction: column; padding: 22px; border-radius: var(--radius-card); background: var(--bg2); border: 1px solid var(--border); transition: border-color .15s, box-shadow .15s; }
 .hmArt:hover { border-color: var(--border-hover); box-shadow: var(--shadow-lift); }
-.hmArtK { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--c-ink); }
+.hmArtK { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--c-ink); }
 .hmArtK::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .hmArt h3 { margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; color: var(--text); }
 .hmArt p { flex: 1; margin-top: 6px; font-size: 14px; line-height: 1.65; color: var(--muted-strong); font-variant-numeric: normal; }
 .hmArtFig { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
 .hmArtFig b { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-ink); }
 .hmArtFig span { font-size: 13px; color: var(--muted); }
-.hmArtM { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.hmArtM { margin-top: 10px; font-size: 13px; color: var(--muted); }
 
 /* 운영 원칙 + 업데이트 기록 */
 .hmEdit { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
@@ -179,7 +179,7 @@
 .hmLog b { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text); }
 .hmLog li a:hover b { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .hmLog li span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
-.hmLogNote { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.hmLogNote { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
 /* FAQ — <Faq>의 h2를 섹션 머리(괘선은 .fq가 그린다)처럼 */
 .hmFaq { max-width: var(--w-content); }
@@ -203,7 +203,7 @@
 @media (max-width: 640px) {
   .hm { padding-bottom: 48px; }
   .hmWrap { padding: 0 16px; }
-  .hmMast { font-size: 12px; }
+  .hmMast { font-size: 13px; }
   .hmH1 { margin-top: 16px; }
   .hmLead { font-size: 16px; margin-top: 12px; }
   .hmSearch { height: 56px; margin-top: 22px; padding-left: 16px; }
@@ -212,7 +212,7 @@
   .hmQuick { margin: 6px -16px 0; padding: 4px 16px; }
   .hmTrustI > span:first-child { display: none; }
   .hmTrustI b { font-size: 14px; }
-  .hmTrustI span span { font-size: 12px; }
+  .hmTrustI span span { font-size: 13px; }
   .hmSec { padding-top: 44px; }
   .hmSecH h2, .hmFaq > h2 { font-size: 20px; }
   .hmCats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

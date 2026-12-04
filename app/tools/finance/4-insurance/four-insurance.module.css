@@ -47,9 +47,9 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabEmployee.tabActive  { background: var(--accent-dim);     color: var(--accent-ink); font-weight: 700; }
-.tabEmployer.tabActive  { background: rgba(234,88,12,0.18); color: var(--orange-600);       font-weight: 700; }
-.tabPartTime.tabActive  { background: rgba(16,185,129,0.18); color: var(--emerald-600);       font-weight: 700; }
-.tabFreelance.tabActive { background: rgba(155,89,182,0.14); color: var(--purple-600);       font-weight: 700; }
+.tabEmployer.tabActive  { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text));       font-weight: 700; }
+.tabPartTime.tabActive  { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));       font-weight: 700; }
+.tabFreelance.tabActive { background: rgba(155,89,182,0.14); color: color-mix(in srgb, var(--purple-600) 75%, var(--text));       font-weight: 700; }
 
 /* ── 카드 ── */
 .card {
@@ -77,7 +77,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -193,7 +192,7 @@
 }@media (hover: hover) {
   .choiceBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.choiceActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.choiceActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* ── HERO ── */
 .hero {
@@ -316,7 +315,7 @@
   font-family: var(--font-sans);
   font-weight: 700;
 }
-.dualTable td.zero { color: var(--muted); font-family: var(--font-sans); font-weight: 500; opacity: 0.7; }
+.dualTable td.zero { color: var(--muted); font-family: var(--font-sans); font-weight: 500; }
 .dualTable tr.rowPension td:first-child   { box-shadow: inset 3px 0 0 0 var(--sky-500); padding-left: 14px; }
 .dualTable tr.rowHealth td:first-child    { box-shadow: inset 3px 0 0 0 var(--red-600); padding-left: 14px; }
 .dualTable tr.rowLtc td:first-child       { box-shadow: inset 3px 0 0 0 var(--orange-600); padding-left: 14px; }
@@ -330,7 +329,7 @@
 }
 .dualTable tr.totalRow td:first-child { color: var(--text); }
 .dualTable tr.totalRow .colEmployee  { background: var(--accent-dim); color: var(--accent-ink); }
-.dualTable tr.totalRow .colEmployer  { background: rgba(234,88,12,0.14); color: var(--orange-600); }
+.dualTable tr.totalRow .colEmployer  { background: rgba(234,88,12,0.14); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 /* ── 안내 카드 (2026 변경, 두루누리, 위장도급) ── */
 .noticeCard {
@@ -370,7 +369,7 @@
 .duruBadge {
   display: inline-block;
   background: rgba(16,185,129,0.18);
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   font-size: 13px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
@@ -545,9 +544,9 @@
   font-family: var(--font-sans);
   margin-top: 6px;
 }
-.statusYes  { background: rgba(16,185,129,0.14); color: var(--emerald-600); }
-.statusNo   { background: rgba(220,38,38,0.18); color: var(--red-600); }
-.statusOnly { background: rgba(161,98,7,0.14);  color: var(--yellow-700); }
+.statusYes  { background: rgba(16,185,129,0.14); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.statusNo   { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.statusOnly { background: rgba(161,98,7,0.14);  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 
 /* 회사 총 인건비 박스 */
 .companyCostCard {

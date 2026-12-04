@@ -113,7 +113,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
   white-space: nowrap;
 }
 
@@ -393,9 +392,9 @@
   font-family: var(--font-sans);
   margin-bottom: 8px;
 }
-.riskSafe    { background: rgba(16,185,129,0.15);  color: var(--emerald-600); }
-.riskCaution { background: rgba(234,88,12,0.15);  color: var(--orange-600); }
-.riskDanger  { background: rgba(220,38,38,0.15); color: var(--red-600); }
+.riskSafe    { background: rgba(16,185,129,0.15);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.riskCaution { background: rgba(234,88,12,0.15);  color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.riskDanger  { background: rgba(220,38,38,0.15); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .riskSevere  {
   background: rgba(255,70,70,0.18);
   color: #FF4646;
@@ -453,9 +452,9 @@
   font-family: var(--font-sans);
   font-weight: 600;
 }
-.chipFat   { background: rgba(234,88,12,0.15); color: var(--orange-600); }
-.chipWater { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: var(--cyan-600); }
-.chipRehy  { background: rgba(16,185,129,0.15); color: var(--emerald-600); }
+.chipFat   { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.chipWater { background: color-mix(in srgb, var(--cyan-600) 15%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.chipRehy  { background: rgba(16,185,129,0.15); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .chipDday  { background: var(--accent-dim);     color: var(--accent-ink); }
 
 /* ── 건강 경고 ── */

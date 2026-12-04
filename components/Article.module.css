@@ -16,13 +16,13 @@
 .arToc li { margin: 0; font-size: 15px; line-height: 1.5; }
 .arToc a { display: flex; gap: 10px; min-height: 32px; align-items: center; font-size: 15px; color: var(--text-body); text-decoration: none; }
 @media (hover: hover) { .arToc a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; } }
-.arToc a::before { counter-increment: t; content: counter(t, decimal-leading-zero); font-size: 12px; font-weight: 700; color: var(--accent-ink); }
+.arToc a::before { counter-increment: t; content: counter(t, decimal-leading-zero); font-size: 13px; font-weight: 700; color: var(--accent-ink); }
 @media (max-width: 1199px) { .arToc { display: block; } }
 /* 터치: 탭 타깃 44(스펙 §0 원칙 7). 목록형 링크라 WCAG 2.5.8 인라인 예외가 아니다 */
 @media (pointer: coarse) { .arToc ol { gap: 0; } .arToc a { min-height: 44px; } }
 /* 본문 조판(p·h2·li…)은 globals.css의 `:where(.prose)` 규칙 — 특이도 0이라 Callout·DataFigure 등 컴포넌트 클래스가 항상 이긴다.
    ArticleSheet는 className={`${styles.ar} prose`} 로 두 클래스를 함께 단다 */
-.arRef { font-size: 11px; font-weight: 700; line-height: 0; vertical-align: super; margin-left: 2px; }
+.arRef { font-size: 13px; font-weight: 700; line-height: 0; vertical-align: super; margin-left: 2px; }
 .arRef a { padding: 6px 2px; color: var(--accent-ink); text-decoration: none; } /* 인라인 각주 — 패딩으로 히트 영역만 확장(줄 높이 불변) */
 @media (max-width: 640px) {
   .ar { margin: 40px -16px 0; padding: 32px 20px 36px; border-radius: 0; border-left: 0; border-right: 0; --bleed-x: 20px; }

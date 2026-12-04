@@ -349,7 +349,7 @@ export default function VentilationClient() {
                   : <>풍량이 0이라 공기가 교체되지 않습니다</>} · 목표 {targetAch.toFixed(1)} ACH 대비
               </div>
               <div className={styles.heroCategory}
-                style={{ background: `color-mix(in srgb, ${perf.efficiencyColor} 13%, transparent)`, color: perf.efficiencyColor, border: `1px solid color-mix(in srgb, ${perf.efficiencyColor} 40%, transparent)` }}>
+                style={{ background: `color-mix(in srgb, ${perf.efficiencyColor} 13%, transparent)`, color: `color-mix(in srgb, ${perf.efficiencyColor} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${perf.efficiencyColor} 40%, transparent)` }}>
                 {perf.efficiencyLabel}
               </div>
             </div>
@@ -537,7 +537,7 @@ export default function VentilationClient() {
                     )}
                   </div>
                   <div className={styles.heroCategory}
-                    style={{ background: `color-mix(in srgb, ${co2.riskLevel.color} 13%, transparent)`, color: co2.riskLevel.color, border: `1px solid color-mix(in srgb, ${co2.riskLevel.color} 40%, transparent)` }}>
+                    style={{ background: `color-mix(in srgb, ${co2.riskLevel.color} 13%, transparent)`, color: `color-mix(in srgb, ${co2.riskLevel.color} 75%, var(--text))`, border: `1px solid color-mix(in srgb, ${co2.riskLevel.color} 40%, transparent)` }}>
                     {co2.riskLevel.label} · {co2.riskLevel.desc}
                   </div>
                 </div>

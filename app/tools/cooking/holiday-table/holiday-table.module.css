@@ -300,7 +300,7 @@
 }
 .itemNote {
   font-size: 13px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-weight: 500;
 }
 .itemAmt {
@@ -337,7 +337,7 @@
 }
 .itemLive {
   font-size: 13px;
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   background: rgba(16,185,129,0.18);
   padding: 2px 6px;
   border-radius: 4px;

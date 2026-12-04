@@ -491,7 +491,7 @@
 .specialActive .specialName { color: var(--accent); }
 .specialRatio {
   font-size: 13px;
-  color: var(--yellow-700);
+  color: color-mix(in srgb, var(--yellow-700) 75%, var(--text));
   font-family: var(--font-sans);
 }
 .specialDesc {
@@ -535,8 +535,8 @@
   font-family: var(--font-sans);
   margin-bottom: 4px;
 }
-.pitfallHigh strong { color: var(--red-600); }
-.pitfallMid strong  { color: var(--amber-600); }
+.pitfallHigh strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.pitfallMid strong  { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 .pitfallItem p {
   font-size: 14px;
   color: var(--muted);

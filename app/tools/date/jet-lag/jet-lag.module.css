@@ -165,17 +165,17 @@
 }
 .dirEast {
   background: rgba(234,88,12,0.15);
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   border: 1px solid rgba(234,88,12,0.3);
 }
 .dirWest {
   background: color-mix(in srgb, var(--cyan-600) 15%, transparent);
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
 }
 .dirNone {
   background: rgba(16,185,129,0.15);
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   border: 1px solid rgba(16,185,129,0.3);
 }
 .heroDesc {
@@ -214,8 +214,8 @@
   color: var(--accent);
   font-weight: 700;
 }
-.adjEarlier { color: var(--cyan-600); font-family: var(--font-sans); font-weight: 700; }
-.adjLater { color: var(--orange-600); font-family: var(--font-sans); font-weight: 700; }
+.adjEarlier { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
+.adjLater { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
 .adjZero { color: var(--muted); font-family: var(--font-sans); }
 
 /* ── 24시간 타임라인 ── */
@@ -429,7 +429,7 @@
   border-radius: var(--radius-card);
   padding: 14px 18px;
   font-size: 14px;
-  color: var(--muted);
+  color: var(--muted-strong);
   line-height: 1.7;
 }
 

@@ -67,7 +67,6 @@
   font-size: 13px;
   color: var(--muted);
   font-weight: 400;
-  opacity: 0.85;
 }
 .subLabel {
   display: block;
@@ -364,9 +363,9 @@
 .lossSafe { border-color: rgba(16,185,129,0.40); }
 .lossStd  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .lossWarn { border-color: rgba(234,88,12,0.40); }
-.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: var(--emerald-600); border-color: var(--emerald-600); font-weight: 700; }
+.lossSafe.lossActive { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); border-color: var(--emerald-600); font-weight: 700; }
 .lossStd.lossActive  { background: var(--accent-dim);     color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.lossWarn.lossActive { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* ── HERO ── */
 .hero {
@@ -489,8 +488,8 @@
 .costSplitSelf { background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
 .costSplitPro  { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cyan-600) 30%, transparent); }
 .costSplit p:first-child { font-size: 13px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; }
-.costSplitSelf p:first-child { color: var(--accent); }
-.costSplitPro  p:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.costSplitSelf p:first-child { color: var(--accent-ink); }
+.costSplitPro  p:first-child { color: color-mix(in srgb, var(--cyan-600) 60%, var(--text)); }
 .costSplit p:last-child {
   font-family: var(--font-sans);
   font-weight: 800;

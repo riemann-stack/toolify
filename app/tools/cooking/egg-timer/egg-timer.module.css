@@ -469,7 +469,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.coolingHint strong { color: var(--cyan-600); }
+.coolingHint strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 .coolingHint p { margin: 0; }
 
 /* 익힘 스펙트럼 */
@@ -574,7 +574,7 @@
 }
 .troubleProblem {
   font-size: 14px;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin: 0 0 8px;
   line-height: 1.5;
   font-style: italic;

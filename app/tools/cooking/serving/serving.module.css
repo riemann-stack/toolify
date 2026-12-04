@@ -543,7 +543,7 @@
 .dietaryChipActive {
   background: color-mix(in srgb, var(--cyan-600) 12%, transparent);
   border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent);
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
 }
 .dietaryHint {
   margin-top: 8px;

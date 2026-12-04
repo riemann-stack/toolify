@@ -26,7 +26,7 @@
 .clCardBody { flex: 1; min-width: 0; }
 .clCard h2 { font-size: 17px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--text); }
 .clCard p { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted-strong); }
-.clMeta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.clMeta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .clSeason { color: var(--c-ink, var(--accent-ink)); }
 
 /* 목록 — 가이드를 읽는 법·시기별로 찾기 */
@@ -70,7 +70,7 @@
 .clOther:hover { border-color: var(--border-hover); }
 .clOther > span:last-child { min-width: 0; }
 .clOther b { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
-.clOther small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.clOther small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 900px) {
   .clList, .clTools { grid-template-columns: minmax(0, 1fr); }

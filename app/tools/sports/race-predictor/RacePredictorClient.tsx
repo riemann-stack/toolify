@@ -406,7 +406,7 @@ export default function RacePredictorClient() {
                 <div className={styles.predHead}>
                   <p className={styles.predHeadLabel}>예상 기록 <span className={styles.labelSub}>(3공식 평균 · 평시)</span></p>
                   <span className={styles.vdotStrip}>
-                    VDOT <strong style={{ color: level.color }}>{vdot.toFixed(1)}</strong>
+                    VDOT <strong style={{ color: `color-mix(in srgb, ${level.color} 75%, var(--text))` }}>{vdot.toFixed(1)}</strong>
                     <span className={styles.vdotStripTag} style={{ background: `color-mix(in srgb, ${level.color} 13%, transparent)`, color: `color-mix(in srgb, ${level.color} 75%, var(--text))` }}>{level.tag}</span>
                   </span>
                 </div>

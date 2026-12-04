@@ -39,7 +39,7 @@
 }
 .tabActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -127,7 +127,7 @@
 @media (max-width: 380px) { .quickChip { padding: 0 11px; } }
 .quickChipActive {
   background: rgba(124,58,237,0.15);
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   border-color: rgba(124,58,237,0.40);
 }
 

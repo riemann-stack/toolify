@@ -493,7 +493,7 @@ function TimelineList({ result }: { result: ScheduleResult }) {
             <span className={s.tlBody}>
               {step.name}
               {step.guide && <small>{step.guide}</small>}
-              {step.warning && <small style={{ color: 'var(--yellow-700)' }}>{step.warning}</small>}
+              {step.warning && <small style={{ color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))' }}>{step.warning}</small>}
             </span>
             <span className={s.tlDuration}>{fmtDuration(step.duration)}</span>
           </div>
@@ -1005,13 +1005,13 @@ function SleepConflictBanner({ result, sleepStart, sleepEnd }: { result: Schedul
       color: 'var(--text)',
       lineHeight: 1.7,
     }}>
-      <strong style={{ color: 'var(--amber-600)', display: 'block', marginBottom: 6 }}>
+      <strong style={{ color: 'color-mix(in srgb, var(--amber-600) 75%, var(--text))', display: 'block', marginBottom: 6 }}>
         수면 시간 ({sleepStart} ~ {sleepEnd}) 중 작업 {conflicts.length}건
       </strong>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 8 }}>
         {conflicts.map((c, i) => (
           <div key={i} style={{ fontSize: 14, color: 'var(--muted)' }}>
-            · <strong style={{ color: 'var(--amber-600)' }}>{fmtTime(c.startTime)}</strong> {c.name}
+            · <strong style={{ color: 'color-mix(in srgb, var(--amber-600) 75%, var(--text))' }}>{fmtTime(c.startTime)}</strong> {c.name}
           </div>
         ))}
       </div>

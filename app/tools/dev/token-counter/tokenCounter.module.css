@@ -141,7 +141,7 @@
 .insightCard strong:first-child {
   display: block;
   font-size: 15px;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 6px;
 }
 .insightCard p {
@@ -151,7 +151,7 @@
   line-height: 1.75;
 }
 .savingAmt { color: var(--accent); font-family: var(--font-sans); }
-.savingPct { color: var(--emerald-600); font-family: var(--font-sans); font-weight: 800; }
+.savingPct { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 
 /* ── 옵션 ── */
 .optRow {
@@ -202,7 +202,6 @@
   font-size: 13px;
   font-family: var(--font-sans);
   color: var(--muted);
-  opacity: 0.8;
 }
 @media (hover: hover) {
   .toggleBtn:hover { color: var(--text); border-color: var(--border-hover); }

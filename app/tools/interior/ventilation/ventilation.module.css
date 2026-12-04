@@ -60,11 +60,11 @@
 }@media (hover: hover) {
   .tabBtn:hover { color: var(--text); }
 }
-.tabActive       { background: rgba(234,88,12,0.15); color: var(--orange-600); font-weight: 700; }
-.tabActiveCadr   { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: var(--cyan-600); font-weight: 700; }
-.tabActivePerf   { background: rgba(234,88,12,0.18); color: var(--orange-600); font-weight: 700; }
-.tabActiveWindow { background: rgba(16,185,129,0.18); color: var(--emerald-600); font-weight: 700; }
-.tabActiveCo2    { background: rgba(220,38,38,0.18); color: var(--red-600); font-weight: 700; }
+.tabActive       { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveCadr   { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
+.tabActivePerf   { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveWindow { background: rgba(16,185,129,0.18); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
+.tabActiveCo2    { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {
@@ -156,7 +156,7 @@
 .spaceBtnActive {
   background: color-mix(in srgb, var(--orange-600) 14%, transparent);
   border-color: var(--orange-600);
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-weight: 700;
 }
 
@@ -184,7 +184,7 @@
 .optionBtn::after { content: ''; position: absolute; inset: -2px; } /* 히트 영역 44 */@media (hover: hover) {
   .optionBtn:hover { color: var(--text); border-color: var(--border-hover); }
 }
-.optionActive { background: rgba(234,88,12,0.15); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.optionActive { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 /* 슬라이더 */
 .slider {
@@ -266,7 +266,7 @@
 .detailRow span:last-child {
   font-family: var(--font-sans);
   font-weight: 700;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-variant-numeric: tabular-nums;
 }
 .detailRowAccent {
@@ -319,7 +319,7 @@
 }@media (hover: hover) {
   .copyBtn:hover { border-color: var(--orange-600); color: var(--orange-600); }
 }
-.copied { background: rgba(234,88,12,0.15); color: var(--orange-600); border-color: var(--orange-600); font-weight: 700; }
+.copied { background: rgba(234,88,12,0.15); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: var(--orange-600); font-weight: 700; }
 
 .resultActions {
   display: grid;

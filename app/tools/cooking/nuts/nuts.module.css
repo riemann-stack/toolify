@@ -144,7 +144,7 @@
 .condWarn.condActive {
   background: rgba(234,88,12,0.18);
   border-color: rgba(234,88,12,0.5);
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
 }
 
 /* ── SLIDER ── */

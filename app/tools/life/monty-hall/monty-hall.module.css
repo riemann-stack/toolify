@@ -696,7 +696,6 @@
 .branchProb {
   font-family: var(--font-sans);
   font-size: 13px;
-  opacity: 0.7;
 }
 .branchRow {
   display: flex;
