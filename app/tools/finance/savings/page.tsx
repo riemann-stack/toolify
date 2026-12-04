@@ -14,6 +14,7 @@ import {
   calcSavings, calcSavingsRate, getGrade, monthlyForGoal, simulateGrowth, fmt, SAVINGS_TAX as TX,
 } from './savingsUtils'
 import { GIFT_DEDUCTION_PERIOD_YEARS } from '@/lib/krInheritanceTax'
+import { TAX_ROUNDING_UNIT, withholdInterestTax } from '@/lib/krFinancialIncomeTax'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/savings',
@@ -52,7 +53,8 @@ const goalM = (years: number, rate: number) => fmt(monthlyForGoal(10_000, years,
 
 /** 적금(월초 납입·단리) vs 계산기 공식(월말 적립·월복리) — 월 100만원·12개월·연 3.5% */
 const BANK_PRE = 1_000_000 * 0.035 / 12 * (12 * 13 / 2)
-const BANK_POST = BANK_PRE * (1 - TX.interestRate)
+/** 세후 — 은행 원천징수와 같게 소득세·지방소득세를 각각 10원 미만 절사(예·적금 이자 계산기와 같은 lib 함수) */
+const BANK_POST = BANK_PRE - withholdInterestTax(BANK_PRE, 'general').total
 const GROW_1Y = simulateGrowth(100, 1, 3.5)
 const TOOL_INT = ((GROW_1Y[GROW_1Y.length - 1]?.balance ?? 1_200) - 1_200) * 10_000
 
@@ -212,7 +214,7 @@ export default function SavingsPage() {
         기간이 두 배가 되면 필요한 월 저축액은 절반보다 더 줄어듭니다. 이자가 이자를 낳는 기간이 길어지기 때문입니다. 다만 은행 적금은 이 공식과 이자 계산 방식이 다릅니다. 정액 적금은 보통 매달 초 넣은 돈마다 남은 개월 수만큼 <strong>단리</strong>로 이자를 붙이고, 이자에서 <strong>{TX.interestPct}%</strong>(이자소득세 {TX.withholdPct}% + 지방소득세 {TX.localPct}%)를 원천징수합니다.
       </p>
       <p className="g-p">
-        예를 들어 월 100만원·12개월·연 3.5% 적금은 세전 이자 {fmtWon(BANK_PRE)}원, 세후 {fmtWon(BANK_POST)}원입니다. 같은 조건을 이 계산기 공식(월말 적립·월복리·세전)으로 계산하면 {fmtWon(TOOL_INT)}원으로, 1년짜리에서는 세후 적금 이자와 비슷한 수준입니다. 예금·적금으로 목표를 세운다면 수익률 칸에 광고 금리 대신 <strong>세후 금리</strong>(연 3.5%라면 약 {fmt(3.5 * (1 - TX.interestRate), 1)}%)를 넣는 편이 현실에 가깝습니다.
+        예를 들어 월 100만원·12개월·연 3.5% 적금은 세전 이자 {fmtWon(BANK_PRE)}원, 세후 {fmtWon(BANK_POST)}원(세금은 {TAX_ROUNDING_UNIT}원 미만 절사)입니다. 같은 조건을 이 계산기 공식(월말 적립·월복리·세전)으로 계산하면 {fmtWon(TOOL_INT)}원으로, 1년짜리에서는 세후 적금 이자와 비슷한 수준입니다. 예금·적금으로 목표를 세운다면 수익률 칸에 광고 금리 대신 <strong>세후 금리</strong>(연 3.5%라면 약 {fmt(3.5 * (1 - TX.interestRate), 1)}%)를 넣는 편이 현실에 가깝습니다.
       </p>
       <Callout tone="warn" title="수익률이 높을수록 결과는 불확실합니다">
         주식·ETF의 기대수익률(6~8%)은 해마다 크게 흔들리는 평균값이라, 같은 기간이라도 끝나는 시점의 시장에 따라 목표에 못 미칠 수 있습니다. 목표 시점이 3년 이내로 가까운 돈은 원금 손실이 없는 예금·적금 금리로 계산하세요.
@@ -230,7 +232,7 @@ export default function SavingsPage() {
               ['ISA', `만 ${TX.isa.minAge}세 이상 (근로소득 있는 만 ${TX.isa.minAgeWorking}세 이상 포함)`, `${fmt(TX.isa.yearMan)}만원`, `순이익 ${TX.isa.freeMan}만원(서민형 ${TX.isa.freeSavingMan}만원) 비과세, 초과분 ${TX.isa.sepPct}% 분리과세`],
               ['연금저축', '나이·소득 제한 없음', `${fmt(TX.pension.saveMan)}만원 (세액공제 한도)`, `세액공제 ${TX.pension.highPct}%·${TX.pension.lowPct}% (최대 연 ${TX.pension.maxCreditMan}만원)`],
               ['IRP', '소득 있는 근로자·자영업자', `${fmt(TX.pension.totalMan)}만원 (연금저축 합산)`, `세액공제 최대 연 ${TX.pension.maxCreditTotalMan}만원 (연금저축 합산)`],
-              ['주택청약종합저축', `무주택 세대주 + 총급여 ${TX.house.grossCut}원 이하 (소득공제 요건)`, `${fmt(TX.house.yearMan)}만원 (소득공제 인정 한도)`, `납입액 ${TX.house.ratePct}% 소득공제 (연 ${TX.house.maxMan}만원 한도)`],
+              ['주택청약종합저축', `무주택 세대주·배우자 + 총급여 ${TX.house.grossCut}원 이하 (소득공제 요건)`, `${fmt(TX.house.yearMan)}만원 (소득공제 인정 한도)`, `납입액 ${TX.house.ratePct}% 소득공제 (연 ${TX.house.maxMan}만원 한도)`],
               ['청년도약계좌', `기존 가입자만 (신규 ${TX.youthLeap.endY}.${TX.youthLeap.endM} 종료)`, `${fmt(TX.youthLeap.yearMan)}만원`, '정부 기여금 월 최대 약 3.3만원 + 비과세'],
             ].map(row => (
               <tr key={row[0]}>

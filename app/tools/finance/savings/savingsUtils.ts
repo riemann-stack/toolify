@@ -282,7 +282,7 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     monthlyMaxMan: TX.isa.monthMan,    // 연 2,000만원 / 12
     yearlyMaxMan: TX.isa.yearMan,
     durationYears: TX.isa.holdYears,
-    taxBenefitDesc: `연 ${TX.isa.freeMan}만원까지 비과세 (서민형 ${TX.isa.freeSavingMan}만원), 초과분은 ${TX.isa.sepPct}% 분리과세`,
+    taxBenefitDesc: `순이익 ${TX.isa.freeMan}만원까지 비과세 (서민형 ${TX.isa.freeSavingMan}만원), 초과분은 ${TX.isa.sepPct}% 분리과세`,  // 한도는 해지일 기준 계좌 전체 이자·배당 합계(조특법 §91의18①②⑤) — 해마다가 아님
     pros: ['주식·ETF·예금·펀드 통합 운용', '비과세 한도 큼', '납입원금 범위 내 중도 인출 가능'],
     cons: [`의무기간(${TX.isa.holdYears}년) 전 해지 시 비과세 혜택 소멸`, '연간 한도 제한'],
     recommendFor: '주식·ETF 투자 + 절세 동시',
@@ -320,11 +320,11 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     id: 'house',
     label: '주택청약 종합저축',
     shortLabel: '주택청약',
-    qualify: '누구나 가입 (1인 1계좌) · 소득공제는 무주택 세대주만',
+    qualify: '누구나 가입 (1인 1계좌) · 소득공제는 무주택 세대의 세대주·배우자만',  // 배우자: 2025년 납입분부터(조특법 §87②, HOUSING_SUBSCRIPTION_DEDUCTION.spouseFromYear)
     monthlyMaxMan: TX.house.yearMan / 12,
     yearlyMaxMan: TX.house.yearMan,    // 2024년 소득공제 인정 한도 240만→300만 상향 (월 25만 인정)
     durationYears: 10,
-    taxBenefitDesc: `무주택 세대주 + 총급여 ${TX.house.grossCut}원 이하 시 연 ${TX.house.yearMan}만원 한도 ${TX.house.ratePct}% 소득공제 (최대 ${TX.house.maxMan}만원, 2024년 상향)`,
+    taxBenefitDesc: `무주택 세대주·배우자 + 총급여 ${TX.house.grossCut}원 이하 시 연 ${TX.house.yearMan}만원 한도 ${TX.house.ratePct}% 소득공제 (최대 ${TX.house.maxMan}만원, 2024년 상향)`,
     pros: ['청약가점 누적', '소득공제 (자격 요건)', '저금리 시대 대안'],
     cons: ['금리 낮음', '청약 사용 시 해지', '소득공제 자격 까다로움'],
     recommendFor: '무주택 청년·세대주',
