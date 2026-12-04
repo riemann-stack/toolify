@@ -284,7 +284,21 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const um = items.find((c): c is El => isEl(c) && c.type === UpdatedMeta)
   const baseMeta = getToolMeta(slug)
   const umBasis = um && typeof um.props.basis === 'string' ? um.props.basis : undefined
-  const meta = baseMeta && umBasis ? { ...baseMeta, basis: umBasis } : baseMeta
+  // 출처 이름도 같다 — JSON은 템플릿 식을 빼고 저장해('감면세액의 ${X}%' → '감면세액의%') 화면에 그린 이름을 href로 찾아 쓴다
+  const renderedLabels = new Map<string, string>()
+  for (const c of items) {
+    if (!isEl(c) || (c.type !== UpdatedMeta && c.type !== Disclaimer)) continue
+    const src = (c.props as { sources?: unknown }).sources
+    if (!Array.isArray(src)) continue
+    for (const s of src as { label?: unknown; href?: unknown }[]) {
+      if (typeof s?.href === 'string' && typeof s.label === 'string' && s.label && !renderedLabels.has(s.href)) renderedLabels.set(s.href, s.label)
+    }
+  }
+  const meta: ToolMeta | undefined = baseMeta ? {
+    ...baseMeta,
+    ...(umBasis && { basis: umBasis }),
+    sources: baseMeta.sources.map(s => { const l = renderedLabels.get(s.href); return l && l !== s.label ? { ...s, label: l } : s }),
+  } : baseMeta
 
   /* ── 머리 ─────────────────────────────────────── */
   const gi = items.findIndex(c => isEl(c) && c.type === GuideDivider)
@@ -347,7 +361,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const nextSource: RelatedItem[] = explicitNext ?? (legacyNext.length > 0 ? legacyNext : defaultRelated(slug, 6).map(href => ({ href })))
   const nextItems = nextSource.filter(it => it.href !== slug && isRegisteredTool(it.href)).slice(0, 3)
 
-  const ld = toolLdExtras(slug)
+  const ld = toolLdExtras(slug, meta)
   const railResult = meta ? meta.hasResult !== false : true
   // 결과 아래 '보관함에 저장'(2026-12) — 결과 요소가 있는 도구만(레일 미니 결과와 같은 기준).
   // 매일·매초 바뀌는 값은 저장하면 곧 틀린 숫자가 되므로 뺀다: 전역일·D-day는 [홈에 고정](목표일 저장)이 대신하고, 시계·타이머는 저장할 결과가 없다
