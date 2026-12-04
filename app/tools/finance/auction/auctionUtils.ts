@@ -2,7 +2,9 @@
 
 import {
   calcHouseAcquisitionTax, calcNonHouseAcquisitionTax, type AcqTaxBreakdown,
+  HOUSE_STANDARD_BRACKETS, PROPERTY_TRANSFER_STAMP_TAX, HOUSE_TRANSFER_STAMP_EXEMPT_MAX,
 } from '@/lib/krAcquisitionTax'
+import { CURRENT_HOUSE_FEE_SCHEDULE, OTHER_PROPERTY_FEE, ppmToPct } from '@/lib/krBrokerageFee'
 import * as loanRules from '@/lib/krLoanRules'
 
 export type PropertyType = 'apt' | 'villa' | 'house' | 'office' | 'shop' | 'land'
@@ -122,6 +124,18 @@ export function getAcquisitionRate(priceMan: number, property: PropertyType, own
   return priceMan > 0 ? (tax / priceMan) * 100 : 0
 }
 
+/** 취득세 + 지방교육세 합계율(%) — 페이지·Client 문구용. 계산기와 같은 lib·같은 가정(전용 85㎡ 이하)으로 만든다
+ *  oneLow: 1주택 6억 이하 · oneHigh: 1주택 9억 초과 · sur8·sur12: 중과 8%·12% · nonHouse: 비주택(농어촌특별세 포함) */
+const houseRate = (homeCount: number, adjusted: boolean, price: number) =>
+  calcHouseAcquisitionTax({ price, homeCount, adjusted, over85: false }).totalRate
+export const ACQ_PCT = {
+  oneLow: houseRate(1, false, HOUSE_STANDARD_BRACKETS.low),
+  oneHigh: houseRate(1, false, HOUSE_STANDARD_BRACKETS.high + 1),
+  sur8: houseRate(2, true, HOUSE_STANDARD_BRACKETS.low),
+  sur12: houseRate(3, true, HOUSE_STANDARD_BRACKETS.low),
+  nonHouse: calcNonHouseAcquisitionTax(HOUSE_STANDARD_BRACKETS.low).totalRate,
+} as const
+
 /* ─────────────────────────────────────────────
    기타 자동 추정 비용 (만원 단위)
    ───────────────────────────────────────────── */
@@ -131,14 +145,16 @@ export function calcLegalFee(priceMan: number): number {
   return Math.max(30, Math.min(priceMan * 0.002, 200))
 }
 
-/** 인지세: 부동산 거래금액 구간별 정액 (인지세법) */
-export function calcStampTax(priceMan: number): number {
-  if (priceMan <= 1000) return 0     // 1천만원 이하 비과세
-  if (priceMan <= 3000) return 2     // 1천만~3천만
-  if (priceMan <= 5000) return 4     // 3천만~5천만
-  if (priceMan <= 10000) return 7    // 5천만~1억
-  if (priceMan <= 100000) return 15  // 1억~10억
-  return 35                          // 10억 초과
+/** 인지세 구간(만원) — 부동산 소유권 이전 증서 기재금액 over 초과 ~ upTo 이하 → tax. lib PROPERTY_TRANSFER_STAMP_TAX(인지세법 §3①1호) */
+export const STAMP_TAX_BRACKETS_MAN = PROPERTY_TRANSFER_STAMP_TAX.map((b) => ({ over: b.over / 10_000, upTo: b.upTo / 10_000, tax: b.tax / 10_000 }))
+
+/** 인지세: 부동산 거래금액 구간별 정액 (인지세법 §3①1호). 주택은 1억원 이하면 비과세(§6 5호) */
+export function calcStampTax(priceMan: number, property: PropertyType): number {
+  const T = STAMP_TAX_BRACKETS_MAN
+  if (isHouseType(property) && priceMan <= HOUSE_TRANSFER_STAMP_EXEMPT_MAX / 10_000) return 0   // 주택 1억원 이하 — 비과세
+  if (priceMan <= T[0].over) return 0             // 1천만원 이하 — 과세문서 아님
+  for (const b of T) if (priceMan <= b.upTo) return b.tax
+  return T[T.length - 1].tax
 }
 
 /** 국민주택채권: 낙찰가 × 약 2% (시가표준 기반), 즉시 매도 시 약 0.5% 손실 */
@@ -165,11 +181,11 @@ export interface CostItem {
 
 export const COST_ITEMS: CostItem[] = [
   /* 자동 추정 — 세금·법무 */
-  { id: 'tax_acq',  label: '취득세 (지방교육세 포함)',  desc: '주택 1.1~12.4%, 비주택 4.6%', defaultMan: 0, isAuto: true, category: 'tax',
+  { id: 'tax_acq',  label: '취득세 (지방교육세 포함)',  desc: `주택 ${ACQ_PCT.oneLow}~${ACQ_PCT.sur12}%, 비주택 ${ACQ_PCT.nonHouse}%`, defaultMan: 0, isAuto: true, category: 'tax',
     saveTip: '생애최초·신혼부부 등 취득세 감면 요건 확인 (양도세 비과세와는 별개)' },
   { id: 'legal',    label: '법무비 (등기 위임)',             desc: '낙찰가 × 0.2%, 30~200만원',  defaultMan: 0, isAuto: true, category: 'legal',
     saveTip: '셀프 등기 시 0원 (난이도 ★★★, 시간 5~10시간)' },
-  { id: 'stamp',    label: '인지세',                        desc: '구간별 2~35만원 (정액)',     defaultMan: 0, isAuto: true, category: 'tax' },
+  { id: 'stamp',    label: '인지세',                        desc: `구간별 ${STAMP_TAX_BRACKETS_MAN[0].tax}~${STAMP_TAX_BRACKETS_MAN[STAMP_TAX_BRACKETS_MAN.length - 1].tax}만원 (정액)`,     defaultMan: 0, isAuto: true, category: 'tax' },
   { id: 'bond',     label: '국민주택채권 (즉시 매도 손실)',   desc: '주택 0.5% / 비주택 1.2%',   defaultMan: 0, isAuto: true, category: 'tax',
     saveTip: '5년 보유 시 손실 회피 가능 (이자 수익 있음)' },
 
@@ -181,7 +197,7 @@ export const COST_ITEMS: CostItem[] = [
   { id: 'utility',  label: '체납 공과금 (전기·수도·가스)',    desc: '대부분 100만원 이내',         defaultMan: 30, isAuto: false, category: 'auction' },
   { id: 'repair',   label: '수리비 (도배·바닥·주방·욕실)',     desc: '평당 30~100만원, 노후 시 ↑', defaultMan: 500, isAuto: false, category: 'auction',
     saveTip: 'DIY·셀프 인테리어 시 30~50% 절감 가능' },
-  { id: 'broker',   label: '중개수수료',                     desc: '경매는 보통 0, 매매 0.4~0.9%', defaultMan: 0, isAuto: false, category: 'extra' },
+  { id: 'broker',   label: '중개수수료',                     desc: `경매는 보통 0, 매매 ${ppmToPct(Math.min(...CURRENT_HOUSE_FEE_SCHEDULE.sale.map((b) => b.ratePpm)))}~${ppmToPct(OTHER_PROPERTY_FEE.ratePpm)}%`, defaultMan: 0, isAuto: false, category: 'extra' },
   { id: 'extra',    label: '기타 (감정·자문·세무)',          desc: '전문가 자문 필요 시',         defaultMan: 50, isAuto: false, category: 'extra' },
 ]
 
@@ -211,9 +227,21 @@ export interface LoanResult {
    · 수도권 비규제지역 다주택자 추가 구입 금지(6·27 대책)는 도구가 수도권 여부를 받지 않아 안내문으로만 알리고 사용자가 조정한다.
    ───────────────────────────────────────────── */
 export {
-  LTV_NON_REGULATED, LTV_NON_REGULATED_MULTI, LTV_REGULATED_NO_HOME, LTV_REGULATED_HAS_HOME,
+  LTV_NON_REGULATED, LTV_NON_REGULATED_MULTI, LTV_REGULATED_NO_HOME, LTV_REGULATED_HAS_HOME, LTV_REGULATED_FIRST_TIME,
   STRESS_RATE_REGULATED, STRESS_RATE_DEFAULT,
 } from '@/lib/krLoanRules'
+
+/* 문구 조각 — 페이지·Client가 같이 쓰는 대출 규제 숫자(lib/krLoanRules) */
+/** DSR 한도(%) — 40 */
+export const DSR_LIMIT_PCT = Math.round(loanRules.DSR_LIMIT_RATIO * 100)
+const eokOfMan = (man: number) => `${man / 10_000}억`
+/** '담보가 15억 이하 6억, 15~25억 4억, 25억 초과 2억' */
+export const MORTGAGE_CAP_TEXT = '담보가 ' + loanRules.MORTGAGE_CAP_TIERS_MAN.map((t, i, a) =>
+  i === 0 ? `${eokOfMan(t.upTo)} 이하 ${eokOfMan(t.cap)}`
+    : t.upTo === Infinity ? `${eokOfMan(a[i - 1].upTo)} 초과 ${eokOfMan(t.cap)}`
+      : `${a[i - 1].upTo / 10_000}~${eokOfMan(t.upTo)} ${eokOfMan(t.cap)}`).join(', ')
+/** '6억·4억·2억' */
+export const MORTGAGE_CAPS_SHORT = loanRules.MORTGAGE_CAP_TIERS_MAN.map((t) => eokOfMan(t.cap)).join('·')
 
 /** 명의 → 취득 전 보유 주택 수 (live1 무주택 · own1 1채 · multi2 2채 · multi3 3채 이상). 법인은 사업자로 따로 판정 */
 const OWNER_HOMES_OWNED: Record<Exclude<OwnerType, 'corp'>, number> = {

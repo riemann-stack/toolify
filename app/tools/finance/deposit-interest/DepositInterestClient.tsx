@@ -6,7 +6,7 @@ import Callout from '@/components/Callout'
 import UiIcon from '@/components/UiIcon'
 import {
   COMPREHENSIVE_TAX_THRESHOLD, COOP_DEPOSIT, COOP_REDUCED_RATES, TAX_FREE_SAVINGS, GENERAL_FIN_TAX_PCT,
-  WITHHOLDING_PCT, LOCAL_TAX_PCT, LOCAL_INCOME_TAX_RATIO, RURAL_SPECIAL_TAX_RATIO,
+  WITHHOLDING_PCT, LOCAL_TAX_PCT, LOCAL_INCOME_TAX_RATIO, RURAL_SPECIAL_TAX_RATIO, TAX_ROUNDING_UNIT,
   coopDepositTotalRate, coopExemptLastJoinYear, finTaxTypePct, isFinTaxType, ratePct, type FinTaxType,
 } from '@/lib/krFinancialIncomeTax'
 import {
@@ -42,10 +42,10 @@ const TAX_OPTIONS: { id: FinTaxType; name: string }[] = [
 ]
 
 const TAX_HELP: Record<FinTaxType, string> = {
-  general: `은행·저축은행 예적금 기본값 — 이자소득세 ${WITHHOLDING_PCT}% + 지방소득세 ${LOCAL_TAX_PCT}%, 각각 10원 미만 절사`,
-  taxFree: `65세 이상 기초연금 수급자·장애인·국가유공 상이자·기초생활수급자 등, 1인당 원금 ${manwon(TFS_LIMIT)}까지 (${TAX_FREE_SAVINGS.article})`,
+  general: `은행·저축은행 예적금 기본값 — 이자소득세 ${WITHHOLDING_PCT}% + 지방소득세 ${LOCAL_TAX_PCT}%, 각각 ${TAX_ROUNDING_UNIT}원 미만 절사`,
+  taxFree: `${TAX_FREE_SAVINGS.seniorAge}세 이상 기초연금 수급자·장애인·국가유공 상이자·기초생활수급자 등, 1인당 원금 ${manwon(TFS_LIMIT)}까지 (${TAX_FREE_SAVINGS.article})`,
   coopExempt: `농협·수협·신협·산림조합·새마을금고 조합원·준조합원·회원, 1인당 ${manwon(COOP_LIMIT)}까지 — 이자소득세·지방소득세 대신 농어촌특별세만 (${COOP_DEPOSIT.article})`,
-  custom: `조합 예탁금 저율과세(소득세 ${COOP_REDUCED_PCTS.join('%·')}%, 농어촌특별세 포함 합계 ${COOP_REDUCED_TOTAL_PCTS.join('%·')}%) 가입분처럼 세율이 다른 경우 — 합계세율 하나로 10원 미만 절사`,
+  custom: `조합 예탁금 저율과세(소득세 ${COOP_REDUCED_PCTS.join('%·')}%, 농어촌특별세 포함 합계 ${COOP_REDUCED_TOTAL_PCTS.join('%·')}%) 가입분처럼 세율이 다른 경우 — 합계세율 하나로 ${TAX_ROUNDING_UNIT}원 미만 절사`,
 }
 
 /** 조합 예탁금 비과세(1.4%)가 맞는지 — 가입 연도·소득 조건 (조특법 §89의3②·§88의5②1호, 농특세법 시행령 §4⑦3호) */
@@ -201,7 +201,7 @@ export default function DepositInterestClient() {
     { label: '세전 이자', note: `연 ${pct2(rp)}% ${methodLabel(method)} · ${n}개월`, cols: [`+${won(r.grossInterest)}`], color: 'data-1' },
     ...r.taxLines.map((l): BreakdownRow => ({
       label: l.label,
-      note: l.key === 'local' ? `이자소득세의 ${ratePct(LOCAL_INCOME_TAX_RATIO)}% (이자 대비 ${pct2(l.ratePct)}%)` : l.key === 'rural' ? `감면세액(이자 × ${WITHHOLDING_PCT}%)의 ${ratePct(RURAL_SPECIAL_TAX_RATIO)}%` : `이자 × ${pct2(l.ratePct)}% · 10원 미만 절사`,
+      note: l.key === 'local' ? `이자소득세의 ${ratePct(LOCAL_INCOME_TAX_RATIO)}% (이자 대비 ${pct2(l.ratePct)}%)` : l.key === 'rural' ? `감면세액(이자 × ${WITHHOLDING_PCT}%)의 ${ratePct(RURAL_SPECIAL_TAX_RATIO)}%` : `이자 × ${pct2(l.ratePct)}% · ${TAX_ROUNDING_UNIT}원 미만 절사`,
       cols: [`−${won(l.amount)}`],
       color: 'data-4',
     })),

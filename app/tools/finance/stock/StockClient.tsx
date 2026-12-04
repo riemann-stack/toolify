@@ -7,6 +7,8 @@ import styles from './stock.module.css'
 import {
   KOREA_BROKER_FEES,
   KR_TRANSACTION_TAX_RATE,
+  US_CGT_PCT,
+  US_CGT_DEDUCTION_MAN,
   RECOVERY_DELTAS,
   recommendDCA,
   getConcentrationLevel,
@@ -687,7 +689,7 @@ export default function StockClient() {
                     </div>
                   </div>
                   <p className={styles.cardLabelHint} style={{ marginTop: 10 }}>
-                    ※ 매도 시 양도세 22% (연 250만 공제 후) 추가. 양도세는 미반영.
+                    ※ 매도 시 양도세 {US_CGT_PCT}% (연 {US_CGT_DEDUCTION_MAN}만 공제 후) 추가. 양도세는 미반영.
                   </p>
                 </div>
               )}

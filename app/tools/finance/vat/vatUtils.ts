@@ -3,35 +3,47 @@
    부가세 — 빠른계산·견적서·실입금 역산·세금계산서·일반 vs 간이
    ※ 본 도구는 일반 정보 제공이며 세무 자문·신고 도구가 아닙니다.
    정확한 신고는 홈택스 또는 세무사 권장.
+   법정 수치(부가세율·간이과세 기준·부가가치율·매입 공제율)는 lib/krVat.ts 단일 소스 — 여기서 표·문구 조각을 만든다.
    ────────────────────────────────────────────────────── */
 
 import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
+import {
+  VAT_RATE, SIMPLIFIED_TAX_LIMIT, SIMPLIFIED_RENTAL_LIMIT, SIMPLIFIED_INVOICE_LIMIT, SIMPLIFIED_EXEMPT_LIMIT,
+  SIMPLIFIED_INPUT_CREDIT, SIMPLIFIED_VALUE_ADDED_RATES as VA,
+} from '@/lib/krVat'
+
+export { VAT_RATE }
 
 /* ─── 간이과세 부가가치율 (2026년 한국) ─── */
 export interface SimplifiedRate {
   id: string
   name: string
   rate: number       // 부가가치율
-  effective: number  // 실효세율 (= rate × 0.10)
+  effective: number  // 실효세율 (= rate × 부가세율)
   desc?: string
   threshold?: number // 간이과세 적용 기준(연 공급대가, 이 금액 미만) — 생략 시 SIMPLIFIED_THRESHOLD
 }
 
-// 2021.7.1~ 현행 업종별 부가가치율 (부가가치세법 시행령 §111)
+/** 실효세율 = 부가가치율 × 부가세율 (0.15 × 0.1 = 0.015000000000000001 같은 끝수는 정리) */
+const effectiveOf = (rate: number) => Math.round(rate * VAT_RATE * 1e6) / 1e6
+
+// 2021.7.1~ 현행 업종별 부가가치율 (부가가치세법 시행령 §111② — lib/krVat SIMPLIFIED_VALUE_ADDED_RATES)
 export const SIMPLIFIED_VAT_RATES: SimplifiedRate[] = [
-  { id: 'retail',    name: '소매·음식점·재생용재료',        rate: 0.15, effective: 0.015 },
-  { id: 'manuf',     name: '제조·농업·임업·어업',           rate: 0.20, effective: 0.020 },
-  { id: 'lodging',   name: '숙박업',                       rate: 0.25, effective: 0.025 },
-  { id: 'construct', name: '건설·운수·정보통신·기타서비스', rate: 0.30, effective: 0.030 },
-  { id: 'service',   name: '금융보험·전문서비스',            rate: 0.40, effective: 0.040 },
-  // 부동산임대업은 간이과세 기준이 4,800만원 미만으로 따로 정해져 있음 (부가가치세법 시행령 §109① 단서 — 과세유흥장소도 동일)
-  { id: 'rental',    name: '부동산임대',                   rate: 0.40, effective: 0.040, threshold: 48_000_000 },
+  { id: 'retail',    name: '소매·음식점·재생용재료',        rate: VA.retail,        effective: effectiveOf(VA.retail) },
+  { id: 'manuf',     name: '제조·농업·임업·어업',           rate: VA.manufacturing, effective: effectiveOf(VA.manufacturing) },
+  { id: 'lodging',   name: '숙박업',                       rate: VA.lodging,       effective: effectiveOf(VA.lodging) },
+  { id: 'construct', name: '건설·운수·정보통신·기타서비스', rate: VA.construction,  effective: effectiveOf(VA.construction) },
+  { id: 'service',   name: '금융보험·전문서비스',            rate: VA.finance,       effective: effectiveOf(VA.finance) },
+  // 부동산임대업은 간이과세 기준이 4,800만원 미만으로 따로 정해져 있음 (부가가치세법 §61①3호 — 과세유흥장소도 동일)
+  { id: 'rental',    name: '부동산임대',                   rate: VA.finance,       effective: effectiveOf(VA.finance), threshold: SIMPLIFIED_RENTAL_LIMIT },
 ]
 
-export const SIMPLIFIED_THRESHOLD = 104_000_000           // 간이과세 기준 (연 공급대가 1억 400만 미만)
-export const SIMPLIFIED_INVOICE_THRESHOLD = 48_000_000    // 간이 세금계산서 발급 의무 (4,800만)
+export const SIMPLIFIED_THRESHOLD = SIMPLIFIED_TAX_LIMIT.amount             // 간이과세 기준 (연 공급대가 1억 400만 미만)
+export const SIMPLIFIED_INVOICE_THRESHOLD = SIMPLIFIED_INVOICE_LIMIT.amount // 간이 세금계산서 발급 의무 (4,800만)
 /** 간이과세자 납부의무 면제 — 해당 과세기간 공급대가 4,800만원 미만 (부가가치세법 §69①). 신고는 해야 함 */
-export const SIMPLIFIED_EXEMPT_THRESHOLD = 48_000_000
+export const SIMPLIFIED_EXEMPT_THRESHOLD = SIMPLIFIED_EXEMPT_LIMIT
+/** 간이과세자 매입 공제율 — 매입 공급대가 × 0.5% (부가가치세법 §63③) */
+export const SIMPLIFIED_INPUT_CREDIT_RATE = SIMPLIFIED_INPUT_CREDIT.rate
 
 /* ─── 프리랜서 원천세 — 지급일 기준(소득세법 §129①3호, lib/krIncomeTax humanServiceWithholdingRateAt)
    2026년 지급분 소득세 3% + 지방소득세 0.3% = 3.3%, 2027.1.1 지급분부터 2% + 0.2% = 2.2% (2026년 세법 개정) ─── */
@@ -55,6 +67,29 @@ export const FREELANCER_TAX_CHANGE = {
 }
 /** 비율 → '3.3%' 꼴 */
 export const taxPct = (r: number): string => `${+(r * 100).toFixed(2)}%`
+
+/* ─── 페이지·계산기가 같이 쓰는 법정 숫자 문구 조각 — lib/krVat 값으로 만든다(손으로 치지 않기) ─── */
+/** 금액 → '1억 400만'·'4,800만' 꼴 (원은 붙이지 않는다) */
+export function manLabel(n: number): string {
+  if (n >= 100_000_000) {
+    const rest = n % 100_000_000
+    return `${Math.floor(n / 100_000_000)}억${rest ? ` ${(rest / 10_000).toLocaleString('ko-KR')}만` : ''}`
+  }
+  return `${(n / 10_000).toLocaleString('ko-KR')}만`
+}
+/** 부가세율 '10%' */
+export const VAT_PCT = taxPct(VAT_RATE)
+/** 공급대가에서 세액을 뽑는 분수 '10/110' */
+export const VAT_FRACTION = `${+(VAT_RATE * 100).toFixed(4)}/${+(100 + VAT_RATE * 100).toFixed(4)}`
+/** 공급대가 ÷ 이 값 = 공급가액 (1.1) */
+export const VAT_DIVISOR = 1 + VAT_RATE
+/** 간이과세 기준 '1억 400만' · 부동산임대업 기준 '4,800만' · 세금계산서 발급 기준 '4,800만' · 납부 면제 기준 '4,800만' */
+export const SIMPLIFIED_LIMIT_MAN = manLabel(SIMPLIFIED_TAX_LIMIT.amount)
+export const RENTAL_LIMIT_MAN = manLabel(SIMPLIFIED_RENTAL_LIMIT)
+export const INVOICE_LIMIT_MAN = manLabel(SIMPLIFIED_INVOICE_LIMIT.amount)
+export const EXEMPT_LIMIT_MAN = manLabel(SIMPLIFIED_EXEMPT_LIMIT)
+/** 간이과세자 매입 공제율 '0.5%' */
+export const INPUT_CREDIT_PCT = taxPct(SIMPLIFIED_INPUT_CREDIT.rate)
 
 /* ─── 한국 결제 플랫폼 수수료 ─── */
 export interface PlatformFee {
@@ -146,7 +181,14 @@ export interface QuoteResult {
   items: QuoteLine[]
 }
 
-export function calcQuote(items: QuoteItem[], rate = 0.10): QuoteResult {
+/** 견적서 탭 기본 품목 — 페이지 가이드의 견적 예시도 이 품목으로 계산한다 */
+export const DEFAULT_QUOTE_ITEMS: readonly QuoteItem[] = [
+  { name: '디자인 용역', quantity: 1, unitPrice: 1_000_000, isTaxable: true,  discount: 0 },
+  { name: '인쇄 비용',   quantity: 1, unitPrice:   200_000, isTaxable: true,  discount: 0 },
+  { name: '도서 (면세)',   quantity: 1, unitPrice:   20_000, isTaxable: false, discount: 0 },
+]
+
+export function calcQuote(items: QuoteItem[], rate = VAT_RATE): QuoteResult {
   const detailed: QuoteLine[] = items.map(item => {
     const beforeDiscount = item.quantity * item.unitPrice
     const lineSupply = Math.max(0, beforeDiscount - (item.discount || 0))
@@ -179,7 +221,7 @@ export interface ExclusiveInclusiveCompare {
   diff: number   // 별도 - 포함 = 추가 수입
 }
 
-export function compareExclusiveInclusive(amount: number, rate = 0.10): ExclusiveInclusiveCompare {
+export function compareExclusiveInclusive(amount: number, rate = VAT_RATE): ExclusiveInclusiveCompare {
   const excSupply = amount
   const excVat = Math.round(amount * rate)
   const incSupply = Math.round(amount / (1 + rate))
@@ -213,7 +255,7 @@ export interface NetCalcResult {
 }
 
 export function reverseCalcGrossAmount(input: NetCalcInput): NetCalcResult | null {
-  const vatRate = input.isVatExclusive ? 0.10 : 0
+  const vatRate = input.isVatExclusive ? VAT_RATE : 0
   const withholdingRate = input.isFreelancer ? freelancerTaxAt(input.payDate).total : 0
   const platformRate = input.platformFeeRate / 100
 
@@ -234,7 +276,7 @@ export function reverseCalcGrossAmount(input: NetCalcInput): NetCalcResult | nul
   const steps: NetCalcResult['steps'] = [
     { label: '필요 공급가액', value: supplyAmount, sign: '=' },
   ]
-  if (vat > 0) steps.push({ label: `부가세 (10%)`, value: vat, sign: '+' })
+  if (vat > 0) steps.push({ label: `부가세 (${VAT_PCT})`, value: vat, sign: '+' })
   steps.push({ label: '총 청구액', value: totalCharge, sign: '=' })
   if (platformFee > 0) steps.push({ label: `플랫폼 수수료 (${input.platformFeeRate}%)`, value: -platformFee, sign: '-' })
   if (withholding > 0) steps.push({ label: `원천세 (${taxPct(withholdingRate)})`, value: -withholding, sign: '-' })
@@ -276,7 +318,7 @@ export function compareGeneralVsSimplified(input: CompareGSInput): CompareGSResu
 
   // 입력 연 매출 = 공급대가(부가세 포함 매출). 간이과세 기준·면제 기준이 모두 공급대가 기준이라 하나로 통일
   // 일반과세: 매출세액 = 공급대가 × 10/110
-  const vatOutput = input.annualRevenue * 0.10 / 1.10
+  const vatOutput = input.annualRevenue * VAT_RATE / (1 + VAT_RATE)
   const generalPayable = Math.max(0, vatOutput - input.vatPurchase)
 
   // 간이과세
@@ -284,7 +326,7 @@ export function compareGeneralVsSimplified(input: CompareGSInput): CompareGSResu
   // 매입세액 공제 = 세금계산서 수취 공급대가 × 0.5% (2021.7~ 현행 — 업종별 부가가치율 곱 방식 폐지)
   const simplifiedOutput = input.annualRevenue * industry.effective
   const purchaseGross = input.purchaseAmount + input.vatPurchase  // 공급대가(VAT 포함)
-  const simplifiedInputCredit = purchaseGross * 0.005
+  const simplifiedInputCredit = purchaseGross * SIMPLIFIED_INPUT_CREDIT_RATE
   // 연 공급대가 4,800만 미만이면 납부의무 면제 (부가가치세법 §69①)
   const exempt = input.annualRevenue < SIMPLIFIED_EXEMPT_THRESHOLD
   const simplifiedPayable = exempt ? 0 : Math.max(0, simplifiedOutput - simplifiedInputCredit)
@@ -292,9 +334,7 @@ export function compareGeneralVsSimplified(input: CompareGSInput): CompareGSResu
   const threshold = industry.threshold ?? SIMPLIFIED_THRESHOLD
   const available = input.annualRevenue < threshold
   const difference = available ? generalPayable - simplifiedPayable : 0
-  const thresholdLabel = threshold >= 100_000_000
-    ? `${Math.floor(threshold / 100_000_000)}억 ${((threshold % 100_000_000) / 10_000).toLocaleString()}만`
-    : `${(threshold / 10_000).toLocaleString()}만`
+  const thresholdLabel = manLabel(threshold)
 
   let recommendation = ''
   let tone: CompareGSResult['tone']
@@ -304,7 +344,7 @@ export function compareGeneralVsSimplified(input: CompareGSInput): CompareGSResu
   } else if (difference > 100_000) {
     tone = 'simplified'
     recommendation = exempt
-      ? `간이과세가 약 ${Math.round(difference / 10_000).toLocaleString()}만원 유리합니다 (연 매출 4,800만 미만 — 납부 면제).`
+      ? `간이과세가 약 ${Math.round(difference / 10_000).toLocaleString()}만원 유리합니다 (연 매출 ${EXEMPT_LIMIT_MAN} 미만 — 납부 면제).`
       : `간이과세가 약 ${Math.round(difference / 10_000).toLocaleString()}만원 유리합니다.`
   } else if (difference < -100_000) {
     tone = 'general'

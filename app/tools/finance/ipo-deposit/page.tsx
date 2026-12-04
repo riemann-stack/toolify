@@ -4,6 +4,7 @@ import {
   calcDepositFromTarget, calcSharesFromDeposit, applyFiveSixRule, recommendedUnit, SUBSCRIPTION_UNITS,
 } from './ipoUtils'
 import { buildMetadata } from '@/lib/seo'
+import { GIFT_DEDUCTION, GIFT_DEDUCTION_PERIOD_YEARS } from '@/lib/krInheritanceTax'
 import { GuideDivider } from '@/components/ToolSection'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import Faq from '@/components/Faq'
@@ -113,7 +114,7 @@ const FAQ_LD = [
   },
   {
     q: '가족 명의로 각각 청약해도 되나요?',
-    a: '중복청약 금지는 <strong>같은 사람이 한 종목에 여러 증권사로</strong> 청약하는 것을 막는 제도라(2021년 6월부터 시행), 가족이 각자 <strong>본인 명의 계좌로</strong> 청약하는 것은 중복청약이 아닙니다. 균등배정이 청약자 단위라 가족 계좌를 함께 쓰는 경우가 많습니다. 다만 자녀 계좌에 넣어 준 자금과 그 수익은 증여로 볼 수 있어 증여재산공제 한도(미성년 자녀는 10년간 2,000만원)를 염두에 둬야 하고, 규제를 피하려고 남의 명의를 빌려 본인 돈으로 청약하는 것은 금융실명법이 금지하는 탈법 목적 차명거래에 해당할 수 있습니다.',
+    a: `중복청약 금지는 <strong>같은 사람이 한 종목에 여러 증권사로</strong> 청약하는 것을 막는 제도라(2021년 6월부터 시행), 가족이 각자 <strong>본인 명의 계좌로</strong> 청약하는 것은 중복청약이 아닙니다. 균등배정이 청약자 단위라 가족 계좌를 함께 쓰는 경우가 많습니다. 다만 자녀 계좌에 넣어 준 자금과 그 수익은 증여로 볼 수 있어 증여재산공제 한도(미성년 자녀는 ${GIFT_DEDUCTION_PERIOD_YEARS}년간 ${won(GIFT_DEDUCTION.minorDescendant)})를 염두에 둬야 하고, 규제를 피하려고 남의 명의를 빌려 본인 돈으로 청약하는 것은 금융실명법이 금지하는 탈법 목적 차명거래에 해당할 수 있습니다.`,
   },
   {
     q: '청약하면 자금이 며칠 묶이나요?',

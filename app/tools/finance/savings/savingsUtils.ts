@@ -1,4 +1,14 @@
 /* 월 저축 계산기 — 데이터·계산 유틸 */
+import {
+  GENERAL_INTEREST_TAX_RATE, GENERAL_FIN_TAX_PCT, WITHHOLDING_PCT, LOCAL_TAX_PCT,
+  ISA_ANNUAL_LIMIT, ISA_TAX_FREE_LIMIT, ISA_SEPARATE_TAX_RATE, ISA_MIN_HOLD_YEARS, ISA_MIN_AGE, ISA_MIN_AGE_WITH_EARNED_INCOME,
+  FIN_COMPREHENSIVE_LOOKBACK_YEARS, PENSION_ANNUITY_START_AGE, PENSION_OTHER_INCOME_RATE,
+  YOUTH_FUTURE_SAVINGS, YOUTH_LEAP_ACCOUNT, ratePct, withLocalTax,
+} from '@/lib/krFinancialIncomeTax'
+import {
+  PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, PENSION_CREDIT_GROSS_CUT, PENSION_CREDIT_INCOME_CUT,
+  PENSION_CREDIT_RATE_HIGH, PENSION_CREDIT_RATE_LOW, HOUSING_SUBSCRIPTION_DEDUCTION,
+} from '@/lib/krYearEndTax'
 
 export type Household = '1' | '2' | '3' | '4'
 export type AgeGroup = '20s' | '30s_single' | '30s_married' | '40s' | '50s'
@@ -164,6 +174,72 @@ export function simulateGrowth(monthlyMan: number, years: number, annualRatePct:
 }
 
 /* ─────────────────────────────────────────────
+   절세 상품 법정 수치 — lib 단일 소스(krFinancialIncomeTax·krYearEndTax)
+   페이지 해설·계산기 절세 탭·TAX_PRODUCTS가 같이 쓴다. 정부기여금 비율(6%·12%)·청년도약 기여금(월 약 3.3만원)은
+   법이 아니라 정부 사업 공고 수치라 lib에 두지 않는다(문구에 그대로).
+   ───────────────────────────────────────────── */
+
+const toMan = (won: number) => Math.round(won) / 10_000
+const krNum = (v: number) => v.toLocaleString('ko-KR')
+/** 원 → '7천만'(천만 단위로 나눠떨어질 때) / '7,500만' */
+const chunMan = (won: number) => won % 10_000_000 === 0 ? `${won / 10_000_000}천만` : `${krNum(won / 10_000)}만`
+const pensionHigh = withLocalTax(PENSION_CREDIT_RATE_HIGH)
+
+export const SAVINGS_TAX = {
+  /** 이자소득 원천징수 합계(소수) — 0.154 */
+  interestRate: GENERAL_INTEREST_TAX_RATE,
+  /** 15.4 = 소득세 14 + 지방소득세 1.4 */
+  interestPct: GENERAL_FIN_TAX_PCT,
+  withholdPct: WITHHOLDING_PCT,
+  localPct: LOCAL_TAX_PCT,
+  isa: {
+    yearMan: toMan(ISA_ANNUAL_LIMIT),                       // 2,000
+    monthMan: Math.round(toMan(ISA_ANNUAL_LIMIT) / 12),     // 167
+    freeMan: toMan(ISA_TAX_FREE_LIMIT.general),             // 200
+    freeSavingMan: toMan(ISA_TAX_FREE_LIMIT.saving),        // 400 (서민형)
+    sepPct: ratePct(ISA_SEPARATE_TAX_RATE),                 // 9.9
+    holdYears: ISA_MIN_HOLD_YEARS,                          // 3
+    minAge: ISA_MIN_AGE,                                    // 19
+    minAgeWorking: ISA_MIN_AGE_WITH_EARNED_INCOME,          // 15
+    lookbackYears: FIN_COMPREHENSIVE_LOOKBACK_YEARS,        // 3
+  },
+  pension: {
+    saveMan: toMan(PENSION_SAVINGS_LIMIT),                  // 600 (연금저축 세액공제 한도)
+    totalMan: toMan(PENSION_TOTAL_LIMIT),                   // 900 (IRP 합산)
+    irpExtraMan: toMan(PENSION_TOTAL_LIMIT - PENSION_SAVINGS_LIMIT), // 300
+    highPct: ratePct(pensionHigh),                          // 16.5
+    lowPct: ratePct(withLocalTax(PENSION_CREDIT_RATE_LOW)), // 13.2
+    grossCutMan: krNum(toMan(PENSION_CREDIT_GROSS_CUT)),    // '5,500'
+    incomeCutMan: krNum(toMan(PENSION_CREDIT_INCOME_CUT)),  // '4,500'
+    maxCreditMan: toMan(PENSION_SAVINGS_LIMIT * pensionHigh), // 99
+    maxCreditTotalMan: toMan(PENSION_TOTAL_LIMIT * pensionHigh), // 148.5
+    startAge: PENSION_ANNUITY_START_AGE,                    // 55
+    otherIncomePct: ratePct(withLocalTax(PENSION_OTHER_INCOME_RATE)), // 16.5 (연금외수령 기타소득세)
+  },
+  house: {
+    yearMan: toMan(HOUSING_SUBSCRIPTION_DEDUCTION.annualLimit),  // 300
+    ratePct: ratePct(HOUSING_SUBSCRIPTION_DEDUCTION.rate),        // 40
+    maxMan: toMan(HOUSING_SUBSCRIPTION_DEDUCTION.annualLimit * HOUSING_SUBSCRIPTION_DEDUCTION.rate), // 120
+    grossCut: chunMan(HOUSING_SUBSCRIPTION_DEDUCTION.grossCut),   // '7천만'
+  },
+  youthFuture: {
+    minAge: YOUTH_FUTURE_SAVINGS.minAge,                    // 19
+    maxAge: YOUTH_FUTURE_SAVINGS.maxAge,                    // 34
+    yearMan: toMan(YOUTH_FUTURE_SAVINGS.annualLimit),       // 600
+    monthMan: toMan(YOUTH_FUTURE_SAVINGS.annualLimit / 12), // 50
+    termYears: YOUTH_FUTURE_SAVINGS.termYears,              // 3
+  },
+  youthLeap: {
+    yearMan: toMan(YOUTH_LEAP_ACCOUNT.annualLimit),         // 840
+    monthMan: toMan(YOUTH_LEAP_ACCOUNT.annualLimit / 12),   // 70
+    termYears: YOUTH_LEAP_ACCOUNT.termYears,                // 5
+    endY: YOUTH_LEAP_ACCOUNT.joinUntil.y,                   // 2025 (신규 가입 끝)
+    endM: YOUTH_LEAP_ACCOUNT.joinUntil.m,                   // 12
+  },
+} as const
+const TX = SAVINGS_TAX
+
+/* ─────────────────────────────────────────────
    절세 정책 상품 5종
    ───────────────────────────────────────────── */
 
@@ -188,12 +264,12 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     id: 'youth_future',
     label: '청년미래적금',
     shortLabel: '청년미래',
-    qualify: '만 19~34세 · 소득 요건 있음 (2026년 6월 출시, 매년 6월·12월 모집 — 금융위원회 공고 확인)',
-    monthlyMaxMan: 50,
-    yearlyMaxMan: 600,
-    durationYears: 3,
+    qualify: `만 ${TX.youthFuture.minAge}~${TX.youthFuture.maxAge}세 · 소득 요건 있음 (2026년 6월 출시, 매년 6월·12월 모집 — 금융위원회 공고 확인)`,
+    monthlyMaxMan: TX.youthFuture.monthMan,
+    yearlyMaxMan: TX.youthFuture.yearMan,
+    durationYears: TX.youthFuture.termYears,
     taxBenefitDesc: '납입액에 정부기여금 매칭 — 일반형 6%, 우대형 12% (우대형 요건은 공고 확인)',
-    pros: ['정부기여금 매칭 (일반형 6%·우대형 12%)', '3년 만기 — 청년도약계좌(5년)보다 짧음', '청년 전용 상품'],
+    pros: ['정부기여금 매칭 (일반형 6%·우대형 12%)', `${TX.youthFuture.termYears}년 만기 — 청년도약계좌(${TX.youthLeap.termYears}년)보다 짧음`, '청년 전용 상품'],
     cons: ['나이·소득 요건', '모집 기간(6월·12월)에만 가입', '중도해지 시 정부기여금을 받지 못할 수 있음'],
     recommendFor: '20~30대 초반 사회초년생',
     color: 'var(--teal-600)',
@@ -202,13 +278,13 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     id: 'isa',
     label: 'ISA 계좌',
     shortLabel: 'ISA',
-    qualify: '만 19세 이상 (근로소득 있는 만 15세 이상 포함) · 직전 3년 내 금융소득종합과세 대상자 제외',
-    monthlyMaxMan: 167,    // 연 2,000만원 / 12
-    yearlyMaxMan: 2000,
-    durationYears: 3,
-    taxBenefitDesc: '연 200만원까지 비과세 (서민형 400만원), 초과분은 9.9% 분리과세',
+    qualify: `만 ${TX.isa.minAge}세 이상 (근로소득 있는 만 ${TX.isa.minAgeWorking}세 이상 포함) · 직전 ${TX.isa.lookbackYears}년 내 금융소득종합과세 대상자 제외`,
+    monthlyMaxMan: TX.isa.monthMan,    // 연 2,000만원 / 12
+    yearlyMaxMan: TX.isa.yearMan,
+    durationYears: TX.isa.holdYears,
+    taxBenefitDesc: `순이익 ${TX.isa.freeMan}만원까지 비과세 (서민형 ${TX.isa.freeSavingMan}만원), 초과분은 ${TX.isa.sepPct}% 분리과세`,  // 한도는 해지일 기준 계좌 전체 이자·배당 합계(조특법 §91의18①②⑤) — 해마다가 아님
     pros: ['주식·ETF·예금·펀드 통합 운용', '비과세 한도 큼', '납입원금 범위 내 중도 인출 가능'],
-    cons: ['의무기간(3년) 전 해지 시 비과세 혜택 소멸', '연간 한도 제한'],
+    cons: [`의무기간(${TX.isa.holdYears}년) 전 해지 시 비과세 혜택 소멸`, '연간 한도 제한'],
     recommendFor: '주식·ETF 투자 + 절세 동시',
     color: 'var(--amber-600)',
   },
@@ -217,12 +293,12 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     label: '연금저축',
     shortLabel: '연금저축',
     qualify: '나이·소득 제한 없음 (누구나 가입)',
-    monthlyMaxMan: 50,
-    yearlyMaxMan: 600,
+    monthlyMaxMan: TX.pension.saveMan / 12,
+    yearlyMaxMan: TX.pension.saveMan,
     durationYears: 10,
-    taxBenefitDesc: '연 600만원 한도 세액공제 16.5% (총급여 5,500만원·종합소득 4,500만원 이하), 13.2%(초과) — 연 최대 99만원',
-    pros: ['연말정산 세액공제 (연 최대 99만원)', '운용 자유도 높음', '평생 가입'],
-    cons: ['만 55세 이후 연금 수령', '중도해지 시 세액공제받은 납입액·운용수익에 기타소득세 16.5%'],
+    taxBenefitDesc: `연 ${TX.pension.saveMan}만원 한도 세액공제 ${TX.pension.highPct}% (총급여 ${TX.pension.grossCutMan}만원·종합소득 ${TX.pension.incomeCutMan}만원 이하), ${TX.pension.lowPct}%(초과) — 연 최대 ${TX.pension.maxCreditMan}만원`,
+    pros: [`연말정산 세액공제 (연 최대 ${TX.pension.maxCreditMan}만원)`, '운용 자유도 높음', '평생 가입'],
+    cons: [`만 ${TX.pension.startAge}세 이후 연금 수령`, `중도해지 시 세액공제받은 납입액·운용수익에 기타소득세 ${TX.pension.otherIncomePct}%`],
     recommendFor: '직장인·세액공제 받고 싶은 모든 소득자',
     color: 'var(--cyan-600)',
   },
@@ -231,24 +307,24 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     label: 'IRP (개인형 퇴직연금)',
     shortLabel: 'IRP',
     qualify: '소득 있는 모든 근로자·자영업자',
-    monthlyMaxMan: 75,
-    yearlyMaxMan: 900,
+    monthlyMaxMan: TX.pension.totalMan / 12,
+    yearlyMaxMan: TX.pension.totalMan,
     durationYears: 10,
-    taxBenefitDesc: '연 900만원 한도 (연금저축 합산) 세액공제 — 연 최대 148.5만원',
+    taxBenefitDesc: `연 ${TX.pension.totalMan}만원 한도 (연금저축 합산) 세액공제 — 연 최대 ${TX.pension.maxCreditTotalMan}만원`,
     pros: ['연금저축과 합산 한도 확장', '퇴직금 통합 운용 가능', '안전·위험 자산 분산'],
-    cons: ['만 55세 이후 연금 수령', '중도해지 어려움', '위험자산 70% 한도'],
-    recommendFor: '연금저축 600 채운 후 추가 절세',
+    cons: [`만 ${TX.pension.startAge}세 이후 연금 수령`, '중도해지 어려움', '위험자산 70% 한도'],
+    recommendFor: `연금저축 ${TX.pension.saveMan} 채운 후 추가 절세`,
     color: 'var(--orange-600)',
   },
   {
     id: 'house',
     label: '주택청약 종합저축',
     shortLabel: '주택청약',
-    qualify: '누구나 가입 (1인 1계좌) · 소득공제는 무주택 세대주만',
-    monthlyMaxMan: 25,
-    yearlyMaxMan: 300,    // 2024년 소득공제 인정 한도 240만→300만 상향 (월 25만 인정)
+    qualify: '누구나 가입 (1인 1계좌) · 소득공제는 무주택 세대의 세대주·배우자만',  // 배우자: 2025년 납입분부터(조특법 §87②, HOUSING_SUBSCRIPTION_DEDUCTION.spouseFromYear)
+    monthlyMaxMan: TX.house.yearMan / 12,
+    yearlyMaxMan: TX.house.yearMan,    // 2024년 소득공제 인정 한도 240만→300만 상향 (월 25만 인정)
     durationYears: 10,
-    taxBenefitDesc: '무주택 세대주 + 총급여 7천만원 이하 시 연 300만원 한도 40% 소득공제 (최대 120만원, 2024년 상향)',
+    taxBenefitDesc: `무주택 세대주·배우자 + 총급여 ${TX.house.grossCut}원 이하 시 연 ${TX.house.yearMan}만원 한도 ${TX.house.ratePct}% 소득공제 (최대 ${TX.house.maxMan}만원, 2024년 상향)`,
     pros: ['청약가점 누적', '소득공제 (자격 요건)', '저금리 시대 대안'],
     cons: ['금리 낮음', '청약 사용 시 해지', '소득공제 자격 까다로움'],
     recommendFor: '무주택 청년·세대주',
@@ -258,13 +334,13 @@ export const TAX_PRODUCTS: TaxProduct[] = [
     id: 'youth_jump',
     label: '청년도약계좌 (기존 가입자)',
     shortLabel: '청년도약',
-    qualify: '신규 가입은 2025년 12월 종료 — 이미 가입한 사람의 유지·만기 참고용',
-    monthlyMaxMan: 70,
-    yearlyMaxMan: 840,
-    durationYears: 5,
+    qualify: `신규 가입은 ${TX.youthLeap.endY}년 ${TX.youthLeap.endM}월 종료 — 이미 가입한 사람의 유지·만기 참고용`,
+    monthlyMaxMan: TX.youthLeap.monthMan,
+    yearlyMaxMan: TX.youthLeap.yearMan,
+    durationYears: TX.youthLeap.termYears,
     taxBenefitDesc: '정부 기여금 (소득별 월 최대 약 3.3만원) + 만기 비과세 + 우대금리',
-    pros: ['정부 기여금 (월 최대 약 3.3만원)', '5년 만기 비과세', '청년 전용 우대금리'],
-    cons: ['신규 가입 불가 (2025년 12월 종료)', '5년 유지해야 혜택', '중도해지 시 정부지원금 환수'],
+    pros: ['정부 기여금 (월 최대 약 3.3만원)', `${TX.youthLeap.termYears}년 만기 비과세`, '청년 전용 우대금리'],
+    cons: [`신규 가입 불가 (${TX.youthLeap.endY}년 ${TX.youthLeap.endM}월 종료)`, `${TX.youthLeap.termYears}년 유지해야 혜택`, '중도해지 시 정부지원금 환수'],
     recommendFor: '이미 가입한 청년 — 가능하면 만기까지 유지',
     color: 'var(--emerald-600)',
   },

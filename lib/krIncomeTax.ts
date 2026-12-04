@@ -78,6 +78,45 @@ export function marginalRate(taxBase: number, opts?: { localTax?: boolean }): nu
   return opts?.localTax ? Math.round(b.rate * (1 + LOCAL_INCOME_TAX_RATIO) * 10_000) / 10_000 : b.rate
 }
 
+/* ── 종합소득(사업소득) 신고 기준값 — freelance-tax 계산기·가이드 문구 ──
+   소득세법(§50·§56의2·§59의3·§59의4·§77·§81의5)·같은 법 시행령(§132④·§140·§147①)·국세기본법(§45의2·§47의2·§47의4)·
+   같은 법 시행령 §27의4. 기준일 2026-12-04(국가법령정보센터 현행 조문 대조). */
+
+/** 기본공제 대상 직계존속 — 60세 이상 (소득세법 §50①3호가목) */
+export const DEPENDENT_PARENT_MIN_AGE = 60
+
+/** 연금계좌 세액공제 15%가 붙는 종합소득금액 상한 — 4,500만원 '이하'(초과면 12%). 근로소득만 있으면 총급여 5,500만원 이하
+ *  (소득세법 §59의3① — 총급여 기준은 lib/krYearEndTax PENSION_CREDIT_GROSS_CUT, 율·납입 한도도 krYearEndTax) */
+export const PENSION_CREDIT_INCOME_CUT = 45_000_000
+
+/** 근로소득이 없는 종합소득자(성실사업자 제외)의 표준세액공제 — 연 7만원 (소득세법 §59의4⑨2호나목) */
+export const STANDARD_TAX_CREDIT_NON_WAGE = 70_000
+
+/** 기장세액공제 — 간편장부대상자가 복식부기로 기장해 신고하면 사업소득분 산출세액의 20%, 100만원 한도 (소득세법 §56의2①) */
+export const BOOKKEEPING_TAX_CREDIT = { rate: 0.2, cap: 1_000_000 } as const
+
+/** 분할납부 — 납부할 세액이 1,000만원을 넘으면 일부를 납부기한이 지난 뒤 2개월 안에 나눠 낼 수 있다 (소득세법 §77, 시행령 §140) */
+export const INSTALLMENT_PAYMENT = { over: 10_000_000, months: 2 } as const
+
+/** 종합소득세 신고·납부 가산세 */
+export const FILING_PENALTY = {
+  /** 무신고가산세 — 납부세액의 20% (국세기본법 §47의2①2호) */
+  noFiling: 0.2,
+  /** 부정행위로 무신고 — 40% (§47의2①1호, 역외거래 60%는 생략) */
+  fraudNoFiling: 0.4,
+  /** 복식부기의무자는 수입금액의 1만분의 7과 비교해 큰 금액 (§47의2②) */
+  bookRequiredRevenueRate: 0.0007,
+  /** 납부지연가산세 — 미납세액 × 1일 10만분의 22 (§47의4①1호, 시행령 §27의4①) */
+  latePaymentDaily: 0.00022,
+  /** 무기장가산세 — 산출세액(기장하지 않은 소득분)의 20% (소득세법 §81의5) */
+  noBookkeeping: 0.2,
+  /** 무기장가산세를 물리지 않는 소규모사업자 — 직전 과세기간 사업소득 수입금액 4,800만원 미달(신규사업자 포함, 시행령 §147①·§132④) */
+  noBookkeepingExemptBelow: 48_000_000,
+} as const
+
+/** 기한 후 신고·경정청구로 환급을 되찾을 수 있는 기간 — 법정신고기한이 지난 후 5년 이내 (국세기본법 §45의2①) */
+export const REFUND_CLAIM_YEARS = 5
+
 /* ── 근로소득 비과세 한도 (salary 계산기 비과세 항목·가이드 표) ──
    소득세법 §12 3호와 같은 법 시행령 §12(실비변상적 급여)·§17(생산직 야간근로수당 등). 기준일 2026-12
    (시행령 2026.2.27 개정 반영). 회사가 해당 명목으로 지급하고 요건을 갖춰야 비과세된다. */
@@ -125,3 +164,54 @@ export function earnedTaxCredit(computedTax: number, annualGross: number): numbe
   else                                 limit = Math.max(200_000, 500_000 - (annualGross - 120_000_000) * 0.5)
   return Math.min(credit, limit)
 }
+
+// ── A 노무 점검(2026-12-04) ──
+/* 퇴직소득세 — 단일 소스 (사용처: finance/severance). 기준일 2026-12-04, 국가법령정보센터 원문(legalize-kr 미러)으로 대조.
+   · §48①  퇴직소득금액에서 1호 근속연수공제를 빼고, 근속연수로 나누고 12를 곱한 '환산급여'에서 2호 환산급여공제를 뺀다
+           (근속연수는 1년 미만 기간을 1년으로 본다). §48② 퇴직소득금액이 근속연수공제보다 적으면 그 금액만 공제
+   · §55②  퇴직소득 산출세액 = 퇴직소득과세표준 × §55① 세율 → 12로 나눈 금액 × 근속연수
+   · §129①5의3  퇴직소득을 연금수령하면 원천징수세율 = 연금외수령 원천징수세율 × (실제 수령연차 10년 이하 100분의 70 ·
+           10년 초과 20년 이하 100분의 60 · 20년 초과 100분의 50) — 다목은 법률 제16834호(2019.12.31, 2020.1.1 시행)
+   표 금액은 원. 만원 단위 도구는 unit = 10_000을 넘긴다(표 금액이 모두 만원의 정수배라 나눗셈이 정확하다). */
+
+/** §48①1호 근속연수공제 — fromYears년 초과 upToYears년 이하: base + perYear × (근속연수 − fromYears) */
+export const RETIREMENT_SERVICE_DEDUCTION: readonly { upToYears: number; fromYears: number; base: number; perYear: number }[] = [
+  { upToYears: 5,        fromYears: 0,  base: 0,          perYear: 1_000_000 },
+  { upToYears: 10,       fromYears: 5,  base: 5_000_000,  perYear: 2_000_000 },
+  { upToYears: 20,       fromYears: 10, base: 15_000_000, perYear: 2_500_000 },
+  { upToYears: Infinity, fromYears: 20, base: 40_000_000, perYear: 3_000_000 },
+]
+
+/** §48①2호 환산급여공제 — from 초과 upTo 이하: base + (환산급여 − from) × rate */
+export const RETIREMENT_CONVERTED_DEDUCTION: readonly { upTo: number; from: number; base: number; rate: number }[] = [
+  { upTo: 8_000_000,   from: 0,           base: 0,           rate: 1 },
+  { upTo: 70_000_000,  from: 8_000_000,   base: 8_000_000,   rate: 0.6 },
+  { upTo: 100_000_000, from: 70_000_000,  base: 45_200_000,  rate: 0.55 },
+  { upTo: 300_000_000, from: 100_000_000, base: 61_700_000,  rate: 0.45 },
+  { upTo: Infinity,    from: 300_000_000, base: 151_700_000, rate: 0.35 },
+]
+
+/** §48①·§55②2호 — 환산급여를 만들 때 곱하고(÷ 근속연수 × 12), 산출세액을 되돌릴 때 나누는(÷ 12 × 근속연수) 수 */
+export const RETIREMENT_ANNUALIZE_MONTHS = 12
+
+/** 근속연수(정수, 1년 미만 절상한 값) → 근속연수공제. unit = 10_000이면 만원 */
+export function retirementServiceDeduction(years: number, unit = 1): number {
+  if (years <= 0) return 0
+  const t = RETIREMENT_SERVICE_DEDUCTION
+  const b = t.find(r => years <= r.upToYears) ?? t[t.length - 1]
+  return b.base / unit + (b.perYear / unit) * (years - b.fromYears)
+}
+
+/** 환산급여 → 환산급여공제. unit = 10_000이면 만원(입력·결과 모두) */
+export function retirementConvertedDeduction(converted: number, unit = 1): number {
+  const t = RETIREMENT_CONVERTED_DEDUCTION
+  const b = t.find(r => converted <= r.upTo / unit) ?? t[t.length - 1]
+  return b.base / unit + (converted - b.from / unit) * b.rate
+}
+
+/** §129①5의3 — 퇴직소득을 연금으로 받을 때 원천징수세율(연금외수령 세율 대비 비율), 실제 수령연차 upToYear년 이하 */
+export const RETIREMENT_ANNUITY_WITHHOLDING_SHARE: readonly { upToYear: number; share: number }[] = [
+  { upToYear: 10,       share: 0.7 },
+  { upToYear: 20,       share: 0.6 },
+  { upToYear: Infinity, share: 0.5 },
+]

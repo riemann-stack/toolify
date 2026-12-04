@@ -166,8 +166,9 @@ export function toolAppId(slug: string): string {
   return `${SITE}${slug}#app`
 }
 
-export function toolLdExtras(slug: string): Record<string, unknown> | null {
-  const m = getToolMeta(slug)
+/** meta — 화면에 그린 출처 이름·기준으로 덮어쓴 값(ToolPage). 없으면 JSON 값 */
+export function toolLdExtras(slug: string, meta?: ToolMeta | null): Record<string, unknown> | null {
+  const m = meta ?? getToolMeta(slug)
   if (!m) return null
   const t = allTools.find(x => x.href === m.slug)
   if (!t) return null // 이름 없는 SoftwareApplication 노드는 무효 — 레지스트리에 없는 경로면 내지 않는다

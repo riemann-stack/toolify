@@ -10,6 +10,7 @@
    소정급여일수 표는 2019.10 이후 이직자 기준. 수급'자격'(자발/비자발·피보험 180일)은 계산 범위 밖. */
 
 import { MIN_HOURLY_WAGE, MONTHLY_WORK_HOURS, minHourlyWageFor } from './krInsuranceRates'
+import { AVG_WAGE_MONTHS } from './krLabor'
 
 export const UI_BENEFIT_RATE = 0.6              // 구직급여 = 기초일액(평균임금일액, 통상임금이 더 크면 통상임금 — §45②)의 60%
 export const UI_DAILY_FLOOR_RATE = 0.8          // 하한액 = 최저기초일액(최저시급 × 1일 소정근로시간) × 80%
@@ -83,6 +84,26 @@ export function uiDailyFloor(hours: number = UI_DAILY_WORK_HOURS, year: number =
 /** 2026 1일 구직급여 하한액(1일 8시간 기준) = 10,320 × 8h × 80% = 66,048원 (최저시급 갱신 시 자동 반영) */
 export const UI_DAILY_FLOOR_2026 = uiDailyFloor(UI_DAILY_WORK_HOURS, 2026)
 
+/* 수급 요건·기간 — 고용보험법·시행령 원문(기준일 2026-12-04, legalize-kr 미러로 대조)
+   · §40①1호·②  기준기간(이직일 이전 18개월) 동안 피보험 단위기간 합산 180일 이상
+   · §48①       이직일 다음 날부터 12개월 안에 소정급여일수를 한도로 지급
+     §48②       임신·출산·육아 등으로 취업할 수 없어 신고하면 12개월에 그 기간을 더함(합쳐 4년을 넘으면 4년)
+   · §49①       실업 신고일부터 7일은 대기기간 — 구직급여를 주지 않음(건설일용근로자는 예외)
+   · [별표 1]    이직일 현재 50세 미만 / 50세 이상(장애인은 50세 이상으로 봄) — 법률 제16557호 부칙 §1 단서로 §46①(60%)과 함께
+                2019.10.1 시행
+   · 시행령 §84①·§85①  조기재취업수당 — 실업 신고일부터 14일이 지난 뒤 소정급여일수를 2분의 1 이상 남기고 재취업해
+                12개월 이상 계속 고용(사업 영위)되면 구직급여일액 × 미지급일수 × 2분의 1 */
+/** §40 — 구직급여 수급 요건의 기준기간(개월)과 그 기간 피보험 단위기간 합산 최소 일수 */
+export const UI_ELIGIBILITY = { baseMonths: 18, minInsuredDays: 180 } as const
+/** §48①② · §49① — 수급기간(개월)·연장 상한(년)·대기기간(일) */
+export const UI_RECEIPT = { months: 12, maxExtendedYears: 4, waitingDays: 7 } as const
+/** [별표 1] — 이직일 현재 이 나이 이상(또는 장애인)이면 50세 이상 표 */
+export const UI_SENIOR_AGE = 50
+/** 법률 제16557호 부칙 §1 단서 — 구직급여율 60%(§46①)·소정급여일수 [별표 1] 개정 시행일 'YYYY-MM-DD' */
+export const UI_2019_REFORM_SINCE = '2019-10-01'
+/** 시행령 §84①·§85① — 조기재취업수당: 남긴 소정급여일수 비율 하한, 지급 비율(미지급일수 대비), 계속 고용(사업) 개월 */
+export const UI_EARLY_REEMPLOY = { minRemainingShare: 0.5, payShare: 0.5, minEmployedMonths: 12 } as const
+
 export type AgeGroup = 'under50' | '50plus' // 50plus = 이직 당시 만 50세 이상 또는 장애인
 export type CoverageBracket = 'lt1' | 'y1to3' | 'y3to5' | 'y5to10' | 'y10plus'
 
@@ -92,12 +113,13 @@ export const BENEFIT_DAYS_2019: Record<AgeGroup, Record<CoverageBracket, number>
   '50plus': { lt1: 120, y1to3: 180, y3to5: 210, y5to10: 240, y10plus: 270 },
 }
 
-export const COVERAGE_BRACKETS: { id: CoverageBracket; label: string }[] = [
-  { id: 'lt1', label: '1년 미만' },
-  { id: 'y1to3', label: '1년 이상 3년 미만' },
-  { id: 'y3to5', label: '3년 이상 5년 미만' },
-  { id: 'y5to10', label: '5년 이상 10년 미만' },
-  { id: 'y10plus', label: '10년 이상' },
+/** [별표 1] 피보험기간 구간 — label은 조문 꼴, short는 표 머리용 짧은 꼴(구직급여 계산기 페이지·계산기가 같이 쓴다) */
+export const COVERAGE_BRACKETS: { id: CoverageBracket; label: string; short: string }[] = [
+  { id: 'lt1', label: '1년 미만', short: '1년 미만' },
+  { id: 'y1to3', label: '1년 이상 3년 미만', short: '1~3년' },
+  { id: 'y3to5', label: '3년 이상 5년 미만', short: '3~5년' },
+  { id: 'y5to10', label: '5년 이상 10년 미만', short: '5~10년' },
+  { id: 'y10plus', label: '10년 이상', short: '10년+' },
 ]
 
 /** 총 가입월수 → 가입기간 구간 */
@@ -110,7 +132,7 @@ export function coverageBracket(totalMonths: number): CoverageBracket {
 }
 
 export function ageGroup(age: number, disabled: boolean): AgeGroup {
-  return age >= 50 || disabled ? '50plus' : 'under50'
+  return age >= UI_SENIOR_AGE || disabled ? '50plus' : 'under50'
 }
 
 /** 소정급여일수 */
@@ -196,9 +218,9 @@ export function calcUnemployment(
   }
 }
 
-/** 월급(세전) → 평균임금일액 (간편 모드): 월급 × 3 ÷ 총일수 */
+/** 월급(세전) → 평균임금일액 (간편 모드): 월급 × 3 ÷ 총일수 — 3 = 평균임금 산정기간(근로기준법 §2①6호, krLabor AVG_WAGE_MONTHS) */
 export function avgDailyFromMonthly(monthly: number, totalDays = 90): number {
-  return (monthly * 3) / totalDays
+  return (monthly * AVG_WAGE_MONTHS) / totalDays
 }
 
 /** 최근 3개월 임금 합 → 평균임금일액 (상세 모드) */
@@ -265,8 +287,8 @@ export function uiPriorThreeMonthDays(iso: string): number {
   if (end.getFullYear() !== y || end.getMonth() !== mo || end.getDate() !== d) return 0 // 2026-02-30 같은 없는 날짜
   const monthEnd = new Date(y, mo, d + 1).getDate() === 1
   const start = monthEnd
-    ? new Date(y, mo - 2, 1) // 직전 3개 역월의 첫날 (이직월 포함 3개월)
-    : new Date(y, mo - 3, Math.min(d, new Date(y, mo - 2, 0).getDate()) + 1) // 3개월 전 같은 날(말일 클램프) + 1일
+    ? new Date(y, mo - (AVG_WAGE_MONTHS - 1), 1) // 직전 3개 역월의 첫날 (이직월 포함 3개월)
+    : new Date(y, mo - AVG_WAGE_MONTHS, Math.min(d, new Date(y, mo - AVG_WAGE_MONTHS + 1, 0).getDate()) + 1) // 3개월 전 같은 날(말일 클램프) + 1일
   return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1
 }
 

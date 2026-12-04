@@ -14,7 +14,8 @@ import {
   calcHouseAcquisitionTax, calcAcquisitionTaxByCause, applyFirstHomeRelief, firstHomeReliefBase,
   ACQ_RATE_PCT, HOUSE_STANDARD_BRACKETS, FIRST_HOME_RELIEF, LOW_VALUE_HOUSE_MAX_STD_VALUE,
   GIFT_HOUSE_HEAVY_MIN_STD_VALUE, TEMP_TWO_HOMES_DISPOSAL_YEARS, ACQ_FILING_DEADLINE, NATIONAL_HOUSING_AREA_M2,
-  ACQ_REFORM_PROPOSAL_2026,
+  ACQ_REFORM_PROPOSAL_2026, HOUSE_SURCHARGE_PCT, NATIONAL_HOUSING_AREA_M2_TOWN, HOUSE_COUNT_RIGHTS_FROM, SAME_HOUSEHOLD_CHILD_UNDER_AGE,
+  INHERITED_HOUSE_EXCLUDED_YEARS, LOW_VALUE_HOUSE_NON_CAPITAL_FROM, GIFT_MARKET_VALUE_BASE_FROM, FIRST_HOME_RELIEF_REVISED_FROM,
   type AcqTaxBreakdown, type AcquisitionInput,
 } from '@/lib/krAcquisitionTax'
 import { buildHouseMatrix, buildCauseCompare, won, num, pct } from './acquisitionTaxUtils'
@@ -23,7 +24,7 @@ export const metadata = buildMetadata({
   path: '/tools/finance/acquisition-tax',
   title: '부동산 취득세 계산기 2026 — 주택 수·조정지역 중과, 생애최초 감면, 증여·상속·신축',
   description:
-    '매매·증여·상속·신축별 취득세·지방교육세·농어촌특별세를 세목별로 계산. 6~9억 구간 0.01%p 세율, 다주택·법인 8·12% 중과, 일시적 2주택, 생애최초 200만·300만원 감면까지 2026년 지방세법 기준.',
+    `매매·증여·상속·신축별 취득세·지방교육세·농어촌특별세를 세목별로 계산. ${HOUSE_STANDARD_BRACKETS.low / 100_000_000}~${HOUSE_STANDARD_BRACKETS.high / 100_000_000}억 구간 0.01%p 세율, 다주택·법인 ${HOUSE_SURCHARGE_PCT.two}·${HOUSE_SURCHARGE_PCT.threePlus}% 중과, 일시적 2주택, 생애최초 ${FIRST_HOME_RELIEF.caps.general / 10_000}만·${FIRST_HOME_RELIEF.caps.smallCapital / 10_000}만원 감면까지 2026년 지방세법 기준.`,
   keywords: [
     '취득세 계산기', '부동산 취득세', '주택 취득세', '아파트 취득세', '취득세율', '다주택 취득세 중과',
     '생애최초 취득세 감면', '증여 취득세', '상속 취득세', '신축 취득세', '원시취득 취득세',
@@ -37,6 +38,12 @@ const R = ACQ_RATE_PCT
 const B = HOUSE_STANDARD_BRACKETS
 const FH = FIRST_HOME_RELIEF
 const P = ACQ_REFORM_PROPOSAL_2026
+const SP = HOUSE_SURCHARGE_PCT
+/** 지특법 §36의3 개정 시행일과 그 전 해 — '2026년 1월 1일 시행 개정'·'2025년까지 있던 요건' */
+const FH_REV = FIRST_HOME_RELIEF_REVISED_FROM
+const FH_REV_PREV_YEAR = Number(FH_REV.slice(0, 4)) - 1
+/** 증여 과세표준이 시가인정액으로 바뀐 해 */
+const GIFT_MV_YEAR = Number(GIFT_MARKET_VALUE_BASE_FROM.slice(0, 4))
 const eok = (n: number) => `${(n / E).toLocaleString('ko-KR')}억`
 const man = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
 const ymd = (s: string) => { const [y, m, d] = s.split('-'); return `${y}년 ${Number(m)}월 ${Number(d)}일` }
@@ -121,7 +128,7 @@ const FAQ_LD = [
   },
   {
     q: `전용면적 ${NATIONAL_HOUSING_AREA_M2}㎡를 넘으면 세금이 얼마나 늘어나나요?`,
-    a: `취득세·지방교육세는 그대로이고 농어촌특별세만 붙습니다. 1주택 표준세율이면 과세표준의 ${pct(ONE10_85.ruralRate)}, 8% 중과면 ${pct(S8_85.ruralRate)}, 12% 중과면 ${pct(S12_85.ruralRate)}입니다. 국민주택규모(${NATIONAL_HOUSING_AREA_M2}㎡, 수도권 외 읍·면은 100㎡) 이하 주택은 농어촌특별세법 §4에 따라 비과세입니다.`,
+    a: `취득세·지방교육세는 그대로이고 농어촌특별세만 붙습니다. 1주택 표준세율이면 과세표준의 ${pct(ONE10_85.ruralRate)}, ${pct(S8.acquisitionRate)} 중과면 ${pct(S8_85.ruralRate)}, ${pct(S12.acquisitionRate)} 중과면 ${pct(S12_85.ruralRate)}입니다. 국민주택규모(${NATIONAL_HOUSING_AREA_M2}㎡, 수도권 외 읍·면은 ${NATIONAL_HOUSING_AREA_M2_TOWN}㎡) 이하 주택은 농어촌특별세법 §4에 따라 비과세입니다.`,
   },
   {
     q: '일시적 2주택이면 조정대상지역에서도 중과를 피할 수 있나요?',
@@ -129,19 +136,19 @@ const FAQ_LD = [
   },
   {
     q: '오피스텔을 사면 취득세는 몇 %이고, 주택 수에 들어가나요?',
-    a: `오피스텔은 용도와 관계없이 '주택 외' 유상취득이라 취득세 ${pct(NONHOUSE5.acquisitionRate)} + 지방교육세 ${pct(NONHOUSE5.educationRate)} + 농어촌특별세 ${pct(NONHOUSE5.ruralRate)} = <strong>${pct(NONHOUSE5.totalRate)}</strong>입니다. 다만 2020년 8월 12일 이후 취득한 오피스텔 중 재산세가 주택으로 과세되는 주거용 오피스텔은 이후 다른 주택을 살 때 주택 수에 포함됩니다. 생애최초 감면은 현행법상 오피스텔에 적용되지 않습니다(개편안에서 포함 추진 중).`,
+    a: `오피스텔은 용도와 관계없이 '주택 외' 유상취득이라 취득세 ${pct(NONHOUSE5.acquisitionRate)} + 지방교육세 ${pct(NONHOUSE5.educationRate)} + 농어촌특별세 ${pct(NONHOUSE5.ruralRate)} = <strong>${pct(NONHOUSE5.totalRate)}</strong>입니다. 다만 ${ymd(HOUSE_COUNT_RIGHTS_FROM)} 이후 취득한 오피스텔 중 재산세가 주택으로 과세되는 주거용 오피스텔은 이후 다른 주택을 살 때 주택 수에 포함됩니다. 생애최초 감면은 현행법상 오피스텔에 적용되지 않습니다(개편안에서 포함 추진 중).`,
   },
   {
     q: '생애최초 감면을 받은 뒤 추징되는 경우가 있나요?',
-    a: `있습니다. 2026년 1월 1일 시행된 지방세특례제한법 §36의3④는 <strong>취득일부터 ${FH.clawbackYears}년 안에 그 주택을 매각·증여하거나 임대 등 다른 용도로 쓰면</strong> 감면받은 취득세를 추징합니다. 배우자에게 지분을 넘기는 경우는 제외되고, 세입자가 있는 집을 사서 임대인 지위를 이어받았는데 남은 임대차 기간이 ${FH.succeededLeaseMaxYears}년 이내라면 그 임대차가 끝난 날부터 ${FH.clawbackYears}년을 셉니다. 2025년까지 있던 전입·상시 거주 기간과 추가 주택 취득 제한 요건은 이 개정으로 빠졌습니다(개정 전에 생긴 추징사유는 종전 규정). 추징세액에는 이자상당액이 붙습니다(§178②).`,
+    a: `있습니다. ${ymd(FH_REV)} 시행된 지방세특례제한법 §36의3④는 <strong>취득일부터 ${FH.clawbackYears}년 안에 그 주택을 매각·증여하거나 임대 등 다른 용도로 쓰면</strong> 감면받은 취득세를 추징합니다. 배우자에게 지분을 넘기는 경우는 제외되고, 세입자가 있는 집을 사서 임대인 지위를 이어받았는데 남은 임대차 기간이 ${FH.succeededLeaseMaxYears}년 이내라면 그 임대차가 끝난 날부터 ${FH.clawbackYears}년을 셉니다. ${FH_REV_PREV_YEAR}년까지 있던 전입·상시 거주 기간과 추가 주택 취득 제한 요건은 이 개정으로 빠졌습니다(개정 전에 생긴 추징사유는 종전 규정). 추징세액에는 이자상당액이 붙습니다(§178②).`,
   },
   {
     q: '부모님 집이 있는데 제가 처음 집을 사면 생애최초 감면을 받을 수 있나요?',
-    a: `받을 수 있습니다. 지방세특례제한법 §36의3의 요건은 <strong>본인과 배우자</strong>가 주택을 소유한 적이 없는 것이고, 부모 등 다른 세대원의 주택은 따지지 않습니다. 취득세율은 원래 세대 기준 주택 수로 정하고 30세 미만 미혼 자녀는 부모와 따로 살아도 원칙적으로 같은 세대로 보지만(지방세법 시행령 §28의3), §36의3①은 이 감면을 적용할 때 지방세법 §13의2의 중과세율을 적용하지 않는다고 정합니다. 그래서 부모 집이 1채 있는 세대에서 조정대상지역 ${eok(5 * E)}원 주택을 처음 사도 표준세율 ${pct(FAM2_BASE.acquisitionRate)}로 계산한 뒤 감면해 <strong>${won(FAM2_FIRST.after.total)}</strong>을 냅니다. 감면이 없다면 ${pct(FAM2_ADJ.acquisitionRate)} 중과로 ${won(FAM2_ADJ.total)}이 되는 집이라, 취득일부터 ${FH.clawbackYears}년 안에 팔거나 증여·임대해 감면이 추징되면 중과세율로 다시 계산될 수 있다는 점(조세심판원 조심2022지1179)을 알고 계획하세요.`,
+    a: `받을 수 있습니다. 지방세특례제한법 §36의3의 요건은 <strong>본인과 배우자</strong>가 주택을 소유한 적이 없는 것이고, 부모 등 다른 세대원의 주택은 따지지 않습니다. 취득세율은 원래 세대 기준 주택 수로 정하고 ${SAME_HOUSEHOLD_CHILD_UNDER_AGE}세 미만 미혼 자녀는 부모와 따로 살아도 원칙적으로 같은 세대로 보지만(지방세법 시행령 §28의3), §36의3①은 이 감면을 적용할 때 지방세법 §13의2의 중과세율을 적용하지 않는다고 정합니다. 그래서 부모 집이 1채 있는 세대에서 조정대상지역 ${eok(5 * E)}원 주택을 처음 사도 표준세율 ${pct(FAM2_BASE.acquisitionRate)}로 계산한 뒤 감면해 <strong>${won(FAM2_FIRST.after.total)}</strong>을 냅니다. 감면이 없다면 ${pct(FAM2_ADJ.acquisitionRate)} 중과로 ${won(FAM2_ADJ.total)}이 되는 집이라, 취득일부터 ${FH.clawbackYears}년 안에 팔거나 증여·임대해 감면이 추징되면 중과세율로 다시 계산될 수 있다는 점(조세심판원 조심2022지1179)을 알고 계획하세요.`,
   },
   {
     q: '부모님께 아파트를 증여받으면 취득세는 얼마인가요?',
-    a: `증여(무상취득)는 ${pct(R.gift)}이고 과세표준은 2023년부터 시가인정액(매매사례가액·감정가액 등)입니다. ${eok(5 * E)}원 주택(${NATIONAL_HOUSING_AREA_M2}㎡ 이하)이면 ${won(GIFT5.total)}입니다. 조정대상지역에 있는 시가표준액 ${eok(GIFT_HOUSE_HEAVY_MIN_STD_VALUE)}원 이상 주택은 ${pct(R.giftHeavy)} 중과로 ${won(GIFT5H.total)}까지 늘어나지만, 증여하는 부모가 1세대 1주택자이고 배우자·직계존비속에게 주는 경우에는 중과되지 않습니다.`,
+    a: `증여(무상취득)는 ${pct(R.gift)}이고 과세표준은 ${GIFT_MV_YEAR}년부터 시가인정액(매매사례가액·감정가액 등)입니다. ${eok(5 * E)}원 주택(${NATIONAL_HOUSING_AREA_M2}㎡ 이하)이면 ${won(GIFT5.total)}입니다. 조정대상지역에 있는 시가표준액 ${eok(GIFT_HOUSE_HEAVY_MIN_STD_VALUE)}원 이상 주택은 ${pct(R.giftHeavy)} 중과로 ${won(GIFT5H.total)}까지 늘어나지만, 증여하는 부모가 1세대 1주택자이고 배우자·직계존비속에게 주는 경우에는 중과되지 않습니다.`,
   },
   {
     q: '상속받은 집의 취득세는 언제까지, 얼마를 내나요?',
@@ -182,12 +189,12 @@ export default function AcquisitionTaxPage() {
       <p className="g-p">
         흔히 &lsquo;취득세&rsquo;라고 부르는 금액은 실제로는 <strong>취득세(본세) + 지방교육세 + 농어촌특별세</strong>의 합계입니다.
         세 세목 모두 같은 과세표준(매매가·시가인정액·시가표준액 등)에 각자의 세율을 곱해 구하고, 신고·납부도 한 번에 합니다.
-        그래서 &ldquo;1주택은 1%&rdquo;라고 알고 있어도 실제 납부액은 {eok(5 * E)}원 주택 기준 {won(FIVE.total)}, 곧 {pct(FIVE.totalRate)}가 됩니다.
+        그래서 &ldquo;1주택은 {B.lowPct}%&rdquo;라고 알고 있어도 실제 납부액은 {eok(5 * E)}원 주택 기준 {won(FIVE.total)}, 곧 {pct(FIVE.totalRate)}가 됩니다.
       </p>
       <ul className="g-list">
         <li><strong>취득세</strong> — 지방세법 §11(표준세율)·§13의2(주택 중과)·§15(세율 특례)로 정합니다. 주택 매매는 가격에 따라 {B.lowPct}~{B.highPct}%, 증여 {pct(R.gift)}, 상속 {pct(R.inherit)}, 신축 {pct(R.original)}, 주택 외 매매 {pct(R.nonHouse)}입니다.</li>
-        <li><strong>지방교육세</strong> — 지방세법 §151①1호. 원칙은 (표준세율 − {pct(R.midStandard)}) × {R.eduSharePct}%입니다. 주택 매매 1~3% 구간은 &lsquo;취득세율 × 1/2 × {R.eduSharePct}%&rsquo;, 곧 취득세의 10분의 1이고, 8·12% 중과는 {pct(S8.educationRate)}로 고정됩니다.</li>
-        <li><strong>농어촌특별세</strong> — 농어촌특별세법 §5①6호. 표준세율을 {pct(R.midStandard)}로 놓고 계산한 취득세의 10%, 곧 과세표준의 {pct(R.ruralBase)}가 기본이고 중과되면 (중과세율 − {pct(R.midStandard)}) × 10%로 늘어납니다. 전용 {NATIONAL_HOUSING_AREA_M2}㎡ 이하 주택은 비과세입니다(§4 11호).</li>
+        <li><strong>지방교육세</strong> — 지방세법 §151①1호. 원칙은 (표준세율 − {pct(R.midStandard)}) × {R.eduSharePct}%입니다. 주택 매매 {B.lowPct}~{B.highPct}% 구간은 &lsquo;취득세율 × 1/2 × {R.eduSharePct}%&rsquo;, 곧 취득세의 10분의 1이고, {SP.two}·{SP.threePlus}% 중과는 {pct(S8.educationRate)}로 고정됩니다.</li>
+        <li><strong>농어촌특별세</strong> — 농어촌특별세법 §5①6호. 표준세율을 {pct(R.midStandard)}로 놓고 계산한 취득세의 {R.ruralSharePct}%, 곧 과세표준의 {pct(R.ruralBase)}가 기본이고 중과되면 (중과세율 − {pct(R.midStandard)}) × {R.ruralSharePct}%로 늘어납니다. 전용 {NATIONAL_HOUSING_AREA_M2}㎡ 이하 주택은 비과세입니다(§4 11호).</li>
       </ul>
       <p className="g-p">
         각 세목은 10원 미만을 잘라 내고 더합니다. 아래 표 1은 이 계산기가 쓰는 세율을 취득 원인·물건별로 한데 모은 것입니다. 숫자는 모두 계산 엔진에서 뽑아 만든 값이라 계산기 결과와 항상 같습니다.
@@ -231,7 +238,7 @@ export default function AcquisitionTaxPage() {
       <DataFigure n={2} title="취득가액별 1주택 취득세 (매매·개인·중과 없음)" unit="단위: 원" source={<>자료: 지방세법 §11①8호·§151①1호, 농어촌특별세법 §5 — Youtil 계산 엔진에서 생성, 세목별 10원 미만 절사</>}>
         <table>
           <thead>
-            <tr><th scope="col">취득가액</th><th scope="col" className="r">취득세율</th><th scope="col" className="r">취득세</th><th scope="col" className="r">지방교육세</th><th scope="col" className="r">합계 (85㎡ 이하)</th><th scope="col" className="r">합계 (85㎡ 초과)</th></tr>
+            <tr><th scope="col">취득가액</th><th scope="col" className="r">취득세율</th><th scope="col" className="r">취득세</th><th scope="col" className="r">지방교육세</th><th scope="col" className="r">합계 ({NATIONAL_HOUSING_AREA_M2}㎡ 이하)</th><th scope="col" className="r">합계 ({NATIONAL_HOUSING_AREA_M2}㎡ 초과)</th></tr>
           </thead>
           <tbody>
             {PRICE_ROWS.map(row => (
@@ -258,7 +265,7 @@ export default function AcquisitionTaxPage() {
         <strong>취득하는 주택이 조정대상지역에 있는지</strong> 두 가지입니다. 조정대상지역에서는 2주택부터 {pct(S8.acquisitionRate)}, 3주택부터 {pct(S12.acquisitionRate)}가,
         그 밖의 지역에서는 3주택 {pct(S8.acquisitionRate)}, 4주택 이상 {pct(S12.acquisitionRate)}가 적용됩니다. 법인은 주택 수·지역과 관계없이 {pct(CORP5.acquisitionRate)}입니다.
       </p>
-      <DataFigure n={3} title={`${eok(10 * E)}원 주택을 살 때 — 취득 후 주택 수 × 지역별 합계 (85㎡ 이하)`} unit="단위: 원" source={<>자료: 지방세법 §13의2①, §151①1호 — Youtil 계산 엔진에서 생성. 일시적 2주택·저가주택 특례 미적용</>}>
+      <DataFigure n={3} title={`${eok(10 * E)}원 주택을 살 때 — 취득 후 주택 수 × 지역별 합계 (${NATIONAL_HOUSING_AREA_M2}㎡ 이하)`} unit="단위: 원" source={<>자료: 지방세법 §13의2①, §151①1호 — Youtil 계산 엔진에서 생성. 일시적 2주택·저가주택 특례 미적용</>}>
         <table>
           <thead>
             <tr><th scope="col">취득 후 주택 수</th><th scope="col" className="r">비조정 세율</th><th scope="col" className="r">비조정 합계</th><th scope="col" className="r">조정 세율</th><th scope="col" className="r">조정 합계</th></tr>
@@ -282,10 +289,10 @@ export default function AcquisitionTaxPage() {
       </p>
       <h3 className="g-h3">주택 수를 셀 때 알아 둘 점</h3>
       <ul className="g-list">
-        <li><strong>1세대</strong>는 주민등록상 같은 세대가 기준입니다. 배우자와 30세 미만 미혼 자녀는 따로 살아도 같은 세대로 보는 것이 원칙이며, 자녀의 소득 요건 등 예외는 지방세법 시행령 §28의3이 정합니다.</li>
-        <li>2020년 8월 12일 이후 취득한 <strong>분양권·입주권·주거용 오피스텔</strong>도 주택 수에 들어갑니다. 분양권으로 받는 아파트는 분양권을 취득한 날을 기준으로 주택 수를 셉니다.</li>
-        <li>시가표준액 {eok(LOW_VALUE_HOUSE_MAX_STD_VALUE.capital)}원 이하 주택(2025년 1월 2일 이후 비수도권 주택은 {eok(LOW_VALUE_HOUSE_MAX_STD_VALUE.nonCapital)}원 이하)은 사는 순간 중과되지 않고, 이후 다른 주택을 살 때 주택 수에서도 빠집니다. 다만 도시정비법상 정비구역·소규모주택정비 사업구역 주택은 예외입니다(시행령 §28의2·§28의4).</li>
-        <li>상속받은 주택은 상속개시일부터 5년 동안 주택 수에서 제외됩니다(시행령 §28의4).</li>
+        <li><strong>1세대</strong>는 주민등록상 같은 세대가 기준입니다. 배우자와 {SAME_HOUSEHOLD_CHILD_UNDER_AGE}세 미만 미혼 자녀는 따로 살아도 같은 세대로 보는 것이 원칙이며, 자녀의 소득 요건 등 예외는 지방세법 시행령 §28의3이 정합니다.</li>
+        <li>{ymd(HOUSE_COUNT_RIGHTS_FROM)} 이후 취득한 <strong>분양권·입주권·주거용 오피스텔</strong>도 주택 수에 들어갑니다. 분양권으로 받는 아파트는 분양권을 취득한 날을 기준으로 주택 수를 셉니다.</li>
+        <li>시가표준액 {eok(LOW_VALUE_HOUSE_MAX_STD_VALUE.capital)}원 이하 주택({ymd(LOW_VALUE_HOUSE_NON_CAPITAL_FROM)} 이후 비수도권 주택은 {eok(LOW_VALUE_HOUSE_MAX_STD_VALUE.nonCapital)}원 이하)은 사는 순간 중과되지 않고, 이후 다른 주택을 살 때 주택 수에서도 빠집니다. 다만 도시정비법상 정비구역·소규모주택정비 사업구역 주택은 예외입니다(시행령 §28의2·§28의4).</li>
+        <li>상속받은 주택은 상속개시일부터 {INHERITED_HOUSE_EXCLUDED_YEARS}년 동안 주택 수에서 제외됩니다(시행령 §28의4).</li>
       </ul>
       <h3 className="g-h3">일시적 2주택</h3>
       <p className="g-p">
@@ -310,7 +317,7 @@ export default function AcquisitionTaxPage() {
       </p>
       <h3 className="g-h3">증여 — {pct(R.gift)}, 조정대상지역 고가주택은 {pct(R.giftHeavy)}</h3>
       <p className="g-p">
-        증여(상속 외 무상취득)는 지방세법 §11①2호의 {pct(R.gift)}가 표준세율이고, 2023년부터 과세표준이 시가표준액이 아닌 <strong>시가인정액</strong>(취득일 전후 매매사례가액·감정가액·공매가액, §10의2①)으로 바뀌었습니다.
+        증여(상속 외 무상취득)는 지방세법 §11①2호의 {pct(R.gift)}가 표준세율이고, {GIFT_MV_YEAR}년부터 과세표준이 시가표준액이 아닌 <strong>시가인정액</strong>(취득일 전후 매매사례가액·감정가액·공매가액, §10의2①)으로 바뀌었습니다.
         지방교육세는 ({pct(R.gift)} − {pct(R.midStandard)}) × {R.eduSharePct}% = {pct(GIFT5.educationRate)}입니다. {eok(5 * E)}원 아파트({NATIONAL_HOUSING_AREA_M2}㎡ 이하)를 증여받으면 취득세 {won(GIFT5.acquisitionTax)} + 지방교육세 {won(GIFT5.educationTax)} = <strong>{won(GIFT5.total)}</strong>입니다.
       </p>
       <p className="g-p">
@@ -331,7 +338,7 @@ export default function AcquisitionTaxPage() {
       <DataFigure n={4} title={`${eok(5 * E)}원 주택, 취득 원인만 바꿨을 때`} unit="단위: 원" source={<>자료: 지방세법 §11①1~3·8호, §13의2②, §15①, §151 — Youtil 계산 엔진에서 생성. 과세표준은 원인마다 다르므로 같은 금액을 넣은 단순 비교</>}>
         <table>
           <thead>
-            <tr><th scope="col">취득 원인</th><th scope="col" className="r">합계 세율</th><th scope="col" className="r">합계 (85㎡ 이하)</th><th scope="col" className="r">합계 (85㎡ 초과)</th></tr>
+            <tr><th scope="col">취득 원인</th><th scope="col" className="r">합계 세율</th><th scope="col" className="r">합계 ({NATIONAL_HOUSING_AREA_M2}㎡ 이하)</th><th scope="col" className="r">합계 ({NATIONAL_HOUSING_AREA_M2}㎡ 초과)</th></tr>
           </thead>
           <tbody>
             {CAUSE5.map((c, i) => (
@@ -349,11 +356,11 @@ export default function AcquisitionTaxPage() {
       <h2 className="g-h2">생애최초 주택 구입 감면 — 최대 {man(FH.caps.general)}·{man(FH.caps.smallCapital)}, 교육세도 함께 줄어듭니다</h2>
       <p className="g-p">
         지방세특례제한법 §36의3은 <strong>본인과 배우자 모두 주택을 소유한 적이 없는 사람</strong>이 거주할 목적으로 취득당시가액 {eok(FH.maxPrice)}원 이하 주택을 유상으로 살 때 취득세를 깎아 줍니다.
-        소득 요건은 없고, 미성년자와 부담부증여는 제외됩니다. 취득세 산출세액이 한도 이하면 전액 면제, 넘으면 한도만큼 공제하는 방식이며, 2026년 1월 1일 시행 개정으로 적용 기한이 {ymd(FH.sunset)}까지 연장됐습니다.
+        소득 요건은 없고, 미성년자와 부담부증여는 제외됩니다. 취득세 산출세액이 한도 이하면 전액 면제, 넘으면 한도만큼 공제하는 방식이며, {ymd(FH_REV)} 시행 개정으로 적용 기한이 {ymd(FH.sunset)}까지 연장됐습니다.
       </p>
       <p className="g-p">
-        요건은 <strong>본인과 배우자</strong>만 봅니다. 부모 등 같은 세대의 다른 가족이 집을 가지고 있어도 감면 대상이 될 수 있습니다. 헷갈리는 지점은 세율입니다. 취득세율은 세대 기준 주택 수로 정하고,
-        30세 미만 미혼 자녀는 부모와 따로 살아도 원칙적으로 같은 세대로 봅니다(지방세법 시행령 §28의3). 그래서 부모 집이 1채 있는 세대에서 조정대상지역 {eok(5 * E)}원 주택을 사면 원래는 세대 2주택 {pct(FAM2_ADJ.acquisitionRate)} 중과로 {won(FAM2_ADJ.total)}입니다.
+        요건은 <strong>본인과 배우자</strong>만 봅니다. 부모 등 같은 세대의 다른 가족이 집을 가지고 있어도 감면 대상이 될 수 있습니다. 헷갈리는 지점은 세율입니다. 취득세율은 세대 기준 주택 수로 정하고,{' '}
+        {SAME_HOUSEHOLD_CHILD_UNDER_AGE}세 미만 미혼 자녀는 부모와 따로 살아도 원칙적으로 같은 세대로 봅니다(지방세법 시행령 §28의3). 그래서 부모 집이 1채 있는 세대에서 조정대상지역 {eok(5 * E)}원 주택을 사면 원래는 세대 2주택 {pct(FAM2_ADJ.acquisitionRate)} 중과로 {won(FAM2_ADJ.total)}입니다.
         그런데 §36의3①은 이 감면을 적용하는 경우 &lsquo;지방세법 제13조의2의 세율을 적용하지 아니한다&rsquo;고 정하고, 한도를 빼는 기준인 산출세액도 §11①8호 표준세율로 계산한 금액으로 정합니다.
         생애최초 감면 대상이면 중과 없이 {pct(FAM2_BASE.acquisitionRate)}로 산출한 취득세 {won(FAM2_BASE.acquisitionTax)}에서 {won(FAM2_FIRST.acquisitionRelief)}을 빼, 지방교육세까지 <strong>{won(FAM2_FIRST.after.total)}</strong>을 냅니다.
         이 계산기도 생애최초 감면을 선택하면 주택 수와 관계없이 중과를 배제해 계산하고, 감면이 없을 때의 중과 금액을 함께 보여 줍니다.
@@ -361,7 +368,7 @@ export default function AcquisitionTaxPage() {
       <ul className="g-list">
         <li><strong>일반 한도 {man(FH.caps.general)}</strong> — 아파트를 포함한 대부분의 주택.</li>
         <li><strong>소형주택 {man(FH.caps.smallCapital)}</strong> — 전용 {FH.smallMaxAreaM2}㎡ 이하이면서 취득당시가액이 수도권 {eok(FH.smallMaxPrice.capital)}원·비수도권 {eok(FH.smallMaxPrice.nonCapital)}원 이하인 연립·다세대·다가구·도시형생활주택(아파트 제외).</li>
-        <li><strong>인구감소지역 {man(FH.caps.depopulation)}</strong> — 2026년 1월 1일 시행 개정으로 기존 {man(FH.caps.general)}에서 늘어났습니다. 조문은 &lsquo;인구감소지역에 소재하는 주택&rsquo;이라고만 정해 소형주택과 달리 면적·가액 요건({eok(FH.maxPrice)}원 상한 외)이 없고, 수도권을 빼는 규정도 없습니다. 인구감소지역은 행정안전부가 지정·고시하므로 주택 소재지가 지정 지역인지 확인하세요.</li>
+        <li><strong>인구감소지역 {man(FH.caps.depopulation)}</strong> — {ymd(FH_REV)} 시행 개정으로 기존 {man(FH.caps.general)}에서 늘어났습니다. 조문은 &lsquo;인구감소지역에 소재하는 주택&rsquo;이라고만 정해 소형주택과 달리 면적·가액 요건({eok(FH.maxPrice)}원 상한 외)이 없고, 수도권을 빼는 규정도 없습니다. 인구감소지역은 행정안전부가 지정·고시하므로 주택 소재지가 지정 지역인지 확인하세요.</li>
       </ul>
       <p className="g-p">
         감면은 취득세에만 적용되는 것 같지만, 지방교육세도 취득세 감면율만큼 줄어듭니다(지방세법 §151①1호). {eok(5 * E)}원 주택이면 취득세 {won(FIVE.acquisitionTax)}에서 {won(FIRST5.acquisitionRelief)}이 빠지고
@@ -373,7 +380,7 @@ export default function AcquisitionTaxPage() {
         이 금액은 추정입니다. 계산기는 본세분 농어촌특별세(과세표준의 {pct(R.ruralBase)})를 감면과 관계없이 그대로 두는데, 농어촌특별세법 §5①6호는 그 기준을 &lsquo;지방세법·지방세특례제한법 등에 따라 산출한 취득세액&rsquo;으로 정하고 있어
         본세분도 감면에 맞춰 줄어드는 방식으로 계산될 수 있습니다. 감면분 농특세 산정 방식은 신고 전 위택스 모의계산으로 꼭 확인하세요.
       </p>
-      <DataFigure n={5} title="생애최초 감면 전후 (1주택·85㎡ 이하·일반 한도)" unit="단위: 원" source={<>자료: 지방세특례제한법 §36의3, 지방세법 §151①1호 — Youtil 계산 엔진에서 생성</>}>
+      <DataFigure n={5} title={`생애최초 감면 전후 (1주택·${NATIONAL_HOUSING_AREA_M2}㎡ 이하·일반 한도)`} unit="단위: 원" source={<>자료: 지방세특례제한법 §36의3, 지방세법 §151①1호 — Youtil 계산 엔진에서 생성</>}>
         <table>
           <thead>
             <tr><th scope="col">취득가액</th><th scope="col" className="r">감면 전 합계</th><th scope="col" className="r">줄어드는 세액</th><th scope="col" className="r">감면 후 합계</th></tr>
@@ -391,8 +398,8 @@ export default function AcquisitionTaxPage() {
         </table>
       </DataFigure>
       <p className="g-p">
-        감면은 신고할 때 신청해야 적용되고, 사후 요건을 어기면 추징됩니다. 2026년 1월 1일 시행 개정으로 추징 사유는 <strong>취득일부터 {FH.clawbackYears}년 안에 팔거나 증여하거나 임대 등 다른 용도로 쓰는 경우</strong> 하나로 정리됐고,
-        이때 감면세액을 이자상당액과 함께 다시 냅니다(§36의3④·§178②). 2025년까지 있던 전입·상시 거주 기간과 추가 주택 취득 제한은 빠졌습니다(개정 전에 생긴 추징사유는 종전 규정).
+        감면은 신고할 때 신청해야 적용되고, 사후 요건을 어기면 추징됩니다. {ymd(FH_REV)} 시행 개정으로 추징 사유는 <strong>취득일부터 {FH.clawbackYears}년 안에 팔거나 증여하거나 임대 등 다른 용도로 쓰는 경우</strong> 하나로 정리됐고,
+        이때 감면세액을 이자상당액과 함께 다시 냅니다(§36의3④·§178②). {FH_REV_PREV_YEAR}년까지 있던 전입·상시 거주 기간과 추가 주택 취득 제한은 빠졌습니다(개정 전에 생긴 추징사유는 종전 규정).
         부모 주택 때문에 중과가 배제된 취득이라면 추징될 때 중과세율로 다시 계산될 수 있습니다(조세심판원 조심2022지1179). 위 조정대상지역 {eok(5 * E)}원 예시라면
         이미 낸 {won(FAM2_FIRST.after.total)}과 중과 합계 {won(FAM2_ADJ.total)}의 차액 {won(FAM2_ADJ.total - FAM2_FIRST.after.total)}에 이자상당액까지 더해질 수 있습니다.
       </p>
@@ -414,7 +421,7 @@ export default function AcquisitionTaxPage() {
 
       <h2 className="g-h2">이 계산기가 판단하지 않는 예외</h2>
       <ul className="g-list">
-        <li><strong>국민주택규모</strong> — 농어촌특별세 비과세 기준 {NATIONAL_HOUSING_AREA_M2}㎡는 수도권·도시지역 기준이며, 수도권 밖 읍·면 지역은 100㎡까지 비과세될 수 있습니다. 해당하면 &lsquo;{NATIONAL_HOUSING_AREA_M2}㎡ 초과&rsquo;를 끄고 계산하세요.</li>
+        <li><strong>국민주택규모</strong> — 농어촌특별세 비과세 기준 {NATIONAL_HOUSING_AREA_M2}㎡는 수도권·도시지역 기준이며, 수도권 밖 읍·면 지역은 {NATIONAL_HOUSING_AREA_M2_TOWN}㎡까지 비과세될 수 있습니다. 해당하면 &lsquo;{NATIONAL_HOUSING_AREA_M2}㎡ 초과&rsquo;를 끄고 계산하세요.</li>
         <li><strong>고급주택·사치성 재산</strong>(지방세법 §13⑤)과 <strong>법인의 과밀억제권역 안 취득·신증축</strong>(§13①·②) 중과는 반영하지 않습니다.</li>
         <li><strong>농지 감면</strong> — 2년 이상 자경한 농민의 농지 취득 등 지방세특례제한법상 농지 감면은 반영하지 않습니다.</li>
         <li><strong>다른 주택 감면</strong> — 출산·양육 주택 감면(지방세특례제한법 §36의5) 등 생애최초 외 감면은 계산하지 않습니다.</li>

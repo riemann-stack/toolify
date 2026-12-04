@@ -7,6 +7,7 @@
 import { progressiveTax } from '@/lib/krIncomeTax'
 import {
   CG_BASIC_DEDUCTION, CG_LOCAL_TAX_RATE, CG_SHORT_UNDER1_RATE, CG_SHORT_UNDER2_RATE, CG_PRESALE_RATE, CG_HIGH_PRICE_THRESHOLD,
+  CG_SHORT_TERM_YEARS, CG_ONE_HOUSE_MIN_HOLD_YEARS, LTSD_MIN_HOLD_YEARS, LTSD_TABLE2_MIN_LIVE_YEARS, LTSD_TABLE2_MAX_RATE,
   cgBasicDeductionAt, ltsdTable1Rate, ltsdTable2HoldRate, ltsdTable2LiveRate,
 } from '@/lib/krCapitalGainsTax'
 
@@ -59,7 +60,7 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
   let taxFree = false
   let taxableGain = totalGain
   let highPriceApportioned = false
-  const eligibleNonTax = !isPresale && input.oneHouse && input.holdYears >= 2 && input.liveReqMet
+  const eligibleNonTax = !isPresale && input.oneHouse && input.holdYears >= CG_ONE_HOUSE_MIN_HOLD_YEARS && input.liveReqMet
   if (eligibleNonTax) {
     if (A <= CG_HIGH_PRICE_THRESHOLD) {
       taxFree = true
@@ -73,11 +74,11 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
   // 2) 장기보유특별공제 (분양권 미적용)
   let ltsdTable: 1 | 2 | 0 = 0
   let ltsdRate = 0
-  if (!isPresale && input.holdYears >= 3 && taxableGain > 0) {
-    const useTable2 = input.oneHouse && input.liveReqMet && input.liveYears >= 2
+  if (!isPresale && input.holdYears >= LTSD_MIN_HOLD_YEARS && taxableGain > 0) {
+    const useTable2 = input.oneHouse && input.liveReqMet && input.liveYears >= LTSD_TABLE2_MIN_LIVE_YEARS
     if (useTable2) {
       ltsdTable = 2
-      ltsdRate = Math.min(0.80, ltsdTable2HoldRate(input.holdYears) + ltsdTable2LiveRate(input.liveYears))
+      ltsdRate = Math.min(LTSD_TABLE2_MAX_RATE, ltsdTable2HoldRate(input.holdYears) + ltsdTable2LiveRate(input.liveYears))
     } else {
       ltsdTable = 1
       ltsdRate = ltsdTable1Rate(input.holdYears)
@@ -98,7 +99,7 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
   let shortTerm: 'under1' | 'under2' | 'presale' | null = null
   let appliedRate = 0
   let computedTax = 0
-  if (input.holdYears < 1) {
+  if (input.holdYears < CG_SHORT_TERM_YEARS.under1) {
     shortTerm = 'under1'
     appliedRate = CG_SHORT_UNDER1_RATE
     computedTax = Math.round(taxBase * CG_SHORT_UNDER1_RATE)
@@ -106,7 +107,7 @@ export function calcCapitalGains(input: CapitalGainsInput): CapitalGainsResult {
     shortTerm = 'presale'
     appliedRate = CG_PRESALE_RATE
     computedTax = Math.round(taxBase * CG_PRESALE_RATE)
-  } else if (input.holdYears < 2) {
+  } else if (input.holdYears < CG_SHORT_TERM_YEARS.under2) {
     shortTerm = 'under2'
     appliedRate = CG_SHORT_UNDER2_RATE
     computedTax = Math.round(taxBase * CG_SHORT_UNDER2_RATE)

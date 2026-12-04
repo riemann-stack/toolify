@@ -10,7 +10,11 @@ import {
   INDUSTRIES, PROGRESSIVE_BRACKETS, getIndustry, effectiveRates, simpleExcessRate,
   calculate, buildScenarios, simulateDeduction, recommendSavings,
   yellowUmbrellaLimit, fmtKRW, fmtKRWPrecise, WITHHOLDING_TOTAL_RATE, floorWon,
+  pctText, pensionCreditPct, PENSION_CREDIT_TOTAL, PERSONAL_DEDUCTION_MAN, PENSION_LIMIT_MAN, STANDARD_CREDIT_MAN,
+  EXCESS_THRESHOLD_MAN, DEPENDENT_INCOME_LIMIT_MAN, LOCAL_TAX_PCT, BOOK_REQ_BASE_FRACTION,
 } from './freelanceTaxUtils'
+import { BRACKETS_2026, FILING_PENALTY } from '@/lib/krIncomeTax'
+import { PENSION_SAVINGS_LIMIT } from '@/lib/krYearEndTax'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 
@@ -277,7 +281,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           </summary>
           <div className="ui-optsBody">
             <p className={styles.note}>
-              {industry.desc} · 업종코드 <strong>{industry.code}</strong> · 단순경비율 <strong>{industry.simpleRate}%</strong>(4,000만원 초과분 {simpleExcessRate(industry.simpleRate)}%) · 기준경비율 <strong>{industry.baseRate}%</strong> · 단순경비율 한도 <strong>{fmtKRW(result.appliedSimpleLimit)}</strong>
+              {industry.desc} · 업종코드 <strong>{industry.code}</strong> · 단순경비율 <strong>{industry.simpleRate}%</strong>({EXCESS_THRESHOLD_MAN}원 초과분 {simpleExcessRate(industry.simpleRate)}%) · 기준경비율 <strong>{industry.baseRate}%</strong> · 단순경비율 한도 <strong>{fmtKRW(result.appliedSimpleLimit)}</strong>
               {inputs.isNewBusiness ? ' (신규·복식부기 기준)' : ' (계속·직전연도 기준)'}
             </p>
             <label className={styles.checkLabel} style={{ marginTop: 10 }}>
@@ -297,7 +301,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
                 <RateInput id="ft-custom-base" label="기준경비율" value={inputs.customBaseRate} onChange={(v) => update('customBaseRate', v)} />
                 <p className={styles.note}>
                   {rates.custom
-                    ? `직접 입력한 경비율로 계산 중 (4,000만원 초과분 초과율 ${rates.excessRate}%)`
+                    ? `직접 입력한 경비율로 계산 중 (${EXCESS_THRESHOLD_MAN}원 초과분 초과율 ${rates.excessRate}%)`
                     : '두 칸을 모두 입력하면 직접 입력값으로 계산합니다. 그 전까지는 위 업종의 경비율을 씁니다.'}
                 </p>
               </div>
@@ -384,7 +388,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           <span className="ui-optsL">소득·세액공제</span>
           <span className="ui-optsV">
             {dedParts.length > 0 ? <b>{dedParts.join(' · ')}</b> : '본인 기본공제만'}
-            {inputs.useStandard ? ' · 표준세액공제 7만원' : ''}
+            {inputs.useStandard ? ` · 표준세액공제 ${STANDARD_CREDIT_MAN}원` : ''}
           </span>
           <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
         </summary>
@@ -394,7 +398,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           <div className={styles.checkRow}>
             <label className={styles.checkLabel}>
               <input type="checkbox" checked={inputs.spouseExempt} onChange={(e) => update('spouseExempt', e.target.checked)} />
-              <span>배우자 공제<small className={styles.checkSub}>연소득 100만원 이하</small></span>
+              <span>배우자 공제<small className={styles.checkSub}>{`연소득 ${DEPENDENT_INCOME_LIMIT_MAN}원 이하`}</small></span>
             </label>
           </div>
 
@@ -440,7 +444,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
           <p className={styles.gapTitle} style={{ marginTop: 14 }}>세액공제 <span className={styles.labelSub}>(연간)</span></p>
 
           <div className={styles.numberRow}>
-            <label htmlFor="freelance-tax-saving">연금저축 납입액<small className={styles.rowSub}>한도 600만</small></label>
+            <label htmlFor="freelance-tax-saving">연금저축 납입액<small className={styles.rowSub}>{`한도 ${PENSION_LIMIT_MAN}`}</small></label>
             <input id="freelance-tax-saving"
               type="text"
               inputMode="numeric"
@@ -472,7 +476,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
 
           <label className={styles.checkLabel} style={{ marginTop: 8 }}>
             <input type="checkbox" checked={inputs.useStandard} onChange={(e) => update('useStandard', e.target.checked)} />
-            <span>표준세액공제 7만원 적용</span>
+            <span>{`표준세액공제 ${STANDARD_CREDIT_MAN}원 적용`}</span>
           </label>
         </div>
       </details>
@@ -543,12 +547,12 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
 
         {!result.canUseSimple && inputs.expenseMode === 'simple' && (
           <p className={styles.warn}>
-            단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? '(복식부기의무자는 기준경비율의 1/2)' : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
+            단순경비율 한도({fmtKRW(result.appliedSimpleLimit)}, {inputs.isNewBusiness ? '신규 기준' : '계속사업자 직전연도 기준'}) 이상 — 기준경비율 추계 적용{result.isComplexBookRequired ? `(복식부기의무자는 기준경비율의 ${BOOK_REQ_BASE_FRACTION})` : ''}. 본 도구는 주요경비(매입·임차·인건비) 증빙 미반영·배율 비교한도 기준이라, 증빙이 많으면 장부 작성이 유리할 수 있습니다.
           </p>
         )}
         {result.isComplexBookRequired && (
           <p className={styles.warn}>
-            매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 20%.
+            매출 {fmtKRW(result.bookThreshold)} 이상 — <strong>복식부기 의무 대상</strong>. 미작성 시 무기장 가산세 {pctText(FILING_PENALTY.noBookkeeping)}.
           </p>
         )}
 
@@ -562,7 +566,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
             ['산출세액',             fmtKRWPrecise(result.computedTax),                       ''],
             ['세액공제',             `- ${fmtKRWPrecise(result.taxCredit)}`,                  'minus'],
             ['= 결정세액 (소득세)',   fmtKRWPrecise(result.finalTax),                          'sum'],
-            ['+ 지방소득세 (10%)',    fmtKRWPrecise(result.localTax),                          ''],
+            [`+ 지방소득세 (${LOCAL_TAX_PCT})`,    fmtKRWPrecise(result.localTax),                          ''],
             ['총 부담세액',          fmtKRWPrecise(result.totalTax),                          'total'],
             ['원천징수 (이미 낸 세금)', `- ${fmtKRWPrecise(inputs.withholdingMode === 'manual' ? inputs.prevYearWithholding : floorWon(inputs.revenue * WITHHOLDING_TOTAL_RATE))}`, 'minus'],
           ].map(([label, value, kind], i) => (
@@ -618,10 +622,10 @@ function CompareTab({ base, scenarios }: { base: CalcResult; scenarios: Scenario
 
       <div className={styles.compareSummary}>
         <p>
-          <strong>해석 가이드:</strong> 노란우산은 <em>소득공제</em> (한계세율만큼 절세), 연금저축은 <em>세액공제</em> (16.5% 또는 13.2% 정액).
-          {base.appliedBracket.rate >= 0.24
-            ? ' 한계세율이 24% 이상이면 노란우산이 연금저축보다 효율적인 경우가 많습니다.'
-            : ' 한계세율이 15% 이하면 연금저축의 정률 세액공제가 유리할 수 있습니다.'}
+          <strong>해석 가이드:</strong> 노란우산은 <em>소득공제</em> (한계세율만큼 절세), 연금저축은 <em>세액공제</em> ({pctText(PENSION_CREDIT_TOTAL.high)} 또는 {pctText(PENSION_CREDIT_TOTAL.low)} 정액).
+          {base.appliedBracket.rate >= BRACKETS_2026[2].rate
+            ? ` 한계세율이 ${pctText(BRACKETS_2026[2].rate)} 이상이면 노란우산이 연금저축보다 효율적인 경우가 많습니다.`
+            : ` 한계세율이 ${pctText(BRACKETS_2026[1].rate)} 이하면 연금저축의 정률 세액공제가 유리할 수 있습니다.`}
         </p>
       </div>
     </div>
@@ -651,7 +655,7 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
     <div className={styles.panel}>
       {/* 누진세율 막대그래프 */}
       <section>
-        <label className={styles.label}>종합소득세 누진세율 8단계 <span className={styles.labelSub}>(현재 위치 강조)</span></label>
+        <label className={styles.label}>종합소득세 누진세율 {BRACKETS_2026.length}단계 <span className={styles.labelSub}>(현재 위치 강조)</span></label>
         <div className={styles.bracketChart}>
           {PROGRESSIVE_BRACKETS.map((b) => {
             const isCurrent = b.min < result.taxableBase && result.taxableBase <= b.max
@@ -683,7 +687,7 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
             <strong>{fmtKRW(yellowSim)}</strong>
           </div>
           <input
-            type="range" min={0} max={6_000_000} step={100_000}
+            type="range" min={0} max={yellowUmbrellaLimit(0)} step={100_000}
             value={yellowSim}
             onChange={(e) => setYellowSim(+e.target.value)}
             className={styles.slider}
@@ -702,7 +706,7 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
             <strong>{fmtKRW(pensionSim)}</strong>
           </div>
           <input
-            type="range" min={0} max={6_000_000} step={100_000}
+            type="range" min={0} max={PENSION_SAVINGS_LIMIT} step={100_000}
             value={pensionSim}
             onChange={(e) => setPensionSim(+e.target.value)}
             className={styles.slider}
@@ -711,7 +715,7 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
           />
           <p className={styles.simResult}>
             절세 효과: <strong className={styles.simSaving}>+{fmtKRW(pensionResult.refund - result.refund)}</strong>
-            <span className={styles.simNote}>{result.businessIncome <= 45_000_000 ? '16.5%' : '13.2%'} 세액공제 · 한도 600만</span>
+            <span className={styles.simNote}>{`${pensionCreditPct(result.businessIncome)} 세액공제 · 한도 ${PENSION_LIMIT_MAN}`}</span>
           </p>
         </div>
 
@@ -730,7 +734,7 @@ function OptimizeTab({ inputs, result }: { inputs: CalcInputs; result: CalcResul
           />
           <p className={styles.simResult}>
             절세 효과: <strong className={styles.simSaving}>+{fmtKRW(depResult.refund - result.refund)}</strong>
-            <span className={styles.simNote}>1명당 150만 소득공제</span>
+            <span className={styles.simNote}>{`1명당 ${PERSONAL_DEDUCTION_MAN} 소득공제`}</span>
           </p>
         </div>
       </section>

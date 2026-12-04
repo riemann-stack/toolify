@@ -543,7 +543,7 @@ export default function AnnualLeaveClient() {
 
       {ready && r.ok && !r.applicable && (
         <Callout tone="warn" title={`상시 ${LEAVE_MIN_WORKERS}명 미만 사업장은 법정 연차가 없습니다`}>
-          근로기준법 §11②와 시행령 §7 [별표 1]은 상시 4명 이하 사업장에 적용할 조항을 따로 정하는데, 연차 유급휴가(§60)는 여기에 없습니다. 다만 근로계약서·취업규칙에 연차를 주기로 정했다면 그 약정에 따라야 합니다. 약정이 있다면 체크를 켜고 계산해 보세요.
+          근로기준법 §11②와 시행령 §7 [별표 1]은 상시 {LEAVE_MIN_WORKERS - 1}명 이하 사업장에 적용할 조항을 따로 정하는데, 연차 유급휴가(§60)는 여기에 없습니다. 다만 근로계약서·취업규칙에 연차를 주기로 정했다면 그 약정에 따라야 합니다. 약정이 있다면 체크를 켜고 계산해 보세요.
         </Callout>
       )}
 
@@ -565,7 +565,7 @@ export default function AnnualLeaveClient() {
 
       {ready && r.ok && r.applicable && r.lowApplied && (
         <Callout tone="note" title={`출근율 ${ANNUAL_LEAVE.attendanceMinPct}% 미만 반영`}>
-          최근 연 단위 연차를 {r.grants.some(g => g.kind === 'lowAttendance') ? `개근한 달 수(${parseInt(lowMonths, 10) || 0}일)로` : '비례 연차 0일로'} 바꿔 계산했습니다. 업무상 부상·질병 휴업, 출산전후휴가, 육아휴직 기간 등은 결근이 아니라 <strong>출근한 것으로 봅니다</strong>(§60⑥) — 이런 기간 때문에 80% 아래로 떨어졌다면 체크를 다시 켜세요. 회계연도 기준과 입사일 기준 비교는 해마다 출근율을 따로 따져야 해서 생략했습니다.
+          최근 연 단위 연차를 {r.grants.some(g => g.kind === 'lowAttendance') ? `개근한 달 수(${parseInt(lowMonths, 10) || 0}일)로` : '비례 연차 0일로'} 바꿔 계산했습니다. 업무상 부상·질병 휴업, 출산전후휴가, 육아휴직 기간 등은 결근이 아니라 <strong>출근한 것으로 봅니다</strong>(§60⑥) — 이런 기간 때문에 {ANNUAL_LEAVE.attendanceMinPct}% 아래로 떨어졌다면 체크를 다시 켜세요. 회계연도 기준과 입사일 기준 비교는 해마다 출근율을 따로 따져야 해서 생략했습니다.
         </Callout>
       )}
 

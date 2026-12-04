@@ -4,7 +4,10 @@
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import { useMemo, useState } from 'react'
-import { calcHouseAcquisitionTax, calcNonHouseAcquisitionTax } from '@/lib/krAcquisitionTax'
+import {
+  calcHouseAcquisitionTax, calcNonHouseAcquisitionTax,
+  HOUSE_SURCHARGE_PCT, NATIONAL_HOUSING_AREA_M2, LOW_VALUE_HOUSE_MAX_STD_VALUE,
+} from '@/lib/krAcquisitionTax'
 import { calcBrokerageFee, ppmToPct, OFFICETEL_FEE, OTHER_PROPERTY_FEE, type BrokerageProperty } from '@/lib/krBrokerageFee'
 import styles from './real-estate.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -563,8 +566,8 @@ export default function RealEstateClient() {
                 <div className={styles.inlineGroup} role="group" aria-label="전용면적">
                   <span className={styles.inlineLabel} aria-hidden="true">전용면적</span>
                   {[
-                    { v: false, label: '85㎡ 이하' },
-                    { v: true,  label: '85㎡ 초과' },
+                    { v: false, label: `${NATIONAL_HOUSING_AREA_M2}㎡ 이하` },
+                    { v: true,  label: `${NATIONAL_HOUSING_AREA_M2}㎡ 초과` },
                   ].map(o => (
                     <button
                       key={o.label}
@@ -587,7 +590,7 @@ export default function RealEstateClient() {
                       onChange={e => setLowValueHouse(e.target.checked)}
                     />
                     <label htmlFor="re-low-value-house">
-                      시가표준액(공시가격) 1억원 이하 주택 (비수도권은 2억원 이하, 정비구역 외) → 중과 대신 표준세율
+                      시가표준액(공시가격) {LOW_VALUE_HOUSE_MAX_STD_VALUE.capital / 100_000_000}억원 이하 주택 (비수도권은 {LOW_VALUE_HOUSE_MAX_STD_VALUE.nonCapital / 100_000_000}억원 이하, 정비구역 외) → 중과 대신 표준세율
                     </label>
                   </div>
                 )}
@@ -601,7 +604,7 @@ export default function RealEstateClient() {
                       onChange={e => setTempTwoHomes(e.target.checked)}
                     />
                     <label htmlFor="re-temp-two-homes">
-                      일시적 2주택 (종전 주택을 처분기한 내 매도 예정 → 8% 중과 대신 표준세율)
+                      일시적 2주택 (종전 주택을 처분기한 내 매도 예정 → {HOUSE_SURCHARGE_PCT.two}% 중과 대신 표준세율)
                     </label>
                   </div>
                 )}

@@ -16,8 +16,12 @@ import {
   calcThreeMonthTotal, calcAverageWageDaily, calcOrdinaryWageDaily,
   calcSeverance, calcSeveranceTax, checkEligibility,
   fmt, fmtMan, fmtDate,
+  BONUS_SHARE_TEXT, DC_SHARE_TEXT, LOCAL_TAX_PCT,
 } from './severanceUtils'
 import ResultBand from '@/components/ResultBand'
+import { AVG_WAGE_MONTHS, RETIREMENT_PAY } from '@/lib/krLabor'
+import { MONTHLY_WORK_HOURS } from '@/lib/krInsuranceRates'
+import { RETIREMENT_ANNUALIZE_MONTHS } from '@/lib/krIncomeTax'
 import { commaDisplay, stripComma } from '@/lib/numInput'
 
 type Tab = 'calc' | 'compare' | 'sim' | 'total'
@@ -155,7 +159,7 @@ export default function SeveranceClient() {
       const newEnd = addDays(endDate, off)
       const days = daysBetween(startDate, newEnd)
       /* 주 15시간 미만이면 일수와 무관하게 법정 퇴직금 0 · 1년 요건은 달력 기준(윤일 포함 구간은 366일) */
-      if (weekHrs < 15 || !hasServedYears(startDate, newEnd, 1) || days > 365 * 50) {
+      if (weekHrs < RETIREMENT_PAY.minWeeklyHours || !hasServedYears(startDate, newEnd, RETIREMENT_PAY.minServiceYears) || days > 365 * 50) {
         points.push({ offset: off, days, severance: 0 })
         continue
       }
@@ -281,7 +285,7 @@ export default function SeveranceClient() {
         {datesValid && tab === 'calc' && (
           <>
             <div className={s.sec}>
-              <span className={s.cardLabel}>퇴사 직전 3개월 급여 (만원)</span>
+              <span className={s.cardLabel}>퇴사 직전 {AVG_WAGE_MONTHS}개월 급여 (만원)</span>
               <div className={s.monthTable}>
                 <span className={s.mtHead} aria-hidden="true" />
                 <span className={s.mtHead} aria-hidden="true">기본급</span>
@@ -324,7 +328,7 @@ export default function SeveranceClient() {
                   <input id="severance-f6" type="text" inputMode="decimal" className={s.input} value={commaDisplay(unusedLeave)} onChange={(e) => setUnusedLeave(stripComma(e.target.value, true))} />
                 </div>
               </div>
-              <p className={s.helpLine}>상여금·연차수당은 × 3/12 만큼 평균임금에 반영</p>
+              <p className={s.helpLine}>상여금·연차수당은 × {BONUS_SHARE_TEXT} 만큼 평균임금에 반영</p>
             </div>
           </>
         )}
@@ -422,7 +426,7 @@ export default function SeveranceClient() {
           <strong>법정 퇴직금 발생 X</strong>
           <p>
             {eligibility.reasons.map((r, i) => <span key={i}>{r}<br /></span>)}
-            계속근로기간 1년 이상 + 주 15시간 이상이어야 법정 퇴직금 발생 (근로자퇴직급여 보장법 §4).
+            계속근로기간 {RETIREMENT_PAY.minServiceYears}년 이상 + 주 {RETIREMENT_PAY.minWeeklyHours}시간 이상이어야 법정 퇴직금 발생 (근로자퇴직급여 보장법 §4).
           </p>
         </div>
       )}
@@ -455,7 +459,7 @@ export default function SeveranceClient() {
                 </p>
               ) : (
                 <p className={s.heroSub}>
-                  법정 퇴직금 발생 요건 미충족 (1년 이상 + 주 15시간 이상)
+                  법정 퇴직금 발생 요건 미충족 ({RETIREMENT_PAY.minServiceYears}년 이상 + 주 {RETIREMENT_PAY.minWeeklyHours}시간 이상)
                   <br />
                   <span style={{ color: 'var(--muted)' }}>참고 — 요건 충족 시라면 약 {fmtMan(severanceMan)}</span>
                 </p>
@@ -478,11 +482,11 @@ export default function SeveranceClient() {
                   <tr><td>1일 평균임금</td><td className={s.cellMono}>{fmt(dailyAvgWage * 10000, 0)}원</td></tr>
                   <tr><td>1일 통상임금</td><td className={s.cellMono}>{fmt(dailyOrdWage * 10000, 0)}원</td></tr>
                   <tr><td>적용</td><td className={`${s.cellMono} ${s.cellAccent}`}>{appliedReason} ({fmt(dailyAppliedWage * 10000, 0)}원)</td></tr>
-                  <tr><td>3개월 임금 총액</td><td className={s.cellMono}>{fmtMan(totals.total)}</td></tr>
+                  <tr><td>{AVG_WAGE_MONTHS}개월 임금 총액</td><td className={s.cellMono}>{fmtMan(totals.total)}</td></tr>
                   <tr><td>┗ 기본급+수당</td><td className={s.cellMono}>{fmtMan(totals.baseTotal + totals.allowanceTotal)}</td></tr>
-                  <tr><td>┗ 상여금 (×3/12)</td><td className={s.cellMono}>{fmtMan(totals.bonusPortion)}</td></tr>
-                  <tr><td>┗ 연차수당 (×3/12)</td><td className={s.cellMono}>{fmtMan(totals.leavePortion)}</td></tr>
-                  <tr><td>3개월 총일수</td><td className={s.cellMono}>{period.days}일</td></tr>
+                  <tr><td>┗ 상여금 (×{BONUS_SHARE_TEXT})</td><td className={s.cellMono}>{fmtMan(totals.bonusPortion)}</td></tr>
+                  <tr><td>┗ 연차수당 (×{BONUS_SHARE_TEXT})</td><td className={s.cellMono}>{fmtMan(totals.leavePortion)}</td></tr>
+                  <tr><td>{AVG_WAGE_MONTHS}개월 총일수</td><td className={s.cellMono}>{period.days}일</td></tr>
                 </tbody>
               </table>
             </div>
@@ -492,11 +496,11 @@ export default function SeveranceClient() {
             </div>
             {/* 입력 칸 사이에 있던 산정 방법 설명 — 결과 뒤로 */}
             <p className={s.helpText}>
-              퇴직금 계산은 퇴사 전 3개월의 임금 총액을 총일수로 나눈 1일 평균임금이 기준입니다.
+              퇴직금 계산은 퇴사 전 {AVG_WAGE_MONTHS}개월의 임금 총액을 총일수로 나눈 1일 평균임금이 기준입니다.
               월마다 89~92일로 다르니 자동 계산이 안전.
-              퇴사 직전 3개월의 월 급여를 각각 입력하세요 (월급제는 월 급여 그대로).
-              평균임금 = (3개월 급여 합 + 상여·연차 환산) ÷ 산정기간 {period.days}일.
-              산정기간이 달력상 4개월에 걸쳐도 3개월치 급여로 계산합니다.
+              퇴사 직전 {AVG_WAGE_MONTHS}개월의 월 급여를 각각 입력하세요 (월급제는 월 급여 그대로).
+              평균임금 = ({AVG_WAGE_MONTHS}개월 급여 합 + 상여·연차 환산) ÷ 산정기간 {period.days}일.
+              산정기간이 달력상 {AVG_WAGE_MONTHS + 1}개월에 걸쳐도 {AVG_WAGE_MONTHS}개월치 급여로 계산합니다.
             </p>
           </div>
 
@@ -513,15 +517,15 @@ export default function SeveranceClient() {
                   <tr><td>과세표준</td><td className={s.cellMono}>{fmtMan(tax.taxBase)}</td></tr>
                   <tr><td>산출세액</td><td className={s.cellMono}>{fmtMan(tax.rawTax)}</td></tr>
                   <tr><td>퇴직소득세</td><td className={s.cellMono}>{fmtMan(tax.incomeTax)}</td></tr>
-                  <tr><td>지방소득세 (10%)</td><td className={s.cellMono}>{fmtMan(tax.localTax)}</td></tr>
+                  <tr><td>지방소득세 ({LOCAL_TAX_PCT}%)</td><td className={s.cellMono}>{fmtMan(tax.localTax)}</td></tr>
                   <tr><td>총 세금</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmtMan(tax.totalTax)}</td></tr>
                   <tr><td>실수령액</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmtMan(tax.netSeverance)}</td></tr>
                 </tbody>
               </table>
             </div>
             <p className={s.helpText}>
-              ※ 환산급여 = (퇴직금 − 근속연수공제) × 12 / 근속연수<br />
-              ※ 퇴직소득세 = 산출세액 × 근속연수 / 12<br />
+              ※ 환산급여 = (퇴직금 − 근속연수공제) × {RETIREMENT_ANNUALIZE_MONTHS} / 근속연수<br />
+              ※ 퇴직소득세 = 산출세액 × 근속연수 / {RETIREMENT_ANNUALIZE_MONTHS}<br />
               ※ 본 계산은 일반 사례 기준이며, 외국인·중간정산 이력 등은 별도 적용
             </p>
           </div>
@@ -554,12 +558,12 @@ export default function SeveranceClient() {
               <p className={s.compareTitle}>평균임금</p>
               <p className={s.compareValue}>{fmt(dailyAvgWage * 10000, 0)} 원/일</p>
               <p className={s.compareDesc}>
-                3개월 임금 총액({fmtMan(totals.total)}) ÷ 총일수({period.days}일)
+                {AVG_WAGE_MONTHS}개월 임금 총액({fmtMan(totals.total)}) ÷ 총일수({period.days}일)
               </p>
               <ul className={s.compareList}>
                 <li>기본급 + 고정수당</li>
-                <li>+ 상여금 ×3/12</li>
-                <li>+ 연차수당 ×3/12</li>
+                <li>+ 상여금 ×{BONUS_SHARE_TEXT}</li>
+                <li>+ 연차수당 ×{BONUS_SHARE_TEXT}</li>
               </ul>
             </div>
 
@@ -568,7 +572,7 @@ export default function SeveranceClient() {
               <p className={s.compareTitle}>통상임금</p>
               <p className={s.compareValue}>{fmt(dailyOrdWage * 10000, 0)} 원/일</p>
               <p className={s.compareDesc}>
-                월 통상임금({monthlyOrdinary}만원) ÷ 209시간 × {dailyHrs}시간
+                월 통상임금({monthlyOrdinary}만원) ÷ {MONTHLY_WORK_HOURS}시간 × {dailyHrs}시간
               </p>
               <ul className={s.compareList}>
                 <li>기본급 + 고정수당</li>
@@ -654,8 +658,8 @@ export default function SeveranceClient() {
           <div className={s.warnCard}>
             <strong>퇴사일 결정 팁</strong>
             <p>
-              • <strong>유일한 절벽은 1년</strong>: 1년 미만이면 0원, 1년을 채우는 순간 약 1개월치 발생<br />
-              • 1년 이후엔 <strong>하루하루 근속일수에 비례</strong>해 꾸준히 증가 (2·3·5년에 특별한 점프 없음 — 마일스톤은 참고용 시점)<br />
+              • <strong>유일한 절벽은 {RETIREMENT_PAY.minServiceYears}년</strong>: {RETIREMENT_PAY.minServiceYears}년 미만이면 0원, {RETIREMENT_PAY.minServiceYears}년을 채우는 순간 약 1개월치 발생<br />
+              • {RETIREMENT_PAY.minServiceYears}년 이후엔 <strong>하루하루 근속일수에 비례</strong>해 꾸준히 증가 (2·3·5년에 특별한 점프 없음 — 마일스톤은 참고용 시점)<br />
               • 단, <strong>호봉·연차 인상으로 평균임금이 바뀌면</strong> 퇴직금도 함께 변동<br />
               • 회사 내부 규정·연차사용·인수인계 등도 함께 고려
             </p>
@@ -670,7 +674,7 @@ export default function SeveranceClient() {
             <div className={s.warnCardStrong}>
               <strong>DC형은 별도 계산 필요</strong>
               <p>
-                DC형 퇴직연금은 <strong>회사가 매년 임금총액의 1/12 이상을 적립</strong>하고
+                DC형 퇴직연금은 <strong>회사가 매년 임금총액의 {DC_SHARE_TEXT} 이상을 적립</strong>하고
                 근로자 운용에 따라 결과가 달라집니다.<br />
                 법정 퇴직금 계산과 다를 수 있으니 <strong>회사·금융사 IRP 계좌</strong>에서 정확히 확인하세요.<br />
                 본 도구의 표시값은 일반 퇴직금 기준이며 DC형 추정과 다릅니다.
@@ -727,10 +731,10 @@ export default function SeveranceClient() {
             <p>
               ✓ <strong>미사용 연차</strong>를 모두 사용·정산 받기<br />
               ✓ 마지막 월급 정확 계산 (일할 계산 X / O 회사 규정 확인)<br />
-              ✓ 퇴직금 14일 내 지급 의무 (지연 시 지연이자 발생)<br />
+              ✓ 퇴직금 {RETIREMENT_PAY.payWithinDays}일 내 지급 의무 (지연 시 지연이자 발생)<br />
               ✓ 4대보험 상실 신고 → 다음 직장 또는 지역가입 전환<br />
               ✓ 퇴직소득세 원천징수 영수증 보관 (연말정산 시)<br />
-              ✓ 300만원 초과 퇴직급여는 IRP 계좌 의무 이전(55세 미만) — 사전 개설
+              ✓ 300만원 초과 퇴직급여는 IRP 계좌 의무 이전({RETIREMENT_PAY.irpExemptAge}세 미만) — 사전 개설
             </p>
           </div>
         </>

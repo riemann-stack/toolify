@@ -7,6 +7,20 @@ import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolPage from '@/components/ToolPage'
+import { KOREA_BROKER_FEES, KR_TRANSACTION_TAX_RATE, KR_TX_TAX_PCT, US_CGT_PCT, US_CGT_DEDUCTION_MAN, US_DIVIDEND_PCT } from './stockUtils'
+import { FOREIGN_STOCK_CGT_TOTAL_RATE, STOCK_CGT_BASIC_DEDUCTION } from '@/lib/krSecuritiesTax'
+
+/** 매매 1회 비용(%) — 매수·매도 수수료 + 거래세(lib), 소수 셋째 자리 (0.015 → 0.23) */
+const roundTripPct = (feePct: number) => +(feePct * 2 + KR_TRANSACTION_TAX_RATE * 100).toFixed(3)
+/** 증권사 수수료 표 — 계산기 증권사 목록(직접 입력 제외)과 lib 거래세에서 */
+const FEE_TABLE_ROWS = KOREA_BROKER_FEES.filter(b => b.id !== 'custom').map(b => [
+  b.id === 'free' ? `${b.name} (이벤트)` : b.name,
+  `${b.rate}%`,
+  b.rate === 0 ? `${KR_TX_TAX_PCT}% (거래세만)` : `${roundTripPct(b.rate)}%`,
+])
+/** 해외주식 양도세 예시 — 차익 1,000만원 */
+const US_EX_GAIN = 10_000_000
+const US_EX_TAX_MAN = Math.round((US_EX_GAIN - STOCK_CGT_BASIC_DEDUCTION) * FOREIGN_STOCK_CGT_TOTAL_RATE) / 10_000
 
 export const metadata = buildMetadata({
   path: '/tools/finance/stock',
@@ -32,7 +46,7 @@ const FAQ_LD = [
               },
               {
                 q: '증권사 수수료가 손익분기점에 미치는 영향은?',
-                a: '수수료는 매수·매도 양쪽에 부과됩니다. 0.015% × 2 + 거래세 0.20% = 약 0.23%가 매매 1회 비용입니다. 단기 트레이딩에서는 무시할 수 없으며, 물타기처럼 추가 매수를 반복할수록 수수료 누적 비용이 본전 상승률을 높입니다. 본 도구의 증권사 선택(한국 8곳)으로 정확한 본전 가격을 확인하세요.',
+                a: `수수료는 매수·매도 양쪽에 부과됩니다. 0.015% × 2 + 거래세 ${KR_TX_TAX_PCT}% = 약 ${roundTripPct(0.015)}%가 매매 1회 비용입니다. 단기 트레이딩에서는 무시할 수 없으며, 물타기처럼 추가 매수를 반복할수록 수수료 누적 비용이 본전 상승률을 높입니다. 본 도구의 증권사 선택(한국 8곳)으로 정확한 본전 가격을 확인하세요.`,
               },
               {
                 q: '물타기와 불타기의 차이는 무엇인가요?',
@@ -56,7 +70,7 @@ const FAQ_LD = [
               },
               {
                 q: '미국 주식 물타기 시 환율도 고려해야 하나요?',
-                a: '네, 매수 환율·현재 환율·양도세 모두 영향. 예: 매수 환율 1,300원에 $100 매수 (13만원), 현재 환율 1,400원에 $90 (12.6만원) → 달러 -10%지만 원화 -3% 손실. 본 도구의 「미국 주식」 토글은 매수·현재 환율을 반영한 원화 평가액·손익을 계산합니다. 다만 매도 시 양도세 22%(연 250만 공제)는 계산기에 미반영이므로 별도로 고려하세요.',
+                a: `네, 매수 환율·현재 환율·양도세 모두 영향. 예: 매수 환율 1,300원에 $100 매수 (13만원), 현재 환율 1,400원에 $90 (12.6만원) → 달러 -10%지만 원화 -3% 손실. 본 도구의 「미국 주식」 토글은 매수·현재 환율을 반영한 원화 평가액·손익을 계산합니다. 다만 매도 시 양도세 ${US_CGT_PCT}%(연 ${US_CGT_DEDUCTION_MAN}만 공제)는 계산기에 미반영이므로 별도로 고려하세요.`,
               },
               {
                 q: '한 종목에 자산을 얼마나 투자해도 될까요?',
@@ -109,7 +123,7 @@ export default function StockPage() {
 
       <UpdatedMeta
         date="2026년 7월"
-        basis="증권거래세율 0.20%(코스피·코스닥, 2026년 금투세 폐지로 환원) · 해외주식 양도소득세 22%(연 250만원 공제) · 증권사 표준 온라인 수수료 반영"
+        basis={`증권거래세율 ${KR_TX_TAX_PCT}%(코스피·코스닥, 2026년 금투세 폐지로 환원) · 해외주식 양도소득세 ${US_CGT_PCT}%(연 ${US_CGT_DEDUCTION_MAN}만원 공제) · 증권사 표준 온라인 수수료 반영`}
         sources={[
           { label: '국세청', href: 'https://www.nts.go.kr' },
           { label: '국가법령정보센터', href: 'https://www.law.go.kr/LSW/main.html' },
@@ -142,7 +156,7 @@ export default function StockPage() {
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(8,145,178,0.2)', borderRadius: 'var(--radius-m)', padding: '18px 20px' }}>
               <p style={{ fontSize: '13px', color: 'var(--cyan-600)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '10px' }}>본전 탈출 필요 상승률 (수수료·거래세 포함)</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--text)', lineHeight: 2, letterSpacing: '0.3px' }}>
-                본전 가격 = 새 평단가 ÷ (1 − 매수수수료 − 매도수수료 − 거래세 0.20%)<br />
+                본전 가격 = 새 평단가 ÷ (1 − 매수수수료 − 매도수수료 − 거래세 {KR_TX_TAX_PCT}%)<br />
                 필요 상승률 = (본전 가격 ÷ 현재가 − 1) × 100%
               </p>
             </div>
@@ -300,8 +314,8 @@ export default function StockPage() {
             본전 필요 상승률 — 수수료·거래세 포함 (미국 양도세는 참고)
           </h2>
           <p className="g-p">
-            진짜 본전은 <strong style={{ color: 'var(--text)' }}>매수 수수료 + 매도 수수료 + 거래세(코스피·코스닥 0.20%)</strong>를 모두 회수해야 합니다.
-미국 주식은 추가로 양도소득세 22%(연 250만 공제)도 고려해야 합니다 <span style={{ color: 'var(--muted)' }}>(계산기 미반영 — 별도 고려)</span>.
+            진짜 본전은 <strong style={{ color: 'var(--text)' }}>매수 수수료 + 매도 수수료 + 거래세(코스피·코스닥 {KR_TX_TAX_PCT}%)</strong>를 모두 회수해야 합니다.
+미국 주식은 추가로 양도소득세 {US_CGT_PCT}%(연 {US_CGT_DEDUCTION_MAN}만 공제)도 고려해야 합니다 <span style={{ color: 'var(--muted)' }}>(계산기 미반영 — 별도 고려)</span>.
           </p>
 
           <div className="tableScroll">
@@ -314,16 +328,7 @@ export default function StockPage() {
                 </tr>
               </thead>
               <tbody>
-                {[
-                  ['키움증권',     '0.015%', '0.23%'],
-                  ['삼성증권',     '0.014%', '0.228%'],
-                  ['미래에셋',     '0.014%', '0.228%'],
-                  ['KB증권',       '0.015%', '0.23%'],
-                  ['신한투자',     '0.015%', '0.23%'],
-                  ['네이버페이',   '0.0066%', '0.213%'],
-                  ['토스증권',     '0.015%', '0.23%'],
-                  ['평생 무료 (이벤트)', '0%',     '0.20% (거래세만)'],
-                ].map((row, i) => (
+                {FEE_TABLE_ROWS.map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 700 }}>{row[0]}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{row[1]}</td>
@@ -334,7 +339,7 @@ export default function StockPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: 8 }}>
-            ※ 수수료 표: 2026년 1월 조사 기준 표준 온라인 수수료. 실시간·MTS·HTS 채널별 다를 수 있습니다. 코스피·코스닥 거래세 0.20% (2026년 인상, 금투세 폐지로 환원).
+            ※ 수수료 표: 2026년 1월 조사 기준 표준 온라인 수수료. 실시간·MTS·HTS 채널별 다를 수 있습니다. 코스피·코스닥 거래세 {KR_TX_TAX_PCT}% (2026년 인상, 금투세 폐지로 환원).
           </p>
         </div>
 
@@ -387,16 +392,16 @@ export default function StockPage() {
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(234,88,12,0.20)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 6 }}>양도소득세 22% (연 250만 공제)</p>
+              <p style={{ fontSize: 13, color: 'var(--orange-600)', fontWeight: 700, marginBottom: 6 }}>양도소득세 {US_CGT_PCT}% (연 {US_CGT_DEDUCTION_MAN}만 공제)</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
-                해외주식 차익은 연 250만원 초과분에 대해 22% (지방세 포함) 양도소득세 부과.
-                예: 1,000만 원 차익 → (1,000 − 250) × 22% = 165만원 세금.
+                해외주식 차익은 연 {US_CGT_DEDUCTION_MAN}만원 초과분에 대해 {US_CGT_PCT}% (지방세 포함) 양도소득세 부과.
+                예: {(US_EX_GAIN / 10_000).toLocaleString('ko-KR')}만 원 차익 → ({(US_EX_GAIN / 10_000).toLocaleString('ko-KR')} − {US_CGT_DEDUCTION_MAN}) × {US_CGT_PCT}% = {US_EX_TAX_MAN.toLocaleString('ko-KR')}만원 세금.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid rgba(155,89,182,0.20)', borderRadius: 'var(--radius-m)', padding: '14px 18px' }}>
-              <p style={{ fontSize: 13, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>배당세 15% (미국 원천징수)</p>
+              <p style={{ fontSize: 13, color: 'var(--purple-600)', fontWeight: 700, marginBottom: 6 }}>배당세 {US_DIVIDEND_PCT}% (미국 원천징수)</p>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85 }}>
-                미국 주식 배당금은 미국에서 15% 원천징수 후 한국으로 송금됩니다 (한미 조세조약). 배당 재투자 시 세후 금액 기준.
+                미국 주식 배당금은 미국에서 {US_DIVIDEND_PCT}% 원천징수 후 한국으로 송금됩니다 (한미 조세조약). 배당 재투자 시 세후 금액 기준.
               </p>
             </div>
           </div>

@@ -20,6 +20,8 @@
    · 신발류(64류)는 소재와 관계없이 13%. FTA 협정세율·원산지는 반영하지 않음
    ────────────────────────────────────────────────────── */
 
+import { VAT_RATE } from './krVat'
+
 /* ─── 소액면세 한도 (USD) ─── */
 /** 일반 소액면세 한도 — 관세법 시행규칙 제45조 */
 export const DUTY_FREE_LIMIT_USD = 150
@@ -75,8 +77,9 @@ export const CUSTOMS_ITEM_DUTY_RATE_PCT = {
 export type CustomsItemId = keyof typeof CUSTOMS_ITEM_DUTY_RATE_PCT
 
 /* ─── 수입 내국세 ─── */
-/** 수입 부가가치세율 — 과세표준 = 과세가격 + 관세 + 개소세/주세 + 교육세 (도서 등 면세 제외) */
-export const IMPORT_VAT_RATE = 0.10
+/** 수입 부가가치세율 — 과세표준 = 과세가격 + 관세 + 개소세/주세 + 교육세 (도서 등 면세 제외).
+ *  세율은 부가가치세법 §30(lib/krVat VAT_RATE)과 같다 */
+export const IMPORT_VAT_RATE = VAT_RATE
 /** 개별소비세 — 고급 가방·고급 시계: 기준가격 1개당 200만원 초과분 20% (과세표준 = 과세가격 + 관세) */
 export const LUXURY_EXCISE = { threshold: 2_000_000, rate: 20 } as const
 /** 개별소비세 — 보석·귀금속 제품: 기준가격 1개당 500만원 초과분 20% (개별소비세법 제1조 제2항 제2호, 2026-09 확인) */
@@ -90,3 +93,10 @@ export const LIQUOR_EDU_TAX_RATIO = 0.10
 /** 주류 자가사용 관세 면제 — 1병(1L 이하)·물품가격 $150 이하면 관세만 면제, 주세·교육세·부가세는 과세
  *  (수입통관 사무처리에 관한 고시 별표 자가사용 인정기준) */
 export const LIQUOR_DUTY_EXEMPT = { bottles: 1, maxLiters: 1, maxUsd: 150 } as const
+
+/* ─── 관세 환급 — 수입한 상태 그대로 수출하는 자가사용물품 (2026-12 확인) ─── */
+/** 관세법 제106조의2제1항: 수입신고 수리일부터 6개월 이내에 보세구역 등에 반입했다가 수출(1호)하거나
+ *  세관장 확인을 받고 수출(2호)하면 낸 관세를 환급. 수출신고가 생략되는 탁송품·우편물은
+ *  '재정경제부령으로 정하는 금액 이하'를 6개월 이내 수출한 뒤 세관장 확인을 받으면 환급(3호) —
+ *  그 금액은 수출신고가격 200만원 이하(같은 법 시행규칙 제58조의2, 2026.1.2 개정) */
+export const SELF_USE_REEXPORT_REFUND = { months: 6, noDeclarationMaxKrw: 2_000_000 } as const

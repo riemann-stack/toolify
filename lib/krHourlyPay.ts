@@ -86,7 +86,8 @@ export const BREAK_WAIVER_4H = {
   since: '2026-12-10',
   /** 단서가 적용되는 1일 근로시간 */
   workHours: 4,
-  act: { no: 21784, promulgated: '2026-06-09' },
+  /** 부칙 §1 단서 — 제54조 개정규정은 '공포 후 6개월이 경과한 날부터 시행' (본문은 1년) */
+  act: { no: 21784, promulgated: '2026-06-09', effectiveAfterMonths: 6 },
 } as const
 
 /** 1일 근로시간(휴게 제외) → 법정 최소 휴게시간(분). 4시간 미만이면 0 */
@@ -116,6 +117,14 @@ export const BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE = '2024-07-01'
 
 /** 최저임금법 §5② + 시행령 §3 — 수습 감액 (1년 이상 계약 · 수습 시작 후 3개월 이내 · 단순노무업무 제외) */
 export const PROBATION_MIN_WAGE = { rate: 0.9, maxMonths: 3, minContractYears: 1 } as const
+/** 최저임금법 §28① — 최저임금액보다 적은 임금을 지급한 자: 3년 이하의 징역 또는 2천만원 이하의 벌금(병과 가능).
+ *  기준일 2026-12-04, legalize-kr 미러로 원문 대조 */
+export const MIN_WAGE_PENALTY = { prisonYears: 3, fineMax: 20_000_000 } as const
+
+/** 일용근로자 적용 — 국민연금법 시행령 §2 1호(일용근로자·1개월 미만 근로자는 근로자에서 제외, 1개월 이상 계속 근로하면서
+ *  나목: 1개월 근로일수 8일 이상 또는 60시간 이상·고시 소득 이상이면 포함) · 국민건강보험법 §6②1호(고용 기간 1개월 미만인
+ *  일용근로자는 직장가입자 제외). 기준일 2026-12-04, legalize-kr 미러로 원문 대조 */
+export const DAILY_WORKER_COVERAGE = { minMonths: 1, pensionMinDaysPerMonth: 8 } as const
 
 /* ── 규칙 함수 ───────────────────────────────────────── */
 

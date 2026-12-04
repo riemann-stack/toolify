@@ -164,18 +164,23 @@ function build(
   }
 }
 
+/** 주택 유상취득 중과세율(%) — 지방세법 §13의2①(2026-12 확인): 2호 8%(조정대상지역 1세대 2주택·비조정 3주택),
+ *  1호·3호 12%(법인, 조정대상지역 1세대 3주택 이상·비조정 4주택 이상) */
+export const HOUSE_SURCHARGE_PCT = { two: 8, threePlus: 12 } as const
+
 /** 중과 여부·세율 판정 (표준이면 null) */
 function surchargeRatePct(input: HouseAcqInput): { pct: 8 | 12; label: string } | null {
+  const S = HOUSE_SURCHARGE_PCT
   if (input.lowValueHouse) return null
-  if (input.corporate) return { pct: 12, label: '법인 취득 중과 12%' }
+  if (input.corporate) return { pct: S.threePlus, label: `법인 취득 중과 ${S.threePlus}%` }
   const n = normHomeCount(input.homeCount)
   if (input.adjusted) {
-    if (n >= 3) return { pct: 12, label: `조정대상지역 ${n >= 4 ? '4주택 이상' : '3주택'} 중과 12%` }
-    if (n === 2 && !input.temporaryTwoHomes) return { pct: 8, label: '조정대상지역 2주택 중과 8%' }
+    if (n >= 3) return { pct: S.threePlus, label: `조정대상지역 ${n >= 4 ? '4주택 이상' : '3주택'} 중과 ${S.threePlus}%` }
+    if (n === 2 && !input.temporaryTwoHomes) return { pct: S.two, label: `조정대상지역 2주택 중과 ${S.two}%` }
     return null
   }
-  if (n >= 4) return { pct: 12, label: '비조정지역 4주택 이상 중과 12%' }
-  if (n === 3) return { pct: 8, label: '비조정지역 3주택 중과 8%' }
+  if (n >= 4) return { pct: S.threePlus, label: `비조정지역 4주택 이상 중과 ${S.threePlus}%` }
+  if (n === 3) return { pct: S.two, label: `비조정지역 3주택 중과 ${S.two}%` }
   return null
 }
 
@@ -188,15 +193,16 @@ export function calcHouseAcquisitionTax(input: HouseAcqInput): AcqTaxBreakdown {
     const acqPpm = sur.pct * PPM_PER_PCT
     const eduPpm = 4_000                                            // 0.4%
     const ruralPpm = input.over85 ? (sur.pct - 2) * 1_000 : 0       // 8% → 0.6%, 12% → 1.0%
-    return build(price, sur.pct === 8 ? 'surcharge8' : 'surcharge12', sur.label, acqPpm, eduPpm, ruralPpm)
+    return build(price, sur.pct === HOUSE_SURCHARGE_PCT.two ? 'surcharge8' : 'surcharge12', sur.label, acqPpm, eduPpm, ruralPpm)
   }
 
   const acqPpm = standardHouseRatePpm(price)
   const eduPpm = acqPpm / 10                                        // 취득세율 × 1/2 × 20%
   const ruralPpm = input.over85 ? 2_000 : 0                         // 0.2%
   const n = normHomeCount(input.homeCount)
+  const LV = LOW_VALUE_HOUSE_MAX_STD_VALUE
   const why = input.lowValueHouse
-    ? '시가표준액 1억(비수도권 2억) 이하 — 중과 제외, 표준세율'
+    ? `시가표준액 ${LV.capital / 100_000_000}억(비수도권 ${LV.nonCapital / 100_000_000}억) 이하 — 중과 제외, 표준세율`
     : input.corporate
       ? '표준세율'
       : n === 2 && input.adjusted && input.temporaryTwoHomes
@@ -295,8 +301,10 @@ export function calcGiftHouseAcquisitionTax(input: GiftHouseAcqInput & {
 const MID_STANDARD_PPM = 20_000
 /** 지방교육세 = (표준세율 − 2%) × 20% (지방세법 §151①1호) */
 const EDU_SHARE_PCT = 20
+/** 농특세율 — 표준세율을 2%로 적용해 산출한 취득세액의 100분의 10 (농특세법 §5①6호, 2026-12 확인) */
+const RURAL_SHARE_PCT = 10
 /** 농특세 = 과세표준 × 2% × 10% (농특세법 §5①6호) */
-const RURAL_BASE_PPM = 2_000
+const RURAL_BASE_PPM = (MID_STANDARD_PPM * RURAL_SHARE_PCT) / 100
 
 /** 지방세법 §11① 표준세율 (ppm) — 확장 원인별 */
 const EXT_RATE_PPM = {
@@ -323,13 +331,33 @@ export const ACQ_RATE_PCT = {
   original: EXT_RATE_PPM.original / PPM_PER_PCT,               // 2.8
   eduSharePct: EDU_SHARE_PCT,                                  // 20
   ruralBase: RURAL_BASE_PPM / PPM_PER_PCT,                     // 0.2
+  ruralSharePct: RURAL_SHARE_PCT,                              // 10
 } as const
 
 /** 국민주택규모(㎡) — 농특세 비과세 기준 (수도권·도시지역. 수도권 외 읍·면은 100㎡) */
 export const NATIONAL_HOUSING_AREA_M2 = 85
+/** 수도권 밖 도시지역이 아닌 읍·면의 국민주택규모(㎡) — 주택법 §2 6호 괄호(농특세법 시행령 §4⑤가 인용, 2026-12 확인).
+ *  계산기는 소재지를 받지 않으므로 안내 문구에만 쓴다 */
+export const NATIONAL_HOUSING_AREA_M2_TOWN = 100
+
+/** 분양권·입주권·주거용 오피스텔을 주택 수에 넣는 규정(지방세법 §13의3 2~4호)이 적용되는 취득일 —
+ *  부칙 <법률 제17473호, 2020.8.12> §3: 이 법 시행(공포일) 이후 취득분부터 */
+export const HOUSE_COUNT_RIGHTS_FROM = '2020-08-12'
+
+/** 1세대 판정 — 부모와 따로 사는 자녀도 이 나이 미만이면 같은 세대로 본다(지방세법 시행령 §28의3②1호:
+ *  소득이 기준 중위소득 40% 이상이고 독립 생계를 유지하면 별도 세대. 2026-12 확인) */
+export const SAME_HOUSEHOLD_CHILD_UNDER_AGE = 30
+
+/** 상속받은 주택·입주권·분양권·오피스텔은 상속개시일부터 이 연수 동안 주택 수에서 뺀다 (시행령 §28의4⑥3호, 2026-12 확인) */
+export const INHERITED_HOUSE_EXCLUDED_YEARS = 5
 
 /** 중과 제외 저가주택 — 시가표준액(공시가격) 이하 (지방세법 시행령 §28의2 1호). 비수도권 2억은 2025.1.2 이후 취득분 */
 export const LOW_VALUE_HOUSE_MAX_STD_VALUE = { capital: 100_000_000, nonCapital: 200_000_000 } as const
+/** 비수도권 2억 기준을 적용하는 취득일 — 시행령 부칙 <제35477호, 2025.4.29> §2: 2025.1.2 이후 취득하는 주택부터 (2026-12 확인) */
+export const LOW_VALUE_HOUSE_NON_CAPITAL_FROM = '2025-01-02'
+
+/** 무상취득(증여) 과세표준이 시가인정액(§10의2①)으로 바뀐 날 — 부칙 <법률 제18655호, 2021.12.28> §1 1호: 2023.1.1 시행 (2026-12 확인) */
+export const GIFT_MARKET_VALUE_BASE_FROM = '2023-01-01'
 
 /** 일시적 2주택 종전 주택 처분기한 (년) — 지방세법 시행령 §28의5 (2026-09 현행) */
 export const TEMP_TWO_HOMES_DISPOSAL_YEARS = 3
@@ -357,6 +385,19 @@ export const ACQ_FILING_DEADLINE = {
   inheritMonths: 6,         // 상속: 상속개시일이 속하는 달의 말일부터 6개월
   inheritAbroadMonths: 9,   // 외국에 주소를 둔 상속인이 있으면 9개월
 } as const
+
+/** 부동산 소유권 이전 증서의 인지세(국세 — 취득 부대비용 어림용) — 인지세법 §3①1호 표(법률 제21065호 2025.10.1 시행본, 2026-12 확인).
+ *  기재금액 over 초과 ~ upTo 이하 → tax(원). 1천만원 이하는 과세문서가 아니다(표에 없음).
+ *  주택의 소유권 이전 증서는 기재금액 1억원 이하면 비과세(§6 5호 — HOUSE_TRANSFER_STAMP_EXEMPT_MAX) */
+export const PROPERTY_TRANSFER_STAMP_TAX: readonly { readonly over: number; readonly upTo: number; readonly tax: number }[] = [
+  { over: 10_000_000, upTo: 30_000_000, tax: 20_000 },
+  { over: 30_000_000, upTo: 50_000_000, tax: 40_000 },
+  { over: 50_000_000, upTo: 100_000_000, tax: 70_000 },
+  { over: 100_000_000, upTo: 1_000_000_000, tax: 150_000 },
+  { over: 1_000_000_000, upTo: Infinity, tax: 350_000 },
+]
+/** 주택 소유권 이전 증서 인지세 비과세 — 기재금액이 이 금액(원) 이하. 인지세법 §6 5호 (2026-12 확인) */
+export const HOUSE_TRANSFER_STAMP_EXEMPT_MAX = 100_000_000
 
 export type AcqCause = 'purchase' | 'gift' | 'inherit' | 'original'
 export type AcqProperty = 'house' | 'nonHouse' | 'farmland'
@@ -500,6 +541,9 @@ export const FIRST_HOME_RELIEF = {
   /** 임대인 지위를 승계한 주택은 남은 임대차 기간이 이 연수 이내면 그 만료일부터 추징 기간을 센다 (§36의3④ 괄호) */
   succeededLeaseMaxYears: 1,
 } as const
+/** 지특법 §36의3 개정(추징 사유 정리·인구감소지역 한도 300만) 시행일 — 부칙 <법률 제21309호, 2025.12.31> §1·§5
+ *  (§36의3①은 시행 이후 납세의무 성립분부터, 그 전에 생긴 종전 ④ 추징사유는 종전 규정. 2026-12 확인) */
+export const FIRST_HOME_RELIEF_REVISED_FROM = '2026-01-01'
 
 export type FirstHomeCapKind = keyof typeof FIRST_HOME_RELIEF.caps
 export const isFirstHomeCapKind = (v: unknown): v is FirstHomeCapKind =>

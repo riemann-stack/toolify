@@ -21,6 +21,14 @@ import {
   formatKRW,
   formatEok,
   parseAmount,
+  VAT_RATE,
+  VAT_PCT,
+  VAT_FRACTION,
+  SIMPLIFIED_LIMIT_MAN,
+  RENTAL_LIMIT_MAN,
+  INVOICE_LIMIT_MAN,
+  EXEMPT_LIMIT_MAN,
+  DEFAULT_QUOTE_ITEMS,
   type VatMode,
   type RoundUnit,
   type QuoteItem,
@@ -31,6 +39,11 @@ import { commaDisplay, stripComma } from '@/lib/numInput'
 type TabId = 'main' | 'quote' | 'net' | 'invoice' | 'gs'
 
 const NET_PRESETS = [50, 100, 200, 300, 500]   // 만원
+
+/* 부가세율 입력칸의 기본값·빠른 선택 '10' — lib/krVat VAT_RATE */
+const VAT_RATE_INPUT = String(+(VAT_RATE * 100).toFixed(4))
+/* 일반 vs 간이 탭 매입 부가세 도움말의 예시 매입액(만원) */
+const GS_HINT_PURCHASE_MAN = 4_000
 
 /* 절사 단위 — 빠른 계산·세금계산서 탭이 같이 쓴다 */
 const TRUNC_OPTIONS: { v: RoundUnit; label: string }[] = [
@@ -54,7 +67,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
   /* ── 탭1 (기존 보존) ── */
   const [mode, setMode] = useState<VatMode>('add')
   const [amount, setAmount] = useState('')
-  const [rate, setRate] = useState('10')
+  const [rate, setRate] = useState(VAT_RATE_INPUT)
   const [trunc, setTrunc] = useState<RoundUnit>('none')
   /* 휴대폰 입력 줄이기 — 세율·절사(빠른 계산), 플랫폼 수수료(실입금 역산), 세액 절사(세금계산서)는 접는 칸 */
   const [mainOptsOpen, setMainOptsOpen] = useState(false)
@@ -62,11 +75,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
   const [invoiceOptsOpen, setInvoiceOptsOpen] = useState(false)
 
   /* ── 탭2 견적서 ── */
-  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>([
-    { name: '디자인 용역', quantity: 1, unitPrice: 1_000_000, isTaxable: true,  discount: 0 },
-    { name: '인쇄 비용',   quantity: 1, unitPrice:   200_000, isTaxable: true,  discount: 0 },
-    { name: '도서 (면세)',   quantity: 1, unitPrice:   20_000, isTaxable: false, discount: 0 },
-  ])
+  const [quoteItems, setQuoteItems] = useState<QuoteItem[]>(() => DEFAULT_QUOTE_ITEMS.map(it => ({ ...it })))
   const [exclVsInclAmount, setExclVsInclAmount] = useState('1000000')
 
   /* ── 탭3 실입금 역산 ── */
@@ -104,11 +113,11 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
   }, [amount, mode, rateN, trunc])
 
   /* ── 탭2 결과 ── */
-  const quoteResult = useMemo(() => calcQuote(quoteItems, 0.10), [quoteItems])
+  const quoteResult = useMemo(() => calcQuote(quoteItems, VAT_RATE), [quoteItems])
   const exclVsIncl = useMemo(() => {
     const a = parseAmount(exclVsInclAmount)
     if (a <= 0) return null
-    return compareExclusiveInclusive(a, 0.10)
+    return compareExclusiveInclusive(a, VAT_RATE)
   }, [exclVsInclAmount])
 
   /* ── 탭3 결과 ── */
@@ -136,7 +145,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
   /* ── 탭4 (탭2 견적 사용) ── */
   const invoiceQuote = useMemo(() => {
     // 탭4는 탭2의 quoteItems 재사용 + 절사 옵션 적용
-    const r = calcQuote(quoteItems, 0.10)
+    const r = calcQuote(quoteItems, VAT_RATE)
     if (invoiceTrunc === 'none') return r
     // 절사: 품목별 부가세를 모두 같은 단위로 절사 → 합계 = 품목별 합 (표·요약 일치)
     const unit = parseInt(invoiceTrunc, 10)
@@ -263,12 +272,12 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                   <div className={styles.rateLine}>
                     <div className={styles.inputRow}>
                       <input id="vat-rate" className={styles.numInput} type="number" inputMode="decimal" step={0.1}
-                        placeholder="10" value={rate}
+                        placeholder={VAT_RATE_INPUT} value={rate}
                         onChange={e => setRate(e.target.value)} />
                       <span className={styles.unit}>%</span>
                     </div>
                     <div className={styles.chips} role="group" aria-label="부가세율 빠른 선택">
-                      {['10', '0'].map(r => (
+                      {[VAT_RATE_INPUT, '0'].map(r => (
                         <button key={r} type="button" aria-pressed={rate === r}
                           className={`${styles.chip} ${rate === r ? styles.chipActive : ''}`}
                           onClick={() => setRate(r)}>
@@ -471,7 +480,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                   <div className={styles.compareCardDivider} />
                   <div className={styles.compareCardRow}><span>총 청구액</span><span>{formatKRW(exclVsIncl.exclusive.totalCharge)}원</span></div>
                   <div className={styles.compareCardRow}><span>공급가액</span><span>{formatKRW(exclVsIncl.exclusive.supply)}원</span></div>
-                  <div className={styles.compareCardRow}><span>부가세 (10%)</span><span>{formatKRW(exclVsIncl.exclusive.vat)}원</span></div>
+                  <div className={styles.compareCardRow}><span>{`부가세 (${VAT_PCT})`}</span><span>{formatKRW(exclVsIncl.exclusive.vat)}원</span></div>
                 </div>
                 <div className={`${styles.compareCard} ${styles.compareCardLoser}`}>
                   <p className={styles.compareCardTitle}>B. 부가세 포함</p>
@@ -483,7 +492,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                   <div className={styles.compareCardDivider} />
                   <div className={styles.compareCardRow}><span>총 청구액</span><span>{formatKRW(exclVsIncl.inclusive.totalCharge)}원</span></div>
                   <div className={styles.compareCardRow}><span>공급가액</span><span>{formatKRW(exclVsIncl.inclusive.supply)}원</span></div>
-                  <div className={styles.compareCardRow}><span>부가세 (10%)</span><span>{formatKRW(exclVsIncl.inclusive.vat)}원</span></div>
+                  <div className={styles.compareCardRow}><span>{`부가세 (${VAT_PCT})`}</span><span>{formatKRW(exclVsIncl.inclusive.vat)}원</span></div>
                 </div>
               </div>
 
@@ -624,10 +633,10 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
               </div>
 
               <div className={styles.infoBox}>
-                <strong>{taxPct(fTax.total)} 원천세 vs 10% 부가세 — 완전히 다른 세금:</strong><br />
+                <strong>{taxPct(fTax.total)} 원천세 vs {VAT_PCT} 부가세 — 완전히 다른 세금:</strong><br />
                 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{taxPct(fTax.total)} 원천세</strong>는 사업자 등록 X 프리랜서에게 발주처가 차감 후 입금 (종합소득세 신고 시 정산).
                 {fTaxChangesLater && <> {FREELANCER_TAX_CHANGE.year}년 1월 1일 지급분부터는 {taxPct(FREELANCER_TAX_CHANGE.after.total)}(소득세 {taxPct(FREELANCER_TAX_CHANGE.after.income)} + 지방소득세 {taxPct(FREELANCER_TAX_CHANGE.after.local)})로 줄어듭니다(2026년 세법 개정) — 계산기는 오늘 날짜로 세율을 고릅니다.</>}
-                <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>10% 부가세</strong>는 사업자 등록자에게 별도 청구되는 본인 돈이 아닌 신고·납부 의무 금액 (분기별·반기별 신고).
+                <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>{`${VAT_PCT} 부가세`}</strong>는 사업자 등록자에게 별도 청구되는 본인 돈이 아닌 신고·납부 의무 금액 (분기별·반기별 신고).
               </div>
             </>
           )}
@@ -803,7 +812,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                 </div>
               </div>
               <p className={`${styles.cardLabelHint} ${styles.hintBelow}`}>
-                통상 매입의 10% (세금계산서 발급분만 공제). 매입 4,000만 → 매입세액 약 400만.
+                {`통상 매입의 ${VAT_PCT} (세금계산서 발급분만 공제). 매입 ${GS_HINT_PURCHASE_MAN.toLocaleString('ko-KR')}만 → 매입세액 약 ${Math.round(GS_HINT_PURCHASE_MAN * VAT_RATE).toLocaleString('ko-KR')}만.`}
               </p>
             </div>
           </div>
@@ -835,7 +844,7 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                   </p>
                   <p className={styles.compareCardLabel}>연간 납부세액</p>
                   <div className={styles.compareCardDivider} />
-                  <div className={styles.compareCardRow}><span>매출세액 (공급대가 × 10/110)</span><span>{formatKRW(gsResult.general.vatOutput)}원</span></div>
+                  <div className={styles.compareCardRow}><span>{`매출세액 (공급대가 × ${VAT_FRACTION})`}</span><span>{formatKRW(gsResult.general.vatOutput)}원</span></div>
                   <div className={styles.compareCardRow}><span>매입세액 공제</span><span>−{formatKRW(gsResult.general.vatInput)}원</span></div>
                   <div className={styles.compareCardRow}><span>세금계산서</span><span>발급 의무</span></div>
                   <div className={styles.compareCardRow}><span>신고 횟수</span><span>연 2회</span></div>
@@ -851,12 +860,12 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                   <p className={styles.compareCardLabel}>
                     {!gsResult.simplified.available
                       ? `연 매출 ${formatEok(gsResult.simplified.threshold)} 이상`
-                      : gsResult.simplified.exempt ? '연 매출 4,800만 미만 — 납부 면제 (신고는 필요)' : '연간 납부세액'}
+                      : gsResult.simplified.exempt ? `연 매출 ${EXEMPT_LIMIT_MAN} 미만 — 납부 면제 (신고는 필요)` : '연간 납부세액'}
                   </p>
                   <div className={styles.compareCardDivider} />
                   <div className={styles.compareCardRow}><span>매출세액</span><span>{formatKRW(gsResult.simplified.industry.effective * parseAmount(annualRevenueMan) * 10_000)}원</span></div>
                   <div className={styles.compareCardRow}><span>매입세액 공제</span><span>부분 공제</span></div>
-                  <div className={styles.compareCardRow}><span>세금계산서</span><span>4,800만↑ 의무</span></div>
+                  <div className={styles.compareCardRow}><span>세금계산서</span><span>{`${INVOICE_LIMIT_MAN}↑ 의무`}</span></div>
                   <div className={styles.compareCardRow}><span>신고 횟수</span><span>연 1회</span></div>
                 </div>
               </div>
@@ -865,8 +874,8 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
                 <div className={styles.cardLabel}>자동 추천 가이드</div>
                 <div className={styles.guideTable}>
                   {[
-                    ['연 매출 1억 400만 이상 (부동산임대업 4,800만 이상)', '일반과세 (자격 X)'],
-                    ['연 매출 4,800만 미만', '간이과세면 납부 면제 (신고는 필요)'],
+                    [`연 매출 ${SIMPLIFIED_LIMIT_MAN} 이상 (부동산임대업 ${RENTAL_LIMIT_MAN} 이상)`, '일반과세 (자격 X)'],
+                    [`연 매출 ${EXEMPT_LIMIT_MAN} 미만`, '간이과세면 납부 면제 (신고는 필요)'],
                     ['매입 많음 (40%+) + B2B', '일반과세 (매입세액 공제 큼)'],
                     ['매입 적음 + B2C', '간이과세 (실효세율 낮음)'],
                     ['거래처 세금계산서 요구', '일반과세'],

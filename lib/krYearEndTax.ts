@@ -416,3 +416,13 @@ export function estimatePrepaidWithholding(input: YearEndInput): number {
   })
   return Math.round(decided * (1 + LOCAL_TAX_RATE))
 }
+
+// ── C 금융 점검(2026-12-04) ──
+/** 연금계좌 세액공제 고율(PENSION_CREDIT_RATE_HIGH) 기준 — 종합소득금액 4,500만원 이하(근로소득만 있으면 총급여 PENSION_CREDIT_GROSS_CUT 이하).
+ *  소득세법 §59의3①. 값은 lib/krIncomeTax 한 곳(종합소득 신고 기준값)에 두고 여기서는 다시 내보내기만 한다 —
+ *  finance/savings 문구가 이 모듈에서 읽는다. calcYearEnd는 근로소득만 다뤄 쓰지 않는다 */
+export { PENSION_CREDIT_INCOME_CUT } from './krIncomeTax'
+/** 주택청약종합저축 소득공제 — 총급여 7,000만원 이하이고 무주택 세대의 세대주(2025년 납입분부터 세대주의 배우자도)가
+ *  해당 과세기간에 낸 금액(연 300만원 한도)의 40%를 근로소득금액에서 공제, 2028.12.31까지 납입분.
+ *  조세특례제한법 §87②(배우자 추가: 법률 제20617호 2024.12.31 개정, 부칙 §12① — 2025.1.1 이후 납입분). finance/savings 문구가 읽는다 */
+export const HOUSING_SUBSCRIPTION_DEDUCTION = { rate: 0.4, annualLimit: 3_000_000, grossCut: 70_000_000, spouseFromYear: 2025 } as const

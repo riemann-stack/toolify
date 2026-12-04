@@ -2127,7 +2127,7 @@
  "/tools/finance/4-insurance": {
   "slug": "/tools/finance/4-insurance",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한 기준",
   "sources": [
    {
@@ -2235,7 +2235,7 @@
     "tests/golden/acquisitionTaxCauses.test.mts",
     "tests/golden/acquisitionTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2297,7 +2297,7 @@
  "/tools/finance/auction": {
   "slug": "/tools/finance/auction",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "2026년 지방세법 기준 (취득세율 제11조·중과 제13조의2) · 대출 규제는 2025.10.16 시행 10·15 대책 기준 · 경매 절차는 민사집행법·민사집행규칙 기준",
   "sources": [
    {
@@ -2342,14 +2342,14 @@
    }
   ],
   "verified": {
-   "cases": 19,
-   "scope": "취득세·지방교육세·농특세 · 경락대출 LTV·DSR 한도",
+   "cases": 20,
+   "scope": "취득세·지방교육세·농특세·인지세 · 경락대출 LTV·DSR 한도",
    "full": false,
    "tests": [
     "tests/golden/acquisitionTax.test.mts",
     "tests/golden/loanRules.test.mts"
    ],
-   "date": "2026-12-03"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2472,7 +2472,7 @@
   "slug": "/tools/finance/car-cost",
   "reviewed": "2026-09",
   "updated": "2026-09-26",
-  "basis": "2026년 자동차세(배기량별 cc당 80/140/200원 + 지방교육세 30%, 전기차 13만원 정액)·유류세 반영 연료비 시세 기준",
+  "basis": "2026년 자동차세(배기량별 cc당 원 + 지방교육세 , 전기차 원 정액)·유류세 반영 연료비 시세 기준",
   "sources": [
    {
     "label": "위택스(자동차세)",
@@ -2507,7 +2507,7 @@
    "tests": [
     "tests/golden/vehicleTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2515,7 +2515,7 @@
  "/tools/finance/car-tax": {
   "slug": "/tools/finance/car-tax",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "2026년 자동차세·취득세 감면 기준",
   "sources": [
    {
@@ -2555,13 +2555,13 @@
    }
   ],
   "verified": {
-   "cases": 20,
+   "cases": 22,
    "scope": "자동차 취득세·자동차세",
    "full": false,
    "tests": [
     "tests/golden/vehicleTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2570,7 +2570,7 @@
   "slug": "/tools/finance/compound",
   "reviewed": "2026-09",
   "updated": "2026-12-03",
-  "basis": "이자·배당소득세 15.4%(소득세 14% + 지방소득세 1.4%) 반영 · 소득세법 제129조 기준",
+  "basis": "이자·배당소득세 %(소득세 % + 지방소득세 %) 반영 · 소득세법 제129조 기준",
   "sources": [
    {
     "label": "국세청",
@@ -2668,7 +2668,7 @@
     "href": "https://www.law.go.kr/법령/조세특례제한법/제88조의5"
    },
    {
-    "label": "농어촌특별세법 §5 (감면세액의 10%)",
+    "label": "농어촌특별세법 §5 (감면세액의%)",
     "org": "",
     "href": "https://www.law.go.kr/법령/농어촌특별세법/제5조"
    },
@@ -2997,7 +2997,7 @@
  "/tools/finance/inheritance": {
   "slug": "/tools/finance/inheritance",
   "reviewed": "2026-05",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "2026년 상속·증여세법 기준",
   "sources": [
    {
@@ -3137,7 +3137,7 @@
   "slug": "/tools/finance/national-pension",
   "reviewed": "2026-09",
   "updated": "2026-12-03",
-  "basis": "A값 적용기간 2025.12~2026.11 · 기준소득월액 상·하한 2026년 7월~2027년 6월 적용분 기준",
+  "basis": "A값 적용기간 · 기준소득월액 상·하한 적용분 기준",
   "sources": [
    {
     "label": "국민연금공단(nps.or.kr)",
@@ -3256,7 +3256,7 @@
     "tests/golden/brokerageFee.test.mts",
     "tests/golden/acquisitionTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -3357,7 +3357,7 @@
  "/tools/finance/savings": {
   "slug": "/tools/finance/savings",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "2026년 절세 상품 기준 · 1인 가구 소비지출은 2024년 가계동향조사(168.9만원)",
   "sources": [
    {
@@ -3392,7 +3392,7 @@
  "/tools/finance/severance": {
   "slug": "/tools/finance/severance",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "근로기준법·근로자퇴직급여 보장법·소득세법(2023.1.1 이후 퇴직분 근속연수공제) · 통상임금은 대법원 2024.12.19. 2020다247190 전원합의체 판결 기준",
   "sources": [
    {
@@ -3443,7 +3443,7 @@
   "slug": "/tools/finance/stock",
   "reviewed": "2026-07",
   "updated": "2026-09-26",
-  "basis": "증권거래세율 0.20%(코스피·코스닥, 2026년 금투세 폐지로 환원) · 해외주식 양도소득세 22%(연 250만원 공제) · 증권사 표준 온라인 수수료 반영",
+  "basis": "증권거래세율 %(코스피·코스닥, 2026년 금투세 폐지로 환원) · 해외주식 양도소득세 %(연 만원 공제) · 증권사 표준 온라인 수수료 반영",
   "sources": [
    {
     "label": "국세청",
@@ -3512,7 +3512,7 @@
   "slug": "/tools/finance/vat",
   "reviewed": "2026-09",
   "updated": "2026-12-03",
-  "basis": "2026년 부가가치세법 기준 (간이과세 기준 1억 400만 원, 2024.7.1 시행)",
+  "basis": "2026년 부가가치세법 기준 (간이과세 기준 원, 시행)",
   "sources": [
    {
     "label": "국세청",
@@ -4615,8 +4615,8 @@
  "/tools/life/customs": {
   "slug": "/tools/life/customs",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "관세법 시행규칙 제45조 소액면세 한도($150)·특송물품 수입통관 사무처리에 관한 고시(미국발 목록통관 $200)·관세율표 기본세율·개별소비세법·주세법·부가가치세법 기준 간이 예상세액",
+  "updated": "2026-12-04",
+  "basis": "관세법 시행규칙 제45조 소액면세 한도($)·특송물품 수입통관 사무처리에 관한 고시(미국발 목록통관 $)·관세율표 기본세율·개별소비세법·주세법·부가가치세법 기준 간이 예상세액",
   "sources": [
    {
     "label": "국가법령정보센터 — 관세법 시행규칙",

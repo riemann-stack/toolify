@@ -5,13 +5,17 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import UiIcon from '@/components/UiIcon'
-import { NON_LISTED_DUTY_FREE_LIMIT_USD, US_LIST_CLEARANCE_LIMIT_USD } from '@/lib/krCustoms'
+import {
+  NON_LISTED_DUTY_FREE_LIMIT_USD, US_LIST_CLEARANCE_LIMIT_USD, DUTY_FREE_LIMIT_USD,
+  LIQUOR_DUTY_EXEMPT, LIQUOR_EDU_TAX_RATIO, EXCISE_EDU_TAX_RATIO,
+} from '@/lib/krCustoms'
 import s from './customs.module.css'
 import {
   COUNTRIES, ITEMS, LISTED_CATEGORIES, SCENARIOS, DEFAULT_USD_KRW,
   type CountryId, type UsageType,
   getCountry, getItem, calcCustoms, isCountryId,
   fmt, fmtKrw, fmtCurrency,
+  VAT_PCT, ratioPct, LIQUOR_QTY,
 } from './customsUtils'
 import ResultBand from '@/components/ResultBand'
 import { commaDisplay, stripComma } from '@/lib/numInput'
@@ -271,7 +275,7 @@ export default function CustomsClient() {
                   : usage === 'business'
                     ? <>사업자 직구 — 면세 한도 적용 <strong style={{ color: 'var(--pink-600)' }}>X</strong></>
                     : result.liquorDutyExempt
-                      ? <>주류 1병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
+                      ? <>주류 {LIQUOR_DUTY_EXEMPT.bottles}병·물품가격 ${result.dutyFreeLimit} 이하 — <strong style={{ color: 'var(--accent-ink)' }}>관세만 면제</strong>, 주세·교육세·부가세 <strong style={{ color: 'var(--pink-600)' }}>과세</strong></>
                     : item.dutyFreeExcluded
                       ? item.liquor
                         ? <>주류 물품가격 ${result.dutyFreeLimit} 초과 — <strong style={{ color: 'var(--pink-600)' }}>관세까지 모두 과세</strong></>
@@ -316,7 +320,7 @@ export default function CustomsClient() {
                   <tr><td>물품가격 USD (면세 기준·배송 제외)</td><td className={s.cellMono}>${result.productUsd.toFixed(2)}</td></tr>
                   <tr><td>상품+배송 → 과세가격 (CIF)</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmtKrw(result.totalKrw)}</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>세금 (면세 시 0)</td></tr>
-                  <tr><td>관세 ({item.dutyRate}%{result.liquorDutyExempt ? ' — 1병·$150 이하 면제' : ''})</td><td className={s.cellMono}>{result.duty > 0 ? fmtKrw(result.duty) : '0원'}</td></tr>
+                  <tr><td>관세 ({item.dutyRate}%{result.liquorDutyExempt ? ` — ${LIQUOR_DUTY_EXEMPT.bottles}병·$${LIQUOR_DUTY_EXEMPT.maxUsd} 이하 면제` : ''})</td><td className={s.cellMono}>{result.duty > 0 ? fmtKrw(result.duty) : '0원'}</td></tr>
                   {item.excise && (
                     <tr><td>개별소비세 (1개당 {fmt(item.excise.threshold / 10000)}만원 초과분 {item.excise.rate}%)</td><td className={s.cellMono}>{result.excise > 0 ? fmtKrw(result.excise) : '0원'}</td></tr>
                   )}
@@ -324,9 +328,9 @@ export default function CustomsClient() {
                     <tr><td>주세 ({item.liquor.rate}%)</td><td className={s.cellMono}>{result.liquorTax > 0 ? fmtKrw(result.liquorTax) : '0원'}</td></tr>
                   )}
                   {(item.excise || item.liquor) && (
-                    <tr><td>교육세 ({item.liquor ? '주세의 10%' : '개소세의 30%'})</td><td className={s.cellMono}>{result.eduTax > 0 ? fmtKrw(result.eduTax) : '0원'}</td></tr>
+                    <tr><td>교육세 ({item.liquor ? `주세의 ${ratioPct(LIQUOR_EDU_TAX_RATIO)}` : `개소세의 ${ratioPct(EXCISE_EDU_TAX_RATIO)}`})</td><td className={s.cellMono}>{result.eduTax > 0 ? fmtKrw(result.eduTax) : '0원'}</td></tr>
                   )}
-                  <tr><td>부가세 (10%)</td><td className={s.cellMono}>{result.vat > 0 ? fmtKrw(result.vat) : '0원'}</td></tr>
+                  <tr><td>부가세 ({VAT_PCT})</td><td className={s.cellMono}>{result.vat > 0 ? fmtKrw(result.vat) : '0원'}</td></tr>
                   <tr><td>총 세금</td><td className={`${s.cellMono} ${s.cellAccent}`}>{fmtKrw(result.totalTax)}</td></tr>
                   <tr className={s.cellTotal}>
                     <td><strong>최종 구매가</strong></td>
@@ -345,7 +349,7 @@ export default function CustomsClient() {
             <div className={s.warnCardStrong}>
               <strong>주류 직구 주의</strong>
               <p>
-                주류는 소액면세 대상이 아니어서 <strong>주세·교육세·부가세는 금액과 관계없이</strong> 부과됩니다. 자가사용 <strong>1병(1L 이하)·물품가격 $150 이하</strong>일 때만 관세가 면제되고, 이를 넘으면 관세까지 붙습니다. 도구는 입력을 1병으로 보고 계산합니다.
+                주류는 소액면세 대상이 아니어서 <strong>주세·교육세·부가세는 금액과 관계없이</strong> 부과됩니다. 자가사용 <strong>{LIQUOR_QTY}·물품가격 ${LIQUOR_DUTY_EXEMPT.maxUsd} 이하</strong>일 때만 관세가 면제되고, 이를 넘으면 관세까지 붙습니다. 도구는 입력을 1병으로 보고 계산합니다.
                 또한 <strong>자가소비 수량 한도·식품 검역·통신판매 제한</strong> 등 별도 규정이 있어 통관이 거부될 수 있어요.
                 위 수치는 간이 추정 — 정확한 세액·요건은 관세청에서 확인하세요.
               </p>
@@ -409,7 +413,7 @@ export default function CustomsClient() {
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
               품목 클릭 시 계산 탭으로 자동 이동.<br />
-              ⭐ 무관세 품목 (노트북·핸드폰·키보드·모니터·디지털카메라·게임기·도서) — 부가세만 10% 부담(도서는 부가세도 면제).
+              ⭐ 무관세 품목 (노트북·핸드폰·키보드·모니터·디지털카메라·게임기·도서) — 부가세만 {VAT_PCT} 부담(도서는 부가세도 면제).
             </p>
           </div>
 
@@ -427,7 +431,7 @@ export default function CustomsClient() {
             </div>
             <p className={s.helpText} style={{ marginTop: 10 }}>
               <strong>목록통관 배제대상 (일반·간이 수입신고)</strong>: 의약품·건강기능식품·의료기기·검역대상 식품/동식물·주류·담배·통신판매 부적합 품목 등.<br />
-              배제대상도 <strong>자가사용 + 물품가격 $150 이하</strong>면 관세·부가세는 면제될 수 있으나(주류는 1병·$150 이하여도 관세만 면제), 정식 수입신고 절차를 거칩니다. 미국 $200 한도는 목록통관 물품에만 적용돼, 영양제·식품처럼 수입신고하는 물품은 미국발도 $150이 한도예요.
+              배제대상도 <strong>자가사용 + 물품가격 ${NON_LISTED_DUTY_FREE_LIMIT_USD} 이하</strong>면 관세·부가세는 면제될 수 있으나(주류는 {LIQUOR_DUTY_EXEMPT.bottles}병·${LIQUOR_DUTY_EXEMPT.maxUsd} 이하여도 관세만 면제), 정식 수입신고 절차를 거칩니다. 미국 ${US_LIST_CLEARANCE_LIMIT_USD} 한도는 목록통관 물품에만 적용돼, 영양제·식품처럼 수입신고하는 물품은 미국발도 ${NON_LISTED_DUTY_FREE_LIMIT_USD}이 한도예요.
             </p>
           </div>
         </>
@@ -438,7 +442,7 @@ export default function CustomsClient() {
         <>
           <div className={s.hero}>
             <p className={s.heroLabel}>국가별 면세 한도</p>
-            <p className={s.heroValue}>미국 $200 vs 기타 $150</p>
+            <p className={s.heroValue}>{`미국 $${US_LIST_CLEARANCE_LIMIT_USD} vs 기타 $${DUTY_FREE_LIMIT_USD}`}</p>
             <p className={s.heroSub}>가장 큰 면세 한도 = 미국. 한미 FTA 효과.</p>
           </div>
 

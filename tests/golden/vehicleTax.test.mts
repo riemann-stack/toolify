@@ -1,8 +1,9 @@
 /* 골든 테스트 — 자동차 취득세·자동차세 (lib/krVehicleTax.ts + finance/car-tax calcCarTax + finance/car-cost 자동차세)
    기대값은 지방세법·지방세특례제한법 산식 손계산값 (과세연도 2026).
    · 자동차세 §127①: 비영업용 승용 cc당 80원(1,000cc↓)·140원(1,600cc↓)·200원(초과), 영업용 18·18·19·19·24원
-     전기·수소(그 밖의 승용) 비영업용 10만원 정액. 지방교육세 §151: 자동차세액 × 30% → 전기차 13만원
-   · 차령 경감 §127③: 차령 3부터 (차령 − 2) × 5%, 최대 50%. 차령 = 과세연도 − 등록연도 + 1
+     전기·수소(그 밖의 승용) 비영업용 10만원 정액. 지방교육세 §151①7호: 자동차세액 × 30% → 전기차 13만원
+     (납세의무자는 비영업용 승용 자동차세만 — §150 7호. 영업용은 지방교육세 없음)
+   · 차령 경감 §127①2호: 비영업용 승용(배기량 과세)만, 차령 3부터 (차령 − 2) × 5%, 최대 50%. 차령 = 과세연도 − 등록연도 + 1
    · 취득세 §12①2호: 비영업용 승용 7% · 경형·영업용 4%. 전기 140만·경차 75만 한도 감면,
      다자녀 3명↑ 140만 한도 면제 / 2명 50%(70만 한도). 중복 감면은 큰 하나만 (지특법 §180)
 
@@ -131,10 +132,15 @@ describe('car-tax calcCarTax — 손계산 대조', () => {
     assert.equal(r.acquisitionTax, 1_200_000)
     assert.equal(r.annualCarTax, 37_962)
   })
-  test('영업용 승용은 지방교육세 비과세 (지방세법 §150 — 비영업용 승용 자동차세만)', {
-    todo: '현재 calcCarTax가 영업용에도 교육세 30%(11,389원)를 붙임 — 법령 확인 후 수정 필요 (T-golden 보고)',
-  }, () => {
-    assert.equal(car({ carType: 'business' }).annualEduTax, 0)
+  test('영업용 승용은 지방교육세 비과세 (지방세법 §150 7호 — 비영업용 승용 자동차세만)', () => {
+    const r = car({ carType: 'business' })
+    assert.equal(r.annualEduTax, 0)
+    assert.equal(r.annualTotal, 37_962)
+    assert.equal(r.yearlyBreakdown[0].eduTax, 0)
+  })
+  test('영업용 승용은 차령 경감 없음 (지방세법 §127①2호 — 비영업용 승용만): 경과 11년(차령 12)도 37,962', () => {
+    assert.equal(car({ carType: 'business', yearsSinceReg: 11 }).annualCarTax, 37_962)
+    assert.deepEqual(car({ carType: 'business', yearsSinceReg: 1, yearsToHold: 5 }).yearlyBreakdown.map(y => y.carTax), [37_962, 37_962, 37_962, 37_962, 37_962])
   })
   test('장애인·국가유공자: 취득세·자동차세 면제', () => {
     const r = car({ exemption: 'disabled' })

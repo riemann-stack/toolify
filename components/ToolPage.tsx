@@ -284,7 +284,41 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const um = items.find((c): c is El => isEl(c) && c.type === UpdatedMeta)
   const baseMeta = getToolMeta(slug)
   const umBasis = um && typeof um.props.basis === 'string' ? um.props.basis : undefined
-  const meta = baseMeta && umBasis ? { ...baseMeta, basis: umBasis } : baseMeta
+  // 출처도 같다 — JSON은 페이지 소스에서 정적으로 뽑아 템플릿 식을 풀지 못한다(이름 '감면세액의 ${X}%' → '감면세액의%',
+  // 주소 '판례/(${SC.caseNo})'는 그대로 남아 끊긴 링크). 화면에 그린 <UpdatedMeta>(첫 번째)·<Disclaimer>(<section> 안까지)의
+  // 출처를 문서 순서대로 모아(같은 href는 처음 것, http 주소만 — build-tool-meta와 같은 규칙) 개수와 주소가 맞으면 화면 값을 쓰고,
+  // 맞지 않으면 href가 같은 출처의 이름만 바꾼다. 번호·순서·개수는 JSON 그대로
+  const rendered: { label: string; href: string }[] = []
+  const seenHref = new Set<string>()
+  let sawUm = false
+  const collectSources = (nodes: ReactNode, depth: number) => {
+    if (depth > 8) return
+    for (const c of Children.toArray(nodes)) {
+      if (!isEl(c)) continue
+      const isUm = c.type === UpdatedMeta
+      if ((isUm && !sawUm) || c.type === Disclaimer) {
+        if (isUm) sawUm = true
+        const src = (c.props as { sources?: unknown }).sources
+        if (Array.isArray(src)) for (const x of src as { label?: unknown; href?: unknown }[]) {
+          if (typeof x?.href !== 'string' || typeof x.label !== 'string' || !/^https?:\/\//.test(x.href) || seenHref.has(x.href)) continue
+          const label = x.label.replace(/\s*↗$/, '').trim()
+          if (!label) continue
+          seenHref.add(x.href); rendered.push({ label, href: x.href })
+        }
+      }
+      collectSources(c.props.children, depth + 1)
+    }
+  }
+  collectSources(items, 0)
+  const sameShape = !!baseMeta && rendered.length === baseMeta.sources.length
+    && baseMeta.sources.every((s, i) => s.href === rendered[i].href || s.href.includes('${'))
+  const meta: ToolMeta | undefined = baseMeta ? {
+    ...baseMeta,
+    ...(umBasis && { basis: umBasis }),
+    sources: sameShape
+      ? baseMeta.sources.map((s, i) => (s.label === rendered[i].label && s.href === rendered[i].href ? s : { ...s, label: rendered[i].label, href: rendered[i].href }))
+      : baseMeta.sources.map(s => { const r = rendered.find(x => x.href === s.href); return r && r.label !== s.label ? { ...s, label: r.label } : s }),
+  } : baseMeta
 
   /* ── 머리 ─────────────────────────────────────── */
   const gi = items.findIndex(c => isEl(c) && c.type === GuideDivider)
@@ -347,7 +381,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const nextSource: RelatedItem[] = explicitNext ?? (legacyNext.length > 0 ? legacyNext : defaultRelated(slug, 6).map(href => ({ href })))
   const nextItems = nextSource.filter(it => it.href !== slug && isRegisteredTool(it.href)).slice(0, 3)
 
-  const ld = toolLdExtras(slug)
+  const ld = toolLdExtras(slug, meta)
   const railResult = meta ? meta.hasResult !== false : true
   // 결과 아래 '보관함에 저장'(2026-12) — 결과 요소가 있는 도구만(레일 미니 결과와 같은 기준).
   // 매일·매초 바뀌는 값은 저장하면 곧 틀린 숫자가 되므로 뺀다: 전역일·D-day는 [홈에 고정](목표일 저장)이 대신하고, 시계·타이머는 저장할 결과가 없다

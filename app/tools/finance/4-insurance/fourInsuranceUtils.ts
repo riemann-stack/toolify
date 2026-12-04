@@ -7,8 +7,19 @@ import {
   INSURANCE_RATES, pensionBaseAt, pensionBaseUntil, toYearMonth,
   type PensionBasePeriod, type RateSet,
 } from '@/lib/krInsuranceRates'
+import { WEEKS_PER_MONTH } from '@/lib/krHourlyPay'
+import { BENEFIT_DAYS_2019 } from '@/lib/krUnemployment'
 
 export type InsuranceYear = 2025 | 2026
+
+/** 알바 탭의 주 → 월 환산 주 수 4.345 — lib/krHourlyPay WEEKS_PER_MONTH(365일 ÷ 7일 ÷ 12개월 = 4.3452…)를
+ *  소수 셋째 자리로 (계산기·가이드 문구가 같이 쓴다) */
+export const PART_TIME_WEEKS_PER_MONTH = Math.round(WEEKS_PER_MONTH * 1000) / 1000
+
+/** 구직급여 소정급여일수 범위 '120~270일' — 고용보험법 [별표 1](2019.10.1 이후 이직자), lib/krUnemployment BENEFIT_DAYS_2019.
+ *  가이드(고용보험 카드)와 계산기(알바 탭 혜택)가 같이 쓴다 */
+const UI_DAYS = Object.values(BENEFIT_DAYS_2019).flatMap(o => Object.values(o))
+export const UI_BENEFIT_DAYS_RANGE = `${Math.min(...UI_DAYS)}~${Math.max(...UI_DAYS)}일`
 export type CompanySize = 'under150' | 'under1000' | 'over1000'
 
 /** 선택 연도에 적용할 국민연금 기준소득월액 상·하한 구간.

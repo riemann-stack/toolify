@@ -8,6 +8,8 @@ import {
   EV_TAX_CAP, HYBRID_TAX_CAP, LIGHT_TAX_CAP, MULTI_CHILD_TAX_CAP, TWO_CHILD_TAX_RATE, TWO_CHILD_TAX_CAP,
   CAR_TAX_PER_CC_NON_BUSINESS, annualTaxByCC, EV_ANNUAL_TAX, annualTaxAgeDiscount, carAgeFromYears,
   ANNUAL_PREPAY_DISCOUNT, EDU_TAX_RATE, DIESEL_ENV_FEE_LAST_REG_YEAR, dieselEnvFeeApplies, bondRateFor,
+  MULTI_CHILD_RELIEF, LIGHT_CAR_CC_UNDER, LIGHT_CAR_RELIEF_UNTIL, LIGHT_CAR_FUEL_REFUND, DISABLED_CAR_RELIEF,
+  CAR_TAX_AGE_DISCOUNT, PREPAY_INTEREST_RATE,
   type CarType, type FuelType, type RegionId, type RegionInfo,
 } from '@/lib/krVehicleTax'
 
@@ -29,6 +31,27 @@ export const BOND_DISCOUNT_RATE = 0.12
 
 /** 번호판 발급비 + 등록 수수료 */
 export const REGISTRATION_FEE = 15_000
+
+/* ─── 페이지·계산기가 같이 쓰는 법정 숫자 문구 조각 — lib 값으로 만든다(손으로 치지 않기) ─── */
+/** 비율 → '5%'·'4.6%' (d = 소수 자릿수) */
+export const pctText = (r: number, d = 0): string => `${(r * 100).toFixed(d)}%`
+/** 금액 → '140만'·'75만' (원은 붙이지 않는다) */
+export const manText = (n: number): string => `${(n / 10_000).toLocaleString('ko-KR')}만`
+/** 'YYYY-MM-DD' 기한 → 연도 (2027) */
+export const yearOf = (date: string): number => Number(date.slice(0, 4))
+/** 1월 연납 공제율 '4.6%' · 공제 이자율 '5%' (지방세법 §128③·시행령 §125⑥) */
+export const PREPAY_PCT = pctText(ANNUAL_PREPAY_DISCOUNT, 1)
+export const PREPAY_INTEREST_PCT = pctText(PREPAY_INTEREST_RATE)
+/** 지방교육세 '30%' */
+export const EDU_TAX_PCT = pctText(EDU_TAX_RATE)
+/** 차령 경감 최대 '50%' · 단계 '3년 5% · 4년 10% · … · 12년 이상 50%' (지방세법 §127①2호) */
+export const AGE_DISCOUNT_MAX_PCT = pctText(CAR_TAX_AGE_DISCOUNT.max)
+export const AGE_DISCOUNT_STEPS = [CAR_TAX_AGE_DISCOUNT.fromAge, CAR_TAX_AGE_DISCOUNT.fromAge + 1]
+  .map(a => `${a}년 ${pctText(annualTaxAgeDiscount(a))}`)
+  .concat('…', `${CAR_TAX_AGE_DISCOUNT.capAge}년 이상 ${AGE_DISCOUNT_MAX_PCT}`)
+  .join(' · ')
+/** 환경개선부담금이 붙지 않는 첫 등록연도(유로5·6 추정) — 2012 */
+export const ENV_FEE_FREE_FROM_YEAR = DIESEL_ENV_FEE_LAST_REG_YEAR + 1
 
 /* ─── 환경개선부담금 (경유차) ─── */
 /* 부과 대상 판정(DIESEL_ENV_FEE_LAST_REG_YEAR·dieselEnvFeeApplies)은 lib/krVehicleTax.ts */
@@ -141,13 +164,16 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
 
   // 자동차세 본세 (현재 시점 — 올해 차령 = 경과 년수 + 1)
   let annualBase = isEV ? EV_ANNUAL_TAX : annualTaxByCC(inp.cc, isBusiness)
-  // 전기차는 배기량이 없어 이미 최저 정액 → 차령(연식) 경감 없음
-  const discount = isEV ? 0 : annualTaxAgeDiscount(carAgeFromYears(inp.yearsSinceReg))
+  // 차령 경감은 배기량으로 과세하는 비영업용 승용만(지방세법 §127①2호) — 전기차(그 밖의 승용, 정액)·영업용은 없다
+  const ageDiscountApplies = !isEV && !isBusiness
+  const discount = ageDiscountApplies ? annualTaxAgeDiscount(carAgeFromYears(inp.yearsSinceReg)) : 0
   annualBase = annualBase * (1 - discount)
   let annualCarTax = annualBase
   if (inp.prepay) annualCarTax = annualCarTax * (1 - ANNUAL_PREPAY_DISCOUNT)
   if (fullExempt) annualCarTax = 0
-  const annualEduTax = annualCarTax * EDU_TAX_RATE
+  // 지방교육세 — 비영업용 승용자동차의 자동차세에만 붙는다(지방세법 §150 7호·§151①7호). 영업용은 없다
+  const eduTaxRate = isBusiness ? 0 : EDU_TAX_RATE
+  const annualEduTax = annualCarTax * eduTaxRate
 
   // 환경부담금 (유로4 이하 경유차만 — 등록연도로 추정)
   const regYear = TAX_BASE_YEAR - Math.max(0, Math.floor(inp.yearsSinceReg))
@@ -171,12 +197,12 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
   for (let y = 1; y <= inp.yearsToHold; y++) {
     const carAge = carAgeFromYears(inp.yearsSinceReg) + y - 1 // 1년차 = 올해 차령
     let yearBase = isEV ? EV_ANNUAL_TAX : annualTaxByCC(inp.cc, isBusiness)
-    const yDiscount = isEV ? 0 : annualTaxAgeDiscount(carAge)
+    const yDiscount = ageDiscountApplies ? annualTaxAgeDiscount(carAge) : 0
     yearBase = yearBase * (1 - yDiscount)
     let yCarTax = yearBase
     if (inp.prepay) yCarTax = yCarTax * (1 - ANNUAL_PREPAY_DISCOUNT)
-    if (fullExempt) { exemptedAnnualSum += yCarTax * (1 + EDU_TAX_RATE); yCarTax = 0 }
-    const yEduTax = yCarTax * EDU_TAX_RATE
+    if (fullExempt) { exemptedAnnualSum += yCarTax * (1 + eduTaxRate); yCarTax = 0 }
+    const yEduTax = yCarTax * eduTaxRate
     const yEnvFee = envFeeApplies ? dieselEnvironmentFee(inp.cc) : 0
     const yFuelTax = annualFuelTax  // 매년 같다고 가정 (주행거리 동일)
     const yTotal = Math.round(yCarTax + yEduTax + yEnvFee + yFuelTax)
@@ -213,7 +239,7 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
 /* ─── 라벨 ─── */
 export const CAR_TYPE_LABEL: Record<CarType, string> = {
   normal:   '일반 승용',
-  light:    '경차 (1000cc↓)',
+  light:    `경차 (${LIGHT_CAR_CC_UNDER}cc↓)`,
   business: '영업용',
   ev:       '전기·수소',
   hybrid:   '하이브리드',
@@ -227,11 +253,14 @@ export const FUEL_LABEL: Record<FuelType, string> = {
   hybrid:   '하이브리드',
 }
 
+/* 다자녀 감면 요건(18세 미만·6인승 이하·기한) — lib MULTI_CHILD_RELIEF (지방세특례제한법 §22의2) */
+const MC = MULTI_CHILD_RELIEF
+
 export const EXEMPTION_LABEL = {
   none:        { name: '해당 없음',     desc: '일반 가구' },
-  two_child:   { name: '다자녀 (18세 미만 2명)', desc: '1대 취득세 50% 경감 — 6인승↓ 70만 한도 (2027년까지)' },
-  multi_child: { name: '다자녀 (18세 미만 3명+)', desc: '1대 취득세 면제 — 6인승↓ 140만 한도 (2027년까지)' },
-  disabled:    { name: '장애인 (장애 정도 심함 등)', desc: '본인 명의 1대 — 취득세·자동차세 면제 (승용 2000cc↓ 가정)' },
+  two_child:   { name: `다자녀 (${MC.childUnderAge}세 미만 2명)`, desc: `1대 취득세 ${pctText(TWO_CHILD_TAX_RATE)} 경감 — ${MC.cappedMaxSeats}인승↓ ${manText(TWO_CHILD_TAX_CAP)} 한도 (${yearOf(MC.until)}년까지)` },
+  multi_child: { name: `다자녀 (${MC.childUnderAge}세 미만 3명+)`, desc: `1대 취득세 면제 — ${MC.cappedMaxSeats}인승↓ ${manText(MULTI_CHILD_TAX_CAP)} 한도 (${yearOf(MC.until)}년까지)` },
+  disabled:    { name: '장애인 (장애 정도 심함 등)', desc: `본인 명의 1대 — 취득세·자동차세 면제 (승용 ${DISABLED_CAR_RELIEF.maxCc}cc↓ 가정)` },
   merit:       { name: '상이 국가유공자', desc: '상이등급 판정 등 요건 충족 본인 명의 1대 — 취득세·자동차세 면제' },
 } as const
 
@@ -241,10 +270,13 @@ export const CAR_TYPES: CarType[] = ['normal', 'light', 'business', 'ev', 'hybri
 export const FUEL_TYPES: FuelType[] = ['gasoline', 'diesel', 'lpg', 'electric', 'hybrid']
 
 /* ─── 자동차세 cc별 단가표 (가이드용) ─── */
+const [CC1, CC2, CC3] = CAR_TAX_PER_CC_NON_BUSINESS
+/** 예시 배기량의 연 본세(천 원 단위) — '약 80,000원/년' */
+const approxAnnualTax = (cc: number) => `약 ${(Math.round(annualTaxByCC(cc, false) / 1000) * 1000).toLocaleString('ko-KR')}원/년`
 export const TAX_TABLE_NON_BUSINESS = [
-  { range: '~ 1000cc',    perCC: CAR_TAX_PER_CC_NON_BUSINESS[0].perCc, example: '경차 998cc → 약 80,000원/년' },
-  { range: '~ 1600cc',    perCC: CAR_TAX_PER_CC_NON_BUSINESS[1].perCc, example: '아반떼 1.6 → 약 224,000원/년' },
-  { range: '1600cc 초과', perCC: CAR_TAX_PER_CC_NON_BUSINESS[2].perCc, example: '쏘나타 2.0 → 약 400,000원/년' },
+  { range: `~ ${CC1.ccMax}cc`,    perCC: CC1.perCc, example: `경차 998cc → ${approxAnnualTax(998)}` },
+  { range: `~ ${CC2.ccMax}cc`,    perCC: CC2.perCc, example: `아반떼 1.6 → ${approxAnnualTax(1598)}` },
+  { range: `${CC2.ccMax}cc 초과`, perCC: CC3.perCc, example: `쏘나타 2.0 → ${approxAnnualTax(1999)}` },
 ]
 
 /* ─── 양도 안내 ─── */
@@ -261,12 +293,12 @@ export const TRANSFER_NOTE = {
 
 /* ─── 절세 팁 ─── */
 export const SAVING_TIPS = [
-  { title: '자동차세 연납 (1월)', detail: '1월 일괄 납부 시 약 4.6% 할인 (2026년 공제율 5%). 3/6/9월 납부 대비 큰 절감' },
-  { title: '친환경차 선택',         detail: '전기차 취득세 140만원 면제 + 자동차세 13만원 정액. 5년 보유 시 약 200~400만원 절감' },
-  { title: '다자녀 가구',      detail: '18세 미만 자녀 3명 이상은 1대 취득세 면제(6인승↓ 140만 한도), 2명은 50% 경감(70만 한도) — 2027년까지' },
-  { title: '경차 선택',             detail: '취득세 75만원까지 면제(2027년까지)·공채 매입 면제, 경차 유류세 환급 연 30만원 한도' },
+  { title: '자동차세 연납 (1월)', detail: `1월 일괄 납부 시 약 ${PREPAY_PCT} 할인 (${TAX_BASE_YEAR}년 공제율 ${PREPAY_INTEREST_PCT}). 3/6/9월 납부 대비 큰 절감` },
+  { title: '친환경차 선택',         detail: `전기차 취득세 ${manText(EV_TAX_CAP)}원 면제 + 자동차세 ${manText(EV_ANNUAL_TAX * (1 + EDU_TAX_RATE))}원 정액. 5년 보유 시 약 200~400만원 절감` },
+  { title: '다자녀 가구',      detail: `${MC.childUnderAge}세 미만 자녀 3명 이상은 1대 취득세 면제(${MC.cappedMaxSeats}인승↓ ${manText(MULTI_CHILD_TAX_CAP)} 한도), 2명은 ${pctText(TWO_CHILD_TAX_RATE)} 경감(${manText(TWO_CHILD_TAX_CAP)} 한도) — ${yearOf(MC.until)}년까지` },
+  { title: '경차 선택',             detail: `취득세 ${manText(LIGHT_TAX_CAP)}원까지 면제(${yearOf(LIGHT_CAR_RELIEF_UNTIL)}년까지)·공채 매입 면제, 경차 유류세 환급 연 ${manText(LIGHT_CAR_FUEL_REFUND.annualCap)}원 한도` },
   { title: '장애인·상이 국가유공자', detail: '요건을 갖춘 본인 명의 1대 한정 — 취득세·자동차세 모두 면제' },
-  { title: '노후 경유차',           detail: '유로4 이하(대략 2011년 이전 제작) 경유차는 환경개선부담금 부과. 조기폐차 지원금 활용' },
-  { title: '12년 이상 보유',        detail: '자동차세 최대 50% 감면. 장기 보유 가성비 ↑' },
-  { title: '배기량 선택',           detail: '1600cc 이하는 cc당 140원, 초과는 200원. 단가 차이로 연 10만원+ 차이' },
+  { title: '노후 경유차',           detail: `유로4 이하(대략 ${DIESEL_ENV_FEE_LAST_REG_YEAR}년 이전 제작) 경유차는 환경개선부담금 부과. 조기폐차 지원금 활용` },
+  { title: `${CAR_TAX_AGE_DISCOUNT.capAge}년 이상 보유`,        detail: `자동차세 최대 ${AGE_DISCOUNT_MAX_PCT} 감면. 장기 보유 가성비 ↑` },
+  { title: '배기량 선택',           detail: `${CC2.ccMax}cc 이하는 cc당 ${CC2.perCc}원, 초과는 ${CC3.perCc}원. 단가 차이로 연 10만원+ 차이` },
 ]

@@ -17,7 +17,14 @@ import {
   simulatePrepayment,
   simulateRateChanges,
   simulateRefinance,
+  DSR_LIMIT_PCT,
+  DSR_LIMIT_NONBANK_PCT,
+  LTV_PCT,
+  PREPAY_FEE_YEARS,
+  PREPAY_FEE_WINDOW,
+  mortgageCapTiersText,
 } from './loanUtils'
+import { DSR_LIMIT_RATIO } from '@/lib/krLoanRules'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 
@@ -63,7 +70,7 @@ const stepMax = (k: 'm' | 't') => Math.max(...STEP.map(x => x[k]))
 const PREPAY_BASE = { principal: P, annualRate: RATE, months: N, prepaymentMonth: 24, prepaymentAmount: 10_000_000, prepaymentFeeRate: 0 }
 const PREPAY_PERIOD = simulatePrepayment({ ...PREPAY_BASE, prepaymentMode: 'reduce-period' })
 const PREPAY_PAYMENT = simulatePrepayment({ ...PREPAY_BASE, prepaymentMode: 'reduce-payment' })
-const FEE_ROWS = [6, 12, 24, 30, 36].map(m => ({ m, fee: prepaymentFeeAt(10_000_000, 0.6, m, N) }))
+const FEE_ROWS = [6, 12, 24, 30, PREPAY_FEE_WINDOW].map(m => ({ m, fee: prepaymentFeeAt(10_000_000, 0.6, m, N) }))
 
 /* §5 갈아타기 예시 (잔액 2.5억, 5% → 4%, 남은 25년, 부대비용 350만 원) */
 const REFI = simulateRefinance({
@@ -79,6 +86,17 @@ const AFF_45 = calcAffordableLoan({ monthlyPayment: 1_000_000, annualRate: 4.5, 
 const AFF_35 = calcAffordableLoan({ monthlyPayment: 1_000_000, annualRate: 3.5, months: 360 })
 const AFF_55 = calcAffordableLoan({ monthlyPayment: 1_000_000, annualRate: 5.5, months: 360 })
 const AFF_45_10Y = calcAffordableLoan({ monthlyPayment: 1_000_000, annualRate: 4.5, months: 120 })
+
+/* §FAQ DSR·LTV 예시 — 규제 수치는 lib/krLoanRules(loanUtils 경유) */
+const DSR_EX_INCOME = 50_000_000
+const DSR_EX_YEARLY = Math.round(DSR_EX_INCOME * DSR_LIMIT_RATIO)
+const LTV_EX_PRICE = 500_000_000
+/** 원 → '3억 5천만'·'3억'·'3억 2,500만' (LTV 예시) */
+const eokText = (v: number) => {
+  const eok = Math.floor(v / 1e8), restMan = Math.round((v % 1e8) / 1e4)
+  const rest = restMan === 0 ? '' : restMan % 1000 === 0 ? `${restMan / 1000}천만` : `${restMan.toLocaleString('ko-KR')}만`
+  return [eok > 0 ? `${eok}억` : '', rest].filter(Boolean).join(' ')
+}
 
 const cell: React.CSSProperties = { padding: '10px 12px', color: 'var(--text)', borderBottom: '1px solid var(--border)' }
 const numCell: React.CSSProperties = { ...cell, textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
@@ -111,15 +129,15 @@ const FAQ_LD = [
               },
               {
                 q: 'DSR(총부채원리금상환비율)이란 무엇인가요?',
-                a: 'DSR은 <strong>연간 모든 대출의 원리금 상환액이 연소득에서 차지하는 비율</strong>입니다. 은행권은 차주 단위 DSR 40%를 적용해, 연소득 5,000만 원이면 연간 원리금 상환액이 2,000만 원(월 약 167만 원)을 넘는 대출이 제한됩니다. 변동·혼합금리 대출은 한도를 계산할 때 가산금리(스트레스 금리)를 더해 실제보다 높은 금리로 상환액을 잡습니다.',
+                a: `DSR은 <strong>연간 모든 대출의 원리금 상환액이 연소득에서 차지하는 비율</strong>입니다. 은행권은 차주 단위 DSR ${DSR_LIMIT_PCT}%를 적용해, 연소득 ${man(DSR_EX_INCOME)}이면 연간 원리금 상환액이 ${man(DSR_EX_YEARLY)}(월 약 ${man(DSR_EX_YEARLY / 12)})을 넘는 대출이 제한됩니다. 변동·혼합금리 대출은 한도를 계산할 때 가산금리(스트레스 금리)를 더해 실제보다 높은 금리로 상환액을 잡습니다.`,
               },
               {
                 q: 'LTV(담보인정비율)란 무엇인가요?',
-                a: 'LTV는 <strong>담보 주택 가격 대비 대출 가능 금액의 비율</strong>입니다. LTV 70%면 5억 원 주택에 최대 3억 5천만 원입니다. 2025년 10·15 대책 이후 서울 전역·경기 12곳 등 규제지역은 LTV 40%(생애최초 구입은 70%)이고, 수도권·규제지역은 주택 가격에 따라 주담대 최대 금액(15억 원 이하 6억·25억 원 이하 4억·초과 2억)도 따로 묶여 있습니다. 실제 한도는 LTV·DSR·금액 상한 중 가장 작은 값입니다.',
+                a: `LTV는 <strong>담보 주택 가격 대비 대출 가능 금액의 비율</strong>입니다. LTV ${LTV_PCT.nonRegulated}%면 ${eokText(LTV_EX_PRICE)} 원 주택에 최대 ${eokText(LTV_EX_PRICE * LTV_PCT.nonRegulated / 100)} 원입니다. 2025년 10·15 대책 이후 서울 전역·경기 12곳 등 규제지역은 LTV ${LTV_PCT.regulated}%(생애최초 구입은 ${LTV_PCT.firstTime}%)이고, 수도권·규제지역은 주택 가격에 따라 주담대 최대 금액(${mortgageCapTiersText('·', ' 원')})도 따로 묶여 있습니다. 실제 한도는 LTV·DSR·금액 상한 중 가장 작은 값입니다.`,
               },
               {
                 q: '중도상환수수료는 언제까지, 얼마나 내나요?',
-                a: '금융소비자보호법상 중도상환수수료는 <strong>대출 계약일부터 3년 이내에 갚는 경우에만</strong> 받을 수 있고, 보통 &lsquo;상환 원금 × 수수료율 × (3년 − 경과 기간) ÷ 3년&rsquo;으로 남은 기간에 비례해 줄어듭니다. 2025년 1월 13일 이후 신규 약정은 실비용 범위에서만 부과하도록 바뀌어 은행권 수수료율이 주담대 0.6% 안팎, 신용대출 0.1% 안팎으로 낮아졌고, 그 전 약정은 1.2~1.5% 수준이 많습니다. 본 도구의 <strong>[중도상환] 탭</strong>에 약정 수수료율을 넣으면 경과 기간을 반영한 수수료와 순절감액을 계산합니다.',
+                a: `금융소비자보호법상 중도상환수수료는 <strong>대출 계약일부터 ${PREPAY_FEE_YEARS}년 이내에 갚는 경우에만</strong> 받을 수 있고, 보통 &lsquo;상환 원금 × 수수료율 × (${PREPAY_FEE_YEARS}년 − 경과 기간) ÷ ${PREPAY_FEE_YEARS}년&rsquo;으로 남은 기간에 비례해 줄어듭니다. 2025년 1월 13일 이후 신규 약정은 실비용 범위에서만 부과하도록 바뀌어 은행권 수수료율이 주담대 0.6% 안팎, 신용대출 0.1% 안팎으로 낮아졌고, 그 전 약정은 1.2~1.5% 수준이 많습니다. 본 도구의 <strong>[중도상환] 탭</strong>에 약정 수수료율을 넣으면 경과 기간을 반영한 수수료와 순절감액을 계산합니다.`,
               },
               {
                 q: '대출이자 계산기의 결과가 실제와 다를 수 있나요?',
@@ -131,11 +149,11 @@ const FAQ_LD = [
               },
               {
                 q: '갈아타기 손익분기는 어떻게 계산하나요?',
-                a: `<strong>손익분기(개월) = 부대비용 ÷ 월 절감액</strong>입니다. 잔액 2.5억 원을 연 5% → 4%(남은 25년 그대로)로 갈아타면 월 약 ${won(-REFI.monthlyPaymentDiff)} 줄고, 부대비용이 350만 원이면 ${REFI.breakEvenMonths}개월 뒤부터 이득입니다. 변동금리로 갈아탄다면 이후 금리 변동, 새 대출의 중도상환수수료 기간(다시 3년)도 함께 고려하세요. 본 도구의 <strong>[갈아타기] 탭</strong>에서 자동 계산됩니다.`,
+                a: `<strong>손익분기(개월) = 부대비용 ÷ 월 절감액</strong>입니다. 잔액 2.5억 원을 연 5% → 4%(남은 25년 그대로)로 갈아타면 월 약 ${won(-REFI.monthlyPaymentDiff)} 줄고, 부대비용이 350만 원이면 ${REFI.breakEvenMonths}개월 뒤부터 이득입니다. 변동금리로 갈아탄다면 이후 금리 변동, 새 대출의 중도상환수수료 기간(다시 ${PREPAY_FEE_YEARS}년)도 함께 고려하세요. 본 도구의 <strong>[갈아타기] 탭</strong>에서 자동 계산됩니다.`,
               },
               {
                 q: '변동금리 대출에서 금리 인상에 어떻게 대비하나요?',
-                a: `본 도구의 <strong>[금리 변동] 탭</strong>으로 +0.5%p·+1%p·+2%p 시 월 부담을 먼저 확인하세요. 3억 원·연 4%·30년이면 +1%p에 월 약 ${won(RATE_CHANGE.find(r => r.delta === 1)?.monthlyDiff ?? 0)}, +2%p에 월 약 ${won(RATE_CHANGE.find(r => r.delta === 2)?.monthlyDiff ?? 0)}이 늘어납니다. 대비책은 비상금 확보, 고정·혼합금리 일부 전환, 여유 자금 중도상환(3년 경과 후면 수수료 없음)입니다.`,
+                a: `본 도구의 <strong>[금리 변동] 탭</strong>으로 +0.5%p·+1%p·+2%p 시 월 부담을 먼저 확인하세요. 3억 원·연 4%·30년이면 +1%p에 월 약 ${won(RATE_CHANGE.find(r => r.delta === 1)?.monthlyDiff ?? 0)}, +2%p에 월 약 ${won(RATE_CHANGE.find(r => r.delta === 2)?.monthlyDiff ?? 0)}이 늘어납니다. 대비책은 비상금 확보, 고정·혼합금리 일부 전환, 여유 자금 중도상환(${PREPAY_FEE_YEARS}년 경과 후면 수수료 없음)입니다.`,
               },
               {
                 q: '월 100만원씩 갚을 수 있으면 얼마까지 빌릴 수 있나요?',
@@ -299,8 +317,8 @@ export default function LoanPage() {
             중도상환 — 언제 얼마 갚아야 유리한가?
           </h2>
           <p className="g-p">
-            중도상환하면 갚은 원금만큼 이후 이자가 사라지지만, 계약 후 3년 안에는 중도상환수수료가 붙습니다. 그래서 판단 기준은 <strong>순절감 = 줄어든 이자 − 수수료</strong>입니다.
-            금융소비자보호법은 대출일부터 3년이 지난 뒤의 상환에는 수수료를 받지 못하게 하고 있고, 은행은 보통 남은 기간에 비례해 수수료를 줄여 받습니다. 계산기도 같은 방식(상환액 × 수수료율 × (36 − 경과 개월) ÷ 36)을 씁니다.
+            중도상환하면 갚은 원금만큼 이후 이자가 사라지지만, 계약 후 {PREPAY_FEE_YEARS}년 안에는 중도상환수수료가 붙습니다. 그래서 판단 기준은 <strong>순절감 = 줄어든 이자 − 수수료</strong>입니다.
+            금융소비자보호법은 대출일부터 {PREPAY_FEE_YEARS}년이 지난 뒤의 상환에는 수수료를 받지 못하게 하고 있고, 은행은 보통 남은 기간에 비례해 수수료를 줄여 받습니다. 계산기도 같은 방식(상환액 × 수수료율 × ({PREPAY_FEE_WINDOW} − 경과 개월) ÷ {PREPAY_FEE_WINDOW})을 씁니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -312,7 +330,7 @@ export default function LoanPage() {
                 {FEE_ROWS.map(r => (
                   <tr key={r.m}>
                     <td style={cell}>대출 후 {r.m}개월</td>
-                    <td style={numCell}>{Math.round(((36 - r.m) / 36) * 100)}%</td>
+                    <td style={numCell}>{Math.round(((PREPAY_FEE_WINDOW - r.m) / PREPAY_FEE_WINDOW) * 100)}%</td>
                     <td style={{ ...numCell, fontWeight: 700 }}>{won(r.fee)}</td>
                   </tr>
                 ))}
@@ -323,7 +341,7 @@ export default function LoanPage() {
             <div style={box}>
               <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--success)', marginBottom: '6px' }}>중도상환이 유리한 경우</p>
               <ul className="g-list" style={{ margin: 0, fontSize: 14 }}>
-                <li>대출 후 3년이 지나 수수료가 없을 때</li>
+                <li>대출 후 {PREPAY_FEE_YEARS}년이 지나 수수료가 없을 때</li>
                 <li>대출 금리가 예금·투자 기대수익률보다 높을 때</li>
                 <li>비상금을 따로 확보해 둔 상태일 때</li>
               </ul>
@@ -331,7 +349,7 @@ export default function LoanPage() {
             <div style={box}>
               <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--danger)', marginBottom: '6px' }}>신중해야 할 경우</p>
               <ul className="g-list" style={{ margin: 0, fontSize: 14 }}>
-                <li>3년 이내 + 수수료율이 높은 예전 약정(1.2~1.5%)</li>
+                <li>{PREPAY_FEE_YEARS}년 이내 + 수수료율이 높은 예전 약정(1.2~1.5%)</li>
                 <li>더 높은 금리의 다른 빚이 있을 때 (그쪽 먼저)</li>
                 <li>갚고 나면 비상금이 바닥날 때</li>
               </ul>
@@ -389,7 +407,7 @@ export default function LoanPage() {
             </table>
           </div>
           <Callout tone="tip" title="대비 방법">
-            비상금을 몇 달치 납입액만큼 따로 두고, 금리가 오를 때 고정·혼합금리로 일부 전환할 수 있는지 은행에 확인해 두세요. 대출 후 3년이 지나 수수료가 없어지면 여유 자금으로 원금을 줄이는 것이 금리 상승에 가장 확실한 대비입니다.
+            비상금을 몇 달치 납입액만큼 따로 두고, 금리가 오를 때 고정·혼합금리로 일부 전환할 수 있는지 은행에 확인해 두세요. 대출 후 {PREPAY_FEE_YEARS}년이 지나 수수료가 없어지면 여유 자금으로 원금을 줄이는 것이 금리 상승에 가장 확실한 대비입니다.
           </Callout>
         </section>
 
@@ -408,8 +426,8 @@ export default function LoanPage() {
                 연간 모든 대출 원리금 ÷ 연소득 × 100
               </p>
               <ul className="g-list" style={{ margin: 0, fontSize: 14 }}>
-                <li>은행권 한도: <strong>40%</strong></li>
-                <li>2금융권 한도: <strong>50%</strong></li>
+                <li>은행권 한도: <strong>{DSR_LIMIT_PCT}%</strong></li>
+                <li>2금융권 한도: <strong>{DSR_LIMIT_NONBANK_PCT}%</strong></li>
                 <li>스트레스 DSR: 변동·혼합금리에 가산금리를 얹어 한도 산정 — 단계별 가산율은 <Link href="/tools/finance/dsr">DSR 계산기</Link> 참고</li>
               </ul>
             </div>
@@ -419,10 +437,10 @@ export default function LoanPage() {
                 담보 주택 가격 대비 대출 가능 비율
               </p>
               <ul className="g-list" style={{ margin: 0, fontSize: 14 }}>
-                <li>비규제 지역: <strong>70%</strong></li>
-                <li>규제 지역(2025.10.15 이후 서울 전역·경기 12곳 등): <strong>40%</strong></li>
-                <li>생애최초 구입: 수도권·규제지역 <strong>70%</strong></li>
-                <li>수도권·규제지역 주담대 금액 상한: 주택가 15억 이하 6억 · 25억 이하 4억 · 초과 2억</li>
+                <li>비규제 지역: <strong>{LTV_PCT.nonRegulated}%</strong></li>
+                <li>규제 지역(2025.10.15 이후 서울 전역·경기 12곳 등): <strong>{LTV_PCT.regulated}%</strong></li>
+                <li>생애최초 구입: 수도권·규제지역 <strong>{LTV_PCT.firstTime}%</strong></li>
+                <li>수도권·규제지역 주담대 금액 상한: 주택가 {mortgageCapTiersText(' · ')}</li>
               </ul>
             </div>
           </div>

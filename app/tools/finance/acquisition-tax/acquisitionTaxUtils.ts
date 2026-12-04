@@ -4,7 +4,7 @@
    ────────────────────────────────────────────────────── */
 import {
   calcAcquisitionTaxByCause, calcHouseAcquisitionTax, applyFirstHomeRelief, firstHomeIneligibility, firstHomeReliefBase,
-  isFirstHomeCapKind, FIRST_HOME_RELIEF,
+  isFirstHomeCapKind, FIRST_HOME_RELIEF, GIFT_HOUSE_HEAVY_MIN_STD_VALUE,
   type AcqCause, type AcqProperty, type AcqTaxBreakdown, type AcquisitionInput,
   type FirstHomeCapKind, type FirstHomeRelief,
 } from '@/lib/krAcquisitionTax'
@@ -225,7 +225,7 @@ export function buildCauseCompare(value: number, property: AcqProperty, over85: 
     { key: 'gift', label: '증여', b: calcAcquisitionTaxByCause({ ...base, cause: 'gift', property }) },
   ]
   if (property === 'house') {
-    rows.push({ key: 'giftHeavy', label: '증여 (조정·3억 이상 중과)', b: calcAcquisitionTaxByCause({ ...base, cause: 'gift', property, adjusted: true, giftStdValueOver3eok: true }) })
+    rows.push({ key: 'giftHeavy', label: `증여 (조정·${GIFT_HOUSE_HEAVY_MIN_STD_VALUE / 100_000_000}억 이상 중과)`, b: calcAcquisitionTaxByCause({ ...base, cause: 'gift', property, adjusted: true, giftStdValueOver3eok: true }) })
   }
   rows.push({ key: 'inherit', label: '상속', b: calcAcquisitionTaxByCause({ ...base, cause: 'inherit', property }) })
   if (property === 'house') {

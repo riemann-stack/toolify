@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   path: '/tools/finance/deposit-interest',
   title: '예금 적금 이자 계산기 — 세후 만기 수령액·단리 월복리·비과세',
   description:
-    `정기예금·정기적금 이자를 단리·월복리로 계산하고 이자소득세 ${WITHHOLDING_PCT}%·지방소득세(10원 미만 절사)를 뺀 세후 만기 수령액을 보여 줍니다. 적금↔예금 금리 환산, 비과세종합저축·상호금융 예탁금 과세까지.`,
+    `정기예금·정기적금 이자를 단리·월복리로 계산하고 이자소득세 ${WITHHOLDING_PCT}%·지방소득세(${TAX_ROUNDING_UNIT}원 미만 절사)를 뺀 세후 만기 수령액을 보여 줍니다. 적금↔예금 금리 환산, 비과세종합저축·상호금융 예탁금 과세까지.`,
   keywords: [
     '예금이자계산기', '적금이자계산기', '예적금 이자 계산', '세후이자', '만기수령액',
     `이자소득세 ${GENERAL_FIN_TAX_PCT}`, '적금 실효금리', '월복리 적금', '단리 복리 차이',
@@ -160,7 +160,7 @@ const FAQ_LD = [
   },
   {
     q: '비과세종합저축은 누가 가입할 수 있나요?',
-    a: `${TFS.article}에 따라 ${TFS.eligible.slice(0, 5).join(', ')} 등이 1인당 저축원금 ${manwon(TFS.limitPerPerson)}까지 가입할 수 있고, 이자·배당에 세금이 붙지 않습니다. ${TFS_CHANGE} 이후 가입분부터 65세 이상 요건이 &lsquo;기초연금 수급자&rsquo;로 좁혀졌고, 가입 기한은 ${TFS_UNTIL}입니다. ${TFS.excluded}은 가입할 수 없습니다.`,
+    a: `${TFS.article}에 따라 ${TFS.eligible.slice(0, 5).join(', ')} 등이 1인당 저축원금 ${manwon(TFS.limitPerPerson)}까지 가입할 수 있고, 이자·배당에 세금이 붙지 않습니다. ${TFS_CHANGE} 이후 가입분부터 ${TFS.seniorAge}세 이상 요건이 &lsquo;기초연금 수급자&rsquo;로 좁혀졌고, 가입 기한은 ${TFS_UNTIL}입니다. ${TFS.excluded}은 가입할 수 없습니다.`,
   },
   {
     q: `농협·새마을금고 예탁금은 세금이 정말 ${COOP_RURAL_PCT}%뿐인가요?`,
@@ -187,7 +187,7 @@ export default function DepositInterestPage() {
         <ToolIconBadge href="/tools/finance/deposit-interest" />예·적금 이자 계산기
       </h1>
       <p className="tp-lead">
-        정기예금·정기적금의 세전 이자와 <strong>세금을 뗀 만기 수령액</strong>을 계산합니다. 이자소득세·지방소득세는 은행처럼 10원 미만을 버리고, 적금 금리를 예금 금리로 환산해 비교해 줍니다.
+        정기예금·정기적금의 세전 이자와 <strong>세금을 뗀 만기 수령액</strong>을 계산합니다. 이자소득세·지방소득세는 은행처럼 {TAX_ROUNDING_UNIT}원 미만을 버리고, 적금 금리를 예금 금리로 환산해 비교해 줍니다.
       </p>
 
       <UpdatedMeta
@@ -290,7 +290,7 @@ export default function DepositInterestPage() {
 
         {/* ── 3. 세금 ── */}
         <section>
-          <h2 className="g-h2">이자에서 떼는 세금 {GENERAL_FIN_TAX_PCT}% — 구성과 10원 미만 절사</h2>
+          <h2 className="g-h2">이자에서 떼는 세금 {GENERAL_FIN_TAX_PCT}% — 구성과 {TAX_ROUNDING_UNIT}원 미만 절사</h2>
           <p className="g-p">
             은행은 이자를 줄 때 세금을 먼저 떼고(원천징수) 나머지만 입금합니다. 일반 예·적금 이자에는 소득세 <strong>{WITHHOLDING_PCT}%</strong>가 붙고(<a href={LAW.it129} target="_blank" rel="noopener noreferrer">소득세법 §129①1호</a>),
             그 소득세의 {LOCAL_RATIO_PCT}%가 개인지방소득세로 함께 걷힙니다(<a href={LAW.local} target="_blank" rel="noopener noreferrer">지방세법 §103의13</a>). 이자 대비로는 {WITHHOLDING_PCT}% + {LOCAL_TAX_PCT}% = <strong>{GENERAL_FIN_TAX_PCT}%</strong>이고, 세후 이자는 대략 이자의 {NET_KEEP_PCT}%입니다.
@@ -298,7 +298,7 @@ export default function DepositInterestPage() {
           <p className="g-p">
             세액의 {TAX_ROUNDING_UNIT}원 미만 끝수는 버립니다(<a href={LAW.treasury} target="_blank" rel="noopener noreferrer">국고금 관리법 §47①</a>). 소득세를 먼저 {TAX_ROUNDING_UNIT}원 미만 절사하고, 그 소득세의 {LOCAL_RATIO_PCT}%를 다시 {TAX_ROUNDING_UNIT}원 미만 절사해 지방소득세를 구합니다.
             월 {won(BASE_SAV.amount)}원 적금의 세전 이자 {won(EX_SAV.grossInterest)}원이라면 소득세 {won(SAV_INC)}원, 지방소득세는 {won(SAV_LOC_RAW)}원에서 끝수를 버린 {won(SAV_LOC)}원으로 합계 {won(SAV_INC + SAV_LOC)}원입니다.
-            이자에 {GENERAL_FIN_TAX_PCT}%를 한 번에 곱한 {won(SAV_FLAT)}원과 몇 원 차이가 나는 것은 이 때문이고, 두 번 절사하므로 차이는 20원을 넘지 않습니다.
+            이자에 {GENERAL_FIN_TAX_PCT}%를 한 번에 곱한 {won(SAV_FLAT)}원과 몇 원 차이가 나는 것은 이 때문이고, 두 번 절사하므로 차이는 {2 * TAX_ROUNDING_UNIT}원을 넘지 않습니다.
           </p>
           <p className="g-p">
             원천징수세액이 {won(SMALL_TAX_EXEMPT_LIMIT)}원 미만이면 걷지 않는 소액부징수 규정(<a href={LAW.it86} target="_blank" rel="noopener noreferrer">소득세법 §86</a>)은 <strong>이자소득에는 적용되지 않습니다</strong>(같은 조 1호).
@@ -334,7 +334,7 @@ export default function DepositInterestPage() {
           <p className="g-p">
             <strong>비과세종합저축</strong>(<a href={LAW.tfs} target="_blank" rel="noopener noreferrer">{TFS.article}</a>)은 가입 대상자가 1인당 저축원금 <strong>{manwon(TFS.limitPerPerson)}</strong>까지 넣은 예·적금의 이자·배당에 세금을 전혀 매기지 않는 제도입니다.
             소득세·지방소득세가 모두 0원이라 위 예시 적금이라면 세전 이자 {won(EX_SAV.grossInterest)}원을 그대로 받습니다. 2025년 12월 개정으로 가입 기한이 <strong>{TFS_UNTIL}</strong>까지 연장되었고,
-            {' '}{TFS_CHANGE} 이후 가입분부터 고령자 요건이 &lsquo;만 65세 이상&rsquo;에서 &lsquo;만 65세 이상 기초연금 수급자&rsquo;로 좁혀졌습니다. 그 전에 가입한 계좌는 만기까지 비과세가 유지됩니다.
+            {' '}{TFS_CHANGE} 이후 가입분부터 고령자 요건이 &lsquo;만 {TFS.seniorAge}세 이상&rsquo;에서 &lsquo;만 {TFS.seniorAge}세 이상 기초연금 수급자&rsquo;로 좁혀졌습니다. 그 전에 가입한 계좌는 만기까지 비과세가 유지됩니다.
           </p>
           <ul className="g-list">
             {TFS.eligible.map(e => <li key={e}>{e}</li>)}
@@ -462,7 +462,7 @@ export default function DepositInterestPage() {
               { label: '조세특례제한법 §88의2 (비과세종합저축)', href: LAW.tfs },
               { label: '조세특례제한법 §89의3 (조합등예탁금)', href: LAW.coop },
               { label: '조세특례제한법 §88의5 (소득 기준)', href: LAW.coopIncome },
-              { label: '농어촌특별세법 §5 (감면세액의 10%)', href: LAW.rural },
+              { label: `농어촌특별세법 §5 (감면세액의 ${RURAL_RATIO_PCT}%)`, href: LAW.rural },
               { label: '국고금 관리법 §47 (끝수 계산)', href: LAW.treasury },
               { label: '국세청 — 금융소득의 수입시기', href: LAW.ntsTiming },
             ]}

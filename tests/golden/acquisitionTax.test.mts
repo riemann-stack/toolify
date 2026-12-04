@@ -11,7 +11,7 @@ import {
   calcHouseAcquisitionTax, calcNonHouseAcquisitionTax, standardHouseRatePpm,
   type HouseAcqInput,
 } from '../../lib/krAcquisitionTax'
-import { calcAcquisitionTax as auctionTaxMan, acquisitionTaxBreakdown } from '../../app/tools/finance/auction/auctionUtils'
+import { calcAcquisitionTax as auctionTaxMan, acquisitionTaxBreakdown, calcStampTax } from '../../app/tools/finance/auction/auctionUtils'
 
 const EOK = 100_000_000
 const house = (price: number, o: Partial<HouseAcqInput> = {}) =>
@@ -165,5 +165,16 @@ describe('경매(auction) 래퍼 — 만원 단위, 85㎡ 이하 가정', () => 
   })
   test('내역 라벨', () => {
     assert.equal(acquisitionTaxBreakdown(60_000, 'apt', 'own1', 'adjusted').label, '조정대상지역 2주택 중과 8%')
+  })
+  /* 인지세(만원) — 인지세법 §3①1호 부동산 소유권 이전 증서 정액: 1천만 초과~3천만 이하 2만, ~5천만 4만, ~1억 7만,
+     ~10억 15만, 10억 초과 35만. 1천만원 이하는 과세문서가 아니다. 주택은 기재금액 1억원 '이하'면 비과세(§6 5호) */
+  test('인지세 — 주택 1억 이하 비과세, 그 밖은 구간 정액', () => {
+    assert.equal(calcStampTax(9_000, 'apt'), 0)      // 아파트 9천만 — 주택 1억 이하
+    assert.equal(calcStampTax(10_000, 'villa'), 0)   // 빌라 정확히 1억 — '이하'라 비과세
+    assert.equal(calcStampTax(10_001, 'apt'), 15)    // 1억 초과 10억 이하 15만
+    assert.equal(calcStampTax(9_000, 'shop'), 7)     // 상가 9천만 — 주택 아님, 5천만 초과 1억 이하 7만
+    assert.equal(calcStampTax(2_000, 'land'), 2)     // 토지 2천만 — 1천만 초과 3천만 이하 2만
+    assert.equal(calcStampTax(1_000, 'land'), 0)     // 1천만 이하 — 과세문서 아님
+    assert.equal(calcStampTax(150_000, 'office'), 35) // 15억 — 10억 초과 35만
   })
 })

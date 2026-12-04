@@ -12,7 +12,12 @@ import {
   isPropertyType, isOwnerType, isRegion,
   calcLegalFee, calcStampTax, calcHousingBond,
   calcLoan, recommendLtv, recommendStressRate, mortgageCapMan, fmt, fmtMan,
+  ACQ_PCT, DSR_LIMIT_PCT, MORTGAGE_CAP_TEXT,
+  LTV_NON_REGULATED, LTV_NON_REGULATED_MULTI, LTV_REGULATED_NO_HOME, LTV_REGULATED_HAS_HOME, LTV_REGULATED_FIRST_TIME,
+  STRESS_RATE_REGULATED, STRESS_RATE_DEFAULT,
 } from './auctionUtils'
+import { LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, NATIONAL_HOUSING_AREA_M2 } from '@/lib/krAcquisitionTax'
+import { CG_ONE_HOUSE_MIN_HOLD_YEARS, CG_ADJUSTED_LIVE_REQUIREMENT } from '@/lib/krCapitalGainsTax'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 import { commaDisplay, stripComma } from '@/lib/numInput'
@@ -20,6 +25,13 @@ import { commaDisplay, stripComma } from '@/lib/numInput'
 type Tab = 'cost' | 'loan' | 'scenario' | 'analyze'
 
 const STORAGE_KEY = 'youtil_auction_v1'
+
+/** 양도세 1주택 비과세 요건 — '보유·거주 2년' (소득세법 시행령 §154①, lib/krCapitalGainsTax) */
+const ONE_HOUSE_REQ = CG_ONE_HOUSE_MIN_HOLD_YEARS === CG_ADJUSTED_LIVE_REQUIREMENT.minLiveYears
+  ? `보유·거주 ${CG_ONE_HOUSE_MIN_HOLD_YEARS}년`
+  : `보유 ${CG_ONE_HOUSE_MIN_HOLD_YEARS}년·거주 ${CG_ADJUSTED_LIVE_REQUIREMENT.minLiveYears}년`
+/** 저가주택 기준(억) — 공시가격 1억(비수도권 2억) */
+const LV_EOK = { capital: LV.capital / 100_000_000, nonCapital: LV.nonCapital / 100_000_000 }
 
 /** '명도비 (이사비·강제집행)' → 이름 '명도비' + 보조 '이사비·강제집행' (표·막대에서 '체납'이 두 번 나오던 것도 해결) */
 function costName(label: string): { name: string; sub: string } {
@@ -130,7 +142,7 @@ export default function AuctionClient() {
     switch (id) {
       case 'tax_acq': return calcAcquisitionTax(price, property, owner, region, isHouseProp && lowValue)
       case 'legal':   return calcLegalFee(price)
-      case 'stamp':   return calcStampTax(price)
+      case 'stamp':   return calcStampTax(price, property)
       case 'bond':    return calcHousingBond(price, property)
       default: return 0
     }
@@ -321,7 +333,7 @@ export default function AuctionClient() {
               onChange={(e) => setLowValue(e.target.checked)}
             />
             <span>
-              공시가격 <strong>1억 이하</strong> 주택 (비수도권 <strong>2억</strong>)
+              공시가격 <strong>{LV_EOK.capital}억 이하</strong> 주택 (비수도권 <strong>{LV_EOK.nonCapital}억</strong>)
               <small>정비구역 밖이면 다주택·법인도 중과 제외 · 낙찰가가 아닌 공시가격 기준</small>
             </span>
           </label>
@@ -329,7 +341,7 @@ export default function AuctionClient() {
         <p className={s.rateLine}>
           적용 취득세율 <strong className={s.cellAccent}>{acqRate.toFixed(2)}%</strong>{' '}
           ({fmtMan(acqBreakdown.total / 10_000)}) · {acqBreakdown.label}
-          {isHouseProp ? ' · 지방교육세 포함, 전용 85㎡ 이하 기준' : ' · 지방교육세·농어촌특별세 포함'}
+          {isHouseProp ? ` · 지방교육세 포함, 전용 ${NATIONAL_HOUSING_AREA_M2}㎡ 이하 기준` : ' · 지방교육세·농어촌특별세 포함'}
         </p>
       </div>
 
@@ -506,10 +518,10 @@ export default function AuctionClient() {
               </div>
               <p className={s.optDesc}>
                 {region === 'normal'
-                  ? '비규제지역 70% · 다주택·법인 60%'
+                  ? `비규제지역 ${LTV_NON_REGULATED}% · 다주택·법인 ${LTV_NON_REGULATED_MULTI}%`
                   : owner === 'live1'
-                    ? '규제지역 무주택자 40% · 생애최초 70% (10·15 대책)'
-                    : '규제지역 유주택·법인 0% · 처분조건부 1주택 40%'}
+                    ? `규제지역 무주택자 ${LTV_REGULATED_NO_HOME}% · 생애최초 ${LTV_REGULATED_FIRST_TIME}% (10·15 대책)`
+                    : `규제지역 유주택·법인 ${LTV_REGULATED_HAS_HOME}% · 처분조건부 1주택 ${LTV_REGULATED_NO_HOME}%`}
               </p>
             </div>
             <div className={s.pair}>
@@ -617,7 +629,7 @@ export default function AuctionClient() {
                   <tr><td>총 투자금</td><td className={s.cellMono}>{fmtMan(totalInvest)}</td></tr>
                   <tr className={s.cellSubtitle}><td colSpan={2}>대출 한도 비교</td></tr>
                   <tr><td>LTV {ltvPct}% 한도</td><td className={s.cellMono}>{fmtMan(loanResult.ltvLimit)}</td></tr>
-                  <tr><td>DSR 40% 한도<small className={s.cellSub}>스트레스 금리 반영</small></td><td className={s.cellMono}>{fmtMan(loanResult.dsrLimit)}</td></tr>
+                  <tr><td>DSR {DSR_LIMIT_PCT}% 한도<small className={s.cellSub}>스트레스 금리 반영</small></td><td className={s.cellMono}>{fmtMan(loanResult.dsrLimit)}</td></tr>
                   {Number.isFinite(loanResult.capLimit) && (
                     <tr><td>규제지역 주담대 금액 상한</td><td className={s.cellMono}>{fmtMan(loanResult.capLimit)}</td></tr>
                   )}
@@ -638,9 +650,9 @@ export default function AuctionClient() {
           <div className={s.warnCard}>
             <strong>LTV·DSR 안내</strong>
             <p>
-              • <strong>LTV (담보인정비율)</strong>: 부동산 가치 대비 대출 한도 — 비규제지역 70%(다주택·법인 60%), 규제지역 무주택자 40%(생애최초 70%), 규제지역 유주택자의 추가 구입은 0%, 처분조건부 1주택은 40% (2025.10.16 시행 10·15 대책, 경락잔금대출도 동일). 수도권은 6·27 대책 이후 다주택자의 추가 구입 주담대가 금지됐고, 1주택자는 기존 주택 처분 조건부로만 허용<br />
-              • <strong>금액 상한</strong>: 수도권·규제지역 주담대는 담보가 15억 이하 6억, 15~25억 4억, 25억 초과 2억까지<br />
-              • <strong>DSR (총부채원리금상환비율)</strong>: 연소득 대비 연 원리금 40% 한도 — 심사 때는 실제 금리에 스트레스 금리를 더해 계산(규제지역 주담대 3%p, 그 밖의 수도권 1.5%p가 기본이고 지방은 더 낮을 수 있음. 월 상환액은 실제 금리로 계산)<br />
+              • <strong>LTV (담보인정비율)</strong>: 부동산 가치 대비 대출 한도 — 비규제지역 {LTV_NON_REGULATED}%(다주택·법인 {LTV_NON_REGULATED_MULTI}%), 규제지역 무주택자 {LTV_REGULATED_NO_HOME}%(생애최초 {LTV_REGULATED_FIRST_TIME}%), 규제지역 유주택자의 추가 구입은 {LTV_REGULATED_HAS_HOME}%, 처분조건부 1주택은 {LTV_REGULATED_NO_HOME}% (2025.10.16 시행 10·15 대책, 경락잔금대출도 동일). 수도권은 6·27 대책 이후 다주택자의 추가 구입 주담대가 금지됐고, 1주택자는 기존 주택 처분 조건부로만 허용<br />
+              • <strong>금액 상한</strong>: 수도권·규제지역 주담대는 {MORTGAGE_CAP_TEXT}까지<br />
+              • <strong>DSR (총부채원리금상환비율)</strong>: 연소득 대비 연 원리금 {DSR_LIMIT_PCT}% 한도 — 심사 때는 실제 금리에 스트레스 금리를 더해 계산(규제지역 주담대 {STRESS_RATE_REGULATED}%p, 그 밖의 수도권 {STRESS_RATE_DEFAULT}%p가 기본이고 지방은 더 낮을 수 있음. 월 상환액은 실제 금리로 계산)<br />
               • 이 중 <strong>가장 작은 값</strong>이 실제 대출 가능액<br />
               • 대출 규제는 자주 바뀌니 입찰 전 <strong>은행·금융위원회</strong>에서 최신 기준을 확인하세요
             </p>
@@ -663,7 +675,7 @@ export default function AuctionClient() {
             <p className={s.heroSub}>
               {isHouseProp
                 ? '실거주 1주택 vs 다주택·법인 — 취득세 차이가 가장 큼'
-                : '비주택(오피스텔·상가·토지)은 명의 무관 동일 세율 4.6% — 명의별 차이 없음'}
+                : `비주택(오피스텔·상가·토지)은 명의 무관 동일 세율 ${ACQ_PCT.nonHouse}% — 명의별 차이 없음`}
             </p>
           </div>
 
@@ -725,10 +737,10 @@ export default function AuctionClient() {
           <div className={s.warnCard}>
             <strong>시나리오 활용 팁</strong>
             <p>
-              • <strong>무주택 → 1주택</strong>: 취득세 1.1~3.3% — 가장 유리 (양도세 비과세 요건은 보유·거주 2년으로 별개)<br />
-              • <strong>2주택째</strong>: 비규제지역 1주택 세율, 조정대상지역 8.4% 적용<br />
-              • <strong>3주택째</strong>: 비규제지역 8.4%, 조정대상지역 12.4%<br />
-              • <strong>4주택째 이상 / 법인</strong>: 12.4% — 공시가격 1억(비수도권 2억) 이하 주택은 중과 제외<br />
+              • <strong>무주택 → 1주택</strong>: 취득세 {ACQ_PCT.oneLow}~{ACQ_PCT.oneHigh}% — 가장 유리 (양도세 비과세 요건은 {ONE_HOUSE_REQ}으로 별개)<br />
+              • <strong>2주택째</strong>: 비규제지역 1주택 세율, 조정대상지역 {ACQ_PCT.sur8}% 적용<br />
+              • <strong>3주택째</strong>: 비규제지역 {ACQ_PCT.sur8}%, 조정대상지역 {ACQ_PCT.sur12}%<br />
+              • <strong>4주택째 이상 / 법인</strong>: {ACQ_PCT.sur12}% — 공시가격 {LV_EOK.capital}억(비수도권 {LV_EOK.nonCapital}억) 이하 주택은 중과 제외<br />
               • <strong>법인 명의</strong>: 종합소득세·종합부동산세 모두 부과, 1주택 특례 X
             </p>
           </div>

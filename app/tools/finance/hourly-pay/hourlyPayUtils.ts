@@ -13,7 +13,7 @@ import {
 } from '@/lib/krInsuranceRates'
 import { LOCAL_INCOME_TAX_RATIO, TAX_ROUNDING_UNIT } from '@/lib/krFinancialIncomeTax'
 import {
-  businessWithholdingRateFor, PREMIUM_RATES, PREMIUM_ROUNDING_UNIT, OVERTIME_WEEKLY_LIMIT,
+  businessWithholdingRateFor, PREMIUM_RATES, PREMIUM_ROUNDING_UNIT, OVERTIME_WEEKLY_LIMIT, NIGHT_WINDOW,
   WEEK_LEGAL_HOURS, DAY_LEGAL_HOURS, PROBATION_MIN_WAGE, BREAK_WAIVER_4H,
   weeklyHolidayHours, weeklyHolidayReason, splitLegalHours, splitHolidayHours, payMultiplier,
   requiredBreakMinutes, insuranceRatesFor, insuranceCoverage, toMonthly, tidy,
@@ -49,7 +49,7 @@ export const MAX_HOURLY = 1_000_000
 export const MAX_DAY_HOURS = 24
 export const MAX_BREAK_MINUTES = 600
 export const MAX_WEEK_EXTRA_HOURS = 100
-export const MAX_NIGHT_HOURS = 7 * 8   // 22~06시 = 하루 8시간 × 7일
+export const MAX_NIGHT_HOURS = 7 * (24 - NIGHT_WINDOW.start + NIGHT_WINDOW.end)   // 22~06시 = 하루 8시간 × 7일
 
 export interface HourlyPayInput {
   year: PayYear

@@ -15,7 +15,10 @@ import {
   type CapitalGainsInput,
   type PropertyType,
 } from './capitalGainsUtils'
-import { CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS } from '@/lib/krCapitalGainsTax'
+import {
+  CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS, CG_SHORT_TERM_YEARS as U, CG_ONE_HOUSE_MIN_HOLD_YEARS,
+  CG_ADJUSTED_LIVE_REQUIREMENT, LTSD_MIN_HOLD_YEARS, LTSD_TABLE2_MIN_LIVE_YEARS,
+} from '@/lib/krCapitalGainsTax'
 import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './capitalGains.module.css'
@@ -95,6 +98,8 @@ function fmtKrDate(iso: string): string {
 }
 /** 2028.1.1 이후 양도분부터 장기보유특별공제가 장기거주 소득공제로 바뀐다(계산은 2027년까지의 공제율) */
 const LTSD_REFORM_FROM = LTSD_ONE_HOUSE_PERIODS[1].from
+/** 비과세 상한 '12억' — 배지·안내 문구 */
+const TH_EOK = `${CG_HIGH_PRICE_THRESHOLD / 100_000_000}억`
 
 interface Stored {
   salePrice?: unknown
@@ -207,11 +212,11 @@ export default function CapitalGainsClient() {
   const displayRate = marginalRate(result.taxBase)
   // 세율과 풀이를 따로 — 세액 분해 표에서는 풀이를 이름 아래 줄에, 복사 요약에서는 '세율 (풀이)' 한 줄
   const [rateMain, rateNote] = result.shortTerm === 'under1'
-    ? [fmtPct(CG_SHORT_UNDER1_RATE), '1년 미만 단기 중과']
+    ? [fmtPct(CG_SHORT_UNDER1_RATE), `${U.under1}년 미만 단기 중과`]
     : result.shortTerm === 'under2'
-      ? [fmtPct(CG_SHORT_UNDER2_RATE), '2년 미만 단기 중과']
+      ? [fmtPct(CG_SHORT_UNDER2_RATE), `${U.under2}년 미만 단기 중과`]
       : result.shortTerm === 'presale'
-        ? [fmtPct(CG_PRESALE_RATE), '분양권 1년 이상 단일세율']
+        ? [fmtPct(CG_PRESALE_RATE), `분양권 ${U.under1}년 이상 단일세율`]
         : [fmtPct(displayRate), '한계세율']
   const rateLabel = `${rateMain} (${rateNote})`
 
@@ -322,11 +327,11 @@ export default function CapitalGainsClient() {
             </div>
           </div>
           {datesValid ? (
-            (isPresale || holdYears < 2) && (
+            (isPresale || holdYears < U.under2) && (
               <p className={s.helpText} style={{ color: 'var(--danger)' }}>
                 {isPresale
-                  ? <>분양권 → {holdYears < 1 ? '1년 미만 70%' : '1년 이상 60%'} 단일세율 적용</>
-                  : <>만 2년 미만 → 단기 중과세율 적용</>}
+                  ? <>분양권 → {holdYears < U.under1 ? `${U.under1}년 미만 ${fmtPct(CG_SHORT_UNDER1_RATE)}` : `${U.under1}년 이상 ${fmtPct(CG_PRESALE_RATE)}`} 단일세율 적용</>
+                  : <>만 {U.under2}년 미만 → 단기 중과세율 적용</>}
               </p>
             )
           ) : saleDate ? (
@@ -353,7 +358,7 @@ export default function CapitalGainsClient() {
           </div>
           {isPresale && (
             <p className={s.helpText}>
-              분양권은 1세대1주택 비과세·장기보유특별공제가 적용되지 않습니다. 보유 1년 미만이면 70%, 1년 이상이면 기간과 관계없이 60% 단일세율로 과세됩니다.
+              분양권은 1세대1주택 비과세·장기보유특별공제가 적용되지 않습니다. 보유 {U.under1}년 미만이면 {fmtPct(CG_SHORT_UNDER1_RATE)}, {U.under1}년 이상이면 기간과 관계없이 {fmtPct(CG_PRESALE_RATE)} 단일세율로 과세됩니다.
             </p>
           )}
 
@@ -383,7 +388,7 @@ export default function CapitalGainsClient() {
                   />
                   <label htmlFor="cg-livereq">
                     거주요건 충족
-                    <span>취득 당시 조정대상지역이었다면 2년 이상 거주해야 비과세·표2 공제 가능 — 비조정지역은 거주요건 없음(보유 2년)</span>
+                    <span>취득 당시 조정대상지역이었다면 {CG_ADJUSTED_LIVE_REQUIREMENT.minLiveYears}년 이상 거주해야 비과세·표2 공제 가능 — 비조정지역은 거주요건 없음(보유 {CG_ONE_HOUSE_MIN_HOLD_YEARS}년)</span>
                   </label>
                 </div>
               )}
@@ -444,7 +449,7 @@ export default function CapitalGainsClient() {
               <span className={`${s.badge} ${s.badgeFree}`}>요건 충족 가정 · 확정 아님</span>
             </div>
             <p className={s.heroFreeSub}>
-              1세대 1주택·보유 2년 이상·거주요건 충족 가정 시 양도가액 <strong>{fmtWon(CG_HIGH_PRICE_THRESHOLD)}원(12억) 이하</strong>는 비과세입니다. 실제 비과세 판정은 세대·거주·조정대상지역 등 개별 요건 확인이 필요합니다.
+              1세대 1주택·보유 {CG_ONE_HOUSE_MIN_HOLD_YEARS}년 이상·거주요건 충족 가정 시 양도가액 <strong>{fmtWon(CG_HIGH_PRICE_THRESHOLD)}원({TH_EOK}) 이하</strong>는 비과세입니다. 실제 비과세 판정은 세대·거주·조정대상지역 등 개별 요건 확인이 필요합니다.
             </p>
           </div>
         </ResultBand>
@@ -458,11 +463,11 @@ export default function CapitalGainsClient() {
             </p>
             <div className={s.badges}>
               {result.highPriceApportioned && (
-                <span className={`${s.badge} ${s.badgeApportion}`}>12억 초과분만 과세 (안분)</span>
+                <span className={`${s.badge} ${s.badgeApportion}`}>{TH_EOK} 초과분만 과세 (안분)</span>
               )}
               {result.shortTerm && (
                 <span className={`${s.badge} ${s.badgeShort}`}>
-                  {result.shortTerm === 'under1' ? '1년 미만 단기 70%' : result.shortTerm === 'presale' ? '분양권 60%' : '2년 미만 단기 60%'}
+                  {result.shortTerm === 'under1' ? `${U.under1}년 미만 단기 ${fmtPct(CG_SHORT_UNDER1_RATE)}` : result.shortTerm === 'presale' ? `분양권 ${fmtPct(CG_PRESALE_RATE)}` : `${U.under2}년 미만 단기 ${fmtPct(CG_SHORT_UNDER2_RATE)}`}
                 </span>
               )}
             </div>
@@ -497,14 +502,14 @@ export default function CapitalGainsClient() {
                 </tr>
                 {result.highPriceApportioned && (
                   <tr className={s.rowSub}>
-                    <td>┗ 과세대상 양도차익<span className={s.cellSub}>12억 초과분 안분</span></td>
+                    <td>┗ 과세대상 양도차익<span className={s.cellSub}>{TH_EOK} 초과분 안분</span></td>
                     <td className={`${s.cellMono} ${s.cellAccent}`}>{fmtWon(result.taxableGain)}원</td>
                   </tr>
                 )}
                 <tr>
                   <td>
                     장기보유특별공제
-                    <span className={s.cellSub}>{result.ltsdTable > 0 ? `표${result.ltsdTable} · ${fmtPct(result.ltsdRate)}` : '보유 3년 미만 미적용'}</span>
+                    <span className={s.cellSub}>{result.ltsdTable > 0 ? `표${result.ltsdTable} · ${fmtPct(result.ltsdRate)}` : `보유 ${LTSD_MIN_HOLD_YEARS}년 미만 미적용`}</span>
                   </td>
                   <td className={`${s.cellMono} ${result.ltsd > 0 ? s.cellMinus : ''}`}>
                     {result.ltsd > 0 ? '−' : ''}{fmtWon(result.ltsd)}원
@@ -558,7 +563,7 @@ export default function CapitalGainsClient() {
             <span className={s.basisChip}>
               {result.shortTerm === 'presale' ? '분양권 단일세율' : result.shortTerm ? '단기 중과' : '기본 누진세율'}
             </span>
-            {result.highPriceApportioned && <span className={s.basisChip}>12억 초과 안분</span>}
+            {result.highPriceApportioned && <span className={s.basisChip}>{TH_EOK} 초과 안분</span>}
             {result.longResidenceDeduction && (
               <span className={s.basisChip}>{LRD.minLiveYears}년 거주 기본공제 <strong>{fmtMan(result.basicDeduction)}</strong></span>
             )}
@@ -594,7 +599,7 @@ export default function CapitalGainsClient() {
               </table>
             </div>
             <p className={s.helpText}>
-              표2는 보유분(연 {fmtPct(ltsdTable2HoldRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_HOLD)})과 거주분(연 {fmtPct(ltsdTable2LiveRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_LIVE)})을 합산하며 합계 한도 {fmtPct(LTSD_MAX_HOLD + LTSD_MAX_LIVE)}입니다. 거주 2~3년은 {fmtPct(ltsdTable2LiveRate(2))} 특례.
+              표2는 보유분(연 {fmtPct(ltsdTable2HoldRate(LTSD_MIN_HOLD_YEARS) / LTSD_MIN_HOLD_YEARS)}, 최대 {fmtPct(LTSD_MAX_HOLD)})과 거주분(연 {fmtPct(ltsdTable2LiveRate(LTSD_MIN_HOLD_YEARS) / LTSD_MIN_HOLD_YEARS)}, 최대 {fmtPct(LTSD_MAX_LIVE)})을 합산하며 합계 한도 {fmtPct(LTSD_MAX_HOLD + LTSD_MAX_LIVE)}입니다. 거주 {LTSD_TABLE2_MIN_LIVE_YEARS}~{LTSD_MIN_HOLD_YEARS}년은 {fmtPct(ltsdTable2LiveRate(LTSD_TABLE2_MIN_LIVE_YEARS))} 특례.
             </p>
           </details>
         </div>

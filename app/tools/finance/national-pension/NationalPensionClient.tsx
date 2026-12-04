@@ -13,6 +13,8 @@ import {
   NP_EARLY_RATE,
   NP_DEFER_RATE,
   NP_MAX_ADJUST_YEARS,
+  NP_EXTRA_RATE_PER_YEAR,
+  NP_A_VALUE_AVG_YEARS,
   type PensionMode,
 } from '@/lib/krNationalPension'
 import {
@@ -21,6 +23,9 @@ import {
   parseAmount,
   adjustPct,
   calcBreakEven,
+  MIN_COVERAGE_YEARS,
+  MIN_COVERAGE_LABEL,
+  FULL_COVERAGE_LABEL,
 } from './nationalPensionUtils'
 import { pensionBaseAt, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
@@ -33,6 +38,9 @@ import UiIcon from '@/components/UiIcon'
 const ratePct = (r: number) => `${+(r * 100).toFixed(1)}%`
 
 const STORAGE_KEY = 'youtil:national-pension:inputs-v1'
+
+/** 조기·연기 연수 선택지 — 1 ~ NP_MAX_ADJUST_YEARS(5) */
+const ADJUST_YEAR_OPTIONS = Array.from({ length: NP_MAX_ADJUST_YEARS }, (_, i) => i + 1)
 
 const MODES: { id: PensionMode; label: string }[] = [
   { id: 'normal', label: '정상수령' },
@@ -95,7 +103,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
       if (typeof j.months === 'string' && /^\d{1,2}$/.test(j.months)) setMonths(j.months)
       if (typeof j.income === 'string') setIncome(commafy(j.income))
       if (isMode(j.mode)) setMode(j.mode)
-      if (typeof j.adjustYears === 'string' && /^[0-5]$/.test(j.adjustYears)) setAdjustYears(j.adjustYears)
+      if (typeof j.adjustYears === 'string' && /^\d$/.test(j.adjustYears) && Number(j.adjustYears) <= NP_MAX_ADJUST_YEARS) setAdjustYears(j.adjustYears)
       if (typeof j.spouse === 'boolean') setSpouse(j.spouse)
       if (typeof j.dependents === 'string' && /^\d$/.test(j.dependents)) setDependents(j.dependents)
       if (j.spouse === true || (typeof j.dependents === 'string' && /^[1-9]$/.test(j.dependents))) setDepOpen(true)
@@ -127,7 +135,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
   const monthsN = Math.min(11, Math.max(0, parseInt(months, 10) || 0))
   const totalMonths = yearsN * 12 + monthsN
   const incomeN = Math.min(INCOME_INPUT_MAX, Math.max(0, parseAmount(income)))
-  const adjustYearsN = mode === 'normal' ? 0 : Math.min(5, Math.max(0, parseInt(adjustYears, 10) || 0))
+  const adjustYearsN = mode === 'normal' ? 0 : Math.min(NP_MAX_ADJUST_YEARS, Math.max(0, parseInt(adjustYears, 10) || 0))
   const dependentsN = Math.min(9, Math.max(0, parseInt(dependents, 10) || 0))
 
   const startAge = pensionStartAge(birthYearN)
@@ -179,7 +187,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
   /* 복사 */
   const summary = useMemo(() => {
     if (!result.eligible) {
-      return `[국민연금 예상 수령액]\n총 가입 ${yearsN}년 ${monthsN}개월 — 가입 10년(120개월) 미만으로 노령연금 수급 자격 미충족\n출처: 국민연금공단 youtil.kr`
+      return `[국민연금 예상 수령액]\n총 가입 ${yearsN}년 ${monthsN}개월 — 가입 ${MIN_COVERAGE_LABEL} 미만으로 노령연금 수급 자격 미충족\n출처: 국민연금공단 youtil.kr`
     }
     const modeLabel = MODES.find((m) => m.id === mode)!.label
     return (
@@ -286,7 +294,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
         </p>
         <p className={`${s.helpText} ${s.helpTight}`}>
           총 가입월수 <strong className={s.cellAccent}>{totalMonths}개월</strong> ({yearsN}년 {monthsN}개월)
-          {' · '}최소 가입 <strong>{NP_MIN_COVERAGE_MONTHS}개월(10년)</strong> 이상부터 노령연금 수급
+          {' · '}최소 가입 <strong>{NP_MIN_COVERAGE_MONTHS}개월({MIN_COVERAGE_YEARS}년)</strong> 이상부터 노령연금 수급
         </p>
 
         {/* ── 수급 방식 ── */}
@@ -317,7 +325,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
                 value={adjustYears}
                 onChange={(e) => setAdjustYears(e.target.value)}
               >
-                {[1, 2, 3, 4, 5].map((y) => (
+                {ADJUST_YEAR_OPTIONS.map((y) => (
                   <option key={y} value={String(y)}>{y}년</option>
                 ))}
               </select>
@@ -370,7 +378,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
         <div className={s.notEligible}>
           <p className={s.notEligibleTitle}>아직 수급 자격 전입니다</p>
           <p className={s.notEligibleSub}>
-            가입 <strong>10년(120개월) 이상</strong>부터 노령연금을 받습니다.
+            가입 <strong>{MIN_COVERAGE_LABEL} 이상</strong>부터 노령연금을 받습니다.
             <br />
             현재 입력 <strong>{totalMonths}개월</strong> — {NP_MIN_COVERAGE_MONTHS - totalMonths}개월 더 가입하면 수급 자격이 생깁니다.
           </p>
@@ -454,12 +462,12 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
           <details className={s.formulaDetails} style={{ marginTop: 14 }}>
             <summary>산식 대입값 보기 (A값·비례상수·B·n)</summary>
             <div className={s.formulaBox} style={{ marginTop: 10 }}>
-              기본연금액 = 비례상수 <strong>{NP_PROPORTION_CONSTANT}</strong> × (A값 <strong>{fmtWon(NP_A_VALUE_2026)}</strong> + B <strong>{fmtWon(result.B)}</strong>) × (1 + 0.05 × n <strong>{result.n}</strong> ÷ 12)
+              기본연금액 = 비례상수 <strong>{NP_PROPORTION_CONSTANT}</strong> × (A값 <strong>{fmtWon(NP_A_VALUE_2026)}</strong> + B <strong>{fmtWon(result.B)}</strong>) × (1 + {NP_EXTRA_RATE_PER_YEAR} × n <strong>{result.n}</strong> ÷ 12)
               <br />
               = <strong>{fmtWon(result.basicAnnual)}원</strong> (연)
               <br />
               <span style={{ color: 'var(--muted)', fontSize: 14 }}>
-                · A값: 전체 가입자 3년 평균 소득월액 (2026 적용) · B: 본인 평균 기준소득월액(상·하한 클램프 후) · n: 20년(240개월) 초과 가입월수 → {result.n}개월
+                · A값: 전체 가입자 {NP_A_VALUE_AVG_YEARS}년 평균 소득월액 (2026 적용) · B: 본인 평균 기준소득월액(상·하한 클램프 후) · n: {FULL_COVERAGE_LABEL} 초과 가입월수 → {result.n}개월
               </span>
             </div>
           </details>

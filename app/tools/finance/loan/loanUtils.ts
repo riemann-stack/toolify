@@ -3,6 +3,27 @@
    원리금균등·원금균등·중도상환·갈아타기·금리변동·역산·DSR
    ※ 본 도구는 참고용 추정 도구이며 금융 자문·승인 도구가 아닙니다.
    ────────────────────────────────────────────────────── */
+import {
+  DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, LTV_NON_REGULATED, LTV_REGULATED_NO_HOME, LTV_REGULATED_FIRST_TIME,
+  MORTGAGE_CAP_TIERS_MAN, PREPAYMENT_FEE_MAX_YEARS,
+} from '@/lib/krLoanRules'
+
+/* ─── 규제·법정 수치 — lib/krLoanRules 단일 소스. 페이지·계산기 문구와 DSR 판정이 같이 쓴다 ─── */
+/** 비율 → 퍼센트 숫자 (0.4 → 40) — 부동소수 꼬리 없이 */
+const pctNum = (ratio: number) => +(ratio * 100).toFixed(2)
+/** 은행권 DSR 한도 (%) — 40 */
+export const DSR_LIMIT_PCT = pctNum(DSR_LIMIT_RATIO)
+/** 2금융권 DSR 한도 (%) — 50 */
+export const DSR_LIMIT_NONBANK_PCT = pctNum(DSR_LIMIT_RATIO_NONBANK)
+/** LTV (%) — 비규제 70 · 규제지역 무주택 40 · 규제지역 생애최초 70 */
+export const LTV_PCT = { nonRegulated: LTV_NON_REGULATED, regulated: LTV_REGULATED_NO_HOME, firstTime: LTV_REGULATED_FIRST_TIME } as const
+/** 중도상환수수료를 받을 수 있는 기간 (년) — 금융소비자보호법 §20①4호나목1) */
+export const PREPAY_FEE_YEARS = PREPAYMENT_FEE_MAX_YEARS
+const eokOfMan = (man: number) => `${man / 10_000}억`
+/** 수도권·규제지역 주담대 금액 상한 문구 — sep·unit: '15억 원 이하 6억·25억 원 이하 4억·초과 2억' / '15억 이하 6억 · 25억 이하 4억 · 초과 2억' */
+export const mortgageCapTiersText = (sep: string, unit = '') => MORTGAGE_CAP_TIERS_MAN
+  .map(t => Number.isFinite(t.upTo) ? `${eokOfMan(t.upTo)}${unit} 이하 ${eokOfMan(t.cap)}` : `초과 ${eokOfMan(t.cap)}`)
+  .join(sep)
 
 export type RepaymentMethod = 'equal-payment' | 'equal-principal' | 'interest-only'
 
@@ -196,8 +217,8 @@ export interface PrepaymentInput extends LoanInput {
 }
 
 /** 중도상환수수료 부과 기간(개월) — 은행 표준: 수수료율 × 상환액 × (3년 − 경과기간) ÷ 3년, 3년 경과 시 면제.
- *  대출기간이 3년보다 짧으면 대출기간을 분모로 쓴다. */
-export const PREPAY_FEE_WINDOW = 36
+ *  대출기간이 3년보다 짧으면 대출기간을 분모로 쓴다. 3년 = 금융소비자보호법 §20①4호나목1)(lib/krLoanRules) */
+export const PREPAY_FEE_WINDOW = PREPAYMENT_FEE_MAX_YEARS * 12
 
 /** 중도상환수수료 (슬라이딩) — 경과 개월 elapsed 시점 상환 */
 export function prepaymentFeeAt(amount: number, feeRatePct: number, elapsed: number, totalMonths: number): number {
@@ -502,15 +523,15 @@ export function calcDSR(input: DsrInput): DsrResult {
   let riskLevel: DsrResult['riskLevel'] = 'safe'
   let riskLabel = '안전'
   let riskColor = 'var(--emerald-600)'
-  let description = '은행권 DSR 한도(40%) 내 안정 범위입니다.'
-  if (dsr > 40) {
+  let description = `은행권 DSR 한도(${DSR_LIMIT_PCT}%) 내 안정 범위입니다.`
+  if (dsr > DSR_LIMIT_PCT) {
     riskLevel = 'over'; riskLabel = '한도 초과'
     riskColor = 'var(--red-600)'
-    description = '은행권 DSR 한도 40%를 초과합니다. 대출 한도 제한 가능성이 매우 높습니다.'
+    description = `은행권 DSR 한도 ${DSR_LIMIT_PCT}%를 초과합니다. 대출 한도 제한 가능성이 매우 높습니다.`
   } else if (dsr > 35) {
     riskLevel = 'limit'; riskLabel = '한도 근접'
     riskColor = 'var(--orange-600)'
-    description = 'DSR 한도(40%)에 근접합니다. 다른 대출 추가 시 한도 초과 가능.'
+    description = `DSR 한도(${DSR_LIMIT_PCT}%)에 근접합니다. 다른 대출 추가 시 한도 초과 가능.`
   } else if (dsr > 25) {
     riskLevel = 'caution'; riskLabel = '주의'
     riskColor = 'var(--yellow-700)'

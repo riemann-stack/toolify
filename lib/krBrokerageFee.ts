@@ -165,6 +165,10 @@ export const OFFICETEL_FEE = {
 /** 그 밖의 중개대상물 상한요율 — 시행규칙 §20④2호 '거래금액의 1천분의 9 이내 협의' (매매·임대차 공통) */
 export const OTHER_PROPERTY_FEE = { ratePpm: 9_000 } as const
 
+/** 주택과 주택 외가 섞인 건축물 — 시행규칙 §20⑥: 주택 면적이 이 비율 이상이면 주택 요율(①), 미만이면 주택 외 요율(④).
+ *  계산기는 판정하지 않고 안내 문구에만 쓴다 (2026-12 확인, 국토교통부령 제1611호 시행 2026-08-28 본문) */
+export const MIXED_USE_HOUSE_AREA_SHARE = { numerator: 1, denominator: 2 } as const
+
 /** 월세 거래금액 환산 — 시행규칙 §20⑤1호 */
 export const LEASE_CONVERSION = {
   /** 보증금 + 월 차임 × 100 */

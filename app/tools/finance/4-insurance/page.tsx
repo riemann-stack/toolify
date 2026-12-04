@@ -12,10 +12,15 @@ import {
   INSURANCE_RATES, PENSION_BASE_CURRENT, previousPensionBase, pensionBasePeriodLabel,
   WORKERS_COMP_INDUSTRIES, WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE,
   PENSION_RATE_LAW, pensionTotalRateFor,
+  PENSION_BASE_START_MONTH, UNEMP_EXTRA_HEADCOUNT, UNEMP_EXTRA_PRIORITY, DURUNURI_WORKERS_BELOW, LTC_ELDERLY_AGE,
 } from '@/lib/krInsuranceRates'
-import { BENEFIT_DAYS_2019 } from '@/lib/krUnemployment'
-import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
-import { calc4Insurance } from './fourInsuranceUtils'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, NONTAX_MEAL_MONTHLY, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
+import {
+  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, UNEMP_LONG_TERM_MONTHS, WEEKLY_HOLIDAY_MIN_HOURS,
+  PREMIUM_ROUNDING_UNIT, DAILY_WORKER_COVERAGE,
+} from '@/lib/krHourlyPay'
+import { NP_WORKPLACE_AGE, NP_START_AGE_SCHEDULE, npStartAgesFrom } from '@/lib/krNationalPension'
+import { calc4Insurance, PART_TIME_WEEKS_PER_MONTH, UI_BENEFIT_DAYS_RANGE } from './fourInsuranceUtils'
 import ToolPage from '@/components/ToolPage'
 
 const R25 = INSURANCE_RATES[2025]
@@ -67,9 +72,18 @@ const PENSION_STEPS = Array.from({ length: PENSION_RATE_LAW.finalYear - 2026 + 1
 const DURU = calcAt(2026, 2_500_000)
 const DURU_EMP = DURU.pensionEmp + DURU.unempEmp
 
-/* 구직급여 소정급여일수 범위 (2019.10 이후 이직자) */
-const UI_DAYS = Object.values(BENEFIT_DAYS_2019).flatMap(o => Object.values(o))
-const UI_MIN = Math.min(...UI_DAYS), UI_MAX = Math.max(...UI_DAYS)
+/* 고용안정·직업능력개발 요율 구간의 상시근로자 수 (150인 · 1,000인) — lib 시행령 §12①1호 */
+const HC_MID = UNEMP_EXTRA_HEADCOUNT.mid
+const HC_LARGE = UNEMP_EXTRA_HEADCOUNT.large.toLocaleString('ko-KR')
+
+/* 노령연금 수급개시연령 — 빌드한 해 이후 받기 시작하는 출생연도들의 범위(만 63~65세)와 마지막 행(1969년생부터 65세) */
+const NP_AGES = npStartAgesFrom(Number(todayStr().slice(0, 4)))
+const NP_LAST_ROW = NP_START_AGE_SCHEDULE[NP_START_AGE_SCHEDULE.length - 1]
+const NP_LAST_FROM = NP_START_AGE_SCHEDULE[NP_START_AGE_SCHEDULE.length - 2].toBirthYear + 1
+const NP_AGE_RANGE = `만 ${NP_WORKPLACE_AGE.min}세 이상 ${NP_WORKPLACE_AGE.below}세 미만`
+
+/* 기준소득월액 상·하한이 바뀌는 달(7월) */
+const PB_MONTH = PENSION_BASE_START_MONTH
 
 export const metadata = buildMetadata({
   path: '/tools/finance/4-insurance',
@@ -85,11 +99,11 @@ const FAQ_LD = [
               },
               {
                 q: '직원 1명 채용 시 회사가 실제 부담하는 금액은 얼마인가요?',
-                a: `월급 300만원 직원이면 회사는 <strong>월 약 ${man(Math.round(EX.employerTotal / 10_000) * 10_000)}원의 4대보험을 추가 부담</strong>합니다(150인 미만·금융·보험업 기준). 국민연금 ${won(EX.pensionEmpr)}, 건강보험 ${won(EX.healthEmpr)}, 장기요양 ${won(EX.ltcEmpr)}, 고용보험(실업급여 + 고용안정·직업능력개발) ${won(EX.unempEmpr)}에 산재보험 ${won(EX.workersEmpr)}(출퇴근재해·임금채권부담금 포함 ${r4(WC_FIN + WC_EXTRA)}%)이 더해집니다. 산재 요율이 높은 건설업(${r4(WC_CONS + WC_EXTRA)}%)이면 산재보험만 약 ${won(Math.round(WC_CONS_AMT / 100) * 100)}입니다. 금융·보험업 기준 회사 총 인건비는 월 약 ${man(Math.round(EX.companyTotalCost / 10_000) * 10_000)}원, 연 약 ${man(Math.round(EX.companyTotalCost * 12 / 10_000) * 10_000)}원이며, 퇴직금·연차수당·상여는 별도입니다.`,
+                a: `월급 300만원 직원이면 회사는 <strong>월 약 ${man(Math.round(EX.employerTotal / 10_000) * 10_000)}원의 4대보험을 추가 부담</strong>합니다(${HC_MID}인 미만·금융·보험업 기준). 국민연금 ${won(EX.pensionEmpr)}, 건강보험 ${won(EX.healthEmpr)}, 장기요양 ${won(EX.ltcEmpr)}, 고용보험(실업급여 + 고용안정·직업능력개발) ${won(EX.unempEmpr)}에 산재보험 ${won(EX.workersEmpr)}(출퇴근재해·임금채권부담금 포함 ${r4(WC_FIN + WC_EXTRA)}%)이 더해집니다. 산재 요율이 높은 건설업(${r4(WC_CONS + WC_EXTRA)}%)이면 산재보험만 약 ${won(Math.round(WC_CONS_AMT / 100) * 100)}입니다. 금융·보험업 기준 회사 총 인건비는 월 약 ${man(Math.round(EX.companyTotalCost / 10_000) * 10_000)}원, 연 약 ${man(Math.round(EX.companyTotalCost * 12 / 10_000) * 10_000)}원이며, 퇴직금·연차수당·상여는 별도입니다.`,
               },
               {
                 q: '알바도 4대보험에 의무 가입해야 하나요?',
-                a: '근로시간이 기준이 됩니다. <strong>월 60시간(주 15시간) 이상 일하는 알바는 국민연금·건강보험·고용보험 가입 대상</strong>이고, 산재보험은 근로시간과 관계없이 모든 근로자에게 적용됩니다. 월 60시간 미만 초단시간 근로자는 국민연금·건강보험이 원칙적으로 제외되고(본인 희망 가입 등 예외 있음), 고용보험도 원칙적으로 제외되지만 <strong>3개월 이상 계속 일하거나 일용근로자라면 고용보험이 적용</strong>됩니다. 즉 하루·며칠 단위 일용직 알바도 고용보험은 신고 대상입니다. 주 15시간 이상이면 주휴수당도 발생하니 급여 계산 시 함께 확인하세요.',
+                a: `근로시간이 기준이 됩니다. <strong>월 ${INSURANCE_MIN_MONTHLY_HOURS}시간(주 ${UNEMP_MIN_WEEKLY_HOURS}시간) 이상 일하는 알바는 국민연금·건강보험·고용보험 가입 대상</strong>이고, 산재보험은 근로시간과 관계없이 모든 근로자에게 적용됩니다. 월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만 초단시간 근로자는 국민연금·건강보험이 원칙적으로 제외되고(본인 희망 가입 등 예외 있음), 고용보험도 원칙적으로 제외되지만 <strong>${UNEMP_LONG_TERM_MONTHS}개월 이상 계속 일하거나 일용근로자라면 고용보험이 적용</strong>됩니다. 즉 하루·며칠 단위 일용직 알바도 고용보험은 신고 대상입니다. 주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간 이상이면 주휴수당도 발생하니 급여 계산 시 함께 확인하세요.`,
               },
               {
                 q: `프리랜서 ${W26}와 4대보험 급여 중 어느 게 유리한가요?`,
@@ -97,11 +111,11 @@ const FAQ_LD = [
               },
               {
                 q: '두루누리 사회보험료 지원은 어떻게 신청하나요?',
-                a: `두루누리는 <strong>근로자 10명 미만 사업장</strong>에서 월평균보수가 고시 기준액 미만인 <strong>신규 가입 근로자</strong>의 국민연금·고용보험료 <strong>80%를 최대 36개월</strong> 지원하는 제도입니다(이 계산기는 월 270만원 미만을 대상 여부 표시에 씁니다). 신규 가입자는 지원 신청일 직전 6개월간 국민연금·고용보험 사업장 가입 이력이 없는 근로자를 말하고, 재산·종합소득이 일정 기준 이상이면 지원에서 빠집니다. 사업주가 4대보험 취득신고를 할 때 함께 신청하면 되며, 기준액과 제외 요건은 해마다 바뀔 수 있으니 두루누리 누리집이나 국민연금공단(1355)·근로복지공단(1588-0075)에서 확인하세요. 예: 월 250만원 신규 근로자면 본인 부담 국민연금 ${won(DURU.pensionEmp)} + 고용보험 ${won(DURU.unempEmp)} 중 약 ${won(DURU_EMP * 0.8)}을 지원받습니다.`,
+                a: `두루누리는 <strong>근로자 ${DURUNURI_WORKERS_BELOW}명 미만 사업장</strong>에서 월평균보수가 고시 기준액 미만인 <strong>신규 가입 근로자</strong>의 국민연금·고용보험료 <strong>80%를 최대 36개월</strong> 지원하는 제도입니다(이 계산기는 월 270만원 미만을 대상 여부 표시에 씁니다). 신규 가입자는 지원 신청일 직전 6개월간 국민연금·고용보험 사업장 가입 이력이 없는 근로자를 말하고, 재산·종합소득이 일정 기준 이상이면 지원에서 빠집니다. 사업주가 4대보험 취득신고를 할 때 함께 신청하면 되며, 기준액과 제외 요건은 해마다 바뀔 수 있으니 두루누리 누리집이나 국민연금공단(1355)·근로복지공단(1588-0075)에서 확인하세요. 예: 월 250만원 신규 근로자면 본인 부담 국민연금 ${won(DURU.pensionEmp)} + 고용보험 ${won(DURU.unempEmp)} 중 약 ${won(DURU_EMP * 0.8)}을 지원받습니다.`,
               },
               {
                 q: '월급에서 비과세 식대는 4대보험 계산에서 빠지나요?',
-                a: `네. 4대보험료는 비과세 소득을 뺀 보수를 기준으로 매기므로 식대(월 20만원 이내) 같은 비과세 수당은 제외됩니다. 이 계산기의 「비과세」 칸에 넣으면 국민연금·건강·장기요양·고용·산재보험 모두 줄어든 보수로 계산됩니다. 월급 300만원 중 20만원이 비과세면 근로자 부담 4대보험은 월 ${won(calcAt(2026, SAMPLE, 200_000).employeeTotal)}으로, 비과세가 없을 때(${won(EX.employeeTotal)})보다 약 ${won(Math.round((EX.employeeTotal - calcAt(2026, SAMPLE, 200_000).employeeTotal) / 10) * 10)} 적습니다.`,
+                a: `네. 4대보험료는 비과세 소득을 뺀 보수를 기준으로 매기므로 식대(월 ${man(NONTAX_MEAL_MONTHLY)}원 이내) 같은 비과세 수당은 제외됩니다. 이 계산기의 「비과세」 칸에 넣으면 국민연금·건강·장기요양·고용·산재보험 모두 줄어든 보수로 계산됩니다. 월급 300만원 중 20만원이 비과세면 근로자 부담 4대보험은 월 ${won(calcAt(2026, SAMPLE, 200_000).employeeTotal)}으로, 비과세가 없을 때(${won(EX.employeeTotal)})보다 약 ${won(Math.round((EX.employeeTotal - calcAt(2026, SAMPLE, 200_000).employeeTotal) / 10) * 10)} 적습니다.`,
               },
             ]
 
@@ -161,7 +175,7 @@ export default function FourInsurancePage() {
           </div>
           <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             * 장기요양보험은 보수월액 기준 {R26.ltc.rateOfSalary}% (건강보험료의 약 {ltcOfHealth(R26)}%로 환산)<br />
-            * 고용안정·직업능력개발 요율은 150인 미만 {R26.unemp.extra.under150}%, 150인 이상 우선지원대상기업 0.45%, 150인 이상 1,000인 미만 {R26.unemp.extra.under1000}%, 1,000인 이상 {R26.unemp.extra.over1000}%로 사업주만 냅니다(계산기는 우선지원대상기업 구간을 따로 두지 않았습니다).<br />
+            * 고용안정·직업능력개발 요율은 {HC_MID}인 미만 {R26.unemp.extra.under150}%, {HC_MID}인 이상 우선지원대상기업 {UNEMP_EXTRA_PRIORITY[2026]}%, {HC_MID}인 이상 {HC_LARGE}인 미만 {R26.unemp.extra.under1000}%, {HC_LARGE}인 이상 {R26.unemp.extra.over1000}%로 사업주만 냅니다(계산기는 우선지원대상기업 구간을 따로 두지 않았습니다).<br />
             * 산재보험은 사업종류별 고시 요율(예: 금융·보험업 {WC_FIN}%, 건설업 {WC_CONS}%)에 출퇴근재해 {WORKERS_COMP_COMMUTE_PERMILLE / 10}%가 더해지고, 임금채권부담금 {WAGE_CLAIM_LEVY_PERMILLE / 10}%도 사업주가 함께 냅니다. 광업·임업 등 고위험 업종은 요율이 더 높습니다.
           </p>
         </div>
@@ -189,7 +203,7 @@ export default function FourInsurancePage() {
                   { k: '산재보험 평균 요율', a: `${R25.workersCompAvg}%`, b: `${R26.workersCompAvg}%`, d: '업종별 고시' },
                   ...(PB_PREV ? [
                     { k: '국민연금 기준소득월액 상한', a: `${man(PB_PREV.max)}원`, b: `${man(PB.max)}원`, d: `${PB_LABEL} 적용` },
-                    { k: '국민연금 기준소득월액 하한', a: `${man(PB_PREV.min)}원`, b: `${man(PB.min)}원`, d: '매년 7월 조정' },
+                    { k: '국민연금 기준소득월액 하한', a: `${man(PB_PREV.min)}원`, b: `${man(PB.min)}원`, d: `매년 ${PB_MONTH}월 조정` },
                   ] : []),
                 ].map((r, i) => (
                   <tr key={r.k} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg3)' }}>
@@ -203,7 +217,7 @@ export default function FourInsurancePage() {
             </table>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
-            국민연금 요율은 {PENSION_RATE_LAW.flatSinceYear}년부터 {R25.pension.total}%로 묶여 있다가 2026년 1월에 처음 올랐고, 기준소득월액 상·하한은 요율과 달리 매년 7월에 바뀝니다. 그래서 같은 해 안에서도 1~6월과 7~12월의 국민연금 상한 적용액이 다를 수 있습니다. 계산기는 오늘 날짜에 적용되는 상·하한 구간을 자동으로 고릅니다.
+            국민연금 요율은 {PENSION_RATE_LAW.flatSinceYear}년부터 {R25.pension.total}%로 묶여 있다가 2026년 1월에 처음 올랐고, 기준소득월액 상·하한은 요율과 달리 매년 {PB_MONTH}월에 바뀝니다. 그래서 같은 해 안에서도 1~{PB_MONTH - 1}월과 {PB_MONTH}~12월의 국민연금 상한 적용액이 다를 수 있습니다. 계산기는 오늘 날짜에 적용되는 상·하한 구간을 자동으로 고릅니다.
           </p>
         </div>
 
@@ -243,10 +257,10 @@ export default function FourInsurancePage() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
             {[
-              { n: '국민연금',     c: 'var(--sky-500)', d: `만 18세 이상 60세 미만 근로자가 사업장가입자. 노령연금은 출생연도에 따라 만 63~65세(1969년생부터 65세)에 받기 시작. 기준소득월액 ${man(PB.min)}~${man(PB.max)}원(${PB_LABEL}).` },
+              { n: '국민연금',     c: 'var(--sky-500)', d: `${NP_AGE_RANGE} 근로자가 사업장가입자. 노령연금은 출생연도에 따라 만 ${NP_AGES.min}~${NP_AGES.max}세(${NP_LAST_FROM}년생부터 ${NP_LAST_ROW.age}세)에 받기 시작. 기준소득월액 ${man(PB.min)}~${man(PB.max)}원(${PB_LABEL}).` },
               { n: '건강보험',     c: 'var(--red-600)', d: '직장가입자는 회사와 절반씩 부담, 자영업자는 지역가입자. 소득 요건을 채운 가족은 피부양자로 등록 가능. 매년 4월 전년도 보수 기준으로 보험료를 정산.' },
-              { n: '장기요양보험', c: 'var(--orange-600)', d: '65세 이상 또는 노인성 질병이 있는 사람이 등급 판정을 받으면 방문요양·요양시설 급여. 건강보험료와 함께 부과.' },
-              { n: '고용보험',     c: 'var(--cyan-600)', d: `비자발적 이직 시 구직급여(가입기간·나이에 따라 ${UI_MIN}~${UI_MAX}일), 출산전후휴가·육아휴직 급여, 국민내일배움카드 등 직업훈련 지원.` },
+              { n: '장기요양보험', c: 'var(--orange-600)', d: `${LTC_ELDERLY_AGE}세 이상 또는 노인성 질병이 있는 사람이 등급 판정을 받으면 방문요양·요양시설 급여. 건강보험료와 함께 부과.` },
+              { n: '고용보험',     c: 'var(--cyan-600)', d: `비자발적 이직 시 구직급여(가입기간·나이에 따라 ${UI_BENEFIT_DAYS_RANGE}), 출산전후휴가·육아휴직 급여, 국민내일배움카드 등 직업훈련 지원.` },
               { n: '산재보험',     c: 'var(--yellow-700)', d: '사업주가 100% 부담. 업무상 재해·질병을 보장하며 2018년부터 출퇴근 재해도 포함. 단시간·일용 근로자도 적용.' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
@@ -263,7 +277,7 @@ export default function FourInsurancePage() {
             직원 1명 채용 시 회사 실제 부담
           </h2>
           <p className="g-p">
-            월급 {man(SAMPLE)}원 · 비과세 없음 · 150인 미만 · 금융·보험업 기준으로 계산기 「사업주」 탭과 같은 식을 돌린 결과입니다. 근로자와 회사가 각각 얼마를 내는지 나란히 보면 회사 부담이 왜 더 큰지 드러납니다.
+            월급 {man(SAMPLE)}원 · 비과세 없음 · {HC_MID}인 미만 · 금융·보험업 기준으로 계산기 「사업주」 탭과 같은 식을 돌린 결과입니다. 근로자와 회사가 각각 얼마를 내는지 나란히 보면 회사 부담이 왜 더 큰지 드러납니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 420 }}>
@@ -296,7 +310,7 @@ export default function FourInsurancePage() {
             근로자는 월 {won(EX.employeeTotal)}을 떼여 4대보험 공제 후 {won(EX.netSalary)}을 받고(소득세 별도), 회사는 월급에 {won(EX.employerTotal)}을 더해 <strong>월 약 {won(Math.round(EX.companyTotalCost / 10) * 10)}, 연 약 {man(Math.round(EX.companyTotalCost * 12 / 10_000) * 10_000)}원</strong>을 씁니다. 월급의 약 {(EX.employerTotal / SAMPLE * 100).toFixed(1)}%가 회사 몫 보험료이고, 퇴직금(연 1개월분 수준)·연차수당·상여는 여기에 포함되지 않습니다.
           </p>
           <p className="g-p">
-            계산 순서는 ① 월급에서 비과세 수당을 빼 보수월액을 구하고 ② 국민연금만 기준소득월액 상·하한({man(PB.min)}~{man(PB.max)}원)으로 자른 뒤 ③ 각 요율을 곱하는 방식입니다. 실제 고지서는 보험마다 10원 미만을 절사합니다. 또 건강·고용·산재보험은 신고한 보수로 먼저 매긴 뒤 다음 해에 실제 받은 보수로 정산하고, 국민연금은 정산 대신 매년 7월 기준소득월액을 다시 정하므로 계산기 값과 몇십 원~몇만 원 차이가 날 수 있습니다.
+            계산 순서는 ① 월급에서 비과세 수당을 빼 보수월액을 구하고 ② 국민연금만 기준소득월액 상·하한({man(PB.min)}~{man(PB.max)}원)으로 자른 뒤 ③ 각 요율을 곱하는 방식입니다. 실제 고지서는 보험마다 {PREMIUM_ROUNDING_UNIT}원 미만을 절사합니다. 또 건강·고용·산재보험은 신고한 보수로 먼저 매긴 뒤 다음 해에 실제 받은 보수로 정산하고, 국민연금은 정산 대신 매년 {PB_MONTH}월 기준소득월액을 다시 정하므로 계산기 값과 몇십 원~몇만 원 차이가 날 수 있습니다.
           </p>
         </div>
 
@@ -309,7 +323,7 @@ export default function FourInsurancePage() {
             소규모 사업장의 저임금 근로자와 사업주가 내는 국민연금·고용보험료 일부를 나라에서 지원하는 제도입니다. 요건은 해마다 조정되므로 신청 전 두루누리 누리집에서 해당 연도 기준을 확인하세요.
           </p>
           <ul className="g-list">
-            <li><strong>사업장</strong> — 근로자 10명 미만</li>
+            <li><strong>사업장</strong> — 근로자 {DURUNURI_WORKERS_BELOW}명 미만</li>
             <li><strong>근로자</strong> — 월평균보수가 고시 기준액 미만(이 계산기는 270만원 미만을 대상 표시 기준으로 사용)</li>
             <li><strong>신규 가입자</strong> — 지원 신청일 직전 6개월간 국민연금·고용보험 사업장 가입 이력이 없는 근로자</li>
             <li><strong>지원 내용</strong> — 국민연금·고용보험료의 80%, 최대 36개월 (재산·종합소득이 기준 이상이면 제외)</li>
@@ -326,7 +340,7 @@ export default function FourInsurancePage() {
             알바 4대보험 의무 가입 기준
           </h2>
           <p className="g-p">
-            알바·단시간 근로자는 보험마다 적용 기준이 조금씩 다릅니다. 흔히 &lsquo;월 60시간 미만이면 4대보험 없음&rsquo;으로 알지만, 고용보험과 산재보험은 예외가 있습니다.
+            알바·단시간 근로자는 보험마다 적용 기준이 조금씩 다릅니다. 흔히 &lsquo;월 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이면 4대보험 없음&rsquo;으로 알지만, 고용보험과 산재보험은 예외가 있습니다.
           </p>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
@@ -339,9 +353,9 @@ export default function FourInsurancePage() {
               </thead>
               <tbody>
                 {[
-                  ['국민연금', '만 18세 이상 60세 미만 근로자', '월 60시간 미만 단시간 근로자(본인 희망 가입 등 예외 있음), 1개월 미만 일용근로자(1개월 이상 이어지며 월 8일 이상 등 요건을 채우면 가입)'],
-                  ['건강보험', '모든 근로자', '월 60시간 미만 단시간 근로자, 1개월 미만 일용근로자'],
-                  ['고용보험', '모든 근로자', '월 60시간(주 15시간) 미만 — 단, 3개월 이상 계속 근로하거나 일용근로자면 적용'],
+                  ['국민연금', `${NP_AGE_RANGE} 근로자`, `월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만 단시간 근로자(본인 희망 가입 등 예외 있음), ${DAILY_WORKER_COVERAGE.minMonths}개월 미만 일용근로자(${DAILY_WORKER_COVERAGE.minMonths}개월 이상 이어지며 월 ${DAILY_WORKER_COVERAGE.pensionMinDaysPerMonth}일 이상 등 요건을 채우면 가입)`],
+                  ['건강보험', '모든 근로자', `월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만 단시간 근로자, ${DAILY_WORKER_COVERAGE.minMonths}개월 미만 일용근로자`],
+                  ['고용보험', '모든 근로자', `월 ${INSURANCE_MIN_MONTHLY_HOURS}시간(주 ${UNEMP_MIN_WEEKLY_HOURS}시간) 미만 — 단, ${UNEMP_LONG_TERM_MONTHS}개월 이상 계속 근로하거나 일용근로자면 적용`],
                   ['산재보험', '근로시간·기간과 무관하게 모든 근로자', '없음(사업주 100% 부담)'],
                 ].map(([k, who, ex], i) => (
                   <tr key={k} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg3)' }}>
@@ -354,7 +368,7 @@ export default function FourInsurancePage() {
             </table>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
-            계산기의 「알바」 탭은 주당 근무시간 × 4.345주로 월 근로시간을 추정해 60시간 이상이면 국민연금·건강·고용보험 공제를 넣고, 60시간 미만이면 공제 없이 보여 줍니다. 일용직이거나 3개월 넘게 일할 예정이라면 60시간 미만이어도 고용보험료(월 보수의 {R26.unemp.employee}%)는 빠진다고 보고 계산하세요. 주 15시간 이상이면 주휴수당이 붙어 월급 자체가 커지는 점도 탭에 반영되어 있습니다.
+            계산기의 「알바」 탭은 주당 근무시간 × {PART_TIME_WEEKS_PER_MONTH}주로 월 근로시간을 추정해 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상이면 국민연금·건강·고용보험 공제를 넣고, {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이면 공제 없이 보여 줍니다. 일용직이거나 {UNEMP_LONG_TERM_MONTHS}개월 넘게 일할 예정이라면 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이어도 고용보험료(월 보수의 {R26.unemp.employee}%)는 빠진다고 보고 계산하세요. 주 {WEEKLY_HOLIDAY_MIN_HOURS}시간 이상이면 주휴수당이 붙어 월급 자체가 커지는 점도 탭에 반영되어 있습니다.
           </p>
         </div>
 

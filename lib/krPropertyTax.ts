@@ -331,3 +331,8 @@ export function compTaxWithRates(taxBase: number, rates: readonly number[]): num
   })
   return Math.round(tax)
 }
+
+// ── B 부동산 점검(2026-12-04) ──
+/** 법인 주택분 종부세 단일세율 — 종합부동산세법 §9②3호(공익법인·공공주택사업자 등 1·2호 외의 법인): 2주택 이하 1천분의 27,
+ *  3주택 이상 1천분의 50. 이 법인은 기본공제 0원(§8①2호). 법률 제21224호 2026.1.1 시행본 확인(2026-12-04). 경매 계산기 안내 문구용 */
+export const COMP_CORP_RATES = { upToTwo: 0.027, threePlus: 0.05 } as const

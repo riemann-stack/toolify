@@ -4,6 +4,7 @@
 // ──────────────────────────────────────────────────────
 import { allTools, type Tool } from './tools'
 import { WINDOW_TINT_MIN_VLT } from './krWindowTint'
+import { FILING_PENALTY } from './krIncomeTax'
 
 export interface CollectionStep {
   /** 단계명 (예: '출발 전 준비') */
@@ -420,8 +421,9 @@ export const AIR_BATTERY_WH = { noApproval: 100, withApproval: 160, perPersonMax
 /** 무기장 가산세(장부의 기록·보관 불성실 가산세) — 소득세법 §81의5: 종합소득산출세액 × (무기장 소득금액 ÷ 종합소득금액) × 20%.
     소규모사업자(소득세법 시행령 §132④: 신규 개시·직전 과세기간 수입금액 합계 4,800만원 미달·연말정산 사업소득만 있는 자)는 제외.
     개인지방소득세에도 그 가산세의 10%가 더해진다(지방세법 §99 — 비율은 lib/krIncomeTax LOCAL_INCOME_TAX_RATIO).
-    freelance-tax 계산기는 이 가산세를 결과에 넣지 않으므로 가이드가 따로 더한다. 기준일 2026-09-26 */
-export const NO_BOOK_PENALTY = { rate: 0.2, smallBizRevenueBelow: 48_000_000 } as const
+    freelance-tax 계산기는 이 가산세를 결과에 넣지 않으므로 가이드가 따로 더한다. 기준일 2026-09-26.
+    율·소규모사업자 기준은 lib/krIncomeTax FILING_PENALTY 한 곳에서 읽는다(2026-12-04) */
+export const NO_BOOK_PENALTY = { rate: FILING_PENALTY.noBookkeeping, smallBizRevenueBelow: FILING_PENALTY.noBookkeepingExemptBelow } as const
 
 /** 사업자 세금 신고·납부 기한 (개인) — 부가가치세법 §49①(일반과세자 확정신고: 과세기간 끝난 뒤 25일 이내 — 1기 1~6월·2기 7~12월),
     §67①(간이과세자: 1~12월 과세기간, 다음 해 1월 25일), 소득세법 §70①(종합소득세: 다음 해 5월 1일~31일)·§70의2②(성실신고확인대상: 6월 30일) */

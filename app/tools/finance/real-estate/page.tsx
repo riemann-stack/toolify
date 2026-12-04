@@ -7,17 +7,26 @@ import { GuideDivider } from "@/components/ToolSection"
 import FaqJsonLd from '@/components/FaqJsonLd'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
-import { calcHouseAcquisitionTax, calcNonHouseAcquisitionTax } from '@/lib/krAcquisitionTax'
-import { CURRENT_HOUSE_FEE_SCHEDULE, OFFICETEL_FEE, OTHER_PROPERTY_FEE, bracketLabel, ppmToPct } from '@/lib/krBrokerageFee'
+import {
+  calcHouseAcquisitionTax, calcNonHouseAcquisitionTax, type AcqTaxBreakdown,
+  HOUSE_STANDARD_BRACKETS as B, HOUSE_SURCHARGE_PCT as SP, NATIONAL_HOUSING_AREA_M2 as A85, NATIONAL_HOUSING_AREA_M2_TOWN,
+  LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, LOW_VALUE_HOUSE_NON_CAPITAL_FROM,
+} from '@/lib/krAcquisitionTax'
+import { CURRENT_HOUSE_FEE_SCHEDULE, OFFICETEL_FEE, OTHER_PROPERTY_FEE, bracketLabel, ppmToPct, calcBrokerageFee } from '@/lib/krBrokerageFee'
 import ToolPage from '@/components/ToolPage'
-import { MULTI_HOUSE_SURCHARGE as MHS, MULTI_HOUSE_SURCHARGE_RELIEF as MHR } from '@/lib/krCapitalGainsTax'
+import {
+  MULTI_HOUSE_SURCHARGE as MHS, MULTI_HOUSE_SURCHARGE_RELIEF as MHR, MULTI_HOUSE_SURCHARGE_SUSPENSION as SUSP,
+  CG_SHORT_TERM_YEARS as U, CG_SHORT_UNDER1_RATE, CG_SHORT_UNDER2_RATE, CG_HIGH_PRICE_THRESHOLD,
+  CG_ONE_HOUSE_MIN_HOLD_YEARS, CG_ADJUSTED_LIVE_REQUIREMENT, LTSD_MIN_HOLD_YEARS,
+} from '@/lib/krCapitalGainsTax'
+import { BRACKETS_2026 } from '@/lib/krIncomeTax'
 
 /* 취득세 예시표 — lib/krAcquisitionTax 단일 소스로 빌드 시 생성 (취득세+지방교육세+농특세 합계) */
 const ACQ_PRICES = [500_000_000, 750_000_000, 1_200_000_000]
 const ACQ_CASES: { label: string; homeCount: number; adjusted: boolean }[] = [
   { label: '1주택 (비조정 2주택·일시적 2주택 포함)', homeCount: 1, adjusted: false },
-  { label: '조정 2주택 · 비조정 3주택 (8%)',       homeCount: 2, adjusted: true },
-  { label: '조정 3주택+ · 비조정 4주택+ · 법인 (12%)', homeCount: 3, adjusted: true },
+  { label: `조정 2주택 · 비조정 3주택 (${SP.two}%)`,       homeCount: 2, adjusted: true },
+  { label: `조정 3주택+ · 비조정 4주택+ · 법인 (${SP.threePlus}%)`, homeCount: 3, adjusted: true },
 ]
 const eokLabel = (won: number) => `${(won / 100_000_000).toLocaleString('ko-KR')}억`
 const manLabel = (won: number) => `${Math.round(won / 10_000).toLocaleString('ko-KR')}만원`
@@ -39,6 +48,59 @@ const MHR_LAST = MHR.byYear[MHR.byYear.length - 1]
 const MHR_TEXT = `보유 ${MHR.minHoldYears}년 이상 주택을 팔면 ${MHR_FIRST.year}년 양도분은 2주택 +${pp(MHR_FIRST.two)}·3주택 이상 +${pp(MHR_FIRST.threePlus)}, ${MHR_LAST.year}년 양도분은 +${pp(MHR_LAST.two)}·+${pp(MHR_LAST.threePlus)}로 한시 완화됩니다`
 const MHR_CARRY = `중과가 적용된 ${MHR_FIRST.year - 1}년 양도분도 ${MHR_FIRST.year}년 1월 1일 이후 예정·확정신고하면 ${MHR_FIRST.year}년 세율을 적용합니다`
 
+/* 문구 속 법정 숫자 — 손으로 치지 않고 lib 값으로 */
+const dotYmd = (s: string) => { const [y, m, d] = s.split('-').map(Number); return `${y}.${m}.${d}` }
+const dayAfterDot = (s: string) => {
+  const [y, m, d] = s.split('-').map(Number)
+  const t = new Date(y, m - 1, d + 1)
+  return `${t.getFullYear()}.${t.getMonth() + 1}.${t.getDate()}`
+}
+/* 취득세 — 표준세율 구간 끝(6억·9억 초과)과 중과(8%·12%)의 부가세목 세율(85㎡ 초과 기준) */
+const STD_LO = calcHouseAcquisitionTax({ price: B.low, homeCount: 1, adjusted: false, over85: true })
+const STD_HI = calcHouseAcquisitionTax({ price: B.high + 1, homeCount: 1, adjusted: false, over85: true })
+const SUR_TWO = calcHouseAcquisitionTax({ price: B.low, homeCount: 2, adjusted: true, over85: true })
+const SUR_THREE = calcHouseAcquisitionTax({ price: B.low, homeCount: 3, adjusted: true, over85: true })
+/** 표준세율 지방교육세 = 취득세율의 몇 % (지방세법 §151①1호: (세율 − 2%) × 20% 의 표준 구간 = 10%) */
+const EDU_SHARE = Math.round((STD_LO.educationRate / STD_LO.acquisitionRate) * 100)
+const ruralPct = (r: AcqTaxBreakdown) => r.ruralRate.toFixed(1)
+/* 양도세 — 단기 세율·기본세율(소득세법 §104①, §55①)·고가주택 기준(§89①3호) */
+const cgPct = (r: number) => `${Math.round(r * 1000) / 10}%`
+const BASIC_RATES = `${Math.round(BRACKETS_2026[0].rate * 100)}~${cgPct(BRACKETS_2026[BRACKETS_2026.length - 1].rate)}`
+const CG_RATE_TEXT = `주택 ${U.under1}년 미만 ${cgPct(CG_SHORT_UNDER1_RATE)}, ${U.under1}년 이상 ${U.under2}년 미만 ${cgPct(CG_SHORT_UNDER2_RATE)}, ${U.under2}년 이상 기본세율 ${BASIC_RATES}`
+const TH = `${CG_HIGH_PRICE_THRESHOLD / 100_000_000}억원`
+/* 다주택 중과 한시 배제(유예) 기간·계약 경과조치 — 시행령 §167의3①12호의2 */
+const SUSP_FROM = dotYmd(SUSP.from)
+const SUSP_UNTIL = dotYmd(SUSP.until)
+const SUSP_RESUME = dayAfterDot(SUSP.until)
+const SUSP_GRACE = `${SUSP.contractGraceMonths.general}~${SUSP.contractGraceMonths.listed}개월`
+/* 중개보수 요율표 개정 연·월 — '2021.10' */
+const FEE_YM = `${CURRENT_HOUSE_FEE_SCHEDULE.from.slice(0, 4)}.${Number(CURRENT_HOUSE_FEE_SCHEDULE.from.slice(5, 7))}`
+
+/* 레버리지 예시 — 계산기 첫 화면(단순 모드 기본값)과 같은 입력을 같은 lib·같은 식으로 빌드 시 계산.
+ *  초기 비용 = 취득세(1주택·비조정·85㎡ 이하, 지방교육세 포함) + 매수 중개보수 상한 + 법무비 60만원,
+ *  비용 = 초기 비용 + 이자(원금 상환 없이 이자만) + 매도 중개보수 상한, 자기자본 = 매입가 − 대출 + 초기 비용 */
+const LEV = { price: 500_000_000, sale: 700_000_000, months: 12, rate: 4.5, ltv: 70, legalFee: 600_000 }
+const LEV_UPFRONT = calcHouseAcquisitionTax({ price: LEV.price, homeCount: 1, adjusted: false, over85: false }).total
+  + calcBrokerageFee({ deal: 'sale', property: 'house', amount: LEV.price }).maxFee + LEV.legalFee
+const LEV_SELL_FEE = calcBrokerageFee({ deal: 'sale', property: 'house', amount: LEV.sale }).maxFee
+const levCase = (ltvPct: number) => {
+  const loan = (LEV.price * ltvPct) / 100
+  const interest = (loan * (LEV.rate / 100) * LEV.months) / 12
+  const cost = LEV_UPFRONT + interest + LEV_SELL_FEE
+  const equity = LEV.price - loan + LEV_UPFRONT
+  const profit = LEV.sale - LEV.price - cost
+  return { cost, equity, profit, roe: (profit / equity) * 100 }
+}
+const LEV_CASH = levCase(0)
+const LEV_LOAN = levCase(LEV.ltv)
+/** 만원 단위 '억 만' 표기 — 50,810만원 → '5억 810' (단위 '만원'은 붙이지 않음) */
+const eokMan = (won: number) => {
+  const man = Math.round(won / 10_000)
+  const eok = Math.floor(man / 10_000)
+  const rest = man % 10_000
+  return eok > 0 ? `${eok}억${rest > 0 ? ` ${rest.toLocaleString('ko-KR')}` : ''}` : rest.toLocaleString('ko-KR')
+}
+
 export const metadata = buildMetadata({
   path: '/tools/finance/real-estate',
   title: '부동산 수익률 계산기 — 자기자본 수익률·레버리지 효과',
@@ -54,7 +116,7 @@ const FAQ_LD = [
               },
               {
                 q: '본 계산기의 결과는 양도소득세를 반영한 건가요?',
-                a: '아닙니다. 본 계산기는 <strong>“세전 수익”</strong> 기준으로 계산하며, 양도소득세는 보유 기간(1년·2년·3년 미만 단기), 1주택 여부, 장기보유특별공제, 비과세 한도 등 매우 복잡한 변수에 따라 크게 달라집니다. 실제 세후 수익을 정확히 알려면 세무사 상담이 필수입니다.',
+                a: `아닙니다. 본 계산기는 <strong>“세전 수익”</strong> 기준으로 계산하며, 양도소득세는 보유 기간(${U.under1}년·${U.under2}년·${LTSD_MIN_HOLD_YEARS}년 미만 단기), 1주택 여부, 장기보유특별공제, 비과세 한도 등 매우 복잡한 변수에 따라 크게 달라집니다. 실제 세후 수익을 정확히 알려면 세무사 상담이 필수입니다.`,
               },
               {
                 q: '손익분기 매도가는 무엇인가요?',
@@ -70,11 +132,11 @@ const FAQ_LD = [
               },
               {
                 q: '양도소득세와 보유세(재산세·종합부동산세)는 계산 결과에 포함되나요?',
-                a: '아니요. 본 계산기는 취득세·중개수수료·대출이자 등 거래 비용까지만 반영한 <strong>세전 수익</strong>입니다. 매도 시 양도소득세(2026년 12월 기준, 국세청: 주택 1년 미만 70%, 1년 이상 2년 미만 60%, 2년 이상 기본세율 6~45%)가 별도로 발생하고, 보유 기간 중에는 재산세·(기준 초과 시) 종합부동산세, 임대 시 임대소득세가 추가됩니다. 위 ‘양도소득세 참고 가이드’를 확인하고 실제 세액은 세무사와 상담하세요.',
+                a: `아니요. 본 계산기는 취득세·중개수수료·대출이자 등 거래 비용까지만 반영한 <strong>세전 수익</strong>입니다. 매도 시 양도소득세(2026년 12월 기준, 국세청: ${CG_RATE_TEXT})가 별도로 발생하고, 보유 기간 중에는 재산세·(기준 초과 시) 종합부동산세, 임대 시 임대소득세가 추가됩니다. 위 ‘양도소득세 참고 가이드’를 확인하고 실제 세액은 세무사와 상담하세요.`,
               },
               {
                 q: '다주택자인데 지금 매도하면 양도세 중과가 적용되나요?',
-                a: `2026년 12월 기준, 조정대상지역 내 주택을 양도하는 다주택자에게는 <strong>2주택 기본세율+${pp(MHS.two)}, 3주택 이상 +${pp(MHS.threePlus)}</strong>의 중과세율이 적용됩니다. 2022.5.10부터 시행된 한시 중과 배제(유예)가 2026.5.9 종료되었고 정부는 추가 연장이 없다고 발표했습니다(대한민국 정책브리핑, 2026.2). 다만 2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있습니다. 또 2026년 12월 국회를 통과한 세법 개정으로 <strong>${MHR_TEXT}</strong>(소득세법 §104⑦ 단서). ${MHR_CARRY}. 조정대상지역 지정 여부와 주택 수에 따라 반드시 세무사 확인이 필요합니다.`,
+                a: `2026년 12월 기준, 조정대상지역 내 주택을 양도하는 다주택자에게는 <strong>2주택 기본세율+${pp(MHS.two)}, 3주택 이상 +${pp(MHS.threePlus)}</strong>의 중과세율이 적용됩니다. ${SUSP_FROM}부터 시행된 한시 중과 배제(유예)가 ${SUSP_UNTIL} 종료되었고 정부는 추가 연장이 없다고 발표했습니다(대한민국 정책브리핑, 2026.2). 다만 ${SUSP_UNTIL}까지 체결한 매매계약분은 계약일부터 일정 기간(${SUSP_GRACE}) 내 양도 시 중과가 배제되는 경과조치가 있습니다. 또 2026년 12월 국회를 통과한 세법 개정으로 <strong>${MHR_TEXT}</strong>(소득세법 §104⑦ 단서). ${MHR_CARRY}. 조정대상지역 지정 여부와 주택 수에 따라 반드시 세무사 확인이 필요합니다.`,
               },
               {
                 q: '공실률은 어떻게 가정해서 입력하나요?',
@@ -86,7 +148,7 @@ const FAQ_LD = [
               },
               {
                 q: '상가(비주거)와 주택의 수익률 계산은 무엇이 다른가요?',
-                a: '본 계산기에서 취득 대상을 <strong>‘비주거’</strong>로 선택하면 취득세 4%에 지방교육세 0.4%·농어촌특별세 0.2%를 더한 <strong>4.6%</strong>가 적용되어, 주택(1주택 1~3%, 다주택 중과 8~12% + 부가세목)과 초기 비용부터 달라집니다. 또한 1세대 1주택 비과세(양도가액 12억원 이하) 같은 주택 전용 혜택은 상가에 적용되지 않아 매도 차익에 대한 세금 부담 구조가 다릅니다. 상가는 월세 수익 비중이 큰 대신 공실·상권 변화가 수익률을 좌우하므로, 공실 기간을 보수적으로 입력해 시나리오를 비교해 보세요.',
+                a: `본 계산기에서 취득 대상을 <strong>‘비주거’</strong>로 선택하면 취득세 ${NON_HOUSE.acquisitionRate}%에 지방교육세 ${NON_HOUSE.educationRate}%·농어촌특별세 ${NON_HOUSE.ruralRate}%를 더한 <strong>${pctLabel(NON_HOUSE.totalRate)}</strong>가 적용되어, 주택(1주택 ${B.lowPct}~${B.highPct}%, 다주택 중과 ${SP.two}~${SP.threePlus}% + 부가세목)과 초기 비용부터 달라집니다. 또한 1세대 1주택 비과세(양도가액 ${TH} 이하) 같은 주택 전용 혜택은 상가에 적용되지 않아 매도 차익에 대한 세금 부담 구조가 다릅니다. 상가는 월세 수익 비중이 큰 대신 공실·상권 변화가 수익률을 좌우하므로, 공실 기간을 보수적으로 입력해 시나리오를 비교해 보세요.`,
               },
             ]
 
@@ -149,34 +211,34 @@ export default function RealEstatePage() {
             한국 취득세 자동 계산 기준
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '14px', lineHeight: 1.7 }}>
-            본 계산기는 지방세법 §11(표준세율)·§13의2(다주택·법인 중과) 기준으로 <strong style={{ color: 'var(--text)' }}>취득세·지방교육세·농어촌특별세(전용 85㎡ 초과)</strong>를 합산합니다.
+            본 계산기는 지방세법 §11(표준세율)·§13의2(다주택·법인 중과) 기준으로 <strong style={{ color: 'var(--text)' }}>취득세·지방교육세·농어촌특별세(전용 {A85}㎡ 초과)</strong>를 합산합니다.
             중과 여부는 <strong style={{ color: 'var(--text)' }}>취득 주택의 조정대상지역 여부</strong>와 <strong style={{ color: 'var(--text)' }}>이번 취득 후 세대 주택 수</strong>로 정해집니다.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--success)', fontWeight: 700, marginBottom: '8px' }}>표준세율 (1주택 등)</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
-                6억 이하 → <strong style={{ color: 'var(--accent-ink)' }}>1%</strong><br/>
-                6~9억 → <strong style={{ color: 'var(--accent-ink)' }}>(가액×2/3억−3)%</strong>, 0.01%p 단위 반올림 (7억 → {pctLabel(SEVEN_EOK.acquisitionRate)})<br/>
-                9억 초과 → <strong style={{ color: 'var(--accent-ink)' }}>3%</strong><br/>
-                지방교육세 = 취득세율의 10% (0.1~0.3%)
+                {eokLabel(B.low)} 이하 → <strong style={{ color: 'var(--accent-ink)' }}>{B.lowPct}%</strong><br/>
+                {B.low / 100_000_000}~{eokLabel(B.high)} → <strong style={{ color: 'var(--accent-ink)' }}>(가액×2/3억−3)%</strong>, 0.01%p 단위 반올림 (7억 → {pctLabel(SEVEN_EOK.acquisitionRate)})<br/>
+                {eokLabel(B.high)} 초과 → <strong style={{ color: 'var(--accent-ink)' }}>{B.highPct}%</strong><br/>
+                지방교육세 = 취득세율의 {EDU_SHARE}% ({STD_LO.educationRate}~{STD_HI.educationRate}%)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--warning)', fontWeight: 700, marginBottom: '8px' }}>중과세율</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
-                조정 2주택 · 비조정 3주택 → <strong style={{ color: 'var(--warning)' }}>8%</strong><br/>
-                조정 3주택+ · 비조정 4주택+ · 법인 → <strong style={{ color: 'var(--danger)' }}>12%</strong><br/>
-                비조정 2주택·일시적 2주택·시가표준액 1억(비수도권 2억, 2025.1.2 이후 취득) 이하 → 표준세율<br/>
-                지방교육세 0.4% (중과 공통)
+                조정 2주택 · 비조정 3주택 → <strong style={{ color: 'var(--warning)' }}>{SP.two}%</strong><br/>
+                조정 3주택+ · 비조정 4주택+ · 법인 → <strong style={{ color: 'var(--danger)' }}>{SP.threePlus}%</strong><br/>
+                비조정 2주택·일시적 2주택·시가표준액 {eokLabel(LV.capital)}(비수도권 {eokLabel(LV.nonCapital)}, {dotYmd(LOW_VALUE_HOUSE_NON_CAPITAL_FROM)} 이후 취득) 이하 → 표준세율<br/>
+                지방교육세 {SUR_TWO.educationRate}% (중과 공통)
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--cat-finance-ink)', fontWeight: 700, marginBottom: '8px' }}>농어촌특별세 · 비주거</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
-                전용 85㎡ 이하 주택 → 비과세<br/>
-                85㎡ 초과: 표준 0.2% · 8% 중과 0.6% · 12% 중과 1.0%<br/>
-                토지·상가·오피스텔 → 4% + 0.4% + 0.2% = <strong>{pctLabel(NON_HOUSE.totalRate)}</strong>
+                전용 {A85}㎡ 이하 주택 → 비과세<br/>
+                {A85}㎡ 초과: 표준 {ruralPct(STD_LO)}% · {SP.two}% 중과 {ruralPct(SUR_TWO)}% · {SP.threePlus}% 중과 {ruralPct(SUR_THREE)}%<br/>
+                토지·상가·오피스텔 → {NON_HOUSE.acquisitionRate}% + {NON_HOUSE.educationRate}% + {NON_HOUSE.ruralRate}% = <strong>{pctLabel(NON_HOUSE.totalRate)}</strong>
               </p>
             </div>
           </div>
@@ -184,7 +246,7 @@ export default function RealEstatePage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>세금 합계 (85㎡ 이하 / 초과)</th>
+                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>세금 합계 ({A85}㎡ 이하 / 초과)</th>
                   {ACQ_PRICES.map(p => (
                     <th scope="col" key={p} style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, fontSize: '13px', whiteSpace: 'nowrap' }}>{eokLabel(p)}</th>
                   ))}
@@ -206,7 +268,7 @@ export default function RealEstatePage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px', lineHeight: 1.7 }}>
-            ※ 생애최초·신혼부부 등 감면, 분양권·입주권·주거용 오피스텔의 주택 수 산입, 일시적 2주택 사후 추징, 수도권 외 읍·면(100㎡ 기준)은 반영하지 않습니다. 실제 신고 세액은 위택스·관할 지자체에서 확인하세요.
+            ※ 생애최초·신혼부부 등 감면, 분양권·입주권·주거용 오피스텔의 주택 수 산입, 일시적 2주택 사후 추징, 수도권 외 읍·면({NATIONAL_HOUSING_AREA_M2_TOWN}㎡ 기준)은 반영하지 않습니다. 실제 신고 세액은 위택스·관할 지자체에서 확인하세요.
           </p>
         </div>
 
@@ -241,7 +303,7 @@ export default function RealEstatePage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
-            ※ 2021.10 개정 상한요율(이 이내에서 협의 가능, 부가세 별도)이며, 매수·매도 양쪽 모두 별도로 부담합니다. 계산기의 &lsquo;중개 대상&rsquo;에서 주거용 오피스텔(전용 {OFFICETEL_FEE.maxAreaM2}㎡ 이하·전용 부엌·화장실·목욕시설)을 고르면 매매 {ppmToPct(OFFICETEL_FEE.saleRatePpm)}%,
+            ※ {FEE_YM} 개정 상한요율(이 이내에서 협의 가능, 부가세 별도)이며, 매수·매도 양쪽 모두 별도로 부담합니다. 계산기의 &lsquo;중개 대상&rsquo;에서 주거용 오피스텔(전용 {OFFICETEL_FEE.maxAreaM2}㎡ 이하·전용 부엌·화장실·목욕시설)을 고르면 매매 {ppmToPct(OFFICETEL_FEE.saleRatePpm)}%,
             상가·토지와 주거용 요건을 못 갖춘 오피스텔을 고르면 {ppmToPct(OTHER_PROPERTY_FEE.ratePpm)}% 이내 협의의 상한으로 자동 산정합니다. 오피스텔은 취득세로는 모두 비주거지만 중개보수는 주거용 요건에 따라 갈립니다.
             전·월세 요율과 부가세 포함액은 <Link href="/tools/finance/brokerage-fee" style={{ color: 'var(--accent-ink)' }}>중개보수 계산기</Link>에서 확인하세요.
           </p>
@@ -266,21 +328,21 @@ export default function RealEstatePage() {
           </div>
 
           <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 600, marginBottom: '10px' }}>
-            예시 — 매입가 5억, 1년 후 7억 매도, 대출 금리 4.5%
+            예시 — 매입가 {eokLabel(LEV.price)}, {LEV.months / 12}년 후 {eokLabel(LEV.sale)} 매도, 대출 금리 {LEV.rate}%
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 5억 760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 {eokMan(LEV_CASH.equity)})</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
-                수익 2억 − 비용 약 1,040만원 = <strong>1억 8,960만원</strong><br/>
-                <span style={{ color: 'var(--muted)' }}>ROE = 1억 8,960 ÷ 5억 760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>37.4%</strong>
+                수익 {eokLabel(LEV.sale - LEV.price)} − 비용 약 {manLabel(LEV_CASH.cost)} = <strong>{eokMan(LEV_CASH.profit)}만원</strong><br/>
+                <span style={{ color: 'var(--muted)' }}>ROE = {eokMan(LEV_CASH.profit)} ÷ {eokMan(LEV_CASH.equity)} = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{LEV_CASH.roe.toFixed(1)}%</strong>
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 70% (자기자본 1억 5,760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 {LEV.ltv}% (자기자본 {eokMan(LEV_LOAN.equity)})</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
-                수익 2억 − 비용·이자 약 2,615만원 = <strong>1억 7,385만원</strong><br/>
-                <span style={{ color: 'var(--muted)' }}>ROE = 1억 7,385 ÷ 1억 5,760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>110.3%</strong>
+                수익 {eokLabel(LEV.sale - LEV.price)} − 비용·이자 약 {manLabel(LEV_LOAN.cost)} = <strong>{eokMan(LEV_LOAN.profit)}만원</strong><br/>
+                <span style={{ color: 'var(--muted)' }}>ROE = {eokMan(LEV_LOAN.profit)} ÷ {eokMan(LEV_LOAN.equity)} = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{LEV_LOAN.roe.toFixed(1)}%</strong>
               </p>
             </div>
           </div>
@@ -354,9 +416,9 @@ export default function RealEstatePage() {
               </thead>
               <tbody>
                 {[
-                  { range: '1년 미만',          rate: '70%',            note: '단일 세율' },
-                  { range: '1년 이상 2년 미만', rate: '60%',            note: '단일 세율' },
-                  { range: '2년 이상',          rate: '기본세율 6~45%', note: '과세표준 8구간 누진' },
+                  { range: `${U.under1}년 미만`,                    rate: cgPct(CG_SHORT_UNDER1_RATE), note: '단일 세율' },
+                  { range: `${U.under1}년 이상 ${U.under2}년 미만`, rate: cgPct(CG_SHORT_UNDER2_RATE), note: '단일 세율' },
+                  { range: `${U.under2}년 이상`,                    rate: `기본세율 ${BASIC_RATES}`,   note: `과세표준 ${BRACKETS_2026.length}구간 누진` },
                 ].map((r, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500 }}>{r.range}</td>
@@ -374,8 +436,8 @@ export default function RealEstatePage() {
                 2주택 → <strong style={{ color: 'var(--orange-600)' }}>기본세율 +{pp(MHS.two)}</strong><br/>
                 3주택 이상 → <strong style={{ color: 'var(--red-600)' }}>기본세율 +{pp(MHS.threePlus)}</strong><br/>
                 <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
-                  2022.5.10~2026.5.9 한시 중과 배제(유예) 후 연장 없이 종료되어 2026.5.10부터 다시 적용됩니다.
-                  2026.5.9까지 체결한 매매계약분은 계약일부터 일정 기간(4~6개월) 내 양도 시 중과가 배제되는 경과조치가 있습니다.
+                  {SUSP_FROM}~{SUSP_UNTIL} 한시 중과 배제(유예) 후 연장 없이 종료되어 {SUSP_RESUME}부터 다시 적용됩니다.{' '}
+                  {SUSP_UNTIL}까지 체결한 매매계약분은 계약일부터 일정 기간({SUSP_GRACE}) 내 양도 시 중과가 배제되는 경과조치가 있습니다.
                   2026년 세법 개정으로 {MHR_TEXT}. {MHR_CARRY}.
                 </span>
               </p>
@@ -383,10 +445,10 @@ export default function RealEstatePage() {
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>1세대 1주택 비과세</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8 }}>
-                2년 이상 보유 시 양도가액 <strong style={{ color: 'var(--accent)' }}>12억원 이하 비과세</strong><br/>
+                {CG_ONE_HOUSE_MIN_HOLD_YEARS}년 이상 보유 시 양도가액 <strong style={{ color: 'var(--accent)' }}>{TH} 이하 비과세</strong><br/>
                 <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
-                  2017.8.3 이후 조정대상지역에서 취득한 주택은 2년 이상 거주 요건이 추가됩니다.
-                  12억원 초과 고가주택은 초과 비율만큼의 양도차익만 과세됩니다.
+                  {dotYmd(CG_ADJUSTED_LIVE_REQUIREMENT.acquiredFrom)} 이후 조정대상지역에서 취득한 주택은 {CG_ADJUSTED_LIVE_REQUIREMENT.minLiveYears}년 이상 거주 요건이 추가됩니다.{' '}
+                  {TH} 초과 고가주택은 초과 비율만큼의 양도차익만 과세됩니다.
                 </span>
               </p>
             </div>

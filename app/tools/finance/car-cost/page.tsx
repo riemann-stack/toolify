@@ -21,8 +21,16 @@ import {
   DEFAULT_CONSUMABLES,
   EV_AUTO_TAX,
   FUEL_DATA_2026,
+  perCcText,
+  PER_CC_SLASH,
+  EDU_TAX_PCT,
+  AGE_FROM,
+  AGE_STEP_PCT,
+  AGE_MAX_PCT,
+  AGE_CAP,
+  taxManText,
 } from './carCostUtils'
-import { ANNUAL_PREPAY_DISCOUNT, annualTaxAgeDiscount } from '@/lib/krVehicleTax'
+import { ANNUAL_PREPAY_DISCOUNT, annualTaxAgeDiscount, PREPAY_INTEREST_RATE } from '@/lib/krVehicleTax'
 import ToolPage from '@/components/ToolPage'
 
 const taxWon = (cc: number) => `${autoTaxYearlyForCC(cc).toLocaleString('ko-KR')}원`
@@ -30,6 +38,8 @@ const won = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`
 /** 만 원 단위 반올림 표기 (예: 1,229만) */
 const man = (n: number) => `${Math.round(n / 10_000).toLocaleString('ko-KR')}만`
 const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`
+/** 연납 공제 이자율 — '5%' (지방세법 §128③·시행령 §125⑥) */
+const PREPAY_PCT = `${Math.round(PREPAY_INTEREST_RATE * 100)}%`
 
 /* ── 가이드 수치 — 전부 도구와 같은 함수·기본값으로 빌드 시 계산 (정적 수치 드리프트 방지) ── */
 const KM = 1500                     // 기본 월 주행거리
@@ -90,9 +100,9 @@ const LPG_PRICE = FUEL_DATA_2026.find(f => f.id === 'lpg')?.pricePerUnit ?? 0
 
 /* 차종 비교 탭 기본 3대 */
 const CAR_SPECS = compareCarSpecs([
-  { name: '쏘나타급 가솔린', carPrice: 32_000_000, fuelTypeId: 'gasoline', efficiency: 12, insuranceYearly: 1_000_000, carTaxYearly: 520_000, variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
+  { name: '쏘나타급 가솔린', carPrice: 32_000_000, fuelTypeId: 'gasoline', efficiency: 12, insuranceYearly: 1_000_000, carTaxYearly: autoTaxYearlyForCC(2000), variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
   { name: '아반떼급 가솔린', carPrice: 23_000_000, fuelTypeId: 'gasoline', efficiency: 14, insuranceYearly: 800_000, carTaxYearly: 300_000, variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
-  { name: '아이오닉5급 전기', carPrice: 48_000_000, fuelTypeId: 'electric', efficiency: 5, insuranceYearly: 1_100_000, carTaxYearly: 130_000, variableCostMonthly: 30_000, parkingMonthly: 0, depreciationRate: 18 },
+  { name: '아이오닉5급 전기', carPrice: 48_000_000, fuelTypeId: 'electric', efficiency: 5, insuranceYearly: 1_100_000, carTaxYearly: EV_AUTO_TAX, variableCostMonthly: 30_000, parkingMonthly: 0, depreciationRate: 18 },
 ], KM)
 
 /* 소모품 월 환산 (상세 모드 기본값) */
@@ -181,7 +191,7 @@ const FAQ_LD = [
           },
           {
             q: '자동차 5년 보유와 10년 보유 어느 게 더 경제적인가요?',
-            a: `감가만 보면 오래 탈수록 유리합니다. 3,000만 원·연 10% 정률 감가라면 연평균 감가가 5년 보유 ${man(HOLD5.perYear)} 원 → 10년 보유 ${man(HOLD10.perYear)} 원으로 줄고, 10년 감가의 약 ${pct(HOLD5.total, HOLD10.total)}가 처음 5년에 몰려 있습니다. 다만 6년차 이후에는 타이어·배터리·브레이크 외에 소모품이 아닌 부품 수리비가 늘 수 있고, 안전 사양 노후화도 고려해야 합니다. 자동차세는 차령 3년차부터 매년 5%씩(최대 50%) 줄어 장기 보유에 유리합니다.`,
+            a: `감가만 보면 오래 탈수록 유리합니다. 3,000만 원·연 10% 정률 감가라면 연평균 감가가 5년 보유 ${man(HOLD5.perYear)} 원 → 10년 보유 ${man(HOLD10.perYear)} 원으로 줄고, 10년 감가의 약 ${pct(HOLD5.total, HOLD10.total)}가 처음 5년에 몰려 있습니다. 다만 6년차 이후에는 타이어·배터리·브레이크 외에 소모품이 아닌 부품 수리비가 늘 수 있고, 안전 사양 노후화도 고려해야 합니다. 자동차세는 차령 ${AGE_FROM}년차부터 매년 ${AGE_STEP_PCT}씩(최대 ${AGE_MAX_PCT}) 줄어 장기 보유에 유리합니다.`,
           },
           {
             q: '현금 구매 vs 할부 어느 게 유리한가요?',
@@ -201,7 +211,7 @@ const FAQ_LD = [
           },
           {
             q: '자동차세 연납은 얼마나 아껴지나요?',
-            a: `1월에 1년 치를 한 번에 내면 공제율 5%에서 남은 기간을 반영해 실질 약 ${(ANNUAL_PREPAY_DISCOUNT * 100).toFixed(2)}%가 줄어듭니다. 2,000cc 승용차(지방교육세 포함 연 ${taxWon(2000)})라면 약 ${won(PREPAY_2000)} 절약입니다. 3·6·9월에도 연납할 수 있지만 남은 기간이 짧아 공제액이 줄고, 전기차(연 ${won(EV_AUTO_TAX)})도 같은 방식으로 공제됩니다. 신청은 위택스나 관할 구청에서 합니다.`,
+            a: `1월에 1년 치를 한 번에 내면 공제율 ${PREPAY_PCT}에서 남은 기간을 반영해 실질 약 ${(ANNUAL_PREPAY_DISCOUNT * 100).toFixed(2)}%가 줄어듭니다. 2,000cc 승용차(지방교육세 포함 연 ${taxWon(2000)})라면 약 ${won(PREPAY_2000)} 절약입니다. 3·6·9월에도 연납할 수 있지만 남은 기간이 짧아 공제액이 줄고, 전기차(연 ${won(EV_AUTO_TAX)})도 같은 방식으로 공제됩니다. 신청은 위택스나 관할 구청에서 합니다.`,
           },
         ]
 
@@ -215,7 +225,7 @@ export default function CarCostPage() {
         유류·보험·세금·소모품·감가까지 합한 <strong style={{ color: 'var(--text)' }}>연간 진짜 비용</strong>. 차종·전기차 손익분기 비교.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis="2026년 자동차세(배기량별 cc당 80/140/200원 + 지방교육세 30%, 전기차 13만원 정액)·유류세 반영 연료비 시세 기준" sources={[{"label":"위택스(자동차세)","href":"https://www.wetax.go.kr"},{"label":"오피넷 유가정보(한국석유공사)","href":"https://www.opinet.co.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"보험다모아(자동차보험 비교)","href":"https://www.e-insmarket.or.kr"},{"label":"여신금융협회 공시","href":"https://www.crefia.or.kr"}]} />
+      <UpdatedMeta date="2026년 9월" basis={`2026년 자동차세(배기량별 cc당 ${PER_CC_SLASH}원 + 지방교육세 ${EDU_TAX_PCT}, 전기차 ${taxManText(EV_AUTO_TAX)}원 정액)·유류세 반영 연료비 시세 기준`} sources={[{"label":"위택스(자동차세)","href":"https://www.wetax.go.kr"},{"label":"오피넷 유가정보(한국석유공사)","href":"https://www.opinet.co.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"보험다모아(자동차보험 비교)","href":"https://www.e-insmarket.or.kr"},{"label":"여신금융협회 공시","href":"https://www.crefia.or.kr"}]} />
 
       <CarCostClient />
 
@@ -231,7 +241,7 @@ export default function CarCostPage() {
         <h3 style={h3}>고정비 (매달 동일)</h3>
         <ul className="g-list" style={{ margin: 0 }}>
           <li><strong>자동차 보험</strong> — 연령·경력·차종·특약에 따라 연 수십만~수백만 원까지 차이. 도구 기본값은 연 80만 원</li>
-          <li><strong>자동차세</strong> — 배기량 기준 1,000cc {taxWon(1000)}, 2,000cc {taxWon(2000)}, 3,500cc {taxWon(3500)} (지방교육세 30% 포함) · 전기차 {won(EV_AUTO_TAX)} 정액</li>
+          <li><strong>자동차세</strong> — 배기량 기준 1,000cc {taxWon(1000)}, 2,000cc {taxWon(2000)}, 3,500cc {taxWon(3500)} (지방교육세 {EDU_TAX_PCT} 포함) · 전기차 {won(EV_AUTO_TAX)} 정액</li>
           <li><strong>할부금</strong> — 남은 기간만 가산 (할부 종료 후 0)</li>
           <li><strong>월 주차비</strong> — 거주지·직장 주차 여건에 따라 0원부터 수십만 원</li>
         </ul>
@@ -418,8 +428,8 @@ export default function CarCostPage() {
         </div>
       </div>
       <p className="g-p" style={{ marginTop: 12 }}>
-        위 금액은 비영업용 승용차 기준으로, <strong>배기량 × cc당 세액</strong>(1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원)에 지방교육세 30%를 더한 값입니다. 구간 경계를 넘으면 차 전체 배기량에 높은 단가가 붙기 때문에 1,598cc와 1,999cc의 세금 차이가 큽니다.
-        6월·12월에 나눠 내며, 1월에 연납하면 약 {(ANNUAL_PREPAY_DISCOUNT * 100).toFixed(2)}%를 공제받습니다. 등록 3년차부터는 매년 5%씩(차령 12년 이상 최대 50%) 줄어 — 예를 들어 차령 5년차는 {Math.round(annualTaxAgeDiscount(5) * 100)}%, 10년차는 {Math.round(annualTaxAgeDiscount(10) * 100)}% 경감됩니다.
+        위 금액은 비영업용 승용차 기준으로, <strong>배기량 × cc당 세액</strong>({perCcText(' · ')})에 지방교육세 {EDU_TAX_PCT}를 더한 값입니다. 구간 경계를 넘으면 차 전체 배기량에 높은 단가가 붙기 때문에 1,598cc와 1,999cc의 세금 차이가 큽니다.
+        6월·12월에 나눠 내며, 1월에 연납하면 약 {(ANNUAL_PREPAY_DISCOUNT * 100).toFixed(2)}%를 공제받습니다. 등록 {AGE_FROM}년차부터는 매년 {AGE_STEP_PCT}씩(차령 {AGE_CAP}년 이상 최대 {AGE_MAX_PCT}) 줄어 — 예를 들어 차령 5년차는 {Math.round(annualTaxAgeDiscount(5) * 100)}%, 10년차는 {Math.round(annualTaxAgeDiscount(10) * 100)}% 경감됩니다.
       </p>
 
       {/* 7. 구매 방식 */}
