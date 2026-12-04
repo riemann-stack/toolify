@@ -9,6 +9,13 @@ import Callout from '@/components/Callout'
 import { calcCompound, reverseCalcContribution, calcRealValue, COMPOUND_FREQUENCIES, formatEok } from './compoundUtils'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
+import {
+  GENERAL_FIN_TAX_PCT, WITHHOLDING_PCT, LOCAL_TAX_PCT, COMPREHENSIVE_TAX_THRESHOLD,
+  ISA_SEPARATE_TAX_RATE, ISA_ANNUAL_LIMIT, ISA_TAX_FREE_LIMIT, ISA_MIN_HOLD_YEARS,
+  PENSION_ANNUITY_START_AGE, PENSION_ANNUITY_RATES_BY_AGE, PRIVATE_PENSION_SEPARATE_LIMIT, PRIVATE_PENSION_ELECTIVE_RATE,
+  PENSION_OTHER_INCOME_RATE, PENSION_ACCOUNT_ANNUAL_LIMIT, ratePct, withLocalTax,
+} from '@/lib/krFinancialIncomeTax'
+import { PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, PENSION_CREDIT_GROSS_CUT, PENSION_CREDIT_RATE_HIGH, PENSION_CREDIT_RATE_LOW } from '@/lib/krYearEndTax'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/compound',
@@ -56,6 +63,25 @@ const FREQ_ROWS = [...COMPOUND_FREQUENCIES].reverse().map((f) => {
 const DEF = calcCompound({ principal: 10_000_000, contribution: 300_000, contributionFreqId: 'monthly', compoundFreqId: 'monthly', annualRate: 7, years: 20 })
 const DEF_REAL = calcRealValue(DEF.finalValue, 0, 2, 20, 7)
 
+/* ── 세율·한도 문구 — lib 단일 소스(krFinancialIncomeTax·krYearEndTax), 손으로 치지 않는다 ── */
+/** 원 → 만 단위 글자 (20_000_000 → '2,000') */
+const manN = (won: number) => (won / 10_000).toLocaleString('ko-KR')
+/** 소득세율 → 지방소득세 포함 퍼센트 (0.15 → 16.5) */
+const pctL = (rate: number) => ratePct(withLocalTax(rate))
+const ISA_SEP_PCT = ratePct(ISA_SEPARATE_TAX_RATE)                      // 9.9
+const ANNUITY_PCTS = PENSION_ANNUITY_RATES_BY_AGE.map(t => pctL(t.rate)) // 5.5·4.4·3.3
+/** 연금소득세 범위 '3.3~5.5%' */
+const ANNUITY_RANGE = `${Math.min(...ANNUITY_PCTS)}~${Math.max(...ANNUITY_PCTS)}%`
+/** '70세 미만 5.5%·80세 미만 4.4%·80세 이상 3.3%' */
+const ANNUITY_BY_AGE = PENSION_ANNUITY_RATES_BY_AGE
+  .map((t, i, a) => Number.isFinite(t.underAge) ? `${t.underAge}세 미만 ${pctL(t.rate)}%` : `${a[i - 1].underAge}세 이상 ${pctL(t.rate)}%`)
+  .join('·')
+const PRIVATE_PENSION_LIMIT_MAN = manN(PRIVATE_PENSION_SEPARATE_LIMIT)  // '1,500'
+const PRIVATE_PENSION_ELECTIVE_PCT = pctL(PRIVATE_PENSION_ELECTIVE_RATE) // 16.5
+const PENSION_OTHER_PCT = pctL(PENSION_OTHER_INCOME_RATE)               // 16.5 (연금외수령 기타소득세)
+const PENSION_HIGH_PCT = pctL(PENSION_CREDIT_RATE_HIGH)                 // 16.5
+const PENSION_LOW_PCT = pctL(PENSION_CREDIT_RATE_LOW)                   // 13.2
+
 const TH: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 600, borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }
 const TD: React.CSSProperties = { padding: '10px 12px', textAlign: 'right', borderBottom: '1px solid var(--border)', color: 'var(--text)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const TDL: React.CSSProperties = { ...TD, textAlign: 'left', fontWeight: 700 }
@@ -79,7 +105,7 @@ const FAQ_LD = [
               },
               {
                 q: '세금은 복리 수익에 어떤 영향을 주나요?',
-                a: '국내 이자·배당소득은 15.4%(소득세 14% + 지방소득세 1.4%)가 원천징수됩니다(소득세법 제129조). 연간 금융소득이 2,000만 원을 넘으면 초과분은 종합소득세 과세 대상입니다. ISA(비과세 한도 초과분 9.9% 분리과세)·연금저축·IRP(납입 시 세액공제, 연 1,500만원 이하 연금 수령 시 3.3~5.5% 연금소득세) 같은 절세 계좌를 쓰면 세후 복리 효과가 커집니다. 본 계산기 결과는 세전 금액이니, 본문 「계좌 유형별 세율 비교」 표를 함께 보세요.',
+                a: `국내 이자·배당소득은 ${GENERAL_FIN_TAX_PCT}%(소득세 ${WITHHOLDING_PCT}% + 지방소득세 ${LOCAL_TAX_PCT}%)가 원천징수됩니다(소득세법 제129조). 연간 금융소득이 ${manN(COMPREHENSIVE_TAX_THRESHOLD)}만 원을 넘으면 초과분은 종합소득세 과세 대상입니다. ISA(비과세 한도 초과분 ${ISA_SEP_PCT}% 분리과세)·연금저축·IRP(납입 시 세액공제, 연 ${PRIVATE_PENSION_LIMIT_MAN}만원 이하 연금 수령 시 ${ANNUITY_RANGE} 연금소득세) 같은 절세 계좌를 쓰면 세후 복리 효과가 커집니다. 본 계산기 결과는 세전 금액이니, 본문 「계좌 유형별 세율 비교」 표를 함께 보세요.`,
               },
               {
                 q: '「1억 만들려면 월 얼마」를 계산하고 싶어요',
@@ -87,7 +113,7 @@ const FAQ_LD = [
               },
               {
                 q: '연금저축과 IRP는 어떻게 다른가요?',
-                a: '둘 다 납입액에 세액공제(총급여 5,500만원 이하 16.5%, 초과 13.2%)를 받고, 55세 이후 연금으로 받으면 3.3~5.5%의 연금소득세만 냅니다(연간 연금수령액 1,500만원 이하일 때 — 초과하면 종합과세 또는 16.5% 분리과세 선택). 세액공제 대상 납입액은 연금저축 연 600만원까지, IRP를 합치면 연 900만원까지입니다(소득세법 제59조의3). 연금저축은 누구나 가입할 수 있고, IRP는 소득이 있는 사람이 가입하며 위험자산 투자 비중 제한이 있습니다. 둘 다 연금 외 방식으로 중도 인출하면 세액공제받은 납입액과 운용수익에 기타소득세 16.5%가 부과됩니다.',
+                a: `둘 다 납입액에 세액공제(총급여 ${manN(PENSION_CREDIT_GROSS_CUT)}만원 이하 ${PENSION_HIGH_PCT}%, 초과 ${PENSION_LOW_PCT}%)를 받고, ${PENSION_ANNUITY_START_AGE}세 이후 연금으로 받으면 ${ANNUITY_RANGE}의 연금소득세만 냅니다(연간 연금수령액 ${PRIVATE_PENSION_LIMIT_MAN}만원 이하일 때 — 초과하면 종합과세 또는 ${PRIVATE_PENSION_ELECTIVE_PCT}% 분리과세 선택). 세액공제 대상 납입액은 연금저축 연 ${manN(PENSION_SAVINGS_LIMIT)}만원까지, IRP를 합치면 연 ${manN(PENSION_TOTAL_LIMIT)}만원까지입니다(소득세법 제59조의3). 연금저축은 누구나 가입할 수 있고, IRP는 소득이 있는 사람이 가입하며 위험자산 투자 비중 제한이 있습니다. 둘 다 연금 외 방식으로 중도 인출하면 세액공제받은 납입액과 운용수익에 기타소득세 ${PENSION_OTHER_PCT}%가 부과됩니다.`,
               },
               {
                 q: '시나리오 비교에서 13% 공격적은 너무 낙관적 아닌가요?',
@@ -111,7 +137,7 @@ export default function CompoundPage() {
 
       <UpdatedMeta
         date="2026년 9월"
-        basis="이자·배당소득세 15.4%(소득세 14% + 지방소득세 1.4%) 반영 · 소득세법 제129조 기준"
+        basis={`이자·배당소득세 ${GENERAL_FIN_TAX_PCT}%(소득세 ${WITHHOLDING_PCT}% + 지방소득세 ${LOCAL_TAX_PCT}%) 반영 · 소득세법 제129조 기준`}
         sources={[
           { label: '국세청', href: 'https://www.nts.go.kr' },
           { label: '국가법령정보센터 소득세법 제129조(원천징수세율)', href: 'https://www.law.go.kr/법령/소득세법/제129조' },
@@ -292,8 +318,8 @@ export default function CompoundPage() {
             계좌 유형별 세율 비교 — 절세 계좌 4종 + 비교 기준 2종
           </h2>
           <p className="g-p">
-            한국에서 이자·배당 수익에 대한 일반 과세는 <strong>15.4%</strong>(소득세 14% + 지방소득세 1.4%)입니다.
-            절세 계좌를 활용하면 세금을 크게 줄일 수 있으니 자신의 상황에 맞는 계좌를 선택해 운용하세요. 계산기 결과는 세전 금액이므로, 일반 계좌라면 수익의 15.4%가 빠진다고 보면 됩니다.
+            한국에서 이자·배당 수익에 대한 일반 과세는 <strong>{GENERAL_FIN_TAX_PCT}%</strong>(소득세 {WITHHOLDING_PCT}% + 지방소득세 {LOCAL_TAX_PCT}%)입니다.
+            절세 계좌를 활용하면 세금을 크게 줄일 수 있으니 자신의 상황에 맞는 계좌를 선택해 운용하세요. 계산기 결과는 세전 금액이므로, 일반 계좌라면 수익의 {GENERAL_FIN_TAX_PCT}%가 빠진다고 보면 됩니다.
           </p>
 
           <div className="tableScroll">
@@ -308,11 +334,11 @@ export default function CompoundPage() {
               </thead>
               <tbody>
                 {[
-                  ['일반 계좌',       '15.4%', '제한 없음', '이자·배당 소득세 14% + 지방소득세 1.4%'],
-                  ['ISA (서민형)',    '9.9%',  '납입 2,000만',  '400만원까지 비과세, 초과분 9.9% 분리과세 (소득 조건) · 의무 3년'],
-                  ['ISA (일반형)',    '9.9%',  '납입 2,000만',  '200만원까지 비과세, 초과분 9.9% 분리과세 · 의무 3년'],
-                  ['연금저축',        '3.3~5.5%',  '세액공제 600만',    '납입 시 16.5%(총급여 5,500만 이하)·13.2% 세액공제 · 55세 이후 연금 수령'],
-                  ['IRP',             '3.3~5.5%',  '세액공제 900만(연저 합산)', '연금저축과 합산 900만원까지 세액공제 · 납입 한도는 합산 1,800만'],
+                  ['일반 계좌',       `${GENERAL_FIN_TAX_PCT}%`, '제한 없음', `이자·배당 소득세 ${WITHHOLDING_PCT}% + 지방소득세 ${LOCAL_TAX_PCT}%`],
+                  ['ISA (서민형)',    `${ISA_SEP_PCT}%`,  `납입 ${manN(ISA_ANNUAL_LIMIT)}만`,  `${manN(ISA_TAX_FREE_LIMIT.saving)}만원까지 비과세, 초과분 ${ISA_SEP_PCT}% 분리과세 (소득 조건) · 의무 ${ISA_MIN_HOLD_YEARS}년`],
+                  ['ISA (일반형)',    `${ISA_SEP_PCT}%`,  `납입 ${manN(ISA_ANNUAL_LIMIT)}만`,  `${manN(ISA_TAX_FREE_LIMIT.general)}만원까지 비과세, 초과분 ${ISA_SEP_PCT}% 분리과세 · 의무 ${ISA_MIN_HOLD_YEARS}년`],
+                  ['연금저축',        ANNUITY_RANGE,  `세액공제 ${manN(PENSION_SAVINGS_LIMIT)}만`,    `납입 시 ${PENSION_HIGH_PCT}%(총급여 ${manN(PENSION_CREDIT_GROSS_CUT)}만 이하)·${PENSION_LOW_PCT}% 세액공제 · ${PENSION_ANNUITY_START_AGE}세 이후 연금 수령`],
+                  ['IRP',             ANNUITY_RANGE,  `세액공제 ${manN(PENSION_TOTAL_LIMIT)}만(연저 합산)`, `연금저축과 합산 ${manN(PENSION_TOTAL_LIMIT)}만원까지 세액공제 · 납입 한도는 합산 ${manN(PENSION_ACCOUNT_ANNUAL_LIMIT)}만`],
                   ['비과세 (이론)',   '0%',    '제한 없음', '세금 없음 가정 (이론적 최대치)'],
                 ].map((row) => (
                   <tr key={row[0]}>
@@ -326,7 +352,7 @@ export default function CompoundPage() {
             </table>
           </div>
           <p className="g-note">
-            ※ 2026년 9월 기준 단순화. 연금계좌 세율은 연금 수령 나이(70세 미만 5.5%·80세 미만 4.4%·80세 이상 3.3%) 기준이며, 연간 연금수령액 1,500만원 이하일 때 적용됩니다(초과하면 종합과세 또는 16.5% 분리과세 선택). 연금 외 수령 시에는 세액공제받은 납입액과 운용수익에 기타소득세 16.5%가 부과됩니다. ISA 의무 보유·중도 해지 불이익은 가입 전 금융사에서 확인하세요.
+            ※ 2026년 9월 기준 단순화. 연금계좌 세율은 연금 수령 나이({ANNUITY_BY_AGE}) 기준이며, 연간 연금수령액 {PRIVATE_PENSION_LIMIT_MAN}만원 이하일 때 적용됩니다(초과하면 종합과세 또는 {PRIVATE_PENSION_ELECTIVE_PCT}% 분리과세 선택). 연금 외 수령 시에는 세액공제받은 납입액과 운용수익에 기타소득세 {PENSION_OTHER_PCT}%가 부과됩니다. ISA 의무 보유·중도 해지 불이익은 가입 전 금융사에서 확인하세요.
           </p>
         </div>
 
