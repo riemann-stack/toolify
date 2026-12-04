@@ -16,7 +16,7 @@ import {
   FINANCIAL_ASSET_DEDUCTION, COHABIT_HOME_DEDUCTION_MAX, financialAssetDeduction,
   GIFT_DEDUCTION_PERIOD_YEARS as P10, GIFT_AGGREGATION_YEARS as AGG, PRIOR_GIFT_ADDBACK_YEARS as ADDBACK,
   GENERATION_SKIP_MINOR_LARGE, MARRIAGE_BIRTH_GIFT_DEDUCTION as MB, FUNERAL_DEDUCTION_PARTS, COHABIT_HOME_MIN_YEARS,
-  SPOUSE_SPLIT_DEADLINE_MONTHS, FILING_DEADLINE_MONTHS as FD, SPLIT_PAYMENT_OVER, ADULT_AGE, SPOUSE_SHARE_WEIGHT as W,
+  SPOUSE_SPLIT_DEADLINE_MONTHS, FILING_DEADLINE_MONTHS as FD, SPLIT_PAYMENT_OVER, ADULT_AGE, SPOUSE_SHARE_WEIGHT as W, OTHER_RELATIVE_DEGREE,
   FORCED_SHARE_DENOMINATOR, SIBLING_FORCED_SHARE_VOID_FROM, inheritanceGiftBracket, inheritanceGiftTax,
 } from '@/lib/krInheritanceTax'
 import {
@@ -70,7 +70,7 @@ const GIFT_ROWS: { who: string; sub?: string; amount: string; note: string }[] =
   { who: '성인 자녀·손자녀', sub: '부모·조부모 등 직계존속에게서', amount: krw(GIFT_DEDUCTION.adultDescendant), note: `증여일 현재 만 ${ADULT_AGE}세 이상. 증여자 모두 합산` },
   { who: '미성년 자녀·손자녀', sub: '부모·조부모 등 직계존속에게서', amount: krw(GIFT_DEDUCTION.minorDescendant), note: `만 ${ADULT_AGE}세 미만. 증여자 모두 합산` },
   { who: '부모·조부모', sub: '자녀·손자녀 등 직계비속에게서', amount: krw(GIFT_DEDUCTION.ascendant), note: '증여자 모두 합산' },
-  { who: '기타 친족', sub: '6촌 이내 혈족·4촌 이내 인척', amount: krw(GIFT_DEDUCTION.otherRelative), note: '며느리·사위·형제자매 등' },
+  { who: '기타 친족', sub: `${OTHER_RELATIVE_DEGREE.blood}촌 이내 혈족·${OTHER_RELATIVE_DEGREE.inLaw}촌 이내 인척`, amount: krw(GIFT_DEDUCTION.otherRelative), note: '며느리·사위·형제자매 등' },
   { who: '타인', amount: krw(GIFT_DEDUCTION.none), note: '공제 없음' },
   { who: '혼인·출산 공제', sub: '직계존속에게서 (§53의2)', amount: krw(MB.max), note: `혼인신고 전후 ${MB.windowYears}년·출생 후 ${MB.windowYears}년 이내. 위 공제와 별도, 이 계산기 미반영` },
 ]
