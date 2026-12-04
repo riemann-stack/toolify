@@ -33,6 +33,7 @@ import {
 } from '../app/tools/finance/year-end-tax/yearEndTaxUtils'
 import {
   CG_BASIC_DEDUCTION, CG_LONG_RESIDENCE_DEDUCTION, LTSD_RESIDENCE_CREDIT, MULTI_HOUSE_SURCHARGE, MULTI_HOUSE_SURCHARGE_RELIEF,
+  ltsdTable1Rate, ltsdTable2HoldRate, ltsdTable2LiveRate,
 } from '../lib/krCapitalGainsTax'
 
 /** 주석을 뺀 소스 — 주석의 설명용 숫자는 검사하지 않는다(URL의 '//'는 앞이 공백이 아니라 남는다) */
@@ -272,4 +273,13 @@ describe('문구에 법정 수치를 손으로 치지 않는다 — 양도세 �
     assert.deepEqual([C.from, C.unavoidableMoveMaxYears, C.daycare.minUseYears, C.daycare.perYear, C.daycare.max, C.remodelingShare],
       ['2028-01-01', 4, 5, 0.02, 0.3, 0.5]))
   noHandTyped([`${CG}page.tsx`], [`최장 ${C.unavoidableMoveMaxYears}년`, `${C.daycare.minUseYears}년 이상 어린이집`, `그 ${pctText(C.remodelingShare)}`])
+  // 계산기의 장기보유특별공제 공제율표(2027년까지 양도분) — 표1 연 2%·최대 30%, 표2 보유·거주 연 4%·최대 40%(합계 80%), 거주 2~3년 8%
+  const holdMax = ltsdTable2HoldRate(99), liveMax = ltsdTable2LiveRate(99)
+  test('lib 값 — 장특 표1 6%·30%, 표2 12%·40%·80%, 거주 2년 8%', () =>
+    assert.deepEqual([ltsdTable1Rate(3), ltsdTable1Rate(99), ltsdTable2HoldRate(3), holdMax, liveMax, ltsdTable2LiveRate(2)],
+      [0.06, 0.3, 0.12, 0.4, 0.4, 0.08]))
+  noHandTyped([`${CG}CapitalGainsClient.tsx`], [
+    `보유 ${pctText(ltsdTable2HoldRate(3))} + 거주`, `${pctText(ltsdTable1Rate(99))} (한도)`, `${pctText(holdMax + liveMax)} (한도)`,
+    `연 ${pctText(ltsdTable2HoldRate(3) / 3)}, 최대 ${pctText(holdMax)}`, `${pctText(ltsdTable2LiveRate(2))} 특례`,
+  ])
 })
