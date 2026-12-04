@@ -8,7 +8,7 @@ import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
-import { LEGAL_MAX_INTEREST_RATE, CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN, INSTALLMENT_MIN_PAYMENTS } from '@/lib/krLoanRules'
+import { LEGAL_MAX_INTEREST_RATE, CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN, INSTALLMENT_MIN_PAYMENTS, INSTALLMENT_WITHDRAWAL_DAYS } from '@/lib/krLoanRules'
 import { GENERAL_FIN_TAX_PCT } from '@/lib/krFinancialIncomeTax'
 
 export const metadata = buildMetadata({
@@ -284,7 +284,7 @@ export default function CardInstallmentPage() {
             <strong>선결제</strong>: 유이자 할부는 남은 원금에만 수수료가 붙으므로 여유 자금이 생기면 선결제가 가장 확실한 절약입니다. 100만원·12개월·연 19.9%에서 6회차까지 낸 뒤 나머지를 선결제하면 약 {won(PREPAY_SAVED)}을 아낍니다. 선결제 시점까지 쌓인 수수료는 일할로 정산됩니다.
           </p>
           <p className="g-p">
-            <strong>청약철회</strong>: 신용카드 할부 구매는 할부거래법상 간접할부계약이어서, 계약서를 받은 날(물건을 늦게 받았다면 받은 날)부터 <strong>7일 이내</strong>에 청약을 철회할 수 있습니다(할부거래에 관한 법률 제8조). 다만 소비자 잘못으로 물건이 훼손됐거나, 사용해서 가치가 크게 떨어진 경우 등은 철회가 제한됩니다.
+            <strong>청약철회</strong>: 신용카드 할부 구매는 할부거래법상 간접할부계약이어서, 계약서를 받은 날(물건을 늦게 받았다면 받은 날)부터 <strong>{INSTALLMENT_WITHDRAWAL_DAYS}일 이내</strong>에 청약을 철회할 수 있습니다(할부거래에 관한 법률 제8조). 다만 소비자 잘못으로 물건이 훼손됐거나, 사용해서 가치가 크게 떨어진 경우 등은 철회가 제한됩니다.
           </p>
           <p className="g-p">
             <strong>할부 항변권</strong>: 물건이 오지 않거나, 계약이 해제·취소됐거나, 판매자가 하자 수리를 해 주지 않으면 카드사에 남은 할부금 지급을 거절할 수 있습니다(같은 법 제16조). 신용카드는 <strong>할부가격 {CARD_INSTALLMENT_DEFENSE_MIN_PRICE_MAN}만원 이상·{INSTALLMENT_MIN_PAYMENTS}개월 이상 할부</strong>일 때 적용되므로, 쇼핑몰 폐업 위험이 있는 선결제형 상품(헬스장·학원 장기 이용권 등)은 일시불보다 {INSTALLMENT_MIN_PAYMENTS}개월 이상 할부가 소비자 보호에 유리할 수 있습니다. 항변권은 카드사에 서면으로 통지해야 효력이 분명해집니다.
