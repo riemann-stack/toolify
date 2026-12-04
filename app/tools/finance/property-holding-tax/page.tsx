@@ -432,21 +432,23 @@ export default function PropertyHoldingTaxPage() {
           <p className="g-p">
             2026년 12월 2일 국회를 통과한 종합부동산세법 개정으로 {REFORM_YEAR}년 납세의무분(과세기준일 {REFORM_YEAR}년 6월 1일, 그해 12월 고지)부터 주택분 종부세의 과세 대상·기본공제·공정시장가액비율·세율·1세대 1주택 세액공제가 바뀝니다. 위 계산기와 표는 2026년분이고, {REFORM_YEAR}년분은 그해 공시가격과 공정시장가액비율(시행령)이 정해진 뒤 계산기에 반영합니다. 재산세는 이번 개정과 관계없습니다.
           </p>
+          {/* 글 칸 세 열 — 좁은 화면에서도 가로로 밀지 않고 '2027년분부터' 열까지 보이게 열 폭을 고정한다 */}
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 600 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, tableLayout: 'fixed' }}>
+              <colgroup>{[25, 31, 44].map((w) => <col key={w} style={{ width: `${w}%` }} />)}</colgroup>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
                   {['항목', '2026년분', `${REFORM_YEAR}년분부터`].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
+                    <th scope="col" key={i} style={{ padding: '9px 8px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {REFORM_TABLE.map(([item, now, next], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <th scope="row" style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--text)', fontWeight: 600 }}>{item}</th>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)' }}>{now}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{next}</td>
+                    <th scope="row" style={{ padding: '9px 8px', textAlign: 'left', color: 'var(--text)', fontWeight: 600 }}>{item}</th>
+                    <td style={{ padding: '9px 8px', color: 'var(--muted)' }}>{now}</td>
+                    <td style={{ padding: '9px 8px', color: 'var(--text)' }}>{next}</td>
                   </tr>
                 ))}
               </tbody>
