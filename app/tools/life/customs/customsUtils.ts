@@ -372,7 +372,7 @@ export const SCENARIOS: CustomsScenario[] = [
     itemId: 'laptop',
     productPrice: 999,
     shippingFee: 25,
-    notes: [`노트북·핸드폰은 무관세 (부가세 ${VAT_PCT}만)`, `⭐ ${US_LIST_CLEARANCE_LIMIT_USD}달러 미만 + 자가사용 면세`, '미국 직배 vs 배대지 비교'],
+    notes: [`노트북·핸드폰은 무관세 (부가세 ${VAT_PCT}만)`, `⭐ ${US_LIST_CLEARANCE_LIMIT_USD}달러 이하 + 자가사용 면세`, '미국 직배 vs 배대지 비교'],
   },
   {
     id: 'aliexpress',
