@@ -2,11 +2,13 @@
    ─ 링크 ?c=s&d=2026-12-04 (양력 → 음력) · ?c=l&d=2027-03-15&leap=1 (음력 윤달 → 양력).
      d는 계산에 쓴 날짜 그대로(음력 30일이 없는 달은 화면이 29일로 바꿔 계산하므로 링크에도 29일) — 없는 날짜면 null.
    ─ 카드에는 한글 간지만(한자는 미리보기 그림 글꼴에 없다). 오늘 기준의 '앞으로 10년' 목록은 담지 않는다(여는 날에 따라 바뀜). */
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import {
   LUNAR_FIRST_YEAR, LUNAR_LAST_YEAR, WEEKDAYS_KO, leapMonth, lunarToSolar, solarToLunar,
   dayGanji, monthGanji, weekdayOf, yearGanji, yearZodiac, type LunarDate, type SolarDate,
 } from '@/lib/krLunar'
 import { pickParam, type ShareSpec } from '@/lib/shareSpec'
+import { todayStr } from '@/lib/date'
 
 export type LunarDir = 's2l' | 'l2s'
 export interface LunarShareInput { dir: LunarDir; y: number; m: number; d: number; leap: boolean }
@@ -61,5 +63,26 @@ export function lunarShare(i: LunarShareInput): ShareSpec | null {
     },
     params: { c: s2l ? 's' : 'l', d: `${i.y}-${pad(i.m)}-${pad(i.d)}`, leap: !s2l && i.leap ? 1 : undefined },
     text: `${from}은 ${to} (${wd})`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+/** today(YYYY-MM-DD, 빌드 날짜)에서 아직 오지 않은 설날부터 두 해 — 연도를 밝혀 적어 페이지를 다시 그리기 전에도 틀리지 않는다 */
+export function lunarQuickAnswer(today: string = todayStr()): QuickAnswerSpec {
+  const [ty, tm, td] = today.split('-').map(Number)
+  let y = Math.min(ty, LUNAR_LAST_YEAR - 1)
+  const first = lunarToSolar(y, 1, 1, false)
+  if (first && y === ty && (first.m < tm || (first.m === tm && first.d < td))) y = Math.min(y + 1, LUNAR_LAST_YEAR - 1)
+  const a = lunarToSolar(y, 1, 1, false)
+  const b = lunarToSolar(y + 1, 1, 1, false)
+  if (!a || !b) throw new Error('lunarQuickAnswer: 범위 밖')
+  const md = (s: SolarDate) => `${s.m}월 ${s.d}일(${WEEKDAYS_KO[weekdayOf(s.y, s.m, s.d)]})`
+  const first2 = `${a.y}년은 양력 ${md(a)}`
+  return {
+    q: '음력 날짜는 양력으로 며칠일까?',
+    a: `해마다 달라져요. 같은 음력 1월 1일(설날)도 ${first2}, ${b.y}년은 ${md(b)}이에요. 음력 생일·제사도 해마다 이렇게 다시 찾아야 합니다.`,
+    em: first2,
+    short: `설날 ${a.y}년 ${a.m}월 ${a.d}일 · ${b.y}년 ${b.m}월 ${b.d}일`,
+    note: '한국천문연구원 음양력 자료 기준',
   }
 }

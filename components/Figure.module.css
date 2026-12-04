@@ -1,0 +1,41 @@
+/* components/Figure.module.css — 해설 그림(components/Figure). 캡션·자료 줄은 DataFigure와 같은 모양('표 N.' ↔ '그림 N.').
+   본문 조판(:where(.prose) ul·li·p)은 특이도 0이라 아래 클래스가 이긴다 — 목록 여백·글자 크기를 여기서 다시 정한다 */
+.fg { margin: 24px 0; }
+.fgCap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.fgCapT { font-size: 14px; line-height: 1.5; word-break: keep-all; text-wrap: balance; font-weight: 700; color: var(--text); } /* 두 줄이면 끝 낱말 하나만 내려가지 않게 */
+.fgCapT b { margin-right: 6px; color: var(--accent-ink); }
+.fgCapU { font-size: 13px; font-weight: 500; color: var(--muted); }
+.fgBody { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--bg2); }
+.fgSrc { margin: 10px 0 0; max-width: none; font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+/* 가로 막대 — 이름 | 막대(바닥선 1px) | 값. 값 칸 폭을 모든 줄이 같게(--vw) 두어 막대 길이를 서로 견줄 수 있게 */
+.bars { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr) var(--vw); align-items: center; gap: 10px; margin: 0; font-size: 14px; line-height: 1.5; }
+.barL { color: var(--muted-strong); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.barT { position: relative; height: 20px; border-left: 1px solid var(--muted); }
+.barF { position: absolute; left: 0; top: 3px; height: 14px; width: var(--w); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--data-1); }
+.barV { font-family: var(--font-num); font-weight: 500; color: var(--text); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* 몫 나누기 띠 — 28px, 몫 사이 2px(바탕색 틈), 모서리 4px. 띠 안 글자는 흰색(코발트·호박·자홍 모두 4.5:1 이상) */
+.stk { display: flex; gap: 2px; height: 28px; }
+.stkP { flex: 1 1 0; min-width: 2px; display: flex; align-items: center; padding: 0 8px; overflow: hidden; border-radius: 4px; background: var(--c); color: var(--gray-0); font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lg { list-style: none; margin: 14px 0 0; padding: 0; max-width: none; display: grid; gap: 8px; }
+.lgI { position: relative; display: flex; flex-direction: column; margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text); }
+.lgI::before { content: ''; position: absolute; left: 0; top: 6px; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.lgN { font-weight: 600; }
+.lgV { font-family: var(--font-num); font-weight: 500; font-variant-numeric: tabular-nums; }
+.lgP { color: var(--muted-strong); font-variant-numeric: tabular-nums; }
+.lgD { font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+/* 정규분포 곡선 — 곡선은 SVG(가로로 늘어나도 선 굵기 2px), 눈금·기준선 글자는 HTML(작은 화면에서도 13px) */
+.cvLg { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; padding: 0; max-width: none; }
+.cvLg li { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
+.cvLg li::before { content: ''; display: inline-block; width: 16px; height: 2px; margin-right: 6px; border-radius: 1px; vertical-align: middle; background: var(--c); }
+.cvPlot { position: relative; height: 150px; }
+.cvPlot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cvMark { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; border-left: 1px solid var(--muted); }
+.cvMarkL { position: absolute; top: 0; left: calc(var(--x) + 6px); display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; color: var(--muted-strong); white-space: nowrap; }
+.cvMarkL b { font-weight: 600; color: var(--text); }
+.cvAxis { position: relative; height: 24px; border-top: 1px solid var(--border); }
+.cvTick { position: absolute; top: 4px; transform: translateX(-50%); font-size: 13px; line-height: 1.4; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cvUnit { position: absolute; top: 4px; right: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }

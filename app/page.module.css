@@ -119,6 +119,8 @@
 .hmRankB { flex: 1; min-width: 0; }
 .hmRankB b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .hmRankB span { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 예시 결과 한 줄(한 줄 답 short) — 설명보다 진하게, 좁은 화면에서는 두 줄까지 */
+.hmRankB .hmRankX { color: var(--muted-strong); white-space: normal; word-break: keep-all; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .hmRankC { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--c-ink); }
 .hmRankC::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 

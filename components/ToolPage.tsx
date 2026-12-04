@@ -8,6 +8,7 @@
               (UpdatedMeta가 있으면 그 줄 끝에 작성자·검산만 이어 붙임 — cloneElement)
      [도구] 머리 다음 ~ <GuideDivider/> 전 → .tpTool(tnum) + data-tool-region (레일 미니 결과가 여기서 [role=status]를 찾는다)
      [가이드] <GuideDivider/> 이후 → ArticleSheet(바이라인·목차·h2 자동 번호) 안에. GuideDivider 자체는 렌더하지 않는다.
+            · 최상위 <QuickAnswer>(한 줄 답, 2026-12)는 시트 머리(바이라인 아래·목차 위)로 옮긴다
             · 본문 h2에 id가 없으면 sec-N을 붙이고 서버에서 목차를 만든다(레일 목차·<1200 인라인 목차, CLS 0)
             · 끝에 SourceNotes(참고 자료 #refs + AboutTool)를 자동으로 붙인다(페이지가 직접 넣었으면 그것을 쓴다)
      [시트 밖] 관련 도구 → 면책 순서로 옮긴다:
@@ -40,6 +41,7 @@ import ResultPeek from './ResultPeek'
 import Disclaimer from './Disclaimer'
 import Faq from './Faq'
 import AdSlot from './AdSlot'
+import QuickAnswer from './QuickAnswer'
 import { catOf, getToolMeta, toolLdExtras, type ToolMeta } from '@/lib/toolMeta'
 import { AD_SLOTS } from '@/lib/ads'
 import { allTools } from '@/lib/tools'
@@ -68,7 +70,7 @@ type El = ReactElement<{ children?: ReactNode; id?: string; [k: string]: unknown
 const isEl = (n: unknown): n is El => isValidElement(n)
 const HEAD_TYPES = new Set<unknown>(['p', 'h1', UpdatedMeta, ToolHeader])
 /** 의미를 아는 공용 컴포넌트 — 제목 탐색·래퍼 판정에서 children을 들여다보지 않는다 */
-const KNOWN = new Set<unknown>([Faq, SourceNotes, Disclaimer, RelatedTools, UpdatedMeta, ToolHeader, GuideDivider])
+const KNOWN = new Set<unknown>([Faq, SourceNotes, Disclaimer, RelatedTools, UpdatedMeta, ToolHeader, GuideDivider, QuickAnswer])
 const REL_RE = /함께 쓰면 좋은/
 const REFS_RE = /^\s*참고\s?자료/
 const MAX_DEPTH = 24
@@ -300,7 +302,11 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
 
   /* ── 도구 · 가이드 ─────────────────────────────── */
   const tool = items.slice(h, gi < 0 ? undefined : gi)
-  const guideRaw = gi < 0 ? [] : items.slice(gi + 1)
+  const guideAll = gi < 0 ? [] : items.slice(gi + 1)
+  // 한 줄 답(최상위 <QuickAnswer>)은 시트 머리로 — 본문에서는 뺀다(하나만)
+  const qaAt = guideAll.findIndex(c => isEl(c) && c.type === QuickAnswer)
+  const answer = qaAt >= 0 ? guideAll[qaAt] : null
+  const guideRaw = qaAt >= 0 ? [...guideAll.slice(0, qaAt), ...guideAll.slice(qaAt + 1)] : guideAll
   const split = hoist(guideRaw, related)
   // 광고(§11): 가이드 안 'between-tools'·본문 끝 광고는 시트 밖 '관련 도구 앞'으로 — FAQ·참고 자료·면책 사이에 두지 않는다
   split.body = popTrailingAds(split.body, split.ads)
@@ -362,7 +368,7 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
         {/* 광고① 결과 블록 아래 — slotId(lib/ads AD_SLOTS)가 비어 있으면 프로덕션에서 아무것도 그리지 않는다 */}
         {tool.length > 0 && <AdSlot position="result-below" slotId={AD_SLOTS.resultBelow || undefined} minHeight={280} />}
         {guideBody.length > 0 && (
-          <ArticleSheet title={guideTitle ?? '알아두면 좋은 내용'} meta={meta} toc={tocItems} legacy={article === 'v1'} readMinutes={readMinutes(split.body)}>
+          <ArticleSheet title={guideTitle ?? '알아두면 좋은 내용'} meta={meta} toc={tocItems} legacy={article === 'v1'} readMinutes={readMinutes(split.body)} answer={answer}>
             {guideBody}
           </ArticleSheet>
         )}

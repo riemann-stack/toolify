@@ -4,6 +4,7 @@
    ─ 판정·점수는 핑·지터·요청 실패율만 쓴다. 다운로드 속도·사이트 연결 상태는 참고로만 보여 준다.
    ────────────────────────────────────────────────────── */
 
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { decParam, intParam, roundTo, type ShareSpec } from '@/lib/shareSpec'
 
 /** 응답 시간 요청 수(워밍업 1번은 따로) */
@@ -233,5 +234,17 @@ export function networkShare(i: NetworkShareInput): ShareSpec {
     },
     params: { p: min, j: jitter, x: i.failed > 0 ? i.failed : undefined, d: mbps ?? undefined },
     text: `회선 응답 점수 ${score.total}점(${VERDICT_SHORT[score.level]}) · 최소 핑 ${min.toFixed(1)}ms · 지터 ${jitter.toFixed(1)}ms`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function networkQuickAnswer(): QuickAnswerSpec {
+  const good = `최소 핑 ${READY.minMs}ms 미만`
+  return {
+    q: '티켓팅 전 인터넷, 핑 몇 ms면 괜찮을까?',
+    a: `${good}·지터 ${READY.jitterMs}ms 미만·실패 0번이면 티켓팅·수강신청에 쓰기 좋은 상태예요. 핑 ${SLOW_MS}ms 이상, 지터 ${UNSTABLE_MS}ms 이상, 실패 ${Math.round(POOR_LOSS * 100)}% 초과 가운데 하나라도 있으면 회선을 바꾸거나 점검하세요.`,
+    em: good,
+    short: `핑 ${READY.minMs}ms·지터 ${READY.jitterMs}ms 미만이면 좋음`,
+    note: '이 도구의 판정 기준 · 브라우저에서는 ICMP ping을 쓸 수 없어 HTTP 응답 시간으로 잽니다',
   }
 }

@@ -2,9 +2,12 @@ import HeightRankClient from './HeightRankClient'
 import {
   BANDS, BAND_SAMPLE_TOTAL, PRESS_RELEASE_SAMPLE, OVERALL_MEAN, MMA_2024_MEAN, MMA_MEAN_BY_YEAR, MMA_2025_EXAMINEES,
   KATS_GAIN_SINCE_1979, MODEL_FIT, MEDIAN_ONE_CM_PP, TAIL_CLAMP_PCT, calcHeightRank, tallestBand, oldestBand,
+  heightRankQuickAnswer, topLabel, HEIGHT_DEFAULT_BAND,
 } from './heightRankData'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from '@/components/ToolSection'
+import QuickAnswer from '@/components/QuickAnswer'
+import { CurveFigure } from '@/components/Figure'
 import Faq from '@/components/Faq'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
@@ -34,6 +37,10 @@ const youngRange = (g: 'M' | 'F') => {
 const LAST = { M: oldestBand('M'), F: oldestBand('F') }
 const TALL = { M: tallestBand('M'), F: tallestBand('F') }
 const YOUNG_M = BANDS.M[0]
+/** 그림 1 — 계산기 첫 연령대(20대 후반) 남녀 키 분포(정규 모델)와 남성 180cm의 자리 */
+const CV_M = calcHeightRank('M', HEIGHT_DEFAULT_BAND, '180')!
+const CV_F = BANDS.F.find(b => b.id === HEIGHT_DEFAULT_BAND)!
+const CV_TOP = topLabel(CV_M.topPct, CV_M.clamped)
 const R180_20 = calcHeightRank('M', YOUNG_M.id, '180')!
 const R180_60 = calcHeightRank('M', LAST.M.id, '180')!
 /** 모델 오차(실측 p5~p95 대비) — '최대 약 1.0cm' */
@@ -103,6 +110,7 @@ export default function HeightRankPage() {
       <HeightRankClient />
 
       <GuideDivider />
+      <QuickAnswer {...heightRankQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* 1. 계산 방식 */}
@@ -122,6 +130,21 @@ export default function HeightRankPage() {
             8차 조사의 실측 백분위(하위 5%~상위 5% 지점)와 견주면 16개 구간에서 <strong style={{ color: 'var(--text)' }}>최대 약 {FIT_MAX}cm</strong>({FIT_WORST} 지점),
             중앙값은 {FIT_MED}cm 안쪽으로 차이 납니다.
           </p>
+          <CurveFigure
+            n={1}
+            title={`${CV_M.band.label} 키 분포 — 남성 180cm는 어디쯤일까`}
+            unit="정규분포 모델"
+            series={[
+              { label: `남성 · 평균 ${cm1(CV_M.band.mean)}cm`, mean: CV_M.band.mean, sd: CV_M.band.sd },
+              { label: `여성 · 평균 ${cm1(CV_F.mean)}cm`, mean: CV_F.mean, sd: CV_F.sd },
+            ]}
+            domain={[140, 200]}
+            ticks={[150, 160, 170, 180, 190]}
+            tickUnit="cm"
+            mark={{ x: 180, lines: ['180cm', CV_TOP], shade: 0 }}
+            summary={`${CV_M.band.label} 남성(평균 ${cm1(CV_M.band.mean)}cm, 표준편차 ${cm1(CV_M.band.sd)}cm)과 여성(평균 ${cm1(CV_F.mean)}cm, 표준편차 ${cm1(CV_F.sd)}cm)의 키 분포를 정규분포로 그린 곡선. 남성 180cm 오른쪽 칠한 넓이가 ${CV_TOP}.`}
+            source={<>자료: 사이즈코리아 8차 인체치수조사(2020~2023) {CV_M.band.label} 평균·표준편차 — 실측 점이 아니라 이 계산기와 같은 정규분포 모델로 그린 곡선. 칠한 넓이가 남성 180cm 이상({CV_TOP})</>}
+          />
         </section>
 
         {/* 2. 연령대별 평균표 */}

@@ -2,13 +2,15 @@ import HistoricalMoneyClient from './HistoricalMoneyClient'
 import { buildMetadata } from '@/lib/seo'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from '@/components/ToolSection'
+import QuickAnswer from '@/components/QuickAnswer'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import DataFigure from '@/components/DataFigure'
+import { BarFigure } from '@/components/Figure'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 import RelatedTools from '@/components/RelatedTools'
-import { CPI_LATEST, ERAS, PRICE_ITEMS, YEAR_MAX, convert, cpi, eraFromYear, fmtMoney, fmtRealPct, priceCard } from './historicalMoneyData'
+import { CPI_LATEST, ERAS, PRICE_ITEMS, YEAR_MAX, convert, cpi, eraFromYear, fmtMoney, fmtRealPct, priceCard, historicalMoneyQuickAnswer } from './historicalMoneyData'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/historical-money',
@@ -33,6 +35,13 @@ const factorStr = (f: number) => (f < 10 ? f.toFixed(2) : Math.round(f).toLocale
 
 /** 표 2 — 연도별 CPI와 NOW년까지의 누적 배수, 당시 1만(그해 단위)의 NOW년 가치 */
 const FACTOR_YEARS = [1950, 1955, 1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]
+/** 접은 표 2에 남기는 줄 — 10년 간격(나머지는 [나머지 N줄 보기]) */
+const FACTOR_KEEP = new Set([1970, 1980, 1990, 2000, 2010, 2020])
+/** 그림 1 — 당시 1만원의 NOW년 가치, 10년 간격(통계청 연간 지수가 있는 1965년부터) */
+const DECADE_BARS = [1965, 1975, 1985, 1995, 2005, 2015, 2025].filter(y => y < NOW).map(y => {
+  const r = convert(10_000, y, NOW)
+  return { label: `${y}년`, value: r.outputAmount, text: won(r.outputAmount) }
+})
 const FACTOR_ROWS = FACTOR_YEARS.map(y => {
   const r = convert(10_000, y, NOW)
   return { year: y, era: eraFromYear(y), cpi: cpi(y), factor: r.inflationFactor, value: r.outputAmount }
@@ -105,6 +114,7 @@ export default function HistoricalMoneyPage() {
       <HistoricalMoneyClient />
 
       <GuideDivider />
+      <QuickAnswer {...historicalMoneyQuickAnswer()} />
 
       <h2 className="g-h2">한국 화폐사 — 圓·환·원 한눈에</h2>
       <p className="g-p">
@@ -156,14 +166,20 @@ export default function HistoricalMoneyPage() {
       <p className="g-p">
         CPI 시계열은 세 구간으로 이뤄집니다. 1965~2025년은 통계청 연간 지수(연간 상승률 공표치로 2020=100에서 역산), {CPI_LATEST.year}년은 연간 지수가 아직 나오지 않아 공표된 달의 지수 평균({CPI_LATEST.value})을 쓴 잠정치({CPI_LATEST.note}), 1945~1964년은 몇 개 기준 연도의 추정값 사이를 해마다 같은 비율로 오르게 이은 자릿수 참고용 추정입니다. 아래 표는 도구가 실제로 쓰는 지수와, 그해 1만(당시 단위)이 {NOW}년에 얼마인지를 계산 엔진에서 그대로 뽑은 것입니다.
       </p>
-      <DataFigure n={2} title={`연도별 소비자물가지수와 ${NOW}년까지의 누적 배수`} unit="지수: 2020=100 · 금액: 원" source={<>자료: 통계청 소비자물가지수(1965~2025) · {CPI_LATEST.note} · 1965년 이전은 자릿수 참고용 추정 — 도구 계산 엔진에서 생성</>}>
+      <BarFigure
+        n={1}
+        title={`당시 1만원은 ${NOW}년 돈으로 얼마일까 — 10년 간격`}
+        data={DECADE_BARS}
+        source={<>자료: 통계청 소비자물가지수 · {CPI_LATEST.note} — 아래 표 2와 같은 계산 엔진 값</>}
+      />
+      <DataFigure fold="keep" n={2} title={`연도별 소비자물가지수와 ${NOW}년까지의 누적 배수`} unit="지수: 2020=100 · 금액: 원" source={<>자료: 통계청 소비자물가지수(1965~2025) · {CPI_LATEST.note} · 1965년 이전은 자릿수 참고용 추정 — 도구 계산 엔진에서 생성</>}>
         <table>
           <thead>
             <tr><th scope="col">연도</th><th scope="col" className="r">CPI</th><th scope="col" className="r">{NOW}년까지 배수</th><th scope="col" className="r">당시 1만 → {NOW}년 가치</th></tr>
           </thead>
           <tbody>
             {FACTOR_ROWS.map(r => (
-              <tr key={r.year}>
+              <tr key={r.year} className={FACTOR_KEEP.has(r.year) ? 'keep' : undefined}>
                 <th scope="row">{r.year}{r.year < 1965 && <small>추정</small>}</th>
                 <td className="r">{cpiStr(r.cpi)}</td>
                 <td className="r">×{factorStr(r.factor)}</td>

@@ -4,6 +4,7 @@
    ※ 본 데이터는 일반 참고용 (개체차·곡 버전·라이브 키 등 변동)
    ────────────────────────────────────────────────────── */
 
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { midiToNote, noteNameToMidi } from './noteUtils'
 import { intParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
 
@@ -238,5 +239,24 @@ export function vocalShare(i: VocalShareInput): ShareSpec {
     },
     params: { lo: i.lo, hi: i.hi, f: i.f ?? undefined, g: i.g === 'male' ? 'm' : i.g === 'female' ? 'f' : undefined },
     text: `내 음역대는 ${low.name}~${high.name} (${octaves}옥타브)`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function vocalQuickAnswer(): QuickAnswerSpec {
+  const tenor = VOCAL_RANGES.find(r => r.id === 'tenor')
+  const soprano = VOCAL_RANGES.find(r => r.id === 'soprano')
+  if (!tenor || !soprano) throw new Error('vocalQuickAnswer: 성부 없음')
+  const ko = (midi: number) => midiToNote(midi).korean
+  const spans = VOCAL_RANGES.map(r => r.midiHigh - r.midiLow)
+  const same = spans.every(s => s === spans[0])
+  const oct = Math.round(spans.reduce((s, x) => s + x, 0) / spans.length / 12)
+  const t = `테너는 ${tenor.low}~${tenor.high}`
+  return {
+    q: '내 음역대는 어느 성부일까?',
+    a: `성악 기준표로 남성 ${t}(${ko(tenor.midiLow)}~${ko(tenor.midiHigh)}), 여성 소프라노는 ${soprano.low}~${soprano.high}(${ko(soprano.midiLow)}~${ko(soprano.midiHigh)})예요. 성부마다 ${same ? '' : '약 '}${oct}옥타브 폭이라, 내 최저·최고음과 가장 가까운 성부를 찾습니다.`,
+    em: t,
+    short: `테너 ${tenor.low}~${tenor.high} · 소프라노 ${soprano.low}~${soprano.high}`,
+    note: '클래식 성악 교재의 관행 범위 · 대중가수에게는 공인된 성부 분류가 없어요',
   }
 }

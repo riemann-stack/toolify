@@ -29,6 +29,7 @@ import { AUTHOR } from '@/lib/toolMeta'
 import { kstShifted, kstTodayStr, todayInfo } from '@/lib/todayInfo'
 import { calcSalary } from '@/app/tools/finance/salary/salaryUtils'
 import { seasonalPicks } from '@/lib/seasonal'
+import { quickAnswerFor } from '@/lib/quickAnswerRegistry'
 
 // ISR — 1시간마다 재생성(시즌 추천·오늘 줄·국민연금 상·하한 구간이 날짜에 따라 바뀐다)
 export const revalidate = 3600
@@ -185,12 +186,14 @@ export default function HomePage() {
               {ranked.map((href, i) => {
                 const x = TOOL_CAT.get(href)
                 if (!x) return null
+                // 한 줄 답이 있는 도구는 설명 대신 예시 결과 한 줄(계산기와 같은 함수, lib/quickAnswerRegistry)
+                const qa = quickAnswerFor(href)
                 return (
                   <li key={href}>
                     <Link href={href} data-cat={x.catId}>
                       <span className={styles.hmRankN}>{i + 1}</span>
                       <ToolIconTile href={href} size="sm" />
-                      <span className={styles.hmRankB}><b>{x.tool.name}</b><span>{x.tool.desc}</span></span>
+                      <span className={styles.hmRankB}><b>{x.tool.name}</b>{qa ? <span className={styles.hmRankX}>{qa.short}</span> : <span>{x.tool.desc}</span>}</span>
                       <span className={styles.hmRankC}>{shortCat(x.catName)}</span>
                     </Link>
                   </li>

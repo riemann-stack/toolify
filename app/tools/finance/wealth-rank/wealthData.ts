@@ -3,6 +3,8 @@
 //       상위 1%·0.5%·0.1% 컷은 국가데이터처가 공표하지 않는 값이라, NH투자증권 100세시대연구소가 같은 조사의
 //       마이크로데이터로 분석한 보도치(NH_TOP_CUTS)를 쓴다.
 // 세계: UBS Global Wealth Report 2025년판(2024년 말 기준, 성인 1인당) — UBS.
+import { manwonKo, type QuickAnswerSpec } from '@/lib/quickAnswer'
+
 
 export interface Point { p: number; v: number } // p: 하위 누적 백분율(%), v: 순자산
 
@@ -349,4 +351,18 @@ function roundTopUp(x: number): number {
 /** '12%' · '0.4%' · '0.1% 이내' — 화면·공유·가이드 표가 같은 문구를 쓰게 */
 export function topLabel(r: Pick<RankResult, 'topPercent' | 'beyond'>): string {
   return r.beyond ? `${r.topPercent}% 이내` : `${r.topPercent}%`
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function wealthQuickAnswer(): QuickAnswerSpec {
+  const r100 = (v: number) => Math.round(v / 100) * 100 // 100만원 단위
+  const top10 = `약 ${manwonKo(r100(valueFromPercentile(NATIONAL, 90)))}`
+  const top1 = `약 ${manwonKo(r100(valueFromPercentile(NATIONAL, 99)))}`
+  return {
+    q: '우리 집 순자산, 상위 10%는 얼마부터?',
+    a: `전국 가구 순자산 상위 10%는 ${top10}부터, 상위 1%는 ${top1}부터예요. 한가운데(중앙값)는 ${manwonKo(NATIONAL_MEDIAN)}, 평균은 ${manwonKo(NATIONAL_MEAN)}입니다.`,
+    em: top10,
+    short: `상위 10% ${top10}부터 · 중앙값 ${manwonKo(NATIONAL_MEDIAN)}`,
+    note: `${SURVEY_NAME}(${SURVEY.asOf} 기준) · 상위 1%는 ${NH_TOP_CUTS.org} 분석(${NH_TOP_CUTS.reported} 보도)`,
+  }
 }

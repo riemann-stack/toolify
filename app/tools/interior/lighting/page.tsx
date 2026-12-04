@@ -4,10 +4,13 @@ import {
   PYUNG_TO_M2, LED_LM_PER_W, FLUO_LM_PER_W, HALOGEN_LM_PER_W, CEILING_BASE_M, CEILING_STEP_PER_M,
   INTENSITY, LIGHTING_TYPE, type LightingTypeId, neededLumens, lightCountFor, DEFAULT_LUMEN_PER_LIGHT,
   SPACE_TYPES, spaceById, colorTempGroups, colorTempTone, INCANDESCENT_EQUIV, quickRefRows, wattsForLumens,
+  lightingQuickAnswer,
 } from './lightingUtils'
 import { KEPCO_RATES_SOURCE_URL } from '@/lib/krElectricityRates'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
 import Faq from '@/components/Faq'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
@@ -122,6 +125,7 @@ export default function LightingPage() {
       <LightingClient />
 
       <GuideDivider />
+      <QuickAnswer {...lightingQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* ── 1. 핵심 공식 ── */}
@@ -190,28 +194,30 @@ export default function LightingPage() {
             아래 값은 이 계산기가 쓰는 <strong style={{ color: 'var(--text)' }}>가정용 어림값</strong>입니다. 국내 조도 표준으로는 KS A 3011(조도 기준)이 있지만,
             이 표는 그 원문에서 옮긴 값이 아닙니다. 알맞은 밝기는 하는 일·나이·취향에 따라 달라지니, 어둡거나 눈부시면 계산기의 &lsquo;밝기 강도&rsquo;(×{INTENSITY.dim.factor}·×{INTENSITY.bright.factor})로 조정하세요.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', minWidth: 480 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  {['공간', '계산 lux', '범위', '추천 색온도', '주로 하는 일'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 || i === 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {SPACE_TYPES.map((r, i) => (
-                  <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.name}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.lux}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)' }}>{r.luxMin}~{r.luxMax}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{r.kMin}~{r.kMax}K</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{r.use}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', minWidth: 480 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    {['공간', '계산 lux', '범위', '추천 색온도', '주로 하는 일'].map((h, i) => (
+                      <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i === 1 || i === 2 ? 'right' : 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {SPACE_TYPES.map((r, i) => (
+                    <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.name}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.lux}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)' }}>{r.luxMin}~{r.luxMax}</td>
+                      <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{r.kMin}~{r.kMax}K</td>
+                      <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{r.use}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
         </div>
 
         {/* ── 3. W vs lm vs lux ── */}

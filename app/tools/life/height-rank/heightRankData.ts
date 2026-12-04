@@ -8,6 +8,7 @@
      화면·가이드의 '최대 약 ○cm' 문구는 이 값을 쓴다(손으로 치지 않는다).
    - 극단 꼬리(상·하위 0.1% 밖)는 오차가 커질 수 있어 '이내'로만 표시(TAIL_CLAMP_PCT).
    ────────────────────────────────────────────────────── */
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { HEIGHT_BANDS, type Gender, type HeightBand } from '@/lib/krBodySize'
 import { decParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
 
@@ -193,5 +194,25 @@ export function heightRankShare(i: HeightShareInput): ShareSpec | null {
     },
     params: { g: i.gender, a: i.bandId, h: i.height },
     text: `키 ${i.height}cm는 ${gLabel} ${r.band.label} 중 ${top}`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+/** 계산기가 처음 고른 연령대 — 한 줄 답·해설 그림 1이 같은 연령대를 쓴다 */
+export const HEIGHT_DEFAULT_BAND = '25-29'
+
+export function heightRankQuickAnswer(): QuickAnswerSpec {
+  const bandId = HEIGHT_DEFAULT_BAND
+  const m = calcHeightRank('M', bandId, '180')
+  const f = calcHeightRank('F', bandId, '165')
+  if (!m || !f) throw new Error('heightRankQuickAnswer: 연령대 없음')
+  const mm = `남성 ${m.band.mean.toFixed(1)}cm`
+  const top180 = topLabel(m.topPct, m.clamped)
+  return {
+    q: '20대 후반 평균 키는? 180cm는 상위 몇 %?',
+    a: `${m.band.label} 평균은 ${mm}, 여성 ${f.band.mean.toFixed(1)}cm예요. 같은 나이에서 남성 180cm는 ${top180}, 여성 165cm는 ${topLabel(f.topPct, f.clamped)}입니다.`,
+    em: mm,
+    short: `${m.band.label} 남성 180cm → ${top180}`,
+    note: '사이즈코리아 8차 인체치수조사(2020~2023) 실측 통계로 추정',
   }
 }

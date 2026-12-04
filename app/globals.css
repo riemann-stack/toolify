@@ -92,6 +92,10 @@
   --data-2: #9DAEEA; /* 옅은 코발트 */
   --data-3: #D5CDBF; /* 종이 회색 */
   --data-4: #0E7490;
+  /* 두·세 계열 그림(components/Figure, 2026-12): 코발트 다음 색 — 분야 색을 빌려 쓴다(새 hex 없음).
+     코발트·호박·자홍 조합은 색약 구분(ΔE)·채도·종이 대비 3:1을 검증했다. 글자에는 쓰지 않는다 */
+  --data-5: var(--cat-cooking);
+  --data-6: var(--cat-date);
 
   /* ── Legacy palette primitives (NEW) — 하드코딩 hex 코드모드(§13 R-H) 1단계용.
      1단계: 값 = 기존 hex 그대로(시각 변화 0) → 2단계(2026-09): 흰 배경 위 텍스트 AA 값으로 재조정 완료.
