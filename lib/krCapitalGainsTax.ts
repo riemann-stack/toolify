@@ -23,22 +23,43 @@ export const CG_SHORT_UNDER1_RATE = 0.7
 export const CG_SHORT_UNDER2_RATE = 0.6
 /** 분양권 보유 1년 이상 — 기간과 관계없이 60% 단일세율 (§104①, 2021.6.1 이후 양도). 1년 미만은 70% */
 export const CG_PRESALE_RATE = 0.6
+/** 단기 보유 세율 구간 경계(년) — §104①3호 보유 1년 미만 · 2호 1년 이상 2년 미만 (2026-12 확인) */
+export const CG_SHORT_TERM_YEARS = { under1: 1, under2: 2 } as const
+
+/** 1세대1주택 비과세 보유요건 — 시행령 §154①: 보유기간 2년 이상 (2026-12 확인) */
+export const CG_ONE_HOUSE_MIN_HOLD_YEARS = 2
+/** 취득 당시 조정대상지역에 있던 주택의 비과세 거주요건 — 시행령 §154① 괄호: 보유기간 중 거주 2년 이상.
+ *  부칙 <대통령령 제28293호, 2017.9.19> §2②1호: 2017.8.2 이전 취득분은 종전 규정 → 2017.8.3 이후 취득분부터 */
+export const CG_ADJUSTED_LIVE_REQUIREMENT = { minLiveYears: 2, acquiredFrom: '2017-08-03' } as const
+/** 장기보유특별공제 대상 — §95②: 보유기간 3년 이상 */
+export const LTSD_MIN_HOLD_YEARS = 3
+/** 표2(1세대1주택 우대) 적용 — 시행령 §159의4: 보유기간 중 거주 2년 이상 */
+export const LTSD_TABLE2_MIN_LIVE_YEARS = 2
+/** 표2 공제율 합계 한도 — 보유 40% + 거주 40% = 80% (§95② 표2, 2027.12.31 양도분까지) */
+export const LTSD_TABLE2_MAX_RATE = 0.8
+/** 양도소득 예정신고 기한 — §105①1호: 양도일이 속하는 달의 말일부터 2개월 (2026-12 확인) */
+export const CG_PRELIM_FILING_MONTHS = 2
+/** 양도소득 확정신고 달 — §110①: 다음 연도 5월 1일부터 5월 31일까지 (2026-12 확인) */
+export const CG_FINAL_FILING_MONTH = 5
+/** 분양권을 1세대1주택 비과세 판정의 주택 수에 넣는 규정(§89② 본문) — 부칙 <법률 제17477호, 2020.8.18> §4:
+ *  2021.1.1 이후 공급계약·매매·증여 등으로 취득한 분양권부터 (2026-12 확인) */
+export const CG_PRESALE_HOUSE_COUNT_FROM = '2021-01-01'
 
 /** 장기보유특별공제 표1(일반) — §95②: 보유 3년 6%, 매년 +2%, 15년 이상 30% (2027.12.31 양도분까지) */
 export function ltsdTable1Rate(holdYears: number): number {
-  if (holdYears < 3) return 0
+  if (holdYears < LTSD_MIN_HOLD_YEARS) return 0
   return Math.min(0.30, 0.02 * Math.floor(holdYears))
 }
 
 /** 표2(1세대1주택) 보유분 — 3년 12%, 매년 +4%, 10년 이상 40% */
 export function ltsdTable2HoldRate(holdYears: number): number {
-  if (holdYears < 3) return 0
+  if (holdYears < LTSD_MIN_HOLD_YEARS) return 0
   return Math.min(0.40, 0.04 * Math.floor(holdYears))
 }
 
 /** 표2(1세대1주택) 거주분 — 2~3년 8%(보유 3년 이상일 때 특례), 3년 12%, 매년 +4%, 10년 이상 40% */
 export function ltsdTable2LiveRate(liveYears: number): number {
-  if (liveYears < 2) return 0
+  if (liveYears < LTSD_TABLE2_MIN_LIVE_YEARS) return 0
   if (liveYears < 3) return 0.08
   return Math.min(0.40, 0.04 * Math.floor(liveYears))
 }
