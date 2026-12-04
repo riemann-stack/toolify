@@ -3,6 +3,8 @@
    주식 물타기 — 평단 계산·역산·분할매수·회복 시나리오·손절 비교
    ※ 본 도구는 수학적 시뮬레이션이며 투자 자문·매수 권유 도구가 아닙니다.
    ────────────────────────────────────────────────────── */
+import { krSellTaxRate, FOREIGN_STOCK_CGT_TOTAL_RATE, STOCK_CGT_BASIC_DEDUCTION } from '@/lib/krSecuritiesTax'
+import { US_DIVIDEND_TREATY_RATE, ratePct } from '@/lib/krFinancialIncomeTax'
 
 /* ─── 한국 증권사 수수료 (2026년 표준, 단위: %) ─── */
 export interface BrokerFee {
@@ -24,15 +26,24 @@ export const KOREA_BROKER_FEES: BrokerFee[] = [
   { id: 'custom',    name: '직접 입력',    rate: 0 },
 ]
 
-/* ─── 한국 증권거래세 (2026년 매도 시) ─── */
-// 2026.1.1~ 금투세 폐지로 2023년 수준 환원: 코스피 0.05%+농특세 0.15%=0.20%, 코스닥 0.20% → 둘 다 0.20%
-export const KR_TRANSACTION_TAX_RATE = 0.0020  // 코스피·코스닥 0.20%
+/* ─── 한국 증권거래세 (매도 시) — lib/krSecuritiesTax 단일 소스 ─── */
+// 2026.1.1~ 코스피 증권거래세 0.05% + 농어촌특별세 0.15% = 0.20%, 코스닥 증권거래세 0.20% → 둘이 같아 한 값으로 쓴다
+// (tests/finance-legal-text가 같은지 확인한다 — 갈라지면 시장 선택을 넣는다)
+export const KR_TRANSACTION_TAX_RATE = krSellTaxRate('kospi')  // 코스피·코스닥 0.20%
+/** 문구용 거래세 퍼센트 — '0.20' (소수 둘째 자리) */
+export const KR_TX_TAX_PCT = (KR_TRANSACTION_TAX_RATE * 100).toFixed(2)
 
-/* ─── 미국 주식 세금 ─── */
+/* ─── 미국 주식 세금 — 해외주식 양도소득세(지방소득세 포함)·기본공제, 배당 조세조약 세율(lib 단일 소스) ─── */
+/** 해외주식 양도세율 퍼센트 (22) */
+export const US_CGT_PCT = ratePct(FOREIGN_STOCK_CGT_TOTAL_RATE)
+/** 양도소득 기본공제 '만' 단위 글자 ('250') */
+export const US_CGT_DEDUCTION_MAN = (STOCK_CGT_BASIC_DEDUCTION / 10_000).toLocaleString('ko-KR')
+/** 미국 배당 현지 원천징수율 퍼센트 (15) */
+export const US_DIVIDEND_PCT = ratePct(US_DIVIDEND_TREATY_RATE)
 export const US_STOCK = {
-  capitalGainsRate: 0.22,
-  annualDeduction: 2_500_000,
-  desc: '해외주식 양도소득세 — 연 250만원 공제 후 22%',
+  capitalGainsRate: FOREIGN_STOCK_CGT_TOTAL_RATE,
+  annualDeduction: STOCK_CGT_BASIC_DEDUCTION,
+  desc: `해외주식 양도소득세 — 연 ${US_CGT_DEDUCTION_MAN}만원 공제 후 ${US_CGT_PCT}%`,
 }
 
 /* ─── 회복 시나리오 (현재가 기준 등락률) ─── */
