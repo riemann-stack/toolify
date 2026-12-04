@@ -7,8 +7,7 @@ import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   BANDS, OVERALL_MEAN, MMA_2024_MEAN, BAND_SAMPLE_TOTAL, MODEL_FIT, calcHeightRank, rankAcrossBands, medianOneCmPp,
   topLabel, sanitizeHeightInput, rangeWarningReady, tallestBand, oldestBand, TAIL_CLAMP_PCT, heightRankShare,
-  type Gender,
-} from './heightRankData'
+  type Gender, HEIGHT_DEFAULT_BAND } from './heightRankData'
 import s from './height-rank.module.css'
 import RollingNumber from '@/components/RollingNumber'
 import ResultBand from '@/components/ResultBand'
@@ -71,7 +70,7 @@ function BellCurve({ mean, sd, height }: { mean: number; sd: number; height: num
 
 export default function HeightRankClient() {
   const [gender, setGender] = useState<Gender>('M')
-  const [bandId, setBandId] = useState('25-29')
+  const [bandId, setBandId] = useState(HEIGHT_DEFAULT_BAND)
   const [height, setHeight] = useState('')
   /** 키 칸을 떠났는가 — 범위 경고는 칸을 떠났거나 세 자리를 다 넣은 뒤에만(입력 중 깜빡임 방지) */
   const [blurred, setBlurred] = useState(false)

@@ -2,6 +2,8 @@ import Link from 'next/link'
 import HistoryEraClient from './HistoryEraClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
 import Faq from '@/components/Faq'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
@@ -9,7 +11,7 @@ import Disclaimer from '@/components/Disclaimer'
 import ToolPage from '@/components/ToolPage'
 import RelatedTools from '@/components/RelatedTools'
 import { todayStr } from '@/lib/date'
-import { ERAS, JOSEON_KINGS, adShort, type Era } from './historyEraData'
+import { ERAS, JOSEON_KINGS, adShort, type Era, historyEraQuickAnswer } from './historyEraData'
 
 export const metadata = buildMetadata({
   path: '/tools/date/history-era',
@@ -100,6 +102,7 @@ export default function HistoryEraPage() {
       <HistoryEraClient buildDate={todayStr()} />
 
       <GuideDivider />
+      <QuickAnswer {...historyEraQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* ── 1. 연호 계산 방법 ── */}
@@ -109,28 +112,30 @@ export default function HistoryEraPage() {
             모든 연호·기년법은 <strong style={{ color: 'var(--text)' }}>기준 연도(원년) + 재위년 - 1</strong> 공식으로 서기로 변환됩니다.
             아래 기준 연도를 알면 암산으로도 쉽게 계산할 수 있습니다.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  {['연호','한자','원년 (서기)','공식','비고'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {FORMULA_ROWS.map((row, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 10px', fontWeight: 600, color: 'var(--text)' }}>{row[0]}</td>
-                    <td style={{ padding: '9px 10px', color: 'var(--muted)', fontFamily: 'serif' }}>{row[1]}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{row[2]}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', fontSize: '13px' }}>{row[3]}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{row[4]}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    {['연호','한자','원년 (서기)','공식','비고'].map((h, i) => (
+                      <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {FORMULA_ROWS.map((row, i) => (
+                    <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '9px 10px', fontWeight: 600, color: 'var(--text)' }}>{row[0]}</td>
+                      <td style={{ padding: '9px 10px', color: 'var(--muted)', fontFamily: 'serif' }}>{row[1]}</td>
+                      <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{row[2]}</td>
+                      <td style={{ padding: '9px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', fontSize: '13px' }}>{row[3]}</td>
+                      <td style={{ padding: '9px 10px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{row[4]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-p" style={{ marginTop: 16 }}>
             주의할 점은 <strong>기원전과 서기 사이에 「0년」이 없다</strong>는 것입니다. 서기 1년의 바로 앞 해가 기원전 1년이라, 결과가 기원전으로 넘어가면 단순 뺄셈이 1년 어긋납니다.
             예컨대 단기 1년에 공식을 그대로 적용하면 1 − 2333 = −2332가 나오지만 실제로는 <strong>기원전 2333년</strong>입니다.
@@ -147,28 +152,30 @@ export default function HistoryEraPage() {
             예: 세종은 1418년에 즉위했고 원년은 1419년이므로, 세종 28년 = 1419 + 28 − 1 = <strong style={{ color: 'var(--text)' }}>1446년</strong> (훈민정음 반포).
             태조(개국)·세조·중종·인조(반정)는 예외로 즉위한 해가 곧 원년입니다.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  {['대수','왕명','재위 (서기)','원년 (1년)','주요 사건'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {JOSEON_KINGS.map((k, i) => (
-                  <tr key={k.num} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '7px 10px', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{k.num}대</td>
-                    <td style={{ padding: '7px 10px', fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.name}</td>
-                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.accAD}~{k.endAD}</td>
-                    <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{k.wonAD}</td>
-                    <td style={{ padding: '7px 10px', color: 'var(--muted)' }}>{k.event}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    {['대수','왕명','재위 (서기)','원년 (1년)','주요 사건'].map((h, i) => (
+                      <th scope="col" key={i} style={{ padding: '8px 10px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {JOSEON_KINGS.map((k, i) => (
+                    <tr key={k.num} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '7px 10px', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{k.num}대</td>
+                      <td style={{ padding: '7px 10px', fontWeight: 600, color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.name}</td>
+                      <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', color: 'var(--text)', whiteSpace: 'nowrap' }}>{k.accAD}~{k.endAD}</td>
+                      <td style={{ padding: '7px 10px', textAlign: 'center', fontFamily: 'var(--font-sans)', fontWeight: 700, color: 'var(--cat-date)' }}>{k.wonAD}</td>
+                      <td style={{ padding: '7px 10px', color: 'var(--muted)' }}>{k.event}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-note">
             * 순종은 통용 표기(융희 4년 = 1910 경술국치)에 맞춰 융희 연호 기년(원년 1907)을 사용합니다.
             조선왕조실록의 순종 기년(원년 1908)과는 1년 차이가 있습니다.
@@ -276,48 +283,50 @@ export default function HistoryEraPage() {
           <p className="g-p">
             학교 과제·시험 자주 출제되는 사건. 본 도구의 [역사 연표] 탭 검색에서 사건명 또는 연도 입력으로 즉시 조회.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>연도</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500 }}>사건</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500 }}>당시 연호</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { y: 'BC 2333', ev: '단군왕검 고조선 건국',     era: '단기 1년' },
-                  { y: '612',     ev: '살수대첩 (을지문덕)',      era: '고구려 영양왕 23년' },
-                  { y: '676',     ev: '신라 삼국통일',             era: '신라 문무왕 16년' },
-                  { y: '1019',    ev: '귀주대첩 (강감찬)',         era: '고려 현종 10년' },
-                  { y: '1392',    ev: '조선 건국',                 era: '조선 태조 1년' },
-                  { y: '1446',    ev: '훈민정음 반포',             era: '조선 세종 28년' },
-                  { y: '1592',    ev: '임진왜란',                  era: '조선 선조 25년' },
-                  { y: '1636',    ev: '병자호란',                  era: '조선 인조 14년' },
-                  { y: '1876',    ev: '강화도 조약',               era: '조선 고종 13년' },
-                  { y: '1894',    ev: '갑오개혁·동학농민운동',     era: '조선 고종 31년' },
-                  { y: '1897',    ev: '대한제국 선포',             era: '대한제국 광무 1년' },
-                  { y: '1905',    ev: '을사늑약',                  era: '대한제국 광무 9년' },
-                  { y: '1910',    ev: '경술국치',                  era: '대한제국 융희 4년' },
-                  { y: '1919',    ev: '3·1 운동·임시정부 수립',    era: '대한민국 원년 (임시정부 연호)' },
-                  // 단기는 1948-09-25 「연호에 관한 법률」부터 공용 연호(아래 본문) — 1945년은 일본 쇼와 20년, 임시정부 기년으로 대한민국 27년(1918 + 27)
-                  { y: '1945',    ev: '광복 (8·15)',               era: '쇼와 20년 · 임시정부 대한민국 27년' },
-                  { y: '1948',    ev: '대한민국 정부 수립',         era: '대한민국 30년 (관보 1호)·단기 4281년' },
-                  { y: '1950',    ev: '6·25 전쟁 발발',            era: '단기 4283년' },
-                  { y: '1960',    ev: '4·19 혁명',                 era: '단기 4293년' },
-                  { y: '1987',    ev: '6·10 민주항쟁',             era: '서기 1987년' },
-                  { y: '2002',    ev: '한일 FIFA 월드컵',           era: '서기 2002년 (임오년)' },
-                ].map((r, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '8px 12px', textAlign: 'right', color: 'var(--cat-date)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.y}</td>
-                    <td style={{ padding: '8px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.ev}</td>
-                    <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.era}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>연도</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500 }}>사건</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500 }}>당시 연호</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {[
+                    { y: 'BC 2333', ev: '단군왕검 고조선 건국',     era: '단기 1년' },
+                    { y: '612',     ev: '살수대첩 (을지문덕)',      era: '고구려 영양왕 23년' },
+                    { y: '676',     ev: '신라 삼국통일',             era: '신라 문무왕 16년' },
+                    { y: '1019',    ev: '귀주대첩 (강감찬)',         era: '고려 현종 10년' },
+                    { y: '1392',    ev: '조선 건국',                 era: '조선 태조 1년' },
+                    { y: '1446',    ev: '훈민정음 반포',             era: '조선 세종 28년' },
+                    { y: '1592',    ev: '임진왜란',                  era: '조선 선조 25년' },
+                    { y: '1636',    ev: '병자호란',                  era: '조선 인조 14년' },
+                    { y: '1876',    ev: '강화도 조약',               era: '조선 고종 13년' },
+                    { y: '1894',    ev: '갑오개혁·동학농민운동',     era: '조선 고종 31년' },
+                    { y: '1897',    ev: '대한제국 선포',             era: '대한제국 광무 1년' },
+                    { y: '1905',    ev: '을사늑약',                  era: '대한제국 광무 9년' },
+                    { y: '1910',    ev: '경술국치',                  era: '대한제국 융희 4년' },
+                    { y: '1919',    ev: '3·1 운동·임시정부 수립',    era: '대한민국 원년 (임시정부 연호)' },
+                    // 단기는 1948-09-25 「연호에 관한 법률」부터 공용 연호(아래 본문) — 1945년은 일본 쇼와 20년, 임시정부 기년으로 대한민국 27년(1918 + 27)
+                    { y: '1945',    ev: '광복 (8·15)',               era: '쇼와 20년 · 임시정부 대한민국 27년' },
+                    { y: '1948',    ev: '대한민국 정부 수립',         era: '대한민국 30년 (관보 1호)·단기 4281년' },
+                    { y: '1950',    ev: '6·25 전쟁 발발',            era: '단기 4283년' },
+                    { y: '1960',    ev: '4·19 혁명',                 era: '단기 4293년' },
+                    { y: '1987',    ev: '6·10 민주항쟁',             era: '서기 1987년' },
+                    { y: '2002',    ev: '한일 FIFA 월드컵',           era: '서기 2002년 (임오년)' },
+                  ].map((r, i) => (
+                    <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '8px 12px', textAlign: 'right', color: 'var(--cat-date)', fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.y}</td>
+                      <td style={{ padding: '8px 12px', color: 'var(--text)', fontWeight: 600 }}>{r.ev}</td>
+                      <td style={{ padding: '8px 12px', color: 'var(--muted)', fontSize: 13 }}>{r.era}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
         </div>
 
         {/* ── 7. 한국 기년법 사용 가이드 (NEW) ── */}

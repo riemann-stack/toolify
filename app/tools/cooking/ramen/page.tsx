@@ -1,10 +1,13 @@
 import RamenClient from './RamenClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
 import {
   RAMEN_TYPES, formatTime, calcRamen, MULTI_RAMEN_ADJUSTMENT, TOPPINGS, NOODLE_TEXTURE, BROTH_STRENGTH,
   POT_SIZE_RECOMMENDATIONS, WHO_DAILY_SODIUM, KR_DAILY_VALUE, MEAL_KCAL, BAG_MULTI_PACK, POT_FILL_WARN,
   DRAIN_EXTRA_PER_PACK, type RamenType,
+  ramenQuickAnswer,
 } from './ramenUtils'
 import Faq from '@/components/Faq'
 import Disclaimer from '@/components/Disclaimer'
@@ -159,6 +162,7 @@ export default function RamenPage() {
       <RamenClient />
 
       <GuideDivider />
+      <QuickAnswer {...ramenQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* 1. 제품별 물양·시간·영양 종합표 */}
@@ -170,34 +174,36 @@ export default function RamenPage() {
             한국 인기 라면 <strong style={{ color: 'var(--text)' }}>{RAMEN_TYPES.length}종</strong>의 1개(1봉/1용기) 기준 권장 물양·조리 시간과
             제조사 표기 영양정보입니다. 본 도구는 여기에 <strong style={{ color: 'var(--text)' }}>개수·국물 농도·토핑·면 익힘</strong>까지 자동 보정합니다.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>라면</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>물양</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>시간</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>칼로리</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 500, whiteSpace: 'nowrap' }}>나트륨</th>
-                </tr>
-              </thead>
-              <tbody>
-                {RAMEN_TYPES.map((r, i) => (
-                  <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                      {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13 }}>{r.brand}</span>
-                    </td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                      {r.baseWater}ml{r.waterDrainMl ? '*' : ''}
-                    </td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{formatTime(r.cookTime)}</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.kcal}kcal</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: r.sodium >= 1800 ? 'var(--danger)' : 'var(--warning)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.sodium.toLocaleString()}mg</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>라면</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>물양</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>시간</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>칼로리</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 500, whiteSpace: 'nowrap' }}>나트륨</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {RAMEN_TYPES.map((r, i) => (
+                    <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                        {r.name} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 13 }}>{r.brand}</span>
+                      </td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                        {r.baseWater}ml{r.waterDrainMl ? '*' : ''}
+                      </td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{formatTime(r.cookTime)}</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.kcal}kcal</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: r.sodium >= 1800 ? 'var(--danger)' : 'var(--warning)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.sodium.toLocaleString()}mg</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-note">
             * {names(DRAIN_TYPES)}은 끓인 뒤 물 {spoons(DRAIN_KEEP)}큰술(약 {fmtMl(DRAIN_KEEP)})만 남기고 따라냅니다. 영양정보는 제조사 봉지/용기 표기(1개) 기준이며 리뉴얼 시 달라질 수 있습니다.
           </p>
@@ -280,30 +286,32 @@ export default function RamenPage() {
             냉동 만두·떡은 면보다 <strong>먼저</strong>, 계란·치즈·대파는 풀어지지 않도록 <strong>나중에</strong> 넣습니다.
             (칼로리·단백질·나트륨 등 토핑 영양은 USDA·식약처 일반 평균으로 제품·분량에 따라 차이가 있습니다.)
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>토핑</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 700 }}>물양 보정</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>칼로리</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>나트륨</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>투입 타이밍</th>
-                </tr>
-              </thead>
-              <tbody>
-                {TOPPINGS.map((t, i) => (
-                  <tr key={t.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{t.name}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{fmtDelta(t.waterDelta)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>+{t.kcal}kcal</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{t.sodium ? `+${t.sodium.toLocaleString()}mg` : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{t.timeAt}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 480 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>토핑</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 700 }}>물양 보정</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>칼로리</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500 }}>나트륨</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>투입 타이밍</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {TOPPINGS.map((t, i) => (
+                    <tr key={t.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{t.name}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{fmtDelta(t.waterDelta)}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>+{t.kcal}kcal</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{t.sodium ? `+${t.sodium.toLocaleString()}mg` : '—'}</td>
+                      <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{t.timeAt}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-note">
             ※ 본 도구의 「물양 계산」 탭에서 {TOPPINGS.length}종 토핑 자동 반영, 「토핑·시간」 탭에서 전체 영향 확인. 짜장·볶음·비빔면은 끓인 물을 따라내고, 컵라면은 물 붓는 선까지만 붓기 때문에 토핑 물양 보정을 하지 않습니다. 비빔면에 얹는 토핑은 헹군 면 위에 올리도록 안내합니다. 치즈·김치·햄·스팸은 나트륨을 크게 올리니 국물 농도를 「싱겁게」로 두는 편이 좋습니다.
           </p>
@@ -354,30 +362,32 @@ export default function RamenPage() {
             제조사 표기 기준 1봉/1용기 영양정보입니다. WHO는 성인 나트륨 섭취를 <strong>하루 {WHO_DAILY_SODIUM.toLocaleString('ko-KR')}mg 미만</strong>(소금 5g 미만)으로 권고하므로, 표에서 나트륨이 가장 많은 <strong style={{ color: 'var(--danger)' }}>제품({RAMEN_BY_SODIUM[0].short ?? RAMEN_BY_SODIUM[0].name} {RAMEN_BY_SODIUM[0].sodium.toLocaleString('ko-KR')}mg)은 한 봉지로 그 {pctWho(RAMEN_BY_SODIUM[0].sodium)}%</strong>를 채우는 셈입니다(식약처 영양성분 표시의 1일 기준치도 나트륨 {KR_DAILY_VALUE.sodium.toLocaleString('ko-KR')}mg).
             표의 &lsquo;WHO 대비&rsquo;는 표기 나트륨 ÷ {WHO_DAILY_SODIUM.toLocaleString()}mg이며, 국물라면은 국물을 남기는 만큼 실제 섭취량이 줄어듭니다.
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>라면</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 700, whiteSpace: 'nowrap' }}>나트륨</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>WHO 대비</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>칼로리</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>단백질</th>
-                </tr>
-              </thead>
-              <tbody>
-                {RAMEN_BY_SODIUM.map((r, i) => (
-                  <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.name}</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: r.sodium >= 1800 ? 'var(--danger)' : 'var(--warning)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.sodium.toLocaleString()}mg</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{pctWho(r.sodium)}%</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.kcal}kcal</td>
-                    <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.protein}g</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>라면</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--warning)', fontWeight: 700, whiteSpace: 'nowrap' }}>나트륨</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>WHO 대비</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent-ink)', fontWeight: 700, whiteSpace: 'nowrap' }}>칼로리</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>단백질</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {RAMEN_BY_SODIUM.map((r, i) => (
+                    <tr key={r.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.name}</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: r.sodium >= 1800 ? 'var(--danger)' : 'var(--warning)', fontFamily: 'var(--font-sans)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.sodium.toLocaleString()}mg</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{pctWho(r.sodium)}%</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--text)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.kcal}kcal</td>
+                      <td style={{ padding: '9px 12px', textAlign: 'right', color: 'var(--muted)', fontFamily: 'var(--font-sans)', whiteSpace: 'nowrap' }}>{r.protein}g</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-note">
             짜장·볶음류(짜파게티·불닭)는 표기 나트륨이 국물라면보다 낮지만, 소스를 면에 전부 비벼 먹기 때문에 표기량을 거의 그대로 섭취합니다. 반대로 국물라면은 표기량이 높아도 국물을 남기면 실제 섭취가 줄어듭니다.
             신라면 2개만으로 {SHIN2_KCAL.toLocaleString('ko-KR')}kcal — 1일 기준치 {KR_DAILY_VALUE.kcal.toLocaleString('ko-KR')}kcal를 세 끼로 나눈 한 끼(약 {MEAL_KCAL}kcal)의 약 {(SHIN2_KCAL / MEAL_KCAL).toFixed(1)}배이고, 토핑을 더하면 더 늘어납니다. 정확한 값은 제품 포장이나 식약처 식품영양성분 데이터베이스에서 확인하세요.

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import NetworkTestClient from './NetworkTestClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from '@/components/ToolSection'
+import QuickAnswer from '@/components/QuickAnswer'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import ToolIconBadge from '@/components/ToolIconBadge'
@@ -11,6 +12,7 @@ import {
   calcStats, componentScores, gradeTableRows, responseScore, verdictFor,
   FAIL_BASE, FAIL_POINTS_PER_PCT, JITTER_POINTS_PER_MS, LAT_POINTS_PER_MS, MIN_TAIL_MS, PING_COUNT, POOR_LOSS,
   READY, SCORE_BANDS, SITE_TARGETS, SLOW_MS, UNSTABLE_MS, VERDICT_SHORT, type VerdictLevel,
+  networkQuickAnswer,
 } from './networkTestUtils'
 
 export const metadata = buildMetadata({
@@ -134,6 +136,7 @@ export default function NetworkTestPage() {
       <NetworkTestClient />
 
       <GuideDivider />
+      <QuickAnswer {...networkQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
         {/* 1. 왜 회선 진단이 중요한가 */}

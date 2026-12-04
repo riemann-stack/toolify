@@ -23,7 +23,8 @@
   <UpdatedMeta date="2026년 9월" basis="…" sources={[{ label, href }]} />   ← toolMeta(기준일·출처)의 데이터 원천
   <XxxClient />
   <GuideDivider />
-  가이드: <h2 className="g-h2">, <p className="g-p">, 표는 <DataFigure> 또는 <div className="tableScroll">, 팁·주의는 <Callout tone>
+  <QuickAnswer {...xxxQuickAnswer()} />   ← 한 줄 답이 있으면 GuideDivider 바로 뒤(최상위) — ToolPage가 시트 머리로 옮긴다
+  가이드: <h2 className="g-h2">, <p className="g-p">, 표는 <DataFigure> 또는 <div className="tableScroll">(10줄 넘으면 접기), 그림은 components/Figure, 팁·주의는 <Callout tone>
   <Faq items={FAQ_LD} />  <Disclaimer variant sources />  <RelatedTools items={[…]} />
 </ToolPage>
 ```
@@ -60,6 +61,9 @@
 ## 공용 컴포넌트
 - FAQ: `<Faq items={FAQ_LD} />` (JSON-LD+화면 동시 렌더). 면책: `<Disclaimer variant sources open>` — 계산기 위(도구 영역)에서는 `open` 쓰지 않기(모바일 첫 화면에서 입력칸이 밀림). 구분선: `<GuideDivider />`. 시간 민감 수치: `<UpdatedMeta>` (기준일+공식 출처 필수).
 - 표는 `.tableScroll` 래퍼 또는 `<DataFigure>` (가로 스크롤+섀도 힌트). html/body가 `overflow-x: clip`이라 넘친 요소는 스크롤되지 않고 잘린다 — 360px에서 확인.
+- 한 줄 답(2026-12): 해설 맨 위(바이라인 아래·목차 위)에 사람이 검색하는 질문과 그 답 한두 문장 — `<GuideDivider />` 바로 뒤(최상위, 다른 칸 안이 아니게)에 `<QuickAnswer {...<도구>QuickAnswer()} />`를 두면 ToolPage가 가이드 시트 머리(`ArticleSheet answer`)로 옮긴다. 값은 도구 `*Utils.ts`(·`*Data.ts`)의 `<도구>QuickAnswer(): QuickAnswerSpec`(`lib/quickAnswer.ts` — q·a·em(굵게 보일 핵심 값, a에 글자 그대로)·short(홈 카드 한 줄, 34자 안)·note(기준·조건))가 계산기와 같은 함수·lib 값으로 만든다 — 숫자를 손으로 치지 않는다. '올해'가 들어가는 답(설날·연호·전역일)은 `today = todayStr()` 인자로 그해 값을 만든다. 홈 '요즘 많이 찾는 계산기' 카드는 `lib/quickAnswerRegistry.ts`(서버 전용 — 브라우저 코드에서 import 금지)의 short를 도구 설명 대신 보인다. GA 인기 목록(`app/popular-tools.json`)에 새로 든 도구는 한 줄 답을 만들어 목록에 더한다 — `tests/quick-answer.test.mts`가 인기 목록·페이지 자리·계산 값을 맞춰 본다. 지금 붙은 곳: 인기 10곳 + 연봉.
+- 해설 그림(2026-12, `components/Figure` — 서버): `BarFigure`(한 계열 가로 막대 — 연도 막대, 막대 끝 옆에 값)·`StackFigure`(하나를 여러 몫으로 나눈 띠 28px + 범례 — 공제 흐름, 띠가 좁으면 비율을 범례에)·`CurveFigure`(평균·표준편차로 그린 정규분포 곡선 두 계열까지 + 기준선·꼬리 칠하기 — 실측 점이 아니라 모델임을 단위('정규분포 모델')·자료 줄에 밝힌다). '그림 N.' 캡션·자료 줄은 DataFigure와 같은 틀이고 번호는 표와 따로 센다. 값은 페이지가 도구 계산 함수로 만들어 넘기고 숫자를 모두 글자로 둔다(호버 없이 읽힘, 화면 읽기는 `summary`·aria-label). 색은 `--data-1`(코발트)·`--data-5`(호박 = `--cat-cooking`)·`--data-6`(자홍 = `--cat-date`) 순서 — 종이 바탕에서 색약 구분을 검증한 조합이라 바꾸면 dataviz 검사기로 다시 확인하고, 계열 색은 글자에 쓰지 않는다. 지금 붙은 곳: 연봉(월급이 나뉘는 몫)·화폐가치(10년 간격 막대)·키 백분위(20대 후반 분포와 180cm).
+- 긴 표 접기(2026-12): 10줄 이상인 표는 `<FoldTable>`(`<div className="tableScroll">`을 감싼다) 또는 `<DataFigure fold>`로 처음 5줄 + [나머지 N줄 보기] — `<details>` + `:has()`라 JS가 없고 행은 HTML에 그대로 있다(색인·인쇄, `:has()`를 모르면 모두 보이고 버튼이 숨는다). 핵심 줄이 앞 5줄이 아니면 keep 모드(`<FoldTable keep>`·`fold="keep"`) + 남길 행에 `className="keep"`. 줄 수는 첫 `<tbody>`의 자식(map 배열 포함)으로 세므로(`components/foldRows.ts`) 행을 다른 컴포넌트로 감싸면 접지 않는다. 지금 접은 곳: 연봉표(keep — 3천·4천·5천·6천·7천만·1억)·화폐가치 표 2(keep — 10년 간격)·라면 3·연호 3·전역일 1·조명 1.
 - `ResultHero`(주 결과, `role="status"` 포함) · `Callout` · `RelatedTools` · `SourceNotes`(ToolPage가 자동 삽입).
 - 도구 아이콘(2026-12): 도구마다 다른 선 아이콘 — 레지스트리 `lib/tools.ts`의 `lineIcon`(Tabler Icons outline 이름, MIT) 하나가 원천이고 경로는 `lib/toolIconPaths.ts`(라이선스 전문 포함). 서버 컴포넌트는 `components/ToolIcon`(`ToolIconTile href size="sm|md|lg"` — 분야 색 칩), 클라이언트 컴포넌트는 스프라이트 `public/icons/tools.svg`를 `components/ToolIconUse`로 쓴다(경로 표를 클라이언트 번들에 넣지 않는다). 새 도구는 아직 안 쓴 아이콘을 골라 표에 경로를 더하고 `npx tsx scripts/build-tool-icons.mts` — `tests/tool-icons.test.mts`가 누락·중복·스프라이트 동기화·'use client' import를 확인한다. 분야 아이콘(`CatIcon`)은 분야 자체(분야 카드·분야 머리)에만.
 - 분야 목록 카드(`components/CategoryView`): 도구 아이콘 + 이름 + 설명 2줄. 메타 줄은 카드마다 다른 것만(검산 표시·최근 30일 안 업데이트) — 모든 카드에 같은 문구('기준 점검' 등)를 넣지 않는다.

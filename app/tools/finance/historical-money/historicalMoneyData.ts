@@ -15,6 +15,7 @@
    1965년 공식 값에 이어지도록 둔 추정 앵커 — 자릿수 참고용.
    ────────────────────────────────────────────────────── */
 
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { decParam, intParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
 
 export type CurrencyEra = 'won_old' | 'hwan' | 'won'  // 圓 / 환 / 원
@@ -359,5 +360,20 @@ export function historicalMoneyShare(i: MoneyShareInput): ShareSpec | null {
     },
     params: { d: i.dir, y: i.year, v: i.amount },
     text: past ? `${i.year}년 ${input}은 지금 돈으로 약 ${out}` : `지금 ${input}은 ${i.year}년에 약 ${out}`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function historicalMoneyQuickAnswer(): QuickAnswerSpec {
+  const unit = eraFromYear(1970).symbol
+  const a = convert(10_000, 1970, YEAR_MAX)
+  const b = convert(10_000, 1990, YEAR_MAX)
+  const va = `약 ${fmtMoney(a.outputAmount)}원`
+  return {
+    q: '옛날 1만원은 지금 돈으로 얼마일까?',
+    a: `1970년 1만${unit}은 ${YEAR_MAX}년 돈으로 ${va}(물가 ×${fmtFactor(a.inflationFactor)}), 1990년 1만원은 약 ${fmtMoney(b.outputAmount)}원이에요.`,
+    em: va,
+    short: `1970년 1만${unit} → 지금 ${va}`,
+    note: `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`,
   }
 }

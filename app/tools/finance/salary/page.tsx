@@ -3,7 +3,10 @@ import SalaryClient from './SalaryClient'
 import { buildMetadata } from '@/lib/seo'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from "@/components/ToolSection"
-import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE } from './salaryUtils'
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
+import { StackFigure } from '@/components/Figure'
+import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE, SALARY_RATE_YEAR, salaryQuickAnswer } from './salaryUtils'
 import {
   INSURANCE_RATES, minHourlyWageFor, pensionBasePeriodLabel, PENSION_RATE_LAW, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
 } from '@/lib/krInsuranceRates'
@@ -62,6 +65,8 @@ const TAX_EX_B = bracketOf(TAX_EX)
 
 /* 부양가족 1인·비과세 0원 기준 2026년 연봉 실수령액표 (1,800만~2억, 빌드 시 생성) */
 const SALARY_TABLE = buildSalaryTable(1, 0, 0)
+/** 접은 연봉표에 남기는 줄 — 많이 찾는 연봉(나머지는 [나머지 N줄 보기]) */
+const SALARY_KEEP = new Set([30_000_000, 40_000_000, 50_000_000, 60_000_000, 70_000_000, 100_000_000])
 
 /* §7 연봉별 실수령률·월실수령 — 엔진 생성(1인·비과세 0) */
 const RATE_ROWS = [20_000_000, 30_000_000, 40_000_000, 50_000_000, 70_000_000, 100_000_000, 150_000_000, 200_000_000]
@@ -78,6 +83,8 @@ const manR = (n: number) => `${Math.round(n / 10_000).toLocaleString('ko-KR')}�
 const man1 = (n: number) => `${(Math.round(n / 1_000) / 10).toLocaleString('ko-KR')}만 원`
 /* 부양가족 1인 → 3인 (연봉 5,000만) */
 const DEP1 = sal(50_000_000, 1), DEP3 = sal(50_000_000, 3)
+/** 그림 1 — 연봉 5,000만원 월급이 나뉘는 몫(한 줄 답과 같은 조건) */
+const FLOW = sal(50_000_000)
 /* 비과세 효과 — 연봉별 식대 20만 / 식대+자가운전+육아 60만 */
 const NT_ROWS = [30_000_000, 40_000_000, 60_000_000].map(y => {
   const base = sal(y), m20 = sal(y, 1, 0, NONTAX_MEAL_MONTHLY), m60 = sal(y, 1, 0, NT_ALL3)
@@ -165,6 +172,7 @@ export default function SalaryPage() {
       <SalaryClient buildDate={todayStr()} />
 
       <GuideDivider />
+      <QuickAnswer {...salaryQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* ── 1. 연봉 실수령액 표 (SEO 핵심) ── */}
@@ -180,30 +188,43 @@ export default function SalaryPage() {
               표에 없는 연봉, 부양가족·자녀·비과세 조건은 상단 계산기에서 직접 확인하세요.
             </Callout>
           </div>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 460 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>연봉</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>월 세전</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>월 실수령</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>연 실수령</th>
-                  <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>실수령률</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SALARY_TABLE.map((row, i) => (
-                  <tr key={row.yearly} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{formatEok(row.yearly)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{won(row.monthlyGross)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>{won(row.monthlyNet)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{formatEok(row.yearlyNet)}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{row.takeHomeRate.toFixed(1)}%</td>
+          <StackFigure
+            n={1}
+            title={`연봉 ${man(FLOW.grossYearly)} — 월급 ${won(FLOW.grossMonthly)}이 나뉘는 몫`}
+            unit="월 기준"
+            parts={[
+              { label: '실수령', value: FLOW.netMonthly, text: won(FLOW.netMonthly) },
+              { label: '4대보험', value: FLOW.totalInsurance, text: won(FLOW.totalInsurance), detail: `국민연금 ${won(FLOW.pension)} · 건강보험 ${won(FLOW.health)} · 장기요양 ${won(FLOW.longTermCare)} · 고용보험 ${won(FLOW.employment)}` },
+              { label: '소득세·지방소득세', value: FLOW.totalTax, text: won(FLOW.totalTax), detail: `소득세 ${won(FLOW.incomeTax)} · 지방소득세 ${won(FLOW.localTax)}` },
+            ]}
+            source={<>자료: {SALARY_RATE_YEAR}년 4대보험 요율·근로소득 간이세액표, 부양가족 1명(본인)·비과세 0원 — 위 계산기와 같은 함수로 계산</>}
+          />
+          <FoldTable keep>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 460 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'left',  color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>연봉</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>월 세전</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>월 실수령</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>연 실수령</th>
+                    <th scope="col" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>실수령률</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {SALARY_TABLE.map((row, i) => (
+                    <tr key={row.yearly} className={SALARY_KEEP.has(row.yearly) ? 'keep' : undefined} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 600, whiteSpace: 'nowrap' }}>{formatEok(row.yearly)}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{won(row.monthlyGross)}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--accent)', fontWeight: 700, whiteSpace: 'nowrap' }}>{won(row.monthlyNet)}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{formatEok(row.yearlyNet)}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--muted)', whiteSpace: 'nowrap' }}>{row.takeHomeRate.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px' }}>
             ※ 부양가족 1인 기준·비과세 미적용·2026년 4대보험 요율 반영, 소득세는 간이세액표 근사(연 결정세액÷12). 부양가족·자녀·비과세 항목을 반영한 정확한 값은 상단 계산기에서 확인하세요.
           </p>

@@ -4,6 +4,7 @@
    가이드의 예시 숫자·표는 모두 이 파일로 빌드 때 계산한다 — 계산기 결과와 늘 같게.
    ────────────────────────────────────────────────────── */
 
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { KEPCO_RESIDENTIAL_LOW_KRW_PER_KWH, ELEC_SIMPLE_KRW_PER_KWH } from '@/lib/krElectricityRates'
 import { decParam, pickParam, roundTo, type ShareSpec } from '@/lib/shareSpec'
 
@@ -351,5 +352,23 @@ export function lightingShare(input: LightingShareInput): ShareSpec | null {
       lm: i.lumenPerLight !== DEFAULT_LUMEN_PER_LIGHT ? i.lumenPerLight : undefined,
     },
     text: `${space.name} ${size}에는 ${num(i.lumenPerLight)} lm 조명 ${count}개 (필요 밝기 ${num(total)} lm)`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function lightingQuickAnswer(): QuickAnswerSpec {
+  const living = spaceById('livingRoom')
+  const bed = spaceById('bedroom')
+  const lm = (s: SpaceType, py: number) => neededLumens(py * PYUNG_TO_M2, s.lux, CEILING_BASE_M, 'direct')
+  const r10 = (v: number) => Math.round(v / 10) * 10
+  const living5 = lm(living, 5)
+  const n = lightCountFor(living5, DEFAULT_LUMEN_PER_LIGHT)
+  const v = `약 ${num(r10(living5))} lm`
+  return {
+    q: '방 크기에 맞는 조명 밝기는 몇 루멘?',
+    a: `천장 ${CEILING_BASE_M}m·직접 조명 기준으로 ${living.name} 5평(${num(5 * PYUNG_TO_M2, 1)}㎡)은 ${v} — ${num(DEFAULT_LUMEN_PER_LIGHT)} lm 조명 ${n}개, ${bed.name} 3평은 약 ${num(r10(lm(bed, 3)))} lm이 필요해요.`,
+    em: v,
+    short: `${living.name} 5평 ${v} · ${num(DEFAULT_LUMEN_PER_LIGHT)} lm ${n}개`,
+    note: `공간별 밝기(${living.name} ${living.lux} lux·${bed.name} ${bed.lux} lux)는 계산기 가정값 · 조명률·보수율을 넣지 않은 약식 계산`,
   }
 }

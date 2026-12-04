@@ -2,6 +2,7 @@ import Link from 'next/link'
 import VocalRangeClient from './VocalRangeClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
 import Faq from '@/components/Faq'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
@@ -9,7 +10,7 @@ import ToolPage from '@/components/ToolPage'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import Callout from '@/components/Callout'
 import { midiToNote, noteNameToMidi, frequencyToMidi, midiToFrequency } from './noteUtils'
-import { VOCAL_RANGES, KOREAN_SONGS, classifyVocalRange, matchSongs } from './vocalData'
+import { VOCAL_RANGES, KOREAN_SONGS, classifyVocalRange, matchSongs, vocalQuickAnswer } from './vocalData'
 import { PITCH_LIMITS, SMOOTH_HALF_MS } from './pitchAnalyzer'
 
 const SONG_COUNT = KOREAN_SONGS.length
@@ -133,6 +134,7 @@ export default function VocalRangePage() {
       <VocalRangeClient />
 
       <GuideDivider />
+      <QuickAnswer {...vocalQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
         {/* 1. 보컬 음역대란 */}

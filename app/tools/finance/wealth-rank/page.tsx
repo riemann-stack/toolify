@@ -3,6 +3,7 @@ import WealthRankClient from './WealthRankClient'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from '@/components/ToolSection'
+import QuickAnswer from '@/components/QuickAnswer'
 import Faq from '@/components/Faq'
 import Disclaimer from '@/components/Disclaimer'
 import DataFigure from '@/components/DataFigure'
@@ -13,6 +14,7 @@ import {
   USD_KRW, USD_KRW_ASOF, NATIONAL, NATIONAL_MEAN, REGIONS, SIDO_COUNT, AGE_GROUPS, GLOBAL,
   SURVEY, SURVEY_NAME, SURVEY_LINKS, QUINTILES, QUINTILE_TOTAL, NH_TOP_CUTS, UBS, UBS_LABEL,
   computeRank, topLabel, valueFromPercentile,
+  wealthQuickAnswer,
 } from './wealthData'
 
 /** 세계 상위 10%·1% 진입선(USD) — UBS 구간 분포를 계산기와 같은 로그 보간으로 구한 추정값 */
@@ -157,6 +159,7 @@ export default function WealthRankPage() {
       <WealthRankClient />
 
       <GuideDivider />
+      <QuickAnswer {...wealthQuickAnswer()} />
 
       <h2 className="g-h2">{`한국 가구 순자산 분포 (${SURVEY.year}년 조사)`}</h2>
       <p className="g-p">

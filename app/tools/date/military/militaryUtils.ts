@@ -4,7 +4,9 @@
    날짜는 모두 기기 로컬 0시 Date로 다룬다(new Date('YYYY-MM-DD')는 UTC로 읽혀 쓰지 않는다).
    ────────────────────────────────────────────────────── */
 
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { intParam, type ShareSpec } from '@/lib/shareSpec'
+import { todayStr } from '@/lib/date'
 
 /* ─── 복무 형태 (병무청 병역이행안내 기준 — 2026년 7월 확인) ─── */
 export interface ServiceType {
@@ -187,5 +189,26 @@ export function militaryShare(i: MilitaryShareInput): ShareSpec | null {
     },
     params: { e: fmtISO(enlist), s: i.serviceId, c: i.serviceId === 'custom' ? i.months : undefined },
     text: `${serviceText} · ${fmtISO(enlist)} 입대 → ${endDayLabel} ${fmtISO(discharge)}`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+/** today(YYYY-MM-DD, 빌드 날짜)의 해 1월 15일 입대 예시 — 연도를 밝혀 적는다 */
+export function militaryQuickAnswer(today: string = todayStr()): QuickAnswerSpec {
+  const t = (id: string) => {
+    const x = SERVICE_TYPES.find(s => s.id === id)
+    if (!x) throw new Error(`militaryQuickAnswer: ${id} 없음`)
+    return x
+  }
+  const army = t('army'), marine = t('marine'), navy = t('navy'), air = t('airforce'), social = t('social')
+  const y = Number(today.slice(0, 4))
+  const dis = dischargeDate(new Date(y, 0, 15), army.months)
+  const lead = army.months === marine.months ? `${army.name}·${marine.name} ${army.months}개월` : `${army.name} ${army.months}개월, ${marine.name} ${marine.months}개월`
+  return {
+    q: '군 복무기간과 전역일, 어떻게 셀까?',
+    a: `${lead}, ${navy.name} ${navy.months}개월, ${air.name} ${air.months}개월, ${social.name} ${social.months}개월이에요. 전역일은 입대일에 복무 개월을 더한 날의 하루 전이라, ${y}년 1월 15일 ${army.name} 입대면 ${fmtKR(dis)}입니다.`,
+    em: lead,
+    short: `${army.name} ${army.months} · ${navy.name} ${navy.months} · ${air.name} ${air.months}개월`,
+    note: '「민법」 제160조에 따른 계산 · 형 집행·군기교육·복무이탈 일수만큼 전역일이 밀려요',
   }
 }

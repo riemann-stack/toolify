@@ -13,9 +13,12 @@ import {
   PENSION_BASE_CURRENT, clampPensionBase, type PensionBasePeriod,
 } from '@/lib/krInsuranceRates'
 import { PERSONAL_DEDUCTION, childTaxCredit } from '@/lib/krYearEndTax'
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 
 /* ─── 2026년 4대보험 요율 (근로자 부담분) — lib/krInsuranceRates에서 파생 ─── */
-const R26 = INSURANCE_RATES[2026]
+/** 이 계산기가 쓰는 요율 연도 — 한 줄 답 등 문구의 'N년 기준'도 이 값 */
+export const SALARY_RATE_YEAR = 2026
+const R26 = INSURANCE_RATES[SALARY_RATE_YEAR]
 /** %값 → 소수 (부동소수 오차 제거: % 기준 소수 6자리 반올림. 예: 0.9/100 → 정확히 0.009) */
 const frac = (pct: number) => Math.round(pct * 1e6) / 1e8
 
@@ -395,4 +398,18 @@ export function parseAmount(s: string): number {
   if (!s) return 0
   const n = parseFloat(s.replace(/,/g, ''))
   return Number.isFinite(n) ? n : 0
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function salaryQuickAnswer(): QuickAnswerSpec {
+  const gross = 50_000_000
+  const r = calcSalary({ grossYearly: gross, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
+  const net = `약 ${won(r.netMonthly)}`
+  return {
+    q: `연봉 ${manwonText(gross)}이면 월 실수령액은?`,
+    a: `매달 ${net}이에요 — 월급 ${won(r.grossMonthly)}에서 4대보험 ${won(r.totalInsurance)}, 소득세·지방소득세 ${won(r.totalTax)}을 뺀 값입니다.`,
+    em: net,
+    short: `연봉 ${manwonText(gross)} → 월 ${net}`,
+    note: `부양가족 1명(본인)·비과세 0원 · ${SALARY_RATE_YEAR}년 4대보험 요율·근로소득 간이세액표 기준`,
+  }
 }

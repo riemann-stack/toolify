@@ -3,6 +3,9 @@ import MilitaryClient from './MilitaryClient'
 import { todayStr } from '@/lib/date'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
+import { militaryQuickAnswer } from './militaryUtils'
 import Faq from '@/components/Faq'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
@@ -90,6 +93,7 @@ export default function MilitaryPage() {
       <MilitaryClient buildDate={todayStr()} />
 
       <GuideDivider />
+      <QuickAnswer {...militaryQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* ── 2. 복무 기간·형태 통합표 ── */}
@@ -102,38 +106,40 @@ export default function MilitaryPage() {
             2018년 10월 1일 전역자부터 2주 단위로 1일씩 점진 단축되어 <strong style={{ color: 'var(--text)' }}>2021년 12월 14일에 완료</strong>됐습니다.
             병무청 「병역이행안내」의 복무제도 분류는 이보다 넓어 예술체육요원·승선근무예비역·공중보건의사 등도 포함합니다(본 계산기는 미지원 — 직접 입력을 쓰세요).
           </p>
-          <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  {['복무 형태', '기간', '일수', '특징'].map((h, i) => (
-                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { t: '육군 현역',         p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 5주 → 자대 배치' },
-                  { t: '해병대 현역',       p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 6주 → 자대 배치' },
-                  { t: '상근예비역',        p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 후 거주지 인근 부대 출퇴근' },
-                  { t: '해군 현역',         p: '20개월', d: '607~611일',   c: 'var(--accent)',      note: '함정·해상 작전' },
-                  { t: '공군 현역',         p: '21개월', d: '638~642일',   c: 'var(--cat-sports)',  note: '기지·방공 작전' },
-                  { t: '사회복무요원',      p: '21개월', d: '638~642일',   c: 'var(--cat-sports)',  note: '복지·행정기관 출퇴근 (계급 없음)' },
-                  { t: '산업기능요원(보충역)', p: '23개월', d: '699~703일',   c: 'var(--warning)',  note: '지정업체 생산직 (계급 없음)' },
-                  { t: '산업기능요원(현역)',   p: '34개월', d: '1,033~1,037일', c: 'var(--danger)', note: '군사교육 후 지정업체 (계급 없음)' },
-                  { t: '전문연구요원',      p: '36개월', d: '1,095~1,096일', c: 'var(--cat-art)',   note: '석·박사 연구인력 (계급 없음)' },
-                  { t: '대체복무요원',      p: '36개월', d: '1,095~1,096일', c: 'var(--cat-art)',   note: '교정시설 합숙 (계급 없음)' },
-                ].map((r, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500 }}>{r.t}</td>
-                    <td style={{ padding: '10px 12px', color: r.c, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.p}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{r.d}</td>
-                    <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{r.note}</td>
+          <FoldTable>
+            <div className="tableScroll">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                    {['복무 형태', '기간', '일수', '특징'].map((h, i) => (
+                      <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: i < 2 ? 'left' : 'center', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {[
+                    { t: '육군 현역',         p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 5주 → 자대 배치' },
+                    { t: '해병대 현역',       p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 6주 → 자대 배치' },
+                    { t: '상근예비역',        p: '18개월', d: '546~550일',   c: 'var(--success)',     note: '신병교육 후 거주지 인근 부대 출퇴근' },
+                    { t: '해군 현역',         p: '20개월', d: '607~611일',   c: 'var(--accent)',      note: '함정·해상 작전' },
+                    { t: '공군 현역',         p: '21개월', d: '638~642일',   c: 'var(--cat-sports)',  note: '기지·방공 작전' },
+                    { t: '사회복무요원',      p: '21개월', d: '638~642일',   c: 'var(--cat-sports)',  note: '복지·행정기관 출퇴근 (계급 없음)' },
+                    { t: '산업기능요원(보충역)', p: '23개월', d: '699~703일',   c: 'var(--warning)',  note: '지정업체 생산직 (계급 없음)' },
+                    { t: '산업기능요원(현역)',   p: '34개월', d: '1,033~1,037일', c: 'var(--danger)', note: '군사교육 후 지정업체 (계급 없음)' },
+                    { t: '전문연구요원',      p: '36개월', d: '1,095~1,096일', c: 'var(--cat-art)',   note: '석·박사 연구인력 (계급 없음)' },
+                    { t: '대체복무요원',      p: '36개월', d: '1,095~1,096일', c: 'var(--cat-art)',   note: '교정시설 합숙 (계급 없음)' },
+                  ].map((r, i) => (
+                    <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                      <td style={{ padding: '10px 12px', color: 'var(--text)', fontWeight: 500 }}>{r.t}</td>
+                      <td style={{ padding: '10px 12px', color: r.c, fontFamily: 'var(--font-sans)', fontWeight: 700 }}>{r.p}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontFamily: 'var(--font-sans)' }}>{r.d}</td>
+                      <td style={{ padding: '10px 12px', textAlign: 'center', color: 'var(--muted)', fontSize: '13px' }}>{r.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </FoldTable>
           <p className="g-note">
             ※ <strong style={{ color: 'var(--text)' }}>의무경찰·의무소방·해양경찰</strong> 제도는 2023년 모두 폐지되어 신규 선발이 종료되었습니다. 이전 복무자는 본 계산기의 <strong style={{ color: 'var(--text)' }}>「직접 입력」</strong>으로 복무 기간을 지정해 사용하세요.
           </p>

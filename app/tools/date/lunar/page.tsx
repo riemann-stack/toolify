@@ -1,6 +1,8 @@
 import LunarClient from './LunarClient'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
+import QuickAnswer from '@/components/QuickAnswer'
+import { lunarQuickAnswer } from './lunarUtils'
 import Faq from '@/components/Faq'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
@@ -162,6 +164,7 @@ export default function LunarPage() {
       <LunarClient buildDate={todayStr()} />
 
       <GuideDivider />
+      <QuickAnswer {...lunarQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
 
         {/* 1. 양력 vs 음력 차이 */}

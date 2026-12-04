@@ -3,8 +3,10 @@
    ─ 연도는 천문학식: 0년 = 기원전 1년, 기원전 N년 = 1 − N. 화면에 보일 때만 '기원전 N년'으로 바꾼다.
    ─ 간지 이름은 lib/krLunar(간지 단일 소스). 여기 간지는 서기 해에 붙인다 — 띠·간지가 실제로 바뀌는 날은 설날(사주는 입춘)이라
      연초~설날 전날 사이는 화면에서 따로 안내한다. */
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { STEMS_HANGUL, STEMS_HANJA, BRANCHES_HANGUL, BRANCHES_HANJA, ZODIAC_ANIMALS } from '@/lib/krLunar'
 import { intParam, type ShareSpec } from '@/lib/shareSpec'
+import { todayStr } from '@/lib/date'
 
 export const STEMS_KR = STEMS_HANGUL
 export const STEMS_HJ = STEMS_HANJA
@@ -370,5 +372,26 @@ export function historyEraShare(i: HistoryEraShareInput): ShareSpec | null {
     },
     params,
     text: `${from}은 ${adDisplay(ad)} (${ganjjiName(ad)}년)`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+/** today(YYYY-MM-DD, 빌드 날짜)의 해 — 연도를 밝혀 적는다 */
+export function historyEraQuickAnswer(today: string = todayStr()): QuickAnswerSpec {
+  const y = Number(today.slice(0, 4))
+  const era = (id: string) => {
+    const e = ERAS.find(x => x.id === id)
+    if (!e) throw new Error(`historyEraQuickAnswer: ${id} 없음`)
+    return e
+  }
+  const dangi = era('dangi'), bulgi = era('bulgi'), reiwa = era('reiwa')
+  const d = `단기 ${y - dangi.baseYear}년`
+  const { b } = ganjjiOf(y)
+  return {
+    q: `${y}년은 단기·불기로 몇 년일까?`,
+    a: `${y}년은 ${d}, 불기 ${y - bulgi.baseYear}년이고 간지로는 ${ganjjiName(y)}년(${ANIMALS[b]}의 해)이에요. 일본 연호로는 ${reiwa.name} ${y - reiwa.baseYear}년입니다.`,
+    em: d,
+    short: `${y}년 = ${d} · ${ganjjiName(y)}년`,
+    note: `단기 = 서기 + ${-dangi.baseYear} · 불기 = 서기 + ${-bulgi.baseYear}(한국 불교 기준)`,
   }
 }

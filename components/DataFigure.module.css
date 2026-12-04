@@ -5,7 +5,7 @@
 .dfCap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
 .dfCapT { font-size: 14px; line-height: 1.5; word-break: keep-all; font-weight: 700; color: var(--text); }
 .dfCapT b { margin-right: 6px; color: var(--accent-ink); }
-.dfCapU { font-size: 12px; font-weight: 500; color: var(--muted); }
+.dfCapU { font-size: 13px; font-weight: 500; color: var(--muted); }
 .dfBox { border: 1px solid var(--border); border-radius: var(--radius-m); }
 .dfBox table { width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
 .dfBox thead th { padding: 12px 14px; background: var(--bg3); font-size: 13px; font-weight: 600; color: var(--muted-strong); text-align: left; white-space: nowrap; }
@@ -22,7 +22,7 @@
 .dfBox tr:global(.here) > * { background: var(--accent-soft); color: var(--text); }        /* 사용자 입력과 같은 행 */
 .dfBox tr:global(.here) > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
 .dfBox tr:global(.here) > :first-child::after { content: '입력값'; display: block; width: max-content; margin-top: 2px; padding: 0 6px; border-radius: var(--radius-xs); background: var(--accent-strong); color: var(--gray-0); font-size: 11px; font-weight: 700; line-height: 18px; } /* 색 외 단서(1.4.1). 폭을 늘리지 않게 2행 */
-.dfSrc { margin: 10px 0 0; max-width: none; font-size: 12px; line-height: 1.7; color: var(--muted); font-variant-numeric: normal; }
+.dfSrc { margin: 10px 0 0; max-width: none; font-size: 13px; line-height: 1.7; color: var(--muted); font-variant-numeric: normal; }
 .dfSrc a { color: var(--muted-strong); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) { .dfBox th, .dfBox td { padding: 12px 8px; } } /* 휴대폰: 머리 글자도 13px(보조 하한) — 좌우 여백 10→8로 표 폭을 지켜 360px에서 가로 스크롤 표 67→60 */
 @media (max-width: 380px) { .dfBox th, .dfBox td { padding: 12px 8px; } }

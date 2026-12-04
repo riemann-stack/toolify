@@ -8,6 +8,7 @@
      근거 없이 값을 바꾸지 않는다 — 출처끼리 엇갈리면 그대로 두고 주석에 남긴다.
    ※ 1일 영양성분 기준치·WHO 나트륨 권고는 lib/krNutritionDailyValues.ts 단일 소스.
    ────────────────────────────────────────────────────── */
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 import { KR_DAILY_VALUE, WHO_SODIUM_LIMIT_MG } from '@/lib/krNutritionDailyValues'
 import { intParam, type ShareSpec } from '@/lib/shareSpec'
 
@@ -608,5 +609,23 @@ export function ramenShare(i: RamenShareInput): ShareSpec | null {
       p: i.toppings.length > 0 ? i.toppings.join('.') : undefined,
     },
     text: `${ramen.name} ${i.count}개는 물 ${water}, ${when} ${formatTime(r.cookTimeSeconds)}`,
+  }
+}
+
+/* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
+export function ramenQuickAnswer(): QuickAnswerSpec {
+  const base = { ramenId: 'shin', brothStrengthId: 'normal', textureId: DEFAULT_TEXTURE_ID, toppings: [] as string[] }
+  const one = calcRamen({ ...base, count: 1 })
+  const two = calcRamen({ ...base, count: 2 })
+  if (!one || !two) throw new Error('ramenQuickAnswer: 신라면이 목록에 없음')
+  const ml = (v: number) => `${v.toLocaleString('ko-KR')}ml`
+  const name = one.ramenInfo.short ?? one.ramenInfo.name
+  const w2 = `2개는 ${ml(two.recommendedWater)}`
+  return {
+    q: '라면 물은 몇 ml 넣어야 할까?',
+    a: `${name} 1개는 물 ${ml(one.recommendedWater)}, ${w2}예요 — 2배(${ml(one.recommendedWater * 2)})를 넣으면 국물이 싱거워져요. 면을 넣고 ${formatTime(one.cookTimeSeconds)} 끓입니다.`,
+    em: w2,
+    short: `${name} 1개 ${ml(one.recommendedWater)} · ${w2} (2배\u00a0아님)`, // 좁은 카드에서 '(2배 아님)'이 갈라지지 않게
+    note: '1개 물양·시간은 제조사 봉지 표기 · 여러 개 배수는 이 계산기의 추정',
   }
 }
