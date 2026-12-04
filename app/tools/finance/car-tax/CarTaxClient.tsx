@@ -126,7 +126,8 @@ export default function CarTaxClient() {
   const fmtMan = (n: number) => `${Math.round(n / 10000).toLocaleString('ko-KR')}만 원`
 
   const carAgeNow = carAgeFromYears(yearsSinceReg)               // 올해 차령 (등록한 해 = 1)
-  const ageDiscountPct = Math.round(annualTaxAgeDiscount(carAgeNow) * 100)
+  // 차령 경감은 비영업용 승용(배기량 과세)만 — 전기차·영업용은 없다(지방세법 §127①2호, calcCarTax와 같은 조건)
+  const ageDiscountPct = carType === 'ev' || carType === 'business' ? 0 : Math.round(annualTaxAgeDiscount(carAgeNow) * 100)
   const regYear = TAX_BASE_YEAR - yearsSinceReg
   const bondRate = bondRateFor(regionId, cc, carType)
   const showEffHint = fuelType !== 'electric' && !effValid
@@ -386,7 +387,7 @@ export default function CarTaxClient() {
           <li className={s.taxItem}>
             <div>
               <strong>지방교육세</strong>
-              <span className={s.taxSub}>자동차세 × {EDU_TAX_PCT}</span>
+              <span className={s.taxSub}>{carType === 'business' ? '영업용 — 지방교육세 없음 (비영업용 승용만 과세)' : `자동차세 × ${EDU_TAX_PCT}`}</span>
             </div>
             <span className={s.taxVal}>{fmt(result.annualEduTax)}원</span>
           </li>

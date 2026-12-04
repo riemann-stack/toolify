@@ -225,7 +225,7 @@ export default function CarTaxPage() {
             </tr>
             <tr>
               <td style={cell}><strong>매년 보유</strong></td>
-              <td style={cell}>자동차세 + 지방교육세({pct(EDU_TAX_RATE)}) + 환경개선부담금(노후 경유차)</td>
+              <td style={cell}>자동차세 + 지방교육세({pct(EDU_TAX_RATE)}, 비영업용 승용) + 환경개선부담금(노후 경유차)</td>
               <td style={cell}>cc당 단가 × 차령 경감(최대 {pct(AGE.max)})</td>
             </tr>
             <tr>
@@ -250,7 +250,7 @@ export default function CarTaxPage() {
       <ul className="g-list">
         <li><strong>취득세</strong> = 차량가 × 차종별 세율 − 감면액. 전기차 감면과 다자녀 감면처럼 두 가지 이상에 해당하면 감면액이 큰 하나만 적용합니다(지방세특례제한법 §180 중복 감면 배제).</li>
         <li><strong>공채 실비용</strong> = 차량가 × 지역·배기량별 매입 비율 × 즉시 매도 할인율({pct(BOND_DISCOUNT_RATE)} 가정).</li>
-        <li><strong>자동차세</strong> = 배기량 × cc당 단가 × (1 − 차령 경감률) × (1 − 연납 공제율), 여기에 지방교육세 {pct(EDU_TAX_RATE)}를 더합니다. 차령은 등록한 해를 1년으로 세며, 누적 시뮬레이션에서는 해마다 차령이 1씩 늘어 경감률이 자동으로 커집니다.</li>
+        <li><strong>자동차세</strong> = 배기량 × cc당 단가 × (1 − 차령 경감률) × (1 − 연납 공제율), 여기에 지방교육세 {pct(EDU_TAX_RATE)}를 더합니다. 차령 경감과 지방교육세는 비영업용 승용차에만 있고 영업용에는 없습니다(지방세법 §127①2호·§150). 차령은 등록한 해를 1년으로 세며, 누적 시뮬레이션에서는 해마다 차령이 1씩 늘어 경감률이 자동으로 커집니다.</li>
         <li><strong>유류세</strong> = 월 주행거리 × 12 ÷ 연비 × L당 세액. 주행거리와 연비는 매년 같다고 가정합니다.</li>
       </ul>
       <p className="g-p">

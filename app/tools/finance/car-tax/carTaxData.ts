@@ -164,13 +164,16 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
 
   // 자동차세 본세 (현재 시점 — 올해 차령 = 경과 년수 + 1)
   let annualBase = isEV ? EV_ANNUAL_TAX : annualTaxByCC(inp.cc, isBusiness)
-  // 전기차는 배기량이 없어 이미 최저 정액 → 차령(연식) 경감 없음
-  const discount = isEV ? 0 : annualTaxAgeDiscount(carAgeFromYears(inp.yearsSinceReg))
+  // 차령 경감은 배기량으로 과세하는 비영업용 승용만(지방세법 §127①2호) — 전기차(그 밖의 승용, 정액)·영업용은 없다
+  const ageDiscountApplies = !isEV && !isBusiness
+  const discount = ageDiscountApplies ? annualTaxAgeDiscount(carAgeFromYears(inp.yearsSinceReg)) : 0
   annualBase = annualBase * (1 - discount)
   let annualCarTax = annualBase
   if (inp.prepay) annualCarTax = annualCarTax * (1 - ANNUAL_PREPAY_DISCOUNT)
   if (fullExempt) annualCarTax = 0
-  const annualEduTax = annualCarTax * EDU_TAX_RATE
+  // 지방교육세 — 비영업용 승용자동차의 자동차세에만 붙는다(지방세법 §150 7호·§151①7호). 영업용은 없다
+  const eduTaxRate = isBusiness ? 0 : EDU_TAX_RATE
+  const annualEduTax = annualCarTax * eduTaxRate
 
   // 환경부담금 (유로4 이하 경유차만 — 등록연도로 추정)
   const regYear = TAX_BASE_YEAR - Math.max(0, Math.floor(inp.yearsSinceReg))
@@ -194,12 +197,12 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
   for (let y = 1; y <= inp.yearsToHold; y++) {
     const carAge = carAgeFromYears(inp.yearsSinceReg) + y - 1 // 1년차 = 올해 차령
     let yearBase = isEV ? EV_ANNUAL_TAX : annualTaxByCC(inp.cc, isBusiness)
-    const yDiscount = isEV ? 0 : annualTaxAgeDiscount(carAge)
+    const yDiscount = ageDiscountApplies ? annualTaxAgeDiscount(carAge) : 0
     yearBase = yearBase * (1 - yDiscount)
     let yCarTax = yearBase
     if (inp.prepay) yCarTax = yCarTax * (1 - ANNUAL_PREPAY_DISCOUNT)
-    if (fullExempt) { exemptedAnnualSum += yCarTax * (1 + EDU_TAX_RATE); yCarTax = 0 }
-    const yEduTax = yCarTax * EDU_TAX_RATE
+    if (fullExempt) { exemptedAnnualSum += yCarTax * (1 + eduTaxRate); yCarTax = 0 }
+    const yEduTax = yCarTax * eduTaxRate
     const yEnvFee = envFeeApplies ? dieselEnvironmentFee(inp.cc) : 0
     const yFuelTax = annualFuelTax  // 매년 같다고 가정 (주행거리 동일)
     const yTotal = Math.round(yCarTax + yEduTax + yEnvFee + yFuelTax)
