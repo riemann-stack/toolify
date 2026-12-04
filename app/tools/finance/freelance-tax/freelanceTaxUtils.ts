@@ -1,15 +1,22 @@
 /* ──────────────────────────────────────────────────────
    freelance-tax/freelanceTaxUtils.ts
    2026년 프리랜서 종합소득세 계산
+   법정 수치(세율·공제액·공제율·한도·추계 배율)는 lib 단일 소스 — krIncomeTax(세율·종합소득 신고 기준값)·
+   krYearEndTax(기본공제·연금계좌·기부금, 연말정산과 같은 소득세법 조문)·krExpenseRates(경비율·장부 기준)·krYellowUmbrella.
    ────────────────────────────────────────────────────── */
 
 import {
   BRACKETS_2026, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt, humanServiceWithholdingTotalAt,
+  DEPENDENT_PARENT_MIN_AGE, PENSION_CREDIT_INCOME_CUT, STANDARD_TAX_CREDIT_NON_WAGE,
 } from '@/lib/krIncomeTax'
 import {
-  EXPENSE_RATES, SIMPLE_EXCESS_THRESHOLD, HUMAN_SERVICE_SIMPLE_LIMIT, HUMAN_SERVICE_BOOK_THRESHOLD,
+  EXPENSE_RATES, SIMPLE_EXCESS_THRESHOLD, HUMAN_SERVICE_SIMPLE_LIMIT, HUMAN_SERVICE_BOOK_THRESHOLD, ESTIMATED_INCOME_RULES,
   simpleExcessRate, type ExpenseRate,
 } from '@/lib/krExpenseRates'
+import {
+  PERSONAL_DEDUCTION, PENSION_SAVINGS_LIMIT, PENSION_CREDIT_RATE_HIGH, PENSION_CREDIT_RATE_LOW,
+  DONATION_RATE_LOW, DONATION_RATE_HIGH, DONATION_THRESHOLD, dependentIncomeRuleFor,
+} from '@/lib/krYearEndTax'
 import {
   yellowUmbrellaLimit as yellowUmbrellaLimitFor, yellowUmbrellaTiers, yellowUmbrellaTableYear,
 } from '@/lib/krYellowUmbrella'
@@ -35,18 +42,45 @@ export interface TaxBracket {
   label: string
 }
 
-const BRACKET_LABELS = [
-  '~ 1,400만', '~ 5,000만', '~ 8,800만', '~ 1.5억',
-  '~ 3억', '~ 5억', '~ 10억', '10억 초과',
-]
+/** 구간 금액 글자 — '1,400만'·'1.5억'·'10억' */
+const bracketAmount = (n: number) => (n >= 100_000_000 ? `${n / 100_000_000}억` : `${(n / 10_000).toLocaleString('ko-KR')}만`)
 
 export const PROGRESSIVE_BRACKETS: TaxBracket[] = BRACKETS_2026.map((b, i) => ({
   min: i === 0 ? 0 : BRACKETS_2026[i - 1].upTo,
   max: b.upTo,
   rate: b.rate,
   deduction: b.deduction,
-  label: BRACKET_LABELS[i],
+  label: Number.isFinite(b.upTo) ? `~ ${bracketAmount(b.upTo)}` : `${bracketAmount(BRACKETS_2026[i - 1].upTo)} 초과`,
 }))
+
+/* ─── 페이지·계산기가 같이 쓰는 법정 숫자 문구 조각 — lib 값으로 만든다(손으로 치지 않기) ─── */
+/** 지방소득세 포함 배율 (1.1) */
+export const WITH_LOCAL = 1 + LOCAL_INCOME_TAX_RATIO
+/** 소수 끝수 정리 — 0.15 × 1.1 = 0.16500000000000004 → 0.165 */
+export const tidyRate = (r: number): number => Math.round(r * 1e6) / 1e6
+/** 비율 → '16.5%'·'0.022%' 꼴 */
+export const pctText = (r: number): string => `${+(r * 100).toFixed(4)}%`
+/** 금액 → '4,000만'·'150만' 꼴 (원은 붙이지 않는다) */
+export const manText = (n: number): string => `${(n / 10_000).toLocaleString('ko-KR')}만`
+/** 연금계좌 세액공제율(지방소득세 포함) — 종합소득금액 4,500만원 이하 16.5%, 초과 13.2% */
+export const PENSION_CREDIT_TOTAL = {
+  high: tidyRate(PENSION_CREDIT_RATE_HIGH * WITH_LOCAL),
+  low: tidyRate(PENSION_CREDIT_RATE_LOW * WITH_LOCAL),
+} as const
+/** 사업소득금액에 따른 연금계좌 세액공제율 글자(지방소득세 포함) — '16.5%' 또는 '13.2%' */
+export const pensionCreditPct = (businessIncome: number): string =>
+  pctText(businessIncome <= PENSION_CREDIT_INCOME_CUT ? PENSION_CREDIT_TOTAL.high : PENSION_CREDIT_TOTAL.low)
+/** 기본공제 1명 '150만' · 연금저축 한도 '600만' · 표준세액공제 '7만' · 단순경비율 초과율 기준 '4,000만' */
+export const PERSONAL_DEDUCTION_MAN = manText(PERSONAL_DEDUCTION)
+export const PENSION_LIMIT_MAN = manText(PENSION_SAVINGS_LIMIT)
+export const STANDARD_CREDIT_MAN = manText(STANDARD_TAX_CREDIT_NON_WAGE)
+export const EXCESS_THRESHOLD_MAN = manText(SIMPLE_EXCESS_THRESHOLD)
+/** 기본공제 대상 배우자·부양가족 소득금액 한도 — 계산 귀속연도 기준 '100만' (소득세법 §50①) */
+export const DEPENDENT_INCOME_LIMIT_MAN = manText(dependentIncomeRuleFor(FREELANCE_TAX_YEAR).incomeLimit)
+/** 지방소득세율 '10%' */
+export const LOCAL_TAX_PCT = pctText(LOCAL_INCOME_TAX_RATIO)
+/** 복식부기의무자 추계 — 기준경비율의 '1/2' */
+export const BOOK_REQ_BASE_FRACTION = `1/${1 / ESTIMATED_INCOME_RULES.bookRequiredBaseRateFactor}`
 
 /* ─── 업종별 경비율 (국세청 「귀속 경비율 고시」) — 단일 소스 lib/krExpenseRates.ts ───
    귀속연도별 단순·기준경비율 표, 초과율 산식(4,000만원 초과분), 인적용역 기준금액(3,600만·7,500만)은 lib에서 관리.
@@ -164,7 +198,7 @@ export interface CalcInputs {
   yellowUmbrella: number   // 노란우산 납입 (원)
   pensionSavings: number   // 연금저축 납입 (원)
   donations: number        // 기부금 (원) — 연말정산 사업소득자(보험설계사 등)만 세액공제
-  useStandard: boolean     // 표준세액공제 7만원 적용
+  useStandard: boolean     // 표준세액공제 7만원 적용 (STANDARD_TAX_CREDIT_NON_WAGE)
 
   // 옵션
   prevYearWithholding: number // 원천징수 (직접 입력 시)
@@ -218,11 +252,11 @@ export function applyProgressiveTax(taxableBase: number): { tax: number; bracket
 /* ─── 공제 합계 ─── */
 export function computeDeductions(inputs: CalcInputs, businessIncome: number): { total: number; details: { label: string; amount: number }[] } {
   const details: { label: string; amount: number }[] = []
-  // 인적공제 (본인 150 + 배우자 150 + 부양가족 150씩)
-  const personal = 1_500_000
+  // 인적공제 (본인 150 + 배우자 150 + 부양가족 150씩 — 소득세법 §50, lib/krYearEndTax PERSONAL_DEDUCTION)
+  const personal = PERSONAL_DEDUCTION
   details.push({ label: '본인 인적공제', amount: personal })
-  if (inputs.spouseExempt) details.push({ label: '배우자 공제', amount: 1_500_000 })
-  if (inputs.dependents > 0) details.push({ label: `부양가족 ${inputs.dependents}명`, amount: 1_500_000 * inputs.dependents })
+  if (inputs.spouseExempt) details.push({ label: '배우자 공제', amount: PERSONAL_DEDUCTION })
+  if (inputs.dependents > 0) details.push({ label: `부양가족 ${inputs.dependents}명`, amount: PERSONAL_DEDUCTION * inputs.dependents })
 
   // 연금보험료공제 — 국민연금 본인 납부액 전액 (§51의3). 건강보험료는 사업소득자 소득공제 불가
   if (inputs.pensionPaid > 0) details.push({ label: '국민연금', amount: inputs.pensionPaid })
@@ -251,16 +285,16 @@ export function yellowUmbrellaLimit(businessIncome: number): number {
 /** 연금저축 세액공제 — 국세(소득세)분만 반환 (한도 600만, 종합소득금액 4,500만 이하 15%, 초과 12%).
  *  지방소득세 10%는 결정세액에서 자동 차감되어 총 16.5% / 13.2% 효과. */
 export function pensionSavingsCredit(amount: number, businessIncome: number): number {
-  const eligible = Math.min(6_000_000, Math.max(0, amount))
-  const rate = businessIncome <= 45_000_000 ? 0.15 : 0.12
+  const eligible = Math.min(PENSION_SAVINGS_LIMIT, Math.max(0, amount))
+  const rate = businessIncome <= PENSION_CREDIT_INCOME_CUT ? PENSION_CREDIT_RATE_HIGH : PENSION_CREDIT_RATE_LOW
   return Math.floor(eligible * rate)
 }
 
-/** 기부금 세액공제 (1천만 이하 15%, 초과 30% — 단순화) */
+/** 기부금 세액공제 (1천만 이하 15%, 초과 30% — 단순화, 소득세법 §59의4④) */
 export function donationCredit(donations: number): number {
   if (donations <= 0) return 0
-  if (donations <= 10_000_000) return Math.floor(donations * 0.15)
-  return Math.floor(10_000_000 * 0.15 + (donations - 10_000_000) * 0.30)
+  if (donations <= DONATION_THRESHOLD) return Math.floor(donations * DONATION_RATE_LOW)
+  return Math.floor(DONATION_THRESHOLD * DONATION_RATE_LOW + (donations - DONATION_THRESHOLD) * DONATION_RATE_HIGH)
 }
 
 /* ─── 메인 계산 ─── */
@@ -293,10 +327,10 @@ export function calculate(inputs: CalcInputs): CalcResult {
          배율: 복식부기 의무자 3.4 / 간편장부 대상자 2.8
          ※ 주요경비(매입·임차·인건비) 증빙은 본 도구 미반영 */
       const baseRateTenths = Math.round(rates.baseRate * 10)   // 0.1%p 정수 — 1/2 적용 시 반올림 오차 방지
-      const baseMethodExpense = Math.floor((inputs.revenue * baseRateTenths) / (isComplexBookRequired ? 2000 : 1000))
+      const baseMethodExpense = Math.floor((inputs.revenue * baseRateTenths) / (isComplexBookRequired ? 1000 / ESTIMATED_INCOME_RULES.bookRequiredBaseRateFactor : 1000))
       const baseMethodIncome = inputs.revenue - baseMethodExpense
       const simpleMethodIncome = inputs.revenue - mulRate(inputs.revenue, rates.simpleRate)
-      const multiplier = isComplexBookRequired ? 3.4 : 2.8
+      const multiplier = isComplexBookRequired ? ESTIMATED_INCOME_RULES.multiplierBookRequired : ESTIMATED_INCOME_RULES.multiplierSimpleBook
       const estimatedIncome = Math.min(baseMethodIncome, Math.round(simpleMethodIncome * multiplier))
       expenseAmount = Math.floor(Math.max(0, inputs.revenue - estimatedIncome))
       expenseRate = inputs.revenue > 0 ? (expenseAmount / inputs.revenue) * 100 : 0
@@ -329,9 +363,9 @@ export function calculate(inputs: CalcInputs): CalcResult {
   if (donationEligible && inputs.donations > 0) {
     taxCredit += donationCredit(inputs.donations)
   }
-  // 표준세액공제 (다른 공제 없을 때 7만원 — 단순화: 항상 적용 옵션)
+  // 표준세액공제 (다른 공제 없을 때 7만원 — 단순화: 항상 적용 옵션, 소득세법 §59의4⑨2호나목)
   if (inputs.useStandard) {
-    taxCredit += 70_000
+    taxCredit += STANDARD_TAX_CREDIT_NON_WAGE
   }
 
   // 결정세액
@@ -358,7 +392,7 @@ export function calculate(inputs: CalcInputs): CalcResult {
   const effectiveRate = inputs.revenue > 0 ? (totalTax / inputs.revenue) * 100 : 0
   // 한계세율: 다음 100만원 추가 시 부담 세율
   const nextMargin = applyProgressiveTax(taxableBase + 1_000_000).tax - computedTax
-  const marginalRate = nextMargin / 1_000_000 * 100 * 1.1  // 지방세 포함
+  const marginalRate = nextMargin / 1_000_000 * 100 * WITH_LOCAL  // 지방세 포함
 
   return {
     revenue: inputs.revenue,
@@ -401,7 +435,7 @@ export function buildScenarios(base: CalcInputs): Scenario[] {
   const monthlyYellow = 200_000
   const monthlyPension = 500_000
   const annualYellow = monthlyYellow * 12   // 240만 (한도 내)
-  const annualPension = Math.min(6_000_000, monthlyPension * 12)
+  const annualPension = Math.min(PENSION_SAVINGS_LIMIT, monthlyPension * 12)
 
   const current  = { ...base }
   // 노란우산 한도는 실제 사업소득금액 기준 (업종 경비율 반영 — 64.1% 고정 가정 X)
@@ -418,7 +452,7 @@ export function buildScenarios(base: CalcInputs): Scenario[] {
   return [
     { key: 'current', label: '현재 입력 그대로',          desc: '입력값 기준',                 inputs: current, result: calculate(current) },
     { key: 'yellow',  label: '+ 노란우산 (월 20만)',       desc: '연 240만원 추가 공제',       inputs: yellow,  result: calculate(yellow) },
-    { key: 'pension', label: '+ 연금저축 (월 50만)',       desc: '연 600만 한도 → 세액공제',  inputs: pension, result: calculate(pension) },
+    { key: 'pension', label: '+ 연금저축 (월 50만)',       desc: `연 ${PENSION_LIMIT_MAN} 한도 → 세액공제`,  inputs: pension, result: calculate(pension) },
     { key: 'both',    label: '+ 노란우산 & 연금저축',       desc: '두 가지 동시 가입',          inputs: both,    result: calculate(both) },
     { key: 'book70',  label: '장부 작성 (실경비 70%)',      desc: '실경비 ≈ 매출의 70%',        inputs: book70,  result: calculate(book70) },
   ]
@@ -444,7 +478,7 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   if (base.yellowUmbrella < 1_000_000) {
     const limit = yellowUmbrellaLimit(result.businessIncome)
     const recommended = Math.min(2_400_000, limit)
-    const saving = Math.floor(recommended * rate * 1.1)
+    const saving = Math.floor(recommended * rate * WITH_LOCAL)
     tips.push({
       title: '노란우산공제 가입',
       desc: `소기업·소상공인 노후 대비 + 연 ${(recommended/10000).toFixed(0)}만원 소득공제 (한도 ${(limit/10000).toFixed(0)}만)`,
@@ -453,14 +487,14 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   }
 
   // 연금저축 (국세 세액공제 × 1.1 = 지방세 포함 총 절세)
-  if (base.pensionSavings < 6_000_000) {
-    const additional = 6_000_000 - base.pensionSavings
+  if (base.pensionSavings < PENSION_SAVINGS_LIMIT) {
+    const additional = PENSION_SAVINGS_LIMIT - base.pensionSavings
     const credit = pensionSavingsCredit(additional, result.businessIncome)
-    const totalSaving = Math.floor(credit * 1.1)
+    const totalSaving = Math.floor(credit * WITH_LOCAL)
     if (totalSaving > 100_000) {
       tips.push({
         title: '연금저축 추가 납입',
-        desc: `한도 600만원까지 ${(result.businessIncome <= 45_000_000 ? '16.5%' : '13.2%')} 세액공제 (소득공제와 별개)`,
+        desc: `한도 ${PENSION_LIMIT_MAN}원까지 ${pensionCreditPct(result.businessIncome)} 세액공제 (소득공제와 별개)`,
         estimatedSaving: totalSaving,
       })
     }
@@ -479,8 +513,8 @@ export function recommendSavings(result: CalcResult, base: CalcInputs): SavingTi
   if (base.dependents === 0 && !base.spouseExempt && result.taxableBase > 30_000_000) {
     tips.push({
       title: '인적공제 누락 점검',
-      desc: '배우자(연 100만 이하 소득)·부모(만 60세+)·자녀 등록 시 1명당 150만 공제',
-      estimatedSaving: Math.floor(1_500_000 * rate * 1.1),
+      desc: `배우자(연 ${DEPENDENT_INCOME_LIMIT_MAN} 이하 소득)·부모(만 ${DEPENDENT_PARENT_MIN_AGE}세+)·자녀 등록 시 1명당 ${PERSONAL_DEDUCTION_MAN} 공제`,
+      estimatedSaving: Math.floor(PERSONAL_DEDUCTION * rate * WITH_LOCAL),
     })
   }
 
