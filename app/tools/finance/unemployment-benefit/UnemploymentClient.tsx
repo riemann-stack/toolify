@@ -17,8 +17,12 @@ import {
   UI_BASE_YEAR,
   UI_CAP_CONFIRMED_THROUGH,
   UI_DAILY_WORK_HOURS,
+  UI_ELIGIBILITY,
   UI_FIRST_YEAR,
   UI_LAST_YEAR,
+  UI_MIN_WORK_HOURS,
+  UI_RECEIPT,
+  UI_SENIOR_AGE,
   uiDailyFloor,
   uiMinWageYearFor,
   uiPriorThreeMonthDays,
@@ -27,6 +31,8 @@ import {
   type AgeGroup,
 } from '@/lib/krUnemployment'
 import { minHourlyWageFor } from '@/lib/krInsuranceRates'
+import { AVG_WAGE_MONTHS } from '@/lib/krLabor'
+import { UI_BENEFIT_PCT, UI_FLOOR_PCT, UI_REFORM_LABEL } from './unemploymentUtils'
 import { todayStr } from '@/lib/date'
 import ResultBand from '@/components/ResultBand'
 
@@ -44,18 +50,12 @@ const BRACKET_REP_MONTHS: Record<CoverageBracket, number> = {
   y10plus: 120,
 }
 
-/* 가입기간 구간 라벨 (표 헤더용 — 짧은 형태) */
-const BRACKET_SHORT: Record<CoverageBracket, string> = {
-  lt1: '1년 미만',
-  y1to3: '1~3년',
-  y3to5: '3~5년',
-  y5to10: '5~10년',
-  y10plus: '10년+',
-}
+/* 가입기간 구간 라벨 (표 헤더용 — 짧은 형태, lib COVERAGE_BRACKETS) */
+const BRACKET_SHORT = Object.fromEntries(COVERAGE_BRACKETS.map((b) => [b.id, b.short])) as Record<CoverageBracket, string>
 
 const AGE_GROUP_LABEL: Record<AgeGroup, string> = {
-  under50: '50세 미만',
-  '50plus': '50세 이상·장애인',
+  under50: `${UI_SENIOR_AGE}세 미만`,
+  '50plus': `${UI_SENIOR_AGE}세 이상·장애인`,
 }
 
 /* 콤마 천단위 — 입력 중 표시용 */
@@ -93,8 +93,8 @@ function useAsOfDate(buildDate: string): string {
 
 const BRACKET_IDS = COVERAGE_BRACKETS.map((b) => b.id)
 const AGE_GROUPS: AgeGroup[] = ['under50', '50plus']
-/* 이직 전 1일 소정근로시간 선택지 (8 → 1) — 하한액이 이 시간에 비례 */
-const WORK_HOUR_OPTIONS = [8, 7, 6, 5, 4, 3, 2, 1]
+/* 이직 전 1일 소정근로시간 선택지 (8 → 1) — 하한액이 이 시간에 비례(lib normWorkHours 범위) */
+const WORK_HOUR_OPTIONS = Array.from({ length: UI_DAILY_WORK_HOURS - UI_MIN_WORK_HOURS + 1 }, (_, i) => UI_DAILY_WORK_HOURS - i)
 
 export default function UnemploymentClient({ buildDate }: { buildDate?: string }) {
   const asOf = useAsOfDate(buildDate ?? `${UI_BASE_YEAR}-01-01`)
@@ -264,7 +264,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           />
           <span className={s.checkLabel}>
             장애인입니다
-            <span className={s.checkDesc}>만 50세 미만이어도 50세 이상 소정급여일수 표 적용</span>
+            <span className={s.checkDesc}>만 {UI_SENIOR_AGE}세 미만이어도 {UI_SENIOR_AGE}세 이상 소정급여일수 표 적용</span>
           </span>
         </label>
         <div className={s.field} style={{ marginTop: 12 }}>
@@ -282,7 +282,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
             ))}
           </select>
           <p className={s.helpText}>
-            하한 = 이직일 당시 최저시급({wageYear}년 {won(minHourlyWageFor(wageYear))}원) × 소정근로시간 × 80%
+            하한 = 이직일 당시 최저시급({wageYear}년 {won(minHourlyWageFor(wageYear))}원) × 소정근로시간 × {UI_FLOOR_PCT}%
           </p>
         </div>
         <div className={s.field} style={{ marginTop: 12 }}>
@@ -295,11 +295,11 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
             onChange={(e) => setLeaveDate(e.target.value)}
           />
           <p className={s.helpText}>
-            상·하한은 이직 연도 기준 — {leaveDate ? '입력한 날짜' : `비우면 오늘(${asOf})`} → <strong>{sepYear}년 이직자</strong> · 직전 3개월 <strong>{totalDays}일</strong>{leaveDate ? '(달력 총일수)' : '(가정)'}
+            상·하한은 이직 연도 기준 — {leaveDate ? '입력한 날짜' : `비우면 오늘(${asOf})`} → <strong>{sepYear}년 이직자</strong> · 직전 {AVG_WAGE_MONTHS}개월 <strong>{totalDays}일</strong>{leaveDate ? '(달력 총일수)' : '(가정)'}
           </p>
           {sepYear < UI_FIRST_YEAR && (
             <p className={s.helpText} style={{ color: 'var(--warning)' }}>
-              {UI_FIRST_YEAR}년 이전 이직은 상·하한 표 범위 밖이라 {UI_FIRST_YEAR}년 최저시급으로 계산했습니다. 수급기간(이직 다음 날부터 12개월)도 지났을 수 있으니 고용센터에 확인하세요.
+              {UI_FIRST_YEAR}년 이전 이직은 상·하한 표 범위 밖이라 {UI_FIRST_YEAR}년 최저시급으로 계산했습니다. 수급기간(이직 다음 날부터 {UI_RECEIPT.months}개월)도 지났을 수 있으니 고용센터에 확인하세요.
             </p>
           )}
           {sepYear > UI_LAST_YEAR && (
@@ -349,7 +349,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               onChange={(e) => setMonthly(withCommas(e.target.value))}
               placeholder="3,000,000"
             />
-            <p className={s.helpText}>평균임금일액 = 월급 × 3 ÷ {totalDays}일</p>
+            <p className={s.helpText}>평균임금일액 = 월급 × {AVG_WAGE_MONTHS} ÷ {totalDays}일</p>
           </div>
         ) : (
           <div style={{ marginTop: 14 }}>
@@ -375,7 +375,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
                 </div>
               ))}
             </div>
-            <p className={s.helpText}>평균임금일액 = 3개월 합 ÷ {totalDays}일</p>
+            <p className={s.helpText}>평균임금일액 = {AVG_WAGE_MONTHS}개월 합 ÷ {totalDays}일</p>
           </div>
         )}
 
@@ -490,7 +490,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
                     </td>
                   </tr>
                   <tr>
-                    <td>× 60% (구직급여율)</td>
+                    <td>× {UI_BENEFIT_PCT}% (구직급여율)</td>
                     <td className={s.cellMono}>{won(result.rawDaily)}원</td>
                   </tr>
                   <tr>
@@ -509,17 +509,17 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               )}
               {result.capped === 'lower' && (
                 <>
-                  기초일액의 60%({won(result.rawDaily)}원)가 <strong>하한액 {won(dailyFloor)}원</strong>(1일 {result.workHours}시간 기준){result.rawDaily === dailyFloor ? '과 같아' : '보다 낮아'} 하한액으로 지급됩니다.
+                  기초일액의 {UI_BENEFIT_PCT}%({won(result.rawDaily)}원)가 <strong>하한액 {won(dailyFloor)}원</strong>(1일 {result.workHours}시간 기준){result.rawDaily === dailyFloor ? '과 같아' : '보다 낮아'} 하한액으로 지급됩니다.
                 </>
               )}
               {result.capped === 'upper' && (
                 <>
-                  기초일액의 60%({won(result.rawDaily)}원)가 <strong>상한액 {won(result.dailyCap)}원</strong> 이상이라 상한액으로 지급됩니다.
+                  기초일액의 {UI_BENEFIT_PCT}%({won(result.rawDaily)}원)가 <strong>상한액 {won(result.dailyCap)}원</strong> 이상이라 상한액으로 지급됩니다.
                 </>
               )}
               {result.capped === 'none' && (
                 <>
-                  ✓ 기초일액의 60%({won(result.rawDaily)}원)가 상한 {won(result.dailyCap)}원·하한 {won(dailyFloor)}원 사이라 그대로 지급됩니다.
+                  ✓ 기초일액의 {UI_BENEFIT_PCT}%({won(result.rawDaily)}원)가 상한 {won(result.dailyCap)}원·하한 {won(dailyFloor)}원 사이라 그대로 지급됩니다.
                 </>
               )}
               {result.floorOverCap ? (
@@ -530,7 +530,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               ) : result.workHours === UI_DAILY_WORK_HOURS && (
                 <>
                   <br />
-                  {result.year}년 이직자 상한({won(result.dailyCap)}원)과 8시간 기준 하한({won(dailyFloor)}원)의 폭이 {won(result.dailyCap - dailyFloor)}원으로 매우 좁아, 많은 경우 상한 또는 하한에서 금액이 결정됩니다.
+                  {result.year}년 이직자 상한({won(result.dailyCap)}원)과 {UI_DAILY_WORK_HOURS}시간 기준 하한({won(dailyFloor)}원)의 폭이 {won(result.dailyCap - dailyFloor)}원으로 매우 좁아, 많은 경우 상한 또는 하한에서 금액이 결정됩니다.
                 </>
               )}
               {/* 상한 미고시 연도 안내 — 1일 근로시간·하한 역전 여부와 무관하게 항상 */}
@@ -545,15 +545,15 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
 
           {/* 수급기간 안내 */}
           <div className={s.warnCard}>
-            <strong>수급기간 12개월 제한</strong>
+            <strong>수급기간 {UI_RECEIPT.months}개월 제한</strong>
             <p>
-              구직급여는 <strong>이직일 다음 날부터 12개월 이내</strong>에만 받을 수 있습니다. 이 기간을 넘기면 소정급여일수({result.benefitDays}일)가 남아 있어도 지급이 종료됩니다. 퇴사 후 지체 없이 고용24(work24.go.kr) 구직등록과 수급자격 신청을 하세요.
+              구직급여는 <strong>이직일 다음 날부터 {UI_RECEIPT.months}개월 이내</strong>에만 받을 수 있습니다. 이 기간을 넘기면 소정급여일수({result.benefitDays}일)가 남아 있어도 지급이 종료됩니다. 퇴사 후 지체 없이 고용24(work24.go.kr) 구직등록과 수급자격 신청을 하세요.
             </p>
           </div>
 
           {/* 소정급여일수 전체 표 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>소정급여일수 표 (2019.10. 이후 이직자)</span>
+            <span className={s.cardLabel}>소정급여일수 표 ({UI_REFORM_LABEL} 이후 이직자)</span>
             <div className={s.tableScroll}>
               <table className={s.daysTable}>
                 <thead>
@@ -582,13 +582,13 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
               </table>
             </div>
             <p className={s.helpText}>
-              강조된 칸이 입력하신 <strong>{AGE_GROUP_LABEL[currentAgeGroup]} · {bracketLabel}</strong> 기준 소정급여일수({result.benefitDays}일)입니다. 가입기간이 길수록, 50세 이상·장애인일수록 일수가 늘어납니다.
+              강조된 칸이 입력하신 <strong>{AGE_GROUP_LABEL[currentAgeGroup]} · {bracketLabel}</strong> 기준 소정급여일수({result.benefitDays}일)입니다. 가입기간이 길수록, {UI_SENIOR_AGE}세 이상·장애인일수록 일수가 늘어납니다.
             </p>
           </div>
         </>
       ) : (
         <div className={s.card} style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 15, padding: '32px 20px' }}>
-          월급(또는 3개월 급여)을 입력하면 1일 구직급여액과 총 예상 수급액이 계산됩니다.
+          월급(또는 {AVG_WAGE_MONTHS}개월 급여)을 입력하면 1일 구직급여액과 총 예상 수급액이 계산됩니다.
         </div>
       )}
 
@@ -611,7 +611,7 @@ export default function UnemploymentClient({ buildDate }: { buildDate?: string }
           <div className={s.noteCard} style={{ marginTop: 10 }}>
             <strong>수급자격 판정은 별도</strong>
             <p>
-              본 계산기는 금액만 추정합니다. 실제 수급 가능 여부는 이직 사유·피보험 단위기간(이직 전 18개월 중 180일) 등을 고용센터가 심사해 결정합니다.
+              본 계산기는 금액만 추정합니다. 실제 수급 가능 여부는 이직 사유·피보험 단위기간(이직 전 {UI_ELIGIBILITY.baseMonths}개월 중 {UI_ELIGIBILITY.minInsuredDays}일) 등을 고용센터가 심사해 결정합니다.
             </p>
           </div>
         )}
