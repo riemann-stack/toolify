@@ -3,7 +3,16 @@ import AuctionClient from './AuctionClient'
 import {
   acquisitionTaxBreakdown, calcAcquisitionTax, calcLegalFee, calcStampTax, calcHousingBond, calcLoan,
   recommendLtv, recommendStressRate, mortgageCapMan, MANUAL_ITEMS, type OwnerType, type Region,
+  ACQ_PCT, STAMP_TAX_BRACKETS_MAN, DSR_LIMIT_PCT, MORTGAGE_CAP_TEXT, MORTGAGE_CAPS_SHORT,
+  LTV_NON_REGULATED, LTV_NON_REGULATED_MULTI, LTV_REGULATED_NO_HOME, LTV_REGULATED_HAS_HOME, LTV_REGULATED_FIRST_TIME,
+  STRESS_RATE_REGULATED, STRESS_RATE_DEFAULT,
 } from './auctionUtils'
+import {
+  calcHouseAcquisitionTax, HOUSE_STANDARD_BRACKETS as B, HOUSE_SURCHARGE_PCT as SP, NATIONAL_HOUSING_AREA_M2 as A85,
+  LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, LOW_VALUE_HOUSE_NON_CAPITAL_FROM, ACQ_FILING_DEADLINE,
+} from '@/lib/krAcquisitionTax'
+import { COMP_GENERAL_BANDS, COMP_HEAVY_BANDS, COMP_CORP_RATES } from '@/lib/krPropertyTax'
+import { CORP_HOUSE_TRANSFER_SURCHARGE_RATE } from '@/lib/krCapitalGainsTax'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from '@/components/ToolSection'
 import Faq from '@/components/Faq'
@@ -41,6 +50,21 @@ const man = (v: number) => {
   return rest === 0 ? `${eok}억원` : `${eok}억 ${rest.toLocaleString('ko-KR')}만원`
 }
 const pct = (v: number, d = 1) => `${v.toLocaleString('ko-KR', { maximumFractionDigits: d })}%`
+
+/* 문구 속 법정 숫자 — 손으로 치지 않고 lib 값으로 (취득세: 지방세법 §11①8호·§13의2·§151①1호·농특세법 §5, 시행령 §28의2) */
+/** 원 → '6억' */
+const eokW = (won: number) => `${won / 100_000_000}억`
+/** 'YYYY-MM-DD' → '2025.1.2' */
+const dotYmd = (s: string) => { const [y, m, d] = s.split('-').map(Number); return `${y}.${m}.${d}` }
+/* 표준세율 구간(6억 이하 1주택)과 중과(8%·12%)의 지방교육세·농어촌특별세율 — 85㎡ 초과로 뽑아 농특세까지 본다 */
+const STD_SAMPLE = calcHouseAcquisitionTax({ price: B.low, homeCount: 1, adjusted: false, over85: true })
+const SUR8_SAMPLE = calcHouseAcquisitionTax({ price: B.low, homeCount: 2, adjusted: true, over85: true })
+const SUR12_SAMPLE = calcHouseAcquisitionTax({ price: B.low, homeCount: 3, adjusted: true, over85: true })
+/** 표준세율 지방교육세 = 취득세율의 몇 % (10) */
+const EDU_SHARE = Math.round((STD_SAMPLE.educationRate / STD_SAMPLE.acquisitionRate) * 100)
+const ruralPct = (r: { ruralRate: number }) => `${r.ruralRate.toFixed(1)}%`
+/** '0.5' · '5.0' — 종부세 세율(소수) → % 숫자 */
+const compPct = (r: number, d = 0) => (Math.round(r * 1000) / 10).toFixed(d)
 
 /** 경매 특화·기타 수동 항목 기본값 합계 (명도 200 + 체납 관리비 100 + 공과금 30 + 수리 500 + 중개 0 + 기타 50) */
 const MANUAL_DEFAULT = MANUAL_ITEMS.reduce((s, c) => s + c.defaultMan, 0)
@@ -87,6 +111,9 @@ const EX3_LEGAL = calcLegalFee(P3)
 const EX3_STAMP = calcStampTax(P3)
 const EX3_BOND = calcHousingBond(P3, 'apt')
 const EX3_TOTAL = P3 + EX3.total
+/** 3억 예시가 속한 인지세 구간 — '1억~10억 15만원' */
+const STAMP_EX = STAMP_TAX_BRACKETS_MAN.find((b) => P3 > b.over && P3 <= b.upTo) ?? STAMP_TAX_BRACKETS_MAN[0]
+const STAMP_EX_TEXT = `${STAMP_EX.over / 10_000}억~${STAMP_EX.upTo / 10_000}억 ${STAMP_EX.tax}만원`
 
 /* 대출 예시 — 계산기 '대출·자기자본' 탭 기본값(연 4.5% · 30년 · 연소득 5,000만원 · 기존 대출 0) */
 const LOAN_RATE = 4.5
@@ -112,7 +139,7 @@ const FAQ_LD = [
   },
   {
     q: '취득세는 어떻게 계산되나요?',
-    a: '주택인지, 이번 낙찰로 몇 번째 주택이 되는지(법인 여부), 조정대상지역인지에 따라 다릅니다(지방세법 제11조·제13조의2). 아래는 취득세 + 지방교육세 합계, 전용 85㎡ 이하 기준입니다.<br />• 1주택: 6억 이하 <strong>1.1%</strong>, 6~9억 구간 1.1~3.3%(가액에 따라 0.01%p 단위), 9억 초과 <strong>3.3%</strong><br />• 조정대상지역: 2주택째 <strong>8.4%</strong>, 3주택째 이상 <strong>12.4%</strong><br />• 비조정지역: 2주택째는 1주택과 같은 기본세율, 3주택째 <strong>8.4%</strong>, 4주택째 이상 <strong>12.4%</strong><br />• 법인: <strong>12.4%</strong>(주택 수·지역 무관)<br />• 오피스텔·상가·토지(비주택): <strong>4.6%</strong>(농어촌특별세 포함)<br />85㎡ 초과 주택은 농어촌특별세가 더해집니다. 시가표준액(공시가격) 1억 이하 주택(비수도권은 2025.1.2. 이후 취득분 2억 이하)은 정비구역 안이 아니면 중과에서 빠지며, 계산기에서 체크하면 반영됩니다. 감면·일시적 2주택 해당 여부는 위택스나 세무사에게 확인하세요.',
+    a: `주택인지, 이번 낙찰로 몇 번째 주택이 되는지(법인 여부), 조정대상지역인지에 따라 다릅니다(지방세법 제11조·제13조의2). 아래는 취득세 + 지방교육세 합계, 전용 ${A85}㎡ 이하 기준입니다.<br />• 1주택: ${eokW(B.low)} 이하 <strong>${ACQ_PCT.oneLow}%</strong>, ${B.low / 100_000_000}~${eokW(B.high)} 구간 ${ACQ_PCT.oneLow}~${ACQ_PCT.oneHigh}%(가액에 따라 0.01%p 단위), ${eokW(B.high)} 초과 <strong>${ACQ_PCT.oneHigh}%</strong><br />• 조정대상지역: 2주택째 <strong>${ACQ_PCT.sur8}%</strong>, 3주택째 이상 <strong>${ACQ_PCT.sur12}%</strong><br />• 비조정지역: 2주택째는 1주택과 같은 기본세율, 3주택째 <strong>${ACQ_PCT.sur8}%</strong>, 4주택째 이상 <strong>${ACQ_PCT.sur12}%</strong><br />• 법인: <strong>${ACQ_PCT.sur12}%</strong>(주택 수·지역 무관)<br />• 오피스텔·상가·토지(비주택): <strong>${ACQ_PCT.nonHouse}%</strong>(농어촌특별세 포함)<br />${A85}㎡ 초과 주택은 농어촌특별세가 더해집니다. 시가표준액(공시가격) ${eokW(LV.capital)} 이하 주택(비수도권은 ${dotYmd(LOW_VALUE_HOUSE_NON_CAPITAL_FROM)}. 이후 취득분 ${eokW(LV.nonCapital)} 이하)은 정비구역 안이 아니면 중과에서 빠지며, 계산기에서 체크하면 반영됩니다. 감면·일시적 2주택 해당 여부는 위택스나 세무사에게 확인하세요.`,
   },
   {
     q: '명도비는 얼마나 들까요?',
@@ -136,15 +163,15 @@ const FAQ_LD = [
   },
   {
     q: '경매 LTV는 얼마까지 가능한가요?',
-    a: '경락잔금대출에도 일반 주택담보대출 규제가 그대로 적용됩니다(2025.10.16 시행 10·15 대책 기준).<br />• 비규제지역: <strong>70%</strong>(다주택자·주택임대·매매사업자 60%, 수도권은 6·27 대책 이후 다주택자 추가 구입 주담대 금지)<br />• 규제지역(서울 전역·경기 12곳 등) 무주택자: <strong>40%</strong>(생애최초 70%)<br />• 규제지역 유주택자의 추가 주택 구입: 원칙적으로 <strong>0%</strong>(처분조건부 1주택은 40%)<br />• 수도권·규제지역 주담대 금액 상한: 담보가 15억 이하 6억, 15~25억 4억, 25억 초과 2억<br />여기에 <strong>DSR 40%</strong>(연소득 대비 연 원리금, 스트레스 금리 가산) 한도가 함께 적용돼 가장 작은 값이 한도가 됩니다. 규제는 자주 바뀌니 입찰 전 은행·금융위원회 최신 기준을 확인하세요.',
+    a: `경락잔금대출에도 일반 주택담보대출 규제가 그대로 적용됩니다(2025.10.16 시행 10·15 대책 기준).<br />• 비규제지역: <strong>${LTV_NON_REGULATED}%</strong>(다주택자·주택임대·매매사업자 ${LTV_NON_REGULATED_MULTI}%, 수도권은 6·27 대책 이후 다주택자 추가 구입 주담대 금지)<br />• 규제지역(서울 전역·경기 12곳 등) 무주택자: <strong>${LTV_REGULATED_NO_HOME}%</strong>(생애최초 ${LTV_REGULATED_FIRST_TIME}%)<br />• 규제지역 유주택자의 추가 주택 구입: 원칙적으로 <strong>${LTV_REGULATED_HAS_HOME}%</strong>(처분조건부 1주택은 ${LTV_REGULATED_NO_HOME}%)<br />• 수도권·규제지역 주담대 금액 상한: ${MORTGAGE_CAP_TEXT}<br />여기에 <strong>DSR ${DSR_LIMIT_PCT}%</strong>(연소득 대비 연 원리금, 스트레스 금리 가산) 한도가 함께 적용돼 가장 작은 값이 한도가 됩니다. 규제는 자주 바뀌니 입찰 전 은행·금융위원회 최신 기준을 확인하세요.`,
   },
   {
     q: '1주택과 다주택은 취득세 차이가 얼마나 나나요?',
-    a: `5억 아파트(전용 85㎡ 이하) 기준으로 무주택자가 1주택이 되면 취득세·지방교육세 합계 <strong>${man(calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}(1.1%)</strong>, 조정대상지역 3주택째·비조정 4주택째 이상·법인이면 <strong>${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted'))}(12.4%)</strong>입니다. 차액은 약 ${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') - calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}으로 11배가 넘습니다. 다주택자라면 이 차이만으로 입찰가를 크게 낮춰야 하니, 계산기의 시나리오 비교 탭에서 본인 낙찰가로 확인하세요.`,
+    a: `5억 아파트(전용 85㎡ 이하) 기준으로 무주택자가 1주택이 되면 취득세·지방교육세 합계 <strong>${man(calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'live1', 'normal').totalRate)})</strong>, 조정대상지역 3주택째·비조정 4주택째 이상·법인이면 <strong>${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted'))}(${pct(acquisitionTaxBreakdown(P5, 'apt', 'corp', 'adjusted').totalRate)})</strong>입니다. 차액은 약 ${man(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') - calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}으로 ${Math.floor(calcAcquisitionTax(P5, 'apt', 'corp', 'adjusted') / calcAcquisitionTax(P5, 'apt', 'live1', 'normal'))}배가 넘습니다. 다주택자라면 이 차이만으로 입찰가를 크게 낮춰야 하니, 계산기의 시나리오 비교 탭에서 본인 낙찰가로 확인하세요.`,
   },
   {
     q: '법인 명의로 사면 유리한가요?',
-    a: '주택이라면 2020년 7·10 대책 이후 대부분 불리합니다.<br />• 취득세 <strong>12.4%</strong>(주택 수·지역 무관, 1주택 특례 없음)<br />• 종합부동산세: 기본공제 없이 2주택 이하 <strong>2.7%</strong>·3주택 이상 <strong>5.0%</strong> 단일세율(개인은 누진 0.5~2.7%, 3주택 이상 중과 최대 5.0%)<br />• 주택을 팔 때 법인세에 더해 토지 등 양도소득에 대한 법인세 <strong>20%</strong> 추가 과세<br />• 법인 이익을 개인이 쓰려면 급여·배당으로 다시 과세<br />상가·토지 등 비주택은 셈법이 다르므로 임대업·개발업처럼 목적이 분명할 때 세무사와 함께 검토하세요.',
+    a: `주택이라면 2020년 7·10 대책 이후 대부분 불리합니다.<br />• 취득세 <strong>${ACQ_PCT.sur12}%</strong>(주택 수·지역 무관, 1주택 특례 없음)<br />• 종합부동산세: 기본공제 없이 2주택 이하 <strong>${compPct(COMP_CORP_RATES.upToTwo, 1)}%</strong>·3주택 이상 <strong>${compPct(COMP_CORP_RATES.threePlus, 1)}%</strong> 단일세율(개인은 누진 ${compPct(COMP_GENERAL_BANDS[0].rate, 1)}~${compPct(COMP_GENERAL_BANDS[COMP_GENERAL_BANDS.length - 1].rate, 1)}%, 3주택 이상 중과 최대 ${compPct(COMP_HEAVY_BANDS[COMP_HEAVY_BANDS.length - 1].rate, 1)}%)<br />• 주택을 팔 때 법인세에 더해 토지 등 양도소득에 대한 법인세 <strong>${Math.round(CORP_HOUSE_TRANSFER_SURCHARGE_RATE * 100)}%</strong> 추가 과세<br />• 법인 이익을 개인이 쓰려면 급여·배당으로 다시 과세<br />상가·토지 등 비주택은 셈법이 다르므로 임대업·개발업처럼 목적이 분명할 때 세무사와 함께 검토하세요.`,
   },
   {
     q: '유치권·법정지상권이 있는 물건은 비용이 얼마나 드나요?',
@@ -185,7 +212,7 @@ export default function AuctionPage() {
       {/* 2. 계산 구조 */}
       <h2 className="g-h2">총투자금은 이렇게 계산됩니다</h2>
       <p className="g-p">
-        계산기의 총투자금은 <strong>낙찰가 + 자동 추정 4항목 + 직접 입력 6항목</strong>입니다. 자동 항목 중 취득세는 지방세법 세율표로 정확히 계산하고, 나머지는 어림 공식입니다. 법무비는 낙찰가의 0.2%를 30만~200만원 사이로 맞추고, 인지세는 인지세법의 부동산 소유권 이전 증서 정액(1억~10억 15만원 등)을, 국민주택채권은 사서 바로 팔 때 생기는 할인 손실만 비용으로 봐 낙찰가의 0.5%(비주택 1.2%)로 잡습니다. 실제 채권 매입액은 낙찰가가 아니라 시가표준액과 지역에 따라 정해지므로 이 두 항목은 등기를 맡길 법무사 견적으로 바꿔 넣는 편이 정확합니다.
+        계산기의 총투자금은 <strong>낙찰가 + 자동 추정 4항목 + 직접 입력 6항목</strong>입니다. 자동 항목 중 취득세는 지방세법 세율표로 정확히 계산하고, 나머지는 어림 공식입니다. 법무비는 낙찰가의 0.2%를 30만~200만원 사이로 맞추고, 인지세는 인지세법의 부동산 소유권 이전 증서 정액({STAMP_EX_TEXT} 등)을, 국민주택채권은 사서 바로 팔 때 생기는 할인 손실만 비용으로 봐 낙찰가의 0.5%(비주택 1.2%)로 잡습니다. 실제 채권 매입액은 낙찰가가 아니라 시가표준액과 지역에 따라 정해지므로 이 두 항목은 등기를 맡길 법무사 견적으로 바꿔 넣는 편이 정확합니다.
       </p>
       <p className="g-p">
         계산기 첫 화면과 같은 조건(3억 아파트, 무주택자가 1주택 취득, 비규제지역)으로 풀어 보면 취득세 {man(calcAcquisitionTax(P3, 'apt', 'live1', 'normal'))}, 법무비 {man(EX3_LEGAL)}, 인지세 {man(EX3_STAMP)}, 채권 손실 {man(EX3_BOND)}에 직접 입력 항목 기본값 {man(MANUAL_DEFAULT)}을 더해 부대비용 {man(EX3.total)}, 총투자금 {man(EX3_TOTAL)}이 나옵니다. 낙찰가 대비 {pct(EX3.ratio)}입니다. 같은 3억이라도 조정대상지역에서 2주택째가 되면 취득세만 {man(calcAcquisitionTax(P3, 'apt', 'own1', 'adjusted'))}으로 뛰어, 부대비용이 {man(extraCost(P3, 'own1', 'adjusted').total)}이 됩니다.
@@ -211,8 +238,8 @@ export default function AuctionPage() {
             </thead>
             <tbody>
               {[
-                ['취득세 (지방교육세 포함)',       '낙찰가 × 1.1~12.4% (비주택 4.6%)',   '필수 / 자동'],
-                ['인지세',                         '구간별 정액 (1억~10억 15만원)',       '과세 여부 확인 / 자동'],
+                ['취득세 (지방교육세 포함)',       `낙찰가 × ${ACQ_PCT.oneLow}~${ACQ_PCT.sur12}% (비주택 ${ACQ_PCT.nonHouse}%)`,   '필수 / 자동'],
+                ['인지세',                         `구간별 정액 (${STAMP_EX_TEXT})`,       '과세 여부 확인 / 자동'],
                 ['국민주택채권 즉시 매도 손실',    '낙찰가 × 0.5% (비주택 1.2%)',        '필수 / 자동 (어림)'],
                 ['법무비 (등기 위임)',             '낙찰가 × 0.2%, 30~200만원',          '선택 (셀프 시 0)'],
                 ['명도비 (이사비·강제집행)',       `기본 ${MANUAL_DEFAULT_OF('eviction')}만원`, '경매 특화 / 입력'],
@@ -241,7 +268,7 @@ export default function AuctionPage() {
       {/* 4. 취득세 표 */}
       <h2 className="g-h2">취득세 — 낙찰가·명의·지역별 세액표</h2>
       <p className="g-p">
-        취득세는 <strong>이번 낙찰로 몇 번째 주택이 되는지</strong>와 <strong>조정대상지역인지</strong>가 가장 큰 변수입니다. 1주택 세율은 6억 이하 1%, 9억 초과 3%이고 그 사이는 가액에 비례해 올라가며, 지방교육세가 취득세율의 10%만큼 붙습니다. 중과(8%·12%)에는 지방교육세 0.4%가 더해집니다. 아래 표는 계산기와 같은 함수로 뽑은 취득세 + 지방교육세 합계입니다(전용 85㎡ 이하 아파트).
+        취득세는 <strong>이번 낙찰로 몇 번째 주택이 되는지</strong>와 <strong>조정대상지역인지</strong>가 가장 큰 변수입니다. 1주택 세율은 {eokW(B.low)} 이하 {B.lowPct}%, {eokW(B.high)} 초과 {B.highPct}%이고 그 사이는 가액에 비례해 올라가며, 지방교육세가 취득세율의 {EDU_SHARE}%만큼 붙습니다. 중과({SP.two}%·{SP.threePlus}%)에는 지방교육세 {SUR8_SAMPLE.educationRate}%가 더해집니다. 아래 표는 계산기와 같은 함수로 뽑은 취득세 + 지방교육세 합계입니다(전용 {A85}㎡ 이하 아파트).
       </p>
       <div className="tableScroll">
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 720 }}>
@@ -265,12 +292,12 @@ export default function AuctionPage() {
           </tbody>
         </table>
       </div>
-      <p className="g-note">지방세법 제11조·제13조의2, 지방교육세 제151조 기준. 85㎡ 초과 주택은 농어촌특별세(표준 0.2%, 8% 중과 0.6%, 12% 중과 1.0%)가 더해집니다.</p>
+      <p className="g-note">지방세법 제11조·제13조의2, 지방교육세 제151조 기준. {A85}㎡ 초과 주택은 농어촌특별세(표준 {ruralPct(STD_SAMPLE)}, {SP.two}% 중과 {ruralPct(SUR8_SAMPLE)}, {SP.threePlus}% 중과 {ruralPct(SUR12_SAMPLE)})가 더해집니다.</p>
       <ul className="g-list" style={{ marginTop: 12 }}>
-        <li><strong>저가주택 중과 제외</strong>: 시가표준액(공시가격) 1억원 이하 주택은 정비구역 안이 아니면 다주택·법인이어도 중과하지 않습니다(지방세법 시행령 제28조의2). 비수도권은 2025.1.2. 이후 취득분부터 2억원 이하로 넓어졌습니다. 계산기에서 체크하면 표준세율로 계산합니다.</li>
+        <li><strong>저가주택 중과 제외</strong>: 시가표준액(공시가격) {eokW(LV.capital)}원 이하 주택은 정비구역 안이 아니면 다주택·법인이어도 중과하지 않습니다(지방세법 시행령 제28조의2). 비수도권은 {dotYmd(LOW_VALUE_HOUSE_NON_CAPITAL_FROM)}. 이후 취득분부터 {eokW(LV.nonCapital)}원 이하로 넓어졌습니다. 계산기에서 체크하면 표준세율로 계산합니다.</li>
         <li><strong>일시적 2주택</strong>: 조정대상지역 2주택째라도 종전 주택을 기한 안에 처분하면 1주택 세율이 적용됩니다. 이 경우 명의를 &lsquo;무주택 → 1주택&rsquo;으로 두고 계산하세요.</li>
         <li><strong>감면</strong>: 생애최초 등 취득세 감면은 계산에 넣지 않았습니다. 요건이 맞으면 위택스에서 따로 신청합니다.</li>
-        <li><strong>신고 기한</strong>: 경매는 매각대금을 완납한 날이 취득일이고, 그날부터 60일 이내에 신고·납부해야 가산세가 붙지 않습니다(지방세법 제20조). 실무에서는 소유권이전등기 촉탁 전에 먼저 냅니다.</li>
+        <li><strong>신고 기한</strong>: 경매는 매각대금을 완납한 날이 취득일이고, 그날부터 {ACQ_FILING_DEADLINE.purchaseDays}일 이내에 신고·납부해야 가산세가 붙지 않습니다(지방세법 제20조). 실무에서는 소유권이전등기 촉탁 전에 먼저 냅니다.</li>
       </ul>
 
       {/* 5. 명의별 총비용 */}
@@ -304,7 +331,7 @@ export default function AuctionPage() {
           </tbody>
         </table>
       </div>
-      <p className="g-note">비조정지역이면 2주택째는 1주택과 같은 세율, 3주택째는 8.4%입니다. 수리비·명도비를 실제 견적으로 바꾸면 비율이 크게 움직입니다.</p>
+      <p className="g-note">비조정지역이면 2주택째는 1주택과 같은 세율, 3주택째는 {ACQ_PCT.sur8}%입니다. 수리비·명도비를 실제 견적으로 바꾸면 비율이 크게 움직입니다.</p>
 
       {/* 6. 낙찰부터 인도까지 */}
       <h2 className="g-h2">낙찰부터 잔금·인도까지 — 돈이 나가는 시점</h2>
@@ -327,7 +354,7 @@ export default function AuctionPage() {
               ['허가결정 확정', '즉시항고가 없으면 결정 고지 후 1주가 지나 확정', '민사집행법 제15조·제129조'],
               ['대금 납부', '대금지급기한: 허가결정 확정일부터 1개월 안 — 미납 시 보증금 몰수·재매각', '민사집행규칙 제78조 · 민사집행법 제137조·제138조'],
               ['소유권 취득', '매각대금을 다 낸 때 (등기 전이라도)', '민사집행법 제135조'],
-              ['취득세 신고·납부', '취득일(대금 완납일)부터 60일 이내', '지방세법 제20조'],
+              ['취득세 신고·납부', `취득일(대금 완납일)부터 ${ACQ_FILING_DEADLINE.purchaseDays}일 이내`, '지방세법 제20조'],
               ['등기', '법원이 소유권이전·말소등기를 촉탁', '민사집행법 제144조'],
               ['인도명령 신청', '대금 납부 후 6개월 이내', '민사집행법 제136조'],
             ].map((row, i) => (
@@ -381,13 +408,13 @@ export default function AuctionPage() {
         <div style={{ background: 'var(--bg3)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
           <p style={{ fontSize: 14, color: 'var(--accent-ink)', fontWeight: 700, margin: '0 0 6px' }}>LTV (담보인정비율)</p>
           <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
-            비규제지역 70%(다주택·법인 60%) / 규제지역 무주택자 40% / 규제지역 유주택자 추가 구입 0% (10·15 대책). 수도권·규제지역은 금액 상한(6억·4억·2억)도 함께 적용.
+            비규제지역 {LTV_NON_REGULATED}%(다주택·법인 {LTV_NON_REGULATED_MULTI}%) / 규제지역 무주택자 {LTV_REGULATED_NO_HOME}% / 규제지역 유주택자 추가 구입 {LTV_REGULATED_HAS_HOME}% (10·15 대책). 수도권·규제지역은 금액 상한({MORTGAGE_CAPS_SHORT})도 함께 적용.
           </p>
         </div>
         <div style={{ background: 'var(--bg3)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
           <p style={{ fontSize: 14, color: 'var(--accent-ink)', fontWeight: 700, margin: '0 0 6px' }}>DSR (총부채원리금상환비율)</p>
           <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.8, margin: 0 }}>
-            연소득 대비 연 원리금 40% 한도. 기존 대출과 신규 대출을 합산하고, 심사 금리에 스트레스 금리(규제지역 3.0%p, 그 외 계산기 기본 1.5%p)를 더합니다.
+            연소득 대비 연 원리금 {DSR_LIMIT_PCT}% 한도. 기존 대출과 신규 대출을 합산하고, 심사 금리에 스트레스 금리(규제지역 {STRESS_RATE_REGULATED.toFixed(1)}%p, 그 외 계산기 기본 {STRESS_RATE_DEFAULT.toFixed(1)}%p)를 더합니다.
           </p>
         </div>
       </div>
