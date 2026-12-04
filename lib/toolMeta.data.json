@@ -3313,7 +3313,7 @@
  "/tools/finance/salary": {
   "slug": "/tools/finance/salary",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준",
   "sources": [
    {
@@ -3551,7 +3551,7 @@
  "/tools/finance/wealth-rank": {
   "slug": "/tools/finance/wealth-rank",
   "reviewed": "2026-12",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "basis": "가계금융복지조사 분포 · 상위 1%·0.5%·0.1% 컷은 NH투자증권 100세시대연구소 분석 · 세계는 UBS 세계 부 보고서",
   "sources": [
    {
