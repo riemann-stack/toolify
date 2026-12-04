@@ -10,7 +10,7 @@ import {
   calcEqualPayment, calcEqualPrincipal, calcInterestOnly,
   simulatePrepayment, simulateRefinance,
   simulateRateChanges, calcAffordableLoan, calcDSR,
-  won, formatEok, parseAmount,
+  won, formatEok, parseAmount, DSR_LIMIT_PCT, PREPAY_FEE_YEARS,
 } from './loanUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
@@ -239,7 +239,7 @@ export default function LoanClient() {
   const usesCommon = tab === 'main' || tab === 'prepay' || tab === 'rate' || tab === 'compare'
 
   /* DSR 알림 — DSR 40% 초과 시 강한 경고 */
-  const dsrWarning = dsrResult && dsrResult.dsr > 40
+  const dsrWarning = dsrResult && dsrResult.dsr > DSR_LIMIT_PCT
 
   /* ─────────────────── 렌더 ─────────────────── */
   return (
@@ -537,12 +537,12 @@ export default function LoanClient() {
 
           {/* 탭 설명 — 결과 뒤로(휴대폰에서 결과까지 덜 내리게) */}
           <div className={styles.disclaimer}>
-            <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 3년 동안 남은 기간에 비례해 줄어드는 방식(3년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
+            <strong>중도상환 시뮬</strong> — 잔여 원금을 일부 갚으면 총 이자를 줄일 수 있습니다. 중도상환수수료와 비교해 순절감액을 계산하세요. 수수료는 대출 후 {PREPAY_FEE_YEARS}년 동안 남은 기간에 비례해 줄어드는 방식({PREPAY_FEE_YEARS}년 경과 시 면제)으로 계산합니다. <strong>※ 원리금균등 상환 기준</strong>입니다.
           </div>
 
           {prepayResult && (
             <div className={styles.warnBox}>
-              <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 3년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
+              <strong>중도상환수수료는 은행·상품마다 다릅니다.</strong> 2025년 1월 13일 이후 신규 약정은 실비용 기준으로 낮아져 주담대 0.6% 안팎, 신용대출 0.1% 안팎이고, 그 이전 약정은 주담대 1.2~1.5% 수준이 많습니다. 보통 대출 후 {PREPAY_FEE_YEARS}년이 지나면 면제되고 정책 대출은 면제되거나 매우 낮습니다. 정확한 수수료는 본인 대출 약정서를 확인하세요.
             </div>
           )}
         </>
@@ -801,7 +801,7 @@ export default function LoanClient() {
 
           {dsrWarning && (
             <div className={styles.warnBox}>
-              <strong>DSR 40% 초과</strong> — 은행권 DSR 한도를 초과합니다. 실제 대출 한도가 크게 제한될 수 있으며, 다중 채무 위험도 있습니다.
+              <strong>DSR {DSR_LIMIT_PCT}% 초과</strong> — 은행권 DSR 한도를 초과합니다. 실제 대출 한도가 크게 제한될 수 있으며, 다중 채무 위험도 있습니다.
               <br />채무 부담이 큰 경우 — <strong>한국 신용회복위원회 1397</strong> · <strong>한국 금융감독원 1332</strong> 상담 권장.
             </div>
           )}
@@ -829,7 +829,7 @@ export default function LoanClient() {
           )}
 
           <div className={styles.warnBox}>
-            <strong>실제 대출 한도는 신용·소득·LTV·DSR에 따라 결정</strong>됩니다. 본 도구는 단순 계산이며 다음 요소가 추가로 영향 — 신용점수 / LTV(담보 인정 비율) / DSR(은행권 40% 한도) / 소득 인정 방식 / 기존 대출 보유 여부.
+            <strong>실제 대출 한도는 신용·소득·LTV·DSR에 따라 결정</strong>됩니다. 본 도구는 단순 계산이며 다음 요소가 추가로 영향 — 신용점수 / LTV(담보 인정 비율) / DSR(은행권 {DSR_LIMIT_PCT}% 한도) / 소득 인정 방식 / 기존 대출 보유 여부.
           </div>
         </>
       )}
