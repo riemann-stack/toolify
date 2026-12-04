@@ -140,6 +140,15 @@ export const ELDERLY_ONE_HOUSE_RELIEF = {
 /** 조정대상지역 다주택 중과 — §104⑦: 기본세율 + 20%p(1세대 2주택)·+30%p(3주택 이상) */
 export const MULTI_HOUSE_SURCHARGE = { two: 0.2, threePlus: 0.3 } as const
 
+/** 다주택 중과 한시 배제(유예) — 시행령 §167의3①12호의2(보유 2년 이상 주택, 2026-12 확인).
+ *  from: 부칙 <대통령령 제32654호, 2022.5.31> §4 — 2022.5.10 이후 양도분부터. until: 가목 '2026년 5월 9일까지 양도'.
+ *  경과조치(다목): until까지 매매계약·계약금을 받았으면 계약일부터 4개월(나목4) 표의 서울 21개 구·경기 일부는 6개월) 안 양도분도 배제 */
+export const MULTI_HOUSE_SURCHARGE_SUSPENSION = {
+  from: '2022-05-10',
+  until: '2026-05-09',
+  contractGraceMonths: { general: 4, listed: 6 },
+} as const
+
 /** 다주택 중과 한시 완화 — §104⑦ 단서 신설: 보유 2년 이상 주택을 아래 해에 양도하면 가산 세율을 낮춘다.
  *  중과세율이 적용된 2026년 양도분도 2027.1.1 이후 예정·확정신고하면 2027년 값(보유 2년 이상) */
 export const MULTI_HOUSE_SURCHARGE_RELIEF = {
