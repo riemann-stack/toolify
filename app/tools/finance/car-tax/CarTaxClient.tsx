@@ -9,8 +9,11 @@ import {
   TAX_TABLE_NON_BUSINESS, TRANSFER_NOTE, SAVING_TIPS,
   EXEMPTION_KEYS, CAR_TYPES, FUEL_TYPES, TAX_BASE_YEAR, LIGHT_TAX_CAP,
   bondRateFor, carAgeFromYears, annualTaxAgeDiscount, dieselEnvFeeApplies, ACQUISITION_TAX_RATES,
+  EV_TAX_CAP, EV_ANNUAL_TAX, EDU_TAX_RATE, BOND_DISCOUNT_RATE,
+  pctText, PREPAY_PCT, PREPAY_INTEREST_PCT, EDU_TAX_PCT, AGE_DISCOUNT_STEPS, ENV_FEE_FREE_FROM_YEAR,
   type CarType, type FuelType, type RegionId, type Exemption,
 } from './carTaxData'
+import { carTaxPerCc, LIGHT_CAR_CC_UNDER } from '@/lib/krVehicleTax'
 import ResultBand from '@/components/ResultBand'
 
 const STORAGE_KEY = 'youtil_car_tax_v1' // 규칙 외 키지만 개명 금지(저장값 유실)
@@ -68,7 +71,7 @@ export default function CarTaxClient() {
     if (carType === 'hybrid' && fuelType !== 'hybrid') {
       setFuelType('hybrid')
     }
-    if (carType === 'light' && cc > 1000) setCc(998)
+    if (carType === 'light' && cc > LIGHT_CAR_CC_UNDER) setCc(998)
     // 전기·수소에서 다른 차종으로 돌아오면(또는 저장값이 모순이면) 연료·배기량 복원 — 0cc·전기로 남아 자동차세 0원이 되던 문제
     if (carType !== 'ev' && fuelType === 'electric') {
       setFuelType(carType === 'hybrid' ? 'hybrid' : 'gasoline')
@@ -282,7 +285,7 @@ export default function CarTaxClient() {
           <div className={s.toggleRow}>
             <label className={s.toggleLabel}>
               <input type="checkbox" checked={prepay} onChange={e => setPrepay(e.target.checked)} />
-              <span>자동차세 1월 연납 할인 적용 (약 4.6% ↓)</span>
+              <span>자동차세 1월 연납 할인 적용 (약 {PREPAY_PCT} ↓)</span>
             </label>
           </div>
 
@@ -329,7 +332,7 @@ export default function CarTaxClient() {
               <strong>취득세</strong>
               <span className={s.taxSub}>
                 {(ACQUISITION_TAX_RATES[carType] * 100).toFixed(0)}%
-                {carType === 'ev' && ' (140만원 한도 면제)'}
+                {carType === 'ev' && ` (${EV_TAX_CAP / 10_000}만원 한도 면제)`}
                 {carType === 'light' && ` (${LIGHT_TAX_CAP / 10_000}만원 한도 면제)`}
                 {exemption !== 'none' && ' (감면 자격 · 중복 시 큰 감면 하나만)'}
               </span>
@@ -341,8 +344,8 @@ export default function CarTaxClient() {
               <strong>공채 매입 실비</strong>
               <span className={s.taxSub}>
                 {bondRate === 0
-                  ? (carType === 'light' ? '경차 — 공채 매입 면제' : '1,000cc 미만 — 공채 매입 면제')
-                  : `${REGIONS.find(r => r.id === regionId)?.name} ${(bondRate * 100).toFixed(0)}% 매입 후 즉시 매도 (할인율 12%)${carType === 'ev' || carType === 'hybrid' ? ' · 친환경차 채권 감면 미반영' : ''}`}
+                  ? (carType === 'light' ? '경차 — 공채 매입 면제' : `${LIGHT_CAR_CC_UNDER.toLocaleString('ko-KR')}cc 미만 — 공채 매입 면제`)
+                  : `${REGIONS.find(r => r.id === regionId)?.name} ${(bondRate * 100).toFixed(0)}% 매입 후 즉시 매도 (할인율 ${pctText(BOND_DISCOUNT_RATE)})${carType === 'ev' || carType === 'hybrid' ? ' · 친환경차 채권 감면 미반영' : ''}`}
               </span>
             </div>
             <span className={s.taxVal}>{fmt(result.bondCost)}원</span>
@@ -371,11 +374,11 @@ export default function CarTaxClient() {
               <span className={s.taxSub}>
                 {exemption === 'disabled' || exemption === 'merit'
                   ? '장애인·상이 국가유공자 — 자동차세 면제'
-                  : carType === 'ev' ? '전기차 정액 10만원 (본세)'
-                  : carType === 'business' ? `${cc}cc × ${cc > 2500 ? '24' : cc > 1600 ? '19' : '18'}원/cc (영업용)`
-                  : `${cc}cc × ${cc > 1600 ? '200' : cc > 1000 ? '140' : '80'}원/cc`}
+                  : carType === 'ev' ? `전기차 정액 ${EV_ANNUAL_TAX / 10_000}만원 (본세)`
+                  : carType === 'business' ? `${cc}cc × ${carTaxPerCc(cc, true)}원/cc (영업용)`
+                  : `${cc}cc × ${carTaxPerCc(cc, false)}원/cc`}
                 {exemption !== 'disabled' && exemption !== 'merit' && carType !== 'ev' && ageDiscountPct > 0 && ` · 차령 ${carAgeNow}년 ${ageDiscountPct}% 경감`}
-                {exemption !== 'disabled' && exemption !== 'merit' && prepay && ' · 연납 약 4.6% 추가 할인'}
+                {exemption !== 'disabled' && exemption !== 'merit' && prepay && ` · 연납 약 ${PREPAY_PCT} 추가 할인`}
               </span>
             </div>
             <span className={s.taxVal}>{fmt(result.annualCarTax)}원</span>
@@ -383,7 +386,7 @@ export default function CarTaxClient() {
           <li className={s.taxItem}>
             <div>
               <strong>지방교육세</strong>
-              <span className={s.taxSub}>자동차세 × 30%</span>
+              <span className={s.taxSub}>자동차세 × {EDU_TAX_PCT}</span>
             </div>
             <span className={s.taxVal}>{fmt(result.annualEduTax)}원</span>
           </li>
@@ -400,7 +403,7 @@ export default function CarTaxClient() {
             <li className={s.taxItem}>
               <div>
                 <strong>환경개선부담금</strong>
-                <span className={s.taxSub}>2012년 이후 등록 경유차(유로5·6 추정)는 부과 대상이 아닙니다</span>
+                <span className={s.taxSub}>{ENV_FEE_FREE_FROM_YEAR}년 이후 등록 경유차(유로5·6 추정)는 부과 대상이 아닙니다</span>
               </div>
               <span className={s.taxVal}>0원</span>
             </li>
@@ -473,9 +476,9 @@ export default function CarTaxClient() {
               <strong>{t.range}</strong> — {t.perCC}원/cc · {t.example}
             </li>
           ))}
-          <li><strong>전기·수소차</strong> — 본세 100,000원 + 교육세 = 13만원/년 (배기량 무관·차령 경감 없음)</li>
-          <li><strong>차령 경감</strong> — 차령(등록한 해 = 1년) 3년 5% · 4년 10% · … · 12년 이상 50% 최대 (내연기관만)</li>
-          <li><strong>연납 할인</strong> — 1월 일괄 납부 시 약 4.6% 추가 할인 (2026년 공제율 5%)</li>
+          <li><strong>전기·수소차</strong> — 본세 {EV_ANNUAL_TAX.toLocaleString('ko-KR')}원 + 교육세 = {EV_ANNUAL_TAX * (1 + EDU_TAX_RATE) / 10_000}만원/년 (배기량 무관·차령 경감 없음)</li>
+          <li><strong>차령 경감</strong> — 차령(등록한 해 = 1년) {AGE_DISCOUNT_STEPS} 최대 (내연기관만)</li>
+          <li><strong>연납 할인</strong> — 1월 일괄 납부 시 약 {PREPAY_PCT} 추가 할인 ({TAX_BASE_YEAR}년 공제율 {PREPAY_INTEREST_PCT})</li>
         </ul>
       </div>
 
