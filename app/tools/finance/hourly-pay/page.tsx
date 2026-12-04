@@ -12,15 +12,15 @@ import DataFigure from '@/components/DataFigure'
 import Callout from '@/components/Callout'
 import RelatedTools from '@/components/RelatedTools'
 import { INSURANCE_RATES, MONTHLY_WORK_HOURS, minHourlyWageFor, pensionTotalRateFor } from '@/lib/krInsuranceRates'
-import { WAGE_CLAIM_YEARS } from '@/lib/krLabor'
-import { LOCAL_INCOME_TAX_RATIO, SMALL_TAX_EXEMPT_LIMIT } from '@/lib/krFinancialIncomeTax'
+import { HOURS_AVG_WEEKS, LEAVE_MIN_WEEKLY_HOURS, RETIREMENT_PAY, WAGE_CLAIM_YEARS } from '@/lib/krLabor'
+import { LOCAL_INCOME_TAX_RATIO, SMALL_TAX_EXEMPT_LIMIT, TAX_ROUNDING_UNIT } from '@/lib/krFinancialIncomeTax'
 import { todayStr } from '@/lib/date'
 import {
   HOURLY_PAY_REVIEWED, WEEKLY_HOLIDAY_MIN_HOURS, PREMIUM_MIN_WORKERS, WEEK_LEGAL_HOURS, DAY_LEGAL_HOURS,
   PREMIUM_RATES, HOLIDAY_SPLIT_HOURS, NIGHT_WINDOW, OVERTIME_WEEKLY_LIMIT, BREAK_RULES, WEEKS_PER_MONTH,
   INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, MONTHLY60_MIN_WEEKLY_HOURS, businessWithholdingRateFor,
   PROBATION_MIN_WAGE, BREAK_WAIVER_4H, EI_INCOME_BASIS, UNEMP_LONG_TERM_MONTHS, PENSION_SHORT_HOUR_EXCEPTIONS,
-  BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE, pensionExceptionLabel, payMultiplier, insuranceRatesFor, tidy,
+  BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE, PREMIUM_ROUNDING_UNIT, MIN_WAGE_PENALTY, pensionExceptionLabel, payMultiplier, insuranceRatesFor, tidy,
 } from '@/lib/krHourlyPay'
 import {
   calcHourlyPay, evenWeek, holidayTable, minWageTable, won, hrs, pct,
@@ -36,6 +36,7 @@ const BIZ_TAX_PCT = pct(BIZ0)                                      // 3%
 const BIZ_LOCAL_PCT = pct(BIZ0 * LOCAL_INCOME_TAX_RATIO)           // 0.3%
 const BIZ_PCT_Y1 = pct(BIZ1 * (1 + LOCAL_INCOME_TAX_RATIO))       // 2.2% (2027년 지급분)
 const BIZ_CHANGES = BIZ1 !== BIZ0
+const BREAK_4 = BREAK_RULES[BREAK_RULES.length - 1]
 
 export const metadata = buildMetadata({
   path: '/tools/finance/hourly-pay',
@@ -45,7 +46,7 @@ export const metadata = buildMetadata({
   keywords: [
     '주휴수당 계산기', '알바 급여 계산기', '알바 월급 계산', '시급 계산기', `${Y1} 최저시급`, `${Y0} 최저시급`,
     '주휴수당 조건', `주휴수당 ${WEEKLY_HOLIDAY_MIN_HOURS}시간`, '야간수당 계산', '휴일수당 계산', `${PREMIUM_MIN_WORKERS}인 미만 가산수당`,
-    `알바 ${BIZ_PCT}`, ...(BIZ_CHANGES ? [`알바 ${BIZ_PCT_Y1}`] : []), '알바 4대보험', '월 환산 209시간', '휴게시간 4시간 30분',
+    `알바 ${BIZ_PCT}`, ...(BIZ_CHANGES ? [`알바 ${BIZ_PCT_Y1}`] : []), '알바 4대보험', `월 환산 ${MONTHLY_WORK_HOURS}시간`, `휴게시간 ${BREAK_4.minWorkHours}시간 ${BREAK_4.minBreakMinutes}분`,
   ],
 })
 
@@ -91,7 +92,6 @@ const R0 = INSURANCE_RATES[insuranceRatesFor(Y0).year]
 const RY1 = insuranceRatesFor(Y1)
 const LTC_PCT = Math.round((R0.ltc.rateOfSalary / R0.health.total) * 1e4) / 100
 const BREAK_8 = BREAK_RULES.find(b => b.minWorkHours === DAY_LEGAL_HOURS) ?? BREAK_RULES[0]
-const BREAK_4 = BREAK_RULES[BREAK_RULES.length - 1]
 const LOCAL_RATIO_PCT = pct(LOCAL_INCOME_TAX_RATIO)                                     // 10%
 const FOUR_WEEK_SHORT_PCT = Math.round((1 - 4 / WEEKS_PER_MONTH) * 100)                 // '× 4주'의 과소 비율(약 8%)
 const FOUR_WEEK_SHORT_DAYS = hrs((WEEKS_PER_MONTH - 4) * 7)                             // 한 달에 빠지는 일수(약 2.4일)
@@ -101,6 +101,11 @@ const x = (m: number) => `${m}배`
 const dotDate = (d: string): string => d.split('-').map((v, i) => (i === 0 ? v : String(Number(v)))).join('.')
 /** 'YYYY-MM-DD' → 'YYYY년 M월 D일' */
 const korDate = (d: string): string => { const [y, m, dd] = d.split('-').map(Number); return `${y}년 ${m}월 ${dd}일` }
+/** 원 → '2천만원'·'1억원' (벌금 상한 문구용) */
+const bigWon = (won: number): string =>
+  won % 100_000_000 === 0 ? `${won / 100_000_000}억원`
+    : won % 10_000_000 === 0 && won < 100_000_000 ? `${won / 10_000_000}천만원`
+      : `${(won / 10_000).toLocaleString('ko-KR')}만원`
 const PEN_Y0 = pensionTotalRateFor(Y0) / 2                                          // 근로자 요율 % (4.75)
 const PEN_Y1 = pensionTotalRateFor(Y1) / 2                                          // (5)
 const EI_LAST_HOURS_YEAR = EI_INCOME_BASIS.sinceYear - 1                            // 시간 기준 마지막 해
@@ -166,7 +171,7 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
 const FAQ_LD = [
   {
     q: `주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간이 안 되면 주휴수당을 전혀 못 받나요?`,
-    a: `네. 4주 평균 1주 소정근로시간이 ${WEEKLY_HOLIDAY_MIN_HOURS}시간 미만인 근로자에게는 주휴(근로기준법 §55)가 적용되지 않습니다(§18③). ${Y0}년 최저시급으로 주 ${H_BELOW}시간(예: 2일 × ${H_BELOW / 2}시간)을 일하면 주휴수당이 0원이라 월 급여는 <strong>${won(EX14.monthlyGross)}원</strong>이고, 1시간 늘려 주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간이 되면 주휴 ${hrs(EX15.weeklyHolidayHours)}시간이 붙어 <strong>${won(EX15.monthlyGross)}원</strong>이 됩니다. 기준은 그 주에 실제로 일한 시간이 아니라 근로계약으로 정한 소정근로시간(4주 평균)입니다.`,
+    a: `네. ${HOURS_AVG_WEEKS}주 평균 1주 소정근로시간이 ${WEEKLY_HOLIDAY_MIN_HOURS}시간 미만인 근로자에게는 주휴(근로기준법 §55)가 적용되지 않습니다(§18③). ${Y0}년 최저시급으로 주 ${H_BELOW}시간(예: 2일 × ${H_BELOW / 2}시간)을 일하면 주휴수당이 0원이라 월 급여는 <strong>${won(EX14.monthlyGross)}원</strong>이고, 1시간 늘려 주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간이 되면 주휴 ${hrs(EX15.weeklyHolidayHours)}시간이 붙어 <strong>${won(EX15.monthlyGross)}원</strong>이 됩니다. 기준은 그 주에 실제로 일한 시간이 아니라 근로계약으로 정한 소정근로시간(${HOURS_AVG_WEEKS}주 평균)입니다.`,
   },
   {
     q: '하루 결근하면 그 주 주휴수당은 어떻게 되나요?',
@@ -178,7 +183,7 @@ const FAQ_LD = [
   },
   {
     q: `상시 ${PREMIUM_MIN_WORKERS}명 미만 편의점·카페인데 야간수당을 받을 수 있나요?`,
-    a: `법으로 강제되지는 않습니다. 상시 4명 이하 사업장에는 연장·야간·휴일 가산(근로기준법 §56)이 적용되지 않기 때문입니다(§11②, 시행령 §7 [별표 1]). 같은 근무(주 ${hrs(EXP.scheduled)}시간 + 연장 ${hrs(EXP.overtime)}시간 + 야간 ${hrs(EXP.night)}시간 + 휴일 ${hrs(EXP.holidayWorkHours)}시간)라도 ${PREMIUM_MIN_WORKERS}명 이상이면 월 ${won(EXP.monthlyGross)}원, 미만이면 ${won(EXPs.monthlyGross)}원입니다. 그래도 일한 시간만큼의 기본 시급, 최저임금, 주휴수당, 휴게시간은 사업장 규모와 관계없이 똑같이 적용되고, 근로계약서나 취업규칙에 가산을 약속했다면 그대로 받아야 합니다.`,
+    a: `법으로 강제되지는 않습니다. 상시 ${PREMIUM_MIN_WORKERS - 1}명 이하 사업장에는 연장·야간·휴일 가산(근로기준법 §56)이 적용되지 않기 때문입니다(§11②, 시행령 §7 [별표 1]). 같은 근무(주 ${hrs(EXP.scheduled)}시간 + 연장 ${hrs(EXP.overtime)}시간 + 야간 ${hrs(EXP.night)}시간 + 휴일 ${hrs(EXP.holidayWorkHours)}시간)라도 ${PREMIUM_MIN_WORKERS}명 이상이면 월 ${won(EXP.monthlyGross)}원, 미만이면 ${won(EXPs.monthlyGross)}원입니다. 그래도 일한 시간만큼의 기본 시급, 최저임금, 주휴수당, 휴게시간은 사업장 규모와 관계없이 똑같이 적용되고, 근로계약서나 취업규칙에 가산을 약속했다면 그대로 받아야 합니다.`,
   },
   {
     q: '주휴수당을 포함하면 시급이 사실상 얼마인가요?',
@@ -229,7 +234,7 @@ export default function HourlyPayPage() {
           <h2 className="g-h2">주휴수당 계산법 — 조건 두 가지와 &lsquo;하루치&rsquo; 공식</h2>
           <p className="g-p">
             근로기준법 <A href={LAW.lsa55}>§55①</A>은 사용자가 근로자에게 &lsquo;1주에 평균 1회 이상의 유급휴일&rsquo;을 주도록 합니다. 이 유급휴일이 주휴일이고, 쉬는 날인데도 받는 하루치 임금이 주휴수당입니다.
-            알바라도 조건만 맞으면 받을 수 있고, 조건은 두 가지뿐입니다. 첫째, <strong>4주 평균 1주 소정근로시간이 {WEEKLY_HOLIDAY_MIN_HOURS}시간 이상</strong>이어야 합니다(<A href={LAW.lsa18}>§18③</A>). 둘째, 그 주에 정해진 근무일을 <strong>모두 출근(개근)</strong>해야 합니다(<A href={LAW.dec30}>시행령 §30①</A>).
+            알바라도 조건만 맞으면 받을 수 있고, 조건은 두 가지뿐입니다. 첫째, <strong>{HOURS_AVG_WEEKS}주 평균 1주 소정근로시간이 {WEEKLY_HOLIDAY_MIN_HOURS}시간 이상</strong>이어야 합니다(<A href={LAW.lsa18}>§18③</A>). 둘째, 그 주에 정해진 근무일을 <strong>모두 출근(개근)</strong>해야 합니다(<A href={LAW.dec30}>시행령 §30①</A>).
             여기서 소정근로시간은 실제로 일한 시간이 아니라 근로계약서로 정한 근무시간입니다. 사장님이 급하게 불러 더 일한 시간은 연장근로이지 소정근로가 아닙니다.
           </p>
           <p className="g-p">
@@ -290,7 +295,7 @@ export default function HourlyPayPage() {
           </p>
           <DataFigure
             n={2}
-            title="연도별 최저시급 — 주휴 포함 시급·주 40시간 주급·월 환산액"
+            title={`연도별 최저시급 — 주휴 포함 시급·주 ${WEEK_LEGAL_HOURS}시간 주급·월 환산액`}
             unit="단위: 원"
             source={<>자료: 고용노동부 최저임금 고시(<A href={LAW.mw10}>최저임금법 §10</A>) — 주휴 포함 시급 = 시급 × ({WEEK_LEGAL_HOURS}+{DAY_LEGAL_HOURS})÷{WEEK_LEGAL_HOURS}, 월 환산 = 시급 × {MONTHLY_WORK_HOURS}시간</>}
           >
@@ -324,7 +329,7 @@ export default function HourlyPayPage() {
           <h2 className="g-h2">연장·야간·휴일 가산수당 — {PREMIUM_MIN_WORKERS}인 이상 사업장, 겹치면 더한다</h2>
           <p className="g-p">
             근로기준법 <A href={LAW.lsa56}>§56</A>은 연장근로에 통상임금의 {pct(PREMIUM_RATES.overtime)} 이상(①), 휴일근로는 {HOLIDAY_SPLIT_HOURS}시간 이내 {pct(PREMIUM_RATES.holiday)}·{HOLIDAY_SPLIT_HOURS}시간 초과 {pct(PREMIUM_RATES.holidayOver)}(②), 오후 {NIGHT_WINDOW.start - 12}시부터 다음 날 오전 {NIGHT_WINDOW.end}시 사이의 야간근로에 {pct(PREMIUM_RATES.night)} 이상(③)을 더 주도록 합니다.
-            단 이 조항은 <strong>상시 {PREMIUM_MIN_WORKERS}명 이상 사업장</strong>에만 적용됩니다. 4명 이하 사업장에 적용되는 조항을 정한 <A href={LAW.dec7}>시행령 §7 [별표 1]</A>에 §56이 없기 때문입니다(<A href={LAW.lsa11}>§11②</A>). 이런 곳에서도 일한 시간만큼의 기본 시급은 당연히 받습니다.
+            단 이 조항은 <strong>상시 {PREMIUM_MIN_WORKERS}명 이상 사업장</strong>에만 적용됩니다. {PREMIUM_MIN_WORKERS - 1}명 이하 사업장에 적용되는 조항을 정한 <A href={LAW.dec7}>시행령 §7 [별표 1]</A>에 §56이 없기 때문입니다(<A href={LAW.lsa11}>§11②</A>). 이런 곳에서도 일한 시간만큼의 기본 시급은 당연히 받습니다.
           </p>
           <p className="g-p">
             가산은 겹치면 더합니다. 연장근로가 밤 {NIGHT_WINDOW.start - 12}시 이후로 이어지면 기본 1배에 연장 가산 {pct(PREMIUM_RATES.overtime)}와 야간 가산 {pct(PREMIUM_RATES.night)}가 붙어 {x(payMultiplier('overtime', true) + PREMIUM_RATES.night)}입니다. 휴일근로와 연장근로는 겹쳐 더하지 않고 휴일근로 가산만 적용합니다(§56②).
@@ -376,7 +381,7 @@ export default function HourlyPayPage() {
           <h2 className="g-h2">휴게시간 — {BREAK_4.minWorkHours}시간에 {BREAK_4.minBreakMinutes}분, {BREAK_8.minWorkHours}시간에 {BREAK_8.minBreakMinutes / 60}시간 (무급)</h2>
           <p className="g-p">
             근로기준법 <A href={LAW.lsa54}>§54①</A>은 &lsquo;근로시간이 {BREAK_4.minWorkHours}시간인 경우에는 {BREAK_4.minBreakMinutes}분 이상, {BREAK_8.minWorkHours}시간인 경우에는 {BREAK_8.minBreakMinutes / 60}시간 이상의 휴게시간을 근로시간 도중에&rsquo; 주도록 합니다. 실무에서는 근로시간 {BREAK_4.minWorkHours}시간 이상 {BREAK_8.minWorkHours}시간 미만이면 {BREAK_4.minBreakMinutes}분, {BREAK_8.minWorkHours}시간 이상이면 {BREAK_8.minBreakMinutes}분 이상으로 보고, 이 계산기의 점검도 같은 기준입니다.
-            {' '}이 조항에는 {korDate(BREAK_WAIVER_4H.act.promulgated)} 개정으로 단서가 붙어 <strong>{BREAK_WAIVER_DOT}부터</strong>는 &lsquo;근로시간이 {BREAK_WAIVER_4H.workHours}시간인 경우로서 근로자가 휴게시간을 이용하지 아니할 것을 명시적으로 요청한 때&rsquo;에는 휴게 없이 일할 수 있습니다(법률 제{BREAK_WAIVER_4H.act.no}호 부칙 §1 단서, 공포 후 6개월 뒤 시행).
+            {' '}이 조항에는 {korDate(BREAK_WAIVER_4H.act.promulgated)} 개정으로 단서가 붙어 <strong>{BREAK_WAIVER_DOT}부터</strong>는 &lsquo;근로시간이 {BREAK_WAIVER_4H.workHours}시간인 경우로서 근로자가 휴게시간을 이용하지 아니할 것을 명시적으로 요청한 때&rsquo;에는 휴게 없이 일할 수 있습니다(법률 제{BREAK_WAIVER_4H.act.no}호 부칙 §1 단서, 공포 후 {BREAK_WAIVER_4H.act.effectiveAfterMonths}개월 뒤 시행).
             근로자의 명시적 요청이 요건이라 사용자가 일방적으로 휴게를 없앨 수는 없고, 조문이 &lsquo;근로시간이 {BREAK_WAIVER_4H.workHours}시간인 경우&rsquo;라고만 적고 있어 계산기는 하루 근로시간이 정확히 {BREAK_WAIVER_4H.workHours}시간인 날에만 이 단서를 안내합니다.
             휴게는 출근 전이나 퇴근 직전이 아니라 &lsquo;근로시간 도중&rsquo;이어야 하고, 근로자가 자유롭게 쓸 수 있어야 합니다(§54②). 이 조항은 {PREMIUM_MIN_WORKERS}명 미만 사업장에도 적용됩니다.
           </p>
@@ -390,13 +395,13 @@ export default function HourlyPayPage() {
         <section>
           <h2 className="g-h2">공제 — {BIZ_PCT}와 4대보험, 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 기준</h2>
           <p className="g-p">
-            <strong>{BIZ_PCT}</strong>는 사업소득 원천징수세율 {BIZ_TAX_PCT}(<A href={LAW.it129}>소득세법 §129①3호</A>)에 그 {LOCAL_RATIO_PCT}인 지방소득세를 더한 것입니다. 계산기는 소득세와 지방소득세를 각각 10원 미만 버림으로 계산합니다. {Y0}년 최저시급 주 {hrs(EX.scheduled)}시간이면 월 {won(EX.monthlyGross)}원에서 사업소득세 {won(ded(EX20B, 'incomeTax'))}원, 지방소득세 {won(ded(EX20B, 'localTax'))}원을 떼고 {won(EX20B.monthlyNet)}원을 받습니다.
+            <strong>{BIZ_PCT}</strong>는 사업소득 원천징수세율 {BIZ_TAX_PCT}(<A href={LAW.it129}>소득세법 §129①3호</A>)에 그 {LOCAL_RATIO_PCT}인 지방소득세를 더한 것입니다. 계산기는 소득세와 지방소득세를 각각 {TAX_ROUNDING_UNIT}원 미만 버림으로 계산합니다. {Y0}년 최저시급 주 {hrs(EX.scheduled)}시간이면 월 {won(EX.monthlyGross)}원에서 사업소득세 {won(ded(EX20B, 'incomeTax'))}원, 지방소득세 {won(ded(EX20B, 'localTax'))}원을 떼고 {won(EX20B.monthlyNet)}원을 받습니다.
             {BIZ_CHANGES && <>{' '}{Y1}년 1월 1일 지급분부터는 원천징수세율이 {pct(BIZ1)}로 내려(2026년 세법 개정) 지방소득세를 더해 <strong>{BIZ_PCT_Y1}</strong>를 뗍니다 — 계산기에서 {Y1}년을 고르면 {BIZ_PCT_Y1}로 계산합니다.</>}
             {' '}원천징수세액이 {SMALL_TAX}원 미만이면 떼지 않는 소액부징수(<A href={LAW.it86}>소득세법 §86 1호</A>)는 {korDate(BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE)} 지급분부터 인적용역을 계속·반복적으로 제공하고 받는 사업소득에는 적용되지 않아(<A href={LAW.itd149}>시행령 §149의3</A>), 알바비가 적어도 {BIZ_PCT}는 그대로 뗍니다. 계산기도 금액과 관계없이 {BIZ_PCT}를 적용합니다.
             {' '}{BIZ_PCT}로 처리된 소득은 다음 해 5월 종합소득세 신고로 정산하며, 소득·경비에 따라 일부를 돌려받거나 더 낼 수 있습니다.
           </p>
           <p className="g-p">
-            <strong>4대보험</strong> 근로자 부담분은 {insuranceRatesFor(Y0).year}년 기준 국민연금 {R0.pension.employee}%(기준소득월액 상·하한 적용), 건강보험 {R0.health.employee}%, 장기요양보험(건강보험료의 {LTC_PCT}%), 고용보험 {R0.unemp.employee}%이고, 각 보험료는 10원 미만을 버립니다. 같은 월 {won(EX.monthlyGross)}원이면 국민연금 {won(ded(EX20I, 'pension'))}원, 건강보험 {won(ded(EX20I, 'health'))}원, 장기요양 {won(ded(EX20I, 'ltc'))}원, 고용보험 {won(ded(EX20I, 'unemp'))}원으로 합계 {won(EX20I.deductionTotal)}원입니다.
+            <strong>4대보험</strong> 근로자 부담분은 {insuranceRatesFor(Y0).year}년 기준 국민연금 {R0.pension.employee}%(기준소득월액 상·하한 적용), 건강보험 {R0.health.employee}%, 장기요양보험(건강보험료의 {LTC_PCT}%), 고용보험 {R0.unemp.employee}%이고, 각 보험료는 {PREMIUM_ROUNDING_UNIT}원 미만을 버립니다. 같은 월 {won(EX.monthlyGross)}원이면 국민연금 {won(ded(EX20I, 'pension'))}원, 건강보험 {won(ded(EX20I, 'health'))}원, 장기요양 {won(ded(EX20I, 'ltc'))}원, 고용보험 {won(ded(EX20I, 'unemp'))}원으로 합계 {won(EX20I.deductionTotal)}원입니다.
             {' '}국민연금 요율은 <A href={LAW.npAct}>국민연금법</A> 부칙(법률 제20903호) §4①에 따라 해마다 오르므로 근로자 부담이 {Y0}년 {PEN_Y0}%에서 {Y1}년 {PEN_Y1}%가 되고, 계산기에서 {Y1}년을 고르면 이 요율로 계산합니다{RY1.fallback && <>(건강·장기요양·고용보험의 {Y1}년 요율은 기준일 현재 요율표에 없어 {RY1.year}년 요율을 씁니다)</>}.
             근로소득세는 부양가족 수에 따라 간이세액표 금액이 달라 이 계산기에서는 빼지 않았습니다. 주 {WEEK_LEGAL_HOURS}시간 전후로 일한다면 <Link href="/tools/finance/salary">연봉 실수령액 계산기</Link>로 소득세까지 확인하세요.
           </p>
@@ -464,11 +469,11 @@ export default function HourlyPayPage() {
             어떤 직종이 단순노무인지는 고용노동부 고시로 정해지고, {PROBATION_MIN_WAGE.minContractYears}년 미만의 기간을 정해 계약했다면 직종과 관계없이 감액 대상이 아닙니다. 기간을 정하지 않은 계약이 &lsquo;{PROBATION_MIN_WAGE.minContractYears}년 이상의 기간을 정하여&rsquo;에 해당하는지는 조문에 따로 적혀 있지 않아 이 페이지에서는 단정하지 않으니, 수습 감액을 통보받았다면 고용노동부(국번 없이 1350)에 확인하세요. {Y0}년 {PROB_PCT}% 금액은 {won(EX_LOW.input.hourly)}원이며, 이 시급으로 주 {hrs(EX_LOW.scheduled)}시간을 일하면 최저시급보다 월 {won(EX_LOW.minWageShortfallMonthly)}원 적습니다.
           </p>
           <p className="g-p">
-            계산기는 입력한 시급이 선택 연도 최저시급보다 낮으면 &lsquo;미달&rsquo;로 표시하고, 같은 근무를 최저시급으로 계산했을 때와의 월 차액을 보여 줍니다. 최저임금 미달 지급은 3년 이하 징역 또는 2천만원 이하 벌금 대상이고(최저임금법 §28①), 주휴수당·가산수당을 주지 않은 것도 근로기준법 위반입니다.
+            계산기는 입력한 시급이 선택 연도 최저시급보다 낮으면 &lsquo;미달&rsquo;로 표시하고, 같은 근무를 최저시급으로 계산했을 때와의 월 차액을 보여 줍니다. 최저임금 미달 지급은 {MIN_WAGE_PENALTY.prisonYears}년 이하 징역 또는 {bigWon(MIN_WAGE_PENALTY.fineMax)} 이하 벌금 대상이고(최저임금법 §28①), 주휴수당·가산수당을 주지 않은 것도 근로기준법 위반입니다.
             받지 못한 임금은 {WAGE_CLAIM_YEARS}년 안에 청구해야 소멸시효가 지나지 않으니, 근로계약서·출퇴근 기록·급여 입금 내역을 모아 고용노동부(국번 없이 1350)에 상담하거나 진정을 넣으세요.
           </p>
           <Callout tone="note" title="이 계산기가 다루지 않는 것">
-            탄력적·선택적 근로시간제, 포괄임금 약정, 식대 등 비과세 수당, 일용근로자 원천징수(일 단위 계산), 근로소득세 간이세액은 반영하지 않습니다. 주휴·4대보험 판단의 &lsquo;소정근로시간&rsquo;은 매주 같은 패턴을 가정한 값이라, 주마다 근무시간이 바뀌면 4주 평균으로 다시 따져야 합니다.
+            탄력적·선택적 근로시간제, 포괄임금 약정, 식대 등 비과세 수당, 일용근로자 원천징수(일 단위 계산), 근로소득세 간이세액은 반영하지 않습니다. 주휴·4대보험 판단의 &lsquo;소정근로시간&rsquo;은 매주 같은 패턴을 가정한 값이라, 주마다 근무시간이 바뀌면 {HOURS_AVG_WEEKS}주 평균으로 다시 따져야 합니다.
           </Callout>
         </section>
 
@@ -502,8 +507,8 @@ export default function HourlyPayPage() {
         <RelatedTools items={[
           { href: '/tools/finance/4-insurance', desc: '4대보험 근로자·사업주 부담을 항목별로' },
           { href: '/tools/finance/salary', desc: '월급제·연봉 기준 세후 실수령과 소득세' },
-          { href: '/tools/finance/annual-leave', desc: '주 15시간 이상이면 연차도 — 발생 일수와 수당' },
-          { href: '/tools/finance/severance', desc: '1년 이상·주 15시간 이상 근무했다면 퇴직금' },
+          { href: '/tools/finance/annual-leave', desc: `주 ${LEAVE_MIN_WEEKLY_HOURS}시간 이상이면 연차도 — 발생 일수와 수당` },
+          { href: '/tools/finance/severance', desc: `${RETIREMENT_PAY.minServiceYears}년 이상·주 ${RETIREMENT_PAY.minWeeklyHours}시간 이상 근무했다면 퇴직금` },
           { href: '/tools/finance/unemployment-benefit', desc: '고용보험 가입 알바의 실업급여 예상액' },
           { href: '/tools/finance/freelance-tax', desc: `${BIZ_PCT} 떼인 소득의 5월 종합소득세 정산` },
         ]} />
