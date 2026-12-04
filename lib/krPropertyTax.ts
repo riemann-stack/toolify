@@ -311,3 +311,23 @@ export const COMP_RATE_SCHEDULE: readonly { year: number; general: readonly numb
   { year: 2027, general: [0.005, 0.007, 0.013, 0.015, 0.02, 0.027, 0.035], heavy: [0.005, 0.007, 0.013, 0.02, 0.03, 0.04, 0.05] },
   { year: 2028, general: [0.005, 0.007, 0.013, 0.02, 0.03, 0.04, 0.05], heavy: [0.005, 0.007, 0.013, 0.02, 0.03, 0.04, 0.05] },
 ]
+
+/** 납세의무 연도의 주택분 종부세 세율표 — 그해 이전에 시작한 가장 늦은 행(2026년 전은 2026년 행) */
+export function compRatesFor(year: number): (typeof COMP_RATE_SCHEDULE)[number] {
+  let pick = COMP_RATE_SCHEDULE[0]
+  for (const r of COMP_RATE_SCHEDULE) if (r.year <= year) pick = r
+  return pick
+}
+
+/** 과세표준 × 세율표(compRatesFor의 general·heavy) → 산출세액(원 단위 반올림). 구간 상한은 COMP_GENERAL_BANDS.
+ *  2026년 표를 넣으면 calcCompTax의 computedTax와 같다 — 2027년분 안내 예시가 쓴다 */
+export function compTaxWithRates(taxBase: number, rates: readonly number[]): number {
+  if (!(taxBase > 0)) return 0
+  let tax = 0
+  let lower = 0
+  COMP_GENERAL_BANDS.forEach((b, i) => {
+    if (taxBase > lower) tax += (Math.min(taxBase, b.upTo) - lower) * rates[i]
+    lower = b.upTo
+  })
+  return Math.round(tax)
+}
