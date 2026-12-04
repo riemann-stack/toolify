@@ -14,7 +14,7 @@ import {
 } from '@/lib/krHourlyPay'
 import { todayStr } from '@/lib/date'
 import { useMemo, useState, useSyncExternalStore } from 'react'
-import { calc4Insurance, pensionBaseForYear, yearViewLabel, PART_TIME_WEEKS_PER_MONTH } from './fourInsuranceUtils'
+import { calc4Insurance, pensionBaseForYear, yearViewLabel, PART_TIME_WEEKS_PER_MONTH, UI_BENEFIT_DAYS_RANGE } from './fourInsuranceUtils'
 import s from './four-insurance.module.css'
 import ResultBand from '@/components/ResultBand'
 
@@ -624,7 +624,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               </p>
               <ul>
                 <li>입사일 직전 6개월간 고용 이력 없음</li>
-                <li>재산 6억 이하 · 종합소득 4,300만 이하</li>
+                <li>재산 6억 미만 · 종합소득 4,300만 미만</li>
                 <li>4대보험 취득신고 시 함께 신청</li>
                 <li>국민연금공단 1355 상담</li>
               </ul>
@@ -754,7 +754,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           <div className={s.benefitCard}>
             <p className={s.benefitTitle}>4대보험 가입 시 혜택</p>
             <ul>
-              <li>실업급여 (고용보험 가입 시) — 비자발적 퇴사 90~270일</li>
+              <li>실업급여 (고용보험 가입 시) — 비자발적 퇴사 {UI_BENEFIT_DAYS_RANGE}</li>
               <li>산재 보장 — 업무상 재해·질병 의료·휴업·장해</li>
               <li>국민연금 적립 — 노령연금·유족연금·장애연금</li>
               <li>건강보험 본인 자격 (피부양자 X)</li>

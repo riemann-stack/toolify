@@ -14,14 +14,13 @@ import {
   PENSION_RATE_LAW, pensionTotalRateFor,
   PENSION_BASE_START_MONTH, UNEMP_EXTRA_HEADCOUNT, UNEMP_EXTRA_PRIORITY, DURUNURI_WORKERS_BELOW, LTC_ELDERLY_AGE,
 } from '@/lib/krInsuranceRates'
-import { BENEFIT_DAYS_2019 } from '@/lib/krUnemployment'
 import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, NONTAX_MEAL_MONTHLY, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
 import {
   INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, UNEMP_LONG_TERM_MONTHS, WEEKLY_HOLIDAY_MIN_HOURS,
   PREMIUM_ROUNDING_UNIT, DAILY_WORKER_COVERAGE,
 } from '@/lib/krHourlyPay'
 import { NP_WORKPLACE_AGE, NP_START_AGE_SCHEDULE, npStartAgesFrom } from '@/lib/krNationalPension'
-import { calc4Insurance, PART_TIME_WEEKS_PER_MONTH } from './fourInsuranceUtils'
+import { calc4Insurance, PART_TIME_WEEKS_PER_MONTH, UI_BENEFIT_DAYS_RANGE } from './fourInsuranceUtils'
 import ToolPage from '@/components/ToolPage'
 
 const R25 = INSURANCE_RATES[2025]
@@ -72,10 +71,6 @@ const PENSION_STEPS = Array.from({ length: PENSION_RATE_LAW.finalYear - 2026 + 1
 /* 두루누리 예시 — 월 250만원 근로자 본인 부담분(국민연금 + 고용보험)의 80% */
 const DURU = calcAt(2026, 2_500_000)
 const DURU_EMP = DURU.pensionEmp + DURU.unempEmp
-
-/* 구직급여 소정급여일수 범위 (2019.10 이후 이직자) */
-const UI_DAYS = Object.values(BENEFIT_DAYS_2019).flatMap(o => Object.values(o))
-const UI_MIN = Math.min(...UI_DAYS), UI_MAX = Math.max(...UI_DAYS)
 
 /* 고용안정·직업능력개발 요율 구간의 상시근로자 수 (150인 · 1,000인) — lib 시행령 §12①1호 */
 const HC_MID = UNEMP_EXTRA_HEADCOUNT.mid
@@ -265,7 +260,7 @@ export default function FourInsurancePage() {
               { n: '국민연금',     c: 'var(--sky-500)', d: `${NP_AGE_RANGE} 근로자가 사업장가입자. 노령연금은 출생연도에 따라 만 ${NP_AGES.min}~${NP_AGES.max}세(${NP_LAST_FROM}년생부터 ${NP_LAST_ROW.age}세)에 받기 시작. 기준소득월액 ${man(PB.min)}~${man(PB.max)}원(${PB_LABEL}).` },
               { n: '건강보험',     c: 'var(--red-600)', d: '직장가입자는 회사와 절반씩 부담, 자영업자는 지역가입자. 소득 요건을 채운 가족은 피부양자로 등록 가능. 매년 4월 전년도 보수 기준으로 보험료를 정산.' },
               { n: '장기요양보험', c: 'var(--orange-600)', d: `${LTC_ELDERLY_AGE}세 이상 또는 노인성 질병이 있는 사람이 등급 판정을 받으면 방문요양·요양시설 급여. 건강보험료와 함께 부과.` },
-              { n: '고용보험',     c: 'var(--cyan-600)', d: `비자발적 이직 시 구직급여(가입기간·나이에 따라 ${UI_MIN}~${UI_MAX}일), 출산전후휴가·육아휴직 급여, 국민내일배움카드 등 직업훈련 지원.` },
+              { n: '고용보험',     c: 'var(--cyan-600)', d: `비자발적 이직 시 구직급여(가입기간·나이에 따라 ${UI_BENEFIT_DAYS_RANGE}), 출산전후휴가·육아휴직 급여, 국민내일배움카드 등 직업훈련 지원.` },
               { n: '산재보험',     c: 'var(--yellow-700)', d: '사업주가 100% 부담. 업무상 재해·질병을 보장하며 2018년부터 출퇴근 재해도 포함. 단시간·일용 근로자도 적용.' },
             ].map((g, i) => (
               <div key={i} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
