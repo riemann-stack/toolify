@@ -426,7 +426,7 @@ export default function HourlyPayPage() {
             n={4}
             title={`공제 방식별 월 실수령 — ${Y0}년 최저시급 · 개근 · 가산 없음`}
             unit="단위: 원"
-            source={<>자료: 소득세법 §129①3호·지방세법 §103의13({BIZ_PCT}), {insuranceRatesFor(Y0).year}년 4대보험 근로자 요율 — Youtil 계산(근로소득세 제외, 각 10원 미만 버림)</>}
+            source={<>자료: 소득세법 §129①3호·지방세법 §103의13({BIZ_PCT}), {insuranceRatesFor(Y0).year}년 4대보험 근로자 요율 — Youtil 계산(근로소득세 제외, 각 {PREMIUM_ROUNDING_UNIT}원 미만 버림)</>}
           >
             <table>
               <thead>
