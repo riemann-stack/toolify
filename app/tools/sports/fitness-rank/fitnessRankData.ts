@@ -14,6 +14,8 @@
      교차윗몸일으키기라 통계표 항목과 달라 견주지 않는다.
    ────────────────────────────────────────────────────── */
 
+import { decParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
+
 export type Sex = 'M' | 'F'
 export type ItemId = 'grip' | 'situps' | 'reach' | 'shuttle'
 /** [평균, 표준편차] */
@@ -455,4 +457,53 @@ export function fitReport2017(itemId: ItemId, model: ItemDef['model']): FitRepor
     }
   }
   return { cells, meanAbs: Math.round((sum / cells) * 100) / 100, maxAbs: Math.round(max * 100) / 100, meanAbsPt: Math.round((sumPt / cells) * 10) / 10 }
+}
+
+/* ─── 표기·결과 공유(2026-12, lib/shareSpec) — 화면·[결과 이미지 공유]·카카오톡 미리보기(/s/sports/fitness-rank)가 같이 쓴다 ─── */
+const f1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+/** 항목 단위에 맞춘 기록 표기 — 회는 정수, kg·cm는 소수 1자리 */
+export const fmtRecord = (item: ItemDef, n: number) => (item.decimal ? f1(n) : Math.round(n).toLocaleString('ko-KR')) + item.unit
+/** 평균·차이는 표처럼 소수 1자리 */
+export const fmtMean = (item: ItemDef, n: number) => f1(n) + item.unit
+/** 결과 한 마디 — 꼬리(0.1% 밖)는 '이내' */
+export const fitnessTopText = (r: FitnessResult) =>
+  r.clamped === 'top' ? '상위 0.1% 이내' : r.clamped === 'bottom' ? '하위 0.1% 이내' : `상위 ${f1(r.topPct)}%`
+
+const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
+
+export interface FitnessShareInput { itemId: ItemId; sex: Sex; bandId: string; value: number }
+
+/** 공유 링크 ?i=grip&g=M&a=30-34&v=50 — 넷 다 맞아야 한다(그 항목에 통계가 있는 연령대, 항목의 입력 범위) */
+export function fitnessRankShareInput(p: URLSearchParams): FitnessShareInput | null {
+  const itemId = pickParam(p, 'i', ITEMS.map((it) => it.id))
+  const sex = pickParam(p, 'g', ['M', 'F'] as const)
+  const bandId = p.get('a')
+  if (!itemId || !sex || !bandId || !bandsOf(itemId, sex).includes(bandId)) return null
+  const item = findItem(itemId)!
+  const value = decParam(p, 'v', item.min, item.max)
+  return value === null ? null : { itemId, sex, bandId, value }
+}
+
+export function fitnessRankShare(i: FitnessShareInput): ShareSpec | null {
+  const r = calcFitness(i.itemId, i.sex, i.bandId, String(i.value))
+  if (!r) return null
+  const { item } = r
+  const sexLabel = SEX_LABEL[i.sex]
+  const bandLabel = BAND_LABEL[i.bandId]
+  const top = fitnessTopText(r)
+  return {
+    card: {
+      tool: '체력 백분위 계산기',
+      context: `${sexLabel} · ${bandLabel} · ${item.name} ${fmtRecord(item, r.value)}`,
+      label: `같은 ${sexLabel} ${bandLabel} 100명 중`,
+      value: top,
+      lines: [
+        { label: '기록 좋은 쪽부터', value: `${r.rank}번째` },
+        { label: `평균 ${fmtMean(item, r.ms[0])}보다`, value: `${r.diff >= 0 ? '+' : '−'}${fmtMean(item, Math.abs(r.diff))}` },
+      ],
+      basis: '2024 국민체력측정통계로 추정',
+    },
+    params: { i: i.itemId, g: i.sex, a: i.bandId, v: r.value },
+    text: `${item.name} ${fmtRecord(item, r.value)}는 ${sexLabel} ${bandLabel} 중 ${top}`,
+  }
 }

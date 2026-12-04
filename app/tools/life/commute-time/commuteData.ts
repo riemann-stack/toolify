@@ -12,6 +12,8 @@
    - 교통수단별 표는 전국만 있다(시도 × 수단 교차는 쓰지 않는다).
    ────────────────────────────────────────────────────── */
 
+import { intParam, type ShareSpec } from '@/lib/shareSpec'
+
 export interface CommuteGroup {
   /** 표의 이름 그대로 */
   id: string
@@ -136,4 +138,68 @@ export function shareUnder30(group: CommuteGroup): number {
 export const WORKDAYS_PER_YEAR = 250
 export function yearlyHours(oneWayMin: number, days = WORKDAYS_PER_YEAR): number {
   return (oneWayMin * 2 * days) / 60
+}
+
+/* ─── 표기·결과 공유(2026-12, lib/shareSpec) — 화면·[결과 이미지 공유]·카카오톡 미리보기(/s/life/commute-time)가 같이 쓴다 ─── */
+/** 출근 수단별 주어 — 조사(로/으로)까지 손으로 맞춘 문구 */
+const MODE_WHO: Record<string, string> = {
+  '걸어서만 이동': '걸어서 출근하는 사람',
+  '자전거': '자전거로 출근하는 사람',
+  '승용차,승합차(벤)': '승용차·승합차로 출근하는 사람',
+  '화물차(트럭)': '화물차로 출근하는 사람',
+  '광역,시내,마을버스': '버스로 출근하는 사람',
+  '통근·통학차량': '통근버스로 출근하는 사람',
+  '고속,시외버스': '고속·시외버스로 출근하는 사람',
+  '전철,지하철': '전철·지하철로 출근하는 사람',
+  '철도': '기차(철도)로 출근하는 사람',
+  '택시': '택시로 출근하는 사람',
+  '개인형 이동장치': '전동킥보드 등 개인형 이동장치로 출근하는 사람',
+  '복합수단': '여러 수단을 갈아타며 출근하는 사람',
+}
+
+/** '전국 통근자' · '서울 통근자' · '버스로 출근하는 사람' */
+export function commuteWho(group: CommuteGroup): string {
+  if (isMode(group)) return MODE_WHO[group.id] ?? `${group.short} 이용자`
+  return group.id === '전국' ? '전국 통근자' : `${group.short} 통근자`
+}
+
+/** 45 → '45분', 90 → '1시간 30분' */
+export function minLabel(t: number): string {
+  if (t < 60) return `${t}분`
+  const h = Math.floor(t / 60), m = t % 60
+  return m === 0 ? `${h}시간` : `${h}시간 ${m}분`
+}
+
+const pct1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+
+export interface CommuteShareInput { minutes: number; groupId: string }
+
+/** 공유 링크 ?t=45&g=서울특별시 — t는 정수 분, g가 없으면 전국 */
+export function commuteShareInput(p: URLSearchParams): CommuteShareInput | null {
+  const minutes = intParam(p, 't', 0, MINUTES_MAX)
+  const g = p.get('g')
+  const group = g === null ? REGIONS[0] : findGroup(g)
+  return minutes !== null && group ? { minutes, groupId: group.id } : null
+}
+
+export function commuteShare(i: CommuteShareInput): ShareSpec | null {
+  const group = findGroup(i.groupId)
+  const r = group ? commuteRank(group, i.minutes) : null
+  if (!group || !r) return null
+  const who = commuteWho(group)
+  return {
+    card: {
+      tool: '출퇴근 시간 백분위 계산기',
+      context: `${group.short} · 편도 ${minLabel(r.minutes)}`,
+      label: `${who} 100명 중`,
+      value: `짧은 쪽에서 ${r.rank}번째`,
+      lines: [
+        { label: '1시간 이상 걸리는 사람', value: `${pct1(shareOver60(group))}%` },
+        { label: `1년 출퇴근(${WORKDAYS_PER_YEAR}일)`, value: `${Math.round(yearlyHours(r.minutes)).toLocaleString('ko-KR')}시간` },
+      ],
+      basis: '2025 인구주택총조사 표본 통근 인구로 추정',
+    },
+    params: { t: r.minutes, g: group.id === '전국' ? undefined : group.id },
+    text: `편도 ${minLabel(r.minutes)} 출근은 ${who} 100명 중 짧은 쪽에서 ${r.rank}번째`,
+  }
 }

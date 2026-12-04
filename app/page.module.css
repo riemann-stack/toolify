@@ -112,9 +112,9 @@
 /* 많이 찾는 계산기 — 순위 목록(2열 × 5, 행 수는 인라인 --rows) */
 .hmRank { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 5), auto); grid-auto-flow: column; column-gap: 40px; }
 .hmRank li { border-bottom: 1px solid var(--border); }
-.hmRank a { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 0; }
+.hmRank a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 0; }
 .hmRank a:hover b { color: var(--accent-ink); }
-.hmRankN { width: 28px; flex-shrink: 0; white-space: nowrap; font-family: var(--font-num); font-size: 18px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+.hmRankN { width: 24px; flex-shrink: 0; white-space: nowrap; font-family: var(--font-num); font-size: 18px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
 .hmRank li:nth-child(-n+3) .hmRankN { color: var(--accent-ink); }
 .hmRankB { flex: 1; min-width: 0; }
 .hmRankB b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }

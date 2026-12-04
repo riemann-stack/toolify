@@ -10,6 +10,7 @@ import {
   ERAS, REFORMS, PRICE_ITEMS, CPI_LATEST,
   YEAR_MIN, YEAR_MAX,
   eraFromYear, convert, priceCard, valueSeries, fmtRaw, fmtMoney, fmtCompact, fmtCardWon, fmtRealPct,
+  fmtFactor, historicalMoneyShare,
 } from './historicalMoneyData'
 import ResultBand from '@/components/ResultBand'
 
@@ -24,8 +25,6 @@ type Direction = 'past_to_now' | 'now_to_past'
 const PRESET_YEARS = [1950, 1960, 1970, 1980, 1990]
 const PRESET_AMOUNTS = [1000, 10000, 100000, 1000000, 10000000]
 
-/** 누적 배수 표기 — 10배 미만은 소수 둘째 자리(×1.23), 이상은 정수 */
-const fmtFactor = (f: number): string => (f < 10 ? f.toFixed(2) : Math.round(f).toLocaleString('ko-KR'))
 
 export default function HistoricalMoneyClient() {
   const [direction, setDirection] = useState<Direction>('past_to_now')
@@ -94,6 +93,11 @@ export default function HistoricalMoneyClient() {
       return convert(amt, CURRENT_YEAR, pastYear)
     }
   }, [valid, amt, pastYear, direction])
+
+  const share = useMemo(
+    () => (result ? historicalMoneyShare({ dir: direction === 'past_to_now' ? 'p' : 'n', year: pastYear, amount: amt }) : null),
+    [result, direction, pastYear, amt],
+  )
 
   // 5년 단위 그래프 데이터 (입력 금액의 시대별 가치) — 막대 길이는 현재 원으로 맞춘 won끼리 비교(valueSeries 주석)
   const decadeSeries = useMemo(() => {
@@ -270,31 +274,8 @@ export default function HistoricalMoneyClient() {
       ) : null}
       </div>
 
-      {/* 결과 공유 — 연도·금액·방향을 링크에 담는다 */}
-      {result && valid && (
-        <ShareResult
-          card={direction === 'past_to_now' ? {
-            tool: '한국 화폐가치 환산기',
-            context: `${pastYear}년 ${fmtRaw(amt)}${pastEra.symbol}`,
-            label: `${CURRENT_YEAR}년 돈으로 바꾸면`,
-            value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
-            lines: result.inflationFactor > 1 ? [{ label: '누적 물가 배수', value: `×${fmtFactor(result.inflationFactor)}` }] : [],
-            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`,
-          } : {
-            tool: '한국 화폐가치 환산기',
-            context: `${CURRENT_YEAR}년 ${fmtRaw(amt)}${currentEra.symbol}`,
-            label: `${pastYear}년 당시 가치로는`,
-            value: `${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`,
-            basis: `통계청 소비자물가지수(CPI) 기준 추정 · ${CPI_LATEST.note}`,
-          }}
-          path="/tools/finance/historical-money"
-          params={{ d: direction === 'past_to_now' ? 'p' : 'n', y: pastYear, v: amt }}
-          text={direction === 'past_to_now'
-            ? `${pastYear}년 ${fmtRaw(amt)}${pastEra.symbol}은 지금 돈으로 약 ${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`
-            : `지금 ${fmtRaw(amt)}${currentEra.symbol}은 ${pastYear}년에 약 ${fmtMoney(result.outputAmount)}${result.outputEra.symbol}`}
-          fileName="youtil-historical-money"
-        />
-      )}
+      {/* 결과 공유 — 연도·금액·방향을 링크에 담는다(historicalMoneyShare, 카카오톡 미리보기와 같은 값) */}
+      {share && <ShareResult {...share} path="/tools/finance/historical-money" fileName="youtil-historical-money" />}
 
       {/* 시대별 가치 시계열 */}
       {result && valid && decadeSeries.length > 1 && (

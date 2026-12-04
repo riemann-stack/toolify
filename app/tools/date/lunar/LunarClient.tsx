@@ -6,7 +6,8 @@
      양력 → 음력이면 [이 음력 날짜, 해마다 양력으로 보기]가 방향을 바꿔 그 목록을 연다.
    ─ 결과 status에 data-result-label(입력 날짜) — 보관함·레일이 '양력 …의 음력'과 결과 날짜를 그대로 읽는다.
      결과는 '2025년 11월 13일 (목요일)'처럼 요일을 '(목요일)'로 끝낸다 — '(목)'이면 resultProbe가 '일 (목)'을 단위로 떼어
-     '13 일 (목)'으로 저장한다. */
+     '13 일 (목)'으로 저장한다.
+   ─ 결과 공유(2026-12): 결과 아래 [결과 이미지 공유]·[링크 공유] — 링크 ?c=s|l&d=YYYY-MM-DD(&leap=1)는 lunarUtils가 만들고 읽는다. */
 import { useId, useMemo, useState, useSyncExternalStore } from 'react'
 import RollingNumber from '@/components/RollingNumber'
 import { todayStr } from '@/lib/date'
@@ -16,6 +17,9 @@ import {
 } from '@/lib/krLunar'
 import s from './lunar.module.css'
 import ResultBand from '@/components/ResultBand'
+import ShareResult from '@/components/ShareResult'
+import { useUrlParams } from '@/components/useUrlParams'
+import { lunarShare, lunarShareInput } from './lunarUtils'
 
 type Dir = 's2l' | 'l2s'
 interface Input { dir: Dir; y: number; m: number; d: number; leap: boolean }
@@ -40,6 +44,11 @@ export default function LunarClient({ buildDate }: { buildDate: string }) {
   // 오늘 — 서버·하이드레이션은 빌드 날짜, 하이드레이션 뒤 기기 날짜(4-insurance와 같은 방식, SSG 불일치 없음)
   const today = useSyncExternalStore(noopSubscribe, todayStr, () => buildDate)
   const [edited, setEdited] = useState<Input | null>(null) // null = 오늘(양력 → 음력)
+  // 공유 링크(?c=l&d=2027-03-15&leap=1)로 열면 그 날짜로 — 마운트 뒤 1회, 있는 날짜만(lunarShareInput)
+  useUrlParams((p) => {
+    const i = lunarShareInput(p)
+    if (i) setEdited({ dir: i.dir, y: i.y, m: i.m, d: i.d, leap: i.leap })
+  })
   const inp = edited ?? solarInput(today)
   const { dir, y: year, m: month, d: day } = inp
   const set = (patch: Partial<Input>) => setEdited({ ...inp, ...patch })
@@ -169,6 +178,7 @@ export default function LunarClient({ buildDate }: { buildDate: string }) {
       ) : (
         <>
           <ResultCard dir={dir} label={label} solar={result.solar} lunar={result.lunar} />
+          <LunarShare dir={dir} y={year} m={month} d={safeDay} leap={useLeap} />
           {dir === 'l2s' ? (
             /* 음력 생일·기일 — 고른 연도와 상관없이 오늘부터. 날짜는 요청한 날(30일이면 30일 — 29일까지인 해는 목록에서 보정) */
             <Anniversaries m={month} d={day} isLeap={useLeap} today={today} />
@@ -215,6 +225,12 @@ function ResultCard({ dir, label, solar, lunar }: { dir: Dir; label: string; sol
       </div>
     </ResultBand>
   )
+}
+
+/** 결과 공유 — 계산에 쓴 날짜(30일이 없는 달은 29일)를 링크에 담는다 */
+function LunarShare({ dir, y, m, d, leap }: { dir: 's2l' | 'l2s'; y: number; m: number; d: number; leap: boolean }) {
+  const share = useMemo(() => lunarShare({ dir, y, m, d, leap }), [dir, y, m, d, leap])
+  return share ? <ShareResult {...share} path="/tools/date/lunar" fileName="youtil-lunar" /> : null
 }
 
 /** 음력 날짜(생일·기일)의 앞으로 10년 양력 날짜 — 오늘이 든 음력 해부터, 오늘 이후만.

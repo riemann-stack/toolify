@@ -5,6 +5,7 @@
    ────────────────────────────────────────────────────── */
 
 import { KEPCO_RESIDENTIAL_LOW_KRW_PER_KWH, ELEC_SIMPLE_KRW_PER_KWH } from '@/lib/krElectricityRates'
+import { decParam, pickParam, roundTo, type ShareSpec } from '@/lib/shareSpec'
 
 /** 입력 문자열 → 숫자. 빈 값·비숫자는 fallback, 범위 밖은 [min, max]로 클램프.
  *  onChange에서 바로 클램프하면 첫 타자가 최솟값으로 치환돼(예: '1' → 50) 입력이 오염되므로 계산 단계에서만 쓴다.
@@ -262,4 +263,93 @@ export function gridLayout(cnt: number): { cols: number; rows: number; perRow: n
   const rows = Math.ceil(cnt / cols)
   const perRow = Array.from({ length: rows }, (_, r) => Math.min(cols, cnt - r * cols))
   return { cols, rows, perRow }
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) — 밝기 계산 탭 ───
+   링크 ?s=livingRoom&py=15 (평수, 정사각형 가정) 또는 ?s=bedroom&w=3.2&l=4 (가로×세로 m),
+   천장 h·밝기 i·방식 k·1개 루멘 lm은 기본값(2.4m·표준·직접·1,500 lm)이면 뺀다. 범위 밖이면 null. */
+export interface LightingShareInput {
+  spaceId: string
+  /** 평수 — null이면 가로×세로 */
+  pyung: number | null
+  widthM: number
+  lengthM: number
+  heightM: number
+  intensity: IntensityId
+  type: LightingTypeId
+  lumenPerLight: number
+}
+
+export function lightingShareInput(p: URLSearchParams): LightingShareInput | null {
+  const sp = p.get('s')
+  if (!sp || !SPACE_TYPES.some(x => x.id === sp)) return null
+  const py = decParam(p, 'py', PYUNG_LIMIT.min, PYUNG_LIMIT.max)
+  const w = decParam(p, 'w', ROOM_SIDE_M_LIMIT.min, ROOM_SIDE_M_LIMIT.max)
+  const l = decParam(p, 'l', ROOM_SIDE_M_LIMIT.min, ROOM_SIDE_M_LIMIT.max)
+  if (py === null && (w === null || l === null)) return null
+  const hasH = p.has('h')
+  const h = decParam(p, 'h', CEILING_M_LIMIT.min, CEILING_M_LIMIT.max)
+  const hasLm = p.has('lm')
+  const lm = decParam(p, 'lm', LUMEN_PER_LIGHT_LIMIT.min, LUMEN_PER_LIGHT_LIMIT.max)
+  if ((hasH && h === null) || (hasLm && lm === null)) return null
+  return {
+    spaceId: sp,
+    pyung: py,
+    widthM: w ?? 0,
+    lengthM: l ?? 0,
+    heightM: h ?? CEILING_BASE_M,
+    intensity: pickParam(p, 'i', INTENSITY_IDS) ?? 'standard',
+    type: pickParam(p, 'k', LIGHTING_TYPE_IDS) ?? 'direct',
+    lumenPerLight: lm ?? DEFAULT_LUMEN_PER_LIGHT,
+  }
+}
+
+const num = (v: number, dec = 0) => roundTo(v, dec).toLocaleString('ko-KR')
+
+export function lightingShare(input: LightingShareInput): ShareSpec | null {
+  // 링크에 담는 자릿수(길이 소수 2자리·루멘 정수)로 먼저 맞춘다 — 카드와 받은 사람의 결과가 같게
+  const i: LightingShareInput = {
+    ...input,
+    pyung: input.pyung !== null ? roundTo(input.pyung, 2) : null,
+    widthM: roundTo(input.widthM, 2),
+    lengthM: roundTo(input.lengthM, 2),
+    heightM: roundTo(input.heightM, 2),
+    lumenPerLight: roundTo(input.lumenPerLight, 0),
+  }
+  const area = i.pyung !== null ? i.pyung * PYUNG_TO_M2 : i.widthM * i.lengthM
+  if (!(area > 0) || !(i.lumenPerLight > 0)) return null
+  const space = spaceById(i.spaceId)
+  const total = neededLumens(area, space.lux, i.heightM, i.type, i.intensity)
+  const count = lightCountFor(total, i.lumenPerLight)
+  const size = i.pyung !== null ? `${num(i.pyung, 1)}평` : `${num(i.widthM, 2)}×${num(i.lengthM, 2)}m`
+  const lux = Math.round(space.lux * INTENSITY[i.intensity].factor)
+  const opts = [
+    i.intensity !== 'standard' && INTENSITY[i.intensity].label,
+    i.type !== 'direct' && LIGHTING_TYPE[i.type].name,
+  ].filter(Boolean).join(' · ')
+  return {
+    card: {
+      tool: '조명 밝기 계산기',
+      context: `${space.name} ${size} (${num(area, 1)}㎡) · 천장 ${num(i.heightM, 2)}m${opts ? ` · ${opts}` : ''}`,
+      label: `1개 ${num(i.lumenPerLight)} lm 조명으로`,
+      value: `${count.toLocaleString('ko-KR')}개`,
+      lines: [
+        { label: '필요한 총 밝기', value: `${num(total)} lm` },
+        { label: '목표 밝기', value: `${lux.toLocaleString('ko-KR')} lux` },
+        { label: '추천 색온도', value: `${space.kMin.toLocaleString('ko-KR')}~${space.kMax.toLocaleString('ko-KR')}K` },
+      ],
+      basis: '공간별 밝기는 계산기 가정값 · 약식 계산(조명률·보수율 미반영)',
+    },
+    params: {
+      s: i.spaceId,
+      py: i.pyung ?? undefined,
+      w: i.pyung === null ? i.widthM : undefined,
+      l: i.pyung === null ? i.lengthM : undefined,
+      h: i.heightM !== CEILING_BASE_M ? i.heightM : undefined,
+      i: i.intensity !== 'standard' ? i.intensity : undefined,
+      k: i.type !== 'direct' ? i.type : undefined,
+      lm: i.lumenPerLight !== DEFAULT_LUMEN_PER_LIGHT ? i.lumenPerLight : undefined,
+    },
+    text: `${space.name} ${size}에는 ${num(i.lumenPerLight)} lm 조명 ${count}개 (필요 밝기 ${num(total)} lm)`,
+  }
 }

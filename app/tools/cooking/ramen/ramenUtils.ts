@@ -9,6 +9,7 @@
    ※ 1일 영양성분 기준치·WHO 나트륨 권고는 lib/krNutritionDailyValues.ts 단일 소스.
    ────────────────────────────────────────────────────── */
 import { KR_DAILY_VALUE, WHO_SODIUM_LIMIT_MG } from '@/lib/krNutritionDailyValues'
+import { intParam, type ShareSpec } from '@/lib/shareSpec'
 
 export { KR_DAILY_VALUE }
 /** WHO 성인 나트륨 권고(하루 2,000mg 미만) — lib/krNutritionDailyValues */
@@ -535,4 +536,77 @@ export function formatTime(seconds: number): string {
 
 export function formatWater(ml: number): string {
   return `${ml.toLocaleString('ko-KR')} ml`
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) ───
+   링크 ?r=shin&n=2&b=mild&t=firm&p=egg.green-onion — 라면·개수만 필수, 국물·익힘·토핑은 기본값이면 뺀다.
+   국물 농도는 국물라면에서만 결과를 바꾸므로 다른 라면이면 담지 않는다. 토핑은 '.'로 잇는다(id에 '.'이 없다). */
+export interface RamenShareInput {
+  ramenId: string
+  count: number
+  brothId: string
+  textureId: string
+  toppings: string[]
+}
+
+/** 화면의 개수 칩(1~5개) */
+export const RAMEN_SHARE_COUNT_MAX = 5
+
+/** 링크 쿼리 → 입력값. 라면이 목록에 없으면 null, 나머지 값이 틀리면 기본값으로 */
+export function ramenShareInput(p: URLSearchParams): RamenShareInput | null {
+  const r = p.get('r')
+  if (!r || !RAMEN_TYPES.some(x => x.id === r)) return null
+  const n = intParam(p, 'n', 1, RAMEN_SHARE_COUNT_MAX) ?? 1
+  const b = p.get('b')
+  const t = p.get('t')
+  const toppings = (p.get('p') ?? '').split('.').filter(id => TOPPINGS.some(x => x.id === id))
+  return {
+    ramenId: r,
+    count: n,
+    brothId: b && BROTH_STRENGTH.some(x => x.id === b) ? b : 'normal',
+    textureId: t && NOODLE_TEXTURE.some(x => x.id === t) ? t : DEFAULT_TEXTURE_ID,
+    toppings: [...new Set(toppings)],
+  }
+}
+
+/** 공유 카드·링크·문장 — 화면의 결과(calcRamen)와 같은 값 */
+export function ramenShare(i: RamenShareInput): ShareSpec | null {
+  const r = calcRamen({ ramenId: i.ramenId, count: i.count, brothStrengthId: i.brothId, textureId: i.textureId, toppings: i.toppings })
+  if (!r) return null
+  const ramen = r.ramenInfo
+  const isCup = ramen.type === 'cup'
+  const broth = ramen.type === 'broth' && i.brothId !== 'normal' ? BROTH_STRENGTH.find(b => b.id === i.brothId) : undefined
+  const texture = i.textureId !== DEFAULT_TEXTURE_ID ? NOODLE_TEXTURE.find(t => t.id === i.textureId) : undefined
+  const water = `${r.recommendedWater.toLocaleString('ko-KR')}ml`
+  const when = isCup ? '물 붓고' : '면 넣고'
+  const context = [
+    `${ramen.name} ${i.count}개`,
+    broth && `국물 ${broth.name}`,
+    texture && `면 ${texture.name}`,
+    i.toppings.length > 0 && `토핑 ${i.toppings.length}가지`,
+  ].filter(Boolean).join(' · ')
+  return {
+    card: {
+      tool: '라면 물양 계산기',
+      context,
+      label: isCup ? `컵 안쪽 물선까지${i.count > 1 ? ` · ${i.count}개 합계` : ''}` : '권장 물양',
+      value: water,
+      lines: [
+        { label: `${when} 조리`, value: formatTime(r.cookTimeSeconds) },
+        isCup
+          ? { label: '물양 범위', value: `${r.rangeMin.toLocaleString('ko-KR')}~${r.rangeMax.toLocaleString('ko-KR')}ml` }
+          : { label: '냄비', value: `${r.potDiameter}cm (${r.potLiters}L)` },
+        { label: i.toppings.length > 0 ? '열량 (토핑 포함)' : '열량', value: `${r.totalKcal.toLocaleString('ko-KR')}kcal` },
+      ],
+      basis: '제조사 봉지 표기 기준 · 개수·농도·토핑 보정은 추정',
+    },
+    params: {
+      r: i.ramenId,
+      n: i.count,
+      b: broth ? i.brothId : undefined,
+      t: texture ? i.textureId : undefined,
+      p: i.toppings.length > 0 ? i.toppings.join('.') : undefined,
+    },
+    text: `${ramen.name} ${i.count}개는 물 ${water}, ${when} ${formatTime(r.cookTimeSeconds)}`,
+  }
 }

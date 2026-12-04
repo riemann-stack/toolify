@@ -157,3 +157,12 @@
 .dlRight { flex: 1; min-width: 140px; }
 .dlDesc { margin-top: 6px; font-size: 14px; color: var(--muted-strong); }
 .dlMeta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* ── 링크로 받은 측정 결과(2026-12 결과 공유) — 비교용, 내 결과 영수증과 구분되게 옅은 테두리 카드 ── */
+.received { border-style: dashed; }
+.receivedMain { display: flex; align-items: baseline; gap: 2px; margin: 0; }
+.receivedNum { font-family: var(--font-num); font-size: 36px; font-weight: 500; line-height: 1.1; color: var(--text); }
+.receivedUnit { font-size: 15px; font-weight: 600; color: var(--muted-strong); }
+.receivedVerdict { margin-left: 10px; font-size: 15px; font-weight: 700; }
+.receivedMeta { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted-strong); }
+.receivedHint { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text); }

@@ -189,6 +189,7 @@ export default function HomePage() {
                   <li key={href}>
                     <Link href={href} data-cat={x.catId}>
                       <span className={styles.hmRankN}>{i + 1}</span>
+                      <ToolIconTile href={href} size="sm" />
                       <span className={styles.hmRankB}><b>{x.tool.name}</b><span>{x.tool.desc}</span></span>
                       <span className={styles.hmRankC}>{shortCat(x.catName)}</span>
                     </Link>

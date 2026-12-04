@@ -4,17 +4,21 @@
    ─ 오늘: 서버·하이드레이션은 빌드 날짜(buildDate), 그 뒤 기기 날짜(useSyncExternalStore) — 올해·간지 탭 기준 해·설날 안내.
    ─ 결과 status는 제목·한 줄만(표·목록은 밖) + data-result-label(입력) — 보관함·레일이 '서기 1592년' → '선조 25년 · 임진년'을 읽는다.
      제목은 '· ○○년'(간지)으로 끝낸다 — resultProbe가 끝의 '년'을 단위로 떼어 '25 년'처럼 띄우지 않게.
-   ─ ?tab=era2ad|ad2era|ganjji|timeline 딥링크(useInitialTab). */
+   ─ ?tab=era2ad|ad2era|ganjji|timeline 딥링크(useInitialTab).
+   ─ 결과 공유(2026-12): 연호→서기·서기→연호 결과 아래 [결과 이미지 공유]·[링크 공유] — 링크 값은 historyEraData의
+     historyEraShareInput·historyEraShare가 만들고 읽는다(각 탭이 마운트 뒤 useUrlParams로). */
 import { useId, useMemo, useState, useSyncExternalStore } from 'react'
 import styles from './history-era.module.css'
 import RollingNumber from '@/components/RollingNumber'
 import { useInitialTab } from '@/components/useInitialTab'
+import { useUrlParams } from '@/components/useUrlParams'
+import ShareResult from '@/components/ShareResult'
 import { todayStr } from '@/lib/date'
 import { lunarToSolar } from '@/lib/krLunar'
 import {
   ANIMALS, BRANCHES_HJ, BRANCHES_KR, ERAS, EVENTS, JOSEON_KINGS, STEMS_HJ, STEMS_KR,
   adDisplay, adShort, eraFullName, eraHeadline, eraToAD, erasOfYear, ganjjiName, ganjjiOf, isEraBoundary, kingName, kingToAD,
-  searchEvents, type EraGroup,
+  searchEvents, historyEraShare, historyEraShareInput, type EraGroup,
 } from './historyEraData'
 import ResultBand from '@/components/ResultBand'
 
@@ -138,6 +142,22 @@ function EraToADTab() {
   const [yearStr, setYearStr] = useState('')
   const hintId = useId()
 
+  // 공유 링크(?tab=era2ad&e=dangi&y=4359 · &k=4&y=28)로 열면 같은 입력으로 — 마운트 뒤 1회, 있는 연호·연도만
+  useUrlParams((p) => {
+    const i = historyEraShareInput(p)
+    if (!i || i.tab !== 'era2ad') return
+    if ('kingNum' in i) {
+      setEraType('joseon')
+      setKingIdx(Math.max(0, JOSEON_KINGS.findIndex((k) => k.num === i.kingNum)))
+    } else {
+      const era = ERAS.find((e) => e.id === i.eraId)
+      if (!era) return
+      setEraType(era.group)
+      setEraId(era.id)
+    }
+    setYearStr(String(i.y))
+  })
+
   const currentEra = ERAS.find((e) => e.id === eraId)
   const currentKing = JOSEON_KINGS[kingIdx]
   const y = parseYear(yearStr)
@@ -180,6 +200,11 @@ function EraToADTab() {
   const inputDesc = y === null ? '' : eraType === 'joseon'
     ? `조선 ${currentKing.name} ${y}년`
     : currentEra ? `${eraFullName(currentEra)} ${y}년` : ''
+
+  const share = useMemo(() => {
+    if (y === null || result === null || 'error' in result) return null
+    return historyEraShare(eraType === 'joseon' ? { tab: 'era2ad', kingNum: currentKing.num, y } : { tab: 'era2ad', eraId, y })
+  }, [y, result, eraType, currentKing, eraId])
 
   // 개원·퇴위(즉위·전위)가 있던 해 — 연 단위 변환이라 월일에 따라 두 연호가 병존. 단기·불기·황기 같은 기원 연도는 해당 없음
   const isBoundaryYear = result !== null && !('error' in result) && (
@@ -259,6 +284,7 @@ function EraToADTab() {
           </ResultBand>
         )
       )}
+      {share && <ShareResult {...share} path="/tools/date/history-era" fileName="youtil-history-era" />}
     </div>
   )
 }
@@ -270,6 +296,14 @@ function ADToEraTab() {
   const [bce, setBce] = useState(false)
   const hintId = useId()
 
+  // 공유 링크(?tab=ad2era&y=1592 · &bce=1)로 열면 같은 연도로 — 마운트 뒤 1회
+  useUrlParams((p) => {
+    const i = historyEraShareInput(p)
+    if (!i || i.tab !== 'ad2era') return
+    setYearStr(String(i.y))
+    setBce(i.bce)
+  })
+
   const y = parseYear(yearStr)
   const invalid = yearStr.trim() !== '' && y === null
   const adYear = y === null ? null : bce ? 1 - y : y
@@ -277,6 +311,7 @@ function ADToEraTab() {
   const headline = adYear === null ? '' : eraHeadline(adYear, matches)
   // 이 해에 개원·종료(즉위·전위)된 연호가 있으면 연 단위 변환 한계 안내(단기·불기·황기의 기원 해는 빼고)
   const boundary = adYear !== null && isEraBoundary(adYear)
+  const share = useMemo(() => (y === null ? null : historyEraShare({ tab: 'ad2era', y, bce })), [y, bce])
 
   return (
     <div className={styles.section}>
@@ -334,6 +369,7 @@ function ADToEraTab() {
           </div>
         </ResultBand>
       )}
+      {share && <ShareResult {...share} path="/tools/date/history-era" fileName="youtil-history-era" />}
     </div>
   )
 }

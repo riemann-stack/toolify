@@ -4,6 +4,7 @@
    ─ 간지 이름은 lib/krLunar(간지 단일 소스). 여기 간지는 서기 해에 붙인다 — 띠·간지가 실제로 바뀌는 날은 설날(사주는 입춘)이라
      연초~설날 전날 사이는 화면에서 따로 안내한다. */
 import { STEMS_HANGUL, STEMS_HANJA, BRANCHES_HANGUL, BRANCHES_HANJA, ZODIAC_ANIMALS } from '@/lib/krLunar'
+import { intParam, type ShareSpec } from '@/lib/shareSpec'
 
 export const STEMS_KR = STEMS_HANGUL
 export const STEMS_HJ = STEMS_HANJA
@@ -280,4 +281,94 @@ export function searchEvents(list: [number, string][], query: string): [number, 
   const byYear = !/[.·ㆍ・\-_]/.test(target)
   return list.filter(([y, label]) =>
     (byYear && normSearch(y > 0 ? String(y) : `기원전 ${1 - y}`).includes(q)) || normSearch(label).includes(q))
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) — 연호→서기·서기→연호 탭 ───
+   링크 ?tab=era2ad&e=dangi&y=4359 · ?tab=era2ad&k=4&y=28(조선 4대 세종 28년) · ?tab=ad2era&y=1592 · ?tab=ad2era&y=57&bce=1.
+   tab은 useInitialTab이 읽고, 나머지는 각 탭이 마운트 뒤 읽는다(useUrlParams). 카드에는 한자를 넣지 않는다(미리보기 글꼴). */
+export type HistoryEraShareInput =
+  | { tab: 'era2ad'; eraId: string; y: number }
+  | { tab: 'era2ad'; kingNum: number; y: number }
+  | { tab: 'ad2era'; y: number; bce: boolean }
+
+const YEAR_MAX = 9999
+
+export function historyEraShareInput(p: URLSearchParams): HistoryEraShareInput | null {
+  const tab = p.get('tab')
+  const y = intParam(p, 'y', 1, YEAR_MAX)
+  if (y === null) return null
+  if (tab === 'ad2era') return { tab, y, bce: p.get('bce') === '1' }
+  if (tab !== 'era2ad') return null
+  const k = intParam(p, 'k', 1, JOSEON_KINGS.length)
+  if (k !== null) {
+    const king = JOSEON_KINGS.find(x => x.num === k)
+    return king && kingToAD(king, y) !== null ? { tab, kingNum: k, y } : null
+  }
+  const era = ERAS.find(x => x.id === p.get('e'))
+  return era && eraToAD(era, y) !== null ? { tab, eraId: era.id, y } : null
+}
+
+export function historyEraShare(i: HistoryEraShareInput): ShareSpec | null {
+  if (i.tab === 'ad2era') {
+    const ad = i.bce ? 1 - i.y : i.y
+    const matches = erasOfYear(ad)
+    const { b } = ganjjiOf(ad)
+    // 표의 연호 줄 2개 — 조선 왕 → 한국 연호 → 단기 → 일본 → 중국 → 불기 순으로 고르고, 끝의 한자 괄호는 뺀다
+    // ('대한민국 (임시정부 기년) (大韓民國)' → '대한민국 (임시정부 기년)') + 간지 줄
+    const rank = (m: EraMatch) =>
+      m.group === 'joseon' ? 0 : m.group === 'korean' && !m.epoch ? 1 : m.short.startsWith('단기 ') ? 2
+        : m.group === 'japanese' ? 3 : m.group === 'chinese' ? 4 : 5
+    const lines = [...matches].sort((a, b) => rank(a) - rank(b)).slice(0, 2)
+      .map(m => ({ label: m.label.replace(/\s*\([^)]*[\u3400-\u9fff][^)]*\)$/u, ''), value: m.value }))
+    lines.push({ label: '간지·띠', value: `${ganjjiName(ad)}년 · ${ANIMALS[b]}띠` })
+    return {
+      card: {
+        tool: '연호·연대 변환기',
+        context: adDisplay(ad),
+        label: matches.length > 0 ? '그해의 연호·기년' : '그해의 간지',
+        value: eraHeadline(ad, matches),
+        lines,
+        basis: '연 단위 변환 · 연호가 바뀐 해는 월일에 따라 다를 수 있음',
+      },
+      params: { tab: 'ad2era', y: i.y, bce: i.bce ? 1 : undefined },
+      text: `${adDisplay(ad)}은 ${eraHeadline(ad, matches)}`,
+    }
+  }
+  let ad: number | null
+  let from: string
+  let params: ShareSpec['params']
+  let reign: string | null = null
+  if ('kingNum' in i) {
+    const king = JOSEON_KINGS.find(x => x.num === i.kingNum)
+    if (!king) return null
+    ad = kingToAD(king, i.y)
+    from = `조선 ${king.name} ${i.y}년`
+    reign = `${king.num}대 ${kingName(king)} · 재위 ${king.accAD}~${king.endAD}`
+    params = { tab: 'era2ad', k: king.num, y: i.y }
+  } else {
+    const era = ERAS.find(x => x.id === i.eraId)
+    if (!era) return null
+    ad = eraToAD(era, i.y)
+    from = `${eraFullName(era)} ${i.y}년`
+    params = { tab: 'era2ad', e: era.id, y: i.y }
+  }
+  if (ad === null) return null
+  const { b } = ganjjiOf(ad)
+  const lines = [
+    { label: '간지', value: `${ganjjiName(ad)}년` },
+    { label: '띠', value: `${ANIMALS[b]}띠` },
+  ]
+  if (reign) lines.push({ label: '조선', value: reign })
+  return {
+    card: {
+      tool: '연호·연대 변환기',
+      context: from,
+      label: '서기로는',
+      value: adDisplay(ad),
+      lines,
+      basis: '연 단위 변환 · 연호가 바뀐 해는 월일에 따라 다를 수 있음',
+    },
+    params,
+    text: `${from}은 ${adDisplay(ad)} (${ganjjiName(ad)}년)`,
+  }
 }

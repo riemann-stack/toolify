@@ -392,3 +392,11 @@
   color: var(--muted-strong);
 }
 .privacy strong { color: var(--text); }
+
+/* 링크로 받은 음역대 — 결과 띠 아래 안내 + 내 음역 재 보기(2026-12 결과 공유) */
+.linkNote {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px; border-radius: var(--radius-m);
+  background: var(--bg2); border: 1px solid var(--border);
+}
+.linkNote p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted-strong); }

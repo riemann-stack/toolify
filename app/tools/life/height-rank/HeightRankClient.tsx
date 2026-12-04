@@ -6,7 +6,7 @@ import ShareResult from '@/components/ShareResult'
 import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   BANDS, OVERALL_MEAN, MMA_2024_MEAN, BAND_SAMPLE_TOTAL, MODEL_FIT, calcHeightRank, rankAcrossBands, medianOneCmPp,
-  topLabel, sanitizeHeightInput, rangeWarningReady, tallestBand, oldestBand, TAIL_CLAMP_PCT,
+  topLabel, sanitizeHeightInput, rangeWarningReady, tallestBand, oldestBand, TAIL_CLAMP_PCT, heightRankShare,
   type Gender,
 } from './heightRankData'
 import s from './height-rank.module.css'
@@ -91,6 +91,10 @@ export default function HeightRankClient() {
   const band = BANDS[gender].find((b) => b.id === bandId)!
   const h = parseFloat(height)
   const show = !!result && !result.warning
+  const share = useMemo(
+    () => (show && isFinite(h) && h > 0 ? heightRankShare({ gender, bandId, height: h }) : null),
+    [show, gender, bandId, h],
+  )
   const showWarn = !!result?.warning && rangeWarningReady(height, blurred)
   const gLabel = gender === 'M' ? '남성' : '여성'
   const tallest = tallestBand(gender)
@@ -174,26 +178,8 @@ export default function HeightRankClient() {
         </div>
       </ResultBand>
 
-      {/* 결과 공유 — 이미지·링크(키·성별·연령대만 담는다) */}
-      {show && result && isFinite(h) && h > 0 && (
-        <ShareResult
-          card={{
-            tool: '키 백분위 계산기',
-            context: `${gLabel} · ${band.label} · 키 ${h}cm`,
-            label: `같은 ${gLabel} ${band.label} 100명 중`,
-            value: topLabel(result.topPct, result.clamped),
-            lines: [
-              { label: '100명이 키순으로 서면', value: `앞에서 약 ${result.rankIn100}번째` },
-              { label: `평균 ${band.mean.toFixed(1)}cm보다`, value: `${result.diff >= 0 ? '+' : '−'}${Math.abs(result.diff).toFixed(1)}cm` },
-            ],
-            basis: '사이즈코리아 8차 인체치수조사 실측 통계로 추정',
-          }}
-          path="/tools/life/height-rank"
-          params={{ g: gender, a: bandId, h }}
-          text={`키 ${h}cm는 ${gLabel} ${band.label} 중 ${topLabel(result.topPct, result.clamped)}`}
-          fileName="youtil-height-rank"
-        />
-      )}
+      {/* 결과 공유 — 이미지·링크(키·성별·연령대만 담는다, heightRankShare) */}
+      {share && <ShareResult {...share} path="/tools/life/height-rank" fileName="youtil-height-rank" />}
 
       {/* 연령대별 비교 */}
       {show && across.length > 0 && (

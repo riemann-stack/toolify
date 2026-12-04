@@ -18,9 +18,12 @@ const plex = {
   700: fontCodePoints(readFileSync(join(DIR, 'IBMPlexSansKR-Bold.woff'))),
 }
 
-// 굵기별로 그리는 글 — lib/toolOgCard.ts: 이름·분야·브랜드·문구 700, 설명 500(+ 줄임표)
+// 결과 미리보기 그림(lib/resultOgCard.ts)의 카드에 들어가는, Plex에 없는 글자 — 화폐가치 환산기의 옛 화폐 단위(1945~1952년)
+const RESULT_CARD_EXTRA = '圓'
+
+// 굵기별로 그리는 글 — lib/toolOgCard.ts: 이름·분야·브랜드·문구 700, 설명 500(+ 줄임표) / lib/resultOgCard.ts: 결과 카드 500
 const text = {
-  500: categories.flatMap(c => c.tools.map(t => t.desc)).join('') + '…',
+  500: categories.flatMap(c => c.tools.map(t => t.desc)).join('') + '…' + RESULT_CARD_EXTRA,
   700: categories.flatMap(c => [c.name, ...c.tools.map(t => t.name)]).join('') + TOOL_OG_FIXED.brand + TOOL_OG_FIXED.tagline,
 }
 

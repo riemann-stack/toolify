@@ -10,7 +10,7 @@ import { createElement as h, type ReactElement } from 'react'
 import { ImageResponse } from 'next/og'
 import { readFont, type FontInfo } from './fontTables'
 import { TOOL_ICON_PATHS } from './toolIconPaths'
-import { TOOL_OG_FIXED, TOOL_OG_SIZE, toolOgSpec, type ToolOgSpec } from './toolOgImage'
+import { TOOL_OG_FIXED, TOOL_OG_SIZE, toolOgSpec, type ToolOgColors, type ToolOgSpec } from './toolOgImage'
 
 export const OG_FONT_DIR = join(process.cwd(), 'assets', 'og-fonts')
 
@@ -26,8 +26,8 @@ export const OG_FONT_FILES = [
 type OgFont = { name: string; data: Buffer; weight: 500 | 700; style: 'normal' }
 let fontCache: OgFont[] | null = null
 
-/** 같은 배열을 계속 넘겨 글꼴 해석을 한 번만 하게 한다 */
-function ogFonts(): OgFont[] {
+/** 같은 배열을 계속 넘겨 글꼴 해석을 한 번만 하게 한다(결과 미리보기 그림 lib/resultOgCard도 같은 글꼴) */
+export function ogFonts(): OgFont[] {
   if (!fontCache) {
     fontCache = OG_FONT_FILES
       .filter(f => f.name !== 'Fallback' || existsSync(join(OG_FONT_DIR, f.file)))
@@ -36,18 +36,18 @@ function ogFonts(): OgFont[] {
   return fontCache
 }
 
-function icon(name: string, size: number, color: string): ReactElement {
+export function ogIcon(name: string, size: number, color: string): ReactElement {
   const paths = TOOL_ICON_PATHS[name] ?? []
   return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' },
     ...paths.map((d, i) => h('path', { key: i, d })))
 }
 
 /** 헤더 로고(app/icon.svg와 같은 모양 — 코발트 잉크 칸 + 종이 줄 두 개) */
-function logo(size: number, s: ToolOgSpec): ReactElement {
+export function ogLogo(size: number, c: Pick<ToolOgColors, 'accent' | 'bg2'>): ReactElement {
   return h('svg', { width: size, height: size, viewBox: '0 0 28 28' },
-    h('rect', { width: 28, height: 28, rx: 8, fill: s.colors.accent }),
-    h('rect', { x: 7.5, y: 9.5, width: 13, height: 3, rx: 1.5, fill: s.colors.bg2 }),
-    h('rect', { x: 7.5, y: 15.5, width: 8.5, height: 3, rx: 1.5, fill: s.colors.bg2 }))
+    h('rect', { width: 28, height: 28, rx: 8, fill: c.accent }),
+    h('rect', { x: 7.5, y: 9.5, width: 13, height: 3, rx: 1.5, fill: c.bg2 }),
+    h('rect', { x: 7.5, y: 15.5, width: 8.5, height: 3, rx: 1.5, fill: c.bg2 }))
 }
 
 let metricCache: Record<500 | 700, FontInfo[]> | null = null
@@ -63,9 +63,13 @@ function fontInfos(): Record<500 | 700, FontInfo[]> {
   return metricCache
 }
 
-/** 글자 크기·자간으로 잰 한 줄의 폭(px). 글꼴에 없는 글자는 1em으로 친다 */
-function measurer(weight: 500 | 700, size: number, letterSpacing: number): (s: string) => number {
-  const fonts = fontInfos()[weight]
+let monoCache: FontInfo | null = null
+
+/** 글자 크기·자간으로 잰 한 줄의 폭(px). 글꼴에 없는 글자는 1em으로 친다.
+ *  mono면 숫자 글꼴(DM Mono)을 먼저 보고 없는 글자(한글 등)는 Plex로 — 이미지 생성기가 fontFamily 'Mono'를 그리는 순서 */
+export function measurer(weight: 500 | 700, size: number, letterSpacing: number, mono = false): (s: string) => number {
+  if (mono && !monoCache) monoCache = readFont(ogFonts().find(f => f.name === 'Mono')!.data)
+  const fonts = mono ? [monoCache!, ...fontInfos()[weight]] : fontInfos()[weight]
   return (s: string) => {
     let w = 0
     for (const ch of s) {
@@ -164,10 +168,10 @@ export function toolOgElement(s: ToolOgSpec): ReactElement {
     h('div', { style: { display: 'flex', flexDirection: 'column', width: CARD_W } },
       h('div', { style: { display: 'flex', flexDirection: 'column', background: c.bg2, borderRadius: '20px 20px 0 0', padding: '40px 56px 34px', boxShadow: `0 24px 40px ${c.shadow}` } },
         h('div', { style: { display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 26, borderBottom: dashed } },
-          h('div', { style: { display: 'flex', width: 64, height: 64, borderRadius: 18, background: c.soft, alignItems: 'center', justifyContent: 'center' } }, icon(s.icon, 38, c.ink)),
+          h('div', { style: { display: 'flex', width: 64, height: 64, borderRadius: 18, background: c.soft, alignItems: 'center', justifyContent: 'center' } }, ogIcon(s.icon, 38, c.ink)),
           h('span', { style: { fontSize: 26, fontWeight: 700, color: c.ink } }, s.catName),
           h('div', { style: { display: 'flex', marginLeft: 'auto', alignItems: 'center', gap: 10 } },
-            logo(36, s),
+            ogLogo(36, c),
             h('span', { style: { fontSize: 28, fontWeight: 700 } }, TOOL_OG_FIXED.brand))),
         h('div', { style: { display: 'flex', flexDirection: 'column', marginTop: 30, fontSize: nameSize, fontWeight: 700, lineHeight: 1.12, letterSpacing: nameSize === 72 ? -2.2 : -1.8 } },
           ...name.lines.map((l, i) => h('div', { key: i, style: { display: 'flex', whiteSpace: 'nowrap' } }, l))),

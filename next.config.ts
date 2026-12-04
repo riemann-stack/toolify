@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 결과 미리보기(2026-12): 결과 그림(/og/r/…)은 요청마다 그리므로 함수에 글꼴과 색 토큰(app/globals.css — lib/toolOgImage가 읽는다)을 싣는다.
+  // 도구별 그림(/og/tools/…)은 빌드 때 그려 정적 파일로 나가므로 필요 없다.
+  outputFileTracingIncludes: {
+    '/og/r/**': ['./assets/og-fonts/**/*', './app/globals.css'],
+    '/s/**': ['./app/globals.css'],
+  },
   async redirects() {
     return [
       // 스포츠 카테고리 정리: /tools/health/* → /tools/sports/* 영구 이동 (SEO 보존)

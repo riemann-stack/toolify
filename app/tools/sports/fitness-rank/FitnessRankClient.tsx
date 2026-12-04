@@ -6,6 +6,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   ITEMS, MS2024, BAND_LABEL, calcFitness, rankAcrossBands, bandMarks, bandsOf, findItem, quantile, pdf,
+  fmtRecord as fmt, fmtMean as fmt1, fitnessTopText as topText, fitnessRankShare,
   type ItemId, type Sex, type ItemDef, type MeanSd,
 } from './fitnessRankData'
 import s from './fitness-rank.module.css'
@@ -14,10 +15,6 @@ import ResultBand from '@/components/ResultBand'
 const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
 const ITEM_IDS = ITEMS.map((it) => it.id)
 const f1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-/** 항목 단위에 맞춘 기록 표기 — 회는 정수, kg·cm는 소수 1자리 */
-const fmt = (item: ItemDef, n: number) => (item.decimal ? f1(n) : Math.round(n).toLocaleString('ko-KR')) + item.unit
-/** 평균·차이는 표처럼 소수 1자리 */
-const fmt1 = (item: ItemDef, n: number) => f1(n) + item.unit
 
 /** 분포 곡선 — 내 기록보다 낮은 쪽을 칠한다(오른쪽이 기록 좋은 쪽) */
 function DistCurve({ item, ms, value }: { item: ItemDef; ms: MeanSd; value: number }) {
@@ -96,8 +93,7 @@ export default function FitnessRankClient() {
   }
   const flipSign = () => setValue((v) => (v.startsWith('-') ? v.slice(1) : v === '' ? '-' : `-${v}`))
 
-  const topText = (r: NonNullable<typeof result>) =>
-    r.clamped === 'top' ? '상위 0.1% 이내' : r.clamped === 'bottom' ? '하위 0.1% 이내' : `상위 ${f1(r.topPct)}%`
+  const share = result ? fitnessRankShare({ itemId, sex, bandId: band, value: result.value }) : null
 
   return (
     <div className={s.wrap}>
@@ -196,26 +192,8 @@ export default function FitnessRankClient() {
         </div>
       </ResultBand>
 
-      {/* 결과 공유 */}
-      {result && (
-        <ShareResult
-          card={{
-            tool: '체력 백분위 계산기',
-            context: `${sexLabel} · ${bandLabel} · ${item.name} ${fmt(item, result.value)}`,
-            label: `같은 ${sexLabel} ${bandLabel} 100명 중`,
-            value: topText(result),
-            lines: [
-              { label: '기록 좋은 쪽부터', value: `${result.rank}번째` },
-              { label: `평균 ${fmt1(item, ms[0])}보다`, value: `${result.diff >= 0 ? '+' : '−'}${fmt1(item, Math.abs(result.diff))}` },
-            ],
-            basis: '2024 국민체력측정통계로 추정',
-          }}
-          path="/tools/sports/fitness-rank"
-          params={{ i: itemId, g: sex, a: band, v: result.value }}
-          text={`${item.name} ${fmt(item, result.value)}는 ${sexLabel} ${bandLabel} 중 ${topText(result)}`}
-          fileName="youtil-fitness-rank"
-        />
-      )}
+      {/* 결과 공유 — fitnessRankShare(카카오톡 미리보기와 같은 값) */}
+      {share && <ShareResult {...share} path="/tools/sports/fitness-rank" fileName="youtil-fitness-rank" />}
 
       {/* 연령대별 비교 */}
       {result && across.length > 0 && (

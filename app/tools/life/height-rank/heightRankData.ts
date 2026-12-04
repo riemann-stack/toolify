@@ -9,6 +9,7 @@
    - 극단 꼬리(상·하위 0.1% 밖)는 오차가 커질 수 있어 '이내'로만 표시(TAIL_CLAMP_PCT).
    ────────────────────────────────────────────────────── */
 import { HEIGHT_BANDS, type Gender, type HeightBand } from '@/lib/krBodySize'
+import { decParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
 
 export {
   BAND_SAMPLE_TOTAL, PRESS_RELEASE_SAMPLE, OVERALL_MEAN, MMA_2024_MEAN, MMA_MEAN_BY_YEAR, MMA_2025_EXAMINEES,
@@ -158,4 +159,39 @@ export function tallestBand(gender: Gender): Band {
 }
 export function oldestBand(gender: Gender): Band {
   return BANDS[gender][BANDS[gender].length - 1]
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) — 화면의 [결과 이미지 공유]와 카카오톡 미리보기(/s/life/height-rank)가 같이 쓴다 ─── */
+export interface HeightShareInput { gender: Gender; bandId: string; height: number }
+
+/** 공유 링크 ?g=M&a=25-29&h=181 — 셋 다 맞아야 한다(화면은 하나만 있어도 그 값만 넣는다) */
+export function heightRankShareInput(p: URLSearchParams): HeightShareInput | null {
+  const gender = pickParam(p, 'g', ['M', 'F'] as const)
+  const bandId = p.get('a')
+  const height = decParam(p, 'h', 100, 230)
+  if (!gender || !bandId || height === null || !BANDS[gender].some((b) => b.id === bandId)) return null
+  return { gender, bandId, height }
+}
+
+/** 공유 카드·링크·문장 — 범위 경고가 뜨는 키(성인 통계 밖)는 공유하지 않는다(null) */
+export function heightRankShare(i: HeightShareInput): ShareSpec | null {
+  const r = calcHeightRank(i.gender, i.bandId, String(i.height))
+  if (!r || r.warning) return null
+  const gLabel = i.gender === 'M' ? '남성' : '여성'
+  const top = topLabel(r.topPct, r.clamped)
+  return {
+    card: {
+      tool: '키 백분위 계산기',
+      context: `${gLabel} · ${r.band.label} · 키 ${i.height}cm`,
+      label: `같은 ${gLabel} ${r.band.label} 100명 중`,
+      value: top,
+      lines: [
+        { label: '100명이 키순으로 서면', value: `앞에서 약 ${r.rankIn100}번째` },
+        { label: `평균 ${r.band.mean.toFixed(1)}cm보다`, value: `${r.diff >= 0 ? '+' : '−'}${Math.abs(r.diff).toFixed(1)}cm` },
+      ],
+      basis: '사이즈코리아 8차 인체치수조사 실측 통계로 추정',
+    },
+    params: { g: i.gender, a: i.bandId, h: i.height },
+    text: `키 ${i.height}cm는 ${gLabel} ${r.band.label} 중 ${top}`,
+  }
 }

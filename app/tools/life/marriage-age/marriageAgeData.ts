@@ -13,6 +13,8 @@
      '75세 이상'은 75~79세로 둔다(입력 상한 79세).
    ────────────────────────────────────────────────────── */
 
+import { intParam, pickParam, type ShareSpec } from '@/lib/shareSpec'
+
 export type Sex = 'M' | 'F'
 export type Year = '2025' | '2024'
 
@@ -197,4 +199,38 @@ export function regionBandShares(region: Region, sex: Sex): number[] {
 export function singleAgeBars(sex: Sex, year: Year = LATEST): { age: number; share: number }[] {
   const { total } = COUPLES[year]
   return COUPLES[year][sex].filter(([a, b, n]) => a === b && a >= 18 && n > 0).map(([a, , n]) => ({ age: a, share: (n / total) * 100 }))
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) — 화면의 [결과 이미지 공유]와 카카오톡 미리보기(/s/life/marriage-age)가 같이 쓴다 ─── */
+const SEX_LABEL: Record<Sex, string> = { M: '남성', F: '여성' }
+const pct1 = (n: number) => n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+
+export interface MarriageShareInput { sex: Sex; age: number }
+
+/** 공유 링크 ?g=F&a=31 — 둘 다 맞아야 한다(지역 r은 결과 카드에 쓰지 않는다) */
+export function marriageAgeShareInput(p: URLSearchParams): MarriageShareInput | null {
+  const sex = pickParam(p, 'g', ['M', 'F'] as const)
+  const age = intParam(p, 'a', AGE_MIN, AGE_MAX)
+  return sex && age !== null ? { sex, age } : null
+}
+
+export function marriageAgeShare(i: MarriageShareInput): ShareSpec | null {
+  const r = ageRank(i.sex, i.age)
+  if (!r) return null
+  const sexLabel = SEX_LABEL[i.sex]
+  return {
+    card: {
+      tool: '결혼 나이 백분위 계산기',
+      context: `${sexLabel} · 만 ${r.age}세 첫 결혼`,
+      label: `${LATEST}년 첫 결혼한 ${sexLabel} 100명 중`,
+      value: `${r.rank}번째`,
+      lines: [
+        { label: '나보다 일찍 결혼', value: `${pct1(r.younger)}%` },
+        { label: '나보다 늦게 결혼', value: `${pct1(r.older)}%` },
+      ],
+      basis: `${LATEST} 인구동향조사 혼인통계(초혼 부부 ${COUPLES[LATEST].total.toLocaleString('ko-KR')}쌍)`,
+    },
+    params: { g: i.sex, a: r.age },
+    text: `만 ${r.age}세 첫 결혼은 ${LATEST}년 첫 결혼한 ${sexLabel} 100명 중 ${r.rank}번째`,
+  }
 }

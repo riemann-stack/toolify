@@ -4,6 +4,8 @@
    ─ 판정·점수는 핑·지터·요청 실패율만 쓴다. 다운로드 속도·사이트 연결 상태는 참고로만 보여 준다.
    ────────────────────────────────────────────────────── */
 
+import { decParam, intParam, roundTo, type ShareSpec } from '@/lib/shareSpec'
+
 /** 응답 시간 요청 수(워밍업 1번은 따로) */
 export const PING_COUNT = 20
 
@@ -186,4 +188,50 @@ export function parsePop(vercelId: string | null | undefined): { code: string; n
 export function edgeLabel(pop: { code: string; name: string | null } | null): string {
   if (!pop) return 'youtil 서버(Edge)'
   return pop.name ? `youtil 서버(Edge·${pop.name})` : `youtil 서버(Edge ${pop.code})`
+}
+
+/* ─── 결과 공유(2026-12, lib/shareSpec) ───
+   링크 ?p=12.345&j=1.27&x=1&d=85.3 — 최소 핑·지터(ms, 소수 3자리), 실패한 요청 수(0이면 뺌), 다운로드(Mbps, 참고·없으면 뺌).
+   점수·판정은 받은 값으로 다시 계산한다(responseScore). 카드도 링크와 같은 자릿수로 만들어 받은 사람의 화면과 같게.
+   받은 사람의 회선 진단은 이 값을 '받은 측정 결과'로만 보여 준다 — 내 회선은 직접 재야 한다. */
+export interface NetworkShareInput { min: number; jitter: number; failed: number; mbps: number | null }
+
+export function networkShareInput(p: URLSearchParams): NetworkShareInput | null {
+  const min = decParam(p, 'p', 0, 10_000)
+  const jitter = decParam(p, 'j', 0, 10_000)
+  if (min === null || jitter === null) return null
+  const failed = p.has('x') ? intParam(p, 'x', 0, PING_COUNT - 1) : 0
+  if (failed === null) return null
+  const mbps = p.has('d') ? decParam(p, 'd', 0, 100_000) : null
+  return { min, jitter, failed, mbps }
+}
+
+/** 링크 자릿수로 맞춘 값의 점수·판정 */
+export function networkShareScore(i: NetworkShareInput) {
+  const min = roundTo(i.min, 3)
+  const jitter = roundTo(i.jitter, 3)
+  const st = { min, jitter, failed: i.failed, attempts: PING_COUNT, loss: i.failed / PING_COUNT }
+  return { min, jitter, score: responseScore(st), verdict: verdictFor(st) }
+}
+
+export function networkShare(i: NetworkShareInput): ShareSpec {
+  const { min, jitter, score } = networkShareScore(i)
+  const mbps = i.mbps === null ? null : roundTo(i.mbps, 1)
+  const lines = [
+    { label: '판정', value: VERDICT_SHORT[score.level] },
+    { label: '응답 · 안정성', value: `${rateLatency(min).label} · ${rateJitter(jitter).label}` },
+  ]
+  if (mbps !== null) lines.push({ label: '다운로드 (참고)', value: `${mbps.toLocaleString('ko-KR')} Mbps` })
+  return {
+    card: {
+      tool: '인터넷 회선 진단',
+      context: `최소 핑 ${min.toFixed(1)}ms · 지터 ${jitter.toFixed(1)}ms${i.failed > 0 ? ` · 실패 ${i.failed}/${PING_COUNT}` : ''}`,
+      label: '응답 점수 (100점 만점)',
+      value: `${score.total}점`,
+      lines,
+      basis: '브라우저에서 youtil 서버(가까운 Edge)까지 잰 값 · ICMP ping 아님',
+    },
+    params: { p: min, j: jitter, x: i.failed > 0 ? i.failed : undefined, d: mbps ?? undefined },
+    text: `회선 응답 점수 ${score.total}점(${VERDICT_SHORT[score.level]}) · 최소 핑 ${min.toFixed(1)}ms · 지터 ${jitter.toFixed(1)}ms`,
+  }
 }
