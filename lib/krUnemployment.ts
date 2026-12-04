@@ -10,6 +10,7 @@
    소정급여일수 표는 2019.10 이후 이직자 기준. 수급'자격'(자발/비자발·피보험 180일)은 계산 범위 밖. */
 
 import { MIN_HOURLY_WAGE, MONTHLY_WORK_HOURS, minHourlyWageFor } from './krInsuranceRates'
+import { AVG_WAGE_MONTHS } from './krLabor'
 
 export const UI_BENEFIT_RATE = 0.6              // 구직급여 = 기초일액(평균임금일액, 통상임금이 더 크면 통상임금 — §45②)의 60%
 export const UI_DAILY_FLOOR_RATE = 0.8          // 하한액 = 최저기초일액(최저시급 × 1일 소정근로시간) × 80%
@@ -217,9 +218,9 @@ export function calcUnemployment(
   }
 }
 
-/** 월급(세전) → 평균임금일액 (간편 모드): 월급 × 3 ÷ 총일수 */
+/** 월급(세전) → 평균임금일액 (간편 모드): 월급 × 3 ÷ 총일수 — 3 = 평균임금 산정기간(근로기준법 §2①6호, krLabor AVG_WAGE_MONTHS) */
 export function avgDailyFromMonthly(monthly: number, totalDays = 90): number {
-  return (monthly * 3) / totalDays
+  return (monthly * AVG_WAGE_MONTHS) / totalDays
 }
 
 /** 최근 3개월 임금 합 → 평균임금일액 (상세 모드) */
@@ -286,8 +287,8 @@ export function uiPriorThreeMonthDays(iso: string): number {
   if (end.getFullYear() !== y || end.getMonth() !== mo || end.getDate() !== d) return 0 // 2026-02-30 같은 없는 날짜
   const monthEnd = new Date(y, mo, d + 1).getDate() === 1
   const start = monthEnd
-    ? new Date(y, mo - 2, 1) // 직전 3개 역월의 첫날 (이직월 포함 3개월)
-    : new Date(y, mo - 3, Math.min(d, new Date(y, mo - 2, 0).getDate()) + 1) // 3개월 전 같은 날(말일 클램프) + 1일
+    ? new Date(y, mo - (AVG_WAGE_MONTHS - 1), 1) // 직전 3개 역월의 첫날 (이직월 포함 3개월)
+    : new Date(y, mo - AVG_WAGE_MONTHS, Math.min(d, new Date(y, mo - AVG_WAGE_MONTHS + 1, 0).getDate()) + 1) // 3개월 전 같은 날(말일 클램프) + 1일
   return Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1
 }
 
