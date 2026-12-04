@@ -19,11 +19,81 @@ import {
   spouseInheritanceDeduction,
   financialAssetDeduction,
   cohabitHomeDeduction,
+  GIFT_DEDUCTION_PERIOD_YEARS,
+  SPOUSE_INHERITANCE_DEDUCTION_MIN,
+  SPOUSE_SHARE_WEIGHT,
+  FORCED_SHARE_DENOMINATOR,
   type InheritanceGiftBracket,
 } from '@/lib/krInheritanceTax'
-import { giftHouseAcquisitionRate } from '@/lib/krAcquisitionTax'
+import {
+  giftHouseAcquisitionRate, calcGiftHouseAcquisitionTax, GIFT_HOUSE_HEAVY_MIN_STD_VALUE,
+  GIFT_MARKET_VALUE_BASE_FROM, NATIONAL_HOUSING_AREA_M2,
+} from '@/lib/krAcquisitionTax'
 
 export { funeralDeductionOf }
+
+/* ─── 문구 조각 — page·Client가 같이 쓰는 법정 숫자 글자 (lib 값에서 만든다, 손으로 치지 않기) ─── */
+/** 비율 → '3%'·'30%'·'3.5%' */
+export function rateText(r: number): string {
+  return `${Math.round(r * 1000) / 10}%`
+}
+
+/** 금액 → 줄임말 '2천만'·'5천만'·'1억'·'30억'(원 없이). 천만·억으로 나누어떨어지지 않으면 '1,500만'·'500만' */
+export function manText(won: number): string {
+  if (won >= 100_000_000 && won % 100_000_000 === 0) return `${won / 100_000_000}억`
+  if (won > 0 && won < 100_000_000 && won % 10_000_000 === 0) return `${won / 10_000_000}천만`
+  return formatShortKRW(won).replace(/원$/, '')
+}
+
+/** 배우자 가중(민법 §1009② 1.5)을 정수 비로 — [3, 2] = 배우자 3 : 다른 상속인 2 */
+function spouseWeightRatio(): [number, number] {
+  let q = 1
+  while (!Number.isInteger(SPOUSE_SHARE_WEIGHT * q) && q < 100) q++
+  return [Math.round(SPOUSE_SHARE_WEIGHT * q), q]
+}
+
+/** 배우자 + 같은 순위 상속인 n명의 법정상속분 — 약분하지 않은 분수 글자(n=3 → '3/9')와 반올림 % */
+export function legalShareText(n: number): {
+  spouseNum: number; eachNum: number; den: number
+  spouse: string; each: string; spousePct: string; eachPct: string
+} {
+  const [p, q] = spouseWeightRatio()
+  const den = p + q * n
+  return {
+    spouseNum: p, eachNum: q, den,
+    spouse: `${p}/${den}`, each: `${q}/${den}`,
+    spousePct: `${Math.round((p / den) * 100)}%`, eachPct: `${Math.round((q / den) * 100)}%`,
+  }
+}
+
+/** 약분한 분수 글자 — (2, 14) → '1/7' */
+export function reducedFracText(num: number, den: number): string {
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
+  const g = gcd(num, den)
+  return `${num / g}/${den / g}`
+}
+
+/** 유류분 비율 글자 (민법 §1112) — '1/2'·'1/3' */
+export const FORCED_SHARE_TEXT = {
+  descendant: `1/${FORCED_SHARE_DENOMINATOR.descendant}`,
+  spouse: `1/${FORCED_SHARE_DENOMINATOR.spouse}`,
+  ascendant: `1/${FORCED_SHARE_DENOMINATOR.ascendant}`,
+} as const
+
+/** 주택 증여 취득세 글자 (lib/krAcquisitionTax 무상취득) — 본세 3.5%·중과 12%, 부가세목 포함 합계, 중과 시가표준액 하한, 시가인정액 기준 연도 */
+const GIFT_ACQ = calcGiftHouseAcquisitionTax({ adjusted: false, stdValueOver3eok: false, familyExempt: false, value: 0, over85: true })
+const GIFT_ACQ_85 = calcGiftHouseAcquisitionTax({ adjusted: false, stdValueOver3eok: false, familyExempt: false, value: 0, over85: false })
+const GIFT_ACQ_HEAVY = calcGiftHouseAcquisitionTax({ adjusted: true, stdValueOver3eok: true, familyExempt: false, value: 0, over85: true })
+export const GIFT_ACQ_TEXT = {
+  base: `${GIFT_ACQ.acquisitionRate}%`,
+  heavy: `${GIFT_ACQ_HEAVY.acquisitionRate}%`,
+  total: `${GIFT_ACQ.totalRate.toFixed(1)}%`,
+  total85: `${GIFT_ACQ_85.totalRate.toFixed(1)}%`,
+  heavyTotal: `${GIFT_ACQ_HEAVY.totalRate.toFixed(1)}%`,
+  area: `${NATIONAL_HOUSING_AREA_M2}㎡`,
+  heavyMinStd: manText(GIFT_HOUSE_HEAVY_MIN_STD_VALUE),
+  marketValueYear: GIFT_MARKET_VALUE_BASE_FROM.slice(0, 4),
+} as const
 
 /* ─── 관계 ─── */
 export type Relation =
@@ -35,8 +105,8 @@ export const RELATIONS: { key: Relation; label: string; cls: string; deduction: 
   { key: '성인자녀',    label: '성인 자녀',       cls: 'relAdult',    deduction: GIFT_DEDUCTION.adultDescendant },
   { key: '미성년자녀',  label: '미성년 자녀',     cls: 'relMinor',    deduction: GIFT_DEDUCTION.minorDescendant },
   { key: '부모',        label: '부모',            cls: 'relParent',   deduction: GIFT_DEDUCTION.ascendant },
-  { key: '조부모',      label: '조부모',          cls: 'relParent',   deduction: GIFT_DEDUCTION.ascendant, note: '직계존속 합산 5천만 한도' },
-  { key: '손자녀',      label: '손자녀',          cls: 'relMinor',    deduction: GIFT_DEDUCTION.adultDescendant, note: '세대생략 30% 가산' },
+  { key: '조부모',      label: '조부모',          cls: 'relParent',   deduction: GIFT_DEDUCTION.ascendant, note: `직계존속 합산 ${manText(GIFT_DEDUCTION.ascendant)} 한도` },
+  { key: '손자녀',      label: '손자녀',          cls: 'relMinor',    deduction: GIFT_DEDUCTION.adultDescendant, note: `세대생략 ${rateText(GENERATION_SKIP_SURCHARGE_RATE)} 가산` },
   { key: '며느리사위',  label: '며느리·사위',     cls: 'relRelative', deduction: GIFT_DEDUCTION.otherRelative },
   { key: '기타친족',    label: '기타 친족',       cls: 'relRelative', deduction: GIFT_DEDUCTION.otherRelative },
   { key: '타인',        label: '타인',            cls: 'relOther',    deduction: GIFT_DEDUCTION.none },
@@ -133,10 +203,10 @@ export interface InheritInput {
   cohabitHomeValue?: number     // 동거주택 가액 (선택)
 }
 
-/* 배우자 법정상속분 비율 */
+/* 배우자 법정상속분 비율 — 민법 §1009② 5할 가산(SPOUSE_SHARE_WEIGHT) */
 export function getSpouseLegalShare(childCount: number, parentsAlive: number): number {
-  if (childCount > 0) return 1.5 / (1.5 + childCount)
-  if (parentsAlive > 0) return 1.5 / (1.5 + parentsAlive)
+  if (childCount > 0) return SPOUSE_SHARE_WEIGHT / (SPOUSE_SHARE_WEIGHT + childCount)
+  if (parentsAlive > 0) return SPOUSE_SHARE_WEIGHT / (SPOUSE_SHARE_WEIGHT + parentsAlive)
   return 1.0   // 단독 상속
 }
 
@@ -208,7 +278,7 @@ export function simulateSpouseDeduction(
   const legalLimit = totalAsset * getSpouseLegalShare(childCount, effectiveParents(childCount, parentsAlive))
   const sharePoints = [
     0,
-    500_000_000,
+    SPOUSE_INHERITANCE_DEDUCTION_MIN,
     Math.min(legalLimit / 2, 1_000_000_000),
     legalLimit,
     Math.min(legalLimit * 1.5, totalAsset),
@@ -271,10 +341,12 @@ export function calcInheritanceDistribution(input: DistributionInput): {
     relation: InheritanceHeir['relation'],
     legalShare: number,
   ) => {
-    // 유류분: 배우자·직계비속(자녀) 1/2, 직계존속(부모) 1/3,
+    // 유류분(민법 §1112, FORCED_SHARE_DENOMINATOR): 배우자·직계비속(자녀) 1/2, 직계존속(부모) 1/3,
     // 형제자매는 2024.4.25 헌재 단순위헌(민법 1112조 4호)으로 폐지 → 0
     const reserveRatio = relation === '형제자매' ? 0
-      : (relation === '배우자' || relation === '자녀') ? 0.5 : 1 / 3
+      : relation === '배우자' ? 1 / FORCED_SHARE_DENOMINATOR.spouse
+        : relation === '자녀' ? 1 / FORCED_SHARE_DENOMINATOR.descendant
+          : 1 / FORCED_SHARE_DENOMINATOR.ascendant
     heirs.push({
       id, name, relation,
       legalShare,
@@ -287,14 +359,14 @@ export function calcInheritanceDistribution(input: DistributionInput): {
   }
 
   if (input.hasSpouse && input.childrenCount > 0) {
-    const total = 1.5 + input.childrenCount
-    pushHeir('spouse', '배우자', '배우자', 1.5 / total)
+    const total = SPOUSE_SHARE_WEIGHT + input.childrenCount
+    pushHeir('spouse', '배우자', '배우자', SPOUSE_SHARE_WEIGHT / total)
     for (let i = 0; i < input.childrenCount; i++) {
       pushHeir(`child-${i+1}`, `자녀 ${i+1}`, '자녀', 1 / total)
     }
   } else if (input.hasSpouse && input.childrenCount === 0 && input.parentsAlive > 0) {
-    const total = 1.5 + input.parentsAlive
-    pushHeir('spouse', '배우자', '배우자', 1.5 / total)
+    const total = SPOUSE_SHARE_WEIGHT + input.parentsAlive
+    pushHeir('spouse', '배우자', '배우자', SPOUSE_SHARE_WEIGHT / total)
     for (let i = 0; i < input.parentsAlive; i++) {
       pushHeir(`parent-${i+1}`, `부모 ${i+1}`, '부모', 1 / total)
     }
@@ -366,13 +438,13 @@ export function estimatePropertyGift(
 
   const warnings: string[] = [
     '본 도구는 증여세·취득세(본세)만 단순 추정합니다',
-    '실제 평가는 시가·공시가격·감정가 중 시가가 우선되며, 취득세 과세표준도 2023년부터 시가인정액(매매사례가액 등) 기준',
-    '지방교육세·농어촌특별세가 별도로 붙음 (3.5%면 합계 약 4.0%, 전용 85㎡ 이하 약 3.8% / 12% 중과면 약 13.4%)',
+    `실제 평가는 시가·공시가격·감정가 중 시가가 우선되며, 취득세 과세표준도 ${GIFT_ACQ_TEXT.marketValueYear}년부터 시가인정액(매매사례가액 등) 기준`,
+    `지방교육세·농어촌특별세가 별도로 붙음 (${GIFT_ACQ_TEXT.base}면 합계 약 ${GIFT_ACQ_TEXT.total}, 전용 ${GIFT_ACQ_TEXT.area} 이하 약 ${GIFT_ACQ_TEXT.total85} / ${GIFT_ACQ_TEXT.heavy} 중과면 약 ${GIFT_ACQ_TEXT.heavyTotal})`,
     '자금출처 소명·재산세·양도세 별도 발생',
     '부담부증여 시 양도세까지 얽혀 매우 복잡',
     '부동산 증여 1건 자문료 50~100만 — 잘못 신고 시 가산세 더 큼',
   ]
-  if (isAdjustedZone) warnings.push('조정대상지역 시가표준액 3억 이상 주택은 12% 중과 (1세대 1주택자가 배우자·직계존비속에게 증여하면 제외)')
+  if (isAdjustedZone) warnings.push(`조정대상지역 시가표준액 ${GIFT_ACQ_TEXT.heavyMinStd} 이상 주택은 ${GIFT_ACQ_TEXT.heavy} 중과 (1세대 1주택자가 배우자·직계존비속에게 증여하면 제외)`)
 
   return {
     giftValue: Math.round(giftValue),
@@ -461,8 +533,8 @@ export function calcSplitScenarios(
     const taxPerRound = calcGiftTax(each, '성인자녀', 0).finalTax * childCount
     const totalTax = taxPerRound * rounds
     scenarios.push({
-      label: `자녀 ${childCount}명 × ${rounds}회 (10년 주기)`,
-      description: '10년마다 새로운 공제 한도 활용',
+      label: `자녀 ${childCount}명 × ${rounds}회 (${GIFT_DEDUCTION_PERIOD_YEARS}년 주기)`,
+      description: `${GIFT_DEDUCTION_PERIOD_YEARS}년마다 새로운 공제 한도 활용`,
       totalTax, perPerson: childCount > 0 ? totalTax / childCount : 0, rounds,
     })
   }

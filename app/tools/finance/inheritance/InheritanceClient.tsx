@@ -20,13 +20,36 @@ import {
   formatShortKRW,
   parseAmount,
   commaInput,
+  rateText,
+  manText,
+  legalShareText,
+  FORCED_SHARE_TEXT,
+  GIFT_ACQ_TEXT,
   type Relation,
 } from './inheritanceUtils'
+import {
+  GIFT_DEDUCTION, GIFT_DEDUCTION_PERIOD_YEARS, GIFT_AGGREGATION_YEARS, PRIOR_GIFT_ADDBACK_YEARS,
+  FILING_CREDIT_RATE, GENERATION_SKIP_SURCHARGE_RATE, MARRIAGE_BIRTH_GIFT_DEDUCTION as MB,
+  FINANCIAL_ASSET_DEDUCTION as FIN, COHABIT_HOME_MIN_YEARS, COHABIT_HOME_DEDUCTION_MAX,
+  FUNERAL_DEDUCTION_MIN, FUNERAL_DEDUCTION_MAX, INHERITANCE_LUMP_SUM_DEDUCTION, INHERITANCE_BASIC_DEDUCTION,
+  SPOUSE_INHERITANCE_DEDUCTION_MIN, SPOUSE_INHERITANCE_DEDUCTION_MAX, SIBLING_FORCED_SHARE_VOID_FROM,
+} from '@/lib/krInheritanceTax'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 
 /* 빠른 입력 칩 — 입력칸 옆에 '원'이 있어 칩에서는 뺀다(휴대폰 한 줄) */
 const chipKRW = (v: number): string => formatShortKRW(v).replace(/원$/, '')
+
+/* 문구 속 법정 숫자 — lib/krInheritanceTax 값에서(손으로 치지 않기) */
+const P10 = GIFT_DEDUCTION_PERIOD_YEARS                       // 증여재산공제 10년 (§53)
+const AGG = GIFT_AGGREGATION_YEARS                            // 동일인 증여 합산 10년 (§47②)
+const ADDBACK = PRIOR_GIFT_ADDBACK_YEARS                      // 사전증여 상속 합산 10·5년 (§13①)
+const FILING_PCT = rateText(FILING_CREDIT_RATE)               // 신고세액공제 (§69)
+const SKIP_PCT = rateText(GENERATION_SKIP_SURCHARGE_RATE)     // 세대생략 할증 (§27·§57)
+const TOP_BRACKET = TAX_BRACKETS[TAX_BRACKETS.length - 1]     // 최고세율 구간 (§26)
+const VOID_DOT = SIBLING_FORCED_SHARE_VOID_FROM.split('-').map(Number).join('.')   // 형제자매 유류분 실효일
+const S1 = legalShareText(1), S2 = legalShareText(2), S3 = legalShareText(3)      // 법정상속분 (민법 §1009②)
+const TL_START = 2026                                         // 10년 주기 타임라인 예시 시작 연도
 
 type TabKey = 'gift' | 'inherit' | 'heirs' | 'split' | 'compare'
 
@@ -261,7 +284,7 @@ function GiftTab(p: GiftTabProps) {
             ))}
           </div>
           <div className={s.helperText}>
-            공제 한도: <strong style={{ color: 'var(--text)' }}>{formatShortKRW(getDeduction(p.relation))}</strong> (10년간 합산)
+            공제 한도: <strong style={{ color: 'var(--text)' }}>{formatShortKRW(getDeduction(p.relation))}</strong> ({P10}년간 합산)
             {RELATIONS.find(r => r.key === p.relation)?.note && (
               <span style={{ color: 'var(--orange-600)', marginLeft: 8 }}>· {RELATIONS.find(r => r.key === p.relation)?.note}</span>
             )}
@@ -270,7 +293,7 @@ function GiftTab(p: GiftTabProps) {
 
         {/* 10년 내 기존 증여액 — 이름표와 입력칸 한 줄 */}
         <div className={`${s.sec} ${s.inlineField}`}>
-          <label className={s.inlineLabel} htmlFor="inh-gift-prev">기존 증여액<small>10년 내 동일인</small></label>
+          <label className={s.inlineLabel} htmlFor="inh-gift-prev">기존 증여액<small>{AGG}년 내 동일인</small></label>
           <div className={`${s.inputRow} ${s.inlineInput}`}>
             <input id="inh-gift-prev" className={s.numInput} type="text" inputMode="numeric"
               value={commaInput(prev)}
@@ -284,12 +307,12 @@ function GiftTab(p: GiftTabProps) {
       {/* 결과 */}
       <ResultBand>
         <div className={`${s.hero} ui-receipt`} role="status">
-          <div className={s.heroLead}>예상 증여세 (신고 세액공제 3% 반영)</div>
+          <div className={s.heroLead}>예상 증여세 (신고 세액공제 {FILING_PCT} 반영)</div>
           <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
           <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
           {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
             <div className={s.heroSubAccent} style={{ color: 'var(--orange-600)' }}>
-              세대생략 가산 30% (+{formatShortKRW(result.surchargeAmount)})
+              세대생략 가산 {SKIP_PCT} (+{formatShortKRW(result.surchargeAmount)})
             </div>
           )}
           {result.finalTax === 0 && (
@@ -304,7 +327,7 @@ function GiftTab(p: GiftTabProps) {
       {p.showDetail && (
         <div className={s.detailBox}>
           <div className={s.detailRow}><span>증여 금액</span><span>{formatKRW(amount)}</span></div>
-          <div className={s.detailRow}><span>10년 내 기존 증여</span><span>+ {formatKRW(prev)}</span></div>
+          <div className={s.detailRow}><span>{AGG}년 내 기존 증여</span><span>+ {formatKRW(prev)}</span></div>
           <div className={s.detailRow}><span>합산 증여액</span><span>{formatKRW(amount + prev)}</span></div>
           <div className={s.detailRow}><span>공제 한도 ({p.relation})</span><span>− {formatKRW(getDeduction(p.relation))}</span></div>
           <hr className={s.detailDivider} />
@@ -312,10 +335,10 @@ function GiftTab(p: GiftTabProps) {
           <div className={s.detailRow}><span>적용 세율</span><span>{(result.appliedRate * 100).toFixed(0)}%</span></div>
           <div className={s.detailRow}><span>누진공제</span><span>− {formatKRW(result.bracketDeduction)}</span></div>
           {result.isSkipGeneration && result.surchargeAmount && result.surchargeAmount > 0 && (
-            <div className={s.detailRow}><span>세대생략 가산 (30%)</span><span>+ {formatKRW(result.surchargeAmount)}</span></div>
+            <div className={s.detailRow}><span>세대생략 가산 ({SKIP_PCT})</span><span>+ {formatKRW(result.surchargeAmount)}</span></div>
           )}
           <div className={s.detailRow}><span>산출세액</span><span>{formatKRW(result.calculatedTax)}</span></div>
-          <div className={s.detailRow}><span>신고세액공제 (3%)</span><span>− {formatKRW(result.filingDiscount)}</span></div>
+          <div className={s.detailRow}><span>신고세액공제 ({FILING_PCT})</span><span>− {formatKRW(result.filingDiscount)}</span></div>
           <hr className={s.detailDivider} />
           <div className={`${s.detailRow} ${s.detailFinal}`}><span>예상 납부세액</span><span>{formatKRW(result.finalTax)}</span></div>
         </div>
@@ -363,7 +386,7 @@ function GiftTab(p: GiftTabProps) {
             <label className={s.checkRow}>
               <input type="checkbox" checked={p.stdOver3eok}
                 onChange={e => p.setStdOver3eok(e.target.checked)} />
-              시가표준액(공시가격) 3억원 이상
+              시가표준액(공시가격) {GIFT_ACQ_TEXT.heavyMinStd}원 이상
             </label>
             <label className={s.checkRow}>
               <input type="checkbox" checked={p.donorMultiHome}
@@ -461,9 +484,9 @@ function GiftTab(p: GiftTabProps) {
 
       {/* 주의 항목 */}
       <WarnList items={[
-        prev > 0 && '10년 내 기존 증여액이 있어 합산되어 계산되었습니다.',
-        p.relation === '성인자녀' && '혼인·출산 시 별도 증여공제 1억원 추가 적용 가능 (혼인신고 전후 2년 / 출산 2년 내). 본 도구 미반영.',
-        p.relation === '손자녀' && '세대생략 증여는 30% 가산세 — 부모 살아 계신 경우 세무사 상담 권장.',
+        prev > 0 && `${AGG}년 내 기존 증여액이 있어 합산되어 계산되었습니다.`,
+        p.relation === '성인자녀' && `혼인·출산 시 별도 증여공제 ${formatShortKRW(MB.max)} 추가 적용 가능 (혼인신고 전후 ${MB.windowYears}년 / 출산 ${MB.windowYears}년 내). 본 도구 미반영.`,
+        p.relation === '손자녀' && `세대생략 증여는 ${SKIP_PCT} 가산세 — 부모 살아 계신 경우 세무사 상담 권장.`,
       ].filter(Boolean) as string[]} />
     </>
   )
@@ -603,7 +626,7 @@ function InheritTab(p: InheritTabProps) {
               </div>
             )}
             <div className={s.optField}>
-              <label className={s.subLabel} htmlFor="inh-financial">금융재산<small>2천만↓ 전액·1억↓ 2천만·초과 20%, 최대 2억</small></label>
+              <label className={s.subLabel} htmlFor="inh-financial">금융재산<small>{manText(FIN.fullUpTo)}↓ 전액·{manText(FIN.flatUpTo)}↓ {manText(FIN.flat)}·초과 {rateText(FIN.rate)}, 최대 {manText(FIN.max)}</small></label>
               <div className={s.inputRow}>
                 <input id="inh-financial" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                   value={commaInput(financialAsset)}
@@ -613,7 +636,7 @@ function InheritTab(p: InheritTabProps) {
               </div>
             </div>
             <div className={s.optField}>
-              <label className={s.subLabel} htmlFor="inh-cohabit">동거주택 가액<small>10년 동거 + 1주택 등 조건 충족 시</small></label>
+              <label className={s.subLabel} htmlFor="inh-cohabit">동거주택 가액<small>{COHABIT_HOME_MIN_YEARS}년 동거 + 1주택 등 조건 충족 시</small></label>
               <div className={s.inputRow}>
                 <input id="inh-cohabit" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                   value={commaInput(cohabitHome)}
@@ -636,7 +659,7 @@ function InheritTab(p: InheritTabProps) {
           </summary>
           <div className="ui-optsBody">
             <div className={s.optField}>
-              <label className={s.subLabel} htmlFor="inh-prior-gift">10년 내 사전 증여 합산 (상속인 대상)</label>
+              <label className={s.subLabel} htmlFor="inh-prior-gift">{ADDBACK.heir}년 내 사전 증여 합산 (상속인 대상)</label>
               <div className={s.inputRow}>
                 <input id="inh-prior-gift" className={s.numInput} type="text" inputMode="numeric"
                   value={commaInput(priorGift)}
@@ -645,13 +668,13 @@ function InheritTab(p: InheritTabProps) {
                 <span className={s.unit}>원</span>
               </div>
               <div className={s.helperText}>
-                사망 전 10년 이내 상속인에게 증여한 금액은 상속재산에 합산. 비상속인은 5년 이내.
+                사망 전 {ADDBACK.heir}년 이내 상속인에게 증여한 금액은 상속재산에 합산. 비상속인은 {ADDBACK.nonHeir}년 이내.
                 <br />※ 합산분에 대해 이미 납부한 증여세액공제는 미반영 — 합산 입력 시 세액이 다소 높게(보수적) 추정됩니다.
               </div>
             </div>
             <div className={s.twoCol}>
               <div>
-                <label className={s.subLabel} htmlFor="inh-funeral">장례비용<small>증빙 없어도 500만원 공제</small></label>
+                <label className={s.subLabel} htmlFor="inh-funeral">장례비용<small>증빙 없어도 {formatShortKRW(FUNERAL_DEDUCTION_MIN)} 공제</small></label>
                 <div className={s.inputRow}>
                   <input id="inh-funeral" className={s.numInput} type="text" inputMode="numeric" style={{ fontSize: 16 }}
                     value={commaInput(funeral)}
@@ -675,14 +698,14 @@ function InheritTab(p: InheritTabProps) {
 
       <ResultBand>
         <div className={`${s.hero} ui-receipt`} role="status">
-          <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 3% 반영)</div>
+          <div className={s.heroLead}>예상 상속세 총액 (신고 세액공제 {FILING_PCT} 반영)</div>
           <div className={`${s.heroNum} ${s.heroNumAmount}`}><RollingNumber value={formatShortKRW(result.finalTax)} wrap /></div>
           <div className={s.heroSub}>= {formatKRW(result.finalTax)}</div>
           {result.finalTax === 0 && (
             <div className={s.heroSubAccent} style={{ color: 'var(--emerald-600)' }}>✓ 공제 한도 내 — 상속세 부담 없음</div>
           )}
           {result.spouseSole && (
-            <div className={s.heroSub}>배우자 단독상속 — 일괄공제 5억 대신 기초공제 2억 적용 (상증법 §21②)</div>
+            <div className={s.heroSub}>배우자 단독상속 — 일괄공제 {chipKRW(INHERITANCE_LUMP_SUM_DEDUCTION)} 대신 기초공제 {chipKRW(INHERITANCE_BASIC_DEDUCTION)} 적용 (상증법 §21②)</div>
           )}
         </div>
       </ResultBand>
@@ -737,33 +760,33 @@ function InheritTab(p: InheritTabProps) {
           <div className={s.detailRow}><span>상속 총재산</span><span>{formatKRW(totalAsset)}</span></div>
           <div className={s.detailRow}><span>사전 증여 합산</span><span>+ {formatKRW(priorGift)}</span></div>
           <div className={s.detailRow}><span>채무</span><span>− {formatKRW(debt)}</span></div>
-          <div className={s.detailRow}><span>장례비 (최소 500만 · 한도 1,500만)</span><span>− {formatKRW(result.funeralDeduction)}</span></div>
+          <div className={s.detailRow}><span>장례비 (최소 {chipKRW(FUNERAL_DEDUCTION_MIN)} · 한도 {chipKRW(FUNERAL_DEDUCTION_MAX)})</span><span>− {formatKRW(result.funeralDeduction)}</span></div>
           <hr className={s.detailDivider} />
           <div className={s.detailRow}><span>과세가액</span><span>{formatKRW(result.taxableValue)}</span></div>
           {p.hasSpouse && <div className={s.detailRow}><span>배우자 공제</span><span>− {formatKRW(result.spouseDeduction)}</span></div>}
           <div className={s.detailRow}><span>{result.spouseSole ? '기초공제 (배우자 단독상속)' : '일괄/인적공제'}</span><span>− {formatKRW(result.appliedDeduction)}</span></div>
           {result.financialDeduction > 0 && (
-            <div className={s.detailRow}><span>금융재산공제 (순금융재산, 최대 2억)</span><span>− {formatKRW(result.financialDeduction)}</span></div>
+            <div className={s.detailRow}><span>금융재산공제 (순금융재산, 최대 {chipKRW(FIN.max)})</span><span>− {formatKRW(result.financialDeduction)}</span></div>
           )}
           {result.homeDeduction > 0 && (
-            <div className={s.detailRow}><span>동거주택공제 (최대 6억)</span><span>− {formatKRW(result.homeDeduction)}</span></div>
+            <div className={s.detailRow}><span>동거주택공제 (최대 {chipKRW(COHABIT_HOME_DEDUCTION_MAX)})</span><span>− {formatKRW(result.homeDeduction)}</span></div>
           )}
           <hr className={s.detailDivider} />
           <div className={s.detailRow}><span>과세표준</span><span>{formatKRW(result.taxableBase)}</span></div>
           <div className={s.detailRow}><span>적용 세율</span><span>{(result.appliedRate * 100).toFixed(0)}%</span></div>
           <div className={s.detailRow}><span>누진공제</span><span>− {formatKRW(result.bracketDeduction)}</span></div>
           <div className={s.detailRow}><span>산출세액</span><span>{formatKRW(result.calculatedTax)}</span></div>
-          <div className={s.detailRow}><span>신고세액공제 (3%)</span><span>− {formatKRW(result.filingDiscount)}</span></div>
+          <div className={s.detailRow}><span>신고세액공제 ({FILING_PCT})</span><span>− {formatKRW(result.filingDiscount)}</span></div>
           <hr className={s.detailDivider} />
           <div className={`${s.detailRow} ${s.detailFinal}`}><span>예상 납부세액</span><span>{formatKRW(result.finalTax)}</span></div>
         </div>
       )}
 
       <WarnList items={[
-        priorGift > 0 && '사전 증여액 10년 합산 적용.',
-        totalAsset >= 10_000_000_000 && '30억 초과분은 50% 최고세율 구간.',
-        totalAsset <= 500_000_000 && !p.hasSpouse && '일괄공제(5억) 범위 내로 상속세 0 가능성.',
-        p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `자녀가 없어 부모 ${p.parentsAlive}명이 배우자와 공동상속인 — 배우자 법정상속분이 ${p.parentsAlive === 2 ? '3/7' : '3/5'}로 줄어 배우자공제 한도도 줄어듭니다.`,
+        priorGift > 0 && `사전 증여액 ${ADDBACK.heir}년 합산 적용.`,
+        totalAsset >= 10_000_000_000 && `${chipKRW(TOP_BRACKET.min)} 초과분은 ${rateText(TOP_BRACKET.rate)} 최고세율 구간.`,
+        totalAsset <= INHERITANCE_LUMP_SUM_DEDUCTION && !p.hasSpouse && `일괄공제(${chipKRW(INHERITANCE_LUMP_SUM_DEDUCTION)}) 범위 내로 상속세 0 가능성.`,
+        p.hasSpouse && p.childCount === 0 && p.parentsAlive > 0 && `자녀가 없어 부모 ${p.parentsAlive}명이 배우자와 공동상속인 — 배우자 법정상속분이 ${(p.parentsAlive === 2 ? S2 : S1).spouse}로 줄어 배우자공제 한도도 줄어듭니다.`,
         '본 도구는 단순 참고용 — 실제는 부동산 평가·기타 공제·신고 시점에 따라 차이.',
       ].filter(Boolean) as string[]} />
     </>
@@ -983,7 +1006,7 @@ function HeirsTab(p: HeirsTabProps) {
 
           {/* 유류분 안내 */}
           <div className={s.card}>
-            <span className={s.cardLabel}>유류분 (법정상속분의 1/2 또는 1/3)</span>
+            <span className={s.cardLabel}>유류분 (법정상속분의 {FORCED_SHARE_TEXT.descendant} 또는 {FORCED_SHARE_TEXT.ascendant})</span>
             <div className={`tableScroll ${s.heirsTableWrap}`}>
               <table className={s.heirsTable} style={{ minWidth: 480 }}>
                 <thead>
@@ -1013,11 +1036,11 @@ function HeirsTab(p: HeirsTabProps) {
             </div>
             <div className={s.cautionBox} style={{ marginTop: 12 }}>
               <strong>유류분이란?</strong>{' '}
-              유언으로도 침해할 수 없는 상속인의 최소 권리 (법정상속분의 1/2 또는 1/3).
+              유언으로도 침해할 수 없는 상속인의 최소 권리 (법정상속분의 {FORCED_SHARE_TEXT.descendant} 또는 {FORCED_SHARE_TEXT.ascendant}).
               <ul>
-                <li>배우자·직계비속(자녀): 법정상속분 × 1/2</li>
-                <li>직계존속(부모): 법정상속분 × 1/3</li>
-                <li>형제자매: 유류분 없음 (2024.4.25 헌재 위헌 결정으로 폐지)</li>
+                <li>배우자·직계비속(자녀): 법정상속분 × {FORCED_SHARE_TEXT.descendant}</li>
+                <li>직계존속(부모): 법정상속분 × {FORCED_SHARE_TEXT.ascendant}</li>
+                <li>형제자매: 유류분 없음 ({VOID_DOT} 헌재 위헌 결정으로 폐지)</li>
                 <li>유류분 침해 시 청구권 행사 가능 — 분쟁 가능</li>
               </ul>
             </div>
@@ -1040,12 +1063,12 @@ function HeirsTab(p: HeirsTabProps) {
             </thead>
             <tbody>
               {[
-                ['배우자 + 자녀 1명',     '3/5 (60%)',  '2/5 (40%)',  '—'],
-                ['배우자 + 자녀 2명',     '3/7 (43%)',  '각 2/7 (29%)','—'],
-                ['배우자 + 자녀 3명',     '3/9 (33%)',  '각 2/9 (22%)','—'],
+                ['배우자 + 자녀 1명',     `${S1.spouse} (${S1.spousePct})`,  `${S1.each} (${S1.eachPct})`,  '—'],
+                ['배우자 + 자녀 2명',     `${S2.spouse} (${S2.spousePct})`,  `각 ${S2.each} (${S2.eachPct})`,'—'],
+                ['배우자 + 자녀 3명',     `${S3.spouse} (${S3.spousePct})`,  `각 ${S3.each} (${S3.eachPct})`,'—'],
                 ['배우자만 (자녀·부모 X)', '100%',        '—',          '—'],
                 ['자녀만 (배우자 X)',     '—',           '각 1/n',     '—'],
-                ['배우자 + 부모 (자녀 X)','3/7 (43%)',  '—',          '각 2/7'],
+                ['배우자 + 부모 (자녀 X)',`${S2.spouse} (${S2.spousePct})`,  '—',          `각 ${S2.each}`],
                 ['부모만',                '—',          '—',          '각 1/n'],
               ].map((row, i) => (
                 <tr key={i}>
@@ -1110,7 +1133,7 @@ function SplitTab(p: SplitTabProps) {
               </select>
             </div>
             <div>
-              <div className={s.subLabel} id="inh-split-rounds-l">증여 회차<small>10년마다 새 공제 한도</small></div>
+              <div className={s.subLabel} id="inh-split-rounds-l">증여 회차<small>{P10}년마다 새 공제 한도</small></div>
               <div className={s.optionRow3} role="group" aria-labelledby="inh-split-rounds-l">
                 {[1, 2, 3].map(n => (
                   <button key={n}
@@ -1155,7 +1178,7 @@ function SplitTab(p: SplitTabProps) {
           </table>
         </div>
         <div className={s.helperText} style={{ marginTop: 10 }}>
-          10년마다 성인 자녀 1인당 5천만원까지 비과세 증여 가능. 부와 모가 각자 증여해도 합산해 과세하므로 공제는 두 사람을 합쳐 5천만원입니다.
+          {P10}년마다 성인 자녀 1인당 {manText(GIFT_DEDUCTION.adultDescendant)}원까지 비과세 증여 가능. 부와 모가 각자 증여해도 합산해 과세하므로 공제는 두 사람을 합쳐 {manText(GIFT_DEDUCTION.adultDescendant)}원입니다.
         </div>
       </div>
 
@@ -1165,16 +1188,16 @@ function SplitTab(p: SplitTabProps) {
 
       {/* 10년 주기 타임라인 */}
       <div className={s.card}>
-        <span className={s.cardLabel}>10년 주기 활용 — 30년 절세 계획</span>
+        <span className={s.cardLabel}>{P10}년 주기 활용 — 30년 절세 계획</span>
         <div className={s.timelineWrap}>
           <div className={s.timelineLine} />
           <div className={s.timelineNodes}>
             {[
-              { year: '2026', label: '미성년 증여', amount: '2,000만' },
-              { year: '2036', label: '+10년 (미성년)', amount: '+2,000만' },
-              { year: '2046', label: '성인 후', amount: '+5,000만' },
-              { year: '2056', label: '+10년', amount: '+5,000만' },
-              { year: '2066', label: '+10년', amount: '+5,000만' },
+              { year: String(TL_START), label: '미성년 증여', amount: chipKRW(GIFT_DEDUCTION.minorDescendant) },
+              { year: String(TL_START + P10), label: `+${P10}년 (미성년)`, amount: `+${chipKRW(GIFT_DEDUCTION.minorDescendant)}` },
+              { year: String(TL_START + 2 * P10), label: '성인 후', amount: `+${chipKRW(GIFT_DEDUCTION.adultDescendant)}` },
+              { year: String(TL_START + 3 * P10), label: `+${P10}년`, amount: `+${chipKRW(GIFT_DEDUCTION.adultDescendant)}` },
+              { year: String(TL_START + 4 * P10), label: `+${P10}년`, amount: `+${chipKRW(GIFT_DEDUCTION.adultDescendant)}` },
             ].map((node, i) => (
               <div key={i} className={s.timelineNode}>
                 <div className={s.timelineYear}>{node.year}</div>
@@ -1186,7 +1209,7 @@ function SplitTab(p: SplitTabProps) {
           </div>
         </div>
         <div className={s.helperText}>
-          ※ 자녀 1명·출생 직후 시작 기준. 10년 간격으로 5회(40년) 활용하면 총 <strong style={{ color: 'var(--text)' }}>1억 9,000만</strong> 비과세 증여 가능 (10년 안에 다시 주면 앞선 증여와 합산).
+          ※ 자녀 1명·출생 직후 시작 기준. {P10}년 간격으로 5회({4 * P10}년) 활용하면 총 <strong style={{ color: 'var(--text)' }}>{chipKRW(2 * GIFT_DEDUCTION.minorDescendant + 3 * GIFT_DEDUCTION.adultDescendant)}</strong> 비과세 증여 가능 ({AGG}년 안에 다시 주면 앞선 증여와 합산).
           재산 변동·법령 개정·사망 시점 등 변수 다양하므로 장기 계획은 세무사 상담 권장.
         </div>
       </div>
@@ -1194,11 +1217,11 @@ function SplitTab(p: SplitTabProps) {
       <div className={s.cautionBox}>
         <strong>주의 — 분산 증여 핵심 규칙:</strong>
         <ul>
-          <li>같은 직계존속(부·모·조부모)은 합산 5,000만 한도 (10년 단위)</li>
-          <li>부와 모가 각자 증여해도 합산 과세 — 공제 합계 5,000만 (상증법 §47②)</li>
-          <li>조부모 → 손자녀 직접 증여는 30% 가산세 (세대생략)</li>
-          <li>사망 10년 이내 상속인 증여는 상속세에 자동 합산</li>
-          <li>10년 주기는 「수증자 기준」 (받는 사람 기준)</li>
+          <li>같은 직계존속(부·모·조부모)은 합산 {chipKRW(GIFT_DEDUCTION.adultDescendant)} 한도 ({P10}년 단위)</li>
+          <li>부와 모가 각자 증여해도 합산 과세 — 공제 합계 {chipKRW(GIFT_DEDUCTION.adultDescendant)} (상증법 §47②)</li>
+          <li>조부모 → 손자녀 직접 증여는 {SKIP_PCT} 가산세 (세대생략)</li>
+          <li>사망 {ADDBACK.heir}년 이내 상속인 증여는 상속세에 자동 합산</li>
+          <li>{P10}년 주기는 「수증자 기준」 (받는 사람 기준)</li>
         </ul>
       </div>
     </>
@@ -1276,11 +1299,11 @@ function CompareTab(p: CompareTabProps) {
       <div className={s.explainCard}>
         <strong>왜 차이가 발생하나요?</strong>
         <ul>
-          {p.hasSpouse && <li>배우자가 있어 상속 시 최소 5억원의 배우자 공제 적용 (최대 30억).</li>}
-          {p.giftAmount <= 500_000_000 && <li>금액이 5억 이하라 상속 일괄공제 범위 내 — 상속세 0원 가능.</li>}
-          {p.childCount >= 2 && <li>자녀가 {p.childCount}명이라 분산 증여 시 각자 공제 한도(5천만)를 활용해 절세 효과.</li>}
-          {p.prevGift > 0 && <li>10년 내 기존 증여액 {formatShortKRW(p.prevGift)}이 합산되어 증여세 부담 ↑.</li>}
-          {p.giftAmount >= 3_000_000_000 && <li>30억 초과 구간은 양쪽 모두 50% 최고세율 적용.</li>}
+          {p.hasSpouse && <li>배우자가 있어 상속 시 최소 {formatShortKRW(SPOUSE_INHERITANCE_DEDUCTION_MIN)}의 배우자 공제 적용 (최대 {chipKRW(SPOUSE_INHERITANCE_DEDUCTION_MAX)}).</li>}
+          {p.giftAmount <= INHERITANCE_LUMP_SUM_DEDUCTION && <li>금액이 {chipKRW(INHERITANCE_LUMP_SUM_DEDUCTION)} 이하라 상속 일괄공제 범위 내 — 상속세 0원 가능.</li>}
+          {p.childCount >= 2 && <li>자녀가 {p.childCount}명이라 분산 증여 시 각자 공제 한도({manText(GIFT_DEDUCTION.adultDescendant)})를 활용해 절세 효과.</li>}
+          {p.prevGift > 0 && <li>{AGG}년 내 기존 증여액 {formatShortKRW(p.prevGift)}이 합산되어 증여세 부담 ↑.</li>}
+          {p.giftAmount >= TOP_BRACKET.min && <li>{chipKRW(TOP_BRACKET.min)} 초과 구간은 양쪽 모두 {rateText(TOP_BRACKET.rate)} 최고세율 적용.</li>}
         </ul>
       </div>
 
@@ -1295,7 +1318,7 @@ function CompareTab(p: CompareTabProps) {
             <tbody>
               {TAX_BRACKETS.map((b, i) => (
                 <tr key={i}>
-                  <td>{i === 0 ? '1억 이하' : i === TAX_BRACKETS.length - 1 ? '30억 초과' : `${formatShortKRW(b.min)} 초과 ~ ${formatShortKRW(b.max)} 이하`}</td>
+                  <td>{i === 0 ? `${chipKRW(b.max)} 이하` : i === TAX_BRACKETS.length - 1 ? `${chipKRW(b.min)} 초과` : `${formatShortKRW(b.min)} 초과 ~ ${formatShortKRW(b.max)} 이하`}</td>
                   <td style={{ color: b.rate >= 0.4 ? 'var(--red-600)' : b.rate >= 0.3 ? 'var(--orange-600)' : 'var(--text)' }}>
                     {(b.rate * 100).toFixed(0)}%
                   </td>
@@ -1308,8 +1331,8 @@ function CompareTab(p: CompareTabProps) {
       </div>
 
       <WarnList items={[
-        p.prevGift > 0 && '10년 내 증여 이력이 있어 합산.',
-        p.hasSpouse && '배우자 상속공제 적용 시 결과 크게 달라짐 (최대 30억).',
+        p.prevGift > 0 && `${AGG}년 내 증여 이력이 있어 합산.`,
+        p.hasSpouse && `배우자 상속공제 적용 시 결과 크게 달라짐 (최대 ${chipKRW(SPOUSE_INHERITANCE_DEDUCTION_MAX)}).`,
         '본 비교는 단순 참고 — 실제 세무 의사결정은 세무사 상담 필수.',
       ].filter(Boolean) as string[]} />
     </>
