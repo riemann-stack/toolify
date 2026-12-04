@@ -141,7 +141,7 @@ export const ITEMS: ItemMeta[] = [
   { id: 'cloth_knit', label: '의류 (편직물·니트)',     shortLabel: '의류 (니트)', dutyRate: DUTY.cloth_knit, isListed: true, hsCode: '6109~6111' },
   { id: 'cloth_woven',label: '의류 (직물·셔츠·바지)',  shortLabel: '의류',        dutyRate: DUTY.cloth_woven, isListed: true, hsCode: '6203·6204' },
   { id: 'shoe_sport', label: '운동화 (합성)',           shortLabel: '운동화',     dutyRate: DUTY.shoe_sport, isListed: true, hsCode: '6402' },
-  { id: 'shoe_leather',label: '가죽 신발',              shortLabel: '가죽화',     dutyRate: DUTY.shoe_leather, isListed: true, hsCode: '6403', note: '신발류(64류)는 소재와 관계없이 기본세율 13%' },
+  { id: 'shoe_leather',label: '가죽 신발',              shortLabel: '가죽화',     dutyRate: DUTY.shoe_leather, isListed: true, hsCode: '6403', note: `신발류(64류)는 소재와 관계없이 기본세율 ${DUTY.shoe_leather}%` },
   { id: 'bag',        label: '가방·핸드백 (가죽)',     shortLabel: '가방',        dutyRate: DUTY.bag,  isListed: true,
     excise: LUXURY_EXCISE, hsCode: '4202', note: exciseText(LUXURY_EXCISE, '개별소비세') },
   { id: 'wallet',     label: '지갑·소품',               shortLabel: '지갑',        dutyRate: DUTY.wallet,  isListed: true, hsCode: '4202' },

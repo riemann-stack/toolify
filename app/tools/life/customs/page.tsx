@@ -18,7 +18,7 @@ import {
   LUXURY_EXCISE, JEWELRY_EXCISE, EXCISE_EDU_TAX_RATIO,
   WINE_LIQUOR_TAX_PCT, LIQUOR_EDU_TAX_RATIO, IMPORT_VAT_RATE, LIQUOR_DUTY_EXEMPT,
   DUTY_FREE_LIMIT_USD, US_LIST_CLEARANCE_LIMIT_USD, NON_LISTED_DUTY_FREE_LIMIT_USD,
-  CUSTOMS_ITEM_DUTY_RATE_PCT as DUTY,
+  CUSTOMS_ITEM_DUTY_RATE_PCT as DUTY, SELF_USE_REEXPORT_REFUND,
 } from '@/lib/krCustoms'
 
 export const metadata = buildMetadata({
@@ -135,7 +135,7 @@ const FAQ_LD = [
   },
   {
     q: '과세됐다가 반품하면 낸 세금을 돌려받을 수 있나요?',
-    a: '받을 수 있습니다. 관세법 제106조의2는 개인의 자가사용 물품을 <strong>수입한 상태 그대로</strong> 수출하는 경우, 수입신고 수리일부터 6개월 안에 보세구역에 반입했다가 수출하면 낸 관세를 돌려주도록 정하고 있습니다(계약 내용과 다른 물품은 제106조가 따로 규정). 환급은 환급신청서·수입신고필증·수출신고필증을 갖춰 세관에 신청하며, 관세청 지침상 수출가격 200만원 이하로 수출신고 없이 판매자에게 돌려보낸 경우에도 송품장·반품 확인·환불 영수 자료로 인정받을 수 있습니다. 사용한 흔적이 있으면 대상이 아니므로 반품을 보내기 <strong>전에</strong> 특송업체나 세관에 필요한 서류를 먼저 확인하세요.',
+    a: `받을 수 있습니다. 관세법 제106조의2는 개인의 자가사용 물품을 <strong>수입한 상태 그대로</strong> 수출하는 경우, 수입신고 수리일부터 ${SELF_USE_REEXPORT_REFUND.months}개월 안에 보세구역에 반입했다가 수출하면 낸 관세를 돌려주도록 정하고 있습니다(계약 내용과 다른 물품은 제106조가 따로 규정). 환급은 환급신청서·수입신고필증·수출신고필증을 갖춰 세관에 신청하며, 관세청 지침상 수출가격 ${SELF_USE_REEXPORT_REFUND.noDeclarationMaxKrw / 10_000}만원 이하로 수출신고 없이 판매자에게 돌려보낸 경우에도 송품장·반품 확인·환불 영수 자료로 인정받을 수 있습니다. 사용한 흔적이 있으면 대상이 아니므로 반품을 보내기 <strong>전에</strong> 특송업체나 세관에 필요한 서류를 먼저 확인하세요.`,
   },
   {
     q: '통관 수수료·배송대행 수수료도 계산에 들어가나요?',
