@@ -11,7 +11,7 @@ import DataFigure from '@/components/DataFigure'
 import Callout from '@/components/Callout'
 import RelatedTools from '@/components/RelatedTools'
 import {
-  ANNUAL_LEAVE, LEAVE_MIN_WORKERS, LEAVE_MIN_WEEKLY_HOURS, DAILY_WORK_HOURS, WAGE_CLAIM_YEARS, LEAVE_DATES,
+  ANNUAL_LEAVE, LEAVE_MIN_WORKERS, LEAVE_MIN_WEEKLY_HOURS, DAILY_WORK_HOURS, WAGE_CLAIM_YEARS, LEAVE_DATES, AVG_WAGE_MONTHS, HOURS_AVG_WEEKS,
   LEAVE_PRECEDENTS, LEAVE_PROMOTION, LEAVE_REVIEWED, leaveByYearsTable, leaveCapYears, leaveSchedule, sumDays,
   annualLeaveDays, dailyWageFromHourly, dailyWageFromMonthly, round2, dayAfterMonths, fmtYmd, addDays,
 } from '@/lib/krLabor'
@@ -210,7 +210,7 @@ export default function AnnualLeavePage() {
             입사 후 2년 동안 받는 연차는 합계 {FIRST_TWO}일입니다. 12번째 달을 개근해도 1일이 더 생기지 않는 이유는, 그 달을 마친 다음 날에는 이미 &lsquo;1년 이상 근로자&rsquo;가 되어 {AL.base}일 규칙으로 넘어가기 때문입니다.
             여기서 n은 <strong>채운 햇수(근속 n년)</strong>입니다. 일상에서 쓰는 &lsquo;n년차&rsquo;는 n번째 해, 곧 근속 n − 1년이라 한 해 어긋나므로, 입사 {AL.addFromYears}년차(근속 {AL.addFromYears - 1}년)에는 아직 {annualLeaveDays(AL.addFromYears - 1)}일이고 {annualLeaveDays(AL.addFromYears)}일은 근속 {AL.addFromYears}년을 채운 다음 날 생깁니다.
           </p>
-          <DataFigure n={1} title="근속연수별 연차 발생일수 (매년 출근율 80% 이상)" unit="단위: 일" source={<>자료: 근로기준법 §60①②④ — Youtil 계산. 누적은 1년 미만 월 단위 연차 {AL.firstYearMonthlyMax}일을 포함한 입사 후 합계입니다.</>}>
+          <DataFigure n={1} title={`근속연수별 연차 발생일수 (매년 출근율 ${AL.attendanceMinPct}% 이상)`} unit="단위: 일" source={<>자료: 근로기준법 §60①②④ — Youtil 계산. 누적은 1년 미만 월 단위 연차 {AL.firstYearMonthlyMax}일을 포함한 입사 후 합계입니다.</>}>
             <table>
               <thead>
                 <tr>
@@ -400,7 +400,7 @@ export default function AnnualLeavePage() {
             답이 없으면 {PR.firstYear.designateMonthsBefore}개월 전까지(촉구 뒤 생긴 휴가는 {PR.firstYear.laterDesignateDaysBefore}일 전까지) 사용일을 지정해야 합니다. 절차 중 하나라도 빠지면 수당을 청구할 수 있습니다.
           </p>
           <p className="g-p">
-            연차수당은 임금이라 <a href={LAW.lsa49} {...ext}>§49</a>에 따라 {WAGE_CLAIM_YEARS}년이 지나면 시효로 소멸합니다. 연차수당 일부는 퇴직금의 평균임금 계산에 3/12만큼 들어갈 수 있는데, 어떤 연차수당이 들어가는지는 그 수당의 지급 사유가 언제 생겼는지에 따라
+            연차수당은 임금이라 <a href={LAW.lsa49} {...ext}>§49</a>에 따라 {WAGE_CLAIM_YEARS}년이 지나면 시효로 소멸합니다. 연차수당 일부는 퇴직금의 평균임금 계산에 {AVG_WAGE_MONTHS}/12만큼 들어갈 수 있는데, 어떤 연차수당이 들어가는지는 그 수당의 지급 사유가 언제 생겼는지에 따라
             달라지므로 회사 정산 내역으로 확인하세요. 퇴직금 영향은 <Link href="/tools/finance/severance">퇴직금 계산기</Link>에서 연차수당 칸에 넣어 확인하세요.
           </p>
         </section>
@@ -422,7 +422,7 @@ export default function AnnualLeavePage() {
               육아휴직은 {korDate(LEAVE_DATES.parentalLeaveAttendanceFrom)} 이후 시작분부터 적용됩니다. 육아기·임신기 근로시간 단축으로 줄어든 시간도 출근으로 보도록 개정되었다는 보도가 있으니, 해당 기간이 있다면 개정 조문과 부칙의 적용 시점을 국가법령정보센터에서 확인하세요.
             </li>
             <li>
-              <strong>단시간 근로자</strong> — 4주 평균 1주 소정근로시간이 {LEAVE_MIN_WEEKLY_HOURS}시간 미만이면 연차가 없습니다(<a href={LAW.lsa18} {...ext}>§18③</a>). {LEAVE_MIN_WEEKLY_HOURS}시간 이상이면 시행령 [별표 2]에 따라 시간 단위로 비례해,
+              <strong>단시간 근로자</strong> — {HOURS_AVG_WEEKS}주 평균 1주 소정근로시간이 {LEAVE_MIN_WEEKLY_HOURS}시간 미만이면 연차가 없습니다(<a href={LAW.lsa18} {...ext}>§18③</a>). {LEAVE_MIN_WEEKLY_HOURS}시간 이상이면 시행령 [별표 2]에 따라 시간 단위로 비례해,
               통상 근로자 연차일수 × (단시간 근로자 소정근로시간 ÷ 통상 근로자 소정근로시간) × {DAILY_WORK_HOURS}시간으로 계산하고, 1시간 미만은 1시간으로 봅니다. 주 {PT_WEEK}시간 근무자가 {AL.base}일 대상이면 {AL.base} × {PT_WEEK}/{WORK_HOURS_WEEK} × {DAILY_WORK_HOURS} = <strong>{fmtDays(PT_HOURS)}시간</strong>입니다.
               이 계산기는 일 단위로 계산하므로, 단시간 근로자는 <strong>시급 방식</strong>을 고르고 1일 소정근로시간 칸에 <strong>주 소정근로시간 × {DAILY_WORK_HOURS} ÷ {WORK_HOURS_WEEK}</strong>을 넣으면 발생 일수 × 입력 시간이 [별표 2]의 시간 수와 같아집니다.
               주 {PT2_DAYS}일 × {DAILY_WORK_HOURS}시간(주 {PT2_WEEK}시간)이면 {fmtDays(PT2_EQ)}시간을 넣습니다 — {WAGE_YEAR}년 최저시급 기준 {AL.base}일 × {won(PT2_DAILY_EQ)}원 = {won(PT2_DAILY_EQ * AL.base)}원으로, [별표 2]의 {fmtDays(PT2_HOURS)}시간 × {MW.toLocaleString('ko-KR')}원 = <strong>{won(PT2_PAY)}원</strong>과 같습니다.
