@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 리그 프리셋 — 한 줄 칩 5개 (글자 폭만큼 + 남는 폭 나눔, 360px에서 한 줄) ── */
 .leagueGrid {

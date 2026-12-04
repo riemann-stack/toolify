@@ -12,7 +12,7 @@
   line-height: 1.85;
   font-family: var(--font-sans);
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -36,7 +36,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ─── 탭 (5개) ─── */
 .tabs {

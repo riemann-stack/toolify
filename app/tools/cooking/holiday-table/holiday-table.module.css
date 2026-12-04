@@ -89,7 +89,7 @@
   color: var(--text);
   white-space: nowrap;
 }
-.holidayActive .holidayName { color: var(--amber-600); }
+.holidayActive .holidayName { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 
 /* ── 상 형식 — 한 줄 3칸. 첫 칸('5열 차례상 (정석)')이 길어 넓게 ── */
 .formatRow {

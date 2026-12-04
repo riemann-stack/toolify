@@ -20,7 +20,7 @@
   .presetOpt:hover { background: rgba(16,185,129,0.14); }
 }
 .presetOpt.presetActive { background: rgba(16,185,129,0.18); border-color: var(--emerald-600); }
-.presetOpt.presetActive .presetName { color: var(--emerald-600); }
+.presetOpt.presetActive .presetName { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 
 .presetReal  { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }@media (hover: hover) {
   .presetReal:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -32,7 +32,7 @@
   .presetPes:hover { background: rgba(234,88,12,0.14); }
 }
 .presetPes.presetActive { background: rgba(234,88,12,0.18); border-color: var(--orange-600); }
-.presetPes.presetActive .presetName { color: var(--orange-600); }
+.presetPes.presetActive .presetName { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 /* ── 슬라이더 카드 ── */
 .slidersCard {

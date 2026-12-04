@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -737,7 +737,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.30); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 
 /* ── 입력 카드 한 장 (휴대폰 입력 줄이기) — 키·체중·나이 한 줄 3칸 + 성별·기준 이름표 왼쪽 줄 + 탭별 섹션 ── */

@@ -202,7 +202,7 @@
 .tipCard > strong:first-child {
   display: block;
   font-size: 15px;
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   margin-bottom: 6px;
 }
 .tipCard p {

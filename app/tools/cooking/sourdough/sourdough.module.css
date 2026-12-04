@@ -651,7 +651,7 @@
 .useLabel {
   font-size: 15px;
   font-weight: 700;
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   margin: 0 0 6px;
 }
 .useDesc {

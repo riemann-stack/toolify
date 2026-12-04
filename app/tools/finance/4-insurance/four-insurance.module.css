@@ -11,8 +11,8 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
-.disclaimer a { color: var(--red-600); text-decoration: underline; }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.disclaimer a { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); text-decoration: underline; }
 
 /* ── 탭 (4개, 컬러별) ── */
 .tabs {
@@ -378,7 +378,7 @@
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }
-.duruCard strong { color: var(--emerald-600); font-family: var(--font-sans); font-weight: 800; }
+.duruCard strong { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 .duruCard ul { padding-left: 18px; margin: 6px 0 0; color: var(--muted); }
 
 .disguisedCard {
@@ -390,7 +390,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disguisedCard strong { color: var(--red-600); font-family: var(--font-sans); font-weight: 700; }
+.disguisedCard strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
 .disguisedCard ul { padding-left: 18px; margin: 6px 0 0; color: var(--muted); }
 
 /* 국민연금 상하한 안내 */
@@ -404,7 +404,7 @@
   line-height: 1.75;
   margin-top: 8px;
 }
-.pensionCapNote strong { color: var(--cyan-600); font-family: var(--font-sans); font-weight: 700; }
+.pensionCapNote strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 700; }
 
 /* ── 시나리오 비교 카드 (탭 3, 탭 4) ── */
 .scenarioGrid {
@@ -441,9 +441,9 @@
   margin-bottom: 4px;
 }
 .scenarioCardA .scenarioTitle { color: var(--accent); }
-.scenarioCardB .scenarioTitle { color: var(--emerald-600); }
-.scenarioCardC .scenarioTitle { color: var(--orange-600); }
-.scenarioCardP .scenarioTitle { color: var(--purple-600); }
+.scenarioCardB .scenarioTitle { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.scenarioCardC .scenarioTitle { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.scenarioCardP .scenarioTitle { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 .scenarioName {
   font-family: var(--font-sans);
@@ -478,9 +478,9 @@
   color: var(--text);
 }
 .scenarioCardA .scenarioBig strong { color: var(--accent); }
-.scenarioCardB .scenarioBig strong { color: var(--emerald-600); }
-.scenarioCardC .scenarioBig strong { color: var(--orange-600); }
-.scenarioCardP .scenarioBig strong { color: var(--purple-600); }
+.scenarioCardB .scenarioBig strong { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.scenarioCardC .scenarioBig strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.scenarioCardP .scenarioBig strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* ── 차이 분석 ── */
 .diffCard {
@@ -500,7 +500,7 @@
 .diffRow:last-child { border-bottom: none; }
 .diffRow strong { font-family: var(--font-sans); font-weight: 700; }
 .diffPositive { color: var(--emerald-600); }
-.diffWarn     { color: var(--orange-600); }
+.diffWarn     { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 /* ── 혜택 리스트 ── */
 .benefitCard {
@@ -512,7 +512,7 @@
 .benefitTitle {
   font-size: 15px;
   font-weight: 700;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }
@@ -572,7 +572,7 @@
   padding-top: 12px;
   font-size: 15px;
 }
-.companyCostRow.totalRow strong { color: var(--orange-600); font-size: 18px; }
+.companyCostRow.totalRow strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-size: 18px; }
 
 /* ── 결과 복사 ── */
 .copyBtn {

@@ -268,9 +268,9 @@
 .flightTitle {
   font-size: 16px; font-weight: 800;
 }
-.flightSafe .flightTitle { color: var(--emerald-600); }
-.flightWarn .flightTitle { color: var(--orange-600); }
-.flightBanned .flightTitle { color: var(--red-600); }
+.flightSafe .flightTitle { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.flightWarn .flightTitle { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.flightBanned .flightTitle { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .flightEmpty .flightTitle { color: var(--muted); }
 
 .flightDesc {
@@ -281,9 +281,9 @@
   font-family: var(--font-num); font-size: 28px; font-weight: 500;
   letter-spacing: -1px;
 }
-.flightSafe .flightWh { color: var(--emerald-600); }
-.flightWarn .flightWh { color: var(--orange-600); }
-.flightBanned .flightWh { color: var(--red-600); }
+.flightSafe .flightWh { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
+.flightWarn .flightWh { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
+.flightBanned .flightWh { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .flightEmpty .flightWh { color: var(--muted); }
 
 /* ── 공식 박스 ── */

@@ -341,7 +341,7 @@
   line-height: 1.85;
   font-family: var(--font-sans);
 }
-.disclaimerStrong strong { color: var(--orange-600); }
+.disclaimerStrong strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 .disclaimerStrong ul { margin: 6px 0 0; padding-left: 18px; }
 .disclaimerStrong li { margin-bottom: 3px; color: var(--muted); }
 
@@ -422,7 +422,7 @@
   line-height: 1.8;
   font-family: var(--font-sans);
 }
-.lunarCaveat strong { color: var(--yellow-700); }
+.lunarCaveat strong { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 
 /* 두 사람 입력 */
 .twoPersonRow {
@@ -647,5 +647,5 @@
   font-family: var(--font-sans);
   margin-top: 8px;
 }
-.relationTipBox strong { color: var(--cyan-600); }
+.relationTipBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 

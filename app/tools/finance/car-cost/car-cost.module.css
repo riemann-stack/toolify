@@ -686,7 +686,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -955,7 +955,7 @@
 .carCompareTable tbody tr.totalRow { background: var(--accent-dim); }
 .carCompareTable tbody tr.totalRow td:first-child { color: var(--accent); }
 .carCompareTable tbody tr.bestRow { background: rgba(16,185,129,0.14); }
-.carCompareTable tbody tr.bestRow td:first-child { color: var(--emerald-600); }
+.carCompareTable tbody tr.bestRow td:first-child { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 
 /* 차량 입력 행 */
 .carInputRow {

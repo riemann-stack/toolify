@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -35,7 +35,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.criticalBox strong { color: var(--red-600); font-weight: 800; }
+.criticalBox strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 800; }
 
 /* ── 탭 ── */
 .tabs {
@@ -613,7 +613,7 @@
   justify-content: center;
   font-family: var(--font-sans);
   font-weight: 700;
-  color: rgba(0,0,0,0.7);
+  color: var(--gray-0);
   font-size: 13px;
   text-align: center;
   padding: 3px;
@@ -753,7 +753,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.30); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 
 /* 토글 가능한 섹션 */

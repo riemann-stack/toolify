@@ -430,7 +430,7 @@
   font-weight: 800;
   color: var(--text);
 }
-.isoRowActive .isoVg { color: var(--cat-health); }
+.isoRowActive .isoVg { color: color-mix(in srgb, var(--cat-health) 75%, var(--text)); }
 .isoRange {
   font-family: var(--font-sans);
   color: var(--muted);

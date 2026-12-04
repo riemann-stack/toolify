@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── TABS (5개) ── */
 .tabs {
@@ -497,7 +497,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -521,7 +521,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.cautionBox strong { color: var(--orange-600); }
+.cautionBox strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 .cautionBox ul { margin: 6px 0 0; padding-left: 18px; }
 .cautionBox li { margin: 3px 0; color: var(--muted); }
 

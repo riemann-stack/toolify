@@ -408,9 +408,9 @@ function NoBreak({ text }: { text: string }) {
 function ExpBadge({ status }: { status: ExpStatus }) {
   if (status.kind === 'none') return null
   const styleMap = {
-    valid:   { bg: 'rgba(5,150,105,0.10)',  bd: 'rgba(5,150,105,0.35)',  fg: 'var(--emerald-600)', title: '유효 (만료 전)' },
-    soon:    { bg: 'rgba(217,119,6,0.10)',  bd: 'rgba(217,119,6,0.40)',  fg: 'var(--amber-600)', title: '만료 임박 (5분 이내)' },
-    expired: { bg: 'rgba(220,38,38,0.10)',  bd: 'rgba(220,38,38,0.40)',  fg: 'var(--red-600)', title: '만료됨' },
+    valid:   { bg: 'rgba(5,150,105,0.10)',  bd: 'rgba(5,150,105,0.35)',  fg: 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))', title: '유효 (만료 전)' },
+    soon:    { bg: 'rgba(217,119,6,0.10)',  bd: 'rgba(217,119,6,0.40)',  fg: 'color-mix(in srgb, var(--amber-600) 75%, var(--text))', title: '만료 임박 (5분 이내)' },
+    expired: { bg: 'rgba(220,38,38,0.10)',  bd: 'rgba(220,38,38,0.40)',  fg: 'color-mix(in srgb, var(--red-600) 75%, var(--text))', title: '만료됨' },
     notyet:  { bg: 'color-mix(in srgb, var(--warning) 10%, transparent)', bd: 'color-mix(in srgb, var(--warning) 40%, transparent)', fg: 'var(--warning)', title: '아직 사용 전 (nbf 이전)' },
   } as const
   const c = styleMap[status.kind]

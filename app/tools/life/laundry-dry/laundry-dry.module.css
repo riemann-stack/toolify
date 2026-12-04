@@ -109,7 +109,7 @@
   .envBtn_indoor:hover  { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); }
 }
 .envBtn_indoor.envBtnActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: var(--cyan-600); }
-.envBtn_indoor.envBtnActive { color: var(--cyan-600); }
+.envBtn_indoor.envBtnActive { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .envBtn_balcony { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }@media (hover: hover) {
   .envBtn_balcony:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -121,7 +121,7 @@
   .envBtn_outdoor:hover { background: rgba(161,98,7,0.14); }
 }
 .envBtn_outdoor.envBtnActive { background: rgba(161,98,7,0.18); border-color: var(--yellow-700); }
-.envBtn_outdoor.envBtnActive { color: var(--yellow-700); }
+.envBtn_outdoor.envBtnActive { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 
 /* ── 슬라이더 ── */
 /* 입력 상자는 32px(손가락으로 잡기 쉽게), 색 띠는 가운데 6px만 (아래 background-size) */

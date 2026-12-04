@@ -242,7 +242,7 @@
   white-space: nowrap;
   overflow: hidden;
 }
-.segSleep  { background: color-mix(in srgb, var(--cyan-600) 60%, transparent); }
+.segSleep  { background: var(--cyan-600); }
 .segWarn   { background: var(--orange-600); }
 .segLight  { background: var(--warning-soft); color: var(--warning); }
 .nowCursor {
@@ -421,7 +421,7 @@
 }
 .infoCard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .infoCard li { font-size: 15px; color: var(--text); line-height: 1.7; padding-left: 16px; position: relative; }
-.infoCard li::before { content: '•'; position: absolute; left: 4px; color: var(--cat-health); }
+.infoCard li::before { content: '•'; position: absolute; left: 4px; color: color-mix(in srgb, var(--cat-health) 75%, var(--text)); }
 
 .warnCard {
   background: rgba(234,88,12,0.14);

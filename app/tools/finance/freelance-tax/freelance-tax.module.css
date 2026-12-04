@@ -85,7 +85,7 @@ section > .opts { margin-top: 10px; }
   margin-top: 10px;
   line-height: 1.6;
 }
-.warn strong { color: var(--amber-600); }
+.warn strong { color: color-mix(in srgb, var(--amber-600) 75%, var(--text)); }
 .smallNote { color: var(--muted); font-size: 13px; font-weight: 400; }
 .intro {
   font-size: 15px;
@@ -748,7 +748,7 @@ section > .opts { margin-top: 10px; }
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

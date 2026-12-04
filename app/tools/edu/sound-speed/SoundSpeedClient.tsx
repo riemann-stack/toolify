@@ -495,7 +495,7 @@ export default function SoundSpeedClient() {
               fontSize: 15, color: 'var(--text)', lineHeight: 2,
             }}>
               <div><strong style={{ color: 'var(--teal-700)' }}>빛의 속도</strong>: 299,792,458 m/s ≈ 30만 km/s</div>
-              <div><strong style={{ color: '#C2410C' }}>음속 (공기, {tempC}°C)</strong>: {soundSpeed.toFixed(1)} m/s</div>
+              <div><strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>음속 (공기, {tempC}°C)</strong>: {soundSpeed.toFixed(1)} m/s</div>
               <div style={{ paddingLeft: 20, color: 'var(--muted)', fontSize: 14 }}>
                 → 빛은 소리의 약 <strong style={{ color: 'var(--teal-700)' }}>{Math.round(arrivalResult.ratio).toLocaleString()}배</strong> 빠름
               </div>

@@ -428,7 +428,7 @@ select.input {
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

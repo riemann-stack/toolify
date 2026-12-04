@@ -671,7 +671,7 @@
   white-space: nowrap;
 }
 .refTable .highlightRow td { background: rgba(16,185,129,0.14); }
-.refTable .highlightRow td:first-child { color: var(--emerald-600); }
+.refTable .highlightRow td:first-child { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 
 .uvLevelDot {
   display: inline-block;

@@ -730,10 +730,10 @@ export default function DividendClient() {
 
           <div className={styles.infoBox}>
             <strong>종합과세 회피 전략:</strong><br />
-            <strong style={{ color: 'var(--cyan-600)' }}>① ISA 계좌</strong> — {ISA_FREE_RANGE} 비과세 + {ISA_PCT}% 분리과세, <strong>종합과세 비포함</strong> · 연 {manEok(ISA_ANNUAL_LIMIT)} 한도 / 총 {manEok(ISA_TOTAL_LIMIT)}<br />
-            <strong style={{ color: 'var(--cyan-600)' }}>② 연금저축·IRP</strong> — {ANNUITY_PCT}% 분리과세 ({PENSION_AGE}세 이후) + {CREDIT_HIGH_PCT}% 세액공제<br />
-            <strong style={{ color: 'var(--cyan-600)' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
-            <strong style={{ color: 'var(--cyan-600)' }}>④ 고배당기업 배당 분리과세</strong> — {HIGH_DIV_YEARS}년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 {HIGH_DIV_RATE_RANGE} 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
+            <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>① ISA 계좌</strong> — {ISA_FREE_RANGE} 비과세 + {ISA_PCT}% 분리과세, <strong>종합과세 비포함</strong> · 연 {manEok(ISA_ANNUAL_LIMIT)} 한도 / 총 {manEok(ISA_TOTAL_LIMIT)}<br />
+            <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>② 연금저축·IRP</strong> — {ANNUITY_PCT}% 분리과세 ({PENSION_AGE}세 이후) + {CREDIT_HIGH_PCT}% 세액공제<br />
+            <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>③ 자산 분산</strong> — 부부 명의 분산, 자녀 명의(증여세 별도), 시점 분산<br />
+            <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>④ 고배당기업 배당 분리과세</strong> — {HIGH_DIV_YEARS}년 요건을 갖춘 국내 상장사 배당은 종합과세 대신 {HIGH_DIV_RATE_RANGE} 분리과세 선택 가능 (해외주식·ETF·리츠 제외)<br />
             본 도구의 「절세 계좌」 탭에서 정량 비교 가능합니다.
           </div>
         </>

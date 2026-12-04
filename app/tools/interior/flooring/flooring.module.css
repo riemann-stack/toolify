@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -746,8 +746,8 @@
   border-top: 2px solid color-mix(in srgb, var(--cyan-600) 30%, transparent);
   border-bottom: none;
 }
-.totalRowPro td:first-child { color: var(--cyan-600); }
-.totalRowPro td:last-child  { color: var(--cyan-600); font-size: 15px; }
+.totalRowPro td:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
+.totalRowPro td:last-child  { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-size: 15px; }
 
 /* 가격 가이드 표 */
 .priceGuideTable {
@@ -787,7 +787,7 @@
   line-height: 1.85;
   margin-top: 12px;
 }
-.compareLine strong { color: var(--orange-600); font-family: var(--font-sans); font-weight: 800; }
+.compareLine strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 
 /* 표 — 머리·짧은 칸은 한 줄 (넘치면 tableScroll이 가로로 민다). 휴대폰은 칸 여백을 줄여 360px에 맞춤 */
 .refTable th, .refTable td,

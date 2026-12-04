@@ -293,7 +293,7 @@ export default function BoltTab({ preset }: { preset?: BoltPreset | null }) {
             <div className={s.gradeRow}>
               {GRADE_INFO.map((g) => (
                 <div key={g.grade} className={s.gradeChip} style={{ borderColor: g.color }}>
-                  <strong style={{ color: g.color }}>{g.grade}</strong>
+                  <strong style={{ color: `color-mix(in srgb, ${g.color} 75%, var(--text))` }}>{g.grade}</strong>
                   <span>{g.tensile} / {g.yield}</span>
                   <em>{g.use}</em>
                 </div>

@@ -96,7 +96,7 @@
   background: rgba(234,88,12,0.14); border: 1px solid rgba(234,88,12,0.3);
   border-radius: var(--radius-m); padding: 14px 18px;
 }
-.warnTitle { font-size: 15px; font-weight: 700; color: var(--orange-600); margin: 0 0 8px; }
+.warnTitle { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); margin: 0 0 8px; }
 .warnList {
   margin: 0; padding-left: 18px;
   font-size: 15px; color: var(--text); line-height: 1.85;

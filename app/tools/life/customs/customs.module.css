@@ -473,7 +473,7 @@
   padding: 14px 16px;
   font-size: 15px;
 }
-.warnCardGood strong { display: block; color: var(--teal-600); margin-bottom: 6px; font-family: var(--font-sans); }
+.warnCardGood strong { display: block; color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); margin-bottom: 6px; font-family: var(--font-sans); }
 .warnCardGood p { margin: 0; color: var(--text); line-height: 1.75; }
 
 /* 면책 */

@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);
@@ -35,7 +35,7 @@
   line-height: 1.75;
   font-family: var(--font-sans);
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 탭 */
 .tabs {
@@ -67,7 +67,7 @@
 .tabActiveRefi     { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); font-weight: 700; }
 .tabActiveRate     { background: rgba(234,88,12,0.18); color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
 .tabActiveReverse  { background: rgba(155,89,182,0.10); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
-.tabActiveCompare  { background: rgba(225,29,72,0.18); color: #E11D48; font-weight: 700; }
+.tabActiveCompare  { background: color-mix(in srgb, var(--pink-600) 18%, transparent); color: color-mix(in srgb, var(--pink-600) 75%, var(--text)); font-weight: 700; }
 
 /* 카드 */
 .card {

@@ -1089,7 +1089,7 @@ export default function IntervalTrainingClient() {
                 <li>후반 페이스 유지력</li>
               </ul>
               <p style={{ marginTop: 10, color: 'var(--text)', fontWeight: 600 }}>
-                야소 800은 <strong style={{ color: 'var(--orange-600)' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
+                야소 800은 <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>스피드 능력 지표</strong>이며, 지구력 평가는 별도 필요합니다.
               </p>
             </div>
           </div>

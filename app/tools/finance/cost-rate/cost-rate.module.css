@@ -794,7 +794,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.warnBox strong { color: var(--orange-600); font-weight: 700; }
+.warnBox strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 메뉴 등록 행 (월 수익) ── */
 .menuRow {
@@ -831,7 +831,7 @@
 }
 .breakEvenLead {
   font-size: 14px;
-  color: var(--orange-600);
+  color: color-mix(in srgb, var(--orange-600) 75%, var(--text));
   font-weight: 700;
   margin-bottom: 10px;
 }

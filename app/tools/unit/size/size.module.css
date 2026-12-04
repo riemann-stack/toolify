@@ -216,7 +216,7 @@
   border-radius: 10px; padding: 10px 14px;
   font-size: 14px; color: var(--muted); line-height: 1.7;
 }
-.infoBox strong { color: var(--cyan-600); }
+.infoBox strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 모바일 ── */
 @media (max-width: 600px) {

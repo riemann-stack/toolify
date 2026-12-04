@@ -18,7 +18,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--purple-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -345,11 +345,11 @@
 .compareTable .currentRow td {
   background: rgba(13,148,136,0.10);
 }
-.compareTable .currentRow td:first-child { color: var(--teal-700); }
+.compareTable .currentRow td:first-child { color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); }
 .compareTable .machSpeed td {
   background: rgba(13,148,136,0.10);
 }
-.compareTable .machSpeed td:first-child { color: var(--teal-700); font-family: var(--font-sans); font-weight: 800; }
+.compareTable .machSpeed td:first-child { color: color-mix(in srgb, var(--teal-700) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 .compareTable .superSonic td { background: rgba(220,38,38,0.10); }
 .compareTable .superSonic td:first-child { color: #B91C1C; }
 
@@ -411,11 +411,11 @@
   color: var(--text);
   line-height: 1.85;
 }
-.funFactCard strong { color: var(--purple-600); font-family: var(--font-sans); font-weight: 800; }
+.funFactCard strong { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-family: var(--font-sans); font-weight: 800; }
 .funFactCard .funFactTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-  color: var(--purple-600);
+  color: color-mix(in srgb, var(--purple-600) 75%, var(--text));
   font-size: 15px;
   margin-bottom: 8px;
   letter-spacing: -0.3px;

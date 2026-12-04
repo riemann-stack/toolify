@@ -584,7 +584,7 @@
   cursor: pointer;
 }
 .openingWindow { color: var(--cyan-600); border-color: color-mix(in srgb, var(--cyan-600) 40%, transparent); }
-.openingDoor   { color: var(--orange-600); border-color: rgba(234,88,12,0.4); }
+.openingDoor   { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); border-color: rgba(234,88,12,0.4); }
 .iconBtn {
   background: var(--bg3);
   border: 1px solid var(--border);

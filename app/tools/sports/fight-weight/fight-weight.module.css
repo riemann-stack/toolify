@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.7;
 }
-.disclaimer strong { color: var(--red-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 /* ── 종목 선택 (가로 스크롤 가능) ── */
 .sportScroller {
@@ -470,7 +470,7 @@
   gap: 12px;
   align-items: flex-start;
 }
-.healthWarn strong { color: var(--red-600); font-weight: 700; }
+.healthWarn strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
 .healthWarn li { color: var(--text); }
 .healthWarn ul { margin: 8px 0 0 0; padding-left: 18px; }
 .healthWarn li { margin: 3px 0; }

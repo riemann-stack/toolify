@@ -374,7 +374,7 @@
 .compareTable .earthRow td {
   background: color-mix(in srgb, var(--cyan-600) 14%, transparent);
 }
-.compareTable .earthRow td:first-child { color: var(--cyan-600); }
+.compareTable .earthRow td:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .planetDot {
   display: inline-block;

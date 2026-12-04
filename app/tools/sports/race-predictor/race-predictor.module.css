@@ -353,7 +353,7 @@
   font-weight: 700 !important;
 }
 .paceCell {
-  color: var(--cyan-600) !important;
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)) !important;
   font-weight: 700 !important;
 }
 
@@ -391,7 +391,7 @@
   font-size: 13px;
   font-weight: 600;
 }
-.subCardYes .subStatus { color: var(--emerald-600); }
+.subCardYes .subStatus { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .subCardNo .subStatus { color: var(--muted); }
 
 /* ── VDOT Hero ─────────────────── */
@@ -815,7 +815,7 @@
   color: var(--text);
   line-height: 1.6;
 }
-.dangerCard strong { color: var(--red-600); display: block; margin-bottom: 4px; font-size: 15px; }
+.dangerCard strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); display: block; margin-bottom: 4px; font-size: 15px; }
 .dangerCard p { margin: 0; color: var(--muted); }
 .cautionCard {
   padding: 12px 14px;
@@ -1111,7 +1111,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

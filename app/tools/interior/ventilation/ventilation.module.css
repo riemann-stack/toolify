@@ -10,7 +10,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--orange-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--orange-600) 75%, var(--text)); }
 
 .warnBox {
   background: var(--danger-soft);

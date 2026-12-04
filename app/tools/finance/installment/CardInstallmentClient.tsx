@@ -783,7 +783,7 @@ export default function CardInstallmentClient() {
                 <div className={s.compareDetail}>
                   초기 부담: 0원<br />
                   월 부담: 1회차 <strong>{fmtKRW(cmpCalc.paid.monthlyPayment)}</strong> → 마지막 {fmtKRW(cmpCalc.paid.lastPayment)}<br />
-                  총 이자: <strong style={{ color: 'var(--red-600)' }}>+{fmtKRW(cmpCalc.paid.totalInterest)}</strong>
+                  총 이자: <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>+{fmtKRW(cmpCalc.paid.totalInterest)}</strong>
                 </div>
               </div>
             </div>

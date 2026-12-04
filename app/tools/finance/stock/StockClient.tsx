@@ -791,7 +791,7 @@ export default function StockClient() {
                   필요 자금 약 {fmtMoney(reverseResult.requiredAmount ?? 0)}
                   {isUsStock && <> (원화 약 {formatEok((reverseResult.requiredAmount ?? 0) * fx)})</>}
                 </div>
-                <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: 'var(--yellow-700)', borderColor: 'rgba(161,98,7,0.40)' }}>
+                <div className={styles.rateBadge} style={{ background: 'rgba(161,98,7,0.10)', color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))', borderColor: 'rgba(161,98,7,0.40)' }}>
                   추가 후 본전까지 {formatPct(reverseResult.breakEvenRiseAfter ?? 0)} 상승 필요
                 </div>
               </div>
@@ -916,7 +916,7 @@ export default function StockClient() {
                   <div className={styles.heroSub}>
                     총 {dcaFinal.cumulativeShares.toLocaleString()}주 · 투자 {fmtMoney(dcaFinal.cumulativeInvestment)}
                   </div>
-                  <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: 'var(--cyan-600)', borderColor: 'rgba(8,145,178,0.40)' }}>
+                  <div className={styles.rateBadge} style={{ background: 'rgba(8,145,178,0.10)', color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', borderColor: 'rgba(8,145,178,0.40)' }}>
                     평단 {px(cAvg)} → {px(dcaFinal.cumulativeAvg)} ({formatPct((dcaFinal.cumulativeAvg / cAvg - 1) * 100)})
                   </div>
                 </div>
@@ -947,7 +947,7 @@ export default function StockClient() {
                       <span>{d.shares.toLocaleString()}</span>
                       <span>{d.cumulativeShares.toLocaleString()}</span>
                       <span style={{ color: 'var(--accent)' }}>{px(d.cumulativeAvg)}</span>
-                      <span style={{ color: d.unrealizedROI >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(d.unrealizedROI)}</span>
+                      <span style={{ color: d.unrealizedROI >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{formatPct(d.unrealizedROI)}</span>
                     </div>
                   ))}
                 </div>
@@ -965,9 +965,9 @@ export default function StockClient() {
                         {r.delta > 0 ? `+${r.delta}%` : `${r.delta}%`}
                       </span>
                       <span>{px(r.price)}</span>
-                      <span style={{ color: r.roi >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(r.roi)}</span>
+                      <span style={{ color: r.roi >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{formatPct(r.roi)}</span>
                       <span>{fmtMoney(r.value)}</span>
-                      <span style={{ color: r.pl >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{fmtMoney(r.pl)}</span>
+                      <span style={{ color: r.pl >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{fmtMoney(r.pl)}</span>
                     </div>
                   ))}
                 </div>
@@ -1028,9 +1028,9 @@ export default function StockClient() {
                       {r.delta > 0 ? `+${r.delta}%` : `${r.delta}%`}
                     </span>
                     <span>{px(r.price)}</span>
-                    <span style={{ color: r.roi >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{formatPct(r.roi)}</span>
+                    <span style={{ color: r.roi >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{formatPct(r.roi)}</span>
                     <span>{fmtMoney(r.value)}</span>
-                    <span style={{ color: r.pl >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>{fmtMoney(r.pl)}</span>
+                    <span style={{ color: r.pl >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{fmtMoney(r.pl)}</span>
                   </div>
                 )
               })}
@@ -1149,7 +1149,7 @@ export default function StockClient() {
                   {compareResult.avgDownIsBetter && <div className={styles.winnerBadge}>★ 유리</div>}
                   <p className={styles.compareCardTitle}>A. 물타기 (추가 매수)</p>
                   <p className={styles.compareCardDesc}>본 종목 회복 가정 시</p>
-                  <p className={styles.compareCardMain} style={{ color: compareResult.avgDown.profit >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>
+                  <p className={styles.compareCardMain} style={{ color: compareResult.avgDown.profit >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>
                     {compareResult.avgDown.profit >= 0 ? '+' : ''}{fmtMoney(compareResult.avgDown.profit)}
                   </p>
                   <p className={styles.compareCardLabel}>{formatPct(compareResult.avgDown.profitPct)} · 회복 가정 매도 시</p>
@@ -1164,12 +1164,12 @@ export default function StockClient() {
                   {!compareResult.avgDownIsBetter && <div className={styles.winnerBadge}>★ 유리</div>}
                   <p className={styles.compareCardTitle}>B. 손절 + 대안 투자</p>
                   <p className={styles.compareCardDesc}>대안 {alternativeReturn}% 수익 가정</p>
-                  <p className={styles.compareCardMain} style={{ color: compareResult.cutLoss.netProfit >= 0 ? 'var(--emerald-600)' : 'var(--red-600)' }}>
+                  <p className={styles.compareCardMain} style={{ color: compareResult.cutLoss.netProfit >= 0 ? 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' : 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>
                     {compareResult.cutLoss.netProfit >= 0 ? '+' : ''}{fmtMoney(compareResult.cutLoss.netProfit)}
                   </p>
                   <p className={styles.compareCardLabel}>{formatPct(compareResult.cutLoss.netProfitPct)} · 1년 후</p>
                   <div className={styles.compareCardDivider} />
-                  <div className={styles.compareCardRow}><span>실현 손익</span><span style={{ color: 'var(--red-600)' }}>{fmtMoney(compareResult.cutLoss.realizedLoss)}</span></div>
+                  <div className={styles.compareCardRow}><span>실현 손익</span><span style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>{fmtMoney(compareResult.cutLoss.realizedLoss)}</span></div>
                   <div className={styles.compareCardRow}><span>총 투자금</span><span>{fmtMoney(compareResult.cutLoss.totalInvested)}</span></div>
                   <div className={styles.compareCardRow}><span>1년 후 평가액</span><span>{fmtMoney(compareResult.cutLoss.finalValue)}</span></div>
                 </div>
@@ -1187,7 +1187,7 @@ export default function StockClient() {
             <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 12, fontFamily: 'var(--font-sans)' }}>손절 vs 물타기 결정 가이드</h3>
             <div className={styles.decisionList}>
               <div>
-                <h4 style={{ color: 'var(--red-600)' }}>✕ 손절 검토 신호</h4>
+                <h4 style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>✕ 손절 검토 신호</h4>
                 <ul>
                   <li>손실률 -30% 이상</li>
                   <li>3개월 이상 회복 없음</li>
@@ -1199,7 +1199,7 @@ export default function StockClient() {
                 </ul>
               </div>
               <div>
-                <h4 style={{ color: 'var(--emerald-600)' }}>✓ 물타기 검토 신호</h4>
+                <h4 style={{ color: 'color-mix(in srgb, var(--emerald-600) 75%, var(--text))' }}>✓ 물타기 검토 신호</h4>
                 <ul>
                   <li>일시적 시장 조정 (전체 하락)</li>
                   <li>회사 펀더멘털 안정·성장</li>

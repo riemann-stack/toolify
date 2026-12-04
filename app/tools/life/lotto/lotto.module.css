@@ -12,7 +12,7 @@
   line-height: 1.85;
   position: relative;
 }
-.responsibilityBanner strong { color: var(--red-600); }
+.responsibilityBanner strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .responsibilityClose {
   position: absolute;
   top: 8px;
@@ -70,9 +70,9 @@
   .tabBtn:hover { color: var(--text); }
 }
 .tabActive       { background: var(--accent-dim); color: var(--accent-ink); font-weight: 700; }
-.tabActiveAnalyze{ background: rgba(161,98,7,0.18);  color: #A16207; font-weight: 700; }
+.tabActiveAnalyze{ background: color-mix(in srgb, var(--yellow-700) 18%, transparent); color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); font-weight: 700; }
 .tabActiveSim    { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); font-weight: 700; }
-.tabActiveJackpot{ background: rgba(155,89,182,0.10);  color: #9333EA; font-weight: 700; }
+.tabActiveJackpot{ background: rgba(155,89,182,0.10);  color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); font-weight: 700; }
 .tabActiveTax    { background: rgba(16,185,129,0.18);  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); font-weight: 700; }
 
 /* ── 카드 ── */
@@ -337,7 +337,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.30); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 .miniRow { display: flex; gap: 5px; flex-wrap: wrap; }
 
@@ -624,8 +624,8 @@
   line-height: 1.85;
   font-family: var(--font-sans);
 }
-.warningBox strong { color: var(--red-600); }
-.warningBox a { color: var(--red-600); text-decoration: underline; font-weight: 600; }
+.warningBox strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
+.warningBox a { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); text-decoration: underline; font-weight: 600; }
 
 /* ── 1등 체감 탭 ── */
 .jackpotHero {
@@ -751,7 +751,7 @@
   border-color: rgba(16,185,129,0.30);
   font-weight: 700;
 }
-.taxRowTotal span:last-child { color: var(--emerald-600); }
+.taxRowTotal span:last-child { color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .taxRowTax span:last-child { color: var(--red-600); }
 
 .taxTable {

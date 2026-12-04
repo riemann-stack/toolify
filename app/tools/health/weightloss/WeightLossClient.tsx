@@ -447,7 +447,7 @@ export default function WeightLossClient() {
                 {plan.safety.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
               </ul>
               <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간)
+                체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>109</strong> (24시간)
               </p>
               {(plan.safety.severity === 'danger' || plan.safety.severity === 'warning') && (
                 <button type="button" className={styles.copyBtn} style={{ marginTop: 8 }}
@@ -696,7 +696,7 @@ export default function WeightLossClient() {
                     {targetDateResult.warnings.map((w, i) => <li key={i} style={{ marginBottom: 4 }}>{w}</li>)}
                   </ul>
                   <p style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>
-                    체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'var(--red-600)' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'var(--red-600)' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
+                    체중 강박·식이 장애 우려 시 — 정신건강 위기상담 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>1577-0199</strong> · 자살예방 <strong style={{ color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))' }}>109</strong> (24시간) · 아래 안전 대안을 권장합니다.
                   </p>
                 </div>
               )}
@@ -721,7 +721,7 @@ export default function WeightLossClient() {
                           {alt.weeks}주
                           <small>약 {(alt.weeks / 4.33).toFixed(1)}개월</small>
                         </div>
-                        <span className={styles.altPercent} style={{ color }}>
+                        <span className={styles.altPercent} style={{ color: `color-mix(in srgb, ${color} 75%, var(--text))` }}>
                           {alt.feasibility === 'safe' && '안전'}
                           {alt.feasibility === 'caution' && '주의'}
                           {alt.feasibility === 'aggressive' && '적극'}

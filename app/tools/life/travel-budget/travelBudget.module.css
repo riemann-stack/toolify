@@ -488,6 +488,8 @@
   font-weight: 800;
   color: #ffffff;
 }
+/* 평균 막대는 옅은 주황 바탕이라 흰 글자 대신 잉크 */
+.diagBarFillAvg span { color: var(--text); }
 
 /* 절감 팁 카드 */
 .tipGrid {
@@ -628,7 +630,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--cyan-600);
+  color: color-mix(in srgb, var(--cyan-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

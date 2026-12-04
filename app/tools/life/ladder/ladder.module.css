@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 카드 ── */
 .card {
@@ -257,7 +257,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.30); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 }
 
 .copyBtn {
@@ -494,7 +494,7 @@
 .reverseLabel { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
 .reverseResult { font-family: var(--font-sans); font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 6px; word-break: keep-all; }
 .reverseRevealed { background: rgba(161,98,7,0.18); border-color: var(--yellow-700); }
-.reverseRevealed .reverseResult { color: var(--yellow-700); }
+.reverseRevealed .reverseResult { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 .reverseAnswer {
   font-size: 15px;
   color: var(--accent);

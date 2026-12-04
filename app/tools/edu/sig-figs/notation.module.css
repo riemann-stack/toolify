@@ -84,7 +84,7 @@
 }
 /* 11px = 캡션 하한 (원본 10px에서 상향) */
 .unitCellName small { font-size: 13px; font-weight: 500; color: var(--muted); font-family: var(--font-sans); }
-.unitCellActive .unitCellName { color: var(--teal-600); }
+.unitCellActive .unitCellName { color: color-mix(in srgb, var(--teal-600) 75%, var(--text)); }
 .unitCellVal {
   font-family: var(--font-sans); font-size: 15px; font-weight: 800;
   color: var(--teal-600); text-align: right; word-break: break-all; min-width: 0;

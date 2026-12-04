@@ -625,9 +625,9 @@ export default function VatClient({ buildDate }: { buildDate?: string }) {
 
               <div className={styles.infoBox}>
                 <strong>{taxPct(fTax.total)} 원천세 vs 10% 부가세 — 완전히 다른 세금:</strong><br />
-                <strong style={{ color: 'var(--cyan-600)' }}>{taxPct(fTax.total)} 원천세</strong>는 사업자 등록 X 프리랜서에게 발주처가 차감 후 입금 (종합소득세 신고 시 정산).
+                <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{taxPct(fTax.total)} 원천세</strong>는 사업자 등록 X 프리랜서에게 발주처가 차감 후 입금 (종합소득세 신고 시 정산).
                 {fTaxChangesLater && <> {FREELANCER_TAX_CHANGE.year}년 1월 1일 지급분부터는 {taxPct(FREELANCER_TAX_CHANGE.after.total)}(소득세 {taxPct(FREELANCER_TAX_CHANGE.after.income)} + 지방소득세 {taxPct(FREELANCER_TAX_CHANGE.after.local)})로 줄어듭니다(2026년 세법 개정) — 계산기는 오늘 날짜로 세율을 고릅니다.</>}
-                <strong style={{ color: 'var(--orange-600)' }}>10% 부가세</strong>는 사업자 등록자에게 별도 청구되는 본인 돈이 아닌 신고·납부 의무 금액 (분기별·반기별 신고).
+                <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>10% 부가세</strong>는 사업자 등록자에게 별도 청구되는 본인 돈이 아닌 신고·납부 의무 금액 (분기별·반기별 신고).
               </div>
             </>
           )}

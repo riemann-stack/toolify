@@ -261,7 +261,7 @@
 }
 .depSummary strong {
   font-family: var(--font-sans);
-  color: var(--emerald-600);
+  color: color-mix(in srgb, var(--emerald-600) 75%, var(--text));
   font-size: 15px;
   margin-left: 4px;
 }

@@ -153,7 +153,7 @@
 @media (hover: hover) {
   .toggleBtnMini:hover { border-color: var(--border-hover); color: var(--text); }
 }
-.toggleBtnMini.toggleActive small { color: var(--cyan-600); opacity: 1; }
+.toggleBtnMini.toggleActive small { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); opacity: 1; }
 .fieldLabel { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
 
 /* ── 해동 방법 4카드 ── */
@@ -445,7 +445,7 @@
   color: var(--text);
 }
 .microCompareTable tbody tr.activePower { background: color-mix(in srgb, var(--cyan-600) 14%, transparent); }
-.microCompareTable tbody tr.activePower td:first-child { color: var(--cyan-600); }
+.microCompareTable tbody tr.activePower td:first-child { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* 식품 가이드 카드 (Tab 3) */
 .foodGuideGrid {
@@ -495,7 +495,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.reverseResultCard strong { color: var(--yellow-700); }
+.reverseResultCard strong { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 .reverseResultRow { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; }
 .reverseResultRow span:first-child { color: var(--muted); font-size: 14px; }
 .reverseResultRow span:last-child { font-family: var(--font-sans); font-weight: 700; color: var(--text); }
@@ -511,7 +511,7 @@
   line-height: 1.85;
   font-family: var(--font-sans);
 }
-.disclaimerStrong2 strong { color: var(--red-600); }
+.disclaimerStrong2 strong { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 .disclaimerStrong2 ul { margin: 6px 0 8px; padding-left: 18px; }
 .disclaimerStrong2 li { margin-bottom: 3px; color: var(--muted); }
 

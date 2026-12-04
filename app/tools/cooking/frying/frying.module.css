@@ -117,7 +117,7 @@
 /* state color variants */
 .stateFresh.condActive { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: color-mix(in srgb, var(--emerald-600) 75%, var(--text)); }
 .stateFridge.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
-.stateFrozen.condActive { background: rgba(155,89,182,0.12); border-color: rgba(155,89,182,0.5); color: #B885DA; }
+.stateFrozen.condActive { background: rgba(155,89,182,0.12); border-color: rgba(155,89,182,0.5); color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 
 /* temperature buttons */
 .tempBtn.temp160.condActive { background: color-mix(in srgb, var(--cyan-600) 18%, transparent); border-color: color-mix(in srgb, var(--cyan-600) 50%, transparent); color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }

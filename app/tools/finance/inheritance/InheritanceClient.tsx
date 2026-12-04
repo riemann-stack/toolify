@@ -1266,7 +1266,7 @@ function CompareTab(p: CompareTabProps) {
       <div className={s.explainCard}>
         <strong>같은 금액을 지금 증여 vs 나중에 상속할 때의 단순 비교</strong>.{' '}
         증여 금액 <strong style={{ color: 'var(--accent)' }}>{formatShortKRW(p.giftAmount)}</strong>를{' '}
-        지금 <strong style={{ color: 'var(--cyan-600)' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'var(--orange-600)' }}>상속</strong>할 때.
+        지금 <strong style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>증여</strong>할 때 vs 같은 금액을 나중에 <strong style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>상속</strong>할 때.
         <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 6, lineHeight: 1.6 }}>
           ※ 「증여세 계산」 탭의 금액·관계·기존 증여액, 「상속세 계산」 탭의 배우자·자녀 구성만 반영합니다.
           상속 탭의 채무·장례비·금융재산·동거주택·배우자 실제 상속분 등 세부 공제는 이 비교에 반영되지 않습니다.

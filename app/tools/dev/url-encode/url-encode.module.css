@@ -255,7 +255,7 @@
 }
 .warnTitle {
   font-size: 15px;
-  color: #FFA63E;
+  color: var(--warning);
   font-weight: 700;
   margin: 0 0 10px;
 }
@@ -423,7 +423,7 @@
 .trackingBadge {
   background: rgba(255, 138, 62, 0.15);
   border: 1px solid rgba(255, 138, 62, 0.40);
-  color: #FFA63E;
+  color: var(--warning);
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 13px;
@@ -548,7 +548,7 @@
 .removedBadge {
   background: rgba(255, 138, 62, 0.15);
   border: 1px solid rgba(255, 138, 62, 0.40);
-  color: #FFA63E;
+  color: var(--warning);
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 13px;

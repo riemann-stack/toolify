@@ -233,7 +233,7 @@ export default function HttpStatusClient() {
             <div className={s.jumpRow}>
               {(['1xx', '2xx', '3xx', '4xx', '5xx', 'nonstandard'] as CategoryKey[]).map((cat) => (
                 <a key={cat} href={`#cat-${cat}`} className={s.jumpChip}
-                   style={{ borderColor: `color-mix(in srgb, ${CATEGORY_META[cat].color} 25%, transparent)`, color: CATEGORY_META[cat].color }}>
+                   style={{ borderColor: `color-mix(in srgb, ${CATEGORY_META[cat].color} 25%, transparent)`, color: `color-mix(in srgb, ${CATEGORY_META[cat].color} 75%, var(--text))` }}>
                   {cat}
                 </a>
               ))}

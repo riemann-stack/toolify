@@ -315,7 +315,7 @@ export default function NumberBaseClient() {
               style={{ resize: 'none', minHeight: 'unset', height: 'auto', padding: '12px 16px', fontSize: 18 }}
             />
             {!isInputValid && (
-              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 6 }}>{fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
+              <p style={{ fontSize: 14, color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))', marginTop: 6 }}>{fromBase}진수에서 사용할 수 없는 문자가 포함되어 있습니다.</p>
             )}
 
             <div className={s.subActionRow} style={{ marginTop: 10 }}>
@@ -411,9 +411,9 @@ export default function NumberBaseClient() {
                         ].map((row, i) => (
                           <tr key={i} style={{ borderBottom: '1px solid var(--border)' }}>
                             <td style={{ padding: '8px 10px', color: 'var(--muted)', fontSize: 14, whiteSpace: 'nowrap' }}>{row.l}</td>
-                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--orange-600)', fontWeight: 600 }}>{row.hex}</td>
+                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))', fontWeight: 600 }}>{row.hex}</td>
                             <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--accent)', fontWeight: 600, fontSize: 13 }}>{row.bin}</td>
-                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'var(--yellow-700)', fontWeight: 600 }}>{row.oct}</td>
+                            <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))', fontWeight: 600 }}>{row.oct}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -497,8 +497,8 @@ export default function NumberBaseClient() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
               <tbody>
                 <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 100 }}>2진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(padBits(bitValue, bitWidth))}</td></tr>
-                <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>10진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{bitValueW.toLocaleString('ko-KR')}</td></tr>
-                <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>16진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--orange-600)' }}>0x{bitValueW.toString(16).toUpperCase()}</td></tr>
+                <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>10진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{bitValueW.toLocaleString('ko-KR')}</td></tr>
+                <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>16진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>0x{bitValueW.toString(16).toUpperCase()}</td></tr>
                 <tr>
                   <td style={{ padding: '6px 0', color: 'var(--muted)' }}>ON / OFF</td>
                   <td style={{ fontFamily: 'var(--font-mono)' }}>
@@ -526,7 +526,7 @@ export default function NumberBaseClient() {
               placeholder="-1"
             />
             {tcParse && 'error' in tcParse && (
-              <p style={{ fontSize: 14, color: 'var(--red-600)', marginTop: 8 }}>{tcParse.error}</p>
+              <p style={{ fontSize: 14, color: 'color-mix(in srgb, var(--red-600) 75%, var(--text))', marginTop: 8 }}>{tcParse.error}</p>
             )}
             {tcParse && !('error' in tcParse) && (
               <div className="tableScroll" style={{ marginTop: 12 }}>
@@ -534,8 +534,8 @@ export default function NumberBaseClient() {
                   <tbody>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)', width: 140 }}><span className={nb.nb}>부호 있는</span> <span className={nb.nb}>(signed)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: tcParse.value < B0 ? 'var(--red-600)' : 'var(--accent)' }}>{tcParse.value.toString()}</td></tr>
                     <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}><span className={nb.nb}>2의 보수</span> <span className={nb.nb}>({bitWidth}-bit)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent)' }}>{groupBinary(tcParse.twosComp)}</td></tr>
-                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}><span className={nb.nb}>부호 없는 해석</span> <span className={nb.nb}>(unsigned)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--cyan-600)' }}>{tcParse.asUnsigned.toLocaleString('ko-KR')}</td></tr>
-                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>16진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'var(--orange-600)' }}>0x{tcParse.hex}</td></tr>
+                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}><span className={nb.nb}>부호 없는 해석</span> <span className={nb.nb}>(unsigned)</span></td><td style={{ fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>{tcParse.asUnsigned.toLocaleString('ko-KR')}</td></tr>
+                    <tr><td style={{ padding: '6px 0', color: 'var(--muted)' }}>16진수</td><td style={{ fontFamily: 'var(--font-mono)', color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>0x{tcParse.hex}</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -644,9 +644,9 @@ export default function NumberBaseClient() {
                         <td style={{ padding: '8px 10px', textAlign: 'center', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 16, fontWeight: 700 }}>
                           {c.char === ' ' ? '␣' : c.char}
                         </td>
-                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--cyan-600)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{c.decimal}</td>
-                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--orange-600)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>0x{c.hex}</td>
-                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--yellow-700)', fontFamily: 'var(--font-mono)' }}>{c.octal}</td>
+                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{c.decimal}</td>
+                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>0x{c.hex}</td>
+                        <td style={{ padding: '8px 10px', textAlign: 'right', color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))', fontFamily: 'var(--font-mono)' }}>{c.octal}</td>
                         <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--accent)', fontFamily: 'var(--font-mono)', fontSize: 13 }}>{c.binary}</td>
                       </tr>
                     ))}
@@ -838,9 +838,9 @@ export default function NumberBaseClient() {
             }}>
               <div><span style={{ color: 'var(--muted)' }}># 자리값 (오른쪽이 0번째)</span></div>
               <div><span style={{ color: 'var(--accent)' }}>2진수</span>:  1, 2, 4, 8, 16, 32, ... (2의 거듭제곱)</div>
-              <div><span style={{ color: 'var(--yellow-700)' }}>8진수</span>:  1, 8, 64, 512, ... (8의 거듭제곱)</div>
-              <div><span style={{ color: 'var(--cyan-600)' }}>10진수</span>: 1, 10, 100, 1000, ...</div>
-              <div><span style={{ color: 'var(--orange-600)' }}>16진수</span>: 1, 16, 256, 4096, ... (16의 거듭제곱)</div>
+              <div><span style={{ color: 'color-mix(in srgb, var(--yellow-700) 75%, var(--text))' }}>8진수</span>:  1, 8, 64, 512, ... (8의 거듭제곱)</div>
+              <div><span style={{ color: 'color-mix(in srgb, var(--cyan-600) 75%, var(--text))' }}>10진수</span>: 1, 10, 100, 1000, ...</div>
+              <div><span style={{ color: 'color-mix(in srgb, var(--orange-600) 75%, var(--text))' }}>16진수</span>: 1, 16, 256, 4096, ... (16의 거듭제곱)</div>
               <div></div>
               <div><span style={{ color: 'var(--muted)' }}># 진법 간 단축 변환</span></div>
               <div>2진수 4자리 = 16진수 1자리 (1111 = F)</div>

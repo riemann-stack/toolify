@@ -89,6 +89,85 @@ test('반투명 틴트 바탕과 원시 팔레트 글자가 한 규칙에 있으
   assert.deepEqual(bad, [])
 })
 
+test('다른 규칙의 틴트 상자 안 색 글자 — .box { 틴트 } + .box strong { 색 }도 카드·흐린 표면 위에서 4.5:1 이상', () => {
+  /* 안내·경고 상자(.infoBox·.disclaimer·.warnCard…)의 틴트는 상자 규칙에, 강조 글자색은 '.box strong' 규칙에 따로 있어
+     첫 검사가 못 본다(2026-12-04 눌러 본 검사에서 90여 곳). 조상 겹선택자의 클래스가 틴트 상자 규칙의 클래스를 모두 가지면
+     그 틴트 위로 본다. 글자 규칙이 제 바탕을 그리면(체크 표시·배지) 상자 틴트와 상관없어 뺀다.
+     흰 글자·잉크·보조 글자 토큰은 보지 않는다(진한 바탕용이거나 따로 검증된 값). 큰 글자(24px 이상)는 3:1.
+     같은 칸의 다른 규칙도 본다 — '.totalRow td { 틴트 }' + '.totalRow td:last-child { 색 }'(가상 클래스를 떼면 같은 선택자)와
+     그 칸 안 글자('.totalRow td strong'). 가상 요소(::before)의 틴트는 글자 뒤가 아닐 수 있어 뺀다. */
+  const NOT_FG = new Set(['text', 'text-body', 'muted', 'muted-strong', 'gray-0', 'bg', 'bg2', 'bg3'])
+  const fgOf = (v: string): RGB | null => {
+    const m = /^var\(--([\w-]+)\)$/.exec(v)
+    if (m) return NOT_FG.has(m[1]) ? null : token(m[1])
+    return textColor(v)
+  }
+  const classes = (s: string) => new Set(s.match(/\.[\w-]+/g) ?? [])
+  const bad: string[] = []
+  let n = 0
+  const byFile = new Map<string, Rule[]>()
+  for (const r of RULES) if (r.file.endsWith('.module.css')) byFile.set(r.file, [...(byFile.get(r.file) ?? []), r])
+  for (const [file, rules] of byFile) {
+    const boxes: [Set<string>, [RGB, number]][] = []
+    /** 가상 클래스를 떼고 결합자를 공백으로 — 같은 칸인지 견줄 꼴 */
+    const bare = (s: string) => s.replace(/:[\w-]+(\([^)]*\))?/g, '').replace(/\s*[>+~]\s*/g, ' ').replace(/\s+/g, ' ').trim()
+    /** 선택자 구체성(아이디·클래스·요소) — 틴트 규칙이 제 글자색을 함께 정하면 어느 쪽이 이기는지 */
+    const spec = (s: string) => [/#[\w-]+/g, /\.[\w-]+|\[[^\]]*\]|:(?!not\b|is\b|where\b)[\w-]+/g, /(^|[\s>+~])[a-zA-Z][\w-]*/g].map(re => (s.match(re) ?? []).length)
+    const wins = (x: number[], y: number[]) => (x[0] - y[0] || x[1] - y[1] || x[2] - y[2]) >= 0
+    const cells: [string, [RGB, number], number[] | null][] = []
+    for (const r of rules) {
+      const t = tint(decl(r.body, 'background-color') ?? decl(r.body, 'background') ?? '')
+      if (!t) continue
+      const own = !!decl(r.body, 'color')
+      for (const s of r.sel.split(',').map(x => x.trim())) {
+        if (/^(\.[\w-]+)+$/.test(s)) boxes.push([classes(s), t])
+        if (!s.includes('::')) cells.push([bare(s), t, own ? spec(s) : null])
+      }
+    }
+    const sizeOf = (target: string) => {
+      let px = 0
+      for (const r of rules) {
+        if (!r.sel.split(',').some(s => s.trim().split(/\s+/).pop() === target)) continue
+        const v = decl(r.body, 'font-size'); const m = v && (/^clamp\(\s*([\d.]+)px/.exec(v) ?? /^([\d.]+)px/.exec(v))
+        if (m) px = +m[1]
+      }
+      return px
+    }
+    for (const r of rules) {
+      const c = decl(r.body, 'color')
+      if (!c || decl(r.body, 'background') || decl(r.body, 'background-color')) continue
+      const fg = fgOf(c); if (!fg) continue
+      for (const s of r.sel.split(',').map(x => x.trim())) {
+        if (s.includes('::')) continue
+        const parts = s.split(/\s+/).filter(p => !/^[>+~]$/.test(p))
+        const need = Math.max(+(decl(r.body, 'font-size')?.match(/^([\d.]+)px/)?.[1] ?? 0), sizeOf(parts[parts.length - 1])) >= 24 ? 3 : 4.5
+        const me = bare(s)
+        for (const [cell, [tc, a], ownSpec] of cells) {
+          // 같은 칸(가상 클래스만 다름) 또는 여러 겹 선택자 칸의 안쪽 글자 — 한 겹 클래스 상자는 아래 조상 검사가 본다
+          if (!(me === cell || (cell.includes(' ') && me.startsWith(cell + ' ')))) continue
+          // 같은 칸인데 틴트 규칙(':hover {틴트; 글자색}')이 제 글자색을 정하고 이긴다면 그 색은 첫 검사가 본다
+          if (me === cell && ownSpec && wins(ownSpec, spec(s))) continue
+          n++
+          const worst = Math.min(...UNDER.map(u => ratio(fg, over(tc, a, u))))
+          if (worst < need) bad.push(`${file} ${s} — ${c} 위 '${cell}' 틴트 = ${worst.toFixed(2)} (글자를 color-mix(in srgb, …) 75%, var(--text))로)`)
+        }
+        if (parts.length < 2) continue
+        for (const anc of parts.slice(0, -1)) {
+          const have = classes(anc.replace(/:[\w-]+(\([^)]*\))?/g, ''))
+          for (const [box, [tc, a]] of boxes) {
+            if (![...box].every(k => have.has(k))) continue
+            n++
+            const worst = Math.min(...UNDER.map(u => ratio(fg, over(tc, a, u))))
+            if (worst < need) bad.push(`${file} ${s} — ${c} 위 ${[...box].join('')} 틴트 = ${worst.toFixed(2)} (글자를 color-mix(in srgb, …) 75%, var(--text))로)`)
+          }
+        }
+      }
+    }
+  }
+  assert.ok(n > 100, `검사한 조합이 너무 적다(${n}) — 규칙 읽기가 깨졌나`)
+  assert.deepEqual([...new Set(bad)], [])
+})
+
 test('TSX 인라인 — 데이터 색 틴트 바탕 위 같은 색 글자는 잉크와 섞는다', () => {
   const TSX = [...files('app', /\.tsx$/), ...files('components', /\.tsx$/)].filter(f => !skip(f))
   const bad: string[] = []

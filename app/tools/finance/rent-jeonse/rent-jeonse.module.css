@@ -552,7 +552,7 @@
   background: rgba(220, 38, 38, 0.05);
   border-color: rgba(220, 38, 38, 0.3);
 }
-.riskFactorApplied .riskFactorWeight { color: var(--red-600); }
+.riskFactorApplied .riskFactorWeight { color: color-mix(in srgb, var(--red-600) 75%, var(--text)); }
 
 .recList {
   margin: 0;
@@ -636,7 +636,7 @@
 }
 .disclaimer strong {
   display: block;
-  color: var(--amber-600);
+  color: color-mix(in srgb, var(--amber-600) 75%, var(--text));
   margin-bottom: 8px;
   font-family: var(--font-sans);
 }

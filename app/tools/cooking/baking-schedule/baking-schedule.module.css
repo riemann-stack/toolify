@@ -11,7 +11,7 @@
   color: var(--text);
   line-height: 1.85;
 }
-.disclaimer strong { color: var(--cyan-600); }
+.disclaimer strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 /* ── 탭 ── */
 .tabs {
@@ -308,7 +308,7 @@
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.heroBack .heroTimeValue { color: var(--purple-600); }
+.heroBack .heroTimeValue { color: color-mix(in srgb, var(--purple-600) 75%, var(--text)); }
 .heroDayLabel { font-size: 13px; color: var(--warning); margin-left: 6px; }
 
 .heroTotal {
@@ -482,7 +482,7 @@
   .miniBtn:hover { color: var(--accent); border-color: var(--accent); }
 }
 .miniDanger { color: var(--red-600); border-color: rgba(220,38,38,0.3); }@media (hover: hover) {
-  .miniDanger:hover { background: rgba(220,38,38,0.18); border-color: var(--red-600); }
+  .miniDanger:hover { background: rgba(220,38,38,0.18); color: color-mix(in srgb, var(--red-600) 75%, var(--text)); border-color: var(--red-600); }
 }
 
 .btnRow { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -705,7 +705,7 @@
 .mixBtn strong { display: block; color: var(--text); font-weight: 700; font-size: 15px; margin-bottom: 2px; }
 .mixBtn small { display: block; color: var(--muted); font-size: 13px; }
 .mixActive { background: rgba(161,98,7,0.18); border-color: var(--yellow-700); }
-.mixActive strong { color: var(--yellow-700); }
+.mixActive strong { color: color-mix(in srgb, var(--yellow-700) 75%, var(--text)); }
 
 .ddtResult {
   background: rgba(161,98,7,0.14);
@@ -781,7 +781,7 @@
   line-height: 1.7;
   font-family: var(--font-sans);
 }
-.ddtSeasonGuide strong { color: var(--cyan-600); }
+.ddtSeasonGuide strong { color: color-mix(in srgb, var(--cyan-600) 75%, var(--text)); }
 
 .ddtDisclaimer {
   font-size: 14px;

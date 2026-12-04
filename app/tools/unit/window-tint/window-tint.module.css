@@ -167,7 +167,7 @@
 .vNone { background: var(--bg3); border-color: var(--border); }
 .vTitle { font-size: 16px; font-weight: 800; }
 .vPass .vTitle { color: var(--success); }
-.vFail .vTitle { color: var(--danger); }
+.vFail .vTitle { color: color-mix(in srgb, var(--danger) 75%, var(--text)); }
 .vNone .vTitle { color: var(--text); }
 .vDesc { font-size: 14px; color: var(--muted); line-height: 1.7; }
 .vDesc strong { color: var(--text); }
