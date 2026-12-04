@@ -12,7 +12,7 @@ import {
   HOUSE_STANDARD_BRACKETS as B, HOUSE_SURCHARGE_PCT as SP, NATIONAL_HOUSING_AREA_M2 as A85, NATIONAL_HOUSING_AREA_M2_TOWN,
   LOW_VALUE_HOUSE_MAX_STD_VALUE as LV, LOW_VALUE_HOUSE_NON_CAPITAL_FROM,
 } from '@/lib/krAcquisitionTax'
-import { CURRENT_HOUSE_FEE_SCHEDULE, OFFICETEL_FEE, OTHER_PROPERTY_FEE, bracketLabel, ppmToPct } from '@/lib/krBrokerageFee'
+import { CURRENT_HOUSE_FEE_SCHEDULE, OFFICETEL_FEE, OTHER_PROPERTY_FEE, bracketLabel, ppmToPct, calcBrokerageFee } from '@/lib/krBrokerageFee'
 import ToolPage from '@/components/ToolPage'
 import {
   MULTI_HOUSE_SURCHARGE as MHS, MULTI_HOUSE_SURCHARGE_RELIEF as MHR, MULTI_HOUSE_SURCHARGE_SUSPENSION as SUSP,
@@ -75,6 +75,31 @@ const SUSP_RESUME = dayAfterDot(SUSP.until)
 const SUSP_GRACE = `${SUSP.contractGraceMonths.general}~${SUSP.contractGraceMonths.listed}개월`
 /* 중개보수 요율표 개정 연·월 — '2021.10' */
 const FEE_YM = `${CURRENT_HOUSE_FEE_SCHEDULE.from.slice(0, 4)}.${Number(CURRENT_HOUSE_FEE_SCHEDULE.from.slice(5, 7))}`
+
+/* 레버리지 예시 — 계산기 첫 화면(단순 모드 기본값)과 같은 입력을 같은 lib·같은 식으로 빌드 시 계산.
+ *  초기 비용 = 취득세(1주택·비조정·85㎡ 이하, 지방교육세 포함) + 매수 중개보수 상한 + 법무비 60만원,
+ *  비용 = 초기 비용 + 이자(원금 상환 없이 이자만) + 매도 중개보수 상한, 자기자본 = 매입가 − 대출 + 초기 비용 */
+const LEV = { price: 500_000_000, sale: 700_000_000, months: 12, rate: 4.5, ltv: 70, legalFee: 600_000 }
+const LEV_UPFRONT = calcHouseAcquisitionTax({ price: LEV.price, homeCount: 1, adjusted: false, over85: false }).total
+  + calcBrokerageFee({ deal: 'sale', property: 'house', amount: LEV.price }).maxFee + LEV.legalFee
+const LEV_SELL_FEE = calcBrokerageFee({ deal: 'sale', property: 'house', amount: LEV.sale }).maxFee
+const levCase = (ltvPct: number) => {
+  const loan = (LEV.price * ltvPct) / 100
+  const interest = (loan * (LEV.rate / 100) * LEV.months) / 12
+  const cost = LEV_UPFRONT + interest + LEV_SELL_FEE
+  const equity = LEV.price - loan + LEV_UPFRONT
+  const profit = LEV.sale - LEV.price - cost
+  return { cost, equity, profit, roe: (profit / equity) * 100 }
+}
+const LEV_CASH = levCase(0)
+const LEV_LOAN = levCase(LEV.ltv)
+/** 만원 단위 '억 만' 표기 — 50,810만원 → '5억 810' (단위 '만원'은 붙이지 않음) */
+const eokMan = (won: number) => {
+  const man = Math.round(won / 10_000)
+  const eok = Math.floor(man / 10_000)
+  const rest = man % 10_000
+  return eok > 0 ? `${eok}억${rest > 0 ? ` ${rest.toLocaleString('ko-KR')}` : ''}` : rest.toLocaleString('ko-KR')
+}
 
 export const metadata = buildMetadata({
   path: '/tools/finance/real-estate',
@@ -303,21 +328,21 @@ export default function RealEstatePage() {
           </div>
 
           <p style={{ fontSize: '14px', color: 'var(--text)', fontWeight: 600, marginBottom: '10px' }}>
-            예시 — 매입가 5억, 1년 후 7억 매도, 대출 금리 4.5%
+            예시 — 매입가 {eokLabel(LEV.price)}, {LEV.months / 12}년 후 {eokLabel(LEV.sale)} 매도, 대출 금리 {LEV.rate}%
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 5억 760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--emerald-600)', fontWeight: 700, marginBottom: '8px' }}>현금 100% (자기자본 {eokMan(LEV_CASH.equity)})</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
-                수익 2억 − 비용 약 1,040만원 = <strong>1억 8,960만원</strong><br/>
-                <span style={{ color: 'var(--muted)' }}>ROE = 1억 8,960 ÷ 5억 760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>37.4%</strong>
+                수익 {eokLabel(LEV.sale - LEV.price)} − 비용 약 {manLabel(LEV_CASH.cost)} = <strong>{eokMan(LEV_CASH.profit)}만원</strong><br/>
+                <span style={{ color: 'var(--muted)' }}>ROE = {eokMan(LEV_CASH.profit)} ÷ {eokMan(LEV_CASH.equity)} = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{LEV_CASH.roe.toFixed(1)}%</strong>
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
-              <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 70% (자기자본 1억 5,760)</p>
+              <p style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 700, marginBottom: '8px' }}>대출 {LEV.ltv}% (자기자본 {eokMan(LEV_LOAN.equity)})</p>
               <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.85 }}>
-                수익 2억 − 비용·이자 약 2,615만원 = <strong>1억 7,385만원</strong><br/>
-                <span style={{ color: 'var(--muted)' }}>ROE = 1억 7,385 ÷ 1억 5,760 = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>110.3%</strong>
+                수익 {eokLabel(LEV.sale - LEV.price)} − 비용·이자 약 {manLabel(LEV_LOAN.cost)} = <strong>{eokMan(LEV_LOAN.profit)}만원</strong><br/>
+                <span style={{ color: 'var(--muted)' }}>ROE = {eokMan(LEV_LOAN.profit)} ÷ {eokMan(LEV_LOAN.equity)} = </span><strong style={{ color: 'var(--accent)', fontFamily: 'var(--font-sans)' }}>{LEV_LOAN.roe.toFixed(1)}%</strong>
               </p>
             </div>
           </div>
