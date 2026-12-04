@@ -78,6 +78,45 @@ export function marginalRate(taxBase: number, opts?: { localTax?: boolean }): nu
   return opts?.localTax ? Math.round(b.rate * (1 + LOCAL_INCOME_TAX_RATIO) * 10_000) / 10_000 : b.rate
 }
 
+/* ── 종합소득(사업소득) 신고 기준값 — freelance-tax 계산기·가이드 문구 ──
+   소득세법(§50·§56의2·§59의3·§59의4·§77·§81의5)·같은 법 시행령(§132④·§140·§147①)·국세기본법(§45의2·§47의2·§47의4)·
+   같은 법 시행령 §27의4. 기준일 2026-12-04(국가법령정보센터 현행 조문 대조). */
+
+/** 기본공제 대상 직계존속 — 60세 이상 (소득세법 §50①3호가목) */
+export const DEPENDENT_PARENT_MIN_AGE = 60
+
+/** 연금계좌 세액공제 15%가 붙는 종합소득금액 상한 — 4,500만원 '이하'(초과면 12%). 근로소득만 있으면 총급여 5,500만원 이하
+ *  (소득세법 §59의3① — 총급여 기준은 lib/krYearEndTax PENSION_CREDIT_GROSS_CUT, 율·납입 한도도 krYearEndTax) */
+export const PENSION_CREDIT_INCOME_CUT = 45_000_000
+
+/** 근로소득이 없는 종합소득자(성실사업자 제외)의 표준세액공제 — 연 7만원 (소득세법 §59의4⑨2호나목) */
+export const STANDARD_TAX_CREDIT_NON_WAGE = 70_000
+
+/** 기장세액공제 — 간편장부대상자가 복식부기로 기장해 신고하면 사업소득분 산출세액의 20%, 100만원 한도 (소득세법 §56의2①) */
+export const BOOKKEEPING_TAX_CREDIT = { rate: 0.2, cap: 1_000_000 } as const
+
+/** 분할납부 — 납부할 세액이 1,000만원을 넘으면 일부를 납부기한이 지난 뒤 2개월 안에 나눠 낼 수 있다 (소득세법 §77, 시행령 §140) */
+export const INSTALLMENT_PAYMENT = { over: 10_000_000, months: 2 } as const
+
+/** 종합소득세 신고·납부 가산세 */
+export const FILING_PENALTY = {
+  /** 무신고가산세 — 납부세액의 20% (국세기본법 §47의2①2호) */
+  noFiling: 0.2,
+  /** 부정행위로 무신고 — 40% (§47의2①1호, 역외거래 60%는 생략) */
+  fraudNoFiling: 0.4,
+  /** 복식부기의무자는 수입금액의 1만분의 7과 비교해 큰 금액 (§47의2②) */
+  bookRequiredRevenueRate: 0.0007,
+  /** 납부지연가산세 — 미납세액 × 1일 10만분의 22 (§47의4①1호, 시행령 §27의4①) */
+  latePaymentDaily: 0.00022,
+  /** 무기장가산세 — 산출세액(기장하지 않은 소득분)의 20% (소득세법 §81의5) */
+  noBookkeeping: 0.2,
+  /** 무기장가산세를 물리지 않는 소규모사업자 — 직전 과세기간 사업소득 수입금액 4,800만원 미달(신규사업자 포함, 시행령 §147①·§132④) */
+  noBookkeepingExemptBelow: 48_000_000,
+} as const
+
+/** 기한 후 신고·경정청구로 환급을 되찾을 수 있는 기간 — 법정신고기한이 지난 후 5년 이내 (국세기본법 §45의2①) */
+export const REFUND_CLAIM_YEARS = 5
+
 /* ── 근로소득 비과세 한도 (salary 계산기 비과세 항목·가이드 표) ──
    소득세법 §12 3호와 같은 법 시행령 §12(실비변상적 급여)·§17(생산직 야간근로수당 등). 기준일 2026-12
    (시행령 2026.2.27 개정 반영). 회사가 해당 명목으로 지급하고 요건을 갖춰야 비과세된다. */
