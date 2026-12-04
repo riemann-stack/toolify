@@ -12,6 +12,7 @@ import { SIMPLIFIED_EXEMPT_THRESHOLD, SIMPLIFIED_THRESHOLD } from '@/app/tools/f
 import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
 import { EXPENSE_RATES, HUMAN_SERVICE_SIMPLE_LIMIT } from '@/lib/krExpenseRates'
 import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingTotalAt } from '@/lib/krIncomeTax'
+import { VAT_RATE } from '@/lib/krVat'
 import { BIZ_TAX_DEADLINES, NO_BOOK_PENALTY } from '@/lib/collections'
 import { kstTodayStr } from '@/lib/todayInfo'
 import { GuideSources, manwon, pct, won, type CollectionGuide } from './shared'
@@ -48,7 +49,7 @@ function Body() {
     monthlySalary: STAFF.monthly, taxFreeAmount: STAFF.taxFree, workersCompRate: INSURANCE_RATES[rateYear].workersCompAvg,
     companySize: 'under150', year: rateYear, pensionPeriod: pensionBaseForYear(rateYear, asOf),
   })
-  const netPrice = MENU.price / 1.1
+  const netPrice = MENU.price / (1 + VAT_RATE)
   const withholdingPct = WITHHOLDING_TOTAL_RATE
   // 원천징수세율이 바뀌는 해(2026년 세법 개정) — 표는 계산기 귀속연도 기준이라, 그 뒤에 바뀌면 한 줄로 알린다
   const wChangeYear = Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4))
