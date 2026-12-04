@@ -18,6 +18,8 @@ import {
   COMP_LONGHOLD_STEPS,
   COMP_RATE_SCHEDULE,
   COMP_REFORM,
+  compRatesFor,
+  compTaxWithRates,
   COMP_RURAL_RATE,
   HOLDING_TAX_INSTALLMENT_OVER,
   LOCAL_EDU_RATE,
@@ -120,9 +122,8 @@ const MIX_ROWS = [
    법정 하한(정부 계획)과 같다고 본 값이며, 산출세액은 재산세 중복분 공제·세액공제·농어촌특별세 전 금액이다 */
 const R = COMP_REFORM
 const REFORM_YEAR = Number(R.from.slice(0, 4))
-const ratesFor = (y: number) => [...COMP_RATE_SCHEDULE].reverse().find((r) => r.year <= y) ?? COMP_RATE_SCHEDULE[0]
-const RATES_NOW = ratesFor(REFORM_YEAR - 1)
-const RATES_NEXT = ratesFor(REFORM_YEAR)
+const RATES_NOW = compRatesFor(REFORM_YEAR - 1)
+const RATES_NEXT = compRatesFor(REFORM_YEAR)
 const RATES_LATER = COMP_RATE_SCHEDULE[COMP_RATE_SCHEDULE.length - 1]
 const RATE_BAND_LABELS = bandLabels(COMP_GENERAL_BANDS.map((b) => b.upTo))
 const rangeText = (rates: readonly number[]) => `${(rates[0] * 100).toFixed(1)}~${rateText(rates[rates.length - 1])}`
@@ -131,16 +132,6 @@ const RAISE_IDX = RATES_NEXT.general.findIndex((r, i) => r !== RATES_NOW.general
 const RAISE_FROM = COMP_GENERAL_BANDS[RAISE_IDX - 1].upTo
 /** 2027년 3주택 이상 세율이 바뀐 구간 */
 const HEAVY_CHANGED = RATES_NEXT.heavy.map((r, i) => ({ i, from: RATES_NOW.heavy[i], to: r })).filter((c) => c.from !== c.to)
-/** 과세표준 × 세율표 → 산출세액 (구간 상한은 COMP_GENERAL_BANDS — 계산기의 2026년 산출세액과 같은 방식) */
-const compComputed = (taxBase: number, rates: readonly number[]) => {
-  let tax = 0
-  let lower = 0
-  COMP_GENERAL_BANDS.forEach((b, i) => {
-    if (taxBase > lower) tax += (Math.min(taxBase, b.upTo) - lower) * rates[i]
-    lower = b.upTo
-  })
-  return Math.round(tax)
-}
 /** 보유기간 공제(2027년분) = 거주기간 공제율 × holdShare2027 */
 const HOLD_HALF_TEXT = COMP_LONGHOLD_STEPS.map((st) => `${st.from}년 ${pctText(st.rate * R.holdShare2027)}`).join(' · ')
 /** 2028년분부터 쓰는 한 세율표가 2027년 3주택 이상 세율표와 같은지 — 문장을 lib 값으로 분기 */
@@ -165,16 +156,16 @@ const REFORM_ROWS_EX = REFORM_CASES.map((c) => {
   const base27 = taxable27 ? Math.max(0, c.price - deduct27) * R.fmvFloor : 0
   return {
     ...c, base26, base27, taxable27,
-    tax26: compComputed(base26, c.houses === 3 ? RATES_NOW.heavy : RATES_NOW.general),
-    tax27: taxable27 ? compComputed(base27, c.houses === 3 ? RATES_NEXT.heavy : RATES_NEXT.general) : 0,
+    tax26: compTaxWithRates(base26, c.houses === 3 ? RATES_NOW.heavy : RATES_NOW.general),
+    tax27: taxable27 ? compTaxWithRates(base27, c.houses === 3 ? RATES_NEXT.heavy : RATES_NEXT.general) : 0,
   }
 })
 /** 사는 1주택의 2027년 산출세액이 2026년보다 처음 커지는 공시가격(1,000만원 단위) — 공제는 늘지만 비율·세율이 올라
  *  비싼 집은 오히려 늘어난다. 문장을 계산으로 분기(공시가격이 같다고 볼 때, 세액공제 전) */
 const LIVE_ONE_BREAK = (() => {
   for (let price = R.oneHouseThreshold; price <= 200 * EOK; price += EOK / 10) {
-    const t26 = compComputed(Math.max(0, price - COMP_DEDUCT_ONEHOUSE) * COMP_FMV_RATIO, RATES_NOW.general)
-    const t27 = compComputed(Math.max(0, price - R.deductOneHouseLive) * R.fmvFloor, RATES_NEXT.general)
+    const t26 = compTaxWithRates(Math.max(0, price - COMP_DEDUCT_ONEHOUSE) * COMP_FMV_RATIO, RATES_NOW.general)
+    const t27 = compTaxWithRates(Math.max(0, price - R.deductOneHouseLive) * R.fmvFloor, RATES_NEXT.general)
     if (t27 > t26) return price
   }
   return null
