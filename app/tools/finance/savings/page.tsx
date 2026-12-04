@@ -11,8 +11,9 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 import {
   AGE_GROUPS, GRADES, JARS, FIXED_ITEMS, VAR_ITEMS, HOUSEHOLD_AVG_EXPENSE,
-  calcSavings, calcSavingsRate, getGrade, monthlyForGoal, simulateGrowth, fmt,
+  calcSavings, calcSavingsRate, getGrade, monthlyForGoal, simulateGrowth, fmt, SAVINGS_TAX as TX,
 } from './savingsUtils'
+import { GIFT_DEDUCTION_PERIOD_YEARS } from '@/lib/krInheritanceTax'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/savings',
@@ -51,7 +52,7 @@ const goalM = (years: number, rate: number) => fmt(monthlyForGoal(10_000, years,
 
 /** 적금(월초 납입·단리) vs 계산기 공식(월말 적립·월복리) — 월 100만원·12개월·연 3.5% */
 const BANK_PRE = 1_000_000 * 0.035 / 12 * (12 * 13 / 2)
-const BANK_POST = BANK_PRE * (1 - 0.154)
+const BANK_POST = BANK_PRE * (1 - TX.interestRate)
 const GROW_1Y = simulateGrowth(100, 1, 3.5)
 const TOOL_INT = ((GROW_1Y[GROW_1Y.length - 1]?.balance ?? 1_200) - 1_200) * 10_000
 
@@ -70,11 +71,11 @@ const FAQ_LD = [
             },
             {
               q: '청년도약계좌는 아직 가입할 수 있나요?',
-              a: '<strong>신규 가입은 2025년 12월에 종료</strong>됐습니다. 이미 가입한 사람은 만기(5년)까지 유지하면 정부 기여금과 비과세 혜택을 계속 받을 수 있으니, 중도해지보다는 유지를 먼저 검토하세요. 새로 시작하는 만 19~34세 청년은 2026년 6월 출시된 <strong>청년미래적금</strong>(월 최대 50만원·3년, 정부기여금 일반형 6%·우대형 12%)을 확인하면 됩니다. 소득 요건과 우대형 대상은 금융위원회·서민금융진흥원 공고로 확인하세요.',
+              a: `<strong>신규 가입은 ${TX.youthLeap.endY}년 ${TX.youthLeap.endM}월에 종료</strong>됐습니다. 이미 가입한 사람은 만기(${TX.youthLeap.termYears}년)까지 유지하면 정부 기여금과 비과세 혜택을 계속 받을 수 있으니, 중도해지보다는 유지를 먼저 검토하세요. 새로 시작하는 만 ${TX.youthFuture.minAge}~${TX.youthFuture.maxAge}세 청년은 2026년 6월 출시된 <strong>청년미래적금</strong>(월 최대 ${TX.youthFuture.monthMan}만원·${TX.youthFuture.termYears}년, 정부기여금 일반형 6%·우대형 12%)을 확인하면 됩니다. 소득 요건과 우대형 대상은 금융위원회·서민금융진흥원 공고로 확인하세요.`,
             },
             {
               q: 'ISA와 연금저축 어느 게 더 좋은가요?',
-              a: '목적이 다릅니다. <strong>ISA</strong>는 의무 가입기간 3년을 채우면 순이익 200만원(서민형 400만원)까지 비과세되고, 납입원금 범위의 중도 인출도 가능해 3~5년 뒤 쓸 중기 자금에 맞습니다. <strong>연금저축</strong>은 연말정산에서 납입액(연 600만원 한도)의 13.2~16.5%를 세액공제(최대 연 99만원)해 주는 대신 만 55세 이후 연금으로 받아야 혜택이 유지되는 노후 자금입니다. 직장인이라면 연금저축 600만원 → 여유가 있으면 IRP로 300만원 추가 → 나머지는 ISA 순으로 채우는 경우가 많습니다.',
+              a: `목적이 다릅니다. <strong>ISA</strong>는 의무 가입기간 ${TX.isa.holdYears}년을 채우면 순이익 ${TX.isa.freeMan}만원(서민형 ${TX.isa.freeSavingMan}만원)까지 비과세되고, 납입원금 범위의 중도 인출도 가능해 3~5년 뒤 쓸 중기 자금에 맞습니다. <strong>연금저축</strong>은 연말정산에서 납입액(연 ${TX.pension.saveMan}만원 한도)의 ${TX.pension.lowPct}~${TX.pension.highPct}%를 세액공제(최대 연 ${TX.pension.maxCreditMan}만원)해 주는 대신 만 ${TX.pension.startAge}세 이후 연금으로 받아야 혜택이 유지되는 노후 자금입니다. 직장인이라면 연금저축 ${TX.pension.saveMan}만원 → 여유가 있으면 IRP로 ${TX.pension.irpExtraMan}만원 추가 → 나머지는 ISA 순으로 채우는 경우가 많습니다.`,
             },
             {
               q: '비상금은 얼마나 모아야 하나요?',
@@ -90,7 +91,7 @@ const FAQ_LD = [
             },
             {
               q: '부채가 많을 때 저축이 우선인가 상환이 우선인가?',
-              a: '<strong>세후 금리끼리 비교</strong>하는 것이 기본입니다. 예금·적금 이자에는 15.4%가 원천징수되므로 연 3.5% 적금의 세후 수익률은 약 3.0%입니다. 대출 금리가 이보다 높다면 여윳돈으로 원금을 갚는 쪽이 확실한 수익입니다(중도상환수수료가 있는지 먼저 확인). 카드론·현금서비스처럼 금리가 높은 빚은 가장 먼저 갚고, 정부기여금이 붙는 청년 적금이나 세액공제가 큰 연금저축처럼 금리 이상의 혜택이 있는 상품은 예외로 따져 보세요. 어느 경우든 몇 달치 비상금은 남겨 두어야 급한 일에 다시 고금리 대출을 쓰지 않습니다.',
+              a: `<strong>세후 금리끼리 비교</strong>하는 것이 기본입니다. 예금·적금 이자에는 ${TX.interestPct}%가 원천징수되므로 연 3.5% 적금의 세후 수익률은 약 ${fmt(3.5 * (1 - TX.interestRate), 1)}%입니다. 대출 금리가 이보다 높다면 여윳돈으로 원금을 갚는 쪽이 확실한 수익입니다(중도상환수수료가 있는지 먼저 확인). 카드론·현금서비스처럼 금리가 높은 빚은 가장 먼저 갚고, 정부기여금이 붙는 청년 적금이나 세액공제가 큰 연금저축처럼 금리 이상의 혜택이 있는 상품은 예외로 따져 보세요. 어느 경우든 몇 달치 비상금은 남겨 두어야 급한 일에 다시 고금리 대출을 쓰지 않습니다.`,
             },
           ]
 
@@ -208,10 +209,10 @@ export default function SavingsPage() {
         </table>
       </DataFigure>
       <p className="g-p">
-        기간이 두 배가 되면 필요한 월 저축액은 절반보다 더 줄어듭니다. 이자가 이자를 낳는 기간이 길어지기 때문입니다. 다만 은행 적금은 이 공식과 이자 계산 방식이 다릅니다. 정액 적금은 보통 매달 초 넣은 돈마다 남은 개월 수만큼 <strong>단리</strong>로 이자를 붙이고, 이자에서 <strong>15.4%</strong>(이자소득세 14% + 지방소득세 1.4%)를 원천징수합니다.
+        기간이 두 배가 되면 필요한 월 저축액은 절반보다 더 줄어듭니다. 이자가 이자를 낳는 기간이 길어지기 때문입니다. 다만 은행 적금은 이 공식과 이자 계산 방식이 다릅니다. 정액 적금은 보통 매달 초 넣은 돈마다 남은 개월 수만큼 <strong>단리</strong>로 이자를 붙이고, 이자에서 <strong>{TX.interestPct}%</strong>(이자소득세 {TX.withholdPct}% + 지방소득세 {TX.localPct}%)를 원천징수합니다.
       </p>
       <p className="g-p">
-        예를 들어 월 100만원·12개월·연 3.5% 적금은 세전 이자 {fmtWon(BANK_PRE)}원, 세후 {fmtWon(BANK_POST)}원입니다. 같은 조건을 이 계산기 공식(월말 적립·월복리·세전)으로 계산하면 {fmtWon(TOOL_INT)}원으로, 1년짜리에서는 세후 적금 이자와 비슷한 수준입니다. 예금·적금으로 목표를 세운다면 수익률 칸에 광고 금리 대신 <strong>세후 금리</strong>(연 3.5%라면 약 {fmt(3.5 * (1 - 0.154), 1)}%)를 넣는 편이 현실에 가깝습니다.
+        예를 들어 월 100만원·12개월·연 3.5% 적금은 세전 이자 {fmtWon(BANK_PRE)}원, 세후 {fmtWon(BANK_POST)}원입니다. 같은 조건을 이 계산기 공식(월말 적립·월복리·세전)으로 계산하면 {fmtWon(TOOL_INT)}원으로, 1년짜리에서는 세후 적금 이자와 비슷한 수준입니다. 예금·적금으로 목표를 세운다면 수익률 칸에 광고 금리 대신 <strong>세후 금리</strong>(연 3.5%라면 약 {fmt(3.5 * (1 - TX.interestRate), 1)}%)를 넣는 편이 현실에 가깝습니다.
       </p>
       <Callout tone="warn" title="수익률이 높을수록 결과는 불확실합니다">
         주식·ETF의 기대수익률(6~8%)은 해마다 크게 흔들리는 평균값이라, 같은 기간이라도 끝나는 시점의 시장에 따라 목표에 못 미칠 수 있습니다. 목표 시점이 3년 이내로 가까운 돈은 원금 손실이 없는 예금·적금 금리로 계산하세요.
@@ -225,12 +226,12 @@ export default function SavingsPage() {
           </thead>
           <tbody>
             {[
-              ['청년미래적금', '만 19~34세 + 소득 요건', '600만원 (월 50만원)', '정부기여금 일반형 6%·우대형 12% (2026.6 출시)'],
-              ['ISA', '만 19세 이상 (근로소득 있는 만 15세 이상 포함)', '2,000만원', '순이익 200만원(서민형 400만원) 비과세, 초과분 9.9% 분리과세'],
-              ['연금저축', '나이·소득 제한 없음', '600만원 (세액공제 한도)', '세액공제 16.5%·13.2% (최대 연 99만원)'],
-              ['IRP', '소득 있는 근로자·자영업자', '900만원 (연금저축 합산)', '세액공제 최대 연 148.5만원 (연금저축 합산)'],
-              ['주택청약종합저축', '무주택 세대주 + 총급여 7천만원 이하 (소득공제 요건)', '300만원 (소득공제 인정 한도)', '납입액 40% 소득공제 (연 120만원 한도)'],
-              ['청년도약계좌', '기존 가입자만 (신규 2025.12 종료)', '840만원', '정부 기여금 월 최대 약 3.3만원 + 비과세'],
+              ['청년미래적금', `만 ${TX.youthFuture.minAge}~${TX.youthFuture.maxAge}세 + 소득 요건`, `${fmt(TX.youthFuture.yearMan)}만원 (월 ${TX.youthFuture.monthMan}만원)`, '정부기여금 일반형 6%·우대형 12% (2026.6 출시)'],
+              ['ISA', `만 ${TX.isa.minAge}세 이상 (근로소득 있는 만 ${TX.isa.minAgeWorking}세 이상 포함)`, `${fmt(TX.isa.yearMan)}만원`, `순이익 ${TX.isa.freeMan}만원(서민형 ${TX.isa.freeSavingMan}만원) 비과세, 초과분 ${TX.isa.sepPct}% 분리과세`],
+              ['연금저축', '나이·소득 제한 없음', `${fmt(TX.pension.saveMan)}만원 (세액공제 한도)`, `세액공제 ${TX.pension.highPct}%·${TX.pension.lowPct}% (최대 연 ${TX.pension.maxCreditMan}만원)`],
+              ['IRP', '소득 있는 근로자·자영업자', `${fmt(TX.pension.totalMan)}만원 (연금저축 합산)`, `세액공제 최대 연 ${TX.pension.maxCreditTotalMan}만원 (연금저축 합산)`],
+              ['주택청약종합저축', `무주택 세대주 + 총급여 ${TX.house.grossCut}원 이하 (소득공제 요건)`, `${fmt(TX.house.yearMan)}만원 (소득공제 인정 한도)`, `납입액 ${TX.house.ratePct}% 소득공제 (연 ${TX.house.maxMan}만원 한도)`],
+              ['청년도약계좌', `기존 가입자만 (신규 ${TX.youthLeap.endY}.${TX.youthLeap.endM} 종료)`, `${fmt(TX.youthLeap.yearMan)}만원`, '정부 기여금 월 최대 약 3.3만원 + 비과세'],
             ].map(row => (
               <tr key={row[0]}>
                 <th scope="row">{row[0]}</th>
@@ -243,7 +244,7 @@ export default function SavingsPage() {
         </table>
       </DataFigure>
       <p className="g-p">
-        <strong>우선순위 예시</strong> — 청년이라면 <strong>청년미래적금 → 주택청약 → ISA → 연금저축</strong> 순(청년도약계좌 기존 가입자는 만기 유지 우선), 30~40대 직장인은 <strong>연금저축 600만원 → IRP 추가(합계 900만원) → ISA</strong> 순으로 채우는 경우가 많습니다. 연금저축 세액공제율은 총급여 5,500만원(종합소득 4,500만원) 이하 16.5%, 초과 13.2%입니다. 연금계좌는 만 55세 이후 연금으로 받아야 혜택이 유지되고, 중도해지하면 세액공제받은 납입액과 운용수익에 기타소득세 16.5%가 부과되므로 당장 쓸 수 있는 비상금과는 분리하세요.
+        <strong>우선순위 예시</strong> — 청년이라면 <strong>청년미래적금 → 주택청약 → ISA → 연금저축</strong> 순(청년도약계좌 기존 가입자는 만기 유지 우선), 30~40대 직장인은 <strong>연금저축 {TX.pension.saveMan}만원 → IRP 추가(합계 {TX.pension.totalMan}만원) → ISA</strong> 순으로 채우는 경우가 많습니다. 연금저축 세액공제율은 총급여 {TX.pension.grossCutMan}만원(종합소득 {TX.pension.incomeCutMan}만원) 이하 {TX.pension.highPct}%, 초과 {TX.pension.lowPct}%입니다. 연금계좌는 만 {TX.pension.startAge}세 이후 연금으로 받아야 혜택이 유지되고, 중도해지하면 세액공제받은 납입액과 운용수익에 기타소득세 {TX.pension.otherIncomePct}%가 부과되므로 당장 쓸 수 있는 비상금과는 분리하세요.
       </p>
 
       <h2 className="g-h2">변동비 절감 5가지 팁</h2>
@@ -277,7 +278,7 @@ export default function SavingsPage() {
             { href: '/tools/finance/salary',      name: '연봉 실수령액 계산기',  desc: '4대보험·세금 + 월 실수령' },
             { href: '/tools/finance/compound',    name: '복리 계산기',           desc: '거치·적립·목표역산·시나리오' },
             { href: '/tools/finance/dividend',    name: '월배당 목표 자산',      desc: '은퇴 자산 + 배당 ETF 시뮬' },
-            { href: '/tools/finance/inheritance', name: '상속·증여세 계산기',     desc: '관계별 공제·10년 합산' },
+            { href: '/tools/finance/inheritance', name: '상속·증여세 계산기',     desc: `관계별 공제·${GIFT_DEDUCTION_PERIOD_YEARS}년 합산` },
             { href: '/tools/finance/loan',        name: '대출이자 계산기',       desc: '원리금균등·갈아타기·중도상환' },
             { href: '/tools/finance/housing-score', name: '청약 가점 계산기',    desc: '84점 만점 자동 + 특공 자격 가이드' },
           ].map((tool, i) => (

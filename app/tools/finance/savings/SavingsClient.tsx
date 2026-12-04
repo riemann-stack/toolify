@@ -13,7 +13,7 @@ import {
   getAgeGroup, getGrade, isHousehold, isAgeGroup,
   calcSavings, calcSavingsRate,
   monthlyForGoal, simulateGrowth,
-  fmt, fmtMan,
+  fmt, fmtMan, SAVINGS_TAX as TX,
 } from './savingsUtils'
 import ResultBand from '@/components/ResultBand'
 import { commaDisplay, stripComma } from '@/lib/numInput'
@@ -582,7 +582,7 @@ export default function SavingsClient() {
           </ResultBand>
 
           <p className={s.helpText} style={{ marginTop: 2 }}>
-            ※ 세전·복리 가정 — 이자소득세(15.4%)·물가상승률은 미반영. 실제 수령액은 이보다 낮을 수 있습니다.
+            ※ 세전·복리 가정 — 이자소득세({TX.interestPct}%)·물가상승률은 미반영. 실제 수령액은 이보다 낮을 수 있습니다.
           </p>
 
           {/* 연도별 표 */}
@@ -663,13 +663,13 @@ export default function SavingsClient() {
                       <strong>추천 대상</strong>: {p.recommendFor}
                     </p>
                     {youthConditional && (
-                      <p className={s.taxWarn}>청년미래적금은 만 19~34세 — 30대는 만 34세 이하만 가입 가능 (35세부터 제외)</p>
+                      <p className={s.taxWarn}>청년미래적금은 만 {TX.youthFuture.minAge}~{TX.youthFuture.maxAge}세 — 30대는 만 {TX.youthFuture.maxAge}세 이하만 가입 가능 ({TX.youthFuture.maxAge + 1}세부터 제외)</p>
                     )}
                     {youthIneligible && (
-                      <p className={s.taxWarn}>청년미래적금은 만 19~34세만 가입 가능 — 본인 연령대 부적합</p>
+                      <p className={s.taxWarn}>청년미래적금은 만 {TX.youthFuture.minAge}~{TX.youthFuture.maxAge}세만 가입 가능 — 본인 연령대 부적합</p>
                     )}
                     {isLegacy && (
-                      <p className={s.taxWarn}>신규 가입은 2025년 12월에 끝났습니다. 새로 시작한다면 청년미래적금을 확인하세요.</p>
+                      <p className={s.taxWarn}>신규 가입은 {TX.youthLeap.endY}년 {TX.youthLeap.endM}월에 끝났습니다. 새로 시작한다면 청년미래적금을 확인하세요.</p>
                     )}
                   </div>
                 )
@@ -690,12 +690,12 @@ export default function SavingsClient() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>청년미래적금</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>3년</td><td className={`${s.cellMono} ${s.cellAccent}`}>정부기여금 6~12% 매칭</td></tr>
-                  <tr><td>ISA</td><td className={s.cellMono}>2,000만원</td><td className={s.cellMono}>3년+</td><td className={`${s.cellMono} ${s.cellAccent}`}>200만원 비과세</td></tr>
-                  <tr><td>연금저축</td><td className={s.cellMono}>600만원</td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 99만원 환급</td></tr>
-                  <tr><td>IRP</td><td className={s.cellMono}>900만원<span className={s.cellSub}>저축 합산</span></td><td className={s.cellMono}>~만 55세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
-                  <tr><td>주택청약</td><td className={s.cellMono}>300만원</td><td className={s.cellMono}>장기</td><td className={`${s.cellMono} ${s.cellAccent}`}>120만원 소득공제</td></tr>
-                  <tr><td>청년도약<span className={s.cellSub}>기존 가입자</span></td><td className={s.cellMono}>840만원</td><td className={s.cellMono}>5년</td><td className={s.cellMono}>기여금 + 비과세<span className={s.cellSub}>신규 가입 종료</span></td></tr>
+                  <tr><td>청년미래적금</td><td className={s.cellMono}>{fmt(TX.youthFuture.yearMan)}만원</td><td className={s.cellMono}>{TX.youthFuture.termYears}년</td><td className={`${s.cellMono} ${s.cellAccent}`}>정부기여금 6~12% 매칭</td></tr>
+                  <tr><td>ISA</td><td className={s.cellMono}>{fmt(TX.isa.yearMan)}만원</td><td className={s.cellMono}>{TX.isa.holdYears}년+</td><td className={`${s.cellMono} ${s.cellAccent}`}>{TX.isa.freeMan}만원 비과세</td></tr>
+                  <tr><td>연금저축</td><td className={s.cellMono}>{fmt(TX.pension.saveMan)}만원</td><td className={s.cellMono}>~만 {TX.pension.startAge}세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 {TX.pension.maxCreditMan}만원 환급</td></tr>
+                  <tr><td>IRP</td><td className={s.cellMono}>{fmt(TX.pension.totalMan)}만원<span className={s.cellSub}>저축 합산</span></td><td className={s.cellMono}>~만 {TX.pension.startAge}세</td><td className={`${s.cellMono} ${s.cellAccent}`}>연 148만원 환급</td></tr>
+                  <tr><td>주택청약</td><td className={s.cellMono}>{fmt(TX.house.yearMan)}만원</td><td className={s.cellMono}>장기</td><td className={`${s.cellMono} ${s.cellAccent}`}>{TX.house.maxMan}만원 소득공제</td></tr>
+                  <tr><td>청년도약<span className={s.cellSub}>기존 가입자</span></td><td className={s.cellMono}>{fmt(TX.youthLeap.yearMan)}만원</td><td className={s.cellMono}>{TX.youthLeap.termYears}년</td><td className={s.cellMono}>기여금 + 비과세<span className={s.cellSub}>신규 가입 종료</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -705,7 +705,7 @@ export default function SavingsClient() {
             <strong>절세 상품 우선순위 추천</strong>
             <p>
               • <strong>20~30대 청년</strong>: 청년미래적금(모집 기간 확인) → 주택청약 → ISA → 연금저축 순. 청년도약계좌에 이미 가입했다면 만기까지 유지를 먼저 검토<br />
-              • <strong>30~40대 직장인</strong>: 연금저축 600 → IRP 300 추가 (총 900) → ISA → 주택청약<br />
+              • <strong>30~40대 직장인</strong>: 연금저축 {TX.pension.saveMan} → IRP {TX.pension.irpExtraMan} 추가 (총 {TX.pension.totalMan}) → ISA → 주택청약<br />
               • <strong>50대 은퇴 준비</strong>: 연금저축·IRP 한도 채우기 → ISA<br />
               • <strong>주의</strong>: 청년 적금·연금저축은 중도해지 시 정부지원금·세제혜택이 환수될 수 있음
             </p>
