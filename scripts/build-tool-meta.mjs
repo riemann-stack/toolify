@@ -105,6 +105,11 @@ const GOLDEN = [
     scope: '재산세·종합부동산세', full: false },
   { slug: '/tools/finance/year-end-tax', file: 'tests/golden/yearEndTax.test.mts', suite: /./,
     scope: '세액공제·소득공제 구성요소', full: false },
+  // 월세 세액공제(2026-12, 2026년 세법 개정) — 지급연도별 한도(2027년 지급분부터 1,400만)·공제율·청년 17%, 전월세 비교의 지급연도·전세대출 절세액
+  { slug: '/tools/finance/year-end-tax', file: 'tests/golden/rentCredit.test.mts', suite: /^월세 세액공제/,
+    scope: '세액공제·소득공제 구성요소', full: false },
+  { slug: '/tools/finance/rent-jeonse', file: 'tests/golden/rentCredit.test.mts', suite: /./,
+    scope: '월세 세액공제(지급연도·청년)·전세대출 소득공제 절세액', full: false },
   { slug: '/tools/finance/vat', file: 'tests/golden/vatReverse.test.mts', suite: /./,
     scope: '부가세 역산·가산 반올림', full: false },
   { slug: '/tools/finance/vat', file: 'tests/golden/humanServiceWithholding.test.mts', suite: /^vat /,

@@ -24,6 +24,7 @@ import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   calcHoldingTax, calcPropertyTax, calcCompTax, propertyFmvRatio, compElderRate, compLongHoldRate,
+  compRatesFor, compTaxWithRates, COMP_REFORM,
   type HoldingTaxInput,
 } from '../../lib/krPropertyTax'
 
@@ -140,5 +141,60 @@ describe('종부세 경계', () => {
     assert.equal(r.comp.creditRate, 0.8)
     assert.equal(r.comp.decidedTax, 379_200)   // (2,760,000 − 864,000) × 20%
     assert.equal(r.comp.total, 455_040)
+  })
+})
+
+/* 2027년분 주택분 종부세(2026.12.2 국회 통과 종합부동산세법 개정 — 재정경제부 「2026년 세제개편안」 상세본 60~67쪽,
+   2026.9.1 정부안 확정, 재경위 2026.11.30 수정). 계산기는 2026년분이고, 이 값은 보유세 해설의 2027년 예시가 쓴다.
+   [손계산 — 공시가격은 2026년과 같고 공정시장가액비율은 법정 하한 70%로 본다. 산출세액 = 중복분·세액공제·농특세 전]
+   · 2027년 2주택 이하: 3억↓ 0.5% / 6억↓ 0.7% / 12억↓ 1.3% / 25억↓ 1.5% / 50억↓ 2.0% / 94억↓ 2.7% / 초과 3.5%
+     3주택 이상: 12억↓ 0.5·0.7·1.3% / 25억↓ 2.0% / 50억↓ 3.0% / 94억↓ 4.0% / 초과 5.0% — 2028년부터 이 표 하나
+   · 1주택 20억 거주:   과표 (20 − 14)억 × 70% = 4.2억 → 150만 + 1.2억 × 0.7% = 2,340,000 (2026년 4.8억 → 2,760,000)
+   · 1주택 20억 비거주: (20 − 12)억 × 70% = 5.6억 → 150만 + 2.6억 × 0.7% = 3,320,000
+   · 2주택 20억(사는 집 10억): 공제 4억 + 5억 × 10/20 = 6.5억 → 과표 13.5억 × 70% = 9.45억
+                    → 150만 + 210만 + 3.45억 × 1.3% = 8,085,000 (2026년 과표 6.6억 → 4,200,000)
+   · 3주택 30억(사는 집 10억): 공제 4억 + 5억 × 10/30 → 과표 (30 − 5.6667)억 × 70% = 1,703,333,333
+                    → 150만 + 210만 + 780만 + 5.0333억 × 2% = 21,466,667 (2026년 과표 12.6억 → 10,800,000)
+   · 2028년 과표 30억: 150만 + 210만 + 780만 + 13억 × 2% + 5억 × 3% = 52,400,000
+   · 2027년 일반 과표 100억: 150 + 210 + 780 + 13억×1.5% 1,950 + 25억×2% 5,000 + 44억×2.7% 11,880 + 6억×3.5% 2,100 = 220,700,000 */
+describe('2027년분 종부세 세율표·산출세액(2026년 세법 개정)', () => {
+  const R = COMP_REFORM
+  const r26 = compRatesFor(2026), r27 = compRatesFor(2027), r28 = compRatesFor(2028)
+  test('연도별 세율표 — 2026년 전은 2026년 표, 2028년부터 한 표', () => {
+    assert.equal(compRatesFor(2025).year, 2026)
+    assert.equal(compRatesFor(2031).year, 2028)
+    assert.deepEqual(r27.general, [0.005, 0.007, 0.013, 0.015, 0.02, 0.027, 0.035])
+    assert.deepEqual(r27.heavy, [0.005, 0.007, 0.013, 0.02, 0.03, 0.04, 0.05])
+    assert.deepEqual(r28.general, r28.heavy)
+    assert.deepEqual(r28.general, r27.heavy)
+  })
+  test('2026년 표를 넣으면 계산기 산출세액과 같다', () => {
+    for (const [price, houses] of [[20 * EOK, 2], [15 * EOK, 2], [30 * EOK, 3], [103 * EOK, 2], [170 * EOK, 3]] as const) {
+      const c = calcCompTax(price, houses, false, 0, 0, 1)
+      assert.equal(compTaxWithRates(c.taxBase, houses >= 3 ? r26.heavy : r26.general), c.computedTax, `${price / EOK}억 ${houses}주택`)
+    }
+    assert.equal(compTaxWithRates(0, r27.general), 0)
+    assert.equal(compTaxWithRates(-1, r27.general), 0)
+  })
+  test('보유세 해설 예시 — 2027년 과세표준·산출세액', () => {
+    const live1 = (20 * EOK - R.deductOneHouseLive) * R.fmvFloor
+    const noLive1 = (20 * EOK - R.deductOneHouseNoLive) * R.fmvFloor
+    const two = (20 * EOK - (R.deductOtherBase + R.deductOtherLiveShare * (10 / 20))) * R.fmvFloor
+    const three = (30 * EOK - (R.deductOtherBase + R.deductOtherLiveShare * (10 / 30))) * R.fmvFloor
+    assert.equal(Math.round(live1), 420_000_000)
+    assert.equal(Math.round(noLive1), 560_000_000)
+    assert.equal(Math.round(two), 945_000_000)
+    assert.equal(Math.round(three), 1_703_333_333)
+    assert.equal(compTaxWithRates(live1, r27.general), 2_340_000)
+    assert.equal(compTaxWithRates(noLive1, r27.general), 3_320_000)
+    assert.equal(compTaxWithRates(two, r27.general), 8_085_000)
+    assert.equal(compTaxWithRates(three, r27.heavy), 21_466_667)
+    // 1주택 13억 비거주: 2027년분은 공시가격 합계 14억 이하라 과세 대상 아님(2026년은 과표 0.6억 → 300,000)
+    assert.ok(!(13 * EOK > R.oneHouseThreshold))
+    assert.equal(calcCompTax(13 * EOK, 1, true, 0, 0, 1).computedTax, 300_000)
+  })
+  test('높은 구간 — 2027년 일반 100억·2028년 30억', () => {
+    assert.equal(compTaxWithRates(100 * EOK, r27.general), 220_700_000)
+    assert.equal(compTaxWithRates(30 * EOK, r28.general), 52_400_000)
   })
 })

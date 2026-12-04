@@ -35,6 +35,7 @@ import {
   childCreditAgeRule, isChildCreditEligible, childCreditBirthYears,
   estimateNationalPension, estimateOtherInsurance, estimatePrepaidWithholding,
   STANDARD_TAX_CREDIT, YEAR_END_TAX_YEAR, type YearEndInput,
+  DEPENDENT_INCOME_LIMIT, dependentIncomeRuleFor,
 } from '../../lib/krYearEndTax'
 
 const input = (gross: number, o: Partial<YearEndInput> = {}): YearEndInput => ({
@@ -235,5 +236,18 @@ describe('보험료 추정 — 2026 월별 국민연금 상·하한', () => {
   test('상·하한 사이는 총급여 × 4.75%, 건강·요양·고용 합계 4.9674%', () => {
     assert.equal(estimateNationalPension(40_000_000), 1_900_000)
     assert.equal(estimateOtherInsurance(40_000_000), 1_986_960)
+  })
+})
+
+/* 부양가족 소득요건(소득세법 §50①) — 2026.12.2 국회 통과 개정(재정경제부 「2026년 세제개편안」 상세본, 2027.1.1 이후
+   개시하는 과세기간분): 연간 소득금액 합계 100만원 이하 → 300만원 이하, 근로소득만 있으면 총급여 500만원 → 750만원 이하.
+   이 시뮬레이터(2026 귀속)는 100만원을 쓰고, 2027년 귀속 값은 해설 표가 쓴다 */
+describe('부양가족 소득요건 — 귀속연도별', () => {
+  test('2026 귀속 100만원·총급여 500만원, 2027 귀속부터 300만원·750만원', () => {
+    assert.deepEqual(dependentIncomeRuleFor(2026), { fromYear: 0, incomeLimit: 1_000_000, wageOnlyGrossLimit: 5_000_000 })
+    assert.deepEqual(dependentIncomeRuleFor(2027), { fromYear: 2027, incomeLimit: 3_000_000, wageOnlyGrossLimit: 7_500_000 })
+    assert.deepEqual(dependentIncomeRuleFor(2031), dependentIncomeRuleFor(2027))
+    assert.equal(YEAR_END_TAX_YEAR, 2026)
+    assert.equal(DEPENDENT_INCOME_LIMIT, 1_000_000)
   })
 })
