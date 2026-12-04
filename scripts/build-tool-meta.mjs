@@ -78,7 +78,7 @@ const GOLDEN = [
   { slug: '/tools/finance/national-pension', file: 'tests/golden/salaryInsurance.test.mts', suite: /^national-pension\b/,
     scope: '기준소득월액 상·하한', full: false },
   { slug: '/tools/finance/auction', file: 'tests/golden/acquisitionTax.test.mts', suite: /경매|auction/,
-    scope: '취득세·지방교육세·농특세', full: false },
+    scope: '취득세·지방교육세·농특세·인지세', full: false },
   { slug: '/tools/finance/auction', file: 'tests/golden/loanRules.test.mts', suite: /./,
     scope: '경락대출 LTV·DSR 한도', full: false },
   { slug: '/tools/finance/dsr', file: 'tests/golden/loanRules.test.mts', suite: /^스트레스 DSR/,
@@ -353,6 +353,8 @@ for (const f of pages) {
   for (let at = 0, tag; (tag = extractTag(src, 'Disclaimer', at)); at = src.indexOf(tag, at) + tag.length) discSources.push(...attrSources(tag, src, f))
   const seen = new Set(); const pageSources = []
   for (const s of [...umSources, ...discSources]) if (!seen.has(s.href)) { seen.add(s.href); pageSources.push({ label: s.label, org: '', href: s.href }) }
+  // 주소가 템플릿 식이면('판례/(${SC.caseNo})') 여기서는 풀지 못한다 — 화면·JSON-LD는 ToolPage가 렌더된 주소로 바꿔 쓴다(개수·순서가 맞을 때)
+  for (const s of pageSources) if (s.href.includes('${')) warn.push(`${slug}: 출처 주소에 풀지 못한 템플릿 식 ${s.href} — 화면은 ToolPage가 렌더된 주소로 바꿔 씀`)
   if (umSources.length) stat.srcUM++
   if (discSources.length) stat.srcDisc++
 

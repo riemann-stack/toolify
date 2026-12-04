@@ -2343,7 +2343,7 @@
   ],
   "verified": {
    "cases": 20,
-   "scope": "취득세·지방교육세·농특세 · 경락대출 LTV·DSR 한도",
+   "scope": "취득세·지방교육세·농특세·인지세 · 경락대출 LTV·DSR 한도",
    "full": false,
    "tests": [
     "tests/golden/acquisitionTax.test.mts",
