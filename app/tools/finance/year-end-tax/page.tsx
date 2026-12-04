@@ -296,21 +296,23 @@ export default function YearEndTaxPage() {
           <p className="g-p">
             2026년 12월 2일 국회를 통과한 세법 개정으로 {NEXT_YEAR}년에 번 소득을 정산하는 {NEXT_YEAR + 1}년 초 연말정산부터 아래 공제가 바뀝니다. 이 계산기는 {YEAR_END_TAX_YEAR}년 귀속({YEAR_END_TAX_YEAR + 1}년 초 정산)이라 &lsquo;{YEAR_END_TAX_YEAR}년 귀속까지&rsquo; 열의 값으로 계산합니다.
           </p>
+          {/* 글 칸 세 열 — 좁은 화면에서도 가로로 밀지 않고 '귀속부터' 열까지 보이게 열 폭을 고정한다 */}
           <div className="tableScroll">
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 560 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', tableLayout: 'fixed' }}>
+              <colgroup>{[25, 35, 40].map((w) => <col key={w} style={{ width: `${w}%` }} />)}</colgroup>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th scope="col" style={th}>항목</th>
-                  <th scope="col" style={th}>{YEAR_END_TAX_YEAR}년 귀속까지</th>
-                  <th scope="col" style={th}>{NEXT_YEAR}년 귀속부터</th>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>항목</th>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>{YEAR_END_TAX_YEAR}년 귀속까지</th>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>{NEXT_YEAR}년 귀속부터</th>
                 </tr>
               </thead>
               <tbody>
                 {REFORM_ROWS.map((row, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                    <th scope="row" style={{ ...tdLabel, textAlign: 'left' }}>{row[0]}</th>
-                    <td style={{ padding: '10px 12px', color: 'var(--muted)' }}>{row[1]}</td>
-                    <td style={{ padding: '10px 12px', color: 'var(--text)' }}>{row[2]}</td>
+                    <th scope="row" style={{ ...tdLabel, textAlign: 'left', padding: '10px 8px' }}>{row[0]}</th>
+                    <td style={{ padding: '10px 8px', color: 'var(--muted)' }}>{row[1]}</td>
+                    <td style={{ padding: '10px 8px', color: 'var(--text)' }}>{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
