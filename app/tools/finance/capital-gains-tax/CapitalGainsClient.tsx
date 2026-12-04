@@ -9,6 +9,9 @@ import {
   CG_SHORT_UNDER1_RATE,
   CG_SHORT_UNDER2_RATE,
   CG_PRESALE_RATE,
+  ltsdTable1Rate,
+  ltsdTable2HoldRate,
+  ltsdTable2LiveRate,
   type CapitalGainsInput,
   type PropertyType,
 } from './capitalGainsUtils'
@@ -67,6 +70,21 @@ function holdPeriod(acquireIso: string, saleIso: string): { years: number; month
 function fmtPct(rate: number): string {
   return `${(Math.round(rate * 1000) / 10).toLocaleString('ko-KR')}%`
 }
+/* 장기보유특별공제 공제율표(2027.12.31 양도분까지) — lib 함수로 그린다(손으로 치지 않기).
+   표1(일반)·표2(1세대1주택 보유분 + 거주분, 합계는 보유·거주 최대의 합)의 한도에 닿은 칸에 '(한도)' */
+const LTSD_MAX_T1 = ltsdTable1Rate(99)
+const LTSD_MAX_HOLD = ltsdTable2HoldRate(99)
+const LTSD_MAX_LIVE = ltsdTable2LiveRate(99)
+const LTSD_ROWS = [3, 5, 10, 15].map((y, i, all) => {
+  const t1 = ltsdTable1Rate(y), hold = ltsdTable2HoldRate(y), live = ltsdTable2LiveRate(y)
+  const t2Full = hold === LTSD_MAX_HOLD && live === LTSD_MAX_LIVE
+  const prevFull = i > 0 && ltsdTable2HoldRate(all[i - 1]) === LTSD_MAX_HOLD && ltsdTable2LiveRate(all[i - 1]) === LTSD_MAX_LIVE
+  return {
+    y: i === 0 || i === 1 ? `${y}년` : `${y}년 이상`,
+    t1: `${fmtPct(t1)}${t1 === LTSD_MAX_T1 ? ' (한도)' : ''}`,
+    t2: prevFull ? `${fmtPct(hold + live)} (한도)` : `보유 ${fmtPct(hold)} + 거주 ${fmtPct(live)}${t2Full ? ` = ${fmtPct(hold + live)}` : ''}`,
+  }
+})
 /** 2,500만원 · 30억 — 법정 금액을 문장에 넣을 때 */
 const fmtMan = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
 const fmtEok = (n: number) => `${(n / 100_000_000).toLocaleString('ko-KR')}억원`
@@ -565,12 +583,7 @@ export default function CapitalGainsClient() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { y: '3년', t1: '6%', t2: '보유 12% + 거주 12%' },
-                    { y: '5년', t1: '10%', t2: '보유 20% + 거주 20%' },
-                    { y: '10년 이상', t1: '20%', t2: '보유 40% + 거주 40% = 80%' },
-                    { y: '15년 이상', t1: '30% (한도)', t2: '80% (한도)' },
-                  ].map((r, i) => (
+                  {LTSD_ROWS.map((r, i) => (
                     <tr key={i}>
                       <td>{r.y}</td>
                       <td className={s.cellMono}>{r.t1}</td>
@@ -581,7 +594,7 @@ export default function CapitalGainsClient() {
               </table>
             </div>
             <p className={s.helpText}>
-              표2는 보유분(연 4%, 최대 40%)과 거주분(연 4%, 최대 40%)을 합산하며 합계 한도 80%입니다. 거주 2~3년은 8% 특례.
+              표2는 보유분(연 {fmtPct(ltsdTable2HoldRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_HOLD)})과 거주분(연 {fmtPct(ltsdTable2LiveRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_LIVE)})을 합산하며 합계 한도 {fmtPct(LTSD_MAX_HOLD + LTSD_MAX_LIVE)}입니다. 거주 2~3년은 {fmtPct(ltsdTable2LiveRate(2))} 특례.
             </p>
           </details>
         </div>
