@@ -8,23 +8,31 @@ import Callout from '@/components/Callout'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
-import { compareAll, type CalcInputs } from './rentJeonseUtils'
-import { RENT_LIMIT, RENT_RATE_LOW, RENT_RATE_HIGH, RENT_GROSS_CAP, PENSION_CREDIT_GROSS_CUT } from '@/lib/krYearEndTax'
+import { compareAll, rentCreditPayYear, type CalcInputs } from './rentJeonseUtils'
+import {
+  HOUSING_RENT_LOAN, RENT_LIMIT, RENT_LIMITS, RENT_RATE_LOW, RENT_RATE_HIGH, RENT_GROSS_CAP, PENSION_CREDIT_GROSS_CUT, RENT_YOUTH_CREDIT,
+  rentLimitFor,
+} from '@/lib/krYearEndTax'
+import { todayStr } from '@/lib/date'
 
 /* ── 가이드 수치 — 계산기와 같은 함수로 빌드 시 계산 ── */
 const krw = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`
 const manInt = (n: number) => `${Math.round(n / 10_000).toLocaleString('ko-KR')}만`
 const pct = (r: number) => `${Math.round(r * 100)}%`
 
+/** 빌드 날짜 — 계산기의 월세 지급연도(오늘부터 12개월 중 더 많은 달이 속한 해)를 SSG와 같게 맞춘다 */
+const BUILD_DATE = todayStr()
+const PAY_YEAR = rentCreditPayYear(BUILD_DATE)
+
 /** 계산기 기본 입력값 (RentJeonseClient DEFAULT_INPUTS와 동일) */
 const DEF: CalcInputs = {
   marketPrice: 1_000_000_000, jeonseDeposit: 600_000_000, jeonseLoanRatio: 50, jeonseLoanRate: 4.0,
   hugInsurance: true, hugRateBp: 12.8, jeonseLoanDeductionEligible: true,
-  monthlyDeposit: 50_000_000, monthlyRent: 1_500_000, monthlyTaxCreditEligible: false, monthlyDepositLoanRate: 6.0,
+  monthlyDeposit: 50_000_000, monthlyRent: 1_500_000, monthlyTaxCreditEligible: false, monthlyTaxCreditYouth: false, monthlyDepositLoanRate: 6.0,
   conversionRate: 4.5, semiJeonseRatio: 30, maintenance: 200_000, totalSalary: 50_000_000, ownCapital: 300_000_000,
   months: 36, expectedReturn: 4.0, annualRentIncrease: 5.0,
 }
-const BASE = compareAll(DEF)
+const BASE = compareAll(DEF, { payYear: PAY_YEAR })
 const [J, M] = BASE.results
 const LABEL = { jeonse: '전세', monthly: '월세', semi: '반전세' } as const
 /** 월세 조건에 숨은 전환율 = 연 월세 ÷ (전세 보증금 − 월세 보증금) */
@@ -36,17 +44,21 @@ const LR_LIST = [2.5, 3, 3.5, 4, 5]
 const SENS = ER_LIST.map(er => ({
   er,
   cells: LR_LIST.map(lr => {
-    const r = compareAll({ ...DEF, expectedReturn: er, jeonseLoanRate: lr })
+    const r = compareAll({ ...DEF, expectedReturn: er, jeonseLoanRate: lr }, { payYear: PAY_YEAR })
     return { best: r.best, gap: r.results[0].cumulativeCost - r.results[1].cumulativeCost }
   }),
 }))
 
 /* 손익분기 예시 — 월세 180만 원, 10년 거주 */
 const BE_RENT = 1_800_000
-const BE = compareAll({ ...DEF, monthlyRent: BE_RENT, months: 120 }).breakeven.jeonse_vs_monthly
+const BE = compareAll({ ...DEF, monthlyRent: BE_RENT, months: 120 }, { payYear: PAY_YEAR }).breakeven.jeonse_vs_monthly
 
-/* 월세 세액공제 최대치 */
+/* 월세 세액공제 — 2026년 세법 개정으로 RENT_NEXT년 1월 이후 낸 월세부터 한도가 늘고 청년 공제율이 생긴다(lib 지급연도 키) */
+const RENT_NEXT = RENT_LIMITS[RENT_LIMITS.length - 1].fromYear
+const RENT_LIMIT_NEXT = rentLimitFor(RENT_NEXT)
 const RENT_CREDIT_MAX = RENT_LIMIT * RENT_RATE_LOW
+const RENT_CREDIT_MAX_NEXT = RENT_LIMIT_NEXT * RENT_RATE_LOW
+const YOUTH_AGES = `${RENT_YOUTH_CREDIT.minAge}~${RENT_YOUTH_CREDIT.maxAge}세`
 
 export const metadata = buildMetadata({
   path: '/tools/finance/rent-jeonse',
@@ -83,11 +95,11 @@ const FAQ_LD = [
   },
   {
     q: '전세대출 vs 신용대출, 어느 쪽이 좋나요?',
-    a: '대부분 전세대출이 유리합니다. 전세대출은 주택도시보증공사(HUG)·한국주택금융공사(HF)·SGI서울보증 같은 보증기관의 보증서를 담보로 해서 신용대출보다 금리가 낮고 한도도 큽니다. 무주택 세대주인 근로자가 국민주택규모 주택을 빌리며 받은 전세대출이라면 원리금 상환액의 40%(연 400만 원 한도)를 소득공제받을 수도 있습니다. 소득·자산 요건을 충족하면 주택도시기금의 버팀목 전세자금이 시중은행보다 낮은 금리라 먼저 검토할 만합니다. 은행별 전세대출 금리는 은행연합회 소비자포털의 비교공시에서 확인하세요.',
+    a: '대부분 전세대출이 유리합니다. 전세대출은 주택도시보증공사(HUG)·한국주택금융공사(HF)·SGI서울보증 같은 보증기관의 보증서를 담보로 해서 신용대출보다 금리가 낮고 한도도 큽니다. 무주택 세대주인 근로자가 국민주택규모 주택을 빌리며 받은 전세대출이라면 원리금 상환액의 ${pct(HOUSING_RENT_LOAN.rate)}(연 ${manInt(HOUSING_RENT_LOAN.limit)} 원 한도)를 소득공제받을 수도 있습니다(${HOUSING_RENT_LOAN.spouseFromYear}년 상환분부터는 세대주와 다른 시·군·구에 사는 세대주의 배우자도 가능, 한도는 합산). 소득·자산 요건을 충족하면 주택도시기금의 버팀목 전세자금이 시중은행보다 낮은 금리라 먼저 검토할 만합니다. 은행별 전세대출 금리는 은행연합회 소비자포털의 비교공시에서 확인하세요.',
   },
   {
     q: '월세 세액공제 받는 조건은?',
-    a: `무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원도 가능)로서 총급여 ${manInt(RENT_GROSS_CAP)} 원 이하(종합소득금액 7,000만 원 이하)인 근로자가, 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택을 본인이나 배우자 명의로 계약하고 그 주소로 전입신고를 했어야 합니다. 연 월세 ${manInt(RENT_LIMIT)} 원 한도로 총급여 ${manInt(PENSION_CREDIT_GROSS_CUT)} 원 이하는 ${pct(RENT_RATE_LOW)}, 그 초과는 ${pct(RENT_RATE_HIGH)}를 세액공제해 최대 ${manInt(RENT_CREDIT_MAX)} 원까지 돌려받습니다. 연말정산 때 빠뜨렸다면 5월 종합소득세 신고나 경정청구로 받을 수 있습니다.`,
+    a: `무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원도 가능)로서 총급여 ${manInt(RENT_GROSS_CAP)} 원 이하(종합소득금액 7,000만 원 이하)인 근로자가, 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택을 본인이나 배우자 명의로 계약하고 그 주소로 전입신고를 했어야 합니다. 총급여 ${manInt(PENSION_CREDIT_GROSS_CUT)} 원 이하는 ${pct(RENT_RATE_LOW)}, 그 초과는 ${pct(RENT_RATE_HIGH)}를 세액공제합니다. 공제 대상 월세 한도는 ${RENT_NEXT - 1}년까지 낸 월세가 연 ${manInt(RENT_LIMIT)} 원(최대 ${manInt(RENT_CREDIT_MAX)} 원 공제), 2026년 12월 국회를 통과한 세법 개정으로 ${RENT_NEXT}년 1월 이후 낸 월세부터 연 ${manInt(RENT_LIMIT_NEXT)} 원(최대 ${manInt(RENT_CREDIT_MAX_NEXT)} 원)입니다. ${RENT_YOUTH_CREDIT.fromYear}~${RENT_YOUTH_CREDIT.untilYear}년에 낸 월세는 ${YOUTH_AGES} 청년이면 총급여 ${manInt(RENT_GROSS_CAP)} 원 이하에서 모두 ${pct(RENT_YOUTH_CREDIT.rate)}입니다. 계산기는 계산하는 날부터 12개월 중 더 많은 달이 속한 해의 한도·공제율을 씁니다. 연말정산 때 빠뜨렸다면 5월 종합소득세 신고나 경정청구로 받을 수 있습니다.`,
   },
   {
     q: '전세사기 안 당하는 5가지 핵심 체크는?',
@@ -125,9 +137,9 @@ export default function RentJeonsePage() {
         전세·월세·반전세 3옵션 동시 비교. <strong style={{ color: 'var(--text)' }}>대출이자·기회비용·세액공제</strong> 반영한 손익분기.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis="2026년 전월세·금리 참고 · 버팀목 대출은 주택도시기금 기준" sources={[{"label":"국토부 실거래가","href":"https://rt.molit.go.kr"},{"label":"한국부동산원","href":"https://www.reb.or.kr"},{"label":"주택도시기금","href":"https://nhuf.molit.go.kr"},{"label":"국가법령정보센터 주택임대차보호법","href":"https://www.law.go.kr/법령/주택임대차보호법"},{"label":"HUG 주택도시보증공사","href":"https://www.khug.or.kr"}]} />
+      <UpdatedMeta date="2026년 12월" basis="2026년 전월세·금리 참고 · 버팀목 대출은 주택도시기금 기준 · 월세 세액공제는 월세를 낸 해의 한도·공제율(2026.12.2 국회 통과 세법 개정 반영)" sources={[{"label":"국토부 실거래가","href":"https://rt.molit.go.kr"},{"label":"한국부동산원","href":"https://www.reb.or.kr"},{"label":"주택도시기금","href":"https://nhuf.molit.go.kr"},{"label":"국가법령정보센터 주택임대차보호법","href":"https://www.law.go.kr/법령/주택임대차보호법"},{"label":"HUG 주택도시보증공사","href":"https://www.khug.or.kr"},{"label":"재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑","href":"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569"}]} />
 
-      <RentJeonseClient />
+      <RentJeonseClient buildDate={BUILD_DATE} />
 
       <GuideDivider />
 
@@ -141,7 +153,7 @@ export default function RentJeonsePage() {
         <li><strong>기회비용</strong> = 내 돈으로 낸 보증금 × 기대수익률 ÷ 12.</li>
         <li><strong>월세</strong> — 갱신 주기(24개월)마다 입력한 인상률만큼 오릅니다. 반전세 월세는 &lsquo;전환한 보증금 × 전환율 ÷ 12&rsquo;입니다.</li>
         <li><strong>보증료</strong> — HUG 전세보증보험을 켜면 보증금 × 보증료율을 월로 나눠 더합니다.</li>
-        <li><strong>세금 혜택</strong> — 전세대출 이자 소득공제(과세표준 근사로 절세액 계산)와 월세 세액공제를 월로 나눠 뺍니다.</li>
+        <li><strong>세금 혜택</strong> — 전세대출 이자 소득공제(과세표준 근사로 절세액 계산)와 월세 세액공제를 월로 나눠 뺍니다. 월세 세액공제는 계산하는 날부터 12개월 중 더 많은 달이 속한 해의 한도·공제율로 1년치를 구해 기간 내내 같게 씁니다.</li>
       </ul>
       <p className="g-p">
         아래는 계산기 기본값(시세 10억 원 아파트, 전세 6억 원 중 50% 대출·금리 {DEF.jeonseLoanRate}%, 월세 보증금 5천만·월 {manInt(DEF.monthlyRent)} 원, 반전세는 보증금 {DEF.semiJeonseRatio}%를 전환율 {DEF.conversionRate}%로 전환, 자기자본 3억 원·기대수익률 {DEF.expectedReturn}%, 관리비 월 20만 원)으로 {DEF.months}개월을 비교한 결과입니다.
@@ -245,7 +257,7 @@ export default function RentJeonsePage() {
             {[
               ['초기 자금',   '큰 보증금 (대출 + 자기자본)',        '소액 보증금',                '중간 보증금'],
               ['매달 나가는 돈', '대출이자 (+ 보이지 않는 기회비용)', '월세 + 관리비',              '대출이자 + 줄어든 월세'],
-              ['세제 혜택',   '전세대출 원리금 40% 소득공제 (연 400만 한도)', `월세 세액공제 ${pct(RENT_RATE_HIGH)}~${pct(RENT_RATE_LOW)} (연 ${manInt(RENT_LIMIT)} 한도)`, '둘 다 부분 적용'],
+              ['세제 혜택',   `전세대출 원리금 ${pct(HOUSING_RENT_LOAN.rate)} 소득공제 (연 ${manInt(HOUSING_RENT_LOAN.limit)} 한도)`, `월세 세액공제 ${pct(RENT_RATE_HIGH)}~${pct(RENT_RATE_LOW)} (연 ${manInt(RENT_LIMIT)} 한도, ${RENT_NEXT}년부터 낸 월세는 ${manInt(RENT_LIMIT_NEXT)})`, '둘 다 부분 적용'],
               ['주요 위험',   '보증금 미반환 (전세사기·깡통전세)',  '갱신 시 월세 인상',          '보증금 + 월세 양쪽 위험'],
               ['금리 변화',   '대출금리 오르면 비용 증가',          '영향 적음',                  '대출 부분만 영향'],
               ['장기 거주 시', '보증금 증액분(갱신 시 5% 이내) 추가 조달 필요', '인상 누적으로 비용 증가', '인상 영향 작음'],
@@ -262,7 +274,7 @@ export default function RentJeonsePage() {
         </table>
       </div>
       <p className="g-note">
-        ※ 전세대출 소득공제는 무주택 세대주인 근로자가 국민주택규모 주택을 임차하며 금융기관 등에서 빌린 경우, 월세 세액공제는 무주택 세대의 총급여 {manInt(RENT_GROSS_CAP)} 원 이하 근로자 등에게 적용됩니다.
+        ※ 전세대출 소득공제는 무주택 세대주인 근로자가 국민주택규모 주택을 임차하며 금융기관 등에서 빌린 경우({HOUSING_RENT_LOAN.spouseFromYear}년 상환분부터 세대주와 다른 시·군·구에 사는 세대주의 배우자도), 월세 세액공제는 무주택 세대의 총급여 {manInt(RENT_GROSS_CAP)} 원 이하 근로자 등에게 적용됩니다.
       </p>
 
       {/* 5. 전세대출 종류 */}
