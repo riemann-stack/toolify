@@ -20,6 +20,8 @@
    · 신발류(64류)는 소재와 관계없이 13%. FTA 협정세율·원산지는 반영하지 않음
    ────────────────────────────────────────────────────── */
 
+import { VAT_RATE } from './krVat'
+
 /* ─── 소액면세 한도 (USD) ─── */
 /** 일반 소액면세 한도 — 관세법 시행규칙 제45조 */
 export const DUTY_FREE_LIMIT_USD = 150
@@ -75,8 +77,9 @@ export const CUSTOMS_ITEM_DUTY_RATE_PCT = {
 export type CustomsItemId = keyof typeof CUSTOMS_ITEM_DUTY_RATE_PCT
 
 /* ─── 수입 내국세 ─── */
-/** 수입 부가가치세율 — 과세표준 = 과세가격 + 관세 + 개소세/주세 + 교육세 (도서 등 면세 제외) */
-export const IMPORT_VAT_RATE = 0.10
+/** 수입 부가가치세율 — 과세표준 = 과세가격 + 관세 + 개소세/주세 + 교육세 (도서 등 면세 제외).
+ *  세율은 부가가치세법 §30(lib/krVat VAT_RATE)과 같다 */
+export const IMPORT_VAT_RATE = VAT_RATE
 /** 개별소비세 — 고급 가방·고급 시계: 기준가격 1개당 200만원 초과분 20% (과세표준 = 과세가격 + 관세) */
 export const LUXURY_EXCISE = { threshold: 2_000_000, rate: 20 } as const
 /** 개별소비세 — 보석·귀금속 제품: 기준가격 1개당 500만원 초과분 20% (개별소비세법 제1조 제2항 제2호, 2026-09 확인) */
