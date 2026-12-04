@@ -4,7 +4,7 @@
    ※ 본 도구는 일반 정보 제공이며 정확한 견적은 캐피탈·보험·정비 전문가 상담 권장.
    ────────────────────────────────────────────────────── */
 
-import { annualTaxByCC, EV_ANNUAL_TAX, EDU_TAX_RATE } from '@/lib/krVehicleTax'
+import { annualTaxByCC, EV_ANNUAL_TAX, EDU_TAX_RATE, CAR_TAX_PER_CC_NON_BUSINESS, CAR_TAX_AGE_DISCOUNT } from '@/lib/krVehicleTax'
 import { GASOLINE_PRICE, DIESEL_PRICE } from '@/lib/krFuelPrices'
 
 /* ─── 포맷 (★ "0억" 표기 버그 픽스) ─── */
@@ -106,6 +106,29 @@ export const EV_AUTO_TAX = Math.round(EV_ANNUAL_TAX * (1 + EDU_TAX_RATE))   // �
 export function autoTaxByCC(cc: number): number {
   return autoTaxYearlyForCC(cc)
 }
+
+/* ─── 해설·도움말 문구 조각 — 법정 숫자는 lib/krVehicleTax 값으로 만든다(페이지·Client 공용, 손으로 치지 않기) ─── */
+const ccLabel = (cc: number) => `${cc.toLocaleString('ko-KR')}cc`
+/** 지방교육세율 — '30%' */
+export const EDU_TAX_PCT = `${Math.round(EDU_TAX_RATE * 100)}%`
+/** cc당 세액 구간 — '1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원'(sep으로 잇는다).
+ *  shortLast면 마지막 구간을 '초과 200원'으로(바로 앞 구간에 이어 읽는 도움말 꼴) */
+export function perCcText(sep: string, shortLast = false): string {
+  const t = CAR_TAX_PER_CC_NON_BUSINESS
+  return t.map((b, i) => {
+    const label = Number.isFinite(b.ccMax) ? `${ccLabel(b.ccMax)} 이하` : shortLast ? '초과' : `${ccLabel(t[i - 1].ccMax)} 초과`
+    return `${label} ${b.perCc}원`
+  }).join(sep)
+}
+/** cc당 세액만 — '80/140/200' */
+export const PER_CC_SLASH = CAR_TAX_PER_CC_NON_BUSINESS.map(b => b.perCc).join('/')
+/** 차령 경감(지방세법 §127①2호) — 시작 차령 3 · 해마다 5% · 최대 50% · 최대에 닿는 차령 12 */
+export const AGE_FROM = CAR_TAX_AGE_DISCOUNT.fromAge
+export const AGE_STEP_PCT = `${Math.round(CAR_TAX_AGE_DISCOUNT.perYear * 100)}%`
+export const AGE_MAX_PCT = `${Math.round(CAR_TAX_AGE_DISCOUNT.max * 100)}%`
+export const AGE_CAP = CAR_TAX_AGE_DISCOUNT.capAge
+/** 연 세액 → 만 원 소수 한 자리 '10.4만'(빠른 선택 칩과 같은 꼴) */
+export const taxManText = (yearly: number) => `${Math.round(yearly / 1_000) / 10}만`
 
 /* ─── 연료 데이터 (2026년 5월 기준) ─── */
 export interface FuelData {

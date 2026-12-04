@@ -9,6 +9,13 @@ import {
   KOREA_INSURANCE_AVG,
   AUTO_TAX_BRACKETS,
   EV_AUTO_TAX,
+  autoTaxYearlyForCC,
+  perCcText,
+  EDU_TAX_PCT,
+  AGE_FROM,
+  AGE_STEP_PCT,
+  AGE_MAX_PCT,
+  taxManText,
   FUEL_DATA_2026,
   CARSHARING_RATES,
   DEFAULT_CONSUMABLES,
@@ -28,6 +35,9 @@ import { GASOLINE_PRICE } from '@/lib/krFuelPrices'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 import { commaDisplay, stripComma } from '@/lib/numInput'
+
+/** 자동차세 도움말 — cc당 세액·교육세율·예시 세액·차령 경감은 lib 값으로(예시 배기량만 손으로) */
+const CAR_TAX_HELP = `배기량 × cc당 세액(${perCcText(' / ', true)}) + 지방교육세 ${EDU_TAX_PCT}. 예: ${[1000, 1600, 2000, 3000].map(cc => `${cc.toLocaleString('ko-KR')}cc ${taxManText(autoTaxYearlyForCC(cc))}`).join(' / ')} / 전기차 ${taxManText(EV_AUTO_TAX)}. 차령 ${AGE_FROM}년차부터 매년 ${AGE_STEP_PCT} 경감(최대 ${AGE_MAX_PCT}).`
 
 type Mode = 'simple' | 'detail'
 type FuelTypeBasic = 'gas' | 'ev' | 'hybrid'
@@ -182,9 +192,9 @@ export default function CarCostClient() {
   // ── 차종 비교 탭 ──
   type CarRow = { id: string; name: string; carPrice: number; fuelTypeId: string; efficiency: number; insuranceYearly: number; carTaxYearly: number; variableCostMonthly: number; parkingMonthly: number; depreciationRate: number }
   const [carRows, setCarRows] = useState<CarRow[]>([
-    { id: '1', name: '쏘나타 (현재 차)', carPrice: 32_000_000, fuelTypeId: 'gasoline', efficiency: 12, insuranceYearly: 1_000_000, carTaxYearly: 520_000, variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
+    { id: '1', name: '쏘나타 (현재 차)', carPrice: 32_000_000, fuelTypeId: 'gasoline', efficiency: 12, insuranceYearly: 1_000_000, carTaxYearly: autoTaxYearlyForCC(2000), variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
     { id: '2', name: '아반떼 (후보 A)', carPrice: 23_000_000, fuelTypeId: 'gasoline', efficiency: 14, insuranceYearly: 800_000, carTaxYearly: 300_000, variableCostMonthly: 50_000, parkingMonthly: 0, depreciationRate: 10 },
-    { id: '3', name: '아이오닉5 (후보 B)', carPrice: 48_000_000, fuelTypeId: 'electric', efficiency: 5, insuranceYearly: 1_100_000, carTaxYearly: 130_000, variableCostMonthly: 30_000, parkingMonthly: 0, depreciationRate: 18 },
+    { id: '3', name: '아이오닉5 (후보 B)', carPrice: 48_000_000, fuelTypeId: 'electric', efficiency: 5, insuranceYearly: 1_100_000, carTaxYearly: EV_AUTO_TAX, variableCostMonthly: 30_000, parkingMonthly: 0, depreciationRate: 18 },
   ])
 
   const carCompareResults = useMemo(() => compareCarSpecs(carRows, monthlyKm), [carRows, monthlyKm])
@@ -449,7 +459,7 @@ export default function CarCostClient() {
                 <div className={s.subHead}>
                   <div className={`${s.subLabel} ${s.firstSub}`}>
                     자동차세 (연)
-                    <HelpTip>배기량 × cc당 세액(1,000cc 이하 80원 / 1,600cc 이하 140원 / 초과 200원) + 지방교육세 30%. 예: 1,000cc 10.4만 / 1,600cc 29.1만 / 2,000cc 52만 / 3,000cc 78만 / 전기차 13만. 차령 3년차부터 매년 5% 경감(최대 50%).</HelpTip>
+                    <HelpTip>{CAR_TAX_HELP}</HelpTip>
                   </div>
                   <span className={s.subVal}>월 {formatKRW(carTax / 12)}</span>
                 </div>
@@ -460,7 +470,7 @@ export default function CarCostClient() {
                 <div className={s.optionRow6} style={{ marginTop: 6 }} role="group" aria-label="자동차세 배기량 빠른 선택">
                   {fuelType === 'ev' ? (
                     <button type="button" aria-pressed={carTax === EV_AUTO_TAX} className={`${s.optionBtn} ${carTax === EV_AUTO_TAX ? s.optionActive : ''}`}
-                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span className={s.optionSub}>13만</span></button>
+                      onClick={() => setCarTax(EV_AUTO_TAX)}>전기차<br/><span className={s.optionSub}>{taxManText(EV_AUTO_TAX)}</span></button>
                   ) : (
                     AUTO_TAX_BRACKETS.slice(0, 6).map(b => (
                       <button key={b.ccMax} type="button"
