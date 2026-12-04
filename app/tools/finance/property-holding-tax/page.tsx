@@ -11,10 +11,13 @@ import ToolPage from '@/components/ToolPage'
 import {
   calcHoldingTax,
   calcCompTax,
-  COMP_CREDIT_CAP,
   COMP_DEDUCT_GENERAL,
   COMP_DEDUCT_ONEHOUSE,
   COMP_FMV_RATIO,
+  COMP_GENERAL_BANDS,
+  COMP_LONGHOLD_STEPS,
+  COMP_RATE_SCHEDULE,
+  COMP_REFORM,
   COMP_RURAL_RATE,
   HOLDING_TAX_INSTALLMENT_OVER,
   LOCAL_EDU_RATE,
@@ -40,9 +43,11 @@ import {
   RATE_GENERAL_ABOVE,
   RATE_GENERAL_RANGE,
   RATE_HEAVY_ABOVE,
+  bandLabels,
   eokText,
   manText,
   pctText,
+  rateText,
 } from './propertyHoldingTaxUtils'
 
 export const metadata = buildMetadata({
@@ -110,6 +115,82 @@ const MIX_ROWS = [
   { label: '15억 + 15억 + 10억 (3채)', total: 40, r: multi([15, 15, 10]) },
 ]
 
+/* ── 2026년 세법 개정 — 2027년 납세의무분부터 바뀌는 주택분 종부세 (lib COMP_REFORM·COMP_RATE_SCHEDULE) ──
+   계산기와 위 표는 2026년분. 아래 과세표준·산출세액 예시는 2027년 공시가격이 지금과 같고 공정시장가액비율이
+   법정 하한(정부 계획)과 같다고 본 값이며, 산출세액은 재산세 중복분 공제·세액공제·농어촌특별세 전 금액이다 */
+const R = COMP_REFORM
+const REFORM_YEAR = Number(R.from.slice(0, 4))
+const ratesFor = (y: number) => [...COMP_RATE_SCHEDULE].reverse().find((r) => r.year <= y) ?? COMP_RATE_SCHEDULE[0]
+const RATES_NOW = ratesFor(REFORM_YEAR - 1)
+const RATES_NEXT = ratesFor(REFORM_YEAR)
+const RATES_LATER = COMP_RATE_SCHEDULE[COMP_RATE_SCHEDULE.length - 1]
+const RATE_BAND_LABELS = bandLabels(COMP_GENERAL_BANDS.map((b) => b.upTo))
+const rangeText = (rates: readonly number[]) => `${(rates[0] * 100).toFixed(1)}~${rateText(rates[rates.length - 1])}`
+/** 2027년 2주택 이하 세율이 처음 오르는 구간의 하한(과세표준) */
+const RAISE_IDX = RATES_NEXT.general.findIndex((r, i) => r !== RATES_NOW.general[i])
+const RAISE_FROM = COMP_GENERAL_BANDS[RAISE_IDX - 1].upTo
+/** 2027년 3주택 이상 세율이 바뀐 구간 */
+const HEAVY_CHANGED = RATES_NEXT.heavy.map((r, i) => ({ i, from: RATES_NOW.heavy[i], to: r })).filter((c) => c.from !== c.to)
+/** 과세표준 × 세율표 → 산출세액 (구간 상한은 COMP_GENERAL_BANDS — 계산기의 2026년 산출세액과 같은 방식) */
+const compComputed = (taxBase: number, rates: readonly number[]) => {
+  let tax = 0
+  let lower = 0
+  COMP_GENERAL_BANDS.forEach((b, i) => {
+    if (taxBase > lower) tax += (Math.min(taxBase, b.upTo) - lower) * rates[i]
+    lower = b.upTo
+  })
+  return Math.round(tax)
+}
+/** 보유기간 공제(2027년분) = 거주기간 공제율 × holdShare2027 */
+const HOLD_HALF_TEXT = COMP_LONGHOLD_STEPS.map((st) => `${st.from}년 ${pctText(st.rate * R.holdShare2027)}`).join(' · ')
+/** 2028년분부터 쓰는 한 세율표가 2027년 3주택 이상 세율표와 같은지 — 문장을 lib 값으로 분기 */
+const LATER_IS_NEXT_HEAVY = RATES_LATER.general.every((r, i) => r === RATES_NEXT.heavy[i])
+const CAP_NEXT = R.creditAmountCaps[0]
+const CAP_LATER = R.creditAmountCaps[R.creditAmountCaps.length - 1]
+interface ReformCase { label: string; price: number; houses: 1 | 2 | 3; live: boolean; livePrice: number }
+const REFORM_CASES: ReformCase[] = [
+  { label: '1주택 20억 · 거주', price: 20 * EOK, houses: 1, live: true, livePrice: 20 * EOK },
+  { label: '1주택 20억 · 비거주', price: 20 * EOK, houses: 1, live: false, livePrice: 0 },
+  { label: '1주택 13억 · 비거주', price: 13 * EOK, houses: 1, live: false, livePrice: 0 },
+  { label: '2주택 합계 20억 (사는 집 10억)', price: 20 * EOK, houses: 2, live: true, livePrice: 10 * EOK },
+  { label: '3주택 합계 30억 (사는 집 10억)', price: 30 * EOK, houses: 3, live: true, livePrice: 10 * EOK },
+]
+const REFORM_ROWS_EX = REFORM_CASES.map((c) => {
+  const one = c.houses === 1
+  const base26 = Math.max(0, c.price - (one ? COMP_DEDUCT_ONEHOUSE : COMP_DEDUCT_GENERAL)) * COMP_FMV_RATIO
+  const taxable27 = c.price > (one ? R.oneHouseThreshold : R.otherThreshold)
+  const deduct27 = one
+    ? (c.live ? R.deductOneHouseLive : R.deductOneHouseNoLive)
+    : R.deductOtherBase + R.deductOtherLiveShare * (c.livePrice / c.price)
+  const base27 = taxable27 ? Math.max(0, c.price - deduct27) * R.fmvFloor : 0
+  return {
+    ...c, base26, base27, taxable27,
+    tax26: compComputed(base26, c.houses === 3 ? RATES_NOW.heavy : RATES_NOW.general),
+    tax27: taxable27 ? compComputed(base27, c.houses === 3 ? RATES_NEXT.heavy : RATES_NEXT.general) : 0,
+  }
+})
+/** 사는 1주택의 2027년 산출세액이 2026년보다 처음 커지는 공시가격(1,000만원 단위) — 공제는 늘지만 비율·세율이 올라
+ *  비싼 집은 오히려 늘어난다. 문장을 계산으로 분기(공시가격이 같다고 볼 때, 세액공제 전) */
+const LIVE_ONE_BREAK = (() => {
+  for (let price = R.oneHouseThreshold; price <= 200 * EOK; price += EOK / 10) {
+    const t26 = compComputed(Math.max(0, price - COMP_DEDUCT_ONEHOUSE) * COMP_FMV_RATIO, RATES_NOW.general)
+    const t27 = compComputed(Math.max(0, price - R.deductOneHouseLive) * R.fmvFloor, RATES_NEXT.general)
+    if (t27 > t26) return price
+  }
+  return null
+})()
+/** 개정 전후 비교 — [항목, 2026년분, 2027년분부터] */
+const REFORM_TABLE: [string, string, string][] = [
+  ['과세 대상', `공시가격 합계가 기본공제를 넘으면`, `1세대 1주택은 공시가격 합계 ${eokText(R.oneHouseThreshold)} 초과(거주 여부와 관계없이), 그 밖은 ${eokText(R.otherThreshold)} 초과일 때만`],
+  ['기본공제 — 1세대 1주택', DEDUCT_ONE, `거주 ${eokText(R.deductOneHouseLive)} · 비거주 ${eokText(R.deductOneHouseNoLive)}`],
+  ['기본공제 — 그 밖(다주택 등)', DEDUCT_GENERAL, `${eokText(R.deductOtherBase)} + ${eokText(R.deductOtherLiveShare)} × (사는 집 공시가격 ÷ 주택 공시가격 합계)`],
+  ['부부 공동명의 1주택', `각자 ${DEDUCT_GENERAL} 공제, 1주택 특례는 신청해야 적용`, `각자 거주 ${eokText(R.deductJointLive)} · 비거주 ${eokText(R.deductJointNoLive)} — 과세관청이 1주택 특례 세액과 비교해 낮은 쪽으로 고지`],
+  ['공정시장가액비율', pctText(COMP_FMV_RATIO), `법정 하한 ${pctText(R.fmvFloor)} — 정부 계획: 3주택 이상·조정대상지역 주택 보유자(1세대 1주택 제외) ${REFORM_YEAR}년 ${pctText(R.fmvFloor)}, ${REFORM_YEAR + 1}년부터 ${pctText(R.fmvPlanMultiLater)}, 그 밖 ${pctText(R.fmvFloor)}`],
+  ['세율', `2주택 이하 ${rangeText(RATES_NOW.general)} · 3주택 이상 ${rangeText(RATES_NOW.heavy)}`, `${REFORM_YEAR}년 2주택 이하 ${rangeText(RATES_NEXT.general)} · 3주택 이상 ${rangeText(RATES_NEXT.heavy)}, ${REFORM_YEAR + 1}년부터 주택 수 구분 없이 ${rangeText(RATES_LATER.general)}`],
+  ['1세대 1주택 세액공제', `고령자 + 장기보유(보유기간 ${LONGHOLD_TEXT}), 합산 한도 ${CREDIT_CAP_TEXT}`, `고령자 + 거주기간 공제(${LONGHOLD_TEXT}), 합산 한도 ${CREDIT_CAP_TEXT} · 공제 금액 한도 ${manText(CAP_NEXT.cap)}(${CAP_NEXT.year}년)·${manText(CAP_LATER.cap)}(${CAP_LATER.year}년부터)`],
+  ['세부담 상한', `직전 연도 보유세의 ${pctText(R.burdenCap)}`, '그대로'],
+]
+
 const FAQ_LD = [
   {
     q: '공시가격 8억 1주택이면 보유세가 얼마인가요?',
@@ -121,11 +202,11 @@ const FAQ_LD = [
   },
   {
     q: '종합부동산세는 공시가격 얼마부터 내나요?',
-    a: `주택분 종부세 기본공제는 <strong>1세대 1주택 ${DEDUCT_ONE}원, 그 외 ${DEDUCT_GENERAL}원</strong>입니다. 공시가격이 이 금액을 넘는 부분에만 과세하므로, 1주택자는 공시 <strong>${DEDUCT_ONE}원을 초과</strong>해야 종부세가 발생합니다. 공시 ${DEDUCT_ONE} 이하 1주택은 재산세만 냅니다. 다주택자는 합산 공시가격이 ${DEDUCT_GENERAL}을 넘으면 과세 대상입니다.`,
+    a: `주택분 종부세 기본공제는 <strong>1세대 1주택 ${DEDUCT_ONE}원, 그 외 ${DEDUCT_GENERAL}원</strong>입니다. 공시가격이 이 금액을 넘는 부분에만 과세하므로, 1주택자는 공시 <strong>${DEDUCT_ONE}원을 초과</strong>해야 종부세가 발생합니다. 공시 ${DEDUCT_ONE} 이하 1주택은 재산세만 냅니다. 다주택자는 합산 공시가격이 ${DEDUCT_GENERAL}을 넘으면 과세 대상입니다. ${REFORM_YEAR}년분부터는 2026년 12월 국회를 통과한 개정으로 1세대 1주택은 공시가격 합계 ${eokText(R.oneHouseThreshold)} 초과일 때만 과세하고 기본공제가 거주 ${eokText(R.deductOneHouseLive)}·비거주 ${eokText(R.deductOneHouseNoLive)}로 나뉘며, 그 밖은 ${eokText(R.otherThreshold)} 초과일 때 ${eokText(R.deductOtherBase)} + ${eokText(R.deductOtherLiveShare)} × 사는 집 비중을 공제합니다.`,
   },
   {
     q: '부부 공동명의는 종부세 공제를 각각 받나요?',
-    a: `공동명의 1주택은 지분별로 각자 과세하므로 인별 기본공제 <strong>${DEDUCT_GENERAL}원씩, 부부 합산 ${eokText(COMP_DEDUCT_GENERAL * 2)}원</strong>까지 공제받을 수 있습니다. 단독명의 1세대 1주택 ${DEDUCT_ONE} 공제보다 공제 총액이 클 수 있어 고가 주택에서 유리할 수 있습니다. 반대로 단독명의는 고령자·장기보유 세액공제(최대 ${CREDIT_CAP_TEXT})를 받을 수 있어, 보유자 나이·기간에 따라 유불리가 갈립니다. 공동명의 1주택자는 매년 9월 16~30일에 신청하면 단독명의처럼 1세대 1주택 특례(${DEDUCT_ONE} 공제·세액공제)를 적용받는 쪽을 선택할 수도 있습니다.`,
+    a: `공동명의 1주택은 지분별로 각자 과세하므로 인별 기본공제 <strong>${DEDUCT_GENERAL}원씩, 부부 합산 ${eokText(COMP_DEDUCT_GENERAL * 2)}원</strong>까지 공제받을 수 있습니다. 단독명의 1세대 1주택 ${DEDUCT_ONE} 공제보다 공제 총액이 클 수 있어 고가 주택에서 유리할 수 있습니다. 반대로 단독명의는 고령자·장기보유 세액공제(최대 ${CREDIT_CAP_TEXT})를 받을 수 있어, 보유자 나이·기간에 따라 유불리가 갈립니다. 공동명의 1주택자는 매년 9월 16~30일에 신청하면 단독명의처럼 1세대 1주택 특례(${DEDUCT_ONE} 공제·세액공제)를 적용받는 쪽을 선택할 수도 있습니다. ${REFORM_YEAR}년분부터는 각자 공제가 거주 ${eokText(R.deductJointLive)}·비거주 ${eokText(R.deductJointNoLive)}로 나뉘고, 신청하지 않아도 과세관청이 두 방식의 세액을 비교해 낮은 쪽으로 고지합니다.`,
   },
   {
     q: '재산세와 종부세를 둘 다 내면 이중과세 아닌가요?',
@@ -137,7 +218,7 @@ const FAQ_LD = [
   },
   {
     q: '3주택 이상이면 종부세 중과세율이 어떻게 되나요?',
-    a: `3주택 이상은 종부세 과세표준 <strong>${eokText(HEAVY_FROM)}원 초과분</strong>에 중과세율이 적용됩니다. ${eokText(HEAVY_FROM)}까지는 일반세율(${RATE_BELOW_HEAVY})과 같고, 초과 구간은 ${RATE_GENERAL_ABOVE} 대신 <strong>${RATE_HEAVY_ABOVE}</strong>로 올라갑니다. 2주택 이하는 일반세율(${RATE_GENERAL_RANGE})입니다. 본 계산기는 주택별 공시가격을 받아 합계로 종부세를 계산하고, 주택 수에 맞는 세율을 적용합니다.`,
+    a: `3주택 이상은 종부세 과세표준 <strong>${eokText(HEAVY_FROM)}원 초과분</strong>에 중과세율이 적용됩니다. ${eokText(HEAVY_FROM)}까지는 일반세율(${RATE_BELOW_HEAVY})과 같고, 초과 구간은 ${RATE_GENERAL_ABOVE} 대신 <strong>${RATE_HEAVY_ABOVE}</strong>로 올라갑니다. 2주택 이하는 일반세율(${RATE_GENERAL_RANGE})입니다. 본 계산기는 주택별 공시가격을 받아 합계로 종부세를 계산하고, 주택 수에 맞는 세율을 적용합니다. ${REFORM_YEAR}년분은 2주택 이하 세율이 과세표준 ${eokText(RAISE_FROM)} 초과 구간부터 오르고(${rangeText(RATES_NEXT.general)}), ${REFORM_YEAR + 1}년분부터는 주택 수 구분 없이 한 세율표(${rangeText(RATES_LATER.general)})를 씁니다.`,
   },
   {
     q: '보유세는 언제 내고 분납이 되나요?',
@@ -164,13 +245,16 @@ export default function PropertyHoldingTaxPage() {
       </p>
 
       <UpdatedMeta
-        date="2026년"
-        basis="2026년 재산세·종합부동산세 기준 · 개편 진행 시 변동 가능"
+        date="2026년 12월"
+        basis="2026년 납세의무분(과세기준일 2026.6.1) 재산세·종합부동산세 기준 · 2027년분부터 바뀌는 종부세(2026.12.2 국회 통과 세법 개정) 안내"
         sources={[
           { label: '위택스(wetax.go.kr)', href: 'https://www.wetax.go.kr/' },
           { label: '국세청(nts.go.kr)', href: 'https://www.nts.go.kr/' },
           { label: '국가법령정보센터 지방세법', href: 'https://www.law.go.kr/법령/지방세법' },
           { label: '국가법령정보센터 종합부동산세법', href: 'https://www.law.go.kr/법령/종합부동산세법' },
+          { label: '재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219' },
+          { label: '재정경제부 「2026년 세제개편안 정부안 확정」 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156776418' },
+          { label: '재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569' },
         ]}
       />
 
@@ -183,7 +267,7 @@ export default function PropertyHoldingTaxPage() {
           { label: '법제처 종합부동산세법', href: 'https://www.law.go.kr/법령/종합부동산세법' },
         ]}
       >
-        본 계산기는 2026년 기준 재산세·종합부동산세를 단순화한 추정치이며 참고용입니다. 2026년 종합부동산세 개편(기본공제·세율 조정)이 진행될 수 있고, 공동명의·세부담 상한·과세표준 상한·감면·일시적 2주택 특례 등은 반영하지 않거나 약식 처리합니다. 실제 고지세액은 위택스(재산세)·국세청 홈택스(종부세) 또는 세무 전문가로 확인하세요.
+        본 계산기는 2026년 기준(과세기준일 2026년 6월 1일) 재산세·종합부동산세를 단순화한 추정치이며 참고용입니다. {REFORM_YEAR}년분부터는 종합부동산세 기본공제·세율·세액공제가 바뀝니다(2026년 12월 국회 통과 — 아래 해설). 공동명의·세부담 상한·과세표준 상한·감면·일시적 2주택 특례 등은 반영하지 않거나 약식 처리합니다. 실제 고지세액은 위택스(재산세)·국세청 홈택스(종부세) 또는 세무 전문가로 확인하세요.
       </Disclaimer>
 
       <PropertyHoldingTaxClient />
@@ -349,6 +433,104 @@ export default function PropertyHoldingTaxPage() {
             </table>
           </div>
           <p className="g-note">40억 3채는 종부세 과세표준이 {manwon(MIX_ROWS[4].r.comp.taxBase)}으로 {eokText(HEAVY_FROM)}을 넘어 초과분에 중과세율이 붙고, 같은 합계의 2채보다 종부세가 {won(MIX_ROWS[4].r.comp.total - MIX_ROWS[3].r.comp.total)} 많습니다.</p>
+        </div>
+
+        {/* 5-1. 2027년부터 바뀌는 종부세 (2026년 세법 개정 — lib COMP_REFORM·COMP_RATE_SCHEDULE에서 보간) */}
+        <div>
+          <h2 className="g-h2">{REFORM_YEAR}년부터 바뀌는 종합부동산세 — 2026년 세법 개정</h2>
+          <p className="g-p">
+            2026년 12월 2일 국회를 통과한 종합부동산세법 개정으로 {REFORM_YEAR}년 납세의무분(과세기준일 {REFORM_YEAR}년 6월 1일, 그해 12월 고지)부터 주택분 종부세의 과세 대상·기본공제·공정시장가액비율·세율·1세대 1주택 세액공제가 바뀝니다. 위 계산기와 표는 2026년분이고, {REFORM_YEAR}년분은 그해 공시가격과 공정시장가액비율(시행령)이 정해진 뒤 계산기에 반영합니다. 재산세는 이번 개정과 관계없습니다.
+          </p>
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 600 }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  {['항목', '2026년분', `${REFORM_YEAR}년분부터`].map((h, i) => (
+                    <th scope="col" key={i} style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {REFORM_TABLE.map(([item, now, next], i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                    <th scope="row" style={{ padding: '9px 10px', textAlign: 'left', color: 'var(--text)', fontWeight: 600 }}>{item}</th>
+                    <td style={{ padding: '9px 10px', color: 'var(--muted)' }}>{now}</td>
+                    <td style={{ padding: '9px 10px', color: 'var(--text)' }}>{next}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-p" style={{ marginTop: 16 }}>
+            세율은 {REFORM_YEAR}년분에 2주택 이하의 과세표준 {eokText(RAISE_FROM)} 초과 구간부터 오르고, 3주택 이상은 {HEAVY_CHANGED.map((c) => `${RATE_BAND_LABELS[c.i]} 구간만 ${rateText(c.from)} → ${rateText(c.to)}`).join(', ')}로 바뀝니다. {RATES_LATER.year}년분부터는 주택 수를 가리지 않고 {LATER_IS_NEXT_HEAVY ? `${REFORM_YEAR}년 3주택 이상 세율표 하나를` : '세율표 하나를'} 씁니다.
+          </p>
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 600 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={{ ...TH, textAlign: 'left' }}>과세표준</th>
+                  <th scope="col" style={TH}>2026년 2주택 이하</th>
+                  <th scope="col" style={TH}>2026년 3주택 이상</th>
+                  <th scope="col" style={TH}>{REFORM_YEAR}년 2주택 이하</th>
+                  <th scope="col" style={TH}>{REFORM_YEAR}년 3주택 이상</th>
+                  <th scope="col" style={TH}>{RATES_LATER.year}년부터</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RATE_BAND_LABELS.map((label, i) => {
+                  const changed = (a: number, b: number) => ({ ...TD, fontWeight: a !== b ? 700 : 400, color: a !== b ? 'var(--accent-ink)' : 'var(--text)' })
+                  return (
+                    <tr key={label}>
+                      <th scope="row" style={{ ...TD, textAlign: 'left', fontWeight: 700 }}>{label}</th>
+                      <td style={TD}>{rateText(RATES_NOW.general[i])}</td>
+                      <td style={TD}>{rateText(RATES_NOW.heavy[i])}</td>
+                      <td style={changed(RATES_NEXT.general[i], RATES_NOW.general[i])}>{rateText(RATES_NEXT.general[i])}</td>
+                      <td style={changed(RATES_NEXT.heavy[i], RATES_NOW.heavy[i])}>{rateText(RATES_NEXT.heavy[i])}</td>
+                      <td style={changed(RATES_LATER.general[i], RATES_NEXT.general[i])}>{rateText(RATES_LATER.general[i])}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-note">굵은 글자는 바로 앞 열보다 바뀐 세율입니다. 법인은 이 표와 따로 정합니다.</p>
+          <p className="g-p" style={{ marginTop: 16 }}>
+            누가 늘고 누가 줄까요. 아래는 공시가격이 지금과 같고 공정시장가액비율이 법정 하한({pctText(R.fmvFloor)})이라고 보고 과세표준과 산출세액을 비교한 값입니다. 산출세액은 재산세 중복분 공제·세액공제·농어촌특별세 전 금액이라 실제 낼 종부세는 이보다 적습니다.
+          </p>
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 600 }}>
+              <thead>
+                <tr>
+                  <th scope="col" style={{ ...TH, textAlign: 'left' }}>보유 형태</th>
+                  <th scope="col" style={TH}>과세표준 2026년</th>
+                  <th scope="col" style={TH}>과세표준 {REFORM_YEAR}년</th>
+                  <th scope="col" style={TH}>산출세액 2026년</th>
+                  <th scope="col" style={TH}>산출세액 {REFORM_YEAR}년</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REFORM_ROWS_EX.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row" style={{ ...TD, textAlign: 'left', fontWeight: 700 }}>{r.label}</th>
+                    <td style={TD}>{r.base26 > 0 ? manwon(r.base26) : '—'}</td>
+                    <td style={TD}>{r.taxable27 ? manwon(r.base27) : '과세 대상 아님'}</td>
+                    <td style={TD}>{won(r.tax26)}</td>
+                    <td style={{ ...TD, fontWeight: 700, color: r.tax27 > r.tax26 ? 'var(--danger)' : 'var(--success)' }}>{won(r.tax27)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-p" style={{ marginTop: 16 }}>
+            사는 1주택은 기본공제가 {eokText(R.deductOneHouseLive)}으로 늘어 {LIVE_ONE_BREAK ? `공시가격이 약 ${eokText(LIVE_ONE_BREAK)}보다 낮으면 산출세액이 줄지만, 그보다 비싸면 공정시장가액비율·세율이 오른 몫이 더 커서 늘어납니다` : '산출세액이 줄어듭니다'}. 살지 않는 1주택은 공제가 {eokText(R.deductOneHouseNoLive)} 그대로라 비율과 세율이 오르는 만큼 늘어납니다. 다만 살지 않는 1주택도 공시가격 합계가 {eokText(R.oneHouseThreshold)} 이하면 {REFORM_YEAR}년분부터 종부세 대상이 아닙니다. 다주택은 기본공제가 사는 집 비중에 따라 {eokText(R.deductOtherBase)}~{eokText(R.deductOtherBase + R.deductOtherLiveShare)} 사이로 줄고 공정시장가액비율·세율도 올라 부담이 크게 늘어납니다.
+          </p>
+          <p className="g-p">
+            1세대 1주택 세액공제는 고령자 공제({ELDER_TEXT})는 그대로 두고 장기보유 공제를 <strong>거주기간 공제</strong>로 바꿉니다. {REFORM_YEAR}년분은 보유기간 공제(지금 장기보유 공제율의 절반 — {HOLD_HALF_TEXT})와 거주기간 공제({LONGHOLD_TEXT}) 가운데 높은 쪽을, {REFORM_YEAR + 1}년분부터는 거주기간 공제만 받습니다. 두 공제를 합한 한도 {CREDIT_CAP_TEXT}는 그대로이고, 공제받는 금액에 {manText(CAP_NEXT.cap)}({CAP_NEXT.year}년분)·{manText(CAP_LATER.cap)}({CAP_LATER.year}년분부터) 한도가 새로 생깁니다. 취학·근무 같은 부득이한 사유로 다른 시·군으로 옮겨 산 기간은 최장 {R.unavoidableMoveMaxYears}년까지 거주로 칩니다(기본공제의 거주 판정에도 같음). 집을 오래 가졌어도 살지 않았다면 공제가 크게 줄어듭니다.
+          </p>
+          <p className="g-p">
+            부부 공동명의 1주택은 지금은 각자 공제받는 방식과 1세대 1주택 특례 가운데 하나를 9월에 신청해 고르지만, {REFORM_YEAR}년분부터는 과세관청이 두 방식의 세액을 비교해 낮은 쪽으로 고지합니다(국회 수정). 세부담 상한은 지금처럼 직전 연도 보유세의 {pctText(R.burdenCap)}이고, 1세대 1주택자의 납부유예 요건이 넓어지며 납세보증보험증권을 담보로 내면 유예 기간의 이자상당가산액을 줄여 주는 특례도 생깁니다.
+          </p>
+          <p className="g-note">근거: 재정경제부 「2026년 세제개편안」 상세본(2026.8.3)의 종합부동산세 개정안, 「정부안 확정」(2026.9.1)의 수정 — 8월 발표안의 비거주 1주택 공제 축소와 세부담 상한 상향은 빠졌습니다 — 과 국회 재정경제기획위원회 수정 의결(2026.11.30), 2026.12.2 국회 본회의 의결. 공정시장가액비율 구체 수치는 시행령으로 정합니다.</p>
         </div>
 
         {/* 6. 납부·절세 */}

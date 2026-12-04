@@ -16,7 +16,7 @@ import {
   CG_HIGH_PRICE_THRESHOLD, CG_BASIC_DEDUCTION, type CapitalGainsInput,
 } from './capitalGainsUtils'
 import {
-  CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS, LTSD_OTHER_HOUSE_PERIODS, LTSD_LIMITS,
+  CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS, LTSD_OTHER_HOUSE_PERIODS, LTSD_LIMITS, LTSD_RESIDENCE_CREDIT as LRC,
   ELDERLY_ONE_HOUSE_RELIEF as ELD, MULTI_HOUSE_SURCHARGE, MULTI_HOUSE_SURCHARGE_RELIEF as MHR,
   type LtsdPeriod, type LtsdStep,
 } from '@/lib/krCapitalGainsTax'
@@ -409,6 +409,9 @@ export default function CapitalGainsTaxPage() {
       </DataFigure>
       <p className="g-p">
         보유·거주 모두 10년인 1주택은 공제율이 {ONE_10.map(pct).join(' → ')}로 그대로지만, 다주택자가 살지 않고 10년 보유한 주택은 {OTHER_HOLD_10.map(pct).join(' → ')}로 줄어듭니다. 공제한도({REFORM_YEAR}년 {LTSD_SCHEDULE[1].limit}, {LAST_LIMIT.from.slice(0, 4)}년부터 {manwon(LAST_LIMIT.amount)})는 공제율을 곱해 나온 공제액에 거는 한도라 차익이 아주 큰 주택에만 걸립니다.
+      </p>
+      <p className="g-p">
+        장기거주 소득공제의 거주기간은 국회 심의에서 더 넓게 인정하도록 고쳐졌습니다. 취학·근무 같은 부득이한 사유로 다른 시·군으로 옮겨 산 기간은 최장 {LRC.unavoidableMoveMaxYears}년까지 거주로 치고, 공동주택 리모델링 공사기간은 그 {pct(LRC.remodelingShare)}를 거주로 칩니다. {LRC.daycare.minUseYears}년 이상 어린이집으로 쓴 주택은 그 기간을 거주로 쳐 연 {pct(LRC.daycare.perYear)}(최대 {pct(LRC.daycare.max)})를 공제합니다. 이렇게 인정한 기간은 공제율을 정할 때만 쓰고, 1세대 1주택 비과세의 거주요건에는 쓰지 않습니다.
       </p>
       <h3 className="g-h3">한시 특례 — 고령 1주택자 감면·다주택 중과 완화</h3>
       <p className="g-p">
