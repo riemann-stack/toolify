@@ -1,6 +1,10 @@
 /* 연말정산 환급·추가납부 간이 시뮬레이션 — 2026 기준 단일소스(핵심 공제만).
    재사용: lib/krIncomeTax(progressiveTax·earnedIncomeDeduction·earnedTaxCredit), lib/krInsuranceRates(추정용).
-   ※ 핵심 공제만 반영한 추정 — 난임 의료비·중기감면·주택자금·부녀자/한부모 등 미반영(면책). 단위: 원. */
+   ※ 핵심 공제만 반영한 추정 — 난임 의료비·중기감면·주택자금·부녀자/한부모 등 미반영(면책). 단위: 원.
+   2026년 세법 개정(2026.12.2 국회 본회의 의결 — 재정경제부 「2026년 세법개정안」 상세본 26~27·38·41·132쪽,
+   국회 재정경제기획위원회 2026.11.30 수정 의결)으로 2027년부터 바뀌는 값은 연도 키 표 + 조회 함수로 둔다
+   (부양가족 소득요건·월세 한도·청년 월세·청년 퇴직연금 공제율·신용카드 추가공제·주택임차차입금 대상).
+   계산기는 YEAR_END_TAX_YEAR(2026 귀속)로 계산하므로 2026년 값으로 계산하고, 바뀌는 값은 안내 문구와 다른 도구(전월세 비교)가 쓴다. */
 
 import { progressiveTax, earnedIncomeDeduction, earnedTaxCredit, LOCAL_INCOME_TAX_RATIO } from './krIncomeTax'
 import { INSURANCE_RATES, clampPensionBase, pensionBaseAt } from './krInsuranceRates'
@@ -8,10 +12,28 @@ import { INSURANCE_RATES, clampPensionBase, pensionBaseAt } from './krInsuranceR
 /** 시뮬레이터가 계산하는 귀속연도(과세기간). 연도에 따라 바뀌는 규칙은 아래 표에서 이 키로 조회한다. */
 export const YEAR_END_TAX_YEAR = 2026
 
+/** fromYear 오름차순 표에서 year에 적용되는 행 — year 이전(같은 해 포함)에 시작한 마지막 행, 표보다 앞이면 첫 행 */
+function byFromYear<T extends { fromYear: number }>(rows: readonly T[], year: number): T {
+  let pick = rows[0]
+  for (const r of rows) if (r.fromYear <= year) pick = r
+  return pick
+}
+
 export const PERSONAL_DEDUCTION = 1_500_000 // 기본공제 1인당 150만
-/** 기본공제대상 배우자·부양가족의 소득요건 — 해당 과세기간 소득금액 합계액 100만원 이하
- *  (총급여 500만원 이하 근로소득만 있으면 포함). 소득세법 §50①2·3호, 기준일 2026-12 */
-export const DEPENDENT_INCOME_LIMIT = 1_000_000
+/** 기본공제대상 배우자·부양가족의 소득요건 — 해당 과세기간 소득금액 합계액 incomeLimit 이하
+ *  (근로소득만 있으면 총급여 wageOnlyGrossLimit 이하). 소득세법 §50①2·3호.
+ *  2026년 세법 개정(상세본 27쪽): 2027.1.1 이후 개시하는 과세기간분부터 100만 → 300만, 총급여 500만 → 750만. 귀속연도 키. 기준일 2026-12 */
+export interface DependentIncomeRule { fromYear: number; incomeLimit: number; wageOnlyGrossLimit: number }
+export const DEPENDENT_INCOME_RULES: readonly DependentIncomeRule[] = [
+  { fromYear: 0, incomeLimit: 1_000_000, wageOnlyGrossLimit: 5_000_000 },
+  { fromYear: 2027, incomeLimit: 3_000_000, wageOnlyGrossLimit: 7_500_000 },
+]
+/** 귀속연도(과세기간)의 부양가족 소득요건 */
+export function dependentIncomeRuleFor(taxYear: number = YEAR_END_TAX_YEAR): DependentIncomeRule {
+  return byFromYear(DEPENDENT_INCOME_RULES, taxYear)
+}
+/** 이 시뮬레이터 귀속연도의 소득금액 요건 */
+export const DEPENDENT_INCOME_LIMIT = dependentIncomeRuleFor().incomeLimit
 export const ELDERLY_ADD = 1_000_000 // 경로우대(70세↑) 1인 100만
 /** 경로우대 추가공제 나이 — 70세 이상(소득세법 §51①1호), 기준일 2026-12 */
 export const ELDERLY_AGE = 70
@@ -35,6 +57,11 @@ export const CARD_CHILD_ADD_MAX_KIDS = 2
 export const CARD_EXTRA_LIMIT_LOW = 3_000_000 // 총급여 7천만 이하 (전통시장+대중교통+문화체육)
 export const CARD_EXTRA_LIMIT_HIGH = 2_000_000 // 총급여 7천만 초과 (전통시장+대중교통)
 export const CARD_LOW_GROSS_CUT = 70_000_000 // 기본·추가한도의 총급여 경계 (이하 = 저소득 한도)
+/** 신용카드 등 소득공제 개정 — 조특법 §126의2(2027.1.1 이후 개시하는 과세기간분, 상세본 132쪽. 국회 수정 없음).
+ *  ① 대중교통 사용분 40% 추가공제 종료 — 결제수단 공제율(신용 15%·체크/현금 30%)로 공제, 추가공제에서도 빠짐(재정지출 전환)
+ *  ② 문화체육 사용분 30%의 총급여 7천만 이하 요건 삭제
+ *  ③ 기본한도 초과분 추가공제 한도(전통시장·문화체육분) 300만 → 200만, 총급여 7천만 초과 200만 → 100만. 기본한도·자녀 가산은 그대로 */
+export const CARD_REFORM = { fromYear: 2027, extraLimitLow: 2_000_000, extraLimitHigh: 1_000_000 } as const
 export const PENSION_SAVINGS_LIMIT = 6_000_000 // 연금저축 한도
 export const PENSION_TOTAL_LIMIT = 9_000_000 // 연금저축+IRP 합산 한도
 export const STANDARD_TAX_CREDIT = 130_000 // 표준세액공제
@@ -57,13 +84,34 @@ export const EDUCATION_RATE = 0.15
 export const DONATION_RATE_LOW = 0.15 // 기부금 1천만↓
 export const DONATION_RATE_HIGH = 0.3 // 1천만 초과분
 export const DONATION_THRESHOLD = 10_000_000
-export const RENT_LIMIT = 10_000_000 // 월세 대상 한도
+/** 월세 세액공제 공제대상 월세 한도 — 조특법 §95의2①. 지급연도 키.
+ *  2026년 세법 개정: 2027.1.1 이후 지급하는 월세분부터 연 1,000만 → 1,400만
+ *  (정부안 1,200만을 국회 재정경제기획위원회가 2026.11.30 1,400만으로 수정). 성실사업자 등(§122의3)도 같다 */
+export const RENT_LIMITS: readonly { fromYear: number; amount: number }[] = [
+  { fromYear: 0, amount: 10_000_000 },
+  { fromYear: 2027, amount: 14_000_000 },
+]
+/** 지급연도의 공제대상 월세 한도 */
+export function rentLimitFor(payYear: number = YEAR_END_TAX_YEAR): number {
+  return byFromYear(RENT_LIMITS, payYear).amount
+}
+export const RENT_LIMIT = rentLimitFor() // 이 시뮬레이터 귀속연도에 낸 월세의 한도
 export const RENT_RATE_LOW = 0.17 // 총급여 5,500만↓
 export const RENT_RATE_HIGH = 0.15 // 5,500만~8,000만
 export const RENT_GROSS_CAP = 80_000_000 // 월세 세액공제 총급여 상한
+/** 청년 월세 세액공제율 — 조특법 §95의2① 개정(상세본 26쪽, 2027.1.1~2029.12.31 지급하는 월세분):
+ *  15~34세 청년은 총급여 8,000만 이하면 총급여와 관계없이 17%. 대상(무주택 근로자·총급여 상한)은 그대로 */
+export const RENT_YOUTH_CREDIT = { fromYear: 2027, untilYear: 2029, minAge: 15, maxAge: 34, rate: 0.17 } as const
 export const PENSION_CREDIT_GROSS_CUT = 55_000_000 // 연금/월세 고율 적용 총급여 경계
 export const PENSION_CREDIT_RATE_HIGH = 0.15 // 총급여 5,500만↓ 연금계좌 세액공제율
 export const PENSION_CREDIT_RATE_LOW = 0.12 // 총급여 5,500만↑
+/** 청년 퇴직연금 납입 세액공제율 — 소득세법 §59의3① 개정(상세본 38쪽, 2027.1.1 이후 납입분):
+ *  15~34세가 퇴직연금계좌(IRP 등)에 낸 돈은 총급여와 관계없이 15%. 연금저축 납입분은 그대로(위 경계로 15%·12%) */
+export const IRP_YOUTH_CREDIT = { fromYear: 2027, minAge: 15, maxAge: 34, rate: 0.15 } as const
+/** 주택임차차입금 원리금상환액 소득공제 — 소득세법 §52④: 상환액의 40%, 연 400만 한도(주택청약종합저축 공제와 합산).
+ *  2026년 세법 개정(상세본 41쪽, 2027.1.1 이후 상환분): 대상에 세대주의 배우자인 근로자 추가(세대주와 다른 시·군·구에 살고
+ *  배우자와 같이 사는 직계존비속 등이 무주택일 때) — 한도는 세대주와 합해 400만 */
+export const HOUSING_RENT_LOAN = { rate: 0.4, limit: 4_000_000, spouseFromYear: 2027 } as const
 export const LOCAL_TAX_RATE = LOCAL_INCOME_TAX_RATIO // 지방소득세 10% — lib/krIncomeTax 단일 소스(지방세법 §103의13)
 
 /** 연금계좌 세액공제율 — 총급여 5,500만원 이하 15%, 초과 12% (소득세법 §59의3①). calcYearEnd·계산기 절세 팁 공용 */
@@ -72,10 +120,14 @@ export function pensionAccountCreditRate(gross: number): number {
 }
 
 /** 월세 세액공제율 — 총급여 5,500만원 이하 17%, 8,000만원 이하 15%, 그 위는 대상 아님(0) (조세특례제한법 §95의2①).
+ *  청년(youth)이 RENT_YOUTH_CREDIT 기간에 낸 월세는 8,000만원 이하면 17%. payYear는 월세를 낸 해(기본 = 이 시뮬레이터 귀속연도).
  *  무주택 세대주 요건은 calcYearEnd가 따로 본다 */
-export function rentCreditRate(gross: number): number {
+export function rentCreditRate(gross: number, o: { payYear?: number; youth?: boolean } = {}): number {
   if (!(gross <= RENT_GROSS_CAP)) return 0
-  return gross <= PENSION_CREDIT_GROSS_CUT ? RENT_RATE_LOW : RENT_RATE_HIGH
+  if (gross <= PENSION_CREDIT_GROSS_CUT) return RENT_RATE_LOW
+  const y = o.payYear ?? YEAR_END_TAX_YEAR
+  const youth = !!o.youth && y >= RENT_YOUTH_CREDIT.fromYear && y <= RENT_YOUTH_CREDIT.untilYear
+  return youth ? RENT_YOUTH_CREDIT.rate : RENT_RATE_HIGH
 }
 
 /* 자녀세액공제 대상 나이 — 소득세법 §59의2① (개정 2026.4.21 법률 제21548호: '8세 이상' → '13세 이상').

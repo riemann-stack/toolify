@@ -27,6 +27,7 @@
                                   → 계산에는 넣지 않고 화면·가이드에서 안내 (고시 금액은 기준일 현재 원문 미확인)
                                 · 건강보험: 예외 단서 없음
    · 소득세법 §129①3호         원천징수 대상 사업소득 3% + 지방소득세(소득세의 10%, 지방세법 §103의13) = 3.3%
+                                → 2027.1.1 지급분부터 2% + 0.2% = 2.2% (2026년 세법 개정, 세율은 lib/krIncomeTax 지급일 기준)
                                 소액부징수(§86 1호, 1천원 미만)는 2024.7.1 지급분부터 계속·반복적 인적용역 사업소득에 적용 안 됨
                                 (시행령 §149의3, 법률 부칙 §6) → 소액이어도 3.3%를 뗀다
    · 국민연금 근로자 요율       연도별 법정 요율은 lib/krInsuranceRates.ts pensionTotalRateFor() (국민연금법 부칙 <법률 제20903호> §4①)
@@ -37,6 +38,7 @@
 
 import { INSURANCE_RATES, WORK_HOURS_WEEK, type RateSet } from './krInsuranceRates'
 import { DAILY_WORK_HOURS, LEAVE_MIN_WEEKLY_HOURS, LEAVE_MIN_WORKERS } from './krLabor'
+import { humanServiceWithholdingRateAt } from './krIncomeTax'
 
 /** 이 파일의 법령 점검 시점 (UpdatedMeta date) */
 export const HOURLY_PAY_REVIEWED = '2026년 9월'
@@ -104,8 +106,9 @@ export const INSURANCE_MIN_MONTHLY_HOURS = 60
 /** 보험료 끝수 — 10원 미만 버림 (이 사이트 연봉·4대보험 계산기와 같은 방식) */
 export const PREMIUM_ROUNDING_UNIT = 10
 
-/** 소득세법 §129①3호 — 원천징수 대상 사업소득(인적용역) 원천징수세율 */
-export const BUSINESS_WITHHOLDING_RATE = 0.03
+/** 소득세법 §129①3호 — 원천징수 대상 사업소득(인적용역) 원천징수세율, 그해 지급분 기준.
+ *  단일 소스는 lib/krIncomeTax humanServiceWithholdingRateAt — 2026년까지 3%, 2027.1.1 지급분부터 2% */
+export const businessWithholdingRateFor = (year: number): number => humanServiceWithholdingRateAt(year)
 /** 소득세법 §86 1호 개정(2023.12.31) + 시행령 §149의3 — 계속·반복적 인적용역 사업소득은 이 날짜 이후 지급분부터
  *  소액부징수(원천징수세액 1천원 미만 면제, lib/krFinancialIncomeTax SMALL_TAX_EXEMPT_LIMIT) 대상이 아니다(법 부칙 §6).
  *  → 3.3% 계산에는 소액부징수를 적용하지 않는다 */

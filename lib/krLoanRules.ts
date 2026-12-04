@@ -120,6 +120,29 @@ export const STRESS_DSR_PHASES: readonly { readonly phase: 1 | 2 | 3; readonly r
  *  매매계약·계약금 납부가 증명되면 기한 뒤에도 2단계를 적용한다(경과규정). 다시 연장·종료되면 이 값만 고친다. */
 export const STRESS_LOCAL_MORTGAGE_DEFERRAL = { until: '2026-12-31', announced: '2026-06-18' } as const
 
+/** 혼합형·주기형 주담대의 스트레스 금리 적용비율 — 만기에서 고정금리 기간(혼합형)·금리변동주기(주기형)가 차지하는 비중 구간별.
+ *  금융위원회 공고 제2026-362호(2026.6.18, 「3단계 스트레스 DSR 제도」 행정지도 변경 시행 예고, 2026.7.1 시행)의 표:
+ *    3단계 — 혼합형 80%·60%·40%, 주기형 40%·30%·20% (비중 30% 미만 · 30~50% · 50~70%), 70% 이상은 미적용
+ *    2단계(표의 괄호) — 혼합형 60%·40%·20%, 주기형 30%·20%·10%. 1단계도 같은 비율이다(「스트레스 DSR 도입방안」 2023.12.27 —
+ *      만기 30년이면 고정기간·주기 5~9년 60%/30%, 9~15년 40%/20%, 15~21년 20%/10%)
+ *  고정기간·주기가 5년(STRESS_FIXED_MIN_YEARS) 미만이면 변동형과 같이 100%. 변동형은 100%, 만기 내내 고정금리면 미적용.
+ *  수도권·규제지역 밖 주담대는 기한(STRESS_LOCAL_MORTGAGE_DEFERRAL)까지 2단계 비율을 쓴다. */
+export const STRESS_FIXED_SHARE_BOUNDS = [0.3, 0.5, 0.7] as const
+export const STRESS_FIXED_MIN_YEARS = 5
+export type StressRateTypeKey = 'mixed' | 'periodic'
+export const STRESS_RATE_TYPE_RATIOS: { readonly [phase in 1 | 2 | 3]: { readonly [k in StressRateTypeKey]: readonly [number, number, number] } } = {
+  1: { mixed: [0.6, 0.4, 0.2], periodic: [0.3, 0.2, 0.1] },
+  2: { mixed: [0.6, 0.4, 0.2], periodic: [0.3, 0.2, 0.1] },
+  3: { mixed: [0.8, 0.6, 0.4], periodic: [0.4, 0.3, 0.2] },
+}
+
+/** 혼합·주기형 적용비율 — fixedYears: 고정금리 기간·금리변동주기(년), termYears: 대출 만기(년) */
+export function stressRateTypeRatio(type: StressRateTypeKey, phase: 1 | 2 | 3, fixedYears: number, termYears: number): number {
+  if (!(fixedYears >= STRESS_FIXED_MIN_YEARS) || !(termYears > 0)) return 1
+  const tier = STRESS_FIXED_SHARE_BOUNDS.findIndex(b => fixedYears / termYears < b)
+  return tier < 0 ? 0 : STRESS_RATE_TYPE_RATIOS[phase][type][tier]
+}
+
 /** 신용대출 스트레스 금리 — 신용대출 잔액이 이 금액을 넘을 때만 부과 (만원). 2단계(2024.9.1)부터, 3단계도 같음 */
 export const CREDIT_LOAN_STRESS_OVER_MAN = 10_000
 

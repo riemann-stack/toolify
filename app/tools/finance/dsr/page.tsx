@@ -7,7 +7,7 @@ import { GuideDivider } from '@/components/ToolSection'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import {
-  calcDsr, principalFromAnnual, appliedStressRate, fmtManwon, pctText, dotDay, untilText, type RateType,
+  calcDsr, principalFromAnnual, appliedStressRate, rateTypeFactor, fmtManwon, pctText, dotDay, untilText, type RateType,
   STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
 } from './dsrUtils'
 import {
@@ -16,6 +16,7 @@ import {
   CREDIT_LOAN_STRESS_OVER_MAN, DSR_BORROWER_TOTAL_LOAN_OVER_MAN, DSR_EXEMPT_SMALL_LOAN_MAN, MORTGAGE_MAX_YEARS_REGULATED,
   DSR_DEBT_TERM_YEARS as TERM, DSR_CREDIT_AMORTIZING_MIN_SHARE, DSR_OFFICETEL_GRACE_MAX_YEARS,
   STRESS_LOCAL_MORTGAGE_DEFERRAL as LOCAL_DEFERRAL,
+  STRESS_RATE_TYPE_RATIOS, STRESS_FIXED_SHARE_BOUNDS, STRESS_FIXED_MIN_YEARS,
 } from '@/lib/krLoanRules'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
@@ -39,7 +40,7 @@ const card: React.CSSProperties = { background: 'var(--bg2)', border: '1px solid
 const approx = (man: number) => `약 ${fmtManwon(Math.round(man / 100) * 100)}`
 const num = (man: number) => Math.round(man).toLocaleString('ko-KR')
 /** 계산기 기본값(3단계·변동형)의 스트레스 가산(%p) = 기준 스트레스 금리 × 단계율 × 유형율(변동형 전액) */
-const DEFAULT_VARIABLE_ADD = appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, 'variable')
+const DEFAULT_VARIABLE_ADD = appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE, 'variable')
 /** 지방(수도권 외) 주담대 유예 — 2단계 적용률, 기한은 lib STRESS_LOCAL_MORTGAGE_DEFERRAL */
 const PHASE2 = STRESS_PHASES.find(p => p.id === 2)!
 /** 본문 예시: 연소득 6,000만 · 기존 대출 연 300만 · 집값 5억 · 4.5% · 30년 · 변동형 · 계산기 기본 규제값(DSR_DEFAULTS · 3단계) */
@@ -48,7 +49,7 @@ const EX = calcDsr({
   annualIncome: 6_000, existingAnnual: 300, homePrice: 50_000, loanAmount: 30_000, ratePct: EX_RATE, years: 30,
   method: 'equal', rateType: 'variable',
   dsrLimitPct: DSR_DEFAULTS.dsrLimitPct, ltvLimitPct: DSR_DEFAULTS.ltvLimitPct, baseStressPct: DSR_DEFAULTS.baseStressPct,
-  phaseRatio: CURRENT_PHASE.ratio,
+  phase: CURRENT_PHASE,
 })
 /** 스트레스 가산으로 줄어드는 한도 비율 — 변동형 3단계(+1.5%p), 명목 4.0%·30년 */
 const STRESS_CUT_PCT = (1 - principalFromAnnual(100, 4.0 + DEFAULT_VARIABLE_ADD, 30, 'equal') / principalFromAnnual(100, 4.0, 30, 'equal')) * 100
@@ -58,11 +59,11 @@ const MATRIX_YEARS = 40
 const MATRIX_INCOMES = [4_000, 6_000, 8_000]
 const MATRIX_TYPES: { t: RateType; label: string }[] = [
   { t: 'variable', label: '변동형 — 가산 전액' },
-  { t: 'mixed', label: '혼합형 — 대표 60%' },
-  { t: 'periodic', label: '주기형 — 대표 30%' },
+  { t: 'mixed', label: `혼합형 — ${pctText(rateTypeFactor('mixed', CURRENT_PHASE.id))}` },
+  { t: 'periodic', label: `주기형 — ${pctText(rateTypeFactor('periodic', CURRENT_PHASE.id))}` },
 ]
 const MATRIX = MATRIX_TYPES.map(({ t, label }) => {
-  const rate = MATRIX_RATE + appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE.ratio, t)
+  const rate = MATRIX_RATE + appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE, t)
   return { label, rate, cells: MATRIX_INCOMES.map((inc) => principalFromAnnual(inc * DSR_LIMIT_RATIO, rate, MATRIX_YEARS, 'equal')) }
 })
 /** 단계표 — 적용률은 lib, 변동형 가산 = 기준 스트레스 금리 하한 × 적용률(각 단계 시행 당시 기준 금리가 하한), 시행 시기·범위는 이력 */
@@ -72,6 +73,23 @@ const PHASE_SCOPE: Record<1 | 2 | 3, string> = {
   3: '2025.7.1 — 전 업권 사실상 모든 가계대출',
 }
 const PHASE_ROWS = STRESS_PHASES.map(p => [`${p.id}단계`, pctText(p.ratio), `+${(STRESS_RATE_FLOOR * p.ratio).toFixed(2)}%p`, PHASE_SCOPE[p.id]])
+/** 혼합·주기형 적용비율 표 — lib STRESS_RATE_TYPE_RATIOS(금융위원회 공고 제2026-362호 표). 열: 고정기간(주기) 5년 미만 · 만기 대비 비중 구간 · 70% 이상 */
+const PHASE2_ID = 2 as const
+const pct0 = (r: number) => `${Math.round(r * 100)}%`
+const SHARE_HEADS = [
+  `${STRESS_FIXED_MIN_YEARS}년 미만`,
+  `${pct0(STRESS_FIXED_SHARE_BOUNDS[0])} 미만`,
+  `${pct0(STRESS_FIXED_SHARE_BOUNDS[0])}~${pct0(STRESS_FIXED_SHARE_BOUNDS[1])}`,
+  `${pct0(STRESS_FIXED_SHARE_BOUNDS[1])}~${pct0(STRESS_FIXED_SHARE_BOUNDS[2])}`,
+  `${pct0(STRESS_FIXED_SHARE_BOUNDS[2])} 이상`,
+]
+/** 만기 30년일 때 각 구간의 고정기간(년) — 비중 경계 × 30년 */
+const SHARE_YEARS_30 = [0, ...STRESS_FIXED_SHARE_BOUNDS].map(b => Math.round(b * 30))
+const TYPE_RATIO_ROWS = (['mixed', 'periodic'] as const).flatMap(t => ([CURRENT_PHASE.id, PHASE2_ID] as const).map(ph => ({
+  label: `${t === 'mixed' ? '혼합형' : '주기형'} · ${ph === CURRENT_PHASE.id ? `${ph}단계` : '1·2단계'}`,
+  cells: ['100%', ...STRESS_RATE_TYPE_RATIOS[ph][t].map(pctText), '미적용'],
+})))
+
 /** 마이너스통장 예시(〈표 3〉 주1 + 신용대출 분할상환 외) — 한도 5,000만을 한 푼도 안 써도 한도 ÷ 산정만기가 연 원금,
     연소득 6,000만의 DSR 한도 상환여력 중 그 비중 */
 const MINUS_LIMIT = 5_000
@@ -116,10 +134,12 @@ export default function DsrPage() {
       <p className="tp-lead">
         연소득·기존 대출·집값·금리를 <strong style={{ color: 'var(--text)' }}>한 번만 입력</strong>하면 DSR·LTV·스트레스 DSR을 동시에 계산하고,
         세 기준 중 가장 빡빡한 쪽으로 <strong style={{ color: 'var(--text)' }}>예상 최대 대출 한도</strong>를 알려드려요.
-        <br /><span style={{ fontSize: '13px' }}>※ 혼합·주기형의 스트레스 적용률은 고정기간 비중에 따라 달라져 본 계산기는 <strong style={{ color: 'var(--text)' }}>대표값(60%/30%)</strong>을 씁니다. 수도권·규제지역 주담대는 기준 스트레스 금리가 {STRESS_RATE_REGULATED.toFixed(1)}%p로 다르니 [규제 기준값 수정]에서 직접 바꿔 보세요.</span>
+        <br /><span style={{ fontSize: '13px' }}>※ 혼합·주기형은 고정기간(금리변동주기)이 만기의 {pct0(STRESS_FIXED_SHARE_BOUNDS[0])} 미만인 보통 상품 기준 <strong style={{ color: 'var(--text)' }}>3단계 {pctText(rateTypeFactor('mixed', CURRENT_PHASE.id))}/{pctText(rateTypeFactor('periodic', CURRENT_PHASE.id))}</strong>(1·2단계 {pctText(rateTypeFactor('mixed', PHASE2_ID))}/{pctText(rateTypeFactor('periodic', PHASE2_ID))})를 적용합니다. 수도권·규제지역 주담대는 기준 스트레스 금리가 {STRESS_RATE_REGULATED.toFixed(1)}%p로 다르니 [규제 기준값 수정]에서 직접 바꿔 보세요.</span>
       </p>
 
-      <UpdatedMeta date="2026년 7월" basis="스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)" sources={[
+      <UpdatedMeta date="2026년 12월" basis="스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 혼합·주기형 적용비율은 금융위원회 공고 제2026-362호 표 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)" sources={[
+        { label: '금융위원회 공고 제2026-362호 — 3단계 스트레스 DSR 행정지도 변경시행 예고(금리 유형별 적용비율 표)', href: 'https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&postNo=5349&stNo=11' },
+        { label: '금융위원회 — 스트레스 DSR 도입방안 보도자료(2023.12.27, 혼합·주기형 비율 예시)', href: 'https://www.fsc.go.kr/po010101/81343' },
         { label: '금융위원회 — 3단계 스트레스 DSR 시행방안(2025.5)', href: 'https://www.fsc.go.kr/no010101/84617' },
         { label: '금융위원회 — 가계부채 관리 강화 방안(2025.6.27)', href: 'https://www.fsc.go.kr/no010101/84824' },
         { label: '금융위원회 — 대출수요 관리 방안(2025.10.15)', href: 'https://www.fsc.go.kr/po010101/85432' },
@@ -213,8 +233,37 @@ export default function DsrPage() {
           <p className="g-note">
             ※ 가산치는 각 단계 시행 당시 실제 적용된 변동형 기준 확정 수치입니다(금융위 보도자료).
             신용대출은 <strong style={{ color: 'var(--text)' }}>잔액이 {fmtManwon(CREDIT_LOAN_STRESS_OVER_MAN)}을 초과하는 경우에만</strong> 스트레스 금리가 부과되며, 가산금리는 한도 산정에만 쓰이고 실제 대출금리에는 붙지 않습니다.
-            혼합형·주기형의 적용비율은 만기 중 고정(금리변동주기) 기간 비중에 따라 달라져(예: 만기 30년·고정 5~9년 혼합형은 100%가 아닌 80%) 본 계산기는 대표값 60%/30%를 기본값으로 씁니다 —
-            [규제 기준값 수정]에서 직접 바꿔 시뮬레이션할 수 있습니다.
+            혼합형·주기형의 적용비율은 만기에서 고정금리 기간(금리변동주기)이 차지하는 비중에 따라 달라지고, 3단계에서 한 번 더 올랐습니다(아래 표).
+            본 계산기는 가장 흔한 상품 — 고정기간·주기 {STRESS_FIXED_MIN_YEARS}년 이상이면서 만기의 {pct0(STRESS_FIXED_SHARE_BOUNDS[0])} 미만(만기 30년이면 {SHARE_YEARS_30[0] + STRESS_FIXED_MIN_YEARS}~{SHARE_YEARS_30[1]}년) — 의 비율을 씁니다.
+            고정기간이 만기의 {pct0(STRESS_FIXED_SHARE_BOUNDS[0])} 이상이면 표처럼 비율이 더 낮아 실제 한도가 계산 결과보다 조금 더 나옵니다.
+          </p>
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 520 }}>
+              <caption style={{ captionSide: 'top', textAlign: 'left', padding: '0 0 8px', color: 'var(--muted)', fontSize: 13 }}>
+                혼합·주기형 스트레스 금리 적용비율 — 만기 대비 고정기간(금리변동주기) 비중별 (변동형 = 100%)
+              </caption>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  {['구분', ...SHARE_HEADS].map((hh, i) => (
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13 }}>{hh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {TYPE_RATIO_ROWS.map((row, i) => (
+                  <tr key={row.label} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                    <th scope="row" style={{ padding: '10px 12px', color: 'var(--accent-ink)', fontWeight: 700, textAlign: 'left', whiteSpace: 'nowrap' }}>{row.label}</th>
+                    {row.cells.map((c, j) => (
+                      <td key={j} style={{ padding: '10px 12px', color: j === 1 ? 'var(--text)' : 'var(--muted)', fontWeight: j === 1 ? 700 : 500, fontVariantNumeric: 'tabular-nums' }}>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-note">
+            ※ 금융위원회 공고 제2026-362호(3단계 스트레스 DSR 행정지도 변경)의 표입니다. 만기 30년이면 비중 구간은 고정기간 {SHARE_YEARS_30[0] + STRESS_FIXED_MIN_YEARS}~{SHARE_YEARS_30[1]}년 · {SHARE_YEARS_30[1]}~{SHARE_YEARS_30[2]}년 · {SHARE_YEARS_30[2]}~{SHARE_YEARS_30[3]}년 · {SHARE_YEARS_30[3]}년 이상에 해당합니다(2023.12.27 도입방안 예시).
+            수도권·규제지역 밖 주담대는 {untilText(LOCAL_DEFERRAL.until)}까지 1·2단계 줄의 비율을 씁니다.
           </p>
         </section>
 

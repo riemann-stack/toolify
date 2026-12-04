@@ -18,7 +18,7 @@ import { todayStr } from '@/lib/date'
 import {
   HOURLY_PAY_REVIEWED, WEEKLY_HOLIDAY_MIN_HOURS, PREMIUM_MIN_WORKERS, WEEK_LEGAL_HOURS, DAY_LEGAL_HOURS,
   PREMIUM_RATES, HOLIDAY_SPLIT_HOURS, NIGHT_WINDOW, OVERTIME_WEEKLY_LIMIT, BREAK_RULES, WEEKS_PER_MONTH,
-  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, MONTHLY60_MIN_WEEKLY_HOURS, BUSINESS_WITHHOLDING_RATE,
+  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, MONTHLY60_MIN_WEEKLY_HOURS, businessWithholdingRateFor,
   PROBATION_MIN_WAGE, BREAK_WAIVER_4H, EI_INCOME_BASIS, UNEMP_LONG_TERM_MONTHS, PENSION_SHORT_HOUR_EXCEPTIONS,
   BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE, pensionExceptionLabel, payMultiplier, insuranceRatesFor, tidy,
 } from '@/lib/krHourlyPay'
@@ -28,16 +28,24 @@ import {
 } from './hourlyPayUtils'
 
 const [Y0, Y1] = PAY_YEARS
+/* 사업소득(인적용역) 원천징수 — 지급 연도 세율(lib/krIncomeTax: 2026년 3%, 2027.1.1 지급분부터 2%) + 지방소득세 그 10% */
+const BIZ0 = businessWithholdingRateFor(Y0)
+const BIZ1 = businessWithholdingRateFor(Y1)
+const BIZ_PCT = pct(BIZ0 * (1 + LOCAL_INCOME_TAX_RATIO))          // 3.3%
+const BIZ_TAX_PCT = pct(BIZ0)                                      // 3%
+const BIZ_LOCAL_PCT = pct(BIZ0 * LOCAL_INCOME_TAX_RATIO)           // 0.3%
+const BIZ_PCT_Y1 = pct(BIZ1 * (1 + LOCAL_INCOME_TAX_RATIO))       // 2.2% (2027년 지급분)
+const BIZ_CHANGES = BIZ1 !== BIZ0
 
 export const metadata = buildMetadata({
   path: '/tools/finance/hourly-pay',
   title: `알바 급여·주휴수당 계산기 ${Y0}·${Y1} — 시급 월급 환산·야간·휴일수당`,
   description:
-    `시급과 근무시간만 넣으면 주휴수당(주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간 이상·개근), 주급, 월 예상 급여(주급 × 365÷7÷12), ${PREMIUM_MIN_WORKERS}인 이상 연장·야간·휴일 가산수당, ${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))}·4대보험 공제 후 실수령까지. ${Y0}년 ${minHourlyWageFor(Y0).toLocaleString('ko-KR')}원·${Y1}년 ${minHourlyWageFor(Y1).toLocaleString('ko-KR')}원 최저시급 기준.`,
+    `시급과 근무시간만 넣으면 주휴수당(주 ${WEEKLY_HOLIDAY_MIN_HOURS}시간 이상·개근), 주급, 월 예상 급여(주급 × 365÷7÷12), ${PREMIUM_MIN_WORKERS}인 이상 연장·야간·휴일 가산수당, ${BIZ_PCT}${BIZ_CHANGES ? `(${Y1}년 ${BIZ_PCT_Y1})` : ''}·4대보험 공제 후 실수령까지. ${Y0}년 ${minHourlyWageFor(Y0).toLocaleString('ko-KR')}원·${Y1}년 ${minHourlyWageFor(Y1).toLocaleString('ko-KR')}원 최저시급 기준.`,
   keywords: [
     '주휴수당 계산기', '알바 급여 계산기', '알바 월급 계산', '시급 계산기', `${Y1} 최저시급`, `${Y0} 최저시급`,
     '주휴수당 조건', `주휴수당 ${WEEKLY_HOLIDAY_MIN_HOURS}시간`, '야간수당 계산', '휴일수당 계산', `${PREMIUM_MIN_WORKERS}인 미만 가산수당`,
-    `알바 ${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))}`, '알바 4대보험', '월 환산 209시간', '휴게시간 4시간 30분',
+    `알바 ${BIZ_PCT}`, ...(BIZ_CHANGES ? [`알바 ${BIZ_PCT_Y1}`] : []), '알바 4대보험', '월 환산 209시간', '휴게시간 4시간 30분',
   ],
 })
 
@@ -84,9 +92,6 @@ const RY1 = insuranceRatesFor(Y1)
 const LTC_PCT = Math.round((R0.ltc.rateOfSalary / R0.health.total) * 1e4) / 100
 const BREAK_8 = BREAK_RULES.find(b => b.minWorkHours === DAY_LEGAL_HOURS) ?? BREAK_RULES[0]
 const BREAK_4 = BREAK_RULES[BREAK_RULES.length - 1]
-const BIZ_PCT = pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))          // 3.3%
-const BIZ_TAX_PCT = pct(BUSINESS_WITHHOLDING_RATE)                                      // 3%
-const BIZ_LOCAL_PCT = pct(BUSINESS_WITHHOLDING_RATE * LOCAL_INCOME_TAX_RATIO)           // 0.3%
 const LOCAL_RATIO_PCT = pct(LOCAL_INCOME_TAX_RATIO)                                     // 10%
 const FOUR_WEEK_SHORT_PCT = Math.round((1 - 4 / WEEKS_PER_MONTH) * 100)                 // '× 4주'의 과소 비율(약 8%)
 const FOUR_WEEK_SHORT_DAYS = hrs((WEEKS_PER_MONTH - 4) * 7)                             // 한 달에 빠지는 일수(약 2.4일)
@@ -118,9 +123,9 @@ const T3 = [
 
 /* 표 4 — 공제 방식 비교 (주 20시간 · 주 40시간) */
 const T4 = [
-  { label: `주 ${hrs(EX.scheduled)}시간 · ${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))}`, r: EX20B },
+  { label: `주 ${hrs(EX.scheduled)}시간 · ${BIZ_PCT}`, r: EX20B },
   { label: `주 ${hrs(EX.scheduled)}시간 · 4대보험`, r: EX20I },
-  { label: `주 ${hrs(EX40.scheduled)}시간 · ${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))}`, r: EX40B },
+  { label: `주 ${hrs(EX40.scheduled)}시간 · ${BIZ_PCT}`, r: EX40B },
   { label: `주 ${hrs(EX40.scheduled)}시간 · 4대보험`, r: EX40I },
 ]
 
@@ -386,6 +391,7 @@ export default function HourlyPayPage() {
           <h2 className="g-h2">공제 — {BIZ_PCT}와 4대보험, 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 기준</h2>
           <p className="g-p">
             <strong>{BIZ_PCT}</strong>는 사업소득 원천징수세율 {BIZ_TAX_PCT}(<A href={LAW.it129}>소득세법 §129①3호</A>)에 그 {LOCAL_RATIO_PCT}인 지방소득세를 더한 것입니다. 계산기는 소득세와 지방소득세를 각각 10원 미만 버림으로 계산합니다. {Y0}년 최저시급 주 {hrs(EX.scheduled)}시간이면 월 {won(EX.monthlyGross)}원에서 사업소득세 {won(ded(EX20B, 'incomeTax'))}원, 지방소득세 {won(ded(EX20B, 'localTax'))}원을 떼고 {won(EX20B.monthlyNet)}원을 받습니다.
+            {BIZ_CHANGES && <>{' '}{Y1}년 1월 1일 지급분부터는 원천징수세율이 {pct(BIZ1)}로 내려(2026년 세법 개정) 지방소득세를 더해 <strong>{BIZ_PCT_Y1}</strong>를 뗍니다 — 계산기에서 {Y1}년을 고르면 {BIZ_PCT_Y1}로 계산합니다.</>}
             {' '}원천징수세액이 {SMALL_TAX}원 미만이면 떼지 않는 소액부징수(<A href={LAW.it86}>소득세법 §86 1호</A>)는 {korDate(BIZ_SMALL_TAX_EXEMPT_REMOVED_SINCE)} 지급분부터 인적용역을 계속·반복적으로 제공하고 받는 사업소득에는 적용되지 않아(<A href={LAW.itd149}>시행령 §149의3</A>), 알바비가 적어도 {BIZ_PCT}는 그대로 뗍니다. 계산기도 금액과 관계없이 {BIZ_PCT}를 적용합니다.
             {' '}{BIZ_PCT}로 처리된 소득은 다음 해 5월 종합소득세 신고로 정산하며, 소득·경비에 따라 일부를 돌려받거나 더 낼 수 있습니다.
           </p>
@@ -499,7 +505,7 @@ export default function HourlyPayPage() {
           { href: '/tools/finance/annual-leave', desc: '주 15시간 이상이면 연차도 — 발생 일수와 수당' },
           { href: '/tools/finance/severance', desc: '1년 이상·주 15시간 이상 근무했다면 퇴직금' },
           { href: '/tools/finance/unemployment-benefit', desc: '고용보험 가입 알바의 실업급여 예상액' },
-          { href: '/tools/finance/freelance-tax', desc: '3.3% 떼인 소득의 5월 종합소득세 정산' },
+          { href: '/tools/finance/freelance-tax', desc: `${BIZ_PCT} 떼인 소득의 5월 종합소득세 정산` },
         ]} />
       </div>
     </ToolPage>

@@ -1,10 +1,13 @@
 /* ──────────────────────────────────────────────────────
    rent-jeonse/rentJeonseUtils.ts
-   2026년 월세 vs 전세 vs 반전세 비교
+   월세 vs 전세 vs 반전세 비교
+   월세 세액공제·전세대출 소득공제의 한도·공제율은 lib/krYearEndTax 단일 소스(월세는 지급연도 키 —
+   2026년 세법 개정으로 2027.1.1 이후 낸 월세부터 한도·청년 공제율이 바뀐다). 기준일 2026-12
    ────────────────────────────────────────────────────── */
 
-import { earnedIncomeDeduction, progressiveTax } from '@/lib/krIncomeTax'
+import { LOCAL_INCOME_TAX_RATIO, earnedIncomeDeduction, progressiveTax } from '@/lib/krIncomeTax'
 import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
+import { HOUSING_RENT_LOAN, PERSONAL_DEDUCTION, rentCreditRate, rentLimitFor } from '@/lib/krYearEndTax'
 
 export type Option = 'jeonse' | 'monthly' | 'semi'
 
@@ -23,7 +26,8 @@ export interface CalcInputs {
   // 월세
   monthlyDeposit: number       // 월세 보증금
   monthlyRent: number          // 월 임대료
-  monthlyTaxCreditEligible: boolean // 월세 세액공제 자격 (무주택·총급여 7천 이하)
+  monthlyTaxCreditEligible: boolean // 월세 세액공제 자격 (무주택 세대의 근로자 — 총급여 상한은 계산에서 따로 본다)
+  monthlyTaxCreditYouth: boolean    // 청년 월세 공제율 대상 (lib RENT_YOUTH_CREDIT의 나이·지급연도)
   monthlyDepositLoanRate: number    // 월세 보증금 대출 금리 (신용대출 5~7%)
 
   // 반전세 (전월세 전환율로 자동 계산)
@@ -78,37 +82,47 @@ export const fmtKRWFull = (n: number): string => {
   return `${sign}${Math.round(Math.abs(n)).toLocaleString()}원`
 }
 
-/* ─── 월세 세액공제 계산 (2024 상향: 한도 연 1,000만, 자격 총급여 8천만 이하) ─── */
-export function monthlyTaxCredit(annualRent: number, totalSalary: number, eligible: boolean): number {
+/** 계산 시점 옵션 — payYear: 월세 세액공제 한도·공제율을 따질 월세 지급연도(없으면 lib의 연말정산 귀속연도) */
+export interface CalcOptions { payYear?: number }
+
+/** 비교에 쓸 월세 지급연도 — 오늘(YYYY-MM-DD)부터 12개월 가운데 더 많은 달이 속한 해(8월 이후면 다음 해).
+ *  계산기는 이 해의 한도·공제율로 연 공제액을 구해 비교 기간 내내 같게 쓴다 */
+export function rentCreditPayYear(today: string): number {
+  const y = Number(today.slice(0, 4))
+  const m = Number(today.slice(5, 7))
+  return m >= 8 ? y + 1 : y
+}
+
+/* ─── 월세 세액공제 (조특법 §95의2① — 한도·공제율·총급여 상한은 lib/krYearEndTax, 지급연도 키) ───
+   공제액 = min(연 월세, 그해 한도) × 공제율(총급여 상한을 넘으면 0, 청년은 lib 기간 안이면 청년 공제율). 원 미만 버림 */
+export function monthlyTaxCredit(
+  annualRent: number, totalSalary: number, eligible: boolean, o: { payYear?: number; youth?: boolean } = {},
+): number {
   if (!eligible) return 0
-  // 자격: 총급여 8,000만원 이하 (초과 시 공제 불가)
-  if (totalSalary > 80_000_000) return 0
-  // 한도: 연 월세액 1,000만 (월 약 83.3만)
-  const eligibleRent = Math.min(10_000_000, annualRent)
-  // 총급여 5,500만 이하 17%, 5,500만~8,000만 15%
-  const rate = totalSalary <= 55_000_000 ? 0.17 : 0.15
-  return Math.floor(eligibleRent * rate)
+  const rate = rentCreditRate(totalSalary, { payYear: o.payYear, youth: o.youth })
+  if (rate === 0) return 0
+  return Math.floor(Math.min(rentLimitFor(o.payYear), annualRent) * rate)
 }
 
 /* ─── 과세표준 근사 (총급여 → 공제 전 과세표준) ───
    총급여를 그대로 과세표준으로 보면 한계세율이 한 단계 높게 잡혀(예: 총급여 9천만 → 35%, 실제 과표 약 6천만 → 24%)
-   전세대출 소득공제 절세액이 과대해진다. 근로소득공제·본인 기본공제 150만·4대보험 본인부담(2026 요율)을 빼서 근사.
+   전세대출 소득공제 절세액이 과대해진다. 근로소득공제·본인 기본공제(lib PERSONAL_DEDUCTION)·4대보험 본인부담(2026 요율)을 빼서 근사.
    (국민연금은 기준소득월액 상한을 무시한 단순 근사 — 고소득자는 과표가 약간 낮게 잡힘) */
 export function approxTaxBase(salary: number): number {
   const s = Math.max(0, salary)
   const r = INSURANCE_RATES[2026]
   const insuranceRate = (r.pension.employee + r.health.employee + r.ltc.employee + r.unemp.employee) / 100
-  return Math.max(0, s - earnedIncomeDeduction(s) - 1_500_000 - s * insuranceRate)
+  return Math.max(0, s - earnedIncomeDeduction(s) - PERSONAL_DEDUCTION - s * insuranceRate)
 }
 
 /* ─── 전세대출 이자 소득공제 절세액 (주택임차차입금 원리금상환액 공제, 소득세법 §52④) ───
-   공제액 = 상환액 × 40% (한도 400만) — 절세액 = 공제 전후 산출세액 차이 × 1.1(지방소득세). 자격이 없으면 0 */
+   공제액 = 상환액 × 공제율(한도) — lib HOUSING_RENT_LOAN. 절세액 = 공제 전후 산출세액 차이 + 지방소득세(lib 비율). 자격이 없으면 0 */
 export function jeonseLoanDeduction(annualPaid: number, salary: number, eligible = true): number {
   if (!eligible || annualPaid <= 0) return 0
-  const deductible = Math.min(4_000_000, annualPaid * 0.4)
+  const deductible = Math.min(HOUSING_RENT_LOAN.limit, annualPaid * HOUSING_RENT_LOAN.rate)
   const base = approxTaxBase(salary)
   const saved = progressiveTax(base) - progressiveTax(Math.max(0, base - deductible))
-  return Math.floor(saved * 1.1)
+  return Math.floor(saved * (1 + LOCAL_INCOME_TAX_RATIO))
 }
 
 /* ─── 전세 옵션 계산 ─── */
@@ -173,7 +187,7 @@ export function calculateJeonse(inputs: CalcInputs): OptionResult {
 }
 
 /* ─── 월세 옵션 계산 ─── */
-export function calculateMonthly(inputs: CalcInputs): OptionResult {
+export function calculateMonthly(inputs: CalcInputs, opts: CalcOptions = {}): OptionResult {
   // 보증금에 대한 자기자본 기회비용 (월세 보증금이 자기자본 이내면 묶임)
   const ownInDeposit = Math.min(inputs.monthlyDeposit, inputs.ownCapital)
   const loanInDeposit = inputs.monthlyDeposit - ownInDeposit
@@ -188,7 +202,8 @@ export function calculateMonthly(inputs: CalcInputs): OptionResult {
 
   // 월세 세액공제 (연)
   const annualRent = inputs.monthlyRent * 12
-  const taxCreditAnnual = monthlyTaxCredit(annualRent, inputs.totalSalary, inputs.monthlyTaxCreditEligible)
+  const taxCreditAnnual = monthlyTaxCredit(annualRent, inputs.totalSalary, inputs.monthlyTaxCreditEligible,
+    { payYear: opts.payYear, youth: inputs.monthlyTaxCreditYouth })
   const monthlyTaxSaving = taxCreditAnnual / 12
 
   // 임대료 인상률 (2년·4년 갱신 시) → 누적
@@ -234,7 +249,7 @@ export function calculateMonthly(inputs: CalcInputs): OptionResult {
 }
 
 /* ─── 반전세 옵션 (전세 일부를 월세로 전환) ─── */
-export function calculateSemi(inputs: CalcInputs): OptionResult {
+export function calculateSemi(inputs: CalcInputs, opts: CalcOptions = {}): OptionResult {
   // 전세 보증금의 X%를 월세로 전환
   const convertedDeposit = inputs.jeonseDeposit * (inputs.semiJeonseRatio / 100)
   const remainingDeposit = inputs.jeonseDeposit - convertedDeposit
@@ -258,7 +273,8 @@ export function calculateSemi(inputs: CalcInputs): OptionResult {
 
   // 월세 세액공제 적용 가능 (월세 부분에 한해)
   const annualRent = monthlyConvertedRent * 12
-  const taxCreditAnnual = monthlyTaxCredit(annualRent, inputs.totalSalary, inputs.monthlyTaxCreditEligible)
+  const taxCreditAnnual = monthlyTaxCredit(annualRent, inputs.totalSalary, inputs.monthlyTaxCreditEligible,
+    { payYear: opts.payYear, youth: inputs.monthlyTaxCreditYouth })
   // 전세 부분 이자 소득공제도 가능 (자격 체크 반영)
   const jeonseDed = jeonseLoanDeduction(annualLoanInterest, inputs.totalSalary, inputs.jeonseLoanDeductionEligible)
   const totalTaxAnnual = taxCreditAnnual + jeonseDed
@@ -306,10 +322,10 @@ export function calculateSemi(inputs: CalcInputs): OptionResult {
 }
 
 /* ─── 전체 비교 ─── */
-export function compareAll(inputs: CalcInputs): { results: OptionResult[]; best: Option; breakeven: Record<string, number | null> } {
+export function compareAll(inputs: CalcInputs, opts: CalcOptions = {}): { results: OptionResult[]; best: Option; breakeven: Record<string, number | null> } {
   const j = calculateJeonse(inputs)
-  const m = calculateMonthly(inputs)
-  const s = calculateSemi(inputs)
+  const m = calculateMonthly(inputs, opts)
+  const s = calculateSemi(inputs, opts)
 
   const results = [j, m, s]
   const best = results.reduce((a, b) => a.cumulativeCost < b.cumulativeCost ? a : b).option

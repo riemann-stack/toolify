@@ -5,13 +5,17 @@ import { marginalRate } from '@/lib/krIncomeTax'
 import {
   calcCapitalGains,
   CG_HIGH_PRICE_THRESHOLD,
-  CG_BASIC_DEDUCTION,
   CG_LOCAL_TAX_RATE,
   CG_SHORT_UNDER1_RATE,
   CG_SHORT_UNDER2_RATE,
   CG_PRESALE_RATE,
+  ltsdTable1Rate,
+  ltsdTable2HoldRate,
+  ltsdTable2LiveRate,
+  type CapitalGainsInput,
   type PropertyType,
 } from './capitalGainsUtils'
+import { CG_LONG_RESIDENCE_DEDUCTION as LRD, LTSD_ONE_HOUSE_PERIODS } from '@/lib/krCapitalGainsTax'
 import { todayStr } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './capitalGains.module.css'
@@ -66,6 +70,31 @@ function holdPeriod(acquireIso: string, saleIso: string): { years: number; month
 function fmtPct(rate: number): string {
   return `${(Math.round(rate * 1000) / 10).toLocaleString('ko-KR')}%`
 }
+/* 장기보유특별공제 공제율표(2027.12.31 양도분까지) — lib 함수로 그린다(손으로 치지 않기).
+   표1(일반)·표2(1세대1주택 보유분 + 거주분, 합계는 보유·거주 최대의 합)의 한도에 닿은 칸에 '(한도)' */
+const LTSD_MAX_T1 = ltsdTable1Rate(99)
+const LTSD_MAX_HOLD = ltsdTable2HoldRate(99)
+const LTSD_MAX_LIVE = ltsdTable2LiveRate(99)
+const LTSD_ROWS = [3, 5, 10, 15].map((y, i, all) => {
+  const t1 = ltsdTable1Rate(y), hold = ltsdTable2HoldRate(y), live = ltsdTable2LiveRate(y)
+  const t2Full = hold === LTSD_MAX_HOLD && live === LTSD_MAX_LIVE
+  const prevFull = i > 0 && ltsdTable2HoldRate(all[i - 1]) === LTSD_MAX_HOLD && ltsdTable2LiveRate(all[i - 1]) === LTSD_MAX_LIVE
+  return {
+    y: i === 0 || i === 1 ? `${y}년` : `${y}년 이상`,
+    t1: `${fmtPct(t1)}${t1 === LTSD_MAX_T1 ? ' (한도)' : ''}`,
+    t2: prevFull ? `${fmtPct(hold + live)} (한도)` : `보유 ${fmtPct(hold)} + 거주 ${fmtPct(live)}${t2Full ? ` = ${fmtPct(hold + live)}` : ''}`,
+  }
+})
+/** 2,500만원 · 30억 — 법정 금액을 문장에 넣을 때 */
+const fmtMan = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
+const fmtEok = (n: number) => `${(n / 100_000_000).toLocaleString('ko-KR')}억원`
+/** 'YYYY-MM-DD' → '2027년 1월 1일' */
+function fmtKrDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${y}년 ${m}월 ${d}일`
+}
+/** 2028.1.1 이후 양도분부터 장기보유특별공제가 장기거주 소득공제로 바뀐다(계산은 2027년까지의 공제율) */
+const LTSD_REFORM_FROM = LTSD_ONE_HOUSE_PERIODS[1].from
 
 interface Stored {
   salePrice?: unknown
@@ -146,20 +175,29 @@ export default function CapitalGainsClient() {
   const liveCapped = effOneHouse && liveYearsN > holdYears
   const effLiveYears = effOneHouse ? Math.min(liveYearsN, holdYears) : 0
 
-  const result = useMemo(
-    () =>
-      calcCapitalGains({
-        salePrice: saleN,
-        acquirePrice: acquireN,
-        expenses: expensesN,
-        holdYears,
-        liveYears: effLiveYears,
-        oneHouse: effOneHouse,
-        liveReqMet: effLiveReqMet,
-        propertyType,
-      }),
-    [saleN, acquireN, expensesN, holdYears, effLiveYears, effOneHouse, effLiveReqMet, propertyType],
+  const calcInput = useMemo<CapitalGainsInput>(
+    () => ({
+      salePrice: saleN,
+      acquirePrice: acquireN,
+      expenses: expensesN,
+      holdYears,
+      liveYears: effLiveYears,
+      oneHouse: effOneHouse,
+      liveReqMet: effLiveReqMet,
+      propertyType,
+      saleDate,
+    }),
+    [saleN, acquireN, expensesN, holdYears, effLiveYears, effOneHouse, effLiveReqMet, propertyType, saleDate],
   )
+  const result = useMemo(() => calcCapitalGains(calcInput), [calcInput])
+
+  /* 양도일이 2027.1.1 전이면 — 같은 보유·거주로 2027.1.1에 양도했을 때(10년 거주 1주택 기본공제 확대) 줄어드는 세액 */
+  const laterSaving = useMemo(() => {
+    if (!isValidIso(saleDate) || saleDate >= LRD.from) return 0
+    const alt = calcCapitalGains({ ...calcInput, saleDate: LRD.from })
+    return alt.longResidenceDeduction ? Math.max(0, result.totalTax - alt.totalTax) : 0
+  }, [calcInput, saleDate, result.totalTax])
+  const saleYear = saleDate.slice(0, 4)
 
   /* 입력 유효성 — 양도가액·취득가액·날짜가 들어와야 결과 노출 */
   const hasInputs = saleN > 0 && acquireN > 0 && datesValid
@@ -188,7 +226,7 @@ export default function CapitalGainsClient() {
         `비과세 (요건 충족 가정, 확정 아님)\n` +
         `· 양도가액 ${fmtWon(saleN)}원 · 양도차익 ${fmtWon(result.totalGain)}원\n` +
         `· 보유 ${holdYearsLabel} · 거주 ${effLiveYears}년\n` +
-        `※ 2026 국세청 기준 추정 · youtil.kr`
+        `※ ${saleYear}년 양도 기준 추정 · youtil.kr`
       )
     }
     return (
@@ -197,9 +235,10 @@ export default function CapitalGainsClient() {
       `· 과세표준 ${fmtWon(result.taxBase)}원 · 적용세율 ${rateLabel}\n` +
       `· 세후 실수령 차익 ${fmtWon(result.netGain)}원 · 유효세율 ${fmtPct(result.effectiveRate)}\n` +
       `· 보유 ${holdYearsLabel} · 거주 ${effLiveYears}년${result.ltsdTable > 0 ? ` · 장특공 표${result.ltsdTable} ${fmtPct(result.ltsdRate)}` : ''}\n` +
-      `※ 2026 국세청 기준 추정 · youtil.kr`
+      (result.longResidenceDeduction ? `· 기본공제 ${fmtWon(result.basicDeduction)}원 (${LRD.minLiveYears}년 이상 거주 1주택)\n` : '') +
+      `※ ${saleYear}년 양도 기준 추정${saleDate >= LTSD_REFORM_FROM && result.ltsdTable > 0 ? ` (${LTSD_REFORM_FROM.slice(0, 4)}년 장기거주 소득공제 개편 미반영)` : ''} · youtil.kr`
     )
-  }, [hasInputs, result, saleN, holdYearsLabel, effLiveYears, rateLabel])
+  }, [hasInputs, result, saleN, holdYearsLabel, effLiveYears, rateLabel, saleYear, saleDate])
 
   const onCopy = async () => {
     try {
@@ -438,6 +477,12 @@ export default function CapitalGainsClient() {
         </ResultBand>
       )}
 
+      {hasInputs && laterSaving > 0 && (
+        <p className={s.tipBox} style={{ marginTop: 0 }}>
+          양도일(잔금일)이 <strong>{fmtKrDate(LRD.from)} 이후</strong>면 {LRD.minLiveYears}년 이상 거주한 양도가액 {fmtEok(LRD.maxSalePrice)} 이하 1세대 1주택은 기본공제가 연 {fmtMan(LRD.amount)}으로 늘어, 같은 보유·거주 기준 총 납부세액이 <strong>{fmtWon(laterSaving)}원</strong> 줄어듭니다(2026년 12월 국회 통과 소득세법 개정).
+        </p>
+      )}
+
       {/* ── 상세 분해 ── */}
       {hasInputs && !noGain && !result.taxFree && (
         <div className={s.card}>
@@ -470,8 +515,13 @@ export default function CapitalGainsClient() {
                   <td className={s.cellMono}>{fmtWon(result.gainIncome)}원</td>
                 </tr>
                 <tr>
-                  <td>기본공제<span className={s.cellSub}>연 {fmtWon(CG_BASIC_DEDUCTION)}원</span></td>
-                  <td className={`${s.cellMono} ${s.cellMinus}`}>−{fmtWon(Math.min(result.gainIncome, CG_BASIC_DEDUCTION))}원</td>
+                  <td>
+                    기본공제
+                    <span className={s.cellSub}>
+                      {result.longResidenceDeduction ? `${LRD.minLiveYears}년 이상 거주 1주택 · ` : ''}연 {fmtWon(result.basicDeduction)}원
+                    </span>
+                  </td>
+                  <td className={`${s.cellMono} ${s.cellMinus}`}>−{fmtWon(Math.min(result.gainIncome, result.basicDeduction))}원</td>
                 </tr>
                 <tr className={s.cellTotal}>
                   <td><strong>과세표준</strong></td>
@@ -509,7 +559,16 @@ export default function CapitalGainsClient() {
               {result.shortTerm === 'presale' ? '분양권 단일세율' : result.shortTerm ? '단기 중과' : '기본 누진세율'}
             </span>
             {result.highPriceApportioned && <span className={s.basisChip}>12억 초과 안분</span>}
+            {result.longResidenceDeduction && (
+              <span className={s.basisChip}>{LRD.minLiveYears}년 거주 기본공제 <strong>{fmtMan(result.basicDeduction)}</strong></span>
+            )}
           </div>
+
+          {saleDate >= LTSD_REFORM_FROM && result.ltsdTable > 0 && (
+            <p className={s.helpText} style={{ color: 'var(--warning)' }}>
+              {fmtKrDate(LTSD_REFORM_FROM)} 이후 양도분부터는 장기보유특별공제가 &lsquo;장기거주 소득공제&rsquo;로 바뀌어(2026년 12월 국회 통과) 공제율이 이 계산(2027년까지의 표)과 다릅니다. 아래 해설의 양도 시기별 공제율 표를 참고하세요.
+            </p>
+          )}
 
           {/* 한계세율 안내 (2년 이상) */}
           <details className={s.formulaDetails} style={{ marginTop: 14 }}>
@@ -524,12 +583,7 @@ export default function CapitalGainsClient() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { y: '3년', t1: '6%', t2: '보유 12% + 거주 12%' },
-                    { y: '5년', t1: '10%', t2: '보유 20% + 거주 20%' },
-                    { y: '10년 이상', t1: '20%', t2: '보유 40% + 거주 40% = 80%' },
-                    { y: '15년 이상', t1: '30% (한도)', t2: '80% (한도)' },
-                  ].map((r, i) => (
+                  {LTSD_ROWS.map((r, i) => (
                     <tr key={i}>
                       <td>{r.y}</td>
                       <td className={s.cellMono}>{r.t1}</td>
@@ -540,7 +594,7 @@ export default function CapitalGainsClient() {
               </table>
             </div>
             <p className={s.helpText}>
-              표2는 보유분(연 4%, 최대 40%)과 거주분(연 4%, 최대 40%)을 합산하며 합계 한도 80%입니다. 거주 2~3년은 8% 특례.
+              표2는 보유분(연 {fmtPct(ltsdTable2HoldRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_HOLD)})과 거주분(연 {fmtPct(ltsdTable2LiveRate(3) / 3)}, 최대 {fmtPct(LTSD_MAX_LIVE)})을 합산하며 합계 한도 {fmtPct(LTSD_MAX_HOLD + LTSD_MAX_LIVE)}입니다. 거주 2~3년은 {fmtPct(ltsdTable2LiveRate(2))} 특례.
             </p>
           </details>
         </div>

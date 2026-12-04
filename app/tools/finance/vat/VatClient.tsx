@@ -3,7 +3,7 @@
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import UiIcon from '@/components/UiIcon'
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useSyncExternalStore } from 'react'
 import { todayStr } from '@/lib/date'
 import styles from './vat.module.css'
 import {
@@ -14,6 +14,9 @@ import {
   compareExclusiveInclusive,
   reverseCalcGrossAmount,
   buildScenarioTable,
+  freelancerTaxAt,
+  FREELANCER_TAX_CHANGE,
+  taxPct,
   compareGeneralVsSimplified,
   formatKRW,
   formatEok,
@@ -37,8 +40,16 @@ const TRUNC_OPTIONS: { v: RoundUnit; label: string }[] = [
   { v: '1000', label: '1,000원 단위' },
 ]
 
-export default function VatClient() {
+/* 지급일 — 프리랜서 원천세율(2026년 지급분 3.3%, 2027.1.1 지급분부터 2.2%)을 오늘 날짜로 정한다.
+   SSG(빌드)와 hydration 첫 렌더는 page.tsx가 넘긴 빌드 날짜(buildDate)를 같이 쓰고(불일치 없음), 그 뒤 기기 날짜로 바뀐다 */
+const noopSubscribe = () => () => {}
+const usePayDate = (buildDate: string): string => useSyncExternalStore(noopSubscribe, todayStr, () => buildDate)
+
+export default function VatClient({ buildDate }: { buildDate?: string }) {
   const [tab, setTab] = useState<TabId>('main')
+  const payDate = usePayDate(buildDate ?? todayStr())
+  const fTax = freelancerTaxAt(payDate)
+  const fTaxChangesLater = payDate < FREELANCER_TAX_CHANGE.from
 
   /* ── 탭1 (기존 보존) ── */
   const [mode, setMode] = useState<VatMode>('add')
@@ -112,14 +123,15 @@ export default function VatClient() {
       isVatExclusive: bizType === 'biz-exc',
       isFreelancer: bizType === 'freelancer',
       platformFeeRate: platformRate,
+      payDate,
     })
-  }, [targetNetMan, bizType, platformRate])
+  }, [targetNetMan, bizType, platformRate, payDate])
 
   const scenarioTable = useMemo(() => {
     const targetNet = parseAmount(targetNetMan) * 10_000
     if (targetNet <= 0) return []
-    return buildScenarioTable(targetNet)
-  }, [targetNetMan])
+    return buildScenarioTable(targetNet, payDate)
+  }, [targetNetMan, payDate])
 
   /* ── 탭4 (탭2 견적 사용) ── */
   const invoiceQuote = useMemo(() => {
@@ -515,7 +527,7 @@ export default function VatClient() {
                 <button type="button" aria-pressed={bizType === 'biz-inc'} className={`${styles.optionBtn} ${bizType === 'biz-inc' ? styles.optionActive : ''}`}
                   onClick={() => setBizType('biz-inc')}>사업자<small>부가세 포함</small></button>
                 <button type="button" aria-pressed={bizType === 'freelancer'} className={`${styles.optionBtn} ${bizType === 'freelancer' ? styles.optionActive : ''}`}
-                  onClick={() => setBizType('freelancer')}>프리랜서<small>3.3% 원천세</small></button>
+                  onClick={() => setBizType('freelancer')}>프리랜서<small>{taxPct(fTax.total)} 원천세</small></button>
               </div>
 
               <details className={`ui-opts ${styles.opts}`} open={netOptsOpen} onToggle={e => setNetOptsOpen(e.currentTarget.open)}>
@@ -557,7 +569,7 @@ export default function VatClient() {
                   </div>
                   <div className={styles.heroSub}>
                     <span className={styles.nw}>실입금 {formatEok(parseAmount(targetNetMan) * 10_000)} ·</span>{' '}
-                    <span className={styles.nw}>{bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : '프리랜서 3.3%'} ·</span>{' '}
+                    <span className={styles.nw}>{bizType === 'biz-exc' ? '부가세 별도' : bizType === 'biz-inc' ? '부가세 포함' : `프리랜서 ${taxPct(fTax.total)}`} ·</span>{' '}
                     <span className={styles.nw}>{platformFee.name}{platformId === 'custom' ? ` (${platformRate}%)` : ''}</span>
                   </div>
                 </div>
@@ -612,8 +624,9 @@ export default function VatClient() {
               </div>
 
               <div className={styles.infoBox}>
-                <strong>3.3% 원천세 vs 10% 부가세 — 완전히 다른 세금:</strong><br />
-                <strong style={{ color: 'var(--cyan-600)' }}>3.3% 원천세</strong>는 사업자 등록 X 프리랜서에게 발주처가 차감 후 입금 (종합소득세 신고 시 정산).
+                <strong>{taxPct(fTax.total)} 원천세 vs 10% 부가세 — 완전히 다른 세금:</strong><br />
+                <strong style={{ color: 'var(--cyan-600)' }}>{taxPct(fTax.total)} 원천세</strong>는 사업자 등록 X 프리랜서에게 발주처가 차감 후 입금 (종합소득세 신고 시 정산).
+                {fTaxChangesLater && <> {FREELANCER_TAX_CHANGE.year}년 1월 1일 지급분부터는 {taxPct(FREELANCER_TAX_CHANGE.after.total)}(소득세 {taxPct(FREELANCER_TAX_CHANGE.after.income)} + 지방소득세 {taxPct(FREELANCER_TAX_CHANGE.after.local)})로 줄어듭니다(2026년 세법 개정) — 계산기는 오늘 날짜로 세율을 고릅니다.</>}
                 <strong style={{ color: 'var(--orange-600)' }}>10% 부가세</strong>는 사업자 등록자에게 별도 청구되는 본인 돈이 아닌 신고·납부 의무 금액 (분기별·반기별 신고).
               </div>
             </>

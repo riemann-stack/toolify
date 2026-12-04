@@ -1,16 +1,37 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import UiIcon from '@/components/UiIcon'
 import ResultBand from '@/components/ResultBand'
 import styles from './rent-jeonse.module.css'
+import { todayStr } from '@/lib/date'
+import {
+  HOUSING_RENT_LOAN, PENSION_CREDIT_GROSS_CUT, RENT_GROSS_CAP, RENT_LIMITS, RENT_RATE_HIGH, RENT_RATE_LOW, RENT_YOUTH_CREDIT,
+  rentCreditRate, rentLimitFor,
+} from '@/lib/krYearEndTax'
 import {
   type CalcInputs, type OptionResult, type Option,
-  compareAll, simulateOpportunity, assessRisk,
+  compareAll, simulateOpportunity, assessRisk, jeonseLoanDeduction, rentCreditPayYear,
   fmtKRW,
 } from './rentJeonseUtils'
+
+/* 법정 수치 문구 — lib 값 보간 */
+const man = (v: number) => `${(v / 10_000).toLocaleString('ko-KR')}만`
+const pct = (r: number) => `${+(r * 100).toFixed(2)}%`
+/** 월세 한도가 마지막으로 바뀐 해(2026년 세법 개정 — 이해 1월 이후 낸 월세부터) */
+const RENT_LIMIT_CHANGE_YEAR = RENT_LIMITS[RENT_LIMITS.length - 1].fromYear
+const YOUTH_AGES = `${RENT_YOUTH_CREDIT.minAge}~${RENT_YOUTH_CREDIT.maxAge}세`
+/** 청년 공제율이 결과를 바꾸는 조건 — 그해가 청년 기간 안이고 총급여가 일반 고율 경계와 상한 사이 */
+const youthMatters = (payYear: number, salary: number) =>
+  payYear >= RENT_YOUTH_CREDIT.fromYear && payYear <= RENT_YOUTH_CREDIT.untilYear
+  && salary > PENSION_CREDIT_GROSS_CUT && salary <= RENT_GROSS_CAP
+
+/* 월세 지급연도는 오늘 날짜로 정한다. SSG(빌드)와 hydration 첫 렌더는 page.tsx가 넘긴 빌드 날짜를 같이 쓰고(불일치 없음),
+   그 뒤 기기 날짜로 바뀐다 (vat 실입금 역산과 같은 방식) */
+const noopSubscribe = () => () => {}
+const useToday = (buildDate: string): string => useSyncExternalStore(noopSubscribe, todayStr, () => buildDate)
 
 type TabKey = 'compare' | 'sim' | 'guide'
 const STORAGE_KEY = 'youtil:rent-jeonse:v1'
@@ -26,6 +47,7 @@ const DEFAULT_INPUTS: CalcInputs = {
   monthlyDeposit: 50_000_000,
   monthlyRent: 1_500_000,
   monthlyTaxCreditEligible: false,
+  monthlyTaxCreditYouth: false,
   monthlyDepositLoanRate: 6.0,
   conversionRate: 4.5,
   semiJeonseRatio: 30,
@@ -53,7 +75,7 @@ function sanitizeStored(raw: unknown): Partial<CalcInputs> {
     const v = o[k]
     if (typeof v === 'number' && Number.isFinite(v)) (out as Record<string, unknown>)[k] = Math.min(max, Math.max(min, v))
   }
-  for (const k of ['hugInsurance', 'monthlyTaxCreditEligible', 'jeonseLoanDeductionEligible'] as const) {
+  for (const k of ['hugInsurance', 'monthlyTaxCreditEligible', 'monthlyTaxCreditYouth', 'jeonseLoanDeductionEligible'] as const) {
     if (typeof o[k] === 'boolean') out[k] = o[k] as boolean
   }
   return out
@@ -65,7 +87,8 @@ const TABS = [
   { k: 'guide',   l: '가이드·체크리스트' },
 ] as const
 
-export default function RentJeonseClient() {
+export default function RentJeonseClient({ buildDate }: { buildDate?: string }) {
+  const payYear = rentCreditPayYear(useToday(buildDate ?? todayStr()))
   const [tab, setTab] = useState<TabKey>('compare')
   const [inputs, setInputs] = useState<CalcInputs>(DEFAULT_INPUTS)
   const [mounted, setMounted] = useState(false)
@@ -93,7 +116,7 @@ export default function RentJeonseClient() {
   const update = <K extends keyof CalcInputs>(k: K, v: CalcInputs[K]) =>
     setInputs((prev) => ({ ...prev, [k]: v }))
 
-  const { results, best, breakeven } = useMemo(() => compareAll(inputs), [inputs])
+  const { results, best, breakeven } = useMemo(() => compareAll(inputs, { payYear }), [inputs, payYear])
 
   return (
     <div className={styles.wrap}>
@@ -110,7 +133,7 @@ export default function RentJeonseClient() {
           { label: '주택도시보증공사 HUG', href: 'https://www.khug.or.kr' },
         ]}
       >
-        실제 계약은 공인중개사·법무사·HUG 사이트에서 확인 필수. 2026년 금리·세법 기준이며 매년 변동 가능. 전세사기 위험 점수는 일반 가이드이므로 정확한 평가는 등기부·실거래가 확인 필요. 임대료 5% 인상은 계약갱신청구권 행사 시만 적용되며 신규 계약은 시세대로.
+        실제 계약은 공인중개사·법무사·HUG 사이트에서 확인 필수. 월세 세액공제는 {payYear}년에 낸 월세 기준이고, 금리·세법은 매년 변동 가능. 전세사기 위험 점수는 일반 가이드이므로 정확한 평가는 등기부·실거래가 확인 필요. 임대료 5% 인상은 계약갱신청구권 행사 시만 적용되며 신규 계약은 시세대로.
       </Disclaimer>
 
       <div className={styles.tabs} role="tablist" aria-label="월세·전세 비교 탭">
@@ -126,23 +149,25 @@ export default function RentJeonseClient() {
         ))}
       </div>
 
-      {tab === 'compare' && <CompareTab inputs={inputs} update={update} results={results} best={best} semiOpen={semiOpen} setSemiOpen={setSemiOpen} />}
+      {tab === 'compare' && <CompareTab inputs={inputs} update={update} results={results} best={best} semiOpen={semiOpen} setSemiOpen={setSemiOpen} payYear={payYear} />}
       {tab === 'sim'     && <SimTab inputs={inputs} results={results} breakeven={breakeven} />}
-      {tab === 'guide'   && <GuideTab inputs={inputs} />}
+      {tab === 'guide'   && <GuideTab inputs={inputs} payYear={payYear} />}
 
     </div>
   )
 }
 
 /* ═════════════════════ TAB 1: 빠른 비교 ═════════════════════ */
-function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen }: {
+function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen, payYear }: {
   inputs: CalcInputs
   update: <K extends keyof CalcInputs>(k: K, v: CalcInputs[K]) => void
   results: OptionResult[]
   best: Option
   semiOpen: boolean
   setSemiOpen: (open: boolean) => void
+  payYear: number
 }) {
+  const rentRate = rentCreditRate(inputs.totalSalary, { payYear, youth: inputs.monthlyTaxCreditYouth })
   const years = Math.floor(inputs.months / 12), restMonths = inputs.months % 12
   const period = years && restMonths ? `${years}년 ${restMonths}개월` : years ? `${years}년` : `${restMonths}개월`
   return (
@@ -214,13 +239,20 @@ function CompareTab({ inputs, update, results, best, semiOpen, setSemiOpen }: {
           <label className={styles.checkLabel}>
             <input type="checkbox" checked={inputs.monthlyTaxCreditEligible}
               onChange={(e) => update('monthlyTaxCreditEligible', e.target.checked)} />
-            <span>월세 세액공제 자격<small>무주택 + 총급여 8천만 이하</small></span>
+            <span>월세 세액공제 자격<small>무주택 + 총급여 {man(RENT_GROSS_CAP)} 이하</small></span>
           </label>
+          {inputs.monthlyTaxCreditEligible && youthMatters(payYear, inputs.totalSalary) && (
+            <label className={styles.checkLabel}>
+              <input type="checkbox" checked={inputs.monthlyTaxCreditYouth}
+                onChange={(e) => update('monthlyTaxCreditYouth', e.target.checked)} />
+              <span>청년({YOUTH_AGES})<small>총급여 {man(PENSION_CREDIT_GROSS_CUT)} 초과도 {pct(RENT_YOUTH_CREDIT.rate)} — {RENT_YOUTH_CREDIT.untilYear}년에 낸 월세까지</small></span>
+            </label>
+          )}
           {inputs.monthlyTaxCreditEligible && (
             <p className={styles.smallNote}>
-              {inputs.totalSalary > 80_000_000
-                ? '✗ 총급여 8천만 초과 — 공제 대상 아님'
-                : `✓ 자동 적용: 연 1,000만 한도 × ${inputs.totalSalary <= 55_000_000 ? '17%' : '15%'}`}
+              {rentRate === 0
+                ? `✗ 총급여 ${man(RENT_GROSS_CAP)} 초과 — 공제 대상 아님`
+                : `✓ 자동 적용: 연 ${man(rentLimitFor(payYear))} 한도 × ${pct(rentRate)} (${payYear}년에 낸 월세 기준)`}
             </p>
           )}
         </section>
@@ -495,7 +527,7 @@ function RoiChart({ scenarios, initial, months }: { scenarios: ReturnType<typeof
 }
 
 /* ═════════════════════ TAB 3: 가이드·체크리스트 ═════════════════════ */
-function GuideTab({ inputs }: { inputs: CalcInputs }) {
+function GuideTab({ inputs, payYear }: { inputs: CalcInputs; payYear: number }) {
   const [risk, setRisk] = useState({
     hugInsured: inputs.hugInsurance,
     registered: false,
@@ -584,16 +616,18 @@ function GuideTab({ inputs }: { inputs: CalcInputs }) {
           <div>
             <p className={styles.savingTitle}>월세 세액공제</p>
             <p className={styles.savingDesc}>
-              조건: <strong>무주택자 + 총급여 8천만 이하 + 근로소득자</strong>.
-              연 1,000만 한도 × 17% (총급여 5,500만 이하) / 15% (5,500만~8,000만). 월세 약 83만 이상 납부 시 한도 도달.
+              조건: <strong>무주택자 + 총급여 {man(RENT_GROSS_CAP)} 이하 + 근로소득자</strong>.
+              연 {man(rentLimitFor(payYear))} 한도({payYear}년에 낸 월세) × {pct(RENT_RATE_LOW)} (총급여 {man(PENSION_CREDIT_GROSS_CUT)} 이하) / {pct(RENT_RATE_HIGH)} ({man(PENSION_CREDIT_GROSS_CUT)}~{man(RENT_GROSS_CAP)}). 월세 약 {man(Math.round(rentLimitFor(payYear) / 12 / 10_000) * 10_000)} 이상 납부 시 한도 도달.
+              {RENT_LIMIT_CHANGE_YEAR}년 1월부터 낸 월세는 한도가 연 {man(rentLimitFor(RENT_LIMIT_CHANGE_YEAR - 1))}에서 {man(rentLimitFor(RENT_LIMIT_CHANGE_YEAR))}으로 늘고, {YOUTH_AGES} 청년은 총급여 {man(RENT_GROSS_CAP)} 이하면 {pct(RENT_YOUTH_CREDIT.rate)}입니다({RENT_YOUTH_CREDIT.fromYear}~{RENT_YOUTH_CREDIT.untilYear}년에 낸 월세, 2026년 12월 국회를 통과한 세법 개정).
               <strong>같은 월세액에 대해 현금영수증(신용카드 등) 소득공제와는 중복 불가</strong> — 둘 중 유리한 쪽 선택.
             </p>
           </div>
           <div>
             <p className={styles.savingTitle}>전세대출 이자 소득공제</p>
             <p className={styles.savingDesc}>
-              원리금 상환액의 <strong>40%, 한도 400만</strong>까지 소득공제. 무주택 세대주 + 국민주택규모(85㎡) 이하.
-              한계세율만큼 절세 (세율 24%면 약 105.6만 절세 + 지방세 포함).
+              원리금 상환액의 <strong>{pct(HOUSING_RENT_LOAN.rate)}, 한도 {man(HOUSING_RENT_LOAN.limit)}</strong>까지 소득공제. 무주택 세대주 + 국민주택규모(85㎡) 이하.
+              한계세율만큼 절세 — 입력한 총급여라면 한도를 다 채울 때 연 약 {fmtKRW(jeonseLoanDeduction(HOUSING_RENT_LOAN.limit / HOUSING_RENT_LOAN.rate, inputs.totalSalary))} (지방소득세 포함, 과세표준 근사).
+              {HOUSING_RENT_LOAN.spouseFromYear}년 상환분부터는 세대주와 다른 시·군·구에 사는 세대주의 배우자(근로자)도 받을 수 있습니다(한도는 세대주와 합산).
             </p>
           </div>
           <div>

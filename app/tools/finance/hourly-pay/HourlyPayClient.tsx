@@ -7,9 +7,10 @@ import UiIcon from '@/components/UiIcon'
 import { minHourlyWageFor, MONTHLY_WORK_HOURS } from '@/lib/krInsuranceRates'
 import { todayStr } from '@/lib/date'
 import { LOCAL_INCOME_TAX_RATIO, TAX_ROUNDING_UNIT } from '@/lib/krFinancialIncomeTax'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE as BIZ_CHANGE } from '@/lib/krIncomeTax'
 import {
   WEEKLY_HOLIDAY_MIN_HOURS, PREMIUM_MIN_WORKERS, PREMIUM_RATES, HOLIDAY_SPLIT_HOURS, NIGHT_WINDOW,
-  OVERTIME_WEEKLY_LIMIT, INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS, BUSINESS_WITHHOLDING_RATE,
+  OVERTIME_WEEKLY_LIMIT, INSURANCE_MIN_MONTHLY_HOURS, UNEMP_MIN_WEEKLY_HOURS,
   PROBATION_MIN_WAGE, BREAK_RULES, WEEK_LEGAL_HOURS, DAY_LEGAL_HOURS, WEEKS_PER_MONTH, PREMIUM_ROUNDING_UNIT,
   BREAK_WAIVER_4H, EI_INCOME_BASIS, UNEMP_LONG_TERM_MONTHS, PENSION_SHORT_HOUR_EXCEPTIONS, pensionExceptionLabel,
 } from '@/lib/krHourlyPay'
@@ -23,9 +24,10 @@ import s from './hourlyPay.module.css'
 
 const STORAGE_KEY = 'youtil:hourly-pay:inputs-v1'
 
-const DEDUCTION_OPTS: { id: Deduction; name: string }[] = [
+/** 공제 선택지 — 사업소득 원천징수는 지급 연도 세율(2026년 3.3%, 2027년부터 2.2%). id 'biz33'은 저장·링크 값이라 그대로 둔다 */
+const deductionOpts = (bizRate: number): { id: Deduction; name: string }[] => [
   { id: 'none', name: '공제 없음' },
-  { id: 'biz33', name: `${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))} 사업소득` },
+  { id: 'biz33', name: `${pct(bizRate * (1 + LOCAL_INCOME_TAX_RATIO))} 사업소득` },
   { id: 'insurance', name: '4대보험 근로자분' },
 ]
 
@@ -169,6 +171,8 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
   }), [year, hourlyV, mode, days, hpd, byDay, includesBreak, brk, ot, night, holDays, holHours, fivePlus, attend, deduction, longTerm])
 
   const minWage = minHourlyWageFor(year)
+  const dedOpts = deductionOpts(r.bizRate)
+  const bizChangeYear = Number(BIZ_CHANGE.from.slice(0, 4))
   const ready = hourlyV > 0 && r.totalWorkHours > 0
 
   /* ── 핸들러 ── */
@@ -272,7 +276,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
       return `월 소정근로 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만 — 적용 제외`
     }
     switch (key) {
-      case 'incomeTax': return `월 급여 × ${pct(BUSINESS_WITHHOLDING_RATE)} · ${TAX_ROUNDING_UNIT}원 미만 버림`
+      case 'incomeTax': return `월 급여 × ${pct(r.bizRate)}(${year}년 지급분) · ${TAX_ROUNDING_UNIT}원 미만 버림`
       case 'localTax': return `사업소득세 × ${pct(LOCAL_INCOME_TAX_RATIO)}`
       case 'pension': return `${year}년 법정 요율 ${r.pensionRate}% · 기준소득월액 상·하한 적용`
       case 'unemp':
@@ -486,18 +490,21 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
         <details className="ui-opts" open={dedOpen} onToggle={e => setDedOpen(e.currentTarget.open)}>
           <summary>
             <span className="ui-optsL">공제</span>
-            <span className="ui-optsV"><b>{DEDUCTION_OPTS.find(o => o.id === deduction)?.name}</b></span>
+            <span className="ui-optsV"><b>{dedOpts.find(o => o.id === deduction)?.name}</b></span>
             <span className="ui-optsBtn">바꾸기<UiIcon name="chev-d" size={16} /></span>
           </summary>
           <div className="ui-optsBody">
           <div className="ui-chips" role="group" aria-label="공제 방식">
-            {DEDUCTION_OPTS.map(o => (
+            {dedOpts.map(o => (
               <button key={o.id} type="button" className="ui-chip" aria-pressed={deduction === o.id} onClick={() => setDeduction(o.id)}>{o.name}</button>
             ))}
           </div>
           <p className="ui-helper">
             {deduction === 'none' && '세전 급여만 봅니다.'}
-            {deduction === 'biz33' && <>사업소득세 {pct(BUSINESS_WITHHOLDING_RATE)} + 지방소득세(그 {pct(LOCAL_INCOME_TAX_RATIO)}) — 근로계약 없이 &lsquo;프리랜서&rsquo;로 처리할 때 떼는 방식</>}
+            {deduction === 'biz33' && <>사업소득세 {pct(r.bizRate)} + 지방소득세(그 {pct(LOCAL_INCOME_TAX_RATIO)}) — 근로계약 없이 &lsquo;프리랜서&rsquo;로 처리할 때 떼는 방식.
+              {year < bizChangeYear
+                ? <> {bizChangeYear}년 1월 1일 지급분부터는 {pct(BIZ_CHANGE.after)} + {pct(BIZ_CHANGE.after * LOCAL_INCOME_TAX_RATIO)}로 내려갑니다(소득세법 개정)</>
+                : <> {bizChangeYear}년 1월 1일 지급분부터 {pct(BIZ_CHANGE.before)}에서 {pct(BIZ_CHANGE.after)}로 내렸습니다(소득세법 개정)</>}</>}
             {deduction === 'insurance' && <>국민연금·건강·장기요양·고용보험 근로자 부담분. 근로소득세(간이세액)는 부양가족에 따라 달라 빼지 않습니다</>}
           </p>
           {deduction === 'insurance' && r.coverage && (r.coverage.underMin || r.coverage.unempUnderMin || r.coverage.unempBasis === 'income') && (
@@ -535,7 +542,7 @@ export default function HourlyPayClient({ buildDate }: { buildDate?: string }) {
       >
         <BreakdownTable caption="주급 내역" unit="원" head={['항목', '시간', '금액']} rows={weekRows} />
         {deduction !== 'none' && (
-          <BreakdownTable caption={deduction === 'biz33' ? `월 공제 — ${pct(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))}` : `월 공제 — 4대보험 근로자분(${r.ratesYear}년 요율)`} unit="원" head={['항목', '금액']} rows={monthRows} />
+          <BreakdownTable caption={deduction === 'biz33' ? `월 공제 — ${pct(r.bizRate * (1 + LOCAL_INCOME_TAX_RATIO))}(${year}년 지급분)` : `월 공제 — 4대보험 근로자분(${r.ratesYear}년 요율)`} unit="원" head={['항목', '금액']} rows={monthRows} />
         )}
 
         <dl className={s.facts}>

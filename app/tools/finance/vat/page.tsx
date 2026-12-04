@@ -10,9 +10,11 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
 import {
   calcVAT, compareGeneralVsSimplified, buildScenarioTable, compareExclusiveInclusive,
-  SIMPLIFIED_VAT_RATES, SIMPLIFIED_THRESHOLD, SIMPLIFIED_INVOICE_THRESHOLD, SIMPLIFIED_EXEMPT_THRESHOLD, FREELANCER_TAX,
+  SIMPLIFIED_VAT_RATES, SIMPLIFIED_THRESHOLD, SIMPLIFIED_INVOICE_THRESHOLD, SIMPLIFIED_EXEMPT_THRESHOLD,
+  freelancerTaxAt, FREELANCER_TAX_CHANGE, taxPct,
   type RoundUnit,
 } from './vatUtils'
+import { todayStr } from '@/lib/date'
 
 /* ── 가이드 수치 — 계산기와 같은 함수로 빌드 시 계산 ── */
 const krw = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`
@@ -34,8 +36,17 @@ const ROUND_TOTAL = 1_000_000
 const ROUND_ROWS = ROUND_UNITS.map(r => ({ ...r, res: calcVAT({ amount: ROUND_TOTAL, mode: 'remove', rate: 0.1, rounding: r.u }) }))
 const SMALL = calcVAT({ amount: 10_000, mode: 'remove', rate: 0.1, rounding: 'none' })
 
+/* 프리랜서 원천세 — 빌드 날짜 지급분 세율(lib/krIncomeTax 지급일 기준: 2026년 3.3%, 2027.1.1 지급분부터 2.2%).
+   계산기(VatClient)도 같은 빌드 날짜로 첫 화면을 그리고, 그 뒤 기기 날짜로 바꾼다 */
+const BUILD_DATE = todayStr()
+const FT = freelancerTaxAt(BUILD_DATE)
+const FT_PCT = taxPct(FT.total)
+const FT_NEXT = FREELANCER_TAX_CHANGE
+/** 빌드 날짜가 아직 바뀌기 전이면 '(2027년 1월 1일 지급분부터 2.2%)'를 붙인다 */
+const FT_CHANGE_NOTE = BUILD_DATE < FT_NEXT.from ? `(${FT_NEXT.year}년 1월 1일 지급분부터 ${taxPct(FT_NEXT.after.total)})` : ''
+
 /* 실입금 100만 원 역산 — 실입금 탭 시나리오 표와 같은 함수 */
-const SCENARIOS = buildScenarioTable(1_000_000)
+const SCENARIOS = buildScenarioTable(1_000_000, BUILD_DATE)
 const EXC_INC = compareExclusiveInclusive(1_000_000)
 
 /* 간이과세 기준 (공급대가, 미만) */
@@ -76,8 +87,8 @@ const box: React.CSSProperties = { background: 'var(--bg2)', border: '1px solid 
 
 const FAQ_LD = [
   {
-    q: '3.3% 프리랜서는 부가세 신고 의무가 있나요?',
-    a: `사무실 같은 물적 시설 없이, 직원을 고용하지 않고 혼자 용역을 제공하는 인적용역(작가·강사·디자이너 등)은 부가가치세 면세라 부가세를 신고·납부하지 않습니다(부가가치세법 시행령 §42). 사업자 등록을 안 해서가 아니라 <strong>면세 용역</strong>이기 때문입니다. 이 경우 보수에서 ${(FREELANCER_TAX.total * 100).toFixed(1)}%(소득세 ${FREELANCER_TAX.income * 100}% + 지방소득세 ${(FREELANCER_TAX.local * 100).toFixed(1)}%)가 원천징수되고, 다음 해 5월 종합소득세 신고로 정산합니다. 반대로 사무실을 두거나 직원을 쓰거나 물건을 팔면 과세사업자로 등록해 부가세를 신고해야 하고, 등록하지 않으면 미등록 가산세가 붙습니다.`,
+    q: `${FT_PCT} 프리랜서는 부가세 신고 의무가 있나요?`,
+    a: `사무실 같은 물적 시설 없이, 직원을 고용하지 않고 혼자 용역을 제공하는 인적용역(작가·강사·디자이너 등)은 부가가치세 면세라 부가세를 신고·납부하지 않습니다(부가가치세법 시행령 §42). 사업자 등록을 안 해서가 아니라 <strong>면세 용역</strong>이기 때문입니다. 이 경우 보수에서 ${FT_PCT}(소득세 ${taxPct(FT.income)} + 지방소득세 ${taxPct(FT.local)})가 원천징수되고${FT_CHANGE_NOTE}, 다음 해 5월 종합소득세 신고로 정산합니다. 반대로 사무실을 두거나 직원을 쓰거나 물건을 팔면 과세사업자로 등록해 부가세를 신고해야 하고, 등록하지 않으면 미등록 가산세가 붙습니다.`,
   },
   {
     q: '부가세 신고는 언제 해야 하나요?',
@@ -101,7 +112,7 @@ const FAQ_LD = [
   },
   {
     q: '실입금 100만원 받으려면 청구를 얼마 해야 하나요?',
-    a: `계산기의 「실입금 역산」 탭이 사업자 유형·플랫폼 수수료별로 계산합니다(부가세는 신고·납부로 빠져나가는 돈이라 실수입에서 제외). 부가세 별도 사업자 직거래는 ${man(SCENARIOS[3].totalCharge)} 원, 3.3% 프리랜서 직거래는 약 ${man(SCENARIOS[0].totalCharge)} 원, 수수료 20% 플랫폼을 쓰는 프리랜서는 약 ${man(SCENARIOS[2].totalCharge)} 원을 청구해야 합니다. 받은 부가세는 본인 돈이 아니므로 별도 계좌에 떼어 두었다가 신고 때 납부하세요.`,
+    a: `계산기의 「실입금 역산」 탭이 사업자 유형·플랫폼 수수료별로 계산합니다(부가세는 신고·납부로 빠져나가는 돈이라 실수입에서 제외). 부가세 별도 사업자 직거래는 ${man(SCENARIOS[3].totalCharge)} 원, ${FT_PCT} 프리랜서 직거래는 약 ${man(SCENARIOS[0].totalCharge)} 원, 수수료 20% 플랫폼을 쓰는 프리랜서는 약 ${man(SCENARIOS[2].totalCharge)} 원을 청구해야 합니다. 받은 부가세는 본인 돈이 아니므로 별도 계좌에 떼어 두었다가 신고 때 납부하세요.`,
   },
   {
     q: '일반과세자 vs 간이과세자 어느 게 유리한가요?',
@@ -129,7 +140,7 @@ export default function VatPage() {
 
       <UpdatedMeta date="2026년 9월" basis="2026년 부가가치세법 기준 (간이과세 기준 1억 400만 원, 2024.7.1 시행)" sources={[{"label":"국세청","href":"https://www.nts.go.kr"},{"label":"홈택스","href":"https://hometax.go.kr"},{"label":"국가법령정보센터 부가가치세법","href":"https://www.law.go.kr/법령/부가가치세법"},{"label":"국가법령정보센터 부가가치세법 시행령","href":"https://www.law.go.kr/법령/부가가치세법시행령"}]} />
 
-      <VatClient />
+      <VatClient buildDate={BUILD_DATE} />
 
       <GuideDivider />
 
@@ -306,11 +317,12 @@ export default function VatPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, margin: '16px 0' }}>
         <div style={box}>
-          <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, marginBottom: 6 }}>3.3% 원천징수 (프리랜서)</p>
+          <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, marginBottom: 6 }}>{FT_PCT} 원천징수 (프리랜서)</p>
           <ul style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.85, paddingLeft: 16, margin: 0 }}>
             <li>면세 인적용역 제공자에게 적용</li>
             <li>지급하는 쪽이 떼고 입금</li>
-            <li>소득세 3% + 지방소득세 0.3%</li>
+            <li>소득세 {taxPct(FT.income)} + 지방소득세 {taxPct(FT.local)}</li>
+            {FT_CHANGE_NOTE && <li>{FT_NEXT.year}년 1월 1일 지급분부터 {taxPct(FT_NEXT.after.total)}(소득세 {taxPct(FT_NEXT.after.income)} + 지방소득세 {taxPct(FT_NEXT.after.local)})</li>}
             <li>5월 종합소득세 신고 때 정산 (환급 또는 추가 납부)</li>
           </ul>
         </div>
@@ -325,7 +337,7 @@ export default function VatPage() {
         </div>
       </div>
       <Callout tone="warn" title="원천세와 부가세는 전혀 다른 세금입니다">
-        3.3%는 내 소득세를 미리 내는 것이라 5월에 정산하면 돌려받을 수도 있지만, 부가세는 거래처가 낸 세금을 잠시 맡아 두는 것입니다. 과세사업자라면 받은 부가세를 별도 계좌에 떼어 두어야 신고 때 자금이 모자라지 않습니다.
+        원천세 {FT_PCT}는 내 소득세를 미리 내는 것이라 5월에 정산하면 돌려받을 수도 있지만, 부가세는 거래처가 낸 세금을 잠시 맡아 두는 것입니다. 과세사업자라면 받은 부가세를 별도 계좌에 떼어 두어야 신고 때 자금이 모자라지 않습니다.
       </Callout>
 
       {/* ── 5. 부가세 별도 vs 포함 ── */}
@@ -412,7 +424,7 @@ export default function VatPage() {
               [`간이과세자 (${eok(SIMPLIFIED_INVOICE_THRESHOLD)} 원↑)`, '발급 의무', '홈택스 전자세금계산서'],
               [`간이과세자 (${eok(SIMPLIFIED_INVOICE_THRESHOLD)} 원↓·신규)`, '발급 불가 (영수증만)', '신용카드 전표·현금영수증'],
               ['면세사업자', '계산서 발급 (부가세 없음)', '홈택스 전자계산서'],
-              ['면세 인적용역 프리랜서', '발급하지 않음 (3.3% 원천징수)', '용역계약서·원천징수영수증으로 증빙'],
+              ['면세 인적용역 프리랜서', `발급하지 않음 (${FT_PCT} 원천징수)`, '용역계약서·원천징수영수증으로 증빙'],
             ].map((row, i) => (
               <tr key={i} style={rowStyle(i)}>
                 <td style={{ ...td, fontWeight: 600 }}>{row[0]}</td>
@@ -474,7 +486,7 @@ export default function VatPage() {
       <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
         {[
-          { href: '/tools/finance/freelance-tax', name: '프리랜서 종합소득세', desc: '3.3% 원천징수 5월 정산' },
+          { href: '/tools/finance/freelance-tax', name: '프리랜서 종합소득세', desc: `${FT_PCT} 원천징수 5월 정산` },
           { href: '/tools/finance/salary',   name: '연봉 실수령액 계산기', desc: '사업소득과 근로소득 세후 비교' },
           { href: '/tools/finance/loan',     name: '대출이자 계산기',      desc: '사업 운영자금 대출 이자 계산' },
           { href: '/tools/finance/compound', name: '복리 계산기',          desc: '절세한 금액으로 장기 투자 시뮬레이션' },

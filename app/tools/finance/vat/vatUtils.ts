@@ -5,6 +5,8 @@
    정확한 신고는 홈택스 또는 세무사 권장.
    ────────────────────────────────────────────────────── */
 
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
+
 /* ─── 간이과세 부가가치율 (2026년 한국) ─── */
 export interface SimplifiedRate {
   id: string
@@ -31,12 +33,28 @@ export const SIMPLIFIED_INVOICE_THRESHOLD = 48_000_000    // 간이 세금계산
 /** 간이과세자 납부의무 면제 — 해당 과세기간 공급대가 4,800만원 미만 (부가가치세법 §69①). 신고는 해야 함 */
 export const SIMPLIFIED_EXEMPT_THRESHOLD = 48_000_000
 
-/* ─── 프리랜서 원천세 ─── */
-export const FREELANCER_TAX = {
-  income: 0.03,      // 소득세
-  local: 0.003,      // 지방소득세
-  total: 0.033,      // 합계
+/* ─── 프리랜서 원천세 — 지급일 기준(소득세법 §129①3호, lib/krIncomeTax humanServiceWithholdingRateAt)
+   2026년 지급분 소득세 3% + 지방소득세 0.3% = 3.3%, 2027.1.1 지급분부터 2% + 0.2% = 2.2% (2026년 세법 개정) ─── */
+export interface FreelancerTax {
+  income: number     // 소득세
+  local: number      // 지방소득세 (소득세의 10%)
+  total: number      // 합계
 }
+const tidy6 = (r: number) => Math.round(r * 1e6) / 1e6
+/** 지급일('YYYY-MM-DD') → 프리랜서(인적용역 사업소득) 원천세율 */
+export function freelancerTaxAt(payDate: string): FreelancerTax {
+  const income = humanServiceWithholdingRateAt(payDate)
+  const local = tidy6(income * LOCAL_INCOME_TAX_RATIO)
+  return { income, local, total: tidy6(income + local) }
+}
+/** 원천세율이 바뀌는 지급일과 그 뒤 세율 — 바뀌기 전 날짜로 계산할 때 '언제부터 얼마'를 같이 알린다 */
+export const FREELANCER_TAX_CHANGE = {
+  from: HUMAN_SERVICE_WITHHOLDING_CHANGE.from,
+  year: Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4)),
+  after: freelancerTaxAt(HUMAN_SERVICE_WITHHOLDING_CHANGE.from),
+}
+/** 비율 → '3.3%' 꼴 */
+export const taxPct = (r: number): string => `${+(r * 100).toFixed(2)}%`
 
 /* ─── 한국 결제 플랫폼 수수료 ─── */
 export interface PlatformFee {
@@ -178,8 +196,9 @@ export function compareExclusiveInclusive(amount: number, rate = 0.10): Exclusiv
 export interface NetCalcInput {
   targetNet: number               // 받고 싶은 실입금
   isVatExclusive: boolean         // 부가세 별도(true) / 포함(false)
-  isFreelancer: boolean           // 프리랜서 3.3% 원천세
+  isFreelancer: boolean           // 프리랜서 원천세(지급일 기준 3.3% → 2027년 지급분부터 2.2%)
   platformFeeRate: number         // %
+  payDate: string                 // 지급일 'YYYY-MM-DD' — 프리랜서 원천세율을 정한다
 }
 
 export interface NetCalcResult {
@@ -195,7 +214,7 @@ export interface NetCalcResult {
 
 export function reverseCalcGrossAmount(input: NetCalcInput): NetCalcResult | null {
   const vatRate = input.isVatExclusive ? 0.10 : 0
-  const withholdingRate = input.isFreelancer ? FREELANCER_TAX.total : 0
+  const withholdingRate = input.isFreelancer ? freelancerTaxAt(input.payDate).total : 0
   const platformRate = input.platformFeeRate / 100
 
   // 실입금(본인 순수입, 부가세 제외) 목표 → 필요 공급가액 역산
@@ -218,7 +237,7 @@ export function reverseCalcGrossAmount(input: NetCalcInput): NetCalcResult | nul
   if (vat > 0) steps.push({ label: `부가세 (10%)`, value: vat, sign: '+' })
   steps.push({ label: '총 청구액', value: totalCharge, sign: '=' })
   if (platformFee > 0) steps.push({ label: `플랫폼 수수료 (${input.platformFeeRate}%)`, value: -platformFee, sign: '-' })
-  if (withholding > 0) steps.push({ label: '원천세 (3.3%)', value: -withholding, sign: '-' })
+  if (withholding > 0) steps.push({ label: `원천세 (${taxPct(withholdingRate)})`, value: -withholding, sign: '-' })
   if (vat > 0) steps.push({ label: '부가세 신고·납부 (통과)', value: -vat, sign: '-' })
   steps.push({ label: '최종 실수입', value: finalReceived, sign: '=' })
 
@@ -322,9 +341,9 @@ export interface FreelancerVsBusinessRow {
   description: string
 }
 
-export function buildScenarioTable(targetNet: number): FreelancerVsBusinessRow[] {
+export function buildScenarioTable(targetNet: number, payDate: string): FreelancerVsBusinessRow[] {
   const cases: { type: string; isVatExclusive: boolean; isFreelancer: boolean; platformFeeRate: number; description: string }[] = [
-    { type: '프리랜서 (직거래, 3.3%)',           isVatExclusive: false, isFreelancer: true,  platformFeeRate: 0,    description: '원천세만 차감' },
+    { type: `프리랜서 (직거래, ${taxPct(freelancerTaxAt(payDate).total)})`, isVatExclusive: false, isFreelancer: true,  platformFeeRate: 0,    description: '원천세만 차감' },
     { type: '프리랜서 + 네이버페이 2.5%',         isVatExclusive: false, isFreelancer: true,  platformFeeRate: 2.5,  description: '원천세 + 결제 수수료' },
     { type: '프리랜서 + 크몽 20%',                isVatExclusive: false, isFreelancer: true,  platformFeeRate: 20,   description: '큰 수수료 + 원천세' },
     { type: '사업자 (직거래, 부가세 별도)',       isVatExclusive: true,  isFreelancer: false, platformFeeRate: 0,    description: '가장 명료한 형태' },
@@ -334,7 +353,7 @@ export function buildScenarioTable(targetNet: number): FreelancerVsBusinessRow[]
   return cases.map(c => {
     const r = reverseCalcGrossAmount({
       targetNet, isVatExclusive: c.isVatExclusive,
-      isFreelancer: c.isFreelancer, platformFeeRate: c.platformFeeRate,
+      isFreelancer: c.isFreelancer, platformFeeRate: c.platformFeeRate, payDate,
     })
     return {
       type: c.type,

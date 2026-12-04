@@ -3,7 +3,9 @@
    2026년 프리랜서 종합소득세 계산
    ────────────────────────────────────────────────────── */
 
-import { BRACKETS_2026 } from '@/lib/krIncomeTax'
+import {
+  BRACKETS_2026, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingRateAt, humanServiceWithholdingTotalAt,
+} from '@/lib/krIncomeTax'
 import {
   EXPENSE_RATES, SIMPLE_EXCESS_THRESHOLD, HUMAN_SERVICE_SIMPLE_LIMIT, HUMAN_SERVICE_BOOK_THRESHOLD,
   simpleExcessRate, type ExpenseRate,
@@ -14,6 +16,15 @@ import {
 
 /** 계산 귀속연도 — 세율표(BRACKETS_2026)와 같은 해. 노란우산 한도처럼 연도별로 바뀌는 lib 표를 이 키로 조회한다 */
 export const FREELANCE_TAX_YEAR = 2026
+
+/** 이 귀속연도에 떼인 원천징수 — 그해 지급분 세율(소득세법 §129①3호, lib/krIncomeTax 지급일 기준).
+ *  2026년 지급분 3%(+지방소득세 = 3.3%), 2027.1.1 지급분부터 2%(2.2%) — 귀속연도를 올리면 따라 바뀐다 */
+export const WITHHOLDING_RATE = humanServiceWithholdingRateAt(FREELANCE_TAX_YEAR)
+/** 위 세율 + 지방소득세(그 10%) — 계산기는 이 합계를 '이미 낸 세금'으로 본다 */
+export const WITHHOLDING_TOTAL_RATE = humanServiceWithholdingTotalAt(FREELANCE_TAX_YEAR)
+/** 원 미만 버림 — 부동소수 꼬리(매출 × 0.022 = 1,319,999.9999…)가 1원을 깎지 않게. 정수 매출 × 이 세율들의
+ *  참값 소수부는 0.001 단위라 1e-6을 더해도 다른 값은 바뀌지 않는다(3%·3.3%·2%·2.2%, 매출 2억까지 검산) */
+export const floorWon = (x: number): number => Math.floor(x + 1e-6)
 
 /* ─── 종합소득세 누진세율 (2026년 기준) — lib/krIncomeTax에서 파생 ─── */
 export interface TaxBracket {
@@ -184,7 +195,7 @@ export interface CalcResult {
   finalTax: number             // 결정세액
 
   // 원천징수·환급
-  withholding: number          // 원천징수액 (3.3% 또는 직접 입력)
+  withholding: number          // 원천징수액 (소득세분 WITHHOLDING_RATE 또는 직접 입력)
   localTax: number             // 지방소득세 (결정세액 × 10%)
   totalTax: number             // 결정세액 + 지방소득세
   refund: number               // 환급액 (양수) 또는 추가납부 (음수)
@@ -326,20 +337,20 @@ export function calculate(inputs: CalcInputs): CalcResult {
   // 결정세액
   const finalTax = Math.max(0, computedTax - taxCredit)
 
-  // 원천징수
+  // 원천징수 — 소득세분(2026년 지급분 3%)
   const withholding = inputs.withholdingMode === 'manual'
     ? Math.max(0, inputs.prevYearWithholding)
-    : Math.floor(inputs.revenue * 0.03)  // 3% (소득세분 - 지방세는 별도 처리 흐름)
+    : floorWon(inputs.revenue * WITHHOLDING_RATE)
 
   // 지방소득세 (결정세액의 10%)
-  const localTax = Math.floor(finalTax * 0.1)
+  const localTax = Math.floor(finalTax * LOCAL_INCOME_TAX_RATIO)
 
-  // 원천징수에는 보통 3.3% (소득세 3% + 지방세 0.3%) 모두 포함되어 있으므로
+  // 원천징수에는 소득세분과 지방소득세분(그 10%)이 함께 떼여 있으므로(2026년 지급분 3% + 0.3% = 3.3%)
   // 종합 비교를 위해 [국세분 환급 + 지방세분 환급] 합산
-  // 단순화: 매출 × 3.3% 전체를 미리 낸 세금으로 보고, 결정세액 + 지방세와 비교
+  // 단순화: 매출 × 합계율 전체를 미리 낸 세금으로 보고, 결정세액 + 지방세와 비교
   const fullWithholding = inputs.withholdingMode === 'manual'
     ? Math.max(0, inputs.prevYearWithholding)
-    : Math.floor(inputs.revenue * 0.033)
+    : floorWon(inputs.revenue * WITHHOLDING_TOTAL_RATE)
   const totalTax = finalTax + localTax
   const refund = fullWithholding - totalTax  // 양수 = 환급, 음수 = 추가납부
 

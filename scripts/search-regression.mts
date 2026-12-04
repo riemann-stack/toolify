@@ -79,6 +79,7 @@ export const CASES: SearchCase[] = [
   { q: '10km 페이스', top1: ['/tools/sports/pace'], strict: true },
   { q: '연봉 3000', top1: [F + 'salary'] },
   { q: '3.3% 세금', top1: [F + 'freelance-tax'], top3: [F + 'salary'] },
+  { q: '2.2% 세금', top1: [F + 'freelance-tax'], note: '2027.1.1 지급분부터 프리랜서 원천징수 2.2%' },
 
   // ── 타이핑 중(공백 없이 접미사를 치다 만 상태) ──
   { q: '연봉계', top1: [F + 'salary'] },
@@ -99,6 +100,8 @@ export const CASES: SearchCase[] = [
   { q: '양도세', top1: [F + 'capital-gains-tax'], absent: [F + 'car-tax'] },
   { q: '양도세 계산기', top1: [F + 'capital-gains-tax'], absent: [F + 'car-tax'] },
   { q: '양도소득세', top1: [F + 'capital-gains-tax'] },
+  { q: '양도세 기본공제', top1: [F + 'capital-gains-tax'], note: '2027.1.1 이후 양도분 10년 거주 1주택 기본공제 확대' },
+  { q: '장기거주 소득공제', top1: [F + 'capital-gains-tax'], note: '2028.1.1 이후 양도분 장기보유특별공제 개편' },
   { q: '취득세', top1: [F + 'acquisition-tax', F + 'auction', F + 'real-estate'], future: [F + 'acquisition-tax'] },
   { q: '부동산 취득세', top1: [F + 'acquisition-tax', F + 'auction', F + 'real-estate'], future: [F + 'acquisition-tax'] },
   { q: '자동차 취득세', top1: [F + 'car-tax'] },

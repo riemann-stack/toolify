@@ -8,6 +8,7 @@ import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import * as rules from '../../lib/krLoanRules'
 import * as auction from '../../app/tools/finance/auction/auctionUtils'
+import * as dsr from '../../app/tools/finance/dsr/dsrUtils'
 
 describe('규제 수치', () => {
   test('LTV·스트레스·DSR 상수', () => {
@@ -85,5 +86,42 @@ describe('auction calcLoan — DSR 40%', () => {
     const stress = auction.calcLoan(100_000, 100_000, 70, 4, 30, 6_000, 0, Infinity, 3)
     assert.ok(stress.dsrLimit < base.dsrLimit)
     assert.ok(Math.abs(stress.monthlyPayment - auction.monthlyPayment(stress.loanAmount, 4, 30)) < 1e-9)
+  })
+})
+
+/* 스트레스 DSR — 금리 유형별 적용비율 (금융위원회 공고 제2026-362호 2026.6.18 표, 「스트레스 DSR 도입방안」 2023.12.27)
+   [손계산] 비중 = 고정기간(금리변동주기) ÷ 만기. 3단계 혼합 80/60/40·주기 40/30/20, 1·2단계 혼합 60/40/20·주기 30/20/10
+     (30% 미만 / 30~50% / 50~70%), 70% 이상 미적용, 고정기간 5년 미만은 변동형처럼 100%.
+     만기 30년: 5년 = 16.7%(30% 미만), 9년 = 30%(30~50%), 15년 = 50%(50~70%), 21년 = 70%(미적용) — 도입방안 예시 '5~9년·9~15년·15~21년'.
+   가산금리 = 기준 스트레스 금리 × 단계 적용률 × 유형 비율:
+     3단계 혼합 1.5 × 100% × 80% = 1.2%p · 3단계 주기(수도권 3.0) 3.0 × 100% × 40% = 1.2%p
+     2단계(지방 주담대 유예) 혼합 1.5 × 50% × 60% = 0.45%p · 주기 1.5 × 50% × 30% = 0.225%p */
+
+describe('스트레스 DSR 금리 유형 적용비율', () => {
+  test('비중 구간 경계 — 만기 30년', () => {
+    const f = (t: 'mixed' | 'periodic', ph: 1 | 2 | 3, fy: number, ty = 30) => rules.stressRateTypeRatio(t, ph, fy, ty)
+    assert.deepEqual([5, 8, 9, 14, 15, 20, 21, 30].map(y => f('mixed', 3, y)), [0.8, 0.8, 0.6, 0.6, 0.4, 0.4, 0, 0])
+    assert.deepEqual([5, 8, 9, 14, 15, 20, 21, 30].map(y => f('periodic', 3, y)), [0.4, 0.4, 0.3, 0.3, 0.2, 0.2, 0, 0])
+    assert.deepEqual([5, 9, 15, 21].map(y => f('mixed', 2, y)), [0.6, 0.4, 0.2, 0])
+    assert.deepEqual([5, 9, 15, 21].map(y => f('periodic', 1, y)), [0.3, 0.2, 0.1, 0])
+  })
+  test('고정기간 5년 미만은 100%, 만기 40년·5년 주기는 30% 미만', () => {
+    assert.equal(rules.stressRateTypeRatio('mixed', 3, 4, 30), 1)
+    assert.equal(rules.stressRateTypeRatio('periodic', 2, 4.9, 40), 1)
+    assert.equal(rules.stressRateTypeRatio('periodic', 3, 5, 40), 0.4)
+    assert.equal(rules.stressRateTypeRatio('mixed', 3, 5, 0), 1)
+  })
+  test('계산기 유형율 = 보통 상품 구간(30% 미만) — 3단계 80/40, 1·2단계 60/30', () => {
+    const p = (id: 1 | 2 | 3) => dsr.STRESS_PHASES.find(x => x.id === id)!
+    assert.deepEqual((['variable', 'mixed', 'periodic', 'fixed'] as const).map(t => dsr.rateTypeFactor(t, 3)), [1, 0.8, 0.4, 0])
+    assert.deepEqual((['variable', 'mixed', 'periodic', 'fixed'] as const).map(t => dsr.rateTypeFactor(t, 2)), [1, 0.6, 0.3, 0])
+    const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-12, `${a} ≠ ${b}`)
+    near(dsr.appliedStressRate(1.5, p(3), 'mixed'), 1.2)
+    near(dsr.appliedStressRate(3.0, p(3), 'periodic'), 1.2)
+    near(dsr.appliedStressRate(3.0, p(3), 'variable'), 3.0)
+    near(dsr.appliedStressRate(1.5, p(2), 'mixed'), 0.45)
+    near(dsr.appliedStressRate(1.5, p(2), 'periodic'), 0.225)
+    near(dsr.appliedStressRate(1.5, p(1), 'mixed'), 0.225)
+    assert.equal(dsr.appliedStressRate(3.0, p(3), 'fixed'), 0)
   })
 })

@@ -4,18 +4,20 @@
 import Link from 'next/link'
 import Callout from '@/components/Callout'
 import DataFigure from '@/components/DataFigure'
-import { calculate, type CalcInputs } from '@/app/tools/finance/freelance-tax/freelanceTaxUtils'
+import {
+  calculate, FREELANCE_TAX_YEAR, WITHHOLDING_RATE, WITHHOLDING_TOTAL_RATE, type CalcInputs,
+} from '@/app/tools/finance/freelance-tax/freelanceTaxUtils'
 import { calc4Insurance, pensionBaseForYear, type InsuranceYear } from '@/app/tools/finance/4-insurance/fourInsuranceUtils'
 import { SIMPLIFIED_EXEMPT_THRESHOLD, SIMPLIFIED_THRESHOLD } from '@/app/tools/finance/vat/vatUtils'
 import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
 import { EXPENSE_RATES, HUMAN_SERVICE_SIMPLE_LIMIT } from '@/lib/krExpenseRates'
-import { BUSINESS_WITHHOLDING_RATE } from '@/lib/krHourlyPay'
-import { LOCAL_INCOME_TAX_RATIO } from '@/lib/krIncomeTax'
+import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingTotalAt } from '@/lib/krIncomeTax'
 import { BIZ_TAX_DEADLINES, NO_BOOK_PENALTY } from '@/lib/collections'
 import { kstTodayStr } from '@/lib/todayInfo'
 import { GuideSources, manwon, pct, won, type CollectionGuide } from './shared'
 
-/** 예시 프리랜서 — 소프트웨어 프리랜서(940926), 장부 없이 추계 신고, 부양가족 없음, 3.3% 원천징수, 직전 연도 수입 = 올해 수입 */
+/** 예시 프리랜서 — 소프트웨어 프리랜서(940926), 장부 없이 추계 신고, 부양가족 없음, 종합소득세 계산기 귀속연도의 원천징수
+ *  (2026년 지급분 3.3%, 2027.1.1 지급분부터 2.2% — lib/krIncomeTax), 직전 연도 수입 = 올해 수입 */
 const FREELANCER: Omit<CalcInputs, 'revenue'> = {
   industryId: 'developer', expenseMode: 'simple', bookExpenses: 0, isNewBusiness: false,
   customRates: false, customSimpleRate: 0, customBaseRate: 0,
@@ -47,7 +49,10 @@ function Body() {
     companySize: 'under150', year: rateYear, pensionPeriod: pensionBaseForYear(rateYear, asOf),
   })
   const netPrice = MENU.price / 1.1
-  const withholdingPct = BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO)
+  const withholdingPct = WITHHOLDING_TOTAL_RATE
+  // 원천징수세율이 바뀌는 해(2026년 세법 개정) — 표는 계산기 귀속연도 기준이라, 그 뒤에 바뀌면 한 줄로 알린다
+  const wChangeYear = Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4))
+  const wNextPct = humanServiceWithholdingTotalAt(HUMAN_SERVICE_WITHHOLDING_CHANGE.from)
 
   return (
     <>
@@ -60,8 +65,9 @@ function Body() {
 
       <h2>프리랜서 종합소득세, 수입이 늘 때 생기는 계단</h2>
       <p>
-        {pct(withholdingPct, 1)}(소득세 {pct(BUSINESS_WITHHOLDING_RATE, 0)} + 지방소득세)를 떼고 받는 프리랜서는 5월에 1년 치를 정산합니다. 아래 표는 소프트웨어 프리랜서(단순경비율 {rate.simpleRate}%, 기준경비율 {rate.baseRate}%)가
-        장부 없이 추계로 신고하고, 직전 연도 수입도 같은 수준이라고 가정한 결과입니다.
+        {pct(withholdingPct, 1)}(소득세 {pct(WITHHOLDING_RATE, 0)} + 지방소득세)를 떼고 받는 프리랜서는 5월에 1년 치를 정산합니다. 아래 표는 소프트웨어 프리랜서(단순경비율 {rate.simpleRate}%, 기준경비율 {rate.baseRate}%)가
+        장부 없이 추계로 신고하고, 직전 연도 수입도 같은 수준이라고 가정한 {FREELANCE_TAX_YEAR}년 귀속 결과입니다.
+        {FREELANCE_TAX_YEAR < wChangeYear && <>{' '}{wChangeYear}년 1월 1일 지급분부터는 원천징수가 {pct(wNextPct, 1)}로 줄어(2026년 세법 개정) 미리 내는 세금이 줄어드는 만큼 {wChangeYear}년 귀속 정산에서는 환급이 줄거나 추가 납부가 늘어납니다.</>}
       </p>
       <DataFigure n={1} title="수입별 종합소득세 정산(지방소득세 포함)" unit="부양가족 없음·장부 없음" source={<>계산: 결정세액은 종합소득세 계산기와 같은 식(소득세법 §55·§80, 국세청 경비율), 무기장 가산세는 계산기 결과에 없는 항목이라 따로 더함(소득세법 §81의5·지방세법 §99) — 원천징수는 수입의 {pct(withholdingPct, 1)}</>}>
         <table>

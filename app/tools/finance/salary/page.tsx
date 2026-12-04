@@ -13,9 +13,9 @@ import {
   BRACKETS_2026, LOCAL_INCOME_TAX_RATIO, bracketOf, progressiveTax, WITHHOLDING_CHILD_AGE,
   NONTAX_MEAL_MONTHLY, NONTAX_CAR_MONTHLY, NONTAX_CHILDCARE_MONTHLY, NONTAX_CHILDCARE_MAX_AGE,
   NONTAX_RESEARCH_MONTHLY, NONTAX_PRESS_MONTHLY, NONTAX_PRODUCTION_OVERTIME,
+  HUMAN_SERVICE_WITHHOLDING_CHANGE, humanServiceWithholdingTotalAt,
 } from '@/lib/krIncomeTax'
 import { childCreditBirthYears, YEAR_END_TAX_YEAR, PERSONAL_DEDUCTION } from '@/lib/krYearEndTax'
-import { BUSINESS_WITHHOLDING_RATE } from '@/lib/krHourlyPay'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import { todayStr } from '@/lib/date'
@@ -50,6 +50,8 @@ const man = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
 const manSp = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만 원`
 const manN = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만`
 const pctText = (r: number) => `${+(r * 100).toFixed(2)}%`
+/** 프리랜서(인적용역 사업소득) 원천징수세율이 바뀌는 해 — lib/krIncomeTax 지급일 기준(2026년 세법 개정: 3.3% → 2.2%) */
+const BIZ_CHANGE_YEAR = Number(HUMAN_SERVICE_WITHHOLDING_CHANGE.from.slice(0, 4))
 /* 비과세 예시 — 식대 + 자가운전보조금 + 육아수당 한도를 모두 받는 경우 (월 60만, lib/krIncomeTax) */
 const NT_ALL3 = NONTAX_MEAL_MONTHLY + NONTAX_CAR_MONTHLY + NONTAX_CHILDCARE_MONTHLY
 /* FAQ '고연봉일수록' — 24% 구간 상한(8,800만)과 다음 구간 세율 */
@@ -123,7 +125,7 @@ const FAQ_LD = [
               },
               {
                 q: '프리랜서·개인사업자는 이 계산기를 사용할 수 없나요?',
-                a: `이 계산기는 4대보험에 가입된 근로소득자(직장인) 기준입니다. 프리랜서는 ${pctText(BUSINESS_WITHHOLDING_RATE * (1 + LOCAL_INCOME_TAX_RATIO))} 원천징수가 적용되며 종합소득세 신고를 통해 정산합니다. 개인사업자는 종합소득세·부가세 별도 계산이 필요합니다.`,
+                a: `이 계산기는 4대보험에 가입된 근로소득자(직장인) 기준입니다. 프리랜서는 ${pctText(humanServiceWithholdingTotalAt(BIZ_CHANGE_YEAR - 1))} 원천징수(${BIZ_CHANGE_YEAR}년 1월 1일 지급분부터 ${pctText(humanServiceWithholdingTotalAt(HUMAN_SERVICE_WITHHOLDING_CHANGE.from))})가 적용되며 종합소득세 신고를 통해 정산합니다. 개인사업자는 종합소득세·부가세 별도 계산이 필요합니다.`,
               },
               {
                 q: '본 계산기와 실제 월급명세서가 다른 이유는?',

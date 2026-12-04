@@ -9,7 +9,7 @@ import {
   type CalcInputs, type CalcResult, type Scenario,
   INDUSTRIES, PROGRESSIVE_BRACKETS, getIndustry, effectiveRates, simpleExcessRate,
   calculate, buildScenarios, simulateDeduction, recommendSavings,
-  yellowUmbrellaLimit, fmtKRW, fmtKRWPrecise,
+  yellowUmbrellaLimit, fmtKRW, fmtKRWPrecise, WITHHOLDING_TOTAL_RATE, floorWon,
 } from './freelanceTaxUtils'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
@@ -486,7 +486,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
             aria-pressed={inputs.withholdingMode === 'auto'}
             className={`${styles.pill} ${inputs.withholdingMode === 'auto' ? styles.pillActive : ''}`}
             onClick={() => update('withholdingMode', 'auto')}>
-            자동 (매출 × 3.3%)
+            자동 (매출 × {+(WITHHOLDING_TOTAL_RATE * 100).toFixed(2)}%)
           </button>
           <button
             type="button"
@@ -564,7 +564,7 @@ function QuickCalcTab({ inputs, result, update, legacyIndustry }: {
             ['= 결정세액 (소득세)',   fmtKRWPrecise(result.finalTax),                          'sum'],
             ['+ 지방소득세 (10%)',    fmtKRWPrecise(result.localTax),                          ''],
             ['총 부담세액',          fmtKRWPrecise(result.totalTax),                          'total'],
-            ['원천징수 (이미 낸 세금)', `- ${fmtKRWPrecise(inputs.withholdingMode === 'manual' ? inputs.prevYearWithholding : Math.floor(inputs.revenue * 0.033))}`, 'minus'],
+            ['원천징수 (이미 낸 세금)', `- ${fmtKRWPrecise(inputs.withholdingMode === 'manual' ? inputs.prevYearWithholding : floorWon(inputs.revenue * WITHHOLDING_TOTAL_RATE))}`, 'minus'],
           ].map(([label, value, kind], i) => (
             <div key={i} className={`${styles.flowRow} ${kind === 'sum' ? styles.flowRowSum : ''} ${kind === 'total' ? styles.flowRowTotal : ''}`}>
               <span className={styles.flowLabel}>{label}</span>

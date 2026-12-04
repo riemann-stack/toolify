@@ -7,7 +7,8 @@
          · 국민연금법 시행령 §2 4호·국민건강보험법 시행령 §9 1호·고용보험법 시행령 §3①·②(월 60시간 미만 제외, 고용은 주 15시간 미만 포함·3개월 이상 적용)
          · 고용보험법 §10①2호·②(법률 제21473호 부칙 §1 — 2027.1.1부터 소득기준, 금액 미정 → 적용 가정)
          · 국민연금법 부칙 <법률 제20903호> §4① 근로자 요율 2026 4.75% · 2027 5.00%
-         · 소득세법 §129①3호(사업소득 3%) + 지방소득세 10%, §86 1호·시행령 §149의3(인적용역 소액부징수 제외)
+         · 소득세법 §129①3호(사업소득 3% — 2026년 개정으로 2027.1.1 이후 지급분부터 2%) + 지방소득세 10%,
+           §86 1호·시행령 §149의3(인적용역 소액부징수 제외)
          · 최저시급 2026 10,320 / 2027 10,700 (lib)
    공통 끝수: 주급 항목 원 미만 버림 → 월 = ⌊주급 × 365 ÷ 84⌋ → 세금·보험료 10원 미만 버림
    실행: npx tsx --test tests/golden/hourlyPay.test.mts */
@@ -200,6 +201,21 @@ describe('공제 — 3.3% · 4대보험 근로자분', () => {
     assert.equal(ded(r, 'incomeTax'), 32_280)     // 1,076,228 × 3% = 32,286.84 → 10원 미만 버림
     assert.equal(ded(r, 'localTax'), 3_220)       // 32,280 × 10% = 3,228 → 3,220
     assert.equal(r.monthlyNet, 1_040_728)
+  })
+  test('2027 지급분: 사업소득 2% + 지방소득세 0.2% = 2.2% (소득세법 §129①3호, 2026.12.2 국회 의결 — 2027.1.1 이후 지급분)', () => {
+    const r26 = calcHourlyPay({ ...DEFAULT_INPUT, deduction: 'biz33' })
+    const r27 = calcHourlyPay({ ...DEFAULT_INPUT, year: 2027, deduction: 'biz33' })
+    assert.equal(r26.bizRate, 0.03)
+    assert.equal(r27.bizRate, 0.02)
+    assert.equal(r27.monthlyGross, 1_076_228)     // 같은 시급·시간이면 월 급여는 같고
+    assert.equal(ded(r27, 'incomeTax'), 21_520)   // 1,076,228 × 2% = 21,524.56 → 10원 미만 버림
+    assert.equal(ded(r27, 'localTax'), 2_150)     // 21,520 × 10% = 2,152 → 2,150
+    assert.equal(r27.monthlyNet, 1_052_558)       // 3.3%(1,040,728)보다 11,830원 더 받는다
+    const m = calcHourlyPay({ ...DEFAULT_INPUT, year: 2027, hourly: 10_700, deduction: 'biz33' })
+    assert.equal(m.monthlyGross, 1_115_857)       // (20h + 주휴 4h) × 10,700 = 256,800 × 365 ÷ 84 = 1,115,857.1
+    assert.equal(ded(m, 'incomeTax'), 22_310)     // × 2% = 22,317.1 → 22,310
+    assert.equal(ded(m, 'localTax'), 2_230)       // 2,231 → 2,230
+    assert.equal(m.monthlyNet, 1_091_317)
   })
   test('4대보험 2026 · 주 40h: 연금 102,240 · 건강 77,380 · 장기요양 10,160 · 고용 19,370', () => {
     const r = base({ hoursPerDay: 8, deduction: 'insurance' })

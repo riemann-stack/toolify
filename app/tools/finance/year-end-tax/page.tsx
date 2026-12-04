@@ -16,6 +16,8 @@ import {
   MEDICAL_FLOOR_RATE, MEDICAL_RATE, PENSION_CREDIT_GROSS_CUT, PENSION_CREDIT_RATE_HIGH, PENSION_CREDIT_RATE_LOW,
   PENSION_SAVINGS_LIMIT, PENSION_TOTAL_LIMIT, RENT_GROSS_CAP, RENT_LIMIT, RENT_RATE_HIGH, RENT_RATE_LOW,
   STANDARD_TAX_CREDIT, medicalCreditBase, rentCreditRate,
+  CARD_REFORM, ELDERLY_ADD, ELDERLY_AGE, HOUSING_RENT_LOAN, IRP_YOUTH_CREDIT, RENT_YOUTH_CREDIT, dependentIncomeRuleFor, pensionAccountCreditRate,
+  rentLimitFor,
   type ChildCreditAgeRule, type YearEndInput,
 } from '@/lib/krYearEndTax'
 import { BRACKETS_2026 } from '@/lib/krIncomeTax'
@@ -117,6 +119,34 @@ const PENSION_FULL_LOW = Math.round(PENSION_TOTAL_LIMIT * PENSION_CREDIT_RATE_LO
 const RENT_EX = { gross: 45_000_000, monthlyRent: 6_000_000 }
 const RENT_EX_CREDIT = calcYearEnd(input(RENT_EX.gross, { monthlyRent: RENT_EX.monthlyRent, isHomeless: true })).rentCredit
 
+/* 2026년 세법 개정(2026.12.2 국회 본회의 통과) — 2027년 귀속(2028년 초 연말정산)부터 바뀌는 값.
+   계산기는 YEAR_END_TAX_YEAR 귀속이라 지금 값으로 계산하고, 바뀌는 값은 lib 연도 키 표에서 보간해 안내만 한다 */
+const NEXT_YEAR = CARD_REFORM.fromYear
+const DEP_NOW = dependentIncomeRuleFor(YEAR_END_TAX_YEAR)
+const DEP_NEXT = dependentIncomeRuleFor(NEXT_YEAR)
+const RENT_YOUTH = `${RENT_YOUTH_CREDIT.minAge}~${RENT_YOUTH_CREDIT.maxAge}세`
+const IRP_YOUTH = `${IRP_YOUTH_CREDIT.minAge}~${IRP_YOUTH_CREDIT.maxAge}세`
+/** 개정 예시 — 총급여 6,000만원 청년(30세)이 월세 연 1,500만원·IRP 300만원을 낼 때, 지금 값과 2027년 값.
+ *  월세 공제액은 calcYearEnd와 같은 식(한도 안 월세 × 공제율, 원 단위 반올림) */
+const REFORM_EX = { gross: 60_000_000, age: 30, rent: 15_000_000, irp: 3_000_000 }
+const reformRent = (payYear: number) =>
+  Math.round(Math.min(REFORM_EX.rent, rentLimitFor(payYear)) * rentCreditRate(REFORM_EX.gross, { payYear, youth: true }))
+const REFORM_RENT_NOW = reformRent(YEAR_END_TAX_YEAR)
+const REFORM_RENT_NEXT = reformRent(NEXT_YEAR)
+const REFORM_IRP_NOW = Math.round(REFORM_EX.irp * pensionAccountCreditRate(REFORM_EX.gross))
+const REFORM_IRP_NEXT = Math.round(REFORM_EX.irp * IRP_YOUTH_CREDIT.rate)
+/** 개정 전후 비교 표 — [항목, YEAR_END_TAX_YEAR 귀속까지, NEXT_YEAR 귀속부터] */
+const REFORM_ROWS: [string, string, string][] = [
+  ['부양가족 소득요건', `연간 소득금액 ${man(DEP_NOW.incomeLimit)}원 이하 (근로소득만 있으면 총급여 ${man(DEP_NOW.wageOnlyGrossLimit)}원 이하)`, `${man(DEP_NEXT.incomeLimit)}원 이하 (총급여 ${man(DEP_NEXT.wageOnlyGrossLimit)}원 이하)`],
+  ['월세 세액공제 한도', `연 ${man(RENT_LIMIT)}원`, `연 ${man(rentLimitFor(NEXT_YEAR))}원 (${NEXT_YEAR}년 1월 이후 낸 월세)`],
+  ['청년 월세 공제율', `총급여 ${man(PENSION_CREDIT_GROSS_CUT)}원 초과면 ${pct(RENT_RATE_HIGH)}`, `${RENT_YOUTH}는 총급여 ${RENT_CAP_TEXT} 이하면 ${pct(RENT_YOUTH_CREDIT.rate)} (${RENT_YOUTH_CREDIT.untilYear}년에 낸 월세까지)`],
+  ['청년 퇴직연금(IRP 등) 공제율', `총급여 ${man(PENSION_CREDIT_GROSS_CUT)}원 초과면 ${pct(PENSION_CREDIT_RATE_LOW)}`, `${IRP_YOUTH}는 총급여와 관계없이 ${pct(IRP_YOUTH_CREDIT.rate)} (연금저축 납입분은 그대로)`],
+  ['카드 — 대중교통 사용분', `${pct(CARD_RATE_MARKET)} (전통시장과 함께, 추가한도 포함)`, `결제수단 공제율(신용 ${pct(CARD_RATE_CREDIT)}·체크/현금 ${pct(CARD_RATE_CHECK)}), 추가한도에서 빠짐`],
+  [`카드 — 문화체육 사용분 ${pct(CARD_RATE_CULTURE)}`, `총급여 ${CARD_CUT} 이하만`, '총급여와 관계없이'],
+  ['카드 — 기본한도 초과분 추가한도', `${man(CARD_EXTRA_LIMIT_LOW)}원 (총급여 ${CARD_CUT} 초과 ${man(CARD_EXTRA_LIMIT_HIGH)}원)`, `${man(CARD_REFORM.extraLimitLow)}원 (총급여 ${CARD_CUT} 초과 ${man(CARD_REFORM.extraLimitHigh)}원) — 기본한도·자녀 가산은 그대로`],
+  ['전세대출 원리금 상환액 소득공제 대상', '무주택 세대의 세대주 (세대주가 주택 관련 공제를 받지 않으면 세대원)', `세대주와 다른 시·군·구에 사는 세대주의 배우자(근로자)도 — 배우자와 함께 사는 가족도 무주택일 때. 상환액 ${pct(HOUSING_RENT_LOAN.rate)}, 한도는 세대주와 합해 연 ${man(HOUSING_RENT_LOAN.limit)}원`],
+]
+
 const FAQ_LD = [
   {
     q: '자녀세액공제는 몇 살 자녀부터 받나요?',
@@ -140,7 +170,7 @@ const FAQ_LD = [
   },
   {
     q: '월세 세액공제는 총급여 얼마까지 받나요?',
-    a: `무주택 세대주이면서 총급여 <strong>${man(RENT_GROSS_CAP)}원 이하</strong>일 때 연 월세 ${man(RENT_LIMIT)}원 한도로 세액공제합니다. 공제율은 총급여 ${man(PENSION_CREDIT_GROSS_CUT)}원 이하면 ${pct(RENT_RATE_LOW)}, ${man(PENSION_CREDIT_GROSS_CUT)}~${man(RENT_GROSS_CAP)}원이면 ${pct(RENT_RATE_HIGH)}입니다. 예로 총급여 ${man(RENT_EX.gross)}원·연 월세 ${man(RENT_EX.monthlyRent)}원이면 ${man(RENT_EX.monthlyRent)}×${pct(rentCreditRate(RENT_EX.gross))} = ${man(RENT_EX_CREDIT)}원을 결정세액에서 깎습니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고 본인 명의로 납부해야 합니다.`,
+    a: `무주택 세대주이면서 총급여 <strong>${man(RENT_GROSS_CAP)}원 이하</strong>일 때 연 월세 ${man(RENT_LIMIT)}원 한도로 세액공제합니다. 공제율은 총급여 ${man(PENSION_CREDIT_GROSS_CUT)}원 이하면 ${pct(RENT_RATE_LOW)}, ${man(PENSION_CREDIT_GROSS_CUT)}~${man(RENT_GROSS_CAP)}원이면 ${pct(RENT_RATE_HIGH)}입니다. 예로 총급여 ${man(RENT_EX.gross)}원·연 월세 ${man(RENT_EX.monthlyRent)}원이면 ${man(RENT_EX.monthlyRent)}×${pct(rentCreditRate(RENT_EX.gross))} = ${man(RENT_EX_CREDIT)}원을 결정세액에서 깎습니다. 임대차계약서 주소와 주민등록 주소가 같아야 하고 본인 명의로 납부해야 합니다. ${NEXT_YEAR}년에 내는 월세부터는 한도가 연 ${man(rentLimitFor(NEXT_YEAR))}원으로 늘고, ${RENT_YOUTH} 청년은 총급여가 ${man(PENSION_CREDIT_GROSS_CUT)}원을 넘어도 ${RENT_CAP_TEXT} 이하면 ${pct(RENT_YOUTH_CREDIT.rate)}를 받습니다(${RENT_YOUTH_CREDIT.untilYear}년에 낸 월세까지).`,
   },
   {
     q: '맞벌이 부부는 의료비·카드를 누구에게 몰아주는 게 유리한가요?',
@@ -177,12 +207,14 @@ export default function YearEndTaxPage() {
       </p>
 
       <UpdatedMeta
-        date="2026년"
-        basis="2026년 귀속(2027년 1~2월 정산) 종합소득세율·근로소득공제·공제 한도 기준, 신용카드 자녀 한도 가산(2026년 사용분부터)·자녀세액공제 나이 상향(2026.4.21 소득세법 개정) 반영"
+        date="2026년 12월"
+        basis="2026년 귀속(2027년 1~2월 정산) 종합소득세율·근로소득공제·공제 한도 기준, 신용카드 자녀 한도 가산(2026년 사용분부터)·자녀세액공제 나이 상향(2026.4.21 소득세법 개정) 반영, 2027년 귀속부터 바뀌는 공제(2026.12.2 국회 통과 세법 개정) 안내"
         sources={[
           { label: '국세청 홈택스(hometax.go.kr)', href: 'https://hometax.go.kr' },
           { label: '국가법령정보센터 소득세법', href: 'https://www.law.go.kr/법령/소득세법' },
           { label: '국가법령정보센터 조세특례제한법', href: 'https://www.law.go.kr/법령/조세특례제한법' },
+          { label: '재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219' },
+          { label: '재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑', href: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569' },
         ]}
       />
 
@@ -258,6 +290,43 @@ export default function YearEndTaxPage() {
           </div>
         </section>
 
+        {/* 3-0. 2026년 세법 개정 — 2027년 귀속부터 바뀌는 것 (lib 연도 키 표에서 보간) */}
+        <section>
+          <h2 className="g-h2">{NEXT_YEAR}년 귀속({NEXT_YEAR + 1}년 초 연말정산)부터 바뀌는 것</h2>
+          <p className="g-p">
+            2026년 12월 2일 국회를 통과한 세법 개정으로 {NEXT_YEAR}년에 번 소득을 정산하는 {NEXT_YEAR + 1}년 초 연말정산부터 아래 공제가 바뀝니다. 이 계산기는 {YEAR_END_TAX_YEAR}년 귀속({YEAR_END_TAX_YEAR + 1}년 초 정산)이라 &lsquo;{YEAR_END_TAX_YEAR}년 귀속까지&rsquo; 열의 값으로 계산합니다.
+          </p>
+          {/* 글 칸 세 열 — 좁은 화면에서도 가로로 밀지 않고 '귀속부터' 열까지 보이게 열 폭을 고정한다 */}
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', tableLayout: 'fixed' }}>
+              <colgroup>{[25, 35, 40].map((w) => <col key={w} style={{ width: `${w}%` }} />)}</colgroup>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>항목</th>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>{YEAR_END_TAX_YEAR}년 귀속까지</th>
+                  <th scope="col" style={{ ...th, padding: '10px 8px', whiteSpace: 'normal' }}>{NEXT_YEAR}년 귀속부터</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REFORM_ROWS.map((row, i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                    <th scope="row" style={{ ...tdLabel, textAlign: 'left', padding: '10px 8px' }}>{row[0]}</th>
+                    <td style={{ padding: '10px 8px', color: 'var(--muted)' }}>{row[1]}</td>
+                    <td style={{ padding: '10px 8px', color: 'var(--text)' }}>{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-note">월세 한도·청년 월세는 {NEXT_YEAR}년 1월 1일 이후 낸 월세, 청년 퇴직연금은 그 뒤 납입분, 전세대출 공제 대상은 그 뒤 상환분부터 적용합니다. 부양가족 소득요건과 카드 공제는 {NEXT_YEAR}년 과세기간분부터입니다. 출처: 재정경제부 「2026년 세법개정안」 상세본과 국회 재정경제기획위원회 수정 의결(2026.11.30).</p>
+          <p className="g-p" style={{ marginTop: 16 }}>
+            월세는 한도와 청년 공제율이 함께 바뀌어 차이가 큽니다. 총급여 {man(REFORM_EX.gross)}원인 {REFORM_EX.age}세 직장인이 월세로 연 {man(REFORM_EX.rent)}원을 낸다면 {YEAR_END_TAX_YEAR}년에 낸 월세는 {man(Math.min(REFORM_EX.rent, RENT_LIMIT))}×{pct(rentCreditRate(REFORM_EX.gross, { payYear: YEAR_END_TAX_YEAR, youth: true }))} = {man(REFORM_RENT_NOW)}원, {NEXT_YEAR}년에 낸 월세는 {man(Math.min(REFORM_EX.rent, rentLimitFor(NEXT_YEAR)))}×{pct(rentCreditRate(REFORM_EX.gross, { payYear: NEXT_YEAR, youth: true }))} = {man(REFORM_RENT_NEXT)}원을 결정세액에서 깎습니다. 같은 사람이 IRP에 {man(REFORM_EX.irp)}원을 넣으면 세액공제가 {man(REFORM_IRP_NOW)}원({pct(pensionAccountCreditRate(REFORM_EX.gross))})에서 {man(REFORM_IRP_NEXT)}원({pct(IRP_YOUTH_CREDIT.rate)})으로 늘어납니다.
+          </p>
+          <p className="g-p">
+            소득 때문에 기본공제에서 빠졌던 부모님·배우자도 연간 소득금액이 {man(DEP_NEXT.incomeLimit)}원 이하면 다시 올릴 수 있습니다(나이 요건은 그대로). 1명당 {man(PERSONAL_DEDUCTION)}원({ELDERLY_AGE}세 이상이면 경로우대 {man(ELDERLY_ADD)}원 더)을 소득공제받습니다. 카드는 대중교통 사용분이 전통시장과 같은 {pct(CARD_RATE_MARKET)} 공제에서 빠지고 추가한도도 줄어, 대중교통을 많이 쓰던 사람은 카드 공제가 조금 줄 수 있습니다.
+          </p>
+        </section>
+
         {/* 3-1. 총급여별 결정세액·공제 효과 */}
         <section>
           <h2 className="g-h2">총급여별 결정세액과 공제 1건의 실제 효과</h2>
@@ -331,7 +400,7 @@ export default function YearEndTaxPage() {
               ['연금저축·IRP 추가 납입', `연 ${man(PENSION_TOTAL_LIMIT)}원 한도까지. 12월 말 추가 납입분도 당해 공제(${Math.round(PENSION_CREDIT_RATE_HIGH * 100)}·${pct(PENSION_CREDIT_RATE_LOW)}).`],
               [`신용카드 ${pct(CARD_THRESHOLD_RATE)} 문턱 확인`, `문턱 초과분은 체크카드·현금영수증으로 채워 공제율 ${pct(CARD_RATE_CHECK)} 적용.`],
               ['월세 세액공제 요건', `무주택 세대주·총급여 ${RENT_CAP_TEXT} 이하·계약서 주소 일치 확인.`],
-              ['부양가족 등록 점검', `소득요건 충족 부모·자녀를 누락 없이 등록(소득 ${man(DEPENDENT_INCOME_LIMIT)}원 이하).`],
+              ['부양가족 등록 점검', `소득요건 충족 부모·자녀를 누락 없이 등록(연간 소득금액 ${man(DEPENDENT_INCOME_LIMIT)}원 이하, ${NEXT_YEAR}년 귀속부터 ${man(DEP_NEXT.incomeLimit)}원).`],
               ['의료비 영수증 합산', `안경·렌즈·산후조리원 등 누락분 합산해 ${pct(MEDICAL_FLOOR_RATE)} 문턱 초과 여부 확인.`],
               ['기부금 영수증 챙기기', `정치자금·종교·지정기부금 영수증 확보(${DONATION_CUT_TEXT} 초과분 ${pct(DONATION_RATE_HIGH)}).`],
             ].map(([k, v], i) => (

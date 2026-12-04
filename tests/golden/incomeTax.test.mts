@@ -60,3 +60,27 @@ describe('원천징수 비율 상수', async () => {
     assert.deepEqual([...WITHHOLDING_RATIO_OPTIONS], [0.8, 1, 1.2])
   })
 })
+
+/* 인적용역 사업소득 원천징수 — 소득세법 §129①3호. 2026년 세법 개정(2026.12.2 국회 의결): 2027.1.1 이후 지급분부터 3% → 2%.
+   [손계산] 지방소득세 = 소득세의 10% → 2026년까지 3% + 0.3% = 3.3%, 2027년부터 2% + 0.2% = 2.2%.
+   100만원 지급: 2026.12.31 지급 33,000원(30,000 + 3,000) / 2027.1.1 지급 22,000원(20,000 + 2,000) */
+describe('인적용역 원천징수세율(지급일 기준)', async () => {
+  const { humanServiceWithholdingRateAt, humanServiceWithholdingTotalAt, HUMAN_SERVICE_WITHHOLDING_SETTLED } = await import('../../lib/krIncomeTax')
+  test('2026.12.31 지급 3% · 2027.1.1 지급 2% (날짜·연도)', () => {
+    assert.equal(humanServiceWithholdingRateAt('2026-12-31'), 0.03)
+    assert.equal(humanServiceWithholdingRateAt('2027-01-01'), 0.02)
+    assert.equal(humanServiceWithholdingRateAt('2027-01-01T09:00:00'), 0.02)
+    assert.equal(humanServiceWithholdingRateAt(2026), 0.03)
+    assert.equal(humanServiceWithholdingRateAt(2027), 0.02)
+    assert.equal(humanServiceWithholdingRateAt(2030), 0.02)
+  })
+  test('지방소득세 포함 3.3% → 2.2%, 100만원이면 33,000 → 22,000', () => {
+    assert.equal(humanServiceWithholdingTotalAt(2026), 0.033)
+    assert.equal(humanServiceWithholdingTotalAt('2027-01-01'), 0.022)
+    assert.equal(Math.round(1_000_000 * humanServiceWithholdingTotalAt('2026-12-31')), 33_000)
+    assert.equal(Math.round(1_000_000 * humanServiceWithholdingTotalAt('2027-01-01')), 22_000)
+  })
+  test('연말정산 대상 인적용역은 3% 그대로', () => {
+    assert.equal(HUMAN_SERVICE_WITHHOLDING_SETTLED, 0.03)
+  })
+})

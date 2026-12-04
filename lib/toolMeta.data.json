@@ -2127,7 +2127,7 @@
  "/tools/finance/4-insurance": {
   "slug": "/tools/finance/4-insurance",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한 기준",
   "sources": [
    {
@@ -2342,14 +2342,14 @@
    }
   ],
   "verified": {
-   "cases": 16,
+   "cases": 19,
    "scope": "취득세·지방교육세·농특세 · 경락대출 LTV·DSR 한도",
    "full": false,
    "tests": [
     "tests/golden/acquisitionTax.test.mts",
     "tests/golden/loanRules.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
@@ -2415,9 +2415,9 @@
  },
  "/tools/finance/capital-gains-tax": {
   "slug": "/tools/finance/capital-gains-tax",
-  "reviewed": "2026",
-  "updated": "2026-09-26",
-  "basis": "2026년 국세청 양도소득세 기준 · 12억 비과세·장기보유특별공제·단기 중과세율 반영",
+  "reviewed": "2026-12",
+  "updated": "2026-12-04",
+  "basis": "소득세법(2026.12.2 국회 통과 개정 반영) · 비과세·장기보유특별공제·단기 중과세율 · 이후 양도분 년 거주 1주택 기본공제",
   "sources": [
    {
     "label": "국세청 양도소득세(nts.go.kr)",
@@ -2425,7 +2425,7 @@
     "href": "https://www.nts.go.kr/"
    },
    {
-    "label": "소득세법 §89·§95·§104 (국가법령정보센터)",
+    "label": "소득세법 §89·§95·§103·§104 (국가법령정보센터)",
     "org": "",
     "href": "https://www.law.go.kr/법령/소득세법"
    },
@@ -2433,6 +2433,16 @@
     "label": "소득세법 시행령 §154·§162",
     "org": "",
     "href": "https://www.law.go.kr/법령/소득세법시행령"
+   },
+   {
+    "label": "재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219"
+   },
+   {
+    "label": "재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569"
    },
    {
     "label": "국세청 홈택스",
@@ -2446,13 +2456,14 @@
    }
   ],
   "verified": {
-   "cases": 14,
-   "scope": "소득세 기본세율 구간",
-   "full": false,
+   "cases": 28,
+   "scope": "1주택 양도세 — 비과세·안분·장기보유공제·단기세율·기본공제(양도일 기준)",
+   "full": true,
    "tests": [
-    "tests/golden/incomeTax.test.mts"
+    "tests/golden/incomeTax.test.mts",
+    "tests/golden/capitalGains.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2707,24 +2718,34 @@
    }
   ],
   "verified": {
-   "cases": 26,
+   "cases": 29,
    "scope": "배당소득세 15.4%·종합과세 기준 · 소득세 기본세율 구간",
    "full": false,
    "tests": [
     "tests/golden/dividendTax.test.mts",
     "tests/golden/incomeTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
  },
  "/tools/finance/dsr": {
   "slug": "/tools/finance/dsr",
-  "reviewed": "2026-07",
+  "reviewed": "2026-12",
   "updated": "2026-12-03",
-  "basis": "스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)",
+  "basis": "스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 혼합·주기형 적용비율은 금융위원회 공고 제2026-362호 표 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)",
   "sources": [
+   {
+    "label": "금융위원회 공고 제2026-362호 — 3단계 스트레스 DSR 행정지도 변경시행 예고(금리 유형별 적용비율 표)",
+    "org": "",
+    "href": "https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&postNo=5349&stNo=11"
+   },
+   {
+    "label": "금융위원회 — 스트레스 DSR 도입방안 보도자료(2023.12.27, 혼합·주기형 비율 예시)",
+    "org": "",
+    "href": "https://www.fsc.go.kr/po010101/81343"
+   },
    {
     "label": "금융위원회 — 3단계 스트레스 DSR 시행방안(2025.5)",
     "org": "",
@@ -2746,13 +2767,22 @@
     "href": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2200000108789"
    }
   ],
+  "verified": {
+   "cases": 3,
+   "scope": "스트레스 DSR 가산금리(단계·금리 유형별 적용비율)",
+   "full": false,
+   "tests": [
+    "tests/golden/loanRules.test.mts"
+   ],
+   "date": "2026-12-03"
+  },
   "ymyl": true,
   "hasResult": true
  },
  "/tools/finance/freelance-tax": {
   "slug": "/tools/finance/freelance-tax",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-04",
   "basis": "2026년 종합소득세율 · 국세청 2024년 귀속 경비율 고시 기준",
   "sources": [
    {
@@ -2787,14 +2817,15 @@
    }
   ],
   "verified": {
-   "cases": 29,
-   "scope": "경비율·단순경비율 적용 한도 · 소득세 기본세율 구간",
+   "cases": 35,
+   "scope": "경비율·단순경비율 적용 한도 · 소득세 기본세율 구간 · 기납부 원천징수(지급 연도 세율)",
    "full": false,
    "tests": [
     "tests/golden/expenseRates.test.mts",
-    "tests/golden/incomeTax.test.mts"
+    "tests/golden/incomeTax.test.mts",
+    "tests/golden/humanServiceWithholding.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
@@ -2862,7 +2893,7 @@
  "/tools/finance/hourly-pay": {
   "slug": "/tools/finance/hourly-pay",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "년 최저시급 원·년 원(2026년 8월 고시) · 근로기준법 §18③·§54·§55·§56, 시행령 §30①·[별표 2] · 4대보험 년 근로자 요율(국민연금은 연도별 법정 요율) · 월 환산 = 주급 × 365 ÷ 7 ÷ 12",
   "sources": [
    {
@@ -2927,13 +2958,13 @@
    }
   ],
   "verified": {
-   "cases": 42,
+   "cases": 43,
    "scope": "주휴수당·가산수당·월 환산",
    "full": true,
    "tests": [
     "tests/golden/hourlyPay.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
@@ -3133,9 +3164,9 @@
  },
  "/tools/finance/property-holding-tax": {
   "slug": "/tools/finance/property-holding-tax",
-  "reviewed": "2026",
-  "updated": "2026-09-26",
-  "basis": "2026년 재산세·종합부동산세 기준 · 개편 진행 시 변동 가능",
+  "reviewed": "2026-12",
+  "updated": "2026-12-04",
+  "basis": "2026년 납세의무분(과세기준일 2026.6.1) 재산세·종합부동산세 기준 · 2027년분부터 바뀌는 종부세(2026.12.2 국회 통과 세법 개정) 안내",
   "sources": [
    {
     "label": "위택스(wetax.go.kr)",
@@ -3156,25 +3187,40 @@
     "label": "국가법령정보센터 종합부동산세법",
     "org": "",
     "href": "https://www.law.go.kr/법령/종합부동산세법"
+   },
+   {
+    "label": "재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219"
+   },
+   {
+    "label": "재정경제부 「2026년 세제개편안 정부안 확정」 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156776418"
+   },
+   {
+    "label": "재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569"
    }
   ],
   "verified": {
-   "cases": 13,
+   "cases": 17,
    "scope": "재산세·종합부동산세",
    "full": false,
    "tests": [
     "tests/golden/propertyTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
  },
  "/tools/finance/real-estate": {
   "slug": "/tools/finance/real-estate",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "취득세: 지방세법 §11·§13의2·§151·농어촌특별세법(2026년 시행) · 양도세·중개보수: 2026년 6월 기준 참고",
+  "reviewed": "2026-12",
+  "updated": "2026-12-04",
+  "basis": "취득세: 지방세법 §11·§13의2·§151·농어촌특별세법(2026년 시행) · 양도세: 2026년 12월 세법 개정(다주택 중과 한시 완화) 반영 · 중개보수: 2026년 6월 기준 참고",
   "sources": [
    {
     "label": "위택스(취득세)",
@@ -3195,6 +3241,11 @@
     "label": "국세청",
     "org": "",
     "href": "https://www.nts.go.kr"
+   },
+   {
+    "label": "재정경제부 2026년 세제개편안 상세본 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219"
    }
   ],
   "verified": {
@@ -3212,9 +3263,9 @@
  },
  "/tools/finance/rent-jeonse": {
   "slug": "/tools/finance/rent-jeonse",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "2026년 전월세·금리 참고 · 버팀목 대출은 주택도시기금 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-04",
+  "basis": "2026년 전월세·금리 참고 · 버팀목 대출은 주택도시기금 기준 · 월세 세액공제는 월세를 낸 해의 한도·공제율(2026.12.2 국회 통과 세법 개정 반영)",
   "sources": [
    {
     "label": "국토부 실거래가",
@@ -3240,8 +3291,22 @@
     "label": "HUG 주택도시보증공사",
     "org": "",
     "href": "https://www.khug.or.kr"
+   },
+   {
+    "label": "재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569"
    }
   ],
+  "verified": {
+   "cases": 9,
+   "scope": "월세 세액공제(지급연도·청년)·전세대출 소득공제 절세액",
+   "full": false,
+   "tests": [
+    "tests/golden/rentCredit.test.mts"
+   ],
+   "date": "2026-12-04"
+  },
   "ymyl": true,
   "hasResult": true
  },
@@ -3362,14 +3427,14 @@
    }
   ],
   "verified": {
-   "cases": 24,
+   "cases": 27,
    "scope": "소득세 기본세율 구간 · 평균임금 산정기간(3개월) 경계",
    "full": false,
    "tests": [
     "tests/golden/incomeTax.test.mts",
     "tests/golden/severancePeriod.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
@@ -3446,7 +3511,7 @@
  "/tools/finance/vat": {
   "slug": "/tools/finance/vat",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-03",
   "basis": "2026년 부가가치세법 기준 (간이과세 기준 1억 400만 원, 2024.7.1 시행)",
   "sources": [
    {
@@ -3471,13 +3536,14 @@
    }
   ],
   "verified": {
-   "cases": 7,
-   "scope": "부가세 역산·가산 반올림",
+   "cases": 12,
+   "scope": "부가세 역산·가산 반올림 · 프리랜서 원천세(지급일 기준 3.3%·2.2%)",
    "full": false,
    "tests": [
-    "tests/golden/vatReverse.test.mts"
+    "tests/golden/vatReverse.test.mts",
+    "tests/golden/humanServiceWithholding.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-03"
   },
   "ymyl": true,
   "hasResult": true
@@ -3524,9 +3590,9 @@
  },
  "/tools/finance/year-end-tax": {
   "slug": "/tools/finance/year-end-tax",
-  "reviewed": "2026",
-  "updated": "2026-09-26",
-  "basis": "2026년 귀속(2027년 1~2월 정산) 종합소득세율·근로소득공제·공제 한도 기준, 신용카드 자녀 한도 가산(2026년 사용분부터)·자녀세액공제 나이 상향(2026.4.21 소득세법 개정) 반영",
+  "reviewed": "2026-12",
+  "updated": "2026-12-04",
+  "basis": "2026년 귀속(2027년 1~2월 정산) 종합소득세율·근로소득공제·공제 한도 기준, 신용카드 자녀 한도 가산(2026년 사용분부터)·자녀세액공제 나이 상향(2026.4.21 소득세법 개정) 반영, 2027년 귀속부터 바뀌는 공제(2026.12.2 국회 통과 세법 개정) 안내",
   "sources": [
    {
     "label": "국세청 홈택스(hometax.go.kr)",
@@ -3544,19 +3610,30 @@
     "href": "https://www.law.go.kr/법령/조세특례제한법"
    },
    {
+    "label": "재정경제부 「2026년 세제개편안」 상세본 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773219"
+   },
+   {
+    "label": "재정경제부 「2026 세제개편안 재경위 전체회의 통과」 — 대한민국 정책브리핑",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791569"
+   },
+   {
     "label": "국세청 홈택스(nts.go.kr)",
     "org": "",
     "href": "https://www.nts.go.kr/"
    }
   ],
   "verified": {
-   "cases": 24,
+   "cases": 28,
    "scope": "세액공제·소득공제 구성요소",
    "full": false,
    "tests": [
-    "tests/golden/yearEndTax.test.mts"
+    "tests/golden/yearEndTax.test.mts",
+    "tests/golden/rentCredit.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true

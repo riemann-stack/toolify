@@ -12,6 +12,7 @@ import {
   MORTGAGE_CAP_TIERS_MAN,
   STRESS_DSR_PHASES,
   STRESS_RATE_DEFAULT,
+  STRESS_RATE_TYPE_RATIOS,
   mortgagePriceCapMan,
 } from '@/lib/krLoanRules'
 
@@ -63,13 +64,13 @@ export const STRESS_PHASES: StressPhase[] = STRESS_DSR_PHASES.map(p => ({
 /** 현행 3단계(2025.7.1 시행) — 계산기 기본 단계·본문 예시 */
 export const CURRENT_PHASE: StressPhase = STRESS_PHASES.find(p => p.id === 3)!
 
-/** 금리 유형별 스트레스 적용률 — 변동 100%·혼합 60%·주기 30%는 금융위 규정 표의 대표값
-    (혼합·주기형은 만기 대비 고정기간 비율에 따라 세분되므로 여기 값은 대표 구간) */
-export const RATE_TYPE_FACTOR: Record<RateType, number> = {
-  variable: 1.0,  // 변동형 — 전액 적용
-  mixed: 0.6,     // 혼합형(고정기간) — 잔여 고정기간에 따라 차등(대표값)
-  periodic: 0.3,  // 주기형 — 일부 적용
-  fixed: 0,       // 순수 고정형 — 미적용
+/** 금리 유형별 스트레스 적용비율 — 변동형 100%, 만기 내내 고정이면 0.
+    혼합·주기형은 단계별 표(lib STRESS_RATE_TYPE_RATIOS)에서 보통 상품 구간 — 고정기간·금리변동주기가 5년 이상이면서
+    만기의 30% 미만(만기 30년이면 5~9년) — 의 값을 쓴다(3단계 80%/40%, 1·2단계 60%/30%). 비중이 더 크면 표에서 더 낮다. */
+export function rateTypeFactor(rateType: RateType, phase: 1 | 2 | 3): number {
+  if (rateType === 'variable') return 1
+  if (rateType === 'fixed') return 0
+  return STRESS_RATE_TYPE_RATIOS[phase][rateType][0]
 }
 
 export const RATE_TYPE_LABEL: Record<RateType, string> = {
@@ -79,9 +80,9 @@ export const RATE_TYPE_LABEL: Record<RateType, string> = {
   fixed: '고정형',
 }
 
-/** 적용 스트레스 가산금리(%p) = 기준 스트레스금리 × 단계율 × 유형율 */
-export function appliedStressRate(baseStressPct: number, phaseRatio: number, rateType: RateType): number {
-  return baseStressPct * phaseRatio * RATE_TYPE_FACTOR[rateType]
+/** 적용 스트레스 가산금리(%p) = 기준 스트레스금리 × 단계 적용률 × 금리 유형 적용비율(단계에 따라 다름) */
+export function appliedStressRate(baseStressPct: number, phase: StressPhase, rateType: RateType): number {
+  return baseStressPct * phase.ratio * rateTypeFactor(rateType, phase.id)
 }
 
 /** 수도권·규제지역 주택구입 목적 주담대 — 주택가격별 최대 한도(만원, 2025.10.15 대책).
@@ -120,12 +121,12 @@ export interface DsrInput {
   dsrLimitPct: number        // DSR 한도 (% · 기본 40)
   ltvLimitPct: number        // LTV 한도 (% · 기본 70)
   baseStressPct: number      // 기준 스트레스 금리 (%p)
-  phaseRatio: number         // 스트레스 단계율
+  phase: StressPhase         // 스트레스 단계(적용률 + 혼합·주기형 적용비율이 단계에 따라 다름)
   priceCapEnabled?: boolean  // 수도권·규제지역 주택구입 목적 주담대 → 주택가격별 한도 적용
 }
 
 export function calcDsr(inp: DsrInput): DsrResult {
-  const stressAdd = appliedStressRate(inp.baseStressPct, inp.phaseRatio, inp.rateType)
+  const stressAdd = appliedStressRate(inp.baseStressPct, inp.phase, inp.rateType)
   const stressedRate = inp.ratePct + stressAdd
 
   const newAnnual = annualRepayment(inp.loanAmount, inp.ratePct, inp.years, inp.method)
