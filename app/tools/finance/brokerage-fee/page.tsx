@@ -11,7 +11,7 @@ import Callout from '@/components/Callout'
 import RelatedTools from '@/components/RelatedTools'
 import {
   calcBrokerageFee, CURRENT_HOUSE_FEE_SCHEDULE, HOUSE_FEE_SCHEDULES, LEASE_CONVERSION, OFFICETEL_FEE, OTHER_PROPERTY_FEE,
-  BROKERAGE_VAT_PCT, SIMPLIFIED_TAXPAYER, BROKERAGE_OVERCHARGE_PENALTY,
+  BROKERAGE_VAT_PCT, SIMPLIFIED_TAXPAYER, BROKERAGE_OVERCHARGE_PENALTY, MIXED_USE_HOUSE_AREA_SHARE,
   type BrokerageDeal, type BrokerageProperty,
 } from '@/lib/krBrokerageFee'
 import { scheduleRows, amountRows, monthlyRows, reformRows, pctPpm, manWon, won, num } from './brokerageFeeUtils'
@@ -20,7 +20,7 @@ export const metadata = buildMetadata({
   path: '/tools/finance/brokerage-fee',
   title: '중개보수(복비) 계산기 2026 — 매매·전세·월세 상한요율, 부가세, 오피스텔',
   description:
-    '주택 매매·전세·월세와 주거용 오피스텔·상가·토지의 법정 상한 중개보수를 계산. 월세 ×100·×70 환산, 한도액, 협의 요율, 부가세 10%, 양측 합계까지 공인중개사법 시행규칙 §20 기준.',
+    `주택 매매·전세·월세와 주거용 오피스텔·상가·토지의 법정 상한 중개보수를 계산. 월세 ×${LEASE_CONVERSION.multiplier}·×${LEASE_CONVERSION.lowMultiplier} 환산, 한도액, 협의 요율, 부가세 ${BROKERAGE_VAT_PCT}%, 양측 합계까지 공인중개사법 시행규칙 §20 기준.`,
   keywords: [
     '중개보수 계산기', '복비 계산기', '부동산 복비', '중개수수료 계산', '중개보수 요율표', '부동산 중개수수료',
     '월세 복비', '전세 복비', '아파트 복비', '오피스텔 중개보수', '상가 중개수수료', '복비 부가세',
@@ -39,6 +39,13 @@ const VAT = BROKERAGE_VAT_PCT
 const ST = SIMPLIFIED_TAXPAYER
 const PEN = BROKERAGE_OVERCHARGE_PENALTY
 const ymd = (s: string) => { const [y, m, d] = s.split('-'); return `${y}년 ${Number(m)}월 ${Number(d)}일` }
+/** 현행 요율표 시행 연·월 — '2021년 10월 개정' */
+const S_YM = `${S.from.slice(0, 4)}년 ${Number(S.from.slice(5, 7))}월`
+/** 거래금액이 속한 구간의 상한요율(ppm) */
+const rateAt = (list: readonly { min: number; max: number | null; ratePpm: number }[], won: number) =>
+  (list.find(b => won >= b.min && (b.max === null || won < b.max)) ?? list[list.length - 1]).ratePpm
+/** 개정으로 상한이 낮아지기 시작한 금액 — 개정 전 구간 경계 중 새 요율이 옛 요율보다 낮은 첫 금액(매매 6억·임대차 3억) */
+const firstCut = (kind: 'sale' | 'lease') => OLD[kind].map(b => b.min).find(m => rateAt(S[kind], m) < rateAt(OLD[kind], m)) ?? 0
 const f = (deal: BrokerageDeal, amount: number, o: { property?: BrokerageProperty; rent?: number; rate?: number; date?: string } = {}) =>
   calcBrokerageFee({ deal, property: o.property ?? 'house', amount, monthlyRent: o.rent, negotiatedRatePct: o.rate, date: o.date })
 
@@ -54,7 +61,9 @@ const SALE16 = f('sale', 1.6 * EOK)
 const SALE18 = f('sale', 1.8 * EOK)
 const SALE_5000 = f('sale', 5_000 * MAN)
 const SALE_2E = f('sale', 2 * EOK)
-const EDGES = [9 * EOK, 12 * EOK, 15 * EOK].map(b => ({ b, below: f('sale', b - 1), at: f('sale', b) }))
+/* 요율이 오르는 매매 구간 경계(9억·12억·15억) — 별표 1에서 */
+const EDGES = S.sale.filter((b, i) => i > 0 && b.ratePpm > S.sale[i - 1].ratePpm)
+  .map(({ min: b }) => ({ b, below: f('sale', b - 1), at: f('sale', b) }))
 const J3 = f('jeonse', 3 * EOK)
 const M_LOW = f('monthly', 500 * MAN, { rent: 35 * MAN })
 const M_MID = f('monthly', 1_000 * MAN, { rent: 60 * MAN })
@@ -133,12 +142,12 @@ const FAQ_LD = [
     a: '지급 시기는 개업공인중개사와 중개의뢰인의 약정에 따르고, 약정이 없으면 중개대상물의 거래대금 지급이 완료된 날, 보통 잔금일입니다(공인중개사법 시행령 §27의2). 계약금 때 일부, 잔금 때 나머지를 내기로 약정하는 것도 가능하지만 약정하지 않았다면 잔금일에 한 번에 내면 됩니다.',
   },
   {
-    q: '9억원을 살짝 넘기면 복비가 크게 뛰나요?',
-    a: `상한 기준으로는 그렇습니다. ${num(EDGES[0].b - 1)}원이면 ${pctPpm(EDGES[0].below.maxRatePpm)}를 적용해 최대 ${won(EDGES[0].below.maxFee)}이지만, ${manWon(EDGES[0].b)}부터는 ${pctPpm(EDGES[0].at.maxRatePpm)}가 돼 ${won(EDGES[0].at.maxFee)}입니다. 12억원(${won(EDGES[1].below.maxFee)} → ${won(EDGES[1].at.maxFee)})과 15억원(${won(EDGES[2].below.maxFee)} → ${won(EDGES[2].at.maxFee)}) 경계도 마찬가지입니다. 어디까지나 상한이므로 경계 바로 위 금액이라면 요율을 먼저 협의하세요.`,
+    q: `${manWon(EDGES[0].b)}을 살짝 넘기면 복비가 크게 뛰나요?`,
+    a: `상한 기준으로는 그렇습니다. ${num(EDGES[0].b - 1)}원이면 ${pctPpm(EDGES[0].below.maxRatePpm)}를 적용해 최대 ${won(EDGES[0].below.maxFee)}이지만, ${manWon(EDGES[0].b)}부터는 ${pctPpm(EDGES[0].at.maxRatePpm)}가 돼 ${won(EDGES[0].at.maxFee)}입니다. ${manWon(EDGES[1].b)}(${won(EDGES[1].below.maxFee)} → ${won(EDGES[1].at.maxFee)})과 ${manWon(EDGES[2].b)}(${won(EDGES[2].below.maxFee)} → ${won(EDGES[2].at.maxFee)}) 경계도 마찬가지입니다. 어디까지나 상한이므로 경계 바로 위 금액이라면 요율을 먼저 협의하세요.`,
   },
   {
     q: '다른 지역 중개사무소를 이용하면 요율이 달라지나요?',
-    a: '중개대상물과 중개사무소의 소재지가 다르면 중개사무소가 있는 시·도의 조례 기준을 따릅니다(시행규칙 §20③). 2021년 개정 이후 서울·경기·인천 등 시·도 조례 요율표는 시행규칙 별표 1과 같은 숫자를 쓰고 있어 실제로 달라지는 경우는 드물지만, 계약 전에 사무소에 게시된 요율표를 한 번 확인하세요.',
+    a: `중개대상물과 중개사무소의 소재지가 다르면 중개사무소가 있는 시·도의 조례 기준을 따릅니다(시행규칙 §20③). ${S.from.slice(0, 4)}년 개정 이후 서울·경기·인천 등 시·도 조례 요율표는 시행규칙 별표 1과 같은 숫자를 쓰고 있어 실제로 달라지는 경우는 드물지만, 계약 전에 사무소에 게시된 요율표를 한 번 확인하세요.`,
   },
 ]
 
@@ -319,7 +328,7 @@ export default function BrokerageFeePage() {
       </p>
       <p className="g-p">
         요건을 하나라도 갖추지 못한 오피스텔과 상가·사무실·토지·공장 등은 &lsquo;그 밖의 중개대상물&rsquo;로, 매매든 임대차든 <strong>거래금액의 {pctPpm(OTHER_PROPERTY_FEE.ratePpm)} 이내에서 협의</strong>합니다(§20④2호).
-        {' '}{manWon(5 * EOK)} 상가 매매라면 최대 {won(OTHER5.maxFee)}입니다. 주택과 상가가 한 건물에 섞여 있으면 <strong>주택 면적이 2분의 1 이상</strong>일 때 주택 요율을, 미만일 때 주택 외 요율을 씁니다(§20⑥).
+        {' '}{manWon(5 * EOK)} 상가 매매라면 최대 {won(OTHER5.maxFee)}입니다. 주택과 상가가 한 건물에 섞여 있으면 <strong>주택 면적이 {MIXED_USE_HOUSE_AREA_SHARE.denominator}분의 {MIXED_USE_HOUSE_AREA_SHARE.numerator} 이상</strong>일 때 주택 요율을, 미만일 때 주택 외 요율을 씁니다(§20⑥).
       </p>
       <p className="g-p">
         주의할 점은 오피스텔·주택 외에는 <strong>한도액이 없다</strong>는 것입니다. 그래서 낮은 금액에서는 주거용 오피스텔의 상한이 주택보다 높아지기도 합니다.
@@ -370,9 +379,9 @@ export default function BrokerageFeePage() {
         영수증만 발급하는 간이과세자 사무소라면 부가세 명목 금액을 사무소에 확인하고, 부가세를 받지 않는다면 체크를 끄세요.
       </Callout>
 
-      <h2 className="g-h2">2021년 10월 개정 — 고가 주택 상한이 크게 내려갔습니다</h2>
+      <h2 className="g-h2">{S_YM} 개정 — 고가 주택 상한이 크게 내려갔습니다</h2>
       <p className="g-p">
-        현행 요율표는 {ymd(S.from)} 시행된 시행규칙 개정의 결과이고, 이날 이후 체결되는 계약부터 적용됐습니다. 개정의 골자는 6억원 이상 매매와 3억원 이상 임대차의 상한을 낮추고 고가 구간을 잘게 나눈 것입니다.
+        현행 요율표는 {ymd(S.from)} 시행된 시행규칙 개정의 결과이고, 이날 이후 체결되는 계약부터 적용됐습니다. 개정의 골자는 {manWon(firstCut('sale'))} 이상 매매와 {manWon(firstCut('lease'))} 이상 임대차의 상한을 낮추고 고가 구간을 잘게 나눈 것입니다.
         개정 전 서울 조례 기준으로 매매 {OLD.sale[OLD.sale.length - 1].min / EOK}억원 이상은 {pctPpm(OLD.sale[OLD.sale.length - 1].ratePpm)}, 임대차 {OLD.lease[OLD.lease.length - 1].min / EOK}억원 이상은 {pctPpm(OLD.lease[OLD.lease.length - 1].ratePpm)} 이내 협의였습니다.
         예를 들어 {manWon(10 * EOK)} 매매 상한은 {won(OLD10.maxFee)}에서 {won(SALE10.maxFee)}로, {manWon(7 * EOK)} 매매는 {won(OLD7.maxFee)}에서 {won(SALE7.maxFee)}로 내려갔습니다.
         {' '}{manWon(5_000 * MAN)} 미만·{manWon(2 * EOK)} 미만 등 낮은 구간의 요율과 한도액은 바뀌지 않았습니다.
