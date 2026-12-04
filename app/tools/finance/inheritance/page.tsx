@@ -186,7 +186,7 @@ export default function InheritancePage() {
       <p className="g-p">
         증여재산공제는 <strong>받는 사람(수증자)</strong>을 기준으로, 증여일부터 거슬러 <strong>{P10}년 동안 받은 금액을 합산</strong>해 적용됩니다(상속세 및 증여세법 §53). 같은 그룹의 증여자 — 예컨대 아버지·어머니·할아버지 — 에게서 받은 금액은 모두 한 바구니에 담기므로, 부모가 나눠 준다고 공제가 늘어나지 않습니다. 누적 합계가 한도를 넘는 부분만 과세됩니다.
       </p>
-      <DataFigure n={1} title="수증자 기준 증여재산공제 (10년 합산 한도)" source={<>자료: 상속세 및 증여세법 §53·§53의2 — 금액은 lib/krInheritanceTax 단일 소스에서 생성</>}>
+      <DataFigure n={1} title={`수증자 기준 증여재산공제 (${P10}년 합산 한도)`} source={<>자료: 상속세 및 증여세법 §53·§53의2 — 금액은 lib/krInheritanceTax 단일 소스에서 생성</>}>
         <table>
           <thead>
             <tr><th scope="col">받는 사람</th><th scope="col" className="r">공제 한도</th><th scope="col">비고</th></tr>
