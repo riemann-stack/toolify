@@ -1,4 +1,4 @@
-/* 주택 보유세·배당·연봉·연말정산·프리랜서 원천징수 — 문구 속 법정 수치의 단일 소스(lib) 연결 회귀 테스트 (node:test)
+/* 주택 보유세·배당·연봉·연말정산·프리랜서 원천징수·양도세 — 문구 속 법정 수치의 단일 소스(lib) 연결 회귀 테스트 (node:test)
    실행: npx tsx --test tests/tax-legal-text.test.mts
    - 페이지·계산기·문구 조각 파일에 지금의 lib 값을 손으로 다시 치지 않는다(법이 바뀌면 lib 한 파일만 고치게).
      금지 문구도 lib 값으로 만든다 — 값이 바뀌면 바뀐 값이 금지된다.
@@ -29,6 +29,9 @@ import * as Y from '../lib/krYearEndTax'
 import {
   CARD_RATES_SHORT, DONATION_CUT_TEXT, MEDICAL_UNLIMITED_WHO, PENSION_RATE_TEXT, RENT_CAP_TEXT, RENT_RATE_TEXT,
 } from '../app/tools/finance/year-end-tax/yearEndTaxUtils'
+import {
+  CG_BASIC_DEDUCTION, CG_LONG_RESIDENCE_DEDUCTION, MULTI_HOUSE_SURCHARGE, MULTI_HOUSE_SURCHARGE_RELIEF,
+} from '../lib/krCapitalGainsTax'
 
 /** 주석을 뺀 소스 — 주석의 설명용 숫자는 검사하지 않는다(URL의 '//'는 앞이 공백이 아니라 남는다) */
 const code = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -179,4 +182,23 @@ describe('문구에 법정 수치를 손으로 치지 않는다 — 프리랜서
   noHandTyped([`${VT}vatUtils.ts`], [
     ...totals.map(t => `원천세 (${pctText(t)})`), ...totals.map(t => `직거래, ${pctText(t)}`), ...[...totals.filter(t => t !== 0.022), ...rates].map(String),
   ])
+})
+
+describe('문구에 법정 수치를 손으로 치지 않는다 — 양도세 기본공제·다주택 중과(2026년 세법 개정)', () => {
+  // 기본공제 250만 · 2027.1.1 이후 양도분 10년 거주 30억 이하 1주택 2,500만(늘어난 2,250만), 중과 +20%p·+30%p와
+  // 2027·2028 한시 완화(+5·10%p, +10·15%p) — lib/krCapitalGainsTax에서 보간한다
+  const L = CG_LONG_RESIDENCE_DEDUCTION
+  test('lib 값 — 250만·2,500만·30억·10년', () =>
+    assert.deepEqual([CG_BASIC_DEDUCTION, L.amount, L.maxSalePrice, L.minLiveYears], [2_500_000, 25_000_000, 3_000_000_000, 10]))
+  const eokForms = (v: number) => [`${v / 100_000_000}억원`, `${v / 100_000_000}억 원`, `${v / 100_000_000}억`]
+  const pp = (r: number) => `${Math.round(r * 1000) / 10}%p`
+  const surcharges = [MULTI_HOUSE_SURCHARGE.two, MULTI_HOUSE_SURCHARGE.threePlus,
+    ...MULTI_HOUSE_SURCHARGE_RELIEF.byYear.flatMap(y => [y.two, y.threePlus])]
+  const CG = '../app/tools/finance/capital-gains-tax/'
+  noHandTyped([`${CG}page.tsx`, `${CG}CapitalGainsClient.tsx`, `${CG}capitalGainsUtils.ts`], [
+    ...wonForms(CG_BASIC_DEDUCTION), ...wonForms(L.amount), ...wonForms(L.amount - CG_BASIC_DEDUCTION),
+    ...eokForms(L.maxSalePrice), `${L.minLiveYears}년 이상 거주`, `${L.minLiveYears}년 거주`,
+    ...[...new Set(surcharges)].map(pp),
+  ])
+  noHandTyped(['../app/tools/finance/real-estate/page.tsx'], [...new Set(surcharges)].map(pp))
 })

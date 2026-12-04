@@ -111,6 +111,9 @@ const GOLDEN = [
     scope: '프리랜서 원천세(지급일 기준 3.3%·2.2%)', full: false },
   { slug: '/tools/finance/freelance-tax', file: 'tests/golden/humanServiceWithholding.test.mts', suite: /^freelance-tax /,
     scope: '기납부 원천징수(지급 연도 세율)', full: false },
+  // 1주택 양도세(2026-12) — 비과세·고가주택 안분·장특 표1/표2·단기·분양권·기본공제(2027.1.1 이후 10년 거주 1주택 2,500만)
+  { slug: '/tools/finance/capital-gains-tax', file: 'tests/golden/capitalGains.test.mts', suite: /^capital-gains-tax /,
+    scope: '1주택 양도세 — 비과세·안분·장기보유공제·단기세율·기본공제(양도일 기준)', full: true },
   { slug: '/tools/finance/car-tax', file: 'tests/golden/vehicleTax.test.mts', suite: /^(?!car-cost)/,
     scope: '자동차 취득세·자동차세', full: false },
   { slug: '/tools/finance/car-cost', file: 'tests/golden/vehicleTax.test.mts', suite: /^car-cost\b/,
