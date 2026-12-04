@@ -14,7 +14,9 @@ import {
 } from '@/lib/krLabor'
 import { MONTHLY_WORK_HOURS, WORK_HOURS_WEEK } from '@/lib/krInsuranceRates'
 import { WEEKS_PER_MONTH, weeklyHolidayHours } from '@/lib/krHourlyPay'
-import { RETIREMENT_ANNUALIZE_MONTHS, RETIREMENT_CONVERTED_DEDUCTION, RETIREMENT_SERVICE_DEDUCTION } from '@/lib/krIncomeTax'
+import {
+  RETIREMENT_ANNUALIZE_MONTHS, RETIREMENT_ANNUITY_WITHHOLDING_SHARE, RETIREMENT_CONVERTED_DEDUCTION, RETIREMENT_SERVICE_DEDUCTION,
+} from '@/lib/krIncomeTax'
 import {
   parseDate, daysBetween, taxServiceYears, calcThreeMonthPeriod, calcThreeMonthTotal,
   calcAverageWageDaily, calcOrdinaryWageDaily, calcSeverance, calcSeveranceTax, deductionByYears, fmt,
@@ -84,6 +86,11 @@ const LEAVE_EX_100 = (100 * AVG_WAGE_MONTHS) / 12
 const DELAY_PCT = Math.round(WAGE_DELAY_INTEREST_RATE * 100)
 /** IRP 의무 이전 시행일 '2022년 4월 14일'(퇴직급여법 §9②, 법률 제18038호 부칙) */
 const [IRP_Y, IRP_M, IRP_D] = RETIREMENT_PAY.irpTransferSince.split('-').map(Number)
+/** 퇴직소득을 IRP에서 연금으로 받을 때 원천징수 — 연금외수령 세율의 70%(10년차까지)·60%(11~20년차)·50%(21년차부터),
+ *  소득세법 §129①5의3(다목 50%는 법률 제16834호, 2020.1.1 시행) */
+const ANNUITY = RETIREMENT_ANNUITY_WITHHOLDING_SHARE.map((r, i, a) => ({ fromYear: i === 0 ? 1 : a[i - 1].upToYear + 1, pct: Math.round(r.share * 100) }))
+const annuityLater = (particle: string) => ANNUITY.slice(1).map((r) => `${r.fromYear}년차부터${particle} ${r.pct}%`).join(', ')
+const ANNUITY_CUT = `${100 - ANNUITY[0].pct}~${100 - ANNUITY[ANNUITY.length - 1].pct}%`
 
 /** 퇴직금 × 근속연수별 퇴직소득세 (계산기와 같은 calcSeveranceTax) */
 const TAX_CASES: [number, number][] = [[400, 1], [1500, 3], [5000, 5], [5000, 10], [10000, 10], [20000, 20], [30000, 30]]
@@ -123,7 +130,7 @@ const FAQ_LD = [
   { q: '퇴직소득세가 일반 소득세보다 적은 이유?', a: `여러 해에 걸쳐 쌓인 소득을 한 번에 받으므로 누진세 부담을 나누는 특별 계산법을 씁니다. 근속연수공제를 먼저 빼고, 남은 금액을 <strong>${RETIREMENT_ANNUALIZE_MONTHS}배 ÷ 근속연수</strong>로 환산해 환산급여공제 후 기본세율을 매긴 다음, 산출세액에 다시 <strong>근속연수 ÷ ${RETIREMENT_ANNUALIZE_MONTHS}</strong>를 곱합니다. 예: 5년 근속·퇴직금 5,000만원이면 지방소득세 포함 약 <strong>${man0(T5.totalTax)}</strong>(실효 ${T5.taxRatePct.toFixed(1)}%), 같은 5,000만원을 10년 근속으로 받으면 약 ${man0(T10.totalTax)}(실효 ${T10.taxRatePct.toFixed(1)}%)입니다.` },
   { q: `${RETIREMENT_PAY.minServiceYears}년 미만 근무하면 퇴직금이 0인가요?`, a: `네, 법정 퇴직금은 0원입니다. ${RETIREMENT_PAY.minServiceYears}년은 달력으로 셉니다 — 입사일의 ${RETIREMENT_PAY.minServiceYears}년 뒤 같은 날짜의 <strong>전날까지</strong> 근무해야 채워지고(민법 제160조), 그 사이에 2월 29일이 끼면 366일째에 충족합니다. 며칠 차이로 요건이 갈리면 근로계약서·출퇴근 기록으로 마지막 근무일을 확인하고, 다툼이 있으면 노무사 상담을 받으세요. 계산기의 시뮬레이터 탭에서 ${RETIREMENT_PAY.minServiceYears}년 도달일까지 며칠 남았는지 볼 수 있습니다.` },
   { q: 'DB와 DC 퇴직연금 차이는?', a: `<strong>DB형(확정급여형)</strong>은 퇴직 시 받을 금액이 법정 퇴직금 산식(평균임금 × ${RETIREMENT_PAY.daysPerYear}일 × 근속연수) 이상으로 정해져 있고, 적립금 운용 책임은 회사에 있습니다. 퇴직 직전 임금이 오를수록 유리합니다. <strong>DC형(확정기여형)</strong>은 회사가 매년 연간 임금총액의 ${DC_SHARE_TEXT} 이상을 근로자 계좌에 넣고 근로자가 운용하므로, 받는 돈은 납입액과 운용 성과로 정해집니다. 내 제도가 무엇인지는 회사 퇴직연금 규약이나 인사팀에서 확인하세요.` },
-  { q: 'IRP 의무이전 기준은?', a: `${IRP_Y}년 ${IRP_M}월 ${IRP_D}일부터 퇴직급여는 원칙적으로 <strong>IRP(개인형 퇴직연금) 계좌로 이전</strong>해 지급합니다(근로자퇴직급여 보장법 제9조). ${RETIREMENT_PAY.irpExemptAge}세 이후 퇴직, 퇴직급여 300만원 이하, 사망, 외국인 근로자 출국 등은 예외로 현금 수령이 가능합니다. IRP로 받으면 퇴직소득세가 이연되고, 나중에 일시금으로 찾으면 그때 퇴직소득세를 냅니다. 연금으로 나눠 받으면 이연 퇴직소득세의 <strong>70%</strong>(연금 수령 11년차부터는 60%)만 원천징수됩니다.` },
+  { q: 'IRP 의무이전 기준은?', a: `${IRP_Y}년 ${IRP_M}월 ${IRP_D}일부터 퇴직급여는 원칙적으로 <strong>IRP(개인형 퇴직연금) 계좌로 이전</strong>해 지급합니다(근로자퇴직급여 보장법 제9조). ${RETIREMENT_PAY.irpExemptAge}세 이후 퇴직, 퇴직급여 300만원 이하, 사망, 외국인 근로자 출국 등은 예외로 현금 수령이 가능합니다. IRP로 받으면 퇴직소득세가 이연되고, 나중에 일시금으로 찾으면 그때 퇴직소득세를 냅니다. 연금으로 나눠 받으면 이연 퇴직소득세의 <strong>${ANNUITY[0].pct}%</strong>(연금 수령 ${annuityLater('는')})만 원천징수됩니다.` },
   { q: '퇴사일을 며칠 늦추면 얼마나 차이?', a: `가장 큰 분기점은 <strong>${RETIREMENT_PAY.minServiceYears}년</strong>입니다. ${RETIREMENT_PAY.minServiceYears}년을 채우는 순간 0원에서 약 한 달치 평균임금 이상으로 뛰는 것이 유일한 절벽이고, 그 뒤로는 재직일수에 정비례해 하루하루 조금씩 늘어납니다(2·3·5년에 별도 점프 없음). 다만 세법상 근속연수는 1년 미만 끝수를 1년으로 올리므로 퇴직소득세는 근속연수가 바뀌는 날을 기준으로 달라지고, 호봉 승급 직후처럼 ${AVG_WAGE_MONTHS}개월 임금이 바뀌는 시점에도 금액이 움직입니다. 시뮬레이터 탭에서 일자별 변화를 비교하세요.` },
   { q: '퇴직금을 제때 못 받으면 어떻게 하나요?', a: `퇴직금은 퇴직일로부터 <strong>${RETIREMENT_PAY.payWithinDays}일 이내</strong>에 지급해야 하고, 특별한 사정이 있으면 당사자 합의로만 기일을 늦출 수 있습니다(근로자퇴직급여 보장법 제9조). ${RETIREMENT_PAY.payWithinDays}일이 지나면 다음 날부터 <strong>연 ${DELAY_PCT}% 지연이자</strong>가 붙습니다(근로기준법 제37조·시행령 제17조, 일시금에 한함). 상담은 고용노동부 고객상담센터 <strong>1350</strong>(평일 9~18시), 체불 진정은 고용노동부 누리집 민원 메뉴나 관할 지방고용노동관서, 무료 법률 상담은 대한법률구조공단 <strong>132</strong>에서 받을 수 있습니다.` },
 ]
@@ -323,7 +330,7 @@ export default function SeverancePage() {
           { t: '일반 퇴직금', d: `퇴직연금에 가입하지 않은 회사가 법정 산식대로 직접 지급. 퇴직 후 ${RETIREMENT_PAY.payWithinDays}일 이내 지급 의무.`, c: 'var(--teal-600)' },
           { t: 'DB형 퇴직연금', d: '확정급여형. 받을 금액이 법정 퇴직금 산식 이상으로 정해져 있고 운용 책임은 회사.', c: 'var(--cyan-600)' },
           { t: 'DC형 퇴직연금', d: `확정기여형. 회사가 매년 연 임금총액의 ${DC_SHARE_TEXT} 이상을 넣고 근로자가 운용. 결과는 운용 성과에 따라 변동.`, c: 'var(--amber-600)' },
-          { t: 'IRP', d: `${RETIREMENT_PAY.irpExemptAge}세 미만·300만원 초과 퇴직급여는 IRP로 이전. 퇴직소득세가 이연되고 연금 수령 시 30~40% 감면.`, c: 'var(--orange-600)' },
+          { t: 'IRP', d: `${RETIREMENT_PAY.irpExemptAge}세 미만·300만원 초과 퇴직급여는 IRP로 이전. 퇴직소득세가 이연되고 연금 수령 시 ${ANNUITY_CUT} 감면.`, c: 'var(--orange-600)' },
         ].map((g) => (
           <div key={g.t} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: `3px solid ${g.c}`, borderRadius: 'var(--radius-m)', padding: '12px 14px' }}>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 4px' }}>{g.t}</p>
@@ -332,7 +339,7 @@ export default function SeverancePage() {
         ))}
       </div>
       <p className="g-p">
-        DB형과 일반 퇴직금은 계산기 결과를 그대로 쓰면 됩니다. IRP로 이전받는 경우 계산기가 보여 주는 세금은 &lsquo;지금 일시금으로 찾으면 낼 세금&rsquo;이고, IRP에 두는 동안은 원천징수되지 않고 이연됩니다. 나중에 연금으로 나눠 받으면 이연된 퇴직소득세의 70%(연금 수령 11년차부터 60%)만 떼므로, 당장 목돈이 필요하지 않다면 IRP에서 연금으로 받는 쪽이 세금이 적습니다.
+        DB형과 일반 퇴직금은 계산기 결과를 그대로 쓰면 됩니다. IRP로 이전받는 경우 계산기가 보여 주는 세금은 &lsquo;지금 일시금으로 찾으면 낼 세금&rsquo;이고, IRP에 두는 동안은 원천징수되지 않고 이연됩니다. 나중에 연금으로 나눠 받으면 이연된 퇴직소득세의 {ANNUITY[0].pct}%(연금 수령 {annuityLater('')})만 떼므로, 당장 목돈이 필요하지 않다면 IRP에서 연금으로 받는 쪽이 세금이 적습니다.
       </p>
       <Callout tone="warn" title="DC형은 이 계산기 결과와 다를 수 있습니다">
         DC형은 회사가 넣어 준 부담금과 그 운용 수익의 합계가 받을 돈입니다. 법정 퇴직금 산식으로 구한 금액은 &lsquo;회사가 최소한 이만큼은 넣었어야 한다&rsquo;는 비교 기준으로만 쓰고, 실제 금액은 퇴직연금 사업자(은행·증권사·보험사) 계좌 잔액으로 확인하세요.
