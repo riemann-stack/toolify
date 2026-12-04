@@ -76,7 +76,7 @@ export const GIFT_DEDUCTION = {
   minorDescendant: 20_000_000,
   /** 직계비속 → 직계존속 5천만 (조부모 포함, 직계존속 합산 한도) */
   ascendant: 50_000_000,
-  /** 기타친족(6촌 이내 혈족·4촌 이내 인척 — 며느리·사위 포함) 1천만 */
+  /** 기타친족(4촌 이내 혈족·3촌 이내 인척 — 며느리·사위 포함, 2025.3.14 증여분부터. 범위는 OTHER_RELATIVE_DEGREE) 1천만 */
   otherRelative: 10_000_000,
   /** 타인 0 */
   none: 0,
@@ -113,6 +113,40 @@ export const FINANCIAL_ASSET_DEDUCTION = {
 } as const
 /** 동거주택 상속공제 한도 (§23의2) — 주택가액 100% */
 export const COHABIT_HOME_DEDUCTION_MAX = 600_000_000
+
+/* ─── 기간·범위·안내용 수치 (2026-12-04 추가 — 상증법 법률 제21219호 2026.1.1 시행본·시행령 §9 확인) ─── */
+/** 세대생략 할증 가중 (§27·§57①) — 자녀가 아닌 직계비속이 미성년자이고 받은 재산이 20억원을 넘으면 100분의 40. 계산기는 30%만 반영, 안내 문구용 */
+export const GENERATION_SKIP_MINOR_LARGE = { over: 2_000_000_000, rate: 0.40 } as const
+/** 증여세 합산 기간 (§47②) — 해당 증여일 전 10년 이내 동일인(직계존속이면 그 배우자 포함)에게 받은 증여재산을 합산 */
+export const GIFT_AGGREGATION_YEARS = 10
+/** 상속재산에 더하는 사전증여 (§13①) — 상속개시일 전 10년 이내 상속인에게(1호), 5년 이내 상속인이 아닌 자에게(2호) 증여한 재산 */
+export const PRIOR_GIFT_ADDBACK_YEARS = { heir: 10, nonHeir: 5 } as const
+/** 기타친족 범위 (§53 4호) — 4촌 이내 혈족·3촌 이내 인척. 법률 제20777호(2025.3.14 공포·시행), 부칙 §4: 그 전 증여는 종전(6촌 이내 혈족·4촌 이내 인척) */
+export const OTHER_RELATIVE_DEGREE = { blood: 4, inLaw: 3, from: '2025-03-14' } as const
+/** 혼인·출산 증여재산공제 (§53의2) — 직계존속에게 혼인신고일 전후 2년·자녀 출생(입양신고)일부터 2년 이내에 받은 증여, 둘을 합쳐 1억원 한도.
+ *  부칙 <법률 제19932호, 2023.12.31> §1·§3: 2024.1.1 이후 증여받는 분부터 */
+export const MARRIAGE_BIRTH_GIFT_DEDUCTION = { max: 100_000_000, windowYears: 2, from: '2024-01-01' } as const
+/** 장례비 공제 내역 (시행령 §9②) — 1호 장례비용: 500만원 미만이면 500만, 1천만원 초과면 1천만 / 2호 봉안시설·자연장지: 500만원 한도.
+ *  FUNERAL_DEDUCTION_MIN = funeralMin, FUNERAL_DEDUCTION_MAX = funeralMax + enshrineMax */
+export const FUNERAL_DEDUCTION_PARTS = { funeralMin: 5_000_000, funeralMax: 10_000_000, enshrineMax: 5_000_000 } as const
+/** 동거주택 상속공제 요건 (§23의2①1·2호) — 상속개시일부터 소급해 10년 이상 계속 동거·1세대 1주택 */
+export const COHABIT_HOME_MIN_YEARS = 10
+/** 배우자상속재산분할기한 (§19②) — 상속세 신고기한 다음 날부터 9개월. 이때까지 분할해야 실제 상속분 기준(5억원 초과) 배우자 공제 */
+export const SPOUSE_SPLIT_DEADLINE_MONTHS = 9
+/** 신고 기한 (개월) — §67①: 상속개시일이 속하는 달의 말일부터 6개월, §67④: 피상속인·상속인이 외국에 주소를 두면 9개월, §68①: 증여받은 날이 속하는 달의 말일부터 3개월 */
+export const FILING_DEADLINE_MONTHS = { inheritance: 6, inheritanceAbroad: 9, gift: 3 } as const
+/** 나눠 내기 (원, 초과) — §70② 분납: 납부할 금액 1천만원 초과 / §71① 연부연납: 납부세액 2천만원 초과 */
+export const SPLIT_PAYMENT_OVER = { installment: 10_000_000, deferred: 20_000_000 } as const
+
+/* ─── 민법 — 성년·법정상속분·유류분 (2026-12-04 확인: 법률 제21454호 2026.3.17 시행본) ─── */
+/** 성년 나이 — 민법 §4: 19세. 증여재산공제의 미성년자(§53 2호 단서) 판정 */
+export const ADULT_AGE = 19
+/** 배우자 법정상속분 가중 — 민법 §1009②: 직계비속·직계존속 상속분의 5할을 가산 → 배우자 1.5 : 다른 상속인 1 */
+export const SPOUSE_SHARE_WEIGHT = 1.5
+/** 유류분 (법정상속분의 1/분모) — 민법 §1112: 직계비속·배우자 2분의 1, 직계존속 3분의 1 */
+export const FORCED_SHARE_DENOMINATOR = { descendant: 2, spouse: 2, ascendant: 3 } as const
+/** 형제자매 유류분(§1112 4호)이 효력을 잃은 날 — 헌법재판소 2024.4.25. 위헌 결정. 4호는 2024.9.20 삭제(부칙 <제20432호> §2·§3도 2024.4.25를 기준일로 씀) */
+export const SIBLING_FORCED_SHARE_VOID_FROM = '2024-04-25'
 
 /** 장례비 공제액 — 입력(합계)을 최소 500만 ~ 최대 1,500만으로 */
 export function funeralDeductionOf(funeral: number): number {
