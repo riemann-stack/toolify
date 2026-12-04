@@ -284,16 +284,23 @@ export default function ToolPage({ width = 760, slug, toc, article = 'v1', guide
   const um = items.find((c): c is El => isEl(c) && c.type === UpdatedMeta)
   const baseMeta = getToolMeta(slug)
   const umBasis = um && typeof um.props.basis === 'string' ? um.props.basis : undefined
-  // 출처 이름도 같다 — JSON은 템플릿 식을 빼고 저장해('감면세액의 ${X}%' → '감면세액의%') 화면에 그린 이름을 href로 찾아 쓴다
+  // 출처 이름도 같다 — JSON은 템플릿 식을 빼고 저장해('감면세액의 ${X}%' → '감면세액의%') 화면에 그린 이름을 href로 찾아 쓴다.
+  // <Disclaimer>는 <section> 안에 있기도 해 자식까지 내려가 본다(문서 순서대로, 같은 href는 먼저 나온 이름 — build-tool-meta와 같다)
   const renderedLabels = new Map<string, string>()
-  for (const c of items) {
-    if (!isEl(c) || (c.type !== UpdatedMeta && c.type !== Disclaimer)) continue
-    const src = (c.props as { sources?: unknown }).sources
-    if (!Array.isArray(src)) continue
-    for (const s of src as { label?: unknown; href?: unknown }[]) {
-      if (typeof s?.href === 'string' && typeof s.label === 'string' && s.label && !renderedLabels.has(s.href)) renderedLabels.set(s.href, s.label)
+  const collectLabels = (nodes: ReactNode, depth: number) => {
+    if (depth > 8) return
+    for (const c of Children.toArray(nodes)) {
+      if (!isEl(c)) continue
+      if (c.type === UpdatedMeta || c.type === Disclaimer) {
+        const src = (c.props as { sources?: unknown }).sources
+        if (Array.isArray(src)) for (const s of src as { label?: unknown; href?: unknown }[]) {
+          if (typeof s?.href === 'string' && typeof s.label === 'string' && s.label && !renderedLabels.has(s.href)) renderedLabels.set(s.href, s.label)
+        }
+      }
+      collectLabels(c.props.children, depth + 1)
     }
   }
+  collectLabels(items, 0)
   const meta: ToolMeta | undefined = baseMeta ? {
     ...baseMeta,
     ...(umBasis && { basis: umBasis }),
