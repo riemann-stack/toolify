@@ -1,6 +1,18 @@
 /* national-pension 도구 전용 표시·보조 유틸.
    ※ 법정 수치(A값·비례상수·요율·개시연령 등)는 절대 여기 두지 않는다 — 전부 @/lib/krNationalPension.
-   이 파일은 (1) 숫자 포맷, (2) 보정 없는 단순 누적 손익분기 계산만 담당한다. */
+   이 파일은 (1) 숫자 포맷, (2) 보정 없는 단순 누적 손익분기 계산, (3) lib 값으로 만든 문구 조각만 담당한다. */
+
+import { NP_FULL_COVERAGE_MONTHS, NP_MIN_COVERAGE_MONTHS } from '@/lib/krNationalPension'
+
+/* 가입기간 문구 조각 — 페이지·계산기가 같이 쓴다 (lib: 국민연금법 §61①·§51① 단서·§63①) */
+/** 노령연금 최소 가입기간(년) — 10 */
+export const MIN_COVERAGE_YEARS = NP_MIN_COVERAGE_MONTHS / 12
+/** 지급률 100%가 되고, 넘는 달부터 기본연금액이 늘어나는 가입기간(년) — 20 */
+export const FULL_COVERAGE_YEARS = NP_FULL_COVERAGE_MONTHS / 12
+/** '10년(120개월)' */
+export const MIN_COVERAGE_LABEL = `${MIN_COVERAGE_YEARS}년(${NP_MIN_COVERAGE_MONTHS}개월)`
+/** '20년(240개월)' */
+export const FULL_COVERAGE_LABEL = `${FULL_COVERAGE_YEARS}년(${NP_FULL_COVERAGE_MONTHS}개월)`
 
 /** 천단위 콤마 (원 단위 정수) */
 export function fmtWon(n: number): string {
