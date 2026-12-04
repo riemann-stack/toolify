@@ -12,7 +12,7 @@ import {
   YELLOW_UMBRELLA_TIERS, YELLOW_UMBRELLA_SINCE, FREELANCE_TAX_YEAR, WITHHOLDING_RATE, WITHHOLDING_TOTAL_RATE, floorWon, type CalcInputs,
 } from './freelanceTaxUtils'
 import {
-  BRACKETS_2026, progressiveTax, LOCAL_INCOME_TAX_RATIO, HUMAN_SERVICE_WITHHOLDING_CHANGE, humanServiceWithholdingTotalAt,
+  BRACKETS_2026, progressiveTax, LOCAL_INCOME_TAX_RATIO, HUMAN_SERVICE_WITHHOLDING_CHANGE, HUMAN_SERVICE_WITHHOLDING_SETTLED, humanServiceWithholdingTotalAt,
 } from '@/lib/krIncomeTax'
 import { HUMAN_SERVICE_SIMPLE_LIMIT, HUMAN_SERVICE_BOOK_THRESHOLD } from '@/lib/krExpenseRates'
 import { childTaxCredit, childCreditAgeRule, childCreditBirthYears, YEAR_END_TAX_YEAR } from '@/lib/krYearEndTax'
@@ -174,7 +174,7 @@ export default function FreelanceTaxPage() {
         <Callout tone="note" title={`${W_CHANGE_YEAR}년 지급분부터 원천징수 ${W_NEXT_TOTAL}`}>
           2026년 세법 개정으로 {W_CHANGE_YEAR}년 1월 1일 이후 지급받는 인적용역 사업소득은 소득세 {W_NEXT_TAX} + 지방소득세 {W_NEXT_LOCAL} = {W_NEXT_TOTAL}만 떼고 받습니다(소득세법 §129①3호). 이 계산기는 {FREELANCE_TAX_YEAR}년 귀속(다음 5월 신고) 기준이라 {W_TOTAL}로 계산합니다.
           원천징수는 미리 내는 세금이라 최종 세금(결정세액)은 달라지지 않고 미리 낸 돈만 줄어, {W_CHANGE_YEAR}년 귀속({W_CHANGE_YEAR + 1}년 5월 신고)에는 같은 소득이라도 환급이 줄거나 추가 납부가 늘어납니다. 기본값 매출 {manInt(DEF.revenue)} 원이면 미리 내는 세금이 {krw(W_DROP)} 줄어듭니다.
-          연말정산으로 세금을 정산하는 보험모집인·방문판매원 등은 {pctT(W_CHANGE.before)} 그대로입니다.
+          보험설계사(보험모집인)·방문판매원·음료 배달원은 간편장부대상 여부와 관계없이 {pctT(HUMAN_SERVICE_WITHHOLDING_SETTLED)} 그대로입니다.
         </Callout>
       ) : (
         <p className="g-p">
