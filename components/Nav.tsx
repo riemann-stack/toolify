@@ -19,6 +19,7 @@ import { useHideOnScroll } from './useHideOnScroll'
 import ToolIconUse from './ToolIconUse'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { setNavIntent } from '@/lib/navMotion'
 import styles from './Nav.module.css'
 import { categories, allTools, type Tool } from '@/lib/tools'
 import CatIcon from './CatIcon'
@@ -314,6 +315,7 @@ export default function Nav() {
     }
     else if (e.key === 'Enter' && !e.nativeEvent.isComposing && searchResults.length > 0) {
       const target = searchResults[Math.min(highlightIdx, searchResults.length - 1)]
+      setNavIntent({ kind: 'page', to: target.href }) // Enter로 가도 새 화면이 떠오르게(components/NavMotion)
       router.push(target.href)
       closeSearch(false)
     }

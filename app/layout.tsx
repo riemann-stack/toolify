@@ -5,6 +5,7 @@ import Nav from '@/components/Nav'
 import SectionBar from '@/components/SectionBar'
 import Footer from '@/components/Footer'
 import BottomNav from '@/components/BottomNav'
+import NavMotion from '@/components/NavMotion'
 import bottomNavStyles from '@/components/BottomNav.module.css'
 import SiteJsonLd from '@/components/SiteJsonLd'
 import AutoAds from '@/components/AutoAds'
@@ -144,6 +145,8 @@ export default function RootLayout({
         <Footer />
         {/* 모바일 하단 탭바 — 전제: AdSense 앵커 광고 콘솔 OFF (BottomNav.tsx 주석 참조) */}
         <BottomNav />
+        {/* 화면 전환 — 링크를 눌러 바뀐 화면만 옅게 떠오르고, 목록 카드의 도구 아이콘은 제목 아이콘 자리로 날아간다(뒤로 가기는 그대로) */}
+        <NavMotion />
       </body>
     </html>
   )

@@ -11,6 +11,7 @@
    · 전역 '/'·⌘K 단축키는 Nav가 담당 — 여기서 중복 등록하지 않는다 */
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { setNavIntent } from '@/lib/navMotion'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import styles from '@/app/page.module.css'
 import UiIcon from './UiIcon'
@@ -78,6 +79,7 @@ export default function HomeSearch({ popular, popLabel = '추천' }: { popular: 
   const go = (href: string) => {
     setOpen(false)
     setQ('')
+    setNavIntent({ kind: 'page', to: href }) // Enter로 가도 링크를 누른 것처럼 새 화면이 떠오르게(components/NavMotion)
     router.push(href)
   }
 
@@ -145,7 +147,8 @@ export default function HomeSearch({ popular, popLabel = '추천' }: { popular: 
         <button type="submit">검색</button>
         <div className={styles.hmDrop} hidden={!expanded}>
           {expanded && partial && hits.length > 0 && <p className={styles.hmDropNote}>정확히 맞는 도구가 없어요. 혹시 이 도구인가요?</p>}
-          <ul id="home-q-list" role="listbox" aria-label="검색 결과">
+          {/* data-morph="off": 누르면 목록이 먼저 닫혀 날아갈 아이콘이 사라진다 — 화면만 떠오르게(components/NavMotion) */}
+          <ul id="home-q-list" role="listbox" aria-label="검색 결과" data-morph="off">
             {expanded && hits.map((h, i) => {
               const cat = h.category
               return (
