@@ -2235,7 +2235,7 @@
     "tests/golden/acquisitionTaxCauses.test.mts",
     "tests/golden/acquisitionTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -2342,14 +2342,14 @@
    }
   ],
   "verified": {
-   "cases": 19,
+   "cases": 20,
    "scope": "취득세·지방교육세·농특세 · 경락대출 LTV·DSR 한도",
    "full": false,
    "tests": [
     "tests/golden/acquisitionTax.test.mts",
     "tests/golden/loanRules.test.mts"
    ],
-   "date": "2026-12-03"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
@@ -3256,7 +3256,7 @@
     "tests/golden/brokerageFee.test.mts",
     "tests/golden/acquisitionTax.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-04"
   },
   "ymyl": true,
   "hasResult": true
