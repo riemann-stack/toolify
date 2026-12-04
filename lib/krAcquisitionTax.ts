@@ -386,6 +386,19 @@ export const ACQ_FILING_DEADLINE = {
   inheritAbroadMonths: 9,   // 외국에 주소를 둔 상속인이 있으면 9개월
 } as const
 
+/** 부동산 소유권 이전 증서의 인지세(국세 — 취득 부대비용 어림용) — 인지세법 §3①1호 표(법률 제21065호 2025.10.1 시행본, 2026-12 확인).
+ *  기재금액 over 초과 ~ upTo 이하 → tax(원). 1천만원 이하는 과세문서가 아니다(표에 없음).
+ *  주택의 소유권 이전 증서는 기재금액 1억원 이하면 비과세(§6 5호 — HOUSE_TRANSFER_STAMP_EXEMPT_MAX) */
+export const PROPERTY_TRANSFER_STAMP_TAX: readonly { readonly over: number; readonly upTo: number; readonly tax: number }[] = [
+  { over: 10_000_000, upTo: 30_000_000, tax: 20_000 },
+  { over: 30_000_000, upTo: 50_000_000, tax: 40_000 },
+  { over: 50_000_000, upTo: 100_000_000, tax: 70_000 },
+  { over: 100_000_000, upTo: 1_000_000_000, tax: 150_000 },
+  { over: 1_000_000_000, upTo: Infinity, tax: 350_000 },
+]
+/** 주택 소유권 이전 증서 인지세 비과세 — 기재금액이 이 금액(원) 이하. 인지세법 §6 5호 (2026-12 확인) */
+export const HOUSE_TRANSFER_STAMP_EXEMPT_MAX = 100_000_000
+
 export type AcqCause = 'purchase' | 'gift' | 'inherit' | 'original'
 export type AcqProperty = 'house' | 'nonHouse' | 'farmland'
 
