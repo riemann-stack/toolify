@@ -17,6 +17,7 @@ import {
 import {
   CAR_TAX_PER_CC_NON_BUSINESS, CAR_TAX_AGE_DISCOUNT, LIGHT_CAR_CC_UNDER, LIGHT_CAR_RELIEF_UNTIL, LIGHT_CAR_FUEL_REFUND,
   MULTI_CHILD_RELIEF, DISABLED_CAR_RELIEF, SEOUL_BOND_TIERS, VEHICLE_TAX_YEAR,
+  PREPAY_INTEREST_RATE, prepayDaysLeft, prepayYearDays, prepayDiscountRate,
 } from '@/lib/krVehicleTax'
 import { VAT_RATE } from '@/lib/krVat'
 import { GASOLINE_PRICE, DIESEL_PRICE, FUEL_PRICE_AS_OF } from '@/lib/krFuelPrices'
@@ -69,13 +70,15 @@ const CC_ROWS = [
   byAge: AGES.map(a => annualTaxByCC(r.cc, false) * (1 - annualTaxAgeDiscount(a)) * (1 + EDU_TAX_RATE)),
 }))
 
-/* 연납 — 공제율(연 5%) × 남은 개월/12. 1월 값은 lib ANNUAL_PREPAY_DISCOUNT */
-const PREPAY_BASE_RATE = ANNUAL_PREPAY_DISCOUNT * 12 / 11
+/* 연납 — 지방세법 §128③(2025.12.31 개정, 2026.1.1 이후 납세의무 성립분부터)·시행령 §125③⑥:
+   1·3월 = 연세액 × 납부기한 다음 날~12.31 일수/365(윤년 366) × 이자율 5% · 6월 = 제2기분 세액 × 5% ·
+   9월 = 제2기분 세액 × 남은 일수/184 × 5% (lib prepayDiscountRate). 1월 값은 계산기와 같은 lib ANNUAL_PREPAY_DISCOUNT */
+const PREPAY_DAYS_JAN = prepayDaysLeft(1)
 const PREPAY_MONTHS = [
   { m: '1월', r: ANNUAL_PREPAY_DISCOUNT },
-  { m: '3월', r: PREPAY_BASE_RATE * 9 / 12 },
-  { m: '6월', r: PREPAY_BASE_RATE * 6 / 12 },
-  { m: '9월', r: PREPAY_BASE_RATE * 3 / 12 },
+  { m: '3월', r: prepayDiscountRate(3) },
+  { m: '6월', r: prepayDiscountRate(6) },
+  { m: '9월', r: prepayDiscountRate(9) },
 ]
 const PREPAY_2000 = annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE) * ANNUAL_PREPAY_DISCOUNT
 
@@ -156,7 +159,7 @@ const FAQ_LD = [
   },
   {
     q: '자동차세 연납은 언제 얼마 할인되나요?',
-    a: `1월에 1년 치를 한꺼번에 내면 공제율 ${pct(PREPAY_BASE_RATE)}에 남은 기간(2~12월, 11개월)을 곱해 실질 약 ${pct(ANNUAL_PREPAY_DISCOUNT, 2)}가 줄어듭니다. 3월 신청은 약 ${pct(PREPAY_MONTHS[1].r, 2)}, 6월은 ${pct(PREPAY_MONTHS[2].r, 2)}, 9월은 ${pct(PREPAY_MONTHS[3].r, 2)}로 늦을수록 작아집니다. 1,999cc 승용차(지방교육세 포함 연 ${won(annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE))})라면 1월 연납으로 약 ${won(PREPAY_2000)}을 아낍니다. 공제율은 지방세법 시행령으로 정해져 해마다 바뀔 수 있으니 신청 전 위택스 공지를 확인하세요. 위택스나 관할 구청에서 신청하며, 한 번 신청하면 다음 해부터 1월에 자동으로 연납 고지서가 나옵니다.`,
+    a: `1월(16~31일)에 1년 치를 한꺼번에 내면 연세액 × 남은 일수(2월 1일~12월 31일, ${PREPAY_DAYS_JAN}일)/${prepayYearDays()} × 이자율 ${pct(PREPAY_INTEREST_RATE)}만큼 공제돼 실질 약 ${pct(ANNUAL_PREPAY_DISCOUNT, 2)}가 줄어듭니다(지방세법 §128③ — 남은 개월이 아니라 남은 일수로 셉니다). 3월 신청은 약 ${pct(PREPAY_MONTHS[1].r, 2)}, 6월은 ${pct(PREPAY_MONTHS[2].r, 2)}, 9월은 ${pct(PREPAY_MONTHS[3].r, 2)}로 늦을수록 작아집니다. 1,999cc 승용차(지방교육세 포함 연 ${won(annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE))})라면 1월 연납으로 약 ${won(PREPAY_2000)}을 아낍니다. 이자율은 지방세법 시행령으로 정해져 바뀔 수 있으니 신청 전 위택스 공지를 확인하세요. 위택스나 관할 구청에서 신청하며, 한 번 신청하면 다음 해부터 1월에 자동으로 연납 고지서가 나옵니다.`,
   },
   {
     q: '전기차 세금이 정말 일반차보다 많이 절약되나요?',
