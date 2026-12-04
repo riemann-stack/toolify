@@ -7,6 +7,9 @@ import { PENSION_BASE_CURRENT, type PensionBasePeriod } from './krInsuranceRates
 
 export const NP_A_VALUE_2026 = 3_193_511 // A값 (전체 가입자 3년 평균소득월액, 2026 적용)
 export const NP_PROPORTION_CONSTANT = 1.29 // 비례상수 — §51① '1천분의 1천290'(2025.4.2 개정, 2026 시행). 공단 간단계산도 같은 값
+/** §51①1호 — A값은 연금 수급 3년 전·2년 전 연도(물가 환산)와 전년도의 평균소득월액을 '합산하여 3으로 나눈 금액'.
+ *  기준일 2026-12-04, legalize-kr 미러로 원문 대조 */
+export const NP_A_VALUE_AVG_YEARS = 3
 
 /** 기준소득월액 상·하한 — 단일 소스 lib/krInsuranceRates.ts PENSION_BASE_SCHEDULE에서 파생 (매년 7월 개정).
  *  NP_INCOME_FLOOR/CAP는 '오늘'(todayStr) 기준 구간의 편의 상수. 클라이언트 SSG 렌더에서는
