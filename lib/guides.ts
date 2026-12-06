@@ -51,7 +51,7 @@ export const GUIDES: readonly GuideArticle[] = [
     summary: `2027년 최저시급 ${MIN_HOURLY_WAGE[2027].toLocaleString('ko-KR')}원이 월급·실수령·구직급여 하한으로 어떻게 이어지는지, 1월에 바뀌는 4대보험 요율과 7월에 바뀌는 국민연금 기준소득월액까지. 확정된 숫자와 아직 발표 전인 숫자를 날짜와 출처로 나눠 정리했습니다.`,
     catId: 'finance',
     published: '2026-09-26',
-    updated: '2026-09-26',
+    updated: '2026-12-06',
     readMinutes: 12,
     figure: { value: `${(MIN_HOURLY_WAGE[2027] * MONTHLY_WORK_HOURS).toLocaleString('ko-KR')}원`, caption: `2027년 최저임금 월 환산액(${MONTHLY_WORK_HOURS}시간)` },
     keywords: ['2027 최저임금', '2027 최저임금 월급', '2027 4대보험 요율', '2027 건강보험료율', '국민연금 보험료율 인상', '국민연금 기준소득월액 상한', '실업급여 하한액 2027', '2027 달라지는 것'],
