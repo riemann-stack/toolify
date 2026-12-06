@@ -1,6 +1,6 @@
 /* ──────────────────────────────────────────────────────
    finance/salary/salaryUtils.ts
-   2026년 실수령액·역산·인상 시뮬·시급·연봉표·비과세
+   실수령액·역산·인상 시뮬·시급·연봉표·비과세 — 요율은 그 해(기본 = 오늘이 속한 해, 1월 1일에 넘어감)
    요율·세율표·공제 단일 소스: lib/krInsuranceRates.ts · lib/krIncomeTax.ts · lib/krYearEndTax.ts
    ────────────────────────────────────────────────────── */
 
@@ -9,26 +9,36 @@ import {
   NONTAX_MEAL_MONTHLY, NONTAX_CAR_MONTHLY, NONTAX_CHILDCARE_MONTHLY, NONTAX_CHILDCARE_MAX_AGE, NONTAX_RESEARCH_MONTHLY,
 } from '@/lib/krIncomeTax'
 import {
-  INSURANCE_RATES, minHourlyWageFor, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
+  insuranceRatesFor, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
   PENSION_BASE_CURRENT, clampPensionBase, type PensionBasePeriod,
 } from '@/lib/krInsuranceRates'
+import { todayStr, yearOf } from '@/lib/date'
 import { PERSONAL_DEDUCTION, childTaxCredit } from '@/lib/krYearEndTax'
 import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 
-/* ─── 2026년 4대보험 요율 (근로자 부담분) — lib/krInsuranceRates에서 파생 ─── */
-/** 이 계산기가 쓰는 요율 연도 — 한 줄 답 등 문구의 'N년 기준'도 이 값 */
-export const SALARY_RATE_YEAR = 2026
-const R26 = INSURANCE_RATES[SALARY_RATE_YEAR]
+/* ─── 4대보험 요율 (근로자 부담분) — lib/krInsuranceRates 연도표에서 파생 ─── */
 /** %값 → 소수 (부동소수 오차 제거: % 기준 소수 6자리 반올림. 예: 0.9/100 → 정확히 0.009) */
 const frac = (pct: number) => Math.round(pct * 1e6) / 1e8
 
-export const RATES_2026 = {
-  nationalPension:    frac(R26.pension.employee),   // 국민연금 4.75% (2026년 인상 반영)
-  healthInsurance:    frac(R26.health.employee),    // 건강보험 3.595%
-  longTermCareRatio:  Math.round(R26.ltc.rateOfSalary / R26.health.total * 1e4) / 1e4,
-                                                    // 장기요양 = 건강보험료의 13.14% (0.9448 ÷ 7.19)
-  employmentIns:      frac(R26.unemp.employee),     // 고용보험 0.9%
+/** 그 해 근로자 부담 요율(소수). 요율표에 없는 해는 가장 가까운 앞 해(lib insuranceRatesFor — fallback=true).
+ *  예: 2026 = 국민연금 4.75%·건강 3.595%·장기요양 건보료의 13.14%(0.9448 ÷ 7.19)·고용 0.9%
+ *      2027 = 국민연금 5%·건강 3.595%·장기요양 13.9%(0.9994 ÷ 7.19)·고용 0.9% */
+export function salaryRates(year: number) {
+  const { year: rateYear, rates: r, fallback } = insuranceRatesFor(year)
+  return {
+    year: rateYear,
+    fallback,
+    nationalPension:   frac(r.pension.employee),
+    healthInsurance:   frac(r.health.employee),
+    longTermCareRatio: Math.round(r.ltc.rateOfSalary / r.health.total * 1e4) / 1e4,
+    employmentIns:     frac(r.unemp.employee),
+  }
 }
+export type SalaryRates = ReturnType<typeof salaryRates>
+
+/** 날짜('YYYY-MM-DD') → 이 계산기가 쓰는 요율 연도. 서버(빌드)의 todayStr()은 한국 날짜라 1월 1일 0시 재빌드부터 새해 요율.
+ *  모듈 상수로 두지 않는다 — 시간 단위로 다시 그리는 홈(ISR)이 해를 넘겨도 문구·계산이 같은 해를 쓰게 부를 때 계산 */
+export const salaryRateYearAt = (date: string) => insuranceRatesFor(yearOf(date)).year
 
 /* 국민연금 기준소득월액 상·하한 — lib 스케줄(매년 7월 개정)에서 '오늘' 기준 구간.
    서버(page.tsx) 표·문구는 빌드 시점 값으로 정적 생성된다. 클라이언트(SalaryClient) 초기 렌더의 기본 입력
@@ -109,6 +119,8 @@ export interface SalaryInput {
   isInsured: boolean
   /** 국민연금 기준소득월액 상·하한 (생략 시 SALARY_PENSION_BASE = 오늘 기준 구간) */
   pensionBase?: Pick<PensionBasePeriod, 'min' | 'max'>
+  /** 4대보험 요율 연도 (생략 시 오늘이 속한 해 — 서버는 한국 날짜). 클라이언트는 하이드레이션이 어긋나지 않게 asOf로 넘긴다 */
+  rateYear?: number
 }
 
 export interface SalaryResult {
@@ -132,6 +144,7 @@ export interface SalaryResult {
 }
 
 export function calcSalary(input: SalaryInput): SalaryResult {
+  const rates = salaryRates(input.rateYear ?? yearOf(todayStr()))
   const grossMonthly = Math.floor(input.grossYearly / 12)
   // 비과세는 월급을 넘을 수 없다 (넘으면 도넛·공제표에 월급보다 큰 비과세가 그려짐)
   const nonTaxable = Math.min(grossMonthly, Math.max(0, input.nonTaxableMonthly))
@@ -140,16 +153,16 @@ export function calcSalary(input: SalaryInput): SalaryResult {
   // 4대보험 (과세 급여 기준). 국민연금은 기준소득월액 상·하한 클램프 (국민연금법 시행령 §5)
   const pensionBase = clampPensionBase(taxableMonthly, input.pensionBase ?? SALARY_PENSION_BASE)
   const pension = input.isInsured
-    ? Math.floor(pensionBase * RATES_2026.nationalPension / 10) * 10
+    ? Math.floor(pensionBase * rates.nationalPension / 10) * 10
     : 0
   const health = input.isInsured
-    ? Math.floor(taxableMonthly * RATES_2026.healthInsurance / 10) * 10
+    ? Math.floor(taxableMonthly * rates.healthInsurance / 10) * 10
     : 0
   const longTermCare = input.isInsured
-    ? Math.floor(health * RATES_2026.longTermCareRatio / 10) * 10
+    ? Math.floor(health * rates.longTermCareRatio / 10) * 10
     : 0
   const employment = input.isInsured
-    ? Math.floor(taxableMonthly * RATES_2026.employmentIns / 10) * 10
+    ? Math.floor(taxableMonthly * rates.employmentIns / 10) * 10
     : 0
   const totalInsurance = pension + health + longTermCare + employment
 
@@ -187,6 +200,8 @@ export interface ReverseInput {
   nonTaxableMonthly: number
   /** 국민연금 기준소득월액 상·하한 (생략 시 SALARY_PENSION_BASE) */
   pensionBase?: Pick<PensionBasePeriod, 'min' | 'max'>
+  /** 4대보험 요율 연도 (생략 시 오늘이 속한 해) */
+  rateYear?: number
 }
 
 export interface ReverseResult {
@@ -214,6 +229,7 @@ export function reverseCalcSalary(input: ReverseInput): ReverseResult | null {
       nonTaxableMonthly: input.nonTaxableMonthly,
       isInsured: true,
       pensionBase: input.pensionBase,
+      rateYear: input.rateYear,
     })
     if (r.netMonthly < input.targetNetMonthly) low = mid
     else high = mid
@@ -225,6 +241,7 @@ export function reverseCalcSalary(input: ReverseInput): ReverseResult | null {
     childrenCount: input.childrenCount,
     nonTaxableMonthly: input.nonTaxableMonthly, isInsured: true,
     pensionBase: input.pensionBase,
+    rateYear: input.rateYear,
   })
   return {
     grossYearly,
@@ -291,9 +308,6 @@ export function calcHourlyWage(input: HourlyInput): HourlyResult {
   }
 }
 
-// 2026 최저시급 (참고) — lib/krInsuranceRates 단일 소스에서 파생
-export const MIN_HOURLY_WAGE_2026 = minHourlyWageFor(2026)
-
 /* ─── 연봉 분포 ─── */
 export interface Percentile {
   percentile: number
@@ -323,7 +337,7 @@ export interface SalaryTableRow {
 }
 
 export function buildSalaryTable(
-  dependents: number, childrenCount: number, nonTaxableMonthly: number,
+  dependents: number, childrenCount: number, nonTaxableMonthly: number, rateYear?: number,
 ): SalaryTableRow[] {
   const ranges: number[] = [
     18_000_000, 20_000_000, 22_000_000, 24_000_000, 25_000_000,
@@ -336,7 +350,7 @@ export function buildSalaryTable(
   return ranges.map(yearly => {
     const r = calcSalary({
       grossYearly: yearly, dependents, childrenCount,
-      nonTaxableMonthly, isInsured: true,
+      nonTaxableMonthly, isInsured: true, rateYear,
     })
     return {
       yearly,
@@ -359,11 +373,12 @@ export interface NetTargetRow {
 export function buildNetTargetTable(
   dependents: number, childrenCount: number, nonTaxableMonthly: number,
   pensionBase?: Pick<PensionBasePeriod, 'min' | 'max'>,
+  rateYear?: number,
 ): NetTargetRow[] {
   const targets = [2_000_000, 2_500_000, 3_000_000, 3_500_000, 4_000_000, 5_000_000, 7_000_000]
   return targets.map(t => {
     const r = reverseCalcSalary({
-      targetNetMonthly: t, dependents, childrenCount, nonTaxableMonthly, pensionBase,
+      targetNetMonthly: t, dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear,
     })
     return {
       targetNetMonthly: t,
@@ -401,15 +416,16 @@ export function parseAmount(s: string): number {
 }
 
 /* ─── 한 줄 답(2026-12, lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄이 같이 쓴다. 숫자는 계산기와 같은 함수로 ─── */
-export function salaryQuickAnswer(): QuickAnswerSpec {
+export function salaryQuickAnswer(today: string = todayStr()): QuickAnswerSpec {
   const gross = 50_000_000
-  const r = calcSalary({ grossYearly: gross, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
+  const rateYear = salaryRateYearAt(today)
+  const r = calcSalary({ grossYearly: gross, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true, rateYear })
   const net = `약 ${won(r.netMonthly)}`
   return {
     q: `연봉 ${manwonText(gross)}이면 월 실수령액은?`,
     a: `매달 ${net}이에요 — 월급 ${won(r.grossMonthly)}에서 4대보험 ${won(r.totalInsurance)}, 소득세·지방소득세 ${won(r.totalTax)}을 뺀 값입니다.`,
     em: net,
     short: `연봉 ${manwonText(gross)} → 월 ${net}`,
-    note: `부양가족 1명(본인)·비과세 0원 · ${SALARY_RATE_YEAR}년 4대보험 요율·근로소득 간이세액표 기준`,
+    note: `부양가족 1명(본인)·비과세 0원 · ${rateYear}년 4대보험 요율·근로소득 간이세액표 기준`,
   }
 }

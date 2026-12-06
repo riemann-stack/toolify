@@ -6,9 +6,10 @@ import { GuideDivider } from "@/components/ToolSection"
 import QuickAnswer from '@/components/QuickAnswer'
 import FoldTable from '@/components/FoldTable'
 import { StackFigure } from '@/components/Figure'
-import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE, SALARY_RATE_YEAR, salaryQuickAnswer } from './salaryUtils'
+import { buildSalaryTable, buildNetTargetTable, calcSalary, calcHourlyWage, reverseCalcSalary, formatEok, SALARY_PENSION_BASE, salaryRateYearAt, salaryQuickAnswer } from './salaryUtils'
 import {
-  INSURANCE_RATES, minHourlyWageFor, pensionBasePeriodLabel, PENSION_RATE_LAW, WORK_HOURS_WEEK, MONTHLY_WORK_HOURS,
+  INSURANCE_RATES, minHourlyWageFor, minHourlyWageYearFor, pensionBasePeriodLabel, PENSION_RATE_LAW, pensionTotalRateFor,
+  WORK_HOURS_WEEK, MONTHLY_WORK_HOURS, type InsuranceRateYear, type RateSet,
 } from '@/lib/krInsuranceRates'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
@@ -21,19 +22,37 @@ import {
 import { childCreditBirthYears, YEAR_END_TAX_YEAR, PERSONAL_DEDUCTION } from '@/lib/krYearEndTax'
 import Disclaimer from '@/components/Disclaimer'
 import ToolIconBadge from '@/components/ToolIconBadge'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import ToolPage from '@/components/ToolPage'
+
+/* 기준 연도 — 빌드한 날(한국 날짜)이 속한 해의 4대보험 요율. 1월 1일 0시 자동 재빌드(.github/workflows/date-switch.yml)로
+   표·문구가 저절로 새해 요율로 넘어간다. 앞 해(YP)와 비교하고, 다음 해 요율이 이미 정해졌으면(12월 빌드) 미리 알린다 */
+const TODAY = todayStr()
+const Y = salaryRateYearAt(TODAY)
+const rateOf = (y: number): RateSet | null => (y in INSURANCE_RATES ? INSURANCE_RATES[y as InsuranceRateYear] : null)
+const R = INSURANCE_RATES[Y]
+const YP = Y - 1
+const RP = rateOf(YP) ?? R
+const YN = Y + 1
+const RN = rateOf(YN)
+/** 국민연금 요율이 처음 오른 해(요율표 첫 해 9%보다 높아진 첫 해 = 2026) */
+const RATE_YEARS = (Object.keys(INSURANCE_RATES).map(Number) as InsuranceRateYear[]).sort((a, b) => a - b)
+const FLAT_PENSION = INSURANCE_RATES[RATE_YEARS[0]].pension.total
+const FIRST_RAISE_YEAR = RATE_YEARS.find(y => INSURANCE_RATES[y].pension.total > FLAT_PENSION) ?? Y
+/** 최저시급 — 고시 연도 라벨과 함께 */
+const MW_YEAR = minHourlyWageYearFor(yearOf(TODAY))
+const MW = minHourlyWageFor(MW_YEAR)
 
 /* 연말정산 자녀세액공제 대상 출생연도(2026 귀속 9세 이상·2017년생 제외, lib) — 매달 원천징수 간이세액표는 아직 8~20세(/updates 2026-09-26 항목) */
 const CHILD_BY = childCreditBirthYears(YEAR_END_TAX_YEAR)
 
 export const metadata = buildMetadata({
   path: '/tools/finance/salary',
-  title: '연봉 실수령액 계산기 2026 — 월급·세후·4대보험·역산·연봉표',
+  title: `연봉 실수령액 계산기 ${Y} — 월급·세후·4대보험·역산·연봉표`,
   description:
-    '세금·4대보험 떼고 통장에 진짜 꽂히는 월급. 2026년 최신 기준 4대보험·근로소득세 자동 + 월 실수령 역산·체감 시급(야근·출퇴근 포함)·1,800만~2억 연봉표.',
+    `세금·4대보험 떼고 통장에 진짜 꽂히는 월급. ${Y}년 4대보험 요율·근로소득세 자동 + 월 실수령 역산·체감 시급(야근·출퇴근 포함)·1,800만~2억 연봉표.`,
   keywords: [
-    '연봉실수령액', '연봉계산기2026', '세후연봉', '실수령액계산',
+    '연봉실수령액', `연봉계산기${Y}`, '세후연봉', '실수령액계산',
     '4대보험계산기', '월급실수령액', '연봉실수령액표',
     '연봉 역산', '연봉 협상', '시급 계산', '연봉 인상률',
     '비과세 식대', '근로소득 간이세액표',
@@ -43,9 +62,10 @@ export const metadata = buildMetadata({
 const won = (n: number) => Math.round(n).toLocaleString('ko-KR') + '원'
 
 /* 법정 수치 표기 — lib 단일 소스에서 보간 (빌드 시점 기준, 서버 컴포넌트라 hydration 무관) */
-const R25 = INSURANCE_RATES[2025]
-const R26 = INSURANCE_RATES[2026]
-const ltcRatioPct = (r: typeof R26) => (Math.round(r.ltc.rateOfSalary / r.health.total * 1e4) / 100).toFixed(2)
+const ltcRatioPct = (r: RateSet) => (Math.round(r.ltc.rateOfSalary / r.health.total * 1e4) / 100).toFixed(2)
+/** 앞 해 → 기준 연도 변화 표기: 같으면 '동결', 오르면 ▲, 내리면 ▼ */
+const chg = (a: number, b: number, fmt: (v: number) => string = v => `${v}%`) =>
+  a === b ? '동결' : `${b > a ? '▲' : '▼'} ${fmt(a)} → ${fmt(b)}`
 const PB = SALARY_PENSION_BASE
 const PB_LABEL = pensionBasePeriodLabel(PB)
 const man = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만원`
@@ -63,7 +83,7 @@ const B_HI = BRACKETS_2026[2], B_NEXT = BRACKETS_2026[3]
 const TAX_EX = 30_000_000
 const TAX_EX_B = bracketOf(TAX_EX)
 
-/* 부양가족 1인·비과세 0원 기준 2026년 연봉 실수령액표 (1,800만~2억, 빌드 시 생성) */
+/* 부양가족 1인·비과세 0원 기준 기준 연도(Y) 연봉 실수령액표 (1,800만~2억, 빌드 시 생성) */
 const SALARY_TABLE = buildSalaryTable(1, 0, 0)
 /** 접은 연봉표에 남기는 줄 — 많이 찾는 연봉(나머지는 [나머지 N줄 보기]) */
 const SALARY_KEEP = new Set([30_000_000, 40_000_000, 50_000_000, 60_000_000, 70_000_000, 100_000_000])
@@ -93,6 +113,11 @@ const NT_ROWS = [30_000_000, 40_000_000, 60_000_000].map(y => {
 const NT40 = NT_ROWS[1]
 /* 역산 — 월 300만원 */
 const REV300 = reverseCalcSalary({ targetNetMonthly: 3_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0 })
+/* 다음 해 요율이 이미 정해졌으면(12월 빌드) — 연봉 5,000만원 월 실수령이 1월 1일부터 얼마나 바뀌는지 (같은 함수, rateYear만 다름) */
+const NEXT_PREVIEW = RN ? {
+  cur: sal(50_000_000),
+  next: calcSalary({ grossYearly: 50_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true, rateYear: YN }),
+} : null
 /* 연봉 5,000만 인상 시뮬 */
 const RAISE_BASE = sal(50_000_000)
 const RAISES = [5, 10, 20].map(p => {
@@ -136,7 +161,7 @@ const FAQ_LD = [
               },
               {
                 q: '본 계산기와 실제 월급명세서가 다른 이유는?',
-                a: '본 계산기는 2026년 4대보험 요율을 적용하고, 소득세는 근로소득 간이세액표를 칸 단위로 찾지 않고 연 결정세액을 12로 나눠 근사한 추정입니다. 실제 차이가 발생하는 원인 — 간이세액표 칸 값과 근사치의 차이 / 회사별 비과세 항목(식대·교통비·복지) / 상여금·성과급(지급 시점 따라 변동) / 두루누리 사회보험 지원(소규모 사업장) / 부양가족 변동(출생·결혼) / 추가 공제(의료비·기부금 등). 정확한 금액은 회사 인사팀 또는 급여명세서를 확인하세요. 특히 소득세는 간이세액표 칸 값과 몇천 원~몇만 원 차이가 날 수 있습니다.',
+                a: `본 계산기는 ${Y}년 4대보험 요율을 적용하고(1월 1일에 그해 요율로 넘어갑니다), 소득세는 근로소득 간이세액표를 칸 단위로 찾지 않고 연 결정세액을 12로 나눠 근사한 추정입니다. 실제 차이가 발생하는 원인 — 간이세액표 칸 값과 근사치의 차이 / 회사별 비과세 항목(식대·교통비·복지) / 상여금·성과급(지급 시점 따라 변동) / 두루누리 사회보험 지원(소규모 사업장) / 부양가족 변동(출생·결혼) / 추가 공제(의료비·기부금 등). 정확한 금액은 회사 인사팀 또는 급여명세서를 확인하세요. 특히 소득세는 간이세액표 칸 값과 몇천 원~몇만 원 차이가 날 수 있습니다.`,
               },
               {
                 q: '월 실수령액 역산은 어떻게 활용하나요?',
@@ -163,13 +188,13 @@ export default function SalaryPage() {
         <ToolIconBadge href="/tools/finance/salary" />연봉 실수령액 계산기
       </h1>
       <p className="tp-lead">
-        <strong style={{ color: 'var(--text)' }}>2026년 최신 세법 기준</strong>, 4대보험·근로소득세를 자동 반영한 실수령액 추정 계산기.
+        <strong style={{ color: 'var(--text)' }}>{Y}년 4대보험 요율·세법 기준</strong>, 4대보험·근로소득세를 자동 반영한 실수령액 추정 계산기.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis={`2026년 4대보험 요율·국민연금 기준소득월액 상·하한(${PB_LABEL})·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준`} sources={[{"label":"홈택스","href":"https://hometax.go.kr"},{"label":"4대 사회보험 정보연계센터","href":"https://www.4insure.or.kr"},{"label":"근로소득 백분위 자료(공공데이터포털)","href":"https://www.data.go.kr/data/15082063/fileData.do"},{"label":"국가법령정보센터 — 소득세법","href":"https://www.law.go.kr/법령/소득세법"},{"label":"국세청 국세통계포털","href":"https://tasis.nts.go.kr"}]} />
+      <UpdatedMeta date="2026년 12월" basis={`${Y}년 4대보험 요율·국민연금 기준소득월액 상·하한(${PB_LABEL})·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준`} sources={[{"label":"홈택스","href":"https://hometax.go.kr"},{"label":"4대 사회보험 정보연계센터","href":"https://www.4insure.or.kr"},{"label":"근로소득 백분위 자료(공공데이터포털)","href":"https://www.data.go.kr/data/15082063/fileData.do"},{"label":"국가법령정보센터 — 소득세법","href":"https://www.law.go.kr/법령/소득세법"},{"label":"국세청 국세통계포털","href":"https://tasis.nts.go.kr"}]} />
 
-      {/* buildDate: SSG와 hydration이 같은 기준일(국민연금 상·하한 구간)을 쓰도록 빌드 시점 날짜 전달 */}
-      <SalaryClient buildDate={todayStr()} />
+      {/* buildDate: SSG와 hydration이 같은 기준일(요율 연도·국민연금 상·하한 구간)을 쓰도록 빌드 시점 날짜 전달 */}
+      <SalaryClient buildDate={TODAY} />
 
       <GuideDivider />
       <QuickAnswer {...salaryQuickAnswer()} />
@@ -181,7 +206,7 @@ export default function SalaryPage() {
             연봉 실수령액 표
           </h2>
           <p className="g-p">
-            부양가족 1인(본인만)·비과세 없는 순수 급여 기준 <strong style={{ color: 'var(--text)' }}>2026년</strong> 연봉별 실수령액(1,800만~2억). 국민연금·건강보험·장기요양·고용보험·근로소득세를 모두 반영했습니다.
+            부양가족 1인(본인만)·비과세 없는 순수 급여 기준 <strong style={{ color: 'var(--text)' }}>{Y}년</strong> 연봉별 실수령액(1,800만~2억). 국민연금·건강보험·장기요양·고용보험·근로소득세를 모두 반영했습니다.
           </p>
           <div style={{ marginBottom: 20 }}>
             <Callout tone="tip">
@@ -197,7 +222,7 @@ export default function SalaryPage() {
               { label: '4대보험', value: FLOW.totalInsurance, text: won(FLOW.totalInsurance), detail: `국민연금 ${won(FLOW.pension)} · 건강보험 ${won(FLOW.health)} · 장기요양 ${won(FLOW.longTermCare)} · 고용보험 ${won(FLOW.employment)}` },
               { label: '소득세·지방소득세', value: FLOW.totalTax, text: won(FLOW.totalTax), detail: `소득세 ${won(FLOW.incomeTax)} · 지방소득세 ${won(FLOW.localTax)}` },
             ]}
-            source={<>자료: {SALARY_RATE_YEAR}년 4대보험 요율·근로소득 간이세액표, 부양가족 1명(본인)·비과세 0원 — 위 계산기와 같은 함수로 계산</>}
+            source={<>자료: {Y}년 4대보험 요율·근로소득 간이세액표, 부양가족 1명(본인)·비과세 0원 — 위 계산기와 같은 함수로 계산</>}
           />
           <FoldTable keep>
             <div className="tableScroll">
@@ -226,7 +251,7 @@ export default function SalaryPage() {
             </div>
           </FoldTable>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '8px' }}>
-            ※ 부양가족 1인 기준·비과세 미적용·2026년 4대보험 요율 반영, 소득세는 간이세액표 근사(연 결정세액÷12). 부양가족·자녀·비과세 항목을 반영한 정확한 값은 상단 계산기에서 확인하세요.
+            ※ 부양가족 1인 기준·비과세 미적용·{Y}년 4대보험 요율 반영, 소득세는 간이세액표 근사(연 결정세액÷12). 부양가족·자녀·비과세 항목을 반영한 정확한 값은 상단 계산기에서 확인하세요.
           </p>
         </section>
 
@@ -236,7 +261,12 @@ export default function SalaryPage() {
             근로자 4대보험 요율 및 변경사항 총정리
           </h2>
           <p className="g-p">
-            2026년에는 국민연금 보험료율이 {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만에 인상되고 건강보험·장기요양보험 요율도 조정되었습니다.
+            {Y}년에는 국민연금 보험료율이 {RP.pension.total === FLAT_PENSION && R.pension.total > FLAT_PENSION
+              ? <>{PENSION_RATE_LAW.flatSinceYear}년 이후 {Y - PENSION_RATE_LAW.flatSinceYear}년 만에 인상되고</>
+              : R.pension.total === RP.pension.total
+                ? <>{R.pension.total}%로 같고</>
+                : <>{RP.pension.total}%에서 {R.pension.total}%로 단계 인상되고({FIRST_RAISE_YEAR}년부터 매년 {PENSION_RATE_LAW.stepTotal}%p)</>}
+            {' '}건강보험은 {R.health.total === RP.health.total ? `${R.health.total}%로 동결` : `${RP.health.total}%에서 ${R.health.total}%로 조정`}, 장기요양보험은 {R.ltc.rateOfSalary === RP.ltc.rateOfSalary ? '동결되었습니다' : `건보료의 ${ltcRatioPct(RP)}%에서 ${ltcRatioPct(R)}%로 ${R.ltc.rateOfSalary > RP.ltc.rateOfSalary ? '올랐습니다' : '내렸습니다'}`}. 표의 &lsquo;변경&rsquo;은 {YP}년 대비입니다.
           </p>
           <div className="tableScroll" style={{ marginBottom: '8px' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
@@ -250,10 +280,10 @@ export default function SalaryPage() {
               </thead>
               <tbody>
                 {[
-                  ['국민연금',     `${R26.pension.employee}%`, `${R26.pension.employer}%`, `▲ ${R25.pension.employee}% → ${R26.pension.employee}%`],
-                  ['건강보험',     `${R26.health.employee}%`,  `${R26.health.employer}%`,  `▲ ${R25.health.employee}% → ${R26.health.employee}%`],
-                  ['장기요양보험', `건보료 × ${ltcRatioPct(R26)}%`, '동일', `▲ ${ltcRatioPct(R25)}% → ${ltcRatioPct(R26)}%`],
-                  ['고용보험',     `${R26.unemp.employee}%`,   `${R26.unemp.employer}%+α`, R25.unemp.employee === R26.unemp.employee ? '동결' : `${R25.unemp.employee}% → ${R26.unemp.employee}%`],
+                  ['국민연금',     `${R.pension.employee}%`, `${R.pension.employer}%`, chg(RP.pension.employee, R.pension.employee)],
+                  ['건강보험',     `${R.health.employee}%`,  `${R.health.employer}%`,  chg(RP.health.employee, R.health.employee)],
+                  ['장기요양보험', `건보료 × ${ltcRatioPct(R)}%`, '동일', chg(+ltcRatioPct(RP), +ltcRatioPct(R), v => `${v.toFixed(2)}%`)],
+                  ['고용보험',     `${R.unemp.employee}%`,   `${R.unemp.employer}%+α`, chg(RP.unemp.employee, R.unemp.employee)],
                   ['산재보험',     '없음',              '업종별',     '근로자 부담 없음'],
                 ].map(([label, worker, employer, change], i) => (
                   <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
@@ -267,13 +297,21 @@ export default function SalaryPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginBottom: '16px', lineHeight: 1.8 }}>
-            ※ <strong style={{ color: 'var(--text)' }}>국민연금</strong>은 기준소득월액 상한 <strong style={{ color: 'var(--text)' }}>{man(PB.max)}</strong>까지만 부과(초과분 적용 X)하고, 하한 {man(PB.min)} 미만이면 하한으로 부과합니다({PB_LABEL} 적용 · 매년 7월 조정). <strong style={{ color: 'var(--text)' }}>장기요양보험</strong>은 건강보험료에 연동(건보료 × {ltcRatioPct(R26)}%)됩니다.
+            ※ <strong style={{ color: 'var(--text)' }}>국민연금</strong>은 기준소득월액 상한 <strong style={{ color: 'var(--text)' }}>{man(PB.max)}</strong>까지만 부과(초과분 적용 X)하고, 하한 {man(PB.min)} 미만이면 하한으로 부과합니다({PB_LABEL} 적용 · 매년 7월 조정). <strong style={{ color: 'var(--text)' }}>장기요양보험</strong>은 건강보험료에 연동(건보료 × {ltcRatioPct(R)}%)됩니다.
           </p>
-          <Callout tone="note" title="2026년 국민연금 인상 배경">
-            2025년 국민연금법 개정으로 2026년부터 보험료율이 기존 {R25.pension.total}%(근로자 {R25.pension.employee}%)에서{' '}
-            {R26.pension.total}%(근로자 {R26.pension.employee}%)로 올랐습니다. {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만의 인상이며,
-            기금 소진 시점을 늦추기 위해 {PENSION_RATE_LAW.finalYear}년까지 매년 {PENSION_RATE_LAW.stepTotal}%p씩 올려 {PENSION_RATE_LAW.finalTotal}%에 도달합니다.
+          <Callout tone="note" title="국민연금 보험료율 단계 인상">
+            2025년 국민연금법 개정으로 {FIRST_RAISE_YEAR}년부터 보험료율이 기존 {FLAT_PENSION}%에서 {pensionTotalRateFor(FIRST_RAISE_YEAR)}%로 올랐습니다({PENSION_RATE_LAW.flatSinceYear}년 이후 {FIRST_RAISE_YEAR - PENSION_RATE_LAW.flatSinceYear}년 만의 인상).
+            기금 소진 시점을 늦추기 위해 {PENSION_RATE_LAW.finalYear}년까지 매년 {PENSION_RATE_LAW.stepTotal}%p씩 올려 {PENSION_RATE_LAW.finalTotal}%에 도달하며, {Y}년 요율은 {R.pension.total}%(근로자 {R.pension.employee}%)입니다.
           </Callout>
+          {RN && NEXT_PREVIEW && (
+            <Callout tone="tip" title={`${YN}년 1월 1일부터 바뀌는 요율`}>
+              국민연금 근로자 {R.pension.employee}% → <strong>{RN.pension.employee}%</strong>
+              {R.health.employee === RN.health.employee ? <>, 건강보험 {RN.health.employee}% 동결</> : <>, 건강보험 {R.health.employee}% → <strong>{RN.health.employee}%</strong></>}
+              , 장기요양 건보료 × {ltcRatioPct(R)}% → <strong>{ltcRatioPct(RN)}%</strong>로 정해졌습니다.
+              연봉 {man(50_000_000)}(부양가족 1명·비과세 0원)이면 월 실수령이 {won(NEXT_PREVIEW.cur.netMonthly)} → <strong>{won(NEXT_PREVIEW.next.netMonthly)}</strong>({won(NEXT_PREVIEW.cur.netMonthly - NEXT_PREVIEW.next.netMonthly)} 줄어듦)입니다.
+              계산기는 1월 1일부터 {YN}년 요율로 계산합니다.
+            </Callout>
+          )}
         </section>
 
         {/* ── 3. 비과세 항목 (기존 유지·확장) ── */}
@@ -426,7 +464,7 @@ export default function SalaryPage() {
             ))}
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '12px', lineHeight: 1.7 }}>
-            <strong style={{ color: 'var(--text)' }}>참고</strong> — 2026년 최저시급 {minHourlyWageFor(2026).toLocaleString('ko-KR')}원 / 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대, OECD 평균 약 1,750시간(연도별 변동). 왕복 출퇴근 2시간 이상 직장은 체감 시급이 최저시급 수준에 근접할 수 있습니다.
+            <strong style={{ color: 'var(--text)' }}>참고</strong> — {MW_YEAR}년 최저시급 {MW.toLocaleString('ko-KR')}원 / 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대, OECD 평균 약 1,750시간(연도별 변동). 왕복 출퇴근 2시간 이상 직장은 체감 시급이 최저시급 수준에 근접할 수 있습니다.
           </p>
         </section>
 
@@ -502,7 +540,7 @@ export default function SalaryPage() {
         {/* ── 면책 ── */}
         <section>
           <Disclaimer variant="finance" open>
-            본 계산기는 <strong>2026년 4대보험 요율과 간이세액표 근사(연 결정세액÷12)에 따른 추정</strong>입니다. 법적 효력 X.
+            본 계산기는 <strong>{Y}년 4대보험 요율과 간이세액표 근사(연 결정세액÷12)에 따른 추정</strong>입니다. 법적 효력 X.
             실제 급여는 회사별 비과세 항목·복지, 상여금·성과급, 부양가족 정확한 정보, 연말정산 결과, 두루누리 사회보험 지원 등에 따라 차이날 수 있습니다.
             정확한 급여명세서·연말정산은 회사 인사팀 또는 세무사 상담을 권장합니다.
           </Disclaimer>
