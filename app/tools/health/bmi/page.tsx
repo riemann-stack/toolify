@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import BmiClient from './BmiClient'
 import { buildMetadata } from '@/lib/seo'
+import { todayStr, yearOf } from '@/lib/date'
 import { GuideDivider } from "@/components/ToolSection"
 import Faq from '@/components/Faq'
 import Disclaimer from '@/components/Disclaimer'
@@ -25,7 +26,7 @@ const EX_TO_OW = Math.round((75 - EX_OW_MAX) * 10) / 10
 
 export const metadata = buildMetadata({
   path: '/tools/health/bmi',
-  title: 'BMI 계산기 2026 — 체질량지수·키별 정상 체중·허리둘레·체중 시뮬',
+  title: `BMI 계산기 ${yearOf(todayStr())} — 체질량지수·키별 정상 체중·허리둘레·체중 시뮬`,
   description:
     '키·몸무게로 비만도와 정상 체중 범위를 한눈에. 허리둘레·허리-신장비, 체중 시뮬, 체지방률 추정과 WHO·대한비만학회 기준 토글.',
   keywords: [

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import LoanClient from './LoanClient'
 import { buildMetadata } from '@/lib/seo'
+import { todayStr, yearOf } from '@/lib/date'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { GuideDivider } from "@/components/ToolSection"
 import Faq from '@/components/Faq'
@@ -106,7 +107,7 @@ const box: React.CSSProperties = { background: 'var(--bg2)', border: '1px solid 
 
 export const metadata = buildMetadata({
   path: '/tools/finance/loan',
-  title: '대출이자 계산기 2026 — 원리금균등·원금균등·중도상환·갈아타기·금리변동',
+  title: `대출이자 계산기 ${yearOf(todayStr())} — 원리금균등·원금균등·중도상환·갈아타기·금리변동`,
   description:
     '원리금균등·원금균등부터 갈아타기·중도상환·금리 변동까지. 매달 얼마 나갈지 정확히 + 총 이자·DSR·LTV·실효금리 비교. 2026년 한국 시중 금리 기준.',
   keywords: [
@@ -114,7 +115,7 @@ export const metadata = buildMetadata({
     '대출상환계산기', '대출이자계산', 'DSR계산기',
     '주담대 계산', '중도상환 계산', '대출 갈아타기',
     '금리 인상 시뮬', '월 상환액 계산', '대출 역산',
-    '2026 대출 금리', '주택담보대출 계산', '신용대출 계산',
+    `${yearOf(todayStr())} 대출 금리`, '주택담보대출 계산', '신용대출 계산',
   ],
 })
 

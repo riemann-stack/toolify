@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import BmrClient from './BmrClient'
 import { buildMetadata } from '@/lib/seo'
+import { todayStr, yearOf } from '@/lib/date'
 import { GuideDivider } from "@/components/ToolSection"
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
@@ -16,7 +17,7 @@ import {
 
 export const metadata = buildMetadata({
   path: '/tools/health/bmr',
-  title: '기초대사량 계산기 2026 — BMR·TDEE·4공식 비교·운동일/휴식일',
+  title: `기초대사량 계산기 ${yearOf(todayStr())} — BMR·TDEE·4공식 비교·운동일/휴식일`,
   description:
     '기초대사량(BMR)과 하루 총 소비 칼로리(TDEE)를 Mifflin 등 4개 공식으로 비교 계산. 직업·걸음 수·운동 강도로 운동일/휴식일 TDEE를 분리하고, 목표별 권장 칼로리와 탄단지 매크로, 안전 하한선 경고까지 제공합니다.',
   keywords: [
