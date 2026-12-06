@@ -13,7 +13,7 @@ import {
   HOUSING_RENT_LOAN, RENT_LIMIT, RENT_LIMITS, RENT_RATE_LOW, RENT_RATE_HIGH, RENT_GROSS_CAP, PENSION_CREDIT_GROSS_CUT, RENT_YOUTH_CREDIT,
   rentLimitFor,
 } from '@/lib/krYearEndTax'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 
 /* ── 가이드 수치 — 계산기와 같은 함수로 빌드 시 계산 ── */
 const krw = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`
@@ -23,6 +23,8 @@ const pct = (r: number) => `${Math.round(r * 100)}%`
 /** 빌드 날짜 — 계산기의 월세 지급연도(오늘부터 12개월 중 더 많은 달이 속한 해)를 SSG와 같게 맞춘다 */
 const BUILD_DATE = todayStr()
 const PAY_YEAR = rentCreditPayYear(BUILD_DATE)
+/** 과세표준 근사의 4대보험 요율 해 — 계산기(RentJeonseClient rateYear)와 같게 빌드한 날의 해 */
+const RATE_YEAR = yearOf(BUILD_DATE)
 
 /** 계산기 기본 입력값 (RentJeonseClient DEFAULT_INPUTS와 동일) */
 const DEF: CalcInputs = {
@@ -32,7 +34,7 @@ const DEF: CalcInputs = {
   conversionRate: 4.5, semiJeonseRatio: 30, maintenance: 200_000, totalSalary: 50_000_000, ownCapital: 300_000_000,
   months: 36, expectedReturn: 4.0, annualRentIncrease: 5.0,
 }
-const BASE = compareAll(DEF, { payYear: PAY_YEAR })
+const BASE = compareAll(DEF, { payYear: PAY_YEAR, rateYear: RATE_YEAR })
 const [J, M] = BASE.results
 const LABEL = { jeonse: '전세', monthly: '월세', semi: '반전세' } as const
 /** 월세 조건에 숨은 전환율 = 연 월세 ÷ (전세 보증금 − 월세 보증금) */
@@ -44,14 +46,14 @@ const LR_LIST = [2.5, 3, 3.5, 4, 5]
 const SENS = ER_LIST.map(er => ({
   er,
   cells: LR_LIST.map(lr => {
-    const r = compareAll({ ...DEF, expectedReturn: er, jeonseLoanRate: lr }, { payYear: PAY_YEAR })
+    const r = compareAll({ ...DEF, expectedReturn: er, jeonseLoanRate: lr }, { payYear: PAY_YEAR, rateYear: RATE_YEAR })
     return { best: r.best, gap: r.results[0].cumulativeCost - r.results[1].cumulativeCost }
   }),
 }))
 
 /* 손익분기 예시 — 월세 180만 원, 10년 거주 */
 const BE_RENT = 1_800_000
-const BE = compareAll({ ...DEF, monthlyRent: BE_RENT, months: 120 }, { payYear: PAY_YEAR }).breakeven.jeonse_vs_monthly
+const BE = compareAll({ ...DEF, monthlyRent: BE_RENT, months: 120 }, { payYear: PAY_YEAR, rateYear: RATE_YEAR }).breakeven.jeonse_vs_monthly
 
 /* 월세 세액공제 — 2026년 세법 개정으로 RENT_NEXT년 1월 이후 낸 월세부터 한도가 늘고 청년 공제율이 생긴다(lib 지급연도 키) */
 const RENT_NEXT = RENT_LIMITS[RENT_LIMITS.length - 1].fromYear
@@ -62,7 +64,7 @@ const YOUTH_AGES = `${RENT_YOUTH_CREDIT.minAge}~${RENT_YOUTH_CREDIT.maxAge}세`
 
 export const metadata = buildMetadata({
   path: '/tools/finance/rent-jeonse',
-  title: '월세·전세 비교 계산기 — 대출이자·기회비용·세액공제·손익분기점 시뮬 (2026년)',
+  title: `월세·전세 비교 계산기 — 대출이자·기회비용·세액공제·손익분기점 시뮬 (${RATE_YEAR}년)`,
   description:
     '전세·월세·반전세 3옵션 동시 비교. 대출이자·기회비용·세액공제 반영한 손익분기 + 전세사기 위험 점수와 HUG 보증보험료.',
   keywords: [
@@ -77,7 +79,7 @@ export const metadata = buildMetadata({
     '임대료 5% 인상', '계약갱신청구권', '주택임대차보호법',
     '확정일자', '전입신고', '우선변제권',
     '서울 전세 시세', '경기 전세 시세', '아파트 전세',
-    '신혼 전세', '청년 전세대출', '2026년 전세',
+    '신혼 전세', '청년 전세대출', `${RATE_YEAR}년 전세`,
   ],
 })
 

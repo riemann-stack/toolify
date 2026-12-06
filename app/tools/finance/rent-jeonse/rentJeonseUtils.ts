@@ -6,7 +6,8 @@
    ────────────────────────────────────────────────────── */
 
 import { LOCAL_INCOME_TAX_RATIO, earnedIncomeDeduction, progressiveTax } from '@/lib/krIncomeTax'
-import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
+import { insuranceRatesFor } from '@/lib/krInsuranceRates'
+import { todayStr, yearOf } from '@/lib/date'
 import { HOUSING_RENT_LOAN, PERSONAL_DEDUCTION, rentCreditRate, rentLimitFor } from '@/lib/krYearEndTax'
 
 export type Option = 'jeonse' | 'monthly' | 'semi'
@@ -82,8 +83,9 @@ export const fmtKRWFull = (n: number): string => {
   return `${sign}${Math.round(Math.abs(n)).toLocaleString()}원`
 }
 
-/** 계산 시점 옵션 — payYear: 월세 세액공제 한도·공제율을 따질 월세 지급연도(없으면 lib의 연말정산 귀속연도) */
-export interface CalcOptions { payYear?: number }
+/** 계산 시점 옵션 — payYear: 월세 세액공제 한도·공제율을 따질 월세 지급연도(없으면 lib의 연말정산 귀속연도).
+ *  rateYear: 과세표준 근사에 뺄 4대보험 요율의 해(없으면 오늘의 해 — 화면은 빌드 날/기기 날짜의 해를 넘겨 SSG와 맞춘다) */
+export interface CalcOptions { payYear?: number; rateYear?: number }
 
 /** 비교에 쓸 월세 지급연도 — 오늘(YYYY-MM-DD)부터 12개월 가운데 더 많은 달이 속한 해(8월 이후면 다음 해).
  *  계산기는 이 해의 한도·공제율로 연 공제액을 구해 비교 기간 내내 같게 쓴다 */
@@ -106,27 +108,28 @@ export function monthlyTaxCredit(
 
 /* ─── 과세표준 근사 (총급여 → 공제 전 과세표준) ───
    총급여를 그대로 과세표준으로 보면 한계세율이 한 단계 높게 잡혀(예: 총급여 9천만 → 35%, 실제 과표 약 6천만 → 24%)
-   전세대출 소득공제 절세액이 과대해진다. 근로소득공제·본인 기본공제(lib PERSONAL_DEDUCTION)·4대보험 본인부담(2026 요율)을 빼서 근사.
+   전세대출 소득공제 절세액이 과대해진다. 근로소득공제·본인 기본공제(lib PERSONAL_DEDUCTION)·4대보험 본인부담(rateYear 요율 —
+   lib insuranceRatesFor, 표에 없는 해는 가장 가까운 해)을 빼서 근사.
    (국민연금은 기준소득월액 상한을 무시한 단순 근사 — 고소득자는 과표가 약간 낮게 잡힘) */
-export function approxTaxBase(salary: number): number {
+export function approxTaxBase(salary: number, rateYear: number = yearOf(todayStr())): number {
   const s = Math.max(0, salary)
-  const r = INSURANCE_RATES[2026]
+  const r = insuranceRatesFor(rateYear).rates
   const insuranceRate = (r.pension.employee + r.health.employee + r.ltc.employee + r.unemp.employee) / 100
   return Math.max(0, s - earnedIncomeDeduction(s) - PERSONAL_DEDUCTION - s * insuranceRate)
 }
 
 /* ─── 전세대출 이자 소득공제 절세액 (주택임차차입금 원리금상환액 공제, 소득세법 §52④) ───
    공제액 = 상환액 × 공제율(한도) — lib HOUSING_RENT_LOAN. 절세액 = 공제 전후 산출세액 차이 + 지방소득세(lib 비율). 자격이 없으면 0 */
-export function jeonseLoanDeduction(annualPaid: number, salary: number, eligible = true): number {
+export function jeonseLoanDeduction(annualPaid: number, salary: number, eligible = true, rateYear?: number): number {
   if (!eligible || annualPaid <= 0) return 0
   const deductible = Math.min(HOUSING_RENT_LOAN.limit, annualPaid * HOUSING_RENT_LOAN.rate)
-  const base = approxTaxBase(salary)
+  const base = approxTaxBase(salary, rateYear)
   const saved = progressiveTax(base) - progressiveTax(Math.max(0, base - deductible))
   return Math.floor(saved * (1 + LOCAL_INCOME_TAX_RATIO))
 }
 
 /* ─── 전세 옵션 계산 ─── */
-export function calculateJeonse(inputs: CalcInputs): OptionResult {
+export function calculateJeonse(inputs: CalcInputs, opts: CalcOptions = {}): OptionResult {
   const loanAmount = inputs.jeonseDeposit * (inputs.jeonseLoanRatio / 100)
   const ownAmount  = inputs.jeonseDeposit - loanAmount
 
@@ -143,7 +146,7 @@ export function calculateJeonse(inputs: CalcInputs): OptionResult {
   const monthlyInsurance = annualInsurance / 12
 
   // 전세대출 이자 소득공제 (과세표준 근사 기준, 자격 체크 반영)
-  const taxCreditAnnual = jeonseLoanDeduction(annualInterest, inputs.totalSalary, inputs.jeonseLoanDeductionEligible)
+  const taxCreditAnnual = jeonseLoanDeduction(annualInterest, inputs.totalSalary, inputs.jeonseLoanDeductionEligible, opts.rateYear)
   const monthlyTaxSaving = taxCreditAnnual / 12
 
   const monthlyNetCost = monthlyInterest + monthlyOpportunity + monthlyMaintenance + monthlyInsurance - monthlyTaxSaving
@@ -276,7 +279,7 @@ export function calculateSemi(inputs: CalcInputs, opts: CalcOptions = {}): Optio
   const taxCreditAnnual = monthlyTaxCredit(annualRent, inputs.totalSalary, inputs.monthlyTaxCreditEligible,
     { payYear: opts.payYear, youth: inputs.monthlyTaxCreditYouth })
   // 전세 부분 이자 소득공제도 가능 (자격 체크 반영)
-  const jeonseDed = jeonseLoanDeduction(annualLoanInterest, inputs.totalSalary, inputs.jeonseLoanDeductionEligible)
+  const jeonseDed = jeonseLoanDeduction(annualLoanInterest, inputs.totalSalary, inputs.jeonseLoanDeductionEligible, opts.rateYear)
   const totalTaxAnnual = taxCreditAnnual + jeonseDed
   const monthlyTaxSaving = totalTaxAnnual / 12
 
@@ -323,7 +326,7 @@ export function calculateSemi(inputs: CalcInputs, opts: CalcOptions = {}): Optio
 
 /* ─── 전체 비교 ─── */
 export function compareAll(inputs: CalcInputs, opts: CalcOptions = {}): { results: OptionResult[]; best: Option; breakeven: Record<string, number | null> } {
-  const j = calculateJeonse(inputs)
+  const j = calculateJeonse(inputs, opts)
   const m = calculateMonthly(inputs, opts)
   const s = calculateSemi(inputs, opts)
 
