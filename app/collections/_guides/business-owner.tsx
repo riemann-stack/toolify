@@ -7,9 +7,9 @@ import DataFigure from '@/components/DataFigure'
 import {
   calculate, FREELANCE_TAX_YEAR, WITHHOLDING_RATE, WITHHOLDING_TOTAL_RATE, type CalcInputs,
 } from '@/app/tools/finance/freelance-tax/freelanceTaxUtils'
-import { calc4Insurance, pensionBaseForYear, type InsuranceYear } from '@/app/tools/finance/4-insurance/fourInsuranceUtils'
+import { calc4Insurance, pensionBaseForYear } from '@/app/tools/finance/4-insurance/fourInsuranceUtils'
 import { SIMPLIFIED_EXEMPT_THRESHOLD, SIMPLIFIED_THRESHOLD } from '@/app/tools/finance/vat/vatUtils'
-import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
+import { insuranceRatesFor, workersCompFor } from '@/lib/krInsuranceRates'
 import { EXPENSE_RATES, HUMAN_SERVICE_SIMPLE_LIMIT } from '@/lib/krExpenseRates'
 import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, humanServiceWithholdingTotalAt } from '@/lib/krIncomeTax'
 import { VAT_RATE } from '@/lib/krVat'
@@ -41,12 +41,12 @@ function Body() {
   })
   const penalized = rows.filter((x) => x.penalty > 0)
   const rate = EXPENSE_RATES['940926']
-  // 4대보험 계산기와 같은 입력 — 오늘(한국 날짜)이 속한 연도의 요율 키(표에 아직 없으면 최신 연도)와 그 연도 안의 국민연금 기준소득월액 구간
+  // 4대보험 계산기와 같은 입력 — 오늘(한국 날짜)이 속한 연도의 요율 키(표에 아직 없으면 최신 연도)와 그 연도 안의 국민연금 기준소득월액 구간,
+  // 산재는 그 해 고시 평균(고시 전이면 앞 해 고시값)
   const asOf = kstTodayStr()
-  const rateYears = (Object.keys(INSURANCE_RATES).map(Number) as InsuranceYear[]).sort((a, b) => a - b)
-  const rateYear = rateYears.filter((y) => y <= Number(asOf.slice(0, 4))).pop() ?? rateYears[0]
+  const rateYear = insuranceRatesFor(Number(asOf.slice(0, 4))).year
   const staff = calc4Insurance({
-    monthlySalary: STAFF.monthly, taxFreeAmount: STAFF.taxFree, workersCompRate: INSURANCE_RATES[rateYear].workersCompAvg,
+    monthlySalary: STAFF.monthly, taxFreeAmount: STAFF.taxFree, workersCompRate: workersCompFor(rateYear).avg,
     companySize: 'under150', year: rateYear, pensionPeriod: pensionBaseForYear(rateYear, asOf),
   })
   const netPrice = MENU.price / (1 + VAT_RATE)

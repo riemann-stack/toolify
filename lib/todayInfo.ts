@@ -12,11 +12,8 @@ export function kstShifted(now: Date = new Date()): Date {
   return new Date(now.getTime() + 9 * 60 * 60 * 1000)
 }
 
-/** 서버(UTC)에서 한국 날짜 'YYYY-MM-DD' — +9h 시프트 후 UTC 필드. toISOString().slice 금지 원칙과 같은 이유 */
-export function kstTodayStr(now: Date = new Date()): string {
-  const k = kstShifted(now)
-  return `${k.getUTCFullYear()}-${String(k.getUTCMonth() + 1).padStart(2, '0')}-${String(k.getUTCDate()).padStart(2, '0')}`
-}
+/** 한국 날짜 'YYYY-MM-DD' — lib/date 단일 소스(서버의 인자 없는 todayStr()도 이 값) */
+export { kstTodayStr } from './date'
 
 export function todayInfo(today: string): TodayInfo {
   const y = Number(today.slice(0, 4))

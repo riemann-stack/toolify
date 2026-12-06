@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import { calc4Insurance } from '../../app/tools/finance/4-insurance/fourInsuranceUtils'
 import {
   WORKERS_COMP_INDUSTRIES, WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE,
-  INSURANCE_RATES, MIN_HOURLY_WAGE, minHourlyWageFor, MONTHLY_WORK_HOURS, WORK_HOURS_WEEK, pensionBaseAt,
+  WORKERS_COMP_AVG, workersCompFor, MIN_HOURLY_WAGE, minHourlyWageFor, MONTHLY_WORK_HOURS, WORK_HOURS_WEEK, pensionBaseAt,
 } from '../../lib/krInsuranceRates'
 
 const JUL26 = pensionBaseAt('2026-07')
@@ -35,7 +35,19 @@ describe('산재보험 업종 요율 — 2026 고시 대표 업종', () => {
     assert.deepEqual(WORKERS_COMP_INDUSTRIES[2025], WORKERS_COMP_INDUSTRIES[2026])
     assert.equal(WORKERS_COMP_COMMUTE_PERMILLE, 0.6)
     assert.equal(WAGE_CLAIM_LEVY_PERMILLE, 0.6)
-    assert.equal(INSURANCE_RATES[2026].workersCompAvg, 1.47)
+    assert.equal(WORKERS_COMP_AVG[2026], 1.47)
+  })
+  test('연도 조회 — 고시 전인 해(2027)는 가장 최근 고시(2026)를 쓰고 fallback 표시', () => {
+    const y26 = workersCompFor(2026)
+    assert.equal(y26.year, 2026)
+    assert.equal(y26.fallback, false)
+    assert.equal(y26.avg, 1.47)
+    const y27 = workersCompFor(2027)
+    assert.equal(y27.year, 2026)
+    assert.equal(y27.fallback, true)
+    assert.deepEqual(y27.industries, WORKERS_COMP_INDUSTRIES[2026])
+    // 표보다 이른 해는 첫 해
+    assert.equal(workersCompFor(2020).year, 2025)
   })
   test('금융·보험업 5‰, 보수 280만 → 사업주 산재 17,360원 (followup 골든)', () => {
     const r = workersAt(2_800_000, 'finance')

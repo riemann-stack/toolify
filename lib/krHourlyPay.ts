@@ -36,7 +36,7 @@
    1일 8시간·주 15시간·상시 5명 기준은 lib/krLabor.ts(연차와 같은 조문)에서 가져온다 — 여기서 다시 적지 않는다.
    ────────────────────────────────────────────────────── */
 
-import { INSURANCE_RATES, WORK_HOURS_WEEK, type RateSet } from './krInsuranceRates'
+import { WORK_HOURS_WEEK } from './krInsuranceRates'
 import { DAILY_WORK_HOURS, LEAVE_MIN_WEEKLY_HOURS, LEAVE_MIN_WORKERS } from './krLabor'
 import { humanServiceWithholdingRateAt } from './krIncomeTax'
 
@@ -174,13 +174,8 @@ export function payMultiplier(kind: 'overtime' | 'night' | 'holiday' | 'holidayO
   return 1 + PREMIUM_RATES[kind]
 }
 
-/** 4대보험 요율 — 연도 키. 표(INSURANCE_RATES)에 없는 연도는 그 이전 가장 최근 연도로 대체하고 fallback=true */
-export function insuranceRatesFor(year: number): { year: keyof typeof INSURANCE_RATES; rates: RateSet; fallback: boolean } {
-  const years = (Object.keys(INSURANCE_RATES).map(Number) as (keyof typeof INSURANCE_RATES)[]).sort((a, b) => a - b)
-  let pick = years[0]
-  for (const y of years) if (y <= year) pick = y
-  return { year: pick, rates: INSURANCE_RATES[pick], fallback: pick !== year }
-}
+/** 4대보험 요율 연도 조회 — lib/krInsuranceRates 단일 소스(표에 없는 해는 앞 해 요율 + fallback=true) */
+export { insuranceRatesFor } from './krInsuranceRates'
 
 /** 고용보험법 시행령 §3①(개정 2023.6.27) — '1개월간 소정근로시간이 60시간 미만이거나 1주간의 소정근로시간이 15시간 미만인 근로자'의 1주 기준.
  *  §3②: 3개월 이상 계속 근로하는 근로자·일용근로자는 그래도 적용. 2026-12-31까지의 기준 (아래 EI_INCOME_BASIS) */
