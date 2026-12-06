@@ -34,8 +34,8 @@ export const categories: Category[] = [
   {
     id: 'finance', icon: '💰', name: '금융·재테크', color: 'var(--cat-finance)', ink: 'var(--cat-finance-ink)', tagline: '연봉 · 대출 · 연말정산 · 배당',
     tools: [
-      { href: '/tools/finance/salary',   icon: '💰', lineIcon: 'cash-banknote', name: '연봉 실수령액 계산기', desc: '세금·4대보험 떼고 통장에 진짜 꽂히는 그 월급. 2026년 최신 기준 자동 + 인상률·시급 환산.', badge: 'hot' },
-      { href: '/tools/finance/year-end-tax', icon: '🧮', lineIcon: 'receipt-tax', name: '연말정산 계산기', desc: '총급여·신용카드·연금저축·의료비·월세 공제로 결정세액과 기납부세액을 비교해 예상 환급·추가납부액 추정. 2026년 기준.', badge: 'new' },
+      { href: '/tools/finance/salary',   icon: '💰', lineIcon: 'cash-banknote', name: '연봉 실수령액 계산기', desc: '세금·4대보험 떼고 통장에 진짜 꽂히는 그 월급. 올해 요율 자동 적용 + 인상률·시급 환산.', badge: 'hot' },
+      { href: '/tools/finance/year-end-tax', icon: '🧮', lineIcon: 'receipt-tax', name: '연말정산 계산기', desc: '총급여·신용카드·연금저축·의료비·월세 공제로 결정세액과 기납부세액을 비교해 예상 환급·추가납부액 추정. 2026년 귀속 기준.', badge: 'new' },
       { href: '/tools/finance/loan',     icon: '💳', lineIcon: 'building-bank', name: '대출이자 계산기',      desc: '원리금균등·원금균등부터 갈아타기·중도상환·금리 변동까지. 매달 얼마 나갈지 정확하게.' },
       { href: '/tools/finance/dsr',      icon: '🏦', lineIcon: 'chart-pie', name: 'DSR·LTV·스트레스DSR 계산기', desc: '연소득·집값·금리 한 번 입력으로 DSR·LTV·스트레스DSR 동시 계산. 변동/혼합/고정 금리별 최대 대출 한도까지.', badge: 'new' },
       { href: '/tools/finance/compound', icon: '📈', lineIcon: 'trending-up', name: '복리 계산기',          desc: '거치·적립·증액·인플레이션 반영. 시간이 만드는 자산을 시나리오별로 비교.' },
@@ -51,7 +51,7 @@ export const categories: Category[] = [
       { href: '/tools/finance/acquisition-tax', icon: '🏠', lineIcon: 'home-dollar', name: '부동산 취득세 계산기', desc: '매매·증여·상속·신축 취득세·교육세·농특세. 다주택 중과·생애최초 감면까지 반영.' },
       { href: '/tools/finance/brokerage-fee', icon: '🤝', lineIcon: 'home-hand', name: '중개보수(복비) 계산기', desc: '매매·전세·월세 법정 상한 복비. 월세 환산·한도액·부가세·오피스텔까지.' },
       { href: '/tools/finance/capital-gains-tax', icon: '🏠', lineIcon: 'home-up', name: '1주택 양도소득세 계산기', desc: '1세대 1주택 양도세를 12억 비과세·고가주택 안분·장기보유특별공제·단기 중과세율, 2027년 양도분 10년 거주 기본공제까지 단계별로.', badge: 'new' },
-      { href: '/tools/finance/property-holding-tax', icon: '🏡', lineIcon: 'building-estate', name: '주택 보유세 계산기', desc: '공시가격으로 재산세·종합부동산세·도시지역분·농특세까지. 1세대 1주택 특례와 고령·장기보유 세액공제 반영한 2026 보유세 추정.', badge: 'new' },
+      { href: '/tools/finance/property-holding-tax', icon: '🏡', lineIcon: 'building-estate', name: '주택 보유세 계산기', desc: '공시가격으로 재산세·종합부동산세·도시지역분·농특세까지. 1세대 1주택 특례와 고령·장기보유 세액공제 반영한 2026년분 보유세 추정.', badge: 'new' },
       { href: '/tools/finance/housing-score', icon: '🏠', lineIcon: 'home-star', name: '청약 가점 계산기', desc: '84점 만점(무주택 32 + 부양가족 35 + 통장 17) 자동 + 최근 평균 당첨 가점 비교 + 가점 향상 시뮬 + 6가지 특공 자격 가이드.', badge: 'new' },
       { href: '/tools/finance/cost-rate', icon: '🍽️', lineIcon: 'cash-register', name: '음식점 원가율 계산기', desc: '재료비·배달 수수료·포장재 반영한 실질 원가율과 마진. 메뉴 가격 결정에 바로.' },
       { href: '/tools/finance/installment', icon: '💳', lineIcon: 'credit-card', name: '카드 할부 계산기', desc: '할부 개월수별 진짜 이자와 일시불·무이자 비교. 카드 선택의 기준을 숫자로.' },
@@ -63,7 +63,7 @@ export const categories: Category[] = [
       { href: '/tools/finance/wealth-rank', icon: '🏆', lineIcon: 'crown', name: '자산 순위 계산기', desc: '내 순자산이 상위 몇 %? 전국·시도·연령대·세계 기준 + 상위 10%·1% 진입선. 2025 가계금융복지조사·UBS 기반.', badge: 'new' },
       { href: '/tools/finance/auction', icon: '🏛️', lineIcon: 'gavel', name: '경매 비용 계산기', desc: '낙찰가 + 취득세·명도·체납·수리·대출까지 진짜 들어가는 비용을 시나리오별로.', badge: 'new' },
       { href: '/tools/finance/severance', icon: '💼', lineIcon: 'door-exit', name: '퇴직금 실수령액 계산기', desc: '입사·퇴사일과 3개월 급여로 퇴직금·퇴직소득세·실수령 자동. DB/DC/IRP 4모드.', badge: 'new' },
-      { href: '/tools/finance/unemployment-benefit', icon: '🪂', lineIcon: 'lifebuoy', name: '실업급여 계산기', desc: '퇴직 전 3개월 급여·나이·고용보험 가입기간으로 2026 구직급여 1일액·소정급여일수·총수급액. 상한 68,100·하한 66,048원.', badge: 'new' },
+      { href: '/tools/finance/unemployment-benefit', icon: '🪂', lineIcon: 'lifebuoy', name: '실업급여 계산기', desc: '퇴직 전 3개월 급여·나이·고용보험 가입기간으로 구직급여 1일액·소정급여일수·총수급액. 이직한 해의 상한·하한 자동 반영.', badge: 'new' },
       { href: '/tools/finance/national-pension', icon: '🧓', lineIcon: 'old', name: '국민연금 예상 수령액 계산기', desc: '가입기간·평균소득·생년으로 노령연금 월 예상액 추정 + 조기수령 감액·연기연금 가산·부양가족연금. 2026 A값 기준.', badge: 'new' },
       { href: '/tools/finance/freelance-tax', icon: '💼', lineIcon: 'file-invoice', name: '프리랜서 종합소득세 계산기', desc: '업종별 단순경비율·8단계 누진세 자동 + 노란우산·연금 절세 시나리오 5종 비교.', badge: 'new' },
       { href: '/tools/finance/rent-jeonse', icon: '🏠', lineIcon: 'key', name: '월세·전세 비교 계산기', desc: '전세·월세·반전세 3옵션 동시 비교. 대출이자·기회비용·세액공제 반영한 손익분기.', badge: 'new' },
