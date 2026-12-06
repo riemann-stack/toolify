@@ -13,6 +13,7 @@ import {
   STRESS_DSR_PHASES,
   STRESS_RATE_DEFAULT,
   STRESS_RATE_TYPE_RATIOS,
+  STRESS_LOCAL_MORTGAGE_DEFERRAL,
   mortgagePriceCapMan,
 } from '@/lib/krLoanRules'
 
@@ -195,6 +196,11 @@ export function untilText(iso: string): string {
   if (m === 12 && d === 31) return `${y}년 말`
   if (m === 6 && d === 30) return `${y}년 상반기`
   return `${y}.${m}.${d}`
+}
+/** 지방(수도권·규제지역 밖) 주담대 2단계 유예가 이 날짜(KST 'YYYY-MM-DD')에 아직 유효한가 — lib STRESS_LOCAL_MORTGAGE_DEFERRAL.until까지.
+ *  기한이 지나면 페이지 문구가 '…까지 유예됐음 — 그 뒤는 금융위 발표 확인'으로 바뀐다(다시 연장되면 lib until만 고친다) */
+export function localDeferralActive(today: string): boolean {
+  return today <= STRESS_LOCAL_MORTGAGE_DEFERRAL.until
 }
 /** 만원 → 억 단위 글자 ('6억', '15억') — 억으로 나눠떨어지는 규제 금액용 */
 export function eokText(man: number): string {

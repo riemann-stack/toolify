@@ -7,7 +7,7 @@ import { GuideDivider } from '@/components/ToolSection'
 import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import {
-  calcDsr, principalFromAnnual, appliedStressRate, rateTypeFactor, fmtManwon, pctText, dotDay, untilText, type RateType,
+  calcDsr, principalFromAnnual, appliedStressRate, rateTypeFactor, fmtManwon, pctText, dotDay, untilText, localDeferralActive, type RateType,
   STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
 } from './dsrUtils'
 import {
@@ -20,6 +20,7 @@ import {
 } from '@/lib/krLoanRules'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
+import { todayStr } from '@/lib/date'
 
 export const metadata = buildMetadata({
   path: '/tools/finance/dsr',
@@ -41,8 +42,11 @@ const approx = (man: number) => `약 ${fmtManwon(Math.round(man / 100) * 100)}`
 const num = (man: number) => Math.round(man).toLocaleString('ko-KR')
 /** 계산기 기본값(3단계·변동형)의 스트레스 가산(%p) = 기준 스트레스 금리 × 단계율 × 유형율(변동형 전액) */
 const DEFAULT_VARIABLE_ADD = appliedStressRate(DSR_DEFAULTS.baseStressPct, CURRENT_PHASE, 'variable')
-/** 지방(수도권 외) 주담대 유예 — 2단계 적용률, 기한은 lib STRESS_LOCAL_MORTGAGE_DEFERRAL */
+/** 지방(수도권 외) 주담대 유예 — 2단계 적용률, 기한은 lib STRESS_LOCAL_MORTGAGE_DEFERRAL.
+ *  빌드 날짜(KST)가 기한을 넘으면 문구가 '…까지 유예됐음 — 그 뒤는 금융위 발표 확인'으로 바뀐다 */
 const PHASE2 = STRESS_PHASES.find(p => p.id === 2)!
+const LOCAL_ON = localDeferralActive(todayStr())
+const LOCAL_UNTIL = untilText(LOCAL_DEFERRAL.until)
 /** 본문 예시: 연소득 6,000만 · 기존 대출 연 300만 · 집값 5억 · 4.5% · 30년 · 변동형 · 계산기 기본 규제값(DSR_DEFAULTS · 3단계) */
 const EX_RATE = 4.5
 const EX = calcDsr({
@@ -263,7 +267,9 @@ export default function DsrPage() {
           </div>
           <p className="g-note">
             ※ 금융위원회 공고 제2026-362호(3단계 스트레스 DSR 행정지도 변경)의 표입니다. 만기 30년이면 비중 구간은 고정기간 {SHARE_YEARS_30[0] + STRESS_FIXED_MIN_YEARS}~{SHARE_YEARS_30[1]}년 · {SHARE_YEARS_30[1]}~{SHARE_YEARS_30[2]}년 · {SHARE_YEARS_30[2]}~{SHARE_YEARS_30[3]}년 · {SHARE_YEARS_30[3]}년 이상에 해당합니다(2023.12.27 도입방안 예시).
-            수도권·규제지역 밖 주담대는 {untilText(LOCAL_DEFERRAL.until)}까지 1·2단계 줄의 비율을 씁니다.
+            {LOCAL_ON
+              ? <>수도권·규제지역 밖 주담대는 {LOCAL_UNTIL}까지 1·2단계 줄의 비율을 씁니다.</>
+              : <>수도권·규제지역 밖 주담대는 {LOCAL_UNTIL}까지 1·2단계 줄의 비율을 썼습니다 — 그 뒤 연장 여부는 금융위원회 발표를 확인하세요.</>}
           </p>
         </section>
 
@@ -316,7 +322,9 @@ export default function DsrPage() {
             {[
               {
                 t: '기준 스트레스 금리 — 3원화',
-                d: `① 일반(신용·기타대출 및 그 외 주담대) ${STRESS_RATE_DEFAULT.toFixed(2)}%p ② 수도권·규제지역 주담대 ${STRESS_RATE_REGULATED.toFixed(2)}%p(하한 상향, 2025.10.16~) ③ 지방(수도권 외) 주담대 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p 유예 — 금융위가 ${dotDay(LOCAL_DEFERRAL.announced)} 발표로 ${untilText(LOCAL_DEFERRAL.until)}까지 연장했고, 이후 적용은 은행·금융위 공시로 확인하세요.`,
+                d: `① 일반(신용·기타대출 및 그 외 주담대) ${STRESS_RATE_DEFAULT.toFixed(2)}%p ② 수도권·규제지역 주담대 ${STRESS_RATE_REGULATED.toFixed(2)}%p(하한 상향, 2025.10.16~) ${LOCAL_ON
+                  ? `③ 지방(수도권 외) 주담대 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p 유예 — 금융위가 ${dotDay(LOCAL_DEFERRAL.announced)} 발표로 ${LOCAL_UNTIL}까지 연장했고, 이후 적용은 은행·금융위 공시로 확인하세요.`
+                  : `③ 지방(수도권 외) 주담대는 ${LOCAL_UNTIL}까지 2단계 ${(STRESS_RATE_DEFAULT * PHASE2.ratio).toFixed(2)}%p로 유예됐습니다(금융위 ${dotDay(LOCAL_DEFERRAL.announced)} 발표) — 그 뒤 적용은 은행·금융위 공시로 확인하세요.`}`,
               },
               {
                 t: `DSR 한도 비율 — 총대출액 ${fmtManwon(DSR_BORROWER_TOTAL_LOAN_OVER_MAN)} 초과 차주`,
