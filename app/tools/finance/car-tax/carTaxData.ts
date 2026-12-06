@@ -1,9 +1,10 @@
 /* ───────────────────────────────────────────────────────────
-   자동차 세금 종합 계산기 데이터·로직 (2026년 기준)
+   자동차 세금 종합 계산기 데이터·로직 — 법정 수치는 lib/krVehicleTax(조문 대조 연도 VEHICLE_TAX_RULES_YEAR),
+   계산 기준 과세연도는 날짜에서(vehicleTaxYearAt) — calcCarTax의 taxYear 인자
    ─────────────────────────────────────────────────────────── */
 
 import {
-  VEHICLE_TAX_YEAR,
+  VEHICLE_TAX_RULES_YEAR, vehicleTaxYearAt, LIGHT_CAR_FUEL_REFUND_PROPOSAL,
   REGIONS, ACQUISITION_TAX_RATES,
   EV_TAX_CAP, HYBRID_TAX_CAP, LIGHT_TAX_CAP, MULTI_CHILD_TAX_CAP, TWO_CHILD_TAX_RATE, TWO_CHILD_TAX_CAP,
   CAR_TAX_PER_CC_NON_BUSINESS, annualTaxByCC, EV_ANNUAL_TAX, annualTaxAgeDiscount, carAgeFromYears,
@@ -20,11 +21,9 @@ export {
   EV_TAX_CAP, HYBRID_TAX_CAP, LIGHT_TAX_CAP, MULTI_CHILD_TAX_CAP, TWO_CHILD_TAX_RATE, TWO_CHILD_TAX_CAP,
   annualTaxByCC, EV_ANNUAL_TAX, annualTaxAgeDiscount, carAgeFromYears,
   ANNUAL_PREPAY_DISCOUNT, EDU_TAX_RATE, DIESEL_ENV_FEE_LAST_REG_YEAR, dieselEnvFeeApplies, bondRateFor,
+  VEHICLE_TAX_RULES_YEAR, vehicleTaxYearAt,
 }
 export type { CarType, FuelType, RegionId, RegionInfo }
-
-/** 계산 기준 과세연도 — 등록연도(= 기준연도 − 경과 년수)와 차령 산출용. lib VEHICLE_TAX_YEAR (매년 1월 갱신) */
-export const TAX_BASE_YEAR = VEHICLE_TAX_YEAR
 
 /** 공채 즉시 매도 시 할인율 (대략 10~15%) — 실비용 비율 */
 export const BOND_DISCOUNT_RATE = 0.12
@@ -120,7 +119,8 @@ export interface CarTaxResult {
   exemptionSaved: number
 }
 
-export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
+/** taxYear = 계산 기준 과세연도(vehicleTaxYearAt(날짜)) — 등록연도(= taxYear − 경과 년수)로 환경개선부담금 대상을 가린다 */
+export function calcCarTax(inp: CarTaxInputs, taxYear: number): CarTaxResult {
   // ─── 취득세 ───
   const grossAcqTax = inp.carPrice * ACQUISITION_TAX_RATES[inp.carType]
 
@@ -176,7 +176,7 @@ export function calcCarTax(inp: CarTaxInputs): CarTaxResult {
   const annualEduTax = annualCarTax * eduTaxRate
 
   // 환경부담금 (유로4 이하 경유차만 — 등록연도로 추정)
-  const regYear = TAX_BASE_YEAR - Math.max(0, Math.floor(inp.yearsSinceReg))
+  const regYear = taxYear - Math.max(0, Math.floor(inp.yearsSinceReg))
   const envFeeApplies = dieselEnvFeeApplies(inp.fuelType, regYear)
   const annualEnvFee = envFeeApplies ? dieselEnvironmentFee(inp.cc) : 0
 
@@ -291,12 +291,37 @@ export const TRANSFER_NOTE = {
   ],
 }
 
+/* ─── 기준 표기 ─── */
+/** '2026년 기준' — 과세연도가 조문을 대조한 해(lib VEHICLE_TAX_RULES_YEAR)를 넘으면
+ *  '2026년 조문 기준(2027년 개정은 확인 뒤 반영)'으로 (확인된 마지막 값을 그 연도와 함께 보인다) */
+export function rulesBasisText(taxYear: number): string {
+  return taxYear <= VEHICLE_TAX_RULES_YEAR
+    ? `${taxYear}년 기준`
+    : `${VEHICLE_TAX_RULES_YEAR}년 조문 기준(${taxYear}년 개정은 확인 뒤 반영)`
+}
+
+/* ─── 경차 유류세 환급 ─── */
+const koDate = (d: string) => `${yearOf(d)}년 ${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`
+/** 경차 유류세 환급 한 줄 — 조특법 §111의2 기한(lib LIGHT_CAR_FUEL_REFUND.until)이 지났는지로 나눈다(today = KST 'YYYY-MM-DD').
+ *  기한 전: '…연 30만원 한도(2026년 12월 31일 구매분까지 — 2029년까지 늘리는 정부안은 확정 전)'
+ *  기한 뒤: '…2026년 12월 31일 구매분까지였음 — 2029년까지 늘리는 개정이 공포되면 다시 반영'
+ *  연장이 공포되어 lib until을 정부안 기한까지 고치면 '확정 전' 꼬리는 저절로 빠진다 */
+export function lightFuelRefundText(today: string): string {
+  const { annualCap, until } = LIGHT_CAR_FUEL_REFUND
+  const proposed = LIGHT_CAR_FUEL_REFUND_PROPOSAL.until
+  const pending = proposed > until
+  return today <= until
+    ? `경차 유류세 환급 연 ${manText(annualCap)}원 한도(${koDate(until)} 구매분까지${pending ? ` — ${yearOf(proposed)}년까지 늘리는 정부안은 확정 전` : ''})`
+    : `경차 유류세 환급(연 ${manText(annualCap)}원 한도)은 ${koDate(until)} 구매분까지였음${pending ? ` — ${yearOf(proposed)}년까지 늘리는 개정이 공포되면 다시 반영` : ''}`
+}
+
 /* ─── 절세 팁 ─── */
-export const SAVING_TIPS = [
-  { title: '자동차세 연납 (1월)', detail: `1월 일괄 납부 시 약 ${PREPAY_PCT} 할인 (${TAX_BASE_YEAR}년 공제율 ${PREPAY_INTEREST_PCT}). 3/6/9월 납부 대비 큰 절감` },
+/** today = KST 'YYYY-MM-DD' (페이지는 빌드 날짜, 계산기는 기기 날짜) — 경차 유류세 환급 기한 문구가 날짜로 바뀐다 */
+export const savingTips = (today: string) => [
+  { title: '자동차세 연납 (1월)', detail: `1월 일괄 납부 시 약 ${PREPAY_PCT} 할인(남은 일수만큼 연 ${PREPAY_INTEREST_PCT} 이자 공제). 3/6/9월 납부 대비 큰 절감` },
   { title: '친환경차 선택',         detail: `전기차 취득세 ${manText(EV_TAX_CAP)}원 면제 + 자동차세 ${manText(EV_ANNUAL_TAX * (1 + EDU_TAX_RATE))}원 정액. 5년 보유 시 약 200~400만원 절감` },
   { title: '다자녀 가구',      detail: `${MC.childUnderAge}세 미만 자녀 3명 이상은 1대 취득세 면제(${MC.cappedMaxSeats}인승↓ ${manText(MULTI_CHILD_TAX_CAP)} 한도), 2명은 ${pctText(TWO_CHILD_TAX_RATE)} 경감(${manText(TWO_CHILD_TAX_CAP)} 한도) — ${yearOf(MC.until)}년까지` },
-  { title: '경차 선택',             detail: `취득세 ${manText(LIGHT_TAX_CAP)}원까지 면제(${yearOf(LIGHT_CAR_RELIEF_UNTIL)}년까지)·공채 매입 면제, 경차 유류세 환급 연 ${manText(LIGHT_CAR_FUEL_REFUND.annualCap)}원 한도` },
+  { title: '경차 선택',             detail: `취득세 ${manText(LIGHT_TAX_CAP)}원까지 면제(${yearOf(LIGHT_CAR_RELIEF_UNTIL)}년까지)·공채 매입 면제, ${lightFuelRefundText(today)}` },
   { title: '장애인·상이 국가유공자', detail: '요건을 갖춘 본인 명의 1대 한정 — 취득세·자동차세 모두 면제' },
   { title: '노후 경유차',           detail: `유로4 이하(대략 ${DIESEL_ENV_FEE_LAST_REG_YEAR}년 이전 제작) 경유차는 환경개선부담금 부과. 조기폐차 지원금 활용` },
   { title: `${CAR_TAX_AGE_DISCOUNT.capAge}년 이상 보유`,        detail: `자동차세 최대 ${AGE_DISCOUNT_MAX_PCT} 감면. 장기 보유 가성비 ↑` },
