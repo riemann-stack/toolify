@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react'
 import ResultHero, { BreakdownTable, type BreakdownRow } from '@/components/ResultHero'
 import Callout from '@/components/Callout'
 import UiIcon from '@/components/UiIcon'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import { MONTHLY_WORK_HOURS, WORK_HOURS_WEEK } from '@/lib/krInsuranceRates'
 import {
   calcAnnualLeave, parseYmd, fmtYmd, dailyWageFromHourly, dailyWageFromMonthly, sumDays, round2,
@@ -38,7 +38,11 @@ function defaultHire(today: string): string {
   return fmtYmd(new Date(t.getFullYear() - 1, t.getMonth() - 6, 1))
 }
 
-export default function AnnualLeaveClient() {
+const noopSubscribe = () => () => {}
+
+export default function AnnualLeaveClient({ buildDate }: { buildDate?: string }) {
+  /** 오늘 — 빌드 날(SSG·하이드레이션) → 마운트 뒤 기기 날짜. 날짜를 비웠을 때 최저시급의 해 */
+  const asOf = useSyncExternalStore(noopSubscribe, todayStr, () => buildDate ?? todayStr())
   const [tab, setTab] = useState<Tab>('now')
   const [hire, setHire] = useState('')
   const [refNow, setRefNow] = useState('')
@@ -149,7 +153,7 @@ export default function AnnualLeaveClient() {
   /* ── 파생값 ── */
   const retire = tab === 'retire'
   const refDate = retire ? retireDate : refNow
-  const refYear = parseYmd(refDate)?.getFullYear() ?? parseYmd(refNow)?.getFullYear() ?? 2026
+  const refYear = parseYmd(refDate)?.getFullYear() ?? parseYmd(refNow)?.getFullYear() ?? yearOf(asOf)
   const baseInput: AnnualLeaveInput = {
     hireDate: hire, refDate, retire, basis, fiscalStartMonth: Number(fiscalMonth) || 1, prorataRounding: rounding,
     fivePlus, absentMonths: parseInt(absent, 10) || 0, attendance80: att80, lowAttendanceMonths: parseInt(lowMonths, 10) || 0,

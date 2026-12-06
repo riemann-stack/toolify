@@ -162,12 +162,16 @@ export function mustYmd(s: string): Date {
   return d
 }
 
+/** 가이드 예시의 해 — 예시는 날짜가 박혀 있어(2025.9 입사 · 2026.8 퇴사 · 2026.9 기준일) 해가 바뀌어도 그대로 두고,
+ *  1일 통상임금도 이 해의 최저시급(lib 표)으로 계산한다. 계산기에서 시급을 비웠을 때의 해는 화면이 날짜로 정한다 */
+export const EXAMPLE_WAGE_YEAR = 2026
+
 /** 가이드 예시 입력 — 빠진 값은 계산기 기본값과 같게 */
 export function exampleInput(over: Partial<AnnualLeaveInput>): AnnualLeaveInput {
   return {
     hireDate: '2025-09-01', refDate: '2026-08-31', retire: true, basis: 'hire', fiscalStartMonth: 1, prorataRounding: 'r2',
     fivePlus: true, absentMonths: 0, attendance80: true, lowAttendanceMonths: 0, usedDays: 0,
-    dailyWage: dailyWageFromHourly(MIN_HOURLY_WAGE[2026]),
+    dailyWage: dailyWageFromHourly(minWageEntry(EXAMPLE_WAGE_YEAR).wage),
     ...over,
   }
 }

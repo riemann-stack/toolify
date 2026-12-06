@@ -15,10 +15,11 @@ import {
   LEAVE_PRECEDENTS, LEAVE_PROMOTION, LEAVE_REVIEWED, leaveByYearsTable, leaveCapYears, leaveSchedule, sumDays,
   annualLeaveDays, dailyWageFromHourly, dailyWageFromMonthly, round2, dayAfterMonths, fmtYmd, addDays,
 } from '@/lib/krLabor'
-import { MIN_HOURLY_WAGE, MONTHLY_WORK_HOURS, WORK_HOURS_WEEK } from '@/lib/krInsuranceRates'
+import { MONTHLY_WORK_HOURS, WORK_HOURS_WEEK } from '@/lib/krInsuranceRates'
+import { todayStr } from '@/lib/date'
 import {
   runExample, prorataByHireMonth, basisTimeline, minWageDailyRows, minWageEntry, ptLeaveHours, ptEquivDailyHours, extendGain,
-  exampleInput, mustYmd, won, fmtDays, dotDate, korDate,
+  exampleInput, mustYmd, won, fmtDays, dotDate, korDate, EXAMPLE_WAGE_YEAR,
 } from './annualLeaveUtils'
 
 /* ── 법정 수치 — 전부 lib 단일 소스에서 보간 (빌드 시점, 서버 컴포넌트) ── */
@@ -28,8 +29,9 @@ const SC = LEAVE_PRECEDENTS.oneYearContract
 const FS = LEAVE_PRECEDENTS.fiscalSettlement
 const OW = LEAVE_PRECEDENTS.ordinaryWage
 const RB = LEAVE_PRECEDENTS.regularBonus
-const WAGE_YEAR = 2026
-const MW = MIN_HOURLY_WAGE[WAGE_YEAR]
+/* 예시의 해(lib/annualLeaveUtils EXAMPLE_WAGE_YEAR — 예시 날짜가 그해라 새해에도 그대로)와 그해 최저시급 */
+const WAGE_YEAR = EXAMPLE_WAGE_YEAR
+const MW = minWageEntry(WAGE_YEAR).wage
 const DAILY = dailyWageFromHourly(MW)
 const CAP_YEARS = leaveCapYears()
 const FIRST_TWO = AL.firstYearMonthlyMax + AL.base
@@ -191,7 +193,7 @@ export default function AnnualLeavePage() {
         ]}
       />
 
-      <AnnualLeaveClient />
+      <AnnualLeaveClient buildDate={todayStr()} />
 
       <GuideDivider />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
@@ -390,8 +392,8 @@ export default function AnnualLeavePage() {
             사용기한인 {korDate(EX_LONG_G.expire)}까지 쓰지 못하면 미사용 연차수당을 받는데, 이 수당은 사용기한이 끝난 뒤에 지급 사유가 생기므로 <strong>그때의 통상임금</strong>으로 계산합니다.
             {EX_LONG_MW.exact
               ? <> 최저임금을 받는 경우라도 {EX_LONG_PAY_YEAR}년 최저시급 {EX_LONG_MW.wage.toLocaleString('ko-KR')}원 × {DAILY_WORK_HOURS}시간 = 1일 {won(EX_LONG_DAILY_THEN)}원이 적용되어 {fmtDays(EX_LONG.remaining)}일 × {won(EX_LONG_DAILY_THEN)}원 = <strong>{won(EX_LONG_PAY_THEN)}원</strong> 이상입니다.
-                  지금({WAGE_YEAR}년) 시급으로 어림하면 {fmtDays(EX_LONG.remaining)}일 × {won(DAILY)}원 = {won(EX_LONG.pay)}원이고, 계산기의 재직 중 탭도 시급을 비워 두면 사용기한이 끝나는 해의 최저시급을 씁니다.</>
-              : <> 지금({WAGE_YEAR}년) 최저시급으로 어림하면 {fmtDays(EX_LONG.remaining)}일 × {won(DAILY)}원 = {won(EX_LONG.pay)}원이고, 그사이 임금이 오르면 금액도 늘어납니다.</>}
+                  기준일({WAGE_YEAR}년) 시급으로 어림하면 {fmtDays(EX_LONG.remaining)}일 × {won(DAILY)}원 = {won(EX_LONG.pay)}원이고, 계산기의 재직 중 탭도 시급을 비워 두면 사용기한이 끝나는 해의 최저시급을 씁니다.</>
+              : <> 기준일({WAGE_YEAR}년) 최저시급으로 어림하면 {fmtDays(EX_LONG.remaining)}일 × {won(DAILY)}원 = {won(EX_LONG.pay)}원이고, 그사이 임금이 오르면 금액도 늘어납니다.</>}
           </p>
           <p className="g-p">
             다만 회사가 <a href={LAW.lsa61} {...ext}>§61의 사용촉진</a>을 적법하게 했다면 수당 지급 의무가 사라집니다. 1년 이상 근로자는 사용기간이 끝나기 {PR.regular.noticeMonthsBefore}개월 전을 기준으로 {PR.regular.noticeWindowDays}일 안에
