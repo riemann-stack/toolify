@@ -84,6 +84,8 @@ const rateChange = (from: number, to: number, unit: '%p' | '%') => {
   const d = unit === '%p' ? r4(to - from) : +((to / from - 1) * 100).toFixed(1)
   return `${Math.abs(d)}${unit} ${d > 0 ? '↑' : '↓'}`
 }
+/* 요율 '앞 해 → 올해' — 같으면 한 번만('7.19%' — '7.19% → 7.19%'로 쓰지 않는다) */
+const rateSpan = (from: number, to: number) => (from === to ? `${to}%` : `${from}% → ${to}%`)
 
 // 핵심 계산: ./fourInsuranceUtils.ts (calc4Insurance — 골든 테스트 대상)
 
@@ -455,11 +457,11 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <span className={s.noticeBadge}>{year}년 적용 요율</span>
               <div>{year - 1}년 대비 주요 변경사항:</div>
               <ul>
-                <li>국민연금 <strong>{prevRates.pension.total}% → {curRates.pension.total}%</strong> ({rateChange(prevRates.pension.total, curRates.pension.total, '%p')}{pensionRaiseNote})</li>
-                <li>건강보험 <strong>{prevRates.health.total}% → {curRates.health.total}%</strong> ({rateChange(prevRates.health.total, curRates.health.total, '%p')})</li>
-                <li>장기요양 <strong>{prevRates.ltc.rateOfSalary}% → {curRates.ltc.rateOfSalary}%</strong> ({rateChange(prevRates.ltc.rateOfSalary, curRates.ltc.rateOfSalary, '%')})</li>
+                <li>국민연금 <strong>{rateSpan(prevRates.pension.total, curRates.pension.total)}</strong> ({rateChange(prevRates.pension.total, curRates.pension.total, '%p')}{pensionRaiseNote})</li>
+                <li>건강보험 <strong>{rateSpan(prevRates.health.total, curRates.health.total)}</strong> ({rateChange(prevRates.health.total, curRates.health.total, '%p')})</li>
+                <li>장기요양 <strong>{rateSpan(prevRates.ltc.rateOfSalary, curRates.ltc.rateOfSalary)}</strong> ({rateChange(prevRates.ltc.rateOfSalary, curRates.ltc.rateOfSalary, '%')})</li>
                 {curRates.unemp.employee !== prevRates.unemp.employee
-                  ? <li>고용보험(근로자) <strong>{prevRates.unemp.employee}% → {curRates.unemp.employee}%</strong> ({rateChange(prevRates.unemp.employee, curRates.unemp.employee, '%p')})</li>
+                  ? <li>고용보험(근로자) <strong>{rateSpan(prevRates.unemp.employee, curRates.unemp.employee)}</strong> ({rateChange(prevRates.unemp.employee, curRates.unemp.employee, '%p')})</li>
                   : unempProposal && <li>고용보험(근로자) <strong>{curRates.unemp.employee}%</strong> — 정부가 근로자·사업주 각 {UNEMP_RATE_PROPOSAL.employee}%로 올리는 시행령 개정을 추진 중이지만 아직 개정 전이라 현행 요율로 계산합니다</li>}
                 {year === EI_INCOME_BASIS.sinceYear && <li>고용보험 적용 기준 — 근로시간(월 {INSURANCE_MIN_MONTHLY_HOURS}시간·주 {WEEKLY_HOLIDAY_MIN_HOURS}시간)이 아니라 <strong>보수(소득) 기준</strong>으로 바뀝니다(고용보험법 개정, 금액은 시행령 개정 전)</li>}
                 <li>국민연금 기준소득월액 상한 <strong>{pensionPrev ? `${man(pensionPrev.max)} → ` : ''}{man(pensionPeriod.max)}원</strong> ({pensionLabel} · 매년 {PENSION_BASE_START_MONTH}월 조정)</li>
