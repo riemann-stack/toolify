@@ -323,6 +323,8 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/art/knit-gauge': ['뜨개질', '게이지', '니트', '코바늘', '대바늘'],
   '/tools/art/print-resolution': ['dpi', 'ppi', '해상도', '인쇄', '메가픽셀'],
   '/tools/art/morse-code': ['모스부호', '모스', 'sos', 'nato', '음성기호'],
+  /* 이집트 상형문자 이름(2026-12-09) — 이름을 카르투슈에 쓰는 도구 */
+  '/tools/art/hieroglyph': ['상형문자', '이집트상형문자', '이집트문자', '히에로글리프', 'hieroglyph', 'hieroglyphs', '카르투슈', 'cartouche', '이름상형문자', '고대이집트', '로제타석', '파라오'],
 
   // 교육
   '/tools/edu/planet-comparison': ['행성', '화성', '목성', '중력', '행성몸무게'],

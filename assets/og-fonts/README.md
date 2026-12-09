@@ -7,5 +7,6 @@
 | `IBMPlexSansKR-Medium.woff`, `IBMPlexSansKR-Bold.woff` | npm `@ibm/plex-sans-kr` 1.1.0 `fonts/complete/woff/hinted` (고치지 않은 원본) | SIL OFL 1.1 — `OFL-IBMPlexSansKR.txt` |
 | `DMMono-latin-500.woff` | npm `@fontsource/dm-mono` 5.3.0 `files/dm-mono-latin-500-normal.woff` | SIL OFL 1.1 — `OFL-DMMono.txt` |
 | `NotoSansKR-fallback-*.ttf` | Google Fonts Noto Sans KR — Plex에 없는 글자만 담은 부분 글꼴(`scripts/build-og-fonts.mts`가 만든다) | SIL OFL 1.1 — `OFL-NotoSansKR.txt` |
+| `NotoSansEgyptianHieroglyphs-subset.ttf` | Google Fonts Noto Sans Egyptian Hieroglyphs(2.002) — 상형문자 이름 변환기가 그리는 기호(`HIERO_GLYPHS`)만 담은 부분 글꼴(`scripts/build-og-fonts.mts`가 만든다). 결과 카드의 큰 값에만 쓴다 | SIL OFL 1.1 — `OFL-NotoSansEgyptianHieroglyphs.txt` |
 
-이미지 생성기(Satori)는 TTF·OTF·WOFF만 읽는다(WOFF2 불가). 도구 이름·설명에 Plex에 없는 글자가 새로 들어가면 `tests/og-tool-images.test.mts`가, 결과 카드에 들어가면 `tests/share-preview.test.mts`가 실패한다 → (결과 카드 글자는 스크립트의 보충 글자에 더한 뒤) `npx tsx scripts/build-og-fonts.mts`.
+이미지 생성기(Satori)는 TTF·OTF·WOFF만 읽는다(WOFF2 불가). 도구 이름·설명에 Plex에 없는 글자가 새로 들어가면 `tests/og-tool-images.test.mts`가, 결과 카드에 들어가면 `tests/share-preview.test.mts`가 실패한다 → (결과 카드 글자는 스크립트의 보충 글자에 더한 뒤) `npx tsx scripts/build-og-fonts.mts`. 상형문자 이름 변환기의 기호를 바꾸면 `tests/hieroglyph.test.mts`가 실패한다 → 같은 스크립트로 부분 글꼴을 다시 만든다.

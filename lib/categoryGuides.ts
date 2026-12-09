@@ -528,7 +528,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '음악', blurb: '음역대, 카포, 코드, 스케일, 템포, 주파수', hrefs: t('art', 'vocal-range', 'capo', 'chord', 'scale', 'tap-tempo', 'frequency') },
       { name: '디자인·색', blurb: '색상 코드, 그라디언트, 황금 비율, 물감 혼합', hrefs: t('art', 'color', 'gradient-generator', 'golden-ratio', 'paint-mix') },
       { name: '사진·인쇄', blurb: '노출, 화각, 인쇄 해상도', hrefs: t('art', 'exposure', 'fov', 'print-resolution') },
-      { name: '글쓰기·공예', blurb: '글자수, 더미 텍스트, 모스 부호, 뜨개 게이지', hrefs: t('art', 'charcount', 'lorem', 'morse-code', 'knit-gauge') },
+      { name: '글쓰기·공예', blurb: '글자수, 더미 텍스트, 모스 부호, 이집트 상형문자 이름, 뜨개 게이지', hrefs: t('art', 'charcount', 'lorem', 'morse-code', 'hieroglyph', 'knit-gauge') },
     ],
     picks: t('art', 'charcount', 'color', 'chord'),
     situations: [

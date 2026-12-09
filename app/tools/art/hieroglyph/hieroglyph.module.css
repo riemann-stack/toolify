@@ -1,0 +1,131 @@
+/* 이집트 상형문자 이름 변환기 — 색은 토큰만(새 hex 없음). 파피루스 바탕은 호박색(--cat-cooking) 틴트 + 결(반복 그라데이션).
+   상형문자 글꼴(Noto Sans Egyptian Hieroglyphs)·옮겨 적기 글꼴(Noto Sans)은 HieroglyphClient가 이 페이지에서만 받는 부분 글꼴이다
+   (사이트 글꼴에 없는 글자만 — 이름은 이 파일에만 적는다). 해설(page.tsx)도 같은 클래스(.glyph·.tr)를 쓴다. */
+
+.wrap { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── 글꼴 ── */
+.glyph { font-family: 'Noto Sans Egyptian Hieroglyphs', var(--font-sans); font-weight: 400; font-style: normal; line-height: 1; }
+.tr { font-family: 'Noto Sans', var(--font-sans); font-style: normal; }
+
+/* ── 입력 카드 ── */
+.card { display: flex; flex-direction: column; }
+.clear {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; min-height: 0; margin-right: -6px; border-radius: 50%;
+  background: var(--bg3); color: var(--muted-strong);
+  transition: background .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.clear::after { content: ''; position: absolute; inset: -6px; }
+@media (hover: hover) { .clear:hover { background: var(--border); } }
+.examples { margin-top: 12px; }
+
+.opts { margin-top: 20px; }
+.optRow { margin-top: 16px; }
+.optL { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+.optHint { font-size: 13px; font-weight: 400; color: var(--muted); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--bg3); border-radius: var(--radius-m); }
+.seg > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 44px; min-height: 0; padding: 0 6px; border-radius: var(--radius-s);
+  font-size: 15px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  transition: background .15s, color .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+.seg > button .glyph { font-size: 20px; }
+@media (hover: hover) { .seg > button:hover { color: var(--text); } }
+.seg > button[aria-pressed='true'] { background: var(--bg2); color: var(--text); box-shadow: var(--shadow-pop); }
+
+/* ── 결과(영수증) ── */
+.receipt { padding: 18px 18px 34px; }
+.rcHead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted-strong); }
+.rcLabel b { color: var(--text); font-weight: 700; }
+.badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--radius-pill);
+  background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; font-weight: 600;
+}
+.emptyMsg { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-body); }
+
+/* 긴 이름(가로쓰기)은 기호를 MIN_EM 아래로 줄이지 않고 옆으로 민다 — 가운데 맞춤은 justify-content가 아니라 svg의 auto 여백으로
+   (넘칠 때 auto 여백은 0이 되어 왼쪽 끝부터 밀어 볼 수 있다. justify-content: center는 왼쪽이 잘려 닿지 않는다) */
+.papyrus {
+  display: flex; align-items: center;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  margin-top: 12px; padding: 18px 12px;
+  border-radius: var(--radius-m);
+  border: 1px solid color-mix(in srgb, var(--cat-cooking) 26%, var(--border));
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--cat-cooking) 6%, transparent) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--cat-cooking) 5%, transparent) 0 2px, transparent 2px 13px),
+    color-mix(in srgb, var(--cat-cooking) 12%, var(--bg2));
+}
+.svg { display: block; width: 100%; height: auto; margin-inline: auto; flex: none; overflow: visible; }
+.scrollHint { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; }
+.svgV { width: auto; }
+.ring { fill: color-mix(in srgb, var(--bg2) 55%, transparent); stroke: color-mix(in srgb, var(--cat-cooking) 55%, var(--text)); }
+.tie { stroke: color-mix(in srgb, var(--cat-cooking) 55%, var(--text)); stroke-linecap: butt; }
+.svgGlyph { font-family: 'Noto Sans Egyptian Hieroglyphs', var(--font-sans); fill: var(--text); }
+
+.meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted-strong); text-align: center; }
+.metaItem { white-space: nowrap; }
+.metaSound { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.sound { color: var(--text); font-weight: 600; letter-spacing: 0.01em; }
+.num { font-family: var(--font-num); font-weight: 500; font-size: 18px; color: var(--text); }
+.plain {
+  margin: 10px 0 0; text-align: center;
+  font-family: 'Noto Sans Egyptian Hieroglyphs', var(--font-sans); font-size: 22px; line-height: 1.5; color: var(--text);
+  overflow-wrap: anywhere; word-break: break-all;
+}
+
+/* ── 복사 ── */
+.copyBox { display: flex; flex-direction: column; gap: 8px; }
+.copyRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.copyBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 0 16px; border-radius: var(--radius-m);
+  border: 1px solid var(--border-hover); background: var(--bg2); color: var(--text);
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+  transition: border-color .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+@media (hover: hover) { .copyBtn:hover { border-color: var(--muted); } }
+.copyMsg { font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+.copyNote { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.copyNote b { color: var(--text-body); font-weight: 600; }
+.copyNote .glyph { font-size: 16px; color: var(--text); }
+.note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+/* ── 기호 풀이 ── */
+.legend { padding: 20px; }
+.legendH { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--text); }
+.legendLead { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+/* 줄마다 같은 칸에 — 줄(li)이 목록의 칸을 나눠 쓴다(subgrid, 지원하지 않으면 줄마다 따로). 글자 칸은 넓어도 110px에서 줄을 바꾼다 */
+.lgList { --lg-cols: fit-content(110px) 14px 44px minmax(0, 1fr); --lg-gap: 8px; display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
+.lgRow {
+  display: grid; grid-template-columns: var(--lg-cols); align-items: center; column-gap: var(--lg-gap);
+  padding: 10px 0; border-top: 1px solid var(--divider);
+}
+@supports (grid-template-columns: subgrid) {
+  .lgList { grid-template-columns: var(--lg-cols); column-gap: var(--lg-gap); }
+  .lgRow { grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
+.lgRow:first-child { border-top: 0; }
+.lgFrom { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+.lgFrom > span { white-space: nowrap; }
+.lgArrow { font-size: 14px; color: var(--muted); text-align: center; }
+.lgGlyph { font-size: 32px; text-align: center; color: var(--text); }
+.lgBody { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.lgName { font-size: 15px; font-weight: 600; color: var(--text); }
+.lgMeta { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.skipped { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--divider); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.skipped b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .receipt { padding: 16px 14px 30px; }
+  .papyrus { padding: 14px 8px; }
+  .legend { padding: 16px; }
+  .lgList { --lg-cols: fit-content(96px) 12px 40px minmax(0, 1fr); --lg-gap: 6px; }
+}
+
+/* ── 해설(page.tsx) ── */
+.gGlyph { font-family: 'Noto Sans Egyptian Hieroglyphs', var(--font-sans); font-size: 28px; line-height: 1.1; color: var(--text); }
+.gGlyphs { font-family: 'Noto Sans Egyptian Hieroglyphs', var(--font-sans); font-size: 22px; line-height: 1.3; color: var(--text); white-space: nowrap; }
+.gCode { font-family: var(--font-num); font-weight: 500; font-size: 14px; }

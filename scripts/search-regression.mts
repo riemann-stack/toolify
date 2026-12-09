@@ -272,6 +272,10 @@ export const CASES: SearchCase[] = [
   { q: 'GPU 전기요금', top1: ['/tools/dev/llm-speed'] },
   { q: 'qlora', top1: ['/tools/dev/llm-vram'] },
   { q: '이미지 토큰', top1: ['/tools/dev/token-counter'] },
+  // 이집트 상형문자 이름(2026-12-09)
+  { q: '상형문자', top1: ['/tools/art/hieroglyph'] },
+  { q: '이집트 상형문자 이름', top1: ['/tools/art/hieroglyph'] },
+  { q: '카르투슈', top1: ['/tools/art/hieroglyph'] },
 ]
 
 export interface CaseResult {

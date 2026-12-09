@@ -32,6 +32,20 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-09',
     kind: 'imp',
+    title: '토큰 카운터 가격표를 지금 쓰는 모델로 — 곧 끝나는 GPT-5·GPT-4o 대신',
+    text: '토큰 카운터가 비교하는 모델을 각 회사의 현재 모델로 바꿨습니다 — OpenAI GPT-6.2 Astra·GPT-6.2 Sol·GPT-6 Luna, Anthropic Claude Opus 5.5·Sonnet 5.5·Haiku 5.5, Google Gemini 4 Carbon·3.5 Flash-Lite. 예전 표의 GPT-5는 2026년 12월 11일, GPT-4o는 2027년 1월 14일에 API가 끝나고, Gemini 2.5 Pro·2.5 Flash 요청은 12월 1일부터 새 모델로 넘어갑니다. 입력이 길면 단가가 오르는 모델(OpenAI는 272,000토큰 초과, Claude Haiku 5.5는 100,000토큰 초과)은 오른 단가로 계산하고, 입력 상한이 따로 있는 모델은 표에 함께 적었습니다. 「이미지·PDF」 탭도 새 모델 기준(Claude는 모두 고해상도 등급, Gemini는 media_resolution 기본값)으로 셉니다.',
+    tools: ['/tools/dev/token-counter'],
+  },
+  {
+    date: '2026-12-09',
+    kind: 'new',
+    title: '이집트 상형문자 이름 변환기 — 내 이름을 카르투슈에',
+    text: '한글·영문 이름을 소리대로 나눠(국어의 로마자 표기법) 고대 이집트의 한 소리 기호로 바꾸고, 왕의 이름을 두르던 타원 테두리(카르투슈)에 담아 보여 줍니다. 기호마다 어떤 글자에서 왔는지·그림·소리·가디너 번호를 풀어 주고, 상형문자 글자 그대로 복사하거나 결과 이미지·링크로 공유할 수 있어요. 받는 사람 기기에 상형문자 글꼴이 없으면 네모(□)로 보일 수 있어 이미지 공유를 함께 권합니다. 입력한 이름은 자동으로 저장하지 않아요.',
+    tools: ['/tools/art/hieroglyph'],
+  },
+  {
+    date: '2026-12-09',
+    kind: 'imp',
     title: '토큰 카운터에 이미지·PDF 탭, 로컬 LLM VRAM 계산기에 LoRA·QLoRA 학습 탭',
     text: '토큰 카운터의 새 「이미지·PDF」 탭은 이미지 크기·장수나 PDF 쪽수를 넣으면 Claude·Gemini가 그 입력을 몇 토큰으로 세는지와 호출 횟수에 따른 비용을 모델별로 비교합니다(각 회사 문서의 크기 조정·타일 규칙). 로컬 LLM VRAM 계산기의 새 「LoRA·QLoRA 학습」 탭은 모델·방식·문장 길이·배치로 학습에 드는 GPU 메모리를 가중치·기울기·옵티마이저·활성값으로 나눠 보여 주고, 고른 GPU에 들어가는지와 들어가는 가장 긴 문장 길이를 알려 줍니다. 기존 「텍스트」·「추론」 탭과 저장된 값은 그대로입니다.',
     tools: ['/tools/dev/token-counter', '/tools/dev/llm-vram'],

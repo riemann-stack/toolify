@@ -20,6 +20,7 @@ export const SHARE_PREVIEW_PATHS = [
   '/tools/life/commute-time',
   '/tools/finance/historical-money',
   '/tools/date/military',
+  '/tools/art/hieroglyph',
 ] as const
 
 const SET: ReadonlySet<string> = new Set(SHARE_PREVIEW_PATHS)

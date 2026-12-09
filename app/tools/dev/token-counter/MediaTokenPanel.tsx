@@ -9,12 +9,12 @@ import RollingNumber from '@/components/RollingNumber'
 import ResultBand from '@/components/ResultBand'
 import UiIcon from '@/components/UiIcon'
 import { commaDisplay, stripComma } from '@/lib/numInput'
-import { PRICE_CHECKED, KRW_PER_USD, fmtContext } from './tokenCounterData'
+import { MODELS, PRICE_CHECKED, KRW_PER_USD, fmtContext } from './tokenCounterData'
 import {
   MEDIA_MODELS, DEFAULT_MEDIA_MODEL_ID, MEDIA_RULES_CHECKED, findMediaModel, estimateMedia,
   SIZE_PRESETS, PAGE_PRESETS, IMAGE_COUNT_PRESETS, CALL_PRESETS, PX_MAX, IMAGES_MAX, PAGES_MAX, CALLS_MAX,
-  CLAUDE_PDF_TEXT_PER_PAGE, CLAUDE_PDF_IMAGE_PER_PAGE_MAX, GEMINI_SMALL_MAX_PX, GEMINI_TILE_TOKENS, CLAUDE_PATCH_PX,
-  CLAUDE_TIERS, GEMINI25_PDF_PER_PAGE,
+  CLAUDE_PDF_TEXT_PER_PAGE, CLAUDE_PDF_IMAGE_PER_PAGE_MAX, CLAUDE_PATCH_PX,
+  CLAUDE_TIERS, GEMINI_MEDIA_DEFAULT,
   fmtTok, fmtUsd, fmtKrw, fmtPx,
   type MediaKind, type MediaInput, type MediaEstimate, type MediaWarning,
 } from './mediaTokenData'
@@ -39,10 +39,17 @@ const VENDORS = [
   { label: 'Anthropic', test: (id: string) => id.startsWith('claude') },
   { label: 'Google', test: (id: string) => id.startsWith('gemini') },
 ]
+/** 이미지 규칙 문서에 아직 없는 OpenAI 모델 — 안내 문구용 */
+const OPENAI_NAMES = MODELS.filter((m) => m.vendor === 'openai').map((m) => m.name).join('·')
+/** 이 탭의 모델 중 긴 입력 할증이 있는 것 — '요청 횟수' 도움말 */
+const LONG_NOTE = MEDIA_MODELS.filter((m) => m.info.longContext)
+  .map((m) => `${m.info.name} ${fmtContext(m.info.longContext!.threshold)} 초과`).join(', ')
 /** 빈 칸은 NaN */
 const intOf = (v: string) => (v.trim() === '' ? NaN : parseInt(v, 10))
 const inRange = (n: number, max: number) => Number.isFinite(n) && n >= 1 && n <= max
 const fmtCount = (n: number) => n.toLocaleString('en-US')
+/** 100만 토큰당 단가 — 가이드 표와 같은 소수 둘째 자리($0.10/1M) */
+const fmtRate = (n: number) => `$${n.toFixed(2)}`
 const pctOf = (part: number, whole: number) => {
   const p = (part / whole) * 100
   return p < 0.1 ? '0.1% 미만' : `${p < 10 ? p.toFixed(1) : Math.round(p)}%`
@@ -55,7 +62,7 @@ function warningText(w: MediaWarning, est: MediaEstimate): string {
     case 'many-images':
       return `한 요청에 ${w.count}장을 넘기면 장당 크기 한도가 더 엄격해져요. 문서는 각 변을 ${fmtCount(w.safePx)}px 이하로 줄이거나 한 요청을 ${w.count}장 이하로 나누라고 권합니다.`
     case 'too-many-items':
-      return est.model.rule === 'gemini-25' && w.unit === '쪽'
+      return est.model.rule === 'gemini-res' && w.unit === '쪽'
         ? `Gemini는 PDF 한 파일에 ${fmtCount(w.max)}쪽까지예요. 파일을 나눠 보내세요.`
         : `${est.model.info.name}는 한 요청에 ${fmtCount(w.max)}${w.unit}까지예요. 나눠 보내세요.`
     case 'context':
@@ -98,7 +105,7 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
   return (
     <>
       <Disclaimer variant="default">
-        이미지·PDF 토큰은 각 사 공식 문서의 계산식으로 셉니다({MEDIA_RULES_CHECKED} 확인). Claude PDF는 문서가 밝힌 쪽당 텍스트 토큰 범위({fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.min)}~{fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.max)})의 위쪽 끝에 쪽 이미지 상한({fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)})을 더한 넉넉한 값이고, Gemini 이미지 타일 수는 문서가 &lsquo;대략식&rsquo;이라고 밝힌 식이에요. OpenAI 모델은 공식 문서를 확인하지 못해 넣지 않았습니다. 단가는 {PRICE_CHECKED}에 점검한 표준 단가, 원화는 1달러 {fmtCount(KRW_PER_USD)}원 고정 환율입니다.
+        이미지·PDF 토큰은 각 사 공식 문서의 규칙으로 셉니다({MEDIA_RULES_CHECKED} 확인). Claude PDF는 문서가 밝힌 쪽당 텍스트 토큰 범위({fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.min)}~{fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.max)})의 위쪽 끝에 쪽 이미지 상한({fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)})을 더한 넉넉한 값이고, Gemini는 문서 표의 media_resolution 기본값(대략값)이에요. OpenAI는 이미지 문서의 크기·배율 표에 {OPENAI_NAMES}가 아직 없어 넣지 않았습니다. 단가는 {PRICE_CHECKED}에 점검한 표준 단가, 원화는 1달러 {fmtCount(KRW_PER_USD)}원 고정 환율입니다.
       </Disclaimer>
 
       <div className={`ui-card ${s.card}`}>
@@ -194,11 +201,11 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
             ))}
           </select>
           <p className="ui-helper">
-            {model.rule === 'gemini-25'
-              ? <>이미지 {GEMINI_SMALL_MAX_PX}px 이하 {GEMINI_TILE_TOKENS}토큰, 크면 타일마다 {GEMINI_TILE_TOKENS} · PDF 쪽당 {GEMINI25_PDF_PER_PAGE} · 입력 {fmtUsd(model.info.inputPricePerM)}/1M</>
+            {model.rule === 'gemini-res'
+              ? <>media_resolution 기본값 — 이미지 장당 약 {fmtCount(GEMINI_MEDIA_DEFAULT.image)} · PDF 쪽당 약 {fmtCount(GEMINI_MEDIA_DEFAULT.pdf)} · 입력 {fmtRate(model.info.inputPricePerM)}/1M</>
               : (() => {
                   const t = CLAUDE_TIERS[model.rule === 'claude-high' ? 'high' : 'standard']
-                  return <>{t.label} 등급 — 긴 변 {fmtCount(t.maxEdge)}px · {fmtCount(t.maxTokens)}토큰까지 · 입력 {fmtUsd(model.info.inputPricePerM)}/1M</>
+                  return <>{t.label} 등급 — 긴 변 {fmtCount(t.maxEdge)}px · {fmtCount(t.maxTokens)}토큰까지 · 입력 {fmtRate(model.info.inputPricePerM)}/1M</>
                 })()}
           </p>
         </div>
@@ -223,7 +230,7 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
                   <button key={n} type="button" className="ui-chip" aria-pressed={calls === n} onClick={() => set({ calls: String(n) })}>{fmtCount(n)}회</button>
                 ))}
               </div>
-              <p className="ui-helper">비워 두면 1회 · {fmtCount(CALLS_MAX)}회까지. 긴 입력 할증(Gemini 2.5 Pro 20만 토큰 초과)은 한 요청 토큰으로 판단해요.</p>
+              <p className="ui-helper">비워 두면 1회 · {fmtCount(CALLS_MAX)}회까지.{LONG_NOTE && ` 긴 입력 할증(${LONG_NOTE})은 한 요청 토큰으로 판단해요.`}</p>
             </div>
           </div>
         </details>
@@ -237,10 +244,11 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
             <>
               <p className={s.hero}>
                 {est.upper && <span className={s.heroPre}>최대</span>}
+                {est.approx && <span className={s.heroPre}>약</span>}
                 <RollingNumber value={fmtTok(est.total)} /><span className={s.heroUnit}>토큰</span>
               </p>
               <p className={s.resultSub}>
-                입력 비용 <strong>≈ {fmtKrw(est.costUsd)}</strong> ({fmtUsd(est.costUsd)}) · 입력 {fmtUsd(est.inputPricePerM)}/1M
+                입력 비용 <strong>≈ {fmtKrw(est.costUsd)}</strong> ({fmtUsd(est.costUsd)}) · 입력 {fmtRate(est.inputPricePerM)}/1M
               </p>
               <dl className={s.rows}>
                 {est.claude && (
@@ -259,13 +267,11 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
                     <small>
                       {est.claude
                         ? `${est.claude.patches[0]} × ${est.claude.patches[1]} 패치(${CLAUDE_PATCH_PX}px 칸)`
-                        : est.gemini
-                          ? est.gemini.small
-                            ? `두 변 모두 ${GEMINI_SMALL_MAX_PX}px 이하 → ${GEMINI_TILE_TOKENS}`
-                            : `자르는 단위 ${est.gemini.unit}px → 타일 ${est.gemini.tiles[0]} × ${est.gemini.tiles[1]} × ${GEMINI_TILE_TOKENS} (대략식)`
-                          : est.pdfTextRange
-                            ? `텍스트 ${fmtTok(est.pdfTextRange.min)}~${fmtTok(est.pdfTextRange.max)}(보통) + 쪽 이미지 최대 ${fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)}`
-                            : '쪽당 고정 · 내장 텍스트는 추가 토큰 없음'}
+                        : est.pdfTextRange
+                          ? `텍스트 ${fmtTok(est.pdfTextRange.min)}~${fmtTok(est.pdfTextRange.max)}(보통) + 쪽 이미지 최대 ${fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)}`
+                          : isImage
+                            ? 'media_resolution 기본값 · 문서의 대략값(장당 최대)'
+                            : 'media_resolution 기본값(대략값) · 내장 텍스트는 추가 토큰 없음'}
                     </small>
                   </dd>
                 </div>
@@ -323,7 +329,7 @@ export default function MediaTokenPanel({ value, onChange }: Props) {
             </table>
           </div>
           <p className={s.cmpNote}>
-            Claude PDF(≤)는 넉넉히 잡은 위쪽 끝, Gemini 이미지(약)는 문서의 대략식이에요. 한도 초과 줄은 한 요청으로는 보낼 수 없는 양입니다.
+            Claude PDF(≤)는 넉넉히 잡은 위쪽 끝, Gemini(약)는 문서 표의 media_resolution 기본값이에요. 한도 초과 줄은 한 요청으로는 보낼 수 없는 양입니다.
           </p>
         </div>
       )}

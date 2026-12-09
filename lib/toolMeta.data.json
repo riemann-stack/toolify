@@ -279,6 +279,56 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/art/hieroglyph": {
+  "slug": "/tools/art/hieroglyph",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "가디너 기호 목록의 단자음 기호와 이집트학 옮겨 적기 관례, 한글 소리값은 국어의 로마자 표기법(2024-05-23 시행)·표준 발음법의 받침 대표음 7개 기준 — 모음·받침을 어느 기호로 적을지는 이 도구의 규칙",
+  "sources": [
+   {
+    "label": "국어의 로마자 표기법(국가법령정보센터)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/국어의로마자표기법"
+   },
+   {
+    "label": "표준어 규정 — 제2부 표준 발음법(국가법령정보센터)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/표준어규정"
+   },
+   {
+    "label": "Egyptian hieroglyphs(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs"
+   },
+   {
+    "label": "Transliteration of Ancient Egyptian(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Transliteration_of_Ancient_Egyptian"
+   },
+   {
+    "label": "Gardiner's sign list(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Gardiner%27s_sign_list"
+   },
+   {
+    "label": "Egyptian Hieroglyphs 유니코드 블록(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Egyptian_Hieroglyphs_(Unicode_block)"
+   },
+   {
+    "label": "Cartouche(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Cartouche"
+   },
+   {
+    "label": "Rosetta Stone(위키백과)",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+   }
+  ],
+  "ymyl": false,
+  "hasResult": true
+ },
  "/tools/art/knit-gauge": {
   "slug": "/tools/art/knit-gauge",
   "reviewed": "2026-07",
@@ -1890,9 +1940,9 @@
  },
  "/tools/dev/token-counter": {
   "slug": "/tools/dev/token-counter",
-  "reviewed": "2026-09",
+  "reviewed": "2026-12",
   "updated": "2026-12-09",
-  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식( 확인)",
+  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 규칙( 확인)",
   "sources": [
    {
     "label": "Anthropic 가격",
@@ -1900,14 +1950,19 @@
     "href": "https://platform.claude.com/docs/en/about-claude/pricing"
    },
    {
-    "label": "OpenAI 가격",
+    "label": "OpenAI API 가격",
     "org": "",
-    "href": "https://openai.com/api/pricing/"
+    "href": "https://developers.openai.com/api/docs/pricing"
    },
    {
     "label": "Gemini API 가격",
     "org": "",
     "href": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "label": "OpenAI 모델 비교(컨텍스트)",
+    "org": "",
+    "href": "https://developers.openai.com/api/docs/models/compare"
    },
    {
     "label": "Claude 문서 — Vision(이미지)",
@@ -1918,6 +1973,11 @@
     "label": "Claude 문서 — PDF support",
     "org": "",
     "href": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+   },
+   {
+    "label": "Gemini API — Media resolution",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/media-resolution"
    },
    {
     "label": "Gemini API — Image understanding",

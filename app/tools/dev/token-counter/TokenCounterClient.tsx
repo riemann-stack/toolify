@@ -91,7 +91,7 @@ export default function TokenCounterClient() {
   const krRatio = koreanRatio(gptCount.breakdown, gptCount.chars)
   const englishEstimateGpt = estimateEnglishTokens(gptCount.breakdown, 'gpt')
 
-  // 헤로 — GPT-4o 기준으로 표시 (가장 일반적)
+  // 히어로 — GPT 계열 추정치로 표시 (모델별 값은 아래 줄)
   const heroTokens = gptCount.tokens
 
   return (
@@ -162,7 +162,7 @@ export default function TokenCounterClient() {
       {/* 히어로 */}
       <ResultBand>
         <div className={`${s.hero} ui-receipt`} role="status">
-          <div className={s.heroLabel}>예상 토큰 수 (GPT-4o 기준)</div>
+          <div className={s.heroLabel}>예상 토큰 수 (GPT 기준)</div>
           <div className={s.heroNum}><RollingNumber value={fmtTokens(heroTokens)} /></div>
           <div className={s.heroSub}>
             GPT <strong>{fmtTokens(counts.gpt.tokens)}</strong>
@@ -177,7 +177,7 @@ export default function TokenCounterClient() {
         <div className={s.insightCard}>
           <strong>한국어 효율 인사이트</strong>
           <p>
-            이 텍스트의 <strong>{Math.round(krRatio * 100)}%</strong>가 한국어/CJK 문자입니다. 영문으로 같은 내용을 작성하면 GPT-4o 기준 약{' '}
+            이 텍스트의 <strong>{Math.round(krRatio * 100)}%</strong>가 한국어/CJK 문자입니다. 영문으로 같은 내용을 작성하면 GPT 기준 약{' '}
             <strong className={s.savingAmt}>{fmtTokens(englishEstimateGpt)}</strong> 토큰으로 줄어들 수 있어요{' '}
             (<strong className={s.savingPct}>−{Math.max(0, Math.round((1 - englishEstimateGpt / Math.max(1, counts.gpt.tokens)) * 100))}%</strong>).
             Claude는 한국어 비효율이 가장 크므로 비용 민감 작업은 영문 프롬프트가 유리합니다.

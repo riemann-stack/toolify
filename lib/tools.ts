@@ -254,6 +254,7 @@ export const categories: Category[] = [
       { href: '/tools/art/charcount', icon: '🔡', lineIcon: 'text-size', name: '글자수 세기',          desc: '공백 포함·제외 실시간 카운트. SNS·자소서·논문 글자 수 체크.', badge: 'hot' },
       { href: '/tools/art/lorem',     icon: '📝', lineIcon: 'file-text', name: '더미 텍스트 생성기', desc: '문단·버튼·카드·리뷰·JSON 더미를 UI 목업에 바로 붙여 쓸 수 있게.' },
       { href: '/tools/art/morse-code', icon: '📡', lineIcon: 'antenna', name: '모스 부호·NATO 변환기', desc: '한글·영문 모스 부호 양방향 변환 + 소리·빛 재생·SOS + NATO 음성기호(Alfa·Bravo) 철자 변환.', badge: 'new' },
+      { href: '/tools/art/hieroglyph', icon: '📜', lineIcon: 'ankh', name: '이집트 상형문자 이름 변환기', desc: '한글·영문 이름을 고대 이집트 단자음 기호로 바꿔 카르투슈에 담아요. 기호마다 소리·그림·가디너 번호와 복사·이미지 공유.', addedAt: '2026-12-09' },
     ],
   },
   {

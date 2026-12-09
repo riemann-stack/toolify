@@ -1,11 +1,14 @@
 /* ──────────────────────────────────────────────────────
-   token-counter/mediaTokenData.ts — 이미지·PDF 입력 토큰 (각 사 공식 계산식)
+   token-counter/mediaTokenData.ts — 이미지·PDF 입력 토큰 (각 사 공식 문서)
    ──────────────────────────────────────────────────────
    확인 2026-12-09. 계산식·한도는 아래 문서 그대로 옮겼다(문서에 없는 값은 넣지 않음).
    ▸ Claude 이미지 — https://platform.claude.com/docs/en/build-with-claude/vision
        'Resolution and token cost': 28×28 픽셀 패치 1개 = 시각 토큰 1개, 이미지 1장 = ⌈가로/28⌉ × ⌈세로/28⌉.
        등급 표 — 고해상도 'Claude 4.7 and later models' 긴 변 2,576px · 4,784토큰,
                  표준 'All other models' 1,568px · 1,568토큰. 한도를 넘으면 비율을 지키며 줄인다.
+       Haiku 5.5도 고해상도 — https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
+                 ('Claude Haiku 5.5 uses the high-resolution image tier … Claude Haiku 4.5 and earlier … standard tier',
+                 2000×1500 이미지는 Haiku 4.5보다 약 2.5배).
        'Request limits': 한 요청 600장(컨텍스트 200K 모델은 100장), 장당 최대 8000×8000px,
                  한 요청에 20장을 넘기면 더 엄격한 장당 크기 한도 — 문서 권장 '각 변 3,000px 이하'.
    ▸ Claude 줄이는 규칙 — https://platform.claude.com/docs/en/build-with-claude/vision-coordinates
@@ -15,22 +18,19 @@
        'Estimate your costs': 쪽마다 텍스트 1,500~3,000토큰(보통, 글 밀도에 따라) + 쪽 이미지 최대 1,568토큰
        (모든 모델에서 표준 등급 한도로 맞춤). 'no additional PDF fees' — 입력 단가 그대로.
        한 요청 최대 600쪽(요청의 컨텍스트가 1M 미만이면 100쪽).
-   ▸ Gemini 이미지 — https://ai.google.dev/gemini-api/docs/image-understanding (→ aistudio.google.com/docs/image-understanding)
-       'Token calculation': 두 변 모두 384px 이하면 258토큰, 더 크면 768×768 타일마다 258토큰.
-       타일 수 대략식(문서 표현 'rough formula'): 자르는 단위 = floor(min(가로, 세로) / 1.5),
-       각 변 ÷ 단위를 올림해 곱한다 — 문서 예 960×540 → 단위 360 → 3 × 2 = 6타일.
-       'File limit': 한 요청 이미지 3,600개.
-       ※ 문서는 이 식에 모델 세대를 적지 않았다. media_resolution 문서가 Gemini 4·3의 값(이미지 기본 1,120)을
-         따로 적어 두었으므로, 그 밖의 모델인 Gemini 2.5(이 도구 가격표)에 이 식을 쓴다.
-   ▸ Gemini PDF — https://ai.google.dev/gemini-api/docs/document-processing
-       'Tokens and billing': Gemini 2.5는 쪽당 258토큰 고정, 내장 텍스트는 추가 토큰 없이 함께 추출(기본 처리).
-       'Limits and scaling': 파일당 50MB, PDF 1,000쪽.
-   ▸ Gemini 4·3 media_resolution — https://ai.google.dev/gemini-api/docs/media-resolution
-       이미지 low 280 · medium 560 · high 1,120 · ultra_high 2,240(기본 1,120),
-       PDF low 280 · medium 560 · high 1,120(+ 내장 텍스트, 기본 560) — 표 이름 'approximate token counts'.
-       가격표(tokenCounterData MODELS)에 없는 모델이라 계산기에는 넣지 않고 가이드 표에만 쓴다.
-   ▸ OpenAI — 공식 문서(platform.openai.com/docs/guides/images-vision → developers.openai.com)에
-       이 작업 환경에서 접속하지 못해(2026-12-09, 403) 넣지 않았다. 확인되면 MEDIA_MODELS에 더한다.
+   ▸ Gemini 4·3 — https://ai.google.dev/gemini-api/docs/media-resolution (→ aistudio.google.com/docs/media-resolution)
+       'Token counts' 표(Gemini 4 and Gemini 3 models, 'approximate token counts'):
+       이미지 low 280 · medium 560 · high 1,120 · ultra_high 2,240, 기본(unspecified) 1,120 —
+       media_resolution이 '장당 최대 토큰'을 정한다. PDF 쪽당 low 280 · medium 560 · high 1,120(+ 내장 텍스트), 기본 560.
+       https://ai.google.dev/gemini-api/docs/document-processing 'Tokens and billing': Gemini 4·3은 쪽 이미지 약 560(medium, 기본),
+       기본 처리에서는 내장 텍스트를 추가 토큰 없이 함께 뽑는다. 'Limits and scaling': 파일당 50MB, PDF 1,000쪽.
+       https://ai.google.dev/gemini-api/docs/image-understanding 'File limit': 한 요청 이미지 3,600개.
+       같은 문서의 'Token calculation'(384px 이하 258토큰, 768×768 타일마다 258토큰)은 모델 세대를 적지 않았고,
+       media_resolution 문서가 기본값 토큰 수는 'Gemini 4/3과 이전 모델에서 크게 다르다'고 적어 두어 이 도구의
+       Gemini 4 Carbon·3.5 Flash-Lite에는 media_resolution 기본값을 쓴다(가이드 설명에만 타일 값을 인용).
+   ▸ OpenAI — https://developers.openai.com/api/docs/guides/images-vision 'Model sizing behavior'·'Calculating costs'의
+       표(패치 크기 한도·배율)에 가격표의 GPT-6.2 Astra·GPT-6.2 Sol·GPT-6 Luna가 아직 없다(2026-12-09 확인, 표에는
+       gpt-6-astra·gpt-5.6-* 등만 있고 '다른 모델은 한도가 다를 수 있다'고 적음) — 확인되면 MEDIA_MODELS에 더한다.
    단가는 tokenCounterData의 MODELS(PRICE_CHECKED 점검) 그대로 — 이미지·PDF도 입력 토큰 단가로 청구된다.
    ────────────────────────────────────────────────────── */
 import { MODELS, priceFor, KRW_PER_USD, type ModelInfo } from './tokenCounterData'
@@ -51,6 +51,10 @@ export const CLAUDE_TIERS: Record<ClaudeTierId, ClaudeTier> = {
 }
 /** 장당 최대 크기(px) — 넘으면 API가 받지 않는다 */
 export const CLAUDE_MAX_DIM = 8000
+/** 한 요청 이미지 수 — 'Request limits': 컨텍스트 200K 모델은 100장, 그 밖은 600장 */
+export const claudeMaxImages = (contextWindow: number) => (contextWindow <= 200_000 ? 100 : 600)
+/** 한 요청 PDF 쪽수 — PDF support: 600쪽, 요청의 컨텍스트가 1M 미만이면 100쪽 */
+export const claudeMaxPdfPages = (contextWindow: number) => (contextWindow < 1_000_000 ? 100 : 600)
 /** 한 요청에 이 장수를 넘기면 더 엄격한 장당 크기 한도가 걸린다 */
 export const CLAUDE_MANY_IMAGES = 20
 /** 그때 문서가 권하는 각 변 상한(px) — 정확한 한도는 오류 메시지가 알려 준다 */
@@ -116,52 +120,27 @@ export function claudeImage(w: number, h: number, tierId: ClaudeTierId): ClaudeI
   return { tier, size, resized: size[0] !== w || size[1] !== h, patches, tokens: patches[0] * patches[1] }
 }
 
-// ─── Gemini 2.5 ──────────────────────────────────────────
-/** 타일 1개(또는 작은 이미지 1장) 토큰 */
-export const GEMINI_TILE_TOKENS = 258
-/** 두 변 모두 이 값 이하면 타일 1개로 센다 */
-export const GEMINI_SMALL_MAX_PX = 384
-/** 타일 한 변(px) — 문서 설명용 */
-export const GEMINI_TILE_PX = 768
-/** PDF 쪽당 토큰(Gemini 2.5) */
-export const GEMINI25_PDF_PER_PAGE = 258
-/** 한 요청 이미지 수 상한 */
-export const GEMINI_MAX_IMAGES = 3600
-/** PDF 한 파일 쪽수 상한 · 파일 크기 상한(MB) */
-export const GEMINI_MAX_PDF_PAGES = 1000
-export const GEMINI_MAX_FILE_MB = 50
-
-export interface GeminiImageResult {
-  small: boolean
-  /** 자르는 단위(px) — 작은 이미지면 0 */
-  unit: number
-  tiles: [number, number]
-  tokens: number
-}
-
-/** 문서의 타일 대략식 */
-export function geminiImage(w: number, h: number): GeminiImageResult {
-  if (w <= GEMINI_SMALL_MAX_PX && h <= GEMINI_SMALL_MAX_PX) {
-    return { small: true, unit: 0, tiles: [1, 1], tokens: GEMINI_TILE_TOKENS }
-  }
-  // 아주 가는 이미지(짧은 변 1px)에서 0으로 나누지 않게 단위는 1px 이상
-  const unit = Math.max(1, Math.floor(Math.min(w, h) / 1.5))
-  const tiles: [number, number] = [Math.ceil(w / unit), Math.ceil(h / unit)]
-  return { small: false, unit, tiles, tokens: tiles[0] * tiles[1] * GEMINI_TILE_TOKENS }
-}
-
-/** Gemini 4·3 media_resolution 대략값 — 가이드 표 전용(가격표에 없는 모델) */
-export const GEMINI3_MEDIA_RES: { level: string; image: number | null; pdf: number | null; isDefault?: 'image' | 'pdf' }[] = [
+// ─── Gemini 4·3 ──────────────────────────────────────────
+/** media_resolution 단계별 대략값(장·쪽당 최대 토큰) — PDF는 + 내장 텍스트, ultra_high는 이미지 전용 */
+export const GEMINI_MEDIA_RES: { level: string; image: number | null; pdf: number | null }[] = [
   { level: 'low',        image: 280,  pdf: 280 },
   { level: 'medium',     image: 560,  pdf: 560 },
   { level: 'high',       image: 1120, pdf: 1120 },
   { level: 'ultra_high', image: 2240, pdf: null },
 ]
-/** 아무것도 정하지 않았을 때(unspecified) 기본값 */
-export const GEMINI3_DEFAULT = { image: 1120, pdf: 560 } as const
+/** 아무것도 정하지 않았을 때(unspecified) 기본값 — 계산기가 쓰는 값 */
+export const GEMINI_MEDIA_DEFAULT = { image: 1120, pdf: 560 } as const
+/** 한 요청 이미지 수 상한 */
+export const GEMINI_MAX_IMAGES = 3600
+/** PDF 한 파일 쪽수 상한 · 파일 크기 상한(MB) */
+export const GEMINI_MAX_PDF_PAGES = 1000
+export const GEMINI_MAX_FILE_MB = 50
+/** Image understanding 'Token calculation'의 타일 값 — 모델 세대가 적혀 있지 않아 계산에는 쓰지 않고 가이드 설명에만 인용 */
+export const GEMINI_TILE_DOC = { tokens: 258, smallMaxPx: 384, tilePx: 768 } as const
 
 // ─── 모델 ────────────────────────────────────────────────
-export type MediaRule = 'claude-high' | 'claude-standard' | 'gemini-25'
+/** claude-high·claude-standard = vision 문서의 등급, gemini-res = Gemini 4·3 media_resolution 기본값 */
+export type MediaRule = 'claude-high' | 'claude-standard' | 'gemini-res'
 
 export interface MediaModel {
   id: string
@@ -173,23 +152,29 @@ export interface MediaModel {
   maxPdfPages: number
 }
 
-const RULES: { id: string; rule: MediaRule; maxImages: number; maxPdfPages: number }[] = [
-  // Opus 5·Sonnet 5 = 'Claude 4.7 and later'(고해상도), 컨텍스트 1M → 이미지 600장·PDF 600쪽
-  { id: 'claude-opus-5',    rule: 'claude-high',     maxImages: 600, maxPdfPages: 600 },
-  { id: 'claude-sonnet-5',  rule: 'claude-high',     maxImages: 600, maxPdfPages: 600 },
-  // Haiku 4.5 = 표준 등급(문서의 비용 예시도 'Claude Haiku 4.5 … (standard tier)'), 컨텍스트 200K → 100장·100쪽
-  { id: 'claude-haiku-4-5', rule: 'claude-standard', maxImages: 100, maxPdfPages: 100 },
-  { id: 'gemini-2.5-pro',   rule: 'gemini-25',       maxImages: GEMINI_MAX_IMAGES, maxPdfPages: GEMINI_MAX_PDF_PAGES },
-  { id: 'gemini-2.5-flash', rule: 'gemini-25',       maxImages: GEMINI_MAX_IMAGES, maxPdfPages: GEMINI_MAX_PDF_PAGES },
+const RULES: { id: string; rule: MediaRule }[] = [
+  // 5.5 세대 셋 모두 고해상도 등급('Claude 4.7 and later' — Haiku 5.5는 migration guide가 따로 밝힘)
+  { id: 'claude-opus-5-5',       rule: 'claude-high' },
+  { id: 'claude-sonnet-5-5',     rule: 'claude-high' },
+  { id: 'claude-haiku-5-5',      rule: 'claude-high' },
+  // Gemini 4·3 모델 — media_resolution 기본값(대략값)
+  { id: 'gemini-4-carbon',       rule: 'gemini-res' },
+  { id: 'gemini-3.5-flash-lite', rule: 'gemini-res' },
 ]
 
 export const MEDIA_MODELS: MediaModel[] = RULES.map((r) => {
   const info = MODELS.find((m) => m.id === r.id)
   if (!info) throw new Error(`mediaTokenData: 가격표에 없는 모델 ${r.id}`)
-  return { ...r, info }
+  const gemini = r.rule === 'gemini-res'
+  return {
+    ...r,
+    info,
+    maxImages: gemini ? GEMINI_MAX_IMAGES : claudeMaxImages(info.contextWindow),
+    maxPdfPages: gemini ? GEMINI_MAX_PDF_PAGES : claudeMaxPdfPages(info.contextWindow),
+  }
 })
 
-export const DEFAULT_MEDIA_MODEL_ID = 'claude-sonnet-5'
+export const DEFAULT_MEDIA_MODEL_ID = 'claude-sonnet-5-5'
 
 export function findMediaModel(id: string): MediaModel {
   return MEDIA_MODELS.find((m) => m.id === id) ?? MEDIA_MODELS.find((m) => m.id === DEFAULT_MEDIA_MODEL_ID)!
@@ -244,9 +229,8 @@ export interface MediaEstimate {
   perItem: number
   /** Claude PDF처럼 범위가 있는 경우 텍스트 토큰 범위(쪽당) */
   pdfTextRange: { min: number; max: number } | null
-  /** 이미지 계산 세부 */
+  /** 이미지 계산 세부(Claude) — Gemini는 장·쪽당 기본값이라 세부가 없다 */
   claude: ClaudeImageResult | null
-  gemini: GeminiImageResult | null
   /** 한 요청 입력 토큰(이미지·PDF만) */
   perRequest: number
   /** 전체 = 한 요청 × 횟수 */
@@ -257,7 +241,7 @@ export interface MediaEstimate {
   costUsd: number
   /** Claude PDF처럼 값이 넉넉히 잡은 위쪽 끝인지 */
   upper: boolean
-  /** 문서의 대략식인지(Gemini 타일) */
+  /** 문서의 대략값인지(Gemini media_resolution 표) */
   approx: boolean
   warnings: MediaWarning[]
 }
@@ -271,12 +255,11 @@ export function estimateMedia(input: MediaInput, model: MediaModel): MediaEstima
   const images = clampInt(input.images, 1, IMAGES_MAX)
   const pages = clampInt(input.pages, 1, PAGES_MAX)
   const calls = clampInt(input.calls, 1, CALLS_MAX)
-  const isClaude = model.rule !== 'gemini-25'
+  const isClaude = model.rule !== 'gemini-res'
   const warnings: MediaWarning[] = []
 
   let perItem: number
   let claude: ClaudeImageResult | null = null
-  let gemini: GeminiImageResult | null = null
   let pdfTextRange: MediaEstimate['pdfTextRange'] = null
   let count: number
 
@@ -290,8 +273,7 @@ export function estimateMedia(input: MediaInput, model: MediaModel): MediaEstima
         warnings.push({ code: 'many-images', count: CLAUDE_MANY_IMAGES, safePx: CLAUDE_MANY_IMAGES_SAFE_PX })
       }
     } else {
-      gemini = geminiImage(w, h)
-      perItem = gemini.tokens
+      perItem = GEMINI_MEDIA_DEFAULT.image
     }
     if (images > model.maxImages) warnings.push({ code: 'too-many-items', max: model.maxImages, unit: '장' })
   } else {
@@ -300,7 +282,7 @@ export function estimateMedia(input: MediaInput, model: MediaModel): MediaEstima
       perItem = CLAUDE_PDF_PER_PAGE_HIGH
       pdfTextRange = { ...CLAUDE_PDF_TEXT_PER_PAGE }
     } else {
-      perItem = GEMINI25_PDF_PER_PAGE
+      perItem = GEMINI_MEDIA_DEFAULT.pdf
     }
     if (pages > model.maxPdfPages) warnings.push({ code: 'too-many-items', max: model.maxPdfPages, unit: '쪽' })
   }
@@ -312,10 +294,10 @@ export function estimateMedia(input: MediaInput, model: MediaModel): MediaEstima
   const costUsd = (total / 1_000_000) * inputPricePerM
 
   return {
-    model, kind: input.kind, perItem, pdfTextRange, claude, gemini, perRequest, total,
+    model, kind: input.kind, perItem, pdfTextRange, claude, perRequest, total,
     inputPricePerM, costUsd,
     upper: input.kind === 'pdf' && isClaude,
-    approx: input.kind === 'image' && !isClaude,
+    approx: !isClaude,
     warnings,
   }
 }
