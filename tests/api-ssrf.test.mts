@@ -3,7 +3,7 @@
    - app/api/_lib/http.ts: isCrossSiteRequest
    - app/api/og-preview/fetchHtml.ts: DNS 해석 단계 차단(dns.lookup 목), 리다이렉트 홉 검증·압축 해제·charset·상한
      (http.request를 127.0.0.1 로컬 서버로 돌리는 테스트 전용 목 — 운영 코드에 테스트 훅 없음)
-   - 라우트 핸들러 계약(상태·noindex·CORS 없음·캐시 헤더), app/robots.ts 렌더링용 API 허용 규칙
+   - 라우트 핸들러 계약(상태·noindex·CORS 없음·캐시 헤더), robots.txt(lib/robots.ts) 렌더링용 API 허용 규칙·본문 전체
 
    외부 네트워크 I/O 없음(CI 기본 실행): 로컬 루프백 서버와 DNS 목만 쓴다.
    실제 외부 연결이 필요한 케이스는 NET_TESTS=1 일 때만 실행 — `NET_TESTS=1 npm test` */
@@ -21,7 +21,8 @@ import { GET as speedtestGET } from '../app/api/speedtest/route'
 import { GET as producePriceGET } from '../app/api/produce-price/route'
 import { GET as proxyTimeGET } from '../app/api/proxy-time/route'
 import { GET as timeGET, HEAD as timeHEAD } from '../app/api/time/route'
-import * as robotsModule from '../app/robots'
+import { ROBOTS, DAUM_WEBMASTER_VERIFICATION } from '../lib/robots'
+import { GET as robotsGET } from '../app/robots.txt/route'
 
 const NET_TESTS = !!process.env.NET_TESTS
 
@@ -399,10 +400,7 @@ describe('route handlers', () => {
 
 /* ── robots.txt: 렌더링에 쓰는 API만 크롤 허용 ── */
 describe('robots', () => {
-  // tsx의 CJS/ESM 상호 운용에 따라 default가 한 겹 더 감싸질 수 있어 둘 다 수용
-  const mod = robotsModule as unknown as { default: (() => unknown) | { default: () => unknown } }
-  const robots = (typeof mod.default === 'function' ? mod.default : mod.default.default) as typeof robotsModule.default
-  const r = robots()
+  const r = ROBOTS
   const rules = Array.isArray(r.rules) ? r.rules : [r.rules]
   const star = rules.find((x) => [x.userAgent ?? []].flat().includes('*'))
   const list = (v: string | string[] | undefined) => (v === undefined ? [] : [v].flat())
@@ -428,4 +426,17 @@ describe('robots', () => {
   ]
   for (const [p, want] of cases) test(`${p} → ${want ? '허용' : '차단'}`, () => assert.equal(googleAllows(p), want))
   test('sitemap 선언', () => assert.equal(r.sitemap, 'https://youtil.kr/sitemap.xml'))
+
+  // 규칙 줄은 예전 app/robots.ts를 Next가 그리던 글자 그대로 + 맨 끝에 다음 웹마스터도구 확인 줄(지워지면 인증이 풀린다)
+  test('/robots.txt 본문 전체', async () => {
+    const res = robotsGET()
+    assert.match(res.headers.get('content-type') ?? '', /^text\/plain/)
+    assert.equal(await res.text(), [
+      'User-Agent: *', 'Allow: /', 'Allow: /api/time', 'Allow: /api/produce-price', 'Disallow: /api/', '',
+      'Host: https://youtil.kr', 'Sitemap: https://youtil.kr/sitemap.xml', '',
+      DAUM_WEBMASTER_VERIFICATION, '',
+    ].join('\n'))
+  })
+  test('다음 웹마스터도구 확인 줄 형식', () =>
+    assert.match(DAUM_WEBMASTER_VERIFICATION, /^#DaumWebMasterTool:[0-9a-f]{64}:[A-Za-z0-9+/]+={0,2}$/))
 })
