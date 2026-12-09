@@ -7,7 +7,7 @@ import RollingNumber from '@/components/RollingNumber'
 import { useUrlParams, numParam, oneOf } from '@/components/useUrlParams'
 import {
   BANDS, NHIS_2024, calcWeightRank, rankAcrossBands, bandQuantiles, weightPdf, weightQuantile, weightCdf, findBand,
-  weightInputError, WEIGHT_MIN, WEIGHT_MAX, type Sex, type WeightBand,
+  weightInputError, WEIGHT_MIN, WEIGHT_MAX, WEIGHT_DEFAULT_BAND, type Sex, type WeightBand,
 } from './weightRankData'
 import s from './weight-rank.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -72,7 +72,7 @@ function DistCurve({ band, kg }: { band: WeightBand; kg: number }) {
 
 export default function WeightRankClient() {
   const [sex, setSex] = useState<Sex>('M')
-  const [bandId, setBandId] = useState('30-34')
+  const [bandId, setBandId] = useState(WEIGHT_DEFAULT_BAND)
   const [weight, setWeight] = useState('')
 
   // 공유 링크(?g=F&a=25-29)·안내 링크(?w=)로 열면 같은 입력으로 — 마운트 뒤 1회, 허용 값만

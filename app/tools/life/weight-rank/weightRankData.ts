@@ -15,6 +15,7 @@
    - 교차 확인: 국민건강보험공단 건강검진통계 '시도별 연령별 성별 평균 체중 분포 현황: 일반'(DT_35007_N132, 2024) —
      평균만 있고 표준편차가 없어 계산에는 쓰지 않는다.
    ────────────────────────────────────────────────────── */
+import type { QuickAnswerSpec } from '@/lib/quickAnswer'
 
 export type Sex = 'M' | 'F'
 
@@ -62,6 +63,8 @@ export const BANDS: Record<Sex, WeightBand[]> = {
 }
 
 export const BAND_IDS = BANDS.M.map((b) => b.id)
+/** 계산기가 처음 여는 연령대 — 한 줄 답도 같은 구간으로 */
+export const WEIGHT_DEFAULT_BAND = '30-34'
 
 /** 2024 측정 인원(표의 '빈도') — 성인 표는 10세 단위, 노인기 표는 65세 이상 전체 */
 export const MEASURED_2024: Record<Sex, { label: string; n: number }[]> = {
@@ -329,4 +332,22 @@ export function fitReport2017(model: 'lognormal' | 'normal'): FitReport {
   }
   const r2 = (x: number) => Math.round(x * 100) / 100
   return { cells, meanAbsKg: r2(sumKg / cells), midAbsKg: r2(sumMid / nMid), maxAbsKg: r2(maxKg), meanAbsPt: Math.round((sumPt / cells) * 10) / 10 }
+}
+
+/* ─── 한 줄 답(lib/quickAnswer) — 해설 맨 위 상자와 홈 '요즘 많이 찾는 계산기' 한 줄. 숫자는 계산기와 같은 함수로 ─── */
+export function weightRankQuickAnswer(): QuickAnswerSpec {
+  const bm = findBand('M', WEIGHT_DEFAULT_BAND)
+  const bf = findBand('F', WEIGHT_DEFAULT_BAND)
+  const m = bm && calcWeightRank('M', bm.id, String(bm.mean))
+  const f = bf && calcWeightRank('F', bf.id, String(bf.mean))
+  if (!bm || !bf || !m || !f) throw new Error('weightRankQuickAnswer: 연령대 없음')
+  const kg = (n: number) => `${n.toFixed(1)}kg`
+  const mm = `남성 ${kg(bm.mean)}`
+  return {
+    q: '30대 초반 평균 몸무게는? 평균이면 100명 중 몇 번째?',
+    a: `${bm.label} 평균은 ${mm}, 여성 ${kg(bf.mean)}이에요. 평균 몸무게여도 100명을 가벼운 순으로 세우면 남성 ${m.rankFromLight}번째, 여성 ${f.rankFromLight}번째 — 무거운 쪽으로 긴 분포라 가운데 사람(남성 ${kg(m.median)})보다 평균이 조금 무겁습니다.`,
+    em: mm,
+    short: `${bm.label} 남성 평균 ${kg(bm.mean)} → 100명 중 ${m.rankFromLight}번째`,
+    note: '국민체력측정통계 2024 성별·연령대 평균·표준편차로 그린 로그정규분포 추정',
+  }
 }
