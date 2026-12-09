@@ -60,6 +60,7 @@
   "/tools/dev/json": "2026-04-09",
   "/tools/dev/jwt": "2026-06-14",
   "/tools/dev/keyboard-layout": "2026-06-14",
+  "/tools/dev/llm-speed": "2026-12-09",
   "/tools/dev/llm-vram": "2026-07-11",
   "/tools/dev/network-test": "2026-05-18",
   "/tools/dev/number-base": "2026-04-28",

@@ -1663,11 +1663,56 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/dev/llm-speed": {
+  "slug": "/tools/dev/llm-speed",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "llama.cpp 공개 벤치마크(Llama 2 7B Q4_0 생성 속도)로 보정한 메모리 대역폭 모델 · 한전 주택용(저압) 전력량요금( 조정분, 확인)",
+  "sources": [
+   {
+    "label": "llama.cpp — Apple Silicon 벤치마크 (#4167)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/4167"
+   },
+   {
+    "label": "llama.cpp — NVIDIA CUDA 벤치마크 (#15013)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/15013"
+   },
+   {
+    "label": "llama.cpp — Vulkan 벤치마크 (#10879)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/10879"
+   },
+   {
+    "label": "Apple — Mac 모델 비교(메모리 대역폭)",
+    "org": "",
+    "href": "https://www.apple.com/mac/compare/"
+   },
+   {
+    "label": "한국전력 — 주택용 전기요금표",
+    "org": "",
+    "href": "https://home.kepco.co.kr/kepco/front/html/CY/E/E/CYEEHP00101.html"
+   },
+   {
+    "label": "Wikipedia — GeForce 40 series",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/GeForce_40_series"
+   },
+   {
+    "label": "Wikipedia — List of AMD Ryzen processors",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors"
+   }
+  ],
+  "ymyl": false,
+  "hasResult": true
+ },
  "/tools/dev/llm-vram": {
   "slug": "/tools/dev/llm-vram",
   "reviewed": "2026-07",
-  "updated": "2026-09-26",
-  "basis": "llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종)",
+  "updated": "2026-12-09",
+  "basis": "llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종) · 학습 메모리는 Hugging Face Transformers 문서·QLoRA 논문·Korthikanti 외(2022)의 셈(2026년 12월 확인)",
   "sources": [
    {
     "label": "llama.cpp",
@@ -1688,6 +1733,21 @@
     "label": "Apple Metal recommendedMaxWorkingSetSize",
     "org": "",
     "href": "https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize"
+   },
+   {
+    "label": "Hugging Face Transformers — GPU memory usage",
+    "org": "",
+    "href": "https://huggingface.co/docs/transformers/model_memory_anatomy"
+   },
+   {
+    "label": "QLoRA 논문 (arXiv 2305.14314)",
+    "org": "",
+    "href": "https://arxiv.org/abs/2305.14314"
+   },
+   {
+    "label": "Reducing Activation Recomputation (arXiv 2205.05198)",
+    "org": "",
+    "href": "https://arxiv.org/abs/2205.05198"
    }
   ],
   "ymyl": false,
@@ -1831,8 +1891,8 @@
  "/tools/dev/token-counter": {
   "slug": "/tools/dev/token-counter",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외)",
+  "updated": "2026-12-09",
+  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식( 확인)",
   "sources": [
    {
     "label": "Anthropic 가격",
@@ -1848,6 +1908,26 @@
     "label": "Gemini API 가격",
     "org": "",
     "href": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "label": "Claude 문서 — Vision(이미지)",
+    "org": "",
+    "href": "https://platform.claude.com/docs/en/build-with-claude/vision"
+   },
+   {
+    "label": "Claude 문서 — PDF support",
+    "org": "",
+    "href": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+   },
+   {
+    "label": "Gemini API — Image understanding",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/image-understanding"
+   },
+   {
+    "label": "Gemini API — Document processing",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/document-processing"
    }
   ],
   "ymyl": false,
