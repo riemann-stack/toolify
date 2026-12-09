@@ -118,17 +118,16 @@ export const EXAMPLES: Example[] = [
   },
   {
     id: 'openai-chat', category: 'global', name: 'OpenAI Chat Completions',
-    desc: 'POST + Bearer + JSON (GPT-4 호출)',
+    desc: 'POST + Bearer + JSON (GPT-6.2 Sol 호출)',
     command: `curl -X POST "https://api.openai.com/v1/chat/completions" \\
   -H "Authorization: Bearer sk-YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "gpt-4o",
+    "model": "gpt-6.2-sol",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "안녕하세요!"}
-    ],
-    "temperature": 0.7
+    ]
   }'`,
   },
   {

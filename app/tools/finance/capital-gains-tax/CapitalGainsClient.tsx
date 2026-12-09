@@ -571,7 +571,7 @@ export default function CapitalGainsClient() {
 
           {saleDate >= LTSD_REFORM_FROM && result.ltsdTable > 0 && (
             <p className={s.helpText} style={{ color: 'var(--warning)' }}>
-              {fmtKrDate(LTSD_REFORM_FROM)} 이후 양도분부터는 장기보유특별공제가 &lsquo;장기거주 소득공제&rsquo;로 바뀌어(2026년 12월 국회 통과) 공제율이 이 계산(2027년까지의 표)과 다릅니다. 아래 해설의 양도 시기별 공제율 표를 참고하세요.
+              {fmtKrDate(LTSD_REFORM_FROM)}{' '}이후 양도분부터는 장기보유특별공제가 &lsquo;장기거주 소득공제&rsquo;로 바뀌어(2026년 12월 국회 통과) 공제율이 이 계산(2027년까지의 표)과 다릅니다. 아래 해설의 양도 시기별 공제율 표를 참고하세요.
             </p>
           )}
 

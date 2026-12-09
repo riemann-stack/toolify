@@ -57,7 +57,7 @@ export default function EditorialPolicyPage() {
     >
       <h2 id="who">누가 만드나요</h2>
       <p>
-        Youtil의 계산기와 설명은 운영자 <strong>리만</strong> 한 사람이 만들고 고칩니다. 편집팀·외부 필진·감수자는 없습니다.
+        Youtil의 계산기와 설명은 운영자 <strong>리만</strong>{' '}한 사람이 만들고 고칩니다. 편집팀·외부 필진·감수자는 없습니다.
         페이지에 적힌 &lsquo;작성 리만&rsquo;은 이 사실을 그대로 적은 것이며, 있지 않은 자격이나 소속을 내세우지 않습니다.
       </p>
       <OperatorCard sub="필명을 쓰는 1인 운영자 · 기획·개발·자료 확인·문의 응답" link />

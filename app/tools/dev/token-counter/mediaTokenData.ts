@@ -27,7 +27,7 @@
        https://ai.google.dev/gemini-api/docs/image-understanding 'File limit': 한 요청 이미지 3,600개.
        같은 문서의 'Token calculation'(384px 이하 258토큰, 768×768 타일마다 258토큰)은 모델 세대를 적지 않았고,
        media_resolution 문서가 기본값 토큰 수는 'Gemini 4/3과 이전 모델에서 크게 다르다'고 적어 두어 이 도구의
-       Gemini 4 Carbon·3.5 Flash-Lite에는 media_resolution 기본값을 쓴다(가이드 설명에만 타일 값을 인용).
+       Gemini 4 Carbon·4 Hydrogen·3.5 Flash-Lite에는 media_resolution 기본값을 쓴다(가이드 설명에만 타일 값을 인용).
    ▸ OpenAI — https://developers.openai.com/api/docs/guides/images-vision 'Model sizing behavior'·'Calculating costs'의
        표(패치 크기 한도·배율)에 가격표의 GPT-6.2 Astra·GPT-6.2 Sol·GPT-6 Luna가 아직 없다(2026-12-09 확인, 표에는
        gpt-6-astra·gpt-5.6-* 등만 있고 '다른 모델은 한도가 다를 수 있다'고 적음) — 확인되면 MEDIA_MODELS에 더한다.
@@ -159,6 +159,7 @@ const RULES: { id: string; rule: MediaRule }[] = [
   { id: 'claude-haiku-5-5',      rule: 'claude-high' },
   // Gemini 4·3 모델 — media_resolution 기본값(대략값)
   { id: 'gemini-4-carbon',       rule: 'gemini-res' },
+  { id: 'gemini-4-hydrogen',     rule: 'gemini-res' },
   { id: 'gemini-3.5-flash-lite', rule: 'gemini-res' },
 ]
 

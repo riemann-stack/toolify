@@ -211,7 +211,7 @@ export default function CarTaxPage() {
       {/* 1. 자동차 관련 세금 한눈에 */}
       <h2 className="g-h2">자동차 관련 세금 한눈에</h2>
       <p className="g-p">
-        자동차에 붙는 세금은 <strong>구매·보유·운행·양도</strong> 4단계로 나뉩니다. 구매 때는 한 번 내는 취득세와 공채가, 보유하는 동안은 해마다 자동차세가, 운행할 때는 기름값에 섞인 유류세가 나갑니다. 계산기는 이 네 단계를 한 번에 계산해 &lsquo;차를 사서 N년 타면 세금으로 얼마가 나가는지&rsquo;를 보여 줍니다.
+        자동차에 붙는 세금은 <strong>구매·보유·운행·양도</strong>{' '}4단계로 나뉩니다. 구매 때는 한 번 내는 취득세와 공채가, 보유하는 동안은 해마다 자동차세가, 운행할 때는 기름값에 섞인 유류세가 나갑니다. 계산기는 이 네 단계를 한 번에 계산해 &lsquo;차를 사서 N년 타면 세금으로 얼마가 나가는지&rsquo;를 보여 줍니다.
       </p>
       <div style={tableBox}>
         <div className="tableScroll"><table style={{ width: '100%', borderCollapse: 'collapse' }}>

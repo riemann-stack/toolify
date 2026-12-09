@@ -630,7 +630,7 @@ export default function ExposureClient() {
                 이 시간을 넘으면 별이 점이 아니라 짧은 선으로 늘어납니다.
               </p>
               <p className={s.lockHint}>
-                500 룰은 필름 시대 착란원 기준이라 최근 고화소 센서에서는 <strong>대체로 길게 나옵니다</strong> —
+                500 룰은 필름 시대 착란원 기준이라 최근 고화소 센서에서는 <strong>대체로 길게 나옵니다</strong>{' '}—
                 구현사인 PhotoPills도 &ldquo;노출 시간을 너무 크게 준다&rdquo;고 밝힙니다. 확대해서 별이 늘어나 보이면 300 룰(300÷환산 초점거리)이나 NPF 룰을 쓰세요.
                 {crop === 'inch1' && (
                   <><br />이 계열 간이 룰은 <strong>풀프레임·APS-C·M4/3 기준</strong>으로 만들어졌습니다. 1형(1인치) 이하 소형 센서에는 적용 근거가 없습니다.</>

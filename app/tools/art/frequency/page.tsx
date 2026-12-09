@@ -408,7 +408,7 @@ export default function FrequencyPage() {
             </table>
           </div>
           <p className="g-note">
-            * 출처: Teach Me Audio(오디오 교육 사이트). 표준화 기구가 정한 구분이 <strong>아니라</strong> 믹싱 실무의 관행이며,
+            * 출처: Teach Me Audio(오디오 교육 사이트). 표준화 기구가 정한 구분이 <strong>아니라</strong>{' '}믹싱 실무의 관행이며,
             원문도 &lsquo;일곱 대역으로 나눌 수 있다&rsquo;고만 서술합니다. &lsquo;대표 음&rsquo; 열은 각 대역 하한 주파수에 가장 가까운 평균율 음을 이 페이지에서 계산해 덧붙인 값입니다.
           </p>
 

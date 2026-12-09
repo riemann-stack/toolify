@@ -110,7 +110,7 @@ export default function JwtPage() {
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
             디코딩은 이 과정을 거꾸로 하는 것뿐입니다. 아래 표는 예시 header·payload JSON을 실제로 Base64URL 인코딩한 결과로, 두 값을 점으로 이은 뒤 서명을 붙이면 토큰이 됩니다.
-            JSON은 <code style={code}>{'{"'}</code>로 시작하므로 인코딩하면 거의 항상 <code style={code}>eyJ</code>로 시작합니다. 로그나 요청 헤더에서 <code style={code}>eyJ…</code> 문자열이
+            JSON은 <code style={code}>{'{"'}</code>로 시작하므로 인코딩하면 거의 항상 <code style={code}>eyJ</code>로 시작합니다. 로그나 요청 헤더에서 <code style={code}>eyJ…</code>{' '}문자열이
             점 두 개로 나뉘어 있다면 JWT일 가능성이 높습니다. 점이 네 개(다섯 부분)면 payload까지 암호화된 JWE라 내용을 볼 수 없고 이 도구도 &lsquo;부분 5개&rsquo; 오류를 내며,
             eyJ로 시작하지 않으면 대개 서버만 의미를 아는 불투명(opaque) 토큰입니다.
           </p>

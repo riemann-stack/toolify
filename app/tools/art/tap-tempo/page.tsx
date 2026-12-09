@@ -154,7 +154,7 @@ export default function TapTempoPage() {
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
             측정한 BPM으로 딜레이 타임(ms) 값을 설정하려면 위 측정 결과의 &lsquo;이 BPM으로 딜레이 계산 →&rsquo; 버튼을 누르세요 —
-            계산기가 <strong style={{ color: 'var(--text)' }}>[딜레이 계산]</strong> 탭으로 전환되며 측정값이 자동으로 입력됩니다. 장르별 4분음표·점8분음표 딜레이 ms 표는 아래 &lsquo;장르별 딜레이 타임 설정 참고표&rsquo;에 있습니다.
+            계산기가 <strong style={{ color: 'var(--text)' }}>[딜레이 계산]</strong>{' '}탭으로 전환되며 측정값이 자동으로 입력됩니다. 장르별 4분음표·점8분음표 딜레이 ms 표는 아래 &lsquo;장르별 딜레이 타임 설정 참고표&rsquo;에 있습니다.
           </p>
         </div>
 
@@ -278,7 +278,7 @@ export default function TapTempoPage() {
             BPM 딜레이 타임 계산 공식
           </h2>
           <p className="g-p">
-            계산기의 <strong>[딜레이 계산]</strong> 탭은 BPM을 음표별 딜레이 타임(ms)으로 바꿔 줍니다. 딜레이 타임(ms)은 60,000을 BPM으로 나누어 구하며
+            계산기의 <strong>[딜레이 계산]</strong>{' '}탭은 BPM을 음표별 딜레이 타임(ms)으로 바꿔 줍니다. 딜레이 타임(ms)은 60,000을 BPM으로 나누어 구하며
             (위 &lsquo;BPM이란?&rsquo;의 박 간격과 같은 값), 음표의 종류에 따라 추가로 나눕니다. 점음표(dotted)는 ×1.5, 셋잇단음표(triplet)는 ×⅔를 곱합니다.
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid color-mix(in srgb, var(--accent) 20%, transparent)', borderRadius: 'var(--radius-card)', padding: '20px 22px', textAlign: 'center', marginBottom: '12px' }}>

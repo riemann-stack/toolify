@@ -268,7 +268,7 @@ export default function SleepDebtPage() {
             </div>
           </div>
           <p style={note}>
-            위 범위는 <strong style={{ color: 'var(--text)' }}>미국 National Sleep Foundation(NSF) 2015</strong> 권장이며, 미국 CDC는 성인에게 &ldquo;하루 7시간 이상&rdquo;을 권합니다(상한은 따로 제시하지 않음). 본 도구는 본인 목표를 5~10시간 자유 설정 가능하니, 7시간으로도 낮 동안 개운하면 7시간을 목표로 두면 됩니다.
+            위 범위는 <strong style={{ color: 'var(--text)' }}>미국 National Sleep Foundation(NSF) 2015</strong>{' '}권장이며, 미국 CDC는 성인에게 &ldquo;하루 7시간 이상&rdquo;을 권합니다(상한은 따로 제시하지 않음). 본 도구는 본인 목표를 5~10시간 자유 설정 가능하니, 7시간으로도 낮 동안 개운하면 7시간을 목표로 두면 됩니다.
           </p>
         </section>
 

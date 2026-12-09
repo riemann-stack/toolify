@@ -48,12 +48,13 @@ export const KRW_PER_USD = 1380
  *     claude-opus-5-5 $4/$20 · claude-sonnet-5-5 $2/$10 · claude-haiku-5-5 $0.10/$0.50, 캐시 읽기 $0.20 · $0.10 · $0.01.
  *     'Long context pricing': 4.6 이후 모델은 1M 전체가 표준 단가, Claude Haiku 5.5만 프롬프트 100,000토큰 초과 요청에 $0.50/$2.50.
  *     컨텍스트 모두 1M, 출력 최대 128K. Claude Fable 5.2($8/$40)는 뺐다 — 문서가 '대부분의 작업은 Opus 5.5부터'라고 권한다.
- * ▸ Google — https://ai.google.dev/gemini-api/docs/pricing · /models · /choosing-a-model (→ aistudio.google.com/docs/…)
- *     gemini-4-carbon $4/$20(가장 강한 추론 모델, 입력·출력 합산 1,048,576) · gemini-3.5-flash-lite $0.30/$2.50
- *     (가장 빠르고 싼 범용 모델, 입력 1,048,576 + 출력 65,536 따로), 캐시 $0.20 · $0.03. 둘 다 긴 입력 할증 없음.
+ * ▸ Google — https://ai.google.dev/gemini-api/docs/pricing · /models · /choosing-a-model · /latest-model (→ aistudio.google.com/docs/…)
+ *     gemini-4-carbon $4/$20(가장 강한 추론 모델, 입력·출력 합산 1,048,576) · gemini-4-hydrogen $1.50/$7.50
+ *     (latest-model 문서의 'Default general-purpose', 입력·출력 합산 1,048,576 — 모델 페이지 'Context window (unified
+ *     input and output token limit)') · gemini-3.5-flash-lite $0.30/$2.50(가장 빠르고 싼 범용 모델, 입력 1,048,576 +
+ *     출력 65,536 따로), 캐시 $0.20 · $0.075 · $0.03(암시적 캐시만). 셋 다 긴 입력 할증 없음 — 세 회사 모두 고성능·균형·저가 세 줄.
  *     예전 줄의 2.5 Pro·2.5 Flash는 2026-12-01부터 요청이 3.8 Flash·3.5 Flash-Lite로 넘어간다(Gemini deprecations —
- *     2.5 Flash의 공식 후속이 3.5 Flash-Lite, 단가 같음). Gemini 4 Hydrogen($1.50/$7.50, 문서의 '기본 범용')·Neon($3/$15)은
- *     두 줄 틀(최고·저가)을 지키려 뺐다.
+ *     2.5 Flash의 공식 후속이 3.5 Flash-Lite, 단가 같음). Gemini 4 Neon($3/$15)은 세 줄 틀을 지키려 뺐다.
  * 새 모델 출시·가격 변경이 잦으므로 PRICE_CHECKED와 함께 주기적으로 갱신할 것.
  */
 export const MODELS: ModelInfo[] = [
@@ -98,6 +99,11 @@ export const MODELS: ModelInfo[] = [
     id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', vendor: 'google', vendorLabel: 'Google', badge: '고성능',
     contextWindow: 1_048_576, inputPricePerM: 4.00, outputPricePerM: 20.00, cachedInputPricePerM: 0.20,
     efficiency: 'gemini', note: '가장 강한 추론 — 복잡한 코딩·긴 에이전트 작업',
+  },
+  {
+    id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', vendor: 'google', vendorLabel: 'Google', badge: '균형',
+    contextWindow: 1_048_576, inputPricePerM: 1.50, outputPricePerM: 7.50, cachedInputPricePerM: 0.075,
+    efficiency: 'gemini', note: '기본 범용 — 빠른 코딩·에이전트·멀티모달',
   },
   {
     id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', vendor: 'google', vendorLabel: 'Google', badge: '저가',

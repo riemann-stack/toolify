@@ -744,7 +744,7 @@ export default function BuildupClient() {
           ) : routines.length === 0 ? (
             <div className={s.empty}>
               저장된 루틴이 없습니다.<br />
-              <strong>빌드업 설계</strong> 탭에서 결과 하단의 &ldquo; 내 루틴 저장&rdquo; 버튼으로 추가하세요.
+              <strong>빌드업 설계</strong>{' '}탭에서 결과 하단의 &ldquo; 내 루틴 저장&rdquo; 버튼으로 추가하세요.
             </div>
           ) : (
             <>

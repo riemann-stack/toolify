@@ -117,7 +117,7 @@ export default function RecipePage() {
         <section>
           <h2 className="g-h2">레시피 인분 비율 계산 원리</h2>
           <p className="g-p">
-            기본 공식은 <code style={{ color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>변환량 = 기준량 × (목표 인분 ÷ 기준 인분)</code> 하나입니다. 2인분 100g은 4인분 200g, 2인분 1큰술은 6인분 3큰술이 됩니다.
+            기본 공식은 <code style={{ color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>변환량 = 기준량 × (목표 인분 ÷ 기준 인분)</code>{' '}하나입니다. 2인분 100g은 4인분 200g, 2인분 1큰술은 6인분 3큰술이 됩니다.
             계산 결과는 1 미만이면 소수 둘째 자리, 100 미만이면 첫째 자리, 그 이상은 정수로 반올림해 보여 주고, &lsquo;0.5 단위 반올림&rsquo;을 켜면 0.5 단위로 맞춥니다(소량이라 0이 되는 재료는 예외로 원래 자릿수를 유지).
           </p>
           <p className="g-p">

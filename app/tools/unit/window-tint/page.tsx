@@ -142,7 +142,7 @@ export default function WindowTintPage() {
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
               <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 700, marginBottom: '6px' }}>① 필름 자체값으로 표기된 경우</p>
               <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.75 }}>
-                필름만의 투과율입니다. <strong style={{ color: 'var(--text)' }}>원유리 투과율과 곱해야</strong> 실제 차창 값이 나옵니다. 계산기의 &lsquo;필름 자체값&rsquo; 토글.
+                필름만의 투과율입니다. <strong style={{ color: 'var(--text)' }}>원유리 투과율과 곱해야</strong>{' '}실제 차창 값이 나옵니다. 계산기의 &lsquo;필름 자체값&rsquo; 토글.
               </p>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>

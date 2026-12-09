@@ -587,7 +587,7 @@ export default function VentilationClient() {
               })()}
 
               <div className={styles.warnBox}>
-                <strong>{co2.warning}</strong> CO₂ 자체보다 &quot;환기 부족&quot;의 지표로 보는 것이 정확합니다. 의학적 진단·산업안전 도구가 아닙니다.
+                <strong>{co2.warning}</strong>{' '}CO₂ 자체보다 &quot;환기 부족&quot;의 지표로 보는 것이 정확합니다. 의학적 진단·산업안전 도구가 아닙니다.
               </div>
             </>
           )}

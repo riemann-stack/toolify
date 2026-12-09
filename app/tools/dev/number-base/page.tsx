@@ -473,7 +473,7 @@ export default function NumberBasePage() {
             ASCII 표준
           </h2>
           <p className="g-p">
-            ASCII(American Standard Code for Information Interchange)는 1963년 미국 표준으로 처음 제정된 <strong>7비트, 128자</strong> 문자 집합입니다. 1963년판에는 소문자가 없었고, 소문자가 들어간 지금의 배치는 1967년 개정판에서 완성되었습니다(RFC 20이 옮겨 실은 것도 이 개정 배치).
+            ASCII(American Standard Code for Information Interchange)는 1963년 미국 표준으로 처음 제정된 <strong>7비트, 128자</strong>{' '}문자 집합입니다. 1963년판에는 소문자가 없었고, 소문자가 들어간 지금의 배치는 1967년 개정판에서 완성되었습니다(RFC 20이 옮겨 실은 것도 이 개정 배치).
             128~255번을 쓰는 &lsquo;확장 ASCII&rsquo;는 하나의 표준이 아니라 ISO 8859-1(서유럽 라틴 문자), 코드 페이지 437(도스) 등 규격마다 배정이 다릅니다.
             이 도구의 ASCII 표에서 &lsquo;확장 보기&rsquo;로 보이는 128~255는 유니코드 U+0080~U+00FF(= ISO 8859-1 배치)이며, 그중 128~159는 화면에 보이지 않는 C1 제어 문자입니다.
           </p>

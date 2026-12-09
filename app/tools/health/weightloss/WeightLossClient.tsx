@@ -743,7 +743,7 @@ export default function WeightLossClient() {
 
           {/* 탭 설명 — 입력과 결과 사이에서 탭 끝으로(문구 그대로) */}
           <div className={styles.disclaimer}>
-            <strong>목표일 역산</strong> — &lsquo;8주 안에 4kg 빼려면 하루 얼마나 적자가 필요할까?&rsquo; — 목표 날짜를 입력하면 필요 적자와 안전도를 자동 검증합니다.
+            <strong>목표일 역산</strong>{' '}— &lsquo;8주 안에 4kg 빼려면 하루 얼마나 적자가 필요할까?&rsquo; — 목표 날짜를 입력하면 필요 적자와 안전도를 자동 검증합니다.
           </div>
         </>
       )}

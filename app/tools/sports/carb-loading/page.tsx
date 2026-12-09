@@ -172,7 +172,7 @@ export default function CarbLoadingPage() {
           </p>
           <Callout tone="note" title="이 계산기의 값은 표의 어디에 해당하나">
             <p style={{ margin: 0 }}>
-              &lsquo;90분 넘게 걸리는 경기&rsquo;를 골랐을 때 나오는 <strong style={{ color: 'var(--text)' }}>10~12 g/kg</strong>는 표의 카보로딩 행 그대로입니다. 60~90분·60분 이내 경기에 쓰는 8~10·7~8 g/kg는 90분 미만 경기의 <strong style={{ color: 'var(--text)' }}>7~12 g/kg</strong> 범위 안에서 잡은 값으로, 지침상 상한은 12 g/kg입니다. 결과 카드의 &lsquo;대회 아침 체중×1~4g&rsquo;은 경기 전 식사 행(60분 초과 운동, 시작 1~4시간 전)에 해당합니다. 다만 <strong style={{ color: 'var(--text)' }}>경기 중 섭취는 이 계산기가 다루지 않으므로</strong> 위 표의 시간당 g을 따로 챙겨야 합니다 — 상한 90 g/h는 IOC 스포츠영양 합의문(2010)도 &lsquo;약 3시간을 넘는 경기&rsquo;의 목표치로 동일하게 제시하며, 장에서 흡수를 견디도록 훈련 때 미리 연습하라고 못 박습니다.
+              &lsquo;90분 넘게 걸리는 경기&rsquo;를 골랐을 때 나오는 <strong style={{ color: 'var(--text)' }}>10~12 g/kg</strong>는 표의 카보로딩 행 그대로입니다. 60~90분·60분 이내 경기에 쓰는 8~10·7~8 g/kg는 90분 미만 경기의 <strong style={{ color: 'var(--text)' }}>7~12 g/kg</strong> 범위 안에서 잡은 값으로, 지침상 상한은 12 g/kg입니다. 결과 카드의 &lsquo;대회 아침 체중×1~4g&rsquo;은 경기 전 식사 행(60분 초과 운동, 시작 1~4시간 전)에 해당합니다. 다만 <strong style={{ color: 'var(--text)' }}>경기 중 섭취는 이 계산기가 다루지 않으므로</strong>{' '}위 표의 시간당 g을 따로 챙겨야 합니다 — 상한 90 g/h는 IOC 스포츠영양 합의문(2010)도 &lsquo;약 3시간을 넘는 경기&rsquo;의 목표치로 동일하게 제시하며, 장에서 흡수를 견디도록 훈련 때 미리 연습하라고 못 박습니다.
             </p>
           </Callout>
           <p className="g-note">
@@ -226,7 +226,7 @@ export default function CarbLoadingPage() {
             표의 &lsquo;이온 음료&rsquo;는 특정 브랜드 제품이 아니라 성분표에 실린 일반 대표값입니다(100 g당 나트륨 44 mg·칼륨 22 mg). mL 단위로 환산하려면 밀도 보정이 필요하므로 100 g 기준으로 적었고, 국내 시판 제품의 실제 값은 제품 라벨을 확인하세요. 성분표는 개정판마다 값이 조금씩 달라지므로 위 수치는 <strong style={{ color: 'var(--text)' }}>현행 DB 10.4(2026)</strong> 기준임을 함께 봐 주세요.
           </p>
           <p className="g-note">
-            위 계산기 결과의 <strong style={{ color: 'var(--text)' }}>&lsquo;음식으로 환산하면&rsquo;</strong> 목록도 이 표와 같은 성분표 값에서 산출합니다(밥 1공기는 31.71 g/100 g × 210 g ≒ 67 g, 식빵 1장은 49.61 × 0.35 ≒ 17 g). 계산기 목록은 &lsquo;하루 목표를 한 가지 음식으로만 채우면 몇 인분인가&rsquo;를 가늠하는 용도이므로 소수 첫째 자리까지만 표시합니다. 에너지젤은 제조사 공식 표기가 Maurten 25 g · SiS 22 g · GU 21~23 g으로 달라 대표값 25 g을 씁니다.
+            위 계산기 결과의 <strong style={{ color: 'var(--text)' }}>&lsquo;음식으로 환산하면&rsquo;</strong>{' '}목록도 이 표와 같은 성분표 값에서 산출합니다(밥 1공기는 31.71 g/100 g × 210 g ≒ 67 g, 식빵 1장은 49.61 × 0.35 ≒ 17 g). 계산기 목록은 &lsquo;하루 목표를 한 가지 음식으로만 채우면 몇 인분인가&rsquo;를 가늠하는 용도이므로 소수 첫째 자리까지만 표시합니다. 에너지젤은 제조사 공식 표기가 Maurten 25 g · SiS 22 g · GU 21~23 g으로 달라 대표값 25 g을 씁니다.
           </p>
           <p className="g-p" style={{ marginTop: 16 }}>
             보건복지부·한국영양학회의 2020 한국인 영양소 섭취기준은 곡류군 1인 1회 분량을 <strong style={{ color: 'var(--text)' }}>밥 210 g</strong>으로 잡습니다. 성분표 값으로 환산하면 밥 한 공기가 탄수화물 약 <strong style={{ color: 'var(--text)' }}>66.6 g</strong>(31.71×2.1로 계산한 값이며 성분표 수록값은 아님). 체중 70 kg이 카보로딩 하한 10 g/kg, 즉 하루 700 g을 흰밥만으로 채우려면 약 10.5공기가 필요하다는 뜻입니다. 그래서 같은 100 g에 흰밥의 약 1.5~1.7배가 들어가는 <strong style={{ color: 'var(--text)' }}>떡</strong>이나 꿀처럼 부피 대비 밀도가 높은 급원을 섞고, 끼니 사이 간식으로 나눠 넣는 것이 실전 요령입니다.

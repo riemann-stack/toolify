@@ -396,7 +396,7 @@ JSON.parse('9007199254740993')
             JSON.stringify가 조용히 바꾸거나 지우는 값
           </h2>
           <p className="g-p">
-            JSON을 <em>만드는</em> 쪽에서도 데이터가 소리 없이 달라집니다. JavaScript 값 중 JSON에 대응하는 타입이 없는 것은 JSON.stringify가 빼 버리거나
+            JSON을 <em>만드는</em>{' '}쪽에서도 데이터가 소리 없이 달라집니다. JavaScript 값 중 JSON에 대응하는 타입이 없는 것은 JSON.stringify가 빼 버리거나
             다른 값으로 바꾸기 때문입니다. &apos;보낸 필드가 서버에 없다&apos;, &apos;숫자가 null로 왔다&apos; 같은 증상은 대개 여기서 시작합니다.
             &apos;결과&apos; 열은 이 페이지를 빌드할 때 실제로 실행한 출력입니다.
           </p>
