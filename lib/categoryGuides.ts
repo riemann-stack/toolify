@@ -385,7 +385,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '세금', blurb: '신고 전에 미리 가늠하는 세금 — 연말정산, 종합소득세, 부가세, 양도·보유·상속세', hrefs: t('finance', 'year-end-tax', 'freelance-tax', 'vat', 'capital-gains-tax', 'property-holding-tax', 'inheritance', 'car-tax') },
       { name: '대출·부동산', blurb: '빌리고 사는 결정 — 대출 한도와 상환액, 취득세·중개보수, 전월세 비교, 청약, 경매', hrefs: t('finance', 'loan', 'dsr', 'acquisition-tax', 'brokerage-fee', 'rent-jeonse', 'housing-score', 'real-estate', 'auction') },
       { name: '투자·저축', blurb: '돈을 불리는 계산 — 예·적금 이자, 복리, 배당, 주식, 공모주, 금', hrefs: t('finance', 'deposit-interest', 'compound', 'savings', 'dividend', 'stock', 'ipo-deposit', 'installment', 'gold-converter', 'wealth-rank', 'historical-money') },
-      { name: '자동차·가게', blurb: '생활 속 사업·유지비 — 자동차 1년 비용, 음식점 원가율', hrefs: t('finance', 'car-cost', 'cost-rate') },
+      { name: '자동차·가게', blurb: '생활 속 사업·유지비 — 자동차 1년 비용, 교통 과태료·범칙금·벌점, 음식점 원가율, 상가 임대료 인상 상한', hrefs: t('finance', 'car-cost', 'traffic-fine', 'cost-rate', 'commercial-lease') },
     ],
     picks: t('finance', 'salary', 'loan', 'severance'),
     situations: [
@@ -401,10 +401,10 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
     guideTitle: '건강 계산기, 이렇게 쓰세요',
     groups: [
       { name: '체중·영양', blurb: '체형 점검과 식단 계획 — 비만도, 기초대사량, 감량 기간, 영양제', hrefs: t('health', 'bmi', 'bmr', 'weightloss', 'supplement') },
-      { name: '혈당·검진', blurb: '검진 결과지를 읽을 때 — 당화혈색소, 식품 당부하', hrefs: t('health', 'hba1c', 'glycemic-load') },
+      { name: '혈당·검진', blurb: '검진을 챙기고 결과지를 읽을 때 — 건강검진·암검진 대상, 당화혈색소, 식품 당부하', hrefs: t('health', 'health-checkup', 'hba1c', 'glycemic-load') },
       { name: '여성·임신·자녀', blurb: '주기와 임신, 아이 성장 — 배란일, 임신 주수, 예상 키', hrefs: t('health', 'cycle', 'pregnancy', 'child-height') },
       { name: '생활 건강', blurb: '매일의 컨디션 — 알코올 분해, 카페인, 수면 부채, 자외선, 폭염 수분', hrefs: t('health', 'blood-alcohol', 'caffeine', 'sleep-debt', 'uv-protection', 'heat-hydration') },
-      { name: '반려동물', blurb: '강아지·고양이 나이와 사료량', hrefs: t('health', 'pet') },
+      { name: '반려동물', blurb: '강아지·고양이 나이와 사료량, 예방접종 일정, 먹으면 위험한 음식', hrefs: t('health', 'pet', 'pet-vaccine', 'dog-toxic-food') },
     ],
     picks: t('health', 'bmi', 'bmr', 'pregnancy'),
     situations: [
@@ -423,7 +423,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '베이킹', blurb: '빵과 과자 — 베이커 퍼센트, 제빵 일정, 사워도우, 팬 호수', hrefs: t('cooking', 'baker-percent', 'baking-schedule', 'baking-recipe', 'sourdough') },
       { name: '커피·차', blurb: '추출 비율·온도·시간', hrefs: t('cooking', 'brew', 'tea') },
       { name: '보관·제철·명절', blurb: '식재료 보관 기한, 과일청, 김장, 차례상, 견과류', hrefs: t('cooking', 'food-storage', 'fruit-syrup', 'kimjang', 'holiday-table', 'nuts') },
-      { name: '이유식', blurb: '배죽 물양과 한 끼 양', hrefs: t('cooking', 'baby-porridge') },
+      { name: '이유식·수유', blurb: '배죽 물양과 한 끼 양, 분유 하루 수유량', hrefs: t('cooking', 'baby-porridge', 'formula-feeding') },
     ],
     picks: t('cooking', 'recipe', 'baker-percent', 'microwave'),
     situations: [
@@ -563,14 +563,14 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '데이터 포맷·인코딩', blurb: 'JSON·YAML, Base64, URL 인코딩, 진법, CSS 단위', hrefs: t('dev', 'json', 'base64', 'url-encode', 'number-base', 'css-converter') },
       { name: '텍스트·보안', blurb: '정규식, 해시, JWT, 한영타 복원', hrefs: t('dev', 'regex', 'hash', 'jwt', 'keyboard-layout') },
       { name: '웹·API', blurb: 'cURL 변환, HTTP 상태 코드, 크론, OG 미리보기, 회선 진단', hrefs: t('dev', 'curl', 'http-status', 'cron', 'og-preview', 'network-test') },
-      { name: 'AI·LLM', blurb: 'LLM 토큰·API 비용, 로컬 실행 VRAM', hrefs: t('dev', 'token-counter', 'llm-vram') },
+      { name: 'AI·LLM', blurb: 'LLM 토큰·API 비용, 로컬 실행 VRAM·학습 메모리, 생성 속도·전기요금', hrefs: t('dev', 'token-counter', 'llm-vram', 'llm-speed') },
     ],
     picks: t('dev', 'json', 'regex', 'base64'),
     situations: [
       { when: 'API 디버깅', first: t('dev', 'curl'), next: t('dev', 'http-status', 'json') },
       { when: '인증 토큰 확인', first: t('dev', 'jwt'), next: t('dev', 'base64') },
       { when: '배치 작업 예약', first: t('dev', 'cron') },
-      { when: 'LLM 비용·사양 검토', first: t('dev', 'token-counter'), next: t('dev', 'llm-vram') },
+      { when: 'LLM 비용·사양 검토', first: t('dev', 'token-counter'), next: t('dev', 'llm-vram', 'llm-speed') },
       { when: '공유 카드 점검', first: t('dev', 'og-preview') },
     ],
   },

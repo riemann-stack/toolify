@@ -1,0 +1,91 @@
+/* 분유 수유량 계산기 — 입력 카드 한 장 + 결과 띠(영수증 + 이 시기 수유). 색은 토큰만, 글자 13px 이상 */
+
+/* ── 입력 ─────────────────────────────────────────── */
+.card { margin-top: 4px; }
+.field + .field { margin-top: 22px; }
+
+/* 월령: 라벨과 넣는 방식(생일·개월·주)을 한 줄에 — 좁으면 아래로 */
+.ageHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+.ageHead :global(.ui-label) { margin-bottom: 0; }
+.seg { flex: 0 1 216px; min-width: 0; }
+.seg > button { height: 36px; font-size: 14px; }
+
+/* 하루 수유 횟수 — − 6번 + */
+.stepper {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: stretch;
+  height: 56px; border-radius: var(--radius-m); background: var(--bg2); border: 1px solid var(--field-line);
+  overflow: hidden; transition: border-color .15s, box-shadow .15s;
+}
+.stepper:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--focus-ring); }
+.stepBtn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 0;
+  border: 0; background: var(--bg3); color: var(--text); cursor: pointer;
+  transition: background .15s, scale var(--motion-press) var(--motion-ease-out);
+}
+@media (hover: hover) { .stepBtn:hover:not(:disabled) { background: var(--border); } }
+.stepBtn:disabled { color: var(--muted); cursor: not-allowed; }
+.stepBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.stepMid { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.stepInput {
+  width: 3ch; min-width: 0; border: 0; outline: none; background: transparent; text-align: right;
+  font-family: var(--font-num); font-size: 24px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums;
+}
+.stepInput:focus-visible { outline: none !important; }
+/* ≤640: globals.css의 iOS 확대 방지 규칙(input:not(…)×3, 특이도 0,3,1)이 24px를 16px로 누르지 않게 같은 사슬을 붙인다(ui.css .ui-input과 같은 방법) */
+@media (max-width: 640px) {
+  .stepInput:not([type='checkbox']):not([type='radio']):not([type='range']) { font-size: 24px; }
+}
+.stepUnit { font-size: 16px; font-weight: 600; color: var(--muted-strong); }
+
+/* 도움말 안의 '기본 n번으로' — 글자 버튼 */
+.linkBtn {
+  min-height: 0; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* 분유통 표기(접힘) */
+.opts { margin-top: 22px; }
+.optLabel { margin-top: 16px; }
+.pre { font-size: 16px; font-weight: 600; color: var(--muted-strong); white-space: nowrap; }
+
+/* ── 결과 영수증 ───────────────────────────────────── */
+.receipt { padding: 22px 20px 34px; text-align: center; }
+.rLabel { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--muted-strong); line-height: 1.5; }
+.hero {
+  margin: 0; font-family: var(--font-num); font-size: clamp(44px, 11vw, 72px); font-weight: 500;
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--accent-ink);
+}
+.heroUnit { font-family: var(--font-sans); font-size: 0.36em; font-weight: 700; color: var(--muted); margin-left: 0.12em; }
+.heroSub { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted-strong); }
+.heroSub strong { color: var(--text); font-weight: 700; }
+
+.rows { margin: 18px 0 0; padding: 0; text-align: left; border-top: 1px dashed var(--border-hover); }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--divider);
+}
+.row dt { font-size: 14px; color: var(--muted-strong); }
+.row dd { margin: 0; text-align: right; font-size: 15px; color: var(--text); min-width: 0; }
+.row dd b { font-family: var(--font-num); font-weight: 500; font-variant-numeric: tabular-nums; }
+.row dd b.scoopVal { font-family: var(--font-sans); font-weight: 600; } /* 한글이 섞인 줄은 본문 글꼴(고정폭 칸 띄움 없이) */
+.rowSub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 400px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row dd { text-align: left; }
+}
+
+.flags { margin: 14px 0 0; padding: 12px 14px 12px 32px; border-radius: var(--radius-s); background: var(--warning-soft); text-align: left; }
+.flags li { font-size: 14px; line-height: 1.6; color: var(--warning); }
+.flags li + li { margin-top: 4px; }
+.note { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); text-align: left; }
+.empty { margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+
+/* ── 이 시기 수유 ───────────────────────────────────── */
+.guideCard { margin-top: 12px; padding: 18px 20px; border-radius: var(--radius-m); border: 1px solid var(--border); background: var(--bg2); }
+.guideH { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+.guideH span { color: var(--accent-ink); }
+.rhythm { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--muted-strong); }
+.guideList { margin: 10px 0 0; padding-left: 18px; }
+.guideList li { font-size: 14px; line-height: 1.65; color: var(--text-body); }
+.guideList li + li { margin-top: 6px; }
+@media (max-width: 640px) { .guideCard { padding: 16px; } }

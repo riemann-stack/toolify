@@ -712,6 +712,60 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/cooking/formula-feeding": {
+  "slug": "/tools/cooking/formula-feeding",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "미국소아과학회(AAP) HealthyChildren.org의 분유 수유 안내(몸무게당 하루 양·24시간 최대량·월령별 1회 양과 간격·8~12개월 예시 식단)를 정의값(미국 액량 온스·국제 파운드)으로 mL·kg 환산. 조유·이유식 시작 시기는 질병관리청 국가건강정보포털 「식이영양(영유아)」(2026-07-07 업데이트)과 대조",
+  "sources": [
+   {
+    "label": "AAP HealthyChildren.org — Amount and Schedule of Baby Formula Feedings (2022-05-16)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — How Often and How Much Should Your Baby Eat? (2024-04-02)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/How-Often-and-How-Much-Should-Your-Baby-Eat.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org 증상 안내 — Bottle-Feeding (Formula) Questions",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Bottle-Feeding+%28Formula%29+Questions"
+   },
+   {
+    "label": "AAP HealthyChildren.org — Sample Menu for a Baby 8 to 12 Months Old (2025-06-18)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Sample-One-Day-Menu-for-an-8-to-12-Month-Old.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — How to Safely Prepare Formula with Water (2026-02-25)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/how-to-safely-prepare-formula-with-water.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — Starting Solid Foods (2026-06-23)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+   },
+   {
+    "label": "질병관리청 국가건강정보포털 — 식이영양(영유아)",
+    "org": "",
+    "href": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5212"
+   }
+  ],
+  "verified": {
+   "cases": 18,
+   "scope": "몸무게당 하루 수유량·하루 최대량·월령별 1회 양·온스↔mL 환산",
+   "full": true,
+   "tests": [
+    "tests/golden/formulaFeeding.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": false,
+  "hasResult": true
+ },
  "/tools/cooking/fruit-syrup": {
   "slug": "/tools/cooking/fruit-syrup",
   "reviewed": "2026-07",
@@ -1609,11 +1663,56 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/dev/llm-speed": {
+  "slug": "/tools/dev/llm-speed",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "llama.cpp 공개 벤치마크(Llama 2 7B Q4_0 생성 속도)로 보정한 메모리 대역폭 모델 · 한전 주택용(저압) 전력량요금( 조정분, 확인)",
+  "sources": [
+   {
+    "label": "llama.cpp — Apple Silicon 벤치마크 (#4167)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/4167"
+   },
+   {
+    "label": "llama.cpp — NVIDIA CUDA 벤치마크 (#15013)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/15013"
+   },
+   {
+    "label": "llama.cpp — Vulkan 벤치마크 (#10879)",
+    "org": "",
+    "href": "https://github.com/ggml-org/llama.cpp/discussions/10879"
+   },
+   {
+    "label": "Apple — Mac 모델 비교(메모리 대역폭)",
+    "org": "",
+    "href": "https://www.apple.com/mac/compare/"
+   },
+   {
+    "label": "한국전력 — 주택용 전기요금표",
+    "org": "",
+    "href": "https://home.kepco.co.kr/kepco/front/html/CY/E/E/CYEEHP00101.html"
+   },
+   {
+    "label": "Wikipedia — GeForce 40 series",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/GeForce_40_series"
+   },
+   {
+    "label": "Wikipedia — List of AMD Ryzen processors",
+    "org": "",
+    "href": "https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors"
+   }
+  ],
+  "ymyl": false,
+  "hasResult": true
+ },
  "/tools/dev/llm-vram": {
   "slug": "/tools/dev/llm-vram",
   "reviewed": "2026-07",
-  "updated": "2026-09-26",
-  "basis": "llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종)",
+  "updated": "2026-12-09",
+  "basis": "llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종) · 학습 메모리는 Hugging Face Transformers 문서·QLoRA 논문·Korthikanti 외(2022)의 셈(2026년 12월 확인)",
   "sources": [
    {
     "label": "llama.cpp",
@@ -1634,6 +1733,21 @@
     "label": "Apple Metal recommendedMaxWorkingSetSize",
     "org": "",
     "href": "https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize"
+   },
+   {
+    "label": "Hugging Face Transformers — GPU memory usage",
+    "org": "",
+    "href": "https://huggingface.co/docs/transformers/model_memory_anatomy"
+   },
+   {
+    "label": "QLoRA 논문 (arXiv 2305.14314)",
+    "org": "",
+    "href": "https://arxiv.org/abs/2305.14314"
+   },
+   {
+    "label": "Reducing Activation Recomputation (arXiv 2205.05198)",
+    "org": "",
+    "href": "https://arxiv.org/abs/2205.05198"
    }
   ],
   "ymyl": false,
@@ -1777,8 +1891,8 @@
  "/tools/dev/token-counter": {
   "slug": "/tools/dev/token-counter",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외)",
+  "updated": "2026-12-09",
+  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식( 확인)",
   "sources": [
    {
     "label": "Anthropic 가격",
@@ -1794,6 +1908,26 @@
     "label": "Gemini API 가격",
     "org": "",
     "href": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "label": "Claude 문서 — Vision(이미지)",
+    "org": "",
+    "href": "https://platform.claude.com/docs/en/build-with-claude/vision"
+   },
+   {
+    "label": "Claude 문서 — PDF support",
+    "org": "",
+    "href": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+   },
+   {
+    "label": "Gemini API — Image understanding",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/image-understanding"
+   },
+   {
+    "label": "Gemini API — Document processing",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/document-processing"
    }
   ],
   "ymyl": false,
@@ -2562,6 +2696,115 @@
     "tests/golden/vehicleTax.test.mts"
    ],
    "date": "2026-12-06"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
+ "/tools/finance/commercial-lease": {
+  "slug": "/tools/finance/commercial-lease",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "상가건물 임대차보호법(, 시행) 제2조·제10조·제10조의2·제11조·제12조·제14조, 같은 법 시행령(, 시행) 제2조·제4조·제5조·제6조·제7조, 수도권정비계획법 시행령 별표 1 기준",
+  "sources": [
+   {
+    "label": "상가건물 임대차보호법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 상가건물 임대차보호법의 적용",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=1&itritmNo=2&itrrlNo=1"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 차임 또는 보증금의 증감청구",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=3&itritmNo=1&itrrlNo=2"
+   },
+   {
+    "label": "상가건물 임대차보호법 제2조(적용범위)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제2조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제10조의2(계약갱신의 특례)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제10조의2"
+   },
+   {
+    "label": "상가건물 임대차보호법 제11조(차임 등의 증감청구권)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제11조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제12조(월 차임 전환 시 산정률의 제한)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제12조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제14조(보증금 중 일정액의 보호)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제14조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제2조(적용범위)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제2조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제4조(차임 등 증액청구의 기준)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제4조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제6조·제7조(우선변제)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제6조"
+   },
+   {
+    "label": "수도권정비계획법 시행령 [별표 1] 과밀억제권역",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/수도권정비계획법시행령"
+   },
+   {
+    "label": "전남광주통합특별시 설치를 위한 특별법 제11조",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/전남광주통합특별시설치를위한특별법/제11조"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 상가건물 임대차",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 보증금의 월세 전환",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=3&itritmNo=1&itrrlNo=3"
+   },
+   {
+    "label": "대법원 2014. 2. 13. 선고 2013다80481 판결",
+    "org": "",
+    "href": "https://www.law.go.kr/판례/(2013다80481)"
+   },
+   {
+    "label": "수원지방법원 2009. 4. 29. 선고 2008나27056 판결",
+    "org": "",
+    "href": "https://www.law.go.kr/판례/(2008나27056)"
+   }
+  ],
+  "verified": {
+   "cases": 47,
+   "scope": "환산보증금 적용범위·증액 5% 상한·최우선변제",
+   "full": true,
+   "tests": [
+    "tests/golden/commercialLease.test.mts"
+   ],
+   "date": "2026-12-09"
   },
   "ymyl": true,
   "hasResult": true
@@ -3469,6 +3712,80 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/finance/traffic-fine": {
+  "slug": "/tools/finance/traffic-fine",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "도로교통법 시행령 별표 6·7(과태료)·별표 8·10(범칙금), 시행규칙 별표 28(벌점·면허 정지·취소)·별표 39(과태료 감경), 도로교통법 제160조·제164조·제165조, 질서위반행위규제법 제16조·제18조·제24조 — 2026년 12월 3일 시행 법령 원문 기준",
+  "sources": [
+   {
+    "label": "도로교통법 시행령 [별표 8] 범칙행위 및 범칙금액(운전자)",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0008&bylBrNo=00"
+   },
+   {
+    "label": "도로교통법 시행령 [별표 6] 과태료의 부과기준",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0006&bylBrNo=00"
+   },
+   {
+    "label": "도로교통법 시행령 [별표 7] 보호구역 과태료 부과기준",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0007&bylBrNo=00"
+   },
+   {
+    "label": "도로교통법 시행령 [별표 10] 보호구역 범칙행위 및 범칙금액",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0010&bylBrNo=00"
+   },
+   {
+    "label": "도로교통법 시행규칙 [별표 28] 운전면허 취소·정지처분 기준",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0028&bylBrNo=00"
+   },
+   {
+    "label": "도로교통법 시행규칙 [별표 39] 과태료의 감경기준",
+    "org": "",
+    "href": "https://www.law.go.kr/lsBylInfoPLinkR.do?bylCls=BE&lsNm=%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0039&bylBrNo=00"
+   },
+   {
+    "label": "국가법령정보센터 — 도로교통법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/도로교통법"
+   },
+   {
+    "label": "국가법령정보센터 — 질서위반행위규제법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/질서위반행위규제법"
+   },
+   {
+    "label": "국가법령정보센터 — 도로교통법 시행령(별표 6~10)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/도로교통법시행령"
+   },
+   {
+    "label": "국가법령정보센터 — 도로교통법 시행규칙(별표 28·39)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/도로교통법시행규칙"
+   },
+   {
+    "label": "경찰청 교통민원24 — 운전면허 벌점 조회",
+    "org": "",
+    "href": "https://www.efine.go.kr"
+   }
+  ],
+  "verified": {
+   "cases": 30,
+   "scope": "범칙금·과태료·벌점과 누산 벌점 정지·취소",
+   "full": true,
+   "tests": [
+    "tests/golden/trafficFines.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/finance/unemployment-benefit": {
   "slug": "/tools/finance/unemployment-benefit",
   "reviewed": "2026-12",
@@ -3837,6 +4154,60 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/health/dog-toxic-food": {
+  "slug": "/tools/health/dog-toxic-food",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "Merck Veterinary Manual(2024~2026 검토판) — 초콜릿 메틸잔틴 ·~· mg/kg, 자일리톨 약 · mg/kg, 포도 kg당 1알, 생양파 ~ g/kg(마늘은 ~배), 마카다미아 ~· g/kg",
+  "sources": [
+   {
+    "label": "Merck Veterinary Manual — 초콜릿 중독",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals"
+   },
+   {
+    "label": "Merck Veterinary Manual — 자일리톨 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 포도·건포도 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 마늘·양파 중독",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals"
+   },
+   {
+    "label": "Merck Veterinary Manual — 마카다미아 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 음식 위험(반려인용)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards"
+   },
+   {
+    "label": "Merck Veterinary Manual — 사람용 보충제 중독(과라나)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-vitamins-minerals-and-dietary-supplements/toxicoses-in-animals-from-human-dietary-and-herbal-supplements"
+   }
+  ],
+  "verified": {
+   "cases": 10,
+   "scope": "몸무게 1kg당 섭취량·Merck 기준 단계·기준량 표",
+   "full": true,
+   "tests": [
+    "tests/dog-toxic-food.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/health/glycemic-load": {
   "slug": "/tools/health/glycemic-load",
   "reviewed": "2026-07",
@@ -3902,6 +4273,95 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/health/health-checkup": {
+  "slug": "/tools/health/health-checkup",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "국민건강보험법 제52조·시행령 제25조, 건강검진 실시기준, 암관리법 시행령 별표1, 암검진 실시기준, 출생연도 짝·홀은 대한민국 정책브리핑 안내",
+  "sources": [
+   {
+    "label": "국가법령정보센터 — 건강검진 실시기준(보건복지부고시)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/건강검진실시기준"
+   },
+   {
+    "label": "국가법령정보센터 — 암검진 실시기준(보건복지부고시)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/암검진실시기준"
+   },
+   {
+    "label": "국가법령정보센터 — 국민건강보험법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/국민건강보험법시행령"
+   },
+   {
+    "label": "국가법령정보센터 — 암관리법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/암관리법시행령"
+   },
+   {
+    "label": "국가암정보센터 — 국가암검진사업",
+    "org": "",
+    "href": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do"
+   },
+   {
+    "label": "국민건강보험공단",
+    "org": "",
+    "href": "https://www.nhis.or.kr"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 건강검진 대상(출생연도 짝·홀)",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148961043"
+   },
+   {
+    "label": "국가법령정보센터 — 국민건강보험법(제52조 건강검진)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/국민건강보험법"
+   },
+   {
+    "label": "국가법령정보센터 — 산업안전보건법 시행규칙(제197조 사무직)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/산업안전보건법시행규칙"
+   },
+   {
+    "label": "찾기쉬운 생활법령정보 — 암검진 받기",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?popMenu=ov&csmSeq=733&ccfNo=2&cciNo=2&cnpClsNo=1"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 국가건강검진 짝수년생 안내(2024)",
+    "org": "",
+    "href": "https://www.korea.kr/multi/visualNewsView.do?newsId=148929241"
+   },
+   {
+    "label": "대한민국 정책브리핑 — C형간염 국가건강검진 도입",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148933042"
+   },
+   {
+    "label": "보건복지부 보도자료 — 국가건강검진 흉부 방사선 검사 대상 조정(2025.12.31)",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737700"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 대장암 내시경 검진 추진(제5차 암관리종합계획)",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148959950"
+   }
+  ],
+  "verified": {
+   "cases": 25,
+   "scope": "일반건강검진(짝·홀 해·비사무직 해마다)·6대 암검진 대상·주기·본인부담",
+   "full": true,
+   "tests": [
+    "tests/golden/healthCheckup.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/health/heat-hydration": {
   "slug": "/tools/health/heat-hydration",
   "reviewed": "2026-07",
@@ -3939,6 +4399,55 @@
     "href": "https://www.moel.go.kr"
    }
   ],
+  "ymyl": true,
+  "hasResult": true
+ },
+ "/tools/health/pet-vaccine": {
+  "slug": "/tools/health/pet-vaccine",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "WSAVA 2024 개·고양이 백신 지침 — 종합백신(코어) ~주 시작·~주 간격·마지막 주 이상·주 추가·3살 뒤 3년 주기 · 광견병은 가축전염병 예방법(제15조·제20조 제4항·제60조)과 시·군·구 접종 명령 고시, 일정은 정책브리핑(2022-03-07) '생후 3개월 이후·1년에 1회'",
+  "sources": [
+   {
+    "label": "WSAVA — 2024 개·고양이 백신 지침(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
+   },
+   {
+    "label": "WSAVA — 개 백신 요약표(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2025/06/Dogs-Vaccination-Table.pdf"
+   },
+   {
+    "label": "WSAVA — 고양이 백신 요약표(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2025/06/Cats-Vaccination-Table.pdf"
+   },
+   {
+    "label": "국가법령정보센터 — 가축전염병 예방법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/가축전염병예방법"
+   },
+   {
+    "label": "정책브리핑 — 반려동물 건강, 이렇게 챙겨요(2022)",
+    "org": "",
+    "href": "https://www.korea.kr/news/cultureColumnView.do?newsId=148899015"
+   },
+   {
+    "label": "WSAVA 2024 백신 지침",
+    "org": "",
+    "href": "https://wsava.org/global-guidelines/vaccination-guidelines/"
+   }
+  ],
+  "verified": {
+   "cases": 12,
+   "scope": "기초 접종 주령·다음 접종일·26주 추가접종·3년 주기 재접종·광견병 날짜",
+   "full": true,
+   "tests": [
+    "tests/pet-vaccine.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
   "ymyl": true,
   "hasResult": true
  },

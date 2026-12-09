@@ -6,27 +6,62 @@ import Faq from '@/components/Faq'
 import Callout from '@/components/Callout'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
-import { MODELS, PRICE_CHECKED, SAMPLES, fmtContext, countTokens, priceFor, estimateEnglishTokens } from './tokenCounterData'
+import { MODELS, PRICE_CHECKED, SAMPLES, KRW_PER_USD, fmtContext, countTokens, priceFor, estimateEnglishTokens } from './tokenCounterData'
+import {
+  MEDIA_MODELS, MEDIA_RULES_CHECKED, MEDIA_DEFAULT, SIZE_PRESETS, CLAUDE_TIERS, CLAUDE_PATCH_PX,
+  CLAUDE_PDF_TEXT_PER_PAGE, CLAUDE_PDF_IMAGE_PER_PAGE_MAX, GEMINI_SMALL_MAX_PX, GEMINI_TILE_PX, GEMINI_TILE_TOKENS,
+  GEMINI25_PDF_PER_PAGE, GEMINI3_MEDIA_RES, GEMINI3_DEFAULT, GEMINI_MAX_PDF_PAGES, CLAUDE_MANY_IMAGES, CLAUDE_MANY_IMAGES_SAFE_PX,
+  claudeImage, geminiImage, estimateMedia, findMediaModel, fmtTok, fmtUsd as fmtMediaUsd, fmtKrw, fmtPx,
+} from './mediaTokenData'
+import DataFigure from '@/components/DataFigure'
 import ToolPage from '@/components/ToolPage'
 
 const fmtPrice = (n: number) => `$${n.toFixed(2)}`
 /* 도구 화면과 같은 규칙의 USD 표기 (작은 금액은 소수 자리를 늘림) */
 const fmtUSD = (n: number) => (n < 0.01 ? `$${n.toFixed(5)}` : n < 1 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`)
-const KRW_RATE = 1380
+/* 원화 환산 고정 환율 — 화면과 같은 값(tokenCounterData) */
+const KRW_RATE = KRW_PER_USD
 
 export const metadata = buildMetadata({
   path: '/tools/dev/token-counter',
   title: 'AI 프롬프트 토큰 카운터 — GPT·Claude·Gemini 토큰 수·API 비용 동시 계산',
   description:
-    '한국어 텍스트의 토큰 수와 컨텍스트 윈도우 사용량을 GPT·Claude·Gemini 대표 8개 모델로 동시 추정. 입력·출력 단가 반영 API 비용 + 한국어 비효율 인사이트.',
+    '한국어 텍스트의 토큰 수와 컨텍스트 윈도우 사용량을 GPT·Claude·Gemini 대표 8개 모델로 동시 추정. 입력·출력 단가 반영 API 비용 + 한국어 비효율 인사이트. 이미지·PDF 토큰은 각 사 공식 계산식으로.',
   keywords: [
     'AI 토큰 카운터', 'GPT 토큰 계산', 'Claude 토큰', 'Gemini 토큰',
     'API 비용 계산기', 'OpenAI 가격', 'Anthropic 가격', 'Google AI 가격',
     '컨텍스트 윈도우', 'tokenizer', 'tiktoken', 'o200k_base',
     '한국어 토큰 효율', '프롬프트 비용', 'LLM 비용 추정',
     'GPT-4o 가격', 'Claude Opus', 'Claude Sonnet', 'Gemini 2.5 Pro',
+    '이미지 토큰 계산', 'PDF 토큰', '비전 토큰',
   ],
 })
+
+/* ── 이미지·PDF 가이드 표 — 도구 '이미지·PDF' 탭과 같은 mediaTokenData 함수로 빌드 시 계산 ── */
+/* 크기는 모두 Claude vision 문서의 예시(A4 스캔은 vision-coordinates 문서의 예) */
+const IMG_ROWS = [
+  { note: '아이콘', w: 200, h: 200 },
+  { note: '1MP', w: 1000, h: 1000 },
+  { note: 'FHD 화면', w: 1920, h: 1080 },
+  { note: '3MP 사진', w: 2000, h: 1500 },
+  { note: '4K', w: 3840, h: 2160 },
+  { note: 'A4 130DPI 스캔', w: 1075, h: 1520 },
+].map((r) => ({ ...r, std: claudeImage(r.w, r.h, 'standard'), hi: claudeImage(r.w, r.h, 'high'), gem: geminiImage(r.w, r.h) }))
+const IMG_4K = IMG_ROWS.find((r) => r.w === 3840)!
+const IMG_3MP = IMG_ROWS.find((r) => r.w === 2000)!
+/* Gemini 4·3 media_resolution 대략값 — 'low 280 · medium 560 …' */
+const G3_IMAGE = GEMINI3_MEDIA_RES.filter((r) => r.image !== null).map((r) => `${r.level} ${fmtTok(r.image!)}`).join(' · ')
+const G3_PDF = GEMINI3_MEDIA_RES.filter((r) => r.pdf !== null).map((r) => `${r.level} ${fmtTok(r.pdf!)}`).join(' · ')
+const FHD = SIZE_PRESETS.find((p) => p.id === 'fhd')!
+const FHD_HI = claudeImage(FHD.w, FHD.h, 'high')
+const FHD_STD = claudeImage(FHD.w, FHD.h, 'standard')
+const FHD_GEM = geminiImage(FHD.w, FHD.h)
+const SONNET = findMediaModel('claude-sonnet-5')
+const FHD_1000 = estimateMedia({ ...MEDIA_DEFAULT, kind: 'image', w: FHD.w, h: FHD.h, images: 1, calls: 1000 }, SONNET)
+const PDF_PAGES = 100
+const PDF_ROWS = MEDIA_MODELS.map((m) => estimateMedia({ ...MEDIA_DEFAULT, kind: 'pdf', pages: PDF_PAGES, calls: 1 }, m))
+const PDF_CLAUDE_MAX = Math.max(...PDF_ROWS.filter((r) => r.upper).map((r) => r.perItem))
+const PDF_OVER = PDF_ROWS.filter((r) => r.warnings.some((w) => w.code === 'context' || w.code === 'too-many-items'))
 
 const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '9px 12px', color: 'var(--text)', fontSize: 13 }
@@ -97,6 +132,10 @@ const FAQ_LD = [
     a: '<strong>1) 모델 선택</strong> — 분류·요약·추출은 저가 모델(mini·Haiku·Flash), 복잡한 추론만 상위 모델로 나눕니다. <strong>2) 출력 제한</strong> — 출력 단가가 입력보다 몇 배 비싸므로 <code>max_tokens</code>와 길이 지시가 효과적입니다. <strong>3) 프롬프트 캐싱</strong> — 긴 시스템 프롬프트·참고 문서를 앞에 고정합니다. <strong>4) 배치 API</strong> — 즉시 응답이 필요 없는 대량 작업은 OpenAI·Anthropic·Google 모두 배치 처리 시 표준 단가의 절반입니다. <strong>5) 입력 정리</strong> — 반복되는 예시·불필요한 대화 기록을 빼면 매 호출 입력이 줄어듭니다.',
   },
   {
+    q: '스크린샷 한 장은 몇 토큰인가요?',
+    a: `크기와 모델에 따라 다릅니다. ${fmtPx(FHD.w, FHD.h)} 화면 한 장은 Claude Opus 5·Sonnet 5(고해상도 등급)에서 줄이지 않고 <strong>${fmtTok(FHD_HI.tokens)}토큰</strong>, Claude Haiku 4.5(표준 등급)에서는 ${fmtPx(FHD_STD.size[0], FHD_STD.size[1])}로 줄여 <strong>${fmtTok(FHD_STD.tokens)}토큰</strong>, Gemini 2.5에서는 타일 ${FHD_GEM.tiles[0] * FHD_GEM.tiles[1]}개로 약 <strong>${fmtTok(FHD_GEM.tokens)}토큰</strong>입니다. 글과 달리 각 사가 계산식을 공개해 두어 정확히 셀 수 있고, 도구의 &lsquo;이미지·PDF&rsquo; 탭에 크기와 장수를 넣으면 모델별 비용까지 나옵니다. 이미지도 입력 단가로 청구되므로 Claude Sonnet 5에 같은 화면 1,000장을 보내면 약 ${fmtKrw(FHD_1000.costUsd)}(${fmtMediaUsd(FHD_1000.costUsd)})입니다.`,
+  },
+  {
     q: '원화 금액은 어떤 환율로 계산하나요?',
     a: '₩ 환산은 <strong>1 USD = ' + KRW_RATE.toLocaleString('en-US') + '원</strong> 고정값으로 단순 곱합니다. 실제 청구는 결제 시점 환율과 카드사 해외 결제 수수료가 붙어 달라지므로, 예산을 잡을 때는 달러 금액을 기준으로 보고 원화는 대략적인 감으로만 쓰세요.',
   },
@@ -113,11 +152,15 @@ export default function TokenCounterPage() {
       </p>
       <UpdatedMeta
         date={PRICE_CHECKED}
-        basis="각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외)"
+        basis={`각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식(${MEDIA_RULES_CHECKED} 확인)`}
         sources={[
           { label: 'Anthropic 가격', href: 'https://platform.claude.com/docs/en/about-claude/pricing' },
           { label: 'OpenAI 가격', href: 'https://openai.com/api/pricing/' },
           { label: 'Gemini API 가격', href: 'https://ai.google.dev/gemini-api/docs/pricing' },
+          { label: 'Claude 문서 — Vision(이미지)', href: 'https://platform.claude.com/docs/en/build-with-claude/vision' },
+          { label: 'Claude 문서 — PDF support', href: 'https://platform.claude.com/docs/en/build-with-claude/pdf-support' },
+          { label: 'Gemini API — Image understanding', href: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
+          { label: 'Gemini API — Document processing', href: 'https://ai.google.dev/gemini-api/docs/document-processing' },
         ]}
       />
 
@@ -272,6 +315,88 @@ export default function TokenCounterPage() {
         필요한 부분만 골라 넣는 편이 비용과 답의 정확도 모두에 유리합니다.
       </Callout>
 
+      {/* 6. 이미지·PDF 토큰 (2026-12-09, 도구 '이미지·PDF' 탭) */}
+      <h2 className="g-h2">이미지·PDF는 몇 토큰일까 — 각 사 공식 계산식</h2>
+      <p className="g-p">
+        글은 토크나이저를 돌려 봐야 알지만, 이미지·PDF는 Anthropic과 Google이 계산식을 문서로 공개해 두어 크기와 쪽수만으로 셀 수 있습니다.
+        Claude는 이미지를 {CLAUDE_PATCH_PX}×{CLAUDE_PATCH_PX}픽셀 칸(패치)으로 나눠 칸 하나를 1토큰으로 셉니다(⌈가로÷{CLAUDE_PATCH_PX}⌉ × ⌈세로÷{CLAUDE_PATCH_PX}⌉).
+        모델 등급마다 한도가 있어 고해상도 등급(Claude 4.7 이후 모델 — 이 표의 Opus 5·Sonnet 5)은 긴 변 {CLAUDE_TIERS.high.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.high.maxTokens.toLocaleString('en-US')}토큰,
+        표준 등급(그 밖의 모델 — Haiku 4.5)은 {CLAUDE_TIERS.standard.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.standard.maxTokens.toLocaleString('en-US')}토큰을 넘으면 비율을 지키며 줄인 뒤 셉니다.
+        Gemini 2.5는 두 변이 모두 {GEMINI_SMALL_MAX_PX}px 이하인 이미지를 {GEMINI_TILE_TOKENS}토큰으로, 그보다 크면 {GEMINI_TILE_PX}×{GEMINI_TILE_PX} 타일마다 {GEMINI_TILE_TOKENS}토큰으로 셉니다.
+        타일 수는 짧은 변을 1.5로 나눈 길이를 단위로 각 변을 잘라 세는데, 문서 스스로 &lsquo;대략식&rsquo;이라고 밝혀 둔 값입니다.
+      </p>
+      <DataFigure
+        n={1}
+        title="이미지 1장의 토큰 — 크기·모델 등급별"
+        unit="단위: 토큰"
+        source={<>자료: Claude 문서 Vision &lsquo;Resolution and token cost&rsquo;·Vision coordinates의 참조 구현(resized_size), Gemini API Image understanding &lsquo;Token calculation&rsquo; — {MEDIA_RULES_CHECKED} 확인, Youtil 계산. 괄호는 줄인 뒤 크기. Vision 문서의 표는 2000×1500을 표준 등급에서 1269×952로 적었지만 참조 구현으로 계산하면 {fmtPx(IMG_3MP.std.size[0], IMG_3MP.std.size[1])}이고, 토큰 수({fmtTok(IMG_3MP.std.tokens)})는 같습니다.</>}
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">이미지 크기</th>
+              <th scope="col" className="r">Claude 표준 등급<br />(Haiku 4.5)</th>
+              <th scope="col" className="r">Claude 고해상도<br />(Opus 5·Sonnet 5)</th>
+              <th scope="col" className="r">Gemini 2.5<br />(대략식)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {IMG_ROWS.map((r) => (
+              <tr key={r.note}>
+                <th scope="row">{fmtPx(r.w, r.h)}<small>{r.note}</small></th>
+                <td className="r">{fmtTok(r.std.tokens)}{r.std.resized && <small>({fmtPx(r.std.size[0], r.std.size[1])})</small>}</td>
+                <td className="r">{fmtTok(r.hi.tokens)}{r.hi.resized && <small>({fmtPx(r.hi.size[0], r.hi.size[1])})</small>}</td>
+                <td className="r">{fmtTok(r.gem.tokens)}<small>(타일 {r.gem.tiles[0] * r.gem.tiles[1]}개)</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </DataFigure>
+      <p className="g-p">
+        고해상도 등급은 같은 사진을 더 크게 보는 대신 토큰을 더 씁니다. {fmtPx(FHD.w, FHD.h)} 화면 한 장이 Haiku 4.5에서는 {fmtTok(FHD_STD.tokens)}토큰이지만
+        Sonnet 5에서는 줄이지 않고 {fmtTok(FHD_HI.tokens)}토큰이고, 4K 사진은 {fmtPx(IMG_4K.hi.size[0], IMG_4K.hi.size[1])}로 줄여도 {fmtTok(IMG_4K.hi.tokens)}토큰입니다.
+        잔글씨를 읽힐 일이 없으면 미리 줄여 보내는 편이 싸고 빠릅니다. 한 요청에 이미지를 {CLAUDE_MANY_IMAGES}장 넘게 담으면 장당 크기 한도가 더 엄격해져, 문서는 각 변을 {CLAUDE_MANY_IMAGES_SAFE_PX.toLocaleString('en-US')}px 이하로 줄이라고 권합니다.
+      </p>
+      <p className="g-p">
+        PDF는 다르게 셉니다. Claude는 쪽마다 쪽 이미지(어느 모델이든 표준 등급 한도 안 — 최대 {fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)}토큰)와 뽑아낸 글(보통 {fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.min)}~{fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.max)}토큰)을 함께 읽어,
+        쪽당 많게는 {fmtTok(PDF_CLAUDE_MAX)}토큰 안팎이 듭니다. Gemini 2.5는 쪽당 {GEMINI25_PDF_PER_PAGE}토큰으로 고정이고 PDF 안의 글은 추가 토큰 없이 함께 읽습니다(PDF 한 파일 {GEMINI_MAX_PDF_PAGES.toLocaleString('en-US')}쪽까지).
+        Gemini 3·4는 media_resolution 설정으로 정하는데, 문서의 대략값은 이미지 {G3_IMAGE}(기본 {fmtTok(GEMINI3_DEFAULT.image)}),
+        PDF 쪽당 {G3_PDF} + 내장 텍스트(기본 {fmtTok(GEMINI3_DEFAULT.pdf)})입니다 — 이 도구의 가격표에 없는 모델이라 계산기에는 넣지 않았습니다.
+      </p>
+      <DataFigure
+        n={2}
+        title={`PDF ${PDF_PAGES}쪽을 한 번 넣으면`}
+        unit="입력만(질문 글·답변 제외)"
+        source={<>자료: Claude 문서 PDF support &lsquo;Estimate your costs&rsquo;, Gemini API Document processing &lsquo;Tokens and billing&rsquo; — {MEDIA_RULES_CHECKED} 확인. 단가는 {PRICE_CHECKED} 점검 표준 단가, 원화는 1달러 {KRW_RATE.toLocaleString('en-US')}원. Claude는 쪽당 글 토큰 범위의 위쪽 끝으로 넉넉히 잡은 값 — Youtil 계산</>}
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">모델</th>
+              <th scope="col" className="r">쪽당 토큰</th>
+              <th scope="col" className="r">{PDF_PAGES}쪽 토큰</th>
+              <th scope="col" className="r">입력 비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PDF_ROWS.map((r) => (
+              <tr key={r.model.id}>
+                <th scope="row">{r.model.info.name}</th>
+                <td className="r">{r.upper ? `최대 ${fmtTok(r.perItem)}` : fmtTok(r.perItem)}</td>
+                <td className="r">{fmtTok(r.total)}</td>
+                <td className="r">{fmtKrw(r.costUsd)}<br /><small>({fmtMediaUsd(r.costUsd)})</small></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </DataFigure>
+      <p className="g-p">
+        같은 {PDF_PAGES}쪽이라도 Claude는 쪽마다 글과 그림을 모두 토큰으로 세어 Gemini 2.5보다 훨씬 많이 나옵니다.
+        {PDF_OVER.length > 0 && <> {PDF_OVER.map((r) => r.model.info.name).join('·')}는 {PDF_PAGES}쪽을 넉넉히 잡으면 컨텍스트 한도({fmtContext(PDF_OVER[0].model.info.contextWindow)})를 넘을 수 있어 나눠 보내야 합니다.</>}
+        {' '}실제 쪽당 글 양은 문서마다 달라 Claude 값은 위쪽 끝으로 잡은 예산이고, 청구 전에 정확히 보려면 Anthropic의 토큰 세기(<code>count_tokens</code>) API나 Gemini의 <code>countTokens</code>로 확인하세요.
+        OpenAI 모델의 이미지 토큰 규칙은 공식 문서를 확인하지 못해 이 표와 계산기에서 뺐습니다.
+      </p>
+
       {/* FAQ */}
       <Faq items={FAQ_LD} />
 
@@ -285,6 +410,7 @@ export default function TokenCounterPage() {
           { href: '/tools/dev/http-status',   name: 'HTTP 상태 코드 검색기',   desc: '400·429 같은 API 오류 해석' },
           { href: '/tools/art/charcount',     name: '글자 수 세기',          desc: '바이트·공백 제외 카운트' },
           { href: '/tools/dev/llm-vram',      name: '로컬 LLM VRAM 계산기',   desc: '내 GPU에 모델이 돌아갈까' },
+          { href: '/tools/dev/llm-speed',     name: '로컬 LLM 속도·전기요금 계산기', desc: '초당 토큰·하루 전기요금' },
         ].map((tool, i) => (
           <Link key={i} href={tool.href} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 14px', textDecoration: 'none', display: 'grid', gridTemplateColumns: '1fr', gap: '10px', alignItems: 'center', color: 'inherit' }}>
             <div>

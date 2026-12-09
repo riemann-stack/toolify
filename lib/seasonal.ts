@@ -65,6 +65,7 @@ export const SEASONAL: Record<number, SeasonalPick[]> = {
     { href: '/tools/cooking/kimjang', hook: '김장 배추·양념 양 계산' },
     { href: '/tools/finance/year-end-tax', hook: '연말정산 미리 보기' },
     { href: '/tools/date/dday', hook: '수능·연말 D-Day 세기' },
+    { href: '/tools/health/health-checkup', hook: '올해 건강검진, 연말 전에 받았나요?' },
   ],
   12: [
     { href: '/tools/finance/year-end-tax', hook: '13월의 월급 미리 보기' },

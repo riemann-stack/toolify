@@ -240,6 +240,38 @@ export const CASES: SearchCase[] = [
   { q: '가계도', top1: ['/tools/life/family-tree'] },
   { q: '가계도 그리기', top1: ['/tools/life/family-tree'] },
   { q: '족보 만들기', top1: ['/tools/life/family-tree'] },
+  // 분유 수유량 계산기(2026-12-09)
+  { q: '분유량', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '신생아 분유', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '수유량 계산', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '수유텀', top1: ['/tools/cooking/formula-feeding'] },
+  // 교통 과태료·범칙금·벌점(2026-12-09) — 단속 종류·위반 이름·보호구역 질의, 자동차세는 그대로
+  { q: '과태료', top1: [F + 'traffic-fine'] },
+  { q: '과속 범칙금', top1: [F + 'traffic-fine'] },
+  { q: '스쿨존 과태료', top1: [F + 'traffic-fine'] },
+  { q: '벌점', top1: [F + 'traffic-fine'] },
+  // 반려동물 예방접종·위험 음식(2026-12-09)
+  { q: '강아지 예방접종', top1: ['/tools/health/pet-vaccine'] },
+  { q: '고양이 백신', top1: ['/tools/health/pet-vaccine'] },
+  { q: '광견병', top1: ['/tools/health/pet-vaccine'] },
+  { q: '강아지 초콜릿', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '자일리톨', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '강아지 포도', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '강아지 나이', top1: ['/tools/health/pet'] },
+  // 상가 환산보증금·임대료 인상 상한(2026-12-09) — 상가 임대차 질의는 전용 계산기로, 주택 전월세·복비 질의는 그대로
+  { q: '환산보증금', top1: [F + 'commercial-lease'] },
+  { q: '상가 임대료 인상', top1: [F + 'commercial-lease'] },
+  { q: '상가임대차보호법', top1: [F + 'commercial-lease'] },
+  // 국가건강검진·암검진 대상(2026-12-09)
+  { q: '건강검진', top1: ['/tools/health/health-checkup'] },
+  { q: '짝수년생 건강검진', top1: ['/tools/health/health-checkup'] },
+  { q: '대장암 검진', top1: ['/tools/health/health-checkup'] },
+  // 로컬 LLM 속도·전기요금(2026-12-09) — 'LLM'만 같은 VRAM 계산기와 갈려야 한다
+  { q: '로컬 LLM 속도', top1: ['/tools/dev/llm-speed'] },
+  { q: '초당 토큰', top1: ['/tools/dev/llm-speed'] },
+  { q: 'GPU 전기요금', top1: ['/tools/dev/llm-speed'] },
+  { q: 'qlora', top1: ['/tools/dev/llm-vram'] },
+  { q: '이미지 토큰', top1: ['/tools/dev/token-counter'] },
 ]
 
 export interface CaseResult {

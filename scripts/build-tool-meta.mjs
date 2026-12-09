@@ -13,7 +13,7 @@
 //   ② git log — updated: 도구의 '내용' 파일을 건드린 마지막 커밋일(%cs). 제목에 [skip-lastmod]가 있거나
 //      .lastmod-ignore에 등록된 커밋은 건너뛴다(scripts/gen-lastmod.mts와 같은 규칙). 커밋 이력이 없으면 비운다.
 //      내용 파일 = page.tsx(가이드·FAQ) + 도구 폴더의 로직·데이터 .ts(*Utils·*Data·*Constants…, .d.ts 제외)
-//               + 그 파일들이 import하는 법정·공식 수치 lib(lib/kr*.ts·running·vinDecoder, lib 안 import 1단계 포함)
+//               + 그 파일들이 import하는 법정·공식 수치 lib(lib/kr*.ts·running·vinDecoder·infantFeeding, lib 안 import 1단계 포함)
 //               + 다른 도구 폴더의 로직 .ts를 상대 경로로 import하면 그 파일.
 //      *Client.tsx(화면)는 넣지 않는다 — UI 수정은 '업데이트'(계산·내용 변경)가 아니다.
 //      ⚠ 리디자인·코드모드처럼 page.tsx를 기계적으로 건드리는 커밋은 제목에 [skip-lastmod]를 넣거나
@@ -61,6 +61,9 @@ const GOLDEN = [
     scope: '중개보수 상한요율·한도액', full: true },
   { slug: '/tools/finance/real-estate', file: 'tests/golden/brokerageFee.test.mts', suite: /./,
     scope: '매매 중개보수', full: false },
+  // 상가 환산보증금·임대료 인상 상한(2026-12-09) — 도구 전용 골든 테스트라 계산 전체(full)
+  { slug: '/tools/finance/commercial-lease', file: 'tests/golden/commercialLease.test.mts', suite: /./,
+    scope: '환산보증금 적용범위·증액 5% 상한·최우선변제', full: true },
   { slug: '/tools/finance/annual-leave', file: 'tests/golden/annualLeave.test.mts', suite: /./,
     scope: '연차 발생·잔여·연차수당', full: true },
   { slug: '/tools/finance/hourly-pay', file: 'tests/golden/hourlyPay.test.mts', suite: /./,
@@ -142,9 +145,24 @@ const GOLDEN = [
   // 군대 전역일 계산기(2026-12) — 전역일(민법 §160 초일 산입·말일 보정)·진급일(최저복무기간 뒤 첫 1일)
   { slug: '/tools/date/military', file: 'tests/golden/military.test.mts', suite: /^(전역일|진급일)/,
     scope: '전역일·진급일', full: true },
+  // 교통 과태료·범칙금·벌점 계산기(2026-12) — 시행령 별표 6·7·8·10 금액, 시행규칙 별표 28 벌점·누산 처분·감경, 별표 39 감경, 납부 단계(법 제164조·제165조·질서법 제24조)
+  { slug: '/tools/finance/traffic-fine', file: 'tests/golden/trafficFines.test.mts', suite: /./,
+    scope: '범칙금·과태료·벌점과 누산 벌점 정지·취소', full: true },
   // 법정 수치가 아닌 판정 로직 — 합성 음(기음·배음·떨림·잡음)으로 분석기와 곡 키 맞춤을 확인(2026-12). 마이크 입력은 시험하지 않는다
   { slug: '/tools/art/vocal-range', file: 'tests/vocal-pitch.test.mts', suite: /./,
     scope: '합성 음 음높이·옥타브 확인·떨림 평균·안정 음 판정·성부 분류·곡 키 맞춤', full: false },
+  // 분유 수유량 계산기(2026-12-09) — AAP 몸무게당 하루 양·24시간 최대량·월령별 1회 양(lib/infantFeeding), 온스↔mL 정의값 환산
+  { slug: '/tools/cooking/formula-feeding', file: 'tests/golden/formulaFeeding.test.mts', suite: /./,
+    scope: '몸무게당 하루 수유량·하루 최대량·월령별 1회 양·온스↔mL 환산', full: true },
+  // 반려동물 예방접종 일정(2026-12-09) — WSAVA 2024 기초 접종 주령·26주 추가·3년 주기·광견병 1년(손으로 센 날짜)
+  { slug: '/tools/health/pet-vaccine', file: 'tests/pet-vaccine.test.mts', suite: /./,
+    scope: '기초 접종 주령·다음 접종일·26주 추가접종·3년 주기 재접종·광견병 날짜', full: true },
+  // 강아지 위험 음식(2026-12-09) — Merck 기준값·몸무게당 섭취량·위험 단계(손계산)
+  { slug: '/tools/health/dog-toxic-food', file: 'tests/dog-toxic-food.test.mts', suite: /./,
+    scope: '몸무게 1kg당 섭취량·Merck 기준 단계·기준량 표', full: true },
+  // 국가건강검진·암검진 대상 계산기(2026-12) — 국민건강보험법 시행령 제25조·건강검진 실시기준·암관리법 시행령 별표1·암검진 실시기준
+  { slug: '/tools/health/health-checkup', file: 'tests/golden/healthCheckup.test.mts', suite: /./,
+    scope: '일반건강검진(짝·홀 해·비사무직 해마다)·6대 암검진 대상·주기·본인부담', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */
@@ -290,7 +308,7 @@ function runTap(file) {
 }
 
 /* ── 도구의 '내용' 파일 (updated 계산 대상) ─────────────────────────────────── */
-const DATA_LIB = /^(kr[A-Z]\w*|running|vinDecoder)$/ // 법정·공식 수치·공식 lib — lib/date·seo·tools 같은 공용 유틸은 제외
+const DATA_LIB = /^(kr[A-Z]\w*|running|vinDecoder|infantFeeding)$/ // 법정·공식 수치·공식 lib — lib/date·seo·tools 같은 공용 유틸은 제외
 const IMPORT_RE = /from\s+['"]([^'"]+)['"]/g
 function contentFiles(dir, files) {
   const own = files.filter(n => /\.m?ts$/.test(n) && !n.endsWith('.d.ts')).map(n => join(dir, n))

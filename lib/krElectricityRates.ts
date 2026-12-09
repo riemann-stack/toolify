@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────────────────
    lib/krElectricityRates.ts
    한전 주택용(저압) 전기요금 + 도구별 전기료 추정 단가 — 단일 소스
-   사용처: life/laundry-dry · interior/dehumidifier · interior/lighting · interior/ac-capacity
+   사용처: life/laundry-dry · interior/dehumidifier · interior/lighting · interior/ac-capacity · dev/llm-speed(기본 단가 = 2단계)
    ──────────────────────────────────────────────────────
 
    [근거]

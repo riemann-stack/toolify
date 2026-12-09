@@ -70,6 +70,10 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/finance/car-cost':     ['차', '차값', '차유지비', '카', '자차', '유류비', '자동차유지', '주유비', '연료비'],
   // 일반 '취득세'·'양도세'는 부동산 도구 몫 — 여기엔 자동차 한정 표현만
   '/tools/finance/car-tax':      ['자동차세', '자동차 취득세', '차량 취득세', '중고차 취득세', '자동차 양도', '유류세', '공채', '환경부담금', '자동차세금', '차량세금'],
+  // 교통 과태료·범칙금·벌점(2026-12-09) — 단속 종류·위반 이름·보호구역·면허 처분으로 찾는 말
+  '/tools/finance/traffic-fine': ['과태료', '범칙금', '벌점', '교통위반', '교통법규위반', '교통범칙금', '딱지', '과속', '속도위반', '과속카메라', '단속카메라',
+                                  '신호위반', '중앙선침범', '꼬리물기', '버스전용차로', '주정차위반', '주차위반', '불법주차', '스쿨존', '어린이보호구역',
+                                  '노인보호구역', '면허정지', '면허취소'],
   '/tools/finance/real-estate':  ['부동산', '갭투자', '월세', '전세', '임대수익', '레버리지', '임대'],
   '/tools/finance/housing-score':['청약', '가점', '특공', '특별공급', '청약통장', '무주택'],
   '/tools/finance/cost-rate':    ['원가', '마진', '음식점', '메뉴가격', '식당', '카페'],
@@ -93,6 +97,8 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/health/supplement':    ['영양제', '비타민', '보충제'],
   '/tools/health/uv-protection': ['자외선', '선크림', 'spf', 'pa'],
   '/tools/health/pet':           ['반려동물', '강아지', '고양이', '펫'],
+  '/tools/health/pet-vaccine':   ['예방접종', '접종', '백신', '종합백신', '광견병', '광견병주사', '강아지예방접종', '고양이예방접종', '강아지백신', '고양이백신', '추가접종', '접종일정', 'dhppl'],
+  '/tools/health/dog-toxic-food': ['초콜릿', '강아지초콜릿', '개초콜릿', '자일리톨', '포도', '건포도', '양파', '마늘', '마카다미아', '강아지음식', '강아지중독', '중독', '위험음식', '강아지커피', '강아지카페인', '테오브로민'],
 
   // 운동
   '/tools/sports/vo2max':        ['vo2max', '최대산소', '유산소', '체력', '쿠퍼', '락포트'],
@@ -167,7 +173,11 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/dev/number-base':      ['진법', '2진법', '16진법', 'hex', 'binary'],
   '/tools/dev/css-converter':    ['css단위', 'px', 'rem', 'em', 'clamp'],
   '/tools/dev/network-test':     ['핑', 'ping', '인터넷속도', '회선', '티켓팅'],
-  '/tools/dev/token-counter':    ['토큰', 'token', 'gpt', 'claude', 'gemini', 'ai비용', 'api비용', 'tokenizer', 'tiktoken', '프롬프트', '컨텍스트'],
+  '/tools/dev/token-counter':    ['토큰', 'token', 'gpt', 'claude', 'gemini', 'ai비용', 'api비용', 'tokenizer', 'tiktoken', '프롬프트', '컨텍스트',
+                                  '이미지토큰', 'pdf토큰', '비전토큰'],   // [이미지·PDF] 탭(?tab=media, 2026-12-09)
+  '/tools/dev/llm-vram':         ['vram', 'gguf', '양자화', 'lora', 'qlora', '파인튜닝', '미세조정'],   // [LoRA·QLoRA 학습] 탭(?tab=train, 2026-12-09)
+  '/tools/dev/llm-speed':        ['llm속도', '토큰속도', '초당토큰', 'tok/s', '생성속도', '추론속도', 'ollama', 'llama.cpp', 'lmstudio',
+                                  '메모리대역폭', '대역폭', 'llm전기요금', 'gpu전기요금'],
   '/tools/dev/og-preview':       ['og', 'opengraph', '오픈그래프', '메타태그', '카카오톡', '카톡', '미리보기', '썸네일', 'twitter card', 'facebook', 'linkedin', 'slack', 'og:image'],
 
   // 교육
@@ -237,6 +247,8 @@ export const TOOL_ALIASES: Record<string, string[]> = {
                                   '증여 취득세', '상속 취득세', '신축 취득세', '원시취득', '오피스텔 취득세', '지방교육세', '농특세', '일시적 2주택'],
   '/tools/finance/brokerage-fee': ['복비', '중개보수', '중개수수료', '부동산 수수료', '부동산 중개수수료', '중개보수 요율', '월세 복비', '전세 복비', '중개비'],
   '/tools/finance/rent-jeonse':  ['전월세', '전세월세', '전세전환', '월세전환'],
+  '/tools/finance/commercial-lease': ['상가', '환산보증금', '상가임대차', '상가임대차보호법', '상가 임대료', '상가 월세', '임대료 인상', '임대료 인상률',
+                                  '상가 보증금', '상가 계약갱신', '상가 최우선변제', '상가 소액임차인', '임대료 증액'],
   '/tools/finance/gold-converter': ['금시세', '돈', '한돈', '금변환', '금값'],
   '/tools/finance/historical-money': ['화폐사', '화폐가치', '환', '구원', '옛날돈', '인플레이션', '구매력', '화폐개혁', '1953', '1962', 'cpi', '소비자물가지수'],
 
@@ -251,6 +263,9 @@ export const TOOL_ALIASES: Record<string, string[]> = {
 
   // 건강
   '/tools/health/child-height': ['예상키', '키계산', '자녀키', '아이키', '유전키', 'mph'],
+  /* 국가건강검진·암검진 대상(2026-12-09) — '건강보험'은 4대보험 계산기 몫이라 넣지 않는다 */
+  '/tools/health/health-checkup': ['건강검진', '국가건강검진', '일반건강검진', '건강검진대상', '검진대상', '국가검진', '암검진', '국가암검진', '6대암검진',
+    '위암검진', '대장암검진', '유방암검진', '자궁경부암검진', '폐암검진', '간암검진', '짝수년생', '홀수년생', '생애전환기', '생애전환기검진'],
 
   // 요리
   '/tools/cooking/sourdough': ['사워도우', '스타터', '르방', '천연발효종', '급이'],
@@ -262,6 +277,7 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/cooking/tea': ['차', '홍차', '녹차', '말차', '우롱차', '냉침'],
   '/tools/cooking/baking-schedule': ['제빵일정', '발효시간', '오토리즈', '빵굽기'],
   '/tools/cooking/fruit-syrup': ['과일청', '매실청', '레몬청', '유자청', '청담그기'],
+  '/tools/cooking/formula-feeding': ['분유', '분유량', '분유양', '수유량', '분유수유량', '신생아분유량', '수유간격', '수유텀', '분유텀', '밤중수유'],
 
   // 생활
   '/tools/life/travel-tip': ['팁', '팁문화', '팁계산', '미국팁'],

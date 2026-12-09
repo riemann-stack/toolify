@@ -50,6 +50,8 @@ export interface ModelSpec {
   /** Gemma 3 계열 sliding window attention */
   swa?: { window: number; pattern: number }
   tag?: string
+  /** MoE(전문가 혼합): 토큰 하나를 만들 때 실제로 읽는 파라미터(B). 없으면 밀집 모델(= paramsB) — 속도 계산기(dev/llm-speed)가 쓴다 */
+  activeParamsB?: number
 }
 
 export const MODELS: ModelSpec[] = [
@@ -67,6 +69,41 @@ export const MODELS: ModelSpec[] = [
   { id: 'exaone35-32b', name: 'EXAONE 3.5 32B', paramsB: 32.0, layers: 64, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: 'LG' },
   { id: 'kanana15-8b', name: 'Kanana 1.5 8B', paramsB: 8.03, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: '카카오' },
 ]
+
+/* MoE(전문가 혼합) — 속도 계산기(dev/llm-speed) 전용 목록. VRAM 계산기 모델 목록(MODELS)은 그대로 둔다.
+   Qwen3-30B-A3B 모델 카드(huggingface.co/Qwen/Qwen3-30B-A3B, 2026-12-09 확인): 'Number of Parameters: 30.5B in total and 3.3B activated',
+   48층 · Q 32 / KV 4 헤드 · 전문가 128개 중 8개 · 컨텍스트 32,768(YaRN 131,072). head_dim 128은 같은 저장소의 config.json */
+export const MOE_MODELS: ModelSpec[] = [
+  { id: 'qwen3-30b-a3b', name: 'Qwen3 30B-A3B', paramsB: 30.5, activeParamsB: 3.3, layers: 48, kvHeads: 4, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: 'MoE' },
+]
+
+/** 학습 메모리(LoRA 파라미터 수·활성값) 계산용 구조 — config.json의 hidden_size · intermediate_size · num_attention_heads · vocab_size */
+export interface ModelArch {
+  hidden: number
+  inter: number
+  heads: number
+  vocab: number
+}
+
+/* 2026-12-09 각 모델 저장소의 config.json에서 확인(Gemma 3는 text_config).
+   접근 제한(gated)인 meta-llama·google 저장소는 같은 가중치를 다시 올린 unsloth 저장소
+   (unsloth/Llama-3.1-8B-Instruct · Llama-3.3-70B-Instruct · gemma-3-12b-it · gemma-3-27b-it)의 config.json.
+   q·o 투영 폭은 heads × headDim(Qwen3 32B 8,192 · Gemma 3 12B 4,096처럼 hidden과 다를 수 있다) */
+export const MODEL_ARCH: Record<string, ModelArch> = {
+  'llama31-8b':     { hidden: 4096, inter: 14336, heads: 32, vocab: 128256 },
+  'llama33-70b':    { hidden: 8192, inter: 28672, heads: 64, vocab: 128256 },
+  'qwen3-8b':       { hidden: 4096, inter: 12288, heads: 32, vocab: 151936 },
+  'qwen3-14b':      { hidden: 5120, inter: 17408, heads: 40, vocab: 151936 },
+  'qwen3-32b':      { hidden: 5120, inter: 25600, heads: 64, vocab: 151936 },
+  'gemma3-12b':     { hidden: 3840, inter: 15360, heads: 16, vocab: 262208 },
+  'gemma3-27b':     { hidden: 5376, inter: 21504, heads: 32, vocab: 262208 },
+  'mistral-small3': { hidden: 5120, inter: 32768, heads: 32, vocab: 131072 },
+  'dsr1-qwen-14b':  { hidden: 5120, inter: 13824, heads: 40, vocab: 152064 },
+  'dsr1-qwen-32b':  { hidden: 5120, inter: 27648, heads: 40, vocab: 152064 },
+  'exaone35-7b':    { hidden: 4096, inter: 14336, heads: 32, vocab: 102400 },
+  'exaone35-32b':   { hidden: 5120, inter: 27392, heads: 40, vocab: 102400 },
+  'kanana15-8b':    { hidden: 4096, inter: 14336, heads: 32, vocab: 128259 },
+}
 
 export const CTX_OPTIONS = [2048, 4096, 8192, 16384, 32768, 65536, 131072]
 

@@ -1,0 +1,100 @@
+/* 반려동물 예방접종 일정 계산기 — 입력 카드 1장 + 결과 띠(영수증) + 상의할 백신 카드. 색은 토큰만, 글자 13px 이상. */
+.wrap { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { min-width: 0; }
+
+/* 이름표 줄 — 왼쪽 이름표, 오른쪽 '생일을 몰라요' */
+.labelRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.labelRow > :global(.ui-label) { margin-bottom: 0; }
+.linkBtn {
+  min-height: 36px; padding: 0 2px; border: 0; background: none;
+  font-size: 14px; font-weight: 600; color: var(--accent-ink);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.subLabel { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--text-body); }
+.subField { margin-top: 14px; }
+
+/* 생일 모름 — 데려온 날 | 그때 나이 */
+.estRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
+.estRow > :global(.ui-helper) { grid-column: 1 / -1; margin-top: 0; }
+.estDate, .estAge { min-width: 0; }
+.ageLine { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ageInput { flex: 1; min-width: 0; }
+.unitChips { display: flex; gap: 6px; flex-shrink: 0; }
+@media (max-width: 480px) { .estRow { grid-template-columns: minmax(0, 1fr); } }
+
+.opts { margin-top: 24px; }
+
+/* ── 결과 영수증 ── */
+.receipt { padding: 20px 20px 34px; min-width: 0; }
+.heroBox { min-width: 0; }
+.rLabel { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.rTitle { margin: 6px 0 0; font-size: 16px; color: var(--text-body); }
+.rTitle b { font-weight: 700; color: var(--text); }
+.hero {
+  margin: 4px 0 0; font-family: var(--font-num); font-weight: 500;
+  font-size: clamp(44px, 11vw, 72px); line-height: 1.08; letter-spacing: -0.02em; color: var(--text);
+}
+.heroSub { margin: 4px 0 0; font-size: 15px; font-weight: 500; color: var(--text-body); }
+.overdue {
+  display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px;
+  border-radius: var(--radius-s); background: var(--warning-soft); color: var(--warning);
+  font-size: 14px; line-height: 1.55;
+}
+.overdue svg { flex-shrink: 0; margin-top: 3px; }
+
+/* 접종 줄 — 표시(점·체크) | 이름·날짜·근거 | D-day */
+.timeline { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1.5px dashed var(--border-hover); }
+.row {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; column-gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--divider);
+}
+.mark { width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: var(--accent); }
+.row[data-kind='rabies'] .mark { background: var(--bg2); box-shadow: inset 0 0 0 3px var(--accent); }
+.row[data-state='done'] .mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-top: 4px; background: var(--success); color: var(--gray-0);
+}
+.rowMain { min-width: 0; }
+.rowTitle { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.kind {
+  display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: var(--radius-xs);
+  background: var(--bg3); font-size: 13px; font-weight: 600; line-height: 22px; color: var(--muted-strong); vertical-align: 1px;
+}
+.rowMeta { margin: 2px 0 0; font-size: 14px; color: var(--text-body); }
+.rowNote { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.rowDday {
+  align-self: start; padding-top: 1px; font-family: var(--font-num); font-weight: 500;
+  font-size: 15px; color: var(--accent-ink); white-space: nowrap;
+}
+.row[data-now] .rowDday { color: var(--warning); }
+.row[data-state='done'] .rowTitle { color: var(--text-body); }
+.row[data-state='done'] .rowDday { font-family: var(--font-sans); font-size: 14px; color: var(--success); }
+
+.icsRow { margin-top: 16px; }
+.icsBtn { width: 100%; }
+.icsNote { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+/* ── 생활에 따라 상의할 백신 ── */
+.advice { min-width: 0; }
+.adviceTitle { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.adviceLead { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--text-body); }
+.adviceList { list-style: none; margin: 12px 0 0; padding: 0; }
+.adviceItem { padding: 12px 0; border-top: 1px solid var(--divider); }
+.aName { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.aCls {
+  display: inline-block; padding: 0 8px; border-radius: var(--radius-pill);
+  background: var(--bg3); font-size: 13px; font-weight: 600; line-height: 24px; color: var(--muted-strong);
+}
+.aCls[data-cls='regional'] { background: var(--accent-soft); color: var(--accent-ink); }
+.aCls[data-cls='notrec'] { background: var(--warning-soft); color: var(--warning); }
+.aWhen { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-body); }
+.aTiming { margin: 2px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.lawNote {
+  display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; padding: 12px 14px;
+  border-radius: var(--radius-m); background: var(--bg3); font-size: 14px; line-height: 1.6; color: var(--text-body);
+}
+.lawNote svg { flex-shrink: 0; margin-top: 3px; color: var(--muted-strong); }
+
+@media (max-width: 640px) {
+  .receipt { padding: 18px 16px 30px; }
+}

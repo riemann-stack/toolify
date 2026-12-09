@@ -1,0 +1,58 @@
+/* 국가건강검진·암검진 대상 계산기 — 토큰만(새 hex 없음), 글자 13px 이상, 글자 opacity 없음 */
+.wrap { display: flex; flex-direction: column; gap: 16px; }
+
+/* 입력 카드 한 장 */
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px; }
+@media (max-width: 640px) { .card { padding: 16px; } }
+
+.field + .field { margin-top: 18px; }
+
+/* 두 칸 칩 격자(성별·가입 유형·검진 연도) — 360px에서도 한 줄 글자 */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grid2 > .gchip { width: 100%; min-width: 0; justify-content: center; padding: 0 8px; }
+
+.opts { margin-top: 18px; }
+.optH { margin: 16px 0 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+.packRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+
+/* 결과 영수증 */
+.receipt { padding: 20px 18px 34px; }
+@media (max-width: 640px) { .receipt { padding: 18px 16px 30px; } }
+.rLabel { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.rTitle { margin: 8px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.hero { margin: 2px 0 0; font-family: var(--font-num); font-size: clamp(44px, 11vw, 72px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent-ink); }
+.heroUnit { margin-left: 0.08em; font-family: var(--font-sans); font-size: 0.36em; font-weight: 700; color: var(--muted); }
+.heroSub { margin: 6px 0 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--text); word-break: keep-all; }
+.sub { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted-strong); word-break: keep-all; }
+.empty { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+
+.rows { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--divider); }
+.row { padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.rowHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rowName { min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--text); }
+.dim { font-weight: 600; color: var(--muted); }
+.rowReason { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-body); word-break: keep-all; }
+.rowMeta { margin: 2px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+
+/* 상태 배지 — 색 + 글자로 구분(색만으로 알리지 않음) */
+.badge { flex-shrink: 0; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.bDue { background: var(--success-soft); color: var(--success); }
+.bOff { background: var(--bg3); color: var(--muted-strong); }
+.bCond { background: var(--warning-soft); color: var(--warning); }
+.bNo { background: var(--bg2); color: var(--muted); box-shadow: inset 0 0 0 1px var(--border); }
+.bCheck { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* 나이별로 더해지는 검사 */
+.items { margin-top: 16px; padding: 14px 14px 12px; border-radius: var(--radius-m); background: var(--bg3); }
+.itemsH { margin: 0 0 8px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text); word-break: keep-all; }
+.itemsBasis { font-weight: 500; color: var(--muted-strong); }
+.itemList { list-style: none; margin: 0; padding: 0; }
+.itemList li { display: flex; flex-wrap: wrap; column-gap: 8px; padding: 6px 0; font-size: 14px; line-height: 1.5; border-top: 1px solid var(--divider); }
+.itemList li:first-child { border-top: 0; padding-top: 0; }
+.itemList b { font-weight: 600; color: var(--text); }
+.itemList span { color: var(--muted-strong); word-break: keep-all; }
+
+.note { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius-s); background: var(--warning-soft); font-size: 14px; line-height: 1.55; color: var(--warning); word-break: keep-all; }
+.basis { margin: 14px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.verify { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-body); word-break: keep-all; }
+.verify a { font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
