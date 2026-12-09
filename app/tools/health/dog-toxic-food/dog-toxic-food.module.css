@@ -1,0 +1,78 @@
+/* 강아지 위험 음식 계산기 — 입력 카드 1장 + 결과 띠(영수증). 색은 토큰만, 글자 13px 이상, 글자에 opacity 없음. */
+.wrap { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { min-width: 0; }
+
+/* 먹은 음식 — 3칸 × 2줄(360px에서도 '마카다미아'가 한 줄) */
+.firstField { min-width: 0; }
+.card .foodGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.card .foodGrid > button { height: 48px; padding: 0 4px; font-size: 15px; white-space: nowrap; }
+
+.chips { margin-top: 0; }
+.subField { margin-top: 14px; }
+.subLabel { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--text-body); }
+.pctInput { max-width: 220px; }
+.noAmount {
+  margin: 0; padding: 12px 14px; border-radius: var(--radius-m); background: var(--bg3);
+  font-size: 14px; line-height: 1.6; color: var(--text-body);
+}
+
+/* ── 결과 영수증 ── */
+.receipt { padding: 20px 20px 34px; min-width: 0; }
+.sos {
+  display: flex; gap: 8px; align-items: flex-start; margin: 0 0 16px; padding: 10px 12px;
+  border-radius: var(--radius-s); background: var(--danger-soft); color: var(--danger);
+  font-size: 14px; font-weight: 600; line-height: 1.55;
+}
+.sos svg { flex-shrink: 0; margin-top: 3px; }
+.heroBox { min-width: 0; }
+.rLabel { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.rTitle { margin: 6px 0 0; font-size: 16px; color: var(--text-body); }
+.hero {
+  margin: 4px 0 0; font-family: var(--font-num); font-weight: 500;
+  font-size: clamp(44px, 11vw, 72px); line-height: 1.08; letter-spacing: -0.02em; color: var(--text);
+  overflow-wrap: anywhere;
+}
+.unit { margin-left: 6px; font-family: var(--font-sans); font-size: 0.36em; font-weight: 600; letter-spacing: 0; color: var(--muted-strong); }
+.heroSub { margin: 4px 0 0; font-size: 15px; font-weight: 500; color: var(--text-body); }
+.heroWord { margin: 6px 0 0; font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--danger); }
+
+/* 위험 단계 + 할 일 */
+.action { margin: 14px 0 0; padding: 14px 16px; border-radius: var(--radius-m); background: var(--warning-soft); color: var(--warning); }
+.action[data-action='er'] { background: var(--danger-soft); color: var(--danger); }
+.band { margin: 0 0 6px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.actHead { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.actBody { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-body); }
+
+.noVomit {
+  display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px;
+  border-radius: var(--radius-s); background: var(--warning-soft); color: var(--warning);
+  font-size: 14px; font-weight: 600; line-height: 1.55;
+}
+.noVomit svg { flex-shrink: 0; margin-top: 3px; }
+
+/* 이 몸무게의 기준량 */
+.thBox { margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed var(--border-hover); }
+.thTitle { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--text); }
+.th { width: 100%; border-collapse: collapse; font-size: 14px; }
+.th th, .th td { padding: 8px 6px; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; color: var(--text-body); }
+.th thead th { font-size: 13px; font-weight: 600; color: var(--muted-strong); background: var(--bg3); }
+.th tbody th { font-weight: 600; color: var(--text); white-space: nowrap; }
+.th .r { text-align: right; font-family: var(--font-num); font-weight: 500; white-space: nowrap; }
+.th thead .r { font-family: var(--font-sans); }
+.th tr[data-reached] th, .th tr[data-reached] td { background: var(--danger-soft); color: var(--danger); }
+
+.method { margin: 12px 0 0; padding: 0; list-style: none; }
+.method li { position: relative; margin-top: 6px; padding-left: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.method li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+
+.facts { margin: 18px 0 0; padding-top: 14px; border-top: 1.5px dashed var(--border-hover); }
+.fact + .fact { margin-top: 10px; }
+.fact dt { font-size: 14px; font-weight: 700; color: var(--text); }
+.fact dd { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-body); }
+.notes { margin: 12px 0 0; padding: 0; list-style: none; }
+.notes li { position: relative; margin-top: 8px; padding-left: 14px; font-size: 14px; line-height: 1.65; color: var(--text-body); }
+.notes li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+@media (max-width: 640px) {
+  .receipt { padding: 18px 16px 30px; }
+}

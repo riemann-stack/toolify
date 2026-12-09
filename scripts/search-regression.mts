@@ -250,6 +250,14 @@ export const CASES: SearchCase[] = [
   { q: '과속 범칙금', top1: [F + 'traffic-fine'] },
   { q: '스쿨존 과태료', top1: [F + 'traffic-fine'] },
   { q: '벌점', top1: [F + 'traffic-fine'] },
+  // 반려동물 예방접종·위험 음식(2026-12-09)
+  { q: '강아지 예방접종', top1: ['/tools/health/pet-vaccine'] },
+  { q: '고양이 백신', top1: ['/tools/health/pet-vaccine'] },
+  { q: '광견병', top1: ['/tools/health/pet-vaccine'] },
+  { q: '강아지 초콜릿', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '자일리톨', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '강아지 포도', top1: ['/tools/health/dog-toxic-food'] },
+  { q: '강아지 나이', top1: ['/tools/health/pet'] },
 ]
 
 export interface CaseResult {

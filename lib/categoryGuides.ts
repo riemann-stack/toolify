@@ -404,7 +404,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '혈당·검진', blurb: '검진 결과지를 읽을 때 — 당화혈색소, 식품 당부하', hrefs: t('health', 'hba1c', 'glycemic-load') },
       { name: '여성·임신·자녀', blurb: '주기와 임신, 아이 성장 — 배란일, 임신 주수, 예상 키', hrefs: t('health', 'cycle', 'pregnancy', 'child-height') },
       { name: '생활 건강', blurb: '매일의 컨디션 — 알코올 분해, 카페인, 수면 부채, 자외선, 폭염 수분', hrefs: t('health', 'blood-alcohol', 'caffeine', 'sleep-debt', 'uv-protection', 'heat-hydration') },
-      { name: '반려동물', blurb: '강아지·고양이 나이와 사료량', hrefs: t('health', 'pet') },
+      { name: '반려동물', blurb: '강아지·고양이 나이와 사료량, 예방접종 일정, 먹으면 위험한 음식', hrefs: t('health', 'pet', 'pet-vaccine', 'dog-toxic-food') },
     ],
     picks: t('health', 'bmi', 'bmr', 'pregnancy'),
     situations: [

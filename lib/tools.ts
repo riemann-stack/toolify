@@ -79,6 +79,8 @@ export const categories: Category[] = [
       { href: '/tools/health/weightloss',    icon: '🎯', lineIcon: 'trending-down', name: '체중 감량 기간 계산기',     desc: '목표 체중까지 며칠 + 정체기를 반영한 안전 페이스. 식단·운동 칼로리 자동 분리.', badge: 'hot' },
       { href: '/tools/health/pregnancy',     icon: '🤰', lineIcon: 'baby-carriage', name: '임신 주수 계산기',          desc: '지금 임신 몇 주차인지 + 산전 검사·태아 크기·출산 준비를 자동 타임라인으로.' },
       { href: '/tools/health/pet',           icon: '🐾', lineIcon: 'paw', name: '반려동물 계산기', desc: '강아지·고양이 사람 나이와 사료량·체중 평가·수명 진행률을 한눈에.' },
+      { href: '/tools/health/pet-vaccine',   icon: '💉', lineIcon: 'vaccine', name: '반려동물 예방접종 일정 계산기', desc: '강아지·고양이 생일만 넣으면 종합백신 차수별 날짜와 26주 추가·3년 주기, 광견병 접종일을 D-day로.', addedAt: '2026-12-09' },
+      { href: '/tools/health/dog-toxic-food', icon: '🐶', lineIcon: 'dog', name: '강아지 위험 음식 계산기', desc: '초콜릿·자일리톨·포도·양파를 먹었을 때 몸무게당 섭취량과 위험 단계, 바로 병원에 가야 하는지 알려 줍니다.', addedAt: '2026-12-09' },
       { href: '/tools/health/blood-alcohol', icon: '🍺', lineIcon: 'glass-full', name: '혈중알코올 계산기',     desc: '지금 운전 가능 시각과 다음날 아침 출근 BAC. 1·2·3차 누적과 ALDH2 분해 속도까지.' },
       { href: '/tools/health/supplement',    icon: '💊', lineIcon: 'pill', name: '영양제 중복 체크 계산기',   desc: '복용 중인 영양제 50종 자동 합산 → 상한 초과·약물 상호작용 경고.' },
       { href: '/tools/health/uv-protection', icon: '☀️', lineIcon: 'sun', name: '자외선 지수 계산기', desc: '오늘 UV 지수와 내 피부 타입 기준 일광화상 위험 시간 + SPF 차단제 권장.' },

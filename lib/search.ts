@@ -97,6 +97,8 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/health/supplement':    ['영양제', '비타민', '보충제'],
   '/tools/health/uv-protection': ['자외선', '선크림', 'spf', 'pa'],
   '/tools/health/pet':           ['반려동물', '강아지', '고양이', '펫'],
+  '/tools/health/pet-vaccine':   ['예방접종', '접종', '백신', '종합백신', '광견병', '광견병주사', '강아지예방접종', '고양이예방접종', '강아지백신', '고양이백신', '추가접종', '접종일정', 'dhppl'],
+  '/tools/health/dog-toxic-food': ['초콜릿', '강아지초콜릿', '개초콜릿', '자일리톨', '포도', '건포도', '양파', '마늘', '마카다미아', '강아지음식', '강아지중독', '중독', '위험음식', '강아지커피', '강아지카페인', '테오브로민'],
 
   // 운동
   '/tools/sports/vo2max':        ['vo2max', '최대산소', '유산소', '체력', '쿠퍼', '락포트'],
