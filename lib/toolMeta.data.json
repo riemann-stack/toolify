@@ -2620,6 +2620,115 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/finance/commercial-lease": {
+  "slug": "/tools/finance/commercial-lease",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "상가건물 임대차보호법(, 시행) 제2조·제10조·제10조의2·제11조·제12조·제14조, 같은 법 시행령(, 시행) 제2조·제4조·제5조·제6조·제7조, 수도권정비계획법 시행령 별표 1 기준",
+  "sources": [
+   {
+    "label": "상가건물 임대차보호법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 상가건물 임대차보호법의 적용",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=1&itritmNo=2&itrrlNo=1"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 차임 또는 보증금의 증감청구",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=3&itritmNo=1&itrrlNo=2"
+   },
+   {
+    "label": "상가건물 임대차보호법 제2조(적용범위)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제2조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제10조의2(계약갱신의 특례)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제10조의2"
+   },
+   {
+    "label": "상가건물 임대차보호법 제11조(차임 등의 증감청구권)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제11조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제12조(월 차임 전환 시 산정률의 제한)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제12조"
+   },
+   {
+    "label": "상가건물 임대차보호법 제14조(보증금 중 일정액의 보호)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법/제14조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제2조(적용범위)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제2조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제4조(차임 등 증액청구의 기준)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제4조"
+   },
+   {
+    "label": "상가건물 임대차보호법 시행령 제6조·제7조(우선변제)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/상가건물임대차보호법시행령/제6조"
+   },
+   {
+    "label": "수도권정비계획법 시행령 [별표 1] 과밀억제권역",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/수도권정비계획법시행령"
+   },
+   {
+    "label": "전남광주통합특별시 설치를 위한 특별법 제11조",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/전남광주통합특별시설치를위한특별법/제11조"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 상가건물 임대차",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3"
+   },
+   {
+    "label": "찾기 쉬운 생활법령정보 — 보증금의 월세 전환",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=627&csmfldClsfSeq=3&itrfldNo=3&itritmNo=1&itrrlNo=3"
+   },
+   {
+    "label": "대법원 2014. 2. 13. 선고 2013다80481 판결",
+    "org": "",
+    "href": "https://www.law.go.kr/판례/(2013다80481)"
+   },
+   {
+    "label": "수원지방법원 2009. 4. 29. 선고 2008나27056 판결",
+    "org": "",
+    "href": "https://www.law.go.kr/판례/(2008나27056)"
+   }
+  ],
+  "verified": {
+   "cases": 47,
+   "scope": "환산보증금 적용범위·증액 5% 상한·최우선변제",
+   "full": true,
+   "tests": [
+    "tests/golden/commercialLease.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/finance/compound": {
   "slug": "/tools/finance/compound",
   "reviewed": "2026-09",
