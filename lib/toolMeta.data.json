@@ -4193,6 +4193,95 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/health/health-checkup": {
+  "slug": "/tools/health/health-checkup",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "국민건강보험법 제52조·시행령 제25조, 건강검진 실시기준, 암관리법 시행령 별표1, 암검진 실시기준, 출생연도 짝·홀은 대한민국 정책브리핑 안내",
+  "sources": [
+   {
+    "label": "국가법령정보센터 — 건강검진 실시기준(보건복지부고시)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/건강검진실시기준"
+   },
+   {
+    "label": "국가법령정보센터 — 암검진 실시기준(보건복지부고시)",
+    "org": "",
+    "href": "https://www.law.go.kr/행정규칙/암검진실시기준"
+   },
+   {
+    "label": "국가법령정보센터 — 국민건강보험법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/국민건강보험법시행령"
+   },
+   {
+    "label": "국가법령정보센터 — 암관리법 시행령",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/암관리법시행령"
+   },
+   {
+    "label": "국가암정보센터 — 국가암검진사업",
+    "org": "",
+    "href": "https://www.cancer.go.kr/lay1/S1T261C262/contents.do"
+   },
+   {
+    "label": "국민건강보험공단",
+    "org": "",
+    "href": "https://www.nhis.or.kr"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 건강검진 대상(출생연도 짝·홀)",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148961043"
+   },
+   {
+    "label": "국가법령정보센터 — 국민건강보험법(제52조 건강검진)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/국민건강보험법"
+   },
+   {
+    "label": "국가법령정보센터 — 산업안전보건법 시행규칙(제197조 사무직)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/산업안전보건법시행규칙"
+   },
+   {
+    "label": "찾기쉬운 생활법령정보 — 암검진 받기",
+    "org": "",
+    "href": "https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?popMenu=ov&csmSeq=733&ccfNo=2&cciNo=2&cnpClsNo=1"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 국가건강검진 짝수년생 안내(2024)",
+    "org": "",
+    "href": "https://www.korea.kr/multi/visualNewsView.do?newsId=148929241"
+   },
+   {
+    "label": "대한민국 정책브리핑 — C형간염 국가건강검진 도입",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148933042"
+   },
+   {
+    "label": "보건복지부 보도자료 — 국가건강검진 흉부 방사선 검사 대상 조정(2025.12.31)",
+    "org": "",
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737700"
+   },
+   {
+    "label": "대한민국 정책브리핑 — 대장암 내시경 검진 추진(제5차 암관리종합계획)",
+    "org": "",
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148959950"
+   }
+  ],
+  "verified": {
+   "cases": 25,
+   "scope": "일반건강검진(짝·홀 해·비사무직 해마다)·6대 암검진 대상·주기·본인부담",
+   "full": true,
+   "tests": [
+    "tests/golden/healthCheckup.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/health/heat-hydration": {
   "slug": "/tools/health/heat-hydration",
   "reviewed": "2026-07",
