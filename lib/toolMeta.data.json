@@ -4711,6 +4711,46 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/life/family-tree": {
+  "slug": "/tools/life/family-tree",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "칸의 호칭·촌수는 가족 호칭 계산기와 같은 자료 — 국립국어원 『표준 언어 예절』(2011) 가정에서의 호칭·지칭과 『우리, 뭐라고 부를까요?』(2020), 촌수 계산은 민법 제770조·제771조(현행). 이름·연도는 이 기기의 브라우저에만 저장",
+  "sources": [
+   {
+    "label": "국립국어원 표준 언어 예절(2011) — 가정에서의 호칭, 지칭",
+    "org": "",
+    "href": "https://www.korean.go.kr/front/reportData/reportDataView.do?mn_id=207&report_seq=772"
+   },
+   {
+    "label": "국립국어원 우리, 뭐라고 부를까요?(2020)",
+    "org": "",
+    "href": "https://www.korean.go.kr/front/etcData/etcDataView.do?mn_id=208&etc_seq=648"
+   },
+   {
+    "label": "민법 제770조(혈족의 촌수의 계산)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/민법/제770조"
+   },
+   {
+    "label": "민법 제771조(인척의 촌수의 계산)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/민법/제771조"
+   },
+   {
+    "label": "대법원 전자가족관계등록시스템(가족관계증명서·제적등본)",
+    "org": "",
+    "href": "https://efamily.scourt.go.kr"
+   },
+   {
+    "label": "민법 제882조의2(입양의 효력)",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/민법/제882조의2"
+   }
+  ],
+  "ymyl": false,
+  "hasResult": false
+ },
  "/tools/life/gift-money": {
   "slug": "/tools/life/gift-money",
   "reviewed": "2026-09",

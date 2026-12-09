@@ -438,7 +438,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
     h1: '생활 계산기',
     guideTitle: '생활 계산기, 이렇게 쓰세요',
     groups: [
-      { name: '정산·경조사', blurb: '모임 비용 나누기, 축의금·부의금, 가족 호칭', hrefs: t('life', 'dutch', 'gift-money', 'kinship') },
+      { name: '정산·경조사', blurb: '모임 비용 나누기, 축의금·부의금, 가족 호칭·가계도', hrefs: t('life', 'dutch', 'gift-money', 'kinship', 'family-tree') },
       { name: '여행·쇼핑', blurb: '여행 예산·팁·짐, 직구 관부가세, 단가 비교, 배상액', hrefs: t('life', 'travel-budget', 'travel-tip', 'packing', 'customs', 'unit-price', 'residual-value') },
       { name: '살림·생활', blurb: '빨래 건조, 청소 세제 희석, 집중 타이머, 차대번호', hrefs: t('life', 'laundry-dry', 'cleaning', 'pomodoro', 'vin-decoder') },
       { name: '뽑기·운세', blurb: '추첨과 재미 — 로또 번호, 랜덤 추첨, 사다리, 띠·별자리', hrefs: t('life', 'lotto', 'random', 'ladder', 'zodiac') },
