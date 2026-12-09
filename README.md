@@ -30,7 +30,8 @@ app/
                             + *Utils.ts(계산) + *.module.css
   api/                      og-preview · proxy-time · time · speedtest · produce-price (+ _lib 공용 보안 헬퍼)
   collections/              상황별 도구 모음
-  sitemap.ts · robots.ts    sitemap-lastmod.json(git 이력 기반 lastmod)을 읽어 사이트맵 생성
+  sitemap.ts                sitemap-lastmod.json(git 이력 기반 lastmod)을 읽어 사이트맵 생성
+  robots.txt/route.ts       robots.txt — 규칙·다음 웹마스터도구 확인 줄은 lib/robots.ts
   popular-tools.json        GA4 조회수 기반 인기 도구 순서(주간 자동 갱신)
 components/                 공용 컴포넌트 (Faq, Disclaimer, UpdatedMeta, AutoAds, AdSlot …)
 lib/                        레지스트리·검색·SEO 헬퍼, 법정 수치 단일 소스(krIncomeTax, krInsuranceRates …)
