@@ -7,15 +7,24 @@ import Callout from '@/components/Callout'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
-import { MODELS, QUANTS, GIB, calcVram, fitGpu, macGpuRatio, type ModelSpec } from './llmVramData'
+import DataFigure from '@/components/DataFigure'
+import { MODELS, QUANTS, GIB, OVERHEAD_GB, calcVram, fitGpu, macGpuRatio, type ModelSpec, type FitLevel } from './llmVramData'
+import {
+  TRAIN_MODELS, TRAIN_DEFAULT, TRAIN_GPUS, SEQ_CHOICES, METHOD_LABEL, TARGET_LABEL, OPTIM_LABEL,
+  MIXED_WEIGHT_BYTES, GRAD_BYTES, OPTIM_BYTES, FROZEN_16BIT_BYTES, NF4_BITS, DQ_CONST_BITS, PLAIN_CONST_BITS,
+  ACT_COEF, CKPT_COEF, OUT_COEF,
+  trainMemory, fitTrainGpu, maxSeqFor, activationBytes, fmtGB as fmtTrainGB, fmtParams, fmtSeq,
+  type TrainModel, type TrainMethod, type TrainResult,
+} from './llmTrainData'
 
 export const metadata = buildMetadata({
   path: '/tools/dev/llm-vram',
   title: '로컬 LLM VRAM 계산기 — 이 모델, 내 GPU에 돌아갈까?',
-  description: '로컬 LLM 필요 VRAM 계산 — GGUF 양자화(Q4_K_M 등)별 가중치 + KV 캐시(컨텍스트) + 오버헤드. Llama·Qwen·Gemma·EXAONE 프리셋과 RTX·Mac 적합 판정.',
+  description: '로컬 LLM 필요 VRAM 계산 — GGUF 양자화(Q4_K_M 등)별 가중치 + KV 캐시(컨텍스트) + 오버헤드. Llama·Qwen·Gemma·EXAONE 프리셋과 RTX·Mac 적합 판정. LoRA·QLoRA 학습 메모리도.',
   keywords: [
     'LLM VRAM 계산', '로컬 LLM 사양', 'GGUF 양자화 크기', 'Q4_K_M 용량',
     'KV 캐시 계산', 'ollama 메모리', '라마 70B VRAM', 'EXAONE 실행 사양',
+    'QLoRA VRAM', 'LoRA 학습 메모리', '파인튜닝 GPU 메모리',
   ],
 })
 
@@ -38,6 +47,50 @@ const v8b8k = calcVram(L8, Q4, 8192, 2)
 const L70 = model('Llama 3.3 70B')
 const v70q4 = calcVram(L70, Q4, 8192, 2)
 const v70q2 = calcVram(L70, bpwOf('Q2_K'), 8192, 2)
+
+/* 학습 탭(LoRA·QLoRA) — 가이드 표·FAQ도 학습 탭과 같은 엔진(llmTrainData)으로 계산한다 */
+const trainModel = (name: string): TrainModel => {
+  const t = TRAIN_MODELS.find((x) => x.spec.name === name)
+  if (!t) throw new Error(`llm-vram: 학습 구조 없음 ${name}`)
+  return t
+}
+const TRAIN_METHODS: TrainMethod[] = ['full', 'lora', 'qlora']
+const trainOf = (tm: TrainModel, method: TrainMethod, optim = TRAIN_DEFAULT.optim) => trainMemory(tm, { ...TRAIN_DEFAULT, method, optim })
+const gbT = (bytes: number) => fmtTrainGB(bytes)
+const TRAIN_SETTING = `길이 ${fmtSeq(TRAIN_DEFAULT.seq)} · 배치 ${TRAIN_DEFAULT.batch}${TRAIN_DEFAULT.ckpt ? ' · 그래디언트 체크포인팅' : ''} · LoRA r ${TRAIN_DEFAULT.rank}(${TARGET_LABEL[TRAIN_DEFAULT.target]}) · ${OPTIM_LABEL[TRAIN_DEFAULT.optim]}`
+const FULL_BYTES = MIXED_WEIGHT_BYTES + GRAD_BYTES + OPTIM_BYTES.adamw
+/** 결과가 '불가'가 아닌 가장 작은 카드 — 없으면 null */
+const smallestCard = (r: TrainResult) => {
+  const g = TRAIN_GPUS.find((x) => fitTrainGpu(r, x) !== 'no')
+  return g ? { gb: g.gb, tight: fitTrainGpu(r, g) === 'tight' } : null
+}
+const T8 = trainModel('Llama 3.1 8B')
+const t8 = Object.fromEntries(TRAIN_METHODS.map((m) => [m, trainOf(T8, m)])) as Record<TrainMethod, TrainResult>
+const t8full8bit = trainOf(T8, 'full', 'adamw8bit')
+const t8LoraCard = smallestCard(t8.lora)
+const T70 = trainModel('Llama 3.3 70B')
+const t70q = trainOf(T70, 'qlora')
+const GPU_MAX = TRAIN_GPUS[TRAIN_GPUS.length - 1]
+const GPU12 = TRAIN_GPUS.find((g) => g.gb === 12)!
+const GPU8 = TRAIN_GPUS.find((g) => g.gb === 8)!
+const fit8b12 = fitTrainGpu(t8.qlora, GPU12)
+const max8b8 = maxSeqFor(T8, TRAIN_DEFAULT, GPU8)
+const FIT_WORD: Record<FitLevel, string> = { ok: '여유 있게 들어가고', tight: '빠듯하게 들어가고', no: '들어가지 않고' }
+const actOf = (seq: number, ckpt: boolean) => gbT(activationBytes(T8, seq, 1, ckpt))
+const SEQ_LONG = SEQ_CHOICES[SEQ_CHOICES.length - 1]
+
+const T8_ROWS = TRAIN_METHODS.map((m) => ({
+  m,
+  weights: gbT(t8[m].parts.weights),
+  state: gbT(t8[m].parts.grads + t8[m].parts.optim),
+  total: gbT(t8[m].totalBytes),
+}))
+const TRAIN_ROWS = ['Llama 3.1 8B', 'Qwen3 14B', 'Mistral Small 3 24B', 'Gemma 3 27B', 'Qwen3 32B', 'Llama 3.3 70B'].map((name) => {
+  const tm = trainModel(name)
+  const q = trainOf(tm, 'qlora')
+  const card = smallestCard(q)
+  return { name, qlora: gbT(q.totalBytes), lora: gbT(trainOf(tm, 'lora').totalBytes), card: card ? `${card.gb}GB${card.tight ? ' (빠듯)' : ''}` : '—' }
+})
 
 const FAQ_LD = [
   {
@@ -67,6 +120,10 @@ const FAQ_LD = [
   {
     q: 'Gemma 3는 왜 KV 캐시가 유난히 작게 나오나요?',
     a: 'Gemma 3는 <strong>슬라이딩 윈도 어텐션(SWA)</strong> 구조로, 6개 레이어 중 5개는 최근 1,024토큰만 보고 1개만 전체 컨텍스트를 봅니다. 그래서 일반 공식으로 계산하면 5~6배 과대 추정돼요(27B 128K 기준 나이브 약 67GB vs 실제 약 11GB). 이 계산기는 llama.cpp의 iSWA 구현 기준으로 글로벌/로컬 레이어를 분리 계산합니다.',
+  },
+  {
+    q: 'QLoRA로 8B 모델을 미세조정하려면 VRAM이 얼마나 필요한가요?',
+    a: `위 계산기의 &lsquo;LoRA·QLoRA 학습&rsquo; 탭 기준(${TRAIN_SETTING})으로 Llama 3.1 8B는 <strong>QLoRA 약 ${gbT(t8.qlora.totalBytes)}GB</strong>, 16비트 LoRA 약 ${gbT(t8.lora.totalBytes)}GB, 전체 학습 약 ${gbT(t8.full.totalBytes)}GB입니다. ${GPU12.label}에는 QLoRA가 ${FIT_WORD[fit8b12]}, ${GPU8.label}는 ${max8b8 === null ? `길이를 ${fmtSeq(SEQ_CHOICES[0])}로 줄여도 넘칩니다` : `길이 ${fmtSeq(max8b8)}까지 들어갑니다`}. QLoRA에서 메모리 대부분은 4비트로 얼려 둔 기본 모델(약 ${gbT(t8.qlora.parts.weights)}GB, LoRA 포함)이고, 학습하는 LoRA 파라미터는 ${fmtParams(t8.qlora.trainable)}개(전체의 ${((t8.qlora.trainable / t8.qlora.total) * 100).toFixed(2)}%)라 그래디언트·옵티마이저 몫은 ${gbT(t8.qlora.parts.grads + t8.qlora.parts.optim)}GB에 그칩니다. 길이·배치를 늘리거나 그래디언트 체크포인팅을 끄면 활성값이 빠르게 커지니 탭에서 바꿔 보세요. 프레임워크·어텐션 구현에 따라 실제 사용량은 달라지는 추정입니다.`,
   },
 ]
 
@@ -125,6 +182,7 @@ const QUANT_FILES: Record<string, [string, string, string]> = {
 }
 
 const RELATED = [
+  { href: '/tools/dev/llm-speed', name: '로컬 LLM 속도·전기요금 계산기', desc: '초당 토큰·하루 전기요금' },
   { href: '/tools/dev/token-counter', name: 'AI 토큰 카운터', desc: 'GPT·Claude 토큰·비용' },
   { href: '/tools/dev/curl', name: 'cURL 변환기', desc: '로컬 LLM API 요청을 코드로 변환' },
   { href: '/tools/dev/json', name: 'JSON 포맷터', desc: '정렬·검증·타입 생성' },
@@ -141,16 +199,20 @@ export default function LlmVramPage() {
       </h1>
       <p className="tp-lead">
         이 모델, 내 GPU에 돌아갈까? — <strong style={{ color: 'var(--text)' }}>양자화별 가중치 + KV 캐시 + 오버헤드</strong>를 llama.cpp 실측 기준으로.
+        학습 탭에서는 LoRA·QLoRA 미세조정에 드는 메모리를 추정해요.
       </p>
 
       <UpdatedMeta
         date="2026년 7월"
-        basis="llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종)"
+        basis="llama.cpp quantize README 실측 bpw · HuggingFace 공식 config.json (Llama·Qwen·Gemma·EXAONE 등 13종) · 학습 메모리는 Hugging Face Transformers 문서·QLoRA 논문·Korthikanti 외(2022)의 셈(2026년 12월 확인)"
         sources={[
           { label: 'llama.cpp', href: 'https://github.com/ggml-org/llama.cpp' },
           { label: 'HuggingFace', href: 'https://huggingface.co' },
           { label: 'Gemma 3 기술 보고서', href: 'https://arxiv.org/abs/2503.19786' },
           { label: 'Apple Metal recommendedMaxWorkingSetSize', href: 'https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize' },
+          { label: 'Hugging Face Transformers — GPU memory usage', href: 'https://huggingface.co/docs/transformers/model_memory_anatomy' },
+          { label: 'QLoRA 논문 (arXiv 2305.14314)', href: 'https://arxiv.org/abs/2305.14314' },
+          { label: 'Reducing Activation Recomputation (arXiv 2205.05198)', href: 'https://arxiv.org/abs/2205.05198' },
         ]}
       />
 
@@ -349,12 +411,127 @@ export default function LlmVramPage() {
           </div>
         </section>
 
-        {/* 6. FAQ */}
+        {/* 6. 학습 메모리 — 'LoRA·QLoRA 학습' 탭의 셈과 같은 엔진(llmTrainData) */}
+        <section>
+          <h2 className="g-h2">LoRA·QLoRA 학습에는 메모리가 얼마나 들까</h2>
+          <p className="g-p">
+            추론은 가중치와 KV 캐시만 올리면 되지만, 학습은 거꾸로 계산(역전파)할 거리를 더 들고 있어야 합니다.
+            Hugging Face Transformers 문서의 셈으로 파라미터 하나에 <strong style={{ color: 'var(--text)' }}>혼합 정밀도 가중치 {MIXED_WEIGHT_BYTES}바이트</strong>(계산용 fp16 2 + 갱신용 fp32 4),
+            {' '}<strong style={{ color: 'var(--text)' }}>그래디언트 {GRAD_BYTES}바이트</strong>, <strong style={{ color: 'var(--text)' }}>Adam 옵티마이저 상태 {OPTIM_BYTES.adamw}바이트</strong>(모멘텀·분산 fp32,
+            bitsandbytes 8비트 Adam이면 {OPTIM_BYTES.adamw8bit}바이트)가 듭니다. 모두 학습하면 파라미터당 {FULL_BYTES}바이트이고, 여기에 길이·배치에 비례하는 활성값이 붙어요.
+            같은 문서는 4B 모델을 혼합 정밀도·배치 16으로 학습하면 약 85GB가 든다고 적었습니다.
+            LoRA는 원본을 얼려 두고 행렬마다 작은 어댑터(랭크 r)만 학습해 그래디언트·옵티마이저 몫을 거의 없애고, QLoRA는 얼려 둔 원본까지 4비트로 줄입니다.
+          </p>
+          <div style={{
+            background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)',
+            padding: '18px 20px', fontFamily: 'var(--font-mono)',
+            fontSize: 13, color: 'var(--text)', lineHeight: 2.1, overflowX: 'auto',
+          }}>
+            <div><span style={{ color: 'var(--muted)' }}>전체 학습</span> = 파라미터 × {FULL_BYTES}B + 활성값</div>
+            <div><span style={{ color: 'var(--muted)' }}>LoRA</span> = 파라미터 × {FROZEN_16BIT_BYTES}B + LoRA × {FULL_BYTES}B + 활성값</div>
+            <div><span style={{ color: 'var(--muted)' }}>QLoRA</span> = 층 선형 가중치 × {(NF4_BITS + DQ_CONST_BITS).toFixed(3)}bit + 나머지 × {FROZEN_16BIT_BYTES}B + LoRA × {FULL_BYTES}B + 활성값</div>
+            <div><span style={{ color: 'var(--muted)' }}>LoRA 파라미터</span> = r × (입력 폭 + 출력 폭) × 붙인 행렬 수 × 층 수</div>
+            <div><span style={{ color: 'var(--muted)' }}>활성값</span> = 층 수 × {ACT_COEF}sbh (체크포인팅: 층 수 × {CKPT_COEF}sbh + {ACT_COEF}sbh) + {OUT_COEF}sbh + {OUT_COEF}sbv</div>
+            <div><span style={{ color: 'var(--muted)' }}>총 필요</span> = 위 합계 + 그 밖 {OVERHEAD_GB.toFixed(1)}GB(추론 탭과 같은 관행치)</div>
+          </div>
+
+          <DataFigure
+            n={1}
+            title="Llama 3.1 8B 학습 메모리 — 방법별"
+            unit="단위: GB"
+            source={<>계산: 위 &lsquo;LoRA·QLoRA 학습&rsquo; 탭과 같은 식, {TRAIN_SETTING} 기준. 활성값 {gbT(t8.qlora.parts.acts)}GB와 그 밖 {OVERHEAD_GB.toFixed(1)}GB는 세 방법이 같아 총 필요에만 들어 있습니다.</>}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">방법</th>
+                  <th scope="col" className="r">가중치</th>
+                  <th scope="col" className="r wrap">그래디언트 + 옵티마이저</th>
+                  <th scope="col" className="r">총 필요</th>
+                </tr>
+              </thead>
+              <tbody>
+                {T8_ROWS.map((r) => (
+                  <tr key={r.m}>
+                    <th scope="row">{METHOD_LABEL[r.m]}</th>
+                    <td className="r">{r.weights}</td>
+                    <td className="r">{r.state}</td>
+                    <td className="r em">{r.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </DataFigure>
+
+          <p className="g-p">
+            QLoRA 논문(Dettmers 외, 2023)이 줄인 것은 표의 가중치, 곧 얼려 둔 기본 모델입니다. 가중치를 NF4 4비트로 두고,
+            블록 64개마다 붙는 32비트 양자화 상수(파라미터당 {PLAIN_CONST_BITS}비트)를 다시 8비트로 양자화(이중 양자화)해 {DQ_CONST_BITS.toFixed(3)}비트로 낮췄어요 —
+            파라미터당 {(PLAIN_CONST_BITS - DQ_CONST_BITS).toFixed(3)}비트, 65B 모델에서 약 3GB를 아끼는 셈입니다.
+            그렇게 16비트 전체 미세조정이면 780GB 넘게 드는 LLaMA 65B를 48GB GPU 한 장에서 학습했습니다.
+            논문이 잰 LLaMA 7B(배치 1)에서도 4비트 기본 모델이 5,048MB를 차지한 반면, 원본의 0.2%인 LoRA 파라미터는 26MB,
+            LoRA 입력 그래디언트는 567MB(그래디언트 체크포인팅이면 시퀀스당 평균 18MB)였어요. 메모리를 먹는 것은 어댑터가 아니라 기본 모델과 활성값이라는 뜻입니다.
+          </p>
+
+          <DataFigure
+            n={2}
+            title="모델별 QLoRA·16비트 LoRA 학습 메모리와 QLoRA가 들어가는 카드"
+            unit="단위: GB"
+            source={<>계산: {TRAIN_SETTING} 기준. 카드는 학습 탭 GPU 목록({TRAIN_GPUS.map((g) => g.gb).join('·')}GB) 가운데 판정이 &lsquo;불가&rsquo;가 아닌 가장 작은 것 — 표기 용량을 GiB로 환산해 비교하고, 90%를 넘으면 빠듯. —는 목록의 어느 카드에도 들어가지 않는다는 뜻입니다.</>}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">모델</th>
+                  <th scope="col" className="r">QLoRA</th>
+                  <th scope="col" className="r">LoRA</th>
+                  <th scope="col">QLoRA 카드</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TRAIN_ROWS.map((r) => (
+                  <tr key={r.name}>
+                    <th scope="row" className="wrap">{r.name}</th>
+                    <td className="r em">{r.qlora}</td>
+                    <td className="r">{r.lora}</td>
+                    <td>{r.card}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </DataFigure>
+
+          <p className="g-p">
+            16비트 LoRA는 기본 모델을 그대로 올려 8B도 {gbT(t8.lora.totalBytes)}GB라
+            {t8LoraCard ? ` 이 목록에서는 ${t8LoraCard.gb}GB 카드부터 들어가고` : ' 이 목록의 어느 카드에도 들어가지 않고'},
+            전체 학습은 8B가 {gbT(t8.full.totalBytes)}GB(8비트 Adam으로 옵티마이저를 줄여도 {gbT(t8full8bit.totalBytes)}GB)라 소비자 카드 한 장으로는 할 수 없습니다.
+            {fitTrainGpu(t70q, GPU_MAX) === 'no'
+              ? ` 70B는 QLoRA로도 ${gbT(t70q.totalBytes)}GB라 목록에서 가장 큰 ${GPU_MAX.gb}GB 카드에도 들어가지 않아요.`
+              : ` 70B는 QLoRA면 ${gbT(t70q.totalBytes)}GB로 ${GPU_MAX.gb}GB 카드에 들어갑니다.`}
+          </p>
+
+          <Callout tone="note" title="길이·배치와 그래디언트 체크포인팅">
+            활성값은 Korthikanti 외(2022)의 식으로 층 하나에 sbh({ACT_COEF} + 5as/h)바이트입니다(s 길이·b 배치·h 폭·a 헤드 수, 16비트로 저장).
+            5as/h는 어텐션 점수 행렬 몫인데, 요즘 어텐션 구현(FlashAttention 등)은 이 행렬을 메모리에 통째로 만들지 않아 이 계산기는 {ACT_COEF}sbh만 셉니다.
+            층마다 입력만 남기고 거꾸로 갈 때 다시 계산하는 그래디언트 체크포인팅을 켜면 층 활성값이 층 수 × {CKPT_COEF}sbh로 줄지만, 논문 관측으로 계산 시간이 30~40% 늘어요.
+            출력층의 로짓은 fp32라 {OUT_COEF}sbv바이트(v 어휘 수)가 그대로 남으므로, 어휘가 {T8.arch.vocab.toLocaleString('en-US')}개인 Llama 3.1 8B는 배치 {TRAIN_DEFAULT.batch}·길이 {fmtSeq(TRAIN_DEFAULT.seq)}에서 이 몫만 {fmtTrainGB(OUT_COEF * TRAIN_DEFAULT.seq * TRAIN_DEFAULT.batch * T8.arch.vocab, 2)}GB입니다.
+            같은 모델·배치 1이면 활성값이 길이 {fmtSeq(TRAIN_DEFAULT.seq)}에서 체크포인팅을 켜면 <strong>{actOf(TRAIN_DEFAULT.seq, true)}GB</strong>, 끄면 <strong>{actOf(TRAIN_DEFAULT.seq, false)}GB</strong>이고,
+            길이 {fmtSeq(SEQ_LONG)}에서는 {actOf(SEQ_LONG, true)}GB와 {actOf(SEQ_LONG, false)}GB로 벌어집니다.
+          </Callout>
+
+          <p className="g-p">
+            QLoRA 논문의 페이징 옵티마이저(paged optimizer)는 긴 시퀀스를 만날 때 순간적으로 치솟는 메모리를 NVIDIA 통합 메모리로 CPU 쪽에 넘겨 메모리 부족 오류를 막는 장치입니다.
+            평소 사용량을 줄이는 것은 아니어서 이 계산기는 따로 빼지 않아요 — 논문도 33B는 배치 1·길이 512·그래디언트 체크포인팅에서 24GB에 다 들어가지 않아 페이징이 필요했다고 적었습니다.
+            학습 탭의 GPU 목록을 NVIDIA 카드로만 둔 것도 이 구현이 NVIDIA 기능을 쓰기 때문이에요. 결과는 문서·논문의 바이트 셈으로 낸 추정이라
+            프레임워크(Transformers·PEFT 등)·어텐션 구현·패딩에 따라 몇 GB 달라질 수 있으니 여유를 두고 보세요.
+          </p>
+        </section>
+
+        {/* 7. FAQ */}
         <section>
           <Faq items={FAQ_LD} />
         </section>
 
-        {/* 7. 관련 도구 */}
+        {/* 8. 관련 도구 */}
         <section>
           <h2 className="g-h2">함께 쓰면 좋은 도구</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>

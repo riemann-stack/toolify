@@ -1,0 +1,35 @@
+/* llm-vram 'LoRA·QLoRA 학습' 탭 — 추론 탭(llm-vram.module.css)의 카드·pill·결과 클래스에 더하는 것만 */
+
+.first:global(.ui-field) { margin-top: 0; }
+
+.select {
+  width: 100%; min-width: 0; font-size: 16px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: var(--radius-s); padding: 9px 10px; font-family: inherit;
+}
+
+/* 학습 방법 — 탭이 아니라 고르기(aria-pressed)라 ui-seg의 고른 모양을 여기서 건다 */
+.seg > button[aria-pressed='true'] { background: var(--bg2); color: var(--text); box-shadow: var(--shadow-pop); }
+
+.hint { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+
+/* pill 격자 — 360px 카드 안(≈ 298px)에서 한 줄: 길이 5칸('8K' 14px ≈ 20px), 배치·랭크 4칸, 나머지 2칸('AdamW 32비트' ≈ 96px) */
+.grid5, .grid4, .grid2 { display: grid; gap: 4px; }
+.grid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid5 > button, .grid4 > button, .grid2 > button { min-width: 0; padding: 7px 0; white-space: nowrap; }
+
+.checks { margin-top: 16px; }
+.opts { margin-top: 16px; }
+.optBlock { margin-top: 16px; }
+
+/* 결과 범례 — 몫마다 값을 글자로 */
+.legend {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+  font-size: 13px; color: var(--muted);
+}
+.legend li { display: inline-flex; align-items: center; gap: 4px; }
+.legend b { font-weight: 600; color: var(--text-body); }
+
+.note { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 14px 0 0; text-align: left; }

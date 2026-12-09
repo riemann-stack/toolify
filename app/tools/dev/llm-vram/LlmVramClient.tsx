@@ -10,8 +10,15 @@ import {
 } from './llmVramData'
 import s from './llm-vram.module.css'
 import ResultBand from '@/components/ResultBand'
+import { useInitialTab } from '@/components/useInitialTab'
+import LlmTrainPanel, { TRAIN_STATE_DEFAULT, type TrainState } from './LlmTrainPanel'
 
-const fmtGB = (n: number, d = 1) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
+/* 탭(2026-12-09): 추론 VRAM(기본, 예전 화면 그대로) | LoRA·QLoRA 학습 — `?tab=train`으로 바로 연다 */
+type Tab = 'infer' | 'train'
+const TABS: readonly Tab[] = ['infer', 'train']
+const TAB_LABEL: Record<Tab, string> = { infer: '추론 VRAM', train: 'LoRA·QLoRA 학습' }
+
+const fmtGB =(n: number, d = 1) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d })
 const fmtCtx = (c: number) => (c >= 1024 ? `${Math.round(c / 1024)}K` : String(c))
 
 /* 모델 버튼은 한 줄 — 칸에 안 드는 긴 이름만 줄인다(전체 이름은 버튼 아래 설명 줄에) */
@@ -34,6 +41,9 @@ export default function LlmVramClient() {
   const [kvType, setKvType] = useState<KvTypeId>('f16')
   const [gpuId, setGpuId] = useState('3060')
   const [macRam, setMacRam] = useState('16')
+  const [tab, setTab] = useState<Tab>('infer')
+  useInitialTab(TABS, setTab)
+  const [train, setTrain] = useState<TrainState>(TRAIN_STATE_DEFAULT)
 
   const isCustom = modelId === 'custom'
   const model: ModelSpec = useMemo(() => {
@@ -77,6 +87,20 @@ export default function LlmVramClient() {
 
   return (
     <div className={s.wrap}>
+      <div className="ui-seg" role="tablist" aria-label="계산 대상">
+        {TABS.map((t) => (
+          <button key={t} type="button" role="tab" id={`lv-tab-${t}`} aria-selected={tab === t} aria-controls={`lv-panel-${t}`}
+            onClick={() => setTab(t)}>{TAB_LABEL[t]}</button>
+        ))}
+      </div>
+
+      {tab === 'train' ? (
+        <div id="lv-panel-train" role="tabpanel" aria-labelledby="lv-tab-train" className={s.wrap}>
+          <LlmTrainPanel value={train} onChange={setTrain} />
+        </div>
+      ) : (
+      /* 추론 탭 — 아래는 탭을 넣기 전 화면 그대로 */
+      <div id="lv-panel-infer" role="tabpanel" aria-labelledby="lv-tab-infer" className={s.wrap}>
       {/* 모델 선택 */}
       <div className={s.card}>
         <p className={s.groupLabel}>모델</p>
@@ -269,6 +293,8 @@ export default function LlmVramClient() {
       >
         가중치·KV 캐시는 llama.cpp 실측 기반 산술값, 오버헤드는 커뮤니티 관행 추정치입니다. 실제 사용량은 런타임(llama.cpp·ollama·vLLM)·드라이버·배치 설정에 따라 달라지므로 1~2GB 여유를 두고 판단하세요.
       </Disclaimer>
+      </div>
+      )}
     </div>
   )
 }
