@@ -4,15 +4,16 @@ import Link from 'next/link'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
 import {
-  MIN_HOURLY_WAGE, previousPensionBase, pensionBasePeriodLabel,
-  WORKERS_COMP_INDUSTRIES, WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE,
-  INSURANCE_RATES, PENSION_RATE_LAW, PENSION_BASE_START_MONTH, UNEMP_EXTRA_HEADCOUNT, DURUNURI_WORKERS_BELOW,
+  minHourlyWageFor, previousPensionBase, pensionBasePeriodLabel,
+  WORKERS_COMP_COMMUTE_PERMILLE, WAGE_CLAIM_LEVY_PERMILLE, workersCompFor,
+  INSURANCE_RATES, insuranceRatesFor, PENSION_RATE_LAW, PENSION_BASE_START_MONTH, UNEMP_EXTRA_HEADCOUNT, UNEMP_RATE_PROPOSAL,
+  DURUNURI_WORKERS_BELOW, durunuriFor, type InsuranceRateYear,
 } from '@/lib/krInsuranceRates'
 import { HUMAN_SERVICE_WITHHOLDING_CHANGE, LOCAL_INCOME_TAX_RATIO, NONTAX_MEAL_MONTHLY, humanServiceWithholdingRateAt } from '@/lib/krIncomeTax'
 import {
-  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_LONG_TERM_MONTHS, WEEKLY_HOLIDAY_MIN_HOURS, DAILY_WORKER_COVERAGE, weeklyHolidayHours,
+  INSURANCE_MIN_MONTHLY_HOURS, UNEMP_LONG_TERM_MONTHS, WEEKLY_HOLIDAY_MIN_HOURS, DAILY_WORKER_COVERAGE, EI_INCOME_BASIS, weeklyHolidayHours,
 } from '@/lib/krHourlyPay'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { calc4Insurance, pensionBaseForYear, yearViewLabel, PART_TIME_WEEKS_PER_MONTH, UI_BENEFIT_DAYS_RANGE } from './fourInsuranceUtils'
 import s from './four-insurance.module.css'
@@ -45,12 +46,16 @@ const fmtComma = (v: string): string => {
   return parseInt(num, 10).toLocaleString('ko-KR')
 }
 
-const man = (v: number): string => `${(v / 10_000).toLocaleString('ko-KR')}만`
+/** 금액 글자 — 만원 단위(270만), 1억 이상은 억(6억 — 두루누리 재산 기준) */
+const man = (v: number): string => v >= 100_000_000
+  ? `${Math.floor(v / 100_000_000)}억${v % 100_000_000 ? ` ${(v % 100_000_000 / 10_000).toLocaleString('ko-KR')}만` : ''}`
+  : `${(v / 10_000).toLocaleString('ko-KR')}만`
 const r4 = (n: number) => Math.round(n * 1e4) / 1e4
 
-/* 2026년 변경 안내(직장인 탭) — 2025 → 2026 요율 (lib/krInsuranceRates) */
-const R25 = INSURANCE_RATES[2025]
-const R26 = INSURANCE_RATES[2026]
+/* 적용 연도 — 요율표(lib/krInsuranceRates)에 있는 해. 기본값은 기준일이 속한 해(1월 1일에 저절로 넘어간다),
+   버튼은 기본 연도의 앞 해부터(다음 해 요율이 이미 표에 있으면 그 해까지) */
+const RATE_YEARS = (Object.keys(INSURANCE_RATES).map(Number) as InsuranceRateYear[]).sort((a, b) => a - b)
+const isRateYear = (y: number): y is InsuranceRateYear => (RATE_YEARS as number[]).includes(y)
 /* 고용안정·직업능력개발 요율 구간의 상시근로자 수 (150인 · 1,000인) — lib 시행령 §12①1호 */
 const HC = UNEMP_EXTRA_HEADCOUNT
 
@@ -64,17 +69,23 @@ function useAsOfDate(buildDate: string): string {
   return useSyncExternalStore(noopSubscribe, todayStr, () => buildDate)
 }
 
-// 산재보험 업종 — 요율 단일 소스 lib/krInsuranceRates (고시 천분율 ‰ → 화면 % = ÷10)
+// 산재보험 업종 — 요율 단일 소스 lib/krInsuranceRates (고시 천분율 ‰ → 화면 % = ÷10). 그 해 고시 전이면 앞 해 고시 요율
 type IndustryOption = { key: string; name: string; rate: number } // rate: %
-const industryOptions = (year: 2025 | 2026): IndustryOption[] => [
-  ...WORKERS_COMP_INDUSTRIES[year].map(i => ({ key: i.key, name: i.name, rate: i.permille / 10 })),
+const industryOptions = (year: number): IndustryOption[] => [
+  ...workersCompFor(year).industries.map(i => ({ key: i.key, name: i.name, rate: i.permille / 10 })),
   { key: 'custom', name: '직접 입력', rate: 0.5 },
 ]
 // 전 업종 공통 가산: 출퇴근재해 0.06% + 임금채권부담금 0.06%
 const WORKERS_EXTRA_RATE = (WORKERS_COMP_COMMUTE_PERMILLE + WAGE_CLAIM_LEVY_PERMILLE) / 10
 
-// 2026년 최저시급 (참고) — lib/krInsuranceRates 단일 소스 (고용노동부 고시 10,320원)
-const MIN_WAGE_2026 = MIN_HOURLY_WAGE[2026]
+/* 요율 변경 안내 한 줄 — 앞 해와 같으면 '동결' */
+const rateChange = (from: number, to: number, unit: '%p' | '%') => {
+  if (from === to) return '동결'
+  const d = unit === '%p' ? r4(to - from) : +((to / from - 1) * 100).toFixed(1)
+  return `${Math.abs(d)}${unit} ${d > 0 ? '↑' : '↓'}`
+}
+/* 요율 '앞 해 → 올해' — 같으면 한 번만('7.19%' — '7.19% → 7.19%'로 쓰지 않는다) */
+const rateSpan = (from: number, to: number) => (from === to ? `${to}%` : `${from}% → ${to}%`)
 
 // 핵심 계산: ./fourInsuranceUtils.ts (calc4Insurance — 골든 테스트 대상)
 
@@ -83,8 +94,20 @@ const MIN_WAGE_2026 = MIN_HOURLY_WAGE[2026]
 // ─────────────────────────────────────────────
 export default function FourInsuranceClient({ buildDate }: { buildDate?: string }) {
   const [tab, setTab] = useState<'employee' | 'employer' | 'partTime' | 'freelance'>('employee')
-  const [year, setYear] = useState<2025 | 2026>(2026)
   const asOf = useAsOfDate(buildDate ?? todayStr())
+  // 고른 연도 — 고르기 전에는 기준일이 속한 해(표에 없으면 가장 가까운 해)
+  const defaultYear = insuranceRatesFor(yearOf(asOf)).year
+  const [yearSel, setYear] = useState<InsuranceRateYear | null>(null)
+  const year: InsuranceRateYear = yearSel ?? defaultYear
+  const yearOptions = RATE_YEARS.filter(y => y >= defaultYear - 1 || y === year)
+  const prevRates = isRateYear(year - 1) ? INSURANCE_RATES[year - 1 as InsuranceRateYear] : null
+  const curRates = INSURANCE_RATES[year]
+  const wc = workersCompFor(year)
+  const duru = durunuriFor(asOf)
+  const minWage = minHourlyWageFor(year)
+  /* 2027년부터 고용보험 적용 제외가 근로시간이 아니라 소득 기준(고용보험법 §10①2호 개정, 금액은 시행령 개정 전) */
+  const eiIncomeBasis = year >= EI_INCOME_BASIS.sinceYear
+  const unempProposal = year === UNEMP_RATE_PROPOSAL.year && curRates.unemp.employee !== UNEMP_RATE_PROPOSAL.employee
   const { pensionPeriod, pensionPrev, pensionLabel, viewLabel } = useMemo(() => {
     const p = pensionBaseForYear(year, asOf)
     return {
@@ -108,8 +131,9 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
   const [customWorkersRate, setCustomWorkersRate] = useState<string>('0.5')
   const [bonus, setBonus] = useState<string>('0')
 
-  // ── TAB 3 ─
-  const [hourlyWage, setHourlyWage] = useState<string>(MIN_WAGE_2026.toString())
+  // ── TAB 3 ─ — 시급을 고치기 전에는 고른 연도의 최저시급
+  const [hourlyWageSel, setHourlyWage] = useState<string | null>(null)
+  const hourlyWage = hourlyWageSel ?? minWage.toString()
   const [weekHours, setWeekHours] = useState<number>(20)
 
   // ── TAB 4 ─
@@ -155,11 +179,11 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
   const annualPerEmployee = employerCalc.companyTotalCost * 12 + parseComma(bonus)
   const annualTotal = annualPerEmployee * headN
 
-  // 두루누리 자격
+  // 두루누리 자격 — 보수 기준은 고시(lib DURUNURI, 2027-12-31까지)
   const isDuruEligible = useMemo(() => {
     const monthly = parseComma(empSalary)
-    return monthly < 2_700_000 && headN < DURUNURI_WORKERS_BELOW
-  }, [empSalary, headN])
+    return monthly < duru.rule.payBelow && headN < DURUNURI_WORKERS_BELOW
+  }, [empSalary, headN, duru])
 
   // ─────────────────────────────────────────────
   // TAB 3 계산
@@ -184,8 +208,9 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
       year,
       pensionPeriod,
     })
-    // 월 60시간 미만이면 국민·건강·고용 가입 의무가 없어 근로자 공제 0 (산재는 사업주 부담)
-    const employeeDeduction = isOver60h ? calc.employeeTotal : 0
+    // 월 60시간 미만이면 국민·건강(·2026년까지 고용) 가입 의무가 없다 (산재는 사업주 부담).
+    // 2027년부터 고용보험은 소득 기준 — 금액이 정해지지 않아 알바 급여 계산기(lib insuranceCoverage)처럼 적용으로 가정
+    const employeeDeduction = isOver60h ? calc.employeeTotal : (eiIncomeBasis ? calc.unempEmp : 0)
 
     return {
       monthlySalary, monthlyHours, weeklyExtra: monthlyExtra,
@@ -201,7 +226,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
         net: monthlySalary,
       },
     }
-  }, [hourlyWage, weekHours, year, pensionPeriod])
+  }, [hourlyWage, weekHours, year, pensionPeriod, eiIncomeBasis])
 
   // ─────────────────────────────────────────────
   // TAB 4 계산
@@ -233,6 +258,21 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
       diffCompanyCost: empResult.companyTotalCost - amt,
     }
   }, [flAmount, flTaxFree, year, pensionPeriod])
+
+  /* 적용 연도 버튼 — 직장인·사업주·프리랜서 탭이 같이 쓴다(고른 값은 탭 사이에 이어진다) */
+  const yearToggle = (
+    <div className={s.yearToggle} role="group" aria-label="적용 연도">
+      {yearOptions.map(y => (
+        <button key={y} type="button" aria-pressed={year === y} className={`${s.yearBtn} ${year === y ? s.yearActive : ''}`} onClick={() => setYear(y)}>{y}년</button>
+      ))}
+    </div>
+  )
+  /* 국민연금 요율 변경 한 줄의 덧붙임 — 첫 인상인 해는 '28년 만', 그 뒤는 단계 인상 일정 */
+  const pensionRaiseNote = prevRates && curRates.pension.total > prevRates.pension.total
+    ? (prevRates.pension.total === INSURANCE_RATES[RATE_YEARS[0]].pension.total
+      ? `, ${PENSION_RATE_LAW.flatSinceYear}년 이후 ${year - PENSION_RATE_LAW.flatSinceYear}년 만의 인상`
+      : `, 해마다 ${PENSION_RATE_LAW.stepTotal}%p씩 ${PENSION_RATE_LAW.finalYear}년 ${PENSION_RATE_LAW.finalTotal}%까지`)
+    : ''
 
   // ─────────────────────────────────────────────
   // 복사
@@ -350,10 +390,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                 </div>
               </div>
             </div>
-            <div className={s.yearToggle} role="group" aria-label="적용 연도">
-              <button type="button" aria-pressed={year === 2025} className={`${s.yearBtn} ${year === 2025 ? s.yearActive : ''}`} onClick={() => setYear(2025)}>2025년</button>
-              <button type="button" aria-pressed={year === 2026} className={`${s.yearBtn} ${year === 2026 ? s.yearActive : ''}`} onClick={() => setYear(2026)}>2026년</button>
-            </div>
+            {yearToggle}
           </div>
 
           {/* HERO */}
@@ -414,15 +451,19 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
           )}
 
-          {/* 2026년 변경 안내 */}
-          {year === 2026 && (
+          {/* 연도 변경 안내 — 고른 해와 앞 해 요율 비교 */}
+          {prevRates && (
             <div className={s.noticeCard}>
-              <span className={s.noticeBadge}>2026년 적용 요율</span>
-              <div>2025년 대비 주요 변경사항:</div>
+              <span className={s.noticeBadge}>{year}년 적용 요율</span>
+              <div>{year - 1}년 대비 주요 변경사항:</div>
               <ul>
-                <li>국민연금 <strong>{R25.pension.total}% → {R26.pension.total}%</strong> ({r4(R26.pension.total - R25.pension.total)}%p ↑, {PENSION_RATE_LAW.flatSinceYear}년 이후 {2026 - PENSION_RATE_LAW.flatSinceYear}년 만의 인상)</li>
-                <li>건강보험 <strong>{R25.health.total}% → {R26.health.total}%</strong> ({r4(R26.health.total - R25.health.total)}%p ↑)</li>
-                <li>장기요양 <strong>{R25.ltc.rateOfSalary}% → {R26.ltc.rateOfSalary}%</strong> ({((R26.ltc.rateOfSalary / R25.ltc.rateOfSalary - 1) * 100).toFixed(1)}% ↑)</li>
+                <li>국민연금 <strong>{rateSpan(prevRates.pension.total, curRates.pension.total)}</strong> ({rateChange(prevRates.pension.total, curRates.pension.total, '%p')}{pensionRaiseNote})</li>
+                <li>건강보험 <strong>{rateSpan(prevRates.health.total, curRates.health.total)}</strong> ({rateChange(prevRates.health.total, curRates.health.total, '%p')})</li>
+                <li>장기요양 <strong>{rateSpan(prevRates.ltc.rateOfSalary, curRates.ltc.rateOfSalary)}</strong> ({rateChange(prevRates.ltc.rateOfSalary, curRates.ltc.rateOfSalary, '%')})</li>
+                {curRates.unemp.employee !== prevRates.unemp.employee
+                  ? <li>고용보험(근로자) <strong>{rateSpan(prevRates.unemp.employee, curRates.unemp.employee)}</strong> ({rateChange(prevRates.unemp.employee, curRates.unemp.employee, '%p')})</li>
+                  : unempProposal && <li>고용보험(근로자) <strong>{curRates.unemp.employee}%</strong> — 정부가 근로자·사업주 각 {UNEMP_RATE_PROPOSAL.employee}%로 올리는 시행령 개정을 추진 중이지만 아직 개정 전이라 현행 요율로 계산합니다</li>}
+                {year === EI_INCOME_BASIS.sinceYear && <li>고용보험 적용 기준 — 근로시간(월 {INSURANCE_MIN_MONTHLY_HOURS}시간·주 {WEEKLY_HOLIDAY_MIN_HOURS}시간)이 아니라 <strong>보수(소득) 기준</strong>으로 바뀝니다(고용보험법 개정, 금액은 시행령 개정 전)</li>}
                 <li>국민연금 기준소득월액 상한 <strong>{pensionPrev ? `${man(pensionPrev.max)} → ` : ''}{man(pensionPeriod.max)}원</strong> ({pensionLabel} · 매년 {PENSION_BASE_START_MONTH}월 조정)</li>
                 <li>국민연금 기준소득월액 하한 <strong>{pensionPrev ? `${man(pensionPrev.min)} → ` : ''}{man(pensionPeriod.min)}원</strong></li>
               </ul>
@@ -507,10 +548,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               <p className={s.oneHint}>사업장의 사업종류 기준 · 근로복지공단 고지서로 확인</p>
             </div>
 
-            <div className={s.yearToggle} role="group" aria-label="적용 연도">
-              <button type="button" aria-pressed={year === 2025} className={`${s.yearBtn} ${year === 2025 ? s.yearActive : ''}`} onClick={() => setYear(2025)}>2025년</button>
-              <button type="button" aria-pressed={year === 2026} className={`${s.yearBtn} ${year === 2026 ? s.yearActive : ''}`} onClick={() => setYear(2026)}>2026년</button>
-            </div>
+            {yearToggle}
           </div>
 
           {/* HERO */}
@@ -538,7 +576,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.card}>
               <div className={s.cardLabel}>
                 <span>근로자 vs 사업주 부담</span>
-                <span className={s.cardLabelHint}>{year}년 요율</span>
+                <span className={s.cardLabelHint}>{year}년 요율{wc.fallback ? ` · 산재 ${wc.year}년 고시` : ''}</span>
               </div>
               <div className="tableScroll">
                 <table className={s.dualTable}>
@@ -617,14 +655,14 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             <div className={s.duruCard}>
               <span className={s.duruBadge}>두루누리 지원 대상</span>
               <p>
-                월급여 270만원 미만 ✓ · 사업장 {DURUNURI_WORKERS_BELOW}인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
+                월급여 {man(duru.rule.payBelow)}원 미만 ✓ · 사업장 {DURUNURI_WORKERS_BELOW}인 미만 ✓ — 두루누리 사회보험료 지원 대상에 해당될 수 있습니다.
               </p>
               <p style={{ marginTop: 8 }}>
-                <strong>국민연금·고용보험을 최대 80%까지 36개월간 지원</strong>받을 수 있습니다.
+                <strong>국민연금·고용보험을 최대 {Math.round(duru.rule.supportRatio * 100)}%까지 {duru.rule.maxMonths}개월간 지원</strong>받을 수 있습니다{duru.inForce ? '' : '(기준은 새 고시로 확인)'}.
               </p>
               <ul>
-                <li>입사일 직전 6개월간 고용 이력 없음</li>
-                <li>재산 6억 미만 · 종합소득 4,300만 미만</li>
+                <li>신규 가입자 — 국민연금은 처음 가입했거나 지원 신청일 직전 {duru.rule.pensionNewLookbackMonths / 12}년간 사업장 가입 이력 없음</li>
+                <li>재산 {man(duru.rule.propertyBelow)} 미만 · 종합소득 {man(duru.rule.incomeBelow)} 미만</li>
                 <li>4대보험 취득신고 시 함께 신청</li>
                 <li>국민연금공단 1355 상담</li>
               </ul>
@@ -645,7 +683,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           <div className={s.card}>
             <div className={s.cardLabel}>
               <span>알바 근무 정보</span>
-              <span className={s.cardLabelHint}>2026 최저시급 {fmt(MIN_WAGE_2026)}원</span>
+              <span className={s.cardLabelHint}>{year} 최저시급 {fmt(minWage)}원</span>
             </div>
             <div className={`${s.gridTwo} ${s.gridStack}`}>
               <div>
@@ -694,7 +732,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
-                ① {DAILY_WORKER_COVERAGE.minMonths}개월 이상 + 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상 → 국민·건강·고용 의무
+                ① {DAILY_WORKER_COVERAGE.minMonths}개월 이상 + 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상 → {eiIncomeBasis ? '국민·건강' : '국민·건강·고용'} 의무
                 <span className={`${s.statusBadge} ${partTimeCalc.isOver60h ? s.statusYes : s.statusNo}`} style={{ marginLeft: 10 }}>
                   {partTimeCalc.isOver60h ? '✓ 의무' : '✕ 면제'}
                 </span>
@@ -705,6 +743,12 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                   {partTimeCalc.isOver15h ? '✓ 발생' : '✕ 없음'}
                 </span>
               </div>
+              {eiIncomeBasis && (
+                <div style={{ fontSize: 15, color: 'var(--muted)' }}>
+                  고용보험 → {EI_INCOME_BASIS.sinceYear}년부터 근로시간이 아니라 보수(소득) 기준 — 금액이 정해지기 전이라 적용으로 계산
+                  <span className={`${s.statusBadge} ${s.statusYes}`} style={{ marginLeft: 10 }}>✓ 적용 가정</span>
+                </div>
+              )}
               <div style={{ fontSize: 15, color: 'var(--muted)' }}>
                 ③ 산재보험 → 모든 근로자 (시간 무관)
                 <span className={`${s.statusBadge} ${s.statusOnly}`} style={{ marginLeft: 10 }}>✓ 항상 적용</span>
@@ -724,7 +768,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
               </div>
               <div className={`${s.scenarioCard} ${s.scenarioCardB}`}>
                 <p className={s.scenarioTitle}>시나리오 B</p>
-                <p className={s.scenarioName}>{partTimeCalc.isOver60h ? `4대보험 가입 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간↑ 의무)` : `국민·건강·고용 미적용 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만)`}</p>
+                <p className={s.scenarioName}>{partTimeCalc.isOver60h ? `4대보험 가입 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간↑ 의무)` : eiIncomeBasis ? `국민·건강 미적용 · 고용보험만 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만)` : `국민·건강·고용 미적용 (월 ${INSURANCE_MIN_MONTHLY_HOURS}시간 미만)`}</p>
                 <div className={s.scenarioRow}><span>세전 월급</span><strong>{fmtKRW(partTimeCalc.withCoverage.gross)}</strong></div>
                 <div className={s.scenarioRow}><span>4대보험 공제</span><strong>{partTimeCalc.withCoverage.deduction > 0 ? `−${fmtKRW(partTimeCalc.withCoverage.deduction)}` : '0원'}</strong></div>
                 <div className={s.scenarioBig}><span>실수령</span><strong>{fmtKRW(partTimeCalc.withCoverage.net)}</strong></div>
@@ -747,7 +791,9 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
           )}
           {parseComma(hourlyWage) > 0 && !partTimeCalc.isOver60h && (
             <div className={s.interpretCard}>
-              월 근무시간이 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이라 <strong>국민·건강·고용보험 가입 의무가 없습니다</strong>(근로자 공제 0원). 산재보험만 사업주가 부담합니다. 단, 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상이거나 {UNEMP_LONG_TERM_MONTHS}개월 이상 계속 근로 시 가입 대상이 될 수 있습니다.
+              {eiIncomeBasis
+                ? <>월 근무시간이 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이라 <strong>국민·건강보험 가입 의무가 없습니다</strong>. 고용보험은 {EI_INCOME_BASIS.sinceYear}년부터 근로시간이 아니라 보수가 시행령 소득기준 이상인지로 정하는데, 그 금액이 아직 정해지지 않아 적용으로 계산했습니다({UNEMP_LONG_TERM_MONTHS}개월 이상 계속 일하면 금액과 관계없이 적용). 산재보험은 사업주가 부담합니다.</>
+                : <>월 근무시간이 {INSURANCE_MIN_MONTHLY_HOURS}시간 미만이라 <strong>국민·건강·고용보험 가입 의무가 없습니다</strong>(근로자 공제 0원). 산재보험만 사업주가 부담합니다. 단, 월 {INSURANCE_MIN_MONTHLY_HOURS}시간 이상이거나 {UNEMP_LONG_TERM_MONTHS}개월 이상 계속 근로 시 가입 대상이 될 수 있습니다.</>}
             </div>
           )}
 
@@ -798,10 +844,7 @@ export default function FourInsuranceClient({ buildDate }: { buildDate?: string 
                 </div>
               </div>
             </div>
-            <div className={s.yearToggle} role="group" aria-label="적용 연도">
-              <button type="button" aria-pressed={year === 2025} className={`${s.yearBtn} ${year === 2025 ? s.yearActive : ''}`} onClick={() => setYear(2025)}>2025년</button>
-              <button type="button" aria-pressed={year === 2026} className={`${s.yearBtn} ${year === 2026 ? s.yearActive : ''}`} onClick={() => setYear(2026)}>2026년</button>
-            </div>
+            {yearToggle}
           </div>
 
           {/* HERO */}

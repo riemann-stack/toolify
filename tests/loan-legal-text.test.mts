@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   STRESS_PHASES, CURRENT_PHASE, DSR_DEFAULTS, DSR_LIMIT_PCT, PRICE_CAP_TEXT, PRICE_CAP_AMOUNTS, PRICE_CAP_RANGE_TEXT,
-  priceCapLoan, appliedStressRate, pctNum, pctText, eokText, fmtManwon, dotDay, untilText,
+  priceCapLoan, appliedStressRate, pctNum, pctText, eokText, fmtManwon, dotDay, untilText, localDeferralActive,
 } from '../app/tools/finance/dsr/dsrUtils'
 import {
   DSR_LIMIT_RATIO, DSR_LIMIT_RATIO_NONBANK, LTV_NON_REGULATED, LTV_FIRST_TIME_MAX, LTV_REGULATED_NO_HOME,
@@ -97,5 +97,14 @@ describe('지방 주담대 스트레스 DSR 유예 기한 문구', () => {
     const { until, announced } = STRESS_LOCAL_MORTGAGE_DEFERRAL
     for (const d of [until, announced]) assert.match(d, /^\d{4}-\d{2}-\d{2}$/)
     assert.ok(announced < until)
+  })
+  test('기한 날까지는 유예 중, 다음 날부터 \'유예됐음\' 문구 (빌드 날짜로 바뀐다)', () => {
+    const { until } = STRESS_LOCAL_MORTGAGE_DEFERRAL
+    const [y, m, d] = until.split('-').map(Number)
+    const t = new Date(y, m - 1, d + 1)
+    const next = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`
+    assert.equal(localDeferralActive(until), true)
+    assert.equal(localDeferralActive(next), false)
+    assert.equal(localDeferralActive('2026-12-31'), until >= '2026-12-31')
   })
 })

@@ -129,7 +129,7 @@ const W_DROP = floorWon(DEF.revenue * humanServiceWithholdingTotalAt(W_CHANGE_YE
 
 export const metadata = buildMetadata({
   path: '/tools/finance/freelance-tax',
-  title: '프리랜서 종합소득세 계산기 — 단순경비율 자동 + 공제 시뮬 + 시나리오 비교 (2026년)',
+  title: `프리랜서 종합소득세 계산기 — 단순경비율 자동 + 공제 시뮬 + 시나리오 비교 (${FREELANCE_TAX_YEAR}년 귀속)`,
   description:
     `국세청 고시 업종별 단순경비율 자동 적용 + ${BRACKET_STEPS}단계 누진세율과 노란우산·연금저축 절세 시나리오 5종 비교. 다음 5월 종합소득세 신고 D-day.`,
   keywords: [
@@ -145,7 +145,7 @@ export const metadata = buildMetadata({
     '복식부기 의무', '간편장부', '장부작성',
     '지방소득세', '가산세', '무신고 가산세',
     '부업 프리랜서', '직장인 부업 종소세', '겸업 신고',
-    '2026년 종합소득세', '프리랜서 절세',
+    `${FREELANCE_TAX_YEAR}년 종합소득세`, '프리랜서 절세',
   ],
 })
 

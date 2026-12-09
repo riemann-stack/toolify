@@ -2,14 +2,14 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import { useMemo, useState, useSyncExternalStore } from 'react'
-import { todayStr } from '@/lib/date'
-import { pensionBaseAt } from '@/lib/krInsuranceRates'
+import { todayStr, yearOf } from '@/lib/date'
+import { pensionBaseAt, minHourlyWageFor, minHourlyWageYearFor } from '@/lib/krInsuranceRates'
 import { WITHHOLDING_CHILD_AGE } from '@/lib/krIncomeTax'
 import { childTaxCredit } from '@/lib/krYearEndTax'
 import styles from './salary.module.css'
 import RollingNumber from '@/components/RollingNumber'
 import {
-  NON_TAXABLE_ITEMS, MIN_HOURLY_WAGE_2026,
+  NON_TAXABLE_ITEMS, salaryRateYearAt,
   calcSalary, reverseCalcSalary,
   calcHourlyWage, getSalaryPercentile,
   buildNetTargetTable,
@@ -33,9 +33,9 @@ const comma = (v: string): string => {
   return n ? parseInt(n, 10).toLocaleString('ko-KR') : ''
 }
 
-/* 기준일 — 국민연금 기준소득월액 상·하한(매년 7월 개정) 구간 선택용.
+/* 기준일 — 4대보험 요율 연도(1월 1일)·국민연금 기준소득월액 상·하한(매년 7월 개정) 구간·최저시급 선택용.
    SSG와 hydration 첫 렌더는 page.tsx가 넘긴 빌드일을 같이 쓰고(불일치 없음), 직후 기기 날짜로 재평가
-   (4-insurance · national-pension과 같은 패턴) */
+   (4-insurance · national-pension과 같은 패턴) — 12월 31일에 빌드한 화면을 1월 1일에 열어도 새해 요율로 다시 계산 */
 const noopSubscribe = () => () => {}
 function useAsOfDate(buildDate: string): string {
   return useSyncExternalStore(noopSubscribe, todayStr, () => buildDate)
@@ -63,6 +63,9 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
   const [tab, setTab] = useState<Tab>('main')
   const asOf = useAsOfDate(buildDate ?? todayStr())
   const pensionBase = useMemo(() => pensionBaseAt(asOf), [asOf])
+  const rateYear = salaryRateYearAt(asOf)
+  const minWageYear = minHourlyWageYearFor(yearOf(asOf))
+  const minWage = minHourlyWageFor(minWageYear)
 
   /* 공통 입력 */
   const [annualMan, setAnnualMan] = useState('5,000')
@@ -101,9 +104,9 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
     if (!valid) return null
     return calcSalary({
       grossYearly: annualGross, dependents, childrenCount,
-      nonTaxableMonthly, isInsured: true, pensionBase,
+      nonTaxableMonthly, isInsured: true, pensionBase, rateYear,
     })
-  }, [valid, annualGross, dependents, childrenCount, nonTaxableMonthly, pensionBase])
+  }, [valid, annualGross, dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear])
 
   const percentile = useMemo(() => getSalaryPercentile(annualGross), [annualGross])
 
@@ -113,13 +116,13 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
   const reverseResult = useMemo(() => {
     if (targetNetMonthly < 500_000) return null
     return reverseCalcSalary({
-      targetNetMonthly, dependents, childrenCount, nonTaxableMonthly, pensionBase,
+      targetNetMonthly, dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear,
     })
-  }, [targetNetMonthly, dependents, childrenCount, nonTaxableMonthly, pensionBase])
+  }, [targetNetMonthly, dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear])
 
   const targetTable = useMemo(
-    () => buildNetTargetTable(dependents, childrenCount, nonTaxableMonthly, pensionBase),
-    [dependents, childrenCount, nonTaxableMonthly, pensionBase],
+    () => buildNetTargetTable(dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear),
+    [dependents, childrenCount, nonTaxableMonthly, pensionBase, rateYear],
   )
 
   /* 실수령액 탭 — 체감 시급 옵션 (통합) */
@@ -201,7 +204,7 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
           { label: '국민건강보험공단', href: 'https://www.nhis.or.kr' },
         ]}
       >
-        2026년 4대보험 요율
+        {rateYear}년 4대보험 요율
       </Disclaimer>
 
       {/* 탭 */}
@@ -555,15 +558,15 @@ export default function SalaryClient({ buildDate }: { buildDate?: string }) {
                 </div>
               </div>
 
-              {hourly.perceivedHourlyNet < MIN_HOURLY_WAGE_2026 && (
+              {hourly.perceivedHourlyNet < minWage && (
                 <div className={styles.warnBox}>
-                  <strong>체감 시급이 2026년 최저시급({won(MIN_HOURLY_WAGE_2026)})보다 낮습니다.</strong>
+                  <strong>체감 시급이 {minWageYear}년 최저시급({won(minWage)})보다 낮습니다.</strong>
                   {' '}출퇴근·야근 부담이 큰 직장 환경입니다. 직장 환경 점검을 권장합니다.
                 </div>
               )}
 
               <div className={styles.infoBox}>
-                <strong>참고</strong> — 2026년 최저시급 {won(MIN_HOURLY_WAGE_2026)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
+                <strong>참고</strong> — {minWageYear}년 최저시급 {won(minWage)} · 연간 노동시간은 최근 OECD 통계 기준 한국 1,800시간대로 OECD 평균(약 1,750시간)보다 깁니다. 같은 연봉이라도 출퇴근 30분 vs 90분 차이로 체감 시급이 약 8% 차이날 수 있습니다.
               </div>
             </>
           )}

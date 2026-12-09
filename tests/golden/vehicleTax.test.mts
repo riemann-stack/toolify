@@ -1,5 +1,6 @@
 /* 골든 테스트 — 자동차 취득세·자동차세 (lib/krVehicleTax.ts + finance/car-tax calcCarTax + finance/car-cost 자동차세)
-   기대값은 지방세법·지방세특례제한법 산식 손계산값 (과세연도 2026).
+   기대값은 지방세법·지방세특례제한법 산식 손계산값 (과세연도 2026 — calcCarTax에 2026을 넘긴다.
+   과세연도는 날짜에서 정해지므로(vehicleTaxYearAt) 2027년에 달라지는 것 — 등록연도·연납 일수·경차 유류세 환급 문구 — 은 아래에서 따로 본다).
    · 자동차세 §127①: 비영업용 승용 cc당 80원(1,000cc↓)·140원(1,600cc↓)·200원(초과), 영업용 18·18·19·19·24원
      전기·수소(그 밖의 승용) 비영업용 10만원 정액. 지방교육세 §151①7호: 자동차세액 × 30% → 전기차 13만원
      (납세의무자는 비영업용 승용 자동차세만 — §150 7호. 영업용은 지방교육세 없음)
@@ -15,15 +16,18 @@ import assert from 'node:assert/strict'
 import {
   carTaxPerCc, annualTaxByCC, annualTaxAgeDiscount, carAgeFromYears, dieselEnvFeeApplies, bondRateFor,
   ACQUISITION_TAX_RATES, EV_TAX_CAP, LIGHT_TAX_CAP, MULTI_CHILD_TAX_CAP, TWO_CHILD_TAX_RATE, TWO_CHILD_TAX_CAP,
-  EV_ANNUAL_TAX, EDU_TAX_RATE, ANNUAL_PREPAY_DISCOUNT, VEHICLE_TAX_YEAR, DIESEL_ENV_FEE_LAST_REG_YEAR,
+  EV_ANNUAL_TAX, EDU_TAX_RATE, ANNUAL_PREPAY_DISCOUNT, VEHICLE_TAX_RULES_YEAR, DIESEL_ENV_FEE_LAST_REG_YEAR,
+  vehicleTaxYearAt, prepayDiscountRate, LIGHT_CAR_FUEL_REFUND,
 } from '../../lib/krVehicleTax'
-import { calcCarTax, TAX_BASE_YEAR, type CarTaxInputs } from '../../app/tools/finance/car-tax/carTaxData'
+import {
+  calcCarTax, lightFuelRefundText, rulesBasisText, savingTips, type CarTaxInputs,
+} from '../../app/tools/finance/car-tax/carTaxData'
 import { autoTaxYearlyForCC, AUTO_TAX_BRACKETS, EV_AUTO_TAX } from '../../app/tools/finance/car-cost/carCostUtils'
 
-const car = (o: Partial<CarTaxInputs> = {}) => calcCarTax({
+const car = (o: Partial<CarTaxInputs> = {}, taxYear = 2026) => calcCarTax({
   carPrice: 30_000_000, carType: 'normal', fuelType: 'gasoline', cc: 1998, yearsSinceReg: 0, regionId: 'seoul',
   monthlyKm: 0, efficiencyKmL: 12, prepay: false, exemption: 'none', yearsToHold: 1, ...o,
-})
+}, taxYear)
 
 describe('자동차세 cc당 세액 §127① 경계', () => {
   test('비영업용 승용: 1,000 / 1,001 / 1,600 / 1,601cc', () => {
@@ -52,9 +56,8 @@ describe('차령 경감·연납·교육세·전기차', () => {
   test('경과 년수 → 차령 (등록한 해 = 1)', () => {
     assert.deepEqual([0, 2, 2.9, -1].map(carAgeFromYears), [1, 3, 3, 1])
   })
-  test('상수: 과세연도 2026 · 연납 공제 4.58% · 교육세 30% · 전기차 10만 (+교육세 = 13만)', () => {
-    assert.equal(VEHICLE_TAX_YEAR, 2026)
-    assert.equal(TAX_BASE_YEAR, VEHICLE_TAX_YEAR)
+  test('상수: 조문 대조 2026 · 연납 공제 4.58% · 교육세 30% · 전기차 10만 (+교육세 = 13만)', () => {
+    assert.equal(VEHICLE_TAX_RULES_YEAR, 2026)
     assert.equal(ANNUAL_PREPAY_DISCOUNT, 0.0458)
     assert.equal(EDU_TAX_RATE, 0.3)
     assert.equal(EV_ANNUAL_TAX, 100_000)
@@ -86,6 +89,32 @@ describe('공채·환경개선부담금', () => {
     assert.equal(dieselEnvFeeApplies('diesel', 2011), true)
     assert.equal(dieselEnvFeeApplies('diesel', 2012), false)
     assert.equal(dieselEnvFeeApplies('gasoline', 2000), false)
+  })
+})
+
+describe('과세연도는 날짜에서 — 2026-12-31 → 2027-01-01', () => {
+  test('vehicleTaxYearAt: 날짜의 해', () => {
+    assert.deepEqual(['2026-12-31', '2027-01-01', '2028-06-30'].map(vehicleTaxYearAt), [2026, 2027, 2028])
+  })
+  test('1월 연납 공제율 4.58%는 평년(334/365)·윤년(335/366) 모두 같다 — 2026~2035년', () => {
+    for (let y = 2026; y <= 2035; y++) assert.equal(Math.round(prepayDiscountRate(1, y) * 1e4) / 1e4, ANNUAL_PREPAY_DISCOUNT, String(y))
+  })
+  test('경유차 경과 15년: 2026년엔 2011 등록(부과), 2027년엔 2012 등록(비부과)', () => {
+    assert.ok(car({ fuelType: 'diesel', yearsSinceReg: 15 }, 2026).annualEnvFee > 0)
+    assert.equal(car({ fuelType: 'diesel', yearsSinceReg: 15 }, 2027).annualEnvFee, 0)
+    assert.ok(car({ fuelType: 'diesel', yearsSinceReg: 16 }, 2027).annualEnvFee > 0)
+  })
+  test('경차 유류세 환급 문구 — 기한(2026-12-31) 전 / 뒤', () => {
+    assert.equal(LIGHT_CAR_FUEL_REFUND.until, '2026-12-31')
+    assert.equal(lightFuelRefundText('2026-12-31'), '경차 유류세 환급 연 30만원 한도(2026년 12월 31일 구매분까지 — 2029년까지 늘리는 정부안은 확정 전)')
+    assert.equal(lightFuelRefundText('2027-01-01'), '경차 유류세 환급(연 30만원 한도)은 2026년 12월 31일 구매분까지였음 — 2029년까지 늘리는 개정이 공포되면 다시 반영')
+    const tip = (d: string) => savingTips(d).find(t => t.title === '경차 선택')?.detail ?? ''
+    assert.ok(tip('2026-12-06').endsWith(lightFuelRefundText('2026-12-06')))
+    assert.ok(tip('2027-01-02').endsWith(lightFuelRefundText('2027-01-02')))
+  })
+  test('기준 표기 — 조문 대조 해를 넘으면 그 해를 밝힌다', () => {
+    assert.equal(rulesBasisText(2026), '2026년 기준')
+    assert.equal(rulesBasisText(2027), '2026년 조문 기준(2027년 개정은 확인 뒤 반영)')
   })
 })
 

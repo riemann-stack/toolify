@@ -14,7 +14,8 @@ import GuideLayout, { guideMetadata, Ref, GuideSteps, GuideChecklist } from '../
 import DataFigure from '@/components/DataFigure'
 import Callout from '@/components/Callout'
 import Faq from '@/components/Faq'
-import { calcSalary, NON_TAXABLE_ITEMS, RATES_2026, SALARY_PENSION_BASE } from '@/app/tools/finance/salary/salaryUtils'
+import { calcSalary, NON_TAXABLE_ITEMS, salaryRates, salaryRateYearAt, SALARY_PENSION_BASE } from '@/app/tools/finance/salary/salaryUtils'
+import { todayStr } from '@/lib/date'
 import { calcSeverance, checkEligibility, parseDate, addDays, addMonths } from '@/app/tools/finance/severance/severanceUtils'
 import {
   EI_MID_MONTH_HIRE, INSURANCE_RATES, PENSION_BASE_SCHEDULE, WORK_HOURS_WEEK,
@@ -33,8 +34,9 @@ if (!GUIDE) throw new Error(`[guide] lib/guides에 없는 slug: ${SLUG}`)
 /** 글의 기준일 = 내용이 마지막으로 바뀐 날(레지스트리 updated) */
 const AS_OF = GUIDE.updated
 const [AS_Y, AS_M] = AS_OF.split('-').map(Number)
-/** calcSalary가 쓰는 요율 연도(RATES_2026) — INSURANCE_RATES 키와 같다 */
-const RATE_YEAR = 2026
+/** 글이 쓰는 요율 연도 = 기준일이 속한 해(INSURANCE_RATES 키). 글은 날짜가 박힌 해설이라 1월 1일에 저절로 넘기지 않고
+ *  calcSalary에 이 연도를 넘겨 고정한다 — 계산기는 새해 요율로 넘어가도 글의 숫자는 글 날짜와 함께 움직인다 */
+const RATE_YEAR = salaryRateYearAt(AS_OF)
 const ym = (s: string) => s.slice(0, 7)
 const ymLabel = (s: string) => { const [y, m] = s.split('-').map(Number); return `${y}년 ${m}월` }
 
@@ -43,7 +45,7 @@ const R = INSURANCE_RATES[RATE_YEAR]
 const PB = pensionBaseAt(AS_OF)
 const PB_LABEL = pensionBasePeriodLabel(PB)
 const MEAL = NON_TAXABLE_ITEMS.find(i => i.id === 'meal')?.monthlyMax ?? 0
-const LTC_RATIO = (RATES_2026.longTermCareRatio * 100).toFixed(2)
+const LTC_RATIO = (salaryRates(RATE_YEAR).longTermCareRatio * 100).toFixed(2)
 const EMP_TOTAL = Math.round(EMPLOYEE_INSURANCE_TOTAL_2026 * 1e4) / 1e4
 const TAX_MIN = Math.round(BRACKETS_2026[0].rate * 100)
 const TAX_MAX = Math.round(BRACKETS_2026[BRACKETS_2026.length - 1].rate * 100)
@@ -73,6 +75,7 @@ const NUMBERS = getGuide('numbers-2026-2027')
 /* 기준 시점이 계산기 기본값·규칙 시행 구간과 어긋나면 개발 중에 알린다 — 글 갱신 신호 */
 if (process.env.NODE_ENV !== 'production') {
   if (AS_Y !== RATE_YEAR) console.warn(`[guide ${SLUG}] 기준일 ${AS_OF}이 요율 연도 ${RATE_YEAR}와 다름 — 본문 연도·예시를 갱신하세요`)
+  if (salaryRateYearAt(todayStr()) !== RATE_YEAR) console.warn(`[guide ${SLUG}] 연봉 계산기가 ${salaryRateYearAt(todayStr())}년 요율로 넘어감(글은 ${RATE_YEAR}년) — 글을 갱신하세요`)
   if (SALARY_PENSION_BASE.from !== PB.from) console.warn(`[guide ${SLUG}] 연봉 계산기 국민연금 상·하한(${SALARY_PENSION_BASE.from}~)이 글 기준(${PB.from}~)과 다름 — 글을 갱신하세요`)
   if (!EI_NEXT_MONTH_NOW) console.warn(`[guide ${SLUG}] 고용보험 월 중간 입사 규칙이 기준일 ${AS_OF}에 '다음 달부터'가 아님 — 첫 달 표를 갱신하세요`)
 }
@@ -85,7 +88,7 @@ const man = (n: number) => `${(n / 10_000).toLocaleString('ko-KR')}만`
 const pct1 = (n: number) => `${n.toFixed(1)}%`
 
 /* ── 예시: 연봉 계산기와 같은 함수·같은 입력 규칙 (본인 1명 · 자녀 없음 · 식대 비과세) ── */
-const base = { dependents: 1, childrenCount: 0, isInsured: true, pensionBase: PB } as const
+const base = { dependents: 1, childrenCount: 0, isInsured: true, pensionBase: PB, rateYear: RATE_YEAR } as const
 const SCENARIOS = [30_000_000, 45_000_000, 90_000_000].map(y => ({
   y,
   r: calcSalary({ ...base, grossYearly: y, nonTaxableMonthly: MEAL }),

@@ -12,17 +12,22 @@ import {
   calcCarTax, ACQUISITION_TAX_RATES, EV_TAX_CAP, LIGHT_TAX_CAP, MULTI_CHILD_TAX_CAP, TWO_CHILD_TAX_CAP, TWO_CHILD_TAX_RATE,
   annualTaxByCC, annualTaxAgeDiscount, carAgeFromYears, EDU_TAX_RATE, ANNUAL_PREPAY_DISCOUNT, EV_ANNUAL_TAX,
   REGIONS, BOND_DISCOUNT_RATE, REGISTRATION_FEE, FUEL_TAX, DIESEL_ENV_FEE_LAST_REG_YEAR, bondRateFor, yearOf,
+  lightFuelRefundText, rulesBasisText,
   type CarTaxInputs, type CarTaxResult,
 } from './carTaxData'
 import {
-  CAR_TAX_PER_CC_NON_BUSINESS, CAR_TAX_AGE_DISCOUNT, LIGHT_CAR_CC_UNDER, LIGHT_CAR_RELIEF_UNTIL, LIGHT_CAR_FUEL_REFUND,
-  MULTI_CHILD_RELIEF, DISABLED_CAR_RELIEF, SEOUL_BOND_TIERS, VEHICLE_TAX_YEAR,
+  CAR_TAX_PER_CC_NON_BUSINESS, CAR_TAX_AGE_DISCOUNT, LIGHT_CAR_CC_UNDER, LIGHT_CAR_RELIEF_UNTIL,
+  MULTI_CHILD_RELIEF, DISABLED_CAR_RELIEF, SEOUL_BOND_TIERS, VEHICLE_TAX_RULES_YEAR, vehicleTaxYearAt,
   PREPAY_INTEREST_RATE, prepayDaysLeft, prepayYearDays, prepayDiscountRate,
 } from '@/lib/krVehicleTax'
+import { todayStr } from '@/lib/date'
 import { VAT_RATE } from '@/lib/krVat'
 import { GASOLINE_PRICE, DIESEL_PRICE, FUEL_PRICE_AS_OF } from '@/lib/krFuelPrices'
 
 /* ── 가이드 수치 — 전부 계산기와 같은 함수·상수로 빌드 시 계산 (정적 수치 드리프트 방지) ── */
+/** 빌드 날짜(KST)와 그 과세연도 — 등록연도·연납 일수·경차 유류세 환급 기한 문구가 따른다 */
+const TODAY = todayStr()
+const Y = vehicleTaxYearAt(TODAY)
 const won = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}원`
 /** 만 원 단위 (소수 1자리까지, 예: 254.7만) */
 const man = (n: number) => `${(Math.round(n / 1_000) / 10).toLocaleString('ko-KR')}만`
@@ -38,13 +43,13 @@ const DEF: CarTaxInputs = {
   carPrice: 30_000_000, carType: 'normal', fuelType: 'gasoline', cc: 1999, yearsSinceReg: 0,
   regionId: 'seoul', monthlyKm: 1500, efficiencyKmL: 12, prepay: true, exemption: 'none', yearsToHold: 5,
 }
-const D = calcCarTax(DEF)
+const D = calcCarTax(DEF, Y)
 const D_Y1 = D.yearlyBreakdown[0]
 const D_Y5 = D.yearlyBreakdown[D.yearlyBreakdown.length - 1]
 
 /* 4,000만 원 휘발유 2.0 vs 전기차 (5년, 서울, 월 1,500km, 연납) */
-const GAS40 = calcCarTax({ ...DEF, carPrice: 40_000_000 })
-const EV40 = calcCarTax({ ...DEF, carPrice: 40_000_000, carType: 'ev', fuelType: 'electric', cc: 0 })
+const GAS40 = calcCarTax({ ...DEF, carPrice: 40_000_000 }, Y)
+const EV40 = calcCarTax({ ...DEF, carPrice: 40_000_000, carType: 'ev', fuelType: 'electric', cc: 0 }, Y)
 const taxOnly = (r: CarTaxResult) => r.acquisitionTax + r.yearlyBreakdown.reduce((s, y) => s + y.carTax + y.eduTax, 0)
 const EV_TAX_GAP = taxOnly(GAS40) - taxOnly(EV40)
 const EV_ALL_GAP = GAS40.totalForPeriod - EV40.totalForPeriod
@@ -73,12 +78,12 @@ const CC_ROWS = [
 /* 연납 — 지방세법 §128③(2025.12.31 개정, 2026.1.1 이후 납세의무 성립분부터)·시행령 §125③⑥:
    1·3월 = 연세액 × 납부기한 다음 날~12.31 일수/365(윤년 366) × 이자율 5% · 6월 = 제2기분 세액 × 5% ·
    9월 = 제2기분 세액 × 남은 일수/184 × 5% (lib prepayDiscountRate). 1월 값은 계산기와 같은 lib ANNUAL_PREPAY_DISCOUNT */
-const PREPAY_DAYS_JAN = prepayDaysLeft(1)
+const PREPAY_DAYS_JAN = prepayDaysLeft(1, Y)
 const PREPAY_MONTHS = [
   { m: '1월', r: ANNUAL_PREPAY_DISCOUNT },
-  { m: '3월', r: prepayDiscountRate(3) },
-  { m: '6월', r: prepayDiscountRate(6) },
-  { m: '9월', r: prepayDiscountRate(9) },
+  { m: '3월', r: prepayDiscountRate(3, Y) },
+  { m: '6월', r: prepayDiscountRate(6, Y) },
+  { m: '9월', r: prepayDiscountRate(9, Y) },
 ]
 const PREPAY_2000 = annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE) * ANNUAL_PREPAY_DISCOUNT
 
@@ -116,7 +121,7 @@ export const metadata = buildMetadata({
   path: '/tools/finance/car-tax',
   title: '자동차 세금 종합 계산기 — 취득세·자동차세·유류세·공채까지',
   description:
-    `자동차 구매 시 취득세 + 공채 매입 + 등록비 + 매년 자동차세·지방교육세·환경부담금·유류세까지 한 화면에. 친환경차·다자녀·장애인 감면 자동 + 연납 약 ${pct(ANNUAL_PREPAY_DISCOUNT)} 할인 + 5/10년 누적 시뮬레이션 (2026년 기준).`,
+    `자동차 구매 시 취득세 + 공채 매입 + 등록비 + 매년 자동차세·지방교육세·환경부담금·유류세까지 한 화면에. 친환경차·다자녀·장애인 감면 자동 + 연납 약 ${pct(ANNUAL_PREPAY_DISCOUNT)} 할인 + 5/10년 누적 시뮬레이션.`,
   keywords: [
     '자동차 세금', '취득세 계산기', '자동차세 계산기', '자동차세 연납',
     '공채 매입', '도시철도채권', '지역개발채권', '유류세',
@@ -159,7 +164,7 @@ const FAQ_LD = [
   },
   {
     q: '자동차세 연납은 언제 얼마 할인되나요?',
-    a: `1월(16~31일)에 1년 치를 한꺼번에 내면 연세액 × 남은 일수(2월 1일~12월 31일, ${PREPAY_DAYS_JAN}일)/${prepayYearDays()} × 이자율 ${pct(PREPAY_INTEREST_RATE)}만큼 공제돼 실질 약 ${pct(ANNUAL_PREPAY_DISCOUNT, 2)}가 줄어듭니다(지방세법 §128③ — 남은 개월이 아니라 남은 일수로 셉니다). 3월 신청은 약 ${pct(PREPAY_MONTHS[1].r, 2)}, 6월은 ${pct(PREPAY_MONTHS[2].r, 2)}, 9월은 ${pct(PREPAY_MONTHS[3].r, 2)}로 늦을수록 작아집니다. 1,999cc 승용차(지방교육세 포함 연 ${won(annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE))})라면 1월 연납으로 약 ${won(PREPAY_2000)}을 아낍니다. 이자율은 지방세법 시행령으로 정해져 바뀔 수 있으니 신청 전 위택스 공지를 확인하세요. 위택스나 관할 구청에서 신청하며, 한 번 신청하면 다음 해부터 1월에 자동으로 연납 고지서가 나옵니다.`,
+    a: `1월(16~31일)에 1년 치를 한꺼번에 내면 연세액 × 남은 일수(2월 1일~12월 31일, ${PREPAY_DAYS_JAN}일)/${prepayYearDays(Y)} × 이자율 ${pct(PREPAY_INTEREST_RATE)}만큼 공제돼 실질 약 ${pct(ANNUAL_PREPAY_DISCOUNT, 2)}가 줄어듭니다(지방세법 §128③ — 남은 개월이 아니라 남은 일수로 셉니다). 3월 신청은 약 ${pct(PREPAY_MONTHS[1].r, 2)}, 6월은 ${pct(PREPAY_MONTHS[2].r, 2)}, 9월은 ${pct(PREPAY_MONTHS[3].r, 2)}로 늦을수록 작아집니다. 1,999cc 승용차(지방교육세 포함 연 ${won(annualTaxByCC(1999, false) * (1 + EDU_TAX_RATE))})라면 1월 연납으로 약 ${won(PREPAY_2000)}을 아낍니다. 이자율은 지방세법 시행령으로 정해져 바뀔 수 있으니 신청 전 위택스 공지를 확인하세요. 위택스나 관할 구청에서 신청하며, 한 번 신청하면 다음 해부터 1월에 자동으로 연납 고지서가 나옵니다.`,
   },
   {
     q: '전기차 세금이 정말 일반차보다 많이 절약되나요?',
@@ -197,9 +202,9 @@ export default function CarTaxPage() {
         <strong style={{ color: 'var(--text)' }}>취득세·자동차세·유류세·공채·환경부담금</strong>까지 자동차 관련 모든 세금을 한 화면에. 친환경차·다자녀·장애인 감면 자동 반영 + 5/10년 누적 시뮬.
       </p>
 
-      <UpdatedMeta date="2026년 9월" basis="2026년 자동차세·취득세 감면 기준" sources={[{"label":"위택스","href":"https://www.wetax.go.kr"},{"label":"행정안전부","href":"https://www.mois.go.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"국가법령정보센터 지방세특례제한법","href":"https://www.law.go.kr/법령/지방세특례제한법"},{"label":"오피넷(한국석유공사)","href":"https://www.opinet.co.kr"}]} />
+      <UpdatedMeta date="2026년 12월" basis={`${VEHICLE_TAX_RULES_YEAR}년 자동차세·취득세 감면 기준`} sources={[{"label":"위택스","href":"https://www.wetax.go.kr"},{"label":"행정안전부","href":"https://www.mois.go.kr"},{"label":"국가법령정보센터 지방세법","href":"https://www.law.go.kr/법령/지방세법"},{"label":"국가법령정보센터 지방세특례제한법","href":"https://www.law.go.kr/법령/지방세특례제한법"},{"label":"오피넷(한국석유공사)","href":"https://www.opinet.co.kr"}]} />
 
-      <CarTaxClient />
+      <CarTaxClient buildDate={TODAY} />
 
       <GuideDivider />
 
@@ -245,7 +250,7 @@ export default function CarTaxPage() {
       {/* 2. 계산 방식 */}
       <h2 className="g-h2">계산기는 이렇게 계산합니다</h2>
       <p className="g-p">
-        계산기의 모든 결과는 아래 네 줄의 공식에서 나옵니다. 세율·감면 한도·cc당 단가는 지방세법·지방세특례제한법의 {VEHICLE_TAX_YEAR}년 과세연도 기준값을 씁니다.
+        계산기의 모든 결과는 아래 네 줄의 공식에서 나옵니다. 세율·감면 한도·cc당 단가는 지방세법·지방세특례제한법 {rulesBasisText(Y)} 값을 쓰고, 등록연도(환경개선부담금 대상)와 연납 공제 일수는 {Y}년 과세연도로 셉니다.
       </p>
       <ul className="g-list">
         <li><strong>취득세</strong> = 차량가 × 차종별 세율 − 감면액. 전기차 감면과 다자녀 감면처럼 두 가지 이상에 해당하면 감면액이 큰 하나만 적용합니다(지방세특례제한법 §180 중복 감면 배제).</li>
@@ -284,7 +289,7 @@ export default function CarTaxPage() {
       {/* 4. 자동차세 */}
       <h2 className="g-h2">자동차세 — cc당 단가와 차령 경감</h2>
       <p className="g-p">
-        자동차세 본세는 배기량에 cc당 단가를 곱한 값이고, 여기에 지방교육세 {pct(EDU_TAX_RATE)}가 붙습니다. 차령(등록한 해를 1년으로 셈) {AGE.fromAge}년부터 해마다 {pct(AGE.perYear)}씩, 최대 {pct(AGE.max)}(차령 {AGE.capAge}년 이상)까지 줄어듭니다. 예를 들어 {VEHICLE_TAX_YEAR - (AGE.fromAge - 1)}년에 등록한 차는 {VEHICLE_TAX_YEAR}년에 차령 {AGE.fromAge}년이라 {pct(annualTaxAgeDiscount(AGE.fromAge))}가 줄어듭니다.
+        자동차세 본세는 배기량에 cc당 단가를 곱한 값이고, 여기에 지방교육세 {pct(EDU_TAX_RATE)}가 붙습니다. 차령(등록한 해를 1년으로 셈) {AGE.fromAge}년부터 해마다 {pct(AGE.perYear)}씩, 최대 {pct(AGE.max)}(차령 {AGE.capAge}년 이상)까지 줄어듭니다. 예를 들어 {Y - (AGE.fromAge - 1)}년에 등록한 차는 {Y}년에 차령 {AGE.fromAge}년이라 {pct(annualTaxAgeDiscount(AGE.fromAge))}가 줄어듭니다.
       </p>
       <div style={tableBox}>
         <div className="tableScroll"><table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -359,7 +364,7 @@ export default function CarTaxPage() {
         </table></div>
       </div>
       <p className="g-note">
-        ※ 경차({ccText(LIGHT_CAR_CC_UNDER)} 미만)는 공채 매입이 면제됩니다. 서울 {LIGHT_CAR_CC_UNDER.toLocaleString('ko-KR')}~{ccText(SEOUL_BOND_TIERS[0].ccUnder)} 소형차는 2023~2025년 한시 면제가 있었으며 2026년 연장 여부는 서울시에 확인하세요.
+        ※ 경차({ccText(LIGHT_CAR_CC_UNDER)} 미만)는 공채 매입이 면제됩니다. 서울 {LIGHT_CAR_CC_UNDER.toLocaleString('ko-KR')}~{ccText(SEOUL_BOND_TIERS[0].ccUnder)} 소형차는 2023~2025년 한시 면제가 있었으며, 그 뒤 연장 여부는 서울시에 확인하세요.
         서울 외 지역도 조례에 따라 배기량별로 비율이 다른데, 본 도구는 지역 대표값으로 약식 계산합니다.
         전기·수소·하이브리드 같은 친환경차는 지역에 따라 채권 매입 감면이 있을 수 있는데, 본 도구에는 반영하지 않았습니다.
       </p>
@@ -405,7 +410,7 @@ export default function CarTaxPage() {
           { name: '다자녀 가구', desc: `${MC.childUnderAge}세 미만 자녀 3명 이상은 1대 취득세 면제(${MC.cappedMaxSeats}인승 이하 ${man(MULTI_CHILD_TAX_CAP)} 원 한도), 2명은 ${pct(TWO_CHILD_TAX_RATE)} 경감(${man(TWO_CHILD_TAX_CAP)} 원 한도) — ${yearOf(MC.until)}년까지` },
           { name: '장애인', desc: `장애 정도가 심한 장애인 등 본인(또는 같은 세대 가족 공동) 명의 1대 → 취득세·자동차세 면제 (승용은 배기량 ${ccText(DISABLED_CAR_RELIEF.maxCc)} 이하 등 요건)` },
           { name: '상이 국가유공자', desc: '상이등급 판정을 받은 국가유공자 등 요건을 갖춘 본인 명의 1대 → 취득세·자동차세 면제. 모든 국가유공자가 대상은 아니므로 보훈부 등록 내용 확인' },
-          { name: `경차 (${ccText(LIGHT_CAR_CC_UNDER)} 미만)`, desc: `취득세 ${man(LIGHT_TAX_CAP)} 원까지 면제(${yearOf(LIGHT_CAR_RELIEF_UNTIL)}년까지)·공채 면제 + 자동차세 cc당 ${CC1.perCc}원 + 경차 유류세 환급 연 ${man(LIGHT_CAR_FUEL_REFUND.annualCap)} 원 한도` },
+          { name: `경차 (${ccText(LIGHT_CAR_CC_UNDER)} 미만)`, desc: `취득세 ${man(LIGHT_TAX_CAP)} 원까지 면제(${yearOf(LIGHT_CAR_RELIEF_UNTIL)}년까지)·공채 면제 + 자동차세 cc당 ${CC1.perCc}원 + ${lightFuelRefundText(TODAY)}` },
           { name: `차령 ${AGE.capAge}년 이상`, desc: `자동차세 최대 ${pct(AGE.max)} 경감 — 오래 탈수록 매년 ${pct(AGE.perYear)}씩 줄어듦` },
         ].map((b) => (
           <div key={b.name} style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--radius-m)', padding: '12px 16px' }}>

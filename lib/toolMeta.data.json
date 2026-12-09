@@ -2126,9 +2126,9 @@
  },
  "/tools/finance/4-insurance": {
   "slug": "/tools/finance/4-insurance",
-  "reviewed": "2026-09",
-  "updated": "2026-12-04",
-  "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-06",
+  "basis": "년 4대보험 요율·국민연금 기준소득월액 상·하한·두루누리 기준",
   "sources": [
    {
     "label": "4대 사회보험 정보연계센터",
@@ -2162,7 +2162,7 @@
    }
   ],
   "verified": {
-   "cases": 32,
+   "cases": 33,
    "scope": "근로자·사업주 4대보험료",
    "full": true,
    "tests": [
@@ -2170,7 +2170,7 @@
     "tests/golden/pensionBase.test.mts",
     "tests/golden/workersComp.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -2243,7 +2243,7 @@
  "/tools/finance/annual-leave": {
   "slug": "/tools/finance/annual-leave",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-06",
   "basis": "근로기준법 §60①②④⑦·§61·§11(상시 명 이상) · (1년 계약직 최대 일)·고용노동부 행정해석(1년·1개월을 마친 다음 날 발생) · 회계연도 퇴직 정산 · 연차수당 기본값 년 최저시급 원 × 시간",
   "sources": [
    {
@@ -2507,16 +2507,16 @@
    "tests": [
     "tests/golden/vehicleTax.test.mts"
    ],
-   "date": "2026-12-04"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
  },
  "/tools/finance/car-tax": {
   "slug": "/tools/finance/car-tax",
-  "reviewed": "2026-09",
-  "updated": "2026-12-04",
-  "basis": "2026년 자동차세·취득세 감면 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-06",
+  "basis": "년 자동차세·취득세 감면 기준",
   "sources": [
    {
     "label": "위택스",
@@ -2555,13 +2555,13 @@
    }
   ],
   "verified": {
-   "cases": 22,
+   "cases": 27,
    "scope": "자동차 취득세·자동차세",
    "full": false,
    "tests": [
     "tests/golden/vehicleTax.test.mts"
    ],
-   "date": "2026-12-04"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -2569,7 +2569,7 @@
  "/tools/finance/compound": {
   "slug": "/tools/finance/compound",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "basis": "이자·배당소득세 %(소득세 % + 지방소득세 %) 반영 · 소득세법 제129조 기준",
   "sources": [
    {
@@ -2698,7 +2698,7 @@
  "/tools/finance/dividend": {
   "slug": "/tools/finance/dividend",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "basis": "배당소득세 %(소득세 %+지방세 %)·금융소득 종합과세 원 기준·ISA %·연금저축/IRP % 분리과세 및 % 세액공제·고배당기업 배당소득 분리과세(년 지급분) 반영 (2026년)",
   "sources": [
    {
@@ -2733,7 +2733,7 @@
  "/tools/finance/dsr": {
   "slug": "/tools/finance/dsr",
   "reviewed": "2026-12",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "basis": "스트레스 DSR 3단계(2025-07-01 시행)·금융위 6.27 및 10.15 대책 반영 · 혼합·주기형 적용비율은 금융위원회 공고 제2026-362호 표 · 대출 종류별 부채산정방식은 은행업감독업무시행세칙 [별표18] 「표 3」(개정 2024.3.7, 현행 세칙 시행 2026.6.30)",
   "sources": [
    {
@@ -2782,7 +2782,7 @@
  "/tools/finance/freelance-tax": {
   "slug": "/tools/finance/freelance-tax",
   "reviewed": "2026-09",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "basis": "2026년 종합소득세율 · 국세청 2024년 귀속 경비율 고시 기준",
   "sources": [
    {
@@ -2893,7 +2893,7 @@
  "/tools/finance/hourly-pay": {
   "slug": "/tools/finance/hourly-pay",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "basis": "년 최저시급 원·년 원(2026년 8월 고시) · 근로기준법 §18③·§54·§55·§56, 시행령 §30①·[별표 2] · 4대보험 년 근로자 요율(국민연금은 연도별 법정 요율) · 월 환산 = 주급 × 365 ÷ 7 ÷ 12",
   "sources": [
    {
@@ -2964,7 +2964,7 @@
    "tests": [
     "tests/golden/hourlyPay.test.mts"
    ],
-   "date": "2026-12-03"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -3136,7 +3136,7 @@
  "/tools/finance/national-pension": {
   "slug": "/tools/finance/national-pension",
   "reviewed": "2026-09",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "basis": "A값 적용기간 · 기준소득월액 상·하한 적용분 기준",
   "sources": [
    {
@@ -3157,7 +3157,7 @@
    "tests": [
     "tests/golden/salaryInsurance.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -3264,7 +3264,7 @@
  "/tools/finance/rent-jeonse": {
   "slug": "/tools/finance/rent-jeonse",
   "reviewed": "2026-12",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "basis": "2026년 전월세·금리 참고 · 버팀목 대출은 주택도시기금 기준 · 월세 세액공제는 월세를 낸 해의 한도·공제율(2026.12.2 국회 통과 세법 개정 반영)",
   "sources": [
    {
@@ -3305,16 +3305,16 @@
    "tests": [
     "tests/golden/rentCredit.test.mts"
    ],
-   "date": "2026-12-04"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
  },
  "/tools/finance/salary": {
   "slug": "/tools/finance/salary",
-  "reviewed": "2026-09",
-  "updated": "2026-12-04",
-  "basis": "2026년 4대보험 요율·국민연금 기준소득월액 상·하한·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-06",
+  "basis": "년 4대보험 요율·국민연금 기준소득월액 상·하한·소득세는 간이세액표 근사(연 결정세액÷12), 연봉 분포는 국세청 2024년 귀속 연말정산 국세통계(2025-12 공표) 기준",
   "sources": [
    {
     "label": "홈택스",
@@ -3343,13 +3343,13 @@
    }
   ],
   "verified": {
-   "cases": 9,
+   "cases": 16,
    "scope": "4대보험·근로소득세 공제 후 실수령액",
    "full": true,
    "tests": [
     "tests/golden/salaryInsurance.test.mts"
    ],
-   "date": "2026-09-26"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -3357,7 +3357,7 @@
  "/tools/finance/savings": {
   "slug": "/tools/finance/savings",
   "reviewed": "2026-09",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "basis": "2026년 절세 상품 기준 · 1인 가구 소비지출은 2024년 가계동향조사(168.9만원)",
   "sources": [
    {
@@ -3392,7 +3392,7 @@
  "/tools/finance/severance": {
   "slug": "/tools/finance/severance",
   "reviewed": "2026-09",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "basis": "근로기준법·근로자퇴직급여 보장법·소득세법(2023.1.1 이후 퇴직분 근속연수공제) · 통상임금은 대법원 2024.12.19. 2020다247190 전원합의체 판결 기준",
   "sources": [
    {
@@ -3471,9 +3471,9 @@
  },
  "/tools/finance/unemployment-benefit": {
   "slug": "/tools/finance/unemployment-benefit",
-  "reviewed": "2026-09",
-  "updated": "2026-09-26",
-  "basis": "2026년 구직급여 상한 원·하한 원, 년 이직자 하한 원 기준",
+  "reviewed": "2026-12",
+  "updated": "2026-12-06",
+  "basis": "년 구직급여 원·상한 원(년 고시 값 —",
   "sources": [
    {
     "label": "고용노동부(moel.go.kr)",
@@ -3591,7 +3591,7 @@
  "/tools/finance/year-end-tax": {
   "slug": "/tools/finance/year-end-tax",
   "reviewed": "2026-12",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "basis": "2026년 귀속(2027년 1~2월 정산) 종합소득세율·근로소득공제·공제 한도 기준, 신용카드 자녀 한도 가산(2026년 사용분부터)·자녀세액공제 나이 상향(2026.4.21 소득세법 개정) 반영, 2027년 귀속부터 바뀌는 공제(2026.12.2 국회 통과 세법 개정) 안내",
   "sources": [
    {
@@ -3633,7 +3633,7 @@
     "tests/golden/yearEndTax.test.mts",
     "tests/golden/rentCredit.test.mts"
    ],
-   "date": "2026-12-04"
+   "date": "2026-12-06"
   },
   "ymyl": true,
   "hasResult": true
@@ -5986,7 +5986,7 @@
  "/tools/unit/converter": {
   "slug": "/tools/unit/converter",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-06",
   "basis": "단위 환산 계수는 KS·ISO·국제단위계(SI) 기준. 근무시간·경사로·소독 농도 등 법정·안전 수치는 아래 공식 출처 기준으로 정기 검토합니다.",
   "sources": [
    {

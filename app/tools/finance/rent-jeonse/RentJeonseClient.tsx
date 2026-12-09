@@ -6,7 +6,7 @@ import Disclaimer from '@/components/Disclaimer'
 import UiIcon from '@/components/UiIcon'
 import ResultBand from '@/components/ResultBand'
 import styles from './rent-jeonse.module.css'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import {
   HOUSING_RENT_LOAN, PENSION_CREDIT_GROSS_CUT, RENT_GROSS_CAP, RENT_LIMITS, RENT_RATE_HIGH, RENT_RATE_LOW, RENT_YOUTH_CREDIT,
   rentCreditRate, rentLimitFor,
@@ -88,7 +88,10 @@ const TABS = [
 ] as const
 
 export default function RentJeonseClient({ buildDate }: { buildDate?: string }) {
-  const payYear = rentCreditPayYear(useToday(buildDate ?? todayStr()))
+  const today = useToday(buildDate ?? todayStr())
+  const payYear = rentCreditPayYear(today)
+  /** 과세표준 근사의 4대보험 요율 해 — 빌드 날(SSG·하이드레이션) → 마운트 뒤 기기 날짜 */
+  const rateYear = yearOf(today)
   const [tab, setTab] = useState<TabKey>('compare')
   const [inputs, setInputs] = useState<CalcInputs>(DEFAULT_INPUTS)
   const [mounted, setMounted] = useState(false)
@@ -116,7 +119,7 @@ export default function RentJeonseClient({ buildDate }: { buildDate?: string }) 
   const update = <K extends keyof CalcInputs>(k: K, v: CalcInputs[K]) =>
     setInputs((prev) => ({ ...prev, [k]: v }))
 
-  const { results, best, breakeven } = useMemo(() => compareAll(inputs, { payYear }), [inputs, payYear])
+  const { results, best, breakeven } = useMemo(() => compareAll(inputs, { payYear, rateYear }), [inputs, payYear, rateYear])
 
   return (
     <div className={styles.wrap}>
@@ -151,7 +154,7 @@ export default function RentJeonseClient({ buildDate }: { buildDate?: string }) 
 
       {tab === 'compare' && <CompareTab inputs={inputs} update={update} results={results} best={best} semiOpen={semiOpen} setSemiOpen={setSemiOpen} payYear={payYear} />}
       {tab === 'sim'     && <SimTab inputs={inputs} results={results} breakeven={breakeven} />}
-      {tab === 'guide'   && <GuideTab inputs={inputs} payYear={payYear} />}
+      {tab === 'guide'   && <GuideTab inputs={inputs} payYear={payYear} rateYear={rateYear} />}
 
     </div>
   )
@@ -527,7 +530,7 @@ function RoiChart({ scenarios, initial, months }: { scenarios: ReturnType<typeof
 }
 
 /* ═════════════════════ TAB 3: 가이드·체크리스트 ═════════════════════ */
-function GuideTab({ inputs, payYear }: { inputs: CalcInputs; payYear: number }) {
+function GuideTab({ inputs, payYear, rateYear }: { inputs: CalcInputs; payYear: number; rateYear: number }) {
   const [risk, setRisk] = useState({
     hugInsured: inputs.hugInsurance,
     registered: false,
@@ -626,7 +629,7 @@ function GuideTab({ inputs, payYear }: { inputs: CalcInputs; payYear: number }) 
             <p className={styles.savingTitle}>전세대출 이자 소득공제</p>
             <p className={styles.savingDesc}>
               원리금 상환액의 <strong>{pct(HOUSING_RENT_LOAN.rate)}, 한도 {man(HOUSING_RENT_LOAN.limit)}</strong>까지 소득공제. 무주택 세대주 + 국민주택규모(85㎡) 이하.
-              한계세율만큼 절세 — 입력한 총급여라면 한도를 다 채울 때 연 약 {fmtKRW(jeonseLoanDeduction(HOUSING_RENT_LOAN.limit / HOUSING_RENT_LOAN.rate, inputs.totalSalary))} (지방소득세 포함, 과세표준 근사).
+              한계세율만큼 절세 — 입력한 총급여라면 한도를 다 채울 때 연 약 {fmtKRW(jeonseLoanDeduction(HOUSING_RENT_LOAN.limit / HOUSING_RENT_LOAN.rate, inputs.totalSalary, true, rateYear))} (지방소득세 포함, 과세표준 근사).
               {HOUSING_RENT_LOAN.spouseFromYear}년 상환분부터는 세대주와 다른 시·군·구에 사는 세대주의 배우자(근로자)도 받을 수 있습니다(한도는 세대주와 합산).
             </p>
           </div>

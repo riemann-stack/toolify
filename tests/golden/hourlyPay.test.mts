@@ -226,22 +226,23 @@ describe('공제 — 3.3% · 4대보험 근로자분', () => {
     assert.equal(r.monthlyNet, 2_152_457 - 209_150)
     assert.equal(r.ratesFallback, false)
   })
-  test('2027: 국민연금은 법정 5.00%, 건강·장기요양·고용은 2026 요율로 대체 · 최저시급 10,700 → 월 2,231,714', () => {
+  test('2027: 국민연금 5.00%·건강 3.595%(동결)·장기요양 0.9994%(건강보험료의 13.90%)·고용 0.9% · 최저시급 10,700 → 월 2,231,714', () => {
     const rf = insuranceRatesFor(2027)
-    assert.equal(rf.year, 2026)
-    assert.equal(rf.fallback, true)
-    assert.equal(insuranceRatesFor(2026).fallback, false)
+    assert.equal(rf.year, 2027)
+    assert.equal(rf.fallback, false)
+    // 표에 없는 해(2028)는 가장 가까운 앞 해(2027) 요율로 대신하고 fallback
+    assert.deepEqual([insuranceRatesFor(2028).year, insuranceRatesFor(2028).fallback], [2027, true])
     const r = base({ year: 2027, hourly: 10_700, hoursPerDay: 8, deduction: 'insurance' })
     assert.equal(r.weekly, 513_600)               // 48 × 10,700
     assert.equal(r.monthlyGross, 2_231_714)       // 187,464,000 ÷ 84 = 2,231,714.28
     assert.equal(r.pensionRate, 5)                // 국민연금법 부칙 §4① 2호 '2027년은 1만분의 500'
     assert.equal(ded(r, 'pension'), 111_580)      // 2,231,714 × 5% = 111,585.7 → 10원 미만 버림
-    assert.equal(ded(r, 'health'), 80_230)        // × 3.595% = 80,230.1
-    assert.equal(ded(r, 'ltc'), 10_540)           // 80,230 × 13.14% = 10,542.2
+    assert.equal(ded(r, 'health'), 80_230)        // × 3.595% = 80,230.1 (2027 건강보험료율 7.19% 동결)
+    assert.equal(ded(r, 'ltc'), 11_150)           // 80,230 × 0.9994 ÷ 7.19 = 11,151.9 (2027 장기요양 0.9994%)
     assert.equal(ded(r, 'unemp'), 20_080)         // × 0.9% = 20,085.4 (2027 소득기준: 3개월 이상 기본값이라 확정 적용)
-    assert.equal(r.deductionTotal, 222_430)       // 111,580 + 80,230 + 10,540 + 20,080
-    assert.equal(r.monthlyNet, 2_009_284)         // 2,231,714 − 222,430
-    assert.equal(r.ratesFallback, true)
+    assert.equal(r.deductionTotal, 223_040)       // 111,580 + 80,230 + 11,150 + 20,080
+    assert.equal(r.monthlyNet, 2_008_674)         // 2,231,714 − 223,040
+    assert.equal(r.ratesFallback, false)
     assert.equal(r.coverage?.unempPending, false)
   })
   test('2026 국민연금 요율은 4.75% 그대로', () => {

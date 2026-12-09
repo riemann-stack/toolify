@@ -5,12 +5,13 @@
 
 import {
   INSURANCE_RATES, pensionBaseAt, pensionBaseUntil, toYearMonth,
-  type PensionBasePeriod, type RateSet,
+  type InsuranceRateYear, type PensionBasePeriod, type RateSet,
 } from '@/lib/krInsuranceRates'
 import { WEEKS_PER_MONTH } from '@/lib/krHourlyPay'
 import { BENEFIT_DAYS_2019 } from '@/lib/krUnemployment'
 
-export type InsuranceYear = 2025 | 2026
+/** 요율표(lib INSURANCE_RATES)에 있는 해 — 표에 해를 더하면 저절로 늘어난다 */
+export type InsuranceYear = InsuranceRateYear
 
 /** 알바 탭의 주 → 월 환산 주 수 4.345 — lib/krHourlyPay WEEKS_PER_MONTH(365일 ÷ 7일 ÷ 12개월 = 4.3452…)를
  *  소수 셋째 자리로 (계산기·가이드 문구가 같이 쓴다) */
@@ -70,6 +71,19 @@ export interface CalcResult {
   isPensionMaxApplied: boolean
   rates: RateSet
   pensionPeriod: PensionBasePeriod
+}
+
+/** 두루누리 지원액(월, 근로자 또는 사업주 한쪽) — 국민연금·고용보험 부담분 × 지원 비율, 10원 미만 버림(고시 §5①).
+ *  국민연금은 고시의 월 최대 지원액까지(lib DURUNURI.pensionMonthlyCap). 고용보험 쪽 상한은 고용노동부 고시 원문을
+ *  대조하지 못해 두지 않는다 */
+export function durunuriSupport(
+  pensionShare: number, unempShare: number,
+  rule: { supportRatio: number; pensionMonthlyCap: number },
+): { pension: number; unemp: number; total: number } {
+  const floor10 = (v: number) => Math.floor(v / 10) * 10
+  const pension = Math.min(rule.pensionMonthlyCap, floor10(pensionShare * rule.supportRatio))
+  const unemp = floor10(unempShare * rule.supportRatio)
+  return { pension, unemp, total: pension + unemp }
 }
 
 /** 월 보수 → 4대보험 근로자·사업주 부담 (원 미만 미절사 — 표시 단계에서 반올림) */

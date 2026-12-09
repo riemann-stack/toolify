@@ -7,12 +7,20 @@
      연봉 8,000만: 연금 302,570 → 313,020, 실수령 5,349,596 → 5,341,906 (−7,690: 연금 +10,450, 소득세 −2,510·지방세 −250)
      연봉 1억    : 연금 302,570 → 313,020, 실수령 6,537,333 → 6,529,643 (−7,690)
      연봉 300만(월 25만): 하한 신규 적용 — 연금 11,870 → 19,470 (41만 × 4.75%)
-   'before'는 pensionBaseAt('2026-06')(40만~637만)으로 재현한다. */
+   'before'는 pensionBaseAt('2026-06')(40만~637만)으로 재현한다.
+
+   [연도] calcSalary는 rateYear를 생략하면 '오늘의 해' 요율을 쓴다(1월 1일에 저절로 바뀜) — 위 2026 골든은 rateYear: 2026으로 고정.
+   [2027 — 국민연금 10%(각 5%)·건강 7.19% 동결·장기요양 보수월액의 0.9994%(건강보험료의 13.90%)]  같은 조건, 구간 41만~659만
+     연봉 3,000만: 연금 125,000 · 장기요양 12,490 / 실수령 2,204,660 (2026 대비 −6,420)
+     연봉 5,000만: 연금 208,330 · 장기요양 20,820 / 실수령 3,496,516 (−9,660)
+     연봉 8,000만: 연금 329,500 · 장기요양 33,310 / 실수령 5,328,436 (−13,470)
+     연봉 1억    : 연금 329,500 · 장기요양 41,640 / 실수령 6,515,833 (−13,810) */
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { calcSalary, type SalaryInput } from '../../app/tools/finance/salary/salaryUtils'
 import { calc4Insurance, pensionBaseForYear } from '../../app/tools/finance/4-insurance/fourInsuranceUtils'
-import { pensionBaseAt, PENSION_BASE_CURRENT } from '../../lib/krInsuranceRates'
+import { pensionBaseAt, PENSION_BASE_CURRENT, insuranceRatesFor } from '../../lib/krInsuranceRates'
+import { todayStr, yearOf } from '../../lib/date'
 import { estimateNationalPension } from '../../lib/krYearEndTax'
 import {
   calcPension, NP_INCOME_FLOOR, NP_INCOME_CAP, NP_INCOME_BASE, type PensionInput,
@@ -22,7 +30,7 @@ const JUL26 = pensionBaseAt('2026-07') // 41만~659만
 const JUN26 = pensionBaseAt('2026-06') // 40만~637만 (변경 전 값)
 
 const sal = (grossYearly: number, pensionBase = JUL26, o: Partial<SalaryInput> = {}) =>
-  calcSalary({ grossYearly, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true, pensionBase, ...o })
+  calcSalary({ grossYearly, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true, pensionBase, rateYear: 2026, ...o })
 
 describe('salary calcSalary — 골든값', () => {
   const golden: [number, { pension: number; health: number; longTermCare: number; employment: number; incomeTax: number; netMonthly: number }][] = [
@@ -57,9 +65,45 @@ describe('salary calcSalary — 골든값', () => {
     assert.equal(sal(3_000_000).pension, 19_470)
     assert.equal(sal(3_000_000, JUL26, { isInsured: false }).pension, 0)
   })
-  test('pensionBase 생략 시 오늘 기준 구간', () => {
+  test('pensionBase·rateYear 생략 시 오늘 기준 구간·오늘의 해 요율', () => {
     const r = calcSalary({ grossYearly: 100_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
-    assert.equal(r.pension, Math.floor(PENSION_BASE_CURRENT.max * 0.0475 / 10) * 10)
+    const employeePct = insuranceRatesFor(yearOf(todayStr())).rates.pension.employee
+    assert.equal(r.pension, Math.floor(PENSION_BASE_CURRENT.max * employeePct / 100 / 10) * 10)
+  })
+})
+
+describe('salary calcSalary — 2027 골든값 (2027-01-01부터: 국민연금 각 5%·장기요양 0.9994%)', () => {
+  const sal27 = (gross: number) => sal(gross, JUL26, { rateYear: 2027 })
+  const golden: [number, { pension: number; health: number; longTermCare: number; employment: number; incomeTax: number; netMonthly: number }][] = [
+    [30_000_000,  { pension: 125_000, health: 89_870,  longTermCare: 12_490, employment: 22_500, incomeTax: 41_350,  netMonthly: 2_204_660 }],
+    [50_000_000,  { pension: 208_330, health: 149_790, longTermCare: 20_820, employment: 37_490, incomeTax: 230_660, netMonthly: 3_496_516 }],
+    [80_000_000,  { pension: 329_500, health: 239_660, longTermCare: 33_310, employment: 59_990, incomeTax: 614_340, netMonthly: 5_328_436 }],
+    [100_000_000, { pension: 329_500, health: 299_580, longTermCare: 41_640, employment: 74_990, incomeTax: 974_360, netMonthly: 6_515_833 }],
+  ]
+  for (const [gross, want] of golden) {
+    test(`연봉 ${gross / 10_000}만원 (2027)`, () => {
+      const r = sal27(gross)
+      assert.deepEqual(
+        { pension: r.pension, health: r.health, longTermCare: r.longTermCare, employment: r.employment, incomeTax: r.incomeTax, netMonthly: r.netMonthly },
+        want,
+      )
+      assert.equal(r.localTax, Math.floor(r.incomeTax * 0.1 / 10) * 10)
+    })
+  }
+  test('손계산: 연금 = 월 4,166,666 × 5% → 208,330 · 상한 659만 × 5% = 329,500 · 장기요양 = 건강 149,790 × 13.90% → 20,820', () => {
+    assert.equal(sal27(50_000_000).pension, Math.floor(4_166_666 * 5 / 100 / 10) * 10)
+    assert.equal(sal27(100_000_000).pension, 6_590_000 * 5 / 100)
+    assert.equal(sal27(50_000_000).longTermCare, Math.floor(149_790 * 0.139 / 10) * 10)
+  })
+  test('2026 → 2027 실수령 차이: 연금 +0.25%p·장기요양 인상만큼 줄고 소득세는 조금 준다', () => {
+    assert.equal(sal(50_000_000).netMonthly - sal27(50_000_000).netMonthly, 9_660)
+    assert.equal(sal(100_000_000).netMonthly - sal27(100_000_000).netMonthly, 13_810)
+    assert.ok(sal27(50_000_000).incomeTax < sal(50_000_000).incomeTax)
+  })
+  test('해는 날짜에서: 2026-12-31 → 2026 요율, 2027-01-01 → 2027 요율', () => {
+    assert.equal(insuranceRatesFor(yearOf('2026-12-31')).year, 2026)
+    assert.equal(insuranceRatesFor(yearOf('2027-01-01')).year, 2027)
+    assert.equal(insuranceRatesFor(yearOf('2027-01-01')).fallback, false)
   })
 })
 

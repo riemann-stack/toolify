@@ -28,7 +28,7 @@ import {
   FULL_COVERAGE_LABEL,
 } from './nationalPensionUtils'
 import { pensionBaseAt, pensionBasePeriodLabel } from '@/lib/krInsuranceRates'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import RollingNumber from '@/components/RollingNumber'
 import s from './nationalPension.module.css'
 import ResultBand from '@/components/ResultBand'
@@ -51,7 +51,6 @@ const MODES: { id: PensionMode; label: string }[] = [
 /* 입력 상한 — lib이 기준소득월액 상·하한(매년 7월 개정, lib/krInsuranceRates 스케줄)으로 최종 클램프, 입력단은 0~2천만 */
 const INCOME_INPUT_MAX = 20_000_000
 const MAX_YEARS = 50
-const CURRENT_YEAR = 2026
 const MIN_BIRTH_YEAR = 1920
 
 interface Stored {
@@ -78,6 +77,8 @@ function useAsOfDate(buildDate: string): string {
 
 export default function NationalPensionClient({ buildDate }: { buildDate?: string }) {
   const asOf = useAsOfDate(buildDate ?? todayStr())
+  /** 출생연도 입력 상한 — 오늘(빌드 날 → 마운트 뒤 기기 날짜)의 해. 해가 바뀌면 저절로 늘어난다 */
+  const currentYear = yearOf(asOf)
   const incomeBase = pensionBaseAt(asOf)
   const [birthYear, setBirthYear] = useState('1985')
   const [years, setYears] = useState('20')
@@ -124,9 +125,9 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
   /* 파싱 + 입력단 클램프 */
   const birthYearN = useMemo(() => {
     const y = parseInt(birthYear, 10)
-    if (!Number.isFinite(y)) return CURRENT_YEAR - 40
-    return Math.min(CURRENT_YEAR, Math.max(MIN_BIRTH_YEAR, y))
-  }, [birthYear])
+    if (!Number.isFinite(y)) return currentYear - 40
+    return Math.min(currentYear, Math.max(MIN_BIRTH_YEAR, y))
+  }, [birthYear, currentYear])
   /* 4자리·범위 안 연도일 때만 개시연령 관련 표시 (입력 중 '198' → 1920 클램프가 히어로에 새지 않게) */
   const birthValid =
     /^\d{4}$/.test(birthYear) && birthYearN === parseInt(birthYear, 10)
@@ -287,7 +288,7 @@ export default function NationalPensionClient({ buildDate }: { buildDate?: strin
               <strong>{birthYearN}년생</strong>은 만 <strong className={s.cellAccent}>{startAge}세</strong>부터 노령연금 수급
             </>
           ) : birthYear.length === 4 ? (
-            `${MIN_BIRTH_YEAR}~${CURRENT_YEAR}년 사이 연도를 입력하세요`
+            `${MIN_BIRTH_YEAR}~${currentYear}년 사이 연도를 입력하세요`
           ) : (
             '4자리 연도 입력 (예: 1985) → 수급개시연령 표시'
           )}

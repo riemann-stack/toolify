@@ -1,0 +1,53 @@
+# 날짜가 바뀐 직후 다시 배포 — 연도·기간으로 정해지는 값이 새 날짜로 바뀌게.
+#
+# 도구 페이지는 정적 생성(SSG)이라 글자와 예시 숫자가 '빌드한 날(KST, lib/date todayStr)'로 굳는다.
+# 최저임금·4대보험 요율·구직급여 상하한·과세연도·기한이 있는 제도(경차 유류세 환급, 지방 주담대 스트레스 DSR 유예)처럼
+# 날짜로 고르는 값은 다음 배포 때 바뀌므로, 바뀌는 날 0시(KST) 직후 main에 날짜 도장 커밋을 올려
+# Vercel이 새로 빌드하게 한다 (main 푸시 = Vercel 자동 배포 — refresh-popular.yml과 같은 방식).
+#   · 1월 1일 00:07·00:37 KST — 연도 키 값 전부
+#   · 7월 1일 00:07·00:37 KST — 국민연금 기준소득월액 상·하한(7월~이듬해 6월, lib/krInsuranceRates pensionBaseAt)
+# 두 번 도는 것은 예약 실행이 밀리거나 빠질 때를 대비한 것(배포가 한 번 더 될 뿐 해가 없다).
+# 앱은 app/date-switch.json을 읽지 않는다 — 커밋을 만들기 위한 도장이다.
+# 예약 실행은 기본 브랜치(main)에 이 파일이 있어야 돈다.
+# 수동 실행: Actions 탭 > Date switch rebuild > Run workflow.
+
+name: Date switch rebuild
+
+on:
+  schedule:
+    - cron: '7 15 31 12 *'  # 12/31 15:07 UTC = 1/1 00:07 KST
+    - cron: '37 15 31 12 *' # 12/31 15:37 UTC = 1/1 00:37 KST
+    - cron: '7 15 30 6 *'   # 6/30 15:07 UTC = 7/1 00:07 KST
+    - cron: '37 15 30 6 *'  # 6/30 15:37 UTC = 7/1 00:37 KST
+  workflow_dispatch: {}
+
+# 봇이 도장 커밋을 푸시할 수 있도록
+permissions:
+  contents: write
+
+concurrency:
+  group: date-switch
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 = 전체 이력 — 아래 pull --rebase가 shallow에서 죽지 않게
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Stamp KST date and push
+        run: |
+          KST_DATE=$(TZ=Asia/Seoul date +%F)
+          KST_TIME=$(TZ=Asia/Seoul date +%T)
+          printf '{\n  "kstDate": "%s",\n  "stampedAt": "%s %s KST",\n  "by": ".github/workflows/date-switch.yml"\n}\n' \
+            "$KST_DATE" "$KST_DATE" "$KST_TIME" > app/date-switch.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/date-switch.json
+          # [skip-lastmod]: 날짜 도장은 콘텐츠 변경이 아니므로 sitemap lastmod·도구 '최종 업데이트' 계산에서 뺀다
+          git commit -m "chore: 날짜 전환 다시 빌드 ${KST_DATE} [skip-lastmod]"
+          git pull --rebase origin main
+          git push origin HEAD:main

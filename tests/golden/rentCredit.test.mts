@@ -17,7 +17,9 @@
    · 전세대출 원리금 연 1,200만원·총급여 5,000만원: 공제 min(400만, 1,200만 × 40%) = 400만
        과세표준 근사 5,000만 − 근로소득공제 1,225만 − 본인 150만 − 4대보험 본인 9.7174%(4,858,700) = 31,391,300
        산출세액 31,391,300 × 15% − 126만 = 3,448,695 → 공제 후 27,391,300 → 2,848,695, 차이 600,000 × 1.1 = 660,000
-     원리금 500만원이면 공제 200만 → 300,000 × 1.1 = 330,000 */
+     원리금 500만원이면 공제 200만 → 300,000 × 1.1 = 330,000
+     2027년 요율(국민연금 각 5%·장기요양 0.4997%)이면 4대보험 본인 9.9947%(4,997,350) → 과세표준 근사 31,252,650 —
+       공제 전후 모두 15% 구간이라 절세액은 같다(660,000). approxTaxBase는 해를 생략하면 오늘의 해 요율이라 골든은 해를 넘긴다. */
 import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { rentCreditRate, rentLimitFor, RENT_LIMIT, YEAR_END_TAX_YEAR } from '../../lib/krYearEndTax'
@@ -73,11 +75,14 @@ describe('rent-jeonse 월세 세액공제액·지급연도', () => {
 })
 
 describe('rent-jeonse 전세대출 원리금 소득공제 절세액', () => {
-  test('과세표준 근사 — 총급여 5,000만원 = 31,391,300', () => {
-    assert.equal(Math.round(approxTaxBase(5_000 * MAN)), 31_391_300)
+  test('과세표준 근사 — 총급여 5,000만원 = 31,391,300 (2026 요율) · 31,252,650 (2027 요율)', () => {
+    assert.equal(Math.round(approxTaxBase(5_000 * MAN, 2026)), 31_391_300)
+    assert.equal(Math.round(approxTaxBase(5_000 * MAN, 2027)), 31_252_650)
   })
   test('원리금 1,200만원 → 공제 400만원(한도) → 660,000 · 500만원 → 200만원 → 330,000', () => {
     assert.equal(jeonseLoanDeduction(1_200 * MAN, 5_000 * MAN), 660_000)
+    assert.equal(jeonseLoanDeduction(1_200 * MAN, 5_000 * MAN, true, 2026), 660_000)
+    assert.equal(jeonseLoanDeduction(1_200 * MAN, 5_000 * MAN, true, 2027), 660_000)
     assert.equal(jeonseLoanDeduction(500 * MAN, 5_000 * MAN), 330_000)
     assert.equal(jeonseLoanDeduction(1_200 * MAN, 5_000 * MAN, false), 0)
     assert.equal(jeonseLoanDeduction(0, 5_000 * MAN), 0)

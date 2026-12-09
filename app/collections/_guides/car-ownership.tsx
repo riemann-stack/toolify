@@ -6,7 +6,8 @@ import DataFigure from '@/components/DataFigure'
 import { calcCarTax } from '@/app/tools/finance/car-tax/carTaxData'
 import { calcLoan } from '@/app/tools/finance/loan/loanUtils'
 import { SAE_GRADES } from '@/app/tools/unit/viscosity/viscosityData'
-import { ACQUISITION_TAX_RATES, ANNUAL_PREPAY_DISCOUNT, annualTaxAgeDiscount, CAR_TAX_PER_CC_NON_BUSINESS, LIGHT_TAX_CAP } from '@/lib/krVehicleTax'
+import { ACQUISITION_TAX_RATES, ANNUAL_PREPAY_DISCOUNT, annualTaxAgeDiscount, CAR_TAX_PER_CC_NON_BUSINESS, LIGHT_TAX_CAP, vehicleTaxYearAt } from '@/lib/krVehicleTax'
+import { todayStr } from '@/lib/date'
 import { FUEL_PRICE_AS_OF, GASOLINE_PRICE } from '@/lib/krFuelPrices'
 import { WINDOW_TINT_MIN_VLT } from '@/lib/collections'
 import { GuideSources, manwon, num, pct, won, type CollectionGuide } from './shared'
@@ -22,11 +23,12 @@ const DRIVE = { monthlyKm: 1000, kmPerL: 12 }
 const LOAN = { principal: 20_000_000, months: 36, rate: 6 }
 
 function Body() {
+  const taxYear = vehicleTaxYearAt(todayStr())   // 빌드 날짜의 과세연도 (신차·휘발유라 금액은 해와 무관)
   const rows = CARS.map((c) => {
     const r = calcCarTax({
       carPrice: c.price, carType: c.type, fuelType: 'gasoline', cc: c.cc, yearsSinceReg: 0, regionId: 'seoul',
       monthlyKm: DRIVE.monthlyKm, efficiencyKmL: DRIVE.kmPerL, prepay: false, exemption: 'none', yearsToHold: 1,
-    })
+    }, taxYear)
     return { ...c, acq: r.acquisitionTax, annual: r.annualCarTax + r.annualEduTax }
   })
   const fuelYear = (DRIVE.monthlyKm * 12 / DRIVE.kmPerL) * GASOLINE_PRICE

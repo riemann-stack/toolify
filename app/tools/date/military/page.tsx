@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import MilitaryClient from './MilitaryClient'
-import { todayStr } from '@/lib/date'
+import { todayStr, yearOf } from '@/lib/date'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from "@/components/ToolSection"
 import QuickAnswer from '@/components/QuickAnswer'
@@ -15,7 +15,7 @@ import ToolPage from '@/components/ToolPage'
 
 export const metadata = buildMetadata({
   path: '/tools/date/military',
-  title: '군대 전역일 계산기 — 복무율·D-day·진급·말년 (2026년 최신)',
+  title: `군대 전역일 계산기 — 복무율·D-day·진급·말년 (${yearOf(todayStr())}년 최신)`,
   description:
     '입대일과 복무 형태로 전역일·복무율·D-day를 계산합니다. 월말 입영 예외(민법 제160조)까지 반영하고, 진급 시점은 군인사법 시행규칙 제32조 최저복무기간과 매월 1일 진급 기준으로 표시합니다.',
   keywords: ['군대 전역일 계산기', '복무율 계산기', '말년 시작일', '입대 100일', '사회복무요원 전역일', '일병 진급 시기', '포상휴가 전역일'],
@@ -99,7 +99,7 @@ export default function MilitaryPage() {
         {/* ── 2. 복무 기간·형태 통합표 ── */}
         <div>
           <h2 className="g-h2">
-            2026년 기준 병역 복무 형태 한눈에 보기
+            {yearOf(todayStr())}년 기준 병역 복무 형태 한눈에 보기
           </h2>
           <p className="g-p">
             본 계산기가 지원하는 10가지 복무 형태입니다. 육·해·공·해병대 현역 기간은 <strong style={{ color: 'var(--text)' }}>국방개혁 2.0</strong>에 따라

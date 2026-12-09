@@ -2,12 +2,12 @@
 
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import s from './car-tax.module.css'
 import {
   calcCarTax, REGIONS, CAR_TYPE_LABEL, FUEL_LABEL, EXEMPTION_LABEL,
-  TAX_TABLE_NON_BUSINESS, TRANSFER_NOTE, SAVING_TIPS,
-  EXEMPTION_KEYS, CAR_TYPES, FUEL_TYPES, TAX_BASE_YEAR, LIGHT_TAX_CAP,
+  TAX_TABLE_NON_BUSINESS, TRANSFER_NOTE, savingTips, rulesBasisText, vehicleTaxYearAt,
+  EXEMPTION_KEYS, CAR_TYPES, FUEL_TYPES, LIGHT_TAX_CAP,
   bondRateFor, carAgeFromYears, annualTaxAgeDiscount, dieselEnvFeeApplies, ACQUISITION_TAX_RATES,
   EV_TAX_CAP, EV_ANNUAL_TAX, EDU_TAX_RATE, BOND_DISCOUNT_RATE,
   pctText, PREPAY_PCT, PREPAY_INTEREST_PCT, EDU_TAX_PCT, AGE_DISCOUNT_STEPS, ENV_FEE_FREE_FROM_YEAR,
@@ -15,6 +15,7 @@ import {
 } from './carTaxData'
 import { carTaxPerCc, LIGHT_CAR_CC_UNDER } from '@/lib/krVehicleTax'
 import ResultBand from '@/components/ResultBand'
+import { todayStr } from '@/lib/date'
 
 const STORAGE_KEY = 'youtil_car_tax_v1' // 규칙 외 키지만 개명 금지(저장값 유실)
 
@@ -38,7 +39,12 @@ const REGION_IDS = REGIONS.map(r => r.id)
 const finiteIn = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
 
-export default function CarTaxClient() {
+const noopSubscribe = () => () => {}
+
+/** buildDate = 페이지 빌드 날짜(KST) — 서버 그림과 하이드레이션은 이 날짜, 마운트 뒤에는 기기 날짜로 과세연도를 정한다 */
+export default function CarTaxClient({ buildDate }: { buildDate?: string }) {
+  const asOf = useSyncExternalStore(noopSubscribe, todayStr, () => buildDate ?? todayStr())
+  const taxYear = vehicleTaxYearAt(asOf)
   /* 차량 정보 */
   const [carPrice, setCarPrice] = useState(30_000_000)
   const [carType, setCarType] = useState<CarType>('normal')
@@ -119,8 +125,8 @@ export default function CarTaxClient() {
   const result = useMemo(() => calcCarTax({
     carPrice, carType, fuelType, cc, yearsSinceReg, regionId,
     monthlyKm, efficiencyKmL, prepay, exemption, yearsToHold,
-  }), [carPrice, carType, fuelType, cc, yearsSinceReg, regionId,
-      monthlyKm, efficiencyKmL, prepay, exemption, yearsToHold])
+  }, taxYear), [carPrice, carType, fuelType, cc, yearsSinceReg, regionId,
+      monthlyKm, efficiencyKmL, prepay, exemption, yearsToHold, taxYear])
 
   const fmt = (n: number) => n.toLocaleString('ko-KR')
   const fmtMan = (n: number) => `${Math.round(n / 10000).toLocaleString('ko-KR')}만 원`
@@ -128,7 +134,7 @@ export default function CarTaxClient() {
   const carAgeNow = carAgeFromYears(yearsSinceReg)               // 올해 차령 (등록한 해 = 1)
   // 차령 경감은 비영업용 승용(배기량 과세)만 — 전기차·영업용은 없다(지방세법 §127①2호, calcCarTax와 같은 조건)
   const ageDiscountPct = carType === 'ev' || carType === 'business' ? 0 : Math.round(annualTaxAgeDiscount(carAgeNow) * 100)
-  const regYear = TAX_BASE_YEAR - yearsSinceReg
+  const regYear = taxYear - yearsSinceReg
   const bondRate = bondRateFor(regionId, cc, carType)
   const showEffHint = fuelType !== 'electric' && !effValid
 
@@ -146,7 +152,7 @@ export default function CarTaxClient() {
           { label: '국세청 홈택스', href: 'https://hometax.go.kr' },
         ]}
       >
-        2026년 기준 자동차 세제 + 시장 평균 유류세. 친환경차 감면·다자녀 등 제도는 매년 일부 변경 — 등록 직전 정부24·홈택스 확인.
+        {rulesBasisText(taxYear)} 자동차 세제 + 시장 평균 유류세. 친환경차 감면·다자녀 등 제도는 매년 일부 변경 — 등록 직전 정부24·홈택스 확인.
       </Disclaimer>
 
       {/* ── 입력 — 차량·운행·옵션을 카드 하나에, 구분선으로 나눔 (휴대폰 입력 줄이기 2026-12) ── */}
@@ -479,7 +485,7 @@ export default function CarTaxClient() {
           ))}
           <li><strong>전기·수소차</strong> — 본세 {EV_ANNUAL_TAX.toLocaleString('ko-KR')}원 + 교육세 = {EV_ANNUAL_TAX * (1 + EDU_TAX_RATE) / 10_000}만원/년 (배기량 무관·차령 경감 없음)</li>
           <li><strong>차령 경감</strong> — 차령(등록한 해 = 1년) {AGE_DISCOUNT_STEPS} 최대 (내연기관만)</li>
-          <li><strong>연납 할인</strong> — 1월 일괄 납부 시 약 {PREPAY_PCT} 추가 할인 ({TAX_BASE_YEAR}년 공제율 {PREPAY_INTEREST_PCT})</li>
+          <li><strong>연납 할인</strong> — 1월 일괄 납부 시 약 {PREPAY_PCT} 추가 할인 (남은 일수만큼 연 {PREPAY_INTEREST_PCT} 이자 공제)</li>
         </ul>
       </div>
 
@@ -495,7 +501,7 @@ export default function CarTaxClient() {
       <div className={s.tipCard}>
         <div className={s.cardLabel}>자동차 세금 절세 팁</div>
         <ul className={s.tipList}>
-          {SAVING_TIPS.map((t, i) => (
+          {savingTips(asOf).map((t, i) => (
             <li key={i}><strong>{t.title}</strong> — {t.detail}</li>
           ))}
         </ul>

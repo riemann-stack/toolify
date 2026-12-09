@@ -182,10 +182,14 @@ describe('lib 값 — 자동차세·취득세(lib/krVehicleTax)', () => {
     assert.deepEqual([VH.EV_ANNUAL_TAX, VH.EDU_TAX_RATE], [100_000, 0.3])
     assert.deepEqual({ ...AGE }, { fromAge: 3, perYear: 0.05, capAge: 12, max: 0.5 })
   })
-  test('연납 — 이자율 5%, 1월 334/365(4.58%)·3월 275/365(3.77%)·6월 2.50%·9월 1.25% (지방세법 §128③)', () => {
+  test('연납 — 이자율 5%, 1월 334/365(4.58%)·3월 275/365(3.77%)·6월 2.50%·9월 1.25% (지방세법 §128③, 평년 2026·2027)', () => {
     assert.equal(VH.PREPAY_INTEREST_RATE, 0.05)
-    assert.deepEqual(PREPAY_MONTHS.map(m => +(VH.prepayDiscountRate(m) * 100).toFixed(2)), [4.58, 3.77, 2.5, 1.25])
-    assert.equal(VH.ANNUAL_PREPAY_DISCOUNT, Math.round(VH.prepayDiscountRate(1) * 1e4) / 1e4)
+    for (const y of [2026, 2027]) {
+      assert.deepEqual(PREPAY_MONTHS.map(m => +(VH.prepayDiscountRate(m, y) * 100).toFixed(2)), [4.58, 3.77, 2.5, 1.25])
+      assert.equal(VH.ANNUAL_PREPAY_DISCOUNT, Math.round(VH.prepayDiscountRate(1, y) * 1e4) / 1e4)
+    }
+    // 윤년 2028 — 1월 335/366, 3월 275/366: 1월은 반올림하면 같은 4.58%
+    assert.deepEqual(PREPAY_MONTHS.map(m => +(VH.prepayDiscountRate(m, 2028) * 100).toFixed(2)), [4.58, 3.76, 2.5, 1.25])
   })
   test('취득세율·감면 한도·요건·서울 도시철도채권 비율', () => {
     assert.deepEqual({ ...VH.ACQUISITION_TAX_RATES }, { normal: 0.07, light: 0.04, business: 0.04, ev: 0.07, hybrid: 0.07 })
@@ -208,7 +212,7 @@ describe('lib 값 — 자동차세·취득세(lib/krVehicleTax)', () => {
 describe('문구에 법정 수치를 손으로 치지 않는다 — 자동차 세금 계산기', () => {
   const T = 'app/tools/finance/car-tax/'
   const evWithEdu = Math.round(VH.EV_ANNUAL_TAX * (1 + VH.EDU_TAX_RATE))
-  const prepay = PREPAY_MONTHS.map(m => VH.prepayDiscountRate(m))
+  const prepay = PREPAY_MONTHS.map(m => VH.prepayDiscountRate(m, VH.VEHICLE_TAX_RULES_YEAR))
   const bond = VH.SEOUL_BOND_TIERS
   const bad = [
     ...[...new Set([...NB, ...VH.CAR_TAX_PER_CC_BUSINESS].map(b => `${b.perCc}원`))], CC.PER_CC_SLASH,

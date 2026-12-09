@@ -1,9 +1,9 @@
 /* app/page.tsx (server) — 홈 (스펙 §10.20 · UX-10 · 2026-12 리디자인 1단계: 실제로 찾는 것부터)
    순서(2026-12): 히어로(무엇을 계산할까요? · 검색 · [인기|최근|즐겨찾기]) → 요즘 많이 찾는 계산기(GA 1~10, 놀이형 포함)
-   → 나는 상위 몇 %? → 이달에 필요한 계산(lib/seasonal) → 분야 → 편집 추천 → 2026 기준 숫자 → 계산 해설 → 상황별 가이드
+   → 나는 상위 몇 %? → 이달에 필요한 계산(lib/seasonal) → 분야 → 편집 추천 → 그해 기준 숫자 → 계산 해설 → 상황별 가이드
    → 신뢰 4요소 + 운영 원칙 → FAQ. 아래는 이전 구성의 설명(역사):
    흰 히어로(법정 수치 갱신일 pill · H1 · 사이트 소개 · 검색 · [인기|최근|즐겨찾기] · 예시 결과 카드) + 신뢰 4요소
-   → 분야별로 찾기 → 편집 추천(조회 순위와 분리) → 2026 기준 숫자(lib 단일 소스·출처) → 많이 찾는 계산기(GA 1~10, 놀이형 제외)
+   → 분야별로 찾기 → 편집 추천(조회 순위와 분리) → 그해 기준 숫자(lib 단일 소스·출처) → 많이 찾는 계산기(GA 1~10, 놀이형 제외)
    히어로 칩은 편집 추천(라벨 '추천') — GA 원본 순위는 아래 '많이 찾는 계산기' 섹션에만 둔다(AdSense 감사 P1-4 '상위 노출은 편집 추천과 분리')
    → [계산 해설 — lib/guides 게시 글 3편 이상일 때만] → 상황별 가이드 → 운영 원칙 + 최근 업데이트 → FAQ
    규모 과시('11개 분야 200개 도구')는 쓰지 않는다. 심사 전 홈 광고 0(lib/ads) — 광고 슬롯 없음. */
@@ -13,7 +13,7 @@ import styles from './page.module.css'
 import HomeSearch, { type HomeChip } from '@/components/HomeSearch'
 import HomeVault from '@/components/HomeVault'
 import HomeJsonLd from '@/components/HomeJsonLd'
-import { HomeStandards, HomePrinciples, HOME_FAQ } from '@/components/HomeIntro'
+import { HomeStandards, HomePrinciples, homeFaq } from '@/components/HomeIntro'
 import CollectionBanner from '@/components/CollectionBanner'
 import Faq from '@/components/Faq'
 import CatIcon from '@/components/CatIcon'
@@ -21,21 +21,22 @@ import { ToolIconTile } from '@/components/ToolIcon'
 import UiIcon from '@/components/UiIcon'
 import { categories, type Tool } from '@/lib/tools'
 import { getFeaturedSlug } from '@/lib/collections'
-import { INSURANCE_RATES } from '@/lib/krInsuranceRates'
-import { holidaysInYear } from '@/lib/krHolidays'
+import { insuranceRatesFor } from '@/lib/krInsuranceRates'
+import { holidaysInYear, isHolidayDataCovered } from '@/lib/krHolidays'
 import { POPULAR, POPULAR_IS_MEASURED, LEGAL_UPDATED } from '@/lib/toolSignals'
 import { GUIDES, GUIDES_HUB, guideHref, showGuides } from '@/lib/guides'
 import { AUTHOR } from '@/lib/toolMeta'
 import { kstShifted, kstTodayStr, todayInfo } from '@/lib/todayInfo'
-import { calcSalary } from '@/app/tools/finance/salary/salaryUtils'
+import { calcSalary, salaryRateYearAt } from '@/app/tools/finance/salary/salaryUtils'
+import { yearOf } from '@/lib/date'
 import { seasonalPicks } from '@/lib/seasonal'
 import { quickAnswerFor } from '@/lib/quickAnswerRegistry'
 
-// ISR — 1시간마다 재생성(시즌 추천·오늘 줄·국민연금 상·하한 구간이 날짜에 따라 바뀐다)
+// ISR — 1시간마다 재생성(시즌 추천·오늘 줄·국민연금 상·하한 구간·그해 법정 값이 날짜에 따라 바뀐다)
 export const revalidate = 3600
 
 const HOME_TITLE = 'Youtil | 자주 쓰는 계산기와 무료 온라인 도구 모음'
-const HOME_DESC = '연봉 실수령액·4대보험·대출이자부터 BMI·만 나이·평수 변환까지, 생활에 필요한 계산을 로그인 없이 바로. 세율·요율 같은 법정 수치는 2026년 기준과 공식 출처를 함께 밝힙니다.'
+const HOME_DESC = '연봉 실수령액·4대보험·대출이자부터 BMI·만 나이·평수 변환까지, 생활에 필요한 계산을 로그인 없이 바로. 세율·요율 같은 법정 수치는 기준 연도와 공식 출처를 함께 밝힙니다.'
 
 /* 루트 layout은 canonical을 두지 않는다(SEO-06) → 홈이 직접 '/'를 선언.
    openGraph는 페이지 값이 layout 값을 통째로 덮으므로 필요한 필드를 모두 적는다(이미지는 app/opengraph-image.png 파일 규약) */
@@ -53,7 +54,6 @@ export const metadata: Metadata = {
   },
 }
 
-const YEAR = 2026
 const won = (n: number) => n.toLocaleString('ko-KR')
 const dot = (iso: string) => iso.slice(0, 10).replace(/-/g, '.')
 
@@ -66,19 +66,23 @@ const chipOf = (href: string): HomeChip | null => {
 }
 
 
-/* 편집 추천 — 운영자가 고른 기본 계산기(조회 순위와 별개). 설명은 도구가 실제로 하는 일만, 수치는 lib에서 */
-const rates = INSURANCE_RATES[YEAR]
-const EDITOR_PICKS: { href: string; why: string; fact?: string }[] = [
+/* 편집 추천 — 운영자가 고른 기본 계산기(조회 순위와 별개). 설명은 도구가 실제로 하는 일만, 수치는 lib에서.
+   수치는 렌더 때 한국 날짜의 해(year)로 — 1월 1일에 그해 요율·공휴일로 넘어간다 */
+const editorPicks = (year: number): { href: string; why: string; fact?: string }[] => {
+  const { rates } = insuranceRatesFor(year)
+  return [
   { href: '/tools/finance/salary', why: '세금과 4대보험을 떼고 매달 통장에 들어오는 금액을 계산합니다. 이직이나 연봉 협상 전에 가장 먼저 확인할 숫자입니다.', fact: `국민연금 ${rates.pension.employee}% · 건강보험 ${rates.health.employee}% 반영` },
   { href: '/tools/finance/loan', why: '원리금균등·원금균등 등 상환 방식별로 매달 내는 돈과 총이자를 비교합니다. 중도상환·갈아타기 손익도 함께 볼 수 있습니다.' },
   { href: '/tools/date/age', why: '2023년 6월부터 법적·행정상 나이는 만 나이로 통일됐습니다. 생일 기준 만 나이와 다음 생일까지 남은 날을 확인합니다.' },
   { href: '/tools/unit/area', why: '분양 광고의 평형과 등기부의 ㎡는 가리키는 면적이 다릅니다. 전용·공급면적과 평을 서로 환산합니다.', fact: '1평 = 400/121㎡ ≈ 3.3058㎡' },
   { href: '/tools/health/bmi', why: '키와 몸무게로 비만도와 정상 체중 범위를 구합니다. 대한비만학회 기준과 WHO 기준을 바꿔 가며 볼 수 있습니다.' },
-  { href: '/tools/date/holiday-bridge', why: '남은 연차를 공휴일·대체공휴일 사이에 배치해 가장 길게 쉬는 날짜 조합을 찾습니다.', fact: `${YEAR}년 공휴일 ${holidaysInYear(YEAR).length}일 반영` },
-]
+  { href: '/tools/date/holiday-bridge', why: '남은 연차를 공휴일·대체공휴일 사이에 배치해 가장 길게 쉬는 날짜 조합을 찾습니다.', fact: isHolidayDataCovered(year) ? `${year}년 공휴일 ${holidaysInYear(year).length}일 반영` : undefined },
+  ]
+}
 
 /* 히어로 칩 — GA 실측 순위가 있으면 '인기' 상위 8개, 없으면 편집 추천 6개 + D-Day('추천') */
-const HERO_PICKS = [...EDITOR_PICKS.map((p) => p.href), '/tools/date/dday']
+/* 히어로 칩은 주소만 쓰므로 편집 추천의 해(수치)는 상관없다 — 표의 첫 해(0 → 가장 이른 해)로 목록만 얻는다 */
+const HERO_PICKS = [...editorPicks(0).map((p) => p.href), '/tools/date/dday']
 
 /* 나는 상위 몇 %? — 공식 통계로 '나의 위치'를 보여 주는 도구. 출처는 각 도구의 toolMeta 기준과 같은 표현 */
 const PERCENTILE_SERIES: { href: string; q: string; src: string }[] = [
@@ -93,7 +97,7 @@ const PERCENTILE_SERIES: { href: string; q: string; src: string }[] = [
 
 /* 신뢰 4요소 — 전부 사실인 것만(검산 = tests/golden 골든 테스트가 있는 법정 수치 계산).
    입력값: 서버 시간·OG 미리보기·농산물 시세처럼 외부 조회가 필요한 도구는 입력한 공개 정보를 서버로 보낸다 → 절대 표현 금지,
-   범위는 HOME_FAQ 4번·개인정보처리방침 11조('서버 미저장')와 같게 */
+   범위는 homeFaq() 4번·개인정보처리방침 11조('서버 미저장')와 같게 */
 const TRUST: { icon: string; title: string; desc: string }[] = [
   { icon: 'calc', title: '가입 없이 무료', desc: '로그인·설치 없이 바로 계산' },
   { icon: 'file', title: '기준일·출처 표기', desc: '세율·요율은 공식 고시 기준' },
@@ -111,7 +115,12 @@ export default function HomePage() {
   const kst = kstShifted()
   const month = kst.getUTCMonth() + 1
   const featuredSlug = getFeaturedSlug(month, dayOfYear(kst))
-  const today = todayInfo(kstTodayStr())
+  const todayIso = kstTodayStr()
+  const today = todayInfo(todayIso)
+  const YEAR = yearOf(todayIso)
+  /** 연봉 예시·요율 칩의 해 — 4대보험 요율표에 그해 값이 없으면 가장 가까운 해(연봉 계산기와 같은 규칙) */
+  const rateYear = salaryRateYearAt(todayIso)
+  const picks = editorPicks(YEAR)
 
   /* 요즘 많이 찾는 계산기 = GA 실측 순위 그대로(2026-12부터 놀이형도 포함 — 사람들이 실제로 찾는 순서). 실측이 없으면 섹션을 숨긴다.
      설명 문구는 매니페스트에 있는 사실만: 집계 기간(days)이 없으면 기간을 쓰지 않는다 */
@@ -125,7 +134,7 @@ export default function HomePage() {
   const monthPicks = seasonalPicks(month).filter((p) => TOOL_CAT.has(p.href))
 
   /* 예시 결과 카드 — 연봉 계산기와 같은 함수(골든 테스트 대상)로 계산. 하드코딩 금지 */
-  const ex = calcSalary({ grossYearly: 50_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
+  const ex = calcSalary({ grossYearly: 50_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true, rateYear })
   const pctOf = (n: number) => `${Math.max(0, Math.min(100, (n / ex.grossMonthly) * 100)).toFixed(1)}%`
 
   return (
@@ -137,7 +146,7 @@ export default function HomePage() {
           <div className={styles.hmHero}>
             <div className={styles.hmHeroMain}>
               {LEGAL_UPDATED && (
-                <span className={styles.hmMast}><i aria-hidden="true" />법정 수치 갱신 {dot(LEGAL_UPDATED)} · {YEAR}년 세율·4대보험 요율</span>
+                <span className={styles.hmMast}><i aria-hidden="true" />법정 수치 갱신 {dot(LEGAL_UPDATED)} · {rateYear}년 세율·4대보험 요율</span>
               )}
               <h1 className={styles.hmH1} id="hm-h1">무엇을 <em>계산</em>할까요?</h1>
               <p className={styles.hmLead}>
@@ -164,7 +173,7 @@ export default function HomePage() {
                 <span><span>4대보험 (국민연금·건강·장기요양·고용)</span><b>{won(ex.totalInsurance)}원</b></span>
                 <span><span>소득세 + 지방소득세</span><b>{won(ex.totalTax)}원</b></span>
               </span>
-              <span className={styles.hmPreviewF}>부양가족 1명(본인)·비과세 0원 · {YEAR}년 요율·간이세액표</span>
+              <span className={styles.hmPreviewF}>부양가족 1명(본인)·비과세 0원 · {rateYear}년 4대보험 요율·간이세액표</span>
               <span className={styles.hmPreviewGo}>내 연봉으로 계산하기<UiIcon name="arrow-r" size={18} /></span>
             </Link>
           </div>
@@ -280,7 +289,7 @@ export default function HomePage() {
             <div><h2 id="pick-h">처음이라면 이 계산기부터</h2><p>운영자가 고른 기본 계산기입니다. 조회 순위와는 따로 정했습니다.</p></div>
           </div>
           <div className={styles.hmPicks}>
-            {EDITOR_PICKS.map((p) => {
+            {picks.map((p) => {
               const x = TOOL_CAT.get(p.href)
               if (!x) return null
               return (
@@ -339,7 +348,7 @@ export default function HomePage() {
         <HomePrinciples />
 
         <section className={`${styles.hmSec} ${styles.hmFaq}`} aria-label="자주 묻는 질문">
-          <Faq items={HOME_FAQ} />
+          <Faq items={homeFaq(todayIso)} />
         </section>
       </div>
     </div>

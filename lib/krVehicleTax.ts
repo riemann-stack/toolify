@@ -24,13 +24,25 @@
    5) 환경개선부담금 — 유로4 이하 경유차만 부과. 환경부: 2012년 3월 이후 새로 부과 대상이 되는 차량 없음
       → 등록연도 2011년 이하를 대상으로 추정.
 
-   [갱신] 과세연도가 바뀌면 VEHICLE_TAX_YEAR·ANNUAL_PREPAY_DISCOUNT(= prepayDiscountRate(1) 소수 넷째 자리 반올림)를 확인한다.
+   [갱신] 과세연도(계산 기준 해)는 날짜에서 정해진다 — vehicleTaxYearAt(todayStr()), 페이지는 빌드 날짜·계산기는 기기 날짜.
+         새 과세연도의 조문을 대조하면 VEHICLE_TAX_RULES_YEAR(화면의 'N년 기준' 표기)를 올린다.
+         ANNUAL_PREPAY_DISCOUNT(= prepayDiscountRate(1, 해) 소수 넷째 자리 반올림)는 평년 334/365·윤년 335/366 모두 4.58%라 해마다 같다
+         (tests/golden/vehicleTax가 2026~2035년을 확인).
    출처: 위택스 https://www.wetax.go.kr · 국가법령정보센터 지방세법·지방세특례제한법
    ────────────────────────────────────────────────────── */
 
-/** 계산 기준 과세연도 — '경과 년수'로 등록연도(= 기준연도 − 경과 년수)와 차령을 산출.
- *  렌더 경로에서 new Date()를 쓰지 않도록 상수로 둔다(SSG hydration 안전). 매년 1월 갱신. */
-export const VEHICLE_TAX_YEAR = 2026
+import { yearOf } from './date'
+
+/** 세율·감면 한도·기한을 현행 조문과 대조한 과세연도 — 화면의 'N년 기준' 표기(2026-12-04 대조).
+ *  과세연도가 이 해를 넘으면 화면은 'N년 조문 기준'으로 남기고, 새 해 조문을 대조한 뒤 올린다 */
+export const VEHICLE_TAX_RULES_YEAR = 2026
+
+/** 계산 기준 과세연도 — 날짜('YYYY-MM-DD', KST)의 해. '경과 년수'로 등록연도(= 과세연도 − 경과 년수)를 내고
+ *  연납 공제의 남은 일수·그해 일수(윤년)를 센다. 렌더 경로에서 new Date()를 부르지 않도록 날짜를 받는다 —
+ *  페이지는 빌드 날짜(todayStr()), 계산기는 buildDate + 마운트 뒤 기기 날짜(useSyncExternalStore) */
+export function vehicleTaxYearAt(date: string): number {
+  return yearOf(date)
+}
 
 export type CarType = 'normal' | 'light' | 'business' | 'ev' | 'hybrid'
 export type FuelType = 'gasoline' | 'diesel' | 'lpg' | 'electric' | 'hybrid'
@@ -85,8 +97,12 @@ export const LIGHT_CAR_CC_UNDER = 1000
 /** 경차 취득세 면제(LIGHT_TAX_CAP) 기한 — 지특법 §67① */
 export const LIGHT_CAR_RELIEF_UNTIL = '2027-12-31'
 /** 경차 유류세(개별소비세) 환급 — 연 30만원 한도 (조특법 §111의2③·시행령 §112의2③).
- *  환급 대상 구매 기한은 2026-12-31(§111의2①, 2026-09 공포분까지 대조 — 연장 여부 미확인) */
+ *  환급 대상은 2026-12-31까지 구매한 유류(§111의2①, 2026-12-06 현행 조문 대조). 기한이 지나면 화면 문구가
+ *  '…까지였음'으로 바뀐다(car-tax lightFuelRefundText). 연장 개정이 공포되면 until을 고친다 */
 export const LIGHT_CAR_FUEL_REFUND = { annualCap: 300_000, until: '2026-12-31' } as const
+/** 경차 유류세 환급 연장안 — 정부 2026년 세제개편안(2026-08-03 발표): 적용기한 3년 연장(2029-12-31).
+ *  2026-12-06 현재 국회 의결·공포를 확인하지 못해 계산·기한에 쓰지 않고 '확정 전' 안내에만 쓴다 */
+export const LIGHT_CAR_FUEL_REFUND_PROPOSAL = { until: '2029-12-31', announced: '2026-08-03' } as const
 /** 장애인 자동차 취득세·자동차세 면제 — 승용은 배기량 2,000cc 이하(또는 7~10인승 등), 2027-12-31까지 (지특법 §17①1호) */
 export const DISABLED_CAR_RELIEF = { maxCc: 2000, until: '2027-12-31' } as const
 
@@ -155,14 +171,14 @@ export type PrepayMonth = 1 | 3 | 6 | 9
 
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0
-/** 그 달 말일(연납 납부기한)의 다음 날부터 12월 31일까지의 일수 — 1월 334일·3월 275일·9월 92일(2026년, 윤년이면 1월 335일) */
-export function prepayDaysLeft(month: PrepayMonth, year: number = VEHICLE_TAX_YEAR): number {
+/** 그 달 말일(연납 납부기한)의 다음 날부터 12월 31일까지의 일수 — 1월 334일·3월 275일·9월 92일(평년, 윤년이면 1월 335일) */
+export function prepayDaysLeft(month: PrepayMonth, year: number): number {
   let d = 0
   for (let m = month; m < 12; m++) d += MONTH_DAYS[m] + (m === 1 && isLeapYear(year) ? 1 : 0)
   return d
 }
 /** 그해 일수 — 1월·3월 연납 계산식의 분모(365, 윤년 366) */
-export function prepayYearDays(year: number = VEHICLE_TAX_YEAR): number {
+export function prepayYearDays(year: number): number {
   return isLeapYear(year) ? 366 : 365
 }
 
@@ -170,14 +186,15 @@ export function prepayYearDays(year: number = VEHICLE_TAX_YEAR): number {
  *  1월·3월: 연세액 × 납부기한 다음 날~12.31 일수/365(윤년 366) × 이자율
  *  6월: 제2기분 세액(연세액의 1/2, §128①) × 이자율 · 9월: 제2기분 세액 × 10.1~12.31 일수/184 × 이자율
  *  (공제 상한 '남은 기간 세액의 10%'는 이자율 5%에서는 닿지 않는다) */
-export function prepayDiscountRate(month: PrepayMonth, year: number = VEHICLE_TAX_YEAR): number {
+export function prepayDiscountRate(month: PrepayMonth, year: number): number {
   const r = PREPAY_INTEREST_RATE
   if (month === 6) return 0.5 * r
   if (month === 9) return 0.5 * prepayDaysLeft(9, year) / 184 * r
   return prepayDaysLeft(month, year) / prepayYearDays(year) * r
 }
 
-/** 자동차세 1월 연납 공제율 — 계산기가 쓰는 값. prepayDiscountRate(1) = 334/365 × 5% = 4.5753…%를 소수 넷째 자리에서 반올림 (2026년) */
+/** 자동차세 1월 연납 공제율 — 계산기가 쓰는 값. prepayDiscountRate(1, 해)를 소수 넷째 자리에서 반올림:
+ *  평년 334/365 × 5% = 4.5753…%, 윤년 335/366 × 5% = 4.5765…% → 어느 해나 4.58% */
 export const ANNUAL_PREPAY_DISCOUNT = 0.0458
 
 /** 지방교육세 = 자동차세 × 30% */

@@ -1,5 +1,5 @@
 /* components/CategoryGuide.tsx (server) — 분야 허브 본문 시트 (스펙 §10.19 '분야 안내')
-   ArticleSheet(바이라인: 리만 작성 · Youtil 운영자) 안에 소개 → 상황별 표(표 1) → 운영 원칙 → [금융] 2025→2026 비교표(표 2) → FAQ.
+   ArticleSheet(바이라인: 리만 작성 · Youtil 운영자) 안에 소개 → 상황별 표(표 1) → 운영 원칙 → [금융] 작년→올해 비교표(표 2) → FAQ.
    목적: 링크 그리드(doorway)를 실제로 읽을 거리가 있는 페이지로 — AdSense '가치 낮은 콘텐츠' 대응.
    정직성: 비교표 값은 도구와 같은 lib 단일 소스에서 계산(하드코딩 금지), 바뀐 값만 싣는다. 날짜는 git 기반 생성값만. */
 import Link from 'next/link'
@@ -10,7 +10,8 @@ import Faq from './Faq'
 import styles from './CategoryView.module.css'
 import { CATEGORY_GUIDES, CATEGORY_HUBS } from '@/lib/categoryGuides'
 import { allTools, categories } from '@/lib/tools'
-import { INSURANCE_RATES, MIN_HOURLY_WAGE } from '@/lib/krInsuranceRates'
+import { insuranceRatesFor, minHourlyWageFor } from '@/lib/krInsuranceRates'
+import { todayStr, yearOf } from '@/lib/date'
 import { LEGAL_UPDATED } from '@/lib/toolSignals'
 import { dotDate } from '@/lib/toolMeta'
 
@@ -36,16 +37,17 @@ function ToolLinks({ hrefs }: { hrefs?: string[] }) {
 const pct = (n: number) => `${n}%`
 const won = (n: number) => `${n.toLocaleString('ko-KR')}원`
 
-/** 금융 허브 — 2025 → 2026 바뀐 법정 기준 (도구가 쓰는 lib 값 그대로) */
-function financeChanges() {
-  const a = INSURANCE_RATES[2025]
-  const b = INSURANCE_RATES[2026]
+/** 금융 허브 — 작년 → 올해 바뀐 법정 기준 (도구가 쓰는 lib 값 그대로). 올해 = 빌드한 날(한국 날짜)의 해 —
+ *  1월 1일 0시 자동 재빌드로 '2026 → 2027'로 넘어간다. 올해 값이 표에 아직 없으면(고시 전) 작년 값과 같아 그 줄은 빠진다 */
+function financeChanges(year: number) {
+  const a = insuranceRatesFor(year - 1).rates
+  const b = insuranceRatesFor(year).rates
   const rows: { label: string; before: string; after: string }[] = [
     { label: '국민연금 보험료율', before: pct(a.pension.total), after: pct(b.pension.total) },
     { label: '건강보험료율', before: pct(a.health.total), after: pct(b.health.total) },
     { label: '장기요양보험료율', before: pct(a.ltc.rateOfSalary), after: pct(b.ltc.rateOfSalary) },
     { label: '고용보험료율(근로자)', before: pct(a.unemp.employee), after: pct(b.unemp.employee) },
-    { label: '최저시급', before: won(MIN_HOURLY_WAGE[2025]), after: won(MIN_HOURLY_WAGE[2026]) },
+    { label: '최저시급', before: won(minHourlyWageFor(year - 1)), after: won(minHourlyWageFor(year)) },
   ]
   return rows.filter((r) => r.before !== r.after)
 }
@@ -57,7 +59,8 @@ export default function CategoryGuide({ catId }: { catId: string }) {
   if (!guide || !cat) return null
 
   const [how, ...rest] = guide.sections
-  const changes = catId === 'finance' ? financeChanges() : []
+  const year = yearOf(todayStr())
+  const changes = catId === 'finance' ? financeChanges(year) : []
   let figN = 0
 
   return (
@@ -99,17 +102,17 @@ export default function CategoryGuide({ catId }: { catId: string }) {
 
       {changes.length > 0 && (
         <>
-          <h2 id="hub-changed">2026년에 바뀐 기준</h2>
+          <h2 id="hub-changed">{year}년에 바뀐 기준</h2>
           <p>올해 계산 결과가 작년과 다르다면 아래 기준이 바뀌었기 때문일 가능성이 큽니다. 표의 값은 각 계산기가 쓰는 데이터와 같은 소스에서 읽어 오므로, 개정되면 계산기와 함께 바뀝니다.</p>
           <DataFigure
             n={++figN}
-            title="2025년 → 2026년 주요 기준"
+            title={`${year - 1}년 → ${year}년 주요 기준`}
             unit="바뀐 값만"
             source={<>자료: 국민연금공단·국민건강보험공단 보험료율 고시, 고용노동부 최저임금 고시{LEGAL_UPDATED ? ` — 법정 수치 데이터 최종 갱신 ${dotDate(LEGAL_UPDATED)}` : ''}</>}
           >
             <table>
               <thead>
-                <tr><th scope="col">항목</th><th scope="col" className="r">2025</th><th scope="col" className="r">2026</th></tr>
+                <tr><th scope="col">항목</th><th scope="col" className="r">{year - 1}</th><th scope="col" className="r">{year}</th></tr>
               </thead>
               <tbody>
                 {changes.map((r) => (
