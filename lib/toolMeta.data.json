@@ -1940,9 +1940,9 @@
  },
  "/tools/dev/token-counter": {
   "slug": "/tools/dev/token-counter",
-  "reviewed": "2026-09",
+  "reviewed": "2026-12",
   "updated": "2026-12-09",
-  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식( 확인)",
+  "basis": "각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 규칙( 확인)",
   "sources": [
    {
     "label": "Anthropic 가격",
@@ -1950,14 +1950,19 @@
     "href": "https://platform.claude.com/docs/en/about-claude/pricing"
    },
    {
-    "label": "OpenAI 가격",
+    "label": "OpenAI API 가격",
     "org": "",
-    "href": "https://openai.com/api/pricing/"
+    "href": "https://developers.openai.com/api/docs/pricing"
    },
    {
     "label": "Gemini API 가격",
     "org": "",
     "href": "https://ai.google.dev/gemini-api/docs/pricing"
+   },
+   {
+    "label": "OpenAI 모델 비교(컨텍스트)",
+    "org": "",
+    "href": "https://developers.openai.com/api/docs/models/compare"
    },
    {
     "label": "Claude 문서 — Vision(이미지)",
@@ -1968,6 +1973,11 @@
     "label": "Claude 문서 — PDF support",
     "org": "",
     "href": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+   },
+   {
+    "label": "Gemini API — Media resolution",
+    "org": "",
+    "href": "https://ai.google.dev/gemini-api/docs/media-resolution"
    },
    {
     "label": "Gemini API — Image understanding",
