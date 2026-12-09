@@ -712,6 +712,60 @@
   "ymyl": false,
   "hasResult": true
  },
+ "/tools/cooking/formula-feeding": {
+  "slug": "/tools/cooking/formula-feeding",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "미국소아과학회(AAP) HealthyChildren.org의 분유 수유 안내(몸무게당 하루 양·24시간 최대량·월령별 1회 양과 간격·8~12개월 예시 식단)를 정의값(미국 액량 온스·국제 파운드)으로 mL·kg 환산. 조유·이유식 시작 시기는 질병관리청 국가건강정보포털 「식이영양(영유아)」(2026-07-07 업데이트)과 대조",
+  "sources": [
+   {
+    "label": "AAP HealthyChildren.org — Amount and Schedule of Baby Formula Feedings (2022-05-16)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — How Often and How Much Should Your Baby Eat? (2024-04-02)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/How-Often-and-How-Much-Should-Your-Baby-Eat.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org 증상 안내 — Bottle-Feeding (Formula) Questions",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Bottle-Feeding+%28Formula%29+Questions"
+   },
+   {
+    "label": "AAP HealthyChildren.org — Sample Menu for a Baby 8 to 12 Months Old (2025-06-18)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Sample-One-Day-Menu-for-an-8-to-12-Month-Old.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — How to Safely Prepare Formula with Water (2026-02-25)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/how-to-safely-prepare-formula-with-water.aspx"
+   },
+   {
+    "label": "AAP HealthyChildren.org — Starting Solid Foods (2026-06-23)",
+    "org": "",
+    "href": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"
+   },
+   {
+    "label": "질병관리청 국가건강정보포털 — 식이영양(영유아)",
+    "org": "",
+    "href": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5212"
+   }
+  ],
+  "verified": {
+   "cases": 18,
+   "scope": "몸무게당 하루 수유량·하루 최대량·월령별 1회 양·온스↔mL 환산",
+   "full": true,
+   "tests": [
+    "tests/golden/formulaFeeding.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": false,
+  "hasResult": true
+ },
  "/tools/cooking/fruit-syrup": {
   "slug": "/tools/cooking/fruit-syrup",
   "reviewed": "2026-07",

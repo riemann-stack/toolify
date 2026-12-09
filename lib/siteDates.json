@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-09",
  "legalUpdated": "2026-12-06",
- "goldenUpdated": "2026-12-06",
+ "goldenUpdated": "2026-12-09",
  "addedAt": {
   "/tools/art/capo": "2026-04-22",
   "/tools/art/charcount": "2026-04-09",
@@ -27,6 +27,7 @@
   "/tools/cooking/brew": "2026-05-05",
   "/tools/cooking/egg-timer": "2026-05-09",
   "/tools/cooking/food-storage": "2026-04-25",
+  "/tools/cooking/formula-feeding": "2026-12-09",
   "/tools/cooking/fruit-syrup": "2026-05-27",
   "/tools/cooking/frying": "2026-04-23",
   "/tools/cooking/holiday-table": "2026-05-18",
