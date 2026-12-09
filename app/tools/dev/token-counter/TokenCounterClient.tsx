@@ -3,12 +3,19 @@
 import { useEffect, useMemo, useState } from 'react'
 import Disclaimer from '@/components/Disclaimer'
 import RollingNumber from '@/components/RollingNumber'
+import { useInitialTab } from '@/components/useInitialTab'
 import s from './tokenCounter.module.css'
 import {
-  MODELS, SAMPLES, VENDOR_COLOR, PRICE_CHECKED, MAX_CONTEXT,
+  MODELS, SAMPLES, VENDOR_COLOR, PRICE_CHECKED, MAX_CONTEXT, KRW_PER_USD,
   countTokens, koreanRatio, estimateEnglishTokens, priceFor, fmtContext,
 } from './tokenCounterData'
 import ResultBand from '@/components/ResultBand'
+import MediaTokenPanel, { MEDIA_STATE_DEFAULT, type MediaState } from './MediaTokenPanel'
+
+/* 탭(2026-12-09): 기본 '텍스트'는 예전 화면 그대로, '이미지·PDF'는 ?tab=media로도 연다 */
+type Tab = 'text' | 'media'
+const TABS: readonly Tab[] = ['text', 'media']
+const TAB_LABEL: Record<Tab, string> = { text: '텍스트', media: '이미지·PDF' }
 
 const STORAGE_KEY = 'youtil_token_counter_v1'
 const BULK_PRESETS = [1, 100, 1_000, 10_000, 100_000]
@@ -24,7 +31,7 @@ const fmtUSD = (n: number) => {
   if (n < 100) return `$${n.toFixed(2)}`
   return `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
 }
-const fmtKRW = (usd: number, rate = 1380) => {
+const fmtKRW = (usd: number, rate = KRW_PER_USD) => {
   const krw = usd * rate
   if (krw < 100) return `₩${krw.toFixed(1)}`
   if (krw < 1_000_000) return `₩${Math.round(krw).toLocaleString('ko-KR')}`
@@ -39,6 +46,9 @@ const parseCalls = (s: string) => {
 }
 
 export default function TokenCounterClient() {
+  const [tab, setTab] = useState<Tab>('text')
+  useInitialTab(TABS, setTab)
+  const [media, setMedia] = useState<MediaState>(MEDIA_STATE_DEFAULT)
   const [text, setText] = useState('')
   /* 입력 중에는 빈 칸을 허용하기 위해 문자열로 보관 — 계산할 때만 1 이상으로 클램프 */
   const [bulkInput, setBulkInput] = useState('1')
@@ -86,6 +96,20 @@ export default function TokenCounterClient() {
 
   return (
     <div className={s.wrap}>
+      <div className="ui-seg" role="tablist" aria-label="세는 대상">
+        {TABS.map((t) => (
+          <button key={t} type="button" role="tab" id={`tc-tab-${t}`} aria-selected={tab === t} aria-controls={`tc-panel-${t}`}
+            onClick={() => setTab(t)}>{TAB_LABEL[t]}</button>
+        ))}
+      </div>
+
+      {tab === 'media' ? (
+        <div id="tc-panel-media" role="tabpanel" aria-labelledby="tc-tab-media" className={s.wrap}>
+          <MediaTokenPanel value={media} onChange={setMedia} />
+        </div>
+      ) : (
+      /* 텍스트 탭 — 아래는 탭을 넣기 전 화면 그대로 */
+      <div id="tc-panel-text" role="tabpanel" aria-labelledby="tc-tab-text" className={s.wrap}>
       <Disclaimer
         variant="default"
         related={[
@@ -304,6 +328,8 @@ export default function TokenCounterClient() {
           ⓘ 위 그래프는 가장 긴 한도({fmtContext(MAX_CONTEXT)}) 기준 상대 길이. <strong>1K 토큰 ≈ 영문 약 750단어 / 한국어 약 650자(Claude)~1,000자(GPT·Gemini)</strong> — 이 도구 가중치로 본 추정.
         </p>
       </div>
+      </div>
+      )}
     </div>
   )
 }
