@@ -1531,7 +1531,7 @@
  "/tools/dev/curl": {
   "slug": "/tools/dev/curl",
   "reviewed": "2026-09",
-  "updated": "2026-09-26",
+  "updated": "2026-12-09",
   "basis": "curl 공식 매뉴얼 옵션 정의 · WHATWG Fetch 금지 헤더 · 각 언어 표준 HTTP 클라이언트 문서",
   "sources": [
    {
