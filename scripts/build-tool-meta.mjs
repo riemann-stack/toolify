@@ -151,6 +151,12 @@ const GOLDEN = [
   // 분유 수유량 계산기(2026-12-09) — AAP 몸무게당 하루 양·24시간 최대량·월령별 1회 양(lib/infantFeeding), 온스↔mL 정의값 환산
   { slug: '/tools/cooking/formula-feeding', file: 'tests/golden/formulaFeeding.test.mts', suite: /./,
     scope: '몸무게당 하루 수유량·하루 최대량·월령별 1회 양·온스↔mL 환산', full: true },
+  // 반려동물 예방접종 일정(2026-12-09) — WSAVA 2024 기초 접종 주령·26주 추가·3년 주기·광견병 1년(손으로 센 날짜)
+  { slug: '/tools/health/pet-vaccine', file: 'tests/pet-vaccine.test.mts', suite: /./,
+    scope: '기초 접종 주령·다음 접종일·26주 추가접종·3년 주기 재접종·광견병 날짜', full: true },
+  // 강아지 위험 음식(2026-12-09) — Merck 기준값·몸무게당 섭취량·위험 단계(손계산)
+  { slug: '/tools/health/dog-toxic-food', file: 'tests/dog-toxic-food.test.mts', suite: /./,
+    scope: '몸무게 1kg당 섭취량·Merck 기준 단계·기준량 표', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */
