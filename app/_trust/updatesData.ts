@@ -32,6 +32,26 @@ export const UPDATES: UpdateEntry[] = [
   {
     date: '2026-12-09',
     kind: 'imp',
+    title: '토큰 카운터에 Gemini 4 Hydrogen — 회사마다 고성능·균형·저가 세 모델',
+    text: '토큰 카운터의 Google 줄에 Gemini 4 Hydrogen(100만 토큰당 입력 $1.50·출력 $7.50, 캐시 $0.075, 긴 입력 할증 없음)을 더했습니다. Google 문서가 기본 범용 모델로 꼽는 모델로, 이제 OpenAI·Anthropic·Google 모두 고성능·균형·저가 세 모델을 나란히 비교합니다. 「이미지·PDF」 탭에서도 같은 규칙(이미지 1,120·PDF 쪽당 560토큰 기본값)으로 고를 수 있습니다.',
+    tools: ['/tools/dev/token-counter'],
+  },
+  {
+    date: '2026-12-09',
+    kind: 'imp',
+    title: 'cURL 변환기의 OpenAI 예시를 지금 쓰는 모델로',
+    text: '예시 탭의 OpenAI Chat Completions 카드가 2027년 1월 14일에 API가 끝나는 GPT-4o 대신 GPT-6.2 Sol을 부르도록 바꿨습니다. 추론 모델이 받지 않을 수 있는 temperature 값은 빼서, 복사해 그대로 보내도 되는 최소 요청으로 두었습니다.',
+    tools: ['/tools/dev/curl'],
+  },
+  {
+    date: '2026-12-09',
+    kind: 'imp',
+    title: '해설 글에서 붙어 나오던 띄어쓰기 64곳 고침',
+    text: '굵은 글자·링크 바로 뒤에 이어지는 글에 작은따옴표(‘ ’)·가운뎃점 같은 특수 문자가 함께 있으면, 그 사이 띄어쓰기가 사이트를 만드는 과정에서 사라져 「리만한 사람이」처럼 붙어 보였습니다. 이런 곳 64곳을 고치고, 같은 일이 다시 생기지 않게 자동 검사를 더했습니다.',
+  },
+  {
+    date: '2026-12-09',
+    kind: 'imp',
     title: '토큰 카운터 가격표를 지금 쓰는 모델로 — 곧 끝나는 GPT-5·GPT-4o 대신',
     text: '토큰 카운터가 비교하는 모델을 각 회사의 현재 모델로 바꿨습니다 — OpenAI GPT-6.2 Astra·GPT-6.2 Sol·GPT-6 Luna, Anthropic Claude Opus 5.5·Sonnet 5.5·Haiku 5.5, Google Gemini 4 Carbon·3.5 Flash-Lite. 예전 표의 GPT-5는 2026년 12월 11일, GPT-4o는 2027년 1월 14일에 API가 끝나고, Gemini 2.5 Pro·2.5 Flash 요청은 12월 1일부터 새 모델로 넘어갑니다. 입력이 길면 단가가 오르는 모델(OpenAI는 272,000토큰 초과, Claude Haiku 5.5는 100,000토큰 초과)은 오른 단가로 계산하고, 입력 상한이 따로 있는 모델은 표에 함께 적었습니다. 「이미지·PDF」 탭도 새 모델 기준(Claude는 모두 고해상도 등급, Gemini는 media_resolution 기본값)으로 셉니다.',
     tools: ['/tools/dev/token-counter'],
