@@ -266,6 +266,12 @@ export const CASES: SearchCase[] = [
   { q: '건강검진', top1: ['/tools/health/health-checkup'] },
   { q: '짝수년생 건강검진', top1: ['/tools/health/health-checkup'] },
   { q: '대장암 검진', top1: ['/tools/health/health-checkup'] },
+  // 로컬 LLM 속도·전기요금(2026-12-09) — 'LLM'만 같은 VRAM 계산기와 갈려야 한다
+  { q: '로컬 LLM 속도', top1: ['/tools/dev/llm-speed'] },
+  { q: '초당 토큰', top1: ['/tools/dev/llm-speed'] },
+  { q: 'GPU 전기요금', top1: ['/tools/dev/llm-speed'] },
+  { q: 'qlora', top1: ['/tools/dev/llm-vram'] },
+  { q: '이미지 토큰', top1: ['/tools/dev/token-counter'] },
 ]
 
 export interface CaseResult {

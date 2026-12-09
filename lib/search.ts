@@ -173,7 +173,11 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/dev/number-base':      ['진법', '2진법', '16진법', 'hex', 'binary'],
   '/tools/dev/css-converter':    ['css단위', 'px', 'rem', 'em', 'clamp'],
   '/tools/dev/network-test':     ['핑', 'ping', '인터넷속도', '회선', '티켓팅'],
-  '/tools/dev/token-counter':    ['토큰', 'token', 'gpt', 'claude', 'gemini', 'ai비용', 'api비용', 'tokenizer', 'tiktoken', '프롬프트', '컨텍스트'],
+  '/tools/dev/token-counter':    ['토큰', 'token', 'gpt', 'claude', 'gemini', 'ai비용', 'api비용', 'tokenizer', 'tiktoken', '프롬프트', '컨텍스트',
+                                  '이미지토큰', 'pdf토큰', '비전토큰'],   // [이미지·PDF] 탭(?tab=media, 2026-12-09)
+  '/tools/dev/llm-vram':         ['vram', 'gguf', '양자화', 'lora', 'qlora', '파인튜닝', '미세조정'],   // [LoRA·QLoRA 학습] 탭(?tab=train, 2026-12-09)
+  '/tools/dev/llm-speed':        ['llm속도', '토큰속도', '초당토큰', 'tok/s', '생성속도', '추론속도', 'ollama', 'llama.cpp', 'lmstudio',
+                                  '메모리대역폭', '대역폭', 'llm전기요금', 'gpu전기요금'],
   '/tools/dev/og-preview':       ['og', 'opengraph', '오픈그래프', '메타태그', '카카오톡', '카톡', '미리보기', '썸네일', 'twitter card', 'facebook', 'linkedin', 'slack', 'og:image'],
 
   // 교육

@@ -50,6 +50,8 @@ export interface ModelSpec {
   /** Gemma 3 계열 sliding window attention */
   swa?: { window: number; pattern: number }
   tag?: string
+  /** MoE(전문가 혼합): 토큰 하나를 만들 때 실제로 읽는 파라미터(B). 없으면 밀집 모델(= paramsB) — 속도 계산기(dev/llm-speed)가 쓴다 */
+  activeParamsB?: number
 }
 
 export const MODELS: ModelSpec[] = [
@@ -66,6 +68,13 @@ export const MODELS: ModelSpec[] = [
   { id: 'exaone35-7b', name: 'EXAONE 3.5 7.8B', paramsB: 7.8, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: 'LG' },
   { id: 'exaone35-32b', name: 'EXAONE 3.5 32B', paramsB: 32.0, layers: 64, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 32768, tag: 'LG' },
   { id: 'kanana15-8b', name: 'Kanana 1.5 8B', paramsB: 8.03, layers: 32, kvHeads: 8, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: '카카오' },
+]
+
+/* MoE(전문가 혼합) — 속도 계산기(dev/llm-speed) 전용 목록. VRAM 계산기 모델 목록(MODELS)은 그대로 둔다.
+   Qwen3-30B-A3B 모델 카드(huggingface.co/Qwen/Qwen3-30B-A3B, 2026-12-09 확인): 'Number of Parameters: 30.5B in total and 3.3B activated',
+   48층 · Q 32 / KV 4 헤드 · 전문가 128개 중 8개 · 컨텍스트 32,768(YaRN 131,072). head_dim 128은 같은 저장소의 config.json */
+export const MOE_MODELS: ModelSpec[] = [
+  { id: 'qwen3-30b-a3b', name: 'Qwen3 30B-A3B', paramsB: 30.5, activeParamsB: 3.3, layers: 48, kvHeads: 4, headDim: 128, nativeCtx: 32768, maxCtx: 131072, tag: 'MoE' },
 ]
 
 export const CTX_OPTIONS = [2048, 4096, 8192, 16384, 32768, 65536, 131072]

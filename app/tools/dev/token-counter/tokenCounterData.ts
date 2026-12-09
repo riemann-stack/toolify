@@ -29,6 +29,9 @@ export interface ModelInfo {
 /** 가격 점검 시점 — page.tsx UpdatedMeta·표 제목과 Client 안내문이 함께 사용 */
 export const PRICE_CHECKED = '2026년 9월'
 
+/** 원화 환산용 고정 환율(1달러 = 1,380원) — 시세가 아니라 감을 잡기 위한 고정값. 화면·가이드·로컬 LLM 속도 계산기(dev/llm-speed)가 함께 쓴다 */
+export const KRW_PER_USD = 1380
+
 /**
  * 공개 표준 단가(USD/1M 토큰, 배치·캐시 할인 제외) — 대표 모델만 추린 참고표.
  * 출처: Anthropic platform.claude.com/docs/en/about-claude/pricing (Opus 5 $5/$25·1M, Sonnet 5 $2/$10·1M, Haiku 4.5 $1/$5·200K),
