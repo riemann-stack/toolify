@@ -1,6 +1,6 @@
 # youtil.kr (toolify) — 개발 컨벤션
 
-한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 197개(레지스트리 `lib/tools.ts`, 2026-12 기준), 모바일 우선.
+한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 198개(레지스트리 `lib/tools.ts`, 2026-12 기준), 모바일 우선.
 
 ## 아키텍처 원칙
 - 도구 1개 = `app/tools/<cat>/<slug>/` 디렉터리: `page.tsx`(서버 — metadata·가이드·FAQ·관련도구) + `*Client.tsx`(인터랙션 전용) + `*Utils.ts` + `*.module.css`. 정적 콘텐츠를 Client에 넣지 말 것.
@@ -44,6 +44,7 @@
 - 숫자를 채우려고 쓰는 글은 금지: 형식적 FAQ('무료인가요?' 류), 부풀린 문단, 도구 간 복제 문단, **지어낸 통계·연구·인용·1인칭 경험**. 운영자 실제 경험 노트(GV70 공기압·연비·엔진오일, 밀양·고양 하프, 만세력 원고)는 지우지 않는다.
 - 예시 숫자·표는 가능하면 도구와 같은 util/lib로 빌드 시 계산해 계산기 결과와 항상 일치시킨다. 시간에 따라 뒤집히는 결론(예: 유가에 따른 순위)은 문장도 계산 결과로 분기.
 - 가족 호칭(`app/tools/life/kinship/kinshipData.ts`, 2026-12-09): 국립국어원 자료로 확인한 관계만 전이 표(`TRANSITIONS`)에 둔다 — 근거 없는 경로는 버튼이 꺼지고 지어내지 않는다. 관계를 더하면 `NODES`·`TRANSITIONS`·`SEX`(+ 흔히 쓰는 말은 `SEARCH_TERMS`)를 함께 고친다. 호칭 검색(`searchKin`)은 호칭어에서 뽑은 말 + `SEARCH_TERMS`, 가계도(`treeLayout`)는 세대 = 줄·형제와 부부 = 옆 칸(최대 4칸, 가로 스크롤 없음) — `tests/kinship.test.mts`가 5단계까지 모든 경로의 배치(이웃 칸·4칸 이하·세대 = generation)와 검색 결과를 검산한다. 바로 앞 사람으로 되돌아가는 단계(아버지의 아내의 남편)는 막는다.
+- 우리 집 가계도(`app/tools/life/family-tree/familyTreeData.ts`, 2026-12-09): 사람 + 부부·자녀 묶음(Union, 자녀는 손위부터) 모델, 한 사람에 배우자 한 명. 호칭은 가족 호칭 계산기 전이 표로 나에게서 가장 가까운 길(표에 없으면 '고종사촌의 아들'처럼 앞사람 호칭에 이어 붙임 — 지어내지 않음). 부모를 더할 수 있는 사람은 나·배우자와 그 윗대(내 쪽 고조부모, 배우자 쪽 조부모까지)뿐 — 결혼으로 들어온 분(큰어머니)의 집안까지 넣으면 한 장에 엇갈리지 않게 그릴 수 없다. 윗대의 다른 집안은 따로 보기('할머니 집안'·'처가'). 배치는 윤곽선 나무 + '친가·외가' 맞붙임이고 화면·이미지가 같은 좌표(`layoutView`). 이름은 localStorage만(서버·링크·공유 카드 없음, 옮길 때는 백업 JSON). 편집기라 결과 띠·영수증·보관함이 없다 — 도구 폴더 tsx에 role 'status' 글자를 쓰지 않는다(주석 포함, build-tool-meta가 hasResult로 센다). `tests/family-tree.test.mts`가 무작위 편집 1,100번으로 칸 겹침·부부·자녀 가로선·보기 누락을 검산한다.
 - 계산 해설(`/guides`, `lib/guides.ts`): 여러 도구를 잇는 흐름 글. 도구 페이지 가이드를 복붙하지 않는다. 작성자 표기는 필명 '리만'. 글을 추가·삭제하면 `lib/ads.ts` `AD_GUIDE_PATHS`도 고친다(해설 글은 광고 허용, `tests/ads.test.mts`가 확인).
 - 홈(2026-12): 검색(다시 온 사람은 그 아래 `components/HomeVault` — 내 카운트다운·최근 저장 결과, 저장한 것이 있을 때만) → 요즘 많이 찾는 계산기(GA 실측 순위 그대로, 놀이형 포함) → 나는 상위 몇 %?(`app/page.tsx` PERCENTILE_SERIES — 키·자산·연봉·몸무게·체력·결혼 나이·출퇴근 시간) → 이달에 필요한 계산(`lib/seasonal.ts`, 달마다 3~4개, hook에 바뀌는 숫자·날짜 금지, `tests/seasonal.test.mts`) → 분야 → 편집 추천 → 기준 숫자 → 해설 → 상황별 가이드 → 신뢰 4요소·운영 원칙 → FAQ.
 

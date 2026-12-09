@@ -237,6 +237,9 @@ export const CASES: SearchCase[] = [
   { q: '매형', top1: ['/tools/life/kinship'] },
   { q: '외삼촌 호칭', top1: ['/tools/life/kinship'] },
   { q: '사장어른', top1: ['/tools/life/kinship'] },
+  { q: '가계도', top1: ['/tools/life/family-tree'] },
+  { q: '가계도 그리기', top1: ['/tools/life/family-tree'] },
+  { q: '족보 만들기', top1: ['/tools/life/family-tree'] },
 ]
 
 export interface CaseResult {
