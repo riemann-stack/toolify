@@ -300,6 +300,7 @@ export default function TrafficFineClient({ buildDate }: { buildDate: string }) 
                 </div>
               ))}
             </div>
+            {/* 찾기쉬운 생활법령정보 https://www.easylaw.go.kr/CSA/template/hwp/csm/668/4-1-1-11/parsed/content.view.html (2026-12-09 확인) — 공동인증서 필요 */}
             <p className="ui-helper">남은 벌점은 경찰청 교통민원24(efine.go.kr)의 운전면허정보조회에서 볼 수 있어요(본인 인증 필요).</p>
 
             <label className={`ui-check ${s.check}`}>

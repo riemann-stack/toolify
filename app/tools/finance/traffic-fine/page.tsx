@@ -296,15 +296,17 @@ export default function TrafficFinePage() {
         </section>
 
         <section>
+          {/* 조회 경로: 교통민원24 운전면허정보조회에서 본인 벌점 현황(공동인증서 필요) — 찾기쉬운 생활법령정보
+              https://www.easylaw.go.kr/CSA/template/hwp/csm/668/4-1-1-11/parsed/content.view.html (2026-12-09 확인) */}
           <Disclaimer
             variant="legal"
             sources={[
               { label: '국가법령정보센터 — 도로교통법 시행령(별표 6~10)', href: 'https://www.law.go.kr/법령/도로교통법시행령' },
               { label: '국가법령정보센터 — 도로교통법 시행규칙(별표 28·39)', href: 'https://www.law.go.kr/법령/도로교통법시행규칙' },
-              { label: '경찰청 교통민원24 — 과태료·범칙금·벌점 조회', href: 'https://www.efine.go.kr' },
+              { label: '경찰청 교통민원24 — 운전면허 벌점 조회', href: 'https://www.efine.go.kr' },
             ]}
           >
-            법령 표의 금액과 벌점을 옮겨 계산한 참고 자료입니다. 실제 금액·벌점·납부 기한은 고지서와 경찰청 교통민원24(efine.go.kr)에서 확인하세요. 교통사고가 난 경우의 벌점(사고 결과·조치 불이행)과 음주운전·무면허 운전, 자전거·개인형 이동장치는 다루지 않습니다.
+            법령 표의 금액과 벌점을 옮겨 계산한 참고 자료입니다. 실제 금액과 납부 기한은 받은 통고서·고지서로, 남은 벌점은 경찰청 교통민원24(efine.go.kr)에서 확인하세요. 교통사고가 난 경우의 벌점(사고 결과·조치 불이행)과 음주운전·무면허 운전, 자전거·개인형 이동장치는 다루지 않습니다.
           </Disclaimer>
         </section>
 
