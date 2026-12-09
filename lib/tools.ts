@@ -113,6 +113,7 @@ export const categories: Category[] = [
       { href: '/tools/cooking/holiday-table', icon: '🍱', lineIcon: 'bowl-chopsticks', name: '명절 상차림 계산기', desc: '설날·추석·제사 × 차례상·간소·식사 + 인원 입력 → 50종 품목 수량·비용 자동. KAMIS 실시간 시세 + 5열 차례상 배치.', badge: 'new' },
       { href: '/tools/cooking/fruit-syrup', icon: '🍯', lineIcon: 'lemon', name: '과일청 담그기 계산기', desc: '매실청·레몬청·유자청 설탕 비율(1:1) + 필요 유리병 크기·숙성 D-day 일정. 제철 과일 캘린더와 보관 궁합까지.', badge: 'new' },
       { href: '/tools/cooking/baby-porridge', icon: '🍚', lineIcon: 'baby-bottle', name: '이유식 배죽 물양 계산기', desc: '10배죽~진밥 물양 자동 — 불린쌀·생쌀·쌀가루·밥 기준 환산 + 월령별 한 끼 양·큐브 소분 역산.', badge: 'new' },
+      { href: '/tools/cooking/formula-feeding', icon: '🍼', lineIcon: 'milk', name: '분유 수유량 계산기', desc: '아기 몸무게·월령으로 하루 분유량 범위와 1회 양 — 미국소아과학회(AAP) 기준을 mL로 정확히 환산 + 월령별 수유 간격·하루 최대량.', addedAt: '2026-12-09' },
     ],
   },
   {

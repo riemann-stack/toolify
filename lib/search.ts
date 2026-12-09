@@ -262,6 +262,7 @@ export const TOOL_ALIASES: Record<string, string[]> = {
   '/tools/cooking/tea': ['차', '홍차', '녹차', '말차', '우롱차', '냉침'],
   '/tools/cooking/baking-schedule': ['제빵일정', '발효시간', '오토리즈', '빵굽기'],
   '/tools/cooking/fruit-syrup': ['과일청', '매실청', '레몬청', '유자청', '청담그기'],
+  '/tools/cooking/formula-feeding': ['분유', '분유량', '분유양', '수유량', '분유수유량', '신생아분유량', '수유간격', '수유텀', '분유텀', '밤중수유'],
 
   // 생활
   '/tools/life/travel-tip': ['팁', '팁문화', '팁계산', '미국팁'],

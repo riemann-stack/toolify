@@ -240,6 +240,11 @@ export const CASES: SearchCase[] = [
   { q: '가계도', top1: ['/tools/life/family-tree'] },
   { q: '가계도 그리기', top1: ['/tools/life/family-tree'] },
   { q: '족보 만들기', top1: ['/tools/life/family-tree'] },
+  // 분유 수유량 계산기(2026-12-09)
+  { q: '분유량', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '신생아 분유', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '수유량 계산', top1: ['/tools/cooking/formula-feeding'] },
+  { q: '수유텀', top1: ['/tools/cooking/formula-feeding'] },
 ]
 
 export interface CaseResult {

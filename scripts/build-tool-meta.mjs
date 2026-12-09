@@ -13,7 +13,7 @@
 //   ② git log — updated: 도구의 '내용' 파일을 건드린 마지막 커밋일(%cs). 제목에 [skip-lastmod]가 있거나
 //      .lastmod-ignore에 등록된 커밋은 건너뛴다(scripts/gen-lastmod.mts와 같은 규칙). 커밋 이력이 없으면 비운다.
 //      내용 파일 = page.tsx(가이드·FAQ) + 도구 폴더의 로직·데이터 .ts(*Utils·*Data·*Constants…, .d.ts 제외)
-//               + 그 파일들이 import하는 법정·공식 수치 lib(lib/kr*.ts·running·vinDecoder, lib 안 import 1단계 포함)
+//               + 그 파일들이 import하는 법정·공식 수치 lib(lib/kr*.ts·running·vinDecoder·infantFeeding, lib 안 import 1단계 포함)
 //               + 다른 도구 폴더의 로직 .ts를 상대 경로로 import하면 그 파일.
 //      *Client.tsx(화면)는 넣지 않는다 — UI 수정은 '업데이트'(계산·내용 변경)가 아니다.
 //      ⚠ 리디자인·코드모드처럼 page.tsx를 기계적으로 건드리는 커밋은 제목에 [skip-lastmod]를 넣거나
@@ -145,6 +145,9 @@ const GOLDEN = [
   // 법정 수치가 아닌 판정 로직 — 합성 음(기음·배음·떨림·잡음)으로 분석기와 곡 키 맞춤을 확인(2026-12). 마이크 입력은 시험하지 않는다
   { slug: '/tools/art/vocal-range', file: 'tests/vocal-pitch.test.mts', suite: /./,
     scope: '합성 음 음높이·옥타브 확인·떨림 평균·안정 음 판정·성부 분류·곡 키 맞춤', full: false },
+  // 분유 수유량 계산기(2026-12-09) — AAP 몸무게당 하루 양·24시간 최대량·월령별 1회 양(lib/infantFeeding), 온스↔mL 정의값 환산
+  { slug: '/tools/cooking/formula-feeding', file: 'tests/golden/formulaFeeding.test.mts', suite: /./,
+    scope: '몸무게당 하루 수유량·하루 최대량·월령별 1회 양·온스↔mL 환산', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */
@@ -290,7 +293,7 @@ function runTap(file) {
 }
 
 /* ── 도구의 '내용' 파일 (updated 계산 대상) ─────────────────────────────────── */
-const DATA_LIB = /^(kr[A-Z]\w*|running|vinDecoder)$/ // 법정·공식 수치·공식 lib — lib/date·seo·tools 같은 공용 유틸은 제외
+const DATA_LIB = /^(kr[A-Z]\w*|running|vinDecoder|infantFeeding)$/ // 법정·공식 수치·공식 lib — lib/date·seo·tools 같은 공용 유틸은 제외
 const IMPORT_RE = /from\s+['"]([^'"]+)['"]/g
 function contentFiles(dir, files) {
   const own = files.filter(n => /\.m?ts$/.test(n) && !n.endsWith('.d.ts')).map(n => join(dir, n))

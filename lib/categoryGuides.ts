@@ -423,7 +423,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '베이킹', blurb: '빵과 과자 — 베이커 퍼센트, 제빵 일정, 사워도우, 팬 호수', hrefs: t('cooking', 'baker-percent', 'baking-schedule', 'baking-recipe', 'sourdough') },
       { name: '커피·차', blurb: '추출 비율·온도·시간', hrefs: t('cooking', 'brew', 'tea') },
       { name: '보관·제철·명절', blurb: '식재료 보관 기한, 과일청, 김장, 차례상, 견과류', hrefs: t('cooking', 'food-storage', 'fruit-syrup', 'kimjang', 'holiday-table', 'nuts') },
-      { name: '이유식', blurb: '배죽 물양과 한 끼 양', hrefs: t('cooking', 'baby-porridge') },
+      { name: '이유식·수유', blurb: '배죽 물양과 한 끼 양, 분유 하루 수유량', hrefs: t('cooking', 'baby-porridge', 'formula-feeding') },
     ],
     picks: t('cooking', 'recipe', 'baker-percent', 'microwave'),
     situations: [
