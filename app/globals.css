@@ -254,6 +254,26 @@ input, select, textarea { font: inherit; font-weight: 400; line-height: normal; 
 /* 입력칸은 줄(flex·grid) 안에서 줄어들 수 있게 — 기본 min-width:auto(글꼴 기준 고유 너비, size=20자)가
    좁은 화면(360px)에서 '입력칸 + 단위' 줄을 화면 밖으로 밀어내던 문제(2026-12 글꼴 교체 때 4개 도구에서 확인) */
 input:not([type='checkbox']):not([type='radio']):not([type='range']), select { min-width: 0; }
+/* 날짜·시간 입력 — 아이폰 사파리에서 칸이 오른쪽으로 삐져나오던 문제(2026-12, 등산 시간 계산기에서 발견, 날짜·시간 칸이 있는 도구 전부).
+   iOS WebKit은 기본 모양(appearance)이 켜진 날짜·시간 칸의 너비를 '가장 긴 날짜 글자 폭'으로 다시 정한다(예전 iOS는 width를
+   고정 픽셀로 덮어쓰고, 최근 iOS는 그 폭을 최소 너비로 깐다) — width:100% 칸이 두 칸 나란히·이름표 옆처럼 좁은 자리에서 넘친다.
+   모양을 끄면 이 보정을 하지 않아 도구가 정한 width·padding·box-sizing을 그대로 따른다(dday·holiday-bridge가 먼저 쓰던 방법).
+   모양 끄기는 클래스 하나짜리 모듈 규칙(숫자 칸과 같이 쓰는 .bigInput { appearance: textfield } 등)보다 세게(특이도 0,1,1),
+   max-width·값 글자 칸은 :where()로 특이도 0 — 도구 모듈 규칙이 이긴다. 값 글자 칸(::-webkit-date-and-time-value, iOS)은
+   가운데 정렬이 기본이라 칸 자신의 정렬을 따르게 하고, 값이 비었을 때 칸이 납작해지지 않게 한 줄 높이를 깐다
+   (모양을 끄면 빈 날짜 칸의 높이가 0이 된다). tests/date-input.test.mts */
+input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']) {
+  -webkit-appearance: none;
+  appearance: none;
+}
+:where(input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'])) {
+  max-width: 100%;
+}
+:where(input:is([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']))::-webkit-date-and-time-value {
+  text-align: inherit;
+  min-height: 1.2em;
+  min-height: 1lh;
+}
 table { border-collapse: collapse; }
 img, video { max-width: 100%; height: auto; }
 ::selection { background: var(--accent-line); color: var(--text); }
