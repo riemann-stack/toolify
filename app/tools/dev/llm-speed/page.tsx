@@ -85,7 +85,8 @@ const LOCAL_1M = ['rtx3060', 'rtx4090', 'rtx5090', 'ryzenaimax395'].map((id) => 
   const e = estimate(h, L8, Q4, DEFAULT_CTX)
   return { h, tps: e.tps, krw: kwhFor(h.powerW ?? 0, 1e6 / e.tps) * DEFAULT_KRW_PER_KWH, hours: 1e6 / e.tps / 3600 }
 })
-const API_1M = ['gpt-5-mini', 'gemini-2.5-flash', 'claude-haiku-4-5'].map((id) => {
+/* 각 사 저가 모델(토큰 카운터 가격표의 badge '저가') — 회사 순서는 예전 표 그대로 */
+const API_1M = ['gpt-6-luna', 'gemini-3.5-flash-lite', 'claude-haiku-5-5'].map((id) => {
   const m = API_MODELS.find((x) => x.id === id)
   if (!m) throw new Error(`llm-speed: API 모델 없음 ${id}`)
   return { m, krw: m.outputPricePerM * KRW_PER_USD }
@@ -323,7 +324,7 @@ export default function LlmSpeedPage() {
             전기요금만 놓고 보면 로컬 실행은 100만 토큰에 수백 원 수준입니다. 아래는 Llama 3.1 8B Q4_K_M(대화 {fmtCtx(DEFAULT_CTX)}, TDP, 2단계 단가)으로 100만 토큰을 만들 때의
             전기요금과, 저가형 API 모델의 출력 단가(100만 토큰, 1달러 {fmtInt(KRW_PER_USD)}원)를 나란히 놓은 것이에요.
           </p>
-          <DataFigure n={5} title="출력 100만 토큰 — 로컬 전기요금 vs API 출력 단가" unit="단위: 원" source={<>자료: 로컬은 위 계산식(추정, 그래픽카드 값·감가상각 제외), API는 AI 토큰 카운터의 표준 단가({PRICE_CHECKED} 확인, 배치·캐시 할인 제외) — Youtil 계산</>}>
+          <DataFigure n={5} title="출력 100만 토큰 — 로컬 전기요금 vs API 출력 단가" unit="단위: 원" source={<>자료: 로컬은 위 계산식(추정, 그래픽카드 값·감가상각 제외), API는 AI 토큰 카운터의 표준 단가({PRICE_CHECKED} 확인, 배치·캐시 할인과 긴 입력 할증 제외) — Youtil 계산</>}>
             <table>
               <thead>
                 <tr>
@@ -391,7 +392,7 @@ export default function LlmSpeedPage() {
             같은 토론의 M2 Ultra(76코어) 값으로 계산하면 F16 {pct(QEFF.f16)} · Q8_0 {pct(QEFF.q8)} · Q4_0 {pct(QEFF.q4)}로, 큰 Apple 칩에서 Q8_0·F16을 고르면 실제 속도가 이 추정보다 빠를 수 있어요.
           </p>
           <p className="g-p">
-            <strong>그 밖에</strong> VRAM이 모자라 층 일부가 CPU로 넘어간 경우, 노트북처럼 발열로 클럭이 내려가는 경우, 여러 요청을 한꺼번에 처리하는 서버(배치가 크면 연산이 병목)에서는
+            <strong>그 밖에</strong>{' '}VRAM이 모자라 층 일부가 CPU로 넘어간 경우, 노트북처럼 발열로 클럭이 내려가는 경우, 여러 요청을 한꺼번에 처리하는 서버(배치가 크면 연산이 병목)에서는
             이 식이 맞지 않습니다. 내 기기에서 잰 속도가 있다면 계산기의 &lsquo;보정 계수&rsquo;를 고쳐 다른 모델·양자화의 속도를 어림하는 데 쓰세요.
           </p>
         </section>

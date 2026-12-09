@@ -15,10 +15,14 @@ export interface ModelInfo {
   vendor: Vendor
   vendorLabel: string
   badge?: string                // 예: '저가', '균형'
-  contextWindow: number         // 토큰
+  contextWindow: number         // 토큰 — 각 사가 '컨텍스트 윈도우'로 적은 값
+  /** 입력 토큰 상한이 컨텍스트와 따로 적혀 있으면(OpenAI) 그 값 */
+  maxInput?: number
   inputPricePerM: number        // USD / 1M input tokens
   outputPricePerM: number       // USD / 1M output tokens
-  /** 긴 프롬프트 할증 — 입력이 threshold 토큰을 넘으면 요청 전체에 이 단가 적용 (Gemini 2.5 Pro 등) */
+  /** 캐시 읽기(cached input·cache hit) 단가 — USD / 1M */
+  cachedInputPricePerM: number
+  /** 긴 프롬프트 할증 — 입력이 threshold 토큰을 넘으면 요청 전체에 이 단가 적용 (OpenAI 272K·Claude Haiku 5.5 100K) */
   longContext?: { threshold: number; inputPricePerM: number; outputPricePerM: number }
   /** 가이드 표의 한 줄 설명 */
   note: string
@@ -27,30 +31,79 @@ export interface ModelInfo {
 }
 
 /** 가격 점검 시점 — page.tsx UpdatedMeta·표 제목과 Client 안내문이 함께 사용 */
-export const PRICE_CHECKED = '2026년 9월'
+export const PRICE_CHECKED = '2026년 12월'
 
 /** 원화 환산용 고정 환율(1달러 = 1,380원) — 시세가 아니라 감을 잡기 위한 고정값. 화면·가이드·로컬 LLM 속도 계산기(dev/llm-speed)가 함께 쓴다 */
 export const KRW_PER_USD = 1380
 
 /**
- * 공개 표준 단가(USD/1M 토큰, 배치·캐시 할인 제외) — 대표 모델만 추린 참고표.
- * 출처: Anthropic platform.claude.com/docs/en/about-claude/pricing (Opus 5 $5/$25·1M, Sonnet 5 $2/$10·1M, Haiku 4.5 $1/$5·200K),
- *       OpenAI openai.com/api/pricing (GPT-5 $1.25/$10, GPT-5 mini $0.25/$2, GPT-4o $2.50/$10),
- *       Google ai.google.dev/gemini-api/docs/pricing (2.5 Pro $1.25/$10, 200K 초과 $2.50/$15 · 1,048,576 토큰, 2.5 Flash $0.30/$2.50).
+ * 공개 표준 단가(USD/1M 토큰, 배치·캐시 할인 제외) — 각 사 대표 모델만 추린 참고표. 2026-12-09 확인.
+ * ▸ OpenAI — https://developers.openai.com/api/docs/pricing (Standard 표의 Short/Long context 열)
+ *     gpt-6.2-astra $8/$40 · gpt-6.2-sol $2/$10 · gpt-6-luna $0.10/$0.50, 캐시 입력 $0.40 · $0.10 · $0.01.
+ *     입력 272K 초과 요청은 Long context 열 $16/$60 · $4/$15 · $0.20/$0.75 — 모델 페이지 문구 'more than 272K input
+ *     tokens … input and cache rates double and output costs 1.5 times … for the full request'.
+ *     컨텍스트 1,050,000 · 입력 최대 922,000 · 출력 최대 128,000 — https://developers.openai.com/api/docs/models/<id>, /models/compare
+ *     GPT-6.1 Terra($1/$5, 시각 추론·컴퓨터 사용용)는 세 줄 틀(최고·기본·저가)을 지키려 뺐다.
+ * ▸ Anthropic — https://platform.claude.com/docs/en/about-claude/pricing · https://platform.claude.com/docs/en/models/overview
+ *     claude-opus-5-5 $4/$20 · claude-sonnet-5-5 $2/$10 · claude-haiku-5-5 $0.10/$0.50, 캐시 읽기 $0.20 · $0.10 · $0.01.
+ *     'Long context pricing': 4.6 이후 모델은 1M 전체가 표준 단가, Claude Haiku 5.5만 프롬프트 100,000토큰 초과 요청에 $0.50/$2.50.
+ *     컨텍스트 모두 1M, 출력 최대 128K. Claude Fable 5.2($8/$40)는 뺐다 — 문서가 '대부분의 작업은 Opus 5.5부터'라고 권한다.
+ * ▸ Google — https://ai.google.dev/gemini-api/docs/pricing · /models · /choosing-a-model (→ aistudio.google.com/docs/…)
+ *     gemini-4-carbon $4/$20(가장 강한 추론 모델, 입력·출력 합산 1,048,576) · gemini-3.5-flash-lite $0.30/$2.50
+ *     (가장 빠르고 싼 범용 모델, 입력 1,048,576 + 출력 65,536 따로), 캐시 $0.20 · $0.03. 둘 다 긴 입력 할증 없음.
+ *     예전 줄의 2.5 Pro·2.5 Flash는 2026-12-01부터 요청이 3.8 Flash·3.5 Flash-Lite로 넘어간다(Gemini deprecations —
+ *     2.5 Flash의 공식 후속이 3.5 Flash-Lite, 단가 같음). Gemini 4 Hydrogen($1.50/$7.50, 문서의 '기본 범용')·Neon($3/$15)은
+ *     두 줄 틀(최고·저가)을 지키려 뺐다.
  * 새 모델 출시·가격 변경이 잦으므로 PRICE_CHECKED와 함께 주기적으로 갱신할 것.
  */
 export const MODELS: ModelInfo[] = [
-  // OpenAI
-  { id: 'gpt-5',         name: 'GPT-5',         vendor: 'openai',    vendorLabel: 'OpenAI',                  contextWindow: 400_000,   inputPricePerM: 1.25, outputPricePerM: 10.00, efficiency: 'gpt', note: '범용 추론 모델 (입력+출력 합산 400K)' },
-  { id: 'gpt-5-mini',    name: 'GPT-5 mini',    vendor: 'openai',    vendorLabel: 'OpenAI',    badge: '저가',  contextWindow: 400_000,   inputPricePerM: 0.25, outputPricePerM: 2.00,  efficiency: 'gpt', note: '저가형 — 분류·요약·추출' },
-  { id: 'gpt-4o',        name: 'GPT-4o',        vendor: 'openai',    vendorLabel: 'OpenAI',    badge: '이전 세대', contextWindow: 128_000, inputPricePerM: 2.50, outputPricePerM: 10.00, efficiency: 'gpt', note: '이전 세대 멀티모달 모델' },
-  // Anthropic
-  { id: 'claude-opus-5',   name: 'Claude Opus 5',    vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '고성능', contextWindow: 1_000_000, inputPricePerM: 5.00, outputPricePerM: 25.00, efficiency: 'claude', note: '복잡한 추론·코딩·장문 작업' },
-  { id: 'claude-sonnet-5', name: 'Claude Sonnet 5',  vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '균형',   contextWindow: 1_000_000, inputPricePerM: 2.00, outputPricePerM: 10.00, efficiency: 'claude', note: '성능·비용 균형형' },
-  { id: 'claude-haiku-4-5',name: 'Claude Haiku 4.5', vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '저가',   contextWindow: 200_000,   inputPricePerM: 1.00, outputPricePerM: 5.00,  efficiency: 'claude', note: '빠르고 저렴 — 분류·태깅' },
-  // Google
-  { id: 'gemini-2.5-pro',  name: 'Gemini 2.5 Pro',  vendor: 'google', vendorLabel: 'Google', badge: '장문', contextWindow: 1_048_576, inputPricePerM: 1.25, outputPricePerM: 10.00, efficiency: 'gemini', note: '긴 문서 — 입력 200K 초과 시 $2.50/$15', longContext: { threshold: 200_000, inputPricePerM: 2.50, outputPricePerM: 15.00 } },
-  { id: 'gemini-2.5-flash',name: 'Gemini 2.5 Flash',vendor: 'google', vendorLabel: 'Google', badge: '저가', contextWindow: 1_048_576, inputPricePerM: 0.30, outputPricePerM: 2.50,  efficiency: 'gemini', note: '저가 + 1M 컨텍스트' },
+  // OpenAI — 입력 272K 초과 요청은 입력 2배·출력 1.5배
+  {
+    id: 'gpt-6.2-astra', name: 'GPT-6.2 Astra', vendor: 'openai', vendorLabel: 'OpenAI', badge: '고성능',
+    contextWindow: 1_050_000, maxInput: 922_000, inputPricePerM: 8.00, outputPricePerM: 40.00, cachedInputPricePerM: 0.40,
+    longContext: { threshold: 272_000, inputPricePerM: 16.00, outputPricePerM: 60.00 },
+    efficiency: 'gpt', note: '가장 뛰어난 모델 — 어려운 코딩·긴 프로젝트',
+  },
+  {
+    id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', vendor: 'openai', vendorLabel: 'OpenAI', badge: '균형',
+    contextWindow: 1_050_000, maxInput: 922_000, inputPricePerM: 2.00, outputPricePerM: 10.00, cachedInputPricePerM: 0.10,
+    longContext: { threshold: 272_000, inputPricePerM: 4.00, outputPricePerM: 15.00 },
+    efficiency: 'gpt', note: '일상 업무 기본형 — 코딩·에이전트',
+  },
+  {
+    id: 'gpt-6-luna', name: 'GPT-6 Luna', vendor: 'openai', vendorLabel: 'OpenAI', badge: '저가',
+    contextWindow: 1_050_000, maxInput: 922_000, inputPricePerM: 0.10, outputPricePerM: 0.50, cachedInputPricePerM: 0.01,
+    longContext: { threshold: 272_000, inputPricePerM: 0.20, outputPricePerM: 0.75 },
+    efficiency: 'gpt', note: '가장 효율적 — 대량 분류·요약·추출',
+  },
+  // Anthropic — Haiku 5.5만 프롬프트 100K 초과 요청에 할증
+  {
+    id: 'claude-opus-5-5', name: 'Claude Opus 5.5', vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '고성능',
+    contextWindow: 1_000_000, inputPricePerM: 4.00, outputPricePerM: 20.00, cachedInputPricePerM: 0.20,
+    efficiency: 'claude', note: '대부분 작업의 출발점 — 긴 코딩·지식 작업',
+  },
+  {
+    id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '균형',
+    contextWindow: 1_000_000, inputPricePerM: 2.00, outputPricePerM: 10.00, cachedInputPricePerM: 0.10,
+    efficiency: 'claude', note: '속도·지능 균형형',
+  },
+  {
+    id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', vendor: 'anthropic', vendorLabel: 'Anthropic', badge: '저가',
+    contextWindow: 1_000_000, inputPricePerM: 0.10, outputPricePerM: 0.50, cachedInputPricePerM: 0.01,
+    longContext: { threshold: 100_000, inputPricePerM: 0.50, outputPricePerM: 2.50 },
+    efficiency: 'claude', note: '가장 빠름 — 분류·추출·라우팅',
+  },
+  // Google — 긴 입력 할증 없음
+  {
+    id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', vendor: 'google', vendorLabel: 'Google', badge: '고성능',
+    contextWindow: 1_048_576, inputPricePerM: 4.00, outputPricePerM: 20.00, cachedInputPricePerM: 0.20,
+    efficiency: 'gemini', note: '가장 강한 추론 — 복잡한 코딩·긴 에이전트 작업',
+  },
+  {
+    id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', vendor: 'google', vendorLabel: 'Google', badge: '저가',
+    contextWindow: 1_048_576, inputPricePerM: 0.30, outputPricePerM: 2.50, cachedInputPricePerM: 0.03,
+    efficiency: 'gemini', note: '가장 빠르고 저렴 — 번역·요약·대량 추출',
+  },
 ]
 
 /** 입력 토큰 수에 따라 적용되는 단가 (긴 프롬프트 할증 반영) */
@@ -61,10 +114,10 @@ export function priceFor(m: ModelInfo, inputTokens: number): { input: number; ou
   return { input: m.inputPricePerM, output: m.outputPricePerM }
 }
 
-/** 컨텍스트 한도 표기 — 1,048,576(2^20)·1,000,000은 1M, 그 밖은 K 단위 */
+/** 컨텍스트 한도 표기 — 1,048,576(2^20)·1,000,000은 1M, 1,050,000은 1.05M, 그 밖은 K 단위 */
 export function fmtContext(n: number): string {
   if (n % 1_048_576 === 0) return `${n / 1_048_576}M`
-  if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M`
+  if (n >= 1_000_000) return `${Number((n / 1_000_000).toFixed(2))}M`
   return `${Math.round(n / 1000).toLocaleString('en-US')}K`
 }
 
@@ -97,7 +150,7 @@ export function classifyChar(ch: string): CharClass {
  * 모델별 문자당 토큰 가중치 — 실제 토크나이저 대비 ±10~20% 근사.
  *
  * Claude: 한국어·CJK에서 비교적 비효율 (1.5+ tokens/syllable).
- * GPT-4o (o200k_base): 한국어 효율 개선됨 (이전 cl100k 대비 30~40% ↓).
+ * GPT 계열: o200k_base 기준 추정 — GPT-4o 세대에 도입된 토크나이저로, 이전 cl100k 대비 한국어 30~40% ↓.
  * Gemini (SentencePiece): GPT와 비슷하거나 약간 더 효율적.
  */
 const WEIGHTS: Record<'gpt' | 'claude' | 'gemini', Record<CharClass, number>> = {
@@ -164,7 +217,7 @@ export const SAMPLES: { id: string; label: string; text: string }[] = [
   {
     id: 'mix',
     label: '한영 혼합',
-    text: 'GPT-4o의 context window는 128K token입니다. 긴 문서를 한 번에 요약하려면 Gemini 2.5 Pro (1M tokens)를 고려해보세요. Claude Sonnet 5도 1M을 지원합니다.',
+    text: 'API 응답의 latency가 길면 streaming으로 받고, system prompt는 영문으로 짧게 유지하세요. context window가 1M token이어도 비용은 input token 수에 비례합니다.',
   },
   {
     id: 'code',

@@ -8,10 +8,10 @@ import ToolIconBadge from '@/components/ToolIconBadge'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import { MODELS, PRICE_CHECKED, SAMPLES, KRW_PER_USD, fmtContext, countTokens, priceFor, estimateEnglishTokens } from './tokenCounterData'
 import {
-  MEDIA_MODELS, MEDIA_RULES_CHECKED, MEDIA_DEFAULT, SIZE_PRESETS, CLAUDE_TIERS, CLAUDE_PATCH_PX,
-  CLAUDE_PDF_TEXT_PER_PAGE, CLAUDE_PDF_IMAGE_PER_PAGE_MAX, GEMINI_SMALL_MAX_PX, GEMINI_TILE_PX, GEMINI_TILE_TOKENS,
-  GEMINI25_PDF_PER_PAGE, GEMINI3_MEDIA_RES, GEMINI3_DEFAULT, GEMINI_MAX_PDF_PAGES, CLAUDE_MANY_IMAGES, CLAUDE_MANY_IMAGES_SAFE_PX,
-  claudeImage, geminiImage, estimateMedia, findMediaModel, fmtTok, fmtUsd as fmtMediaUsd, fmtKrw, fmtPx,
+  MEDIA_MODELS, MEDIA_RULES_CHECKED, MEDIA_DEFAULT, DEFAULT_MEDIA_MODEL_ID, SIZE_PRESETS, CLAUDE_TIERS, CLAUDE_PATCH_PX,
+  CLAUDE_PDF_TEXT_PER_PAGE, CLAUDE_PDF_IMAGE_PER_PAGE_MAX, GEMINI_TILE_DOC, GEMINI_MEDIA_RES, GEMINI_MEDIA_DEFAULT,
+  GEMINI_MAX_PDF_PAGES, CLAUDE_MANY_IMAGES, CLAUDE_MANY_IMAGES_SAFE_PX,
+  claudeImage, estimateMedia, findMediaModel, fmtTok, fmtUsd as fmtMediaUsd, fmtKrw, fmtPx,
 } from './mediaTokenData'
 import DataFigure from '@/components/DataFigure'
 import ToolPage from '@/components/ToolPage'
@@ -26,13 +26,13 @@ export const metadata = buildMetadata({
   path: '/tools/dev/token-counter',
   title: 'AI 프롬프트 토큰 카운터 — GPT·Claude·Gemini 토큰 수·API 비용 동시 계산',
   description:
-    '한국어 텍스트의 토큰 수와 컨텍스트 윈도우 사용량을 GPT·Claude·Gemini 대표 8개 모델로 동시 추정. 입력·출력 단가 반영 API 비용 + 한국어 비효율 인사이트. 이미지·PDF 토큰은 각 사 공식 계산식으로.',
+    `한국어 텍스트의 토큰 수와 컨텍스트 윈도우 사용량을 GPT·Claude·Gemini 대표 ${MODELS.length}개 모델로 동시 추정. 입력·출력 단가 반영 API 비용 + 한국어 비효율 인사이트. 이미지·PDF 토큰은 각 사 공식 문서의 규칙으로.`,
   keywords: [
     'AI 토큰 카운터', 'GPT 토큰 계산', 'Claude 토큰', 'Gemini 토큰',
     'API 비용 계산기', 'OpenAI 가격', 'Anthropic 가격', 'Google AI 가격',
     '컨텍스트 윈도우', 'tokenizer', 'tiktoken', 'o200k_base',
     '한국어 토큰 효율', '프롬프트 비용', 'LLM 비용 추정',
-    'GPT-4o 가격', 'Claude Opus', 'Claude Sonnet', 'Gemini 2.5 Pro',
+    ...MODELS.map((m) => m.name),
     '이미지 토큰 계산', 'PDF 토큰', '비전 토큰',
   ],
 })
@@ -46,27 +46,41 @@ const IMG_ROWS = [
   { note: '3MP 사진', w: 2000, h: 1500 },
   { note: '4K', w: 3840, h: 2160 },
   { note: 'A4 130DPI 스캔', w: 1075, h: 1520 },
-].map((r) => ({ ...r, std: claudeImage(r.w, r.h, 'standard'), hi: claudeImage(r.w, r.h, 'high'), gem: geminiImage(r.w, r.h) }))
+].map((r) => ({ ...r, std: claudeImage(r.w, r.h, 'standard'), hi: claudeImage(r.w, r.h, 'high') }))
 const IMG_4K = IMG_ROWS.find((r) => r.w === 3840)!
 const IMG_3MP = IMG_ROWS.find((r) => r.w === 2000)!
+/* 탭의 모델을 규칙별로 — 'Claude Opus 5.5·Claude Sonnet 5.5·…' */
+const CLAUDE_HIGH = MEDIA_MODELS.filter((m) => m.rule === 'claude-high')
+const CLAUDE_HIGH_NAMES = CLAUDE_HIGH.map((m) => m.info.name).join('·')
+const CLAUDE_HIGH_SHORT = CLAUDE_HIGH.map((m) => m.info.name.replace(/^Claude /, '')).join('·')
+const GEMINI_RES_NAMES = MEDIA_MODELS.filter((m) => m.rule === 'gemini-res').map((m) => m.info.name).join('·')
+/* Haiku가 고해상도 등급으로 바뀐 폭(Haiku 4.5 표준 → 5.5 고해상도, migration guide의 2000×1500 예) */
+const HAIKU_HIGH = CLAUDE_HIGH.find((m) => m.info.name.includes('Haiku'))
+const HAIKU_UP = IMG_3MP.hi.tokens / IMG_3MP.std.tokens
 /* Gemini 4·3 media_resolution 대략값 — 'low 280 · medium 560 …' */
-const G3_IMAGE = GEMINI3_MEDIA_RES.filter((r) => r.image !== null).map((r) => `${r.level} ${fmtTok(r.image!)}`).join(' · ')
-const G3_PDF = GEMINI3_MEDIA_RES.filter((r) => r.pdf !== null).map((r) => `${r.level} ${fmtTok(r.pdf!)}`).join(' · ')
+const GEM_IMAGE = GEMINI_MEDIA_RES.filter((r) => r.image !== null).map((r) => `${r.level} ${fmtTok(r.image!)}`).join(' · ')
+const GEM_PDF = GEMINI_MEDIA_RES.filter((r) => r.pdf !== null).map((r) => `${r.level} ${fmtTok(r.pdf!)}`).join(' · ')
+/* 이미지 규칙 문서에 아직 없는 OpenAI 모델 */
+const OPENAI_NAMES = MODELS.filter((m) => m.vendor === 'openai').map((m) => m.name).join('·')
 const FHD = SIZE_PRESETS.find((p) => p.id === 'fhd')!
 const FHD_HI = claudeImage(FHD.w, FHD.h, 'high')
 const FHD_STD = claudeImage(FHD.w, FHD.h, 'standard')
-const FHD_GEM = geminiImage(FHD.w, FHD.h)
-const SONNET = findMediaModel('claude-sonnet-5')
-const FHD_1000 = estimateMedia({ ...MEDIA_DEFAULT, kind: 'image', w: FHD.w, h: FHD.h, images: 1, calls: 1000 }, SONNET)
+/* 스크린샷 FAQ — 도구 '이미지·PDF' 탭의 기본 모델로 1,000장 */
+const DEF_MEDIA = findMediaModel(DEFAULT_MEDIA_MODEL_ID)
+const FHD_1000 = estimateMedia({ ...MEDIA_DEFAULT, kind: 'image', w: FHD.w, h: FHD.h, images: 1, calls: 1000 }, DEF_MEDIA)
 const PDF_PAGES = 100
 const PDF_ROWS = MEDIA_MODELS.map((m) => estimateMedia({ ...MEDIA_DEFAULT, kind: 'pdf', pages: PDF_PAGES, calls: 1 }, m))
 const PDF_CLAUDE_MAX = Math.max(...PDF_ROWS.filter((r) => r.upper).map((r) => r.perItem))
 const PDF_OVER = PDF_ROWS.filter((r) => r.warnings.some((w) => w.code === 'context' || w.code === 'too-many-items'))
+/* 한 요청이 긴 입력 기준을 넘어 할증 단가가 붙은 줄 */
+const PDF_LONG = PDF_ROWS.filter((r) => r.inputPricePerM > r.model.info.inputPricePerM)
 
 const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: 13, whiteSpace: 'nowrap' }
 const td: React.CSSProperties = { padding: '9px 12px', color: 'var(--text)', fontSize: 13 }
 const tdNum: React.CSSProperties = { ...td, fontFamily: 'var(--font-sans)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }
 const rowBorder: React.CSSProperties = { borderBottom: '1px solid var(--border)' }
+/* 표 칸 아래 줄(입력 한도·긴 입력 단가) — 같은 13px, 흐린 글자색 */
+const subNum: React.CSSProperties = { color: 'var(--muted)', fontWeight: 400 }
 
 /* ── 가이드 표는 손으로 적지 않고 도구와 같은 tokenCounterData 함수로 빌드 시 계산한다 ── */
 type Eff = 'gpt' | 'claude' | 'gemini'
@@ -101,6 +115,40 @@ const RATIOS = MODELS.map((m) => m.outputPricePerM / m.inputPricePerM)
 const RATIO_MIN = Math.min(...RATIOS)
 const RATIO_MAX = Math.max(...RATIOS)
 const fmtRatio = (r: number) => (Number.isInteger(r) ? String(r) : r.toFixed(1))
+/* 같은 계열(가중치)을 쓰는 GPT 모델 — 'GPT-6.2 Astra·GPT-6.2 Sol·GPT-6 Luna' */
+const GPT_NAMES = MODELS.filter((m) => m.efficiency === 'gpt').map((m) => m.name).join('·')
+const CHEAP_NAMES = MODELS.filter((m) => m.badge === '저가').map((m) => m.name).join('·')
+/* 캐시 읽기 단가 ÷ 입력 단가 — '정가의 5~10%' */
+const CACHE_PCTS = MODELS.map((m) => Math.round((m.cachedInputPricePerM / m.inputPricePerM) * 100))
+const CACHE_MIN = Math.min(...CACHE_PCTS)
+const CACHE_MAX = Math.max(...CACHE_PCTS)
+
+/* 긴 입력 할증 — 가격표의 longContext를 기준·배율이 같은 모델끼리 묶는다 */
+const xOf = (a: number, b: number) => Number((a / b).toFixed(2))
+const LONG_GROUPS: { names: string[]; threshold: number; inX: number; outX: number }[] = []
+for (const m of MODELS) {
+  if (!m.longContext) continue
+  const g = { threshold: m.longContext.threshold, inX: xOf(m.longContext.inputPricePerM, m.inputPricePerM), outX: xOf(m.longContext.outputPricePerM, m.outputPricePerM) }
+  const hit = LONG_GROUPS.find((x) => x.threshold === g.threshold && x.inX === g.inX && x.outX === g.outX)
+  if (hit) hit.names.push(m.name)
+  else LONG_GROUPS.push({ ...g, names: [m.name] })
+}
+/* 'GPT-6.2 Astra·… 272K, Claude Haiku 5.5 100K' */
+const LONG_SHORT = LONG_GROUPS.map((g) => `${g.names.join('·')} ${fmtContext(g.threshold)}`).join(', ')
+/* 'GPT-6.2 Astra·… — 입력 272K 초과 시 입력 단가 2배·출력 1.5배 / Claude Haiku 5.5 — …' */
+const LONG_TEXT = LONG_GROUPS.map((g) => `${g.names.join('·')} — 입력 ${fmtContext(g.threshold)} 초과 시 ${
+  g.inX === g.outX ? `입력·출력 단가 ${g.inX}배` : `입력 단가 ${g.inX}배·출력 ${g.outX}배`}`).join(' / ')
+
+/* 컨텍스트 카드 — 가격표의 한도를 계열(가중치)·크기별로 묶고, 입력 한도에 한국어가 몇 자 들어가는지 이 도구 가중치로 어림 */
+const CTX_CARDS: { n: number; eff: Eff; maxInput?: number; names: string[] }[] = []
+for (const m of MODELS) {
+  const hit = CTX_CARDS.find((c) => c.n === m.contextWindow && c.eff === m.efficiency && c.maxInput === m.maxInput)
+  if (hit) hit.names.push(m.name)
+  else CTX_CARDS.push({ n: m.contextWindow, eff: m.efficiency, maxInput: m.maxInput, names: [m.name] })
+}
+const CTX_MIN = Math.min(...MODELS.map((m) => m.contextWindow))
+const CTX_MAX = Math.max(...MODELS.map((m) => m.contextWindow))
+const krManOf = (tokens: number, eff: Eff) => Math.round(tokens / weightOf('가', eff) / 10_000)
 
 const FAQ_LD = [
   {
@@ -117,7 +165,7 @@ const FAQ_LD = [
   },
   {
     q: '시스템 프롬프트도 매번 비용으로 청구되나요?',
-    a: '예. API는 대화 상태를 기억하지 않으므로 시스템 프롬프트와 이전 대화가 <strong>매 호출마다 입력 토큰으로</strong> 다시 청구됩니다. 대신 OpenAI·Anthropic·Google 모두 <strong>프롬프트 캐싱</strong>을 제공해, 앞부분이 똑같이 반복되는 입력은 할인된 단가(대략 정가의 10~50%)로 청구됩니다. 최소 길이, 캐시 유지 시간 같은 조건이 있고, Anthropic처럼 캐시에 처음 쓸 때는 정가보다 비싸게 받는 곳도 있으니 호출 빈도가 충분히 높을 때 효과가 큽니다. 캐시는 앞부분이 한 글자만 달라져도 깨지므로 날짜·요청 ID 같은 변하는 값은 프롬프트 뒤쪽에 두세요.',
+    a: `예. API는 대화 상태를 기억하지 않으므로 시스템 프롬프트와 이전 대화가 <strong>매 호출마다 입력 토큰으로</strong> 다시 청구됩니다. 대신 OpenAI·Anthropic·Google 모두 <strong>프롬프트 캐싱</strong>을 제공해, 앞부분이 똑같이 반복되는 입력은 할인된 단가(이 페이지 표의 모델은 정가의 ${CACHE_MIN}~${CACHE_MAX}%)로 청구됩니다. 최소 길이, 캐시 유지 시간 같은 조건이 있고, OpenAI·Anthropic처럼 캐시에 처음 쓸 때는 정가보다 비싸게 받는 곳도 있으니 호출 빈도가 충분히 높을 때 효과가 큽니다. 캐시는 앞부분이 한 글자만 달라져도 깨지므로 날짜·요청 ID 같은 변하는 값은 프롬프트 뒤쪽에 두세요.`,
   },
   {
     q: '출력 토큰이 입력 토큰보다 비싼 이유는?',
@@ -129,11 +177,11 @@ const FAQ_LD = [
   },
   {
     q: 'API 비용을 줄이는 가장 효과적인 방법은?',
-    a: '<strong>1) 모델 선택</strong> — 분류·요약·추출은 저가 모델(mini·Haiku·Flash), 복잡한 추론만 상위 모델로 나눕니다. <strong>2) 출력 제한</strong> — 출력 단가가 입력보다 몇 배 비싸므로 <code>max_tokens</code>와 길이 지시가 효과적입니다. <strong>3) 프롬프트 캐싱</strong> — 긴 시스템 프롬프트·참고 문서를 앞에 고정합니다. <strong>4) 배치 API</strong> — 즉시 응답이 필요 없는 대량 작업은 OpenAI·Anthropic·Google 모두 배치 처리 시 표준 단가의 절반입니다. <strong>5) 입력 정리</strong> — 반복되는 예시·불필요한 대화 기록을 빼면 매 호출 입력이 줄어듭니다.',
+    a: '<strong>1) 모델 선택</strong> — 분류·요약·추출은 저가 모델(' + CHEAP_NAMES + '), 복잡한 추론만 상위 모델로 나눕니다. <strong>2) 출력 제한</strong> — 출력 단가가 입력보다 몇 배 비싸므로 <code>max_tokens</code>와 길이 지시가 효과적입니다. <strong>3) 프롬프트 캐싱</strong> — 긴 시스템 프롬프트·참고 문서를 앞에 고정합니다. <strong>4) 배치 API</strong> — 즉시 응답이 필요 없는 대량 작업은 OpenAI·Anthropic·Google 모두 배치 처리 시 표준 단가의 절반입니다. <strong>5) 입력 정리</strong> — 반복되는 예시·불필요한 대화 기록을 빼면 매 호출 입력이 줄어듭니다.',
   },
   {
     q: '스크린샷 한 장은 몇 토큰인가요?',
-    a: `크기와 모델에 따라 다릅니다. ${fmtPx(FHD.w, FHD.h)} 화면 한 장은 Claude Opus 5·Sonnet 5(고해상도 등급)에서 줄이지 않고 <strong>${fmtTok(FHD_HI.tokens)}토큰</strong>, Claude Haiku 4.5(표준 등급)에서는 ${fmtPx(FHD_STD.size[0], FHD_STD.size[1])}로 줄여 <strong>${fmtTok(FHD_STD.tokens)}토큰</strong>, Gemini 2.5에서는 타일 ${FHD_GEM.tiles[0] * FHD_GEM.tiles[1]}개로 약 <strong>${fmtTok(FHD_GEM.tokens)}토큰</strong>입니다. 글과 달리 각 사가 계산식을 공개해 두어 정확히 셀 수 있고, 도구의 &lsquo;이미지·PDF&rsquo; 탭에 크기와 장수를 넣으면 모델별 비용까지 나옵니다. 이미지도 입력 단가로 청구되므로 Claude Sonnet 5에 같은 화면 1,000장을 보내면 약 ${fmtKrw(FHD_1000.costUsd)}(${fmtMediaUsd(FHD_1000.costUsd)})입니다.`,
+    a: `크기와 모델에 따라 다릅니다. ${fmtPx(FHD.w, FHD.h)} 화면 한 장은 ${CLAUDE_HIGH_NAMES}(모두 고해상도 등급)에서 줄이지 않고 <strong>${fmtTok(FHD_HI.tokens)}토큰</strong>이고, 표준 등급인 이전 Claude 모델이었다면 ${fmtPx(FHD_STD.size[0], FHD_STD.size[1])}로 줄여 ${fmtTok(FHD_STD.tokens)}토큰이었습니다. ${GEMINI_RES_NAMES}는 장당 최대 토큰을 정하는 media_resolution 기본값에서 약 <strong>${fmtTok(GEMINI_MEDIA_DEFAULT.image)}토큰</strong>입니다(문서의 대략값). 글과 달리 각 사가 세는 규칙을 공개해 두어 크기만으로 어림할 수 있고, 도구의 &lsquo;이미지·PDF&rsquo; 탭에 크기와 장수를 넣으면 모델별 비용까지 나옵니다. 이미지도 입력 단가로 청구되므로 ${DEF_MEDIA.info.name}에 같은 화면 1,000장을 보내면 약 ${fmtKrw(FHD_1000.costUsd)}(${fmtMediaUsd(FHD_1000.costUsd)})입니다.`,
   },
   {
     q: '원화 금액은 어떤 환율로 계산하나요?',
@@ -152,13 +200,15 @@ export default function TokenCounterPage() {
       </p>
       <UpdatedMeta
         date={PRICE_CHECKED}
-        basis={`각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 계산식(${MEDIA_RULES_CHECKED} 확인)`}
+        basis={`각 사 공개 API 표준 단가(대표 모델, 배치·캐시 할인 제외) · 이미지·PDF 토큰은 각 사 문서의 규칙(${MEDIA_RULES_CHECKED} 확인)`}
         sources={[
           { label: 'Anthropic 가격', href: 'https://platform.claude.com/docs/en/about-claude/pricing' },
-          { label: 'OpenAI 가격', href: 'https://openai.com/api/pricing/' },
+          { label: 'OpenAI API 가격', href: 'https://developers.openai.com/api/docs/pricing' },
           { label: 'Gemini API 가격', href: 'https://ai.google.dev/gemini-api/docs/pricing' },
+          { label: 'OpenAI 모델 비교(컨텍스트)', href: 'https://developers.openai.com/api/docs/models/compare' },
           { label: 'Claude 문서 — Vision(이미지)', href: 'https://platform.claude.com/docs/en/build-with-claude/vision' },
           { label: 'Claude 문서 — PDF support', href: 'https://platform.claude.com/docs/en/build-with-claude/pdf-support' },
+          { label: 'Gemini API — Media resolution', href: 'https://ai.google.dev/gemini-api/docs/media-resolution' },
           { label: 'Gemini API — Image understanding', href: 'https://ai.google.dev/gemini-api/docs/image-understanding' },
           { label: 'Gemini API — Document processing', href: 'https://ai.google.dev/gemini-api/docs/document-processing' },
         ]}
@@ -194,15 +244,22 @@ export default function TokenCounterPage() {
             </tr>
           </thead>
           <tbody>
-            {MODELS.map((m) => [
-              m.name, fmtContext(m.contextWindow), fmtPrice(m.inputPricePerM), fmtPrice(m.outputPricePerM), m.note,
-            ]).map((row, i) => (
-              <tr key={i} style={{ ...rowBorder, background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
-                <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 700 }}>{row[0]}</td>
-                <td style={{ ...tdNum, fontWeight: 700 }}>{row[1]}</td>
-                <td style={tdNum}>{row[2]}</td>
-                <td style={tdNum}>{row[3]}</td>
-                <td style={{ ...td, color: 'var(--muted)' }}>{row[4]}</td>
+            {MODELS.map((m, i) => (
+              <tr key={m.id} style={{ ...rowBorder, background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                <td style={{ ...td, color: 'var(--accent-ink)', fontWeight: 700 }}>{m.name}</td>
+                <td style={{ ...tdNum, fontWeight: 700 }}>
+                  {fmtContext(m.contextWindow)}
+                  {m.maxInput && <><br /><span style={subNum}>입력 {fmtContext(m.maxInput)}</span></>}
+                </td>
+                <td style={tdNum}>
+                  {fmtPrice(m.inputPricePerM)}
+                  {m.longContext && <><br /><span style={subNum}>{fmtContext(m.longContext.threshold)} 초과 {fmtPrice(m.longContext.inputPricePerM)}</span></>}
+                </td>
+                <td style={tdNum}>
+                  {fmtPrice(m.outputPricePerM)}
+                  {m.longContext && <><br /><span style={subNum}>{fmtContext(m.longContext.threshold)} 초과 {fmtPrice(m.longContext.outputPricePerM)}</span></>}
+                </td>
+                <td style={{ ...td, color: 'var(--muted)' }}>{m.note}</td>
               </tr>
             ))}
           </tbody>
@@ -210,14 +267,15 @@ export default function TokenCounterPage() {
       </div>
       <Callout tone="warn" title="결제 전 공식 단가 확인">
         대표 모델 일부만 추린 표입니다. 새 모델이 자주 나오고 가격도 바뀌므로 결제 전 OpenAI·Anthropic·Google 공식 가격 페이지에서 최신 단가를 확인하세요.
-        배치 처리·프롬프트 캐싱 할인, 긴 입력 할증은 표준 단가와 별도로 적용됩니다.
+        배치 처리·프롬프트 캐싱 할인은 표준 단가와 별도이고, 표의 &lsquo;초과&rsquo; 줄은 한 요청의 입력이 그 기준을 넘을 때 요청 전체에 붙는 긴 입력 단가입니다.
+        &lsquo;입력&rsquo; 줄은 컨텍스트와 따로 정해진 입력 토큰 상한입니다.
       </Callout>
 
       {/* 3. 계산 방식 */}
       <h2 className="g-h2">이 도구의 계산 방식 — 문자 가중치와 비용 공식</h2>
       <p className="g-p">
         입력한 글을 한 글자씩 읽어 아래 7가지 종류로 나누고, 종류마다 정해진 &lsquo;문자 1개당 토큰&rsquo; 가중치를 더한 뒤 올림합니다.
-        가중치는 GPT·Claude·Gemini 세 계열로 따로 두며, 같은 계열 모델(GPT-5·GPT-5 mini·GPT-4o 등)은 같은 토큰 수를 공유합니다.
+        가중치는 GPT·Claude·Gemini 세 계열로 따로 두며, 같은 계열 모델({GPT_NAMES}{' '}등)은 같은 토큰 수를 공유합니다.
         도구 입력란에 같은 글자를 1,000개 넣으면 표의 값에 1,000을 곱한 만큼(반올림 차이 ±1) 토큰이 나오므로 직접 확인해 볼 수 있습니다
         (예: &lsquo;가&rsquo; 1,000자 → GPT 계열 {GA_1000.gpt.toLocaleString('en-US')}토큰, Claude 계열 {GA_1000.claude.toLocaleString('en-US')}토큰).
       </p>
@@ -242,7 +300,7 @@ export default function TokenCounterPage() {
       <p className="g-p" style={{ marginTop: 12 }}>
         비용은 <strong>(입력 토큰 × 입력 단가 + 출력 토큰 × 출력 단가) ÷ 1,000,000 × 호출 횟수</strong>로 계산합니다. 출력 토큰은 미리 알 수 없으므로
         &lsquo;예상 출력 길이&rsquo;에서 고른 배수(짧은 답 ×0.3 · 일반 답 ×1.0 · 긴 답 ×2.5)를 입력 토큰에 곱해 가정합니다.
-        Gemini 2.5 Pro처럼 긴 프롬프트 할증이 있는 모델은 입력이 기준(20만 토큰)을 넘으면 그 요청 전체에 높은 단가를 적용하고,
+        긴 프롬프트 할증이 있는 모델({LONG_SHORT})은 입력이 그 기준을 넘으면 그 요청 전체에 높은 단가를 적용하고,
         원화는 1달러 {KRW_RATE.toLocaleString('en-US')}원 고정 환율로 환산합니다.
       </p>
       <p className="g-p">
@@ -280,8 +338,8 @@ export default function TokenCounterPage() {
       <p className="g-p">
         LLM 토크나이저는 영어 비중이 큰 데이터로 어휘를 만들기 때문에 <strong>한국어 음절을 더 잘게 쪼갭니다</strong>.
         이 도구의 영문 환산 추정으로는 위 한국어 샘플({EX_COUNT.gpt.tokens}토큰, GPT 기준)을 영어로 쓰면 약 {EX_EN}토큰으로 줄어듭니다.
-        GPT-4o부터 쓰는 o200k_base 토크나이저는 이전 cl100k_base보다 한국어를 훨씬 적은 토큰으로 처리하도록 개선됐고,
-        이 도구는 Claude 계열 가중치를 가장 높게(한글 1자 ≈ 1.55토큰) 잡은 보수적 추정을 씁니다. 모델·토크나이저 버전마다 차이가 크므로 정확한 비교는 각 사 토큰 계산 API로 확인하세요.
+        OpenAI는 GPT-4o 세대에 내놓은 o200k_base 토크나이저로 이전 cl100k_base보다 한국어를 훨씬 적은 토큰으로 처리하게 했고,
+        이 도구는 Claude 계열 가중치를 가장 높게(한글 1자 ≈ {weightOf('가', 'claude').toFixed(2)}토큰) 잡은 보수적 추정을 씁니다. 모델·토크나이저 버전마다 차이가 크므로 정확한 비교는 각 사 토큰 계산 API로 확인하세요.
       </p>
       <ul className="g-list">
         <li><strong>비용 민감 작업</strong>: 시스템 프롬프트·참고 문서는 영문으로, 사용자에게 보이는 응답만 한국어로 받습니다.</li>
@@ -295,15 +353,17 @@ export default function TokenCounterPage() {
       <p className="g-p">
         컨텍스트 윈도우는 모델이 한 요청에서 다룰 수 있는 최대 토큰 수입니다. 보통 입력과 출력을 합친 한도라서, 긴 문서를 넣으면 받을 수 있는 답의 길이도 그만큼 줄어듭니다.
         초과하면 API는 오류를 돌려주고, 채팅 서비스는 앞부분 대화를 요약하거나 잘라낼 수 있습니다.
+        이 페이지 표의 모델은 한도가 {CTX_MIN === CTX_MAX ? fmtContext(CTX_MAX) : `${fmtContext(CTX_MIN)}~${fmtContext(CTX_MAX)}`}이고, 아래 카드는 입력에 넣을 수 있는 한국어 글자 수를 이 도구의 가중치로 어림한 값입니다.
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
-        {[
-          { t: '128K (GPT-4o)', d: '긴 문서 1~2개', desc: '단일 PDF·코드 파일 1~2개, 일반 대화에 충분' },
-          { t: '200K (Claude Haiku 4.5)', d: '긴 보고서 여러 편', desc: '긴 문서 요약·중간 규모 코드 분석' },
-          { t: '400K (GPT-5)', d: '긴 문서 여러 편', desc: '출력 토큰까지 합친 한도 — 긴 답을 받으려면 입력을 그만큼 줄여야 함' },
-          { t: '1M (Claude Opus·Sonnet 5, Gemini 2.5)', d: '문서 묶음 한 번에', desc: '여러 문서 비교, 대형 코드베이스·논문 묶음' },
-        ].map((g, i) => (
-          <div key={i} style={{ background: 'var(--bg2)', borderRadius: 10, padding: '12px 14px', border: '1px solid var(--border)' }}>
+        {CTX_CARDS.map((c) => ({
+          t: `${fmtContext(c.n)} (${c.names.join('·')})`,
+          d: `한국어 약 ${krManOf(c.maxInput ?? c.n, c.eff).toLocaleString('en-US')}만 자`,
+          desc: c.maxInput
+            ? `입력은 최대 ${fmtContext(c.maxInput)} — 나머지는 출력 몫이라 긴 답을 받으려면 입력을 그만큼 줄여야 함`
+            : '여러 문서 비교, 대형 코드베이스·논문 묶음을 한 번에',
+        })).map((g) => (
+          <div key={g.t} style={{ background: 'var(--bg2)', borderRadius: 10, padding: '12px 14px', border: '1px solid var(--border)' }}>
             <p style={{ fontSize: 13, color: 'var(--accent-ink)', fontWeight: 700, margin: '0 0 4px', fontFamily: 'var(--font-sans)' }}>{g.t}</p>
             <p style={{ fontSize: 14, color: 'var(--text)', fontWeight: 700, margin: '0 0 6px' }}>{g.d}</p>
             <p style={{ fontSize: 13, color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>{g.desc}</p>
@@ -311,63 +371,65 @@ export default function TokenCounterPage() {
         ))}
       </div>
       <Callout tone="tip" title="크다고 늘 좋은 것은 아닙니다">
-        컨텍스트가 길수록 응답이 느려지고, 일부 모델은 긴 입력에 할증 단가를 적용합니다(예: Gemini 2.5 Pro는 입력 20만 토큰 초과 시 입력 단가 2배).
+        컨텍스트가 길수록 응답이 느려지고, 일부 모델은 긴 입력에 할증 단가를 적용합니다(예: {LONG_TEXT}).
         필요한 부분만 골라 넣는 편이 비용과 답의 정확도 모두에 유리합니다.
       </Callout>
 
       {/* 6. 이미지·PDF 토큰 (2026-12-09, 도구 '이미지·PDF' 탭) */}
-      <h2 className="g-h2">이미지·PDF는 몇 토큰일까 — 각 사 공식 계산식</h2>
+      <h2 className="g-h2">이미지·PDF는 몇 토큰일까 — 각 사 공식 규칙</h2>
       <p className="g-p">
-        글은 토크나이저를 돌려 봐야 알지만, 이미지·PDF는 Anthropic과 Google이 계산식을 문서로 공개해 두어 크기와 쪽수만으로 셀 수 있습니다.
+        글은 토크나이저를 돌려 봐야 알지만, 이미지·PDF는 Anthropic과 Google이 세는 규칙을 문서로 공개해 두어 크기와 쪽수만으로 어림할 수 있습니다.
         Claude는 이미지를 {CLAUDE_PATCH_PX}×{CLAUDE_PATCH_PX}픽셀 칸(패치)으로 나눠 칸 하나를 1토큰으로 셉니다(⌈가로÷{CLAUDE_PATCH_PX}⌉ × ⌈세로÷{CLAUDE_PATCH_PX}⌉).
-        모델 등급마다 한도가 있어 고해상도 등급(Claude 4.7 이후 모델 — 이 표의 Opus 5·Sonnet 5)은 긴 변 {CLAUDE_TIERS.high.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.high.maxTokens.toLocaleString('en-US')}토큰,
-        표준 등급(그 밖의 모델 — Haiku 4.5)은 {CLAUDE_TIERS.standard.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.standard.maxTokens.toLocaleString('en-US')}토큰을 넘으면 비율을 지키며 줄인 뒤 셉니다.
-        Gemini 2.5는 두 변이 모두 {GEMINI_SMALL_MAX_PX}px 이하인 이미지를 {GEMINI_TILE_TOKENS}토큰으로, 그보다 크면 {GEMINI_TILE_PX}×{GEMINI_TILE_PX} 타일마다 {GEMINI_TILE_TOKENS}토큰으로 셉니다.
-        타일 수는 짧은 변을 1.5로 나눈 길이를 단위로 각 변을 잘라 세는데, 문서 스스로 &lsquo;대략식&rsquo;이라고 밝혀 둔 값입니다.
+        모델 등급마다 한도가 있어 고해상도 등급(Claude 4.7 이후 모델 — 이 도구의 {CLAUDE_HIGH_SHORT})은 긴 변 {CLAUDE_TIERS.high.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.high.maxTokens.toLocaleString('en-US')}토큰,
+        표준 등급(그 이전 모델)은 {CLAUDE_TIERS.standard.maxEdge.toLocaleString('en-US')}px·{CLAUDE_TIERS.standard.maxTokens.toLocaleString('en-US')}토큰을 넘으면 비율을 지키며 줄인 뒤 셉니다.
+        {HAIKU_HIGH && <> {HAIKU_HIGH.info.name}부터는 Haiku도 고해상도 등급이라, 같은 {fmtPx(IMG_3MP.w, IMG_3MP.h)} 사진이 표준 등급의 {fmtTok(IMG_3MP.std.tokens)}토큰에서 {fmtTok(IMG_3MP.hi.tokens)}토큰으로 약 {HAIKU_UP.toFixed(1)}배가 됩니다.</>}
       </p>
       <DataFigure
         n={1}
-        title="이미지 1장의 토큰 — 크기·모델 등급별"
+        title="Claude 이미지 1장의 토큰 — 크기·모델 등급별"
         unit="단위: 토큰"
-        source={<>자료: Claude 문서 Vision &lsquo;Resolution and token cost&rsquo;·Vision coordinates의 참조 구현(resized_size), Gemini API Image understanding &lsquo;Token calculation&rsquo; — {MEDIA_RULES_CHECKED} 확인, Youtil 계산. 괄호는 줄인 뒤 크기. Vision 문서의 표는 2000×1500을 표준 등급에서 1269×952로 적었지만 참조 구현으로 계산하면 {fmtPx(IMG_3MP.std.size[0], IMG_3MP.std.size[1])}이고, 토큰 수({fmtTok(IMG_3MP.std.tokens)})는 같습니다.</>}
+        source={<>자료: Claude 문서 Vision &lsquo;Resolution and token cost&rsquo;·Vision coordinates의 참조 구현(resized_size), Claude Haiku 5.5 Migration guide — {MEDIA_RULES_CHECKED} 확인, Youtil 계산. 괄호는 줄인 뒤 크기. Vision 문서의 표는 2000×1500을 표준 등급에서 1269×952로 적었지만 참조 구현으로 계산하면 {fmtPx(IMG_3MP.std.size[0], IMG_3MP.std.size[1])}이고, 토큰 수({fmtTok(IMG_3MP.std.tokens)})는 같습니다.</>}
       >
         <table>
           <thead>
             <tr>
               <th scope="col">이미지 크기</th>
-              <th scope="col" className="r">Claude 표준 등급<br />(Haiku 4.5)</th>
-              <th scope="col" className="r">Claude 고해상도<br />(Opus 5·Sonnet 5)</th>
-              <th scope="col" className="r">Gemini 2.5<br />(대략식)</th>
+              <th scope="col" className="r">고해상도 등급<br />({CLAUDE_HIGH_SHORT})</th>
+              <th scope="col" className="r">표준 등급<br />(Claude 4.7 이전 모델)</th>
             </tr>
           </thead>
           <tbody>
             {IMG_ROWS.map((r) => (
               <tr key={r.note}>
                 <th scope="row">{fmtPx(r.w, r.h)}<small>{r.note}</small></th>
-                <td className="r">{fmtTok(r.std.tokens)}{r.std.resized && <small>({fmtPx(r.std.size[0], r.std.size[1])})</small>}</td>
                 <td className="r">{fmtTok(r.hi.tokens)}{r.hi.resized && <small>({fmtPx(r.hi.size[0], r.hi.size[1])})</small>}</td>
-                <td className="r">{fmtTok(r.gem.tokens)}<small>(타일 {r.gem.tiles[0] * r.gem.tiles[1]}개)</small></td>
+                <td className="r">{fmtTok(r.std.tokens)}{r.std.resized && <small>({fmtPx(r.std.size[0], r.std.size[1])})</small>}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </DataFigure>
       <p className="g-p">
-        고해상도 등급은 같은 사진을 더 크게 보는 대신 토큰을 더 씁니다. {fmtPx(FHD.w, FHD.h)} 화면 한 장이 Haiku 4.5에서는 {fmtTok(FHD_STD.tokens)}토큰이지만
-        Sonnet 5에서는 줄이지 않고 {fmtTok(FHD_HI.tokens)}토큰이고, 4K 사진은 {fmtPx(IMG_4K.hi.size[0], IMG_4K.hi.size[1])}로 줄여도 {fmtTok(IMG_4K.hi.tokens)}토큰입니다.
+        고해상도 등급은 같은 사진을 더 크게 보는 대신 토큰을 더 씁니다. {fmtPx(FHD.w, FHD.h)} 화면 한 장은 표준 등급에서 {fmtTok(FHD_STD.tokens)}토큰이지만
+        고해상도 등급에서는 줄이지 않고 {fmtTok(FHD_HI.tokens)}토큰이고, 4K 사진은 {fmtPx(IMG_4K.hi.size[0], IMG_4K.hi.size[1])}로 줄여도 {fmtTok(IMG_4K.hi.tokens)}토큰입니다.
         잔글씨를 읽힐 일이 없으면 미리 줄여 보내는 편이 싸고 빠릅니다. 한 요청에 이미지를 {CLAUDE_MANY_IMAGES}장 넘게 담으면 장당 크기 한도가 더 엄격해져, 문서는 각 변을 {CLAUDE_MANY_IMAGES_SAFE_PX.toLocaleString('en-US')}px 이하로 줄이라고 권합니다.
       </p>
       <p className="g-p">
+        Gemini 4·3 세대({GEMINI_RES_NAMES})는 이미지·PDF 한 장(쪽)에 쓸 토큰의 최대치를 <code>media_resolution</code> 설정으로 정합니다.
+        문서가 밝힌 대략값은 이미지 {GEM_IMAGE}토큰이고, 따로 정하지 않으면(기본값) {fmtTok(GEMINI_MEDIA_DEFAULT.image)}토큰이라 계산기는 이미지 크기와 관계없이 장당 이 값을 씁니다.
+        Image understanding 문서의 타일 계산(두 변이 모두 {GEMINI_TILE_DOC.smallMaxPx}px 이하면 {GEMINI_TILE_DOC.tokens}토큰, 크면 {GEMINI_TILE_DOC.tilePx}×{GEMINI_TILE_DOC.tilePx} 타일마다 {GEMINI_TILE_DOC.tokens}토큰)은 어느 모델의 규칙인지 적혀 있지 않고,
+        media_resolution 문서가 기본값의 토큰 수는 Gemini 4·3과 이전 모델에서 크게 다르다고 밝혀 계산에는 쓰지 않았습니다.
+      </p>
+      <p className="g-p">
         PDF는 다르게 셉니다. Claude는 쪽마다 쪽 이미지(어느 모델이든 표준 등급 한도 안 — 최대 {fmtTok(CLAUDE_PDF_IMAGE_PER_PAGE_MAX)}토큰)와 뽑아낸 글(보통 {fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.min)}~{fmtTok(CLAUDE_PDF_TEXT_PER_PAGE.max)}토큰)을 함께 읽어,
-        쪽당 많게는 {fmtTok(PDF_CLAUDE_MAX)}토큰 안팎이 듭니다. Gemini 2.5는 쪽당 {GEMINI25_PDF_PER_PAGE}토큰으로 고정이고 PDF 안의 글은 추가 토큰 없이 함께 읽습니다(PDF 한 파일 {GEMINI_MAX_PDF_PAGES.toLocaleString('en-US')}쪽까지).
-        Gemini 3·4는 media_resolution 설정으로 정하는데, 문서의 대략값은 이미지 {G3_IMAGE}(기본 {fmtTok(GEMINI3_DEFAULT.image)}),
-        PDF 쪽당 {G3_PDF} + 내장 텍스트(기본 {fmtTok(GEMINI3_DEFAULT.pdf)})입니다 — 이 도구의 가격표에 없는 모델이라 계산기에는 넣지 않았습니다.
+        쪽당 많게는 {fmtTok(PDF_CLAUDE_MAX)}토큰 안팎이 듭니다.
+        Gemini 4·3은 쪽 이미지를 기본값(medium)에서 약 {fmtTok(GEMINI_MEDIA_DEFAULT.pdf)}토큰으로 읽고(설정별 {GEM_PDF}토큰), 기본 처리에서는 PDF 안의 글을 추가 토큰 없이 함께 뽑습니다(PDF 한 파일 {GEMINI_MAX_PDF_PAGES.toLocaleString('en-US')}쪽까지).
       </p>
       <DataFigure
         n={2}
         title={`PDF ${PDF_PAGES}쪽을 한 번 넣으면`}
         unit="입력만(질문 글·답변 제외)"
-        source={<>자료: Claude 문서 PDF support &lsquo;Estimate your costs&rsquo;, Gemini API Document processing &lsquo;Tokens and billing&rsquo; — {MEDIA_RULES_CHECKED} 확인. 단가는 {PRICE_CHECKED} 점검 표준 단가, 원화는 1달러 {KRW_RATE.toLocaleString('en-US')}원. Claude는 쪽당 글 토큰 범위의 위쪽 끝으로 넉넉히 잡은 값 — Youtil 계산</>}
+        source={<>자료: Claude 문서 PDF support &lsquo;Estimate your costs&rsquo;, Gemini API Media resolution &lsquo;Token counts&rsquo;·Document processing &lsquo;Tokens and billing&rsquo; — {MEDIA_RULES_CHECKED} 확인. 단가는 {PRICE_CHECKED} 점검 표준 단가(한 요청이 긴 입력 기준을 넘으면 그 단가), 원화는 1달러 {KRW_RATE.toLocaleString('en-US')}원. Claude는 쪽당 글 토큰 범위의 위쪽 끝으로 넉넉히 잡은 값, Gemini는 기본값의 대략값 — Youtil 계산</>}
       >
         <table>
           <thead>
@@ -382,7 +444,7 @@ export default function TokenCounterPage() {
             {PDF_ROWS.map((r) => (
               <tr key={r.model.id}>
                 <th scope="row">{r.model.info.name}</th>
-                <td className="r">{r.upper ? `최대 ${fmtTok(r.perItem)}` : fmtTok(r.perItem)}</td>
+                <td className="r">{r.upper ? `최대 ${fmtTok(r.perItem)}` : r.approx ? `약 ${fmtTok(r.perItem)}` : fmtTok(r.perItem)}</td>
                 <td className="r">{fmtTok(r.total)}</td>
                 <td className="r">{fmtKrw(r.costUsd)}<br /><small>({fmtMediaUsd(r.costUsd)})</small></td>
               </tr>
@@ -391,10 +453,11 @@ export default function TokenCounterPage() {
         </table>
       </DataFigure>
       <p className="g-p">
-        같은 {PDF_PAGES}쪽이라도 Claude는 쪽마다 글과 그림을 모두 토큰으로 세어 Gemini 2.5보다 훨씬 많이 나옵니다.
-        {PDF_OVER.length > 0 && <> {PDF_OVER.map((r) => r.model.info.name).join('·')}는 {PDF_PAGES}쪽을 넉넉히 잡으면 컨텍스트 한도({fmtContext(PDF_OVER[0].model.info.contextWindow)})를 넘을 수 있어 나눠 보내야 합니다.</>}
+        같은 {PDF_PAGES}쪽이라도 Claude는 쪽마다 글과 그림을 모두 토큰으로 세어 Gemini 4·3보다 훨씬 많이 나옵니다.
+        {PDF_LONG.length > 0 && <> {PDF_LONG.map((r) => `${r.model.info.name}(${fmtContext(r.model.info.longContext!.threshold)} 초과 → 입력 ${fmtPrice(r.inputPricePerM)}/1M)`).join(', ')}는 이 한 요청이 긴 입력 기준을 넘어 높은 단가로 계산했습니다.</>}
+        {PDF_OVER.length > 0 && <> {PDF_OVER.map((r) => r.model.info.name).join('·')}는 {PDF_PAGES}쪽을 넉넉히 잡으면 한 요청 한도를 넘을 수 있어 나눠 보내야 합니다.</>}
         {' '}실제 쪽당 글 양은 문서마다 달라 Claude 값은 위쪽 끝으로 잡은 예산이고, 청구 전에 정확히 보려면 Anthropic의 토큰 세기(<code>count_tokens</code>) API나 Gemini의 <code>countTokens</code>로 확인하세요.
-        OpenAI 모델의 이미지 토큰 규칙은 공식 문서를 확인하지 못해 이 표와 계산기에서 뺐습니다.
+        OpenAI는 이미지 문서(Images and vision)의 크기·배율 표에 이 도구의 {OPENAI_NAMES}가 아직 없어({MEDIA_RULES_CHECKED} 확인) 이 표와 계산기에서 뺐습니다.
       </p>
 
       {/* FAQ */}
