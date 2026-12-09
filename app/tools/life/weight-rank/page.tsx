@@ -1,6 +1,6 @@
 import WeightRankClient from './WeightRankClient'
 import {
-  BANDS, NHIS_2024, MEASURED_2024, M2017, calcWeightRank, bandQuantiles, fitReport2017, lognormParams,
+  BANDS, NHIS_2024, MEASURED_2024, M2017, calcWeightRank, bandQuantiles, fitReport2017, lognormParams, weightRankQuickAnswer,
 } from './weightRankData'
 import { buildMetadata } from '@/lib/seo'
 import { GuideDivider } from '@/components/ToolSection'
@@ -12,6 +12,7 @@ import RelatedTools from '@/components/RelatedTools'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
+import QuickAnswer from '@/components/QuickAnswer'
 
 export const metadata = buildMetadata({
   path: '/tools/life/weight-rank',
@@ -110,6 +111,7 @@ export default function WeightRankPage() {
       <WeightRankClient />
 
       <GuideDivider />
+      <QuickAnswer {...weightRankQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* 1. 계산 방식 */}

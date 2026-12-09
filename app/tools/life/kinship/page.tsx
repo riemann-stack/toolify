@@ -7,13 +7,15 @@ import Faq from '@/components/Faq'
 import UpdatedMeta from '@/components/UpdatedMeta'
 import ToolIconBadge from '@/components/ToolIconBadge'
 import ToolPage from '@/components/ToolPage'
-import { PRESETS, resolvePath, pick, isLegalRelative } from './kinshipData'
+import QuickAnswer from '@/components/QuickAnswer'
+import FoldTable from '@/components/FoldTable'
+import { PRESETS, NODES, resolvePath, pick, isLegalRelative, callTerms, kinshipQuickAnswer, type Gender } from './kinshipData'
 
 export const metadata = buildMetadata({
   path: '/tools/life/kinship',
   title: '가족 호칭 계산기 — 촌수·호칭어·지칭어와 가계도',
-  description: '아버지의 사촌은? 처형의 남편은? 관계를 버튼으로 따라가면 호칭어·지칭어·촌수와 가계도가 자동으로. 시가·처가·사돈까지, 국립국어원 표준 언어 예절 기준.',
-  keywords: ['가족 호칭 계산기', '호칭 계산기', '촌수 계산기', '가족 호칭 정리', '명절 호칭', '시댁 호칭', '처가 호칭', '사돈 호칭', '가계도', '당숙'],
+  description: '아버지의 사촌은? 형수의 부모님은? 관계를 버튼으로 따라가거나 「매형」·「외삼촌」처럼 호칭으로 찾으면 호칭어·지칭어·촌수와 가계도가 바로. 시가·처가·사돈까지, 국립국어원 표준 언어 예절 기준.',
+  keywords: ['가족 호칭 계산기', '호칭 계산기', '촌수 계산기', '가족 호칭 정리', '명절 호칭', '시댁 호칭', '처가 호칭', '사돈 호칭', '사장어른', '가계도', '당숙', '조카며느리'],
 })
 
 const FAQ_LD = [
@@ -25,6 +27,8 @@ const FAQ_LD = [
   { q: '호칭어와 지칭어는 무엇이 다른가요?', a: '<strong>호칭어는 그 사람을 직접 부를 때</strong>, <strong>지칭어는 남에게 그 사람을 말할 때</strong> 씁니다. 예를 들어 남편의 형은 부를 때 「아주버님」(호칭어)이지만 남에게는 「시아주버니」(지칭어)라고 말합니다. 누나의 아들은 부를 때 이름을 부르지만 전통 지칭은 「생질」입니다.' },
   { q: '민법에서 친족은 몇 촌까지인가요?', a: '민법 제777조는 <strong>8촌 이내의 혈족, 4촌 이내의 인척, 배우자</strong>를 친족으로 규정합니다. 혼인은 8촌 이내 혈족 사이에서 금지됩니다(제809조 제1항). 사돈(자녀 배우자의 부모)은 혈족도 인척도 아니어서 민법상 친족이 아닙니다.' },
   { q: '외할아버지를 그냥 할아버지라고 불러도 되나요?', a: '됩니다. 이미 『표준 언어 예절』(2011)부터 <strong>외가 조부모도 「할아버지·할머니」로 부를 수 있다</strong>고 안내했고(구별이 필요할 때만 「외-」), 2020년 안내서도 이를 재확인합니다. 구분이 필요할 때 지역 이름을 붙여(부산 할아버지) 부르는 방식도 널리 쓰입니다.' },
+  { q: '형수·매형의 부모님은 뭐라고 부르나요?', a: `<strong>${pick(NODES.sajang.call, 'male')}</strong>(査丈-)입니다. 형제자매 배우자의 부모는 나보다 한 항렬 위의 사돈이라 남녀 구분 없이 「${pick(NODES.sajang.call, 'male')}」이라 부릅니다. 형제자매 배우자의 형제자매처럼 같은 항렬이면 「사돈」이라 하고, 결혼하지 않았으면 「사돈도령」·「사돈총각」(남), 「사돈아가씨」·「사돈처녀」(여)로도 부릅니다(국립국어원 표준 화법 해설). 사돈은 민법상 친족이 아니어서 촌수를 따지지 않습니다.` },
+  { q: '조카며느리·조카사위는 어떻게 부르나요?', a: `조카의 아내는 <strong>조카며느리</strong>(질부), 조카딸의 남편은 <strong>조카사위</strong>(질서)라고 이릅니다. 부를 때는 며느리·사위처럼 조카며느리는 「아가」·「새아가」나 「○○ 씨」, 조카사위는 성을 넣은 「○ 서방」을 씁니다(국립국어원 『우리, 뭐라고 부를까요?』 2020). 혈족의 배우자라 조카와 같은 인척 ${NODES.nephewBW.chon}촌이고, 4촌 이내 인척이므로 민법상 친족입니다. 조카며느리 쪽에서는 남편의 큰아버지·작은아버지·고모를 남편이 부르는 말에 「-님」을 붙여 「큰아버님」·「작은아버님」·「고모님」이라 부릅니다.` },
   { q: '처형의 남편, 처제의 남편은 뭐라고 부르나요?', a: '둘 다 나와 <strong>동서</strong> 관계입니다. 처형의 남편이 나보다 연상이면 <strong>형님</strong>, 처제의 남편은 <strong>동서</strong> 또는 「○ 서방」으로 부르는 것이 표준 언어 예절의 안내입니다. 아내 쪽 동서 사이 서열은 나이 기준이라는 점이 남편 쪽(남편 형제 서열 기준)과 다릅니다.' },
 ]
 
@@ -52,6 +56,16 @@ const LAW_ROWS = [
   { k: '부양 의무', v: '직계혈족 및 그 배우자 사이 · 생계를 같이하는 그 밖의 친족 사이', law: '제974조' },
 ]
 
+/** 해설 카드의 짧은 호칭 — 계산기 데이터의 호칭어에서 괄호 설명을 뺀 말('할아버님 (할아버지)' → 할아버님) */
+const callShort = (id: string, g: Gender) => callTerms(pick(NODES[id].call, g)).join('·') || pick(NODES[id].call, g)
+
+/* 사돈 호칭 — 계산기와 같은 데이터(NODES)로. 항렬은 generation(+1 = 한 항렬 위) */
+const HANGNYEOL: Record<number, string> = { 1: '한 항렬 위', 0: '같은 항렬', [-1]: '한 항렬 아래' }
+const SADON_ROWS = ['sajang', 'sadonM', 'sadonF', 'sadonSibM', 'sadonSibF', 'sadonKidM', 'sadonKidF'].map((id) => {
+  const n = NODES[id]
+  return { id, who: n.desc ?? n.label, rank: HANGNYEOL[n.generation] ?? '', call: pick(n.call, 'male') }
+})
+
 export default function KinshipPage() {
   return (
     <ToolPage width={760} slug="/tools/life/kinship">
@@ -59,14 +73,16 @@ export default function KinshipPage() {
         <ToolIconBadge href="/tools/life/kinship" />가족 호칭 계산기
       </h1>
       <p className="tp-lead">
-        관계를 따라가면 <strong style={{ color: 'var(--text)' }}>호칭어·지칭어·촌수와 가계도</strong>가 자동으로. 시가·처가·사돈까지.
+        관계를 따라가거나 「매형」처럼 호칭으로 찾으면 <strong style={{ color: 'var(--text)' }}>호칭어·지칭어·촌수와 가계도</strong>가 바로. 시가·처가·사돈까지.
       </p>
       <UpdatedMeta
-        date="2026년 9월"
-        basis="국립국어원 『표준 언어 예절』(2011) 가정에서의 호칭·지칭 + 『우리, 뭐라고 부를까요?』(2020) 안내 · 촌수·친족 범위는 민법 제767~777조(현행)"
+        date="2026년 12월"
+        basis="국립국어원 『표준 언어 예절』(2011) 가정에서의 호칭·지칭 + 『우리, 뭐라고 부를까요?』(2020) 안내 · 사돈 사이는 국립국어원 표준 화법 해설(새 국어 소식) · 촌수·친족 범위는 민법 제767~777조(현행)"
         sources={[
           { label: '국립국어원 표준 언어 예절(2011) — 가정에서의 호칭, 지칭', href: 'https://www.korean.go.kr/front/reportData/reportDataView.do?mn_id=207&report_seq=772' },
           { label: '국립국어원 우리, 뭐라고 부를까요?(2020)', href: 'https://www.korean.go.kr/front/etcData/etcDataView.do?mn_id=208&etc_seq=648' },
+          { label: '국립국어원 새 국어 소식(2005.11) — 표준 화법 해설: 사돈 사이(같은 항렬)', href: 'https://www.korean.go.kr/nkview/nknews/200511/88_10.html' },
+          { label: '국립국어원 새 국어 소식(2006.1) — 표준 화법 해설: 사돈 사이(위·아래 항렬)', href: 'https://www.korean.go.kr/nkview/nknews/200601/90_10.html' },
           { label: '민법 제777조(친족의 범위)', href: 'https://www.law.go.kr/법령/민법/제777조' },
           { label: '민법 제1000조(상속의 순위)', href: 'https://www.law.go.kr/법령/민법/제1000조' },
         ]}
@@ -77,6 +93,7 @@ export default function KinshipPage() {
       <AdSlot position="in-article" minHeight={200} />
 
       <GuideDivider />
+      <QuickAnswer {...kinshipQuickAnswer()} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
 
         {/* ── 1. 호칭어 vs 지칭어 ── */}
@@ -125,6 +142,12 @@ export default function KinshipPage() {
             「아버지의 사촌」이라면 아버지 → 아버지 → 형 → 아들 순서로 할아버지를 거쳐 내려오는 식이며, 경로는 최대 5단계까지 이어 붙일 수 있습니다.
             국립국어원 자료에 표준 호칭이 정해져 있지 않은 경로는 버튼이 비활성으로 바뀌어, 근거 없는 호칭을 지어내지 않습니다.
             남편은 여성 화자, 아내는 남성 화자로 시작할 때만 누를 수 있고, 형·오빠나 누나·언니는 바로 앞 사람의 성별에 맞춰 자동으로 바뀝니다.
+          </p>
+          <p className="g-p">
+            부르는 말을 이미 안다면 맨 위 <strong>「호칭으로 찾기」</strong>에 「매형」·「외삼촌」·「처남댁」·「사돈총각」처럼 넣어 보세요.
+            그 말을 쓰는 관계가 「누나의 남편」 같은 풀이와 함께 나오고, 누르면 경로가 채워져 결과와 가계도가 바로 열립니다.
+            「형부」처럼 여성만 쓰는 말을 남성으로 찾으면 성별을 바꿔 열고 그 사실을 알려 줍니다.
+            가계도는 세대를 줄로, 형제·부부를 옆 칸으로 그려 휴대폰 화면 폭 안에 모두 들어옵니다.
           </p>
           <p className="g-p">
             결과 카드에는 부를 때 쓰는 <strong>호칭어</strong>, 남에게 말할 때의 <strong>지칭어</strong>, 촌수, 그 사람이 나를 부르는 말,
@@ -221,6 +244,7 @@ export default function KinshipPage() {
           <h2 className="g-h2">
             친가·외가 호칭 한눈에
           </h2>
+          <FoldTable keep>
           <div className="tableScroll">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 520 }}>
               <thead>
@@ -232,20 +256,20 @@ export default function KinshipPage() {
               </thead>
               <tbody>
                 {[
-                  { r: '아버지의 형 / 아내', c: '큰아버지 / 큰어머니', h: '백부 / 백모 (맏형만)', n: '3촌' },
-                  { r: '아버지의 남동생 / 아내', c: '작은아버지·삼촌 / 작은어머니', h: '숙부 / 숙모', n: '3촌' },
-                  { r: '아버지의 자매 / 남편', c: '고모 / 고모부', h: '고모 / 고모부', n: '3촌' },
-                  { r: '어머니의 형제 / 아내', c: '외삼촌 / 외숙모', h: '외숙 / 외숙모', n: '3촌' },
-                  { r: '어머니의 자매 / 남편', c: '이모 / 이모부', h: '이모 / 이모부', n: '3촌' },
-                  { r: '큰·작은아버지의 자녀', c: '사촌', h: '종형제·종자매', n: '4촌' },
+                  { r: '아버지의 형 / 아내', c: '큰아버지 / 큰어머니', h: '백부 / 백모 (맏형만)', n: '3촌', keep: true },
+                  { r: '아버지의 남동생 / 아내', c: '작은아버지·삼촌 / 작은어머니', h: '숙부 / 숙모', n: '3촌', keep: true },
+                  { r: '아버지의 자매 / 남편', c: '고모 / 고모부', h: '고모 / 고모부', n: '3촌', keep: true },
+                  { r: '어머니의 형제 / 아내', c: '외삼촌 / 외숙모', h: '외숙 / 외숙모', n: '3촌', keep: true },
+                  { r: '어머니의 자매 / 남편', c: '이모 / 이모부', h: '이모 / 이모부', n: '3촌', keep: true },
+                  { r: '큰·작은아버지의 자녀', c: '사촌', h: '종형제·종자매', n: '4촌', keep: true },
                   { r: '고모의 자녀', c: '고종사촌', h: '내종형제', n: '4촌' },
                   { r: '외삼촌의 자녀', c: '외사촌', h: '외종형제', n: '4촌' },
                   { r: '이모의 자녀', c: '이종사촌', h: '이종형제', n: '4촌' },
-                  { r: '아버지의 사촌', c: '당숙 (아저씨)', h: '당숙·종숙', n: '5촌' },
+                  { r: '아버지의 사촌', c: '당숙 (아저씨)', h: '당숙·종숙', n: '5촌', keep: true },
                   { r: '사촌 형제의 자녀', c: '이름 (지칭 당질)', h: '당질·종질', n: '5촌' },
                   { r: '당숙의 자녀', c: '육촌 (재종)', h: '재종형제', n: '6촌' },
                 ].map((row, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                  <tr key={i} className={row.keep ? 'keep' : undefined} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
                     <td style={{ padding: '9px 12px', color: 'var(--text)' }}>{row.r}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row.c}</td>
                     <td style={{ padding: '9px 12px', color: 'var(--muted-strong)' }}>{row.h}</td>
@@ -255,6 +279,7 @@ export default function KinshipPage() {
               </tbody>
             </table>
           </div>
+          </FoldTable>
         </div>
 
         {/* ── 4. 시가·처가 표 ── */}
@@ -271,6 +296,9 @@ export default function KinshipPage() {
                 <li>남편의 남동생 → <strong>도련님</strong>(미혼)·<strong>서방님</strong>(기혼)</li>
                 <li>남편의 누나 → <strong>형님</strong> · 여동생 → <strong>아가씨</strong></li>
                 <li>남편 형의 아내 → <strong>형님</strong> · 동생의 아내 → <strong>동서</strong></li>
+                <li>남편의 조부모 → <strong>{callShort('sgF', 'female')} · {callShort('sgM', 'female')}</strong></li>
+                <li>남편의 큰·작은아버지 → <strong>{callShort('sUncleP', 'female')}</strong> · 고모 → <strong>{callShort('sAuntP', 'female')}</strong></li>
+                <li>남편 형제의 자녀(시조카) → <strong>이름</strong> · 나는 큰어머니·작은어머니·외숙모</li>
               </ul>
             </div>
             <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderTop: '3px solid var(--accent)', borderRadius: 'var(--radius-m)', padding: '14px 16px' }}>
@@ -281,12 +309,51 @@ export default function KinshipPage() {
                 <li>아내의 언니 → <strong>처형</strong> · 여동생 → <strong>처제</strong></li>
                 <li>처남의 아내 → <strong>아주머니</strong>(손위) · <strong>처남댁</strong>(손아래)</li>
                 <li>처형·처제의 남편 → <strong>동서</strong> (연상은 형님)</li>
+                <li>아내의 조부모 → <strong>{callShort('wgF', 'male')} · {callShort('wgM', 'male')}</strong></li>
+                <li>아내의 큰·작은아버지 → <strong>{callShort('wUncleP', 'male')}</strong> · 외삼촌 → <strong>{callShort('wUncleM', 'male')}</strong></li>
+                <li>처남·처형·처제의 자녀(처조카) → <strong>이름</strong> · 나는 고모부·이모부</li>
               </ul>
             </div>
           </div>
           <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.7 }}>
             ※ 시가 쪽 동서 서열은 <strong style={{ color: 'var(--text)' }}>남편 형제의 서열</strong>, 처가 쪽 동서 서열은
             {' '}<strong style={{ color: 'var(--text)' }}>나이</strong>를 따르는 것이 표준 언어 예절의 안내입니다.
+            처삼촌·처외삼촌처럼 따로 정한 호칭이 없는 관계는 배우자가 부르는 말에 「-님」을 붙이면 무난하고, 가족 안에서 정해 써도 됩니다(국립국어원 온라인가나다).
+          </p>
+        </div>
+
+        {/* ── 4-2. 사돈 호칭 (계산기 데이터로) ── */}
+        <div>
+          <h2 className="g-h2">사돈 호칭 — 사장어른·사돈어른·사돈총각</h2>
+          <p className="g-p">
+            사돈 사이에서는 <strong>항렬(세대)</strong>로 부르는 말이 갈립니다. 형수·매형·올케의 부모처럼 나보다 한 항렬 위인 사돈은 남녀 구분 없이
+            {' '}<strong>「{pick(NODES.sajang.call, 'male')}」</strong>, 자녀 배우자의 부모처럼 같은 항렬이면 「{pick(NODES.sadonM.call, 'male')}」·「{pick(NODES.sadonF.call, 'male')}」,
+            형제자매 배우자의 형제자매나 자녀 배우자의 형제자매는 「사돈」이라 하고, 결혼하지 않은 사돈은 「사돈총각」·「사돈처녀」로도 부릅니다.
+            사돈은 1990년 민법 개정 뒤로 인척에서 빠져 촌수를 따지지 않습니다.
+          </p>
+          <div className="tableScroll">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: 440 }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  {['관계', '나와의 항렬', '부를 때'].map((h, i) => (
+                    <th scope="col" key={i} style={{ padding: '10px 12px', textAlign: 'left', color: 'var(--muted)', fontWeight: 500, fontSize: '13px' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {SADON_ROWS.map((row, i) => (
+                  <tr key={row.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'var(--bg2)' }}>
+                    <td style={{ padding: '9px 12px', color: 'var(--text)', fontWeight: 600 }}>{row.who}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--muted-strong)', whiteSpace: 'nowrap' }}>{row.rank}</td>
+                    <td style={{ padding: '9px 12px', color: 'var(--accent-ink)', fontWeight: 700 }}>{row.call}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="g-p" style={{ marginTop: 12 }}>
+            그쪽에서 나를 부를 때도 같은 원칙입니다. 내 자녀의 배우자 쪽 형제자매에게 나는 한 항렬 위라 「{pick(NODES.sadonKidM.reverse, 'male')}」이고,
+            형수의 부모에게 나는 한 항렬 아래라 「사돈」(결혼하지 않았으면 사돈도령·사돈총각, 사돈아가씨·사돈처녀)입니다. 계산기에서 「형·오빠의 아내의 아버지」를 누르거나 「사장어른」을 찾으면 경로와 가계도로 볼 수 있습니다.
           </p>
         </div>
 

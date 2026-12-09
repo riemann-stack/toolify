@@ -233,6 +233,10 @@ export const CASES: SearchCase[] = [
   { q: '4대보험', top1: [F + '4-insurance'] },
   { q: '생애최초 취득세', top1: [F + 'acquisition-tax'] },
   { q: '자동차 취득세', top1: [F + 'car-tax'] },
+  // 가족 호칭(2026-12-09) — 호칭 낱말만 넣어도 계산기로(계산기 안 '호칭으로 찾기'가 그 관계를 연다)
+  { q: '매형', top1: ['/tools/life/kinship'] },
+  { q: '외삼촌 호칭', top1: ['/tools/life/kinship'] },
+  { q: '사장어른', top1: ['/tools/life/kinship'] },
 ]
 
 export interface CaseResult {

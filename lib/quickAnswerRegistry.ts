@@ -16,6 +16,8 @@ import { historyEraQuickAnswer } from '@/app/tools/date/history-era/historyEraDa
 import { networkQuickAnswer } from '@/app/tools/dev/network-test/networkTestUtils'
 import { militaryQuickAnswer } from '@/app/tools/date/military/militaryUtils'
 import { salaryQuickAnswer } from '@/app/tools/finance/salary/salaryUtils'
+import { weightRankQuickAnswer } from '@/app/tools/life/weight-rank/weightRankData'
+import { kinshipQuickAnswer } from '@/app/tools/life/kinship/kinshipData'
 
 /** 도구 경로 → 한 줄 답 (날짜가 들어가는 답은 부를 때의 오늘 — 홈은 1시간마다 다시 그린다) */
 export const QUICK_ANSWERS: Readonly<Record<string, () => QuickAnswerSpec>> = {
@@ -30,6 +32,8 @@ export const QUICK_ANSWERS: Readonly<Record<string, () => QuickAnswerSpec>> = {
   '/tools/dev/network-test': networkQuickAnswer,
   '/tools/date/military': () => militaryQuickAnswer(),
   '/tools/finance/salary': salaryQuickAnswer,
+  '/tools/life/weight-rank': weightRankQuickAnswer,
+  '/tools/life/kinship': kinshipQuickAnswer,
 }
 
 /** 홈 카드 한 줄 — 없으면 null(카드는 도구 설명을 쓴다) */

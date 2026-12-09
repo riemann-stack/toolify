@@ -20,6 +20,8 @@ import { lunarToSolar } from '../lib/krLunar'
 import { lunarQuickAnswer } from '../app/tools/date/lunar/lunarUtils'
 import { historyEraQuickAnswer } from '../app/tools/date/history-era/historyEraData'
 import { militaryQuickAnswer } from '../app/tools/date/military/militaryUtils'
+import { calcWeightRank, findBand, WEIGHT_DEFAULT_BAND } from '../app/tools/life/weight-rank/weightRankData'
+import { resolvePath, pick } from '../app/tools/life/kinship/kinshipData'
 
 const root = new URL('../', import.meta.url)
 const read = (p: string) => readFileSync(new URL(p, root), 'utf8')
@@ -61,7 +63,7 @@ test('한 줄 답 자리 — 페이지가 <GuideDivider /> 바로 뒤에서 목�
   }
 })
 
-test('한 줄 답 숫자 = 계산기 결과 — 연봉·라면·키·화폐가치', () => {
+test('한 줄 답 숫자 = 계산기 결과 — 연봉·라면·키·화폐가치·몸무게·가족 호칭', () => {
   // 연봉 5,000만원, 부양가족 1명(본인)·비과세 0원 — 그림 1(몫 나누기 띠)도 같은 조건
   const sal = calcSalary({ grossYearly: 50_000_000, dependents: 1, childrenCount: 0, nonTaxableMonthly: 0, isInsured: true })
   const sa = QUICK_ANSWERS['/tools/finance/salary']().a
@@ -86,6 +88,18 @@ test('한 줄 답 숫자 = 계산기 결과 — 연봉·라면·키·화폐가�
   // 화폐가치 — 1970년 1만원의 최신 연도 가치
   const hm = QUICK_ANSWERS['/tools/finance/historical-money']().a
   assert.ok(hm.includes(`${fmtMoney(convert(10_000, 1970, YEAR_MAX).outputAmount)}원`), hm)
+
+  // 몸무게 — 계산기 첫 연령대의 평균 몸무게가 100명 중 몇 번째인지(분포가 오른쪽으로 길어 50번째보다 뒤)
+  const wb = findBand('M', WEIGHT_DEFAULT_BAND)!
+  const wm = calcWeightRank('M', WEIGHT_DEFAULT_BAND, String(wb.mean))!
+  const wa = QUICK_ANSWERS['/tools/life/weight-rank']().a
+  assert.ok(wa.includes(`남성 ${wb.mean.toFixed(1)}kg`) && wa.includes(`남성 ${wm.rankFromLight}번째`) && wm.rankFromLight > 50, wa)
+  assert.match(read('app/tools/life/weight-rank/WeightRankClient.tsx'), /useState\(WEIGHT_DEFAULT_BAND\)/, '계산기 첫 연령대와 한 줄 답의 연령대가 같은 값')
+
+  // 가족 호칭 — 아버지의 사촌(아버지 → 아버지 → 형 → 아들) = 계산기 결과의 호칭·촌수
+  const dang = resolvePath(['F', 'F', 'OB', 'S'], 'male').node!
+  const ka = QUICK_ANSWERS['/tools/life/kinship']().a
+  assert.ok(ka.includes(`${dang.chon}촌`) && ka.includes(dang.ref!) && ka.includes(pick(dang.call, 'male').split(' ')[0]), ka)
 })
 
 test('날짜가 들어가는 답 — 기준일의 해로 만든다', () => {
