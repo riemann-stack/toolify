@@ -160,6 +160,9 @@ const GOLDEN = [
   // 강아지 위험 음식(2026-12-09) — Merck 기준값·몸무게당 섭취량·위험 단계(손계산)
   { slug: '/tools/health/dog-toxic-food', file: 'tests/dog-toxic-food.test.mts', suite: /./,
     scope: '몸무게 1kg당 섭취량·Merck 기준 단계·기준량 표', full: true },
+  // 국가건강검진·암검진 대상 계산기(2026-12) — 국민건강보험법 시행령 제25조·건강검진 실시기준·암관리법 시행령 별표1·암검진 실시기준
+  { slug: '/tools/health/health-checkup', file: 'tests/golden/healthCheckup.test.mts', suite: /./,
+    scope: '일반건강검진(짝·홀 해·비사무직 해마다)·6대 암검진 대상·주기·본인부담', full: true },
 ]
 
 /* ── 유틸 ─────────────────────────────────────────────────────────────── */

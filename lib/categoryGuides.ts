@@ -401,7 +401,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
     guideTitle: '건강 계산기, 이렇게 쓰세요',
     groups: [
       { name: '체중·영양', blurb: '체형 점검과 식단 계획 — 비만도, 기초대사량, 감량 기간, 영양제', hrefs: t('health', 'bmi', 'bmr', 'weightloss', 'supplement') },
-      { name: '혈당·검진', blurb: '검진 결과지를 읽을 때 — 당화혈색소, 식품 당부하', hrefs: t('health', 'hba1c', 'glycemic-load') },
+      { name: '혈당·검진', blurb: '검진을 챙기고 결과지를 읽을 때 — 건강검진·암검진 대상, 당화혈색소, 식품 당부하', hrefs: t('health', 'health-checkup', 'hba1c', 'glycemic-load') },
       { name: '여성·임신·자녀', blurb: '주기와 임신, 아이 성장 — 배란일, 임신 주수, 예상 키', hrefs: t('health', 'cycle', 'pregnancy', 'child-height') },
       { name: '생활 건강', blurb: '매일의 컨디션 — 알코올 분해, 카페인, 수면 부채, 자외선, 폭염 수분', hrefs: t('health', 'blood-alcohol', 'caffeine', 'sleep-debt', 'uv-protection', 'heat-hydration') },
       { name: '반려동물', blurb: '강아지·고양이 나이와 사료량, 예방접종 일정, 먹으면 위험한 음식', hrefs: t('health', 'pet', 'pet-vaccine', 'dog-toxic-food') },

@@ -92,6 +92,7 @@ export const categories: Category[] = [
       { href: '/tools/health/heat-hydration',  icon: '💧', lineIcon: 'droplet', name: '폭염 수분·전해질 계산기', desc: '체중·활동·폭염 특보 단계로 오늘 마셔야 할 물의 양과 음용 패턴 + 전해질 보충 시점·저나트륨혈증 주의. 2026 폭염 3단계 반영.', badge: 'new' },
       { href: '/tools/health/hba1c',           icon: '🩸', lineIcon: 'test-pipe', name: '당화혈색소 변환기', desc: '건강검진 당화혈색소(HbA1c %)를 추정 평균혈당(eAG mg/dL·mmol/L)으로 양방향 변환 + 정상·당뇨 전단계·당뇨 진단 구간과 환산표.', badge: 'new' },
       { href: '/tools/health/glycemic-load',   icon: '🍚', lineIcon: 'candy', name: '당부하지수(GL) 계산기', desc: '음식·섭취량으로 당부하지수(GL) 계산 + 한 끼 총 GL 합산 + 밥·과일·간식 GI 조회표. 저·중·고 판정으로 혈당 관리 참고.', badge: 'new' },
+      { href: '/tools/health/health-checkup',  icon: '🩺', lineIcon: 'stethoscope', name: '국가건강검진·암검진 대상 계산기', desc: '출생연도·성별·가입 유형으로 올해·내년 일반건강검진(짝수·홀수년생)과 위·간·대장·유방·자궁경부·폐암 검진 대상, 주기, 검사, 본인부담을 이유와 함께.', addedAt: '2026-12-09' },
     ],
   },
   {

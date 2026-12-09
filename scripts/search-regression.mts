@@ -262,6 +262,10 @@ export const CASES: SearchCase[] = [
   { q: '환산보증금', top1: [F + 'commercial-lease'] },
   { q: '상가 임대료 인상', top1: [F + 'commercial-lease'] },
   { q: '상가임대차보호법', top1: [F + 'commercial-lease'] },
+  // 국가건강검진·암검진 대상(2026-12-09)
+  { q: '건강검진', top1: ['/tools/health/health-checkup'] },
+  { q: '짝수년생 건강검진', top1: ['/tools/health/health-checkup'] },
+  { q: '대장암 검진', top1: ['/tools/health/health-checkup'] },
 ]
 
 export interface CaseResult {
