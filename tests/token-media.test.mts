@@ -100,7 +100,7 @@ describe('모델 목록', () => {
       assert.notEqual(mm.info.vendor, 'openai')
     }
     assert.deepEqual(MEDIA_MODELS.map((x) => x.id), [
-      'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'gemini-4-carbon', 'gemini-3.5-flash-lite',
+      'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite',
     ])
     assert.equal(m(DEFAULT_MEDIA_MODEL_ID).id, 'claude-sonnet-5-5')
     assert.equal(m('없는 모델').id, DEFAULT_MEDIA_MODEL_ID)
@@ -113,6 +113,7 @@ describe('모델 목록', () => {
     assert.equal(m('claude-sonnet-5-5').rule, 'claude-high')
     assert.equal(m('claude-haiku-5-5').rule, 'claude-high')
     assert.equal(m('gemini-4-carbon').rule, 'gemini-res')
+    assert.equal(m('gemini-4-hydrogen').rule, 'gemini-res')
     assert.equal(m('gemini-3.5-flash-lite').rule, 'gemini-res')
   })
   test('한 요청 한도 — Claude는 컨텍스트로 정해지고(1M → 600장·600쪽), Gemini는 3,600장·1,000쪽', () => {
@@ -125,7 +126,7 @@ describe('모델 목록', () => {
       assert.equal(m(id).maxImages, 600, id)
       assert.equal(m(id).maxPdfPages, 600, id)
     }
-    for (const id of ['gemini-4-carbon', 'gemini-3.5-flash-lite']) {
+    for (const id of ['gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite']) {
       assert.equal(m(id).maxImages, GEMINI_MAX_IMAGES, id)
       assert.equal(m(id).maxPdfPages, GEMINI_MAX_PDF_PAGES, id)
     }
