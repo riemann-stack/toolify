@@ -25,6 +25,9 @@ const LOGO_W = 32 + 10 + 92
 
 /** 숫자가 든 값만 숫자 글꼴(DM Mono — 사이트 영수증 숫자와 같다). '좋음'·'콘트랄토'처럼 글만 있는 값은 Plex(고정폭 빈칸이 벌어 보여서) */
 export const usesMono = (text: string) => /\d/.test(text)
+/** 상형문자 값(이집트 상형문자 이름 변환기 — 큰 값이 상형문자 글자)은 상형문자 글꼴로, 기호가 위아래로 길어 줄 높이를 넉넉히.
+ *  폭은 measurer가 그 글꼴의 글자 폭으로 잰다(Plex·보충 글꼴에 없는 글자) */
+export const usesHieroglyphs = (text: string) => /[\u{13000}-\u{1345F}]/u.test(text)
 
 /** 한 줄로 줄이기(넘치면 '…') */
 function oneLine(text: string, weight: 500 | 700, size: number, maxWidth: number, mono = false): string {
@@ -35,7 +38,9 @@ function oneLine(text: string, weight: 500 | 700, size: number, maxWidth: number
 export function resultValueLayout(value: string, max: number = RESULT_VALUE_SIZE.max): { size: number; text: string; mono: boolean } {
   const mono = usesMono(value)
   const at1 = measurer(500, 1, 0, mono)(value)
-  const size = Math.max(RESULT_VALUE_SIZE.min, Math.min(max, Math.floor(INNER / Math.max(at1, 0.01))))
+  // 상형문자는 잉크가 글자 크기의 1.3배쯤(기준선 위 1em·아래 0.3em) — 96px까지만 키워 줄 높이 1.4로 종이 높이 안에 둔다
+  const top = usesHieroglyphs(value) ? Math.min(max, 96) : max
+  const size = Math.max(RESULT_VALUE_SIZE.min, Math.min(top, Math.floor(INNER / Math.max(at1, 0.01))))
   return { size, text: oneLine(value, 500, size, INNER, mono), mono }
 }
 
@@ -103,7 +108,7 @@ export function resultOgElement(spec: ShareSpec, tool: ToolOgSpec): ReactElement
           L.context ? h('div', { style: { ...row, fontSize: 26, fontWeight: 500, color: c.mutedStrong } }, L.context) : null,
           h('div', { style: { display: 'flex', flexDirection: 'column', marginTop: L.context ? 4 : 0, fontSize: L.label.size, fontWeight: 700, lineHeight: 1.3 } },
             ...L.label.lines.map((t, i) => h('div', { key: i, style: row }, t))),
-          h('div', { style: { ...row, marginTop: 2, fontFamily: L.value.mono ? 'Mono' : 'Plex', fontSize: L.value.size, fontWeight: 500, lineHeight: 1.12, letterSpacing: -1, color: c.accentInk } }, L.value.text)),
+          h('div', { style: { ...row, marginTop: 2, fontFamily: L.value.mono ? 'Mono' : usesHieroglyphs(L.value.text) ? 'Egyptian' : 'Plex', fontSize: L.value.size, fontWeight: 500, lineHeight: usesHieroglyphs(L.value.text) ? 1.4 : 1.12, letterSpacing: -1, color: c.accentInk } }, L.value.text)),
         // 항목(영수증 품목) — 두 줄까지
         L.lines.length
           ? h('div', { style: { display: 'flex', flexDirection: 'column', marginTop: 14, paddingTop: 12, borderTop: dashed } },

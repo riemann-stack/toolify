@@ -3,7 +3,8 @@
    '로그인 없이 바로 계산'·youtil.kr / 아래 끝 톱니. 값(이름·색)은 lib/toolOgImage.ts toolOgSpec — 여기에 색을 적지 않는다.
    ─ 배치·글자 크기·고정 문구를 바꾸면 lib/toolOgImage.ts TOOL_OG_REV를 올린다(공유 주소의 ?v=가 바뀜).
    ─ 글꼴은 저장소의 assets/og-fonts(빌드에 네트워크가 필요 없다): IBM Plex Sans KR 500·700(WOFF 원본) + DM Mono 500 +
-     Plex에 없는 글자(한자·그리스 문자 등)만 담은 보충 글꼴(scripts/build-og-fonts.mts가 만든다 — 없으면 건너뜀). */
+     Plex에 없는 글자(한자·그리스 문자 등)만 담은 보충 글꼴 + 상형문자 이름 변환기 결과 카드용 상형문자 부분 글꼴
+     (둘 다 scripts/build-og-fonts.mts가 만든다 — 없으면 건너뜀). */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createElement as h, type ReactElement } from 'react'
@@ -21,7 +22,11 @@ export const OG_FONT_FILES = [
   { name: 'Mono', file: 'DMMono-latin-500.woff', weight: 500 },
   { name: 'Fallback', file: 'NotoSansKR-fallback-500.ttf', weight: 500 },
   { name: 'Fallback', file: 'NotoSansKR-fallback-700.ttf', weight: 700 },
+  // 이집트 상형문자 이름 변환기의 결과 카드(큰 값이 상형문자) — 그 도구가 그리는 기호만 담은 부분 글꼴(scripts/build-og-fonts.mts)
+  { name: 'Egyptian', file: 'NotoSansEgyptianHieroglyphs-subset.ttf', weight: 500 },
 ] as const
+/** 없으면 건너뛰는 글꼴(보충 글꼴은 Plex에 없는 글자가 있는 굵기에만 생긴다) */
+const OPTIONAL_FONTS: ReadonlySet<string> = new Set(['Fallback', 'Egyptian'])
 
 type OgFont = { name: string; data: Buffer; weight: 500 | 700; style: 'normal' }
 let fontCache: OgFont[] | null = null
@@ -30,7 +35,7 @@ let fontCache: OgFont[] | null = null
 export function ogFonts(): OgFont[] {
   if (!fontCache) {
     fontCache = OG_FONT_FILES
-      .filter(f => f.name !== 'Fallback' || existsSync(join(OG_FONT_DIR, f.file)))
+      .filter(f => !OPTIONAL_FONTS.has(f.name) || existsSync(join(OG_FONT_DIR, f.file)))
       .map(f => ({ name: f.name, data: readFileSync(join(OG_FONT_DIR, f.file)), weight: f.weight, style: 'normal' as const }))
   }
   return fontCache

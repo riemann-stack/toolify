@@ -21,6 +21,7 @@ import { marriageAgeShare, marriageAgeShareInput } from '@/app/tools/life/marria
 import { commuteShare, commuteShareInput } from '@/app/tools/life/commute-time/commuteData'
 import { historicalMoneyShare, historicalMoneyShareInput } from '@/app/tools/finance/historical-money/historicalMoneyData'
 import { militaryShare, militaryShareInput } from '@/app/tools/date/military/militaryUtils'
+import { hieroglyphShare, hieroglyphShareInput } from '@/app/tools/art/hieroglyph/hieroglyphData'
 
 export type SharePreviewPath = (typeof SHARE_PREVIEW_PATHS)[number]
 type Builder = (p: URLSearchParams) => ShareSpec | null
@@ -46,6 +47,7 @@ export const SHARE_BUILDERS: Record<SharePreviewPath, Builder> = {
   '/tools/life/commute-time': pipe(commuteShareInput, commuteShare),
   '/tools/finance/historical-money': pipe(historicalMoneyShareInput, historicalMoneyShare),
   '/tools/date/military': pipe(militaryShareInput, militaryShare),
+  '/tools/art/hieroglyph': pipe(hieroglyphShareInput, hieroglyphShare),
 }
 
 export function isSharePreviewPath(path: string): path is SharePreviewPath {

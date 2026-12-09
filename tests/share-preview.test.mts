@@ -35,6 +35,7 @@ const SAMPLES: Record<(typeof SHARE_PREVIEW_PATHS)[number], string[]> = {
   '/tools/life/commute-time': ['t=45&g=서울특별시', 't=95', 't=50&g=전철,지하철', 't=0', 't=300&g=개인형 이동장치'],
   '/tools/finance/historical-money': ['d=p&y=1970&v=10000', 'd=p&y=1950&v=10000', 'd=n&y=1950&v=100000000000', 'd=n&y=2025&v=1', 'd=p&y=1945&v=999999999999999'],
   '/tools/date/military': ['e=2025-06-02&s=army', 'e=2025-08-31&s=social', 'e=2026-01-15&s=custom&c=7', 'e=2024-02-29&s=research'],
+  '/tools/art/hieroglyph': ['n=홍길동', 'n=이서연&d=f', 'n=Cleopatra&c=0', 'n=황보찬혁&o=v', "n=O'Brien&d=m", 'n=Jean-Luc&d=m&c=0&o=v', 'n=Elizabeth Taylor'],
 }
 
 /** 결과를 만들면 안 되는 쿼리(빠진 값·범위 밖·없는 날짜·지수 표기) */
@@ -51,6 +52,8 @@ const BAD: Record<(typeof SHARE_PREVIEW_PATHS)[number], string[]> = {
   '/tools/life/commute-time': ['t=45&g=없는곳', 't=45.5', 't=301'],
   '/tools/finance/historical-money': ['d=p&y=1970', 'd=p&y=2026&v=1000', 'd=x&y=1970&v=1000', 'd=p&y=1970&v=0'],
   '/tools/date/military': ['e=2026-02-30&s=army', 'e=2025-06-02', 'e=2025-06-02&s=custom', 'e=2025-06-02&s=custom&c=61'],
+  // 빈 이름·숫자·기호·한자·자모, 앞뒤·겹친 빈칸, 21자 이상, 한 줄에 다 그릴 수 없는 긴 이름
+  '/tools/art/hieroglyph': ['', 'n=', 'n=김민준!', 'n=1234', 'n=金敏俊', 'n=ㄱㄴ', 'n= 홍길동', 'n=홍  길동', 'n=가나다라마바사아자차카타파하가나다라마바사', 'n=Maximilian Alexander'],
 }
 
 const specsOf = (path: (typeof SHARE_PREVIEW_PATHS)[number]): ShareSpec[] =>
@@ -238,6 +241,7 @@ test('도구 화면이 같은 함수로 공유 카드를 만든다(미리보기�
     '/tools/life/commute-time': ['app/tools/life/commute-time/CommuteTimeClient.tsx', 'commuteShare('],
     '/tools/finance/historical-money': ['app/tools/finance/historical-money/HistoricalMoneyClient.tsx', 'historicalMoneyShare('],
     '/tools/date/military': ['app/tools/date/military/MilitaryClient.tsx', 'militaryShare('],
+    '/tools/art/hieroglyph': ['app/tools/art/hieroglyph/HieroglyphClient.tsx', 'hieroglyphShare('],
   }
   assert.deepEqual(Object.keys(clients).sort(), [...SHARE_PREVIEW_PATHS].sort())
   for (const [path, [file, fn]] of Object.entries(clients)) {

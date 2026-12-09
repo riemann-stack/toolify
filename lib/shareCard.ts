@@ -3,6 +3,7 @@
    ─ 1080×1350(4:5) — 카카오톡 이미지·인스타그램 피드에서 잘리지 않는 비율.
    ─ 색은 사이트 토큰(app/globals.css)을 그 자리에서 읽는다 → 토큰을 바꾸면 공유 이미지도 함께 바뀐다(hex를 따로 두지 않음).
    ─ 글자는 페이지 글꼴(본문 IBM Plex Sans KR, 숫자 DM Mono) — document.fonts.ready 뒤에 그린다.
+     큰 값이 상형문자면(이집트 상형문자 이름 변환기) 그 페이지가 받은 Noto Sans Egyptian Hieroglyphs를 불러 둔 뒤 그린다.
    ─ 공유 이미지에는 계산에 넣은 값 중 도구가 고른 것만 들어간다(자산 순위는 금액을 넣지 않는다 — 각 도구의 card 데이터가 결정). */
 
 export interface ShareLine { label: string; value: string }
@@ -26,6 +27,9 @@ export interface ShareCardData {
 
 const W = 1080
 const H = 1350
+/** 상형문자 큰 값(이집트 상형문자 이름 변환기) — 그 페이지가 받은 웹 글꼴(Google Fonts, OFL)로 그린다 */
+const HIEROGLYPH = /[\u{13000}-\u{1345F}]/u
+const HIERO_FAMILY = '"Noto Sans Egyptian Hieroglyphs"'
 
 function token(name: string, fallback: string): string {
   if (typeof window === 'undefined') return fallback
@@ -90,9 +94,11 @@ function today(): string {
 /** 영수증 카드 PNG. 그릴 수 없는 환경(canvas 미지원)이면 null */
 export async function renderShareCard(d: ShareCardData): Promise<Blob | null> {
   if (typeof document === 'undefined') return null
+  const hiero = HIEROGLYPH.test(d.value)
   try {
     await document.fonts?.ready
     await document.fonts?.load('500 64px "DM Mono"') // 숫자 글꼴을 아직 안 쓴 페이지에서도 캔버스에 쓸 수 있게
+    if (hiero) await document.fonts?.load(`400 64px ${HIERO_FAMILY}`, d.value) // 그 기호를 담은 부분 글꼴이 내려올 때까지
   } catch { /* 글꼴 대기 실패는 시스템 글꼴로 그린다 */ }
 
   const canvas = document.createElement('canvas')
@@ -175,9 +181,13 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob | null> {
   const ctxLines = d.context ? wrap(ctx, d.context, textW, 2) : []
   ctx.font = `700 40px ${family}`
   const labelLines = wrap(ctx, d.label, textW, 2)
-  const valueSize = fitSize(ctx, d.value, numFamily, 500, 150, 64, innerW)
+  // 큰 값 — 숫자는 기준선 위 0.72em·아래 0.1em, 상형문자는 위 1em·아래 0.3em까지 잉크가 있어 자리를 그만큼
+  const valueFamily = hiero ? `${HIERO_FAMILY}, ${numFamily}` : numFamily
+  const valueWeight = hiero ? 400 : 500
+  const [valueAsc, valueDesc] = hiero ? [1, 0.3] : [0.72, 0.1]
+  const valueSize = hiero ? fitSize(ctx, d.value, valueFamily, valueWeight, 120, 40, innerW) : fitSize(ctx, d.value, numFamily, 500, 150, 64, innerW)
   const items = (d.lines ?? []).slice(0, 3)
-  const blockH = (ctxLines.length ? ctxLines.length * 48 + 8 : 0) + labelLines.length * 54 + 56 + valueSize * 0.82 + (items.length ? 60 + items.length * 64 : 0)
+  const blockH = (ctxLines.length ? ctxLines.length * 48 + 8 : 0) + labelLines.length * 54 + 56 + valueSize * (valueAsc + valueDesc) + (items.length ? 60 + items.length * 64 : 0)
   const footTop = cy + ch - 236
   const free = footTop - 60 - (topRule + 60) - blockH
   y = topRule + 60 + Math.max(0, Math.round(free * 0.35)) + 34 // 남는 높이는 위 35% · 아래 65%로 나눠 가운데보다 조금 위에
@@ -212,13 +222,14 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob | null> {
   ctx.fillStyle = C.ink
   ctx.font = `700 40px ${family}`
   for (const ln of labelLines) { ctx.fillText(ln, L, y); y += 54 }
-  y += 56 + valueSize * 0.72
+  y += 56 + valueSize * valueAsc
 
   // 큰 숫자
-  ctx.font = `500 ${valueSize}px ${numFamily}`
+  ctx.font = `${valueWeight} ${valueSize}px ${valueFamily}`
   ctx.fillStyle = C.accent
-  ctx.fillText(d.value, L, y)
-  y += valueSize * 0.1
+  if (hiero) ctx.fillText(d.value, L, y, innerW) // 글꼴을 못 받아 다른 글꼴로 그려져도 종이 밖으로 넘지 않게
+  else ctx.fillText(d.value, L, y)
+  y += valueSize * valueDesc
 
   // 항목 줄(점선 리더)
   if (items.length) {
