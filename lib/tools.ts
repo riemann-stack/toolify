@@ -46,6 +46,7 @@ export const categories: Category[] = [
       { href: '/tools/finance/inheritance', icon: '🏛️', lineIcon: 'gift', name: '상속·증여세 계산기', desc: '관계별 공제·10년 합산·배우자 공제 반영 정확한 세액 + 분산 증여 시뮬레이션.' },
       { href: '/tools/finance/car-cost', icon: '🚗', lineIcon: 'car', name: '자동차 유지비 계산기', desc: '유류·보험·세금·소모품·감가 합한 연간 진짜 비용. 차종·전기차 손익분기 비교.', badge: 'hot' },
       { href: '/tools/finance/car-tax',  icon: '🧾', lineIcon: 'license', name: '자동차 세금 종합 계산기', desc: '취득세·자동차세·유류세·공채·환경부담금까지 — 자동차 관련 모든 세금 한 화면에. 친환경차·다자녀·장애인 감면 + 5/10년 누적 시뮬.', badge: 'new' },
+      { href: '/tools/finance/traffic-fine', icon: '🚦', lineIcon: 'traffic-lights', name: '교통 과태료·범칙금·벌점 계산기', desc: '과속·신호위반·주정차 등 위반별 현장 단속 범칙금과 벌점, 무인 카메라 과태료를 나란히 비교. 어린이보호구역 가중과 누적 벌점에 따른 면허 정지·취소 기준까지.', addedAt: '2026-12-09' },
       { href: '/tools/finance/historical-money', icon: '💰', lineIcon: 'currency-won', name: '한국 화폐가치 환산기', desc: '1960년 50환, 1980년 1만원의 현재 가치는? 圓·환·원 화폐사 + 1945~2026 구매력 환산. 짜장면·버스요금·라면 값 시대별 비교.', badge: 'new' },
       { href: '/tools/finance/real-estate', icon: '🏘️', lineIcon: 'home-stats', name: '부동산 수익률 계산기', desc: '매매가·임대·대출 레버리지 반영한 자기자본 수익률. 진짜 남는 돈을 확인.' },
       { href: '/tools/finance/acquisition-tax', icon: '🏠', lineIcon: 'home-dollar', name: '부동산 취득세 계산기', desc: '매매·증여·상속·신축 취득세·교육세·농특세. 다주택 중과·생애최초 감면까지 반영.' },

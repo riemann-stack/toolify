@@ -142,6 +142,9 @@ const GOLDEN = [
   // 군대 전역일 계산기(2026-12) — 전역일(민법 §160 초일 산입·말일 보정)·진급일(최저복무기간 뒤 첫 1일)
   { slug: '/tools/date/military', file: 'tests/golden/military.test.mts', suite: /^(전역일|진급일)/,
     scope: '전역일·진급일', full: true },
+  // 교통 과태료·범칙금·벌점 계산기(2026-12) — 시행령 별표 6·7·8·10 금액, 시행규칙 별표 28 벌점·누산 처분·감경, 별표 39 감경, 납부 단계(법 제164조·제165조·질서법 제24조)
+  { slug: '/tools/finance/traffic-fine', file: 'tests/golden/trafficFines.test.mts', suite: /./,
+    scope: '범칙금·과태료·벌점과 누산 벌점 정지·취소', full: true },
   // 법정 수치가 아닌 판정 로직 — 합성 음(기음·배음·떨림·잡음)으로 분석기와 곡 키 맞춤을 확인(2026-12). 마이크 입력은 시험하지 않는다
   { slug: '/tools/art/vocal-range', file: 'tests/vocal-pitch.test.mts', suite: /./,
     scope: '합성 음 음높이·옥타브 확인·떨림 평균·안정 음 판정·성부 분류·곡 키 맞춤', full: false },

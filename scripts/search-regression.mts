@@ -245,6 +245,11 @@ export const CASES: SearchCase[] = [
   { q: '신생아 분유', top1: ['/tools/cooking/formula-feeding'] },
   { q: '수유량 계산', top1: ['/tools/cooking/formula-feeding'] },
   { q: '수유텀', top1: ['/tools/cooking/formula-feeding'] },
+  // 교통 과태료·범칙금·벌점(2026-12-09) — 단속 종류·위반 이름·보호구역 질의, 자동차세는 그대로
+  { q: '과태료', top1: [F + 'traffic-fine'] },
+  { q: '과속 범칙금', top1: [F + 'traffic-fine'] },
+  { q: '스쿨존 과태료', top1: [F + 'traffic-fine'] },
+  { q: '벌점', top1: [F + 'traffic-fine'] },
 ]
 
 export interface CaseResult {
