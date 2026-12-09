@@ -71,7 +71,7 @@ export const SEASONAL: Record<number, SeasonalPick[]> = {
     { href: '/tools/finance/year-end-tax', hook: '13월의 월급 미리 보기' },
     { href: '/tools/life/dutch', hook: '송년회 정산' },
     { href: '/tools/date/dday', hook: '성탄절·새해까지 D-Day' },
-    { href: '/tools/date/holiday-bridge', hook: '내년 연휴 미리 짜기' },
+    { href: '/tools/health/health-checkup', hook: '해 넘기기 전 건강검진 대상 확인' },
   ],
 }
 
