@@ -1,6 +1,6 @@
 # youtil.kr (toolify) — 개발 컨벤션
 
-한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 204개(레지스트리 `lib/tools.ts`, 2026-12 기준), 모바일 우선.
+한국어 계산기·도구 모음 (Next.js App Router SSG + TS strict + CSS Modules). 도구 205개(레지스트리 `lib/tools.ts`, 2026-12 기준), 모바일 우선.
 
 ## 아키텍처 원칙
 - 도구 1개 = `app/tools/<cat>/<slug>/` 디렉터리: `page.tsx`(서버 — metadata·가이드·FAQ·관련도구) + `*Client.tsx`(인터랙션 전용) + `*Utils.ts` + `*.module.css`. 정적 콘텐츠를 Client에 넣지 말 것.
