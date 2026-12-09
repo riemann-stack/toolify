@@ -239,7 +239,7 @@ export default function BrokerageFeePage() {
       </p>
       <p className="g-p">
         <strong>계산 예시 2</strong> — {manWon(10 * EOK)} 매매: {SALE_ROWS[SALE10.bracketIndex].label} 구간의 {pctPpm(SALE10.maxRatePpm)}가 적용돼 상한은 {won(SALE10.maxFee)}입니다.
-        중개사무소와 0.4%로 합의했다면 {won(NEG10.fee)}이 되어 상한보다 {won(SALE10.maxFee - NEG10.fee)} 적습니다. 계산기의 &lsquo;협의 요율&rsquo; 칸에 합의한 요율을 넣으면 같은 결과가 나옵니다.
+        중개사무소와 0.4%로 합의했다면 {won(NEG10.fee)}이 되어 상한보다 {won(SALE10.maxFee - NEG10.fee)}{' '}적습니다. 계산기의 &lsquo;협의 요율&rsquo; 칸에 합의한 요율을 넣으면 같은 결과가 나옵니다.
       </p>
       <p className="g-p">
         <strong>경계에서는 계단이 생깁니다.</strong> {num(EDGES[0].b - 1)}원이면 {pctPpm(EDGES[0].below.maxRatePpm)}로 최대 {won(EDGES[0].below.maxFee)}이지만 {manWon(EDGES[0].b)}이 되는 순간 {pctPpm(EDGES[0].at.maxRatePpm)}가 적용돼

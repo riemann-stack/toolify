@@ -349,7 +349,7 @@ export default function ChordPage() {
             자주 쓰이는 코드 진행 — 출처가 확인된 대표곡
           </h2>
           <p className="g-p">
-            대표곡은 <strong>화성 분석 출처와 조성 출처를 따로 확인한 곡만</strong> 실었습니다. 흔히 도는 &ldquo;이 곡도 같은 진행&rdquo; 목록은 대부분 위키·블로그가 근거라 여기서는 뺐습니다.
+            대표곡은 <strong>화성 분석 출처와 조성 출처를 따로 확인한 곡만</strong>{' '}실었습니다. 흔히 도는 &ldquo;이 곡도 같은 진행&rdquo; 목록은 대부분 위키·블로그가 근거라 여기서는 뺐습니다.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {[

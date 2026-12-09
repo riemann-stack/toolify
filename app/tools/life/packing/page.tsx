@@ -292,7 +292,7 @@ export default function PackingPage() {
           </table>
         </div>
         <div style={tableNote}>
-          ※ <strong style={{ color: 'var(--text)' }}>봄·가을(10~20°C) 도시 관광 1인, 위 계산기의 최소~넉넉 버전</strong> 결과입니다. 무게는 넉넉 버전 기준이며,
+          ※ <strong style={{ color: 'var(--text)' }}>봄·가을(10~20°C) 도시 관광 1인, 위 계산기의 최소~넉넉 버전</strong>{' '}결과입니다. 무게는 넉넉 버전 기준이며,
           &lsquo;내용물&rsquo;은 옷(입고 타는 아우터 1벌·신발 1켤레 제외)과 비의류 {EXTRAS_KG}kg, &lsquo;캐리어 포함&rsquo;은 계산기의 &lsquo;1인 총 무게&rsquo;와 같은 값입니다.
           한여름·운동·격식 일정은 더 늘어납니다.
         </div>

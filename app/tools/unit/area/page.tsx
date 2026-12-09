@@ -134,7 +134,7 @@ export default function AreaPage() {
         <section>
           <h2 className="g-h2">국민평형 조견표 — 전용면적 ↔ 분양 평형</h2>
           <p className="g-p">
-            아파트 분양 평형은 <strong>공급면적(전용 + 주거공용)</strong> 기준입니다.
+            아파트 분양 평형은 <strong>공급면적(전용 + 주거공용)</strong>{' '}기준입니다.
             전용 84㎡는 환산하면 25.4평이지만 계단·복도·엘리베이터 같은 주거공용면적(약 26㎡)을 더한 공급면적이 약 110㎡가 되어
             &lsquo;34평형&rsquo;으로 불립니다. 실무에서 자주 마주치는 전용면적 5종의 대응 관계입니다.
           </p>
@@ -221,7 +221,7 @@ export default function AreaPage() {
               약 {((PY / 3.3 - 1) * 100).toFixed(2)}% 크게 나옵니다. 평수 감을 잡는 데는 충분하지만 계약서·감정 자료처럼 소수점까지 맞춰야 하는 곳에서는 400/121을 쓰세요.
             </li>
             <li>
-              <strong>3.3㎡당 가격의 분모 혼동</strong> — 2007년 법정계량단위 시행 이후 광고에서 &lsquo;평당&rsquo; 대신 쓰는 &lsquo;3.3㎡당 가격&rsquo;은
+              <strong>3.3㎡당 가격의 분모 혼동</strong>{' '}— 2007년 법정계량단위 시행 이후 광고에서 &lsquo;평당&rsquo; 대신 쓰는 &lsquo;3.3㎡당 가격&rsquo;은
               아파트의 경우 공급면적이 분모입니다. 공급 110㎡(전용 84㎡)·분양가 8억 원이면 3.3㎡당 약 {manwon(PER33_SUPPLY)}만 원이지만,
               같은 금액을 전용 84㎡로 나누면 약 {manwon(PER33_EXCL)}만 원으로 {Math.round((PER33_EXCL / PER33_SUPPLY - 1) * 100)}% 비싸 보입니다.
               단지끼리 비교할 때는 분모가 같은지부터 확인하세요.

@@ -300,7 +300,7 @@ export default function PregnancyPage() {
             </table>
           </div>
           <p style={note}>
-            <strong style={{ color: 'var(--text)' }}>불규칙 주기 시</strong> — 보정은 &lsquo;평소 주기가 일정하다&rsquo;는 전제의 추정이라, 주기가 들쭉날쭉하면 초음파 기준 주수가 더 정확합니다. 본 도구 [고급 옵션]에서 본인 주기를 설정하면 자동 보정되며, 산부인과에서 초음파 기준으로 주수를 보정받았다면 그 결과를 우선 적용하세요.
+            <strong style={{ color: 'var(--text)' }}>불규칙 주기 시</strong>{' '}— 보정은 &lsquo;평소 주기가 일정하다&rsquo;는 전제의 추정이라, 주기가 들쭉날쭉하면 초음파 기준 주수가 더 정확합니다. 본 도구 [고급 옵션]에서 본인 주기를 설정하면 자동 보정되며, 산부인과에서 초음파 기준으로 주수를 보정받았다면 그 결과를 우선 적용하세요.
           </p>
         </section>
 

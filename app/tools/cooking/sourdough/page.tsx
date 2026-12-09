@@ -153,7 +153,7 @@ export default function SourdoughPage() {
             </table>
           </div>
           <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7, marginTop: '12px' }}>
-            ※ 피크 속도는 <strong style={{ color: 'var(--text)' }}>24°C·백밀·피크에서 급이</strong> 기준으로 위 계산기와 같은 식에서 나온 값입니다(피크 직후에 급이하면 약 1.2배 늘어남). 온도가 10°C 낮아지면 약 2배 느려지고, 통밀·호밀을 섞으면 빨라집니다. &lsquo;적합 온도&rsquo;는 각 비율에 권장하는 보관 환경입니다.
+            ※ 피크 속도는 <strong style={{ color: 'var(--text)' }}>24°C·백밀·피크에서 급이</strong>{' '}기준으로 위 계산기와 같은 식에서 나온 값입니다(피크 직후에 급이하면 약 1.2배 늘어남). 온도가 10°C 낮아지면 약 2배 느려지고, 통밀·호밀을 섞으면 빨라집니다. &lsquo;적합 온도&rsquo;는 각 비율에 권장하는 보관 환경입니다.
           </p>
         </div>
 

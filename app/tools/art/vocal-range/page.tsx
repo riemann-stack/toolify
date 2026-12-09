@@ -189,7 +189,7 @@ export default function VocalRangePage() {
           <h2 className="g-h2">&lsquo;3옥타브 솔&rsquo;은 어느 음일까 — 옥타브 표기 두 가지</h2>
           <p className="g-p">
             튜너 앱·악보 프로그램은 피아노 가운데 도를 <strong>C4</strong>로 부르는 국제 표기(과학적 음높이 표기)를 씁니다. 반면 한국 보컬 커뮤니티에서 말하는 &lsquo;2옥타브 라&rsquo;·&lsquo;3옥타브 도&rsquo;는
-            이보다 <strong>옥타브 숫자가 2 작은</strong> 관행 표기라서, 국제 표기 A4가 &lsquo;2옥타브 라&rsquo;, C5가 &lsquo;3옥타브 도&rsquo;가 됩니다. 도구는 두 표기를 함께 보여 주며, 둘을 섞어 읽으면 한 옥타브 이상 착각하기 쉽습니다.
+            이보다 <strong>옥타브 숫자가 2 작은</strong>{' '}관행 표기라서, 국제 표기 A4가 &lsquo;2옥타브 라&rsquo;, C5가 &lsquo;3옥타브 도&rsquo;가 됩니다. 도구는 두 표기를 함께 보여 주며, 둘을 섞어 읽으면 한 옥타브 이상 착각하기 쉽습니다.
             주파수는 A4 = 440Hz를 기준으로 반음마다 2의 12제곱근(약 1.0595)배씩 올라가므로, 한 옥타브(12반음) 위는 정확히 2배입니다.
           </p>
           <div className="tableScroll">

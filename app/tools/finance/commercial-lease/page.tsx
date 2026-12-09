@@ -210,7 +210,7 @@ export default function CommercialLeasePage() {
         {PARTIAL_AREAS.map(a => <li key={a.name}><strong>{a.name}</strong> — {a.rule}</li>)}
       </ul>
       <p className="g-p">
-        전남광주통합특별시({korDate(JEONNAM_GWANGJU_FROM)} 출범)에 맞춘 {dotDate(LAW.decree.effective)} 시행령 개정은 분쟁조정위원회 관할(별표 2)만 고쳤고, 적용범위·최우선변제의 지역 구분에는
+        전남광주통합특별시({korDate(JEONNAM_GWANGJU_FROM)} 출범)에 맞춘 {dotDate(LAW.decree.effective)}{' '}시행령 개정은 분쟁조정위원회 관할(별표 2)만 고쳤고, 적용범위·최우선변제의 지역 구분에는
         통합특별시가 따로 들어가지 않았습니다. 전남광주통합특별시 설치를 위한 특별법 제11조⑩은 이처럼 광역시와 도의 규정이 다를 때
         해당 법령이 개정될 때까지 자치구에는 광역시의 규정을, 시·군에는 도의 규정을 적용하도록 정하므로, 계산기도 옛 광주광역시 자치구는 &lsquo;광역시 구 지역&rsquo;, 시·군은 &lsquo;그 밖의 지역&rsquo;으로 셈합니다.
         경기도 광주시는 시행령에 이름이 적힌 별도 지역입니다.

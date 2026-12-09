@@ -155,7 +155,7 @@ export default function WeightRankClient() {
               </div>
               {result.clamped && (
                 <p className={s.tailNote}>
-                  가장 {result.clamped === 'light' ? '가벼운' : '무거운'} 0.1% 바깥이에요. 분포의 끝에서는 모델 오차가 커서 정확한 순위보다 &lsquo;끝자리&rsquo;로 보는 편이 맞습니다.
+                  가장 {result.clamped === 'light' ? '가벼운' : '무거운'}{' '}0.1% 바깥이에요. 분포의 끝에서는 모델 오차가 커서 정확한 순위보다 &lsquo;끝자리&rsquo;로 보는 편이 맞습니다.
                 </p>
               )}
               <p className={s.bmiHint}>

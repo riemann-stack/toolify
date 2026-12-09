@@ -108,7 +108,7 @@ export default function CyclePage() {
       {/* 1. 계산 원리 + 예시 */}
       <h2 className="g-h2">이 계산기가 날짜를 구하는 방법</h2>
       <p className="g-p">
-        입력은 <strong>마지막 생리 시작일</strong>·<strong>평균 주기</strong>·<strong>생리 기간</strong> 세 가지뿐이고, 모든 날짜는 아래 네 줄의 식으로 나옵니다.
+        입력은 <strong>마지막 생리 시작일</strong>·<strong>평균 주기</strong>·<strong>생리 기간</strong>{' '}세 가지뿐이고, 모든 날짜는 아래 네 줄의 식으로 나옵니다.
         배란 뒤 다음 생리까지의 황체기는 사람마다 비교적 일정(평균 약 14일)한 반면 생리 시작부터 배란까지의 난포기는 길이가 크게 달라지기 때문에,
         이 도구는 &lsquo;다음 생리 예정일에서 거꾸로 14일&rsquo;을 배란 예상일로 잡습니다.
       </p>

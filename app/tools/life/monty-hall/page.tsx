@@ -98,7 +98,7 @@ export default function MontyHallPage() {
           </p>
           <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderLeft: '3px solid var(--accent)', borderRadius: '10px', padding: '14px 18px' }}>
             <p style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.8, margin: 0 }}>
-              <strong style={{ color: 'var(--accent)' }}>핵심:</strong> 진행자가 &ldquo;염소 문을 알고&rdquo; 일부러 연다는 점이 비밀입니다. 이 정보가 문의 확률 배분을 바꿉니다.
+              <strong style={{ color: 'var(--accent)' }}>핵심:</strong>{' '}진행자가 &ldquo;염소 문을 알고&rdquo; 일부러 연다는 점이 비밀입니다. 이 정보가 문의 확률 배분을 바꿉니다.
             </p>
           </div>
         </div>

@@ -260,7 +260,7 @@ export default function KnitGaugePage() {
       <div style={card}>
         <p className="g-p">
           미국 Craft Yarn Council(CYC)이 발행하는 실 굵기 분류입니다. 아래는 CYC 공식 표를 그대로 옮긴 값으로,
-          게이지는 <strong>메리야스뜨기 4인치(=10cm)</strong> 기준입니다 — CYC 공식 표준집(2018-11-06판 22쪽)이 표 제목에
+          게이지는 <strong>메리야스뜨기 4인치(=10cm)</strong>{' '}기준입니다 — CYC 공식 표준집(2018-11-06판 22쪽)이 표 제목에
           &quot;to 4 inches / 10 cm&quot;로 두 단위를 함께 적습니다. &apos;이름&apos;은 CYC 공식 카테고리명, &apos;실 종류&apos;는 CYC가 각 등급에 넣어 둔 통용 이름입니다.
         </p>
         <div className="tableScroll" style={{ marginTop: 12 }}>
@@ -541,7 +541,7 @@ export default function KnitGaugePage() {
           </table>
         </div>
         <p className="g-note">
-          실 라벨의 <strong>&quot;100g = ○m&quot;</strong> 표기로 필요한 길이를 타래 수로 환산하는 것이 가장 정확합니다.
+          실 라벨의 <strong>&quot;100g = ○m&quot;</strong>{' '}표기로 필요한 길이를 타래 수로 환산하는 것이 가장 정확합니다.
           도구의 g 추정치는 라벨 길이를 아직 모를 때의 출발점으로만 쓰세요. 이 표 역시 &apos;평균적인 크기의 작품&apos; 기준이라
           사이즈·게이지·무늬에 따라 달라집니다.
         </p>

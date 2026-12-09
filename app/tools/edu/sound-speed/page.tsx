@@ -264,7 +264,7 @@ export default function SoundSpeedPage() {
           </ul>
           <p className="g-p">
             <strong>소닉붐(Sonic Boom)</strong>은 비행기가 자기가 만든 음파를 앞질러 가면서 압력 변화가 한 면에 몰려 생긴 충격파가 지상에 닿아 들리는 폭음입니다.
-            &lsquo;음속을 돌파하는 순간 한 번 나는 소리&rsquo;로 오해하기 쉽지만, 실제로는 <strong>초음속으로 나는 내내</strong> 비행 경로 아래를 따라 폭이 수십 km에 이르는
+            &lsquo;음속을 돌파하는 순간 한 번 나는 소리&rsquo;로 오해하기 쉽지만, 실제로는 <strong>초음속으로 나는 내내</strong>{' '}비행 경로 아래를 따라 폭이 수십 km에 이르는
             &lsquo;붐 카펫&rsquo;을 끌고 다닙니다. 초음속 여객기가 육지 위에서 초음속 비행을 제한받는 이유입니다.
             공식 기록상 첫 음속 돌파는 <strong>1947년 척 예거(Chuck Yeager)</strong>가 조종한 X-1의 마하 1.06입니다.
           </p>

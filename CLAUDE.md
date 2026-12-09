@@ -16,6 +16,7 @@
 - 날짜 파싱: `new Date('YYYY-MM-DD')` 직접 금지 (UTC 해석) — `new Date(y, m-1, d)` 분해 파싱 또는 `'T00:00:00'` 접미.
 - 날짜·시간 칸(`type=date|time|datetime-local|month|week`)은 `app/globals.css`가 기본 모양(appearance)을 끈다 — 아이폰 사파리는 모양이 켜진 칸의 너비를 날짜 글자 폭으로 다시 정해 좁은 자리에서 칸 밖으로 넘친다(2026-12-09, 등산 시간 계산기). 도구 CSS에서 그 칸에 모양을 다시 켜지 않는다(`tests/date-input.test.mts`).
 - 렌더 중 `performance.now()`·`Date.now()`·`Math.random()` 값을 화면에 그리지 말 것(하이드레이션 불일치 React #418) — 마운트 뒤에만 표시.
+- JSX 글 덩어리가 여러 줄이고 `&lsquo;`·`&middot;`·`&nbsp;` 같은 HTML 엔티티를 담으면, 앞 태그·`{식}` 뒤 같은 줄에서 시작하는 맨 앞 띄어쓰기를 Next(SWC)가 지운다(`<strong>리만</strong> 한 사람` → '리만한 사람', 2026-12-09 가이드 64곳). 그 자리는 `{' '}`로 쓴다 — `tests/jsx-entity-space.test.mts`.
 
 ## 도구 페이지 구조 (새 도구는 app/tools/finance/salary/page.tsx 모양을 따른다)
 ```

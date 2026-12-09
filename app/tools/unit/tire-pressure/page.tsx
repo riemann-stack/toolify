@@ -296,7 +296,7 @@ export default function TirePressurePage() {
             </table>
           </div>
           <p className="g-p" style={{ marginTop: 16 }}>
-            고도도 게이지 값을 바꿉니다. 해발 {ALT_M.toLocaleString('en-US')} m에서는 표준대기압이 약 {r1(ALT_KPA)} kPa로 낮아져, 같은 타이어라도 게이지가 약 {r1(ALT_GAIN_PSI)} psi 높게 읽힙니다. 산 위에서 &lsquo;높다&rsquo;며 공기를 빼면 내려와서는 그만큼 부족해집니다.
+            고도도 게이지 값을 바꿉니다. 해발 {ALT_M.toLocaleString('en-US')} m에서는 표준대기압이 약 {r1(ALT_KPA)} kPa로 낮아져, 같은 타이어라도 게이지가 약 {r1(ALT_GAIN_PSI)}{' '}psi 높게 읽힙니다. 산 위에서 &lsquo;높다&rsquo;며 공기를 빼면 내려와서는 그만큼 부족해집니다.
           </p>
           <Callout tone="warn">
             측정은 반드시 <strong>주행 전 냉간(cold) 상태</strong>에서 하세요. 달린 직후에는 타이어 내부 온도가 올라 3~5 psi 높게 나옵니다(위 표의 +25°C 가정 행). 질소 충전은 수분이 없는 건조 기체라 압력 변동 요인이 약간 적지만, 온도에 따른 변화 자체는 공기와 거의 같습니다.

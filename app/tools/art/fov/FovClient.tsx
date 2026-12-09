@@ -278,7 +278,7 @@ export default function FovClient() {
             </div>
             {/* 근사의 한계(매크로·최단 촬영거리)는 계산기 바로 아래 '계산 전제와 한계'에 같은 내용이 있다 */}
             <p className={s.hint}>
-              ⓘ <strong>무한원 초점의 직선사영 근사</strong> — 가까울수록 실제보다 넓게 나옵니다(아래 &lsquo;계산 전제와 한계&rsquo;).
+              ⓘ <strong>무한원 초점의 직선사영 근사</strong>{' '}— 가까울수록 실제보다 넓게 나옵니다(아래 &lsquo;계산 전제와 한계&rsquo;).
             </p>
           </div>
 

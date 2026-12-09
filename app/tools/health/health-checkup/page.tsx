@@ -199,7 +199,7 @@ export default function HealthCheckupPage() {
       <h2 className="g-h2">{C.rules.length}대 암검진 — 누가, 몇 년마다, 어떤 검사로</h2>
       <p className="g-p">
         국가암검진은 「암관리법 시행령」 별표1이 암 종류별 나이와 주기를, 「암검진 실시기준」({C.notice})이 검사 방법과 비용을 정합니다.
-        {BIENNIAL.map(r => r.name).join('·')} 검진은 일반건강검진과 같은 {cycleText(G.cycleYears * 12)} 받아 출생연도 짝·홀로 받는 해가 나뉩니다. 2016년 자궁경부암 검진에 20대 여성이
+        {BIENNIAL.map(r => r.name).join('·')} 검진은 일반건강검진과 같은 {cycleText(G.cycleYears * 12)}{' '}받아 출생연도 짝·홀로 받는 해가 나뉩니다. 2016년 자궁경부암 검진에 20대 여성이
         새로 들어갈 때 「암관리법 시행령」 부칙(대통령령 제27028호) 제2조가 첫 검진을 &lsquo;2016년도: 짝수연도에 출생한 여성, 2017년도:
         홀수연도에 출생한 여성&rsquo;으로 나눈 것이 그 예입니다. 대장암은 {cycleText(COLON.cycleMonths)}, 간암은 {cycleText(LIVER.cycleMonths)} 받습니다.
       </p>

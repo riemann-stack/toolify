@@ -214,7 +214,7 @@ export default async function HashPage() {
       {/* 4. 안전성 등급 */}
       <h2 className="g-h2">안전성 등급 — 무엇에 써도 되고 무엇에 쓰면 안 되나</h2>
       <p className="g-p">
-        기준은 &lsquo;누군가 <strong>일부러</strong> 같은 해시를 가진 다른 데이터를 만들 동기가 있느냐&rsquo;입니다. 공격자가 끼어들 수 있는 곳이면 충돌 저항성이 필요하고,
+        기준은 &lsquo;누군가 <strong>일부러</strong>{' '}같은 해시를 가진 다른 데이터를 만들 동기가 있느냐&rsquo;입니다. 공격자가 끼어들 수 있는 곳이면 충돌 저항성이 필요하고,
         우연한 손상만 걸러내면 되는 곳이면 MD5로도 충분합니다.
       </p>
       <Callout tone="warn" title="MD5·SHA-1을 쓰면 안 되는 곳">

@@ -163,7 +163,7 @@ export default function DutchPage() {
             </table>
           </div>
           <p className="g-p" style={{ marginTop: 14 }}>
-            눈여겨볼 점은 세 가지입니다. 첫째, <strong>1원 단위도 차액이 0이 아닙니다</strong> — 몫을 원 단위로 반올림하면 합계가 {won(Math.abs(ROUNDING_ROWS[0].diff))} 모자라는데,
+            눈여겨볼 점은 세 가지입니다. 첫째, <strong>1원 단위도 차액이 0이 아닙니다</strong> — 몫을 원 단위로 반올림하면 합계가 {won(Math.abs(ROUNDING_ROWS[0].diff))}{' '}모자라는데,
             잔여 처리에서 &lsquo;균등 분배(1원 단위)&rsquo;를 고르면 {EX_1WON_HI_N}명은 {won(EX_1WON_HI)}, 나머지는 {won(EX_1WON_LO)}을 내서 정확히 맞춥니다.
             둘째, <strong>100원 반올림과 100원 내림은 이 금액에서 결과가 같습니다</strong> — 끝자리 14원이 50원 미만이라 반올림도 아래로 내려가기 때문입니다.
             셋째, <strong>1,000원 내림은 부족분이 가장 큽니다</strong>. 이때 &lsquo;첫 번째 사람이 부담&rsquo;을 고르면 나머지는 {won(EX_FIRST.perPerson)}씩,
