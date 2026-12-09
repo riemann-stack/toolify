@@ -258,6 +258,10 @@ export const CASES: SearchCase[] = [
   { q: '자일리톨', top1: ['/tools/health/dog-toxic-food'] },
   { q: '강아지 포도', top1: ['/tools/health/dog-toxic-food'] },
   { q: '강아지 나이', top1: ['/tools/health/pet'] },
+  // 상가 환산보증금·임대료 인상 상한(2026-12-09) — 상가 임대차 질의는 전용 계산기로, 주택 전월세·복비 질의는 그대로
+  { q: '환산보증금', top1: [F + 'commercial-lease'] },
+  { q: '상가 임대료 인상', top1: [F + 'commercial-lease'] },
+  { q: '상가임대차보호법', top1: [F + 'commercial-lease'] },
 ]
 
 export interface CaseResult {

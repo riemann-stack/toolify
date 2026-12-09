@@ -1,0 +1,72 @@
+/* 상가 환산보증금·임대료 인상 상한 계산기 — 토큰만 사용 (신규 hex 없음) */
+.wrap { display: flex; flex-direction: column; gap: 24px; }
+
+/* 입력 카드 */
+.first { margin-top: 0; }
+.select { width: 100%; height: 52px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: var(--radius-m); background: var(--bg2); font-size: 16px; font-weight: 600; color: var(--text); }
+@media (hover: hover) { .select:hover { border-color: var(--muted); } }
+.select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--focus-ring); }
+.opts.opts { margin-top: 20px; }
+
+/* 네이티브 라디오 세그먼트 */
+.fs { margin-top: 16px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--bg3); border-radius: var(--radius-m); }
+.segOpt { position: relative; display: flex; min-width: 0; }
+.segOpt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segOpt span { flex: 1; display: grid; place-items: center; min-height: 40px; padding: 4px 8px; border-radius: var(--radius-s); font-size: 14px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--muted-strong); word-break: keep-all; transition: background .15s, color .15s; }
+@media (hover: hover) { .segOpt input:hover + span { color: var(--text); } }
+.segOpt input:checked + span { background: var(--bg2); color: var(--text); box-shadow: var(--shadow-pop); }
+.segOpt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 결과 카드 보조 줄 */
+.nw { white-space: nowrap; }
+.warn, .info { display: flex; align-items: flex-start; gap: 6px; margin-top: 16px; padding: 10px 12px; border-radius: var(--radius-s); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.warn { background: var(--warning-soft); color: var(--warning); }
+.warn b { font-weight: 700; }
+.info { background: var(--bg3); color: var(--muted-strong); }
+.info b { color: var(--text); font-weight: 600; }
+.warn svg, .info svg { flex-shrink: 0; margin-top: 2px; }
+
+/* 요청 금액 확인 */
+.req { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--divider); }
+.reqCap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; font-size: 15px; font-weight: 700; color: var(--text); }
+.reqCap span { font-size: 13px; font-weight: 500; color: var(--muted); }
+.reqList { margin-top: 4px; list-style: none; padding: 0; }
+.reqList li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
+.reqL { min-width: 0; font-size: 14px; font-weight: 500; color: var(--text); }
+.reqL small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reqV { justify-self: end; font-size: 14px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.badge { grid-column: 2; justify-self: end; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.bOk { background: var(--success-soft); color: var(--success); }
+.bOver { background: var(--danger-soft); color: var(--danger); }
+.bCheck { background: var(--warning-soft); color: var(--warning); }
+.bNeutral { background: var(--bg3); color: var(--muted-strong); }
+.reqNote { grid-column: 1 / -1; font-size: 13px; color: var(--muted-strong); font-variant-numeric: tabular-nums; }
+
+/* 그 밖의 안내 줄 */
+.notes { margin-top: 20px; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.notes li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--muted-strong); word-break: keep-all; }
+.notes li svg { flex-shrink: 0; margin-top: 3px; color: var(--muted); }
+.notes b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 적용되는 주요 조항 */
+.applyH { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--text); }
+.applyLead { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--muted-strong); }
+.applyList { margin-top: 12px; list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 16px; }
+@media (min-width: 560px) { .applyList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.applyList li { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--divider); font-size: 14px; line-height: 1.45; word-break: keep-all; }
+.applyList li svg { flex-shrink: 0; margin-top: 2px; }
+.applyList li span { min-width: 0; }
+.applyList small { display: block; margin-top: 1px; font-size: 13px; color: var(--muted); }
+.yes { color: var(--text); }
+.yes svg { color: var(--success); }
+.no { color: var(--muted-strong); }
+.no svg { color: var(--muted); }
+
+/* ── 휴대폰 입력 줄이기 ── */
+@media (max-width: 640px) {
+  .inputCard.inputCard { padding: 16px 14px; }
+  .inputCard :global(.ui-field) { margin-top: 16px; }
+  .inputCard .first { margin-top: 0; }
+  .opts.opts { margin-top: 16px; }
+}

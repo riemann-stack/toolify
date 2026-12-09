@@ -61,6 +61,9 @@ const GOLDEN = [
     scope: '중개보수 상한요율·한도액', full: true },
   { slug: '/tools/finance/real-estate', file: 'tests/golden/brokerageFee.test.mts', suite: /./,
     scope: '매매 중개보수', full: false },
+  // 상가 환산보증금·임대료 인상 상한(2026-12-09) — 도구 전용 골든 테스트라 계산 전체(full)
+  { slug: '/tools/finance/commercial-lease', file: 'tests/golden/commercialLease.test.mts', suite: /./,
+    scope: '환산보증금 적용범위·증액 5% 상한·최우선변제', full: true },
   { slug: '/tools/finance/annual-leave', file: 'tests/golden/annualLeave.test.mts', suite: /./,
     scope: '연차 발생·잔여·연차수당', full: true },
   { slug: '/tools/finance/hourly-pay', file: 'tests/golden/hourlyPay.test.mts', suite: /./,

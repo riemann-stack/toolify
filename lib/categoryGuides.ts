@@ -385,7 +385,7 @@ export const CATEGORY_HUBS: Record<string, CategoryHub> = {
       { name: '세금', blurb: '신고 전에 미리 가늠하는 세금 — 연말정산, 종합소득세, 부가세, 양도·보유·상속세', hrefs: t('finance', 'year-end-tax', 'freelance-tax', 'vat', 'capital-gains-tax', 'property-holding-tax', 'inheritance', 'car-tax') },
       { name: '대출·부동산', blurb: '빌리고 사는 결정 — 대출 한도와 상환액, 취득세·중개보수, 전월세 비교, 청약, 경매', hrefs: t('finance', 'loan', 'dsr', 'acquisition-tax', 'brokerage-fee', 'rent-jeonse', 'housing-score', 'real-estate', 'auction') },
       { name: '투자·저축', blurb: '돈을 불리는 계산 — 예·적금 이자, 복리, 배당, 주식, 공모주, 금', hrefs: t('finance', 'deposit-interest', 'compound', 'savings', 'dividend', 'stock', 'ipo-deposit', 'installment', 'gold-converter', 'wealth-rank', 'historical-money') },
-      { name: '자동차·가게', blurb: '생활 속 사업·유지비 — 자동차 1년 비용, 교통 과태료·범칙금·벌점, 음식점 원가율', hrefs: t('finance', 'car-cost', 'traffic-fine', 'cost-rate') },
+      { name: '자동차·가게', blurb: '생활 속 사업·유지비 — 자동차 1년 비용, 교통 과태료·범칙금·벌점, 음식점 원가율, 상가 임대료 인상 상한', hrefs: t('finance', 'car-cost', 'traffic-fine', 'cost-rate', 'commercial-lease') },
     ],
     picks: t('finance', 'salary', 'loan', 'severance'),
     situations: [
