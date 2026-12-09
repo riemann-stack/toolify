@@ -3965,6 +3965,60 @@
   "ymyl": true,
   "hasResult": true
  },
+ "/tools/health/dog-toxic-food": {
+  "slug": "/tools/health/dog-toxic-food",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "Merck Veterinary Manual(2024~2026 검토판) — 초콜릿 메틸잔틴 ·~· mg/kg, 자일리톨 약 · mg/kg, 포도 kg당 1알, 생양파 ~ g/kg(마늘은 ~배), 마카다미아 ~· g/kg",
+  "sources": [
+   {
+    "label": "Merck Veterinary Manual — 초콜릿 중독",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals"
+   },
+   {
+    "label": "Merck Veterinary Manual — 자일리톨 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 포도·건포도 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 마늘·양파 중독",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals"
+   },
+   {
+    "label": "Merck Veterinary Manual — 마카다미아 중독(개)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs"
+   },
+   {
+    "label": "Merck Veterinary Manual — 음식 위험(반려인용)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards"
+   },
+   {
+    "label": "Merck Veterinary Manual — 사람용 보충제 중독(과라나)",
+    "org": "",
+    "href": "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-vitamins-minerals-and-dietary-supplements/toxicoses-in-animals-from-human-dietary-and-herbal-supplements"
+   }
+  ],
+  "verified": {
+   "cases": 10,
+   "scope": "몸무게 1kg당 섭취량·Merck 기준 단계·기준량 표",
+   "full": true,
+   "tests": [
+    "tests/dog-toxic-food.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
+  "ymyl": true,
+  "hasResult": true
+ },
  "/tools/health/glycemic-load": {
   "slug": "/tools/health/glycemic-load",
   "reviewed": "2026-07",
@@ -4067,6 +4121,55 @@
     "href": "https://www.moel.go.kr"
    }
   ],
+  "ymyl": true,
+  "hasResult": true
+ },
+ "/tools/health/pet-vaccine": {
+  "slug": "/tools/health/pet-vaccine",
+  "reviewed": "2026-12",
+  "updated": "2026-12-09",
+  "basis": "WSAVA 2024 개·고양이 백신 지침 — 종합백신(코어) ~주 시작·~주 간격·마지막 주 이상·주 추가·3살 뒤 3년 주기 · 광견병은 가축전염병 예방법(제15조·제20조 제4항·제60조)과 시·군·구 접종 명령 고시, 일정은 정책브리핑(2022-03-07) '생후 3개월 이후·1년에 1회'",
+  "sources": [
+   {
+    "label": "WSAVA — 2024 개·고양이 백신 지침(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2024/04/WSAVA-Vaccination-guidelines-2024.pdf"
+   },
+   {
+    "label": "WSAVA — 개 백신 요약표(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2025/06/Dogs-Vaccination-Table.pdf"
+   },
+   {
+    "label": "WSAVA — 고양이 백신 요약표(PDF)",
+    "org": "",
+    "href": "https://wsava.org/wp-content/uploads/2025/06/Cats-Vaccination-Table.pdf"
+   },
+   {
+    "label": "국가법령정보센터 — 가축전염병 예방법",
+    "org": "",
+    "href": "https://www.law.go.kr/법령/가축전염병예방법"
+   },
+   {
+    "label": "정책브리핑 — 반려동물 건강, 이렇게 챙겨요(2022)",
+    "org": "",
+    "href": "https://www.korea.kr/news/cultureColumnView.do?newsId=148899015"
+   },
+   {
+    "label": "WSAVA 2024 백신 지침",
+    "org": "",
+    "href": "https://wsava.org/global-guidelines/vaccination-guidelines/"
+   }
+  ],
+  "verified": {
+   "cases": 12,
+   "scope": "기초 접종 주령·다음 접종일·26주 추가접종·3년 주기 재접종·광견병 날짜",
+   "full": true,
+   "tests": [
+    "tests/pet-vaccine.test.mts"
+   ],
+   "date": "2026-12-09"
+  },
   "ymyl": true,
   "hasResult": true
  },
